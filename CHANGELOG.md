@@ -2,6 +2,9 @@
 
 ## 0.11.0 — in corso
 
+### Lo Stato contro le mafie (fase 13)
+- **Il processo lungo** per i reati delle organizzazioni: convalida, Riesame, avviso di conclusione delle indagini, udienza preliminare con abbreviato, patteggiamento o dibattimento, due udienze, sentenza, appello a Palermo e Cassazione a Roma, in diciotto giorni di gioco dichiarati.
+
 ### La provincia (fase 12)
 - **Le trecce d'aglio e i meloni appesi**: d'estate l'aglio rosso di Nubia accanto alle porte, da ottobre a Natale i meloni gialli di Paceco, lungo le strade dei paesi.
 - **`/trapani vai comune <nome>`** per i comuni sulla mappa; l'app **Provincia** e i viaggi in pullman, in treno e con il traghetto della notte verso gli altri comuni (le schede arrivano con il prossimo aggiornamento).

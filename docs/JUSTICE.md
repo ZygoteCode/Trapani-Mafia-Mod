@@ -134,3 +134,21 @@ Finiti i due cicli, la Procura chiude il programma e si torna a usare il proprio
 ## Ancora da fare
 
 casi in più fasi con intercettazioni e pedinamenti, udienze rinviate con convocazione via telefono, avvocati giocatori che difendono altri giocatori.
+
+## Il processo lungo dei reati delle organizzazioni (v0.11.0, fase 13)
+
+Chi viene fermato per **estorsione** o **corruzione** e sceglie il processo non va per direttissima: comincia il processo lungo (`Processo`), in diciotto giorni di gioco **dichiarati** (nella realtà sono anni). Le accuse passano allo stato «a processo» (non si viene fermati di nuovo per le stesse) e i passi arrivano sul telefono dal Tribunale di Trapani:
+
+| Giorno | Passo |
+|---|---|
+| 0 | il GIP convalida l'arresto; si torna a casa |
+| 2 | il Tribunale del Riesame: accoglie il ricorso solo se c'è un avvocato di fiducia |
+| 5 | l'avviso di conclusione delle indagini; con l'avvocato, una memoria difensiva (conta come una difesa in più) |
+| 8 | l'**udienza preliminare** al Palazzo di Giustizia, dalle 9 alle 12:30: **rito abbreviato** (decisione subito sugli atti, un terzo in meno se c'è condanna), **patteggiamento** (pena concordata ridotta di un terzo, senza appello) o **dibattimento**; chi non viene è rinviato a giudizio |
+| 11 e 14 | le due udienze del **dibattimento**: chi resta in aula si difende meglio (+5% di probabilità di assoluzione a ogni presenza) |
+| 17 | la **sentenza di primo grado**; se c'è condanna si può ricorrere in appello |
+| 19 | la Corte d'Appello di Palermo: conferma, riduce (più spesso con un avvocato) o, di rado, assolve |
+| 21 | la Corte di Cassazione a Roma: la sentenza diventa definitiva |
+
+Nessun passo cade nei giorni di tutta la città né il giorno dei Misteri: slitta al giorno dopo. La sentenza definitiva si sconta come quelle per direttissima (multa, lavori di pubblica utilità, pena sospesa, detenzione con cauzione), con la lettura del collegio.
+

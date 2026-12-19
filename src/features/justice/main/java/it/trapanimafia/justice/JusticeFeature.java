@@ -41,6 +41,9 @@ import java.util.List;
  * bail with a duty to report. See docs/JUSTICE.md.
  */
 public final class JusticeFeature implements ModInitializer {
+	/** The long trial of the crimes of the organisations (see {@link Processo}). */
+	static final net.fabricmc.fabric.api.attachment.v1.AttachmentType<Processo.Data> PROCESSO = net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry.create(
+			it.trapanimafia.core.TrapaniIds.id("processo"), b -> b.persistent(Processo.Data.CODEC).copyOnDeath());
 	public static final AttachmentType<JusticeData> JUSTICE = AttachmentRegistry.create(TrapaniIds.id("justice"),
 			b -> b.persistent(JusticeData.CODEC).copyOnDeath().syncWith(JusticeData.STREAM_CODEC, AttachmentSyncPredicate.targetOnly()));
 
@@ -61,6 +64,7 @@ public final class JusticeFeature implements ModInitializer {
 				(payload, context) -> JusticeService.choose(context.player(), payload.stage(), payload.option()));
 		DialogueOptions.register(new JusticeOptions());
 		Programma.register();
+		Processo.register();
 
 		// hitting a citizen (or an officer) is a crime
 		ResidentHooks.onAggression((player, npc, r) -> {

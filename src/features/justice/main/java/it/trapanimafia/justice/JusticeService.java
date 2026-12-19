@@ -270,6 +270,10 @@ public final class JusticeService {
 	// ------------------------------------------------------------------ procedure
 
 	static void choose(ServerPlayer p, String stage, String option) {
+		if (stage.startsWith("proc_")) {
+			Processo.choose(p, stage, option);
+			return;
+		}
 		Session s = SESSIONS.get(p.getUUID());
 		if (s == null || !s.stage.equals(stage) || !s.options.contains(option)) {
 			return;
@@ -280,7 +284,15 @@ public final class JusticeService {
 				sendStation(p, s);
 			}
 			case "fermo:oblazione" -> settle(p, s);
-			case "fermo:processo" -> startHearing(p, s);
+			case "fermo:processo" -> {
+				// the crimes of the organisations go to the long trial: the arrest is validated and the defendant goes home to wait for it
+				if (organised(JusticeFeature.data(p))) {
+					Processo.start(p, JusticeFeature.data(p), !s.lawyerId.isEmpty());
+					close(p);
+				} else {
+					startHearing(p, s);
+				}
+			}
 			case "udienza:ammetto" -> decide(p, s, Court.Plea.GUILTY);
 			case "udienza:innocente" -> decide(p, s, Court.Plea.NOT_GUILTY);
 			case "udienza:collaboro" -> decide(p, s, Court.Plea.COLLABORATE);
@@ -425,6 +437,21 @@ public final class JusticeService {
 		}
 		p.sendSystemMessage(Component.translatable("trapani_mafia.justice.bail_paid", Money.format(amount)).withStyle(ChatFormatting.GOLD));
 		close(p);
+	}
+
+	/** The final sentence of the long trial (phase 13): the same reading and the same ways of serving as a quick trial. */
+	static void sentence(ServerPlayer p, Court.Verdict verdict, Component judge) {
+		Session s = new Session();
+		s.verdict = verdict;
+		s.judge = judge;
+		s.stage = "sentenza";
+		SESSIONS.put(p.getUUID(), s);
+		sendSentence(p, s);
+	}
+
+	/** Whether the charges of an arrest go to the long trial: those of the organisations, the envelope and the bribe. */
+	static boolean organised(JusticeData d) {
+		return d.pending().stream().anyMatch(o -> o.kind().equals(CrimeKind.ESTORSIONE.id()) || o.kind().equals(CrimeKind.CORRUZIONE.id()));
 	}
 
 	private static void closeCase(ServerPlayer p, Session s) {

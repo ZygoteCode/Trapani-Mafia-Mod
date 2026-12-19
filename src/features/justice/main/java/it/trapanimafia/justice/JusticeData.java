@@ -78,6 +78,15 @@ public record JusticeData(List<Offence> record, int nextId, int detentionLeft, S
 	}
 
 	/** Changes every pending offence (e.g. charged at the arrest, convicted by the court). */
+	/** The offences of the long trial: back to charged, for the sentence to resolve them. */
+	public JusticeData reopenTrial() {
+		List<Offence> l = new ArrayList<>(record.size());
+		for (Offence o : record) {
+			l.add(Offence.IN_TRIAL.equals(o.status()) ? o.with(Offence.CHARGED, "") : o);
+		}
+		return new JusticeData(List.copyOf(l), nextId, detentionLeft, savedMode, cell, convictions);
+	}
+
 	public JusticeData resolvePending(String status, String outcome) {
 		List<Offence> l = new ArrayList<>(record.size());
 		for (Offence o : record) {

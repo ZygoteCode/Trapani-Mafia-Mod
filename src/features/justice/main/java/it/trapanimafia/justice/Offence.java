@@ -21,6 +21,8 @@ public record Offence(int id, long day, String kind, int severity, int witnesses
 	public static final String CONVICTED = "condannato";
 	public static final String ACQUITTED = "assolto";
 	public static final String SETTLED = "estinto";
+	/** Charged and before the judges of the long trial of the organisations (phase 13): not to be charged again while it lasts. */
+	public static final String IN_TRIAL = "a_processo";
 
 	public static final Codec<Offence> CODEC = RecordCodecBuilder.create(i -> i.group(
 			Codec.INT.fieldOf("id").forGetter(Offence::id),
