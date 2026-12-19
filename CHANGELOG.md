@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **Consegne a domicilio**: `/trapani ordina`, e un fattorino porta a piedi arancine, pane cunzato, busiate o cannoli dove sei.
 - **La città protetta**: in sopravvivenza si rompe solo ciò che hanno messo i giocatori, i propri lotti e ciò che cresce (`gameplay.protectCity`).
 - **Chiedi in siciliano**: nel dialogo si scrive una domanda libera (siciliano, italiano o inglese) e il cittadino risponde a quella che capisce, senza IA.
 - **La lista della spesa**: ai fornelli, se manca qualcosa per una ricetta, la lista arriva sul telefono con i negozi dove comprarlo.

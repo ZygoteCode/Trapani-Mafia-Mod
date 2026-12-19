@@ -209,3 +209,7 @@ La **palestra popolare** è un uso nuovo dei beni confiscati (`CasaComune`, `Civ
 
 **L'ambulatorio** (`Ambulatorio`): a un medico o a un infermiere si può chiedere «Dottore, mi può dare un'occhiata?». Chi è ferito o ha addosso un effetto dannoso viene curato (salute piena, effetti dannosi via) e paga il ticket di € 18, o è esente se non ha i soldi; chi sta bene viene rimandato a casa, senza pagare.
 
+## Le consegne a domicilio (v0.11.0, fase 16)
+
+`/trapani ordina <piatto>` (`Consegne`): quattro arancine (€ 10), due pani cunzati (€ 12), le busiate al pesto (€ 14) o tre cannoli (€ 9), consegna compresa, dalle 11 alle 21:30. Si paga subito; uno dei sei fattorini della città (giovani tra i 18 e i 30 anni senza altro lavoro) si mette in cammino verso il giocatore e lo segue dove va; a meno di tre blocchi gli consegna l'ordine. Se in due ore non lo trova, i soldi tornano indietro.
+
