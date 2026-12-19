@@ -10,6 +10,7 @@
 - **L'inchiesta in tre puntate** per i giornalisti: atti pubblici e due conferme prima di pubblicare, querela temeraria, pubblicità ritirata, colleghi che rilanciano, e alla fine la Prefettura.
 - **Radio Tramontana**, la radio di quartiere: satira sui capi inventati con la contro-voce, il giocatore in diretta, i commercianti più coraggiosi per una settimana, l'antenna da riparare con la colletta.
 - **La scuola che fa memoria** e **il reclutamento**: la quinta del liceo visita un bene confiscato; le organizzazioni cercano giovani dove i servizi mancano; l'app «Comune» mostra il rischio quartiere per quartiere.
+- **Il prezzo dell'appalto**: gli appalti con la busta tornano come strade rifatte male e tetti che perdono; con le prove arrivano gli ispettori e il Comune può essere sciolto (commissione straordinaria, meno eventi, pratiche lente). **Interdittiva antimafia** per le ditte delle inchieste. **Segui il denaro**: redditi, visure, prestanome e sequestro.
 - **Collaboratori di giustizia** con le regole del programma: verbale entro tre giorni, lontano dalle vecchie strade, niente nuovi reati; chi mente perde i benefici.
 
 ### Tutele dei contenuti (fase 10)

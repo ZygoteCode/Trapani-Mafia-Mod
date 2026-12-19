@@ -364,8 +364,9 @@ public final class RacketService {
 			return;
 		}
 		List<String> traits = official.identity().traits();
-		boolean accepts = traits.contains("OPPORTUNISTA") || traits.contains("AMBIZIOSO")
-				|| (!traits.contains("ONESTO") && p.getRandom().nextInt(10) < 4);
+		// under the anti-mafia interdiction nobody signs anything for the organisation's firm
+		boolean accepts = !it.trapanimafia.core.Prefettura.interdicted.test(m.faction()) && (traits.contains("OPPORTUNISTA") || traits.contains("AMBIZIOSO")
+				|| (!traits.contains("ONESTO") && p.getRandom().nextInt(10) < 4));
 		if (accepts) {
 			FactionsFeature.setProfile(p, FactionsFeature.profile(p).withRank(2).withReputation(m.faction(), 15));
 			MissionsFeature.finish(p, m, "ok", true);

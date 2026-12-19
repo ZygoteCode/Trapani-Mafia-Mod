@@ -58,6 +58,12 @@ public final class CivicFeature implements ModInitializer {
 	/** The register of the committee of free trade (see {@link Committee}). */
 	static final AttachmentType<Committee.Data> COMMITTEE = AttachmentRegistry.create(TrapaniIds.id("committee"),
 			b -> b.persistent(Committee.Data.CODEC));
+	/** An officer's file on a member's money (see {@link Patrimonio}). */
+	static final AttachmentType<Patrimonio.Data> PATRIMONIO = AttachmentRegistry.create(TrapaniIds.id("patrimonio"),
+			b -> b.persistent(Patrimonio.Data.CODEC).copyOnDeath());
+	/** The Comune and the Prefecture: rigged contracts, inspections, dissolution, interdictions (see {@link Comune}). */
+	static final AttachmentType<Comune.Data> COMUNE = AttachmentRegistry.create(TrapaniIds.id("comune"),
+			b -> b.persistent(Comune.Data.CODEC));
 	/** The young: the memory project, the recruiting (see {@link Giovani}). */
 	static final AttachmentType<Giovani.Data> GIOVANI = AttachmentRegistry.create(TrapaniIds.id("giovani"),
 			b -> b.persistent(Giovani.Data.CODEC));
@@ -199,6 +205,10 @@ public final class CivicFeature implements ModInitializer {
 		}
 		// the young and the organisations: where the services are few, the risk is high (phase 10 [15])
 		long today = RoutinePlanner.day(p.level().getOverworldClockTime());
+		Comune.Data comune = Comune.data(p.level().getServer());
+		if (comune.dissolved(today)) {
+			open.add(0, new Call(-4, "", "commissione", Long.toString(comune.dissolvedUntil() - today), "", "", 0, 0));
+		}
 		java.util.Map<it.trapanimafia.residents.gen.Quartiere, Integer> services = Giovani.services(p.level().getServer(), today);
 		for (it.trapanimafia.residents.gen.Quartiere q : it.trapanimafia.residents.gen.Quartiere.values()) {
 			if (q.reach > 0) {
@@ -316,6 +326,7 @@ public final class CivicFeature implements ModInitializer {
 					Impresa.tick(server);
 					Radio.tick(city);
 					Giovani.tick(server, RoutinePlanner.day(city.getOverworldClockTime()), RoutinePlanner.hour(city.getOverworldClockTime()));
+					Comune.tick(server, RoutinePlanner.day(city.getOverworldClockTime()));
 					Committee.takeSheetsDown(city);
 					Antiracket.tick(server);
 					Stickers.tick(server);
@@ -332,6 +343,8 @@ public final class CivicFeature implements ModInitializer {
 		Impresa.register();
 		Radio.register();
 		Giovani.register();
+		Comune.register();
+		DialogueOptions.register(new Patrimonio());
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(server -> running = server);
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(server -> running = null);
 		// a confiscated building that is now a post of the municipal police: the patrols come round sooner (docs/studi/MAFIA_E_ANTIMAFIA.md, 6.3)
@@ -591,7 +604,8 @@ public final class CivicFeature implements ModInitializer {
 		for (CivicData.Confiscation c : d.confiscations()) {
 			CivicData.Confiscation now = c;
 			CivicData.Phase phase = CivicData.Phase.of(now, day);
-			if (phase == CivicData.Phase.OPEN && !now.assigned()) {
+			// under the extraordinary commission the files go slowly: every other day
+			if (phase == CivicData.Phase.OPEN && !now.assigned() && !Comune.slow(day)) {
 				now = now.assignedNow();
 				announceAssignment(server, now, day);
 			}

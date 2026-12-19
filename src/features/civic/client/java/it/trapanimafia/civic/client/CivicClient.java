@@ -74,6 +74,11 @@ public final class CivicClient implements ClientModInitializer {
 			}
 			boolean young = false;
 			for (CivicFeature.Call c : list) {
+				if (c.phase().equals("commissione")) {
+					y = wrap(g, font, net.minecraft.network.chat.Component.translatable("trapani_mafia.civic.app.commissione", c.tallies()).withStyle(net.minecraft.ChatFormatting.BOLD), x, y, w, 0xFFA33A2B);
+					y += 4;
+					continue;
+				}
 				if (c.phase().equals("giovani")) {
 					if (!young) {
 						young = true;

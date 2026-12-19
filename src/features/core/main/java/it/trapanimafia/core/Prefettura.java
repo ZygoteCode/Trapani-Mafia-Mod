@@ -8,6 +8,8 @@ public final class Prefettura {
 	/** What the Prefecture does with a report on an organisation: set by civic. */
 	public static volatile java.util.function.ObjLongConsumer<String> onReport = (faction, day) -> {
 	};
+	/** Whether the firm of an organisation is under the anti-mafia interdiction now: no official signs anything for it. Set by civic. */
+	public static volatile java.util.function.Predicate<String> interdicted = faction -> false;
 	/** Whether the Comune is dissolved now: fewer events, slow permits. Set by civic. */
 	public static volatile java.util.function.BooleanSupplier dissolved = () -> false;
 

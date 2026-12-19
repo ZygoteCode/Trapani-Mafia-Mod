@@ -36,6 +36,11 @@ public final class DailyEvents {
 	private DailyEvents() {
 	}
 
+	/** The days the road redone with a rigged contract is dug up again (phase 10 [16]): set by civic. */
+	public static volatile java.util.function.LongPredicate badRoad = d -> false;
+	/** The days the school roof leaks and the pupils stay home (phase 10 [16]): set by civic. */
+	public static volatile java.util.function.LongPredicate schoolShut = d -> false;
+
 	public static Event of(long day) {
 		if (day == forcedDay) {
 			return forced;
@@ -44,6 +49,9 @@ public final class DailyEvents {
 		if (day < 1 || cycle == CityCalendar.MISTERI_DAY || CityCalendar.solemn(day)) {
 			return Event.NONE;
 		}
+		if (badRoad.test(day) && CityCalendar.weekday(day) < 5) {
+			return Event.LAVORI;
+		}
 		long h = (day + 0x51C1) * 0x9E3779B97F4A7C15L;
 		h = (h ^ h >>> 30) * 0xBF58476D1CE4E5B9L;
 		int roll = (int) Math.floorMod(h ^ h >>> 27, 100L), weekday = CityCalendar.weekday(day);
@@ -51,7 +59,9 @@ public final class DailyEvents {
 		return switch (e) {
 			// nobody works on a Sunday, and nobody plays in the maestrale
 			case SCIOPERO, LAVORI -> weekday >= 5 ? Event.NONE : e;
-			case CONCERTO -> CityWeather.of(day) == CityWeather.Wind.MAESTRALE || weekday < 3 ? Event.NONE : e;
+			// under the extraordinary commission the Comune puts on no concerts and no exhibitions
+			case CONCERTO -> CityWeather.of(day) == CityWeather.Wind.MAESTRALE || weekday < 3 || Prefettura.dissolved.getAsBoolean() ? Event.NONE : e;
+			case MOSTRA -> Prefettura.dissolved.getAsBoolean() ? Event.NONE : e;
 			case CROCIERA -> CityWeather.of(day) == CityWeather.Wind.MAESTRALE ? Event.NONE : e;
 			default -> e;
 		};
@@ -88,7 +98,7 @@ public final class DailyEvents {
 	/** Whether the schools are open in this part of the year: not from June to the middle of September, nor at Christmas. */
 	public static boolean school(long day) {
 		int cycle = CityCalendar.cycleDay(day);
-		return !(cycle >= 11 && cycle <= 19) && !christmas(day);
+		return !(cycle >= 11 && cycle <= 19) && !christmas(day) && !schoolShut.test(day);
 	}
 
 	/** The buses that run in spite of a strike: to work and back. */
