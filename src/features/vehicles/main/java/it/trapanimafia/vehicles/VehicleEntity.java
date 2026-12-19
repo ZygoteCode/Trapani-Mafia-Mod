@@ -336,6 +336,10 @@ public final class VehicleEntity extends Mob {
 		if (hand != InteractionHand.MAIN_HAND || player.isSecondaryUseActive() || player.isPassenger()) {
 			return InteractionResult.PASS;
 		}
+		// towed to the pound: the removal is paid first (phase 16)
+		if (player instanceof ServerPlayer sp && !Rimozione.release(this, sp)) {
+			return InteractionResult.FAIL;
+		}
 		if (isTaxi() && isParked()) {
 			if (player instanceof ServerPlayer sp) {
 				sp.sendOverlayMessage(Component.translatable("trapani_mafia.taxi.rank"));

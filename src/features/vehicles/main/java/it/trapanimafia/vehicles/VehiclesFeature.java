@@ -55,6 +55,7 @@ public final class VehiclesFeature implements ModInitializer {
 		// the checkpoint and the helmet (phase 16): they look at who drives, so they live with the vehicles
 		PostoDiBlocco.register();
 		Casco.register();
+		Rimozione.register();
 		for (VehicleType kind : VehicleType.values()) {
 			FabricDefaultAttributeRegistry.register(TYPES.get(kind), VehicleEntity.attributes());
 			if (kind.ownable()) {

@@ -133,3 +133,7 @@ Le pagine dei comuni (`memoria/provincia_ae.json`, `provincia_so.json`, `provinc
 
 Chi va in motorino o in motocarro senza niente in testa (va bene qualsiasi casco o elmo) e passa entro sedici blocchi da un poliziotto, un carabiniere o un vigile riceve la prima volta un avviso a voce, poi la multa di € 83 (articolo 171 del codice della strada), al massimo una volta al giorno (`vehicles/Casco`). In auto e in autobus il casco non serve.
 
+## Carro attrezzi e depositeria (v0.11.0, fase 16)
+
+Ogni mattina alle 6 (`Rimozione`) si guarda dove sono i mezzi dei giocatori: quello che sta fermo dalla mattina prima, senza nessuno a bordo, sulla carreggiata di una via (entro due blocchi e mezzo dalla sua linea), viene portato alla depositeria comunale, il parcheggio più grande vicino al Borgo. Il padrone, se è in città, lo sa dal telefono (Polizia Municipale, la via e le spese). Per risalirci paga € 75 di rimozione; gli altri giocatori lo trovano «sotto sequestro amministrativo». I mezzi in un cortile o in un lotto non si toccano. Il sequestro vive nella memoria del server: dopo un riavvio il mezzo resta in depositeria ma libero.
+
