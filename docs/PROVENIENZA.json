@@ -1,31 +1,143 @@
 {
   "_": "Provenienza e licenza di ogni file distribuito dentro la mod (src/features/*/*/resources/assets|data/trapani_mafia). Ogni file deve corrispondere ad almeno una regola; ProvenienzaTest lo controlla a ogni build di prova. Regola nuova per ogni sorgente nuova: chi aggiunge un asset scaricato aggiunge qui la riga con la licenza, prima del commit.",
-  "licenze_ammesse": ["MIT", "OFL-1.1", "ODbL-1.0", "CC-BY-4.0", "CC0-1.0", "CDLA-Permissive-2.0"],
+  "licenze_ammesse": [
+    "MIT",
+    "OFL-1.1",
+    "ODbL-1.0",
+    "CC-BY-4.0",
+    "CC0-1.0",
+    "CDLA-Permissive-2.0"
+  ],
   "regole": [
-    {"glob": "assets/font/*.ttf", "fonte": "Google Fonts: Lobster Two, Bebas Neue, Cinzel, Titillium Web (font/licenze)", "licenza": "OFL-1.1"},
-    {"glob": "assets/font/licenze/*.txt", "fonte": "I testi delle licenze dei font", "licenza": "OFL-1.1"},
-    {"glob": "assets/font/*.json", "fonte": "Fornitori dei font scritti dal progetto", "licenza": "MIT"},
-    {"glob": "assets/textures/**", "fonte": "Disegnate dal progetto: script Python di tools/ (gen_*.py) e Blockbench (art/blockbench)", "licenza": "MIT"},
-    {"glob": "assets/models/**", "fonte": "Modelli fatti dal progetto in Blockbench o generati da tools/", "licenza": "MIT"},
-    {"glob": "assets/items/**", "fonte": "Definizioni degli oggetti generate da tools/", "licenza": "MIT"},
-    {"glob": "assets/blockstates/**", "fonte": "Stati dei blocchi generati da tools/", "licenza": "MIT"},
-    {"glob": "assets/sounds/**", "fonte": "Suoni costruiti da zero con tools/gen_suoni.py", "licenza": "MIT"},
-    {"glob": "assets/sounds.json", "fonte": "Elenco dei suoni scritto dal progetto", "licenza": "MIT"},
-    {"glob": "assets/memoria/**", "fonte": "Schede documentarie scritte dal progetto dagli studi in docs/studi, con le fonti in ogni scheda", "licenza": "MIT"},
-    {"glob": "assets/icon.png", "fonte": "Icona disegnata dal progetto", "licenza": "MIT"},
-    {"glob": "data/city/trapani_city.tpcd", "fonte": "Database derivato da OpenStreetMap (© OpenStreetMap contributors), con altezze dal LiDAR del Ministero dell'Ambiente e dalla carta 1:2000 della Regione Siciliana (CC BY 4.0) e impronte di Microsoft (CDLA-Permissive-2.0): vedi NOTICE", "licenza": "ODbL-1.0"},
-    {"glob": "data/city/trapani_terrain.tpth", "fonte": "Rilievo dal LiDAR del SITR, TINITALY e fondali EMODnet: vedi NOTICE", "licenza": "CC-BY-4.0"},
-    {"glob": "data/city/trapani_orizzonte.tphz", "fonte": "Orizzonte calcolato dal progetto dal rilievo (TINITALY, EMODnet): vedi NOTICE", "licenza": "CC-BY-4.0"},
-    {"glob": "data/atlante/**", "fonte": "Mete e scene scritte dal progetto sui luoghi di OpenStreetMap", "licenza": "MIT"},
-    {"glob": "data/autobus/**", "fonte": "Linee e orari degli autobus trascritti dal progetto dagli orari pubblici", "licenza": "MIT"},
-    {"glob": "data/dialogue/**", "fonte": "Battute scritte dal progetto", "licenza": "MIT"},
-    {"glob": "data/processioni/**", "fonte": "Percorsi delle processioni trascritti dagli itinerari pubblici (fonte in ogni percorso)", "licenza": "MIT"},
-    {"glob": "data/cucina/**", "fonte": "Ricette scritte dal progetto", "licenza": "MIT"},
-    {"glob": "data/arredi/**", "fonte": "Arredi descritti dal progetto", "licenza": "MIT"},
-    {"glob": "data/loot_table/**", "fonte": "Tabelle generate da tools/", "licenza": "MIT"},
-    {"glob": "data/tags/**", "fonte": "Etichette scritte dal progetto", "licenza": "MIT"},
-    {"glob": "data/worldgen/**", "fonte": "Generazione del mondo scritta dal progetto", "licenza": "MIT"},
-    {"glob": "data/dimension/**", "fonte": "Dimensione scritta dal progetto", "licenza": "MIT"},
-    {"glob": "data/dimension_type/**", "fonte": "Tipo di dimensione scritto dal progetto", "licenza": "MIT"}
+    {
+      "glob": "assets/font/*.ttf",
+      "fonte": "Google Fonts: Lobster Two, Bebas Neue, Cinzel, Titillium Web (font/licenze)",
+      "licenza": "OFL-1.1"
+    },
+    {
+      "glob": "assets/font/licenze/*.txt",
+      "fonte": "I testi delle licenze dei font",
+      "licenza": "OFL-1.1"
+    },
+    {
+      "glob": "assets/font/*.json",
+      "fonte": "Fornitori dei font scritti dal progetto",
+      "licenza": "MIT"
+    },
+    {
+      "glob": "assets/textures/**",
+      "fonte": "Disegnate dal progetto: script Python di tools/ (gen_*.py) e Blockbench (art/blockbench)",
+      "licenza": "MIT"
+    },
+    {
+      "glob": "assets/models/**",
+      "fonte": "Modelli fatti dal progetto in Blockbench o generati da tools/",
+      "licenza": "MIT"
+    },
+    {
+      "glob": "assets/items/**",
+      "fonte": "Definizioni degli oggetti generate da tools/",
+      "licenza": "MIT"
+    },
+    {
+      "glob": "assets/blockstates/**",
+      "fonte": "Stati dei blocchi generati da tools/",
+      "licenza": "MIT"
+    },
+    {
+      "glob": "assets/sounds/**",
+      "fonte": "Suoni costruiti da zero con tools/gen_suoni.py",
+      "licenza": "MIT"
+    },
+    {
+      "glob": "assets/sounds.json",
+      "fonte": "Elenco dei suoni scritto dal progetto",
+      "licenza": "MIT"
+    },
+    {
+      "glob": "assets/memoria/**",
+      "fonte": "Schede documentarie scritte dal progetto dagli studi in docs/studi, con le fonti in ogni scheda",
+      "licenza": "MIT"
+    },
+    {
+      "glob": "assets/icon.png",
+      "fonte": "Icona disegnata dal progetto",
+      "licenza": "MIT"
+    },
+    {
+      "glob": "data/city/trapani_city.tpcd",
+      "fonte": "Database derivato da OpenStreetMap (© OpenStreetMap contributors), con altezze dal LiDAR del Ministero dell'Ambiente e dalla carta 1:2000 della Regione Siciliana (CC BY 4.0) e impronte di Microsoft (CDLA-Permissive-2.0): vedi NOTICE",
+      "licenza": "ODbL-1.0"
+    },
+    {
+      "glob": "data/city/trapani_terrain.tpth",
+      "fonte": "Rilievo dal LiDAR del SITR, TINITALY e fondali EMODnet: vedi NOTICE",
+      "licenza": "CC-BY-4.0"
+    },
+    {
+      "glob": "data/city/trapani_orizzonte.tphz",
+      "fonte": "Orizzonte calcolato dal progetto dal rilievo (TINITALY, EMODnet): vedi NOTICE",
+      "licenza": "CC-BY-4.0"
+    },
+    {
+      "glob": "data/atlante/**",
+      "fonte": "Mete e scene scritte dal progetto sui luoghi di OpenStreetMap",
+      "licenza": "MIT"
+    },
+    {
+      "glob": "data/autobus/**",
+      "fonte": "Linee e orari degli autobus trascritti dal progetto dagli orari pubblici",
+      "licenza": "MIT"
+    },
+    {
+      "glob": "data/dialogue/**",
+      "fonte": "Battute scritte dal progetto",
+      "licenza": "MIT"
+    },
+    {
+      "glob": "data/processioni/**",
+      "fonte": "Percorsi delle processioni trascritti dagli itinerari pubblici (fonte in ogni percorso)",
+      "licenza": "MIT"
+    },
+    {
+      "glob": "data/cucina/**",
+      "fonte": "Ricette scritte dal progetto",
+      "licenza": "MIT"
+    },
+    {
+      "glob": "data/arredi/**",
+      "fonte": "Arredi descritti dal progetto",
+      "licenza": "MIT"
+    },
+    {
+      "glob": "data/loot_table/**",
+      "fonte": "Tabelle generate da tools/",
+      "licenza": "MIT"
+    },
+    {
+      "glob": "data/tags/**",
+      "fonte": "Etichette scritte dal progetto",
+      "licenza": "MIT"
+    },
+    {
+      "glob": "data/worldgen/**",
+      "fonte": "Generazione del mondo scritta dal progetto",
+      "licenza": "MIT"
+    },
+    {
+      "glob": "data/dimension/**",
+      "fonte": "Dimensione scritta dal progetto",
+      "licenza": "MIT"
+    },
+    {
+      "glob": "data/dimension_type/**",
+      "fonte": "Tipo di dimensione scritto dal progetto",
+      "licenza": "MIT"
+    },
+    {
+      "glob": "data/mestieri/**",
+      "fonte": "Catalogo dei mestieri scritto dal progetto",
+      "licenza": "MIT"
+    }
   ]
 }

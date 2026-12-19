@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **I mestieri a bottega**: apprendistato dal mastro, turni pagati, tre gradi con gli attrezzi numerati, il catalogo dei mestieri in un file di dati.
 - **La rimozione**: il mezzo lasciato un giorno in mezzo alla strada va in depositeria; si riprende pagando.
 - **I guasti da riparare**: tubature rotte per strada, la segnalazione al Comune con un clic, due operai che le riparano.
 - **Le prenotazioni**: un tavolo per le nove chiesto al ristoratore; chi arriva cena, chi non viene viene ricordato.

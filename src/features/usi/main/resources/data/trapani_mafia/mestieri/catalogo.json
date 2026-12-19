@@ -1,0 +1,10 @@
+{
+  "_": "Il catalogo dei mestieri trapanesi che si imparano a bottega (fase 16 [NC-40-43]): chi è il mastro, i gradi, i turni per passare di grado, la paga di un turno per grado, l'attrezzo numerato che il mastro consegna a ogni grado.",
+  "mestieri": [
+    {"id": "panettiere", "mastro": "PANETTIERE", "gradi": ["garzone", "lavorante", "mastro_fornaio"], "turni": [4, 12], "paga": [600, 1000, 1600], "attrezzo": "minecraft:wooden_shovel"},
+    {"id": "pasticcere", "mastro": "PASTICCERE", "gradi": ["garzone", "lavorante", "mastro_pasticcere"], "turni": [4, 12], "paga": [600, 1100, 1700], "attrezzo": "minecraft:brush"},
+    {"id": "barista", "mastro": "BARISTA", "gradi": ["garzone", "barista", "maestro_del_caffe"], "turni": [3, 10], "paga": [500, 900, 1400], "attrezzo": "minecraft:bucket"},
+    {"id": "pescivendolo", "mastro": "PESCIVENDOLO", "gradi": ["garzone", "banconiere", "mastro_pescivendolo"], "turni": [4, 12], "paga": [600, 1000, 1500], "attrezzo": "minecraft:shears"},
+    {"id": "corallaro", "mastro": "ARTIGIANO", "gradi": ["apprendista", "lavorante", "mastro_corallaro"], "turni": [5, 15], "paga": [700, 1300, 2200], "attrezzo": "minecraft:flint_and_steel"}
+  ]
+}

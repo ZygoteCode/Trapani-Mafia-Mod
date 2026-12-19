@@ -97,3 +97,9 @@ Il minigioco: una lamina dorata con sette fori a fiore, ognuno della sua misura 
 
 Ai fornelli, se per la ricetta scelta manca qualcosa, invece del solo «Manca qualcosa» arriva sul telefono la **lista della spesa** (`Cucina.cook`): ogni ingrediente mancante con la quantità e i primi due tipi di negozio che lo vendono (`ShopCatalog.sellersOf`), per esempio «2 × Semola (Panetteria, Supermercato) · 1 × Basilico (Fruttivendolo)».
 
+## I mestieri a bottega (v0.11.0, fase 16)
+
+Il **catalogo dei mestieri** sta in `data/trapani_mafia/mestieri/catalogo.json` (letto da `Mestieri`): per ogni mestiere il mastro (la professione dei residenti), i tre gradi, i turni per passare di grado, la paga di un turno per grado e l'attrezzo. Oggi: fornaio, pasticcere, barista, pescivendolo e corallaro.
+
+A un mastro al lavoro si chiede «Mi prende a bottega, mastro?»: il giocatore diventa apprendista di quel mestiere (uno alla volta, scritto nel profilo come `mestiere:<id>:<turni>`) e riceve l'attrezzo n. 1 con il suo nome. Una volta al giorno, con il mastro al lavoro, «Sono qui per il turno di oggi» comincia il **turno**: due ore di gioco a meno di quattordici blocchi dalla bottega (allontanarsi oltre trenta lo perde). A fine turno la paga del grado (per esempio, per il fornaio, € 6, poi 10, poi 16) e il conto dei turni; alle soglie del catalogo il mastro annuisce e consegna l'attrezzo numerato successivo con il grado nuovo (garzone, lavorante, mastro).
+
