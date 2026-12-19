@@ -283,7 +283,7 @@ NapuliCraft (licenza MIT per il codice) usa le nostre stesse versioni: ne prendi
 
 **Cittadini** [NC-24-39]
 ⏳ «Chiedi in siciliano»: dialogo libero locale, senza IA; testimoni che sanno solo ciò che hanno visto; voci di quartiere con la loro fonte e una credibilità che cala a ogni passaggio.
-⏳ La parola data (promesse, favori e prezzo dell'amicizia); richieste dei vicini e obiettivi personali; scenette di strada a più voci con le nuvolette; piccole scene di vicinato.
+🟡 La parola data e le richieste dei vicini (v0.11.0: chi ha simpatia per il giocatore accetta una mano con la spesa — semola, sale delle saline, caffè macinato, ricotta… — da portare entro domani; chi mantiene la parola è rimborsato e guadagna fiducia, chi la manca viene ricordato; un favore alla volta). ⏳ Il prezzo dell'amicizia; obiettivi personali; scenette di strada a più voci con le nuvolette; piccole scene di vicinato.
 🟡 Il pranzo della domenica (v0.11.0: la mamma che chiama, vedi la voce del telefono); il lutto di chi muore di vecchiaia (v0.11.0, fase 11). ⏳ Ciclo di vita del censimento; i punti d'uso in casa; code e prenotazioni; nomi e origini della Trapani di oggi; le «donne di fora» come folklore benevolo; le leggende raccontate sulle Mura.
 
 **Lavoro, economia e cucina** [NC-40-57]

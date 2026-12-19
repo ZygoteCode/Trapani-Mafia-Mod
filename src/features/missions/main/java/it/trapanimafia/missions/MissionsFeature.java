@@ -402,6 +402,17 @@ public final class MissionsFeature implements ModInitializer {
 							"famiglia", "Ti aspittai e un vinisti. Va beni, un fa nenti...", "Ti ho aspettato e non sei venuto. Va bene, non fa niente...");
 				}
 			}
+			case "favore" -> {
+				// the word not kept: remembered (phase 16, Favori in events)
+				if (giver != null) {
+					Resident.Relation rel = giver.relation(p.getUUID());
+					rel.changeTrust(-8);
+					rel.changeAffinity(-3);
+					rel.remember("parola_mancata");
+					ResidentsFeature.markDirty();
+					p.sendSystemMessage(Component.translatable("trapani_mafia.favore.mancato", giver.displayName()).withStyle(ChatFormatting.RED));
+				}
+			}
 			case "consegna" -> {
 				if (giver != null) {
 					giver.relation(p.getUUID()).changeAffinity(-6);

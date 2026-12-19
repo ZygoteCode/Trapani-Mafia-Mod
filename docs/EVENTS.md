@@ -185,3 +185,7 @@ Il venerdì e il sabato dalle 21:30 a mezzanotte un giovane su tre tra i 16 e i 
 
 Con `gameplay.proximityChat` maggiore di 0 nella configurazione, in città la chat arriva solo ai giocatori entro quei blocchi, come una voce in strada (`core/Prossimita`); chi parla da solo lo sa («Nessuno ti ha sentito»). Comandi e messaggi del telefono non cambiano. Spenta di serie.
 
+## La parola data (v0.11.0, fase 16)
+
+Con un residente che ha almeno 25 di simpatia per il giocatore (non della sua famiglia) compare «Le serve qualcosa? Se vuole passo io a prenderlo» (`Favori`). Il vicino chiede una cosa della spesa che si trova nei negozi (un chilo di semola, il sale delle saline, il caffè macinato, i pomodori, il basilico, la ricotta, le busiate, le mandorle: sempre la stessa in un giorno) e nasce la missione «La parola data», con la sua casa come meta e la scadenza a domani. Chi gliela porta (l'opzione «Ecco…» compare quando la si ha con sé) è rimborsato di € 4, guadagna 6 di simpatia e di fiducia e il ricordo «parola mantenuta»; chi non passa in tempo perde 8 di fiducia e 3 di simpatia, con il ricordo «parola mancata». Un favore alla volta, un vicino una volta al giorno.
+
