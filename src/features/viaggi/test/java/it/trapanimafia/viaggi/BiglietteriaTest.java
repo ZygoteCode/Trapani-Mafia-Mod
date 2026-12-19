@@ -43,5 +43,11 @@ class BiglietteriaTest {
 		assertEquals("vento", Biglietteria.view(Biglietteria.Linea.EGADI, noon(windy)).state());
 		assertEquals(Biglietteria.Linea.EGADI, Biglietteria.at(new net.minecraft.core.BlockPos(-173, 1, 453)));
 		assertEquals(Biglietteria.Linea.FUNIVIA, Biglietteria.at(new net.minecraft.core.BlockPos(3343, 98, -651)));
+		// the trains: the machine in the hall of the station, three a day
+		assertEquals(Biglietteria.Linea.TRENO, Biglietteria.at(new net.minecraft.core.BlockPos(462, 7, 80)));
+		Biglietteria.Vista train = Biglietteria.view(Biglietteria.Linea.TRENO, calm * 24000 - 6000 + 500);
+		assertEquals("aperta", train.state());
+		assertEquals("6:00", train.next().getFirst());
+		assertEquals(230, train.oneWay());
 	}
 }

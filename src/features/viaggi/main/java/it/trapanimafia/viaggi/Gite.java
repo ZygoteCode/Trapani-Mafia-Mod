@@ -32,6 +32,8 @@ import java.util.UUID;
  */
 public final class Gite {
 	public static final List<String> ISLANDS = List.of("favignana", "levanzo", "marettimo");
+	/** Where else one spends a day without the map having it yet: Marsala, at the end of the train. */
+	public static final String MARSALA = "marsala";
 	/** Who is on the islands now, and since which day. */
 	private static final Map<UUID, Long> AWAY = new HashMap<>();
 
@@ -76,10 +78,22 @@ public final class Gite {
 		return new Vec3(x, CityTerrain.standY(x, z), z);
 	}
 
+	/** On the platform of the station of Trapani, beside where the trains stop. */
+	static Vec3 station() {
+		double[] p = it.trapanimafia.world.live.treno.Ferrovia.at(it.trapanimafia.world.live.treno.Treni.TRAPANI);
+		double x = p[0] - p[3] * 3.2, z = p[1] + p[2] * 3.2;
+		return new Vec3(x, CityTerrain.standY(x, z), z);
+	}
+
 	/** Out of the harbour with a player aboard: once a trip. */
 	static void begin(ServerPlayer p, long day) {
+		begin(p, day, ISLANDS.getFirst());
+	}
+
+	/** The day begins somewhere: the islands, or Marsala. */
+	static void begin(ServerPlayer p, long day, String place) {
 		if (AWAY.putIfAbsent(p.getUUID(), day) == null) {
-			ServerPlayNetworking.send(p, new Gita(ISLANDS.getFirst()));
+			ServerPlayNetworking.send(p, new Gita(place));
 		}
 	}
 
@@ -91,7 +105,7 @@ public final class Gite {
 	}
 
 	private static void back(ServerPlayer p, String island) {
-		if (AWAY.remove(p.getUUID()) == null || !ISLANDS.contains(island)) {
+		if (AWAY.remove(p.getUUID()) == null || !ISLANDS.contains(island) && !island.equals(MARSALA)) {
 			return;
 		}
 		p.stopRiding();
@@ -104,13 +118,13 @@ public final class Gite {
 			long target = (long) (home > clock + 2000 ? home : clock + 6000);
 			server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), "time add " + (target - clock));
 		}
-		Vec3 at = quay(Navigazione.HYDROFOIL_A);
+		Vec3 at = island.equals(MARSALA) ? station() : quay(Navigazione.HYDROFOIL_A);
 		p.teleportTo(TrapaniWorld.level(server), at.x, at.y, at.z, Set.of(), 90f, 0f, true);
 		ItemStack card = new ItemStack(BuiltInRegistries.ITEM.getValue(TrapaniIds.id("cartolina_" + island)));
 		if (!p.getInventory().add(card)) {
 			p.drop(card, false, net.minecraft.util.Prediction.SERVER_ONLY);
 		}
-		p.sendSystemMessage(Component.translatable(alone ? "trapani_mafia.egadi.ritorno_sera" : "trapani_mafia.egadi.ritorno", Component.translatable("trapani_mafia.egadi.isola." + island))
+		p.sendSystemMessage(Component.translatable(island.equals(MARSALA) ? "trapani_mafia.treno.ritorno" : alone ? "trapani_mafia.egadi.ritorno_sera" : "trapani_mafia.egadi.ritorno", Component.translatable("trapani_mafia.egadi.isola." + island))
 				.withStyle(ChatFormatting.AQUA));
 	}
 }

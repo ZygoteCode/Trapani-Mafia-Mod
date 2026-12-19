@@ -175,6 +175,33 @@ def marettimo():
     return img
 
 
+def marsala():
+    """The Stagnone of Marsala at sunset: the shallow lagoon, a mill with its sails, the white heaps of salt, Mozia low on the water."""
+    img = Image.new("RGB", (W, H))
+    sky(img, (122, 112, 168), (248, 188, 122))
+    sea(img, 92, (226, 168, 122), (120, 140, 160), 0.07, 41)
+    hill(img, 92, 7, 150, 250, (96, 104, 84), 42, 0.5)  # Mozia
+    draw = ImageDraw.Draw(img)
+    draw.rectangle((0, 112, W, H), fill=(196, 170, 150))
+    px = img.load()
+    for y in range(112, H):
+        for x in range(W):
+            if (x // 26 + y // 9) % 3 == 0:
+                px[x, y] = lerp((176, 140, 150), (232, 214, 206), 0.3 + 0.2 * noise(x, y, 43))  # the basins, pink with the brine
+    for k, (x, h) in enumerate(((30, 12), (52, 9), (72, 11))):
+        draw.polygon([(x - h, 112), (x + h, 112), (x, 112 - h)], fill=(250, 248, 244))
+        draw.polygon([(x - h, 112), (x - h + 3, 112), (x, 112 - h)], fill=(220, 214, 206))
+    # the mill: a tower of stone, its cone, four sails
+    draw.rectangle((104, 76, 116, 112), fill=(226, 208, 176))
+    draw.polygon([(102, 76), (118, 76), (110, 68)], fill=(150, 110, 80))
+    for a in range(4):
+        ang = math.radians(a * 90 + 20)
+        draw.line((110, 74, 110 + 20 * math.cos(ang), 74 + 20 * math.sin(ang)), fill=(90, 70, 50), width=2)
+    words(img, "Saluti da Marsala")
+    frame(img)
+    return img
+
+
 def icon(card, seed):
     """The postcard in the inventory: the picture, small, on its white card."""
     small = card.resize((14, 9), Image.Resampling.BOX)
@@ -193,7 +220,7 @@ if __name__ == "__main__":
     os.makedirs(GUI, exist_ok=True)
     os.makedirs(ITEMS, exist_ok=True)
     os.makedirs(MODELS, exist_ok=True)
-    for n, (name, paint) in enumerate((("favignana", favignana), ("levanzo", levanzo), ("marettimo", marettimo))):
+    for n, (name, paint) in enumerate((("favignana", favignana), ("levanzo", levanzo), ("marettimo", marettimo), ("marsala", marsala))):
         card = paint()
         card.save(os.path.join(GUI, name + ".png"))
         icon(card, n).save(os.path.join(ITEMS, "cartolina_" + name + ".png"))

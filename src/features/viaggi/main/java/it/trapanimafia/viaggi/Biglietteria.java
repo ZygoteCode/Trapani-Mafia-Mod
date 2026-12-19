@@ -34,7 +34,8 @@ public final class Biglietteria {
 	/** What a machine sells: its ticket, the price of one way and of there and back, in cents (0 for what is not sold). */
 	public enum Linea {
 		FUNIVIA("biglietto_funivia", 400, 650),
-		EGADI("biglietto_egadi", 0, 2500);
+		EGADI("biglietto_egadi", 0, 2500),
+		TRENO("biglietto_treno", 230, 460);
 
 		public final String item;
 		public final long oneWay, both;
@@ -53,6 +54,8 @@ public final class Biglietteria {
 	static final Map<Linea, Item> TICKETS = new EnumMap<>(Linea.class);
 	/** The terminal of the ferries and the hydrofoils, on the quay of Via Ammiraglio Staiti. */
 	private static final double PORT_X = -170, PORT_Z = 456;
+	/** The stations of Trapani and of Paceco. */
+	private static final double[][] STATIONS = {{466, 88}, {3235, 3007}};
 
 	/** What the screen of the machine shows: which line, the state of the day, its hours, the next departures, the prices. */
 	public record Vista(String line, String state, String hours, List<String> next, long oneWay, long both) implements CustomPacketPayload {
@@ -99,6 +102,11 @@ public final class Biglietteria {
 
 	/** Which line a machine sells: the one of the place it stands in. */
 	static Linea at(BlockPos pos) {
+		for (double[] s : STATIONS) {
+			if (Math.hypot(pos.getX() - s[0], pos.getZ() - s[1]) < 80) {
+				return Linea.TRENO;
+			}
+		}
 		return Math.hypot(pos.getX() - PORT_X, pos.getZ() - PORT_Z) < 120 ? Linea.EGADI : Linea.FUNIVIA;
 	}
 
@@ -122,6 +130,16 @@ public final class Biglietteria {
 			}
 			return new Vista(line.key(), state.name().toLowerCase(Locale.ROOT), hours == null ? "" : time(hours[0]) + " – " + time(hours[1]), next, line.oneWay, line.both);
 		}
+		if (line == Linea.TRENO) {
+			List<Double> leaving = it.trapanimafia.world.live.treno.Treni.departures(day);
+			for (double at : leaving) {
+				if (at > clock && next.size() < 3) {
+					next.add(time(CityCalendar.hour((long) at)));
+				}
+			}
+			String hours = time(CityCalendar.hour(leaving.getFirst().longValue())) + " – " + time(CityCalendar.hour(leaving.getLast().longValue()));
+			return new Vista(line.key(), next.isEmpty() ? "chiusa" : "aperta", hours, next, line.oneWay, line.both);
+		}
 		List<Viaggio> today = Navigazione.hydrofoils(day);
 		if (today.isEmpty()) {
 			return new Vista(line.key(), "vento", "", next, line.oneWay, line.both);
@@ -137,6 +155,14 @@ public final class Biglietteria {
 
 	/** Whether the player is near where the machines of a line are. */
 	private static boolean near(ServerPlayer p, Linea line) {
+		if (line == Linea.TRENO) {
+			for (double[] s : STATIONS) {
+				if (Math.hypot(p.getX() - s[0], p.getZ() - s[1]) < 90) {
+					return true;
+				}
+			}
+			return false;
+		}
 		if (line == Linea.EGADI) {
 			return Math.hypot(p.getX() - PORT_X, p.getZ() - PORT_Z) < 120;
 		}
@@ -149,11 +175,11 @@ public final class Biglietteria {
 		if (!near(p, line) || price <= 0) {
 			return;
 		}
-		if (!EconomyService.pay(p, price, "trapani_mafia.biglietto.spesa." + line.key(), line == Linea.FUNIVIA ? "Funivia Trapani-Erice" : "Aliscafi per le Egadi")) {
+		if (!EconomyService.pay(p, price, "trapani_mafia.biglietto.spesa." + line.key(), line == Linea.FUNIVIA ? "Funivia Trapani-Erice" : line == Linea.TRENO ? "Treni regionali" : "Aliscafi per le Egadi")) {
 			p.sendSystemMessage(Component.translatable("trapani_mafia.funivia.niente_soldi").withStyle(ChatFormatting.RED));
 			return;
 		}
-		ItemStack tickets = new ItemStack(TICKETS.get(line), line == Linea.FUNIVIA && both ? 2 : 1);
+		ItemStack tickets = new ItemStack(TICKETS.get(line), line != Linea.EGADI && both ? 2 : 1);
 		if (!p.getInventory().add(tickets)) {
 			p.drop(tickets, false, net.minecraft.util.Prediction.SERVER_ONLY);
 		}

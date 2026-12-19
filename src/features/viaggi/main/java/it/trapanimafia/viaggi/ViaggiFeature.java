@@ -28,6 +28,7 @@ import java.util.Map;
 public final class ViaggiFeature implements ModInitializer {
 	public static final EntityType<CabinaEntity> CABINA;
 	public static final EntityType<AliscafoEntity> ALISCAFO;
+	public static final EntityType<TrenoEntity> TRENO;
 
 	static {
 		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("cabina_funivia"));
@@ -36,11 +37,15 @@ public final class ViaggiFeature implements ModInitializer {
 		ResourceKey<EntityType<?>> deck = ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("ponte_aliscafo"));
 		ALISCAFO = Registry.register(BuiltInRegistries.ENTITY_TYPE, deck, EntityType.Builder.<AliscafoEntity>of(AliscafoEntity::new, MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune()
 				.sized(4f, 1f).clientTrackingRange(12).noUpdateInterval().build(deck));
+		ResourceKey<EntityType<?>> train = ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("carrozza_treno"));
+		TRENO = Registry.register(BuiltInRegistries.ENTITY_TYPE, train, EntityType.Builder.<TrenoEntity>of(TrenoEntity::new, MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune()
+				.sized(3f, 2f).clientTrackingRange(12).noUpdateInterval().build(train));
 	}
 
 	/** The cabins one can get into now, by their ride; the hydrofoils, by their trip. */
 	private static final Map<Long, CabinaEntity> OPEN = new HashMap<>();
 	private static final Map<Long, AliscafoEntity> DECKS = new HashMap<>();
+	private static final Map<Long, TrenoEntity> CARS = new HashMap<>();
 
 	@Override
 	public void onInitialize() {
@@ -50,6 +55,7 @@ public final class ViaggiFeature implements ModInitializer {
 		for (String island : Gite.ISLANDS) {
 			TrapaniItems.register("cartolina_" + island, Item::new, new Item.Properties().stacksTo(16));
 		}
+		TrapaniItems.register("cartolina_" + Gite.MARSALA, Item::new, new Item.Properties().stacksTo(16));
 		Biglietteria.register();
 		Gite.register();
 		// the newspaper of the town knows when the cableway does not run, and when it opens again
@@ -62,13 +68,37 @@ public final class ViaggiFeature implements ModInitializer {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 5 == 2) {
 				cabins(level);
 				hydrofoils(level);
+				trains(level);
 			}
 		});
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
 			OPEN.clear();
 			DECKS.clear();
+			CARS.clear();
 			Gite.clear();
 		});
+	}
+
+	/** Puts the front car of a train that stands at a platform, when a player is near it. */
+	private static void trains(ServerLevel level) {
+		CARS.values().removeIf(TrenoEntity::isRemoved);
+		double clock = level.getOverworldClockTime();
+		for (it.trapanimafia.world.live.treno.Treni.Treno t : it.trapanimafia.world.live.treno.Treni.at(clock)) {
+			if (!it.trapanimafia.world.live.treno.Treni.standing(t) || CARS.containsKey(t.run())) {
+				continue;
+			}
+			double[] c = t.car(0);
+			if (level.getNearestPlayer(c[0], c[1], c[2], 48, false) == null) {
+				continue;
+			}
+			TrenoEntity car = new TrenoEntity(TRENO, level);
+			car.setRun(t.run());
+			car.setPos(c[0], c[1] + 1.125, c[2]);
+			car.setYRot((float) c[3]);
+			if (level.addFreshEntity(car)) {
+				CARS.put(t.run(), car);
+			}
+		}
 	}
 
 	/** Puts the deck of a hydrofoil that lies at its berth, when a player is near the piers. */

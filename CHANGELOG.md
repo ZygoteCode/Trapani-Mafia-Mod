@@ -2,6 +2,11 @@
 
 ## 0.11.0 — in corso
 
+### Il treno per Paceco e Marsala (fase 9 [18])
+- **Un treno regionale di due carrozze**, inventato nei colori, corre sui binari della mappa da Trapani a Paceco e prosegue verso Marsala finché la foschia non lo prende. Il binario è uno: i treni si incrociano a Paceco, dove ce ne sono due. Tre corse al giorno: con un orologio settantadue volte più veloce del giorno, di più non si incrocerebbero.
+- **Si sale** con il biglietto della macchinetta nell'atrio della stazione (prezzo indicativo) mentre il treno è fermo al binario; si scende a Paceco o a Trapani. Chi resta a bordo dopo Paceco passa la giornata a **Marsala**, raccontata su una cartolina dello Stagnone, e torna con il treno della sera.
+- Si sente la tromba quando parte e il treno che passa. `Ferrovia`, `Treni`, `TreniRenderer`, `TrenoEntity`, `tools/gen_treno.py`. `TreniTest`.
+
 ### Gli aliscafi per le Egadi (fase 9 [2])
 - **Sette aliscafi al giorno** entrano in porto e ne escono, tra il terzo e il quarto pontile: arrivano di poppa, ripartono di prua, corrono sulle ali appena fuori e spariscono verso Favignana. La notte la passano alle isole, come quelli veri. Con il maestrale non partono.
 - **Il biglietto** si compra alla macchinetta del terminal di Via Ammiraglio Staiti: la gita in giornata, andata e ritorno (prezzo indicativo). Si sale sul ponte di poppa mentre l'aliscafo è ormeggiato.

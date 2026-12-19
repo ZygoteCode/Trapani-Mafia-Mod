@@ -299,6 +299,32 @@ def vento_quota_1():
     return breath + whistle
 
 
+# ---------------------------------------------------------------- the regional train
+
+@sound("world", group="treno_tromba")
+def treno_tromba_1():
+    """The two tones of the horn of a diesel unit as it leaves a platform: high, then low."""
+    high = band(horn(660, 0.55, 101, (1.0, 1.006)), 300, 6000)
+    low = band(horn(494, 0.8, 102, (1.0, 1.004)), 250, 5000)
+    return room(at(1.8, (0, high), (0.62, low)), 1.8, 0.35, 103)
+
+
+@sound("world", group="treno_passa")
+def treno_passa_1():
+    """A train that goes by: the engines that swell and fade, the beat of the wheels on the joints of the rails, two at a time."""
+    t = time(5.0)
+    swell = np.exp(-((t - 2.2) / 1.1) ** 2)
+    engine = band(noise(len(t), 104), 60, 420) * swell + 0.4 * np.sin(2 * np.pi * 72 * t) * swell
+    out = engine * 0.8
+    for k in range(10):
+        hit = time(0.12)
+        clack = band(noise(len(hit), 105 + k), 200, 2600) * np.exp(-hit / 0.02) + np.sin(2 * np.pi * 140 * hit) * np.exp(-hit / 0.03)
+        for start in (0.9 + k * 0.32, 0.98 + k * 0.32):
+            i = int(start * RATE)
+            out[i:i + len(clack)] += clack[:max(0, len(out) - i)] * 0.6 * math.exp(-((start - 2.2) / 1.2) ** 2)
+    return room(out, 5.0, 0.2, 106)
+
+
 # ---------------------------------------------------------------- writing
 
 def pack(name, x, path):
@@ -329,7 +355,7 @@ def table():
 
 
 # from how far one hears it, in blocks, when it is more than sixteen
-REACH = {"funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
+REACH = {"treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
 
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(MADE)

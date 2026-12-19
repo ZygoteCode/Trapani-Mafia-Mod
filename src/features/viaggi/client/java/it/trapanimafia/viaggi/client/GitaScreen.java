@@ -54,7 +54,9 @@ public final class GitaScreen extends Screen {
 		}
 		Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(SoundEvents.BOOK_PAGE_TURN.value()), 1f, 0.6f));
 		if (k < 3) {
-			island = Gite.ISLANDS.get(k);
+			if (!island.equals(Gite.MARSALA)) {
+				island = Gite.ISLANDS.get(k);
+			}
 		} else {
 			onClose();
 		}
@@ -93,7 +95,7 @@ public final class GitaScreen extends Screen {
 			y += 10;
 		}
 		int over = button(g.mouseX(), g.mouseY());
-		for (int k = 0; k < 3; k++) {
+		for (int k = 0; k < (island.equals(Gite.MARSALA) ? 0 : 3); k++) {
 			int x = left + 10 + k * 68, yy = top + 170;
 			boolean on = Gite.ISLANDS.get(k).equals(island);
 			g.fill(x, yy, x + 64, yy + 18, on ? SEA : k == over ? 0xFFB8C8DC : 0xFFDCE2EA);

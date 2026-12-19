@@ -71,7 +71,7 @@ Copertura verificata di tutto il territorio comunale, audit delle strade percorr
 ⏳ Quadrante della Luna, estate a Villa Margherita, cantiere della Colombaia [11, 13, 14].
 ✅ Funivia Trapani–Erice (v0.11.0) [1, 16]: la linea di OpenStreetMap con i suoi diciassette piloni, la fune che li scavalca, quarantasette cabine da otto posti che seguono l'orologio, le due stazioni con la ruota, il magazzino e la terrazza sulla piana; orari 2026, chiusa con il maestrale e per i lavori alla fune; biglietti alla macchinetta, si sale, si arriva o si chiudono gli occhi. Da guardare nel gioco.
 ✅ Aliscafi per le Egadi (v0.11.0) [2]: sette corse al giorno tra il bacino del terzo pontile e Favignana, nessuna con il maestrale; si sale con il biglietto sul ponte di poppa e, fuori dal porto, la giornata sull'isola scelta si racconta su una cartolina (salto di tempo dichiarato; le isole costruite restano nella fase 12). Da guardare nel gioco.
-⏳ Treni per Marsala [18].
+✅ Treni per Marsala (v0.11.0) [18]: la ferrovia della mappa da Trapani a Paceco e oltre, un binario solo con l'incrocio a Paceco, tre corse al giorno di un treno regionale inventato; si sale con il biglietto, si scende a Paceco o si prosegue per Marsala (giornata raccontata su una cartolina, come le Egadi). Da guardare nel gioco.
 ⏳ Paesaggio sonoro (sirene degli aliscafi, pale dei mulini, opera) e giornate di vento forte che fermano funivia, aliscafi e pescherecci [26, 27].
 ✅ "Trapani che non c'è più": app Storia con dieci schede e fonti (v0.4.0) [28].
 ⏳ Misiliscemi: cartelli di confine, Rilievo, Locogrande e Marausa indicati come altro comune [22].

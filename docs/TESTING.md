@@ -98,6 +98,7 @@
 | `SceneTest` | i racconti (NC-18): trenta domande intere in tre lingue, tre risposte diverse, la giusta non sempre allo stesso posto, la fonte; nessuna su fede, vittime o processi; un posto all'aperto per chi racconta |
 | `VisitorsTest` | chi viene da fuori e i tragitti (NC-22, NC-23): crocieristi a spasso, a tavola e poi via; turisti che tornano il giorno dopo con la stessa faccia; pendolari mai la domenica; un tragitto senza salti |
 | `LineaTest` | la funivia: le cabine ad almeno 3,2 blocchi dal suolo e sopra i tetti per tutta la linea, i piloni dove li ha OSM e alti tra 9 e 34 blocchi, nessuna cabina che salta o gira di colpo, le porte all'altezza dei marciapiedi, chiusa con il maestrale, aperta il lunedì dalle 14, le cabine del mattino che escono dal magazzino una alla volta |
+| `TreniTest` | la ferrovia della mappa, Paceco al suo posto, i binari senza gradini; mai due treni sullo stesso binario se non sui due di Paceco; nessun treno che salta; il primo treno fermo al binario di Trapani |
 | `BiglietteriaTest` | le macchinette: la funivia aperta o chiusa per vento, l'orario del giorno, le prossime cabine, i prezzi; gli aliscafi con la prima partenza alle 7:15 e fermi con il maestrale; quale linea vende una macchinetta secondo dove sta |
 | `HolyWeekTest` | la Pasqua di Meeus dal 1900 al 2299, il ciclo com'era senza l'opzione, il Venerdì Santo vero, il client che segue il server (NC-20) |
 | `FeatureDependenciesTest` | la regola di ARCHITECTURE.md: il codice comune di ogni feature nomina solo il core e le feature che la precedono negli entrypoint di `fabric.mod.json` |
@@ -190,6 +191,7 @@ Passi principali:
 65. **La nave da crociera** (fase 9 [9]), `TownAutotest`: nave disegnata, passerella al suo posto e gente in banchina (screenshot 149); la nave che entra in porto alle 6:54 vista dal Molo della Sanità (150); ci si offre come guida e il gruppo segue (151). Scritto, non ancora eseguito.
 66. **La funivia** (fase 9 [1, 16]), `FuniviaAutotest`: sul marciapiede della stazione di valle una cabina su cui salire e almeno quattro cabine disegnate (screenshot 160); si sale con il biglietto e dopo venti secondi si è più in alto (161); accovacciandosi ci si sveglia alla stazione di monte (162). Scritto, non ancora eseguito.
 67. **Gli aliscafi** (fase 9 [2]), `EgadiAutotest`: alle 8:45 un aliscafo ormeggiato su cui salire (screenshot 163); seduti sul ponte di poppa (164 in mare); fuori dal porto la giornata alle Egadi (165); di nuovo sul molo con la cartolina. Scritto, non ancora eseguito.
+68. **Il treno** (fase 9 [18]), `TrenoAutotest`: alle 5:45 il primo treno fermo al binario di Trapani (screenshot 166); si sale con il biglietto (167 in viaggio); si scende a Paceco (168). Scritto, non ancora eseguito.
 
 **Prove senza il gioco degli usi**: `UsiTest` (ogni pezzo esiste e ha un uso solo, ogni frase è scritta, i bidoni, gli orari promessi, le bacheche piene), `CucinaTest` (chi gira bene fa tre porzioni, chi corre o non bagna nessuna; le ricette si fanno con ciò che si vende in città), `CarteTest`, `BiliardoTest`, `RestituitiTest` (29 immobili veri per sei usi).
 

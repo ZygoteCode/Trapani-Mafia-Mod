@@ -191,6 +191,11 @@ final class Stazione extends Monument {
 	/** The hall as long as the front between the pavilions, the waiting room and the ticket office in them; the offices above. */
 	private void rooms(int x, int z, Column c) {
 		c.set(FIRST, SOLAIO).set(TOP, "minecraft:smooth_stone");
+		if (x == 462 && z == 80) {
+			// the ticket machine of the trains, against the front by the way in
+			c.set(1, "trapani_mafia:biglietteria_automatica[facing=east,part=0]").set(2, "trapani_mafia:biglietteria_automatica[facing=east,part=1]");
+			return;
+		}
 		if (head(x, z)) {
 			boolean across = z == 75 || z == 100, door = x == 465 || x == 466;
 			if (across) {

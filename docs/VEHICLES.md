@@ -74,6 +74,12 @@ Sette corse al giorno (`Navigazione.HYDROFOILS`, un orario del loro genere, non 
 
 Si sale con il biglietto della macchinetta del terminal (gita in giornata, prezzo indicativo) mentre l'aliscafo è ormeggiato: ci si siede sul ponte di poppa (`AliscafoEntity`, che segue l'orologio come le cabine della funivia). A 650 blocchi dal posto, fuori dal porto, si apre la giornata alle Egadi (`Gite`, `GitaScreen`): la cartolina dell'isola scelta e due righe dagli studi; tornando si è sul molo con la cartolina. Le isole non sono costruite: sono nella fase 12.
 
+## Il treno per Paceco e Marsala (v0.11.0, fase 9 [18])
+
+La linea è quella di OpenStreetMap («Ferrovia Trapani - Palermo (via Castelvetrano)»), dalla fine dei binari della stazione di Trapani fino al bordo della mappa: 10.970 blocchi, Paceco a 4.500 (`Ferrovia`). L'altezza dei binari è quella che il generatore dà alla strada, lisciata. Un treno regionale di due carrozze da 26 blocchi (`tools/gen_treno.py`) va a 2,2 blocchi al tick: da Trapani a Paceco in 2,4 ore dell'orologio della città. Il binario è uno, e i treni si incrociano solo a Paceco, dove ce ne sono due: un giro intero dura 5,5 ore, e le corse sono tre al giorno (`Treni`). Oltre Paceco il treno prosegue verso Marsala e sfuma nella foschia.
+
+Si sale con il biglietto della macchinetta della stazione (prezzo indicativo) mentre il treno è fermo; ci si siede nella prima carrozza (`TrenoEntity`) e si scende alla stazione dopo. Chi resta a bordo oltre Paceco passa la giornata a Marsala (`Gite`), raccontata su una cartolina; la città sarà costruita nella fase 12.
+
 ## Sorpasso (v0.3.0)
 
 Dietro un veicolo più lento, dopo poco meno di mezzo secondo, taxi e autobus di linea controllano la corsia opposta (accanto e più avanti): se è libera e non c'è una curva vicina passano gradualmente dall'altra parte, superano e rientrano a destra appena c'è spazio. Davanti a un pedone o in una via stretta con un veicolo che arriva aspettano come prima e, dopo due secondi, passano lentamente.
