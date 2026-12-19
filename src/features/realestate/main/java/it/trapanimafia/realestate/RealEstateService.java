@@ -412,6 +412,8 @@ public final class RealEstateService {
 						// in the Prefecture's white list: public works too, a tenth more (phase 13 [17])
 						income += income / 10;
 					}
+					// an employee at the counter: a quarter more, the wage paid (phase 16)
+					income += Dipendenti.payday(owner, e.getKey(), income);
 					EconomyService.earn(owner, income, true, "trapani_mafia.ledger.business_income", o.label());
 					reg = reg.with(e.getKey(), o.withTill(till));
 					owner.sendSystemMessage(Component.translatable("trapani_mafia.business.income", o.label(), Money.format(income))

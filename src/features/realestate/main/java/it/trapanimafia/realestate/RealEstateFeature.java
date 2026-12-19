@@ -37,6 +37,9 @@ public final class RealEstateFeature implements ModInitializer {
 	/** The blocks placed by players in a chunk of the city, packed positions (see {@link CityGuard}). */
 	static final AttachmentType<List<Long>> PLACED = AttachmentRegistry.create(TrapaniIds.id("posati"),
 			b -> b.persistent(com.mojang.serialization.Codec.LONG.listOf()));
+	/** Who works in which business of a player (see {@link Dipendenti}): business key -> resident. */
+	static final AttachmentType<Map<String, String>> EMPLOYEES = AttachmentRegistry.create(TrapaniIds.id("dipendenti"),
+			b -> b.persistent(com.mojang.serialization.Codec.unboundedMap(com.mojang.serialization.Codec.STRING, com.mojang.serialization.Codec.STRING)));
 	/** Who has the keys of whom (see {@link Ospiti}): owner -> guests. */
 	static final AttachmentType<Map<String, List<String>>> GUESTS = AttachmentRegistry.create(TrapaniIds.id("ospiti"),
 			b -> b.persistent(com.mojang.serialization.Codec.unboundedMap(com.mojang.serialization.Codec.STRING, com.mojang.serialization.Codec.STRING.listOf())));
@@ -142,6 +145,7 @@ public final class RealEstateFeature implements ModInitializer {
 		});
 
 		CityGuard.register();
+		Dipendenti.register();
 		// lots owned by a player are protected from everybody else
 		PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, blockEntity) -> {
 			if (!(player instanceof ServerPlayer sp) || level.dimension() != TrapaniWorld.LEVEL) {

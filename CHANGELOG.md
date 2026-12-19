@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **I dipendenti**: chi ha una bottega assume un disoccupato della città, che sta al banco; incassi più alti, lo stipendio ogni giorno.
 - **I mestieri a bottega**: apprendistato dal mastro, turni pagati, tre gradi con gli attrezzi numerati, il catalogo dei mestieri in un file di dati.
 - **La rimozione**: il mezzo lasciato un giorno in mezzo alla strada va in depositeria; si riprende pagando.
 - **I guasti da riparare**: tubature rotte per strada, la segnalazione al Comune con un clic, due operai che le riparano.

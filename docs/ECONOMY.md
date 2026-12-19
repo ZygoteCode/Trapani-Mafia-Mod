@@ -90,3 +90,7 @@ Il padrone di una casa o di una bottega dà le chiavi a un altro giocatore con `
 
 `CityGuard`: in città, in sopravvivenza, un giocatore rompe solo i blocchi messi da un giocatore (ogni blocco posato viene scritto nel suo chunk, e cancellato quando si rompe), quelli dei propri lotti o dei lotti di chi gli ha dato le chiavi, e quello che cresce (foglie, fiori, raccolti, germogli, erba). Il resto — mura, strade, palazzi, monumenti — resta come l'hanno fatto i dati: il gioco lo dice sopra la barra. Gli amministratori in creativa possono tutto. Si spegne con `gameplay.protectCity = false`.
 
+## I dipendenti (v0.11.0, fase 16)
+
+Chi possiede un'attività commerciale può parlare con un disoccupato della città (tra i 18 e i 60 anni, fuori dalle organizzazioni) e offrirgli il lavoro (`Dipendenti`): «Ti va di lavorare da me? Lo stipendio è € 25 al giorno, con il contratto». Da allora il dipendente sta al banco della bottega dal lunedì al sabato, dalle 9 alle 13 e dalle 16:30 alle 20; all'incasso giornaliero si aggiunge un quarto e si paga lo stipendio. Se i soldi non ci sono, il dipendente se ne va. Un dipendente per bottega, salvato nel mondo.
+
