@@ -6,7 +6,11 @@ Trapani Mafia Mod è una mod **Fabric** per **Minecraft Java Edition 26.4** che 
 
 > Organizzazioni, capi e fatti criminali del gioco sono inventati e satirici. La Sicilia non è la mafia: la mod mette in scena soprattutto la vita ordinaria di una città vera.
 
+**Indice:** [Stato del progetto](#stato-del-progetto-v0100-v0110-in-corso) · [Requisiti](#requisiti) · [Installazione](#installazione) · [Come si gioca](#come-si-gioca) · [Comandi](#comandi) · [Configurazione](#configurazione) · [Multiplayer](#multiplayer) · [Il repository](#il-repository) · [Compilazione](#compilazione) · [Sviluppo](#sviluppo) · [Documentazione](#documentazione) · [Crediti e licenze](#crediti-e-licenze)
+
 ## Stato del progetto (v0.10.0; v0.11.0 in corso)
+
+**Ultime aggiunte della v0.11.0** (fase 9 della [roadmap](docs/ROADMAP.md), «Trapani viva»): la Settimana Santa intera, con i venti gruppi dei Misteri sui percorsi ufficiali del 2025 e del 2026, le Madri Pietà, Santu Patri, Sant'Alberto e la Madonna di Trapani; l'anno del sale con il lavoro in salina; la marineria, con il pesce venduto al rientro delle barche e il fermo per il caro gasolio; gli autobus delle diciassette linee ATM con gli orari veri, le paline che li annunciano, il terminal e gli 8.074 stalli dei parcheggi; la nave da crociera che entra in porto e riparte, gli aerei di Birgi e la navetta; i dodici quartieri, ognuno con la sua gente, il lavoro con i numeri veri e i figli lontani che tornano ad agosto e a Natale. **In corso:** la funivia per Erice sulla linea vera (tre chilometri, diciassette piloni, quarantasette cabine), poi aliscafi e treno.
 
 La v0.2.0 è stata il **primo ciclo giocabile completo**. La v0.11.0, in corso, porta la mod in siciliano (con l'italiano a portata di mouse), i primi arredi e i primi personaggi fatti in Blockbench sulle misure vere (bar, mercato, facciate con balconi a petto d'oca, persiane, saracinesche e portoni, lampioni e panchine, Zu Gerlando Coppolone, il pescivendolo che abbannìa al Mercato del Pesce) e i primi pezzi di una Trapani più fedele: lampioni, balconi, persiane e panchine della città generata sono quelli nuovi, la città sta sul rilievo vero fino alla vetta di Erice, ogni casa è alta quanto è davvero e ha la facciata della sua epoca, le saline sono le vasche vere con i colori della salamoia e i mulini che girano al vento, il porto ha le sue navi e i pontili, Erice i suoi castelli e le sue mura, dietro la città si vedono le Egadi e Monte Cofano, le scale salgono in terrazza dentro il torrino, le vie che passano sotto le case si aprono negli archi, i muri hanno un varco davanti alle porte, e i cittadini portano coppola, giornale, sgombro o ventaglio secondo chi sono e cosa fanno. La v0.10.0 porta la provincia nel gioco: la lettera sigillata del capo per un gruppo della provincia (consegnarla, aprirla o portarla ai Carabinieri) e il caso «La rete» sulla bacheca per investigatori e giornalisti; la v0.9.0 porta le organizzazioni nella provincia: sette gruppi immaginari, autonomi, alleati di Trapani o in reti, con alleanze che cambiano, operazioni delle forze dell'ordine e notizie «Dalla provincia» (`/trapani provincia`); la v0.8.0 aveva aggiunto gli adesivi all'alba contro il pizzo, l'abbandono dei beni confiscati senza progetti e una correzione (mai attività reali tra i beni confiscati), e porta in roadmap la provincia di Trapani e lo Stato contro le mafie, con cinque nuovi studi; la v0.7.0 aveva aggiunto le Mura di Tramontana come bastione sul mare (camminamento con il parapetto, scogli, scalette), gli onomastici (auguri di persona e al telefono) e l'associazione antiracket che accompagna chi denuncia; la v0.6.0 aveva aggiunto l'orientamento in città (`/trapani vai` a una via con il civico, a una piazza o a un quartiere, e il riquadro del luogo sullo schermo); la v0.5.0 aveva aggiunto il commercio libero (comitato dei negozi che non pagano, vetrofanie, lenzuola ai balconi), i pescherecci all'alba, Sant'Alberto, il pranzo con la guantiera e i racconti della tonnara; la v0.4.0 aveva aggiunto la processione serale della Madonna, il bando del Comune per i beni confiscati con le proposte dei giocatori, il vento del giorno (scirocco e maestrale) e l'app Storia; la v0.3.0 aveva aggiunto la vita civile (beni confiscati con le fasi vere, 21 marzo, Memoria legata ai luoghi), la città più viva (autobus di linea, panchine, barche, mulini, orologio, campane) e gli studi su Trapani, cultura siciliana, mafia e antimafia in [docs/studi](docs/studi/). Le voci ✅ sono implementate e giocabili; quasi tutte sono esercitate dall'autotest nel client reale (vedi [reports/test-report.md](reports/test-report.md)). Non ancora coperti da test automatici: la missione «Il primo turno», il completamento del «Pranzo dalla mamma», i bancomat, le chiacchiere spontanee tra NPC, le app Contatti e Notizie.
 
@@ -14,7 +18,7 @@ La v0.2.0 è stata il **primo ciclo giocabile completo**. La v0.11.0, in corso, 
 |---|---|
 | Dimensione `trapani_mafia:trapani` generata dai dati OSM (edifici, lotti, strade, piazze, porto, mura, saline, mare) | ✅ giocabile |
 | Monumenti fatti a mano sul contorno vero (Torre di Ligny, Cattedrale, Purgatorio, Palazzo Senatorio, Colombaia, la Villa Margherita, i castelli e il Duomo di Erice, i mulini delle saline…): più di sessanta luoghi (v0.11.0) | 🟡 codice e prove fatti; da guardare nel gioco (vedi [docs/CITY_GENERATION.md](docs/CITY_GENERATION.md)) |
-| Censimento di 2.000 residenti persistenti (nomi, famiglie, lavori presso attività reali, case nei lotti reali, carattere) | ✅ |
+| Censimento di 3.600 residenti persistenti (nomi, famiglie, lavori presso attività reali, case nei lotti reali, carattere), dodici quartieri ognuno con le sue famiglie e i suoi mestieri, figli lontani che tornano (v0.11.0) | ✅ (quartieri e figli lontani: codice e prove fatti, da guardare nel gioco; vedi [docs/NPC_SIMULATION.md](docs/NPC_SIMULATION.md)) |
 | Routine siciliane (bar al mattino, controra, negozi 16:30–20, passeggiata serale, messa domenicale, pescatori all'alba) | ✅ |
 | **Orientarsi** (v0.11.0): app Guida con 55 mete e i negozi aperti adesso, mappa che si trascina e si ingrandisce, navigatore con i nomi veri delle vie («tra 30 m gira a destra in Via Torrearsa»), minimappa nell'angolo (tasto **M**) | 🟡 codice e prove fatti; da guardare nel gioco |
 | **La città vive da sola** (v0.11.0): finestre che si accendono la sera secondo le abitudini di chi ci abita, panni e persiane che seguono ore e vento, sedie davanti alle porte d'estate, il mercato del giovedì con 64 bancarelle, feste e mercatino di Natale, eventi del giorno (sciopero, lavori, concerto, crociera, mostra), chi racconta i luoghi con le fonti, turisti e pendolari | 🟡 codice e prove fatti; da guardare nel gioco (vedi [docs/EVENTS.md](docs/EVENTS.md)) |
@@ -50,7 +54,9 @@ La v0.2.0 è stata il **primo ciclo giocabile completo**. La v0.11.0, in corso, 
 | **Altezze e facciate vere** (v0.11.0): 26.156 edifici (erano 5.306), alti quanto li misurano il laser e la carta 1:2000; una grammatica di facciata per ogni epoca (palazzi con il piano nobile, i balconi a petto d'oca e il cornicione, Ottocento, condomini con tapparelle e balconi lunghi, case basse, Erice di pietra, i non finiti), cortili con il loro androne, finestre e portefinestre che si aprono, 38 pezzi nuovi fatti in Blockbench | 🟡 codice e prove fatti; da guardare nel gioco (vedi [docs/CITY_GENERATION.md](docs/CITY_GENERATION.md)) |
 | Le strade di Trapani (v0.11.0): selciato vero (lastre grigie, basole, ciottoli, riquadri di Erice, asfalto, marciapiedi), botteghe con le vetrine e le saracinesche dove OSM ha un'attività, portoni di noce dei palazzi, lanterne e panni stesi nei vicoli, serbatoi e antenne sulle terrazze | ✅ provati nell'autotest |
 | Lingua **Sicilianu** nel menu lingue del gioco: tutta l'interfaccia della mod in siciliano (941 voci), con l'italiano al passaggio del mouse, sotto il siciliano nel telefono (tasto **I**) e accanto nella scelta del ruolo; restano in italiano Memoria, atti giudiziari, avvisi e nomi propri; i menu di Minecraft passano in italiano invece che in inglese; i comandi hanno anche un nome siciliano (v0.11.0) | 🟡 da rivedere con parlanti trapanesi (vedi [docs/studi/SICILIANIZZAZIONE.md](docs/studi/SICILIANIZZAZIONE.md)) |
-| Eventi cittadini: Processione dei Misteri (astratta e rispettosa) per le vie reali del centro, fuochi della festa della Madonna sul porto | ✅ (vedi [docs/EVENTS.md](docs/EVENTS.md)) |
+| Eventi cittadini: i Misteri con i venti gruppi portati dai ceti sugli itinerari ufficiali, le Madri Pietà, Pasqua, Santu Patri al porto, Sant'Alberto, la Madonna di Trapani, i fuochi della festa; le immagini sacre non sono riprodotte (figure velate) | 🟡 codice e prove fatti (v0.11.0); da guardare nel gioco (vedi [docs/EVENTS.md](docs/EVENTS.md)) |
+| **Trapani viva** (v0.11.0, fase 9): il sale che cresce sulle aie e si lavora in salina; il pesce venduto al rientro delle barche e il fermo per il caro gasolio; diciassette linee di autobus con gli orari veri, paline, terminal, minibus del centro e parcheggi a strisce; la nave da crociera con la passerella, i turisti e il gioco della guida; gli aerei di Birgi | 🟡 codice e prove fatti; da guardare nel gioco (vedi [docs/VEHICLES.md](docs/VEHICLES.md), [docs/EVENTS.md](docs/EVENTS.md)) |
+| **Funivia per Erice** (v0.11.0): la linea vera di OpenStreetMap, 3 km e diciassette piloni, quarantasette cabine da otto posti, gli orari del 2026, ferma con il maestrale | ⏳ in corso: linea e orari fatti e provati (`LineaTest`); stazioni, cabine e biglietti da fare |
 | Memoria: schede documentarie sulle vittime innocenti delle mafie nel Trapanese, con fonti | ✅ (vedi [docs/EVENTS.md](docs/EVENTS.md)) |
 
 La roadmap completa è in [docs/ROADMAP.md](docs/ROADMAP.md). Gli studi da cui nascono le fasi 9-17 sono in [docs/studi](docs/studi/): Trapani, cultura siciliana, mafia e antimafia nel Trapanese, i comuni della provincia (agro ericino ed Egadi, sud-ovest, est e Valle del Belice), la storia della mafia e dell'antimafia nella provincia, lo Stato contro le mafie (istituzioni, processi, collaboratori e testimoni di giustizia), la fedeltà visiva di Trapani, il catalogo di arredi, oggetti e personaggi da fare in Blockbench, l'analisi completa della mod NapuliCraft (solo idee) e il piano per il siciliano dappertutto. Sono documenti interni di lavoro, con le fonti, non contenuti di gioco.
@@ -65,7 +71,7 @@ La roadmap completa è in [docs/ROADMAP.md](docs/ROADMAP.md). Gli studi da cui n
 ## Installazione
 
 1. Installa Fabric Loader per Minecraft 26.4.
-2. Copia `trapani-mafia-0.10.0.jar` (in `dist/`) e Fabric API nella cartella `mods`.
+2. Copia il jar della mod (compilalo con `.\gradlew.bat build`: lo trovi in `build/libs/`; i rilasci compilati stanno nella cartella locale `dist/`, che non è nel repository) e Fabric API nella cartella `mods`.
 3. Avvia il gioco, crea un mondo e digita `/trapani entra`.
 
 ## Come si gioca
@@ -168,6 +174,20 @@ I comandi per tutti hanno anche un **nome siciliano** (v0.11.0), in ogni lingua:
 
 Tutte le decisioni sono lato server (denaro, acquisti, missioni, relazioni). I dati personali (portafoglio, telefono, profilo, missioni) sono salvati con il giocatore e sincronizzati solo al proprietario. Dettagli in [docs/MULTIPLAYER.md](docs/MULTIPLAYER.md).
 
+## Il repository
+
+| Cartella | Che cosa c'è |
+|---|---|
+| `src/features/<feature>/` | il codice e le risorse di ogni funzionalità (`main`, `client`, `test`, `main/lang`, `main/resources`): core, arredi, world, food, residents, phone, personaggi, dialogue, economy, factions, missions, justice, investigation, vehicles, racket, realestate, events, civic, usi, memoria, interface. Una feature usa solo quelle che vengono prima di lei (`FeatureDependenciesTest`) |
+| `src/importer/` | l'importatore che costruisce i dati della città dall'estratto di OpenStreetMap, dal LiDAR, dalla carta tecnica e dalle impronte |
+| `tools/` | gli strumenti Python: texture disegnate pixel per pixel, modelli fatti con il Blockbench MCP, suoni costruiti da zero, anteprime delle strade e dei monumenti senza il gioco |
+| `art/blockbench/` | i progetti Blockbench di arredi, personaggi, veicoli, navi e vare |
+| `docs/` | come funziona ogni sistema, la roadmap, i test; `docs/studi/` gli studi con le fonti |
+| `reports/` | resoconti dei test e anteprime disegnate senza il gioco |
+| `city-data/atm/` | le linee degli autobus trascritte dagli orari ATM |
+
+**Non sono nel repository** i dati scaricati (estratto OpenStreetMap, modelli del terreno, LiDAR, carta tecnica 1:2000, impronte degli edifici), ognuno con la sua licenza: si riscaricano come spiega [docs/CITY_DATA_SOURCES.md](docs/CITY_DATA_SOURCES.md). I dati già elaborati che la mod usa (città, terreno, orizzonte) sono invece nelle risorse e bastano per compilare e giocare. Restano fuori anche build, mondi di prova e log.
+
 ## Compilazione
 
 ```powershell
@@ -177,7 +197,32 @@ Tutte le decisioni sono lato server (denaro, acquisti, missioni, relazioni). I d
 - `.\gradlew.bat test` — test unitari (JUnit 6)
 - `.\gradlew.bat runAutotestCity` — test d'integrazione automatico nel client vero (mondo nuovo, città, popolazione, dialogo, scelta ruolo, telefono, missione, acquisto); screenshot in `run/autotest-city/screenshots/`
 - `.\gradlew.bat importCity` — rigenera i dati della città dall'estratto OSM (vedi [docs/CITY_DATA_SOURCES.md](docs/CITY_DATA_SOURCES.md))
-- `python tools/gen_resident_skins.py`, `python tools/gen_item_textures.py` — rigenerano skin e texture
+- `.\gradlew.bat test --tests "*NomeTest"` — una classe di test sola, quella della cosa appena fatta
+- `python tools/gen_item_textures.py` e gli altri `tools/gen_*.py` — rigenerano texture, modelli e suoni (vedi sotto)
+
+## Sviluppo
+
+- **Modelli**: arredi, personaggi, veicoli, navi e vare si fanno con il Blockbench MCP (`tools/blockbench_mcp.py`, `tools/entita_bb.py`); i progetti stanno in `art/blockbench/`, le texture le disegna Python. `python -P -E tools/sync_arredi.py` registra gli arredi nella mod.
+- **Suoni**: `tools/gen_suoni.py` li costruisce da zero (numpy e ffmpeg), senza registrazioni di terzi.
+- **Anteprime senza il gioco**: `CityPreviewTest` scrive i blocchi di un pezzo di città e `tools/preview_strada.py` lo disegna da un punto di vista, di giorno o di notte; `MonumentsTest` e `tools/preview_monumenti.py` fanno lo stesso per i monumenti.
+- **Test**: i test JUnit girano senza Minecraft avviato; l'autotest nel client vero (`runAutotestCity`) si lancia quando serve guardare tutto insieme. Che cosa è provato e come: [docs/TESTING.md](docs/TESTING.md).
+- **Regole**: [CONTRIBUTING.md](CONTRIBUTING.md) e [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Contenuti: organizzazioni e capi solo inventati, nessun nome di autori di reati, rispetto per la religione e per le vittime, nessun marchio, la Sicilia non è la mafia.
+
+## Documentazione
+
+| Documento | Argomento |
+|---|---|
+| [ROADMAP](docs/ROADMAP.md) | le fasi, che cosa è fatto e che cosa manca |
+| [ARCHITECTURE](docs/ARCHITECTURE.md) | feature, dipendenze, servizi, dati persistenti |
+| [CITY_DATA_SOURCES](docs/CITY_DATA_SOURCES.md) · [CITY_GENERATION](docs/CITY_GENERATION.md) | da dove vengono i dati e come si costruisce la città |
+| [NPC_SIMULATION](docs/NPC_SIMULATION.md) | censimento, quartieri, routine, chi viene da fuori |
+| [EVENTS](docs/EVENTS.md) · [CIVIC](docs/CIVIC.md) | calendario, processioni, eventi del giorno, beni confiscati, Memoria |
+| [ECONOMY](docs/ECONOMY.md) · [FACTIONS](docs/FACTIONS.md) · [JUSTICE](docs/JUSTICE.md) | soldi, organizzazioni immaginarie, giustizia |
+| [VEHICLES](docs/VEHICLES.md) · [PHONE_SYSTEM](docs/PHONE_SYSTEM.md) · [USI](docs/USI.md) | mezzi e autobus, telefono, arredi che si usano |
+| [MULTIPLAYER](docs/MULTIPLAYER.md) · [PERFORMANCE](docs/PERFORMANCE.md) · [TESTING](docs/TESTING.md) | server, prestazioni, prove |
+| [studi](docs/studi/) | Trapani, cultura siciliana, mafia e antimafia, la provincia, lo Stato, la fedeltà visiva, il siciliano: documenti di lavoro con le fonti |
+| [CHANGELOG](CHANGELOG.md) | che cosa è cambiato, versione per versione |
+
 
 ## Crediti e licenze
 
