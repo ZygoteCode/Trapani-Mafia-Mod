@@ -31,6 +31,9 @@ import java.util.UUID;
  * clues in real places, an investigation board, an arrest or an article. See docs/JUSTICE.md.
  */
 public final class InvestigationFeature implements ModInitializer {
+	/** The journalist's inquiry in instalments (see {@link Inchiesta}). */
+	static final AttachmentType<Inchiesta.Data> INCHIESTA = AttachmentRegistry.create(TrapaniIds.id("inchiesta"),
+			b -> b.persistent(Inchiesta.Data.CODEC).copyOnDeath());
 	public static final AttachmentType<InvestigationData> INVESTIGATION = AttachmentRegistry.create(TrapaniIds.id("investigation"),
 			b -> b.persistent(InvestigationData.CODEC).copyOnDeath().syncWith(InvestigationData.STREAM_CODEC, AttachmentSyncPredicate.targetOnly()));
 
@@ -56,6 +59,7 @@ public final class InvestigationFeature implements ModInitializer {
 		ServerPlayNetworking.registerGlobalReceiver(Accuse.TYPE,
 				(payload, context) -> InvestigationService.accuse(context.player(), payload.caseId(), payload.suspectId()));
 		DialogueOptions.register(new InvestigationOptions());
+		Inchiesta.register();
 		MissionsFeature.registerTicker(InvestigationService.MISSION, InvestigationService::tick);
 
 		// journalists get their first story soon after choosing the role; officers after their first shift

@@ -32,6 +32,8 @@ public final class OurPlaces {
 	private static final List<Wish> WISHES = List.of(
 			new Wish(Trade.NEWSROOM, "Gazzetta della Falce", -150, 50),
 			new Wish(Trade.ANTIRACKET, "Sportello Antiracket", 120, 230),
+			// the neighbourhood radio of the game (phase 10 [12]), in the new town
+			new Wish(Trade.NEWSROOM, "Radio Tramontana", 760, 260),
 			new Wish(Trade.CLUB, CLUB, -420, 150), new Wish(Trade.CLUB, CLUB, 40, 190), new Wish(Trade.CLUB, CLUB, 640, -160),
 			new Wish(Trade.CLUB, CLUB, 1500, -560), new Wish(Trade.CLUB, CLUB, 2650, -620), new Wish(Trade.CLUB, CLUB, 3825, 4120),
 			new Wish(Trade.CLUB, CLUB, 6530, -2095));

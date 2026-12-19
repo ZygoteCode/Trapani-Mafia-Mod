@@ -93,6 +93,10 @@ Sotto l'amministratore giudiziario l'impianto perde gli ordini per un **boicotta
 
 Alla fine di un ciclo con cinque ordini gli ex dipendenti fondano la **Cooperativa Falce Nuova**: l'impianto passa al riciclo degli inerti da demolizione (il carico costa € 60: ghiaia e pietrame di recupero), la targa cambia, la Gazzetta della Falce lo racconta. Un ciclo che non regge è raccontato anche lui, e il boicottaggio continua. Al giocatore nessun premio in denaro (`Impresa`).
 
+## Radio Tramontana (v0.11.0)
+
+La radio di quartiere del gioco, inventata (sul modello delle radio libere che facevano cronaca e satira sui capi), ha uno studio al piano terra di una casa della città nuova (`OurPlaces`). Due giovani conduttori sono in onda ogni sera dalle 18 alle 20; chi passa davanti alla porta sente pezzi del programma. Il giocatore può andare in onda una volta al giorno: la satira colpisce l'organizzazione del quartiere (i capi sono inventati, piccoli e ridicoli) ed è sempre seguita da una **contro-voce** (il comitato, lo sportello antiracket, il doposcuola). Ogni giorno in onda nell'ultima settimana rende i commercianti più coraggiosi: il 6% in più rifiuta la busta, fino al 30% (`Coraggio`). Dal secondo giorno della settimana c'è un rischio: una scritta sulla saracinesca, o l'antenna danneggiata (due giorni senza programma, finché una colletta da € 40 non la ripara). Mai violenza mostrata (`Radio`).
+
 ## Il programma di protezione (v0.11.0)
 
 Un commerciante su tre che **conferma la denuncia** in tribunale parte la mattina dopo con tutta la famiglia, con il programma di protezione: per un ciclo intero non è in città, il suo numero «non è raggiungibile», la bottega resta chiusa, il giornale lo racconta. Un ciclo dopo torna, e l'associazione chiede a tutti di andare a salutarlo. Nessun premio per il giocatore: è il prezzo che paga chi ha testimoniato (`Protezione`, `Assenti`).

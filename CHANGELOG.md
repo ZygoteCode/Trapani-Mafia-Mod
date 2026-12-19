@@ -7,6 +7,8 @@
 - **Il campo di volontariato** sulla tenuta confiscata nell'uliveto a est della città: grano a giugno, olive a novembre, la cooperativa «Terra Ritrovata»; si lavora una mattina e si riceve il grazie, non soldi.
 - **Testimoni protetti**: chi ha testimoniato può dover partire con la famiglia per un ciclo; il suo numero non risponde, poi torna.
 - **L'impresa confiscata che resiste**: la Calcestruzzi Falce Nuova (inventata) sulla Strada Mazara-Erice perde ordini per un boicottaggio silenzioso; con cinque ordini in un ciclo (carichi comprati, muratori convinti, il Comune) gli ex dipendenti fondano la cooperativa e l'impianto passa al riciclo.
+- **L'inchiesta in tre puntate** per i giornalisti: atti pubblici e due conferme prima di pubblicare, querela temeraria, pubblicità ritirata, colleghi che rilanciano, e alla fine la Prefettura.
+- **Radio Tramontana**, la radio di quartiere: satira sui capi inventati con la contro-voce, il giocatore in diretta, i commercianti più coraggiosi per una settimana, l'antenna da riparare con la colletta.
 - **Collaboratori di giustizia** con le regole del programma: verbale entro tre giorni, lontano dalle vecchie strade, niente nuovi reati; chi mente perde i benefici.
 
 ### Tutele dei contenuti (fase 10)

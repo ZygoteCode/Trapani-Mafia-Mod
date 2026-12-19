@@ -100,6 +100,18 @@ Dopo due casi chiusi, una volta a settimana la mattina può arrivare un caso **�
 - **Esito giusto**: per le forze dell'ordine € 500, giustizia +15 e un'**operazione della DDA** che indebolisce tutti i membri (una rete troppo debole si scioglie); per i giornalisti € 400, reputazione cittadina +5 e un'inchiesta che fa calare la fiducia tra i membri (−20), che così possono lasciare la rete. La Gazzetta della Falce lo racconta in prima pagina, con una voce civica accanto.
 - **Esito sbagliato**: la DDA rimanda indietro l'informativa (giustizia −5), o il giornale paga € 200 per diffamazione (reputazione cittadina −5).
 
+## L'inchiesta in tre puntate (v0.11.0)
+
+Per chi ha il ruolo di giornalista, un collega della Gazzetta della Falce (un giornalista della città) propone un'inchiesta su un **appalto immaginario** vinto da una ditta inventata, prestanome di un'organizzazione del gioco: la manutenzione delle scuole (Edilcoppola Srl), la raccolta dei rifiuti (Cannolo Servizi Ambientali), il parcheggio di scambio (Ventilatori & Figli Costruzioni), le mense scolastiche (Bustarella Ristorazione). Tre puntate (`Inchiesta`):
+
+| Puntata | L'atto pubblico (da un impiegato) | Chi conferma |
+|---|---|---|
+| 1 | all'albo pretorio: la gara con un solo concorrente | muratori e operai |
+| 2 | alla Camera di Commercio: i subappalti a tre ditte con la stessa sede | commercianti, artigiani, autisti |
+| 3 | in archivio: il collaudo firmato da un tecnico in ferie | insegnanti, chi sta a casa |
+
+Una fonte conferma se ha simpatia almeno 20 o fiducia almeno 10; senza **l'atto e due conferme** la puntata non esce. Ogni puntata è pagata € 150 e fa il titolo del giornale. I rischi: dopo la prima, telefonate anonime; dopo la seconda, una **querela temeraria** della ditta, che tiene ferma la puntata dopo per sei giorni (due con un avvocato, € 300), e gli inserzionisti che ritirano la pubblicità (la puntata dopo è pagata la metà), a meno che la città si fidi del giornalista (reputazione cittadina almeno 25): allora i colleghi rilanciano. Dopo la terza la **Prefettura** chiede al Comune gli atti dell'appalto.
+
 ## Il collaboratore di giustizia (v0.11.0)
 
 Chi collabora in udienza ha la pena ridotta di due terzi, esce dall'organizzazione ed entra nel **programma di protezione**, con le sue regole (`Programma`):

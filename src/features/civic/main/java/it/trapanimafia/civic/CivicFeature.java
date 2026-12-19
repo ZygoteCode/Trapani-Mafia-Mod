@@ -58,6 +58,16 @@ public final class CivicFeature implements ModInitializer {
 	/** The register of the committee of free trade (see {@link Committee}). */
 	static final AttachmentType<Committee.Data> COMMITTEE = AttachmentRegistry.create(TrapaniIds.id("committee"),
 			b -> b.persistent(Committee.Data.CODEC));
+	/** The register of the neighbourhood radio (see {@link Radio}). */
+	static final AttachmentType<Radio.Data> RADIO = AttachmentRegistry.create(TrapaniIds.id("radio"),
+			b -> b.persistent(Radio.Data.CODEC));
+	private static volatile MinecraftServer running;
+
+	/** The server running now, or null. */
+	static MinecraftServer server() {
+		return running;
+	}
+
 	/** The register of the confiscated concrete works (see {@link Impresa}). */
 	static final AttachmentType<Impresa.Data> IMPRESA = AttachmentRegistry.create(TrapaniIds.id("impresa"),
 			b -> b.persistent(Impresa.Data.CODEC));
@@ -292,6 +302,7 @@ public final class CivicFeature implements ModInitializer {
 					CasaComune.tick(server, data(server), RoutinePlanner.day(city.getOverworldClockTime()), RoutinePlanner.hour(city.getOverworldClockTime()));
 					Committee.stickers(city);
 					Impresa.tick(server);
+					Radio.tick(city);
 					Committee.takeSheetsDown(city);
 					Antiracket.tick(server);
 					Stickers.tick(server);
@@ -306,6 +317,9 @@ public final class CivicFeature implements ModInitializer {
 		Campo.register();
 		Protezione.register();
 		Impresa.register();
+		Radio.register();
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(server -> running = server);
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(server -> running = null);
 		// a confiscated building that is now a post of the municipal police: the patrols come round sooner (docs/studi/MAFIA_E_ANTIMAFIA.md, 6.3)
 		it.trapanimafia.core.Presidi.near = (x, z) -> presidio(x, z);
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(server -> {

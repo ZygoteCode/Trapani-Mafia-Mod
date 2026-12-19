@@ -285,7 +285,9 @@ public final class RacketService {
 		// a shop of the neighbourhood committee never pays (its sticker is on the door)
 		boolean committee = shop.work().hasPlace() && it.trapanimafia.core.ShopCommittee.member(shop.work().poiRef());
 		boolean refuses = committee || rel.memories.contains("comitato") || traits.contains("ONESTO") || traits.contains("TESTARDO")
-				|| (traits.contains("IRACONDO") && p.getRandom().nextBoolean());
+				|| (traits.contains("IRACONDO") && p.getRandom().nextBoolean())
+				// the radio that laughs at the bosses makes the shopkeepers bolder
+				|| p.getRandom().nextInt(100) < it.trapanimafia.core.Coraggio.radio.getAsInt();
 		if (refuses) {
 			rel.remember("comitato");
 			rel.changeAffinity(-30);
