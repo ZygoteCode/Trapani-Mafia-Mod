@@ -29,6 +29,8 @@ public final class DialogueFeature implements ModInitializer {
 		PayloadTypeRegistry.serverboundPlay().register(DialoguePayloads.Choice.TYPE, DialoguePayloads.Choice.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(DialoguePayloads.Choice.TYPE,
 				(payload, context) -> Conversation.choose(context.player(), payload.entityId(), payload.option()));
+		PayloadTypeRegistry.serverboundPlay().register(DialoguePayloads.Ask.TYPE, DialoguePayloads.Ask.CODEC);
+		ServerPlayNetworking.registerGlobalReceiver(DialoguePayloads.Ask.TYPE, (payload, context) -> Chiedi.ask(context.player(), payload.entityId(), payload.text()));
 
 		DialogueOptions.register(new CoreOptions());
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_LEVEL_TICK.register(level -> {

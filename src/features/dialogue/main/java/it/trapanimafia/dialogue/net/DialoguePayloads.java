@@ -68,6 +68,23 @@ public final class DialoguePayloads {
 	}
 
 	/** Client -> server: the player picked an option. */
+	/** Client -> server: a question written freely to the citizen (phase 16, «Chiedi in siciliano»). */
+	public record Ask(int entityId, String text) implements CustomPacketPayload {
+		public static final int MAX = 120;
+		public static final Type<Ask> TYPE = new Type<>(TrapaniIds.id("dialogue_ask"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, Ask> CODEC = StreamCodec.of(
+				(buf, c) -> {
+					buf.writeVarInt(c.entityId);
+					buf.writeUtf(c.text.length() > MAX ? c.text.substring(0, MAX) : c.text, MAX);
+				},
+				buf -> new Ask(buf.readVarInt(), buf.readUtf(MAX)));
+
+		@Override
+		public Type<Ask> type() {
+			return TYPE;
+		}
+	}
+
 	public record Choice(int entityId, String option) implements CustomPacketPayload {
 		public static final Type<Choice> TYPE = new Type<>(TrapaniIds.id("dialogue_choice"));
 		public static final StreamCodec<RegistryFriendlyByteBuf, Choice> CODEC = StreamCodec.of(

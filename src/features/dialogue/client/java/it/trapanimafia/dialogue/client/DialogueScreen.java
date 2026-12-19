@@ -67,7 +67,7 @@ public final class DialogueScreen extends Screen {
 		int columns = buttons > 1 && header + buttons * 22 + 10 > height - 16 ? 2 : 1;
 		int rows = (buttons + columns - 1) / columns;
 		panelW = columns == 1 ? PANEL_W : Math.max(PANEL_W, Math.min(width - 16, 560));
-		panelH = header + rows * 22 + 10;
+		panelH = header + rows * 22 + 10 + 26; // and the line to ask freely
 		left = (width - panelW) / 2;
 		top = Math.max(8, (height - panelH) / 2);
 		int colW = (panelW - 24 - (columns - 1) * 6) / columns;
@@ -79,6 +79,23 @@ public final class DialogueScreen extends Screen {
 			addRenderableWidget(it.trapanimafia.client.Talianu.tip(Button.builder(opt.label(), b -> choose(id))
 					.bounds(left + 12 + col * (colW + 6), top + header + row * 22, colW, 20).build()));
 			i++;
+		}
+		// «Chiedi in siciliano» (phase 16): a question written freely, matched with the options on the server
+		int askY = top + panelH - 30;
+		ask = new net.minecraft.client.gui.components.EditBox(font, left + 12, askY, panelW - 24 - 64, 20, Component.translatable("trapani_mafia.dialogue.chiedi"));
+		ask.setMaxLength(DialoguePayloads.Ask.MAX);
+		ask.setHint(Component.translatable("trapani_mafia.dialogue.chiedi.hint"));
+		addRenderableWidget(ask);
+		addRenderableWidget(Button.builder(Component.translatable("trapani_mafia.dialogue.chiedi"), b -> askNow())
+				.bounds(left + panelW - 12 - 60, askY, 60, 20).build());
+	}
+
+	private net.minecraft.client.gui.components.EditBox ask;
+
+	private void askNow() {
+		if (ask != null && !ask.getValue().isBlank() && ClientPlayNetworking.canSend(DialoguePayloads.Ask.TYPE)) {
+			ClientPlayNetworking.send(new DialoguePayloads.Ask(view.entityId(), ask.getValue()));
+			ask.setValue("");
 		}
 	}
 

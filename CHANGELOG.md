@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **Chiedi in siciliano**: nel dialogo si scrive una domanda libera (siciliano, italiano o inglese) e il cittadino risponde a quella che capisce, senza IA.
 - **La lista della spesa**: ai fornelli, se manca qualcosa per una ricetta, la lista arriva sul telefono con i negozi dove comprarlo.
 - **Chiavi e campanello**: si danno le chiavi di casa agli altri giocatori; chi non le ha suona il campanello.
 - **Il caldo e l'ambulatorio**: la controra d'estate stanca chi sta al sole, la granita rinfresca; medici e infermieri curano con il ticket.

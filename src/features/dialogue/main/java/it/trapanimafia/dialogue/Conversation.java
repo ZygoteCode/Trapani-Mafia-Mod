@@ -28,7 +28,7 @@ import java.util.Optional;
  * Server-side conversation logic between a player and a citizen, NPC reactions and NPC-to-NPC chats.
  */
 public final class Conversation {
-	private static final double MAX_DISTANCE_SQ = 8 * 8;
+	static final double MAX_DISTANCE_SQ = 8 * 8;
 
 	private Conversation() {
 	}
