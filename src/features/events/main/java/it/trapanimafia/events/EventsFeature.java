@@ -67,9 +67,6 @@ public final class EventsFeature implements ModInitializer {
 			it.trapanimafia.core.TrapaniIds.id("primi_passi"), b -> b.persistent(com.mojang.serialization.Codec.STRING.listOf()).copyOnDeath()
 					.syncWith(net.minecraft.network.codec.ByteBufCodecs.STRING_UTF8.apply(net.minecraft.network.codec.ByteBufCodecs.list()),
 							net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate.targetOnly()));
-	/** The mother of each player, chosen once (see {@link Mamma}). */
-	static final net.fabricmc.fabric.api.attachment.v1.AttachmentType<String> MAMMA = net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry.create(
-			it.trapanimafia.core.TrapaniIds.id("mamma"), b -> b.persistent(com.mojang.serialization.Codec.STRING).copyOnDeath());
 	/** Who died, the notices, who brought the cunsolo (see {@link Lutto}). */
 	static final net.fabricmc.fabric.api.attachment.v1.AttachmentType<Lutto.Data> LUTTO = net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry.create(
 			it.trapanimafia.core.TrapaniIds.id("lutto"), b -> b.persistent(Lutto.Data.CODEC));

@@ -1,17 +1,15 @@
 package it.trapanimafia.events;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.factions.FactionsFeature;
 import it.trapanimafia.food.FoodFeature;
 import it.trapanimafia.justice.JusticeService;
 import it.trapanimafia.phone.PhoneService;
 import it.trapanimafia.residents.ResidentsFeature;
-import it.trapanimafia.residents.model.Census;
-import it.trapanimafia.residents.model.Profession;
 import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.world.CityLocator;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.TrapaniWorld;
-import it.trapanimafia.world.gen.CityHash;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.ChatFormatting;
@@ -25,14 +23,12 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.item.ItemStack;
 
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
 /**
- * The mother's call (phase 16 [NC-63]): every player has a mother in town, a woman of a household who is no longer young, chosen once and in the phone as
- * «Mamma». On Sunday mornings she calls: lunch at two, at her place. A bar counts down the time; who comes in time eats the busiate with the pesto and goes
+ * The mother's call (phase 16 [NC-63]): the mother of the family every player has in town since the choice of the role (FactionsFeature). On Sunday mornings she calls: lunch at two, at her place. A bar counts down the time; who comes in time eats the busiate with the pesto and goes
  * away with the cannoli, who comes late eats it cold, who does not come hears about it.
  */
 final class Mamma {
@@ -54,33 +50,14 @@ final class Mamma {
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> end(handler.player.getUUID()));
 	}
 
-	/** Who may be a mother: a woman of fifty to seventy-five who keeps a house, or retired, and has nothing to do with the organisations. */
-	static boolean mayBe(Resident r) {
-		int age = r.identity().age();
-		return r.alive && r.identity().female() && age >= 50 && age <= 75 && r.faction.isEmpty()
-				&& (r.profession() == Profession.CASALINGO || r.profession() == Profession.PENSIONATO);
-	}
-
-	/** The mother of a player: always the same, from the hash of the player and of the woman. */
-	static Resident choose(Census census, UUID player) {
-		return census.residents().stream().filter(Mamma::mayBe)
-				.min(Comparator.comparingLong((Resident r) -> CityHash.mix(r.id().getLeastSignificantBits() ^ player.getMostSignificantBits())))
-				.orElse(null);
-	}
-
+	/** The mother of a player: the one of the family given at the choice of the role (FactionsFeature), alive. Null before the choice. */
 	private static Resident mother(ServerPlayer p) {
-		String id = p.getAttached(EventsFeature.MAMMA);
-		if (id != null) {
-			Resident r = ResidentsFeature.resident(UUID.fromString(id));
-			return r != null && r.alive ? r : null;
+		var family = FactionsFeature.profile(p).family();
+		if (family.isEmpty()) {
+			return null;
 		}
-		Census census = ResidentsFeature.census();
-		Resident pick = census == null ? null : choose(census, p.getUUID());
-		if (pick != null) {
-			p.setAttached(EventsFeature.MAMMA, pick.id().toString());
-			PhoneService.addContact(p, pick.id().toString(), "Mamma", "trapani_mafia.mamma.contatto");
-		}
-		return pick;
+		Resident r = ResidentsFeature.resident(family.getFirst());
+		return r != null && r.alive ? r : null;
 	}
 
 	private static void end(UUID player) {
@@ -111,7 +88,7 @@ final class Mamma {
 				}
 				CityRepository.Loaded data = CityRepository.get();
 				CityLocator.StreetHit street = data == null ? null : CityLocator.nearestStreet(data, m.home().doorX() + 0.5, m.home().doorZ() + 0.5, 40);
-				PhoneService.notify(p, Component.literal("Mamma"), "mamma", Component.translatable("trapani_mafia.mamma.chiamata", street == null ? "" : street.name()));
+				PhoneService.notify(p, Component.translatable("trapani_mafia.family.mother", m.identity().firstName()), "mamma", Component.translatable("trapani_mafia.mamma.chiamata", street == null ? "" : street.name()));
 				bar = new ServerBossEvent(UUID.randomUUID(), Component.translatable("trapani_mafia.mamma.barra"), BossEvent.BossBarColor.YELLOW, BossEvent.BossBarOverlay.NOTCHED_10);
 				bar.addPlayer(p);
 				BARS.put(id, bar);
@@ -142,7 +119,7 @@ final class Mamma {
 				end(id);
 				m.relation(id).changeAffinity(-2);
 				ResidentsFeature.markDirty();
-				PhoneService.notify(p, Component.literal("Mamma"), "mamma", Component.translatable("trapani_mafia.mamma.mancato"));
+				PhoneService.notify(p, Component.translatable("trapani_mafia.family.mother", m.identity().firstName()), "mamma", Component.translatable("trapani_mafia.mamma.mancato"));
 			}
 		}
 	}

@@ -64,10 +64,10 @@ public final class PrimiPassi {
 		return p.getStats().getValue(Stats.ITEM_USED.get(item)) > 0;
 	}
 
-	/** Somebody of the town introduced: a resident among the contacts, the mother apart. */
+	/** Somebody of the town introduced: a resident among the contacts, the family apart. */
 	private static boolean introduced(ServerPlayer p) {
 		for (PhoneData.Contact c : PhoneService.data(p).contacts()) {
-			if (!c.professionKey().equals("trapani_mafia.mamma.contatto") && c.residentId().length() == 36) {
+			if (!c.professionKey().startsWith("trapani_mafia.family.role.") && c.residentId().length() == 36) {
 				try {
 					UUID.fromString(c.residentId());
 					return true;
