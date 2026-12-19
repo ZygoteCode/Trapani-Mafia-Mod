@@ -1,5 +1,6 @@
 package it.trapanimafia.vehicles;
 
+
 import it.trapanimafia.world.CityIndex;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.city.CityData;
@@ -100,6 +101,31 @@ public final class TrafficDirector {
 		}
 		if (ticks % 20 == 3) {
 			manage(city, loaded, data);
+		}
+		if (ticks % 20 == 11) {
+			greet(city);
+		}
+	}
+
+	/** The cars that greet: a car going slowly past a bar with friends sitting outside gives two taps of the horn, and one of them raises a hand (phase 11 [10]). */
+	private final Map<UUID, Long> tooted = new HashMap<>();
+
+	private void greet(ServerLevel city) {
+		for (Car c : cars.values()) {
+			if (c.entity.kind().bus() || c.speed > 0.32f || ticks - tooted.getOrDefault(c.entity.getUUID(), Long.MIN_VALUE / 2) < 20 * 90) {
+				continue;
+			}
+			for (it.trapanimafia.residents.entity.CittadinoEntity e : city.getEntitiesOfClass(it.trapanimafia.residents.entity.CittadinoEntity.class, c.entity.getBoundingBox().inflate(7))) {
+				if (e.activity() == it.trapanimafia.residents.model.Activity.BAR && e.seated() && city.getRandom().nextInt(4) == 0) {
+					tooted.put(c.entity.getUUID(), ticks);
+					city.playSound(null, c.entity.getX(), c.entity.getY() + 1, c.entity.getZ(), VehiclesFeature.CLACSON, net.minecraft.sounds.SoundSource.NEUTRAL, 0.9f, 0.96f + city.getRandom().nextFloat() * 0.08f);
+					e.gesture(it.trapanimafia.residents.model.Gesto.SALUTA);
+					break;
+				}
+			}
+		}
+		if (tooted.size() > 200) {
+			tooted.clear();
 		}
 	}
 

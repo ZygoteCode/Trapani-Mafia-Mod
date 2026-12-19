@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Cultura siciliana (fase 11)
+- **Il vossìa, i gesti, i proverbi**: il saluto di rispetto agli anziani, il nzù e la mano a carciofo per il giocatore, le auto che salutano con due colpetti di clacson davanti ai bar, il proverbio giusto per il momento.
 - **Il bar delle stagioni**: brioche col tuppo d'estate, cornetto d'inverno, la scursunera da scoprire, pupi di zucchero e frutta di Martorana per i Morti, buccellato a Natale; arancine dalle 10:30 e rianata la sera; la contesa su chi paga il caffè.
 - **Il calendario dell'anno nel ciclo**: Carnevale con maschere e coriandoli, la scinnuta di un gruppo dei Misteri nei venerdì di Quaresima, la questua di San Giuseppe, i Morti con il cannistru e il cimitero, gli zampognari a Natale, il pellegrinaggio all'alba del 15 agosto. Cinque accessori nuovi in Blockbench.
 

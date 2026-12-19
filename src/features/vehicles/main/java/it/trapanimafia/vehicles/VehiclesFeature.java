@@ -28,6 +28,8 @@ import java.util.Map;
  * streets). Keys are sold by the real car and bicycle dealers of Trapani (see the economy catalogue).
  */
 public final class VehiclesFeature implements ModInitializer {
+	/** The two taps of the horn of a car that greets the friends outside a bar (phase 11 [10]). */
+	public static final net.minecraft.sounds.SoundEvent CLACSON = it.trapanimafia.core.TrapaniSounds.register("clacson_saluto");
 	private static final Map<VehicleType, EntityType<VehicleEntity>> TYPES = new EnumMap<>(VehicleType.class);
 	private static final Map<VehicleType, Item> KEYS = new EnumMap<>(VehicleType.class);
 

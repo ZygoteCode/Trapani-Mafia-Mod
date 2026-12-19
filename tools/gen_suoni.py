@@ -309,6 +309,21 @@ def treno_tromba_1():
     return room(at(1.8, (0, high), (0.62, low)), 1.8, 0.35, 103)
 
 
+@sound("vehicles", group="clacson_saluto")
+def clacson_saluto_1():
+    """The little toot of a car that greets the friends sitting outside the bar: two short taps of a car horn, a fifth apart."""
+    a = band(horn(420, 0.09, 201, (1.0, 1.26), breath=0.01, rise=0.01), 300, 5200)
+    b = band(horn(420, 0.13, 202, (1.0, 1.26), breath=0.01, rise=0.01), 300, 5200)
+    return room(at(0.75, (0, a), (0.2, b)), 0.75, 0.12, 203)
+
+
+@sound("vehicles", group="clacson_saluto")
+def clacson_saluto_2():
+    """The same greeting from another car: a little lower, one tap long."""
+    a = band(horn(370, 0.22, 204, (1.0, 1.25), breath=0.01, rise=0.015), 280, 5000)
+    return room(at(0.6, (0, a)), 0.6, 0.12, 205)
+
+
 @sound("world", group="treno_passa")
 def treno_passa_1():
     """A train that goes by: the engines that swell and fade, the beat of the wheels on the joints of the rails, two at a time."""
@@ -445,7 +460,7 @@ def table():
 
 
 # from how far one hears it, in blocks, when it is more than sixteen
-REACH = {"onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
+REACH = {"clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
 
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(MADE)

@@ -136,3 +136,11 @@ Vedi [docs/ARCHITECTURE.md](ARCHITECTURE.md) e i file `data/trapani_mafia/dialog
 ## Lezioni da Napulicraft applicate
 
 Adottato: popolazione da (seed, indice), UUID entità = UUID residente, limiti e budget di spawn, spawn non osservati, intervalli di decisione limitati. Evitato: assenza di dematerializzazione, decine di gestori di tick non coordinati, mappe copiate a ogni scrittura, ordinali salvati su disco, scansioni complete delle entità a ogni tick.
+
+## Il vossìa, i proverbi, i gesti (v0.11.0, fase 11)
+
+- **Vossìa.** A chi ha 70 anni o più si può dire «Comu sta, vossìa?» una volta al giorno: simpatia +2 e una risposta contenta, perché il *vossìa* ormai lo usano in pochi.
+- **Proverbi.** A chi ha 60 anni o più si può chiedere «Comu dici u muttu?»: il proverbio è quello del momento (`Detti.of`), nell'ordine: Natale («Natali cu li toi, Pasqua cu cu voi»), Pasqua (la cassata), agosto («Austu riustu, capu d'invernu»), il Comune sotto la commissione straordinaria («U pisci feti dâ testa»), lo scirocco («Sciroccu chiaru e tramuntana scura…»), l'alba («Cu dormi nun pigghia pisci»), il pranzo («Cu mancia sulu s'affuca»), la sera («Russu di sira…»), il bar e il mercato («Unni c'è gustu nun c'è pirdenza»), un figlio lontano («Cu nesci, arrinesci»); altrimenti uno di quelli buoni sempre. Tutti con i sottotitoli e da far rivedere a un parlante del posto.
+- **Gesti del giocatore.** `/trapani gesto nzu` (il mento in su: no), `carciofo` (le dita unite: «chi vò?»), `saluto`: chi è entro 24 blocchi lo legge, e il cittadino più vicino risponde con lo stesso gesto.
+- **Il colpetto di clacson.** Un'auto che passa piano davanti a un bar con qualcuno seduto fuori dà due colpetti (`clacson_saluto`, fatto da zero, due varianti) e uno di loro alza la mano; ogni auto al massimo una volta ogni novanta secondi.
+

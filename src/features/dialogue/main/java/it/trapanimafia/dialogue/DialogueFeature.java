@@ -21,6 +21,7 @@ public final class DialogueFeature implements ModInitializer {
 		ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(DialogueLibrary.ID, new DialogueLibrary());
 		PhoneCalls.register();
 		NameDayWishes.register();
+		Detti.register();
 		it.trapanimafia.arredi.CitofonoBlock.ANSWER = Intercom::answer;
 		PayloadTypeRegistry.clientboundPlay().register(DialoguePayloads.View.TYPE, DialoguePayloads.View.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(DialoguePayloads.Close.TYPE, DialoguePayloads.Close.CODEC);
