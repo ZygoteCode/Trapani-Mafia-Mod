@@ -203,3 +203,9 @@ Il giorno 20 di ogni ciclo, dalle 15:30 alle 19, quattro quartieri (scelti per c
 
 La **palestra popolare** è un uso nuovo dei beni confiscati (`CasaComune`, `CivicFeature.CALL_USES`): aperta dalle 17 alle 21 dal lunedì al sabato, arredata come una palestra, seguita da pensionati in forma, studenti e disoccupati; per `Giovani` conta tra i servizi che abbassano il rischio di reclutamento nel quartiere.
 
+## Il caldo e l'ambulatorio (v0.11.0, fase 16)
+
+**Il caldo** (`Calore`): nei giorni d'estate e in quelli di scirocco, dalle 13 alle 16:30, chi sta sotto il cielo aperto (non in acqua, non sotto un tetto) si stanca e ha fame più in fretta; una volta al giorno il gioco lo dice. Una granita (di mandorla o di limone) tiene lontano il caldo per otto minuti di gioco.
+
+**L'ambulatorio** (`Ambulatorio`): a un medico o a un infermiere si può chiedere «Dottore, mi può dare un'occhiata?». Chi è ferito o ha addosso un effetto dannoso viene curato (salute piena, effetti dannosi via) e paga il ticket di € 18, o è esente se non ha i soldi; chi sta bene viene rimandato a casa, senza pagare.
+
