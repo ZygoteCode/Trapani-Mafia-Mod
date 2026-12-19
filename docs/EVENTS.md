@@ -233,3 +233,7 @@ Ogni mezzo minuto circa, accanto a un giocatore, due residenti che abitano vicin
 
 Una volta al giorno, dalle 11, a un giocatore su quattro scrive sul telefono un amico a corto di soldi (un residente senza lavoro, in pensione o studente, con almeno 40 di simpatia per lui, una volta per ciclo): «mi presteresti € 50? Te li ridò sabato» (`Amicizia`). Di persona, il giocatore presta (simpatia +4) o dice di no (−2, «capisco»). Il sabato dopo, quattro volte su cinque i soldi tornano, con un caffè e +6 di fiducia; la quinta no, e l'amicizia resta: anche questo è il suo prezzo.
 
+## L'uscita da scuola (v0.11.0, fase 16)
+
+Dal lunedì al venerdì, nei giorni di scuola, la campanella suona alle 8:30 e all'una in ogni scuola vicina a un giocatore (`Scuola`). Dalle 12:45 all'una davanti alla scuola di ogni bambino tra i 6 e gli 11 anni (nel censimento sono studenti) aspetta uno dei genitori, sempre lo stesso (scelto dal bambino), e la strada si riempie: l'ora dell'uscita.
+

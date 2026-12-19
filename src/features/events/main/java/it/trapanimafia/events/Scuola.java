@@ -47,6 +47,12 @@ final class Scuola {
 		return CityCalendar.weekday(day) < 5 && DailyEvents.school(day);
 	}
 
+	/** A child of the primary school: from six to eleven, still at school (the census counts them among the students). */
+	static boolean pupil(Resident r) {
+		int age = r.identity().age();
+		return age >= 6 && age <= 11 && (r.profession() == Profession.STUDENTE || r.profession() == Profession.BAMBINO);
+	}
+
 	/** The parent who fetches a child: of the two, the one the hash of the child chooses. */
 	static UUID fetcher(Resident child) {
 		var parents = child.family().parents();
@@ -62,7 +68,7 @@ final class Scuola {
 		}
 		for (UUID id : r.family().children()) {
 			Resident child = ResidentsFeature.resident(id);
-			if (child == null || !child.alive || child.profession() != Profession.BAMBINO || child.identity().age() < 6 || child.identity().age() > 11
+			if (child == null || !child.alive || !pupil(child)
 					|| !r.id().equals(fetcher(child)) || child.home() == null) {
 				continue;
 			}

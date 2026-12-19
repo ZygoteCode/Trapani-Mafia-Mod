@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **L'uscita da scuola**: la campanella delle 8:30 e dell'una, i genitori davanti al portone.
 - **Il Drepanum Basket**: la squadra inventata della città, il risultato della domenica sulla Gazzetta del lunedì.
 - **Il prezzo dell'amicizia**: l'amico che chiede cinquanta euro fino a sabato.
 - **Il clacson**: chi guida suona con il tasto H.
