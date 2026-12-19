@@ -25,16 +25,23 @@ class BiglietteriaTest {
 				windy = day;
 			}
 		}
-		Biglietteria.Vista open = Biglietteria.view(noon(calm));
+		Biglietteria.Vista open = Biglietteria.view(Biglietteria.Linea.FUNIVIA, noon(calm));
 		assertEquals("aperta", open.state());
 		assertEquals(3, open.next().size());
 		assertTrue(open.hours().startsWith("8:30"), open.hours());
-		Biglietteria.Vista wind = Biglietteria.view(noon(windy));
+		Biglietteria.Vista wind = Biglietteria.view(Biglietteria.Linea.FUNIVIA, noon(windy));
 		assertEquals("vento", wind.state());
 		assertTrue(wind.next().isEmpty() && wind.hours().isEmpty());
 		assertEquals(400, open.oneWay());
 		assertEquals(650, open.both());
 		assertEquals("20:00", Biglietteria.time(20));
 		assertEquals("8:30", Biglietteria.time(8.5));
+		// the hydrofoils: the day on the Egadi, none with the maestrale
+		Biglietteria.Vista port = Biglietteria.view(Biglietteria.Linea.EGADI, calm * 24000 + 1000);
+		assertEquals("aperta", port.state());
+		assertEquals("7:15", port.next().getFirst());
+		assertEquals("vento", Biglietteria.view(Biglietteria.Linea.EGADI, noon(windy)).state());
+		assertEquals(Biglietteria.Linea.EGADI, Biglietteria.at(new net.minecraft.core.BlockPos(-173, 1, 453)));
+		assertEquals(Biglietteria.Linea.FUNIVIA, Biglietteria.at(new net.minecraft.core.BlockPos(3343, 98, -651)));
 	}
 }

@@ -27,20 +27,31 @@ import java.util.Map;
  */
 public final class ViaggiFeature implements ModInitializer {
 	public static final EntityType<CabinaEntity> CABINA;
+	public static final EntityType<AliscafoEntity> ALISCAFO;
 
 	static {
 		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("cabina_funivia"));
 		CABINA = Registry.register(BuiltInRegistries.ENTITY_TYPE, key, EntityType.Builder.<CabinaEntity>of(CabinaEntity::new, MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune()
 				.sized(1.9f, 2.3f).clientTrackingRange(10).noUpdateInterval().build(key));
+		ResourceKey<EntityType<?>> deck = ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("ponte_aliscafo"));
+		ALISCAFO = Registry.register(BuiltInRegistries.ENTITY_TYPE, deck, EntityType.Builder.<AliscafoEntity>of(AliscafoEntity::new, MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune()
+				.sized(4f, 1f).clientTrackingRange(12).noUpdateInterval().build(deck));
 	}
 
-	/** The cabins one can get into now, by their ride. */
+	/** The cabins one can get into now, by their ride; the hydrofoils, by their trip. */
 	private static final Map<Long, CabinaEntity> OPEN = new HashMap<>();
+	private static final Map<Long, AliscafoEntity> DECKS = new HashMap<>();
 
 	@Override
 	public void onInitialize() {
-		Biglietteria.ticket = TrapaniItems.register("biglietto_funivia", Item::new, new Item.Properties().stacksTo(16));
+		for (Biglietteria.Linea line : Biglietteria.Linea.values()) {
+			Biglietteria.TICKETS.put(line, TrapaniItems.register(line.item, Item::new, new Item.Properties().stacksTo(16)));
+		}
+		for (String island : Gite.ISLANDS) {
+			TrapaniItems.register("cartolina_" + island, Item::new, new Item.Properties().stacksTo(16));
+		}
 		Biglietteria.register();
+		Gite.register();
 		// the newspaper of the town knows when the cableway does not run, and when it opens again
 		it.trapanimafia.phone.NewsDesk.addSpecial(day -> {
 			Funivia.Stato shut = Funivia.shut(day);
@@ -50,9 +61,37 @@ public final class ViaggiFeature implements ModInitializer {
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 5 == 2) {
 				cabins(level);
+				hydrofoils(level);
 			}
 		});
-		ServerLifecycleEvents.SERVER_STOPPED.register(server -> OPEN.clear());
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+			OPEN.clear();
+			DECKS.clear();
+			Gite.clear();
+		});
+	}
+
+	/** Puts the deck of a hydrofoil that lies at its berth, when a player is near the piers. */
+	private static void hydrofoils(ServerLevel level) {
+		DECKS.values().removeIf(AliscafoEntity::isRemoved);
+		double clock = level.getOverworldClockTime();
+		long day = it.trapanimafia.core.CityCalendar.day((long) clock);
+		java.util.List<it.trapanimafia.world.live.mare.Viaggio> all = it.trapanimafia.world.live.mare.Navigazione.hydrofoils(day);
+		for (int k = 0; k < all.size(); k++) {
+			it.trapanimafia.world.live.mare.Viaggio v = all.get(k);
+			long trip = day * 16 + k;
+			if (!AliscafoEntity.boarding(v, clock) || DECKS.containsKey(trip) || level.getNearestPlayer(v.berth.x(), AliscafoEntity.WATER, v.berth.z(), 50, false) == null) {
+				continue;
+			}
+			AliscafoEntity deck = new AliscafoEntity(ALISCAFO, level);
+			deck.setTrip(trip);
+			it.trapanimafia.world.live.mare.Viaggio.Stato s = v.at(clock);
+			deck.setPos(s.x(), AliscafoEntity.deck(s), s.z());
+			deck.setYRot(s.yaw());
+			if (level.addFreshEntity(deck)) {
+				DECKS.put(trip, deck);
+			}
+		}
 	}
 
 	/** Puts a cabin one can get into at every platform where a cabin waits and a player is near it; the others are only drawn. */

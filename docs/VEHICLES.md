@@ -68,6 +68,12 @@ La linea è quella di OpenStreetMap (way 933137166): dalla ruota della stazione 
 
 **Salire** (feature `viaggi`): la macchinetta all'ingresso (`biglietteria_automatica`) vende la corsa a 4 € e l'andata e ritorno a 6,50 (tariffa dei residenti in provincia). Davanti a un giocatore, ogni cabina ferma al marciapiede diventa un'entità (`CabinaEntity`) su cui si sale con il biglietto; si muove con lo stesso orologio del disegno. All'arrivo si scende da soli sul marciapiede; accovacciandosi in viaggio si chiudono gli occhi e ci si sveglia all'arrivo.
 
+## Gli aliscafi per le Egadi (v0.11.0, fase 9 [2])
+
+Sette corse al giorno (`Navigazione.HYDROFOILS`, un orario del loro genere, non quello delle compagnie): la prima arriva da Favignana alle 6:36 e riparte alle 7:15, l'ultima arriva alle 20 e torna a passare la notte all'isola. Due posti nel bacino tra il terzo e il quarto pontile della Stazione Marittima, a turno; l'aliscafo entra di poppa e riparte di prua. Fuori dal bacino corre sulle ali: la sua rotta finisce a due chilometri, verso Favignana, dove sfuma nella foschia. Con il maestrale non ce n'è nessuno.
+
+Si sale con il biglietto della macchinetta del terminal (gita in giornata, prezzo indicativo) mentre l'aliscafo è ormeggiato: ci si siede sul ponte di poppa (`AliscafoEntity`, che segue l'orologio come le cabine della funivia). A 650 blocchi dal posto, fuori dal porto, si apre la giornata alle Egadi (`Gite`, `GitaScreen`): la cartolina dell'isola scelta e due righe dagli studi; tornando si è sul molo con la cartolina. Le isole non sono costruite: sono nella fase 12.
+
 ## Sorpasso (v0.3.0)
 
 Dietro un veicolo più lento, dopo poco meno di mezzo secondo, taxi e autobus di linea controllano la corsia opposta (accanto e più avanti): se è libera e non c'è una curva vicina passano gradualmente dall'altra parte, superano e rientrano a destra appena c'è spazio. Davanti a un pedone o in una via stretta con un veicolo che arriva aspettano come prima e, dopo due secondi, passano lentamente.

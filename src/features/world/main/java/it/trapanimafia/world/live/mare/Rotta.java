@@ -36,7 +36,7 @@ public final class Rotta {
 			z[i] = line.get(i)[1];
 		}
 		// a ship turns slowly: its bow looks where the way goes over some of its length
-		int about = (int) Math.max(2, ship.length / STEP / 3);
+		int about = (int) Math.max(8, ship.length / STEP / 3); // a short hydrofoil turns over a longer stretch than its length
 		double before = 0;
 		for (int i = 0; i < n; i++) {
 			int a = Math.max(0, i - about), b = Math.min(n - 1, i + about);
@@ -64,10 +64,12 @@ public final class Rotta {
 		return d < 0 ? d + 180 : d - 180;
 	}
 
-	/** How fast it goes so far from its berth. */
+	/** How fast it goes so far from its berth: a hydrofoil, short and quick, runs as soon as it is out of the basin. */
 	static double pace(Nave ship, double left) {
-		double f = Math.clamp((left - NEAR) / (OPEN - NEAR), 0, 1), far = ship.harbour + (ship.cruise - ship.harbour) * f * f * (3 - 2 * f);
-		return left < LAST ? Math.max(0.03, ship.harbour * Math.sqrt(left / LAST)) : far;
+		boolean small = ship == Nave.ALISCAFO;
+		double open = small ? 520 : OPEN, near = small ? 240 : NEAR, last = small ? 45 : LAST;
+		double f = Math.clamp((left - near) / (open - near), 0, 1), far = ship.harbour + (ship.cruise - ship.harbour) * f * f * (3 - 2 * f);
+		return left < last ? Math.max(0.03, ship.harbour * Math.sqrt(left / last)) : far;
 	}
 
 	/** A line without corners through some points, a sample every two blocks. */

@@ -13,8 +13,12 @@ public final class Viaggio {
 		ARRIVA, ACCOSTA, FERMA, SI_STACCA, PARTE
 	}
 
-	/** A ship at a moment. */
-	public record Stato(Nave ship, double x, double z, float yaw, double speed, Fase phase) {
+	/** A ship at a moment; fade is how much of it one sees, less than 1 where its way begins and ends out at sea. */
+	public record Stato(Nave ship, double x, double z, float yaw, double speed, Fase phase, float fade) {
+		public Stato(Nave ship, double x, double z, float yaw, double speed, Fase phase) {
+			this(ship, x, z, yaw, speed, phase, 1);
+		}
+
 		/** A point of the ship, so far ahead of its middle and so far to its right, {x, z}. */
 		public double[] point(double ahead, double right) {
 			double a = Math.toRadians(yaw), fx = -Math.sin(a), fz = Math.cos(a);
@@ -24,6 +28,8 @@ public final class Viaggio {
 
 	/** How far off the quay its way ends, in blocks, and how long it takes to come alongside, in ticks. */
 	static final double OFF = 34, SLIDE = 420;
+	/** How long a ship takes to come out of the haze where its way begins, and to go back into it where it ends, in ticks. */
+	private static final double FADE = 500;
 
 	public final Nave ship;
 	public final Ormeggio berth;
@@ -59,13 +65,14 @@ public final class Viaggio {
 		if (clock < from() || clock > to()) {
 			return null;
 		}
+		float fade = (float) Math.clamp(Math.min(clock - from(), to() - clock) / FADE, 0, 1);
 		if (clock < arrives - SLIDE) {
 			Rotta.Punto p = in.at(clock - from());
-			return new Stato(ship, p.x(), p.z(), p.yaw(), p.speed(), Fase.ARRIVA);
+			return new Stato(ship, p.x(), p.z(), p.yaw(), p.speed(), Fase.ARRIVA, fade);
 		}
 		if (clock > leaves + SLIDE) {
 			Rotta.Punto p = out.at(clock - leaves - SLIDE);
-			return new Stato(ship, p.x(), p.z(), p.yaw(), p.speed(), Fase.PARTE);
+			return new Stato(ship, p.x(), p.z(), p.yaw(), p.speed(), Fase.PARTE, fade);
 		}
 		boolean coming = clock < arrives, going = clock > leaves;
 		double f = coming ? (arrives - clock) / SLIDE : going ? (clock - leaves) / SLIDE : 0, off = OFF * f * f * (3 - 2 * f);

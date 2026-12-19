@@ -32,6 +32,18 @@ public final class Navigazione {
 	private static final double[][] IN = {{-975, 670}, {-770, 580}, {-570, 545}, {-430, 526}};
 	private static final double[][] TURN = {{-170, 524}, {-30, 548}, {75, 612}, {105, 695}, {40, 768}, {-90, 765}, {-250, 690}, {-420, 630}, {-620, 600}, {-820, 620}, {-1000, 730}};
 
+	/** The two berths of the hydrofoils that come and go, in the basin between the third and the fourth finger pier: bow to the sea, they come in astern. */
+	public static final Ormeggio HYDROFOIL_A = new Ormeggio("aliscafo_a", -99.2, 492, 0, 0, 1), HYDROFOIL_B = new Ormeggio("aliscafo_b", -119.6, 492, 0, 0, 1);
+	/** Out at sea towards Favignana, as far as one sees them go. */
+	private static final double[][] EGADI = {{-2100, 2080}, {-1440, 1640}, {-1275, 1400}, {-1190, 1150}, {-1115, 890}};
+	/** From the inner harbour to the mouth of the basin, and back out of it. */
+	private static final double[][] BASIN_IN = {{-260, 532}, {-160, 548}}, BASIN_OUT = {{-110, 562}, {-300, 548}};
+	/**
+	 * The hydrofoils of a day in winter, {arrives, leaves}, in hours: the first comes from Favignana, where they spend the night, the last goes back there; a timetable
+	 * of their kind, not a copy of the real one.
+	 */
+	private static final double[][] HYDROFOILS = {{6.6, 7.25}, {8.35, 9}, {10.85, 11.5}, {13.6, 14.25}, {16.1, 16.75}, {17.85, 18.5}, {20, 20.75}};
+
 	private static final Rotta CRUISE_WAY_IN = new Rotta(join(CHANNEL, IN, new double[][] {Viaggio.off(CRUISE)}), Nave.CROCIERA, true, CRUISE.yaw());
 	private static final Rotta CRUISE_WAY_OUT = new Rotta(join(new double[][] {Viaggio.off(CRUISE)}, TURN, back(CHANNEL)), Nave.CROCIERA, false, CRUISE.yaw());
 
@@ -69,6 +81,28 @@ public final class Navigazione {
 		return DailyEvents.of(day) != DailyEvents.Event.CROCIERA ? null : new Viaggio(Nave.CROCIERA, CRUISE, CRUISE_WAY_IN, CRUISE_WAY_OUT, clock(day, CRUISE_IN), clock(day, CRUISE_OUT));
 	}
 
+	private static final java.util.Map<Ormeggio, Rotta[]> HYDROFOIL_WAYS = new java.util.HashMap<>();
+
+	/** The way in from the sea to a berth of the hydrofoils, and the way out from it. */
+	private static Rotta[] ways(Ormeggio berth) {
+		return HYDROFOIL_WAYS.computeIfAbsent(berth, b -> new Rotta[] {new Rotta(join(EGADI, IN, BASIN_IN, new double[][] {Viaggio.off(b)}), Nave.ALISCAFO, true, b.yaw()),
+				new Rotta(join(new double[][] {Viaggio.off(b)}, BASIN_OUT, back(IN), back(EGADI)), Nave.ALISCAFO, false, b.yaw())});
+	}
+
+	/** The hydrofoils of a day: none when the maestrale blows; the two berths take them in turn. */
+	public static List<Viaggio> hydrofoils(long day) {
+		List<Viaggio> out = new ArrayList<>();
+		if (it.trapanimafia.core.CityWeather.of(day) == it.trapanimafia.core.CityWeather.Wind.MAESTRALE) {
+			return out;
+		}
+		for (int k = 0; k < HYDROFOILS.length; k++) {
+			Ormeggio berth = k % 2 == 0 ? HYDROFOIL_A : HYDROFOIL_B;
+			Rotta[] way = ways(berth);
+			out.add(new Viaggio(Nave.ALISCAFO, berth, way[0], way[1], clock(day, HYDROFOILS[k][0]), clock(day, HYDROFOILS[k][1])));
+		}
+		return out;
+	}
+
 	/** Every voyage that is going on at a moment: those of the day, those that come for the next one, those that left the day before. */
 	public static List<Viaggio> voyages(double clock) {
 		long day = (long) Math.floor((clock + 6000) / 24000);
@@ -77,6 +111,11 @@ public final class Navigazione {
 			Viaggio cruise = cruise(d);
 			if (cruise != null && clock >= cruise.from() && clock <= cruise.to()) {
 				out.add(cruise);
+			}
+			for (Viaggio v : hydrofoils(d)) {
+				if (clock >= v.from() && clock <= v.to()) {
+					out.add(v);
+				}
 			}
 		}
 		return out;

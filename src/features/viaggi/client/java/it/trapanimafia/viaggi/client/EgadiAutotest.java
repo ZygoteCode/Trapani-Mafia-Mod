@@ -1,0 +1,86 @@
+package it.trapanimafia.viaggi.client;
+
+import it.trapanimafia.client.test.ClientAutotest;
+import it.trapanimafia.client.test.ClientAutotest.Step;
+import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.CityWeather;
+import it.trapanimafia.viaggi.AliscafoEntity;
+import it.trapanimafia.world.CityTerrain;
+import it.trapanimafia.world.TrapaniWorld;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+
+/** The hydrofoils for the Egadi in the game: one lying at its berth, the player on its stern deck, out of the harbour the day on the islands, back on the quay with a postcard. */
+final class EgadiAutotest {
+	private static AliscafoEntity deck;
+
+	private EgadiAutotest() {
+	}
+
+	private static ServerPlayer player(MinecraftServer s) {
+		return s.getPlayerList().getPlayers().getFirst();
+	}
+
+	static void register() {
+		List<Step> steps = new ArrayList<>();
+		steps.add(ctx -> {
+			ctx.onServer(s -> {
+				ServerPlayer p = player(s);
+				p.stopRiding();
+				CityWeather.force(CityCalendar.day(s.overworld().getOverworldClockTime()), CityWeather.Wind.CALMO);
+				s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withEntity(p), "time set 2750"); // 8:45, the hydrofoil of nine o'clock is in
+				p.teleportTo(TrapaniWorld.level(s), -127.5, CityTerrain.standY(-127.5, 488), 488, Set.of(), -90f, 10f, true);
+			});
+			return true;
+		});
+		steps.add(ctx -> {
+			ctx.onServer(s -> deck = player(s).level().getEntitiesOfClass(AliscafoEntity.class, player(s).getBoundingBox().inflate(30)).stream().findFirst().orElse(null));
+			if (deck == null && ctx.stepTicks < 300) {
+				return false;
+			}
+			ctx.check(deck != null, "a hydrofoil lies at its berth, and one can get on it");
+			ctx.screenshot("163-aliscafo-ormeggiato");
+			return true;
+		});
+		steps.add(ctx -> {
+			ctx.onServer(s -> {
+				ServerPlayer p = player(s);
+				if (deck != null) {
+					s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withEntity(p), "give @s trapani_mafia:biglietto_egadi 1");
+					deck.interact(p, InteractionHand.MAIN_HAND, Vec3.ZERO);
+				}
+				ctx.check(p.getVehicle() instanceof AliscafoEntity, "the player sits on the stern deck with a ticket");
+			});
+			return true;
+		});
+		steps.add(ctx -> {
+			boolean away = ctx.mc.gui.screen() instanceof GitaScreen;
+			if (!away && ctx.stepTicks < 2600) {
+				if (ctx.stepTicks == 600) {
+					ctx.screenshot("164-aliscafo-in-mare");
+				}
+				return false;
+			}
+			ctx.check(away, "out of the harbour, the day on the Egadi begins");
+			ctx.screenshot("165-una-giornata-alle-egadi");
+			ctx.mc.gui.screen().onClose();
+			return true;
+		});
+		steps.add(ClientAutotest.waitTicks(40));
+		steps.add(ctx -> {
+			ctx.onServer(s -> {
+				ServerPlayer p = player(s);
+				boolean card = p.getInventory().contains(new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(it.trapanimafia.core.TrapaniIds.id("cartolina_favignana"))));
+				ctx.check(!p.isPassenger() && Math.abs(p.getX() + 91.5) < 3 && card, "back on the quay of Trapani with the postcard of Favignana");
+			});
+			return true;
+		});
+		ClientAutotest.scenario("city", steps);
+	}
+}

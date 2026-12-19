@@ -164,7 +164,7 @@ public final class CabinaEntity extends Entity {
 			sp.sendOverlayMessage(Component.translatable("trapani_mafia.funivia.piena"));
 			return InteractionResult.FAIL;
 		}
-		if (!Biglietteria.punch(sp)) {
+		if (!Biglietteria.punch(sp, Biglietteria.Linea.FUNIVIA)) {
 			return InteractionResult.FAIL;
 		}
 		sp.startRiding(this);

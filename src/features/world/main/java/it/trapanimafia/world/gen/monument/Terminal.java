@@ -45,6 +45,11 @@ final class Terminal extends Monument {
 			}
 			return;
 		}
+		if (x == -173 && z == 453) {
+			// the ticket machine of the hydrofoils, against the wall by the door
+			c.set(1, "trapani_mafia:biglietteria_automatica[facing=south,part=0]").set(2, "trapani_mafia:biglietteria_automatica[facing=south,part=1]");
+			return;
+		}
 		int mid = (int) Math.round(453.2 + (x + 210) * 0.1);
 		if (z == mid) {
 			int k = Math.floorMod(x + 210, 8);

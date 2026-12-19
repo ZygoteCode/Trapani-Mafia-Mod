@@ -48,7 +48,7 @@ class NavigazioneTest {
 			if (before != null) {
 				double moved = Math.hypot(s.x() - before.x(), s.z() - before.z()), turned = Math.abs(s.yaw() - before.yaw());
 				assertTrue(moved <= v.ship.cruise * 10 + 0.5, v.ship + " jumps " + moved + " blocks at " + s);
-				assertTrue(turned < 6, v.ship + " turns " + turned + " degrees in half a second, at " + s);
+				assertTrue(turned < (v.ship == Nave.ALISCAFO ? 12 : 6), v.ship + " turns " + turned + " degrees in half a second, at " + s); // a hydrofoil is short and turns quicker
 			}
 			before = s;
 		}
@@ -74,5 +74,32 @@ class NavigazioneTest {
 		double across = Math.abs((foot[0] - v.berth.x()) * v.berth.nx() + (foot[1] - v.berth.z()) * v.berth.nz());
 		assertEquals(Nave.CROCIERA.beam / 2 + 4.3, across, 0.01);
 		assertTrue(Navigazione.at(Navigazione.clock(day, 12)).stream().anyMatch(s -> s.ship() == Nave.CROCIERA && s.phase() == Viaggio.Fase.FERMA));
+	}
+	@Test
+	void theHydrofoilsComeAndGoAllDay() {
+		long day = 0;
+		while (it.trapanimafia.core.CityWeather.of(++day) == it.trapanimafia.core.CityWeather.Wind.MAESTRALE) {
+			assertTrue(day < 20);
+		}
+		java.util.List<Viaggio> all = Navigazione.hydrofoils(day);
+		assertEquals(7, all.size());
+		for (Viaggio v : all) {
+			sails(v);
+		}
+		Viaggio first = all.getFirst();
+		System.out.printf("aliscafi: %d al giorno, si vedono da %.1f ore prima dell'ormeggio e fino a %.1f ore dopo la partenza%n", all.size(), (first.arrives - first.from()) / 1000, (first.to() - first.leaves) / 1000);
+		// two at the berths at once never in the same place
+		for (int a = 0; a < all.size(); a++) {
+			for (int b = a + 1; b < all.size(); b++) {
+				Viaggio x = all.get(a), y = all.get(b);
+				boolean together = x.arrives - 500 < y.leaves + 500 && y.arrives - 500 < x.leaves + 500;
+				assertTrue(!together || x.berth != y.berth, "two hydrofoils at " + x.berth.name());
+			}
+		}
+		long windy = 0;
+		while (it.trapanimafia.core.CityWeather.of(++windy) != it.trapanimafia.core.CityWeather.Wind.MAESTRALE) {
+			assertTrue(windy < 40);
+		}
+		assertTrue(Navigazione.hydrofoils(windy).isEmpty(), "no hydrofoil with the maestrale");
 	}
 }

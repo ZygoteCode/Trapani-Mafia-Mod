@@ -2,6 +2,12 @@
 
 ## 0.11.0 — in corso
 
+### Gli aliscafi per le Egadi (fase 9 [2])
+- **Sette aliscafi al giorno** entrano in porto e ne escono, tra il terzo e il quarto pontile: arrivano di poppa, ripartono di prua, corrono sulle ali appena fuori e spariscono verso Favignana. La notte la passano alle isole, come quelli veri. Con il maestrale non partono.
+- **Il biglietto** si compra alla macchinetta del terminal di Via Ammiraglio Staiti: la gita in giornata, andata e ritorno (prezzo indicativo). Si sale sul ponte di poppa mentre l'aliscafo è ormeggiato.
+- **Una giornata alle Egadi**: fuori dal porto si sceglie l'isola, Favignana, Levanzo o Marettimo, con la cartolina dipinta e quello che c'è da sapere; si torna sul molo di Trapani con la cartolina in tasca. Chi gioca da solo torna con l'aliscafo della sera, e l'orologio va avanti; con altri giocatori non si sposta per nessuno.
+- `Navigazione.hydrofoils`, `AliscafoEntity`, `Gite`, `GitaScreen`, `tools/gen_cartoline.py`. Le navi ora compaiono e scompaiono nella foschia all'inizio e alla fine della rotta.
+
 ### La funivia per Erice (fase 9 [1, 16, 27], NC-67)
 - **La linea vera**: tre chilometri da Casa Santa a Erice come li ha OpenStreetMap, con i suoi **diciassette piloni** di acciaio zincato, alti da 10 a 31 metri secondo il terreno e i tetti sotto la fune. Sotto la linea non crescono alberi.
 - **Quarantasette cabine da otto posti** girano sulla fune, una ogni dieci secondi, e seguono l'orologio della città: rallentano in stazione, aprono le porte, girano attorno alla ruota e ripartono dondolando. Dentro c'è gente, di sera si accendono. La mattina escono dal magazzino dietro la ruota, la notte ci tornano.

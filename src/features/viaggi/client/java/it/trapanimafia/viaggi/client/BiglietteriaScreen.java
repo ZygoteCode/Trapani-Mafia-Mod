@@ -26,7 +26,7 @@ public final class BiglietteriaScreen extends Screen {
 	private long bought;
 
 	public BiglietteriaScreen(Biglietteria.Vista view) {
-		super(Component.translatable("trapani_mafia.funivia.macchina"));
+		super(Component.translatable("trapani_mafia.biglietteria." + view.line()));
 		this.view = view;
 	}
 
@@ -36,9 +36,9 @@ public final class BiglietteriaScreen extends Screen {
 		top = Math.max(2, (height - H) / 2);
 	}
 
-	/** The two buttons: 0 one way, 1 there and back; -1 none. */
+	/** The two buttons: 0 one way, 1 there and back; -1 none. A line that sells only one ticket has only the second. */
 	private int button(double mx, double my) {
-		for (int k = 0; k < 2; k++) {
+		for (int k = view.oneWay() > 0 ? 0 : 1; k < 2; k++) {
 			int x = left + 14 + k * 108, y = top + 128;
 			if (mx >= x && mx < x + 100 && my >= y && my < y + 34) {
 				return k;
@@ -52,7 +52,7 @@ public final class BiglietteriaScreen extends Screen {
 		int k = button(event.x(), event.y());
 		if (k >= 0 && ClientPlayNetworking.canSend(Biglietteria.Compra.TYPE)) {
 			Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(SoundEvents.NOTE_BLOCK_BIT.value()), 1.4f, 0.3f));
-			ClientPlayNetworking.send(new Biglietteria.Compra(k == 1));
+			ClientPlayNetworking.send(new Biglietteria.Compra(view.line(), k == 1));
 			bought = System.currentTimeMillis();
 			return true;
 		}
@@ -71,24 +71,24 @@ public final class BiglietteriaScreen extends Screen {
 		g.fill(left, top, left + W, top + 24, BLUE);
 		g.centeredText(font, getTitle().copy().withStyle(ChatFormatting.BOLD), left + W / 2, top + 8, 0xFFFFFFFF);
 		boolean open = view.state().equals("aperta");
-		g.text(font, Component.translatable("trapani_mafia.funivia.stato." + view.state()), left + 14, top + 34, open ? GREEN : RED, false);
+		g.text(font, Component.translatable("trapani_mafia." + view.line() + ".stato." + view.state()), left + 14, top + 34, open ? GREEN : RED, false);
 		if (!view.hours().isEmpty()) {
 			g.text(font, Component.translatable("trapani_mafia.funivia.orario_oggi", view.hours()), left + 14, top + 48, INK, false);
 		}
 		if (!view.next().isEmpty()) {
 			g.text(font, Component.translatable("trapani_mafia.funivia.prossime", String.join("  ", view.next())), left + 14, top + 62, INK, false);
 		}
-		g.text(font, Component.translatable("trapani_mafia.funivia.tariffa"), left + 14, top + 82, DIM, false);
+		g.text(font, Component.translatable("trapani_mafia." + view.line() + ".tariffa"), left + 14, top + 82, DIM, false);
 		var player = Minecraft.getInstance().player;
 		Wallet w = player == null ? null : player.getAttached(EconomyFeature.WALLET);
 		if (w != null) {
 			g.text(font, Component.translatable("trapani_mafia.funivia.in_tasca", Money.format(w.cash()), Money.format(w.bank())), left + 14, top + 96, DIM, false);
 		}
 		int over = button(g.mouseX(), g.mouseY());
-		for (int k = 0; k < 2; k++) {
+		for (int k = view.oneWay() > 0 ? 0 : 1; k < 2; k++) {
 			int x = left + 14 + k * 108, y = top + 128;
 			g.fill(x, y, x + 100, y + 34, k == over ? 0xFF2C70BC : BLUE);
-			g.centeredText(font, Component.translatable(k == 0 ? "trapani_mafia.funivia.corsa_semplice" : "trapani_mafia.funivia.andata_ritorno"), x + 50, y + 7, 0xFFFFFFFF);
+			g.centeredText(font, Component.translatable(k == 0 ? "trapani_mafia.funivia.corsa_semplice" : "trapani_mafia." + view.line() + ".andata_ritorno"), x + 50, y + 7, 0xFFFFFFFF);
 			g.centeredText(font, Component.literal(Money.format(k == 0 ? view.oneWay() : view.both())), x + 50, y + 20, 0xFFFFE9A8);
 		}
 		if (System.currentTimeMillis() - bought < 1800) {

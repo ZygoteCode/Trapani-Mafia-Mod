@@ -28,6 +28,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** Those who are in town and do not live there (NC-23), and the walks nobody sees (NC-22). */
 class VisitorsTest {
+	/** The people of the town from the census of the config, as the game makes them: the children far away come from there. */
+	@org.junit.jupiter.api.BeforeAll
+	static void people() {
+		it.trapanimafia.residents.model.Census census = it.trapanimafia.residents.gen.CensusGenerator.generate(CityRepository.get().data(), it.trapanimafia.residents.sim.PlaceBook.get(), 42L,
+				new it.trapanimafia.core.TrapaniConfig().population.virtualResidents);
+		Programme.census(() -> census);
+	}
+
 	@AfterEach
 	void back() {
 		DailyEvents.force(-1, DailyEvents.Event.NONE);

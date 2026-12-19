@@ -131,7 +131,7 @@ public final class NaviRenderer {
 	private static void ship(Viaggio.Stato s, PoseStack pose, SubmitNodeCollector nodes, CameraRenderState camera, double clock, double near, double air, boolean lamps) {
 		Nave n = s.ship();
 		double dx = s.x() - camera.pos.x, dy = WATER - camera.pos.y, dz = s.z() - camera.pos.z, far = Math.sqrt(dx * dx + dy * dy + dz * dz);
-		double seen = Math.clamp((GONE - far) / (GONE - HAZE), 0, 1) * Math.clamp(air * 1.2, 0, 1);
+		double seen = Math.clamp((GONE - far) / (GONE - HAZE), 0, 1) * Math.clamp(air * 1.2, 0, 1) * s.fade();
 		if (seen < 0.02) {
 			return;
 		}
