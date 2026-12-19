@@ -749,6 +749,95 @@ def display(hand=None, other=None, gui=None, head=None):
     return out
 
 
+# ---------------------------------------------------------------- the days of the calendar (phase 11)
+
+
+@thing
+def maschera():
+    """The Carnival mask of a child: half a face of lozenges in red, gold and blue, the eyes open, a feather on one side."""
+    t = hat("maschera", 2301, sheet=32)
+    red, gold, blue, dark = hexc("#C2303A"), hexc("#E2B23C"), hexc("#2F5FA8"), hexc("#2A1C24")
+
+    def face(side, i, j, w, h):
+        if side not in ("front", "back"):
+            return dark
+        if side in ("front", "back") and j == 1 and (1 <= i <= 2 or w - 3 <= i <= w - 2):
+            return None  # the eyes
+        lozenge = (i + j) // 2 % 3
+        return (red, gold, blue)[lozenge] if (i + j) % 2 == 0 or j in (0, h - 1) else shade((red, gold, blue)[lozenge], 0.85)
+    t.box("mezzo_viso", (-4.3, 3.4, -4.6), (8.6, 3.2, 0.6), face)
+    t.box("nastro", (-4.4, 4.6, -4.2), (8.8, 0.6, 8.6), lambda side, i, j, w, h: None if side in ("up", "down", "front") else dark)
+    t.box("piuma", (3.6, 5.8, -4.8), (0.6, 4.4, 1.2), lambda side, i, j, w, h: hexc("#F2F0E8") if j > 1 else gold, turn=(0, 0, -22, (3.9, 5.8, -4.2)))
+    return t
+
+
+@thing
+def cannistru():
+    """The basket the dead bring to the children on the second of November: sugar dolls, fruit of almond paste, the bones of the dead, a toy."""
+    t = Thing("cannistru", 2302, 64)
+    wicker, dark = hexc("#C9A060"), hexc("#9A7238")
+    woven = lambda side, i, j, w, h: (dark if (i + j) % 2 else wicker) if side != "up" else None  # noqa: E731
+    t.box("cesto", (3, 0, 3), (10, 4.4, 10), woven)
+    t.box("fondo", (3.4, 0.8, 3.4), (9.2, 0.4, 9.2), plain("#9A7238"))
+    t.box("carta", (3.4, 3.6, 3.4), (9.2, 0.6, 9.2), lambda side, i, j, w, h: hexc("#F4C6D2") if (i + j) % 3 else hexc("#FFFFFF"))
+    # the sugar doll: a knight, white with his coloured clothes and his gold
+    t.box("pupo", (5, 4, 6.4), (2.4, 6.4, 1.6), lambda side, i, j, w, h: hexc("#F6F2E8") if j >= h - 2 else hexc("#D23A3A") if j >= 2 else hexc("#3A6FC0"))
+    t.box("pupo_elmo", (5.2, 10.2, 6.6), (2, 1, 1.2), plain("#E2B23C"))
+    for k, (x, z, col) in enumerate(((8.6, 5, "#F08A24"), (10, 8.2, "#E8C24A"), (8, 9.4, "#7FB04A"))):
+        t.box("frutta_%d" % k, (x, 4, z), (2, 2, 2), lambda side, i, j, w, h, col=col: shade(hexc(col), 1.15 if (i, j) == (0, 1) else 1.0))
+    t.box("ossa", (4.2, 4.1, 10.2), (3.6, 0.8, 1.2), plain("#EFE7D6"), turn=(0, 30, 0, (6, 4.4, 10.8)))
+    for k, x in enumerate((2.6, 12.6)):
+        t.box("manico_%d" % k, (x, 4.4, 7.4), (0.8, 6.4, 1.2), plain("#9A7238"))
+    t.box("manico_sopra", (2.6, 10.8, 7.4), (10.8, 0.8, 1.2), plain("#C9A060"))
+    return t
+
+
+@thing
+def crisantemi():
+    """The chrysanthemums for the cemetery, in their paper, yellow and white."""
+    t = Thing("crisantemi", 2303, 32)
+    paper = hexc("#E8E2D2")
+    t.box("carta", (5.6, -1, 6), (4.8, 7.4, 3.2), lambda side, i, j, w, h: shade(paper, 0.9 if (i + j) % 4 == 0 else 1.0), turn=(0, 0, 0, (8, 2, 7.6)))
+    t.box("gambi", (6.6, 6.2, 6.8), (2.8, 2.2, 1.6), plain("#4E7A3A"))
+    for k, (x, y, z, col) in enumerate(((5.2, 8, 6.2, "#E8C23A"), (8.4, 8.6, 6.4, "#F2EFE6"), (6.8, 9.8, 7.4, "#E8C23A"), (9.2, 7.8, 7.8, "#F2EFE6"))):
+        t.box("fiore_%d" % k, (x, y, z), (2.6, 2.4, 2.4), lambda side, i, j, w, h, col=col: shade(hexc(col), 0.82 if (i + j) % 2 else 1.06))
+    return t
+
+
+@thing
+def ramo_alloro():
+    """A branch of laurel, as it hangs on the doors of the houses with the altar of San Giuseppe and in the hands of who goes round for the offerings."""
+    t = Thing("ramo_alloro", 2304, 32)
+    wood, leaf, dark = hexc("#7A5A36"), hexc("#3E6E34"), hexc("#2E5428")
+    t.box("ramo", (7.4, -2, 7.2), (1.2, 13, 1.2), plain(wood))
+    for k in range(7):
+        y = 1.4 + k * 1.5
+        side = -1 if k % 2 else 1
+        t.box("foglia_%d" % k, (8 + (0.4 if side > 0 else -3.8), y, 6.9), (3.4, 1, 1.8), lambda s, i, j, w, h: dark if j == 0 else leaf,
+              turn=(0, 0, 28 * side, (8, y + 0.5, 7.8)))
+    t.box("cima", (7.2, 10.6, 6.9), (1.6, 2.6, 1.8), plain(leaf))
+    return t
+
+
+@thing
+def ciaramedda():
+    """The bagpipe of the Christmas novena: the bag of goatskin under the arm, the chanters and the drones of dark wood, the brass rings."""
+    t = Thing("ciaramedda", 2305, 64)
+    skin, fur, wood, brass = hexc("#8A6A48"), hexc("#6E5236"), hexc("#3A2618"), hexc("#C9A646")
+    hair = lambda side, i, j, w, h: shade(skin if (i + 2 * j) % 5 else fur, 0.9 if (i + j) % 3 == 0 else 1.06 if (i * 7 + j) % 11 == 0 else 1.0)  # noqa: E731
+    t.box("otre", (3.4, 3.4, 4), (9.2, 5.6, 7.2), hair)
+    t.box("otre_sopra", (4.4, 9, 4.8), (7.2, 1.2, 5.6), hair)
+    t.box("otre_sotto", (4.4, 2.4, 4.8), (7.2, 1, 5.6), hair)
+    t.box("otre_lati", (2.6, 4.4, 5), (10.8, 3.6, 5.2), hair)
+    t.box("soffietto", (7.2, 10, 6.8), (1.2, 4, 1.2), plain(wood), turn=(-24, 0, 0, (7.8, 10, 7.4)))
+    for k, (x, length) in enumerate(((5.6, 7.4), (9.2, 6))):
+        t.box("chanter_%d" % k, (x, 2.6 - length, 7), (1.2, length, 1.2), lambda side, i, j, w, h: brass if j in (0, h - 1) else wood)
+    for k, (x, length, a) in enumerate(((3.6, 9, 28), (5.2, 7, 18))):
+        t.box("bordone_%d" % k, (x, 8.6, 6.4), (1.2, length, 1.2), lambda side, i, j, w, h: brass if j in (0, h - 1) or j == h // 2 else wood,
+              turn=(0, 0, a, (x + 0.6, 8.6, 7)))
+    return t
+
+
 UPRIGHT = ((0, 0, 0), (0, 3, 1), 0.55)  # stands on from the hand, as a flat thing does
 
 
@@ -759,7 +848,7 @@ def hanging(high, size, forward=0.0):
 
 ON_HEAD = display(gui={"rotation": [24, 214, 0], "translation": [0, -2.5, 0], "scale": [0.85, 0.85, 0.85]}, head={"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]})
 WORN = ("cappello_paglia", "berretto_vigile", "berretto_carabiniere", "berretto_polizia", "berretto_finanza", "berretto_marina", "berretto_banda", "cappello_capitano", "elmetto_cantiere", "berretto_lana", "cappello_viaggio", "cappellino_rosso",
-        "cappellino_blu", "cuffie_antirumore", "cuffie_musica")
+        "cappellino_blu", "cuffie_antirumore", "cuffie_musica", "maschera")
 LYING = (90, 0, 0)  # what one carries flat: its top looks up while the arm hangs
 DISPLAY = {
     **{name: ON_HEAD for name in WORN},
@@ -774,6 +863,8 @@ DISPLAY = {
     # with the arm before the body the model's up is forward and up: these are turned until they stand
     "ciaccula": display(((20, 0, 0), (0, 3, 1), 0.66)), "cero": display(((32, 0, 0), (0, 3, 1), 0.8)), "stendardo": display(((13, 0, 0), (0, 2, 1), 1.75)), "tamburo": display(other=((46, 0, 0), (-5, 2.4, 2.6), 0.72), hand=((46, 0, 0), (5, 2.4, 2.6), 0.72)),
     "bacchetta": display(((0, 0, 0), (0, 3, 1), 0.6)),
+    "cannistru": display(hanging(11.2, 0.62)), "crisantemi": display(((24, 0, 0), (0, 3, 1), 0.7)), "ramo_alloro": display(((14, 0, 0), (0, 3, 1), 0.72)),
+    "ciaramedda": display(((60, 0, 0), (-3.6, 4.4, 2.4), 0.78)),
 }
 
 if __name__ == "__main__":

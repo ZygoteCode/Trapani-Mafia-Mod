@@ -104,10 +104,10 @@ Napulicraft analizzato (architettura, API 26.4), versioni verificate (MC 26.4, L
 ✅ Negozi reali nelle storie di pizzo (v0.11.0): l'incarico della busta dice solo la via della bottega, mai il nome del negozio vero; le denunce dell'associazione dicevano già solo il tipo di negozio.
 
 ## Fase 11 — Cultura siciliana ⏳ (da [studi/CULTURA_SICILIANA.md](studi/CULTURA_SICILIANA.md))
-⏳ Calendario completo nel ciclo di 28 giorni: Scinnute, Settimana Santa, Santu Patri, San Giuseppe, Sant'Alberto, quindicina di agosto, Morti, Natale, Carnevale, ognuno con routine e notizie proprie [1, 13, 18, 19].
+✅ Calendario completo nel ciclo di 28 giorni (v0.11.0): Carnevale (giorno 1: maschere dei bambini, coriandoli, cassatelle), la scinnuta di un gruppo dei Misteri ogni venerdì di Quaresima (giorno 2), San Giuseppe con la questua e l'alloro (giorno 3), i Morti con il cannistru dei bambini e il cimitero (giorno 23), Natale con gli zampognari e la ciaramedda; con la Settimana Santa, Santu Patri, Sant'Alberto e la quindicina della fase 9, ognuno con la sua notizia; cinque accessori nuovi fatti in Blockbench (maschera, cannistru, crisantemi, ramo d'alloro, ciaramedda) [1, 13, 18, 19].
 ✅ Fuochi della Madonna a mezzanotte, dopo la processione (v0.3.0) [2].
 ✅ Processione serale della Madonna dal Santuario dell'Annunziata con la banda (v0.4.0) [2].
-⏳ Pellegrinaggio all'alba del 15 agosto dalla Cattedrale all'Annunziata, quindicina e Sant'Alberto [6, 15].
+✅ Pellegrinaggio all'alba del 15 agosto (v0.11.0): una settantina di pellegrini a piedi dalla Cattedrale al Santuario dell'Annunziata, a gruppi, lungo la via del carro di Sant'Alberto al contrario; la quindicina e Sant'Alberto c'erano già [6, 15].
 ✅ Vento del giorno: scirocco con sabbia nell'aria e controra fino alle 18, maestrale con le folate (v0.4.0) [3].
 ⏳ Foschia vera nel cielo con lo scirocco (serve una modifica al motore), onde sulle mura con il maestrale, aliscafi e funivia fermi [3].
 ✅ Saluto di rispetto «Sabbinirica» agli anziani, che rispondono «Santu e riccu» (v0.3.0) [4].

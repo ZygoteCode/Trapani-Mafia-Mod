@@ -2,6 +2,9 @@
 
 ## 0.11.0 — in corso
 
+### Cultura siciliana (fase 11)
+- **Il calendario dell'anno nel ciclo**: Carnevale con maschere e coriandoli, la scinnuta di un gruppo dei Misteri nei venerdì di Quaresima, la questua di San Giuseppe, i Morti con il cannistru e il cimitero, gli zampognari a Natale, il pellegrinaggio all'alba del 15 agosto. Cinque accessori nuovi in Blockbench.
+
 ### Società civile (fase 10)
 - **Presidi nei beni confiscati**: dove la caserma è lontana il bene diventa un presidio della Polizia Municipale; le pattuglie passano più spesso.
 - **Il campo di volontariato** sulla tenuta confiscata nell'uliveto a est della città: grano a giugno, olive a novembre, la cooperativa «Terra Ritrovata»; si lavora una mattina e si riceve il grazie, non soldi.

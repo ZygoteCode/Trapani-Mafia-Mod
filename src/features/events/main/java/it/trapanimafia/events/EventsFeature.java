@@ -81,6 +81,7 @@ public final class EventsFeature implements ModInitializer {
 		Agosto.register();
 		Opera.register();
 		Controra.register();
+		Calendario.register();
 		it.trapanimafia.dialogue.DialogueOptions.register(new Rioni());
 		SceneOptions.register();
 		NewsDesk.addSpecial(day -> switch (it.trapanimafia.core.CityWeather.of(day)) {

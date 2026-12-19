@@ -19,7 +19,13 @@ public final class Abitudini {
 	 * @param weather h hot, m mild, c cold
 	 * @param turn    counts the half minutes: a barman does not do the same thing all morning
 	 */
-	public record Momento(Profession job, Activity doing, boolean female, int age, int index, boolean seated, boolean there, char weather, boolean sunday, double hour, long turn) {
+	public record Momento(Profession job, Activity doing, boolean female, int age, int index, boolean seated, boolean there, char weather, boolean sunday, double hour, long turn,
+						  String feast) {
+		/** A day like the others. */
+		public Momento(Profession job, Activity doing, boolean female, int age, int index, boolean seated, boolean there, char weather, boolean sunday, double hour, long turn) {
+			this(job, doing, female, age, index, seated, there, weather, sunday, hour, turn, "");
+		}
+
 		int one(int in) {
 			return Math.floorMod(index, in);
 		}
@@ -54,8 +60,40 @@ public final class Abitudini {
 	}
 
 	public static Abitudine of(Momento m) {
+		Abitudine feast = feast(m);
+		if (feast != null) {
+			return feast;
+		}
 		Abitudine hands = m.doing() == Activity.WORK || m.doing() == Activity.FISHING ? work(m) : leisure(m);
 		return hands.with(head(m));
+	}
+
+	/** The days of the calendar (phase 11): the masks of Carnival, the baskets and the flowers of the Dead, the laurel of who goes round for San Giuseppe. */
+	private static Abitudine feast(Momento m) {
+		boolean out = m.doing() == Activity.PASSEGGIATA || m.doing() == Activity.VISIT || m.doing() == Activity.FRESCO || m.doing() == Activity.MARKET;
+		switch (m.feast() == null ? "" : m.feast()) {
+			case "carnevale" -> {
+				if (out && m.hour() >= 15 && m.hour() < 20.5 && (m.age() < 14 || m.age() < 30 && m.one(5) == 0)) {
+					return Abitudine.does(null, m.now(3) == 0 ? Gesto.RIDE : Gesto.SALUTA).with(MASCHERA);
+				}
+			}
+			case "morti" -> {
+				if (m.age() < 12 && out && m.hour() >= 8 && m.hour() < 13) {
+					return Abitudine.keeps(CANNISTRU, Gesto.PORTA);
+				}
+				if (m.age() >= 35 && m.doing() == Activity.VISIT && m.hour() >= 7.5 && m.hour() < 12.5) {
+					return Abitudine.keeps(CRISANTEMI, Gesto.PORTA);
+				}
+			}
+			case "san_giuseppe" -> {
+				if (m.doing() == Activity.VISIT && m.age() >= 16 && m.hour() >= 9 && m.hour() < 13 && m.one(2) == 0) {
+					return Abitudine.keeps(RAMO_ALLORO, Gesto.PORTA);
+				}
+			}
+			default -> {
+			}
+		}
+		return null;
 	}
 
 	// ------------------------------------------------------------------ on the head

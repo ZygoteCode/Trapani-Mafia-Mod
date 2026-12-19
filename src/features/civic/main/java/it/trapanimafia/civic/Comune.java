@@ -120,8 +120,9 @@ final class Comune {
 			MinecraftServer server = CivicFeature.server();
 			return server != null && now.interdicted(faction, CityCalendar.day(server.overworld().getOverworldClockTime()));
 		};
-		DailyEvents.badRoad = day -> now.roads().contains(day);
-		DailyEvents.schoolShut = day -> now.roofs().contains(day);
+		java.util.function.LongPredicate roads = DailyEvents.badRoad, roofs = DailyEvents.schoolShut;
+		DailyEvents.badRoad = day -> now.roads().contains(day) || roads.test(day);
+		DailyEvents.schoolShut = day -> now.roofs().contains(day) || roofs.test(day);
 		// a contract won with an envelope
 		TrapaniEvents.MISSION_COMPLETED.register((player, id, template, success) -> {
 			if (success && "appalto".equals(template)) {

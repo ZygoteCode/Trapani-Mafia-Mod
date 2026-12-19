@@ -17,7 +17,9 @@ public enum Accessorio {
 	TAZZINA(false), FASCICOLO(false), GUANTIERA_DOLCI(false), PENNELLO(false), OPUSCOLO(false), BASTONE(false), RETE_IN_SPALLA(false), PORTAFILTRO(false), BICCHIERE(false), PALA_SALINARO(false), BADILE(false), AGO_RETE(false),
 	CONO_CALIA(false), LIBRO(false), PANARU(false), STECCA(false),
 	/** For the processions: the clapper of who gives the orders, the candle, the banner of the guilds, the muffled drum and its stick. */
-	CIACCULA(false), CERO(false), STENDARDO(false), TAMBURO(false), BACCHETTA(false);
+	CIACCULA(false), CERO(false), STENDARDO(false), TAMBURO(false), BACCHETTA(false),
+	/** For the days of the calendar (phase 11): the Carnival mask of the children, the basket of the Dead, the chrysanthemums for the cemetery, the laurel of San Giuseppe, the bagpipe of the novena. */
+	MASCHERA(true), CANNISTRU(false), CRISANTEMI(false), RAMO_ALLORO(false), CIARAMEDDA(false);
 
 	private final boolean worn;
 

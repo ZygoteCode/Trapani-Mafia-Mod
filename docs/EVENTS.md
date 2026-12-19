@@ -6,6 +6,9 @@ Il gioco usa un calendario compresso di **28 giorni di gioco** (`EventsFeature.C
 
 | Giorno del ciclo | Evento | Orario di gioco |
 |---|---|---|
+| 1 | **Carnevale** (v0.11.0) | dalle 15 alle 20:30 i bambini (e qualche giovane) in maschera, coriandoli nel centro storico, nel Borgo e a San Pietro; al bar le cassatelle |
+| 2 | **Venerdì di Quaresima, la scinnuta** (v0.11.0) | dalle 18:30 alle 20 uno dei venti gruppi dei Misteri (un altro a ogni ciclo) scende in chiesa per la messa; fuori due tamburi a lutto e la gente del suo ceto alla porta |
+| 3 | **San Giuseppe** (v0.11.0) | dalle 9 alle 13 chi ha fatto voto va di porta in porta con il ramo d'alloro: «San Giusippuzzu, ci dati nenti?» |
 | 4 | **21 marzo, Giornata della memoria e dell'impegno** in ricordo delle vittime innocenti delle mafie: corteo silenzioso da Piazza Garibaldi a Piazza Vittorio Emanuele; le organizzazioni non chiedono incarichi | il corteo parte tra le 9:30 e le 11 se c'è un giocatore entro 300 blocchi da Piazza Garibaldi (v0.3.0) |
 | 5 | **Martedì Santo, la Madre Pietà dei Massari** (v0.11.0) | esce alle 16, gira il centro, alle 22 si ferma in piazza Lucatelli, dove la vegliano fino alla sera dopo |
 | 6 | **Mercoledì Santo, la Madre Pietà del Popolo** (v0.11.0) | esce alle 14:30; alle 18:30 lo scambio del cero davanti a quella dei Massari; rientra alle 22:30, quando parte il rientro dell'altra |
@@ -13,9 +16,11 @@ Il gioco usa un calendario compresso di **28 giorni di gioco** (`EventsFeature.C
 | 9 | **Pasqua** (v0.11.0) | giorno di festa; alle 9:15 il Risorto va alla Cattedrale |
 | 11 | **Santu Patri**, San Francesco di Paola, protettore della gente di mare (v0.11.0) | sul carro dalle 16; verso le 18:45 la benedizione delle barche al porto peschereccio, poi i fuochi |
 | 16 | **Sant'Alberto**, patrono di Trapani (il 7 agosto; nel calendario compresso il giorno prima della Madonna): festa cittadina, uffici chiusi, la città lo vive come una domenica; campane a festa a mezzogiorno (v0.5.0); in serata il **carro** tirato dai devoti dal Santuario alla Cattedrale (v0.11.0) | tutto il giorno; il carro dalle 18:30 |
+| 17, all'alba | **Pellegrinaggio del 15 agosto** (v0.11.0) | dalle 5 una settantina di pellegrini a piedi dalla Cattedrale al Santuario dell'Annunziata, a gruppi, lungo la via del carro di Sant'Alberto al contrario: 3,4 km in un'ora e mezza; poi in chiesa fino alle 9 |
 | 17 | **Festa della Madonna di Trapani**: processione serale dalla Cattedrale per il centro storico, con la banda, poi fuochi d'artificio sul porto | la processione dalle 20:45; i fuochi a mezzanotte, come nella festa vera |
 
-| 26, 27 e 0 | **Mercatino di Natale** in Piazza Vittorio Emanuele (v0.11.0) | dalle 10 alle 21:30 |
+| 23 | **I Morti** (v0.11.0) | la mattina i bambini girano con il *cannistru* che i morti hanno portato loro nella notte (scuole chiuse); uno su quattro dai 35 anni in su va al cimitero con i crisantemi, dalle 8 alle 11:30 |
+| 26, 27 e 0 | **Mercatino di Natale** in Piazza Vittorio Emanuele (v0.11.0) | dalle 10 alle 21:30; dalle 16 alle 19:30 due zampognari girano il centro con la *ciaramedda*, una pastorale scritta per il gioco con il bordone della sacca |
 
 Admin: `/trapani evento massari|popolo|misteri|risorto|paola|alberto|madonna` fa uscire subito una processione, `/trapani evento festa` i fuochi, `/trapani evento fine` rimanda tutti in chiesa. Per tutti: `/trapani calendario` dice che giorno è del ciclo e che cosa c'è oggi.
 
