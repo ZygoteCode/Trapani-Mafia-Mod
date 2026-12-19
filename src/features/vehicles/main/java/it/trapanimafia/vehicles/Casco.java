@@ -1,4 +1,4 @@
-package it.trapanimafia.justice;
+package it.trapanimafia.vehicles;
 
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.economy.EconomyService;
@@ -7,8 +7,8 @@ import it.trapanimafia.residents.ResidentsFeature;
 import it.trapanimafia.residents.entity.CittadinoEntity;
 import it.trapanimafia.residents.model.Profession;
 import it.trapanimafia.residents.model.Resident;
-import it.trapanimafia.vehicles.VehicleEntity;
-import it.trapanimafia.vehicles.VehicleType;
+
+
 import it.trapanimafia.world.TrapaniWorld;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;

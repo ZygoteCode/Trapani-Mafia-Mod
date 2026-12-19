@@ -1,4 +1,4 @@
-package it.trapanimafia.justice;
+package it.trapanimafia.vehicles;
 
 import it.trapanimafia.world.CityRepository;
 import org.junit.jupiter.api.Test;

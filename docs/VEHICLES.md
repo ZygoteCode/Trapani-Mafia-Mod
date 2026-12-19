@@ -131,5 +131,5 @@ Le pagine dei comuni (`memoria/provincia_ae.json`, `provincia_so.json`, `provinc
 
 ## Il casco (v0.11.0, fase 16)
 
-Chi va in motorino o in motocarro senza niente in testa (va bene qualsiasi casco o elmo) e passa entro sedici blocchi da un poliziotto, un carabiniere o un vigile riceve la prima volta un avviso a voce, poi la multa di € 83 (articolo 171 del codice della strada), al massimo una volta al giorno (`justice/Casco`). In auto e in autobus il casco non serve.
+Chi va in motorino o in motocarro senza niente in testa (va bene qualsiasi casco o elmo) e passa entro sedici blocchi da un poliziotto, un carabiniere o un vigile riceve la prima volta un avviso a voce, poi la multa di € 83 (articolo 171 del codice della strada), al massimo una volta al giorno (`vehicles/Casco`). In auto e in autobus il casco non serve.
 

@@ -1,4 +1,4 @@
-package it.trapanimafia.justice;
+package it.trapanimafia.vehicles;
 
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.residents.ResidentsFeature;
@@ -7,7 +7,7 @@ import it.trapanimafia.residents.model.Census;
 import it.trapanimafia.residents.model.Profession;
 import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.residents.sim.Programme;
-import it.trapanimafia.vehicles.VehicleEntity;
+
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.gen.CityHash;
@@ -101,10 +101,10 @@ final class PostoDiBlocco {
 				continue;
 			}
 			CHECKED.put(p.getUUID(), day);
-			if (JusticeService.heat(p) > 0) {
+			if (it.trapanimafia.justice.JusticeService.heat(p) > 0) {
 				p.stopRiding();
 				p.sendSystemMessage(Component.translatable("trapani_mafia.posto_blocco.fermato").withStyle(ChatFormatting.RED));
-				JusticeService.arrest(p, Component.translatable("trapani_mafia.posto_blocco.carabinieri"), false);
+				it.trapanimafia.justice.JusticeService.arrest(p, Component.translatable("trapani_mafia.posto_blocco.carabinieri"), false);
 				it.trapanimafia.dialogue.Voci.nasce("trapani_mafia.voce.posto_blocco", at[0], at[1], day, it.trapanimafia.dialogue.Voci.street(at[0], at[1]));
 			} else {
 				p.sendSystemMessage(Component.translatable("trapani_mafia.posto_blocco.controllo").withStyle(ChatFormatting.AQUA));
