@@ -33,6 +33,10 @@ final class Custody {
 	private Custody() {
 	}
 
+	/** Who is at the registration office of the prison now, and until when (game ticks). */
+	static final java.util.Map<java.util.UUID, Long> MATRICOLA = new java.util.concurrent.ConcurrentHashMap<>();
+	static final int MATRICOLA_TICKS = 200;
+
 	static BlockPos center(int cell) {
 		int x = ORIGIN_X + Math.floorMod(cell, CELLS) * SPACING;
 		return new BlockPos(x, it.trapanimafia.world.CityTerrain.standY(x, ORIGIN_Z), ORIGIN_Z);
@@ -49,8 +53,28 @@ final class Custody {
 		String mode = d.detained() && !d.savedMode().isEmpty() ? d.savedMode() : p.gameMode().name();
 		JusticeFeature.save(p, d.withDetention(seconds, mode, cell));
 		p.setGameMode(GameType.ADVENTURE);
-		putInCell(p, city, cell);
 		p.sendSystemMessage(Component.translatable("trapani_mafia.justice.detained", seconds / 60, seconds % 60).withStyle(ChatFormatting.RED));
+		// the transfer (phase 16): first the gate of the real Casa circondariale and the registration office, then the cell
+		Poi prison = Places.nearest(PoiKind.PRISON, 0, 0);
+		if (prison == null) {
+			putInCell(p, city, cell);
+			return;
+		}
+		BlockPos gate = Places.arrival(city, prison.blockX(), prison.blockZ());
+		p.teleportTo(city, gate.getX() + 0.5, gate.getY(), gate.getZ() + 0.5, Set.of(), p.getYRot(), 0f, true);
+		MATRICOLA.put(p.getUUID(), city.getGameTime() + MATRICOLA_TICKS);
+		p.sendSystemMessage(Component.translatable("trapani_mafia.carcere.matricola").withStyle(ChatFormatting.GRAY));
+		java.util.UUID id = p.getUUID();
+		it.trapanimafia.core.TrapaniScheduler.later(MATRICOLA_TICKS, server -> {
+			MATRICOLA.remove(id);
+			ServerPlayer again = server.getPlayerList().getPlayer(id);
+			ServerLevel level = TrapaniWorld.level(server);
+			if (again != null && level != null && JusticeFeature.data(again).detained()) {
+				ensureCell(level, JusticeFeature.data(again).cell());
+				putInCell(again, level, JusticeFeature.data(again).cell());
+				again.sendSystemMessage(Component.translatable("trapani_mafia.carcere.in_cella").withStyle(ChatFormatting.GRAY));
+			}
+		});
 	}
 
 	/** Once per second for a detained player: counts down, keeps them inside, releases at the end. */
@@ -61,6 +85,9 @@ final class Custody {
 			return;
 		}
 		BlockPos c = center(d.cell());
+		if (MATRICOLA.containsKey(p.getUUID())) {
+			return; // still at the registration office: the time of the sentence starts in the cell
+		}
 		if (p.level() != city || p.distanceToSqr(c.getX() + 0.5, c.getY(), c.getZ() + 0.5) > 3.5 * 3.5 + 4) {
 			ensureCell(city, d.cell());
 			putInCell(p, city, d.cell());

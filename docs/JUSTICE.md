@@ -186,3 +186,5 @@ In ogni cella della sezione di gioco della Casa circondariale ci sono un **leggi
 
 La **fotocamera** (`FotocameraItem`, € 120 nei negozi di elettronica; giornalisti e forze dell'ordine la ricevono alla scelta del ruolo) scatta con il tasto destro, una foto ogni due secondi: la **fotografia** che esce porta scritti la via (o «in campagna»), il giorno e l'ora, e fino a tre persone che si vedono nell'inquadratura. Per chi indaga (forze dell'ordine e giornalisti) la foto scattata a meno di dieci blocchi da un indizio non ancora trovato del proprio caso lo rivela, come se lo si fosse trovato a mano. Il **taccuino** è il libro con penna di Minecraft, in vendita in libreria a € 6.
 
+**La traduzione** (`Custody.detain`): chi va in cella passa prima dieci secondi all'ingresso della Casa circondariale vera (il punto della mappa), all'ufficio matricola — le impronte, la fotografia, la consegna degli effetti personali, due agenti della polizia penitenziaria —; poi la cella della sezione di gioco. Il tempo della pena comincia quando la porta si chiude.
+
