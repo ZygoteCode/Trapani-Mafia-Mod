@@ -170,6 +170,8 @@ final class Inchiesta implements DialogueOptions.Provider {
 				out.add(new DialogueOptions.Option("inchiesta_inizia", Component.translatable("trapani_mafia.inchiesta.opzione_inizia"), 45));
 			} else if (d.ready() && !d.waiting(day)) {
 				out.add(new DialogueOptions.Option("inchiesta_pubblica", Component.translatable("trapani_mafia.inchiesta.opzione_pubblica", d.out() + 1), 60));
+				// the clerk who reported to ANAC is among the sources: the paper may be tempted to name them (phase 13 [35])
+				out.add(new DialogueOptions.Option("inchiesta_pubblica_nome", Component.translatable("trapani_mafia.inchiesta.opzione_pubblica_nome"), 61));
 			} else if (d.active()) {
 				out.add(new DialogueOptions.Option("inchiesta_punto", Component.translatable("trapani_mafia.inchiesta.opzione_punto"), 30));
 			}
@@ -235,6 +237,16 @@ final class Inchiesta implements DialogueOptions.Provider {
 				save(p, d.defended(Math.min(d.lawsuitEnds(), day + LAWSUIT_WITH_LAWYER)));
 				p.sendSystemMessage(Component.translatable("trapani_mafia.inchiesta.difesa", r.fullName()).withStyle(ChatFormatting.GREEN));
 				return DialogueOptions.Reply.of(Dialogue.say(npc, r, p, "inchiesta_avvocato", null).orElse(null));
+			}
+			case "inchiesta_pubblica_nome" -> {
+				// the duty of confidentiality broken: the source is exposed, the town trusts the paper less, and the clerk is moved to another office
+				Resident.Relation rel = r.relation(p.getUUID());
+				rel.changeAffinity(-10);
+				rel.remember("fonte_esposta");
+				ResidentsFeature.markDirty();
+				FactionsFeature.setProfile(p, FactionsFeature.profile(p).withReputation(Profile.CITY, -6));
+				p.sendSystemMessage(Component.translatable("trapani_mafia.inchiesta.fonte_esposta").withStyle(ChatFormatting.RED));
+				return DialogueOptions.Reply.of(print(p, npc, r, d, day));
 			}
 			case "inchiesta_pubblica" -> {
 				return DialogueOptions.Reply.of(print(p, npc, r, d, day));
