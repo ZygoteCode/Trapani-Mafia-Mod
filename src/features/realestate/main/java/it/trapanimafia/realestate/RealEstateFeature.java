@@ -146,6 +146,7 @@ public final class RealEstateFeature implements ModInitializer {
 
 		CityGuard.register();
 		Dipendenti.register();
+		CasaPiena.register();
 		// lots owned by a player are protected from everybody else
 		PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, blockEntity) -> {
 			if (!(player instanceof ServerPlayer sp) || level.dimension() != TrapaniWorld.LEVEL) {

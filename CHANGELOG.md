@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **Casa piena**: tre giocatori nella casa di uno fanno la tavolata.
 - **I gesti del mestiere**: nei turni a bottega ogni gesto sugli arredi del mestiere fa avanzare il turno.
 - **I pedoni si scansano**: davanti a chi guida la gente si sposta, e ogni tanto protesta.
 - **La filiera del pesce**: con il fermo o il maestrale le barche restano in porto, e il pesce fresco in pescheria finisce.
