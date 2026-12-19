@@ -42,7 +42,8 @@ final class PhoneCalls {
 		} catch (IllegalArgumentException e) {
 			r = null;
 		}
-		if (r == null || !r.alive) {
+		// the dead, and who is away under protection: their number no longer answers
+		if (r == null || !r.alive || it.trapanimafia.core.Assenti.away.test(r.id())) {
 			ServerPlayNetworking.send(p, new PhoneFeature.CallView(contact.name(), "unreachable", "", "", ""));
 			return;
 		}

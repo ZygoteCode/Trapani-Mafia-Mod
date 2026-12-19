@@ -121,6 +121,14 @@ public final class ConfiscationPlanner {
 	 * youth centre, the elderly: day centre), else an anti-racket office where shops are many, else a library or a
 	 * cooperative. {@code local} and {@code city}: children 6-13, teenagers 14-19, people over 65 and everybody.
 	 */
+	/** How far, in blocks, a quarter must be from the nearest police station for a confiscated building there to become a post of the municipal police. */
+	static final double POLICE_FAR = 900;
+
+	/** Whether a building should become a post of the municipal police: far from every station and among enough people (200 blocks round) to serve. */
+	static boolean farFromPolice(double nearestStation, int people) {
+		return nearestStation >= POLICE_FAR && people >= 40;
+	}
+
 	static String useFor(int[] local, int[] city, int shops, int n) {
 		String[] uses = {"doposcuola", "centro_giovanile", "centro_anziani"};
 		double best = 1.15;

@@ -1,5 +1,6 @@
 package it.trapanimafia.justice;
 
+import it.trapanimafia.core.Presidi;
 import it.trapanimafia.residents.ResidentsFeature;
 import it.trapanimafia.residents.entity.CittadinoEntity;
 import it.trapanimafia.residents.model.Activity;
@@ -99,7 +100,8 @@ final class PatrolDirector {
 				continue;
 			}
 			if (now >= NEXT_TRY.getOrDefault(p.getUUID(), Long.MIN_VALUE) && JusticeService.heat(p) == 0 && p.getVehicle() == null) {
-				NEXT_TRY.put(p.getUUID(), now + RETRY_TICKS);
+				// near a post of the municipal police in a confiscated building the patrols come round twice as often
+				NEXT_TRY.put(p.getUUID(), now + (Presidi.near.test(p.getX(), p.getZ()) ? RETRY_TICKS / 2 : RETRY_TICKS));
 				patrol = start(city, p);
 				if (patrol != null) {
 					PATROLS.put(p.getUUID(), patrol);

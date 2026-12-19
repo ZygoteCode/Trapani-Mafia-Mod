@@ -86,12 +86,12 @@ Napulicraft analizzato (architettura, API 26.4), versioni verificate (MC 26.4, L
 ✅ Proposte dei giocatori al bando del Comune dall'app «Comune» (v0.4.0) [2].
 ✅ Senza proposte il bene si degrada: bando aperto, poi abbandono con cartello e ragnatele finché arriva un progetto (v0.8.0) [2].
 ✅ Memoria: i luoghi reali della città intitolati alle vittime, con l'indicazione per andarci (v0.3.0).
-⏳ Beni che diventano presidi pubblici; campo di volontariato su una tenuta confiscata, premio solo relazionale [3, 4].
+✅ Beni che diventano presidi pubblici (v0.11.0): nei quartieri a più di 900 blocchi da ogni caserma il bene confiscato diventa un presidio della Polizia Municipale, con due vigili dentro, e lì intorno le pattuglie passano il doppio delle volte [3]. Campo di volontariato (v0.11.0) sulla tenuta confiscata nel grande uliveto a est della città, affidata alla cooperativa immaginaria «Terra Ritrovata»: due giorni per il grano e due per le olive, i ragazzi della città al lavoro con chi li guida; il giocatore lavora con loro una mattina e riceve solo il saluto di chi gli era accanto, mai denaro [4].
 ⏳ L'impresa confiscata che resiste al boicottaggio e diventa una cooperativa di ex dipendenti [5].
 ✅ Commercio libero: vetrofania sui negozi del comitato con effetto soglia; chi rifiuta la busta aderisce (v0.5.0) [6, 8].
 ✅ Accompagnare chi denuncia: associazione antiracket di fantasia, sostegno con la spesa e le visite, accompagnamento al Palazzo di Giustizia il giorno dell'udienza, denuncia confermata o ritirata (v0.7.0) [8].
 ✅ Adesivi all'alba: evento unico, adesivi listati a lutto con slogan originali per cinque giorni, il comitato cresce, la città ne parla, i giocatori ne attaccano altri (v0.8.0) [7].
-⏳ Testimoni protetti (un costo, non un premio) e collaboratori di giustizia (pena ridotta, obbligo di dire tutto) [9, 10].
+✅ Testimoni protetti (v0.11.0): un commerciante su tre che conferma la denuncia parte con tutta la famiglia per un ciclo, con il programma di protezione; il numero non risponde, la casa resta buia, la bottega chiusa; poi il ritorno, raccontato dal giornale. Un costo, non un premio [9]. Collaboratori di giustizia (v0.11.0): pena ridotta di due terzi, ma un nome di copertura, il verbale da rendere a un magistrato entro tre giorni, due cicli lontano dalle strade dell'organizzazione, messaggi ostili (solo parole); chi commette altro, rientra in un gruppo o non rende il verbale perde i benefici e la pena condonata torna come accusa [10].
 ⏳ Inchiesta giornalistica in più puntate con due conferme prima di pubblicare; radio di quartiere satirica [11, 12].
 ✅ 21 marzo: giornata senza incarichi delle organizzazioni, corteo silenzioso da Piazza Garibaldi a Piazza Vittorio Emanuele, minuto di silenzio, invito ad aprire la Memoria, nessun premio (v0.3.0) [13].
 ⏳ La scuola che fa memoria; meno reclutamento dove ci sono doposcuola e palestre nei beni confiscati [14, 15].

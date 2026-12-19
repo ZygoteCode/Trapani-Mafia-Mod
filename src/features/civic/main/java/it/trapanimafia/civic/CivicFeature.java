@@ -74,12 +74,12 @@ public final class CivicFeature implements ModInitializer {
 	private static final java.util.Set<Integer> ABANDONMENT_TOLD = java.util.concurrent.ConcurrentHashMap.newKeySet();
 	/** The use written on the plaque. */
 	static final Map<String, String> PLAQUE_USE = Map.of("doposcuola", "Doposcuola", "biblioteca", "Biblioteca", "centro_giovanile",
-			"Centro giovanile", "antiracket", "Sportello antiracket", "cooperativa", "Cooperativa sociale", "centro_anziani", "Centro anziani");
+			"Centro giovanile", "antiracket", "Sportello antiracket", "cooperativa", "Cooperativa sociale", "centro_anziani", "Centro anziani", "presidio", "Presidio della Polizia Municipale");
 	/** Residents volunteering now, by confiscation id. */
 	static final Map<Integer, List<UUID>> ON_DUTY = new HashMap<>();
 
 	/** The social uses a call for projects can choose among. */
-	public static final List<String> CALL_USES = List.of("doposcuola", "biblioteca", "centro_giovanile", "centro_anziani", "antiracket", "cooperativa");
+	public static final List<String> CALL_USES = List.of("doposcuola", "biblioteca", "centro_giovanile", "centro_anziani", "antiracket", "cooperativa", "presidio");
 
 	/** Client -> server: refresh the "Comune" app ("aggiorna") or propose a use for a building ("proponi"). */
 	public record CallAction(String action, int id, String use) implements net.minecraft.network.protocol.common.custom.CustomPacketPayload {
@@ -242,6 +242,29 @@ public final class CivicFeature implements ModInitializer {
 		return Committee.data(server).support();
 	}
 
+	/** The posts of the municipal police open in confiscated buildings, as columns; refreshed every minute by the server. */
+	private static volatile List<int[]> presidi = List.of();
+
+	/** Whether a column is within 300 blocks of a post of the municipal police in a confiscated building. */
+	static boolean presidio(double x, double z) {
+		for (int[] p : presidi) {
+			if (Math.hypot(p[0] - x, p[1] - z) <= 300) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static void refreshPresidi(MinecraftServer server) {
+		List<int[]> out = new java.util.ArrayList<>();
+		for (CivicData.Confiscation c : data(server).confiscations()) {
+			if (c.assigned() && "presidio".equals(c.use())) {
+				out.add(new int[] {c.x(), c.z()});
+			}
+		}
+		presidi = List.copyOf(out);
+	}
+
 	public static CivicData data(MinecraftServer server) {
 		CivicData d = server.overworld().getAttached(CIVIC);
 		return d == null ? CivicData.EMPTY : d;
@@ -276,6 +299,15 @@ public final class CivicFeature implements ModInitializer {
 				: day == lastAbandonedDay ? "trapani_mafia.news.special.abbandono"
 				: day == lastSeizedDay ? "trapani_mafia.news.special.sequestro" : null);
 		DialogueOptions.register(new VolunteerOptions());
+		Campo.register();
+		Protezione.register();
+		// a confiscated building that is now a post of the municipal police: the patrols come round sooner (docs/studi/MAFIA_E_ANTIMAFIA.md, 6.3)
+		it.trapanimafia.core.Presidi.near = (x, z) -> presidio(x, z);
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(server -> {
+			if (server.getTickCount() % 1200 == 3) {
+				refreshPresidi(server);
+			}
+		});
 		CasaComune.register();
 		// "commercio libero": the committee of the shops that never pay the envelope
 		it.trapanimafia.core.ShopCommittee.setRegister(Committee::member);
@@ -490,6 +522,16 @@ public final class CivicFeature implements ModInitializer {
 			if (ConfiscationPlanner.business(p.kind()) && Math.hypot(p.blockX() - x, p.blockZ() - z) <= 150) {
 				shops++;
 			}
+		}
+		// a quarter far from every police station: the building becomes a post of the municipal police (docs/studi/MAFIA_E_ANTIMAFIA.md, 6.3)
+		double police = Double.MAX_VALUE;
+		for (var p : city.data().pois()) {
+			if (p.kind() == it.trapanimafia.world.city.CityEnums.PoiKind.POLICE) {
+				police = Math.min(police, Math.hypot(p.blockX() - x, p.blockZ() - z));
+			}
+		}
+		if (ConfiscationPlanner.farFromPolice(police, local[3])) {
+			return "presidio";
 		}
 		return ConfiscationPlanner.useFor(local, all, shops, n);
 	}

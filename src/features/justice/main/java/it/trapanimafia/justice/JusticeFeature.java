@@ -60,6 +60,7 @@ public final class JusticeFeature implements ModInitializer {
 		ServerPlayNetworking.registerGlobalReceiver(JusticePayloads.Choice.TYPE,
 				(payload, context) -> JusticeService.choose(context.player(), payload.stage(), payload.option()));
 		DialogueOptions.register(new JusticeOptions());
+		Programma.register();
 
 		// hitting a citizen (or an officer) is a crime
 		ResidentHooks.onAggression((player, npc, r) -> {

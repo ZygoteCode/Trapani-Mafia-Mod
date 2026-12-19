@@ -116,6 +116,15 @@ public record Profile(boolean chosen, String role, String faction, int rank, Map
 		return new Profile(chosen, role, faction, rank, reputation, heat, family, familyName, List.copyOf(l));
 	}
 
+	public Profile withoutFlag(String flag) {
+		if (!flags.contains(flag)) {
+			return this;
+		}
+		List<String> l = new ArrayList<>(flags);
+		l.remove(flag);
+		return new Profile(chosen, role, faction, rank, reputation, heat, family, familyName, List.copyOf(l));
+	}
+
 	public Profile withFaction(String newFaction, int newRank) {
 		return new Profile(chosen, role, newFaction, newRank, reputation, heat, family, familyName, flags);
 	}

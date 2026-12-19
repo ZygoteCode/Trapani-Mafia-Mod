@@ -59,7 +59,18 @@ final class Antiracket {
 
 	/** A report: the shop, who reported, where, when; the support so far (keys "player:day:kind") and the outcome. */
 	record Case(int id, long shop, String keeper, String street, String kind, long opened, long hearing, int support,
-				List<String> supporters, boolean escorted, String outcome) {
+				List<String> supporters, boolean escorted, String outcome, long protectedUntil) {
+		/** A report as it is opened: nobody has had to leave. */
+		Case(int id, long shop, String keeper, String street, String kind, long opened, long hearing, int support,
+			 List<String> supporters, boolean escorted, String outcome) {
+			this(id, shop, keeper, street, kind, opened, hearing, support, supporters, escorted, outcome, Long.MIN_VALUE);
+		}
+
+		/** The family of the shopkeeper is under protection until that day (after it: -1, they are back). */
+		Case protectedUntil(long day) {
+			return new Case(id, shop, keeper, street, kind, opened, hearing, support, supporters, escorted, outcome, day);
+		}
+
 		static final Codec<Case> CODEC = RecordCodecBuilder.create(i -> i.group(
 				Codec.INT.fieldOf("id").forGetter(Case::id),
 				Codec.LONG.fieldOf("shop").forGetter(Case::shop),
@@ -71,7 +82,8 @@ final class Antiracket {
 				Codec.INT.fieldOf("support").forGetter(Case::support),
 				Codec.STRING.listOf().fieldOf("supporters").forGetter(Case::supporters),
 				Codec.BOOL.fieldOf("escorted").forGetter(Case::escorted),
-				Codec.STRING.fieldOf("outcome").forGetter(Case::outcome)
+				Codec.STRING.fieldOf("outcome").forGetter(Case::outcome),
+				Codec.LONG.optionalFieldOf("protected_until", Long.MIN_VALUE).forGetter(Case::protectedUntil)
 		).apply(i, Case::new));
 
 		boolean open() {
@@ -81,11 +93,11 @@ final class Antiracket {
 		Case supported(String key) {
 			List<String> s = new ArrayList<>(supporters);
 			s.add(key);
-			return new Case(id, shop, keeper, street, kind, opened, hearing, support + 1, List.copyOf(s), escorted, outcome);
+			return new Case(id, shop, keeper, street, kind, opened, hearing, support + 1, List.copyOf(s), escorted, outcome, protectedUntil);
 		}
 
 		Case closed(String how, boolean escort) {
-			return new Case(id, shop, keeper, street, kind, opened, hearing, support, supporters, escort, how);
+			return new Case(id, shop, keeper, street, kind, opened, hearing, support, supporters, escort, how, protectedUntil);
 		}
 	}
 
@@ -325,6 +337,14 @@ final class Antiracket {
 		long day = day(server);
 		double hour = hour(server);
 		Data d = data(server);
+		// who testified and had to leave: away for a cycle, then back
+		for (Case c : d.cases()) {
+			if (c.protectedUntil() > 0 && c.protectedUntil() <= day) {
+				save(server, d = d.with(c.protectedUntil(-1)));
+				Protezione.back(server, c, day);
+			}
+		}
+		Protezione.refresh(d, day);
 		// once a cycle, from the second one on, the organisations try a shop and the shopkeeper reports it
 		if (day >= CityCalendar.CYCLE && CityCalendar.cycleDay(day) == ATTEMPT_DAY && hour >= 9 && d.lastAttempt() != day
 				&& d.cases().stream().noneMatch(Case::open)) {
@@ -424,6 +444,9 @@ final class Antiracket {
 
 	static void confirm(MinecraftServer server, Case c, boolean escorted) {
 		Case done = c.closed("confermata", escorted || c.escorted());
+		if (Protezione.needed(done)) {
+			done = Protezione.start(server, done, day(server));
+		}
 		save(server, data(server).with(done));
 		lastConfirmDay = day(server);
 		Resident keeper = resident(c.keeper());

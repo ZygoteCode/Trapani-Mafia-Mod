@@ -177,6 +177,8 @@ public final class JusticeService {
 	public static void report(ServerPlayer p, String kind, int severity, int witnesses, boolean byOfficer) {
 		long day = RoutinePlanner.day(p.level().getOverworldClockTime());
 		JusticeFeature.save(p, JusticeFeature.data(p).add(kind, Math.clamp(severity, 1, 5), Math.max(1, witnesses), day));
+		// who collaborates and commits something new has lied to the prosecutors
+		Programma.onReport(p);
 		int next = Math.min(5, Math.max(heat(p) + 1, severity));
 		setHeat(p, next);
 		Pursuit.markSeen(p);
@@ -369,6 +371,8 @@ public final class JusticeService {
 				"Cu parra assai, campa picca.", "Chi parla troppo, vive poco.");
 		PhoneService.notify(p, Component.translatable("trapani_mafia.justice.prosecutor_office"), "procura",
 				Component.translatable("trapani_mafia.justice.protection_message"));
+		// the programme and its rules: the record within three days, far from the old streets, nothing more
+		Programma.start(p, f, RoutinePlanner.day(p.level().getOverworldClockTime()));
 	}
 
 	private static void payFine(ServerPlayer p, Session s) {

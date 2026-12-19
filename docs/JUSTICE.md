@@ -100,6 +100,17 @@ Dopo due casi chiusi, una volta a settimana la mattina può arrivare un caso **�
 - **Esito giusto**: per le forze dell'ordine € 500, giustizia +15 e un'**operazione della DDA** che indebolisce tutti i membri (una rete troppo debole si scioglie); per i giornalisti € 400, reputazione cittadina +5 e un'inchiesta che fa calare la fiducia tra i membri (−20), che così possono lasciare la rete. La Gazzetta della Falce lo racconta in prima pagina, con una voce civica accanto.
 - **Esito sbagliato**: la DDA rimanda indietro l'informativa (giustizia −5), o il giornale paga € 200 per diffamazione (reputazione cittadina −5).
 
+## Il collaboratore di giustizia (v0.11.0)
+
+Chi collabora in udienza ha la pena ridotta di due terzi, esce dall'organizzazione ed entra nel **programma di protezione**, con le sue regole (`Programma`):
+- un **nome di copertura**, che la Procura usa nei messaggi;
+- il **verbale della collaborazione** entro tre giorni: si rende a un magistrato del Palazzo di Giustizia («Sono qui per il verbale della collaborazione»), che mette a verbale tutti i fatti del fascicolo;
+- per **due cicli** lontano dalle due strade dove si incontrava l'organizzazione: un avviso la prima volta, e dopo tre minuti in tutto il programma è perso;
+- **niente nuovi reati** e nessun gruppo: chi mente o non mantiene le regole perde i benefici, e la parte di pena condonata torna come nuova accusa (inottemperanza);
+- tre **messaggi ostili** da numeri sconosciuti nei primi giorni, solo parole.
+
+Finiti i due cicli, la Procura chiude il programma e si torna a usare il proprio nome.
+
 ## Ancora da fare
 
 casi in più fasi con intercettazioni e pedinamenti, udienze rinviate con convocazione via telefono, avvocati giocatori che difendono altri giocatori.

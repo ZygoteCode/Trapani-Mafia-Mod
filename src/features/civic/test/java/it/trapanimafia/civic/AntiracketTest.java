@@ -48,4 +48,21 @@ class AntiracketTest {
 		Antiracket.Data back = Antiracket.Data.CODEC.parse(JsonOps.INSTANCE, json).getOrThrow();
 		assertEquals(d, back);
 	}
+
+	@Test
+	void whoTestifiedLeavesOneTimeInThree() {
+		int leave = 0;
+		for (int id = 1; id <= 30; id++) {
+			if (Protezione.needed(open(id))) {
+				leave++;
+			}
+		}
+		assertEquals(10, leave);
+		Antiracket.Case away = open(4).closed("confermata", true).protectedUntil(40);
+		Antiracket.Data d = Antiracket.Data.EMPTY.with(away).with(away.supported("p:31:visita"));
+		var json = Antiracket.Data.CODEC.encodeStart(JsonOps.INSTANCE, d).getOrThrow();
+		Antiracket.Data back = Antiracket.Data.CODEC.parse(JsonOps.INSTANCE, json).getOrThrow();
+		assertEquals(40, back.cases().getFirst().protectedUntil(), "the day of the return is kept, also through changes of the case");
+		assertEquals(Long.MIN_VALUE, open(5).protectedUntil(), "an old register without the field reads as nobody away");
+	}
 }

@@ -2,6 +2,12 @@
 
 ## 0.11.0 — in corso
 
+### Società civile (fase 10)
+- **Presidi nei beni confiscati**: dove la caserma è lontana il bene diventa un presidio della Polizia Municipale; le pattuglie passano più spesso.
+- **Il campo di volontariato** sulla tenuta confiscata nell'uliveto a est della città: grano a giugno, olive a novembre, la cooperativa «Terra Ritrovata»; si lavora una mattina e si riceve il grazie, non soldi.
+- **Testimoni protetti**: chi ha testimoniato può dover partire con la famiglia per un ciclo; il suo numero non risponde, poi torna.
+- **Collaboratori di giustizia** con le regole del programma: verbale entro tre giorni, lontano dalle vecchie strade, niente nuovi reati; chi mente perde i benefici.
+
 ### Tutele dei contenuti (fase 10)
 - **I nomi dei boss veri** non si possono scrivere nella chat del server né nei messaggi del telefono. Il mod non li contiene: conosce solo la loro impronta (SHA-256), e solo dei nomi interi, perché tanti siciliani onesti portano gli stessi cognomi.
 - **Nessun negozio vero nelle storie di pizzo**: l'incarico della busta indica solo la via della bottega.

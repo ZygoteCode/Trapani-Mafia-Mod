@@ -74,6 +74,18 @@ Una volta in ogni mondo (dal secondo ciclo, all'alba del giorno 21; `/trapani ad
 - Due negozi vicini al comitato aderiscono; il comitato scrive al telefono di tutti; la Gazzetta della Falce ne parla il giorno stesso e il giorno dopo; i cittadini ne parlano nelle chiacchiere (`TalkOfTheTown`, argomento `adesivi`).
 - I negozianti del comitato danno un rotolo di 16 adesivi al giorno; il giocatore ne attacca uno con il tasto usa su un muro libero all'altezza degli occhi (un punto di reputazione civica ogni quattro).
 
+## Presidi pubblici (v0.11.0)
+
+Quando il bene sta in un quartiere a più di 900 blocchi da ogni caserma e ha intorno almeno quaranta abitanti (200 blocchi), il Comune lo destina a **presidio della Polizia Municipale**: due vigili dentro dalle 8 alle 20, la targa «Presidio della Polizia Municipale», e nel raggio di 300 blocchi le pattuglie passano il doppio delle volte (`Presidi.near`, letto dalle pattuglie della giustizia). Il presidio si può anche proporre al bando dall'app «Comune».
+
+## Il campo di volontariato (v0.11.0)
+
+La tenuta confiscata è il **grande uliveto a est della città** (il frutteto più grande della mappa), affidato alla cooperativa immaginaria **«Terra Ritrovata»**. Nei giorni 12 e 13 del ciclo (giugno, il grano) e 23 e 24 (novembre, le olive) ci lavorano i ragazzi della città, uno su venti tra chi studia o cerca lavoro dai 18 ai 32 anni, guidati da chi della cooperativa ha più esperienza; c'è la tenda con il tavolo lungo, le cassette e la bacheca. Chiedendo a uno di loro «Posso dare una mano con la raccolta?» il giocatore lavora con loro: due minuti nell'uliveto nelle ore di lavoro (7:48–12:36, 16–19) e il turno è finito. Il premio è solo relazionale: simpatia di chi gli era accanto, che lo ricorda, reputazione cittadina, il grazie della cooperativa. Mai denaro (`Campo`).
+
+## Il programma di protezione (v0.11.0)
+
+Un commerciante su tre che **conferma la denuncia** in tribunale parte la mattina dopo con tutta la famiglia, con il programma di protezione: per un ciclo intero non è in città, il suo numero «non è raggiungibile», la bottega resta chiusa, il giornale lo racconta. Un ciclo dopo torna, e l'associazione chiede a tutti di andare a salutarlo. Nessun premio per il giocatore: è il prezzo che paga chi ha testimoniato (`Protezione`, `Assenti`).
+
 ## Scelte di rappresentazione
 
 - Le vittime e la comunità stanno al centro, non chi commetteva i reati; le organizzazioni restano immaginarie e i loro membri non diventano personaggi da ammirare.
@@ -83,4 +95,4 @@ Una volta in ogni mondo (dal secondo ciclo, all'alba del giorno 21; `/trapani ad
 
 ## Da fare
 
-Degrado del bene se nessuno partecipa al bando, beni che diventano presidi pubblici, volontariato su terreni confiscati fuori città, l'impresa confiscata che resiste al boicottaggio, scelte dei commercianti che non pagano (consumo critico), effetti sul quartiere (meno paura, più attività) misurati nel tempo. La giornata del 21 marzo c'è dalla v0.3.0 (vedi [EVENTS.md](EVENTS.md)).
+L'impresa confiscata che resiste al boicottaggio, scelte dei commercianti che non pagano (consumo critico), effetti sul quartiere (meno paura, più attività) misurati nel tempo. La giornata del 21 marzo c'è dalla v0.3.0 (vedi [EVENTS.md](EVENTS.md)).
