@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **I guasti da riparare**: tubature rotte per strada, la segnalazione al Comune con un clic, due operai che le riparano.
 - **Le prenotazioni**: un tavolo per le nove chiesto al ristoratore; chi arriva cena, chi non viene viene ricordato.
 - **Tele Drepano**: la TV locale inventata nel telefono, con il palinsesto del giorno e il telegiornale.
 - **La fotocamera**: foto con via, ora e persone inquadrate; per chi indaga, la foto della scena rivela l'indizio che c'è. Il taccuino in libreria.

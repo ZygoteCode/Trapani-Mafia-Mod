@@ -217,3 +217,7 @@ La **palestra popolare** è un uso nuovo dei beni confiscati (`CasaComune`, `Civ
 
 A un ristoratore si può chiedere, prima delle otto di sera, «Mi tiene un tavolo per stasera alle nove?» (`Prenotazioni`). Chi arriva a meno di dieci blocchi dal ristorante tra le 20:45 e le 21:30 cena: il cùscusu di pesce e il conto di € 25 (o «pagherai la prossima volta», se non ha i soldi), e il padrone gli vuole un po' più bene. Chi non viene trova il tavolo rimasto vuoto: la casa se ne ricorda (fiducia −5, il ricordo «tavolo vuoto»).
 
+## I guasti da riparare (v0.11.0, fase 16)
+
+Ogni mattina dalle 7 due tubature si rompono sotto due vie del centro (scelte per giorno tra Via Torrearsa, il Corso, Via Garibaldi, Via Fardella, Via Staiti, Viale Regina Margherita e il Lungomare): spruzzi e acqua che scorre si vedono da vicino (`Guasti`). Chi passa a meno di cinque blocchi riceve «[Segnala al Comune]» (o `/trapani segnala`): la segnalazione vale +2 di stima della città, e due dei quattro operai del Comune ci vanno a piedi e la riparano entro un'ora. Quello che nessuno segnala lo aggiusta il turno di notte.
+
