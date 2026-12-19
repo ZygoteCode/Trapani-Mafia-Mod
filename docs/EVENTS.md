@@ -193,3 +193,7 @@ Con un residente che ha almeno 25 di simpatia per il giocatore (non della sua fa
 
 Sotto tre schede della Memoria, «La cronologia giudiziaria»: per Gian Giacomo Ciaccio Montalto, per la strage di Pizzolungo e per Mauro Rostagno otto tappe ciascuna (date come le danno le fonti, solo l'anno dove le fonti non concordano), il ruolo dei familiari parte civile e le fonti cliccabili (`memoria/cronologie.json`, letto da `MemoriaClient`; ogni cronologia si aggancia alla scheda con lo stesso nome). Nessun nome di imputati, condannati o mandanti: «due capimafia», «gli imputati»; i nomi che compaiono sono quelli delle vittime, del magistrato Carlo Palermo e di Margherita, già nelle schede. `ContenutiTest` controlla il file con i nomi bloccati. I fatti su cui le fonti non concordano sono rimasti fuori.
 
+## Le leggende alle Mura (v0.11.0, fase 16)
+
+Ogni sera dalle 17:30 alle 20 un anziano in pensione del centro storico (tra i 70 e gli 85 anni, sempre lo stesso) va a sedersi al Bastione Conca, sulle Mura di Tramontana (`Leggende`). A chi gli chiede «Mi racconta una leggenda di Trapani?» racconta una delle cinque storie: la falce di Cerere caduta in mare che fece la città (Drepanon), i buoi che non vollero più muovere la Madonna di Trapani dai Carmelitani, Erice figlio di Venere e la lotta con Ercole, le «donne di fora» (le belle signore che di notte portano fortuna alle case pulite), la sentinella che le notti di tramontana chiama ancora l'ora. Folklore raccontato con garbo, battute da rivedere con un parlante.
+

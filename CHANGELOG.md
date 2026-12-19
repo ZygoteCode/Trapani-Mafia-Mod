@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **Le leggende alle Mura e i souvenir onesti**: il cantastorie del Bastione Conca la sera; il ciondolo di corallo tra i souvenir, mai la mafia come ricordo.
 - **Le voci di quartiere**: un fatto visto da chi abita vicino passa di amico in amico, meno sicuro a ogni passaggio; «Che si dice in giro?».
 - **Le cronologie giudiziarie nella Memoria**: Ciaccio Montalto, Pizzolungo, Rostagno, con i familiari parte civile e le fonti, senza i nomi degli imputati.
 - **La parola data**: i vicini che ti vogliono bene accettano una mano con la spesa; mantenere la parola conta.

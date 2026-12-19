@@ -60,7 +60,7 @@ public final class ShopCatalog {
 		OFFERS.put(PoiKind.HARDWARE, List.of(new Offer("minecraft:bucket", 900, 12), new Offer("minecraft:lantern", 1800, 10), new Offer("minecraft:shears", 1200, 8),
 				new Offer("minecraft:flower_pot", 400, 20), new Offer("minecraft:ladder", 1500, 12)));
 		OFFERS.put(PoiKind.GIFT, List.of(new Offer("trapani_mafia:pupo", 2500, 8), new Offer("trapani_mafia:strummula", 600, 12), new Offer("trapani_mafia:coffa", 2200, 6),
-				new Offer("trapani_mafia:sale_trapani", 350, 24)));
+				new Offer("trapani_mafia:sale_trapani", 350, 24), new Offer("trapani_mafia:ciondolo_corallo", 4800, 6)));
 		OFFERS.put(PoiKind.FLORIST, List.of(new Offer("minecraft:rose_bush", 500, 12), new Offer("minecraft:sunflower", 400, 12), new Offer("minecraft:poppy", 150, 30),
 				new Offer("minecraft:cornflower", 150, 30)));
 		OFFERS.put(PoiKind.BOOKS, List.of(new Offer("minecraft:book", 1400, 20), new Offer("minecraft:writable_book", 700, 12), new Offer("minecraft:paper", 20, 60)));
