@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Cultura siciliana (fase 11)
+- **La foschia dello scirocco**: la sabbia nell'aria accorcia la vista e tinge il cielo di ocra.
 - **La Granata Falce**: la squadra di fantasia gioca la domenica, i cori in casa, il risultato al fischio finale, la sciarpa dei tifosi. **La tromba marina** al largo delle mura, che il vecchio pescatore «taglia».
 - **Le feste di paese come gite**: il pullman per San Vito, Castellammare, Mazara di notte, il presepe vivente di Custonaci; il Cous Cous Fest con la gara del cùscusu; cinque cartoline nuove dipinte per il gioco.
 - **La bottega del corallaro**: il maestro, la storia del corallo di Trapani, il minigioco del retroincastro e il ciondolo di corallo.

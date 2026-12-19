@@ -29,6 +29,10 @@ Admin: `/trapani evento massari|popolo|misteri|risorto|paola|alberto|madonna` fa
 
 Con `events.realHolyWeek: true` (pensata per i server; spenta di serie) i Misteri non escono più il settimo giorno di ogni ciclo ma nel **vero Venerdì Santo**, secondo la data di Trapani: quel giorno ogni giorno di gioco è il giorno della processione, il giovedì la Gazzetta la annuncia, dalla Domenica delle Palme la città si prepara, e a Pasqua e Pasquetta gli uffici sono chiusi. Per il resto dell'anno il ciclo scorre senza Misteri. La data si calcola con l'algoritmo di Meeus (`HolyWeek`, provato su quattrocento anni in `HolyWeekTest`). I client seguono il calendario del server (`CalendarSync`).
 
+## La foschia dello scirocco (v0.11.0, fase 11)
+
+Nei giorni di scirocco l'aria si riempie della sabbia d'Africa: negli strati dell'atmosfera del client (`Atmosphere`, lo stesso aggancio della nebbia sulla vetta di Erice) la distanza della nebbia si accorcia fino a 150 blocchi nelle ore più calde (il massimo verso le 15, più leggera la mattina e la sera), e la nebbia e il cielo prendono un ocra lattiginoso: le Egadi ed Erice spariscono all'orizzonte.
+
 ## La domenica della Granata Falce e la tromba marina (v0.11.0, fase 11)
 
 **La Granata Falce** è la squadra della città nel gioco, granata come i colori veri di Trapani ma inventata, come le sue avversarie (Atletico Scirocco, Sporting Maestrale, Virtus Saline, Real Egadi, Unione Tonnara, Dinamo Cassatella, Folgore Zibibbo, Libertas Libeccio). Gioca ogni domenica fuori dall'estate, in casa una volta su due (`Granata`): dalle 15 alle 16:54 dallo stadio si sentono i cori solo quando gioca in casa; al fischio finale tutti leggono il risultato; il lunedì il giornale racconta l'umore della curva. Dalle 12:30 alle 19:30 un tifoso su quattro tra i 12 e i 65 anni gira con la **sciarpa granata**.

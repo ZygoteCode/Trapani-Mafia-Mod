@@ -30,6 +30,49 @@ public final class Atmosphere {
 		shorter(level, builder, EnvironmentAttributes.SKY_FOG_END_DISTANCE, THICK);
 		shorter(level, builder, EnvironmentAttributes.CLOUD_FOG_END_DISTANCE, THICK * 1.5);
 		builder.addPositionalLayer(EnvironmentAttributes.FOG_COLOR, (colour, at, interpolator) -> grey(colour, fog(level, at)));
+		// the scirocco (phase 11 [3]): the sand of Africa in the air, the horizon gone, the sky the colour of milk and ochre
+		hazy(level, builder, EnvironmentAttributes.FOG_END_DISTANCE, HAZE);
+		hazy(level, builder, EnvironmentAttributes.SKY_FOG_END_DISTANCE, HAZE * 1.4);
+		hazy(level, builder, EnvironmentAttributes.CLOUD_FOG_END_DISTANCE, HAZE * 2);
+		builder.addPositionalLayer(EnvironmentAttributes.FOG_COLOR, (colour, at, interpolator) -> sand(colour, haze(level)));
+		builder.addPositionalLayer(EnvironmentAttributes.SKY_COLOR, (colour, at, interpolator) -> sand(colour, haze(level) * 0.75));
+	}
+
+	/** How far one sees at the thickest of the scirocco, in blocks: the Egadi and Erice are gone. */
+	private static final double HAZE = 150;
+
+	/** How much sand is in the air now, from 0 to 1: with the scirocco it rises in the morning, is thickest in the afternoon, settles at night. */
+	public static double haze(ClientLevel level) {
+		long clock = level.getOverworldClockTime();
+		if (it.trapanimafia.core.CityWeather.of(it.trapanimafia.core.CityCalendar.day(clock)) != it.trapanimafia.core.CityWeather.Wind.SCIROCCO) {
+			return 0;
+		}
+		return haze(it.trapanimafia.core.CityCalendar.hour(clock));
+	}
+
+	/** The shape of the day of scirocco, by the hour. */
+	static double haze(double hour) {
+		if (hour < 6 || hour >= 23) {
+			return 0.25;
+		}
+		double peak = Math.exp(-Math.pow((hour - 15) / 5.0, 2));
+		return Math.clamp(0.3 + 0.7 * peak, 0, 1);
+	}
+
+	private static void hazy(ClientLevel level, EnvironmentAttributeSystem.Builder builder, EnvironmentAttribute<Float> distance, double least) {
+		builder.addPositionalLayer(distance, (value, at, interpolator) -> {
+			double haze = haze(level);
+			return haze <= 0 || value <= least ? value : Float.valueOf((float) (value * Math.pow(least / value, haze)));
+		});
+	}
+
+	/** The colour of the air turns to the milky ochre of the sand. */
+	private static Vector3fc sand(Vector3fc colour, double haze) {
+		if (haze <= 0) {
+			return colour;
+		}
+		float light = Math.max(0.18f, Math.max(colour.x(), Math.max(colour.y(), colour.z())));
+		return new Vector3f(colour).lerp(new Vector3f(light * 0.95f, light * 0.82f, light * 0.6f), (float) (haze * 0.8));
 	}
 
 	private static double fog(ClientLevel level, Vec3 at) {
