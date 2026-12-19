@@ -166,3 +166,7 @@ Se il colpevole di un caso è affiliato a un'organizzazione, alla firma del mand
 
 **I ruoli** (`Ruoli`, gancio `core/Ruolo`): il titolo nel dialogo e nei contatti è quello del ruolo. Tra i magistrati, in ordine di necessità, GIP, pubblico ministero, GUP, presidente del collegio, presidente del Tribunale; tra i poliziotti due della sezione catturandi, uno dello SCO e tre della polizia penitenziaria, che fanno il turno 7-19 alla Casa circondariale; tra i carabinieri il Nucleo investigativo, il ROS e i Cacciatori «Sicilia»; il GICO della Guardia di Finanza; due cancellieri tra gli impiegati degli uffici entro 120 blocchi dal Tribunale e due funzionari tra chi lavora in Prefettura.
 
+## La pena che rieduca (v0.11.0, fase 13)
+
+In ogni cella della sezione di gioco della Casa circondariale ci sono un **leggio** (la biblioteca) e un **telaio** (il laboratorio), aggiunti anche alle celle costruite prima (`Rieducazione.furnish`). Chi legge si iscrive al corso: una volta per detenzione la partecipazione vale la liberazione anticipata, un sesto del tempo rimasto. Chi lavora al telaio fa un turno pagato € 2 sul conto (movimento «Lavoro in carcere») con sei secondi in meno, un turno ogni trenta secondi, al massimo dieci per detenzione. Ogni tre minuti un giorno di colloquio porta un messaggio da fuori. All'uscita tutto si azzera.
+

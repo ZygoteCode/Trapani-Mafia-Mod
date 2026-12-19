@@ -73,6 +73,7 @@ final class Custody {
 			release(p);
 		} else {
 			JusticeFeature.save(p, d.withDetentionLeft(left));
+			Rieducazione.second(p, left);
 		}
 	}
 
@@ -88,6 +89,7 @@ final class Custody {
 			TrapaniMafiaMod.LOGGER.warn("Modalità di gioco salvata non valida: {}", d.savedMode());
 		}
 		JusticeFeature.save(p, d.released());
+		Rieducazione.released(p);
 		p.setGameMode(mode);
 		if (city != null) {
 			Poi prison = Places.nearest(PoiKind.PRISON, 0, 0);
@@ -116,6 +118,7 @@ final class Custody {
 			}
 		}
 		if (city.getBlockState(c.below()).is(Blocks.POLISHED_DEEPSLATE)) {
+			Rieducazione.furnish(city, c);
 			return;
 		}
 		BlockState wall = Blocks.STONE_BRICKS.defaultBlockState();
@@ -150,6 +153,7 @@ final class Custody {
 		set(city, c.offset(2, 0, 1), Blocks.CARPET.pick(net.minecraft.world.item.DyeColor.WHITE).defaultBlockState());
 		set(city, c.offset(2, 0, 2), Blocks.CARPET.pick(net.minecraft.world.item.DyeColor.WHITE).defaultBlockState());
 		set(city, c.offset(2, 0, -2), Blocks.CAULDRON.defaultBlockState());
+		Rieducazione.furnish(city, c);
 		TrapaniMafiaMod.LOGGER.info("Cella {} della Casa Circondariale (sezione di gioco) costruita a {}", cell, c);
 	}
 

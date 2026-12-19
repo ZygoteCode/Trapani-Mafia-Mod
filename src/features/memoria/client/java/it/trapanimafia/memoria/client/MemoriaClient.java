@@ -40,6 +40,39 @@ public final class MemoriaClient implements ClientModInitializer {
 			List<String> places) {
 	}
 
+	/** A step of a judicial chronology (phase 13 [36]): the date as the sources give it, the text in the two languages. */
+	record Tappa(String date, String it, String en) {
+	}
+
+	/** The judicial chronology of a card: the steps, the family as a civil party, the sources; {@code match} is the card's name. */
+	record Chronology(String match, List<Tappa> steps, String familyIt, String familyEn, List<Source> sources) {
+	}
+
+	static final String CHRONOLOGIES = "memoria/cronologie.json";
+
+	/** The chronologies, by the name of their card (an empty map without the file). */
+	static java.util.Map<String, Chronology> chronologies() {
+		java.util.Map<String, Chronology> out = new java.util.HashMap<>();
+		try (Reader r = Minecraft.getInstance().getResourceManager().openAsReader(TrapaniIds.id(CHRONOLOGIES))) {
+			for (JsonElement e : JsonParser.parseReader(r).getAsJsonObject().getAsJsonArray("entries")) {
+				JsonObject x = e.getAsJsonObject();
+				List<Tappa> steps = new ArrayList<>();
+				for (JsonElement s : x.getAsJsonArray("steps")) {
+					JsonObject o = s.getAsJsonObject();
+					steps.add(new Tappa(o.get("date").getAsString(), o.get("it").getAsString(), o.get("en").getAsString()));
+				}
+				out.put(x.get("match").getAsString(), new Chronology(x.get("match").getAsString(), List.copyOf(steps),
+						x.has("famiglia_it") ? x.get("famiglia_it").getAsString() : "", x.has("famiglia_en") ? x.get("famiglia_en").getAsString() : "",
+						sources(x.getAsJsonArray("sources"))));
+			}
+		} catch (java.io.FileNotFoundException e) {
+			return out;
+		} catch (Exception e) {
+			TrapaniMafiaMod.LOGGER.warn("Cronologie della Memoria non leggibili", e);
+		}
+		return out;
+	}
+
 	/** A place of the city named after one of the people of the Memoria, with its position (blocks). */
 	record Place(String name, int x, int z) {
 	}
@@ -207,6 +240,7 @@ public final class MemoriaClient implements ClientModInitializer {
 		}
 
 		private Book book = Book.EMPTY;
+		private java.util.Map<String, Chronology> chronologies = java.util.Map.of();
 		private final List<Link> links = new ArrayList<>();
 
 		public String id() { return "memoria"; }
@@ -218,6 +252,7 @@ public final class MemoriaClient implements ClientModInitializer {
 		@Override
 		public void onOpen() {
 			book = load();
+			chronologies = chronologies();
 		}
 
 		@Override
@@ -253,6 +288,23 @@ public final class MemoriaClient implements ClientModInitializer {
 				y = wrap(g, font, Component.literal(e.name()).withStyle(ChatFormatting.BOLD), x, y, w, 0xFF20242B);
 				y = wrap(g, font, Component.literal((english ? e.roleEn() : e.roleIt()) + " · " + date(e.date()) + " · " + e.place()), x, y, w, 0xFF6B7380);
 				y = wrap(g, font, Component.literal(english ? e.textEn() : e.textIt()), x, y + 2, w, 0xFF20242B);
+				Chronology chronology = chronologies.get(e.name());
+				if (chronology != null) {
+					y = wrap(g, font, Component.translatable("trapani_mafia.memoria.cronologia").withStyle(ChatFormatting.BOLD), x, y + 3, w, 0xFF4A5260);
+					for (Tappa s : chronology.steps()) {
+						y = wrap(g, font, Component.literal(date(s.date()) + " — " + (english ? s.en() : s.it())), x + 4, y, w - 4, 0xFF30353D);
+					}
+					String family = english ? chronology.familyEn() : chronology.familyIt();
+					if (!family.isEmpty()) {
+						y = wrap(g, font, Component.literal(family).withStyle(ChatFormatting.ITALIC), x + 4, y + 1, w - 4, 0xFF4A5260);
+					}
+					for (Source s : chronology.sources()) {
+						int top = y;
+						y = wrap(g, font, Component.translatable("trapani_mafia.memoria.source", s.title()).withStyle(ChatFormatting.UNDERLINE), x + 4, y, w - 4, 0xFF2F5FA8);
+						links.add(new Link(top - start, y - start, s.url(), null));
+					}
+					y += 2;
+				}
 				for (Source s : e.sources()) {
 					int top = y;
 					y = wrap(g, font, Component.translatable("trapani_mafia.memoria.source", s.title()).withStyle(ChatFormatting.UNDERLINE), x, y, w, 0xFF2F5FA8);

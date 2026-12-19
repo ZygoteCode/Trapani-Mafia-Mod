@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **La pena che rieduca**: in cella il leggio della biblioteca (liberazione anticipata), il telaio del laboratorio (turni pagati), i giorni di colloquio. La Memoria pronta a mostrare le cronologie giudiziarie.
 - **Le fasi dell'indagine e i ruoli**: la striscia delle sei fasi sulla bacheca, il decreto di intercettazione come carta con scadenza, la DDA di Palermo per i colpevoli affiliati; GIP, pubblico ministero, catturandi, ROS, Cacciatori, polizia penitenziaria alla Casa circondariale, cancellieri e funzionari della Prefettura.
 - **Il telefono che risponde**: il 112 manda una pattuglia; lo Sportello antiracket un volontario che raggiunge chi chiama e porta la bottega vicina nel comitato; la mamma chiama la domenica, pranzo alle due con il conto alla rovescia.
 - **Il dibattito**: il segnalante all'ANAC e la riservatezza delle fonti, la pagina «A confronto» su ergastolo ostativo e 41-bis, la Commissione parlamentare antimafia in Prefettura.
