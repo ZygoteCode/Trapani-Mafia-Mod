@@ -289,6 +289,9 @@ public final class InvestigationService {
 		p.sendSystemMessage(Component.translatable(Lead.WITNESS.equals(lead.type()) ? "trapani_mafia.case.statement" : "trapani_mafia.case.clue_found",
 				lead.witnessName(), what).withStyle(ChatFormatting.AQUA));
 		p.sendOverlayMessage(Component.translatable("trapani_mafia.case.progress", next.found(), next.leads().size()).withStyle(ChatFormatting.AQUA));
+		if (next.found() == InvestigationCase.DECREE_AT && c.found() < InvestigationCase.DECREE_AT && "forze_ordine".equals(FactionsFeature.profile(p).role())) {
+			Decreto.issue(p, next);
+		}
 	}
 
 	/**
@@ -398,8 +401,14 @@ public final class InvestigationService {
 		if (right && !press) {
 			save(p, data(p).withCase(c.withStatus(InvestigationCase.CHARGED)));
 			p.sendSystemMessage(Component.translatable("trapani_mafia.case.warrant", s.name()).withStyle(ChatFormatting.GOLD));
-			PhoneService.notify(p, Component.translatable("trapani_mafia.justice.prosecutor_office"), "procura",
-					Component.translatable("trapani_mafia.sms.case.warrant"));
+			Resident accused = ResidentsFeature.resident(UUID.fromString(c.culprit()));
+			if (accused != null && !accused.faction.isEmpty()) {
+				// the culprit belongs to an organisation: the offence is aggravated and the file goes to the district anti-mafia office (phase 13 [9])
+				PhoneService.notify(p, Component.translatable("trapani_mafia.case.dda"), "procura", Component.translatable("trapani_mafia.case.dda.passa", s.name()));
+			} else {
+				PhoneService.notify(p, Component.translatable("trapani_mafia.justice.prosecutor_office"), "procura",
+						Component.translatable("trapani_mafia.sms.case.warrant"));
+			}
 		} else if (right) {
 			InvestigationCase solved = c.withStatus(InvestigationCase.SOLVED);
 			save(p, data(p).closed(solved, true));

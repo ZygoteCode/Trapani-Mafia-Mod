@@ -107,7 +107,7 @@ public final class Conversation {
 		Resident.Relation rel = r.relation(player.getUUID());
 		// the job and "stranger" in the language of this player (also on a dedicated server, which knows only English)
 		String lang = it.trapanimafia.core.ModLang.code(player);
-		String title = it.trapanimafia.core.ModLang.text(lang, r.profession().key());
+		String title = it.trapanimafia.core.ModLang.text(lang, it.trapanimafia.core.Ruolo.title(r.id(), r.profession().key()));
 		List<DialoguePayloads.View.Opt> opts = new ArrayList<>();
 		for (Option o : options(player, npc, r)) {
 			opts.add(new DialoguePayloads.View.Opt(o.id(), o.label()));

@@ -53,7 +53,7 @@ final class CoreOptions implements DialogueOptions.Provider {
 				rel.changeAffinity(r.has(Trait.DIFFIDENTE) ? 1 : 3);
 				rel.remember("presentati:" + day);
 				ResidentsFeature.markDirty();
-				it.trapanimafia.core.TrapaniEvents.RESIDENT_INTRODUCED.invoker().onIntroduced(player, r.id(), r.displayName(), r.profession().key());
+				it.trapanimafia.core.TrapaniEvents.RESIDENT_INTRODUCED.invoker().onIntroduced(player, r.id(), r.displayName(), it.trapanimafia.core.Ruolo.title(r.id(), r.profession().key()));
 				return DialogueOptions.Reply.of(Conversation.say(npc, r, player, "introduce", null).orElse(null));
 			}
 			case "sabbinirica" -> {

@@ -68,6 +68,7 @@ public final class InvestigationFeature implements ModInitializer {
 		Inchiesta.register();
 		Archivio.register();
 		Latitanza.register();
+		Decreto.register();
 		MissionsFeature.registerTicker(InvestigationService.MISSION, InvestigationService::tick);
 
 		// journalists get their first story soon after choosing the role; officers after their first shift

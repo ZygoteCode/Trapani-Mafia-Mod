@@ -192,6 +192,26 @@ public record InvestigationCase(String id, String kind, String victimName, Strin
 		return (int) leads.stream().filter(Lead::found).count();
 	}
 
+	/** The phases of an investigation, as the board shows them (phase 13 [12]): the names are translation keys {@code trapani_mafia.case.fase.<name>}. */
+	public static final List<String> PHASES = List.of("notizia", "primi_elementi", "richiesta_gip", "riscontri", "informativa", "misura");
+	/** From how many leads the prosecutor asks the GIP for the decree. */
+	public static final int DECREE_AT = 3;
+
+	/**
+	 * Where the case stands: the report of the offence; the first elements; the request to the GIP; the cross-checks; the police report once one suspect
+	 * alone fits, or every lead is in; the precautionary measure once the warrant is signed.
+	 */
+	public int phase() {
+		if (CHARGED.equals(status) || SOLVED.equals(status)) {
+			return 5;
+		}
+		int found = found();
+		if (found > 0 && (compatible().size() == 1 || found == leads.size())) {
+			return 4;
+		}
+		return found == 0 ? 0 : found < DECREE_AT ? 1 : found == DECREE_AT ? 2 : 3;
+	}
+
 	public InvestigationCase withLead(Lead lead) {
 		List<Lead> l = new ArrayList<>(leads.size());
 		for (Lead x : leads) {

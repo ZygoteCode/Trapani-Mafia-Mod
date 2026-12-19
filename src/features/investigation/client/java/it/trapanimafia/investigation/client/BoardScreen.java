@@ -63,6 +63,21 @@ public final class BoardScreen extends Screen {
 		return d == null ? null : d.current().orElse(null);
 	}
 
+	/** The phases of the investigation, a strip under the title: the ones done in thread red, the one under way brighter; the names on the mouse. */
+	private void phases(GuiGraphicsExtractor g) {
+		int phase = current.phase(), n = InvestigationCase.PHASES.size();
+		int x0 = left + 8, w = (PANEL_W - 16 - (n - 1) * 2) / n, y = top + 29;
+		for (int i = 0; i < n; i++) {
+			int x = x0 + i * (w + 2);
+			g.fill(x, y, x + w, y + 3, i < phase ? THREAD : i == phase ? 0xFFE0B040 : 0xFF8A8070);
+			int mx = g.mouseX(), my = g.mouseY();
+			if (mx >= x && mx < x + w && my >= y - 1 && my < y + 4) {
+				g.setTooltipForNextFrame(font, Component.translatable("trapani_mafia.case.fase", i + 1, n,
+						Component.translatable("trapani_mafia.case.fase." + InvestigationCase.PHASES.get(i))), mx, my);
+			}
+		}
+	}
+
 	private boolean network() {
 		return current != null && NetworkCaseGenerator.KIND.equals(current.kind());
 	}
@@ -123,6 +138,7 @@ public final class BoardScreen extends Screen {
 				current.found(), current.leads().size());
 		g.centeredText(font, status, left + PANEL_W / 2, top + 19, MUTED);
 		Talianu.hover(g, font, status, left + 8, top + 18, PANEL_W - 16, 10);
+		phases(g);
 
 		List<Suspect> compatible = current.compatible();
 		List<Suspect> suspects = current.suspects();
