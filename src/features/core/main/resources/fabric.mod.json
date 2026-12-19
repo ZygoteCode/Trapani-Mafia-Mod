@@ -31,7 +31,8 @@
 			"it.trapanimafia.realestate.RealEstateFeature",
 			"it.trapanimafia.events.EventsFeature",
 			"it.trapanimafia.civic.CivicFeature",
-			"it.trapanimafia.usi.UsiFeature"
+			"it.trapanimafia.usi.UsiFeature",
+			"it.trapanimafia.viaggi.ViaggiFeature"
 		],
 		"client": [
 			"it.trapanimafia.client.TrapaniMafiaClient",
@@ -52,7 +53,8 @@
 			"it.trapanimafia.civic.client.CivicClient",
 			"it.trapanimafia.arredi.client.ArrediClient",
 			"it.trapanimafia.personaggi.client.PersonaggiClient",
-			"it.trapanimafia.usi.client.UsiClient"
+			"it.trapanimafia.usi.client.UsiClient",
+			"it.trapanimafia.viaggi.client.ViaggiClient"
 		]
 	},
 	"mixins": [

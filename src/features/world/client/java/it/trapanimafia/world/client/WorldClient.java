@@ -16,6 +16,7 @@ public final class WorldClient implements ClientModInitializer {
 		MiniMap.register();
 		it.trapanimafia.world.client.mare.NaviRenderer.register();
 		it.trapanimafia.world.client.cielo.AereiRenderer.register();
+		it.trapanimafia.world.client.funivia.FuniviaRenderer.register();
 		ClientPlayNetworking.registerGlobalReceiver(CalendarSync.Today.TYPE, (today, context) -> {
 			if (!context.client().hasSingleplayerServer()) {
 				CalendarSync.follow(today);

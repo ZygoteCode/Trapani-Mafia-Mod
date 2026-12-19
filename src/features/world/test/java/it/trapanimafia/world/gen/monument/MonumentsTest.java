@@ -299,7 +299,7 @@ class MonumentsTest {
 		assertEquals(9, count("duomoerice", "rosone"), "the rose of the Duomo");
 		assertEquals(2, count("portacarmine", "statua_nicchia"), "the figure in the niche of Porta Carmine");
 		for (Monument m : monuments) {
-			if (m.onCrag() && !(m instanceof Bastione)) { // the bastions of the sea walls stand on the rocks of the shore
+			if (m.onCrag() && !(m instanceof Bastione) && !(m instanceof Pilone)) { // the bastions of the sea walls stand on the rocks of the shore, the pylons climb from the town
 				assertTrue(m.level(data, null) > 600, m.name() + " is on the mountain");
 			}
 		}

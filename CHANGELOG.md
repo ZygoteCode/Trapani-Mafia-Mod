@@ -2,6 +2,15 @@
 
 ## 0.11.0 — in corso
 
+### La funivia per Erice (fase 9 [1, 16, 27], NC-67)
+- **La linea vera**: tre chilometri da Casa Santa a Erice come li ha OpenStreetMap, con i suoi **diciassette piloni** di acciaio zincato, alti da 10 a 31 metri secondo il terreno e i tetti sotto la fune. Sotto la linea non crescono alberi.
+- **Quarantasette cabine da otto posti** girano sulla fune, una ogni dieci secondi, e seguono l'orologio della città: rallentano in stazione, aprono le porte, girano attorno alla ruota e ripartono dondolando. Dentro c'è gente, di sera si accendono. La mattina escono dal magazzino dietro la ruota, la notte ci tornano.
+- **Le due stazioni**: a valle, su Via Capua, l'atrio con gli sportelli e le macchinette, le scale al primo piano, i tornelli, i marciapiedi con la linea gialla, l'uscita dalla scala dell'ala su Via Erice; a monte, sotto Erice, la sala di vetro su un basamento di pietra e la **terrazza** con le panchine e la **tavola panoramica**.
+- **Gli orari del 2026** stagione per stagione; il lunedì apre alle 14; chiusa con il **maestrale** e un giorno a novembre per i lavori alla fune; la Gazzetta lo scrive.
+- **Il biglietto**: 4 € la corsa, 6,50 andata e ritorno (tariffa dei residenti in provincia). Si sale quando la cabina rallenta al marciapiede; si scende all'arrivo. Accovacciandosi durante il viaggio si chiudono gli occhi e ci si sveglia all'arrivo.
+- Si sentono i rulli dei piloni quando una cabina passa, le macchine delle stazioni, le porte, il vento in quota: quattro suoni nuovi.
+- Sotto il cofano: `world/live/funivia` (`Linea`, `Funivia`), `FuniviaRenderer` (fune, testate, ruote, cabine disegnate dal client come le navi), `FuniviaValle`, `FuniviaMonte`, `Pilone`, la nuova feature **viaggi** (`CabinaEntity`, `Biglietteria`), `tools/gen_funivia.py`. `LineaTest`, `BiglietteriaTest`.
+
 ### I quartieri e i figli lontani (fase 9 [7, 20])
 - **Ogni quartiere ha la sua gente**: centro anziano e pieno di B&B, San Pietro dei pescatori, Cappuccinelli e Fontanelle Sud con tanti bambini e poco lavoro, Villa Rosina costruita la domenica, Xitta del sale. A chi ci abita si può chiedere com'è viverci.
 - **Il lavoro è quello vero**: lavorano 46 persone su cento, 34 tra le donne. I cittadini passano da 2.000 a 3.600, così quasi ogni attività ha qualcuno (nei mondi nuovi).

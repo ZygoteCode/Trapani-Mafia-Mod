@@ -37,6 +37,9 @@ public final class Funivia {
 		}
 	}
 
+	/** The clock of the line on a client, smoother than the one of the game (FuniviaRenderer); NaN on the server. */
+	public static volatile java.util.function.DoubleSupplier clientClock = () -> Double.NaN;
+
 	private Funivia() {
 	}
 

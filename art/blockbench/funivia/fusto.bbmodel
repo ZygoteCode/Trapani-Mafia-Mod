@@ -1,0 +1,172 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "modded_entity",
+		"box_uv": true
+	},
+	"name": "fusto",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 32
+	},
+	"elements": [
+		{
+			"name": "fusto",
+			"box_uv": true,
+			"rescale": false,
+			"locked": false,
+			"light_emission": 0,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-7,
+				0,
+				-7
+			],
+			"to": [
+				7,
+				16,
+				7
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				8,
+				0
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						14,
+						14,
+						28,
+						30
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						14,
+						14,
+						30
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						42,
+						14,
+						56,
+						30
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						28,
+						14,
+						42,
+						30
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						28,
+						14,
+						14,
+						0
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						42,
+						0,
+						28,
+						14
+					],
+					"texture": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "29cbb534-c748-41de-a13a-768bd784ef62"
+		}
+	],
+	"groups": [
+		{
+			"name": "body",
+			"uuid": "0380a298-7f21-43f2-a989-b7b2a6c27168",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"export": true,
+			"visibility": true,
+			"mirror_uv": false,
+			"reset": false,
+			"color": 0,
+			"autouv": 0,
+			"shade": true,
+			"locked": false
+		}
+	],
+	"outliner": [
+		{
+			"uuid": "0380a298-7f21-43f2-a989-b7b2a6c27168",
+			"isOpen": false,
+			"children": [
+				"29cbb534-c748-41de-a13a-768bd784ef62"
+			]
+		}
+	],
+	"textures": [
+		{
+			"path": "",
+			"name": "fusto.png",
+			"folder": "",
+			"namespace": "",
+			"id": "0",
+			"width": 64,
+			"height": 32,
+			"uv_width": 64,
+			"uv_height": 32,
+			"particle": false,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": false,
+			"uuid": "53e4d8ff-bd53-40eb-91e1-ff14a1fad59b",
+			"relative_path": "",
+			"source": "data:image/png;base64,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"
+		}
+	],
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

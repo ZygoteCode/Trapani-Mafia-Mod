@@ -278,6 +278,11 @@ PIECES = {
     "banchetto_calia": dict(names=("Banchetto di calia e simenza", "Calia e Simenza Stand", "Bancuni di calia e simenza"), parts=BIG, sound="wood", light=9),
     "striscione_gasolio": dict(names=("Striscione dei pescatori", "Fishermen's Banner", "Striscioni dî piscaturi"), parts=[(x, y, 0) for y in (0, 1) for x in (0, 1, 2)], sound="wool", hard=0.4, soft=True),
     "striscione_benvenuti": dict(names=("Striscione di benvenuto", "Welcome Banner", "Striscioni di bonarrivata"), parts=[(x, y, 0) for y in (0, 1, 2) for x in (0, 1, 2)], sound="wool", hard=0.4, soft=True),
+    # the stations of the cableway of Erice
+    "tornello": dict(names=("Tornello", "Turnstile", "Turnellu"), sound="metal", hard=2, walk=True, shape=[0.5, 0, 1.5, 8, 16, 14.5]),
+    "biglietteria_automatica": dict(names=("Biglietteria automatica", "Ticket Machine", "Macchinetta dî biglietti"), parts=TALL, sound="metal", hard=2.5, light=6),
+    "tavola_panoramica": dict(names=("Tavola panoramica", "Viewpoint Table", "Tàvula di vidiri luntanu"), sound="stone", hard=2),
+    "scritta_funivia": dict(names=("Scritta della funivia", "Cableway Sign", "Scritta dâ funivìa"), parts=[(x, 0, 0) for x in (0, 1, 2)], sound="metal", soft=True),
     "passerella_nave": dict(names=("Passerella della nave", "Ship's Gangway", "Passaredda dâ navi"), parts=[(x, y, z) for y in (0, 1) for z in range(5) for x in (0, 1)], sound="metal", hard=2),
     "crosta_salina": dict(names=("Crosta di sale", "Salt Crust", "Crusta di sali"), sound="stone", hard=0.6, soft=True),
     "crosta_rotta": dict(names=("Crosta di sale rotta", "Broken Salt Crust", "Crusta di sali rutta"), sound="stone", hard=0.5, soft=True),

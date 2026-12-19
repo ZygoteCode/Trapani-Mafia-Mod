@@ -444,6 +444,15 @@ public abstract class Monument {
 				}
 			}
 			addPlaces(data, list);
+			// the cableway of Erice: the upper station on an outline of its own, the pylons
+			FuniviaMonte monte = new FuniviaMonte(data);
+			list.add(monte);
+			for (int b : monte.also()) {
+				by.put(b, monte); // the small building of the map it stands on
+			}
+			for (it.trapanimafia.world.live.funivia.Linea.Pilone p : it.trapanimafia.world.live.funivia.Linea.PILONI) {
+				list.add(new Pilone(p));
+			}
 			addHeaps(data, list);
 			Porto.add(data, list);
 			c = new City(data, List.copyOf(list), Map.copyOf(by));
@@ -591,6 +600,7 @@ public abstract class Monument {
 				: ref == SanGiovanniErice.OSM ? new SanGiovanniErice(buildings, b)
 				: ref == MuseoSale.OSM ? new MuseoSale(buildings, b)
 				: ref == Palasport.OSM ? new Palasport(buildings, b)
+				: ref == FuniviaValle.OSM ? new FuniviaValle(buildings, b)
 				: ref == Chiosco.STAND ? Chiosco.of(buildings, b)
 				: Lido.of(buildings, b) != null ? Lido.of(buildings, b)
 				: ref == BacinoGalleggiante.OSM ? new BacinoGalleggiante(buildings, b)

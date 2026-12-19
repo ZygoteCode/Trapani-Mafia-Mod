@@ -43,7 +43,7 @@ public final class Usi {
 	}
 
 	/** Gives some pieces their use; a name that ends with "*" is for all those that begin so. */
-	static void on(Uso uso, String... pieces) {
+	public static void on(Uso uso, String... pieces) {
 		for (String piece : pieces) {
 			if (PIECES.put(piece, uso) != null) {
 				throw new IllegalStateException("two uses for " + piece);

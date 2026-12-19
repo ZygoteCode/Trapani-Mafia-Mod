@@ -2826,7 +2826,7 @@ public final class CityChunkBuilder {
 						case SCRUB, MEADOW, CEMETERY -> 61;
 						default -> 0;
 					};
-					if (chance > 0 && h % chance == 0 && clearAround(dx, dz) && !nearMappedTree(x, z)) {
+					if (chance > 0 && h % chance == 0 && clearAround(dx, dz) && !nearMappedTree(x, z) && !it.trapanimafia.world.live.funivia.Linea.under(x, z, 9)) {
 						// the trees of Trapani by the kind of the place (TF-13), small enough for the window of the chunk
 						TreeKind kind = up ? ERICE_TREES[h / 25 % ERICE_TREES.length] : parkTree(ak, h);
 						Trees.build(kind, x, GROUND + lift[i], z, Trees.height(kind, 0, h), M, treePlacer);

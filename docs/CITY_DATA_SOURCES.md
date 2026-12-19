@@ -97,6 +97,13 @@ I file scaricati stanno in `city-data/dem`, fuori dalla mod; nel jar vanno solo 
 
 Il radar del Copernicus DEM arrotonda le cime tra i dirupi: Monte Cofano ci risulta 574 m, e lo strumento lo riporta alla quota rilevata di 659.
 
+## La funivia (v0.11.0)
+
+- **OpenStreetMap**, dall'estratto locale (`.\gradlew.bat probeOsm -PprobeArgs="area=2500,-3500,7500,200 keys=aerialway points=yes"`): la linea `aerialway=gondola` (way 933137166, «Funivia Trapani Erice», 8 posti, 10 minuti) con i suoi diciassette piloni e le due stazioni. © OpenStreetMap contributors, ODbL.
+- **Sito della funivia** (funiviaerice.it, pagine Orari e Tariffe, lette il 19 dicembre 2026): orari 2026 per stagione e giorno, tariffe (la ordinaria 9 € e 15 €, i residenti in provincia 4 € e 6,50), la riapertura del 17 dicembre 2026 dopo la sostituzione della fune. Solo fatti, nessun testo copiato.
+- **Wikipedia**, voce «Funivia Trapani-Erice»: la storia (la prima funivia degli anni Cinquanta, la nuova del 2005), 42 cabine, 3.016,9 m di linea, 663 m di dislivello, 5 m/s. Il gioco ne ha 47 per tenerle a 140 m l'una dall'altra.
+- Il colore delle cabine e l'aspetto delle due stazioni non sono stati verificati: sono disegnati come le funivie di quegli anni, senza marchi.
+
 ## Fonti consultate ma non usate
 
 - **SITR del Comune di Trapani** (WebGIS: ortofoto, CTR, PRG): consultabile, ma le condizioni di riuso dei singoli livelli non sono state verificate. Nessun dato di questi livelli è incluso.

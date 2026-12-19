@@ -243,6 +243,62 @@ def salina_fango_1():
     return suck + pop * 0.8
 
 
+# ---------------------------------------------------------------- the cableway of Erice
+
+@sound("world", group="funivia_rulli")
+def funivia_rulli_1():
+    """The grip of a cabin over the eight rollers of a pylon: eight thumps of rubber on steel, a ring of the arm, the cabin that sways after."""
+    out = np.zeros(int(RATE * 1.4))
+    for k in range(8):
+        t = time(0.16)
+        thump = np.sin(2 * np.pi * (96 + 6 * k) * t) * np.exp(-t / 0.035) + band(noise(len(t), 81 + k), 300, 2400) * np.exp(-t / 0.012) * 0.5
+        i = int((0.05 + k * 0.052) * RATE)
+        out[i:i + len(t)] += thump * (0.7 + 0.3 * math.sin(k))
+    t = time(0.9)
+    out[int(0.1 * RATE):int(0.1 * RATE) + len(t)] += ring(t, [910, 1370, 2210], [0.25, 0.18, 0.1], [0.12, 0.08, 0.05])
+    t = time(0.7)
+    creak = band(noise(len(t), 89), 500, 1500) * np.exp(-((t - 0.35) / 0.18) ** 2) * (0.6 + 0.4 * np.sin(2 * np.pi * 23 * t))
+    out[int(0.6 * RATE):int(0.6 * RATE) + len(t)] += creak * 0.25
+    return room(out, 1.4, 0.25, 90)
+
+
+@sound("world", group="funivia_stazione")
+def funivia_stazione_1():
+    """The station while the rope runs: the drone of the motor, the tyres that push the cabins along, now and then the grip that lets go of the rope."""
+    t = time(4.0)
+    drone = 0.5 * np.sin(2 * np.pi * 50 * t) + 0.3 * np.sin(2 * np.pi * 100 * t + 1) + 0.15 * np.sin(2 * np.pi * 150 * t + 2)
+    tyres = band(noise(len(t), 91), 250, 1300) * (0.55 + 0.45 * np.sin(2 * np.pi * 6.2 * t) ** 2)
+    out = drone * 0.5 + tyres * 0.6
+    for start in (0.9, 2.7):
+        c = clack(92 + int(start * 10), 1500) if "clack" in globals() else ring(time(0.2), [1500, 2300], [0.03, 0.02], [0.6, 0.4])
+        i = int(start * RATE)
+        out[i:i + len(c)] += np.asarray(c)[:len(out) - i] * 0.8
+    return room(out, 4.0, 0.3, 93)
+
+
+@sound("world", group="funivia_porte")
+def funivia_porte_1():
+    """The two tones before the doors move, the hiss of the air, the leaves that slide and meet."""
+    t = time(0.22)
+    beep = np.sin(2 * np.pi * 880 * t) * np.sin(np.pi * t / 0.22)
+    beep2 = np.sin(2 * np.pi * 660 * t) * np.sin(np.pi * t / 0.22)
+    s = time(0.8)
+    slide = band(noise(len(s), 95), 700, 5200) * np.sin(np.pi * np.clip(s / 0.7, 0, 1)) * 0.35 + band(noise(len(s), 96), 80, 400) * np.exp(-((s - 0.35) / 0.25) ** 2) * 0.4
+    b = time(0.18)
+    meet = np.sin(2 * np.pi * 140 * b) * np.exp(-b / 0.04) + band(noise(len(b), 97), 400, 3000) * np.exp(-b / 0.015) * 0.6
+    return at(1.6, (0, beep * 0.4), (0.26, beep2 * 0.4), (0.55, slide), (1.25, meet * 0.8))
+
+
+@sound("world", group="vento_quota")
+def vento_quota_1():
+    """The wind round a cabin high over the slope: a breath that swells and falls, a thin whistle at the seal of the doors."""
+    t = time(7.0)
+    swell = 0.55 + 0.45 * np.sin(2 * np.pi * 0.17 * t + 0.4) * np.sin(2 * np.pi * 0.07 * t + 1.1)
+    breath = band(noise(len(t), 98), 150, 1600) * swell
+    whistle = band(noise(len(t), 99), 1300, 1600) * (0.3 + 0.7 * np.clip(np.sin(2 * np.pi * 0.11 * t), 0, 1)) * 0.6
+    return breath + whistle
+
+
 # ---------------------------------------------------------------- writing
 
 def pack(name, x, path):
@@ -273,7 +329,7 @@ def table():
 
 
 # from how far one hears it, in blocks, when it is more than sixteen
-REACH = {"ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
+REACH = {"funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
 
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(MADE)

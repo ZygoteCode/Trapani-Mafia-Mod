@@ -1,0 +1,143 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "scritta_funivia",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 16,
+		"height": 16
+	},
+	"elements": [
+		{
+			"uuid": "b790a7f2-baca-4e62-8272-fee62608e70c",
+			"name": "parola",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				0,
+				2.6,
+				15.4
+			],
+			"to": [
+				48,
+				13.3,
+				15.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"b790a7f2-baca-4e62-8272-fee62608e70c"
+	],
+	"textures": [
+		{
+			"uuid": "f5bc609c-917c-45b0-8a50-db0bf6358674",
+			"name": "scritta_funivia.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAgCAYAAADtwH1UAAABIUlEQVR4nO2ZwQ3DIAxFSZU5PFhPHa2nDOZFWvVQqYowGIwpjv67VIrAdvn4E5SUAAAAAAAAmM6We0j350szmY/Hlpvz+1yKnRtDp7xSnFKuXHxtbaWxpbql+jX5bsmAVijNXMrEGhnfgiaWNKY21yRATd1oUEOnjGJfcZH5eGzfxfj8WmsYHa8lXw1TBwAZrcjLCsBB7U3zchFCAK8D1cP/LfWFEGAE0mvpv6kewlKxMyyCGw6zFdHUH6YDKIAQrZe0UALMYqb/L3sP8LIh6T4wKn5PnFAdQAFs6JICcNA7gWYD7V6JaheS3kUlxy6w+H/PATxUgLNXr2oXfDoHLmVB2h3Us/s5sA2Vanf7U9qPK5HRfKTpGQsAAAAAAEDy5Q0kY8jlhDaMKgAAAABJRU5ErkJggg==",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/scritta_funivia.png",
+			"width": 96,
+			"height": 32,
+			"uv_width": 16,
+			"uv_height": 16,
+			"folder": "block/arredi",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"ambientocclusion": false,
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

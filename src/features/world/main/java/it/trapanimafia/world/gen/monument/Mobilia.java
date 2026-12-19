@@ -73,6 +73,15 @@ final class Mobilia {
 		return put(id, x, z, facing);
 	}
 
+	/** A bench so many blocks long, with a seat on each of them. */
+	Mobilia bench(String id, int x, int z, String facing, int wide) {
+		String right = WAYS.get(way(facing) + 1 & 3);
+		for (int k = 0; k < wide; k++) {
+			guests.add(new int[] {x + dx(right) * k, z + dz(right) * k, way(facing), 1});
+		}
+		return put(id, x, 1, z, facing, wide, 1);
+	}
+
 	/** A desk with whoever works at it, and before it the chair of whoever comes. */
 	Mobilia desk(int x, int z, String facing) {
 		put("scrivania_ufficio", x, 1, z, facing, 2, 1).put("sedia_ufficio", x - dx(facing), z - dz(facing), facing).post(x - dx(facing), z - dz(facing), facing);

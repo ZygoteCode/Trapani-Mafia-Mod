@@ -58,6 +58,16 @@ Le linee sono quelle **vere dell'azienda dei trasporti**, con percorsi e partenz
 
 Test: `LineeTest` (quali linee in quali giorni, attese, notte dei Misteri, terminal), `LineBusesTest` (percorsi e fermate, giro intorno a 77 vie chiuse su 77, stalli), `BusStopsTest`, `UsiTest` (il pannello).
 
+## La funivia per Erice (v0.11.0, fase 9 [1, 16])
+
+La linea è quella di OpenStreetMap (way 933137166): dalla ruota della stazione di valle (via Capua, 40 m) a quella di monte (via delle Pinete, 703 m), 3.057 blocchi. I diciassette piloni stanno dove la mappa li mette, allineati sulla fune; la loro altezza (`Linea.TOWERS`) è calcolata perché le cabine passino ad almeno 3 blocchi dal suolo e sopra i tetti (`LineaTest`). La fune pende tra un pilone e l'altro come un arco di 1.500 blocchi di raggio e si piega sui rulli senza spigoli.
+
+**Le cabine** (`Funivia`): 47, una ogni 200 tick (dieci secondi). Ognuna fa un giro completo in 9.400 tick: 4.700 per salire e altrettanti per scendere, cioè circa quattro minuti di viaggio; sulla fune va a 0,7 blocchi al tick, in stazione a 0,055. Dove si trova una cabina dipende solo dall'orologio: server e client la vedono nello stesso punto senza dirselo. Il client disegna tutte le cabine, la fune, le testate dei piloni, la ruota che gira e le rotaie (`FuniviaRenderer`), anche oltre i chunk caricati, più vicine e più piccole come le navi. Le porte si aprono ai marciapiedi; i passeggeri senza nome (`Funivia.riders`) scendono in stazione.
+
+**Orari**: quelli del 2026, stagione per stagione sul calendario della città; il lunedì apre alle 14. Il maestrale la chiude tutto il giorno, e il giorno 24 del ciclo è chiusa per i lavori alla fune. Dopo l'ultima partenza le cabine finiscono il giro e tornano nel magazzino dietro la ruota di valle; la mattina ne escono una alla volta.
+
+**Salire** (feature `viaggi`): la macchinetta all'ingresso (`biglietteria_automatica`) vende la corsa a 4 € e l'andata e ritorno a 6,50 (tariffa dei residenti in provincia). Davanti a un giocatore, ogni cabina ferma al marciapiede diventa un'entità (`CabinaEntity`) su cui si sale con il biglietto; si muove con lo stesso orologio del disegno. All'arrivo si scende da soli sul marciapiede; accovacciandosi in viaggio si chiudono gli occhi e ci si sveglia all'arrivo.
+
 ## Sorpasso (v0.3.0)
 
 Dietro un veicolo più lento, dopo poco meno di mezzo secondo, taxi e autobus di linea controllano la corsia opposta (accanto e più avanti): se è libera e non c'è una curva vicina passano gradualmente dall'altra parte, superano e rientrano a destra appena c'è spazio. Davanti a un pedone o in una via stretta con un veicolo che arriva aspettano come prima e, dopo due secondi, passano lentamente.

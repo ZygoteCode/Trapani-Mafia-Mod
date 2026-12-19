@@ -159,6 +159,7 @@ FAMILIES = {
         "stairs": ("Fianco del cumulo di sale", "Salt Heap Side", "Ciancu dû munzeddu di sali")}),
     "tronco_grigio": ("log", {"full": ("Tronco grigio di ficus", "Grey Ficus Log", "Truncu griciu di ficu")}),
     "tronco_sottile": ("trunk", {"full": ("Fusto grigio di ficus", "Slim Grey Ficus Trunk", "Fustu griciu di ficu")}),
+    "pilone_zincato": ("pylon", {"full": ("Fusto di pilone zincato", "Galvanised Pylon Shaft", "Fustu di piluni zincatu")}),
     "asfalto_tombino": ("full", {"full": ("Asfalto con il tombino", "Asphalt with Manhole", "Asfaltu cû tumminu")}),
     "asfalto_caditoia": ("full", {"full": ("Asfalto con la caditoia", "Asphalt with Gully", "Asfaltu câ caditura")}),
     "asfalto_rattoppo": ("full", {"full": ("Asfalto rattoppato", "Mended Asphalt", "Asfaltu arripizzatu")}),
@@ -395,6 +396,19 @@ def masonry(base, pieces, labels):
         faces |= {f: {"uv": [3, 3, 13, 13], "texture": "#end", "cullface": f} for f in ("up", "down")}
         state(base, {"variants": {"axis=x": {"model": texture, "x": 90, "y": 90}, "axis=y": {"model": texture}, "axis=z": {"model": texture, "x": 90}}})
         model(base, {"parent": "minecraft:block/block", "textures": {"particle": bark, "side": bark, "end": end}, "elements": [{"from": [3, 0, 3], "to": [13, 16, 13], "faces": faces}]})
+        item(base, base)
+        loot(base)
+        finish(base, labels["full"])
+        return
+    if "pylon" in pieces:
+        # a tube of steel fourteen pixels wide: three boxes make its section nearly round, with a ladder up one side
+        faces = lambda x0, x1, z0, z1: {f: {"uv": [x0 if f in ("north", "south") else z0, 0, x1 if f in ("north", "south") else z1, 16], "texture": "#side"} for f in ("north", "south", "east", "west")} | {f: {"uv": [x0, z0, x1, z1], "texture": "#end"} for f in ("up", "down")}
+        boxes = [((1, 4), (4, 12)), ((4, 12), (1, 4)), ((2.5, 13.5), (2.5, 13.5)), ((12, 15), (4, 12)), ((4, 12), (12, 15))]
+        elements = [{"from": [x0, 0, z0], "to": [x1, 16, z1], "faces": faces(x0, x1, z0, z1)} for (x0, x1), (z0, z1) in boxes]
+        for y in (2, 6, 10, 14):  # the rungs, on the side that looks south
+            elements.append({"from": [5, y, 15], "to": [11, y + 1, 16.4], "faces": {f: {"uv": [0, 0, 6, 1], "texture": "#rung"} for f in ("north", "south", "east", "west", "up", "down")}})
+        state(base, {"variants": {"axis=x": {"model": texture, "x": 90, "y": 90}, "axis=y": {"model": texture}, "axis=z": {"model": texture, "x": 90}}})
+        model(base, {"parent": "minecraft:block/block", "textures": {"particle": texture, "side": texture, "end": texture + "_testa", "rung": texture + "_piolo"}, "elements": elements})
         item(base, base)
         loot(base)
         finish(base, labels["full"])

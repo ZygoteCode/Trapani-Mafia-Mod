@@ -40,6 +40,8 @@ public final class Linea {
 	/** In a station: the quarter of the wheel, the straight way at the platform, the rails that take a cabin from its step to that of the rope. */
 	private static final double QUARTER = Math.PI / 2 * HALF, PLATFORM = 4, RAILS = 22;
 	private static final double WAY = LENGTH + 2 * QUARTER, AT_PLATFORM = (QUARTER + PLATFORM) / SLOW;
+	/** Into the store behind the wheel of the valley, and out of it, a cabin goes twice as fast as round the wheel: as far as its back wall. */
+	private static final double STORE = 2;
 	public static final double FAST = speed();
 	private static final double PUSH = (FAST * FAST - SLOW * SLOW) / (2 * RAILS), ON_RAILS = (FAST - SLOW) / PUSH;
 	/** The height of the rope, a sample a block. */
@@ -162,16 +164,16 @@ public final class Linea {
 		if (way < QUARTER) {
 			double a = way / HALF;
 			boolean straight = !down && comes;
-			s = straight ? way - QUARTER : -HALF * Math.cos(a);
+			s = straight ? STORE * (way - QUARTER) : -HALF * Math.cos(a);
 			side = straight ? HALF : HALF * Math.sin(a);
-			ds = straight ? 1 : Math.sin(a);
+			ds = straight ? STORE : Math.sin(a);
 			dside = straight ? 0 : Math.cos(a);
 		} else if (way > WAY - QUARTER) {
 			double a = (way - WAY + QUARTER) / HALF;
 			boolean straight = down && goes;
-			s = LENGTH + (straight ? way - WAY + QUARTER : HALF * Math.sin(a));
+			s = LENGTH + (straight ? STORE * (way - WAY + QUARTER) : HALF * Math.sin(a));
 			side = straight ? HALF : HALF * Math.cos(a);
-			ds = straight ? 1 : Math.cos(a);
+			ds = straight ? STORE : Math.cos(a);
 			dside = straight ? 0 : -Math.sin(a);
 		} else {
 			s = way - QUARTER;
@@ -187,6 +189,11 @@ public final class Linea {
 		}
 		double dx = UX * ds - UZ * dside, dz = UZ * ds + UX * dside;
 		return new Punto(VALLE_X + UX * s - UZ * side, ropeY(s) - HANG, VALLE_Z + UZ * s + UX * side, (float) Math.toDegrees(Math.atan2(-dx, dz)), speed, s, side);
+	}
+
+	/** The yaw of the game for whoever looks up the line. */
+	public static float yawUp() {
+		return (float) Math.toDegrees(Math.atan2(-UX, UZ));
 	}
 
 	/** How long a cabin is at a platform, before the wheel and after it, and how long until it runs with the rope, in ticks. */

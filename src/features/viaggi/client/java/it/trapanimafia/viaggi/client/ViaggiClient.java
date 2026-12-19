@@ -1,0 +1,37 @@
+package it.trapanimafia.viaggi.client;
+
+import it.trapanimafia.viaggi.Biglietteria;
+import it.trapanimafia.viaggi.CabinaEntity;
+import it.trapanimafia.viaggi.ViaggiFeature;
+import it.trapanimafia.world.client.funivia.FuniviaRenderer;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.NoopRenderer;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.entity.Entity;
+
+/** The cabins one rides are drawn by FuniviaRenderer with all the others: their entity draws nothing; the screen of the ticket machine. */
+public final class ViaggiClient implements ClientModInitializer {
+	@Override
+	public void onInitializeClient() {
+		EntityRendererProvider<CabinaEntity> none = NoopRenderer::new;
+		Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(ViaggiFeature.CABINA), none);
+		ClientPlayNetworking.registerGlobalReceiver(Biglietteria.Vista.TYPE, (view, context) -> context.client().execute(() -> Minecraft.getInstance().gui.setScreen(new BiglietteriaScreen(view))));
+		FuniviaAutotest.register();
+		FuniviaRenderer.players = ride -> {
+			var level = Minecraft.getInstance().level;
+			if (level == null) {
+				return 0;
+			}
+			for (Entity e : level.entitiesForRendering()) {
+				if (e instanceof CabinaEntity c && c.ride() == ride) {
+					return c.getPassengers().size();
+				}
+			}
+			return 0;
+		};
+	}
+}

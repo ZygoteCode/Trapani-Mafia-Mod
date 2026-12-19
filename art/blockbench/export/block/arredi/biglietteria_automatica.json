@@ -1,0 +1,248 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "trapani_mafia:block/arredi/funivia_arredi",
+		"particle": "trapani_mafia:block/arredi/funivia_arredi"
+	},
+	"elements": [
+		{
+			"name": "corpo",
+			"from": [
+				1.5,
+				0,
+				5
+			],
+			"to": [
+				14.5,
+				28,
+				14
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						2,
+						0,
+						4,
+						8
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						2,
+						0,
+						4,
+						8
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						2,
+						0,
+						4,
+						8
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						2,
+						0,
+						4,
+						8
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "fronte",
+			"from": [
+				1.5,
+				0,
+				4.98
+			],
+			"to": [
+				14.5,
+				22,
+				4.98
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						2.25,
+						0.75,
+						3.75,
+						6.25
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "cappello",
+			"from": [
+				1,
+				28,
+				4
+			],
+			"to": [
+				15,
+				31,
+				14.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						0,
+						8,
+						4
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						6,
+						0,
+						8,
+						4
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						6,
+						0,
+						8,
+						4
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						6,
+						0,
+						8,
+						4
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						6,
+						0,
+						8,
+						4
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						6,
+						0,
+						8,
+						4
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "etichetta",
+			"from": [
+				2.5,
+				24,
+				4.2
+			],
+			"to": [
+				13.5,
+				27,
+				4.2
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0,
+						10,
+						4
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "mensola",
+			"from": [
+				3,
+				11,
+				2.5
+			],
+			"to": [
+				13,
+				12,
+				5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						0,
+						8,
+						4
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						6,
+						0,
+						8,
+						4
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						6,
+						0,
+						8,
+						4
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						6,
+						0,
+						8,
+						4
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						6,
+						0,
+						8,
+						4
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						6,
+						0,
+						8,
+						4
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

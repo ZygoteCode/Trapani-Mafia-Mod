@@ -1,0 +1,40 @@
+package it.trapanimafia.viaggi;
+
+import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.CityWeather;
+import it.trapanimafia.world.live.funivia.Funivia;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/** What the ticket machine of the cableway says, on a day it runs and on a day of wind. */
+class BiglietteriaTest {
+	private static long noon(long day) {
+		return day * 24000 + 6000;
+	}
+
+	@Test
+	void itSaysWhenItRuns() {
+		long calm = -1, windy = -1;
+		for (long day = 30; calm < 0 || windy < 0; day++) {
+			if (calm < 0 && CityCalendar.weekday(day) == 2 && Funivia.hours(day) != null) {
+				calm = day;
+			}
+			if (windy < 0 && CityWeather.of(day) == CityWeather.Wind.MAESTRALE) {
+				windy = day;
+			}
+		}
+		Biglietteria.Vista open = Biglietteria.view(noon(calm));
+		assertEquals("aperta", open.state());
+		assertEquals(3, open.next().size());
+		assertTrue(open.hours().startsWith("8:30"), open.hours());
+		Biglietteria.Vista wind = Biglietteria.view(noon(windy));
+		assertEquals("vento", wind.state());
+		assertTrue(wind.next().isEmpty() && wind.hours().isEmpty());
+		assertEquals(400, open.oneWay());
+		assertEquals(650, open.both());
+		assertEquals("20:00", Biglietteria.time(20));
+		assertEquals("8:30", Biglietteria.time(8.5));
+	}
+}
