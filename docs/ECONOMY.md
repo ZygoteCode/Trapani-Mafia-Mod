@@ -82,3 +82,7 @@ Al banco si vede solo quello che si serve a quell'ora: brioche e cornetti dalle 
 
 `/trapani vendi <giocatore> <euro>` (`Vendita`): chi vende tiene in mano la cosa e dice il prezzo; chi compra, entro sedici blocchi, vede la proposta con la cosa al passaggio del mouse e accetta con un clic su «[Compra]» entro un minuto. Al momento del sì si controlla che la stessa cosa, nella stessa quantità, sia ancora in mano a chi vende e che chi compra abbia il contante: allora i soldi passano (movimento «Scambio tra giocatori» per entrambi) e la cosa con loro; altrimenti non si muove niente.
 
+## Chiavi e campanello (v0.11.0, fase 16)
+
+Il padrone di una casa o di una bottega dà le chiavi a un altro giocatore con `/trapani casa chiavi <giocatore>` e le riprende con `/trapani casa riprendi <giocatore>` (`Ospiti`, salvate nel mondo per padrone, valgono anche quando il padrone non c'è). Chi ha le chiavi può costruire, rompere e usare nei lotti del padrone come lui. Chi non le ha non apre porte, botole e cancelli dei lotti di un altro giocatore: suona il campanello, si sente il suono alla porta e al padrone, se è in città, arriva sul telefono «X suona alla porta».
+

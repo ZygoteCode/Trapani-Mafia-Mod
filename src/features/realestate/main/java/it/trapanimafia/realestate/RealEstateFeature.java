@@ -34,6 +34,9 @@ import java.util.Map;
  * and the player's properties; lots owned by a player are protected from the others. See docs/ECONOMY.md.
  */
 public final class RealEstateFeature implements ModInitializer {
+	/** Who has the keys of whom (see {@link Ospiti}): owner -> guests. */
+	static final AttachmentType<Map<String, List<String>>> GUESTS = AttachmentRegistry.create(TrapaniIds.id("ospiti"),
+			b -> b.persistent(com.mojang.serialization.Codec.unboundedMap(com.mojang.serialization.Codec.STRING, com.mojang.serialization.Codec.STRING.listOf())));
 	public static final AttachmentType<PropertyRegistry> PROPERTIES = AttachmentRegistry.create(TrapaniIds.id("properties"),
 			b -> b.persistent(PropertyRegistry.CODEC));
 
@@ -150,7 +153,48 @@ public final class RealEstateFeature implements ModInitializer {
 			return allowed(sp, hit.getBlockPos().relative(hit.getDirection())) ? InteractionResult.PASS : InteractionResult.FAIL;
 		});
 
-		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("casa").executes(c -> {
+		// the doorbell: who has no keys does not open the doors of a home or shop of another player, they ring
+		UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
+			if (!(player instanceof ServerPlayer sp) || level.dimension() != TrapaniWorld.LEVEL || hand != net.minecraft.world.InteractionHand.MAIN_HAND) {
+				return InteractionResult.PASS;
+			}
+			var state = level.getBlockState(hit.getBlockPos());
+			if (!(state.getBlock() instanceof net.minecraft.world.level.block.DoorBlock) && !(state.getBlock() instanceof net.minecraft.world.level.block.TrapDoorBlock)
+					&& !(state.getBlock() instanceof net.minecraft.world.level.block.FenceGateBlock)) {
+				return InteractionResult.PASS;
+			}
+			Ownership o = RealEstateService.lotOwnerAt(sp.level().getServer(), hit.getBlockPos().getX(), hit.getBlockPos().getZ());
+			if (o == null || o.ownedBy(sp.getUUID()) || Ospiti.hasKeys(sp.level().getServer(), o.owner(), sp.getUUID())
+					|| sp.isCreative() && TrapaniCommands.ADMIN.test(sp.createCommandSourceStack())) {
+				return InteractionResult.PASS;
+			}
+			level.playSound(null, hit.getBlockPos(), net.minecraft.sounds.SoundEvents.NOTE_BLOCK_BELL.value(), net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 1.3f);
+			ServerPlayer owner = sp.level().getServer().getPlayerList().getPlayer(java.util.UUID.fromString(o.owner()));
+			if (owner != null && owner != sp) {
+				it.trapanimafia.phone.PhoneService.notify(owner, Component.translatable("trapani_mafia.casa.campanello.mittente"), "campanello",
+						Component.translatable("trapani_mafia.casa.campanello.suona", sp.getName(), o.label()));
+			}
+			sp.sendOverlayMessage(Component.translatable("trapani_mafia.casa.campanello.suonato", o.label()).withStyle(ChatFormatting.GRAY));
+			return InteractionResult.FAIL;
+		});
+
+		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("casa")
+				.then(Commands.literal("chiavi").then(Commands.argument("giocatore", net.minecraft.commands.arguments.EntityArgument.player()).executes(c -> {
+					ServerPlayer p = c.getSource().getPlayerOrException(), guest = net.minecraft.commands.arguments.EntityArgument.getPlayer(c, "giocatore");
+					boolean done = guest != p && Ospiti.set(p.level().getServer(), p.getUUID(), guest.getUUID(), true);
+					p.sendSystemMessage(Component.translatable(done ? "trapani_mafia.casa.chiavi.date" : "trapani_mafia.casa.chiavi.gia", guest.getName()));
+					if (done) {
+						guest.sendSystemMessage(Component.translatable("trapani_mafia.casa.chiavi.ricevute", p.getName()).withStyle(ChatFormatting.GREEN));
+					}
+					return done ? 1 : 0;
+				})))
+				.then(Commands.literal("riprendi").then(Commands.argument("giocatore", net.minecraft.commands.arguments.EntityArgument.player()).executes(c -> {
+					ServerPlayer p = c.getSource().getPlayerOrException(), guest = net.minecraft.commands.arguments.EntityArgument.getPlayer(c, "giocatore");
+					boolean done = Ospiti.set(p.level().getServer(), p.getUUID(), guest.getUUID(), false);
+					p.sendSystemMessage(Component.translatable(done ? "trapani_mafia.casa.chiavi.riprese" : "trapani_mafia.casa.chiavi.nessuna", guest.getName()));
+					return done ? 1 : 0;
+				})))
+				.executes(c -> {
 			ServerPlayer p = c.getSource().getPlayerOrException();
 			if (!RealEstateService.goHome(p)) {
 				p.sendSystemMessage(Component.translatable("trapani_mafia.home.none").withStyle(ChatFormatting.GRAY));
@@ -162,7 +206,8 @@ public final class RealEstateFeature implements ModInitializer {
 
 	private static boolean allowed(ServerPlayer p, BlockPos pos) {
 		Ownership o = RealEstateService.lotOwnerAt(p.level().getServer(), pos.getX(), pos.getZ());
-		if (o == null || o.ownedBy(p.getUUID()) || p.isCreative() && TrapaniCommands.ADMIN.test(p.createCommandSourceStack())) {
+		if (o == null || o.ownedBy(p.getUUID()) || Ospiti.hasKeys(p.level().getServer(), o.owner(), p.getUUID())
+				|| p.isCreative() && TrapaniCommands.ADMIN.test(p.createCommandSourceStack())) {
 			return true;
 		}
 		p.sendOverlayMessage(Component.translatable("trapani_mafia.home.protected", o.label()).withStyle(ChatFormatting.RED));

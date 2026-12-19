@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **Chiavi e campanello**: si danno le chiavi di casa agli altri giocatori; chi non le ha suona il campanello.
 - **Il caldo e l'ambulatorio**: la controra d'estate stanca chi sta al sole, la granita rinfresca; medici e infermieri curano con il ticket.
 - **Qualità finale**: `MigrazioniTest` (i salvataggi vecchi si caricano), `docs/PUBBLICAZIONE.md` per Modrinth e CurseForge.
 - **Il foglio per la revisione del siciliano**: `tools/esporta_siciliano.py` esporta tutte le voci e le battute con italiano, inglese e una colonna per la correzione.
