@@ -1,0 +1,143 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "manifesto_funebre",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 16,
+		"height": 16
+	},
+	"elements": [
+		{
+			"uuid": "0f6a9dd8-3cc8-4672-ba8a-09059e30aa1c",
+			"name": "foglio",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				0.5,
+				2,
+				15.8
+			],
+			"to": [
+				15.5,
+				13.25,
+				16
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						2,
+						5.3333,
+						2.1,
+						6.6667
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"west": {
+					"uv": [
+						2,
+						5.3333,
+						2.1,
+						6.6667
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						2,
+						5.3333,
+						3,
+						5.4667
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						2,
+						5.3333,
+						3,
+						5.4667
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"0f6a9dd8-3cc8-4672-ba8a-09059e30aa1c"
+	],
+	"textures": [
+		{
+			"uuid": "6ff468a3-63fb-4674-bfbe-084625b84bf4",
+			"name": "manifesto_funebre.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAYCAYAAACbU/80AAAERklEQVR4nFWWW4/bNhCFKUq+rmNvko29yQK5oehD0Yf+/58RtG9Fmr6ldpx1Fov1VVTxzehQCgFBEjmcOXM7ZLFa3TWhHUVRhJTqEGMZUko21zR5OQ9fr0NZdnLs5XHxpt3HXKcjxmjy/q5NtpIRHldS5u++8s54tHUp6yvunHCDMl4U7EmhrnEu5jfrFShB/O8/f4XT6RRGo5G98Q5l5/M5TCYT28T8ZDIO3+93YTGfh8vlEqqqMuOsMwaDge3hzTo60AWQr1//C8vlK1t79+F3j3bTeEh2u10YjYamCBAoRgGDubKMpuh8voSr6dT2/PLrH+H9RxQlU8o6ezDGHublBPJ3d28yQKUwYgDByWRqofI8NuF4PJrxyXhsntd1MlDy6O3733JaACKgONFPF89w6I6hx8JeVV0qQ3CDg0FleYqxyJ6b0pRaz8/2COCXz39mmc9/f8rG7u93+VuFyTBvzWgw53AaPRVGJYTA4eCekwYMAgb0yGy338PLly9yFAChNZTi6fViYaCrig6Jtl+pYV11gS2zqbATlv3+YMIMBB8fH3PFl2UVVqulyaIIgzLOXgAzzpeLASdlyKiYVaydcY9kJAIaCCPoBViH2Wxm3xSOWpV/DPBebza52DAG6PV6nZ1QRzGvR6DpPEuVEHodDHJLUfUC4lzhQFnXnte3K9uHEUXq5ubG3oAUL5QWQSct/vf7fa6BSDtgEA9UaBiWYnKp/LEZkNvttiWUFMZjD72Myhnm/T0ORYzhdHK9GJ7P510NBKNL0ah74eHuSMV44scPewMGBQ7OFfbT5yBJk2rBU7Tb3edaEDW3bSj69D7v6DZlj3jPrq5yCMktMoDAgX7qGMfjyf43m2/ZseVyaelUajJXBM+UKVEkDoeDhY45DDkVe85QwDprACEicIf4XaElIovFwlIrThBJCYRFQCegTimvXhdUZGgtqpYIUQvOFweLEnOA07zCDLDZ7CqfCU6/TtmK2E81oMlkdVCaAdBbPaSU+3y93uReJqR4LuZkXm2naPSPYAbr/f/Ynd1OPqPh0P51IPGor/Hi9nblQFMy1kSWda8HD73SKf5XzajVs/FYQkTdhYPqpUdFwapqFRffolaUPHs2s9B3dwHR+SFHQ3cLOcB/d9lJDkCVTusoHRhVG2FQTCc20wmnNLGH6ud7Op3aXg4mOcA/he1d0qa2aYuQNKh4EFKxeGt56ykNBEznPXMPDw+56MScqa7t+/nza5NHjouM0uSkRn2UDoAfMZ3CZ/VgdeC3GfEEaQIkzMY81HtpDfplJOV/Xbu8vvyiI0pGju6rVANPT0/tqYenHh7lvk+xIhyA+AWjwItc+QJKmAVKnvdvWfkOuly+aWhFyAQsIBapSNApmkh4OgTGDyil0I13Hvoca31O6V9wPQ1myI2IkHxjy1RtL/eNc+t1OU+PznYVXHe1+1mX+EN6sfs/PHbYwGOVrFEAAAAASUVORK5CYII=",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/manifesto_funebre.png",
+			"width": 32,
+			"height": 24,
+			"uv_width": 16,
+			"uv_height": 16,
+			"folder": "block/arredi",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"ambientocclusion": false,
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

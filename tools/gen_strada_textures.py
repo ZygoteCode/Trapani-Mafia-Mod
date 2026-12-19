@@ -554,6 +554,27 @@ def targhe():
     a.save("targhe")
 
 
+def manifesto_funebre():
+    """32x24: the death notice glued on the walls of the quarter: white paper with the black band of mourning, a small cross on top, the paper a little
+    wrinkled where the glue is; what it says is written on it by the game"""
+    a = Sheet(32, 24, 4711)
+    paper, black = hexc("#F4F2EC"), hexc("#16161A")
+    a.flat(0, 0, 32, 24, paper, 0.02)
+    for _ in range(18):
+        x, y = a.rng.randint(2, 29), a.rng.randint(2, 21)
+        a.px(x, y, shade(paper, a.rng.uniform(0.9, 0.97)))
+    for y in range(24):
+        for x in range(32):
+            if x <= 1 or x >= 30 or y <= 1 or y >= 22:
+                a.px(x, y, shade(black, 1 + a.rng.uniform(-0.05, 0.08)))
+    for y in (3, 4, 5):
+        a.px(15, y, black)
+        a.px(16, y, black)
+    for x in (14, 17):
+        a.px(x, 4, black)
+    a.save("manifesto_funebre")
+
+
 def targa_restituita():
     """32x24: the plaque of a property taken from the mafia and given back: white marble in a frame of brass, a stud at each corner"""
     a = Sheet(32, 24, 4701)
@@ -935,6 +956,7 @@ if __name__ == "__main__":
         insegna_bandiera(name)
     targhe()
     targa_restituita()
+    manifesto_funebre()
     cifre()
     citofono()
     fontanella()

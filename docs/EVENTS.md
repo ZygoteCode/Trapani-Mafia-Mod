@@ -19,6 +19,7 @@ Il gioco usa un calendario compresso di **28 giorni di gioco** (`EventsFeature.C
 | 17, all'alba | **Pellegrinaggio del 15 agosto** (v0.11.0) | dalle 5 una settantina di pellegrini a piedi dalla Cattedrale al Santuario dell'Annunziata, a gruppi, lungo la via del carro di Sant'Alberto al contrario: 3,4 km in un'ora e mezza; poi in chiesa fino alle 9 |
 | 17 | **Festa della Madonna di Trapani**: processione serale dalla Cattedrale per il centro storico, con la banda, poi fuochi d'artificio sul porto | la processione dalle 20:45; i fuochi a mezzanotte, come nella festa vera |
 
+| 21 | **Lutto** (v0.11.0) | la persona più anziana della città con una famiglia (dagli 85 anni) si spegne nel sonno all'alba: tre manifesti funebri listati a lutto accanto alla sua porta («è mancata all'affetto dei suoi cari», il nome, gli anni, il funerale); il giorno dopo alle 10 il funerale nella chiesa più vicina, con la campana a morto dalle 9:30 e i vicini; per tre giorni la famiglia resta in casa e riceve il *cunsolo*: il giocatore può portarlo (un cibo in mano) o fare le condoglianze; poi i manifesti vengono tolti |
 | 23 | **I Morti** (v0.11.0) | la mattina i bambini girano con il *cannistru* che i morti hanno portato loro nella notte (scuole chiuse); uno su quattro dai 35 anni in su va al cimitero con i crisantemi, dalle 8 alle 11:30 |
 | 26, 27 e 0 | **Mercatino di Natale** in Piazza Vittorio Emanuele (v0.11.0) | dalle 10 alle 21:30; dalle 16 alle 19:30 due zampognari girano il centro con la *ciaramedda*, una pastorale scritta per il gioco con il bordone della sacca |
 

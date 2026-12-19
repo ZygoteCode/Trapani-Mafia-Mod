@@ -116,7 +116,7 @@ Napulicraft analizzato (architettura, API 26.4), versioni verificate (MC 26.4, L
 ✅ Bar per stagione (v0.11.0): d'estate la brioche col tuppo per la granita, d'inverno il cornetto, la scursunera (granita al gelsomino e cannella) solo in un bar su nove, da scoprire; i pupi di zucchero e la frutta di Martorana in pasticceria nei giorni dei Morti, il buccellato a Natale; la contesa su chi paga il caffè (un amico protesta due volte e cede alla terza, oppure offre lui). Cibo di strada a orario: brioche e cornetti la mattina, arancine dalle 10:30, rianata la sera. Il minigioco del cùscusu c'era già (v0.11.0, gli arredi che si usano). Sei dolci nuovi con l'icona e il modello in mano fatto in Blockbench [5, 12, 17].
 ✅ Pranzo dalla mamma con la guantiera di dolci (v0.5.0) [6].
 ✅ Onomastici: promemoria del telefono, auguri di persona o con una telefonata (v0.7.0) [25].
-⏳ Lutto rispettoso con il *cunsolo* [24].
+✅ Lutto rispettoso con il *cunsolo* (v0.11.0): al giorno 21 del ciclo la persona più anziana della città con una famiglia (dagli 85 anni) si spegne nel sonno; tre manifesti funebri listati a lutto accanto alla sua porta (un pezzo nuovo, scritto dal gioco), il funerale il giorno dopo alle 10 nella chiesa più vicina con la campana a morto, i familiari a casa per tre giorni; il giocatore porta il *cunsolo* (un cibo in mano) o le condoglianze; nessuna battuta, niente da vincere [24].
 ⏳ Missione «A Cena di San Giuseppe»: questua, alloro sulla porta, pranzo dei tre santi [7].
 ✅ Misteri più ricchi e sempre astratti: colpi di *ciaccula* per l'*aisata*, *vutata* della vara, rientro all'alba (v0.11.0, con la Settimana Santa della fase 9) [8].
 ✅ Memoria della tonnara nei racconti degli anziani pescatori (v0.5.0) [21].

@@ -1,0 +1,71 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "trapani_mafia:block/arredi/manifesto_funebre",
+		"particle": "trapani_mafia:block/arredi/manifesto_funebre"
+	},
+	"elements": [
+		{
+			"name": "foglio",
+			"from": [
+				0.5,
+				2,
+				15.8
+			],
+			"to": [
+				15.5,
+				13.25,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						2,
+						5.3333,
+						2.1,
+						6.6667
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						2,
+						5.3333,
+						2.1,
+						6.6667
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						2,
+						5.3333,
+						3,
+						5.4667
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						2,
+						5.3333,
+						3,
+						5.4667
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

@@ -62,6 +62,9 @@ public final class EventsFeature implements ModInitializer {
 			EntityType.Builder.<VaraEntity>of(VaraEntity::new, net.minecraft.world.entity.MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune().sized(2.2f, 4f).clientTrackingRange(8).updateInterval(1)
 					.build(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, TrapaniIds.id("vara"))));
 	/** The clapper of who gives the orders to the men under a vara; the muffled drum, a stroke and a roll (tools/gen_suoni.py). */
+	/** Who died, the notices, who brought the cunsolo (see {@link Lutto}). */
+	static final net.fabricmc.fabric.api.attachment.v1.AttachmentType<Lutto.Data> LUTTO = net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry.create(
+			it.trapanimafia.core.TrapaniIds.id("lutto"), b -> b.persistent(Lutto.Data.CODEC));
 	public static final SoundEvent CIACCULA = TrapaniSounds.register("ciaccula"), TAMBURO = TrapaniSounds.register("tamburo"), RULLO = TrapaniSounds.register("tamburo_rullo");
 	/** The horn of a ferry that leaves, and those of the fishing boats. */
 	public static final SoundEvent SIRENA = TrapaniSounds.register("sirena_nave"), TROMBA = TrapaniSounds.register("tromba_barca");
@@ -82,6 +85,7 @@ public final class EventsFeature implements ModInitializer {
 		Opera.register();
 		Controra.register();
 		Calendario.register();
+		Lutto.register();
 		it.trapanimafia.dialogue.DialogueOptions.register(new Rioni());
 		SceneOptions.register();
 		NewsDesk.addSpecial(day -> switch (it.trapanimafia.core.CityWeather.of(day)) {

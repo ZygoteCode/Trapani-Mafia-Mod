@@ -17,7 +17,7 @@ from gen_interni import ALL, SIDES, R
 from gen_strada_textures import FLAGS, PAINTED, PLASTIC, SIGNS
 
 draft.OUT = os.path.join(PACK, "models", "block", "strada")
-draft.SIZES.update({"strada": (128, 64), "semaforo": 32, "palina": 64, "targhe": 64, "targa_restituita": (32, 24), "cifre": (80, 12), "citofono": 32, "fontanella": 32, "cassetta_lettere": 32,
+draft.SIZES.update({"strada": (128, 64), "semaforo": 32, "palina": 64, "targhe": 64, "targa_restituita": (32, 24), "manifesto_funebre": (32, 24), "cifre": (80, 12), "citofono": 32, "fontanella": 32, "cassetta_lettere": 32,
                     "colonnine": 64, "verde_vasi": 64, "soglia": 64, "livello": 64, "giochi": 64})
 draft.SIZES.update({"cartello_" + s: (64, 32) for s in SIGNS})
 draft.SIZES.update({"insegna_luminosa_" + c: 32 for c in PLASTIC})
@@ -260,6 +260,11 @@ def plaques():
     p.box("lastra", (0.5, 2.5, 14.9), (15.5, 13.5, 16), brass, "north east west up down", {"north": R("targa_restituita", 0, 0, 32, 24)})
     for k, (x, y) in enumerate(((1.6, 3.6), (13.6, 3.6), (1.6, 11.6), (13.6, 11.6))):
         p.box("borchia_%d" % k, (x, y, 14.6), (x + 0.8, y + 0.8, 14.9), brass, "north east west up down")
+    p.write()
+    # the death notice: a sheet of paper glued on the wall, the band of mourning round it
+    p = Piece("manifesto_funebre", "manifesto_funebre", ao=False)
+    sheet = R("manifesto_funebre", 4, 8, 6, 10, True)
+    p.box("foglio", (0.5, 2, 15.8), (15.5, 13.25, 16), sheet, "north east west up down", {"north": R("manifesto_funebre", 0, 0, 32, 24)})
     p.write()
     p = Piece("targa_ottone", t, ao=False)
     brass = R(t, 0, 16, 20, 30)
