@@ -152,3 +152,7 @@ Chi viene fermato per **estorsione** o **corruzione** e sceglie il processo non 
 
 Nessun passo cade nei giorni di tutta la città né il giorno dei Misteri: slitta al giorno dopo. La sentenza definitiva si sconta come quelle per direttissima (multa, lavori di pubblica utilità, pena sospesa, detenzione con cauzione), con la lettura del collegio.
 
+## Il latitante immaginario e il 41-bis (v0.11.0, fase 13)
+
+Ogni due cicli (al giorno 22) il capo dell'organizzazione con meno affiliati, tra quelli ancora liberi, **sfugge al mandato di cattura**: sparisce dalle strade e la Gazzetta lo mette nell'elenco immaginario dei latitanti più ricercati (`Latitanza`). I giocatori delle forze dell'ordine ricevono la notizia dalla sezione «catturandi» della Squadra Mobile. Lo aiutano **tre favoreggiatori**, mai tra medici, sacerdoti, insegnanti, infermieri, forze dell'ordine e magistrati: chiedendo ai residenti «Ha notato qualcosa di strano nel vicinato?», chi abita entro 45 blocchi da uno di loro e ha un po' di simpatia o di fiducia racconta quello che non torna. Con tutti e tre si trova il **casolare**, inventato, nel campo più grande della mappa: arrivandoci, i Cacciatori lo prendono, con l'elicottero sopra le campagne, senza conflitto a fuoco e senza trionfo (giustizia +20, € 500). Poi il **41-bis**: il capo sparisce dal mondo di gioco per sempre e la sua organizzazione perde coesione (due affiliati se ne vanno); il giornale racconta anche il protocollo «Liberi di scegliere» per i ragazzi delle famiglie coinvolte.
+

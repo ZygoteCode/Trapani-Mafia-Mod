@@ -40,6 +40,9 @@ public final class Capi {
 	private Capi() {
 	}
 
+	/** The bosses who are no longer in the streets: on the run, or in prison under the 41-bis (phase 13). Set by investigation. */
+	public static volatile java.util.function.Predicate<Capo> gone = who -> false;
+
 	public static boolean allowed() {
 		return !TrapaniConfig.get().gameplay.schoolMode;
 	}
@@ -150,6 +153,9 @@ public final class Capi {
 			}
 		}
 		now.forEach((who, u) -> {
+			if (gone.test(who)) {
+				return;
+			}
 			if (about(who) == null && !(meeting() && !who.province()) && nearest(city, u.x(), u.z()) < COMES && city.isPositionEntityTicking(new BlockPos(u.x(), CityTerrain.standY(u.x(), u.z()), u.z()))) {
 				BlockPos stand = PescivendoloKeeper.freeStand(city, new BlockPos(u.x(), CityTerrain.standY(u.x(), u.z()), u.z()));
 				if (stand != null) {
@@ -162,7 +168,7 @@ public final class Capi {
 				return true;
 			}
 			double near = nearest(city, e.getX(), e.getZ());
-			boolean wanted = now.containsKey(e.who()) || KEPT.getOrDefault(e.who(), 0L) > city.getGameTime();
+			boolean wanted = (now.containsKey(e.who()) || KEPT.getOrDefault(e.who(), 0L) > city.getGameTime()) && !gone.test(e.who());
 			if (near > GOES || !wanted && near > SEEN) {
 				e.discard();
 				return true;

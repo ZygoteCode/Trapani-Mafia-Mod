@@ -31,6 +31,9 @@ import java.util.UUID;
  * clues in real places, an investigation board, an arrest or an article. See docs/JUSTICE.md.
  */
 public final class InvestigationFeature implements ModInitializer {
+	/** The imaginary fugitive and the bosses under the 41-bis (see {@link Latitanza}). */
+	static final AttachmentType<Latitanza.Data> LATITANZA = AttachmentRegistry.create(TrapaniIds.id("latitanza"),
+			b -> b.persistent(Latitanza.Data.CODEC));
 	/** The cases that failed and may open again (see {@link Archivio}). */
 	static final AttachmentType<java.util.List<Archivio.Entry>> ARCHIVIO = AttachmentRegistry.create(TrapaniIds.id("archivio"),
 			b -> b.persistent(Archivio.CODEC).copyOnDeath());
@@ -64,6 +67,7 @@ public final class InvestigationFeature implements ModInitializer {
 		DialogueOptions.register(new InvestigationOptions());
 		Inchiesta.register();
 		Archivio.register();
+		Latitanza.register();
 		MissionsFeature.registerTicker(InvestigationService.MISSION, InvestigationService::tick);
 
 		// journalists get their first story soon after choosing the role; officers after their first shift
