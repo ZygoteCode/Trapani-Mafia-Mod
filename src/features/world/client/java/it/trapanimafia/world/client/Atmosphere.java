@@ -47,7 +47,9 @@ public final class Atmosphere {
 		if (it.trapanimafia.core.CityWeather.of(it.trapanimafia.core.CityCalendar.day(clock)) != it.trapanimafia.core.CityWeather.Wind.SCIROCCO) {
 			return 0;
 		}
-		return haze(it.trapanimafia.core.CityCalendar.hour(clock));
+		double h = haze(it.trapanimafia.core.CityCalendar.hour(clock));
+		// fewer effects for who asks for them (accessibility): a veil, not a wall
+		return it.trapanimafia.core.TrapaniConfig.get().accessibility.reduceEffects ? h * 0.3 : h;
 	}
 
 	/** The shape of the day of scirocco, by the hour. */

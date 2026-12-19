@@ -22,7 +22,8 @@ final class Coriandoli {
 	}
 
 	private static void tick(Minecraft mc) {
-		if (mc.level == null || mc.player == null || mc.isPaused() || !mc.level.dimension().identifier().getPath().equals("trapani")) {
+		if (mc.level == null || mc.player == null || mc.isPaused() || !mc.level.dimension().identifier().getPath().equals("trapani")
+				|| it.trapanimafia.core.TrapaniConfig.get().accessibility.reduceEffects) {
 			return;
 		}
 		long clock = mc.level.getOverworldClockTime();

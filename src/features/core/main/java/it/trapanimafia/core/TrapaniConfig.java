@@ -32,6 +32,13 @@ public final class TrapaniConfig {
 	public TownLife townLife = new TownLife();
 	public Fauna fauna = new Fauna();
 	public Server server = new Server();
+	public Accessibility accessibility = new Accessibility();
+
+	/** Accessibility (phase 16 [NC-95]): read by each client from its own configuration. */
+	public static final class Accessibility {
+		/** Fewer moving effects on the screen: no confetti at Carnival, the scirocco haze much lighter. */
+		public boolean reduceEffects = false;
+	}
 
 	/** For the owner of a dedicated server (NC-14); single player does not look at it. */
 	public static final class Server {

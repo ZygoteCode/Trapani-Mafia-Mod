@@ -175,6 +175,9 @@ I comandi per tutti hanno anche un **nome siciliano** (v0.11.0), in ogni lingua:
 
 `sicilian` (v0.11.0) vale solo per chi gioca con la lingua **Sicilianu** e la legge il client: `italianBeside` mostra fin dall'inizio l'italiano sotto il siciliano nelle app del telefono (il tasto **I** lo accende e spegne per la sessione), `italianOnHover` l'italiano al passaggio del mouse su chat, pulsanti e voci, `italianFallback` i menu di Minecraft in italiano invece che in inglese (Minecraft non ha un siciliano suo).
 
+
+Accessibilità (v0.11.0): `accessibility.reduceEffects` (predefinito `false`) toglie i coriandoli di Carnevale e rende la foschia di scirocco leggera; `sicilian.italianBeside` mostra sempre l'italiano accanto al siciliano. Chat di prossimità: `gameplay.proximityChat` (blocchi, 0 = spenta).
+
 ## Multiplayer
 
 Tutte le decisioni sono lato server (denaro, acquisti, missioni, relazioni). I dati personali (portafoglio, telefono, profilo, missioni) sono salvati con il giocatore e sincronizzati solo al proprietario. Dettagli in [docs/MULTIPLAYER.md](docs/MULTIPLAYER.md).
