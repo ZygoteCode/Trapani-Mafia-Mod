@@ -129,8 +129,33 @@ final class Colombaia extends Monument {
 		return odd && !inside(x, z);
 	}
 
+	/** The building site (phase 9 [14]): the restoration paid by the PNRR that will make a museum of it. */
 	@Override
 	protected void column(int x, int z, Column c) {
+		castle(x, z, c);
+		works(x, z, c);
+	}
+
+	/**
+	 * The scaffolding round the eastern half of the tower, from the courtyard to under the turret, in columns that stand on the ground as scaffolding does; the
+	 * fence of the site and its cabin in the eastern courtyard.
+	 */
+	private void works(int x, int z, Column c) {
+		double d = Math.hypot(x + 0.5 - cx, z + 0.5 - cz);
+		if (d > RADIUS + 0.6 && d < RADIUS + 2.1 && x + 0.5 - cx > 1.5) {
+			int floor = 0;
+			while (floor < TOWER && c.solid(floor + 1)) {
+				floor++;
+			}
+			for (int y = floor + 1; y < TOWER - 2; y++) {
+				if (!c.solid(y)) {
+					c.set(y, "minecraft:scaffolding[bottom=false,distance=0,waterlogged=false]");
+				}
+			}
+		}
+	}
+
+	private void castle(int x, int z, Column c) {
 		double o = tower(x, z);
 		if (o <= RADIUS) {
 			peliade(x - cx, z - cz, o, way(x, z) <= 1.6, c);

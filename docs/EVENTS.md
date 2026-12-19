@@ -108,6 +108,13 @@ Amministratori e autotest: `/trapani evento memoria` (e `/trapani evento fine`).
 
 La sera della festa la Madonna esce dalla Cattedrale alle 20:45 su una vara bianca e azzurra, sotto un baldacchino, portata a spalla, e gira il centro storico con la banda in divisa blu: tre clarinetti, tre trombe, grancassa e tamburo suonano una marcia lenta scritta per il gioco. (Fino alla v0.10.0 la processione partiva dal Santuario e girava il Borgo: le fonti parlano della Cattedrale e delle vie del centro.) A mezzanotte, per mezzo minuto, i fuochi d'artificio partono dall'acqua del porto attorno alla Colombaia, mai da banchine o muri: il posto migliore per guardarli è il lungomare.
 
+## L'estate a Villa Margherita e l'agosto della Madonna (v0.11.0, fase 9 [6, 13])
+
+- **L'opera** (`Opera`): nei giorni 14 e 15 del ciclo, il luglio della città, dalle 21:15 alle 23:36 nel teatro della Villa; tre cantanti scelti per la stagione sul palco, il pubblico sulle panche ad arco (più gli anziani che i giovani), una musica fatta da zero (`opera_aria`, `tools/gen_suoni.py`) che si sente fino a 150 blocchi. La Gazzetta lo annuncia la mattina.
+- **Trapani Comix & Games** (`Fairs.COMIX`): il giorno 10 del ciclo, otto banchi di giochi, fumetti e dolci attorno al centro della Villa, dalle 10 alle 20:30.
+- **La controra sotto i ficus** (`Controra`): d'estate, dalle 13:36 alle 16:24, circa un anziano su sette va a sedersi sulle panchine della Villa invece di restare in casa; non con lo scirocco.
+- **La quindicina** (`Agosto`): nei tre giorni prima della festa, dalle 18 alle 20:36, circa uno su undici sale al Santuario dell'Annunziata, più le donne anziane; il primo giorno lo dice la Gazzetta. Il giorno della festa la Gazzetta racconta la processione gemella di La Goulette, ripresa nel 2017.
+
 ## L'anno del sale (v0.11.0)
 
 Le saline seguono l'anno (`SaltYear`): **riposo** d'inverno (la pioggia lava le caselle, il sale si vende), **cura** a marzo e aprile (il fango, gli argini), **acqua** a maggio e giugno (dalla fridda alle caselle calde, sempre più rosa), **raccolta** a luglio e agosto, **tegole** a settembre e ottobre. Che cosa si vede:

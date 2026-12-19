@@ -47,6 +47,9 @@ public final class Fairs {
 	/** What the boats bring back, sold on the quay of the trawlers before it gets to the shops: every morning on which they have been out. */
 	public static final Fair LANDING = new Fair("sbarco", Marineria::landing, 8.2, 11.4, Fairs::landing, s -> new Pieces().add("bancarella_pesce", s.x(), s.y() + 1, s.z(), s.way()));
 	/** On the days of the cruise ship, before the gangway: what one takes home from Trapani. */
+	/** Trapani Comix & Games in the Villa, a day of May (docs/studi/TRAPANI.md, the year): games, comics, sweets, along the avenue of the palms. */
+	public static final int COMIX_DAY = 10;
+	public static final Fair COMIX = new Fair("comix", day -> CityCalendar.cycleDay(day) == COMIX_DAY, 10, 20.5, Fairs::comix, Fairs::stall);
 	public static final Fair ASHORE = new Fair("crocieristi", day -> DailyEvents.of(day) == DailyEvents.Event.CROCIERA, 8.3, 17.3, Fairs::ashore, Fairs::stall);
 	private static final String[] SOUVENIRS = {"souvenir", "dolciumi", "souvenir", "borse", "olive", "stoffe"};
 	/** The quay: along Via dei Gladioli, the water to the west of it. */
@@ -70,6 +73,29 @@ public final class Fairs {
 						out.add(new Stall(fair, out.size(), "pescato", x, y, z, 1, 0, false));
 						break;
 					}
+				}
+			}
+		}
+		return out;
+	}
+
+	private static final String[] COMIX_GOODS = {"giocattoli", "giocattoli", "dolciumi", "giocattoli", "souvenir", "giocattoli", "dolciumi", "giocattoli"};
+
+	/** Eight stands along the avenue of the Villa, on free ground round its middle. */
+	private static List<Stall> comix(Fair fair, CityData data, CityIndex index) {
+		List<Stall> out = new ArrayList<>();
+		it.trapanimafia.world.guide.Atlante.Meta villa = it.trapanimafia.world.guide.Atlante.get("villa_margherita");
+		if (villa == null) {
+			return out;
+		}
+		for (int r = 6; r < 60 && out.size() < COMIX_GOODS.length; r += 3) {
+			for (int k = 0; k < 16 && out.size() < COMIX_GOODS.length; k++) {
+				double a = Math.PI * 2 * k / 16;
+				int x = villa.x() + (int) Math.round(Math.cos(a) * r), z = villa.z() + (int) Math.round(Math.sin(a) * r);
+				int y = ground(data, index, x, z, 2, 1, 2, OpenGround.Where.ANYWHERE);
+				if (y != Integer.MIN_VALUE && out.stream().noneMatch(s -> Math.hypot(s.x() - x, s.z() - z) < 6)) {
+					int way = Math.abs(Math.cos(a)) > Math.abs(Math.sin(a)) ? (Math.cos(a) > 0 ? 3 : 1) : (Math.sin(a) > 0 ? 0 : 2); // facing the middle
+					out.add(new Stall(fair, out.size(), COMIX_GOODS[out.size()], x, y, z, way, 0, false));
 				}
 			}
 		}

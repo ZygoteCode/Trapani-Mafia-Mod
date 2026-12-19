@@ -108,6 +108,7 @@ public final class StreetThings {
 		for (Fixture f : data.fixtures()) {
 			s.fixture(f);
 		}
+		s.borders();
 		s.levelCrossings();
 		s.playgrounds();
 		s.oneWays();
@@ -414,6 +415,52 @@ public final class StreetThings {
 		int[] at = Math.abs(aside) > half(r) ? near(x, z, 3) : null;
 		at = at == null ? right(q[0], q[1], hx, hz, half(r)) : at;
 		return at == null ? null : new int[] {at[0], at[1], way(-hx, -hz)};
+	}
+
+	/**
+	 * The signs at the entrance of the hamlets of Misiliscemi (docs/studi/TRAPANI.md, 22): the comune was born in 2021 out of the hamlets of the south, and the sign
+	 * says the name of the hamlet and, under it, of its comune, facing whoever comes in. Marausa is where the study places it.
+	 */
+	private void borders() {
+		List<Object[]> hamlets = new ArrayList<>();
+		for (Poi p : data.pois()) {
+			String name = data.string(p.name());
+			if (p.kind() == PoiKind.QUARTIERE && "Misiliscemi".equals(it.trapanimafia.world.CityPlaces.comuneOf(name))) {
+				hamlets.add(new Object[] {name, p.xDm() / 10.0, p.zDm() / 10.0});
+			}
+		}
+		hamlets.add(new Object[] {"Marausa", -539.0, 8662.0});
+		List<double[]> put = new ArrayList<>();
+		for (Object[] h : hamlets) {
+			String name = (String) h[0];
+			double cx = (double) h[1], cz = (double) h[2], reach = 420;
+			for (Road r : data.roads()) {
+				RoadKind k = r.kind();
+				if (k != RoadKind.PRIMARY && k != RoadKind.SECONDARY && k != RoadKind.TERTIARY && k != RoadKind.TRUNK && k != RoadKind.UNCLASSIFIED || r.layer() != 0) {
+					continue;
+				}
+				for (int i = 1; i < r.line().size(); i++) {
+					double ax = r.line().x(i - 1) / 10.0, az = r.line().z(i - 1) / 10.0, bx = r.line().x(i) / 10.0, bz = r.line().z(i) / 10.0;
+					double da = Math.hypot(ax - cx, az - cz) - reach, db = Math.hypot(bx - cx, bz - cz) - reach;
+					if (da * db > 0) {
+						continue;
+					}
+					double f = da / (da - db), x = ax + (bx - ax) * f, z = az + (bz - az) * f;
+					if (put.stream().anyMatch(q -> Math.hypot(q[0] - x, q[1] - z) < 150)) {
+						continue;
+					}
+					put.add(new double[] {x, z});
+					int[] at = facing(x, z, name);
+					int[] two = at == null ? null : pair(at[0], at[1], at[2]);
+					if (two != null) {
+						taken.add(key(two[2], two[3]));
+						List<String> words = new ArrayList<>(SignWords.fit(name, 25, 6.4, 0.5));
+						words.add("Comune di Misiliscemi");
+						add("cartello_citta", two[0], 1, two[1], at[2], "", words, 4);
+					}
+				}
+			}
+		}
 	}
 
 	/** The middle of the town or the quarter of a name nearest to a point, or null. */

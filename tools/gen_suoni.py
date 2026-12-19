@@ -325,6 +325,96 @@ def treno_passa_1():
     return room(out, 5.0, 0.2, 106)
 
 
+# ---------------------------------------------------------------- the opera of July in the Villa
+
+def voice(t, pitch_curve, vowel=(800, 1150, 2900), vibrato=5.6):
+    """A singing voice on an 'a': a pulse at the pitch of the curve, with vibrato, through three formants."""
+    f0 = pitch_curve * (1 + 0.012 * np.sin(2 * np.pi * vibrato * t))
+    phase = np.cumsum(f0) / RATE
+    pulse = sum(np.sin(2 * np.pi * k * phase) / k ** 1.2 for k in range(1, 18))
+    out = np.zeros(len(t))
+    for f, bw, g in zip(vowel, (90, 110, 180), (1.0, 0.7, 0.35)):
+        out += band(pulse, f - bw * 2, f + bw * 2) * g
+    return out
+
+
+@sound("events", group="opera_aria")
+def opera_aria_1():
+    """A piece in three phrases: the strings hold the chords, the voice rises over them and comes down, the town claps at the end."""
+    long = 26.0
+    t = time(long)
+    chords = [(220, 277.2, 329.6), (196, 246.9, 293.7), (174.6, 220, 261.6), (196, 246.9, 329.6)]  # A, G, F, G: ours
+    strings = np.zeros(len(t))
+    for k, chord in enumerate(chords * 2):
+        s0, s1 = k * long / 8, (k + 1) * long / 8
+        env = np.clip((t - s0) / 0.6, 0, 1) * np.clip((s1 - t) / 0.6, 0, 1)
+        for f in chord:
+            for h, g in ((1, 1.0), (2, 0.4), (3, 0.2)):
+                strings += np.sin(2 * np.pi * f * h * t + h) * g * env * (1 + 0.05 * np.sin(2 * np.pi * 4.8 * t))
+    strings = band(strings, 120, 3000) * 0.25
+    notes = [440, 494, 523, 587, 659, 587, 523, 494, 440, 523, 659, 784, 740, 659, 587, 659]
+    step = (long - 4) / len(notes)
+    curve = np.full(len(t), 440.0)
+    for k, n in enumerate(notes):
+        a = int((1 + k * step) * RATE)
+        curve[a:] = n
+    curve = np.convolve(curve, np.ones(2000) / 2000, mode="same")  # the voice slides from note to note
+    sing = voice(t, curve) * np.clip((t - 1) / 0.5, 0, 1) * np.clip((long - 3.2 - t) / 0.8, 0, 1)
+    out = strings + sing * 0.55
+    r = rng(201)
+    clap = np.zeros(len(t))
+    for _ in range(900):
+        at_ = r.uniform(long - 3, long - 0.2)
+        i = int(at_ * RATE)
+        c = band(noise(400, int(at_ * 1000)), 800, 5000) * np.exp(-np.arange(400) / 60)
+        clap[i:i + 400] += c[:max(0, len(clap) - i)] * r.uniform(0.2, 0.6)
+    return room(out + clap * 0.5, long, 0.5, 202)
+
+
+# ---------------------------------------------------------------- what the town sounds like: the sea on the walls, the mills, the stadium
+
+@sound("world", group="onde_mura")
+def onde_mura_1():
+    """A wave of the maestrale against the Mura di Tramontana: the swell that comes, the blow on the stone, the spray that falls back."""
+    t = time(4.0)
+    come = band(noise(len(t), 301), 80, 900) * np.clip(t / 1.2, 0, 1) * np.exp(-np.clip(t - 1.2, 0, None) / 0.25)
+    blow = band(noise(len(t), 302), 60, 2500) * np.exp(-np.clip(t - 1.2, 0, None) / 0.35) * (t >= 1.2)
+    fall = band(noise(len(t), 303), 1500, 9000) * np.exp(-np.clip(t - 1.4, 0, None) / 0.9) * (t >= 1.4) * 0.5
+    return room(come * 0.6 + blow * 1.2 + fall, 4.0, 0.3, 304)
+
+
+@sound("world", group="mulino_pale")
+def mulino_pale_1():
+    """The sails of a mill of the salt pans in the wind: the wood of the shaft that creaks, the cloth that beats as each sail goes by."""
+    t = time(5.0)
+    creak = np.zeros(len(t))
+    for k, start in enumerate((0.3, 2.6)):
+        s = time(0.9)
+        f = 180 + 60 * np.sin(2 * np.pi * 1.3 * s + k)
+        c = np.sin(2 * np.pi * np.cumsum(f) / RATE) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 37 * s))) * np.sin(np.pi * s / 0.9)
+        i = int(start * RATE)
+        creak[i:i + len(c)] += band(c, 150, 2400) * 0.5
+    swish = band(noise(len(t), 305), 200, 1500) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.8 * t) ** 8)
+    return room(creak + swish * 0.5, 5.0, 0.25, 306)
+
+
+@sound("world", group="stadio_cori")
+def stadio_cori_1():
+    """The stadium on a Sunday, from the streets round it: the roar of the stands, the hands that keep time, a chant without words."""
+    t = time(8.0)
+    roar = band(noise(len(t), 307), 150, 2200) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.11 * t))
+    claps = np.zeros(len(t))
+    for k in range(int(8.0 / 0.5)):
+        i = int(k * 0.5 * RATE)
+        c = band(noise(1800, 308 + k), 600, 4000) * np.exp(-np.arange(1800) / 300)
+        claps[i:i + 1800] += c[:max(0, len(claps) - i)]
+    melody = np.full(len(t), 220.0)
+    for k, n in enumerate((220, 220, 247, 262, 247, 220, 196, 220)):
+        melody[int(k * RATE):] = n
+    chant = sum(np.sin(2 * np.pi * h * np.cumsum(melody * (1 + 0.004 * r)) / RATE) / h for h in (1, 2, 3) for r in (-1, 0, 1))
+    return room(roar * 0.7 + claps * 0.4 + band(chant, 150, 1800) * 0.35, 8.0, 0.6, 309)
+
+
 # ---------------------------------------------------------------- writing
 
 def pack(name, x, path):
@@ -355,7 +445,7 @@ def table():
 
 
 # from how far one hears it, in blocks, when it is more than sixteen
-REACH = {"treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
+REACH = {"onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
 
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(MADE)

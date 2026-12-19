@@ -52,13 +52,15 @@ Napulicraft analizzato (architettura, API 26.4), versioni verificate (MC 26.4, L
 ✅ (v0.6.0) Comando per andare in un punto preciso di Trapani: una via (con il **numero civico**, o il più vicino se quel civico non c'è), una **piazza**, un **quartiere** o una borgata, con i suggerimenti dei nomi mentre si scrive e la ricerca tollerante (maiuscole, accenti, «via» sottinteso); se ci sono vie omonime in altri comuni vince quella di Trapani. Configurabile per i server.
 ✅ (v0.6.0) **HUD del luogo**: un riquadro discreto e attivabile con un tasto che mostra dove ti trovi: via e civico più vicino, quartiere e comune, l'edificio o il luogo in cui sei o davanti al quale ti trovi (monumento, chiesa, negozio con il nome reale, piazza, giardino, porto, saline, mare) con le sue caratteristiche (tipo, piani, altezza, aperto o chiuso).
 
-## Fase 8 — Completamento del territorio ⏳
-Copertura verificata di tutto il territorio comunale, audit delle strade percorribili, dettagli architettonici.
+## Fase 8 — Completamento del territorio 🟡
+✅ Copertura verificata del territorio comunale (v0.11.0, `TerritorioTest`, [rapporto](../reports/copertura-territorio.md)): il corpo principale del comune (35,5 km²) è tutto nella regione generata; l'exclave di Fulgatore (145 km², nell'interno a est) resta fuori ed è nella fase 12.
+✅ Audit delle strade percorribili (v0.11.0): il 99,9% dei chilometri che si guidano nel comune è un'unica rete; un solo pezzo staccato più lungo di 50 m.
+⏳ Dettagli architettonici: continuano nelle fasi 14 e 15.
 
 ## Fase 9 — Trapani viva ⏳ (da [studi/TRAPANI.md](studi/TRAPANI.md))
 ✅ Misteri: chiesa di partenza configurabile, Purgatorio o Collegio dei Gesuiti come nel 2026 (v0.3.0) [5].
 ✅ Settimana Santa completa (v0.11.0) [5]: le due Madri Pietà del martedì e del mercoledì con lo scambio del cero, i venti gruppi dei Misteri con i loro ceti sugli itinerari ufficiali del 2025 e del 2026 (6 km), la sosta di notte in piazza Vittorio Emanuele, il rientro dalle 8:30, la ciaccula, l'annacata, la vutata, Pasqua. Codice completo, da guardare nel gioco.
-🟡 Agosto della Madonna: processione serale e fuochi a mezzanotte (v0.3.0-0.4.0), Sant'Alberto patrono (v0.5.0); da fare la quindicina e la notizia della festa gemella di La Goulette [6].
+✅ Agosto della Madonna: processione serale e fuochi a mezzanotte (v0.3.0-0.4.0), Sant'Alberto patrono (v0.5.0); la quindicina, con i fedeli che la sera salgono all'Annunziata, e la notizia della festa gemella di La Goulette (v0.11.0) [6].
 ✅ Saline al lavoro (v0.11.0) [3]: l'anno del sale in cinque stagioni (`SaltYear`): i cumuli crescono sulle aie a luglio e agosto, in autunno si coprono di tegole un pezzo al giorno, d'inverno si vendono; le file di mucchietti avanzano nelle caselle; annate buone e magre secondo il vento, sulla Gazzetta; il turno da salinaro per il giocatore, con la *mamma caura* da non bucare. Museo del Sale, mulini e fenicotteri c'erano già. Da guardare nel gioco.
 ✅ Marineria: i pescherecci escono all'alba con un pescatore ai remi e tornano a metà mattina, fermi col maestrale (v0.5.0) [8].
 ✅ Vendita del pesce al rientro sulla banchina, controlli della Capitaneria, prezzo che segue il mare, fermo per il caro gasolio con il presidio e le firme (v0.11.0) [8]. Da guardare nel gioco.
@@ -68,11 +70,12 @@ Copertura verificata di tutto il territorio comunale, audit delle strade percorr
 ✅ Figli lontani (v0.11.0) [20]: i genitori ne parlano, loro tornano per la Madonna e a Natale, e si può aiutare con il pacco da giù. Da guardare nel gioco.
 ✅ Orologi sulla Torre dell'Orologio che segnano l'ora del gioco (v0.3.0) [11].
 ✅ Mura di Tramontana come bastione sul mare: camminamento a livello della città, parapetto, scogli più in basso, scalette verso il mare, panchine che guardano il mare; la passeggiata della sera ci passa già (v0.7.0) [12].
-⏳ Quadrante della Luna, estate a Villa Margherita, cantiere della Colombaia [11, 13, 14].
+✅ Quadrante della Luna che segue la fase lunare del gioco (c'era già) [11]; estate a Villa Margherita (v0.11.0) [13]: l'opera del Luglio Musicale nel teatro della Villa con tre cantanti, il pubblico sulle panche e una musica nostra, la fiera di Trapani Comix & Games a maggio, gli anziani all'ombra dei ficus nella controra d'estate; cantiere della Colombaia (v0.11.0) [14]: ponteggi sulla torre e la scheda nell'app Storia sul carcere chiuso nel 1965. Restano le barche di servizio e il museo a lavori finiti. Da guardare nel gioco.
 ✅ Funivia Trapani–Erice (v0.11.0) [1, 16]: la linea di OpenStreetMap con i suoi diciassette piloni, la fune che li scavalca, quarantasette cabine da otto posti che seguono l'orologio, le due stazioni con la ruota, il magazzino e la terrazza sulla piana; orari 2026, chiusa con il maestrale e per i lavori alla fune; biglietti alla macchinetta, si sale, si arriva o si chiudono gli occhi. Da guardare nel gioco.
 ✅ Aliscafi per le Egadi (v0.11.0) [2]: sette corse al giorno tra il bacino del terzo pontile e Favignana, nessuna con il maestrale; si sale con il biglietto sul ponte di poppa e, fuori dal porto, la giornata sull'isola scelta si racconta su una cartolina (salto di tempo dichiarato; le isole costruite restano nella fase 12). Da guardare nel gioco.
 ✅ Treni per Marsala (v0.11.0) [18]: la ferrovia della mappa da Trapani a Paceco e oltre, un binario solo con l'incrocio a Paceco, tre corse al giorno di un treno regionale inventato; si sale con il biglietto, si scende a Paceco o si prosegue per Marsala (giornata raccontata su una cartolina, come le Egadi). Da guardare nel gioco.
-⏳ Paesaggio sonoro (sirene degli aliscafi, pale dei mulini, opera) e giornate di vento forte che fermano funivia, aliscafi e pescherecci [26, 27].
+✅ Paesaggio sonoro e giornate di vento (v0.11.0) [26, 27]: le sirene degli aliscafi agli orari, l'opera dalla Villa, i cori dallo stadio la domenica, i rulli della funivia, le pale dei mulini che scricchiolano; con il maestrale le onde si rompono sulle Mura di Tramontana e funivia, aliscafi e pescherecci restano fermi. Da guardare nel gioco.
+✅ Misiliscemi (v0.11.0) [22]: i cartelli all'ingresso delle sue borgate con il nome del comune, e nel riquadro del luogo Salinagrande o Pietretagliate «comune di Misiliscemi» invece di «fuori dal comune». Restano il lido di Marausa e il punto del relitto romano.
 ✅ "Trapani che non c'è più": app Storia con dieci schede e fonti (v0.4.0) [28].
 ⏳ Misiliscemi: cartelli di confine, Rilievo, Locogrande e Marausa indicati come altro comune [22].
 

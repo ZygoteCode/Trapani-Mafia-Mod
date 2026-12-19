@@ -153,4 +153,14 @@ class StreetThingsTest {
 		assertTrue(count("fioriera") >= 30, "planters in the pedestrian streets: " + count("fioriera"));
 		assertEquals(all, StreetThings.plan(data, index), "deterministic");
 	}
+	@org.junit.jupiter.api.Test
+	void misiliscemiHasItsSigns() {
+		var data = it.trapanimafia.world.CityRepository.get().data();
+		var index = it.trapanimafia.world.CityRepository.get().index();
+		long signs = StreetThings.of(data, index).stream().filter(t -> t.piece().equals("cartello_citta") && String.join(" ", t.words()).contains("Misiliscemi")).count();
+		System.out.println("cartelli di Misiliscemi: " + signs);
+		org.junit.jupiter.api.Assertions.assertTrue(signs >= 2, "signs where the roads go into Misiliscemi: " + signs);
+		org.junit.jupiter.api.Assertions.assertEquals("Misiliscemi", it.trapanimafia.world.CityPlaces.comuneOf("Salinagrande"));
+		org.junit.jupiter.api.Assertions.assertEquals("Erice", it.trapanimafia.world.CityPlaces.comuneOf("Casa Santa"));
+	}
 }

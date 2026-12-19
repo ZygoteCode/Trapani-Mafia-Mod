@@ -2,6 +2,14 @@
 
 ## 0.11.0 — in corso
 
+### L'estate, i suoni, i confini (fase 9 [6, 11, 13, 14, 22, 26, 27], fase 8)
+- **L'opera a Villa Margherita**: nelle sere del Luglio Musicale tre cantanti sul palco del teatro della Villa, il pubblico sulle panche, una musica fatta da zero che si sente dai viali; si esce tardi. A maggio la fiera di **Trapani Comix & Games** con i banchi di giochi e fumetti. D'estate, nella controra, gli anziani vanno a sedersi all'ombra dei ficus.
+- **Agosto**: la *quindicina*, con i fedeli che ogni sera salgono all'Annunziata; il giorno della festa la Gazzetta racconta la processione gemella di La Goulette, a Tunisi.
+- **La Colombaia** è un cantiere: i ponteggi sulla torre; nell'app Storia la scheda sul carcere chiuso nel 1965 e sul museo che verrà.
+- **I suoni della città**: le onde del maestrale contro le Mura di Tramontana (con gli spruzzi), le pale dei mulini, i cori dello stadio la domenica pomeriggio.
+- **Misiliscemi**: i cartelli all'ingresso di Salinagrande, Pietretagliate e Marausa, con il nome del comune; nel riquadro del luogo le borgate fuori Trapani dicono a quale comune appartengono (Erice, Valderice, Paceco, Misiliscemi).
+- **Fase 8**: `TerritorioTest` verifica che il corpo del comune sia tutto nella regione e che le strade percorribili siano una rete sola; il rapporto è in `reports/copertura-territorio.md`.
+
 ### Il treno per Paceco e Marsala (fase 9 [18])
 - **Un treno regionale di due carrozze**, inventato nei colori, corre sui binari della mappa da Trapani a Paceco e prosegue verso Marsala finché la foschia non lo prende. Il binario è uno: i treni si incrociano a Paceco, dove ce ne sono due. Tre corse al giorno: con un orologio settantadue volte più veloce del giorno, di più non si incrocerebbero.
 - **Si sale** con il biglietto della macchinetta nell'atrio della stazione (prezzo indicativo) mentre il treno è fermo al binario; si scende a Paceco o a Trapani. Chi resta a bordo dopo Paceco passa la giornata a **Marsala**, raccontata su una cartolina dello Stagnone, e torna con il treno della sera.

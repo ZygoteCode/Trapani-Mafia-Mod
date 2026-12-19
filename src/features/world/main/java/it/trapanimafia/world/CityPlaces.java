@@ -299,6 +299,35 @@ public final class CityPlaces {
 		return best == null ? null : new Target(found, best[0], best[1], best[0], best[1], "");
 	}
 
+	/**
+	 * The comune a hamlet outside Trapani belongs to, as docs/studi/PROVINCIA_AGRO_ERICINO.md lists them: since 2021 the hamlets of the south are the comune of
+	 * Misiliscemi (docs/studi/TRAPANI.md, 3). Null where the study does not say.
+	 */
+	public static String comuneOf(String quarter) {
+		return quarter == null ? null : COMUNI.get(quarter);
+	}
+
+	private static final java.util.Map<String, String> COMUNI = comuni();
+
+	private static java.util.Map<String, String> comuni() {
+		java.util.Map<String, String> out = new java.util.HashMap<>();
+		for (String q : List.of("Fontanasalsa", "Guarrato", "Locogrande", "Marausa", "Palma", "Pietretagliate", "Rilievo", "Salinagrande", "Birgi")) {
+			out.put(q, "Misiliscemi");
+		}
+		for (String q : List.of("Erice", "Casa Santa", "Napola", "Pizzolungo", "Rigaletta", "San Cusumano", "Torretta", "Ballata", "Crocefissello", "Raganzili", "Trentapiedi",
+				"San Giuliano", "Mokarta", "Argenteria", "Specchia", "Quartana", "Adragna", "Martogna")) {
+			out.put(q, "Erice");
+		}
+		for (String q : List.of("Valderice", "Bonagia", "Casalbianco", "Chiesanuova", "Crocci", "Crocevie", "Cubastacca", "Fico", "Misericordia", "Ragosia", "Sant'Andrea",
+				"San Marco", "Santa Croce", "Paparella")) {
+			out.put(q, "Valderice");
+		}
+		for (String q : List.of("Paceco", "Dattilo", "Nubia")) {
+			out.put(q, "Paceco");
+		}
+		return java.util.Map.copyOf(out);
+	}
+
 	/** A neighbourhood, hamlet or town of the map (OSM place nodes). */
 	public static Target quarter(CityRepository.Loaded city, String query) {
 		String found = best(names(city, "quartiere"), query);

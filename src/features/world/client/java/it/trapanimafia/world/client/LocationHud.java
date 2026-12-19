@@ -64,7 +64,9 @@ public final class LocationHud {
 		MutableComponent street = here.street() == null ? Component.translatable("trapani_mafia.hud.no_street")
 				: here.number() == null ? Component.literal(here.street()) : Component.translatable("trapani_mafia.hud.street_number", here.street(), here.number());
 		out.add(street.withStyle(ChatFormatting.BOLD));
-		Component where = Component.translatable(here.inComune() ? "trapani_mafia.hud.in_comune" : "trapani_mafia.hud.out_comune");
+		String other = here.inComune() ? null : CityPlaces.comuneOf(here.quarter());
+		Component where = other != null ? Component.translatable("trapani_mafia.hud.comune", other)
+				: Component.translatable(here.inComune() ? "trapani_mafia.hud.in_comune" : "trapani_mafia.hud.out_comune");
 		// "Il Palazzo · Trapani", "Xitta · Trapani", "Erice · fuori dal comune di Trapani"; never "Trapani · Trapani"
 		boolean same = here.quarter() == null || (here.inComune() && here.quarter().equals("Trapani"));
 		out.add(same ? where.copy() : Component.literal(here.quarter() + " · ").append(where));
