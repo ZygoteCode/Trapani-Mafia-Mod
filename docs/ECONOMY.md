@@ -78,3 +78,7 @@ Al banco si vede solo quello che si serve a quell'ora: brioche e cornetti dalle 
 
 **Chi paga il caffè.** Offrendo un caffè a qualcuno che ha simpatia almeno 15, l'amico protesta («Ccà u cafè l'offru iu!»): si può insistere due volte, e alla terza cede («a pròssima vota tocca a mia»: simpatia +6), oppure si accetta, e il caffè lo offre lui (il giocatore riceve la tazzina, simpatia +2).
 
+## Lo scambio sicuro tra giocatori (v0.11.0, fase 16)
+
+`/trapani vendi <giocatore> <euro>` (`Vendita`): chi vende tiene in mano la cosa e dice il prezzo; chi compra, entro sedici blocchi, vede la proposta con la cosa al passaggio del mouse e accetta con un clic su «[Compra]» entro un minuto. Al momento del sì si controlla che la stessa cosa, nella stessa quantità, sia ancora in mano a chi vende e che chi compra abbia il contante: allora i soldi passano (movimento «Scambio tra giocatori» per entrambi) e la cosa con loro; altrimenti non si muove niente.
+
