@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **Borseggiatori e posto di blocco**: due borseggiatori nelle folle del giovedì e del sabato, da prendere in tempo; il posto di blocco dei Carabinieri due sere a settimana.
 - **La Marina la sera e la voce in strada**: il venerdì e il sabato sera i giovani al Lungomare e in Via Torrearsa, a gruppetti; la chat di prossimità come opzione della configurazione.
 - **Il Fondo antiusura**: al primo affitto o mutuo non pagato un prestito senza interessi, restituito a rate.
 - **Primi passi e numeri tra giocatori**: l'app Primi passi con sei cose vere da fare in città, spuntate quando si fanno; lo scambio del numero di persona con `/trapani numero`.

@@ -172,3 +172,9 @@ In ogni cella della sezione di gioco della Casa circondariale ci sono un **leggi
 
 **Sorveglianza speciale** (`Sorveglianza`): dopo la condanna definitiva del processo lungo il Tribunale, sezione misure di prevenzione, dispone la sorveglianza speciale per due cicli (56 giorni), scritta nel profilo come `sorveglianza:<ultimo giorno>`; ogni quattro giorni, fino all'ultimo compreso, compare la missione «obbligo di firma» nella caserma più vicina; poi la misura finisce da sola.
 
+## Borseggiatori e posto di blocco (v0.11.0, fase 16)
+
+**Borseggiatori** (`Borseggi`): due giovani disoccupati della città, fuori dalle organizzazioni, girano nelle folle del giovedì mattina (9-12:30, Corso Vittorio Emanuele) e del sabato alla passeggiata (17:30-20:30, Via Giovanbattista Fardella). Chi passa loro accanto (non le forze dell'ordine) può perdere una volta al giorno tra € 5 e € 25 del contante; il borseggiatore brilla per otto secondi nella folla e si allontana. Chi lo raggiunge e ci parla entro novanta secondi («Ridammi subito quello che mi hai preso») riavrà i soldi, guadagna simpatia della città e chiama la pattuglia; un poliziotto può fermarlo anche prima («Documenti, prego»).
+
+**Posto di blocco** (`PostoDiBlocco`): il martedì e il sabato dalle 21 a mezzanotte due carabinieri stanno su una via d'accesso (Via Giovanbattista Fardella o Viale Regina Margherita, a settimane alterne). Chi passa entro sette blocchi guidando un mezzo viene controllato una volta a sera: tutto in regola, «buona serata, e piano»; chi è ricercato scende dal mezzo e viene fermato.
+
