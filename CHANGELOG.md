@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **Il casco**: in motorino senza casco davanti a un agente, prima un avviso e poi la multa.
 - **Lo scambio sicuro**: `/trapani vendi <giocatore> <euro>` con la cosa in mano; soldi e cosa si spostano insieme.
 - **La centrale operativa**: i reati segnalati arrivano ai giocatori delle forze dell'ordine, con un caposquadra di turno.
 - **Sport di quartiere**: il torneo dei rioni ogni ciclo sul campo più grande; la palestra popolare tra gli usi dei beni confiscati.
