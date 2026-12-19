@@ -284,12 +284,12 @@ NapuliCraft (licenza MIT per il codice) usa le nostre stesse versioni: ne prendi
 **Cittadini** [NC-24-39]
 ⏳ «Chiedi in siciliano»: dialogo libero locale, senza IA; testimoni che sanno solo ciò che hanno visto; voci di quartiere con la loro fonte e una credibilità che cala a ogni passaggio.
 ⏳ La parola data (promesse, favori e prezzo dell'amicizia); richieste dei vicini e obiettivi personali; scenette di strada a più voci con le nuvolette; piccole scene di vicinato.
-⏳ Ciclo di vita del censimento; il pranzo della domenica e i punti d'uso in casa; code e prenotazioni; nomi e origini della Trapani di oggi; le «donne di fora» come folklore benevolo; le leggende raccontate sulle Mura.
+🟡 Il pranzo della domenica (v0.11.0: la mamma che chiama, vedi la voce del telefono); il lutto di chi muore di vecchiaia (v0.11.0, fase 11). ⏳ Ciclo di vita del censimento; i punti d'uso in casa; code e prenotazioni; nomi e origini della Trapani di oggi; le «donne di fora» come folklore benevolo; le leggende raccontate sulle Mura.
 
 **Lavoro, economia e cucina** [NC-40-57]
 ⏳ Mestieri trapanesi con lavoro fisico, l'apprendistato a bottega dal mastro, carriera di mestiere con attrezzi numerati, catalogo dei mestieri in dati.
 🟡 Cooperativa sul bene confiscato (v0.11.0: il negozio con i prodotti delle terre confiscate e chi ci lavora; mancano le terre e il lavoro dei giocatori). ⏳ Attività con dipendenti NPC; filiera del pesce e del pane; bilancio del Comune trasparente; scambio sicuro tra giocatori; guasti in città da riparare.
-🟡 Catalogo della cucina trapanese con le postazioni e cùscusu di famiglia (v0.11.0: sette ricette, [USI.md](USI.md)). ⏳ Cibo di strada; calore e scirocco; l'enigma del cùscusu; ricette con lista della spesa; ambulatorio e scuola che funzionano davvero; ospiti, coinquilini e permessi; la Cena di San Giuseppe.
+🟡 Catalogo della cucina trapanese con le postazioni e cùscusu di famiglia (v0.11.0: sette ricette, [USI.md](USI.md)). La Cena di San Giuseppe ✅ (v0.11.0, fase 11); lo scirocco con la foschia ✅ (fase 11). ⏳ Cibo di strada; il calore; l'enigma del cùscusu; ricette con lista della spesa; ambulatorio e scuola che funzionano davvero; ospiti, coinquilini e permessi.
 
 **Case e telefono** [NC-59-65]
 🟡 Morosità, sfratto e Fondo antiusura (v0.11.0: lo sfratto dopo tre giorni c'era; al primo pagamento mancato di casa o mutuo il Fondo antiusura dell'associazione offre € 600 senza interessi, restituiti a rate da € 30 la mattina quando c'è abbastanza). ⏳ Campanello, chiave e casa piena.
@@ -303,7 +303,7 @@ NapuliCraft (licenza MIT per il codice) usa le nostre stesse versioni: ne prendi
 ⏳ Centrale operativa con caposquadra; una fuga equa; posto di blocco; prove fisiche e sequestri che diventano beni confiscati; notifica a mano degli atti; la traduzione a piedi verso la Casa circondariale; la denuncia ritardata e la paura della vittima; borseggiatori da fermare; si scava solo nei blocchi dei giocatori.
 
 **Media, vita sociale e sport** [NC-83-93]
-⏳ Radio di quartiere satirica e sincronizzata; colonna sonora per situazioni; la propria musica sull'autoradio; una TV locale inventata; chat di prossimità; la movida analcolica della Marina; uscire in comitiva; la vetrina con la didascalia.
+🟡 Radio di quartiere satirica (v0.11.0, fase 10: Radio Tramontana); chat di prossimità (v0.11.0: `gameplay.proximityChat` nella configurazione, 0 spenta; in città la chat arriva solo a chi è entro quei blocchi); la movida analcolica della Marina (v0.11.0: il venerdì e il sabato sera un giovane su tre, tra i 16 e i 30 anni, al Lungomare Dante Alighieri e in fondo a Via Torrearsa, a gruppetti). ⏳ Colonna sonora per situazioni; la propria musica sull'autoradio; una TV locale inventata; uscire in comitiva; la vetrina con la didascalia.
 ⏳ Il torneo dei rioni nel campetto restituito; basket e regata (squadre inventate); palestra popolare nel bene confiscato.
 
 **Interfaccia e qualità** [NC-94-104]

@@ -155,6 +155,11 @@ public final class TrapaniConfig {
 		public boolean schoolMode = false;
 		/** Everybody may use {@code /trapani vai} (street, square, neighbourhood, monument); false: administrators only. */
 		public boolean teleport = true;
+		/**
+		 * Proximity chat (phase 16 [NC-87]): in the city, what a player says in the chat reaches only who is within this many blocks, as a voice in the
+		 * street; 0 = the whole server, as in vanilla. Commands and the phone's messages are not touched.
+		 */
+		public int proximityChat = 0;
 	}
 
 	public static TrapaniConfig get() {

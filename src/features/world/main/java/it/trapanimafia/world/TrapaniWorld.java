@@ -40,6 +40,7 @@ public final class TrapaniWorld implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		it.trapanimafia.core.Prossimita.inCity = TrapaniWorld::isInCity;
 		Materiali.register();
 		Verde.register();
 		TerrainEra.register();

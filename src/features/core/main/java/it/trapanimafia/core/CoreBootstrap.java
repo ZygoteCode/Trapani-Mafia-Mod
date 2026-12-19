@@ -22,6 +22,12 @@ public final class CoreBootstrap {
 				sender.sendSystemMessage(net.minecraft.network.chat.Component.translatable("trapani_mafia.nomi_bloccati"));
 				return false;
 			}
+			int reach = TrapaniConfig.get().gameplay.proximityChat;
+			if (reach > 0 && Prossimita.inCity.test(sender)) {
+				// a voice in the street: only who is near hears it, in grey with the name
+				Prossimita.say(sender, message.signedContent(), reach);
+				return false;
+			}
 			return true;
 		});
 		TrapaniCommands.contribute((root, context) -> root.then(net.minecraft.commands.Commands.literal("reload")

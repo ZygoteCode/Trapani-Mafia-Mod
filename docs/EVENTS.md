@@ -176,3 +176,12 @@ Regole della sezione (`memoria/client/resources/assets/trapani_mafia/memoria/vit
 - per aggiungere una scheda servono fonti verificabili; correzioni e integrazioni dei familiari e delle associazioni hanno la precedenza.
 
 La nota finale ricorda la Giornata della memoria e dell'impegno del 21 marzo (legge n. 20 dell'8 marzo 2017), che nel 2025 si è tenuta a Trapani.
+
+## La Marina la sera (v0.11.0, fase 16)
+
+Il venerdì e il sabato dalle 21:30 a mezzanotte un giovane su tre tra i 16 e i 30 anni, fuori dalle organizzazioni (sorteggiato ogni sera), scende al mare: il Lungomare Dante Alighieri o il fondo di Via Torrearsa vicino al Mercato del Pesce, a gruppetti di amici distanti qualche metro (`Movida`). Una granita, una limonata, l'aria della sera: niente da bere che non sia quello.
+
+## La voce in strada (v0.11.0, fase 16)
+
+Con `gameplay.proximityChat` maggiore di 0 nella configurazione, in città la chat arriva solo ai giocatori entro quei blocchi, come una voce in strada (`core/Prossimita`); chi parla da solo lo sa («Nessuno ti ha sentito»). Comandi e messaggi del telefono non cambiano. Spenta di serie.
+
