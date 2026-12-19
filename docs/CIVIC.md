@@ -130,3 +130,10 @@ Un commerciante su tre che **conferma la denuncia** in tribunale parte la mattin
 ## Da fare
 
  scelte dei commercianti che non pagano (consumo critico), effetti sul quartiere (meno paura, più attività) misurati nel tempo. La giornata del 21 marzo c'è dalla v0.3.0 (vedi [EVENTS.md](EVENTS.md)).
+
+## La white list e la relazione della DIA (v0.11.0, fase 13)
+
+**White list** (`WhiteList`): parlando con un funzionario della Prefettura (il ruolo di `justice/Ruoli`) chi ha un'attività commerciale può chiedere l'iscrizione dell'impresa nella white list. È negata a chi appartiene a un'organizzazione o ha condanne; chi entra guadagna un decimo in più dagli incassi giornalieri (i lavori pubblici), finché resta fuori dalle organizzazioni (flag `white_list` del profilo, letto da `RealEstateService`).
+
+**Relazione della DIA** (`RelazioneDia`): ogni quattordici giorni (giorno 6 della quindicina) alle 10 la Direzione investigativa antimafia scrive a tutti i giocatori la relazione periodica con i numeri del mondo: quante persone contano ancora le organizzazioni e in quanti gruppi, quanti beni confiscati sono aperti alla città, quante denunce di estorsione sono state confermate in tribunale; la Gazzetta le dà una pagina.
+

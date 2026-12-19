@@ -324,6 +324,7 @@ final class Processo {
 		Court.Verdict v = d.points() < 0 ? Court.Verdict.ACQUITTAL : penalty(d.points(), d.lawyer(), TrapaniConfigs.of());
 		if (d.points() > 0) {
 			damages(p, d);
+			Sorveglianza.impose(p, CityCalendar.day(p.level().getOverworldClockTime()));
 		}
 		JusticeService.sentence(p, v, Component.translatable(assise(d) ? "trapani_mafia.processo.assise" : "trapani_mafia.processo.collegio"));
 	}

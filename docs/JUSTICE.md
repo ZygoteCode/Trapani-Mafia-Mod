@@ -170,3 +170,5 @@ Se il colpevole di un caso è affiliato a un'organizzazione, alla firma del mand
 
 In ogni cella della sezione di gioco della Casa circondariale ci sono un **leggio** (la biblioteca) e un **telaio** (il laboratorio), aggiunti anche alle celle costruite prima (`Rieducazione.furnish`). Chi legge si iscrive al corso: una volta per detenzione la partecipazione vale la liberazione anticipata, un sesto del tempo rimasto. Chi lavora al telaio fa un turno pagato € 2 sul conto (movimento «Lavoro in carcere») con sei secondi in meno, un turno ogni trenta secondi, al massimo dieci per detenzione. Ogni tre minuti un giorno di colloquio porta un messaggio da fuori. All'uscita tutto si azzera.
 
+**Sorveglianza speciale** (`Sorveglianza`): dopo la condanna definitiva del processo lungo il Tribunale, sezione misure di prevenzione, dispone la sorveglianza speciale per due cicli (56 giorni), scritta nel profilo come `sorveglianza:<ultimo giorno>`; ogni quattro giorni, fino all'ultimo compreso, compare la missione «obbligo di firma» nella caserma più vicina; poi la misura finisce da sola.
+

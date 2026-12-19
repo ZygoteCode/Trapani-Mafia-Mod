@@ -401,10 +401,14 @@ public final class RealEstateService {
 					long fromPlayers = Math.max(0, till - o.lastTill()) * 3 / 10;
 					long income = o.dailyCents() + fromPlayers;
 					// a member of an organisation under the anti-mafia interdiction: no more public work, four tenths less until they change partners
-					String faction = it.trapanimafia.factions.FactionsFeature.profile(owner).faction();
+					it.trapanimafia.factions.Profile profile = it.trapanimafia.factions.FactionsFeature.profile(owner);
+					String faction = profile.faction();
 					if (!faction.isEmpty() && it.trapanimafia.core.Prefettura.interdicted.test(faction)) {
 						income = income * 6 / 10;
 						owner.sendSystemMessage(Component.translatable("trapani_mafia.business.interdittiva", o.label()).withStyle(ChatFormatting.RED));
+					} else if (faction.isEmpty() && profile.flags().contains("white_list")) {
+						// in the Prefecture's white list: public works too, a tenth more (phase 13 [17])
+						income += income / 10;
 					}
 					EconomyService.earn(owner, income, true, "trapani_mafia.ledger.business_income", o.label());
 					reg = reg.with(e.getKey(), o.withTill(till));
