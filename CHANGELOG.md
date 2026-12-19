@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **Il prezzo dell'amicizia**: l'amico che chiede cinquanta euro fino a sabato.
 - **Il clacson**: chi guida suona con il tasto H.
 - **L'ufficio matricola**: prima della cella, l'ingresso della Casa circondariale vera, impronte e fotografia.
 - **Le scene di vicinato**: due vicini recitano una scenetta con le nuvolette accanto al giocatore.

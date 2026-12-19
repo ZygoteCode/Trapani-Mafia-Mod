@@ -229,3 +229,7 @@ Una nonna di San Pietro (oltre i 75 anni, sempre la stessa) non dice a nessuno i
 
 Ogni mezzo minuto circa, accanto a un giocatore, due residenti che abitano vicini (porte entro venti blocchi) e si trovano a meno di quattro blocchi l'uno dall'altro possono recitare una scena di quattro battute, alternate ogni tre secondi con le nuvolette (`Scenette`): i panni che sgocciolano sul balcone di sotto, il motorino davanti al portone, il gatto che ha mangiato le sarde, chi porta la vara quest'anno, la radio della partita nella controra. Al massimo due scene insieme, la stessa coppia non più di una volta al giorno.
 
+## Il prezzo dell'amicizia (v0.11.0, fase 16)
+
+Una volta al giorno, dalle 11, a un giocatore su quattro scrive sul telefono un amico a corto di soldi (un residente senza lavoro, in pensione o studente, con almeno 40 di simpatia per lui, una volta per ciclo): «mi presteresti € 50? Te li ridò sabato» (`Amicizia`). Di persona, il giocatore presta (simpatia +4) o dice di no (−2, «capisco»). Il sabato dopo, quattro volte su cinque i soldi tornano, con un caffè e +6 di fiducia; la quinta no, e l'amicizia resta: anche questo è il suo prezzo.
+
