@@ -206,3 +206,8 @@ Passi principali:
 - Comportamenti nel tempo lungo: la processione completa (un giorno di gioco), gli sfratti dopo tre giorni di affitto non pagato, le scadenze delle missioni; sono coperti dalla logica pura e dai test unitari dove possibile, non dall'autotest, che dura pochi minuti.
 - Il traffico che si ferma al semaforo rosso è verificato dai test unitari di `SignalPlan.mustStop`, non osservato nell'autotest.
 - La qualità del siciliano: le battute e le voci dell'interfaccia sono segnate «da verificare» finché un parlante trapanese non le rivede.
+
+## Provenienza e licenze (v0.11.0)
+
+`ProvenienzaTest` (core) legge `docs/PROVENIENZA.json` e cammina tutti i file sotto `src/features/*/*/resources/assets/trapani_mafia` e `data/trapani_mafia`: ognuno deve corrispondere ad almeno una regola (un glob con la fonte e la licenza) e ogni licenza deve essere tra quelle ammesse (MIT, OFL-1.1, ODbL-1.0, CC-BY-4.0, CC0-1.0, CDLA-Permissive-2.0). Chi aggiunge un file scaricato aggiunge prima la sua regola.
+

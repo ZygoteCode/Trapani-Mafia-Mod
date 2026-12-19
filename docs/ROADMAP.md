@@ -308,7 +308,7 @@ NapuliCraft (licenza MIT per il codice) usa le nostre stesse versioni: ne prendi
 
 **Interfaccia e qualità** [NC-94-104]
 🟡 Primi passi legati ad azioni vere (v0.11.0): l'app «Primi passi» con sei cose che si spuntano facendole davvero (il caffè al bar, presentarsi a qualcuno, la passeggiata sul Corso, l'arancina, l'autobus, il mare dalle Mura di Tramontana) e una cassatella di benvenuto alla fine. Da fare: opzioni di accessibilità; diario come proiezione dello stato del gioco; scelte rapide con i dialoghi vanilla e token monouso; souvenir onesti.
-⏳ Batteria di verifica e telemetria locale; provenienza di ogni asset e controllo automatico delle licenze.
+🟡 Provenienza di ogni asset e controllo automatico delle licenze (v0.11.0: `docs/PROVENIENZA.json` con una regola per ogni sorgente, la licenza tra quelle ammesse; `ProvenienzaTest` fallisce se un file distribuito non ha la sua regola). La batteria di verifica c'è (gli autotest del gioco, `docs/TESTING.md`). ⏳ Telemetria locale.
 
 ## Fase 17 — Il siciliano dappertutto 🟡 (richiesta del 14 dicembre 2026; da [studi/SICILIANIZZAZIONE.md](studi/SICILIANIZZAZIONE.md))
 Le persone parlano siciliano; i documenti ufficiali restano in italiano.
