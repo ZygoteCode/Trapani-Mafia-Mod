@@ -218,6 +218,7 @@ Tutte le decisioni sono lato server (denaro, acquisti, missioni, relazioni). I d
 
 ## Documentazione
 
+- [docs/PUBBLICAZIONE.md](docs/PUBBLICAZIONE.md): cosa serve per pubblicare su Modrinth e CurseForge, testi e controlli.
 | Documento | Argomento |
 |---|---|
 | [ROADMAP](docs/ROADMAP.md) | le fasi, che cosa è fatto e che cosa manca |

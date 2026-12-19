@@ -322,4 +322,4 @@ Le persone parlano siciliano; i documenti ufficiali restano in italiano.
 
 ## Fase 18 — Qualità finale 🟡
 ✅ test unitari e d'integrazione, report.
-⏳ server dedicato e multiplayer reale, test di carico, migrazioni tra versioni, accessibilità, revisione dell'interfaccia in siciliano con parlanti trapanesi (la lingua esiste dalla v0.2.0), packaging per Modrinth/CurseForge.
+✅ Migrazioni tra versioni (v0.11.0: `MigrazioniTest` controlla che i campi obbligatori dei dati salvati dei giocatori e del mondo siano solo quelli delle prime versioni, così i salvataggi vecchi si caricano). ✅ Accessibilità (fase 16: effetti ridotti, inglese o italiano accanto al siciliano). 🟡 Packaging per Modrinth/CurseForge: testi, categorie, file e controlli pronti in [PUBBLICAZIONE.md](PUBBLICAZIONE.md); il caricamento lo fa il proprietario con i suoi account. 🟡 Revisione del siciliano con parlanti trapanesi: il foglio da compilare c'è (fase 17). ⏳ Server dedicato e multiplayer reale, test di carico: servono l'EULA di Minecraft accettata dal proprietario.
