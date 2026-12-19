@@ -44,6 +44,7 @@ public final class EventsClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		it.trapanimafia.phone.client.PhoneApps.register(new PrimiPassiApp());
 		it.trapanimafia.phone.client.PhoneApps.register(new DiarioApp());
+		it.trapanimafia.phone.client.PhoneApps.register(new TeleDrepanoApp());
 		Coriandoli.register();
 		net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(VaraRenderer.LAYER, VaraMesh::vara);
 		net.minecraft.client.renderer.entity.EntityRendererProvider<it.trapanimafia.events.processioni.VaraEntity> vara = VaraRenderer::new;

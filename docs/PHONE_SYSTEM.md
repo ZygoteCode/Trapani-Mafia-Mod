@@ -70,3 +70,7 @@ Al primo ingresso in città il telefono ha già due numeri: **112 · Numero unic
 
 L'app **Diario** (events client, `DiarioApp`) non salva niente: legge quello che il gioco sa già del giocatore (allegati sincronizzati al client) e lo racconta come una pagina. Il ruolo e la famiglia in città; la stima della città e della giustizia in parole (da «pessima» a «ottima»); le cose portate a termine e quelle andate storte (lo storico delle missioni); la parola data mantenuta e mancata (i favori); le condanne; la sorveglianza speciale con il suo ultimo giorno, il debito con il Fondo antiusura, la white list; i primi passi; gli ultimi cinque movimenti del portafoglio con la causale.
 
+## Tele Drepano (v0.11.0, fase 16)
+
+L'app **Tele Drepano** (events client, `TeleDrepanoApp`) è la TV locale inventata: il palinsesto del giorno con il programma in onda evidenziato. Segue la città: il meteo dice dello scirocco nei giorni di scirocco, alle 17 c'è la partita del Granata Falce nei giorni di partita (altrimenti il viaggio nei quartieri), la sera della festa la lunga notte in diretta invece del film. Durante il telegiornale (13:30 e 20) l'app mostra i primi tre titoli della Gazzetta del giorno.
+
