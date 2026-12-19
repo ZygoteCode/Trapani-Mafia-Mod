@@ -1,0 +1,54 @@
+package it.trapanimafia.vehicles;
+
+import it.trapanimafia.core.TrapaniIds;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * The horn of whoever drives (phase 16 [NC-71]): a key, a toot, heard by all around; the short Trapani toot that says hello as much as «move». Not more
+ * than one a second.
+ */
+public final class Clacson {
+	/** Client -> server: the driver sounds the horn. */
+	public record Suona() implements CustomPacketPayload {
+		public static final Type<Suona> TYPE = new Type<>(TrapaniIds.id("clacson"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, Suona> CODEC = StreamCodec.unit(new Suona());
+
+		@Override
+		public Type<Suona> type() {
+			return TYPE;
+		}
+	}
+
+	private static final Map<UUID, Long> LAST = new HashMap<>();
+
+	private Clacson() {
+	}
+
+	static void register() {
+		PayloadTypeRegistry.serverboundPlay().register(Suona.TYPE, Suona.CODEC);
+		ServerPlayNetworking.registerGlobalReceiver(Suona.TYPE, (payload, context) -> toot(context.player()));
+	}
+
+	static void toot(ServerPlayer p) {
+		if (!(p.getVehicle() instanceof VehicleEntity v) || v.isTaxi()) {
+			return;
+		}
+		long now = p.level().getGameTime();
+		if (now - LAST.getOrDefault(p.getUUID(), Long.MIN_VALUE / 2) < 20) {
+			return;
+		}
+		LAST.put(p.getUUID(), now);
+		float pitch = v.kind() == VehicleType.MOTORINO ? 1.35f : v.kind() == VehicleType.MOTOCARRO ? 1.15f : 1f;
+		p.level().playSound(null, v.blockPosition(), VehiclesFeature.CLACSON, SoundSource.NEUTRAL, 1.2f, pitch);
+	}
+}

@@ -12,8 +12,20 @@ import net.minecraft.core.registries.BuiltInRegistries;
 
 /** Client entrypoint of the vehicles feature: model layers and renderers. */
 public final class VehiclesClient implements ClientModInitializer {
+	/** The horn of whoever drives (phase 16). */
+	public static final net.minecraft.client.KeyMapping HORN = net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.registerKeyMapping(
+			new net.minecraft.client.KeyMapping("key.trapani_mafia.clacson", com.mojang.blaze3d.platform.InputConstants.KEY_H, it.trapanimafia.phone.client.PhoneClient.CATEGORY));
+
 	@Override
 	public void onInitializeClient() {
+		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+			while (HORN.consumeClick()) {
+				if (mc.player != null && mc.player.getVehicle() instanceof it.trapanimafia.vehicles.VehicleEntity
+						&& net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.canSend(it.trapanimafia.vehicles.Clacson.Suona.TYPE)) {
+					net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(new it.trapanimafia.vehicles.Clacson.Suona());
+				}
+			}
+		});
 		for (VehicleType kind : VehicleType.values()) {
 			ModelLayerRegistry.registerModelLayer(VehicleModels.layer(kind), () -> VehicleModels.create(kind));
 			EntityRendererProvider<VehicleEntity> provider = context -> new VehicleRenderer(context, kind);

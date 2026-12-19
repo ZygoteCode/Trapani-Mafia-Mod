@@ -56,6 +56,7 @@ public final class VehiclesFeature implements ModInitializer {
 		PostoDiBlocco.register();
 		Casco.register();
 		Rimozione.register();
+		Clacson.register();
 		for (VehicleType kind : VehicleType.values()) {
 			FabricDefaultAttributeRegistry.register(TYPES.get(kind), VehicleEntity.attributes());
 			if (kind.ownable()) {
