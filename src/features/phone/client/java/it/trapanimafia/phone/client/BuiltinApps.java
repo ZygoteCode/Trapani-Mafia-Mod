@@ -152,6 +152,12 @@ final class BuiltinApps {
 		}
 
 		static void call(PhoneData.Contact c) {
+			if (c.residentId().startsWith("player:")) {
+				// another player: the messages, not a call
+				Minecraft mc = Minecraft.getInstance();
+				mc.gui.setScreen(new ComposeScreen(mc.gui.screen(), c.residentId().substring("player:".length()), c.name()));
+				return;
+			}
 			if (ClientPlayNetworking.canSend(PhoneFeature.Call.TYPE)) {
 				Minecraft mc = Minecraft.getInstance();
 				mc.gui.setScreen(new CallScreen(mc.gui.screen(), c.name()));

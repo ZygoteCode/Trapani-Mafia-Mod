@@ -62,6 +62,11 @@ public final class EventsFeature implements ModInitializer {
 			EntityType.Builder.<VaraEntity>of(VaraEntity::new, net.minecraft.world.entity.MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune().sized(2.2f, 4f).clientTrackingRange(8).updateInterval(1)
 					.build(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, TrapaniIds.id("vara"))));
 	/** The clapper of who gives the orders to the men under a vara; the muffled drum, a stroke and a roll (tools/gen_suoni.py). */
+	/** The first steps done by each player, shown in the phone (see {@link PrimiPassi}). */
+	public static final net.fabricmc.fabric.api.attachment.v1.AttachmentType<java.util.List<String>> PRIMI_PASSI = net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry.create(
+			it.trapanimafia.core.TrapaniIds.id("primi_passi"), b -> b.persistent(com.mojang.serialization.Codec.STRING.listOf()).copyOnDeath()
+					.syncWith(net.minecraft.network.codec.ByteBufCodecs.STRING_UTF8.apply(net.minecraft.network.codec.ByteBufCodecs.list()),
+							net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate.targetOnly()));
 	/** The mother of each player, chosen once (see {@link Mamma}). */
 	static final net.fabricmc.fabric.api.attachment.v1.AttachmentType<String> MAMMA = net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry.create(
 			it.trapanimafia.core.TrapaniIds.id("mamma"), b -> b.persistent(com.mojang.serialization.Codec.STRING).copyOnDeath());
@@ -95,6 +100,7 @@ public final class EventsFeature implements ModInitializer {
 		Campagna.register();
 		Dibattito.register();
 		Mamma.register();
+		PrimiPassi.register();
 		it.trapanimafia.dialogue.DialogueOptions.register(new Rioni());
 		SceneOptions.register();
 		NewsDesk.addSpecial(day -> switch (it.trapanimafia.core.CityWeather.of(day)) {

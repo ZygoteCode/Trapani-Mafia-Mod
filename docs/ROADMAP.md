@@ -293,7 +293,7 @@ NapuliCraft (licenza MIT per il codice) usa le nostre stesse versioni: ne prendi
 
 **Case e telefono** [NC-59-65]
 ⏳ Morosità, sfratto e Fondo antiusura; campanello, chiave e casa piena.
-🟡 Numero antiracket e 112 con una risposta fisica (v0.11.0: il 112 manda la pattuglia a chi chiama; lo Sportello antiracket «Spalla a Spalla» manda un volontario in pensione che raggiunge a piedi il punto della chiamata e, se c'è una bottega vicina, la porta nel comitato); la chiamata della mamma con il conto alla rovescia (v0.11.0: la domenica alle 10:30 il pranzo alle due a casa sua, una barra che si consuma, busiate e cannoli a chi arriva in tempo). ⏳ Fotocamera e taccuino per giornalisti e investigatori; servizi con consegna fisica; scambio dei contatti tra giocatori.
+🟡 Numero antiracket e 112 con una risposta fisica (v0.11.0: il 112 manda la pattuglia a chi chiama; lo Sportello antiracket «Spalla a Spalla» manda un volontario in pensione che raggiunge a piedi il punto della chiamata e, se c'è una bottega vicina, la porta nel comitato); la chiamata della mamma con il conto alla rovescia (v0.11.0: la domenica alle 10:30 il pranzo alle due a casa sua, una barra che si consuma, busiate e cannoli a chi arriva in tempo). Lo scambio dei contatti tra giocatori (v0.11.0): di persona, entro sei blocchi, con `/trapani numero <giocatore>` e un clic per accettare; il contatto apre i messaggi. ⏳ Fotocamera e taccuino per giornalisti e investigatori; servizi con consegna fisica.
 
 **Mobilità** [NC-66-73]
 ⏳ Orari deterministici per autobus, treno e aliscafi, con mezzi virtuali quando nessuno guarda (autobus fatti nella fase 9 [4]); la funivia Trapani–Erice ✅ (NC-67, v0.11.0).
@@ -307,7 +307,7 @@ NapuliCraft (licenza MIT per il codice) usa le nostre stesse versioni: ne prendi
 ⏳ Il torneo dei rioni nel campetto restituito; basket e regata (squadre inventate); palestra popolare nel bene confiscato.
 
 **Interfaccia e qualità** [NC-94-104]
-⏳ Primi passi legati ad azioni vere; opzioni di accessibilità; diario come proiezione dello stato del gioco; scelte rapide con i dialoghi vanilla e token monouso; souvenir onesti.
+🟡 Primi passi legati ad azioni vere (v0.11.0): l'app «Primi passi» con sei cose che si spuntano facendole davvero (il caffè al bar, presentarsi a qualcuno, la passeggiata sul Corso, l'arancina, l'autobus, il mare dalle Mura di Tramontana) e una cassatella di benvenuto alla fine. Da fare: opzioni di accessibilità; diario come proiezione dello stato del gioco; scelte rapide con i dialoghi vanilla e token monouso; souvenir onesti.
 ⏳ Batteria di verifica e telemetria locale; provenienza di ogni asset e controllo automatico delle licenze.
 
 ## Fase 17 — Il siciliano dappertutto 🟡 (richiesta del 14 dicembre 2026; da [studi/SICILIANIZZAZIONE.md](studi/SICILIANIZZAZIONE.md))

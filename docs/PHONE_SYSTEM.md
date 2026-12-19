@@ -60,3 +60,9 @@ Al primo ingresso in città il telefono ha già due numeri: **112 · Numero unic
 
 **La mamma** (events, `Mamma`): ogni giocatore ha una madre in città, scelta una volta per sempre tra le donne dai 50 ai 75 anni casalinghe o in pensione e fuori dalle organizzazioni (dall'hash del giocatore e di lei), e nel telefono come «Mamma» (si può chiamare come ogni contatto). La domenica alle 10:30, se il giocatore è entro 700 blocchi e non è in un procedimento, chiama: pranzo alle due a casa sua, con la via. Una barra in alto si consuma fino alle 14 e diventa rossa dopo; chi arriva alla porta in tempo mangia (fame piena), porta via le busiate al pesto e tre cannoli e lei gli vuole più bene (+5); chi arriva entro le 15:30 mangia freddo (+2); chi non arriva riceve il messaggio «T'aspittavu» (−2).
 
+## Primi passi e scambio dei numeri (v0.11.0, fase 16)
+
+**Primi passi** (events, `PrimiPassi`, app `PrimiPassiApp`): sei cose che si spuntano da sole quando si fanno davvero, controllate ogni due secondi: un caffè (la statistica d'uso dell'oggetto), presentarsi a qualcuno (un residente tra i contatti, la mamma esclusa), la passeggiata sul Corso Vittorio Emanuele (entro 30 blocchi dalla via), un'arancina, l'autobus (a bordo di un autobus o di un minibus), il mare dalle Mura di Tramontana (tra il Bastione Imperiale e il Bastione Conca). Il segno sul telefono e un suono a ogni passo; alla fine una cassatella. I passi fatti stanno nel giocatore (`PRIMI_PASSI`, sincronizzati al client).
+
+**Scambio dei numeri** (`Scambio`): `/trapani numero <giocatore>` a meno di sei blocchi; l'altro riceve «[Dai il numero]» e ha un minuto per accettare con un clic. Ognuno trova l'altro nei contatti («Giocatore · messaggi»): toccarlo apre la scrittura del messaggio, non una chiamata.
+
