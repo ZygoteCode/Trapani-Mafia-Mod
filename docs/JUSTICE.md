@@ -180,3 +180,5 @@ In ogni cella della sezione di gioco della Casa circondariale ci sono un **leggi
 
 **Notifica a mano** (`Notifica`): all'avviso di conclusione delle indagini del processo lungo, oltre al messaggio sul telefono, un cancelliere del Tribunale (il ruolo di `Ruoli`) si mette in cammino verso il giocatore, inseguendolo dove va; a meno di tre blocchi gli consegna la carta (Procura della Repubblica presso il Tribunale di Trapani, gli atti depositati, l'udienza preliminare tra N giorni, «notificato a mano da…»). Se in un'ora e mezza non lo trova, la carta arriva lo stesso «per compiuta giacenza».
 
+**Centrale operativa** (`Centrale`): ogni reato che i testimoni segnalano (l'evento `CRIME_COMMITTED`) arriva sul telefono dei giocatori delle forze dell'ordine in città (non a chi l'ha commesso), con il tipo, la via e i metri di distanza. Il caposquadra di turno è chi ha la migliore reputazione con la giustizia: a lui la centrale dice quanti colleghi aspettano; agli altri «vai» per i reati lievi, «aspetta il caposquadra, nessuno entra da solo» per quelli gravi (gravità 5 o più).
+

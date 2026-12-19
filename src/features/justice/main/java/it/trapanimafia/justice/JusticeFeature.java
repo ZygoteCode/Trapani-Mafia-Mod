@@ -71,6 +71,7 @@ public final class JusticeFeature implements ModInitializer {
 		Borseggi.register();
 		PostoDiBlocco.register();
 		Notifica.register();
+		Centrale.register();
 		// the 112: a patrol comes to who called, as fast as the streets allow
 		it.trapanimafia.core.Numeri.CALLS.put(it.trapanimafia.core.Numeri.EMERGENZA, p -> {
 			PatrolDirector.request(p);

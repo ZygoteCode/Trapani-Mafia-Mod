@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **La centrale operativa**: i reati segnalati arrivano ai giocatori delle forze dell'ordine, con un caposquadra di turno.
 - **Sport di quartiere**: il torneo dei rioni ogni ciclo sul campo più grande; la palestra popolare tra gli usi dei beni confiscati.
 - **La paura della vittima**: la denuncia dopo una richiesta di busta arriva dopo uno-tre giorni, o subito se qualcuno dà coraggio al negoziante.
 - **Atti notificati a mano**: l'avviso del processo lo porta a piedi un cancelliere; altrimenti compiuta giacenza.
