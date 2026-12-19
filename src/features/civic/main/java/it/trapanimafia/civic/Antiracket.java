@@ -281,7 +281,8 @@ final class Antiracket {
 	static void onExtortion(ServerPlayer offender, UUID victim) {
 		MinecraftServer server = offender.level().getServer();
 		if (server.getPlayerList().getPlayers().size() > 1) {
-			open(server, ResidentsFeature.resident(victim), offender);
+			// fear first: the report comes in one to three days, or at once if someone gives the shopkeeper courage (Paura)
+			Paura.threatened(server, victim, offender);
 		}
 	}
 
