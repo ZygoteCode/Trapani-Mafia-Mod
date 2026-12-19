@@ -292,7 +292,7 @@ NapuliCraft (licenza MIT per il codice) usa le nostre stesse versioni: ne prendi
 🟡 Catalogo della cucina trapanese con le postazioni e cùscusu di famiglia (v0.11.0: sette ricette, [USI.md](USI.md)). ⏳ Cibo di strada; calore e scirocco; l'enigma del cùscusu; ricette con lista della spesa; ambulatorio e scuola che funzionano davvero; ospiti, coinquilini e permessi; la Cena di San Giuseppe.
 
 **Case e telefono** [NC-59-65]
-⏳ Morosità, sfratto e Fondo antiusura; campanello, chiave e casa piena.
+🟡 Morosità, sfratto e Fondo antiusura (v0.11.0: lo sfratto dopo tre giorni c'era; al primo pagamento mancato di casa o mutuo il Fondo antiusura dell'associazione offre € 600 senza interessi, restituiti a rate da € 30 la mattina quando c'è abbastanza). ⏳ Campanello, chiave e casa piena.
 🟡 Numero antiracket e 112 con una risposta fisica (v0.11.0: il 112 manda la pattuglia a chi chiama; lo Sportello antiracket «Spalla a Spalla» manda un volontario in pensione che raggiunge a piedi il punto della chiamata e, se c'è una bottega vicina, la porta nel comitato); la chiamata della mamma con il conto alla rovescia (v0.11.0: la domenica alle 10:30 il pranzo alle due a casa sua, una barra che si consuma, busiate e cannoli a chi arriva in tempo). Lo scambio dei contatti tra giocatori (v0.11.0): di persona, entro sei blocchi, con `/trapani numero <giocatore>` e un clic per accettare; il contatto apre i messaggi. ⏳ Fotocamera e taccuino per giornalisti e investigatori; servizi con consegna fisica.
 
 **Mobilità** [NC-66-73]

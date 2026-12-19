@@ -137,3 +137,7 @@ Un commerciante su tre che **conferma la denuncia** in tribunale parte la mattin
 
 **Relazione della DIA** (`RelazioneDia`): ogni quattordici giorni (giorno 6 della quindicina) alle 10 la Direzione investigativa antimafia scrive a tutti i giocatori la relazione periodica con i numeri del mondo: quante persone contano ancora le organizzazioni e in quanti gruppi, quanti beni confiscati sono aperti alla città, quante denunce di estorsione sono state confermate in tribunale; la Gazzetta le dà una pagina.
 
+## Il Fondo antiusura (v0.11.0, fase 16)
+
+Quando un giocatore non riesce a pagare l'affitto o la rata del mutuo (`RealEstateService`, gancio `core/Antiusura`), prima ancora dello sfratto il Fondo antiusura dell'associazione gli offre € 600 senza interessi, con un clic («[Chiedi il prestito del Fondo]», `/trapani fondo`). Il prestito arriva sul conto; il debito sta nel profilo (`fondo:<centesimi>`) e ogni mattina dopo le 8, se il giocatore ha almeno il doppio della rata, se ne restituiscono € 30, finché è chiuso. Un prestito alla volta.
+

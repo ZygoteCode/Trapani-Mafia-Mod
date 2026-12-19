@@ -375,6 +375,7 @@ public final class RealEstateService {
 						reg = reg.with(e.getKey(), o.withUnpaid(o.unpaid() + 1));
 						owner.sendSystemMessage(Component.translatable("trapani_mafia.home.rent_unpaid", o.label(), o.unpaid() + 1, EVICTION_DAYS)
 								.withStyle(ChatFormatting.RED));
+						it.trapanimafia.core.Antiusura.behind.accept(owner, o.label());
 					}
 				}
 				case MORTGAGE -> {
@@ -394,6 +395,7 @@ public final class RealEstateService {
 						reg = reg.with(e.getKey(), o.withUnpaid(o.unpaid() + 1));
 						owner.sendSystemMessage(Component.translatable("trapani_mafia.home.mortgage_unpaid", o.label(), o.unpaid() + 1, Mortgage.MISSED_LIMIT)
 								.withStyle(ChatFormatting.RED));
+						it.trapanimafia.core.Antiusura.behind.accept(owner, o.label());
 					}
 				}
 				case BUSINESS -> {

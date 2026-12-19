@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **Il Fondo antiusura**: al primo affitto o mutuo non pagato un prestito senza interessi, restituito a rate.
 - **Primi passi e numeri tra giocatori**: l'app Primi passi con sei cose vere da fare in città, spuntate quando si fanno; lo scambio del numero di persona con `/trapani numero`.
 - **La provincia a tappe**: le pagine dei 24 comuni nell'app Provincia, con fonti, e diciassette viaggi in corriera, treno o traghetto con la cartolina dipinta del paese (castelli, ruderi del 1968, il Cretto, Segesta, Selinunte, i dammusi).
 - **Sorveglianza, white list, relazione della DIA**: la firma ogni quattro giorni per due cicli dopo la condanna definitiva; l'impresa del giocatore nella white list della Prefettura; ogni quattordici giorni la relazione della DIA con i numeri del mondo.
