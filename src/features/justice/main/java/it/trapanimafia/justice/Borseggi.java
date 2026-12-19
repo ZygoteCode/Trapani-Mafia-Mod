@@ -139,6 +139,7 @@ final class Borseggi implements DialogueOptions.Provider {
 				e.setGlowingTag(true);
 				SHINING.put(e, now);
 				p.sendSystemMessage(Component.translatable("trapani_mafia.borseggio.urto", Money.format(cents)).withStyle(ChatFormatting.RED));
+				it.trapanimafia.dialogue.Voci.nasce("trapani_mafia.voce.borseggio", p.getX(), p.getZ(), day, it.trapanimafia.dialogue.Voci.street(p.getX(), p.getZ()));
 				break;
 			}
 		}

@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **Le voci di quartiere**: un fatto visto da chi abita vicino passa di amico in amico, meno sicuro a ogni passaggio; «Che si dice in giro?».
 - **Le cronologie giudiziarie nella Memoria**: Ciaccio Montalto, Pizzolungo, Rostagno, con i familiari parte civile e le fonti, senza i nomi degli imputati.
 - **La parola data**: i vicini che ti vogliono bene accettano una mano con la spesa; mantenere la parola conta.
 - **Provenienza e licenze**: ogni file distribuito ha la sua regola in `docs/PROVENIENZA.json` (fonte e licenza), controllata da `ProvenienzaTest`.

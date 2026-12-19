@@ -213,6 +213,7 @@ final class Latitanza implements DialogueOptions.Provider {
 		Capo capo = Capo.valueOf(d.capo());
 		Faction f = of(capo);
 		save(server, d.caughtOn(day));
+		it.trapanimafia.dialogue.Voci.nasce("trapani_mafia.voce.latitante", at.x, at.z, day);
 		city.playSound(null, at.x, at.y + 30, at.z, SoundEvents.ELYTRA_FLYING, SoundSource.AMBIENT, 3f, 0.5f); // the helicopter over the fields
 		FactionsFeature.setProfile(p, FactionsFeature.profile(p).withReputation(Profile.JUSTICE, 20));
 		EconomyService.earn(p, REWARD_CENTS, false, "trapani_mafia.ledger.case_reward", name(capo));

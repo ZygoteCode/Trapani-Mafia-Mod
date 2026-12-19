@@ -144,3 +144,7 @@ Adottato: popolazione da (seed, indice), UUID entità = UUID residente, limiti e
 - **Gesti del giocatore.** `/trapani gesto nzu` (il mento in su: no), `carciofo` (le dita unite: «chi vò?»), `saluto`: chi è entro 24 blocchi lo legge, e il cittadino più vicino risponde con lo stesso gesto.
 - **Il colpetto di clacson.** Un'auto che passa piano davanti a un bar con qualcuno seduto fuori dà due colpetti (`clacson_saluto`, fatto da zero, due varianti) e uno di loro alza la mano; ogni auto al massimo una volta ogni novanta secondi.
 
+## Le voci di quartiere (v0.11.0, fase 16)
+
+`dialogue/Voci`: quando succede qualcosa in città (un reato, dall'evento `CRIME_COMMITTED`; un borseggio; un fermo al posto di blocco; la cattura del latitante) lo vede il residente che abita più vicino (entro 80 blocchi): nasce una voce con le sue parole (una chiave e gli argomenti), il testimone e il giorno. Una volta al giorno ogni voce passa a due amici di chi la conosce (l'elenco degli amici del censimento), con un passaggio in più, fino a tre; dopo una settimana si dimentica. Chiedendo «Che si dice in giro?» a chi conosce una voce la si sente come la sa: a zero passaggi «l'ho visto con i miei occhi», a uno «me l'ha detto (il testimone), che c'era», a due «si dice in giro... ma io non c'ero», a tre «chiacchiere»; la credibilità (100, 70, 40, 10%) compare sopra la barra. Le voci vivono nella memoria del server (non nel salvataggio).
+

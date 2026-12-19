@@ -105,6 +105,7 @@ final class PostoDiBlocco {
 				p.stopRiding();
 				p.sendSystemMessage(Component.translatable("trapani_mafia.posto_blocco.fermato").withStyle(ChatFormatting.RED));
 				JusticeService.arrest(p, Component.translatable("trapani_mafia.posto_blocco.carabinieri"), false);
+				it.trapanimafia.dialogue.Voci.nasce("trapani_mafia.voce.posto_blocco", at[0], at[1], day, it.trapanimafia.dialogue.Voci.street(at[0], at[1]));
 			} else {
 				p.sendSystemMessage(Component.translatable("trapani_mafia.posto_blocco.controllo").withStyle(ChatFormatting.AQUA));
 			}
