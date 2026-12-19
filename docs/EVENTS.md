@@ -225,3 +225,7 @@ Ogni mattina dalle 7 due tubature si rompono sotto due vie del centro (scelte pe
 
 Una nonna di San Pietro (oltre i 75 anni, sempre la stessa) non dice a nessuno il segreto del suo cùscusu (`Enigma`), ma racconta che tre persone ne sanno un pezzo: la vicina di casa, che ne sente l'odore da quarant'anni (il brodo di scorfano), un pescivendolo qualsiasi (la cannella, un pizzico), il parroco che lo mangia a Pasqua (l'alloro, tolto prima di servire). I pezzi raccolti stanno nel profilo; con tutti e tre, alla nonna si può ripetere il segreto: una pentola di cùscusu (tre porzioni), la sua benedizione e un ricordo. Una volta per giocatore.
 
+## Le scene di vicinato (v0.11.0, fase 16)
+
+Ogni mezzo minuto circa, accanto a un giocatore, due residenti che abitano vicini (porte entro venti blocchi) e si trovano a meno di quattro blocchi l'uno dall'altro possono recitare una scena di quattro battute, alternate ogni tre secondi con le nuvolette (`Scenette`): i panni che sgocciolano sul balcone di sotto, il motorino davanti al portone, il gatto che ha mangiato le sarde, chi porta la vara quest'anno, la radio della partita nella controra. Al massimo due scene insieme, la stessa coppia non più di una volta al giorno.
+

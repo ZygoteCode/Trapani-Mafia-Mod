@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **Le scene di vicinato**: due vicini recitano una scenetta con le nuvolette accanto al giocatore.
 - **I sogni dei cittadini**: chi ti vuole bene racconta cosa spera per sé.
 - **L'enigma del cùscusu**: il segreto della nonna di San Pietro, tre pezzi da tre persone.
 - **I dipendenti**: chi ha una bottega assume un disoccupato della città, che sta al banco; incassi più alti, lo stipendio ogni giorno.
