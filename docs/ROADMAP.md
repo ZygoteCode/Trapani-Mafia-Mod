@@ -99,9 +99,9 @@ Napulicraft analizzato (architettura, API 26.4), versioni verificate (MC 26.4, L
 ✅ Lenzuola ai balconi dopo un tentativo di estorsione denunciato (v0.5.0) [19].
 ⏳ Casi irrisolti che si riaprono, targhe civiche a personaggi immaginari [20, 21].
 ✅ Età consigliata 14+ nella schermata iniziale e modalità scuola con le organizzazioni spente (v0.3.0).
-⏳ Controllo dei contenuti prima di ogni rilascio (studio, sezione 5.7), lista di blocco dei nomi reali sui server.
+🟡 Lista di blocco dei nomi reali (v0.11.0): i nomi dei boss veri non passano nella chat del server né nei messaggi del telefono; il mod ne porta solo l'impronta SHA-256, mai il nome, e solo i nomi interi (`NomiBloccati`). Da fare: il controllo dei contenuti prima di ogni rilascio (studio, sezione 5.7).
 ✅ Nessuna attività reale tra i beni confiscati: solo edifici senza attività con nome (v0.8.0).
-⏳ Negozi reali nelle storie di pizzo (incarichi della busta, denunce dell'associazione): valutare se usare solo negozi senza nome o insegne di fantasia in quei momenti.
+✅ Negozi reali nelle storie di pizzo (v0.11.0): l'incarico della busta dice solo la via della bottega, mai il nome del negozio vero; le denunce dell'associazione dicevano già solo il tipo di negozio.
 
 ## Fase 11 — Cultura siciliana ⏳ (da [studi/CULTURA_SICILIANA.md](studi/CULTURA_SICILIANA.md))
 ⏳ Calendario completo nel ciclo di 28 giorni: Scinnute, Settimana Santa, Santu Patri, San Giuseppe, Sant'Alberto, quindicina di agosto, Morti, Natale, Carnevale, ognuno con routine e notizie proprie [1, 13, 18, 19].

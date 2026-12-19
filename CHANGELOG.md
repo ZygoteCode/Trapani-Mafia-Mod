@@ -2,6 +2,10 @@
 
 ## 0.11.0 — in corso
 
+### Tutele dei contenuti (fase 10)
+- **I nomi dei boss veri** non si possono scrivere nella chat del server né nei messaggi del telefono. Il mod non li contiene: conosce solo la loro impronta (SHA-256), e solo dei nomi interi, perché tanti siciliani onesti portano gli stessi cognomi.
+- **Nessun negozio vero nelle storie di pizzo**: l'incarico della busta indica solo la via della bottega.
+
 ### L'estate, i suoni, i confini (fase 9 [6, 11, 13, 14, 22, 26, 27], fase 8)
 - **L'opera a Villa Margherita**: nelle sere del Luglio Musicale tre cantanti sul palco del teatro della Villa, il pubblico sulle panche, una musica fatta da zero che si sente dai viali; si esce tardi. A maggio la fiera di **Trapani Comix & Games** con i banchi di giochi e fumetti. D'estate, nella controra, gli anziani vanno a sedersi all'ombra dei ficus.
 - **Agosto**: la *quindicina*, con i fedeli che ogni sera salgono all'Annunziata; il giorno della festa la Gazzetta racconta la processione gemella di La Goulette, a Tunisi.

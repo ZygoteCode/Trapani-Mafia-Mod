@@ -16,6 +16,14 @@ public final class CoreBootstrap {
 		TrapaniScheduler.init();
 		TrapaniItems.init();
 		TrapaniCommands.init();
+		// the names of real bosses are kept out of the chat (docs/studi/MAFIA_E_ANTIMAFIA.md, 5.6)
+		net.fabricmc.fabric.api.message.v1.ServerMessageEvents.ALLOW_CHAT_MESSAGE.register((message, sender, params) -> {
+			if (NomiBloccati.contains(message.signedContent())) {
+				sender.sendSystemMessage(net.minecraft.network.chat.Component.translatable("trapani_mafia.nomi_bloccati"));
+				return false;
+			}
+			return true;
+		});
 		TrapaniCommands.contribute((root, context) -> root.then(net.minecraft.commands.Commands.literal("reload")
 				.requires(TrapaniCommands.ADMIN)
 				.executes(c -> {

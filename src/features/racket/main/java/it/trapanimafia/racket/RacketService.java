@@ -155,9 +155,14 @@ public final class RacketService {
 		return m;
 	}
 
+	/**
+	 * Where the shop is, for the envelope: never the name of the real shop, only its street, so that no real business is seen paying or refusing to pay an
+	 * organisation (docs/ROADMAP.md, phase 10).
+	 */
 	private static String place(Resident r) {
-		String name = r.work().placeName();
-		return name.isEmpty() ? r.home().street() : name;
+		it.trapanimafia.world.CityRepository.Loaded city = it.trapanimafia.world.CityRepository.get();
+		it.trapanimafia.world.CityLocator.StreetHit street = city == null || !r.work().hasPlace() ? null : it.trapanimafia.world.CityLocator.nearestStreet(city, r.work().x(), r.work().z(), 40);
+		return street != null && street.name() != null ? street.name() : r.home().street();
 	}
 
 	/** A shopkeeper at work in the organisation's district, the nearest one not visited today. */

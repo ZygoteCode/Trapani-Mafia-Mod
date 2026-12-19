@@ -119,6 +119,9 @@ public final class PhoneService {
 		if (text.isEmpty()) {
 			return "trapani_mafia.phone.sms.empty";
 		}
+		if (it.trapanimafia.core.NomiBloccati.contains(text)) {
+			return "trapani_mafia.nomi_bloccati";
+		}
 		long now = from.level().getGameTime();
 		java.util.ArrayDeque<Long> recent = SENT.computeIfAbsent(from.getUUID(), k -> new java.util.ArrayDeque<>());
 		while (!recent.isEmpty() && now - recent.peekFirst() > 1200) {
