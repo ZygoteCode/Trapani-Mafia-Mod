@@ -93,3 +93,7 @@ Nel centro storico, al piano terra di una casa senza attività sulla mappa, c'è
 
 Il minigioco: una lamina dorata con sette fori a fiore, ognuno della sua misura (la stessa per il client e per il server, dal seme del banco). Tenendo premuto il tasto sinistro (o lo spazio) si lima la perla di corallo; lasciando, la si prova nel foro da dietro: se è ancora troppo grande non entra e si continua a limare; se è troppo piccola balla e si perde, e se ne prende un'altra dal ramo (due di scorta). Alla fine il ciondolo di corallo esce **a regola d'arte** (tutte e sette le perle a pressione), **un bel lavoro**, **un po' storto ma tuo**, oppure, con troppe perle perse, niente (`Retroincastro`).
 
+## La lista della spesa (v0.11.0, fase 16)
+
+Ai fornelli, se per la ricetta scelta manca qualcosa, invece del solo «Manca qualcosa» arriva sul telefono la **lista della spesa** (`Cucina.cook`): ogni ingrediente mancante con la quantità e i primi due tipi di negozio che lo vendono (`ShopCatalog.sellersOf`), per esempio «2 × Semola (Panetteria, Supermercato) · 1 × Basilico (Fruttivendolo)».
+

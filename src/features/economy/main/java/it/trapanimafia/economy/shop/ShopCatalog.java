@@ -104,6 +104,18 @@ public final class ShopCatalog {
 		return OFFERS.getOrDefault(kind, List.of());
 	}
 
+	/** The kinds of shop that sell a thing (for the shopping list of a recipe, phase 16), in the order of the catalogue. */
+	public static List<PoiKind> sellersOf(String itemId) {
+		List<PoiKind> out = new java.util.ArrayList<>();
+		OFFERS.forEach((kind, offers) -> {
+			if (offers.stream().anyMatch(o -> o.itemId().equals(itemId)) && !out.contains(kind)) {
+				out.add(kind);
+			}
+		});
+		out.sort(java.util.Comparator.comparing(Enum::ordinal));
+		return out;
+	}
+
 	/** Whether a bar or an ice-cream shop still makes the scursunera of Trapani, granita of jasmine and cinnamon: one in nine, the same every year. */
 	public static boolean scursunera(long shopRef) {
 		long h = shopRef * 0x9E3779B97F4A7C15L;

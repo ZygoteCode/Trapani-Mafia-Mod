@@ -193,11 +193,27 @@ public final class Cucina {
 		if (!(r.station().equals("fornelli") ? piece.startsWith("cucina_fornelli") : piece.equals(r.station()))) {
 			return;
 		}
+		Component list = null;
 		for (Ricetta.Serve need : r.needs()) {
-			if (count(p, need.things()) < need.many()) {
-				Usi.tell(p, "kitchen.missing", name(need.things().getFirst()));
-				return;
+			int missing = need.many() - count(p, need.things());
+			if (missing <= 0) {
+				continue;
 			}
+			// the shopping list (phase 16): what is missing, how much, and where they sell it
+			String thing = need.things().getFirst();
+			List<it.trapanimafia.world.city.CityEnums.PoiKind> where = it.trapanimafia.economy.shop.ShopCatalog.sellersOf(thing.contains(":") ? thing : "trapani_mafia:" + thing);
+			Component shops = Component.empty();
+			for (int i = 0; i < Math.min(2, where.size()); i++) {
+				shops = shops.copy().append(i == 0 ? "" : ", ").append(Component.translatable("trapani_mafia.poi." + where.get(i).name().toLowerCase(java.util.Locale.ROOT)));
+			}
+			Component line = Component.translatable(where.isEmpty() ? "trapani_mafia.kitchen.lista.riga_casa" : "trapani_mafia.kitchen.lista.riga", missing, name(thing), shops);
+			list = list == null ? line : list.copy().append(" · ").append(line);
+		}
+		if (list != null) {
+			it.trapanimafia.phone.PhoneService.notify(p, Component.translatable("trapani_mafia.kitchen.lista.mittente"), "spesa",
+					Component.translatable("trapani_mafia.kitchen.lista", name(r.gives()), list));
+			Usi.tell(p, "kitchen.lista_telefono");
+			return;
 		}
 		r.needs().forEach(need -> take(p, need.things(), need.many()));
 		FIRES.put(pos, new Pentola(p.level(), pos, p.getUUID(), r));
