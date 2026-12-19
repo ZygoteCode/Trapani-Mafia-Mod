@@ -455,6 +455,8 @@ public abstract class Monument {
 			}
 			addHeaps(data, list);
 			Porto.add(data, list);
+			// the confiscated concrete works, an invention, in an industrial lot with no name
+			list.add(new Calcestruzzi());
 			c = new City(data, List.copyOf(list), Map.copyOf(by));
 			city = c;
 		}

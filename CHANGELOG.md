@@ -6,6 +6,7 @@
 - **Presidi nei beni confiscati**: dove la caserma è lontana il bene diventa un presidio della Polizia Municipale; le pattuglie passano più spesso.
 - **Il campo di volontariato** sulla tenuta confiscata nell'uliveto a est della città: grano a giugno, olive a novembre, la cooperativa «Terra Ritrovata»; si lavora una mattina e si riceve il grazie, non soldi.
 - **Testimoni protetti**: chi ha testimoniato può dover partire con la famiglia per un ciclo; il suo numero non risponde, poi torna.
+- **L'impresa confiscata che resiste**: la Calcestruzzi Falce Nuova (inventata) sulla Strada Mazara-Erice perde ordini per un boicottaggio silenzioso; con cinque ordini in un ciclo (carichi comprati, muratori convinti, il Comune) gli ex dipendenti fondano la cooperativa e l'impianto passa al riciclo.
 - **Collaboratori di giustizia** con le regole del programma: verbale entro tre giorni, lontano dalle vecchie strade, niente nuovi reati; chi mente perde i benefici.
 
 ### Tutele dei contenuti (fase 10)

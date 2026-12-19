@@ -58,6 +58,9 @@ public final class CivicFeature implements ModInitializer {
 	/** The register of the committee of free trade (see {@link Committee}). */
 	static final AttachmentType<Committee.Data> COMMITTEE = AttachmentRegistry.create(TrapaniIds.id("committee"),
 			b -> b.persistent(Committee.Data.CODEC));
+	/** The register of the confiscated concrete works (see {@link Impresa}). */
+	static final AttachmentType<Impresa.Data> IMPRESA = AttachmentRegistry.create(TrapaniIds.id("impresa"),
+			b -> b.persistent(Impresa.Data.CODEC));
 	/** The reports followed by the antiracket association (see {@link Antiracket}). */
 	static final AttachmentType<Antiracket.Data> ANTIRACKET = AttachmentRegistry.create(TrapaniIds.id("antiracket"),
 			b -> b.persistent(Antiracket.Data.CODEC));
@@ -288,6 +291,7 @@ public final class CivicFeature implements ModInitializer {
 					tick(city);
 					CasaComune.tick(server, data(server), RoutinePlanner.day(city.getOverworldClockTime()), RoutinePlanner.hour(city.getOverworldClockTime()));
 					Committee.stickers(city);
+					Impresa.tick(server);
 					Committee.takeSheetsDown(city);
 					Antiracket.tick(server);
 					Stickers.tick(server);
@@ -301,6 +305,7 @@ public final class CivicFeature implements ModInitializer {
 		DialogueOptions.register(new VolunteerOptions());
 		Campo.register();
 		Protezione.register();
+		Impresa.register();
 		// a confiscated building that is now a post of the municipal police: the patrols come round sooner (docs/studi/MAFIA_E_ANTIMAFIA.md, 6.3)
 		it.trapanimafia.core.Presidi.near = (x, z) -> presidio(x, z);
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(server -> {
