@@ -23,6 +23,7 @@ public final class DialogueFeature implements ModInitializer {
 		NameDayWishes.register();
 		Detti.register();
 		Voci.register();
+		Sogni.register();
 		it.trapanimafia.arredi.CitofonoBlock.ANSWER = Intercom::answer;
 		PayloadTypeRegistry.clientboundPlay().register(DialoguePayloads.View.TYPE, DialoguePayloads.View.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(DialoguePayloads.Close.TYPE, DialoguePayloads.Close.CODEC);
