@@ -322,7 +322,29 @@ final class Processo {
 		JusticeFeature.save(p, JusticeFeature.data(p).reopenTrial());
 		// the points are those of the judges: the penalty that goes with them, without a further reduction
 		Court.Verdict v = d.points() < 0 ? Court.Verdict.ACQUITTAL : penalty(d.points(), d.lawyer(), TrapaniConfigs.of());
-		JusticeService.sentence(p, v, Component.translatable("trapani_mafia.processo.collegio"));
+		if (d.points() > 0) {
+			damages(p, d);
+		}
+		JusticeService.sentence(p, v, Component.translatable(assise(d) ? "trapani_mafia.processo.assise" : "trapani_mafia.processo.collegio"));
+	}
+
+	/** The damages to the civil parties (the Comune, the anti-racket association, the victims): as much as the defendant can pay, up to the points of the penalty. */
+	static long damages(Data d) {
+		return Math.max(0, d.points()) * 2_000L;
+	}
+
+	private static void damages(ServerPlayer p, Data d) {
+		long owed = damages(d), paid = Math.min(owed, Math.max(0, it.trapanimafia.economy.EconomyService.wallet(p).total()));
+		if (paid > 0 && it.trapanimafia.economy.EconomyService.pay(p, paid, "trapani_mafia.ledger.risarcimento", "parti civili")) {
+			long day = CityCalendar.day(p.level().getOverworldClockTime());
+			long restarted = it.trapanimafia.core.Risarcimenti.paid.applyAsLong(paid, day);
+			tell(p, restarted > 0 ? "risarcimento_bene" : "risarcimento", it.trapanimafia.economy.Money.format(paid), it.trapanimafia.core.Risarcimenti.lastBuilding);
+		}
+	}
+
+	/** The most serious charges go before the Corte d'Assise, with six popular judges drawn from the adults of the town. */
+	static boolean assise(Data d) {
+		return d.severity() >= 10;
 	}
 
 	/** The penalty that goes with the points of a final sentence, as the court gives it. */

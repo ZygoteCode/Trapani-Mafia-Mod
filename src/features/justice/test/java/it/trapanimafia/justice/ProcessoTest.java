@@ -55,6 +55,9 @@ class ProcessoTest {
 		assertEquals(Court.Penalty.SUSPENDED, Processo.penalty(8, true, cfg).penalty(), "with a lawyer up to eight is suspended");
 		assertEquals(Court.Penalty.DETENTION, Processo.penalty(8, false, cfg).penalty());
 		Processo.Data d = new Processo.Data(5, 6, 9, 3, 1, false, "ordinario", 2, 7, true);
+		assertEquals(14_000, Processo.damages(d), "damages to the civil parties with the points");
+		assertFalse(Processo.assise(d));
+		assertTrue(Processo.assise(new Processo.Data(5, 6, 12, 3, 1, false, "ordinario", 2, 7, true)), "the most serious go before the Corte d'Assise");
 		var json = Processo.Data.CODEC.encodeStart(JsonOps.INSTANCE, d).getOrThrow();
 		assertEquals(d, Processo.Data.CODEC.parse(JsonOps.INSTANCE, json).getOrThrow());
 	}

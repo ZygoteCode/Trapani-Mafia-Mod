@@ -350,6 +350,24 @@ public final class CivicFeature implements ModInitializer {
 		Comune.register();
 		DialogueOptions.register(new Patrimonio());
 		Targhe.register();
+		Scorta.register();
+		// the damages of the trials (phase 13 [7]): the Comune spends them on the works of a confiscated building left to decay
+		it.trapanimafia.core.Risarcimenti.paid = (cents, day) -> {
+			MinecraftServer server = server();
+			if (server == null) {
+				return 0;
+			}
+			CivicData d = data(server);
+			for (CivicData.Confiscation c : d.confiscations()) {
+				if (CivicData.Phase.of(c, day) == CivicData.Phase.ABANDONED) {
+					save(server, d.with(c.restartedOn(day)));
+					it.trapanimafia.core.Risarcimenti.lastBuilding = c.label();
+					return 1;
+				}
+			}
+			it.trapanimafia.core.Risarcimenti.lastBuilding = "";
+			return 0;
+		};
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(server -> running = server);
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(server -> running = null);
 		// a confiscated building that is now a post of the municipal police: the patrols come round sooner (docs/studi/MAFIA_E_ANTIMAFIA.md, 6.3)

@@ -446,6 +446,11 @@ final class Antiracket {
 		Case done = c.closed("confermata", escorted || c.escorted());
 		if (Protezione.needed(done)) {
 			done = Protezione.start(server, done, day(server));
+		} else {
+			// who stays keeps the shop open under escort; the Fondo di solidarietà makes good what the report cost
+			for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+				PhoneService.notify(p, Component.literal(ASSOCIATION), "antiracket", Component.translatable("trapani_mafia.civic.antiracket.scorta", kindName(c), c.street()));
+			}
 		}
 		save(server, data(server).with(done));
 		lastConfirmDay = day(server);

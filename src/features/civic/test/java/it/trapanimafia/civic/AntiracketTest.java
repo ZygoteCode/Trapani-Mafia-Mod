@@ -50,6 +50,16 @@ class AntiracketTest {
 	}
 
 	@Test
+	void whoStaysIsEscortedForACycle() {
+		Antiracket.Case stays = open(2).closed("confermata", true);
+		assertTrue(Scorta.escorted(stays, stays.hearing()));
+		assertTrue(Scorta.escorted(stays, stays.hearing() + 10));
+		assertFalse(Scorta.escorted(stays, stays.hearing() + it.trapanimafia.core.CityCalendar.CYCLE), "a cycle, then the escort ends");
+		assertFalse(Scorta.escorted(stays.protectedUntil(99), stays.hearing()), "who left is not escorted at the shop");
+		assertFalse(Scorta.escorted(open(3).closed("ritirata", false), 20), "a withdrawn report has no witness");
+	}
+
+	@Test
 	void whoTestifiedLeavesOneTimeInThree() {
 		int leave = 0;
 		for (int id = 1; id <= 30; id++) {

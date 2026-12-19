@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **Parti civili e Corte d'Assise**: il risarcimento della condanna riapre i lavori di un bene confiscato abbandonato; i reati più gravi davanti ai giudici popolari. **Il testimone di giustizia con la scorta**: chi resta tiene la bottega aperta, con due agenti alla porta per un ciclo.
 - **Il processo lungo** per i reati delle organizzazioni: convalida, Riesame, avviso di conclusione delle indagini, udienza preliminare con abbreviato, patteggiamento o dibattimento, due udienze, sentenza, appello a Palermo e Cassazione a Roma, in diciotto giorni di gioco dichiarati.
 
 ### La provincia (fase 12)
