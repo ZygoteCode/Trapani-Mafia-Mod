@@ -17,7 +17,7 @@ from gen_interni import ALL, SIDES, R
 from gen_strada_textures import FLAGS, PAINTED, PLASTIC, SIGNS
 
 draft.OUT = os.path.join(PACK, "models", "block", "strada")
-draft.SIZES.update({"strada": (128, 64), "semaforo": 32, "palina": 64, "targhe": 64, "targa_restituita": (32, 24), "manifesto_funebre": (32, 24), "cifre": (80, 12), "citofono": 32, "fontanella": 32, "cassetta_lettere": 32,
+draft.SIZES.update({"strada": (128, 64), "semaforo": 32, "palina": 64, "targhe": 64, "targa_restituita": (32, 24), "manifesto_funebre": (32, 24), "alloro_porta": (32, 16), "cifre": (80, 12), "citofono": 32, "fontanella": 32, "cassetta_lettere": 32,
                     "colonnine": 64, "verde_vasi": 64, "soglia": 64, "livello": 64, "giochi": 64})
 draft.SIZES.update({"cartello_" + s: (64, 32) for s in SIGNS})
 draft.SIZES.update({"insegna_luminosa_" + c: 32 for c in PLASTIC})
@@ -265,6 +265,16 @@ def plaques():
     p = Piece("manifesto_funebre", "manifesto_funebre", ao=False)
     sheet = R("manifesto_funebre", 4, 8, 6, 10, True)
     p.box("foglio", (0.5, 2, 15.8), (15.5, 13.25, 16), sheet, "north east west up down", {"north": R("manifesto_funebre", 0, 0, 32, 24)})
+    p.write()
+    # the laurel of San Giuseppe on the door: a bunch of branches with their leaves, tied with a red ribbon, hanging at the height of the eyes
+    p = Piece("alloro_porta", "alloro_porta", ao=False)
+    leaves, stems, ribbon = R("alloro_porta", 0, 0, 16, 16, True), R("alloro_porta", 16, 0, 24, 16, True), R("alloro_porta", 24, 0, 32, 16, True)
+    p.box("rami", (7.4, 1, 14.6), (8.6, 10, 15.8), stems, "north east west up down")
+    for k, (x0, y0, x1, y1) in enumerate(((4, 2, 8, 6), (8, 3, 12, 7), (5, 6, 9, 10), (8.4, 7, 11.6, 11), (6, 9, 10, 13), (3.4, 4.6, 6, 7.4), (10.4, 5, 12.8, 8.4))):
+        p.box("foglie_%d" % k, (x0, y0, 14.2 + k % 3 * 0.3), (x1, y1, 15.6), leaves, "north east west up down")
+    p.box("nastro", (6.6, 9.6, 14), (9.4, 11, 16), ribbon, "north east west up down")
+    p.box("fiocco_sx", (5, 10.2, 14.1), (6.6, 11.8, 15.2), ribbon, "north east west up down")
+    p.box("fiocco_dx", (9.4, 10.2, 14.1), (11, 11.8, 15.2), ribbon, "north east west up down")
     p.write()
     p = Piece("targa_ottone", t, ao=False)
     brass = R(t, 0, 16, 20, 30)

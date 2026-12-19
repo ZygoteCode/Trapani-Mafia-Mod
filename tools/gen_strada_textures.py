@@ -554,6 +554,21 @@ def targhe():
     a.save("targhe")
 
 
+def alloro_porta():
+    """32x16: the laurel of San Giuseppe on the door of the houses with the altar: leaves dark and light, the stems, the red ribbon"""
+    a = Sheet(32, 16, 4721)
+    leaf, light, stem, red = hexc("#3E6E34"), hexc("#5C8E46"), hexc("#7A5A36"), hexc("#B8282E")
+    for y in range(16):
+        for x in range(16):
+            a.px(x, y, shade(light if (x * 3 + y * 5) % 7 < 2 else leaf, 1 + a.rng.uniform(-0.08, 0.08)))
+    for y in range(16):
+        for x in range(16, 24):
+            a.px(x, y, shade(stem, 1 + a.rng.uniform(-0.06, 0.06)))
+        for x in range(24, 32):
+            a.px(x, y, shade(red, 1.12 if y % 4 == 0 else 1 + a.rng.uniform(-0.05, 0.05)))
+    a.save("alloro_porta")
+
+
 def manifesto_funebre():
     """32x24: the death notice glued on the walls of the quarter: white paper with the black band of mourning, a small cross on top, the paper a little
     wrinkled where the glue is; what it says is written on it by the game"""
@@ -957,6 +972,7 @@ if __name__ == "__main__":
     targhe()
     targa_restituita()
     manifesto_funebre()
+    alloro_porta()
     cifre()
     citofono()
     fontanella()

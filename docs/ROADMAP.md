@@ -117,7 +117,7 @@ Napulicraft analizzato (architettura, API 26.4), versioni verificate (MC 26.4, L
 ✅ Pranzo dalla mamma con la guantiera di dolci (v0.5.0) [6].
 ✅ Onomastici: promemoria del telefono, auguri di persona o con una telefonata (v0.7.0) [25].
 ✅ Lutto rispettoso con il *cunsolo* (v0.11.0): al giorno 21 del ciclo la persona più anziana della città con una famiglia (dagli 85 anni) si spegne nel sonno; tre manifesti funebri listati a lutto accanto alla sua porta (un pezzo nuovo, scritto dal gioco), il funerale il giorno dopo alle 10 nella chiesa più vicina con la campana a morto, i familiari a casa per tre giorni; il giocatore porta il *cunsolo* (un cibo in mano) o le condoglianze; nessuna battuta, niente da vincere [24].
-⏳ Missione «A Cena di San Giuseppe»: questua, alloro sulla porta, pranzo dei tre santi [7].
+✅ Missione «A Cena di San Giuseppe» (v0.11.0): al giorno 3 del ciclo, dalle 9 alle 12, una delle donne che hanno fatto voto (diciotto in città) chiede aiuto; la questua nel suo quartiere («San Giusippuzzu, ci dati nenti?», tre offerte), il ramo d'alloro appeso sulla sua porta (pezzo nuovo), il pranzo dei tre santi all'una con tre bambini del vicinato e il grido «Viva Gesù, Giuseppe e Maria!»; in cambio il pane benedetto e la gratitudine di una casa [7].
 ✅ Misteri più ricchi e sempre astratti: colpi di *ciaccula* per l'*aisata*, *vutata* della vara, rientro all'alba (v0.11.0, con la Settimana Santa della fase 9) [8].
 ✅ Memoria della tonnara nei racconti degli anziani pescatori (v0.5.0) [21].
 🟡 Mestieri: salinaro d'estate (v0.11.0, con le saline della fase 9) [9]; da fare la bottega del corallaro [20].
