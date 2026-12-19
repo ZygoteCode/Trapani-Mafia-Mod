@@ -65,6 +65,8 @@ public final class EconomyFeature implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		// in the middle of summer the paper reminds the town of the scursunera, which few bars still make (phase 11 [5])
+		it.trapanimafia.phone.NewsDesk.addSpecial(day -> it.trapanimafia.core.CityCalendar.cycleDay(day) == 13 ? "trapani_mafia.news.special.scursunera" : null);
 		it.trapanimafia.economy.shop.Merci.register();
 		DialogueOptions.register(OPTIONS);
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> EconomyService.wallet(handler.player));

@@ -554,6 +554,83 @@ def cuscusu_crudo():
     return s
 
 
+def brioche():
+    """The brioche col tuppo: the round of soft dough and the little head on top, brown and shining."""
+    s = Sprite(41)
+    s.ellipse(8, 10.5, 6.5, 4.2, (206, 132, 56))
+    s.ellipse(8, 5.6, 3.2, 2.8, (190, 116, 44))
+    s.speckle((236, 186, 110), 10, lambda x, y: y < 9)
+    s.outline((86, 46, 16))
+    return s
+
+
+def cornetto():
+    """The winter cornetto, curved, with its layers and the sugar."""
+    s = Sprite(42)
+    for k, (cx, cy, r) in enumerate(((3.5, 10, 2.2), (6, 8.6, 2.8), (8.5, 8, 3.1), (11, 8.6, 2.8), (13, 10, 2.2))):
+        s.ellipse(cx, cy, r, r * 0.9, (214, 150, 70) if k % 2 else (196, 128, 52))
+    s.speckle((250, 246, 236), 14)
+    s.outline((92, 52, 20))
+    return s
+
+
+def scursunera():
+    """The scursunera of Trapani: granita of jasmine and cinnamon, white with the brown of the spice, in its glass."""
+    s = Sprite(43)
+    s.rect(4, 6, 11, 14, (214, 230, 238))
+    s.rect(5, 7, 10, 13, (244, 240, 226))
+    s.ellipse(8, 5.5, 4.4, 2.4, (246, 242, 230))
+    s.speckle((150, 96, 52), 12, lambda x, y: y < 12)
+    s.px(10, 3, (246, 246, 240))
+    s.px(11, 2, (246, 246, 240))
+    s.px(9, 3, (120, 170, 90))
+    s.outline((70, 80, 90))
+    return s
+
+
+def pupo_zucchero():
+    """The sugar doll of the Dead: a knight in his colours, white sugar under the paint, gold on the helmet."""
+    s = Sprite(44)
+    s.rect(6, 2, 9, 4, (226, 178, 60))
+    s.rect(6, 5, 9, 7, (246, 230, 210))
+    s.rect(5, 8, 10, 11, (210, 58, 58))
+    s.rect(5, 12, 10, 14, (58, 110, 192))
+    s.rect(3, 8, 4, 12, (246, 240, 228))
+    s.rect(11, 6, 11, 13, (200, 200, 210))
+    s.outline((70, 40, 40))
+    return s
+
+
+def frutta_martorana():
+    """Fruit of almond paste, painted by hand: an orange, a pear, a fig with its leaf."""
+    s = Sprite(45)
+    s.ellipse(5.5, 10, 3.6, 3.6, (240, 140, 36))
+    s.ellipse(11, 9, 2.8, 3.8, (214, 196, 70))
+    s.ellipse(9, 13.2, 2.4, 2.2, (110, 60, 96))
+    s.rect(11, 4, 11, 5, (90, 120, 50))
+    s.px(12, 4, (120, 160, 70))
+    s.outline((80, 50, 30))
+    return s
+
+
+def buccellato():
+    """The buccellato of Christmas: a ring of shortcrust full of figs, cut and decorated, with the sugar and the colours on top."""
+    s = Sprite(46)
+    s.ellipse(8, 9, 7, 5, (214, 150, 72))
+    s.ellipse(8, 9, 3.2, 2.2, (0, 0, 0, 0), shade=False)
+    for y in range(16):
+        for x in range(16):
+            dx, dy = (x + 0.5 - 8) / 3.2, (y + 0.5 - 9) / 2.2
+            if dx * dx + dy * dy <= 1:
+                s.img.putpixel((x, y), (0, 0, 0, 0))
+    s.speckle((110, 64, 40), 12)
+    s.speckle((250, 246, 236), 8)
+    for x, y, c in ((4, 6, (210, 50, 60)), (11, 6, (90, 160, 70)), (13, 10, (210, 50, 60)), (3, 11, (90, 160, 70))):
+        s.px(x, y, c)
+    s.outline((90, 50, 20))
+    return s
+
+
 ITEMS = {
     "phone": {"telefono": telefono},
     "missions": {"pizzino": pizzino, "pacco": pacco},
@@ -567,6 +644,7 @@ ITEMS = {
         "calia_simenza": calia, "olive_condite": olive, "pecorino": pecorino, "torrone": torrone, "ficodindia": ficodindia,
         "aglio_nubia": aglio, "sale_trapani": sale, "semola": semola, "busiate": busiate_secche, "pomodori": pomodori, "mandorle": mandorle, "ricotta": ricotta, "caffe_macinato": caffe_macinato,
         "cuscusu_crudo": cuscusu_crudo, "basilico": basilico,
+        "brioche": brioche, "cornetto": cornetto, "scursunera": scursunera, "pupo_zucchero": pupo_zucchero, "frutta_martorana": frutta_martorana, "buccellato": buccellato,
     },
     "economy": {"pupo": pupo, "strummula": strummula, "coffa": coffa, "pallone": pallone},
 }

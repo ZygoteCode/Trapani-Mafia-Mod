@@ -20,6 +20,7 @@ import java.util.List;
  */
 public final class FoodFeature implements ModInitializer {
 	public static Item ARANCINA, PANE_CUNZATO, CANNOLO, CASSATELLA, GRANITA_MANDORLA, GRANITA_LIMONE, BUSIATE_PESTO,
+			BRIOCHE, CORNETTO, SCURSUNERA, PUPO_ZUCCHERO, FRUTTA_MARTORANA, BUCCELLATO,
 			CUSCUS_PESCE, RIANATA, CAFFE, CALIA_SIMENZA, OLIVE_CONDITE, PECORINO, TORRONE, FICODINDIA, AGLIO_NUBIA, SALE_TRAPANI, SEMOLA, BUSIATE, POMODORI, MANDORLE, RICOTTA, CAFFE_MACINATO, CUSCUSU_CRUDO, BASILICO;
 
 	@Override
@@ -52,6 +53,13 @@ public final class FoodFeature implements ModInitializer {
 		CAFFE_MACINATO = ware("caffe_macinato", 16);
 		CUSCUSU_CRUDO = ware("cuscusu_crudo", 16);
 		BASILICO = ware("basilico", 64);
+		// the bar of the seasons and the sweets of the calendar (phase 11)
+		BRIOCHE = food("brioche", 5, 0.5f, 16, null);
+		CORNETTO = food("cornetto", 4, 0.4f, 16, null);
+		SCURSUNERA = drink("scursunera", 3, 0.3f, List.of(new MobEffectInstance(MobEffects.SPEED, 20 * 45, 0), new MobEffectInstance(MobEffects.REGENERATION, 20 * 6, 0)));
+		PUPO_ZUCCHERO = food("pupo_zucchero", 3, 0.3f, 16, null);
+		FRUTTA_MARTORANA = food("frutta_martorana", 4, 0.4f, 16, null);
+		BUCCELLATO = food("buccellato", 7, 0.7f, 8, null);
 		TrapaniItems.setIcon(ARANCINA);
 	}
 

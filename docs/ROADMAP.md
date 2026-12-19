@@ -113,7 +113,7 @@ Napulicraft analizzato (architettura, API 26.4), versioni verificate (MC 26.4, L
 ✅ Saluto di rispetto «Sabbinirica» agli anziani, che rispondono «Santu e riccu» (v0.3.0) [4].
 ⏳ Il *vossìa*, gesti come il *nzù* e il colpetto di clacson davanti al bar, proverbi detti al momento giusto [10, 28].
 ✅ Abbanniate al mercato (v0.3.0) [11].
-⏳ Bar per stagione (granita e brioche d'estate, la scursunera, chi paga il caffè), cibo di strada a orario, minigioco del cùscusu [5, 12, 17].
+✅ Bar per stagione (v0.11.0): d'estate la brioche col tuppo per la granita, d'inverno il cornetto, la scursunera (granita al gelsomino e cannella) solo in un bar su nove, da scoprire; i pupi di zucchero e la frutta di Martorana in pasticceria nei giorni dei Morti, il buccellato a Natale; la contesa su chi paga il caffè (un amico protesta due volte e cede alla terza, oppure offre lui). Cibo di strada a orario: brioche e cornetti la mattina, arancine dalle 10:30, rianata la sera. Il minigioco del cùscusu c'era già (v0.11.0, gli arredi che si usano). Sei dolci nuovi con l'icona e il modello in mano fatto in Blockbench [5, 12, 17].
 ✅ Pranzo dalla mamma con la guantiera di dolci (v0.5.0) [6].
 ✅ Onomastici: promemoria del telefono, auguri di persona o con una telefonata (v0.7.0) [25].
 ⏳ Lutto rispettoso con il *cunsolo* [24].

@@ -104,6 +104,58 @@ public final class ShopCatalog {
 		return OFFERS.getOrDefault(kind, List.of());
 	}
 
+	/** Whether a bar or an ice-cream shop still makes the scursunera of Trapani, granita of jasmine and cinnamon: one in nine, the same every year. */
+	public static boolean scursunera(long shopRef) {
+		long h = shopRef * 0x9E3779B97F4A7C15L;
+		return Math.floorMod(h ^ h >>> 29, 9L) == 0;
+	}
+
+	/**
+	 * What a shop has on a day (phase 11 [5, 17]): in summer the brioche for the granita, in winter the cornetto; the scursunera where they still make it; the
+	 * sugar dolls and the fruit of almond paste at the pastry shops in the days of the Dead, the buccellato at Christmas.
+	 */
+	public static List<Offer> offers(PoiKind kind, long shopRef, long day) {
+		List<Offer> base = offers(kind);
+		if (base.isEmpty()) {
+			return base;
+		}
+		int cycle = it.trapanimafia.core.CityCalendar.cycleDay(day);
+		boolean summer = it.trapanimafia.core.DailyEvents.summer(day), winter = cycle >= 24 || cycle <= 3;
+		java.util.List<Offer> out = new java.util.ArrayList<>(base);
+		switch (kind) {
+			case BAR, CAFE, ICE_CREAM, PASTRY -> {
+				if (summer) {
+					out.add(new Offer("trapani_mafia:brioche", 150, 30));
+					if (scursunera(shopRef)) {
+						out.add(new Offer("trapani_mafia:scursunera", 350, 8));
+					}
+				} else if (winter && kind != PoiKind.ICE_CREAM) {
+					out.add(new Offer("trapani_mafia:cornetto", 120, 30));
+				}
+				if (kind == PoiKind.PASTRY && cycle >= it.trapanimafia.core.CityCalendar.MORTI_DAY - 2 && cycle <= it.trapanimafia.core.CityCalendar.MORTI_DAY) {
+					out.add(new Offer("trapani_mafia:pupo_zucchero", 450, 12));
+					out.add(new Offer("trapani_mafia:frutta_martorana", 600, 12));
+				}
+				if (kind == PoiKind.PASTRY && (it.trapanimafia.core.DailyEvents.christmas(day) || cycle == 25)) {
+					out.add(new Offer("trapani_mafia:buccellato", 1200, 6));
+				}
+			}
+			default -> {
+			}
+		}
+		return List.copyOf(out);
+	}
+
+	/** Whether a thing is served at this hour: brioche and cornetto in the morning, arancine from late morning, the rianata in the evening. */
+	public static boolean servedAt(String itemId, double hour) {
+		return switch (itemId) {
+			case "trapani_mafia:brioche", "trapani_mafia:cornetto" -> hour >= 6 && hour < 12.5;
+			case "trapani_mafia:arancina" -> hour >= 10.5;
+			case "trapani_mafia:rianata" -> hour >= 16.5;
+			default -> true;
+		};
+	}
+
 	public static boolean sells(PoiKind kind) {
 		return OFFERS.containsKey(kind);
 	}

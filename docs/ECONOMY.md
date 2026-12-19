@@ -62,3 +62,19 @@ Le rendite e gli affitti si regolano solo per i proprietari collegati: chi è as
 ## Non ancora implementato
 
 Gestione attiva delle attività (prezzi, personale, scorte), più case per giocatore, mercato clandestino astratto (il "Sistema della Busta" è in FACTIONS.md).
+
+## Il bar delle stagioni e il cibo a orario (v0.11.0, fase 11)
+
+Il catalogo di bar, pasticcerie e gelaterie cambia con il giorno (`ShopCatalog.offers(tipo, negozio, giorno)`):
+
+| Quando | Che cosa c'è in più |
+|---|---|
+| estate (giorni 12-19) | la **brioche col tuppo** (€ 1,50) per la granita; in un bar su nove, sempre gli stessi, la **scursunera**, granita al gelsomino e cannella (€ 3,50, otto al giorno): il giornale ne parla a metà estate |
+| inverno (giorni 24-3) | il **cornetto** (€ 1,20) |
+| i Morti (giorni 21-23) | in pasticceria i **pupi di zucchero** (€ 4,50) e la **frutta di Martorana** (€ 6) |
+| Natale | in pasticceria il **buccellato** (€ 12) |
+
+Al banco si vede solo quello che si serve a quell'ora: brioche e cornetti dalle 6 alle 12:30, arancine dalle 10:30, la rianata dalle 16:30 (`ShopCatalog.servedAt`).
+
+**Chi paga il caffè.** Offrendo un caffè a qualcuno che ha simpatia almeno 15, l'amico protesta («Ccà u cafè l'offru iu!»): si può insistere due volte, e alla terza cede («a pròssima vota tocca a mia»: simpatia +6), oppure si accetta, e il caffè lo offre lui (il giocatore riceve la tazzina, simpatia +2).
+

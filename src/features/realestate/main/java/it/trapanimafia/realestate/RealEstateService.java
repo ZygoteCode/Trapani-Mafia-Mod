@@ -326,7 +326,7 @@ public final class RealEstateService {
 			return false;
 		}
 		long day = RoutinePlanner.day(p.level().getOverworldClockTime());
-		ShopStock.Shop state = EconomyFeature.shops(server).open(shop.osmRef(), it.trapanimafia.economy.shop.ShopCatalog.offers(shop.kind()), day);
+		ShopStock.Shop state = EconomyFeature.shops(server).open(shop.osmRef(), it.trapanimafia.economy.shop.ShopCatalog.offers(shop.kind(), shop.osmRef(), day), day);
 		save(server, registry(server).with(key, new Ownership(p.getUUID().toString(), BUSINESS, day, 0, state.till,
 				businessDaily(shop.kind()), name, shop.blockX(), shop.blockZ(), 0)));
 		p.sendSystemMessage(Component.translatable("trapani_mafia.business.bought", name, Money.format(businessDaily(shop.kind())))

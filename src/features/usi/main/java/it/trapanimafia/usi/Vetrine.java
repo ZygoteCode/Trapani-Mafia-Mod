@@ -87,7 +87,7 @@ final class Vetrine {
 		if (shop.kind() == PoiKind.FISHMONGER) {
 			percent = percent * Marineria.price(RoutinePlanner.day(p.level().getOverworldClockTime())) / 100;
 		}
-		ServerPlayNetworking.send(p, new Merce(ref, percent, left(ShopCatalog.offers(shop.kind()), EconomyFeature.shops(p.level().getServer()).peek(ref),
+		ServerPlayNetworking.send(p, new Merce(ref, percent, left(ShopCatalog.offers(shop.kind(), shop.osmRef(), RoutinePlanner.day(p.level().getOverworldClockTime())), EconomyFeature.shops(p.level().getServer()).peek(ref),
 				RoutinePlanner.day(p.level().getOverworldClockTime()))));
 	}
 

@@ -147,6 +147,79 @@ def granita_mandorla():
     return granita("granita_mandorla", 3105, "#EFE8DA", "#FBF8F0")
 
 
+@thing("dritto")
+def brioche():
+    """The brioche col tuppo, warm: a round of soft dough and the little head on top, to dip in the granita."""
+    t = Thing("brioche", 3141, 64)
+    crust = mottled("#C8803A", "#E2A458", "#A8662A", often=26)
+    round_(t, "base", 8, 3, 8, 5.2, 3.6, crust)
+    round_(t, "spalla", 8, 6.4, 8, 4.2, 1.2, crust)
+    ball(t, "tuppo", 8, 8.8, 8, 2.4, mottled("#B87030", "#D99448", often=30))
+    return t
+
+
+@thing("dritto")
+def cornetto():
+    """The cornetto of the winter mornings, curved, its layers showing, sugar over it."""
+    t = Thing("cornetto", 3142, 64)
+    paint = mottled("#D2944A", "#F6F0E2", "#B47434", often=22)
+    for k, (x, z, r) in enumerate(((3, 9.4, 1.4), (5.2, 8.4, 2), (8, 8, 2.4), (10.8, 8.4, 2), (13, 9.4, 1.4))):
+        ball(t, "spicchio_%d" % k, x, 5.4, z, r, paint, flat=0.8)
+    return t
+
+
+@thing("dritto")
+def scursunera():
+    """Granita of jasmine and cinnamon, the old speciality of Trapani that few still make: white snow, the brown of the spice, a jasmine flower on top."""
+    t = granita("scursunera", 3143, "#F4F0E2", "#FFFFFF")
+    t.box("cannella", (6.4, 11.6, 6.8), (3.2, 0.3, 2.4), mottled("#8E5A2C", "#B47A44", often=50))
+    t.box("gelsomino", (8.6, 12, 6.6), (1.6, 0.6, 1.6), plain("#FFFFFF"))
+    return t
+
+
+@thing("dritto")
+def pupo_zucchero():
+    """The sugar doll the dead bring: a paladin of hard sugar, his clothes painted red and blue, gold on the helmet."""
+    t = Thing("pupo_zucchero", 3144, 64)
+    sugar = plain("#F6F2E8")
+    t.box("base", (5.4, 1, 6.4), (5.2, 1, 3.2), sugar)
+    t.box("gambe", (6.2, 2, 7), (3.6, 3, 2), plain("#3A6FC0"))
+    t.box("corpo", (5.8, 5, 6.8), (4.4, 4, 2.4), plain("#D23A3A"))
+    t.box("testa", (6.6, 9, 7.2), (2.8, 2.6, 1.6), sugar)
+    t.box("elmo", (6.4, 11.4, 7), (3.2, 1.2, 2), plain("#E2B23C"))
+    t.box("scudo", (4.6, 5.2, 7.2), (1.2, 3.4, 1.8), plain("#E2B23C"))
+    t.box("spada", (10.4, 4.4, 7.6), (0.6, 6, 0.6), plain("#C8CCD4"))
+    return t
+
+
+@thing("dritto")
+def frutta_martorana():
+    """Fruit of almond paste, painted by hand so that it looks true: an orange, a pear, a fig, on a paper doily."""
+    t = Thing("frutta_martorana", 3145, 64)
+    round_(t, "centrino", 8, 2.6, 8, 5.4, 0.3, lambda side, i, j, w, h: hexc("#FFFFFF") if (i + j) % 2 else hexc("#EDE6E0"))
+    ball(t, "arancia", 6, 5, 7, 2.4, mottled("#EE8A24", "#F8A440", "#C86A14", often=30))
+    t.box("foglia_arancia", (5.6, 7.2, 6.6), (1.6, 0.4, 0.8), plain("#4E7A3A"))
+    ball(t, "pera", 10.2, 5.2, 8.6, 2, mottled("#D8C446", "#B8A834", "#C8603A", often=20), flat=1.3)
+    t.box("picciolo", (10, 7.6, 8.4), (0.4, 1.2, 0.4), plain("#6A4A2A"))
+    ball(t, "fico", 7.4, 4.2, 10.6, 1.6, mottled("#6E3C60", "#8A5078", often=30))
+    return t
+
+
+@thing("dritto")
+def buccellato():
+    """The buccellato of Christmas: a ring of shortcrust full of dried figs, almonds and orange, cut on top, with coloured sugar."""
+    t = Thing("buccellato", 3146, 64)
+    crust = mottled("#D49448", "#E8B872", "#A8662A", often=24)
+    for k in range(10):
+        import math as _m
+        a = k * _m.tau / 10
+        x, z = 8 + _m.cos(a) * 4.6, 8 + _m.sin(a) * 4.6
+        t.box("anello_%d" % k, (x - 1.6, 3, z - 1.6), (3.2, 2.4, 3.2), crust)
+        if k % 3 == 0:
+            t.box("confetto_%d" % k, (x - 0.4, 5.4, z - 0.4), (0.8, 0.3, 0.8), plain("#D23A48" if k % 2 else "#5EA84A"))
+    return t
+
+
 @thing("piatto")
 def caffe():
     t = Thing("caffe", 3106, 64)

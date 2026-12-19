@@ -32,6 +32,8 @@ import java.util.UUID;
 /** Conversation options of the economy: buy from shopkeepers at work, offer a coffee. */
 final class EconomyOptions implements DialogueOptions.Provider {
 	private static final long COFFEE = 120;
+	/** Who is in the middle of the contest of the coffee, with whom (entity id) and at which round. */
+	private static final Map<UUID, int[]> CONTEST = new HashMap<>();
 	/** player -> npc entity id of the shop counter they are browsing */
 	private final Map<UUID, Integer> browsing = new HashMap<>();
 	private Map<Long, Poi> poiByRef;
@@ -72,7 +74,7 @@ final class EconomyOptions implements DialogueOptions.Provider {
 			return dx * dx + dz * dz <= 16 ? new Counter(stall.ref(), ShopCatalog.stall(stall.goods()), Component.translatable("trapani_mafia.economy.stall").getString()) : null;
 		}
 		Poi shop = r.onDuty ? null : openShop(npc, r);
-		return shop == null ? null : new Counter(shop.osmRef(), ShopCatalog.offers(shop.kind()),
+		return shop == null ? null : new Counter(shop.osmRef(), ShopCatalog.offers(shop.kind(), shop.osmRef(), RoutinePlanner.day(npc.level().getOverworldClockTime())),
 				r.work().placeName().isEmpty() ? Component.translatable(r.profession().key()).getString() : r.work().placeName());
 	}
 
@@ -96,7 +98,11 @@ final class EconomyOptions implements DialogueOptions.Provider {
 			long day = RoutinePlanner.day(npc.level().getOverworldClockTime());
 			ShopStock.Shop state = EconomyFeature.shops(player.level().getServer()).open(shop.ref(), shop.offers(), day);
 			int order = 1;
+			double hour = RoutinePlanner.hour(npc.level().getOverworldClockTime());
 			for (ShopCatalog.Offer o : shop.offers()) {
+				if (!ShopCatalog.servedAt(o.itemId(), hour)) {
+					continue; // the arancine come out of the fryer at eleven, the rianata in the evening
+				}
 				Item item = BuiltInRegistries.ITEM.getValue(Identifier.parse(o.itemId()));
 				int left = state.stock.getOrDefault(o.itemId(), 0);
 				out.add(new Option("compra:" + o.itemId(), Component.translatable("trapani_mafia.economy.option.item",
@@ -110,6 +116,13 @@ final class EconomyOptions implements DialogueOptions.Provider {
 		}
 		long day = RoutinePlanner.day(npc.level().getOverworldClockTime());
 		Resident.Relation rel = r.relation(player.getUUID());
+		int[] contest = CONTEST.get(player.getUUID());
+		if (contest != null && contest[0] == npc.getId()) {
+			// the contest of who pays the coffee: one insists, the other insists more
+			out.add(new Option("caffe_insisto", Component.translatable(contest[1] == 1 ? "trapani_mafia.economy.option.coffee_insist" : "trapani_mafia.economy.option.coffee_insist_more"), 38));
+			out.add(new Option("caffe_accetto", Component.translatable("trapani_mafia.economy.option.coffee_accept"), 39));
+			return;
+		}
 		if (!rel.memories.contains("caffe:" + day) && r.identity().age() >= 14) {
 			out.add(new Option("offri_caffe", Component.translatable("trapani_mafia.economy.option.coffee", Money.format(COFFEE)), 40));
 		}
@@ -134,17 +147,39 @@ final class EconomyOptions implements DialogueOptions.Provider {
 		if (id.startsWith("compra:")) {
 			return Reply.of(buy(player, npc, r, id.substring("compra:".length()), player.getInventory()::add));
 		}
-		if (id.equals("offri_caffe")) {
+		if (id.equals("offri_caffe") || id.equals("caffe_insisto")) {
+			Resident.Relation rel = r.relation(player.getUUID());
+			int[] contest = CONTEST.get(player.getUUID());
+			int round = contest != null && contest[0] == npc.getId() ? contest[1] + 1 : 0;
+			// a friend does not let you pay at once: they protest, twice, and give in at the third
+			if (rel.affinity >= 15 && round < 2) {
+				CONTEST.put(player.getUUID(), new int[] {npc.getId(), round + 1});
+				return Reply.of(line(npc, r, player, round == 0 ? "caffe_offro_io" : "caffe_mancu_pi_sonnu"));
+			}
+			CONTEST.remove(player.getUUID());
 			if (!EconomyService.pay(player, COFFEE, "trapani_mafia.ledger.coffee", r.fullName())) {
 				return Reply.of(line(npc, r, player, "shop_broke"));
 			}
 			long day = RoutinePlanner.day(npc.level().getOverworldClockTime());
-			Resident.Relation rel = r.relation(player.getUUID());
 			rel.remember("caffe:" + day);
-			rel.changeAffinity(4);
+			rel.changeAffinity(round >= 2 ? 6 : 4);
 			rel.changeTrust(1);
 			ResidentsFeature.markDirty();
-			return Reply.of(line(npc, r, player, "thanks"));
+			return Reply.of(line(npc, r, player, round >= 2 ? "caffe_prossima_tocca_a_mia" : "thanks"));
+		}
+		if (id.equals("caffe_accetto")) {
+			// the friend pays: a coffee for the player, and next time it is the player's turn
+			CONTEST.remove(player.getUUID());
+			long day = RoutinePlanner.day(npc.level().getOverworldClockTime());
+			Resident.Relation rel = r.relation(player.getUUID());
+			rel.remember("caffe:" + day);
+			rel.changeAffinity(2);
+			ResidentsFeature.markDirty();
+			ItemStack coffee = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse("trapani_mafia:caffe")));
+			if (!player.getInventory().add(coffee)) {
+				player.drop(coffee, false, net.minecraft.util.Prediction.SERVER_ONLY);
+			}
+			return Reply.of(line(npc, r, player, "caffe_offerto_da_loro"));
 		}
 		return null;
 	}
