@@ -31,6 +31,9 @@ import java.util.UUID;
  * clues in real places, an investigation board, an arrest or an article. See docs/JUSTICE.md.
  */
 public final class InvestigationFeature implements ModInitializer {
+	/** The cases that failed and may open again (see {@link Archivio}). */
+	static final AttachmentType<java.util.List<Archivio.Entry>> ARCHIVIO = AttachmentRegistry.create(TrapaniIds.id("archivio"),
+			b -> b.persistent(Archivio.CODEC).copyOnDeath());
 	/** The journalist's inquiry in instalments (see {@link Inchiesta}). */
 	static final AttachmentType<Inchiesta.Data> INCHIESTA = AttachmentRegistry.create(TrapaniIds.id("inchiesta"),
 			b -> b.persistent(Inchiesta.Data.CODEC).copyOnDeath());
@@ -60,6 +63,7 @@ public final class InvestigationFeature implements ModInitializer {
 				(payload, context) -> InvestigationService.accuse(context.player(), payload.caseId(), payload.suspectId()));
 		DialogueOptions.register(new InvestigationOptions());
 		Inchiesta.register();
+		Archivio.register();
 		MissionsFeature.registerTicker(InvestigationService.MISSION, InvestigationService::tick);
 
 		// journalists get their first story soon after choosing the role; officers after their first shift

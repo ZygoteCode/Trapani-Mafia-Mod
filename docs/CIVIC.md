@@ -107,6 +107,15 @@ La radio di quartiere del gioco, inventata (sul modello delle radio libere che f
 
 Ogni appalto vinto con la busta (la missione «appalto» delle organizzazioni) costa alla città **dopo**: tre giorni dopo, se è un giorno feriale, Via Fardella è di nuovo in cantiere («l'asfalto rifatto da poco si è già sbriciolato»); sei giorni dopo il tetto della scuola perde e le lezioni sono sospese, con i ragazzi in giro per la città. La **Prefettura** riceve le prove: la terza puntata di un'inchiesta, un sequestro di beni. Con almeno una prova e due appalti truccati manda la **commissione d'accesso** per una settimana; poi il Consiglio dei ministri **scioglie il Comune**: per due cicli governa una commissione straordinaria, niente concerti né mostre, le pratiche dei beni confiscati vanno avanti solo un giorno su due, l'app «Comune» lo dice in cima; poi si torna a votare. La ditta nominata in un'inchiesta riceve l'**interdittiva antimafia** per due cicli: nessun funzionario accetta più la busta per la sua organizzazione, e i giocatori che ne fanno parte incassano il 40% in meno dalle loro attività, finché non cambiano compagnia (`Comune`, `Prefettura`).
 
+## Targhe civiche (v0.11.0)
+
+Il consiglio comunale intitola un luogo a una **persona immaginaria** che ha resistito, quando la città fa qualcosa degno di lei; la targa di marmo va sul muro accanto alla porta, all'altezza degli occhi, con il nome, il mestiere, gli anni e quello che fece (`Targhe`):
+- **Largo Nunzia Maltese**, tabaccaia, «disse no alla busta»: alla prima denuncia confermata in tribunale, accanto allo sportello antiracket;
+- **Piazzetta Salvo Barbera**, operaio, «non lasciò la sua impresa»: quando nasce la cooperativa della Falce Nuova, accanto alla porta dell'ufficio;
+- **Largo Ignazio Sammartano**, impiegato comunale, «non firmò»: quando un funzionario rifiuta la busta di un appalto (o il giocatore rinuncia a consegnarla), accanto al municipio.
+
+Le vittime reali restano nell'app Memoria, fuori dal gioco, con le fonti.
+
 ## Il programma di protezione (v0.11.0)
 
 Un commerciante su tre che **conferma la denuncia** in tribunale parte la mattina dopo con tutta la famiglia, con il programma di protezione: per un ciclo intero non è in città, il suo numero «non è raggiungibile», la bottega resta chiusa, il giornale lo racconta. Un ciclo dopo torna, e l'associazione chiede a tutti di andare a salutarlo. Nessun premio per il giocatore: è il prezzo che paga chi ha testimoniato (`Protezione`, `Assenti`).

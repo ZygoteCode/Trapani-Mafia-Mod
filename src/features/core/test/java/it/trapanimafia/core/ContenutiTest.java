@@ -1,0 +1,61 @@
+package it.trapanimafia.core;
+
+import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.stream.Stream;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/**
+ * The check before every release (docs/studi/MAFIA_E_ANTIMAFIA.md, 5.7), as far as a machine can make it: no real boss in any word of the mod (lang files and
+ * dialogues), no affiliation rite or jargon, no weapon and no drug in what the people say. What only people can check (the Sicilian of a speaker of the place,
+ * the sources of the Memoria) is in docs/CONTROLLO_CONTENUTI.md.
+ */
+class ContenutiTest {
+	/** Words of the rites and of the jargon of the real organisations, and of the violence the mod never shows. In small letters. */
+	private static final List<String> NEVER = List.of("punciuta", "santino bruciato", "uomo d'onore", "omu d'onuri", "cosa nostra", "picciotto d'onore",
+			"pistola", "lupara", "kalashnikov", "tritolo", "cocaina", "eroina", "droga");
+
+	private static List<Path> texts() throws IOException {
+		List<Path> out = new ArrayList<>();
+		try (Stream<Path> all = Files.walk(Path.of("src", "features"))) {
+			all.filter(p -> p.toString().endsWith(".json") && (p.toString().contains("lang") || p.toString().contains("dialogue"))).forEach(out::add);
+		}
+		return out;
+	}
+
+	@Test
+	void noRealBossAnywhere() throws IOException {
+		List<String> found = new ArrayList<>();
+		for (Path p : texts()) {
+			String text = Files.readString(p, StandardCharsets.UTF_8);
+			for (String line : text.split("\n")) {
+				if (NomiBloccati.contains(line)) {
+					found.add(p + ": " + line.trim());
+				}
+			}
+		}
+		assertTrue(found.isEmpty(), "real names in the mod: " + found);
+	}
+
+	@Test
+	void noRitesNoWeaponsNoDrugs() throws IOException {
+		List<String> found = new ArrayList<>();
+		for (Path p : texts()) {
+			String text = Files.readString(p, StandardCharsets.UTF_8).toLowerCase(Locale.ROOT);
+			for (String w : NEVER) {
+				if (text.contains(w)) {
+					found.add(p.getFileName() + ": " + w);
+				}
+			}
+		}
+		assertTrue(found.isEmpty(), "words the mod never uses: " + found);
+	}
+}

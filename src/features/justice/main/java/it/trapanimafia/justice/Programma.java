@@ -63,6 +63,7 @@ final class Programma implements DialogueOptions.Provider {
 			profile = profile.withFlag(FROM + from.id());
 		}
 		FactionsFeature.setProfile(p, profile);
+		it.trapanimafia.core.Collaboratori.lastSpoke = day; // the old cases may open again
 		PhoneService.notify(p, Component.translatable("trapani_mafia.justice.prosecutor_office"), "procura",
 				Component.translatable("trapani_mafia.programma.regole", name, RECORD_DAYS));
 	}

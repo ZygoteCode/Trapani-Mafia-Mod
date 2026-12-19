@@ -58,6 +58,9 @@ public final class CivicFeature implements ModInitializer {
 	/** The register of the committee of free trade (see {@link Committee}). */
 	static final AttachmentType<Committee.Data> COMMITTEE = AttachmentRegistry.create(TrapaniIds.id("committee"),
 			b -> b.persistent(Committee.Data.CODEC));
+	/** The places named after imaginary people who resisted (see {@link Targhe}). */
+	static final AttachmentType<List<String>> TARGHE = AttachmentRegistry.create(TrapaniIds.id("targhe"),
+			b -> b.persistent(Targhe.CODEC));
 	/** An officer's file on a member's money (see {@link Patrimonio}). */
 	static final AttachmentType<Patrimonio.Data> PATRIMONIO = AttachmentRegistry.create(TrapaniIds.id("patrimonio"),
 			b -> b.persistent(Patrimonio.Data.CODEC).copyOnDeath());
@@ -327,6 +330,7 @@ public final class CivicFeature implements ModInitializer {
 					Radio.tick(city);
 					Giovani.tick(server, RoutinePlanner.day(city.getOverworldClockTime()), RoutinePlanner.hour(city.getOverworldClockTime()));
 					Comune.tick(server, RoutinePlanner.day(city.getOverworldClockTime()));
+					Targhe.tick(city);
 					Committee.takeSheetsDown(city);
 					Antiracket.tick(server);
 					Stickers.tick(server);
@@ -345,6 +349,7 @@ public final class CivicFeature implements ModInitializer {
 		Giovani.register();
 		Comune.register();
 		DialogueOptions.register(new Patrimonio());
+		Targhe.register();
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(server -> running = server);
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(server -> running = null);
 		// a confiscated building that is now a post of the municipal police: the patrols come round sooner (docs/studi/MAFIA_E_ANTIMAFIA.md, 6.3)

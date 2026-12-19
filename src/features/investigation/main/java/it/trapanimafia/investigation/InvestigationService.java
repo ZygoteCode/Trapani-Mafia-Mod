@@ -419,6 +419,7 @@ public final class InvestigationService {
 		} else {
 			InvestigationCase failed = c.withStatus(InvestigationCase.FAILED);
 			save(p, data(p).closed(failed, false));
+			Archivio.file(p, failed); // slow, but not closed: it may open again
 			finishMission(p, false);
 			if (press) {
 				EconomyService.pay(p, DEFAMATION_FINE, "trapani_mafia.ledger.defamation", s.name());

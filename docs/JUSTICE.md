@@ -112,6 +112,10 @@ Per chi ha il ruolo di giornalista, un collega della Gazzetta della Falce (un gi
 
 Una fonte conferma se ha simpatia almeno 20 o fiducia almeno 10; senza **l'atto e due conferme** la puntata non esce. Ogni puntata è pagata € 150 e fa il titolo del giornale. I rischi: dopo la prima, telefonate anonime; dopo la seconda, una **querela temeraria** della ditta, che tiene ferma la puntata dopo per sei giorni (due con un avvocato, € 300), e gli inserzionisti che ritirano la pubblicità (la puntata dopo è pagata la metà), a meno che la città si fidi del giornalista (reputazione cittadina almeno 25): allora i colleghi rilanciano. Dopo la terza la **Prefettura** chiede al Comune gli atti dell'appalto.
 
+## Casi che si riaprono (v0.11.0)
+
+Un caso fallito (accusa sbagliata) va nell'**archivio** di chi lo seguiva (gli ultimi tre). Da due a quattro settimane di gioco dopo emerge un documento e il caso torna sulla bacheca, aperto, con quello che si era trovato e un elemento in più; se nel frattempo un giocatore diventa collaboratore di giustizia, i casi archiviati si riaprono subito. Ogni caso ha una sola seconda possibilità (`Archivio`).
+
 ## Segui il denaro (v0.11.0)
 
 Per chi è nelle forze dell'ordine: un collega (carabiniere, poliziotto, finanziere) indica un membro di un'organizzazione della città che ha famiglia. Si chiede a un impiegato la **dichiarazione dei redditi** (lo stipendio del suo mestiere, per dodici mesi), poi la **visura dei beni**: casa, automobile e un negozio intestato a un parente; si parla con il **prestanome**, che ammette solo se ha simpatia almeno 15 o fiducia almeno 5. Se i beni superano di una volta e mezza dieci anni di redditi, un magistrato chiede il **sequestro**: la casa del membro entra nel percorso dei beni confiscati, la Prefettura riceve una prova, l'agente ha giustizia +10 e un premio di € 300. Se i conti tornano, il fascicolo si archivia (`Patrimonio`). Solo logica investigativa.
