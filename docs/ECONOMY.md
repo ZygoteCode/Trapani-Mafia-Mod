@@ -86,3 +86,7 @@ Al banco si vede solo quello che si serve a quell'ora: brioche e cornetti dalle 
 
 Il padrone di una casa o di una bottega dà le chiavi a un altro giocatore con `/trapani casa chiavi <giocatore>` e le riprende con `/trapani casa riprendi <giocatore>` (`Ospiti`, salvate nel mondo per padrone, valgono anche quando il padrone non c'è). Chi ha le chiavi può costruire, rompere e usare nei lotti del padrone come lui. Chi non le ha non apre porte, botole e cancelli dei lotti di un altro giocatore: suona il campanello, si sente il suono alla porta e al padrone, se è in città, arriva sul telefono «X suona alla porta».
 
+## La città protetta (v0.11.0, fase 16)
+
+`CityGuard`: in città, in sopravvivenza, un giocatore rompe solo i blocchi messi da un giocatore (ogni blocco posato viene scritto nel suo chunk, e cancellato quando si rompe), quelli dei propri lotti o dei lotti di chi gli ha dato le chiavi, e quello che cresce (foglie, fiori, raccolti, germogli, erba). Il resto — mura, strade, palazzi, monumenti — resta come l'hanno fatto i dati: il gioco lo dice sopra la barra. Gli amministratori in creativa possono tutto. Si spegne con `gameplay.protectCity = false`.
+

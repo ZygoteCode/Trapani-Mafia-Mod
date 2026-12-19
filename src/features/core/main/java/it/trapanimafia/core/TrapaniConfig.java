@@ -169,6 +169,8 @@ public final class TrapaniConfig {
 		 * street; 0 = the whole server, as in vanilla. Commands and the phone's messages are not touched.
 		 */
 		public int proximityChat = 0;
+		/** In the city, in survival, one breaks only the blocks placed by players, those of one's own lots and what grows (phase 16 [NC-82]). */
+		public boolean protectCity = true;
 	}
 
 	public static TrapaniConfig get() {
