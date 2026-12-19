@@ -36,6 +36,15 @@ final class PhoneCalls {
 		}
 		p.connection.send(new ClientboundSoundPacket(SoundEvents.NOTE_BLOCK_BIT, SoundSource.PLAYERS, p.getX(), p.getY(), p.getZ(),
 				0.6f, 1.2f, p.getRandom().nextLong()));
+		// the useful numbers answer with something that really comes (phase 16)
+		var special = it.trapanimafia.core.Numeri.CALLS.get(residentId);
+		if (special != null) {
+			String said = special.apply(p);
+			String main = it.trapanimafia.phone.PhoneService.inLanguageOf(p, net.minecraft.network.chat.Component.translatable(said));
+			ServerPlayNetworking.send(p, new PhoneFeature.CallView(contact.name(), "answered", main,
+					it.trapanimafia.core.ModLang.text("it_it", said), it.trapanimafia.core.ModLang.text("en_us", said)));
+			return;
+		}
 		Resident r;
 		try {
 			r = ResidentsFeature.resident(UUID.fromString(residentId));

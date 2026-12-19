@@ -62,6 +62,9 @@ public final class EventsFeature implements ModInitializer {
 			EntityType.Builder.<VaraEntity>of(VaraEntity::new, net.minecraft.world.entity.MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune().sized(2.2f, 4f).clientTrackingRange(8).updateInterval(1)
 					.build(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, TrapaniIds.id("vara"))));
 	/** The clapper of who gives the orders to the men under a vara; the muffled drum, a stroke and a roll (tools/gen_suoni.py). */
+	/** The mother of each player, chosen once (see {@link Mamma}). */
+	static final net.fabricmc.fabric.api.attachment.v1.AttachmentType<String> MAMMA = net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry.create(
+			it.trapanimafia.core.TrapaniIds.id("mamma"), b -> b.persistent(com.mojang.serialization.Codec.STRING).copyOnDeath());
 	/** Who died, the notices, who brought the cunsolo (see {@link Lutto}). */
 	static final net.fabricmc.fabric.api.attachment.v1.AttachmentType<Lutto.Data> LUTTO = net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry.create(
 			it.trapanimafia.core.TrapaniIds.id("lutto"), b -> b.persistent(Lutto.Data.CODEC));
@@ -91,6 +94,7 @@ public final class EventsFeature implements ModInitializer {
 		Partite.register();
 		Campagna.register();
 		Dibattito.register();
+		Mamma.register();
 		it.trapanimafia.dialogue.DialogueOptions.register(new Rioni());
 		SceneOptions.register();
 		NewsDesk.addSpecial(day -> switch (it.trapanimafia.core.CityWeather.of(day)) {

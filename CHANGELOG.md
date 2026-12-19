@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **Il telefono che risponde**: il 112 manda una pattuglia; lo Sportello antiracket un volontario che raggiunge chi chiama e porta la bottega vicina nel comitato; la mamma chiama la domenica, pranzo alle due con il conto alla rovescia.
 - **Il dibattito**: il segnalante all'ANAC e la riservatezza delle fonti, la pagina «A confronto» su ergastolo ostativo e 41-bis, la Commissione parlamentare antimafia in Prefettura.
 - **Il latitante immaginario**: un capo inventato sfugge al mandato, tre favoreggiatori da scoprire con i vicini, il casolare, la cattura sobria, il 41-bis.
 - **Parti civili e Corte d'Assise**: il risarcimento della condanna riapre i lavori di un bene confiscato abbandonato; i reati più gravi davanti ai giudici popolari. **Il testimone di giustizia con la scorta**: chi resta tiene la bottega aperta, con due agenti alla porta per un ciclo.

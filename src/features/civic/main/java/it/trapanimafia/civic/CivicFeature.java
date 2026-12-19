@@ -351,6 +351,7 @@ public final class CivicFeature implements ModInitializer {
 		DialogueOptions.register(new Patrimonio());
 		Targhe.register();
 		Scorta.register();
+		Sportello.register();
 		// the damages of the trials (phase 13 [7]): the Comune spends them on the works of a confiscated building left to decay
 		it.trapanimafia.core.Risarcimenti.paid = (cents, day) -> {
 			MinecraftServer server = server();

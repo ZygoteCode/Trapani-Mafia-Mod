@@ -50,3 +50,13 @@ Toccando un contatto parte la chiamata: squilla per un paio di secondi, poi il c
 ## Non ancora implementato
 
 Chiamate in uscita dei cittadini verso il giocatore, gruppi, inviti e appuntamenti in agenda, fotocamera, banca con bonifici, modello 3D animato in mano.
+
+## I numeri utili e la mamma (v0.11.0, fase 16)
+
+Al primo ingresso in città il telefono ha già due numeri: **112 · Numero unico di emergenza** e **Sportello Antiracket**. Chiamarli non fa sentire una voce registrata: chi risponde fa succedere qualcosa (`core/Numeri`, mappa numero → risposta, riempita dalle feature che possono rispondere; `PhoneCalls` la consulta prima dei contatti normali).
+
+- **112** (justice): la centrale prende la posizione e manda la pattuglia più vicina (`PatrolDirector.request`), come la richiesta dalla centrale.
+- **Sportello Antiracket** (civic, `Sportello`): un volontario di «Spalla a Spalla», un pensionato tra i 60 e gli 80 anni fuori dalle organizzazioni, il più vicino entro 600 blocchi, cammina fino al punto della chiamata (un impegno nel programma del giorno, per un'ora e mezza di gioco). Quando arriva a meno di otto blocchi da chi ha chiamato si presenta; se lì vicino (20 blocchi) c'è una bottega con qualcuno al banco che non è nel comitato contro il pizzo, ci parlano insieme e la bottega entra nel comitato. Chi se n'è andato riceve un «è passato ma non l'ha trovata».
+
+**La mamma** (events, `Mamma`): ogni giocatore ha una madre in città, scelta una volta per sempre tra le donne dai 50 ai 75 anni casalinghe o in pensione e fuori dalle organizzazioni (dall'hash del giocatore e di lei), e nel telefono come «Mamma» (si può chiamare come ogni contatto). La domenica alle 10:30, se il giocatore è entro 700 blocchi e non è in un procedimento, chiama: pranzo alle due a casa sua, con la via. Una barra in alto si consuma fino alle 14 e diventa rossa dopo; chi arriva alla porta in tempo mangia (fame piena), porta via le busiate al pesto e tre cannoli e lei gli vuole più bene (+5); chi arriva entro le 15:30 mangia freddo (+2); chi non arriva riceve il messaggio «T'aspittavu» (−2).
+
