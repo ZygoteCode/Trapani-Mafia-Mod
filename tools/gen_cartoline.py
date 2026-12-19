@@ -360,15 +360,44 @@ def paese(name, coastal, sign, seed):
             for x in range(110, 236, 14):
                 draw.rectangle((x, y, x + 11, y + 6), fill=(242, 240, 232))
     elif sign == "selinunte":
+        # the hill of the temples above the beach, sand and dry grass under the columns
+        draw.polygon([(132, 108), (140, 99), (232, 99), (244, 108)], fill=(206, 186, 140))
+        draw.rectangle((132, 104, 244, 110), fill=(190, 170, 124))
         for k in range(6):
             h = rnd.randint(16, 30)
             draw.rectangle((150 + k * 12, 100 - h, 156 + k * 12, 100), fill=(220, 196, 150))
         draw.rectangle((146, 100, 224, 104), fill=(200, 176, 132))
     elif sign == "dammusi":
+        # the black lava shore, the terraces, the white domes on the dark stone
+        draw.polygon([(126, 112), (138, 96), (250, 92), (256, 112)], fill=(58, 54, 52))
         for k in range(4):
-            x = 140 + k * 26
-            draw.rectangle((x, 90, x + 20, 104), fill=(70, 64, 60))
-            draw.ellipse((x, 82, x + 20, 98), fill=(244, 242, 234))
+            x = 142 + k * 26
+            draw.rectangle((x, 86, x + 20, 100), fill=(84, 78, 72))
+            draw.rectangle((x + 8, 92, x + 12, 100), fill=(40, 36, 34))
+            draw.ellipse((x + 1, 79, x + 19, 93), fill=(244, 242, 234))
+    elif sign == "castello":
+        # the castle above the town: a square keep with its battlements and a round tower
+        cx = min(tx + 70, 200)
+        draw.rectangle((cx, ground - 40, cx + 22, ground - 6), fill=(196, 174, 136))
+        for k in range(5):
+            draw.rectangle((cx + k * 5, ground - 44, cx + k * 5 + 2, ground - 40), fill=(196, 174, 136))
+        draw.rectangle((cx + 22, ground - 30, cx + 34, ground - 6), fill=(186, 164, 126))
+        draw.ellipse((cx + 30, ground - 38, cx + 44, ground - 26), fill=(204, 182, 144))
+        draw.rectangle((cx + 30, ground - 32, cx + 44, ground - 6), fill=(204, 182, 144))
+        for k in range(3):
+            draw.rectangle((cx + 31 + k * 5, ground - 41, cx + 33 + k * 5, ground - 36), fill=(204, 182, 144))
+        draw.rectangle((cx + 8, ground - 30, cx + 11, ground - 25), fill=(70, 58, 46))
+        draw.rectangle((cx + 35, ground - 24, cx + 38, ground - 20), fill=(70, 58, 46))
+    elif sign == "ruderi":
+        # the old town left after the earthquake of 1968: walls without roofs on the hill, grass in the rooms
+        for k in range(9):
+            x = 150 + k * 10 + rnd.randint(-2, 2)
+            h = rnd.randint(6, 18)
+            base = ground - 10 - (k % 3) * 3
+            draw.rectangle((x, base - h, x + 7, base), fill=(206, 200, 186))
+            draw.rectangle((x + 2, base - h + 3, x + 4, base - h + 6), fill=(150, 150, 140))
+            if k % 2 == 0:
+                draw.polygon([(x, base - h), (x + 7, base - h), (x + 7, base - h + 4)], fill=(138, 150, 98))
     words(img, "Saluti da " + name if len(name) < 20 else name, size=17 if len(name) < 14 else 14)
     frame(img)
     return img

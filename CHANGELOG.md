@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **La provincia a tappe**: le pagine dei 24 comuni nell'app Provincia, con fonti, e diciassette viaggi in corriera, treno o traghetto con la cartolina dipinta del paese (castelli, ruderi del 1968, il Cretto, Segesta, Selinunte, i dammusi).
 - **Sorveglianza, white list, relazione della DIA**: la firma ogni quattro giorni per due cicli dopo la condanna definitiva; l'impresa del giocatore nella white list della Prefettura; ogni quattordici giorni la relazione della DIA con i numeri del mondo.
 - **La pena che rieduca**: in cella il leggio della biblioteca (liberazione anticipata), il telaio del laboratorio (turni pagati), i giorni di colloquio. La Memoria pronta a mostrare le cronologie giudiziarie.
 - **Le fasi dell'indagine e i ruoli**: la striscia delle sei fasi sulla bacheca, il decreto di intercettazione come carta con scadenza, la DDA di Palermo per i colpevoli affiliati; GIP, pubblico ministero, catturandi, ROS, Cacciatori, polizia penitenziaria alla Casa circondariale, cancellieri e funzionari della Prefettura.

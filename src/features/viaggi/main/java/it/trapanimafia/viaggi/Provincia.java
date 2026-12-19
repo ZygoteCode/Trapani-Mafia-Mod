@@ -45,6 +45,23 @@ public final class Provincia {
 	/** The comuni beyond the map, from the pages of the studies (assets/trapani_mafia/memoria/provincia_*.json). */
 	public static final Map<String, Meta> TRIPS = Map.ofEntries(
 			// TRIPS-BEGIN
+			Map.entry("buseto_palizzolo", new Meta("Buseto Palizzolo", "bus", 40)),
+			Map.entry("san_vito_lo_capo", new Meta("San Vito Lo Capo", "bus", 85)),
+			Map.entry("alcamo", new Meta("Alcamo", "bus", 55)),
+			Map.entry("castellammare_del_golfo", new Meta("Castellammare del Golfo", "bus", 56)),
+			Map.entry("calatafimi_segesta", new Meta("Calatafimi-Segesta", "bus", 43)),
+			Map.entry("vita", new Meta("Vita", "bus", 43)),
+			Map.entry("salemi", new Meta("Salemi", "bus", 50)),
+			Map.entry("gibellina", new Meta("Gibellina", "bus", 59)),
+			Map.entry("santa_ninfa", new Meta("Santa Ninfa", "bus", 66)),
+			Map.entry("partanna", new Meta("Partanna", "bus", 75)),
+			Map.entry("poggioreale", new Meta("Poggioreale", "bus", 75)),
+			Map.entry("salaparuta", new Meta("Salaparuta", "bus", 79)),
+			Map.entry("petrosino", new Meta("Petrosino", "train", 49)),
+			Map.entry("mazara_del_vallo", new Meta("Mazara del Vallo", "train", 60)),
+			Map.entry("campobello_di_mazara", new Meta("Campobello di Mazara", "train", 74)),
+			Map.entry("castelvetrano", new Meta("Castelvetrano", "train", 90)),
+			Map.entry("pantelleria", new Meta("Pantelleria", "ferry", 450))
 			// TRIPS-END
 	);
 
