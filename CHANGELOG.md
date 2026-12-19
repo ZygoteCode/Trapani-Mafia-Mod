@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **Il bilancio del Comune**: nell'app Comune le entrate e le uscite del mese, ricavate dal mondo, e il saldo.
 - **Il casco**: in motorino senza casco davanti a un agente, prima un avviso e poi la multa.
 - **Lo scambio sicuro**: `/trapani vendi <giocatore> <euro>` con la cosa in mano; soldi e cosa si spostano insieme.
 - **La centrale operativa**: i reati segnalati arrivano ai giocatori delle forze dell'ordine, con un caposquadra di turno.

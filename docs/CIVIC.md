@@ -145,3 +145,7 @@ Quando un giocatore non riesce a pagare l'affitto o la rata del mutuo (`RealEsta
 
 Quando un giocatore chiede la busta a un negoziante e c'è qualcun altro in città, la denuncia non parte più subito (`Paura`): la paura tiene il negoziante zitto per tre giorni, due se la radio di quartiere ha reso la città più coraggiosa (almeno 10 centesimi di coraggio) o se la bottega è già nel comitato, uno con entrambe. Un altro giocatore che entra e gli dice «Lei non è solo: l'associazione e la città sono con lei» lo fa denunciare subito (e guadagna la sua fiducia); poi il caso segue la strada di sempre (`Antiracket.open`). I tentativi delle organizzazioni per conto loro restano denunciati subito, come prima.
 
+## Il bilancio trasparente (v0.11.0, fase 16)
+
+L'app Comune mostra a tutti «Il bilancio del mese» (`Bilancio`), in scala di gioco e ricavato dal mondo com'è: entrate dai tributi locali (€ 9 per adulto), dai trasferimenti della Regione (€ 25.000) e dai risarcimenti pagati dai condannati come parte civile (dall'avvio del server); uscite per le diciassette linee di autobus, i beni confiscati aperti alla città (€ 1.200 l'uno), le feste e processioni del mese (€ 4.000 l'una), scuole e mense, manutenzione e, quando il Comune è sciolto, la gestione della commissione straordinaria. In fondo il saldo, in verde o in rosso.
+

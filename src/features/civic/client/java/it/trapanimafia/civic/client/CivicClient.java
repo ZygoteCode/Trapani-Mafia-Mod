@@ -79,6 +79,27 @@ public final class CivicClient implements ClientModInitializer {
 					y += 4;
 					continue;
 				}
+				if (c.phase().equals("bilancio")) {
+					y += 4;
+					y = wrap(g, font, net.minecraft.network.chat.Component.translatable("trapani_mafia.bilancio.titolo").withStyle(net.minecraft.ChatFormatting.BOLD), x, y, w, 0xFF20242B);
+					long total = 0;
+					for (String part : c.tallies().split(";")) {
+						String[] kv = part.split("=", 2);
+						if (kv.length < 2) {
+							continue;
+						}
+						long cents = Long.parseLong(kv[1]);
+						total += cents;
+						String amount = (cents >= 0 ? "+" : "−") + it.trapanimafia.economy.Money.format(Math.abs(cents));
+						g.text(font, amount, x + w - font.width(amount), y, cents >= 0 ? 0xFF2E7D4F : 0xFFA33A2B, false);
+						y = wrap(g, font, net.minecraft.network.chat.Component.translatable("trapani_mafia.bilancio." + kv[0]), x, y, w - font.width(amount) - 6, 0xFF4A5260);
+					}
+					String saldo = (total >= 0 ? "+" : "−") + it.trapanimafia.economy.Money.format(Math.abs(total));
+					g.text(font, saldo, x + w - font.width(saldo), y, total >= 0 ? 0xFF2E7D4F : 0xFFA33A2B, false);
+					y = wrap(g, font, net.minecraft.network.chat.Component.translatable("trapani_mafia.bilancio.saldo").withStyle(net.minecraft.ChatFormatting.BOLD), x, y, w - font.width(saldo) - 6, 0xFF20242B);
+					y += 2;
+					continue;
+				}
 				if (c.phase().equals("giovani")) {
 					if (!young) {
 						young = true;

@@ -213,6 +213,8 @@ public final class CivicFeature implements ModInitializer {
 		if (comune.dissolved(today)) {
 			open.add(0, new Call(-4, "", "commissione", Long.toString(comune.dissolvedUntil() - today), "", "", 0, 0));
 		}
+		// the budget of the month, for everyone to read (phase 16)
+		open.add(new Call(-5, "", "bilancio", Bilancio.tallies(p.level().getServer(), today), "", "", 0, 0));
 		java.util.Map<it.trapanimafia.residents.gen.Quartiere, Integer> services = Giovani.services(p.level().getServer(), today);
 		for (it.trapanimafia.residents.gen.Quartiere q : it.trapanimafia.residents.gen.Quartiere.values()) {
 			if (q.reach > 0) {
@@ -359,6 +361,7 @@ public final class CivicFeature implements ModInitializer {
 		Paura.register();
 		// the damages of the trials (phase 13 [7]): the Comune spends them on the works of a confiscated building left to decay
 		it.trapanimafia.core.Risarcimenti.paid = (cents, day) -> {
+			Bilancio.DAMAGES.addAndGet(cents);
 			MinecraftServer server = server();
 			if (server == null) {
 				return 0;
