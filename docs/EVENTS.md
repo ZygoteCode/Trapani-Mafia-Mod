@@ -221,3 +221,7 @@ A un ristoratore si può chiedere, prima delle otto di sera, «Mi tiene un tavol
 
 Ogni mattina dalle 7 due tubature si rompono sotto due vie del centro (scelte per giorno tra Via Torrearsa, il Corso, Via Garibaldi, Via Fardella, Via Staiti, Viale Regina Margherita e il Lungomare): spruzzi e acqua che scorre si vedono da vicino (`Guasti`). Chi passa a meno di cinque blocchi riceve «[Segnala al Comune]» (o `/trapani segnala`): la segnalazione vale +2 di stima della città, e due dei quattro operai del Comune ci vanno a piedi e la riparano entro un'ora. Quello che nessuno segnala lo aggiusta il turno di notte.
 
+## L'enigma del cùscusu (v0.11.0, fase 16)
+
+Una nonna di San Pietro (oltre i 75 anni, sempre la stessa) non dice a nessuno il segreto del suo cùscusu (`Enigma`), ma racconta che tre persone ne sanno un pezzo: la vicina di casa, che ne sente l'odore da quarant'anni (il brodo di scorfano), un pescivendolo qualsiasi (la cannella, un pizzico), il parroco che lo mangia a Pasqua (l'alloro, tolto prima di servire). I pezzi raccolti stanno nel profilo; con tutti e tre, alla nonna si può ripetere il segreto: una pentola di cùscusu (tre porzioni), la sua benedizione e un ricordo. Una volta per giocatore.
+

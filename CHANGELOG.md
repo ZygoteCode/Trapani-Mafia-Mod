@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **L'enigma del cùscusu**: il segreto della nonna di San Pietro, tre pezzi da tre persone.
 - **I dipendenti**: chi ha una bottega assume un disoccupato della città, che sta al banco; incassi più alti, lo stipendio ogni giorno.
 - **I mestieri a bottega**: apprendistato dal mastro, turni pagati, tre gradi con gli attrezzi numerati, il catalogo dei mestieri in un file di dati.
 - **La rimozione**: il mezzo lasciato un giorno in mezzo alla strada va in depositeria; si riprende pagando.
