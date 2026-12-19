@@ -1,0 +1,267 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/portone_dogana.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/dogana",
+    "particle": "trapani_mafia:block/arredi/dogana"
+  },
+  "elements": [
+    {
+      "name": "fianco_b_0",
+      "from": [
+        4.91,
+        0.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        3.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            3.625,
+            7.3863,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            13.3863,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            14,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            13.3863,
+            2
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fianco_b_1",
+      "from": [
+        4.2,
+        3.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        6.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            3.25,
+            7.475,
+            3.625
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            13.475,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            14,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            13.475,
+            2
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fianco_b_2",
+      "from": [
+        2.62,
+        6.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        9.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            2.875,
+            7.6725,
+            3.25
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            13.6725,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            14,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            13.6725,
+            2
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fianco_b_3",
+      "from": [
+        -0.34,
+        9.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        12.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            2.5,
+            8.0425,
+            2.875
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            14.0425,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            14,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            14.0425,
+            2
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fianco_b_4",
+      "from": [
+        -8.0,
+        12.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        15.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            2.125,
+            9,
+            2.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            15,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            14,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            15,
+            2
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

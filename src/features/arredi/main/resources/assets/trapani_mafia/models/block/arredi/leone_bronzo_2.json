@@ -1,0 +1,357 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/monumenti/leone_bronzo.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/bronzo_verde",
+    "particle": "trapani_mafia:block/arredi/bronzo_verde"
+  },
+  "elements": [
+    {
+      "name": "petto",
+      "from": [
+        0.0,
+        0.0,
+        2.6
+      ],
+      "to": [
+        10.0,
+        14.0,
+        13.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            5,
+            7
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            5.4,
+            7
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            5,
+            7
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            5.4,
+            7
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            5,
+            5.4
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            5,
+            5.4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "criniera",
+      "from": [
+        1.4,
+        7.0,
+        1.2
+      ],
+      "to": [
+        12.6,
+        24.0,
+        14.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            5.6,
+            8.5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            6.6,
+            8.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            5.6,
+            8.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            6.6,
+            8.5
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            5.6,
+            6.6
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            5.6,
+            6.6
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "ciuffo_1",
+      "from": [
+        12.0,
+        9.0,
+        3.0
+      ],
+      "to": [
+        13.6,
+        21.0,
+        12.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.8,
+            6
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            4.8,
+            6
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.8,
+            6
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            4.8,
+            6
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.8,
+            4.8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.8,
+            4.8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "ciuffo_2",
+      "from": [
+        -1.4,
+        9.0,
+        3.0
+      ],
+      "to": [
+        2.2,
+        20.0,
+        12.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            1.8,
+            5.5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            4.8,
+            5.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            1.8,
+            5.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            4.8,
+            5.5
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            1.8,
+            4.8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            1.8,
+            4.8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "ciuffo_3",
+      "from": [
+        3.0,
+        4.0,
+        0.4
+      ],
+      "to": [
+        11.0,
+        10.0,
+        3.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            4,
+            3
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            1.3,
+            3
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            4,
+            3
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1.3,
+            3
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            4,
+            1.3
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4,
+            1.3
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

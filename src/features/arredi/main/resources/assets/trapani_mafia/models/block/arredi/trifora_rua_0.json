@@ -1,0 +1,63 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/trifora_rua.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/rua_nova",
+    "particle": "trapani_mafia:block/arredi/rua_nova"
+  },
+  "elements": [
+    {
+      "name": "base_0",
+      "from": [
+        10.5,
+        10.0,
+        0.6
+      ],
+      "to": [
+        13.5,
+        13.0,
+        3.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.4,
+            2,
+            6.7,
+            2.375
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6.4,
+            2,
+            6.7,
+            2.375
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6.4,
+            2,
+            6.7,
+            2.375
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6.4,
+            2,
+            6.7,
+            2.375
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

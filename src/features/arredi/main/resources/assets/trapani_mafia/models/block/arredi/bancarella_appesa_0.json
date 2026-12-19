@@ -1,0 +1,79 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/mercato/bancarella_appesa.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/merce_appesa_abiti",
+    "1": "trapani_mafia:block/arredi/mercato",
+    "particle": "trapani_mafia:block/arredi/merce_appesa_abiti"
+  },
+  "elements": [
+    {
+      "name": "cavalletto_0",
+      "from": [
+        1.4,
+        0.0,
+        4.0
+      ],
+      "to": [
+        2.6,
+        10.4,
+        13.6
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            1.2,
+            2.6
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1.2,
+            2.6
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "telo_ovest",
+      "from": [
+        0.2,
+        0.8,
+        2.4
+      ],
+      "to": [
+        0.2,
+        11.0,
+        13.0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            8,
+            5.5,
+            12
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            5.5,
+            12
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"texture_size": [
+		32,
+		32
+	],
+	"textures": {
+		"0": "trapani_mafia:item/ventaglio_carta",
+		"particle": "trapani_mafia:item/ventaglio_carta"
+	},
+	"elements": [
+		{
+			"name": "stecco",
+			"from": [
+				7.5,
+				-2,
+				6.8
+			],
+			"to": [
+				8.5,
+				6,
+				7.4
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						0.5,
+						4
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						1,
+						0,
+						1.3,
+						4
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						0.5,
+						0,
+						1,
+						4
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						1.5,
+						0,
+						1.8,
+						4
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						0,
+						4,
+						0.5,
+						4.3
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						0.5,
+						4,
+						1,
+						4.3
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "cartone",
+			"from": [
+				3,
+				5,
+				6.9
+			],
+			"to": [
+				13,
+				15,
+				7.3
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						4.5,
+						5,
+						9.5
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						5,
+						4.5,
+						10,
+						9.5
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

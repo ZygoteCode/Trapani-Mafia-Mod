@@ -1,0 +1,210 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "trapani_mafia:block/arredi/colonnine",
+		"1": "trapani_mafia:block/arredi/strada",
+		"particle": "trapani_mafia:block/arredi/colonnine"
+	},
+	"elements": [
+		{
+			"name": "corpo",
+			"from": [
+				5,
+				0,
+				5.6
+			],
+			"to": [
+				11,
+				22.4,
+				10.4
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						4,
+						8
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						2,
+						4,
+						2.6,
+						8
+					],
+					"texture": "#1"
+				},
+				"south": {
+					"uv": [
+						2,
+						4,
+						2.75,
+						8
+					],
+					"texture": "#1"
+				},
+				"west": {
+					"uv": [
+						2,
+						4,
+						2.6,
+						8
+					],
+					"texture": "#1"
+				},
+				"up": {
+					"uv": [
+						2,
+						4,
+						2.75,
+						5.2
+					],
+					"texture": "#1"
+				},
+				"down": {
+					"uv": [
+						2,
+						4,
+						2.75,
+						5.2
+					],
+					"texture": "#1"
+				}
+			}
+		},
+		{
+			"name": "asta",
+			"from": [
+				7.6,
+				22.4,
+				7.6
+			],
+			"to": [
+				8.4,
+				24.6,
+				8.4
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						0.1,
+						0.55
+					],
+					"texture": "#1"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0.1,
+						0.55
+					],
+					"texture": "#1"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						0.1,
+						0.55
+					],
+					"texture": "#1"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0.1,
+						0.55
+					],
+					"texture": "#1"
+				}
+			}
+		},
+		{
+			"name": "pannello_solare",
+			"from": [
+				4,
+				24.4,
+				5
+			],
+			"to": [
+				12,
+				25,
+				11.6
+			],
+			"rotation": {
+				"angle": 18,
+				"axis": "x",
+				"origin": [
+					8,
+					24.6,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						1,
+						0.15
+					],
+					"texture": "#1"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0.825,
+						0.15
+					],
+					"texture": "#1"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						1,
+						0.15
+					],
+					"texture": "#1"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0.825,
+						0.15
+					],
+					"texture": "#1"
+				},
+				"up": {
+					"uv": [
+						8,
+						8,
+						9,
+						9.65
+					],
+					"texture": "#1"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						1,
+						1.65
+					],
+					"texture": "#1"
+				}
+			}
+		}
+	]
+}

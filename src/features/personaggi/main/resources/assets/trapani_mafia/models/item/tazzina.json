@@ -1,0 +1,412 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/personaggi/tazzina.bbmodel)",
+  "texture_size": [
+    32,
+    32
+  ],
+  "textures": {
+    "0": "trapani_mafia:item/tazzina",
+    "particle": "trapani_mafia:item/tazzina"
+  },
+  "elements": [
+    {
+      "name": "piattino",
+      "from": [
+        4.4,
+        1.8,
+        3.4
+      ],
+      "to": [
+        11.6,
+        2.6,
+        10.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            3.6,
+            0.4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            11.6,
+            0.4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            7.6,
+            0.4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            15.6,
+            0.4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0.5,
+            3.6,
+            4.1
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            4,
+            0.5,
+            7.6,
+            4.1
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "tazza",
+      "from": [
+        6,
+        2.6,
+        5
+      ],
+      "to": [
+        10,
+        6,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            4.5,
+            2,
+            6.2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.5,
+            6,
+            6.2
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            2,
+            4.5,
+            4,
+            6.2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6,
+            4.5,
+            8,
+            6.2
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            4.5,
+            10,
+            6.5
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            10,
+            4.5,
+            12,
+            6.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "manico",
+      "from": [
+        10,
+        3.2,
+        6.6
+      ],
+      "to": [
+        11.4,
+        5.2,
+        7.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            4.5,
+            12.7,
+            5.5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            14,
+            4.5,
+            14.35,
+            5.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            13,
+            4.5,
+            13.7,
+            5.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            14.5,
+            4.5,
+            14.85,
+            5.5
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            6.5,
+            0.7,
+            6.85
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            1,
+            6.5,
+            1.7,
+            6.85
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "cucchiaino",
+      "from": [
+        4.8,
+        2.6,
+        8.6
+      ],
+      "to": [
+        8.8,
+        2.9,
+        9.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            6.5,
+            4,
+            6.65
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6,
+            6.5,
+            6.4,
+            6.65
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            6.5,
+            6,
+            6.65
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6.5,
+            6.5,
+            6.9,
+            6.65
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            7,
+            6.5,
+            9,
+            6.9
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            9,
+            6.5,
+            11,
+            6.9
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        20,
+        -35,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.45,
+        0.45,
+        0.45
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        35,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        2
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        35,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        2
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -80,
+        20
+      ],
+      "translation": [
+        1.1,
+        3.2,
+        1.1
+      ],
+      "scale": [
+        0.62,
+        0.62,
+        0.62
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        -80,
+        20
+      ],
+      "translation": [
+        1.1,
+        3.2,
+        1.1
+      ],
+      "scale": [
+        0.62,
+        0.62,
+        0.62
+      ]
+    }
+  }
+}

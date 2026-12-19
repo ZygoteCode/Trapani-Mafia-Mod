@@ -1,0 +1,82 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/portale_milo.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/milo",
+    "particle": "trapani_mafia:block/arredi/milo"
+  },
+  "elements": [
+    {
+      "name": "listello_11",
+      "from": [
+        -1.888,
+        13.157,
+        -3.0
+      ],
+      "to": [
+        2.471,
+        14.757,
+        0.0
+      ],
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 69.23,
+        "origin": [
+          0.292,
+          13.957,
+          0.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            5.3333,
+            2,
+            5.6966,
+            2.2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            5.3333,
+            2,
+            5.5833,
+            2.2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            5.3333,
+            2,
+            5.5833,
+            2.2
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            5.3333,
+            2,
+            5.6966,
+            2.375
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            5.3333,
+            2,
+            5.6966,
+            2.375
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

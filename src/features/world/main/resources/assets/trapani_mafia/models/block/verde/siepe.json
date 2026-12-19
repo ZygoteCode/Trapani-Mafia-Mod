@@ -1,0 +1,194 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "trapani_mafia:block/verde/siepe",
+    "siepe": "trapani_mafia:block/verde/siepe",
+    "foglie": "trapani_mafia:block/verde/foglie_siepe"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        11,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            5,
+            16,
+            16
+          ],
+          "texture": "#siepe"
+        },
+        "south": {
+          "uv": [
+            0,
+            5,
+            16,
+            16
+          ],
+          "texture": "#siepe"
+        },
+        "east": {
+          "uv": [
+            0,
+            5,
+            16,
+            16
+          ],
+          "texture": "#siepe"
+        },
+        "west": {
+          "uv": [
+            0,
+            5,
+            16,
+            16
+          ],
+          "texture": "#siepe"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#siepe"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#siepe",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        11.7,
+        0
+      ],
+      "to": [
+        16,
+        11.7,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#foglie"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        -0.7
+      ],
+      "to": [
+        16,
+        11.7,
+        -0.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            4,
+            16,
+            16
+          ],
+          "texture": "#foglie"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        16.7
+      ],
+      "to": [
+        16,
+        11.7,
+        16.7
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            4,
+            16,
+            16
+          ],
+          "texture": "#foglie"
+        }
+      }
+    },
+    {
+      "from": [
+        -0.7,
+        0,
+        0
+      ],
+      "to": [
+        -0.7,
+        11.7,
+        16
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            4,
+            16,
+            16
+          ],
+          "texture": "#foglie"
+        }
+      }
+    },
+    {
+      "from": [
+        16.7,
+        0,
+        0
+      ],
+      "to": [
+        16.7,
+        11.7,
+        16
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            4,
+            16,
+            16
+          ],
+          "texture": "#foglie"
+        }
+      }
+    }
+  ]
+}

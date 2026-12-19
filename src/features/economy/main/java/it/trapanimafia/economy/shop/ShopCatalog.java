@@ -1,0 +1,123 @@
+package it.trapanimafia.economy.shop;
+
+import it.trapanimafia.world.city.CityEnums.PoiKind;
+
+import java.util.EnumMap;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * What each kind of real shop and each stall of the weekly market sells, at Trapani prices (euro cents) and with a daily stock.
+ * Item ids are registry ids, so the economy does not depend on the food feature's classes.
+ */
+public final class ShopCatalog {
+	public record Offer(String itemId, long priceCents, int dailyStock) {
+	}
+
+	private static final Map<PoiKind, List<Offer>> OFFERS = new EnumMap<>(PoiKind.class);
+	/** By the goods of the stall (Market.Stall): at the market everything costs a little less. */
+	private static final Map<String, List<Offer>> STALLS = new HashMap<>();
+
+	static {
+		List<Offer> bar = List.of(
+				new Offer("trapani_mafia:caffe", 120, 60), new Offer("trapani_mafia:arancina", 250, 24),
+				new Offer("trapani_mafia:cannolo", 250, 16), new Offer("trapani_mafia:cassatella", 200, 16),
+				new Offer("trapani_mafia:granita_mandorla", 300, 20), new Offer("trapani_mafia:granita_limone", 280, 20), new Offer("trapani_mafia:guantiera", 1400, 6));
+		OFFERS.put(PoiKind.BAR, bar);
+		OFFERS.put(PoiKind.CAFE, bar);
+		OFFERS.put(PoiKind.PUB, List.of(new Offer("trapani_mafia:caffe", 150, 30), new Offer("trapani_mafia:arancina", 300, 12)));
+		OFFERS.put(PoiKind.PASTRY, List.of(
+				new Offer("trapani_mafia:cannolo", 250, 30), new Offer("trapani_mafia:cassatella", 200, 30),
+				new Offer("trapani_mafia:granita_mandorla", 300, 20), new Offer("trapani_mafia:caffe", 120, 30), new Offer("trapani_mafia:guantiera", 1200, 14)));
+		OFFERS.put(PoiKind.ICE_CREAM, List.of(
+				new Offer("trapani_mafia:granita_mandorla", 300, 40), new Offer("trapani_mafia:granita_limone", 280, 40)));
+		OFFERS.put(PoiKind.BAKERY, List.of(
+				new Offer("trapani_mafia:pane_cunzato", 500, 16), new Offer("trapani_mafia:rianata", 350, 16),
+				new Offer("trapani_mafia:arancina", 250, 12), new Offer("minecraft:bread", 150, 40)));
+		List<Offer> restaurant = List.of(
+				new Offer("trapani_mafia:cuscus_pesce", 1400, 12), new Offer("trapani_mafia:busiate_pesto", 1000, 16),
+				new Offer("trapani_mafia:pane_cunzato", 600, 10), new Offer("trapani_mafia:caffe", 150, 30));
+		OFFERS.put(PoiKind.RESTAURANT, restaurant);
+		OFFERS.put(PoiKind.FAST_FOOD, List.of(new Offer("trapani_mafia:arancina", 250, 30), new Offer("trapani_mafia:pane_cunzato", 500, 12)));
+		OFFERS.put(PoiKind.FISHMONGER, List.of(new Offer("minecraft:cod", 700, 20), new Offer("minecraft:salmon", 900, 12)));
+		List<Offer> grocery = List.of(new Offer("minecraft:bread", 150, 30), new Offer("minecraft:apple", 60, 40),
+				new Offer("minecraft:carrot", 40, 40), new Offer("trapani_mafia:semola", 180, 30), new Offer("trapani_mafia:busiate", 220, 30), new Offer("trapani_mafia:caffe_macinato", 380, 16),
+				new Offer("minecraft:sugar", 60, 40));
+		OFFERS.put(PoiKind.SUPERMARKET, grocery);
+		OFFERS.put(PoiKind.CONVENIENCE, grocery);
+		OFFERS.put(PoiKind.GREENGROCER, List.of(new Offer("minecraft:apple", 60, 40), new Offer("minecraft:carrot", 40, 40),
+				new Offer("minecraft:melon_slice", 50, 40), new Offer("trapani_mafia:pomodori", 70, 50), new Offer("trapani_mafia:mandorle", 90, 40), new Offer("trapani_mafia:aglio_nubia", 550, 10), new Offer("trapani_mafia:basilico", 60, 30)));
+		OFFERS.put(PoiKind.CAR_DEALER, List.of(new Offer("trapani_mafia:chiavi_utilitaria", 350_000, 2),
+				new Offer("trapani_mafia:chiavi_motocarro", 180_000, 2), new Offer("trapani_mafia:chiavi_motorino", 90_000, 3)));
+		OFFERS.put(PoiKind.BICYCLE, List.of(new Offer("trapani_mafia:chiavi_motorino", 95_000, 2)));
+		OFFERS.put(PoiKind.MARKETPLACE, List.of(new Offer("minecraft:cod", 650, 30), new Offer("minecraft:apple", 50, 40)));
+		OFFERS.put(PoiKind.DELI, List.of(new Offer("trapani_mafia:pecorino", 450, 20), new Offer("trapani_mafia:olive_condite", 300, 20),
+				new Offer("trapani_mafia:aglio_nubia", 600, 10), new Offer("trapani_mafia:sale_trapani", 250, 24), new Offer("trapani_mafia:ricotta", 320, 14), new Offer("trapani_mafia:busiate", 240, 20)));
+		OFFERS.put(PoiKind.CLOTHES, List.of(new Offer("minecraft:leather_chestplate", 6900, 6), new Offer("minecraft:leather_leggings", 4900, 6),
+				new Offer("trapani_mafia:coppola", 3500, 6), new Offer("trapani_mafia:ventaglio", 900, 10)));
+		OFFERS.put(PoiKind.SHOES, List.of(new Offer("minecraft:leather_boots", 5500, 12)));
+		OFFERS.put(PoiKind.HARDWARE, List.of(new Offer("minecraft:bucket", 900, 12), new Offer("minecraft:lantern", 1800, 10), new Offer("minecraft:shears", 1200, 8),
+				new Offer("minecraft:flower_pot", 400, 20), new Offer("minecraft:ladder", 1500, 12)));
+		OFFERS.put(PoiKind.GIFT, List.of(new Offer("trapani_mafia:pupo", 2500, 8), new Offer("trapani_mafia:strummula", 600, 12), new Offer("trapani_mafia:coffa", 2200, 6),
+				new Offer("trapani_mafia:sale_trapani", 350, 24)));
+		OFFERS.put(PoiKind.FLORIST, List.of(new Offer("minecraft:rose_bush", 500, 12), new Offer("minecraft:sunflower", 400, 12), new Offer("minecraft:poppy", 150, 30),
+				new Offer("minecraft:cornflower", 150, 30)));
+		OFFERS.put(PoiKind.BOOKS, List.of(new Offer("minecraft:book", 1400, 20), new Offer("minecraft:writable_book", 700, 12), new Offer("minecraft:paper", 20, 60)));
+		OFFERS.put(PoiKind.NEWSAGENT, List.of(new Offer("trapani_mafia:giornale", 150, 40)));
+		OFFERS.put(PoiKind.TOBACCO, List.of(new Offer("trapani_mafia:giornale", 150, 20), new Offer("trapani_mafia:calia_simenza", 250, 20), new Offer("minecraft:paper", 20, 40)));
+		OFFERS.put(PoiKind.BUTCHER, List.of(new Offer("minecraft:beef", 1200, 16), new Offer("minecraft:porkchop", 800, 16), new Offer("minecraft:chicken", 600, 20), new Offer("minecraft:mutton", 1000, 10)));
+		OFFERS.put(PoiKind.WINE, List.of(new Offer("trapani_mafia:olive_condite", 320, 16), new Offer("trapani_mafia:pecorino", 480, 12), new Offer("trapani_mafia:sale_trapani", 250, 24)));
+
+		List<Offer> fruit = List.of(new Offer("minecraft:apple", 40, 60), new Offer("minecraft:melon_slice", 35, 60), new Offer("trapani_mafia:ficodindia", 80, 50));
+		STALLS.put("frutta", fruit);
+		STALLS.put("verdura", List.of(new Offer("minecraft:carrot", 30, 60), new Offer("minecraft:potato", 30, 60), new Offer("minecraft:beetroot", 40, 40),
+				new Offer("trapani_mafia:aglio_nubia", 500, 16), new Offer("trapani_mafia:pomodori", 55, 60), new Offer("trapani_mafia:mandorle", 75, 40)));
+		STALLS.put("formaggi", List.of(new Offer("trapani_mafia:pecorino", 380, 30), new Offer("trapani_mafia:ricotta", 280, 24), new Offer("minecraft:egg", 35, 40)));
+		STALLS.put("olive", List.of(new Offer("trapani_mafia:olive_condite", 250, 40), new Offer("trapani_mafia:sale_trapani", 200, 30), new Offer("trapani_mafia:aglio_nubia", 500, 12)));
+		STALLS.put("dolciumi", List.of(new Offer("trapani_mafia:calia_simenza", 250, 50), new Offer("trapani_mafia:torrone", 350, 30), new Offer("trapani_mafia:cassatella", 180, 20)));
+		// from the lands taken from the organisations, worked by a cooperative: the same price as everybody else's, and it tastes better
+		STALLS.put("cooperativa", List.of(new Offer("trapani_mafia:busiate", 220, 40), new Offer("trapani_mafia:semola", 180, 40), new Offer("trapani_mafia:olive_condite", 280, 30), new Offer("trapani_mafia:mandorle", 85, 40),
+				new Offer("trapani_mafia:pomodori", 60, 40), new Offer("minecraft:honey_bottle", 650, 12), new Offer("trapani_mafia:basilico", 50, 30)));
+		STALLS.put("calia", List.of(new Offer("trapani_mafia:calia_simenza", 300, 80), new Offer("trapani_mafia:torrone", 400, 40)));
+		STALLS.put("pesce", List.of(new Offer("minecraft:cod", 600, 30), new Offer("minecraft:salmon", 800, 16), new Offer("trapani_mafia:sgombro", 400, 30)));
+		// straight from the boat: less than at the market
+		STALLS.put("pescato", List.of(new Offer("trapani_mafia:sgombro", 300, 40), new Offer("minecraft:cod", 480, 30), new Offer("minecraft:salmon", 680, 12)));
+		STALLS.put("abiti", List.of(new Offer("minecraft:leather_chestplate", 3900, 10), new Offer("minecraft:leather_leggings", 2500, 10), new Offer("trapani_mafia:coppola", 1500, 12),
+				new Offer("trapani_mafia:ventaglio", 500, 20)));
+		STALLS.put("scarpe", List.of(new Offer("minecraft:leather_boots", 2500, 24)));
+		STALLS.put("borse", List.of(new Offer("trapani_mafia:coffa", 1500, 12), new Offer("minecraft:bundle", 1200, 12)));
+		STALLS.put("stoffe", List.of(new Offer("minecraft:white_wool", 300, 32), new Offer("minecraft:red_wool", 300, 32), new Offer("minecraft:blue_wool", 300, 32),
+				new Offer("minecraft:white_carpet", 250, 32)));
+		STALLS.put("casalinghi", List.of(new Offer("minecraft:bucket", 500, 16), new Offer("minecraft:bowl", 150, 40), new Offer("minecraft:flower_pot", 250, 24),
+				new Offer("minecraft:lantern", 1200, 12), new Offer("minecraft:shears", 700, 10)));
+		// what one takes home: salt, a puppet, a fan, the sweets that keep, a painted tile
+		STALLS.put("souvenir", List.of(new Offer("trapani_mafia:sale_trapani", 350, 40), new Offer("trapani_mafia:pupo", 2200, 10), new Offer("trapani_mafia:ventaglio", 700, 20), new Offer("trapani_mafia:torrone", 450, 30),
+				new Offer("trapani_mafia:maiolica_scacchi", 900, 24), new Offer("trapani_mafia:coppola", 1800, 12)));
+		STALLS.put("giocattoli", List.of(new Offer("trapani_mafia:pallone", 300, 24), new Offer("trapani_mafia:strummula", 400, 20), new Offer("trapani_mafia:pupo", 1800, 10)));
+	}
+
+	private ShopCatalog() {
+	}
+
+	public static List<Offer> offers(PoiKind kind) {
+		return OFFERS.getOrDefault(kind, List.of());
+	}
+
+	public static boolean sells(PoiKind kind) {
+		return OFFERS.containsKey(kind);
+	}
+
+	/** What a stall of the market, or of a feast, sells. */
+	public static List<Offer> stall(String goods) {
+		return STALLS.getOrDefault(goods, List.of());
+	}
+
+	/** Everything that is for sale somewhere. */
+	public static java.util.Set<String> everything() {
+		java.util.Set<String> out = new java.util.TreeSet<>();
+		OFFERS.values().forEach(l -> l.forEach(o -> out.add(o.itemId())));
+		STALLS.values().forEach(l -> l.forEach(o -> out.add(o.itemId())));
+		return out;
+	}
+}

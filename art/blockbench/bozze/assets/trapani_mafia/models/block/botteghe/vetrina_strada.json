@@ -1,0 +1,251 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "0": "trapani_mafia:block/arredi/vetrina",
+  "1": "trapani_mafia:block/arredi/vetri",
+  "2": "trapani_mafia:block/arredi/merce_libri",
+  "particle": "trapani_mafia:block/arredi/vetrina"
+ },
+ "elements": [
+  {
+   "name": "zoccolo",
+   "from": [
+    0,
+    0,
+    3
+   ],
+   "to": [
+    16,
+    5,
+    12
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.0,
+      0.0,
+      8.0,
+      1.25
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      4.0,
+      0.0,
+      8.0,
+      1.25
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      0.0,
+      10.6667,
+      8.0,
+      13.6667
+     ],
+     "texture": "#2"
+    }
+   }
+  },
+  {
+   "name": "telaio",
+   "from": [
+    0,
+    5,
+    5
+   ],
+   "to": [
+    16,
+    40,
+    5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      4.0,
+      4.0,
+      12.75
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      4.0,
+      4.0,
+      12.75
+     ],
+     "texture": "#0"
+    }
+   }
+  },
+  {
+   "name": "vetro",
+   "from": [
+    0,
+    5,
+    5.6
+   ],
+   "to": [
+    16,
+    40,
+    5.6
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      12.0
+     ],
+     "texture": "#1"
+    }
+   }
+  },
+  {
+   "name": "merce_avanti",
+   "from": [
+    0,
+    5,
+    7
+   ],
+   "to": [
+    16,
+    21,
+    7
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      5.3333,
+      8.0,
+      10.6667
+     ],
+     "texture": "#2"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      5.3333,
+      8.0,
+      10.6667
+     ],
+     "texture": "#2"
+    }
+   }
+  },
+  {
+   "name": "merce_dietro",
+   "from": [
+    0,
+    5,
+    10
+   ],
+   "to": [
+    16,
+    21,
+    10
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      8.0,
+      5.3333
+     ],
+     "texture": "#2"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      0.0,
+      8.0,
+      5.3333
+     ],
+     "texture": "#2"
+    }
+   }
+  },
+  {
+   "name": "tenda",
+   "from": [
+    0,
+    5,
+    11.6
+   ],
+   "to": [
+    16,
+    40,
+    11.6
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      8.0,
+      0.0,
+      16.0,
+      11.6667
+     ],
+     "texture": "#2"
+    },
+    "south": {
+     "uv": [
+      8.0,
+      0.0,
+      16.0,
+      11.6667
+     ],
+     "texture": "#2"
+    }
+   }
+  },
+  {
+   "name": "fascione",
+   "from": [
+    0,
+    40,
+    2.4
+   ],
+   "to": [
+    16,
+    48,
+    7
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      8.0,
+      0.0,
+      12.0,
+      4.0
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      2.0
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      1.15
+     ],
+     "texture": "#0"
+    }
+   }
+  }
+ ]
+}

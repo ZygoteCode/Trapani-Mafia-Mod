@@ -1,0 +1,261 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "trapani_mafia:block/arredi/telo_lido_blu",
+		"1": "trapani_mafia:block/arredi/lido",
+		"particle": "trapani_mafia:block/arredi/telo_lido_blu"
+	},
+	"elements": [
+		{
+			"name": "palo",
+			"from": [
+				7.4,
+				0,
+				7.4
+			],
+			"to": [
+				8.6,
+				39.4,
+				8.6
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						0.15,
+						4
+					],
+					"texture": "#1"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0.15,
+						4
+					],
+					"texture": "#1"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						0.15,
+						4
+					],
+					"texture": "#1"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0.15,
+						4
+					],
+					"texture": "#1"
+				}
+			}
+		},
+		{
+			"name": "punta",
+			"from": [
+				7,
+				39.4,
+				7
+			],
+			"to": [
+				9,
+				40.6,
+				9
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8.25,
+						11,
+						8.75,
+						11.4
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						8.25,
+						11,
+						8.75,
+						11.4
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						8.25,
+						11,
+						8.75,
+						11.4
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						8.25,
+						11,
+						8.75,
+						11.4
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						8.25,
+						11,
+						8.75,
+						11.6667
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "rotolo",
+			"from": [
+				6.4,
+				18,
+				6.4
+			],
+			"to": [
+				9.6,
+				38,
+				9.6
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0,
+						12,
+						10.6667
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						8,
+						0,
+						12,
+						10.6667
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						8,
+						0,
+						12,
+						10.6667
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						8,
+						0,
+						12,
+						10.6667
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						8.25,
+						11,
+						9.05,
+						12.0667
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						8.25,
+						11,
+						9.05,
+						12.0667
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "legaccio",
+			"from": [
+				6.2,
+				26,
+				6.2
+			],
+			"to": [
+				9.8,
+				27,
+				9.8
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						0,
+						6.45,
+						0.25
+					],
+					"texture": "#1"
+				},
+				"east": {
+					"uv": [
+						6,
+						0,
+						6.45,
+						0.25
+					],
+					"texture": "#1"
+				},
+				"south": {
+					"uv": [
+						6,
+						0,
+						6.45,
+						0.25
+					],
+					"texture": "#1"
+				},
+				"west": {
+					"uv": [
+						6,
+						0,
+						6.45,
+						0.25
+					],
+					"texture": "#1"
+				},
+				"up": {
+					"uv": [
+						6,
+						0,
+						6.45,
+						0.9
+					],
+					"texture": "#1"
+				},
+				"down": {
+					"uv": [
+						6,
+						0,
+						6.45,
+						0.9
+					],
+					"texture": "#1"
+				}
+			}
+		}
+	]
+}

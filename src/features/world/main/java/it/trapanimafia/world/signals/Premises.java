@@ -1,0 +1,216 @@
+package it.trapanimafia.world.signals;
+
+import it.trapanimafia.world.CityIndex;
+import it.trapanimafia.world.CityRepository;
+import it.trapanimafia.world.CityTerrain;
+import it.trapanimafia.world.city.CityData;
+import it.trapanimafia.world.city.CityEnums.PoiKind;
+import it.trapanimafia.world.city.CityFeatures.Building;
+import it.trapanimafia.world.city.CityFeatures.Lot;
+import it.trapanimafia.world.city.CityFeatures.Poi;
+import it.trapanimafia.world.gen.Facades;
+import it.trapanimafia.world.gen.House;
+import it.trapanimafia.world.gen.Houses;
+import it.trapanimafia.world.gen.OurPlaces;
+import it.trapanimafia.world.gen.interior.Chiesa;
+import it.trapanimafia.world.gen.interior.Interior;
+import it.trapanimafia.world.gen.monument.Column;
+import it.trapanimafia.world.gen.monument.Monument;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.Executor;
+
+/**
+ * The insides of the businesses, of the offices and of the churches for whoever works, buys or sits there: where one stands behind
+ * the counter, the chairs, the benches, on the ground floor. Read from the same plans the generator builds ({@link House},
+ * {@link Chiesa}, {@link Monument}), so without looking at the world. A plan of a large building takes some tenths of a second: it
+ * is made aside, and whoever asks meanwhile is told to come back.
+ */
+public final class Premises {
+	/** A place to stand, or to sit: the cell of the feet or of the chair, and the way one looks (0 north, 1 east, 2 south, 3 west). */
+	public record Spot(int x, int y, int z, int way, boolean seat) {
+		public float yaw() {
+			return way * 90f - 180f;
+		}
+
+		/** One step ahead. */
+		public int dx() {
+			return way == 1 ? 1 : way == 3 ? -1 : 0;
+		}
+
+		public int dz() {
+			return way == 2 ? 1 : way == 0 ? -1 : 0;
+		}
+	}
+
+	/** One of those places of OpenStreetMap: who serves stands at its posts, who comes stands or sits at the others. */
+	public record Place(long ref, List<Spot> posts, List<Spot> guests) {
+		public boolean empty() {
+			return posts.isEmpty() && guests.isEmpty();
+		}
+	}
+
+	public static final Place NOWHERE = new Place(0, List.of(), List.of());
+	/** A church has more benches than there are citizens about. */
+	private static final int MOST = 120;
+
+	/** What stands at a point of the map: the building, the lot (-1 to look for the nearest door), whether it is a church. */
+	private record Where(long ref, int building, int lot, int x, int z, boolean worship) {
+	}
+
+	private record Known(CityData data, Map<Long, Where> byColumn, ConcurrentHashMap<Long, CompletableFuture<Place>> places) {
+	}
+
+	private static volatile Known known;
+	/** Gatherings in the open that come and go: the market of a Thursday, the square of a concert, the chairs before a door. */
+	@FunctionalInterface
+	public interface Gathering {
+		/** Who is at the gathering known by the column (x, z) now, or null when that is none of its points. */
+		Place at(int x, int z);
+	}
+
+	private static final List<Gathering> OPEN = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+	private Premises() {
+	}
+
+	public static void open(Gathering gathering) {
+		OPEN.add(gathering);
+	}
+
+	/** The gathering in the open whose point is the column (x, z), or null: one sees it from afar, and walks through it. */
+	public static Place gathering(int x, int z) {
+		for (Gathering g : OPEN) {
+			Place p = g.at(x, z);
+			if (p != null) {
+				return p;
+			}
+		}
+		return null;
+	}
+
+	private static long key(int x, int z) {
+		return (long) x << 32 | z & 0xFFFFFFFFL;
+	}
+
+	private static Where where(Poi p) {
+		return new Where(p.osmRef(), p.building(), -1, p.blockX(), p.blockZ(), p.kind() == PoiKind.PLACE_OF_WORSHIP);
+	}
+
+	private static Known known(CityData data, CityIndex index) {
+		Known k = known;
+		if (k == null || k.data != data) {
+			Map<Long, Poi> first = new HashMap<>();
+			for (Poi p : data.pois()) {
+				if (p.building() >= 0) {
+					first.merge(key(p.blockX(), p.blockZ()), p, (a, b) -> a.name() >= 0 || b.name() < 0 ? a : b);
+				}
+			}
+			Map<Long, Where> by = new HashMap<>();
+			first.forEach((column, p) -> by.put(column, where(p)));
+			// the places of the game are known by their door
+			for (OurPlaces.Place o : OurPlaces.all(data, index)) {
+				by.put(key(o.doorX(), o.doorZ()), new Where(0, o.building(), o.lot(), o.doorX(), o.doorZ(), false));
+			}
+			k = new Known(data, by, new ConcurrentHashMap<>());
+			known = k;
+		}
+		return k;
+	}
+
+	/**
+	 * The inside of the place whose point on the map is the column (x, z): {@link #NOWHERE} where there is none, null while it is
+	 * being worked out.
+	 */
+	public static Place at(int x, int z, Executor aside) {
+		Place gathering = gathering(x, z);
+		if (gathering != null) {
+			return gathering;
+		}
+		CityRepository.Loaded city = CityRepository.get();
+		if (city == null) {
+			return NOWHERE;
+		}
+		Known k = known(city.data(), city.index());
+		Where at = k.byColumn.get(key(x, z));
+		if (at == null) {
+			return NOWHERE;
+		}
+		CompletableFuture<Place> place = k.places.computeIfAbsent(key(x, z), n -> CompletableFuture.supplyAsync(() -> plan(city.data(), city.index(), at), aside)
+				.exceptionally(error -> {
+					it.trapanimafia.TrapaniMafiaMod.LOGGER.error("L'interno di {} non si legge", at, error);
+					return NOWHERE;
+				}));
+		return place.isDone() ? place.join() : null;
+	}
+
+	/** Reads the plans: pure, whatever the thread. */
+	public static Place plan(CityData data, CityIndex index, Poi poi) {
+		return plan(data, index, where(poi));
+	}
+
+	private static Place plan(CityData data, CityIndex index, Where at) {
+		int b = at.building;
+		if (b < 0) {
+			return NOWHERE;
+		}
+		Building bd = data.buildings().get(b);
+		List<Spot> posts = new ArrayList<>(), guests = new ArrayList<>();
+		Monument monument = Monument.ofBuilding(data, b);
+		if (monument != null) {
+			int y = monument.level(data, index) + 1;
+			if (at.worship) {
+				benches(monument, y, guests);
+			}
+			monument.posts().forEach(p -> posts.add(new Spot(p[0], y, p[1], p[2], false)));
+			monument.guests().forEach(p -> guests.add(new Spot(p[0], y, p[1], p[2], p[3] == 1)));
+		} else if (Facades.grammar(bd.kind())) {
+			Lot door = at.lot >= 0 ? bd.lots().get(at.lot) : Houses.nearestDoor(bd, at.x, at.z);
+			if (door == null) {
+				return NOWHERE;
+			}
+			int li = bd.lots().indexOf(door), y = CityTerrain.lotY(data, index, b, li) + 1;
+			for (Interior in : Houses.of(data, index, b).lot(li).inside()) {
+				if (in.trade != null) {
+					add(posts, in.posts, y, false);
+					add(guests, in.customers, y, true);
+				}
+			}
+		} else if (bd.kind().isReligious()) {
+			Chiesa church = Houses.church(data, index, b);
+			int y = CityTerrain.lotY(data, index, b, 0) + 1;
+			for (int[] s : church == null ? List.<int[]>of() : church.seats()) {
+				guests.add(new Spot(s[0], y, s[1], s[2], true));
+			}
+		}
+		return new Place(at.ref, List.copyOf(posts), List.copyOf(guests.size() > MOST ? guests.subList(0, MOST) : guests));
+	}
+
+	private static void add(List<Spot> out, List<int[]> places, int y, boolean seats) {
+		for (int[] p : places) {
+			int row = seats ? p[4] : p[3];
+			if (row == 0) {
+				out.add(new Spot(p[0], y, p[1], p[2], seats && p[3] == 1));
+			}
+		}
+	}
+
+	/** The benches of a church built by hand: they are blocks of its plan. */
+	private static void benches(Monument church, int y, List<Spot> out) {
+		Column c = new Column();
+		for (int z = church.minZ(); z <= church.maxZ(); z++) {
+			for (int x = church.minX(); x <= church.maxX(); x++) {
+				String block = church.plan(x, z, c).get(1);
+				if (block != null && block.startsWith("trapani_mafia:banco_chiesa")) {
+					int at = block.indexOf("facing=") + 7;
+					out.add(new Spot(x, y, z, "nesw".indexOf(block.charAt(at)), true));
+				}
+			}
+		}
+	}
+}

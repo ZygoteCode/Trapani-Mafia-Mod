@@ -1,0 +1,409 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "berretto_banda",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "70acb052-2b7d-4586-8d4e-6b644c288e6b",
+			"name": "fascia",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				0.75,
+				10.19,
+				0.75
+			],
+			"to": [
+				15.25,
+				15.09,
+				15.25
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						8,
+						2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						16,
+						0,
+						24,
+						2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						8,
+						0,
+						16,
+						2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						24,
+						0,
+						32,
+						2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "dcc0f394-ec90-4de4-9f2e-97bc60664a2e",
+			"name": "piatto",
+			"origin": [
+				8,
+				14.4,
+				8
+			],
+			"rotation": [
+				-4,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				0,
+				14.24,
+				0.32
+			],
+			"to": [
+				16,
+				16.8,
+				16.32
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						32,
+						0,
+						42,
+						1.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						52,
+						0,
+						62,
+						1.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						42,
+						0,
+						52,
+						1.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						2,
+						10,
+						3.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						4,
+						10,
+						14
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						10,
+						4,
+						20,
+						14
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "0873d8db-2272-4645-8530-e8338682b8a7",
+			"name": "punta",
+			"origin": [
+				8,
+				16,
+				8
+			],
+			"rotation": [
+				-9,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				2.4,
+				16.48,
+				0.96
+			],
+			"to": [
+				13.6,
+				17.76,
+				11.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						2,
+						17,
+						2.8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						24,
+						2,
+						30.4,
+						2.8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						17,
+						2,
+						24,
+						2.8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						31,
+						2,
+						37.4,
+						2.8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						20,
+						4,
+						27,
+						10.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						27,
+						4,
+						34,
+						10.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "bf1afd2f-ccc7-49f5-ab7a-2a406f32650c",
+			"name": "visiera",
+			"origin": [
+				8,
+				10.88,
+				0.96
+			],
+			"rotation": [
+				14,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				2.24,
+				10.4,
+				-3.04
+			],
+			"to": [
+				13.76,
+				11.2,
+				1.28
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						38,
+						2,
+						45.2,
+						2.5
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						54,
+						2,
+						56.7,
+						2.5
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						46,
+						2,
+						53.2,
+						2.5
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						57,
+						2,
+						59.7,
+						2.5
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						14,
+						7.2,
+						16.7
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						8,
+						14,
+						15.2,
+						16.7
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"70acb052-2b7d-4586-8d4e-6b644c288e6b",
+		"dcc0f394-ec90-4de4-9f2e-97bc60664a2e",
+		"0873d8db-2272-4645-8530-e8338682b8a7",
+		"bf1afd2f-ccc7-49f5-ab7a-2a406f32650c"
+	],
+	"textures": [
+		{
+			"uuid": "ea163f30-e1e3-4af3-9343-ba20774f4bc8",
+			"name": "berretto_banda.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAEHElEQVR4nO1XO4ukRRQ99fimp9vB0A3WYBERWRAEU1PBXQQjf4mpYGSm/8B/YKCgiKCZoRgJOqIiy+4qi+HiTD++qpJzblXPIzRpR+6Bpuerr+r2vefcR004/fReA4D1tqK1hmeWGeebghgCcg5YbwpyipgL3wMxBiwXCX+fzzhZZtTWMJeG3Vy1b5oCdjt7TjGgVJnHlKPtyUG2+Ukp4P5Hd9FqRUyTfr+1ghASQohoqECreh/SBNQiWyFltDprX62z1nS+zHRQ+7Sf9tAQEPStAEKQzd++/TDI1uln99p6Y84yGDrKNwyKQfM5pyBSjo8StnNFrQ1HU9QP18rgZEv2uY9n7rx6H79+/4UIe/G1t/DLd5/TBRFMUnl+Q9IB2TdyIT92M4loIpT+pv6+dKLp5+IoYZ6rfDrbFPl0ssrY7sxnCkRQLIrAc6vjjLP1LLuvvPOVEfDC6++2wWCdtzqkFzFd+c6LE7FOj7UmtUw5qhDiUMWI2aOrIFtUVmeZTVVqcE12QzAFuRYTnv748TUzDUH7SYYRZDaNfJ3r+8b+y+/5HGPEo4e/9wP92A+fvNmoAJVSOs9NbB4vkpTiN2289PaXVw7+XxBefuODZopYfcV8jFZ2Vmdlh1I2SHmJp3/9JHVNbcuKkQUX6ic8+9xdvaplo3WuKW30a6w/pRDqvO7nitZ//ub9gxAclbIx9kBYBpsrKc7glaZqRgVxOC3Ho55JoKVaQy0sIwuSpAxiB2GwRFWTkp0DI9PBsjtHmlamotQNKGXd65OBVnVS1Sm7tAjqGSBRq4yJgxBQ6042SKiI4blaesBNWUbSZHKfJQckIE3HTFobHUrfLWI6UpANpWeHOcn9DGQ0o4CEGKc+Zmwd4F6SQpYsu3SGwe6bIM+yy6eeNYdBpPN0TGqWrWqTnV3zrSs0YN18lGpPf642Tody0Xk5z/hGM9rmsPbVnX2YBfwNlp4mS+8RB0Ak+7xoMDCqlKalqSNScKlZ2QhUgEpZznDrEyRjXF5oh33E0j2glh5wXliGaZ+V2bAnMg6EzDqlKoT1gbK/hY1OTpj2I2DOVJv/hj7pR5PjTS8yWBJiM9t6wKzS4nQhVA6jzxwIeTgYU95fRkJeoGzPkKdVb2hqaXbZYNfrIaumRUvdXzNPv37vRt0XItM1sSszEI6sEBW8SqHnqN3aLL0Z7L4v9Lt7l/+g3fzfImok9dRWDbeGdLSyUa7mZYKOOc/OrfneG9yeuEHUDUO4/fwd6Xfr1u1eu9bB//zjYSfl4i49Rt9lQh4/enCjUv46MgOpteLJk8dXAhwBj7+vrxludOxCZvDXA1XyX4tt/CfG/ePZ4XA4HA6Hw+FwOBwOh8PhcDgcDofD4XA4HA6Hw+FwOBwOh8PhcDgcDgf+i/gHDPGBG9Irjp0AAAAASUVORK5CYII=",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/berretto_banda.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

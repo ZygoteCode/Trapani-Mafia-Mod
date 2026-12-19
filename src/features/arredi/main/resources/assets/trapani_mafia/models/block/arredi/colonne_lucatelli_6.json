@@ -1,0 +1,63 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/colonne_lucatelli.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/lucatelli",
+    "particle": "trapani_mafia:block/arredi/lucatelli"
+  },
+  "elements": [
+    {
+      "name": "colonna_0_1",
+      "from": [
+        3.8,
+        3.2,
+        -8.2
+      ],
+      "to": [
+        10.2,
+        28.0,
+        -1.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            3.5,
+            4.6667,
+            8.5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            3.5,
+            4.6667,
+            8.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            3.5,
+            4.6667,
+            8.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            3.5,
+            4.6667,
+            8.5
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/finestrella_lucatelli.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/lucatelli",
+    "particle": "trapani_mafia:block/arredi/lucatelli"
+  },
+  "elements": [
+    {
+      "name": "sotto",
+      "from": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        7.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            14,
+            1.3333,
+            14.875
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            14,
+            1.3333,
+            14.875
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            14,
+            1.3333,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "davanzale",
+      "from": [
+        1.6,
+        5.4,
+        -1.2
+      ],
+      "to": [
+        14.4,
+        7.0,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            5.0667,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            4.1,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            4.1,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            4,
+            0,
+            5.0667,
+            0.15
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            4,
+            0,
+            5.0667,
+            0.15
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

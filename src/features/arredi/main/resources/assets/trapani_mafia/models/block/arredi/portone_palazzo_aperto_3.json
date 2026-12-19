@@ -1,0 +1,327 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/arredi/portone_palazzo_aperto.bbmodel)",
+  "texture_size": [
+    32,
+    32
+  ],
+  "textures": {
+    "0": "trapani_mafia:block/arredi/portone",
+    "particle": "trapani_mafia:block/arredi/portone"
+  },
+  "elements": [
+    {
+      "name": "dx_anta_1",
+      "from": [
+        14.4,
+        0.0,
+        15.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        31.0
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          15.2,
+          8.0,
+          23.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            8,
+            4.8,
+            12
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            8,
+            4.8,
+            12
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            8,
+            0.8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            8,
+            0.8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "dx_bugna_1",
+      "from": [
+        13.8,
+        2.0,
+        17.5
+      ],
+      "to": [
+        14.4,
+        14.0,
+        28.5
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          14.1,
+          8.0,
+          23.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            8.3,
+            6
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            13.5,
+            6
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            15.5,
+            0,
+            15.8,
+            6
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            13.5,
+            6
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            13.5,
+            0.3
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            7.5,
+            13.5,
+            7.8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "dx_battente",
+      "from": [
+        13.3,
+        8.6,
+        22.0
+      ],
+      "to": [
+        13.8,
+        10.6,
+        24.0
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          13.55,
+          9.6,
+          23.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            8,
+            1.25,
+            9
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            8,
+            1,
+            9
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            1,
+            8,
+            1.25,
+            9
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            1,
+            9
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            8,
+            2.5,
+            8.25
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            8.5,
+            2.5,
+            8.75
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "dx_maniglione",
+      "from": [
+        13.5,
+        1.0,
+        29.6
+      ],
+      "to": [
+        13.9,
+        6.0,
+        30.2
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          13.7,
+          3.5,
+          29.9
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            8,
+            3.2,
+            10.5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            2.5,
+            8,
+            2.8,
+            10.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            3,
+            8,
+            3.2,
+            10.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            2.5,
+            8,
+            2.8,
+            10.5
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            3.5,
+            8,
+            3.8,
+            8.2
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            3.5,
+            8.5,
+            3.8,
+            8.7
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

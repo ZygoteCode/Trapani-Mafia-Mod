@@ -1,0 +1,186 @@
+{
+  "variants": {
+    "facing=north,open=false,lit=false,part=0": {
+      "model": "trapani_mafia:block/arredi/finestra_moderna_0"
+    },
+    "facing=north,open=false,lit=true,part=0": {
+      "model": "trapani_mafia:block/arredi/finestra_moderna_0"
+    },
+    "facing=north,open=true,lit=false,part=0": {
+      "model": "trapani_mafia:block/arredi/finestra_moderna_0"
+    },
+    "facing=north,open=true,lit=true,part=0": {
+      "model": "trapani_mafia:block/arredi/finestra_moderna_0"
+    },
+    "facing=east,open=false,lit=false,part=0": {
+      "model": "trapani_mafia:block/arredi/finestra_moderna_0",
+      "y": 90
+    },
+    "facing=east,open=false,lit=true,part=0": {
+      "model": "trapani_mafia:block/arredi/finestra_moderna_0",
+      "y": 90
+    },
+    "facing=east,open=true,lit=false,part=0": {
+      "model": "trapani_mafia:block/arredi/finestra_moderna_0",
+      "y": 90
+    },
+    "facing=east,open=true,lit=true,part=0": {
+      "model": "trapani_mafia:block/arredi/finestra_moderna_0",
+      "y": 90
+    },
+    "facing=south,open=false,lit=false,part=0": {
+      "model": "trapani_mafia:block/arredi/finestra_moderna_0",
+      "y": 180
+    },
+    "facing=south,open=false,lit=true,part=0": {
+      "model": "trapani_mafia:block/arredi/finestra_moderna_0",
+      "y": 180
+    },
+    "facing=south,open=true,lit=false,part=0": {
+      "model": "trapani_mafia:block/arredi/finestra_moderna_0",
+      "y": 180
+    },
+    "facing=south,open=true,lit=true,part=0": {
+      "model": "trapani_mafia:block/arredi/finestra_moderna_0",
+      "y": 180
+    },
+    "facing=west,open=false,lit=false,part=0": {
+      "model": "trapani_mafia:block/arredi/finestra_moderna_0",
+      "y": 270
+    },
+    "facing=west,open=false,lit=true,part=0": {
+      "model": "trapani_mafia:block/arredi/finestra_moderna_0",
+      "y": 270
+    },
+    "facing=west,open=true,lit=false,part=0": {
+      "model": "trapani_mafia:block/arredi/finestra_moderna_0",
+      "y": 270
+    },
+    "facing=west,open=true,lit=true,part=0": {
+      "model": "trapani_mafia:block/arredi/finestra_moderna_0",
+      "y": 270
+    },
+    "facing=north,open=false,lit=false,part=1": [
+      {
+        "model": "trapani_mafia:block/arredi/portafinestra_stretta_1",
+        "weight": 2
+      },
+      {
+        "model": "trapani_mafia:block/arredi/portafinestra_stretta_mezza_1",
+        "weight": 1
+      }
+    ],
+    "facing=north,open=false,lit=true,part=1": [
+      {
+        "model": "trapani_mafia:block/arredi/portafinestra_stretta_acceso_1",
+        "weight": 2
+      },
+      {
+        "model": "trapani_mafia:block/arredi/portafinestra_stretta_mezza_acceso_1",
+        "weight": 1
+      }
+    ],
+    "facing=north,open=true,lit=false,part=1": {
+      "model": "trapani_mafia:block/arredi/portafinestra_stretta_aperta_1"
+    },
+    "facing=north,open=true,lit=true,part=1": {
+      "model": "trapani_mafia:block/arredi/portafinestra_stretta_aperta_acceso_1"
+    },
+    "facing=east,open=false,lit=false,part=1": [
+      {
+        "model": "trapani_mafia:block/arredi/portafinestra_stretta_1",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "trapani_mafia:block/arredi/portafinestra_stretta_mezza_1",
+        "y": 90,
+        "weight": 1
+      }
+    ],
+    "facing=east,open=false,lit=true,part=1": [
+      {
+        "model": "trapani_mafia:block/arredi/portafinestra_stretta_acceso_1",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "trapani_mafia:block/arredi/portafinestra_stretta_mezza_acceso_1",
+        "y": 90,
+        "weight": 1
+      }
+    ],
+    "facing=east,open=true,lit=false,part=1": {
+      "model": "trapani_mafia:block/arredi/portafinestra_stretta_aperta_1",
+      "y": 90
+    },
+    "facing=east,open=true,lit=true,part=1": {
+      "model": "trapani_mafia:block/arredi/portafinestra_stretta_aperta_acceso_1",
+      "y": 90
+    },
+    "facing=south,open=false,lit=false,part=1": [
+      {
+        "model": "trapani_mafia:block/arredi/portafinestra_stretta_1",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "trapani_mafia:block/arredi/portafinestra_stretta_mezza_1",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "facing=south,open=false,lit=true,part=1": [
+      {
+        "model": "trapani_mafia:block/arredi/portafinestra_stretta_acceso_1",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "trapani_mafia:block/arredi/portafinestra_stretta_mezza_acceso_1",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "facing=south,open=true,lit=false,part=1": {
+      "model": "trapani_mafia:block/arredi/portafinestra_stretta_aperta_1",
+      "y": 180
+    },
+    "facing=south,open=true,lit=true,part=1": {
+      "model": "trapani_mafia:block/arredi/portafinestra_stretta_aperta_acceso_1",
+      "y": 180
+    },
+    "facing=west,open=false,lit=false,part=1": [
+      {
+        "model": "trapani_mafia:block/arredi/portafinestra_stretta_1",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "trapani_mafia:block/arredi/portafinestra_stretta_mezza_1",
+        "y": 270,
+        "weight": 1
+      }
+    ],
+    "facing=west,open=false,lit=true,part=1": [
+      {
+        "model": "trapani_mafia:block/arredi/portafinestra_stretta_acceso_1",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "trapani_mafia:block/arredi/portafinestra_stretta_mezza_acceso_1",
+        "y": 270,
+        "weight": 1
+      }
+    ],
+    "facing=west,open=true,lit=false,part=1": {
+      "model": "trapani_mafia:block/arredi/portafinestra_stretta_aperta_1",
+      "y": 270
+    },
+    "facing=west,open=true,lit=true,part=1": {
+      "model": "trapani_mafia:block/arredi/portafinestra_stretta_aperta_acceso_1",
+      "y": 270
+    }
+  }
+}

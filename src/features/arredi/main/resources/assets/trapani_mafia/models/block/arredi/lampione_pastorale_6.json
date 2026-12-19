@@ -1,0 +1,262 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/strada/lampione_pastorale.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/strada",
+    "particle": "trapani_mafia:block/arredi/strada"
+  },
+  "elements": [
+    {
+      "name": "stelo_p6",
+      "from": [
+        7.5,
+        6.0,
+        3.4
+      ],
+      "to": [
+        8.5,
+        8.0,
+        4.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            8,
+            12.125,
+            8.5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            8,
+            12.125,
+            8.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            8,
+            12.125,
+            8.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            8,
+            12.125,
+            8.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "campana_0_p6",
+      "from": [
+        5.6,
+        3.0,
+        1.5
+      ],
+      "to": [
+        10.4,
+        6.0,
+        6.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            8,
+            12.6,
+            8.75
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            8,
+            12.6,
+            8.75
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            8,
+            12.6,
+            8.75
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            8,
+            12.6,
+            8.75
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12,
+            8,
+            12.6,
+            9.2
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            12,
+            8,
+            12.6,
+            9.2
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "campana_1_p6",
+      "from": [
+        4.2,
+        0.4,
+        0.1
+      ],
+      "to": [
+        11.8,
+        3.0,
+        7.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            8,
+            12.95,
+            8.65
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            8,
+            12.95,
+            8.65
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            8,
+            12.95,
+            8.65
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            8,
+            12.95,
+            8.65
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12,
+            8,
+            12.95,
+            9.9
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            12,
+            8,
+            12.95,
+            9.9
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "lampada_p6",
+      "from": [
+        5.6,
+        -1.0,
+        1.5
+      ],
+      "to": [
+        10.4,
+        0.4,
+        6.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            12,
+            4.6,
+            12.35
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            12,
+            4.6,
+            12.35
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            12,
+            4.6,
+            12.35
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            12,
+            4.6,
+            12.35
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            4,
+            12,
+            4.6,
+            13.2
+          ],
+          "texture": "#0"
+        }
+      },
+      "light_emission": 15
+    }
+  ]
+}

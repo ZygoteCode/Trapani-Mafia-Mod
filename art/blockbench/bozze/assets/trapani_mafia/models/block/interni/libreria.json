@@ -1,0 +1,60 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "0": "trapani_mafia:block/arredi/mobili_noce",
+  "particle": "trapani_mafia:block/arredi/mobili_noce"
+ },
+ "elements": [
+  {
+   "name": "corpo",
+   "from": [
+    0,
+    0,
+    9.4
+   ],
+   "to": [
+    16,
+    32,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      8.0,
+      0.0,
+      12.0,
+      8.0
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      8.0,
+      1.65,
+      12.0
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      8.0,
+      1.65,
+      12.0
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      4.0,
+      8.0,
+      8.0,
+      9.65
+     ],
+     "texture": "#0"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/architettura/portafinestra.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/finestra_verde",
+    "particle": "trapani_mafia:block/arredi/finestra_verde"
+  },
+  "elements": [
+    {
+      "name": "architrave",
+      "from": [
+        -2.6,
+        16.0,
+        -1.0
+      ],
+      "to": [
+        18.6,
+        19.0,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            12,
+            13.3,
+            12.75
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            12,
+            8.25,
+            12.75
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            12,
+            8.25,
+            12.75
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "cimasa",
+      "from": [
+        -3.6,
+        19.0,
+        -2.6
+      ],
+      "to": [
+        19.6,
+        20.6,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            12,
+            13.8,
+            12.4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            12,
+            8.65,
+            12.4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            12,
+            8.65,
+            12.4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            12,
+            13.8,
+            12.65
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            14,
+            13.8,
+            14.65
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

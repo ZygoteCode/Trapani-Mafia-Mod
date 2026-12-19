@@ -1,0 +1,54 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/balcone_lucatelli.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/lucatelli",
+    "particle": "trapani_mafia:block/arredi/lucatelli"
+  },
+  "elements": [
+    {
+      "name": "lesena_a",
+      "from": [
+        7.0,
+        -13.0,
+        -1.2
+      ],
+      "to": [
+        12.0,
+        30.0,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            4.4167,
+            2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            4.1,
+            2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            4.1,
+            2
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/strada/colonnina_sos.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/colonnine",
+    "1": "trapani_mafia:block/arredi/strada",
+    "particle": "trapani_mafia:block/arredi/colonnine"
+  },
+  "elements": [
+    {
+      "name": "corpo",
+      "from": [
+        5.2,
+        -5.0,
+        6.0
+      ],
+      "to": [
+        10.8,
+        20.0,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            4,
+            8.5,
+            8
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            4,
+            8.5,
+            8
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "tettuccio",
+      "from": [
+        4.6,
+        20.0,
+        5.0
+      ],
+      "to": [
+        11.4,
+        21.0,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            4,
+            0.85,
+            4.25
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0,
+            4,
+            0.75,
+            4.25
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            4,
+            0.85,
+            4.25
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            4,
+            0.75,
+            4.25
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            4,
+            0.85,
+            5.5
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            0,
+            4,
+            0.85,
+            5.5
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.481,
+        0.481,
+        0.481
+      ]
+    }
+  }
+}

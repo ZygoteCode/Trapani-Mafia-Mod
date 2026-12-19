@@ -1,0 +1,54 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/mercato/casetta_natale.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/casetta",
+    "particle": "trapani_mafia:block/arredi/casetta"
+  },
+  "elements": [
+    {
+      "name": "fianchetto_ovest",
+      "from": [
+        0.2,
+        0.0,
+        10.0
+      ],
+      "to": [
+        1.8,
+        14.0,
+        16.0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

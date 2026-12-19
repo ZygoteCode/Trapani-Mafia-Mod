@@ -1,0 +1,269 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/botteghe/cassa_bar.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/bar",
+    "particle": "trapani_mafia:block/arredi/bar"
+  },
+  "elements": [
+    {
+      "name": "banco",
+      "from": [
+        0,
+        0,
+        3
+      ],
+      "to": [
+        16,
+        14.6,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            8,
+            8,
+            12
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            8,
+            8,
+            12
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            8,
+            8,
+            12
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            8,
+            8,
+            12
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "piano",
+      "from": [
+        0,
+        14.6,
+        2.2
+      ],
+      "to": [
+        16,
+        16,
+        13.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            12,
+            12,
+            12.35
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            12,
+            10.85,
+            12.35
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            12,
+            12,
+            12.35
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            12,
+            10.85,
+            12.35
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            12,
+            12,
+            14.85
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            12,
+            12,
+            14.85
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "registratore",
+      "from": [
+        3.6,
+        16,
+        5
+      ],
+      "to": [
+        12.4,
+        19,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            1,
+            8.25
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            8,
+            1,
+            8.25
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            1,
+            8.25
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            1,
+            8.25
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            3,
+            11
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            8,
+            1,
+            8.25
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "schermo",
+      "from": [
+        4.4,
+        19,
+        5
+      ],
+      "to": [
+        11.6,
+        22,
+        6.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            8.25,
+            2.5,
+            8.75
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            8,
+            1,
+            8.25
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            8.25,
+            2.5,
+            8.75
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            1,
+            8.25
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            1,
+            8.25
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            8,
+            1,
+            8.25
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

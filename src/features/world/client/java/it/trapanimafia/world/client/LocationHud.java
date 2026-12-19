@@ -1,0 +1,111 @@
+package it.trapanimafia.world.client;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import it.trapanimafia.core.TrapaniIds;
+import it.trapanimafia.world.CityPlaces;
+import it.trapanimafia.world.CityRepository;
+import it.trapanimafia.world.TrapaniWorld;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.world.level.block.Blocks;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Where am I: a small panel in the top left corner with the street and the nearest house number, the neighbourhood
+ * and whether it is the comune of Trapani, and the place (monument, shop with its real name, building with floors and
+ * height, square, garden, harbour, sea). Updated twice a second; H shows or hides it.
+ */
+public final class LocationHud {
+	static final KeyMapping TOGGLE = KeyMappingHelper.registerKeyMapping(
+			new KeyMapping("key.trapani_mafia.location", InputConstants.KEY_H, it.trapanimafia.client.TrapaniKeys.CATEGORY));
+	static volatile boolean visible = true;
+	private static volatile List<Component> lines = List.of();
+	private static int ticks;
+
+	private LocationHud() {
+	}
+
+	static void register() {
+		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+			while (TOGGLE.consumeClick()) {
+				visible = !visible;
+			}
+			if (++ticks % 10 == 0) {
+				update(mc);
+			}
+		});
+		HudElementRegistry.addLast(TrapaniIds.id("location"), LocationHud::draw);
+	}
+
+	/** The lines of the panel for where the player stands now (empty outside Trapani). */
+	static List<Component> lines() {
+		return lines;
+	}
+
+	static void update(Minecraft mc) {
+		CityRepository.Loaded city = CityRepository.get();
+		if (mc.player == null || mc.level == null || city == null || mc.level.dimension() != TrapaniWorld.LEVEL) {
+			lines = List.of();
+			return;
+		}
+		var look = mc.player.getLookAngle();
+		CityPlaces.Here here = CityPlaces.describe(city, mc.player.getX(), mc.player.getZ(), look.x, look.z);
+		List<Component> out = new ArrayList<>(3);
+		MutableComponent street = here.street() == null ? Component.translatable("trapani_mafia.hud.no_street")
+				: here.number() == null ? Component.literal(here.street()) : Component.translatable("trapani_mafia.hud.street_number", here.street(), here.number());
+		out.add(street.withStyle(ChatFormatting.BOLD));
+		Component where = Component.translatable(here.inComune() ? "trapani_mafia.hud.in_comune" : "trapani_mafia.hud.out_comune");
+		// "Il Palazzo · Trapani", "Xitta · Trapani", "Erice · fuori dal comune di Trapani"; never "Trapani · Trapani"
+		boolean same = here.quarter() == null || (here.inComune() && here.quarter().equals("Trapani"));
+		out.add(same ? where.copy() : Component.literal(here.quarter() + " · ").append(where));
+		boolean sea = mc.level.getBlockState(mc.player.blockPosition()).is(Blocks.WATER)
+				|| mc.level.getBlockState(mc.player.blockPosition().below()).is(Blocks.WATER);
+		MutableComponent place = null;
+		if (here.kindKey() != null && here.kindKey().startsWith("trapani_mafia.landmark.")) {
+			place = Component.translatable(here.kindKey()).withStyle(ChatFormatting.GOLD);
+		} else if (here.kindKey() != null) {
+			place = here.place() == null ? Component.translatable(here.kindKey()) : Component.literal(here.place() + " · ").append(Component.translatable(here.kindKey()));
+		} else if (sea) {
+			place = Component.translatable("trapani_mafia.hud.sea");
+		}
+		if (place != null && here.levels() > 0) {
+			place = place.append(" · ").append(Component.translatable("trapani_mafia.hud.floors", here.levels(), here.height()));
+		}
+		if (place != null) {
+			out.add(place);
+		}
+		lines = List.copyOf(out);
+	}
+
+	private static void draw(GuiGraphicsExtractor g) {
+		Minecraft mc = Minecraft.getInstance();
+		List<Component> l = lines;
+		if (!visible || l.isEmpty() || mc.gui.screen() != null) {
+			return;
+		}
+		Font font = mc.font;
+		int w = 0;
+		for (Component c : l) {
+			w = Math.max(w, font.width(c));
+		}
+		int x = 6, y = 6, h = l.size() * 11 + 6;
+		g.fill(x, y, x + w + 12, y + h, 0x90141A22);
+		g.fill(x, y, x + 2, y + h, 0xFFC9A45C);
+		int ty = y + 4;
+		int[] colors = {0xFFF2E8D5, 0xFFB8C0CC, 0xFFFFE08A};
+		for (int i = 0; i < l.size(); i++) {
+			g.text(font, l.get(i), x + 8, ty, colors[Math.min(i, colors.length - 1)], false);
+			ty += 11;
+		}
+	}
+}

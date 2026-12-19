@@ -1,0 +1,404 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "pizzino_in_mano",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "9e9186a6-ea44-43c5-ac1d-42c8b85c4159",
+			"name": "foglio",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				4,
+				4,
+				7.6
+			],
+			"to": [
+				12,
+				11,
+				8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						8,
+						7
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						16,
+						0,
+						16.4,
+						7
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						8,
+						0,
+						16,
+						7
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						17,
+						0,
+						17.4,
+						7
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						7,
+						8,
+						7.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						8,
+						7,
+						16,
+						7.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "a99fef08-9922-455d-9372-46c983e3af14",
+			"name": "piega",
+			"origin": [
+				8,
+				10.8,
+				7.6
+			],
+			"rotation": [
+				-22,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				4,
+				10.6,
+				7.1
+			],
+			"to": [
+				12,
+				12.8,
+				7.5
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						8,
+						8,
+						10.2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						16,
+						8,
+						16.4,
+						10.2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						16,
+						10.2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						17,
+						8,
+						17.4,
+						10.2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						16,
+						7,
+						24,
+						7.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						24,
+						7,
+						32,
+						7.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "6d05c4dc-e910-41df-bb24-6bcbc404923c",
+			"name": "retro",
+			"origin": [
+				8,
+				4,
+				8
+			],
+			"rotation": [
+				8,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				4.4,
+				3.6,
+				8.1
+			],
+			"to": [
+				11.8,
+				9.6,
+				8.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						18,
+						0,
+						25.4,
+						6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						34,
+						0,
+						34.3,
+						6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						26,
+						0,
+						33.4,
+						6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						35,
+						0,
+						35.3,
+						6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						32,
+						7,
+						39.4,
+						7.3
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						40,
+						7,
+						47.4,
+						7.3
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "5b979710-9181-471e-9cac-b52570e6bd00",
+			"name": "nastro",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				7,
+				10,
+				7.3
+			],
+			"to": [
+				9,
+				11.8,
+				7.5
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						18,
+						8,
+						20,
+						9.8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						22,
+						8,
+						22.2,
+						9.8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						20,
+						8,
+						22,
+						9.8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						23,
+						8,
+						23.2,
+						9.8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						48,
+						7,
+						50,
+						7.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						50,
+						7,
+						52,
+						7.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"9e9186a6-ea44-43c5-ac1d-42c8b85c4159",
+		"a99fef08-9922-455d-9372-46c983e3af14",
+		"6d05c4dc-e910-41df-bb24-6bcbc404923c",
+		"5b979710-9181-471e-9cac-b52570e6bd00"
+	],
+	"textures": [
+		{
+			"uuid": "05159a59-e803-4c17-9634-3bf2de032903",
+			"name": "pizzino_in_mano.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADcklEQVR4nO2WzYsVRxTFT3VXf74nwVlHgoiTbEQILpJFdiHDgAtnEZmFgjsXbvx3hChkY0BGssguEAxmMZgQCMk+IAy4cFBm5r3+rOqSc3v67SXwMuD9QdNd1R9V955Tt9osDv8JSZKgaVp0XY88zxBHEaqmgYFB3bTIs1TaNo7hnMesLNB2HZxz8k6WpTh5c4CiyFHXDYwxKIoMIQR5PooiLJYVAIM0teg6B2tjdH2PLE3kmfmslOcvXd0xWCOWk9ndvSuDez9OlrD95Ml3nDOqqpEJLhaVtHvnJHhSlrkEx6CHYUCep7DWYhiCJC+xsTzH+zxCAKLIyJHYMRkcl++yb91YBvB07xGWVS3qk6qqRdW27RDFkSSFffN5KX1xHEsgVJyJYCCII3HDbFZIovjdyBhJBt3F4P0wIE0snAtomk7GiuMIxrDPy/XaE7BYLHHr9j0Ke4rB3t7DlQuoPinLQpRi8EwGg6difd9LkMFaeN+hrlvMZ4U4gDanC7ikgnNyZhLYz6TyzG+2bY80LWHWbwCYt6/+CpwE1acNszSV9c0JMgFcp6Ke8xIMJ82DAfI9JkDs64/kfhiCfItuSBIrg/C+o839eOb3qDa/wWf4bClu8vjs2rfrrQFlmWNn544EO63jSYofHj8QRyyXtHQhSRkTg1XBZAKyLENzMshS8H4Qy0+BMVksdPVxK2NMCWbwbrX2o1Wy1o05PPgz8IIT4G5Am/749U1889P3oiYLnlg8hNHKoPKD1AImDNL2+GTzq//BwP8dM9T/BgkkS9GdLKWT9uRaZ2H77dd9UWosfAy8l22Rdk/TBF9e25R1zwSxzTNVZzKp7rPnf8j22bSd3KPVWQemXefzKxdXNYHf5NabZcmpeyz2f/8bfT9um33vx0mfJp6FemvrC2n//MsLMe72jfvvJYR5/fK5OIDFjoNM2xUnzR3g6OgYvfMosgxV3cighEH0XY+NjY9kmTi/kCVB+y+rBhvnz0ml//jy9TPtjIjBMsNUjypTNZ65LfLamEisTwW5TKb9OksSaVN93qeCY0XvkKf8sRoL6VnHTtsV1R1/VKTC4dy8FOVZmdnHHxze4p8ekzX9CJlo/Fu88On2mVZaURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURQFHwLvAEDj/iT757wCAAAAAElFTkSuQmCC",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/pizzino_in_mano.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

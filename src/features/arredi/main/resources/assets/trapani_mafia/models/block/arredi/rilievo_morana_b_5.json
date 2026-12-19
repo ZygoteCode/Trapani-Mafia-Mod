@@ -1,0 +1,183 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/rilievo_morana_b.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/morana",
+    "particle": "trapani_mafia:block/arredi/morana"
+  },
+  "elements": [
+    {
+      "name": "muro_4",
+      "from": [
+        8.0,
+        0.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        14.0,
+        3.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            2.25,
+            0.6667,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            2.25,
+            0.25,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            5.3333,
+            0,
+            6,
+            1.75
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            5.3333,
+            0,
+            5.5833,
+            1.75
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "regina_busto",
+      "from": [
+        -4.0,
+        -5.0,
+        -0.4
+      ],
+      "to": [
+        4.0,
+        5.0,
+        1.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.3333,
+            1.125,
+            5,
+            2.375
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            5.3333,
+            0,
+            5.4833,
+            1.25
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            5.3333,
+            0,
+            5.4833,
+            1.25
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            5.3333,
+            0,
+            6,
+            0.225
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            5.3333,
+            0,
+            6,
+            0.225
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "regina_testa",
+      "from": [
+        -2.4,
+        6.0,
+        -1.4
+      ],
+      "to": [
+        2.4,
+        13.4,
+        1.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.4667,
+            0.075,
+            4.8667,
+            1
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            5.3333,
+            0,
+            5.5667,
+            0.925
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            5.3333,
+            0,
+            5.5667,
+            0.925
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            5.3333,
+            0,
+            5.7333,
+            0.35
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            5.3333,
+            0,
+            5.7333,
+            0.35
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

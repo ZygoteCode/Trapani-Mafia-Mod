@@ -1,0 +1,60 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "0": "trapani_mafia:block/arredi/alimentari",
+  "particle": "trapani_mafia:block/arredi/alimentari"
+ },
+ "elements": [
+  {
+   "name": "corpo",
+   "from": [
+    0,
+    0,
+    10
+   ],
+   "to": [
+    16,
+    32,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.0,
+      0.0,
+      8.0,
+      8.0
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      4.0,
+      0.0,
+      4.25,
+      8.0
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      4.0,
+      0.0,
+      4.25,
+      8.0
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      4.0,
+      0.0,
+      4.25,
+      8.0
+     ],
+     "texture": "#0"
+    }
+   }
+  }
+ ]
+}

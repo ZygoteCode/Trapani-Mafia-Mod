@@ -1,0 +1,105 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/portone_governo.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/governo",
+    "particle": "trapani_mafia:block/arredi/governo"
+  },
+  "elements": [
+    {
+      "name": "spalla_b_1",
+      "from": [
+        10.0,
+        -9.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        30.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            4.25,
+            6.75,
+            9.125
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            12.75,
+            2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            14,
+            2
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "cornice_b_1",
+      "from": [
+        10.0,
+        -9.0,
+        -1.4
+      ],
+      "to": [
+        14.4,
+        30.0,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            12.55,
+            2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            12.175,
+            2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            12.175,
+            2
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            12.55,
+            0.175
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

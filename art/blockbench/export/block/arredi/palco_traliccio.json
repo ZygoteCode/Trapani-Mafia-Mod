@@ -1,0 +1,143 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "trapani_mafia:block/arredi/mercato",
+		"particle": "trapani_mafia:block/arredi/mercato"
+	},
+	"elements": [
+		{
+			"name": "rete_nord",
+			"from": [
+				4,
+				0,
+				4
+			],
+			"to": [
+				12,
+				16,
+				4
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						14,
+						8,
+						16,
+						12
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						14,
+						8,
+						16,
+						12
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "rete_sud",
+			"from": [
+				4,
+				0,
+				12
+			],
+			"to": [
+				12,
+				16,
+				12
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						14,
+						8,
+						16,
+						12
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						14,
+						8,
+						16,
+						12
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "rete_ovest",
+			"from": [
+				4,
+				0,
+				4
+			],
+			"to": [
+				4,
+				16,
+				12
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						14,
+						8,
+						16,
+						12
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						14,
+						8,
+						16,
+						12
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "rete_est",
+			"from": [
+				12,
+				0,
+				4
+			],
+			"to": [
+				12,
+				16,
+				12
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						14,
+						8,
+						16,
+						12
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						14,
+						8,
+						16,
+						12
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

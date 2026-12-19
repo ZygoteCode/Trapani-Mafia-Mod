@@ -1,0 +1,81 @@
+package it.trapanimafia.food;
+
+import it.trapanimafia.core.TrapaniItems;
+import net.fabricmc.api.ModInitializer;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.component.ItemLore;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+
+import java.util.List;
+
+/**
+ * Food of Trapani: street food, pastries and dishes sold by bars, bakeries and restaurants of the city.
+ */
+public final class FoodFeature implements ModInitializer {
+	public static Item ARANCINA, PANE_CUNZATO, CANNOLO, CASSATELLA, GRANITA_MANDORLA, GRANITA_LIMONE, BUSIATE_PESTO,
+			CUSCUS_PESCE, RIANATA, CAFFE, CALIA_SIMENZA, OLIVE_CONDITE, PECORINO, TORRONE, FICODINDIA, AGLIO_NUBIA, SALE_TRAPANI, SEMOLA, BUSIATE, POMODORI, MANDORLE, RICOTTA, CAFFE_MACINATO, CUSCUSU_CRUDO, BASILICO;
+
+	@Override
+	public void onInitialize() {
+		ARANCINA = food("arancina", 8, 0.7f, 64, null);
+		PANE_CUNZATO = food("pane_cunzato", 10, 0.8f, 16, null);
+		CANNOLO = food("cannolo", 5, 0.5f, 16, null);
+		CASSATELLA = food("cassatella", 4, 0.4f, 16, null);
+		RIANATA = food("rianata", 7, 0.6f, 16, null);
+		BUSIATE_PESTO = food("busiate_pesto", 12, 0.9f, 1, Items.BOWL);
+		CUSCUS_PESCE = food("cuscus_pesce", 14, 1.0f, 1, Items.BOWL);
+		GRANITA_MANDORLA = drink("granita_mandorla", 3, 0.3f, List.of(new MobEffectInstance(MobEffects.SPEED, 20 * 30, 0)));
+		GRANITA_LIMONE = drink("granita_limone", 3, 0.3f, List.of(new MobEffectInstance(MobEffects.SPEED, 20 * 30, 0)));
+		CAFFE = drink("caffe", 1, 0.1f, List.of(new MobEffectInstance(MobEffects.SPEED, 20 * 90, 0),
+				new MobEffectInstance(MobEffects.HASTE, 20 * 60, 0)));
+		// what one buys at the stalls of the market and of the feasts
+		CALIA_SIMENZA = food("calia_simenza", 4, 0.4f, 64, null);
+		OLIVE_CONDITE = food("olive_condite", 4, 0.5f, 16, null);
+		PECORINO = food("pecorino", 7, 0.8f, 16, null);
+		TORRONE = food("torrone", 5, 0.6f, 16, null);
+		FICODINDIA = food("ficodindia", 3, 0.3f, 64, null);
+		AGLIO_NUBIA = ware("aglio_nubia", 16);
+		SALE_TRAPANI = ware("sale_trapani", 64);
+		// what goes on the stove of who cooks at home
+		SEMOLA = ware("semola", 64);
+		BUSIATE = ware("busiate", 64);
+		MANDORLE = food("mandorle", 2, 0.4f, 64, null);
+		POMODORI = food("pomodori", 2, 0.3f, 64, null);
+		RICOTTA = food("ricotta", 4, 0.5f, 16, null);
+		CAFFE_MACINATO = ware("caffe_macinato", 16);
+		CUSCUSU_CRUDO = ware("cuscusu_crudo", 16);
+		BASILICO = ware("basilico", 64);
+		TrapaniItems.setIcon(ARANCINA);
+	}
+
+	/** What goes into the kitchen and is not eaten as it is. */
+	private static Item ware(String name, int stack) {
+		return TrapaniItems.register(name, Item::new, new Item.Properties().stacksTo(stack)
+				.component(DataComponents.LORE, new ItemLore(List.of(Component.translatable("item.trapani_mafia." + name + ".lore")))));
+	}
+
+	private static Item food(String name, int nutrition, float saturation, int stack, Item container) {
+		Item.Properties props = new Item.Properties().stacksTo(stack)
+				.food(new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).build())
+				.component(DataComponents.LORE, new ItemLore(List.of(Component.translatable("item.trapani_mafia." + name + ".lore"))));
+		if (container != null) {
+			props.usingConvertsTo(container);
+		}
+		return TrapaniItems.register(name, Item::new, props);
+	}
+
+	private static Item drink(String name, int nutrition, float saturation, List<MobEffectInstance> effects) {
+		Item.Properties props = new Item.Properties().stacksTo(16).usingConvertsTo(Items.GLASS_BOTTLE)
+				.food(new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).alwaysEdible().build(),
+						Consumables.defaultDrink().consumeSeconds(1.0f).onConsume(new ApplyStatusEffectsConsumeEffect(effects)).build())
+				.component(DataComponents.LORE, new ItemLore(List.of(Component.translatable("item.trapani_mafia." + name + ".lore"))));
+		return TrapaniItems.register(name, Item::new, props);
+	}
+}

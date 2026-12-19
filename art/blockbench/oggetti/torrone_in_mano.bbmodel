@@ -1,0 +1,325 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "torrone_in_mano",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "7780f853-880d-4d3d-881e-69fcd6d202b0",
+			"name": "barra",
+			"origin": [
+				8,
+				8,
+				8
+			],
+			"rotation": [
+				0,
+				0,
+				32
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				2.4,
+				6,
+				6.2
+			],
+			"to": [
+				13.6,
+				10,
+				9.8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						11.2,
+						4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						24,
+						0,
+						27.6,
+						4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						12,
+						0,
+						23.2,
+						4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						28,
+						0,
+						31.6,
+						4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						32,
+						0,
+						43.2,
+						3.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						44,
+						0,
+						55.2,
+						3.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "2c255ff0-243e-426b-ba7f-c9c70e914b31",
+			"name": "ostia_0",
+			"origin": [
+				8,
+				8,
+				8
+			],
+			"rotation": [
+				0,
+				0,
+				32
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				2.4,
+				5.7,
+				6.2
+			],
+			"to": [
+				13.6,
+				6,
+				9.8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						4,
+						11.2,
+						4.3
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						24,
+						4,
+						27.6,
+						4.3
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						12,
+						4,
+						23.2,
+						4.3
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						28,
+						4,
+						31.6,
+						4.3
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						5,
+						11.2,
+						8.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						12,
+						5,
+						23.2,
+						8.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "daa923d8-79e7-4940-832b-0de90b498590",
+			"name": "ostia_1",
+			"origin": [
+				8,
+				8,
+				8
+			],
+			"rotation": [
+				0,
+				0,
+				32
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				2.4,
+				10,
+				6.2
+			],
+			"to": [
+				13.6,
+				10.3,
+				9.8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						32,
+						4,
+						43.2,
+						4.3
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						56,
+						4,
+						59.6,
+						4.3
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						44,
+						4,
+						55.2,
+						4.3
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						60,
+						4,
+						63.6,
+						4.3
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						24,
+						5,
+						35.2,
+						8.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						36,
+						5,
+						47.2,
+						8.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"7780f853-880d-4d3d-881e-69fcd6d202b0",
+		"2c255ff0-243e-426b-ba7f-c9c70e914b31",
+		"daa923d8-79e7-4940-832b-0de90b498590"
+	],
+	"textures": [
+		{
+			"uuid": "241998db-21a4-43d5-8c31-b2af7a557677",
+			"name": "torrone_in_mano.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAFPklEQVR4nO2VS2xVVRSG/7PP894LIoMGonGAAwcKRqPSQqmKA6dGmSHEgZoYAqGogPL0ldgBBkQhIokviDRUqMagIKmCQEFsDQiIQCrQVmkttNLHPfe89jJr3bbDMpCR2V9yc/bdZ++11/rXWvug7/IBiq+30bdLZ1Ln2W8p7LtA/3Sdob3LZtL19oMUDb/rOv8d9bQ1UWNtJXVdaqWrnSep69w+2r24kq5caqX203vowi+N9NWSKrrefYY6znxDe16eQZfPHaMdCx+is8e/oJ6OE7Rz0XS6crGFfvupQcZx2EFEPfTjqhoqdR+l4pUjFIftpJO/iHQ3HX3tYervPES6t4Wor5XemTuVDjftou/31tPeXe/Txvn30v49n9PB/Q30df0G2jBvGjUfaKT9X26mdXOnEm6A1bRiFiWpRtXCtxGGJUyomALLshBFEQr5PPa9/jRqFtchihN4noumdctk46PLt4KI4LoOev68IE9ec/qzOjyybCtKUQRlWejtvijrx028AwDhyMZFqKndBNd1kSQJKm6bDD/wEUeRzGmtkaYZ/HwBgMah1XNgKwtVq+qhXAfr5z0G27Iwbd5KuI4DZSuUohhZeE32nW38EBz1A8+shud5qJ79pDWmAL2XfiDeGMcJJk66E+lQFwYGi8jlfBEiSVL4vocsY8dStGxZA7aYaQ6H4CgLUarh2gqaCFlG8F2FMNawLGBG7WYJNMsycWiwrwOnttXJOk3AlIo8Ktc2AFmG4t9tIjL707JpuTg4Y9UO2J4n44HO3/HpyoWIUy2iMERARoTAVcg04e45C/Drzk2j72u3nxpTAKf5vRWYveIT3Oo6EiSryQG3frAas5Z/DG84I8XedthKIUo0fEfh/ufWSLa8cZPh+2WxDtQ9i6oFbyAMIwmYBe2/dln+n69fh1kvbZEzps1/BfkJt0MphfMfLZEohrrbcGLLq6he2wCHCNUvrkfz+iWwPRfJ1T9w7N2lqHlz96jjdz3xPGzbhgomIhcEiKIYJ7a9JVV8z5wXkJ8wWexj+1Njt0AadhMrHA4OSiDKdREVi7JZDIjKhCiO4dgsUoZiMYRtK5kPggBhGMKy1OgcZ4VIiz3OaBzHfBQKt4zHUH8/XM+T8mVn8/mcrLWUDSgLQ/0Dsparh21zKzK5QgFDAwMiJp/DvrEv3DYet1OaSqWxvVIpQuD76B8YRMWkCkBrDA1xVQeyh/1j+67rwiJKuYigdTIcMJd7KGPLsqF1Kps4w5zxk60/S0DsHM/xmAPl9nAcRwxzxfCTD7rvwemyzrYdAGxfi6NquETL53CJs/0Sjjcfljm2NyJmoZCXMZ/FtnkvO89zldWPj1niN0KlaXE4+JyUEZDCtjk4H0kSyd3AAThOQXqYneNLhteyIJnW4hi3BwfN6pcv0VhKtCyKJVnmc1hg1/Vg2/zLwbI4y0NyQSrlitjSWp4nIvPlynalX/nSU2r0AuV1/xXlOC6UCqB1KOVazgSXnZYAgiAnhybJoLwrlUpScuwwlyf3n2RjWBTOiqzxPMki/0aCYiGyrCgHJ0kJQIw4HoDvj5fzoiiUL0+5YpS0CPvELVfOPleFFiH4wr0ZKK0zcUQpVtoRx3gcx6EEk6bld3xolqXI5/MyLosTyFdipD1GKoLfcyWwcFw5Iy0glWKzeOWq4P8sHsCV4cD38whLJck6KxoE/ug9w0+2z+u5nx2b2/PmiGAwGAwGg8FgMBgMBoPBYDAYDAaDwWAwGAwGg8FgMBgMBoPBYDAYDAaDwWAwGAwGA/4f/AsbrP6JjnJtRAAAAABJRU5ErkJggg==",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/torrone_in_mano.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

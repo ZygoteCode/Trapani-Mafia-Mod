@@ -1,0 +1,72 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/botteghe/menabo.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/ufficio",
+    "particle": "trapani_mafia:block/arredi/ufficio"
+  },
+  "elements": [
+    {
+      "name": "quadro",
+      "from": [
+        -15.0,
+        0.6,
+        15.2
+      ],
+      "to": [
+        15.0,
+        15.6,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            4,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            4,
+            8.125,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            4,
+            8.125,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            4,
+            8.125,
+            8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            4,
+            8.125,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

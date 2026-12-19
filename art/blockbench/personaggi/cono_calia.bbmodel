@@ -1,0 +1,394 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "cono_calia",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 32,
+		"height": 32
+	},
+	"elements": [
+		{
+			"uuid": "e50b54b2-3cb5-424f-ab2a-4a7fab07dc78",
+			"name": "cono_0",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				7.3,
+				-1,
+				6.3
+			],
+			"to": [
+				8.7,
+				1.2,
+				7.7
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						1.4,
+						2.2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						4,
+						0,
+						5.4,
+						2.2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						2,
+						0,
+						3.4,
+						2.2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						6,
+						0,
+						7.4,
+						2.2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						9.4,
+						1.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						10,
+						0,
+						11.4,
+						1.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "f6bc5366-c25a-42de-88af-7b63f68a2a00",
+			"name": "cono_1",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				6.6,
+				1,
+				5.6
+			],
+			"to": [
+				9.4,
+				3.2,
+				8.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						0,
+						14.8,
+						2.2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						18,
+						0,
+						20.8,
+						2.2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						15,
+						0,
+						17.8,
+						2.2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						21,
+						0,
+						23.8,
+						2.2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						24,
+						0,
+						26.8,
+						2.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						27,
+						0,
+						29.8,
+						2.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "6e680968-b138-404b-a61e-6149f4f57250",
+			"name": "cono_2",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				5.8,
+				3,
+				4.8
+			],
+			"to": [
+				10.2,
+				5.2,
+				9.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						3,
+						4.4,
+						5.2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						10,
+						3,
+						14.4,
+						5.2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						5,
+						3,
+						9.4,
+						5.2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						15,
+						3,
+						19.4,
+						5.2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						6,
+						4.4,
+						10.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						5,
+						6,
+						9.4,
+						10.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "2ae7cfaa-f64e-433c-83ef-3b9289ec6822",
+			"name": "calia",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				6.2,
+				5,
+				5.2
+			],
+			"to": [
+				9.8,
+				6,
+				8.8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						20,
+						3,
+						23.6,
+						4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						28,
+						3,
+						31.6,
+						4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						24,
+						3,
+						27.6,
+						4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						11,
+						3.6,
+						12
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						10,
+						6,
+						13.6,
+						9.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						14,
+						6,
+						17.6,
+						9.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"e50b54b2-3cb5-424f-ab2a-4a7fab07dc78",
+		"f6bc5366-c25a-42de-88af-7b63f68a2a00",
+		"6e680968-b138-404b-a61e-6149f4f57250",
+		"2ae7cfaa-f64e-433c-83ef-3b9289ec6822"
+	],
+	"textures": [
+		{
+			"uuid": "2255ddc5-9038-4df2-82c1-0b08098cf9f8",
+			"name": "cono_calia.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADAUlEQVR4nO2Uy24TWRCG/9M32zgoIY5vfbE79wASK2YWw4bnYDOPMM/EapgXACG2SBA0u4FcidPudjtu30hGyPfuM6qKYDcCIrHrb9Pu0+ecqvr/Kot/3vwpTWcbs9kcl4MARKHk8rMfnWNp2cTS0i0sFgu0/BPkshmsFBxIKSEleP3z1QW/FysuFEXFZDIFBDDsNqFpGlYKNnLZLD6PRjB0Ha3mMR4+/l1QDBF5+1IIwRfFcYJMxoCmqRiNxsjnb2E+X6ATfsTKmgPaRxdQskIAiqLwGVW9fkpIZAwD0+kMuVyW1xeLGIoi+KwiFIwnE+i6jmLtF05A4yyE4MBxHFPiXAFdTodL9V954xeC09cyn88h9E+4aru+i/F4wt8oeK/TgKqqUFQLSZzw3bTfOztALpdB2dzkOF8QB/t/yaU7JnRNY7kC7wi6roFsoUooyKd+wKqQ9HSYpB90Pf5m1XYxm11X3GwcQn54hkK9jPC0DfeujURKtI5DFNwy+ucRVFVgtVbC0O/B3jEh+sHfckTeGAb6kYeKtYn5PEbU/gjH3ePqSB2CpCdzLwc+7hTrrNag22SPs9ksAIk151ra70UhL+lw1G5guWBjOp3DMDSslV1ctE5ZzvGYLFH5N1V+e8VCRtfZ46q9jU549rWHfhTNaxzA3biH2voeSxq1zzCYL1CxtlhyUoaqDF8+RW3Pwr+HLRTu2ZgKAe+gxWvJaRuVx89/qPKvCdTcuxiNJ0iSBL2Oh1J1nfth2GtitVgHGb5arCG/WcX5YQvVzSqisw7iWGLjvoPG+wDr923cFIW6nUbratCCaW9xcJK6WNlA6B9jOpvxe6dxAWvbRPe8g/JGBQW3hOAohL1rovEhuHkCSRIjDE5gOjswDJ3Hj7qf/gcsZwfDns8TUN2qYtjsouhW4B2GuPR7cPYs9L2Iu/mmiPdvn0lqJBolaiTym2aX5psaksbuU9/Hg9+e3Mjjb6EtX73CybunsHct+EchHv3x4qcESklJSUlJSUlJScH/8B/HsmM0CVqw5gAAAABJRU5ErkJggg==",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/cono_calia.png",
+			"width": 32,
+			"height": 32,
+			"uv_width": 32,
+			"uv_height": 32,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

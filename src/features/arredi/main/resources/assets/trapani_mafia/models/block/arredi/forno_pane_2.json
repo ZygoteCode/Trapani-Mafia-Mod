@@ -1,0 +1,54 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/botteghe/forno_pane.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/alimentari",
+    "particle": "trapani_mafia:block/arredi/alimentari"
+  },
+  "elements": [
+    {
+      "name": "muro_0",
+      "from": [
+        0.0,
+        -16.0,
+        5.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            8,
+            16,
+            12
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            8,
+            14.75,
+            12
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12,
+            8,
+            16,
+            10.75
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

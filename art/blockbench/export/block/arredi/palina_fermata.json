@@ -1,0 +1,270 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "trapani_mafia:block/arredi/palina",
+		"1": "trapani_mafia:block/arredi/strada",
+		"particle": "trapani_mafia:block/arredi/palina"
+	},
+	"elements": [
+		{
+			"name": "piede",
+			"from": [
+				5,
+				0,
+				5
+			],
+			"to": [
+				11,
+				1,
+				11
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						0,
+						12.75,
+						0.25
+					],
+					"texture": "#1"
+				},
+				"east": {
+					"uv": [
+						12,
+						0,
+						12.75,
+						0.25
+					],
+					"texture": "#1"
+				},
+				"south": {
+					"uv": [
+						12,
+						0,
+						12.75,
+						0.25
+					],
+					"texture": "#1"
+				},
+				"west": {
+					"uv": [
+						12,
+						0,
+						12.75,
+						0.25
+					],
+					"texture": "#1"
+				},
+				"up": {
+					"uv": [
+						12,
+						0,
+						12.75,
+						1.5
+					],
+					"texture": "#1"
+				}
+			}
+		},
+		{
+			"name": "palo",
+			"from": [
+				7.4,
+				1,
+				7.4
+			],
+			"to": [
+				8.6,
+				47.4,
+				8.6
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						2,
+						4,
+						2.15,
+						8
+					],
+					"texture": "#1"
+				},
+				"east": {
+					"uv": [
+						2,
+						4,
+						2.15,
+						8
+					],
+					"texture": "#1"
+				},
+				"south": {
+					"uv": [
+						2,
+						4,
+						2.15,
+						8
+					],
+					"texture": "#1"
+				},
+				"west": {
+					"uv": [
+						2,
+						4,
+						2.15,
+						8
+					],
+					"texture": "#1"
+				},
+				"up": {
+					"uv": [
+						2,
+						4,
+						2.15,
+						4.3
+					],
+					"texture": "#1"
+				}
+			}
+		},
+		{
+			"name": "segnale",
+			"from": [
+				2,
+				33.6,
+				7
+			],
+			"to": [
+				14,
+				45.6,
+				9
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0.25,
+						3
+					],
+					"texture": "#1"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0.25,
+						3
+					],
+					"texture": "#1"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						1.5,
+						0.5
+					],
+					"texture": "#1"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						1.5,
+						0.5
+					],
+					"texture": "#1"
+				}
+			}
+		},
+		{
+			"name": "orari",
+			"from": [
+				4.4,
+				17,
+				7
+			],
+			"to": [
+				11.6,
+				27.8,
+				9
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0,
+						16,
+						12
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0.25,
+						2.7
+					],
+					"texture": "#1"
+				},
+				"south": {
+					"uv": [
+						8,
+						0,
+						16,
+						12
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0.25,
+						2.7
+					],
+					"texture": "#1"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0.9,
+						0.5
+					],
+					"texture": "#1"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0.9,
+						0.5
+					],
+					"texture": "#1"
+				}
+			}
+		}
+	]
+}

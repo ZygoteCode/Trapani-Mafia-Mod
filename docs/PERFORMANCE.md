@@ -1,0 +1,72 @@
+# Prestazioni
+
+Obiettivo: 20 TPS stabili anche con la città generata e la popolazione attiva. Le misure reali sono in [reports/performance-report.md](../reports/performance-report.md).
+
+## Regole di progetto
+
+| Area | Scelta |
+|---|---|
+| Generazione città | funzione pura per chunk sul thread di generazione di Minecraft; dataset immutabile caricato una volta (≈ 85 ms, in parallelo all'avvio); indice spaziale a celle di 64 blocchi; nessuna scrittura dopo la generazione |
+| Dati città | file binario compresso (642 KB) invece di JSON; stringhe deduplicate; coordinate in decimetri con varint delta |
+| Popolazione | 2.000 residenti virtuali (fino a 20.000 configurabili) ma solo `maxActive` entità reali (80; 40 per giocatore); materializzazione con budget (`spawnPerSecond` = 6) |
+| Simulazione | un'esecuzione al secondo, non a ogni tick; ripianificazione a fette (`simulationSlice` = 80 residenti al secondo); griglia delle attività all'aperto ricostruita in O(n) senza scansioni delle entità |
+| Navigazione | tragitti lunghi spezzati in tappe di ~24 blocchi, ricalcolo solo quando l'NPC è fermo; NPC bloccati e fuori vista rimossi |
+| Entità | cittadini mai salvati nei chunk (niente crescita dei file del mondo); UUID = residente (niente duplicati) |
+| Rete | attachment sincronizzati solo al proprietario; viste di dialogo inviate solo all'apertura e dopo una scelta |
+| Persistenza | attachment con Codec; censimento segnato "sporco" solo quando cambia |
+| Veicoli del traffico, taxi, auto in sosta | mai salvati; auto in sosta senza intelligenza artificiale (nessun costo di movimento), al massimo 12 nuove ogni 2 secondi, 48 per giocatore e 160 in tutto; percorsi dei taxi calcolati fuori dal thread del server |
+| Semafori e strisce | piani calcolati una volta per mondo; le lanterne si aggiornano solo quando cambia la fase e solo vicino ai giocatori |
+| Processione | la vara (25 entità di visualizzazione) e la sua gente esistono solo vicino ai giocatori; lontano la processione avanza senza entità |
+| Generatore | insegne, pali dei semafori e strisce pedonali posati durante la generazione del chunk (nessun lavoro a runtime) |
+
+## Un chunk della città (v0.11.0, dopo gli interni)
+
+Misurato senza il gioco, su un solo thread, case mai viste prima (`ChunkTimeTest`, con `TRAPANI_TEMPO=1`):
+
+| Luogo (16 × 16 chunk) | Media |
+|---|---|
+| centro storico, ovest | 4,3 ms |
+| centro storico, est | 4,0 ms |
+| Via Fardella | 2,8 ms |
+| Casa Santa | 1,8 ms |
+| Erice | 5,4 ms |
+
+Sono i numeri del 15 dicembre, la sera, con la vernice delle strade, i viali, il gradino dei marciapiedi, le palme nuove e il suolo di cui la mappa tace: circa un decimo in più della mattina (4,0, 3,6, 2,5, 1,6 e 5,2).
+
+La misura è più alta di quella del gioco: nelle prove mancano i tag dei blocchi e la mappa delle altezze scende fino in fondo a ogni colonna (0,6 ms per chunk in città, 3,6 a Erice). Tolta quella parte restano circa 4,5, 3,9, 2,3, 1,2 e 2,7 ms. L'obiettivo di 2 ms è quindi superato solo nei quartieri fitti.
+
+- Gli interni costano circa 1,1 ms per lotto; il piano di una casa si fa una volta e serve a tutti i chunk che la toccano.
+- Le case usate da poco restano in memoria, 1.200 al massimo, circa 90 KB l'una nel centro storico: quelle che nessuno chiede più se ne vanno per prime.
+- La roccia sotto terra si scrive a sezioni intere: a Erice sono settecento blocchi per colonna.
+
+## La città che vive (v0.11.0)
+
+Misurato senza il gioco il 15 dicembre 2026:
+
+| Che cosa | Quanto |
+|---|---|
+| programma del giorno per 2.000 persone | 1,9 ms tutte insieme; il direttore ne guarda 80 al secondo |
+| i visitatori di un giorno (circa 190) | 28–38 ms, una volta al giorno |
+| le porte di una sera d'estate | 39 ms la prima sera, 10 le altre |
+| un tragitto a piedi lungo le strade | circa 1 ms (4,7 il primo), fuori dal thread del server e solo se un giocatore è vicino |
+| un percorso del navigatore | circa 1 ms, su un altro thread |
+| un riquadro della mappa | 15 ms in media, su un altro thread, poi resta in memoria |
+
+| tutto ciò che si monta in un giorno (fino a 9.200 voci, quasi tutte mastelli) | 460 ms la prima volta, poi da 4 a 9 ms a mezzanotte |
+| gli stormi di un giorno | 1–3 ms; un tick di novanta fenicotteri a terra 0,01 ms di calcoli |
+
+- Banchi, luoghi dei racconti, cantiere e rete dei pedoni si preparano all'avvio del server, sul thread che carica la città.
+- La prima lettura delle porte e delle spiagge (`SetUps`) si fa all'avvio su un thread di servizio; le voci stanno in quadrati di 128 blocchi e a ogni giro si guardano solo quelle intorno ai giocatori.
+- `SetUps` monta al massimo tre cose ogni decimo di secondo, solo entro 110 blocchi da un giocatore.
+- `TownLife` cambia al massimo `townLife.changesPerTick` (10) lampade, persiane e panni per tick, entro `townLife.radius` (112 blocchi); i piani si fanno in disparte.
+- Al mercato metà dei posti del direttore va a chi vende e il resto a chi compra: il limite di 40 cittadini per giocatore non cambia.
+
+## Telemetria
+
+- `/trapani performance` (admin): cittadini attivi, comparsi e rimossi, tempi medio e massimo del direttore della popolazione, statistiche di generazione dei chunk.
+- `config/trapani-mafia.json` → `performance.tickBudgetWarnMillis` (default 8): avviso nel log, al massimo una volta al minuto, se un'esecuzione del direttore supera il budget.
+- `performance.telemetry: true`: riepilogo nel log ogni minuto.
+
+## Da fare
+
+Test di carico con più giocatori su server dedicato, profilazione con Spark, LOD visivo per gli NPC lontani; misurare nel gioco il mercato pieno e le finestre che si accendono.

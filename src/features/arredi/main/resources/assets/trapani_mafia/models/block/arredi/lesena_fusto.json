@@ -1,0 +1,53 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/architettura/lesena_fusto.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/pietra_cornice",
+    "particle": "trapani_mafia:block/arredi/pietra_cornice"
+  },
+  "elements": [
+    {
+      "name": "fusto",
+      "from": [
+        3,
+        0,
+        14
+      ],
+      "to": [
+        13,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.5,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

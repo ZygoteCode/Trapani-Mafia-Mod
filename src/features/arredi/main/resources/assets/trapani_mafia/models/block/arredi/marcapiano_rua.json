@@ -1,0 +1,312 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/marcapiano_rua.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/rua_nova",
+    "particle": "trapani_mafia:block/arredi/rua_nova"
+  },
+  "elements": [
+    {
+      "name": "muro_0",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        8,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.8,
+            3,
+            6.4,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            3.2,
+            3,
+            4.8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            6.4,
+            2,
+            8,
+            3
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            3.2,
+            3,
+            4.8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            6.4,
+            2,
+            8,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "muro_1",
+      "from": [
+        0,
+        8,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.8,
+            2,
+            6.4,
+            3
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            3.2,
+            2,
+            4.8,
+            3
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            6.4,
+            2,
+            8,
+            3
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            3.2,
+            2,
+            4.8,
+            3
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6.4,
+            2,
+            8,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fascia_0",
+      "from": [
+        0,
+        4,
+        -2
+      ],
+      "to": [
+        16,
+        7.4,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.4,
+            2,
+            8,
+            2.425
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6.4,
+            2,
+            6.6,
+            2.425
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6.4,
+            2,
+            6.6,
+            2.425
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6.4,
+            2,
+            8,
+            2.25
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            6.4,
+            2,
+            8,
+            2.25
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fascia_1",
+      "from": [
+        0,
+        7.4,
+        -3.4
+      ],
+      "to": [
+        16,
+        10.6,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.4,
+            2,
+            8,
+            2.4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6.4,
+            2,
+            6.74,
+            2.4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6.4,
+            2,
+            6.74,
+            2.4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6.4,
+            2,
+            8,
+            2.425
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            6.4,
+            2,
+            8,
+            2.425
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fascia_2",
+      "from": [
+        0,
+        10.6,
+        -2.4
+      ],
+      "to": [
+        16,
+        13,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.4,
+            2,
+            8,
+            2.3
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6.4,
+            2,
+            6.64,
+            2.3
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6.4,
+            2,
+            6.64,
+            2.3
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6.4,
+            2,
+            8,
+            2.3
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            6.4,
+            2,
+            8,
+            2.3
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

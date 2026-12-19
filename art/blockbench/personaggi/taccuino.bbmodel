@@ -1,0 +1,226 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "taccuino",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 32,
+		"height": 32
+	},
+	"elements": [
+		{
+			"uuid": "f544fc97-31ef-4bf0-b306-c33c5c1aa4ea",
+			"name": "blocco",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				4.6,
+				0.4,
+				6.6
+			],
+			"to": [
+				11.6,
+				9.4,
+				7.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						7,
+						9
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						14,
+						0,
+						14.8,
+						9
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						7,
+						0,
+						14,
+						9
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						15,
+						0,
+						15.8,
+						9
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						9,
+						7,
+						9.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						7,
+						9,
+						14,
+						9.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "031e8d5a-2717-49a7-adc6-5e7ae277e357",
+			"name": "spirale",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				4.6,
+				9.2,
+				6.3
+			],
+			"to": [
+				11.6,
+				9.9,
+				7.7
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						14,
+						9,
+						21,
+						9.7
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						28,
+						9,
+						29.4,
+						9.7
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						21,
+						9,
+						28,
+						9.7
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						30,
+						9,
+						31.4,
+						9.7
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						10,
+						7,
+						11.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						7,
+						10,
+						14,
+						11.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"f544fc97-31ef-4bf0-b306-c33c5c1aa4ea",
+		"031e8d5a-2717-49a7-adc6-5e7ae277e357"
+	],
+	"textures": [
+		{
+			"uuid": "9231d1d8-4932-4834-91b2-2568e05d6977",
+			"name": "taccuino.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACHElEQVR4nO1UPWsVQRQ9d2Y/3kfiT7BIozY26QSLNIKFImIhiIWdCAYxgfgHBIOJT95DUXvBYGOhmFqsbfwCf4AkbXh5ebs7O1fO7L4IYrev3NPMzL27c889c2ZkeeWGAgIRA186iDGACKCKz+8eonAO3ntYaxFFFuPDCdIkwf7e7xBbOn1O0ABGWd4YeO9grIUYGxKqHkfTKbIsR5qmEBFMJlOcWFwMeZIhsaaIjLHQsgwL7zn6UIyI4xg7u19JB1EUw9oIRZ7h2oVT8F5hrWlOQNVDKQNRi1kRMMjzAtcvnoExBmXp0e93cXAwRq/Xxf5ehiiK5kFAwxHMpIf6oIQxERYWekHm1++/g0oxXhQ5bl1dDiRJqjEBY1mYHSvUV2rQkAxNJkdhfmVlCWmaIM/zoMZ4fBi6P1auCQHvKuezIxYTUV4AME4Wbz7+COSSpBOMyW8vnT8JYwRZ5poTkLpw1Y2vlaiOpdNJcfPyWZRlCedc7YWy/h7opMkcCBierQsE6PLqWkrolqARd3Z/hjs/ew9oTI4k1RTy69sn5cbsjpuyYBzbsC4KB+fYsYQr58oS/V43EHn74Qs21u7K5vZQN9ZW5cnwhd5fvS2D0UulSuv37sijraE+WP+b23r6XLkv5yw+GL1SMMnFvyN/5macb26PjmMcHw+eNXdfDeNc8d8EXc5OCCozi80eqBYtWrRo0aJFixYtMCf8AeWPB6Rci0/iAAAAAElFTkSuQmCC",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/taccuino.png",
+			"width": 32,
+			"height": 32,
+			"uv_width": 32,
+			"uv_height": 32,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

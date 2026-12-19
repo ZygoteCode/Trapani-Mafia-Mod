@@ -1,0 +1,226 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "mazza",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 32,
+		"height": 32
+	},
+	"elements": [
+		{
+			"uuid": "507d54d1-99e4-4cc9-82ff-e5b18fd6db04",
+			"name": "manico",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				7.5,
+				-1,
+				6.5
+			],
+			"to": [
+				8.5,
+				10,
+				7.5
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						1,
+						11
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						2,
+						0,
+						3,
+						11
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						1,
+						0,
+						2,
+						11
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						3,
+						0,
+						4,
+						11
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						11,
+						1,
+						12
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						1,
+						11,
+						2,
+						12
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "6f90d830-a56a-4c1e-b011-1e080b350c18",
+			"name": "testa",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				6.2,
+				9.4,
+				5.2
+			],
+			"to": [
+				9.8,
+				12.8,
+				8.8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						12,
+						3.6,
+						15.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						8,
+						12,
+						11.6,
+						15.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						4,
+						12,
+						7.6,
+						15.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						12,
+						12,
+						15.6,
+						15.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						16,
+						12,
+						19.6,
+						15.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						20,
+						12,
+						23.6,
+						15.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"507d54d1-99e4-4cc9-82ff-e5b18fd6db04",
+		"6f90d830-a56a-4c1e-b011-1e080b350c18"
+	],
+	"textures": [
+		{
+			"uuid": "5a13145d-46a6-4c46-89cd-c30d850c294c",
+			"name": "mazza.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAB1UlEQVR4nO2VyZHTQBhGn1qSJXvGWr0xNS4iIAcCgRDIghhIgQQIgRMBcOLGeNHmbSSXx5bUlBoobiwX+YC+i7paVf2/fn+rpX1890r2LYN4W9A8X755r9FihKFrnM4lUso26/4CqGvJwDLpmTpV3T6E0DQNNNCFoL4GQFVLjqeLaoGCaRvAtgxMQ+dc1ghxBQCkpKpqeobg9FS2DmA8XSo1uFQ1+hUMGHbPoKzq5jRyjQ9R1FJyKb9baO6E1gGkBF0XysDPdrQZw72x+PR5yeu3H9rfPqDl2Re5jhJcxyHNNlRVxfz+jjhJ8FwX27ZYriKc4ZDieAQkg/5AjYe3N5imSZJm3D2bsVpH6LrOeBSyWK4Iw4Dp/MVvN2Yslmu1eF7k+J6DbdtEcUIY+Gx3e5Jsw2wyVnC+5yKEYH84qCJNYdM08FznB8RULRrFKbPphGyz/TsDD4sVk/GIzXanJp3hLXlRKCvn81nNP5/fK5iyLBVcnGYEnktZVmx2O0aBz25/UEYaoOZ96HtM/mTg68OS6WRM04Yw8LAsSy3UaI6TlL5t43seUZIyHgXqf9Godl2HvDiq27MpdHjMVcv6fVvZauD2h8d/PBFdunTp0qVLl/8x3wDsVM/TuSNW/QAAAABJRU5ErkJggg==",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/mazza.png",
+			"width": 32,
+			"height": 32,
+			"uv_width": 32,
+			"uv_height": 32,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

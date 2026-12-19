@@ -1,0 +1,243 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/portone_lucatelli.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/lucatelli",
+    "particle": "trapani_mafia:block/arredi/lucatelli"
+  },
+  "elements": [
+    {
+      "name": "fascia",
+      "from": [
+        -16.0,
+        -6.0,
+        0.0
+      ],
+      "to": [
+        32.0,
+        12.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            2.5,
+            4,
+            4.75
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8.3333,
+            2,
+            10.6667,
+            4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8.3333,
+            2,
+            10.6667,
+            4
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8.3333,
+            2,
+            10.6667,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fregio",
+      "from": [
+        -12.0,
+        -1.0,
+        -1.2
+      ],
+      "to": [
+        28.0,
+        2.4,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.3333,
+            2,
+            10.6667,
+            2.425
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8.3333,
+            2,
+            8.4333,
+            2.425
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8.3333,
+            2,
+            8.4333,
+            2.425
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8.3333,
+            2,
+            10.6667,
+            2.15
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8.3333,
+            2,
+            10.6667,
+            2.15
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "cornice",
+      "from": [
+        -15.0,
+        2.4,
+        -4.4
+      ],
+      "to": [
+        31.0,
+        5.6,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.3333,
+            2,
+            10.6667,
+            2.4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8.3333,
+            2,
+            8.7,
+            2.4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8.3333,
+            2,
+            8.7,
+            2.4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8.3333,
+            2,
+            10.6667,
+            2.55
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8.3333,
+            2,
+            10.6667,
+            2.55
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "davanzale_alto",
+      "from": [
+        -3.6,
+        9.0,
+        -1.0
+      ],
+      "to": [
+        19.6,
+        12.0,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            5.9333,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            4.0833,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            4.0833,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            4,
+            0,
+            5.9333,
+            0.125
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            4,
+            0,
+            5.9333,
+            0.125
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

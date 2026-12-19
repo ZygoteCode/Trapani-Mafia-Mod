@@ -1,0 +1,130 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "trapani_mafia:block/arredi/balcone_moderno",
+		"particle": "trapani_mafia:block/arredi/balcone_moderno"
+	},
+	"elements": [
+		{
+			"name": "soletta",
+			"from": [
+				0,
+				11,
+				0.4
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						0,
+						7.8,
+						2.5
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						7.8,
+						2.5
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						16,
+						8
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						8,
+						7.8
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "frontalino",
+			"from": [
+				0,
+				9.6,
+				0
+			],
+			"to": [
+				16,
+				16.4,
+				0.4
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						8,
+						3.4
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0.2,
+						3.4
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						8,
+						3.4
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0.2,
+						3.4
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						8,
+						0.2
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						8,
+						0.2
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

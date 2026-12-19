@@ -1,0 +1,310 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "caffe_macinato_in_mano",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "22848c82-2c3a-41b9-b59a-d8ae3076a680",
+			"name": "sacchetto",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				4.6,
+				2,
+				5.6
+			],
+			"to": [
+				11.4,
+				10.6,
+				10.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						6.8,
+						8.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						14,
+						0,
+						18.8,
+						8.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						7,
+						0,
+						13.8,
+						8.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						19,
+						0,
+						23.8,
+						8.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						9,
+						6.8,
+						13.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						7,
+						9,
+						13.8,
+						13.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "f62b7ed4-f2da-4d17-8d06-502290d6a066",
+			"name": "piega",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				4.6,
+				10.6,
+				6.6
+			],
+			"to": [
+				11.4,
+				12,
+				9.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						14,
+						6.8,
+						15.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						14,
+						14,
+						16.8,
+						15.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						7,
+						14,
+						13.8,
+						15.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						17,
+						14,
+						19.8,
+						15.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						14,
+						9,
+						20.8,
+						11.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						21,
+						9,
+						27.8,
+						11.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "5b4d887c-9404-4258-8ef3-64f1099301e9",
+			"name": "risvolto",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				4.6,
+				11.2,
+				5.9
+			],
+			"to": [
+				11.4,
+				12.8,
+				6.7
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						20,
+						14,
+						26.8,
+						15.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						34,
+						14,
+						34.8,
+						15.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						27,
+						14,
+						33.8,
+						15.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						35,
+						14,
+						35.8,
+						15.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						36,
+						14,
+						42.8,
+						14.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						43,
+						14,
+						49.8,
+						14.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"22848c82-2c3a-41b9-b59a-d8ae3076a680",
+		"f62b7ed4-f2da-4d17-8d06-502290d6a066",
+		"5b4d887c-9404-4258-8ef3-64f1099301e9"
+	],
+	"textures": [
+		{
+			"uuid": "4880402c-77bf-42e3-934b-de205d357cbc",
+			"name": "caffe_macinato_in_mano.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADVklEQVR4nO2XwYrUQBCGqzuZSdZdL569iXgRREVQEcWTBy+i4MVX8BV8IWFfRBQv6x70pCJ4EnVmJ5NMkpavpmtcPHoxSH2QzaTTyeb/u6q6O7y8eiW1KUkQkVngr8gmJSlCkG4c9ShD0LY6Rr3WeynJkJLeiyFIn5I+S1sVo3DVjqM8PzrevnSiRD4c4fMsvsvXCOUeQhCIeEyYx6j9aMcIzvaOMRu3wSTuy/SJg4isGemUVKCkpL+B0QXMGPPoMqr0SympMRy0Q8jP0BfMrCkTmh+f0jAM0m02MitLqetKuq5TOavFN1mvWynLUkIIUhRR2raT2Wwmy+VS2/u+1yjAuKqqZLVqZG+v1pfHGOX8xZvTToG26+TpnVvy7P5dFfnoxnV5cvumCm2aVoZhVMGbTa8HYARgzjiOUldzNWFrVqHRsW5baZpGpk5Y//ycGPGiKFQ0EYBghH398lEODvZlsThRcxBHtFTVXE5OVtpvvV7LXl1rBBERq6aRswf7agZcuHxv0hFQHt59uMtbihc5zRczoqth2OU27RS6Phe65TBoe32q4lsfe2ZbGaZNSeWWXPURQ0FDNkGuU2OMekY4IjHLzrTzG/NsGh1z9aeQFpMe+y3RKrXO8XkGQIAKyVMb2HzPANOOUdwpY9RrWwv0p2cJtWXahMNrV9M8BmnGcRfixvFiuZvX0x/T2qWDfTXFpkAzBd4tlrs2DLQowpgX7z9MypVYxa1opCHAQtly2VZ+jLCuE3LYmxmIA4TWRdR2DqsrulgiMnJUTI2SRZAJOb3M3YtRBSCEj0eUrfpY6u6WwTycDerG7fIYM+iL4JSNpJ0+U6O0keTT+G2fyCgTBTZq/LVUQPjjN2+np+YvKC1vwfIfZTot5rDFmE0eeSIGI/4XArtBZBP+utjJGxzCmDaEW7GzaZHoOFMUek3KWH5ji26eRNQsCuuZbB7R9L3v9UwmMIlqSuX/y2aMGeUcq05MzzWEd/EeltpHi+XvDZoV2Szkb4trOWSx5KeKzoLHtI0I3hqyIM3t3GY7PxOPiJjfQ5vWk7zRsp0j4rlvCycrmKAbKxF58Or1f5FajuM4juM4juM4juM4juM4juM4juM4juM4juM4juM4juM4juPIP+MXJSwNqqYAYPAAAAAASUVORK5CYII=",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/caffe_macinato_in_mano.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

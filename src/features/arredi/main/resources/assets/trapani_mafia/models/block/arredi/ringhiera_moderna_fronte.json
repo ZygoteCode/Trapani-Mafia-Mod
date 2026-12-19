@@ -1,0 +1,96 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/architettura/ringhiera_moderna.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/ferro_e_luce",
+    "1": "trapani_mafia:block/arredi/ferro_battuto",
+    "particle": "trapani_mafia:block/arredi/ferro_e_luce"
+  },
+  "elements": [
+    {
+      "name": "fronte_bacchette",
+      "from": [
+        0,
+        0.4,
+        1.2
+      ],
+      "to": [
+        16,
+        15,
+        1.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            2,
+            16,
+            8
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            8,
+            2,
+            16,
+            8
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "fronte_corrimano",
+      "from": [
+        0,
+        14.9,
+        0.5
+      ],
+      "to": [
+        16,
+        15.7,
+        1.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            8,
+            0.4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            8,
+            0.4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            8,
+            0.7
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            8,
+            0.7
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

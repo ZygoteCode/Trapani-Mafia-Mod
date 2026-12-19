@@ -1,0 +1,52 @@
+{
+ "topic": "farewell",
+ "lines": [
+  {
+   "id": "fw.1",
+   "scn": "Ni videmu!",
+   "it": "Ci vediamo!",
+   "en": "See you!",
+   "certainty": "comune"
+  },
+  {
+   "id": "fw.2",
+   "scn": "Statti bonu!",
+   "it": "Stammi bene!",
+   "en": "Take care!",
+   "certainty": "comune"
+  },
+  {
+   "id": "fw.3",
+   "scn": "Salutami a to' matri!",
+   "it": "Salutami tua madre!",
+   "en": "Say hi to your mother!",
+   "certainty": "comune"
+  },
+  {
+   "id": "fw.4",
+   "scn": "Amunì, ca è tardu.",
+   "it": "Dai, che è tardi.",
+   "en": "Come on, it's late.",
+   "certainty": "da_verificare",
+   "when": {
+    "hours": [
+     19,
+     24
+    ]
+   }
+  },
+  {
+   "id": "fw.5",
+   "scn": "Bonanotti!",
+   "it": "Buonanotte!",
+   "en": "Good night!",
+   "certainty": "comune",
+   "when": {
+    "hours": [
+     21,
+     24
+    ]
+   }
+  }
+ ]
+}

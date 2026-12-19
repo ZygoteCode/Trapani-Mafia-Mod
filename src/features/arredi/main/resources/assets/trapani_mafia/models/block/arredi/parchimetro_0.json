@@ -1,0 +1,82 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/strada/parchimetro.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/colonnine",
+    "1": "trapani_mafia:block/arredi/strada",
+    "particle": "trapani_mafia:block/arredi/colonnine"
+  },
+  "elements": [
+    {
+      "name": "corpo",
+      "from": [
+        5.0,
+        0.0,
+        5.6
+      ],
+      "to": [
+        11.0,
+        22.4,
+        10.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            4,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            2,
+            4,
+            2.6,
+            8
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            2,
+            4,
+            2.75,
+            8
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            2,
+            4,
+            2.6,
+            8
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            2,
+            4,
+            2.75,
+            5.2
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            2,
+            4,
+            2.75,
+            5.2
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

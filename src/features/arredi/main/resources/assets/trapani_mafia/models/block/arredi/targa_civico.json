@@ -1,0 +1,121 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/strada/targa_civico.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/targhe",
+    "1": "trapani_mafia:block/arredi/cifre",
+    "particle": "trapani_mafia:block/arredi/targhe"
+  },
+  "elements": [
+    {
+      "name": "fondo",
+      "from": [
+        5.8,
+        8.6,
+        15.5
+      ],
+      "to": [
+        10.2,
+        12.1,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            5,
+            7.5,
+            7
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            5,
+            8.125,
+            5.875
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            5,
+            8.125,
+            5.875
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            5,
+            9.1,
+            5.125
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            5,
+            9.1,
+            5.125
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "cifra_20_1",
+      "from": [
+        8,
+        9.5,
+        15.46
+      ],
+      "to": [
+        9.2,
+        11.3,
+        15.46
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.6,
+            0,
+            3.2,
+            16
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "cifra_21_2",
+      "from": [
+        6.8,
+        9.5,
+        15.46
+      ],
+      "to": [
+        8,
+        11.3,
+        15.46
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.2,
+            0,
+            4.8,
+            16
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

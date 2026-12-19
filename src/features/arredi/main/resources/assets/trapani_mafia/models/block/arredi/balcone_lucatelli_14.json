@@ -1,0 +1,150 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/balcone_lucatelli.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/lucatelli",
+    "particle": "trapani_mafia:block/arredi/lucatelli"
+  },
+  "elements": [
+    {
+      "name": "voluta_b",
+      "from": [
+        -1.7,
+        1.8,
+        -4.4
+      ],
+      "to": [
+        4.7,
+        8.2,
+        0.0
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          1.5,
+          5.0,
+          0.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            4.5333,
+            0.8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            4.3667,
+            0.8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            4.3667,
+            0.8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            4,
+            0,
+            4.5333,
+            0.55
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            4,
+            0,
+            4.5333,
+            0.55
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "voluta_b_cuore",
+      "from": [
+        -0.26,
+        3.24,
+        -5.4
+      ],
+      "to": [
+        3.26,
+        6.76,
+        0.0
+      ],
+      "rotation": {
+        "angle": -20,
+        "axis": "z",
+        "origin": [
+          1.5,
+          5.0,
+          0.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            4.2933,
+            0.44
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            4.45,
+            0.44
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            4.45,
+            0.44
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            4,
+            0,
+            4.2933,
+            0.675
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            4,
+            0,
+            4.2933,
+            0.675
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/trifora_rua.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/rua_nova",
+    "particle": "trapani_mafia:block/arredi/rua_nova"
+  },
+  "elements": [
+    {
+      "name": "muro_0",
+      "from": [
+        -16.0,
+        0.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        10.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.2,
+            2.75,
+            6.4,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            3.2,
+            2.75,
+            4.8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            6.4,
+            2,
+            9.6,
+            3.25
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            3.2,
+            2.75,
+            4.8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6.4,
+            2,
+            9.6,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "base_1",
+      "from": [
+        2.5,
+        10.0,
+        0.6
+      ],
+      "to": [
+        5.5,
+        13.0,
+        3.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.4,
+            2,
+            6.7,
+            2.375
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6.4,
+            2,
+            6.7,
+            2.375
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6.4,
+            2,
+            6.7,
+            2.375
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6.4,
+            2,
+            6.7,
+            2.375
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "davanzale",
+      "from": [
+        -13.6,
+        7.0,
+        -2.8
+      ],
+      "to": [
+        13.6,
+        10.0,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.4,
+            2,
+            9.12,
+            2.375
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6.4,
+            2,
+            6.68,
+            2.375
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6.4,
+            2,
+            6.68,
+            2.375
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6.4,
+            2,
+            9.12,
+            2.35
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            6.4,
+            2,
+            9.12,
+            2.35
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

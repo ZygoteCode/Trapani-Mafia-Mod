@@ -1,0 +1,483 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "cappello_viaggio",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "42822773-11a9-44e0-a7eb-4217e34a6d76",
+			"name": "tesa",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				-1.6,
+				11.36,
+				-2.24
+			],
+			"to": [
+				17.6,
+				12.32,
+				18.24
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						12,
+						0.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						24,
+						0,
+						36.8,
+						0.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						12,
+						0,
+						24,
+						0.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						37,
+						0,
+						49.8,
+						0.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						1,
+						12,
+						13.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						12,
+						1,
+						24,
+						13.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "67c661b3-6b48-4d2b-9d4c-c9463478f40a",
+			"name": "cupola",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				1.08,
+				11.96,
+				1.08
+			],
+			"to": [
+				14.92,
+				16.52,
+				14.92
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						14,
+						8.4,
+						16.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						18,
+						14,
+						26.4,
+						16.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						9,
+						14,
+						17.4,
+						16.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						27,
+						14,
+						35.4,
+						16.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						24,
+						1,
+						32.4,
+						9.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						33,
+						1,
+						41.4,
+						9.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "af040638-6764-418b-9e65-3c1da963d066",
+			"name": "piega_destra",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				9.44,
+				16.16,
+				1.92
+			],
+			"to": [
+				14.24,
+				17.76,
+				14.08
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						50,
+						0,
+						53,
+						1
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						56,
+						0,
+						63.6,
+						1
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						53,
+						0,
+						56,
+						1
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						36,
+						14,
+						43.6,
+						15
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						17,
+						3,
+						24.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						3,
+						17,
+						6,
+						24.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "d4f1a734-e810-4580-82b5-734c419fc819",
+			"name": "piega_sinistra",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				1.76,
+				16.16,
+				1.92
+			],
+			"to": [
+				6.56,
+				17.76,
+				14.08
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						44,
+						14,
+						47,
+						15
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						50,
+						14,
+						57.6,
+						15
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						47,
+						14,
+						50,
+						15
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						25,
+						7.6,
+						26
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						6,
+						17,
+						9,
+						24.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						9,
+						17,
+						12,
+						24.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "80c32e8c-f811-4052-be44-0eedbaf92032",
+			"name": "penna",
+			"origin": [
+				15.52,
+				12.8,
+				7.2
+			],
+			"rotation": [
+				12,
+				0,
+				0
+			],
+			"color": 4,
+			"type": "cube",
+			"from": [
+				15.2,
+				12.8,
+				6.4
+			],
+			"to": [
+				16,
+				16.96,
+				8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						58,
+						14,
+						58.5,
+						16.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						60,
+						14,
+						61,
+						16.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						59,
+						14,
+						59.5,
+						16.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						61,
+						14,
+						62,
+						16.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						62,
+						14,
+						62.5,
+						15
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						63,
+						14,
+						63.5,
+						15
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"42822773-11a9-44e0-a7eb-4217e34a6d76",
+		"67c661b3-6b48-4d2b-9d4c-c9463478f40a",
+		"af040638-6764-418b-9e65-3c1da963d066",
+		"d4f1a734-e810-4580-82b5-734c419fc819",
+		"80c32e8c-f811-4052-be44-0eedbaf92032"
+	],
+	"textures": [
+		{
+			"uuid": "f1661c52-91a2-42d3-bece-12af167c9fe3",
+			"name": "cappello_viaggio.png",
+			"source": "data:image/png;base64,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",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/cappello_viaggio.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

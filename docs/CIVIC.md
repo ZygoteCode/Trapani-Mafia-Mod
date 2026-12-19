@@ -1,0 +1,86 @@
+# Vita civile: beni confiscati (v0.3.0)
+
+La mod racconta le organizzazioni criminali solo come satira immaginaria; questa parte mostra invece la risposta della città, ispirata a ciò che in Italia avviene davvero con la **legge 109/1996** sul riutilizzo sociale dei beni confiscati alle mafie.
+
+## Come funziona
+
+1. Un giocatore delle forze dell'ordine chiude un'indagine arrestando il colpevole (vedi [JUSTICE.md](JUSTICE.md)). Se il colpevole è membro di una delle organizzazioni immaginarie, scatta il **sequestro** di un immobile riconducibile all'organizzazione (evento `TrapaniEvents.CULPRIT_ARRESTED`).
+2. L'immobile è scelto da `ConfiscationPlanner` (coperto da `ConfiscationPlannerTest`): un negozio, un magazzino, un ufficio o un garage reale entro 260 blocchi dalla casa dell'arrestato, con una porta su strada e un indirizzo, mai una chiesa, una scuola, un monumento o un'abitazione, mai un immobile già confiscato.
+3. Il giocatore riceve un messaggio della Procura; la Gazzetta della Falce pubblica la notizia del sequestro.
+4. Le fasi vere (studio [studi/MAFIA_E_ANTIMAFIA.md](studi/MAFIA_E_ANTIMAFIA.md), sezione 3), un giorno di gioco ciascuna, ognuna con il suo cartello accanto alla porta (in italiano, uguale per tutti):
+   - **sequestro**: sigilli e amministratore giudiziario, cartello rosso «SOTTO SEQUESTRO — Autorità giudiziaria»;
+   - **confisca e bando del Comune**: «BENE CONFISCATO — Bando del Comune per il riuso sociale», e la notizia del bando sul telefono;
+   - **lavori**: «LAVORI IN CORSO — riuso sociale: Doposcuola», con un'impalcatura dall'altro lato della porta;
+   - **apertura** dopo **tre giorni**: l'impalcatura viene smontata e compare la **targa** «BENE CONFISCATO — restituito alla — collettività — Doposcuola»; tutti i giocatori leggono l'annuncio dell'assegnazione a un'associazione immaginaria (Associazione «Cortile Aperto», Cooperativa sociale «Saline Pulite», Doposcuola «I Picciriddi», Biblioteca popolare «Pagine di Mare», …).
+5. **Il bando (v0.4.0).** Durante la fase di confisca il bando è aperto nell'app **Comune** del telefono: ogni giocatore può proporre un uso per ciascun immobile (doposcuola, biblioteca, centro giovanile, centro anziani, sportello antiracket, cooperativa), una volta sola, e riceve +2 di reputazione cittadina e il ringraziamento del Comune. All'inizio dei lavori il bando si chiude: vince l'uso più proposto; a parità vince il bisogno del quartiere se è tra i più votati, altrimenti il primo in ordine alfabetico; chi ha partecipato riceve l'esito. Senza proposte decide il quartiere, come sotto.
+6. L'uso, se nessuno propone, lo sceglie il **bando secondo i bisogni del quartiere** (`ConfiscationPlanner.useFor`, coperto dai test): si confronta il censimento entro 200 blocchi con quello di tutta la città e vince la fascia d'età più presente del solito (bambini di 6-13 anni: **doposcuola**; ragazzi di 14-19 anni: **centro giovanile**; ultrasessantacinquenni: **centro diurno per anziani**, come la palazzina confiscata di Trapani finanziata nel 2026); se nessuna spicca e intorno ci sono almeno 15 negozi e bar, uno **sportello antiracket**; altrimenti una **biblioteca di quartiere** o il laboratorio di una **cooperativa sociale**.
+7. Di giorno (9–19), mentre un giocatore è vicino, due **volontari** (residenti del censimento, mai membri delle organizzazioni né agenti) lavorano davanti all'immobile e parlano del quartiere che si riprende i suoi spazi (battute `bene_confiscato`, in siciliano con sottotitoli).
+8. Parlando con un volontario si può **dare una mano** («Posso dare una mano con il doposcuola?»), una volta al giorno: reputazione cittadina +3, simpatia del volontario, ringraziamento dell'associazione sul telefono. Nessun compenso in denaro: è volontariato.
+
+9. **Le stanze cambiano (v0.11.0).** All'apertura il piano terra viene tagliato e arredato per il suo uso, come se il generatore lo avesse fatto così dall'inizio (`House.turned`, `Restituiti`): doposcuola, biblioteca, centro giovanile, centro anziani, sportello antiracket, cooperativa (`Trade`, `Shops`). Fronti, porte e scale restano quelli; cambiano solo le celle ancora com'erano, così ciò che un giocatore ha costruito lì resta. Si fa una volta sola, quando un giocatore è a meno di 90 blocchi e i chunk sono caricati; quali sono già fatti è salvato con il mondo (`trapani_mafia:restituiti`).
+10. **Chi ci va** (`CasaComune`): due del quartiere se ne occupano (un pensionato, uno studente, chi cercava lavoro), e i vicini dell'età giusta entro 420 blocchi vengono nelle ore di apertura: i bambini ogni pomeriggio di scuola, gli altri due giorni su tre. Nella cooperativa si comprano i prodotti delle terre confiscate.
+
+| Uso | Orari | Chi ci va |
+|---|---|---|
+| doposcuola | lun-ven 15:30-18:30, in periodo di scuola | 6-13 anni, fino a 10 |
+| biblioteca | lun-sab 9-12:45, lun-ven 16-19:20 | 14-80 anni, fino a 7 |
+| centro giovanile | ogni giorno 16:15-20:20 | 14-22 anni, fino a 9 |
+| centro anziani | ogni giorno 9-12 e 16-19:10 | dai 65 anni, fino a 10 |
+| sportello antiracket | lun-ven 9-13 e 16-19 | chi ha bisogno, 2 |
+| cooperativa | lun-sab 8:30-13 e 16-19:30 | chi compra, 3 |
+
+Admin e autotest: `/trapani confisca` sequestra e assegna subito un immobile vicino al giocatore; `/trapani confisca fasi` lo sequestra e lo fa passare per tutte le fasi, un giorno di gioco ciascuna.
+
+**La targa.** Finché il bene è sequestrato, messo a bando o in lavori, accanto alla porta c'è il cartello della fase. Quando apre, il cartello lascia il posto a una targa di marmo in cornice d'ottone sul muro, all'altezza degli occhi (`CivicFeature.placePlaque`): «BENE CONFISCATO, restituito alla collettività», l'uso scelto, «legge 109 del 1996», quella delle firme raccolte da Libera per il riuso sociale.
+
+## Quale edificio
+
+Il bene confiscato è un magazzino, un negozio o un ufficio con almeno 75 metri quadrati a piano terra (v0.11.0: deve poterci stare della gente), vicino alla casa dell'affiliato immaginario, con una porta su strada, mai un monumento, una chiesa, una scuola o una casa, e (dalla v0.8.0) **mai un edificio che contiene un'attività o un ufficio con un nome reale**: le insegne e il riquadro del luogo mostrerebbero un'attività vera come bene di un'organizzazione.
+
+## Senza progetti, l'abbandono (v0.8.0)
+
+Il bando per il riuso si chiude quando arriva almeno una proposta. Se il giorno dei lavori non c'è nessun progetto, il bando resta aperto; dopo tre giorni il bene è **in abbandono**: cartello «BENE CONFISCATO / in abbandono: / nessun progetto / al bando», ragnatele ai lati della porta, una notizia sulla Gazzetta della Falce. Nell'app «Comune» resta tra i bandi aperti, con l'avviso. Una proposta tardiva fa ripartire tutto: i lavori cominciano il giorno dopo e il bene apre quello successivo. Nella realtà molti beni destinati restano inutilizzati per anni (studio [MAFIA_E_ANTIMAFIA.md](studi/MAFIA_E_ANTIMAFIA.md), idea 2).
+
+## Commercio libero: il comitato dei negozi che non pagano (v0.5.0)
+
+Ispirato al consumo critico delle campagne antiracket (studio [studi/MAFIA_E_ANTIMAFIA.md](studi/MAFIA_E_ANTIMAFIA.md), idee 6-8; il comitato e lo slogan del gioco sono di fantasia):
+
+- In ogni mondo nuovo il **comitato di quartiere** parte con tre negozi del centro storico, vicino al Corso, con qualcuno dietro il banco (`Committee`).
+- Ogni negozio del comitato espone accanto alla porta, ad altezza d'occhio, una **vetrofania** verde: «NEGOZIO LIBERO — qui non si paga — il pizzo — Comitato». Compare quando un giocatore passa a meno di 48 blocchi.
+- Le organizzazioni lo sanno: un negozio del comitato **rifiuta sempre la busta** (vedi [FACTIONS.md](FACTIONS.md)).
+- Un commerciante che rifiuta la busta e denuncia porta il suo negozio nel comitato; la via risponde con le **lenzuola bianche ai balconi** (sotto) e, per solidarietà, aderisce anche il negozio più vicino.
+- **Comprare nei negozi liberi** sostiene il comitato: ogni acquisto conta una volta al giorno per giocatore e negozio e dà un punto di reputazione cittadina. Alle soglie di 4, 10, 18, 28, 40, 55 e 75 acquisti (poi ogni 25) aderisce il negozio più vicino che non c'è ancora: il comitato ringrazia con un messaggio e la Gazzetta della Falce ne parla. È l'effetto soglia: più clienti, più coraggio.
+- L'app **Comune** elenca i negozi liberi e il sostegno raccolto; dopo averla aperta, i negozi compaiono in verde sulla mappa del telefono.
+
+## Lenzuola ai balconi (v0.5.0)
+
+Dopo un tentativo di estorsione denunciato, nella via del negozio compaiono lenzuola bianche appese alle ringhiere di otto balconi, i più vicini (stendardi bianchi che pendono dal balcone), come le lenzuola ai balconi di Palermo dopo le stragi del 1992. I giocatori vicini leggono un messaggio; tre giorni di gioco dopo le lenzuola vengono tolte.
+
+## Accompagnare chi denuncia (v0.7.0)
+
+Chi rifiuta la busta e denuncia non deve restare solo (studio [MAFIA_E_ANTIMAFIA.md](studi/MAFIA_E_ANTIMAFIA.md), idea 8: nel Trapanese le denunce restano rare e chi denuncia rischia di perdere i clienti). Un'associazione antiracket di fantasia, **«Spalla a Spalla»**, apre un caso (`Antiracket`):
+- scrive al telefono di tutti i giocatori: un'attività (tipo e via, mai il nome) ha denunciato; l'udienza è tre giorni dopo, al Palazzo di Giustizia più vicino;
+- **sostegno**: l'associazione conta 1; ogni giocatore aggiunge 1 al giorno facendo la spesa lì e 1 al giorno parlando con chi ha denunciato («La città è con te», +2 di simpatia);
+- **il giorno dell'udienza** (dalle 8 alle 13) chi ha denunciato aspetta davanti alla porta del negozio quando un giocatore è vicino, e il dialogo offre l'accompagnamento: chi ha denunciato segue il giocatore e, arrivati a 8 blocchi dalla porta del Palazzo di Giustizia, dice una battuta e la denuncia è **confermata**;
+- alle 13 dell'udienza, senza accompagnamento: con almeno 3 di sostegno la denuncia è confermata (l'associazione accompagna), altrimenti è **ritirata** e il negozio lascia il comitato (la vetrofania viene tolta);
+- conferma: +10 di simpatia e +3 di reputazione civica a chi ha aiutato; la Gazzetta della Falce racconta l'esito senza nomi.
+
+Quando nasce un caso: dal secondo ciclo di un mondo, il giorno 10 di ogni ciclo dalle 9, le organizzazioni provano con un negozio che non fa parte del comitato e il titolare denuncia (lenzuola ai balconi, il negozio entra nel comitato, il caso si apre). Una richiesta di pizzo fatta da un giocatore apre il caso solo se c'è almeno un altro giocatore online: in una partita da soli, chi chiede la busta non riceve l'appello. `/trapani denuncia` (operatori) fa accadere subito il tentativo.
+
+## Adesivi all'alba (v0.8.0)
+
+Una volta in ogni mondo (dal secondo ciclo, all'alba del giorno 21; `/trapani adesivi` per gli operatori) la città si sveglia con **adesivi listati a lutto**: cartellini chiari con una cornice nera e uno slogan originale («La dignità non ha prezzo», «Chi paga compra paura», «Noi non paghiamo»), come gli adesivi apparsi a Palermo nel giugno 2004 (studio [MAFIA_E_ANTIMAFIA.md](studi/MAFIA_E_ANTIMAFIA.md), idea 7; lo slogan storico non viene copiato).
+- Per cinque giorni il giro del comitato ne attacca fino a 8 alla volta sui muri vicino a ogni giocatore (al massimo 400 in città, ad almeno 4 blocchi l'uno dall'altro), solo su edifici comuni: mai su chiese, monumenti, rovine, castelli e torri. Dopo cinque giorni vengono tolti, via per via, quando passa un giocatore.
+- Due negozi vicini al comitato aderiscono; il comitato scrive al telefono di tutti; la Gazzetta della Falce ne parla il giorno stesso e il giorno dopo; i cittadini ne parlano nelle chiacchiere (`TalkOfTheTown`, argomento `adesivi`).
+- I negozianti del comitato danno un rotolo di 16 adesivi al giorno; il giocatore ne attacca uno con il tasto usa su un muro libero all'altezza degli occhi (un punto di reputazione civica ogni quattro).
+
+## Scelte di rappresentazione
+
+- Le vittime e la comunità stanno al centro, non chi commetteva i reati; le organizzazioni restano immaginarie e i loro membri non diventano personaggi da ammirare.
+- I tempi reali (anni tra sequestro, confisca definitiva, bando, lavori e apertura) sono compressi in tre giorni di gioco: è dichiarato qui e nel messaggio della Procura.
+- Le battute dei volontari sono segnate «da verificare» finché non le rivede un parlante trapanese.
+- L'associazione antiracket e il suo nome sono inventati; la conferma e il ritiro della denuncia sono entrambi possibili, senza premi in denaro.
+
+## Da fare
+
+Degrado del bene se nessuno partecipa al bando, beni che diventano presidi pubblici, volontariato su terreni confiscati fuori città, l'impresa confiscata che resiste al boicottaggio, scelte dei commercianti che non pagano (consumo critico), effetti sul quartiere (meno paura, più attività) misurati nel tempo. La giornata del 21 marzo c'è dalla v0.3.0 (vedi [EVENTS.md](EVENTS.md)).

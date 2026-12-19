@@ -1,0 +1,45 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/finestra_dogana.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/dogana",
+    "particle": "trapani_mafia:block/arredi/dogana"
+  },
+  "elements": [
+    {
+      "name": "infisso_1",
+      "from": [
+        -1.0,
+        -1.0,
+        3.0
+      ],
+      "to": [
+        17.0,
+        22.0,
+        3.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            2,
+            14.25,
+            4.875
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            2,
+            14.25,
+            4.875
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

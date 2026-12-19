@@ -1,0 +1,114 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/monumenti/finestra_stazione.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/stazione",
+    "particle": "trapani_mafia:block/arredi/stazione"
+  },
+  "elements": [
+    {
+      "name": "parapetto",
+      "from": [
+        -16.0,
+        0.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            10.6667,
+            5.3333,
+            13.3333
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            10.6667,
+            0,
+            13.3333,
+            2.6667
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            5.3333,
+            0,
+            10.6667,
+            2.6667
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "balaustrini",
+      "from": [
+        -12.0,
+        2.0,
+        -0.7
+      ],
+      "to": [
+        12.0,
+        14.0,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.3333,
+            11,
+            9.3333,
+            13
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            5.3333,
+            0,
+            5.45,
+            2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            5.3333,
+            0,
+            5.45,
+            2
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            5.3333,
+            0,
+            9.3333,
+            0.1167
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            5.3333,
+            0,
+            9.3333,
+            0.1167
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

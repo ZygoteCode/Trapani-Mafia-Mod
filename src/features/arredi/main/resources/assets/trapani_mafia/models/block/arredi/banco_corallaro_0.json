@@ -1,0 +1,259 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/botteghe/banco_corallaro.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/vestiti",
+    "1": "trapani_mafia:block/arredi/bar",
+    "particle": "trapani_mafia:block/arredi/vestiti"
+  },
+  "elements": [
+    {
+      "name": "piano_0",
+      "from": [
+        0.0,
+        11.0,
+        2.4
+      ],
+      "to": [
+        16.0,
+        12.6,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            12,
+            8,
+            12.4
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            4,
+            12,
+            8,
+            12.4
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            4,
+            12,
+            7.4,
+            12.4
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            4,
+            12,
+            8,
+            15.4
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            4,
+            12,
+            8,
+            15.4
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "gamba_0",
+      "from": [
+        0.8,
+        0.0,
+        3.0
+      ],
+      "to": [
+        2.4,
+        11.0,
+        4.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            12,
+            4.4,
+            14.75
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            4,
+            12,
+            4.4,
+            14.75
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            4,
+            12,
+            4.4,
+            14.75
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            4,
+            12,
+            4.4,
+            14.75
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "gamba_2",
+      "from": [
+        0.8,
+        0.0,
+        14.0
+      ],
+      "to": [
+        2.4,
+        11.0,
+        15.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            12,
+            4.4,
+            14.75
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            4,
+            12,
+            4.4,
+            14.75
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            4,
+            12,
+            4.4,
+            14.75
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            4,
+            12,
+            4.4,
+            14.75
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "cuscino",
+      "from": [
+        10.0,
+        12.6,
+        4.0
+      ],
+      "to": [
+        20.0,
+        13.2,
+        12.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.25,
+            7.25,
+            5,
+            7.5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4.25,
+            7.25,
+            5,
+            7.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4.25,
+            7.25,
+            5,
+            7.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4.25,
+            7.25,
+            5,
+            7.5
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "attrezzi",
+      "from": [
+        3.0,
+        12.7,
+        5.0
+      ],
+      "to": [
+        8.0,
+        12.7,
+        11.0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0.25,
+            4.25,
+            3.5,
+            7.75
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,484 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "tenda_sole",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 16,
+		"height": 16
+	},
+	"elements": [
+		{
+			"uuid": "5d43870b-d3b7-469c-a3db-78613cb384f1",
+			"name": "rullo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				0,
+				10.6,
+				13.6
+			],
+			"to": [
+				32,
+				12.8,
+				16
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						14,
+						16,
+						15.1
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						14,
+						1.2,
+						15.1
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"west": {
+					"uv": [
+						0,
+						14,
+						1.2,
+						15.1
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						14,
+						16,
+						15.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						14,
+						16,
+						15.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "5d84477c-8a05-49c0-a3e3-d13944c30785",
+			"name": "telo",
+			"origin": [
+				16,
+				11.8,
+				14.6
+			],
+			"rotation": [
+				-22.5,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				0.4,
+				11.8,
+				-9
+			],
+			"to": [
+				31.6,
+				11.8,
+				14.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						12
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						12
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0,
+			"rotation_axis": "x"
+		},
+		{
+			"uuid": "ac0ee3f9-024d-413f-88ce-aec96bef5161",
+			"name": "balza",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				0.4,
+				-0.8,
+				-7.2
+			],
+			"to": [
+				31.6,
+				2.9,
+				-7.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						12,
+						16,
+						14
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"south": {
+					"uv": [
+						0,
+						12,
+						16,
+						14
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "0b029e05-f898-410b-9f51-59da260759fa",
+			"name": "braccio_sx",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				1.4,
+				2.2,
+				-7
+			],
+			"to": [
+				2,
+				3,
+				16
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						14,
+						0.3,
+						14.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						14,
+						11.5,
+						14.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"west": {
+					"uv": [
+						0,
+						14,
+						11.5,
+						14.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						14,
+						0.3,
+						16
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "07610717-c3e7-4218-a911-64fa492f8fe0",
+			"name": "braccio_dx",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 4,
+			"type": "cube",
+			"from": [
+				30,
+				2.2,
+				-7
+			],
+			"to": [
+				30.6,
+				3,
+				16
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						14,
+						0.3,
+						14.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						14,
+						11.5,
+						14.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"west": {
+					"uv": [
+						0,
+						14,
+						11.5,
+						14.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						14,
+						0.3,
+						16
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"5d43870b-d3b7-469c-a3db-78613cb384f1",
+		"5d84477c-8a05-49c0-a3e3-d13944c30785",
+		"ac0ee3f9-024d-413f-88ce-aec96bef5161",
+		"0b029e05-f898-410b-9f51-59da260759fa",
+		"07610717-c3e7-4218-a911-64fa492f8fe0"
+	],
+	"textures": [
+		{
+			"uuid": "c9829a3f-55ab-43ba-a2a3-fee2a861f6d8",
+			"name": "tenda_sole_verde.png",
+			"source": "data:image/png;base64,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",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/tenda_sole_verde.png",
+			"width": 32,
+			"height": 32,
+			"uv_width": 16,
+			"uv_height": 16,
+			"folder": "block/arredi",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

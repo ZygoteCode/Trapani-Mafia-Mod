@@ -1,0 +1,310 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "acquasantiera",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 16,
+		"height": 16
+	},
+	"elements": [
+		{
+			"uuid": "58358bcd-ef56-4e71-9481-1a18337ed8de",
+			"name": "base",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				5,
+				0,
+				5
+			],
+			"to": [
+				11,
+				1.6,
+				11
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						11,
+						8.8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						8,
+						8,
+						11,
+						8.8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						11,
+						8.8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						8,
+						8,
+						11,
+						8.8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						8,
+						8,
+						11,
+						11
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "aa789ced-c2df-44b7-a212-1d7f8befcafc",
+			"name": "colonna",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				6.6,
+				1.6,
+				6.6
+			],
+			"to": [
+				9.4,
+				11,
+				9.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						9.4,
+						12.7
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						8,
+						8,
+						9.4,
+						12.7
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						9.4,
+						12.7
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						8,
+						8,
+						9.4,
+						12.7
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "8c3dd9db-60a4-41fe-b5f0-a2d7f7447c0b",
+			"name": "vasca",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				3.6,
+				11,
+				3.6
+			],
+			"to": [
+				12.4,
+				14.6,
+				12.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						12.4,
+						9.8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						8,
+						8,
+						12.4,
+						9.8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						12.4,
+						9.8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						8,
+						8,
+						12.4,
+						9.8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						8,
+						8,
+						12.4,
+						12.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						8,
+						8,
+						12.4,
+						12.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"58358bcd-ef56-4e71-9481-1a18337ed8de",
+		"aa789ced-c2df-44b7-a212-1d7f8befcafc",
+		"8c3dd9db-60a4-41fe-b5f0-a2d7f7447c0b"
+	],
+	"textures": [
+		{
+			"uuid": "f5a8ce55-8b12-45da-aaab-be42b8a23596",
+			"name": "chiesa.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEr0lEQVR4nL1XW2tcVRRee5/bVEJmEpL5B76KPolWkFhtbWwtAbVFsCiC+iDSPvXBG15QwbRYRRAKrZcfoBb6pILSYKpS9UmEghA1wZkzzUzSpJ0zs8/Z8q199pkzk2bScqIrDOe22N+31vrW2jtCX5nTNMTanXHqdruUJAkFvk+J1iSloDhOyHUdOrznJK1HV2i13aLACWh8pHpTzy5tYVEUkdZEQhB145jiOCZBRJ7n0bVrbSpq7lYOWmsGwxVZkGDCFIhKQbANBBY/H+ogRp+grlKGiOvyfcn3SaRlKGpyK4fA9zhSgT8haEcpIBXHpFTMz/95CRKdUBJrCgKfnwGMUriuy1kpTuD3+eEeO5+CEqjT6fCj73usfqT//8lAkpDjOAzabneo01Fcf4gR7VmYwG2vtClJ4kzZiMr+AK71Ye4Cc6/7ogaxW507ChGQqKXnob5mcc/3yXFcklIyJeAJKSmOFb8D6Haai9piUcfxGEzx1ItJSoeT4joeJTx8BGfA+mMg4Uc7ihGQiBzGoGl0AEe0rutxaXDvoxWFoCAIOBvI3HaYBD5HgrHbbnN0tr0gMoDxtyjiZ2QgCEpMZjvaUHq+GadYDEqH2CA6mwU8KwW1YxaUmCDIwJCNwgTiWJGfkkC6QUQpxaA8+7kUPhPqRG2O3KYffoUJiLStAIQfCKAkAME3vANJzlCuHY0PNFLMRNEF/ln8Q4Oo45gW5fZN9QGyIIprkqDNTaDNVouqk5M8zOSwxR8/uY9VdnWtsanazKK94YVngOMXNhrZvfE1PpMTE2agiSEEHn3nQV1baDF489cjfD10fFo/8vae65K5vLxsbnB4KbIdX02jbTXW6ZsTc+KWkQkxdvt79PSpJ2nxUoMaS6t9/jbV42NjRh9pWvKRWp1Z3zDsZUYOgttov5o9Lw7OTvN6IPHnbzU6/9GP4tsP5vsCtPW2k9HW3NYbumi1VrhMWAxnykqlTPV6aLqMUtv/0pS20eKKdwB9+OX7mESiEjp04iE9qAcrPJTZzAyVLW6+S6pWJ7mrnHR/wbdyeZTJSrtQs7bGVwsOmz99UaAUfH/mojj9zCdkM2R9eGHeS8xSUHu5Us4OLiBmM2F9LWF7wL0pA3ie5GpzSQM033Jm2waomS0A3aw1pV1o99F79CDQ1HN36ulj9/a9t+AzbzyQvc+fIYzg8DNgjcZl0tqSMr52VrBO7CIqt7FYMZ6bPUdRx4zbwdqHf7Us/A3kTdzYl/tfuFt//f73YjDVllBeoNZWl5c0lF0PQxqrVHJ1N5FuNh1j+CW5Ehw8Pq3PvnV2Q6p3PX/Xhu4Aod1HdpruAHg9pEq5PAQcM8AA40iPq7atSqmdefbTDQqHRZHiVgT4Y+/u5TaE3xdvfmlKpxSrHoKC2T3BKL7XGbVayOA4XeU7Q1qgA6/NZCmeeb0nsLlTP4n1tYj2vzil6wstGsxGLxqRtqMBH5wNGD5J+p8UvmE4wS87V3VXIl70wKu79NKlRp9QRkZLVFto0oWPf2bQvcf2Zd/4H1dEM6Te190NqwO7oUrPhuHfK/TDZ7/0Ca0ZrmXgsO8+vJDd86J9bZjbDcMGa2TYbvgvtl4bSee5l/IAAAAASUVORK5CYII=",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/chiesa.png",
+			"width": 32,
+			"height": 32,
+			"uv_width": 16,
+			"uv_height": 16,
+			"folder": "block/arredi",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

@@ -1,0 +1,230 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/strada/parchimetro.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/colonnine",
+    "1": "trapani_mafia:block/arredi/strada",
+    "particle": "trapani_mafia:block/arredi/colonnine"
+  },
+  "elements": [
+    {
+      "name": "corpo",
+      "from": [
+        5.0,
+        -4.5,
+        5.3
+      ],
+      "to": [
+        11.0,
+        17.9,
+        10.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            4,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            2,
+            4,
+            2.6,
+            8
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            2,
+            4,
+            2.75,
+            8
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            2,
+            4,
+            2.6,
+            8
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            2,
+            4,
+            2.75,
+            5.2
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            2,
+            4,
+            2.75,
+            5.2
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "asta",
+      "from": [
+        7.6,
+        17.9,
+        7.3
+      ],
+      "to": [
+        8.4,
+        20.1,
+        8.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.1,
+            0.55
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.1,
+            0.55
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.1,
+            0.55
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.1,
+            0.55
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "pannello_solare",
+      "from": [
+        4.0,
+        19.9,
+        4.7
+      ],
+      "to": [
+        12.0,
+        20.5,
+        11.3
+      ],
+      "rotation": {
+        "angle": 18,
+        "axis": "x",
+        "origin": [
+          8.0,
+          20.1,
+          7.7
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            1,
+            0.15
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.825,
+            0.15
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            1,
+            0.15
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.825,
+            0.15
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            8,
+            8,
+            9,
+            9.65
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            1,
+            1.65
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  }
+}

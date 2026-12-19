@@ -1,0 +1,85 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "trapani_mafia:block/arredi/pietra_cornice",
+		"particle": "trapani_mafia:block/arredi/pietra_cornice"
+	},
+	"elements": [
+		{
+			"name": "listello",
+			"from": [
+				0,
+				9.4,
+				14.8
+			],
+			"to": [
+				16,
+				12,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						4,
+						0.65
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						4,
+						0,
+						8,
+						0.3
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "toro",
+			"from": [
+				0,
+				12,
+				13.6
+			],
+			"to": [
+				16,
+				14.8,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						4,
+						0.7
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4,
+						0.6
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						4,
+						0,
+						8,
+						0.6
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,546 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/interni/poltrona.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/divano_verde",
+    "particle": "trapani_mafia:block/arredi/divano_verde"
+  },
+  "elements": [
+    {
+      "name": "base",
+      "from": [
+        0.8,
+        1.6,
+        3
+      ],
+      "to": [
+        15.2,
+        6.4,
+        15.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            7.2,
+            2.4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            7.2,
+            2.4
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            12,
+            15.2,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "cuscino_0",
+      "from": [
+        3.4,
+        6.4,
+        2.4
+      ],
+      "to": [
+        12.6,
+        8.8,
+        12.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            4,
+            16,
+            6
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            16,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "schienale_0",
+      "from": [
+        3.4,
+        8,
+        10.8
+      ],
+      "to": [
+        12.6,
+        15.4,
+        14
+      ],
+      "rotation": {
+        "angle": -8,
+        "axis": "x",
+        "origin": [
+          8,
+          8,
+          12.4
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            16,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            4.6,
+            1.6
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "spalliera",
+      "from": [
+        0.8,
+        6.4,
+        13.4
+      ],
+      "to": [
+        15.2,
+        14.8,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            7.2,
+            4.2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            1.3,
+            4.2
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            7.2,
+            4.2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1.3,
+            4.2
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            7.2,
+            1.3
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "bracciolo_ovest",
+      "from": [
+        0.6,
+        1.6,
+        2.6
+      ],
+      "to": [
+        3.4,
+        11,
+        15.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            1.4,
+            4.7
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            6.5,
+            4.7
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            1.4,
+            4.7
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            6.5,
+            4.7
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            1.4,
+            6.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "bracciolo_est",
+      "from": [
+        12.6,
+        1.6,
+        2.6
+      ],
+      "to": [
+        15.4,
+        11,
+        15.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            1.4,
+            4.7
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            6.5,
+            4.7
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            1.4,
+            4.7
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            6.5,
+            4.7
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            1.4,
+            6.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "piede_00",
+      "from": [
+        1.4,
+        0,
+        3.4
+      ],
+      "to": [
+        2.8,
+        1.6,
+        4.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            8,
+            12,
+            12
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            8,
+            12,
+            12
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            8,
+            12,
+            12
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            8,
+            12,
+            12
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "piede_01",
+      "from": [
+        1.4,
+        0,
+        13.4
+      ],
+      "to": [
+        2.8,
+        1.6,
+        14.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            8,
+            12,
+            12
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            8,
+            12,
+            12
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            8,
+            12,
+            12
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            8,
+            12,
+            12
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "piede_10",
+      "from": [
+        13.2,
+        0,
+        3.4
+      ],
+      "to": [
+        14.6,
+        1.6,
+        4.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            8,
+            12,
+            12
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            8,
+            12,
+            12
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            8,
+            12,
+            12
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            8,
+            12,
+            12
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "piede_11",
+      "from": [
+        13.2,
+        0,
+        13.4
+      ],
+      "to": [
+        14.6,
+        1.6,
+        14.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            8,
+            12,
+            12
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            8,
+            12,
+            12
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            8,
+            12,
+            12
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            8,
+            12,
+            12
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "centrino",
+      "from": [
+        3,
+        9.6,
+        10.6
+      ],
+      "to": [
+        13,
+        15.6,
+        10.6
+      ],
+      "rotation": {
+        "angle": -8,
+        "axis": "x",
+        "origin": [
+          8,
+          8,
+          12.4
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            8,
+            13
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

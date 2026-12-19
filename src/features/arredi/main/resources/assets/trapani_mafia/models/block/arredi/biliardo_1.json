@@ -1,0 +1,112 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/botteghe/biliardo.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/tovaglie",
+    "1": "trapani_mafia:block/arredi/mobili_noce",
+    "particle": "trapani_mafia:block/arredi/tovaglie"
+  },
+  "elements": [
+    {
+      "name": "panno_10",
+      "from": [
+        0.0,
+        11.6,
+        0.0
+      ],
+      "to": [
+        16.0,
+        12.0,
+        16.0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            12.25,
+            0.5,
+            12.75,
+            1.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "cassa_10",
+      "from": [
+        0.0,
+        8.6,
+        0.0
+      ],
+      "to": [
+        16.0,
+        11.6,
+        16.0
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            8,
+            4,
+            8.75
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "sponda_11",
+      "from": [
+        0.0,
+        12.0,
+        14.4
+      ],
+      "to": [
+        16.0,
+        13.4,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            8,
+            8,
+            8.35
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            4,
+            8,
+            8,
+            8.35
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            4,
+            8,
+            8,
+            8.4
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

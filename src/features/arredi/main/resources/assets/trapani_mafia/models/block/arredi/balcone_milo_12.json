@@ -1,0 +1,151 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/balcone_milo.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/milo",
+    "particle": "trapani_mafia:block/arredi/milo"
+  },
+  "elements": [
+    {
+      "name": "timpano_a_0",
+      "from": [
+        8.461,
+        8.446,
+        -5.0
+      ],
+      "to": [
+        12.721,
+        11.446,
+        0.0
+      ],
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 51.25,
+        "origin": [
+          10.591,
+          9.946,
+          0.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            5.3333,
+            0,
+            5.6884,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            5.3333,
+            0,
+            5.75,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            5.3333,
+            0,
+            5.75,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            5.3333,
+            0,
+            5.6884,
+            0.625
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            5.3333,
+            0,
+            5.6884,
+            0.625
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "timpano_a_1",
+      "from": [
+        11.156,
+        10.748,
+        -5.0
+      ],
+      "to": [
+        15.416,
+        13.748,
+        0.0
+      ],
+      "rotation": {
+        "angle": 29.75,
+        "axis": "z",
+        "origin": [
+          13.286,
+          12.248,
+          0.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            5.3333,
+            0,
+            5.6884,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            5.3333,
+            0,
+            5.75,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            5.3333,
+            0,
+            5.75,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            5.3333,
+            0,
+            5.6884,
+            0.625
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            5.3333,
+            0,
+            5.6884,
+            0.625
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

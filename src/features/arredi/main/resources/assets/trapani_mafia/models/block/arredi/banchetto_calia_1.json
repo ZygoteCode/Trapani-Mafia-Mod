@@ -1,0 +1,420 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/mercato/banchetto_calia.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/mercato",
+    "particle": "trapani_mafia:block/arredi/mercato"
+  },
+  "elements": [
+    {
+      "name": "cavalletto_1",
+      "from": [
+        13.4,
+        0.0,
+        4.0
+      ],
+      "to": [
+        14.6,
+        10.0,
+        13.6
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            1.2,
+            2.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1.2,
+            2.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "piano",
+      "from": [
+        -15.8,
+        10.0,
+        2.6
+      ],
+      "to": [
+        15.8,
+        11.0,
+        15.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2,
+            0.25
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            1.55,
+            0.25
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            2,
+            0.25
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1.55,
+            0.25
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2,
+            3.1
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2,
+            3.1
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "telo",
+      "from": [
+        -15.8,
+        0.8,
+        2.4
+      ],
+      "to": [
+        15.8,
+        11.0,
+        2.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            4,
+            10.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            4,
+            10.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "telo_est",
+      "from": [
+        15.8,
+        0.8,
+        2.4
+      ],
+      "to": [
+        15.8,
+        11.0,
+        13.0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            8,
+            1.375,
+            10.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            1.375,
+            10.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "sacco_2",
+      "from": [
+        -2.9,
+        11.0,
+        3.2
+      ],
+      "to": [
+        2.9,
+        14.4,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            4,
+            0.25,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            4,
+            0.25,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            4,
+            0.25,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            4,
+            0.25,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            6,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "sacco_3",
+      "from": [
+        3.2,
+        11.0,
+        3.2
+      ],
+      "to": [
+        9.0,
+        14.9,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            4,
+            0.25,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            4,
+            0.25,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            4,
+            0.25,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            4,
+            0.25,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6,
+            4,
+            8,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "sacco_4",
+      "from": [
+        9.3,
+        11.0,
+        3.2
+      ],
+      "to": [
+        15.1,
+        14.4,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            4,
+            0.25,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            4,
+            0.25,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            4,
+            0.25,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            4,
+            0.25,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            4,
+            10,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "coni",
+      "from": [
+        -13.0,
+        11.0,
+        10.0
+      ],
+      "to": [
+        13.0,
+        15.4,
+        14.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            4,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.55,
+            1.1
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            2,
+            1.1
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.55,
+            1.1
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            10,
+            4,
+            12,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

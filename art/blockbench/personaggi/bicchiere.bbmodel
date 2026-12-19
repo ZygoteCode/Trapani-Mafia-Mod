@@ -1,0 +1,315 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "bicchiere",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 32,
+		"height": 32
+	},
+	"elements": [
+		{
+			"uuid": "a337259a-4c40-4fb7-8673-e43be3cce8ab",
+			"name": "bicchiere",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				6,
+				1,
+				5.2
+			],
+			"to": [
+				10,
+				7,
+				9.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						4,
+						6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						8,
+						0,
+						12,
+						6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						4,
+						0,
+						8,
+						6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						12,
+						0,
+						16,
+						6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						16,
+						0,
+						20,
+						4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						20,
+						0,
+						24,
+						4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "552bbfa3-070a-4536-a16d-d62722b43c60",
+			"name": "panno",
+			"origin": [
+				8,
+				4,
+				4
+			],
+			"rotation": [
+				0,
+				0,
+				12
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				4.8,
+				2,
+				3.6
+			],
+			"to": [
+				11.2,
+				6.4,
+				5
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						24,
+						0,
+						30.4,
+						4.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						7,
+						6,
+						8.4,
+						10.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						6,
+						6.4,
+						10.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						9,
+						6,
+						10.4,
+						10.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						11,
+						6.4,
+						12.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						7,
+						11,
+						13.4,
+						12.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "e6c9379d-7076-4b94-80cb-631dac4792c6",
+			"name": "lembo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				9.6,
+				-1.4,
+				3.8
+			],
+			"to": [
+				12,
+				3.6,
+				4.8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						11,
+						6,
+						13.4,
+						11
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						31,
+						0,
+						32,
+						5
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						14,
+						6,
+						16.4,
+						11
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						17,
+						6,
+						18,
+						11
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						14,
+						11,
+						16.4,
+						12
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						17,
+						11,
+						19.4,
+						12
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"a337259a-4c40-4fb7-8673-e43be3cce8ab",
+		"552bbfa3-070a-4536-a16d-d62722b43c60",
+		"e6c9379d-7076-4b94-80cb-631dac4792c6"
+	],
+	"textures": [
+		{
+			"uuid": "e1cb9497-4b17-4161-b7ca-cfd0ba473f48",
+			"name": "bicchiere.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACqUlEQVR4nO1UuW4UQRCt7rkPfCQYiJAcIT6BkAwRAAECiQTBVzoxAeIDHOBDPrTCZm2zrHdt70zPbM8UeuWZ9RJ6SQjmSStNd/W+el31uqg3zpgaHA2vePvkfLbe/zXig8F4tv5+fMY7/cHteu5si83tI97Y2uWNrT3+stvj/sk+b756wRe/j/n05wFfjU/565uXPBz84LP+IetpWdI4N0JU1zXFSSJEWcVcFoV85xVL3PU8iuJY9gwzx833PHCwqip69mSdTJYRkSJmJmstOY5DxhiydU22qsjzPNJIshyFCn/2fJ+m06kQxY5SSmshixwlcZAUeS7xUCkFwS1MfSMS8ThJ6dvOIdVcUxgG5GotIsANPk9r0kpRWZak2xsBEGPtjQAREcdSlRZhGBJEtdCOcxsDIxH5QSDJKmspimJSShEC1lZyLkkSmjacqIA7TyKk+nZdGCOH5gWCfFbuOXEtnj9dFyEtRsMTtswURaFUUFrNLLxFUZCC0Vo1uC3KpFEirSUh4LiuxHzfl+82McQ8Xk3/SnhX6Ht2SIef3tEqXdIqj+lRNKXe5/eyXqFLuu8behiWtOYbWqouaO/Da1rhESXlgHof39LlqC/uXlSAC2fCYzAHfigP2okbB0EgrkU18tyQ6zrS08kklz08DlQMHAsL8FD6picgz/OcAq1nxK7rSu+QEGtfa3E2xAaOM2vXwgK01o1LrQhAn+FSvAD0GHuIYR/iUGuYJ01TOQehOLOwgKIdNnkutwW4WSNpa762IkUzQBDHQMEeWrUoFEyUGyNZ26fiOJqKopSbQYBMrGaYwAuIJ3Es00zeuVKUZZlUJV1au1M5XPwxjiMhvr6+lmGDoYEWTCaZJMrgiyAQceg/Jli6/OCfnl+HDh06dOjQoUOH/wZ/AN8Zl/Y7DYQ8AAAAAElFTkSuQmCC",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/bicchiere.png",
+			"width": 32,
+			"height": 32,
+			"uv_width": 32,
+			"uv_height": 32,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

@@ -1,0 +1,45 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/portone_governo.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "1": "trapani_mafia:block/arredi/portone_governo",
+    "particle": "trapani_mafia:block/arredi/governo"
+  },
+  "elements": [
+    {
+      "name": "anta_1",
+      "from": [
+        -10.0,
+        -16.0,
+        8.0
+      ],
+      "to": [
+        26.0,
+        32.0,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            9,
+            6
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            9,
+            6
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

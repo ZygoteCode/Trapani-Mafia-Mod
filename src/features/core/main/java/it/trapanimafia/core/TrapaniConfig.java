@@ -1,0 +1,258 @@
+package it.trapanimafia.core;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonParseException;
+import it.trapanimafia.TrapaniMafiaMod;
+import net.fabricmc.loader.api.FabricLoader;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+/**
+ * {@code config/trapani-mafia.json}. Missing keys keep their defaults, out-of-range values are clamped,
+ * and an unreadable file never replaces a valid configuration (the previous values stay active).
+ */
+public final class TrapaniConfig {
+	public static final String FILE_NAME = "trapani-mafia.json";
+	private static volatile TrapaniConfig current = new TrapaniConfig();
+
+	public int configVersion = 1;
+	public Population population = new Population();
+	public Economy economy = new Economy();
+	public Dialogue dialogue = new Dialogue();
+	public Performance performance = new Performance();
+	public Justice justice = new Justice();
+	public Gameplay gameplay = new Gameplay();
+	public Vehicles vehicles = new Vehicles();
+	public Events events = new Events();
+	public Sicilian sicilian = new Sicilian();
+	public TownLife townLife = new TownLife();
+	public Fauna fauna = new Fauna();
+	public Server server = new Server();
+
+	/** For the owner of a dedicated server (NC-14); single player does not look at it. */
+	public static final class Server {
+		/** Trapani is the only world: one is born before the door of home, and only the administrators leave the city. */
+		public boolean trapaniIsTheWorld = false;
+	}
+
+	/** The houses that live by themselves: lamps in the evening, shutters of the shops at their hours, the washing taken in (NC-15, NC-16). */
+	public static final class TownLife {
+		public boolean enabled = true;
+		/** How far from a player the windows light up, in blocks; the shutters and the washing move within half of it. */
+		public int radius = 112;
+		/** At most this many lamps, shutters and racks change in a tick: more when a player has just arrived. */
+		public int changesPerTick = 10;
+	}
+
+	/** The flamingos of the salt pans and the gulls of the port (E-70): those near the players, at most so many at a time. */
+	public static final class Fauna {
+		public boolean enabled = true;
+		public int maxFlamingos = 90;
+		public int maxGulls = 26;
+	}
+
+	/**
+	 * The "Sicilianu" language of the game (scn_it), read by the client: where the Italian shows up
+	 * (docs/studi/SICILIANIZZAZIONE.md). Nothing changes for the other languages.
+	 */
+	public static final class Sicilian {
+		/** The Italian also under the Sicilian in the phone apps and on the board; the I key switches it during the session. */
+		public boolean italianBeside = false;
+		/** The Italian of the mod's chat messages and buttons when the mouse is over them. */
+		public boolean italianOnHover = true;
+		/** Minecraft's own menus in Italian instead of English (Minecraft has no Sicilian of its own). */
+		public boolean italianFallback = true;
+	}
+
+	public static final class Events {
+		/**
+		 * Church the Misteri leave from and return to: "purgatorio" (the Chiesa delle Anime Sante del Purgatorio, home of
+		 * the twenty groups) or "collegio" (the Chiesa del Collegio dei Gesuiti, as in 2026 while the Purgatorio was
+		 * being restored; docs/studi/TRAPANI.md).
+		 */
+		public String misteriChurch = "purgatorio";
+		/**
+		 * The real calendar for Holy Week, meant for servers: the Misteri leave on the real Good Friday, by the date of the
+		 * server, and not on the seventh day of every cycle (HolyWeek).
+		 */
+		public boolean realHolyWeek = false;
+	}
+
+	public static final class Population {
+		/** Virtual residents in the census (persistent identities). */
+		public int virtualResidents = 3600;
+		/** Maximum NPC entities alive at the same time in the city. */
+		public int maxActive = 80;
+		public int maxActivePerPlayer = 40;
+		/** Residents spawned at most per second (spawn budget). */
+		public int spawnPerSecond = 6;
+		public int spawnRadius = 56;
+		public int despawnRadius = 88;
+		/** Minimum distance from players for a spawn (they appear out of sight). */
+		public int minSpawnDistance = 14;
+		/** Residents whose activity is re-evaluated each second (rolling update). */
+		public int simulationSlice = 150;
+	}
+
+	public static final class Economy {
+		/** Starting cash for a citizen in euro cents. */
+		public long startingCashCents = 5000;
+		public long startingBankCents = 20000;
+		public int priceMultiplierPercent = 100;
+	}
+
+	public static final class Dialogue {
+		/** "scn" (Sicilian), "it" or "en": language of NPC lines. */
+		public String language = "scn";
+		/** Show an Italian/English subtitle under Sicilian lines. */
+		public boolean subtitles = true;
+		/** Seconds between ambient conversations of the same NPC pair. */
+		public int ambientCooldownSeconds = 45;
+	}
+
+	public static final class Performance {
+		/** Log a warning when the mod's per-tick work exceeds this many milliseconds. */
+		public int tickBudgetWarnMillis = 8;
+		public boolean telemetry = false;
+	}
+
+	public static final class Justice {
+		/** Crimes, witnesses, wanted level, arrests and trials. */
+		public boolean enabled = true;
+		/** Seconds without being seen by an officer before the wanted level drops by one. */
+		public int heatDecaySeconds = 90;
+		/** Citizens farther than this do not witness a crime. */
+		public int witnessRadius = 20;
+		/** Detention served per point of severity, in seconds of play. */
+		public int detentionSecondsPerPoint = 40;
+		/** Fine per point of severity, euro cents. */
+		public long fineCentsPerPoint = 10000;
+		/** Fee of a lawyer chosen at the police station, euro cents. */
+		public long lawyerFeeCents = 15000;
+		/** Pairs of officers patrolling the main streets near the players. */
+		public boolean patrols = true;
+	}
+
+	public static final class Vehicles {
+		/** Cars parked along the kerb of the streets near the players. */
+		public boolean parkedCars = true;
+		/** At most this many parked cars around each player (the nearest spots first). */
+		public int parkedCarsPerPlayer = 48;
+	}
+
+	public static final class Gameplay {
+		/** Offer the faction/role choice screen on the first visit to Trapani. */
+		public boolean roleChoiceOnFirstVisit = true;
+		public boolean npcsInvulnerable = true;
+		/**
+		 * School mode (docs/studi/MAFIA_E_ANTIMAFIA.md, 5.6): the organisations cannot be chosen and give no jobs;
+		 * confiscated buildings, Memoria, investigations and city life stay on.
+		 */
+		public boolean schoolMode = false;
+		/** Everybody may use {@code /trapani vai} (street, square, neighbourhood, monument); false: administrators only. */
+		public boolean teleport = true;
+	}
+
+	public static TrapaniConfig get() {
+		return current;
+	}
+
+	public static Path path() {
+		return FabricLoader.getInstance().getConfigDir().resolve(FILE_NAME);
+	}
+
+	private static Gson gson() {
+		return new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
+	}
+
+	/** Loads (or creates) the configuration file. */
+	public static synchronized TrapaniConfig load() {
+		Path file = path();
+		TrapaniConfig cfg = current;
+		try {
+			if (Files.exists(file)) {
+				TrapaniConfig read = gson().fromJson(Files.readString(file, StandardCharsets.UTF_8), TrapaniConfig.class);
+				if (read != null) {
+					read.fillMissing();
+					read.clamp();
+					cfg = read;
+				}
+			} else {
+				cfg = new TrapaniConfig();
+			}
+			Files.createDirectories(file.getParent());
+			Files.writeString(file, gson().toJson(cfg), StandardCharsets.UTF_8);
+		} catch (IOException | JsonParseException e) {
+			TrapaniMafiaMod.LOGGER.error("Configurazione {} non valida: mantengo i valori precedenti", file, e);
+		}
+		current = cfg;
+		return cfg;
+	}
+
+	private void fillMissing() {
+		if (population == null) {
+			population = new Population();
+		}
+		if (economy == null) {
+			economy = new Economy();
+		}
+		if (dialogue == null) {
+			dialogue = new Dialogue();
+		}
+		if (performance == null) {
+			performance = new Performance();
+		}
+		if (gameplay == null) {
+			gameplay = new Gameplay();
+		}
+		if (vehicles == null) {
+			vehicles = new Vehicles();
+		}
+		if (justice == null) {
+			justice = new Justice();
+		}
+		if (sicilian == null) {
+			sicilian = new Sicilian();
+		}
+		if (events == null) {
+			events = new Events();
+		}
+		if (townLife == null) {
+			townLife = new TownLife();
+		}
+		if (server == null) {
+			server = new Server();
+		}
+	}
+
+	private void clamp() {
+		population.virtualResidents = Math.clamp(population.virtualResidents, 50, 20000);
+		justice.heatDecaySeconds = Math.clamp(justice.heatDecaySeconds, 10, 3600);
+		justice.witnessRadius = Math.clamp(justice.witnessRadius, 4, 64);
+		justice.detentionSecondsPerPoint = Math.clamp(justice.detentionSecondsPerPoint, 5, 600);
+		justice.fineCentsPerPoint = Math.clamp(justice.fineCentsPerPoint, 0L, 10_000_000L);
+		justice.lawyerFeeCents = Math.clamp(justice.lawyerFeeCents, 0L, 10_000_000L);
+		population.maxActive = Math.clamp(population.maxActive, 0, 400);
+		vehicles.parkedCarsPerPlayer = Math.clamp(vehicles.parkedCarsPerPlayer, 0, 200);
+		population.maxActivePerPlayer = Math.clamp(population.maxActivePerPlayer, 0, population.maxActive);
+		population.spawnPerSecond = Math.clamp(population.spawnPerSecond, 1, 40);
+		population.spawnRadius = Math.clamp(population.spawnRadius, 16, 160);
+		population.despawnRadius = Math.clamp(population.despawnRadius, population.spawnRadius + 8, 256);
+		population.minSpawnDistance = Math.clamp(population.minSpawnDistance, 0, population.spawnRadius - 4);
+		population.simulationSlice = Math.clamp(population.simulationSlice, 10, 2000);
+		economy.startingCashCents = Math.clamp(economy.startingCashCents, 0, 10_000_000);
+		economy.startingBankCents = Math.clamp(economy.startingBankCents, 0, 100_000_000);
+		economy.priceMultiplierPercent = Math.clamp(economy.priceMultiplierPercent, 10, 1000);
+		if (!"scn".equals(dialogue.language) && !"it".equals(dialogue.language) && !"en".equals(dialogue.language)) {
+			dialogue.language = "scn";
+		}
+		dialogue.ambientCooldownSeconds = Math.clamp(dialogue.ambientCooldownSeconds, 5, 3600);
+		townLife.radius = Math.clamp(townLife.radius, 16, 256);
+		townLife.changesPerTick = Math.clamp(townLife.changesPerTick, 1, 200);
+		performance.tickBudgetWarnMillis = Math.clamp(performance.tickBudgetWarnMillis, 1, 50);
+	}
+}

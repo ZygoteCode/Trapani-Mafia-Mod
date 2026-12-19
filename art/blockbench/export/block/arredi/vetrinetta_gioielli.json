@@ -1,0 +1,183 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "trapani_mafia:block/arredi/vestiti",
+		"1": "trapani_mafia:block/arredi/bar",
+		"particle": "trapani_mafia:block/arredi/vestiti"
+	},
+	"elements": [
+		{
+			"name": "mobile",
+			"from": [
+				1,
+				0,
+				3
+			],
+			"to": [
+				15,
+				11,
+				13
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#1"
+				},
+				"east": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#1"
+				},
+				"south": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#1"
+				},
+				"west": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#1"
+				}
+			}
+		},
+		{
+			"name": "velluto",
+			"from": [
+				1.2,
+				11,
+				3.2
+			],
+			"to": [
+				14.8,
+				11.6,
+				12.8
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4.25,
+						7.25,
+						5,
+						7.5
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						4.25,
+						7.25,
+						5,
+						7.5
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						4.25,
+						7.25,
+						5,
+						7.5
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						4.25,
+						7.25,
+						5,
+						7.5
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						4,
+						4,
+						8,
+						8
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "vetro",
+			"from": [
+				1,
+				11,
+				3
+			],
+			"to": [
+				15,
+				16,
+				13
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						12,
+						16,
+						16
+					],
+					"texture": "#1"
+				},
+				"east": {
+					"uv": [
+						12,
+						12,
+						16,
+						16
+					],
+					"texture": "#1"
+				},
+				"south": {
+					"uv": [
+						12,
+						12,
+						16,
+						16
+					],
+					"texture": "#1"
+				},
+				"west": {
+					"uv": [
+						12,
+						12,
+						16,
+						16
+					],
+					"texture": "#1"
+				},
+				"up": {
+					"uv": [
+						12,
+						12,
+						16,
+						16
+					],
+					"texture": "#1"
+				}
+			}
+		}
+	]
+}

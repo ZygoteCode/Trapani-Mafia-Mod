@@ -1,0 +1,63 @@
+package it.trapanimafia.core;
+
+/**
+ * The compressed city calendar shared by the features: a cycle of 28 game days with the fixed days of the city
+ * (see docs/EVENTS.md).
+ */
+public final class CityCalendar {
+	public static final int CYCLE = 28;
+	/**
+	 * 21 March, Giornata della memoria e dell'impegno in ricordo delle vittime innocenti delle mafie (law 20/2017):
+	 * a silent march, no jobs from the organisations.
+	 */
+	public static final int MEMORIA_DAY = 4;
+	/** Good Friday: the Processione dei Misteri. */
+	public static final int MISTERI_DAY = 7;
+	/** Easter, two days after the Misteri have left. */
+	public static final int EASTER_DAY = 9;
+	/** San Francesco di Paola, "Santu Patri", the patron of who goes to sea: the third Sunday of Easter, down to the port. */
+	public static final int SANTU_PATRI_DAY = 11;
+	/** Sant'Alberto (7 August), patron of Trapani: a holiday, the day before the feast of the Madonna in this calendar. */
+	public static final int SANT_ALBERTO_DAY = 16;
+	/** The feast of the Madonna di Trapani. */
+	public static final int FESTA_DAY = 17;
+
+	private CityCalendar() {
+	}
+
+	/** Hour of day (0-24) from the overworld clock (tick 0 = 06:00). */
+	public static double hour(long clockTime) {
+		return ((Math.floorMod(clockTime, 24000L) / 1000.0) + 6.0) % 24.0;
+	}
+
+	/** The day of the city from the overworld clock: it begins at midnight. */
+	public static long day(long clockTime) {
+		return Math.floorDiv(clockTime + 6000L, 24000L);
+	}
+
+	/** 0 = Monday ... 6 = Sunday. */
+	public static int weekday(long day) {
+		return (int) Math.floorMod(day, 7L);
+	}
+
+	/** The day of the cycle, 0 to 27; with the real calendar of Holy Week the day of the Misteri comes when it comes (HolyWeek). */
+	public static int cycleDay(long day) {
+		return HolyWeek.cycleDay((int) Math.floorMod(day, (long) CYCLE));
+	}
+
+	/** A holiday of the town (the patron saint; Easter, with the real calendar): offices closed, people live it like a Sunday. */
+	public static boolean holiday(long day) {
+		return cycleDay(day) == SANT_ALBERTO_DAY || HolyWeek.of(day) == HolyWeek.Phase.EASTER;
+	}
+
+	/** A day that has something of its own, of the whole town: nothing else is put on it, neither a strike nor a concert. */
+	public static boolean solemn(long day) {
+		int cycle = cycleDay(day);
+		return cycle == MEMORIA_DAY || cycle == SANT_ALBERTO_DAY || cycle == FESTA_DAY || cycle == SANTU_PATRI_DAY || HolyWeek.of(day) != HolyWeek.Phase.NONE && HolyWeek.of(day) != HolyWeek.Phase.HOLY_WEEK;
+	}
+
+	/** A day without the organisations' jobs: the day of memory. */
+	public static boolean quiet(long day) {
+		return cycleDay(day) == MEMORIA_DAY;
+	}
+}

@@ -1,0 +1,409 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "berretto_carabiniere",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "bdb2a8e8-aa04-4af8-aefc-9ab36a4b94eb",
+			"name": "fascia",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				0.75,
+				10.19,
+				0.75
+			],
+			"to": [
+				15.25,
+				15.09,
+				15.25
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						8,
+						2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						16,
+						0,
+						24,
+						2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						8,
+						0,
+						16,
+						2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						24,
+						0,
+						32,
+						2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "403324ba-5242-4847-b825-d49d02104b36",
+			"name": "piatto",
+			"origin": [
+				8,
+				14.4,
+				8
+			],
+			"rotation": [
+				-4,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				0,
+				14.24,
+				0.32
+			],
+			"to": [
+				16,
+				16.8,
+				16.32
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						32,
+						0,
+						42,
+						1.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						52,
+						0,
+						62,
+						1.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						42,
+						0,
+						52,
+						1.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						2,
+						10,
+						3.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						4,
+						10,
+						14
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						10,
+						4,
+						20,
+						14
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "b990929c-ee9b-4931-90a5-7f3234114371",
+			"name": "punta",
+			"origin": [
+				8,
+				16,
+				8
+			],
+			"rotation": [
+				-9,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				2.4,
+				16.48,
+				0.96
+			],
+			"to": [
+				13.6,
+				17.76,
+				11.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						2,
+						17,
+						2.8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						24,
+						2,
+						30.4,
+						2.8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						17,
+						2,
+						24,
+						2.8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						31,
+						2,
+						37.4,
+						2.8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						20,
+						4,
+						27,
+						10.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						27,
+						4,
+						34,
+						10.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "8db45bb8-14f0-4375-b7ef-cbda4179408f",
+			"name": "visiera",
+			"origin": [
+				8,
+				10.88,
+				0.96
+			],
+			"rotation": [
+				14,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				2.24,
+				10.4,
+				-3.04
+			],
+			"to": [
+				13.76,
+				11.2,
+				1.28
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						38,
+						2,
+						45.2,
+						2.5
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						54,
+						2,
+						56.7,
+						2.5
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						46,
+						2,
+						53.2,
+						2.5
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						57,
+						2,
+						59.7,
+						2.5
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						14,
+						7.2,
+						16.7
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						8,
+						14,
+						15.2,
+						16.7
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"bdb2a8e8-aa04-4af8-aefc-9ab36a4b94eb",
+		"403324ba-5242-4847-b825-d49d02104b36",
+		"b990929c-ee9b-4931-90a5-7f3234114371",
+		"8db45bb8-14f0-4375-b7ef-cbda4179408f"
+	],
+	"textures": [
+		{
+			"uuid": "ca6c290a-39c8-4c72-afea-4f4c49790ca4",
+			"name": "berretto_carabiniere.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADSElEQVR4nO2XzYoUMRDHq9LZFtaL192DB0XEN/DiO/hxVAQfxKsPIngSEV9BPOkTuIor7i6z4ElWZcfpTqTyTyXpxrPtSP1gt2eSSrq+k+G9/RvROUdCjPIXiJkpxkjMMh7zHL7LvMjLU+SZZVb+cVkLuKxN3/KeMoZ9sWffXyTnOopxTGuqXEvde66T7h2CvlvHXNEPukNG5Q8/vU2KerwwbVcEdYNqgCoG4/Vl1VhZp4pizctXz+ju7ftJ5vmLp3TvzoPsOMrr4fAn/U8a8hovSsaYnusYyLMrc07/mOk8BLrgXHKxzItEcJFClkn75Oc6hDTWi95EtAkhyT9Sy65cvSlxL94S5TTCzIiMzHW+z5GKsyzBUx2jRk6dV6OosnifREUiD3nZX5Cx9fkqySOTaga1AZtm1pQaTLxfdTs+OtSowemP3TdyORqyzU7HNFKkEIl6ZtqIwsz08ODdZOH/Al+7fgv5GyON41CioPU0jiN5v0NnZ18n0WjTuJYC0e7uJXLOl8hqqWj0pzWs844+vH+9iIN9UkTqItV31/QATsZr2qOpQHE1XsYa2yeNct5IYazL43AKHIh3L4VTBbvOT2oH2eCLIVpmmEf0xBHaWdMze6M1CE7jVH9tkywyrQcXwI3jrxxlUQjKDcOmRAjKY17G1BBkwOzYKhHHeConbk8YiOnadHrMHPa38ej0ISsuEZW0d8Ql9ZmGYV3rPt8Z9CzXI7F2/9qZcbbLAFK/nhLTLNC+swReax7pPKZSSMpnZWVcx5LR+QKk6EWjXnD0mBSj6l2hbZZVDlkSwrCM9UTkSjTyOQzltQkOpUtrJ5cq0e/Ib3xub3fqqHpZ0nLS2yZKor1vLIWfdnWtZzF+Q123UwzTCFdDYISglxMx5uPBm626L7j2/q6NC7WKEwCNEU7R4wydv67BB6llddb24PX4k/qHYTgSpS71Klquq/n804ZZfkQVd2wf/sf3LymV9/YvJ8PEWOZAp6uTiaBcl1O0xQfNmX9y/HlbbU+k8Ithp6ujyZk+/7GjpLF8lP3pR8i24dr6nxsvzI1vn+1vAMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMw6F/hNxsHMHPph/UuAAAAAElFTkSuQmCC",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/berretto_carabiniere.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

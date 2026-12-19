@@ -1,0 +1,67 @@
+{
+ "topic": "gossip",
+ "lines": [
+  {
+   "id": "go.1",
+   "scn": "Hai saputu? {other} s'accattau a machina nova.",
+   "it": "Hai saputo? {other} si è comprato la macchina nuova.",
+   "en": "Did you hear? {other} bought a new car.",
+   "certainty": "da_verificare"
+  },
+  {
+   "id": "go.2",
+   "scn": "Talè, dicinu ca {other} si zitau!",
+   "it": "Guarda, dicono che {other} si è fidanzato!",
+   "en": "Listen, they say {other} got engaged!",
+   "certainty": "da_verificare"
+  },
+  {
+   "id": "go.3",
+   "scn": "{other}? Travagghia accussì assai ca un si vidi cchiù.",
+   "it": "{other}? Lavora così tanto che non si vede più.",
+   "en": "{other}? Works so much we never see them anymore.",
+   "certainty": "da_verificare"
+  },
+  {
+   "id": "go.4",
+   "scn": "A figghia di {other} si nni iu a Milanu pi travagghiu.",
+   "it": "La figlia di {other} se n'è andata a Milano per lavoro.",
+   "en": "{other}'s daughter moved to Milan for work.",
+   "certainty": "da_verificare"
+  },
+  {
+   "id": "go.5",
+   "scn": "Iu un sacciu nenti... però {other} e so' soggira un si parlanu cchiù.",
+   "it": "Io non so niente... però {other} e sua suocera non si parlano più.",
+   "en": "I know nothing... but {other} and their mother-in-law don't speak anymore.",
+   "certainty": "da_verificare",
+   "when": {
+    "traits_any": [
+     "PETTEGOLO",
+     "CURIOSO"
+    ]
+   }
+  },
+  {
+   "id": "go.6",
+   "scn": "Dicinu ca {other} vinciu ô Lottu. Dicinu, eh.",
+   "it": "Dicono che {other} ha vinto al Lotto. Dicono, eh.",
+   "en": "They say {other} won the lottery. They say, mind you.",
+   "certainty": "da_verificare"
+  },
+  {
+   "id": "go.7",
+   "scn": "Hai saputu? A figghia dâ putiara si marita.",
+   "it": "Hai saputo? La figlia della bottegaia si sposa.",
+   "en": "Did you hear? The shopkeeper's daughter is getting married.",
+   "certainty": "da_verificare"
+  },
+  {
+   "id": "go.8",
+   "scn": "Dicinu ca rapinu n'àutru bar nnô Corsu.",
+   "it": "Dicono che aprono un altro bar sul Corso.",
+   "en": "They say another bar is opening on the Corso.",
+   "certainty": "da_verificare"
+  }
+ ]
+}

@@ -1,0 +1,229 @@
+{
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/architettura/cornicione_outer.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/materiali/pietra_cornice",
+    "particle": "trapani_mafia:block/materiali/pietra_cornice"
+  },
+  "elements": [
+    {
+      "name": "fascia_0",
+      "from": [
+        13.6,
+        0,
+        13.6
+      ],
+      "to": [
+        16,
+        3,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.6,
+            0.75
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.6,
+            0.75
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            4,
+            0,
+            4.6,
+            0.6
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fascia_1",
+      "from": [
+        11,
+        3,
+        11
+      ],
+      "to": [
+        16,
+        6.4,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            4,
+            4,
+            6
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            4,
+            4,
+            6
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            4,
+            0,
+            5.25,
+            1.25
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fascia_2",
+      "from": [
+        7.4,
+        6.4,
+        7.4
+      ],
+      "to": [
+        16,
+        9,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2.15,
+            0.65
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2.15,
+            0.65
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            4,
+            0,
+            6.15,
+            2.15
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fascia_3",
+      "from": [
+        5,
+        9,
+        5
+      ],
+      "to": [
+        16,
+        13,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2.75,
+            1
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2.75,
+            1
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            4,
+            0,
+            6.75,
+            2.75
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fascia_4",
+      "from": [
+        3,
+        13,
+        3
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            3.25,
+            0.75
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            3.25,
+            0.75
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            3.25,
+            3.25
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            4,
+            0,
+            7.25,
+            3.25
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/architettura/ringhiera_dritta.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/ferro_e_luce",
+    "1": "trapani_mafia:block/arredi/ferro_battuto",
+    "particle": "trapani_mafia:block/arredi/ferro_e_luce"
+  },
+  "elements": [
+    {
+      "name": "ovest_bacchette",
+      "from": [
+        0.5,
+        0,
+        6.6
+      ],
+      "to": [
+        0.5,
+        15,
+        16
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            8,
+            0,
+            12.7,
+            8
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            12.7,
+            8
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "ovest_corrimano",
+      "from": [
+        0,
+        14.9,
+        7.3
+      ],
+      "to": [
+        1.2,
+        15.9,
+        16
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            4.35,
+            0.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            4.35,
+            0.5
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.6,
+            4.35
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.6,
+            4.35
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

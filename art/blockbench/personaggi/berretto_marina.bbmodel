@@ -1,0 +1,409 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "berretto_marina",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "098c3875-5b37-4134-abd3-28e7e52102e1",
+			"name": "fascia",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				0.75,
+				10.19,
+				0.75
+			],
+			"to": [
+				15.25,
+				15.09,
+				15.25
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						8,
+						2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						16,
+						0,
+						24,
+						2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						8,
+						0,
+						16,
+						2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						24,
+						0,
+						32,
+						2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "f4502535-e60d-4b8b-8dc6-39426551730e",
+			"name": "piatto",
+			"origin": [
+				8,
+				14.4,
+				8
+			],
+			"rotation": [
+				-4,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				0,
+				14.24,
+				0.32
+			],
+			"to": [
+				16,
+				16.8,
+				16.32
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						32,
+						0,
+						42,
+						1.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						52,
+						0,
+						62,
+						1.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						42,
+						0,
+						52,
+						1.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						2,
+						10,
+						3.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						4,
+						10,
+						14
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						10,
+						4,
+						20,
+						14
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "7098692b-8039-4a2f-b7fe-64d93f3fe99a",
+			"name": "punta",
+			"origin": [
+				8,
+				16,
+				8
+			],
+			"rotation": [
+				-9,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				2.4,
+				16.48,
+				0.96
+			],
+			"to": [
+				13.6,
+				17.76,
+				11.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						2,
+						17,
+						2.8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						24,
+						2,
+						30.4,
+						2.8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						17,
+						2,
+						24,
+						2.8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						31,
+						2,
+						37.4,
+						2.8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						20,
+						4,
+						27,
+						10.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						27,
+						4,
+						34,
+						10.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "1bc80967-160c-489c-83b2-f386ec253045",
+			"name": "visiera",
+			"origin": [
+				8,
+				10.88,
+				0.96
+			],
+			"rotation": [
+				14,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				2.24,
+				10.4,
+				-3.04
+			],
+			"to": [
+				13.76,
+				11.2,
+				1.28
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						38,
+						2,
+						45.2,
+						2.5
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						54,
+						2,
+						56.7,
+						2.5
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						46,
+						2,
+						53.2,
+						2.5
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						57,
+						2,
+						59.7,
+						2.5
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						14,
+						7.2,
+						16.7
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						8,
+						14,
+						15.2,
+						16.7
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"098c3875-5b37-4134-abd3-28e7e52102e1",
+		"f4502535-e60d-4b8b-8dc6-39426551730e",
+		"7098692b-8039-4a2f-b7fe-64d93f3fe99a",
+		"1bc80967-160c-489c-83b2-f386ec253045"
+	],
+	"textures": [
+		{
+			"uuid": "e589350f-3899-4f39-a275-2608be4961d0",
+			"name": "berretto_marina.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAEU0lEQVR4nO1XWa7cRBQ9VS5PPaSfooT3gEiJEJ9sgD2QvfHDBlgC8In4QKyCH4L0AgkQhn7t9tQuo3PL5eewAFod3SN1267Jdc4d6to8/fjTcRyBcfQwxsIYCNhopgcZYAxGPwAIbfJvrVyln23G8inM8R4jRhibAN7DWPaFsffjDb7/9ku5JkmCtm3hvcd6vUZdN/B+wHa7QdO0yLJM+tM0hbUWx+MReZ7LfdM0KMsSVXVEklhpr+ta3sN+gv1932MYBrl//4OngQK3Qp6BKzfnJ/Jxw0GQSJub5Y/kMI1lu8zzwzz/hy8eyhoU4rvPr2Qdkgtrh3exn8RJiuSi4KfTSciTyOFQIaHQxogIJEBwHkHyHMc5WZbOpCki142GpGAcE94xkQJgXvz048iNRYW4MAe2bQfnEhRFIZNubq6nGQ5916DvO5nDjRflOiw6enQd5znZRFzPJgm6tkWWlzKX/STCsfQMlyQydrXe4lgdhMizjz6ZvSSSWHpP7Fu2cy0KHoVczhfVxxEvb1/cdwJwJMsNVVU1uVElz1FNKkyBjC3emviuwNTHf0YSdmmO6rAXiwd3ymCsQ1NX0vbV19+IEF3XI8+zIIoxYkneExz3/PlnYkVaE+MglmV/XhTouw5pluPUd7KOtQbWJuIZxrizCGz5RwH++P011psdEueQF8G1//7rjZCkq8YEVZaFXClSmJtIDHKNIESIwfpYSSJLs1LCoKlruQ+xb7BahfYsz9B39Tm4BwG4GZLb7XZomwqDEBslFK6urmRQlq+EFEmSOK0e4zyEV4gzWpuahrEUJgsipamMD8nHIHHZ7BmM2SDMmQTw3suGSYok+Hy4u8N2uwVMKpmUpOZEY4y4OtvpGbRiDAE5yppa1gvzMJN2KS3dSD9A0rm8k8fV2T3ATmclN80Nze489pLBm3o/WRBCOuSCQJ7JVbL55AVpGvIJydmEHuAl5kk8ZnDPvDGcsFo/CB4xHWlnEcA5JxujVZnxH+zCmV2UGznyurZBUW5nK3PDJBxDwvsQ8wyNeM4ycXJ8Ux/ExRkCzCtZXkhy5Tib0EO8CGbPKkCawqWlWH69Ycwztg380OHPN78hy7cYTk0YbO1cacUKLFqezzxGYwXGuKaoUtHxzG+5xijiUQiChZMUNouz/f+GY3Y+HA549Pg9cXkmRLokk9Rms4EfGiQulJ9ELEl5pQfE8pRE+FtvHl5UvWCZ7R89vp6rOGK/308uu8JJSk87x7nEtrVzHUDEMnZZpV0KLK3M7ByPNmK1Wom78lhMnUN9vBO3p8vH+CdZ3vOoi6dI9JJLgvnwyTMx2/XNE2kI1h3w6tfbycJvfzwsQRF+efnzRbn8f+Gi275+dSvXmNDuPyjih0j8nrj/lF1+dFwqLP+W8Rvde4lY4kbEgukSY16hUCgUCoVCoVAoFAqFQqFQKBQKhUKhUCgUCoVCoVAoFAqFQqFQKBQKvPv4F2eBsdeFzyUPAAAAAElFTkSuQmCC",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/berretto_marina.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

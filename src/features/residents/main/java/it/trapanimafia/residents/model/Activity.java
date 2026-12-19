@@ -1,0 +1,28 @@
+package it.trapanimafia.residents.model;
+
+import java.util.Locale;
+
+/** What a resident is doing right now; decides where they are and whether they are visible outdoors. */
+public enum Activity {
+	SLEEP(false), HOME(false), LUNCH(false), WORK(true), SCHOOL(true), BAR(true), PASSEGGIATA(true), CHURCH(true),
+	MARKET(true), VISIT(true), FISHING(true), RESTAURANT(true),
+	/** Sitting before the door on a summer evening, "a pigghiari u friscu". */
+	FRESCO(true),
+	/** On the beach, on a sunbed or a towel, or with the feet in the water. */
+	MARE(true);
+
+	private final boolean outdoors;
+
+	Activity(boolean outdoors) {
+		this.outdoors = outdoors;
+	}
+
+	/** Visible activities can be materialized near players. */
+	public boolean outdoors() {
+		return outdoors;
+	}
+
+	public String key() {
+		return "trapani_mafia.activity." + name().toLowerCase(Locale.ROOT);
+	}
+}

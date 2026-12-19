@@ -1,0 +1,130 @@
+package it.trapanimafia.world;
+
+import it.trapanimafia.TrapaniMafiaMod;
+import it.trapanimafia.core.TrapaniCommands;
+import it.trapanimafia.core.TrapaniIds;
+import it.trapanimafia.world.gen.TrapaniChunkGenerator;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.Level;
+
+import java.util.Set;
+
+/**
+ * World feature: the {@code trapani_mafia:trapani} dimension, its generator, travel in and out of the city.
+ */
+public final class TrapaniWorld implements ModInitializer {
+	public static final ResourceKey<Level> LEVEL = ResourceKey.create(Registries.DIMENSION, TrapaniIds.id("trapani"));
+
+	/** Where a player entered the city from; used by {@code /trapani esci}. Survives death. */
+	public static final AttachmentType<GlobalPos> RETURN_POSITION = AttachmentRegistry.create(TrapaniIds.id("return_position"),
+			builder -> builder.persistent(GlobalPos.CODEC).copyOnDeath());
+
+	/** Set the first time a player enters the city (drives the welcome flow: phone, role choice). */
+	public static final AttachmentType<Boolean> VISITED = AttachmentRegistry.create(TrapaniIds.id("visited"),
+			builder -> builder.persistent(com.mojang.serialization.Codec.BOOL).copyOnDeath());
+
+	/** Default arrival: the middle of Corso Vittorio Emanuele, the main street of the historic centre. */
+	public static final String ARRIVAL_STREET = "Corso Vittorio Emanuele";
+
+	@Override
+	public void onInitialize() {
+		Materiali.register();
+		Verde.register();
+		TerrainEra.register();
+		Registry.register(BuiltInRegistries.CHUNK_GENERATOR, TrapaniIds.id("city"), TrapaniChunkGenerator.CODEC);
+		Registry.register(BuiltInRegistries.BIOME_SOURCE, TrapaniIds.id("trapani"), it.trapanimafia.world.gen.TrapaniBiomeSource.CODEC);
+		TrapaniCommands.contribute(WorldCommands::register);
+		CityServer.register();
+		it.trapanimafia.world.live.TownLife.register();
+		it.trapanimafia.world.live.CalendarSync.register();
+		it.trapanimafia.world.guide.Portami.register();
+		it.trapanimafia.world.live.SetUps.init();
+		it.trapanimafia.world.live.Restituiti.init();
+		it.trapanimafia.world.live.Fairs.register();
+		it.trapanimafia.world.live.Fresco.register();
+		it.trapanimafia.world.live.Kiosks.register();
+		it.trapanimafia.world.live.Crates.register();
+		it.trapanimafia.world.live.SaltYear.register();
+		it.trapanimafia.world.live.Mastelli.register();
+		it.trapanimafia.world.live.Lidi.register();
+		it.trapanimafia.world.live.RoadWorks.register();
+		it.trapanimafia.world.live.Concert.register();
+		it.trapanimafia.world.live.Opening.register();
+		// Load the dataset off the critical path as soon as a server starts.
+		ServerLifecycleEvents.SERVER_STARTING.register(server -> {
+			Thread loader = new Thread(TrapaniWorld::load, "trapani-city-loader");
+			loader.setDaemon(true);
+			loader.start();
+		});
+		TrapaniMafiaMod.LOGGER.info("Dimensione Trapani registrata");
+	}
+
+	/** The city, and what the first day would otherwise work out on the server thread: the stalls, the places of the events, the streets. */
+	private static void load() {
+		CityRepository.Loaded city = CityRepository.get();
+		if (city == null) {
+			return;
+		}
+		try {
+			it.trapanimafia.world.live.Fair.all().forEach(it.trapanimafia.world.live.Fair::stalls);
+			it.trapanimafia.world.guide.Scene.all().forEach(it.trapanimafia.world.guide.Scene::spot);
+			it.trapanimafia.world.live.RoadWorks.middle();
+			it.trapanimafia.world.live.Opening.place();
+			it.trapanimafia.world.route.StreetGraph.of(city.data(), city.index());
+		} catch (RuntimeException e) {
+			TrapaniMafiaMod.LOGGER.error("Preparazione della città non riuscita", e);
+		}
+	}
+
+	public static ServerLevel level(MinecraftServer server) {
+		return server.getLevel(LEVEL);
+	}
+
+	public static boolean isInCity(ServerPlayer player) {
+		return player.level().dimension() == LEVEL;
+	}
+
+	/** Teleports a player into the city at the given block column, remembering where they came from. */
+	public static boolean enter(ServerPlayer player, int x, int z, float yaw) {
+		ServerLevel city = level(player.level().getServer());
+		if (city == null) {
+			return false;
+		}
+		if (!isInCity(player)) {
+			player.setAttached(RETURN_POSITION, GlobalPos.of(player.level().dimension(), player.blockPosition()));
+		}
+		boolean entered = player.teleportTo(city, x + 0.5, it.trapanimafia.world.CityTerrain.standY(x, z), z + 0.5, Set.of(), yaw, 0f, true);
+		if (entered) {
+			TerrainEra.warn(player);
+		}
+		return entered;
+	}
+
+	/** Sends the player back to where they entered from (or the world spawn). */
+	public static boolean leave(ServerPlayer player) {
+		MinecraftServer server = player.level().getServer();
+		GlobalPos back = player.getAttached(RETURN_POSITION);
+		ServerLevel target = back == null ? null : server.getLevel(back.dimension());
+		BlockPos pos;
+		if (target == null || target.dimension() == LEVEL) {
+			target = server.overworld();
+			pos = target.getRespawnData().pos();
+		} else {
+			pos = back.pos();
+		}
+		player.removeAttached(RETURN_POSITION);
+		return player.teleportTo(target, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, Set.of(), player.getYRot(), 0f, true);
+	}
+}

@@ -1,0 +1,343 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/oggetti/caffe_macinato_in_mano.bbmodel)",
+  "texture_size": [
+    64,
+    64
+  ],
+  "textures": {
+    "0": "trapani_mafia:item/caffe_macinato_in_mano",
+    "particle": "trapani_mafia:item/caffe_macinato_in_mano"
+  },
+  "elements": [
+    {
+      "name": "sacchetto",
+      "from": [
+        4.6,
+        2,
+        5.6
+      ],
+      "to": [
+        11.4,
+        10.6,
+        10.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            1.7,
+            2.15
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            3.5,
+            0,
+            4.7,
+            2.15
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            1.75,
+            0,
+            3.45,
+            2.15
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4.75,
+            0,
+            5.95,
+            2.15
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            2.25,
+            1.7,
+            3.45
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            1.75,
+            2.25,
+            3.45,
+            3.45
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "piega",
+      "from": [
+        4.6,
+        10.6,
+        6.6
+      ],
+      "to": [
+        11.4,
+        12,
+        9.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            3.5,
+            1.7,
+            3.85
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            3.5,
+            3.5,
+            4.2,
+            3.85
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            1.75,
+            3.5,
+            3.45,
+            3.85
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4.25,
+            3.5,
+            4.95,
+            3.85
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            3.5,
+            2.25,
+            5.2,
+            2.95
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            5.25,
+            2.25,
+            6.95,
+            2.95
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "risvolto",
+      "from": [
+        4.6,
+        11.2,
+        5.9
+      ],
+      "to": [
+        11.4,
+        12.8,
+        6.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            3.5,
+            6.7,
+            3.9
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8.5,
+            3.5,
+            8.7,
+            3.9
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            6.75,
+            3.5,
+            8.45,
+            3.9
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8.75,
+            3.5,
+            8.95,
+            3.9
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            9,
+            3.5,
+            10.7,
+            3.7
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            10.75,
+            3.5,
+            12.45,
+            3.7
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ],
+  "display": {
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.45,
+        0.45,
+        0.45
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ]
+    },
+    "gui": {
+      "rotation": [
+        20,
+        -35,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        1
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        4,
+        158,
+        8
+      ],
+      "translation": [
+        1.1,
+        3.2,
+        1.1
+      ],
+      "scale": [
+        0.58,
+        0.58,
+        0.58
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        1
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        4,
+        158,
+        8
+      ],
+      "translation": [
+        1.1,
+        3.2,
+        1.1
+      ],
+      "scale": [
+        0.58,
+        0.58,
+        0.58
+      ]
+    }
+  }
+}

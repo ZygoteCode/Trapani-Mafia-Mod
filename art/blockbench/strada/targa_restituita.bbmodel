@@ -1,0 +1,479 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "targa_restituita",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 16,
+		"height": 16
+	},
+	"elements": [
+		{
+			"uuid": "7da23a70-d9f0-459f-b7f9-b08766e1dd46",
+			"name": "lastra",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				0.5,
+				2.5,
+				14.9
+			],
+			"to": [
+				15.5,
+				13.5,
+				16
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0.5,
+						0,
+						1.05,
+						1.3333
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"west": {
+					"uv": [
+						0.5,
+						0,
+						1.05,
+						1.3333
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0.5,
+						0,
+						8,
+						0.7333
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0.5,
+						0,
+						8,
+						0.7333
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "92aceffb-eca3-49c2-b03d-ff35978d805c",
+			"name": "borchia_0",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				1.6,
+				3.6,
+				14.6
+			],
+			"to": [
+				2.4,
+				4.4,
+				14.9
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0.5,
+						0,
+						0.9,
+						0.5333
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0.5,
+						0,
+						0.65,
+						0.5333
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"west": {
+					"uv": [
+						0.5,
+						0,
+						0.65,
+						0.5333
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0.5,
+						0,
+						0.9,
+						0.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0.5,
+						0,
+						0.9,
+						0.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "c001db97-2248-45b5-aab5-aa8bc0040181",
+			"name": "borchia_1",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				13.6,
+				3.6,
+				14.6
+			],
+			"to": [
+				14.4,
+				4.4,
+				14.9
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0.5,
+						0,
+						0.9,
+						0.5333
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0.5,
+						0,
+						0.65,
+						0.5333
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"west": {
+					"uv": [
+						0.5,
+						0,
+						0.65,
+						0.5333
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0.5,
+						0,
+						0.9,
+						0.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0.5,
+						0,
+						0.9,
+						0.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "a9b4d3c5-653a-4989-ad98-6c7014c42a08",
+			"name": "borchia_2",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				1.6,
+				11.6,
+				14.6
+			],
+			"to": [
+				2.4,
+				12.4,
+				14.9
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0.5,
+						0,
+						0.9,
+						0.5333
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0.5,
+						0,
+						0.65,
+						0.5333
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"west": {
+					"uv": [
+						0.5,
+						0,
+						0.65,
+						0.5333
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0.5,
+						0,
+						0.9,
+						0.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0.5,
+						0,
+						0.9,
+						0.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "74092248-48c5-4136-8f77-b0cdbe4bcd6c",
+			"name": "borchia_3",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 4,
+			"type": "cube",
+			"from": [
+				13.6,
+				11.6,
+				14.6
+			],
+			"to": [
+				14.4,
+				12.4,
+				14.9
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0.5,
+						0,
+						0.9,
+						0.5333
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0.5,
+						0,
+						0.65,
+						0.5333
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"west": {
+					"uv": [
+						0.5,
+						0,
+						0.65,
+						0.5333
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0.5,
+						0,
+						0.9,
+						0.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0.5,
+						0,
+						0.9,
+						0.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"7da23a70-d9f0-459f-b7f9-b08766e1dd46",
+		"92aceffb-eca3-49c2-b03d-ff35978d805c",
+		"c001db97-2248-45b5-aab5-aa8bc0040181",
+		"a9b4d3c5-653a-4989-ad98-6c7014c42a08",
+		"74092248-48c5-4136-8f77-b0cdbe4bcd6c"
+	],
+	"textures": [
+		{
+			"uuid": "34b3c87c-8063-4eec-a5a3-e87b47f43339",
+			"name": "targa_restituita.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAYCAYAAACbU/80AAAEeklEQVR4nMVWyY4jRRCNzFrdGglG3u3uaUbiyhlx4QvmG2bgzAfwLZxAfARCYvkDuMAgxKE3b211uwcB3bbLtaAXWS+rGu6QkpfKyox48SLiZZrFdy8r+R9HiK+z+Z8SR1Z2+0LC0EgUWLnf5lJWlTw5inS+qirppKFsd7nEUSDWiuyzUvKiFGNEwsBKdiglsEZtWGPEGKM2iqKUJA70vbXOfpYX8sPrGwdgt8/lvRefyc3NjQyHQ7HW6ub5fC6j0Uj/B0EgZVlKnucShqEUBUCJGpwvFnJyfKwgsRb7MQAMazA3m83k5ORE92Pd668+0TUWX289idX5z19/qpPOOJAXagyOD4eD/gcQGIHRKApltVrJdDLRZw7sI0DsOzs70+csy+T7Lz92zJRVA+CP+0yNHr37kTrAAABESsNuU6kfEaPv8T8MkQ6rH8ypUWXAqHOM09NTSdNUlsuV+sC6oGbJaiGEVp29/8GHihQgaAzPeAdndARMAIQ13W5PNpuNOgMjHFgTx7Guhw2RStI0UR+wT8KsAgis7PeZj5wpQD1cXV353LroATj0c4vFQt5++lSf89yljMCZKseYYwYpYxAeACr7+Hgqs9ncG24oZsE5RlDVXEO6QSeiInP4RFHkQb95s9FgHh4e9Bnvt7uiAZDEgTp6/vwdjaidf9BG6jWimiVGM51OHbCyfAy0ThlGvz+Q6+trXdvpdHQdfHoA6GUWGJCjh+lkMBhqhwAMQIFOdgaZIM0sYAJoD4BHcGBiuVzKdp83ADpJk1MtuJpGfNbra9UCT3fgiuru7k4mk4kHg3kOMsjuwTOjp45AzDyAQ+6iaX9c5SIu4/Wgqtw6RNDr9Ro5rZ21NYRRN8AD1YHlaqW/UEwPoF5fV7JTKhjFxgwCZEw97yKCE6aM6kjHdMYaYFouLi6UhSh0hZodWkWYHVyvO3WLHuVS26kodJ55h6RezWZ1j7s5yjcr/59MQhPwbjgcSZok3r6lFFM6qeU0hDyjgp0gOdXDb1IbpCiRGW+4jh7zYIjMAnCh7d1Swr8enGS2B+kFM+PxWDsBQuMob84I7Rp/+JhHBdm2wXVUS2iPBxBFbsNiMZdut6uRkAmq2WAwkNvbW09vv9/XtmK7sQ6cbLuOAgO0MR6P5Pz8XJUVXYVT1AOAFLt2kUeK1o4MG9HDpJWVzhHHTvnaxzEcw5HrINEDCfWDFg6DFgBT5/HZsxOtVrZPW2hQRIySrQdaObIMh1HkzwAw4+qiUchery/r9VrbME3CBsD9ttkAhPi9vLz0xUQDiJ7ticHaYMpY+cw/wVMnoCNIJYJh3Vm32EX6zecvlTLeXlhEPFxYeGhLOoNBdAkLsH0xUactWUYA337xSkUM6usBkG5cFlDhrIN2BKCVF4ywfofIIdUQmPaRjfW8Q+CkZF1A0OCjPQxuxb+e/y5JFOhFMY0DwW0JgaBVYCBJ6gtKJbLLXPRHaSR7CFjgitddPnHTcaCxn5UOO1Ho7OCCq++MkR9/qS+lP/22+ZcO/FfjbznLVWNTkxUHAAAAAElFTkSuQmCC",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/targa_restituita.png",
+			"width": 32,
+			"height": 24,
+			"uv_width": 16,
+			"uv_height": 16,
+			"folder": "block/arredi",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"ambientocclusion": false,
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

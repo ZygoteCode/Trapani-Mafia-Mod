@@ -1,0 +1,137 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/arredi/rosone.bbmodel)",
+  "texture_size": [
+    48,
+    48
+  ],
+  "textures": {
+    "0": "trapani_mafia:block/arredi/rosone",
+    "1": "trapani_mafia:block/arredi/pietra_ornato",
+    "particle": "trapani_mafia:block/arredi/rosone"
+  },
+  "elements": [
+    {
+      "name": "anello_8",
+      "from": [
+        3.35,
+        0.4,
+        1.0
+      ],
+      "to": [
+        12.65,
+        5.2,
+        9.0
+      ],
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": -180,
+        "origin": [
+          8.0,
+          2.8,
+          5.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            3.099999999999999,
+            1.5999999999999999
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2.6666666666666665,
+            1.5999999999999999
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            3.099999999999999,
+            1.5999999999999999
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2.6666666666666665,
+            1.5999999999999999
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            3.099999999999999,
+            2.6666666666666665
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            3.099999999999999,
+            2.6666666666666665
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "vetro_01",
+      "from": [
+        0.0,
+        0.0,
+        6.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        7.0
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8.0,
+          8.0,
+          6.5
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            5.333333333333333,
+            10.666666666666666,
+            10.666666666666666,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            5.333333333333333,
+            10.666666666666666,
+            10.666666666666666,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

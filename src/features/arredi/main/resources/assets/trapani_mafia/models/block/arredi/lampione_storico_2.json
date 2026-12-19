@@ -1,0 +1,171 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/arredi/lampione_storico.bbmodel)",
+  "texture_size": [
+    32,
+    32
+  ],
+  "textures": {
+    "0": "trapani_mafia:block/arredi/ferro_e_luce",
+    "particle": "trapani_mafia:block/arredi/ferro_e_luce"
+  },
+  "elements": [
+    {
+      "name": "fusto_2",
+      "from": [
+        6.7,
+        0.0,
+        6.7
+      ],
+      "to": [
+        9.3,
+        16.0,
+        9.3
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8.0,
+          8.0,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            8,
+            5.8,
+            16
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            8,
+            5.8,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4.5,
+            8,
+            5.8,
+            16
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4.5,
+            8,
+            5.8,
+            16
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            4.5,
+            8,
+            5.8,
+            9.3
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            4.5,
+            8,
+            5.8,
+            9.3
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "anello_2",
+      "from": [
+        6.3,
+        8.0,
+        6.3
+      ],
+      "to": [
+        9.7,
+        8.8,
+        9.7
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8.0,
+          8.4,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            12,
+            6.7,
+            12.4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            5,
+            12,
+            6.7,
+            12.4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            5,
+            12,
+            6.7,
+            12.4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            5,
+            12,
+            6.7,
+            12.4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            5,
+            8,
+            6.7,
+            9.7
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            5,
+            8,
+            6.7,
+            9.7
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

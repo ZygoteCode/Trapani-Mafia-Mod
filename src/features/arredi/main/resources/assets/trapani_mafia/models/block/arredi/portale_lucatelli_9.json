@@ -1,0 +1,225 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/portale_lucatelli.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/lucatelli",
+    "particle": "trapani_mafia:block/arredi/lucatelli"
+  },
+  "elements": [
+    {
+      "name": "fianco_a_0",
+      "from": [
+        0.0,
+        7.0,
+        0.0
+      ],
+      "to": [
+        11.09,
+        10.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.0758,
+            4.75,
+            4,
+            5.125
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8.3333,
+            0,
+            9.6667,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8.3333,
+            0,
+            9.2575,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8.3333,
+            0,
+            9.2575,
+            2
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fianco_a_1",
+      "from": [
+        0.0,
+        10.0,
+        0.0
+      ],
+      "to": [
+        11.8,
+        13.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.0167,
+            4.375,
+            4,
+            4.75
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8.3333,
+            0,
+            9.6667,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8.3333,
+            0,
+            9.3167,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8.3333,
+            0,
+            9.3167,
+            2
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fianco_a_2",
+      "from": [
+        0.0,
+        13.0,
+        0.0
+      ],
+      "to": [
+        13.38,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.885,
+            4,
+            4,
+            4.375
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8.3333,
+            0,
+            9.6667,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8.3333,
+            0,
+            9.4483,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8.3333,
+            0,
+            9.4483,
+            2
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "imposta_a",
+      "from": [
+        4.4,
+        5.0,
+        -2.4
+      ],
+      "to": [
+        11.6,
+        8.0,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.3333,
+            0,
+            8.9333,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8.3333,
+            0,
+            8.5333,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8.3333,
+            0,
+            8.5333,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8.3333,
+            0,
+            8.9333,
+            0.3
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8.3333,
+            0,
+            8.9333,
+            0.3
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

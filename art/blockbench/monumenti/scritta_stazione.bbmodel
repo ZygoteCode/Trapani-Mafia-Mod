@@ -1,0 +1,143 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "scritta_stazione",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 16,
+		"height": 16
+	},
+	"elements": [
+		{
+			"uuid": "7bf2f3f3-a16f-4f3b-aba0-9735810577f9",
+			"name": "parola",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				0,
+				2.6,
+				15.4
+			],
+			"to": [
+				32,
+				13.3,
+				15.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"7bf2f3f3-a16f-4f3b-aba0-9735810577f9"
+	],
+	"textures": [
+		{
+			"uuid": "976febd2-6e3f-468c-a19d-53f06070832b",
+			"name": "scritta_stazione.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAgCAYAAADtwH1UAAABJ0lEQVR4nO2YAQrDIAxFXdk9PMputUPsVjtKTrLRsYKUaDUxNpb/oBQ2oz8xRmsIAAAAAAAAzEt8vD7Bub7oUONNY5xziN7PX79HDtO/Hde29B/XT9qmxjankfu9xp90zBaWYICXTItOdJS4Sw1rMoTLREmmEGPTGty9xvWd6/dIozTbzVdAT2GxEOBcuRmhy80KmNFZj4hXQMsmeYVabUW3EtQriHSwglrLj4Uv25G2x9FWNQH7AGjF0Mnl64zx1Sug9yScnf1TliCrSYhO94bV3/RxsQdcJSNHo5qAHptQTOxL/Y0qP6MTablaeZgNk7sgKZSpq9rs95ws4i/h9Aayh4NUGVhurBrb0j1VK1IN5t8BWjEcmsmV6sCBAgAAAAAAABAM+QLSB8v0x/RoBgAAAABJRU5ErkJggg==",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/scritta_stazione.png",
+			"width": 96,
+			"height": 32,
+			"uv_width": 16,
+			"uv_height": 16,
+			"folder": "block/arredi",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"ambientocclusion": false,
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

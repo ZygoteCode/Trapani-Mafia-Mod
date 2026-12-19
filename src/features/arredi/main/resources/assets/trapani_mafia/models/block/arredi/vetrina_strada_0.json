@@ -1,0 +1,121 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/botteghe/vetrina_strada.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/vetrina",
+    "2": "trapani_mafia:block/arredi/merce_libri",
+    "particle": "trapani_mafia:block/arredi/vetrina"
+  },
+  "elements": [
+    {
+      "name": "zoccolo",
+      "from": [
+        0.0,
+        0.0,
+        3.0
+      ],
+      "to": [
+        16.0,
+        5.0,
+        12.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            8,
+            1.25
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            8,
+            1.25
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            10.6667,
+            8,
+            13.6667
+          ],
+          "texture": "#2"
+        }
+      }
+    },
+    {
+      "name": "merce_avanti",
+      "from": [
+        0.0,
+        5.0,
+        7.0
+      ],
+      "to": [
+        16.0,
+        21.0,
+        7.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            5.3333,
+            8,
+            10.6667
+          ],
+          "texture": "#2"
+        },
+        "south": {
+          "uv": [
+            0,
+            5.3333,
+            8,
+            10.6667
+          ],
+          "texture": "#2"
+        }
+      }
+    },
+    {
+      "name": "merce_dietro",
+      "from": [
+        0.0,
+        5.0,
+        10.0
+      ],
+      "to": [
+        16.0,
+        21.0,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            8,
+            5.3333
+          ],
+          "texture": "#2"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            8,
+            5.3333
+          ],
+          "texture": "#2"
+        }
+      }
+    }
+  ]
+}

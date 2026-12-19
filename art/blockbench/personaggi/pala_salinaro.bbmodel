@@ -1,0 +1,478 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "pala_salinaro",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "80380ec1-4d90-44fd-b77e-62b55a2f1138",
+			"name": "asta",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				7.4,
+				-8,
+				6.4
+			],
+			"to": [
+				8.6,
+				12,
+				7.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						1.2,
+						20
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						4,
+						0,
+						5.2,
+						20
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						2,
+						0,
+						3.2,
+						20
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						6,
+						0,
+						7.2,
+						20
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						20,
+						1.2,
+						21.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						2,
+						20,
+						3.2,
+						21.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "ab17544e-7176-4b88-9a88-db79a7c9c7de",
+			"name": "crociera",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				5.6,
+				-9,
+				6.4
+			],
+			"to": [
+				10.4,
+				-7.8,
+				7.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						20,
+						8.8,
+						21.2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						14,
+						20,
+						15.2,
+						21.2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						9,
+						20,
+						13.8,
+						21.2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						16,
+						20,
+						17.2,
+						21.2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						18,
+						20,
+						22.8,
+						21.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						23,
+						20,
+						27.8,
+						21.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "be38085c-ddcb-470f-9616-6dac4f8567e7",
+			"name": "lama",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				4.4,
+				11,
+				6
+			],
+			"to": [
+				11.6,
+				20,
+				6.8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						22,
+						7.2,
+						31
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						16,
+						22,
+						16.8,
+						31
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						8,
+						22,
+						15.2,
+						31
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						17,
+						22,
+						17.8,
+						31
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						28,
+						20,
+						35.2,
+						20.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						36,
+						20,
+						43.2,
+						20.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "46e97c58-d9b0-40f0-b49b-6169cddcc7af",
+			"name": "sponda_0",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				4,
+				11.6,
+				6
+			],
+			"to": [
+				4.8,
+				19.6,
+				8.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						18,
+						22,
+						18.8,
+						30
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						20,
+						22,
+						22.2,
+						30
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						19,
+						22,
+						19.8,
+						30
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						23,
+						22,
+						25.2,
+						30
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						31,
+						0.8,
+						33.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						1,
+						31,
+						1.8,
+						33.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "96f21a9d-c351-4f17-ae77-12db36423900",
+			"name": "sponda_1",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 4,
+			"type": "cube",
+			"from": [
+				11.2,
+				11.6,
+				6
+			],
+			"to": [
+				12,
+				19.6,
+				8.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						26,
+						22,
+						26.8,
+						30
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						28,
+						22,
+						30.2,
+						30
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						27,
+						22,
+						27.8,
+						30
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						31,
+						22,
+						33.2,
+						30
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						2,
+						31,
+						2.8,
+						33.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						3,
+						31,
+						3.8,
+						33.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"80380ec1-4d90-44fd-b77e-62b55a2f1138",
+		"ab17544e-7176-4b88-9a88-db79a7c9c7de",
+		"be38085c-ddcb-470f-9616-6dac4f8567e7",
+		"46e97c58-d9b0-40f0-b49b-6169cddcc7af",
+		"96f21a9d-c351-4f17-ae77-12db36423900"
+	],
+	"textures": [
+		{
+			"uuid": "fa2617c8-239b-45ee-9945-55b38b269be5",
+			"name": "pala_salinaro.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAFWklEQVR4nO1ZSYgcVRj+3lLV1aMHJTHDLO30ZDqjCPGsmIsehEAuAYMk6DkggodoQPCiBAJBBFHiXT0IojESlICKMCAEjwEJJExPeno2GdxwerrWJ99fXTl4Eo201rwPaqZ4Xcv7t+9fSv1w6WW3urICVzjMtNv4+bcBNvt9FIXD3ME2Hn/+XYUaQ8dpBjgHrSmnQ5YXInxeFBgmGeoO6xxQOMAVBawxshhYDVB2h9rD0u60OhEnGZ0BhXMIA70X5IduRoGcOOfQCC2i0CLPC+zGGaypdfgLdJrlwgFGKwzjFNoo8QIeYWBRd1gSnrUaRmsorRDHmbi+UkBC5dQcOrAGWUbWd7BGI2oE0JR+FBZ1h47THJAM6CT9kRAZDlzi/7pDF0UpcJIVEgqUOSsKRA2LONkDIdBsBEgpvNHIcyfFDz2fa1RC3aEpcCM0EgaMeSqEYCiwLqg7NCmfBMj4J8j8VEQYGFQ1Qp2hHRwsSU8BxpTpkMVQmuYoqbDe0NYa6QXoAbvDVAiRHsD4H2XDWkNnWS7CNxsWE1EgsV+R4M5ugrpD8w9b3yTN77TC9AKeT0Qh6g7LuA+tAbmAwrMTTPNCMsNe8ABL4ZkFaHHGPDvCMgyUZII9EQLZyOIsBsh7jcBAKWaG+rOgXbt9G4cPP4zLV6/h17yJTmufeEFnsSPt8ZULx10QaMzOtaVK3N5Yw/6pGTnf6PUkg+yfmoYZ/oL5TkdCqHvrFg49tIhPv/gO060ZUfDm2jr2TU5i/j5g/lBHwqu/siLvYT/SW17GwmIHn1+9hvsPHJDKdHtzS+4nR2321zHVmsGJMx/cVatYaXyUkuFHdR6FBpwTcB5AJyA3aK3BzpHDEl7DemGY5JI9CHIJ3SdLc+EUCshrqaiqqWKVeeSFuyvAP4W6/skZt9rtYnpuTjZMj5htt8UCvW4XT774EZIkwda3b6D19DmkaYo8zxGGIW5eeRW7cVk7VD0FBd9Y7WFytiWK2+r38eDBtiiKrfaPP/0unsM1KnK910OrPYfHnhvP9Flz8hkYjSwr0x5nAdVU2GotgrJjbB89j6X3TkmRRK+gIg4ePYdhnMlBj2DosKAmefIZ9BhjyirznmYo/MLpM9fJNryH1zEFjwuaG2DaY90/GCbiyrQ+N8i2mIUSlWCMwROnPxRPiKImrLWyRmF4LwUr7yt7CypDwkfmaxAlVdfwfRj9xg60GsqORQH5qAmqrCOxH5oyBTrgq7dPiAIGgwGiKMLCsQu4cfmsCM+D19F76BlUIIVhKBFlb6HEK7g+2GW4aFEMFVE1YOXbx6SAZoOW1BK/jcCK5eiS7AppoSOn38eNz16RMKCQNOgjx9/E0sVTiONYOID7LxVJArUoipI4qZiSMBXunaAXKVES16hoPo9r8h1iXArIciefxbgJisCN0UqBMWIlunrn2Hmsf/26kB+tt7Ozg6de+hjLX74mypPxmdGjZ7g7BqWAVGblAVX88310ff5GxVczyHHA0rIkvHiUvih8kmYlgWmFb945iYXFBdnk0sWTki2I77sreGBmVoQuSVAhTdlHcKym5JkkV1qbXSY9g5mC1/Pg7+w4mXLH2XVrWoDC0rf5nbDigrI0VpiIrAhISA0wupHhQfIr56mlNXkfQ4cGFQ5RpXvTk0RRSSrewHBhxqGyqPhxDl8trVL1AFRA1Q5z0yJ04SSF8bdKQHoKFSef0QpOjywefeat/1SB81dhOQPYjkN0GgGu39zAs2cv/S8F+bvQksZGc4C90Pz8GVr+SKyOl4w8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDzwr+EPqxvPV3BRHo4AAAAASUVORK5CYII=",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/pala_salinaro.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

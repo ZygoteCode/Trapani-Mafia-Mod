@@ -1,0 +1,132 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/botteghe/banco_farmacia.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/alimentari",
+    "1": "trapani_mafia:block/arredi/bar",
+    "particle": "trapani_mafia:block/arredi/alimentari"
+  },
+  "elements": [
+    {
+      "name": "banco",
+      "from": [
+        0,
+        0,
+        3
+      ],
+      "to": [
+        16,
+        14.8,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            12,
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            15.25,
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            15.25,
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            15.25,
+            16,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "piano",
+      "from": [
+        0,
+        14.8,
+        2.4
+      ],
+      "to": [
+        16,
+        16,
+        13.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            12,
+            16,
+            16
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            12,
+            12,
+            16,
+            16
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            12,
+            12,
+            16,
+            16
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            12,
+            12,
+            16,
+            16
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            12.5,
+            12.75,
+            13.5,
+            13.25
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            12,
+            12,
+            16,
+            16
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

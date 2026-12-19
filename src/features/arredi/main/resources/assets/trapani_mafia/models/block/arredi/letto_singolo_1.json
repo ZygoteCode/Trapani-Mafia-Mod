@@ -1,0 +1,217 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/interni/letto_singolo.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/letto_azzurro",
+    "1": "trapani_mafia:block/arredi/mobili_noce",
+    "particle": "trapani_mafia:block/arredi/letto_azzurro"
+  },
+  "elements": [
+    {
+      "name": "giroletto",
+      "from": [
+        0.4,
+        2.6,
+        0.6
+      ],
+      "to": [
+        15.6,
+        6.0,
+        30.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            8,
+            7.8,
+            8.85
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            4,
+            8,
+            8,
+            8.85
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            4,
+            8,
+            8,
+            8.85
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            4,
+            8,
+            7.8,
+            12
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "piede_0",
+      "from": [
+        1.2,
+        0.0,
+        1.4
+      ],
+      "to": [
+        3.2,
+        2.6,
+        3.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            12,
+            4.5,
+            12.65
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            4,
+            12,
+            4.5,
+            12.65
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            4,
+            12,
+            4.5,
+            12.65
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            4,
+            12,
+            4.5,
+            12.65
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "piede_1",
+      "from": [
+        12.8,
+        0.0,
+        1.4
+      ],
+      "to": [
+        14.8,
+        2.6,
+        3.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            12,
+            4.5,
+            12.65
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            4,
+            12,
+            4.5,
+            12.65
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            4,
+            12,
+            4.5,
+            12.65
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            4,
+            12,
+            4.5,
+            12.65
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "materasso",
+      "from": [
+        1.0,
+        6.0,
+        1.0
+      ],
+      "to": [
+        15.0,
+        9.4,
+        30.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            10,
+            3.5,
+            12
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            8,
+            8,
+            10
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            8,
+            10
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12,
+            8,
+            8,
+            0
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

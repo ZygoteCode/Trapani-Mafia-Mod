@@ -1,0 +1,394 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "tazzina",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 32,
+		"height": 32
+	},
+	"elements": [
+		{
+			"uuid": "e83cfa20-5b76-44b6-b745-0720d7288e84",
+			"name": "piattino",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				4.4,
+				1.8,
+				3.4
+			],
+			"to": [
+				11.6,
+				2.6,
+				10.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						7.2,
+						0.8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						16,
+						0,
+						23.2,
+						0.8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						8,
+						0,
+						15.2,
+						0.8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						24,
+						0,
+						31.2,
+						0.8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						1,
+						7.2,
+						8.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						8,
+						1,
+						15.2,
+						8.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "f31137a7-10d3-427d-977f-e0446dfcf907",
+			"name": "tazza",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				6,
+				2.6,
+				5
+			],
+			"to": [
+				10,
+				6,
+				9
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						9,
+						4,
+						12.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						8,
+						9,
+						12,
+						12.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						4,
+						9,
+						8,
+						12.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						12,
+						9,
+						16,
+						12.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						16,
+						9,
+						20,
+						13
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						20,
+						9,
+						24,
+						13
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "d65cefa8-deb1-4adf-81eb-620a789ac9ce",
+			"name": "manico",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				10,
+				3.2,
+				6.6
+			],
+			"to": [
+				11.4,
+				5.2,
+				7.3
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						24,
+						9,
+						25.4,
+						11
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						28,
+						9,
+						28.7,
+						11
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						26,
+						9,
+						27.4,
+						11
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						29,
+						9,
+						29.7,
+						11
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						13,
+						1.4,
+						13.7
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						2,
+						13,
+						3.4,
+						13.7
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "a55c614c-05ec-41c6-948b-1dfec4150cfb",
+			"name": "cucchiaino",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				4.8,
+				2.6,
+				8.6
+			],
+			"to": [
+				8.8,
+				2.9,
+				9.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						13,
+						8,
+						13.3
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						12,
+						13,
+						12.8,
+						13.3
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						8,
+						13,
+						12,
+						13.3
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						13,
+						13,
+						13.8,
+						13.3
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						14,
+						13,
+						18,
+						13.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						18,
+						13,
+						22,
+						13.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"e83cfa20-5b76-44b6-b745-0720d7288e84",
+		"f31137a7-10d3-427d-977f-e0446dfcf907",
+		"d65cefa8-deb1-4adf-81eb-620a789ac9ce",
+		"a55c614c-05ec-41c6-948b-1dfec4150cfb"
+	],
+	"textures": [
+		{
+			"uuid": "7b09c993-da03-4538-af8f-27d71c32149d",
+			"name": "tazzina.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAC9klEQVR4nO1V30sUURg9987Mzs6uvqxSGGYPmRX1ZL2pL0JCEEWZWdJL/0VPBeGf0XNGSj4pFT0EGUEJCaHRD4KEFCqDcHfn187cON+0C/ZQ1PYUc2B2d74Z7j3fOee7q17fGTY9Y3fhui7CMITjONBaIwgCfFg4i46Sjd0n5kEopRDHMYwxSNMUGw8mkKYGu0ZnpJYkCSzLgm3bqNVq2H56BZ5rwR68Cc/zWmukfM+2sPXoEpRUAbyZHTGWBhqJkfuDF5Zaz4i128NGKyBuGJSKGvvHH+94/rdQsvjMkOk9OS8dEOzi08Nx9J/PNnk3N2I+dl8TZdgpr57PNzAw0T4JxcX7Ti2gWq1KwRgS0CLj+uIZpCnwrW9apCdBSkkCtKt3axoDPyn1p9D8aDQa4k2pVILWCkppuXcdjdQYRFHmO/PBOhXSloUwzuxqi4AfpvB9H4VCQYJFEoCBUkA9SOHaWkixcyrAcPI9BolZaJuAY2edR1EkhXq9Ll7HcQMMnWUpmRBuyjoVoPy0iHa1TeDQ5JLauHdaNiA8ryhyry+ew5GpJ4pBLL+/KjYVixkRWtG9eb0V0nagmj8YRjbkBwkcW+PwxZ3hejs7YvwwgVvQsLT6J5sLgdVbQyZJDcqehVqQ0H4UHC3zTiWKrgWeD2GUIjXZlLBOIkkK7BmbE4s4JbTl2fNlsYkX3zt+bFCmir0yP74fiJp79/VLA3bP2Kw8ZOgqLNi2LEgmtVpdLtbKok4A8yMLzROz4DgYPXpApFxYfikTQjL8pmUkEgShWMd1mbUoyuwWAk3fyYqMm+y3t6vo7OyQwHEBEtQcValF8q6ltZCiagbZmHKjYrEoazQaCUodlV9aZbO7et2XDTgNnAKyzCYjljOhXC7J2U5wOtgdCXPzrq4K7q+stQ4ogs+aZH6bga9fNo0xKVbXXmUJ9yrSQXPUSCaOIxQKLpTWogIJZH8uVEwjjiKsrLwQAjYPKwCXpyb/SUhz5MiRI0eOHDn+f3wHGq6CiZqZKKMAAAAASUVORK5CYII=",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/tazzina.png",
+			"width": 32,
+			"height": 32,
+			"uv_width": 32,
+			"uv_height": 32,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

@@ -1,0 +1,132 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/interni/bacheca.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "1": "trapani_mafia:block/arredi/strada",
+    "particle": "trapani_mafia:block/arredi/colonnine"
+  },
+  "elements": [
+    {
+      "name": "montante_0",
+      "from": [
+        0.0,
+        0.0,
+        7.3
+      ],
+      "to": [
+        1.4,
+        27.0,
+        8.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            4,
+            12.175,
+            8
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            12,
+            4,
+            12.175,
+            8
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            12,
+            4,
+            12.175,
+            8
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            12,
+            4,
+            12.175,
+            8
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            12,
+            4,
+            12.175,
+            4.35
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "montante_1",
+      "from": [
+        14.6,
+        0.0,
+        7.3
+      ],
+      "to": [
+        16.0,
+        27.0,
+        8.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            4,
+            12.175,
+            8
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            12,
+            4,
+            12.175,
+            8
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            12,
+            4,
+            12.175,
+            8
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            12,
+            4,
+            12.175,
+            8
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            12,
+            4,
+            12.175,
+            4.35
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

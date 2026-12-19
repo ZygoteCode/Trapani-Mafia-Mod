@@ -1,0 +1,228 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/strada/lampione_pastorale.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/strada",
+    "particle": "trapani_mafia:block/arredi/strada"
+  },
+  "elements": [
+    {
+      "name": "braccio_p5",
+      "from": [
+        7.3,
+        8.0,
+        -13.0
+      ],
+      "to": [
+        8.7,
+        9.6,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            8,
+            12.175,
+            8.4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            8,
+            14,
+            8.4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            8,
+            12.175,
+            8.4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            8,
+            14,
+            8.4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12,
+            8,
+            12.175,
+            12
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            12,
+            8,
+            12.175,
+            12
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "puntone_p5",
+      "from": [
+        7.4,
+        0.4,
+        -1.4
+      ],
+      "to": [
+        8.6,
+        1.4,
+        10.4
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "x",
+        "origin": [
+          8.0,
+          1.0,
+          7.4
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            8,
+            12.15,
+            8.25
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            8,
+            13.475,
+            8.25
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            8,
+            12.15,
+            8.25
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            8,
+            13.475,
+            8.25
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12,
+            8,
+            12.15,
+            10.95
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            12,
+            8,
+            12.15,
+            10.95
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "pomo_p5",
+      "from": [
+        6.6,
+        12.0,
+        6.6
+      ],
+      "to": [
+        9.4,
+        14.2,
+        9.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            8,
+            12.35,
+            8.55
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            8,
+            12.35,
+            8.55
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            8,
+            12.35,
+            8.55
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            8,
+            12.35,
+            8.55
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12,
+            8,
+            12.35,
+            8.7
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            12,
+            8,
+            12.35,
+            8.7
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

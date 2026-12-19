@@ -1,0 +1,216 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/bifora_morana.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/morana",
+    "particle": "trapani_mafia:block/arredi/morana"
+  },
+  "elements": [
+    {
+      "name": "muro_11",
+      "from": [
+        -16.0,
+        -5.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2.6667,
+            2.625
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            1.3333,
+            2.625
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            5.3333,
+            0,
+            8,
+            2
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            5.3333,
+            0,
+            8,
+            2
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "architrave_alto_1",
+      "from": [
+        -16.0,
+        0.0,
+        -1.6
+      ],
+      "to": [
+        16.0,
+        4.0,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.3333,
+            0,
+            8,
+            0.5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            5.3333,
+            0,
+            5.4667,
+            0.5
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            5.3333,
+            0,
+            8,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            5.3333,
+            0,
+            8,
+            0.2
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "gocciolatoio_1",
+      "from": [
+        -16.0,
+        9.6,
+        -4.6
+      ],
+      "to": [
+        16.0,
+        12.4,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.3333,
+            0,
+            8,
+            0.35
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            5.3333,
+            0,
+            5.7167,
+            0.35
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            5.3333,
+            0,
+            8,
+            0.575
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            5.3333,
+            0,
+            8,
+            0.575
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "cornice_alta_1",
+      "from": [
+        -16.0,
+        12.4,
+        -6.4
+      ],
+      "to": [
+        16.0,
+        16.0,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.3333,
+            0,
+            8,
+            0.45
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            5.3333,
+            0,
+            5.8667,
+            0.45
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            5.3333,
+            0,
+            8,
+            0.8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            5.3333,
+            0,
+            8,
+            0.8
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

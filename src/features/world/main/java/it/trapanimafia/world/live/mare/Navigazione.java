@@ -1,0 +1,115 @@
+package it.trapanimafia.world.live.mare;
+
+import it.trapanimafia.core.DailyEvents;
+import it.trapanimafia.world.live.mare.Viaggio.Ormeggio;
+import it.trapanimafia.world.live.mare.Viaggio.Stato;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * The ships that come and go in the harbour of Trapani (phase 9 [9], [1, 2]): which, when, from where. Everything follows from the clock of the town and from what the
+ * day has of its own, so nobody has to keep a ship anywhere: the clients draw it where it is (NaviRenderer), the town does what it does when it is in.
+ * <p>
+ * The mouth of the harbour is between the long breakwater of the Colombaia and the one before the salt pans; from there the channel goes north and then east, along the
+ * quays of the old town.
+ */
+public final class Navigazione {
+	/** The quay where the cruise ships lie, between the Molo della Sanità and the piers of the hydrofoils: from the corner to the first pier, along the water. */
+	private static final double QUAY_X = -300, QUAY_Z = 466.1, QUAY_DX = 0.99846, QUAY_DZ = 0.0555;
+	/** The water between the quay and the side of a ship, where the fenders are, in blocks. */
+	private static final double GAP = 1.8;
+	/** Where the cruise ship lies, with its bow to the east. */
+	public static final Ormeggio CRUISE = berth("garibaldi", QUAY_X, QUAY_Z, Nave.CROCIERA.beam / 2 + GAP);
+	/** When it is in and when it leaves, in hours. */
+	public static final double CRUISE_IN = 8, CRUISE_OUT = 17.75;
+
+	/** The gates in the fence of the passenger quays, which OpenStreetMap draws whole: the middle of each and how wide it is on each side. */
+	private static final double[][] GATES = {{-304.5, 437.4, 3.6}, {-171, 449.5, 3.2}, {-411, 416.9, 2.6}};
+
+	/** From the sea into the harbour, and back: the same channel for everybody. */
+	private static final double[][] CHANNEL = {{-6400, 4300}, {-4600, 3500}, {-3000, 2700}, {-1900, 1950}, {-1440, 1640}, {-1275, 1400}, {-1190, 1150}, {-1115, 890}};
+	private static final double[][] IN = {{-975, 670}, {-770, 580}, {-570, 545}, {-430, 526}};
+	private static final double[][] TURN = {{-170, 524}, {-30, 548}, {75, 612}, {105, 695}, {40, 768}, {-90, 765}, {-250, 690}, {-420, 630}, {-620, 600}, {-820, 620}, {-1000, 730}};
+
+	private static final Rotta CRUISE_WAY_IN = new Rotta(join(CHANNEL, IN, new double[][] {Viaggio.off(CRUISE)}), Nave.CROCIERA, true, CRUISE.yaw());
+	private static final Rotta CRUISE_WAY_OUT = new Rotta(join(new double[][] {Viaggio.off(CRUISE)}, TURN, back(CHANNEL)), Nave.CROCIERA, false, CRUISE.yaw());
+
+	private Navigazione() {
+	}
+
+	/** A berth along the quay of the old town: the middle of the ship, so far off the edge of the quay. */
+	private static Ormeggio berth(String name, double x, double z, double off) {
+		return new Ormeggio(name, x - QUAY_DZ * off, z + QUAY_DX * off, (float) Math.toDegrees(Math.atan2(-QUAY_DX, QUAY_DZ)), -QUAY_DZ, QUAY_DX);
+	}
+
+	static double[][] join(double[][]... parts) {
+		List<double[]> out = new ArrayList<>();
+		for (double[][] p : parts) {
+			out.addAll(List.of(p));
+		}
+		return out.toArray(double[][]::new);
+	}
+
+	static double[][] back(double[][] way) {
+		double[][] out = new double[way.length][];
+		for (int i = 0; i < way.length; i++) {
+			out[i] = way[way.length - 1 - i];
+		}
+		return out;
+	}
+
+	/** The moment of an hour of a day, on the clock of the town. */
+	public static double clock(long day, double hour) {
+		return day * 24000.0 - 6000 + hour * 1000;
+	}
+
+	/** The voyage of the cruise ship of a day, or null when none comes. */
+	public static Viaggio cruise(long day) {
+		return DailyEvents.of(day) != DailyEvents.Event.CROCIERA ? null : new Viaggio(Nave.CROCIERA, CRUISE, CRUISE_WAY_IN, CRUISE_WAY_OUT, clock(day, CRUISE_IN), clock(day, CRUISE_OUT));
+	}
+
+	/** Every voyage that is going on at a moment: those of the day, those that come for the next one, those that left the day before. */
+	public static List<Viaggio> voyages(double clock) {
+		long day = (long) Math.floor((clock + 6000) / 24000);
+		List<Viaggio> out = new ArrayList<>();
+		for (long d = day - 1; d <= day + 1; d++) {
+			Viaggio cruise = cruise(d);
+			if (cruise != null && clock >= cruise.from() && clock <= cruise.to()) {
+				out.add(cruise);
+			}
+		}
+		return out;
+	}
+
+	/** Every ship that is somewhere to be seen at a moment. */
+	public static List<Stato> at(double clock) {
+		List<Stato> out = new ArrayList<>();
+		for (Viaggio v : voyages(clock)) {
+			out.add(v.at(clock));
+		}
+		return out;
+	}
+
+	/** Whether one goes through the fence of the quays at a column. */
+	public static boolean gate(int x, int z) {
+		for (double[] g : GATES) {
+			if (Math.abs(x + 0.5 - g[0]) < g[2] && Math.abs(z + 0.5 - g[1]) < 6) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** Where the gangway of the cruise ship goes: no bollard and no rope there. */
+	public static boolean landing(int x, int z) {
+		double[] foot = gangway();
+		return Math.abs(x + 0.5 - foot[0]) < 3 && Math.abs(z + 0.5 - foot[1]) < 6;
+	}
+
+	/** The foot of the gangway of the cruise ship, on the quay, {x, z}. */
+	public static double[] gangway() {
+		double along = -Nave.CROCIERA.door, off = -(Nave.CROCIERA.beam / 2 + GAP) - 2.5;
+		return new double[] {CRUISE.x() + QUAY_DX * along - QUAY_DZ * off, CRUISE.z() + QUAY_DZ * along + QUAY_DX * off};
+	}
+}

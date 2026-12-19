@@ -1,0 +1,63 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/spiaggia/ombrellone_lido.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "1": "trapani_mafia:block/arredi/lido",
+    "particle": "trapani_mafia:block/arredi/telo_lido_blu"
+  },
+  "elements": [
+    {
+      "name": "palo",
+      "from": [
+        7.4,
+        -16.0,
+        7.4
+      ],
+      "to": [
+        8.6,
+        23.4,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.15,
+            4
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.15,
+            4
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.15,
+            4
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.15,
+            4
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

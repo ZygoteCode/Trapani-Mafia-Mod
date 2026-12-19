@@ -1,0 +1,45 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/arco_hotel.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/grand_hotel",
+    "particle": "trapani_mafia:block/arredi/grand_hotel"
+  },
+  "elements": [
+    {
+      "name": "vetrina_0",
+      "from": [
+        -13.0,
+        0.0,
+        4.0
+      ],
+      "to": [
+        13.0,
+        26.0,
+        4.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.6667,
+            11.6667,
+            15,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            10.6667,
+            11.6667,
+            15,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

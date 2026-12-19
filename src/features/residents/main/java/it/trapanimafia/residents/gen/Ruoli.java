@@ -1,0 +1,126 @@
+package it.trapanimafia.residents.gen;
+
+import it.trapanimafia.residents.model.Census;
+import it.trapanimafia.residents.model.Profession;
+import it.trapanimafia.residents.model.Resident;
+import it.trapanimafia.world.city.CityData;
+import it.trapanimafia.world.city.CityEnums;
+import it.trapanimafia.world.city.CityEnums.PoiKind;
+import it.trapanimafia.world.city.CityFeatures.Poi;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * What a census must have before one uses it, new or read from a world saved by an older version: each police force at its own station, and the people who have a part in the
+ * story, who live in the census like the others. Pure function of the census and of the map.
+ */
+public final class Ruoli {
+	/** Maresciallo Lo Cascio, who commands the Carabinieri of the Compagnia: the one who writes to the phone of who works for the State. */
+	public static final String MARESCIALLO = "maresciallo";
+	private static final String FIRST = "Calogero", LAST = "Lo Cascio";
+	/** One officer of the Polizia Municipale for each crossing without lights, and one at the office. */
+	private static final int OFFICERS = 5;
+
+	private Ruoli() {
+	}
+
+	/** The same census when nothing is missing, else another one put right. */
+	public static Census settle(Census c, CityData data) {
+		boolean forces = c.version() < 2;
+		if (forces) {
+			for (Resident r : c.residents()) {
+				Resident.Work w = r.work();
+				if ((r.profession() == Profession.POLIZIOTTO || r.profession() == Profession.CARABINIERE) && !w.placeName().isEmpty()) {
+					r.setWork(new Resident.Work(Profession.corps(w.placeName()).name(), w.x(), w.z(), w.poiRef(), w.placeName()));
+				}
+			}
+		}
+		if (forces || c.role(MARESCIALLO) == null) {
+			swap(c);
+			hire(c, data);
+		}
+		Resident who = c.role(MARESCIALLO) == null ? choose(c) : null;
+		if (who == null) {
+			return forces ? new Census(Census.VERSION, c.seed, c.cityDataStamp, c.residents(), c.roles()) : c;
+		}
+		List<Resident> all = new ArrayList<>(c.residents());
+		all.set(all.indexOf(who), promoted(who, data));
+		Map<String, UUID> roles = new HashMap<>(c.roles());
+		roles.put(MARESCIALLO, who.id());
+		return new Census(Census.VERSION, c.seed, c.cityDataStamp, all, roles);
+	}
+
+	private static boolean suits(Resident r, Profession job) {
+		return job.suits(r.identity().female(), r.identity().age());
+	}
+
+	/** Who has a job that is not for them (a doctor of twenty) changes it with somebody who can do it; whom a player knows keeps it. */
+	private static void swap(Census c) {
+		List<Resident> all = c.residents().stream().filter(r -> r.alive && r.faction.isEmpty() && r.relationCount() == 0 && r.profession().works()).sorted(Comparator.comparing(Resident::id)).toList();
+		for (Resident r : all) {
+			if (suits(r, r.profession())) {
+				continue;
+			}
+			for (Resident other : all) {
+				if (other != r && other.profession() != r.profession() && suits(other, r.profession()) && suits(r, other.profession()) && suits(other, other.profession())) {
+					Resident.Work his = r.work();
+					r.setWork(other.work());
+					other.setWork(his);
+					break;
+				}
+			}
+		}
+	}
+
+	/** The Polizia Municipale is never too few for its crossings: some clerks and workmen whom no player knows join it. */
+	private static void hire(Census c, CityData data) {
+		Poi office = null;
+		for (Poi p : data == null ? List.<Poi>of() : data.pois()) {
+			if (p.kind() == PoiKind.POLICE && (p.flags() & CityEnums.FLAG_IN_COMUNE) != 0 && Profession.corps(data.string(p.name())) == Profession.VIGILE) {
+				office = p;
+			}
+		}
+		long have = c.residents().stream().filter(r -> r.alive && r.profession() == Profession.VIGILE).count();
+		if (office == null || have >= OFFICERS) {
+			return;
+		}
+		Resident.Work work = new Resident.Work(Profession.VIGILE.name(), office.blockX(), office.blockZ(), office.osmRef(), data.string(office.name()));
+		c.residents().stream().filter(r -> r.alive && r.faction.isEmpty() && r.relationCount() == 0 && r.identity().age() >= 24 && r.identity().age() < 60
+						&& suits(r, Profession.VIGILE) && (r.profession() == Profession.IMPIEGATO || r.profession() == Profession.OPERAIO))
+				.sorted(Comparator.comparing(Resident::id)).limit(OFFICERS - have).forEach(r -> r.setWork(work));
+	}
+
+	/** A carabiniere no longer young, whom no player knows by another name, without children who would have it too. */
+	private static Resident choose(Census c) {
+		return c.residents().stream().filter(r -> r.alive && r.profession() == Profession.CARABINIERE && r.faction.isEmpty())
+				.min(Comparator.comparingInt(Ruoli::unfit).thenComparing(Resident::id)).orElse(null);
+	}
+
+	private static int unfit(Resident r) {
+		int age = r.identity().age();
+		return (r.identity().female() ? 64 : 0) + (r.relationCount() > 0 ? 32 : 0) + (age < 40 || age > 62 ? 16 : 0) + (r.family().children().isEmpty() ? 0 : 8) + (r.family().parents().isEmpty() ? 0 : 4)
+				+ (company(r.work().placeName()) ? 0 : 1);
+	}
+
+	private static boolean company(String place) {
+		return place != null && place.toLowerCase(Locale.ROOT).contains("compagnia carabinieri");
+	}
+
+	private static Resident promoted(Resident r, CityData data) {
+		Resident.Identity i = r.identity();
+		Resident.Identity his = new Resident.Identity(i.id(), i.index(), FIRST, LAST, "", false, Math.clamp(i.age(), 46, 60), i.appearance(), Math.max(i.scale(), 0.99f), List.of("ONESTO", "IRONICO", "TESTARDO"));
+		Resident.Work work = r.work();
+		for (Poi p : data == null ? List.<Poi>of() : data.pois()) {
+			if (p.kind() == PoiKind.POLICE && (p.flags() & CityEnums.FLAG_IN_COMUNE) != 0 && company(data.string(p.name()))) {
+				work = new Resident.Work(Profession.CARABINIERE.name(), p.blockX(), p.blockZ(), p.osmRef(), data.string(p.name()));
+			}
+		}
+		return r.as(his, work);
+	}
+}

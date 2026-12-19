@@ -1,0 +1,98 @@
+# Veicoli e traffico
+
+Tutti i veicoli sono **generici e senza marchi**; modelli e texture sono creati per il progetto.
+
+Dalla v0.11.0 i veicoli (motorino, utilitaria, motocarro, autobus e il minibus elettrico del centro) sono modelli Blockbench (`tools/gen_veicoli.py` li dipinge e li monta attraverso il Blockbench MCP, scrive `VeicoliMesh.java`, le texture dei quattro colori e quella delle luci; progetti in `art/blockbench/veicoli`):
+- i **finestrini sono di vetro**: il modello usa il disegno traslucido, così da fuori si vedono guidatore, sedili e cruscotto. In prima persona il vetro sparisce (niente riflessi davanti agli occhi) e restano cruscotto, volante, montanti e specchi; gli occhi stanno 1,02 blocchi sopra il sedile di `VehicleType`, e `VeicoliMeshTest` controlla che cadano dentro i finestrini;
+- le **luci** (`FariLayer`): fari, frecce e fanalini si accendono da soli sui veicoli guidati dalle 18:12 alle 6:48 e con la pioggia. Sono i pixel segnati con opacità 254 nelle texture;
+- parti che il gioco accende e spegne: il conducente, l'insegna del taxi, e sul motocarro dell'ambulante il venditore, il carico di frutta con i prezzi e l'altoparlante, l'ombrellone quando è fermo.
+
+## Veicoli dei giocatori
+
+| Veicolo | Posti | Velocità massima (circa) | Prezzo | Dove si compra |
+|---|---|---|---|---|
+| **Motorino** | 2 (pilota + passeggero dietro) | 33 km/h | € 900 (€ 950 dal ciclista) | concessionari e negozi di bici reali (OSM `shop=car`, `shop=bicycle`) |
+| **Motocarro** (il tre ruote delle strade siciliane) | 1 | 25 km/h | € 1.800 | concessionari |
+| **Utilitaria** | 2 (guidatore a sinistra) | 45 km/h | € 3.500 | concessionari |
+
+- Si comprano parlando con il commerciante in servizio del concessionario («Compra qualcosa»): si ricevono le **chiavi**.
+- **Chiavi** (tasto destro): al primo uso diventano tue; ogni uso **richiama il veicolo** tre passi davanti a te (se il precedente è ancora caricato da qualche parte, viene portato via prima: un veicolo per chiave). Colore scelto a caso al primo uso, poi sempre quello.
+- **Guida**: tasto destro sul veicolo per salire; **W/S** gas, freno e retromarcia, **A/D** sterzo (la tenuta cresce con la velocità); si scende come da un cavallo. La guida è simulata dal client di chi guida e inviata al server (come i cavalli di Minecraft): reattiva anche in multiplayer.
+- I veicoli non subiscono danni e non mostrano cuori; il proprietario li **mette via** colpendoli da accovacciato.
+- Un veicolo altrui senza nessuno a bordo è chiuso a chiave; si può salire come passeggero se guida il proprietario.
+- **Investimento**: urtare un pedone a velocità lo spinge di lato ed è un reato (gravità 2) che i testimoni possono denunciare (vedi JUSTICE.md).
+- Admin: `/trapani veicolo <motorino|utilitaria|motocarro>` consegna le chiavi.
+
+## Traffico della città
+
+`TrafficDirector` fa circolare auto, motorini, motocarri e autobus sulla **rete stradale reale** importata da OSM:
+- solo strade carrabili (niente pedonali, sentieri, scale, strade di servizio); gli autobus solo su strade principali, secondarie e terziarie;
+- **corsia di destra**, in mezzo alla corsia che resta tra gli stalli e la riga (`Righe.lane`), **sensi unici** rispettati, agli incroci si prosegue su una strada collegata preferendo andare dritti, inversione a U solo dove è permessa;
+- velocità urbane (circa 25 km/h, meno nelle strade residenziali), si fermano davanti a persone, animali e altri veicoli;
+- ogni veicolo del traffico ha un **conducente** visibile;
+- compaiono fuori dalla vista dei giocatori (40–96 blocchi), al massimo 8 per giocatore e 40 in tutto; spariscono oltre 128 blocchi o se restano bloccati per 30 secondi; non vengono mai salvati e non si possono rubare.
+
+## L'ambulante (v0.11.0)
+
+Il motocarro del venditore ambulante (`VehicleEntity.setSeller`) lo guida `events/Ambulante` con lo stesso `PathDriver` di taxi e autobus, a circa 8 km/h: vedi [EVENTS.md](EVENTS.md). Non si ruba, non si compra e non si salva.
+
+## Autobus di linea (v0.3.0, rifatti nella v0.11.0: fase 9 [4])
+
+Le linee sono quelle **vere dell'azienda dei trasporti**, con percorsi e partenze dell'inverno 2026-27 e dell'estate 2026: 17 linee (2, 10, 12, 21-28, 30, 31N, 31R, 200, 201, 202), dai 5,5 ai 28,6 km, fino a Napola, Marausa e Villa Rosina. In più la navetta per l'aeroporto di Birgi, con percorso e orari nostri. `city-data/atm/linee.json` tiene le vie come le scrive l'azienda; `gradlew importBus` ne ricava la strada sulla mappa, punto per punto, e le fermate (`data/trapani_mafia/autobus/linee.json`, letto da `Linee`). `python tools/disegna_linee.py out.png` disegna la rete.
+
+**Orari.** Feriale invernale, feriale estivo (dal 15 giugno al 12 settembre) e festivo: la 24, la 27 e la 12 girano solo d'inverno, la 201 solo d'estate, la 200 e la 202 solo la domenica e nei giorni di festa. La notte dei Misteri le linee 2 e 10 sono **gratis** e vanno avanti fino alle 2:45.
+
+**Gli autobus arrivano quando lo dice l'orario** (`LineBuses`). Vicino a un giocatore (72 blocchi da una linea) il mezzo parte fuori vista, 84 blocchi prima, in tempo per passare al minuto scritto. Dove passano tante linee, e ce ne sarebbe uno ogni pochi secondi, qualche corsa salta: al massimo due autobus vicino a ogni giocatore, tre per chi aspetta alla fermata. Le fermate durano 5 secondi; con il riquadro giallo il mezzo **accosta al marciapiede**. Sopra il parabrezza, di fianco e dietro c'è il numero della linea con il capolinea verso cui va (`InsegnaLinea`).
+
+**Il pollicino**: sulle linee 10 e 12 gira un minibus elettrico a sei posti, con una porta sola e l'onda verde sulla fiancata.
+
+**La gente lo prende** (`Passeggeri`): a bordo ci sono cittadini del censimento che a quell'ora stanno andando lontano, di più all'ora di scuola e a pranzo. Alle fermate scende chi è quasi arrivato, e prosegue a piedi. Chi per strada ha molta strada da fare può fermarsi alla palina, aspettare e salire. Ognuno tiene il suo posto (`VehicleEntity.SEATS`).
+
+**Il terminal**, accanto all'autostazione di piazzale Giovanni Paolo II: quattro stalli con le righe gialle. Gli autobus aspettano lì la loro partenza; chi arriva a fine corsa entra nello stallo libero, fa scendere tutti e riparte con un altro numero. Una palina sola mostra le partenze di tutte le linee.
+
+**Le paline** (`usi/Palina`, tasto destro): i prossimi autobus con i minuti, poi gli orari dei due dopo; in verde quelli già per strada, calcolati dalla loro posizione. C'è scritto quale orario è in vigore, e di notte quando passa la prima corsa. `BusStops` mette una palina a ogni fermata delle linee: 259 in tutto, anche dove la mappa non ne segnava.
+
+- Nei giorni di **sciopero** gli autobus girano solo dalle 6 alle 9 e dalle 17:30 alle 20:30; gli altri restano negli stalli con «Sciopero» sul cartello. Chi è a bordo arriva comunque.
+- Quando una strada è chiusa per lavori ogni linea gira per le vie vicine e torna sul suo percorso appena può (`Closures`); dove passa una processione non si manda nessun autobus.
+- A fine linea, se al terminal non c'è posto, o lontano da tutti i giocatori, l'autobus scompare; non viene mai salvato.
+
+Test: `LineeTest` (quali linee in quali giorni, attese, notte dei Misteri, terminal), `LineBusesTest` (percorsi e fermate, giro intorno a 77 vie chiuse su 77, stalli), `BusStopsTest`, `UsiTest` (il pannello).
+
+## Sorpasso (v0.3.0)
+
+Dietro un veicolo più lento, dopo poco meno di mezzo secondo, taxi e autobus di linea controllano la corsia opposta (accanto e più avanti): se è libera e non c'è una curva vicina passano gradualmente dall'altra parte, superano e rientrano a destra appena c'è spazio. Davanti a un pedone o in una via stretta con un veicolo che arriva aspettano come prima e, dopo due secondi, passano lentamente.
+
+## Semafori
+
+I semafori stanno dove li segna OpenStreetMap (`highway=traffic_signals`, 29 nel riquadro della città). `SignalPlan` (coperto da `SignalPlanTest`) trova per ognuno la via su cui si trova e la sua direzione, mette il **palo sul marciapiede** (mai dentro un edificio né sulla carreggiata) e raggruppa i semafori a meno di 35 blocchi in un incrocio: quelli lungo la prima via hanno il gruppo 0, quelli della via che incrocia il gruppo 1.
+- ciclo di 40 secondi: verde 17, giallo 3, rosso 20; i due gruppi di un incrocio non hanno mai il verde insieme; incroci vicini sfasati di 7 secondi;
+- il generatore pianta il `semaforo` (palo, lanterna delle auto, lanterna dei pedoni); il server ne cambia la luce entro 112 blocchi dai giocatori secondo la fase (`SemaforoBlock.show`);
+- ogni semaforo ferma solo chi va **verso** l'incrocio (dalla v0.11.0: prima anche chi ne usciva). Se OSM lo segna nell'incrocio stesso, vale per i due sensi;
+- il **traffico e i taxi si fermano** con il rosso e il giallo fra 2 e 8 blocchi prima del semaforo della propria via; chi è già sulla linea libera l'incrocio; i veicoli dell'altra via seguono il loro semaforo;
+- i chunk generati prima di questa versione non hanno i pali: lì le lanterne non vengono toccate.
+
+## Taxi
+
+App **Taxi** del telefono (`TaxiService`, percorsi di `RouteFinder.drive`, coperto da `DriveRouteTest`):
+- si sceglie una destinazione: **casa** (se ne hai una), stazione ferroviaria, stazione marittima, Cattedrale, Torre di Ligny, Santuario dell'Annunziata, Mercato del Pesce, Palazzo di Giustizia, ospedale, municipio, Via Fardella; accanto a ognuna la tariffa stimata;
+- un'utilitaria **bianca con la luce sul tetto** e il tassista al volante parte da 45–90 blocchi di distanza e arriva per le strade, alla corsia di destra, rallentando in curva e fermandosi dietro a pedoni e veicoli; quando arriva si illumina finché non sali (tasto destro), e aspetta un minuto;
+- sali accanto al tassista («Bongiornu! Unni jemu?»), il taxi percorre il **percorso stradale reale**: solo carreggiate, **sensi unici rispettati**; se la via davanti non è ancora caricata aspetta;
+- **tariffa a tassametro**: € 4,00 alla partenza più € 1,20 al km percorso con te a bordo, pagata all'arrivo (contanti, poi carta) e registrata nei movimenti; se scendi prima (tasto per scendere) paghi la strada fatta;
+- i percorsi si calcolano fuori dal thread del server; il taxi non viene mai salvato; un taxi per giocatore;
+- nei giorni di sciopero degli autobus la corsa costa la metà in più, e il tassista te lo dice (v0.11.0).
+
+## Auto parcheggiate
+
+Lungo le vie carrabili larghe almeno 7 m ci sono auto in sosta (`ParkedCars`, posti calcolati da `ParkingSpots`, coperto da `ParkingSpotsTest`):
+- sui viali e nelle vie larghe almeno 10,8 m **dentro gli stalli dipinti**, uno ogni cinque metri e mezzo;
+- nelle altre **mezze sul marciapiede**, come d'uso nelle vie di Trapani, così la corsia di marcia resta libera; ai due lati delle vie a doppio senso, rivolte nel verso di marcia del loro lato; nelle vie a senso unico solo a sinistra;
+- fuori dagli stalli posti ogni 7 blocchi, mai a meno di 9 blocchi dalle estremità di una via, mai negli incroci né accanto all'imbocco di un'altra strada; un posto con un lampione, una panchina, un albero o un muro di mezzo viene scartato;
+- circa un posto su tre è occupato, sempre gli stessi: chi torna in una via ritrova le stesse auto, dello stesso colore (utilitarie, qualche motocarro, qualche motorino);
+- esistono solo vicino ai giocatori (entro 72 blocchi, le più vicine prima, al massimo 48 per giocatore e 160 in tutto), spariscono oltre 104 blocchi, non vengono mai salvate; sono chiuse a chiave e non si danneggiano;
+- **parcheggi** (v0.11.0): i 114 parcheggi della mappa hanno i loro 8.074 stalli dipinti (`Parcheggi`: file da cinque metri ai lati di corsie da sei, lungo il lato più lungo o la corsia che c'è sulla mappa) e un posto su tre occupato, quasi sempre di muso; quello del mercato di piazzale Ilio si svuota dalle 21 del mercoledì alle 15 del giovedì;
+- mai nel riquadro giallo di una fermata;
+- disattivabili con `vehicles.parkedCars: false` in `config/trapani-mafia.json` (`vehicles.parkedCarsPerPlayer` per il numero massimo).
+
+## Limiti
+
+Niente precedenze agli incroci senza semaforo (il taxi rallenta in curva ma non dà precedenza), i pedoni non aspettano il verde della loro lanterna, nessun carburante o danno, il veicolo del traffico è un corpo unico (si può attraversare con lo sguardo ma non a piedi: la hitbox è quadrata).

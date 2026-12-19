@@ -1,0 +1,226 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "ventaglio_carta",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 32,
+		"height": 32
+	},
+	"elements": [
+		{
+			"uuid": "005d533f-9d78-46d3-9909-d9ff1b612d88",
+			"name": "stecco",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				7.5,
+				-2,
+				6.8
+			],
+			"to": [
+				8.5,
+				6,
+				7.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						1,
+						8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						2,
+						0,
+						2.6,
+						8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						1,
+						0,
+						2,
+						8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						3,
+						0,
+						3.6,
+						8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						8,
+						1,
+						8.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						1,
+						8,
+						2,
+						8.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "8ed54273-a2ec-4f1d-9aeb-da25a01d8db9",
+			"name": "cartone",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				3,
+				5,
+				6.9
+			],
+			"to": [
+				13,
+				15,
+				7.3
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						9,
+						10,
+						19
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"south": {
+					"uv": [
+						10,
+						9,
+						20,
+						19
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"005d533f-9d78-46d3-9909-d9ff1b612d88",
+		"8ed54273-a2ec-4f1d-9aeb-da25a01d8db9"
+	],
+	"textures": [
+		{
+			"uuid": "b7e85ef4-e490-4599-aa72-b40d8ac3b286",
+			"name": "ventaglio_carta.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACvElEQVR4nO2Uz08TQRTHvzP7sxWNN40KERAlVloK6pW/wUgC/h0eNYDxYEIUY/wDvBjRgxdjYgQlET1IpNASNVp+GMKBBIwXgba7s/PMvNID8WIxWS79Jrt5M/tm5vPmvX2i+PIGlSsKW6UybMvC5WtjAjFKmpcQQMJzEGkd59lVANtiBkSaoNQBAARhVAWINBK+Ez9ApDU812aASqDiByACtCZoIgaJHcAz0WsNS0qEu+mIFUBrghCCIVzHih3APnrEx/vZFfRffxTr/1+TqBkTixsEAqSU8JOHQKShtUZf8+E9YG+Wf5Jl2bAsi7+b2zPb9LXs9ftXST68uEGCWQiO6yK1cgWkCUG5jKmVX1RzNrYQkjvXxfVB6CiCkBLl0g6m17ZoXwCTi5tkojGRJJJNiJSCY0tcWh/gm3BcD5NLm8Q3ZPqFCpFeHWBcpRRD2LbNd7kfCElEsGwbhXcPUCmXeNN8y3PMHBtHafs3Sjvb7Og4LkdrgPKnnmDm+Dj8RJLXzrwe5bWcw3oBkk1NyL29iyAIMTc1xpNhUOFnYfoh5qbuw/V8qDDEx1d38GliFJ7nQyvFdfLhxW14novZyXswtVGvRPrmYwIRpJeADsqQjsc5NjaEhLSd3XEFwrLYNukirUFRyD5CVufNPoVbg3UVo+zNdkK6HrKpVr7iTGczSIXInD8NkEZXxwkuTvMte6GdD0t3nOTF3ak2Hpt5c7jZo17ZuXwRPekzyOW/oTdzFnMLS+hJd/DYQCx8X+Mx6Qjzn5eR7WpH/usqsqk2Hvd2n0OuUER3qhXzX37UDSDMKzPyjEzULJMO16RBQocVSMdHfuhq1W94nITlAhTBFK9ZbtIgZPUvKIwM1N0LRM0wEJxbMq1ZQiuzsfwrp5nhp1wzwtQGAB0GkI6L/FD/gXTShhpqqKGGGsL/6g8xyTePwv9xGQAAAABJRU5ErkJggg==",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/ventaglio_carta.png",
+			"width": 32,
+			"height": 32,
+			"uv_width": 32,
+			"uv_height": 32,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

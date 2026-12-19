@@ -1,0 +1,171 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/arredi/fontana_saturno.bbmodel)",
+  "texture_size": [
+    48,
+    48
+  ],
+  "textures": {
+    "0": "trapani_mafia:block/arredi/pietra_ornato",
+    "particle": "trapani_mafia:block/arredi/pietra_ornato"
+  },
+  "elements": [
+    {
+      "name": "fusto",
+      "from": [
+        3.0,
+        0.0,
+        3.0
+      ],
+      "to": [
+        13.0,
+        22.0,
+        13.0
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8.0,
+          11.0,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            3.3333333333333335,
+            7.333333333333333
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            3.3333333333333335,
+            7.333333333333333
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            3.3333333333333335,
+            7.333333333333333
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            3.3333333333333335,
+            7.333333333333333
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            3.3333333333333335,
+            3.3333333333333335
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            3.3333333333333335,
+            3.3333333333333335
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fusto_diagonale",
+      "from": [
+        3.6,
+        0.0,
+        3.6
+      ],
+      "to": [
+        12.4,
+        21.0,
+        12.4
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8.0,
+          10.5,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2.9333333333333336,
+            7
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2.9333333333333336,
+            7
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            2.9333333333333336,
+            7
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2.9333333333333336,
+            7
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2.9333333333333336,
+            2.9333333333333336
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2.9333333333333336,
+            2.9333333333333336
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

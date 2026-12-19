@@ -1,0 +1,105 @@
+# Forze dell'ordine e giustizia
+
+> Il sistema è semplificato e non insegna nulla su come commettere reati: i reati sono etichette con una gravità. Gli agenti non usano armi né violenza: il fermo avviene restando accanto al giocatore.
+
+## Reati e testimoni
+
+| Reato | Gravità | Quando |
+|---|---|---|
+| Aggressione | 2 | colpire un cittadino |
+| Resistenza a pubblico ufficiale | 3 | colpire un agente |
+| Danneggiamento | 1 | (predisposto per le prossime versioni) |
+| Estorsione | 3 | (predisposto per il "Sistema della Busta") |
+| Omicidio | 5 | solo se i cittadini non sono invulnerabili (`gameplay.npcsInvulnerable: false`) |
+| Inosservanza degli obblighi del giudice | 2 | lavori di pubblica utilità o obbligo di firma non rispettati |
+
+Le feature segnalano un reato con l'evento `TrapaniEvents.CRIME_COMMITTED`. Più colpi allo stesso cittadino entro 10 secondi contano come un solo episodio.
+
+**Testimoni**: i cittadini materializzati entro `justice.witnessRadius` blocchi (20) con vista libera sul giocatore.
+- Un **agente** (di qualsiasi forza) che vede il reato fa scattare subito la denuncia.
+- Un **civile** chiama il 112 dopo 5–15 secondi, con una probabilità che dipende dal carattere: più alta se *onesto* o *pettegolo*, più bassa se *pauroso*, *opportunista*, *diffidente* o amico del giocatore (simpatia ≥ 40). La **vittima** denuncia quasi sempre, a meno che non sia molto legata al giocatore.
+- I membri delle **organizzazioni non chiamano mai** la polizia (omertà).
+
+## Livello di ricerca
+
+Ogni denuncia va nel **casellario** (stato "denunciato") e alza il livello di ricerca (0–5 stelle, nel profilo del giocatore): almeno pari alla gravità, +1 per ogni denuncia successiva. L'HUD mostra **RICERCATO ★★★☆☆**.
+
+Il livello scende di una stella ogni `justice.heatDecaySeconds` secondi (90) in cui nessun agente ti vede. Fuori da Trapani il livello resta com'è.
+
+## Pattuglie
+
+Anche senza ricercati, due agenti in servizio (Polizia o Carabinieri del censimento, in divisa) percorrono avanti e indietro il **marciapiede della via principale più vicina** al giocatore: un tratto di circa 90 blocchi, calcolato sulla geometria reale della via (`PatrolDirector.stretch`, coperto da `PatrolRouteTest`), con il capo pattuglia davanti e il collega che lo segue. Entrano in scena dall'estremità più lontana del tratto, non dal nulla accanto a te.
+- Sono spesso i primi testimoni di un reato: se diventi ricercato la pattuglia si scioglie e i due agenti, già vicini, sono i primi a inseguirti.
+- Quando ti allontani (oltre 140 blocchi) o sali su un veicolo tornano alle loro attività; una nuova pattuglia può comparire dopo un minuto.
+- Disattivabili con `justice.patrols: false` in `config/trapani-mafia.json`.
+
+## Inseguimento e fermo
+
+- Agenti in campo: 1 con 1–2 stelle, 2 con 3–4, 3 con 5. Sono residenti reali della **Polizia di Stato** e dei **Carabinieri in servizio**: prima quelli già in strada vicino a te, altrimenti uno compare a ~22 blocchi alle tue spalle. Ti seguono a passo svelto («Fermo! Polizia!», «Alt, Carabinieri!»). Correndo e spezzando la linea di vista puoi far perdere le tue tracce.
+- **Fermo**: un agente che ti resta accanto per 2 secondi ti ferma. Puoi anche **consegnarti**: parla con qualsiasi agente e scegli «Mi consegno» (le accuse pesano un punto in meno).
+- Al fermo il livello di ricerca si azzera, le denunce diventano "contestate", gli oggetti delle missioni illegali (il pizzino) vengono **sequestrati** e vieni portato davanti alla **centrale reale più vicina** (14 caserme e commissariati dai dati OSM).
+
+## In centrale
+
+Schermata "Stato di fermo": luogo, agente, capi d'imputazione con gravità e testimoni, precedenti, difesa. Opzioni:
+- **Nomina un avvocato di fiducia** (`justice.lawyerFeeCents`, € 150): un avvocato vero del censimento (se ne conosci uno, lui), che ti scrive sul telefono e finisce nei contatti. Migliora le probabilità di assoluzione e allarga la sospensione condizionale.
+- **Oblazione** (solo reati lievi, gravità totale ≤ 2, nessun precedente): paghi `gravità × justice.fineCentsPerPoint` (€ 100 a punto) e il procedimento si estingue.
+- **Processo per direttissima**: vieni portato al **Tribunale di Trapani** (palazzo reale dai dati OSM).
+
+## In tribunale
+
+Giudice e pubblico ministero sono magistrati del censimento. Dichiarazione:
+- **Ammetto le mie responsabilità**: condanna certa, pena ridotta di un terzo (come nel patteggiamento).
+- **Mi dichiaro innocente**: decidono le prove. Probabilità di assoluzione = 55% − 7% per testimone − 6% per precedente + 20% con un avvocato di fiducia (tra 5% e 85%).
+- **Collaboro con la giustizia** (solo membri di un'organizzazione): pena ridotta di due terzi, espulsione dall'organizzazione, reputazione con la giustizia +30, segno sul profilo, un messaggio minaccioso da un numero sconosciuto e uno della Procura.
+
+## Pene (`Court.decide`, coperto da `CourtTest`)
+
+Punti = gravità × riduzione (× 1,25 con precedenti), arrotondati.
+
+| Punti | Pena |
+|---|---|
+| 1–2 | **multa** (€ 100 a punto); chi non può pagare la converte in lavori di pubblica utilità |
+| 3–4 | **lavori di pubblica utilità**: 30 secondi a punto passati nella spiaggia o nel parco reale più vicino (missione "Lavori di pubblica utilità", entro due giorni) |
+| 5+ senza precedenti (fino a 7, 8 con avvocato) | **pena sospesa** (sospensione condizionale): resta nel casellario |
+| oltre | **detenzione**: 40 secondi di gioco a punto; con al massimo un precedente si può pagare una **cauzione** (€ 300 a punto) in cambio dell'**obbligo di firma** in centrale entro il giorno dopo |
+
+Ogni condanna conta come precedente e abbassa la reputazione con la giustizia (−2 per punto).
+
+## Detenzione
+
+Il giocatore sconta la pena in una cella di una piccola **sezione detentiva** costruita una sola volta, su richiesta, in aperta campagna a sud-est della città generata (lontano dalle costruzioni dei giocatori). Durante la detenzione la modalità di gioco è **Avventura** (niente da rompere o piazzare); chi prova a uscire viene riportato in cella. Il tempo scorre solo mentre il giocatore è collegato. Alla fine la modalità precedente viene ripristinata e il giocatore si ritrova davanti alla **Casa Circondariale di Trapani** reale.
+
+## Multiplayer
+
+I giocatori con il ruolo **Forze dell'ordine** fermano un giocatore ricercato cliccandolo (reputazione con la giustizia +5). Chi si disconnette durante il procedimento lo ritrova in centrale al rientro.
+
+## Strumenti
+
+- Telefono → app **Fascicolo**: livello di ricerca, detenzione, condanne, casellario con esito di ogni reato.
+- `/trapani giustizia`: la tua situazione. Admin: `/trapani giustizia ricercato <0-5>`, `/trapani giustizia libera`.
+- Configurazione: sezione `justice` di `config/trapani-mafia.json` (`enabled`, `heatDecaySeconds`, `witnessRadius`, `detentionSecondsPerPoint`, `fineCentsPerPoint`, `lawyerFeeCents`).
+
+## Indagini (forze dell'ordine e giornalisti)
+
+Chi ha il ruolo **Forze dell'ordine** o **Giornalista** riceve un **caso** ogni mattina (dalle 7:30, se non ne ha uno aperto), dopo il primo turno o con `/trapani indagine`.
+
+- **Casi** (`CaseGenerator`, coperto da `CaseGeneratorTest`): furto in un negozio reale, truffa a un anziano nella sua via, pressioni sui commercianti (il colpevole, se possibile, è un membro di un'organizzazione), **truffa online** seguita dalla **Polizia Postale** (parte lesa un adulto a casa sua; gli elementi diventano la voce al telefono, il mestiere dichiarato, la via dove è stata comprata la scheda telefonica, le iniziali dell'intestatario del conto, il bar dalla cui rete partivano i messaggi; nessun dettaglio su come si commette una truffa). Parte lesa, colpevole e due **sospettati civetta** sono residenti del censimento: i sospettati condividono alcune caratteristiche con il colpevole, ma ognuno viene escluso da almeno un elemento.
+- **Elementi** (5): tre **testimoni** che abitano o lavorano vicino al luogo (sesso ed età approssimativa, mestiere, via di casa) e due **indizi** da trovare sul posto (un biglietto con le iniziali, il bar frequentato). La missione "Indagine" porta all'elemento più vicino; i testimoni aspettano sul posto e si interrogano con «Ha notato qualcosa di strano?» (o «Posso farle qualche domanda per il giornale?»).
+- **Bacheca investigativa** (tasto **B**, configurabile): i tre sospettati come schede appuntate (nome, età, mestiere, via di casa, iniziali, bar), gli elementi raccolti e quelli mancanti; le schede incompatibili con un elemento sono segnate **ESCLUSO**. Con almeno 3 elementi si può **accusare**.
+- **Esito per le forze dell'ordine**: accusa giusta → mandato firmato dalla Procura → la missione porta al colpevole → «Lei è in arresto» → caso chiuso, premio di € 300, reputazione con la giustizia +10. Accusa sbagliata → il PM respinge il mandato, indagine archiviata, reputazione −5.
+- **Esito per i giornalisti**: accusa giusta → inchiesta in prima pagina, compenso di € 250, reputazione cittadina +5; se il colpevole appartiene a un'organizzazione, −15 con l'organizzazione e un messaggio minaccioso. Accusa sbagliata → smentita e querela: € 200 di risarcimento, reputazione cittadina −5.
+- Il colpevole e il contenuto degli elementi non ancora trovati **non vengono inviati al client**: la bacheca mostra solo ciò che il giocatore ha scoperto.
+
+### La rete (v0.10.0)
+
+Dopo due casi chiusi, una volta a settimana la mattina può arrivare un caso **«La rete»** (`NetworkCaseGenerator`, coperto da `NetworkCaseGeneratorTest`; per i test `/trapani indagine rete`, solo operatori): la DDA di Palermo vuole sapere chi lavora con chi nella provincia, sulla rete più forte del momento (vedi [FACTIONS.md](FACTIONS.md)).
+- **Le schede** sono i sette gruppi della provincia, disposti in cerchio sulla bacheca, con la loro zona.
+- **Gli elementi** (5): i **tabulati** da ritirare in Procura, il **registro della Capitaneria** al porto, le **pratiche allo sportello imprese** del Comune e due **testimoni** (adulti fuori da ogni organizzazione, mai sacerdoti, medici o insegnanti). Ogni elemento lega due gruppi della rete, lega un gruppo all'organizzazione di Trapani con cui la rete lavora, o esclude un gruppo. Nessun elemento spiega come si commette un reato: sono procedure e voci.
+- **La bacheca** tira un **filo rosso** per ogni legame trovato (al centro compare l'organizzazione di Trapani, se un elemento ci porta), segna **FUORI** i gruppi esclusi; il giocatore clicca sulle schede di chi è nella rete e, con almeno 3 elementi, **invia l'informativa alla DDA** (forze dell'ordine) o **pubblica l'inchiesta** (giornalisti).
+- **Esito giusto**: per le forze dell'ordine € 500, giustizia +15 e un'**operazione della DDA** che indebolisce tutti i membri (una rete troppo debole si scioglie); per i giornalisti € 400, reputazione cittadina +5 e un'inchiesta che fa calare la fiducia tra i membri (−20), che così possono lasciare la rete. La Gazzetta della Falce lo racconta in prima pagina, con una voce civica accanto.
+- **Esito sbagliato**: la DDA rimanda indietro l'informativa (giustizia −5), o il giornale paga € 200 per diffamazione (reputazione cittadina −5).
+
+## Ancora da fare
+
+casi in più fasi con intercettazioni e pedinamenti, udienze rinviate con convocazione via telefono, avvocati giocatori che difendono altri giocatori.

@@ -1,0 +1,198 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/portale_milo.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/milo",
+    "particle": "trapani_mafia:block/arredi/milo"
+  },
+  "elements": [
+    {
+      "name": "muro_1",
+      "from": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        24.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.3333,
+            1,
+            2.6667,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            5.3333,
+            2,
+            6.6667,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            5.3333,
+            2,
+            6.6667,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            1.3333,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "pilastrino_a_1",
+      "from": [
+        10.6,
+        -5.5,
+        -2.0
+      ],
+      "to": [
+        16.0,
+        21.0,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.3333,
+            2,
+            5.7833,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            5.3333,
+            2,
+            5.5,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            5.3333,
+            2,
+            5.5,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "scanalatura_a_1",
+      "from": [
+        12.2,
+        -4.5,
+        -2.8
+      ],
+      "to": [
+        14.4,
+        19.0,
+        -2.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.3333,
+            2,
+            5.5167,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            5.3333,
+            2,
+            5.4,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            5.3333,
+            2,
+            5.4,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "parasta_a_1",
+      "from": [
+        1.2,
+        -5.0,
+        -3.0
+      ],
+      "to": [
+        10.4,
+        17.0,
+        3.0
+      ],
+      "rotation": {
+        "angle": 16,
+        "axis": "y",
+        "origin": [
+          10.4,
+          -24.0,
+          0.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            5.3333,
+            2,
+            6.1,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            5.3333,
+            2,
+            5.8333,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            5.3333,
+            2,
+            5.8333,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

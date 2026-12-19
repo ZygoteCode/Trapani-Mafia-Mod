@@ -1,0 +1,174 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/stemma_dogana.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/dogana",
+    "particle": "trapani_mafia:block/arredi/dogana"
+  },
+  "elements": [
+    {
+      "name": "base",
+      "from": [
+        -13.0,
+        0.0,
+        3.0
+      ],
+      "to": [
+        29.0,
+        7.0,
+        13.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            16,
+            0.875
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            13.25,
+            0.875
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            16,
+            0.875
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            13.25,
+            0.875
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            16,
+            1.25
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            16,
+            1.25
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "gradino",
+      "from": [
+        -8.0,
+        7.0,
+        4.0
+      ],
+      "to": [
+        24.0,
+        10.0,
+        12.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            16,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            13,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            16,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            13,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            16,
+            1
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "punta",
+      "from": [
+        3.5,
+        8.0,
+        4.6
+      ],
+      "to": [
+        12.5,
+        10.0,
+        10.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            13.125,
+            0.25
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            13.125,
+            0.25
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

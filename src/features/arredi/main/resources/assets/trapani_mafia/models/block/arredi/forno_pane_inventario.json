@@ -1,0 +1,255 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/botteghe/forno_pane.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/alimentari",
+    "1": "trapani_mafia:block/arredi/bar",
+    "particle": "trapani_mafia:block/arredi/alimentari"
+  },
+  "elements": [
+    {
+      "name": "muro_0",
+      "from": [
+        -8.0,
+        -8.0,
+        4.0
+      ],
+      "to": [
+        8.0,
+        24.0,
+        15.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            8,
+            16,
+            12
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            8,
+            14.75,
+            12
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12,
+            8,
+            16,
+            10.75
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "muro_1",
+      "from": [
+        8.0,
+        -8.0,
+        4.0
+      ],
+      "to": [
+        24.0,
+        24.0,
+        15.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            8,
+            16,
+            12
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            8,
+            14.75,
+            12
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12,
+            8,
+            16,
+            10.75
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "bocca",
+      "from": [
+        -2.0,
+        0.0,
+        3.4
+      ],
+      "to": [
+        18.0,
+        16.0,
+        4.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            8,
+            8,
+            12
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            8,
+            12.25,
+            12
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            8,
+            12.25,
+            12
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            8,
+            12.25,
+            12
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12,
+            8,
+            12.25,
+            12
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            12,
+            8,
+            12.25,
+            12
+          ],
+          "texture": "#0"
+        }
+      },
+      "light_emission": 10
+    },
+    {
+      "name": "mensola",
+      "from": [
+        -3.0,
+        -1.0,
+        1.0
+      ],
+      "to": [
+        19.0,
+        0.0,
+        4.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.5,
+            8.25,
+            11.5,
+            11.25
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            8.5,
+            8.25,
+            11.5,
+            11.25
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            8.5,
+            8.25,
+            11.5,
+            11.25
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            8.5,
+            8.25,
+            11.5,
+            11.25
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            8.5,
+            8.25,
+            11.5,
+            11.25
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            8.5,
+            8.25,
+            11.5,
+            11.25
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.391,
+        0.391,
+        0.391
+      ]
+    }
+  }
+}

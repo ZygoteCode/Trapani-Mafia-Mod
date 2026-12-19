@@ -1,0 +1,290 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/strada/colonnina_ricarica.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/colonnine",
+    "1": "trapani_mafia:block/arredi/strada",
+    "particle": "trapani_mafia:block/arredi/colonnine"
+  },
+  "elements": [
+    {
+      "name": "corpo",
+      "from": [
+        4.15,
+        -3.5,
+        5.4
+      ],
+      "to": [
+        10.55,
+        18.5,
+        10.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            8,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            14,
+            8,
+            14.65,
+            12
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            8,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            14,
+            8,
+            14.65,
+            12
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "luce",
+      "from": [
+        4.05,
+        18.5,
+        5.3
+      ],
+      "to": [
+        10.65,
+        19.5,
+        10.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            0.825,
+            8.25
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0,
+            8,
+            0.675,
+            8.25
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            0.825,
+            8.25
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            0.675,
+            8.25
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            0.825,
+            9.35
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            0,
+            8,
+            0.825,
+            9.35
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "cavo",
+      "from": [
+        10.55,
+        1.5,
+        7.2
+      ],
+      "to": [
+        11.35,
+        11.5,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4,
+            4.1,
+            6.5
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            4.1,
+            6.5
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            4,
+            4,
+            4.1,
+            6.5
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            4.1,
+            6.5
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            4.1,
+            4.2
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            4.1,
+            4.2
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "spina",
+      "from": [
+        10.35,
+        10.9,
+        6.8
+      ],
+      "to": [
+        11.95,
+        13.5,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4,
+            4.2,
+            4.65
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            4.2,
+            4.65
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            4,
+            4,
+            4.2,
+            4.65
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            4.2,
+            4.65
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            4.2,
+            4.4
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            4.2,
+            4.4
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.543,
+        0.543,
+        0.543
+      ]
+    }
+  }
+}

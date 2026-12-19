@@ -1,0 +1,372 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "trapani_mafia:block/arredi/frutta_arance",
+		"1": "trapani_mafia:block/arredi/cose",
+		"particle": "trapani_mafia:block/arredi/frutta_arance"
+	},
+	"elements": [
+		{
+			"name": "cassetta_avanti",
+			"from": [
+				0.2,
+				5,
+				0.4
+			],
+			"to": [
+				15.8,
+				9,
+				8
+			],
+			"rotation": {
+				"angle": 12,
+				"axis": "x",
+				"origin": [
+					8,
+					5,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						4
+					],
+					"texture": "#1"
+				},
+				"east": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						4
+					],
+					"texture": "#1"
+				},
+				"south": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						4
+					],
+					"texture": "#1"
+				},
+				"west": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						4
+					],
+					"texture": "#1"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						8
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						4
+					],
+					"texture": "#1"
+				}
+			}
+		},
+		{
+			"name": "cassetta_dietro",
+			"from": [
+				0.2,
+				10,
+				8.4
+			],
+			"to": [
+				15.8,
+				14,
+				15.8
+			],
+			"rotation": {
+				"angle": 12,
+				"axis": "x",
+				"origin": [
+					8,
+					10,
+					15.8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						4
+					],
+					"texture": "#1"
+				},
+				"east": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						4
+					],
+					"texture": "#1"
+				},
+				"south": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						4
+					],
+					"texture": "#1"
+				},
+				"west": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						4
+					],
+					"texture": "#1"
+				},
+				"up": {
+					"uv": [
+						0,
+						8,
+						16,
+						16
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						4
+					],
+					"texture": "#1"
+				}
+			}
+		},
+		{
+			"name": "gamba_0",
+			"from": [
+				0.4,
+				0,
+				1.4
+			],
+			"to": [
+				1.8,
+				5,
+				2.8
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						4
+					],
+					"texture": "#1"
+				},
+				"east": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						4
+					],
+					"texture": "#1"
+				},
+				"south": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						4
+					],
+					"texture": "#1"
+				},
+				"west": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						4
+					],
+					"texture": "#1"
+				}
+			}
+		},
+		{
+			"name": "gamba_1",
+			"from": [
+				14.2,
+				0,
+				1.4
+			],
+			"to": [
+				15.6,
+				5,
+				2.8
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						4
+					],
+					"texture": "#1"
+				},
+				"east": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						4
+					],
+					"texture": "#1"
+				},
+				"south": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						4
+					],
+					"texture": "#1"
+				},
+				"west": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						4
+					],
+					"texture": "#1"
+				}
+			}
+		},
+		{
+			"name": "gamba_2",
+			"from": [
+				0.4,
+				0,
+				14
+			],
+			"to": [
+				1.8,
+				11,
+				15.4
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						4
+					],
+					"texture": "#1"
+				},
+				"east": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						4
+					],
+					"texture": "#1"
+				},
+				"south": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						4
+					],
+					"texture": "#1"
+				},
+				"west": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						4
+					],
+					"texture": "#1"
+				}
+			}
+		},
+		{
+			"name": "gamba_3",
+			"from": [
+				14.2,
+				0,
+				14
+			],
+			"to": [
+				15.6,
+				11,
+				15.4
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						4
+					],
+					"texture": "#1"
+				},
+				"east": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						4
+					],
+					"texture": "#1"
+				},
+				"south": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						4
+					],
+					"texture": "#1"
+				},
+				"west": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						4
+					],
+					"texture": "#1"
+				}
+			}
+		}
+	]
+}

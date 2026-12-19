@@ -1,0 +1,412 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/personaggi/stendardo.bbmodel)",
+  "texture_size": [
+    64,
+    64
+  ],
+  "textures": {
+    "0": "trapani_mafia:item/stendardo",
+    "particle": "trapani_mafia:item/stendardo"
+  },
+  "elements": [
+    {
+      "name": "asta",
+      "from": [
+        7.6,
+        -12,
+        6.6
+      ],
+      "to": [
+        8.4,
+        28,
+        7.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.2,
+            10
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            0,
+            0.7,
+            10
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0.25,
+            0,
+            0.45,
+            10
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0.75,
+            0,
+            0.95,
+            10
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            10,
+            0.2,
+            10.2
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0.25,
+            10,
+            0.45,
+            10.2
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "pomo",
+      "from": [
+        7.2,
+        28,
+        6.2
+      ],
+      "to": [
+        8.8,
+        29.8,
+        7.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            10.25,
+            0.4,
+            10.7
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            1,
+            10.25,
+            1.4,
+            10.7
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            10.25,
+            0.9,
+            10.7
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            10.25,
+            1.9,
+            10.7
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            2,
+            10.25,
+            2.4,
+            10.65
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            2.5,
+            10.25,
+            2.9,
+            10.65
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "traversa",
+      "from": [
+        1.5,
+        26.4,
+        6.6
+      ],
+      "to": [
+        14.5,
+        27.1,
+        7.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            10,
+            3.75,
+            10.175
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            7,
+            10,
+            7.175,
+            10.175
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            3.75,
+            10,
+            7,
+            10.175
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            7.25,
+            10,
+            7.425,
+            10.175
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            10,
+            10.75,
+            10.175
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            10.75,
+            10,
+            14,
+            10.175
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "drappo",
+      "from": [
+        2,
+        13.4,
+        6.3
+      ],
+      "to": [
+        14,
+        26.4,
+        6.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            10.75,
+            3,
+            14
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6,
+            10.75,
+            6.075,
+            14
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            3,
+            10.75,
+            6,
+            14
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6.25,
+            10.75,
+            6.325,
+            14
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            3,
+            10.25,
+            6,
+            10.325
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            6,
+            10.25,
+            9,
+            10.325
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        20,
+        -35,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.45,
+        0.45,
+        0.45
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        13,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        1
+      ],
+      "scale": [
+        1.75,
+        1.75,
+        1.75
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        13,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        1
+      ],
+      "scale": [
+        1.75,
+        1.75,
+        1.75
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -80,
+        20
+      ],
+      "translation": [
+        1.1,
+        3.2,
+        1.1
+      ],
+      "scale": [
+        0.62,
+        0.62,
+        0.62
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        -80,
+        20
+      ],
+      "translation": [
+        1.1,
+        3.2,
+        1.1
+      ],
+      "scale": [
+        0.62,
+        0.62,
+        0.62
+      ]
+    }
+  }
+}

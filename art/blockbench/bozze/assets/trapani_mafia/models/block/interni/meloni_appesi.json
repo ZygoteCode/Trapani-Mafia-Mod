@@ -1,0 +1,93 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "0": "trapani_mafia:block/arredi/cose",
+  "particle": "trapani_mafia:block/arredi/cose"
+ },
+ "elements": [
+  {
+   "name": "trecce_1",
+   "from": [
+    3.0,
+    2,
+    8
+   ],
+   "to": [
+    13.0,
+    16,
+    8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      10.0,
+      0.0,
+      12.5,
+      3.5
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      10.0,
+      0.0,
+      12.5,
+      3.5
+     ],
+     "texture": "#0"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "name": "trecce_2",
+   "from": [
+    3.0,
+    2,
+    8
+   ],
+   "to": [
+    13.0,
+    16,
+    8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      10.0,
+      0.0,
+      12.5,
+      3.5
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      10.0,
+      0.0,
+      12.5,
+      3.5
+     ],
+     "texture": "#0"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": -45
+   }
+  }
+ ]
+}

@@ -1,0 +1,315 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/architettura/ringhiera_panciuta.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/ferro_e_luce",
+    "1": "trapani_mafia:block/arredi/ferro_battuto",
+    "particle": "trapani_mafia:block/arredi/ferro_e_luce"
+  },
+  "elements": [
+    {
+      "name": "fronte_petto_0",
+      "from": [
+        0,
+        -0.138,
+        4.9
+      ],
+      "to": [
+        16,
+        3.538,
+        4.9
+      ],
+      "rotation": {
+        "angle": -45,
+        "axis": "x",
+        "origin": [
+          8,
+          1.7,
+          4.9
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            14.2264,
+            16,
+            16
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            8,
+            14.2264,
+            16,
+            16
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "fronte_petto_1",
+      "from": [
+        0,
+        2.97,
+        3.3
+      ],
+      "to": [
+        16,
+        6.03,
+        3.3
+      ],
+      "rotation": {
+        "angle": -11.31,
+        "axis": "x",
+        "origin": [
+          8,
+          4.5,
+          3.3
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            12.7508,
+            16,
+            14.2264
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            8,
+            12.7508,
+            16,
+            14.2264
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "fronte_petto_2",
+      "from": [
+        0,
+        5.821,
+        3.8
+      ],
+      "to": [
+        16,
+        9.579,
+        3.8
+      ],
+      "rotation": {
+        "angle": 25.2,
+        "axis": "x",
+        "origin": [
+          8,
+          7.7,
+          3.8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            10.9383,
+            16,
+            12.7508
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            8,
+            10.9383,
+            16,
+            12.7508
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "fronte_petto_3",
+      "from": [
+        0,
+        9.162,
+        5.45
+      ],
+      "to": [
+        16,
+        12.438,
+        5.45
+      ],
+      "rotation": {
+        "angle": 31.26,
+        "axis": "x",
+        "origin": [
+          8,
+          10.8,
+          5.45
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            9.3583,
+            16,
+            10.9383
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            8,
+            9.3583,
+            16,
+            10.9383
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "fronte_petto_4",
+      "from": [
+        0,
+        12.192,
+        6.45
+      ],
+      "to": [
+        16,
+        15.008,
+        6.45
+      ],
+      "rotation": {
+        "angle": 6.12,
+        "axis": "x",
+        "origin": [
+          8,
+          13.6,
+          6.45
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            8,
+            16,
+            9.3583
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            8,
+            8,
+            16,
+            9.3583
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "fronte_base",
+      "from": [
+        0,
+        0,
+        5.8
+      ],
+      "to": [
+        16,
+        0.7,
+        6.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            8,
+            0.35
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            8,
+            0.35
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            8,
+            0.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fronte_corrimano",
+      "from": [
+        0,
+        14.9,
+        5.9
+      ],
+      "to": [
+        16,
+        15.9,
+        7.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            8,
+            0.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            8,
+            0.5
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            8,
+            0.7
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            8,
+            0.7
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

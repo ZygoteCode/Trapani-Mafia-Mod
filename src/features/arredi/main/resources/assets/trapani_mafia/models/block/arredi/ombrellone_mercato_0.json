@@ -1,0 +1,72 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/mercato/ombrellone_mercato.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "1": "trapani_mafia:block/arredi/mercato",
+    "particle": "trapani_mafia:block/arredi/ombrellone_bianco"
+  },
+  "elements": [
+    {
+      "name": "base",
+      "from": [
+        3.6,
+        0.0,
+        3.6
+      ],
+      "to": [
+        12.4,
+        1.8,
+        12.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14,
+            4,
+            15.1,
+            4.45
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            14,
+            4,
+            15.1,
+            4.45
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            14,
+            4,
+            15.1,
+            4.45
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            14,
+            4,
+            15.1,
+            4.45
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            14,
+            4,
+            15.1,
+            6.2
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/portale_rua.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/rua_nova",
+    "particle": "trapani_mafia:block/arredi/rua_nova"
+  },
+  "elements": [
+    {
+      "name": "muro_29",
+      "from": [
+        -16.0,
+        -12.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            3.2,
+            3.5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.8,
+            3.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            6.4,
+            0,
+            9.6,
+            2
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            6.4,
+            0,
+            9.6,
+            1
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "marcapiano_0_1",
+      "from": [
+        -16.0,
+        4.0,
+        -2.0
+      ],
+      "to": [
+        16.0,
+        7.4,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.4,
+            0,
+            9.6,
+            0.425
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6.4,
+            0,
+            6.6,
+            0.425
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6.4,
+            0,
+            9.6,
+            0.25
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            6.4,
+            0,
+            9.6,
+            0.25
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "marcapiano_1_1",
+      "from": [
+        -16.0,
+        7.4,
+        -3.4
+      ],
+      "to": [
+        16.0,
+        10.6,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.4,
+            0,
+            9.6,
+            0.4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6.4,
+            0,
+            6.74,
+            0.4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6.4,
+            0,
+            9.6,
+            0.425
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            6.4,
+            0,
+            9.6,
+            0.425
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "marcapiano_2_1",
+      "from": [
+        -16.0,
+        10.6,
+        -2.4
+      ],
+      "to": [
+        16.0,
+        13.0,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.4,
+            0,
+            9.6,
+            0.3
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6.4,
+            0,
+            6.64,
+            0.3
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6.4,
+            0,
+            9.6,
+            0.3
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            6.4,
+            0,
+            9.6,
+            0.3
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

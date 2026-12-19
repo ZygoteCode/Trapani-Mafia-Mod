@@ -1,0 +1,36 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/strada/targa_civico.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "1": "trapani_mafia:block/arredi/cifre",
+    "particle": "trapani_mafia:block/arredi/targhe"
+  },
+  "elements": [
+    {
+      "name": "cifra_21_4",
+      "from": [
+        6.8,
+        9.5,
+        15.46
+      ],
+      "to": [
+        8,
+        11.3,
+        15.46
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.4,
+            0,
+            8,
+            16
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

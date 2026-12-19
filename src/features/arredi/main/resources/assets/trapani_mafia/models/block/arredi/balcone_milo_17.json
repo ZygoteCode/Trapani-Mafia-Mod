@@ -1,0 +1,72 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/balcone_milo.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/milo",
+    "particle": "trapani_mafia:block/arredi/milo"
+  },
+  "elements": [
+    {
+      "name": "punta_0",
+      "from": [
+        10.4,
+        8.0,
+        -3.0
+      ],
+      "to": [
+        12.4,
+        10.4,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.3333,
+            0,
+            5.5,
+            0.3
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            5.3333,
+            0,
+            5.5833,
+            0.3
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            5.3333,
+            0,
+            5.5833,
+            0.3
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            5.3333,
+            0,
+            5.5,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            5.3333,
+            0,
+            5.5,
+            0.375
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

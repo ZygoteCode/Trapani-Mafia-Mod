@@ -1,0 +1,248 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+// ---------------------------------------------------------------------------
+// Feature-based layout:
+//   src/features/<feature>/main/{java,resources,lang}   common + server code
+//   src/features/<feature>/client/{java,resources}      client-only code
+//   src/features/<feature>/test/{java,resources}        JUnit tests (no Minecraft bootstrap)
+// Every feature directory is picked up automatically.
+// ---------------------------------------------------------------------------
+def featureNames = (file('src/features').listFiles() ?: new File[0])
+		.findAll { it.isDirectory() }
+		.collect { it.name }
+		.sort()
+
+def featureDirs = { String part, String kind ->
+	featureNames.collect { "src/features/${it}/${part}/${kind}".toString() }
+}
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(25)
+	}
+	withSourcesJar()
+}
+
+// Automated client scenarios (see it.trapanimafia.client.test.ClientAutotest). Each one creates a fresh
+// single-player world, runs its checks, takes screenshots and fails the task unless the log says ALL PASSED.
+def autotestScenarios = ['city']
+
+loom {
+	splitEnvironmentSourceSets()
+
+	mods {
+		"trapani_mafia" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+
+	runs {
+		autotestScenarios.each { scenario ->
+			register("autotest${scenario.capitalize()}") {
+				client()
+				name "Trapani autotest: ${scenario}"
+				vmArg "-Dtrapani.autotest=${scenario}"
+				runDir "run/autotest-${scenario}"
+				programArgs '--width', '1280', '--height', '720', '--username', 'TrapaniQA'
+			}
+		}
+	}
+}
+
+autotestScenarios.each { scenario ->
+	def name = scenario.capitalize()
+	def dir = layout.projectDirectory.dir("run/autotest-${scenario}")
+	tasks.register("prepareAutotest${name}") {
+		doLast {
+			def d = dir.asFile
+			d.mkdirs()
+			new File(d, 'options.txt').setText('onboardAccessibility:false\ntutorialStep:none\nrenderDistance:10\n'
+					+ 'simulationDistance:6\nguiScale:2\nmaxFps:60\npauseOnLostFocus:false\nlang:it_it\nsoundCategory_master:0.0\n', 'UTF-8')
+			new File(d, 'logs/latest.log').delete()
+			// every run creates a fresh world: keep only the three most recent ones (each is about 100 MB)
+			def saves = new File(d, 'saves')
+			if (saves.isDirectory()) {
+				def worlds = saves.listFiles().findAll { it.isDirectory() && it.name.startsWith('trapani-autotest-') }.sort { it.name }
+				if (worlds.size() > 3) {
+					worlds.take(worlds.size() - 3).each { it.deleteDir() }
+				}
+			}
+		}
+	}
+	tasks.named("runAutotest${name}") {
+		dependsOn "prepareAutotest${name}"
+		jvmArgs "-Dorg.lwjgl.system.SharedLibraryExtractPath=${layout.projectDirectory.dir(".gradle/natives-${scenario}").asFile.absolutePath}"
+		doLast {
+			def log = new File(dir.asFile, 'logs/latest.log')
+			if (!log.exists() || !log.getText('UTF-8').contains('[TRAPANI-AUTOTEST] ALL PASSED')) {
+				throw new GradleException("Autotest '${scenario}' fallito: vedi run/autotest-${scenario}/logs/latest.log")
+			}
+		}
+	}
+}
+
+// Each feature keeps its own translation fragments in src/features/<f>/main/lang/<locale>.json.
+// They are merged (duplicate keys fail the build) into the single file Minecraft expects.
+def langFragmentDirs = featureNames.collect { file("src/features/${it}/main/lang") }
+def mergeLang = tasks.register('mergeLang') {
+	group = 'trapani'
+	description = 'Merges per-feature translation fragments into assets/trapani_mafia/lang.'
+	def dirs = langFragmentDirs
+	def outDir = layout.buildDirectory.dir('generated/lang')
+	inputs.files(dirs.findAll { it.exists() }).withPropertyName('langFragments')
+	outputs.dir(outDir)
+	doLast {
+		def merged = new TreeMap<String, TreeMap<String, Object>>()
+		dirs.findAll { it.exists() }.each { dir ->
+			dir.listFiles().findAll { it.name.endsWith('.json') }.sort().each { f ->
+				def locale = f.name.substring(0, f.name.length() - 5)
+				def target = merged.computeIfAbsent(locale) { new TreeMap<String, Object>() }
+				new JsonSlurper().parse(f, 'UTF-8').each { k, v ->
+					if (target.containsKey(k)) {
+						throw new GradleException("Chiave di traduzione duplicata '${k}' in ${f}")
+					}
+					target[k] = v
+				}
+			}
+		}
+		// Sicilian: every key in Italian, overridden by the Sicilian fragments (never an English fallback)
+		def scn = merged.remove('scn_it')
+		if (scn != null) {
+			def italian = merged.get('it_it')
+			scn.keySet().each { k ->
+				if (!italian.containsKey(k)) {
+					throw new GradleException("Chiave siciliana '${k}' senza corrispondente italiano")
+				}
+			}
+			def full = new TreeMap<String, Object>(italian)
+			full.putAll(scn)
+			merged['scn_it'] = full
+		}
+		def langDir = new File(outDir.get().asFile, 'assets/trapani_mafia/lang')
+		langDir.mkdirs()
+		merged.each { locale, entries ->
+			new File(langDir, "${locale}.json").setText(JsonOutput.prettyPrint(JsonOutput.toJson(entries)), 'UTF-8')
+		}
+	}
+}
+
+sourceSets {
+	main {
+		java.srcDirs = featureDirs('main', 'java')
+		resources.srcDirs = featureDirs('main', 'resources')
+		resources.srcDir(mergeLang)
+	}
+	client {
+		java.srcDirs = featureDirs('client', 'java')
+		resources.srcDirs = featureDirs('client', 'resources')
+	}
+	test {
+		java.srcDirs = featureDirs('test', 'java')
+		resources.srcDirs = featureDirs('test', 'resources')
+	}
+	// Offline OpenStreetMap importer. Uses only the Minecraft-free geo/data classes of main.
+	importer {
+		java.srcDirs = ['src/importer/java']
+		compileClasspath += main.output
+		runtimeClasspath += main.output
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	testImplementation platform("org.junit:junit-bom:${project.junit_version}")
+	testImplementation 'org.junit.jupiter:junit-jupiter'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	testImplementation 'com.google.code.gson:gson:2.13.2'
+
+	importerImplementation 'com.google.code.gson:gson:2.13.2'
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = 25
+	options.encoding = 'UTF-8'
+	options.compilerArgs += ['-Xlint:deprecation', '-Xlint:unchecked']
+}
+
+tasks.withType(ProcessResources).configureEach {
+	duplicatesStrategy = DuplicatesStrategy.FAIL
+}
+
+processResources {
+	def version = project.version
+	inputs.property 'version', version
+	filesMatching('fabric.mod.json') {
+		expand 'version': version
+	}
+}
+
+test {
+	useJUnitPlatform()
+	testLogging {
+		events 'failed', 'skipped'
+		exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+	}
+}
+
+// ./gradlew importBus  -> the lines of the buses from the itineraries of the company (city-data/atm/linee.json)
+tasks.register('importBus', JavaExec) {
+	group = 'trapani'
+	description = "Porta sulla mappa le linee urbane: percorsi, fermate, partenze."
+	classpath = sourceSets.importer.runtimeClasspath
+	mainClass = 'it.trapanimafia.importer.BusImporter'
+	maxHeapSize = '4g'
+	args = [file('city-data/atm/linee.json').absolutePath, file('src/features/world/main/resources/data/trapani_mafia/city/trapani_city.tpcd').absolutePath,
+		file('src/features/world/main/resources/data/trapani_mafia/autobus/linee.json').absolutePath]
+}
+
+// ./gradlew importCity  -> regenerates the city data from the Geofabrik extract (see docs/CITY_DATA_SOURCES.md)
+tasks.register('importCity', JavaExec) {
+	group = 'trapani'
+	description = "Converte l'estratto OpenStreetMap (PBF) nei dati citta' della mod e aggiorna il report di copertura."
+	classpath = sourceSets.importer.runtimeClasspath
+	mainClass = 'it.trapanimafia.importer.CityImporter'
+	maxHeapSize = '4g'
+	args = [
+		'--pbf', file('city-data/osm/isole-latest.osm.pbf').absolutePath,
+		'--out', file('src/features/world/main/resources/data/trapani_mafia/city').absolutePath,
+		'--report', file('reports/city-coverage-report.md').absolutePath,
+		'--altezze', file('city-data/altezze/altezze.tpah').absolutePath,
+		'--carta', file('city-data/sitr-2000/volumi.json').absolutePath,
+		'--impronte', file('city-data/microsoft-edifici/122010203.csv.gz').absolutePath
+	]
+}
+
+// ./gradlew probeOsm -PprobeArgs="relation=39404 name=gennaio"  -> diagnostic dump of collected OSM elements
+tasks.register('probeOsm', JavaExec) {
+	group = 'trapani'
+	description = 'Diagnostica: mostra come sono stati raccolti relazioni e nomi OSM.'
+	classpath = sourceSets.importer.runtimeClasspath
+	mainClass = 'it.trapanimafia.importer.OsmProbe'
+	maxHeapSize = '4g'
+	args = [file('city-data/osm/isole-latest.osm.pbf').absolutePath] + (providers.gradleProperty('probeArgs').getOrElse('')).tokenize(' ')
+}
+
+jar {
+	from('LICENSE') { rename { "${it}_trapani_mafia" } }
+	from('NOTICE') { rename { "${it}_trapani_mafia" } }
+}

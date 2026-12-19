@@ -1,0 +1,72 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/interni/quadro_egadi.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/quadri",
+    "particle": "trapani_mafia:block/arredi/quadri"
+  },
+  "elements": [
+    {
+      "name": "quadro",
+      "from": [
+        0,
+        1.6,
+        15.1
+      ],
+      "to": [
+        16,
+        13.6,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            4,
+            16,
+            7
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            9,
+            0.225,
+            10
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            9,
+            0.225,
+            10
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            9,
+            4,
+            9.225
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            9,
+            4,
+            9.225
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

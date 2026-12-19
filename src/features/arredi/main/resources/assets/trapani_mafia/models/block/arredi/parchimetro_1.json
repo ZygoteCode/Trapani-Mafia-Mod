@@ -1,0 +1,141 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/strada/parchimetro.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "1": "trapani_mafia:block/arredi/strada",
+    "particle": "trapani_mafia:block/arredi/colonnine"
+  },
+  "elements": [
+    {
+      "name": "asta",
+      "from": [
+        7.6,
+        6.4,
+        7.6
+      ],
+      "to": [
+        8.4,
+        8.6,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.1,
+            0.55
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.1,
+            0.55
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.1,
+            0.55
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.1,
+            0.55
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "pannello_solare",
+      "from": [
+        4.0,
+        8.4,
+        5.0
+      ],
+      "to": [
+        12.0,
+        9.0,
+        11.6
+      ],
+      "rotation": {
+        "angle": 18,
+        "axis": "x",
+        "origin": [
+          8.0,
+          8.6,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            1,
+            0.15
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.825,
+            0.15
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            1,
+            0.15
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.825,
+            0.15
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            8,
+            8,
+            9,
+            9.65
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            1,
+            1.65
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

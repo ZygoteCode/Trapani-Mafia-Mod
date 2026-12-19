@@ -1,0 +1,202 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/spiaggia/ombrellone_lido_chiuso.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/telo_lido_blu",
+    "1": "trapani_mafia:block/arredi/lido",
+    "particle": "trapani_mafia:block/arredi/telo_lido_blu"
+  },
+  "elements": [
+    {
+      "name": "palo",
+      "from": [
+        7.4,
+        -16.0,
+        7.4
+      ],
+      "to": [
+        8.6,
+        23.4,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.15,
+            4
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.15,
+            4
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.15,
+            4
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.15,
+            4
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "rotolo",
+      "from": [
+        6.4,
+        2.0,
+        6.4
+      ],
+      "to": [
+        9.6,
+        22.0,
+        9.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            12,
+            10.6667
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            12,
+            10.6667
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            12,
+            10.6667
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            12,
+            10.6667
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8.25,
+            11,
+            9.05,
+            12.0667
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8.25,
+            11,
+            9.05,
+            12.0667
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "legaccio",
+      "from": [
+        6.2,
+        10.0,
+        6.2
+      ],
+      "to": [
+        9.8,
+        11.0,
+        9.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            0,
+            6.45,
+            0.25
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            6,
+            0,
+            6.45,
+            0.25
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            6,
+            0,
+            6.45,
+            0.25
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            6,
+            0,
+            6.45,
+            0.25
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            6,
+            0,
+            6.45,
+            0.9
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            6,
+            0,
+            6.45,
+            0.9
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

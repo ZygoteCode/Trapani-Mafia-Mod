@@ -1,0 +1,64 @@
+# Economia
+
+## Portafoglio
+
+Ogni giocatore ha un `Wallet` immutabile (attachment del giocatore, copiato alla morte, sincronizzato solo al proprietario):
+
+- **contanti** e **conto in banca** in centesimi di euro;
+- **registro movimenti** (ultimi 200) con id, ora di gioco, ora reale, importo con segno, conto, **causale** (chiave traducibile) e controparte;
+- **chiavi di riscossione** già usate (anti doppia riscossione dei compensi).
+
+Saldo iniziale configurabile (`economy.startingCashCents`, `startingBankCents`). La scelta iniziale aggiunge: eredità di € 5.000 all'imprenditore, anticipo di € 200 a chi entra in un'organizzazione, risparmi di € 500 a giornalisti e avvocati.
+
+## Regole di sicurezza (server autoritativo)
+
+`EconomyService` è l'unico punto che cambia il denaro, sempre sul thread del server:
+
+- `pay`: verifica che contanti + conto bastino **prima** di toccare qualcosa; paga prima in contanti, il resto con carta (conto); registra uno o due movimenti.
+- `earn`, `move` (bancomat), `transfer` (tra giocatori, entrambi i lati registrati).
+- `claimOnce(chiave)`: vero solo la prima volta → i compensi delle missioni (`mission:<id>`) non si possono riscuotere due volte, verificato dall'autotest.
+- Il client non invia mai importi: invia solo la scelta (es. `compra:trapani_mafia:arancina`), il server ricalcola prezzo, scorta e spazio.
+
+## Negozi
+
+- Catalogo per **tipo di attività reale** (`ShopCatalog`): bar e caffè, pasticcerie, gelaterie, panifici, ristoranti, friggitorie, pescherie, alimentari, fruttivendoli, mercati. Prezzi trapanesi in centesimi (caffè € 1,20, arancina € 2,50, cùscusu di pesce € 14,00…) moltiplicati per `economy.priceMultiplierPercent`.
+- Dalla v0.11.0 vendono anche alimentari, abiti, scarpe, ferramenta, regali, fiori, libri ed edicole, e ogni **banco** del mercato del giovedì, delle feste e di Natale (`ShopCatalog.stall`, un poco meno cari dei negozi), con la cassa e le scorte sue. Merci nuove: calia e simenza, olive condite, pecorino, torrone, fichi d'India, aglio rosso di Nubia, sale marino, pupo, strummula, pallone e la coffa, che è una borsa vera.
+- **Scorte reali** per negozio (chiave: riferimento OSM dell'attività), ricaricate pigramente a ogni nuovo giorno di gioco, con **incasso** e numero di vendite (`ShopStock`, attachment dell'overworld). Le scorte si vedono nelle vetrine sulla strada, con i prezzi ([USI.md](USI.md)).
+- Si compra **parlando al commerciante in servizio** (attività `WORK` vicino al proprio luogo di lavoro): opzione «Compra qualcosa» → listino con prezzo e quantità rimasta. Dalla v0.11.0 basta anche un clic sul bancone, sulla vetrina o sulla bancarella ([USI.md](USI.md)).
+- Dalla v0.11.0 vendono anche tabaccai, macellai ed enoteche; alimentari e fruttivendoli hanno gli ingredienti della cucina di casa (semola, busiate, pomodori, mandorle, basilico, caffè macinato). La **cooperativa** dei beni confiscati (`ShopCatalog.stall("cooperativa")`) vende allo stesso prezzo degli altri.
+- Ordine atomico di un acquisto: scorta > 0 → spazio nell'inventario → fondi → addebito → consegna → scorta − 1 → incasso + prezzo. Se un controllo fallisce non cambia nulla e il commerciante risponde («Finìu!», «Hai i manu chini!», «Ccà un si fa crèditu»).
+
+## Altre spese e relazioni
+
+- «Offri un caffè» (€ 1,20) a qualunque cittadino, una volta al giorno: simpatia +4, fiducia +1.
+- Ogni acquisto giornaliero da un commerciante: simpatia +1 («cliente»).
+- Dalla v0.11.0: farmacia € 4,90, barba e capelli € 15, una notte in albergo € 45 ([USI.md](USI.md)).
+
+## Bancomat
+
+Il bancomat (blocco `bancomat`, nelle banche e negli uffici postali) si usa con un clic: prelievo e versamento da € 20 a € 500, o tutto. Il Banco di Levante e Ponente non esiste. In posta e in banca si può andare anche allo sportello, con il numeretto.
+
+`/trapani economia preleva <euro>` e `versa <euro>` funzionano solo entro 12 blocchi da un bancomat, una banca o un ufficio postale presenti nei dati OSM.
+
+## Stipendi
+
+Ogni mattina (dopo le 7) i giocatori collegati ricevono sul conto lo stipendio del proprio ruolo: forze dell'ordine € 60, avvocati € 55, giornalisti € 45, cittadini € 40 al giorno. Imprenditori e membri delle organizzazioni non hanno stipendio: vivono di attività e incarichi.
+
+## Case
+
+App **Immobiliare** del telefono: le case libere vicino a te sono **lotti residenziali reali** della città (indirizzo vero o sintetico, superficie stimata dal palazzo diviso per i lotti).
+- **Affitto**: € 10–80 al giorno secondo la superficie (+40% nel centro storico); il primo giorno si paga subito, poi ogni mattina dal conto. Dopo **tre giorni non pagati** arriva lo sfratto.
+- **Acquisto**: 150 volte l'affitto giornaliero; la casa si può rivendere al 70% del valore.
+- **Mutuo** (`Mortgage`, coperto da `MortgageTest`): anticipo del 20% del prezzo, il resto più l'8% d'interesse in **60 rate giornaliere** addebitate ogni mattina (l'ultima solo per quanto manca); pagata l'ultima rata la casa diventa di proprietà. Dopo **tre rate non pagate** di fila la banca si riprende la casa (l'anticipo è perso). Vendendo una casa con il mutuo aperto la banca viene pagata per prima: se il ricavo non basta, il venditore aggiunge la differenza. La Banca del Mediterraneo (immaginaria) conferma il mutuo con un messaggio sul telefono.
+- Una casa per giocatore; `/trapani casa` ti porta alla porta.
+- **Protezione**: nessun altro giocatore può rompere o piazzare blocchi nel tuo lotto (gli amministratori in creativa sì).
+
+## Attività commerciali
+
+Parlando con il commerciante in servizio di un negozio reale che vende qualcosa compare «Mi venderebbe l'attività?». Prezzi da € 9.000 (negozi) a € 25.000 (supermercati). Il commerciante resta a lavorare per te; ogni mattina ricevi un **incasso di base** (da € 50 a € 140 al giorno secondo il tipo) più il **30% di quanto vi hanno speso i giocatori** dall'ultimo incasso.
+
+Le rendite e gli affitti si regolano solo per i proprietari collegati: chi è assente non paga e non incassa.
+
+## Non ancora implementato
+
+Gestione attiva delle attività (prezzi, personale, scorte), più case per giocatore, mercato clandestino astratto (il "Sistema della Busta" è in FACTIONS.md).

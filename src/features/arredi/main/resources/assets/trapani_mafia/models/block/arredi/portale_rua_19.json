@@ -1,0 +1,270 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/portale_rua.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/rua_nova",
+    "particle": "trapani_mafia:block/arredi/rua_nova"
+  },
+  "elements": [
+    {
+      "name": "muro_25",
+      "from": [
+        -4.38,
+        0.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        2.0,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            3.75,
+            2.038,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            3.75,
+            0.8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            6.4,
+            0,
+            8.438,
+            0.25
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6.4,
+            0,
+            7.2,
+            0.25
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            6.4,
+            0,
+            8.438,
+            1
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "muro_27",
+      "from": [
+        -9.14,
+        2.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        4.0,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            3.5,
+            2.514,
+            3.75
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            3.5,
+            0.8,
+            3.75
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            6.4,
+            0,
+            8.914,
+            0.25
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6.4,
+            0,
+            7.2,
+            0.25
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            6.4,
+            0,
+            8.914,
+            1
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "listello_4",
+      "from": [
+        1.677,
+        1.588,
+        -1.2
+      ],
+      "to": [
+        7.688,
+        3.788,
+        0.0
+      ],
+      "rotation": {
+        "angle": -42.35,
+        "axis": "z",
+        "origin": [
+          4.682,
+          2.688,
+          0.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            6.4,
+            0,
+            7.0011,
+            0.275
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6.4,
+            0,
+            6.52,
+            0.275
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6.4,
+            0,
+            6.52,
+            0.275
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6.4,
+            0,
+            7.0011,
+            0.15
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            6.4,
+            0,
+            7.0011,
+            0.15
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "listello_5",
+      "from": [
+        -2.844,
+        5.002,
+        -1.2
+      ],
+      "to": [
+        3.167,
+        7.202,
+        0.0
+      ],
+      "rotation": {
+        "angle": -31.76,
+        "axis": "z",
+        "origin": [
+          0.161,
+          6.102,
+          0.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            6.4,
+            0,
+            7.0011,
+            0.275
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6.4,
+            0,
+            6.52,
+            0.275
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6.4,
+            0,
+            6.52,
+            0.275
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6.4,
+            0,
+            7.0011,
+            0.15
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            6.4,
+            0,
+            7.0011,
+            0.15
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

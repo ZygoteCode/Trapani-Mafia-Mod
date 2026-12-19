@@ -1,0 +1,128 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/arredi/quadrante_ore.bbmodel)",
+  "texture_size": [
+    48,
+    48
+  ],
+  "textures": {
+    "0": "trapani_mafia:block/arredi/quadrante_ore",
+    "1": "trapani_mafia:block/arredi/pietra_ornato",
+    "particle": "trapani_mafia:block/arredi/quadrante_ore"
+  },
+  "elements": [
+    {
+      "name": "faccia_11",
+      "from": [
+        0.0,
+        0.0,
+        13.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        14.0
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8.0,
+          8.0,
+          13.5
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            5.333333333333333,
+            5.333333333333333,
+            10.666666666666666,
+            10.666666666666666
+          ],
+          "texture": "#0"
+        }
+      },
+      "light_emission": 11
+    },
+    {
+      "name": "perno",
+      "from": [
+        6.8,
+        6.8,
+        11.4
+      ],
+      "to": [
+        9.2,
+        9.2,
+        13.4
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8.0,
+          8.0,
+          12.4
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.7999999999999995,
+            0.7999999999999995
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.6666666666666666,
+            0.7999999999999995
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.7999999999999995,
+            0.7999999999999995
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.6666666666666666,
+            0.7999999999999995
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.7999999999999995,
+            0.6666666666666666
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.7999999999999995,
+            0.6666666666666666
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+#!/usr/bin/env python3
+"""
+The body of the citizens and their gestures (docs/studi/BLOCCHI_ARREDI_PERSONAGGI.md, sections 5.2 and 5.3, "animazioni utili"): everybody
+in Trapani talks with their hands. The body is the player's shape, with noses, hair, bellies, skirts and bags of which each one has their own;
+its project is made through the Blockbench MCP (art/blockbench/personaggi/cittadino.bbmodel) with a clip for each gesture, and both are
+written for the game as they are, so what one sees in Blockbench is what the citizens do. Who wears what: tools/gen_aspetti.py, to be run
+first, for it dresses the figure of the project.
+
+    python -P -E tools/gen_cittadino.py                      the project, CittadinoMesh.java, Gesto.java and GestiClips.java
+    python -P -E tools/gen_cittadino.py out.png [clip...]    and a sheet with the gestures, two moments each
+
+A gesture is either done once (a wave, a bang of the coffee filter) or kept up as long as the server wants (fanning oneself, reading). The
+values are in the signs of Blockbench: an arm goes forward and up with x > 0; the right one inwards with y > 0, the left one with y < 0;
+the head looks up with x > 0, to its left with y > 0.
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import entita_bb  # noqa: E402
+from blockbench_mcp import ART, ROOT, Mcp  # noqa: E402
+from entita_bb import wave  # noqa: E402
+from PIL import Image  # noqa: E402
+from sarto import PARTS, H, W  # noqa: E402
+
+RESIDENTS = os.path.join(ROOT, "src", "features", "residents")
+JAVA = os.path.join(RESIDENTS, "client", "java", "it", "trapanimafia", "residents", "client", "GestiClips.java")
+ENUM = os.path.join(RESIDENTS, "main", "java", "it", "trapanimafia", "residents", "model", "Gesto.java")
+MESH = os.path.join(RESIDENTS, "client", "java", "it", "trapanimafia", "residents", "client", "CittadinoMesh.java")
+SKIN = os.path.join(ART, "textures", "cittadino.png")
+
+# the player's shape, its outer layer too: sixteen pixels to the block, feet at 0, the right side at +x; then what makes one different from
+# another: noses, ears, hair, a belly, a skirt, what one carries. The game shows of these only what each one has
+NECK, WAIST = (0, 24, 0), (0, 12, 0)
+BONES = {"head": (None, NECK), "hat": ("head", NECK), "body": (None, NECK), "jacket": ("body", NECK), "right_arm": (None, (5, 22, 0)), "right_sleeve": ("right_arm", (5, 22, 0)), "left_arm": (None, (-5, 22, 0)),
+         "left_sleeve": ("left_arm", (-5, 22, 0)), "right_leg": (None, (1.9, 12, 0)), "right_pants": ("right_leg", (1.9, 12, 0)), "left_leg": (None, (-1.9, 12, 0)), "left_pants": ("left_leg", (-1.9, 12, 0)),
+         "orecchie": ("head", NECK), "naso": ("head", NECK), "naso_grande": ("head", NECK), "naso_lungo": ("head", NECK), "chioma": ("head", NECK), "cotonatura": ("head", NECK), "crocchia": ("head", NECK),
+         "coda": ("head", (0, 30.5, 4.5), (-12, 0, 0)), "trecce": ("head", NECK), "pancia": ("body", NECK), "pancia_giacca": ("body", NECK), "sciarpa": ("body", NECK), "cappuccio": ("body", NECK), "zaino": ("body", NECK),
+         "borsa": ("body", NECK), "gonna_davanti": (None, WAIST), "gonna_dietro": (None, WAIST)}
+
+
+def part(name):
+    """Where a part is painted on the sheet, and how large it is."""
+    uv, size = PARTS[name]
+    return size, uv
+
+
+BOXES = [("head", "testa", (-4, 24, -4), *part("head")), ("hat", "capelli", (-4, 24, -4), *part("hat"), 0.5), ("body", "corpo", (-4, 12, -2), *part("body")), ("jacket", "giacca", (-4, 12, -2), *part("jacket"), 0.25),
+         ("right_arm", "braccio_destro", (4, 12, -2), *part("right_arm")), ("right_sleeve", "manica_destra", (4, 12, -2), *part("right_sleeve"), 0.25),
+         ("left_arm", "braccio_sinistro", (-8, 12, -2), *part("left_arm")), ("left_sleeve", "manica_sinistra", (-8, 12, -2), *part("left_sleeve"), 0.25),
+         ("right_leg", "gamba_destra", (-0.1, 0, -2), *part("right_leg")), ("right_pants", "calzone_destro", (-0.1, 0, -2), *part("right_pants"), 0.25),
+         ("left_leg", "gamba_sinistra", (-3.9, 0, -2), *part("left_leg")), ("left_pants", "calzone_sinistro", (-3.9, 0, -2), *part("left_pants"), 0.25),
+         ("orecchie", "orecchio_right", (3.9, 27, -0.6), *part("orecchio"), -0.2), ("orecchie", "orecchio_left", (-4.9, 27, -0.6), *part("orecchio"), -0.2),
+         ("naso", "naso", (-1, 26, -4.75), *part("naso"), -0.12), ("naso_grande", "naso_grande", (-1, 25.9, -5.8), *part("naso_grande"), -0.1), ("naso_lungo", "naso_lungo", (-0.5, 25.8, -5.7), *part("naso_lungo"), 0.08),
+         ("chioma", "chioma", (-4, 18.6, 3.2), *part("chioma"), 0.2), ("cotonatura", "cotonatura", (-4.5, 30.6, -4.5), *part("cotonatura"), 0.1), ("crocchia", "crocchia", (-1.5, 28.6, 4.1), *part("crocchia"), 0.1),
+         ("coda", "coda", (-1, 23.8, 4.1), *part("coda")), ("trecce", "treccia_right", (2.9, 18.4, 1.6), *part("treccia"), -0.15), ("trecce", "treccia_left", (-4.9, 18.4, 1.6), *part("treccia"), -0.15),
+         # a belly is the cloth of the trunk once more, a little further out
+         ("pancia", "pancia", (-4, 13, -3.3), (8, 6, 2), (18, 23), -0.02), ("pancia_giacca", "pancia_giacca", (-4, 13, -3.3), (8, 6, 2), (18, 39), 0.22),
+         ("sciarpa", "sciarpa", (-4, 22.3, -2), *part("sciarpa"), 0.7), ("cappuccio", "cappuccio", (-3.5, 21, 2), *part("cappuccio"), 0.2), ("zaino", "zaino", (-3, 13.6, 2.3), *part("zaino")),
+         ("borsa", "borsa", (-6.2, 8.6, -2.5), *part("borsa")), ("gonna_davanti", "gonna_davanti", (-4, 1, -2), *part("gonna"), 0.4), ("gonna_dietro", "gonna_dietro", (-4, 1, 0), *part("gonna"), 0.4)]
+
+
+def arms(x, y=0.0, z=0.0):
+    """The same turn for both arms, one the mirror of the other."""
+    return {"right_arm": [(0, (x, y, z))], "left_arm": [(0, (x, -y, -z))]}
+
+
+def held(*moments):
+    """Keys from (from, to, turn): still between from and to."""
+    out = []
+    for start, end, turn in moments:
+        out.append((start, turn))
+        if end > start:
+            out.append((end, turn))
+    return out
+
+
+def bend(*moments):
+    """The trunk leaning forward by so many degrees at each time: in the game's shape the head and the arms hang from nothing, so they go with the neck."""
+    import math
+    turn, way = [], []
+    for time, degrees in moments:
+        a = math.radians(degrees)
+        turn.append((time, (-degrees, 0, 0)))
+        way.append((time, (0, -12 * (1 - math.cos(a)), -12 * math.sin(a))))
+    return {"body": turn, "body/position": way, "head/position": way, "right_arm/position": way, "left_arm/position": way}
+
+
+def both(*parts):
+    out = {}
+    for p in parts:
+        out.update(p)
+    return out
+
+
+# name: (what it is, seconds, done once or kept up, the keys); the order is that of the enum of the game: new ones at the end
+REST = (0, 0, 0)
+GESTI = {
+    # ---- to talk, to greet
+    "saluta": ("waves, the arm up", 1.8, True, {"right_arm": [(0, REST), (0.3, (160, 0, -8)), (0.55, (160, 0, -34)), (0.8, (160, 0, -8)), (1.05, (160, 0, -34)), (1.3, (160, 0, -8)), (1.8, REST)], "head": [(0, REST), (0.4, (3, 0, 5)), (1.3, (3, 0, 5)), (1.8, REST)]}),
+    "saluta_coppola": ("two fingers to the cap and a nod, as the old men greet", 1.6, True, {"right_arm": [(0, REST), (0.4, (150, 30, 0)), (0.9, (150, 30, 0)), (1.2, (128, -6, 0)), (1.6, REST)], "head": [(0, REST), (0.5, (-14, 0, 0)), (0.9, (-14, 0, 0)), (1.3, (2, 0, 0)), (1.6, REST)]}),
+    "stretta_di_mano": ("shakes hands", 1.8, True, both({"right_arm": [(0, REST), (0.35, (74, 8, 0)), (0.6, (84, 8, 0)), (0.8, (68, 8, 0)), (1, (84, 8, 0)), (1.2, (68, 8, 0)), (1.4, (76, 8, 0)), (1.8, REST)], "head": [(0, REST), (0.5, (-8, 0, 0)), (1.3, (-4, 0, 0)), (1.8, REST)]})),
+    "nzu": ("the silent no of Sicily: the chin up, the brows up, a click of the tongue", 1.4, True, {"head": [(0, REST), (0.25, (24, 0, 0)), (0.7, (24, 0, 0)), (0.9, (12, 0, 0)), (1.05, (22, 0, 0)), (1.4, REST)]}),
+    "mano_a_carciofo": ("the fingers closed upwards, up and down: but what do you want?", 2, True, {"right_arm": [(0, REST), (0.3, (74, 12, 0)), (0.55, (94, 12, 0)), (0.8, (74, 12, 0)), (1.05, (94, 12, 0)), (1.3, (74, 12, 0)), (1.55, (94, 12, 0)), (2, REST)],
+                                                                                                           "head": [(0, REST), (0.3, (5, 0, 7)), (1.5, (5, 0, 7)), (2, REST)]}),
+    "chiacchiera": ("talks with both hands", 4, False, {"right_arm": [(0, (34, 10, 0)), (0.5, (64, 16, 0)), (1, (38, 4, 0)), (1.6, (70, -6, 0)), (2.1, (40, 14, 0)), (2.8, (28, 6, 0)), (3.4, (58, 18, 0)), (4, (34, 10, 0))],
+                                                        "left_arm": [(0, (12, -6, 0)), (0.8, (20, -10, 0)), (1.6, (52, 8, 0)), (2.2, (24, -12, 0)), (2.9, (60, -16, 0)), (3.5, (30, -4, 0)), (4, (12, -6, 0))], "head": [(0, REST), (1, (3, 4, 2)), (2, (-3, -4, -2)), (3, (2, 3, 2)), (4, REST)]}),
+    "mani_dietro": ("the hands behind the back, as one walks when one has the whole afternoon", 4, False, both(arms(-34, 34, 6), {"head": [(0, REST), (2, (-4, 0, 0)), (4, REST)]})),
+    "braccia_conserte": ("the arms folded, listening", 4, False, {"right_arm": wave(4, 2, (58, 50, 0), (60, 50, 0)), "left_arm": wave(4, 2, (54, -56, 0), (56, -56, 0))}),
+    "ride": ("laughs, shaking all over", 1.8, True, both({"head": [(0, REST), (0.3, (16, 0, 0)), (0.5, (10, 0, 0)), (0.7, (18, 0, 0)), (0.9, (10, 0, 0)), (1.1, (18, 0, 0)), (1.3, (10, 0, 0)), (1.8, REST)], "right_arm": [(0, REST), (0.3, (40, 40, 0)), (1.3, (40, 40, 0)), (1.8, REST)], "left_arm": [(0, REST), (0.3, (40, -40, 0)), (1.3, (40, -40, 0)), (1.8, REST)],
+                                                         "body/position": wave(1.8, 0.15, (0, 0, 0), (0, 0.4, 0))})),
+    "applaude": ("claps", 0.8, False, {"right_arm": wave(0.8, 0.2, (80, 12, 0), (80, 32, 0)), "left_arm": wave(0.8, 0.2, (80, -12, 0), (80, -32, 0))}),
+    "indica": ("points at a place, the arm straight out", 2, True, {"right_arm": [(0, REST), (0.35, (92, -14, 0)), (1.5, (92, -14, 0)), (2, REST)], "head": [(0, REST), (0.35, (2, -14, 0)), (1.5, (2, -14, 0)), (2, REST)]}),
+    "ginocchia": ("sitting, the hands on the knees", 4, False, both(arms(50, 4, 0), {"head": [(0, REST), (2, (-3, 5, 0)), (4, REST)]})),
+    # ---- the market, the sea, the salt
+    "abbannia": ("the hands round the mouth, the head back: the cry of the sellers", 2.6, True, {"right_arm": [(0, REST), (0.3, (126, 24, 0)), (2.1, (126, 24, 0)), (2.6, REST)], "left_arm": [(0, REST), (0.3, (126, -24, 0)), (2.1, (126, -24, 0)), (2.6, REST)],
+                                                                                                 "head": [(0, REST), (0.3, (22, 0, 0)), (0.8, (17, 0, 0)), (1.2, (24, 0, 0)), (1.7, (17, 0, 0)), (2.1, (22, 0, 0)), (2.6, REST)]}),
+    "mostra": ("holds up what he has in his hand", 2, True, {"right_arm": [(0, REST), (0.3, (112, -10, 0)), (0.7, (118, -10, 0)), (1.1, (108, -10, 0)), (1.5, (116, -10, 0)), (2, REST)], "head": [(0, REST), (0.3, (6, -8, 0)), (1.5, (6, -8, 0)), (2, REST)]}),
+    "quanto_era_grande": ("how big the fish was: bigger at every telling", 3.6, True, {"right_arm": [(0, REST), (0.4, (78, 16, 0)), (1, (78, 10, 0)), (1.4, (80, -6, 0)), (1.9, (80, -6, 0)), (2.3, (82, -34, 0)), (3.1, (82, -38, 0)), (3.6, REST)],
+                                                                                       "left_arm": [(0, REST), (0.4, (78, -16, 0)), (1, (78, -10, 0)), (1.4, (80, 6, 0)), (1.9, (80, 6, 0)), (2.3, (82, 34, 0)), (3.1, (82, 38, 0)), (3.6, REST)], "head": [(0, REST), (1, (-4, 0, 0)), (2.4, (6, 0, 0)), (3.1, (6, 0, 0)), (3.6, REST)]}),
+    "rammenda": ("sitting, mends a net: the needle in, the thread pulled", 1.6, False, {"right_arm": [(0, (40, 26, 0)), (0.5, (48, 30, 0)), (1, (78, 0, 0)), (1.2, (78, 0, 0)), (1.6, (40, 26, 0))], "left_arm": [(0, (44, -24, 0)), (0.8, (48, -26, 0)), (1.6, (44, -24, 0))], "head": [(0, (-26, 6, 0)), (0.8, (-24, 0, 0)), (1.6, (-26, 6, 0))]}),
+    "spala": ("shovels the salt", 2, False, both(bend((0, 26), (0.5, 32), (1, 12), (1.4, 14), (2, 26)), {"right_arm": [(0, (44, 20, 0)), (0.5, (36, 20, 0)), (1, (88, 16, 0)), (1.4, (92, -26, 0)), (2, (44, 20, 0))], "left_arm": [(0, (58, -14, 0)), (0.5, (52, -14, 0)), (1, (96, -20, 0)), (1.4, (98, -54, 0)), (2, (58, -14, 0))],
+                                                                                                         "head": [(0, (-16, 0, 0)), (1, (-4, 0, 0)), (1.4, (-2, 26, 0)), (2, (-16, 0, 0))]})),
+    "in_spalla": ("carries a weight on the shoulder", 2, False, {"right_arm": [(0, (176, 0, 14))], "head": [(0, (-4, 8, 8))], "left_arm": [(0, (10, 0, -6))]}),
+    # ---- the bar, the shop, the desk
+    "batte_filtro": ("bangs the filter of the coffee machine, three times", 1.6, True, {"right_arm": [(0, REST), (0.25, (76, 14, 0)), (0.45, (46, 14, 0)), (0.65, (74, 14, 0)), (0.85, (46, 14, 0)), (1.05, (74, 14, 0)), (1.2, (46, 14, 0)), (1.6, REST)], "left_arm": [(0, REST), (0.25, (44, -14, 0)), (1.2, (44, -14, 0)), (1.6, REST)],
+                                                                                        "head": [(0, REST), (0.25, (-18, 0, 0)), (1.2, (-18, 0, 0)), (1.6, REST)]}),
+    "serve": ("puts the cup on the counter", 1.8, True, {"right_arm": [(0, REST), (0.4, (66, 8, 0)), (0.8, (58, 4, 0)), (1.1, (58, 4, 0)), (1.8, REST)], "head": [(0, REST), (0.4, (-12, 0, 0)), (1, (-8, 0, 0)), (1.3, (6, 0, 0)), (1.8, REST)]}),
+    "asciuga": ("dries a glass that is dry already", 1.2, False, {"right_arm": wave(1.2, 0.3, (58, 30, 0), (66, 22, 0)), "left_arm": [(0, (56, -30, 0))], "head": [(0, (-10, 8, 0)), (0.6, (-8, 2, 0)), (1.2, (-10, 8, 0))]}),
+    "porge": ("offers something with both hands", 2.4, True, {"right_arm": [(0, REST), (0.4, (66, 12, 0)), (1.8, (70, 12, 0)), (2.4, REST)], "left_arm": [(0, REST), (0.4, (66, -12, 0)), (1.8, (70, -12, 0)), (2.4, REST)], "head": [(0, REST), (0.5, (-6, 0, 6)), (1.8, (-2, 0, 6)), (2.4, REST)]}),
+    "timbra": ("stamps without a pause, with both hands", 0.8, False, {"right_arm": [(0, (72, 10, 0)), (0.2, (44, 10, 0)), (0.4, (72, 10, 0)), (0.8, (72, 10, 0))], "left_arm": [(0, (72, -10, 0)), (0.4, (72, -10, 0)), (0.6, (44, -10, 0)), (0.8, (72, -10, 0))], "head": [(0, (-20, -5, 0)), (0.4, (-20, 5, 0)), (0.8, (-20, -5, 0))]}),
+    "scrive": ("takes notes", 1.6, False, {"left_arm": [(0, (62, -26, 0))], "right_arm": [(0, (66, 30, 0)), (0.2, (69, 27, 0)), (0.4, (65, 25, 0)), (0.6, (68, 22, 0)), (0.8, (64, 20, 0)), (1, (67, 18, 0)), (1.3, (70, 26, 0)), (1.6, (66, 30, 0))], "head": [(0, (-22, 0, 0)), (1, (-22, -3, 0)), (1.3, (4, 0, 0)), (1.6, (-22, 0, 0))]}),
+    "batte_a_macchina": ("types with two fingers, sitting or at the counter", 1, False, {"right_arm": wave(1, 0.25, (60, 12, 0), (54, 10, 0)), "left_arm": wave(1, 0.25, (54, -10, 0), (60, -12, 0)), "head": [(0, (-12, 0, 0))]}),
+    # ---- to read, to look, to wait
+    "legge": ("reads the newspaper, held open with both hands", 5, False, {"right_arm": [(0, (56, 16, 0)), (2.5, (58, 16, 0)), (5, (56, 16, 0))], "left_arm": [(0, (56, -22, 0)), (2.5, (58, -22, 0)), (5, (56, -22, 0))], "head": [(0, (-14, 8, 0)), (1.2, (-14, -8, 0)), (1.3, (-17, 8, 0)), (2.5, (-17, -8, 0)), (2.6, (-20, 8, 0)), (3.9, (-20, -8, 0)), (4.1, (-14, 8, 0)), (5, (-14, 8, 0))]}),
+    "sventola": ("fans herself", 0.8, False, {"right_arm": wave(0.8, 0.2, (80, 20, 0), (92, 30, 0)), "head": [(0, (4, 6, 0))]}),
+    "telefono": ("walks looking at the telephone", 3, False, {"right_arm": [(0, (64, 22, 0)), (1.5, (66, 20, 0)), (3, (64, 22, 0))], "head": [(0, (-24, -4, 0))]}),
+    "guarda_orologio": ("looks at the watch", 2, True, {"left_arm": [(0, REST), (0.4, (78, -46, 0)), (1.4, (78, -46, 0)), (2, REST)], "head": [(0, REST), (0.4, (-20, 14, 0)), (1.2, (-20, 14, 0)), (1.6, (4, 0, 0)), (2, REST)]}),
+    "fotografa": ("lifts the camera to the eye", 2.2, True, {"right_arm": [(0, REST), (0.4, (96, 26, 0)), (1.7, (96, 26, 0)), (2.2, REST)], "left_arm": [(0, REST), (0.4, (94, -32, 0)), (1.7, (94, -32, 0)), (2.2, REST)], "head": [(0, REST), (0.4, (-3, 0, 4)), (1.7, (-3, 0, 4)), (2.2, REST)]}),
+    "gioca_carta": ("sitting, slams the card on the table: scopa!", 1.6, True, {"right_arm": [(0, (52, 18, 0)), (0.35, (138, 4, 0)), (0.6, (138, 4, 0)), (0.75, (48, 8, 0)), (1.2, (48, 8, 0)), (1.6, (52, 18, 0))], "left_arm": [(0, (62, -24, 0))], "head": [(0, (-12, 0, 0)), (0.5, (6, 0, 0)), (0.8, (2, 0, 0)), (1.6, (-12, 0, 0))]}),
+    "tiene_carte": ("sitting, looks at the cards and tells nobody", 4, False, {"left_arm": [(0, (64, -22, 0)), (2, (66, -22, 0)), (4, (64, -22, 0))], "right_arm": [(0, (48, 16, 0))], "head": [(0, (-16, 10, 0)), (1.8, (-16, 10, 0)), (2.1, (0, -14, 0)), (2.8, (0, -14, 0)), (3.1, (-16, 10, 0)), (4, (-16, 10, 0))]}),
+    # ---- the uniforms
+    "alt": ("stops the traffic, a hand up and an arm out", 3, True, {"right_arm": [(0, REST), (0.3, (176, 0, 0)), (2.6, (176, 0, 0)), (3, REST)], "left_arm": [(0, REST), (0.3, (0, 0, -86)), (2.6, (0, 0, -86)), (3, REST)], "head": [(0, REST), (0.4, (4, 0, 0)), (2.6, (4, 0, 0)), (3, REST)]}),
+    "avanti": ("waves the traffic on", 3, True, {"left_arm": [(0, REST), (0.3, (0, 0, -84)), (2.6, (0, 0, -84)), (3, REST)], "right_arm": [(0, REST), (0.3, (92, -70, 0)), (0.7, (96, 30, 0)), (1.1, (92, -70, 0)), (1.5, (96, 30, 0)), (1.9, (92, -70, 0)), (2.3, (96, 30, 0)), (3, REST)], "head": [(0, REST), (0.3, (0, -26, 0)), (2.4, (0, -26, 0)), (3, REST)]}),
+    "fischia": ("blows the whistle", 1.2, True, {"right_arm": [(0, REST), (0.2, (122, 30, 0)), (0.9, (122, 30, 0)), (1.2, REST)], "head": [(0, REST), (0.25, (8, 0, 0)), (0.9, (8, 0, 0)), (1.2, REST)]}),
+    "tamburella": ("drums his fingers on the file", 2.4, False, {"right_arm": [(0, (54, 16, 0)), (0.15, (57, 16, 0)), (0.3, (54, 16, 0)), (0.45, (57, 16, 0)), (0.6, (54, 16, 0)), (2.4, (54, 16, 0))], "left_arm": [(0, (50, -20, 0))], "head": [(0, (2, 0, 0)), (1.2, (4, 6, 0)), (2.4, (2, 0, 0))]}),
+    "leva_occhiali": ("takes off the glasses to say something serious", 3, True, {"right_arm": [(0, REST), (0.5, (126, 32, 0)), (0.9, (126, 32, 0)), (1.4, (70, 10, 0)), (2.4, (70, 10, 0)), (3, REST)], "head": [(0, REST), (0.5, (-8, 0, 0)), (1.2, (4, 0, 0)), (2.4, (4, 0, 0)), (3, REST)]}),
+    # ---- the band, the house, the balcony
+    "tromba": ("plays the trumpet", 2, False, {"right_arm": wave(2, 0.5, (88, 22, 0), (92, 22, 0)), "left_arm": wave(2, 0.25, (84, -32, 0), (86, -30, 0)), "head": [(0, (4, 0, 0)), (1, (8, 0, 0)), (2, (4, 0, 0))]}),
+    "clarinetto": ("plays the clarinet", 2, False, {"right_arm": wave(2, 0.25, (50, 24, 0), (53, 24, 0)), "left_arm": wave(2, 0.25, (62, -26, 0), (60, -26, 0)), "head": [(0, (-10, 4, 0)), (1, (-10, -4, 0)), (2, (-10, 4, 0))]}),
+    "grancassa": ("beats the big drum", 1, False, {"right_arm": [(0, (46, -30, 0)), (0.25, (54, 20, 0)), (0.5, (46, -30, 0)), (1, (46, -30, 0))], "left_arm": [(0, (44, 18, 0))]}),
+    "tira_corda": ("lowers the basket, or pulls it up, hand over hand", 1.2, False, {"right_arm": [(0, (84, 10, 0)), (0.6, (48, 10, 0)), (1.2, (84, 10, 0))], "left_arm": [(0, (48, -10, 0)), (0.6, (84, -10, 0)), (1.2, (48, -10, 0))], "head": [(0, (-34, 0, 0))]}),
+    "pizzica_guancia": ("pinches a cheek, as grandmothers do", 1.8, True, {"right_arm": [(0, REST), (0.4, (88, 6, 0)), (0.6, (88, 14, 0)), (0.8, (88, 0, 0)), (1, (88, 14, 0)), (1.2, (88, 0, 0)), (1.8, REST)], "head": [(0, REST), (0.4, (0, 0, 10)), (1.2, (0, 0, -8)), (1.8, REST)]}),
+    "dipinge": ("paints a wall, up and down", 1.6, False, {"right_arm": [(0, (120, 4, 0)), (0.8, (66, 4, 0)), (1.6, (120, 4, 0))], "head": [(0, (12, 0, 0)), (0.8, (-8, 0, 0)), (1.6, (12, 0, 0))]}),
+    "porta": ("carries something before them with both hands", 2, False, {"right_arm": [(0, (62, 12, 0)), (1, (64, 12, 0)), (2, (62, 12, 0))], "left_arm": [(0, (62, -12, 0)), (1, (64, -12, 0)), (2, (62, -12, 0))]}),
+    # ---- the bosses of the province, and their things
+    "inchino": ("lays the first stone with a bow, and goes", 3.2, True, both(bend((0, 0), (0.8, 46), (1.6, 46), (2.3, 0), (3.2, 0)), {"right_arm": [(0, REST), (0.8, (62, 8, 0)), (1.2, (40, 8, 0)), (1.6, (62, 8, 0)), (2.3, (30, 0, 0)), (3.2, REST)], "left_arm": [(0, REST), (0.8, (-30, 30, 0)), (1.8, (-30, 30, 0)), (3.2, REST)],
+                                                                                                                                     "head": [(0, REST), (0.8, (10, 0, 0)), (1.6, (26, 0, 0)), (2.5, (10, 0, 0)), (3.2, REST)]})),
+    "soffia": ("blows on the little turbine to make it turn", 2.6, True, {"right_arm": [(0, REST), (0.4, (92, 26, 0)), (2.1, (92, 26, 0)), (2.6, REST)], "head": [(0, REST), (0.4, (12, 0, 0)), (0.8, (14, 0, 0)), (1.1, (-8, 0, 0)), (1.9, (-8, 0, 0)), (2.6, REST)]}),
+    "baule": ("opens the trunk and shuts it again in a hurry, looking about", 2.8, True, {"right_arm": [(0, (30, 10, 0)), (0.5, (98, 10, 0)), (1.2, (98, 10, 0)), (1.35, (30, 10, 0)), (2.8, (30, 10, 0))], "left_arm": [(0, (44, -16, 0))], "head": [(0, (-18, 0, 0)), (0.8, (-24, 0, 0)), (1.35, (2, 40, 0)), (1.8, (2, -40, 0)), (2.3, (2, 30, 0)), (2.8, (-18, 0, 0))]}),
+    "aggiudicato": ("the hammer: going, gone, before anybody has bid", 2.2, True, {"right_arm": [(0, REST), (0.3, (134, 6, 0)), (0.5, (62, 6, 0)), (0.75, (126, 6, 0)), (0.95, (62, 6, 0)), (1.3, (62, 6, 0)), (2.2, REST)], "left_arm": [(0, REST), (1, (0, 0, -20)), (1.2, (94, 18, 0)), (1.8, (94, 18, 0)), (2.2, REST)], "head": [(0, REST), (0.9, (-6, 0, 0)), (1.2, (6, 14, 0)), (1.8, (6, 14, 0)), (2.2, REST)]}),
+    "silenzio": ("a finger on the lips, and turns the other way", 2.8, True, {"right_arm": [(0, REST), (0.4, (124, 34, 0)), (1.4, (124, 34, 0)), (1.9, REST), (2.8, REST)], "head": [(0, REST), (0.4, (-2, 0, 0)), (1.3, (-2, 0, 0)), (1.7, (6, 64, 0)), (2.4, (6, 64, 0)), (2.8, REST)]}),
+    # ---- the club, the kitchen
+    "stecca": ("plays a shot at billiards: bent over the cloth, the arm that swings", 2.6, True, both(bend((0, 0), (0.5, 40), (1.9, 40), (2.6, 0)), {"right_arm": [(0, REST), (0.5, (62, 6, 0)), (0.85, (48, 6, 0)), (1.1, (64, 6, 0)), (1.4, (44, 6, 0)), (1.55, (84, 6, 0)), (1.9, (84, 6, 0)), (2.6, REST)],
+                                                                                                                                                     "left_arm": [(0, REST), (0.5, (108, 16, 0)), (1.9, (108, 16, 0)), (2.6, REST)], "head": [(0, REST), (0.5, (22, 0, 0)), (1.9, (22, 0, 0)), (2.6, REST)]})),
+    "incoccia": ("works the semolina in the bowl, round and round", 1.4, False, {"right_arm": [(0, (52, 30, 0)), (0.35, (64, 16, 0)), (0.7, (52, 2, 0)), (1.05, (40, 16, 0)), (1.4, (52, 30, 0))], "left_arm": [(0, (54, -26, 0))], "head": [(0, (-26, 4, 0)), (0.7, (-26, -4, 0)), (1.4, (-26, 4, 0))]}),
+    # ---- under the vara, before it
+    "asta_destra": ("walks under the pole of a vara, on the right shoulder, a hand on the back of who is before", 2, False, {"right_arm": [(0, (168, 0, 10)), (1, (172, 0, 10)), (2, (168, 0, 10))], "left_arm": [(0, (64, 8, 0)), (1, (60, 8, 0)), (2, (64, 8, 0))], "head": [(0, (-12, -4, -13)), (1, (-9, -4, -13)), (2, (-12, -4, -13))]}),
+    "asta_sinistra": ("walks under the pole of a vara, on the left shoulder, a hand on the back of who is before", 2, False, {"left_arm": [(0, (168, 0, -10)), (1, (172, 0, -10)), (2, (168, 0, -10))], "right_arm": [(0, (64, -8, 0)), (1, (60, -8, 0)), (2, (64, -8, 0))], "head": [(0, (-12, 4, 13)), (1, (-9, 4, 13)), (2, (-12, 4, 13))]}),
+    "ciaccula": ("strikes the clapper once: the men know what it means", 1.2, True, {"right_arm": [(0, (40, 6, 0)), (0.3, (132, 10, 0)), (0.42, (66, 14, 0)), (0.5, (74, 14, 0)), (0.9, (66, 14, 0)), (1.2, (40, 6, 0))], "left_arm": [(0, (30, -10, 0)), (0.3, (70, -26, 0)), (0.9, (70, -26, 0)), (1.2, (30, -10, 0))], "head": [(0, REST), (0.3, (6, 0, 0)), (0.5, (-6, 0, 0)), (1.2, REST)]}),
+    "cero": ("carries a candle before the chest, slowly", 3, False, {"right_arm": [(0, (58, 16, 0)), (1.5, (60, 16, 0)), (3, (58, 16, 0))], "left_arm": [(0, (46, -30, 0)), (1.5, (48, -30, 0)), (3, (46, -30, 0))], "head": [(0, (-10, 0, 0)), (1.5, (-7, 0, 0)), (3, (-10, 0, 0))]}),
+    "stendardo": ("carries the pole of a banner upright, with both hands", 3, False, {"right_arm": [(0, (78, 20, 0)), (1.5, (76, 20, 0)), (3, (78, 20, 0))], "left_arm": [(0, (44, -32, 0)), (1.5, (42, -32, 0)), (3, (44, -32, 0))], "head": [(0, (2, 0, 0))]}),
+    "tamburo": ("beats the drum at the waist, a stroke with each hand", 1, False, {"right_arm": [(0, (44, 10, 0)), (0.2, (70, 10, 0)), (0.3, (42, 10, 0)), (1, (44, 10, 0))], "left_arm": [(0, (44, -10, 0)), (0.5, (44, -10, 0)), (0.7, (70, -10, 0)), (0.8, (42, -10, 0)), (1, (44, -10, 0))], "head": [(0, (-4, 0, 0))]}),
+}
+
+
+# the habits one keeps also when walking; the others wait until one stands still
+WALKING = ("chiacchiera", "mani_dietro", "applaude", "in_spalla", "sventola", "telefono", "tromba", "clarinetto", "grancassa", "porta", "asta_destra", "asta_sinistra", "cero", "stendardo", "tamburo")
+# the habits that leave the hands free to talk
+FREE = ("mani_dietro", "braccia_conserte", "ginocchia")
+
+
+def figure():
+    return {"size": (W, H), "bones": BONES, "boxes": BOXES, "clips": {name: (length, keys) for name, (_, length, _, keys) in GESTI.items()}, "once": {name for name, g in GESTI.items() if g[2]}}
+
+
+MESH_DOC = """The body of the citizens as the Blockbench MCP exports it from art/blockbench/personaggi/cittadino.bbmodel: the player's parts with
+their names, and what one citizen has and another has not. Written by tools/gen_cittadino.py: change it there."""
+CLIPS_DOC = """The gestures of the citizens as they are in art/blockbench/personaggi/cittadino.bbmodel: a clip each, on the player's shape.
+Written by tools/gen_cittadino.py: change them there."""
+
+
+def enum():
+    """The gestures for the server: their names, how long they last, how they are done."""
+    def how(name, once):
+        return "Come.ONCE" if once else "Come.WALKING" if name in WALKING and name not in FREE else "Come.FREE_WALKING" if name in WALKING else "Come.FREE" if name in FREE else "Come.STILL"
+    rows = ["\t/** %s */\n\t%s(%d, %s)" % (what[0].upper() + what[1:] + ("" if what.endswith("?") else "."), name.upper(), round(length * 20), how(name, once)) for name, (what, length, once, _) in GESTI.items()]
+    return '''package it.trapanimafia.residents.model;
+
+/**
+ * What a citizen does with the hands and the head: done once, or kept up until told otherwise. The clips are in the client
+ * (GestiClips), from the Blockbench project of the citizen; written by tools/gen_cittadino.py: change them there.
+ */
+public enum Gesto {
+%s;
+
+	/** How a gesture is done. */
+	private enum Come {
+		/** Once, and it is over. */
+		ONCE,
+		/** Kept up, standing still or sitting. */
+		STILL,
+		/** Kept up, walking too. */
+		WALKING,
+		/** Kept up standing still, and the hands leave it to talk. */
+		FREE,
+		/** Kept up walking too, and the hands leave it to talk. */
+		FREE_WALKING
+	}
+
+	private static final Gesto[] ALL = values();
+
+	private final int ticks;
+	private final Come how;
+
+	Gesto(int ticks, Come how) {
+		this.ticks = ticks;
+		this.how = how;
+	}
+
+	/** How long it lasts, or how long one round of it does, in ticks. */
+	public int ticks() {
+		return ticks;
+	}
+
+	/** Whether it is done once and is over, and not kept up. */
+	public boolean once() {
+		return how == Come.ONCE;
+	}
+
+	/** Whether one keeps it up walking too. */
+	public boolean walking() {
+		return how == Come.WALKING || how == Come.FREE_WALKING;
+	}
+
+	/** Whether the hands leave it when one has something to say. */
+	public boolean free() {
+		return how == Come.FREE || how == Come.FREE_WALKING;
+	}
+
+	/** The gesture with that number, or null. */
+	public static Gesto byNumber(int number) {
+		return number < 0 || number >= ALL.length ? null : ALL[number];
+	}
+}
+''' % ",\n".join(rows)
+
+
+def clip_map():
+    """The clips by gesture, for the model."""
+    return ("\t/** The clip of a gesture. */\n\tpublic static AnimationDefinition of(Gesto gesture) {\n\t\treturn switch (gesture) {\n"
+            + "\n".join("\t\t\tcase %s -> GESTO_%s;" % (name.upper(), name.upper()) for name in GESTI) + "\n\t\t};\n\t}\n")
+
+
+if __name__ == "__main__":
+    mcp = Mcp()
+    try:
+        skin = Image.open(SKIN).convert("RGBA")
+        body = figure()
+        code = entita_bb.build(mcp, "personaggi", "cittadino", body, [("cittadino", skin)], "CittadinoModel")
+        with open(MESH, "w", encoding="utf-8", newline="\n") as f:
+            f.write(entita_bb.shape("it.trapanimafia.residents.client", "CittadinoMesh", MESH_DOC, entita_bb.geometry("create", code)))
+        java = entita_bb.java("it.trapanimafia.residents.client", "GestiClips", CLIPS_DOC, entita_bb.clips("GESTO", body) + "\n" + clip_map(), layers=False)
+        with open(JAVA, "w", encoding="utf-8", newline="\n") as f:
+            f.write(java.replace("\nimport net.minecraft", "\nimport it.trapanimafia.residents.model.Gesto;\nimport net.minecraft", 1))
+        with open(ENUM, "w", encoding="utf-8", newline="\n") as f:
+            f.write(enum())
+        print(len(GESTI), "gestures:", JAVA)
+        if len(sys.argv) > 1:
+            names = [n for n in sys.argv[2:] if n in GESTI] or list(GESTI)
+            entita_bb.sheet(mcp, sys.argv[1], [("personaggi/cittadino", n, round(GESTI[n][1] * t, 2), v) for n in names for t, v in ((0.35, "three-quarter"), (0.6, "left"))], size=260, cols=12)
+    finally:
+        mcp.close()

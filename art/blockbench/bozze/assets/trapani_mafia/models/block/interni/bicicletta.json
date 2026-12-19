@@ -1,0 +1,120 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "0": "trapani_mafia:block/arredi/cose",
+  "particle": "trapani_mafia:block/arredi/cose"
+ },
+ "elements": [
+  {
+   "name": "bicicletta",
+   "from": [
+    0,
+    0,
+    12.6
+   ],
+   "to": [
+    32,
+    20,
+    12.6
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      8.0,
+      4.0,
+      16.0,
+      9.0
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      16.0,
+      4.0,
+      8.0,
+      9.0
+     ],
+     "texture": "#0"
+    }
+   },
+   "rotation": {
+    "origin": [
+     16,
+     0,
+     12.6
+    ],
+    "axis": "x",
+    "angle": 8
+   }
+  },
+  {
+   "name": "manubrio",
+   "from": [
+    20,
+    18,
+    10
+   ],
+   "to": [
+    24,
+    18.8,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.0,
+      12.0,
+      8.0,
+      16.0
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      4.0,
+      12.0,
+      8.0,
+      16.0
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      4.0,
+      12.0,
+      8.0,
+      16.0
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      4.0,
+      12.0,
+      8.0,
+      16.0
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      4.0,
+      12.0,
+      8.0,
+      16.0
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      4.0,
+      12.0,
+      8.0,
+      16.0
+     ],
+     "texture": "#0"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/arco_rua.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/rua_nova",
+    "particle": "trapani_mafia:block/arredi/rua_nova"
+  },
+  "elements": [
+    {
+      "name": "sedile_a",
+      "from": [
+        0.0,
+        0.0,
+        -5.0
+      ],
+      "to": [
+        5.6,
+        7.0,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.4,
+            0,
+            6.96,
+            0.875
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6.4,
+            0,
+            6.9,
+            0.875
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6.4,
+            0,
+            6.9,
+            0.875
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6.4,
+            0,
+            6.96,
+            0.625
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            6.4,
+            0,
+            6.96,
+            0.625
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "sedile_alto_a",
+      "from": [
+        0.0,
+        7.0,
+        -3.2
+      ],
+      "to": [
+        5.6,
+        11.0,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.4,
+            0,
+            6.96,
+            0.5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6.4,
+            0,
+            6.72,
+            0.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6.4,
+            0,
+            6.72,
+            0.5
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6.4,
+            0,
+            6.96,
+            0.4
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            6.4,
+            0,
+            6.96,
+            0.4
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

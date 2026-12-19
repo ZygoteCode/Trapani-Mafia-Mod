@@ -1,0 +1,138 @@
+package it.trapanimafia.vehicles;
+
+import it.trapanimafia.vehicles.net.TaxiPayloads;
+import net.minecraft.commands.arguments.StringArgument;
+import it.trapanimafia.core.TrapaniCommands;
+import it.trapanimafia.core.TrapaniIds;
+import it.trapanimafia.core.TrapaniItems;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+
+import java.util.EnumMap;
+import java.util.Locale;
+import java.util.Map;
+
+/**
+ * Drivable vehicles: motorino (scooter), utilitaria (small car) and motocarro (the three-wheeled van of Sicilian
+ * streets). Keys are sold by the real car and bicycle dealers of Trapani (see the economy catalogue).
+ */
+public final class VehiclesFeature implements ModInitializer {
+	private static final Map<VehicleType, EntityType<VehicleEntity>> TYPES = new EnumMap<>(VehicleType.class);
+	private static final Map<VehicleType, Item> KEYS = new EnumMap<>(VehicleType.class);
+
+	static {
+		for (VehicleType kind : VehicleType.values()) {
+			ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id(kind.id()));
+			EntityType.Builder<VehicleEntity> builder = EntityType.Builder.<VehicleEntity>of((type, level) -> new VehicleEntity(type, level, kind),
+					MobCategory.MISC).noLootTable().sized(kind.width(), kind.height()).clientTrackingRange(10);
+			TYPES.put(kind, Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key)));
+		}
+	}
+
+	public static EntityType<VehicleEntity> type(VehicleType kind) {
+		return TYPES.get(kind);
+	}
+
+	public static Item key(VehicleType kind) {
+		return KEYS.get(kind);
+	}
+
+	@Override
+	public void onInitialize() {
+		for (VehicleType kind : VehicleType.values()) {
+			FabricDefaultAttributeRegistry.register(TYPES.get(kind), VehicleEntity.attributes());
+			if (kind.ownable()) {
+				KEYS.put(kind, TrapaniItems.register("chiavi_" + kind.id(), p -> new VehicleKeyItem(p, kind), new Item.Properties().stacksTo(1)));
+			}
+		}
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_LEVEL_TICK.register(level -> {
+			if (level.dimension() == it.trapanimafia.world.TrapaniWorld.LEVEL) {
+				TrafficDirector.get().tick(level);
+				TaxiService.tick(level);
+				LineBuses.get().tick(level);
+				if (level.getGameTime() % 20 == 13) {
+					TrafficLights.tick(level);
+				}
+				if (level.getGameTime() % 40 == 31) {
+					ParkedCars.get().tick(level);
+				}
+				if (level.getGameTime() % 40 == 5) {
+					Soste.tick(level);
+				}
+				if (level.getGameTime() % 20 == 9) {
+					for (net.minecraft.server.level.ServerPlayer p : level.players()) {
+						if (TaxiService.phase(p.getUUID()) != null) {
+							sendTaxiView(p);
+						}
+					}
+				}
+			}
+		});
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPING.register(s -> {
+			TrafficDirector.get().clear();
+			ParkedCars.get().clear();
+			Soste.clear();
+			TaxiService.clear();
+			TrafficLights.clear();
+			LineBuses.get().clear();
+		});
+		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> TaxiService.forget(handler.player.getUUID()));
+		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.serverboundPlay().register(TaxiPayloads.Request.TYPE, TaxiPayloads.Request.CODEC);
+		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay().register(TaxiPayloads.View.TYPE, TaxiPayloads.View.CODEC);
+		net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(TaxiPayloads.Request.TYPE, (payload, context) -> {
+			net.minecraft.server.level.ServerPlayer p = context.player();
+			switch (payload.action()) {
+				case "chiama" -> TaxiService.call(p, payload.id());
+				case "annulla" -> TaxiService.cancel(p);
+				default -> {
+				}
+			}
+			sendTaxiView(p);
+		});
+		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("veicolo").requires(TrapaniCommands.ADMIN)
+				.then(Commands.argument("tipo", StringArgument.word()).executes(c -> {
+					ServerPlayer p = c.getSource().getPlayerOrException();
+					String id = StringArgument.getString(c, "tipo").toUpperCase(Locale.ROOT);
+					VehicleType kind;
+					try {
+						kind = VehicleType.valueOf(id);
+					} catch (IllegalArgumentException e) {
+						c.getSource().sendFailure(Component.translatable("trapani_mafia.vehicle.unknown"));
+						return 0;
+					}
+					if (!kind.ownable()) {
+						c.getSource().sendFailure(Component.translatable("trapani_mafia.vehicle.unknown"));
+						return 0;
+					}
+					p.getInventory().add(new ItemStack(KEYS.get(kind)));
+					c.getSource().sendSuccess(() -> Component.translatable("trapani_mafia.vehicle.given", Component.translatable(kind.nameKey())), true);
+					return 1;
+				}))));
+	}
+
+	/** What the "Taxi" app shows to a player. */
+	public static void sendTaxiView(net.minecraft.server.level.ServerPlayer p) {
+		java.util.UUID id = p.getUUID();
+		TaxiService.Phase phase = TaxiService.phase(id);
+		TaxiService.Destination d = TaxiService.destinationOf(id);
+		VehicleEntity taxi = TaxiService.taxiOf(id);
+		java.util.List<TaxiPayloads.Option> options = new java.util.ArrayList<>();
+		for (TaxiService.Destination dest : TaxiService.destinations(p)) {
+			options.add(new TaxiPayloads.Option(dest.id(), dest.label(), TaxiService.estimate(p.getX(), p.getZ(), dest)));
+		}
+		net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(p, new TaxiPayloads.View(
+				phase == null ? "none" : phase.name().toLowerCase(java.util.Locale.ROOT), d == null ? "" : d.label(),
+				TaxiService.meter(id), taxi == null ? 0 : (int) Math.round(taxi.distanceTo(p)), options));
+	}
+}

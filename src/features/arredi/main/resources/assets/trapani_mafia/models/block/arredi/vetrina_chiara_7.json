@@ -1,0 +1,45 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/vetrina_chiara.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/palazzo_chiaro",
+    "particle": "trapani_mafia:block/arredi/palazzo_chiaro"
+  },
+  "elements": [
+    {
+      "name": "vetrina_1",
+      "from": [
+        -5.0,
+        -4.0,
+        4.0
+      ],
+      "to": [
+        21.0,
+        24.0,
+        4.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            10,
+            3.25,
+            13
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            10,
+            3.25,
+            13
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

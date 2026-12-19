@@ -1,0 +1,371 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/interni/letto_ferro.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/letto_crema",
+    "1": "trapani_mafia:block/arredi/letto_ferro",
+    "particle": "trapani_mafia:block/arredi/letto_crema"
+  },
+  "elements": [
+    {
+      "name": "materasso",
+      "from": [
+        -7.0,
+        1.6,
+        -6.65
+      ],
+      "to": [
+        23.0,
+        6.4,
+        22.95
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            10,
+            8,
+            12
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            8,
+            8,
+            10
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            8,
+            10
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            8,
+            0,
+            0
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "cuscino_0",
+      "from": [
+        -5.6,
+        6.2,
+        15.55
+      ],
+      "to": [
+        7.0,
+        8.4,
+        22.35
+      ],
+      "rotation": {
+        "angle": 6,
+        "axis": "x",
+        "origin": [
+          8.0,
+          6.4,
+          21.95
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            8,
+            13,
+            10
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            11,
+            8,
+            13,
+            10
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            11,
+            8,
+            13,
+            10
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            8,
+            11,
+            10
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "cuscino_1",
+      "from": [
+        9.0,
+        6.2,
+        15.55
+      ],
+      "to": [
+        21.6,
+        8.4,
+        22.35
+      ],
+      "rotation": {
+        "angle": 6,
+        "axis": "x",
+        "origin": [
+          8.0,
+          6.4,
+          21.95
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            8,
+            13,
+            10
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            11,
+            8,
+            13,
+            10
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            11,
+            8,
+            13,
+            10
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            8,
+            11,
+            10
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "testiera",
+      "from": [
+        -8.0,
+        -3.0,
+        23.25
+      ],
+      "to": [
+        24.0,
+        19.0,
+        23.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            8,
+            11
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            0,
+            11
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "pediera",
+      "from": [
+        -8.0,
+        -3.0,
+        -7.25
+      ],
+      "to": [
+        24.0,
+        11.0,
+        -7.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            16,
+            7
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            16,
+            0,
+            8,
+            7
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "sponda_ovest",
+      "from": [
+        -7.7,
+        1.0,
+        -7.05
+      ],
+      "to": [
+        -7.0,
+        2.0,
+        22.95
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            12,
+            4,
+            16
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            12,
+            4,
+            16
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            12,
+            4,
+            16
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            0,
+            12,
+            4,
+            16
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "sponda_est",
+      "from": [
+        23.0,
+        1.0,
+        -7.05
+      ],
+      "to": [
+        23.7,
+        2.0,
+        22.95
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            12,
+            4,
+            16
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            12,
+            4,
+            16
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            12,
+            4,
+            16
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            0,
+            12,
+            4,
+            16
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.391,
+        0.391,
+        0.391
+      ]
+    }
+  }
+}

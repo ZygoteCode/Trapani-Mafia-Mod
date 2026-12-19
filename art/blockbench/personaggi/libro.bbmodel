@@ -1,0 +1,478 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "libro",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 32,
+		"height": 32
+	},
+	"elements": [
+		{
+			"uuid": "195b3a19-35ea-4916-9967-4e9db0bd0c60",
+			"name": "pagine",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				4.8,
+				0.4,
+				6.2
+			],
+			"to": [
+				10.8,
+				8.4,
+				7.8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						6,
+						8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						12,
+						0,
+						13.6,
+						8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						6,
+						0,
+						12,
+						8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						14,
+						0,
+						15.6,
+						8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						8,
+						6,
+						9.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						6,
+						8,
+						12,
+						9.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "15930ca0-3cea-42f5-9086-466dd9e9a1bc",
+			"name": "copertina_0",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				4.4,
+				0,
+				5.8
+			],
+			"to": [
+				11.2,
+				8.8,
+				6.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						10,
+						6.8,
+						18.8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						14,
+						10,
+						14.4,
+						18.8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						7,
+						10,
+						13.8,
+						18.8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						15,
+						10,
+						15.4,
+						18.8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						12,
+						8,
+						18.8,
+						8.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						19,
+						8,
+						25.8,
+						8.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "ad85a289-f6f6-4b08-93b2-2ca8b67396c6",
+			"name": "copertina_1",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				4.4,
+				0,
+				7.8
+			],
+			"to": [
+				11.2,
+				8.8,
+				8.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						16,
+						10,
+						22.8,
+						18.8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						30,
+						10,
+						30.4,
+						18.8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						23,
+						10,
+						29.8,
+						18.8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						31,
+						10,
+						31.4,
+						18.8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						19,
+						6.8,
+						19.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						7,
+						19,
+						13.8,
+						19.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "49e6bbe4-44de-46ba-a9fc-6d6b01b0536c",
+			"name": "dorso",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				10.8,
+				0,
+				6
+			],
+			"to": [
+				11.3,
+				8.8,
+				8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						20,
+						0.5,
+						28.8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						2,
+						20,
+						4,
+						28.8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						1,
+						20,
+						1.5,
+						28.8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						4,
+						20,
+						6,
+						28.8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						26,
+						8,
+						26.5,
+						10
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						27,
+						8,
+						27.5,
+						10
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "6c0c5c34-8e65-4125-a522-fd81d431ad28",
+			"name": "segnalibro",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 4,
+			"type": "cube",
+			"from": [
+				7,
+				-1.4,
+				7
+			],
+			"to": [
+				7.8,
+				0.6,
+				7.1
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						28,
+						8,
+						28.8,
+						10
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						30,
+						8,
+						30.1,
+						10
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						29,
+						8,
+						29.8,
+						10
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						31,
+						8,
+						31.1,
+						10
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						14,
+						19,
+						14.8,
+						19.1
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						15,
+						19,
+						15.8,
+						19.1
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"195b3a19-35ea-4916-9967-4e9db0bd0c60",
+		"15930ca0-3cea-42f5-9086-466dd9e9a1bc",
+		"ad85a289-f6f6-4b08-93b2-2ca8b67396c6",
+		"49e6bbe4-44de-46ba-a9fc-6d6b01b0536c",
+		"6c0c5c34-8e65-4125-a522-fd81d431ad28"
+	],
+	"textures": [
+		{
+			"uuid": "21170f26-45fa-4128-9f4a-2fc1a4b90a79",
+			"name": "libro.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADYUlEQVR4nO1VS47UMBB9dufX3bPmI6ERI3YgzU3YcxCWLNkgcQFuwU2QkEZsQCBAXGA66SRObPTKduJuZoEI02ywFCWxy1XvVb2yVbf75uq6gXOA1grr9Rp936Premy3GxhjUFUl+t7Id1mWaJo99j/eoixy3L18rrBgZG3bY7NZQyklQRh8HEesVhpt22K72WAcLbTW0HqFYRhkbbspYYYRS4cmawYnY6WAYRjl3zmH9bpC3TTCnHO0tdbJRgY35q8A0LCjhRkGcW7tiKLIoZRGXe+R57mwb5pGNnCNc6N1KPJsOQBjDKyz0EphtVqJcwJh3cuyCHroJCPMQgTirMNo7WIAGdkZM6CqKjhnJVCeZ1ISAuI6S8HgbduJCGnD4A5qeQbyPBdh0SmBFEWB3Y5d4WS+KksAXiOWQZ2TrCgoVEW+HIAdWfMCdV0LO3YAWRMYM9AbI91AjXDOt6vGZlNgGJeLUH1/98rlkmoF6nulFXZNB/6cbUvUTYeiyCToft/j6bM3kx44+M01vq+b/TQva2TIf+ewXVfY7Vu8vH8HvbM4IzlrkdHAwWHfGunt3oyibrZZ11MbBZqmgyJA5/D+05c/Kvzlo4eO+wutELu31Brq8cW5UwGtvJnjhMExS0mbogL8m3PCFAB7ws/Dt3T4T33Eb84z63qiQ0dJAPES66R4APmW8xn1drEUtLTBqbf188xuLEn0EYXswQNaGASHgohMAyO+5zWPnpxSoAegI5BEH2kmU0Lx0dFYxIL5O2V04OwoQHSegkn/ZS5mKsnIVBYVJ6Ru4WQ7DiL/0fEcIGybbJilqCf6ks6afNFGXM9lQiiBpM7OIuFKZDClNtSV75tK4G2CTmZZJTrwl5kH4glxZ5Y64I5YQx7LNwU4Lkma0hg6Tf90FgT/x92UxbqIQoNBGuiYaZqVFIBfZ1DPUrIZ5lLwsWQqANHRkdQviO+AccLvmF3a47OPxFjmvb1P/+F5wCEnYUxLRDVdvW03M0wExz2vH9zD1fUOLz58XHQlqicX5y7t3ejt6vPX5Xftbww9CSJFdZDHWwag0mBTBxyfXbc3sqnmQYSnDC4Afjk2D8792x86tl8MLN8nzIKOB5BAiMfyKQHocIFI0HDXn7QL3MHF4stwWhn+H/i34ycRNV/6tmqwBAAAAABJRU5ErkJggg==",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/libro.png",
+			"width": 32,
+			"height": 32,
+			"uv_width": 32,
+			"uv_height": 32,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

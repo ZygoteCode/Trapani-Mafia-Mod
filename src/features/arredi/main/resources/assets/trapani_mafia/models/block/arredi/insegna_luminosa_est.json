@@ -1,0 +1,72 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/strada/insegna_luminosa.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/insegna_luminosa_bianca",
+    "particle": "trapani_mafia:block/arredi/insegna_luminosa_bianca"
+  },
+  "elements": [
+    {
+      "name": "est_testata",
+      "from": [
+        15,
+        1.4,
+        12.3
+      ],
+      "to": [
+        16,
+        14.6,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            8.5,
+            6.6
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            9.85,
+            6.6
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            9.85,
+            6.6
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            8.5,
+            1.85
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            0,
+            8.5,
+            1.85
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

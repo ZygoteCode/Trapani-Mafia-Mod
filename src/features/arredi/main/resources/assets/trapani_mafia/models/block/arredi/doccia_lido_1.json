@@ -1,0 +1,141 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/spiaggia/doccia_lido.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/lido",
+    "particle": "trapani_mafia:block/arredi/lido"
+  },
+  "elements": [
+    {
+      "name": "palo",
+      "from": [
+        7.2,
+        -15.0,
+        11.0
+      ],
+      "to": [
+        8.8,
+        22.0,
+        12.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            8.2,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            8.2,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            8.2,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            8.2,
+            4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            8.2,
+            0.4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "rubinetto",
+      "from": [
+        6.4,
+        1.0,
+        10.0
+      ],
+      "to": [
+        9.6,
+        2.6,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14,
+            0,
+            14.4,
+            0.4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            14,
+            0,
+            14.125,
+            0.4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            14,
+            0,
+            14.4,
+            0.4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            14,
+            0,
+            14.125,
+            0.4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            14,
+            0,
+            14.4,
+            0.25
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            14,
+            0,
+            14.4,
+            0.25
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

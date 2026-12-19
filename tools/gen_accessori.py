@@ -1,0 +1,790 @@
+#!/usr/bin/env python3
+"""
+What the people of Trapani wear on their heads and hold in their hands (docs/studi/BLOCCHI_ARREDI_PERSONAGGI.md, section 5.4, A-03 ... A-28): painted
+and put together here box by box, made into projects, checked and exported by the Blockbench MCP (tools/oggetto_bb.py).
+
+    python -P -E tools/gen_accessori.py [name...]      projects (art/blockbench/personaggi), exports, textures of the mod
+    python -P -E tools/sync_personaggi.py              then brings the exports into the mod, with the displays of DISPLAY
+
+Hats are painted in pixels of the head, eight across, with the neck at 0 and the crown at 8: the game draws what is worn on the head so that such a
+pixel is 1.6 units of the model. What is held stands upright in the model with the grip at about (8, 2.5, 7): while the arm hangs down the game
+turns it forward. No badge, no brand, no weapon.
+"""
+import math
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from blockbench_mcp import ROOT, Mcp  # noqa: E402
+from entita_bb import drawn, hexc, mix, plain, shade  # noqa: E402
+from oggetto_bb import Thing  # noqa: E402
+
+ITEMS = os.path.join(ROOT, "src", "features", "personaggi", "main", "resources", "assets", "trapani_mafia", "textures", "item")
+MADE = {}
+
+
+def thing(function):
+    MADE[function.__name__] = function
+    return function
+
+
+def hat(name, seed, big=1.0, sheet=64):
+    return Thing(name, seed, sheet, 1.6 * big, (8, 1.6, 8))
+
+
+def disc(radius, colour, rim=None, middle=(0.0, 0.0)):
+    """A round of a colour on the sides that are seen from above and below (or from the front, for a disc that stands)."""
+    def paint(side, i, j, w, h):
+        x, y = i + 0.5 - w / 2 - middle[0], j + 0.5 - h / 2 - middle[1]
+        r = math.hypot(x, y)
+        if r > radius:
+            return None
+        return rim if rim and r > radius - 1 else colour(side, i, j, w, h) if callable(colour) else shade(colour, 0.82 if side == "down" else 1.0)
+    return paint
+
+
+def grain(colour, dark, along="j"):
+    """Wood: lines along it."""
+    c, d = hexc(colour), hexc(dark)
+    return lambda side, i, j, w, h: shade(d if (i if along == "j" else j) % 3 == 1 else c, {"up": 1.06, "down": 0.8, "right": 0.93, "left": 0.93}.get(side, 1.0))
+
+
+GOLD, STEEL, BRASS, LEATHER, PAPER, BLACK = "#E0B548", "#B9C0C6", "#D9A93C", "#7A4E2C", "#F2EDDD", "#26272B"
+
+# ---------------------------------------------------------------- on the head
+
+
+@thing
+def cappello_paglia():
+    t = hat("cappello_paglia", 2103)
+    straw, dark, band = hexc("#E2C88A"), hexc("#C7A862"), hexc("#7E3B2E")
+    weave = lambda side, i, j, w, h: shade(straw if (i + j) % 2 else dark, {"down": 0.78, "right": 0.94, "left": 0.94}.get(side, 1.0))  # noqa: E731
+    t.box("tesa", (-7, 6.1, -7), (14, 0.7, 14), lambda side, i, j, w, h: disc(7.3, weave)(side, i, j, w, h) if side in ("up", "down") else (dark if 2 < i < 11 else None))
+    t.box("cupola", (-4.5, 6.8, -4.5), (9, 2.6, 9), lambda side, i, j, w, h: band if side not in ("up", "down") and j == h - 1 else weave(side, i, j, w, h), swell=0.2)
+    t.box("cima", (-3.5, 9.4, -3.5), (7, 0.8, 7), weave)
+    return t
+
+
+def cap(name, seed, top, band, visor="#1B1C20", button=None, piping=None, big=1.0, crown=10):
+    """A peaked cap: the band round the head, the flat crown wider than it, the visor; no badge on it."""
+    t = hat(name, seed, big)
+    top, band, visor = hexc(top), hexc(band), hexc(visor)
+    t.box("fascia", (-4, 5.9, -4), (8, 2, 8), lambda side, i, j, w, h: None if side in ("up", "down") else hexc(button) if button and side in ("right", "left") and (i, j) == (6, 1) else band, swell=0.85)
+    half = crown / 2
+    t.box("piatto", (-half, 7.9, -half + 0.2), (crown, 1.6, crown), lambda side, i, j, w, h: hexc(piping) if piping and side not in ("up", "down") and j == h - 1 else (shade(top, 1.05 if (i + j) % 5 else 1.0) if side == "up" else shade(top, 0.72 if side == "down" else 0.93)), turn=(-4, 0, 0, (0, 8, 0)))
+    t.box("punta", (-half + 1.5, 9.3, -half + 0.6), (crown - 3, 0.8, crown - 3.6), lambda side, i, j, w, h: shade(top, 1.04), turn=(-9, 0, 0, (0, 9, 0)))
+    t.box("visiera", (-3.6, 5.5, -6.9), (7.2, 0.5, 2.7), lambda side, i, j, w, h: shade(visor, 1.9) if side == "up" and j == h - 1 and 1 < i < w - 2 else visor, turn=(14, 0, 0, (0, 5.8, -4.4)))
+    return t
+
+
+@thing
+def berretto_vigile():
+    return cap("berretto_vigile", 2104, "#EDEDE8", "#23324F", button="#C9CCD0")
+
+
+@thing
+def berretto_carabiniere():
+    return cap("berretto_carabiniere", 2105, "#23253A", "#1A1B2A", button="#C9CCD0", piping="#A3262A")
+
+
+@thing
+def berretto_polizia():
+    return cap("berretto_polizia", 2106, "#2A3658", "#8FB4DA", button="#C9CCD0")
+
+
+@thing
+def berretto_finanza():
+    return cap("berretto_finanza", 2107, "#5C6656", "#C9A646", button="#C9CCD0")
+
+
+@thing
+def berretto_marina():
+    return cap("berretto_marina", 2161, "#F2F1EC", "#1E2338", button=GOLD)
+
+
+@thing
+def berretto_banda():
+    return cap("berretto_banda", 2108, "#26427E", "#D4AC48", button="#F0D890", piping="#D4AC48")
+
+
+@thing
+def cappello_capitano():
+    """The captain's cap of Capitan Fofo': two sizes too large for him."""
+    t = cap("cappello_capitano", 2109, "#F0F0EA", "#20304E", button=GOLD, big=1.18, crown=11)
+    t.box("cordone", (-3.6, 6.1, -5.15), (7.2, 0.7, 0.5), lambda side, i, j, w, h: hexc(GOLD) if i % 2 else hexc("#B98C2E"))
+    t.box("ancora", (-1, 7.1, -5.2), (2, 1.6, 0.4), drawn({"o": GOLD}, front=["oo", "oo"], every=GOLD))
+    return t
+
+
+@thing
+def elmetto_cantiere():
+    """A builder's helmet that has never been scratched."""
+    t = hat("elmetto_cantiere", 2110)
+    yellow, light, dark = hexc("#F2C230"), hexc("#FFE27A"), hexc("#C99A1E")
+    shell = lambda side, i, j, w, h: light if side == "up" and (i, j) in ((2, h - 3), (3, h - 3), (2, h - 4)) or side == "front" and (i, j) == (2, 0) else shade(yellow, {"down": 0.6, "right": 0.92, "left": 0.92, "back": 0.9}.get(side, 1.0))  # noqa: E731
+    t.box("calotta", (-4.5, 6, -4.5), (9, 2.6, 9), shell, swell=0.25)
+    t.box("cupola", (-3.7, 8.5, -3.7), (7.4, 1.4, 7.4), shell)
+    t.box("costa", (-0.8, 8.2, -4.6), (1.6, 2.2, 9.2), plain("#F8D24A"))
+    for k, x in enumerate((-2.9, 1.9)):
+        t.box("costa_%d" % k, (x, 8.2, -4), (1, 2, 8), plain("#EAB626"))
+    t.box("tesa", (-4.9, 5.6, -5), (9.8, 0.6, 10), lambda side, i, j, w, h: shade(dark, 0.7) if side == "down" else dark)
+    t.box("visiera", (-3.6, 5.4, -7), (7.2, 0.6, 2.4), plain("#F2C230"), turn=(8, 0, 0, (0, 5.7, -4.8)))
+    return t
+
+
+@thing
+def berretto_lana():
+    t = hat("berretto_lana", 2111)
+    wool, dark = hexc("#2E4A6E"), hexc("#22385A")
+    knit = lambda side, i, j, w, h: shade(wool if i % 2 else dark, {"up": 1.06}.get(side, 1.0))  # noqa: E731
+    t.box("calza", (-4, 6.6, -4), (8, 2.6, 8), knit, swell=0.9)
+    t.box("risvolto", (-4, 5.6, -4), (8, 1.6, 8), lambda side, i, j, w, h: None if side in ("up", "down") else shade(wool, 1.18 if i % 2 else 0.95), swell=1.25)
+    t.box("punta", (-2.5, 9.6, -2.5), (5, 1, 5), knit)
+    return t
+
+
+@thing
+def cappello_viaggio():
+    """The hat of somebody who is always about to leave."""
+    t = hat("cappello_viaggio", 2112)
+    felt, band = hexc("#4A5468"), hexc("#1E2634")
+    soft = lambda side, i, j, w, h: shade(felt, {"down": 0.7, "right": 0.94, "left": 0.94, "back": 0.92}.get(side, 1.0) * (0.96 if (i + j) % 3 == 0 else 1))  # noqa: E731
+    t.box("tesa", (-6, 6.1, -6.4), (12, 0.6, 12.8), lambda side, i, j, w, h: disc(6.6, soft)(side, i, j, w, h) if side in ("up", "down") else (shade(felt, 0.85) if 2 < i < 9 else None))
+    t.box("cupola", (-4.2, 6.6, -4.2), (8.4, 2.6, 8.4), lambda side, i, j, w, h: band if side not in ("up", "down") and j == h - 1 else soft(side, i, j, w, h), swell=0.2)
+    t.box("piega_destra", (0.9, 9.1, -3.8), (3, 1, 7.6), soft)
+    t.box("piega_sinistra", (-3.9, 9.1, -3.8), (3, 1, 7.6), soft)
+    t.box("penna", (4.5, 7, -1), (0.5, 2.6, 1), plain("#C0603A"), turn=(12, 0, 0, (4.7, 7, -0.5)))
+    return t
+
+
+def baseball(name, seed, colour, front="#ECEAE2"):
+    t = hat(name, seed)
+    c = hexc(colour)
+    cloth = lambda side, i, j, w, h: hexc(front) if side == "front" and 1 < i < 6 else shade(c, {"up": 1.05, "right": 0.94, "left": 0.94, "back": 0.9}.get(side, 1.0))  # noqa: E731
+    t.box("calotta", (-4, 6.2, -4), (8, 2.4, 8), lambda side, i, j, w, h: None if side == "down" else cloth(side, i, j, w, h), swell=0.9)
+    t.box("cima", (-3, 8.9, -3), (6, 0.9, 6), plain(colour))
+    t.box("bottone", (-0.5, 9.7, -0.5), (1, 0.4, 1), plain(front))
+    t.box("visiera", (-3.4, 5.9, -7.9), (6.8, 0.5, 3.8), lambda side, i, j, w, h: None if side in ("up", "down") and j == h - 1 and i in (0, w - 1) else shade(c, 0.7 if side == "down" else 0.95), turn=(7, 0, 0, (0, 6, -4.6)))
+    return t
+
+
+@thing
+def cappellino_rosso():
+    return baseball("cappellino_rosso", 2113, "#B83A34")
+
+
+@thing
+def cappellino_blu():
+    return baseball("cappellino_blu", 2114, "#2F4E86", "#2F4E86")
+
+
+def headset(name, seed, cup, band, pad, big):
+    t = hat(name, seed, sheet=32)
+    for k, x in enumerate((4.1, -4.1 - big)):
+        t.box("padiglione_%d" % k, (x, 2.2, -1.9), (big, 4, 3.6), lambda side, i, j, w, h: shade(hexc(cup), 1.2) if side in ("right", "left") and (i, j) == (1, 1) else shade(hexc(cup), 0.9 if side in ("up", "down") else 1.0))
+        t.box("cuscinetto_%d" % k, (x - 0.5 if k == 0 else x + big - 0.1, 2.4, -1.7), (0.6, 3.6, 3.2), plain(pad))
+        t.box("braccio_%d" % k, (4.5 if k == 0 else -5.1, 5.8, -0.7), (0.6, 3.1, 1.2), plain(band))
+    t.box("archetto", (-5.1, 8.8, -0.8), (10.2, 0.7, 1.4), plain(band))
+    return t
+
+
+@thing
+def cuffie_antirumore():
+    return headset("cuffie_antirumore", 2115, "#8E979E", "#2B2E33", "#1F2124", 2.2)
+
+
+@thing
+def cuffie_musica():
+    return headset("cuffie_musica", 2116, "#E06A5A", "#F0EEE8", "#33343A", 1.3)
+
+
+# ---------------------------------------------------------------- in the hand
+
+
+@thing
+def paletta_vigile():
+    t = Thing("paletta_vigile", 2120, 32)
+    red, white = hexc("#C4302B"), hexc("#F4F3EE")
+    t.box("manico", (7.2, -1, 6.2), (1.6, 9, 1.6), lambda side, i, j, w, h: hexc("#2B2E33") if j > 4 else white)
+    ring = lambda side, i, j, w, h: disc(4.1, lambda s, a, b, c, d: white if math.hypot(a - 3.5, b - 3.5) < 2 else red)(side, i, j, w, h) if side in ("front", "back") else None  # noqa: E731
+    t.box("disco", (4, 7.4, 6.8), (8, 8, 0.4), ring)
+    return t
+
+
+@thing
+def macchina_fotografica():
+    t = Thing("macchina_fotografica", 2121, 64)
+    black, grey = hexc("#2A2B30"), hexc("#A9AEB4")
+    t.box("corpo", (3.5, 0.6, 5.6), (9, 5.4, 3.2), lambda side, i, j, w, h: grey if side not in ("up", "down") and j == 0 or side == "up" else hexc("#3E4046") if (i + j) % 2 else black)
+    t.box("mirino", (6.2, 6, 5.8), (3.6, 1.6, 2.8), plain("#2A2B30"))
+    t.box("obiettivo", (6, 1.2, 2.8), (4, 4, 2.8), lambda side, i, j, w, h: hexc("#5F86B8") if side == "front" and 0 < i < 3 and 0 < j < 3 else hexc("#1C1D21") if side == "front" else shade(black, 1.4 if (i + j) % 2 else 1.0))
+    t.box("lampo", (10, 4.2, 5.2), (1.8, 1.2, 0.5), plain("#F6F2D8"))
+    t.box("scatto", (11, 6, 6.4), (1, 0.6, 1), plain("#C4302B"))
+    t.box("tracolla", (3.2, -4, 7.2), (9.6, 6, 0), drawn({"k": "#3A2E28"}, front=["k........k", "k........k", ".k......k.", ".k......k.", "..k....k..", "...kkkk..."], back=["k........k", "k........k", ".k......k.", ".k......k.", "..k....k..", "...kkkk..."]))
+    return t
+
+
+@thing
+def taccuino():
+    t = Thing("taccuino", 2122, 32)
+    page = lambda side, i, j, w, h: hexc("#33415C") if side in ("front",) else (hexc("#9AA4B4") if j % 2 == 0 and 0 < i < w - 2 + (j // 2) % 2 and 1 < j else hexc(PAPER)) if side == "back" else hexc("#DAD4C2")  # noqa: E731
+    t.box("blocco", (4.6, 0.4, 6.6), (7, 9, 0.8), page)
+    t.box("spirale", (4.6, 9.2, 6.3), (7, 0.7, 1.4), lambda side, i, j, w, h: hexc("#8C9096") if i % 2 == 0 else None)
+    return t
+
+
+@thing
+def penna():
+    t = Thing("penna", 2123, 32)
+    t.box("fusto", (7.6, 0, 6.6), (0.9, 7, 0.9), lambda side, i, j, w, h: hexc("#2E5FA8") if j < 5 else hexc("#1E2024"))
+    t.box("punta", (7.8, -0.9, 6.8), (0.5, 0.9, 0.5), plain("#C9CCD0"))
+    return t
+
+
+@thing
+def carte_siciliane():
+    """Four cards held like a fan: coins, cups, swords, clubs, drawn anew and not copied from any maker."""
+    t = Thing("carte_siciliane", 2124, 64)
+    suits = (({"o": "#D9A92E", "r": "#B8342C"}, [".....", ".ooo.", ".oro.", ".ooo.", ".....", ".ooo.", ".oro.", ".ooo."]), ({"o": "#D9A92E", "r": "#B8342C"}, [".....", "ooooo", ".ooo.", "..o..", "..o..", ".ooo.", ".....", "..r.."]),
+             ({"o": "#4A78B8", "r": "#D9A92E"}, ["..o..", "..o..", "..o..", "..o..", ".rrr.", "..r..", "..r..", "....."]), ({"o": "#4E8A46", "r": "#8A5A34"}, ["..oo.", ".ooo.", ".oor.", "..r..", "..r..", "..rr.", "..r..", "....."]))
+    for k, (colours, rows) in enumerate(suits):
+        face = drawn(colours, back=rows)
+
+        def card(side, i, j, w, h, face=face):
+            if side == "back":
+                return face(side, w - 1 - i, j, w, h) if 0 <= j < 8 and i < 5 and face(side, w - 1 - i, j, w, h) else hexc("#F6F1E2")
+            return hexc("#F6F1E2") if side != "front" or i in (0, w - 1) or j in (0, h - 1) else hexc("#A8342E") if (i + j) % 2 else hexc("#D8C9A0")
+        t.box("carta_%d" % (k + 1), (5.5 + 0.2 * k, 1.5, 6.4 + 0.35 * k), (5, 8, 0.3), card, turn=(0, 0, 27 - 18 * k, (8, 0.5, 7)))
+    return t
+
+
+@thing
+def tromba():
+    t = Thing("tromba", 2125, 64)
+    brass, dark, light = hexc(BRASS), hexc("#A87A22"), hexc("#FFE9A0")
+    tube = lambda side, i, j, w, h: light if side == "up" else shade(brass, 0.8) if side == "down" else dark if (i + j) % 6 == 5 else brass  # noqa: E731
+    t.box("bocchino", (7.2, 3.8, 13.4), (1.6, 1.6, 1.4), plain("#E9D9A0"))
+    t.box("canna", (7.5, 4.1, -4), (1, 1, 17.4), tube)
+    t.box("ansa_alta", (7.5, 1.4, 1), (1, 1, 10), tube)
+    t.box("ansa_davanti", (7.5, 1.4, 0.4), (1, 3.4, 1), tube)
+    t.box("ansa_dietro", (7.5, 1.4, 10.4), (1, 3.4, 1), tube)
+    for k in range(3):
+        t.box("pistone_%d" % k, (7.3, 1, 3.6 + 1.8 * k), (1.4, 5.4, 1.4), lambda side, i, j, w, h: hexc("#E8E4D4") if j == 0 or side == "up" else brass)
+    t.box("campana_1", (6.6, 3.2, -6), (2.8, 2.8, 2.4), tube)
+    t.box("campana_2", (5.4, 2, -8), (5.2, 5.2, 2), lambda side, i, j, w, h: dark if side == "front" and 1 <= i < w - 1 and 1 <= j < h - 1 else tube(side, i, j, w, h))
+    return t
+
+
+@thing
+def clarinetto():
+    t = Thing("clarinetto", 2126, 64)
+    wood, key = hexc("#22201F"), hexc("#C9CCD0")
+    t.box("bocchino", (7.3, 3.3, 13), (1.2, 1.2, 2.4), plain("#141313"), turn=(10, 0, 0, (8, 4, 13)))
+    t.box("canna", (7.3, 3.3, -4.4), (1.4, 1.4, 17.4), lambda side, i, j, w, h: key if (side == "up" and (i if w > h else j) % 3 == 1) or (side in ("right", "left") and i % 4 == 2) else wood)
+    t.box("anello", (7.1, 3.1, 4), (1.8, 1.8, 0.7), plain("#C9CCD0"))
+    t.box("campana", (6.7, 2.7, -6.8), (2.6, 2.6, 2.6), plain("#22201F"))
+    t.box("bordo", (6.4, 2.4, -7.4), (3.2, 3.2, 0.8), lambda side, i, j, w, h: hexc("#0E0D0D") if side == "front" and 0 < i < w - 1 and 0 < j < h - 1 else key)
+    return t
+
+
+@thing
+def grancassa():
+    """The big drum of the band: round as a box can be, its two skins at the sides."""
+    t = Thing("grancassa", 2127, 64)
+    red, gold, skin = hexc("#9E2B2E"), hexc("#D4AC48"), hexc("#EFE6CF")
+
+    def shell(side, i, j, w, h):
+        if side in ("right", "left"):
+            return None
+        return gold if i in (0, w - 1) else shade(red, 0.9 if (i + j) % 4 == 0 else 1.0) if side != "down" else shade(red, 0.7)
+    for k, (y, z, h, d) in enumerate(((1, 4, 14, 8), (4, 1, 8, 14), (2.2, 2.2, 11.6, 11.6))):
+        t.box("cassa_%d" % k, (4, y, z), (8, h, d), shell)
+    for side, x in (("right", 12), ("left", 3.6)):
+        t.box("pelle_" + side, (x, 1, 1), (0.4, 14, 14), lambda s, i, j, w, h: (gold if math.hypot(i - 6.5, j - 6.5) > 5.9 else skin) if s in ("right", "left") and math.hypot(i - 6.5, j - 6.5) < 7.2 else None)
+    return t
+
+
+@thing
+def mazza():
+    t = Thing("mazza", 2128, 32)
+    t.box("manico", (7.5, -1, 6.5), (1, 11, 1), grain("#C99A5E", "#A97B42"))
+    t.box("testa", (6.2, 9.4, 5.2), (3.6, 3.4, 3.6), lambda side, i, j, w, h: shade(hexc("#EDE6D6"), 0.92 if (i + j) % 2 else 1.0))
+    return t
+
+
+@thing
+def borsa_avvocato():
+    """The bag of a lawyer who has won some and lost more: worn at the corners, full to the brim."""
+    t = Thing("borsa_avvocato", 2129, 64)
+    hide, dark, worn = hexc(LEATHER), hexc("#573518"), hexc("#A87B4E")
+
+    def leather(side, i, j, w, h):
+        if side in ("up", "down"):
+            return dark
+        if (i in (0, w - 1) and j in (0, h - 1)) or (3 * i + 5 * j) % 23 == 0:
+            return worn
+        return dark if j == 3 or i in (3, w - 4) and j > 3 and side in ("right", "left") else shade(hide, 1.04 if (i + j) % 3 else 0.96)
+    t.box("corpo", (5.5, 1, 1), (5, 9, 14), leather)
+    t.box("ribalta", (5.2, 6, 0.8), (5.6, 4.4, 14.4), lambda side, i, j, w, h: hexc(BRASS) if side in ("right", "left") and i in (3, w - 4) and j == h - 1 else shade(hide, 1.08) if side not in ("up", "down") else hide)
+    t.box("carte", (6.4, 10, 2.6), (3, 2, 10.4), lambda side, i, j, w, h: hexc(PAPER) if side in ("right", "left") and (i * 7 + j) % 5 else hexc("#C9BFA4") if side in ("right", "left") else hexc("#E4DCC6"))
+    t.box("fascicolo", (7.2, 10, 4), (1, 3, 8), plain("#D98B3A"), turn=(6, 0, 0, (8, 10, 8)))
+    t.box("manico_sopra", (7.3, 14, 5.4), (1.4, 1, 5.2), plain("#573518"))
+    for k, z in enumerate((5.4, 9.8)):
+        t.box("manico_%d" % k, (7.3, 10, z), (1.4, 4, 0.9), plain("#573518"))
+    return t
+
+
+@thing
+def trolley():
+    t = Thing("trolley", 2130, 64)
+    blue, dark = hexc("#2E4053"), hexc("#1E2B3A")
+    labels = {(2, 3): "#D8483C", (3, 3): "#D8483C", (2, 4): "#F0EEE4", (3, 4): "#D8483C", (6, 6): "#E9C23A", (7, 6): "#3A8A5A", (6, 7): "#3A8A5A", (7, 7): "#E9C23A", (4, 8): "#5FA4D8", (5, 8): "#F0EEE4"}
+
+    def case(side, i, j, w, h):
+        if side in ("front", "back") and (i, j) in labels and side == "front":
+            return hexc(labels[(i, j)])  # where it has been, or says it has
+        if side in ("up", "down"):
+            return dark
+        return dark if i in (0, w - 1) or (i % 3 == 0 and side in ("front", "back")) else blue
+    t.box("guscio", (3, 1.4, 5), (10, 11, 5), case)
+    for k, x in enumerate((3.4, 11)):
+        t.box("ruota_%d" % k, (x, 0, 8), (1.6, 1.6, 1.8), plain("#17181B"))
+        t.box("asta_%d" % k, (5.2 if k == 0 else 10.2, 12.4, 8.6), (0.6, 8.4, 0.6), plain("#B9C0C6"))
+    t.box("maniglia", (5, 20.6, 8.3), (6, 1.2, 1.2), plain("#26272B"))
+    t.box("lucchetto", (7.2, 6.4, 4.5), (1.6, 1.8, 0.6), lambda side, i, j, w, h: hexc(GOLD))
+    return t
+
+
+@thing
+def modellino_pala():
+    """The model of a wind turbine: white, like the real ones, and as still as they are when nobody pays."""
+    t = Thing("modellino_pala", 2131, 32)
+    white = plain("#F2F4F4")
+    t.box("base", (5.6, 1, 4.8), (4.8, 0.8, 4.8), plain("#4E8A46"))
+    t.box("torre", (7.5, 1.8, 6.7), (1, 9.4, 1), white)
+    t.box("navicella", (7.2, 10.8, 5.6), (1.6, 1.4, 3), white)
+    t.box("mozzo", (7.4, 10.9, 4.9), (1.2, 1.2, 0.8), plain("#D0544A"))
+    for k in range(3):
+        t.box("pala_%d" % (k + 1), (7.5, 11.5, 5), (1, 6, 0.3), lambda side, i, j, w, h: hexc("#E59866") if j == 0 else hexc("#F2F4F4"), turn=(0, 0, 120 * k + 15, (8, 11.5, 5.1)))
+    return t
+
+
+@thing
+def martelletto():
+    t = Thing("martelletto", 2132, 32)
+    wood = grain("#8A5A34", "#6B4222")
+    t.box("manico", (7.4, -1, 6.4), (1.2, 10, 1.2), wood)
+    t.box("testa", (6.4, 8.6, 2.6), (3.2, 3.2, 8.8), lambda side, i, j, w, h: hexc(GOLD) if side not in ("front", "back") and (i if w > h else j) in (1, (w if w > h else h) - 2) else wood(side, i, j, w, h))
+    return t
+
+
+@thing
+def cazzuola_oro():
+    """The golden trowel of the first stone; nobody has ever seen it laying a second one."""
+    t = Thing("cazzuola_oro", 2133, 32)
+    gold, light = hexc(GOLD), hexc("#FFF0B4")
+    t.box("manico", (7.2, -2, 6.4), (1.6, 5.4, 1.6), grain("#7A4E2C", "#5E3A1E"))
+    t.box("collo", (7.6, 3.2, 6.9), (0.8, 2.4, 0.8), plain(GOLD))
+    rows = ["...oo...", "...oo...", "..oooo..", "..oLoo..", ".ooLooo.", ".oLoooo.", "ooLooooo", "oooooooo"]
+    t.box("lama", (4, 5.2, 7.1), (8, 8, 0.4), drawn({"o": gold, "L": light}, front=rows, back=rows))
+    return t
+
+
+@thing
+def forbici_giganti():
+    """Scissors for ribbons, as long as an arm."""
+    t = Thing("forbici_giganti", 2134, 64)
+    steel = plain("#C9D0D6")
+    for k, a in enumerate((11, -11)):
+        about = (8, 5.6, 7)
+        t.box("lama_%d" % k, (7.2, 5, 6.7 + 0.4 * k), (1.6, 12, 0.4), lambda side, i, j, w, h: hexc("#EEF2F4") if (i == 0) == (k == 0) else hexc("#AEB6BC"), turn=(0, 0, a, about))
+        t.box("gambo_%d" % k, (7.3, 1.6, 6.6 + 0.4 * k), (1.4, 4, 0.6), steel, turn=(0, 0, a, about))
+        ring = [".rrr.", "r...r", "r...r", ".rrr."]
+        t.box("anello_%d" % k, (5.5, -2, 6.6 + 0.4 * k), (5, 4, 0.6), drawn({"r": "#B8342C"}, front=ring, back=ring), turn=(0, 0, a * 1.9, about))
+    t.box("perno", (7.5, 5.1, 6.3), (1, 1, 1.4), plain(GOLD))
+    return t
+
+
+@thing
+def timbro():
+    t = Thing("timbro", 2135, 32)
+    wood = grain("#8A5A34", "#6B4222")
+    t.box("pomo", (6.8, 2.6, 5.8), (2.4, 2.4, 2.4), wood)
+    t.box("fusto", (7.3, 0, 6.3), (1.4, 2.8, 1.4), wood)
+    t.box("base", (5.4, -2, 4.9), (5.2, 2.1, 4.2), lambda side, i, j, w, h: hexc("#B8443A") if side == "down" or j == h - 1 and side != "up" else wood(side, i, j, w, h))
+    return t
+
+
+def trunk(name, seed, open_):
+    """A seaman's trunk; open, one sees the second bottom, and under that the third."""
+    t = Thing(name, seed, 64)
+    wood, band = grain("#7A5230", "#5E3C20", "i"), hexc(BRASS)
+    side_of = lambda side, i, j, w, h: band if side not in ("up", "down") and (i in (1, w - 2) or j == h - 1) else wood(side, i, j, w, h)  # noqa: E731
+    if not open_:
+        t.box("cassa", (1, 0, 4), (14, 6, 9), side_of)
+        t.box("coperchio", (0.8, 6, 3.8), (14.4, 3, 9.4), side_of)
+        t.box("serratura", (7, 4.6, 3.3), (2, 2.4, 0.8), lambda side, i, j, w, h: hexc("#2B2E33") if side == "front" and (i, j) == (0, 1) else band)
+    else:
+        t.box("fondo", (1, 0, 4), (14, 1, 9), side_of)
+        t.box("fronte", (1, 1, 4), (14, 5, 1), side_of)
+        t.box("retro", (1, 1, 12), (14, 5, 1), side_of)
+        for k, x in enumerate((1, 14)):
+            t.box("fianco_%d" % k, (x, 1, 5), (1, 5, 7), side_of)
+        t.box("doppio_fondo", (2, 3.4, 5), (12, 0.6, 7), wood, turn=(0, 0, 16, (2, 3.6, 8)))
+        t.box("triplo_fondo", (2, 1.6, 5), (12, 0.5, 7), plain("#3A2A1C"), turn=(0, 0, 7, (2, 1.8, 8)))
+        t.box("coperchio", (0.8, 6, 12), (14.4, 9.4, 3), side_of, turn=(-14, 0, 0, (8, 6, 13)))
+    for k, x in enumerate((0.2, 15)):
+        t.box("maniglia_%d" % k, (x, 3, 6.6), (0.8, 1, 3.8), plain("#2B2E33"))
+    return t
+
+
+@thing
+def baule():
+    return trunk("baule", 2136, False)
+
+
+@thing
+def baule_aperto():
+    return trunk("baule_aperto", 2137, True)
+
+
+@thing
+def cesto_sale():
+    t = Thing("cesto_sale", 2138, 64)
+    wicker, dark, salt = hexc("#B98B4E"), hexc("#8E6632"), hexc("#F4F6F8")
+    woven = lambda side, i, j, w, h: dark if (i + j) % 2 else wicker  # noqa: E731
+    t.box("cesto", (3, 0, 3), (10, 8, 10), woven)
+    t.box("orlo", (2.6, 7.4, 2.6), (10.8, 1.2, 10.8), lambda side, i, j, w, h: None if side in ("up", "down") else shade(wicker, 1.12 if i % 2 else 0.9))
+    heap = lambda side, i, j, w, h: shade(salt, 0.93 if (2 * i + 3 * j) % 5 == 0 else 1.0)  # noqa: E731
+    t.box("sale_1", (3.2, 8, 3.2), (9.6, 1.6, 9.6), heap)
+    t.box("sale_2", (4.8, 9.6, 4.8), (6.4, 1.6, 6.4), heap)
+    t.box("sale_3", (6.4, 11.2, 6.4), (3.2, 1, 3.2), heap)
+    return t
+
+
+@thing
+def ventaglio_carta():
+    """A cardboard fan on a stick, as they give out in summer: the sea of Trapani painted on it."""
+    t = Thing("ventaglio_carta", 2139, 32)
+    t.box("stecco", (7.5, -2, 6.8), (1, 8, 0.6), grain("#D8B27A", "#BF9558"))
+    sea = ["..ssssss..", ".ssssYsss.", "sssssYYsss", "ssmsssssss", "smmmsssmms", "bbbbbbbbbb", "BbBbBbBbBb", "bBbBbBbBbB", ".bbbbbbbb.", "..bbbbbb.."]
+    t.box("cartone", (3, 5, 6.9), (10, 10, 0.4), drawn({"s": "#BFE0F0", "Y": "#F4C84A", "m": "#8A9A7A", "b": "#2F7FA8", "B": "#5FA9C8"}, front=sea, back=sea))
+    return t
+
+
+@thing
+def tazzina():
+    t = Thing("tazzina", 2140, 32)
+    china = lambda side, i, j, w, h: shade(hexc("#F4F2EC"), {"down": 0.8, "right": 0.94, "left": 0.94}.get(side, 1.0))  # noqa: E731
+    t.box("piattino", (4.4, 1.8, 3.4), (7.2, 0.8, 7.2), disc(4, china, hexc("#D8A93C")))
+    t.box("tazza", (6, 2.6, 5), (4, 3.4, 4), lambda side, i, j, w, h: hexc("#3A2114") if side == "up" and 0 < i < 3 and 0 < j < 3 else hexc("#D8A93C") if side not in ("up", "down") and j == 0 else china(side, i, j, w, h))
+    t.box("manico", (10, 3.2, 6.6), (1.4, 2, 0.7), china)
+    t.box("cucchiaino", (4.8, 2.6, 8.6), (4, 0.3, 0.8), plain("#C9CCD0"))
+    return t
+
+
+@thing
+def fascicolo():
+    t = Thing("fascicolo", 2141, 32)
+    card = lambda side, i, j, w, h: hexc("#E9E2CE") if side == "front" and 1 < i < 7 and 1 < j < 5 and not (j == 3 and i in (2, 3, 5)) else hexc("#6E6A5E") if side == "front" and j == 3 and 1 < i < 6 else hexc("#4E6E9E") if side in ("front", "back") else hexc(PAPER)  # noqa: E731
+    t.box("cartella", (3.6, 0, 6.2), (8.8, 11.6, 1.6), card)
+    t.box("laccio", (7.6, -0.1, 6), (0.8, 11.8, 2), lambda side, i, j, w, h: hexc("#D8CBA4"))
+    return t
+
+
+@thing
+def guantiera_dolci():
+    """A tray of pastries in the paper of the pastry shop, tied with a ribbon: no name on it, everybody knows whose they are."""
+    t = Thing("guantiera_dolci", 2142, 64)
+    paper, ribbon = hexc("#F2E8E4"), hexc("#C0506A")
+
+    def wrapped(side, i, j, w, h):
+        middle = i in (w // 2, w // 2 - 1) if side in ("front", "back", "up", "down") else False
+        across = j in (h // 2, h // 2 - 1) if side in ("up", "down") else i in (w // 2, w // 2 - 1) if side in ("right", "left") else False
+        return ribbon if middle or across else shade(paper, 0.93 if (i * 3 + j * 5) % 7 == 0 else 1.0)
+    t.box("vassoio", (0, 0, 2), (16, 0.8, 11), plain(GOLD))
+    t.box("pacco", (1, 0.8, 3), (14, 4.6, 9), wrapped)
+    t.box("ciuffo", (5.4, 5.4, 5.6), (5.2, 1.8, 3.8), lambda side, i, j, w, h: paper if (i + j) % 2 else shade(paper, 0.9))
+    for k, a in enumerate((32, -32)):
+        t.box("fiocco_%d" % k, (6.2, 6.6, 6.8), (3.6, 1.6, 1.4), plain("#D86A84"), turn=(0, 0, a, (8, 7, 7.5)))
+    return t
+
+
+@thing
+def pennello():
+    t = Thing("pennello", 2143, 32)
+    t.box("manico", (7.3, -2, 6.4), (1.4, 7.4, 1.2), grain("#C99A5E", "#A97B42"))
+    t.box("ghiera", (6.4, 5.4, 6.2), (3.2, 1.6, 1.6), plain("#B9C0C6"))
+    t.box("setole", (6.2, 7, 6), (3.6, 4.4, 2), lambda side, i, j, w, h: hexc("#E88A3A") if j < 2 else hexc("#D8C9A4") if i % 2 else hexc("#BFAE84"))
+    return t
+
+
+@thing
+def opuscolo():
+    t = Thing("opuscolo", 2144, 32)
+    cover = ["gggggg", "gwwwwg", "gwggwg", "ggwwgg", "gggggg", "wwwwww", "wkkkkw", "wwwwww", "wkkkww", "wwwwww"]
+    t.box("foglio", (5, 1, 6.8), (6, 10, 0.4), drawn({"g": "#36895A", "w": PAPER, "k": "#8D8F96"}, front=cover, back=["wwwwww", "wkkkkw", "wwwwww", "wkkkkw", "wwwwww", "wkkkww", "wwwwww", "wkkkkw", "wwwwww", "gggggg"], every=PAPER))
+    t.box("risvolto", (11, 1, 6.8), (5, 10, 0.4), lambda side, i, j, w, h: hexc("#8D8F96") if side in ("front", "back") and j % 2 and 0 < i < w - 1 else hexc(PAPER), turn=(0, 28, 0, (11, 6, 7)))
+    return t
+
+
+@thing
+def bastone():
+    t = Thing("bastone", 2145, 32)
+    wood = grain("#6E4526", "#523118")
+    t.box("asta", (7.4, 0, 7.4), (1.2, 19, 1.2), wood)
+    t.box("pomo", (7.1, 18.6, 4.6), (1.8, 1.6, 5), lambda side, i, j, w, h: shade(hexc("#8A5A34"), 1.1 if side == "up" else 1.0))
+    t.box("puntale", (7.2, -0.4, 7.2), (1.6, 1.2, 1.6), plain("#26272B"))
+    return t
+
+
+@thing
+def rete_in_spalla():
+    """A net folded over the shoulder, with its corks."""
+    t = Thing("rete_in_spalla", 2146, 64)
+    net = lambda side, i, j, w, h: hexc("#3E7A6E") if (i + j) % 3 == 0 else hexc("#2E5E56") if (i - j) % 3 == 0 else None  # noqa: E731
+    cork = plain("#C98A4E")
+    t.box("davanti", (3, -2, 2), (10, 13, 3), net)
+    t.box("dietro", (3, -4, 12), (10, 15, 3), net)
+    t.box("sopra", (3, 10, 3), (10, 2.4, 12), net)
+    for k, (x, y, z) in enumerate(((4, -3, 2.4), (10, -2.6, 2), (7, -5, 12.6), (3.6, 5, 1.4), (11, 2, 14.4))):
+        t.box("sughero_%d" % k, (x, y, z), (1.8, 1.8, 1.8), cork)
+    return t
+
+
+@thing
+def portafiltro():
+    t = Thing("portafiltro", 2147, 32)
+    t.box("manico", (7.3, -2, 6.3), (1.4, 6, 1.4), plain("#1F1C1A"))
+    t.box("ghiera", (7.1, 3.6, 6.1), (1.8, 0.8, 1.8), plain(STEEL))
+    t.box("coppa", (5.8, 4.4, 5.2), (4.4, 4.4, 3.6), lambda side, i, j, w, h: hexc("#3A2114") if side == "back" and 0 < i < w - 1 and 0 < j < h - 1 else hexc("#D8DEE2") if side == "front" and j == 1 else hexc(STEEL))
+    t.box("becco", (6.8, 5.8, 4.2), (2.4, 1.6, 1), plain("#A9B0B6"))
+    return t
+
+
+@thing
+def bicchiere():
+    t = Thing("bicchiere", 2148, 32)
+    glass = lambda side, i, j, w, h: hexc("#DCEBF0") if side not in ("up", "down") and (i in (0, w - 1) or j == h - 1) else hexc("#F4FAFC") if (i, j) == (1, 1) else hexc("#BCD4DC") if side == "down" else None  # noqa: E731
+    t.box("bicchiere", (6, 1, 5.2), (4, 6, 4), glass)
+    cloth = lambda side, i, j, w, h: hexc("#C0504A") if side in ("front", "back") and i in (1, 5) else hexc("#EDEBE2")  # noqa: E731
+    t.box("panno", (4.8, 2, 3.6), (6.4, 4.4, 1.4), cloth, turn=(0, 0, 12, (8, 4, 4)))
+    t.box("lembo", (9.6, -1.4, 3.8), (2.4, 5, 1), cloth)
+    return t
+
+
+@thing
+def pala_salinaro():
+    """The wooden shovel of the salt pans."""
+    t = Thing("pala_salinaro", 2149, 64)
+    wood = grain("#D2AC72", "#B68C52")
+    t.box("asta", (7.4, -8, 6.4), (1.2, 20, 1.2), wood)
+    t.box("crociera", (5.6, -9, 6.4), (4.8, 1.2, 1.2), wood)
+    t.box("lama", (4.4, 11, 6), (7.2, 9, 0.8), lambda side, i, j, w, h: hexc("#F4F6F8") if side == "back" and j < 6 and (i + j) % 5 else wood(side, i, j, w, h))
+    for k, x in enumerate((4, 11.2)):
+        t.box("sponda_%d" % k, (x, 11.6, 6), (0.8, 8, 2.2), wood)
+    return t
+
+
+@thing
+def stecca():
+    """A billiard cue: maple, a dark butt, the chalk on the tip."""
+    t = Thing("stecca", 2162, 64)
+    t.box("calcio", (7.2, -14, 7.2), (1.6, 13, 1.6), lambda side, i, j, w, h: hexc("#E9DFC6") if j in (2, h - 2) else shade(hexc("#4A241C"), 1.15 if i == 0 else 1.0))
+    t.box("fusto", (7.5, -1, 7.5), (1, 24, 1), grain("#E2C48C", "#CDAA6C"))
+    t.box("punta", (7.6, 22.6, 7.6), (0.8, 1.4, 0.8), plain("#4C86C4"))
+    return t
+
+
+@thing
+def badile():
+    """The shovel of the road works."""
+    t = Thing("badile", 2154, 64)
+    wood = grain("#C99A5E", "#A97B42")
+    t.box("asta", (7.4, -8, 6.4), (1.2, 20, 1.2), wood)
+    t.box("crociera", (5.8, -9, 6.4), (4.4, 1.2, 1.2), wood)
+    t.box("collo", (7.2, 11, 6.2), (1.6, 2.4, 1.6), plain("#7C848B"))
+    t.box("lama", (4.6, 12.6, 6.6), (6.8, 7, 0.7), lambda side, i, j, w, h: None if side in ("front", "back") and j == 0 and i in (0, w - 1) else hexc("#C9D0D6") if j == 0 else hexc("#9AA2A9") if (i + j) % 4 else hexc("#7E868D"))
+    return t
+
+
+@thing
+def ago_rete():
+    """The wooden needle that mends the nets, with its twine."""
+    t = Thing("ago_rete", 2150, 32)
+    t.box("ago", (7.2, -1, 6.8), (1.6, 8, 0.4), lambda side, i, j, w, h: hexc("#3E7A6E") if 1 < j < 6 and side in ("front", "back") else hexc("#D8B27A"))
+    t.box("punta", (7.6, 7, 6.8), (0.8, 1, 0.4), plain("#D8B27A"))
+    t.box("filo", (8.6, -6, 6.9), (3, 6, 0), drawn({"g": "#3E7A6E"}, front=["g..", "g..", ".g.", ".g.", "..g", "..g"], back=["g..", "g..", ".g.", ".g.", "..g", "..g"]))
+    return t
+
+
+@thing
+def cono_calia():
+    t = Thing("cono_calia", 2151, 32)
+    paper = lambda side, i, j, w, h: hexc("#E8DFC8") if (i + j) % 4 else hexc("#D2C6A6")  # noqa: E731
+    for k, (x, y, w) in enumerate(((7.3, -1, 1.4), (6.6, 1, 2.8), (5.8, 3, 4.4))):
+        t.box("cono_%d" % k, (x, y, 7 - w / 2), (w, 2.2, w), paper)
+    t.box("calia", (6.2, 5, 5.2), (3.6, 1, 3.6), lambda side, i, j, w, h: hexc("#E2B863") if (i + j) % 2 else hexc("#C9944A"))
+    return t
+
+
+@thing
+def libro():
+    """A small black book, its edge of gold."""
+    t = Thing("libro", 2152, 32)
+    t.box("pagine", (4.8, 0.4, 6.2), (6, 8, 1.6), lambda side, i, j, w, h: hexc("#E6D08A") if side in ("up", "down", "left") else hexc(PAPER))
+    for k, z in enumerate((5.8, 7.8)):
+        t.box("copertina_%d" % k, (4.4, 0, z), (6.8, 8.8, 0.4), plain("#2B211E"))
+    t.box("dorso", (10.8, 0, 6), (0.5, 8.8, 2), plain("#2B211E"))
+    t.box("segnalibro", (7, -1.4, 7), (0.8, 2, 0.1), plain("#A8342E"))
+    return t
+
+
+@thing
+def panaru():
+    """The wicker basket that comes down from the balconies; something is always in it, if only a list."""
+    t = Thing("panaru", 2153, 64)
+    wicker, dark = hexc("#C29A5C"), hexc("#9A7238")
+    woven = lambda side, i, j, w, h: (dark if (i + j) % 2 else wicker) if side != "up" else None  # noqa: E731
+    t.box("cesto", (2, 0, 2), (12, 6, 12), woven)
+    t.box("fondo", (2.4, 1, 2.4), (11.2, 0.4, 11.2), plain("#9A7238"))
+    t.box("orlo", (1.6, 5.4, 1.6), (12.8, 1, 12.8), lambda side, i, j, w, h: None if side in ("up", "down") else shade(wicker, 1.12 if i % 2 else 0.9))
+    t.box("panno", (3, 4.2, 3), (10, 1.4, 10), lambda side, i, j, w, h: hexc("#C0504A") if (i // 2 + j // 2) % 2 else hexc("#F0ECE0"), turn=(0, 8, 0, (8, 5, 8)))
+    t.box("pane", (4.6, 5, 5), (6.4, 2.6, 4), lambda side, i, j, w, h: hexc("#E9C98A") if side == "up" and i % 3 == 1 else hexc("#C9924A"), turn=(0, 24, 0, (8, 5, 7)))
+    for k, x in enumerate((1.6, 13.6)):
+        t.box("manico_%d" % k, (x, 6, 7.2), (0.8, 8, 1.6), plain("#9A7238"))
+    t.box("manico_sopra", (1.6, 13.6, 7.2), (12.8, 1, 1.6), plain("#C29A5C"))
+    return t
+
+
+@thing
+def ciaccula():
+    """The wooden clapper that gives the orders to who carries: a board with its handle and the loose one that strikes it."""
+    t = Thing("ciaccula", 2201, 32)
+    wood, dark = hexc("#8A5A30"), hexc("#5E3A1C")
+    board = lambda side, i, j, w, h: dark if i in (0, w - 1) or j in (0, h - 1) else shade(wood, 1.06 if j % 3 else 0.94)  # noqa: E731
+    t.box("manico", (7.2, -1.4, 6.4), (1.6, 5, 1.4), grain("#8A5A30", "#5E3A1C"))
+    t.box("tavola", (4.6, 3.6, 6.6), (6.8, 8.4, 1), board)
+    t.box("battente", (5.2, 4.4, 8), (5.6, 7, 0.8), board, turn=(-13, 0, 0, (8, 4.6, 8)))
+    for k, x in enumerate((5.6, 9.4)):
+        t.box("cerniera_%d" % k, (x, 4, 7.4), (1, 0.8, 1), plain(BRASS))
+    return t
+
+
+@thing
+def cero():
+    """A long candle in its paper saucer, lit."""
+    t = Thing("cero", 2202, 32)
+    t.box("cera", (7.2, -4, 6.2), (1.6, 13, 1.6), lambda side, i, j, w, h: shade(hexc("#F4EBD2"), 0.9 if (i + j) % 5 == 4 else 1.0))
+    t.box("piattino", (5.4, 3.4, 4.4), (5.2, 0.5, 5.2), lambda side, i, j, w, h: hexc("#FFFFFF") if (i + j) % 2 else hexc("#E2DED2"))
+    t.box("stoppino", (7.8, 9, 6.8), (0.4, 0.6, 0.4), plain("#2B211E"))
+    t.box("fiamma", (7.4, 9.5, 6.4), (1.2, 2.2, 1.2), lambda side, i, j, w, h: hexc("#FFF6C8") if j == h - 1 else hexc("#FFC14A"))
+    return t
+
+
+@thing
+def stendardo():
+    """The banner of the guilds that opens the procession: dark red cloth with a border of gold, no writing and no figure on it."""
+    t = Thing("stendardo", 2203, 64, 1.0)
+    red, deep, gold = hexc("#7C1F2B"), hexc("#5E141F"), hexc("#D8B04C")
+
+    def cloth(side, i, j, w, h):
+        if side in ("up", "down"):
+            return red
+        if j == h - 1:
+            return gold if i % 2 else None  # the fringe
+        if i in (0, w - 1) or j in (0, h - 2):
+            return gold
+        if abs(i - (w - 1) / 2) + abs(j - 6) < 2.6 and (i + j) % 2:
+            return shade(gold, 0.92)
+        return deep if (i + j // 3) % 4 == 0 else red
+    t.box("asta", (7.6, -12, 6.6), (0.8, 40, 0.8), grain("#8F6A3A", "#6B4C26"))
+    t.box("pomo", (7.2, 28, 6.2), (1.6, 1.8, 1.6), plain(GOLD))
+    t.box("traversa", (1.5, 26.4, 6.6), (13, 0.7, 0.7), plain(GOLD))
+    t.box("drappo", (2, 13.4, 6.3), (12, 13, 0.3), cloth)
+    return t
+
+
+@thing
+def tamburo():
+    """The side drum, muffled with a strip of black cloth."""
+    t = Thing("tamburo", 2204, 64)
+    wood, gold, skin, black = hexc("#8E6238"), hexc("#CDA24A"), hexc("#EFE6CF"), hexc("#232227")
+
+    def shell(side, i, j, w, h):
+        if side in ("up", "down"):
+            return None
+        return gold if j in (0, h - 1) else black if 3 <= j <= 4 else hexc("#EDE6D6") if (i + j) % 5 == 0 else wood
+    for k, (x, z, w, d) in enumerate(((2, 4.4, 12, 7.2), (4.4, 2, 7.2, 12), (3, 3, 10, 10))):
+        t.box("cassa_%d" % k, (x, 1, z), (w, 7, d), shell)
+    for name, y in (("pelle", 8), ("fondo", 0.6)):
+        t.box(name, (2, y, 2), (12, 0.4, 12), lambda side, i, j, w, h: None if math.hypot(i - 5.5, j - 5.5) > 6.1 else gold if math.hypot(i - 5.5, j - 5.5) > 5 else skin)
+    return t
+
+
+@thing
+def bacchetta():
+    t = Thing("bacchetta", 2205, 32)
+    t.box("asta", (7.6, -2, 6.6), (0.8, 11, 0.8), grain("#C99A5E", "#A97B42"))
+    t.box("oliva", (7.3, 8.8, 6.3), (1.4, 1.6, 1.4), plain("#D9B27C"))
+    return t
+
+
+# ---------------------------------------------------------------- how the game shows them
+
+SLOT = {"rotation": [20, -35, 0], "translation": [0, 0, 0], "scale": [0.8, 0.8, 0.8]}
+
+
+def display(hand=None, other=None, gui=None, head=None):
+    """hand and other: (turn, way, size) in the right hand and in the left; the rest as for the things of the mod."""
+    out = {"gui": gui or SLOT, "ground": {"rotation": [0, 0, 0], "translation": [0, 2, 0], "scale": [0.45, 0.45, 0.45]}, "fixed": {"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [0.8, 0.8, 0.8]}}
+    for key, value in (("thirdperson_righthand", hand), ("thirdperson_lefthand", other or hand)):
+        if value:
+            out[key] = {"rotation": list(value[0]), "translation": list(value[1]), "scale": [value[2]] * 3}
+    if hand:
+        for key in ("firstperson_righthand", "firstperson_lefthand"):
+            out[key] = {"rotation": [0, -80, 20], "translation": [1.1, 3.2, 1.1], "scale": [0.62, 0.62, 0.62]}
+    if head:
+        out["head"] = head
+    return out
+
+
+UPRIGHT = ((0, 0, 0), (0, 3, 1), 0.55)  # stands on from the hand, as a flat thing does
+
+
+def hanging(high, size, forward=0.0):
+    """Hangs from the hand by a handle at that height of the model."""
+    return (90, 0, 0), (0, -2 + forward, round(1 - (high - 8) * size, 2)), size
+
+
+ON_HEAD = display(gui={"rotation": [24, 214, 0], "translation": [0, -2.5, 0], "scale": [0.85, 0.85, 0.85]}, head={"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]})
+WORN = ("cappello_paglia", "berretto_vigile", "berretto_carabiniere", "berretto_polizia", "berretto_finanza", "berretto_marina", "berretto_banda", "cappello_capitano", "elmetto_cantiere", "berretto_lana", "cappello_viaggio", "cappellino_rosso",
+        "cappellino_blu", "cuffie_antirumore", "cuffie_musica")
+LYING = (90, 0, 0)  # what one carries flat: its top looks up while the arm hangs
+DISPLAY = {
+    **{name: ON_HEAD for name in WORN},
+    "paletta_vigile": display(UPRIGHT), "taccuino": display(UPRIGHT), "penna": display(((24, 0, 0), (0, 2.4, 1), 0.55)), "carte_siciliane": display(UPRIGHT), "mazza": display(((0, 0, 0), (0, 3, 1), 0.7)),
+    "macchina_fotografica": display(((0, 0, 0), (-4.4, 3, 1), 0.5)), "tromba": display(((0, 0, 0), (0, 1, -3), 0.6)), "clarinetto": display(((0, 0, 0), (-3.4, 1, -2), 0.62)),
+    "grancassa": display(other=((90, 0, 0), (-5, 6, 4), 0.95), hand=((90, 0, 0), (5, 6, 4), 0.95)), "borsa_avvocato": display(hanging(14.4, 0.55)), "trolley": display(hanging(21.2, 0.56)), "modellino_pala": display(((0, 0, 0), (0, 3, 1), 0.7)),
+    "martelletto": display(((0, 0, 0), (0, 3.4, 1), 0.62)), "cazzuola_oro": display(((0, 0, 0), (0, 4, 1), 0.6)), "forbici_giganti": display(((0, 0, 0), (0, 5, 1), 0.8)), "timbro": display(((0, 0, 0), (0, 2.4, 1), 0.75)),
+    "baule": display(((90, 0, 0), (-4.6, 5, 3), 0.72)), "baule_aperto": display(((90, 0, 0), (-4.6, 5, 3), 0.72)), "cesto_sale": display(((-90, 0, 0), (1, -1.6, 2), 0.72)), "ventaglio_carta": display(((0, 0, 0), (0, 4, 1), 0.6)),
+    "tazzina": display(((35, 0, 0), (0, 3, 2), 0.5)), "fascicolo": display(((0, 0, 0), (0, 3, 1), 0.6)), "guantiera_dolci": display(((24, 0, 0), (-4.8, 4.4, 1), 0.62)), "pennello": display(((0, 0, 0), (0, 4, 1), 0.6)), "opuscolo": display(UPRIGHT),
+    "bastone": display(hanging(19.4, 0.62)), "stecca": display(hanging(5, 0.64)), "rete_in_spalla": display(((-90, 0, 0), (1, 0, 6), 0.62)), "portafiltro": display(((0, 0, 0), (0, 4, 1), 0.6)), "bicchiere": display(((20, 0, 0), (0, 3, 1), 0.6)),
+    "pala_salinaro": display(((-64, 0, 0), (0, 1, 2), 0.95)), "badile": display(((-64, 0, 0), (0, 1, 2), 0.95)), "ago_rete": display(UPRIGHT), "cono_calia": display(((30, 0, 0), (0, 3, 1), 0.6)), "libro": display(UPRIGHT), "panaru": display(hanging(14.2, 0.6)),
+    # with the arm before the body the model's up is forward and up: these are turned until they stand
+    "ciaccula": display(((20, 0, 0), (0, 3, 1), 0.66)), "cero": display(((32, 0, 0), (0, 3, 1), 0.8)), "stendardo": display(((13, 0, 0), (0, 2, 1), 1.75)), "tamburo": display(other=((46, 0, 0), (-5, 2.4, 2.6), 0.72), hand=((46, 0, 0), (5, 2.4, 2.6), 0.72)),
+    "bacchetta": display(((0, 0, 0), (0, 3, 1), 0.6)),
+}
+
+if __name__ == "__main__":
+    names = sys.argv[1:] or list(MADE)
+    os.makedirs(ITEMS, exist_ok=True)
+    mcp = Mcp()
+    try:
+        for name in names:
+            t = MADE[name]()
+            t.carry(mcp)
+            t.img.save(os.path.join(ITEMS, name + ".png"))
+        print(len(names), "things through the MCP")
+    finally:
+        mcp.close()

@@ -1,0 +1,447 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/mercato/ombrellone_mercato.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/ombrellone_bianco",
+    "1": "trapani_mafia:block/arredi/mercato",
+    "particle": "trapani_mafia:block/arredi/ombrellone_bianco"
+  },
+  "elements": [
+    {
+      "name": "base",
+      "from": [
+        3.6,
+        -15.2,
+        3.6
+      ],
+      "to": [
+        12.4,
+        -13.4,
+        12.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14,
+            4,
+            15.1,
+            4.45
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            14,
+            4,
+            15.1,
+            4.45
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            14,
+            4,
+            15.1,
+            4.45
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            14,
+            4,
+            15.1,
+            4.45
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            14,
+            4,
+            15.1,
+            6.2
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "palo",
+      "from": [
+        7.3,
+        -13.4,
+        7.3
+      ],
+      "to": [
+        8.7,
+        30.8,
+        8.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            12.35,
+            16
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            12.35,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            12.35,
+            16
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            12.35,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "spicchio_nord",
+      "from": [
+        -12.0,
+        31.2,
+        -13.124
+      ],
+      "to": [
+        28.0,
+        31.2,
+        8.0
+      ],
+      "rotation": {
+        "angle": -18.78,
+        "axis": "x",
+        "origin": [
+          8.0,
+          31.2,
+          8.0
+        ]
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            10.5,
+            10,
+            0
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            10,
+            10.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "spicchio_sud",
+      "from": [
+        -12.0,
+        31.2,
+        8.0
+      ],
+      "to": [
+        28.0,
+        31.2,
+        29.124
+      ],
+      "rotation": {
+        "angle": 18.78,
+        "axis": "x",
+        "origin": [
+          8.0,
+          31.2,
+          8.0
+        ]
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            10,
+            10.5
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            10.5,
+            10,
+            0
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "spicchio_est",
+      "from": [
+        8.0,
+        31.2,
+        -12.0
+      ],
+      "to": [
+        29.124,
+        31.2,
+        28.0
+      ],
+      "rotation": {
+        "angle": -18.78,
+        "axis": "z",
+        "origin": [
+          8.0,
+          31.2,
+          8.0
+        ]
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            10,
+            10.5
+          ],
+          "rotation": 270,
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            10,
+            10.5
+          ],
+          "rotation": 270,
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "spicchio_ovest",
+      "from": [
+        -13.124,
+        31.2,
+        -12.0
+      ],
+      "to": [
+        8.0,
+        31.2,
+        28.0
+      ],
+      "rotation": {
+        "angle": 18.78,
+        "axis": "z",
+        "origin": [
+          8.0,
+          31.2,
+          8.0
+        ]
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            10,
+            10.5
+          ],
+          "rotation": 90,
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            10,
+            10.5
+          ],
+          "rotation": 90,
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "balza_0",
+      "from": [
+        -12.0,
+        22.0,
+        -12.0
+      ],
+      "to": [
+        28.0,
+        24.4,
+        -12.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            10,
+            14
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            12,
+            10,
+            14
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "balza_1",
+      "from": [
+        -12.0,
+        22.0,
+        28.0
+      ],
+      "to": [
+        28.0,
+        24.4,
+        28.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            10,
+            14
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            12,
+            10,
+            14
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "balza_2",
+      "from": [
+        -12.0,
+        22.0,
+        -12.0
+      ],
+      "to": [
+        -12.0,
+        24.4,
+        28.0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            12,
+            10,
+            14
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            12,
+            10,
+            14
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "balza_3",
+      "from": [
+        28.0,
+        22.0,
+        -12.0
+      ],
+      "to": [
+        28.0,
+        24.4,
+        28.0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            12,
+            10,
+            14
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            12,
+            10,
+            14
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.269,
+        0.269,
+        0.269
+      ]
+    }
+  }
+}

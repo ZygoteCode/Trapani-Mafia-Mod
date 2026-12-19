@@ -1,0 +1,310 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "telefono_in_mano",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "946b271f-b32a-4a99-9512-61ccc6b90a59",
+			"name": "telefono",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				5.2,
+				1.6,
+				7.6
+			],
+			"to": [
+				10.8,
+				14,
+				8.5
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						5.6,
+						12.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						12,
+						0,
+						12.9,
+						12.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						6,
+						0,
+						11.6,
+						12.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						13,
+						0,
+						13.9,
+						12.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						13,
+						5.6,
+						13.9
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						6,
+						13,
+						11.6,
+						13.9
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "47ea3168-c319-4138-88f4-1a04f3ab083e",
+			"name": "fotocamera",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				8.2,
+				10.6,
+				8.5
+			],
+			"to": [
+				10.2,
+				13,
+				8.8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						14,
+						2,
+						16.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						4,
+						14,
+						4.3,
+						16.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						2,
+						14,
+						4,
+						16.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						5,
+						14,
+						5.3,
+						16.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						12,
+						13,
+						14,
+						13.3
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						14,
+						13,
+						16,
+						13.3
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "bcf85f05-e552-4434-8dbe-0b6e0ddb8e92",
+			"name": "tasto",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				4.9,
+				9.6,
+				7.8
+			],
+			"to": [
+				5.2,
+				11.4,
+				8.3
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						14,
+						6.3,
+						15.8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						8,
+						14,
+						8.5,
+						15.8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						7,
+						14,
+						7.3,
+						15.8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						9,
+						14,
+						9.5,
+						15.8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						16,
+						13,
+						16.3,
+						13.5
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						17,
+						13,
+						17.3,
+						13.5
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"946b271f-b32a-4a99-9512-61ccc6b90a59",
+		"47ea3168-c319-4138-88f4-1a04f3ab083e",
+		"bcf85f05-e552-4434-8dbe-0b6e0ddb8e92"
+	],
+	"textures": [
+		{
+			"uuid": "16e14d06-4f82-4354-b0c3-58d59716d0da",
+			"name": "telefono_in_mano.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACJklEQVR4nO2WsWsUQRTGv5ndO0UxHKggBITAQWzEQFqRIGqTQtF/wL/AysZCsBDBQixE7LSzDggWIhaRAwVFSSEiVoKdkJgEzrvdmyfvze7enimsM3w/2J2dubnie++b98bNn+wLROC8h+joHEII6HQOABB7RGDr+hTFGMrPH98dEiBX0St3X8PnHQvAZDzE2zurJjwGI446r791XyrkKi1MSrgsg6Y66x6sMh+Feu9tY3SBjpJUALyqenLtBEJZYGnxHsrRn0pksCDsxTVBSQGvrxsvdy3zn77eaqwfidnWmjAlNQcAeDh/FeVoiMeXjyLLu00A6vPeHqfBSYNcX+XGAh7IbYTnHo+cw5lKvKLdQQuA2l6dkFL2FW+VXgTdzGM8CVb/2u1QKtGzwl1aDrj4fslKvJRFpe1ds6G2/bQO6HFo14QEAiAhRMurWJ81Z15tbw6oNtupcGqbhLpACAFrmy8QQokPT2/aYp1ts3690W6K1YUgtRpwpbcK5zIsX79vi84yPNsJ6u/kuoCI4PfgmU3a7S7eBiM6VVfU4lPqBPmhw0dmqryJFMFoNGzW21nf2d6yca53zP7QXzyN3Z1NfPvyeV9aw9VCzp2/hPU3r5ofFvqnUJaFnX09EhsfB/tS4P/w9YeKP7tyoZrFtuetI/ik2t6/uLnecb367HHA9tavJDNOCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhCB9/gJaW/yfYJgkRwAAAABJRU5ErkJggg==",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/telefono_in_mano.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

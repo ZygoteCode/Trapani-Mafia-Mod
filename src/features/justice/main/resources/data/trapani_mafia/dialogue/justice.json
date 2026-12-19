@@ -1,0 +1,55 @@
+{
+ "topic": "police_chase",
+ "lines": [
+  {
+   "id": "giu.pc.1",
+   "topic": "police_chase",
+   "scn": "Fermo! Polizia!",
+   "it": "Fermo! Polizia!",
+   "en": "Stop! Police!",
+   "certainty": "comune",
+   "when": {
+    "professions": [
+     "POLIZIOTTO"
+    ]
+   }
+  },
+  {
+   "id": "giu.pc.2",
+   "topic": "police_chase",
+   "scn": "Alt, Carabinieri! Si fermi!",
+   "it": "Alt, Carabinieri! Si fermi!",
+   "en": "Halt, Carabinieri! Stop right there!",
+   "certainty": "comune",
+   "when": {
+    "professions": [
+     "CARABINIERE"
+    ]
+   }
+  },
+  {
+   "id": "giu.pc.3",
+   "topic": "police_chase",
+   "scn": "Si fermi subito, non peggiori la situazione!",
+   "it": "Si fermi subito, non peggiori la situazione!",
+   "en": "Stop now, don't make things worse!",
+   "certainty": "comune"
+  },
+  {
+   "id": "giu.ps.1",
+   "topic": "police_surrender",
+   "scn": "Ha fatto bene a consegnarsi. Venga con me, senza storie.",
+   "it": "Ha fatto bene a consegnarsi. Venga con me, senza storie.",
+   "en": "You did well to turn yourself in. Come with me, no fuss.",
+   "certainty": "comune"
+  },
+  {
+   "id": "giu.ps.2",
+   "topic": "police_surrender",
+   "scn": "Le mani dove le vedo. Andiamo in centrale.",
+   "it": "Le mani dove le vedo. Andiamo in centrale.",
+   "en": "Hands where I can see them. We're going to the station.",
+   "certainty": "comune"
+  }
+ ]
+}

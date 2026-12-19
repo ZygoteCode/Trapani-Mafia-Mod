@@ -1,0 +1,36 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/monumenti/scritta_stazione.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/scritta_stazione",
+    "particle": "trapani_mafia:block/arredi/scritta_stazione"
+  },
+  "elements": [
+    {
+      "name": "parola",
+      "from": [
+        -16.0,
+        2.6,
+        15.4
+      ],
+      "to": [
+        16.0,
+        13.3,
+        15.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

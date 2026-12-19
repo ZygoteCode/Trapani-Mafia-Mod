@@ -1,0 +1,258 @@
+package it.trapanimafia.personaggi;
+
+import it.trapanimafia.residents.model.Activity;
+import it.trapanimafia.residents.model.Gesto;
+import it.trapanimafia.residents.model.Profession;
+
+import static it.trapanimafia.personaggi.Accessorio.*;
+
+/**
+ * The habits of the citizens (docs/studi/BLOCCHI_ARREDI_PERSONAGGI.md, section 5.3; NC-31): what one wears on the head, holds in the hands and does with them,
+ * for the job, the age, the hour and the season. Pure rules: the same person in the same moment always does the same.
+ */
+public final class Abitudini {
+	/**
+	 * What somebody is doing.
+	 *
+	 * @param index   the number of the citizen, for what one has and another has not
+	 * @param there   at the place where the activity is done (behind the counter, on the bench), and not on the way
+	 * @param weather h hot, m mild, c cold
+	 * @param turn    counts the half minutes: a barman does not do the same thing all morning
+	 */
+	public record Momento(Profession job, Activity doing, boolean female, int age, int index, boolean seated, boolean there, char weather, boolean sunday, double hour, long turn) {
+		int one(int in) {
+			return Math.floorMod(index, in);
+		}
+
+		int now(int in) {
+			return (int) Math.floorMod(turn + index, (long) in);
+		}
+	}
+
+	/** On the head, in the right hand, in the left one; what the hands keep doing, and what they do now and then. Each may be null. */
+	public record Abitudine(Accessorio head, Accessorio hand, Accessorio other, Gesto habit, Gesto act, boolean telephone) {
+		private static Abitudine hands(Accessorio hand, Accessorio other, Gesto habit, Gesto act) {
+			return new Abitudine(null, hand, other, habit, act, false);
+		}
+
+		private static Abitudine keeps(Accessorio hand, Gesto habit) {
+			return hands(hand, null, habit, null);
+		}
+
+		private static Abitudine does(Accessorio hand, Gesto act) {
+			return hands(hand, null, null, act);
+		}
+
+		private Abitudine with(Accessorio onTheHead) {
+			return new Abitudine(onTheHead, hand, other, habit, act, telephone);
+		}
+	}
+
+	private static final Abitudine NOTHING = new Abitudine(null, null, null, null, null, false);
+
+	private Abitudini() {
+	}
+
+	public static Abitudine of(Momento m) {
+		Abitudine hands = m.doing() == Activity.WORK || m.doing() == Activity.FISHING ? work(m) : leisure(m);
+		return hands.with(head(m));
+	}
+
+	// ------------------------------------------------------------------ on the head
+
+	private static Accessorio head(Momento m) {
+		boolean hot = m.weather() == 'h', cold = m.weather() == 'c';
+		if (m.doing() == Activity.CHURCH && m.there()) {
+			return null; // one takes the hat off in church
+		}
+		if (m.doing() == Activity.WORK || m.doing() == Activity.FISHING) {
+			switch (m.job()) {
+				case POLIZIOTTO -> {
+					return BERRETTO_POLIZIA;
+				}
+				case CARABINIERE -> {
+					return BERRETTO_CARABINIERE;
+				}
+				case VIGILE -> {
+					return BERRETTO_VIGILE;
+				}
+				case FINANZIERE -> {
+					return BERRETTO_FINANZA;
+				}
+				case GUARDIA_COSTIERA -> {
+					return BERRETTO_MARINA;
+				}
+				case MURATORE -> {
+					return ELMETTO_CANTIERE;
+				}
+				case OPERAIO, PORTUALE -> {
+					return m.one(2) == 0 ? ELMETTO_CANTIERE : CAPPELLINO_BLU;
+				}
+				case SALINARO -> {
+					return CAPPELLO_PAGLIA;
+				}
+				case PESCATORE -> {
+					return hot ? CAPPELLO_PAGLIA : BERRETTO_LANA;
+				}
+				default -> {
+				}
+			}
+		}
+		if (m.doing() == Activity.MARE) {
+			return m.age() < 13 ? (m.one(3) == 0 ? CAPPELLINO_ROSSO : null) : m.one(4) == 0 ? CAPPELLO_PAGLIA : null;
+		}
+		if (m.job() == Profession.TURISTA && !cold) {
+			return switch (m.one(6)) {
+				case 0, 1 -> CAPPELLO_PAGLIA;
+				case 2 -> CAPPELLINO_ROSSO;
+				case 3 -> CAPPELLINO_BLU;
+				default -> null;
+			};
+		}
+		if (coppola(m.female(), m.age(), m.index())) {
+			// the fisherman at rest has his straw hat in summer
+			return hot && m.one(9) == 1 ? CAPPELLO_PAGLIA : COPPOLA;
+		}
+		if (m.age() >= 13 && m.age() < 21 && m.one(7) < 2) {
+			return m.one(7) == 0 ? CUFFIE_MUSICA : CAPPELLINO_BLU;
+		}
+		if (cold && !m.there() && (m.age() < 13 ? m.one(2) == 0 : m.age() < 50 && m.one(7) == 3)) {
+			return BERRETTO_LANA;
+		}
+		return null;
+	}
+
+	/** The coppola is for the honest old men (A-01): two men in three from sixty up. */
+	public static boolean coppola(boolean female, int age, int index) {
+		return !female && age >= 60 && Math.floorMod(index, 3) != 0;
+	}
+
+	// ------------------------------------------------------------------ at work
+
+	/** Behind a stall of the market or of a feast: one gives a taste of what is sweet, the others cry their wares and serve. */
+	public static Abitudine stall(String goods, Momento m) {
+		Abitudine hands = switch (goods) {
+			case "calia", "dolciumi" -> Abitudine.does(CONO_CALIA, m.now(3) == 0 ? Gesto.ABBANNIA : Gesto.PORGE);
+			case "pesce" -> Abitudine.does(SGOMBRO, m.now(2) == 0 ? Gesto.ABBANNIA : Gesto.MOSTRA);
+			default -> Abitudine.does(null, m.now(2) == 0 ? Gesto.ABBANNIA : Gesto.SERVE);
+		};
+		return hands.with(head(m));
+	}
+
+	private static Abitudine work(Momento m) {
+		if (!m.there()) {
+			return switch (m.job()) {
+				case AVVOCATO, MAGISTRATO -> Abitudine.keeps(BORSA_AVVOCATO, null);
+				case MEDICO, INFERMIERE -> Abitudine.keeps(FASCICOLO, null);
+				case PESCATORE -> m.doing() == Activity.FISHING ? Abitudine.keeps(RETE_IN_SPALLA, Gesto.IN_SPALLA) : NOTHING;
+				case SALINARO -> Abitudine.keeps(CESTO_SALE, Gesto.IN_SPALLA);
+				case GIORNALISTA -> Abitudine.keeps(MACCHINA_FOTOGRAFICA, null);
+				default -> NOTHING;
+			};
+		}
+		boolean market = m.hour() >= 7 && m.hour() < 13.5;
+		return switch (m.job()) {
+			case BARISTA -> switch (m.now(3)) {
+				case 0 -> Abitudine.keeps(BICCHIERE, Gesto.ASCIUGA);
+				case 1 -> Abitudine.does(PORTAFILTRO, Gesto.BATTE_FILTRO);
+				default -> Abitudine.does(TAZZINA, Gesto.SERVE);
+			};
+			case RISTORATORE -> m.now(2) == 0 ? Abitudine.does(TAZZINA, Gesto.SERVE) : Abitudine.hands(PENNA, TACCUINO, Gesto.SCRIVE, null);
+			case PESCIVENDOLO -> Abitudine.does(SGOMBRO, market && m.now(2) == 0 ? Gesto.ABBANNIA : Gesto.MOSTRA);
+			case FRUTTIVENDOLO -> Abitudine.does(null, market && m.now(2) == 0 ? Gesto.ABBANNIA : Gesto.SERVE);
+			case PASTICCERE -> m.now(3) == 0 ? Abitudine.does(GUANTIERA_DOLCI, Gesto.PORGE) : Abitudine.does(null, Gesto.SERVE);
+			case PANETTIERE, MACELLAIO, ALBERGATORE -> Abitudine.does(null, Gesto.SERVE);
+			case COMMERCIANTE, TABACCAIO, FARMACISTA -> m.now(3) == 0 ? Abitudine.keeps(null, Gesto.BATTE_A_MACCHINA) : Abitudine.does(null, Gesto.SERVE);
+			case IMPIEGATO -> m.one(3) == 0 && m.now(2) == 0 ? Abitudine.hands(TIMBRO, TIMBRO, Gesto.TIMBRA, null) : Abitudine.keeps(null, Gesto.BATTE_A_MACCHINA);
+			case AVVOCATO, MAGISTRATO, MEDICO -> m.now(3) == 0 ? Abitudine.keeps(null, Gesto.BATTE_A_MACCHINA) : m.now(3) == 1 ? Abitudine.hands(PENNA, TACCUINO, Gesto.SCRIVE, null) : Abitudine.does(FASCICOLO, Gesto.LEVA_OCCHIALI);
+			case INFERMIERE -> Abitudine.hands(PENNA, TACCUINO, Gesto.SCRIVE, null);
+			case INSEGNANTE -> m.now(2) == 0 ? Abitudine.keeps(LIBRO, Gesto.LEGGE) : Abitudine.hands(null, null, Gesto.CHIACCHIERA, Gesto.INDICA);
+			case GIORNALISTA -> m.now(3) == 0 ? Abitudine.does(MACCHINA_FOTOGRAFICA, Gesto.FOTOGRAFA) : Abitudine.hands(PENNA, TACCUINO, Gesto.SCRIVE, null);
+			case POLIZIOTTO, CARABINIERE, FINANZIERE, GUARDIA_COSTIERA -> m.seated() ? Abitudine.keeps(FASCICOLO, Gesto.TAMBURELLA) : Abitudine.keeps(null, Gesto.MANI_DIETRO);
+			case VIGILE -> m.now(4) == 0 ? Abitudine.hands(PENNA, TACCUINO, Gesto.SCRIVE, null) : m.now(4) == 1 ? Abitudine.does(null, Gesto.FISCHIA) : Abitudine.keeps(null, Gesto.MANI_DIETRO);
+			case MURATORE -> m.now(2) == 0 ? Abitudine.keeps(PENNELLO, Gesto.DIPINGE) : Abitudine.keeps(BADILE, Gesto.SPALA);
+			case OPERAIO -> Abitudine.keeps(BADILE, Gesto.SPALA);
+			case PORTUALE -> Abitudine.does(null, Gesto.INDICA);
+			case PESCATORE -> m.now(4) == 0 ? Abitudine.does(null, Gesto.QUANTO_ERA_GRANDE) : Abitudine.keeps(AGO_RETE, Gesto.RAMMENDA);
+			case SALINARO -> m.now(3) == 0 ? Abitudine.keeps(CESTO_SALE, Gesto.IN_SPALLA) : Abitudine.keeps(PALA_SALINARO, Gesto.SPALA);
+			case PARRUCCHIERE -> Abitudine.keeps(null, Gesto.CHIACCHIERA);
+			case PRETE -> m.now(2) == 0 ? Abitudine.keeps(LIBRO, Gesto.LEGGE) : Abitudine.does(null, Gesto.STRETTA_DI_MANO);
+			default -> NOTHING;
+		};
+	}
+
+	// ------------------------------------------------------------------ the rest of the day
+
+	private static Abitudine leisure(Momento m) {
+		boolean old = m.age() >= 60, hot = m.weather() == 'h', cold = m.weather() == 'c';
+		boolean strolling = m.doing() == Activity.PASSEGGIATA;
+		if (m.age() < 12 || m.doing() == Activity.MARE) {
+			return m.age() < 12 && strolling && m.now(4) == 0 ? Abitudine.does(null, Gesto.SALUTA) : NOTHING;
+		}
+		// the pastries of the Sunday: somebody is always carrying them
+		if (m.sunday() && m.hour() >= 10.4 && m.hour() < 13.3 && m.age() >= 18 && m.one(7) == 0 && (strolling || m.doing() == Activity.VISIT || m.doing() == Activity.CHURCH && !m.there())) {
+			return Abitudine.keeps(GUANTIERA_DOLCI, Gesto.PORTA);
+		}
+		if (m.job() == Profession.TURISTA) {
+			return m.one(2) == 0 ? Abitudine.does(MACCHINA_FOTOGRAFICA, Gesto.FOTOGRAFA) : Abitudine.does(null, Gesto.INDICA);
+		}
+		if (m.job() == Profession.PRETE) {
+			return m.doing() == Activity.CHURCH ? Abitudine.does(null, Gesto.STRETTA_DI_MANO) : Abitudine.keeps(LIBRO, Gesto.LEGGE);
+		}
+		switch (m.doing()) {
+			case CHURCH -> {
+				return m.female() && m.age() >= 55 && m.one(3) == 0 && !cold ? Abitudine.keeps(VENTAGLIO, Gesto.SVENTOLA) : NOTHING;
+			}
+			case MARKET -> {
+				return m.one(5) == 0 ? Abitudine.does(PANARU, Gesto.INDICA) : fan(m, cold, Abitudine.does(null, m.now(3) == 0 ? Gesto.MANO_A_CARCIOFO : m.now(3) == 1 ? Gesto.NZU : Gesto.INDICA));
+			}
+			case VISIT -> {
+				return m.one(4) == 0 ? Abitudine.keeps(GUANTIERA_DOLCI, Gesto.PORTA) : fan(m, cold, NOTHING);
+			}
+			case FRESCO -> {
+				if (m.female()) {
+					return hot && m.one(2) == 0 ? Abitudine.hands(VENTAGLIO, null, Gesto.SVENTOLA, Gesto.SALUTA) : Abitudine.hands(null, null, m.now(2) == 0 ? Gesto.CHIACCHIERA : Gesto.GINOCCHIA, Gesto.SALUTA);
+				}
+				return hot && m.one(3) == 0 ? Abitudine.hands(VENTAGLIO_CARTA, null, Gesto.SVENTOLA, Gesto.SALUTA_COPPOLA) : Abitudine.hands(null, null, Gesto.GINOCCHIA, m.now(2) == 0 ? Gesto.SALUTA_COPPOLA : Gesto.NZU);
+			}
+			case BAR, RESTAURANT -> {
+				if (old && !m.female() && m.doing() == Activity.BAR) {
+					return m.one(2) == 0 ? Abitudine.keeps(GIORNALE, Gesto.LEGGE) : m.seated() ? Abitudine.hands(null, CARTE_SICILIANE, Gesto.TIENE_CARTE, Gesto.GIOCA_CARTA) : Abitudine.does(null, Gesto.SALUTA_COPPOLA);
+				}
+				return m.seated() ? Abitudine.hands(null, null, m.now(2) == 0 ? Gesto.CHIACCHIERA : Gesto.GINOCCHIA, Gesto.RIDE) : Abitudine.does(null, small(m));
+			}
+			case PASSEGGIATA -> {
+				if (!old) {
+					return m.age() < 30 && m.one(3) == 0 ? new Abitudine(null, null, null, Gesto.TELEFONO, null, true) : Abitudine.does(null, small(m));
+				}
+				if (m.female()) {
+					return fan(m, cold, Abitudine.does(null, small(m)));
+				}
+				if (m.one(4) == 0) {
+					return Abitudine.keeps(GIORNALE, Gesto.LEGGE);
+				}
+				Gesto tale = m.one(7) == 3 ? Gesto.QUANTO_ERA_GRANDE : m.now(3) == 0 ? Gesto.NZU : Gesto.SALUTA_COPPOLA;
+				return m.age() >= 74 && m.one(4) == 1 ? Abitudine.does(BASTONE, tale) : Abitudine.hands(null, null, m.seated() ? Gesto.GINOCCHIA : Gesto.MANI_DIETRO, tale);
+			}
+			default -> {
+				return NOTHING;
+			}
+		}
+	}
+
+	private static Abitudine fan(Momento m, boolean cold, Abitudine otherwise) {
+		return m.female() && m.age() >= 55 && m.one(3) == 0 && !cold ? Abitudine.hands(VENTAGLIO, null, Gesto.SVENTOLA, otherwise.act()) : otherwise;
+	}
+
+	/** Small gestures of whoever stands about with somebody. */
+	private static Gesto small(Momento m) {
+		return switch (m.now(6)) {
+			case 0 -> Gesto.MANO_A_CARCIOFO;
+			case 1 -> Gesto.RIDE;
+			case 2 -> Gesto.NZU;
+			case 3 -> Gesto.INDICA;
+			case 4 -> Gesto.GUARDA_OROLOGIO;
+			default -> null;
+		};
+	}
+}

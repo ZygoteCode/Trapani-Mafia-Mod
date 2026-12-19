@@ -1,0 +1,115 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/interni/letto_legno.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/letto_crema",
+    "1": "trapani_mafia:block/arredi/mobili_noce",
+    "particle": "trapani_mafia:block/arredi/letto_crema"
+  },
+  "elements": [
+    {
+      "name": "cuscino_0",
+      "from": [
+        2.4,
+        9.8,
+        7.4
+      ],
+      "to": [
+        15.0,
+        12.0,
+        14.2
+      ],
+      "rotation": {
+        "angle": 6,
+        "axis": "x",
+        "origin": [
+          16.0,
+          10.0,
+          14.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            8,
+            13,
+            10
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            11,
+            8,
+            13,
+            10
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            11,
+            8,
+            13,
+            10
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            8,
+            11,
+            10
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "testiera_0",
+      "from": [
+        0.0,
+        0.0,
+        14.6
+      ],
+      "to": [
+        16.0,
+        17.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            4,
+            16
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            0.35,
+            12
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            4,
+            8.35
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/portale_milo.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/milo",
+    "particle": "trapani_mafia:block/arredi/milo"
+  },
+  "elements": [
+    {
+      "name": "mensola_a",
+      "from": [
+        2.2,
+        -4.0,
+        -8.0
+      ],
+      "to": [
+        9.8,
+        4.0,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.3333,
+            2,
+            5.9667,
+            3
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            5.3333,
+            2,
+            6,
+            3
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            5.3333,
+            2,
+            6,
+            3
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            5.3333,
+            2,
+            5.9667,
+            3
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            5.3333,
+            2,
+            5.9667,
+            3
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "mensola_voluta_a",
+      "from": [
+        1.6,
+        4.0,
+        -10.6
+      ],
+      "to": [
+        10.4,
+        8.0,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.3333,
+            2,
+            6.0667,
+            2.5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            5.3333,
+            2,
+            6.2167,
+            2.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            5.3333,
+            2,
+            6.2167,
+            2.5
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            5.3333,
+            2,
+            6.0667,
+            3.325
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            5.3333,
+            2,
+            6.0667,
+            3.325
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "sottobalcone_0",
+      "from": [
+        -1.0,
+        8.0,
+        -11.4
+      ],
+      "to": [
+        32.0,
+        11.0,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.3333,
+            2,
+            8,
+            2.375
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            5.3333,
+            2,
+            6.2833,
+            2.375
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            5.3333,
+            2,
+            8,
+            3.425
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            5.3333,
+            2,
+            8,
+            3.425
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "lastra_0",
+      "from": [
+        -3.0,
+        11.0,
+        -14.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.3333,
+            2,
+            6.9167,
+            2.625
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            5.3333,
+            2,
+            6.5,
+            2.625
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            5.3333,
+            2,
+            6.9167,
+            3.75
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            5.3333,
+            2,
+            6.9167,
+            3.75
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

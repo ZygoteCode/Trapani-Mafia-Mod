@@ -1,0 +1,155 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "trapani_mafia:block/arredi/mobili_noce",
+		"particle": "trapani_mafia:block/arredi/mobili_noce"
+	},
+	"elements": [
+		{
+			"name": "corpo",
+			"from": [
+				0,
+				1,
+				5
+			],
+			"to": [
+				16,
+				30,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0.5,
+						4,
+						7.75
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						0,
+						8,
+						2.75,
+						12
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						0,
+						8,
+						2.75,
+						12
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "cimasa",
+			"from": [
+				-0.3,
+				30,
+				4.2
+			],
+			"to": [
+				16.3,
+				32,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						4,
+						0.5
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						4,
+						8,
+						6.95,
+						8.5
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						4,
+						8,
+						6.95,
+						8.5
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						4,
+						8,
+						8,
+						10.95
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						4,
+						8,
+						8,
+						10.95
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "zoccolo",
+			"from": [
+				0.4,
+				0,
+				6
+			],
+			"to": [
+				15.6,
+				1,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						12,
+						7.8,
+						12.25
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						4,
+						12,
+						6.5,
+						12.25
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						4,
+						12,
+						6.5,
+						12.25
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

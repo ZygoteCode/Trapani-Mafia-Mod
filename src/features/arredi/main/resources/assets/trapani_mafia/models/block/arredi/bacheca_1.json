@@ -1,0 +1,220 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/interni/bacheca.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/colonnine",
+    "1": "trapani_mafia:block/arredi/strada",
+    "particle": "trapani_mafia:block/arredi/colonnine"
+  },
+  "elements": [
+    {
+      "name": "pannello",
+      "from": [
+        1.4,
+        -5.0,
+        7.5
+      ],
+      "to": [
+        14.6,
+        9.0,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12,
+            4,
+            13.65,
+            4.25
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            12,
+            4,
+            13.65,
+            4.25
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "falda_nord",
+      "from": [
+        -1.0,
+        10.6,
+        2.9
+      ],
+      "to": [
+        17.0,
+        11.4,
+        8.2
+      ],
+      "rotation": {
+        "angle": -24,
+        "axis": "x",
+        "origin": [
+          8.0,
+          11.2,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            4,
+            14,
+            4.2
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            12,
+            4,
+            12.6625,
+            4.2
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            12,
+            4,
+            14,
+            4.2
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            12,
+            4,
+            12.6625,
+            4.2
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            12,
+            4,
+            14,
+            5.325
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            12,
+            4,
+            14,
+            5.325
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "falda_sud",
+      "from": [
+        -1.0,
+        10.6,
+        7.8
+      ],
+      "to": [
+        17.0,
+        11.4,
+        13.1
+      ],
+      "rotation": {
+        "angle": 24,
+        "axis": "x",
+        "origin": [
+          8.0,
+          11.2,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            4,
+            14,
+            4.2
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            12,
+            4,
+            12.6625,
+            4.2
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            12,
+            4,
+            14,
+            4.2
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            12,
+            4,
+            12.6625,
+            4.2
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            12,
+            4,
+            14,
+            5.325
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            12,
+            4,
+            14,
+            5.325
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

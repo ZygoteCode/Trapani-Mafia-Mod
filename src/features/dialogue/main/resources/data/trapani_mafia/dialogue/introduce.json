@@ -1,0 +1,45 @@
+{
+ "topic": "introduce",
+ "lines": [
+  {
+   "id": "in.1",
+   "scn": "Piaciri! Iu sugnu {fullname}.",
+   "it": "Piacere! Io sono {fullname}.",
+   "en": "Pleased to meet you! I'm {fullname}.",
+   "certainty": "comune"
+  },
+  {
+   "id": "in.2",
+   "scn": "Piaciri, {name}. Abitu ccà, in {street}.",
+   "it": "Piacere, {name}. Abito qui, in {street}.",
+   "en": "Nice to meet you, I'm {name}. I live right here, on {street}.",
+   "certainty": "da_verificare"
+  },
+  {
+   "id": "in.3",
+   "scn": "Iu sugnu {name}. Tutti mi canusciunu, sai?",
+   "it": "Io sono {name}. Tutti mi conoscono, sai?",
+   "en": "I'm {name}. Everybody knows me, you know?",
+   "certainty": "da_verificare",
+   "when": {
+    "traits_any": [
+     "AMBIZIOSO",
+     "SOCIEVOLE"
+    ]
+   }
+  },
+  {
+   "id": "in.4",
+   "scn": "{name}. E tu cu si? Di unni veni?",
+   "it": "{name}. E tu chi sei? Da dove vieni?",
+   "en": "{name}. And who are you? Where are you from?",
+   "certainty": "da_verificare",
+   "when": {
+    "traits_any": [
+     "DIFFIDENTE",
+     "CURIOSO"
+    ]
+   }
+  }
+ ]
+}

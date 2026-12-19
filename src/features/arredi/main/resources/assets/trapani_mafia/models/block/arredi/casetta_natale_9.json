@@ -1,0 +1,97 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/mercato/casetta_natale.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/casetta",
+    "particle": "trapani_mafia:block/arredi/casetta"
+  },
+  "elements": [
+    {
+      "name": "montante_est",
+      "from": [
+        14.0,
+        -16.0,
+        8.0
+      ],
+      "to": [
+        16.0,
+        20.0,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "ghirlanda",
+      "from": [
+        -16.0,
+        9.4,
+        7.2
+      ],
+      "to": [
+        16.0,
+        14.0,
+        7.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            8,
+            9
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            8,
+            9
+          ],
+          "texture": "#0"
+        }
+      },
+      "light_emission": 13
+    }
+  ]
+}

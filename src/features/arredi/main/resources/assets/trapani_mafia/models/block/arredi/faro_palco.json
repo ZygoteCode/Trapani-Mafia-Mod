@@ -1,0 +1,175 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/mercato/faro_palco.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/mercato",
+    "particle": "trapani_mafia:block/arredi/mercato"
+  },
+  "elements": [
+    {
+      "name": "staffa",
+      "from": [
+        7,
+        11,
+        7
+      ],
+      "to": [
+        9,
+        16,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            4.25,
+            1.25
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            4.25,
+            1.25
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            4.25,
+            1.25
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            4.25,
+            1.25
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "corpo",
+      "from": [
+        4.6,
+        4.6,
+        5
+      ],
+      "to": [
+        11.4,
+        11.4,
+        13
+      ],
+      "rotation": {
+        "angle": 25,
+        "axis": "x",
+        "origin": [
+          8,
+          8,
+          9
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            14,
+            4,
+            14.85,
+            5.7
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            14,
+            4,
+            15,
+            5.7
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            14,
+            4,
+            14.85,
+            5.7
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            14,
+            4,
+            15,
+            5.7
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            14,
+            4,
+            14.85,
+            6
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            14,
+            4,
+            14.85,
+            6
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "vetro",
+      "from": [
+        5.2,
+        5.2,
+        4.9
+      ],
+      "to": [
+        10.8,
+        10.8,
+        4.9
+      ],
+      "rotation": {
+        "angle": 25,
+        "axis": "x",
+        "origin": [
+          8,
+          8,
+          9
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            2,
+            16
+          ],
+          "texture": "#0"
+        }
+      },
+      "light_emission": 15
+    }
+  ]
+}

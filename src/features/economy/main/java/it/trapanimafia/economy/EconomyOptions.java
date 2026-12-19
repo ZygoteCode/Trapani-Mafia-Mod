@@ -1,0 +1,207 @@
+package it.trapanimafia.economy;
+
+import it.trapanimafia.core.TrapaniConfig;
+import it.trapanimafia.dialogue.DialogueOptions;
+import it.trapanimafia.dialogue.DialogueOptions.Option;
+import it.trapanimafia.dialogue.DialogueOptions.Reply;
+import it.trapanimafia.dialogue.Spoken;
+import it.trapanimafia.economy.shop.ShopCatalog;
+import it.trapanimafia.economy.shop.ShopStock;
+import it.trapanimafia.residents.ResidentsFeature;
+import it.trapanimafia.residents.entity.CittadinoEntity;
+import it.trapanimafia.residents.model.Activity;
+import it.trapanimafia.residents.model.Resident;
+import it.trapanimafia.residents.sim.RoutinePlanner;
+import it.trapanimafia.world.CityRepository;
+import it.trapanimafia.world.city.CityFeatures.Poi;
+import it.trapanimafia.world.live.Fair;
+import it.trapanimafia.world.live.Marineria;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+/** Conversation options of the economy: buy from shopkeepers at work, offer a coffee. */
+final class EconomyOptions implements DialogueOptions.Provider {
+	private static final long COFFEE = 120;
+	/** player -> npc entity id of the shop counter they are browsing */
+	private final Map<UUID, Integer> browsing = new HashMap<>();
+	private Map<Long, Poi> poiByRef;
+
+	private Poi workplace(Resident r) {
+		if (poiByRef == null) {
+			poiByRef = new HashMap<>();
+			CityRepository.Loaded city = CityRepository.get();
+			if (city != null) {
+				for (Poi p : city.data().pois()) {
+					poiByRef.put(p.osmRef(), p);
+				}
+			}
+		}
+		return poiByRef.get(r.work().poiRef());
+	}
+
+	/** Where one buys from somebody: a shop of the map, or a stall; its own till and its own goods. */
+	record Counter(long ref, List<ShopCatalog.Offer> offers, String name) {
+	}
+
+	List<ShopCatalog.Offer> offers(CittadinoEntity npc, Resident r) {
+		Counter shop = counter(npc, r);
+		return shop == null ? List.of() : shop.offers();
+	}
+
+	Counter counter(CittadinoEntity npc, Resident r) {
+		String load = EconomyFeature.PEDDLERS.get(r.id());
+		if (load != null) {
+			return new Counter(Long.MIN_VALUE / 2 + r.identity().index(), ShopCatalog.stall(load), Component.translatable("trapani_mafia.economy.peddler").getString());
+		}
+		if (r.activity != Activity.WORK) {
+			return null;
+		}
+		Fair.Stall stall = r.onDuty ? Fair.stall(r.targetX, r.targetZ) : null;
+		if (stall != null) {
+			double dx = npc.getX() - r.targetX - 0.5, dz = npc.getZ() - r.targetZ - 0.5;
+			return dx * dx + dz * dz <= 16 ? new Counter(stall.ref(), ShopCatalog.stall(stall.goods()), Component.translatable("trapani_mafia.economy.stall").getString()) : null;
+		}
+		Poi shop = r.onDuty ? null : openShop(npc, r);
+		return shop == null ? null : new Counter(shop.osmRef(), ShopCatalog.offers(shop.kind()),
+				r.work().placeName().isEmpty() ? Component.translatable(r.profession().key()).getString() : r.work().placeName());
+	}
+
+	private Poi openShop(CittadinoEntity npc, Resident r) {
+		if (!r.work().hasPlace()) {
+			return null;
+		}
+		Poi poi = workplace(r);
+		if (poi == null || !ShopCatalog.sells(poi.kind())) {
+			return null;
+		}
+		double dx = npc.getX() - poi.blockX(), dz = npc.getZ() - poi.blockZ();
+		return dx * dx + dz * dz <= 24 * 24 ? poi : null;
+	}
+
+	@Override
+	public void collect(ServerPlayer player, CittadinoEntity npc, Resident r, List<Option> out) {
+		Counter shop = counter(npc, r);
+		Integer session = browsing.get(player.getUUID());
+		if (shop != null && session != null && session == npc.getId()) {
+			long day = RoutinePlanner.day(npc.level().getOverworldClockTime());
+			ShopStock.Shop state = EconomyFeature.shops(player.level().getServer()).open(shop.ref(), shop.offers(), day);
+			int order = 1;
+			for (ShopCatalog.Offer o : shop.offers()) {
+				Item item = BuiltInRegistries.ITEM.getValue(Identifier.parse(o.itemId()));
+				int left = state.stock.getOrDefault(o.itemId(), 0);
+				out.add(new Option("compra:" + o.itemId(), Component.translatable("trapani_mafia.economy.option.item",
+						new ItemStack(item).getHoverName(), Money.format(price(o, RoutinePlanner.day(npc.level().getOverworldClockTime()))), left), order++));
+			}
+			out.add(new Option("negozio_fine", Component.translatable("trapani_mafia.economy.option.done"), 900));
+			return;
+		}
+		if (shop != null) {
+			out.add(new Option("negozio", Component.translatable("trapani_mafia.economy.option.shop"), 5));
+		}
+		long day = RoutinePlanner.day(npc.level().getOverworldClockTime());
+		Resident.Relation rel = r.relation(player.getUUID());
+		if (!rel.memories.contains("caffe:" + day) && r.identity().age() >= 14) {
+			out.add(new Option("offri_caffe", Component.translatable("trapani_mafia.economy.option.coffee", Money.format(COFFEE)), 40));
+		}
+	}
+
+	private static long price(ShopCatalog.Offer o, long day) {
+		long price = o.priceCents() * TrapaniConfig.get().economy.priceMultiplierPercent / 100;
+		// the fish follows the sea; to the ten cents, as it is written on the cards
+		return Marineria.fish(o.itemId()) ? Math.round(price * Marineria.price(day) / 1000.0) * 10 : price;
+	}
+
+	@Override
+	public Reply handle(ServerPlayer player, CittadinoEntity npc, Resident r, String id) {
+		if (id.equals("negozio")) {
+			browsing.put(player.getUUID(), npc.getId());
+			return Reply.of(line(npc, r, player, "shop_offer"));
+		}
+		if (id.equals("negozio_fine")) {
+			browsing.remove(player.getUUID());
+			return Reply.of(line(npc, r, player, "thanks"));
+		}
+		if (id.startsWith("compra:")) {
+			return Reply.of(buy(player, npc, r, id.substring("compra:".length()), player.getInventory()::add));
+		}
+		if (id.equals("offri_caffe")) {
+			if (!EconomyService.pay(player, COFFEE, "trapani_mafia.ledger.coffee", r.fullName())) {
+				return Reply.of(line(npc, r, player, "shop_broke"));
+			}
+			long day = RoutinePlanner.day(npc.level().getOverworldClockTime());
+			Resident.Relation rel = r.relation(player.getUUID());
+			rel.remember("caffe:" + day);
+			rel.changeAffinity(4);
+			rel.changeTrust(1);
+			ResidentsFeature.markDirty();
+			return Reply.of(line(npc, r, player, "thanks"));
+		}
+		return null;
+	}
+
+	Spoken buy(ServerPlayer player, CittadinoEntity npc, Resident r, String itemId, java.util.function.Consumer<ItemStack> handover) {
+		Counter shop = counter(npc, r);
+		if (shop == null) {
+			browsing.remove(player.getUUID());
+			return line(npc, r, player, "shop_closed");
+		}
+		ShopCatalog.Offer offer = shop.offers().stream().filter(o -> o.itemId().equals(itemId)).findFirst().orElse(null);
+		if (offer == null) {
+			return line(npc, r, player, "shop_offer");
+		}
+		long day = RoutinePlanner.day(npc.level().getOverworldClockTime());
+		ShopStock stock = EconomyFeature.shops(player.level().getServer());
+		ShopStock.Shop state = stock.open(shop.ref(), shop.offers(), day);
+		int left = state.stock.getOrDefault(itemId, 0);
+		if (left <= 0) {
+			return line(npc, r, player, "shop_empty");
+		}
+		Item item = BuiltInRegistries.ITEM.getValue(Identifier.parse(itemId));
+		ItemStack stack = new ItemStack(item);
+		if (!fits(player.getInventory(), stack)) {
+			return line(npc, r, player, "shop_hands_full");
+		}
+		long price = price(offer, day);
+		if (!EconomyService.pay(player, price, "trapani_mafia.ledger.purchase", stack.getHoverName().getString() + " — " + shop.name())) {
+			return line(npc, r, player, "shop_broke");
+		}
+		handover.accept(stack);
+		npc.gesture(it.trapanimafia.residents.model.Gesto.SERVE);
+		state.stock.put(itemId, left - 1);
+		state.till += price;
+		state.sold++;
+		EconomyFeature.markShopsDirty(player.level().getServer());
+		it.trapanimafia.core.TrapaniEvents.PURCHASE_MADE.invoker().onPurchase(player, shop.ref(), price);
+		Resident.Relation rel = r.relation(player.getUUID());
+		if (!rel.memories.contains("cliente:" + day)) {
+			rel.remember("cliente:" + day);
+			rel.changeAffinity(1);
+			ResidentsFeature.markDirty();
+		}
+		return line(npc, r, player, "shop_thanks");
+	}
+
+	private static boolean fits(Inventory inv, ItemStack stack) {
+		for (int i = 0; i < 36; i++) {
+			ItemStack s = inv.getItem(i);
+			if (s.isEmpty() || (ItemStack.isSameItemSameComponents(s, stack) && s.getCount() < s.getMaxStackSize())) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static Spoken line(CittadinoEntity npc, Resident r, ServerPlayer player, String topic) {
+		return EconomyFeature.speak(npc, r, player, topic);
+	}
+}

@@ -1,0 +1,310 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "cazzuola_oro",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 32,
+		"height": 32
+	},
+	"elements": [
+		{
+			"uuid": "eddacf0b-396f-47b2-916d-2740594c8971",
+			"name": "manico",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				7.2,
+				-2,
+				6.4
+			],
+			"to": [
+				8.8,
+				3.4,
+				8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						1.6,
+						5.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						4,
+						0,
+						5.6,
+						5.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						2,
+						0,
+						3.6,
+						5.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						6,
+						0,
+						7.6,
+						5.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						6,
+						1.6,
+						7.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						2,
+						6,
+						3.6,
+						7.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "a77d80e1-9839-4ba8-b20e-0fc0aee7d313",
+			"name": "collo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				7.6,
+				3.2,
+				6.9
+			],
+			"to": [
+				8.4,
+				5.6,
+				7.7
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						8,
+						0.8,
+						10.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						2,
+						8,
+						2.8,
+						10.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						1,
+						8,
+						1.8,
+						10.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						3,
+						8,
+						3.8,
+						10.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						4,
+						6,
+						4.8,
+						6.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						5,
+						6,
+						5.8,
+						6.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "b1500533-2007-4351-b6a5-6358cbd94d32",
+			"name": "lama",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				4,
+				5.2,
+				7.1
+			],
+			"to": [
+				12,
+				13.2,
+				7.5
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						11,
+						8,
+						19
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"south": {
+					"uv": [
+						8,
+						11,
+						16,
+						19
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"eddacf0b-396f-47b2-916d-2740594c8971",
+		"a77d80e1-9839-4ba8-b20e-0fc0aee7d313",
+		"b1500533-2007-4351-b6a5-6358cbd94d32"
+	],
+	"textures": [
+		{
+			"uuid": "0a3f902d-76f6-4097-8d97-49fd70d865e7",
+			"name": "cazzuola_oro.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAB6UlEQVR4nO1Vy2oUQRQ9dat64ugEMWAkiPoBWQZX+YB5kP+IIK79BZciLvwNH3mYpeJGxK0boxHNBMS4GUkyM9115dzuyIiYhXS3mz5NdVVTDefcc6vudXfXlnV4OIJzwNLCPKYxYv/bCOIcrlzq4P72O4cKIYkXI1cFvDgj5lqLp2pIGqOREllURFUTFCmien6YAxTBaCnEudwFBl/oqlbAJC0cKKIlJwURwUvlAgIdoADxebi0PXcCiMxD1QIOvo9wffEi3ux+hZOAB/eW8fLtIQZ3XtWQACDQZBGe/PwAzq8+qYX4FO7TZk/H04jzc97sv9bfqlWAkPT4JDNyCqkbwuLTSsQEcP6v2NvoKcff9r9s9/VgZ1Dq1ZDZj2kaz6x+40ksPU0yG12eCsXnrf4fMt4/7to+x1ku/bMAVWDp5i0kQeCLojQLluppFnF5Zb3UEi187T/P82o3YpLhx1EKXs/Tnz4+6yl7BKumF0GaqjlWmoCjkwyLK+sYvn6EVhBcaIff+kASXN6qxeHDi4e4sXrb1qUI2NvoafAOrU7b8s815yyL2H3a1eHOQI/HGZLEWbvm7Ntz1ifoTCmV0DlnJ5x57rSDWWw5T9UOHckYMWfelHMt/8uBq93NWitngwYNGjRogLLxEy9U35VKKHBBAAAAAElFTkSuQmCC",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/cazzuola_oro.png",
+			"width": 32,
+			"height": 32,
+			"uv_width": 32,
+			"uv_height": 32,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

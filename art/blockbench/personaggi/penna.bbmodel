@@ -1,0 +1,226 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "penna",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 32,
+		"height": 32
+	},
+	"elements": [
+		{
+			"uuid": "c02dbfae-1c74-4406-8cd4-d23f30aa696c",
+			"name": "fusto",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				7.6,
+				0,
+				6.6
+			],
+			"to": [
+				8.5,
+				7,
+				7.5
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						0.9,
+						7
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						2,
+						0,
+						2.9,
+						7
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						1,
+						0,
+						1.9,
+						7
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						3,
+						0,
+						3.9,
+						7
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						7,
+						0.9,
+						7.9
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						1,
+						7,
+						1.9,
+						7.9
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "f59ac817-4e77-4aa0-ac1f-aa95dee4d7e7",
+			"name": "punta",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				7.8,
+				-0.9,
+				6.8
+			],
+			"to": [
+				8.3,
+				0,
+				7.3
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						2,
+						7,
+						2.5,
+						7.9
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						4,
+						7,
+						4.5,
+						7.9
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						3,
+						7,
+						3.5,
+						7.9
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						5,
+						7,
+						5.5,
+						7.9
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						6,
+						7,
+						6.5,
+						7.5
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						7,
+						7,
+						7.5,
+						7.5
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"c02dbfae-1c74-4406-8cd4-d23f30aa696c",
+		"f59ac817-4e77-4aa0-ac1f-aa95dee4d7e7"
+	],
+	"textures": [
+		{
+			"uuid": "ec0fcf31-7035-4f59-bffb-c70810f6947f",
+			"name": "penna.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAoElEQVR4nO3TvQ0CMQwF4GcnxxVp2IEBmIBNkDhKdqBgCwagYwxKoGMS2vvxQ0E3gynwJ0tx+eTYsu6utGkARAAaXpetwFEmJ2hqAFHU3puKNiANAMFpdA+QaQNoNUDNML+OtFb9AtoISdk9QH7fjt+GAFy3b6ZmBpI/GX+Vl5sTJC1wPqzQ9z3atqWqopSC5+OO/c73LEMIIYQQQgj/5wPXQzXX9SZNPgAAAABJRU5ErkJggg==",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/penna.png",
+			"width": 32,
+			"height": 32,
+			"uv_width": 32,
+			"uv_height": 32,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

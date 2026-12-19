@@ -1,0 +1,57 @@
+package it.trapanimafia.vehicles.client;
+
+import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * A vehicle whose wheels turn with the distance travelled. Its windows are of glass that lets one see who and what is inside; from a seat, in first person, one sees the dashboard
+ * and the pillars, and looks out without the reflections.
+ */
+public final class VehicleModel extends EntityModel<VehicleRenderState> {
+	private final ModelPart body;
+	private final List<ModelPart> wheels = new ArrayList<>();
+	private final ModelPart driver, glass, taxiSign, vendor, load, umbrella;
+
+	public VehicleModel(ModelPart root, String[] wheelNames) {
+		super(root, RenderTypes::entityTranslucent);
+		body = root.getChild("body");
+		for (String name : wheelNames) {
+			wheels.add(body.getChild(name));
+		}
+		driver = part("driver");
+		glass = part("vetri");
+		taxiSign = part("taxi_sign");
+		vendor = part("venditore");
+		load = part("load");
+		umbrella = part("ombrellone");
+	}
+
+	private ModelPart part(String name) {
+		return body.hasChild(name) ? body.getChild(name) : null;
+	}
+
+	private static void show(ModelPart part, boolean shown) {
+		if (part != null) {
+			part.visible = shown;
+		}
+	}
+
+	@Override
+	public void setupAnim(VehicleRenderState state) {
+		super.setupAnim(state);
+		show(driver, state.cityDriver && !state.seller);
+		show(glass, !state.occupantView);
+		show(taxiSign, state.taxi);
+		show(vendor, state.seller && state.cityDriver);
+		show(load, state.seller);
+		show(umbrella, state.seller && !state.cityDriver);
+		float spin = state.walkAnimationPos * 1.8f;
+		for (ModelPart w : wheels) {
+			w.xRot = spin;
+		}
+	}
+}

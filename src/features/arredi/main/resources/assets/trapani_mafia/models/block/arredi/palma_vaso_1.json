@@ -1,0 +1,130 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/strada/palma_vaso.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/verde_vasi",
+    "particle": "trapani_mafia:block/arredi/verde_vasi"
+  },
+  "elements": [
+    {
+      "name": "fronde_0",
+      "from": [
+        -5.0,
+        -1.4,
+        8.0
+      ],
+      "to": [
+        21.0,
+        24.0,
+        8.0
+      ],
+      "rotation": {
+        "x": 0,
+        "y": 57,
+        "z": 0,
+        "origin": [
+          8.0,
+          -2.0,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fronde_1",
+      "from": [
+        -5.0,
+        -1.4,
+        8.0
+      ],
+      "to": [
+        21.0,
+        24.0,
+        8.0
+      ],
+      "rotation": {
+        "angle": -33,
+        "axis": "y",
+        "origin": [
+          8.0,
+          -2.0,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fronde_2",
+      "from": [
+        -5.0,
+        -1.4,
+        8.0
+      ],
+      "to": [
+        21.0,
+        24.0,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

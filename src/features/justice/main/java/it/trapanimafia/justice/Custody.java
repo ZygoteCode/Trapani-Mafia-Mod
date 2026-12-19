@@ -1,0 +1,159 @@
+package it.trapanimafia.justice;
+
+import it.trapanimafia.TrapaniMafiaMod;
+import it.trapanimafia.world.TrapaniWorld;
+import it.trapanimafia.world.city.CityEnums.PoiKind;
+import it.trapanimafia.world.city.CityFeatures.Poi;
+import it.trapanimafia.world.geo.TrapaniGrid;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.Set;
+
+/**
+ * Detention: the player serves the sentence in a cell of a small detention block built (once, on demand) in
+ * the open countryside south-east of the generated city, far from anything the players build. During the
+ * detention the game mode is Adventure (no breaking or placing); the previous mode is restored at release,
+ * which happens in front of the real Casa Circondariale of Trapani. Time counts only while the player is online.
+ */
+final class Custody {
+	/** South-east of the imported region (x up to ~11,700, z up to ~7,000): open land, never part of the city. */
+	static final int ORIGIN_X = 14_000;
+	static final int ORIGIN_Z = 9_000;
+	static final int CELLS = 8;
+	private static final int SPACING = 9;
+
+	private Custody() {
+	}
+
+	static BlockPos center(int cell) {
+		int x = ORIGIN_X + Math.floorMod(cell, CELLS) * SPACING;
+		return new BlockPos(x, it.trapanimafia.world.CityTerrain.standY(x, ORIGIN_Z), ORIGIN_Z);
+	}
+
+	static void detain(ServerPlayer p, int seconds) {
+		ServerLevel city = TrapaniWorld.level(p.level().getServer());
+		if (city == null || seconds <= 0) {
+			return;
+		}
+		int cell = Math.floorMod(p.getUUID().hashCode(), CELLS);
+		ensureCell(city, cell);
+		JusticeData d = JusticeFeature.data(p);
+		String mode = d.detained() && !d.savedMode().isEmpty() ? d.savedMode() : p.gameMode().name();
+		JusticeFeature.save(p, d.withDetention(seconds, mode, cell));
+		p.setGameMode(GameType.ADVENTURE);
+		putInCell(p, city, cell);
+		p.sendSystemMessage(Component.translatable("trapani_mafia.justice.detained", seconds / 60, seconds % 60).withStyle(ChatFormatting.RED));
+	}
+
+	/** Once per second for a detained player: counts down, keeps them inside, releases at the end. */
+	static void tick(ServerPlayer p) {
+		ServerLevel city = TrapaniWorld.level(p.level().getServer());
+		JusticeData d = JusticeFeature.data(p);
+		if (city == null || !d.detained()) {
+			return;
+		}
+		BlockPos c = center(d.cell());
+		if (p.level() != city || p.distanceToSqr(c.getX() + 0.5, c.getY(), c.getZ() + 0.5) > 3.5 * 3.5 + 4) {
+			ensureCell(city, d.cell());
+			putInCell(p, city, d.cell());
+		}
+		if (p.gameMode() != GameType.ADVENTURE) {
+			p.setGameMode(GameType.ADVENTURE);
+		}
+		int left = d.detentionLeft() - 1;
+		if (left <= 0) {
+			release(p);
+		} else {
+			JusticeFeature.save(p, d.withDetentionLeft(left));
+		}
+	}
+
+	static void release(ServerPlayer p) {
+		ServerLevel city = TrapaniWorld.level(p.level().getServer());
+		JusticeData d = JusticeFeature.data(p);
+		GameType mode = GameType.SURVIVAL;
+		try {
+			if (!d.savedMode().isEmpty()) {
+				mode = GameType.valueOf(d.savedMode());
+			}
+		} catch (IllegalArgumentException e) {
+			TrapaniMafiaMod.LOGGER.warn("Modalità di gioco salvata non valida: {}", d.savedMode());
+		}
+		JusticeFeature.save(p, d.released());
+		p.setGameMode(mode);
+		if (city != null) {
+			Poi prison = Places.nearest(PoiKind.PRISON, 0, 0);
+			if (prison == null) {
+				prison = Places.nearest(PoiKind.POLICE, 0, 0);
+			}
+			if (prison != null) {
+				BlockPos out = Places.arrival(city, prison.blockX(), prison.blockZ());
+				p.teleportTo(city, out.getX() + 0.5, out.getY(), out.getZ() + 0.5, Set.of(), p.getYRot(), 0f, true);
+			}
+		}
+		p.sendSystemMessage(Component.translatable("trapani_mafia.justice.released").withStyle(ChatFormatting.GREEN));
+	}
+
+	private static void putInCell(ServerPlayer p, ServerLevel city, int cell) {
+		BlockPos c = center(cell);
+		p.teleportTo(city, c.getX() + 0.5, c.getY(), c.getZ() + 0.5, Set.of(), 180f, 0f, true);
+	}
+
+	/** Builds the cell the first time it is needed (a deepslate tile marks a finished cell). */
+	static void ensureCell(ServerLevel city, int cell) {
+		BlockPos c = center(cell);
+		for (int dx = -1; dx <= 1; dx++) {
+			for (int dz = -1; dz <= 1; dz++) {
+				city.getChunk(((c.getX() + dx * 4) >> 4), ((c.getZ() + dz * 4) >> 4));
+			}
+		}
+		if (city.getBlockState(c.below()).is(Blocks.POLISHED_DEEPSLATE)) {
+			return;
+		}
+		BlockState wall = Blocks.STONE_BRICKS.defaultBlockState();
+		for (int dx = -4; dx <= 4; dx++) {
+			for (int dz = -4; dz <= 4; dz++) {
+				boolean outerRing = Math.max(Math.abs(dx), Math.abs(dz)) == 4;
+				boolean border = Math.max(Math.abs(dx), Math.abs(dz)) == 3;
+				// foundation and floor
+				set(city, c.offset(dx, -2, dz), Blocks.STONE.defaultBlockState());
+				set(city, c.offset(dx, -1, dz), outerRing ? Blocks.STONE_BRICKS.defaultBlockState()
+						: dx == 0 && dz == 0 ? Blocks.POLISHED_DEEPSLATE.defaultBlockState() : Blocks.SMOOTH_STONE.defaultBlockState());
+				for (int y = 0; y <= 4; y++) {
+					BlockState s;
+					if (outerRing) {
+						s = Blocks.AIR.defaultBlockState();
+					} else if (y == 4) {
+						s = dx == 0 && dz == 0 ? Blocks.SEA_LANTERN.defaultBlockState() : wall;
+					} else if (border) {
+						boolean window = dz == -3 && dx == 0 && (y == 1 || y == 2);
+						boolean gate = dz == 3 && dx == 0 && (y == 0 || y == 1);
+						s = window || gate ? Blocks.IRON_BARS.defaultBlockState() : wall;
+					} else {
+						s = Blocks.AIR.defaultBlockState();
+					}
+					set(city, c.offset(dx, y, dz), s);
+				}
+			}
+		}
+		// a bench, a mat to sleep on, a washbasin
+		set(city, c.offset(-2, 0, -2), Blocks.SMOOTH_STONE_SLAB.defaultBlockState());
+		set(city, c.offset(-1, 0, -2), Blocks.SMOOTH_STONE_SLAB.defaultBlockState());
+		set(city, c.offset(2, 0, 1), Blocks.CARPET.pick(net.minecraft.world.item.DyeColor.WHITE).defaultBlockState());
+		set(city, c.offset(2, 0, 2), Blocks.CARPET.pick(net.minecraft.world.item.DyeColor.WHITE).defaultBlockState());
+		set(city, c.offset(2, 0, -2), Blocks.CAULDRON.defaultBlockState());
+		TrapaniMafiaMod.LOGGER.info("Cella {} della Casa Circondariale (sezione di gioco) costruita a {}", cell, c);
+	}
+
+	private static void set(ServerLevel level, BlockPos pos, BlockState state) {
+		level.setBlock(pos, state, Block.UPDATE_ALL);
+	}
+}

@@ -1,0 +1,421 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/strada/semaforo_sbraccio.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "1": "trapani_mafia:block/arredi/semaforo",
+    "particle": "trapani_mafia:block/arredi/strada"
+  },
+  "elements": [
+    {
+      "name": "pannello_alto_p7",
+      "from": [
+        2.4,
+        3.8,
+        7.0
+      ],
+      "to": [
+        13.6,
+        22.6,
+        7.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            5.6,
+            16
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0,
+            12,
+            0.2,
+            16
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            12,
+            5.6,
+            16
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            12,
+            0.2,
+            16
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            12,
+            5.6,
+            12.2
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            0,
+            12,
+            5.6,
+            12.2
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "cassa_alto_p7",
+      "from": [
+        5.3,
+        5.4,
+        3.8
+      ],
+      "to": [
+        10.7,
+        20.8,
+        7.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            2.7,
+            16
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0,
+            12,
+            1.6,
+            16
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            12,
+            1.6,
+            16
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            12,
+            2.7,
+            13.6
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            0,
+            12,
+            2.7,
+            13.6
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "rosso_on_alto_p7",
+      "from": [
+        5.9,
+        15.9,
+        3.76
+      ],
+      "to": [
+        10.1,
+        20.1,
+        3.76
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#1"
+        }
+      },
+      "light_emission": 15
+    },
+    {
+      "name": "visiera_0_alto_p7",
+      "from": [
+        5.7,
+        20.1,
+        1.6
+      ],
+      "to": [
+        10.3,
+        20.5,
+        3.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            14.3,
+            0.2
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            13.1,
+            0.2
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            14.3,
+            0.2
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            13.1,
+            0.2
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            14.3,
+            1.1
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            14.3,
+            1.1
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "giallo_off_alto_p7",
+      "from": [
+        5.9,
+        11.0,
+        3.76
+      ],
+      "to": [
+        10.1,
+        15.2,
+        3.76
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "visiera_1_alto_p7",
+      "from": [
+        5.7,
+        15.2,
+        1.6
+      ],
+      "to": [
+        10.3,
+        15.6,
+        3.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            14.3,
+            0.2
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            13.1,
+            0.2
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            14.3,
+            0.2
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            13.1,
+            0.2
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            14.3,
+            1.1
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            14.3,
+            1.1
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "verde_off_alto_p7",
+      "from": [
+        5.9,
+        6.1,
+        3.76
+      ],
+      "to": [
+        10.1,
+        10.3,
+        3.76
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            4,
+            12,
+            8
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "visiera_2_alto_p7",
+      "from": [
+        5.7,
+        10.3,
+        1.6
+      ],
+      "to": [
+        10.3,
+        10.7,
+        3.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            14.3,
+            0.2
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            13.1,
+            0.2
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            14.3,
+            0.2
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            13.1,
+            0.2
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            14.3,
+            1.1
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            14.3,
+            1.1
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

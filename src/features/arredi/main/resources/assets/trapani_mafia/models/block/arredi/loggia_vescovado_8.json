@@ -1,0 +1,105 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/loggia_vescovado.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/vescovado",
+    "particle": "trapani_mafia:block/arredi/vescovado"
+  },
+  "elements": [
+    {
+      "name": "muro_9",
+      "from": [
+        -0.4,
+        0.0,
+        0.0
+      ],
+      "to": [
+        9.4,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.825,
+            0,
+            2.05,
+            2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            6,
+            2
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            5.225,
+            2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            6,
+            2
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "lesena_2",
+      "from": [
+        2.5,
+        -14.0,
+        -1.2
+      ],
+      "to": [
+        6.5,
+        32.0,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            4.5,
+            2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            4.15,
+            2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            4.15,
+            2
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

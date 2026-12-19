@@ -1,0 +1,191 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/botteghe/confessionale.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/mobili_noce",
+    "1": "trapani_mafia:block/arredi/chiesa",
+    "particle": "trapani_mafia:block/arredi/mobili_noce"
+  },
+  "elements": [
+    {
+      "name": "corpo_0",
+      "from": [
+        -7.7,
+        -10.5,
+        2.5
+      ],
+      "to": [
+        8.3,
+        23.5,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            3,
+            12
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "corpo_1",
+      "from": [
+        8.3,
+        -10.5,
+        2.5
+      ],
+      "to": [
+        24.3,
+        23.5,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            4,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            8,
+            3,
+            12
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "tenda",
+      "from": [
+        -5.7,
+        -9.1,
+        2.3
+      ],
+      "to": [
+        6.3,
+        17.5,
+        2.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            16,
+            8
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "cornice",
+      "from": [
+        -8.3,
+        23.5,
+        1.5
+      ],
+      "to": [
+        24.3,
+        26.5,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            8,
+            8,
+            8.75
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            8,
+            7.25,
+            8.75
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            8,
+            8,
+            8.75
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            8,
+            7.25,
+            8.75
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            4,
+            8,
+            8,
+            11.25
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            4,
+            8,
+            8,
+            11.25
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.338,
+        0.338,
+        0.338
+      ]
+    }
+  }
+}

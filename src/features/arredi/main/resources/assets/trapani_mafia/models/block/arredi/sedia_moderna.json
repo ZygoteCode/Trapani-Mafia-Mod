@@ -1,0 +1,371 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/interni/sedia_moderna.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/tovaglie",
+    "particle": "trapani_mafia:block/arredi/tovaglie"
+  },
+  "elements": [
+    {
+      "name": "gamba_0",
+      "from": [
+        4.4,
+        0,
+        4.6
+      ],
+      "to": [
+        5.2,
+        7,
+        5.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            12,
+            4.2,
+            15.5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            12,
+            4.2,
+            15.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            12,
+            4.2,
+            15.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            12,
+            4.2,
+            15.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "gamba_1",
+      "from": [
+        10.8,
+        0,
+        4.6
+      ],
+      "to": [
+        11.6,
+        7,
+        5.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            12,
+            4.2,
+            15.5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            12,
+            4.2,
+            15.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            12,
+            4.2,
+            15.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            12,
+            4.2,
+            15.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "gamba_2",
+      "from": [
+        4.4,
+        0,
+        11
+      ],
+      "to": [
+        5.2,
+        14.6,
+        11.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            12,
+            4.2,
+            16
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            12,
+            4.2,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            12,
+            4.2,
+            16
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            12,
+            4.2,
+            16
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            4,
+            12,
+            4.2,
+            12.4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "gamba_3",
+      "from": [
+        10.8,
+        0,
+        11
+      ],
+      "to": [
+        11.6,
+        14.6,
+        11.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            12,
+            4.2,
+            16
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            12,
+            4.2,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            12,
+            4.2,
+            16
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            12,
+            4.2,
+            16
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            4,
+            12,
+            4.2,
+            12.4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "seduta",
+      "from": [
+        4.2,
+        7,
+        4.2
+      ],
+      "to": [
+        11.8,
+        8,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "schienale",
+      "from": [
+        4.4,
+        10.4,
+        11
+      ],
+      "to": [
+        11.6,
+        14.4,
+        11.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/monumenti/leone_bronzo.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/bronzo_verde",
+    "particle": "trapani_mafia:block/arredi/bronzo_verde"
+  },
+  "elements": [
+    {
+      "name": "corpo",
+      "from": [
+        -4.0,
+        0.4,
+        3.4
+      ],
+      "to": [
+        18.0,
+        11.0,
+        12.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            11,
+            5.3
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            4.7,
+            5.3
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            11,
+            5.3
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            4.7,
+            5.3
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            11,
+            4.7
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            11,
+            4.7
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "dorso",
+      "from": [
+        -2.0,
+        11.0,
+        4.6
+      ],
+      "to": [
+        17.0,
+        12.4,
+        11.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            9.5,
+            0.7
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            3.5,
+            0.7
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            9.5,
+            0.7
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            3.5,
+            0.7
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            9.5,
+            3.5
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            9.5,
+            3.5
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

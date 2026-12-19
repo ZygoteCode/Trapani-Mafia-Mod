@@ -1,0 +1,71 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "trapani_mafia:block/arredi/vestiti",
+		"particle": "trapani_mafia:block/arredi/vestiti"
+	},
+	"elements": [
+		{
+			"name": "quadro",
+			"from": [
+				1,
+				1.4,
+				15.4
+			],
+			"to": [
+				15,
+				14.4,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						8,
+						16,
+						12
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						12,
+						8,
+						12.25,
+						12
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						12,
+						8,
+						12.25,
+						12
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						12,
+						8,
+						12.25,
+						12
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						12,
+						8,
+						12.25,
+						12
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

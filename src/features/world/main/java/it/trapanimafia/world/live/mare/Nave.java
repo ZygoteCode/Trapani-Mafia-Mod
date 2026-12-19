@@ -1,0 +1,35 @@
+package it.trapanimafia.world.live.mare;
+
+/**
+ * The ships of the harbour, all invented (tools/gen_navi.py makes their models).
+ */
+public enum Nave {
+	/** A small ship for cruises: some six hundred passengers, for a day. */
+	CROCIERA("crociera", 148, 20, 5.5, 4, 0.55, 0.2, 4.5),
+	/** The ferry for the islands: the cars behind, the people in front. */
+	TRAGHETTO("traghetto", 92, 16, 4.5, 4, 0.45, 0.2, 0),
+	/** The hydrofoil for the islands, that runs out of the water on its wings. */
+	ALISCAFO("aliscafo", 31, 6.2, 1, 2, 0.95, 0.26, 0);
+
+	/** The name of its model and of its textures. */
+	public final String id;
+	/** How long and how wide it is, and how deep it goes, in blocks. */
+	public final double length, beam, draft;
+	/** How many times larger than life sixteen pixels of its model are: four, when a pixel is a quarter of a block. */
+	public final float scale;
+	/** How fast it goes at sea and in the harbour, in blocks a tick. */
+	public final double cruise, harbour;
+	/** How far behind its middle the door is by which one goes ashore, in blocks. */
+	public final double door;
+
+	Nave(String id, double length, double beam, double draft, float scale, double cruise, double harbour, double door) {
+		this.id = id;
+		this.length = length;
+		this.beam = beam;
+		this.draft = draft;
+		this.scale = scale;
+		this.cruise = cruise;
+		this.harbour = harbour;
+		this.door = door;
+	}
+}

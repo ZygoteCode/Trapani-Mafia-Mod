@@ -1,0 +1,117 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/parapetto_muratura_fronte"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "ovest": "true"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/parapetto_muratura_ovest"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "est": "true"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/parapetto_muratura_est"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/parapetto_muratura_fronte",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "ovest": "true"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/parapetto_muratura_ovest",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "est": "true"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/parapetto_muratura_est",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/parapetto_muratura_fronte",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "ovest": "true"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/parapetto_muratura_ovest",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "est": "true"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/parapetto_muratura_est",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/parapetto_muratura_fronte",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "ovest": "true"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/parapetto_muratura_ovest",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "est": "true"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/parapetto_muratura_est",
+        "y": 270
+      }
+    }
+  ]
+}

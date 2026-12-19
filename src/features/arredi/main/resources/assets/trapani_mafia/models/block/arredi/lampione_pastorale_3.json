@@ -1,0 +1,72 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/strada/lampione_pastorale.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/strada",
+    "particle": "trapani_mafia:block/arredi/strada"
+  },
+  "elements": [
+    {
+      "name": "fusto_1_p3",
+      "from": [
+        7.15,
+        -6.0,
+        7.15
+      ],
+      "to": [
+        8.85,
+        20.0,
+        8.85
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            8,
+            12.2125,
+            12
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            8,
+            12.2125,
+            12
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            8,
+            12.2125,
+            12
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            8,
+            12.2125,
+            12
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12,
+            8,
+            12.2125,
+            8.425
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

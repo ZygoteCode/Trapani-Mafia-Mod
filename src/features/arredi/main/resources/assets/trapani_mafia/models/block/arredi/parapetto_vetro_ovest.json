@@ -1,0 +1,146 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/architettura/parapetto_vetro.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/balcone_moderno",
+    "particle": "trapani_mafia:block/arredi/balcone_moderno"
+  },
+  "elements": [
+    {
+      "name": "ovest_corrimano",
+      "from": [
+        0,
+        14.4,
+        2.6
+      ],
+      "to": [
+        1,
+        15.6,
+        16
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            8,
+            8,
+            14.7,
+            8.6
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            8,
+            14.7,
+            8.6
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            8,
+            8.5,
+            14.7
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            8,
+            8.5,
+            14.7
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "ovest_traversa",
+      "from": [
+        0,
+        1,
+        2.4
+      ],
+      "to": [
+        1,
+        2,
+        16
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            8,
+            8,
+            14.8,
+            8.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            8,
+            14.8,
+            8.5
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            8,
+            8.5,
+            14.8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            8,
+            8.5,
+            14.8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "ovest_vetro",
+      "from": [
+        0.5,
+        2,
+        2.4
+      ],
+      "to": [
+        0.5,
+        14.4,
+        16
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            8,
+            6.8,
+            14.2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            6.8,
+            14.2
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

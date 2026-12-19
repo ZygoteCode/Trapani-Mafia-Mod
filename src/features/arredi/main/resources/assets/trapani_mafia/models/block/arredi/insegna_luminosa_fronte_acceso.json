@@ -1,0 +1,121 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/strada/insegna_luminosa.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/insegna_luminosa_bianca",
+    "particle": "trapani_mafia:block/arredi/insegna_luminosa_bianca"
+  },
+  "elements": [
+    {
+      "name": "fronte_pannello",
+      "from": [
+        0,
+        2.4,
+        12.7
+      ],
+      "to": [
+        16,
+        13.6,
+        12.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#0"
+        }
+      },
+      "light_emission": 15
+    },
+    {
+      "name": "fronte_sopra",
+      "from": [
+        0,
+        13.6,
+        12.4
+      ],
+      "to": [
+        16,
+        14.6,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            16,
+            0.5
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            16,
+            1.8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            0,
+            16,
+            1.8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fronte_sotto",
+      "from": [
+        0,
+        1.4,
+        12.4
+      ],
+      "to": [
+        16,
+        2.4,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            16,
+            0.5
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            16,
+            1.8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            0,
+            16,
+            1.8
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

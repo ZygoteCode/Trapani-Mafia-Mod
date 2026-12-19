@@ -1,0 +1,275 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "trapani_mafia:block/arredi/finestra_moderna_bianca",
+		"particle": "trapani_mafia:block/arredi/finestra_moderna_bianca"
+	},
+	"elements": [
+		{
+			"name": "davanzale",
+			"from": [
+				0,
+				-1,
+				-1.4
+			],
+			"to": [
+				32,
+				0.5,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						16,
+						8.375
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						8,
+						8,
+						12.35,
+						8.375
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						8,
+						8,
+						12.35,
+						8.375
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						8,
+						8,
+						16,
+						10
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						8,
+						10,
+						16,
+						11
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "cassonetto",
+			"from": [
+				0,
+				13.5,
+				2.4
+			],
+			"to": [
+				32,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						11,
+						16,
+						13
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						8,
+						11,
+						16,
+						13
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						8.25,
+						13.25,
+						11.75,
+						15.75
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "spalla_sx",
+			"from": [
+				0.05,
+				0,
+				6.6
+			],
+			"to": [
+				0.05,
+				13.5,
+				16
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						12,
+						14.5,
+						16,
+						16
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "spalla_dx",
+			"from": [
+				31.95,
+				0,
+				6.6
+			],
+			"to": [
+				31.95,
+				13.5,
+				16
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						12,
+						14.5,
+						16,
+						16
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "imbotte",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				32,
+				16,
+				16
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						12,
+						13,
+						16,
+						14.5
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						12,
+						13,
+						16,
+						14.5
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "telo",
+			"from": [
+				0.2,
+				0.5,
+				3.8
+			],
+			"to": [
+				31.8,
+				13.5,
+				3.8
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						4.75,
+						8,
+						8
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						0,
+						4.75,
+						8,
+						8
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "ante",
+			"from": [
+				0,
+				0.5,
+				6
+			],
+			"to": [
+				32,
+				13.5,
+				6
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						8,
+						8,
+						0,
+						12
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "tende",
+			"from": [
+				0.2,
+				0.5,
+				10
+			],
+			"to": [
+				31.8,
+				13.5,
+				10
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						12,
+						8,
+						16
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

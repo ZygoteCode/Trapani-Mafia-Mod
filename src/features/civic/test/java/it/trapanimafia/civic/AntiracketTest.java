@@ -1,0 +1,51 @@
+package it.trapanimafia.civic;
+
+import com.mojang.serialization.JsonOps;
+import org.junit.jupiter.api.Test;
+
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+class AntiracketTest {
+	private static Antiracket.Case open(int id) {
+		return new Antiracket.Case(id, 1000L + id, "00000000-0000-0000-0000-00000000000" + (id % 10), "Via Torrearsa",
+				"trapani_mafia.poi.bakery", 30, 30 + Antiracket.HEARING_AFTER, 1, List.of(), false, "");
+	}
+
+	@Test
+	void supportCountsOncePerKeyAndTheOutcomeCloses() {
+		Antiracket.Case c = open(1);
+		assertTrue(c.open());
+		Antiracket.Case s = c.supported("p:30:acquisto").supported("p:30:visita");
+		assertEquals(3, s.support(), "the association plus a purchase and a visit");
+		assertTrue(s.support() >= Antiracket.SUPPORT_NEEDED);
+		Antiracket.Case done = s.closed("confermata", true);
+		assertFalse(done.open());
+		assertTrue(done.escorted());
+	}
+
+	@Test
+	void theRegisterKeepsTheLastTwentyReportsAndNumbersThem() {
+		Antiracket.Data d = Antiracket.Data.EMPTY;
+		for (int i = 0; i < 25; i++) {
+			d = d.with(open(d.next()));
+		}
+		assertEquals(20, d.cases().size());
+		assertEquals(26, d.next());
+		assertEquals(6, d.cases().getFirst().id(), "the oldest ones go");
+		Antiracket.Data updated = d.with(d.cases().getLast().closed("ritirata", false));
+		assertEquals(20, updated.cases().size(), "an update replaces the case");
+		assertEquals("ritirata", updated.cases().getLast().outcome());
+	}
+
+	@Test
+	void theRegisterIsSavedAndReadBack() {
+		Antiracket.Data d = Antiracket.Data.EMPTY.with(open(1).supported("p:30:acquisto")).with(open(2).closed("confermata", true));
+		var json = Antiracket.Data.CODEC.encodeStart(JsonOps.INSTANCE, d).getOrThrow();
+		Antiracket.Data back = Antiracket.Data.CODEC.parse(JsonOps.INSTANCE, json).getOrThrow();
+		assertEquals(d, back);
+	}
+}

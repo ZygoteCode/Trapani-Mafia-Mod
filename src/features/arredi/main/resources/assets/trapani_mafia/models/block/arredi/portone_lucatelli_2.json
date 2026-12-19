@@ -1,0 +1,96 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/portone_lucatelli.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/lucatelli",
+    "particle": "trapani_mafia:block/arredi/lucatelli"
+  },
+  "elements": [
+    {
+      "name": "spalla_b_0",
+      "from": [
+        8.0,
+        0.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        29.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8.375,
+            0.6667,
+            12
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8.3333,
+            2,
+            9,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8.3333,
+            2,
+            9.6667,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "stipite_b_0",
+      "from": [
+        8.0,
+        0.0,
+        -1.8
+      ],
+      "to": [
+        13.0,
+        29.0,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.3333,
+            2,
+            8.75,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8.3333,
+            2,
+            8.4833,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8.3333,
+            2,
+            8.4833,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

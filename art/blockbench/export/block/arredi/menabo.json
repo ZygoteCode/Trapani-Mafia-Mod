@@ -1,0 +1,71 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "trapani_mafia:block/arredi/ufficio",
+		"particle": "trapani_mafia:block/arredi/ufficio"
+	},
+	"elements": [
+		{
+			"name": "quadro",
+			"from": [
+				1,
+				0.6,
+				15.2
+			],
+			"to": [
+				31,
+				15.6,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						4,
+						12,
+						8
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						8,
+						4,
+						8.125,
+						8
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						8,
+						4,
+						8.125,
+						8
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						8,
+						4,
+						8.125,
+						8
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						8,
+						4,
+						8.125,
+						8
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

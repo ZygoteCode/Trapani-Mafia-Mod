@@ -1,0 +1,199 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "modded_entity",
+		"box_uv": true
+	},
+	"name": "scia",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 256,
+		"height": 160
+	},
+	"elements": [
+		{
+			"name": "schiuma",
+			"box_uv": true,
+			"rescale": false,
+			"locked": false,
+			"light_emission": 0,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-24,
+				0,
+				0
+			],
+			"to": [
+				24,
+				0,
+				80
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				0,
+				0,
+				40
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						80,
+						80,
+						128,
+						80
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						80,
+						80,
+						80
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						208,
+						80,
+						256,
+						80
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						128,
+						80,
+						208,
+						80
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						128,
+						80,
+						80,
+						0
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						176,
+						0,
+						128,
+						80
+					],
+					"texture": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "91a1933f-89cf-4b56-bfac-c06fcef1c540"
+		}
+	],
+	"groups": [
+		{
+			"name": "body",
+			"uuid": "d1f75a2e-daba-4909-a763-964a904e2566",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"export": true,
+			"visibility": true,
+			"mirror_uv": false,
+			"reset": false,
+			"color": 0,
+			"autouv": 0,
+			"shade": true,
+			"locked": false
+		}
+	],
+	"outliner": [
+		{
+			"uuid": "d1f75a2e-daba-4909-a763-964a904e2566",
+			"isOpen": false,
+			"children": [
+				"91a1933f-89cf-4b56-bfac-c06fcef1c540"
+			]
+		}
+	],
+	"textures": [
+		{
+			"path": "",
+			"name": "scia.png",
+			"folder": "",
+			"namespace": "",
+			"id": "0",
+			"width": 256,
+			"height": 160,
+			"uv_width": 256,
+			"uv_height": 160,
+			"particle": false,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": false,
+			"uuid": "2d3f2daa-ccda-41f1-9ced-9aad82c4c3fb",
+			"relative_path": "",
+			"source": "data:image/png;base64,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"
+		},
+		{
+			"path": "",
+			"name": "scia_luci.png",
+			"folder": "",
+			"namespace": "",
+			"id": "1",
+			"width": 256,
+			"height": 160,
+			"uv_width": 256,
+			"uv_height": 160,
+			"particle": false,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": false,
+			"uuid": "b91fb8fa-479e-492f-92ca-45bc6bd071ba",
+			"relative_path": "",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAACgCAYAAADjGbI8AAAAtklEQVR4nO3BAQ0AAADCoPdPbQ43oAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgBcDgL4AASEzWaQAAAAASUVORK5CYII="
+		}
+	],
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

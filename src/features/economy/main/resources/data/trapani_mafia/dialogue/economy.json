@@ -1,0 +1,128 @@
+{
+ "topic": "shop_offer",
+ "lines": [
+  {
+   "id": "eco.so.1",
+   "topic": "shop_offer",
+   "scn": "Chi pigghi?",
+   "it": "Che prendi?",
+   "en": "What'll you have?",
+   "certainty": "comune"
+  },
+  {
+   "id": "eco.so.2",
+   "topic": "shop_offer",
+   "scn": "Dimmi tuttu, oggi è tuttu frescu.",
+   "it": "Dimmi pure, oggi è tutto fresco.",
+   "en": "Go ahead, everything's fresh today.",
+   "certainty": "da_verificare"
+  },
+  {
+   "id": "eco.so.3",
+   "topic": "shop_offer",
+   "scn": "Arancini càudi càudi, appena nisceru!",
+   "it": "Arancine calde calde, appena uscite!",
+   "en": "Piping hot arancine, just out!",
+   "certainty": "da_verificare",
+   "when": {"professions": ["BARISTA", "PANETTIERE", "RISTORATORE"]}
+  },
+  {
+   "id": "eco.so.4",
+   "topic": "shop_offer",
+   "scn": "Taliassi cu còmmuru, un c'è prescia.",
+   "it": "Guardi con comodo, non c'è fretta.",
+   "en": "Take your time, no hurry.",
+   "certainty": "da_verificare"
+  },
+  {
+   "id": "eco.so.5",
+   "topic": "shop_offer",
+   "scn": "Robba bona, prezzu giustu. Chi ci dugnu?",
+   "it": "Roba buona, prezzo giusto. Che le do?",
+   "en": "Good stuff, fair price. What can I get you?",
+   "certainty": "da_verificare"
+  },
+  {
+   "id": "eco.sth.1",
+   "topic": "shop_thanks",
+   "scn": "Grazzi! Bon appetitu.",
+   "it": "Grazie! Buon appetito.",
+   "en": "Thanks! Enjoy.",
+   "certainty": "comune",
+   "when": {"professions": ["BARISTA", "PANETTIERE", "PASTICCERE", "RISTORATORE", "FRUTTIVENDOLO", "PESCIVENDOLO", "MACELLAIO"]}
+  },
+  {
+   "id": "eco.sth.4",
+   "topic": "shop_thanks",
+   "scn": "Grazzi assai, e bona jurnata!",
+   "it": "Grazie tante, e buona giornata!",
+   "en": "Many thanks, and have a good day!",
+   "certainty": "comune"
+  },
+  {
+   "id": "eco.sth.2",
+   "topic": "shop_thanks",
+   "scn": "Tornassi quannu voli!",
+   "it": "Torni quando vuole!",
+   "en": "Come back any time!",
+   "certainty": "da_verificare"
+  },
+  {
+   "id": "eco.sth.3",
+   "topic": "shop_thanks",
+   "scn": "Bonu è, vidi ca torni.",
+   "it": "È buono, vedrai che tornerai.",
+   "en": "It's good, you'll be back.",
+   "certainty": "da_verificare",
+   "when": {"professions": ["BARISTA", "PANETTIERE", "PASTICCERE", "RISTORATORE", "FRUTTIVENDOLO", "PESCIVENDOLO", "MACELLAIO"]}
+  },
+  {
+   "id": "eco.se.1",
+   "topic": "shop_empty",
+   "scn": "Finìu! Torna dumani.",
+   "it": "È finito! Torna domani.",
+   "en": "Sold out! Come back tomorrow.",
+   "certainty": "da_verificare"
+  },
+  {
+   "id": "eco.se.2",
+   "topic": "shop_empty",
+   "scn": "Picciottu, l'ultimu u pigghiau a zà Rosa.",
+   "it": "Ragazzo, l'ultimo l'ha preso zia Rosa.",
+   "en": "Sorry lad, auntie Rosa took the last one.",
+   "certainty": "da_verificare"
+  },
+  {
+   "id": "eco.sb.1",
+   "topic": "shop_broke",
+   "scn": "Picciottu, ccà un si fa crèditu.",
+   "it": "Ragazzo, qui non si fa credito.",
+   "en": "Sorry lad, no credit here.",
+   "certainty": "da_verificare"
+  },
+  {
+   "id": "eco.sb.2",
+   "topic": "shop_broke",
+   "scn": "Senza picciuli un si canta missa.",
+   "it": "Senza soldi non si canta messa.",
+   "en": "No money, no mass.",
+   "certainty": "da_verificare"
+  },
+  {
+   "id": "eco.sh.1",
+   "topic": "shop_hands_full",
+   "scn": "Unni u metti? Hai i manu chini!",
+   "it": "Dove lo metti? Hai le mani piene!",
+   "en": "Where will you put it? Your hands are full!",
+   "certainty": "da_verificare"
+  },
+  {
+   "id": "eco.sc.1",
+   "topic": "shop_closed",
+   "scn": "Ora un sugnu ô bancuni, passa cchiù tardu.",
+   "it": "Ora non sono al bancone, passa più tardi.",
+   "en": "I'm not at the counter now, come back later.",
+   "certainty": "da_verificare"
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/trifora_rua.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/rua_nova",
+    "particle": "trapani_mafia:block/arredi/rua_nova"
+  },
+  "elements": [
+    {
+      "name": "muro_1",
+      "from": [
+        0.0,
+        -6.0,
+        0.0
+      ],
+      "to": [
+        5.0,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.9,
+            0,
+            6.4,
+            2.75
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6.4,
+            2,
+            8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            6.4,
+            2,
+            6.9,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            3.2,
+            0,
+            4.8,
+            2.75
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "colonnina_0",
+      "from": [
+        11.1,
+        -3.0,
+        1.2
+      ],
+      "to": [
+        12.9,
+        18.0,
+        3.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.4,
+            2,
+            6.58,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6.4,
+            2,
+            6.58,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            6.4,
+            2,
+            6.58,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6.4,
+            2,
+            6.58,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "stipite_a",
+      "from": [
+        5.0,
+        -6.0,
+        0.4
+      ],
+      "to": [
+        6.4,
+        18.0,
+        2.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.4,
+            2,
+            6.54,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6.4,
+            2,
+            6.64,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6.4,
+            2,
+            6.64,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

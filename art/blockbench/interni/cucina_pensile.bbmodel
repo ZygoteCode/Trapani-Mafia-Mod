@@ -1,0 +1,143 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "cucina_pensile",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 16,
+		"height": 16
+	},
+	"elements": [
+		{
+			"uuid": "68aa062f-78aa-46ba-b55a-1b6dc5705fb1",
+			"name": "mobile",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				0,
+				6,
+				9
+			],
+			"to": [
+				16,
+				21,
+				16
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						0,
+						16,
+						3.5
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						12,
+						4,
+						13.75,
+						7.75
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"west": {
+					"uv": [
+						12,
+						4,
+						13.75,
+						7.75
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						12,
+						4,
+						16,
+						5.75
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						12,
+						4,
+						16,
+						5.75
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"68aa062f-78aa-46ba-b55a-1b6dc5705fb1"
+	],
+	"textures": [
+		{
+			"uuid": "5517198f-d2e6-4ca4-a3da-bab6e6f5e427",
+			"name": "cucina_muratura.png",
+			"source": "data:image/png;base64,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",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/cucina_muratura.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 16,
+			"uv_height": 16,
+			"folder": "block/arredi",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"ambientocclusion": false,
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

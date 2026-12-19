@@ -1,0 +1,133 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/strada/semaforo_sbraccio.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/strada",
+    "particle": "trapani_mafia:block/arredi/strada"
+  },
+  "elements": [
+    {
+      "name": "gomito_0_p4",
+      "from": [
+        6.8,
+        3.4,
+        6.8
+      ],
+      "to": [
+        9.2,
+        12.0,
+        9.2
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "z",
+        "origin": [
+          6.8,
+          3.4,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            12,
+            2.3,
+            14.15
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            2,
+            12,
+            2.3,
+            14.15
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            2,
+            12,
+            2.3,
+            14.15
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            2,
+            12,
+            2.3,
+            14.15
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "gomito_1_p4",
+      "from": [
+        9.9,
+        10.6,
+        6.8
+      ],
+      "to": [
+        12.3,
+        18.0,
+        9.2
+      ],
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": -56,
+        "origin": [
+          9.9,
+          10.6,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            12,
+            2.3,
+            13.85
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            2,
+            12,
+            2.3,
+            13.85
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            2,
+            12,
+            2.3,
+            13.85
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            2,
+            12,
+            2.3,
+            13.85
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

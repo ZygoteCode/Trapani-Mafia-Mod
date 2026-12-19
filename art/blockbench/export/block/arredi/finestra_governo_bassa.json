@@ -1,0 +1,272 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "trapani_mafia:block/arredi/governo",
+		"particle": "trapani_mafia:block/arredi/governo"
+	},
+	"elements": [
+		{
+			"name": "sotto",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				48,
+				18,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						7.75,
+						12,
+						10
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						12,
+						0,
+						16,
+						2
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						12,
+						0,
+						16,
+						2
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "spalla_a",
+			"from": [
+				0,
+				18,
+				0
+			],
+			"to": [
+				14,
+				46,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						10.25,
+						4.25,
+						12,
+						7.75
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						12,
+						0,
+						14,
+						2
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						12,
+						0,
+						13.75,
+						2
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "spalla_b",
+			"from": [
+				34,
+				18,
+				0
+			],
+			"to": [
+				48,
+				46,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						4.25,
+						7.75,
+						7.75
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						12,
+						0,
+						13.75,
+						2
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						12,
+						0,
+						14,
+						2
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "sopra",
+			"from": [
+				0,
+				46,
+				0
+			],
+			"to": [
+				48,
+				80,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						0,
+						12,
+						4.25
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						12,
+						0,
+						16,
+						2
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						12,
+						0,
+						16,
+						2
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "infisso",
+			"from": [
+				14,
+				18,
+				2
+			],
+			"to": [
+				34,
+				46,
+				2
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						10.25,
+						14.5,
+						13.75
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						12,
+						10.25,
+						14.5,
+						13.75
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "davanzale",
+			"from": [
+				12,
+				16,
+				-1.4
+			],
+			"to": [
+				36,
+				18,
+				0
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						0,
+						15,
+						0.25
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						12,
+						0,
+						12.175,
+						0.25
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						12,
+						0,
+						12.175,
+						0.25
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						12,
+						0,
+						15,
+						0.175
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						12,
+						0,
+						15,
+						0.175
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

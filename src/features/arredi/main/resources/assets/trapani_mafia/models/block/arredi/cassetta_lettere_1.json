@@ -1,0 +1,151 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/strada/cassetta_lettere.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/cassetta_lettere",
+    "1": "trapani_mafia:block/arredi/strada",
+    "particle": "trapani_mafia:block/arredi/cassetta_lettere"
+  },
+  "elements": [
+    {
+      "name": "cassetta",
+      "from": [
+        4.4,
+        -3.6,
+        5.2
+      ],
+      "to": [
+        11.6,
+        6.4,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            8,
+            11
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            16,
+            11
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            16,
+            11
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            16,
+            11
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            16,
+            11
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            0,
+            16,
+            11
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "tettuccio",
+      "from": [
+        4.0,
+        6.4,
+        4.4
+      ],
+      "to": [
+        12.0,
+        7.2,
+        11.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            0,
+            11,
+            0.2
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            10,
+            0,
+            10.875,
+            0.2
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            10,
+            0,
+            11,
+            0.2
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            10,
+            0,
+            10.875,
+            0.2
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            10,
+            0,
+            11,
+            1.75
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            10,
+            0,
+            11,
+            1.75
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

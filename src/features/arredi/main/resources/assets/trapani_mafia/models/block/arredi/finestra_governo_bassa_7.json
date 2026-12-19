@@ -1,0 +1,45 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/finestra_governo_bassa.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/governo",
+    "particle": "trapani_mafia:block/arredi/governo"
+  },
+  "elements": [
+    {
+      "name": "infisso",
+      "from": [
+        -2.0,
+        -14.0,
+        2.0
+      ],
+      "to": [
+        18.0,
+        14.0,
+        2.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            10.25,
+            14.5,
+            13.75
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            10.25,
+            14.5,
+            13.75
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

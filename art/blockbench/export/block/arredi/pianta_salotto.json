@@ -1,0 +1,239 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "trapani_mafia:block/arredi/cose",
+		"particle": "trapani_mafia:block/arredi/cose"
+	},
+	"elements": [
+		{
+			"name": "vaso",
+			"from": [
+				4.4,
+				0,
+				4.4
+			],
+			"to": [
+				11.6,
+				7,
+				11.6
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						13,
+						14,
+						15
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						12,
+						13,
+						14,
+						15
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						12,
+						13,
+						14,
+						15
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						12,
+						13,
+						14,
+						15
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						14,
+						13,
+						16,
+						15
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "bordo",
+			"from": [
+				3.8,
+				6,
+				3.8
+			],
+			"to": [
+				12.2,
+				7.6,
+				12.2
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						13,
+						14,
+						15
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						12,
+						13,
+						14,
+						15
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						12,
+						13,
+						14,
+						15
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						12,
+						13,
+						14,
+						15
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "foglie_0",
+			"from": [
+				-3,
+				6.4,
+				8
+			],
+			"to": [
+				19,
+				28,
+				8
+			],
+			"rotation": {
+				"angle": 45,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						9,
+						16,
+						13
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						12,
+						9,
+						16,
+						13
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "foglie_1",
+			"from": [
+				-3,
+				6.4,
+				8
+			],
+			"to": [
+				19,
+				28,
+				8
+			],
+			"rotation": {
+				"angle": -45,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						9,
+						16,
+						13
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						12,
+						9,
+						16,
+						13
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "foglie_2",
+			"from": [
+				-1,
+				6.4,
+				8
+			],
+			"to": [
+				17,
+				24,
+				8
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						9,
+						16,
+						13
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						12,
+						9,
+						16,
+						13
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

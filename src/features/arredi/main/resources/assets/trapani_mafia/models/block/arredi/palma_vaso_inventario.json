@@ -1,0 +1,320 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/strada/palma_vaso.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/verde_vasi",
+    "particle": "trapani_mafia:block/arredi/verde_vasi"
+  },
+  "elements": [
+    {
+      "name": "vaso",
+      "from": [
+        4.0,
+        -12.0,
+        4.0
+      ],
+      "to": [
+        12.0,
+        -3.4,
+        12.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "orlo",
+      "from": [
+        3.4,
+        -3.4,
+        3.4
+      ],
+      "to": [
+        12.6,
+        -2.0,
+        12.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            4,
+            14.3,
+            4.35
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            4,
+            14.3,
+            4.35
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            4,
+            14.3,
+            4.35
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            4,
+            14.3,
+            4.35
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            12,
+            4,
+            14.3,
+            5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "tronco",
+      "from": [
+        6.8,
+        -2.0,
+        6.8
+      ],
+      "to": [
+        9.2,
+        5.0,
+        9.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.5,
+            0.5,
+            11.5,
+            3.5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8.5,
+            0.5,
+            11.5,
+            3.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8.5,
+            0.5,
+            11.5,
+            3.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8.5,
+            0.5,
+            11.5,
+            3.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fronde_0",
+      "from": [
+        -5.0,
+        2.6,
+        8.0
+      ],
+      "to": [
+        21.0,
+        28.0,
+        8.0
+      ],
+      "rotation": {
+        "x": 0,
+        "y": 57,
+        "z": 0,
+        "origin": [
+          8.0,
+          2.0,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fronde_1",
+      "from": [
+        -5.0,
+        2.6,
+        8.0
+      ],
+      "to": [
+        21.0,
+        28.0,
+        8.0
+      ],
+      "rotation": {
+        "angle": -33,
+        "axis": "y",
+        "origin": [
+          8.0,
+          2.0,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fronde_2",
+      "from": [
+        -5.0,
+        2.6,
+        8.0
+      ],
+      "to": [
+        21.0,
+        28.0,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.312,
+        0.312,
+        0.312
+      ]
+    }
+  }
+}

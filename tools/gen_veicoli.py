@@ -1,0 +1,777 @@
+#!/usr/bin/env python3
+"""
+The vehicles of Trapani, made through the Blockbench MCP as tools/entita_bb.py says: the scooter, the small car, the three-wheeler (with the load, the
+loudspeaker and the umbrella of the street vendor) and the city bus. Generic, without brands; the windows are of real glass, with the people, the seats and the
+dashboard behind them, so one can also sit inside and look out.
+
+    python -P -E tools/gen_veicoli.py [out.png]     projects (art/blockbench/veicoli), VeicoliMesh.java, the textures of the four colours and of the lights
+
+Sixteen pixels to the block, the front towards -z, the right side at +x, the ground at 0. The seats are those of VehicleType: the eyes of who sits there are
+at 1.02 blocks over them, which is what decides how high the windows are.
+"""
+import math
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import entita_bb  # noqa: E402
+from blockbench_mcp import ART, ROOT, Mcp  # noqa: E402
+from entita_bb import Figure, drawn, hexc, mix, plain, shade  # noqa: E402
+
+CLIENT = os.path.join(ROOT, "src", "features", "vehicles", "client")
+MESH = os.path.join(CLIENT, "java", "it", "trapanimafia", "vehicles", "client", "VeicoliMesh.java")
+OUT = os.path.join(CLIENT, "resources", "assets", "trapani_mafia", "textures", "entity", "veicolo")
+DOC = """The vehicles as the Blockbench MCP exports them from art/blockbench/veicoli. Written by tools/gen_veicoli.py: change them there."""
+
+TYRE, TREAD, RUBBER, CHROME, STEEL, DARK = (38, 38, 42), (28, 28, 31), (46, 46, 50), (206, 210, 214), (168, 172, 178), (58, 60, 66)
+WHITE = (236, 236, 232)
+# what shines in the evening has its own mark in the fourth number, one step below full: the picture of the lights is made of those pixels
+LAMP, SPARK, RED, AMBER = (250, 244, 214, 254), (255, 255, 250, 254), (186, 34, 30, 254), (232, 142, 40, 254)
+GLASS, STREAK = (150, 186, 204, 84), (232, 244, 248, 140)
+WOOD, PLANK = (176, 132, 84), (146, 106, 66)
+COLOURS = {
+    "motorino": ["#C8362E", "#6FA8DC", "#8FD1B5", "#F2E2B6"],
+    "utilitaria": ["#B3261E", "#E8E8E6", "#2E5FA8", "#E3B23C"],
+    "motocarro": ["#7FB2D8", "#C4322C", "#4E8A4A", "#E2D6B4"],
+    "autobus": ["#ECECE8", "#E88028", "#468C50", "#285096"],
+    "minibus": ["#3E9A5A", "#2F7FB8", "#E3A63C", "#C8503C"],
+}
+FONT = {"A": "010101111101101", "F": "111100110100100", "I": "111010010010111", "N": "110101101101101", "P": "110101110100100", "R": "110101110101101", "T": "111010010010010", "U": "101101101101111",
+        "X": "101101010101101", " ": "0" * 15}
+
+
+def lettering(word, colour, left=0, top=0, every=None, mirrored=False):
+    """A word in letters of three pixels by five, over another painter."""
+    def paint(side, i, j, w, h):
+        k = (w - 1 - i if mirrored else i) - left
+        row = j - top
+        if 0 <= row < 5 and 0 <= k < 4 * len(word) and k % 4 < 3 and FONT[word[k // 4]][row * 3 + k % 4] == "1":
+            return colour
+        return every(side, i, j, w, h) if callable(every) else every
+    return paint
+
+
+def metal(colour, top=1.07, low=0.9):
+    """Painted sheet: the light from above, a bright upper edge, the lower one in the shade."""
+    c = hexc(colour) if isinstance(colour, str) else colour
+
+    def paint(side, i, j, w, h):
+        if side == "up":
+            return shade(c, top)
+        if side == "down":
+            return shade(c, 0.55)
+        f = {"front": 0.99, "back": 0.93}.get(side, 1.0)
+        return shade(c, f * (1.07 if j == 0 else low if j == h - 1 and h > 2 else 1.0))
+    return paint
+
+
+def only(sides, paint):
+    """A box of which one sees some sides only."""
+    return lambda side, i, j, w, h: (paint(side, i, j, w, h) if callable(paint) else paint) if side in sides else None
+
+
+def glass(hole=lambda side, i, j, w, h: True, sides=("front", "back", "right", "left"), every=17):
+    """Window glass, with a reflection across it."""
+    return lambda side, i, j, w, h: None if side not in sides or not hole(side, i, j, w, h) else STREAK if (i + j) % every in (4, 5) else GLASS
+
+
+def half(k, r):
+    """Half the width of a round of radius r at the k-th row from its middle."""
+    return math.floor(math.sqrt(max(0.0, r * r - (k + 0.5) ** 2)) + 0.5)
+
+
+def wheel(f, bone, pivot, r, wide, hub=STEEL, cover=None, parent="body"):
+    """A wheel that turns about its middle: the two round sides, and the tread in steps."""
+    f.bone(bone, pivot, parent)
+    x, y, z = pivot
+    d = 2 * r
+
+    def sides(side, i, j, w, h):
+        if side not in ("right", "left"):
+            return None
+        a, b = abs(i + 0.5 - r), abs(j + 0.5 - r)
+        if a > half(b - 0.5, r):
+            return None
+        far = math.hypot(a, b)
+        if far > r * 0.62:
+            return shade(TYRE, 1.25 if far > r * 0.86 and (i + j) % 3 == 0 else 1.0)
+        if far > r * 0.5:
+            return shade(hub, 0.62)
+        if cover:
+            return shade(cover, 1.1 if far < r * 0.2 else 1.0)
+        return shade(hub, 0.5) if (i + j) % 2 and far > r * 0.22 else shade(hub, 1.08)
+    f.box(bone, bone + "_fianchi", (x - wide / 2, y - r, z - r), (wide, d, d), sides)
+    seen = set()
+    for k in range(r):
+        band = (2 * (k + 1), 2 * half(k, r))
+        if band[1] not in seen:
+            seen.add(band[1])
+            high = 2 * max(n + 1 for n in range(r) if half(n, r) == half(k, r))
+            f.box(bone, bone + "_battistrada_%d" % k, (x - wide / 2, y - high / 2, z - band[1] / 2), (wide, high, band[1]),
+                  lambda side, i, j, w, h: None if side in ("right", "left") else TREAD if (i + j) % 2 else TYRE, -0.03)
+
+
+def person(f, bone, at, skin, hair, shirt, parent="body", reach=62, helmet=None, cap=None, vest=False, legs=False, moustache=False, trousers=(58, 66, 96)):
+    """Who is at the wheel: the body from the hips at the point at, the arms ahead."""
+    x, y, z = at
+    skin, hair, shirt = hexc(skin), hexc(hair), hexc(shirt)
+    f.bone(bone, (x, y, z), parent)
+    neck = lambda side, i, j, w, h: vest and (j < 2 and (i in (0, w - 1) or side in ("front", "back") and 2 < i < 5 and j < 2))  # noqa: E731
+    f.box(bone, bone + "_busto", (x - 4, y, z - 2), (8, 9, 4), lambda side, i, j, w, h: shade(skin, 0.94) if neck(side, i, j, w, h) or side == "up" and 2 < i < 5 else shade(shirt, {"up": 1.05, "back": 0.93}.get(side, 1.0) * (0.92 if j == h - 1 else 1)))
+    eyes = {"h": hair, "s": skin, "b": shade(hair, 0.8), "w": (238, 236, 230), "e": (64, 46, 34), "n": shade(skin, 0.86), "m": hair if moustache else shade(skin, 0.7), "r": shade(skin, 0.94)}
+    face = ["hhhhhhhh", "hhhhhhhh", "hssssssh", "sbbssbbs", "swessews", "rssnnssr", "rsmmmmsr" if moustache else "rssmmssr", "srssssrs"]
+
+    def head(side, i, j, w, h):
+        if side == "front":
+            return eyes[face[j][i]]
+        if side == "up":
+            return shade(hair, 1.08)
+        if side == "down":
+            return shade(skin, 0.8)
+        if side == "back":
+            return hair if j < 6 else shade(skin, 0.92)
+        return hair if j < 3 or i < 3 and j < 5 else shade(skin, 0.82) if (i, j) in ((3, 4), (3, 5)) else skin
+    f.box(bone, bone + "_testa", (x - 4, y + 9, z - 4), (8, 8, 8), head)
+    if helmet:
+        c = hexc(helmet)
+        f.box(bone, bone + "_casco", (x - 4, y + 10, z - 4), (8, 7, 8), lambda side, i, j, w, h: None if side == "down" or side == "front" and j > 2 and 0 < i < w - 1 else shade(c, 1.1 if side == "up" else 1.0) if not (side in ("right", "left") and j == 3) else shade(c, 0.7), 0.7)
+        f.box(bone, bone + "_visiera", (x - 4, y + 14, z - 6), (8, 1, 2), plain(DARK))
+    if cap:
+        c = hexc(cap)
+        f.box(bone, bone + "_cappello", (x - 4, y + 14, z - 4), (8, 4, 8), lambda side, i, j, w, h: None if side == "down" else shade(c, 1.08 if side == "up" else 0.86 if j == h - 1 else 1.0), 0.45)
+        f.box(bone, bone + "_tesa", (x - 4, y + 14, z - 7), (8, 1, 3), plain(c))
+    for name, s in (("destro", 1), ("sinistro", -1)):
+        arm = f.bone(bone + "_braccio_" + name, (x + s * 5, y + 8, z), bone, (reach, 0, s * 7))
+        f.box(arm, arm + "_manica", (x + s * 5 - 1.5, y - 0.5, z - 1.5), (3, 9, 3), lambda side, i, j, w, h: shade(skin, 0.96) if j > (2 if not vest else -1) or side == "down" else shirt)
+        if legs:
+            leg = f.bone(bone + "_gamba_" + name, (x + s * 2, y + 1, z), bone, (78, 0, -s * 8))
+            f.box(leg, leg + "_coscia", (x + s * 2 - 1.5, y - 6, z - 1.5), (3, 8, 3), plain(trousers))
+            shin = f.bone(bone + "_stinco_" + name, (x + s * 2.6, y + 1.6, z - 7), bone)
+            f.box(shin, shin + "_stinco", (x + s * 2.6 - 1.5, y - 5.4, z - 8.4), (3, 7, 3), lambda side, i, j, w, h: shade(trousers, 0.94))
+            f.box(shin, shin + "_scarpa", (x + s * 2.6 - 1.5, y - 6.4, z - 10.4), (3, 1, 5), plain(WHITE))
+
+
+DRIVERS = [dict(skin="#E0B48E", hair="#3A2A20", shirt="#4A6C96"), dict(skin="#CFA078", hair="#6A6A6C", shirt="#A8443A", moustache=True), dict(skin="#B88660", hair="#241C18", shirt="#E4E2DA"),
+           dict(skin="#E6BE98", hair="#7A4E28", shirt="#5C8456")]
+
+
+# ---------------------------------------------------------------- the three-wheeler
+
+def crate(f, bone, name, at, fruit, light, bumps, look="tondi"):
+    """An open crate full of something, with some pieces on top of the others."""
+    x, y, z = at
+    wood = lambda side, i, j, w, h: None if side == "up" and 0 < i < w - 1 and 0 < j < h - 1 else shade(PLANK if j == 1 and side != "up" else WOOD, {"right": 0.95, "left": 0.95, "down": 0.7}.get(side, 1.0))  # noqa: E731
+    f.box(bone, name, at, (9, 3, 7), wood)
+
+    def full(side, i, j, w, h):
+        if side != "up":
+            return None
+        if look == "lunghi":
+            return shade(light if j % 3 == 1 else fruit, 0.8 if j % 3 == 2 else 1.0)
+        a, b = i % 3, (j + (i // 3) % 2) % 3
+        return light if (a, b) == (0, 0) else shade(fruit, 0.72) if (a, b) == (2, 2) else fruit
+    f.box(bone, name + "_pieno", (x + 1, y + 1.4, z + 1), (7, 1, 5), full)
+    for k, (bx, bz, size) in enumerate(bumps):
+        f.box(bone, name + "_frutto_%d" % k, (x + bx, y + 2.2, z + bz), size, lambda side, i, j, w, h: light if side == "up" and (i, j) == (0, 0) or side == "front" and i == 0 and j == 0 else shade(fruit, 1.0 if side == "up" else 0.9))
+
+
+GOODS = {  # fruit, light, what lies on top, how the rest looks
+    "arance": ((232, 132, 32), (252, 176, 74), [(1.4, 1.5, (2, 2, 2)), (4.2, 3.4, (2, 2, 2)), (6.2, 1.2, (2, 2, 2))]), "limoni": ((238, 206, 62), (254, 238, 130), [(2, 2, (3, 2, 2)), (5, 3.6, (2, 2, 2))]),
+    "pomodori": ((204, 46, 34), (240, 96, 74), [(1.4, 3.4, (2, 2, 2)), (3.8, 1.4, (2, 2, 2)), (6, 3, (2, 2, 2))]), "melanzane": ((74, 42, 92), (122, 78, 146), [(1.4, 1.4, (3, 2, 5)), (5, 1, (2, 2, 4))], "lunghi"),
+    "meloni": ((232, 196, 58), (250, 226, 112), [(1, 1, (4, 3, 5)), (5, 1.4, (3, 3, 5))], "lunghi"), "zucchine": ((84, 128, 58), (136, 178, 92), [(1.2, 1.4, (2, 1, 5)), (4.4, 1, (2, 2, 5))], "lunghi"),
+}
+
+
+def motocarro(colour, k):
+    f = Figure(2201, 256, 256, 0.022)
+    c = hexc(colour)
+    paint = metal(c)
+    f.bone("body", (0, 0, 0))
+    # under the bed, and the bed
+    f.box("body", "telaio", (-4, 4, -8), (8, 2, 27), plain(DARK))
+    f.box("body", "serbatoio", (5, 3, -3), (4, 4, 6), plain(STEEL))
+    f.box("body", "marmitta", (-8, 2.5, 13), (2, 2, 8), lambda side, i, j, w, h: (24, 24, 26) if side == "back" else shade(STEEL, 0.8))
+    f.box("body", "pianale", (-11, 8, -5), (22, 1, 25), lambda side, i, j, w, h: shade(PLANK if i % 4 == 3 else WOOD, 0.94 + 0.05 * ((i // 4 + j // 7) % 2)) if side == "up" else shade(c, 0.5 if side == "down" else 0.84))
+
+    def boards(side, i, j, w, h):
+        if side in ("right", "left"):
+            return shade(c, 1.1 if j == 0 else 0.84 if i % 6 == 0 else 1.05 if i % 6 == 1 else 0.96 if j == h - 1 else 1.0)
+        return shade(c, 1.1 if side == "up" else 0.92)
+    f.pair("body", "sponda", (10, 9, -5), (1, 6, 25), boards)
+    f.box("body", "testata", (-10, 9, -5), (20, 8, 1), lambda side, i, j, w, h: None if side in ("front", "back") and j < 3 and i % 4 in (1, 2, 3) and j > 0 else paint(side, i, j, w, h))
+    f.box("body", "ribalta", (-10, 9, 19), (20, 6, 1), lambda side, i, j, w, h: CHROME if side == "back" and j in (1, 2) and i in (1, w - 2) else boards("right" if side == "back" else side, i + 1, j, w, h))
+    f.pair("body", "parafango", (8.5, 6, 6), (3, 2, 12), lambda side, i, j, w, h: shade(RUBBER, 1.15 if side == "up" else 0.9))
+    f.pair("body", "fanalino", (7, 5.5, 19.4), (3, 2, 1), lambda side, i, j, w, h: (AMBER if i == 0 else RED) if side == "back" else shade(RUBBER, 0.9))
+    f.box("body", "targa", (-3, 5, 19.6), (6, 3, 0), lambda side, i, j, w, h: (52, 60, 92) if i in (0, w - 1) else WHITE)
+    wheel(f, "front_wheel", (0, 4, -17), 4, 3)
+    wheel(f, "wheel_rl", (-9.5, 4, 12), 4, 3)
+    wheel(f, "wheel_rr", (9.5, 4, 12), 4, 3)
+    # the cabin: what one sees through is in the other bone, with the glass
+    f.bone("cabin", (0, 4, -14), "body")
+    f.bone("vetri", (0, 4, -14), "body")
+
+    def doors(side, i, j, w, h):
+        if side in ("right", "left"):  # the door, with its handle behind
+            if i in (2, 12) and j < 9 or j == 9 and 2 <= i <= 12:
+                return shade(c, 0.78)
+            if j == 2 and i in (3, 4):
+                return shade(CHROME, 0.9)
+            if j == 5 and 2 < i < 12:
+                return shade(c, 1.1)
+        if side == "up":
+            return RUBBER
+        return paint(side, i, j, w, h)
+    f.box("cabin", "cabina_sotto", (-10, 4, -20), (20, 10, 14), doors)
+
+    def nose(side, i, j, w, h):
+        if side == "front":
+            if j in (5, 6) and 5 <= i <= w - 6:
+                return DARK if i % 2 else shade(c, 0.7)  # the air intake
+            if j == 2:
+                return shade(c, 1.12)
+        return paint(side, i, j, w, h)
+    f.box("cabin", "muso", (-8, 4.5, -23), (16, 9, 3), nose)
+    f.box("cabin", "muso_punta", (-5, 5, -24), (10, 7, 1), lambda side, i, j, w, h: shade(c, 1.12 if j == 2 else 1.02) if side == "front" and j not in (4, 5) else DARK if side == "front" and i % 2 else paint(side, i, j, w, h))
+    for name, s in (("destro", 1), ("sinistro", -1)):
+        f.box("cabin", "faro_" + name, (s * 6.5 - 1.5, 9, -24), (3, 3, 1), lambda side, i, j, w, h: (LAMP if (i, j) != (0, 0) else SPARK) if side == "front" else CHROME, 0.12)
+        f.box("cabin", "freccia_" + name, (s * 8 - 1, 6.5, -23.6), (2, 1, 1), lambda side, i, j, w, h: AMBER)
+        f.box("cabin", "specchio_" + name, (s * 12 - 1, 16, -20.5), (2, 4, 1), lambda side, i, j, w, h: (190, 210, 220) if side == "back" else RUBBER)
+        f.box("cabin", "braccetto_" + name, (s * 10.5 - 0.5, 17, -20.5), (1, 1, 1), plain(RUBBER))
+    f.box("cabin", "parafango_davanti", (-3, 4, -23.5), (6, 4, 10), lambda side, i, j, w, h: None if side == "down" else shade(c, 0.9))
+    lean = (7, 0, 0)
+    f.bone("parabrezza", (0, 14, -20), "cabin", lean)
+    f.box("parabrezza", "cornice", (-10, 14, -20.5), (20, 11, 1), lambda side, i, j, w, h: None if side in ("front", "back") and 1 < i < w - 2 and 0 < j < h - 1 else paint(side, i, j, w, h))
+    f.box("parabrezza", "tergi", (-6, 15, -20.9), (9, 1, 0), lambda side, i, j, w, h: TREAD)
+    f.bone("vetro_davanti", (0, 14, -20), "vetri", lean)
+    f.box("vetro_davanti", "vetro_parabrezza", (-8, 15, -20), (16, 9, 0), glass())
+
+    def window(side, i, j, w, h):  # of the doors: the front edge leans as the windscreen does
+        return 2 <= i < w - 2 - (h - j) // 6 and 1 <= j < h
+
+    def frame(side, i, j, w, h):
+        if side in ("right", "left"):
+            return None if window(side, i, j, w, h) or i >= w - (h - j) // 6 else paint(side, i, j, w, h)
+        return None if side == "down" else paint(side, i, j, w, h) if side != "front" else None
+    f.pair("cabin", "montanti", (9, 14, -20), (1, 11, 14), frame)
+    f.pair("vetri", "vetro_porta", (9.5, 14, -20), (0, 11, 14), glass(window))
+    f.box("cabin", "dietro", (-9, 14, -7), (18, 11, 1), lambda side, i, j, w, h: None if side in ("front", "back") and 3 < i < w - 4 and 1 < j < 8 else paint(side, i, j, w, h))
+    f.box("vetri", "vetro_dietro", (-5, 17, -6.5), (10, 6, 0), glass())
+    f.box("cabin", "tetto", (-10, 25, -19.5), (20, 1, 14), lambda side, i, j, w, h: shade(c, 0.8) if side == "down" else paint(side, i, j, w, h))
+    f.box("cabin", "tetto_sopra", (-9, 26, -18.5), (18, 1, 12), lambda side, i, j, w, h: None if side == "down" else shade(c, 1.12 if side == "up" and i % 5 else 1.0))
+    # inside
+    f.box("cabin", "cruscotto", (-9, 13, -20), (18, 2, 2), lambda side, i, j, w, h: (214, 220, 206) if side == "back" and j == 0 and w // 2 - 2 <= i <= w // 2 + 1 else RUBBER)
+    f.box("cabin", "piantone", (-0.5, 12, -17.6), (1, 5, 1), plain(STEEL))
+    f.box("cabin", "manubrio", (-6, 16.6, -17.4), (12, 1, 1), lambda side, i, j, w, h: TREAD if i < 3 or i > w - 4 else CHROME)
+    f.box("cabin", "sedile", (-8, 13.2, -9.2), (16, 6, 1), lambda side, i, j, w, h: shade((92, 62, 44), 0.86 if i % 4 == 0 else 1.0))
+    d = DRIVERS[k % 4]
+    person(f, "driver", (0, 7, -11), **d)
+    # the street vendor: he is shown in place of the other, with his load
+    person(f, "venditore", (0, 7, -11), "#C08C62", "#2C221C", "#F2F0E8", vest=True, cap="#B8342C", moustache=True)
+    f.bone("load", (0, 9, 0), "body")
+    f.box("load", "cassette_sotto", (-9, 9, -3), (18, 6, 21), lambda side, i, j, w, h: shade(PLANK if side == "up" or j % 3 == 2 or i % 7 == 0 else WOOD, 0.9))
+    goods = list(GOODS)
+    for s, side in ((1, "destra"), (-1, "sinistra")):
+        row = f.bone("fila_" + side, (s * 0.5, 15, 0), "load", (0, 0, -s * 13))
+        for n in range(3):
+            name = goods[n if s > 0 else 3 + n]
+            crate(f, row, name, (0.5 if s > 0 else -9.5, 15, -3.5 + 7 * n), *GOODS[name])
+            price = ["wwwwwww", "wkwwkkw", "wkwkkww", "wkwkkww", "wkwwkkw", "wwwwwww"] if n % 2 else ["wwwwwww", "wkkwkkw", "wwkkkww", "wkwkkww", "wkkwkkw", "wwwwwww"]
+            f.box(row, "prezzo_%s_%d" % (side, n), (s * 4.6, 17.6, -3.6 + 7 * n), (0, 6, 7), lambda sd, i, j, w, h, p=price, s=s: None if sd not in ("right", "left") else hexc("#B42A24") if p[j][i if sd == "right" else w - 1 - i] == "k" else hexc("#F6F2E2"))
+    for s, side in ((1, "destra"), (-1, "sinistra")):
+        board = lambda sd, i, j, w, h: (52, 112, 66) if j in (0, h - 1) or i in (0, w - 1) else (246, 240, 222)  # noqa: E731
+        f.box("load", "insegna_" + side, (s * 11.3 - 0.5, 8.5, -5), (1, 7, 25), lettering("FRUTTA", (188, 40, 34), 1, 1, board, mirrored=s < 0))
+    f.box("load", "bilancia", (-3, 15, 14.5), (6, 3, 4), lambda side, i, j, w, h: (40, 60, 48) if side == "back" and j == 1 and 0 < i < w - 1 else (206, 60, 50) if side != "up" else CHROME)
+    f.box("load", "piatto", (-4, 18.4, 13.8), (8, 1, 5), plain(CHROME))
+    f.box("load", "staffa", (-1, 27, -14), (2, 2, 2), plain(DARK))
+    f.box("load", "altoparlante_dietro", (-1.5, 28, -14), (3, 3, 4), plain(STEEL))
+    f.box("load", "altoparlante_mezzo", (-2.5, 27, -16), (5, 5, 2), plain((196, 200, 204)))
+    f.box("load", "altoparlante_bocca", (-3.5, 26, -18), (7, 7, 2), lambda side, i, j, w, h: ((64, 66, 70) if 2 < i < 4 and 2 < j < 4 else (40, 41, 45)) if side == "front" and 0 < i < w - 1 and 0 < j < h - 1 else (214, 216, 220))
+    # opened when he stops
+    f.bone("ombrellone", (0, 9, 17), "body")
+    f.box("ombrellone", "asta", (-0.5, 9, 17), (1, 28, 1), plain(WHITE))
+    stripes = lambda side, i, j, w, h: None if side == "down" and False else shade(hexc("#C23A32") if (i // 3 if side in ("up", "down", "front", "back") else j) % 2 else hexc("#F4EFE0"), 0.72 if side == "down" else 1.0)  # noqa: E731
+    for n, (wide, y, high) in enumerate(((24, 35, 2), (16, 37, 2), (8, 39, 1))):
+        f.box("ombrellone", "telo_%d" % n, (-wide / 2, y, 17.5 - wide / 2), (wide, high, wide), stripes)
+    return f
+
+
+# ---------------------------------------------------------------- the scooter
+
+def motorino(colour, k):
+    f = Figure(2202, 128, 128, 0.022)
+    c = hexc(colour)
+    paint = metal(c)
+    leather = hexc("#4A3226")
+    f.bone("body", (0, 0, 0))
+    wheel(f, "front_wheel", (0, 3, -11), 3, 2, CHROME)
+    wheel(f, "rear_wheel", (0, 3, 10), 3, 2, CHROME)
+    f.box("body", "pedana", (-4, 4, -8), (8, 1, 11), lambda side, i, j, w, h: RUBBER if side == "up" and i % 2 else shade(c, 0.9))
+    f.box("body", "tunnel", (-1, 5, -7), (2, 1, 9), paint)
+    round_top = lambda side, i, j, w, h: None if side in ("front", "back") and (j == 0 and i in (0, w - 1)) else CHROME if side == "front" and i in (0, w - 1) else shade(c, 0.86) if side == "back" else paint(side, i, j, w, h)  # noqa: E731
+    f.bone("scudo", (0, 5, -8), "body", (10, 0, 0))
+    f.box("scudo", "scudo_davanti", (-4, 5, -8.5), (8, 11, 1), round_top)
+    f.box("scudo", "cresta", (-1, 6, -9.2), (2, 10, 1), lambda side, i, j, w, h: DARK if side == "front" and 5 < j < 8 else shade(c, 1.1))
+    f.box("scudo", "bauletto", (-3, 8, -7.4), (6, 4, 2), lambda side, i, j, w, h: CHROME if side == "back" and (i, j) == (3, 1) else shade(c, 0.94))
+    f.box("body", "parafango_davanti", (-1.5, 4, -14), (3, 3, 6), lambda side, i, j, w, h: None if side == "down" else paint(side, i, j, w, h))
+    # what the hands hold
+    f.bone("sterzo", (0, 15, -9), "body", (10, 0, 0))
+    f.box("sterzo", "testa", (-2, 15.5, -10.5), (4, 3, 3), paint)
+    f.box("sterzo", "faro", (-1.5, 15.6, -11.2), (3, 3, 1), lambda side, i, j, w, h: (LAMP if (i, j) != (0, 0) else SPARK) if side == "front" else CHROME, 0.1)
+    f.box("sterzo", "manubrio", (-6, 17, -9.4), (12, 1, 1), lambda side, i, j, w, h: TREAD if i < 3 or i > w - 4 else CHROME)
+    for name, s in (("destro", 1), ("sinistro", -1)):
+        f.box("sterzo", "stelo_" + name, (s * 4 - 0.5, 18, -9.4), (1, 3, 1), plain(CHROME), -0.28)
+        f.box("sterzo", "specchio_" + name, (s * 5 - 1.5, 20.6, -9.4), (3, 2, 1), lambda side, i, j, w, h: (190, 210, 220) if side == "back" else CHROME, -0.1)
+        f.box("sterzo", "leva_" + name, (s * 4.5 - 1.5, 16.6, -10.3), (3, 1, 1), plain(CHROME), -0.3)
+    # the engine under its round sides, the saddle
+    f.box("body", "scocca", (-3, 5, 2), (6, 6, 11), paint)
+    cowl = lambda side, i, j, w, h: None if side in ("right", "left") and (j == 0 and i in (0, 1, w - 1) or j == h - 1 and i in (0, w - 1)) else shade(c, 1.12) if side in ("right", "left") and j == 1 else DARK if side in ("right", "left") and j == 4 and 3 <= i <= 6 and i % 2 else paint(side, i, j, w, h)  # noqa: E731
+    f.pair("body", "fianco", (2.6, 4, 3), (2, 6, 10), cowl)
+    f.box("body", "sella", (-3, 11, 1), (6, 2, 12), lambda side, i, j, w, h: shade(leather, 1.35) if side == "up" and (i in (0, w - 1) or j == 5) else shade(leather, 1.12 if side == "up" else 0.9))
+    f.box("body", "maniglione", (-2, 12, 13), (4, 1, 1), plain(CHROME), -0.15)
+    f.box("body", "fanalino", (-1.5, 8, 12.8), (3, 2, 1), lambda side, i, j, w, h: RED if side == "back" else CHROME)
+    f.box("body", "targa", (-2, 4.4, 13.4), (4, 3, 0), lambda side, i, j, w, h: WHITE)
+    f.box("body", "marmitta", (2, 2, 4), (2, 2, 8), lambda side, i, j, w, h: (24, 24, 26) if side == "back" else shade(STEEL, 0.9))
+    f.box("body", "cavalletto", (-3, 1, 1.5), (1, 4, 1), plain(STEEL), -0.2)
+    d = dict(DRIVERS[k % 4])
+    person(f, "driver", (0, 12, 4), reach=66, helmet=["#E8E4DA", "#2E3A58", "#B8342C", "#3C3C40"][k % 4], legs=True, **d)
+    return f
+
+
+# ---------------------------------------------------------------- the small car
+
+def utilitaria(colour, k):
+    f = Figure(2203, 256, 256, 0.018)
+    c = hexc(colour)
+    paint = metal(c)
+    plastic = (64, 66, 70)
+    f.bone("body", (0, 0, 0))
+
+    def arch(i, j, h, centre, y0):
+        return math.hypot(i + 0.5 - centre, (h - j - 0.5) - (4 - y0)) < 5.4
+
+    def flank(side, i, j, w, h):
+        if side in ("right", "left"):
+            if arch(i, j, h, 25 - 16.5, 5) or arch(i, j, h, 25 + 16.5, 5):
+                return (22, 22, 24)
+            if j == h - 1:
+                return shade(plastic, 0.9)
+            if j == 4:
+                return plastic if 15 < i < 35 else shade(c, 0.95)
+            if i in (15, 26, 37) and j < h - 1:
+                return shade(c, 0.74)
+            if j == 2 and i in (17, 18, 28, 29):
+                return plastic
+            return shade(c, 1.08 if j == 0 else 1.0)
+        if side == "up":  # the floor of the cabin is dark
+            return shade(c, 1.06) if j > 35 or j < 5 else (48, 48, 54)
+        return paint(side, i, j, w, h)
+    f.box("body", "scocca", (-14, 5, -25), (28, 8, 50), flank)
+    f.bone("cofano", (0, 13, -11), "body", (3, 0, 0))
+    f.box("cofano", "cofano_sopra", (-13, 12.6, -25), (26, 1, 14), lambda side, i, j, w, h: shade(c, 0.86) if side == "up" and (i in (5, w - 6)) else DARK if side == "up" and j == 0 and 7 < i < w - 8 else paint(side, i, j, w, h))
+
+    def muzzle(side, i, j, w, h):
+        if side != "front":
+            return paint(side, i, j, w, h)
+        a = min(i, w - 1 - i)
+        if a < 2:
+            return AMBER if 1 <= j <= 3 else paint(side, i, j, w, h)
+        if a < 8 and 1 <= j <= 3:
+            return SPARK if (a, j) == (3, 1) else LAMP if a not in (2, 7) else CHROME
+        return (DARK if j % 2 else (40, 41, 45)) if a >= 8 and 1 <= j <= 4 else paint(side, i, j, w, h)
+    f.box("body", "muso", (-14, 6, -26), (28, 6, 1), muzzle)
+
+    def tail(side, i, j, w, h):
+        if side != "back":
+            return paint(side, i, j, w, h)
+        a = min(i, w - 1 - i)
+        if a < 4:
+            return AMBER if j == 0 else (240, 238, 230) if j == 4 else RED if j < 4 else paint(side, i, j, w, h)
+        return DARK if j == 1 and abs(i - w / 2 + 0.5) < 3 else paint(side, i, j, w, h)
+    f.box("body", "coda", (-14, 6, 25), (28, 6, 1), tail)
+    for name, z, back in (("davanti", -28, "front"), ("dietro", 25, "back")):
+        f.box("body", "paraurti_" + name, (-15, 4, z), (30, 3, 3), lambda side, i, j, w, h: shade(plastic, 1.15 if side == "up" else 0.85 if j == h - 1 else 1.0))
+        f.box("body", "targa_" + name, (-5, 4.6 if z < 0 else 7.4, z - 0.1 if z < 0 else 26.1), (10, 2, 0), lambda side, i, j, w, h: (48, 70, 150) if i in (0, w - 1) else WHITE)
+    f.box("body", "marmitta", (8, 3, 22), (2, 2, 5), lambda side, i, j, w, h: (24, 24, 26) if side == "back" else STEEL)
+    for name, x, z in (("wheel_fl", -12.3, -16.5), ("wheel_fr", 12.3, -16.5), ("wheel_rl", -12.3, 16.5), ("wheel_rr", 12.3, 16.5)):
+        wheel(f, name, (x, 4, z), 4, 4, cover=(176, 180, 186))
+    # the cabin: pillars and roof here, glass in the other bone
+    f.bone("cabin", (0, 13, 0), "body")
+    f.bone("vetri", (0, 13, 0), "body")
+    lean, rear = (30, 0, 0), (-12, 0, 0)
+    f.bone("parabrezza", (0, 13, -11), "cabin", lean)
+    f.box("parabrezza", "cornice", (-13, 13, -11.5), (26, 14, 1), lambda side, i, j, w, h: None if side in ("front", "back") and 1 < i < w - 2 and 0 < j < h - 1 else shade(c, 0.94))
+    for n, x in enumerate((-9, 1)):
+        f.box("parabrezza", "tergi_%d" % n, (x, 13.8, -11.8), (9, 1, 0), lambda side, i, j, w, h: TREAD)
+    f.bone("vetro_davanti", (0, 13, -11), "vetri", lean)
+    f.box("vetro_davanti", "vetro_parabrezza", (-11, 14, -11), (22, 12, 0), glass())
+
+    def outline(i, j, w, h):
+        """How far a pixel of the side is behind the windscreen, and before the back window."""
+        y = h - j - 0.5
+        return (w - 1 - i + 0.5) - y * math.tan(math.radians(30)), i + 0.5 - y * math.tan(math.radians(12))
+
+    def window(side, i, j, w, h):
+        ahead, behind = outline(i, j, w, h)
+        return ahead > 1.8 and behind > 3.2 and i not in (13, 14) and j > 0
+
+    def frame(side, i, j, w, h):
+        if side in ("right", "left"):
+            ahead, behind = outline(i, j, w, h)
+            return None if ahead < 0 or behind < 0 or window(side, i, j, w, h) else shade(c, 1.06 if j == 0 else 0.97)
+        return None
+    f.pair("cabin", "montanti", (13, 13, -11), (1, 12, 29), frame)
+    f.pair("cabin", "montanti_dentro", (12.4, 13, -11), (1, 12, 29), lambda side, i, j, w, h: None if frame(side, i, j, w, h) is None else (74, 74, 80))
+    f.pair("vetri", "vetro_fianco", (13.4, 13, -11), (0, 12, 29), glass(window))
+    f.bone("lunotto", (0, 13, 18), "cabin", rear)
+    f.box("lunotto", "portellone", (-13, 13, 17.4), (26, 12, 1), lambda side, i, j, w, h: None if side in ("front", "back") and 2 < i < w - 3 and 1 < j < h - 2 else paint(side, i, j, w, h))
+    f.bone("vetro_lunotto", (0, 13, 18), "vetri", rear)
+    f.box("vetro_lunotto", "vetro_dietro", (-10, 15, 18), (20, 8, 0), glass())
+    f.box("cabin", "tetto", (-13, 25, -4.4), (26, 1, 20), lambda side, i, j, w, h: (206, 204, 196) if side == "down" else shade(c, 0.95) if side == "up" and i in (2, w - 3) else paint(side, i, j, w, h))
+    f.box("cabin", "antenna", (9, 25.6, -4), (1, 8, 1), plain(TREAD), -0.36)
+    for name, s in (("destro", 1), ("sinistro", -1)):
+        f.box("cabin", "specchio_" + name, (s * 15.5 - 1.5, 13.6, -9), (3, 3, 1), lambda side, i, j, w, h: (190, 210, 220) if side == "back" else plastic)
+    f.box("cabin", "cruscotto", (-12.4, 12.6, -11), (25, 3, 4), lambda side, i, j, w, h: ((230, 232, 220) if i in (w - 8, w - 5) and j == 1 else (120, 190, 120) if 11 <= i <= 13 and j == 1 else shade(plastic, 0.8)) if side == "back" else shade(plastic, 0.95 if side == "up" else 0.7))
+    f.bone("volante", (-6, 13.6, -7), "cabin", (-30, 0, 0))
+    ring = lambda side, i, j, w, h: None if side not in ("front", "back") else TREAD if 2.1 < math.hypot(i - 2.5, j - 2.5) < 3.3 or j == 3 and 1 <= i <= 4 else None  # noqa: E731
+    f.box("volante", "volante_corona", (-9, 10.8, -7), (6, 6, 0), ring)
+    cloth = hexc("#6A7484")
+    for name, s in (("destro", 1), ("sinistro", -1)):
+        f.box("cabin", "schienale_" + name, (s * 6 - 4, 12, 3.4), (8, 8, 2), lambda side, i, j, w, h: shade(cloth, 0.86 if i in (0, w - 1) else 1.08 if i % 3 == 1 else 1.0))
+        f.box("cabin", "poggiatesta_" + name, (s * 6 - 2, 20.4, 3.8), (4, 3, 1), plain(cloth))
+    f.box("cabin", "divano", (-11, 12, 13.6), (22, 7, 2), lambda side, i, j, w, h: shade(cloth, 0.8 if i in (0, 10, 11, w - 1) else 1.0))
+    person(f, "driver", (-6, 8, 0.6), reach=58, **DRIVERS[k % 4])
+    f.bone("taxi_sign", (0, 26, 0), "body")
+    f.box("taxi_sign", "insegna_taxi", (-8.5, 26.4, 1), (17, 7, 3), lambda side, i, j, w, h: lettering("TAXI", (28, 28, 30), 1, 1, WHITE)(side, i, j, w, h) if side in ("front", "back") else WHITE)
+    return f
+
+
+# ---------------------------------------------------------------- the city bus
+
+def autobus(colour, k):
+    f = Figure(2204, 512, 512, 0.014)
+    c = hexc(colour)
+    white = WHITE if k else c
+    band = c if k else hexc("#2E5C9C")  # the white ones have a blue band
+    paint = metal(white)
+    f.bone("body", (0, 0, 0))
+    f.bone("hull", (0, 4, 0), "body")
+    f.bone("vetri", (0, 4, 0), "body")
+    for name, x, z in (("wheel_fl", -17.9, -50), ("wheel_fr", 17.9, -50), ("wheel_rl", -17.9, 50), ("wheel_rr", 17.9, 50)):
+        wheel(f, name, (x, 6, z), 6, 5, cover=(150, 154, 160))
+    DOORS = ((-67, -51), (-4, 14))  # on the right side, along z
+    top, low = 38, 20  # the windows
+
+    def where(side, i, j, z):
+        """(z, y) of the middle of a pixel of a wall that begins at z, seen from outside: i runs from behind."""
+        return z + 48 - i - 0.5, 42 - j - 0.5
+
+    def door(side, z):
+        for a, b in DOORS:
+            if side == "right" and a <= z < b:
+                return a, b
+        return None
+
+    def window(side, i, j, z0, w, h):
+        z, y = where(side, i, j, z0)
+        d = door(side, z)
+        if d:  # two leaves of glass
+            n = (z - d[0]) % ((d[1] - d[0]) / 2)
+            return 8 < y < top and 1.2 < n < (d[1] - d[0]) / 2 - 1.2
+        return low < y < top and math.floor(z + 72) % 18 not in (0, 17) and abs(z) < 70.5
+
+    def wall(right, z0):
+        here = "right" if right else "left"
+
+        def colour_of(side, i, j, w, h):
+            if side not in ("right", "left"):
+                return None
+            if window(here, i, j, z0, w, h):
+                return None
+            z, y = where(here, i, j, z0)
+            if side != here:  # from inside
+                return (196, 198, 196) if y > low - 1 else (150, 154, 160)
+            d = door(here, z)
+            if d:
+                return (44, 46, 50) if y < 41 else shade(white, 0.9)
+            if min(math.hypot(z - 50, y - 6), math.hypot(z + 50, y - 6)) < 8:
+                return (24, 24, 26)
+            if y < 6:
+                return shade(band, 0.8)
+            if here == "right" and -50 < z < -36 and y > 38.2:
+                return (24, 24, 26)  # the number of the line, beside the first door: the game writes it (InsegnaLinea)
+            if y < 11 or 15 < y < 17 or y > 40:
+                return band
+            return shade(white, 0.9 if math.floor(z + 72) % 24 == 0 and y < low else 1.06 if y > 39 else 1.0)
+        return colour_of
+    for n, z0 in enumerate((-72, -24, 24)):
+        for right in (True, False):
+            name = ("destra" if right else "sinistra") + "_%d" % n
+            f.box("hull", "parete_" + name, (19 if right else -20, 4, z0), (1, 38, 48), wall(right, z0))
+            f.box("vetri", "vetro_" + name, (19.5 if right else -19.5, 4, z0), (0, 38, 48),
+                  lambda side, i, j, w, h, r="right" if right else "left", z=z0: None if side != r and side in ("right", "left") and False or side not in ("right", "left") or not window(r, i, j, z, w, h) else STREAK if (i + j) % 23 in (4, 5) else GLASS)
+        f.box("hull", "tetto_%d" % n, (-19, 42, z0), (38, 2, 48), lambda side, i, j, w, h: (214, 214, 208) if side == "down" else shade(white, 1.05 if side == "up" and i % 12 else 0.96), like="tetto_0" if n else None)
+        f.box("hull", "pavimento_%d" % n, (-19, 6, z0), (38, 1, 48), lambda side, i, j, w, h: (92, 96, 102) if side == "up" and (i + j) % 5 else (78, 82, 88) if side == "up" else DARK if side == "down" else None, like="pavimento_0" if n else None)
+    f.box("hull", "clima", (-11, 44, -14), (22, 3, 34), lambda side, i, j, w, h: shade((196, 198, 200), 0.8 if side == "up" and j % 4 == 0 else 1.0))
+
+    def front(side, i, j, w, h):
+        y = 42 - j - 0.5
+        if side not in ("front", "back"):
+            return paint(side, i, j, w, h)
+        if 17 < y < 36 and 1 < i < w - 2:
+            return None
+        if side == "back":
+            return (150, 154, 160)
+        if y > 36:
+            return (24, 24, 26)  # where the game writes the number and the end of the line (InsegnaLinea)
+        a = min(i, w - 1 - i)
+        if 9 < y < 13 and 2 < a < 9:
+            return LAMP if a != 3 else AMBER
+        if y < 8:
+            return shade(band, 0.85 if y < 5 else 1.0)
+        if 14 < y < 16:
+            return band
+        return shade(white, 1.0)
+    f.box("hull", "davanti", (-20, 4, -73), (40, 38, 1), front)
+    f.box("vetri", "vetro_davanti", (-18, 17, -72.5), (36, 19, 0), glass(every=23))
+    for n, x in enumerate((-15, 2)):
+        f.box("hull", "tergi_%d" % n, (x, 18, -73.3), (14, 1, 0), lambda side, i, j, w, h: TREAD)
+    f.box("hull", "paraurti", (-20, 4, -74), (40, 3, 1), plain((70, 72, 76)))
+    f.box("hull", "targa_davanti", (-5, 5, -74.2), (10, 2, 0), lambda side, i, j, w, h: WHITE)
+
+    def behind(side, i, j, w, h):
+        y = 42 - j - 0.5
+        if side not in ("front", "back"):
+            return paint(side, i, j, w, h)
+        if 24 < y < 36 and 5 < i < w - 6:
+            return None
+        if side == "front":
+            return (150, 154, 160)
+        a = min(i, w - 1 - i)
+        if y > 36.5 and a > 11:
+            return (24, 24, 26)
+        if a in (2, 3, 4) and 10 < y < 22:
+            return AMBER if y > 19 else RED if y > 13 else (238, 236, 230)
+        if 9 < y < 20 and a > 8:
+            return (60, 62, 66) if j % 2 else (84, 86, 90)
+        return band if y < 8 or 21 < y < 23 else shade(white, 0.95)
+    f.box("hull", "dietro", (-20, 4, 72), (40, 38, 1), behind)
+    f.box("vetri", "vetro_dietro", (-14, 24, 72.5), (28, 12, 0), glass(every=23))
+    f.box("hull", "targa_dietro", (-5, 6, 73.2), (10, 2, 0), lambda side, i, j, w, h: WHITE)
+    for name, s in (("destro", 1), ("sinistro", -1)):
+        f.box("hull", "specchio_" + name, (s * 22 - 1.5, 26, -74.5), (3, 8, 1), lambda side, i, j, w, h: (190, 210, 220) if side == "back" else RUBBER)
+        f.box("hull", "braccetto_" + name, (s * 20.5 - 1, 34, -74.5), (2, 1, 1), plain(RUBBER))
+    # inside: the seats where one sits, the rails, the driver's place
+    cloth, dots = hexc("#34538A"), hexc("#D9B23C")
+    for n, z in enumerate((-38.4, -9.6, 19.2, 48)):
+        for s in (1, -1):
+            name = "%s_%d" % ("destro" if s > 0 else "sinistro", n)
+            fabric = lambda side, i, j, w, h: dots if (i * 3 + j * 5) % 11 == 0 else shade(cloth, 0.86 if side in ("right", "left") else 1.0)  # noqa: E731
+            first = name == "destro_0"
+            f.box("hull", "posto_" + name, (s * 11 - 7, 7, z - 4), (14, 5, 8), fabric, like=None if first else "posto_destro_0")
+            f.box("hull", "spalliera_" + name, (s * 11 - 7, 12, z + 3), (14, 11, 1), fabric, 0.3, like=None if first else "spalliera_destro_0")
+            f.box("hull", "maniglia_" + name, (s * 11 - 5, 23, z + 3), (10, 1, 1), plain(dots), -0.2, like=None if first else "maniglia_destro_0")
+    for n, (x, z) in enumerate(((4, -46), (-4, -46), (4, -14), (4, 14), (-4, 34), (4, 34))):
+        f.box("hull", "palo_%d" % n, (x - 0.5, 7, z), (1, 35, 1), plain(dots), -0.1, like="palo_0" if n else None)
+    f.box("hull", "parete_autista", (-18, 7, -54), (14, 20, 1), lambda side, i, j, w, h: (120, 124, 130) if side in ("front", "back") and 0 < j else dots)
+    f.box("hull", "cruscotto", (-18, 12, -72), (36, 5, 5), lambda side, i, j, w, h: (228, 230, 220) if side == "back" and j == 1 and 24 < i < 32 and i % 3 else (62, 64, 70))
+    f.bone("volante", (-11, 17, -66), "hull", (-52, 0, 0))
+    ring = lambda side, i, j, w, h: None if side not in ("front", "back") else TREAD if 3.4 < math.hypot(i - 4.5, j - 4.5) < 5.1 or j == 5 and 1 <= i <= 8 else None  # noqa: E731
+    f.box("volante", "volante_corona", (-16, 13, -66), (10, 10, 0), ring)
+    f.box("hull", "sedile_autista", (-15, 7, -62), (8, 6, 7), plain(DARK))
+    f.box("hull", "spalliera_autista", (-15, 13, -56), (8, 11, 2), plain(DARK))
+    person(f, "driver", (-11, 13, -58.5), DRIVERS[k % 4]["skin"], DRIVERS[k % 4]["hair"], "#A9C0D8", moustache=k == 1, reach=56)
+    return f
+
+
+# ---------------------------------------------------------------- the small electric bus of the old town
+
+def minibus(colour, k):
+    """The "pollicino": five metres and a quarter, one door in the middle of the right side, glass all round, a wave of colour along the flanks."""
+    f = Figure(2205, 512, 512, 0.014)
+    c = hexc(colour)
+    white, light, black = (238, 239, 236), mix(c, (255, 255, 255), 0.42), (24, 24, 26)
+    paint = metal(white)
+    f.bone("body", (0, 0, 0))
+    f.bone("hull", (0, 4, 0), "body")
+    f.bone("vetri", (0, 4, 0), "body")
+    for name, x, z in (("wheel_fl", -15, -28), ("wheel_fr", 15, -28), ("wheel_rl", -15, 28), ("wheel_rr", 15, 28)):
+        wheel(f, name, (x, 5, z), 5, 4, cover=(206, 208, 206))
+    low, top, high = 17, 34, 38  # the windows, the eaves
+    door = (-9, 9)
+    posts = {"right": (-24.5, 11.5, 25), "left": (-24.5, -6.5, 10, 26)}
+    lean = math.radians(9)
+
+    def edge(y):
+        """Where the windscreen is at a height: it leans back."""
+        return -42 + max(0.0, y - 14) * math.tan(lean)
+
+    def wave(z):
+        """The upper edge of the colour along the flank."""
+        return 11.5 + 3.2 * math.sin((z + 44) / 88 * math.pi * 1.5 + 0.5)
+
+    def at(side, z0, i, j):
+        return z0 + 42 - i - 0.5, high - j - 0.5
+
+    def window(here, z, y):
+        if here == "right" and door[0] <= z < door[1]:
+            n = (z - door[0]) % 9
+            return 8 < y < top and 1.1 < n < 7.9
+        if any(abs(z - p) < 1.1 for p in posts[here]) or here == "right" and (door[0] - 1.6 < z < door[1] + 1.6):
+            return False
+        return low < y < top and edge(y) + 2.6 < z < 39.5 and not (y > top - 1 and (z > 38.5 or z < edge(y) + 3.6))
+
+    def wall(here, z0):
+        def colour_of(side, i, j, w, h):
+            if side not in ("right", "left"):
+                return None
+            z, y = at(here, z0, i, j)
+            if z < edge(y) - 0.3 or window(here, z, y):
+                return None
+            if side != here:  # from inside
+                return (198, 201, 199) if y > low - 1 else (150, 156, 158)
+            if here == "right" and door[0] <= z < door[1]:
+                return (40, 42, 46) if y < top + 1.5 else shade(white, 0.92)
+            if min(math.hypot(z - 28, y - 5), math.hypot(z + 28, y - 5)) < 6.9:
+                return black
+            if here == "right" and -22 < z < -11 and y > top + 0.2:
+                return black  # the number of the line: the game writes it
+            if y < 5.2:
+                return (74, 78, 80)
+            edge_of = wave(z)
+            if y < edge_of:
+                return shade(c, 0.94 if y < 7 else 1.0)
+            if y < edge_of + 1.6:
+                return light
+            if y > low - 1 and y < top + 1 and z < 40.4:
+                return (52, 55, 60)  # the dark band the windows are in
+            return shade(white, 1.04 if y > high - 1.2 else 1.0)
+        return colour_of
+    for n, z0 in enumerate((-42, 0)):
+        for here in ("right", "left"):
+            name = ("destra" if here == "right" else "sinistra") + "_%d" % n
+            s = 1 if here == "right" else -1
+            f.box("hull", "parete_" + name, (16 if s > 0 else -17, 4, z0), (1, 34, 42), wall(here, z0))
+            f.box("vetri", "vetro_" + name, (s * 16.5, 4, z0), (0, 34, 42), lambda side, i, j, w, h, r=here, z=z0: None if side not in ("right", "left") or not window(r, *at(r, z, i, j)) else STREAK if (i + j) % 21 in (4, 5) else GLASS)
+        f.box("hull", "pavimento_%d" % n, (-16, 5, z0), (32, 1, 42), lambda side, i, j, w, h: ((86, 92, 96) if (i + j) % 5 else (74, 80, 84)) if side == "up" else DARK if side == "down" else None, like="pavimento_0" if n else None)
+    # the roof comes in towards the top; the batteries lie on it
+    f.box("hull", "tetto", (-16, 38, -38), (32, 1, 80), lambda side, i, j, w, h: (218, 219, 214) if side == "down" else shade(white, 1.04 if side == "up" else 0.97))
+    f.box("hull", "tetto_alto", (-14, 39, -35), (28, 1, 74), lambda side, i, j, w, h: shade(white, 1.07 if side == "up" and i % 9 else 0.95))
+    f.box("hull", "batterie", (-10, 40, 4), (20, 3, 28), lambda side, i, j, w, h: shade((206, 210, 208), 0.82 if side == "up" and j % 5 == 0 else 1.0) if side in ("up", "down") or not 5 < i < 12 or j != 1 else c)
+    f.box("hull", "presa_aria", (-7, 40, -20), (14, 2, 12), lambda side, i, j, w, h: shade((196, 200, 198), 0.75 if side == "front" and i % 2 else 1.0))
+
+    # the face: a low nose with round lamps, and over it the windscreen, that leans
+    def nose(side, i, j, w, h):
+        if side != "front":
+            return shade(white, 1.02) if side == "up" else paint(side, i, j, w, h)
+        a, y = min(i, w - 1 - i), 14 - j - 0.5
+        r = math.hypot(a - 4.5, y - 9.5)
+        if r < 2.6:
+            return SPARK if r < 0.8 else LAMP
+        if r < 3.5:
+            return CHROME
+        if a == 9 and 8 < y < 11:
+            return AMBER
+        if y < 5.4:
+            return (74, 78, 80)
+        if a > 11 and 6 < y < 9:
+            return (44, 46, 50) if j % 2 else (58, 60, 64)
+        return c if y < 7.6 else light if y < 8.7 and a > 8 else white
+    f.box("hull", "muso", (-17, 4, -44), (34, 10, 2), nose)
+    f.box("hull", "paraurti", (-16, 3, -45), (32, 3, 1), plain((70, 73, 76)))
+    f.box("hull", "targa_davanti", (-5, 3.6, -45.2), (10, 2, 0), lambda side, i, j, w, h: (48, 70, 150) if i in (0, w - 1) else WHITE)
+    f.bone("fronte", (0, 14, -43), "hull", (9, 0, 0))
+
+    def brow(side, i, j, w, h):
+        y = h - j - 0.5  # over the nose
+        if side not in ("front", "back"):
+            return paint(side, i, j, w, h)
+        if 1 < y < 18.6 and 1 < i < w - 2:
+            return None
+        if side == "back":
+            return (150, 156, 158)
+        return black if y > 18.6 and 2 < i < w - 3 else (52, 55, 60) if y < 19 else white
+    f.box("fronte", "cornice", (-17, 14, -43.5), (34, 24, 1), brow)
+    f.bone("vetro_fronte", (0, 14, -43), "vetri", (9, 0, 0))
+    f.box("vetro_fronte", "parabrezza", (-15, 15, -43), (30, 18, 0), glass(every=23))
+    f.box("fronte", "tergi", (-9, 15.2, -44), (17, 1, 0), lambda side, i, j, w, h: TREAD)
+
+    def behind(side, i, j, w, h):
+        y = high - j - 0.5
+        if side not in ("front", "back"):
+            return paint(side, i, j, w, h)
+        a = min(i, w - 1 - i)
+        if 18 < y < 33 and 3 < a:
+            return None
+        if side == "front":
+            return (150, 156, 158)
+        if y > 33.6 and a > 10:
+            return black
+        if a in (1, 2, 3) and 8 < y < 17:
+            return AMBER if y > 14.6 else RED if y > 10 else (238, 236, 230)
+        if 17 < y < 34:
+            return (52, 55, 60)
+        if 12 < y < 16 and abs(i - w / 2 + 0.5) < 3:  # where one plugs it in
+            return (70, 74, 76) if abs(i - w / 2 + 0.5) < 2 and 12.8 < y < 15.2 else light
+        return (74, 78, 80) if y < 5.2 else c if y < 9 else light if y < 10.4 else shade(white, 0.97)
+    f.box("hull", "dietro", (-17, 4, 42), (34, 34, 1), behind)
+    f.box("vetri", "vetro_dietro", (-13, 18, 42.5), (26, 15, 0), glass(every=23))
+    f.box("hull", "targa_dietro", (-5, 6, 43.2), (10, 2, 0), lambda side, i, j, w, h: (48, 70, 150) if i in (0, w - 1) else WHITE)
+    f.box("hull", "paraurti_dietro", (-16, 3, 43), (32, 2, 1), plain((70, 73, 76)))
+    for name, s in (("destro", 1), ("sinistro", -1)):
+        f.box("hull", "specchio_" + name, (s * 19 - 1.5, 22, -40), (3, 6, 1), lambda side, i, j, w, h: (190, 210, 220) if side == "back" else RUBBER)
+        f.box("hull", "braccetto_" + name, (s * 17.6 - 1, 28, -40), (2, 1, 1), plain(RUBBER))
+    # inside: single seats, yellow rails, the driver's place
+    cloth, dots = hexc("#3B7C6A"), hexc("#E6C23A")
+    first = None
+    for n, (x, z) in enumerate(((-10, -9.6), (-10, 4.8), (-10, 19.2), (10, 19.2), (-10, 33.6), (10, 33.6))):
+        fabric = lambda side, i, j, w, h: light if (i * 3 + j * 5) % 13 == 0 else shade(cloth, 0.86 if side in ("right", "left") else 1.0)  # noqa: E731
+        f.box("hull", "posto_%d" % n, (x - 5, 6, z - 4), (10, 5, 8), fabric, 0.2, like=first and "posto_0")
+        f.box("hull", "spalliera_%d" % n, (x - 5, 11, z + 3), (10, 11, 1), fabric, 0.3, like=first and "spalliera_0")
+        f.box("hull", "maniglia_%d" % n, (x - 4, 22, z + 3), (8, 1, 1), plain(dots), -0.2, like=first and "maniglia_0")
+        first = True
+    for n, (x, z) in enumerate(((4, -10), (4, 10), (-3, -17), (-3, 26))):
+        f.box("hull", "palo_%d" % n, (x - 0.5, 6, z), (1, 32, 1), plain(dots), -0.1, like="palo_0" if n else None)
+    f.box("hull", "parete_autista", (-16, 6, -19), (12, 17, 1), lambda side, i, j, w, h: (120, 126, 130) if side in ("front", "back") and 0 < j else dots)
+    f.box("hull", "cruscotto", (-15, 11, -40), (30, 4, 4), lambda side, i, j, w, h: (228, 230, 220) if side == "back" and j == 1 and 20 < i < 27 and i % 3 else (62, 64, 70))
+    f.bone("volante", (-9, 16, -35.4), "hull", (-50, 0, 0))
+    ring = lambda side, i, j, w, h: None if side not in ("front", "back") else TREAD if 2.7 < math.hypot(i - 3.5, j - 3.5) < 4.2 or j == 4 and 1 <= i <= 6 else None  # noqa: E731
+    f.box("volante", "volante_corona", (-13, 13, -35.4), (8, 8, 0), ring)
+    f.box("hull", "sedile_autista", (-13, 6, -30), (8, 6, 7), plain(DARK))
+    f.box("hull", "spalliera_autista", (-13, 12, -24), (8, 11, 2), plain(DARK))
+    person(f, "driver", (-9, 12, -27), DRIVERS[(k + 2) % 4]["skin"], DRIVERS[(k + 2) % 4]["hair"], "#A9C0D8", moustache=k == 2, reach=56)
+    return f
+
+
+MADE = {"motorino": motorino, "utilitaria": utilitaria, "motocarro": motocarro, "autobus": autobus, "minibus": minibus}
+
+
+def lit(image):
+    """Only the lamps of a picture: what shines in the evening."""
+    out = image.copy()
+    px = out.load()
+    for y in range(out.height):
+        for x in range(out.width):
+            px[x, y] = px[x, y][:3] + (255,) if px[x, y][3] == 254 else (0, 0, 0, 0)
+    return out
+
+
+if __name__ == "__main__":
+    os.makedirs(OUT, exist_ok=True)
+    mcp = Mcp()
+    try:
+        bodies = []
+        for name, make in MADE.items():
+            figures = [make(colour, k) for k, colour in enumerate(COLOURS[name])]
+            for k, f in enumerate(figures):
+                f.skin.img.save(os.path.join(OUT, "%s_%d.png" % (name, k)))
+            lit(figures[0].skin.img).save(os.path.join(OUT, name + "_luci.png"))
+            code = entita_bb.build(mcp, "veicoli", name, figures[0].dictionary(), [("%s_%d" % (name, k), f.skin.img) for k, f in enumerate(figures)], name.capitalize() + "Model")
+            bodies.append(entita_bb.geometry(name, code))
+            print(name, len(figures[0].boxes), "boxes, sheet full up to", sum(s[1] for s in figures[0].shelves), "of", figures[0].size[1])
+        with open(MESH, "w", encoding="utf-8", newline="\n") as out:
+            out.write(entita_bb.shape("it.trapanimafia.vehicles.client", "VeicoliMesh", DOC, "\n".join(bodies)))
+        print(MESH)
+        if len(sys.argv) > 1:
+            entita_bb.sheet(mcp, sys.argv[1], [("veicoli/" + n, None, 0, v) for n in MADE for v in ("three-quarter", "front", "left", "back")], cols=4, size=480)
+    finally:
+        mcp.close()

@@ -1,0 +1,96 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/finestra_lucatelli.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/lucatelli",
+    "particle": "trapani_mafia:block/arredi/lucatelli"
+  },
+  "elements": [
+    {
+      "name": "balaustra_a",
+      "from": [
+        2.0,
+        -1.2,
+        -8.0
+      ],
+      "to": [
+        3.6,
+        8.8,
+        0.0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            4,
+            0,
+            4.6667,
+            1.25
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            4.6667,
+            1.25
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "pilastrino_a",
+      "from": [
+        1.4,
+        -1.2,
+        -10.0
+      ],
+      "to": [
+        4.2,
+        10.0,
+        -7.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            4.2333,
+            1.4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            4.2167,
+            1.4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            4.2333,
+            1.4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            4.2167,
+            1.4
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,440 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/interni/letto_legno.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/letto_crema",
+    "1": "trapani_mafia:block/arredi/mobili_noce",
+    "particle": "trapani_mafia:block/arredi/letto_crema"
+  },
+  "elements": [
+    {
+      "name": "giroletto",
+      "from": [
+        -8.0,
+        2.1,
+        -7.8
+      ],
+      "to": [
+        24.0,
+        5.9,
+        22.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            8,
+            8,
+            8.95
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            4,
+            8,
+            8,
+            8.95
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            4,
+            8,
+            8,
+            8.95
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            4,
+            8,
+            8,
+            12
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "piede_0",
+      "from": [
+        -7.0,
+        -0.5,
+        -6.8
+      ],
+      "to": [
+        -5.0,
+        2.1,
+        -4.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            12,
+            4.5,
+            12.65
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            4,
+            12,
+            4.5,
+            12.65
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            4,
+            12,
+            4.5,
+            12.65
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            4,
+            12,
+            4.5,
+            12.65
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "piede_1",
+      "from": [
+        21.0,
+        -0.5,
+        -6.8
+      ],
+      "to": [
+        23.0,
+        2.1,
+        -4.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            12,
+            4.5,
+            12.65
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            4,
+            12,
+            4.5,
+            12.65
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            4,
+            12,
+            4.5,
+            12.65
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            4,
+            12,
+            4.5,
+            12.65
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "materasso",
+      "from": [
+        -7.0,
+        5.9,
+        -7.2
+      ],
+      "to": [
+        23.0,
+        9.5,
+        22.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            10,
+            8,
+            12
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            8,
+            8,
+            10
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            8,
+            10
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            8,
+            0,
+            0
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "cuscino_0",
+      "from": [
+        -5.6,
+        9.3,
+        15.2
+      ],
+      "to": [
+        7.0,
+        11.5,
+        22.0
+      ],
+      "rotation": {
+        "angle": 6,
+        "axis": "x",
+        "origin": [
+          8.0,
+          9.5,
+          21.8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            8,
+            13,
+            10
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            11,
+            8,
+            13,
+            10
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            11,
+            8,
+            13,
+            10
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            8,
+            11,
+            10
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "cuscino_1",
+      "from": [
+        9.0,
+        9.3,
+        15.2
+      ],
+      "to": [
+        21.6,
+        11.5,
+        22.0
+      ],
+      "rotation": {
+        "angle": 6,
+        "axis": "x",
+        "origin": [
+          8.0,
+          9.5,
+          21.8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            8,
+            13,
+            10
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            11,
+            8,
+            13,
+            10
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            11,
+            8,
+            13,
+            10
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            8,
+            11,
+            10
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "testiera_0",
+      "from": [
+        -8.0,
+        -0.5,
+        22.4
+      ],
+      "to": [
+        8.0,
+        16.5,
+        23.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            4,
+            16
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            0.35,
+            12
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            4,
+            8.35
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "testiera_1",
+      "from": [
+        8.0,
+        -0.5,
+        22.4
+      ],
+      "to": [
+        24.0,
+        16.5,
+        23.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            4,
+            16
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0,
+            8,
+            0.35,
+            12
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            4,
+            8.35
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.391,
+        0.391,
+        0.391
+      ]
+    }
+  }
+}

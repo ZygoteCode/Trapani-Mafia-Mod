@@ -1,0 +1,106 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/arredi/vetrina_strada_acceso.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/vetrina",
+    "2": "trapani_mafia:block/arredi/merce_libri",
+    "particle": "trapani_mafia:block/arredi/vetrina",
+    "acceso": "trapani_mafia:block/arredi/vetri_accesi"
+  },
+  "elements": [
+    {
+      "name": "telaio",
+      "from": [
+        0.0,
+        -11.0,
+        5.0
+      ],
+      "to": [
+        16.0,
+        24.0,
+        5.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            4,
+            4,
+            12.75
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            4,
+            4,
+            12.75
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "vetro",
+      "from": [
+        0.0,
+        -11.0,
+        5.6
+      ],
+      "to": [
+        16.0,
+        24.0,
+        5.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            4,
+            12
+          ],
+          "texture": "#acceso"
+        }
+      },
+      "light_emission": 15
+    },
+    {
+      "name": "tenda",
+      "from": [
+        0.0,
+        -11.0,
+        11.6
+      ],
+      "to": [
+        16.0,
+        24.0,
+        11.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            16,
+            11.6667
+          ],
+          "texture": "#2"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            16,
+            11.6667
+          ],
+          "texture": "#2"
+        }
+      },
+      "light_emission": 12
+    }
+  ]
+}

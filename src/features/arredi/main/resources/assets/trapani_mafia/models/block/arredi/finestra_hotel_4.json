@@ -1,0 +1,96 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/finestra_hotel.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/grand_hotel",
+    "particle": "trapani_mafia:block/arredi/grand_hotel"
+  },
+  "elements": [
+    {
+      "name": "spalla_a_1",
+      "from": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "to": [
+        8.0,
+        24.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4,
+            5.3333,
+            7.6667
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            5.3333,
+            0,
+            8,
+            2.6667
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            5.3333,
+            0,
+            6.6667,
+            2.6667
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "stipite_a_1",
+      "from": [
+        5.0,
+        2.0,
+        -1.4
+      ],
+      "to": [
+        8.0,
+        24.0,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.3333,
+            0,
+            5.8333,
+            2.6667
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            5.3333,
+            0,
+            5.5667,
+            2.6667
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            5.3333,
+            0,
+            5.5667,
+            2.6667
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

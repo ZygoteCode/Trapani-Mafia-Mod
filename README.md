@@ -1,0 +1,187 @@
+# TRAPANI MAFIA — Benvenuto nella famiglia.
+
+*La città è piccola. I favori sono tanti. La memoria è lunga.*
+
+Trapani Mafia Mod è una mod **Fabric** per **Minecraft Java Edition 26.4** che ricostruisce la città di Trapani in scala 1:1 (1 metro = 1 blocco) a partire dai dati OpenStreetMap, dal rilievo laser e dalla carta tecnica, la popola con migliaia di cittadini virtuali persistenti che parlano siciliano, e la trasforma in un sandbox satirico: puoi vivere da cittadino onesto, poliziotto, imprenditore, giornalista o avvocato, oppure entrare in una delle quattro organizzazioni **immaginarie** della città.
+
+> Organizzazioni, capi e fatti criminali del gioco sono inventati e satirici. La Sicilia non è la mafia: la mod mette in scena soprattutto la vita ordinaria di una città vera.
+
+## Stato del progetto (v0.10.0; v0.11.0 in corso)
+
+La v0.2.0 è stata il **primo ciclo giocabile completo**. La v0.11.0, in corso, porta la mod in siciliano (con l'italiano a portata di mouse), i primi arredi e i primi personaggi fatti in Blockbench sulle misure vere (bar, mercato, facciate con balconi a petto d'oca, persiane, saracinesche e portoni, lampioni e panchine, Zu Gerlando Coppolone, il pescivendolo che abbannìa al Mercato del Pesce) e i primi pezzi di una Trapani più fedele: lampioni, balconi, persiane e panchine della città generata sono quelli nuovi, la città sta sul rilievo vero fino alla vetta di Erice, ogni casa è alta quanto è davvero e ha la facciata della sua epoca, le saline sono le vasche vere con i colori della salamoia e i mulini che girano al vento, il porto ha le sue navi e i pontili, Erice i suoi castelli e le sue mura, dietro la città si vedono le Egadi e Monte Cofano, le scale salgono in terrazza dentro il torrino, le vie che passano sotto le case si aprono negli archi, i muri hanno un varco davanti alle porte, e i cittadini portano coppola, giornale, sgombro o ventaglio secondo chi sono e cosa fanno. La v0.10.0 porta la provincia nel gioco: la lettera sigillata del capo per un gruppo della provincia (consegnarla, aprirla o portarla ai Carabinieri) e il caso «La rete» sulla bacheca per investigatori e giornalisti; la v0.9.0 porta le organizzazioni nella provincia: sette gruppi immaginari, autonomi, alleati di Trapani o in reti, con alleanze che cambiano, operazioni delle forze dell'ordine e notizie «Dalla provincia» (`/trapani provincia`); la v0.8.0 aveva aggiunto gli adesivi all'alba contro il pizzo, l'abbandono dei beni confiscati senza progetti e una correzione (mai attività reali tra i beni confiscati), e porta in roadmap la provincia di Trapani e lo Stato contro le mafie, con cinque nuovi studi; la v0.7.0 aveva aggiunto le Mura di Tramontana come bastione sul mare (camminamento con il parapetto, scogli, scalette), gli onomastici (auguri di persona e al telefono) e l'associazione antiracket che accompagna chi denuncia; la v0.6.0 aveva aggiunto l'orientamento in città (`/trapani vai` a una via con il civico, a una piazza o a un quartiere, e il riquadro del luogo sullo schermo); la v0.5.0 aveva aggiunto il commercio libero (comitato dei negozi che non pagano, vetrofanie, lenzuola ai balconi), i pescherecci all'alba, Sant'Alberto, il pranzo con la guantiera e i racconti della tonnara; la v0.4.0 aveva aggiunto la processione serale della Madonna, il bando del Comune per i beni confiscati con le proposte dei giocatori, il vento del giorno (scirocco e maestrale) e l'app Storia; la v0.3.0 aveva aggiunto la vita civile (beni confiscati con le fasi vere, 21 marzo, Memoria legata ai luoghi), la città più viva (autobus di linea, panchine, barche, mulini, orologio, campane) e gli studi su Trapani, cultura siciliana, mafia e antimafia in [docs/studi](docs/studi/). Le voci ✅ sono implementate e giocabili; quasi tutte sono esercitate dall'autotest nel client reale (vedi [reports/test-report.md](reports/test-report.md)). Non ancora coperti da test automatici: la missione «Il primo turno», il completamento del «Pranzo dalla mamma», i bancomat, le chiacchiere spontanee tra NPC, le app Contatti e Notizie.
+
+| Sistema | Stato |
+|---|---|
+| Dimensione `trapani_mafia:trapani` generata dai dati OSM (edifici, lotti, strade, piazze, porto, mura, saline, mare) | ✅ giocabile |
+| Monumenti fatti a mano sul contorno vero (Torre di Ligny, Cattedrale, Purgatorio, Palazzo Senatorio, Colombaia, la Villa Margherita, i castelli e il Duomo di Erice, i mulini delle saline…): più di sessanta luoghi (v0.11.0) | 🟡 codice e prove fatti; da guardare nel gioco (vedi [docs/CITY_GENERATION.md](docs/CITY_GENERATION.md)) |
+| Censimento di 2.000 residenti persistenti (nomi, famiglie, lavori presso attività reali, case nei lotti reali, carattere) | ✅ |
+| Routine siciliane (bar al mattino, controra, negozi 16:30–20, passeggiata serale, messa domenicale, pescatori all'alba) | ✅ |
+| **Orientarsi** (v0.11.0): app Guida con 55 mete e i negozi aperti adesso, mappa che si trascina e si ingrandisce, navigatore con i nomi veri delle vie («tra 30 m gira a destra in Via Torrearsa»), minimappa nell'angolo (tasto **M**) | 🟡 codice e prove fatti; da guardare nel gioco |
+| **La città vive da sola** (v0.11.0): finestre che si accendono la sera secondo le abitudini di chi ci abita, panni e persiane che seguono ore e vento, sedie davanti alle porte d'estate, il mercato del giovedì con 64 bancarelle, feste e mercatino di Natale, eventi del giorno (sciopero, lavori, concerto, crociera, mostra), chi racconta i luoghi con le fonti, turisti e pendolari | 🟡 codice e prove fatti; da guardare nel gioco (vedi [docs/EVENTS.md](docs/EVENTS.md)) |
+| **Per strada, al mare, alle saline** (v0.11.0): l'insegna di ogni negozio con il suo nome, accesa la sera; targhe delle vie, numeri civici, citofoni che rispondono; cartelli stradali, semafori, fermate, fontanelle, mastelli della differenziata; d'estate i lidi e la spiaggia libera di San Giuliano con i bagnanti; i fenicotteri nelle vasche, tanti quanti ne contano i naturalisti, e i gabbiani sul porto | 🟡 codice e prove fatti; da guardare nel gioco (vedi [docs/CITY_GENERATION.md](docs/CITY_GENERATION.md)) |
+| **Gli arredi si usano** (v0.11.0): briscola, scopa e biliardo al circolo, il cùscusu da incocciare, la cucina di casa, bacheche, paline, sportelli, bancomat, armadi e letti; il bene confiscato che diventa doposcuola o biblioteca, con la gente dentro | 🟡 codice e prove fatti; da guardare nel gioco (vedi [docs/USI.md](docs/USI.md)) |
+| NPC visibili con skin proprie (128 aspetti), materializzazione/dematerializzazione con budget e limiti | ✅ |
+| Dialoghi in siciliano con sottotitoli italiano/inglese, data-driven (321 battute), conversazioni spontanee tra NPC | ✅ |
+| Relazioni (simpatia, fiducia, memoria) con ogni cittadino | ✅ |
+| Economia: contanti, conto, registro movimenti con causale, negozi con scorte reali giornaliere, bancomat vicino a banche reali | ✅ |
+| Stipendi per ruolo, case in affitto, acquisto o mutuo su lotti reali (protette), attività commerciali rilevabili con incasso giornaliero | ✅ (vedi [docs/ECONOMY.md](docs/ECONOMY.md)) |
+| Sistema della Busta e carriera nell'organizzazione con tre finali | ✅ (vedi [docs/FACTIONS.md](docs/FACTIONS.md)) |
+| Cibo trapanese (arancina, pane cunzato, busiate al pesto trapanese, cùscusu, cassatelle, rianata, granite, caffè) | ✅ |
+| Telefono: messaggi (anche tra giocatori), contatti con telefonate, portafoglio, mappa della città reale, guida, notizie, missioni, fascicolo, indagine, immobiliare, taxi, memoria | ✅ |
+| Scelta iniziale del ruolo, 4 organizzazioni fittizie con gradi, reputazioni e relazioni dinamiche | ✅ |
+| Missioni: consegne, "Il primo pizzino" (con scelta morale), "Il primo turno", "Pranzo dalla mamma" | ✅ |
+| Giustizia: reati con testimoni, livello di ricerca, inseguimento e fermo, centrale, avvocato, processo per direttissima, multe, lavori di pubblica utilità, pena sospesa, cella, cauzione con obbligo di firma | ✅ (vedi [docs/JUSTICE.md](docs/JUSTICE.md)) |
+| Indagini per forze dell'ordine e giornalisti: casi procedurali, testimoni e indizi in luoghi reali, bacheca investigativa, mandato e arresto o inchiesta pubblicata | ✅ |
+| Pattuglie di due agenti in divisa sui marciapiedi delle vie principali, anche senza ricercati | ✅ (vedi [docs/JUSTICE.md](docs/JUSTICE.md)) |
+| Polizia Postale: truffe online tra i casi d'indagine | ✅ |
+| 21 marzo, Giornata della memoria e dell'impegno: corteo silenzioso da Piazza Garibaldi a Piazza Vittorio Emanuele (v0.3.0) | ✅ (vedi [docs/EVENTS.md](docs/EVENTS.md)) |
+| Beni confiscati restituiti alla città: targa, volontari, volontariato del giocatore (v0.3.0) | ✅ (vedi [docs/CIVIC.md](docs/CIVIC.md)) |
+| Veicoli guidabili (motorino, motocarro, utilitaria) comprati dai concessionari reali, traffico sulla rete stradale reale, autobus con fermate reali | ✅ (vedi [docs/VEHICLES.md](docs/VEHICLES.md)) |
+| Taxi dal telefono con percorsi stradali reali (sensi unici) e tassametro; auto parcheggiate lungo le vie; semafori nelle posizioni reali rispettati dal traffico; autobus delle linee reali con fermate annunciate (v0.3.0) | ✅ (vedi [docs/VEHICLES.md](docs/VEHICLES.md)) |
+| Nomi reali dei negozi, targhe di vie, chiese e monumenti; panchine reali dove siedono gli anziani (v0.3.0; dalla v0.11.0 con i pezzi nuovi qui sopra) | ✅ (vedi [docs/CITY_GENERATION.md](docs/CITY_GENERATION.md)) |
+| Interni (v0.11.0): stanze arredate in ogni edificio, scale vere e ascensori, le botteghe di OpenStreetMap allestite per mestiere con chi vende dietro il banco, uffici, scuole, tribunale, chiese; ci si siede | ✅ provati senza il gioco, da guardare in partita |
+| **Arredi su misura** fatti in Blockbench sulle misure vere (v0.11.0), nella scheda creativa: il bar (bancone di Perlato, macchina del caffè a leva, vetrina con cannoli e cassatelle, tavolino di marmo, sedia impagliata, gerani), la strada (lampione storico alto cinque blocchi, lampione stradale moderno di otto, lanterna a muro, croce della farmacia, panchina della Villa), il mercato e il porto (banco e cassetta del pesce, bitta, grande palo a più bracci delle banchine), la facciata (lastra del balcone sulle mensole, ringhiera a petto d'oca, persiane e saracinesche che si aprono, portone del palazzo), le terrazze (serbatoio dell'acqua, antenna con la parabola), lo stendino con i panni, le saline (pale del mulino, paratoia, carriola, pala), la pesca (nasse, reti, àncora, lampara, i gozzi dipinti da remare); i pezzi grandi si posano e cadono interi; nella città generata ci sono già i lampioni (di ghisa nel centro storico e sulle vie pedonali, di acciaio nella città nuova, i grandi pali sulle banchine), le lanterne a muro dei vicoli, i balconi a petto d'oca, le persiane, i serbatoi e le antenne sulle terrazze, i panni stesi nei vicoli | 🟡 nel gioco e provati; mancano gli altri pezzi nella città generata e gli interni (vedi [docs/ROADMAP.md](docs/ROADMAP.md), fase 15) |
+| **Zu Gerlando Coppolone**, il primo personaggio con un modello suo (v0.11.0): la caricatura del capo della Fratellanza della Coppola Storta, con la coppola gigante storta che si raddrizza (e torna storta) e cinque battute; la coppola onesta dei pensionati è un oggetto da mettere in testa | 🟡 per ora solo con `/trapani personaggio zu_gerlando`; le scene in cui compare sono in roadmap |
+| **Il pescivendolo che abbannìa** (v0.11.0), la prima figura della vita trapanese: grembiule di gomma, stivali bianchi, berretto di lana e uno sgombro in mano; sta davanti al Mercato del Pesce e nelle ore del mercato, quando passa qualcuno, mostra il pesce e grida con le mani a imbuto, la battuta in siciliano sopra la testa con la traduzione | ✅ autotest |
+| Altimetria (DEM), Monte Erice | ✅ la città sta sul rilievo vero (terreno LiDAR a 2 m del SITR, TINITALY, fondali EMODnet in `trapani_terrain.tpth`): dimensione alta 960 blocchi, edifici alla quota del loro lotto, strade che seguono il terreno, Erice sopra Y 760. I mondi creati prima vanno rigenerati |
+| **Terreno, mare, orizzonte** (v0.11.0): il camminamento in cima alle Mura di Tramontana con i bastioni; Erice con i castelli, le mura elimo-puniche, i tetti di coppi e la nebbia del mattino; le saline con le vasche vere, le chiuse, i cumuli sotto le tegole e i sette mulini con le pale che girano al vento; il porto con il traghetto su cui si sale, gli aliscafi, i pescherecci, il bacino galleggiante e i gozzi dipinti; l'acqua con il colore del posto e la posidonia sul fondo; le Egadi, Monte Cofano ed Erice all'orizzonte, con le luci di notte | 🟡 codice e prove fatti, niente ancora visto nel gioco (vedi [CHANGELOG.md](CHANGELOG.md)) |
+| Strade tagliate nel pendio come in una città vera (v0.11.0): in piano di traverso, mezze lastre sui gradini, ogni palazzina alla quota della strada davanti alla sua porta | ✅ verificato porta per porta intorno al Corso e a Erice (`accessibilita-ingressi.csv`) |
+| **Il verde vero** (v0.11.0): i 1.213 alberi di OpenStreetMap con la loro specie (eritrine dei viali, grandi ficus dei parchi con le radici aeree, Washingtonia, palme delle Canarie e da dattero, olivi, pini a ombrello) e foglie disegnate apposta; i parchi con le specie di Trapani | ✅ (mancano i viali non mappati) |
+| **Altezze e facciate vere** (v0.11.0): 26.156 edifici (erano 5.306), alti quanto li misurano il laser e la carta 1:2000; una grammatica di facciata per ogni epoca (palazzi con il piano nobile, i balconi a petto d'oca e il cornicione, Ottocento, condomini con tapparelle e balconi lunghi, case basse, Erice di pietra, i non finiti), cortili con il loro androne, finestre e portefinestre che si aprono, 38 pezzi nuovi fatti in Blockbench | 🟡 codice e prove fatti; da guardare nel gioco (vedi [docs/CITY_GENERATION.md](docs/CITY_GENERATION.md)) |
+| Le strade di Trapani (v0.11.0): selciato vero (lastre grigie, basole, ciottoli, riquadri di Erice, asfalto, marciapiedi), botteghe con le vetrine e le saracinesche dove OSM ha un'attività, portoni di noce dei palazzi, lanterne e panni stesi nei vicoli, serbatoi e antenne sulle terrazze | ✅ provati nell'autotest |
+| Lingua **Sicilianu** nel menu lingue del gioco: tutta l'interfaccia della mod in siciliano (941 voci), con l'italiano al passaggio del mouse, sotto il siciliano nel telefono (tasto **I**) e accanto nella scelta del ruolo; restano in italiano Memoria, atti giudiziari, avvisi e nomi propri; i menu di Minecraft passano in italiano invece che in inglese; i comandi hanno anche un nome siciliano (v0.11.0) | 🟡 da rivedere con parlanti trapanesi (vedi [docs/studi/SICILIANIZZAZIONE.md](docs/studi/SICILIANIZZAZIONE.md)) |
+| Eventi cittadini: Processione dei Misteri (astratta e rispettosa) per le vie reali del centro, fuochi della festa della Madonna sul porto | ✅ (vedi [docs/EVENTS.md](docs/EVENTS.md)) |
+| Memoria: schede documentarie sulle vittime innocenti delle mafie nel Trapanese, con fonti | ✅ (vedi [docs/EVENTS.md](docs/EVENTS.md)) |
+
+La roadmap completa è in [docs/ROADMAP.md](docs/ROADMAP.md). Gli studi da cui nascono le fasi 9-17 sono in [docs/studi](docs/studi/): Trapani, cultura siciliana, mafia e antimafia nel Trapanese, i comuni della provincia (agro ericino ed Egadi, sud-ovest, est e Valle del Belice), la storia della mafia e dell'antimafia nella provincia, lo Stato contro le mafie (istituzioni, processi, collaboratori e testimoni di giustizia), la fedeltà visiva di Trapani, il catalogo di arredi, oggetti e personaggi da fare in Blockbench, l'analisi completa della mod NapuliCraft (solo idee) e il piano per il siciliano dappertutto. Sono documenti interni di lavoro, con le fonti, non contenuti di gioco.
+
+## Requisiti
+
+- Minecraft Java Edition **26.4**
+- Fabric Loader **0.20.1** o successivo
+- Fabric API **0.169.4+26.4**
+- Java **25**
+
+## Installazione
+
+1. Installa Fabric Loader per Minecraft 26.4.
+2. Copia `trapani-mafia-0.10.0.jar` (in `dist/`) e Fabric API nella cartella `mods`.
+3. Avvia il gioco, crea un mondo e digita `/trapani entra`.
+
+## Come si gioca
+
+- In alto a sinistra un riquadro mostra **dove sei** (v0.6.0): via e civico più vicino, quartiere e comune, il monumento, il negozio o l'edificio in cui ti trovi con piani e altezza; il tasto **H** lo mostra o lo nasconde.
+- `/trapani entra` ti porta sul Corso Vittorio Emanuele. Alla prima visita ricevi il **telefono** e scegli il tuo **ruolo** (cittadino, una delle organizzazioni immaginarie, forze dell'ordine, giornalista, avvocato).
+- **Tasto destro** su un cittadino per parlargli: presentati, chiacchiera, chiedi le novità, compra al banco, offri un caffè, chiedi lavoro; agli agenti puoi anche consegnarti.
+- **Y** (o tasto destro col telefono) apre lo smartphone: messaggi (anche ai giocatori collegati), contatti da **chiamare**, portafoglio, mappa, notizie, missioni, fascicolo giudiziario, indagine, immobiliare (affitto, acquisto, mutuo), **taxi**, Memoria.
+- **B** apre la bacheca investigativa (forze dell'ordine e giornalisti).
+- Con la lingua **Sicilianu** (Opzioni → Lingua, v0.11.0) la mod parla siciliano: passa il mouse su un messaggio in chat, un pulsante o una voce del telefono per leggerla in italiano; nel telefono il tasto **I** (o la pastiglia «IT» in alto) mette l'italiano sotto il siciliano.
+- Veicoli: le chiavi comprate dai concessionari reali chiamano il tuo mezzo; **W/S** gas e freno, **A/D** sterzo, accovacciati e colpisci per parcheggiarlo. Il traffico rispetta i semafori reali.
+- In alto al centro l'indicatore della missione mostra direzione e distanza; in alto a destra i contanti; le stelle indicano quando sei ricercato.
+- Ogni 28 giorni di gioco escono i **Misteri** dalla Chiesa del Purgatorio (giorno 7) e ci sono i fuochi della festa sul porto (giorno 17).
+
+## Comandi
+
+| Comando | Descrizione | Permesso |
+|---|---|---|
+| `/trapani` | aiuto | tutti |
+| `/trapani entra` / `esci` | entra a Trapani / torna da dove sei venuto | tutti |
+| `/trapani info` | via più vicina, edificio, indirizzo, coordinate reali con link OpenStreetMap | tutti |
+| `/trapani vai via <nome> [civico]` | davanti alla porta di quel civico (o del più vicino), con i suggerimenti dei nomi mentre scrivi: `/trapani vai via Fardella 159` | tutti (configurabile, v0.6.0) |
+| `/trapani vai piazza <nome>` / `quartiere <nome>` | al centro di una piazza, di un quartiere, di una borgata o di un paese della mappa | tutti (configurabile, v0.6.0) |
+| `/trapani vai meta <nome>` / `posto <nome>` | a una meta dell'Atlante, o a un negozio o servizio della guida | tutti (configurabile, v0.11.0) |
+| `/trapani mappa` | posizione nella griglia e link alla mappa reale | tutti |
+| `/trapani calendario` | che giorno è del ciclo e che cosa c'è oggi in città (v0.11.0) | tutti |
+| `/trapani npc` · `npc inspect` | statistiche popolazione · scheda del cittadino più vicino | tutti |
+| `/trapani npc dove <nome>` | dove si trova adesso un cittadino (v0.11.0) | operatori |
+| `/trapani economia` | saldo e ultimi movimenti | tutti |
+| `/trapani economia preleva|versa <euro>` | contanti al bancomat (solo vicino a banche/ATM/poste reali) | tutti |
+| `/trapani telefono` | riconsegna il telefono e mostra il numero | tutti |
+| `/trapani fazione` | ruolo, grado, reputazioni, relazioni tra organizzazioni | tutti |
+| `/trapani ruolo` | riapre la scelta se non l'hai ancora fatta | tutti |
+| `/trapani missioni` | incarichi in corso | tutti |
+| `/trapani giustizia` | livello di ricerca, procedimento in corso, casellario | tutti |
+| `/trapani indagine` | il caso aperto (forze dell'ordine e giornalisti) | tutti |
+| `/trapani famiglia` | incarichi dell'organizzazione e carriera | tutti |
+| `/trapani casa` | torna alla porta di casa tua | tutti |
+| `/trapani giustizia ricercato <0-5>` · `/trapani giustizia libera` | imposta il livello di ricerca · chiude il procedimento | operatori |
+| `/trapani famiglia incarico <tipo>` | assegna un incarico del Sistema della Busta (anche `messaggio_provincia`, la lettera per un gruppo della provincia) | operatori |
+| `/trapani indagine rete` | apre un caso «La rete» sulla rete più forte della provincia | operatori |
+| `/trapani personaggio zu_gerlando` | fa comparire Zu Gerlando Coppolone davanti a te | operatori |
+| `/trapani personaggio pescivendolo` | fa comparire il pescivendolo davanti a te | operatori |
+| `/trapani veicolo <tipo>` | fa comparire un veicolo (motorino, utilitaria, motocarro, autobus) | operatori |
+| `/trapani evento misteri\|festa\|fine` | avvia la Processione dei Misteri o i fuochi della festa, o li termina | operatori |
+| `/trapani evento sciopero\|lavori\|concerto\|crociera\|mostra\|normale` | fa di oggi un giorno così, o lo riporta normale (v0.11.0) | operatori |
+| `/trapani provincia` | i gruppi immaginari della provincia: zone, alleanze, reti, forza | tutti |
+| `/trapani provincia giorno\|operazione` | fa passare un giorno nella provincia o parte un'operazione delle forze dell'ordine | operatori |
+| `/trapani adesivi` | la città si sveglia con gli adesivi contro il pizzo (evento unico, cinque giorni) | operatori |
+| `/trapani denuncia` | le organizzazioni provano con un negozio, il titolare denuncia e l'associazione antiracket chiama la città | operatori |
+| `/trapani vai <monumento>` | teletrasporto ai monumenti | tutti (configurabile) |
+| `/trapani audit` | statistiche del dataset della città | operatori |
+| `/trapani performance` | tempi del direttore della popolazione e della generazione | operatori |
+| `/trapani dialoghi` | statistiche delle battute | operatori |
+| `/trapani economia dai <giocatore> <euro>` | accredito amministrativo | operatori |
+| `/trapani ruolo reset` | azzera il proprio profilo | operatori |
+| `/trapani reload` | ricarica `config/trapani-mafia.json` | operatori |
+
+I comandi per tutti hanno anche un **nome siciliano** (v0.11.0), in ogni lingua: `trasi` (entra), `nesci` (esci), `unni` (info), `genti` e `genti talia` (npc, npc inspect), `sordi`, `sordi pigghia|metti` (economia, preleva, versa), `telefunu`, `fazzioni`, `ruolu`, `ncarichi` (missioni), `giustizzia`, `ndagini`, `famigghia`, `pruvincia`, `vai strata|chiazza|quarteri` (vai via, piazza, quartiere). Esempio: `/trapani vai strata Fardella 159`.
+
+## Configurazione
+
+`config/trapani-mafia.json` (creato al primo avvio, valori fuori intervallo corretti automaticamente):
+
+```json
+{
+  "population": { "virtualResidents": 3600, "maxActive": 80, "maxActivePerPlayer": 40,
+                  "spawnPerSecond": 6, "spawnRadius": 56, "despawnRadius": 88, "minSpawnDistance": 14, "simulationSlice": 150 },
+  "economy": { "startingCashCents": 5000, "startingBankCents": 20000, "priceMultiplierPercent": 100 },
+  "dialogue": { "language": "scn", "subtitles": true, "ambientCooldownSeconds": 45 },
+  "performance": { "tickBudgetWarnMillis": 8, "telemetry": false },
+  "justice": { "enabled": true, "heatDecaySeconds": 90, "witnessRadius": 20, "detentionSecondsPerPoint": 40,
+               "fineCentsPerPoint": 10000, "lawyerFeeCents": 15000, "patrols": true },
+  "vehicles": { "parkedCars": true, "parkedCarsPerPlayer": 48 },
+  "gameplay": { "roleChoiceOnFirstVisit": true, "npcsInvulnerable": true, "schoolMode": false, "teleport": true },
+  "events": { "misteriChurch": "purgatorio", "realHolyWeek": false },
+  "townLife": { "enabled": true, "radius": 112, "changesPerTick": 10 },
+  "server": { "trapaniIsTheWorld": false },
+  "sicilian": { "italianBeside": false, "italianOnHover": true, "italianFallback": true }
+}
+```
+
+`events.misteriChurch` (v0.3.0) sceglie la chiesa da cui escono e rientrano i Misteri: `purgatorio` (sede storica dei venti gruppi) o `collegio` (Chiesa del Collegio dei Gesuiti, come nel 2026 durante i lavori al Purgatorio).
+
+`events.realHolyWeek` (v0.11.0): con `true` i Misteri escono nel vero Venerdì Santo, secondo la data di Trapani, e non più il settimo giorno di ogni ciclo. Pensata per i server.
+
+`townLife` (v0.11.0): le finestre che si accendono, le persiane e i panni. `radius` è la distanza in blocchi da un giocatore, `changesPerTick` quante cose possono cambiare in un ventesimo di secondo.
+
+`server.trapaniIsTheWorld` (v0.11.0), solo per un server dedicato: Trapani diventa l'unico mondo e chi entra la prima volta nasce davanti alla porta dei genitori ([docs/MULTIPLAYER.md](docs/MULTIPLAYER.md)). Non ancora provata su un server vero.
+
+`gameplay.teleport` (v0.6.0): con `true` tutti possono usare `/trapani vai`; con `false` solo gli operatori.
+
+`gameplay.schoolMode` (v0.3.0) è la **modalità scuola**: le organizzazioni immaginarie non si possono scegliere e non affidano incarichi, mentre città, mestieri, indagini, beni confiscati e Memoria restano attivi. **Età consigliata: 14 anni e più** (il mod tratta criminalità e corruzione in chiave satirica, senza violenza realistica); è scritto anche nella schermata della scelta iniziale.
+
+`dialogue.language` sceglie la lingua delle battute degli NPC: `scn` (siciliano), `it` o `en`. I sottotitoli seguono la lingua del client.
+
+`sicilian` (v0.11.0) vale solo per chi gioca con la lingua **Sicilianu** e la legge il client: `italianBeside` mostra fin dall'inizio l'italiano sotto il siciliano nelle app del telefono (il tasto **I** lo accende e spegne per la sessione), `italianOnHover` l'italiano al passaggio del mouse su chat, pulsanti e voci, `italianFallback` i menu di Minecraft in italiano invece che in inglese (Minecraft non ha un siciliano suo).
+
+## Multiplayer
+
+Tutte le decisioni sono lato server (denaro, acquisti, missioni, relazioni). I dati personali (portafoglio, telefono, profilo, missioni) sono salvati con il giocatore e sincronizzati solo al proprietario. Dettagli in [docs/MULTIPLAYER.md](docs/MULTIPLAYER.md).
+
+## Compilazione
+
+```powershell
+.\gradlew.bat clean build
+```
+
+- `.\gradlew.bat test` — test unitari (JUnit 6)
+- `.\gradlew.bat runAutotestCity` — test d'integrazione automatico nel client vero (mondo nuovo, città, popolazione, dialogo, scelta ruolo, telefono, missione, acquisto); screenshot in `run/autotest-city/screenshots/`
+- `.\gradlew.bat importCity` — rigenera i dati della città dall'estratto OSM (vedi [docs/CITY_DATA_SOURCES.md](docs/CITY_DATA_SOURCES.md))
+- `python tools/gen_resident_skins.py`, `python tools/gen_item_textures.py` — rigenerano skin e texture
+
+## Crediti e licenze
+
+- Codice e asset originali: **MIT** (vedi [LICENSE](LICENSE)).
+- Dati geografici: **© OpenStreetMap contributors**, Open Database License (ODbL) 1.0. Il file `trapani_city.tpcd` è un database derivato distribuito sotto ODbL; le altezze e le case che OSM non ha vengono dal LiDAR del Ministero dell'Ambiente (CC BY 4.0), dalla carta 1:2000 della Regione Siciliana (CC BY 4.0) e dalle impronte di Microsoft (CDLA-Permissive-2.0). Vedi [NOTICE](NOTICE).
+- Riferimento architetturale: Napulicraft (MIT). Nessun codice o asset è stato copiato; vedi [NOTICE](NOTICE).
+- Tutte le skin, texture e battute sono state create per questo progetto. I modelli degli arredi e dei personaggi sono stati fatti con Blockbench (progetti in `art/blockbench`), le loro texture disegnate pixel per pixel da `tools/gen_arredi_textures.py` e `tools/gen_personaggi_textures.py`. Le battute in siciliano marcate `da_verificare` attendono la revisione di un parlante trapanese.

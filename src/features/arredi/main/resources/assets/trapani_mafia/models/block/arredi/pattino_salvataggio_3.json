@@ -1,0 +1,243 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/spiaggia/pattino_salvataggio.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/lido",
+    "particle": "trapani_mafia:block/arredi/lido"
+  },
+  "elements": [
+    {
+      "name": "nome_1",
+      "from": [
+        12.06,
+        1.6,
+        -4.0
+      ],
+      "to": [
+        12.06,
+        4.6,
+        18.0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0.5,
+            4,
+            7.5,
+            6
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "traversa_1",
+      "from": [
+        -12.0,
+        6.6,
+        8.0
+      ],
+      "to": [
+        12.0,
+        7.8,
+        10.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2,
+            0.3
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.3,
+            0.3
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            2,
+            0.3
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.3,
+            0.3
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2,
+            0.6
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2,
+            0.6
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "sedile",
+      "from": [
+        -6.0,
+        7.8,
+        10.0
+      ],
+      "to": [
+        6.0,
+        9.2,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            0,
+            11.5,
+            0.35
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            10,
+            0,
+            10.75,
+            0.35
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            10,
+            0,
+            11.5,
+            0.35
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            10,
+            0,
+            10.75,
+            0.35
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            10,
+            0,
+            11.5,
+            1.5
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            10,
+            0,
+            11.5,
+            1.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "remo_1",
+      "from": [
+        8.4,
+        8.6,
+        -4.0
+      ],
+      "to": [
+        9.2,
+        9.4,
+        26.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            0,
+            10.1,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            10,
+            0,
+            12,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            10,
+            0,
+            10.1,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            10,
+            0,
+            12,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            10,
+            0,
+            10.1,
+            4
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            10,
+            0,
+            10.1,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

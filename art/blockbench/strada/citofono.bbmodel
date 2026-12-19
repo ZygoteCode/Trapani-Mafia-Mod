@@ -1,0 +1,143 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "citofono",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 16,
+		"height": 16
+	},
+	"elements": [
+		{
+			"uuid": "3a7e2f79-be9e-4de7-b0b9-bd783b68f5e1",
+			"name": "placca",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				6,
+				4.4,
+				15.3
+			],
+			"to": [
+				10,
+				12.4,
+				16
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						8,
+						16
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0.35,
+						1
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0.35,
+						1
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						2,
+						0.35
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						2,
+						0.35
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"3a7e2f79-be9e-4de7-b0b9-bd783b68f5e1"
+	],
+	"textures": [
+		{
+			"uuid": "b4103798-ac32-4a00-9ed5-a02f39a9200b",
+			"name": "citofono.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEgUlEQVR4nK1XXWsdVRRd58zcGxVBa6Xx48mHUmgVaUxrMWmEiEQTpdoHsVHE2hq1FkHUJxH8AUKFYLVBRWmaj2JLQCTggx9BQS220hKTmNgE9Za0+b5NMjN3Zs6RtefeG31tziY5dzKTzN577bXX3lGTX7bZmryHa7Gu03/i3WPDCuswn8elmQBRKYWxQM5XWA1SQAHWAoYHvyygPSCMDKy1SFK7Hr//D2AlSJDzNZS1EkRqLH0yBrnWSqGUGNRoDa0A5WkAxkkAmkdNXosjZjVVWMGR7jHMLkTyOb9UwvsnxlBcjnHk+Bi0VkgSgzhxg4AiB/65EsAwU60QRKlA7vsKUclAqTIihrczNIJSKoidG11YNwc0D99T8DyFUmwkc2Y8PRuis/cPQeCDvnEUV2J8eHICSWqkDFIjVwgUZgLEiZESePJ2IEksojhFPqehoLAcxDAmC5a/R4R+G1t0g4AhxBbinJm/9/koZhcjyXhuMeMA2f/pwEX4vpbkSyXjDoGJv5cztmsl8JIH1AYGxmsG9l+OEAWlFM6PO0KAJj1fRoKQs9cZFJ1LYB7vQUjJn1fDBM50wFgrAkTWp2nmOAmNQM16s00ZHElKHoTlLnBhmgd7un5vp3RC03PH0by/Gw+9cEKCYcZN+46K87+S+9H2ci8KZpdogTMOjEwV8dV3BbQ23SnyF8dGUGC2RGfozGU8uLNW7hGWmKjkNEYmi244YC3Q0niHfFY0PhsBGQIN923KWlBrCVCV5duF6cpFU/tRGTbNz3djItyBlhd75D5r3XqgS7J/pKNH4H/icH9VL5yUYPhiEYNDBTzccLsIEAlJmKX1lMK3P08LCuSEiJCnpDSThRU349gYi+Zdt0n7GWtQStZa0iqLB+pYgswxicpu4bUL83kI+9s/wlDPITza0Vt9ONi1TzJuO9iFwU868NgrfdVnpzufcleC8xNL+PqHS9hdX1sVINaekNN+PHsF27dtFObzGYnJpeXyfOiuBE07auXFSQKpO4eTL4sHpAQ0Oqce8JPDyIVpHmGUomX/Mcn48UN98r3n1X5Bg5LLElB4njzcj+L1jXj2rVNuu+Ds6AK++WlaxIbEy0TISkckxuLc8Bzu3rJBnDJIjmgOJU5MJ0IUJ1baTLSee6Gx4ohDh2/fee+tUv/yfir7oaiiA9M86FjEJrUiNIR/72snM06kBnte+li64eoNjVi9cbeUIO9oGCmW4JfhedH7xvo1saksnwzuwtgCtm+9BathKgjkPIXUAHNLkbsuaKjbJA5kFWcQ5cFDFLZuvrk6lln7oGSRd9kFtNaDXbgu72E+34Cn3/hCYKbR8TOvf4YoNmh/8xQOvD2AjncGEEQOx/H3v87gzIVZERvmRdiZeS6npUV/H1/E5rtuEvbzWeW/p5UwcVMCz1Oo27ZRxMWUN16O3yBMhQv3bNkgjhkMtSFOslZ1YZoHVY8vpMOwlK1days5qqUgKvTrahBVA6js+syWaIgjk5GRPS9O/ex+1ppWyuPCpAQjU1ev6Y8pTuu1fwHcGfrAd+euNAAAAABJRU5ErkJggg==",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/citofono.png",
+			"width": 32,
+			"height": 32,
+			"uv_width": 16,
+			"uv_height": 16,
+			"folder": "block/arredi",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"ambientocclusion": false,
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

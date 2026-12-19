@@ -1,0 +1,483 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/arredi/lampione_storico.bbmodel)",
+  "texture_size": [
+    32,
+    32
+  ],
+  "textures": {
+    "0": "trapani_mafia:block/arredi/ferro_e_luce",
+    "particle": "trapani_mafia:block/arredi/ferro_e_luce"
+  },
+  "elements": [
+    {
+      "name": "zoccolo",
+      "from": [
+        4.5,
+        0.0,
+        4.5
+      ],
+      "to": [
+        11.5,
+        1.2,
+        11.5
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8.0,
+          0.6,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            15,
+            3.5,
+            15.6
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            15,
+            3.5,
+            15.6
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            15,
+            3.5,
+            15.6
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            15,
+            3.5,
+            15.6
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            3.5,
+            11.5
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            4,
+            8,
+            7.5,
+            11.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "base_bassa",
+      "from": [
+        5.0,
+        1.2,
+        5.0
+      ],
+      "to": [
+        11.0,
+        4.0,
+        11.0
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8.0,
+          2.6,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            13,
+            3.5,
+            14.4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            13,
+            3.5,
+            14.4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            13,
+            3.5,
+            14.4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            13,
+            3.5,
+            14.4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            3,
+            11
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            8,
+            3,
+            11
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "base_cornice",
+      "from": [
+        4.6,
+        4.0,
+        4.6
+      ],
+      "to": [
+        11.4,
+        4.8,
+        11.4
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8.0,
+          4.4,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            3.4,
+            12.4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            12,
+            3.4,
+            12.4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            12,
+            3.4,
+            12.4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            12,
+            3.4,
+            12.4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            3.4,
+            11.4
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            4,
+            8,
+            7.4,
+            11.4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "base_alta",
+      "from": [
+        5.6,
+        4.8,
+        5.6
+      ],
+      "to": [
+        10.4,
+        10.0,
+        10.4
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8.0,
+          7.4,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            8.5,
+            3.4,
+            11.1
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            1,
+            8.5,
+            3.4,
+            11.1
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            1,
+            8.5,
+            3.4,
+            11.1
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            1,
+            8.5,
+            3.4,
+            11.1
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            2.4,
+            10.4
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            8,
+            2.4,
+            10.4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "base_collare",
+      "from": [
+        5.2,
+        10.0,
+        5.2
+      ],
+      "to": [
+        10.8,
+        10.8,
+        10.8
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8.0,
+          10.4,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            2.8,
+            12.4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            12,
+            2.8,
+            12.4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            12,
+            2.8,
+            12.4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            12,
+            2.8,
+            12.4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            2.8,
+            10.8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            8,
+            2.8,
+            10.8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fusto_0",
+      "from": [
+        6.4,
+        10.8,
+        6.4
+      ],
+      "to": [
+        9.6,
+        16.0,
+        9.6
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8.0,
+          13.4,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            8,
+            4.6,
+            10.6
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            3,
+            8,
+            4.6,
+            10.6
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            3,
+            8,
+            4.6,
+            10.6
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            3,
+            8,
+            4.6,
+            10.6
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            3,
+            8,
+            4.6,
+            9.6
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            3,
+            8,
+            4.6,
+            9.6
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

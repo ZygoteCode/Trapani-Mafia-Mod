@@ -1,0 +1,310 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "ago_rete",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 32,
+		"height": 32
+	},
+	"elements": [
+		{
+			"uuid": "c206d364-5fde-4eb8-85ec-57880faf96ab",
+			"name": "ago",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				7.2,
+				-1,
+				6.8
+			],
+			"to": [
+				8.8,
+				7,
+				7.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						1.6,
+						8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						4,
+						0,
+						4.4,
+						8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						2,
+						0,
+						3.6,
+						8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						5,
+						0,
+						5.4,
+						8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						8,
+						1.6,
+						8.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						2,
+						8,
+						3.6,
+						8.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "986b888f-2435-4bc0-9261-a3086d535846",
+			"name": "punta",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				7.6,
+				7,
+				6.8
+			],
+			"to": [
+				8.4,
+				8,
+				7.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						8,
+						4.8,
+						9
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						6,
+						8,
+						6.4,
+						9
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						5,
+						8,
+						5.8,
+						9
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						7,
+						8,
+						7.4,
+						9
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						8,
+						8,
+						8.8,
+						8.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						9,
+						8,
+						9.8,
+						8.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "724f6053-7e6c-41ed-b473-406ec78029bd",
+			"name": "filo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				8.6,
+				-6,
+				6.9
+			],
+			"to": [
+				11.6,
+				0,
+				6.9
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						0,
+						9,
+						6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"south": {
+					"uv": [
+						9,
+						0,
+						12,
+						6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"c206d364-5fde-4eb8-85ec-57880faf96ab",
+		"986b888f-2435-4bc0-9261-a3086d535846",
+		"724f6053-7e6c-41ed-b473-406ec78029bd"
+	],
+	"textures": [
+		{
+			"uuid": "43be6aac-6b01-4d53-9b0c-6e50dab1ac59",
+			"name": "ago_rete.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABL0lEQVR4nO3UzUoDMRAH8P9Msm4rYl+o6EP4EkIPBQ+i6K2I0otK8aj4BuIbqOvFg57Eo09RWrf5GJm21IpHd/WSHwQ2YSAzk2Tp7XZfDBMmLiCzBlEEMQo6Lx+4750RlmwcdOXh6Pzb2m8xBCgnHgSCiICJkGcG0YcfweI9qma3n4aaA9joph6X7RaMYRTHA2rvduSxf0F1Va9YYoSO6cRaMBN8mM1tvrIIlPla1SxAYGumSRAzRmMHmtd51zulzcOuROdRnAwqr14xWQOIHoISNHMLw7wIiCHCLHWiava6vY7SBehL0Auo35n9SkDvQm27A7Dj0iEEQWDSBmC1mWE4KvFX6PVmT/T56Slo5c5H+DD7JzTyDK21Bornd2ztXNXaiSRJkiRJkiRJ8F8+AaZ2eIiEHJh0AAAAAElFTkSuQmCC",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/ago_rete.png",
+			"width": 32,
+			"height": 32,
+			"uv_width": 32,
+			"uv_height": 32,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

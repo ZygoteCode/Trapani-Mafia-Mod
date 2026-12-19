@@ -1,0 +1,87 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/mercato/chiosco.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/chiosco",
+    "particle": "trapani_mafia:block/arredi/chiosco"
+  },
+  "elements": [
+    {
+      "name": "fianco_ovest",
+      "from": [
+        0.0,
+        -16.0,
+        2.0
+      ],
+      "to": [
+        2.0,
+        24.0,
+        14.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            4,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            4,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            4,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            4,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "listino",
+      "from": [
+        2.2,
+        2.0,
+        13.8
+      ],
+      "to": [
+        14.0,
+        20.0,
+        14.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            4,
+            16,
+            10
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

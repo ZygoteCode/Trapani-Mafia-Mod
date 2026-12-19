@@ -1,0 +1,329 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/architettura/finestra_moderna_aperta.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/finestra_moderna_bianca",
+    "1": "trapani_mafia:block/arredi/vetri",
+    "particle": "trapani_mafia:block/arredi/finestra_moderna_bianca"
+  },
+  "elements": [
+    {
+      "name": "davanzale",
+      "from": [
+        -8.0,
+        -0.5,
+        -0.7
+      ],
+      "to": [
+        24.0,
+        1.0,
+        16.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            8,
+            16,
+            8.375
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            8,
+            12.35,
+            8.375
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            8,
+            12.35,
+            8.375
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            8,
+            16,
+            10
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            10,
+            16,
+            11
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "cassonetto",
+      "from": [
+        -8.0,
+        14.0,
+        3.1
+      ],
+      "to": [
+        24.0,
+        16.5,
+        16.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            11,
+            16,
+            13
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            11,
+            16,
+            13
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8.25,
+            13.25,
+            11.75,
+            15.75
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "spalla_sx",
+      "from": [
+        -7.95,
+        0.5,
+        7.3
+      ],
+      "to": [
+        -7.95,
+        14.0,
+        16.7
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            12,
+            14.5,
+            16,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "spalla_dx",
+      "from": [
+        23.95,
+        0.5,
+        7.3
+      ],
+      "to": [
+        23.95,
+        14.0,
+        16.7
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            12,
+            14.5,
+            16,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "imbotte",
+      "from": [
+        -8.0,
+        0.5,
+        0.7
+      ],
+      "to": [
+        24.0,
+        16.5,
+        16.7
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            12,
+            13,
+            16,
+            14.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            13,
+            16,
+            14.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "telo",
+      "from": [
+        -7.8,
+        12.4,
+        4.5
+      ],
+      "to": [
+        23.8,
+        14.0,
+        4.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            7.5,
+            8,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "ante",
+      "from": [
+        -8.0,
+        1.0,
+        6.7
+      ],
+      "to": [
+        24.0,
+        14.0,
+        6.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            8,
+            12
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            8,
+            0,
+            12
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "vetro",
+      "from": [
+        -7.2,
+        1.0,
+        7.3
+      ],
+      "to": [
+        23.2,
+        14.0,
+        7.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            8,
+            16,
+            12
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "tende",
+      "from": [
+        -7.8,
+        1.0,
+        10.7
+      ],
+      "to": [
+        23.8,
+        14.0,
+        10.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            8,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            12,
+            8,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.391,
+        0.391,
+        0.391
+      ]
+    }
+  }
+}

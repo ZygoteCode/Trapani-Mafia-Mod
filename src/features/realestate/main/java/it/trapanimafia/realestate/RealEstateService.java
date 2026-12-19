@@ -1,0 +1,431 @@
+package it.trapanimafia.realestate;
+
+import it.trapanimafia.economy.EconomyFeature;
+import it.trapanimafia.economy.EconomyService;
+import it.trapanimafia.economy.Money;
+import it.trapanimafia.economy.shop.ShopStock;
+import it.trapanimafia.factions.FactionsFeature;
+import it.trapanimafia.phone.PhoneService;
+import it.trapanimafia.realestate.PropertyRegistry.Ownership;
+import it.trapanimafia.residents.sim.PopulationDirector;
+import it.trapanimafia.residents.sim.RoutinePlanner;
+import it.trapanimafia.world.CityLocator;
+import it.trapanimafia.world.CityRepository;
+import it.trapanimafia.world.TrapaniWorld;
+import it.trapanimafia.world.city.CityEnums;
+import it.trapanimafia.world.city.CityEnums.PoiKind;
+import it.trapanimafia.world.city.CityFeatures.Building;
+import it.trapanimafia.world.city.CityFeatures.Lot;
+import it.trapanimafia.world.city.CityFeatures.Poi;
+import it.trapanimafia.world.geo.TrapaniGrid;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * Homes and businesses of the players: renting or buying real residential lots (protected from other players),
+ * taking over real shops (a daily income), salaries by role, and the daily settlement of all of it.
+ */
+public final class RealEstateService {
+	public static final String RENTED = "affitto";
+	public static final String OWNED = "proprieta";
+	public static final String BUSINESS = "attivita";
+	public static final String MORTGAGE = "mutuo";
+	static final int EVICTION_DAYS = 3;
+
+	private RealEstateService() {
+	}
+
+	/** A home on offer. */
+	public record Offer(String key, String label, int areaM2, long rentCents, long priceCents, int x, int z, boolean historic) {
+	}
+
+	static PropertyRegistry registry(MinecraftServer server) {
+		PropertyRegistry r = server.overworld().getAttached(RealEstateFeature.PROPERTIES);
+		return r == null ? PropertyRegistry.EMPTY : r;
+	}
+
+	static void save(MinecraftServer server, PropertyRegistry r) {
+		server.overworld().setAttached(RealEstateFeature.PROPERTIES, r);
+	}
+
+	static String lotKey(Building b, int lot) {
+		return "lot/" + b.osmRef() + "/" + lot;
+	}
+
+	public static String shopKey(Poi poi) {
+		return "shop/" + poi.osmRef();
+	}
+
+	static boolean housing(Building b) {
+		return switch (b.kind()) {
+			case GENERIC, RESIDENTIAL, APARTMENTS, HOUSE, TERRACE -> true;
+			case COMMERCIAL, RETAIL -> b.levels() > 1;
+			default -> false;
+		};
+	}
+
+	/** Daily rent of a lot: by surface, more in the historic centre. */
+	static long rentCents(Building b, int areaM2) {
+		long rent = 800 + areaM2 * 8L;
+		if (b.hasFlag(CityEnums.FLAG_HISTORIC_CENTRE)) {
+			rent = rent * 14 / 10;
+		}
+		return Math.clamp(rent, 1000, 8000);
+	}
+
+	// ------------------------------------------------------------------ offers and lookups
+
+	/** Free homes around the player: the nearest residential lots of different buildings. */
+	public static List<Offer> offers(ServerPlayer p) {
+		CityRepository.Loaded city = CityRepository.get();
+		if (city == null) {
+			return List.of();
+		}
+		return offersAround(city.data(), city.index(), registry(p.level().getServer()), p.getBlockX(), p.getBlockZ());
+	}
+
+	/** Pure part of {@link #offers}: the six nearest free residential lots (one per building) around a point. */
+	public static List<Offer> offersAround(it.trapanimafia.world.city.CityData data, it.trapanimafia.world.CityIndex index,
+										  PropertyRegistry reg, int px, int pz) {
+		List<Offer> out = new ArrayList<>();
+		for (int bi : index.buildings(px - 250, pz - 250, px + 250, pz + 250)) {
+			Building b = data.buildings().get(bi);
+			if (!housing(b) || it.trapanimafia.world.gen.monument.Monument.ofBuilding(data, bi) != null) {
+				continue; // nor is a castle or the post office for rent
+			}
+			int lots = Math.max(1, b.lots().size());
+			int perLot = (int) Math.max(30, b.shape().areaSquareMetres() / lots);
+			for (int li = 0; li < lots; li++) {
+				Lot l = b.lots().isEmpty() ? null : b.lots().get(li);
+				String key = lotKey(b, li);
+				int doorX = l == null ? Integer.MIN_VALUE : l.doorX();
+				int doorZ = l == null ? Integer.MIN_VALUE : l.doorZ();
+				if (doorX == Integer.MIN_VALUE) {
+					double[] c = b.shape().centroid();
+					doorX = (int) Math.floor(c[0] / 10.0);
+					doorZ = (int) Math.floor(c[1] / 10.0);
+				}
+				if (reg.get(key) != null) {
+					continue;
+				}
+				int streetIndex = l != null && l.street() >= 0 ? l.street() : b.street();
+				// house numbers are indices in the dataset's string table (they can be "12A")
+				int numberIndex = l != null && l.houseNumber() >= 0 ? l.houseNumber() : b.houseNumber();
+				String street = streetIndex >= 0 ? data.string(streetIndex) : null;
+				String number = numberIndex >= 0 ? data.string(numberIndex) : null;
+				String label = (street == null ? "" : street) + (number == null || number.isEmpty() ? "" : " " + number);
+				long rent = rentCents(b, perLot);
+				out.add(new Offer(key, label.isBlank() ? "—" : label.trim(), perLot, rent, rent * 150, doorX, doorZ,
+						b.hasFlag(CityEnums.FLAG_HISTORIC_CENTRE)));
+				break;
+			}
+		}
+		out.sort(Comparator.comparingDouble(o -> Math.hypot(o.x() - px, o.z() - pz)));
+		return out.size() > 6 ? List.copyOf(out.subList(0, 6)) : List.copyOf(out);
+	}
+
+	/** The registry entries of a player (homes first). */
+	public static List<Map.Entry<String, Ownership>> holdings(MinecraftServer server, UUID player) {
+		List<Map.Entry<String, Ownership>> out = new ArrayList<>();
+		for (Map.Entry<String, Ownership> e : registry(server).owned().entrySet()) {
+			if (e.getValue().ownedBy(player)) {
+				out.add(e);
+			}
+		}
+		out.sort(Comparator.comparing(e -> e.getValue().kind().equals(BUSINESS)));
+		return out;
+	}
+
+	static Map.Entry<String, Ownership> home(MinecraftServer server, UUID player) {
+		for (Map.Entry<String, Ownership> e : holdings(server, player)) {
+			if (!e.getValue().kind().equals(BUSINESS)) {
+				return e;
+			}
+		}
+		return null;
+	}
+
+	/** Owner of the lot at a block, or null when nobody owns it. */
+	public static Ownership lotOwnerAt(MinecraftServer server, int x, int z) {
+		CityRepository.Loaded city = CityRepository.get();
+		if (city == null) {
+			return null;
+		}
+		int b = CityLocator.buildingAt(city, x, z);
+		if (b < 0) {
+			return null;
+		}
+		Building building = city.data().buildings().get(b);
+		int lot = building.lots().isEmpty() ? 0 : building.lotAt(x, z);
+		return registry(server).get(lotKey(building, Math.max(0, lot)));
+	}
+
+	// ------------------------------------------------------------------ homes
+
+	/** Rents (or buys) a home on offer near the player. */
+	static boolean take(ServerPlayer p, String key, boolean buy) {
+		return take(p, key, buy ? OWNED : RENTED);
+	}
+
+	/** Rents, buys or buys with a mortgage a home on offer near the player. */
+	static boolean take(ServerPlayer p, String key, String kind) {
+		boolean buy = OWNED.equals(kind);
+		boolean mortgage = MORTGAGE.equals(kind);
+		MinecraftServer server = p.level().getServer();
+		Offer offer = offers(p).stream().filter(o -> o.key().equals(key)).findFirst().orElse(null);
+		if (offer == null) {
+			p.sendSystemMessage(Component.translatable("trapani_mafia.home.unavailable").withStyle(ChatFormatting.RED));
+			return false;
+		}
+		if (home(server, p.getUUID()) != null) {
+			p.sendSystemMessage(Component.translatable("trapani_mafia.home.already").withStyle(ChatFormatting.RED));
+			return false;
+		}
+		Mortgage.Terms terms = Mortgage.of(offer.priceCents());
+		long cost = mortgage ? terms.downCents() : buy ? offer.priceCents() : offer.rentCents();
+		String reason = mortgage ? "trapani_mafia.ledger.mortgage_down" : buy ? "trapani_mafia.ledger.home_purchase" : "trapani_mafia.ledger.rent";
+		if (!EconomyService.pay(p, cost, reason, offer.label())) {
+			p.sendSystemMessage(Component.translatable("trapani_mafia.home.no_money", Money.format(cost)).withStyle(ChatFormatting.RED));
+			return false;
+		}
+		long day = RoutinePlanner.day(p.level().getOverworldClockTime());
+		save(server, registry(server).with(key, new Ownership(p.getUUID().toString(), mortgage ? MORTGAGE : buy ? OWNED : RENTED, day, 0, 0,
+				mortgage ? terms.instalmentCents() : buy ? 0 : offer.rentCents(), offer.label(), offer.x(), offer.z(), mortgage ? terms.debtCents() : 0)));
+		if (mortgage) {
+			p.sendSystemMessage(Component.translatable("trapani_mafia.home.mortgaged", offer.label(), Money.format(terms.downCents()),
+					Money.format(terms.instalmentCents()), Mortgage.DAYS).withStyle(ChatFormatting.GREEN));
+			PhoneService.notify(p, Component.literal("Banca del Mediterraneo"), "banca", Component.translatable("trapani_mafia.sms.home.mortgage",
+					offer.label(), Money.format(terms.instalmentCents()), Mortgage.DAYS));
+			return true;
+		}
+		p.sendSystemMessage(Component.translatable(buy ? "trapani_mafia.home.bought" : "trapani_mafia.home.rented", offer.label(),
+				Money.format(offer.rentCents())).withStyle(ChatFormatting.GREEN));
+		PhoneService.notify(p, Component.literal("Agenzia Immobiliare Drepanon"), "agenzia",
+				Component.translatable(buy ? "trapani_mafia.sms.home.bought" : "trapani_mafia.sms.home.rented", offer.label()));
+		return true;
+	}
+
+	/** Gives back a rented home, or sells a bought one at 70% of its value. */
+	static boolean leave(ServerPlayer p, String key) {
+		MinecraftServer server = p.level().getServer();
+		Ownership o = registry(server).get(key);
+		if (o == null || !o.ownedBy(p.getUUID()) || o.kind().equals(BUSINESS)) {
+			return false;
+		}
+		if (o.kind().equals(MORTGAGE)) {
+			// sold with the mortgage still open: the bank is paid first
+			long sale = estimateRent(key) * 150 * 7 / 10;
+			long proceeds = Mortgage.saleProceeds(sale, o.debt());
+			if (proceeds < 0 && !EconomyService.pay(p, -proceeds, "trapani_mafia.ledger.mortgage_close", o.label())) {
+				p.sendSystemMessage(Component.translatable("trapani_mafia.home.mortgage_sale_short", Money.format(-proceeds)).withStyle(ChatFormatting.RED));
+				return false;
+			}
+			save(server, registry(server).with(key, null));
+			if (proceeds > 0) {
+				EconomyService.earn(p, proceeds, true, "trapani_mafia.ledger.home_sale", o.label());
+			}
+			p.sendSystemMessage(Component.translatable("trapani_mafia.home.sold", o.label(), Money.format(Math.max(0, proceeds))).withStyle(ChatFormatting.GOLD));
+			return true;
+		}
+		save(server, registry(server).with(key, null));
+		if (o.kind().equals(OWNED)) {
+			long value = Math.max(o.dailyCents(), estimateRent(key)) * 150 * 7 / 10;
+			EconomyService.earn(p, value, true, "trapani_mafia.ledger.home_sale", o.label());
+			p.sendSystemMessage(Component.translatable("trapani_mafia.home.sold", o.label(), Money.format(value)).withStyle(ChatFormatting.GOLD));
+		} else {
+			p.sendSystemMessage(Component.translatable("trapani_mafia.home.left", o.label()).withStyle(ChatFormatting.GOLD));
+		}
+		return true;
+	}
+
+	private static long estimateRent(String key) {
+		CityRepository.Loaded city = CityRepository.get();
+		if (city == null) {
+			return 2000;
+		}
+		String[] parts = key.split("/");
+		long ref = Long.parseLong(parts[1]);
+		for (Building b : city.data().buildings()) {
+			if (b.osmRef() == ref) {
+				int perLot = (int) Math.max(30, b.shape().areaSquareMetres() / Math.max(1, b.lots().size()));
+				return rentCents(b, perLot);
+			}
+		}
+		return 2000;
+	}
+
+	/** Takes the player to the door of their home. */
+	static boolean goHome(ServerPlayer p) {
+		MinecraftServer server = p.level().getServer();
+		Map.Entry<String, Ownership> home = home(server, p.getUUID());
+		ServerLevel city = TrapaniWorld.level(server);
+		if (home == null || city == null) {
+			return false;
+		}
+		int x = home.getValue().x(), z = home.getValue().z();
+		for (int dx = -1; dx <= 1; dx++) {
+			for (int dz = -1; dz <= 1; dz++) {
+				city.getChunk((x >> 4) + dx, (z >> 4) + dz);
+			}
+		}
+		BlockPos at = PopulationDirector.walkableNear(city, new BlockPos(x, it.trapanimafia.world.CityTerrain.standY(x, z), z));
+		if (at == null) {
+			at = new BlockPos(x, it.trapanimafia.world.CityTerrain.standY(x, z), z);
+		}
+		p.teleportTo(city, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, java.util.Set.of(), p.getYRot(), 0f, true);
+		return true;
+	}
+
+	// ------------------------------------------------------------------ businesses
+
+	/** Price to take over a shop, by kind. */
+	public static long businessPrice(PoiKind kind) {
+		return switch (kind) {
+			case RESTAURANT -> 1_800_000;
+			case BAR, CAFE, PUB -> 1_200_000;
+			case PASTRY, ICE_CREAM -> 1_100_000;
+			case BAKERY, FISHMONGER, BUTCHER -> 1_000_000;
+			case SUPERMARKET -> 2_500_000;
+			default -> 900_000;
+		};
+	}
+
+	/** Daily income of a business from the town's customers (players' purchases come on top). */
+	static long businessDaily(PoiKind kind) {
+		return switch (kind) {
+			case RESTAURANT -> 10_000;
+			case BAR, CAFE, PUB -> 7_000;
+			case PASTRY, ICE_CREAM -> 6_500;
+			case BAKERY, FISHMONGER, BUTCHER -> 6_000;
+			case SUPERMARKET -> 14_000;
+			default -> 5_000;
+		};
+	}
+
+	static boolean buyBusiness(ServerPlayer p, Poi shop, String name) {
+		MinecraftServer server = p.level().getServer();
+		String key = shopKey(shop);
+		if (registry(server).get(key) != null) {
+			return false;
+		}
+		long price = businessPrice(shop.kind());
+		if (!EconomyService.pay(p, price, "trapani_mafia.ledger.business_purchase", name)) {
+			p.sendSystemMessage(Component.translatable("trapani_mafia.home.no_money", Money.format(price)).withStyle(ChatFormatting.RED));
+			return false;
+		}
+		long day = RoutinePlanner.day(p.level().getOverworldClockTime());
+		ShopStock.Shop state = EconomyFeature.shops(server).open(shop.osmRef(), it.trapanimafia.economy.shop.ShopCatalog.offers(shop.kind()), day);
+		save(server, registry(server).with(key, new Ownership(p.getUUID().toString(), BUSINESS, day, 0, state.till,
+				businessDaily(shop.kind()), name, shop.blockX(), shop.blockZ(), 0)));
+		p.sendSystemMessage(Component.translatable("trapani_mafia.business.bought", name, Money.format(businessDaily(shop.kind())))
+				.withStyle(ChatFormatting.GREEN));
+		return true;
+	}
+
+	// ------------------------------------------------------------------ the morning settlement
+
+	/** Salary per day by role (paid to the bank in the morning). */
+	static long salary(String role) {
+		return switch (role) {
+			case "forze_ordine" -> 6_000;
+			case "avvocato" -> 5_500;
+			case "giornalista" -> 4_500;
+			case "cittadino" -> 4_000;
+			default -> 0;
+		};
+	}
+
+	/** Once per game day: rents (evicting after three unpaid days), business incomes, salaries. Online players only. */
+	static void settle(MinecraftServer server, long day) {
+		PropertyRegistry reg = registry(server);
+		if (reg.lastSettledDay() >= day) {
+			return;
+		}
+		Set<UUID> online = new HashSet<>();
+		for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+			online.add(p.getUUID());
+		}
+		ShopStock shops = EconomyFeature.shops(server);
+		for (Map.Entry<String, Ownership> e : List.copyOf(reg.owned().entrySet())) {
+			Ownership o = e.getValue();
+			ServerPlayer owner = server.getPlayerList().getPlayer(UUID.fromString(o.owner()));
+			if (owner == null || !online.contains(owner.getUUID())) {
+				continue;
+			}
+			switch (o.kind()) {
+				case RENTED -> {
+					if (EconomyService.pay(owner, o.dailyCents(), "trapani_mafia.ledger.rent", o.label())) {
+						reg = reg.with(e.getKey(), o.withUnpaid(0));
+					} else if (o.unpaid() + 1 >= EVICTION_DAYS) {
+						reg = reg.with(e.getKey(), null);
+						owner.sendSystemMessage(Component.translatable("trapani_mafia.home.evicted", o.label()).withStyle(ChatFormatting.RED));
+					} else {
+						reg = reg.with(e.getKey(), o.withUnpaid(o.unpaid() + 1));
+						owner.sendSystemMessage(Component.translatable("trapani_mafia.home.rent_unpaid", o.label(), o.unpaid() + 1, EVICTION_DAYS)
+								.withStyle(ChatFormatting.RED));
+					}
+				}
+				case MORTGAGE -> {
+					long due = Mortgage.due(o.debt(), o.dailyCents());
+					if (EconomyService.pay(owner, due, "trapani_mafia.ledger.mortgage", o.label())) {
+						long left = o.debt() - due;
+						if (left <= 0) {
+							reg = reg.with(e.getKey(), o.paidOff());
+							owner.sendSystemMessage(Component.translatable("trapani_mafia.home.mortgage_paid_off", o.label()).withStyle(ChatFormatting.GOLD));
+						} else {
+							reg = reg.with(e.getKey(), o.withDebt(left));
+						}
+					} else if (o.unpaid() + 1 >= Mortgage.MISSED_LIMIT) {
+						reg = reg.with(e.getKey(), null);
+						owner.sendSystemMessage(Component.translatable("trapani_mafia.home.foreclosed", o.label()).withStyle(ChatFormatting.RED));
+					} else {
+						reg = reg.with(e.getKey(), o.withUnpaid(o.unpaid() + 1));
+						owner.sendSystemMessage(Component.translatable("trapani_mafia.home.mortgage_unpaid", o.label(), o.unpaid() + 1, Mortgage.MISSED_LIMIT)
+								.withStyle(ChatFormatting.RED));
+					}
+				}
+				case BUSINESS -> {
+					long till = tillOf(shops, e.getKey());
+					long fromPlayers = Math.max(0, till - o.lastTill()) * 3 / 10;
+					long income = o.dailyCents() + fromPlayers;
+					EconomyService.earn(owner, income, true, "trapani_mafia.ledger.business_income", o.label());
+					reg = reg.with(e.getKey(), o.withTill(till));
+					owner.sendSystemMessage(Component.translatable("trapani_mafia.business.income", o.label(), Money.format(income))
+							.withStyle(ChatFormatting.GOLD));
+				}
+				default -> {
+				}
+			}
+		}
+		for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+			long pay = salary(FactionsFeature.profile(p).role());
+			if (pay > 0) {
+				EconomyService.earn(p, pay, true, "trapani_mafia.ledger.salary", "");
+				p.sendSystemMessage(Component.translatable("trapani_mafia.salary.paid", Money.format(pay)).withStyle(ChatFormatting.GOLD));
+			}
+		}
+		save(server, reg.settled(day));
+	}
+
+	private static long tillOf(ShopStock shops, String key) {
+		try {
+			long ref = Long.parseLong(key.substring("shop/".length()));
+			ShopStock.Shop s = shops.peek(ref);
+			return s == null ? 0 : s.till;
+		} catch (NumberFormatException ex) {
+			return 0;
+		}
+	}
+}

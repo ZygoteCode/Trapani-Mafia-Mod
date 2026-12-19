@@ -1,0 +1,44 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "trapani_mafia:block/arredi/aiuola_terra"
+      }
+    },
+    {
+      "when": {
+        "north": "false"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/aiuola_bordo"
+      }
+    },
+    {
+      "when": {
+        "east": "false"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/aiuola_bordo",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "false"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/aiuola_bordo",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "false"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/aiuola_bordo",
+        "y": 270
+      }
+    }
+  ]
+}

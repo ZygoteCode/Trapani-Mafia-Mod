@@ -1,0 +1,171 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/finestrella_lucatelli.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/lucatelli",
+    "particle": "trapani_mafia:block/arredi/lucatelli"
+  },
+  "elements": [
+    {
+      "name": "spalla_a",
+      "from": [
+        0.0,
+        -9.0,
+        0.0
+      ],
+      "to": [
+        3.0,
+        9.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            14,
+            0.25,
+            16
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            14,
+            1.3333,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            14,
+            0.25,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "spalla_b",
+      "from": [
+        13.0,
+        -9.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        9.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            14,
+            0.25,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            14,
+            0.25,
+            16
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            14,
+            1.3333,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "sopra",
+      "from": [
+        0.0,
+        9.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            14,
+            1.3333,
+            14.875
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            14,
+            1.3333,
+            14.875
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            14,
+            1.3333,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "grata",
+      "from": [
+        3.0,
+        -9.0,
+        2.0
+      ],
+      "to": [
+        13.0,
+        9.0,
+        2.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.75,
+            5.75,
+            7.8333,
+            8.25
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            6.75,
+            5.75,
+            7.8333,
+            8.25
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

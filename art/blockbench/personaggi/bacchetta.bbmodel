@@ -1,0 +1,226 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "bacchetta",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 32,
+		"height": 32
+	},
+	"elements": [
+		{
+			"uuid": "e23bb82a-05c0-4594-92a4-cfb757e78521",
+			"name": "asta",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				7.6,
+				-2,
+				6.6
+			],
+			"to": [
+				8.4,
+				9,
+				7.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						0.8,
+						11
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						2,
+						0,
+						2.8,
+						11
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						1,
+						0,
+						1.8,
+						11
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						3,
+						0,
+						3.8,
+						11
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						11,
+						0.8,
+						11.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						1,
+						11,
+						1.8,
+						11.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "c36b0429-3fc8-4591-87c8-28dc6f67181b",
+			"name": "oliva",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				7.3,
+				8.8,
+				6.3
+			],
+			"to": [
+				8.7,
+				10.4,
+				7.7
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						12,
+						1.4,
+						13.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						4,
+						12,
+						5.4,
+						13.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						2,
+						12,
+						3.4,
+						13.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						6,
+						12,
+						7.4,
+						13.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						8,
+						12,
+						9.4,
+						13.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						10,
+						12,
+						11.4,
+						13.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"e23bb82a-05c0-4594-92a4-cfb757e78521",
+		"c36b0429-3fc8-4591-87c8-28dc6f67181b"
+	],
+	"textures": [
+		{
+			"uuid": "7fb275b8-f390-419c-a112-107777e2fc95",
+			"name": "bacchetta.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAA/ElEQVR4nO2TMUpFMRRET26Sl6eg+7J0A7oGwcYFuArdgWDnJgSx+o2tjZWCgvrfS3IlUXADn6TJaZJUM2RmzP3ViTorvL5/scbM0fmNoSFuWTNgyFlb6v4bsGKIMWGMYXLS3ICIGObg6veXexcDa8yEyWLa6yPbpXw/NYKYtE8HUlZyzqQOBsT9Fa/E0CUCKwZVmJylxxIlpkydYspUJ41xS5lfbSG/Z2sDh/uBx6cXTi/vOjQAzOb2QsPkefv4xFrhYC+wXSPz5AFlDh5V5WHzTAno+Ox6p0bFe8v3sjJ5h7e2migU0VKJ8q4zVS2b3aX2YDAYDAaDwYDCD2UuXoKNb5FzAAAAAElFTkSuQmCC",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/bacchetta.png",
+			"width": 32,
+			"height": 32,
+			"uv_width": 32,
+			"uv_height": 32,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

@@ -1,0 +1,81 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/strada/colonnina_ricarica.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "1": "trapani_mafia:block/arredi/strada",
+    "particle": "trapani_mafia:block/arredi/colonnine"
+  },
+  "elements": [
+    {
+      "name": "luce",
+      "from": [
+        4.7,
+        6.0,
+        5.3
+      ],
+      "to": [
+        11.3,
+        7.0,
+        10.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            0.825,
+            8.25
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0,
+            8,
+            0.675,
+            8.25
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            0.825,
+            8.25
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            0.675,
+            8.25
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            0.825,
+            9.35
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            0,
+            8,
+            0.825,
+            9.35
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

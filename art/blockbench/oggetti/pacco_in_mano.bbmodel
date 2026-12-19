@@ -1,0 +1,310 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "pacco_in_mano",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "c5a78893-4e90-4c15-866d-51aead3197d5",
+			"name": "scatola",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				2.6,
+				3,
+				3.4
+			],
+			"to": [
+				13.4,
+				11,
+				12.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						10.8,
+						8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						22,
+						0,
+						31.2,
+						8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						11,
+						0,
+						21.8,
+						8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						32,
+						0,
+						41.2,
+						8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						8,
+						10.8,
+						17.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						11,
+						8,
+						21.8,
+						17.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "1c5bda54-d460-4305-90af-80309f751cc6",
+			"name": "spago",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				2.4,
+				2.8,
+				7.6
+			],
+			"to": [
+				13.6,
+				11.2,
+				8.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						22,
+						8,
+						33.2,
+						16.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						46,
+						8,
+						46.6,
+						16.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						34,
+						8,
+						45.2,
+						16.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						47,
+						8,
+						47.6,
+						16.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						18,
+						11.2,
+						18.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						12,
+						18,
+						23.2,
+						18.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "d74286da-2900-455f-b850-7a6b39deadc5",
+			"name": "nodo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				7.2,
+				11.2,
+				7.2
+			],
+			"to": [
+				8.8,
+				11.8,
+				8.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						24,
+						18,
+						25.6,
+						18.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						28,
+						18,
+						29.4,
+						18.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						26,
+						18,
+						27.6,
+						18.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						30,
+						18,
+						31.4,
+						18.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						19,
+						1.6,
+						20.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						2,
+						19,
+						3.6,
+						20.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"c5a78893-4e90-4c15-866d-51aead3197d5",
+		"1c5bda54-d460-4305-90af-80309f751cc6",
+		"d74286da-2900-455f-b850-7a6b39deadc5"
+	],
+	"textures": [
+		{
+			"uuid": "58349e2d-e617-4bd0-9556-183953f0e83c",
+			"name": "pacco_in_mano.png",
+			"source": "data:image/png;base64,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",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/pacco_in_mano.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

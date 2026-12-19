@@ -1,0 +1,132 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/mercato/transenna.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/mercato",
+    "particle": "trapani_mafia:block/arredi/mercato"
+  },
+  "elements": [
+    {
+      "name": "gamba_0",
+      "from": [
+        1.6,
+        0.0,
+        7.2
+      ],
+      "to": [
+        3.2,
+        16.0,
+        8.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            4.2,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            4.2,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            4.2,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            4.2,
+            4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            4,
+            0,
+            4.2,
+            0.4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "piede_0",
+      "from": [
+        1.6,
+        0.0,
+        3.0
+      ],
+      "to": [
+        3.2,
+        1.2,
+        13.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            4.2,
+            0.3
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            5.25,
+            0.3
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            4.2,
+            0.3
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            5.25,
+            0.3
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            4,
+            0,
+            4.2,
+            2.5
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

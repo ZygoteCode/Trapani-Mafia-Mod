@@ -1,0 +1,63 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/interni/letto_legno.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "1": "trapani_mafia:block/arredi/mobili_noce",
+    "particle": "trapani_mafia:block/arredi/letto_crema"
+  },
+  "elements": [
+    {
+      "name": "piede_0",
+      "from": [
+        1.0,
+        0.0,
+        1.4
+      ],
+      "to": [
+        3.0,
+        2.6,
+        3.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            12,
+            4.5,
+            12.65
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            4,
+            12,
+            4.5,
+            12.65
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            4,
+            12,
+            4.5,
+            12.65
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            4,
+            12,
+            4.5,
+            12.65
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

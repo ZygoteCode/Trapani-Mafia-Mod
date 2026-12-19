@@ -1,0 +1,732 @@
+# Changelog
+
+## 0.11.0 — in corso
+
+### I quartieri e i figli lontani (fase 9 [7, 20])
+- **Ogni quartiere ha la sua gente**: centro anziano e pieno di B&B, San Pietro dei pescatori, Cappuccinelli e Fontanelle Sud con tanti bambini e poco lavoro, Villa Rosina costruita la domenica, Xitta del sale. A chi ci abita si può chiedere com'è viverci.
+- **Il lavoro è quello vero**: lavorano 46 persone su cento, 34 tra le donne. I cittadini passano da 2.000 a 3.600, così quasi ogni attività ha qualcuno (nei mondi nuovi).
+- **I figli lontani**: in una casa su quattro manca qualcuno. Tornano ad agosto e a Natale con la valigia. **Il pacco da giù**: tre cose buone, lo spago, la Posta, e un messaggio di grazie da Milano o da Berlino.
+- A Fontanelle Sud c'è il **bosco dei cento bambini**, accanto alla chiesa.
+
+### La nave da crociera e gli aerei di Birgi (fase 9 [9, 10])
+- **Una nave di 148 metri entra in porto**, accosta alla Banchina Garibaldi, sta tutto il giorno e riparte al tramonto, fino a sparire all'orizzonte con le luci accese. Modello fatto in Blockbench, inventato come il suo nome.
+- **La banchina si prepara**: passerella, striscione, banchi di ricordi di Trapani, pullman per Segesta ed Erice, taxi, portuali alle cime.
+- **Puoi fare da guida**: i visitatori scelgono un monumento e ti seguono; arrivati, ti chiedono qualcosa, e chi conosce Trapani viene pagato meglio.
+- **Aerei in cielo** verso Birgi e da Birgi, con il loro suono in ritardo; a volte una coppia di caccia. La **navetta** dal terminal; i turisti che restano arrivano con la valigia, in aereo o in treno.
+- Il traghetto «Drepanum» si è spostato sul Molo della Sanità; la recinzione del porto ha i suoi varchi.
+- `world/live/mare`, `NaviRenderer`, `Voli`, `AereiRenderer`, `Crociera`, `Cicerone`, `Soste`, `Portami` (il server può puntare il navigatore); `tools/gen_navi.py`.
+
+### Gli autobus veri e i parcheggi (fase 9 [4])
+- **Diciassette linee vere**, via per via, con le partenze dell'inverno 2026-27 e dell'estate 2026: feriali, estive e festive. Gli autobus **passano quando lo dice l'orario**.
+- **Il pollicino**, il minibus elettrico del centro storico, sulle linee 10 e 12: modello nuovo in Blockbench.
+- Numero e capolinea si leggono sopra il parabrezza, di fianco e dietro. A bordo c'è gente; alle fermate si scende, si aspetta e si sale.
+- **Il terminal** con quattro stalli: gli autobus aspettano l'ora, arrivano, cambiano numero e ripartono.
+- **Le paline** dicono la verità: minuti, orari dopo, quale orario è in vigore, la prima corsa di domani. Ce n'è una a ogni fermata (259) e sull'asfalto c'è il riquadro giallo dove l'autobus accosta.
+- La notte dei Misteri le linee 2 e 10 sono gratis fino alle 2:45.
+- **I 114 parcheggi della città hanno i loro 8.074 stalli** dipinti e le auto dentro; quello di piazzale Ilio si svuota per il mercato del giovedì.
+- `importBus`, `Linee`, `LineBuses` riscritto, `Passeggeri`, `InsegnaLinea`, `Parcheggi`; `tools/disegna_linee.py`. Taxi e autobus ora tengono la corsia anche nei rettilinei lunghi.
+
+### La marineria (fase 9 [8])
+- **Il pesce si vende al rientro** delle barche, la mattina, su cinque banchi della banchina dei pescherecci: pescatori dietro, gente del quartiere e cuochi davanti, un militare della Capitaneria che controlla.
+- **Il prezzo del pesce segue il mare**: se le barche non escono rincara ovunque, anche sui cartellini delle vetrine; se escono da giorni scende.
+- **Il fermo per il caro gasolio**: un anno su tre, tre giorni con le barche ferme, il presidio davanti alla Capitaneria con lo striscione, una firma da mettere, la Gazzetta che segue la trattativa. `MarineriaTest`.
+
+### L'anno del sale (fase 9 [3], fase 11 [9])
+- I cumuli di sale sulle aie **crescono** a luglio e agosto, in autunno si **coprono di tegole** e d'inverno si vendono; nelle caselle le file di mucchietti avanzano giorno dopo giorno. Annate buone e magre, secondo il vento.
+- **Si può lavorare in salina**: un salinaro dà la pala e una casella; un colpo rompe la crosta, si aspetta, il secondo la alza, e il terzo buca la *mamma caura*. Paga a cesta, premio a chi non fa buchi.
+- Crosta, crosta rotta, fondo e fondo bucato fatti in Blockbench; tre suoni nuovi. `SaltYearTest`.
+
+### La Settimana Santa e le processioni dell'anno (fase 9 [5], fase 11 [8, 14])
+- **I Misteri sono venti gruppi**, uno dopo l'altro, portati dai loro ceti sugli **itinerari ufficiali** del 2025 (dal Purgatorio) e del 2026 (dal Collegio), via per via: 6 km. Escono alle 14, riposano in piazza Vittorio Emanuele dalle 20 all'una, rientrano dalle 8:30. Dove nessuno guarda seguono l'orario, dove c'è un giocatore vanno al passo di chi porta: fermo in un punto, li si vede passare tutti in quattro minuti.
+- **Martedì e Mercoledì Santo**: la Madre Pietà dei Massari e quella del Popolo, la veglia in piazza Lucatelli, lo scambio del cero, il rientro. **Pasqua** è giorno di festa, con il Risorto verso la Cattedrale.
+- **Santu Patri** (San Francesco di Paola) scende al porto sul carro: la benedizione delle barche che rispondono con le trombe, i fuochi. **Sant'Alberto** va dal Santuario alla Cattedrale sul carro tirato dai devoti. La **Madonna di Trapani** ora esce dalla Cattedrale e gira il centro, come dicono le fonti.
+- **Le vare** sono fatte in Blockbench dalle fotografie: base dorata, fiori, ceri, manto di velluto con l'emblema del mestiere ricamato. Le immagini sacre non sono riprodotte: figure velate di viola. Di notte i ceri le illuminano.
+- I gesti veri: *annacata*, *ciaccula*, *aisata*, *vutata*. Otto portatori e un caporale del censimento per ogni vara, sempre gli stessi; processionanti con il cero, stendardo, tamburi velati, banda nelle feste. La gente aspetta lungo i muri, chi abita lì si affaccia, le auto non entrano.
+- Si può chiedere a chiunque «Tu porti un gruppo?».
+- Sei gesti, due abiti e cinque oggetti nuovi; cinque suoni costruiti da zero (`tools/gen_suoni.py`): ciaccula, tamburo, rullo, sirena della nave, trombe delle barche.
+- Sotto il cofano: `StreetRoute` (una strada scritta come la dice la gente, via dopo via), `Corteo`, `Orario`, `Percorso`, `Squadre`, `Folla`, `Affacciati`, `VaraEntity` (chi porta è suo passeggero, in piedi: `Portata`). `ProcessioniTest`.
+
+### Arredi su misura con il Blockbench MCP
+- Il Blockbench MCP (server senza interfaccia, versione 1.10.1) è collegato alla sessione di lavoro: crea, controlla, renderizza ed esporta i modelli. Ogni arredo nasce in `art/blockbench/arredi` sulle misure reali del catalogo ([docs/studi/BLOCCHI_ARREDI_PERSONAGGI.md](docs/studi/BLOCCHI_ARREDI_PERSONAGGI.md)), con texture disegnate pixel per pixel da `tools/gen_arredi_textures.py`.
+- **Ottantotto arredi nel gioco** (cinquanta su misura più trentotto pezzi di facciata, descritti più avanti), nella scheda creativa della mod, ognuno rivolto verso chi lo posa e con la forma di collisione del suo volume vero:
+  - il bar: vaso di gerani, sedia impagliata, tavolino con il piano di marmo, bancone con il piano di Perlato di Sicilia (il marmo di Custonaci), macchina del caffè a leva, vetrina dei dolci con cannoli e cassatelle;
+  - la strada: lanterna a muro del centro storico (luce 15, vetri che restano accesi di notte), croce verde della farmacia a bandiera (luce 12, LED luminosi), lampione stradale moderno di otto blocchi, paletto di ghisa, cestino dei rifiuti verde;
+  - il mercato e il porto: banco del pesce inclinato con ghiaccio tritato, triglie, tranci di pesce spada e gamberi; cassetta di polistirolo con le triglie; bitta di ghisa con la ruggine dove passano le cime;
+  - i primi pezzi più grandi di un blocco: il **lampione storico** di ghisa alto cinque blocchi, con la lanterna a quattro vetri che fa luce solo in cima, e la **panchina della Villa** di ghisa verde e doghe di castagno, lunga due blocchi;
+  - le terrazze: il **serbatoio dell'acqua** di plastica bianca nervata sul telaio zincato, con il coperchio a vite blu e il tubo (E-32), e l'**antenna** con due antenne a pettine e la parabola (E-33). Il generatore mette da uno a quattro serbatoi su due terrazze su tre, al posto dei due blocchi di cemento, e un'antenna su tre terrazze su quattro di quelle; la scala non sbuca mai sotto di loro, e il parapetto delle terrazze ha la copertina nella pietra delle cornici dell'edificio (AR-17). La scala a chiocciola ora sale davvero in terrazza: prima, nelle case con l'ultimo piano alto un blocco più degli altri (quasi tutte, perché l'importer dà alle case quattro blocchi per piano più uno), finiva contro il soffitto; ora un quinto gradino nel solaio porta fuori. Sopra c'è il **torrino della scala** (AR-18): un vano di 4×4 blocchi del colore dei muri intorno alla tromba delle scale, alto tre blocchi, con il tetto piano bordato di pietra e la porta dove esce l'ultimo gradino (a ovest, o sull'altro lato se quello dà sul parapetto); il tetto si apre solo dove il torrino c'è. La zona dei serbatoi vale solo per le terrazze che li hanno davvero;
+  - lo **stendino con i panni** (E-34): staffe di ferro, tre corde e il bucato (lenzuolo, camicia, asciugamani, canovaccio a quadri, telo a righe), sotto una finestra su dieci dei piani alti senza balcone nei vicoli del centro storico;
+  - il **grande palo del porto** (E-03), dieci metri di ghisa verde: basamento modanato, fusto scanalato con quattro anelli, capitello, quattro bracci con le mensole e le lanterne appese, e la lanterna in cima; fanno luce le lanterne, non la punta. Il generatore li pianta lungo le banchine del porto, due blocchi indietro dal bordo dell'acqua;
+  - la facciata del centro storico: la **lastra del balcone** di Perlato sulle mensole di tufo a gradini, la **ringhiera a petto d'oca** con le bacchette che si gonfiano verso la strada, le **persiane** verdi a stecche (due blocchi), la **saracinesca** zincata della bottega (tre blocchi) e il **portone del palazzo** di noce a sei bugne con borchie e battenti d'ottone (due blocchi per tre).
+  - le saline: le **pale del mulino** che girano con il vento (E-69), la **paratoia** di legno tra due vasche, che si apre e si chiude (E-68), la carriola, la pala del salinaro e il mucchietto di sale (E-66, E-67);
+  - il porto e la pesca: la cima arrotolata, il parabordo di copertone, la nassa di giunco, il mucchio di reti con i galleggianti, l'ancora e la **lampara** che fa luce 14 (E-51…E-56).
+- I **gozzi dipinti** di Trapani (E-57), azzurro, rosso, verde e giallo, sono barche vere con il loro modello fatto in Blockbench: ci si sale, si rema, si raccolgono e si costruiscono come le barche di Minecraft, e nel porto stanno al posto loro.
+- I pezzi grandi si posano solo se tutte le celle sono libere; rompendone una parte qualsiasi cade tutto il pezzo e ne resta uno solo da raccogliere; i pistoni non li spostano.
+- Persiane, saracinesche e portone **si aprono e si chiudono** con il tasto destro, tutte le parti insieme: le persiane aperte si appoggiano al muro ai lati della finestra, la saracinesca si arrotola nel cassonetto e lascia entrare in bottega, le ante del portone girano verso l'androne.
+- Nell'inventario ogni arredo si vede di tre quarti come un blocco; i pezzi grandi interi, rimpiccioliti.
+- Nomi in italiano, inglese e siciliano.
+- Sotto il cofano: feature `arredi` (`ArredoBlock`, `MultiArredoBlock`), `tools/sync_arredi.py` (porta nel gioco i modelli esportati, divide per parti i pezzi grandi, accende gli elementi luminosi), `ArrediAssetsTest` (ogni pezzo ha blockstate, modelli, texture, oggetto, loot e nomi). L'autotest monta un bar in Piazza Vittorio Emanuele (con il lampione abbattuto e rimesso in piedi per provare che cade intero) e, davanti al Mercato del Pesce, il mercato con una facciata (balcone, persiane, saracinesche e portone, uno chiuso e uno aperto), e li fotografa.
+
+### La città sul rilievo vero (TF-16)
+- Scaricati i dati del rilievo, con il permesso del proprietario del progetto, in `city-data/dem` (fuori dalla mod):
+  - il terreno LiDAR a 2 m della Regione Siciliana (SITR, MDT 2013) su tutta la regione della città: tre strisce, 99 MB;
+  - TINITALY 1.1 dell'INGV a 10 m (33 MB);
+  - i fondali EMODnet 2024 intorno a Trapani (0,5 MB);
+  - i due riquadri del Copernicus DEM GLO-30 per l'orizzonte (12 MB).
+- `tools/build_terrain.py` li unisce in `trapani_terrain.tpth` (2,8 MB): celle di 4 m, quote al quarto di metro, fondali dove c'è il mare. Il centro sta a 6 m sul mare, la vetta di Erice a 763 m; anteprima in `reports/rilievo-trapani-erice.png`.
+- `TerrainModel` legge il file e dà la quota di ogni blocco (`TerrainModelTest`: centro, Erice, mare, continuità).
+- **La città sta sul terreno vero.** La dimensione è alta 960 blocchi (da Y -64 a 895) e le nuvole passano a Y 640, sotto la vetta di Erice. Ogni colonna di terra sta alla quota del terreno, il livello del mare più i metri e almeno un metro sopra l'acqua: il centro storico tra 4 e 8 m, Erice sopra i 700. Gli edifici non seguono il pendio blocco per blocco: ogni lotto (una palazzina) sta alla quota del suolo nel suo punto, con muri e solai dritti, e sul pendio affonda da un lato e poggia sul basamento dall'altro. Le strade seguono il terreno a gradini di un blocco.
+- **Erice è di pietra**: sopra i 400 m le case del borgo hanno i muri di pietrame grigio-beige (la «pietra di Erice», un blocco nuovo disegnato pixel per pixel), qualcuna intonacata di bianco o crema, lo zoccolo di pietra e le cornici di pietra da taglio; chiese, torri e castelli della stessa pietra; le vie con i riquadri di lastre chiare e ciottoli scuri.
+- Sui fianchi ripidi di Monte Erice, dove il terreno sale di due blocchi o più da una colonna all'altra, c'è la roccia nuda del calcare (pietra, andesite, ciottoli e tufo, con la pietra anche sotto); i pendii dolci restano verdi a terrazze.
+- Il mare ha i fondali veri di EMODnet, con almeno due metri d'acqua. Moli, pontili, banchine e ponti sull'acqua restano al livello di sempre; gli scogli sotto le Mura restano al livello del mare, con la scaletta di arenaria che ci scende.
+- Il mulino delle saline sta tutto alla quota del suo centro anche dove sotto c'è un po' d'argine e un po' di vasca; la panchina della Villa si posa solo se i suoi due posti sono alla stessa quota (altrimenti restano due scalini); balconi, persiane e insegne stanno alla quota del loro lotto.
+- `CityTerrain` è la sola fonte della quota del suolo, per il generatore e per tutte le feature: cittadini, auto, autobus, taxi, cortei e processioni, pattuglie, cartelli dei beni confiscati, adesivi del comitato, semafori, quadranti della Torre dell'Orologio, campane, missioni e autotest trovano il suolo dove il generatore l'ha messo (circa 180 punti in 44 file davano per scontato il terreno piatto).
+- **I mondi già creati**: i quartieri già visitati restano piatti e quelli nuovi salgono con il terreno, quindi non combaciano. Un mondo ricorda com'è nata la sua città (`TerrainEra`); chi entra in una Trapani nata piatta riceve l'avviso di creare un mondo nuovo, in italiano, inglese e siciliano.
+- L'autotest controlla l'altezza della dimensione, che un mondo nuovo nasca sul rilievo e il suolo ai piedi di Monte Erice e sulla vetta, poi fotografa il quartiere che sale verso il monte.
+- Prima di un rilascio con il file va confermata con il SITR la licenza del livello MDT 2013; senza conferma il file si ricostruisce solo da TINITALY.
+
+### Strade tagliate nel pendio e ingressi raggiungibili (NC-9, NC-10)
+- Le strade sono tagliate nel pendio come in una città vera: in piano da un marciapiede all'altro, seguono il terreno lungo il loro asse; i marciapiedi stanno alla quota della loro carreggiata. Una sola funzione (`StreetLevels`) dà la quota al generatore e a tutte le feature, con le stesse regole con cui il generatore disegna le strade.
+- Ogni palazzina sta alla quota della strada davanti alla sua porta: l'ingresso è sempre in piano con il marciapiede, e sul pendio la casa affonda nel colle da una parte e poggia sul basamento dall'altra.
+- Una porta che ha due lati liberi (un angolo, o una casa stretta tra due vie) si apre sul lato della strada o del suo marciapiede, non su un cortile chiuso: la stessa regola (`CityTerrain.doorSide`) per il generatore, la quota del lotto e i controlli.
+- Sulle gradinate di OSM (`highway=steps`), tante a Erice, ogni gradino di un blocco è uno scalino vero di ciottoli o di pietra, rivolto verso la salita.
+- Dove una strada sale di un blocco, sul lato basso del gradino c'è una mezza lastra della stessa pavimentazione (asfalto, basolato, pietra liscia, mattoni di pietra): si sale a mezzi blocchi senza saltare, e le auto ci poggiano sopra invece di affondarci.
+- Zu Gerlando non fa più il gesto della coppola da solo quando è fermo per una scena (senza IA): nell'autotest il gesto spontaneo poteva cadere proprio durante il controllo.
+- I muri di OSM (dei giardini, di contenimento, le recinzioni e le siepi; mai le mura della città) hanno un **varco** di due o tre blocchi nel punto più vicino a ogni porta che sta entro sette blocchi: a Erice due porte su 115 restavano chiuse dietro un muro di mattoni alto due blocchi, perché OSM non mappa quasi mai i cancelli. La mappa dei dislivelli intorno alle porte che il camminatore non raggiunge, scritta dall'autotest in `accessibilita-mappe.txt`, ha mostrato il muro: una cresta larga un blocco, due blocchi più alta del terreno ai due lati.
+- Test: `StreetLevelsTest` (lungo le strade della città nessun salto di più di un blocco tra colonne vicine, oltre il 99% dei passi; le strade larghe in piano da un cordolo all'altro; il Corso a pochi metri sul mare; ogni strada dentro la ricerca). L'autotest controlla ogni ingresso intorno al Corso e nel quartiere che sale verso Erice: soglia in piano con la strada, porta che lascia passare, davanti un posto dove stare in piedi; un abitante calcola il percorso a piedi fino alle porte più vicine. L'esito, porta per porta, è in `accessibilita-ingressi.csv` nella cartella dell'autotest.
+
+### Altezze e volumi: ogni casa alta quanto è davvero (TF-2, TF-3, TF-4, TF-15)
+- **Le altezze vere.** Scaricato, con il permesso del proprietario del progetto, il rilievo laser del Ministero dell'Ambiente (DSM e terreno a 2 m, voli del 2008-2013): 5.763 edifici hanno l'altezza misurata dal laser. Dove il laser non ha volato (Casa Santa, Erice, Paceco, Valderice, Nubia) ci pensa la Carta Tecnica 1:2000 della Regione: altri 13.081. I 7.267 che restano prendono l'altezza dai vicini. Laser e carta, confrontati su 1.978 case che hanno tutti e due, differiscono in mediana di 15 cm. Prima le altezze erano quasi tutte inventate: nella città nuova gli edifici erano in media dieci metri più alti del vero, nel centro tre metri e mezzo.
+- **Le case che mancavano.** OpenStreetMap ha disegnato 5.306 edifici; ora la città ne ha **26.156**. 13.780 vengono dalla carta 1:2000, 7.070 dalle impronte riconosciute da Microsoft sulle immagini satellitari, mai sopra una strada, in acqua, in un cimitero o dove il laser non vede nulla. Casa Santa, Paceco, Valderice, Nubia e le borgate non sono più prati. I riferimenti nuovi (da `10^15` in su) non si confondono con quelli di OSM.
+- **Zone ed epoche** (`Zones`): centro medievale (San Pietro e la Giudecca), centro barocco, Ottocento, primo Novecento, dopoguerra, case popolari, borgate, Erice, campagna, capannoni. Un condominio alto nel centro resta un condominio.
+- **I piani hanno altezze diverse per epoca** (`Storeys`): quattro o cinque metri nei palazzi, con il piano terra e il piano nobile più alti; tre nei condomini, sotto una mezza lastra con la lampada incassata. Il numero dei piani viene dall'altezza misurata, tarato sulle case di cui OSM conta i piani.
+- **1.450 cortili** aperti dove il laser vede il vuoto dentro un isolato (107.471 m²), e 159 tetti a falde riconosciuti dalla forma.
+- **Le porte danno sempre fuori.** 1.309 case su 11.038 avevano la porta murata da tutti i lati. Ora 3.465 porte sono state spostate sul lato aperto più vicino e 9.692 tolte dallo spigolo di un gradino del muro; ne restano 83 senza nessun lato aperto.
+- **Facciate raddrizzate** (TF-6, `StraightFronts`): la maglia di Trapani è ruotata di circa sei gradi rispetto agli assi, quindi metà dei muri faceva uno scalino ogni nove o dieci blocchi, spesso a metà facciata. Ora ogni casa ha il suo tratto dritto e lo scalino cade sul confine con la vicina: 10.611 edifici, nessun punto si sposta di più di 85 cm (40 davanti ai vicoli stretti), i muri in comune restano fermi.
+
+### Le facciate di ogni epoca (TF-5, TF-6, TF-8, TF-9, TF-14)
+- **Una grammatica per epoca** (`Facades`, `Fronts`), pura e provata su tutti i 178.944 fronti della città:
+  - i **palazzi** del centro: portale di pietra con il portone, inferriate al piano terra sul bugnato, il piano nobile con una portafinestra e il suo balcone a ogni campata, timpani dritti e curvi, marcapiani, lesene o cantonali, cornicione con i dentelli;
+  - San Pietro e la **Giudecca**: poche aperture, non in fila, l'intonaco scrostato che lascia vedere il tufo;
+  - l'**Ottocento** regolare e il primo Novecento;
+  - i **condomini**: finestre larghe con le tapparelle, balconi lunghi uno sull'altro con ringhiera, muretto o vetro retinato, fasce bianche dei solai, klinker o piastrelle al piano terra, garage e botteghe, condizionatori, tende da sole, la finestra di vetrocemento della scala;
+  - le **case basse** delle borgate, quelle di pietra di **Erice** e della campagna, i capannoni;
+  - i **non finiti**: una casa su nove, tra quelle delle borgate con due piani o più e la terrazza, ha l'ultimo piano di mattoni forati e i ferri d'attesa al posto del parapetto.
+- Le aperture cercano il tratto dritto del muro; dove una finestra sta per forza su uno spigolo, il fianco è coperto da una fodera dello stesso intonaco (`rivestimento`).
+- **I cortili hanno l'uscita** (TF-9): un arco di pietra nei palazzi, una porta nelle altre case. Dal portone si attraversa l'androne e si esce nel cortile, con i vasi di gerani lungo i muri.
+- **Trentotto pezzi nuovi in Blockbench** (`art/blockbench/architettura`): finestre e portefinestre con le persiane verdi, marroni o grigie (chiuse, accostate, socchiuse, aperte contro il muro), vetri davvero traslucidi e tendine; finestre scorrevoli larghe e strette con la tapparella su, giù o a metà; inferriata, vetrina, vetrocemento; cinque ringhiere e parapetti che si collegano da soli, tra cui quella **panciuta** a petto d'oca curva; soletta del balcone moderno; lesena in tre tratti, marcapiano, due timpani, cornicione; pluviale, condizionatore, tre tende da sole, ferri d'attesa, stenditoio da terrazza. Le finestre si aprono e si chiudono con il tasto destro, e da una portafinestra aperta si esce sul balcone.
+- Ogni finestra costa al gioco una trentina di facce invece di centotrenta: telai, tende e ferri battuti sono disegnati su piani, il lato nascosto non c'è.
+- **Materiali nuovi**: intonaco paglierino, siena e scrostato, tre graffiati, bugnato liscio, pietra grigia, klinker, piastrelle e cemento da facciata, mattoni forati, terrazza in cotto e in guaina, solaio di graniglia, copertina, tre porte di casa (noce, tavole verdi, alluminio e vetro). Gli intonaci e la pietra di Erice hanno tre varianti ciascuno, così un muro non si ripete.
+- Sulle terrazze, oltre a cisterne e antenne, i panni stesi ad asciugare.
+- `tools/preview_citta.py` e il nuovo `tools/preview_strada.py` disegnano i quartieri e le strade con i blocchi veri del generatore, dall'alto o ad altezza d'occhio, di giorno e di notte, senza aprire il gioco.
+
+### Gli interni: stanze, botteghe, uffici, chiese (TF-24, fase 15)
+- **Ogni edificio ha le sue stanze.** Al posto dei solai vuoti con la scala a chiocciola, 36.127 lotti con la loro pianta: case con la cucina sotto e le camere sopra, condomini con l'androne, il pianerottolo e un appartamento per porta, palazzi, uffici, scuole, alberghi, capannoni. In tutto circa 95.000 abitazioni con soggiorno, cucina, camere, bagno e ripostiglio.
+- **Scale vere**: due rampe con il pianerottolo nei palazzi, una rampa lungo il muro con la ringhiera nelle case, la chiocciola solo dove non entra altro; salgono fino alla terrazza.
+- **Ascensore** nei palazzi di quattro piani e più: un clic sale di un piano, accovacciati si scende, dall'ultimo si torna a terra.
+- Pavimenti, soffitti e pareti dell'epoca: cementine, graniglia, ceramica, gres, cotto e marmo; travi nelle case povere; bagni e cucine piastrellati; i muri della facciata intonacati dentro.
+- **201 pezzi d'arredo** (147 modelli fatti in Blockbench): letti, armadi, cucine, bagni, divani, quadri e lampade che si accendono; e le cose che si vedono solo qui, la cuscusiera con il cordone di pasta, la mafaradda, la testa di pesce spada, la guantiera di dolci, i piatti di busiate e di cùscusu.
+- **Le botteghe vere di OpenStreetMap hanno il loro allestimento** (36 mestieri): bar, pasticceria, gelateria, forno a legna, pescheria, macelleria, fruttivendolo, alimentari, farmacia, tabaccheria, ferramenta, barbiere, vestiti, coralli, libreria, trattoria con i tavoli a quadri, banca e posta con gli sportelli, studio medico, palestra, officina… Merce al muro, chi vende dietro il banco, i clienti davanti. In vetrina c'è la merce di quel mestiere; gli uffici hanno le veneziane, le trattorie la tendina di pizzo.
+- **Tribunale, municipio, caserme, scuole, alberghi e ambulatori** hanno tutto l'edificio: corridoi con le stanze sui due lati, l'aula di udienza sotto «La legge è uguale per tutti», le classi con i banchi rivolti alla lavagna, gli archivi, le camere. Fuori una facciata da edificio pubblico, con la pensilina e le bandiere.
+- **Luoghi nostri**, dove la mappa non ha attività: sette circoli dei pensionati (biliardo, tavoli da briscola, televisione), la redazione della Gazzetta della Falce, lo sportello antiracket.
+- **Le chiese** senza una pianta propria hanno la navata bianca, i banchi, l'inizio della volta, le lampade a catena e un altare di marmo nudo; nelle chiese fatte a mano i banchi veri sostituiscono gli scalini. Solo arredi: nessuna immagine, nessuna statua, niente sull'altare.
+- **La gente al suo posto**: i negozianti stanno dietro il banco, i clienti si siedono ai tavolini, gli impiegati alla scrivania, i fedeli sui banchi; metà dei pensionati va al circolo invece che al bar; la domenica e il sabato sera qualcuno mangia in trattoria; la spesa si fa nei negozi del quartiere.
+- **Ci si siede anche noi**: clic destro a mano vuota su sedie, divani, panche e poltrone.
+- **Generazione più svelta** nonostante tutto questo: la roccia sotto terra si scrive a sezioni intere e la mappa delle altezze si calcola mentre si scrive. Misurato senza il gioco, un chunk di Erice passa da 11,3 a 6,3 millesimi di secondo, e più di metà di quel che resta è un costo delle sole prove ([docs/PERFORMANCE.md](docs/PERFORMANCE.md)).
+- Sotto il cofano: `world/gen/interior` (piante pure: `Plot`, `Stairs`, `Layout`, `Interior`, `Furnisher`, `Homes`, `Shops`, `Chiesa`), `House` e `Houses`, `OurPlaces`, `world/signals/Premises` (i posti di chi lavora e di chi compra), `Seating` nei residenti; `ArrediInterni` registra i pezzi da `arredi/interni.json`, scritto da `tools/arredi_interni.py` e `tools/sync_arredi.py`.
+- Verificato senza il gioco con `InteriorsTest` e `PremisesTest` (numeri in [docs/TESTING.md](docs/TESTING.md)). **Nel gioco non è ancora stato visto**: i passi dell'autotest sono scritti, da eseguire.
+
+- **Le volte** (IN-05): negli androni dei palazzi e nelle stanze del piano nobile il soffitto nasce da una cornice sul muro e si incurva, a botte lungo un andito, a padiglione in una stanza; il pezzo, con i suoi angoli, è fatto in Blockbench (`Volte`, 609 lotti del centro).
+- **Il soppalco** (IN-07): nelle botteghe alte cinque metri o più, un palco di tavole lungo il muro più lontano dalla porta, con la ringhiera, le scatole e le casse del mestiere e una scaletta dove c'è posto (`Soppalco`, 125 botteghe).
+
+### Orientarsi: guida, mappa, navigatore (NC-11, NC-12, NC-13, NC-96)
+- **Guida**, la nuova app del telefono: le 55 mete dell'Atlante (da Ligny a Erice, due righe ciascuna con la fonte), i negozi aperti adesso con gli orari, dove mangiare, salute, uffici, fermate, dove dormire, i preferiti. La ricerca perdona gli accenti e gli errori e trova anche «Torrearsa 12». In cima, **oggi in città**: il mercato, il concerto, la mostra, il cantiere, con l'orario e la distanza.
+- **Mappa** del telefono rifatta: si trascina, si ingrandisce con la rotella, mostra i nomi delle vie e delle piazze, e un tocco dice che cosa c'è in quel punto.
+- **Navigatore** con i nomi veri: «tra 30 m gira a destra in Via Torrearsa», in italiano, inglese e siciliano. Segue le strade vere, attraversa le piazze, ricalcola se ti allontani; chi guida riceve le carreggiate e i sensi unici. Lo usano anche gli incarichi, la Memoria e la Storia.
+- **Minimappa** tonda nell'angolo, disegnata dai dati della città e non dai blocchi: tasto **M** per avvicinare, allontanare, nascondere.
+- Corretto: nelle app Taxi, Immobiliare e Comune i pulsanti non rispondevano al mouse; Esc e Backspace nel telefono usavano i codici vecchi.
+
+### La città vive da sola (NC-15, NC-16)
+- **Le finestre si accendono la sera**, famiglia per famiglia: chi lavora all'alba spegne presto, i pescatori accendono alle quattro, i ragazzi fanno tardi; se chi abita lì è nel censimento, la luce dice se è davvero in casa. Dalla strada si vedono i vetri accesi e le fessure delle persiane.
+- Saracinesche, persiane e panni si muovono con le ore, la controra, la pioggia e il maestrale.
+- **Sedie davanti alla porta** nelle sere d'estate: nei vicoli del centro gli anziani del censimento portano fuori una sedia e ci si siedono con i vicini, «a pigghiari u friscu».
+- **Cassette del pesce vuote** sulle banchine e intorno all'ex Mercato del Pesce, quando il mercato è finito.
+
+### Mercato, fiere ed eventi del giorno (NC-17, NC-19)
+- **Il mercato del giovedì** in piazzale Ilio, dov'è dal 1993: 64 bancarelle in due corsie, ognuna con il suo ombrellone, dalle 6:30 alle 13:30. Si montano una alla volta all'alba e spariscono dopo l'una. Dietro ogni banco c'è un commerciante del censimento, sempre lo stesso; chi non lavora viene a fare la spesa e passa da un banco all'altro. Si compra parlando con chi vende, e ogni banco grida la sua merce.
+- **Calia e simenza** lungo il Corso per Sant'Alberto e davanti all'Annunziata per la Madonna; **mercatino di Natale** in Piazza Vittorio Emanuele, venti casette intorno a un abete con le luci.
+- **Undici merci nuove**: calia e simenza, olive condite, pecorino col pepe, torrone, fichi d'India, aglio rosso di Nubia, sale marino, il pupo, la strummula, il pallone e la **coffa**, la borsa di palma nana che contiene davvero la spesa. Anche i negozi di abiti, scarpe, ferramenta, alimentari, regali, fiori, libri e le edicole ora vendono.
+- **Eventi del giorno**, uguali in tutti i mondi e annunciati dalla Gazzetta:
+  - *sciopero degli autobus*: corse solo nelle fasce garantite, taxi più cari, autisti al bar;
+  - *lavori in via Fardella*: transenne, coni, cumuli di terra, cinque operai; un tratto di carreggiata chiuso, e traffico, autobus, taxi e navigatore fanno il giro;
+  - *concerto in piazza*: il palco sorge nel pomeriggio, dalle 21 quattro musicisti suonano una tarantella scritta per il gioco e la gente ascolta in piedi;
+  - *nave da crociera*: una novantina di visitatori a gruppi nel centro storico (la nave vera arriverà con la fase 9);
+  - *mostra al Museo Pepoli*: tappeto rosso e inaugurazione.
+- Ciò che si monta in strada va su solo dove c'è posto davvero, e quando scende toglie solo i propri blocchi rimasti intatti; è scritto nel salvataggio, quindi si smonta anche dopo un riavvio.
+- Con il maestrale anche gli aliscafi restano fermi, dice la Gazzetta.
+
+### Chi racconta i luoghi (NC-18)
+- In sei posti (Museo del Sale, Torre di Ligny, ex Mercato del Pesce, porto, Museo Pepoli, via Garibaldi) di giorno c'è un cittadino che racconta: fa una domanda con tre risposte, spiega il perché e lascia in chat **la fonte**, da aprire nel browser. La prima risposta giusta del giorno vale una piccola cosa; una volta al giorno propone anche uno scambio.
+- Trenta domande, ognuna riletta sulla sua fonte. Nessuna sulla fede, nessuna sulle vittime.
+
+### Ognuno sta in un posto solo; chi viene da fuori (NC-22, NC-23)
+- I cittadini fuori vista non saltano più da un luogo all'altro: camminano lungo le strade vere, e si possono incontrare a metà strada. Chiedendo «Dov'è Vita?» a un parente o a un amico si riceve una risposta vera; `/trapani npc dove <nome>` per gli amministratori.
+- **Visitatori** che non vivono qui e non vengono salvati: crocieristi per un giorno, turisti che restano qualche notte e arrivano dalla stazione **con la valigia**, studenti e impiegati dei paesi vicini che la sera tornano a casa. Parlano la loro lingua, con i sottotitoli.
+
+### Calendario reale e server dedicato (NC-20, NC-14)
+- `events.realHolyWeek`: su un server i Misteri possono uscire nel **vero Venerdì Santo**, secondo la data di Trapani, con la Settimana Santa nei giorni prima. Senza l'opzione resta il ciclo di 28 giorni. `/trapani calendario` dice che giorno è.
+- `server.trapaniIsTheWorld`: su un server dedicato Trapani diventa l'unico mondo. Si nasce davanti alla porta di casa dei propri genitori, chi muore torna lì, e solo gli amministratori escono. Scritto ma **mai avviato**: il server dedicato chiede l'accettazione dell'EULA.
+
+### Il Palasport, le edicole, le recinzioni
+- **Il PalaIlio com'è**: il tamburo di cemento a vista, i dodici piloni bianchi con i tiranti, il tetto verde con il lucernario, le pensiline, le torri delle scale; dentro, le gradinate con 2.200 seggiolini e il campo da basket con i canestri. Prima era un condominio con i balconi. Il piazzale intorno è di asfalto e non più un prato.
+- Quattro **edicole** e il **chiosco della granita** sotto le Mura, dove OpenStreetMap li segna; ci lavora chi ci lavora nel censimento.
+- Le **recinzioni di ferro** di tutta la città sono continue: prima, sui tratti storti, restavano pali sciolti.
+- Modelli nuovi in Blockbench: le bancarelle e gli ombrelloni, il banchetto di calia, edicola, chiosco, casetta di Natale, palco con tralicci, fari e casse, transenne, coni, cartello e cumuli del cantiere, canestro, seggiolini, valigie.
+- Immagini in `reports/citta`.
+
+### Insegne, cartelli e arredo delle strade (fase 15, E-07, E-10…E-19, E-28…E-43)
+- **Ogni negozio ha la sua insegna.** 634 botteghe su 717 hanno un'insegna propria, lunga quanto il loro fronte: cassonetto luminoso nella città nuova (sei colori), tavola di legno dipinta con le lampade nel centro storico (quattro colori). Il nome è scritto con un carattere vero, non con quello di Minecraft. I cassonetti si accendono al tramonto e si spengono poco dopo la chiusura. In più 203 insegne a bandiera (la T dei tabacchi, la croce, il gelato, l'albergo…: quindici disegni, nessun marchio).
+- **Vie e numeri.** 6.775 targhe di marmo con il nome della via agli angoli, 25.360 numeri civici accanto alle porte, 49 targhe dei monumenti, zerbini davanti agli usci e palme in vaso agli alberghi. Sono spariti i cartelli di legno di Minecraft che facevano tutto questo prima.
+- **Il citofono risponde** («Cu è?»): suonando a una delle 7.164 pulsantiere risponde una delle famiglie del censimento che abitano lì, se in casa c'è qualcuno sveglio. Un amico dice di salire, un bambino chiama la mamma, di controra ti mandano a dormire. Diciotto battute in siciliano con la traduzione.
+- **Segnaletica stradale** (sedici cartelli dal Codice della strada): senso unico e divieto d'accesso ai due capi dei sensi unici, attraversamenti, aree pedonali con i paletti, parcheggi, scuole, tornanti; e quelli che OpenStreetMap ha visto davvero (stop, precedenze, limiti, inizio e fine dei centri abitati, pietre miliari, passaggi a livello). Ogni cartello sta sul marciapiede, alla destra di chi deve leggerlo: 1.120 su 1.137 nella prova.
+- **Semafori e fermate nuovi.** I 29 semafori reali hanno palo, lanterna con le visiere e lanterna per i pedoni, e fermano solo chi va verso l'incrocio (prima anche chi ne usciva). Le paline delle 85 fermate hanno il numero delle linee vere.
+- **Quello che sta per strada**: fontanelle (con «acqua a turni», un giorno sì e uno no, dove la mappa lo dice), cassette per le lettere, cestini, rastrelliere, cassonetti, parchimetri, colonnine per ricaricare l'auto e di soccorso, defibrillatori, bacheche, edicole votive senza immagine sacra, una meridiana, giochi per bambini (altalena, scivolo, un tonno a molla). La sera i **mastelli** della raccolta differenziata davanti alle porte, ritirati al mattino: il calendario dei colori è un'ipotesi nostra, il Comune parla solo di cinque contenitori.
+- Le **fioriere** di tufo con gli oleandri lungo le vie e agli angoli delle piazze pedonali; la panchina reale sulle Mura di Tramontana è di arenaria.
+- Quattro caratteri liberi (Cinzel, Bebas Neue, Lobster Two, Titillium Web: licenza SIL OFL, nel jar con i loro testi e citati in `NOTICE`). Si può scrivere sulle insegne e sulle targhe: si dà un nome al pezzo con l'incudine e si posa.
+- Il formato dei dati della città passa alla versione 6 con 289 oggetti di strada presi da OpenStreetMap. Trentasette modelli nuovi in Blockbench (`tools/gen_strada.py`), 1.289 file di modelli in tutto.
+
+### Il Lungomare Dante Alighieri com'è
+- Confrontato con le foto vere, il nostro lungomare era sbagliato: una stradina e un prato in pendenza fino al mare. Ora è come nelle foto: **carreggiata larga** da 9,6 a 12,7 metri, **marciapiede di mattonelle rosso scuro**, **balaustra** di pilastrini chiari con due tubi lunga 1.209 metri, e sotto il muro i **massi**, alcuni dei quali cubi di cemento, oppure la spiaggia. I lampioni sono i pali d'acciaio alti, sul lato delle case.
+- La regola vale per ogni muro di sostegno che tiene una strada sul mare (`Lungomare`); la larghezza la calcola l'importer dalla distanza dal muro.
+- I frangiflutti, dove la sabbia li ha raggiunti, sono mucchi di massi e non più una striscia di piastrelle.
+
+### Strade, piazze e palazzi confrontati con le foto (TF-11, TF-13, TF-19, ST-05, ST-06, ST-08, ST-09)
+Una quarantina di foto geolocalizzate di Wikimedia Commons, guardate e mai copiate, accanto alla stessa vista della città generata: ciò che non tornava è stato rifatto. Le viste sono in `reports/strade`; in gioco non è ancora stato provato.
+- **I marciapiedi sono rialzati.** In tutta la città la carreggiata sta dodici centimetri più in basso dei marciapiedi, con il suo cordolo; dove una via sale non fa più un gradone ma una rampa a pezzi di venticinque centimetri; dove le case stanno sulla strada resta lungo i muri la striscia di pietra del centro storico.
+- **Via Fardella** è il viale che è: due carreggiate, l'aiuola di terra con il bordo, i ficus potati piatti che si toccano, i lampioni neri a pastorale, le strisce blu, i paletti neri agli attraversamenti, i semafori gialli, anche a sbraccio sopra le vie larghe. Altri quattordici viali a doppia carreggiata hanno la larghezza giusta.
+- **La segnaletica è vernice**, sottile e dritta qualunque sia la direzione della via: tratteggio, stalli bianchi e blu, strisce pedonali, linee d'arresto, consumata dove passano le ruote; lungo il porto gli attraversamenti sono bianchi e rossi. Nell'asfalto ci sono tombini, caditoie e rattoppi. Le auto in sosta stanno dentro gli stalli.
+- **Le palme** non sono più cubi di foglie su un tronco largo un metro: quattro modelli con le fronde che salgono, si piegano e pendono (dattero, Canarie, Washingtonia, palma nana), fino a otto metri di chioma, su tronchi sottili. I ficus delle piazze crescono tondi; gli alberi nel lastricato hanno la loro formella di terra.
+- **Niente più prati dove non ce ne sono mai stati**: le banchine del porto, che la mappa lasciava senza un uso e venivano d'erba, hanno le lastre chiare sull'orlo e l'asfalto dietro; il centro storico è lastricato da mare a mare; intorno ai condomini ci sono i cortili di cemento. Siepi basse di pittosforo, potate, intorno alle aiuole.
+- **Luoghi rifatti o nuovi**, sul contorno vero: la **stazione** con i suoi undici archi e l'orologio che segna l'ora del mondo; **Piazza Garibaldi** con il generale in poncho sul piedistallo di marmo, il leone di bronzo e il **Grand Hotel** con i balconi di pietra sotto i timpani a conchiglia; il **Palazzo del Governo**, bugnato sotto e mattoni rossi tra le lesene; la **Casina delle Palme** con il belvedere; la fontana di **Piazza Lucatelli** con la sirena; il **terminal dei traghetti** tutto vetri; le cinque **Vele** bianche; i giardini di Viale Regina Elena.
+- **Le luci di ogni luogo**: torri faro lungo Via Ammiraglio Staiti, candelabri a cinque lanterne su Viale Regina Elena, lanterne col braccio di ferro battuto sui muri del Corso, di Via Garibaldi e di Via Torrearsa, dove nessuna foto mostra un palo. Fioriere tonde di pietra nel centro storico.
+- Dove il Corso incontra una via con le auto è il suo lastricato che continua, non l'asfalto.
+- Case che le foto mostrano diverse da come le voleva il calcolo: epoca e colore giusti (`CaseViste`).
+
+### I palazzi delle foto: Questura, Dogana, Via Garibaldi (TF-19)
+- Dieci luoghi rifatti a mano dalle fotografie di Wikimedia Commons (guardate, mai copiate) e dalle altezze del laser, con sessanta pezzi nuovi in Blockbench che sono anche muro:
+  - la **Questura** di Piazza Vittorio Veneto: la torre di 30 metri per 28 fra i pilastri di cemento, il travertino rosato, le finestre strette di vetro bronzo, la loggia in cima, l'ala bassa con il banco di chi è di guardia e gli uffici;
+  - la **Dogana**: archi con le grate nel bugnato, mattoni rossi fra le lesene, il nome e gli stemmi sopra il corpo centrale;
+  - **Palazzo Lucatelli** sulla sua piazza: le finestre barocche di tufa nell'intonaco bianco, il portale con le quattro colonne grigie, la doppia scalinata dietro il parapetto;
+  - il **palazzo chiaro** d'angolo su Viale Regina Elena e la vecchia **stazione marittima**, con la biglietteria e le panche;
+  - in Via Garibaldi il **palazzo delle trifore** (il portale sotto l'arco dentato, sedici finestre a tre luci, la sala con gli sportelli), **Palazzo Milo** (la maschera nella chiave dell'arco, il balcone panciuto, lo stemma nel timpano spezzato; dentro, la biblioteca e il museo della stampa, che ci sono davvero) e **Palazzo Riccio di Morana** (le regine scolpite fra le lesene, il timpano con le figure distese, le statue sul tetto, gli uffici della provincia);
+  - l'**arco del Vescovado** su Via Giovanni XXIII, con la sua loggia: la via ci passa sotto;
+  - una casa di **Via Ammiraglio Staiti**, metà ocra e metà paglierino, con la torretta sul tetto e le tende rosse.
+- La via Garibaldi va due blocchi in lunghezza per ogni blocco di traverso: ogni gradino della facciata è largo quanto una finestra, e ogni pezzo chiude anche il suo fianco (`PalazzoObliquo`).
+- Chi lavora in quei palazzi ha il suo posto: sportelli, scrivanie, banco della biblioteca (`Mobilia`); `PremisesTest` controlla ogni posto anche negli edifici disegnati a mano.
+- Tre materiali nuovi: mattoni rossi a vista, travertino rosato, intonaco ocra a fasce.
+
+### La spiaggia d'estate (E-59…E-63)
+- La **sabbia arriva all'acqua**: tra il contorno delle spiagge di OpenStreetMap e il mare restava una striscia di terra ed erba con uno scalino. Ora la sabbia bagnata è a livello del mare e il fondo scende piano, come a San Giuliano.
+- Dal decimo al ventesimo giorno del ciclo (giugno-settembre) **sei lidi** mettono file di ombrelloni con due lettini, cabine, passerella fino all'acqua, doccia, torretta del bagnino con il pattino rosso; la mattina si aprono, la sera si chiudono. Sulla spiaggia libera ognuno porta il suo ombrellone, il telo e i castelli di sabbia, e se li riporta a casa. Con il maestrale la bandiera è rossa e gli ombrelloni restano chiusi.
+- I cinque casotti che la mappa ha sulla sabbia di San Giuliano sono chioschi di tavole con il bancone e la terrazza di canne.
+- La gente va al mare: bagnini, famiglie, ragazzi (le scuole sono chiuse), una comitiva di turisti su due. Nomi, colori e forma dei lidi sono inventati, non sono quelli di nessuno stabilimento vero.
+
+### I fenicotteri delle saline e i gabbiani del porto (E-70)
+- **Fenicotteri** alti un metro e mezzo, fatti in Blockbench con collo snodato in quattro pezzi e sette animazioni: setacciano l'acqua a testa in giù, stanno su una zampa, dormono con la testa tra le penne, allungano il collo quando arriva qualcuno. I giovani dell'anno sono ancora grigi.
+- Ce ne sono **quanti ne contano i naturalisti** in quel mese: la checklist della riserva (Surdo, 2018) dà i massimi di ogni mese, da 1.600 in agosto a 220 in aprile; dalla primavera del 2026 sono rimasti in più di seicento e hanno nidificato per la prima volta. Gli stormi cambiano vasca ogni giorno, lontano dagli argini. Dove nidificano la riserva non lo dice, e la mod nemmeno.
+- **Si guardano da lontano.** Chi si avvicina li fa camminare via; chi si avvicina troppo li fa alzare in volo, uno dopo l'altro, e lo stormo fa un giro largo e scende in un'altra vasca. Accovacciati ci si può avvicinare di più. Non si possono né colpire né prendere.
+- **Gabbiani reali** sul porto, al mercato del pesce, a Ligny, sulle Mura, alla Colombaia, a San Giuliano e alle saline: girano in cerchio sul vento, scendono sui tetti, sulle banchine e sull'acqua, gridano. Al ritorno dei pescherecci sono di più, al tramonto se ne vanno. Il verso è una registrazione di pubblico dominio del National Park Service americano (un gabbiano occidentale, specie vicina).
+- **Le vasche hanno l'acqua alta quaranta centimetri**, com'è dal vero, e non più un metro: il fondo è una mezza lastra di fango grigio nelle fredde, rosato nelle calde, di sale nelle caselle. Ci si cammina dentro.
+- Configurazione: sezione `fauna` (acceso o spento, quanti fenicotteri e quanti gabbiani al massimo). Per gli operatori `/trapani personaggio fenicotteri` porta all'argine davanti allo stormo più vicino.
+
+### I monumenti alla loro altezza
+- Confrontate con il laser le piante dei monumenti e corrette dodici: la torre della Giudecca (da 18 a 12 m), Palazzo Senatorio (terrazza a 20 m), Palazzo D'Alì (22), le Poste (17, erano 21), la Torre dell'Orologio (22, era 26), San Francesco (navata 19, cupola 39), l'Annunziata (navata 25, campanile 43), San Pietro (18 e 30), Santa Maria di Gesù (da 11 a 17, 22 al timpano), il campanile di San Domenico (20), il Collegio (30), la Colombaia (32 al torrino). Cattedrale, Purgatorio e Sant'Agostino erano già giuste.
+- **Le Mura misurate** (TF-20): la passeggiata parte dalla piazza a 4,1 m, sta a 6,5 lungo le mura e arriva a 8,1 al Bastione Conca; il muro tra i due bastioni è alto da 8,7 a 10,4 m. Il **terrapieno** dietro il muro, che il vecchio modello del terreno lisciava via, sta ora a otto-dieci metri sul mare; le terrazze dei bastioni Conca e Imperiale a 10 e a 13 m, e l'Imperiale ha il piazzale da cui parte la sua gradinata.
+
+### Il selciato e la luce del centro pedonale (TF-11, TF-12)
+- **Sette pavimentazioni di Trapani** disegnate pixel per pixel (`tools/gen_selciato_textures.py`), al posto dell'andesite levigata a quadrotti di un metro, del cemento grigio uniforme e della pietra liscia:
+  - le **lastre grigie** sfalsate del Corso, di Via Torrearsa e delle piazze (OSM `paving_stones`);
+  - le **basole** di Via Garibaldi e dei vicoli (OSM `sett`), dritte o, in un vicolo su tre, in diagonale come in Via Botteghelle;
+  - i **ciottoli** delle gradinate;
+  - i **riquadri di Erice**, lastre chiare incorniciate da fasce di ciottoli scuri, nelle vie del borgo sopra i 400 m;
+  - l'**asfalto** con la sua grana sulle carreggiate della città nuova;
+  - le lastre chiare dei **marciapiedi** della città nuova.
+- Ogni pavimentazione ha la sua mezza lastra per i gradini delle strade; le strisce pedonali restano sull'asfalto nuovo.
+- Lungo le carreggiate il **cordolo** di granito grigio (un blocco nuovo), poi il marciapiede; in città il lastricato arriva fino alle facciate e copre gli spartitraffico, dove le prime città avevano strisce d'erba. Nomi in italiano, inglese e siciliano.
+- **Luce del centro pedonale**: lampioni di ghisa sul bordo del selciato delle vie pedonali larghe del centro storico (il Corso, Via Garibaldi, Via Torrearsa), circa ogni venti blocchi per lato e mai davanti a una porta; lanterne di ferro sui muri dei vicoli, a tre blocchi dal selciato, circa ogni nove case, mai sugli angoli né sopra le porte.
+- Le strade pedonali hanno anche loro la **banchina**: fino a 2,6 m dal bordo il terreno libero prende la quota della via, come i marciapiedi delle carreggiate. Nei vicoli ripidi di Erice le facciate stanno un po' indietro rispetto alla via stretta di OSM, e così le porte restano in piano con la strada.
+- I posti auto accettano la mezza lastra di un gradino: l'auto ci poggia sopra.
+
+### Botteghe, saracinesche e cornicioni (TF-5, TF-10)
+- **Le botteghe al piano terra**: ogni lotto la cui porta è la più vicina a un'attività di OpenStreetMap del suo edificio (un negozio, un bar, una farmacia, con la stessa regola che appende le insegne) ha il piano terra a vetrine, il bancone dentro e, davanti a ogni vetrina, la **saracinesca** zincata fatta in Blockbench: alzata nella bottega aperta, abbassata in una bottega su otto. Prima le vetrine c'erano in 10 edifici su 5.306. Mai accanto alla porta, dove il comitato attacca il suo adesivo.
+- **I portoni** dei palazzi del centro storico (TF-5): nei palazzi larghi almeno sei blocchi, da tre piani in su, l'ingresso è il portone di noce a sei bugne fatto in Blockbench, due blocchi per tre, aperto con le ante girate verso l'androne; cittadini e passanti ci passano, il giocatore lo chiude e lo riapre con il tasto destro.
+- **I cornicioni** dei palazzi del centro storico: alla linea del tetto, lungo tutta la facciata, una modanatura di pietra con i dentelli che sporge sulla strada e gira sugli angoli.
+
+### Il verde vero: gli alberi di OpenStreetMap con la loro specie (TF-13)
+- I dati della città hanno una versione nuova del formato (4), che legge ancora la 2 e la 3, con **1.213 alberi**: i 536 alberi singoli di OSM e un albero ogni 7 m dei 110 filari della regione, ciascuno con la specie, il genere o il tipo di foglia che OSM gli dà. L'import rifatto dall'estratto locale cambia solo questo: edifici, strade e luoghi sono identici, e gli indici salvati nei mondi restano validi.
+- Ogni specie ha la sua forma, costruita blocco per blocco dal piede del tronco, intera anche sul pendio:
+  - le **eritrine** dei viali (265), chioma larga e rada con i grappoli rossi;
+  - il **grande ficus** dei parchi (come quelli della Villa Margherita), con il tronco doppio, i contrafforti, i rami quasi orizzontali, la cupola vastissima e le radici aeree che in parte scendono fino a terra come colonne;
+  - i ficus dei filari (le file di alberi senza specie sono ficus microcarpa, l'albero dei viali di Trapani);
+  - le **Washingtonia** alte e sottili con il gonnellino di foglie secche;
+  - le **palme delle Canarie** e da dattero, con le fronde ad arco;
+  - gli **olivi** dal tronco contorto, i **pini** a ombrello un po' inclinati, gli oleandri fioriti, le araucarie a palchi, i cipressi, gli agrumi.
+- Otto foglie nuove disegnate pixel per pixel (`tools/gen_verde_textures.py`) con i loro colori, senza la tinta del bioma: eritrina fiorita, ficus, olivo argentato, fronde di palma verdi e secche, oleandro rosa, aghi di pino, agrumi con i frutti. Le foglie posate dal generatore non seccano mai. Nomi in italiano, inglese e siciliano.
+- Gli alberi dei parchi, dei giardini, degli orti, dei boschi e dei cimiteri, dove OSM non ne mappa, prendono le specie di Trapani: eritrine, ficus, palme e oleandri nei giardini, olivi e agrumi negli orti, pini nei boschi di Erice, cipressi nei cimiteri. Spariscono le querce e le «palme» di legno della giungla, e accanto a un albero mappato il parco non ne aggiunge un altro.
+- Un albero mappato sulla carreggiata non viene piantato: la strada resta libera.
+- L'erba di Trapani è quella dell'estate siciliana: un verde oliva secco al posto del verde brillante, su prati, parchi e fianchi del monte (il colore dell'erba e delle foglie nel bioma della città).
+- Test: `TreeKindTest` (le specie riconosciute dal latino e dall'italiano, anche scritte male; l'oleandro non è un olivo), `BundledCityDataTest` (più di mille alberi, almeno cento eritrine e dieci palme), `VerdeAssetsTest` (file delle foglie, chiome con i vuoti e senza pixel mezzi trasparenti), `CityDataIOTest` (gli alberi nel formato 4). L'autotest trova il grande ficus di un parco, controlla il tronco e la chioma, gli alberi di OSM in piedi intorno, e lo fotografa.
+
+### I capi e le figure di Trapani (fase 15, P-01…P-34, A-01…A-28, NC-31, NC-32)
+Tutto scritto e provato senza il gioco, con le anteprime; da guardare in partita alla prossima esecuzione dell'autotest.
+- **Gli undici capi inventati.** Compare Saro Ventilatore, Don Ninnì Bustarella e Donna Concetta Cannolo hanno un modello proprio in Blockbench come Zu Gerlando (`tools/gen_capi.py`, animazioni comprese); i sette della provincia hanno il corpo dei cittadini, un vestito loro e l'oggetto che li tradisce (`tools/gen_capi_provincia.py`): la cazzuola d'oro, il modellino di pala, il baule con il doppio fondo, i due timbri, il martelletto, le cuffie antirumore, il trolley che non si apre. Passeggiano ognuno nelle sue vie, uno alla volta e solo vicino a un giocatore; mai accanto a chiese, scuole e luoghi della memoria; non si salvano con il mondo; in modalità scuola non compaiono.
+- **Le scene dei capi.** La riunione delle famiglie al tavolino sul lungomare, l'undicesimo giorno del ciclo e nella missione della tregua, con dieci battute; il capo della provincia accanto all'auto del messaggio; il saluto del capo alla fine della carriera.
+- **Duemila cittadini tutti diversi.** Il corpo è un modello nuovo in Blockbench (nasi, capigliature, pancia, gonna, borse, 49 gesti: `tools/gen_cittadino.py`) e l'aspetto si compone strato per strato: venti visi, capelli, barbe, 63 capi d'abbigliamento, 40 divise e abiti da lavoro (`tools/gen_aspetti.py`, `tools/sarto.py`, `Aspetto`). Si cambiano secondo la stagione, il mestiere e quello che fanno; il ritratto nel dialogo è il loro.
+- **Cose in mano e gesti.** 53 oggetti in Blockbench (`tools/gen_accessori.py`) e regole pure per chi li porta (`Abitudini`): il barista batte il filtro, il pescatore rammenda, il pensionato sbatte la carta, il turista fotografa, lo studente guarda il telefono. Chi parla accompagna le parole con il gesto giusto (`Mimica`), e due che chiacchierano si girano l'uno verso l'altro. Dietro un banco delle fiere si offre il cono di calia o si abbannia.
+- **Al loro posto, alla loro ora** (`personaggi/vita`): il vigile ai quattro incroci senza semaforo, con il fischietto e la paletta, e il traffico gli obbedisce; i pescatori che rammendano sulla banchina; la raccolta del sale d'estate con i cesti in spalla; il parroco sul sagrato; la banda di sette elementi e i portatori in abito scuro nelle processioni; i volontari in maglietta ai beni confiscati; due persone allo Sportello Antiracket, che spiegano come funziona.
+- **La signora del panaru.** Si affaccia al balcone, chiama chi passa e cala il cesto con il biglietto: le si porta quello che chiede, il cesto risale, e scende una cosa buona. Su sessanta signore del censimento provate, cinquantacinque hanno un balcone adatto.
+- **L'ambulante con il motocarro.** Le mattine tranquille gira a passo d'uomo per le strade secondarie gridando all'altoparlante; si ferma sotto il balcone di chi cala il panaru o vicino a chi vuole comprare, apre l'ombrellone e vende la frutta.
+- **Il maresciallo Lo Cascio** non è più soltanto una voce al telefono: sta alla sua scrivania della Compagnia in orario d'ufficio, riceve il rapporto del primo turno, dà i casi a chi glieli chiede, offre il caffè a chi ne chiude uno e non rilascia dichiarazioni alla stampa.
+- **Aggiunta, dal lavoro sul censimento:** vigili urbani non ce n'erano, e polizia e carabinieri erano divisi a metà in ogni sede, Finanza e Capitaneria comprese. Ora ogni corpo sta nella sua (`Profession.corps`), con la Guardia Costiera come mestiere nuovo; nessuno fa il medico o il magistrato a vent'anni. I mondi già salvati si correggono da soli alla prima apertura (`Ruoli`, censimento versione 2), senza cambiare chi il giocatore conosce già.
+- Comandi nuovi per gli operatori: `/trapani personaggio <nome>|riunione`, `/trapani panaru`, `/trapani ambulante`.
+
+### La Gazzetta della Falce con le fotografie
+- Trentadue fotografie dei nostri personaggi in posa nella nostra città, scattate senza il gioco e stampate a puntini come in un giornale di provincia (`tools/gen_foto_gazzetta.py`): stanno sopra le notizie dell'app del telefono.
+- **Il giornale si legge**: chi tiene in mano una copia e la usa apre la prima pagina del giorno, con testata, fotografia, titolo e le altre notizie in due colonne.
+- **I finali finiscono in prima pagina**: pochi secondi dopo la scelta al bivio, la Gazzetta racconta com'è andata. I capi hanno la foto solo con le loro organizzazioni e mai in modalità scuola; la Giornata della memoria non ha foto in posa.
+
+### I veicoli rifatti in Blockbench
+- Motorino, utilitaria, motocarro e autobus erano scatole a tinta unita: ora sono modelli veri (`tools/gen_veicoli.py`, progetti in `art/blockbench/veicoli`), con fari, frecce, specchi, targhe senza scritta, tergicristalli, ruote tonde che girano, sedili, cruscotto e volante. Restano generici, senza marchi.
+- I finestrini sono di vetro trasparente: da fuori si vede chi guida, e **da dentro, in prima persona, si vedono il cruscotto, i montanti e la strada** invece del vuoto di prima. Sull'autobus si vedono i sedili, i pali gialli e le porte.
+- **I fari si accendono** la sera, di notte e con la pioggia sui veicoli che camminano.
+- Il motociclista ha il casco.
+
+### Gli arredi si usano (fase 15, I-01…I-92, E-09…E-68, NC-58)
+Scritto e provato senza il gioco; da guardare nel gioco. La guida è [docs/USI.md](docs/USI.md).
+- **Un clic sulla cosa fa la cosa.** Il bancone apre il listino di chi vende, la macchina del caffè il caffè, la palina gli orari, il lavandino l'acqua. Feature nuova `usi`, l'ultima in ordine.
+- **Al circolo si gioca**: briscola e scopa con il mazzo siciliano disegnato pixel per pixel, contro chi è seduto al tavolo; il biliardo a cinque birilli, ai 30, con le sponde e gli urti veri. Per la gloria: nessuna posta. La classifica è sulla bacheca.
+- **Il cùscusu si incoccia**: la mano gira nella mafaradda, l'acqua si spruzza con la punta delle dita, la semola diventa cocci, o grumi. Poi cuscusiera e pesce. In trattoria e dagli amici c'è chi insegna.
+- **Si cucina in casa**: quaderno di cucina sui fornelli con sei ricette (busiate al pesto, pane cunzato, rianata, cassatelle, cannoli, moka) e otto ingredienti nuovi: semola, busiate, pomodori pizzutelli, mandorle, ricotta, caffè macinato, basilico, cùscusu incocciato. In trattoria il piatto arriva al tavolo.
+- **Bacheche** con quaranta avvisi scritti per otto tipi di luogo, il programma della settimana in testa; **paline** con i minuti all'arrivo, veri quando l'autobus è in strada; **sportelli** con il numeretto; **bancomat**; farmacia, barbiere, caserma, lavagna delle indagini.
+- **Per strada**: i cestini e i colori della differenziata, il basilico da cogliere, la posta, le barche da ormeggiare alla bitta, la paratoia delle saline che si alza (secondo modello in Blockbench).
+- **La casa è una casa**: armadi, credenze, comò, dispensa e frigorifero tengono le cose; sul letto si dorme di notte e si fa la pennichella nella controra. In albergo, € 45 a notte.
+
+- **Le vetrine con la merce vera**: dietro il vetro dei negozi dove si compra ci sono gli articoli in vendita, due ripiani per vetrina, con il cartellino del prezzo; quando la scorta cala se ne vedono di meno, quando finisce resta scritto «esaurito», la mattina dopo tornano. Il generatore scrive su ogni vetrina di chi è (`VetrinaEntity`), il client chiede al server che cosa c'è (`Vetrine`, `Merce`) e lo disegna (`VetrinaRenderer`). I mondi già visitati tengono le vetrine di prima.
+- **Le cose in mano sono vere** (NC-101): cannolo, arancina, granite, cùscusu, coffa, pupo, stròmmula, pacco, pizzino, telefono, chiavi e gli altri cibi, trentacinque oggetti rifatti in Blockbench (`tools/gen_oggetti.py`). Nell'inventario resta l'icona piatta; in mano, per terra, nelle cornici e nelle vetrine c'è la cosa. Chi tiene in mano un oggetto ne vede il davanti, anche degli accessori.
+- **La guantiera in dono** (I-13): si compra in pasticceria e al bar, e si può portare a chiunque con cui si parla, una volta al giorno; vale di più la domenica, nelle feste e il giorno dell'onomastico. Chi riceve di domenica mette su il caffè. Vale anche per il pranzo dalla mamma.
+
+### Il bene confiscato cambia stanze (I-88…I-90)
+- Quando il progetto apre, il piano terra dell'immobile viene tagliato e arredato di nuovo per il suo uso: banchi e lavagna per il **doposcuola**, scaffali e tavoli per la **biblioteca**, biliardo e divano per il **centro giovanile**, tavoli da gioco e poltrone per il **centro anziani**, il tavolo d'ascolto per lo **sportello antiracket**, banco e scaffali per la **cooperativa**. Facciate, porte e scale restano le stesse; ciò che un giocatore ci ha costruito resta dov'è.
+- Ci va la gente del quartiere, presa dal censimento: i bambini a fare i compiti il pomeriggio, gli anziani a carte. Ci lavorano in due, sempre gli stessi; la cooperativa vende ciò che danno le terre confiscate.
+- La Procura sceglie immobili con almeno 75 metri quadrati a piano terra.
+- Provato su 29 immobili veri per ognuno dei sei usi (`RestituitiTest`): ci sono sempre chi ci lavora e un posto per lui; tra il 69% e il 100% hanno tutto ciò che il loro uso chiede, gli altri sono troppo piccoli per i banchi di scuola.
+
+- **La targa di marmo** (I-90): quando il bene apre, accanto alla porta c'è una targa di marmo in cornice d'ottone al posto del cartello di legno: «BENE CONFISCATO, restituito alla collettività», l'uso, la legge 109 del 1996. Nei mondi già cominciati sostituisce il cartello la prima volta che si passa di lì.
+
+### Zu Gerlando Coppolone, il primo personaggio fatto in Blockbench
+- Nuova feature `personaggi` per i personaggi con un modello loro. Il primo è **Zu Gerlando Coppolone**, la caricatura inventata del capo della Fratellanza della Coppola Storta: basso e largo, testa grossa, pancia tonda nel gilet abbottonato, abito di fustagno, scarpe troppo lucide, catena dell'orologio, baffi grigi, stuzzicadenti e la coppola gigante storta di 25° con la fascia rossa e la spilla d'oro, che gli copre un occhio.
+- Si muove dondolando sulle gambe corte, guarda a destra e a sinistra quando sta fermo e ogni tanto si raddrizza la coppola, che torna subito storta, e gonfia il petto. Se gli si parla dice una delle sue cinque battute («La coppola è storta? No, è il mondo che è storto»), in italiano, inglese e siciliano. Non combatte e nessuno può fargli male.
+- La **coppola** onesta (quella dei pensionati, non la sua) è un oggetto da mettere in testa, fatto in Blockbench: la portano giocatori, cittadini e manichini.
+- Per ora Zu Gerlando compare con `/trapani personaggio zu_gerlando` (operatori); le scene in cui entrerà nel gioco sono in roadmap. Il modello è in `art/blockbench/personaggi`, esportato in Java dal Blockbench MCP; la texture è disegnata pixel per pixel da `tools/gen_personaggi_textures.py`.
+
+### I monumenti di Trapani fatti a mano (TF-19)
+Ventidue luoghi della città non sono più prismi con il tetto a gradoni: ognuno ha una **pianta sua**, disegnata sul contorno vero di OpenStreetMap e sulle fotografie di Wikimedia Commons, guardate e mai copiate. Dove nessuno ha pubblicato un'altezza, è letta sulle foto in proporzione alla larghezza della facciata.
+
+**Le chiese**
+- **Cattedrale di San Lorenzo**: il portico dei tre grandi archi con la cancellata, la terrazza con la balaustra e le urne, la facciata curva tra le due torri (la sinistra mai finita, la destra con la campana sotto la cipolla di maiolica), le tre navate con sei colonne per lato, la cupola verde con i costoloni, la lanterna e i quattro cupolini sul tamburo quadrato.
+- **Anime Sante del Purgatorio**: due ordini di pietra dorata, le nicchie e la balaustra con le statue, l'orologio nella curva del cornicione, le campane in cima, la cupola di maiolica; dentro, le pedane dei Misteri coperte dai drappi viola.
+- **Collegio dei Gesuiti**: paraste giganti in coppia, tre portali tra le colonne, il finestrone di marmo bianco con le due figure, le volute e il timpano spezzato.
+- **Annunziata**: la facciata del Trecento con il **rosone** di dodici colonnine e il portale a punta, la navata più alta dietro, il campanile barocco a tre ordini con la guglia, la Cappella dei Marinai con la cupola di conci.
+- **Sant'Agostino** e **San Domenico** con la facciata a capanna, **San Francesco d'Assisi** con il portico a due archi, i due cupolini delle campane e la grande cupola verde sul tamburo ottagonale, **San Pietro** a cinque navate con il campanile merlato, **Santa Maria di Gesù** con il portale ogivale e quello rinascimentale.
+
+**I palazzi e le torri**
+- **Palazzo Senatorio**: i tre ordini rosa e crema, la balconata, le tre statue nelle nicchie, l'aquila di pietra tra i due **quadranti**. **Torre dell'Orologio**: il quadrante del Sole e il Lunario del 1596, la campana nel suo telaio, la Porta Oscura aperta sotto.
+- I quadranti hanno **lancette vere**, all'ora del mondo e visibili dal fondo del Corso: le ore e i minuti, il giorno del calendario della città, il Sole che fa un giro al giorno, l'età della Luna con la sua fase nel foro. Quelli di Palazzo Senatorio si illuminano la sera. Sostituiscono gli orologi di Minecraft appesi in cornice.
+- **Colombaia**: la torre ottagonale alta 32 metri sta dove OSM la disegna davvero, metà fuori dal muro nord (prima era in mezzo al cortile), senza merli; la fortezza a due piani con i due cortili, il bastione basso verso il porto, la cisterna, le scale fino alle terrazze.
+- **Palazzo delle Poste**: zoccolo di marmo, pronao con le colonne binate, i due timpani curvi con le antenne; dentro la sala tonda con le colonne e il velario di vetro colorato. **Palazzo D'Alì** con il bugnato, il portale con il balcone e il cortile. **Palazzo della Giudecca** con il bugnato a punta di diamante. **Lazzaretto** con la grande esedra, le colonne doriche all'ingresso e le stanze aperte sulla corte.
+
+**Le piazze e la Villa Margherita**
+- **Fontana del Tritone** sul suo ottagono di venti metri, con gli scogli, il Tritone che soffia nella conchiglia e i due cavalli marini; **fontana di Saturno** con le conche una sull'altra; **monumento a Vittorio Emanuele II**. L'acqua delle fontane scorre e si sente.
+- La **Villa Margherita** aiuola per aiuola, come la disegna OSM: viali chiari al posto del prato, siepi basse, fiori a macchie, i quattro cancelli aperti tra i pilastri con le urne (prima la recinzione chiudeva i viali), le palme del Viale delle Palme, i lampioni storici, le panchine e i busti, il teatro all'aperto, il laghetto con le cinque colonne doriche del vecchio Teatro Garibaldi, le voliere con i pappagalli.
+
+**Come sono fatti**
+- Le piante sono classi pure (`world/gen/monument`): scrivono i blocchi colonna per colonna e ogni chunk costruisce la sua parte. Le facciate si misurano in file di blocchi dalla fila di mezzo, così le due metà sono sempre uguali anche dove il muro taglia la griglia in diagonale. `tools/preview_monumenti.py` le disegna, di fronte e in assonometria, senza avviare il gioco (`art/anteprime-monumenti`).
+- In Blockbench: quattro quadranti, rosone, statua da nicchia, aquila, urna, le due fontane, la statua del Re, il busto. Tutti si possono anche costruire. Due materiali nuovi: la **maiolica verde** a scaglie e il **bugnato a punta di diamante**.
+- L'importatore dà a ogni monumento la porta della sua facciata: la Cattedrale ora si apre su Corso Vittorio Emanuele e non su una via laterale, e lì arrivano taxi e processioni. Nei dati della città cambia solo questo, tredici porte.
+- Un recinto o una siepe che una via attraversa ora si apre da solo, in tutta la città: OSM disegna la linea intera e non mette il cancello.
+- Incerto e da verificare sul posto: quasi tutte le altezze, l'orientamento di Santa Maria di Gesù (nei dati è un blocco solo con il convento) e il verso del palco nel teatro della Villa.
+
+### L'ex Mercato del Pesce e la sua piazza (TF-19)
+- Il Mercato del Pesce non è più un blocco liscio di arenaria: è l'**esedra** vera, con **quindici archi a tutto sesto** su pilastri quadrati di pietra (dieci lungo la curva e cinque nell'ala ovest, contati su una foto della piazza e tornati con le misure della pianta, circa quattro metri per arcata). Dietro gli archi c'è il portico profondo, lastricato a basole, con le lanterne e le porte e le finestre delle stanze nel muro di fondo; sopra, il cornicione che sporge, il parapetto e il coronamento al centro della curva. È alto 10 metri invece di 8.
+- Sotto il portico ci sono i **banchi del pesce** con le cassette, e il pescivendolo che abbannìa sta davanti all'arcata centrale, con i banchi alle spalle, e guarda la fontana: prima stava nel punto di strada più vicino all'edificio.
+- Al centro della piazza, dove la mette OSM, c'è la **fontana della Venere Anadiomene**, fatta in Blockbench (cinque blocchi di ghisa scura: il piedistallo con i mascheroni di leone, le quattro vasche, la figura drappeggiata in cima) su un gradino di pietra. È anche un arredo che si può costruire.
+- I lati porticati non sono scritti a mano: sono quelli del contorno che guardano la fontana (`FishMarket`, classe pura). `FishMarketTest` controlla sul contorno vero i quindici archi, che da ognuno si entri a piedi in un portico solo, le porte che danno sul portico, i banchi e il posto del venditore. L'autotest confronta l'esedra costruita con la pianta, colonna per colonna, e la fotografa dalla piazza (foto 78).
+- `tools/citydata.py` legge i dati della città senza Java né rete: contorni, vie, muri e porte intorno a un punto, anche disegnati sulla griglia dei blocchi.
+
+### La Torre di Ligny com'è (TF-19)
+- La Torre di Ligny non è più un prisma merlato alto 17 metri: è alta 12, come dice lo studio sulla fedeltà visiva, e ha i **muri a scarpa** che si restringono salendo. Alla base il muro di tufo è spesso tre blocchi; a cinque blocchi da terra e poi a nove rientra con uno scalino inclinato, e solo l'anello interno arriva in cima. Tutto il rientro sta dentro la pianta, perché intorno alla torre OSM ha un camminamento sulla roccia che deve restare libero.
+- Niente merli: intorno alla terrazza corre la **balaustra** di arenaria, continua anche se la torre è girata di 37 gradi sulla griglia dei blocchi, e ai quattro angoli veri ci sono le **garitte** con il cappello di pietra.
+- La **porta** sta a metà del lato verso terra, dove arriva Via Torre di Ligny (il vertice che OSM mette sul contorno), e attraversa lo spessore del muro; quella del lotto cadeva su uno spigolo. Sopra la porta c'è la targa con il nome. Dentro ci sono tre piani illuminati, le finestre all'ultimo e una **scala a pioli fino in terrazza**.
+- Intorno non c'è più il prato: entro quattro blocchi dai muri il lastricato, più in là, fino a quattordici, gli scogli su cui la torre sta; i viali restano com'erano.
+- Nei dati cambia solo l'altezza della torre (un byte). La forma è una classe pura, `LignyTower`, dal contorno e dalla porta: `LignyTowerTest` controlla sul contorno vero gli anelli del muro, la terrazza chiusa tutto intorno, la via dalla porta alle stanze, l'appoggio della scala, le quattro garitte, le finestre e il verso degli scalini. L'autotest confronta la torre costruita con la pianta, colonna per colonna, e percorre porta e scala.
+
+### Gli accessori dei cittadini (A-01, A-10, A-18, A-22)
+- Tre oggetti nuovi fatti in Blockbench, in rilievo come uno sprite e tenuti in mano come gli oggetti piatti di Minecraft: lo **sgombro** (dorso verde-azzurro con le barre scure, ventre d'argento, la coda forcuta), il **giornale** (la Gazzetta della Falce piegata in due, con la testata, la riga rossa, la foto e le colonne; nessun giornale vero) e il **ventaglio** di stoffa rossa a fiori con il pizzo nero, sulle stecche di legno.
+- I cittadini li portano secondo chi sono e cosa fanno, sempre gli stessi per la stessa persona: la **coppola** onesta in testa a due uomini su tre dai sessant'anni in su; lo sgombro in mano ai pescivendoli al lavoro; il giornale a un pensionato su due al bar e nella passeggiata; il ventaglio a una signora su tre dai cinquantacinque anni in su a passeggio, in chiesa, al mercato e in visita. Cambiano con l'attività; non cadono mai; le forze dell'ordine non portano niente. Minecraft li disegna con gli strati della testa e della mano che i cittadini hanno già.
+- Nomi in italiano, inglese e siciliano («Scurmu», «Vintàgghiu»). Test: `AccessoriTest` (le regole, le proporzioni, modelli, texture e nomi). L'autotest controlla al mercato, a mezzogiorno, che i cittadini vicini portino quello che le regole danno loro.
+
+### Gli archi: le vie che passano sotto le case
+- Le vie che OSM fa passare sotto un edificio (`tunnel=building_passage`, `covered=yes` o `arcade`: i passaggi coperti di Erice e del centro storico) non sono più murate dalle case: l'importer le distingue dalle gallerie con un flag nuovo (`FLAG_PASSAGE`), il generatore le disegna anche sotto gli edifici e ne apre il piano terra in un **arco** largo al massimo tre blocchi e alto tre, lastricato come la via, con il primo piano (o il muro della facciata) sopra e qualche lanterna appesa; le stanze accanto hanno un muro verso il passaggio. Prima i sette passaggi di Erice, per esempio, erano pareti cieche in mezzo alla via, e la **Porta Oscura** sotto la Torre dell'Orologio (Via Arco dell'Orologio) era un arco chiuso. Niente auto parcheggiate sotto gli archi.
+- Un passaggio ha un registro suo nel generatore: accanto alla Torre dell'Orologio una via pedonale più larga copriva la colonna della facciata, e l'arco restava murato proprio all'imbocco.
+- L'autotest porta il giocatore davanti all'arco più vicino alla vetta di Erice e alla Porta Oscura, li percorre da un capo all'altro (ogni colonna, facciate comprese, ha due blocchi liberi sopra il pavimento, e la casa sta sopra il passaggio) e li fotografa (foto 76 e 77).
+
+### Le Mura di Tramontana come stanno (TF-20)
+- Il camminamento passa **sopra** le mura, a sei metri e mezzo sul mare (prima stava al livello della strada, due blocchi sopra gli scogli): parte dalla piazza del Mercato del Pesce a 4,1 m e sale piano fino al Bastione Conca, a 8,1. Da una parte la spiaggia sta quattro metri più in basso, dall'altra le vie del centro.
+- La **Porta delle Botteghelle** e la nuova Porta sul Mare passano sotto il camminamento, aperte da un capo all'altro. Le scale e le stradine che OSM fa salire fin lassù salgono davvero, e le case della passeggiata hanno la porta alla sua quota.
+- I due bastioni del Cinquecento hanno una pianta loro: il **Bastione Conca** con l'intonaco color miele e le due palme sulla terrazza, e il più grande **Bastione Imperiale** (o di Sant'Anna) all'altro capo. Piede a scarpa, cordone di pietra, parapetto con le cannoniere, la gradinata dalla strada.
+- Il parapetto di tufo con la sua copertina corre solo dove c'è il salto. Sotto, la spiaggetta: sabbia, scogli di calcarenite, posidonia spiaggiata.
+- Il tufo ha ora scale, mezze lastre e muretti.
+- Le quote del camminamento, del muro e dei bastioni sono quelle del laser del Ministero dell'Ambiente.
+
+### Erice, il borgo (TF-23)
+- **I castelli sulla loro rupe**, con muri e torri che scendono fino alla roccia: il **Castello di Venere** con le tre torri, la porta nella rientranza, il pozzo e le rovine sul pianoro; le **Torri del Balio** con la torre pentagonale sopra quella quadrata; la **Torretta Pepoli** con la cupoletta rosa e la torre tonda.
+- **Il Real Duomo** con il portico del 1426 ad archi ogivali e il rosone a dieci petali, e accanto la **torre di Re Federico**, alta 28 metri: si sale dalla scala che gira intorno al pilastro fino alla terrazza.
+- **Le chiese**: San Giuliano rosa con la cipolla sul campanile, San Giovanni Battista con la cupola chiara che si vede da tutto il golfo, San Cataldo, San Martino.
+- **Le mura elimo-puniche** seguono il pendio del monte: grandi massi senza malta al piede, conci squadrati sopra, pietrame medievale in cima, il coronamento consumato dai secoli; le postierle larghe un blocco con il loro architrave, e un varco dove passa un sentiero; le torri che restano, con la guardiola e la scala a pioli. Le porte: **Porta Trapani** in fondo alla strada tra due muri, Porta Carmine con la figura senza testa nella nicchia, Porta Spada, quel che resta della porta per Castellammare.
+- **Le case** sono basse, di due piani, sotto i tetti di **coppi** che salgono mezzo blocco alla volta, con il comignolo; i cortiletti hanno il muro di pietra, e accanto alle porte ci sono i vasi di gerani. Il **Giardino del Balio** ha aiuole, pini, cedri, cipressi, busti e la fontana dell'Occhio.
+- I dirupi del monte sono di calcare a strati; gli scogli della costa di calcarenite.
+- **La nebbia del mattino**: due mattine su tre la nuvola siede sulla cima all'alba e si alza entro le nove e mezza; quando piove c'è sempre. Giù in città mai. Quante mattine sono è una nostra stima, da chiedere a chi ci vive.
+- Erice ha un clima suo (più fresco, mai la neve d'estate che la quota del gioco le darebbe).
+- Nell'importatore solo le case di Erice cambiano altezza e tetto, e i nuovi monumenti la porta; il resto dei dati è identico.
+
+### Le saline di Trapani e Paceco, quelle vere (TF-22)
+- Sparisce la griglia di vasche inventata: OSM ha le **sedici saline per nome** e, dentro, quasi **centosessanta vasche** una per una; gli argini tra le altre li mostra il rilievo a due metri della Regione. Ora sono quelli, con la sponda di tufo e di terra battuta.
+- **L'acqua cambia colore come nella realtà**, con un bioma per ogni fase: le *fridde* grandi verdi e azzurre sull'argilla, le *ruffiane* e le *caure* rosa per l'alga della salamoia, le *caselle* piccole bianche, lattiginose o già con la crosta di sale. Quale vasca sia in quale fase lo decide la grandezza: è una nostra ipotesi.
+- **Centotrentadue chiuse**: un canale taglia l'argine nel punto più stretto tra due vasche, con la paratoia di legno che si apre e si chiude.
+- **I cumuli di sale** sugli argini, a spiovente o a cono, due su tre già coperti di tegole dai salinari prima delle piogge, con la carriola e la pala accanto; nelle caselle dove la raccolta è cominciata, i mucchietti in fila.
+- **I sette mulini** al loro posto: la torre a tronco di cono di tufo con la malta chiara, il tetto a punta, la coda, e davanti la **ruota di sei pale a traliccio** con la tela, fatta in Blockbench, che **gira con il vento del giorno** (`Vento`): al massimo nove giri al minuto con il maestrale, meno con lo scirocco, ferma nelle notti di calma. Dentro ci sono la scala a pioli e le macine. Il mulino **Maria Stella**, il primo che si incontra venendo dalla città, ha il tetto color ruggine.
+- **Il Museo del Sale** di Nubia nel suo baglio: due corpi bassi di tegole, il grande arco da cui entravano i carri, il mulino che esce dal tetto, gli attrezzi dentro. Le altre case delle saline sono basse e con le tegole (prima arrivavano a cinque piani).
+- Materiali nuovi: il sale e la lamiera rossa dei tetti.
+
+### Il porto (TF-21)
+- **Le navi agli ormeggi**, in scala vera e al livello del mare, con nomi nostri e di nessuna compagnia: il traghetto delle isole *Drepanum* alla Banchina Garibaldi, novantasette metri, dove **si sale a bordo** dalla porta sul fianco e si arriva fino al ponte di comando; gli aliscafi *Phorbantia*, *Aegusa* e *Hiera* alla Stazione Marittima; dieci pescherecci di legno dipinto al porto peschereccio, con l'archetto per le reti, i copertoni lungo il fianco e le nasse in coperta; lo **schifazzo** *Santa Liberata* con la grande vela latina, la barca che portava il sale e la pietra di Favignana.
+- **Il bacino galleggiante** dei cantieri, centodieci metri per ventinove, con i muri pieni d'acqua che lo fanno affondare, i lampioni in cima e due navi in secca; quello piccolo per i pescherecci.
+- **I pontili** dei porticcioli galleggiano: tavole larghe tre metri a mezzo metro dall'acqua, tenute da pali ogni otto metri e unite alla banchina da una passerella. Si cammina dalla banchina fino in fondo. Lungo i pontili i **gozzi dipinti** al posto delle barche di Minecraft.
+- **Le banchine** hanno l'orlo di pietra, le bitte ogni otto blocchi, qualche cima arrotolata, i copertoni sulla faccia verso l'acqua, una scaletta ogni tanto; dove stanno i pescatori anche reti, nasse, cassette del pesce e àncore. La lampara è accesa sull'albero dei pescherecci.
+- **Le macchine** dove le ha OSM: i cinque carroponti blu dei cantieri che sollevano le barche, la gru dei container, la gru del cantiere; i fanali rossi e verdi in testa ai moli, che di notte fanno luce, e la boa a sud. Sul piazzale le cataste di container colorati, tre scivoli d'alaggio, sette cippi con il nome della banchina.
+- I capannoni del porto e della zona industriale sono bassi, di uno o due piani: i dati non hanno la loro altezza e l'importatore li faceva alti come case.
+
+### Il mare: i colori e i fondali (TF-18)
+- L'acqua ha il colore del posto: **turchese** sui bassi fondali di sabbia, blu al largo, verde nel porto. Sono otto biomi nuovi con la stessa aria e un'acqua diversa, senza animali.
+- Sul fondo, da tre a trenta metri, le **praterie di posidonia** con le loro radure di sabbia; vicino a riva le lastre di calcarenite; nel porto il fango.
+- Nei mondi già creati i colori ci sono nei chunk nuovi; quelli già generati tengono il bioma unico di prima.
+
+### L'orizzonte lontano (TF-17)
+- Oltre i chunk che Minecraft disegna ora c'è **il paesaggio vero**: Monte Erice sopra i tetti, Monte Cofano, le **Egadi sul mare** da Ligny, e da Erice tutta la piana fino alle saline rosa. Copre settantatré chilometri per cinquantasei, con le quote del Copernicus DEM ogni cento metri (`trapani_orizzonte.tphz`, 109 KB).
+- La **curva della Terra** è contata: Marettimo, a quaranta chilometri, sta più bassa sull'acqua di quanto direbbe la sua altezza. Una cresta vicina nasconde quello che le sta dietro, e le cose lontane sfumano nel cielo con la foschia.
+- **Di notte** si accendono le luci dei paesi, e quando la nebbia siede su Erice anche da lontano la cima ha il suo cappello di nuvola.
+- Il disegno si calcola su un altro thread quando il giocatore si sposta; se qualcosa va storto si spegne da solo e il cielo resta quello di Minecraft.
+
+### Il pescivendolo che abbannìa (P-12)
+- Il secondo personaggio fatto in Blockbench, una figura della vita di Trapani disegnata con affetto: il **pescivendolo**, con il grembiule di gomma blu scuro bagnato e lucido, gli stivali bianchi, il berretto di lana a coste con il risvolto, la camicia celeste con le maniche arrotolate, i baffi grigi e uno sgombro nella mano destra.
+- Sta al suo posto davanti all'arcata centrale del **Mercato del Pesce**: quando un giocatore si avvicina e lì non c'è, compare davanti al portico, con le spalle ai banchi; se dove sta finisce un blocco (un bancone, una cassetta) si sposta nel posto libero più vicino. Uno solo per tutta la città, e non si sdoppia: viene messo solo quando le entità del chunk sono già caricate.
+- Nelle ore del mercato, dalle 7 all'una e mezza, quando passa qualcuno **alza il pesce per mostrarlo**, lo scuote un poco, poi **abbannìa**: le mani a imbuto intorno alla bocca e la testa all'indietro, a ritmo. La battuta in siciliano compare sopra la sua testa come quelle dei cittadini, con la traduzione sotto («Sardi, sardi! Accattàtivi i sardi!», «Tunnu russu comu u focu!», «Gàmmari russi di Mazara, duci comu u meli!»: cinque in tutto). Se gli si parla grida a qualsiasi ora, e la battuta arriva anche in chat. Non combatte e nessuno può fargli male.
+- Si chiama anche con `/trapani personaggio pescivendolo` (operatori). Modello, texture e la clip «abbannia» sono in `art/blockbench/personaggi/pescivendolo.bbmodel`; l'animazione in Java ripete le chiavi della clip. Nel progetto Blockbench i gruppi hanno ora i nomi dei lati di Minecraft (il braccio destro a −x), così l'esportazione non scambia destra e sinistra.
+- Test: `PescivendoloAssetsTest` (texture 128×64 con il grembiule del colore dello studio, la clip nel progetto, ogni grido in siciliano con la traduzione italiana e inglese, il siciliano che lascia i sottotitoli all'italiano). L'autotest controlla al Mercato del Pesce che il pescivendolo sia al suo posto e uno solo, che a mezzogiorno abbia già gridato da solo con il giocatore vicino, il gesto e la battuta visti dal client, la fine del grido; foto 73 (il pesce mostrato) e 74 (l'abbanniata).
+
+### La città
+- I lampioni della città generata sono fatti in Blockbench, al posto del palo di pietra con la lanterna: nel centro storico (a ovest di Via Trenta Gennaio) il lampione di ghisa con la lanterna a quattro vetri, nella città nuova il **lampione stradale** di acciaio zincato alto otto metri, con lo sbraccio e la lampada sopra la carreggiata. Lungo le carreggiate ci sono anche nelle zone residenziali, commerciali, pedonali, nei parcheggi e al porto (prima solo dove l'uso del suolo non era mappato, cioè quasi mai in città); mai dentro un balcone né accanto a un edificio, dove potrebbero stare davanti a una porta.
+- I balconi delle case del centro sono la lastra di Perlato sulle mensole di tufo, al posto della lastra di pietra e delle sbarre; ringhiere, finestre e persiane sono descritte nelle facciate di ogni epoca.
+- **I materiali di Trapani** (TF-7): sette blocchi nuovi disegnati pixel per pixel (`tools/gen_materiali_textures.py`), il **tufo** a conci, la **pietra da taglio** e gli **intonaci** chiari ocra, crema, rosa, bianco e grigio. Le case del centro storico sono intonacate, soprattutto in ocra e crema, con qualche facciata di tufo nudo e il piano terra di tufo o di pietra; la città nuova è intonacata di bianco, crema e grigio; chiese, torri e palazzi storici sono di tufo e pietra da taglio. Spariscono l'arenaria a strisce, il quarzo e la «faccia del creeper» dell'arenaria cesellata sulle chiese.
+- Le 74 panchine reali di OpenStreetMap sono la **panchina della Villa** (ghisa verde e doghe di castagno) al posto degli scalini di quercia con le botole; i cittadini ci si siedono come prima: si siedono su tutto quello che ha il tag `sedute` (gli scalini delle panchine vecchie e la panchina nuova).
+- Valgono per i chunk generati da questa versione in poi. Le lenzuola bianche dopo un tentato pizzo riconoscono sia i balconi nuovi sia quelli vecchi (tag `ringhiere_balcone` e `lastre_balcone`).
+
+### Correzioni
+- Le insegne e le targhe ci sono anche sopra le porte d'angolo: le porte sugli spigoli si disegnano da NC-10, ma chi metteva le insegne le saltava ancora, e una bottega con la porta d'angolo restava senza nome.
+- Antiracket, la passeggiata fino al tribunale: se il negoziante accompagnato usciva per un attimo dai chunk caricati (per esempio attraversando la città in fretta) la scorta si cancellava per sempre, e la denuncia restava confermata solo dal sostegno. Ora la scorta lo aspetta per quindici secondi e lo ritrova anche se torna con un'altra entità. Il suo passo dell'autotest carica prima l'arrivo e poi porta insieme il giocatore e il negoziante.
+- I quadranti degli orologi delle torri non guardano più nel chunk vicino mentre il chunk nasce: se il muro dietro il quadrante cade oltre il bordo, vale quello che dicono i dati della torre. Era la causa probabile dell'avviso «unsafe terrain read» dello stadio di spawn, presente nel log a ogni esecuzione dell'autotest.
+- Le loot table degli arredi sono scritte nel formato della 26.4: con quello vecchio la condizione veniva ignorata e un lampione rotto ne lasciava cinque. Il test degli arredi controlla il formato.
+- Bacheca della rete: accanto al timbro la zona del gruppo compare solo se ci sta intera, invece di ridursi a «la» o «il».
+
+### Sicilianu: la mod in siciliano (richiesta del proprietario del progetto)
+- La lingua **Sicilianu** del menu lingue copre tutta l'interfaccia della mod: 941 voci (erano 60) tra menu, pulsanti, app del telefono, HUD, avvisi in chat, risposte dei comandi, oggetti, incarichi e notizie della Gazzetta della Falce. Restano in italiano, per chiarezza e rispetto, la Memoria e il 21 marzo, gli atti giudiziari (reati, dispositivo delle sentenze, casellario), gli avvisi su età e modalità scuola, i nomi propri. Le quattro organizzazioni e i sette gruppi della provincia hanno il loro nome siciliano, come l'avevano già in inglese.
+- **L'italiano su richiesta**, solo con il siciliano: al passaggio del mouse sui messaggi della mod in chat, sui pulsanti delle schermate, sulle voci del telefono e della bacheca; una riga grigia nei tooltip degli oggetti; nel telefono il tasto **I** («Talianu allatu ô sicilianu», rimappabile) o la pastiglia «IT» nella barra di stato mettono l'italiano sotto il siciliano. Nella scelta del ruolo descrizioni e avviso «A Sicilia unn'è a mafia» hanno sempre l'italiano accanto.
+- I menu di Minecraft, che non ha un siciliano suo, compaiono in italiano invece che in inglese.
+- I messaggi del telefono di istituzioni, associazioni e aziende escono nella lingua di chi li legge, anche su un server dedicato, e in siciliano portano l'italiano come sottotitolo. Quelli che erano scritti in italiano nel codice (Maresciallo, Gazzetta, Procura, banca, agenzia) ora hanno italiano, inglese e siciliano. Anche il mestiere nell'intestazione del dialogo e i luoghi generici degli incarichi della giustizia seguono la lingua di ogni giocatore.
+- **Comandi in siciliano** accanto a quelli italiani, in tutte le lingue: `/trapani trasi`, `nesci`, `unni`, `genti`, `sordi pigghia|metti`, `telefunu`, `fazzioni`, `ruolu`, `ncarichi`, `giustizzia`, `ndagini`, `famigghia`, `pruvincia`, `vai strata|chiazza|quarteri`.
+- Ortografia uniforme in 27 battute dei cittadini (contratti con il circonflesso, «cità», «to'») e in quattro frasi siciliane del codice; regole, glossario e scelte in [docs/studi/SICILIANIZZAZIONE.md](docs/studi/SICILIANIZZAZIONE.md). Tutto il siciliano nuovo va rivisto da parlanti trapanesi.
+- Configurazione: sezione `sicilian` (`italianBeside`, `italianOnHover`, `italianFallback`).
+- Sotto il cofano: `ModLang` (le tabelle di lingua della mod lette su server e client), `PhoneService.notify`, `Talianu`, `CommandAliases`; test nuovi `ModLangTest`, `LangFragmentsTest` (segnaposto uguali in tutte le lingue, niente doppioni, siciliano solo su chiavi italiane) e `CommandAliasesTest`; il passo della lingua dell'autotest controlla «Nutizzi», l'italiano di riserva («Fatto») e l'italiano al passaggio del mouse in chat.
+
+### Verifica (in corso, 2026-12-14)
+- **Gli esterni della fase 15** (15 dicembre): il codice compila e passano le prove della parte (`StreetThingsTest`, `StreetsTest`, `SignalPlanTest`, `FairsTest`, `FaunaTest`, `SaltPansTest`, `MonumentsTest` e le altre elencate in [docs/TESTING.md](docs/TESTING.md)); insegne, semafori, spiaggia, lidi e fenicotteri sono stati guardati nelle anteprime. **Nel gioco non si è ancora visto niente**: scritte, citofono, luci, bagnanti, voli e versi vanno guardati alla prossima esecuzione dell'autotest, che ha i passi pronti (foto 100-107).
+- **Orientarsi e vivere la città** (15 dicembre): tutto il codice della parte è scritto e compila; le prove unitarie che la toccano passano (25 classi, 113 prove; numeri in [docs/TESTING.md](docs/TESTING.md)), e mercato, concerto, cantiere, Natale, sedie e Palasport sono stati guardati nelle anteprime costruite dal generatore vero. **Niente è stato ancora visto nel gioco**: schermate del telefono, navigatore, minimappa, luci, persone al mercato e musica vanno guardati alla prossima esecuzione dell'autotest, che ha già i passi pronti (foto 95-99e).
+- Dal 15 dicembre l'autotest completo si esegue solo quando lo chiede il proprietario del progetto; a ogni passo si eseguono i test della cosa appena fatta.
+- **Terreno, mare, orizzonte (TF-17, TF-18, TF-20…TF-23)**: codice completo, **niente ancora visto nel gioco**. Le verifiche fatte sono i test unitari delle feature `world` e `arredi` (37 classi, 144 prove, 0 fallite il 15 dicembre), le anteprime disegnate dalle piante e dall'orizzonte, e il confronto campo per campo dei dati della città prima e dopo ogni importazione. La prima cosa da guardare è il disegno dell'orizzonte, perché è codice grafico; poi i biomi, le pale dei mulini e i gozzi. L'autotest ha già i passi e le foto pronti (44, 59-59c, 75-75d, 83-92d).
+- **Da guardare nel gioco alla prossima esecuzione**: i monumenti e la Villa, i quadranti, le fontane, l'esedra del Mercato con la fontana, il posto nuovo del pescivendolo, la Porta Oscura, le garitte della Torre di Ligny, la scorta al negoziante. Per ora li verificano solo i test unitari e le anteprime disegnate dalle piante.
+- Esecuzione 87 (l'ultima): 441 controlli superati, 3 falliti: la Porta Oscura murata all'imbocco e i due passi della scorta al Palazzo di Giustizia. Le correzioni sono nel codice e compilano, ma non sono ancora state provate nel gioco. Le due porte di Erice che nell'esecuzione 82 il camminatore non raggiungeva sono raggiunte dall'esecuzione 85.
+- `.\gradlew.bat runAutotestCity`: ALL PASSED, 436 controlli, 0 falliti (esecuzione 82, con il pescivendolo, le gradinate, i cordoli e il lastricato fino alle facciate). Le esecuzioni 74-81 hanno trovato e fatto correggere: il testo dei cartelli perso perché la loro block entity non saliva con il terreno, il gesto spontaneo di Zu Gerlando che poteva cadere durante il controllo, le porte mai disegnate sugli spigoli delle case, i grandi pali del porto assenti dove i dati non hanno un'area portuale, e nel quartiere di Erice due porte su cortili chiusi (ora contate a parte). Restano due porte di Erice che il camminatore non raggiunge, chiuse da un muro a pochi blocchi: l'autotest ne disegna ora il terreno intorno in `accessibilita-mappe.txt` per la correzione.
+- Le esecuzioni 68-73 avevano trovato e fatto correggere: le loot table nel formato vecchio (il lampione rotto ne lasciava cinque), il mercato messo accanto al bar (il Mercato del Pesce è un luogo, non una via), il controllo della panchina sulle Mura che cercava gli scalini, e una regola del generatore che lasciava senza lampioni le zone residenziali. Collage degli screenshot in `reports/arredi-nel-gioco.png` e `reports/citta-nuovi-materiali.png`.
+
+## 0.10.0 — 2026-12-14
+
+### Il messaggio per la provincia
+- Una volta a settimana, nel pomeriggio, chi è almeno referente di un'organizzazione riceve dal capo una **lettera sigillata** per un gruppo della provincia: la rete con cui l'organizzazione lavora, il gruppo alleato o, se non ce ne sono, il gruppo libero con cui va più d'accordo. Le lettere sono satira (riunioni rinviate, ricevute da portare, «senza scrivere niente, s'intende»).
+- La macchina del gruppo aspetta al confine del comune, sulla strada verso la sua zona: un posto scelto lontano da vie e piazze intitolate a vittime, magistrati e forze dell'ordine, da nomi di paesi della provincia, da frazioni di altri comuni, da chiese, scuole e memoriali.
+- Tre scelte: consegnarla sigillata (il gruppo si avvicina all'organizzazione), aprirla accovacciandosi (la si legge, ma il gruppo se ne accorge), consegnarla a un agente in servizio (la carriera finisce, il profilo diventa «collaboratore di giustizia» e un'operazione della DDA di Palermo colpisce il gruppo o la sua rete). Chi viene fermato con la lettera in tasca se la vede sequestrare, e la DDA agisce lo stesso.
+
+### Le reti sulla bacheca
+- Nuovo caso **«La rete»** per forze dell'ordine e giornalisti che hanno chiuso almeno due casi: una volta a settimana, sulla rete più forte della provincia. Cinque elementi: i tabulati in Procura, il registro della Capitaneria al porto, le pratiche allo sportello imprese del Comune e due testimoni (mai sacerdoti, medici o insegnanti).
+- La bacheca mostra i sette gruppi in cerchio, un filo rosso per ogni legame trovato (con l'organizzazione di Trapani al centro, quando un elemento ci porta) e i gruppi esclusi; il giocatore segna chi è nella rete e manda l'informativa alla DDA (un'operazione indebolisce tutti i membri) o pubblica l'inchiesta (i membri smettono di fidarsi l'uno dell'altro).
+- Le notizie causate dai giocatori (la lettera ai Carabinieri, quella sequestrata, l'informativa, l'inchiesta) diventano la prima notizia «Dalla provincia» del giorno, sempre con una voce civica.
+
+### Sotto il cofano
+- `CityExits`: dove le strade principali escono dal comune di Trapani, la base per i viaggi nella provincia.
+- I titoli degli incarichi sanno tradurre i nomi dei gruppi e delle reti in ogni lingua.
+- Connessioni più robuste: i dati sincronizzati con il client (casi d'indagine, incarichi, profilo) rispettano in scrittura gli stessi limiti che il client applica in lettura, e un testo troppo lungo viene tagliato invece di far cadere la connessione. Due di questi errori sono emersi dall'autotest della v0.10.0 con il caso «La rete».
+
+### Verifica (2026-12-14)
+- `.\gradlew.bat build`: 120 test unitari superati, 0 avvisi.
+- `.\gradlew.bat runAutotestCity`: ALL PASSED, 355 controlli, 0 falliti (esecuzione 67). Le esecuzioni 60-66 hanno trovato e fatto correggere due crash di rete del caso «La rete», un ramo di comando mai applicato, una lettera che partiva da sola al confine e tre difetti dei test; il dettaglio è in [reports/test-report.md](reports/test-report.md). Jar verificati in `dist/`.
+- Noto e rimandato alla 0.11.0: sulla bacheca della rete, quando una scheda ha il timbro, la zona del gruppo viene troncata a una parola.
+
+## 0.9.0 — 2026-12-14
+
+### Le organizzazioni nella provincia (decisione del proprietario del progetto)
+- Sette gruppi immaginari e satirici nella provincia, ognuno nella sua zona descritta con parole generiche («la valle», «il golfo», «la costa a sud»...): i Costruttori della Prima Pietra, i Padroni del Vento, i Marinai del Doppio Fondo, i Mastri del Contributo, gli Amici delle Aste, gli Eredi del Silenzio, i Soci del Bonifico. I temi sono gli affari documentati dalle relazioni della DIA (opere mai finite, eolico, rotte di mare, contributi agricoli, aste, denaro che viaggia, silenzio), mai i mestieri onesti dei paesi.
+- Ogni gruppo è autonomo, alleato di un'organizzazione di Trapani o in una rete di gruppi che collaborano (la Rete del Libeccio con i Signori della Busta, la Lega dell'Entroterra). Ogni giorno le relazioni cambiano: si fanno e si rompono alleanze, si entra e si esce dalle reti, una rete può rinascere; una volta per ciclo un'operazione di fantasia della DDA di Palermo colpisce la rete o il gruppo più forte, e una rete troppo debole si scioglie.
+- Ogni cambiamento è una notizia «Dalla provincia» sulla Gazzetta della Falce, sempre con una voce civica accanto (i negozi liberi, un parroco, il sindaco, l'associazione antiracket); la Gazzetta ora sa mostrare notizie con i nomi dentro.
+- `/trapani provincia` mostra gruppi, capi inventati, zone, alleanze, reti e forza; gli operatori possono far passare un giorno (`giorno`) o far partire un'operazione (`operazione`).
+- Tutele: nessun nome reale, nessun paese abbinato a un gruppo nell'interfaccia, nessun capo latitante nella valle, nessuna violenza mostrata (vedi [docs/FACTIONS.md](docs/FACTIONS.md)).
+
+### Verifica (2026-12-14)
+- `.\gradlew.bat build`: 105 test unitari superati, 0 avvisi.
+- `.\gradlew.bat runAutotestCity`: ALL PASSED, 321 controlli, 0 falliti (esecuzione 59). Dettagli in [reports/test-report.md](reports/test-report.md); jar verificati in `dist/`.
+
+## 0.8.0 — 2026-12-14
+
+### Adesivi all'alba
+- Una volta in ogni mondo, dal secondo ciclo, all'alba del giorno 21, la città si sveglia con adesivi listati a lutto sui muri e uno slogan originale sulla dignità di chi non paga («La dignità non ha prezzo», «Chi paga compra paura», «Noi non paghiamo»), come Palermo nel giugno 2004 (studio sull'antimafia, idea 7).
+- Restano cinque giorni: compaiono sui muri delle vie dove passano i giocatori (fino a 400 in tutta la città), mai su chiese, monumenti, rovine e castelli; poi vengono tolti.
+- Due negozi in più aderiscono al comitato; il comitato scrive a tutti, la Gazzetta della Falce ne parla due giorni e i cittadini ne parlano nelle chiacchiere (argomento `adesivi`, in siciliano con i sottotitoli).
+- Nei negozi del comitato: «Mi date qualche adesivo?», un rotolo di 16 al giorno; con il tasto usa su un muro libero il giocatore ne attacca uno (un punto di reputazione civica ogni quattro).
+- `/trapani adesivi` (operatori) fa svegliare la città con gli adesivi subito.
+
+### Beni confiscati: senza progetti, l'abbandono
+- Se al bando del Comune non arriva nessun progetto, il bene non apre da solo: il bando resta aperto e, tre giorni dopo, il bene è **in abbandono** (cartello «BENE CONFISCATO / in abbandono: / nessun progetto / al bando», ragnatele sulla facciata, la Gazzetta della Falce ne parla); l'app «Comune» lo mostra come bando ancora aperto. Una proposta, anche tardiva, fa ripartire i lavori il giorno dopo e il bene apre (studio sull'antimafia, idea 2: «destinato non vuol dire riutilizzato»).
+
+### Correzione: nessuna attività reale tra i beni confiscati
+- Fino alla v0.7.0 il bene confiscato poteva cadere su un negozio vero, con la sua insegna reale sopra la porta (nell'autotest: un negozio di una catena di abbigliamento): così un'attività reale sembrava il bene di un'organizzazione. Ora la scelta esclude ogni edificio che contiene un'attività o un ufficio con un nome in OpenStreetMap; il test del pianificatore lo controlla vicino a Via Fardella, al Corso e a Via Torrearsa.
+
+### Roadmap
+- Nuove fasi 12 (la provincia di Trapani, comune per comune) e 13 (lo Stato contro le mafie: collaboratori e testimoni di giustizia, processi, DDA, DIA, reparti specializzati), su richiesta; gli studi sono in [docs/studi](docs/studi/).
+
+### Verifica (2026-12-14)
+- `.\gradlew.bat build`: 98 test unitari superati, 0 avvisi.
+- `.\gradlew.bat runAutotestCity`: ALL PASSED, 316 controlli, 0 falliti (esecuzione 58). Report in [reports/archivio/0.8.0](reports/archivio/0.8.0/test-report.md); jar verificati in `dist/`.
+
+## 0.7.0 — 2026-12-14
+
+### Le Mura di Tramontana
+- Le mura che danno sul mare (riconosciute dai dati: il mare a meno di 40 blocchi su un solo lato per quasi tutta la lunghezza) diventano un bastione: il camminamento resta a livello della città, lastricato in arenaria, con un parapetto sul lato del mare; prima erano un muro alto sette blocchi che nascondeva il mare.
+- Tra le mura e il mare gli scogli scendono al livello dell'acqua (6.806 colonne), con qualche masso; le spiagge restano di sabbia, i sentieri restano sentieri.
+- Sei scalette di arenaria scendono agli scogli, dove OpenStreetMap segna gradini e ogni 80 blocchi, con un varco nel parapetto.
+- Le panchine mappate sul camminamento ora ci sono e guardano il mare; la passeggiata della sera dei cittadini passa già da Via Mura di Tramontana Ovest.
+- Le mura elimo-puniche di Erice restano mura alte.
+
+### Onomastici
+- Il giorno del santo dei nomi più diffusi nel censimento (dal calendario romano e dall'uso siciliano: Gaspare all'Epifania, Giuseppe a San Giuseppe, Alberto a Sant'Alberto patrono, Vito, Rosalia...), messo nel ciclo di 28 giorni.
+- Al mattino il calendario del telefono ricorda di chi è l'onomastico tra i contatti.
+- Nel dialogo, con chi conosci di nome: «Tanti auguri!», più simpatia di una chiacchierata, una volta al giorno; al telefono la chiamata di quel giorno porta gli auguri.
+
+### Accompagnare chi denuncia
+- Un'associazione antiracket di fantasia, «Spalla a Spalla», segue chi rifiuta la busta e denuncia: chiede alla città di fare la spesa lì, di passare a dire una parola e, il giorno dell'udienza (tre giorni dopo), di accompagnare chi ha denunciato al Palazzo di Giustizia.
+- La mattina dell'udienza chi ha denunciato aspetta davanti al negozio. Con abbastanza sostegno, o con l'accompagnamento fino alla porta del Palazzo di Giustizia, la denuncia è confermata; senza nessuno accanto è ritirata e il negozio lascia il comitato. La Gazzetta della Falce racconta l'esito senza nomi.
+- Dal secondo ciclo di un mondo, una volta per ciclo, le organizzazioni provano con un negozio e il titolare denuncia; `/trapani denuncia` (amministratori) lo fa accadere subito. In una partita da soli la richiesta di pizzo del giocatore non apre un caso: nessun altro giocatore potrebbe sostenere chi denuncia.
+
+### Verifica (2026-12-14)
+- `.\gradlew.bat build`: 97 test unitari superati, 0 avvisi.
+- `.\gradlew.bat runAutotestCity`: ALL PASSED, 299 controlli, 0 falliti (esecuzione 53). Report in [reports/archivio/0.7.0](reports/archivio/0.7.0/test-report.md); jar verificati in `dist/`.
+
+## 0.6.0 — 2026-12-14
+
+### Orientarsi in città (su richiesta)
+- `/trapani vai via <nome> [civico]`: davanti alla porta di quel civico, girato verso la porta; se il civico non c'è, il più vicino; ricerca tollerante (maiuscole, accenti, «via» sottinteso) con i suggerimenti dei nomi mentre scrivi; tra vie omonime vince quella che ha quel civico, poi la più lunga, poi quella di Trapani.
+- `/trapani vai piazza <nome>` e `/trapani vai quartiere <nome>`: piazze e aree pedonali, quartieri, borgate e paesi della mappa (44 luoghi da OpenStreetMap, nuovi nei dati).
+- HUD del luogo in alto a sinistra: via e civico più vicino, quartiere, comune di Trapani o fuori, monumento, negozio con il nome reale, edificio con piani e altezza, piazza, giardino, porto, mare; tasto H per mostrarlo o nasconderlo.
+- `gameplay.teleport` (predefinito `true`): `/trapani vai` è per tutti, monumenti compresi; con `false` solo per gli operatori.
+
+### Verifica (2026-12-14)
+- `.\gradlew.bat build`: 86 test unitari superati, 0 avvisi.
+- `.\gradlew.bat runAutotestCity`: ALL PASSED, 269 controlli, 0 falliti (esecuzione 49). Report in [reports/archivio/0.6.0](reports/archivio/0.6.0/test-report.md); jar verificati in `dist/`.
+
+## 0.5.0 — 2026-12-14
+
+### Vita civile
+- Commercio libero: comitato di quartiere dei negozi che non pagano la busta, con la vetrofania «NEGOZIO LIBERO — qui non si paga il pizzo» accanto alla porta; tre negozi del centro all'inizio, poi chi rifiuta la busta e, a soglie crescenti di acquisti dei clienti, il negozio più vicino; i negozi del comitato rifiutano sempre la busta; elenco e sostegno nell'app «Comune», segni verdi sulla mappa.
+- Lenzuola bianche ai balconi della via dopo un tentativo di estorsione denunciato, per tre giorni; un altro negozio aderisce per solidarietà.
+
+### Città
+- Marineria: all'alba fino a cinque barche ormeggiate escono in mare con un pescatore del censimento ai remi, pescano al largo e tornano all'ormeggio a metà mattina; col maestrale restano in porto. `/trapani evento pesca|rientro`.
+
+### Eventi
+- Sant'Alberto, patrono di Trapani: giorno di festa (routine della domenica, uffici chiusi), campane a festa a mezzogiorno, notizia e battute.
+
+### Missioni
+- Pranzo dalla mamma: chi arriva con un vassoio di dolci (un cannolo o una cassatella) «bussa coi piedi» e guadagna più simpatia, con battute apposite; l'invito lo suggerisce.
+
+### Dialoghi
+- Racconti della tonnara di San Giuliano dagli anziani pescatori (il rais, la cialoma), senza scene di pesca.
+
+### Verifica (2026-12-14)
+- `.\gradlew.bat build`: 81 test unitari in 26 classi superati, 0 avvisi.
+- `.\gradlew.bat runAutotestCity`: ALL PASSED, 263 controlli, 0 falliti (esecuzione 42). Report in [reports/archivio/0.5.0](reports/archivio/0.5.0/test-report.md); jar verificati in `dist/`.
+
+## 0.4.0 — 2026-12-14
+
+### Vita civile
+- Bando del Comune per i beni confiscati: nuova app «Comune» del telefono; durante la fase di bando ogni giocatore propone un uso (una volta, +2 reputazione cittadina), all'inizio dei lavori vince la proposta più votata (a parità il bisogno del quartiere); chi ha partecipato riceve l'esito.
+
+### Città
+- Vento del giorno: scirocco (sabbia sospesa nell'aria, controra fino alle 18 con le strade vuote, notizia, battute) e maestrale (folate da nord-ovest, mare mosso); `/trapani meteo`.
+
+### Telefono
+- App «Storia»: dieci schede su «la Trapani che non c'è più», con fonti e, dove il luogo esiste, l'indicazione per andarci.
+
+### Dialoghi
+- Proverbi detti al momento giusto (i pescatori sul mare, a tavola all'ora di pranzo) e battute sui figli emigrati che tornano ad agosto.
+
+### Eventi
+- Processione serale della Madonna di Trapani il giorno della festa: dal Santuario dell'Annunziata per le vie del Borgo, vara bianca e azzurra con baldacchino, candele, fiori e corona d'oro, portatori, spettatori e banda; rientro prima dei fuochi di mezzanotte. `/trapani evento madonna`.
+
+### Verifica (2026-12-14)
+- `.\gradlew.bat clean build --no-build-cache`: 79 test unitari in 26 classi superati, 0 avvisi.
+- `.\gradlew.bat runAutotestCity`: ALL PASSED, 252 controlli, 0 falliti (esecuzione 39). Report in [reports/archivio/0.4.0](reports/archivio/0.4.0/test-report.md); jar verificati in `dist/`.
+
+## 0.3.0 — 2026-12-14
+
+### Veicoli
+- Linee reali degli autobus dai dati OSM (relazioni `route=bus`): 6 linee con 54 fermate in ordine importate nei dati della città (formato dati versione 3, i dati v2 restano leggibili).
+- Autobus di linea vicino ai giocatori: percorso stradale tra le fermate, sosta e annuncio di ogni fermata ai passeggeri.
+- Guida dei veicoli della città riunita in `PathDriver` (taxi e autobus di linea).
+- Sorpasso: taxi e autobus superano i veicoli lenti passando gradualmente sulla corsia opposta quando è libera, invece di attraversarli; conta anche il tempo passato a singhiozzo dietro un motorino lento, e una curva lontana non lo vieta più.
+
+### Responsabilità
+- Età consigliata (14 anni e più) nella schermata della scelta iniziale.
+- Modalità scuola (`gameplay.schoolMode`): organizzazioni non sceglibili e senza incarichi; città, indagini, beni confiscati e Memoria attivi.
+
+### Correzioni dagli studi
+- App notizie rinominata «Gazzetta della Falce» (testata di fantasia): «TrapaniOggi» è il nome di una testata reale.
+- Il finale del bivio per chi racconta tutto alla Procura si chiama «Collaboratore di giustizia», il termine giuridico per un ex affiliato; il grado delle organizzazioni che si chiamava così ora è «Incaricato».
+- Memoria: Locogrande indicato come oggi nel comune di Misiliscemi.
+- Festa della Madonna: i fuochi sul porto sono a mezzanotte, dopo la processione, come nella festa vera (prima alle 21).
+- Misteri: la chiesa di partenza e di rientro si sceglie (`events.misteriChurch`): il Purgatorio o la Chiesa del Collegio dei Gesuiti, da cui la processione è partita nel 2026.
+
+### Eventi
+- 21 marzo, Giornata della memoria e dell'impegno: corteo silenzioso di studenti e cittadini da Piazza Garibaldi a Piazza Vittorio Emanuele dietro uno striscione bianco, minuto di silenzio in piazza, nessun incarico dalle organizzazioni, nessun premio; i nomi delle vittime restano nell'app Memoria. `/trapani evento memoria`.
+
+### Vita civile
+- Memoria: sotto ogni scheda le vie, piazze e scuole reali intitolate alla persona (OpenStreetMap), con un'indicazione discreta per andarci e i segni grigi sulla mappa del telefono; solo dediche certe.
+- Beni confiscati, fasi vere: sigilli e amministratore giudiziario, confisca e bando del Comune, lavori con impalcatura, apertura dopo tre giorni di gioco, ognuna con il suo cartello; l'uso lo sceglie il bando secondo i bisogni del quartiere (doposcuola, centro giovanile, centro diurno per anziani, sportello antiracket, biblioteca, cooperativa). `/trapani confisca fasi`.
+- Beni confiscati: l'arresto del colpevole di un'indagine che appartiene a un'organizzazione immaginaria porta al sequestro di un immobile reale vicino a casa sua, poi alla confisca e all'assegnazione a un'associazione (doposcuola, biblioteca, centro giovanile, sportello antiracket, cooperativa); targa, volontari, volontariato del giocatore, notizie. `/trapani confisca` per gli amministratori.
+
+### Vita in città
+- Panchine nelle 74 posizioni reali di OpenStreetMap, rivolte verso la strada, con braccioli; durante la passeggiata i cittadini, soprattutto gli anziani, ci si siedono per un po' e si alzano quando cambiano attività.
+- Saluto di rispetto «Sabbinirica!» agli anziani, che rispondono «Santu e riccu!» (simpatia, una volta al giorno).
+- Abbanniate: al mattino pescivendoli e fruttivendoli gridano la merce in siciliano quando passa un giocatore.
+- Orologi veri sui lati della Torre dell'Orologio, che segnano l'ora del gioco.
+- Proverbi: tolti due doppioni, aggiunti otto proverbi attestati nelle raccolte (marinai, tavola, tempo, stagioni).
+
+### Città
+- Mulini a vento delle saline nelle 7 posizioni reali di OpenStreetMap: torre tonda in tufo, tetto conico, sei pale triangolari bianche, argine di terra battuta nelle vasche.
+- Cumuli di sale accanto ai mulini, uno scoperto e uno coperto di tegole.
+- Barche dei pescatori ormeggiate lungo i 34 moli reali e nei porticcioli, di legni diversi, salvate con il mondo.
+- Targa del bene confiscato accanto all'ingresso invece che davanti.
+- Paline alle fermate reali con i numeri delle linee che vi passano.
+- Campane delle chiese del centro a mezzogiorno (12 rintocchi) e alle 19 (7).
+
+### Verifica (2026-12-14)
+- `.\gradlew.bat clean build --no-build-cache`: 75 test unitari in 25 classi superati, 0 avvisi.
+- `.\gradlew.bat runAutotestCity`: ALL PASSED, 238 controlli, 0 falliti (esecuzione 34). Report in [reports/archivio/0.3.0](reports/archivio/0.3.0/test-report.md); jar verificati in `dist/`.
+
+## 0.2.0 — 2026-12-13
+
+### Giustizia
+- Reati segnalati con un evento comune (`TrapaniEvents.CRIME_COMMITTED`): aggressione, resistenza a pubblico ufficiale, inosservanza degli obblighi del giudice (danneggiamento ed estorsione predisposti).
+- Testimoni con carattere: gli agenti denunciano subito, i civili chiamano il 112 secondo indole e amicizie, i membri delle organizzazioni tacciono.
+- Livello di ricerca a stelle sull'HUD, inseguimento non violento di Polizia e Carabinieri del censimento, fermo, consegna spontanea, sequestro del pizzino.
+- Procedimento: centrale reale, avvocato del censimento, oblazione, processo per direttissima al Palazzo di Giustizia, dichiarazioni (ammissione, innocenza, collaborazione), sentenza con multa, lavori di pubblica utilità, pena sospesa o detenzione in cella (modalità Avventura), cauzione con obbligo di firma.
+- App "Fascicolo" nel telefono, comandi `/trapani giustizia`, giocatori-poliziotti che fermano giocatori ricercati.
+- Pattuglie: due agenti in divisa percorrono il marciapiede della via principale vicina al giocatore anche senza ricercati, e inseguono per primi chi commette un reato.
+
+### Indagini
+- Casi procedurali per forze dell'ordine e giornalisti: furti, truffe agli anziani, pressioni sui commercianti, con colpevole e sospettati tra i residenti.
+- Testimoni da interrogare e indizi da trovare in luoghi reali, bacheca investigativa (tasto B), mandato e arresto o inchiesta pubblicata, app "Indagine".
+- Truffe online della Polizia Postale come quarto tipo di caso, con elementi propri (voce al telefono, scheda telefonica, conto, rete del bar).
+
+### Città
+- Scale a chiocciola in ogni lotto con almeno due piani, con accesso alle terrazze; arredi semplici su ogni piano e banconi nei negozi.
+- Insegne con i nomi reali dei negozi sopra le porte (luminose di notte), targhe di chiese, monumenti e uffici pubblici, targhe delle vie vicino agli angoli.
+- Colombaia ricostruita: mura basse merlate attorno al cortile e torre ottagonale di 32 m al centro, invece dell'intero isolotto alzato all'altezza della torre.
+
+### Veicoli e traffico
+- Motorino, motocarro e utilitaria guidabili (W/S gas e freno, A/D sterzo), chiavi vendute dai concessionari e dai negozi di bici reali, un veicolo per chiave.
+- Traffico sulla rete stradale reale con conducenti visibili, corsia di destra, sensi unici e incroci; autobus con 8 posti che si fermano alle fermate reali.
+- Investimento di un pedone come nuovo reato.
+- Auto parcheggiate lungo i marciapiedi delle vie larghe (mezze sul marciapiede, sempre le stesse nello stesso posto), solo vicino ai giocatori.
+- Strisce pedonali dipinte sull'asfalto negli attraversamenti reali di OpenStreetMap.
+- Semafori nelle posizioni reali di OpenStreetMap: palo sul marciapiede, lanterne che seguono un ciclo di 40 s alternato tra le due vie dell'incrocio; traffico e taxi si fermano col rosso.
+- Taxi dall'app del telefono: arriva per le strade, ti porta a casa, alle stazioni o ai monumenti con un percorso stradale reale che rispetta i sensi unici, tassametro a € 4,00 + € 1,20/km.
+
+### Organizzazioni
+- "Sistema della Busta" (satira, astratto): il commerciante paga, rifiuta e denuncia (estorsione) o si unisce al comitato di strada; il giocatore può pagare al posto suo o denunciare il racket.
+- Carriera per gradi: l'appalto (tentata corruzione se l'impiegato rifiuta), la riunione delle famiglie (relazioni tra organizzazioni), le voci, il bivio con tre finali (capo famiglia, testimone di giustizia, una vita nuova).
+
+### Economia
+- Mutui per le case: anticipo del 20%, 60 rate giornaliere con l'8% d'interesse, casa ripresa dalla banca dopo tre rate non pagate, vendita con il mutuo aperto.
+- Stipendi giornalieri per ruolo, case in affitto o acquisto su lotti reali con protezione dagli altri giocatori, sfratto dopo tre giorni non pagati, `/trapani casa`.
+- Attività commerciali rilevabili con incasso giornaliero; app "Immobiliare" con pulsanti (le app del telefono ora ricevono i clic).
+
+### Telefono
+- Messaggi tra giocatori: rubrica dei giocatori collegati con i numeri, scrittura e risposta dall'app Messaggi, protezione dallo spam, copia per chi scrive.
+- Telefonate ai contatti: squilla, il cittadino risponde in siciliano con sottotitolo secondo l'ora e il rapporto (10 battute nuove); di notte spesso non risponde.
+
+### Cultura e memoria
+- Lingua "Sicilianu (sperimintali)" nel menu del gioco: le voci tradotte in siciliano, tutte le altre in italiano (mai l'inglese di ripiego).
+- Processione dei Misteri ogni 28 giorni di gioco, rappresentata in modo astratto e rispettoso, per vie reali del centro con percorso calcolato sulla rete stradale; fuochi d'artificio per la festa della Madonna; notizie speciali sul telefono.
+- App "Memoria": schede documentarie con fonti sulle vittime innocenti delle mafie nel Trapanese.
+
+### Dialoghi
+- 80 battute nuove (agenti, testimoni, commercianti e funzionari della carriera, compratori di attività, spettatori della processione, telefonate, tempo, cibo, mare, calcio, proverbi, curiosità sulla città, saluti): 239 in tutto in 80 argomenti, 199 in attesa di revisione da parte di un parlante.
+
+### Strumenti
+- `tools/gen_vehicle_textures.py` (texture dei veicoli e dei conducenti), `tools/export_bbmodel.py` (progetti Blockbench `.bbmodel` dei veicoli in `art/blockbench/`).
+
+### Popolazione
+- Circa un lavoratore su cinque fa un mestiere senza sede mappata (pescatori, muratori, impiegati, giornalisti, avvocati, salinari, autisti): prima i posti delle attività OSM bastavano per tutti e questi mestieri mancavano.
+- Gli agenti non scappano quando vengono colpiti; ordine generico «segui» per i cittadini (inseguimenti, accompagnamenti).
+
+## 0.1.0 — 2026-12-13
+
+Primo ciclo giocabile completo.
+
+### Città
+- Dimensione `trapani_mafia:trapani` generata dai dati OpenStreetMap (estratto Geofabrik del 2026-12-12) in scala 1:1, UTM 33N con origine fissa documentata.
+- Importer PBF riproducibile (`./gradlew importCity`), report di copertura e mappe di controllo.
+- 5.306 edifici suddivisi in 11.038 lotti con porte e numeri civici (sintetici dove OSM non li ha), 4.914 tratti di strada, 1.259 aree, 1.304 punti d'interesse, 1.125 tra mura e recinzioni, costa, porto, moli, saline.
+- Facciate mediterranee, balconi in ferro, terrazze con cisterne, tetti a padiglione, 14 monumenti riconosciuti con architetture dedicate.
+
+### Popolazione e dialoghi
+- Censimento persistente di 2.000 residenti con famiglie, lavori presso attività reali, case nei lotti reali, carattere e soprannomi.
+- Routine siciliane, materializzazione con budget e dematerializzazione, 128 skin generate.
+- Gli sconosciuti restano anonimi: nome e targhetta compaiono dopo la presentazione; la famiglia assegnata conosce il giocatore ed è già nei contatti.
+- 159 battute data-driven in siciliano/italiano/inglese (137 di vita quotidiana, 22 di negozi e missioni), conversazioni spontanee tra NPC, schermata di conversazione con ritratto.
+
+### Gioco
+- Economia server autoritativa con registro movimenti, negozi con scorte giornaliere, cibo trapanese, bancomat.
+- Telefono con messaggi, contatti, portafoglio, mappa, notizie, missioni.
+- Scelta iniziale del ruolo, quattro organizzazioni fittizie con gradi, reputazioni e relazioni dinamiche.
+- Missioni: consegne, "Il primo pizzino" con scelta morale, "Il primo turno", "Pranzo dalla mamma".
+
+### Qualità
+- Test JUnit (proiezione verificata contro PROJ, poligoni, formato dati, dati inclusi, schema delle battute).
+- Autotest nel client reale con screenshot: 65 controlli, inclusi i due percorsi della prima missione, l'HUD e il tick medio del server.

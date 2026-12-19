@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,open=false": {
+      "model": "trapani_mafia:block/arredi/stendibiancheria"
+    },
+    "facing=north,open=true": {
+      "model": "trapani_mafia:block/arredi/stendibiancheria_vuoto"
+    },
+    "facing=east,open=false": {
+      "model": "trapani_mafia:block/arredi/stendibiancheria",
+      "y": 90
+    },
+    "facing=east,open=true": {
+      "model": "trapani_mafia:block/arredi/stendibiancheria_vuoto",
+      "y": 90
+    },
+    "facing=south,open=false": {
+      "model": "trapani_mafia:block/arredi/stendibiancheria",
+      "y": 180
+    },
+    "facing=south,open=true": {
+      "model": "trapani_mafia:block/arredi/stendibiancheria_vuoto",
+      "y": 180
+    },
+    "facing=west,open=false": {
+      "model": "trapani_mafia:block/arredi/stendibiancheria",
+      "y": 270
+    },
+    "facing=west,open=true": {
+      "model": "trapani_mafia:block/arredi/stendibiancheria_vuoto",
+      "y": 270
+    }
+  }
+}

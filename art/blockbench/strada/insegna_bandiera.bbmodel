@@ -1,0 +1,479 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "insegna_bandiera",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 16,
+		"height": 16
+	},
+	"elements": [
+		{
+			"uuid": "41d1af15-d4d7-42a5-8a8b-4b48a9f44fa1",
+			"name": "faccia",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				7.3,
+				1,
+				3.4
+			],
+			"to": [
+				8.7,
+				11.4,
+				13.8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						10.6667,
+						0.7,
+						14.1333
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						16,
+						10.6667
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						10.6667,
+						0.7,
+						14.1333
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						16,
+						10.6667
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						10.6667,
+						0.7,
+						14.1333
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						10.6667,
+						0.7,
+						14.1333
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "9f48e4a3-db54-4bb6-ad72-fb37edab80b6",
+			"name": "braccio",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				7.6,
+				12,
+				2.6
+			],
+			"to": [
+				8.4,
+				12.8,
+				15.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						10.6667,
+						8.4,
+						10.9333
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						8,
+						10.6667,
+						14.4,
+						10.9333
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						8,
+						10.6667,
+						8.4,
+						10.9333
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						8,
+						10.6667,
+						14.4,
+						10.9333
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						8,
+						10.6667,
+						8.4,
+						14.9333
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						8,
+						10.6667,
+						8.4,
+						14.9333
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "9ee3b688-db9e-424f-b6f1-dfc2056bf124",
+			"name": "gancio_0",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				7.7,
+				11.4,
+				4.6
+			],
+			"to": [
+				8.3,
+				12,
+				5.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						10.6667,
+						8.3,
+						10.8667
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						8,
+						10.6667,
+						8.3,
+						10.8667
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						8,
+						10.6667,
+						8.3,
+						10.8667
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						8,
+						10.6667,
+						8.3,
+						10.8667
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "bace278d-bf75-4acc-a55b-1f89dee97048",
+			"name": "gancio_1",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				7.7,
+				11.4,
+				11.8
+			],
+			"to": [
+				8.3,
+				12,
+				12.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						10.6667,
+						8.3,
+						10.8667
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						8,
+						10.6667,
+						8.3,
+						10.8667
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						8,
+						10.6667,
+						8.3,
+						10.8667
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						8,
+						10.6667,
+						8.3,
+						10.8667
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "7d1bb9b2-5f2f-449c-a7c2-25c8bdbb6263",
+			"name": "piastra",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 4,
+			"type": "cube",
+			"from": [
+				6.8,
+				9.6,
+				15.4
+			],
+			"to": [
+				9.2,
+				14.6,
+				16
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						10.6667,
+						9.2,
+						12.3333
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						8,
+						10.6667,
+						8.3,
+						12.3333
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"west": {
+					"uv": [
+						8,
+						10.6667,
+						8.3,
+						12.3333
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						8,
+						10.6667,
+						9.2,
+						10.8667
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						8,
+						10.6667,
+						9.2,
+						10.8667
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"41d1af15-d4d7-42a5-8a8b-4b48a9f44fa1",
+		"9f48e4a3-db54-4bb6-ad72-fb37edab80b6",
+		"9ee3b688-db9e-424f-b6f1-dfc2056bf124",
+		"bace278d-bf75-4acc-a55b-1f89dee97048",
+		"7d1bb9b2-5f2f-449c-a7c2-25c8bdbb6263"
+	],
+	"textures": [
+		{
+			"uuid": "e2462084-6e51-444f-879a-52dfea1c1871",
+			"name": "insegna_bandiera_bar.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAwCAYAAABwrHhvAAAFI0lEQVR4nMVXW4hVVRj+9jr7FI3NCHqiAscxCoIRRwo1u0nZgxGBPfhgLxoIYhIJURT0EGH2Ir0YhC/6MIT6MIFdMBIySDAYujBOHpvOMS+NjoMzD3NmnNI5e6/4/3/9e+/xMrP24TQuPLPPv9fl+/7vvyxP8FLXEos7OEL6s/3t17Hy6ZVzClwdqGLXex8LAQJ/c/MOjNfG5wS8ta0VH+3Zyd+NvpwrcMUaHxufTsB33Dvv7lz2bMPkWbzqsQ68tnG1t910AuvWduKLb37ztptK4PGudkzVIwwN17zsphM4eeoiJiauYf2LXV520wnUoxif9/Ri7ZpHOdFms5tOgMa65zvx44kKJq5e87J9Rui9EsCV0Qmc6D3jbTedwLHjA7nsphD47MB+LLyvhEbG5UtDKPf14/DBHgwPXW4sB0719TcEPnl1EoPnLmD1mmewc89u3P/gA40RqJTzy0rj+Pc/YPcHu7Bj81YUi0W8umVTYwTOVvMlVbKv8hc/a2M19P38KxZ1LG6MQOX0AKauT+UmQLHXQeD/TE42RoDGn6f/QN6xadsWPPvCc3jnw/fRvmQxDh/qabwMz1bOYOnyZd7go1dG0Ll8GVY89QQn495PPsUvP/U2TqB88ne8vOEVbwLffXUEXx7qwaKOdgye/3vGtcbnwEo5Xwh0/Wzg3gQokw/s6/YCP/bt0Vw5E/ouJEmHLw3hjXffQvGu4k3zVCnde/fh6NdHvMG9CSwoLUTLvBZOqIP7u3FPS8tNa6jMRkdGOO5E5nat15vA+o0bsOLJVXjokYdv6bFv9VArJ9L1qXo+AuW+frTNb2PPFpRKfCGRCrMN8p4uodrYGAbPX+AKuh34jASoA9LnVoMulhtV8cn4XARmGr7x9Rkm+3NprkYYhmid35oqUB2o8m81/bn0fw8CV6zgjv88r/17nXjAWgtrAWMCRHEMEwRImFmLIAgQqEmxCwLE1mKkWIKNY95vjEEcx7yG1pMt59rkfaFQ4DmyeQ29J0A6vGCESAJEjBwYAwIMmp0j8MAYPoxJOADH2wEZJkPg+p4GzdG5DEyoUSwqsLeBADNQoKqwa7I7ECV4nhUSEnEUJd7FcSQO0fFq8x6ZJ0Kh28+H00JZkL4jcuo1EeRA8D9abPmQKIoSr1V2IkFzGkZaw3OOnGDEMBYUOwFWucmiR8TAworjRawdId3HBxMQxzqNv4bEJrEPM8rQU9QzHNt4+iZKRHoW1J6mjHW5QjHkty4fJAxKQmIcJd+z5EiZJAktuy6SUZxlI0lvOOnYZhLivXigxzoiUcQeaoJJ3IU1fVf5VQWdp2eoCSIxVwVctrsElDBYRGqy1y5RXQUQiOaAVkchDBMCSiJVRMrWKI4kjsjJ1eDk0spnQmoya6cMH0o1X0j6AO8LAtTr9Uztp3MahoSwRFDOpfhT7BUnaSquEYkyskE9p/imMZb6TsLg9nPGOwVYEUfOaFPgXqDNwyWgxp8+SiIk2TL/k9Sy0yepoV1PFVEyQtZyaIgpNyIpPedR0ulc7WfKT4mkzUrWaw/Q2teOpy1Yvc62YvHeORU7wCQMGTUSCZOcl3zQTplNOj2c4q5EFFgVyDYrKVkrfUA6rHhKMNLxtPOlTYoMLk+nRHBD56O6T/uJACcV4e4IDYM2I8NJEUsFSFaLtrxVqs8Rc9VCHTBzOWmmq1dp00kbGyFlVeDyY+LubM1+RZF7QZSRppveYFqy+tE+on1AAKQk9dJJEzTTpFwo/wOshXlx16KRVgAAAABJRU5ErkJggg==",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/insegna_bandiera_bar.png",
+			"width": 32,
+			"height": 48,
+			"uv_width": 16,
+			"uv_height": 16,
+			"folder": "block/arredi",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"ambientocclusion": false,
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

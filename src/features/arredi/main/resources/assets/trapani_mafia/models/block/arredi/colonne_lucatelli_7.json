@@ -1,0 +1,165 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/colonne_lucatelli.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/lucatelli",
+    "particle": "trapani_mafia:block/arredi/lucatelli"
+  },
+  "elements": [
+    {
+      "name": "colonna_1_1",
+      "from": [
+        5.8,
+        3.2,
+        -8.2
+      ],
+      "to": [
+        12.2,
+        28.0,
+        -1.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            3.5,
+            4.6667,
+            8.5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            3.5,
+            4.6667,
+            8.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            3.5,
+            4.6667,
+            8.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            3.5,
+            4.6667,
+            8.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "losanga",
+      "from": [
+        -2.8,
+        7.0,
+        -0.5
+      ],
+      "to": [
+        2.8,
+        12.6,
+        0.0
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          0.0,
+          9.8,
+          0.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8.3333,
+            0,
+            8.8,
+            0.7
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8.3333,
+            0,
+            8.375,
+            0.7
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8.3333,
+            0,
+            8.375,
+            0.7
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8.3333,
+            0,
+            8.8,
+            0.0625
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8.3333,
+            0,
+            8.8,
+            0.0625
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "losanga_buia",
+      "from": [
+        -1.8,
+        8.0,
+        -0.7
+      ],
+      "to": [
+        1.8,
+        11.6,
+        -0.5
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          0.0,
+          9.8,
+          0.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            6,
+            7.3333,
+            6.125
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

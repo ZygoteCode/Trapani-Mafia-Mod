@@ -1,0 +1,478 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "cesto_sale",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "a164e3f7-7195-44cb-a440-b7570acd7a9b",
+			"name": "cesto",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				3,
+				0,
+				3
+			],
+			"to": [
+				13,
+				8,
+				13
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						10,
+						8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						20,
+						0,
+						30,
+						8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						10,
+						0,
+						20,
+						8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						30,
+						0,
+						40,
+						8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						8,
+						10,
+						18
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						10,
+						8,
+						20,
+						18
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "0b819b32-c331-41eb-9dc0-8b80a873534f",
+			"name": "orlo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				2.6,
+				7.4,
+				2.6
+			],
+			"to": [
+				13.4,
+				8.6,
+				13.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						18,
+						10.8,
+						19.2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						22,
+						18,
+						32.8,
+						19.2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						11,
+						18,
+						21.8,
+						19.2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						33,
+						18,
+						43.8,
+						19.2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "f1139a97-da78-478c-b8d7-8c1fb8cc5b67",
+			"name": "sale_1",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				3.2,
+				8,
+				3.2
+			],
+			"to": [
+				12.8,
+				9.6,
+				12.8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						44,
+						18,
+						53.6,
+						19.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						20,
+						9.6,
+						21.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						54,
+						18,
+						63.6,
+						19.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						10,
+						20,
+						19.6,
+						21.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						20,
+						8,
+						29.6,
+						17.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						30,
+						8,
+						39.6,
+						17.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "bbecad4f-8d21-439d-8d9e-6e1a7b6b128a",
+			"name": "sale_2",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				4.8,
+				9.6,
+				4.8
+			],
+			"to": [
+				11.2,
+				11.2,
+				11.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						20,
+						20,
+						26.4,
+						21.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						34,
+						20,
+						40.4,
+						21.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						27,
+						20,
+						33.4,
+						21.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						41,
+						20,
+						47.4,
+						21.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						40,
+						0,
+						46.4,
+						6.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						47,
+						0,
+						53.4,
+						6.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "b602039a-ccee-4cad-8821-aa80fb901952",
+			"name": "sale_3",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 4,
+			"type": "cube",
+			"from": [
+				6.4,
+				11.2,
+				6.4
+			],
+			"to": [
+				9.6,
+				12.2,
+				9.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						48,
+						20,
+						51.2,
+						21
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						56,
+						20,
+						59.2,
+						21
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						52,
+						20,
+						55.2,
+						21
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						60,
+						20,
+						63.2,
+						21
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						22,
+						3.2,
+						25.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						4,
+						22,
+						7.2,
+						25.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"a164e3f7-7195-44cb-a440-b7570acd7a9b",
+		"0b819b32-c331-41eb-9dc0-8b80a873534f",
+		"f1139a97-da78-478c-b8d7-8c1fb8cc5b67",
+		"bbecad4f-8d21-439d-8d9e-6e1a7b6b128a",
+		"b602039a-ccee-4cad-8821-aa80fb901952"
+	],
+	"textures": [
+		{
+			"uuid": "c5f6e916-ccd1-4728-baea-68029ea4a8da",
+			"name": "cesto_sale.png",
+			"source": "data:image/png;base64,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",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/cesto_sale.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

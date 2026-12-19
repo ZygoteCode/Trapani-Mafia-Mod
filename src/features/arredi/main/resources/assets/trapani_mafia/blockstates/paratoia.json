@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,open=false": {
+      "model": "trapani_mafia:block/arredi/paratoia"
+    },
+    "facing=north,open=true": {
+      "model": "trapani_mafia:block/arredi/paratoia_aperta"
+    },
+    "facing=east,open=false": {
+      "model": "trapani_mafia:block/arredi/paratoia",
+      "y": 90
+    },
+    "facing=east,open=true": {
+      "model": "trapani_mafia:block/arredi/paratoia_aperta",
+      "y": 90
+    },
+    "facing=south,open=false": {
+      "model": "trapani_mafia:block/arredi/paratoia",
+      "y": 180
+    },
+    "facing=south,open=true": {
+      "model": "trapani_mafia:block/arredi/paratoia_aperta",
+      "y": 180
+    },
+    "facing=west,open=false": {
+      "model": "trapani_mafia:block/arredi/paratoia",
+      "y": 270
+    },
+    "facing=west,open=true": {
+      "model": "trapani_mafia:block/arredi/paratoia_aperta",
+      "y": 270
+    }
+  }
+}

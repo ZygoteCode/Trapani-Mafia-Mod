@@ -1,0 +1,78 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/strada/lenzuolo.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/soglia",
+    "particle": "trapani_mafia:block/arredi/soglia"
+  },
+  "elements": [
+    {
+      "name": "telo",
+      "from": [
+        0.4,
+        -9,
+        15.2
+      ],
+      "to": [
+        15.6,
+        15.6,
+        15.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "piega",
+      "from": [
+        0.4,
+        15.6,
+        15.2
+      ],
+      "to": [
+        15.6,
+        15.6,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            8,
+            8,
+            8.5
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            8,
+            8,
+            8.5
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

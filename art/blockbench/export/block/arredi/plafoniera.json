@@ -1,0 +1,131 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "trapani_mafia:block/arredi/elettro",
+		"particle": "trapani_mafia:block/arredi/elettro"
+	},
+	"elements": [
+		{
+			"name": "ghiera",
+			"from": [
+				4,
+				15,
+				4
+			],
+			"to": [
+				12,
+				16,
+				12
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						10,
+						6,
+						10.25
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						4,
+						10,
+						6,
+						10.25
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						4,
+						10,
+						6,
+						10.25
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						4,
+						10,
+						6,
+						10.25
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						4,
+						10,
+						6,
+						12
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "vetro",
+			"from": [
+				4.6,
+				13.2,
+				4.6
+			],
+			"to": [
+				11.4,
+				15,
+				11.4
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						12,
+						10
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						8,
+						8,
+						12,
+						10
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						12,
+						10
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						8,
+						8,
+						12,
+						10
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						8,
+						8,
+						12,
+						10
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

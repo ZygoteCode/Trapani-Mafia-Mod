@@ -1,0 +1,283 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/architettura/portafinestra_stretta_mezza.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/finestra_moderna_bianca",
+    "1": "trapani_mafia:block/arredi/vetri",
+    "particle": "trapani_mafia:block/arredi/finestra_moderna_bianca"
+  },
+  "elements": [
+    {
+      "name": "soglia",
+      "from": [
+        0.0,
+        -15.6,
+        0.0
+      ],
+      "to": [
+        16.0,
+        -15.6,
+        16.0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            8,
+            8,
+            12,
+            10
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "cassonetto",
+      "from": [
+        0.0,
+        13.4,
+        2.4
+      ],
+      "to": [
+        16.0,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            11,
+            12,
+            13
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            11,
+            12,
+            13
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8.25,
+            13.25,
+            11.75,
+            15.75
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "spalla_sx",
+      "from": [
+        0.05,
+        -16.0,
+        6.6
+      ],
+      "to": [
+        0.05,
+        13.4,
+        16.0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            12,
+            14.5,
+            16,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "spalla_dx",
+      "from": [
+        15.95,
+        -16.0,
+        6.6
+      ],
+      "to": [
+        15.95,
+        13.4,
+        16.0
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            12,
+            14.5,
+            16,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "imbotte",
+      "from": [
+        0.0,
+        -16.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            12,
+            13,
+            16,
+            14.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            13,
+            16,
+            14.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "telo",
+      "from": [
+        0.2,
+        -0.6,
+        3.8
+      ],
+      "to": [
+        15.8,
+        13.4,
+        3.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            4.5,
+            4,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            4.5,
+            4,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "anta",
+      "from": [
+        0.0,
+        -15.6,
+        6.0
+      ],
+      "to": [
+        16.0,
+        13.4,
+        6.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            8,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "vetro",
+      "from": [
+        0.8,
+        -15.6,
+        6.6
+      ],
+      "to": [
+        15.2,
+        13.4,
+        6.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            12,
+            8
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "tenda",
+      "from": [
+        0.2,
+        -15.6,
+        10.0
+      ],
+      "to": [
+        8.0,
+        13.4,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.75,
+            12,
+            7,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4.75,
+            12,
+            7,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

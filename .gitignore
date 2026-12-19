@@ -1,0 +1,47 @@
+# Gradle / Loom
+.gradle/
+build/
+out/
+run/
+runs/
+classes/
+*.log
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+bin/
+
+# Raw OpenStreetMap extracts (re-downloadable, see docs/CITY_DATA_SOURCES.md)
+city-data/osm/*.pbf
+city-data/osm/*.part
+city-data/osm/*.md5
+
+# Python tool caches
+__pycache__/
+*.pyc
+
+# Built releases and logs of the game (releases go to GitHub Releases)
+dist/
+logs/
+
+# Downloaded third-party data: re-downloadable with tools/ and docs/CITY_DATA_SOURCES.md,
+# each under its own licence; only our own transcriptions (city-data/atm) are kept here
+city-data/dem/
+city-data/lidar-mase/
+city-data/sitr-2000/
+city-data/microsoft-edifici/
+city-data/altezze/
+city-data/osm/
+*.tif
+*.tiff
+
+# Local settings
+.claude/settings.local.json
+.env

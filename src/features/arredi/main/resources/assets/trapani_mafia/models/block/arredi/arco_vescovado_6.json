@@ -1,0 +1,81 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/arco_vescovado.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/vescovado",
+    "particle": "trapani_mafia:block/arredi/vescovado"
+  },
+  "elements": [
+    {
+      "name": "ghiera_11",
+      "from": [
+        1.135,
+        13.402,
+        -1.6
+      ],
+      "to": [
+        8.301,
+        17.802,
+        0.0
+      ],
+      "rotation": {
+        "angle": 26.82,
+        "axis": "z",
+        "origin": [
+          4.718,
+          15.602,
+          0.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            4.8958,
+            0.55
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            4.2,
+            0.55
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            4.2,
+            0.55
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            4,
+            0,
+            4.8958,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            4,
+            0,
+            4.8958,
+            0.2
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

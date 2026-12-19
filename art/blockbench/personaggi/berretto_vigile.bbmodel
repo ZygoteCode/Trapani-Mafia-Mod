@@ -1,0 +1,409 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "berretto_vigile",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "c11dc5ed-b9ae-44eb-be02-1d82e97a0c30",
+			"name": "fascia",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				0.75,
+				10.19,
+				0.75
+			],
+			"to": [
+				15.25,
+				15.09,
+				15.25
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						8,
+						2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						16,
+						0,
+						24,
+						2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						8,
+						0,
+						16,
+						2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						24,
+						0,
+						32,
+						2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "054564a7-9e49-4100-9fb9-8e8e8b1ebeed",
+			"name": "piatto",
+			"origin": [
+				8,
+				14.4,
+				8
+			],
+			"rotation": [
+				-4,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				0,
+				14.24,
+				0.32
+			],
+			"to": [
+				16,
+				16.8,
+				16.32
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						32,
+						0,
+						42,
+						1.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						52,
+						0,
+						62,
+						1.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						42,
+						0,
+						52,
+						1.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						2,
+						10,
+						3.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						4,
+						10,
+						14
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						10,
+						4,
+						20,
+						14
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "d55474c5-8696-478c-af99-df9d9bd2619c",
+			"name": "punta",
+			"origin": [
+				8,
+				16,
+				8
+			],
+			"rotation": [
+				-9,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				2.4,
+				16.48,
+				0.96
+			],
+			"to": [
+				13.6,
+				17.76,
+				11.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						2,
+						17,
+						2.8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						24,
+						2,
+						30.4,
+						2.8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						17,
+						2,
+						24,
+						2.8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						31,
+						2,
+						37.4,
+						2.8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						20,
+						4,
+						27,
+						10.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						27,
+						4,
+						34,
+						10.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "e77dadb0-8f8f-4396-959a-e474c8919ff0",
+			"name": "visiera",
+			"origin": [
+				8,
+				10.88,
+				0.96
+			],
+			"rotation": [
+				14,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				2.24,
+				10.4,
+				-3.04
+			],
+			"to": [
+				13.76,
+				11.2,
+				1.28
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						38,
+						2,
+						45.2,
+						2.5
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						54,
+						2,
+						56.7,
+						2.5
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						46,
+						2,
+						53.2,
+						2.5
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						57,
+						2,
+						59.7,
+						2.5
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						14,
+						7.2,
+						16.7
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						8,
+						14,
+						15.2,
+						16.7
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"c11dc5ed-b9ae-44eb-be02-1d82e97a0c30",
+		"054564a7-9e49-4100-9fb9-8e8e8b1ebeed",
+		"d55474c5-8696-478c-af99-df9d9bd2619c",
+		"e77dadb0-8f8f-4396-959a-e474c8919ff0"
+	],
+	"textures": [
+		{
+			"uuid": "315cb624-b6b5-47c8-b7d1-52c9f5dd5222",
+			"name": "berretto_vigile.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAD6ElEQVR4nO2Xu24UUQyGPZe9JbuJskJKEBQJEg0dD0KH8jI0iGegoUNCFGl5FQpakAgKFGHFXua2O4M+n/VsEqWiYAnyL41y5syx49/2sb3Ro6fPGpFI4jiWhlUUSdPUEkW81wJY1/VS/4o07EjTNBKxihM9ZzKAbyYXzutuq3/zTeTDu1fS7Xak0+moXJblkqaJfut2u7JYLCRJEpXr9XpSlqWu67qW5XIlvV5X1+zxLJdL6ff7UlWV6kPvfD6XwWCgejjL/snJYzVErcCmZq1kQ/Q64jiFmZKHTEt+TZDvKOaJ40Tev3nZkn/7+kW7HxyMFGdrJYvRPFmWSb/fkzRN9VmtVrK7u6uEMB7ytg/BwaAveZ6rPt75RiBns5nqs/3RaKi6IX81QCD69OljA+EkIcq1et28hzKUgvH4QIbDoIjvrCGDAQCjkC2KQv2Evp2dnXVUM9UFOaJmQMaM5gxneSfSxydPWkM129aO4yywqBvs+9V3zoTM3siff/28ERKRlKhg7NV/hPdMeVlWEseR7O/fuyb4vyCq66LB+0Tr8vJS/4KQhh2ZTn/JaLQnZ2dnrVftvlnUSePVqtYUPT19LlW1VHlSEX3I8M2yi5TWa9dIm9a93nArDk4pEBiEsQcHB3r/iyJXcjhkNBpJnmdaTDAacmEdKRkyJFwZ0TuJI7gG3FkIWxpa+rOGtKUm8rxvC+lwuCuz2VzvNEQAhk0mExmPx7pnxQNyVolxECStYnOGegB5zkCQh+vEOSuQPMhyhshbJm0L8cXFd80ACECW6JINe3t7bdEhjSGCoXleqNHIANsHdkVwBE6yombfOMs7LcnqDbK8b80BR0f31ViMg+h0OtW0D9ENEWIPxxA1erYZzhlLdavOkEGOTGDPOgqOoaXxjZqDPrsKW82AosjXRSmSyeRnm5oYhXEMIuxZ+nLOiJvh1jVCv47bNXrq2maD0OoA5G3N2W3WgNh6NwUvTbt6z0lh9ok8/R+Dw+QVhguMx2gjZ6luM4BlVCAWom9TmA095mBkrvbzv42UFMWgw8NDnfKqqpSqqrUIks7z+UIdgGOwE+dANkQ10jWdoShK6XRonYM7NS+ktEHLApxhdYAOwJBUlsW6rYWKbvfdohrG2TDNWRe5S4i530Ta2hVXwbpCli103wqatTMrbGRDGKPDjL/NYvaniB48PNYB+vDoYYgsdzNJ5Nv5l/ZuWvG7be6+OVvfNaT28/bH9/NrPyZsUrtJHtj+/4DUFoEQM/6G4G3k16fb3wMOh8PhcDgcDofD4XA4HA6Hw+FwOBwOh8PhcDgcDofD4XA4HA6Hw+FwOORfw2/rieFBKWmLhgAAAABJRU5ErkJggg==",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/berretto_vigile.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

@@ -1,0 +1,91 @@
+Trapani Mafia Mod
+Copyright (c) 2026 Trapani Mafia Mod contributors
+
+This product includes data from OpenStreetMap
+-------------------------------------------------
+Map data © OpenStreetMap contributors, available under the Open Database License (ODbL) 1.0.
+https://www.openstreetmap.org/copyright
+
+The file data/trapani_mafia/city/trapani_city.tpcd is a Derivative Database produced by
+it.trapanimafia.importer.CityImporter from the Geofabrik extract "italy/isole"
+(replication timestamp recorded in the file and in reports/city-coverage-report.md).
+It is made available under the ODbL 1.0. The importer source code (src/importer) is the
+means to reproduce it from the original OpenStreetMap data; see docs/CITY_DATA_SOURCES.md.
+Synthetic house numbers and procedural lots are flagged as such in the data and are not
+OpenStreetMap facts.
+
+The same file also holds, marked by their own references (from 10^15 and from 2*10^15 on), houses that OpenStreetMap does
+not have, and the heights of all of them:
+- Regione Siciliana, Sistema Informativo Territoriale Regionale (SITR), Carta Tecnica Numerica 1:2000, volumetric units
+  (https://www.sitr.regione.sicilia.it) - CC BY 4.0. Outlines simplified and merged, heights of the eaves over the ground.
+- Microsoft, Global ML Building Footprints (https://github.com/microsoft/GlobalMLBuildingFootprints), square 122010203 of the
+  release of 2026-02-03 - Community Data License Agreement, Permissive, Version 2.0 (CDLA-Permissive-2.0). Outlines moved to
+  the grid of the game; those on roads, in the water or where the laser sees no house left out.
+- Ministero dell'Ambiente e della Sicurezza Energetica (MASE), Piano Straordinario di Telerilevamento Ambientale, LiDAR
+  surface and terrain models at 2 m (https://sim.mase.gov.it/pst/) - CC BY 4.0. The height of each house is taken from the
+  difference of the two models; the surveys are of 2008-2013.
+None of these licences is withdrawn by the ODbL of the file: whoever uses the data must credit these sources too.
+
+This product includes elevation data
+-------------------------------------------------
+The file data/trapani_mafia/city/trapani_terrain.tpth (heights of the land and depths of the sea of the
+city region, built by tools/build_terrain.py; see docs/studi/TRAPANI_FEDELTA_VISIVA.md, section 7) is
+derived from:
+- Regione Siciliana, Sistema Informativo Territoriale Regionale (SITR), "MDT 2013" LiDAR terrain model,
+  2 m (https://map.sitr.regione.sicilia.it). The SITR publishes its data under CC BY 4.0; the licence of
+  this layer is to be confirmed with the SITR before a release that contains the file.
+- Tarquini S., Isola I., Favalli M., Battistini A., Dotta G. (2023). TINITALY, a digital elevation model of
+  Italy with a 10 meters cell size (Version 1.1). Istituto Nazionale di Geofisica e Vulcanologia (INGV).
+  https://doi.org/10.13127/tinitaly/1.1 - CC BY 4.0.
+- EMODnet Bathymetry Consortium: EMODnet Digital Bathymetry (DTM 2024), https://emodnet.ec.europa.eu - CC BY 4.0.
+- MASE, Piano Straordinario di Telerilevamento Ambientale, LiDAR terrain model at 2 m, for the terraces behind the Mura di
+  Tramontana only (https://sim.mase.gov.it/pst/) - CC BY 4.0.
+The heights were resampled to cells of 4 m and rounded to a quarter of a metre.
+
+The file data/trapani_mafia/city/trapani_orizzonte.tphz (the far horizon: Monte Cofano, the Egadi islands, the
+inland hills; built by tools/build_horizon.py) is derived from the Copernicus DEM GLO-30:
+© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European
+Union and ESA; all rights reserved. The heights were resampled to cells of 100 m and rounded to a metre, the
+summit of Monte Cofano raised to its surveyed height; what covers the ground comes from OpenStreetMap, as above.
+The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for
+any use of the Copernicus WorldDEM-30.
+
+Architectural reference
+-------------------------------------------------
+The design of this mod was informed by Napulicraft (https://github.com/Souhail-dev-cpu/napulicraft),
+MIT License, Copyright (c) 2026 Demae. The repository was studied for its architecture
+(feature-based source layout, virtual population, materialization limits, data attachments,
+client test runs). No source code, texture, sound, model or text from Napulicraft is included
+in Trapani Mafia Mod.
+
+This product includes fonts
+-------------------------------------------------
+The words on the boards of the shops, on the plaques and on the road signs are written with four typefaces, each under the
+SIL Open Font License 1.1; the licences are beside them, in assets/trapani_mafia/font/licenze:
+- lapide.ttf: Cinzel Bold, Copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel);
+- insegna.ttf: Bebas Neue, Copyright 2010 by Dharma Type (https://github.com/google/fonts/tree/main/ofl/bebasneue);
+- corsivo.ttf: Lobster Two Bold, Copyright (c) 2011, Pablo Impallari and Igino Marini, with Reserved Font Names "Lobster" and
+  "Lobster Two" (https://github.com/google/fonts/tree/main/ofl/lobstertwo);
+- segnaletica.ttf: Titillium Web SemiBold, Copyright (c) 2009-2011 by Accademia di Belle Arti di Urbino and students of MA
+  course of Visual design (https://github.com/google/fonts/tree/main/ofl/titilliumweb).
+
+This product includes a sound recording
+-------------------------------------------------
+The cry of the gulls (assets/trapani_mafia/sounds/fauna) is cut from "Western gull, Golden Gate National Recreation Area,
+California", Natural Sounds gallery of the U.S. National Park Service
+(https://www.nps.gov/subjects/sound/sounds-western-gull.htm): a work in the public domain, credited as the gallery asks.
+The western gull is a near relative of the yellow-legged gull of Trapani, for whose voice no recording with a licence
+suited to this mod was found.
+
+Original assets
+-------------------------------------------------
+Resident skins (tools/gen_resident_skins.py), item textures (tools/gen_item_textures.py),
+dialogue lines and all other assets were created for this project and are released under the
+MIT License. Uniforms are generic colour schemes without official insignia.
+
+Fiction and real people
+-------------------------------------------------
+The criminal organisations, their leaders, members and events are fictional and satirical.
+Generated citizens are not real people; surnames notably associated with real organised-crime
+figures, magistrates or victims are excluded from the name pools. Rosy Abate is a protected
+fictional character and is not used.

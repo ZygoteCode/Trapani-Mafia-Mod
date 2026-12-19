@@ -1,0 +1,171 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "trapani_mafia:block/arredi/mobili_noce",
+		"1": "trapani_mafia:block/arredi/chiesa",
+		"particle": "trapani_mafia:block/arredi/mobili_noce"
+	},
+	"elements": [
+		{
+			"name": "corpo_0",
+			"from": [
+				0,
+				0,
+				4
+			],
+			"to": [
+				16,
+				34,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						8,
+						4,
+						12
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						0,
+						8,
+						3,
+						12
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "corpo_1",
+			"from": [
+				16,
+				0,
+				4
+			],
+			"to": [
+				32,
+				34,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						4,
+						8
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						0,
+						8,
+						3,
+						12
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "tenda",
+			"from": [
+				2,
+				1.4,
+				3.8
+			],
+			"to": [
+				14,
+				28,
+				3.8
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0,
+						16,
+						8
+					],
+					"texture": "#1"
+				}
+			}
+		},
+		{
+			"name": "cornice",
+			"from": [
+				-0.6,
+				34,
+				3
+			],
+			"to": [
+				32,
+				37,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						8,
+						8,
+						8.75
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						4,
+						8,
+						7.25,
+						8.75
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						4,
+						8,
+						8,
+						8.75
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						4,
+						8,
+						7.25,
+						8.75
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						4,
+						8,
+						8,
+						11.25
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						4,
+						8,
+						8,
+						11.25
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

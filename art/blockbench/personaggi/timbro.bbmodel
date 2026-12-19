@@ -1,0 +1,310 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "timbro",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 32,
+		"height": 32
+	},
+	"elements": [
+		{
+			"uuid": "501556cd-57f3-4606-af09-e4cffdef3456",
+			"name": "pomo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				6.8,
+				2.6,
+				5.8
+			],
+			"to": [
+				9.2,
+				5,
+				8.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						2.4,
+						2.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						6,
+						0,
+						8.4,
+						2.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						3,
+						0,
+						5.4,
+						2.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						9,
+						0,
+						11.4,
+						2.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						12,
+						0,
+						14.4,
+						2.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						15,
+						0,
+						17.4,
+						2.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "2314ca8b-f20c-4ea2-a807-32a4d4d631a3",
+			"name": "fusto",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				7.3,
+				0,
+				6.3
+			],
+			"to": [
+				8.7,
+				2.8,
+				7.7
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						18,
+						0,
+						19.4,
+						2.8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						22,
+						0,
+						23.4,
+						2.8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						20,
+						0,
+						21.4,
+						2.8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						24,
+						0,
+						25.4,
+						2.8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						26,
+						0,
+						27.4,
+						1.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						28,
+						0,
+						29.4,
+						1.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "21e64b23-2df9-43a4-b17b-6f4878cce6b5",
+			"name": "base",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				5.4,
+				-2,
+				4.9
+			],
+			"to": [
+				10.6,
+				0.1,
+				9.1
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						3,
+						5.2,
+						5.1
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						12,
+						3,
+						16.2,
+						5.1
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						6,
+						3,
+						11.2,
+						5.1
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						17,
+						3,
+						21.2,
+						5.1
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						6,
+						5.2,
+						10.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						6,
+						6,
+						11.2,
+						10.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"501556cd-57f3-4606-af09-e4cffdef3456",
+		"2314ca8b-f20c-4ea2-a807-32a4d4d631a3",
+		"21e64b23-2df9-43a4-b17b-6f4878cce6b5"
+	],
+	"textures": [
+		{
+			"uuid": "d4323138-7a04-402f-8a16-c26a6fa63d43",
+			"name": "timbro.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACLklEQVR4nO1UwW7TQBB9s+vEEVLaJilNWwL0gsQHcORcIfEJ/A1XLkh8B3ck6BW4cgFVCkKUhtRUrUuTNk283kVv4hBOyEg9IT8rGjs7O/PmzezKsycPwsFRiu2baxABDpMUvW4Ls9zjYJjizub8/fuPM+xstdFs1PA1OcXOZhv9ZITj9BxbnTXc7tzA58EJfAi411vH6CrDt6MzELe6q7gYX6K30cL7/QE22qt48eqjcM0gqA/qkUEIgA9QmzmvwUgqMgIRgfMeRgTeB7V8FvuJyApq1mDmvMYICLBG8yD3QeOoX2H1nfvpyE0kYQwD0YomUZYisLL8Vj8S4KeQ9Hw/QZJcn2ROkzMxiT5/3RegX6QdLAl4H5QtwSBUIPceK40aElZkDKLIaHWNmsX51QyjiUN6OcV6M8Z0Usd4fAG3EqPTamKQ/MR4muHpyw/LMv+CiFXwF7MFfyxQclZi7bwKVsOqF2Sz3GtlzgeVnZYZw8KhJGRv92GghHkIyoZkGMPx24gOoMpeJKFfw1pMXI4aJS4S5moCrLA9wKM3b8sp8Gnb4cvwRCeUKuwfHuNut437wwhSzCgrnebzAXy8965U4LKIWD3lpNyslnJS/tja33LSJ+b/15l5QcAUvZ069nR+XEiCyELQISQRUlmcguuE4XnnhLPftExERYg6k4N3gSDz/p8HrBSBODJ6sXDKXb6cZJ5nvYggmHmvLZgUxCpUqFChQoUKFSpU+K/wC/tMDr1kCY4EAAAAAElFTkSuQmCC",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/timbro.png",
+			"width": 32,
+			"height": 32,
+			"uv_width": 32,
+			"uv_height": 32,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

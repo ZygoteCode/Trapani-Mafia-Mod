@@ -1,0 +1,202 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/portale_rua.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/rua_nova",
+    "particle": "trapani_mafia:block/arredi/rua_nova"
+  },
+  "elements": [
+    {
+      "name": "muro_47",
+      "from": [
+        5.57,
+        14.0,
+        8.0
+      ],
+      "to": [
+        25.0,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.7,
+            2,
+            2.643,
+            2.25
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            6.4,
+            0,
+            8.343,
+            0.25
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6.4,
+            0,
+            7.2,
+            0.25
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            6.4,
+            0,
+            8.343,
+            1
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "conci_2",
+      "from": [
+        12.624,
+        8.009,
+        6.8
+      ],
+      "to": [
+        17.826,
+        13.009,
+        8.0
+      ],
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": -55.38,
+        "origin": [
+          15.225,
+          10.509,
+          0.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            6.4,
+            0,
+            6.9202,
+            0.625
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6.4,
+            0,
+            6.52,
+            0.625
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6.4,
+            0,
+            6.52,
+            0.625
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6.4,
+            0,
+            6.9202,
+            0.15
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            6.4,
+            0,
+            6.9202,
+            0.15
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "conci_3",
+      "from": [
+        9.667,
+        11.347,
+        6.1
+      ],
+      "to": [
+        14.869,
+        16.347,
+        8.0
+      ],
+      "rotation": {
+        "angle": -41.54,
+        "axis": "z",
+        "origin": [
+          12.268,
+          13.847,
+          0.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            6.4,
+            0,
+            6.9202,
+            0.625
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6.4,
+            0,
+            6.59,
+            0.625
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6.4,
+            0,
+            6.59,
+            0.625
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6.4,
+            0,
+            6.9202,
+            0.2375
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            6.4,
+            0,
+            6.9202,
+            0.2375
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

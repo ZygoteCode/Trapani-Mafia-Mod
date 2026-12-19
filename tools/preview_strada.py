@@ -1,0 +1,425 @@
+#!/usr/bin/env python3
+"""
+A walk in the generated city without the game: the blocks CityPreviewTest wrote to build/anteprime-citta, seen in perspective
+from a point of the street, with their models, their textures and the light of the game (sky light and lamps spread from cell to
+cell, the shade of every side).
+
+    python -P -E tools/preview_strada.py corso -520 66 160 90 5             from x y z, looking to yaw 90 (west), 5 degrees down
+    python -P -E tools/preview_strada.py corso -520 66 160 90 5 notte out.png 1280 720
+
+The yaw is the game's: 0 south, 90 west, 180 north, 270 east. y is the height of the eyes. "giorno" or "notte" may follow, then
+the picture's name and its size; and at the end "figure=<file.json>", the people and the animals to put in it (tools/figure_bb.py), and
+"acqua=#rrggbb", the colour the water has in the biome.
+"""
+import json
+import math
+import os
+import sys
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import figure_bb  # noqa: E402
+import preview_citta as city  # noqa: E402
+
+NEAR = 0.06
+STEPS = {"up": (1, 0, 0), "down": (-1, 0, 0), "south": (0, 1, 0), "north": (0, -1, 0), "east": (0, 0, 1), "west": (0, 0, -1)}  # y, z, x
+SHADES = {"up": 1.0, "down": 0.5, "north": 0.8, "south": 0.8, "east": 0.6, "west": 0.6}  # what shade_direction_override asks for
+NORMALS = {"up": (0, 1, 0), "down": (0, -1, 0), "south": (0, 0, 1), "north": (0, 0, -1), "east": (1, 0, 0), "west": (-1, 0, 0)}
+
+
+def spread(source, opaque):
+    """Light from its sources to the cells around, one less for every step, never through what is opaque."""
+    light = np.where(opaque, 0, source).astype(np.int8)
+    for _ in range(15):
+        best = light.copy()
+        for dy, dz, dx in STEPS.values():
+            moved = np.zeros_like(light)
+            a = [slice(max(0, d), light.shape[i] + min(0, d)) for i, d in enumerate((dy, dz, dx))]
+            b = [slice(max(0, -d), light.shape[i] + min(0, -d)) for i, d in enumerate((dy, dz, dx))]
+            moved[tuple(a)] = light[tuple(b)] - 1
+            best = np.maximum(best, moved)
+        best[opaque] = 0
+        if (best == light).all():
+            break
+        light = best
+    return light
+
+
+def indoors():
+    """The light of what stands inside the houses, from its catalogue."""
+    path = os.path.join(city.ROOT, "src", "features", "arredi", "main", "resources", "data", "trapani_mafia", "arredi", "interni.json")
+    with open(path, encoding="utf-8") as f:
+        return {"trapani_mafia:" + p["id"]: p["light"] for p in json.load(f)["pieces"] if "light" in p}
+
+
+INDOORS = indoors()
+
+
+def lamp(state):
+    """The light a state gives, as near as needed."""
+    name, props = city.parse(state)
+    if props.get("lit") == "false":
+        return 0
+    if props.get("luce") == "true":
+        return 14
+    if name in INDOORS:
+        return INDOORS[name]
+    for key, level in (("solaio_lampada", 14), ("lanterna", 15), ("lampione", 15), ("croce_farmacia", 12), ("lantern", 15), ("sea_lantern", 15), ("glowstone", 15),
+                       ("torch", 14), ("shroomlight", 15), ("froglight", 15), ("redstone_lamp", 15), ("candle", 6)):
+        if key in name:
+            return level
+    if name == "minecraft:light":
+        return int(props.get("level", 15))
+    return 0
+
+
+class Scene:
+    def __init__(self, name, night=False):
+        self.name = name
+        self.palette, self.blocks, self.origin = city.load(name)
+        self.assets = city.Assets()
+        self.view = city.View(self.assets, 0, 16)
+        self.night = night
+        h, d, w = self.blocks.shape
+        self.empty = np.array([s.split("[")[0] in ("minecraft:air", "minecraft:cave_air", "minecraft:light", "minecraft:structure_void") for s in self.palette])
+        self.whole = np.array([self.view.whole(s) for s in self.palette])
+        self.opaque = self.whole[self.blocks]
+        sky = np.zeros((h, d, w), np.int8)
+        open_air = np.ones((d, w), bool)
+        for y in range(h - 1, -1, -1):
+            open_air &= ~self.opaque[y]
+            sky[y][open_air] = 15
+        self.sky = spread(sky, self.opaque)
+        self.glow = spread(np.array([lamp(s) for s in self.palette], np.int8)[self.blocks], self.opaque)
+        self.quads = {}
+        self.figures = []
+
+    def light(self, y, z, x):
+        """The brightness (0..1) of a cell, the open sky beyond the edges."""
+        h, d, w = self.blocks.shape
+        if not (0 <= y < h and 0 <= z < d and 0 <= x < w):
+            sky, glow = 15, 0
+        else:
+            sky, glow = int(self.sky[y, z, x]), int(self.glow[y, z, x])
+
+        def curve(level):
+            f = level / 15
+            return f / (4 - 3 * f)
+
+        day = 0.16 if self.night else 1.0
+        s, g = curve(sky) * day, curve(glow) * 1.15
+        colour = np.array([max(s * (0.62 if self.night else 1), g), max(s * (0.72 if self.night else 1), g * 0.88), max(s, g * 0.68)])
+        return np.clip(0.04 + 0.96 * colour, 0, 1)
+
+    def faces(self, state, look):
+        """The quads of a state in block units: (corners 4x3, normal, uv, spin, texture, tint, glow, side it lies on or None, its shade or None)."""
+        key = (state, look)
+        if key not in self.quads:
+            out = []
+            quads = self.view.quads(state, look)
+            if city.parse(state)[0] == "minecraft:water":
+                quads = [([(0, 14, 0), (16, 14, 0), (16, 14, 16), (0, 14, 16)], (0, 0, 16, 16), 0, "minecraft:block/water_still", city.TINTS["water"], 0, None)]
+            elif "waterlogged=true" in state:
+                quads = list(quads) + [([(0, 14, 0), (16, 14, 0), (16, 14, 16), (0, 14, 16)], (0, 0, 16, 16), 0, "minecraft:block/water_still", city.TINTS["water"], 0, None)]
+            for corners, uv, spin, texture, tint, glow, as_if in quads:
+                c = np.array(corners, np.float64) / 16
+                n = np.cross(c[3] - c[0], c[1] - c[0])
+                size = np.linalg.norm(n)
+                if size < 1e-9:
+                    continue
+                n /= size
+                on = None
+                for side, normal in NORMALS.items():
+                    if np.dot(n, normal) > 0.999 and abs(np.dot(c[0], normal) - (1 if sum(normal) > 0 else 0)) < 1e-3:
+                        on = side
+                out.append((c, n, uv, spin, self.assets.texture(texture), tint, glow, on, SHADES.get(as_if)))
+            self.quads[key] = out
+        return self.quads[key]
+
+    def written(self):
+        """The words on the boards and on the plaques, as ScrittaRenderer writes them: (corners, normal, picture of the words, light)."""
+        path = os.path.join(city.SRC, self.name + ".scritte.json")
+        if not os.path.exists(path):
+            return
+        with open(path, encoding="utf-8") as f:
+            pieces = json.load(f)
+        fonts = os.path.join(city.ROOT, "src", "features", "arredi", "main", "resources", "assets", "trapani_mafia", "font")
+        dots = 14  # for a pixel of the model
+        for w in pieces:
+            x, y, z, wide, high, back = w["strip"]
+            longer = 16 * (w["length"] - 1)
+            wide += longer
+            image = Image.new("RGBA", (max(1, round(wide * dots)), max(1, round(high * dots))), (0, 0, 0, 0))
+            pen = ImageDraw.Draw(image)
+            size = 100
+            font = ImageFont.truetype(os.path.join(fonts, w["font"] + ".ttf"), size)
+            n, gap = len(w["lines"]), 0.42
+            widest = max([font.getlength(line) for line in w["lines"]] + [1])
+            scale = min(wide * dots / widest, high * dots / (0.7 * size * (n + gap * (n - 1))))
+            font = ImageFont.truetype(os.path.join(fonts, w["font"] + ".ttf"), max(1, round(size * scale)))
+            capital = 0.7 * size * scale
+            top = (high * dots - capital * (n + gap * (n - 1))) / 2
+            ink = w["ink"] & 0xFFFFFF
+            for k, line in enumerate(w["lines"]):
+                pen.text((wide * dots / 2 - font.getlength(line) / 2, top + capital * (1 + k * (1 + gap))), line, font=font, fill=(ink >> 16, ink >> 8 & 255, ink & 255, 255), anchor="ls")
+            texture = np.asarray(image)
+            turn = {"north": lambda a, b: (a, b), "east": lambda a, b: (16 - b, a), "south": lambda a, b: (16 - a, 16 - b), "west": lambda a, b: (b, 16 - a)}[w["facing"]]
+            cell, row = (0 if w["length"] > 1 else math.floor((x - 0.01) / 16)), math.floor(y / 16)
+            middle = x + longer / 2 - 16 * cell
+            for plane, way in ((z, -1), (back, 1)):
+                if plane < 0:
+                    continue
+                corners = []
+                for sx, sy in ((-1, 1), (1, 1), (1, -1), (-1, -1)):  # as whoever reads sees them, from the upper left
+                    a, b = turn(middle + way * sx * wide / 2, plane + way * 0.02)
+                    corners.append((w["x"] + a / 16, w["y"] + (y - 16 * row + sy * high / 2) / 16, w["z"] + b / 16))
+                c = np.array(corners)
+                normal = np.cross(c[3] - c[0], c[1] - c[0])
+                normal /= np.linalg.norm(normal)
+                here = (w["y"] - self.origin[1], w["z"] - self.origin[2], w["x"] - self.origin[0])
+                light = np.array([1.1, 1.05, 0.95]) if w["lit"] else self.light(*here) * (normal[0] ** 2 * 0.6 + normal[2] ** 2 * 0.8)
+                yield c, normal, texture, light
+
+    def goods(self, eye):
+        """What is for sale behind the panes of the shops, as VetrinaRenderer lays it out: the same as {@code written}."""
+        path = os.path.join(city.SRC, self.name + ".vetrine.json")
+        if not os.path.exists(path):
+            return
+        with open(path, encoding="utf-8") as f:
+            windows = json.load(f)
+        shelves, deep, size = (6.9, 22.1), 9, 6.2
+        cards = {}
+        for w in windows:
+            if math.dist((w["x"], w["y"], w["z"]), eye) > 40:
+                continue
+            turn = {"north": 0, "east": 90, "south": 180, "west": 270}[w["facing"]]
+            cos, sin = math.cos(math.radians(turn)), math.sin(math.radians(turn))
+
+            def place(points):  # from the pixels of the piece that looks north to the world
+                a, b = points[:, 0] - 8, points[:, 2] - 8
+                return np.stack([w["x"] + (a * cos - b * sin + 8) / 16, w["y"] + points[:, 1] / 16, w["z"] + (a * sin + b * cos + 8) / 16], 1)
+            ahead = {"north": (0, -1), "east": (1, 0), "south": (0, 1), "west": (-1, 0)}[w["facing"]]
+            here = (w["y"] - self.origin[1], w["z"] + ahead[1] - self.origin[2], w["x"] + ahead[0] - self.origin[0])
+            light = self.light(*here) * (0.8 if ahead[0] == 0 else 0.6)
+            for k, shelf in enumerate(w["shelves"]):
+                space, item = shelf["item"].split(":")
+                raw = self.assets.open("textures", space + ":item/" + item, ".png")
+                whole = self.assets.json("models", space + ":item/" + item + "_in_mano")
+                solid = self.view.quads("@" + space + ":item/" + item + "_in_mano" if whole else shelf["item"] + "[facing=north]", 0) if whole or raw is None else None
+                if solid:  # the thing itself, as large as the others and standing on its lowest point
+                    points = np.concatenate([np.array(q[0], np.float64) for q in solid])
+                    low, high = points.min(0), points.max(0)
+                    scale = min(0.62 * 0.9, size / max(3.2, high[0] - low[0], high[1] - low[1]))
+                for c in range(shelf["copies"]):
+                    n = shelf["copies"]
+                    x = 8 if n == 1 else 5 + 6 * c if n == 2 else 3.4 + 4.6 * c
+                    z = deep + (-0.9 if c == 1 and n == 3 else 0.3 * c)
+                    if solid:
+                        for corners, uv, spin, texture, tint, glow, as_if in solid:
+                            p = np.array(corners, np.float64)
+                            p = np.stack([x + (p[:, 0] - 8) * scale, shelves[k] + (p[:, 1] - low[1]) * scale, z + (p[:, 2] - 8) * scale], 1)
+                            q = place(p)
+                            normal = np.cross(q[3] - q[0], q[1] - q[0])
+                            if np.linalg.norm(normal) > 1e-12:
+                                yield q, normal / np.linalg.norm(normal), self.assets.texture(texture), light, uv, spin
+                        continue
+                    corners = np.array([(x + size / 2, shelves[k] + size, z), (x - size / 2, shelves[k] + size, z), (x - size / 2, shelves[k], z), (x + size / 2, shelves[k], z)])
+                    q = place(corners)
+                    normal = np.cross(q[3] - q[0], q[1] - q[0])
+                    yield q, normal / np.linalg.norm(normal), self.assets.texture(space + ":item/" + item), light, (0, 0, 16, 16), 0
+                if math.dist((w["x"], w["y"], w["z"]), eye) < 9:
+                    words = shelf["price"]
+                    if words not in cards:
+                        font = ImageFont.truetype("C:/Windows/Fonts/consolab.ttf", 40) if os.path.exists("C:/Windows/Fonts/consolab.ttf") else ImageFont.load_default()
+                        wide = int(font.getlength(words)) + 24
+                        image = Image.new("RGBA", (wide, 56), (246, 241, 226, 240))
+                        ImageDraw.Draw(image).text((wide / 2, 28), words, font=font, fill=(43, 42, 40, 255), anchor="mm")
+                        cards[words] = np.asarray(image)
+                    card = cards[words]
+                    high = 1.9
+                    wide = min(9.6, high * card.shape[1] / card.shape[0])
+                    y = shelves[k] + 1.5
+                    q = place(np.array([(8 + wide / 2, y + high / 2, 6.3), (8 - wide / 2, y + high / 2, 6.3), (8 - wide / 2, y - high / 2, 6.3), (8 + wide / 2, y - high / 2, 6.3)]))
+                    normal = np.cross(q[3] - q[0], q[1] - q[0])
+                    yield q, normal / np.linalg.norm(normal), card, light, (0, 0, 16, 16), 0
+
+    def picture(self, eye, yaw, pitch, size=(1280, 720), fov=70, far=160):
+        width, height = size
+        f = height / 2 / math.tan(math.radians(fov) / 2)
+        yaw, pitch = math.radians(yaw), math.radians(pitch)
+        ahead = np.array([-math.sin(yaw) * math.cos(pitch), -math.sin(pitch), math.cos(yaw) * math.cos(pitch)])
+        right = np.array([-math.cos(yaw), 0.0, -math.sin(yaw)])
+        up = np.cross(right, ahead)
+        eye = np.array(eye, np.float64)
+        sky_top, sky_low = (np.array(c, np.float32) for c in (((10, 14, 30), (24, 30, 52)) if self.night else ((112, 160, 228), (190, 212, 235))))
+        rows = np.linspace(0, 1, height, dtype=np.float32)[:, None, None]
+        canvas = np.broadcast_to(sky_top * (1 - rows) + sky_low * rows, (height, width, 3)).copy()
+        fog = np.array((20, 24, 42) if self.night else (190, 212, 235), np.float32)
+        depth = np.full((height, width), np.inf, np.float32)
+        x0, y0, z0 = self.origin
+        h, d, w = self.blocks.shape
+        shown = ~self.empty[self.blocks]
+        buried = self.opaque.copy()
+        for dy, dz, dx in STEPS.values():
+            near = np.zeros_like(buried)
+            a = [slice(max(0, -s), self.blocks.shape[i] + min(0, -s)) for i, s in enumerate((dy, dz, dx))]
+            b = [slice(max(0, s), self.blocks.shape[i] + min(0, s)) for i, s in enumerate((dy, dz, dx))]
+            near[tuple(a)] = self.opaque[tuple(b)]
+            buried &= near
+        ys, zs, xs = np.nonzero(shown & ~buried)
+        centre = np.stack([xs + x0 + 0.5, ys + y0 + 0.5, zs + z0 + 0.5], 1) - eye
+        along = centre @ ahead
+        reach = np.linalg.norm(centre, axis=1)
+        half = math.hypot(width, height) / 2 / f
+        keep = (reach < far) & (along > -2) & (np.linalg.norm(centre - np.outer(along, ahead), axis=1) < np.maximum(along, 0) * half + 3)
+        order = np.flatnonzero(keep)
+        order = order[np.argsort(reach[order])]
+        veils, drawn = [], 0
+        for k in order:
+            y, z, x = int(ys[k]), int(zs[k]), int(xs[k])
+            state = self.palette[self.blocks[y, z, x]]
+            corner = np.array([x + x0, y + y0, z + z0], np.float64) - eye
+            for c, n, uv, spin, texture, tint, glow, on, as_if in self.faces(state, self.view.look(state, x + x0, y + y0, z + z0)):
+                p = c + corner
+                if np.dot(n, p[0]) >= -1e-6:
+                    continue
+                cell = (y, z, x)
+                if on:
+                    cell = tuple(int(v) for v in np.add(cell, STEPS[on]))
+                    if 0 <= cell[0] < h and 0 <= cell[1] < d and 0 <= cell[2] < w and self.opaque[cell]:
+                        continue
+                cam = np.stack([p @ right, p @ up, p @ ahead], 1)
+                box = self.bounds(cam, f, width, height)
+                if box is None:
+                    continue
+                a, b, c0, e0 = box
+                here = depth[a:b, c0:e0]
+                if here.size == 0 or float(cam[:, 2].min()) > float(here.max()):
+                    continue
+                if glow:
+                    light = np.array([1.1, 1.05, 0.95]) * glow / 15
+                else:
+                    side = as_if or n[0] ** 2 * 0.6 + n[2] ** 2 * 0.8 + n[1] ** 2 * (1.0 if n[1] > 0 else 0.5)
+                    light = self.light(*cell) * side
+                drawn += self.fill(canvas, depth, veils, (a, b, c0, e0), p, n, uv, spin, texture, tint, light, right, up, ahead, f, width, height, fog, far)
+        for c, n, texture, light, uv, spin in self.goods(eye):
+            p = c - eye
+            if np.dot(n, p[0]) < -1e-6:
+                cam = np.stack([p @ right, p @ up, p @ ahead], 1)
+                box = self.bounds(cam, f, width, height)
+                if box is not None:
+                    drawn += self.fill(canvas, depth, veils, box, p, n, uv, spin, texture, None, light, right, up, ahead, f, width, height, fog, far)
+        for c, n, texture, light in self.written():
+            p = c - eye
+            if np.dot(n, p[0]) < -1e-6:
+                cam = np.stack([p @ right, p @ up, p @ ahead], 1)
+                box = self.bounds(cam, f, width, height)
+                if box is not None:
+                    drawn += self.fill(canvas, depth, veils, box, p, n, (0, 0, 16, 16), 0, texture, None, light, right, up, ahead, f, width, height, fog, far)
+        for spec in self.figures:
+            x, y, z = spec["at"]
+            if math.dist((x, y, z), eye) > far:
+                continue
+            x, y, z = spec.get("lit", (x, y, z))  # a ship has the light of the deck, not of the water it lies in
+            here = self.light(math.floor(y + 0.4) - self.origin[1], math.floor(z) - self.origin[2], math.floor(x) - self.origin[0])
+            for c, uv, texture in figure_bb.faces(spec):
+                n = np.cross(c[3] - c[0], c[1] - c[0])
+                size_of = np.linalg.norm(n)
+                p = c - eye
+                if size_of < 1e-12 or np.dot(n, p[0]) >= 0:
+                    continue
+                n = n / size_of
+                cam = np.stack([p @ right, p @ up, p @ ahead], 1)
+                box = self.bounds(cam, f, width, height)
+                if box is not None:
+                    light = here * (0.62 + 0.38 * max(0.0, float(n @ np.array((0.2, 0.9, -0.39)))) + 0.1 * n[0] ** 2)
+                    drawn += self.fill(canvas, depth, veils, box, p, n, uv, 0, texture, None, light, right, up, ahead, f, width, height, fog, far)
+        for near, (a, b, c0, e0), colour, alpha, where in sorted(veils, key=lambda v: -v[0]):
+            part = canvas[a:b, c0:e0]
+            seen = alpha * (where < depth[a:b, c0:e0] + 1e-3)
+            part += (colour - part) * seen[..., None]
+        print("%d blocks, %d faces" % (len(order), drawn))
+        return Image.fromarray(np.clip(canvas, 0, 255).astype(np.uint8))
+
+    @staticmethod
+    def bounds(cam, f, width, height):
+        """The rectangle of the picture a face may touch, its corners behind the eye cut away."""
+        points = []
+        for i in range(4):
+            a, b = cam[i], cam[(i + 1) % 4]
+            if a[2] > NEAR:
+                points.append(a)
+            if (a[2] > NEAR) != (b[2] > NEAR):
+                t = (NEAR - a[2]) / (b[2] - a[2])
+                points.append(a + (b - a) * t)
+        if not points:
+            return None
+        u = [width / 2 + q[0] / q[2] * f for q in points]
+        v = [height / 2 - q[1] / q[2] * f for q in points]
+        c0, e0 = max(0, math.floor(min(u))), min(width, math.ceil(max(u)) + 1)
+        a, b = max(0, math.floor(min(v))), min(height, math.ceil(max(v)) + 1)
+        return None if c0 >= e0 or a >= b else (a, b, c0, e0)
+
+    @staticmethod
+    def fill(canvas, depth, veils, box, p, n, uv, spin, texture, tint, light, right, up, ahead, f, width, height, fog, far):
+        a, b, c0, e0 = box
+        u = (np.arange(c0, e0) + 0.5 - width / 2) / f
+        v = (height / 2 - np.arange(a, b) - 0.5) / f
+        ray = ahead + u[None, :, None] * right + v[:, None, None] * up
+        facing = ray @ n
+        with np.errstate(divide="ignore", invalid="ignore"):
+            away = np.dot(p[0], n) / facing  # the depth along the axis of the eye, for the rays have length one on it
+        ok = (facing < -1e-9) & (away > NEAR)
+        hit = ray * np.where(ok, away, 1)[..., None] - p[0]
+        e1, e2 = p[1] - p[0], p[3] - p[0]
+        s, t = hit @ e1 / (e1 @ e1), hit @ e2 / (e2 @ e2)
+        ok &= (s >= -1e-4) & (s <= 1.0001) & (t >= -1e-4) & (t <= 1.0001) & (away < depth[a:b, c0:e0])
+        if not ok.any():
+            return 0
+        s, t = np.clip(s, 0, 0.9999), np.clip(t, 0, 0.9999)
+        for _ in range(int(spin) // 90 % 4):
+            s, t = t, 1 - s
+        th, tw = texture.shape[:2]
+        texel = texture[np.clip(((uv[1] + (uv[3] - uv[1]) * t) / 16 * th).astype(int), 0, th - 1),
+                        np.clip(((uv[0] + (uv[2] - uv[0]) * s) / 16 * tw).astype(int), 0, tw - 1)].astype(np.float32)
+        colour = texel[..., :3] * light.astype(np.float32)
+        if tint:
+            colour = colour * np.array(tint, np.float32) / 255
+        mist = np.clip((away / far) ** 2, 0, 1)[..., None].astype(np.float32)
+        colour = colour * (1 - mist) + fog * mist
+        alpha = texel[..., 3] / 255
+        hard = ok & (alpha > 0.95)
+        canvas[a:b, c0:e0][hard] = colour[hard]
+        depth[a:b, c0:e0][hard] = away[hard]
+        soft = ok & (alpha > 0.04) & (alpha <= 0.95)
+        if soft.any():
+            veils.append((float(away[soft].mean()), box, colour, np.where(soft, alpha, 0), np.where(soft, away, np.inf)))
+        return 1
+
+
+def main(argv):
+    if len(argv) < 6:
+        print(__doc__)
+        return
+    name, numbers, rest = argv[0], [float(v) for v in argv[1:6]], [a for a in argv[6:] if not a.startswith(("figure=", "acqua="))]
+    figures = [a[7:] for a in argv[6:] if a.startswith("figure=")]
+    for a in argv[6:]:
+        if a.startswith("acqua="):  # the colour of the water in the biome, #rrggbb
+            city.TINTS["water"] = tuple(int(a[-6:][k:k + 2], 16) for k in (0, 2, 4))
+    night = bool(rest) and rest[0] == "notte"
+    if rest and rest[0] in ("giorno", "notte"):
+        rest = rest[1:]
+    out = rest[0] if rest else os.path.join(city.SRC, name + "-strada.png")
+    size = (int(rest[1]), int(rest[2])) if len(rest) > 2 else (1280, 720)
+    scene = Scene(name, night)
+    for path in figures:
+        with open(path, encoding="utf-8") as f:
+            scene.figures += json.load(f)
+    scene.picture(numbers[:3], numbers[3], numbers[4], size).save(out)
+    print(out)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

@@ -1,0 +1,326 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "trapani_mafia:block/arredi/bagno",
+		"particle": "trapani_mafia:block/arredi/bagno"
+	},
+	"elements": [
+		{
+			"name": "piatto",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				1.6,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						4,
+						0.4
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						4,
+						0.4
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						4,
+						0.4
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						0,
+						8,
+						4,
+						12
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "cristallo",
+			"from": [
+				0.2,
+				1.6,
+				0.5
+			],
+			"to": [
+				15.8,
+				30.4,
+				0.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						8,
+						8,
+						16
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						4,
+						8,
+						8,
+						16
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "colonna",
+			"from": [
+				7.6,
+				14,
+				15
+			],
+			"to": [
+				8.4,
+				30,
+				15.8
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						0,
+						8,
+						2
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						4,
+						0,
+						8,
+						2
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						4,
+						0,
+						8,
+						2
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "braccio",
+			"from": [
+				7.6,
+				29.2,
+				10.6
+			],
+			"to": [
+				8.4,
+				30,
+				15
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						0,
+						8,
+						2
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						4,
+						0,
+						8,
+						2
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						4,
+						0,
+						8,
+						2
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						4,
+						0,
+						8,
+						2
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						4,
+						0,
+						8,
+						2
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "soffione",
+			"from": [
+				5.8,
+				28.4,
+				8.8
+			],
+			"to": [
+				10.2,
+				29.2,
+				13.2
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						0,
+						8,
+						2
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						4,
+						0,
+						8,
+						2
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						4,
+						0,
+						8,
+						2
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						4,
+						0,
+						8,
+						2
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						4,
+						0,
+						8,
+						2
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						4,
+						0,
+						8,
+						2
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "miscelatore",
+			"from": [
+				6.4,
+				15.4,
+				14.2
+			],
+			"to": [
+				9.6,
+				16.8,
+				15.8
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						0,
+						8,
+						2
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						4,
+						0,
+						8,
+						2
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						4,
+						0,
+						8,
+						2
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						4,
+						0,
+						8,
+						2
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						4,
+						0,
+						8,
+						2
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

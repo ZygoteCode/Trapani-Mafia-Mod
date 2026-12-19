@@ -1,0 +1,72 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/spiaggia/ombrellone_lido_chiuso.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/telo_lido_blu",
+    "particle": "trapani_mafia:block/arredi/telo_lido_blu"
+  },
+  "elements": [
+    {
+      "name": "punta",
+      "from": [
+        7.0,
+        7.4,
+        7.0
+      ],
+      "to": [
+        9.0,
+        8.6,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.25,
+            11,
+            8.75,
+            11.4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8.25,
+            11,
+            8.75,
+            11.4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8.25,
+            11,
+            8.75,
+            11.4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8.25,
+            11,
+            8.75,
+            11.4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8.25,
+            11,
+            8.75,
+            11.6667
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/grata_dogana.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/dogana",
+    "particle": "trapani_mafia:block/arredi/dogana"
+  },
+  "elements": [
+    {
+      "name": "grata_0",
+      "from": [
+        -3.0,
+        -6.0,
+        3.0
+      ],
+      "to": [
+        19.0,
+        17.5,
+        3.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            14,
+            9.25,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            6,
+            14,
+            9.25,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

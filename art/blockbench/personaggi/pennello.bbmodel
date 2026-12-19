@@ -1,0 +1,310 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "pennello",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 32,
+		"height": 32
+	},
+	"elements": [
+		{
+			"uuid": "3c9fc128-4670-463f-8c5c-5028fc10f129",
+			"name": "manico",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				7.3,
+				-2,
+				6.4
+			],
+			"to": [
+				8.7,
+				5.4,
+				7.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						1.4,
+						7.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						4,
+						0,
+						5.2,
+						7.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						2,
+						0,
+						3.4,
+						7.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						6,
+						0,
+						7.2,
+						7.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						8,
+						1.4,
+						9.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						2,
+						8,
+						3.4,
+						9.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "14589a7f-2055-47ba-95bd-84433d55fd2a",
+			"name": "ghiera",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				6.4,
+				5.4,
+				6.2
+			],
+			"to": [
+				9.6,
+				7,
+				7.8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						8,
+						7.2,
+						9.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						12,
+						8,
+						13.6,
+						9.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						11.2,
+						9.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						14,
+						8,
+						15.6,
+						9.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						16,
+						8,
+						19.2,
+						9.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						20,
+						8,
+						23.2,
+						9.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "9d89823d-16c9-4558-a526-c160e7b11574",
+			"name": "setole",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				6.2,
+				7,
+				6
+			],
+			"to": [
+				9.8,
+				11.4,
+				8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						10,
+						3.6,
+						14.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						8,
+						10,
+						10,
+						14.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						4,
+						10,
+						7.6,
+						14.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						10,
+						10,
+						12,
+						14.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						24,
+						8,
+						27.6,
+						10
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						28,
+						8,
+						31.6,
+						10
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"3c9fc128-4670-463f-8c5c-5028fc10f129",
+		"14589a7f-2055-47ba-95bd-84433d55fd2a",
+		"9d89823d-16c9-4558-a526-c160e7b11574"
+	],
+	"textures": [
+		{
+			"uuid": "ff3abfc8-11c0-49d1-a8bf-49d5914d3a54",
+			"name": "pennello.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACGklEQVR4nO2Uy2oUURCGv3PrnuksHONCgpmoE3wLwY2bvIBLn0LQnW/gXl/BhVsfQBEXIoILQYWoISqihjC37j4XqdMTn2DGhfQPpzkXuuqvqr9KvXx0O73/+JnCavYne/w6XXB09JU2RMa7OxzceazYIKzWisJpWp9YNB6jFY2P+bFwZpO+OwIkSAkGheZsrzVopTKZTUOHmDhbWwOXU69QxJQIIW2egA8x19+HxLxuiTFhbRe9kNo0rFLkmjujGZaW1kfaNmKNzlnYNLSIUJwnUk596wPGqFyKf6KBGBNpVe/ZssmXVut8J2vTUE/u30yTq3s8ffaW8aWLnL9xlxgj1lqMMcymU0kTTdMg+RhtbzOfz1FSO+DcaISxllbeleLN61d47ynLUsxz6+Rh7qwmJEqrcndJWKK9EEFLrw9Ll6Nd1H4VecQ5R1PXXXa8pygKhlXFYiHOc+0oy0G+r5dLnCv+khLidV0TgsevhOyMYlqHbG/ZRlajBvX7wfU0qwNylseB01n98p9IQFiKCTEt9nfvvVirMPSsCRTSdgqqwnRDyensvDCaKg+oxFZp8nndsO/2Dxhf3ufH9y+MLuzgrOXT4Qd2xxO+HR8SQuTK5BqnTcvJz2Pg+VoJaPk42818rTTSlnkMG9lLN3Q1rYYD/Fnh1kmgLB1N61ksG2KKeN8JRUjIqqqS6XSeld2jR48ePXr06PFf4g+kzQUde7t9XQAAAABJRU5ErkJggg==",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/pennello.png",
+			"width": 32,
+			"height": 32,
+			"uv_width": 32,
+			"uv_height": 32,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

@@ -1,0 +1,804 @@
+package it.trapanimafia.civic;
+
+import it.trapanimafia.TrapaniMafiaMod;
+import it.trapanimafia.core.TrapaniCommands;
+import it.trapanimafia.core.TrapaniEvents;
+import it.trapanimafia.core.TrapaniIds;
+import it.trapanimafia.dialogue.DialogueOptions;
+import it.trapanimafia.phone.NewsDesk;
+import it.trapanimafia.phone.PhoneService;
+import it.trapanimafia.personaggi.Accessorio;
+import it.trapanimafia.personaggi.CitizenAccessories;
+import it.trapanimafia.residents.ResidentsFeature;
+import it.trapanimafia.residents.entity.CittadinoEntity;
+import it.trapanimafia.residents.model.Abito;
+import it.trapanimafia.residents.model.Gesto;
+import it.trapanimafia.residents.model.Resident;
+import it.trapanimafia.residents.sim.RoutinePlanner;
+import it.trapanimafia.world.CityRepository;
+import it.trapanimafia.world.TrapaniWorld;
+import it.trapanimafia.world.geo.TrapaniGrid;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.ChatFormatting;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.StandingSignBlock;
+import net.minecraft.world.level.block.entity.SignBlockEntity;
+import net.minecraft.world.level.block.entity.SignText;
+import net.minecraft.world.level.block.entity.SignTextSlot;
+import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * Civic life against organised crime: when an investigation ends with the arrest of a member of a (fictional)
+ * organisation, a building of that organisation near the member's home is seized and, two days later, confiscated
+ * and given to an association for a social use (after-school club, library, youth centre, anti-racket office,
+ * cooperative), as Italian law 109/1996 provides. A plaque goes up by the door, volunteers work there in the day and
+ * players can lend a hand. See docs/CIVIC.md.
+ */
+public final class CivicFeature implements ModInitializer {
+	public static final AttachmentType<CivicData> CIVIC = AttachmentRegistry.create(TrapaniIds.id("civic"),
+			b -> b.persistent(CivicData.CODEC));
+	/** The register of the committee of free trade (see {@link Committee}). */
+	static final AttachmentType<Committee.Data> COMMITTEE = AttachmentRegistry.create(TrapaniIds.id("committee"),
+			b -> b.persistent(Committee.Data.CODEC));
+	/** The reports followed by the antiracket association (see {@link Antiracket}). */
+	static final AttachmentType<Antiracket.Data> ANTIRACKET = AttachmentRegistry.create(TrapaniIds.id("antiracket"),
+			b -> b.persistent(Antiracket.Data.CODEC));
+	/** The stickers at dawn (see {@link Stickers}). */
+	static final AttachmentType<Stickers.Data> STICKERS = AttachmentRegistry.create(TrapaniIds.id("stickers"),
+			b -> b.persistent(Stickers.Data.CODEC));
+	/** Days between the seizure and the opening (seals, confiscation and call for projects, building works). */
+	static final int ASSIGN_AFTER_DAYS = 3;
+	/** Volunteers working at each reused building while a player is near, in the day. */
+	static final int VOLUNTEERS = 2;
+	private static volatile long lastSeizedDay = Long.MIN_VALUE, lastAssignedDay = Long.MIN_VALUE, lastCallDay = Long.MIN_VALUE,
+			lastAbandonedDay = Long.MIN_VALUE;
+	/** Buildings whose abandonment already made the news (not saved: after a restart it may be told again). */
+	private static final java.util.Set<Integer> ABANDONMENT_TOLD = java.util.concurrent.ConcurrentHashMap.newKeySet();
+	/** The use written on the plaque. */
+	static final Map<String, String> PLAQUE_USE = Map.of("doposcuola", "Doposcuola", "biblioteca", "Biblioteca", "centro_giovanile",
+			"Centro giovanile", "antiracket", "Sportello antiracket", "cooperativa", "Cooperativa sociale", "centro_anziani", "Centro anziani");
+	/** Residents volunteering now, by confiscation id. */
+	static final Map<Integer, List<UUID>> ON_DUTY = new HashMap<>();
+
+	/** The social uses a call for projects can choose among. */
+	public static final List<String> CALL_USES = List.of("doposcuola", "biblioteca", "centro_giovanile", "centro_anziani", "antiracket", "cooperativa");
+
+	/** Client -> server: refresh the "Comune" app ("aggiorna") or propose a use for a building ("proponi"). */
+	public record CallAction(String action, int id, String use) implements net.minecraft.network.protocol.common.custom.CustomPacketPayload {
+		public static final Type<CallAction> TYPE = new Type<>(TrapaniIds.id("civic_call_action"));
+		public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, CallAction> CODEC =
+				net.minecraft.network.codec.StreamCodec.of((buf, a) -> {
+					buf.writeUtf(a.action, 16);
+					buf.writeVarInt(a.id);
+					buf.writeUtf(a.use, 32);
+				}, buf -> new CallAction(buf.readUtf(16), buf.readVarInt(), buf.readUtf(32)));
+
+		@Override
+		public Type<CallAction> type() {
+			return TYPE;
+		}
+	}
+
+	/**
+	 * One line of the app: a building, its phase ("bando" while the call is open), the proposals so far as
+	 * "use=count;...", the player's own proposal or "" and the use (chosen or decided).
+	 */
+	public record Call(int id, String label, String phase, String tallies, String mine, String use, int x, int z) {
+	}
+
+	/** Server -> client: the calls for projects and the buildings already given back to the city. */
+	public record Calls(List<Call> calls) implements net.minecraft.network.protocol.common.custom.CustomPacketPayload {
+		public static final Type<Calls> TYPE = new Type<>(TrapaniIds.id("civic_calls"));
+		public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, Calls> CODEC =
+				net.minecraft.network.codec.StreamCodec.of((buf, l) -> {
+					buf.writeVarInt(Math.min(40, l.calls.size()));
+					for (Call c : l.calls.subList(0, Math.min(40, l.calls.size()))) {
+						buf.writeVarInt(c.id());
+						buf.writeUtf(c.label(), 128);
+						buf.writeUtf(c.phase(), 16);
+						buf.writeUtf(c.tallies(), 256);
+						buf.writeUtf(c.mine(), 32);
+						buf.writeUtf(c.use(), 32);
+						buf.writeVarInt(c.x());
+						buf.writeVarInt(c.z());
+					}
+				}, buf -> {
+					int n = Math.min(40, buf.readVarInt());
+					List<Call> out = new ArrayList<>(n);
+					for (int i = 0; i < n; i++) {
+						out.add(new Call(buf.readVarInt(), buf.readUtf(128), buf.readUtf(16), buf.readUtf(256), buf.readUtf(32), buf.readUtf(32),
+								buf.readVarInt(), buf.readVarInt()));
+					}
+					return new Calls(List.copyOf(out));
+				});
+
+		@Override
+		public Type<Calls> type() {
+			return TYPE;
+		}
+	}
+
+	/** What the "Comune" app shows to this player: open calls first, then the buildings already open. */
+	static Calls calls(ServerPlayer p) {
+		long day = RoutinePlanner.day(p.level().getOverworldClockTime());
+		List<Call> open = new ArrayList<>(), done = new ArrayList<>();
+		String me = p.getUUID().toString();
+		for (CivicData.Confiscation c : data(p.level().getServer()).confiscations()) {
+			CivicData.Phase phase = CivicData.Phase.of(c, day);
+			StringBuilder t = new StringBuilder();
+			for (Map.Entry<String, Integer> e : c.proposals().entrySet()) {
+				t.append(e.getKey()).append('=').append(e.getValue()).append(';');
+			}
+			String mine = "";
+			if (c.proposers().contains(me)) {
+				mine = "?";
+			}
+			// an abandoned building is still an open call: a project can bring it back
+			boolean call = phase == CivicData.Phase.CONFISCATED || phase == CivicData.Phase.ABANDONED;
+			Call entry = new Call(c.id(), c.label(), call ? "bando" : phase.name().toLowerCase(java.util.Locale.ROOT),
+					t.toString(), mine, phase == CivicData.Phase.ABANDONED ? "abbandono" : call ? "" : c.use(), c.x(), c.z());
+			(call ? open : done).add(entry);
+		}
+		java.util.Collections.reverse(done);
+		open.addAll(done);
+		// the committee of the free shops: the support so far, then every shop with its place on the map
+		Committee.Data cd = Committee.data(p.level().getServer());
+		if (!cd.shops().isEmpty()) {
+			open.add(new Call(-2, "", "sostegno", cd.support() + "/" + cd.nextThreshold(), "", "", 0, 0));
+			java.util.Map<Long, Resident> staffed = Committee.staffedShops();
+			CityRepository.Loaded city = CityRepository.get();
+			for (long ref : cd.shops()) {
+				Resident keeper = staffed.get(ref);
+				it.trapanimafia.world.city.CityFeatures.Poi poi = null;
+				if (city != null) {
+					for (var q : city.data().pois()) {
+						if (q.osmRef() == ref) {
+							poi = q;
+							break;
+						}
+					}
+				}
+				String name = keeper != null && !keeper.work().placeName().isEmpty() ? keeper.work().placeName()
+						: Component.translatable("trapani_mafia.civic.shop").getString();
+				open.add(new Call(-1, name, "libero", "", "", "", poi == null ? 0 : poi.blockX(), poi == null ? 0 : poi.blockZ()));
+			}
+		}
+		return new Calls(open);
+	}
+
+	/** A player's proposal for an open call: once per building, +2 civic reputation, a thank-you from the Comune. */
+	static boolean propose(ServerPlayer p, int id, String use) {
+		if (!CALL_USES.contains(use)) {
+			return false;
+		}
+		MinecraftServer server = p.level().getServer();
+		long day = RoutinePlanner.day(p.level().getOverworldClockTime());
+		CivicData d = data(server);
+		for (CivicData.Confiscation c : d.confiscations()) {
+			if (c.id() != id) {
+				continue;
+			}
+			String me = p.getUUID().toString();
+			CivicData.Phase phase = CivicData.Phase.of(c, day);
+			if ((phase != CivicData.Phase.CONFISCATED && phase != CivicData.Phase.ABANDONED) || c.proposers().contains(me)) {
+				return false;
+			}
+			CivicData.Confiscation proposed = c.withProposal(me, use);
+			// a project after the call should have closed: the works start tomorrow
+			if (day - c.seizedDay() >= 2 && c.restartDay() == Long.MIN_VALUE && !c.decided()) {
+				proposed = proposed.restartedOn(day);
+			}
+			save(server, d.with(proposed));
+			it.trapanimafia.factions.FactionsFeature.setProfile(p, it.trapanimafia.factions.FactionsFeature.profile(p)
+					.withReputation(it.trapanimafia.factions.Profile.CITY, 2));
+			PhoneService.notify(p, Component.literal("Comune di Trapani"), "comune",
+					Component.translatable("trapani_mafia.civic.proposal_thanks", Component.translatable("trapani_mafia.civic.use." + use), c.label()));
+			return true;
+		}
+		return false;
+	}
+
+	/** The shops of the committee of free trade (OSM references), for the autotest. */
+	public static List<Long> committeeShops(MinecraftServer server) {
+		return Committee.shops(server);
+	}
+
+	/** White sheets on the balconies around (x, z) (as after an attempted extortion); for the autotest. */
+	public static int hangSheets(ServerLevel city, int x, int z) {
+		return Committee.hangSheets(city, x, z);
+	}
+
+	/** The first sheet hanging, or null. */
+	public static BlockPos firstSheet(MinecraftServer server) {
+		List<Long> sheets = Committee.data(server).sheets();
+		return sheets.isEmpty() ? null : BlockPos.of(sheets.getFirst());
+	}
+
+	/** Sheets still hanging. */
+	public static int sheetsHanging(MinecraftServer server) {
+		return Committee.data(server).sheets().size();
+	}
+
+	/** Purchases supporting the committee so far. */
+	public static int committeeSupport(MinecraftServer server) {
+		return Committee.data(server).support();
+	}
+
+	public static CivicData data(MinecraftServer server) {
+		CivicData d = server.overworld().getAttached(CIVIC);
+		return d == null ? CivicData.EMPTY : d;
+	}
+
+	static void save(MinecraftServer server, CivicData d) {
+		server.overworld().setAttached(CIVIC, d);
+	}
+
+	@Override
+	public void onInitialize() {
+		TrapaniEvents.CULPRIT_ARRESTED.register((officer, resident, faction, homeX, homeZ) -> {
+			if (faction != null && !faction.isEmpty()) {
+				seize(officer, faction, homeX, homeZ, false);
+			}
+		});
+		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			if (server.getTickCount() % 100 == 61) {
+				ServerLevel city = TrapaniWorld.level(server);
+				if (city != null) {
+					tick(city);
+					CasaComune.tick(server, data(server), RoutinePlanner.day(city.getOverworldClockTime()), RoutinePlanner.hour(city.getOverworldClockTime()));
+					Committee.stickers(city);
+					Committee.takeSheetsDown(city);
+					Antiracket.tick(server);
+					Stickers.tick(server);
+				}
+			}
+		});
+		NewsDesk.addSpecial(day -> day == lastAssignedDay ? "trapani_mafia.news.special.bene_confiscato"
+				: day == lastCallDay ? "trapani_mafia.news.special.bando"
+				: day == lastAbandonedDay ? "trapani_mafia.news.special.abbandono"
+				: day == lastSeizedDay ? "trapani_mafia.news.special.sequestro" : null);
+		DialogueOptions.register(new VolunteerOptions());
+		CasaComune.register();
+		// "commercio libero": the committee of the shops that never pay the envelope
+		it.trapanimafia.core.ShopCommittee.setRegister(Committee::member);
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(Committee::seed);
+		TrapaniEvents.CRIME_COMMITTED.register((player, kind, severity, where, victim) -> {
+			if ("estorsione".equals(kind)) {
+				Committee.onExtortion(player.level().getServer(), victim, where);
+				Antiracket.onExtortion(player, victim);
+			}
+		});
+		TrapaniEvents.PURCHASE_MADE.register((player, shopRef, price) -> {
+			Committee.onPurchase(player, shopRef);
+			Antiracket.onPurchase(player, shopRef);
+		});
+		NewsDesk.addSpecial(day -> day == Committee.lastJoinDay ? "trapani_mafia.news.special.comitato" : null);
+		// accompanying those who report: the antiracket association
+		NewsDesk.addSpecial(Antiracket::newsKey);
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+			Antiracket.reset();
+			Stickers.reset();
+			CasaComune.clear();
+		});
+		// the stickers at dawn
+		NewsDesk.addSpecial(Stickers::newsKey);
+		it.trapanimafia.core.TalkOfTheTown.register(day -> Stickers.up(day) ? "adesivi" : null);
+		DialogueOptions.register(new Stickers.Options());
+		net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
+			if (!(player instanceof ServerPlayer sp) || !Stickers.isRoll(player.getItemInHand(hand))) {
+				return net.minecraft.world.InteractionResult.PASS;
+			}
+			return Stickers.putUp(sp, player.getItemInHand(hand), hit.getBlockPos(), hit.getDirection())
+					? net.minecraft.world.InteractionResult.SUCCESS : net.minecraft.world.InteractionResult.FAIL;
+		});
+		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("adesivi").requires(TrapaniCommands.ADMIN).executes(c -> {
+			MinecraftServer server = c.getSource().getServer();
+			Stickers.start(server, true);
+			ServerPlayer p = c.getSource().getPlayer();
+			int n = p == null ? 0 : Stickers.putUpAround(TrapaniWorld.level(server), p.getBlockX(), p.getBlockZ(), 20, p.getRandom());
+			c.getSource().sendSuccess(() -> Component.translatable("trapani_mafia.civic.stickers.forced", n), false);
+			return 1;
+		})));
+		DialogueOptions.register(new Antiracket.Options());
+		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("denuncia").requires(TrapaniCommands.ADMIN).executes(c -> {
+			Antiracket.Case done = Antiracket.attempt(c.getSource().getServer());
+			if (done == null) {
+				c.getSource().sendFailure(Component.translatable("trapani_mafia.civic.antiracket.none"));
+				return 0;
+			}
+			c.getSource().sendSuccess(() -> Component.translatable("trapani_mafia.civic.antiracket.forced", done.street()), false);
+			return 1;
+		})));
+		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.serverboundPlay().register(CallAction.TYPE, CallAction.CODEC);
+		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay().register(Calls.TYPE, Calls.CODEC);
+		net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(CallAction.TYPE, (payload, context) -> {
+			ServerPlayer p = context.player();
+			if ("proponi".equals(payload.action())) {
+				propose(p, payload.id(), payload.use());
+			}
+			net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(p, calls(p));
+		});
+		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("confisca").requires(TrapaniCommands.ADMIN).executes(c -> {
+			ServerPlayer p = c.getSource().getPlayerOrException();
+			CivicData.Confiscation done = seize(p, "", p.getBlockX(), p.getBlockZ(), true);
+			if (done == null) {
+				c.getSource().sendFailure(Component.translatable("trapani_mafia.civic.nothing_to_seize"));
+				return 0;
+			}
+			return 1;
+		}).then(Commands.literal("fasi").executes(c -> {
+			// a seizure that goes through every phase, one game day each
+			ServerPlayer p = c.getSource().getPlayerOrException();
+			if (seize(p, "", p.getBlockX(), p.getBlockZ(), false) == null) {
+				c.getSource().sendFailure(Component.translatable("trapani_mafia.civic.nothing_to_seize"));
+				return 0;
+			}
+			return 1;
+		}))));
+	}
+
+	/** A report followed by the antiracket association, as the autotest sees it. */
+	public record ReportCase(int id, long shop, java.util.UUID keeper, long hearing, int support, String outcome) {
+	}
+
+	private static ReportCase view(Antiracket.Case c) {
+		return c == null ? null : new ReportCase(c.id(), c.shop(), java.util.UUID.fromString(c.keeper()), c.hearing(), c.support(), c.outcome());
+	}
+
+	/** The organisations try a shop now and the shopkeeper reports it (admin command, autotest). */
+	public static ReportCase reportAttempt(MinecraftServer server) {
+		return view(Antiracket.attempt(server));
+	}
+
+	public static ReportCase reportCase(MinecraftServer server, int id) {
+		return view(Antiracket.data(server).cases().stream().filter(c -> c.id() == id).findFirst().orElse(null));
+	}
+
+	/** Runs the association's checks now (hearing, escort, outcome), for the autotest. */
+	public static void reportTick(MinecraftServer server) {
+		Antiracket.tick(server);
+	}
+
+	/** The town wakes up with the stickers now (admin command, autotest). */
+	public static void stickersStart(MinecraftServer server) {
+		Stickers.start(server, true);
+	}
+
+	/** Stickers up in the town (packed positions), for the autotest. */
+	public static List<Long> stickersUp(MinecraftServer server) {
+		return Stickers.data(server).placed();
+	}
+
+	/** One round of the stickers (put up near players, or taken down after five days), for the autotest. */
+	public static void stickersTick(MinecraftServer server) {
+		Stickers.tick(server);
+	}
+
+	/** A roll of stickers for the player (as from a shop of the committee), for the autotest. */
+	public static boolean stickersRoll(ServerPlayer p) {
+		return Stickers.giveRoll(p);
+	}
+
+	/** The player puts up a sticker from {@code roll} on a face of a block, for the autotest. */
+	public static boolean stickerPutUp(ServerPlayer p, net.minecraft.world.item.ItemStack roll, BlockPos clicked, net.minecraft.core.Direction face) {
+		return Stickers.putUp(p, roll, clicked, face);
+	}
+
+	public static boolean isStickerRoll(net.minecraft.world.item.ItemStack stack) {
+		return Stickers.isRoll(stack);
+	}
+
+	/** True on a building where stickers are acceptable (not a church, a monument or a ruin). */
+	public static boolean stickersAllowedOn(int x, int z) {
+		return Stickers.plainBuilding(x, z);
+	}
+
+	public static boolean isSticker(ServerLevel city, BlockPos pos) {
+		return Stickers.isSticker(city, pos);
+	}
+
+	/** True where the stickers may go: a plain building, not a church, a monument or a ruin. */
+	public static boolean stickerSpot(ServerLevel city, BlockPos pos, net.minecraft.core.Direction toWall) {
+		return Stickers.spotFor(city, pos, toWall);
+	}
+
+	/** Shops in the committee now, for the autotest. */
+	public static boolean committeeMember(long ref) {
+		return Committee.member(ref);
+	}
+
+	/** The door of the courthouse nearest to (x, z): {x, z}, or null. */
+	public static int[] courtDoor(int x, int z) {
+		return Antiracket.courtDoor(x, z);
+	}
+
+	/**
+	 * Seizes the building chosen by {@link ConfiscationPlanner} near (x, z); with {@code assignNow} it is assigned
+	 * at once (admin command, autotest). @return the new confiscation, or null if no building is suitable
+	 */
+	public static CivicData.Confiscation seize(ServerPlayer officer, String faction, int x, int z, boolean assignNow) {
+		MinecraftServer server = officer.level().getServer();
+		CityRepository.Loaded city = CityRepository.get();
+		if (city == null) {
+			return null;
+		}
+		CivicData d = data(server);
+		ConfiscationPlanner.Pick pick = ConfiscationPlanner.pick(city.data(), city.index(), x, z, d.takenKeys());
+		if (pick == null) {
+			return null;
+		}
+		long day = RoutinePlanner.day(officer.level().getOverworldClockTime());
+		int n = d.nextId();
+		String use = neighbourhoodUse(city, pick.doorX(), pick.doorZ(), n);
+		CivicData.Confiscation c = new CivicData.Confiscation(n, pick.key(), pick.doorX(), pick.doorZ(), pick.label(),
+				use, ConfiscationPlanner.association(n), faction, day, assignNow, false, -1);
+		save(server, d.with(c));
+		lastSeizedDay = day;
+		PhoneService.notify(officer, Component.translatable("trapani_mafia.justice.prosecutor_office"), "procura",
+				Component.translatable("trapani_mafia.civic.seized_message", pick.label()));
+		if (assignNow) {
+			announceAssignment(server, c, day);
+		}
+		TrapaniMafiaMod.LOGGER.info("Bene sequestrato: {} ({})", pick.label(), pick.key());
+		return c;
+	}
+
+	/** The social use the neighbourhood needs most, from the census around the building and the shops nearby. */
+	static String neighbourhoodUse(CityRepository.Loaded city, int x, int z, int n) {
+		int[] local = new int[4], all = new int[4];
+		if (ResidentsFeature.census() != null) {
+			for (Resident r : ResidentsFeature.census().residents()) {
+				if (!r.alive) {
+					continue;
+				}
+				int age = r.identity().age();
+				int group = age >= 6 && age <= 13 ? 0 : age >= 14 && age <= 19 ? 1 : age >= 65 ? 2 : -1;
+				boolean near = Math.hypot(r.home().doorX() - x, r.home().doorZ() - z) <= 200;
+				all[3]++;
+				if (near) {
+					local[3]++;
+				}
+				if (group >= 0) {
+					all[group]++;
+					if (near) {
+						local[group]++;
+					}
+				}
+			}
+		}
+		int shops = 0;
+		for (int pi : city.index().pois(x - 150, z - 150, x + 150, z + 150)) {
+			var p = city.data().pois().get(pi);
+			if (ConfiscationPlanner.business(p.kind()) && Math.hypot(p.blockX() - x, p.blockZ() - z) <= 150) {
+				shops++;
+			}
+		}
+		return ConfiscationPlanner.useFor(local, all, shops, n);
+	}
+
+	private static void announceAssignment(MinecraftServer server, CivicData.Confiscation c, long day) {
+		lastAssignedDay = day;
+		Component use = Component.translatable("trapani_mafia.civic.use." + c.use());
+		for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+			p.sendSystemMessage(Component.translatable("trapani_mafia.civic.assigned", c.label(), use, c.association()).withStyle(ChatFormatting.GOLD));
+		}
+	}
+
+	/** Every five seconds: assignments due, plaques by the doors, volunteers at work. */
+	static void tick(ServerLevel city) {
+		MinecraftServer server = city.getServer();
+		CivicData d = data(server);
+		if (d.confiscations().isEmpty()) {
+			return;
+		}
+		long clock = city.getOverworldClockTime();
+		long day = RoutinePlanner.day(clock);
+		double hour = RoutinePlanner.hour(clock);
+		CivicData next = d;
+		for (CivicData.Confiscation c : d.confiscations()) {
+			CivicData.Confiscation now = c;
+			CivicData.Phase phase = CivicData.Phase.of(now, day);
+			if (phase == CivicData.Phase.OPEN && !now.assigned()) {
+				now = now.assignedNow();
+				announceAssignment(server, now, day);
+			}
+			if (phase == CivicData.Phase.CONFISCATED && lastCallDay != day) {
+				lastCallDay = day; // the Comune's call for projects makes the news
+			}
+			if (phase == CivicData.Phase.ABANDONED && ABANDONMENT_TOLD.add(now.id())) {
+				lastAbandonedDay = day; // nobody brought a project: the building stays shut
+			}
+			// the call closes when the works begin: the most proposed use wins
+			if (!now.decided() && !now.assigned() && (phase == CivicData.Phase.WORKS || phase == CivicData.Phase.OPEN)) {
+				String winner = now.winner();
+				boolean proposed = !now.proposals().isEmpty();
+				now = now.decidedAs(winner);
+				if (proposed) {
+					for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+						if (now.proposers().contains(p.getUUID().toString())) {
+							p.sendSystemMessage(Component.translatable("trapani_mafia.civic.call_closed", now.label(),
+									Component.translatable("trapani_mafia.civic.use." + winner)).withStyle(ChatFormatting.GOLD));
+						}
+					}
+				}
+			}
+			boolean playerNear = false;
+			for (ServerPlayer p : city.players()) {
+				if (p.distanceToSqr(now.x() + 0.5, p.getY(), now.z() + 0.5) < 64 * 64) {
+					playerNear = true;
+					break;
+				}
+			}
+			// the plaque is looked at once more in each session: older worlds have a wooden sign there
+			boolean plaque = phase == CivicData.Phase.OPEN && !PLAQUED.contains(now.id());
+			if ((now.sign() != phase.ordinal() || plaque) && playerNear && city.getChunkSource().getChunkNow(now.x() >> 4, now.z() >> 4) != null) {
+				if (placeSign(city, now, phase)) {
+					now = now.withSign(phase);
+					if (plaque) {
+						PLAQUED.add(now.id());
+					}
+				}
+			}
+			if (now.assigned()) {
+				keepVolunteers(city, now, playerNear && hour >= 9 && hour < 19);
+			}
+			if (now != c) {
+				next = next.with(now);
+			}
+		}
+		if (next != d) {
+			save(server, next);
+		}
+	}
+
+	/** The text of the sign by the door in each phase (Italian, as a real sign in Trapani). */
+	static List<Component> signText(CivicData.Confiscation c, CivicData.Phase phase) {
+		String[] lines = switch (phase) {
+			case SEIZED -> new String[]{"SOTTO SEQUESTRO", "Autorità", "giudiziaria", ""};
+			case CONFISCATED -> new String[]{"BENE CONFISCATO", "Bando del Comune", "per il riuso", "sociale"};
+			case WORKS -> new String[]{"LAVORI IN CORSO", "riuso sociale:", PLAQUE_USE.getOrDefault(c.use(), ""), ""};
+			case OPEN -> new String[]{"BENE CONFISCATO", "restituito alla", "collettività", PLAQUE_USE.getOrDefault(c.use(), "")};
+			case ABANDONED -> new String[]{"BENE CONFISCATO", "in abbandono:", "nessun progetto", "al bando"};
+		};
+		List<Component> out = new ArrayList<>(4);
+		for (String l : lines) {
+			out.add(Component.literal(l));
+		}
+		return out;
+	}
+
+	/** The properties whose plaque has been seen to since the server started. */
+	private static final java.util.Set<Integer> PLAQUED = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+	/** What is cut in the marble beside the door of a property given back: the law is the one of 1996, for which a million Italians signed. */
+	static List<String> plaqueText(CivicData.Confiscation c) {
+		return List.of("BENE CONFISCATO", "restituito alla collettività", PLAQUE_USE.getOrDefault(c.use(), "Uso sociale").toUpperCase(java.util.Locale.ITALIAN), "legge 109 del 1996");
+	}
+
+	/**
+	 * The plaque of marble on the wall beside the door, at the height of the eyes: on the nearest free stretch, up to four blocks away.
+	 *
+	 * @param front the cell of the street before the door
+	 * @param out   the way the front looks
+	 * @return whether there is one now
+	 */
+	static boolean placePlaque(ServerLevel city, CivicData.Confiscation c, BlockPos front, Direction out) {
+		Block plaque = it.trapanimafia.arredi.ArrediInterni.all().get("targa_restituita");
+		BlockPos best = null;
+		for (int far = 1; far <= 4; far++) {
+			for (Direction side : new Direction[]{out.getClockWise(), out.getCounterClockWise()}) {
+				for (int up = 1; up <= 2; up++) {
+					BlockPos cell = front.relative(side, far).above(up), wall = cell.relative(out.getOpposite());
+					if (city.getBlockState(cell).is(plaque)) {
+						return true;
+					}
+					if (best == null && city.getBlockState(cell).isAir() && city.getBlockState(wall).isCollisionShapeFullBlock(city, wall)) {
+						best = cell;
+					}
+				}
+			}
+		}
+		if (best == null) {
+			return false;
+		}
+		city.setBlock(best, plaque.defaultBlockState().setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, out), Block.UPDATE_ALL);
+		if (city.getBlockEntity(best) instanceof it.trapanimafia.arredi.ScrittaEntity words) {
+			words.write(plaqueText(c), 0, "");
+		}
+		return true;
+	}
+
+	private static boolean free(ServerLevel city, BlockPos pos) {
+		BlockState s = city.getBlockState(pos);
+		return s.isAir() || s.is(Blocks.PALE_OAK_SIGN) || s.is(Blocks.SCAFFOLDING);
+	}
+
+	/**
+	 * The sign of the phase on a post beside the door: seals, call for projects, works (with scaffolding on the other
+	 * side of the door). When the property opens, the plaque of marble on the wall takes its place: "Bene confiscato,
+	 * restituito alla collettività", the use.
+	 */
+	static boolean placeSign(ServerLevel city, CivicData.Confiscation c, CivicData.Phase phase) {
+		for (Direction d : new Direction[]{Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST}) {
+			// on the real terrain each side of the door has its own ground: the street, or the floor of the lot
+			int fx = c.x() + d.getStepX(), fz = c.z() + d.getStepZ();
+			BlockPos front = new BlockPos(fx, it.trapanimafia.world.CityTerrain.standY(fx, fz), fz);
+			if (!city.getBlockState(front).isAir() || !city.getBlockState(front.above()).isAir()) {
+				continue; // not the street side of the door
+			}
+			// beside the doorway, not in front of it: the cell next to the front cell along the wall
+			BlockPos pos = null, other = null;
+			for (Direction side : new Direction[]{d.getClockWise(), d.getCounterClockWise()}) {
+				BlockPos candidate = front.relative(side);
+				if (pos == null && city.getBlockState(candidate).is(Blocks.PALE_OAK_SIGN)) {
+					pos = candidate; // the sign of the previous phase
+				} else if (pos == null && free(city, candidate) && free(city, candidate.above()) && !city.getBlockState(candidate.below()).isAir()
+						&& !city.getBlockState(candidate).is(Blocks.SCAFFOLDING)) {
+					pos = candidate;
+				} else if (other == null) {
+					other = candidate;
+				}
+			}
+			// the scaffolding of the works stands along the facade (the other side of the door, or two steps away on
+			// either side where the doorway is narrow), and comes down at the opening
+			List<BlockPos> columns = new ArrayList<>();
+			if (other != null) {
+				columns.add(other);
+			}
+			columns.add(front.relative(d.getClockWise(), 2));
+			columns.add(front.relative(d.getCounterClockWise(), 2));
+			int placed = 0;
+			for (BlockPos col : columns) {
+				boolean standing = phase == CivicData.Phase.WORKS && placed < 2 && !city.getBlockState(col.below()).isAir()
+						&& (city.getBlockState(col).isAir() || city.getBlockState(col).is(Blocks.SCAFFOLDING));
+				for (int k = 0; k < 3; k++) {
+					BlockPos s = col.above(k);
+					if (standing && city.getBlockState(s).isAir()) {
+						city.setBlock(s, Blocks.SCAFFOLDING.defaultBlockState(), Block.UPDATE_ALL);
+					} else if (!standing && city.getBlockState(s).is(Blocks.SCAFFOLDING)) {
+						city.setBlock(s, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+					}
+				}
+				if (standing) {
+					placed++;
+				}
+			}
+			if (phase == CivicData.Phase.OPEN && placePlaque(city, c, front, d)) {
+				for (Direction side : new Direction[]{d.getClockWise(), d.getCounterClockWise()}) {
+					if (city.getBlockState(front.relative(side)).is(Blocks.PALE_OAK_SIGN)) {
+						city.setBlock(front.relative(side), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+					}
+				}
+				clearWebs(city, front, d, phase);
+				return true;
+			}
+			if (pos == null) {
+				if (city.getBlockState(front.below()).isAir()) {
+					continue;
+				}
+				pos = front;
+			}
+			// facing away from the door, towards the street
+			int rotation = Math.floorMod(Math.round(d.toYRot() / 22.5f), 16);
+			BlockState sign = Blocks.PALE_OAK_SIGN.defaultBlockState().setValue(StandingSignBlock.ROTATION, rotation);
+			city.setBlock(pos, sign, Block.UPDATE_ALL);
+			if (city.getBlockEntity(pos) instanceof SignBlockEntity be) {
+				// a real sign in Trapani: written in Italian, the same for every player
+				List<Component> plain = signText(c, phase);
+				SignText text = new SignText(plain, plain, phase == CivicData.Phase.SEIZED ? DyeColor.RED : DyeColor.BLACK, false);
+				be.setText(text, SignTextSlot.FRONT);
+				be.setText(text, SignTextSlot.BACK);
+				be.setWaxed(true);
+				be.setChanged();
+				city.sendBlockUpdated(pos, sign, sign, Block.UPDATE_CLIENTS);
+			}
+			clearWebs(city, front, d, phase);
+			return true;
+		}
+		return false;
+	}
+
+	/** Left to itself the doorway gathers cobwebs; they go when the works begin. */
+	private static void clearWebs(ServerLevel city, BlockPos front, Direction d, CivicData.Phase phase) {
+		for (BlockPos web : new BlockPos[]{front.relative(d.getClockWise()).above(), front.relative(d.getCounterClockWise()).above()}) {
+			if (phase == CivicData.Phase.ABANDONED && city.getBlockState(web).isAir() && !city.getBlockState(web.relative(d.getOpposite())).isAir()) {
+				city.setBlock(web, Blocks.COBWEB.defaultBlockState(), Block.UPDATE_ALL);
+			} else if (phase != CivicData.Phase.ABANDONED && city.getBlockState(web).is(Blocks.COBWEB)) {
+				city.setBlock(web, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+			}
+		}
+	}
+
+	/** Two residents volunteer by the door in the day while a player is near; they go back to their lives otherwise. */
+	static void keepVolunteers(ServerLevel city, CivicData.Confiscation c, boolean active) {
+		List<UUID> crew = ON_DUTY.computeIfAbsent(c.id(), k -> new ArrayList<>());
+		if (!active) {
+			for (UUID id : crew) {
+				CittadinoEntity e = ResidentsFeature.director().entityOf(id);
+				if (e != null) {
+					e.pinnedUntil = Long.MIN_VALUE;
+					CitizenAccessories.release(e);
+				}
+			}
+			crew.clear();
+			return;
+		}
+		crew.removeIf(id -> ResidentsFeature.director().entityOf(id) == null);
+		if (crew.size() >= VOLUNTEERS || ResidentsFeature.census() == null) {
+			for (UUID id : crew) {
+				CittadinoEntity e = ResidentsFeature.director().entityOf(id);
+				if (e != null) {
+					e.pinnedUntil = Math.max(e.pinnedUntil, city.getGameTime() + 400);
+				}
+			}
+			return;
+		}
+		List<Resident> all = ResidentsFeature.census().residents();
+		int start = Math.floorMod(c.id() * 97 + (int) (city.getGameTime() / 24000), all.size());
+		for (int i = 0; i < all.size() && crew.size() < VOLUNTEERS; i++) {
+			Resident r = all.get((start + i) % all.size());
+			if (!r.alive || !r.faction.isEmpty() || r.profession().lawEnforcement() || r.identity().age() < 18 || r.identity().age() > 72
+					|| ResidentsFeature.director().entityOf(r.id()) != null || onDutyAnywhere(r.id())) {
+				continue;
+			}
+			CittadinoEntity e = ResidentsFeature.director().materializeAt(city, r, new BlockPos(c.x(), it.trapanimafia.world.CityTerrain.standY(c.x(), c.z()), c.z()), 1200);
+			if (e != null) {
+				e.setTarget(c.x(), c.z(), r.activity, 3);
+				// the shirt of the cooperative: one paints the wall, the other gives out the leaflets
+				boolean paints = crew.isEmpty();
+				CitizenAccessories.part(e, Abito.VOLONTARIO_COOPERATIVA, null, paints ? Accessorio.PENNELLO : Accessorio.OPUSCOLO, null, paints ? Gesto.DIPINGE : Gesto.CHIACCHIERA);
+				crew.add(r.id());
+			}
+		}
+	}
+
+	static boolean onDutyAnywhere(UUID resident) {
+		for (List<UUID> crew : ON_DUTY.values()) {
+			if (crew.contains(resident)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** The confiscation where this resident volunteers now, or null. */
+	static CivicData.Confiscation dutyOf(MinecraftServer server, UUID resident) {
+		for (Map.Entry<Integer, List<UUID>> e : ON_DUTY.entrySet()) {
+			if (e.getValue().contains(resident)) {
+				for (CivicData.Confiscation c : data(server).confiscations()) {
+					if (c.id() == e.getKey()) {
+						return c;
+					}
+				}
+			}
+		}
+		return null;
+	}
+
+	/** Residents volunteering now (for the autotest). */
+	public static int volunteersOnDuty() {
+		int n = 0;
+		for (List<UUID> crew : ON_DUTY.values()) {
+			n += crew.size();
+		}
+		return n;
+	}
+}

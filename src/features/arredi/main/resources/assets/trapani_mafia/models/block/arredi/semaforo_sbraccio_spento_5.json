@@ -1,0 +1,90 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/strada/semaforo_sbraccio.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/strada",
+    "particle": "trapani_mafia:block/arredi/strada"
+  },
+  "elements": [
+    {
+      "name": "braccio_0_p5",
+      "from": [
+        -0.6,
+        13.2,
+        6.9
+      ],
+      "to": [
+        22.0,
+        15.4,
+        9.1
+      ],
+      "rotation": {
+        "angle": 1.5,
+        "axis": "z",
+        "origin": [
+          -0.6,
+          14.0,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            12,
+            4,
+            12.55
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            2,
+            12,
+            2.275,
+            12.55
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            2,
+            12,
+            4,
+            12.55
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            2,
+            12,
+            2.275,
+            12.55
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            2,
+            12,
+            4,
+            12.55
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            2,
+            12,
+            4,
+            12.55
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

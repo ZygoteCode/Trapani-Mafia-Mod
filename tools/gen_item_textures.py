@@ -1,0 +1,592 @@
+#!/usr/bin/env python3
+"""
+Pixel-art generator for Trapani Mafia items (16x16, Minecraft style: dark outline, top-left light).
+
+    python tools/gen_item_textures.py
+
+Writes src/features/<feature>/main/resources/assets/trapani_mafia/textures/item/<id>.png and
+reports/items-preview.png. All art is drawn here from simple shapes; no external assets.
+"""
+import math
+import os
+import random
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PREVIEW = os.path.join(ROOT, "reports", "items-preview.png")
+
+
+def out_dir(feature):
+    d = os.path.join(ROOT, "src", "features", feature, "main", "resources", "assets", "trapani_mafia", "textures", "item")
+    os.makedirs(d, exist_ok=True)
+    return d
+
+
+class Sprite:
+    def __init__(self, seed=1):
+        self.img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+        self.rng = random.Random(seed)
+
+    def px(self, x, y, c):
+        if 0 <= x < 16 and 0 <= y < 16:
+            self.img.putpixel((x, y), tuple(c[:3]) + (c[3] if len(c) > 3 else 255,))
+
+    def get(self, x, y):
+        return self.img.getpixel((x, y))
+
+    def ellipse(self, cx, cy, rx, ry, color, shade=True):
+        for y in range(16):
+            for x in range(16):
+                dx, dy = (x + 0.5 - cx) / rx, (y + 0.5 - cy) / ry
+                d = dx * dx + dy * dy
+                if d <= 1.0:
+                    f = 1.0
+                    if shade:
+                        f = 1.12 - 0.28 * ((x - cx + rx) / (2 * rx)) * 0.5 - 0.28 * ((y - cy + ry) / (2 * ry)) * 0.7
+                    self.px(x, y, mul(color, f))
+
+    def rect(self, x0, y0, x1, y1, color):
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                self.px(x, y, color)
+
+    def speckle(self, color, n, pred=None):
+        for _ in range(n):
+            x, y = self.rng.randint(0, 15), self.rng.randint(0, 15)
+            if self.get(x, y)[3] > 0 and (pred is None or pred(x, y)):
+                self.px(x, y, color)
+
+    def outline(self, color=(40, 26, 18)):
+        src = self.img.copy()
+        for y in range(16):
+            for x in range(16):
+                if src.getpixel((x, y))[3] == 0:
+                    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        nx, ny = x + dx, y + dy
+                        if 0 <= nx < 16 and 0 <= ny < 16 and src.getpixel((nx, ny))[3] > 0:
+                            self.px(x, y, color)
+                            break
+
+
+def mul(c, f):
+    return tuple(max(0, min(255, int(v * f))) for v in c[:3])
+
+
+def arancina():
+    s = Sprite(3)
+    s.ellipse(8, 8.6, 6, 6, (214, 132, 40))
+    s.speckle((240, 176, 70), 26)
+    s.speckle((170, 92, 26), 18)
+    s.px(5, 5, (250, 210, 120)); s.px(6, 4, (250, 210, 120))
+    s.outline((70, 36, 12))
+    return s
+
+
+def pane_cunzato():
+    s = Sprite(5)
+    s.ellipse(8, 9, 7, 4.6, (196, 140, 76))
+    s.rect(3, 7, 12, 8, (232, 206, 150))          # cut face
+    for x in range(3, 13, 3):
+        s.px(x, 7, (200, 40, 36)); s.px(x + 1, 7, (220, 60, 50))   # tomato
+    s.px(5, 8, (60, 140, 50)); s.px(9, 8, (60, 140, 50)); s.px(11, 7, (60, 140, 50))  # basil
+    s.px(7, 8, (240, 230, 160)); s.px(10, 8, (240, 230, 160))      # cheese
+    s.speckle((160, 106, 52), 10, lambda x, y: y > 9)
+    s.outline((74, 44, 20))
+    return s
+
+
+def cannolo():
+    s = Sprite(7)
+    def disk(cx, cy, r, color):
+        for y in range(16):
+            for x in range(16):
+                if (x + 0.5 - cx) ** 2 + (y + 0.5 - cy) ** 2 <= r * r:
+                    s.px(x, y, color)
+    for i in range(10):
+        t = i / 9
+        cx, cy = 4.2 + 7.6 * t, 11.8 - 7.6 * t
+        disk(cx, cy, 2.3, mul((178, 112, 50), 1.12 - 0.25 * t))
+    disk(3.4, 12.6, 2.1, (246, 244, 236))     # ricotta ends
+    disk(12.6, 3.4, 2.1, (246, 244, 236))
+    for (x, y) in ((2, 12), (4, 13), (12, 2), (13, 4)):
+        s.px(x, y, (90, 50, 30))              # chocolate chips
+    s.px(3, 11, (230, 120, 40)); s.px(13, 3, (90, 160, 70))   # candied orange, pistachio
+    for i in range(3, 12, 2):
+        s.px(i + 1, 13 - i, (150, 90, 38))    # shell ridges
+    s.speckle((252, 252, 252), 7)             # icing sugar
+    s.outline((70, 40, 18))
+    return s
+
+
+def cassatella():
+    s = Sprite(9)
+    for y in range(16):
+        for x in range(16):
+            dx, dy = (x + 0.5 - 8) / 7, (y + 0.5 - 11) / 6
+            if dx * dx + dy * dy <= 1 and y <= 11:
+                s.px(x, y, mul((222, 170, 96), 1.1 - (y - 5) * 0.04))
+    for x in range(2, 15, 2):
+        s.px(x, 11, (190, 130, 66))                            # crimped edge
+    s.speckle((252, 250, 244), 22)
+    s.outline((80, 48, 20))
+    return s
+
+
+def granita(color, top):
+    s = Sprite(11 + color[0])
+    s.rect(4, 6, 11, 13, (200, 226, 236, 170))                 # glass
+    s.rect(5, 6, 10, 12, color)
+    s.ellipse(7.5, 6, 3.6, 2.2, top)
+    s.rect(6, 14, 9, 14, (190, 210, 220))                      # foot
+    s.px(11, 3, (200, 60, 60)); s.px(11, 4, (210, 210, 210))   # spoon
+    s.outline((60, 70, 80))
+    return s
+
+
+def bowl(fill, extra):
+    s = Sprite(13 + fill[0])
+    s.ellipse(8, 10.5, 7, 4.5, (236, 236, 228))
+    s.ellipse(8, 8.2, 6, 2.6, fill, shade=False)
+    extra(s)
+    s.outline((60, 56, 52))
+    return s
+
+
+def busiate():
+    def extra(s):
+        for x in range(3, 13):
+            if x % 2 == 0:
+                s.px(x, 8, (236, 206, 110))
+                s.px(x + 1, 7, (226, 196, 100))
+        s.px(6, 7, (70, 150, 60)); s.px(10, 8, (70, 150, 60))
+    return bowl((214, 96, 56), extra)
+
+
+def cuscus():
+    def extra(s):
+        s.speckle((250, 220, 120), 30, lambda x, y: 6 <= y <= 9)
+        s.rect(8, 7, 10, 8, (240, 200, 180))     # fish fillet
+        s.px(5, 8, (200, 60, 40))
+    return bowl((226, 186, 96), extra)
+
+
+def rianata():
+    s = Sprite(17)
+    for y in range(3, 15):
+        w = (y - 2) * 0.55
+        for x in range(16):
+            if abs(x + 0.5 - 8) <= w:
+                s.px(x, y, (212, 64, 40))
+    for x in range(16):
+        for y in (13, 14):
+            if s.get(x, y)[3] > 0:
+                s.px(x, y, (206, 154, 86))
+    s.speckle((80, 120, 50), 14, lambda x, y: y < 12)         # oregano
+    s.speckle((240, 226, 180), 8, lambda x, y: y < 12)        # pecorino
+    s.outline((80, 36, 20))
+    return s
+
+
+def caffe():
+    s = Sprite(19)
+    s.ellipse(8, 13, 7, 2.2, (236, 236, 232), shade=False)     # saucer
+    s.rect(4, 7, 10, 11, (246, 246, 242))                      # cup
+    s.rect(5, 7, 9, 7, (70, 40, 24))                           # coffee
+    s.px(11, 8, (246, 246, 242)); s.px(12, 9, (246, 246, 242)); s.px(11, 10, (246, 246, 242))
+    s.px(6, 4, (210, 210, 210, 150)); s.px(7, 3, (210, 210, 210, 150)); s.px(8, 5, (210, 210, 210, 150))
+    s.outline((70, 70, 74))
+    return s
+
+
+def telefono():
+    s = Sprite(23)
+    s.rect(4, 1, 11, 14, (34, 38, 46))          # body
+    s.rect(5, 2, 10, 12, (120, 190, 230))       # screen
+    for y in range(2, 13):                       # wallpaper: sea and sunset
+        c = (90, 160, 220) if y < 7 else (232, 150, 96) if y < 9 else (40, 100, 150)
+        s.rect(5, y, 10, y, c)
+    s.px(6, 3, (255, 255, 255)); s.px(8, 3, (255, 255, 255)); s.px(6, 5, (255, 255, 255)); s.px(8, 5, (255, 255, 255))
+    s.rect(6, 13, 9, 13, (90, 96, 106))          # home bar
+    s.px(7, 1, (70, 74, 84)); s.px(8, 1, (70, 74, 84))
+    s.outline((16, 18, 22))
+    return s
+
+
+def pizzino():
+    s = Sprite(29)
+    s.rect(3, 4, 12, 12, (236, 226, 196))
+    for y in (6, 8, 10):
+        s.rect(4, y, 11 - (y % 3), y, (70, 60, 50))
+    s.px(12, 4, (210, 196, 160)); s.px(3, 12, (210, 196, 160))
+    s.px(11, 11, (150, 30, 30))
+    s.outline((90, 80, 60))
+    return s
+
+
+def pacco():
+    s = Sprite(31)
+    s.rect(3, 5, 12, 13, (176, 130, 80))
+    s.rect(3, 5, 12, 6, (200, 156, 100))
+    s.rect(7, 5, 8, 13, (226, 214, 186))
+    s.rect(3, 8, 12, 8, (226, 214, 186))
+    s.outline((86, 60, 34))
+    return s
+
+
+def chiavi(tag):
+    def make():
+        s = Sprite(41)
+        s.ellipse(5.5, 5.5, 3.2, 3.2, (214, 196, 120))   # key bow
+        s.rect(5, 5, 6, 6, (0, 0, 0, 0))                  # hole
+        s.rect(7, 7, 13, 8, (200, 184, 110))              # blade
+        s.rect(11, 9, 11, 10, (200, 184, 110))            # teeth
+        s.rect(13, 9, 13, 10, (200, 184, 110))
+        s.rect(1, 10, 5, 14, tag)                         # coloured tag
+        s.px(3, 12, (250, 250, 250))
+        s.outline((60, 50, 30))
+        return s
+    return make
+
+
+def line(s, x0, y0, x1, y1, color, width=1):
+    """A straight stroke of a given width."""
+    n = max(abs(x1 - x0), abs(y1 - y0)) * 2 + 1
+    for i in range(int(n)):
+        f = i / max(1, n - 1)
+        x, y = x0 + (x1 - x0) * f, y0 + (y1 - y0) * f
+        for a in range(width):
+            s.px(int(round(x)) + a, int(round(y)), color)
+
+
+def calia():
+    """Roast chickpeas and pumpkin seeds in a paper cone, as at the feasts."""
+    s = Sprite(51)
+    for y in range(6, 16):                                     # the cone
+        w = (15.6 - y) * 0.5
+        for x in range(16):
+            if abs(x + 0.5 - 8) <= w:
+                s.px(x, y, mul((232, 220, 190), 1.06 - 0.05 * (x - 4)))
+    for (x, y) in ((6, 8), (7, 10), (9, 9), (8, 12), (5, 7), (10, 7)):
+        s.px(x, y, (186, 60, 52))                              # the stripe of the paper
+    s.ellipse(8, 5.2, 4.6, 2.6, (196, 148, 84))
+    for (x, y) in ((4, 5), (6, 3), (8, 4), (10, 3), (11, 5), (7, 6), (9, 6)):
+        s.px(x, y, (224, 180, 112))                            # chickpeas
+    for (x, y) in ((5, 4), (9, 3), (8, 6), (10, 5), (6, 5)):
+        s.px(x, y, (240, 236, 220))                            # seeds
+    s.px(7, 3, (150, 104, 56)); s.px(11, 4, (150, 104, 56))
+    s.outline((84, 60, 38))
+    return s
+
+
+def olive():
+    """Crushed green olives, seasoned, in a tub."""
+    s = Sprite(53)
+    for y in range(8, 15):
+        for x in range(2 + (y - 8) // 3, 14 - (y - 8) // 3):
+            s.px(x, y, mul((226, 228, 226), 1.06 - 0.03 * (x - 2) - 0.02 * (y - 8)))
+    s.ellipse(8, 7.6, 6, 2.8, (104, 120, 48))
+    for (x, y) in ((3, 7), (5, 6), (7, 8), (9, 6), (11, 7), (6, 9), (10, 9), (12, 8), (8, 5)):
+        s.px(x, y, (150, 164, 70)); s.px(x + 1, y, (122, 138, 54))
+    for (x, y) in ((4, 8), (9, 8), (7, 6), (12, 6)):
+        s.px(x, y, (200, 44, 34))                              # chilli
+    s.px(6, 7, (244, 238, 214)); s.px(11, 9, (244, 238, 214))  # garlic
+    s.px(8, 7, (66, 104, 40)); s.px(5, 9, (66, 104, 40))       # mint
+    s.outline((62, 64, 52))
+    return s
+
+
+def pecorino():
+    """A wedge of sheep cheese: the rind keeps the pattern of the basket."""
+    s = Sprite(55)
+    for y in range(4, 10):                                     # the top
+        for x in range(1, 15):
+            if y >= 4 + abs(x - 1) * 0.36 and y <= 9 or (y >= 9 - (x - 1) * 0.0 and False):
+                s.px(x, y, (246, 234, 186))
+    for y in range(9, 14):                                     # the cut face
+        for x in range(1, 15):
+            s.px(x, y, mul((238, 220, 160), 1.04 - 0.02 * (x - 1)))
+    for y in range(4, 14):                                     # the rind
+        s.px(1, y, (196, 150, 76)); s.px(2, y, (214, 170, 92))
+        if y % 2:
+            s.px(1, y, (160, 116, 54))
+    for (x, y) in ((5, 11), (8, 10), (11, 12), (7, 13), (13, 11), (10, 10)):
+        s.px(x, y, (206, 184, 122))                            # eyes
+    for (x, y) in ((6, 12), (9, 12), (4, 10), (12, 10)):
+        s.px(x, y, (48, 40, 34))                               # pepper corns
+    s.outline((92, 64, 30))
+    return s
+
+
+def torrone():
+    """Almond nougat, the bar broken at one end."""
+    s = Sprite(57)
+    for y in range(16):
+        for x in range(16):
+            u, v = x + y - 15, x - y
+            if abs(u) <= 4 and -9 <= v <= 10:
+                s.px(x, y, mul((214, 158, 84), 1.08 - 0.03 * (u + 4)))
+    for (x, y) in ((4, 11), (6, 10), (7, 7), (9, 8), (10, 5), (12, 4), (8, 10), (5, 13), (11, 6), (9, 5), (6, 8)):
+        if s.get(x, y)[3]:
+            s.px(x, y, (246, 226, 184)); s.px(x + 1, y, (166, 106, 54))   # almonds, with their skin
+    s.px(12, 2, (0, 0, 0, 0)); s.px(13, 3, (0, 0, 0, 0))
+    s.outline((86, 50, 24))
+    return s
+
+
+def ficodindia():
+    """Three prickly pears: red, orange and green."""
+    s = Sprite(59)
+    for (cx, cy, c) in ((5, 10.5, (206, 62, 62)), (11, 10.8, (228, 146, 54)), (8, 5.4, (150, 166, 66))):
+        s.ellipse(cx, cy, 3.1, 4.2, c)
+        for (dx, dy) in ((-1, -2), (1, -1), (-1, 1), (1, 2), (0, 0)):
+            s.px(int(cx + dx), int(cy + dy), mul(c, 0.66))     # the areoles
+        s.px(int(cx), int(cy - 4), mul(c, 0.55))
+    s.outline((66, 34, 28))
+    return s
+
+
+def aglio():
+    """A plait of the red garlic of Nubia."""
+    s = Sprite(61)
+    for y in range(0, 5):                                      # the plait
+        s.px(7 + (y % 2), y, (196, 180, 124)); s.px(8 - (y % 2), y, (164, 146, 92))
+    for (cx, cy) in ((6, 5.6), (10, 6.4), (5.2, 9.4), (9.6, 10.2), (7, 13.2)):
+        s.ellipse(cx, cy, 2.5, 2.2, (236, 222, 214))
+        s.px(int(cx) - 1, int(cy), (176, 84, 104)); s.px(int(cx), int(cy) + 1, (196, 112, 128)); s.px(int(cx) + 1, int(cy), (170, 76, 98))
+        s.px(int(cx), int(cy) - 2, (206, 190, 150))
+    s.outline((88, 56, 56))
+    return s
+
+
+def sale():
+    """A small sack of sea salt, open."""
+    s = Sprite(63)
+    for y in range(6, 15):
+        w = 5.4 + (0.9 if 9 <= y <= 13 else 0)
+        for x in range(16):
+            if abs(x + 0.5 - 8) <= w:
+                s.px(x, y, mul((206, 182, 138), 1.1 - 0.035 * (x - 2) + (0.04 if (x + y) % 2 else 0)))
+    s.ellipse(8, 5.6, 5.2, 2.7, (250, 250, 250))
+    for (x, y) in ((5, 5), (9, 4), (11, 6), (7, 6)):
+        s.px(x, y, (216, 226, 236))
+    s.rect(3, 7, 12, 7, (172, 146, 102))                       # the rolled edge
+    s.rect(6, 10, 9, 12, (58, 112, 164)); s.px(7, 11, (240, 244, 248)); s.px(8, 11, (240, 244, 248))   # the mill on the label
+    s.outline((86, 68, 44))
+    return s
+
+
+def pupo():
+    """A paladin of the puppet theatre: plume, armour, shield, sword."""
+    s = Sprite(65)
+    s.rect(7, 0, 7, 1, (120, 116, 112))                        # the rod
+    s.rect(8, 1, 10, 2, (204, 44, 40)); s.px(11, 2, (204, 44, 40)); s.px(11, 3, (170, 30, 30))   # the plume
+    s.rect(6, 2, 8, 4, (226, 188, 84)); s.px(7, 4, (236, 190, 150)); s.px(8, 4, (236, 190, 150))  # helmet, face
+    s.rect(5, 5, 9, 8, (232, 200, 98))                         # cuirass
+    s.px(7, 6, (190, 60, 50)); s.px(6, 5, (250, 232, 160)); s.px(9, 7, (184, 146, 60))
+    s.rect(5, 9, 9, 11, (184, 40, 46)); s.px(5, 10, (218, 80, 70)); s.px(7, 11, (150, 28, 34)); s.px(9, 9, (150, 28, 34))   # the skirt
+    s.rect(5, 12, 6, 14, (214, 180, 86)); s.rect(8, 12, 9, 14, (190, 154, 66))   # greaves
+    s.ellipse(3.4, 7.6, 2.2, 2.6, (206, 168, 74)); s.px(3, 7, (184, 40, 46))     # the shield
+    line(s, 10, 7, 13, 3, (214, 222, 230)); s.px(10, 8, (120, 80, 40))           # the sword
+    s.outline((58, 34, 26))
+    return s
+
+
+def strummula():
+    """The wooden spinning top with its nail and its string."""
+    s = Sprite(67)
+    for y in range(4, 13):
+        w = (1.6, 4.4, 5.2, 5.4, 5.0, 4.2, 3.2, 2.2, 1.3)[y - 4]
+        for x in range(16):
+            if abs(x + 0.5 - 8) <= w:
+                c = (204, 62, 48) if y in (6, 7) else (62, 116, 168) if y == 9 else (206, 160, 98)
+                s.px(x, y, mul(c, 1.14 - 0.045 * (x - 2)))
+    s.rect(7, 2, 8, 3, (170, 122, 66))
+    s.px(7, 13, (150, 156, 162)); s.px(8, 13, (120, 126, 132)); s.px(7, 14, (150, 156, 162))   # the nail
+    for (x, y) in ((12, 4), (13, 5), (13, 7), (14, 8), (13, 10), (12, 12), (13, 13)):
+        s.px(x, y, (236, 226, 200))                            # the string
+    s.outline((74, 44, 24))
+    return s
+
+
+def coffa():
+    """The bag woven from the leaves of the dwarf palm."""
+    s = Sprite(69)
+    for y in range(6, 15):
+        w = 5.2 + (y - 6) * 0.16
+        for x in range(16):
+            if abs(x + 0.5 - 8) <= w:
+                weave = 1.08 if (x + y) % 2 else 0.9
+                s.px(x, y, mul((216, 186, 116), weave - 0.015 * (x - 2)))
+    for x in range(2, 14):
+        if s.get(x, 9)[3] and x % 2:
+            s.px(x, 9, (190, 52, 46)); s.px(x - 1, 10, (58, 120, 90))   # the coloured band
+    for (x, y) in ((5, 5), (5, 4), (5, 3), (6, 2), (7, 1), (8, 1), (9, 2), (10, 3), (10, 4), (10, 5)):
+        s.px(x, y, (168, 120, 62))                             # the handle
+    s.outline((92, 66, 34))
+    return s
+
+
+def pallone():
+    """The light ball of the beach and of the courtyards."""
+    s = Sprite(71)
+    s.ellipse(8, 8, 6, 6, (240, 240, 236))
+    for y in range(16):
+        for x in range(16):
+            if s.get(x, y)[3]:
+                a = math.atan2(y + 0.5 - 8, x + 0.5 - 8) + 0.5
+                k = int((a + math.pi) / (2 * math.pi) * 6) % 6
+                if math.hypot(x + 0.5 - 8, y + 0.5 - 8) > 1.4 and k % 2 == 0:
+                    s.px(x, y, mul(((206, 52, 46), (40, 104, 176), (236, 190, 60))[k // 2], 1.1 - 0.02 * (x + y - 8)))
+    s.px(5, 4, (255, 255, 255)); s.px(6, 3, (255, 255, 255)); s.px(5, 5, (255, 255, 255))
+    s.outline((54, 48, 52))
+    return s
+
+
+def semola():
+    """A paper bag of semolina, open, with an ear of wheat on it."""
+    s = Sprite(61)
+    s.rect(4, 5, 11, 14, (222, 200, 158))
+    s.rect(4, 5, 5, 14, (240, 222, 186))
+    s.rect(11, 6, 11, 14, (192, 168, 126))
+    for x in range(5, 11):
+        s.px(x, 4, (246, 216, 112) if x % 2 else (236, 198, 84))
+        s.px(x, 3 if 6 <= x <= 9 else 4, (250, 226, 134))
+    for k, (x, y) in enumerate(((8, 12), (8, 11), (8, 10), (7, 10), (9, 9), (7, 8), (9, 7), (8, 7))):
+        s.px(x, y, (188, 132, 44) if k % 2 else (214, 164, 62))
+    s.outline()
+    return s
+
+
+def busiate_secche():
+    """Dry busiate, a handful of twisted pasta."""
+    s = Sprite(62)
+    for k, (x0, y0, dx, dy) in enumerate(((3, 12, 1, -0.75), (5, 13, 0.8, -1), (2, 9, 1, -0.45), (7, 13, 0.6, -1))):
+        for t in range(11):
+            x, y = round(x0 + dx * t), round(y0 + dy * t)
+            s.px(x, y, (244, 214, 138) if (t + k) % 3 else (206, 164, 84))
+            s.px(x, y + 1, (226, 188, 108) if (t + k) % 3 != 1 else (190, 146, 70))
+    s.rect(6, 8, 9, 9, (176, 52, 44))
+    s.outline()
+    return s
+
+
+def pomodori():
+    """Two tomatoes, long and with a tip, as they grow on the dry land about Trapani."""
+    s = Sprite(63)
+    s.ellipse(5.5, 9.5, 3.8, 4.6, (206, 44, 32))
+    s.ellipse(10.8, 8.2, 3.6, 4.4, (222, 60, 40))
+    for x, y in ((5, 4), (4, 5), (6, 5), (5, 5), (11, 3), (10, 4), (12, 4), (11, 4)):
+        s.px(x, y, (70, 128, 54))
+    s.px(5, 14, (168, 30, 24)); s.px(11, 13, (176, 36, 28))
+    s.px(4, 8, (246, 148, 120)); s.px(9, 6, (250, 160, 130)); s.px(4, 7, (240, 120, 96))
+    s.outline((62, 16, 14))
+    return s
+
+
+def mandorle():
+    s = Sprite(64)
+    for cx, cy in ((5, 6), (10.6, 7), (7.4, 11.2)):
+        s.ellipse(cx, cy, 2.9, 3.6, (178, 114, 60))
+        for k in range(3):
+            s.px(round(cx - 1.4 + k * 1.2), round(cy + (k % 2)), (138, 82, 40))
+        s.px(round(cx - 1), round(cy - 2), (214, 158, 100))
+    s.outline()
+    return s
+
+
+def ricotta():
+    """Ricotta in its little basket of rushes."""
+    s = Sprite(65)
+    s.ellipse(8, 7, 5.2, 3.6, (250, 248, 240))
+    for y in range(8, 14):
+        w = 5 - (y - 8) // 2
+        for x in range(8 - w, 8 + w):
+            s.px(x, y, (196, 156, 92) if (x + y) % 2 else (162, 120, 62))
+    for x in range(3, 13):
+        s.px(x, 8, (214, 176, 112))
+    s.px(6, 5, (255, 255, 255)); s.px(7, 5, (255, 255, 255))
+    s.outline()
+    return s
+
+
+def caffe_macinato():
+    """Ground coffee in a tin."""
+    s = Sprite(66)
+    s.rect(4, 5, 11, 14, (166, 44, 38))
+    s.rect(4, 5, 5, 14, (204, 78, 64))
+    s.rect(11, 5, 11, 14, (126, 30, 28))
+    s.rect(4, 8, 11, 10, (240, 224, 186))
+    s.ellipse(8, 5, 4, 1.8, (74, 44, 28))
+    for x, y in ((6, 4), (9, 5), (8, 4)):
+        s.px(x, y, (112, 70, 44))
+    s.px(7, 9, (92, 54, 32)); s.px(8, 9, (92, 54, 32)); s.px(8, 8, (92, 54, 32))
+    s.outline()
+    return s
+
+
+def basilico():
+    """A sprig of basil, the large leaves of the pots on the balconies."""
+    s = Sprite(68)
+    for x, y in ((8, 14), (8, 13), (8, 12), (7, 11), (8, 10), (8, 9), (7, 8)):
+        s.px(x, y, (96, 138, 64))
+    for cx, cy, rx, ry, c in ((4.6, 9.6, 3.0, 2.0, (62, 128, 50)), (11.6, 9.0, 3.0, 2.0, (52, 112, 44)), (5.4, 5.4, 2.8, 2.2, (84, 152, 62)), (10.4, 4.8, 2.8, 2.2, (74, 142, 56)), (8, 2.9, 2.0, 1.7, (112, 178, 78))):
+        s.ellipse(cx, cy, rx, ry, c)
+        s.px(round(cx - 0.6), round(cy - 0.6), mul(c, 1.28))
+    s.outline((24, 48, 24))
+    return s
+
+
+def cuscusu_crudo():
+    """Semolina worked into grains, in its bowl of clay."""
+    s = Sprite(67)
+    s.ellipse(8, 7.4, 6, 3.4, (240, 208, 112))
+    for k in range(26):
+        x, y = s.rng.randint(3, 12), s.rng.randint(5, 9)
+        if s.get(x, y)[3]:
+            s.px(x, y, (252, 230, 152) if k % 2 else (206, 166, 72))
+    for y in range(9, 14):
+        w = 6 - (y - 9)
+        for x in range(8 - w, 8 + w):
+            s.px(x, y, (190, 98, 58) if x > 5 else (216, 130, 84))
+    for x in range(2, 14, 2):
+        s.px(x, 9, (236, 226, 200))
+    s.outline()
+    return s
+
+
+ITEMS = {
+    "phone": {"telefono": telefono},
+    "missions": {"pizzino": pizzino, "pacco": pacco},
+    "vehicles": {"chiavi_motorino": chiavi((200, 54, 46)), "chiavi_utilitaria": chiavi((46, 95, 168)),
+                 "chiavi_motocarro": chiavi((78, 138, 74))},
+    "food": {
+        "arancina": arancina, "pane_cunzato": pane_cunzato, "cannolo": cannolo, "cassatella": cassatella,
+        "granita_mandorla": lambda: granita((236, 230, 214), (248, 244, 232)),
+        "granita_limone": lambda: granita((244, 236, 150), (252, 248, 190)),
+        "busiate_pesto": busiate, "cuscus_pesce": cuscus, "rianata": rianata, "caffe": caffe,
+        "calia_simenza": calia, "olive_condite": olive, "pecorino": pecorino, "torrone": torrone, "ficodindia": ficodindia,
+        "aglio_nubia": aglio, "sale_trapani": sale, "semola": semola, "busiate": busiate_secche, "pomodori": pomodori, "mandorle": mandorle, "ricotta": ricotta, "caffe_macinato": caffe_macinato,
+        "cuscusu_crudo": cuscusu_crudo, "basilico": basilico,
+    },
+    "economy": {"pupo": pupo, "strummula": strummula, "coffa": coffa, "pallone": pallone},
+}
+
+
+def main():
+    sprites = []
+    for feature, items in ITEMS.items():
+        d = out_dir(feature)
+        for name, fn in items.items():
+            sp = fn()
+            sp.img.save(os.path.join(d, name + ".png"))
+            sprites.append(sp.img)
+    sheet = Image.new("RGBA", (len(sprites) * 72 + 8, 80), (44, 48, 56, 255))
+    for i, im in enumerate(sprites):
+        sheet.alpha_composite(im.resize((64, 64), Image.NEAREST), (8 + i * 72, 8))
+    os.makedirs(os.path.dirname(PREVIEW), exist_ok=True)
+    sheet.save(PREVIEW)
+    print(len(sprites), "texture oggetto scritte")
+
+
+if __name__ == "__main__":
+    main()

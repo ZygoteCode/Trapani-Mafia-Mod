@@ -1,0 +1,36 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/botteghe/confessionale.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "1": "trapani_mafia:block/arredi/chiesa",
+    "particle": "trapani_mafia:block/arredi/mobili_noce"
+  },
+  "elements": [
+    {
+      "name": "tenda",
+      "from": [
+        2.0,
+        1.4,
+        3.8
+      ],
+      "to": [
+        14.0,
+        28.0,
+        3.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            16,
+            8
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

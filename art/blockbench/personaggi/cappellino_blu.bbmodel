@@ -1,0 +1,399 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "cappellino_blu",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "71afdfd0-c7f7-4952-9cef-d334e819f219",
+			"name": "calotta",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				0.7,
+				10.62,
+				0.7
+			],
+			"to": [
+				15.3,
+				16.26,
+				15.3
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						8,
+						2.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						16,
+						0,
+						24,
+						2.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						8,
+						0,
+						16,
+						2.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						24,
+						0,
+						32,
+						2.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						3,
+						8,
+						11
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "b56b6338-213f-4d45-a888-da9924e1b7df",
+			"name": "cima",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				3.2,
+				15.84,
+				3.2
+			],
+			"to": [
+				12.8,
+				17.28,
+				12.8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						32,
+						0,
+						38,
+						0.9
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						44,
+						0,
+						50,
+						0.9
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						38,
+						0,
+						44,
+						0.9
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						50,
+						0,
+						56,
+						0.9
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						8,
+						3,
+						14,
+						9
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						14,
+						3,
+						20,
+						9
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "196b0fae-9cff-4837-9bbe-ce860b45e64a",
+			"name": "bottone",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				7.2,
+				17.12,
+				7.2
+			],
+			"to": [
+				8.8,
+				17.76,
+				8.8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						56,
+						0,
+						57,
+						0.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						58,
+						0,
+						59,
+						0.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						57,
+						0,
+						58,
+						0.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						59,
+						0,
+						60,
+						0.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						60,
+						0,
+						61,
+						1
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						61,
+						0,
+						62,
+						1
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "090d3b27-7acd-482d-8ec5-17dfc6ab9e17",
+			"name": "visiera",
+			"origin": [
+				8,
+				11.2,
+				0.64
+			],
+			"rotation": [
+				7,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				2.56,
+				11.04,
+				-4.64
+			],
+			"to": [
+				13.44,
+				11.84,
+				1.44
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						11,
+						6.8,
+						11.5
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						14,
+						11,
+						17.8,
+						11.5
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						7,
+						11,
+						13.8,
+						11.5
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						18,
+						11,
+						21.8,
+						11.5
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						12,
+						6.8,
+						15.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						7,
+						12,
+						13.8,
+						15.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"71afdfd0-c7f7-4952-9cef-d334e819f219",
+		"b56b6338-213f-4d45-a888-da9924e1b7df",
+		"196b0fae-9cff-4837-9bbe-ce860b45e64a",
+		"090d3b27-7acd-482d-8ec5-17dfc6ab9e17"
+	],
+	"textures": [
+		{
+			"uuid": "20e76099-d7b5-4f62-9133-d4f67d666d0d",
+			"name": "cappellino_blu.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAC2UlEQVR4nO2Xu4oUURCG61xmRvApzGUx8xUEDXwCn8JIRFAw8QHMvcQGYmCsiW4iiomLsGKmgYG67O5M9yn5/6rTg5EYLT3Ut5eZ7j59ui7/qVOdLl1/oG1cS0pZOtoGkZQll4Vsjn+K6shjbSPPtWEtKRce19V5EVXBHP0eHOPH5hol5yqSEr9Pc+cqqk3K4tz2mZI4DnOM62N/5mBzYow2SbheV9LGDZ9DezhmybEYkzPGK+fCnMP6iOPwh+f9+vZJDl49xEWpbTjhIJUGK/g9ucFtOOWEqipCA5XOd2P4OQ6SSqUBMIrnVRkg+6w0EHPD8H5vD9D757doyFlRYRQyQ0OHU8l1aQYiwggMrpXqmVx4FqAWtcAws01S9uy7g5NKGCidAgRsXJI2nspZU1MqIlksizC0QpIqChmlJGWx4jkohdKDY6XK7++fbQbIDJJHYCTJwWuT1lzIqSwkIbPjxtf3CbPdHUPmmEEGwTPWbFlQCabkrexnRqZTrBUu5VTMERaQrZz7Gu6yRjFCccRnL0ZzpGLNc63rRlIx5yzTCIBS1lQG1q87u0077mvbzHvQ5kSm3OGEbyeQNVVQ6lQEuc3UpQWjLq1OTEtApWGOmVIpfVR9d8L2/GTOMbNWB3g+914B1d8zjl/1PZon50WlmildL3guY9vGsrx7dnN+Xv0HlZljEPK0BCyz3hDtOGnv2j1ls9KaSdzX9tTpofoXa4DQ9WU0RVgB2Vpja6K8TUZT5U3Ux5f3Z6GchH97V++qbWm+xeUiH17cSRcu30CHY1ukB6J3c1/2n87CwX+RLl65rZD63xm14nf04ysHcWnwHQEBsm3w8O3jnQhA5rbn+3iXs/X6HhBUf0QK0mfF7G9Zu0G2LXDw11Rsf9YFosM73H+C18Ttm503PodvHu1OBIIgCIIgCIIgCIIgCIIgCIIgCIIgCIIgCIIgCIIgCIIgCIIgkF3jDwwxp/tFeteXAAAAAElFTkSuQmCC",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/cappellino_blu.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

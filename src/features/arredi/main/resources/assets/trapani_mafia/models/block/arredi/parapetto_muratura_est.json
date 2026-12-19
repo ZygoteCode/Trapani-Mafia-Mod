@@ -1,0 +1,95 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/architettura/parapetto_muratura.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/balcone_moderno",
+    "particle": "trapani_mafia:block/arredi/balcone_moderno"
+  },
+  "elements": [
+    {
+      "name": "est_parapetto",
+      "from": [
+        13.8,
+        0,
+        0.6
+      ],
+      "to": [
+        16,
+        14,
+        16
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            7.7,
+            7
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            7.7,
+            7
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "est_copertina",
+      "from": [
+        13.4,
+        14,
+        3.2
+      ],
+      "to": [
+        16,
+        15.2,
+        16
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            6.4,
+            0.6
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            6.4,
+            0.6
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            1.3,
+            6.4
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            1.3,
+            6.4
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

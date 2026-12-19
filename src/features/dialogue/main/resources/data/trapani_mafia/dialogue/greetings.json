@@ -1,0 +1,186 @@
+{
+ "topic": "greeting",
+ "lines": [
+  {
+   "id": "gr.morning.1",
+   "scn": "Bongiornu!",
+   "it": "Buongiorno!",
+   "en": "Good morning!",
+   "certainty": "comune",
+   "when": {
+    "hours": [
+     5,
+     13
+    ]
+   }
+  },
+  {
+   "id": "gr.morning.2",
+   "scn": "Bongiornu! Comu semu?",
+   "it": "Buongiorno! Come stiamo?",
+   "en": "Good morning! How are we doing?",
+   "certainty": "comune",
+   "when": {
+    "hours": [
+     5,
+     13
+    ]
+   }
+  },
+  {
+   "id": "gr.evening.1",
+   "scn": "Bonasira!",
+   "it": "Buonasera!",
+   "en": "Good evening!",
+   "certainty": "comune",
+   "when": {
+    "hours": [
+     15,
+     24
+    ]
+   }
+  },
+  {
+   "id": "gr.evening.2",
+   "scn": "Bonasira, comu iu a jurnata?",
+   "it": "Buonasera, com'è andata la giornata?",
+   "en": "Good evening, how did the day go?",
+   "certainty": "da_verificare",
+   "when": {
+    "hours": [
+     16,
+     24
+    ]
+   }
+  },
+  {
+   "id": "gr.any.1",
+   "scn": "Salutamu!",
+   "it": "Salve!",
+   "en": "Greetings!",
+   "certainty": "comune"
+  },
+  {
+   "id": "gr.any.2",
+   "scn": "Chi si dici?",
+   "it": "Che si dice? (Novità?)",
+   "en": "What's new?",
+   "certainty": "comune"
+  },
+  {
+   "id": "gr.any.3",
+   "scn": "Comu semu, tuttu a postu?",
+   "it": "Come stiamo, tutto a posto?",
+   "en": "How are we, all good?",
+   "certainty": "comune"
+  },
+  {
+   "id": "gr.any.4",
+   "scn": "Oh, talè cu c'è!",
+   "it": "Oh, guarda chi c'è!",
+   "en": "Oh, look who's here!",
+   "certainty": "comune"
+  },
+  {
+   "id": "gr.elder.1",
+   "scn": "Bongiornu, picciottu. Unni vai accussì di cursa?",
+   "it": "Buongiorno, ragazzo. Dove vai così di corsa?",
+   "en": "Morning, young man. Where are you rushing off to?",
+   "certainty": "da_verificare",
+   "when": {
+    "age_min": 60,
+    "hours": [
+     6,
+     13
+    ]
+   }
+  },
+  {
+   "id": "gr.shy.1",
+   "scn": "...Bongiornu.",
+   "it": "...Buongiorno.",
+   "en": "...Good morning.",
+   "certainty": "comune",
+   "when": {
+    "traits_any": [
+     "RISERVATO",
+     "DIFFIDENTE"
+    ]
+   }
+  },
+  {
+   "id": "gr.cheer.1",
+   "scn": "Amunì, chi bella jurnata!",
+   "it": "Dai, che bella giornata!",
+   "en": "Come on, what a beautiful day!",
+   "certainty": "da_verificare",
+   "when": {
+    "traits_any": [
+     "ALLEGRO",
+     "SOCIEVOLE"
+    ],
+    "hours": [
+     7,
+     19
+    ]
+   }
+  },
+  {
+   "id": "gr.work.1",
+   "scn": "Bongiornu! Scusassi, staiu travagghiannu.",
+   "it": "Buongiorno! Mi scusi, sto lavorando.",
+   "en": "Morning! Excuse me, I'm working.",
+   "certainty": "da_verificare",
+   "when": {
+    "activities": [
+     "WORK"
+    ]
+   }
+  },
+  {
+   "id": "gr.bar.1",
+   "scn": "Pigghiamu un cafè?",
+   "it": "Prendiamo un caffè?",
+   "en": "Shall we have a coffee?",
+   "certainty": "comune",
+   "when": {
+    "activities": [
+     "BAR"
+    ]
+   }
+  },
+  {
+   "id": "gr.morning.5",
+   "scn": "Salutamu!",
+   "it": "Salve!",
+   "en": "Hello!",
+   "certainty": "da_verificare"
+  },
+  {
+   "id": "gr.morning.6",
+   "scn": "Bongiornu, comu si?",
+   "it": "Buongiorno, come stai?",
+   "en": "Good morning, how are you?",
+   "certainty": "da_verificare",
+   "when": {
+    "hours": [
+     5,
+     13
+    ]
+   }
+  },
+  {
+   "id": "gr.morning.7",
+   "scn": "Bonasira a tutti!",
+   "it": "Buonasera a tutti!",
+   "en": "Good evening, everyone!",
+   "certainty": "da_verificare",
+   "when": {
+    "hours": [
+     15,
+     23
+    ]
+   }
+  }
+ ]
+}

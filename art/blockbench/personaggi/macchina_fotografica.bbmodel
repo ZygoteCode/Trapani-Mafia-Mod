@@ -1,0 +1,562 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "macchina_fotografica",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "fb64d188-eddf-4146-9609-ba0dd18e3d30",
+			"name": "corpo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				3.5,
+				0.6,
+				5.6
+			],
+			"to": [
+				12.5,
+				6,
+				8.8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						9,
+						5.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						18,
+						0,
+						21.2,
+						5.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						9,
+						0,
+						18,
+						5.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						22,
+						0,
+						25.2,
+						5.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						26,
+						0,
+						35,
+						3.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						35,
+						0,
+						44,
+						3.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "0f7e31cb-98d4-4029-b8b3-981581725df6",
+			"name": "mirino",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				6.2,
+				6,
+				5.8
+			],
+			"to": [
+				9.8,
+				7.6,
+				8.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						6,
+						3.6,
+						7.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						8,
+						6,
+						10.8,
+						7.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						4,
+						6,
+						7.6,
+						7.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						11,
+						6,
+						13.8,
+						7.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						8,
+						3.6,
+						10.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						4,
+						8,
+						7.6,
+						10.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "30aac8cb-e8f2-4ea0-b653-cf7489487171",
+			"name": "obiettivo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				6,
+				1.2,
+				2.8
+			],
+			"to": [
+				10,
+				5.2,
+				5.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						44,
+						0,
+						48,
+						4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						52,
+						0,
+						54.8,
+						4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						48,
+						0,
+						52,
+						4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						55,
+						0,
+						57.8,
+						4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						8,
+						8,
+						12,
+						10.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						12,
+						8,
+						16,
+						10.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "629cb01d-b092-4e12-9e57-aa0086a179f9",
+			"name": "lampo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				10,
+				4.2,
+				5.2
+			],
+			"to": [
+				11.8,
+				5.4,
+				5.7
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						14,
+						6,
+						15.8,
+						7.2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						18,
+						6,
+						18.5,
+						7.2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						16,
+						6,
+						17.8,
+						7.2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						19,
+						6,
+						19.5,
+						7.2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						20,
+						6,
+						21.8,
+						6.5
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						22,
+						6,
+						23.8,
+						6.5
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "6a180aae-f99c-4ec3-b63c-d3a16d016a49",
+			"name": "scatto",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 4,
+			"type": "cube",
+			"from": [
+				11,
+				6,
+				6.4
+			],
+			"to": [
+				12,
+				6.6,
+				7.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						24,
+						6,
+						25,
+						6.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						26,
+						6,
+						27,
+						6.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						25,
+						6,
+						26,
+						6.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						27,
+						6,
+						28,
+						6.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						28,
+						6,
+						29,
+						7
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						29,
+						6,
+						30,
+						7
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "5843a181-9de3-4e18-ac51-6a3629170ff7",
+			"name": "tracolla",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 5,
+			"type": "cube",
+			"from": [
+				3.2,
+				-4,
+				7.2
+			],
+			"to": [
+				12.8,
+				2,
+				7.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						11,
+						9.6,
+						17
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"south": {
+					"uv": [
+						10,
+						11,
+						19.6,
+						17
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"fb64d188-eddf-4146-9609-ba0dd18e3d30",
+		"0f7e31cb-98d4-4029-b8b3-981581725df6",
+		"30aac8cb-e8f2-4ea0-b653-cf7489487171",
+		"629cb01d-b092-4e12-9e57-aa0086a179f9",
+		"6a180aae-f99c-4ec3-b63c-d3a16d016a49",
+		"5843a181-9de3-4e18-ac51-6a3629170ff7"
+	],
+	"textures": [
+		{
+			"uuid": "1e53d5e5-2732-42bb-85eb-792e3bbe0e48",
+			"name": "macchina_fotografica.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADiElEQVR4nO2Wv08UURDHZ/cWOGw4bnfvIDEhxkLBCBY2Qu3/YUmCdv4BmlBqYmXBX2BjY2VjTEzEwsSoiaiFNXe3u3f8Eu5gb9d8590sC3JCYQKXzCeBtzvvx77vzLx5Z7189Trd29ujQqFAw8PDBA4ODvi92+3ye5IklKYp29AODQ1Rp9OhYnGU4viAbNvmvjiOud3f36eRkRGeh7XQb1lWtgb68Q7QB3vS7dLy40fkV6oUNOrk+RUKgwZVqhNUr62T5/sUhQFtbW3RISlNTV2lViuictnjFoyPuxRFQfa8sdGktW+fzQeP4Tx7+oSaUXTkw416LdsA7Gma8Jiy61EzCqnsuhSFYTbG9XwWgnmV6iQFjRqLwlzpX1xa6jk1YcfA2RgDp8GRe/Eujwsa5ptYy7zXqTox2dtblR1w9/4KxfsdervygMVBZLMZshOSpMviYQPoHxsbP0m7cQCEyYcgULwuG4DXsWHY0AfRGOtXJlioOA4RNQ6p95yWUhgEmZOKxSKPMZlT5H7bLvRsbbbhW7I+Io75WMtkgLFjvGQkKJVckwGuT61myHbX9dkhGCsZ0NcBZdfLIo/oQrREXryPD4qD4BjTV8ulZ4UX4+wouzwfcw4zwMuOA4TCCdic41jZceu027weviMt5otTpN3e3qY3zxczB7RaIZVKZWpGAWcA7BAP4XiWDOmHNT0zl0JkPuKS6iKAvep5ubTHZvwjmwUyHmNMBphntP3O4HnjmDNfJx9pX1vPIi/C4AwA8dInWSJjsAYiCieKM4/XgIuKNXPjVmrOo80GpKoAO4RJBc+P+bj6gm8JFDG8O45DjlOgodFL3L5/94HnjDxcplYck+s4tJsk3H7a+U33fv66EBnh4CoRYdiw/IlwQa4reUa1HR0tUrvd4VsCV6M541cuhLCzYs3O3WZViCKE7Wzn71miicnLXEhQYHC9yH2LwoP2+9qXgRJ8HBv/JOJCPu03N1ssGpXV9SpZVUXreab6DzJ2Pu0F/mWWJGRZdvYjg39dhQ0aGytx5MU+8CzMTR8q78P87PUUf/9jrYuGna/6/ZDjcDoDp99w5+a19CxRXfhHFgxi9LMimC+AxzmSIQNd709h/oTontU2qNH/K6YQB4OoWf3648SYQzBfnb2x/cYpiqIoiqIoiqIoiqIoiqIoiqIoiqIoiqIoiqIoiqIoiqIoikLnwR/B6GS0fNgaogAAAABJRU5ErkJggg==",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/macchina_fotografica.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

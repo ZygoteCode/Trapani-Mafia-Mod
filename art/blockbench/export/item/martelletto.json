@@ -1,0 +1,152 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"texture_size": [
+		32,
+		32
+	],
+	"textures": {
+		"0": "trapani_mafia:item/martelletto",
+		"particle": "trapani_mafia:item/martelletto"
+	},
+	"elements": [
+		{
+			"name": "manico",
+			"from": [
+				7.4,
+				-1,
+				6.4
+			],
+			"to": [
+				8.6,
+				9,
+				7.6
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						0.6,
+						5
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						2,
+						0,
+						2.6,
+						5
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						1,
+						0,
+						1.6,
+						5
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						3,
+						0,
+						3.6,
+						5
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						0,
+						5,
+						0.6,
+						5.6
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						1,
+						5,
+						1.6,
+						5.6
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "testa",
+			"from": [
+				6.4,
+				8.6,
+				2.6
+			],
+			"to": [
+				9.6,
+				11.8,
+				11.4
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						6,
+						1.6,
+						7.6
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						4,
+						6,
+						8.4,
+						7.6
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						2,
+						6,
+						3.6,
+						7.6
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						8.5,
+						6,
+						12.9,
+						7.6
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						4,
+						0,
+						5.6,
+						4.4
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						6,
+						0,
+						7.6,
+						4.4
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

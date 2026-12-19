@@ -1,0 +1,124 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/mercato/chiosco.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/chiosco",
+    "1": "trapani_mafia:block/arredi/mercato",
+    "particle": "trapani_mafia:block/arredi/chiosco"
+  },
+  "elements": [
+    {
+      "name": "montante_est",
+      "from": [
+        14.0,
+        -16.0,
+        12.0
+      ],
+      "to": [
+        16.0,
+        24.0,
+        14.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            4,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            4,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            4,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            4,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "limoni",
+      "from": [
+        3.0,
+        0.2,
+        11.4
+      ],
+      "to": [
+        12.0,
+        3.6,
+        15.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            0,
+            3.125,
+            0.85
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            2,
+            0,
+            2.5,
+            0.85
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            2,
+            0,
+            3.125,
+            0.85
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            2,
+            0,
+            2.5,
+            0.85
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            7,
+            1,
+            9,
+            3
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

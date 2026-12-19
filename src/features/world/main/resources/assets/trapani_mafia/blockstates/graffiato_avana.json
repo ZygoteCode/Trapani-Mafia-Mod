@@ -1,0 +1,239 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "trapani_mafia:block/materiali/graffiato_avana_fondo"
+      }
+    },
+    {
+      "when": {
+        "north": "false"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/materiali/graffiato_avana_lato"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "interno": "calce"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/materiali/interno_calce"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "interno": "zoccolo"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/materiali/interno_zoccolo"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "interno": "banda"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/materiali/interno_banda"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "interno": "piastrelle"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/materiali/interno_piastrelle"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "interno": "maiolica"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/materiali/interno_maiolica"
+      }
+    },
+    {
+      "when": {
+        "east": "false"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/materiali/graffiato_avana_lato",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "interno": "calce"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/materiali/interno_calce",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "interno": "zoccolo"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/materiali/interno_zoccolo",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "interno": "banda"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/materiali/interno_banda",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "interno": "piastrelle"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/materiali/interno_piastrelle",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "interno": "maiolica"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/materiali/interno_maiolica",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "false"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/materiali/graffiato_avana_lato",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "true",
+        "interno": "calce"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/materiali/interno_calce",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "true",
+        "interno": "zoccolo"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/materiali/interno_zoccolo",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "true",
+        "interno": "banda"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/materiali/interno_banda",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "true",
+        "interno": "piastrelle"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/materiali/interno_piastrelle",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "true",
+        "interno": "maiolica"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/materiali/interno_maiolica",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "false"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/materiali/graffiato_avana_lato",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "true",
+        "interno": "calce"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/materiali/interno_calce",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "true",
+        "interno": "zoccolo"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/materiali/interno_zoccolo",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "true",
+        "interno": "banda"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/materiali/interno_banda",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "true",
+        "interno": "piastrelle"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/materiali/interno_piastrelle",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "true",
+        "interno": "maiolica"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/materiali/interno_maiolica",
+        "y": 270
+      }
+    }
+  ]
+}

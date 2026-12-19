@@ -1,0 +1,83 @@
+{
+ "topic": "agree",
+ "lines": [
+  {
+   "id": "ag.1",
+   "scn": "Veru è!",
+   "it": "È vero!",
+   "en": "That's true!",
+   "certainty": "comune"
+  },
+  {
+   "id": "ag.2",
+   "scn": "Accussì è.",
+   "it": "Così è.",
+   "en": "That's how it is.",
+   "certainty": "comune"
+  },
+  {
+   "id": "ag.3",
+   "scn": "Un mi nni parlari...",
+   "it": "Non me ne parlare...",
+   "en": "Don't get me started...",
+   "certainty": "comune"
+  },
+  {
+   "id": "ag.4",
+   "scn": "Tu dici giustu.",
+   "it": "Dici giusto.",
+   "en": "You're right.",
+   "certainty": "da_verificare"
+  }
+ ],
+ "exchanges": [
+  {
+   "id": "ex.weather",
+   "a": "weather",
+   "b": "agree",
+   "weight": 3
+  },
+  {
+   "id": "ex.complaint",
+   "a": "complaint",
+   "b": "agree",
+   "weight": 3
+  },
+  {
+   "id": "ex.gossip",
+   "a": "gossip_ambient",
+   "b": "surprise",
+   "weight": 2
+  },
+  {
+   "id": "ex.food",
+   "a": "food",
+   "b": "hungry",
+   "weight": 2
+  },
+  {
+   "id": "ex.football",
+   "a": "football",
+   "b": "football_reply",
+   "weight": 1
+  },
+  {
+   "id": "ex.family",
+   "a": "family",
+   "b": "family_reply",
+   "weight": 1
+  },
+  {
+   "id": "ex.proverb",
+   "a": "proverb",
+   "b": "laugh",
+   "weight": 1
+  },
+  {
+   "id": "ex.greet",
+   "a": "greeting",
+   "b": "greeting",
+   "weight": 2
+  }
+ ]
+}

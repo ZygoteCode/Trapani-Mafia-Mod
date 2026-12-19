@@ -1,0 +1,156 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/interni/credenza.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/mobili_noce",
+    "particle": "trapani_mafia:block/arredi/mobili_noce"
+  },
+  "elements": [
+    {
+      "name": "base",
+      "from": [
+        0.0,
+        0.8,
+        5.0
+      ],
+      "to": [
+        16.0,
+        13.6,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4.5,
+            8,
+            7.75
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            8,
+            2.75,
+            11.2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            2.75,
+            11.2
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "piano",
+      "from": [
+        -0.2,
+        13.6,
+        4.4
+      ],
+      "to": [
+        16.2,
+        14.6,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            8,
+            16,
+            8.25
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            8,
+            14.9,
+            8.25
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            8,
+            14.9,
+            8.25
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12,
+            8,
+            16,
+            10.9
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            12,
+            8,
+            16,
+            10.9
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "zoccolo",
+      "from": [
+        0.6,
+        0.0,
+        6.0
+      ],
+      "to": [
+        15.4,
+        0.8,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            12,
+            7.7,
+            12.2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            12,
+            6.5,
+            12.2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            12,
+            6.5,
+            12.2
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

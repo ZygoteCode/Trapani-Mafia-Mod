@@ -1,0 +1,104 @@
+# Fonti dei dati geografici
+
+## OpenStreetMap (usato)
+
+- **Fonte**: estratto Geofabrik `europe/italy/isole-latest.osm.pbf` (Sicilia e Sardegna), scaricato il 2026-12-13, timestamp di replica `2026-12-12T21:21:21Z`, MD5 verificato con il file `.md5` pubblicato da Geofabrik.
+- **Licenza**: © OpenStreetMap contributors, **ODbL 1.0**. Il file prodotto `trapani_city.tpcd` è un *Derivative Database*: è distribuito sotto ODbL con attribuzione (README, NOTICE, report, mappe di controllo e messaggi in gioco riportano «© OpenStreetMap contributors»). Il codice dell'importer permette di rigenerarlo dai dati originali.
+- **Perché non Overpass**: durante lo sviluppo l'istanza principale `overpass-api.de` ha risposto con un blocco permanente per l'IP della rete di sviluppo; le istanze alternative provate erano fuori servizio. Geofabrik è comunque più riproducibile (estratto datato con checksum).
+
+### Rigenerare i dati
+
+```powershell
+# 1. scarica l'estratto (circa 217 MB) nella cartella city-data/osm (esclusa da git)
+curl.exe -L -o city-data/osm/isole-latest.osm.pbf https://download.geofabrik.de/europe/italy/isole-latest.osm.pbf
+# 2. importa
+.\gradlew.bat importCity
+```
+
+L'importer (`src/importer`) legge il PBF con un decoder protobuf scritto apposta (nessuna dipendenza), raccoglie il riquadro 37.78–38.12 N / 12.36–13.02 E, ricostruisce confine comunale, costa, edifici, strade, aree, mura e POI, scrive `trapani_city.tpcd` e rigenera `reports/city-coverage-report.md`, `reports/city-map-overview.png`, `reports/city-map-centro.png`. Dalla v0.2.0 importa anche i **semafori** (`highway=traffic_signals`: 29 nel riquadro, 16 nel comune) e gli **attraversamenti pedonali** (`highway=crossing`: 251 nel riquadro), aggiunti in fondo all'elenco dei POI perché gli indici degli altri luoghi restino quelli dei dati precedenti (salvataggi, censimento). Dalla v0.3.0 importa anche le **linee degli autobus** (relazioni `route=bus`: 6 linee, 54 fermate nel riquadro) con le fermate nell'ordine della relazione; il formato dei dati passa alla versione 3, e i file della versione 2 restano leggibili (senza linee). Sempre nella v0.3.0 arrivano i **mulini a vento** (`man_made=windmill`, 7) e le **panchine** (`amenity=bench`, 74), anche loro in fondo all'elenco dei POI. Dalla v0.6.0 anche i **quartieri, le borgate e i paesi** (nodi `place=suburb|quarter|neighbourhood|hamlet|village|town|city` con un nome, 44 nel riquadro), per il comando `/trapani vai quartiere` e per l'HUD del luogo.
+
+Diagnostica: `.\gradlew.bat probeOsm -PprobeArgs="relation=39404 name=gennaio"` mostra come è stata raccolta una relazione o un nome. Per vedere **tutto** ciò che OSM ha in un riquadro di blocchi, con tutti i tag (così sono state trovate le gru, i carroponti, i fanali e i bacini del porto), gli argomenti hanno la virgola e vanno passati con la variabile d'ambiente:
+
+```powershell
+$env:ORG_GRADLE_PROJECT_probeArgs = "area=-1800,200,1000,1300 keys=man_made,leisure,seamark:type"
+.\gradlew.bat probeOsm -q
+```
+
+## Le altezze vere e le case che OSM non ha (v0.11.0)
+
+OSM dà l'altezza o i piani di pochissimi edifici e non ha mai disegnato gran parte di Casa Santa, Paceco, Valderice e delle borgate. Tre fonti riempiono i vuoti; i file scaricati stanno in `city-data`, fuori dalla mod e da git.
+
+| Fonte | Cosa dà | Licenza | Dove |
+|---|---|---|---|
+| **MASE**, Piano Straordinario di Telerilevamento: LiDAR a 2 m, prima eco (DSM) e terreno (DTM), voli 2008-2013 | l'altezza di ogni tetto nella fascia costiera e in tutta Trapani; verso l'interno i riquadri sono vuoti | CC BY 4.0 (note legali del Geoportale Nazionale: tutti i dati tranne le ortofoto) | `lidar-mase` |
+| **Regione Siciliana, SITR**: Carta Tecnica Numerica 1:2000, unità volumetriche con la quota del terreno e della gronda | 32.409 volumi a Casa Santa, Erice, Paceco, Valderice, Nubia: proprio dove manca il laser. Non ha il foglio di Trapani | CC BY 4.0 | `sitr-2000` |
+| **Microsoft**, Global ML Building Footprints, riquadro 122010203 (immagini 2016-2023) | le impronte delle case che non sono né in OSM né nella carta; nessuna altezza | CDLA-Permissive-2.0 | `microsoft-edifici` |
+
+Le licenze sono compatibili con l'ODbL del file derivato, ma chiedono l'attribuzione (`NOTICE`). I numeri civici del SITR **non** sono usati: la loro scheda dichiara due licenze diverse (CC BY-SA 3.0 e CC BY 4.0).
+
+```powershell
+python -P -E tools/scarica_altezze.py conta      # cosa c'è, senza scaricare niente
+python -P -E tools/scarica_altezze.py laser      # e poi: carta, impronte
+python -P -E tools/build_altezze.py              # le due griglie delle altezze, city-data/altezze/altezze.tpah
+.\gradlew.bat importCity                         # usa altezze, carta e impronte se ci sono
+```
+
+Come l'importer le usa:
+- **Case nuove** (`MapHouses`): le unità della carta che non toccano un edificio OSM, unite alla casa accanto quando sono troppo piccole per stare da sole; poi le impronte di Microsoft dove ancora non c'è niente. Mai sopra una strada, in acqua, in un cimitero, né dove il laser non vede una casa. Il riferimento di una casa della carta è `10^15` più il suo codice, quello di un'impronta `2·10^15` più il suo: OSM non arriva a quei numeri.
+- **Altezze** (`HouseMeasures`): per ogni lotto la quota tipica del tetto dentro l'impronta ristretta, dal laser o, dove manca, dalla carta; dove mancano tutti e due, dalle case vicine della stessa zona. Dalla forma delle quote vengono i tetti a falde e i cortili (celle basse dentro un isolato).
+- **Piani**: dall'altezza, secondo l'epoca (`Storeys`). Il confronto sulle case che hanno sia i piani in OSM sia il laser: tre piani antichi 13,1 m, quattro 16,8; cinque moderni 17,8, sette 25,5.
+- **Epoche** (`Zones`): i quartieri disegnati a mano dalle vie. I confini delle zone sono una nostra lettura, da verificare.
+- **Porte** (`OpenDoors`) sul lato aperto, mai sullo spigolo di uno scalino; **fronti** quasi in asse raddrizzati (`StraightFronts`).
+
+Controlli fatti sui dati: laser e carta, su 1.978 unità che hanno tutti e due, hanno una correlazione di 0,977 e una differenza mediana di 15 cm (entro un metro il 79%, entro due il 93%); raddrizzando i fronti le strade invase dalle case non aumentano (da 4.638 a 4.607 metri di asse stradale su 446.000: sono le vie che passano davvero sotto le case, o disegnate in OSM sopra un edificio).
+
+Limiti: il laser è del 2008-2013, quindi le case più recenti hanno un'altezza stimata o quella di prima; le impronte di Microsoft hanno angoli arrotondati; 7.267 edifici hanno un'altezza dedotta dai vicini, segnata come stimata nei dati.
+
+Dopo ogni importazione il file nuovo si confronta con il vecchio campo per campo: devono cambiare solo gli edifici voluti, perché residenti, case e salvataggi dei mondi usano gli indici dei dati. Con questa versione gli indici degli edifici di OSM restano gli stessi e le case nuove sono in coda.
+
+## Le linee degli autobus (v0.11.0)
+
+- **Fonte**: le pagine delle linee pubblicate dall'azienda dei trasporti di Trapani, [atmtrapani.it](https://www.atmtrapani.it/it/page/linee-invernali), lette il 16 dicembre 2026: per ogni linea l'elenco delle vie e le partenze dal capolinea (inverno 2026-27, estate 2026, festivi). Sono fatti (percorsi e orari), riscritti in `city-data/atm/linee.json` con i nomi delle vie della mappa; non si copiano testi, mappe, marchi o livree.
+- **Rigenerare**: `.\gradlew.bat importBus` legge quel file e la città, trova la strada lungo le vie nell'ordine dato (`StreetRoute.drive`: carreggiate e sensi unici) e scrive `data/trapani_mafia/autobus/linee.json`, che è derivato anche da OpenStreetMap (ODbL). Le fermate sono quelle di OSM dove ci sono, altrimenti una poco dopo ogni svolta.
+- Due linee saltano qualche via che sulla mappa non si collega: la 31N (Via Marsala) e la 31R (Strada Cusenza, Via Marsala).
+
+## Cosa viene importato
+
+| Elemento OSM | Uso |
+|---|---|
+| `boundary=administrative` + `admin_level=8` + `name=Trapani` (relazione 39404) | confine comunale: la parte urbana e gli isolotti vengono generati, l'exclave rurale a sud-est è dichiarata e non generata |
+| `natural=coastline` | maschera terra/mare (classificazione per lato della linea di costa) |
+| `building=*` (way e multipoligoni) | edifici, suddivisi in lotti |
+| `height`, `building:levels`, `roof:shape` | altezze e tetti (se assenti: stima documentata) |
+| `highway=*`, `railway=rail`, `man_made=pier/breakwater` | strade, binari, moli, frangiflutti |
+| `landuse`, `leisure`, `natural`, `amenity=parking`, `place=square`, aree pedonali | superfici (parchi, spiagge, saline, piazze, parcheggi…) |
+| `barrier=city_wall/wall/fence/hedge`, `historic=city_walls` | mura (es. Mura di Tramontana), muri, recinzioni |
+| `amenity`, `shop`, `tourism`, `historic`, `office`, `craft`, `leisure` | punti d'interesse: luoghi di lavoro e negozi dei cittadini |
+| `addr:street`, `addr:housenumber` | numeri civici reali (sostituiscono quelli sintetici dove presenti) |
+| `name`, `alt_name` | nomi di vie e monumenti (es. «Via Trenta Gennaio» / «Via XXX Gennaio») |
+| `traffic_sign`, `highway=stop/give_way/milestone`, `railway=level_crossing`, `barrier=bollard/block`, `amenity=drinking_water/waste_basket/post_box/bicycle_parking/recycling/charging_station/vending_machine`, `man_made=water_tap`, `emergency=phone/defibrillator`, `historic=wayside_shrine`, `tourism=information`, `leisure=playground` | oggetti di strada (`CityFeatures.Fixture`, formato 6, v0.11.0): 289 nel riquadro, con una nota dove serve (la velocità del limite, il nome del paese, i chilometri, «acqua a giorni alterni») |
+| `barrier=retaining_wall` lungo una strada sul mare | la larghezza vera del Lungomare Dante Alighieri (`Lungomare.widened`): qui la larghezza non viene dai tag della strada |
+| due `oneway` con lo stesso nome, parallele | la larghezza vera delle carreggiate dei viali (`Viali.widened`, 38 strade): lo spazio tra i due assi meno lo spartitraffico |
+
+I lampioni non si possono prendere da qui: in tutto il riquadro OSM ha un solo `highway=street_lamp`.
+
+**Formati**: il 5 ha aggiunto altezze ed epoche, il 6 gli oggetti di strada. Dopo l'importazione del 15 dicembre con il lungomare sono cambiate quattro strade (la larghezza) e nient'altro; con i viali altre trentotto; con la stazione e i palazzi nove edifici (il contorno vero e la porta).
+
+**Le foto** di Wikimedia Commons si trovano per posizione (`list=geosearch`) e si guardano soltanto: misure, colori, quali lampioni e quali alberi. Non entrano nella mod, e nessun file della mod ne deriva.
+
+## Quote, fondali e orizzonte (v0.11.0)
+
+I file scaricati stanno in `city-data/dem`, fuori dalla mod; nel jar vanno solo i due file derivati.
+
+| File nella mod | Da dove viene | Licenza | Come si rifà |
+|---|---|---|---|
+| `trapani_terrain.tpth` (2,8 MB): quote e fondali della regione della città, celle di 4 m, al quarto di metro | Regione Siciliana, SITR, MDT 2013 (LiDAR, 2 m); INGV, TINITALY 1.1 (10 m) dove il SITR non ha dati; EMODnet Bathymetry DTM 2024 per il mare; MASE, LiDAR a 2 m, solo per il terrapieno dietro le Mura di Tramontana (303 celle), che il modello della Regione aveva lisciato | CC BY 4.0 (TINITALY, EMODnet, MASE); per l'MDT 2013 **da confermare con il SITR prima di un rilascio che contenga il file** | `python -P -E tools/build_terrain.py` |
+| `trapani_orizzonte.tphz` (109 KB): quota e copertura del suolo fino a 45 km, celle di 100 m, al metro | Copernicus DEM GLO-30 (30 m); dentro la regione la copertura viene dalle aree di OSM | licenza Copernicus, con l'avviso riportato in `NOTICE`; ODbL per la parte di OSM | `python -P -E tools/build_horizon.py` |
+
+Il radar del Copernicus DEM arrotonda le cime tra i dirupi: Monte Cofano ci risulta 574 m, e lo strumento lo riporta alla quota rilevata di 659.
+
+## Fonti consultate ma non usate
+
+- **SITR del Comune di Trapani** (WebGIS: ortofoto, CTR, PRG): consultabile, ma le condizioni di riuso dei singoli livelli non sono state verificate. Nessun dato di questi livelli è incluso.
+- **Servizi geografici della Provincia**: non usati per lo stesso motivo.
+- **Numeri civici del SITR** (29.133): scaricati ma non usati, perché la scheda riporta due licenze diverse. Da chiarire con il SITR.

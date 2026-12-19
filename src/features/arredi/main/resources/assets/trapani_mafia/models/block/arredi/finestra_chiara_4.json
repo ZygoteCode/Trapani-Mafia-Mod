@@ -1,0 +1,45 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/finestra_chiara.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/palazzo_chiaro",
+    "particle": "trapani_mafia:block/arredi/palazzo_chiaro"
+  },
+  "elements": [
+    {
+      "name": "infisso_0",
+      "from": [
+        -1.0,
+        -6.0,
+        3.0
+      ],
+      "to": [
+        17.0,
+        17.0,
+        3.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            4.75,
+            14.25,
+            7.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            4.75,
+            14.25,
+            7.5
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

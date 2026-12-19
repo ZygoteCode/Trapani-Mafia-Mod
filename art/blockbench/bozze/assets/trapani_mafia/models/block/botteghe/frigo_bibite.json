@@ -1,0 +1,102 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "0": "trapani_mafia:block/arredi/bar",
+  "particle": "trapani_mafia:block/arredi/bar"
+ },
+ "elements": [
+  {
+   "name": "corpo",
+   "from": [
+    0.4,
+    0.8,
+    3
+   ],
+   "to": [
+    15.6,
+    31,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.0,
+      0.0,
+      8.0,
+      8.0
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      4.0,
+      0.0,
+      4.25,
+      8.0
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      4.0,
+      0.0,
+      4.25,
+      8.0
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      4.0,
+      0.0,
+      4.25,
+      8.0
+     ],
+     "texture": "#0"
+    }
+   }
+  },
+  {
+   "name": "zoccolo",
+   "from": [
+    0.8,
+    0,
+    4
+   ],
+   "to": [
+    15.2,
+    0.8,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      8.0,
+      1.0,
+      8.25
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      8.0,
+      1.0,
+      8.25
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      8.0,
+      1.0,
+      8.25
+     ],
+     "texture": "#0"
+    }
+   }
+  }
+ ]
+}

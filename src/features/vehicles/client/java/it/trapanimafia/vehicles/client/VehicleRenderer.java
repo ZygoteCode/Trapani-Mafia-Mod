@@ -1,0 +1,72 @@
+package it.trapanimafia.vehicles.client;
+
+import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.TrapaniIds;
+import it.trapanimafia.vehicles.VehicleEntity;
+import it.trapanimafia.vehicles.VehicleType;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.resources.Identifier;
+
+/** Draws a vehicle with the texture of its colour (tools/gen_veicoli.py), its lamps lit in the evening. */
+public final class VehicleRenderer extends LivingEntityRenderer<VehicleEntity, VehicleRenderState, VehicleModel> {
+	/** From how far the number of a bus is worth writing, in blocks. */
+	private static final double READABLE = 72;
+	private final Identifier[] textures = new Identifier[VehicleType.COLORS];
+	private final net.minecraft.client.gui.Font font;
+
+	public VehicleRenderer(EntityRendererProvider.Context context, VehicleType kind) {
+		super(context, new VehicleModel(context.bakeLayer(VehicleModels.layer(kind)), VehicleModels.wheels(kind)), kind.width() * 0.55f);
+		for (int i = 0; i < textures.length; i++) {
+			textures[i] = TrapaniIds.id("textures/entity/veicolo/" + kind.id() + "_" + i + ".png");
+		}
+		addLayer(new FariLayer(this, kind));
+		font = context.getFont();
+		if (kind.bus()) {
+			addLayer(new InsegnaLinea(this, font, kind));
+		}
+	}
+
+	@Override
+	public VehicleRenderState createRenderState() {
+		return new VehicleRenderState();
+	}
+
+	@Override
+	public void extractRenderState(VehicleEntity entity, VehicleRenderState state, float partialTick) {
+		super.extractRenderState(entity, state, partialTick);
+		state.color = entity.color();
+		state.seller = entity.isSeller();
+		// the vendor who has got off is not at the wheel
+		state.cityDriver = entity.isTraffic() && (!state.seller || !entity.getPassengers().isEmpty());
+		state.taxi = entity.isTaxi();
+		double hour = CityCalendar.hour(entity.level().getOverworldClockTime());
+		state.lights = (entity.isTraffic() || !entity.getPassengers().isEmpty()) && (hour < 6.8 || hour >= 18.2 || entity.level().isRaining());
+		state.words = null;
+		if (entity.kind().bus() && !entity.sign().isEmpty() && state.distanceToCameraSq < READABLE * READABLE) {
+			if (!(entity.drawn instanceof InsegnaLinea.Words ready) || !ready.sign().equals(entity.sign())) {
+				entity.drawn = InsegnaLinea.words(font, entity.sign(), entity.kind());
+			}
+			state.words = (InsegnaLinea.Words) entity.drawn;
+		}
+		net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+		state.occupantView = mc.player != null && entity.hasPassenger(mc.player) && mc.options.getCameraType().isFirstPerson();
+	}
+
+	@Override
+	public Identifier getTextureLocation(VehicleRenderState state) {
+		return textures[Math.floorMod(state.color, textures.length)];
+	}
+
+	@Override
+	protected boolean shouldShowName(VehicleEntity entity, double distanceToCameraSq) {
+		return false;
+	}
+
+	/** Vehicles are longer than their (square) hitbox: cull with a box as long as the model. */
+	@Override
+	protected net.minecraft.world.phys.AABB getBoundingBoxForCulling(VehicleEntity entity, float partialTick) {
+		double reach = entity.kind() == VehicleType.AUTOBUS ? 5.0 : entity.kind() == VehicleType.MINIBUS ? 3.0 : 2.0;
+		return super.getBoundingBoxForCulling(entity, partialTick).inflate(reach, 0.5, reach);
+	}
+}

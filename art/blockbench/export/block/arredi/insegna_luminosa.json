@@ -1,0 +1,239 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "trapani_mafia:block/arredi/insegna_luminosa_bianca",
+		"particle": "trapani_mafia:block/arredi/insegna_luminosa_bianca"
+	},
+	"elements": [
+		{
+			"name": "fronte_pannello",
+			"from": [
+				0,
+				2.4,
+				12.7
+			],
+			"to": [
+				16,
+				13.6,
+				12.7
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "fronte_sopra",
+			"from": [
+				0,
+				13.6,
+				12.4
+			],
+			"to": [
+				16,
+				14.6,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0,
+						16,
+						0.5
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						16,
+						1.8
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						8,
+						0,
+						16,
+						1.8
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "fronte_sotto",
+			"from": [
+				0,
+				1.4,
+				12.4
+			],
+			"to": [
+				16,
+				2.4,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0,
+						16,
+						0.5
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						16,
+						1.8
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						8,
+						0,
+						16,
+						1.8
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "ovest_testata",
+			"from": [
+				0,
+				1.4,
+				12.3
+			],
+			"to": [
+				1,
+				14.6,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0,
+						8.5,
+						6.6
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						8,
+						0,
+						9.85,
+						6.6
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						8,
+						0,
+						9.85,
+						6.6
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						8.5,
+						1.85
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						8,
+						0,
+						8.5,
+						1.85
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "est_testata",
+			"from": [
+				15,
+				1.4,
+				12.3
+			],
+			"to": [
+				16,
+				14.6,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0,
+						8.5,
+						6.6
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						8,
+						0,
+						9.85,
+						6.6
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						8,
+						0,
+						9.85,
+						6.6
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						8.5,
+						1.85
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						8,
+						0,
+						8.5,
+						1.85
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,321 @@
+package it.trapanimafia.arredi;
+
+import it.trapanimafia.world.CityRepository;
+import it.trapanimafia.world.gen.CityChunkBuilder;
+import it.trapanimafia.world.live.LotLife;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.LevelHeightAccessor;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.PalettedContainerFactory;
+import net.minecraft.world.level.chunk.ProtoChunk;
+import net.minecraft.world.level.chunk.UpgradeData;
+import net.minecraft.world.level.levelgen.Heightmap;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
+import java.io.DataOutputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/**
+ * The generator at work without the game: it builds real chunks of the city with the blocks of the mod and writes them to
+ * {@code build/anteprime-citta}, where tools/preview_citta.py draws them with their textures. The places are those of the
+ * environment variable {@code TRAPANI_ANTEPRIMA} ({@code name:x0,z0,x1,z1;...}, in blocks), else a few streets that show
+ * every kind of house. {@code TRAPANI_ORA} ({@code 21.5}, {@code day:hour}, or {@code day:hour:concerto}) shows the houses as the town lives at that hour: the lamps
+ * that are on, the shutters, the washing (LotLife), and what is put up in the streets that day (SetUps). {@code TRAPANI_BENI} ({@code x,z,BIBLIOTECA;...}, the column of a door) gives some ground
+ * floors back to the town (Restituiti).
+ */
+class CityPreviewTest {
+	private static final String PLACES = "corso:-560,130,-470,190;garibaldi:-190,20,-120,80;giudecca:0,220,60,270;fardella:560,-190,640,-130;"
+			+ "casasanta:2640,-640,2720,-580;paceco:3800,4100,3860,4150;erice:6500,-2120,6560,-2070;cappuccinelli:1430,-1230,1500,-1170";
+
+	private static PalettedContainerFactory containers;
+
+	@BeforeAll
+	static void register() throws Exception {
+		containers = GameBlocks.containers();
+		CityRepository.Loaded city = CityRepository.get();
+		var census = it.trapanimafia.residents.gen.CensusGenerator.generate(city.data(), it.trapanimafia.residents.sim.PlaceBook.get(), 42L, 2000);
+		it.trapanimafia.residents.sim.Programme.census(() -> census);
+		it.trapanimafia.world.live.Fairs.register();
+		it.trapanimafia.world.live.Fresco.register();
+		it.trapanimafia.world.live.RoadWorks.register();
+		it.trapanimafia.world.live.Concert.register();
+		it.trapanimafia.world.live.Opening.register();
+		it.trapanimafia.world.live.Crates.register();
+		it.trapanimafia.world.live.SaltYear.register();
+		// what the features after this one put up in the streets, where it can be had without the game
+		for (String other : new String[] {"it.trapanimafia.events.Crociera"}) {
+			java.lang.reflect.Method m = Class.forName(other).getDeclaredMethod("register");
+			m.setAccessible(true);
+			m.invoke(null);
+		}
+		it.trapanimafia.world.live.Mastelli.register();
+		it.trapanimafia.world.live.Lidi.register();
+		it.trapanimafia.residents.sim.Programme.register();
+	}
+
+	private static ProtoChunk chunk(ChunkPos pos) {
+		return new ProtoChunk(pos, UpgradeData.EMPTY, LevelHeightAccessor.create(-64, 960), containers, null);
+	}
+
+	private static String heights(ProtoChunk chunk) {
+		StringBuilder out = new StringBuilder();
+		for (Heightmap.Types type : new Heightmap.Types[] {Heightmap.Types.OCEAN_FLOOR_WG, Heightmap.Types.WORLD_SURFACE_WG}) {
+			Heightmap map = chunk.getOrCreateHeightmapUnprimed(type);
+			for (int c = 0; c < 256; c++) {
+				out.append(map.getFirstAvailable(c & 15, c >> 4)).append(c % 16 == 15 ? '\n' : ' ');
+			}
+		}
+		return out.toString();
+	}
+
+	/** The same as the game works them out, looking at every column from the top. */
+	private static String gameHeights(ProtoChunk chunk) {
+		Heightmap.primeHeightmaps(chunk, java.util.EnumSet.of(Heightmap.Types.OCEAN_FLOOR_WG, Heightmap.Types.WORLD_SURFACE_WG));
+		return heights(chunk);
+	}
+
+	/** Puts the houses as they are at the hour asked for. */
+	private static void live(CityRepository.Loaded city, Map<Long, ProtoChunk> chunks, int x0, int z0, int x1, int z1) {
+		String asked = System.getenv("TRAPANI_ORA");
+		if (asked == null || asked.isBlank()) {
+			return;
+		}
+		String[] when = asked.split(":");
+		LotLife.Moment now = new LotLife.Moment(when.length > 1 ? Long.parseLong(when[0]) : 8, Double.parseDouble(when[when.length > 1 ? 1 : 0]), false);
+		if (when.length > 2) {
+			it.trapanimafia.core.DailyEvents.force(now.day(), it.trapanimafia.core.DailyEvents.Event.valueOf(when[2].toUpperCase(java.util.Locale.ROOT)));
+		}
+		java.util.function.Function<net.minecraft.core.BlockPos, BlockState> world = p -> {
+			ProtoChunk chunk = chunks.get(((long) (p.getX() >> 4) << 32) | ((p.getZ() >> 4) & 0xFFFFFFFFL));
+			return chunk == null ? net.minecraft.world.level.block.Blocks.AIR.defaultBlockState() : chunk.getBlockState(p);
+		};
+		int changed = 0;
+		for (int b : city.index().buildings(x0, z0, x1, z1)) {
+			for (int li = 0; li < Math.max(1, city.data().buildings().get(b).lots().size()); li++) {
+				LotLife life = LotLife.of(city.data(), city.index(), b, li);
+				for (LotLife.Piece piece : life.pieces) {
+					var changes = it.trapanimafia.world.live.TownLife.changes(world, piece, life.wanted(piece, now, null, false));
+					if (changes != null) {
+						for (var e : changes.entrySet()) {
+							ProtoChunk chunk = chunks.get(((long) (e.getKey().getX() >> 4) << 32) | ((e.getKey().getZ() >> 4) & 0xFFFFFFFFL));
+							if (chunk != null) {
+								chunk.setBlockState(e.getKey(), e.getValue(), 0);
+								changed++;
+							}
+						}
+					}
+				}
+			}
+		}
+		// the traffic lights, some seconds into their cycle
+		for (var s : it.trapanimafia.world.signals.SignalPlan.of(city.data(), city.index())) {
+			for (int k = 0; k < 3; k++) {
+				net.minecraft.core.BlockPos at = new net.minecraft.core.BlockPos(s.poleX(), it.trapanimafia.world.CityTerrain.streetY(s.poleX(), s.poleZ()) + 1 + k, s.poleZ());
+				BlockState state = world.apply(at);
+				if (state.getBlock() instanceof SemaforoBlock) {
+					chunks.get(((long) (at.getX() >> 4) << 32) | ((at.getZ() >> 4) & 0xFFFFFFFFL)).setBlockState(at, state.setValue(SemaforoBlock.LUCE, switch (it.trapanimafia.world.signals.SignalPlan.lamp(s, 5)) {
+						case RED -> SemaforoBlock.Luce.ROSSO;
+						case AMBER -> SemaforoBlock.Luce.GIALLO;
+						case GREEN -> SemaforoBlock.Luce.VERDE;
+					}), 0);
+				}
+			}
+		}
+		// what is put up in the streets that day: the market, the stands, the chairs before the doors
+		Town town = new Town(chunks);
+		int up = 0;
+		for (var s : it.trapanimafia.world.live.SetUps.of(now.day())) {
+			if (s.x() >= x0 && s.x() < x1 && s.z() >= z0 && s.z() < z1 && now.hour() >= s.from() && now.hour() < s.to()) {
+				up += town.raise(s) ? 1 : 0;
+			}
+		}
+		System.out.println("at " + asked + ": " + changed + " blocks changed, " + up + " things put up");
+	}
+
+	/** Furnishes the ground floors that have been given back to the town. */
+	private static void given(CityRepository.Loaded city, Map<Long, ProtoChunk> chunks) throws Exception {
+		String asked = System.getenv("TRAPANI_BENI");
+		for (String one : asked == null || asked.isBlank() ? new String[0] : asked.split(";")) {
+			String[] v = one.split(",");
+			var bene = it.trapanimafia.world.live.Restituiti.of(city.data(), city.index(), Integer.parseInt(v[0]), Integer.parseInt(v[1]), it.trapanimafia.world.gen.interior.Trade.valueOf(v[2]));
+			assertNotNull(bene, one);
+			var plan = it.trapanimafia.world.live.Restituiti.plan(city.data(), city.index(), bene);
+			// where one works and where one sits, for who wants to put somebody there (tools/preview_figure.py)
+			StringBuilder people = new StringBuilder();
+			plan.people().posts().forEach(q -> people.append("lavora ").append(q.x()).append(' ').append(q.y()).append(' ').append(q.z()).append(' ').append(q.yaw()).append('\n'));
+			plan.people().guests().forEach(q -> people.append(q.seat() ? "siede " : "in piedi ").append(q.x()).append(' ').append(q.y()).append(' ').append(q.z()).append(' ').append(q.yaw()).append('\n'));
+			Files.writeString(Path.of("build/anteprime-citta/bene_" + v[0] + "_" + v[1] + ".txt"), people.toString());
+			for (var c : plan.cells()) {
+				ProtoChunk chunk = chunks.get(((long) (c.x() >> 4) << 32) | ((c.z() >> 4) & 0xFFFFFFFFL));
+				if (chunk != null) {
+					chunk.setBlockState(new net.minecraft.core.BlockPos(c.x(), c.y(), c.z()), c.after() == null ? net.minecraft.world.level.block.Blocks.AIR.defaultBlockState()
+							: net.minecraft.commands.arguments.blocks.BlockStateParser.parseForBlock(BuiltInRegistries.BLOCK, c.after(), false).blockState(), 0);
+				}
+			}
+		}
+	}
+
+	/** What is for sale behind the panes of the shops on a morning when nobody has bought yet, as VetrinaRenderer lays it out. */
+	private static com.google.gson.JsonArray goods(Map<Long, ProtoChunk> chunks) {
+		com.google.gson.JsonArray all = new com.google.gson.JsonArray();
+		for (ProtoChunk chunk : chunks.values()) {
+			for (Map.Entry<net.minecraft.core.BlockPos, net.minecraft.nbt.CompoundTag> e : chunk.getBlockEntityNbts().entrySet()) {
+				BlockState state = chunk.getBlockState(e.getKey());
+				if (!e.getValue().getStringOr("id", "").equals(VetrinaEntity.ID)) {
+					continue;
+				}
+				assertTrue(state.getBlock() instanceof VetrinaBlock, "goods on " + state + " at " + e.getKey());
+				var offers = it.trapanimafia.economy.shop.ShopCatalog.offers(it.trapanimafia.world.city.CityEnums.PoiKind.valueOf(e.getValue().getStringOr(VetrinaEntity.KIND, "")));
+				assertFalse(offers.isEmpty(), "a window with nothing to sell at " + e.getKey());
+				com.google.gson.JsonObject o = new com.google.gson.JsonObject();
+				o.addProperty("x", e.getKey().getX());
+				o.addProperty("y", e.getKey().getY());
+				o.addProperty("z", e.getKey().getZ());
+				o.addProperty("facing", state.getValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING).getSerializedName());
+				com.google.gson.JsonArray shelves = new com.google.gson.JsonArray();
+				for (int k = 0; k < 2; k++) {
+					var offer = offers.get(it.trapanimafia.usi.Scaffale.thing(e.getValue().getIntOr(VetrinaEntity.PLACE, 0), k, offers.size()));
+					com.google.gson.JsonObject shelf = new com.google.gson.JsonObject();
+					shelf.addProperty("item", offer.itemId());
+					shelf.addProperty("copies", it.trapanimafia.usi.Scaffale.shown(offer.dailyStock(), offer.dailyStock()));
+					shelf.addProperty("price", it.trapanimafia.economy.Money.format(offer.priceCents()));
+					shelves.add(shelf);
+				}
+				o.add("shelves", shelves);
+				all.add(o);
+			}
+		}
+		return all;
+	}
+
+	/** The words on the boards, the plaques and the poles, for the tool that draws them: where, on what, how. */
+	private static com.google.gson.JsonArray words(Map<Long, ProtoChunk> chunks) {
+		com.google.gson.JsonArray all = new com.google.gson.JsonArray();
+		for (ProtoChunk chunk : chunks.values()) {
+			for (Map.Entry<net.minecraft.core.BlockPos, net.minecraft.nbt.CompoundTag> e : chunk.getBlockEntityNbts().entrySet()) {
+				BlockState state = chunk.getBlockState(e.getKey());
+				if (!e.getValue().getStringOr("id", "").equals(ScrittaEntity.ID)) {
+					continue;
+				}
+				assertTrue(state.getBlock() instanceof Scritto piece && piece.written(state), "words on " + state + " at " + e.getKey());
+				Scritto.Strip s = ((Scritto) state.getBlock()).strip();
+				com.google.gson.JsonObject o = new com.google.gson.JsonObject();
+				o.addProperty("x", e.getKey().getX());
+				o.addProperty("y", e.getKey().getY());
+				o.addProperty("z", e.getKey().getZ());
+				o.addProperty("facing", state.getValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING).getSerializedName());
+				com.google.gson.JsonArray strip = new com.google.gson.JsonArray();
+				for (double v : new double[] {s.x(), s.y(), s.z(), s.wide(), s.high(), Double.isNaN(s.back()) ? -1 : s.back()}) {
+					strip.add(v);
+				}
+				o.add("strip", strip);
+				com.google.gson.JsonArray lines = new com.google.gson.JsonArray();
+				e.getValue().getListOrEmpty(ScrittaEntity.LINES).forEach(l -> lines.add(l.asString().orElse("")));
+				o.add("lines", lines);
+				int ink = e.getValue().getIntOr(ScrittaEntity.INK, 0);
+				o.addProperty("ink", ink == 0 ? s.ink() : ink);
+				String font = e.getValue().getStringOr(ScrittaEntity.FONT, "");
+				o.addProperty("font", font.isEmpty() ? s.font() : font);
+				int length = 1;
+				if (state.getBlock() instanceof InsegnaBlock) {
+					net.minecraft.core.Direction right = state.getValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING).getClockWise();
+					BlockState here = state;
+					while (!here.getValue(InsegnaBlock.EST) && length < InsegnaBlock.LONGEST) {
+						net.minecraft.core.BlockPos at = e.getKey().relative(right, length);
+						ProtoChunk there = chunks.get(((long) (at.getX() >> 4) << 32) | ((at.getZ() >> 4) & 0xFFFFFFFFL));
+						if (there == null) {
+							break;
+						}
+						here = there.getBlockState(at);
+						if (here.getBlock() != state.getBlock()) {
+							System.out.println("a board cut short at " + at + ": " + here); // the house next door has something there
+							break;
+						}
+						length++;
+					}
+				}
+				o.addProperty("length", length);
+				o.addProperty("lit", state.hasProperty(InsegnaBlock.LIT) && state.getValue(InsegnaBlock.LIT));
+				all.add(o);
+			}
+		}
+		return all;
+	}
+
+	@Test
+	void buildsTheStreets() throws Exception {
+		CityRepository.Loaded city = CityRepository.get();
+		assertNotNull(city, "city data");
+		String asked = System.getenv("TRAPANI_ANTEPRIMA");
+		Path dir = Path.of("build/anteprime-citta");
+		Files.createDirectories(dir);
+		for (String place : (asked == null || asked.isBlank() ? PLACES : asked).split(";")) {
+			String[] named = place.split(":"), at = named[1].split(",");
+			int x0 = Integer.parseInt(at[0]), z0 = Integer.parseInt(at[1]), x1 = Integer.parseInt(at[2]), z1 = Integer.parseInt(at[3]);
+			long t0 = System.nanoTime();
+			Map<Long, ProtoChunk> chunks = new HashMap<>();
+			int low = Integer.MAX_VALUE, high = Integer.MIN_VALUE;
+			for (int cz = z0 >> 4; cz <= z1 >> 4; cz++) {
+				for (int cx = x0 >> 4; cx <= x1 >> 4; cx++) {
+					ProtoChunk chunk = chunk(new ChunkPos(cx, cz));
+					CityChunkBuilder.build(chunk, city);
+					assertEquals(heights(chunk), gameHeights(chunk), "height maps of the chunk " + cx + "," + cz);
+					chunks.put(((long) cx << 32) | (cz & 0xFFFFFFFFL), chunk);
+				}
+			}
+			double ms = (System.nanoTime() - t0) / 1e6 / chunks.size();
+			live(city, chunks, x0, z0, x1, z1);
+			given(city, chunks);
+			net.minecraft.core.BlockPos.MutableBlockPos p = new net.minecraft.core.BlockPos.MutableBlockPos();
+			for (int z = z0; z < z1; z++) {
+				for (int x = x0; x < x1; x++) {
+					ProtoChunk chunk = chunks.get(((long) (x >> 4) << 32) | ((z >> 4) & 0xFFFFFFFFL));
+					int top = 895;
+					while (top > 40 && chunk.getBlockState(p.set(x, top, z)).isAir()) {
+						top--;
+					}
+					high = Math.max(high, top);
+					low = Math.min(low, it.trapanimafia.world.CityTerrain.groundY(x, z) - 3);
+				}
+			}
+			low = Math.max(low, 55);
+			Map<BlockState, Integer> palette = new LinkedHashMap<>();
+			palette.put(net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 0);
+			try (DataOutputStream out = new DataOutputStream(new java.io.BufferedOutputStream(new java.util.zip.GZIPOutputStream(
+					Files.newOutputStream(dir.resolve(named[0] + ".bin.gz")))))) {
+				for (int v : new int[] {x0, low, z0, x1 - x0, high - low + 1, z1 - z0}) {
+					out.writeInt(v);
+				}
+				for (int y = low; y <= high; y++) {
+					for (int z = z0; z < z1; z++) {
+						for (int x = x0; x < x1; x++) {
+							BlockState state = chunks.get(((long) (x >> 4) << 32) | ((z >> 4) & 0xFFFFFFFFL)).getBlockState(p.set(x, y, z));
+							out.writeShort(palette.computeIfAbsent(state, s -> palette.size()));
+						}
+					}
+				}
+			}
+			StringBuilder names = new StringBuilder();
+			for (BlockState state : palette.keySet()) {
+				names.append(net.minecraft.commands.arguments.blocks.BlockStateParser.serialize(state)).append('\n');
+			}
+			Files.writeString(dir.resolve(named[0] + ".blocchi.txt"), names);
+			Files.writeString(dir.resolve(named[0] + ".scritte.json"), words(chunks).toString());
+			Files.writeString(dir.resolve(named[0] + ".vetrine.json"), goods(chunks).toString());
+			System.out.printf("anteprima %s: %d chunks, %.1f ms each, %d kinds of block, from %d to %d%n", named[0], chunks.size(), ms, palette.size(), low, high);
+			assertEquals(0, palette.keySet().stream().filter(s -> s.is(net.minecraft.world.level.block.Blocks.STRUCTURE_VOID)).count());
+		}
+	}
+}

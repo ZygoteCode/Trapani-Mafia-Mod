@@ -1,0 +1,139 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "trapani_mafia:block/arredi/ufficio",
+		"particle": "trapani_mafia:block/arredi/ufficio"
+	},
+	"elements": [
+		{
+			"name": "pila_1",
+			"from": [
+				2,
+				0,
+				4
+			],
+			"to": [
+				9,
+				6,
+				13
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4.125,
+						6.75,
+						5.875,
+						7
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						4.125,
+						6.75,
+						5.875,
+						7
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						4.125,
+						6.75,
+						5.875,
+						7
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						4.125,
+						6.75,
+						5.875,
+						7
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						4,
+						6,
+						6,
+						10
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "pila_2",
+			"from": [
+				9.4,
+				0,
+				3
+			],
+			"to": [
+				15,
+				3.4,
+				11
+			],
+			"rotation": {
+				"angle": 10,
+				"axis": "y",
+				"origin": [
+					12,
+					0,
+					7
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4.125,
+						6.75,
+						5.875,
+						7
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						4.125,
+						6.75,
+						5.875,
+						7
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						4.125,
+						6.75,
+						5.875,
+						7
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						4.125,
+						6.75,
+						5.875,
+						7
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						4,
+						6,
+						6,
+						10
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

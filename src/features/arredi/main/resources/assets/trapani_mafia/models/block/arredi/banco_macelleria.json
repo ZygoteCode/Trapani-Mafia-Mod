@@ -1,0 +1,310 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/botteghe/banco_macelleria.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/alimentari",
+    "1": "trapani_mafia:block/arredi/bar",
+    "particle": "trapani_mafia:block/arredi/alimentari"
+  },
+  "elements": [
+    {
+      "name": "banco",
+      "from": [
+        0,
+        0,
+        1.6
+      ],
+      "to": [
+        16,
+        9,
+        14.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            8,
+            12,
+            10.25
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            8,
+            8,
+            11.25,
+            10.25
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            8,
+            8,
+            12,
+            10.25
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            8,
+            8,
+            11.25,
+            10.25
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            8,
+            8,
+            12,
+            11.25
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "carne",
+      "from": [
+        0.4,
+        9,
+        3
+      ],
+      "to": [
+        15.6,
+        9.1,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            8,
+            12,
+            12
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            8,
+            12,
+            12
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "cristallo",
+      "from": [
+        0,
+        9,
+        1.9
+      ],
+      "to": [
+        16,
+        18,
+        1.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            12,
+            16,
+            16
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            12,
+            12,
+            16,
+            16
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "mensola",
+      "from": [
+        0,
+        18,
+        1.6
+      ],
+      "to": [
+        16,
+        19,
+        14.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            8,
+            12,
+            8.25
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            8,
+            8,
+            11.25,
+            8.25
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            8,
+            8,
+            12,
+            8.25
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            8,
+            8,
+            11.25,
+            8.25
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            8,
+            8,
+            12,
+            11.25
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            8,
+            8,
+            12,
+            11.25
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "montante_0",
+      "from": [
+        0,
+        9,
+        13.8
+      ],
+      "to": [
+        0.8,
+        18,
+        14.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            8,
+            8.2,
+            10.25
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            8,
+            8,
+            8.2,
+            10.25
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            8,
+            8,
+            8.2,
+            10.25
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            8,
+            8,
+            8.2,
+            10.25
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "montante_1",
+      "from": [
+        15.2,
+        9,
+        13.8
+      ],
+      "to": [
+        16,
+        18,
+        14.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            8,
+            8.2,
+            10.25
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            8,
+            8,
+            8.2,
+            10.25
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            8,
+            8,
+            8.2,
+            10.25
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            8,
+            8,
+            8.2,
+            10.25
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/strada/altalena.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/giochi",
+    "particle": "trapani_mafia:block/arredi/giochi"
+  },
+  "elements": [
+    {
+      "name": "trave_1",
+      "from": [
+        0.5,
+        4.0,
+        7.3
+      ],
+      "to": [
+        15.6,
+        5.4,
+        8.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            7.775,
+            0.35
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            4.35,
+            0.35
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            7.775,
+            0.35
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            4.35,
+            0.35
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            4,
+            0,
+            7.775,
+            0.35
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            4,
+            0,
+            7.775,
+            0.35
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "0": "trapani_mafia:block/arredi/ufficio",
+  "particle": "trapani_mafia:block/arredi/ufficio"
+ },
+ "elements": [
+  {
+   "name": "base",
+   "from": [
+    4,
+    0,
+    4
+   ],
+   "to": [
+    12,
+    1,
+    12
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      14.0,
+      4.0,
+      15.0,
+      4.25
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      14.0,
+      4.0,
+      15.0,
+      4.25
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      14.0,
+      4.0,
+      15.0,
+      4.25
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      14.0,
+      4.0,
+      15.0,
+      4.25
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      14.0,
+      4.0,
+      15.0,
+      6.0
+     ],
+     "texture": "#0"
+    }
+   }
+  },
+  {
+   "name": "corpo",
+   "from": [
+    5,
+    1,
+    6
+   ],
+   "to": [
+    11,
+    22,
+    11
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.0,
+      0.0,
+      5.0,
+      6.0
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      4.0,
+      4.5,
+      5.0,
+      6.0
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      4.0,
+      4.5,
+      5.0,
+      6.0
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      4.0,
+      4.5,
+      5.0,
+      6.0
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      4.0,
+      4.5,
+      5.0,
+      6.0
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      4.0,
+      4.5,
+      5.0,
+      6.0
+     ],
+     "texture": "#0"
+    }
+   }
+  }
+ ]
+}

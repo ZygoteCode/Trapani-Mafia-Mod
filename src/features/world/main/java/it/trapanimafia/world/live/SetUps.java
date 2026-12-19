@@ -1,0 +1,348 @@
+package it.trapanimafia.world.live;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import it.trapanimafia.TrapaniMafiaMod;
+import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.TrapaniIds;
+import it.trapanimafia.world.StradaBlock;
+import it.trapanimafia.world.TrapaniWorld;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.Supplier;
+
+/**
+ * What is put up in the streets for some hours and taken away (NC-17): the stalls of the Thursday market, the stands of the feasts,
+ * the stage of a concert, the chairs before the doors of a summer evening. A thing goes up only where a player is near enough to
+ * see it, only on free ground, whole or not at all; it comes down at its hour, taking away only its own blocks that are still as it
+ * put them, and whoever has broken or changed one keeps it so. What is up is written in the world's save: after a stop, a crash or a
+ * jump of the clock it still comes down. Server thread only.
+ */
+public final class SetUps {
+	/**
+	 * One thing to put up on a day.
+	 *
+	 * @param id     its name, the same every day it is there
+	 * @param x      about where it is
+	 * @param from   from which hour to which (the day ends at 24)
+	 * @param blocks its blocks in the world, asked for only when it goes up
+	 */
+	public record SetUp(String id, int x, int z, double from, double to, Supplier<Map<BlockPos, BlockState>> blocks) {
+	}
+
+	/** Who has things to put up: those of a day. */
+	@FunctionalInterface
+	public interface Provider {
+		List<SetUp> of(long day);
+	}
+
+	/** One block that was put there. */
+	private record Placed(long pos, BlockState state) {
+		static final Codec<Placed> CODEC = RecordCodecBuilder.create(i -> i.group(Codec.LONG.fieldOf("p").forGetter(Placed::pos), BlockState.CODEC.fieldOf("s").forGetter(Placed::state))
+				.apply(i, Placed::new));
+	}
+
+	/** What is up: on which day, until when, with which blocks. */
+	private record Up(long day, double from, double to, List<Placed> blocks) {
+		static final Codec<Up> CODEC = RecordCodecBuilder.create(i -> i.group(Codec.LONG.fieldOf("day").forGetter(Up::day), Codec.DOUBLE.fieldOf("from").forGetter(Up::from),
+				Codec.DOUBLE.fieldOf("to").forGetter(Up::to), Placed.CODEC.listOf().fieldOf("blocks").forGetter(Up::blocks)).apply(i, Up::new));
+
+		boolean due(long today, double hour) {
+			return today != day || hour >= to || hour < from - 0.02;
+		}
+	}
+
+	/** What is saved with the world; apart, because it can be registered only inside the game. */
+	private static final class Saved {
+		static final AttachmentType<Map<String, Up>> STANDING = AttachmentRegistry.create(TrapaniIds.id("set_ups"),
+				builder -> builder.persistent(Codec.unboundedMap(Codec.STRING, Up.CODEC)));
+	}
+
+	/** How near a player must be for a thing to go up, and how many go up in a tenth of a second. */
+	private static final double NEAR = 110;
+	private static final int AT_ONCE = 3;
+
+	private static final List<Provider> PROVIDERS = new CopyOnWriteArrayList<>();
+	private static Map<String, Up> standing;
+	/** The things of today by the square of the city they are in: only those about the players are looked at. */
+	private static Map<Long, List<SetUp>> today = Map.of();
+	private static final int CELL = 128;
+	private static Set<String> names = Set.of();
+	private static long day = Long.MIN_VALUE;
+	/** What found its place taken today: not asked again. */
+	private static final Set<String> refused = new HashSet<>();
+	private static int ticks;
+	private static java.util.concurrent.CompletableFuture<Void> ready = java.util.concurrent.CompletableFuture.completedFuture(null);
+
+	/** For the autotest: how many things have gone up and come down since the server started. */
+	public static long raised, removed;
+
+	private SetUps() {
+	}
+
+	public static void register(Provider provider) {
+		if (!PROVIDERS.contains(provider)) { // a feature that starts twice, as in the tests, does not put everything up twice
+			PROVIDERS.add(provider);
+		}
+	}
+
+	public static void init() {
+		TrapaniMafiaMod.LOGGER.debug("Allestimenti salvati in {}", Saved.STANDING.identifier());
+		// the first time the doors, the beaches and the streets of the whole city are gone through: half a second, not in a tick of the game
+		ServerLifecycleEvents.SERVER_STARTING.register(server -> ready = java.util.concurrent.CompletableFuture.runAsync(() -> of(0), net.minecraft.util.Util.backgroundExecutor()));
+		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+			if (level.dimension() == TrapaniWorld.LEVEL && ++ticks % 2 == 0) {
+				tick(level);
+			}
+		});
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+			standing = null;
+			today = Map.of();
+			day = Long.MIN_VALUE;
+			refused.clear();
+			raised = removed = 0;
+		});
+	}
+
+	/** Whether a thing is up now. */
+	public static boolean up(String id) {
+		return standing != null && standing.containsKey(id);
+	}
+
+	/** How many of the things whose name begins so are up. */
+	public static int count(String prefix) {
+		return standing == null ? 0 : (int) standing.keySet().stream().filter(k -> k.startsWith(prefix)).count();
+	}
+
+	/** Everything of today is asked for again: an event has been forced. */
+	public static void again() {
+		day = Long.MIN_VALUE;
+	}
+
+	/** The things of a day, whoever puts them up. */
+	public static List<SetUp> of(long day) {
+		List<SetUp> out = new ArrayList<>();
+		for (Provider p : PROVIDERS) {
+			out.addAll(p.of(day));
+		}
+		return out;
+	}
+
+	private static void tick(ServerLevel city) {
+		if (!ready.isDone()) {
+			return;
+		}
+		if (standing == null) {
+			Map<String, Up> saved = city.getServer().overworld().getAttached(Saved.STANDING);
+			standing = new LinkedHashMap<>(saved == null ? Map.of() : saved);
+		}
+		long clock = city.getOverworldClockTime(), now = CityCalendar.day(clock);
+		double hour = CityCalendar.hour(clock);
+		if (now != day) {
+			day = now;
+			refused.clear();
+			List<SetUp> all = List.of();
+			try {
+				all = of(day);
+			} catch (RuntimeException e) {
+				TrapaniMafiaMod.LOGGER.error("Allestimenti del giorno {} non riusciti", day, e);
+			}
+			names = new HashSet<>();
+			for (SetUp s : all) {
+				names.add(s.id());
+			}
+			today = cells(all);
+		}
+		if (ticks % 20 == 0) {
+			RoadWorks.update(now, hour);
+		}
+		boolean changed = false;
+		// what must come down
+		if (ticks % 20 == 0) {
+			for (Iterator<Map.Entry<String, Up>> it = standing.entrySet().iterator(); it.hasNext(); ) {
+				Map.Entry<String, Up> e = it.next();
+				if (e.getValue().due(now, hour) || !names.contains(e.getKey())) {
+					List<Placed> left = takeDown(city, e.getValue().blocks());
+					if (left.isEmpty()) {
+						it.remove();
+						removed++;
+						changed = true;
+					} else if (left.size() != e.getValue().blocks().size()) {
+						e.setValue(new Up(e.getValue().day(), e.getValue().from(), e.getValue().to(), left));
+						changed = true;
+					}
+				}
+			}
+		}
+		// what must go up
+		int n = 0;
+		for (SetUp s : about(city)) {
+			if (n >= AT_ONCE) {
+				break;
+			}
+			if (hour < s.from() || hour >= s.to() || standing.containsKey(s.id()) || refused.contains(s.id()) || !near(city, s)) {
+				continue;
+			}
+			Map<BlockPos, BlockState> blocks = s.blocks().get();
+			if (!loaded(city, blocks)) {
+				continue;
+			}
+			n++;
+			if (blocks.isEmpty() || !fits(city, blocks)) {
+				refused.add(s.id());
+				continue;
+			}
+			if (inTheWay(city, blocks)) {
+				continue; // somebody stands there: as soon as they move
+			}
+			List<Placed> placed = new ArrayList<>();
+			blocks.forEach((at, state) -> {
+				BlockPos under = at.below();
+				BlockState ground = city.getBlockState(under);
+				if (StradaBlock.low(ground)) {
+					// on a carriageway the ground comes up to what stands on it; written down as it was, to be put back
+					city.setBlock(under, StradaBlock.at(ground, StradaBlock.WHOLE), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+					placed.add(new Placed(under.asLong(), ground));
+				}
+				city.setBlock(at, state, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+				placed.add(new Placed(at.asLong(), state));
+			});
+			standing.put(s.id(), new Up(now, s.from(), s.to(), List.copyOf(placed)));
+			raised++;
+			changed = true;
+		}
+		if (changed) {
+			city.getServer().overworld().setAttached(Saved.STANDING, new HashMap<>(standing));
+		}
+	}
+
+	/** Things by the square they are in. */
+	static Map<Long, List<SetUp>> cells(List<SetUp> all) {
+		Map<Long, List<SetUp>> out = new HashMap<>();
+		for (SetUp s : all) {
+			out.computeIfAbsent(cell(Math.floorDiv(s.x(), CELL), Math.floorDiv(s.z(), CELL)), k -> new ArrayList<>()).add(s);
+		}
+		return out;
+	}
+
+	private static long cell(int x, int z) {
+		return (long) x << 32 | z & 0xFFFFFFFFL;
+	}
+
+	/** The things of today in the squares about the players: in a city of ten thousand doors, a few dozen. */
+	private static List<SetUp> about(ServerLevel city) {
+		Set<Long> squares = new java.util.LinkedHashSet<>();
+		for (ServerPlayer p : city.players()) {
+			int x = Math.floorDiv(p.getBlockX(), CELL), z = Math.floorDiv(p.getBlockZ(), CELL);
+			for (int dz = -1; dz <= 1; dz++) {
+				for (int dx = -1; dx <= 1; dx++) {
+					squares.add(cell(x + dx, z + dz));
+				}
+			}
+		}
+		List<SetUp> out = new ArrayList<>();
+		for (long square : squares) {
+			out.addAll(today.getOrDefault(square, List.of()));
+		}
+		return out;
+	}
+
+	private static boolean near(ServerLevel city, SetUp s) {
+		for (ServerPlayer p : city.players()) {
+			double dx = p.getX() - s.x(), dz = p.getZ() - s.z();
+			if (dx * dx + dz * dz < NEAR * NEAR) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static boolean loaded(ServerLevel city, Map<BlockPos, BlockState> blocks) {
+		for (BlockPos at : blocks.keySet()) {
+			if (city.getChunkSource().getChunkNow(at.getX() >> 4, at.getZ() >> 4) == null) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/** Whether a thing has its room: nothing in its cells but air or grass, and ground under what stands on the ground; a gangway may reach out over the water. */
+	public static boolean fits(BlockGetter world, Map<BlockPos, BlockState> blocks) {
+		int low = blocks.keySet().stream().mapToInt(BlockPos::getY).min().orElse(0), stands = 0, hangs = 0;
+		for (BlockPos at : blocks.keySet()) {
+			BlockState there = world.getBlockState(at);
+			if (!there.canBeReplaced() || !there.getFluidState().isEmpty()) {
+				return false;
+			}
+			if (at.getY() == low) {
+				BlockPos under = at.below();
+				if (world.getBlockState(under).isFaceSturdy(world, under, Direction.UP)) {
+					stands++;
+				} else if (world.getBlockState(under).getFluidState().isEmpty() && world.getBlockState(under.below()).getFluidState().isEmpty()) {
+					return false;
+				} else {
+					hangs++;
+				}
+			}
+		}
+		return hangs < stands;
+	}
+
+	/** Whether a player stands where it would be. */
+	private static boolean inTheWay(ServerLevel city, Map<BlockPos, BlockState> blocks) {
+		for (BlockPos at : blocks.keySet()) {
+			for (ServerPlayer p : city.players()) {
+				if (p.getBoundingBox().intersects(at.getX(), at.getY(), at.getZ(), at.getX() + 1, at.getY() + 1, at.getZ() + 1)) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	/** Takes away the blocks that are still as they were put. @return those that cannot be looked at now */
+	private static List<Placed> takeDown(ServerLevel city, List<Placed> blocks) {
+		List<Placed> left = new ArrayList<>();
+		for (Placed p : blocks) {
+			BlockPos at = BlockPos.of(p.pos());
+			if (city.getChunkSource().getChunkNow(at.getX() >> 4, at.getZ() >> 4) == null) {
+				left.add(p);
+			} else if (StradaBlock.low(p.state())) {
+				if (city.getBlockState(at).is(p.state().getBlock())) {
+					city.setBlock(at, p.state(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+				}
+			} else if (city.getBlockState(at).is(p.state().getBlock())) {
+				city.setBlock(at, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+			}
+		}
+		return left;
+	}
+
+	/** Takes everything down at once, for the autotest and for who switches it off. */
+	public static void clear(ServerLevel city) {
+		if (standing != null) {
+			standing.values().removeIf(up -> takeDown(city, up.blocks()).isEmpty());
+			city.getServer().overworld().setAttached(Saved.STANDING, new HashMap<>(standing));
+		}
+	}
+}

@@ -1,0 +1,160 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/insegna_legno_fronte_noce"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/insegna_legno_fronte_acceso_noce"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "ovest": "true"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/insegna_legno_ovest_noce"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "est": "true"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/insegna_legno_est_noce"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/insegna_legno_fronte_noce",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/insegna_legno_fronte_acceso_noce",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "ovest": "true"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/insegna_legno_ovest_noce",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "est": "true"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/insegna_legno_est_noce",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/insegna_legno_fronte_noce",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/insegna_legno_fronte_acceso_noce",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "ovest": "true"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/insegna_legno_ovest_noce",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "est": "true"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/insegna_legno_est_noce",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/insegna_legno_fronte_noce",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/insegna_legno_fronte_acceso_noce",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "ovest": "true"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/insegna_legno_ovest_noce",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "est": "true"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/insegna_legno_est_noce",
+        "y": 270
+      }
+    }
+  ]
+}

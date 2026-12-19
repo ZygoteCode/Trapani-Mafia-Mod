@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "axis=x,type=bottom": {
+      "model": "trapani_mafia:block/materiali/coppi_lastra",
+      "y": 90
+    },
+    "axis=z,type=bottom": {
+      "model": "trapani_mafia:block/materiali/coppi_lastra"
+    },
+    "axis=x,type=double": {
+      "model": "trapani_mafia:block/materiali/coppi",
+      "y": 90
+    },
+    "axis=z,type=double": {
+      "model": "trapani_mafia:block/materiali/coppi"
+    },
+    "axis=x,type=top": {
+      "model": "trapani_mafia:block/materiali/coppi_lastra_top",
+      "y": 90
+    },
+    "axis=z,type=top": {
+      "model": "trapani_mafia:block/materiali/coppi_lastra_top"
+    }
+  }
+}

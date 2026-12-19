@@ -1,0 +1,133 @@
+package it.trapanimafia.vehicles;
+
+import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.DailyEvents;
+import it.trapanimafia.world.CityRepository;
+import it.trapanimafia.world.CityTerrain;
+import it.trapanimafia.world.live.OpenGround;
+import it.trapanimafia.world.live.mare.Navigazione;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntitySpawnReason;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Vehicles that stand somewhere for some hours: on the days of the cruise ship the coaches of the trips to Segesta and to Erice and a rank of taxis on the quay. They
+ * come into being and go while nobody is near enough to see it, and are never saved.
+ */
+final class Soste {
+	/** One of them: what it is, where, what is written on it, from when to when. */
+	record Sosta(VehicleType kind, int colour, double x, double z, float yaw, boolean taxi, String sign, double from, double to) {
+	}
+
+	private static final double SEEN = 150, GONE = 190, NEAR = 34;
+	private static final Map<Sosta, VehicleEntity> STANDING = new HashMap<>();
+	private static Object of;
+	private static List<Sosta> quay = List.of();
+
+	private Soste() {
+	}
+
+	static void clear() {
+		STANDING.values().forEach(VehicleEntity::discard);
+		STANDING.clear();
+	}
+
+	static int count() {
+		return STANDING.size();
+	}
+
+	/** Those of the quay, where there is level ground for each. */
+	static synchronized List<Sosta> quay() {
+		CityRepository.Loaded city = CityRepository.get();
+		if (city == null || of == city.data()) {
+			return quay;
+		}
+		of = city.data();
+		double[] foot = Navigazione.gangway();
+		List<Sosta> out = new ArrayList<>();
+		double from = Navigazione.CRUISE_IN - 0.6, to = Navigazione.CRUISE_OUT;
+		String[] signs = {"GT Segesta", "GT Erice"};
+		for (int k = 0; k < signs.length; k++) {
+			int[] at = room(city, out, (int) foot[0] - 16 - 7 * k, (int) foot[1] - 14, 2, 6);
+			if (at != null) {
+				out.add(new Sosta(VehicleType.AUTOBUS, 3, at[0] + 0.5, at[1] + 0.5, 0f, false, signs[k], from, to));
+			}
+		}
+		for (int k = 0; k < 4; k++) {
+			int[] at = room(city, out, (int) foot[0] + 14 + 4 * k, (int) foot[1] - 14, 1, 3);
+			if (at != null) {
+				out.add(new Sosta(VehicleType.UTILITARIA, 1, at[0] + 0.5, at[1] + 0.5, 0f, true, "", from, to));
+			}
+		}
+		return quay = List.copyOf(out);
+	}
+
+	/** The middle of a level free piece of ground near a point, so many blocks to each side, or null. */
+	private static int[] room(CityRepository.Loaded city, List<Sosta> taken, int x, int z, int wide, int long_) {
+		for (int r = 0; r < 14; r++) {
+			for (int dz = -r; dz <= r; dz++) {
+				for (int dx = -r; dx <= r; dx++) {
+					int px = x + dx, pz = z + dz;
+					if (Math.max(Math.abs(dx), Math.abs(dz)) == r && taken.stream().noneMatch(s -> Math.abs(s.x - px) < 2.5 + wide && Math.abs(s.z - pz) < 2 + 2 * long_)
+							&& OpenGround.level(city.data(), city.index(), px - wide, pz - long_, px + wide, pz + long_, OpenGround.Where.ANYWHERE) != Integer.MIN_VALUE) {
+						return new int[] {px, pz};
+					}
+				}
+			}
+		}
+		return null;
+	}
+
+	/** Every two seconds. */
+	static void tick(ServerLevel city) {
+		long clock = city.getOverworldClockTime(), day = CityCalendar.day(clock);
+		double hour = CityCalendar.hour(clock);
+		boolean cruise = DailyEvents.of(day) == DailyEvents.Event.CROCIERA;
+		for (Iterator<Map.Entry<Sosta, VehicleEntity>> it = STANDING.entrySet().iterator(); it.hasNext(); ) {
+			Map.Entry<Sosta, VehicleEntity> e = it.next();
+			Sosta s = e.getKey();
+			double near = nearest(city, s);
+			if (e.getValue().isRemoved() || near > GONE || (!cruise || hour < s.from || hour >= s.to) && near > NEAR) {
+				e.getValue().discard();
+				it.remove();
+			}
+		}
+		if (!cruise) {
+			return;
+		}
+		for (Sosta s : quay()) {
+			double near = nearest(city, s);
+			if (STANDING.containsKey(s) || hour < s.from || hour >= s.to || near > SEEN || near < NEAR || city.getChunkSource().getChunkNow((int) Math.floor(s.x) >> 4, (int) Math.floor(s.z) >> 4) == null) {
+				continue;
+			}
+			VehicleEntity v = VehiclesFeature.type(s.kind).create(city, EntitySpawnReason.EVENT);
+			if (v == null) {
+				return;
+			}
+			v.setParked(true);
+			v.setColor(s.colour);
+			v.setRank(s.taxi);
+			v.setSign(s.sign);
+			v.snapTo(s.x, CityTerrain.surfaceY(city, s.x, s.z), s.z, s.yaw, 0f);
+			v.setYBodyRot(s.yaw);
+			v.setYHeadRot(s.yaw);
+			if (city.addFreshEntity(v)) {
+				STANDING.put(s, v);
+			}
+		}
+	}
+
+	private static double nearest(ServerLevel city, Sosta s) {
+		double best = Double.MAX_VALUE;
+		for (ServerPlayer p : city.players()) {
+			best = Math.min(best, Math.hypot(p.getX() - s.x, p.getZ() - s.z));
+		}
+		return best;
+	}
+}

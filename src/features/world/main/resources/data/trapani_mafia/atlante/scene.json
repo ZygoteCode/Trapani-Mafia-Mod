@@ -1,0 +1,1218 @@
+{
+ "luoghi": [
+  {
+   "id": "museo_sale",
+   "meta": "museo_sale",
+   "mestieri": [
+    "SALINARO",
+    "PENSIONATO"
+   ],
+   "ore": [
+    9,
+    18.5
+   ],
+   "premio": "trapani_mafia:sale_trapani",
+   "scene": [
+    {
+     "tipo": "quiz",
+     "domanda": {
+      "scn": "Prima dî pompi, cu pigghiava l'acqua di na vasca e a purtava a l'àutra?",
+      "it": "Prima delle pompe, chi portava l'acqua da una vasca all'altra?",
+      "en": "Before the pumps, what moved the water from one basin to the next?"
+     },
+     "risposte": [
+      {
+       "scn": "I muli, girannu ntunnu",
+       "it": "I muli, girando in tondo",
+       "en": "Mules, walking in circles"
+      },
+      {
+       "scn": "U ventu, cu i mulina",
+       "it": "Il vento, con i mulini",
+       "en": "The wind, with the windmills"
+      },
+      {
+       "scn": "A marea, sula sula",
+       "it": "La marea, da sola",
+       "en": "The tide, all by itself"
+      }
+     ],
+     "giusta": 1,
+     "perche": {
+      "scn": "U ventu! I pali firriàvanu e tiràvanu l'acqua. Di motura un ci nn'eranu.",
+      "it": "Il vento! Le pale giravano e pompavano l'acqua. Motori non ce n'erano.",
+      "en": "The wind! The sails turned and pumped the water. There were no engines."
+     },
+     "fonte": {
+      "titolo": "iLMeteo.net, Le saline di Trapani",
+      "url": "https://www.ilmeteo.net/notizie/tempo-libero/le-saline-di-trapani-la-fabbrica-di-sale-a-cielo-aperto.html"
+     }
+    },
+    {
+     "tipo": "quiz",
+     "domanda": {
+      "scn": "Quannu s'arricogghi u sali?",
+      "it": "Quando si raccoglie il sale?",
+      "en": "When is the salt harvested?"
+     },
+     "risposte": [
+      {
+       "scn": "A Natali",
+       "it": "A Natale",
+       "en": "At Christmas"
+      },
+      {
+       "scn": "A marzu",
+       "it": "A marzo",
+       "en": "In March"
+      },
+      {
+       "scn": "Di lugghiu a sittèmmiru",
+       "it": "Da luglio a settembre",
+       "en": "From July to September"
+      }
+     ],
+     "giusta": 2,
+     "perche": {
+      "scn": "Di lugghiu a sittèmmiru, quannu u suli fici u so travagghiu.",
+      "it": "Da luglio a settembre, quando il sole ha fatto il suo lavoro.",
+      "en": "From July to September, when the sun has done its work."
+     },
+     "fonte": {
+      "titolo": "iLMeteo.net, Le saline di Trapani",
+      "url": "https://www.ilmeteo.net/notizie/tempo-libero/le-saline-di-trapani-la-fabbrica-di-sale-a-cielo-aperto.html"
+     }
+    },
+    {
+     "tipo": "quiz",
+     "domanda": {
+      "scn": "Pirchì supra i munzedda di sali ci mittemu i ciaramiri?",
+      "it": "Perché sui cumuli di sale mettiamo le tegole?",
+      "en": "Why do we put roof tiles on the heaps of salt?"
+     },
+     "risposte": [
+      {
+       "scn": "Pi riparalli di l'acqua",
+       "it": "Per ripararli dalla pioggia",
+       "en": "To keep the rain off"
+      },
+      {
+       "scn": "Pi falli cchiù beddi",
+       "it": "Per farli più belli",
+       "en": "To make them look nicer"
+      },
+      {
+       "scn": "Pi l'aceddi, ca si lu mànciunu",
+       "it": "Per gli uccelli, che se lo mangiano",
+       "en": "Because of the birds, who eat it"
+      }
+     ],
+     "giusta": 0,
+     "perche": {
+      "scn": "Pi l'acqua di l'autunnu: si chiovi, u sali squagghia e un annu di travagghiu si nni va a mari.",
+      "it": "Per le piogge d'autunno: se piove il sale si scioglie, e un anno di lavoro torna in mare.",
+      "en": "Because of the autumn rain: salt melts, and a year's work goes back to the sea."
+     },
+     "fonte": {
+      "titolo": "La Sicilia in Rete, Sale marino di Trapani",
+      "url": "https://www.lasiciliainrete.it/en/?p=272706"
+     }
+    },
+    {
+     "tipo": "quiz",
+     "domanda": {
+      "scn": "Comu si chiama u funnu dâ vasca, chiddu ca un s'havi a rùmpiri mai?",
+      "it": "Come si chiama il fondo della vasca, quello che non si deve rompere mai?",
+      "en": "What do we call the floor of the basin, the one that must never be broken?"
+     },
+     "risposte": [
+      {
+       "scn": "Nanna fridda",
+       "it": "Nonna fredda",
+       "en": "Cold grandmother"
+      },
+      {
+       "scn": "Mamma caura",
+       "it": "Mamma calda (mamma caura)",
+       "en": "Warm mother (mamma caura)"
+      },
+      {
+       "scn": "Zâ salata",
+       "it": "Zia salata",
+       "en": "Salty auntie"
+      }
+     ],
+     "giusta": 1,
+     "perche": {
+      "scn": "A mamma caura, di crita. Si a rumpi, u sali veni lordu e a vasca si perdi.",
+      "it": "La mamma caura, di argilla. Se la rompi il sale viene sporco, e la vasca si perde.",
+      "en": "The mamma caura, made of clay. Break it and the salt comes up dirty, and the basin is spoilt."
+     },
+     "fonte": {
+      "titolo": "Visit Italy, Le saline di Trapani e Paceco",
+      "url": "https://www.visititaly.eu/it/storie-e-tradizioni/le-saline-di-trapani-paceco-loro-bianco-della-provincia"
+     }
+    },
+    {
+     "tipo": "quiz",
+     "domanda": {
+      "scn": "Nnê vaschi ci sta un aceddu rosa cu l'anchi longhi. Cu è?",
+      "it": "Nelle vasche vive un uccello rosa con le gambe lunghe. Chi è?",
+      "en": "A pink bird with long legs lives in the basins. Who is it?"
+     },
+     "risposte": [
+      {
+       "scn": "A cicogna",
+       "it": "La cicogna",
+       "en": "The stork"
+      },
+      {
+       "scn": "U fenicòttiru",
+       "it": "Il fenicottero",
+       "en": "The flamingo"
+      },
+      {
+       "scn": "U gaddu",
+       "it": "Il gallo",
+       "en": "The cockerel"
+      }
+     ],
+     "giusta": 1,
+     "perche": {
+      "scn": "U fenicòttiru. Dû 1995 ccà è riserva, e iddi u sannu.",
+      "it": "Il fenicottero. Dal 1995 qui è riserva, e loro lo sanno.",
+      "en": "The flamingo. This has been a nature reserve since 1995, and they know it."
+     },
+     "fonte": {
+      "titolo": "iLMeteo.net, Le saline di Trapani",
+      "url": "https://www.ilmeteo.net/notizie/tempo-libero/le-saline-di-trapani-la-fabbrica-di-sale-a-cielo-aperto.html"
+     }
+    },
+    {
+     "tipo": "scambio",
+     "testo": {
+      "scn": "Haiu fami e sugnu luntanu dî casi. Si mi dùni un pani, ti dugnu tri sacchiteddi di sali.",
+      "it": "Ho fame e sono lontano da casa. Se mi dai un pane, ti do tre sacchetti di sale.",
+      "en": "I'm hungry and far from home. Give me a loaf and I'll give you three bags of salt."
+     },
+     "chiede": "minecraft:bread",
+     "quanti": 1,
+     "offre": "trapani_mafia:sale_trapani",
+     "resto": 3
+    }
+   ]
+  },
+  {
+   "id": "torre_di_ligny",
+   "meta": "torre_di_ligny",
+   "mestieri": [
+    "PENSIONATO",
+    "INSEGNANTE"
+   ],
+   "ore": [
+    9,
+    19.5
+   ],
+   "premio": "trapani_mafia:calia_simenza",
+   "scene": [
+    {
+     "tipo": "quiz",
+     "domanda": {
+      "scn": "I Greci chiamàvanu sta cità Drèpanon. Chi veni a diri?",
+      "it": "I Greci chiamavano questa città Drepanon. Che vuol dire?",
+      "en": "The Greeks called this town Drepanon. What does it mean?"
+     },
+     "risposte": [
+      {
+       "scn": "Fàuci",
+       "it": "Falce",
+       "en": "Sickle"
+      },
+      {
+       "scn": "Sali",
+       "it": "Sale",
+       "en": "Salt"
+      },
+      {
+       "scn": "Ventu",
+       "it": "Vento",
+       "en": "Wind"
+      }
+     ],
+     "giusta": 0,
+     "perche": {
+      "scn": "Fàuci: talìa a forma dâ terra, trasi nnô mari comu na fàuci.",
+      "it": "Falce: guarda la forma della terra, entra nel mare come una falce.",
+      "en": "Sickle: look at the shape of the land, it runs into the sea like one."
+     },
+     "fonte": {
+      "titolo": "Wikipedia, Trapani",
+      "url": "https://it.wikipedia.org/wiki/Trapani"
+     }
+    },
+    {
+     "tipo": "quiz",
+     "domanda": {
+      "scn": "A cu pirdìu a fàuci ccà, dici a liggenna?",
+      "it": "Chi perse la falce qui, dice la leggenda?",
+      "en": "Who dropped the sickle here, says the legend?"
+     },
+     "risposte": [
+      {
+       "scn": "Ulissi, turnannu â casa",
+       "it": "Ulisse, tornando a casa",
+       "en": "Ulysses, on his way home"
+      },
+      {
+       "scn": "Cèriri, a dia dû frummentu",
+       "it": "Cerere, la dea del grano",
+       "en": "Ceres, the goddess of wheat"
+      },
+      {
+       "scn": "Garibaldi, scinnennu di navi",
+       "it": "Garibaldi, scendendo dalla nave",
+       "en": "Garibaldi, getting off his ship"
+      }
+     ],
+     "giusta": 1,
+     "perche": {
+      "scn": "Cèriri: ci cadìu a fàuci a mari e nascìu sta lingua di terra. C'è cu dici ca era di Saturnu.",
+      "it": "Cerere: le cadde la falce in mare e nacque questa lingua di terra. C'è chi dice che era di Saturno.",
+      "en": "Ceres: her sickle fell into the sea and this strip of land was born. Some say it was Saturn's."
+     },
+     "fonte": {
+      "titolo": "Wikipedia, Trapani",
+      "url": "https://it.wikipedia.org/wiki/Trapani"
+     }
+    },
+    {
+     "tipo": "quiz",
+     "domanda": {
+      "scn": "Nnô 1671 fabbricaru sta turri. Contra a cui?",
+      "it": "Nel 1671 alzarono questa torre. Contro chi?",
+      "en": "They built this tower in 1671. Against whom?"
+     },
+     "risposte": [
+      {
+       "scn": "I cursari",
+       "it": "I corsari",
+       "en": "The corsairs"
+      },
+      {
+       "scn": "I Nurmanni",
+       "it": "I Normanni",
+       "en": "The Normans"
+      },
+      {
+       "scn": "U maistrali",
+       "it": "Il maestrale",
+       "en": "The north-west wind"
+      }
+     ],
+     "giusta": 0,
+     "perche": {
+      "scn": "I cursari barbareschi, ca vinìanu dû mari. A vosi Claude Lamoral, u prìncipi di Ligne, chi cumannava a Sicilia pâ Spagna.",
+      "it": "I corsari barbareschi, che venivano dal mare. La volle Claude Lamoral, principe di Ligne, che comandava la Sicilia per la Spagna.",
+      "en": "The Barbary corsairs, who came from the sea. It was the wish of Claude Lamoral, Prince of Ligne, who held Sicily for Spain."
+     },
+     "fonte": {
+      "titolo": "Wikipedia, Torre di Ligny",
+      "url": "https://it.wikipedia.org/wiki/Torre_di_Ligny"
+     }
+    },
+    {
+     "tipo": "quiz",
+     "domanda": {
+      "scn": "Nnô 249 prima di Cristu, ccà davanti, dui flotti si scuntraru. Cu vincìu?",
+      "it": "Nel 249 avanti Cristo, qui davanti, si scontrarono due flotte. Chi vinse?",
+      "en": "In 249 BC two fleets met out there. Who won?"
+     },
+     "risposte": [
+      {
+       "scn": "Roma",
+       "it": "Roma",
+       "en": "Rome"
+      },
+      {
+       "scn": "Cartàggini",
+       "it": "Cartagine",
+       "en": "Carthage"
+      },
+      {
+       "scn": "Siracusa",
+       "it": "Siracusa",
+       "en": "Syracuse"
+      }
+     ],
+     "giusta": 1,
+     "perche": {
+      "scn": "Cartàggini. Roma si pigghiò a rivincita ottu anni doppu, ê Ègadi.",
+      "it": "Cartagine. Roma si prese la rivincita otto anni dopo, alle Egadi.",
+      "en": "Carthage. Rome had its revenge eight years later, off the Egadi islands."
+     },
+     "fonte": {
+      "titolo": "Wikipedia, Battaglia di Trapani",
+      "url": "https://it.wikipedia.org/wiki/Battaglia_di_Trapani"
+     }
+    },
+    {
+     "tipo": "quiz",
+     "domanda": {
+      "scn": "Carlu Quintu passò di ccà nnô 1535. Comu a chiamò a cità?",
+      "it": "Carlo V passò di qua nel 1535. Come chiamò la città?",
+      "en": "Charles V came through in 1535. What did he call the town?"
+     },
+     "risposte": [
+      {
+       "scn": "A porta dû ventu",
+       "it": "La porta del vento",
+       "en": "The gate of the wind"
+      },
+      {
+       "scn": "A chiavi dû Regnu",
+       "it": "La chiave del Regno",
+       "en": "The key of the Kingdom"
+      },
+      {
+       "scn": "A Venezia dû Sud",
+       "it": "La Venezia del Sud",
+       "en": "The Venice of the South"
+      }
+     ],
+     "giusta": 1,
+     "perche": {
+      "scn": "A chiavi dû Regnu: cu avìa Tràpani avìa u mari.",
+      "it": "La chiave del Regno: chi aveva Trapani aveva il mare.",
+      "en": "The key of the Kingdom: whoever held Trapani held the sea."
+     },
+     "fonte": {
+      "titolo": "Wikipedia, Trapani",
+      "url": "https://it.wikipedia.org/wiki/Trapani"
+     }
+    },
+    {
+     "tipo": "scambio",
+     "testo": {
+      "scn": "Staiu piscannu e finìi l'isca. Un pani pi dui pisci, ci stai?",
+      "it": "Sto pescando e ho finito l'esca. Un pane per due pesci, ci stai?",
+      "en": "I'm fishing and I've run out of bait. A loaf for two fish, deal?"
+     },
+     "chiede": "minecraft:bread",
+     "quanti": 1,
+     "offre": "minecraft:cod",
+     "resto": 2
+    }
+   ]
+  },
+  {
+   "id": "mercato_pesce",
+   "meta": "mercato_pesce",
+   "mestieri": [
+    "PESCATORE",
+    "PESCIVENDOLO"
+   ],
+   "ore": [
+    8,
+    20
+   ],
+   "premio": "trapani_mafia:sgombro",
+   "scene": [
+    {
+     "tipo": "quiz",
+     "domanda": {
+      "scn": "A statua a menzu â chiazza è na Vènniri. Comu a chiamamu niautri?",
+      "it": "La statua in mezzo alla piazza è una Venere. Come la chiamiamo noi?",
+      "en": "The statue in the middle of the square is a Venus. What do we call her?"
+     },
+     "risposte": [
+      {
+       "scn": "A Signurina",
+       "it": "La Signorina",
+       "en": "The Young Lady"
+      },
+      {
+       "scn": "Donna Cuncetta",
+       "it": "Donna Concetta",
+       "en": "Donna Concetta"
+      },
+      {
+       "scn": "A Pisciara",
+       "it": "La Pescivendola",
+       "en": "The Fishwife"
+      }
+     ],
+     "giusta": 0,
+     "perche": {
+      "scn": "A Signurina! Cent'anni a taliàrini vìnniri pisci, e mai na parola.",
+      "it": "La Signorina! Cent'anni a guardarci vendere il pesce, e mai una parola.",
+      "en": "The Young Lady! A hundred years watching us sell fish, and never a word."
+     },
+     "fonte": {
+      "titolo": "Trapani e dintorni, Piazza ex Mercato del Pesce",
+      "url": "https://trapaniedintorni.altervista.org/piazza-ex-mercato-del-pesce/"
+     }
+    },
+    {
+     "tipo": "quiz",
+     "domanda": {
+      "scn": "Di quannu è sta menza luna d'archi?",
+      "it": "Di quando è questa mezza luna di archi?",
+      "en": "How old is this crescent of arches?"
+     },
+     "risposte": [
+      {
+       "scn": "Dû 1671",
+       "it": "Del 1671",
+       "en": "From 1671"
+      },
+      {
+       "scn": "Dû 1874",
+       "it": "Del 1874",
+       "en": "From 1874"
+      },
+      {
+       "scn": "Dû 1950",
+       "it": "Del 1950",
+       "en": "From 1950"
+      }
+     ],
+     "giusta": 1,
+     "perche": {
+      "scn": "Dû 1874, di Giuvan Battista Talotti. Finu â fini dû Novicentu ccà si vinnìa u pisci.",
+      "it": "Del 1874, di Giovan Battista Talotti. Fino alla fine del Novecento qui si vendeva il pesce.",
+      "en": "From 1874, by Giovan Battista Talotti. Fish was sold here until the end of the twentieth century."
+     },
+     "fonte": {
+      "titolo": "Trapani e dintorni, Piazza ex Mercato del Pesce",
+      "url": "https://trapaniedintorni.altervista.org/piazza-ex-mercato-del-pesce/"
+     }
+    },
+    {
+     "tipo": "quiz",
+     "domanda": {
+      "scn": "Nnâ tunnara, cu cumannava?",
+      "it": "Nella tonnara, chi comandava?",
+      "en": "In the tuna fishery, who was in command?"
+     },
+     "risposte": [
+      {
+       "scn": "U sìnnacu",
+       "it": "Il sindaco",
+       "en": "The mayor"
+      },
+      {
+       "scn": "U rais",
+       "it": "Il rais",
+       "en": "The rais"
+      },
+      {
+       "scn": "U parrinu",
+       "it": "Il prete",
+       "en": "The priest"
+      }
+     ],
+     "giusta": 1,
+     "perche": {
+      "scn": "U rais: taliava u mari dâ so varca e dicìa quannu era ura.",
+      "it": "Il rais: guardava il mare dalla sua barca e diceva quando era ora.",
+      "en": "The rais: he read the sea from his boat and said when it was time."
+     },
+     "fonte": {
+      "titolo": "Wikipedia, Tonnara",
+      "url": "https://it.wikipedia.org/wiki/Tonnara"
+     }
+    },
+    {
+     "tipo": "quiz",
+     "domanda": {
+      "scn": "I tunnaroti, tirannu i riti, cantàvanu. Comu si chiamava u cantu?",
+      "it": "I tonnaroti, tirando le reti, cantavano. Come si chiamava il canto?",
+      "en": "The tuna fishermen sang as they hauled the nets. What was the song called?"
+     },
+     "risposte": [
+      {
+       "scn": "Cialoma",
+       "it": "Cialoma",
+       "en": "Cialoma"
+      },
+      {
+       "scn": "Tarantella",
+       "it": "Tarantella",
+       "en": "Tarantella"
+      },
+      {
+       "scn": "Nuvena",
+       "it": "Novena",
+       "en": "Novena"
+      }
+     ],
+     "giusta": 0,
+     "perche": {
+      "scn": "A cialoma: unu cantava e tutti l'àutri rispunnìanu, pi tirari nzèmmula.",
+      "it": "La cialoma: uno cantava e tutti gli altri rispondevano, per tirare insieme.",
+      "en": "The cialoma: one man sang and the others answered, so as to pull together."
+     },
+     "fonte": {
+      "titolo": "Wikipedia, Tonnara",
+      "url": "https://it.wikipedia.org/wiki/Tonnara"
+     }
+    },
+    {
+     "tipo": "quiz",
+     "domanda": {
+      "scn": "U cùscusu nostru, cu chi si cunza?",
+      "it": "Il nostro cùscusu, con che si condisce?",
+      "en": "What goes with our couscous?"
+     },
+     "risposte": [
+      {
+       "scn": "Cu brodu di pisci",
+       "it": "Con il brodo di pesce",
+       "en": "Fish broth"
+      },
+      {
+       "scn": "Cu ragù di porcu",
+       "it": "Con il ragù di maiale",
+       "en": "Pork ragù"
+      },
+      {
+       "scn": "Cu zùccaru e cannella",
+       "it": "Con zucchero e cannella",
+       "en": "Sugar and cinnamon"
+      }
+     ],
+     "giusta": 0,
+     "perche": {
+      "scn": "Cu brodu di pisci di scogghiu. A sìmmula s'incoccia a manu, ci voli pacienza.",
+      "it": "Con il brodo di pesce di scoglio. La semola si incoccia a mano, ci vuole pazienza.",
+      "en": "Broth of rockfish. The semolina is worked by hand, and it takes patience."
+     },
+     "fonte": {
+      "titolo": "BlogSicilia, Il cuscus trapanese",
+      "url": "https://www.blogsicilia.it/food-drink/cuscus-trapanese-frumento-maghreb/610830/"
+     }
+    },
+    {
+     "tipo": "scambio",
+     "testo": {
+      "scn": "Me mugghieri voli tri pisci pû brodu. Si mi li porti, ti dugnu un piattu di cùscusu.",
+      "it": "Mia moglie vuole tre pesci per il brodo. Se me li porti, ti do un piatto di cùscusu.",
+      "en": "My wife needs three fish for the broth. Bring them and you'll get a plate of couscous."
+     },
+     "chiede": "minecraft:cod",
+     "quanti": 3,
+     "offre": "trapani_mafia:cuscus_pesce",
+     "resto": 1
+    }
+   ]
+  },
+  {
+   "id": "porto",
+   "meta": "porto",
+   "mestieri": [
+    "PORTUALE",
+    "PESCATORE"
+   ],
+   "ore": [
+    7,
+    20
+   ],
+   "premio": "trapani_mafia:arancina",
+   "scene": [
+    {
+     "tipo": "quiz",
+     "domanda": {
+      "scn": "Quali sunnu i tri Ègadi granni?",
+      "it": "Quali sono le tre Egadi più grandi?",
+      "en": "Which are the three larger Egadi islands?"
+     },
+     "risposte": [
+      {
+       "scn": "Lìpari, Salina e Vurcanu",
+       "it": "Lipari, Salina e Vulcano",
+       "en": "Lipari, Salina and Vulcano"
+      },
+      {
+       "scn": "Favignana, Lèvanzu e Marèttimu",
+       "it": "Favignana, Levanzo e Marettimo",
+       "en": "Favignana, Levanzo and Marettimo"
+      },
+      {
+       "scn": "Pantiddarìa, Linosa e Lampidusa",
+       "it": "Pantelleria, Linosa e Lampedusa",
+       "en": "Pantelleria, Linosa and Lampedusa"
+      }
+     ],
+     "giusta": 1,
+     "perche": {
+      "scn": "Favignana, Lèvanzu e Marèttimu: si vìdinu di ccà, quannu un c'è fuschìa.",
+      "it": "Favignana, Levanzo e Marettimo: si vedono da qui, quando non c'è foschia.",
+      "en": "Favignana, Levanzo and Marettimo: you can see them from here on a clear day."
+     },
+     "fonte": {
+      "titolo": "Wikipedia, Isole Egadi",
+      "url": "https://it.wikipedia.org/wiki/Isole_Egadi"
+     }
+    },
+    {
+     "tipo": "quiz",
+     "domanda": {
+      "scn": "E quali è a cchiù luntana?",
+      "it": "E qual è la più lontana?",
+      "en": "And which is the farthest?"
+     },
+     "risposte": [
+      {
+       "scn": "Marèttimu",
+       "it": "Marettimo",
+       "en": "Marettimo"
+      },
+      {
+       "scn": "Lèvanzu",
+       "it": "Levanzo",
+       "en": "Levanzo"
+      },
+      {
+       "scn": "Favignana",
+       "it": "Favignana",
+       "en": "Favignana"
+      }
+     ],
+     "giusta": 0,
+     "perche": {
+      "scn": "Marèttimu: cu l'aliscafu ci voli cchiù di n'ura.",
+      "it": "Marettimo: con l'aliscafo ci vuole più di un'ora.",
+      "en": "Marettimo: more than an hour by hydrofoil."
+     },
+     "fonte": {
+      "titolo": "Wikipedia, Marettimo",
+      "url": "https://it.wikipedia.org/wiki/Marettimo"
+     }
+    },
+    {
+     "tipo": "quiz",
+     "domanda": {
+      "scn": "Quannu tira maistrali forti, l'aliscafi chi fannu?",
+      "it": "Quando tira forte il maestrale, che fanno gli aliscafi?",
+      "en": "When the north-west wind blows hard, what do the hydrofoils do?"
+     },
+     "risposte": [
+      {
+       "scn": "Vannu cchiù vilòci",
+       "it": "Vanno più veloci",
+       "en": "They go faster"
+      },
+      {
+       "scn": "Arrèstanu ô portu",
+       "it": "Restano in porto",
+       "en": "They stay in port"
+      },
+      {
+       "scn": "Pàssanu di Marsala",
+       "it": "Passano da Marsala",
+       "en": "They go round by Marsala"
+      }
+     ],
+     "giusta": 1,
+     "perche": {
+      "scn": "Arrèstanu ô portu. Prima si talìa u mari e doppu s'accatta u bigliettu.",
+      "it": "Restano in porto. Prima si guarda il mare, poi si compra il biglietto.",
+      "en": "They stay in port. First look at the sea, then buy the ticket."
+     },
+     "fonte": {
+      "titolo": "Liberty Lines",
+      "url": "https://www.libertylines.it/"
+     }
+    },
+    {
+     "tipo": "quiz",
+     "domanda": {
+      "scn": "Nnô stabilimentu dî Florio, a Favignana, chi si travagghiava?",
+      "it": "Nello stabilimento dei Florio, a Favignana, che cosa si lavorava?",
+      "en": "What did they process in the Florio works on Favignana?"
+     },
+     "risposte": [
+      {
+       "scn": "U curaddu",
+       "it": "Il corallo",
+       "en": "Coral"
+      },
+      {
+       "scn": "A sita",
+       "it": "La seta",
+       "en": "Silk"
+      },
+      {
+       "scn": "U tunnu",
+       "it": "Il tonno",
+       "en": "Tuna"
+      }
+     ],
+     "giusta": 2,
+     "perche": {
+      "scn": "U tunnu: cottu e misu sutt'ogghiu. Ora è museu.",
+      "it": "Il tonno: cotto e messo sott'olio. Adesso è un museo.",
+      "en": "Tuna: cooked and packed in oil. It's a museum now."
+     },
+     "fonte": {
+      "titolo": "Wikipedia, Tonnara di Favignana",
+      "url": "https://it.wikipedia.org/wiki/Tonnara_di_Favignana"
+     }
+    },
+    {
+     "tipo": "quiz",
+     "domanda": {
+      "scn": "Ntra l'Ottucentu e u Novicentu, quali era a varca sìmmulu di Tràpani?",
+      "it": "Tra l'Ottocento e il Novecento, qual era la barca simbolo di Trapani?",
+      "en": "In the nineteenth and twentieth centuries, which boat was the emblem of Trapani?"
+     },
+     "risposte": [
+      {
+       "scn": "U schifazzu",
+       "it": "Lo schifazzo",
+       "en": "The schifazzo"
+      },
+      {
+       "scn": "A gòndula",
+       "it": "La gondola",
+       "en": "The gondola"
+      },
+      {
+       "scn": "U pedalò",
+       "it": "Il pedalò",
+       "en": "The pedal boat"
+      }
+     ],
+     "giusta": 0,
+     "perche": {
+      "scn": "U schifazzu: diri schifazzu era comu diri Tràpani.",
+      "it": "Lo schifazzo: dire schifazzo era come dire Trapani.",
+      "en": "The schifazzo: to say schifazzo was to say Trapani."
+     },
+     "fonte": {
+      "titolo": "QdS, Lo schifazzo e le muciare",
+      "url": "https://qds.it/trapani-schifazzo-muciare-simboli-mare/"
+     }
+    },
+    {
+     "tipo": "scambio",
+     "testo": {
+      "scn": "Sugnu addritta dî quattru. Un cafè, e ti dugnu dui sgummari frischi.",
+      "it": "Sono in piedi dalle quattro. Un caffè, e ti do due sgombri freschi.",
+      "en": "I've been up since four. A coffee, and you get two fresh mackerel."
+     },
+     "chiede": "trapani_mafia:caffe",
+     "quanti": 1,
+     "offre": "trapani_mafia:sgombro",
+     "resto": 2
+    }
+   ]
+  },
+  {
+   "id": "museo_pepoli",
+   "meta": "museo_pepoli",
+   "x": 2527,
+   "z": -100,
+   "mestieri": [
+    "INSEGNANTE",
+    "IMPIEGATO"
+   ],
+   "ore": [
+    9,
+    18
+   ],
+   "premio": "trapani_mafia:torrone",
+   "scene": [
+    {
+     "tipo": "quiz",
+     "domanda": {
+      "scn": "I mastri curaddari di Tràpani avìanu na tècnica tutta so. Comu si chiama?",
+      "it": "I maestri corallai di Trapani avevano una tecnica tutta loro. Come si chiama?",
+      "en": "The coral masters of Trapani had a technique of their own. What is it called?"
+     },
+     "risposte": [
+      {
+       "scn": "Retroincastru",
+       "it": "Retroincastro",
+       "en": "Retroincastro, inlay from behind"
+      },
+      {
+       "scn": "Filigrana",
+       "it": "Filigrana",
+       "en": "Filigree"
+      },
+      {
+       "scn": "Musàicu",
+       "it": "Mosaico",
+       "en": "Mosaic"
+      }
+     ],
+     "giusta": 0,
+     "perche": {
+      "scn": "Retroincastru: i pizzudda di curaddu s'infìlanu di darreri, nna lastra di ramu dorata e pirciata.",
+      "it": "Retroincastro: i pezzetti di corallo si infilano da dietro, in una lastra di rame dorata e traforata.",
+      "en": "Retroincastro: the bits of coral are set from behind into a pierced sheet of gilt copper."
+     },
+     "fonte": {
+      "titolo": "Il Fatto Quotidiano, Platimiro Fiorenza",
+      "url": "https://www.ilfattoquotidiano.it/2022/10/21/platimiro-fiorenza-storia-dellultimo-maestro-corallaro-ingaggiato-anche-da-fendi-che-tramanda-lantica-arte-della-lavorazione-del-corallo/6844912/"
+     }
+    },
+    {
+     "tipo": "quiz",
+     "domanda": {
+      "scn": "Di quannu i curaddari ànnu i règuli scritti?",
+      "it": "Da quando i corallai hanno le regole scritte?",
+      "en": "Since when have the coral workers had written rules?"
+     },
+     "risposte": [
+      {
+       "scn": "Dû 1077",
+       "it": "Dal 1077",
+       "en": "Since 1077"
+      },
+      {
+       "scn": "Dû 1633",
+       "it": "Dal 1633",
+       "en": "Since 1633"
+      },
+      {
+       "scn": "Dû 1906",
+       "it": "Dal 1906",
+       "en": "Since 1906"
+      }
+     ],
+     "giusta": 1,
+     "perche": {
+      "scn": "Dû 1633, cu i capìtuli dâ maistranza: dicìanu comu s'addivintava mastru.",
+      "it": "Dal 1633, con i capitoli della maestranza: dicevano come si diventava maestri.",
+      "en": "Since 1633, with the statutes of their guild: they said how one became a master."
+     },
+     "fonte": {
+      "titolo": "Balarm, La via dei corallai",
+      "url": "https://www.balarm.it/news/una-via-scrigno-del-cuore-artigiano-di-trapani-qui-c-era-l-arte-dell-oro-del-mare-163028"
+     }
+    },
+    {
+     "tipo": "quiz",
+     "domanda": {
+      "scn": "Prima di èssiri museu, sta casa chi era?",
+      "it": "Prima di essere un museo, questa casa che cos'era?",
+      "en": "What was this building before it became a museum?"
+     },
+     "risposte": [
+      {
+       "scn": "Un cunventu",
+       "it": "Un convento",
+       "en": "A convent"
+      },
+      {
+       "scn": "Na tunnara",
+       "it": "Una tonnara",
+       "en": "A tuna fishery"
+      },
+      {
+       "scn": "Un casteddu",
+       "it": "Un castello",
+       "en": "A castle"
+      }
+     ],
+     "giusta": 0,
+     "perche": {
+      "scn": "U cunventu di l'Annunziata, chiddu dî carmilitani, dû Tricentu.",
+      "it": "Il convento dell'Annunziata, quello dei carmelitani, del Trecento.",
+      "en": "The convent of the Annunziata, of the Carmelites, from the fourteenth century."
+     },
+     "fonte": {
+      "titolo": "Wikipedia, Museo regionale Agostino Pepoli",
+      "url": "https://it.wikipedia.org/wiki/Museo_regionale_Agostino_Pepoli"
+     }
+    },
+    {
+     "tipo": "quiz",
+     "domanda": {
+      "scn": "E u conti Agustinu Pèpuli cu era?",
+      "it": "E il conte Agostino Pepoli chi era?",
+      "en": "And who was Count Agostino Pepoli?"
+     },
+     "risposte": [
+      {
+       "scn": "Cu arricugghìu i cosi dû museu",
+       "it": "Chi raccolse le opere del museo",
+       "en": "The man who gathered the collection"
+      },
+      {
+       "scn": "U capitanu di na navi",
+       "it": "Il capitano di una nave",
+       "en": "The captain of a ship"
+      },
+      {
+       "scn": "U mastru di l'arròggiu",
+       "it": "Il mastro dell'orologio",
+       "en": "The keeper of the clock"
+      }
+     ],
+     "giusta": 0,
+     "perche": {
+      "scn": "Arricugghìu quatri e curaddi na vita sana, e nnô Novicentu nni fici un museu pi tutti.",
+      "it": "Raccolse quadri e coralli per una vita, e al principio del Novecento ne fece un museo per tutti.",
+      "en": "He collected paintings and corals all his life, and in the early 1900s made a museum of them for everyone."
+     },
+     "fonte": {
+      "titolo": "Wikipedia, Museo regionale Agostino Pepoli",
+      "url": "https://it.wikipedia.org/wiki/Museo_regionale_Agostino_Pepoli"
+     }
+    },
+    {
+     "tipo": "quiz",
+     "domanda": {
+      "scn": "U russu dû curaddu, pi l'antichi, a chi sirvìa?",
+      "it": "Il rosso del corallo, per gli antichi, a che serviva?",
+      "en": "What did people of old think the red of coral was good for?"
+     },
+     "risposte": [
+      {
+       "scn": "A prutèggiri",
+       "it": "A proteggere",
+       "en": "Protection"
+      },
+      {
+       "scn": "A tìnciri i robbi",
+       "it": "A tingere i vestiti",
+       "en": "Dyeing clothes"
+      },
+      {
+       "scn": "A scrìviri",
+       "it": "A scrivere",
+       "en": "Writing"
+      }
+     ],
+     "giusta": 0,
+     "perche": {
+      "scn": "A prutèggiri: pi chissu ci nn'è ô coddu di tanti picciriddi, nnê quatri.",
+      "it": "A proteggere: per questo nei quadri lo si vede al collo di tanti bambini.",
+      "en": "Protection: that's why so many children wear it round their neck in old paintings."
+     },
+     "fonte": {
+      "titolo": "Balarm, La via dei corallai",
+      "url": "https://www.balarm.it/news/una-via-scrigno-del-cuore-artigiano-di-trapani-qui-c-era-l-arte-dell-oro-del-mare-163028"
+     }
+    },
+    {
+     "tipo": "scambio",
+     "testo": {
+      "scn": "Sugnu di turnu finu ê sei, senza manciari. Un pani cunzatu, e stu pupu è to.",
+      "it": "Sono di turno fino alle sei, senza mangiare. Un pane cunzato, e questo pupo è tuo.",
+      "en": "I'm on duty until six with nothing to eat. A pane cunzato, and this puppet is yours."
+     },
+     "chiede": "trapani_mafia:pane_cunzato",
+     "quanti": 1,
+     "offre": "trapani_mafia:pupo",
+     "resto": 1
+    }
+   ]
+  },
+  {
+   "id": "rua_nova",
+   "meta": "via_garibaldi",
+   "mestieri": [
+    "PENSIONATO",
+    "ARTIGIANO"
+   ],
+   "ore": [
+    9,
+    20
+   ],
+   "premio": "trapani_mafia:cannolo",
+   "scene": [
+    {
+     "tipo": "quiz",
+     "domanda": {
+      "scn": "Via Garibaldi avìa n'àutru nomu. Quali?",
+      "it": "Via Garibaldi aveva un altro nome. Quale?",
+      "en": "Via Garibaldi used to have another name. Which one?"
+     },
+     "risposte": [
+      {
+       "scn": "Rua Nova",
+       "it": "Rua Nova",
+       "en": "Rua Nova"
+      },
+      {
+       "scn": "Rua Granni",
+       "it": "Rua Grande",
+       "en": "Rua Grande"
+      },
+      {
+       "scn": "Rua dî Pisci",
+       "it": "Rua dei Pesci",
+       "en": "Rua dei Pesci"
+      }
+     ],
+     "giusta": 0,
+     "perche": {
+      "scn": "Rua Nova: nova quannu a raperu l'Aragunisi. Passaru i sèculi, ma u nomu ci arristò.",
+      "it": "Rua Nova: nuova quando la aprirono gli Aragonesi. Sono passati i secoli, ma il nome le è rimasto.",
+      "en": "Rua Nova: new when the Aragonese opened it. Centuries have gone by, but the name stuck."
+     },
+     "fonte": {
+      "titolo": "Best of Trapani, The coat of arms and the town",
+      "url": "https://bestoftrapani.altervista.org/?p=349"
+     }
+    },
+    {
+     "tipo": "quiz",
+     "domanda": {
+      "scn": "E u Corsu Vittoriu Emanueli, l'antichi comu u chiamàvanu?",
+      "it": "E il Corso Vittorio Emanuele, gli antichi come lo chiamavano?",
+      "en": "And what did people use to call Corso Vittorio Emanuele?"
+     },
+     "risposte": [
+      {
+       "scn": "Rua Nova",
+       "it": "Rua Nova",
+       "en": "Rua Nova"
+      },
+      {
+       "scn": "Rua Granni",
+       "it": "Rua Grande",
+       "en": "Rua Grande"
+      },
+      {
+       "scn": "Via Fardedda",
+       "it": "Via Fardella",
+       "en": "Via Fardella"
+      }
+     ],
+     "giusta": 1,
+     "perche": {
+      "scn": "Rua Granni. I dui rui un si ncòntranu: ntra l'una e l'àutra c'è via Turriarsa.",
+      "it": "Rua Grande. Le due rue non si incontrano: tra l'una e l'altra c'è via Torrearsa.",
+      "en": "Rua Grande. The two streets never meet: Via Torrearsa lies between them."
+     },
+     "fonte": {
+      "titolo": "Best of Trapani, The coat of arms and the town",
+      "url": "https://bestoftrapani.altervista.org/?p=349"
+     }
+    },
+    {
+     "tipo": "quiz",
+     "domanda": {
+      "scn": "Talìa Palazzu Milu. Quant'anni avi?",
+      "it": "Guarda Palazzo Milo. Quanti anni ha?",
+      "en": "Look at Palazzo Milo. How old is it?"
+     },
+     "risposte": [
+      {
+       "scn": "È dû 1688",
+       "it": "È del 1688",
+       "en": "It dates from 1688"
+      },
+      {
+       "scn": "È dû 1077",
+       "it": "È del 1077",
+       "en": "It dates from 1077"
+      },
+      {
+       "scn": "È dû 1932",
+       "it": "È del 1932",
+       "en": "It dates from 1932"
+      }
+     ],
+     "giusta": 0,
+     "perche": {
+      "scn": "È dû 1688. Isa l'occhi: i barcuna sunnu a megghiu cosa di sta strata.",
+      "it": "È del 1688. Alza gli occhi: i balconi sono la cosa migliore di questa strada.",
+      "en": "From 1688. Look up: the balconies are the best thing in this street."
+     },
+     "fonte": {
+      "titolo": "Regione Siciliana, Palazzo Milo",
+      "url": "https://www.regione.sicilia.it/la-regione-informa/trapani-interventi-restauro-palazzo-milo-pappalardo"
+     }
+    },
+    {
+     "tipo": "quiz",
+     "domanda": {
+      "scn": "Nnô Settecentu n'architettu trapanisi rifici a Cattidrali, l'Annunziata e u Priatoriu. Cu era?",
+      "it": "Nel Settecento un architetto trapanese rifece la Cattedrale, l'Annunziata e il Purgatorio. Chi era?",
+      "en": "In the eighteenth century an architect from Trapani rebuilt the Cathedral, the Annunziata and the Purgatorio. Who was he?"
+     },
+     "risposte": [
+      {
+       "scn": "Michelàncilu",
+       "it": "Michelangelo",
+       "en": "Michelangelo"
+      },
+      {
+       "scn": "Giuvanni Biaggiu Amicu",
+       "it": "Giovanni Biagio Amico",
+       "en": "Giovanni Biagio Amico"
+      },
+      {
+       "scn": "U conti Pèpuli",
+       "it": "Il conte Pepoli",
+       "en": "Count Pepoli"
+      }
+     ],
+     "giusta": 1,
+     "perche": {
+      "scn": "Giuvanni Biaggiu Amicu: era puru parrinu. Menza cità barocca è a so.",
+      "it": "Giovanni Biagio Amico: era anche prete. Mezza città barocca è la sua.",
+      "en": "Giovanni Biagio Amico, who was a priest as well. Half of the baroque town is his."
+     },
+     "fonte": {
+      "titolo": "Wikipedia, Giovanni Biagio Amico",
+      "url": "https://it.wikipedia.org/wiki/Giovanni_Biagio_Amico"
+     }
+    },
+    {
+     "tipo": "quiz",
+     "domanda": {
+      "scn": "Sti petri nterra comu si chiàmanu?",
+      "it": "Queste pietre per terra come si chiamano?",
+      "en": "What do we call these paving stones?"
+     },
+     "risposte": [
+      {
+       "scn": "Bàsuli",
+       "it": "Basole",
+       "en": "Basole"
+      },
+      {
+       "scn": "Maiuncheddi",
+       "it": "Piastrelle",
+       "en": "Tiles"
+      },
+      {
+       "scn": "Chianchi di lignu",
+       "it": "Assi di legno",
+       "en": "Wooden planks"
+      }
+     ],
+     "giusta": 0,
+     "perche": {
+      "scn": "Bàsuli. Quannu chiovi su' un sapuni: camina muru muru.",
+      "it": "Basole. Quando piove sono un sapone: cammina rasente al muro.",
+      "en": "Basole. When it rains they're like soap: walk close to the wall."
+     },
+     "fonte": {
+      "titolo": "OpenStreetMap, Via Giuseppe Garibaldi",
+      "url": "https://www.openstreetmap.org/"
+     }
+    },
+    {
+     "tipo": "scambio",
+     "testo": {
+      "scn": "U me barcuni è senza un ciuri. Portàminni unu, e ti dugnu un cannolu.",
+      "it": "Il mio balcone è senza un fiore. Portamene uno, e ti do un cannolo.",
+      "en": "My balcony hasn't a single flower. Bring me one and I'll give you a cannolo."
+     },
+     "chiede": "minecraft:poppy",
+     "quanti": 1,
+     "offre": "trapani_mafia:cannolo",
+     "resto": 1
+    }
+   ]
+  }
+ ]
+}

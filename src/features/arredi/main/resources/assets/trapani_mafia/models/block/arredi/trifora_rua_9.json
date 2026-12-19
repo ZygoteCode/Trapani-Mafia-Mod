@@ -1,0 +1,192 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/trifora_rua.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/rua_nova",
+    "particle": "trapani_mafia:block/arredi/rua_nova"
+  },
+  "elements": [
+    {
+      "name": "muro_22",
+      "from": [
+        -16.0,
+        0.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.2,
+            2,
+            6.4,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            3.2,
+            2,
+            4.8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            6.4,
+            2,
+            9.6,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            3.2,
+            2,
+            4.8,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "listello_b_0",
+      "from": [
+        -0.082,
+        -0.638,
+        -1.0
+      ],
+      "to": [
+        4.538,
+        0.962,
+        0.0
+      ],
+      "rotation": {
+        "angle": -18.93,
+        "axis": "z",
+        "origin": [
+          2.228,
+          0.162,
+          0.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            6.4,
+            2,
+            6.8621,
+            2.2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6.4,
+            2,
+            6.5,
+            2.2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6.4,
+            2,
+            6.5,
+            2.2
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6.4,
+            2,
+            6.8621,
+            2.125
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            6.4,
+            2,
+            6.8621,
+            2.125
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fiore",
+      "from": [
+        -1.6,
+        -1.0,
+        -2.6
+      ],
+      "to": [
+        1.6,
+        4.0,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.4,
+            2,
+            6.72,
+            2.625
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6.4,
+            2,
+            6.66,
+            2.625
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6.4,
+            2,
+            6.66,
+            2.625
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6.4,
+            2,
+            6.72,
+            2.325
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            6.4,
+            2,
+            6.72,
+            2.325
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

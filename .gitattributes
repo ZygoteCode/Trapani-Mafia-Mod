@@ -1,0 +1,11 @@
+# The tools write LF: keep it so on every machine
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.ogg binary
+*.jar binary
+*.tpcd binary
+*.tpth binary
+*.tphz binary
+*.tpah binary
+*.gz binary

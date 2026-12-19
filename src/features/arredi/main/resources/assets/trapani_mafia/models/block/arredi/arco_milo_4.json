@@ -1,0 +1,184 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/arco_milo.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/milo",
+    "particle": "trapani_mafia:block/arredi/milo"
+  },
+  "elements": [
+    {
+      "name": "muro_1",
+      "from": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "to": [
+        6.0,
+        14.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.1667,
+            2.25,
+            2.6667,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            5.3333,
+            0,
+            6.6667,
+            1.75
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            5.3333,
+            0,
+            5.8333,
+            1.75
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            2.25,
+            1.3333,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "muro_4",
+      "from": [
+        0.0,
+        14.0,
+        0.0
+      ],
+      "to": [
+        6.05,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.1625,
+            2,
+            2.6667,
+            2.25
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            5.3333,
+            0,
+            6.6667,
+            0.25
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            5.3333,
+            0,
+            5.8375,
+            0.25
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            2,
+            1.3333,
+            2.25
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "ghiera_10",
+      "from": [
+        2.711,
+        14.137,
+        -1.4
+      ],
+      "to": [
+        6.524,
+        17.137,
+        0.0
+      ],
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 81.82,
+        "origin": [
+          4.617,
+          15.637,
+          0.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            5.3333,
+            0,
+            5.6511,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            5.3333,
+            0,
+            5.45,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            5.3333,
+            0,
+            5.45,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            5.3333,
+            0,
+            5.6511,
+            0.175
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            5.3333,
+            0,
+            5.6511,
+            0.175
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

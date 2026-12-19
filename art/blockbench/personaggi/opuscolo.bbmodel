@@ -1,0 +1,231 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "opuscolo",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 32,
+		"height": 32
+	},
+	"elements": [
+		{
+			"uuid": "1800bc72-3c6b-4610-ada5-9303e59bc29c",
+			"name": "foglio",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				5,
+				1,
+				6.8
+			],
+			"to": [
+				11,
+				11,
+				7.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						6,
+						10
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						12,
+						0,
+						12.4,
+						10
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						6,
+						0,
+						12,
+						10
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						13,
+						0,
+						13.4,
+						10
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						10,
+						6,
+						10.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						6,
+						10,
+						12,
+						10.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "0cc4c80b-1acd-4863-a42e-ea62054fb108",
+			"name": "risvolto",
+			"origin": [
+				11,
+				6,
+				7
+			],
+			"rotation": [
+				0,
+				28,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				11,
+				1,
+				6.8
+			],
+			"to": [
+				16,
+				11,
+				7.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						14,
+						0,
+						19,
+						10
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						24,
+						0,
+						24.4,
+						10
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						19,
+						0,
+						24,
+						10
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						25,
+						0,
+						25.4,
+						10
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						12,
+						10,
+						17,
+						10.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						17,
+						10,
+						22,
+						10.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"1800bc72-3c6b-4610-ada5-9303e59bc29c",
+		"0cc4c80b-1acd-4863-a42e-ea62054fb108"
+	],
+	"textures": [
+		{
+			"uuid": "bd74b90c-f4a6-48a5-bd44-e24c108a843a",
+			"name": "opuscolo.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAC70lEQVR4nO1UTWvUUBQ9L5+TyaBiBV2poIi/QFciaK3WT8RdLa1trbVQuhYEPyoIgjtFWqXa4gciCIJglRYt+CtciOBKF1boOJlM8pIn56YtCNO9ixx4k0xy3733nXNu1P67vcboHMYYKNuCwBh8GLgBy7JkaZ0hyzJUKj4cx0Gapmi1EoRhFVEUSYzvewCU3DcaDbl3HBtaa1QqFYSbdiq0gcOfxdHbaDZjSc4Eh6auwvNcTM28h1IKSZJI8OWB41KcyW3bwr2Hb+A4LvI8x4Wew6iFISafzCFJWrJvfOQMssyV5teDkycalmWje3YCylJYGJwQBtJUY7jvKJSCMGDbtjRSrQaIoqZcRwdPwnUc/GlEqPg+Go0IQ72dEud5ZIR7tRxm3QYA4ODkFcz1Xyf36Hx8DZbrwHVdTD55t9K9keDxkbPQOhVKWezx8wV5TtbGhk8jjmNMzcytyKYxeP6IyJYkZK091L47PYbamyyXJQk9B/MDNyURZWETSZoi01qorVapfVNOxhiyFMct+L4vEvFqWWolxhO/bN66p60HVHP5u6GRVgPBMGNQq4XS+fSzeSnKxPRAnlOeRN4/mCZDWtiiXCz49NWinJ57RgdPSBHKF2zY3r6B+tJXQ7PxlKu6jVzoXjMOE3HxPwvxvtVqyTtjuArW6IEsz6CUJbE0Jr3DSeGEVTfuaN/A8q+vpnB6iiDw12hjAmpMg1J3un24r0t0rtVqWF6u48Xrz2I47h8bPiWTNPvy00pxLQxQQj5fV4JfP74Y0kaKuXGot0tGjF1zMxsrvgeca/Hs2iiSfvqB8fTA6szzPZsiY8zDpju27W3fwJ/f38TirluYrdBb4/DUVfJfRPEjZSkox8bHi7cQRTGCoCKOXzXppf5jkuP+o7dSlMV7zh2QCaIpN3Tsat/A0s8vJgxD1Ot1CSSlQRDIKTzXRTOO5bRMRDMVq/g6shDZKSbA+2fvxi272xYsUaJEiRIlSpQoUeK/w18f9o18nmf1vgAAAABJRU5ErkJggg==",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/opuscolo.png",
+			"width": 32,
+			"height": 32,
+			"uv_width": 32,
+			"uv_height": 32,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

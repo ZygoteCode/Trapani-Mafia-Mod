@@ -1,0 +1,646 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "calia_simenza_in_mano",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "d9abdba4-ef54-440e-a99b-cf94f5e501c5",
+			"name": "cono_0",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				7.2,
+				1,
+				7.2
+			],
+			"to": [
+				8.8,
+				3.1,
+				8.8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						1.6,
+						2.1
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						4,
+						0,
+						5.6,
+						2.1
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						2,
+						0,
+						3.6,
+						2.1
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						6,
+						0,
+						7.6,
+						2.1
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						9.6,
+						1.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						10,
+						0,
+						11.6,
+						1.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "b2c7bc62-adf6-47aa-8be4-8b3d5222e9d2",
+			"name": "cono_1",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				6.5,
+				3,
+				6.5
+			],
+			"to": [
+				9.5,
+				5.1,
+				9.5
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						0,
+						15,
+						2.1
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						18,
+						0,
+						21,
+						2.1
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						15,
+						0,
+						18,
+						2.1
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						21,
+						0,
+						24,
+						2.1
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						24,
+						0,
+						27,
+						3
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						27,
+						0,
+						30,
+						3
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "0a677458-1c20-4ddc-b971-0981207b746d",
+			"name": "cono_2",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				5.8,
+				5,
+				5.8
+			],
+			"to": [
+				10.2,
+				7.1,
+				10.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						30,
+						0,
+						34.4,
+						2.1
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						40,
+						0,
+						44.4,
+						2.1
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						35,
+						0,
+						39.4,
+						2.1
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						45,
+						0,
+						49.4,
+						2.1
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						3,
+						4.4,
+						7.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						5,
+						3,
+						9.4,
+						7.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "992b253e-3047-4166-a1f2-225d2ce959e9",
+			"name": "cono_3",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				5.1,
+				7,
+				5.1
+			],
+			"to": [
+				10.9,
+				9.1,
+				10.9
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						50,
+						0,
+						55.8,
+						2.1
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						10,
+						3,
+						15.8,
+						5.1
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						56,
+						0,
+						61.8,
+						2.1
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						16,
+						3,
+						21.8,
+						5.1
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						8,
+						5.8,
+						13.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						6,
+						8,
+						11.8,
+						13.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "9261b000-187e-43f7-a211-f04036697e88",
+			"name": "cono_4",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 4,
+			"type": "cube",
+			"from": [
+				4.5,
+				9,
+				4.5
+			],
+			"to": [
+				11.5,
+				11.1,
+				11.5
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						22,
+						3,
+						29,
+						5.1
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						36,
+						3,
+						43,
+						5.1
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						29,
+						3,
+						36,
+						5.1
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						43,
+						3,
+						50,
+						5.1
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						14,
+						7,
+						21
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						7,
+						14,
+						14,
+						21
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "1581838d-2e51-40a2-999e-5899fed3c44a",
+			"name": "calia",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 5,
+			"type": "cube",
+			"from": [
+				5.1,
+				11,
+				5.1
+			],
+			"to": [
+				10.9,
+				12.2,
+				10.9
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						21,
+						5.8,
+						22.2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						12,
+						21,
+						17.8,
+						22.2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						6,
+						21,
+						11.8,
+						22.2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						18,
+						21,
+						23.8,
+						22.2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						12,
+						8,
+						17.8,
+						13.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						18,
+						8,
+						23.8,
+						13.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "7b5ccf44-a274-4526-8ab2-9268ba14cbf6",
+			"name": "colmo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 6,
+			"type": "cube",
+			"from": [
+				6.2,
+				12.2,
+				6.2
+			],
+			"to": [
+				9.8,
+				13.2,
+				9.8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						24,
+						21,
+						27.6,
+						22
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						32,
+						21,
+						35.6,
+						22
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						28,
+						21,
+						31.6,
+						22
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						36,
+						21,
+						39.6,
+						22
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						50,
+						3,
+						53.6,
+						6.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						54,
+						3,
+						57.6,
+						6.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"d9abdba4-ef54-440e-a99b-cf94f5e501c5",
+		"b2c7bc62-adf6-47aa-8be4-8b3d5222e9d2",
+		"0a677458-1c20-4ddc-b971-0981207b746d",
+		"992b253e-3047-4166-a1f2-225d2ce959e9",
+		"9261b000-187e-43f7-a211-f04036697e88",
+		"1581838d-2e51-40a2-999e-5899fed3c44a",
+		"7b5ccf44-a274-4526-8ab2-9268ba14cbf6"
+	],
+	"textures": [
+		{
+			"uuid": "9fa54e1b-1fc0-40d8-b2c7-01cb6262744e",
+			"name": "calia_simenza_in_mano.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAIiUlEQVR4nO2YaWxU1xXH/2+ZmTce1ipJjY03vAdvoYQSE9KCQkhsjDEQwAmUlIAjwl5QcECEikCBKKVhbeOYxhU7NGZr2VsHKJsLAWyzeYwxYOKEpAHiZWbeWp0z4A8RH6pKlVzr/UZPo5n37rn3rPfcJxxP72mlHNwBTdfgzX4NPtNEzPb1ME0Dt/ILMPCLMpiqiuMnylE3ZS7SPSEI270BggComgZJkuDNGQsLQOSO9SCcDgcam5vR8PpkvHD6AESHA/7mZpwu/wKapqNh1gKkekIQvnsDOnb0IBBQedz9B9/D6XRA1w1Ikoirub+AQHK3FkEQBJimCUEUIYkiP+N2K7AsC1fyxqOLJCH58J8hy3JwbaqG64NH4TtdR8pfN0MURViWCVGU4M3KR+bFSyQawr2vLllOpxP3HjyApmr8oGEYvBDLArqHhaKmfw7qFs2Fpuvon/ksK02K0IIJWZZ4QZqmwTQthIQofJ9kRfaIBnQdhq6j7OhJfo6efyY9BR6PG42NzXC5nLj20qtQLQtRpZ+yfFKE5DU1tUAUBbhcLv59c/QkGJaF5N0b+DfJorlCf/wkWlp8PI7mvTZoJHqW7UJjUxMqsvKRtm8LdF2Horj4uYjYPmwAkSzr8/lA2pI36DdZmBRhi7sjhPizF4RBWflC1tBxAnmrudnH3qf7dJGxyGO0cJpAFMRWj8EwYJkmLvXP4cWSF8hrpJTfH2DlvYNHIXrvJsTs+hO8w8a3eotkBA0ss6y6URMRvvkPiNz8MS7ljuN7Pl+Av3kugI1R9eIIxB3YhkAgeK/n3o2oysrneR855hGCpTdY5kPPX8jMQsbJfTh67BQrSP/RdWNqISIVF2K2FT+0uEZDcSe/AH7TRPyO9ewhn8/PxqCQ7CrLSPt8F09I/7vdLlS8OBJPH9gGn9+Pm8PGo9uOYnTweB4qK6I6K59TMGFnCRuTFky5VZk7DsmlJWwQ7/A3EL2tmFPU4XAEvT38DXR+MxQ90hMgSyJMy8KmracQnRQFVTfwzY07mLzmQtCaP0Cw/PWUvrjcLxtPnz6AQEsLtvQehPCPFvOEFPaiICA5KQ6GEfQeXbfGFCCutIQtTwtILC2BwxH0FHn2qSefaPWIYRq4kTMWCfu3cmT5A35WsHboOPTYs6HVg5SKTU3NLIfCVHG54B3xS0RtLWJFaT0BVUVt/luI314Mhyxz5NF8/zr0HlwOEbphQTNMqD0nwR9QUXtoJbrHR2LojD2PNYAIScLFzCwkHtsD1e/nYkbK182Yz96mgkaT04LJu1R4qkdNZOWpVtBiY7cXo27kBI4KUpAMRGNpHI0h5dPLdrGCj0Kb5JHy1TljuQiSLPqmMWQ0j8fDho3e9gnfI3nkccXlRPrejVwLKKdpTloTKR/XKwkJP0lC/DOJuH9lKzwhIUjKngOlx4jH6R6MgGu9M6yEMwdhBgI8ES3g8N+O8WTXp72LxHUfsNUHD3n9sRZsK5xdNdBKfjYZVWcuo8/bJShdM4XTh8oIXXmz/vL4FPDdv25R4aIwIq/U/DwXd5ct4ByjkL89Yz5i1i7HgJdebdMG+G8RKnqlWanlh3irgiwDho6rmdkob2xCxOqlnP9+rqYC6n+1AKNLXoYrbSYcHTxoPLEEHfsW4v7Jpfj8XD0kScDNqzcRkRDJVv+y5jYmr3588WkriKkn95FunE+WpuFavyFIOrUfYR8thnfKXAQ0jfsBp1NG3LoPoOomqkomQ29ugU/VcffoYnTpW8gyJFFAel4hQmJH4I73Np6ICkdbR7C0Bou8DtkBb9+XEXHkMygdQnD4YBkXq7rp8xG9agnv26qmo2/nE+jy07k4X/QmotLi2dOabqLS9zwXP7WuFK6YEVxLaP9+YdCYNh0Bgu/BdYtWWD0gD8nH9kCnQiiIOFJ2nBsiKob10+dxOlBV6eotCjZJACRKD82A4pBQXv0dDNNCt7juvBdT6pBxsqfubtMGEBVFwY2Bw5FQtos9Th+nywm3onCXRqkRumIRaqcWwu9XkfHWp0ibUATDsBCdFo/EXkmITI0DNVeiAFaeUqFTUj7ueG+hrSNW98tGwvG9cHXwsLKk9NV+WaibWsjbIjUo1OXFrl2GL+csxLf/WILzxZPgdklwu2TUX65Bp95z8KPIMCRmz2GhVAi/rdqI8PhItHUEranOou2uesAwpJ49wmEOVeOidujwUdyatQCRv3ufjUERQilRO+1dFNTcaNOh/Z8iklI1A/OQeuYAnSEB3eBzwNV+Q1jZ8A9/jTuzFnCvHuJ2sxEiVryP9oJ4pf9QxP19JyDJwX9ME1d+lovoI5/xoYeao7AVi9Aw+z0+F9A5m9rf9oKYUn6Qtzja7Knl9T4/BOmn9kPp1KG116dOsTudD6bPe3ik5fNTu0CkDtChuLgTrBmQh+iynWwMK6CifvZCfoNC2x7t67Frl6N+5vygwdoJIre5dOZ+7hX0PLmPc5w8LNApb/VSeN9+B35/8Piqqiq6/XYR6qfPR3tBlOgdWWYWF0F6bUV5LtCh6LlXIMkSYlb9BrdnL+S3Ro8iIdgUtQ+E+oMTrdpKLyzTQmxGAnwBHU/1noGv/7mSG5rO6VPwVflKuBwSlOSJqNwyF6ljluHuud+zgG59puLrs2vhdEgIBHR0Tp2IexWfwCGLCO0zDS2XinC9wgtZEhCdGgclqQDfnFvDDVPHlAJc2PwO0vOX497Fj/lNTueUSfBf+yMbu2vGZITFZv5P802433Deopa3qXINAprB6aC4ZDS2qNANE6F9ZuJsyQykvfYhHlSsg6qarQcfJXECKrfPA71hC0+OgeKUUH3BC6csInH4YnxfVYyM0ZvaT8GwsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxwf8R/wZFIOsLh0XJJgAAAABJRU5ErkJggg==",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/calia_simenza_in_mano.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

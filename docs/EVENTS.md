@@ -1,0 +1,155 @@
+# Eventi cittadini e Memoria
+
+## Calendario
+
+Il gioco usa un calendario compresso di **28 giorni di gioco** (`EventsFeature.CYCLE`): ogni ciclo contiene gli eventi principali della città. Le notizie del telefono li annunciano (il giorno prima e il giorno stesso) in cima alla Gazzetta della Falce.
+
+| Giorno del ciclo | Evento | Orario di gioco |
+|---|---|---|
+| 4 | **21 marzo, Giornata della memoria e dell'impegno** in ricordo delle vittime innocenti delle mafie: corteo silenzioso da Piazza Garibaldi a Piazza Vittorio Emanuele; le organizzazioni non chiedono incarichi | il corteo parte tra le 9:30 e le 11 se c'è un giocatore entro 300 blocchi da Piazza Garibaldi (v0.3.0) |
+| 5 | **Martedì Santo, la Madre Pietà dei Massari** (v0.11.0) | esce alle 16, gira il centro, alle 22 si ferma in piazza Lucatelli, dove la vegliano fino alla sera dopo |
+| 6 | **Mercoledì Santo, la Madre Pietà del Popolo** (v0.11.0) | esce alle 14:30; alle 18:30 lo scambio del cero davanti a quella dei Massari; rientra alle 22:30, quando parte il rientro dell'altra |
+| 7 | **Venerdì Santo, la Processione dei Misteri** | venti gruppi dalle 14; sosta in piazza Vittorio Emanuele dalle 20 all'una; rientro dalle 8:30 del giorno dopo |
+| 9 | **Pasqua** (v0.11.0) | giorno di festa; alle 9:15 il Risorto va alla Cattedrale |
+| 11 | **Santu Patri**, San Francesco di Paola, protettore della gente di mare (v0.11.0) | sul carro dalle 16; verso le 18:45 la benedizione delle barche al porto peschereccio, poi i fuochi |
+| 16 | **Sant'Alberto**, patrono di Trapani (il 7 agosto; nel calendario compresso il giorno prima della Madonna): festa cittadina, uffici chiusi, la città lo vive come una domenica; campane a festa a mezzogiorno (v0.5.0); in serata il **carro** tirato dai devoti dal Santuario alla Cattedrale (v0.11.0) | tutto il giorno; il carro dalle 18:30 |
+| 17 | **Festa della Madonna di Trapani**: processione serale dalla Cattedrale per il centro storico, con la banda, poi fuochi d'artificio sul porto | la processione dalle 20:45; i fuochi a mezzanotte, come nella festa vera |
+
+| 26, 27 e 0 | **Mercatino di Natale** in Piazza Vittorio Emanuele (v0.11.0) | dalle 10 alle 21:30 |
+
+Admin: `/trapani evento massari|popolo|misteri|risorto|paola|alberto|madonna` fa uscire subito una processione, `/trapani evento festa` i fuochi, `/trapani evento fine` rimanda tutti in chiesa. Per tutti: `/trapani calendario` dice che giorno è del ciclo e che cosa c'è oggi.
+
+### Il calendario vero della Settimana Santa (v0.11.0, NC-20)
+
+Con `events.realHolyWeek: true` (pensata per i server; spenta di serie) i Misteri non escono più il settimo giorno di ogni ciclo ma nel **vero Venerdì Santo**, secondo la data di Trapani: quel giorno ogni giorno di gioco è il giorno della processione, il giovedì la Gazzetta la annuncia, dalla Domenica delle Palme la città si prepara, e a Pasqua e Pasquetta gli uffici sono chiusi. Per il resto dell'anno il ciclo scorre senza Misteri. La data si calcola con l'algoritmo di Meeus (`HolyWeek`, provato su quattrocento anni in `HolyWeekTest`). I client seguono il calendario del server (`CalendarSync`).
+
+## Gli eventi del giorno (v0.11.0, NC-17 e NC-19)
+
+`DailyEvents` decide che cosa c'è di speciale in un giorno: lo stesso in tutti i mondi, noto al server e al client, mai nei giorni della memoria, dei Misteri e delle feste. Su cento cicli: 1.799 giorni normali su 2.800, 307 di crociera, 238 di mostra, 180 di lavori, 144 di sciopero, 132 di concerto, e 300 giovedì di mercato. La Gazzetta li annuncia (sciopero e concerto anche il giorno prima), i cittadini ne parlano, la Guida del telefono li mostra in cima con l'orario e la strada.
+
+| Evento | Che cosa cambia davvero |
+|---|---|
+| **Mercato** (ogni giovedì, 6:30–13:30) | 64 bancarelle in due corsie sul parcheggio di piazzale Ilio, dov'è dal 1993 (delibera 172 del consiglio comunale; nel 2026 il Comune lo sta spostando per qualche tempo a Fontanelle Sud, per il parcheggio degli autobus veloci); venditori e clienti del censimento |
+| **Feste** | banchetti di calia e simenza dalle 17: lungo il Corso per Sant'Alberto, davanti all'Annunziata per la Madonna |
+| **Sciopero degli autobus** | corse solo dalle 6 alle 9 e dalle 17:30 alle 20:30; taxi più cari della metà; gli autisti al bar |
+| **Lavori in via Fardella** (6:30–18:30) | chiusa la carreggiata verso l'Annunziata tra via Burgio e via Ferro: transenne, coni, cumuli, cinque operai; traffico, autobus, taxi e navigatore di chi guida girano per le strade vicine (`Closures`) |
+| **Concerto** (21–23:30) | il palco sorge dalle 16 in Piazza Vittorio Emanuele; quattro musicisti, una tarantella scritta per il gioco con i suoni dei blocchi musicali, fino a settanta persone in piedi ad ascoltare |
+| **Nave da crociera** | la nave vera alla Banchina Garibaldi dalle 8 alle 17:45 e una novantina di visitatori nel centro storico: vedi [La nave da crociera](#la-nave-da-crociera-v0110-fase-9-9) |
+| **Mostra al Museo Pepoli** (17:30–20:30) | tappeto rosso davanti all'ingresso e chi viene all'inaugurazione |
+
+Amministratori e autotest: `/trapani evento sciopero|lavori|concerto|crociera|mostra` fa di oggi un giorno così, `/trapani evento normale` lo riporta come gli altri.
+
+**Ciò che si monta e si smonta** (`SetUps`): bancarelle, banchetti, casette, palco, transenne, sedie, cassette. Una cosa va su solo se un giocatore è abbastanza vicino da vederla e se trova tutto il suo posto libero, intera o per niente; a fine orario toglie solo i propri blocchi rimasti come li aveva messi. Ciò che è in piedi è scritto nel salvataggio (`trapani_mafia:set_ups` sull'overworld): dopo un arresto, un crash o un salto dell'orologio si smonta lo stesso.
+
+**La stagione dei bagni** (giorni 10-20 del ciclo, giugno-settembre; `DailyEvents.bathing`, `Lidi`): sei stabilimenti sulla spiaggia di San Giuliano e sotto le Mura mettono file di ombrelloni con due lettini, cabine, passerella, doccia, torretta del bagnino. Dalle 8:24 gli ombrelloni sono aperti, alle 19:30 si chiudono. Sulla spiaggia libera ognuno pianta il suo verso metà mattina e se lo riporta a casa nel pomeriggio. Quando soffia il maestrale la bandiera è rossa e gli ombrelloni restano chiusi. Nomi, colori e forma sono inventati.
+
+**I mastelli della differenziata** (`Mastelli`): la sera prima di ogni ritiro una porta su cinque, fuori dalla campagna, mette il suo mastello sulla soglia; al mattino passa il camion. Il colore segue il giorno della settimana. Il Comune parla di cinque contenitori ma non pubblica qui i giorni: il calendario è una nostra ipotesi.
+
+**La sera d'estate** (giorni 12-19 del ciclo, senza maestrale, dalle 18:50 alle 23): gli anziani del centro storico mettono una sedia davanti alla porta, sul lato libero del vicolo, e ci si siedono con i vicini (`Fresco`). **Dopo il mercato del pesce** restano le cassette vuote sulle banchine (`Crates`).
+
+## La nave da crociera (v0.11.0, fase 9 [9])
+
+Nei giorni di crociera entra in porto una nave di 148 metri, con un nome che non c'è: la si vede arrivare dal mare la sera prima, con le luci accese, passa tra la diga della Colombaia e quella delle saline, accosta alla **Banchina Garibaldi** alle 8 e riparte alle 17:45 con tre colpi di sirena.
+
+- **Come si muove** (`world/live/mare`): una rotta è una linea attraverso alcuni punti, percorsa a velocità diverse in mare, in porto e vicino alla banchina. La posizione dipende solo dall'orologio della città: server e giocatori la calcolano uguale, non c'è nessuna entità e niente da salvare. `NaviRenderer` la disegna dov'è; oltre i chunk caricati la disegna più vicina e più piccola, che all'occhio è lo stesso, così sparisce all'orizzonte. Scia, beccheggio, finestrini accesi la sera, scafo che non si attraversa a nuoto.
+- **La banchina** (`Crociera`): passerella fino al portellone, striscione di benvenuto, transenne, un militare della Capitaneria, i portuali alle cime all'arrivo e alla partenza, due disoccupati del quartiere che quel giorno lavorano come guide; sei banchi di ricordi, dolci e stoffe (`Fairs.ASHORE`); due pullman per Segesta ed Erice e quattro taxi in fila (`vehicles/Soste`). La recinzione del porto ha tre varchi.
+- **Fai da guida** (`Cicerone`): a un visitatore che passeggia si può dire «Vi porto in giro io». Sceglie un monumento vicino, il gruppo ti segue, il navigatore sa la strada; se corri li perdi. Davanti al monumento fanno una domanda con tre risposte: quella giusta è nella Guida del telefono. Pagano la passeggiata, e meglio la risposta giusta. Quattordici monumenti, un giro al giorno per ogni gruppo.
+- Il traghetto «Drepanum», sempre visitabile, ora sta dall'altro lato del **Molo della Sanità**.
+
+## Gli arrivi da Birgi (v0.11.0, fase 9 [10])
+
+L'aeroporto è dodici chilometri a sud, fuori dalla mappa, ma si sente. `Voli`: quattro arrivi e quattro partenze al giorno, sette d'estate, nessuno col maestrale. Gli aerei in arrivo passano sul mare davanti alla Torre di Ligny, quelli in partenza girano sopra la città verso Erice; qualche mattina feriale passa una coppia di caccia della base, e il rombo arriva dopo. La **navetta** (linea BIRGI, pullman azzurro) fa la spola dal terminal. Due turisti su tre, tra quelli che restano a dormire, arrivano con lei un'ora dopo l'atterraggio, con la valigia; gli altri in treno.
+
+## La signora del panaru e l'ambulante (v0.11.0, P-13, P-17)
+
+**La signora.** Dalle 8:48 alle 12:24 e dalle 17 alle 19:12, nei giorni senza vento forte, quando il giocatore passa a piedi sotto la casa di una signora del censimento che ha un balcone libero sulla strada, lei si affaccia in vestaglia, lo chiama e cala il panaru con un biglietto (`Panaru`): pane, pane cunzato, pecorino, olive, fichi d'India o pesce. Chi glielo mette nel cesto riceve i soldi e un dolce per il disturbo, e la simpatia resta. Aspetta quattro minuti, poi tira su. Ogni signora chiama una volta al giorno; tra l'una e l'altra passano almeno tre minuti.
+
+**L'ambulante** (`Ambulante`). Dal lunedì al sabato, dalle 8:36 alle 12:30, nei giorni senza feste, commemorazioni o vento forte, un commerciante del censimento gira con il motocarro per le vie secondarie vicino a un giocatore: il percorso gli passa accanto e prosegue, sempre su strade dove si può guidare. Grida all'altoparlante ogni dieci secondi circa; ogni quaranta metri guarda se c'è qualcuno: una signora con il panaru, o un giocatore vicino. Allora si ferma, scende, apre l'ombrellone e vende frutta (clic destro, «Compra qualcosa»), al massimo un minuto e un quarto.
+
+Comandi per gli operatori: `/trapani panaru`, `/trapani ambulante`.
+
+## Chi racconta i luoghi (v0.11.0, NC-18)
+
+In sei posti, nelle ore del giorno, c'è un cittadino del censimento che fa da guida: Museo del Sale, Torre di Ligny, ex Mercato del Pesce, porto, Museo Pepoli, via Garibaldi (la Rua Nova). Ha cinque domande con tre risposte, una al giro, e uno scambio al giorno. Ogni risposta ha la sua **fonte**, che compare in chat e si apre nel browser; la prima risposta giusta del giorno in un posto vale una piccola cosa (un sacchetto di sale, un cannolo). I testi sono in `data/trapani_mafia/atlante/scene.json`, con `SceneTest` che controlla lingue, risposte e fonti, e che nessuna domanda parli di fede, di vittime o di processi. Le fonti sono state rilette una per una il 15 dicembre 2026.
+
+Dal secondo ciclo di un mondo, il **giorno 10** dalle 9 le organizzazioni provano con un negozio e il titolare denuncia: si apre un caso dell'associazione antiracket, con l'udienza il giorno 13 (vedi [CIVIC.md](CIVIC.md)). Gli **onomastici** dei nomi più diffusi cadono nel ciclo secondo la data del santo: 21 marzo, 7 agosto e 16 agosto restano sui giorni 4, 16 e 17, il resto dell'anno scorre in mezzo (Giuseppe il giorno 3, i Magi il giorno 0).
+
+## Le processioni (rifatte nella v0.11.0)
+
+Sette processioni con un motore solo (`events/processioni`). Nella v0.10.0 c'era una vara di blocchi, portata intorno al Corso; ora escono i venti gruppi, uno dopo l'altro, sulle vie vere.
+
+**I percorsi sono quelli ufficiali**, una via dopo l'altra (`data/trapani_mafia/processioni/percorsi.json`, ognuno con la sua fonte): per la Settimana Santa gli itinerari del 2025 (uscita dal Purgatorio) e del 2026 (uscita dal Collegio dei Gesuiti, durante i lavori: `events.misteriChurch`). `StreetRoute` li trasforma in una strada sulla mappa: la passeggiata più corta che percorre quelle vie in quell'ordine. I Misteri fanno 6 km: il Corso, via Torrearsa, Corso Italia, via Mazzini, via Fardella, la sosta in piazza Vittorio Emanuele, via Garibaldi, il quartiere San Francesco, fino alle Ninfe e ritorno. Di Sant'Alberto, della Madonna e di San Francesco di Paola le fonti dicono le tappe, non ogni via: dove manca, il giro è nostro ed è scritto accanto.
+
+**Il tempo** (`Orario`, `Corteo`). Gli orari sono quelli veri, ma l'orologio del gioco corre settantadue volte più in fretta: nessuno potrebbe seguire a piedi sei chilometri. Quindi dove nessuno guarda ogni vara sta dove la vuole l'orario; dove qualcuno guarda cammina al passo di chi porta una tonnellata (un blocco al secondo), e recupera quando resta sola. Nessuna supera quella davanti, nessuna compare sotto gli occhi. Chi aspetta in un punto vede passare tutti e venti i gruppi in poco più di quattro minuti.
+
+**I gesti**, tutti documentati: l'*annacata* (la vara ondeggia e chi la porta con lei, tutti allo stesso passo); la *ciaccula* del caporale, un colpo per fermarsi, due per l'*aisata*; la *vutata*, cioè la vara che si gira verso una bottega del suo ceto lungo la strada, mentre chi la tiene esce sulla porta e ringrazia.
+
+**Chi le porta.** Ogni gruppo ha il suo ceto, come nell'Unione Maestranze: gli Orefici la Separazione, i Pescatori la Lavanda dei piedi, i Salinai il Trasporto al sepolcro, il Popolo l'Ascesa al Calvario, e così via. Sotto le aste ci sono persone del censimento, sempre le stesse per lo stesso gruppo (`Squadre`: otto portatori e il caporale, quattro con il cero, davanti a tutti lo stendardo e tre tamburi; tre su quattro sono del mestiere). Nei giorni di Settimana Santa si può chiedere a chiunque «Tu porti un gruppo?» (`Cetu`). Le persone vere ci sono entro una cinquantina di blocchi dal giocatore; più lontano i portatori sono quelli del modello.
+
+**Chi guarda** (`Folla`). Due residenti su tre del centro escono per un'ora o due, aspettano lungo i muri il gruppo che sta per arrivare e poi gli vanno dietro; chi abita sul percorso si affaccia al balcone (`Affacciati`). Le auto non entrano nelle vie dove sta passando (`Closures.passing`).
+
+**Le immagini sacre non sono riprodotte.** Le vare sono fatte in Blockbench dalle fotografie (`tools/gen_vare.py`): la base dorata con le modanature, il cuscino di fiori, i quattro ceri con il nastro, il manto di velluto con l'emblema del mestiere ricamato in oro. Al posto delle statue ci sono **figure velate** di viola, come nei giorni della Passione, tante e grandi come quelle vere; i due dipinti delle Madri Pietà hanno la cornice d'argento e il velo davanti. Niente marce funebri: tamburi velati e ciaccula, due suoni costruiti da zero (`tools/gen_suoni.py`). Nelle feste (Santu Patri, Sant'Alberto, la Madonna) suona la banda.
+
+Durante le processioni solenni non ci sono battute comiche né incarichi delle organizzazioni. Prove: `ProcessioniTest` (percorsi, orari, ordine, incontro delle due Madri, squadre, folla). Da guardare nel gioco: passi 33, 33b e 52 dell'autotest. Immagini senza il gioco: `tools/preview_processione.py`, in `reports/processioni`.
+
+## 21 marzo: Giornata della memoria e dell'impegno (v0.3.0)
+
+Dal 2017 la legge 20 riconosce il 21 marzo come giornata in ricordo delle vittime innocenti delle mafie; Libera la celebra dal 1996, e nel 2025 la giornata nazionale si è tenuta proprio a Trapani, con un corteo da Piazza Garibaldi a Piazza Vittorio Emanuele (fonti in [studi/MAFIA_E_ANTIMAFIA.md](studi/MAFIA_E_ANTIMAFIA.md)). Nel gioco (`MemoriaMarch`):
+
+- il giorno prima e il giorno stesso la Gazzetta della Falce annuncia la giornata, senza toni satirici;
+- in mattinata 24 studenti e cittadini (mai membri delle organizzazioni né agenti) si radunano in Piazza Giuseppe Garibaldi e camminano in colonna, ognuno dietro a chi lo precede, lungo le vie reali (`RouteFinder`) fino a Piazza Vittorio Emanuele, dietro uno striscione bianco «21 marzo — Giornata della memoria e dell'impegno»; nessuno chiacchiera;
+- in piazza si dispongono intorno al centro per **un minuto di silenzio** (un minuto vero), poi il corteo si scioglie e un messaggio ricorda che le storie delle vittime, con le fonti, sono nell'app Memoria;
+- quel giorno le organizzazioni non affidano incarichi, e nelle chiacchiere i cittadini parlano spesso della giornata (battute `memoria`, rispettose, da verificare con un parlante);
+- nessun premio, nessuna missione, nessun nome letto nel gioco: i nomi restano nella Memoria, come stabilito per i contenuti documentari.
+
+Amministratori e autotest: `/trapani evento memoria` (e `/trapani evento fine`).
+
+## Festa della Madonna
+
+La sera della festa la Madonna esce dalla Cattedrale alle 20:45 su una vara bianca e azzurra, sotto un baldacchino, portata a spalla, e gira il centro storico con la banda in divisa blu: tre clarinetti, tre trombe, grancassa e tamburo suonano una marcia lenta scritta per il gioco. (Fino alla v0.10.0 la processione partiva dal Santuario e girava il Borgo: le fonti parlano della Cattedrale e delle vie del centro.) A mezzanotte, per mezzo minuto, i fuochi d'artificio partono dall'acqua del porto attorno alla Colombaia, mai da banchine o muri: il posto migliore per guardarli è il lungomare.
+
+## L'anno del sale (v0.11.0)
+
+Le saline seguono l'anno (`SaltYear`): **riposo** d'inverno (la pioggia lava le caselle, il sale si vende), **cura** a marzo e aprile (il fango, gli argini), **acqua** a maggio e giugno (dalla fridda alle caselle calde, sempre più rosa), **raccolta** a luglio e agosto, **tegole** a settembre e ottobre. Che cosa si vede:
+- sulle aie aperte il cumulo cresce un giorno dopo l'altro, poi si copre di tegole da un capo all'altro, e d'inverno sparisce quando è venduto; i cumuli sempre coperti restano di scorta;
+- nelle caselle bianche le file di mucchietti avanzano con i giorni della raccolta;
+- il primo giorno della raccolta la Gazzetta cerca braccia, l'ultimo dice com'è andata: il vento asciutto fa l'annata buona, l'aria ferma quella magra.
+
+**Il turno da salinaro** (`usi/Salina`). Nelle ore fresche della raccolta (6–11 e 16:48–19:24, mai di domenica) un salinaro dà la pala e una casella vicino a un mulino: ventiquattro lastre di crosta. Un colpo la rompe; si aspetta che si stacchi; il secondo la alza. Chi ha fretta, o dà il terzo, buca la **mamma caura**, il fondo duro che impiega anni a formarsi. A fine turno si fanno i conti: 1,50 € a cesta, meno i buchi, un premio a chi non ne fa, e un pacco di sale per casa. Tutto l'anno si può chiedere a un salinaro come va la salina. Il cottimo e le cifre sono nostri.
+
+## Marineria: i pescherecci all'alba (v0.5.0)
+
+Ogni mattina tra le 4 e le 9:30, tranne nei giorni di maestrale, fino a cinque delle barche ormeggiate vicino ai giocatori lasciano l'ormeggio (`FishingFleet`; studio [studi/TRAPANI.md](studi/TRAPANI.md), idea 8). Su ognuna sale un pescatore del censimento che rema; la barca prende la direzione con più mare libero davanti (da 30 a 70 blocchi in linea retta, senza moli né scogli), si ferma al largo a pescare e dalle 7:30 torna allo stesso ormeggio, dove il pescatore scende: alle 11 è al mercato, come nella sua routine. Se qualcosa va storto, alle 10:30 ogni barca è comunque di nuovo al suo posto. Amministratori e autotest: `/trapani evento pesca` e `/trapani evento rientro`.
+
+**Il pesce al rientro (v0.11.0).** Nei giorni in cui le barche escono, dalle 8:10 alle 11:30 cinque banchi vendono il pescato sulla banchina dei pescherecci, in via dei Gladioli (`Fairs.LANDING`): dietro ci sono pescatori del censimento, davanti pensionati, casalinghi e ristoratori; un militare della Capitaneria guarda che cosa arriva. Costa meno che in pescheria. **Il prezzo segue il mare** (`Marineria.price`): più giorni le barche restano in porto, più il pesce rincara (fino a quasi il doppio), in pescheria, al mercato e sui cartellini delle vetrine; quando escono da giorni, scende.
+
+**Il fermo per il caro gasolio.** Un anno su tre, per tre giorni di settembre (19-21 del ciclo), la marineria si ferma tutta, come nel 2026: nessuna barca, prezzi alle stelle, e dalle 9 alle 12:30 il presidio dei pescatori davanti alla Capitaneria, con lo striscione (`Fermo`). Il giocatore può firmare per loro. La Gazzetta segue la vicenda fino all'accordo. Nessuno ha torto, nella mod: è un mestiere che non sta più nei conti.
+
+## Vento del giorno: scirocco e maestrale (v0.4.0)
+
+Ogni giorno di gioco ha il suo vento, uguale in tutti i mondi (`CityWeather`, coperto da `CityWeatherTest`): quasi sempre calmo, circa un giorno su otto di **scirocco** e uno su sei di **maestrale**, il vento più frequente a Trapani (fonti in [studi/CULTURA_SICILIANA.md](studi/CULTURA_SICILIANA.md), sezione 6).
+
+- **Scirocco**: dalle 8 alle 20 la sabbia del Sahara resta sospesa nell'aria attorno ai giocatori all'aperto (polvere color sabbia che si muove piano; al chiuso niente); la controra dura fino alle 18: chi è libero resta a casa con le persiane chiuse, passeggiate, spesa e visite aspettano la sera, mentre lavoro e scuola continuano; la Gazzetta della Falce annuncia il caldo; nelle chiacchiere «C'è sciroccu», «Chi càvuru!».
+- **Maestrale**: folate da nord-ovest vicino ai giocatori, notizia del mare mosso, battute sul vento e sulle barche in porto.
+
+Amministratori e autotest: `/trapani meteo scirocco|maestrale|calmo` impone il vento del giorno. Non c'è ancora una foschia vera nel cielo: il motore della 26.4 non permette di cambiarla senza modificare il codice del gioco.
+
+## Campane (v0.3.0)
+
+Le campane delle chiese reali del centro (Cattedrale di San Lorenzo, Purgatorio, Collegio dei Gesuiti, Santuario dell'Annunziata, San Francesco, Sant'Agostino, San Domenico) suonano dodici rintocchi a mezzogiorno e sette alle 19, lenti e profondi, per i giocatori entro 160 blocchi (`ChurchBells`). Una chiesa che sta già suonando non ricomincia.
+
+## Memoria
+
+App **Memoria** del telefono: **schede documentarie** sulle vittime innocenti delle mafie nel Trapanese (Vito Lipari, Gian Giacomo Ciaccio Montalto, Barbara Rizzo Asta con i figli Giuseppe e Salvatore, Alberto Giacomelli, Mauro Rostagno, Giuseppe Montalto), con data, luogo, poche righe di fatti e **le fonti** (articoli di testate giornalistiche, Libera, Wikipedia), apribili nel browser dopo una conferma.
+
+**App Storia (v0.4.0).** Accanto alla Memoria, l'app **Storia** raccoglie «la Trapani che non c'è più»: schede brevi scritte per il gioco dai fatti dello studio [studi/TRAPANI.md](studi/TRAPANI.md), ciascuna con le fonti (`memoria/client/resources/assets/trapani_mafia/memoria/storia.json`); quattro portano a luoghi della mappa (Colombaia, Giudecca, Torre dell'Orologio, Mura di Tramontana) con la stessa indicazione discreta della Memoria. Dove le fonti non concordano (le incursioni del 1943, i morti del 1976) il testo lo dice.
+
+**Luoghi della città (v0.3.0).** Sotto ogni scheda compaiono le vie, le piazze e le scuole della mappa che portano il nome completo della persona, secondo OpenStreetMap: Piazza Giangiacomo Ciaccio Montalto e l'istituto comprensivo a lui intitolato, Viale Barbara Rizzo Giuseppe e Salvatore Asta, Piazzetta e Largo Alberto Giacomelli, Piazza e Via Mauro Rostagno, con la distanza. Toccandone una il telefono si chiude e in basso sullo schermo resta un'indicazione discreta (nome, freccia, metri) che sparisce all'arrivo; sulla mappa del telefono questi luoghi sono segnati in grigio. Nessun premio: è un modo per andare a vedere. Solo dediche certe: «Piazza Giuseppe Montalto» (a Erice) e l'istituto comprensivo «Giuseppe Montalto» restano fuori finché la dedica non è verificata, perché la piazza a lui intitolata documentata dalle fonti è a Palma (Misiliscemi).
+
+Regole della sezione (`memoria/client/resources/assets/trapani_mafia/memoria/vittime.json`):
+- è fuori dal gioco: nessuna ricompensa, nessuna missione, nessun legame con le organizzazioni immaginarie;
+- solo fatti riportati dalle fonti indicate; i nomi di autori e mandanti non compaiono;
+- ogni scheda deve avere almeno una fonte `https` (verificato dall'autotest);
+- per aggiungere una scheda servono fonti verificabili; correzioni e integrazioni dei familiari e delle associazioni hanno la precedenza.
+
+La nota finale ricorda la Giornata della memoria e dell'impegno del 21 marzo (legge n. 20 dell'8 marzo 2017), che nel 2025 si è tenuta a Trapani.

@@ -1,0 +1,70 @@
+{
+	"schemaVersion": 1,
+	"id": "trapani_mafia",
+	"version": "${version}",
+	"name": "Trapani Mafia Mod",
+	"description": "TRAPANI MAFIA — Benvenuto nella famiglia. La città è piccola. I favori sono tanti. La memoria è lunga. Satira sandbox ambientata in una ricostruzione 1:1 di Trapani (dati © OpenStreetMap contributors, ODbL).",
+	"authors": [
+		"Trapani Mafia Mod contributors"
+	],
+	"contact": {},
+	"license": "MIT AND ODbL-1.0",
+	"icon": "assets/trapani_mafia/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"it.trapanimafia.TrapaniMafiaMod",
+			"it.trapanimafia.arredi.ArrediFeature",
+			"it.trapanimafia.world.TrapaniWorld",
+			"it.trapanimafia.food.FoodFeature",
+			"it.trapanimafia.residents.ResidentsFeature",
+			"it.trapanimafia.phone.PhoneFeature",
+			"it.trapanimafia.personaggi.PersonaggiFeature",
+			"it.trapanimafia.dialogue.DialogueFeature",
+			"it.trapanimafia.economy.EconomyFeature",
+			"it.trapanimafia.factions.FactionsFeature",
+			"it.trapanimafia.missions.MissionsFeature",
+			"it.trapanimafia.justice.JusticeFeature",
+			"it.trapanimafia.investigation.InvestigationFeature",
+			"it.trapanimafia.vehicles.VehiclesFeature",
+			"it.trapanimafia.racket.RacketFeature",
+			"it.trapanimafia.realestate.RealEstateFeature",
+			"it.trapanimafia.events.EventsFeature",
+			"it.trapanimafia.civic.CivicFeature",
+			"it.trapanimafia.usi.UsiFeature"
+		],
+		"client": [
+			"it.trapanimafia.client.TrapaniMafiaClient",
+			"it.trapanimafia.world.client.WorldClient",
+			"it.trapanimafia.residents.client.ResidentsClient",
+			"it.trapanimafia.dialogue.client.DialogueClient",
+			"it.trapanimafia.economy.client.EconomyClient",
+			"it.trapanimafia.phone.client.PhoneClient",
+			"it.trapanimafia.factions.client.FactionsClient",
+			"it.trapanimafia.missions.client.MissionsClient",
+			"it.trapanimafia.justice.client.JusticeClient",
+			"it.trapanimafia.investigation.client.InvestigationClient",
+			"it.trapanimafia.vehicles.client.VehiclesClient",
+			"it.trapanimafia.racket.client.RacketClient",
+			"it.trapanimafia.realestate.client.RealEstateClient",
+			"it.trapanimafia.memoria.client.MemoriaClient",
+			"it.trapanimafia.events.client.EventsClient",
+			"it.trapanimafia.civic.client.CivicClient",
+			"it.trapanimafia.arredi.client.ArrediClient",
+			"it.trapanimafia.personaggi.client.PersonaggiClient",
+			"it.trapanimafia.usi.client.UsiClient"
+		]
+	},
+	"mixins": [
+		{
+			"config": "trapani_mafia.world.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

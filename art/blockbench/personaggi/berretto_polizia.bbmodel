@@ -1,0 +1,409 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "berretto_polizia",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "84727d03-55f2-4c20-a1d1-272a388dcbcd",
+			"name": "fascia",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				0.75,
+				10.19,
+				0.75
+			],
+			"to": [
+				15.25,
+				15.09,
+				15.25
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						8,
+						2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						16,
+						0,
+						24,
+						2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						8,
+						0,
+						16,
+						2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						24,
+						0,
+						32,
+						2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "1fe6399e-1fe1-4cdc-b201-cd5f2387e9b3",
+			"name": "piatto",
+			"origin": [
+				8,
+				14.4,
+				8
+			],
+			"rotation": [
+				-4,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				0,
+				14.24,
+				0.32
+			],
+			"to": [
+				16,
+				16.8,
+				16.32
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						32,
+						0,
+						42,
+						1.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						52,
+						0,
+						62,
+						1.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						42,
+						0,
+						52,
+						1.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						2,
+						10,
+						3.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						4,
+						10,
+						14
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						10,
+						4,
+						20,
+						14
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "c5f5b2b2-cef9-4437-94e4-8e384e8ae607",
+			"name": "punta",
+			"origin": [
+				8,
+				16,
+				8
+			],
+			"rotation": [
+				-9,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				2.4,
+				16.48,
+				0.96
+			],
+			"to": [
+				13.6,
+				17.76,
+				11.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						2,
+						17,
+						2.8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						24,
+						2,
+						30.4,
+						2.8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						17,
+						2,
+						24,
+						2.8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						31,
+						2,
+						37.4,
+						2.8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						20,
+						4,
+						27,
+						10.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						27,
+						4,
+						34,
+						10.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "f3994b91-0d83-44f4-b737-c09c51acff4d",
+			"name": "visiera",
+			"origin": [
+				8,
+				10.88,
+				0.96
+			],
+			"rotation": [
+				14,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				2.24,
+				10.4,
+				-3.04
+			],
+			"to": [
+				13.76,
+				11.2,
+				1.28
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						38,
+						2,
+						45.2,
+						2.5
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						54,
+						2,
+						56.7,
+						2.5
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						46,
+						2,
+						53.2,
+						2.5
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						57,
+						2,
+						59.7,
+						2.5
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						14,
+						7.2,
+						16.7
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						8,
+						14,
+						15.2,
+						16.7
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"84727d03-55f2-4c20-a1d1-272a388dcbcd",
+		"1fe6399e-1fe1-4cdc-b201-cd5f2387e9b3",
+		"c5f5b2b2-cef9-4437-94e4-8e384e8ae607",
+		"f3994b91-0d83-44f4-b737-c09c51acff4d"
+	],
+	"textures": [
+		{
+			"uuid": "7ed62864-52ca-4bf1-bd71-6db69b76b511",
+			"name": "berretto_polizia.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADtUlEQVR4nO2XvW7UQBDHx7tr36VAokMiCFJBTUmDxCPwPjS8AA9AiwQtEm9ABTQ0REJURCRQ0kCSs/cD/Wd2bN9BRWNdNL8oujvb+zFf/1k3z958Ls55ct5T7HtqV2sCm8tzapqG8JdLJu88UUPkQ0ubi3MKbcfPYVx/eUGYA3TrA8opUkqJck7UrQ4oxYGcc5RSJOcDeR/o8vwXX3v+9AmvU0ohLFBKGn9Pn45KyeRcoJwjNc5TyZnvT2Mcr8+bpFLnKzwG9/Fbvmf+//LxNR4k13ZrikNPOWXybcebzUk2jklhMIyFQZggDjDGU4owMlLJhRrnyLf1uTjQ0G/o0R2ZA3M/uPGbYow8V+w3PBaEdjUaJ/9qCO9t9kn1uVKvipGj8XBIyXwPn3gWe9S5m0aCo46BHeO8d+8/LjCg5DReVC9iEl60FArtmqOH6BJ7vm4Ei3BU3BQ1RKdmBMbi3mgMxlZDsAayRCKK9RteA/z89naWFXkchqyZZ4dMKXPrdf3+r/vfz04mrxIRr4bF515BmsnC1RkN0fGHV1sDrwoBJQD3ItpIV6Qlp1ONHFI2dGu6fe9hmepIogU04poV164f1pTTdPPsUK1fdbREi2fg68fvXy7i4NC4wBtB3aNGOSVl+1RSpNCtRHi4NstYa2p8rmKktcfCWZ0xZz5OvksKizOXI2CvECWuLY5krdMMhRfVdF4cwzU6Cg42z+Zs1apGVDWikIzHw9M4ZIboggrVUjhE3oXAEUfKi8IPLEwSXTcTLUE27LYiDp+JGkva83Os1KIxovDSvubAWUs6ILBCcz16dkAaevJhVduMRDYNm7H3cqrDwBr1ef+VUpla2LwSpC1LD3ccde3NtdMshJPUFEFKEca3Vd8ksjkN5NGva/dVa7TuAcpj6sfS2tSwKUOasR2yvqClcWmJUxdzQEG/9zjgbEbFruGSEmBDRKimXr/dizl7aqnIIQSKPx1qWOygIXykQIepAhp7/mSNWIiADcb+YtyERA7ZsCEfulHp51HS46gYCeOlWDDXp3cv9uq8EBAZnPK092eOlpzZtb61d++2N3UWZ4o8QPuGc6h5PWtzjmZyQV50pFYLH3+nc7Wov4qgjJXT4pJi9r80h7eO+IR38/Co9noi7z2dnX7dibj2eqlz7RJnp9tn630jqJE/vp+MF/Wg8vcLhb5sqADS3uN236DA7pvWvLcrV8F4wzAMwzAMwzAMwzAMwzAMwzAMwzAMwzAMwzAMwzAMwzAMw6CryR+G72hiaodwtAAAAABJRU5ErkJggg==",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/berretto_polizia.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

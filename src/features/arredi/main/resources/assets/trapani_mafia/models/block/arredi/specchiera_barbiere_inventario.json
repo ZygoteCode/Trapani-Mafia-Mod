@@ -1,0 +1,184 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/botteghe/specchiera_barbiere.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/vestiti",
+    "particle": "trapani_mafia:block/arredi/vestiti"
+  },
+  "elements": [
+    {
+      "name": "specchiera",
+      "from": [
+        0.0,
+        -4.0,
+        10.0
+      ],
+      "to": [
+        16.0,
+        20.0,
+        12.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            16,
+            6
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            12.25,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            12.25,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            12.25,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "mensola",
+      "from": [
+        0.0,
+        0.0,
+        4.0
+      ],
+      "to": [
+        16.0,
+        1.4,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.25,
+            6.5,
+            15.75,
+            7
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12.25,
+            6.5,
+            15.75,
+            7
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12.25,
+            6.5,
+            15.75,
+            7
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12.25,
+            6.5,
+            15.75,
+            7
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12.25,
+            6.5,
+            15.75,
+            7
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            12.25,
+            6.5,
+            15.75,
+            7
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "flaconi",
+      "from": [
+        1.0,
+        1.4,
+        8.0
+      ],
+      "to": [
+        15.0,
+        5.4,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.25,
+            5.5,
+            15.75,
+            6.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12.25,
+            5.5,
+            15.75,
+            6.5
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.521,
+        0.521,
+        0.521
+      ]
+    }
+  }
+}

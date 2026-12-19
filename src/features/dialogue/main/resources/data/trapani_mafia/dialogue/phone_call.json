@@ -1,0 +1,135 @@
+{
+ "topic": "phone_call",
+ "lines": [
+  {
+   "id": "tel.1",
+   "scn": "Prontu? Ah, {player}! Comu semu?",
+   "it": "Pronto? Ah, {player}! Come andiamo?",
+   "en": "Hello? Ah, {player}! How's it going?",
+   "certainty": "da_verificare",
+   "when": {
+    "hours": [
+     6,
+     23
+    ]
+   }
+  },
+  {
+   "id": "tel.2",
+   "scn": "Prontu, cu parra? Ah, si tu. Dimmi tuttu.",
+   "it": "Pronto, chi parla? Ah, sei tu. Dimmi tutto.",
+   "en": "Hello, who's speaking? Ah, it's you. Tell me everything.",
+   "certainty": "da_verificare",
+   "when": {
+    "hours": [
+     6,
+     23
+    ]
+   }
+  },
+  {
+   "id": "tel.3",
+   "scn": "Ora sugnu nnô travagghiu, ti chiamu cchiù tardu, va beni?",
+   "it": "Ora sono al lavoro, ti richiamo più tardi, va bene?",
+   "en": "I'm at work now, I'll call you back later, all right?",
+   "certainty": "da_verificare",
+   "when": {
+    "hours": [
+     8,
+     13
+    ]
+   }
+  },
+  {
+   "id": "tel.4",
+   "scn": "Bongiornu! Staiu pigghiannu u cafè, chi ci fu?",
+   "it": "Buongiorno! Sto prendendo il caffè, che è successo?",
+   "en": "Good morning! I'm having coffee, what's up?",
+   "certainty": "da_verificare",
+   "when": {
+    "hours": [
+     6,
+     11
+    ]
+   }
+  },
+  {
+   "id": "tel.5",
+   "scn": "Ma chi ura è? Stava durmennu...",
+   "it": "Ma che ore sono? Stavo dormendo...",
+   "en": "What time is it? I was sleeping...",
+   "certainty": "da_verificare",
+   "when": {
+    "hours": [
+     22,
+     6
+    ]
+   }
+  },
+  {
+   "id": "tel.6",
+   "scn": "Stasira passiamu nnô Corsu, veni puru tu?",
+   "it": "Stasera passeggiamo sul Corso, vieni anche tu?",
+   "en": "We're going for a walk on the Corso tonight, are you coming too?",
+   "certainty": "da_verificare",
+   "when": {
+    "hours": [
+     16,
+     21
+    ]
+   }
+  },
+  {
+   "id": "tel.7",
+   "scn": "Talìa, ccà c'è a me soru, ni sintemu dumani.",
+   "it": "Guarda, qui c'è mia sorella, ci sentiamo domani.",
+   "en": "Look, my sister is here, let's talk tomorrow.",
+   "certainty": "da_verificare",
+   "when": {
+    "hours": [
+     6,
+     23
+    ]
+   }
+  },
+  {
+   "id": "tel.8",
+   "scn": "Grazzi ca chiamasti, mi fa piaciri sèntiri a to' vuci.",
+   "it": "Grazie per aver chiamato, mi fa piacere sentire la tua voce.",
+   "en": "Thanks for calling, it's nice to hear your voice.",
+   "certainty": "da_verificare",
+   "when": {
+    "hours": [
+     6,
+     23
+    ]
+   }
+  },
+  {
+   "id": "tel.9",
+   "scn": "Nni videmu â solita ura ô bar, d'accordu?",
+   "it": "Ci vediamo alla solita ora al bar, d'accordo?",
+   "en": "See you at the usual time at the bar, all right?",
+   "certainty": "da_verificare",
+   "when": {
+    "hours": [
+     9,
+     19
+    ]
+   }
+  },
+  {
+   "id": "tel.10",
+   "scn": "Un ti sentu bonu, c'è u ventu... ti richiamu.",
+   "it": "Non ti sento bene, c'è vento... ti richiamo.",
+   "en": "I can't hear you well, it's windy... I'll call you back.",
+   "certainty": "da_verificare",
+   "when": {
+    "hours": [
+     6,
+     23
+    ]
+   }
+  }
+ ]
+}

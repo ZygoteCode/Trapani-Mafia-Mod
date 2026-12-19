@@ -1,0 +1,394 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "portafiltro",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 32,
+		"height": 32
+	},
+	"elements": [
+		{
+			"uuid": "11a55166-fe4a-4ea8-bd63-40eed0c8b0de",
+			"name": "manico",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				7.3,
+				-2,
+				6.3
+			],
+			"to": [
+				8.7,
+				4,
+				7.7
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						1.4,
+						6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						4,
+						0,
+						5.4,
+						6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						2,
+						0,
+						3.4,
+						6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						6,
+						0,
+						7.4,
+						6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						6,
+						1.4,
+						7.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						2,
+						6,
+						3.4,
+						7.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "767e2d7b-7d38-47bf-93e5-1df0d20d0dfd",
+			"name": "ghiera",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				7.1,
+				3.6,
+				6.1
+			],
+			"to": [
+				8.9,
+				4.4,
+				7.9
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						6,
+						5.8,
+						6.8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						8,
+						6,
+						9.8,
+						6.8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						6,
+						6,
+						7.8,
+						6.8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						10,
+						6,
+						11.8,
+						6.8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						12,
+						6,
+						13.8,
+						7.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						14,
+						6,
+						15.8,
+						7.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "8de85953-4dcd-4840-8d3a-e0d023d49639",
+			"name": "coppa",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				5.8,
+				4.4,
+				5.2
+			],
+			"to": [
+				10.2,
+				8.8,
+				8.8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0,
+						12.4,
+						4.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						18,
+						0,
+						21.6,
+						4.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						13,
+						0,
+						17.4,
+						4.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						22,
+						0,
+						25.6,
+						4.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						26,
+						0,
+						30.4,
+						3.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						8,
+						4.4,
+						11.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "0dda4ea4-a57e-436a-bc36-13ca5f08cfe3",
+			"name": "becco",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				6.8,
+				5.8,
+				4.2
+			],
+			"to": [
+				9.2,
+				7.4,
+				5.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						16,
+						6,
+						18.4,
+						7.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						22,
+						6,
+						23,
+						7.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						19,
+						6,
+						21.4,
+						7.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						23,
+						6,
+						24,
+						7.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						24,
+						6,
+						26.4,
+						7
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						27,
+						6,
+						29.4,
+						7
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"11a55166-fe4a-4ea8-bd63-40eed0c8b0de",
+		"767e2d7b-7d38-47bf-93e5-1df0d20d0dfd",
+		"8de85953-4dcd-4840-8d3a-e0d023d49639",
+		"0dda4ea4-a57e-436a-bc36-13ca5f08cfe3"
+	],
+	"textures": [
+		{
+			"uuid": "8a2dcb4f-4745-4ce5-b795-9e0938de0911",
+			"name": "portafiltro.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAB/klEQVR4nO1TPW8TQRCdvdv7yEm4x475FYQCUyQoQkhI/AR+AE06uqThXyBFihAVokgKOpoolRUhJCJ6g+XfsOe72130Zm9iF5YrcLVPOt3t3ryZ92Z21aPRQ6+UIsB7z29ZAx8+fSFnLaVa8zpNUzLGUFEUZK0l5xwVZUm1Mfw/zwsC3XlP3jnquu4+J7iIB8B/PjlQGj9UXzzUXYlJkoTG+0MmIQ57ZVnS7Peczt68IshNFNHp+SVprVlQ2zbMBzfLMrK2Y1FhDwIs5xJhmovJ41A0CJCCf+YLyvOcXeOPzjLeRzzWjpumWCSKwmXbthxT13VvBHsNx6AwYgQJXIditBFwhgJoGYqD3HWhAMhJH4McIkBGCE5VVVxcDEl3JUZjJEoF5yICP2VWSFrXhhPjm0mppvcfv7IbaT2SggP3iMW6aRrmQPjxsyerg7UGJYdw/QCKQjyz+WIj8V9Bi9rlMhyei89XwbUxop6VdW1LWZ7TXlWxw++3U44fjsbBtdbMwTe6gnODjjwYDDg/9n7d/eTx6Syndydv2ZiWWQTHRC+PJlsdX09/eLQc4jCCZrnk4nKTcPKxxhXE+vWLw6351LebqYdSzIuV434+ffxf274OrRScNEF5mpLt7+eukHjv2LncXXRipwJsP085NHhHRERERERERERE0A7xF1lyDkdyeKNxAAAAAElFTkSuQmCC",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/portafiltro.png",
+			"width": 32,
+			"height": 32,
+			"uv_width": 32,
+			"uv_height": 32,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

@@ -1,0 +1,376 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/spiaggia/ombrellone_lido.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/telo_lido_blu",
+    "particle": "trapani_mafia:block/arredi/telo_lido_blu"
+  },
+  "elements": [
+    {
+      "name": "punta",
+      "from": [
+        7.0,
+        7.4,
+        7.0
+      ],
+      "to": [
+        9.0,
+        8.6,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.25,
+            11,
+            8.75,
+            11.4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8.25,
+            11,
+            8.75,
+            11.4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8.25,
+            11,
+            8.75,
+            11.4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8.25,
+            11,
+            8.75,
+            11.4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8.25,
+            11,
+            8.75,
+            11.6667
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "spicchio_nord",
+      "from": [
+        -8.0,
+        7.6,
+        -8.824
+      ],
+      "to": [
+        24.0,
+        7.6,
+        8.0
+      ],
+      "rotation": {
+        "angle": -18,
+        "axis": "x",
+        "origin": [
+          8.0,
+          7.6,
+          8.0
+        ]
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            5.6667,
+            8,
+            0
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            8,
+            5.6667
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "spicchio_sud",
+      "from": [
+        -8.0,
+        7.6,
+        8.0
+      ],
+      "to": [
+        24.0,
+        7.6,
+        24.824
+      ],
+      "rotation": {
+        "angle": 18,
+        "axis": "x",
+        "origin": [
+          8.0,
+          7.6,
+          8.0
+        ]
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            8,
+            5.6667
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            5.6667,
+            8,
+            0
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "spicchio_est",
+      "from": [
+        8.0,
+        7.6,
+        -8.0
+      ],
+      "to": [
+        24.824,
+        7.6,
+        24.0
+      ],
+      "rotation": {
+        "angle": -18,
+        "axis": "z",
+        "origin": [
+          8.0,
+          7.6,
+          8.0
+        ]
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            8,
+            5.6667
+          ],
+          "rotation": 270,
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            8,
+            5.6667
+          ],
+          "rotation": 270,
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "spicchio_ovest",
+      "from": [
+        -8.824,
+        7.6,
+        -8.0
+      ],
+      "to": [
+        8.0,
+        7.6,
+        24.0
+      ],
+      "rotation": {
+        "angle": 18,
+        "axis": "z",
+        "origin": [
+          8.0,
+          7.6,
+          8.0
+        ]
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            8,
+            5.6667
+          ],
+          "rotation": 90,
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            8,
+            5.6667
+          ],
+          "rotation": 90,
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "balza_0",
+      "from": [
+        -8.0,
+        0.6,
+        -8.0
+      ],
+      "to": [
+        24.0,
+        2.4,
+        -8.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            5.6667,
+            8,
+            6.6667
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            5.6667,
+            8,
+            6.6667
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "balza_1",
+      "from": [
+        -8.0,
+        0.6,
+        24.0
+      ],
+      "to": [
+        24.0,
+        2.4,
+        24.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            5.6667,
+            8,
+            6.6667
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            5.6667,
+            8,
+            6.6667
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "balza_2",
+      "from": [
+        -8.0,
+        0.6,
+        -8.0
+      ],
+      "to": [
+        -8.0,
+        2.4,
+        24.0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            5.6667,
+            8,
+            6.6667
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            5.6667,
+            8,
+            6.6667
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "balza_3",
+      "from": [
+        24.0,
+        0.6,
+        -8.0
+      ],
+      "to": [
+        24.0,
+        2.4,
+        24.0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            5.6667,
+            8,
+            6.6667
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            5.6667,
+            8,
+            6.6667
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

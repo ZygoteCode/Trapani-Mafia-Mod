@@ -1,0 +1,45 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/bifora_morana.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/morana",
+    "particle": "trapani_mafia:block/arredi/morana"
+  },
+  "elements": [
+    {
+      "name": "ringhierina_b",
+      "from": [
+        1.6,
+        5.0,
+        -1.2
+      ],
+      "to": [
+        14.0,
+        15.0,
+        -1.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.3333,
+            2,
+            6.3333,
+            3.875
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            5.3333,
+            2,
+            6.3333,
+            3.875
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

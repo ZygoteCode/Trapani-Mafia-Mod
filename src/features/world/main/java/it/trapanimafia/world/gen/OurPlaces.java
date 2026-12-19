@@ -1,0 +1,123 @@
+package it.trapanimafia.world.gen;
+
+import it.trapanimafia.world.CityIndex;
+import it.trapanimafia.world.city.CityData;
+import it.trapanimafia.world.city.CityFeatures.Building;
+import it.trapanimafia.world.city.CityFeatures.Lot;
+import it.trapanimafia.world.gen.interior.Interior;
+import it.trapanimafia.world.gen.interior.Space;
+import it.trapanimafia.world.gen.interior.Trade;
+import it.trapanimafia.world.gen.interior.Use;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * The places of the game that the map does not have: the clubs where the pensioners play cards, the newsroom of the Gazzetta
+ * della Falce, the desk against the racket (docs/studi/BLOCCHI_ARREDI_PERSONAGGI.md, 3.6 and 3.9). Each takes the ground floor
+ * nearest to a point among those where the map knows of no business: their names, and that they are there, are ours. Pure.
+ */
+public final class OurPlaces {
+	/** @param lot the lot of the building whose ground floor it has, {@code doorX, doorZ} its door */
+	public record Place(Trade trade, String name, int building, int lot, int doorX, int doorZ) {
+	}
+
+	private record Wish(Trade trade, String name, int x, int z) {
+	}
+
+	private static final String CLUB = "Circolo dei Pensionati";
+	/** Near what they look for a house: the old town, the Giudecca, Via Fardella, the new quarters, Casa Santa, Paceco, Erice. */
+	private static final List<Wish> WISHES = List.of(
+			new Wish(Trade.NEWSROOM, "Gazzetta della Falce", -150, 50),
+			new Wish(Trade.ANTIRACKET, "Sportello Antiracket", 120, 230),
+			new Wish(Trade.CLUB, CLUB, -420, 150), new Wish(Trade.CLUB, CLUB, 40, 190), new Wish(Trade.CLUB, CLUB, 640, -160),
+			new Wish(Trade.CLUB, CLUB, 1500, -560), new Wish(Trade.CLUB, CLUB, 2650, -620), new Wish(Trade.CLUB, CLUB, 3825, 4120),
+			new Wish(Trade.CLUB, CLUB, 6530, -2095));
+	private static final int FAR = 120;
+
+	private record Known(CityData data, List<Place> list, Map<Long, Place> byLot) {
+	}
+
+	private static volatile Known known;
+
+	private OurPlaces() {
+	}
+
+	private static Known known(CityData data, CityIndex index) {
+		Known k = known;
+		if (k == null || k.data != data) {
+			List<Place> list = new ArrayList<>();
+			Map<Long, Place> by = new HashMap<>();
+			for (Wish w : WISHES) {
+				Place p = find(data, index, w, by);
+				if (p != null) {
+					list.add(p);
+					by.put(key(p.building, p.lot), p);
+				}
+			}
+			k = new Known(data, List.copyOf(list), by);
+			known = k;
+		}
+		return k;
+	}
+
+	private static long key(int building, int lot) {
+		return (long) building << 20 | lot & 0xFFFFF;
+	}
+
+	public static List<Place> all(CityData data, CityIndex index) {
+		return known(data, index).list;
+	}
+
+	/** The one on the ground floor of a lot, or null. */
+	public static Place at(CityData data, CityIndex index, int building, int lot) {
+		return known(data, index).byLot.get(key(building, lot));
+	}
+
+	private static Place find(CityData data, CityIndex index, Wish w, Map<Long, Place> taken) {
+		record Candidate(double far, int building, int lot) {
+		}
+		List<Candidate> near = new ArrayList<>();
+		for (int b : index.buildings(w.x - FAR, w.z - FAR, w.x + FAR, w.z + FAR)) {
+			Building bd = data.buildings().get(b);
+			double ground = bd.lots().isEmpty() ? 0 : bd.shape().areaSquareMetres() / bd.lots().size();
+			boolean house = switch (bd.kind()) {
+				case GENERIC, RESIDENTIAL, APARTMENTS, HOUSE, TERRACE -> true;
+				default -> false;
+			};
+			if (!house || ground < 70 || ground > 260) {
+				continue;
+			}
+			for (int li = 0; li < bd.lots().size(); li++) {
+				Lot l = bd.lots().get(li);
+				double d = l.doorX() == Integer.MIN_VALUE ? FAR : Math.hypot(l.doorX() - w.x, l.doorZ() - w.z);
+				if (d < FAR && !taken.containsKey(key(b, li)) && Houses.business(data, index, b, li) == null) {
+					near.add(new Candidate(d, b, li));
+				}
+			}
+		}
+		near.sort(java.util.Comparator.comparingDouble(Candidate::far));
+		// the first where its room comes out large enough: for a billiard table, for some desks; else the largest of those seen
+		Place best = null;
+		int most = 0;
+		for (Candidate c : near.subList(0, Math.min(16, near.size()))) {
+			int size = 0;
+			for (Interior in : new House(data, index, c.building, li -> li == c.lot ? w.trade : null).lot(c.lot).inside()) {
+				for (Space s : in.spaces) {
+					size = Math.max(size, s.storey == 0 && s.use == Use.SHOP ? s.size() : 0);
+				}
+			}
+			if (size > most) {
+				most = size;
+				Lot l = data.buildings().get(c.building).lots().get(c.lot);
+				best = new Place(w.trade, w.name, c.building, c.lot, l.doorX(), l.doorZ());
+			}
+			if (most >= (w.trade == Trade.CLUB ? 40 : 28)) {
+				break;
+			}
+		}
+		return best;
+	}
+}

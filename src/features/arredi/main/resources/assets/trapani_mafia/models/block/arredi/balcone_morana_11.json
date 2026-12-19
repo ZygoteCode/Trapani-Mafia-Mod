@@ -1,0 +1,114 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/balcone_morana.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/morana",
+    "particle": "trapani_mafia:block/arredi/morana"
+  },
+  "elements": [
+    {
+      "name": "muro_3",
+      "from": [
+        -6.0,
+        0.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        20.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            1.5,
+            1.8333,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            1.5,
+            1.3333,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            5.3333,
+            0,
+            7.1667,
+            2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            5.3333,
+            0,
+            6.6667,
+            2
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "persiana_b_1",
+      "from": [
+        -4.6,
+        -6.0,
+        -1.8
+      ],
+      "to": [
+        5.4,
+        20.0,
+        -0.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            8.8333,
+            3.125
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            8.8333,
+            3.125
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            8.8333,
+            3.125
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            8.8333,
+            3.125
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

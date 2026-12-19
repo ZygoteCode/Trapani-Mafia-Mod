@@ -1,0 +1,114 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/palazzi/finestra_hotel_bassa.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/grand_hotel",
+    "particle": "trapani_mafia:block/arredi/grand_hotel"
+  },
+  "elements": [
+    {
+      "name": "sopra",
+      "from": [
+        -16.0,
+        -2.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            5.3333,
+            3
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            5.3333,
+            0,
+            10.6667,
+            2.6667
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            5.3333,
+            0,
+            10.6667,
+            2.6667
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "cimasa",
+      "from": [
+        -11.4,
+        0.4,
+        -2.2
+      ],
+      "to": [
+        11.4,
+        2.2,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.3333,
+            0,
+            9.1333,
+            0.3
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            5.3333,
+            0,
+            5.7,
+            0.3
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            5.3333,
+            0,
+            5.7,
+            0.3
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            5.3333,
+            0,
+            9.1333,
+            0.3667
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            5.3333,
+            0,
+            9.1333,
+            0.3667
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

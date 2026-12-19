@@ -1,0 +1,241 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/mercato/bancarella_appesa.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/merce_appesa_abiti",
+    "1": "trapani_mafia:block/arredi/mercato",
+    "particle": "trapani_mafia:block/arredi/merce_appesa_abiti"
+  },
+  "elements": [
+    {
+      "name": "cavalletto_1",
+      "from": [
+        13.4,
+        0.0,
+        4.0
+      ],
+      "to": [
+        14.6,
+        10.4,
+        13.6
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            1.2,
+            2.6
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1.2,
+            2.6
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "piano",
+      "from": [
+        -15.8,
+        10.4,
+        2.6
+      ],
+      "to": [
+        15.8,
+        11.4,
+        15.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2,
+            0.25
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            1.55,
+            0.25
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            2,
+            0.25
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1.55,
+            0.25
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2,
+            3.1
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2,
+            3.1
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "telo",
+      "from": [
+        -15.8,
+        0.8,
+        2.4
+      ],
+      "to": [
+        15.8,
+        11.0,
+        2.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            16,
+            12
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            16,
+            12
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "telo_est",
+      "from": [
+        15.8,
+        0.8,
+        2.4
+      ],
+      "to": [
+        15.8,
+        11.0,
+        13.0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            10.5,
+            8,
+            16,
+            12
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            8,
+            16,
+            12
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "pile",
+      "from": [
+        -15.2,
+        11.4,
+        3.0
+      ],
+      "to": [
+        15.2,
+        12.8,
+        9.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            13.3333,
+            16,
+            14.3333
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            13.3333,
+            16,
+            14.3333
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            13.3333,
+            16,
+            14.3333
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            13.3333,
+            16,
+            14.3333
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            13.3333,
+            16,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}
