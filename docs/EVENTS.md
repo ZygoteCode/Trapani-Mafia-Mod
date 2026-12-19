@@ -197,3 +197,9 @@ Sotto tre schede della Memoria, «La cronologia giudiziaria»: per Gian Giacomo 
 
 Ogni sera dalle 17:30 alle 20 un anziano in pensione del centro storico (tra i 70 e gli 85 anni, sempre lo stesso) va a sedersi al Bastione Conca, sulle Mura di Tramontana (`Leggende`). A chi gli chiede «Mi racconta una leggenda di Trapani?» racconta una delle cinque storie: la falce di Cerere caduta in mare che fece la città (Drepanon), i buoi che non vollero più muovere la Madonna di Trapani dai Carmelitani, Erice figlio di Venere e la lotta con Ercole, le «donne di fora» (le belle signore che di notte portano fortuna alle case pulite), la sentinella che le notti di tramontana chiama ancora l'ora. Folklore raccontato con garbo, battute da rivedere con un parlante.
 
+## Il torneo dei rioni (v0.11.0, fase 16)
+
+Il giorno 20 di ogni ciclo, dalle 15:30 alle 19, quattro quartieri (scelti per ciclo tra gli undici della città) giocano sul campo più grande della mappa (`Torneo`): un ragazzo o una ragazza su quattro tra i 14 e i 24 anni di quei quartieri scende in campo, la sua squadra nella sua metà, e un vicino su venticinque guarda dai bordi. La mattina la Gazzetta annuncia il torneo; la sera il telefono dà il risultato (due semifinali e la finale, decise dal ciclo). Si gioca per il quartiere: niente soldi, niente scommesse.
+
+La **palestra popolare** è un uso nuovo dei beni confiscati (`CasaComune`, `CivicFeature.CALL_USES`): aperta dalle 17 alle 21 dal lunedì al sabato, arredata come una palestra, seguita da pensionati in forma, studenti e disoccupati; per `Giovani` conta tra i servizi che abbassano il rischio di reclutamento nel quartiere.
+

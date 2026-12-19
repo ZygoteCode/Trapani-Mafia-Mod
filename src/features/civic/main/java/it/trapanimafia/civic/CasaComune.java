@@ -42,6 +42,8 @@ final class CasaComune {
 		CENTRO_ANZIANI(Trade.ANZIANI, 65, 99, 10, Activity.BAR, new Orario(9, 12, 6), new Orario(16, 19.2, 6)),
 		ANTIRACKET(Trade.ANTIRACKET, 30, 70, 2, Activity.BAR, new Orario(9, 13, 4), new Orario(16, 19, 4)),
 		COOPERATIVA(Trade.COOPERATIVA, 25, 75, 3, Activity.MARKET, new Orario(8.5, 13, 5), new Orario(16, 19.5, 5)),
+		/** The people's gym (phase 16 [NC-93]): boxing and gymnastics for the young of the quarter, in the evening, for a few euros a month. */
+		PALESTRA(Trade.GYM, 14, 60, 12, Activity.BAR, new Orario(17, 21, 5)),
 		/** A post of the municipal police in what the organisation owned: those who come are who has something to report. */
 		PRESIDIO(Trade.POLICE, 18, 90, 2, Activity.BAR, new Orario(8, 20, 6));
 
@@ -83,6 +85,9 @@ final class CasaComune {
 				case ANTIRACKET -> r.profession() == Profession.PENSIONATO && age < 74;
 				case COOPERATIVA -> r.profession() == Profession.DISOCCUPATO; // it is work, with a contract
 				case PRESIDIO -> r.profession() == Profession.VIGILE;
+				// who trains the young for nothing: a fit pensioner, a student of sport, someone without work
+				case PALESTRA -> r.profession() == Profession.PENSIONATO && age < 68 || r.profession() == Profession.DISOCCUPATO && age < 50
+						|| r.profession() == Profession.STUDENTE && age >= 20;
 			};
 		}
 	}

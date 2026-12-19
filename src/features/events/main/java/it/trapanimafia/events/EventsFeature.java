@@ -101,6 +101,7 @@ public final class EventsFeature implements ModInitializer {
 		Movida.register();
 		Favori.register();
 		Leggende.register();
+		Torneo.register();
 		it.trapanimafia.dialogue.DialogueOptions.register(new Rioni());
 		SceneOptions.register();
 		NewsDesk.addSpecial(day -> switch (it.trapanimafia.core.CityWeather.of(day)) {

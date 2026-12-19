@@ -51,7 +51,7 @@ final class Giovani implements DialogueOptions.Provider {
 	static final double PROJECT_FROM = 9.5, PROJECT_TO = 12.5;
 	static final int CLASS_SIZE = 12, FULL = 10;
 	/** The uses of a confiscated building that are a service for the young. */
-	static final List<String> SERVICES = List.of("doposcuola", "biblioteca", "centro_giovanile");
+	static final List<String> SERVICES = List.of("doposcuola", "biblioteca", "centro_giovanile", "palestra");
 
 	/** The register: who took part in the project (1, or 2 with a player's help), the last recruit and where. */
 	record Data(Map<String, Integer> memory, long recruited, String quarter) {
