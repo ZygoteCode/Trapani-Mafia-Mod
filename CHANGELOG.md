@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **La filiera del pesce**: con il fermo o il maestrale le barche restano in porto, e il pesce fresco in pescheria finisce.
 - **L'uscita da scuola**: la campanella delle 8:30 e dell'una, i genitori davanti al portone.
 - **Il Drepanum Basket**: la squadra inventata della città, il risultato della domenica sulla Gazzetta del lunedì.
 - **Il prezzo dell'amicizia**: l'amico che chiede cinquanta euro fino a sabato.

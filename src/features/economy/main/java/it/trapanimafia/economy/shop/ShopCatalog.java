@@ -102,6 +102,14 @@ public final class ShopCatalog {
 	private ShopCatalog() {
 	}
 
+	/** The fish that comes from the boats of the morning. */
+	static final java.util.Set<String> FRESH_FISH = java.util.Set.of("minecraft:cod", "minecraft:salmon", "trapani_mafia:sgombro", "minecraft:tropical_fish");
+
+	/** Whether the boats brought nothing in on a day: the fishing stop for the cost of fuel, or the maestrale that keeps them in port. */
+	public static boolean noCatch(long day) {
+		return it.trapanimafia.world.live.Marineria.stopped(day) || it.trapanimafia.core.CityWeather.of(day) == it.trapanimafia.core.CityWeather.Wind.MAESTRALE;
+	}
+
 	public static List<Offer> offers(PoiKind kind) {
 		return OFFERS.getOrDefault(kind, List.of());
 	}
@@ -152,6 +160,12 @@ public final class ShopCatalog {
 				}
 				if (kind == PoiKind.PASTRY && (it.trapanimafia.core.DailyEvents.christmas(day) || cycle == 25)) {
 					out.add(new Offer("trapani_mafia:buccellato", 1200, 6));
+				}
+			}
+			case FISHMONGER, MARKETPLACE -> {
+				// the chain of the fish (phase 16 [NC-46]): when the boats stay ashore — the fuel stop, the maestrale — there is no fresh fish to sell
+				if (noCatch(day)) {
+					out.replaceAll(o -> FRESH_FISH.contains(o.itemId()) ? new Offer(o.itemId(), o.priceCents(), 0) : o);
 				}
 			}
 			default -> {
