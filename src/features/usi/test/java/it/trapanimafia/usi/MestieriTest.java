@@ -23,6 +23,7 @@ class MestieriTest {
 			assertTrue(masters.add(m.master()), "one trade per master: " + m.id());
 			assertEquals(m.grades().size() - 1, m.shifts().length, m.id() + ": a threshold for every grade after the first");
 			assertEquals(m.grades().size(), m.pay().length, m.id() + ": a pay for every grade");
+			assertTrue(!m.gestures().isEmpty(), m.id() + ": the furniture of the gestures");
 		}
 		Mestieri.Mestiere baker = Mestieri.of(Profession.PANETTIERE);
 		assertNotNull(baker);

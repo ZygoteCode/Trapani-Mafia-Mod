@@ -44,7 +44,7 @@ final class Mestieri implements DialogueOptions.Provider {
 	static final int STAY = 14, LEAVE = 30;
 
 	/** A trade of the catalogue. */
-	record Mestiere(String id, Profession master, List<String> grades, int[] shifts, long[] pay, String tool) {
+	record Mestiere(String id, Profession master, List<String> grades, int[] shifts, long[] pay, String tool, List<String> gestures) {
 		/** The grade after so many shifts. */
 		int grade(int done) {
 			int g = 0;
@@ -74,8 +74,28 @@ final class Mestieri implements DialogueOptions.Provider {
 	private static final Map<UUID, Turno> SHIFTS = new ConcurrentHashMap<>();
 	private static final Map<UUID, Long> WORKED = new ConcurrentHashMap<>();
 
+	/** How much of a shift a gesture of the trade is worth: six minutes of the game. */
+	static final int GESTURE_TICKS = 100;
+	private static final Map<UUID, Long> LAST_GESTURE = new ConcurrentHashMap<>();
+
 	static void register() {
 		DialogueOptions.register(new Mestieri());
+		// the physical work, gesture by gesture (phase 16): using the furniture of the trade at the shop during the shift moves the shift on
+		net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
+			Turno t = player instanceof ServerPlayer sp ? SHIFTS.get(sp.getUUID()) : null;
+			Mestiere m = t == null ? null : byId(t.trade);
+			if (m == null || level.isClientSide() || Math.hypot(player.getX() - t.x, player.getZ() - t.z) > STAY) {
+				return net.minecraft.world.InteractionResult.PASS;
+			}
+			String piece = BuiltInRegistries.BLOCK.getKey(level.getBlockState(hit.getBlockPos()).getBlock()).getPath();
+			long now = level.getGameTime();
+			if (m.gestures().stream().anyMatch(piece::startsWith) && now - LAST_GESTURE.getOrDefault(player.getUUID(), Long.MIN_VALUE / 2) >= 40) {
+				LAST_GESTURE.put(player.getUUID(), now);
+				t.ticks += GESTURE_TICKS;
+				((ServerPlayer) player).sendOverlayMessage(Component.translatable("trapani_mafia.mestieri.gesto").withStyle(ChatFormatting.AQUA));
+			}
+			return net.minecraft.world.InteractionResult.PASS;
+		});
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			if (server.getTickCount() % 20 == 11 && !SHIFTS.isEmpty()) {
 				tick(server);
@@ -92,7 +112,12 @@ final class Mestieri implements DialogueOptions.Provider {
 				o.getAsJsonArray("gradi").forEach(g -> grades.add(g.getAsString()));
 				int[] shifts = o.getAsJsonArray("turni").asList().stream().mapToInt(JsonElement::getAsInt).toArray();
 				long[] pay = o.getAsJsonArray("paga").asList().stream().mapToLong(JsonElement::getAsLong).toArray();
-				out.add(new Mestiere(o.get("id").getAsString(), Profession.valueOf(o.get("mastro").getAsString()), List.copyOf(grades), shifts, pay, o.get("attrezzo").getAsString()));
+				List<String> gestures = new ArrayList<>();
+				if (o.has("gesti")) {
+					o.getAsJsonArray("gesti").forEach(g -> gestures.add(g.getAsString()));
+				}
+				out.add(new Mestiere(o.get("id").getAsString(), Profession.valueOf(o.get("mastro").getAsString()), List.copyOf(grades), shifts, pay,
+						o.get("attrezzo").getAsString(), List.copyOf(gestures)));
 			}
 		} catch (Exception e) {
 			it.trapanimafia.TrapaniMafiaMod.LOGGER.warn("Catalogo dei mestieri non leggibile", e);
