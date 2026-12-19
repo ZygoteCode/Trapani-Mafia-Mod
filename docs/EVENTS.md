@@ -213,3 +213,7 @@ La **palestra popolare** è un uso nuovo dei beni confiscati (`CasaComune`, `Civ
 
 `/trapani ordina <piatto>` (`Consegne`): quattro arancine (€ 10), due pani cunzati (€ 12), le busiate al pesto (€ 14) o tre cannoli (€ 9), consegna compresa, dalle 11 alle 21:30. Si paga subito; uno dei sei fattorini della città (giovani tra i 18 e i 30 anni senza altro lavoro) si mette in cammino verso il giocatore e lo segue dove va; a meno di tre blocchi gli consegna l'ordine. Se in due ore non lo trova, i soldi tornano indietro.
 
+## Le prenotazioni (v0.11.0, fase 16)
+
+A un ristoratore si può chiedere, prima delle otto di sera, «Mi tiene un tavolo per stasera alle nove?» (`Prenotazioni`). Chi arriva a meno di dieci blocchi dal ristorante tra le 20:45 e le 21:30 cena: il cùscusu di pesce e il conto di € 25 (o «pagherai la prossima volta», se non ha i soldi), e il padrone gli vuole un po' più bene. Chi non viene trova il tavolo rimasto vuoto: la casa se ne ricorda (fiducia −5, il ricordo «tavolo vuoto»).
+

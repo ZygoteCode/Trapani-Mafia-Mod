@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **Le prenotazioni**: un tavolo per le nove chiesto al ristoratore; chi arriva cena, chi non viene viene ricordato.
 - **Tele Drepano**: la TV locale inventata nel telefono, con il palinsesto del giorno e il telegiornale.
 - **La fotocamera**: foto con via, ora e persone inquadrate; per chi indaga, la foto della scena rivela l'indizio che c'è. Il taccuino in libreria.
 - **Consegne a domicilio**: `/trapani ordina`, e un fattorino porta a piedi arancine, pane cunzato, busiate o cannoli dove sei.
