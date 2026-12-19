@@ -187,6 +187,8 @@ final class Processo {
 				case AVVISO -> {
 					// the notice of the end of the investigation: the lawyer files a brief, who has none is heard if they ask
 					tell(p, d.lawyer() ? "avviso_memoria" : "avviso", when(d.start(), Fase.GUP) - day);
+					// and the paper by hand, from the court clerk (phase 16)
+					Notifica.send(p, "avviso_415bis", when(d.start(), Fase.GUP) - day);
 					save(p, (d.lawyer() ? d.defended() : d).next());
 				}
 				case GUP, DIBATTIMENTO_1, DIBATTIMENTO_2 -> hearing(p, d, f, day, hour);

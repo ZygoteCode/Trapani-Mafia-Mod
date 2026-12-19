@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **Atti notificati a mano**: l'avviso del processo lo porta a piedi un cancelliere; altrimenti compiuta giacenza.
 - **Il diario**: l'app che racconta lo stato del gioco del giocatore (famiglia, stima, parola data, misure, debiti, movimenti).
 - **Accessibilità**: `accessibility.reduceEffects` per meno effetti sullo schermo (niente coriandoli, scirocco leggero).
 - **Le leggende alle Mura e i souvenir onesti**: il cantastorie del Bastione Conca la sera; il ciondolo di corallo tra i souvenir, mai la mafia come ricordo.

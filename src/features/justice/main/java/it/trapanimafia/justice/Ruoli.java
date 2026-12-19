@@ -125,6 +125,11 @@ final class Ruoli {
 		return roles;
 	}
 
+	/** The residents who hold a role (e.g. "cancelliere"), in a fixed order. */
+	static java.util.List<UUID> with(String role) {
+		return roles().entrySet().stream().filter(e -> role.equals(e.getValue())).map(Map.Entry::getKey).sorted().toList();
+	}
+
 	private static Poi prison;
 	private static Object prisonOf;
 

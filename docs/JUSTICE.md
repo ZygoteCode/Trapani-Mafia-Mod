@@ -178,3 +178,5 @@ In ogni cella della sezione di gioco della Casa circondariale ci sono un **leggi
 
 **Posto di blocco** (`PostoDiBlocco`): il martedì e il sabato dalle 21 a mezzanotte due carabinieri stanno su una via d'accesso (Via Giovanbattista Fardella o Viale Regina Margherita, a settimane alterne). Chi passa entro sette blocchi guidando un mezzo viene controllato una volta a sera: tutto in regola, «buona serata, e piano»; chi è ricercato scende dal mezzo e viene fermato.
 
+**Notifica a mano** (`Notifica`): all'avviso di conclusione delle indagini del processo lungo, oltre al messaggio sul telefono, un cancelliere del Tribunale (il ruolo di `Ruoli`) si mette in cammino verso il giocatore, inseguendolo dove va; a meno di tre blocchi gli consegna la carta (Procura della Repubblica presso il Tribunale di Trapani, gli atti depositati, l'udienza preliminare tra N giorni, «notificato a mano da…»). Se in un'ora e mezza non lo trova, la carta arriva lo stesso «per compiuta giacenza».
+
