@@ -31,6 +31,8 @@ import java.util.UUID;
  * clues in real places, an investigation board, an arrest or an article. See docs/JUSTICE.md.
  */
 public final class InvestigationFeature implements ModInitializer {
+	/** The camera and its photos (see {@link FotocameraItem}). */
+	public static net.minecraft.world.item.Item FOTOCAMERA, FOTO;
 	/** The imaginary fugitive and the bosses under the 41-bis (see {@link Latitanza}). */
 	static final AttachmentType<Latitanza.Data> LATITANZA = AttachmentRegistry.create(TrapaniIds.id("latitanza"),
 			b -> b.persistent(Latitanza.Data.CODEC));
@@ -61,6 +63,17 @@ public final class InvestigationFeature implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		FOTOCAMERA = it.trapanimafia.core.TrapaniItems.register("fotocamera", FotocameraItem::new, new net.minecraft.world.item.Item.Properties().stacksTo(1));
+		FOTO = it.trapanimafia.core.TrapaniItems.register("foto", net.minecraft.world.item.Item::new, new net.minecraft.world.item.Item.Properties().stacksTo(16));
+		// who investigates starts with a camera in the bag
+		it.trapanimafia.core.TrapaniEvents.ROLE_CHOSEN.register((player, role, faction) -> {
+			if ("giornalista".equals(role) || "forze_ordine".equals(role)) {
+				net.minecraft.world.item.ItemStack camera = new net.minecraft.world.item.ItemStack(FOTOCAMERA);
+				if (!player.getInventory().add(camera)) {
+					player.drop(camera, false, net.minecraft.util.Prediction.SERVER_ONLY);
+				}
+			}
+		});
 		PayloadTypeRegistry.serverboundPlay().register(Accuse.TYPE, Accuse.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(Accuse.TYPE,
 				(payload, context) -> InvestigationService.accuse(context.player(), payload.caseId(), payload.suspectId()));

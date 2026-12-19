@@ -182,3 +182,7 @@ In ogni cella della sezione di gioco della Casa circondariale ci sono un **leggi
 
 **Centrale operativa** (`Centrale`): ogni reato che i testimoni segnalano (l'evento `CRIME_COMMITTED`) arriva sul telefono dei giocatori delle forze dell'ordine in città (non a chi l'ha commesso), con il tipo, la via e i metri di distanza. Il caposquadra di turno è chi ha la migliore reputazione con la giustizia: a lui la centrale dice quanti colleghi aspettano; agli altri «vai» per i reati lievi, «aspetta il caposquadra, nessuno entra da solo» per quelli gravi (gravità 5 o più).
 
+## La fotocamera e il taccuino (v0.11.0, fase 16)
+
+La **fotocamera** (`FotocameraItem`, € 120 nei negozi di elettronica; giornalisti e forze dell'ordine la ricevono alla scelta del ruolo) scatta con il tasto destro, una foto ogni due secondi: la **fotografia** che esce porta scritti la via (o «in campagna»), il giorno e l'ora, e fino a tre persone che si vedono nell'inquadratura. Per chi indaga (forze dell'ordine e giornalisti) la foto scattata a meno di dieci blocchi da un indizio non ancora trovato del proprio caso lo rivela, come se lo si fosse trovato a mano. Il **taccuino** è il libro con penna di Minecraft, in vendita in libreria a € 6.
+

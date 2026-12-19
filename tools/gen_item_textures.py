@@ -670,7 +670,36 @@ def ciondolo_corallo():
     return s
 
 
+def fotocamera():
+    """The camera of the journalists and the investigators (phase 16): a compact body, the lens, the flash, the strap."""
+    s = Sprite(61)
+    s.rect(2, 5, 13, 12, (52, 54, 60))          # body
+    s.rect(2, 5, 13, 6, (72, 74, 82))           # top plate
+    s.rect(3, 4, 5, 4, (40, 42, 48))            # shutter
+    s.rect(10, 4, 12, 4, (210, 214, 220))       # flash
+    s.ellipse(8, 9, 3.2, 3.2, (30, 32, 38), shade=False)   # lens ring
+    s.ellipse(8, 9, 2.2, 2.2, (70, 110, 150))   # glass
+    s.px(7, 8, (200, 230, 250))                 # glint
+    s.rect(1, 7, 1, 10, (120, 80, 50))          # strap
+    s.rect(14, 7, 14, 10, (120, 80, 50))
+    s.outline((16, 18, 22))
+    return s
+
+
+def foto():
+    """A printed photo: white border, a view of the sea and a house."""
+    s = Sprite(62)
+    s.rect(2, 3, 13, 13, (246, 244, 236))
+    for y in range(4, 13):
+        c = (110, 170, 220) if y < 8 else (220, 200, 160) if y < 10 else (60, 110, 160)
+        s.rect(3, y, 12, y, c)
+    s.rect(5, 7, 8, 9, (236, 220, 190)); s.px(6, 6, (180, 100, 70)); s.px(7, 6, (180, 100, 70))
+    s.outline((60, 56, 50))
+    return s
+
+
 ITEMS = {
+    "investigation": {"fotocamera": fotocamera, "foto": foto},
     "phone": {"telefono": telefono},
     "missions": {"pizzino": pizzino, "pacco": pacco},
     "vehicles": {"chiavi_motorino": chiavi((200, 54, 46)), "chiavi_utilitaria": chiavi((46, 95, 168)),
