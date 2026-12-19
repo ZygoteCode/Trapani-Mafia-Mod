@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Cultura siciliana (fase 11)
+- **La bottega del corallaro**: il maestro, la storia del corallo di Trapani, il minigioco del retroincastro e il ciondolo di corallo.
 - **A cena di San Giuseppe**: la missione del 19 marzo con la questua, l'alloro sulla porta e il pranzo dei tre santi.
 - **Il lutto con il cunsolo**: una volta a ciclo si spegne la persona più anziana con una famiglia; manifesti funebri sui muri, funerale con la campana, tre giorni di lutto, il cunsolo e le condoglianze.
 - **Il vossìa, i gesti, i proverbi**: il saluto di rispetto agli anziani, il nzù e la mano a carciofo per il giocatore, le auto che salutano con due colpetti di clacson davanti ai bar, il proverbio giusto per il momento.

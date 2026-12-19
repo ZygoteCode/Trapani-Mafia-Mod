@@ -86,3 +86,10 @@ Vedi [CIVIC.md](CIVIC.md): quando il progetto apre, `Restituiti` (world/live) ta
 ## Anteprime
 
 `tools/gen_biliardo.py`, `gen_mafaradda.py`, `gen_quaderno.py` e `gen_avvisi.py` disegnano le schermate. Le stanze restituite si vedono senza il gioco con `TRAPANI_BENI="x,z,BIBLIOTECA;…"` davanti a `CityPreviewTest` (la colonna della porta), poi `tools/preview_citta.py <nome> 0 <quota>`; i posti a sedere escono in `build/anteprime-citta/bene_<x>_<z>.txt`.
+
+## La bottega del corallaro e il retroincastro (v0.11.0, fase 11)
+
+Nel centro storico, al piano terra di una casa senza attività sulla mappa, c'è la **Bottega del Corallo** (`OurPlaces`): un artigiano della città ci lavora dal lunedì al sabato, dalle 9:30 alle 13 e dalle 16:30 alle 19:30. Racconta il corallo di Trapani (i maestri corallari del Seicento, i capolavori al Museo Pepoli, il *retroincastro*, i banchi davanti a Trapani finiti da tempo), vende il **ramo di corallo** (€ 25) e la **lamina di rame dorato** (€ 10) e, a chi ha l'uno e l'altra, lascia provare il **retroincastro** al suo banco (`Bottega`, `RetroincastroScreen`).
+
+Il minigioco: una lamina dorata con sette fori a fiore, ognuno della sua misura (la stessa per il client e per il server, dal seme del banco). Tenendo premuto il tasto sinistro (o lo spazio) si lima la perla di corallo; lasciando, la si prova nel foro da dietro: se è ancora troppo grande non entra e si continua a limare; se è troppo piccola balla e si perde, e se ne prende un'altra dal ramo (due di scorta). Alla fine il ciondolo di corallo esce **a regola d'arte** (tutte e sette le perle a pressione), **un bel lavoro**, **un po' storto ma tuo**, oppure, con troppe perle perse, niente (`Retroincastro`).
+

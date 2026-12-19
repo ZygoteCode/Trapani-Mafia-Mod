@@ -120,7 +120,7 @@ Napulicraft analizzato (architettura, API 26.4), versioni verificate (MC 26.4, L
 ✅ Missione «A Cena di San Giuseppe» (v0.11.0): al giorno 3 del ciclo, dalle 9 alle 12, una delle donne che hanno fatto voto (diciotto in città) chiede aiuto; la questua nel suo quartiere («San Giusippuzzu, ci dati nenti?», tre offerte), il ramo d'alloro appeso sulla sua porta (pezzo nuovo), il pranzo dei tre santi all'una con tre bambini del vicinato e il grido «Viva Gesù, Giuseppe e Maria!»; in cambio il pane benedetto e la gratitudine di una casa [7].
 ✅ Misteri più ricchi e sempre astratti: colpi di *ciaccula* per l'*aisata*, *vutata* della vara, rientro all'alba (v0.11.0, con la Settimana Santa della fase 9) [8].
 ✅ Memoria della tonnara nei racconti degli anziani pescatori (v0.5.0) [21].
-🟡 Mestieri: salinaro d'estate (v0.11.0, con le saline della fase 9) [9]; da fare la bottega del corallaro [20].
+✅ Mestieri: salinaro d'estate (v0.11.0, con le saline della fase 9) [9]; la bottega del corallaro (v0.11.0) nel centro storico, con il maestro che racconta il corallo di Trapani, vende il ramo di corallo e la lamina di rame dorato e lascia provare il *retroincastro* al suo banco: sette fori a fiore, ogni perla limata alla misura del suo foro e incastrata da dietro; il ciondolo esce come sono state le mani (tre oggetti nuovi con icona e modello in Blockbench) [20].
 ⏳ Feste di paese come gite, Cous Cous Fest, squadra granata di fantasia, folclore del vento [22, 23, 26, 27].
 
 ## Fase 12 — La provincia di Trapani ⏳ (richiesta del 14 dicembre 2026)

@@ -52,6 +52,11 @@ public final class UsiClient implements ClientModInitializer {
 				mc.gui.setScreen(new BiliardoScreen(view));
 			}
 		});
+		ClientPlayNetworking.registerGlobalReceiver(it.trapanimafia.usi.corallo.Bottega.Banco.TYPE, (bench, context) -> {
+			if (context.client().gui.screen() == null || !(context.client().gui.screen() instanceof RetroincastroScreen)) {
+				context.client().gui.setScreen(new RetroincastroScreen(bench));
+			}
+		});
 		ClientPlayNetworking.registerGlobalReceiver(Madia.TYPE, (view, context) -> {
 			var mc = context.client();
 			if (view.open() && mc.gui.screen() == null) {

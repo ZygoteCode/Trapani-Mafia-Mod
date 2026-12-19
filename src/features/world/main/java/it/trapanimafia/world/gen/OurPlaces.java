@@ -34,6 +34,8 @@ public final class OurPlaces {
 			new Wish(Trade.ANTIRACKET, "Sportello Antiracket", 120, 230),
 			// the neighbourhood radio of the game (phase 10 [12]), in the new town
 			new Wish(Trade.NEWSROOM, "Radio Tramontana", 760, 260),
+			// the workshop of the coral maker (phase 11 [20]), in the old town
+			new Wish(Trade.CRAFT, "Bottega del Corallo", -330, 140),
 			new Wish(Trade.CLUB, CLUB, -420, 150), new Wish(Trade.CLUB, CLUB, 40, 190), new Wish(Trade.CLUB, CLUB, 640, -160),
 			new Wish(Trade.CLUB, CLUB, 1500, -560), new Wish(Trade.CLUB, CLUB, 2650, -620), new Wish(Trade.CLUB, CLUB, 3825, 4120),
 			new Wish(Trade.CLUB, CLUB, 6530, -2095));

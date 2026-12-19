@@ -220,6 +220,41 @@ def buccellato():
     return t
 
 
+@thing("dritto")
+def corallo_grezzo():
+    """A branch of red coral, rough, its arms going up and apart."""
+    t = Thing("corallo_grezzo", 3151, 64)
+    coral = mottled("#C42E34", "#E85A54", "#9A2026", often=26)
+    t.box("tronco", (7.2, 1, 7.2), (1.6, 6, 1.6), coral)
+    for k, (x, y, a) in enumerate(((7.6, 6, -34), (8, 6.4, 30), (8.2, 9.4, -18), (7.6, 4, 52))):
+        t.box("ramo_%d" % k, (x - 0.6, y, 7.4), (1.2, 4.6 - k * 0.6, 1.2), coral, turn=(0, 0, a, (x, y, 8)))
+    return t
+
+
+@thing("dritto")
+def lamina_rame():
+    """The round plate of gilded copper with its seven holes, waiting for the coral."""
+    t = Thing("lamina_rame", 3152, 64)
+    gold = mottled("#D6AA42", "#F0CC6A", "#A87C24", often=20)
+    round_(t, "lamina", 8, 4, 8, 5.4, 0.6, gold)
+    for k, (x, z) in enumerate(((8, 8), (8, 5.2), (10.4, 6.6), (10.4, 9.4), (8, 10.8), (5.6, 9.4), (5.6, 6.6))):
+        t.box("foro_%d" % k, (x - 0.5, 4.62, z - 0.5), (1, 0.02, 1), plain("#3A2410"))
+    return t
+
+
+@thing("dritto")
+def ciondolo_corallo():
+    """The finished pendant: the gold flower with its seven beads of coral set from behind, the little ring, a red thread."""
+    t = Thing("ciondolo_corallo", 3153, 64)
+    gold = mottled("#D6AA42", "#F0CC6A", "#A87C24", often=20)
+    round_(t, "fiore", 8, 4, 8, 4.6, 0.8, gold)
+    for k, (x, z) in enumerate(((8, 8), (8, 5.6), (10.1, 6.8), (10.1, 9.2), (8, 10.4), (5.9, 9.2), (5.9, 6.8))):
+        ball(t, "perla_%d" % k, x, 5, z, 0.9, mottled("#D2353C", "#F06A62", often=30))
+    t.box("anello", (7.4, 4.2, 2.6), (1.2, 0.6, 1.2), plain("#C9A646"))
+    t.box("filo", (7.7, 4.3, 0.4), (0.6, 0.3, 2.4), plain("#B8282E"))
+    return t
+
+
 @thing("piatto")
 def caffe():
     t = Thing("caffe", 3106, 64)

@@ -631,6 +631,45 @@ def buccellato():
     return s
 
 
+def corallo_grezzo():
+    """A branch of red coral as it comes from the sea, rough and still unpolished."""
+    s = Sprite(51)
+    red = (196, 46, 52)
+    for (x0, y0, x1, y1) in ((7, 15, 7, 7), (7, 9, 4, 4), (7, 8, 10, 3), (9, 5, 12, 2), (5, 6, 3, 2), (7, 11, 11, 9)):
+        steps = max(abs(x1 - x0), abs(y1 - y0)) + 1
+        for k in range(steps):
+            x = round(x0 + (x1 - x0) * k / max(1, steps - 1))
+            y = round(y0 + (y1 - y0) * k / max(1, steps - 1))
+            s.px(x, y, red)
+            s.px(x + 1, y, mul(red, 0.82))
+    s.speckle((240, 110, 100), 8)
+    s.outline((80, 20, 24))
+    return s
+
+
+def lamina_rame():
+    """The plate of gilded copper with the seven holes where the coral will go, set from behind."""
+    s = Sprite(52)
+    s.ellipse(8, 8, 7, 7, (214, 170, 66))
+    for (cx, cy) in ((8, 8), (8, 4), (11, 6), (11, 10), (8, 12), (5, 10), (5, 6)):
+        s.px(cx, cy, (60, 36, 16))
+    s.outline((110, 76, 22))
+    return s
+
+
+def ciondolo_corallo():
+    """The pendant of the retroincastro: a flower of red coral in gold, its little ring on top."""
+    s = Sprite(53)
+    s.ellipse(8, 9.5, 6, 6, (218, 172, 70))
+    for (cx, cy) in ((8, 9), (8, 6), (10, 8), (10, 11), (8, 12), (6, 11), (6, 8)):
+        s.px(cx, cy, (206, 44, 50))
+    s.px(8, 9, (240, 110, 100))
+    for (x, y) in ((7, 2), (8, 2), (9, 2), (7, 3), (9, 3)):
+        s.px(x, y, (200, 160, 60))
+    s.outline((100, 60, 20))
+    return s
+
+
 ITEMS = {
     "phone": {"telefono": telefono},
     "missions": {"pizzino": pizzino, "pacco": pacco},
@@ -647,6 +686,7 @@ ITEMS = {
         "brioche": brioche, "cornetto": cornetto, "scursunera": scursunera, "pupo_zucchero": pupo_zucchero, "frutta_martorana": frutta_martorana, "buccellato": buccellato,
     },
     "economy": {"pupo": pupo, "strummula": strummula, "coffa": coffa, "pallone": pallone},
+    "usi": {"corallo_grezzo": corallo_grezzo, "lamina_rame": lamina_rame, "ciondolo_corallo": ciondolo_corallo},
 }
 
 
