@@ -72,7 +72,20 @@ public final class CivicClient implements ClientModInitializer {
 				y = wrap(g, font, net.minecraft.network.chat.Component.translatable("trapani_mafia.civic.app.none"), x, y, w, 0xFF6B7380);
 				y += 4;
 			}
+			boolean young = false;
 			for (CivicFeature.Call c : list) {
+				if (c.phase().equals("giovani")) {
+					if (!young) {
+						young = true;
+						y += 4;
+						y = wrap(g, font, net.minecraft.network.chat.Component.translatable("trapani_mafia.civic.app.giovani").withStyle(net.minecraft.ChatFormatting.BOLD), x, y, w, 0xFF20242B);
+					}
+					String[] t = c.tallies().split("/");
+					int colour = t[0].equals("alto") ? 0xFFA33A2B : t[0].equals("medio") ? 0xFF8C5A2B : 0xFF2E7D4F;
+					y = wrap(g, font, net.minecraft.network.chat.Component.translatable("trapani_mafia.civic.app.giovani_riga", net.minecraft.network.chat.Component.translatable(c.label()),
+							net.minecraft.network.chat.Component.translatable("trapani_mafia.civic.app.rischio." + t[0]), t.length > 1 ? t[1] : "0"), x, y, w, colour);
+					continue;
+				}
 				if (c.phase().equals("sostegno")) {
 					String[] t = c.tallies().split("/");
 					y += 4;

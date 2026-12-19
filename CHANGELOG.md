@@ -9,6 +9,7 @@
 - **L'impresa confiscata che resiste**: la Calcestruzzi Falce Nuova (inventata) sulla Strada Mazara-Erice perde ordini per un boicottaggio silenzioso; con cinque ordini in un ciclo (carichi comprati, muratori convinti, il Comune) gli ex dipendenti fondano la cooperativa e l'impianto passa al riciclo.
 - **L'inchiesta in tre puntate** per i giornalisti: atti pubblici e due conferme prima di pubblicare, querela temeraria, pubblicità ritirata, colleghi che rilanciano, e alla fine la Prefettura.
 - **Radio Tramontana**, la radio di quartiere: satira sui capi inventati con la contro-voce, il giocatore in diretta, i commercianti più coraggiosi per una settimana, l'antenna da riparare con la colletta.
+- **La scuola che fa memoria** e **il reclutamento**: la quinta del liceo visita un bene confiscato; le organizzazioni cercano giovani dove i servizi mancano; l'app «Comune» mostra il rischio quartiere per quartiere.
 - **Collaboratori di giustizia** con le regole del programma: verbale entro tre giorni, lontano dalle vecchie strade, niente nuovi reati; chi mente perde i benefici.
 
 ### Tutele dei contenuti (fase 10)

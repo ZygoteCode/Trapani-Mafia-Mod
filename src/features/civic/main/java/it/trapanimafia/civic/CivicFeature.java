@@ -58,6 +58,9 @@ public final class CivicFeature implements ModInitializer {
 	/** The register of the committee of free trade (see {@link Committee}). */
 	static final AttachmentType<Committee.Data> COMMITTEE = AttachmentRegistry.create(TrapaniIds.id("committee"),
 			b -> b.persistent(Committee.Data.CODEC));
+	/** The young: the memory project, the recruiting (see {@link Giovani}). */
+	static final AttachmentType<Giovani.Data> GIOVANI = AttachmentRegistry.create(TrapaniIds.id("giovani"),
+			b -> b.persistent(Giovani.Data.CODEC));
 	/** The register of the neighbourhood radio (see {@link Radio}). */
 	static final AttachmentType<Radio.Data> RADIO = AttachmentRegistry.create(TrapaniIds.id("radio"),
 			b -> b.persistent(Radio.Data.CODEC));
@@ -194,6 +197,15 @@ public final class CivicFeature implements ModInitializer {
 				open.add(new Call(-1, name, "libero", "", "", "", poi == null ? 0 : poi.blockX(), poi == null ? 0 : poi.blockZ()));
 			}
 		}
+		// the young and the organisations: where the services are few, the risk is high (phase 10 [15])
+		long today = RoutinePlanner.day(p.level().getOverworldClockTime());
+		java.util.Map<it.trapanimafia.residents.gen.Quartiere, Integer> services = Giovani.services(p.level().getServer(), today);
+		for (it.trapanimafia.residents.gen.Quartiere q : it.trapanimafia.residents.gen.Quartiere.values()) {
+			if (q.reach > 0) {
+				int n = services.getOrDefault(q, 0);
+				open.add(new Call(-3, q.key(), "giovani", Giovani.level(Giovani.risk(q, n)) + "/" + n, "", "", q.x, q.z));
+			}
+		}
 		return new Calls(open);
 	}
 
@@ -303,6 +315,7 @@ public final class CivicFeature implements ModInitializer {
 					Committee.stickers(city);
 					Impresa.tick(server);
 					Radio.tick(city);
+					Giovani.tick(server, RoutinePlanner.day(city.getOverworldClockTime()), RoutinePlanner.hour(city.getOverworldClockTime()));
 					Committee.takeSheetsDown(city);
 					Antiracket.tick(server);
 					Stickers.tick(server);
@@ -318,6 +331,7 @@ public final class CivicFeature implements ModInitializer {
 		Protezione.register();
 		Impresa.register();
 		Radio.register();
+		Giovani.register();
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(server -> running = server);
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(server -> running = null);
 		// a confiscated building that is now a post of the municipal police: the patrols come round sooner (docs/studi/MAFIA_E_ANTIMAFIA.md, 6.3)
