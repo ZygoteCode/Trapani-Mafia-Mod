@@ -66,3 +66,7 @@ Al primo ingresso in città il telefono ha già due numeri: **112 · Numero unic
 
 **Scambio dei numeri** (`Scambio`): `/trapani numero <giocatore>` a meno di sei blocchi; l'altro riceve «[Dai il numero]» e ha un minuto per accettare con un clic. Ognuno trova l'altro nei contatti («Giocatore · messaggi»): toccarlo apre la scrittura del messaggio, non una chiamata.
 
+## Il diario (v0.11.0, fase 16)
+
+L'app **Diario** (events client, `DiarioApp`) non salva niente: legge quello che il gioco sa già del giocatore (allegati sincronizzati al client) e lo racconta come una pagina. Il ruolo e la famiglia in città; la stima della città e della giustizia in parole (da «pessima» a «ottima»); le cose portate a termine e quelle andate storte (lo storico delle missioni); la parola data mantenuta e mancata (i favori); le condanne; la sorveglianza speciale con il suo ultimo giorno, il debito con il Fondo antiusura, la white list; i primi passi; gli ultimi cinque movimenti del portafoglio con la causale.
+

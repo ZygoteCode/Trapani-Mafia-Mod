@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **Il diario**: l'app che racconta lo stato del gioco del giocatore (famiglia, stima, parola data, misure, debiti, movimenti).
 - **Accessibilità**: `accessibility.reduceEffects` per meno effetti sullo schermo (niente coriandoli, scirocco leggero).
 - **Le leggende alle Mura e i souvenir onesti**: il cantastorie del Bastione Conca la sera; il ciondolo di corallo tra i souvenir, mai la mafia come ricordo.
 - **Le voci di quartiere**: un fatto visto da chi abita vicino passa di amico in amico, meno sicuro a ogni passaggio; «Che si dice in giro?».
