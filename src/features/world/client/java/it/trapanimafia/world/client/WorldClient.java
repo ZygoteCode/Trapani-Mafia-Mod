@@ -17,6 +17,7 @@ public final class WorldClient implements ClientModInitializer {
 		it.trapanimafia.world.client.mare.NaviRenderer.register();
 		it.trapanimafia.world.client.cielo.AereiRenderer.register();
 		it.trapanimafia.world.client.funivia.FuniviaRenderer.register();
+		TrombaRenderer.register();
 		it.trapanimafia.world.client.treno.TreniRenderer.register();
 		Paesaggio.register();
 		ClientPlayNetworking.registerGlobalReceiver(CalendarSync.Today.TYPE, (today, context) -> {

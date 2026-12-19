@@ -65,7 +65,13 @@ public final class Abitudini {
 			return feast;
 		}
 		Abitudine hands = m.doing() == Activity.WORK || m.doing() == Activity.FISHING ? work(m) : leisure(m);
-		return hands.with(head(m));
+		return hands.with(fan(m) ? SCIARPA_GRANATA : head(m));
+	}
+
+	/** Who goes to see the granata: on Sunday, outside the hot months, from lunch to the evening, one in four between twelve and sixty-five out and about. */
+	static boolean fan(Momento m) {
+		boolean out = m.doing() == Activity.PASSEGGIATA || m.doing() == Activity.BAR || m.doing() == Activity.VISIT || m.doing() == Activity.MARKET;
+		return m.sunday() && m.weather() != 'h' && m.hour() >= 12.5 && m.hour() < 19.5 && out && m.age() >= 12 && m.age() <= 65 && m.one(4) == 0;
 	}
 
 	/** The days of the calendar (phase 11): the masks of Carnival, the baskets and the flowers of the Dead, the laurel of who goes round for San Giuseppe. */

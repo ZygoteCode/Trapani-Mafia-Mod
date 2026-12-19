@@ -838,6 +838,29 @@ def ciaramedda():
     return t
 
 
+@thing
+def sciarpa_granata():
+    """The scarf of who goes to the stadium on Sunday: maroon with white bands, round the neck, the two ends with their fringe down the chest. No badge, no name."""
+    t = hat("sciarpa_granata", 2306, sheet=32)
+    maroon, white = hexc("#7A1E2C"), hexc("#F2EEE6")
+
+    def knit(side, i, j, w, h):
+        band = white if (i // 2 + j) % 5 == 0 and side not in ("up", "down") else maroon
+        return shade(band, 0.92 if (i + j) % 2 else 1.0)
+    t.box("davanti", (-4.8, -0.6, -4.9), (9.6, 1.8, 0.7), knit)
+    t.box("dietro", (-4.8, -0.6, 4.2), (9.6, 1.8, 0.7), knit)
+    t.box("sinistra", (-4.9, -0.6, -4.2), (0.7, 1.8, 8.4), knit)
+    t.box("destra", (4.2, -0.6, -4.2), (0.7, 1.8, 8.4), knit)
+
+    def end(side, i, j, w, h):
+        if j == h - 1:
+            return white if i % 2 == 0 else None  # the fringe
+        return white if (j // 2) % 3 == 1 else maroon
+    t.box("capo_1", (-2.9, -7.2, -5.3), (1.8, 6.8, 0.5), end, turn=(0, 0, 6, (-2, -0.4, -5)))
+    t.box("capo_2", (0.9, -6.4, -5.2), (1.8, 6, 0.5), end, turn=(0, 0, -4, (1.8, -0.4, -5)))
+    return t
+
+
 UPRIGHT = ((0, 0, 0), (0, 3, 1), 0.55)  # stands on from the hand, as a flat thing does
 
 
@@ -848,7 +871,7 @@ def hanging(high, size, forward=0.0):
 
 ON_HEAD = display(gui={"rotation": [24, 214, 0], "translation": [0, -2.5, 0], "scale": [0.85, 0.85, 0.85]}, head={"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]})
 WORN = ("cappello_paglia", "berretto_vigile", "berretto_carabiniere", "berretto_polizia", "berretto_finanza", "berretto_marina", "berretto_banda", "cappello_capitano", "elmetto_cantiere", "berretto_lana", "cappello_viaggio", "cappellino_rosso",
-        "cappellino_blu", "cuffie_antirumore", "cuffie_musica", "maschera")
+        "cappellino_blu", "cuffie_antirumore", "cuffie_musica", "maschera", "sciarpa_granata")
 LYING = (90, 0, 0)  # what one carries flat: its top looks up while the arm hangs
 DISPLAY = {
     **{name: ON_HEAD for name in WORN},

@@ -83,7 +83,8 @@ public final class Paesaggio {
 				}
 			}
 		}
-		boolean match = CityCalendar.weekday(day) == 6 && hour >= 15 && hour < 16.9 && !DailyEvents.summer(day);
+		// the curva sings when the granata play at home
+		boolean match = it.trapanimafia.core.Granata.matchDay(day) && it.trapanimafia.core.Granata.of(day).home() && hour >= 15 && hour < 16.9;
 		if (match && tick % 300 == 17 && Math.hypot(STADIUM_X - me.getX(), STADIUM_Z - me.getZ()) < 380) {
 			level.playLocalSound(STADIUM_X, me.getY() + 6, STADIUM_Z, STADIUM, SoundSource.AMBIENT, 1.4f, 1f, false);
 		}

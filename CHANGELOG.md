@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Cultura siciliana (fase 11)
+- **La Granata Falce**: la squadra di fantasia gioca la domenica, i cori in casa, il risultato al fischio finale, la sciarpa dei tifosi. **La tromba marina** al largo delle mura, che il vecchio pescatore «taglia».
 - **Le feste di paese come gite**: il pullman per San Vito, Castellammare, Mazara di notte, il presepe vivente di Custonaci; il Cous Cous Fest con la gara del cùscusu; cinque cartoline nuove dipinte per il gioco.
 - **La bottega del corallaro**: il maestro, la storia del corallo di Trapani, il minigioco del retroincastro e il ciondolo di corallo.
 - **A cena di San Giuseppe**: la missione del 19 marzo con la questua, l'alloro sulla porta e il pranzo dei tre santi.
