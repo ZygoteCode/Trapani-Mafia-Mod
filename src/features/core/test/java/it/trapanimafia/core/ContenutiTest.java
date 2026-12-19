@@ -28,7 +28,7 @@ class ContenutiTest {
 		try (Stream<Path> all = Files.walk(Path.of("src", "features"))) {
 			all.filter(p -> p.toString().endsWith(".json") && (p.toString().contains("lang") || p.toString().contains("dialogue")
 					// the pages of the province (phase 12): documentary, with sources, and still without the names of the bosses
-					|| p.getFileName().toString().startsWith("provincia_"))).forEach(out::add);
+					|| p.getFileName().toString().startsWith("provincia_") || p.getFileName().toString().equals("cronologie.json"))).forEach(out::add);
 		}
 		return out;
 	}
@@ -51,7 +51,7 @@ class ContenutiTest {
 	void noRitesNoWeaponsNoDrugs() throws IOException {
 		List<String> found = new ArrayList<>();
 		for (Path p : texts()) {
-			if (p.getFileName().toString().startsWith("provincia_")) {
+			if (p.getFileName().toString().startsWith("provincia_") || p.getFileName().toString().equals("cronologie.json")) {
 				continue; // documentary pages with sources may quote the name of the organisation, as in the slogans of the marches against it
 			}
 			String text = Files.readString(p, StandardCharsets.UTF_8).toLowerCase(Locale.ROOT);
