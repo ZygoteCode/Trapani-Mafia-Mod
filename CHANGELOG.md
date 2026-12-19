@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **Siciliano con l'inglese accanto**: `sicilian.besideLanguage` sceglie italiano o inglese accanto al siciliano; le controparti del registro e «Negozio» tradotti per chi legge.
 - **Il bilancio del Comune**: nell'app Comune le entrate e le uscite del mese, ricavate dal mondo, e il saldo.
 - **Il casco**: in motorino senza casco davanti a un agente, prima un avviso e poi la multa.
 - **Lo scambio sicuro**: `/trapani vendi <giocatore> <euro>` con la cosa in mano; soldi e cosa si spostano insieme.

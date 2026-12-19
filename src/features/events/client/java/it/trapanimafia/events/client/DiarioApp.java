@@ -100,7 +100,7 @@ final class DiarioApp implements PhoneApps.App {
 			List<Wallet.Transaction> ledger = wallet.ledger();
 			for (int i = ledger.size() - 1; i >= Math.max(0, ledger.size() - 5); i--) {
 				Wallet.Transaction t = ledger.get(i);
-				Component what = Component.translatable(t.reason(), t.counterparty());
+				Component what = Component.translatable(t.reason(), t.counterparty().startsWith("trapani_mafia.") ? Component.translatable(t.counterparty()) : t.counterparty());
 				String amount = (t.amount() >= 0 ? "+" : "−") + Money.format(Math.abs(t.amount()));
 				g.text(font, amount, x + w - font.width(amount), y, t.amount() >= 0 ? 0xFF2E7D4F : 0xFFA0522D, false);
 				y = line(g, font, what, x, y, w - font.width(amount) - 6, GREY);

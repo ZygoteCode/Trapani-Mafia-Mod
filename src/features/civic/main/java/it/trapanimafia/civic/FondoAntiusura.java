@@ -89,7 +89,7 @@ final class FondoAntiusura {
 			return;
 		}
 		FactionsFeature.setProfile(p, owing(profile, LOAN));
-		EconomyService.earn(p, LOAN, true, "trapani_mafia.ledger.fondo", "Fondo antiusura");
+		EconomyService.earn(p, LOAN, true, "trapani_mafia.ledger.fondo", "trapani_mafia.controparte.fondo");
 		p.sendSystemMessage(Component.translatable("trapani_mafia.fondo.concesso", Money.format(LOAN), Money.format(INSTALMENT)).withStyle(ChatFormatting.GREEN));
 	}
 
@@ -103,7 +103,7 @@ final class FondoAntiusura {
 			}
 			PAID.put(p.getUUID(), day);
 			long rata = instalment(owed);
-			if (EconomyService.wallet(p).total() < rata * 2 || !EconomyService.pay(p, rata, "trapani_mafia.ledger.rata_fondo", "Fondo antiusura")) {
+			if (EconomyService.wallet(p).total() < rata * 2 || !EconomyService.pay(p, rata, "trapani_mafia.ledger.rata_fondo", "trapani_mafia.controparte.fondo")) {
 				continue; // a morning without money enough: the fund waits, without interest
 			}
 			FactionsFeature.setProfile(p, owing(profile, owed - rata));

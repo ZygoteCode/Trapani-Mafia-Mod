@@ -107,17 +107,26 @@ public final class Talianu {
 
 	/** True when the text, in Sicilian, is not the same as in Italian. */
 	public static boolean differs(Component text) {
-		return !ModLang.text(ModLang.SICILIAN, text).equals(ModLang.text(ModLang.ITALIAN, text));
+		return !ModLang.text(ModLang.SICILIAN, text).equals(ModLang.text(second(), text));
 	}
 
 	/** The Italian of a text of the mod. */
 	public static MutableComponent italian(Component text) {
-		return Component.literal(ModLang.text(ModLang.ITALIAN, text));
+		return Component.literal(ModLang.text(second(), text));
 	}
 
 	/** «N talianu: ...», for hovers and tooltips. */
+	/** The language beside the Sicilian: Italian, or English for who asked for it in the configuration (phase 17). */
+	public static String second() {
+		return english() ? "en_us" : ModLang.ITALIAN;
+	}
+
+	private static boolean english() {
+		return "en_us".equals(TrapaniConfig.get().sicilian.besideLanguage);
+	}
+
 	public static Component tooltip(Component text) {
-		return Component.translatable("trapani_mafia.talianu.hover", ModLang.text(ModLang.ITALIAN, text)).withStyle(ChatFormatting.GRAY);
+		return Component.translatable(english() ? "trapani_mafia.talianu.hover_en" : "trapani_mafia.talianu.hover", ModLang.text(second(), text)).withStyle(ChatFormatting.GRAY);
 	}
 
 	/** Gives a button (or any widget) the Italian of its label as tooltip, with the Sicilian language. @return the widget */
@@ -243,7 +252,7 @@ public final class Talianu {
 		}
 		String key = stack.getItem().getDescriptionId();
 		if (ModLang.known(key) && ModLang.sicilianDiffers(key)) {
-			lines.add(1, Component.translatable("trapani_mafia.talianu.item", ModLang.raw(ModLang.ITALIAN, key))
+			lines.add(1, Component.translatable(english() ? "trapani_mafia.talianu.item_en" : "trapani_mafia.talianu.item", ModLang.raw(second(), key))
 					.withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
 		}
 	}

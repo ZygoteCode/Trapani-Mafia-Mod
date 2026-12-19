@@ -317,8 +317,8 @@ Le persone parlano siciliano; i documenti ufficiali restano in italiano.
 🟡 19 alias siciliani dei comandi accanto a quelli italiani (13 di primo livello: `trasi`, `nesci`, `unni`, `genti`, `sordi`, `telefunu`, `fazzioni`, `ruolu`, `ncarichi`, `giustizzia`, `ndagini`, `famigghia`, `pruvincia`; 6 di secondo: `vai strata`, `vai chiazza`, `vai quarteri`, `sordi pigghia`, `sordi metti`, `genti talia`); con «Sicilianu» i menu di Minecraft in italiano invece che in inglese.
 🟡 29 messaggi del telefono nella lingua di chi li legge, anche su un server dedicato, col sottotitolo italiano; 27 battute dei dialoghi normalizzate nell'ortografia.
 ⏳ Revisione del siciliano con parlanti trapanesi (interfaccia, messaggi nuovi, battute normalizzate); dopo, togliere «sperimintali» dal nome della lingua. Esportazione dei testi per la revisione e siciliano anche per i testi del gioco base [NC-97, NC-98].
-⏳ Sottotitoli inglesi per i messaggi siciliani del telefono (oggi solo italiano).
-⏳ Tradurre per ogni giocatore anche le controparti del registro dei movimenti e il nome «Negozio» nell'app Comune.
+✅ Sottotitoli inglesi (v0.11.0): `sicilian.besideLanguage = "en_us"` mette l'inglese al posto dell'italiano accanto e sotto il siciliano, al passaggio del mouse, nel telefono e sugli oggetti, per chi non legge l'italiano. I messaggi scritti con il sottotitolo italiano fisso restano in italiano.
+✅ Le controparti del registro dei movimenti (Fondo antiusura, Polizia Municipale, parti civili, Casa circondariale) sono chiavi tradotte da chi legge, nel portafoglio e nel diario; «Negozio» nell'app Comune e sulla mappa del telefono pure (v0.11.0). I nomi propri (la Gazzetta della Falce, il Cous Cous Fest, il taxi) restano come sono.
 
 ## Fase 18 — Qualità finale 🟡
 ✅ test unitari e d'integrazione, report.

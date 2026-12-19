@@ -216,7 +216,9 @@ final class BuiltinApps {
 				Talianu.text(g, font, Component.translatable(t.reason()), x, y, INK, false);
 				g.text(font, amount, x + w - font.width(amount), y, t.amount() >= 0 ? 0xFF2E9E5B : 0xFFD0453A, false);
 				if (!t.counterparty().isEmpty()) {
-					g.text(font, font.plainSubstrByWidth(t.counterparty(), w), x, y + 10, GREY, false);
+					// a counterparty may be a key, translated for whoever reads (phase 17)
+					String who = t.counterparty().startsWith("trapani_mafia.") ? Component.translatable(t.counterparty()).getString() : t.counterparty();
+					g.text(font, font.plainSubstrByWidth(who, w), x, y + 10, GREY, false);
 					y += 10;
 				}
 				y += 14;

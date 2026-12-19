@@ -121,7 +121,8 @@ public final class CivicClient implements ClientModInitializer {
 					continue;
 				}
 				if (c.phase().equals("libero")) {
-					y = wrap(g, font, net.minecraft.network.chat.Component.literal("• " + c.label()), x, y, w, 0xFF20242B);
+					y = wrap(g, font, net.minecraft.network.chat.Component.literal("• ").append(c.label().startsWith("trapani_mafia.")
+							? net.minecraft.network.chat.Component.translatable(c.label()) : net.minecraft.network.chat.Component.literal(c.label())), x, y, w, 0xFF20242B);
 					continue;
 				}
 				y = wrap(g, font, net.minecraft.network.chat.Component.literal(c.label()).withStyle(net.minecraft.ChatFormatting.BOLD), x, y, w, 0xFF20242B);
@@ -849,7 +850,8 @@ public final class CivicClient implements ClientModInitializer {
 			List<it.trapanimafia.phone.client.PhoneApps.Marker> out = new ArrayList<>();
 			for (CivicFeature.Call c : calls.calls()) {
 				if (c.phase().equals("libero") && (c.x() != 0 || c.z() != 0)) {
-					out.add(new it.trapanimafia.phone.client.PhoneApps.Marker(c.x(), c.z(), 0xFF2E9E5B, c.label()));
+					out.add(new it.trapanimafia.phone.client.PhoneApps.Marker(c.x(), c.z(), 0xFF2E9E5B,
+							c.label().startsWith("trapani_mafia.") ? net.minecraft.network.chat.Component.translatable(c.label()).getString() : c.label()));
 				}
 			}
 			return out;

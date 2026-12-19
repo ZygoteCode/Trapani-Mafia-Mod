@@ -202,8 +202,7 @@ public final class CivicFeature implements ModInitializer {
 						}
 					}
 				}
-				String name = keeper != null && !keeper.work().placeName().isEmpty() ? keeper.work().placeName()
-						: Component.translatable("trapani_mafia.civic.shop").getString();
+				String name = keeper != null && !keeper.work().placeName().isEmpty() ? keeper.work().placeName() : "trapani_mafia.civic.shop";
 				open.add(new Call(-1, name, "libero", "", "", "", poi == null ? 0 : poi.blockX(), poi == null ? 0 : poi.blockZ()));
 			}
 		}

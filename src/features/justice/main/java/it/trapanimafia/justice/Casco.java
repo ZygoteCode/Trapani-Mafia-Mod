@@ -79,7 +79,7 @@ final class Casco {
 			}
 			long paid = Math.min(FINE, EconomyService.wallet(p).total());
 			if (paid > 0) {
-				EconomyService.pay(p, paid, "trapani_mafia.ledger.multa_casco", "Polizia Municipale");
+				EconomyService.pay(p, paid, "trapani_mafia.ledger.multa_casco", "trapani_mafia.controparte.polizia_municipale");
 			}
 			p.sendSystemMessage(Component.translatable("trapani_mafia.casco.multa", Money.format(FINE)).withStyle(ChatFormatting.RED));
 		}

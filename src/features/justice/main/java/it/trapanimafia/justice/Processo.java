@@ -338,7 +338,7 @@ final class Processo {
 
 	private static void damages(ServerPlayer p, Data d) {
 		long owed = damages(d), paid = Math.min(owed, Math.max(0, it.trapanimafia.economy.EconomyService.wallet(p).total()));
-		if (paid > 0 && it.trapanimafia.economy.EconomyService.pay(p, paid, "trapani_mafia.ledger.risarcimento", "parti civili")) {
+		if (paid > 0 && it.trapanimafia.economy.EconomyService.pay(p, paid, "trapani_mafia.ledger.risarcimento", "trapani_mafia.controparte.parti_civili")) {
 			long day = CityCalendar.day(p.level().getOverworldClockTime());
 			long restarted = it.trapanimafia.core.Risarcimenti.paid.applyAsLong(paid, day);
 			tell(p, restarted > 0 ? "risarcimento_bene" : "risarcimento", it.trapanimafia.economy.Money.format(paid), it.trapanimafia.core.Risarcimenti.lastBuilding);

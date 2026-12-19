@@ -73,6 +73,8 @@ public final class TrapaniConfig {
 		public boolean italianOnHover = true;
 		/** Minecraft's own menus in Italian instead of English (Minecraft has no Sicilian of its own). */
 		public boolean italianFallback = true;
+		/** The language shown beside and under the Sicilian (phase 17): "it_it" (Italian) or "en_us" (English, for who does not read Italian). */
+		public String besideLanguage = "it_it";
 	}
 
 	public static final class Events {

@@ -94,7 +94,7 @@ final class Rieducazione {
 		}
 		JusticeData j = JusticeFeature.data(p);
 		JusticeFeature.save(p, j.withDetentionLeft(Math.max(1, j.detentionLeft() - WORK_SECONDS)));
-		EconomyService.earn(p, WORK_CENTS, true, "trapani_mafia.ledger.lavoro_carcere", "Casa circondariale");
+		EconomyService.earn(p, WORK_CENTS, true, "trapani_mafia.ledger.lavoro_carcere", "trapani_mafia.controparte.carcere");
 		DONE.put(p.getUUID(), new Done(d.read(), d.worked() + 1, now));
 		p.sendSystemMessage(Component.translatable("trapani_mafia.carcere.lavoro", d.worked() + 1, WORK_SESSIONS).withStyle(ChatFormatting.GREEN));
 	}
