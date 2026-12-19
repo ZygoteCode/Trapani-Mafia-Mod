@@ -313,6 +313,67 @@ def custonaci():
     return img
 
 
+def paese(name, coastal, sign, seed):
+    """The postcard of a comune of the province, painted from what kind of place it is: the sea or the hills, the town with its bell tower and
+    its dome, and the sign of the place when it has one (the temple of Segesta, the Cretto of Burri, the columns of Selinunte, the dammusi)."""
+    rnd = random.Random(seed)
+    img = Image.new("RGB", (W, H))
+    evening = rnd.random() < 0.35
+    sky(img, (236, 150, 104) if evening else (96, 156, 214), (250, 216, 170) if evening else (206, 228, 244))
+    horizon = 96 if coastal else 104
+    if coastal:
+        hill(img, horizon, 30 + rnd.randint(0, 30), rnd.randint(-40, 120), 256 + rnd.randint(0, 60), (150, 136, 112), seed + 1, 0.8)
+        sea(img, horizon, (60, 130, 180) if not evening else (200, 150, 110), (50, 110, 160), 0.05, seed + 2)
+    else:
+        hill(img, horizon + 6, 34, -30, 140, (138, 150, 98), seed + 3, 1.2)
+        hill(img, horizon + 10, 28, 90, 290, (150, 140, 96), seed + 4, 1.0)
+        px = img.load()
+        for y in range(horizon, H):
+            for x in range(W):
+                t = (y - horizon) / (H - horizon)
+                base = lerp((176, 168, 110), (150, 128, 84), t)
+                if (x + y * 3) // 7 % 5 == 0:  # the rows of the vineyards
+                    base = lerp(base, (98, 118, 60), 0.5)
+                px[x, y] = base
+    draw = ImageDraw.Draw(img)
+    # the town: houses of tufa in a heap, the bell tower, the dome
+    tx = rnd.randint(40, 150)
+    ground = horizon + (4 if coastal else 2)
+    for k in range(16):
+        w, h = rnd.randint(8, 16), rnd.randint(7, 15)
+        x = tx + rnd.randint(-36, 52)
+        tone = rnd.choice([(232, 214, 176), (222, 200, 160), (240, 228, 200), (214, 186, 146)])
+        draw.rectangle((x, ground - h, x + w, ground), fill=tone)
+        draw.rectangle((x + 2, ground - h + 3, x + 4, ground - h + 5), fill=(90, 70, 50))
+    draw.rectangle((tx + 10, ground - 34, tx + 18, ground), fill=(214, 190, 150))  # bell tower
+    draw.polygon([(tx + 9, ground - 34), (tx + 19, ground - 34), (tx + 14, ground - 42)], fill=(176, 120, 80))
+    draw.ellipse((tx + 26, ground - 30, tx + 44, ground - 14), fill=(206, 176, 120))  # the dome of the mother church
+    draw.rectangle((tx + 26, ground - 22, tx + 44, ground), fill=(226, 204, 166))
+    if sign == "segesta":
+        bx = 168
+        draw.rectangle((bx, 70, bx + 66, 74), fill=(214, 186, 140))
+        draw.polygon([(bx - 2, 70), (bx + 68, 70), (bx + 33, 60)], fill=(204, 176, 130))
+        for k in range(7):
+            draw.rectangle((bx + 2 + k * 10, 74, bx + 6 + k * 10, 98), fill=(226, 200, 156))
+    elif sign == "cretto":
+        for y in range(104, 136, 9):
+            for x in range(110, 236, 14):
+                draw.rectangle((x, y, x + 11, y + 6), fill=(242, 240, 232))
+    elif sign == "selinunte":
+        for k in range(6):
+            h = rnd.randint(16, 30)
+            draw.rectangle((150 + k * 12, 100 - h, 156 + k * 12, 100), fill=(220, 196, 150))
+        draw.rectangle((146, 100, 224, 104), fill=(200, 176, 132))
+    elif sign == "dammusi":
+        for k in range(4):
+            x = 140 + k * 26
+            draw.rectangle((x, 90, x + 20, 104), fill=(70, 64, 60))
+            draw.ellipse((x, 82, x + 20, 98), fill=(244, 242, 234))
+    words(img, "Saluti da " + name if len(name) < 20 else name, size=17 if len(name) < 14 else 14)
+    frame(img)
+    return img
+
+
 def icon(card, seed):
     """The postcard in the inventory: the picture, small, on its white card."""
     small = card.resize((14, 9), Image.Resampling.BOX)

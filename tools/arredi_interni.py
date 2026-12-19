@@ -324,6 +324,8 @@ PIECES = {
                             text=dict(at=(8, 7.4, 15.04), size=(12, 6.4), ink="#2B2A28", font="lapide")),
     "targa_restituita": dict(names=("Targa del bene restituito", "Plaque of the Property Given Back", "Targa dû beni turnatu"), sound="stone", soft=True, made="scritta",
                              text=dict(at=(8, 8, 14.84), size=(11.4, 8), ink="#2B2A28", font="lapide")),
+    "treccia_aglio": dict(names=("Treccia d'aglio rosso di Nubia", "Plait of Nubia Red Garlic", "Trizza d'agghia russa di Nubia"), sound="wool", soft=True),
+    "melone_appeso": dict(names=("Melone giallo di Paceco", "Paceco Winter Melon", "Muluni giarnu di Pàcicu"), sound="wool", soft=True),
     "alloro_porta": dict(names=("Alloro di San Giuseppe", "San Giuseppe's Laurel", "Addauru di San Giusippi"), sound="wool", soft=True),
     "manifesto_funebre": dict(names=("Manifesto funebre", "Death Notice", "Manifestu funebri"), sound="stone", soft=True, made="scritta",
                               text=dict(at=(8, 7.4, 15.74), size=(13, 9.2), ink="#1A1A1A", font="lapide")),

@@ -89,6 +89,7 @@ public final class EventsFeature implements ModInitializer {
 		CenaSanGiuseppe.register();
 		TrombaMarina.register();
 		Partite.register();
+		Campagna.register();
 		it.trapanimafia.dialogue.DialogueOptions.register(new Rioni());
 		SceneOptions.register();
 		NewsDesk.addSpecial(day -> switch (it.trapanimafia.core.CityWeather.of(day)) {

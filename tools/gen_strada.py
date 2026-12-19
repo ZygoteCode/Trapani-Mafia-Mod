@@ -17,7 +17,7 @@ from gen_interni import ALL, SIDES, R
 from gen_strada_textures import FLAGS, PAINTED, PLASTIC, SIGNS
 
 draft.OUT = os.path.join(PACK, "models", "block", "strada")
-draft.SIZES.update({"strada": (128, 64), "semaforo": 32, "palina": 64, "targhe": 64, "targa_restituita": (32, 24), "manifesto_funebre": (32, 24), "alloro_porta": (32, 16), "cifre": (80, 12), "citofono": 32, "fontanella": 32, "cassetta_lettere": 32,
+draft.SIZES.update({"strada": (128, 64), "semaforo": 32, "palina": 64, "targhe": 64, "targa_restituita": (32, 24), "manifesto_funebre": (32, 24), "alloro_porta": (32, 16), "campagna": (32, 16), "cifre": (80, 12), "citofono": 32, "fontanella": 32, "cassetta_lettere": 32,
                     "colonnine": 64, "verde_vasi": 64, "soglia": 64, "livello": 64, "giochi": 64})
 draft.SIZES.update({"cartello_" + s: (64, 32) for s in SIGNS})
 draft.SIZES.update({"insegna_luminosa_" + c: 32 for c in PLASTIC})
@@ -275,6 +275,25 @@ def plaques():
     p.box("nastro", (6.6, 9.6, 14), (9.4, 11, 16), ribbon, "north east west up down")
     p.box("fiocco_sx", (5, 10.2, 14.1), (6.6, 11.8, 15.2), ribbon, "north east west up down")
     p.box("fiocco_dx", (9.4, 10.2, 14.1), (11, 11.8, 15.2), ribbon, "north east west up down")
+    p.write()
+    # the plait of a hundred heads of red garlic of Nubia, hung by the door to dry; the yellow melon of Paceco in its net, that keeps till Christmas
+    p = Piece("treccia_aglio", "campagna", ao=False)
+    heads, leaves = R("campagna", 0, 0, 8, 16, True), R("campagna", 8, 0, 16, 16, True)
+    p.box("treccia", (7.2, 1, 15.2), (8.8, 15, 16), leaves, "north east west up down")
+    for k in range(9):
+        y = 2 + k * 1.45
+        side = -1 if k % 2 else 1
+        x = 8 + side * 1.4
+        p.box("testa_%d" % k, (x - 1.3, y, 13.6), (x + 1.3, y + 1.6, 15.6), heads, "north east west up down")
+    p.write()
+    p = Piece("melone_appeso", "campagna", ao=False)
+    yellow, net = R("campagna", 16, 0, 28, 16, True), R("campagna", 28, 0, 32, 16, True)
+    p.box("melone", (5, 2.4, 10.6), (11, 8.2, 15.4), yellow, "north east west up down")
+    p.box("melone_largo", (4.2, 3.4, 11), (11.8, 7.2, 15), yellow, "north east west up down")
+    p.box("melone_alto", (5.8, 1.6, 11.4), (10.2, 9, 14.6), yellow, "north east west up down")
+    for k, x in enumerate((5.6, 8, 10.4)):
+        p.box("filo_%d" % k, (x - 0.2, 2.2, 10.4), (x + 0.2, 8.6, 10.6), net, "north east west up down")
+    p.box("rete", (7.6, 8.5, 12.4), (8.4, 15, 13.2), net, "north east west up down")
     p.write()
     p = Piece("targa_ottone", t, ao=False)
     brass = R(t, 0, 16, 20, 30)

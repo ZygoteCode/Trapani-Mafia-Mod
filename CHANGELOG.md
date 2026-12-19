@@ -2,6 +2,10 @@
 
 ## 0.11.0 — in corso
 
+### La provincia (fase 12)
+- **Le trecce d'aglio e i meloni appesi**: d'estate l'aglio rosso di Nubia accanto alle porte, da ottobre a Natale i meloni gialli di Paceco, lungo le strade dei paesi.
+- **`/trapani vai comune <nome>`** per i comuni sulla mappa; l'app **Provincia** e i viaggi in pullman, in treno e con il traghetto della notte verso gli altri comuni (le schede arrivano con il prossimo aggiornamento).
+
 ### Cultura siciliana (fase 11)
 - **La foschia dello scirocco**: la sabbia nell'aria accorcia la vista e tinge il cielo di ocra.
 - **La Granata Falce**: la squadra di fantasia gioca la domenica, i cori in casa, il risultato al fischio finale, la sciarpa dei tifosi. **La tromba marina** al largo delle mura, che il vecchio pescatore «taglia».

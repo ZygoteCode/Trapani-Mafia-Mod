@@ -121,6 +121,7 @@ public final class MemoriaClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		PhoneApps.register(new MemoriaApp());
 		PhoneApps.register(new StoriaApp());
+		PhoneApps.register(new ProvinciaApp());
 		// the places named after the people of the Memoria, in grey on the phone map
 		PhoneApps.registerMarkers(() -> {
 			List<PhoneApps.Marker> out = new ArrayList<>();

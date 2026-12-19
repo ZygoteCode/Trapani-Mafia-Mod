@@ -119,7 +119,8 @@ public final class Gite {
 
 	private static void back(ServerPlayer p, String island) {
 		boolean feast = Feste.PLACES.contains(island);
-		if (AWAY.remove(p.getUUID()) == null || !ISLANDS.contains(island) && !island.equals(MARSALA) && !feast) {
+		Provincia.Meta comune = Provincia.TRIPS.get(island);
+		if (AWAY.remove(p.getUUID()) == null || !ISLANDS.contains(island) && !island.equals(MARSALA) && !feast && comune == null) {
 			return;
 		}
 		WHERE.remove(p.getUUID());
@@ -131,20 +132,21 @@ public final class Gite {
 			long clock = server.overworld().getOverworldClockTime(), day = CityCalendar.day(clock);
 			double home = Navigazione.clock(day, 17.85) + 200;
 			long target = (long) (home > clock + 2000 ? home : clock + 6000);
-			if (feast) {
-				// the evening coach: home at its hour
-				double now = CityCalendar.hour(clock), back = Feste.home(island);
+			if (feast || comune != null) {
+				// the evening coach or train home at its hour; from Pantelleria the night ferry, in the morning
+				double now = CityCalendar.hour(clock), back = feast ? Feste.home(island) : comune.travel().equals("ferry") ? 8 : 19.5;
 				target = clock + Math.max(2000, (long) (((back - now + 24) % 24) * 1000));
 			}
 			server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), "time add " + (target - clock));
 		}
-		Vec3 at = island.equals(MARSALA) || feast ? station() : quay(Navigazione.HYDROFOIL_A);
+		Vec3 at = comune != null ? Provincia.departure(comune) : island.equals(MARSALA) || feast ? station() : quay(Navigazione.HYDROFOIL_A);
 		p.teleportTo(TrapaniWorld.level(server), at.x, at.y, at.z, Set.of(), 90f, 0f, true);
 		ItemStack card = new ItemStack(BuiltInRegistries.ITEM.getValue(TrapaniIds.id("cartolina_" + island)));
 		if (!p.getInventory().add(card)) {
 			p.drop(card, false, net.minecraft.util.Prediction.SERVER_ONLY);
 		}
-		p.sendSystemMessage(Component.translatable(feast ? "trapani_mafia.feste.ritorno" : island.equals(MARSALA) ? "trapani_mafia.treno.ritorno" : alone ? "trapani_mafia.egadi.ritorno_sera" : "trapani_mafia.egadi.ritorno", Component.translatable("trapani_mafia.egadi.isola." + island))
+		p.sendSystemMessage(comune != null ? Component.translatable("trapani_mafia.provincia.ritorno." + comune.travel(), comune.name()).withStyle(ChatFormatting.AQUA)
+				: Component.translatable(feast ? "trapani_mafia.feste.ritorno" : island.equals(MARSALA) ? "trapani_mafia.treno.ritorno" : alone ? "trapani_mafia.egadi.ritorno_sera" : "trapani_mafia.egadi.ritorno", Component.translatable("trapani_mafia.egadi.isola." + island))
 				.withStyle(ChatFormatting.AQUA));
 	}
 }

@@ -91,14 +91,20 @@ public final class GitaScreen extends Screen {
 		g.fill(left - 2, top - 2, left + W + 2, top + H + 2, 0xFF0E2A4C);
 		g.fill(left, top, left + W, top + H, PAPER);
 		g.blit(GuiPipeline.TEXTURED, TrapaniIds.id("textures/gui/cartoline/" + island + ".png"), left + 10, top + 10, 0f, 0f, 192, 108, 256, 144, 256, 144, 0xFFFFFFFF);
-		g.text(font, Component.translatable("trapani_mafia.egadi.isola." + island).copy().withStyle(ChatFormatting.BOLD), left + 212, top + 12, SEA, false);
+		// a comune of the province: its page tells the day (phase 12)
+		var comune = it.trapanimafia.memoria.client.ProvinciaApp.of(island);
+		boolean english = Minecraft.getInstance().getLanguageManager().getSelected().startsWith("en");
+		Component name = comune != null ? Component.literal(comune.name()) : Component.translatable("trapani_mafia.egadi.isola." + island);
+		Component about = comune != null ? Component.literal(comune.text("lo_sapevi", english)) : Component.translatable("trapani_mafia.egadi.testo." + island);
+		Component day = comune != null ? Component.literal(comune.text("paesaggio", english)) : Component.translatable("trapani_mafia.egadi.giornata." + island);
+		g.text(font, name.copy().withStyle(ChatFormatting.BOLD), left + 212, top + 12, SEA, false);
 		int y = top + 26;
-		for (var line : font.split(Component.translatable("trapani_mafia.egadi.testo." + island), W - 222)) {
+		for (var line : font.split(about, W - 222)) {
 			g.text(font, line, left + 212, y, INK, false);
 			y += 10;
 		}
 		y = top + 126;
-		for (var line : font.split(Component.translatable("trapani_mafia.egadi.giornata." + island), W - 20)) {
+		for (var line : font.split(day, W - 20)) {
 			g.text(font, line, left + 10, y, DIM, false);
 			y += 10;
 		}

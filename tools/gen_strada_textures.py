@@ -554,6 +554,24 @@ def targhe():
     a.save("targhe")
 
 
+def campagna():
+    """32x16: the red garlic of Nubia (the heads, white with red-violet streaks, and the plaited leaves, straw-coloured), the yellow winter melon of Paceco, its net"""
+    a = Sheet(32, 16, 4731)
+    white, red, straw = hexc("#F2E8E0"), hexc("#A8385A"), hexc("#D8C080")
+    for y in range(16):
+        for x in range(8):
+            a.px(x, y, shade(red if (x + y * 2) % 5 == 0 else white, 1 + a.rng.uniform(-0.06, 0.06)))
+        for x in range(8, 16):
+            a.px(x, y, shade(straw, 1.1 if (x + y) % 3 == 0 else 0.92))
+    yellow, net = hexc("#E8C23A"), hexc("#C8B890")
+    for y in range(16):
+        for x in range(16, 28):
+            a.px(x, y, shade(yellow, 1 + a.rng.uniform(-0.08, 0.04) - (0.1 if (x + y) % 6 == 0 else 0)))
+        for x in range(28, 32):
+            a.px(x, y, shade(net, 1.0 if (x + y) % 2 else 0.8))
+    a.save("campagna")
+
+
 def alloro_porta():
     """32x16: the laurel of San Giuseppe on the door of the houses with the altar: leaves dark and light, the stems, the red ribbon"""
     a = Sheet(32, 16, 4721)
@@ -973,6 +991,7 @@ if __name__ == "__main__":
     targa_restituita()
     manifesto_funebre()
     alloro_porta()
+    campagna()
     cifre()
     citofono()
     fontanella()

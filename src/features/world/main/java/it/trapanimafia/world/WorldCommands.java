@@ -48,6 +48,17 @@ final class WorldCommands {
 					}))
 					.executes(c -> goPlace(c, kind))));
 		}
+		// the comuni on the map, by name (phase 12)
+		go.then(Commands.literal("comune").then(Commands.argument("nome", net.minecraft.commands.arguments.StringArgument.greedyString())
+				.suggests(net.minecraft.commands.suggestions.SuggestionProviders.serverOnly((server, ctx, builder) -> {
+					for (String n : COMUNI.keySet()) {
+						if (n.startsWith(builder.getRemaining().toLowerCase(Locale.ROOT))) {
+							builder.suggest(n);
+						}
+					}
+					return builder.buildFuture();
+				}))
+				.executes(WorldCommands::goComune)));
 		// the places of the Atlante by their name, and anything the guide of the phone finds
 		for (String kind : new String[]{"meta", "posto"}) {
 			go.then(Commands.literal(kind).then(Commands.argument("nome", net.minecraft.commands.arguments.StringArgument.greedyString())
@@ -190,7 +201,25 @@ final class WorldCommands {
 	 * {@code /trapani vai via <nome> [civico]}, {@code piazza <nome>}, {@code quartiere <nome>}: to the door of that
 	 * house number (standing in the street, facing it), to the middle of a square or of a neighbourhood.
 	 */
+	/** The comuni that are on the map (phase 12), by the place that stands for each: the rest of the province is in the «Provincia» app, by coach or train. */
+	static final java.util.Map<String, String> COMUNI = java.util.Map.of("trapani", "Centro", "erice", "Erice", "valderice", "Valderice", "paceco", "Paceco",
+			"misiliscemi", "Guarrato");
+
+	private static int goComune(CommandContext<CommandSourceStack> c) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+		String query = net.minecraft.commands.arguments.StringArgument.getString(c, "nome").trim().toLowerCase(Locale.ROOT);
+		String quarter = COMUNI.get(query);
+		if (quarter == null) {
+			c.getSource().sendFailure(Component.translatable("trapani_mafia.world.go.comune_lontano", query));
+			return 0;
+		}
+		return goPlace(c, "quartiere", quarter);
+	}
+
 	private static int goPlace(CommandContext<CommandSourceStack> c, String kind) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+		return goPlace(c, kind, net.minecraft.commands.arguments.StringArgument.getString(c, "nome"));
+	}
+
+	private static int goPlace(CommandContext<CommandSourceStack> c, String kind, String query) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
 		if (!canTeleport(c.getSource())) {
 			c.getSource().sendFailure(Component.translatable("trapani_mafia.world.go.disabled"));
 			return 0;
@@ -200,7 +229,6 @@ final class WorldCommands {
 		if (city == null) {
 			return 0;
 		}
-		String query = net.minecraft.commands.arguments.StringArgument.getString(c, "nome");
 		CityPlaces.Target t = switch (kind) {
 			case "via" -> CityPlaces.street(city, query);
 			case "piazza" -> CityPlaces.square(city, query);
