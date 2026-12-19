@@ -56,6 +56,10 @@ public final class ViaggiFeature implements ModInitializer {
 			TrapaniItems.register("cartolina_" + island, Item::new, new Item.Properties().stacksTo(16));
 		}
 		TrapaniItems.register("cartolina_" + Gite.MARSALA, Item::new, new Item.Properties().stacksTo(16));
+		for (String feast : Feste.PLACES) {
+			TrapaniItems.register("cartolina_" + feast, Item::new, new Item.Properties().stacksTo(16));
+		}
+		Feste.register();
 		Biglietteria.register();
 		Gite.register();
 		// the newspaper of the town knows when the cableway does not run, and when it opens again

@@ -45,7 +45,7 @@ import java.util.UUID;
  * The kitchens (I-39…I-42, I-52): the stove with its book of recipes, the bowl where the semolina becomes couscous and the pot where it steams, the dishes already on the table. One cooks at home, at a
  * friend's and with the family; in the kitchen of a restaurant one only learns, from who cooks there.
  */
-final class Cucina {
+public final class Cucina {
 	private static final String SEMOLA = "trapani_mafia:semola", RAW = "trapani_mafia:cuscusu_crudo", DISH = "trapani_mafia:cuscus_pesce";
 	/** How far from the fire the cook may go and still find the dish in their hands when it is ready. */
 	private static final double NEAR = 5;
@@ -74,6 +74,15 @@ final class Cucina {
 	private static final Map<BlockPos, Pentola> FIRES = new HashMap<>();
 	private static final Map<UUID, BlockPos> BOOKS = new HashMap<>();
 	private static final Map<UUID, Ciotola> BOWLS = new HashMap<>();
+	/** Who works the couscous before a jury (the contest of the Cous Cous Fest), and who judges it: the portions that came out. */
+	private static final Map<UUID, java.util.function.IntConsumer> CONTESTS = new HashMap<>();
+
+	/** A contest: the bowl before the player wherever they are, no semolina of their own, the portions to the jury instead of the bag. */
+	public static void contest(ServerPlayer p, java.util.function.IntConsumer jury) {
+		CONTESTS.put(p.getUUID(), jury);
+		BOWLS.put(p.getUUID(), new Ciotola(p.blockPosition(), null, false, p.level().getGameTime()));
+		ServerPlayNetworking.send(p, new Madia(true, false, 0, ""));
+	}
 
 	private Cucina() {
 	}
@@ -293,8 +302,16 @@ final class Cucina {
 		}
 		away(p.getUUID());
 		Incocciata work = Incocciata.of(hands);
+		java.util.function.IntConsumer jury = CONTESTS.remove(p.getUUID());
 		if (hands.length < 60 || p.level().getGameTime() - b.began < hands.length * 0.8) {
+			if (jury != null) {
+				jury.accept(0);
+			}
 			return; // up again before beginning; or a hand faster than time
+		}
+		if (jury != null) {
+			jury.accept(work.portions());
+			return;
 		}
 		if (b.teacher == null) {
 			if (count(p, List.of(SEMOLA)) == 0) {

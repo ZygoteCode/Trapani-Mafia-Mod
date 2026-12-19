@@ -202,6 +202,117 @@ def marsala():
     return img
 
 
+def san_vito():
+    """San Vito Lo Capo on the 15th of June: the white bay under Monte Monaco, the sanctuary like a fortress, the boats of the landing of the saints."""
+    img = Image.new("RGB", (W, H))
+    sky(img, (92, 156, 220), (200, 226, 244))
+    hill(img, 96, 70, 150, 256, (176, 150, 120), 51, 0.8, (150, 126, 98))  # Monte Monaco
+    sea(img, 96, (40, 140, 186), (70, 196, 206), 0.06, 52)
+    draw = ImageDraw.Draw(img)
+    draw.polygon([(0, 122), (90, 108), (180, 116), (256, 112), (256, 144), (0, 144)], fill=(242, 232, 206))  # the beach
+    draw.rectangle((40, 92, 74, 108), fill=(236, 226, 202))  # the sanctuary, square like a fort
+    draw.rectangle((52, 82, 62, 92), fill=(230, 218, 192))
+    draw.polygon([(51, 82), (63, 82), (57, 76)], fill=(200, 150, 90))
+    for k, x in enumerate((110, 136, 164)):
+        draw.polygon([(x, 104), (x + 16, 104), (x + 13, 108), (x + 3, 108)], fill=(200, 60, 50) if k % 2 else (40, 90, 160))
+        draw.line((x + 8, 104, x + 8, 96), fill=(240, 240, 236), width=1)
+        draw.polygon([(x + 8, 96), (x + 8, 102), (x + 14, 101)], fill=(250, 246, 236))
+    words(img, "Saluti da San Vito")
+    frame(img)
+    return img
+
+
+def castellammare():
+    """Castellammare del Golfo, the feast of the Madonna del Soccorso: the castle on its rock in the sea, the harbour, the boats in procession with their flags."""
+    img = Image.new("RGB", (W, H))
+    sky(img, (240, 168, 110), (250, 220, 170))
+    hill(img, 88, 34, 120, 256, (150, 130, 108), 61, 0.9)
+    sea(img, 88, (90, 120, 150), (40, 86, 130), 0.05, 62)
+    draw = ImageDraw.Draw(img)
+    draw.polygon([(30, 112), (96, 112), (88, 98), (40, 98)], fill=(140, 120, 100))  # the rock
+    draw.rectangle((44, 78, 84, 98), fill=(206, 178, 140))  # the castle
+    draw.rectangle((50, 70, 60, 78), fill=(196, 168, 130))
+    for x in range(44, 84, 6):
+        draw.rectangle((x, 75, x + 3, 78), fill=(206, 178, 140))
+    for k, x in enumerate((120, 146, 172, 198, 224)):
+        y = 108 + (k % 2) * 6
+        draw.polygon([(x, y), (x + 18, y), (x + 15, y + 5), (x + 3, y + 5)], fill=(236, 236, 230))
+        draw.line((x + 9, y, x + 9, y - 10), fill=(80, 70, 60), width=1)
+        draw.rectangle((x + 10, y - 10, x + 16, y - 6), fill=(30, 80, 170) if k % 2 else (240, 240, 240))
+    words(img, "Saluti da Castellammare")
+    frame(img)
+    return img
+
+
+def mazara():
+    """Mazara del Vallo by night, the Festino of San Vito: the cathedral lit, the torches of the procession along the river, the fishing boats."""
+    img = Image.new("RGB", (W, H))
+    sky(img, (14, 18, 46), (44, 40, 86))
+    px = img.load()
+    for k in range(40):
+        x, y = int(noise(k, 1, 71) * W), int(noise(k, 2, 72) * 60)
+        px[x, y] = (230, 230, 210)
+    sea(img, 104, (20, 30, 60), (12, 18, 40), 0.0, 73)
+    draw = ImageDraw.Draw(img)
+    draw.rectangle((0, 70, 256, 104), fill=(36, 34, 52))  # the houses in the dark
+    draw.rectangle((96, 50, 150, 104), fill=(214, 176, 110))  # the cathedral, lit
+    draw.polygon([(94, 50), (152, 50), (123, 34)], fill=(196, 156, 96))
+    draw.ellipse((112, 24, 134, 46), fill=(206, 168, 104))  # the dome
+    for x in range(100, 150, 8):
+        draw.rectangle((x, 64, x + 3, 74), fill=(110, 70, 40))
+    for k in range(18):
+        x = 10 + k * 13
+        draw.ellipse((x, 98, x + 3, 101), fill=(255, 196, 90))  # the torches along the river
+        draw.line((x + 1, 101, x + 1, 106), fill=(90, 70, 50), width=1)
+    for k, x in enumerate((20, 190)):
+        draw.polygon([(x, 116), (x + 44, 116), (x + 38, 124), (x + 6, 124)], fill=(220, 220, 214))
+        draw.rectangle((x + 14, 108, x + 26, 116), fill=(70, 110, 170))
+    words(img, "Saluti da Mazara del Vallo")
+    frame(img)
+    return img
+
+
+def cous_cous():
+    """The Cous Cous Fest at San Vito Lo Capo: the stalls under the awnings in the square by the sea, the great bowls, Monte Monaco behind, the evening light."""
+    img = Image.new("RGB", (W, H))
+    sky(img, (238, 150, 98), (250, 214, 160))
+    hill(img, 90, 60, 160, 256, (170, 130, 104), 81, 0.8, (140, 104, 84))
+    sea(img, 90, (200, 150, 110), (90, 150, 180), 0.05, 82)
+    draw = ImageDraw.Draw(img)
+    draw.rectangle((0, 104, 256, 144), fill=(226, 206, 170))  # the square
+    for k, x in enumerate((10, 70, 130, 190)):
+        colour = ((200, 60, 50), (40, 120, 90), (220, 160, 40), (60, 90, 170))[k]
+        draw.polygon([(x, 84), (x + 54, 84), (x + 50, 92), (x + 4, 92)], fill=colour)  # the awning
+        draw.rectangle((x + 4, 92, x + 50, 112), fill=(236, 226, 206))
+        draw.ellipse((x + 12, 102, x + 42, 114), fill=(196, 120, 60))  # the bowl
+        draw.ellipse((x + 16, 100, x + 38, 108), fill=(236, 196, 110))  # the couscous
+    words(img, "Cous Cous Fest")
+    frame(img)
+    return img
+
+
+def custonaci():
+    """The living nativity in the Grotta Mangiapane at Custonaci: the mouth of the great cave, the little village of the old trades lit by lanterns, the night."""
+    img = Image.new("RGB", (W, H))
+    sky(img, (10, 14, 36), (30, 34, 70))
+    px = img.load()
+    for k in range(30):
+        x, y = int(noise(k, 4, 91) * W), int(noise(k, 5, 92) * 40)
+        px[x, y] = (240, 236, 210)
+    draw = ImageDraw.Draw(img)
+    draw.polygon([(0, 144), (0, 40), (60, 20), (196, 22), (256, 44), (256, 144)], fill=(92, 82, 70))  # the mountain
+    draw.ellipse((40, 42, 216, 150), fill=(40, 30, 26))  # the mouth of the cave
+    for k, (x, w) in enumerate(((60, 30), (100, 26), (136, 32), (176, 26))):
+        draw.rectangle((x, 104, x + w, 128), fill=(196, 170, 130))  # the little houses
+        draw.rectangle((x + w // 2 - 3, 114, x + w // 2 + 3, 128), fill=(70, 50, 36))
+        draw.ellipse((x + 2, 98, x + 7, 103), fill=(255, 200, 100))  # a lantern
+    draw.ellipse((118, 78, 140, 98), fill=(255, 226, 150))  # the light of the Nativity
+    draw.ellipse((124, 84, 134, 94), fill=(255, 246, 210))
+    words(img, "Presepe vivente di Custonaci", size=14)
+    frame(img)
+    return img
+
+
 def icon(card, seed):
     """The postcard in the inventory: the picture, small, on its white card."""
     small = card.resize((14, 9), Image.Resampling.BOX)
@@ -220,7 +331,8 @@ if __name__ == "__main__":
     os.makedirs(GUI, exist_ok=True)
     os.makedirs(ITEMS, exist_ok=True)
     os.makedirs(MODELS, exist_ok=True)
-    for n, (name, paint) in enumerate((("favignana", favignana), ("levanzo", levanzo), ("marettimo", marettimo), ("marsala", marsala))):
+    for n, (name, paint) in enumerate((("favignana", favignana), ("levanzo", levanzo), ("marettimo", marettimo), ("marsala", marsala),
+                                    ("san_vito", san_vito), ("castellammare", castellammare), ("mazara", mazara), ("cous_cous", cous_cous), ("custonaci", custonaci))):
         card = paint()
         card.save(os.path.join(GUI, name + ".png"))
         icon(card, n).save(os.path.join(ITEMS, "cartolina_" + name + ".png"))

@@ -118,3 +118,10 @@ Lungo le vie carrabili larghe almeno 7 m ci sono auto in sosta (`ParkedCars`, po
 ## Limiti
 
 Niente precedenze agli incroci senza semaforo (il taxi rallenta in curva ma non dà precedenza), i pedoni non aspettano il verde della loro lanterna, nessun carburante o danno, il veicolo del traffico è un corpo unico (si può attraversare con lo sguardo ma non a piedi: la hitbox è quadrata).
+
+## Le feste di paese in pullman (v0.11.0, fase 11)
+
+Nei giorni delle feste della provincia l'autista dei pullman (un autista della città, sempre lo stesso) aspetta accanto alla stazione e vende il biglietto (€ 8): la mattina per San Vito Lo Capo (lo Sbarco dei Santi, giorno 12 del ciclo), Castellammare del Golfo (la Madonna del Soccorso, 15) e il Cous Cous Fest (19); il pomeriggio per Mazara del Vallo di notte (il Festino di San Vito, 18) e per il presepe vivente di Custonaci (i giorni di Natale tranne il primo). Salire è partire: la giornata è raccontata da una cartolina dipinta per il gioco, con quello che c'è da sapere; chiudendo si torna con il pullman della sera (chi gioca da solo arriva all'ora del pullman, 19:30, le 21 da Custonaci, quasi mezzanotte da Mazara), accanto alla stazione, con la cartolina in tasca (`Feste`, `Gite`).
+
+Al **Cous Cous Fest** si può anche **iscriversi alla gara**: si apre il catino del cùscusu e lo si incoccia davanti alla giuria; con tre porzioni il primo premio della giuria popolare (€ 200), con due il terzo (€ 80), altrimenti un grazie. Poi il pullman della sera.
+

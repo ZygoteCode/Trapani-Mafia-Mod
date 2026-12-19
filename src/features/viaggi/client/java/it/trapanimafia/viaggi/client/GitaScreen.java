@@ -43,6 +43,9 @@ public final class GitaScreen extends Screen {
 				return k;
 			}
 		}
+		if (island.equals("cous_cous") && mx >= left + 10 && mx < left + 160 && my >= top + 170 && my < top + 202) {
+			return 4; // the contest
+		}
 		return mx >= left + W - 120 && mx < left + W - 10 && my >= top + 170 && my < top + 202 ? 3 : -1;
 	}
 
@@ -53,8 +56,13 @@ public final class GitaScreen extends Screen {
 			return super.mouseClicked(event, twice);
 		}
 		Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(SoundEvents.BOOK_PAGE_TURN.value()), 1f, 0.6f));
-		if (k < 3) {
-			if (!island.equals(Gite.MARSALA)) {
+		if (k == 4) {
+			// to the contest: the bowl opens instead of the way home
+			sent = true;
+			ClientPlayNetworking.send(new it.trapanimafia.viaggi.Feste.Gara());
+			super.onClose();
+		} else if (k < 3) {
+			if (Gite.ISLANDS.contains(island)) {
 				island = Gite.ISLANDS.get(k);
 			}
 		} else {
@@ -95,7 +103,11 @@ public final class GitaScreen extends Screen {
 			y += 10;
 		}
 		int over = button(g.mouseX(), g.mouseY());
-		for (int k = 0; k < (island.equals(Gite.MARSALA) ? 0 : 3); k++) {
+		if (island.equals("cous_cous")) {
+			g.fill(left + 10, top + 170, left + 160, top + 202, over == 4 ? 0xFFD07A2C : 0xFFB8601E);
+			g.centeredText(font, Component.translatable("trapani_mafia.feste.iscriviti"), left + 85, top + 182, 0xFFFFFFFF);
+		}
+		for (int k = 0; k < (Gite.ISLANDS.contains(island) ? 3 : 0); k++) {
 			int x = left + 10 + k * 68, yy = top + 170;
 			boolean on = Gite.ISLANDS.get(k).equals(island);
 			g.fill(x, yy, x + 64, yy + 18, on ? SEA : k == over ? 0xFFB8C8DC : 0xFFDCE2EA);
