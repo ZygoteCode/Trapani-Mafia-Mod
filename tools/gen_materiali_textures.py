@@ -852,6 +852,22 @@ def patch(img, rng):
             img.putpixel((x, y), shade(hexc("#3A3A3D"), 1 + rng.uniform(-0.09, 0.09)))
 
 
+def pothole(img, rng):
+    """A pothole (phase 19 [UL-20]): the asphalt broken open in an uneven patch, the crumbled edge lighter, the bottom dark with gravel and a little
+    water in the deepest part."""
+    cx, cz = 7.5 + rng.uniform(-1, 1), 7.5 + rng.uniform(-1, 1)
+    for y in range(16):
+        for x in range(16):
+            d = math.hypot((x - cx) * 1.0, (y - cz) * 1.25) + 0.9 * math.sin(math.atan2(y - cz, x - cx) * 3 + 0.7)
+            if d < 3.2:
+                f = 0.42 if d < 1.4 and rng.random() < 0.5 else 0.55
+                img.putpixel((x, y), shade(hexc("#4E5258") if d < 1.6 and rng.random() < 0.3 else hexc("#2A2A2C"), f * 1.6 * (1 + rng.uniform(-0.1, 0.1))))
+            elif d < 4.6:
+                img.putpixel((x, y), shade(hexc("#6E6D6A"), 1 + rng.uniform(-0.12, 0.12)))
+            elif d < 5.2 and rng.random() < 0.45:
+                img.putpixel((x, y), shade(hexc("#7C7B77"), 1 + rng.uniform(-0.1, 0.1)))
+
+
 def lamiera_rossa():
     """Painted sheets half a block wide, a raised seam between them, the paint faded by the sun and worn at the laps."""
     rng = random.Random(1967)
@@ -982,6 +998,7 @@ if __name__ == "__main__":
     asphalt_with("asfalto_tombino", manhole, 1981)
     asphalt_with("asfalto_caditoia", gully, 1982)
     asphalt_with("asfalto_rattoppo", patch, 1983)
+    asphalt_with("asfalto_buca", pothole, 1984)
     lamiera_rossa()
     lamiera_verde()
     cemento_vista()

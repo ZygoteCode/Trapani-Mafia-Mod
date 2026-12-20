@@ -369,6 +369,22 @@ def motosega_1():
     return room(at(3.2, (0, soft(engine, 0.05, 0.2)), (2.3, crack)), 3.2, 0.12, 273)
 
 
+@sound("civic", group="martello_pneumatico")
+def martello_pneumatico_1():
+    """The jackhammer of the road works (phase 19 [UL-19]): bursts of quick hard blows, twenty-five a second, the hiss of the air between them, the
+    asphalt cracking; two bursts and a pause."""
+    t = time(2.6)
+    blows = np.zeros(len(t))
+    for start, length in ((0.0, 0.9), (1.25, 0.8)):
+        for k in range(int(length * 25)):
+            pos = int((start + k / 25) * RATE)
+            n = int(RATE * 0.018)
+            blows[pos:pos + n] += band(noise(n, 281 + k), 200, 5200) * np.exp(-np.linspace(0, 6, n)) * 0.7
+    hiss = band(noise(len(t), 282), 2500, 9000) * 0.05
+    crack = band(noise(int(RATE * 0.15), 283), 300, 4000) * np.exp(-np.linspace(0, 5, int(RATE * 0.15))) * 0.4
+    return room(at(2.6, (0, blows + hiss), (0.95, crack)), 2.6, 0.08, 284)
+
+
 @sound("world", group="treno_passa")
 def treno_passa_1():
     """A train that goes by: the engines that swell and fade, the beat of the wheels on the joints of the rails, two at a time."""

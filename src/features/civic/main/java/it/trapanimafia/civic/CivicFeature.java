@@ -58,6 +58,10 @@ public final class CivicFeature implements ModInitializer {
 	/** The register of the committee of free trade (see {@link Committee}). */
 	/** The bins of the collection in the street (see Rifiuti). */
 	static final AttachmentType<Rifiuti.Data> RIFIUTI = AttachmentRegistry.create(TrapaniIds.id("rifiuti"), b -> b.persistent(Rifiuti.Data.CODEC));
+	/** The potholes open and those already counted (see Buche). */
+	static final AttachmentType<Buche.Data> BUCHE = AttachmentRegistry.create(TrapaniIds.id("buche"), b -> b.persistent(Buche.Data.CODEC));
+	/** The jackhammer of the road works. */
+	static final net.minecraft.sounds.SoundEvent MARTELLO_PNEUMATICO = it.trapanimafia.core.TrapaniSounds.register("martello_pneumatico");
 	/** The open tickets of the Polizia Municipale (see Verbali). */
 	static final AttachmentType<Verbali.Data> VERBALI = AttachmentRegistry.create(TrapaniIds.id("verbali"), b -> b.persistent(Verbali.Data.CODEC));
 	/** The ZTL gates already put at the kerb (see VarchiZtl). */
@@ -404,6 +408,8 @@ public final class CivicFeature implements ModInitializer {
 		Viabilita.register();
 		VarchiZtl.register();
 		Sosta.register();
+		Buche.register();
+		Cantieri.register();
 		TrapaniEvents.CULPRIT_ARRESTED.register((officer, resident, faction, homeX, homeZ) -> {
 			if (faction != null && !faction.isEmpty()) {
 				seize(officer, faction, homeX, homeZ, false);

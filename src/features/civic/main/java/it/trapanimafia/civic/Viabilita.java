@@ -121,8 +121,13 @@ final class Viabilita {
 				dark == null ? null : new int[] {GuastiLuci.BLACKOUT_FROM, GuastiLuci.BLACKOUT_FROM + GuastiLuci.blackoutHours(day)}, Luci.out());
 	}
 
-	/** The lines of the app for a player. */
+	/** The lines of the app for a player: those of the place and the moment, the road works of the day after what stops one now. */
 	static CivicFeature.ViabilitaRighe righe(ServerPlayer p) {
-		return new CivicFeature.ViabilitaRighe(ViabilitaStato.righe(situazione(p)).stream().map(r -> new CivicFeature.Riga(r.key(), r.args())).toList());
+		java.util.List<CivicFeature.Riga> out = new java.util.ArrayList<>(ViabilitaStato.righe(situazione(p)).stream().map(r -> new CivicFeature.Riga(r.key(), r.args())).toList());
+		long day = CityCalendar.day(p.level().getOverworldClockTime());
+		if (it.trapanimafia.core.DailyEvents.of(day) == it.trapanimafia.core.DailyEvents.Event.LAVORI) {
+			out.add(Math.min(1, out.size()), new CivicFeature.Riga("trapani_mafia.viabilita.cantiere", java.util.List.of()));
+		}
+		return new CivicFeature.ViabilitaRighe(java.util.List.copyOf(out));
 	}
 }

@@ -82,7 +82,7 @@ public final class Materiali {
 	public static Block LASTRE_GRIGIE_LASTRA, BASOLE_LASTRA, CIOTTOLI_LASTRA, ASFALTO_LASTRA, MARCIAPIEDE_LASTRA;
 	/** The light bark of the ficus and of the coral trees of the avenues; what is set in the asphalt: manholes, gullies, patches. */
 	public static Block PILONE_ZINCATO;
-	public static Block TRONCO_GRIGIO, TRONCO_SOTTILE, ASFALTO_TOMBINO, ASFALTO_CADITOIA, ASFALTO_RATTOPPO;
+	public static Block TRONCO_GRIGIO, TRONCO_SOTTILE, ASFALTO_TOMBINO, ASFALTO_CADITOIA, ASFALTO_RATTOPPO, ASFALTO_BUCA;
 	/** The paint of the streets (ST-06), a layer on the asphalt: lines white and blue, the stripes of the crossings. */
 	public static RigaBlock RIGA_BIANCA, RIGA_BLU, RIGA_GIALLA, STRISCIA_BIANCA, STRISCIA_BIANCA_ROSSA;
 	/** The dark red pavers of the Lungomare Dante Alighieri. */
@@ -129,6 +129,7 @@ public final class Materiali {
 		ASFALTO_TOMBINO = block("asfalto_tombino", 1.4f, StradaBlock::new);
 		ASFALTO_CADITOIA = block("asfalto_caditoia", 1.4f, StradaBlock::new);
 		ASFALTO_RATTOPPO = block("asfalto_rattoppo", 1.4f, StradaBlock::new);
+		ASFALTO_BUCA = block("asfalto_buca", 1.4f, StradaBlock::new);
 		MARCIAPIEDE_ROSSO = block("marciapiede_rosso", 1.6f);
 		MARCIAPIEDE_ROSSO_LASTRA = slab("marciapiede_rosso_lastra", 1.6f);
 		FORMELLA_ALBERO = block("formella_albero", 1.2f);

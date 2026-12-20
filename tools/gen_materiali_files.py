@@ -163,6 +163,7 @@ FAMILIES = {
     "asfalto_tombino": ("full", {"full": ("Asfalto con il tombino", "Asphalt with Manhole", "Asfaltu cû tumminu")}),
     "asfalto_caditoia": ("full", {"full": ("Asfalto con la caditoia", "Asphalt with Gully", "Asfaltu câ caditura")}),
     "asfalto_rattoppo": ("full", {"full": ("Asfalto rattoppato", "Mended Asphalt", "Asfaltu arripizzatu")}),
+    "asfalto_buca": ("full", {"full": ("Asfalto con una buca", "Asphalt with a Pothole", "Asfaltu cu na buca")}),
     "marciapiede_rosso": ("full slab", {
         "full": ("Mattonelle rosse del lungomare", "Seafront Red Pavers", "Mattunella russi dû lungumari"),
         "slab": ("Mezzo blocco di mattonelle rosse", "Seafront Red Paver Slab", "Menzu bloccu di mattunella russi")}),
@@ -674,7 +675,7 @@ def main():
 
 
 # the pavings of the streets (StradaBlock): whole, two pixels lower where cars go, and the three pieces of a slope
-STREETS = ["lastre_grigie", "basole", "basole_diagonale", "asfalto", "asfalto_tombino", "asfalto_caditoia", "asfalto_rattoppo"]
+STREETS = ["lastre_grigie", "basole", "basole_diagonale", "asfalto", "asfalto_tombino", "asfalto_caditoia", "asfalto_rattoppo", "asfalto_buca"]
 
 
 def streets():
