@@ -344,6 +344,18 @@ def fischio_tubi_1():
     return room(at(1.9, (0, soft(hiss)), (0.15, soft(whistle)), (1.15, gulp), (1.35, gulp), (1.7, drip)), 1.9, 0.18, 253)
 
 
+@sound("civic", group="ronzio_lampione")
+def ronzio_lampione_1():
+    """A street lamp gone out (phase 19 [UL-33]): the hum of the ballast at a hundred cycles, its harmonics, and the click and fizz of the lamp trying to
+    light and failing, twice."""
+    t = time(2.4)
+    hum = (np.sin(2 * np.pi * 100 * t) * 0.5 + np.sin(2 * np.pi * 200 * t) * 0.25 + np.sin(2 * np.pi * 300 * t) * 0.12) * 0.22
+    hum = hum * (0.8 + 0.2 * np.sin(2 * np.pi * 0.7 * t))
+    fizz = band(noise(int(RATE * 0.22), 261), 2500, 9000) * np.exp(-np.linspace(0, 6, int(RATE * 0.22))) * 0.4
+    click = band(noise(int(RATE * 0.02), 262), 1500, 7000) * 0.6
+    return room(at(2.4, (0, soft(hum, 0.05, 0.3)), (0.6, click), (0.62, fizz), (1.5, click), (1.52, fizz)), 2.4, 0.1, 263)
+
+
 @sound("world", group="treno_passa")
 def treno_passa_1():
     """A train that goes by: the engines that swell and fade, the beat of the wheels on the joints of the rails, two at a time."""

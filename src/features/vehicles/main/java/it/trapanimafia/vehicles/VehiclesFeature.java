@@ -61,6 +61,10 @@ public final class VehiclesFeature implements ModInitializer {
 	public static final EntityType<AutobotteEntity> AUTOBOTTE = Registry.register(BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("autobotte"),
 			EntityType.Builder.<AutobotteEntity>of(AutobotteEntity::new, MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune().sized(2.2f, 2.8f)
 					.clientTrackingRange(10).updateInterval(1).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("autobotte"))));
+	/** The truck of the electricians of the public lighting (phase 19 [UL-33]). */
+	public static final EntityType<CestelloEntity> CESTELLO = Registry.register(BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("cestello"),
+			EntityType.Builder.<CestelloEntity>of(CestelloEntity::new, MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune().sized(2.2f, 2.8f)
+					.clientTrackingRange(10).updateInterval(1).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("cestello"))));
 
 	public static EntityType<VehicleEntity> type(VehicleType kind) {
 		return TYPES.get(kind);

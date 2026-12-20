@@ -349,10 +349,13 @@ public final class ArrediFeature implements ModInitializer {
 		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, TrapaniIds.id(name));
 		BlockBehaviour.Properties properties = BlockBehaviour.Properties.of().strength(strength).sound(sound).noOcclusion()
 				.pushReaction(PushReaction.IMMOVEABLE).setId(key);
+		// the street lamp posts can go out (phase 19 [UL-33]): no light while they are
+		boolean lamp = name.startsWith("lampione_");
 		if (light != null) {
-			properties = properties.lightLevel(light);
+			ToIntFunction<BlockState> base = light;
+			properties = properties.lightLevel(lamp ? state -> state.hasProperty(MultiArredoBlock.LIT) && !state.getValue(MultiArredoBlock.LIT) ? 0 : base.applyAsInt(state) : light);
 		}
-		Block block = Registry.register(BuiltInRegistries.BLOCK, key, MultiArredoBlock.create(properties, parts, north));
+		Block block = Registry.register(BuiltInRegistries.BLOCK, key, lamp ? MultiArredoBlock.lamp(properties, parts, north) : MultiArredoBlock.create(properties, parts, north));
 		TrapaniItems.register(name, p -> new BlockItem(block, p), new Item.Properties().useBlockDescriptionPrefix());
 		ALL.add(block);
 		return block;

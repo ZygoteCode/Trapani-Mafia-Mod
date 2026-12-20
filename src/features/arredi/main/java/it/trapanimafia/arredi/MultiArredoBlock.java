@@ -42,10 +42,14 @@ import java.util.Map;
  */
 public class MultiArredoBlock extends ArredoBlock {
 	public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
+	/** Whether a lamp post is lit: the street lights that fail (phase 19 [UL-33]); only the lamp posts have it. */
+	public static final BooleanProperty LIT = BlockStateProperties.LIT;
 	/** The part offsets of the block being built: read by createBlockStateDefinition, which runs inside super(). */
 	private static int[][] building;
 	/** Whether the block being built opens and closes (it then has the OPEN property). */
 	private static boolean buildingOpenable;
+	/** Whether the block being built is a lamp post that can go out (it then has the LIT property). */
+	private static boolean buildingLamp;
 
 	private final int[][] offsets;
 	private final IntegerProperty part;
@@ -60,6 +64,16 @@ public class MultiArredoBlock extends ArredoBlock {
 	 */
 	public static MultiArredoBlock create(Properties properties, int[][] offsets, VoxelShape... north) {
 		return build(MultiArredoBlock::new, properties, offsets, north, null, null, null);
+	}
+
+	/** A lamp post: a piece like the others that can go out and be lit again (the LIT property, lit at first); its light is nothing while out. */
+	public static MultiArredoBlock lamp(Properties properties, int[][] offsets, VoxelShape... north) {
+		buildingLamp = true;
+		try {
+			return build(MultiArredoBlock::new, properties, offsets, north, null, null, null);
+		} finally {
+			buildingLamp = false;
+		}
 	}
 
 	/** The constructor of a kind of piece, called while the offsets of its parts are known to createBlockStateDefinition. */
@@ -109,6 +123,9 @@ public class MultiArredoBlock extends ArredoBlock {
 			shapes.add(Shapes.rotateHorizontal(shape));
 		}
 		BlockState first = defaultBlockState().setValue(part, 0);
+		if (first.hasProperty(LIT)) {
+			first = first.setValue(LIT, true);
+		}
 		if (open != null) {
 			for (VoxelShape shape : open) {
 				openShapes.add(Shapes.rotateHorizontal(shape));
@@ -125,11 +142,30 @@ public class MultiArredoBlock extends ArredoBlock {
 		if (buildingOpenable) {
 			builder.add(OPEN);
 		}
+		if (buildingLamp) {
+			builder.add(LIT);
+		}
 	}
 
 	/** Whether the piece opens and closes. */
 	public boolean openable() {
 		return !openShapes.isEmpty();
+	}
+
+	/** Whether the piece is a lamp post that can go out. */
+	public boolean lamp() {
+		return defaultBlockState().hasProperty(LIT);
+	}
+
+	/** Puts out or lights again a whole lamp post, part 0 at {@code origin} (the street lights that fail, the blackouts). */
+	public void setLit(LevelAccessor level, BlockPos origin, Direction facing, boolean lit) {
+		for (int k = 0; k < offsets.length; k++) {
+			BlockPos at = partPos(origin, facing, k);
+			BlockState state = level.getBlockState(at);
+			if (state.is(this) && state.hasProperty(LIT) && state.getValue(LIT) != lit) {
+				level.setBlock(at, state.setValue(LIT, lit), UPDATE_ALL);
+			}
+		}
 	}
 
 	/** Opens or closes the whole piece, part 0 at {@code origin} (a click, the shop's hours, the autotest). */
