@@ -2,6 +2,9 @@
 
 ## 0.11.0 — in corso
 
+### Il siciliano (fase 17)
+- **Minecraft in siciliano**: 4.727 testi del gioco base tradotti (blocchi, oggetti, opzioni, menu, tasti, progressi, creature, biomi, messaggi di morte), con i segnaposto controllati; il resto ricade sull'italiano. `tools/esporta_siciliano.py` scrive anche il file per i revisori con le parole incerte segnate (resta in locale: ha accanto i testi di Mojang).
+
 ### Lo Stato contro le mafie (fase 13)
 - **Il falso collaboratore e la revisione**: una lettera dalla Casa circondariale apre un incarico: il fascicolo dal cancelliere, i due testimoni dell'alibi, l'istanza al PM e, due giorni dopo, l'assoluzione in revisione.
 - **Correzione**: la scelta dei tiri sbagliati nella partita di basket non si blocca più nel giorno il cui hash vale zero.
