@@ -170,7 +170,7 @@ final class CasaComune {
 		Map<Integer, Campetti.Campo> pitches = new HashMap<>();
 		for (CivicData.Confiscation c : open) {
 			Uso use = Uso.of(c.use());
-			Campetti.Campo field = use == Uso.CAMPETTO ? Campetti.campo(city.data(), c.x(), c.z()) : null;
+			Campetti.Campo field = use == Uso.CAMPETTO ? Campetti.campo(city.data(), city.index(), c.x(), c.z()) : null;
 			if (field != null) {
 				pitches.put(c.id(), field);
 			}

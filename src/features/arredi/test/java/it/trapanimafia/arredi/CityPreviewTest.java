@@ -33,7 +33,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * environment variable {@code TRAPANI_ANTEPRIMA} ({@code name:x0,z0,x1,z1;...}, in blocks), else a few streets that show
  * every kind of house. {@code TRAPANI_ORA} ({@code 21.5}, {@code day:hour}, or {@code day:hour:concerto}) shows the houses as the town lives at that hour: the lamps
  * that are on, the shutters, the washing (LotLife), and what is put up in the streets that day (SetUps). {@code TRAPANI_BENI} ({@code x,z,BIBLIOTECA;...}, the column of a door) gives some ground
- * floors back to the town (Restituiti).
+ * floors back to the town (Restituiti). {@code TRAPANI_CAMPETTI} (any value) puts the goals of the pitches given back on every pitch of the place (Campetti).
  */
 class CityPreviewTest {
 	private static final String PLACES = "corso:-560,130,-470,190;garibaldi:-190,20,-120,80;giudecca:0,220,60,270;fardella:560,-190,640,-130;"
@@ -142,6 +142,37 @@ class CityPreviewTest {
 			}
 		}
 		System.out.println("at " + asked + ": " + changed + " blocks changed, " + up + " things put up");
+	}
+
+	/** The goals of the pitches given back, on the pitches whose middle is in the place. */
+	private static void pitches(CityRepository.Loaded city, Map<Long, ProtoChunk> chunks, int x0, int z0, int x1, int z1) {
+		if (System.getenv("TRAPANI_CAMPETTI") == null) {
+			return;
+		}
+		int goals = 0;
+		for (var a : city.data().areas()) {
+			if (a.kind() != it.trapanimafia.world.city.CityEnums.AreaKind.PITCH) {
+				continue;
+			}
+			double[] m = a.shape().centroid();
+			int mx = (int) Math.floor(m[0] / 10), mz = (int) Math.floor(m[1] / 10);
+			if (mx < x0 || mx >= x1 || mz < z0 || mz >= z1) {
+				continue;
+			}
+			var field = it.trapanimafia.world.live.Campetti.campo(city.data(), city.index(), mx, mz);
+			if (field == null) {
+				continue;
+			}
+			System.out.println("campetto " + field);
+			for (var e : it.trapanimafia.world.live.Campetti.blocks(field, it.trapanimafia.world.CityTerrain::standY).entrySet()) {
+				ProtoChunk chunk = chunks.get(((long) (e.getKey().getX() >> 4) << 32) | ((e.getKey().getZ() >> 4) & 0xFFFFFFFFL));
+				if (chunk != null) {
+					chunk.setBlockState(e.getKey(), e.getValue(), 0);
+					goals++;
+				}
+			}
+		}
+		System.out.println("porte da calcetto: " + goals + " blocchi");
 	}
 
 	/** Furnishes the ground floors that have been given back to the town. */
@@ -278,6 +309,7 @@ class CityPreviewTest {
 			double ms = (System.nanoTime() - t0) / 1e6 / chunks.size();
 			live(city, chunks, x0, z0, x1, z1);
 			given(city, chunks);
+			pitches(city, chunks, x0, z0, x1, z1);
 			net.minecraft.core.BlockPos.MutableBlockPos p = new net.minecraft.core.BlockPos.MutableBlockPos();
 			for (int z = z0; z < z1; z++) {
 				for (int x = x0; x < x1; x++) {

@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import it.trapanimafia.TrapaniMafiaMod;
 import it.trapanimafia.arredi.MultiArredoBlock;
 import it.trapanimafia.core.TrapaniIds;
+import it.trapanimafia.world.CityIndex;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.city.CityData;
@@ -21,7 +22,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The pitches given back with a confiscated property (phase 16 [NC-93]): when the town turns what an organisation owned into the seat of a football
@@ -48,6 +51,10 @@ public final class Campetti {
 			int ax = Integer.signum(b.x - a.x), az = Integer.signum(b.z - a.z);
 			return new int[] {x + ax * along + az * across, z + az * along + ax * across};
 		}
+	}
+
+	/** A piece of the white lines: where, which piece (riga_campo, riga_campo_angolo, riga_campo_t) and how it is turned. */
+	public record Riga(int x, int z, String piece, Direction facing) {
 	}
 
 	/** How far from the property a pitch may be, in blocks. */
@@ -85,8 +92,8 @@ public final class Campetti {
 		}
 	}
 
-	/** The nearest pitch to a property that can take two goals; null when there is none within reach. Pure. */
-	public static Campo campo(CityData data, int x, int z) {
+	/** The nearest pitch to a property that can take two goals, and has no house standing on it; null when there is none within reach. Pure. */
+	public static Campo campo(CityData data, CityIndex index, int x, int z) {
 		Campo best = null;
 		double nearest = WITHIN;
 		for (Area a : data.areas()) {
@@ -97,7 +104,7 @@ public final class Campetti {
 			double far = Math.hypot(c[0] / 10 - x, c[1] / 10 - z);
 			if (far < nearest) {
 				Campo k = of(a.shape());
-				if (k != null) {
+				if (k != null && !built(data, index, k)) {
 					best = k;
 					nearest = far;
 				}
@@ -134,6 +141,46 @@ public final class Campetti {
 		return new Campo(mx, mz, half, wide, a, b);
 	}
 
+	/** The two goals of a pitch as blocks, every part with its facing, standing on the ground {@code ground} gives: for who draws the pitch without the game. */
+	public static Map<BlockPos, net.minecraft.world.level.block.state.BlockState> blocks(Campo c, java.util.function.IntBinaryOperator ground) {
+		Map<BlockPos, net.minecraft.world.level.block.state.BlockState> out = new LinkedHashMap<>();
+		if (!(BuiltInRegistries.BLOCK.getValue(TrapaniIds.id("porta_calcetto")) instanceof MultiArredoBlock goal)) {
+			return out;
+		}
+		for (Porta p : List.of(c.a, c.b)) {
+			Direction facing = p.facing(), east = facing.getClockWise();
+			BlockPos origin = new BlockPos(p.x - east.getStepX(), ground.applyAsInt(p.x, p.z), p.z - east.getStepZ());
+			for (int k = 0; k < goal.parts(); k++) {
+				out.put(goal.partPos(origin, facing, k), goal.stateOf(facing, k));
+			}
+		}
+		for (Riga r : righe(c)) {
+			net.minecraft.world.level.block.state.BlockState s = state(r);
+			if (s != null) {
+				out.putIfAbsent(new BlockPos(r.x, ground.applyAsInt(r.x, r.z), r.z), s);
+			}
+		}
+		return out;
+	}
+
+	/** Whether houses stand on a pitch: the outline of the map says pitch, but a school or a block of flats covers more than a twentieth of it. Pure. */
+	static boolean built(CityData data, CityIndex index, Campo c) {
+		int samples = 0, covered = 0;
+		for (int along = -c.half; along <= c.half; along += 2) {
+			for (int across = -c.wide; across <= c.wide; across += 2) {
+				int[] at = c.at(along, across);
+				samples++;
+				for (int b : index.buildings(at[0], at[1], at[0], at[1])) {
+					if (data.buildings().get(b).shape().containsBlock(at[0], at[1])) {
+						covered++;
+						break;
+					}
+				}
+			}
+		}
+		return covered * 20 > samples;
+	}
+
 	/** How many blocks one can go from a column in a direction and still be inside. */
 	private static int reach(Polygon2 shape, int x, int z, int dx, int dz) {
 		int n = 0;
@@ -141,6 +188,64 @@ public final class Campetti {
 			n++;
 		}
 		return n;
+	}
+
+	/** The way of a step, east-west or north-south. */
+	private static Direction way(int dx, int dz) {
+		return dx > 0 ? Direction.EAST : dx < 0 ? Direction.WEST : dz > 0 ? Direction.SOUTH : Direction.NORTH;
+	}
+
+	/** A straight line running along a way: the piece is drawn east-west facing north. */
+	private static Direction straight(Direction along) {
+		return along.getAxis() == Direction.Axis.X ? Direction.NORTH : Direction.EAST;
+	}
+
+	/**
+	 * The white lines of a pitch: the two sides, the two goal lines (where there is no goal), the four corners and the halfway line meeting the sides. The
+	 * corner is drawn with its arms east and south facing north, the T with the line east-west and the halfway line south. Pure.
+	 */
+	public static List<Riga> righe(Campo c) {
+		int ax = Integer.signum(c.b.x - c.a.x), az = Integer.signum(c.b.z - c.a.z);
+		Direction along = way(ax, az), across = way(az, ax);
+		List<Riga> out = new ArrayList<>();
+		for (int k = -c.half + 1; k < c.half; k++) {
+			for (int side : new int[] {-1, 1}) {
+				int[] at = c.at(k, side * c.wide);
+				// the halfway line meets the side: the T, with its stem towards the middle
+				out.add(k == 0 ? new Riga(at[0], at[1], "riga_campo_t", side < 0 ? across : across.getOpposite())
+						: new Riga(at[0], at[1], "riga_campo", straight(along)));
+			}
+		}
+		for (int k = -c.wide + 1; k < c.wide; k++) {
+			for (int end : new int[] {-1, 0, 1}) {
+				if (end != 0 && Math.abs(k) <= 1) {
+					continue; // the goal stands there
+				}
+				int[] at = c.at(end * c.half, k);
+				out.add(new Riga(at[0], at[1], "riga_campo", straight(across)));
+			}
+		}
+		for (int end : new int[] {-1, 1}) {
+			for (int side : new int[] {-1, 1}) {
+				int[] at = c.at(end * c.half, side * c.wide);
+				Direction in1 = end < 0 ? along : along.getOpposite(), in2 = side < 0 ? across : across.getOpposite();
+				for (Direction f : Direction.Plane.HORIZONTAL) {
+					java.util.Set<Direction> arms = java.util.Set.of(f.getClockWise(), f.getOpposite());
+					if (arms.equals(java.util.Set.of(in1, in2))) {
+						out.add(new Riga(at[0], at[1], "riga_campo_angolo", f));
+					}
+				}
+			}
+		}
+		return out;
+	}
+
+	/** The block of a piece of the lines, or null where the game does not have it. */
+	private static net.minecraft.world.level.block.state.BlockState state(Riga r) {
+		Block block = BuiltInRegistries.BLOCK.getValue(TrapaniIds.id(r.piece));
+		net.minecraft.world.level.block.state.BlockState s = block.defaultBlockState();
+		return s.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING)
+				? s.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, r.facing) : null;
 	}
 
 	/** The three columns a goal stands on, from the one the player would place to the last. Pure. */
@@ -169,10 +274,19 @@ public final class Campetti {
 				continue;
 			}
 			int placed = place(city, c.a) + place(city, c.b);
+			int painted = 0;
+			for (Riga r : righe(c)) {
+				BlockPos at = new BlockPos(r.x, CityTerrain.standY(r.x, r.z), r.z);
+				net.minecraft.world.level.block.state.BlockState s = state(r);
+				if (s != null && city.getBlockState(at).canBeReplaced() && !city.getBlockState(at.below()).isAir()) {
+					city.setBlock(at, s, Block.UPDATE_ALL);
+					painted++;
+				}
+			}
 			List<String> more = new ArrayList<>(done);
 			more.add(c.key());
 			city.setAttached(Saved.DONE, List.copyOf(more));
-			TrapaniMafiaMod.LOGGER.info("Campetto restituito: {} porte in {},{}", placed, c.x, c.z);
+			TrapaniMafiaMod.LOGGER.info("Campetto restituito: {} porte e {} pezzi di riga in {},{}", placed, painted, c.x, c.z);
 			return; // one at a time
 		}
 	}

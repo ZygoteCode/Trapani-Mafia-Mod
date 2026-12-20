@@ -190,6 +190,11 @@ public class MultiArredoBlock extends ArredoBlock {
 		return true;
 	}
 
+	/** The state of part {@code k} of the piece facing {@code facing}, for who builds without a level (the previews). */
+	public BlockState stateOf(Direction facing, int k) {
+		return defaultBlockState().setValue(FACING, facing).setValue(part, k);
+	}
+
 	/** Puts the whole piece in the world (the autotest and the city generator use this). */
 	public void placeWhole(LevelAccessor level, BlockPos origin, Direction facing, int flags) {
 		BlockState state = defaultBlockState().setValue(FACING, facing);

@@ -1,0 +1,111 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "0": "trapani_mafia:block/arredi/riga_campo",
+  "particle": "trapani_mafia:block/arredi/riga_campo"
+ },
+ "elements": [
+  {
+   "name": "verso_est",
+   "from": [
+    7.0,
+    0,
+    7.0
+   ],
+   "to": [
+    16,
+    0.25,
+    9.0
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0.0,
+      0.0,
+      9.0,
+      2.0
+     ],
+     "texture": "#0"
+    },
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      9.0,
+      0.25
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      0.0,
+      9.0,
+      0.25
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      0.25
+     ],
+     "texture": "#0"
+    }
+   }
+  },
+  {
+   "name": "verso_sud",
+   "from": [
+    7.0,
+    0,
+    9.0
+   ],
+   "to": [
+    9.0,
+    0.25,
+    16
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      7.0
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      0.0,
+      7.0,
+      0.25
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      0.0,
+      7.0,
+      0.25
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      0.25
+     ],
+     "texture": "#0"
+    }
+   }
+  }
+ ]
+}

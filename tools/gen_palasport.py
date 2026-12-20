@@ -21,6 +21,7 @@ SEATS = {"verde": "#2E7A56", "giallo": "#D9B64A", "bianco": "#D5DCCB"}
 draft.SIZES.update({"seggiolino_" + s: 16 for s in SEATS})
 draft.SIZES["canestro"] = 64
 draft.SIZES["porta_calcetto"] = 64
+draft.SIZES["riga_campo"] = 16
 
 
 def textures():
@@ -74,6 +75,13 @@ def textures():
                 if (x - x0) % 4 == 0 or (y - y0) % 4 == 0:
                     a.px(x, y, shade(hexc("#F1F1EA"), 0.93 if (x * 7 + y * 3) % 11 == 0 else 1.0))
     a.save("porta_calcetto")
+    a = Sheet(16, 16, 4130)
+    # the white paint of the lines of a pitch on the grass, a little worn: brighter where it was painted again
+    for y in range(16):
+        for x in range(16):
+            worn = (x * 5 + y * 11) % 13 == 0
+            a.px(x, y, shade(hexc("#F3F3EC"), 0.86 if worn else 1.0 - 0.02 * ((x + y) % 3)))
+    a.save("riga_campo")
 
 
 def seats():
@@ -138,10 +146,32 @@ def goal():
     p.write()
 
 
+def lines():
+    """
+    The lines of the pitches given back: two pixels wide (twelve centimetres, as the real ones), a breath above the grass. Drawn facing north: the line runs east-west;
+    the corner goes east and south from the middle of the cell; the T is a line east-west with the halfway line going south.
+    """
+    c = "riga_campo"
+    paint = R(c, 0, 0, 16, 16, True)
+    h, a, b = 0.25, 7.0, 9.0
+    p = Piece("riga_campo", c, ao=False)
+    p.box("riga", (0, 0, a), (16, h, b), paint, "up north south")
+    p.write()
+    p = Piece("riga_campo_angolo", c, ao=False)
+    p.box("verso_est", (a, 0, a), (16, h, b), paint, "up north south east")
+    p.box("verso_sud", (a, 0, b), (b, h, 16), paint, "up east west south")
+    p.write()
+    p = Piece("riga_campo_t", c, ao=False)
+    p.box("riga", (0, 0, a), (16, h, b), paint, "up north south")
+    p.box("meta_campo", (a, 0, b), (b, h, 16), paint, "up east west south")
+    p.write()
+
+
 if __name__ == "__main__":
     textures()
     shutil.rmtree(draft.OUT, ignore_errors=True)
     seats()
     basket()
     goal()
+    lines()
     print("drafts in", draft.OUT, len(os.listdir(draft.OUT)))

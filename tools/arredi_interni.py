@@ -443,6 +443,9 @@ PIECES = {
     "canestro": dict(names=("Canestro da basket", "Basketball Stand", "Canestru dû baschet"), parts=[(0, 0, 0), (0, 1, 0), (0, 2, 0), (0, 3, 0)], sound="metal", hard=2),
     "porta_calcetto": dict(names=("Porta da calcetto", "Five-a-side Goal", "Porta dû calcettu"), parts=[(x, y, 0) for y in (0, 1) for x in (0, 1, 2)], sound="metal", hard=2,
                            walk=True),
+    "riga_campo": dict(names=("Riga del campo", "Pitch Line", "Riga dû campu"), sound="stone", soft=True),
+    "riga_campo_angolo": dict(names=("Angolo del campo", "Pitch Corner Line", "Angulu dû campu"), sound="stone", soft=True),
+    "riga_campo_t": dict(names=("Riga di metà campo", "Halfway Line Joint", "Riga di menzu campu"), sound="stone", soft=True),
 }
 
 

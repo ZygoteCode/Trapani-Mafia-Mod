@@ -212,7 +212,7 @@ Tutte le decisioni sono lato server (denaro, acquisti, missioni, relazioni). I d
 
 - **Modelli**: arredi, personaggi, veicoli, navi e vare si fanno con il Blockbench MCP (`tools/blockbench_mcp.py`, `tools/entita_bb.py`); i progetti stanno in `art/blockbench/`, le texture le disegna Python. `python -P -E tools/sync_arredi.py` registra gli arredi nella mod.
 - **Suoni**: `tools/gen_suoni.py` li costruisce da zero (numpy e ffmpeg), senza registrazioni di terzi.
-- **Anteprime senza il gioco**: `CityPreviewTest` scrive i blocchi di un pezzo di città e `tools/preview_strada.py` lo disegna da un punto di vista, di giorno o di notte; `MonumentsTest` e `tools/preview_monumenti.py` fanno lo stesso per i monumenti.
+- **Anteprime senza il gioco**: `CityPreviewTest` scrive i blocchi di un pezzo di città e `tools/preview_strada.py` lo disegna da un punto di vista, di giorno o di notte; `MonumentsTest` e `tools/preview_monumenti.py` fanno lo stesso per i monumenti. `tools/cartolina_anteprima.py` fa di qualsiasi anteprima una cartolina di Trapani (bordo bianco, saluti in corsivo, francobollo con la falce, timbro del giorno); con `TRAPANI_CAMPETTI=1` le anteprime mettono anche le porte e le righe dei campetti restituiti.
 - **Test**: i test JUnit girano senza Minecraft avviato; l'autotest nel client vero (`runAutotestCity`) si lancia quando serve guardare tutto insieme. Che cosa è provato e come: [docs/TESTING.md](docs/TESTING.md).
 - **Regole**: [CONTRIBUTING.md](CONTRIBUTING.md) e [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Contenuti: organizzazioni e capi solo inventati, nessun nome di autori di reati, rispetto per la religione e per le vittime, nessun marchio, la Sicilia non è la mafia.
 
