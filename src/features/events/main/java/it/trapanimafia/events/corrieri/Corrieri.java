@@ -296,6 +296,29 @@ public final class Corrieri implements DialogueOptions.Provider {
 				Component.translatable("trapani_mafia.corrieri.origine." + from.name().toLowerCase(java.util.Locale.ROOT)), due - day));
 	}
 
+	/**
+	 * A parcel sent from the post office by a player to another (phase 19 [UL-11]): it travels a working day, as from the province, and then goes the way of
+	 * the parcels: the van, the neighbour or the locker. Nothing back if it goes back.
+	 */
+	public static void send(ServerPlayer from, UUID to, String item) {
+		ServerLevel city = TrapaniWorld.level(from.level().getServer());
+		if (city == null) {
+			return;
+		}
+		long day = CityCalendar.day(city.getOverworldClockTime());
+		Data d = data(city.getServer());
+		int firm = (int) Math.floorMod(CityHash.mix(d.next() * 13L), (long) GiroCorrieri.FIRMS.length);
+		long due = GiroCorrieri.arrives(day, GiroCorrieri.Origine.PROVINCIA, x -> CityCalendar.weekday(x) != 6 && !CityCalendar.holiday(x));
+		List<Pacco> all = new ArrayList<>(d.all());
+		all.add(new Pacco(d.next(), to, item, firm, day, due, VIAGGIO, -1, -1, "", -1, Optional.empty(), 0));
+		keep(city.getServer(), new Data(List.copyOf(all), d.next() + 1, d.lockers(), d.checked()));
+		ServerPlayer p = city.getServer().getPlayerList().getPlayer(to);
+		if (p != null) {
+			PhoneService.notify(p, Component.literal(GiroCorrieri.FIRMS[firm]), "comune", Component.translatable("trapani_mafia.corrieri.da_giocatore", from.getName().getString(),
+					name(item)));
+		}
+	}
+
 	/** The lines of one's parcels for the app and the command: «key|arg|arg». */
 	static List<String> rows(ServerPlayer p) {
 		List<String> out = new ArrayList<>();

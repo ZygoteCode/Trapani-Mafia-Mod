@@ -729,6 +729,28 @@ def tanica():
 
 
 @thing
+def borsa_postino():
+    """The bag of the postman (phase 19 [UL-11]): yellow canvas gone a little pale, the flap with its buckle, the letters sticking out at the top, carried at
+    the side by the strap."""
+    t = Thing("borsa_postino", 2403, 64)
+    canvas, flap, strap = hexc("#E6C13A"), hexc("#C9A42A"), hexc("#7A5A2A")
+
+    def body(side, i, j, w, h):
+        if side == "up":
+            return shade(canvas, 1.05)
+        if side == "down":
+            return shade(flap, 0.85)
+        return shade(canvas, 1.0 - 0.06 * (j == h - 1) + 0.03 * ((i + j) % 3 == 0))
+    t.box("sacca", (3, 0, 5), (9, 7, 3), body)
+    t.box("patta", (3, 4.5, 4.6), (9, 3, 0.6), lambda side, i, j, w, h: shade(flap, 1.0) if not (side == "front" and j == h - 1 and 3 <= i <= 5) else shade(strap, 1.2))
+    t.box("lettere", (4, 7, 5.6), (5, 1.4, 1.6), lambda side, i, j, w, h: (236, 234, 226) if (i + j) % 3 else (214, 206, 186))
+    t.box("cinghia_dietro", (3.2, 7, 6.2), (0.8, 6, 0.6), plain("#7A5A2A"))
+    t.box("cinghia_davanti", (11, 7, 6.2), (0.8, 6, 0.6), plain("#7A5A2A"))
+    t.box("cinghia_sopra", (3.2, 12.6, 6.2), (8.6, 0.8, 0.6), plain("#7A5A2A"))
+    return t
+
+
+@thing
 def ciaccula():
     """The wooden clapper that gives the orders to who carries: a board with its handle and the loose one that strikes it."""
     t = Thing("ciaccula", 2201, 32)
@@ -960,6 +982,7 @@ DISPLAY = {
     # held between both hands before the chest, as the tray of sweets is (Gesto.PORTA)
     "scatola_trasloco": display(((24, 0, 0), (-4.8, 3.0, 2.0), 0.66)),
     "tanica": display(hanging(10.6, 0.62)),
+    "borsa_postino": display(hanging(13.0, 0.62)),
     "cannistru": display(hanging(11.2, 0.62)), "crisantemi": display(((24, 0, 0), (0, 3, 1), 0.7)), "ramo_alloro": display(((14, 0, 0), (0, 3, 1), 0.72)),
     "ciaramedda": display(((60, 0, 0), (-3.6, 4.4, 2.4), 0.78)),
 }

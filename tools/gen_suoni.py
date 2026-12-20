@@ -385,6 +385,19 @@ def martello_pneumatico_1():
     return room(at(2.6, (0, blows + hiss), (0.95, crack)), 2.6, 0.08, 284)
 
 
+@sound("events", group="cassetta_posta")
+def cassetta_posta_1():
+    """The letters into the letterbox of a door (phase 19 [UL-11]): the flap lifted, the paper that slides in and falls, the flap that claps back."""
+    t = time(0.9)
+    n = int(RATE * 0.25)
+    slide = band(noise(n, 302), 900, 6000) * np.linspace(0.05, 0.18, n) * np.exp(-np.linspace(0, 2, n))
+    m = int(RATE * 0.12)
+    clap = (band(noise(m, 303), 200, 3500) * 0.6 + np.sin(2 * np.pi * 520 * np.arange(m) / RATE) * 0.25) * np.exp(-np.linspace(0, 9, m))
+    k = int(RATE * 0.08)
+    flop = band(noise(k, 304), 120, 1200) * np.exp(-np.linspace(0, 7, k)) * 0.35
+    return room(at(0.9, (0.0, clap * 0.5), (0.1, slide), (0.38, flop), (0.55, clap)), 0.9, 0.04, 305)
+
+
 @sound("events", group="citofono_corriere")
 def citofono_corriere_1():
     """The intercom pressed by the courier (phase 19 [UL-9]): the buzz of the old apartment intercom, two pushes, the hum of the line between them."""

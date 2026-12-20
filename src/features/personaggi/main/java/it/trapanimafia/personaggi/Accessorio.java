@@ -25,7 +25,9 @@ public enum Accessorio {
 	/** The box of who moves house, carried before the body with both hands (phase 16). */
 	SCATOLA_TRASLOCO(false),
 	/** The jerrycan of who goes to the water tanker, carried at the side by its handle (phase 19 [UL-7]). */
-	TANICA(false);
+	TANICA(false),
+	/** The yellow bag of the postman, at the side by its strap (phase 19 [UL-11]). */
+	BORSA_POSTINO(false);
 
 	private final boolean worn;
 

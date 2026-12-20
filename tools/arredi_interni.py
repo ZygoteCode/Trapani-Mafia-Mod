@@ -452,6 +452,7 @@ PIECES = {
     "scatolone": dict(names=("Scatolone del trasloco", "Moving Box", "Scatuluni dô traslocu"), sound="wool", hard=0.4, shape=[2, 0, 2, 14, 10, 14]),
     "colonnina_carburante": dict(names=("Colonnina del carburante", "Fuel Pump", "Culunnina dâ benzina"), parts=TALL, sound="metal", hard=2.0,
                                  shape=[0.5, 0, 2, 15.5, 27.4, 14]),
+    "cassetta_postale": dict(names=("Cassetta postale", "Letterbox", "Cascetta dâ posta"), parts=TALL, sound="metal", hard=2.0, shape=[3, 0, 4, 13, 25.4, 12]),
     "armadietto_ritiri": dict(names=("Armadietto dei ritiri", "Parcel Locker", "Armadiettu dî pacchi"), parts=BIG, sound="metal", hard=3.0, light=4,
                               shape=[0, 0, 3.4, 32, 30.5, 13.6]),
     "stazione_bici": dict(names=("Stazione delle bici a noleggio", "Bike Sharing Station", "Stazzioni dî bici a nolu"), parts=TALL, sound="metal", hard=2.0, light=3,

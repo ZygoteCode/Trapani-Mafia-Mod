@@ -139,6 +139,7 @@ public final class EventsFeature implements ModInitializer {
 		Ambulatorio.register();
 		Consegne.register();
 		it.trapanimafia.events.corrieri.Corrieri.register();
+		it.trapanimafia.events.posta.Posta.register();
 		Prenotazioni.register();
 		Guasti.register();
 		Enigma.register();

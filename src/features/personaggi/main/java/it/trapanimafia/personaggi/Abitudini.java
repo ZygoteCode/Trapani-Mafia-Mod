@@ -68,6 +68,10 @@ public final class Abitudini {
 		if (m.doing() == Activity.ACQUA && m.age() >= 12) {
 			return Abitudine.keeps(TANICA, null);
 		}
+		// the round of the postman: the yellow bag at the side (phase 19 [UL-11])
+		if (m.doing() == Activity.POSTA && m.age() >= 18) {
+			return Abitudine.keeps(BORSA_POSTINO, null);
+		}
 		Abitudine feast = feast(m);
 		if (feast != null) {
 			return feast;

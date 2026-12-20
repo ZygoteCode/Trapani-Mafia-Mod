@@ -13,7 +13,9 @@ public enum Activity {
 	/** The morning of a move: from the van to the front door and back, a box in the arms (phase 16). */
 	TRASLOCO(true),
 	/** The water by turns: to the queue of the water tanker and home again with the jerrycan (phase 19 [UL-7]). */
-	ACQUA(true);
+	ACQUA(true),
+	/** The round of the postman, from letterbox to letterbox (phase 19 [UL-11]). */
+	POSTA(true);
 
 	private final boolean outdoors;
 
