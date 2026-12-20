@@ -27,6 +27,9 @@ public final class VehiclesClient implements ClientModInitializer {
 				}
 			}
 		});
+		ModelLayerRegistry.registerModelLayer(CarroAttrezziRenderer.LAYER, SoccorsoModels::carroAttrezzi);
+		EntityRendererProvider<it.trapanimafia.vehicles.CarroAttrezziEntity> carro = CarroAttrezziRenderer::new;
+		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(VehiclesFeature.CARRO_ATTREZZI), carro);
 		for (VehicleType kind : VehicleType.values()) {
 			ModelLayerRegistry.registerModelLayer(VehicleModels.layer(kind), () -> VehicleModels.create(kind));
 			EntityRendererProvider<VehicleEntity> provider = context -> new VehicleRenderer(context, kind);

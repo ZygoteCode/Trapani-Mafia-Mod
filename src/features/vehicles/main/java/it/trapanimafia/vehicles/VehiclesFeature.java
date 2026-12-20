@@ -42,6 +42,11 @@ public final class VehiclesFeature implements ModInitializer {
 		}
 	}
 
+	/** The tow truck of the road assistance (see Soccorso). */
+	public static final EntityType<CarroAttrezziEntity> CARRO_ATTREZZI = Registry.register(BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("carro_attrezzi"),
+			EntityType.Builder.<CarroAttrezziEntity>of(CarroAttrezziEntity::new, MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune().sized(2.2f, 2.4f)
+					.clientTrackingRange(10).updateInterval(1).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("carro_attrezzi"))));
+
 	public static EntityType<VehicleEntity> type(VehicleType kind) {
 		return TYPES.get(kind);
 	}
@@ -70,6 +75,7 @@ public final class VehiclesFeature implements ModInitializer {
 				TrafficDirector.get().tick(level);
 				TaxiService.tick(level);
 				LineBuses.get().tick(level);
+				Soccorso.tick(level);
 				if (level.getGameTime() % 20 == 13) {
 					TrafficLights.tick(level);
 				}

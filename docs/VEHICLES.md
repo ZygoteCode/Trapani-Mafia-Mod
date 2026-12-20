@@ -169,3 +169,7 @@ L'autobus grande (`VehicleType.AUTOBUS`) ha dopo gli otto sedili sei posti in pi
 
 Salire e scendere non è più un salto: chi arriva alla porta di mezzo fa i due gradini fino al pavimento in 14 tick (`Passeggeri.onTheStep`, lungo la porta in modo uniforme e in alto in due scalini addolciti), poi prende il suo posto; chi scende parte dal pavimento dentro la porta e scende i due gradini fino al marciapiede, poi va a piedi. L'autobus aspetta che i gradini siano liberi. Prove: `AutobusAPiediTest`. Anteprime: `tools/preview_autobus.py` (la fermata e il corridoio, senza il gioco).
 
+## Il carro attrezzi che si vede arrivare (v0.11.0, fase 16)
+
+Quando il soccorso stradale chiamato dal telefono (`Danni.call`) arriva dopo la mezz'ora, se un giocatore è entro 96 blocchi `Soccorso.start` mette in strada il carro attrezzi (`CarroAttrezziEntity`, modello e clip «viaggio», «carica» e «inclina» fatti nel MCP di Blockbench da `tools/gen_carro_attrezzi.py`): compare 60 blocchi dietro l'auto lungo la via vera (`world.RoadWalk`, la stessa del furgone dei traslochi), guida a 0,32 blocchi a tick, la sorpassa spostandosi a sinistra (`aside`) e rientra prima di fermarsi 6,1 blocchi davanti; il pianale scivola indietro e scende (30 tick), il verricello porta l'auto sul pianale (90 tick), il pianale risale e il carro riparte per 56 blocchi con l'auto sopra; alla fine l'auto è all'officina riparata, come prima (`plan` dice i tempi). Senza nessuno vicino l'auto va direttamente all'officina. Prove: `SoccorsoTest`. Anteprima: `tools/preview_soccorso.py`.
+

@@ -123,6 +123,7 @@ public final class Danni implements DialogueOptions.Provider {
 	}
 
 	static void clear() {
+		Soccorso.clear();
 		DRIVEN.clear();
 		garages = null;
 		garagesOf = null;
@@ -196,12 +197,21 @@ public final class Danni implements DialogueOptions.Provider {
 			}
 			CityLocator.StreetHit door = CityLocator.nearestStreet(CityRepository.get(), g.blockX(), g.blockZ(), 60);
 			double x = door == null ? g.blockX() : door.x(), z = door == null ? g.blockZ() : door.z();
-			car.ejectPassengers();
-			car.teleportTo(x + 0.5, CityTerrain.streetStandY(x, z), z + 0.5);
-			car.mend();
 			String street = door == null ? "" : door.name();
-			PhoneService.notify(owner, Component.translatable("trapani_mafia.danni.soccorso.mittente"), "soccorso",
-					Component.translatable("trapani_mafia.danni.soccorso.fatto", street, Money.format(cost)));
+			Runnable toTheGarage = () -> {
+				ServerPlayer still = server.getPlayerList().getPlayer(who);
+				car.ejectPassengers();
+				car.teleportTo(x + 0.5, CityTerrain.streetStandY(x, z), z + 0.5);
+				car.mend();
+				if (still != null) {
+					PhoneService.notify(still, Component.translatable("trapani_mafia.danni.soccorso.mittente"), "soccorso",
+							Component.translatable("trapani_mafia.danni.soccorso.fatto", street, Money.format(cost)));
+				}
+			};
+			// with somebody near to see it, the tow truck comes along the street and takes the car away; otherwise the car is simply at the garage
+			if (!Soccorso.start(city, car, who, toTheGarage)) {
+				toTheGarage.run();
+			}
 		});
 		return "trapani_mafia.danni.soccorso.arriva";
 	}
