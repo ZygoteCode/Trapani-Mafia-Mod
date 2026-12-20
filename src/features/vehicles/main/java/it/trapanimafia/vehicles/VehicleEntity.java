@@ -45,6 +45,8 @@ public final class VehicleEntity extends Mob {
 	/** On a bus: who has each seat, by the number of their entity, 0 where nobody sits; and what is written over the windscreen. */
 	private static final EntityDataAccessor<String> SEATS = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.STRING);
 	private static final EntityDataAccessor<String> SIGN = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.STRING);
+	/** How sound it is, from 100 down to 0, broken down (see {@link Danni}). */
+	private static final EntityDataAccessor<Integer> CONDITION = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.INT);
 	/** How far the seat of a bus is over the point that the seats of the players are measured from, and the hips of who sits over their feet. */
 	private static final double CUSHION = 0.2, HIPS = 0.58;
 
@@ -53,6 +55,10 @@ public final class VehicleEntity extends Mob {
 	private float speed;
 	private Vec3 lastServerPos;
 	private final Map<UUID, Long> recentlyHit = new HashMap<>();
+	/** How far it went in the tick before, on the server; until when the engine is stalled, on the side that drives; where its triangle is. */
+	private double lastMoved;
+	private int stalledUntil;
+	private net.minecraft.core.BlockPos triangle;
 	/** What the client has made ready of the words of {@link #sign()}. */
 	public Object drawn;
 	private String seatsRead = "";
@@ -82,6 +88,71 @@ public final class VehicleEntity extends Mob {
 		builder.define(SELLER, false);
 		builder.define(SEATS, "");
 		builder.define(SIGN, "");
+		builder.define(CONDITION, 100);
+	}
+
+	/** How sound the vehicle is: 100 new, 0 broken down. */
+	public int condition() {
+		return entityData.get(CONDITION);
+	}
+
+	/** Whether it is broken down: the hazard lights blink. */
+	public boolean brokenDown() {
+		return condition() <= 0;
+	}
+
+	/** A knock: its state goes down; at nothing it breaks down, and the triangle goes behind it. Server side. */
+	void damage(int points, ServerPlayer driver) {
+		int before = condition(), now = Math.max(0, before - points);
+		entityData.set(CONDITION, now);
+		level().playSound(null, blockPosition(), net.minecraft.sounds.SoundEvents.ANVIL_LAND, net.minecraft.sounds.SoundSource.NEUTRAL, 0.35f, 0.7f + random.nextFloat() * 0.2f);
+		if (driver != null) {
+			driver.sendOverlayMessage(Component.translatable(now <= 0 ? "trapani_mafia.danni.panne" : "trapani_mafia.danni.botta", now));
+			if (now <= 0) {
+				driver.sendSystemMessage(Component.translatable("trapani_mafia.danni.panne.aiuto").withStyle(net.minecraft.ChatFormatting.YELLOW));
+				it.trapanimafia.phone.PhoneService.addContact(driver, Danni.SOCCORSO, "Soccorso stradale", "trapani_mafia.numeri.soccorso");
+			}
+		}
+		if (now <= 0 && before > 0) {
+			putTriangle();
+		}
+	}
+
+	/** Put back as new by the garage: the triangle is taken away. */
+	public void mend() {
+		entityData.set(CONDITION, 100);
+		takeTriangle();
+	}
+
+	/** The red triangle four blocks behind, on the road, where there is room. */
+	private void putTriangle() {
+		if (!(level() instanceof ServerLevel server)) {
+			return;
+		}
+		double yaw = Math.toRadians(getYRot());
+		double bx = getX() + Math.sin(yaw) * (kind.width() + 4), bz = getZ() - Math.cos(yaw) * (kind.width() + 4);
+		net.minecraft.core.BlockPos at = net.minecraft.core.BlockPos.containing(bx, getY(), bz);
+		var block = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(it.trapanimafia.core.TrapaniIds.id("triangolo_emergenza"));
+		var state = block.defaultBlockState();
+		if (state.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING)) {
+			state = state.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, getDirection());
+		}
+		for (int up = 0; up < 3; up++) {
+			net.minecraft.core.BlockPos p = at.above(up);
+			if (server.getBlockState(p).canBeReplaced() && !server.getBlockState(p.below()).isAir()) {
+				server.setBlock(p, state, net.minecraft.world.level.block.Block.UPDATE_ALL);
+				triangle = p;
+				return;
+			}
+		}
+	}
+
+	private void takeTriangle() {
+		if (triangle != null && level() instanceof ServerLevel server
+				&& net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(server.getBlockState(triangle).getBlock()).getPath().equals("triangolo_emergenza")) {
+			server.removeBlock(triangle, false);
+		}
+		triangle = null;
 	}
 
 	public VehicleType kind() {
@@ -170,6 +241,10 @@ public final class VehicleEntity extends Mob {
 	protected void addAdditionalSaveData(ValueOutput out) {
 		super.addAdditionalSaveData(out);
 		out.putInt("color", color());
+		out.putInt("stato", condition());
+		if (triangle != null) {
+			out.putLong("triangolo", triangle.asLong());
+		}
 		if (owner != null) {
 			out.store("owner", UUIDUtil.CODEC, owner);
 		}
@@ -179,6 +254,9 @@ public final class VehicleEntity extends Mob {
 	protected void readAdditionalSaveData(ValueInput in) {
 		super.readAdditionalSaveData(in);
 		setColor(in.getIntOr("color", 0));
+		entityData.set(CONDITION, Math.clamp(in.getIntOr("stato", 100), 0, 100));
+		long t = in.getLongOr("triangolo", Long.MIN_VALUE);
+		triangle = t == Long.MIN_VALUE ? null : net.minecraft.core.BlockPos.of(t);
 		owner = in.read("owner", UUIDUtil.CODEC).orElse(null);
 	}
 
@@ -406,8 +484,19 @@ public final class VehicleEntity extends Mob {
 		}
 		float forward = player.zza;
 		float strafe = player.xxa;
+		int state = condition();
+		if (Danni.stalls(state, tickCount, getId())) {
+			stalledUntil = tickCount + 40;
+			player.sendOverlayMessage(Component.translatable("trapani_mafia.danni.spento"));
+		}
+		if (state <= 0 || tickCount < stalledUntil) {
+			forward = 0; // broken down, or the engine has stalled: it only rolls to a stop
+			if (state <= 0 && tickCount % 60 == 0) {
+				player.sendOverlayMessage(Component.translatable("trapani_mafia.danni.panne", 0));
+			}
+		}
 		if (forward > 0.01f) {
-			speed = Math.min(kind.maxSpeed(), speed + kind.acceleration());
+			speed = Math.min(kind.maxSpeed() * Danni.pace(state), speed + kind.acceleration());
 		} else if (forward < -0.01f) {
 			speed = speed > 0 ? Math.max(0f, speed - kind.acceleration() * 3f) : Math.max(-kind.maxReverse(), speed - kind.acceleration());
 		} else {
@@ -440,15 +529,33 @@ public final class VehicleEntity extends Mob {
 		if (getControllingPassenger() == null) {
 			speed = 0f;
 		}
-		if (level() instanceof ServerLevel && getControllingPassenger() instanceof ServerPlayer driver) {
+		if (level() instanceof ServerLevel server && getControllingPassenger() instanceof ServerPlayer driver) {
 			Vec3 pos = position();
 			double moved = lastServerPos == null ? 0 : pos.distanceTo(lastServerPos);
 			lastServerPos = pos;
 			if (moved > 0.2) {
 				hitPedestrians(driver, moved);
 			}
+			// a run into something: going fast, stopped all at once
+			int knock = isTraffic() || owner == null ? 0 : Danni.knock(lastMoved, moved, kind.maxSpeed());
+			if (knock > 0) {
+				damage(knock, driver);
+				Danni.knocked(driver, Danni.day(server));
+			} else if (moved < 2) {
+				Danni.drove(driver, Danni.day(server), moved);
+			}
+			lastMoved = moved;
 		} else {
 			lastServerPos = null;
+			lastMoved = 0;
+		}
+		// the engine that smokes, from the bonnet
+		int puff = Danni.smoke(condition());
+		if (level().isClientSide() && puff > 0 && tickCount % puff == 0) {
+			double yaw = Math.toRadians(getYRot());
+			double fx = getX() - Math.sin(yaw) * (kind.width() * 0.9), fz = getZ() + Math.cos(yaw) * (kind.width() * 0.9);
+			level().addParticle(condition() < 25 ? net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE : net.minecraft.core.particles.ParticleTypes.SMOKE,
+					fx + (random.nextDouble() - 0.5) * 0.3, getY() + kind.height() * 0.6, fz + (random.nextDouble() - 0.5) * 0.3, 0, 0.04, 0);
 		}
 	}
 
@@ -462,6 +569,7 @@ public final class VehicleEntity extends Mob {
 			c.push(away.x * 0.8, 0.3, away.z * 0.8);
 			if (moved > 0.3 && c.residentId() != null && recentlyHit.putIfAbsent(c.residentId(), now) == null) {
 				TrapaniEvents.CRIME_COMMITTED.invoker().onCrime(driver, "investimento", 2, c.blockPosition(), c.residentId());
+				Danni.knocked(driver, Danni.day((ServerLevel) level()));
 			}
 		}
 	}

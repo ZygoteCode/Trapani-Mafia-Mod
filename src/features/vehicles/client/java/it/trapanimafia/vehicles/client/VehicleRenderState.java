@@ -13,6 +13,8 @@ public final class VehicleRenderState extends LivingEntityRenderState {
 	public boolean seller;
 	/** The lamps are lit. */
 	public boolean lights;
+	/** Broken down: the hazard lights; and whether they are on in this moment of their blinking. */
+	public boolean hazard, blink;
 	/** What a bus has on its signs, or null. */
 	InsegnaLinea.Words words;
 	/** The local player sits inside and looks in first person. */

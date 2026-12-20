@@ -165,6 +165,7 @@ public final class PhoneFeature implements ModInitializer {
 				// the useful numbers, already in the phone
 				PhoneService.addContact(player, it.trapanimafia.core.Numeri.EMERGENZA, "112 · Numero unico di emergenza", "trapani_mafia.numeri.112");
 				PhoneService.addContact(player, it.trapanimafia.core.Numeri.ANTIRACKET, "Sportello Antiracket", "trapani_mafia.numeri.antiracket");
+				PhoneService.addContact(player, it.trapanimafia.core.Numeri.SOCCORSO, "Soccorso stradale", "trapani_mafia.numeri.soccorso");
 				PhoneData d = PhoneService.data(player);
 				PhoneService.notify(player, Component.literal("Trinacria Mobile"), "operator",
 						Component.translatable("trapani_mafia.phone.welcome", d.number()));

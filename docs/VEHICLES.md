@@ -141,3 +141,11 @@ Ogni mattina alle 6 (`Rimozione`) si guarda dove sono i mezzi dei giocatori: que
 
 Chi guida un mezzo suona il clacson con il tasto H (modificabile nei comandi, categoria della mod): il colpetto trapanese, più acuto sul motorino e sul motocarro, sentito da tutti intorno; al massimo uno al secondo (`Clacson`, pacchetto `Clacson.Suona`).
 
+## Danni, guasti e guida prudente (v0.11.0, fase 16)
+
+Il mezzo di un giocatore ha uno stato da 100 a 0 (`VehicleEntity.condition`, salvato). Il server guarda quanto il mezzo si sposta a ogni tick: chi andava ad almeno il 55% della velocità massima e si ferma di colpo (meno di un quinto in un tick) ha fatto un urto, che toglie da 8 a 40 punti, di più quanto più forte andava (`Danni.knock`); frenare da soli non conta. Sotto il 60% il motore fuma dal cofano, più spesso quanto peggio sta; sotto il 35% il mezzo perde forza (fino al 60% della velocità) e circa ogni quarantacinque secondi di guida il motore si spegne per due secondi; a zero è in panne: non parte, lampeggiano le quattro frecce (`FrecceLayer`, con le texture `*_frecce.png` di `tools/gen_frecce.py`) e il triangolo d'emergenza (pezzo nuovo fatto nel MCP di Blockbench da `tools/gen_soccorso.py`) va quattro blocchi dietro, sulla strada.
+
+Dal telefono il numero «Carro attrezzi e officina» (`Numeri.SOCCORSO`) manda il carro attrezzi: dopo mezz'ora porta il mezzo sulla strada davanti all'officina più vicina (le officine sono quelle di OpenStreetMap) e lo ripara; si pagano € 40 più € 1,50 per ogni punto mancante, e il telefono dice dove è il mezzo. Chi porta un mezzo ammaccato davanti a un'officina può chiedere al meccanico «Me lo sistema?»: paga i punti che mancano e il mezzo è come nuovo. Chi guida seicento blocchi in un giorno senza urti e senza investire nessuno guadagna un punto di stima della città, una volta al giorno.
+
+Prove: `DanniTest` (l'urto solo andando forte contro qualcosa, il motore debole che fuma, rallenta e si spegne circa una volta ogni quarantacinque secondi, l'officina che chiede quello che è rotto).
+

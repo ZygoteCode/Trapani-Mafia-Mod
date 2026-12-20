@@ -21,6 +21,7 @@ public final class VehicleRenderer extends LivingEntityRenderer<VehicleEntity, V
 			textures[i] = TrapaniIds.id("textures/entity/veicolo/" + kind.id() + "_" + i + ".png");
 		}
 		addLayer(new FariLayer(this, kind));
+		addLayer(new FrecceLayer(this, kind));
 		font = context.getFont();
 		if (kind.bus()) {
 			addLayer(new InsegnaLinea(this, font, kind));
@@ -42,6 +43,8 @@ public final class VehicleRenderer extends LivingEntityRenderer<VehicleEntity, V
 		state.taxi = entity.isTaxi();
 		double hour = CityCalendar.hour(entity.level().getOverworldClockTime());
 		state.lights = (entity.isTraffic() || !entity.getPassengers().isEmpty()) && (hour < 6.8 || hour >= 18.2 || entity.level().isRaining());
+		state.hazard = entity.brokenDown();
+		state.blink = (entity.tickCount + partialTick) % 20 < 10;
 		state.words = null;
 		if (entity.kind().bus() && !entity.sign().isEmpty() && state.distanceToCameraSq < READABLE * READABLE) {
 			if (!(entity.drawn instanceof InsegnaLinea.Words ready) || !ready.sign().equals(entity.sign())) {
