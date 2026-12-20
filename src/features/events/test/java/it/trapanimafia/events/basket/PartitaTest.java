@@ -87,4 +87,14 @@ class PartitaTest {
 		assertTrue(CityCalendar.weekday(day) == 6);
 		assertEquals(Partita.POSSESSIONS, inHands);
 	}
+
+	@Test
+	void everyDayEndsEvenTheFirst() {
+		// a day whose hash is nothing must not hang the match
+		for (long day = 0; day < 40; day++) {
+			int[] end = Partita.finale(day);
+			Partita.Momento m = Partita.at(day, Partita.TICKS + 10);
+			org.junit.jupiter.api.Assertions.assertArrayEquals(end, new int[] {m.home(), m.away()});
+		}
+	}
 }

@@ -94,16 +94,17 @@ public final class Partita {
 	/** Whether the shot of a possession goes in: seven of the ten of each team. */
 	static boolean scores(long day, int p) {
 		int t = team(p), k = p / 2, misses = 0;
-		long h = CityHash.mix(day * 0x9A11L + t);
-		// three misses for each team, in places of its possessions chosen by the day
+		long h = CityHash.mix(day * 0x9A11L + t + 0x9E3779B97F4A7C15L);
+		// three misses for each team, in places of its possessions chosen by the day; a place already taken passes to the next one
 		boolean[] miss = new boolean[POSSESSIONS / 2];
 		while (misses < 3) {
 			int at = (int) Math.floorMod(h, (long) miss.length);
-			if (!miss[at]) {
-				miss[at] = true;
-				misses++;
+			while (miss[at]) {
+				at = (at + 1) % miss.length;
 			}
-			h = CityHash.mix(h);
+			miss[at] = true;
+			misses++;
+			h = CityHash.mix(h + 0x632BE59BD9B4E019L);
 		}
 		return !miss[k];
 	}
