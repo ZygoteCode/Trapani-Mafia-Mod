@@ -895,11 +895,30 @@ def constatazione_amichevole():
     return s
 
 
+def cartolina_liberty():
+    """The postcard of the Liberty walk (phase 19 [UL-36]): a pale palace with its arches and balconies under the blue sky, the white border of a postcard."""
+    s = Sprite(101)
+    for y in range(3, 13):
+        for x in range(1, 15):
+            s.px(x, y, (246, 244, 236))
+    for y in range(4, 12):
+        for x in range(2, 14):
+            s.px(x, y, (120, 176, 224) if y < 7 else (232, 214, 172))
+    for x in (3, 6, 9, 12):
+        s.px(x, 8, (160, 120, 80)); s.px(x, 9, (160, 120, 80))
+        s.px(x, 10, (90, 70, 60)); s.px(x, 11, (90, 70, 60))
+    for x in range(3, 13):
+        s.px(x, 7, (196, 178, 140))
+    s.outline((140, 130, 110))
+    return s
+
+
 ITEMS = {
     "civic": {"guanti_lavoro": guanti_lavoro, "tanica_acqua": tanica_acqua},
     "investigation": {"fotocamera": fotocamera, "foto": foto},
     "phone": {"telefono": telefono},
     "missions": {"pizzino": pizzino, "pacco": pacco},
+    "events": {"cartolina_liberty": cartolina_liberty},
     "vehicles": {"chiavi_motorino": chiavi((200, 54, 46)), "chiavi_utilitaria": chiavi((46, 95, 168)),
                  "chiavi_motocarro": chiavi((78, 138, 74)), "tanica_benzina": tanica_benzina, "foglio_rosa": foglio_rosa, "patente_guida": patente_guida,
                  "constatazione_amichevole": constatazione_amichevole},

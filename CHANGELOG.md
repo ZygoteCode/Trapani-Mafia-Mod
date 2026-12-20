@@ -8,6 +8,7 @@
 ### Trapani che funziona (fase 19)
 - **La raccolta differenziata porta a porta**: il calendario per quartiere con il promemoria delle 20, i mastelli dei cinque colori davanti ai portoni la sera, il compattatore verde fatto in Blockbench che all'alba (la sera nel centro storico) fa il giro sulle vie vere e li svuota con il sollevatore.
 - **L'acqua a turni**: ogni due cicli la crisi idrica (allerta, turni per quartiere a giorni alterni, rientro) con gli avvisi del Comune, i titoli della Gazzetta e le risposte della gente; la cisterna di casa che si riempie e si svuota; il rubinetto che sputa aria con il fischio dei tubi; serbatoi da 500, 1000 e 2000 litri e autoclave alla ferramenta.
+- **Il percorso Liberty e Novecento**: cinque palazzi del primo Novecento da guardare in su, il dettaglio della scheda da trovare, la fonte e la cartolina; le schede anche nell'app Storia.
 - **Birgi e il terminal**: i taxi al posteggio del terminal quando arriva la navetta dall'aeroporto, l'annuncio della navetta per Birgi, l'autonoleggio di un giorno con la patente B.
 - **La zona industriale e il grossista**: i capannoni di via Culcasi da affittare col cartello «AFFITTO», l'attività da scegliere con il suo incasso e l'agevolazione della ZES, il grossista di frutta e verdura con le cassette di stagione.
 - **L'asta del pesce all'alba**: le cassette in fila sulla banchina di via Carolina, il banditore e i compratori della città, i rilanci, il martelletto, la cassetta da rivendere a pescherie e ristoranti.
