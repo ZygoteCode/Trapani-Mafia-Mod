@@ -37,6 +37,8 @@ final class ControlliPatente {
 
 	static void register() {
 		Autoscuola.WITHOUT.add((p, street) -> Verbali.issue(p, "senza_patente", street, Autoscuola.fineWithout()));
+		// the tickets of the minor crashes (phase 19 [UL-24]): the safety distance, the right of way, leaving without stopping
+		it.trapanimafia.vehicles.Incidenti.TICKETS.add(Verbali::issue);
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			if (server.getTickCount() % 40 == 23) {
 				tick(server);

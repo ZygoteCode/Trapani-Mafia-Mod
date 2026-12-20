@@ -43,6 +43,10 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 	private static final EntityDataAccessor<Boolean> TAXI = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.BOOLEAN);
 	/** The car of the driving school (phase 19 [UL-22]): the roof sign, the stripe, the instructor in the other seat. */
 	private static final EntityDataAccessor<Boolean> SCHOOL = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.BOOLEAN);
+	/** A car stopped by a minor crash (phase 19 [UL-24]): the hazard lights, nobody gets in. */
+	private static final EntityDataAccessor<Boolean> INCIDENT = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.BOOLEAN);
+	/** Where it was at the last tick and how far it went since: the pace of any vehicle, driven by a player or by the city. */
+	private double paceFromX = Double.NaN, paceFromZ, paceX, paceZ;
 	private static final EntityDataAccessor<Boolean> SELLER = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.BOOLEAN);
 	/** On a bus: who has each seat, by the number of their entity, 0 where nobody sits; and what is written over the windscreen. */
 	private static final EntityDataAccessor<String> SEATS = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.STRING);
@@ -88,6 +92,7 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 		builder.define(PARKED, false);
 		builder.define(TAXI, false);
 		builder.define(SCHOOL, false);
+		builder.define(INCIDENT, false);
 		builder.define(SELLER, false);
 		builder.define(SEATS, "");
 		builder.define(SIGN, "");
@@ -128,7 +133,7 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 	}
 
 	/** The red triangle four blocks behind, on the road, where there is room. */
-	private void putTriangle() {
+	void putTriangle() {
 		if (!(level() instanceof ServerLevel server)) {
 			return;
 		}
@@ -150,7 +155,7 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 		}
 	}
 
-	private void takeTriangle() {
+	void takeTriangle() {
 		if (triangle != null && level() instanceof ServerLevel server
 				&& net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(server.getBlockState(triangle).getBlock()).getPath().equals("triangolo_emergenza")) {
 			server.removeBlock(triangle, false);
@@ -196,6 +201,24 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 
 	public void setSchool(boolean school) {
 		entityData.set(SCHOOL, school);
+	}
+
+	/** A car stopped by a minor crash: the hazard lights blink and it is nobody's to drive. */
+	public boolean isIncident() {
+		return entityData.get(INCIDENT);
+	}
+
+	public void setIncident(boolean incident) {
+		entityData.set(INCIDENT, incident);
+	}
+
+	/** How far it went in the last tick, east and south (blocks): the same for the vehicles of the players and those the city moves. */
+	public double paceX() {
+		return paceX;
+	}
+
+	public double paceZ() {
+		return paceZ;
 	}
 
 	/** A taxi called by a player ({@link TaxiService}): driven by the city, with a roof sign; the customer sits next to the driver. */
@@ -515,6 +538,12 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 			}
 			return InteractionResult.FAIL;
 		}
+		if (isIncident()) {
+			if (player instanceof ServerPlayer sp) {
+				sp.sendOverlayMessage(Component.translatable("trapani_mafia.incidente.ferma"));
+			}
+			return InteractionResult.FAIL;
+		}
 		if (isSchool() && !Autoscuola.mayRide(player, this)) {
 			if (player instanceof ServerPlayer sp) {
 				sp.sendOverlayMessage(Component.translatable("trapani_mafia.patente.non_tua"));
@@ -630,9 +659,21 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 		if (getControllingPassenger() == null) {
 			speed = 0f;
 		}
+		if (!Double.isNaN(paceFromX)) {
+			paceX = getX() - paceFromX;
+			paceZ = getZ() - paceFromZ;
+		}
+		paceFromX = getX();
+		paceFromZ = getZ();
 		// a car of the driving school left from a drive that is no more (a restart of the server): the instructor took it back
 		if (isSchool() && !isTraffic() && tickCount > 40 && level() instanceof ServerLevel && !Autoscuola.active(this)) {
 			ejectPassengers();
+			discard();
+			return;
+		}
+		// a car of a crash that is over or forgotten (a restart): it drove away
+		if (isIncident() && tickCount > 40 && level() instanceof ServerLevel && !Incidenti.active(this)) {
+			takeTriangle();
 			discard();
 			return;
 		}
@@ -642,6 +683,10 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 			lastServerPos = pos;
 			if (moved > 0.2) {
 				hitPedestrians(driver, moved);
+			}
+			// a knock with another vehicle: the minor crash (phase 19 [UL-24])
+			if (moved > 0.05 && driver.getUUID().equals(owner) && !isSchool()) {
+				Incidenti.check(driver, this);
 			}
 			// a run into something: going fast, stopped all at once
 			int knock = isTraffic() || owner == null ? 0 : Danni.knock(lastMoved, moved, kind.maxSpeed());

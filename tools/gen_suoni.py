@@ -385,6 +385,34 @@ def martello_pneumatico_1():
     return room(at(2.6, (0, blows + hiss), (0.95, crack)), 2.6, 0.08, 284)
 
 
+@sound("vehicles", group="tamponamento")
+def tamponamento_1():
+    """The thud of a minor crash (phase 19 [UL-24]): a dull low blow of sheet metal and bumper, the crack of plastic, a little piece that falls and
+    rattles on the asphalt; no glass breaking, nothing serious."""
+    t = time(1.6)
+    n = int(RATE * 0.35)
+    thud = band(noise(n, 291), 40, 380) * np.exp(-np.linspace(0, 9, n)) * 1.1 + np.sin(2 * np.pi * 68 * time(0.35)) * np.exp(-np.linspace(0, 7, n)) * 0.6
+    m = int(RATE * 0.09)
+    crack = band(noise(m, 292), 700, 3600) * np.exp(-np.linspace(0, 6, m)) * 0.45
+    bits = np.zeros(int(RATE * 0.5))
+    for k, (start, f) in enumerate(((0.0, 2400), (0.13, 3100), (0.22, 2700), (0.29, 3500))):
+        q = int(RATE * 0.03)
+        i = int(start * RATE)
+        bits[i:i + q] += np.sin(2 * np.pi * f * np.arange(q) / RATE) * np.exp(-np.linspace(0, 8, q)) * (0.16 - k * 0.03)
+    return room(at(1.6, (0, thud), (0.02, crack), (0.55, bits)), 1.6, 0.06, 293)
+
+
+@sound("vehicles", group="tamponamento")
+def tamponamento_2():
+    """Another thud of a minor crash: softer, the bumper that gives, a creak of metal, then nothing."""
+    t = time(1.2)
+    n = int(RATE * 0.4)
+    thud = band(noise(n, 294), 35, 300) * np.exp(-np.linspace(0, 8, n)) * 1.0 + np.sin(2 * np.pi * 55 * time(0.4)) * np.exp(-np.linspace(0, 6, n)) * 0.7
+    m = int(RATE * 0.3)
+    creak = np.sin(2 * np.pi * (420 + 160 * np.linspace(0, 1, m)) * np.arange(m) / RATE) * np.exp(-np.linspace(0, 4, m)) * 0.08
+    return room(at(1.2, (0, thud), (0.12, creak)), 1.2, 0.05, 295)
+
+
 @sound("world", group="treno_passa")
 def treno_passa_1():
     """A train that goes by: the engines that swell and fade, the beat of the wheels on the joints of the rails, two at a time."""

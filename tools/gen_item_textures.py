@@ -873,13 +873,36 @@ def patente_guida():
     return s
 
 
+def constatazione_amichevole():
+    """The friendly accident report (phase 19 [UL-24]): the white sheet, the blue column of vehicle A and the yellow one of vehicle B, the boxes of the
+    circumstances in the middle with one ticked, the little drawing of the two cars at the bottom."""
+    s = Sprite(100)
+    paper, blue, yellow, line = (240, 240, 234), (92, 130, 200), (236, 200, 70), (150, 150, 150)
+    for y in range(1, 15):
+        for x in range(3, 13):
+            s.px(x, y, paper)
+    for y in range(1, 11):
+        s.px(3, y, blue); s.px(4, y, mul(blue, 1.1))
+        s.px(11, y, mul(yellow, 1.05)); s.px(12, y, yellow)
+    for y in range(2, 10, 2):
+        s.px(6, y, line); s.px(9, y, line)
+        s.px(7, y, mul(line, 1.3)); s.px(8, y, mul(line, 1.3))
+    s.px(6, 6, (200, 40, 40))
+    s.rect(4, 12, 6, 13, blue)
+    s.rect(8, 12, 10, 13, yellow)
+    s.px(7, 12, (60, 60, 60))
+    s.outline((96, 96, 92))
+    return s
+
+
 ITEMS = {
     "civic": {"guanti_lavoro": guanti_lavoro, "tanica_acqua": tanica_acqua},
     "investigation": {"fotocamera": fotocamera, "foto": foto},
     "phone": {"telefono": telefono},
     "missions": {"pizzino": pizzino, "pacco": pacco},
     "vehicles": {"chiavi_motorino": chiavi((200, 54, 46)), "chiavi_utilitaria": chiavi((46, 95, 168)),
-                 "chiavi_motocarro": chiavi((78, 138, 74)), "tanica_benzina": tanica_benzina, "foglio_rosa": foglio_rosa, "patente_guida": patente_guida},
+                 "chiavi_motocarro": chiavi((78, 138, 74)), "tanica_benzina": tanica_benzina, "foglio_rosa": foglio_rosa, "patente_guida": patente_guida,
+                 "constatazione_amichevole": constatazione_amichevole},
     "food": {
         "arancina": arancina, "pane_cunzato": pane_cunzato, "cannolo": cannolo, "cassatella": cassatella,
         "granita_mandorla": lambda: granita((236, 230, 214), (248, 244, 232)),

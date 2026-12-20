@@ -66,6 +66,8 @@ public final class TrafficDirector {
 	}
 
 	private final Map<UUID, Car> cars = new HashMap<>();
+	/** Cars held where they are until a tick of the game: after a minor crash (phase 19 [UL-24]) they stand, then go on their way. */
+	private final Map<UUID, Long> held = new HashMap<>();
 	private List<Poi> busStops;
 	private long ticks;
 	public long spawned, removed;
@@ -79,6 +81,20 @@ public final class TrafficDirector {
 
 	public int count() {
 		return cars.size();
+	}
+
+	/** Holds a car of the traffic where it is until a tick of the game; false when it is not one of the traffic. */
+	public boolean hold(VehicleEntity e, long until) {
+		if (!cars.containsKey(e.getUUID())) {
+			return false;
+		}
+		held.put(e.getUUID(), until);
+		return true;
+	}
+
+	/** Lets a held car go on its way. */
+	public void release(VehicleEntity e) {
+		held.remove(e.getUUID());
 	}
 
 	public void clear() {
@@ -99,6 +115,13 @@ public final class TrafficDirector {
 		Iterator<Car> it = cars.values().iterator();
 		while (it.hasNext()) {
 			Car c = it.next();
+			Long until = held.get(c.entity.getUUID());
+			if (until != null && !c.entity.isRemoved()) {
+				if (city.getGameTime() < until) {
+					continue;
+				}
+				held.remove(c.entity.getUUID());
+			}
 			if (c.entity.isRemoved() || !drive(city, loaded, c)) {
 				c.entity.ejectPassengers();
 				c.entity.discard();

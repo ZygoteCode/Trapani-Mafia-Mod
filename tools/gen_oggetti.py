@@ -206,6 +206,31 @@ def patente_guida():
     return t
 
 
+@thing("piatto")
+def constatazione_amichevole():
+    """The friendly accident report (phase 19 [UL-24]) lying in the hand: the white sheet with the blue column of A, the yellow one of B, the boxes in the
+    middle, the drawing of the two cars at the bottom; a corner turned up."""
+    t = Thing("constatazione_amichevole", 3145, 64)
+
+    def sheet(side, i, j, w, h):
+        if side != "up":
+            return shade(hexc("#E8E8E2"), 0.84)
+        if i <= 1 and j < h - 3:
+            return hexc("#5C82C8")
+        if i >= w - 2 and j < h - 3:
+            return hexc("#ECC846")
+        if j >= h - 3 and 2 <= i <= 3:
+            return hexc("#5C82C8")
+        if j >= h - 3 and w - 4 <= i <= w - 3:
+            return hexc("#ECC846")
+        if j < h - 4 and j % 2 == 0 and 3 <= i <= w - 4:
+            return hexc("#C83C3C") if (i, j) == (3, 4) else hexc("#9A9A9A") if i in (3, w - 4) else hexc("#C4C4C0")
+        return shade(hexc("#F2F2EC"), 1.0 if (i + j) % 3 else 0.98)
+    t.box("foglio", (3.5, 0, 2.5), (9, 0.3, 11), sheet)
+    t.box("angolo", (11.3, 0.3, 12.3), (1.2, 0.3, 1.2), plain("#E4E4DE"), turn=(0, 0, -25, (11.3, 0.3, 12.9)))
+    return t
+
+
 @thing("appeso")
 def tanica_acqua():
     """The jerrycan full of water from the tanker (phase 19 [UL-7]), carried by its handle: white plastic, the water seen through it, the blue cap."""
