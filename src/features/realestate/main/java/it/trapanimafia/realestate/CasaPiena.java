@@ -52,7 +52,7 @@ final class CasaPiena {
 		Map<String, Ownership> homes = new HashMap<>();
 		for (ServerPlayer p : city.players()) {
 			Ownership o = RealEstateService.lotOwnerAt(server, p.getBlockX(), p.getBlockZ());
-			if (o == null || RealEstateService.BUSINESS.equals(o.kind())) {
+			if (o == null || RealEstateService.BUSINESS.equals(o.kind()) || RealEstateService.CAPANNONE.equals(o.kind())) {
 				continue;
 			}
 			String key = o.owner() + "@" + o.x() + "," + o.z();

@@ -148,6 +148,7 @@ public final class EventsFeature implements ModInitializer {
 		it.trapanimafia.events.forniture.Forniture.register();
 		it.trapanimafia.events.porto.PortoMerci.register();
 		it.trapanimafia.events.pesce.Asta.register();
+		it.trapanimafia.events.industria.Capannoni.register();
 		Prenotazioni.register();
 		Guasti.register();
 		Enigma.register();

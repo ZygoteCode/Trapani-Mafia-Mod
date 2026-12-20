@@ -178,7 +178,7 @@ public final class Posta implements DialogueOptions.Provider {
 
 	private static int[] home(MinecraftServer server, UUID player) {
 		for (Map.Entry<String, PropertyRegistry.Ownership> e : RealEstateService.holdings(server, player)) {
-			if (!e.getValue().kind().equals(RealEstateService.BUSINESS)) {
+			if (!e.getValue().kind().equals(RealEstateService.BUSINESS) && !e.getValue().kind().equals(RealEstateService.CAPANNONE)) {
 				return new int[] {e.getValue().x(), e.getValue().z()};
 			}
 		}

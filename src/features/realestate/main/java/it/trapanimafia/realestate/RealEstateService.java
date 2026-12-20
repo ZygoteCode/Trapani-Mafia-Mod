@@ -42,6 +42,10 @@ public final class RealEstateService {
 	public static final String OWNED = "proprieta";
 	public static final String BUSINESS = "attivita";
 	public static final String MORTGAGE = "mutuo";
+	/** A warehouse of the industrial zone rented for an activity (phase 19 [UL-30]): the rent goes out, what the activity makes comes in. */
+	public static final String CAPANNONE = "capannone";
+	/** What the activity in a rented warehouse makes in a day, by its key (the events feature knows): {@code key -> cents}. */
+	public static volatile java.util.function.ToLongFunction<String> warehouseIncome = key -> 0;
 	static final int EVICTION_DAYS = 3;
 
 	private RealEstateService() {
@@ -156,7 +160,7 @@ public final class RealEstateService {
 
 	static Map.Entry<String, Ownership> home(MinecraftServer server, UUID player) {
 		for (Map.Entry<String, Ownership> e : holdings(server, player)) {
-			if (!e.getValue().kind().equals(BUSINESS)) {
+			if (!e.getValue().kind().equals(BUSINESS) && !e.getValue().kind().equals(CAPANNONE)) {
 				return e;
 			}
 		}
@@ -220,6 +224,44 @@ public final class RealEstateService {
 				Money.format(offer.rentCents())).withStyle(ChatFormatting.GREEN));
 		PhoneService.notify(p, Component.literal("Agenzia Immobiliare Drepanon"), "agenzia",
 				Component.translatable(buy ? "trapani_mafia.sms.home.bought" : "trapani_mafia.sms.home.rented", offer.label()));
+		return true;
+	}
+
+	/** The warehouse of a key, or null when nobody rents it. */
+	public static Ownership warehouse(MinecraftServer server, String key) {
+		Ownership o = registry(server).get(key);
+		return o != null && o.kind().equals(CAPANNONE) ? o : null;
+	}
+
+	/**
+	 * Rents a warehouse of the industrial zone (phase 19 [UL-30]): the first rent and the deposit paid now, then the rent every day as for a home; the
+	 * activity named in the label. False when it is rented already or the money is not there.
+	 */
+	public static boolean rentWarehouse(ServerPlayer p, String key, String label, int x, int z, long dailyCents, long deposit) {
+		MinecraftServer server = p.level().getServer();
+		if (registry(server).get(key) != null) {
+			return false;
+		}
+		if (!EconomyService.pay(p, dailyCents + deposit, "trapani_mafia.ledger.capannone", label)) {
+			p.sendSystemMessage(Component.translatable("trapani_mafia.home.no_money", Money.format(dailyCents + deposit)).withStyle(ChatFormatting.RED));
+			return false;
+		}
+		long day = RoutinePlanner.day(p.level().getOverworldClockTime());
+		save(server, registry(server).with(key, new Ownership(p.getUUID().toString(), CAPANNONE, day, 0, 0, dailyCents, label, x, z, deposit)));
+		return true;
+	}
+
+	/** Gives back a rented warehouse: the deposit comes back. */
+	public static boolean leaveWarehouse(ServerPlayer p, String key) {
+		MinecraftServer server = p.level().getServer();
+		Ownership o = registry(server).get(key);
+		if (o == null || !o.ownedBy(p.getUUID()) || !o.kind().equals(CAPANNONE)) {
+			return false;
+		}
+		save(server, registry(server).with(key, null));
+		if (o.debt() > 0) {
+			EconomyService.earn(p, o.debt(), true, "trapani_mafia.ledger.capannone_cauzione", o.label());
+		}
 		return true;
 	}
 
@@ -382,6 +424,24 @@ public final class RealEstateService {
 						owner.sendSystemMessage(Component.translatable("trapani_mafia.home.rent_unpaid", o.label(), o.unpaid() + 1, EVICTION_DAYS)
 								.withStyle(ChatFormatting.RED));
 						it.trapanimafia.core.Antiusura.behind.accept(owner, o.label());
+					}
+				}
+				case CAPANNONE -> {
+					// the rent of the warehouse, then what the activity in it made; three unpaid days and it is taken back, the deposit kept
+					if (EconomyService.pay(owner, o.dailyCents(), "trapani_mafia.ledger.capannone", o.label())) {
+						reg = reg.with(e.getKey(), o.withUnpaid(0));
+						long made = warehouseIncome.applyAsLong(e.getKey());
+						if (made > 0) {
+							EconomyService.earn(owner, made, true, "trapani_mafia.ledger.capannone_incasso", o.label());
+							owner.sendSystemMessage(Component.translatable("trapani_mafia.business.income", o.label(), Money.format(made)).withStyle(ChatFormatting.GOLD));
+						}
+					} else if (o.unpaid() + 1 >= EVICTION_DAYS) {
+						reg = reg.with(e.getKey(), null);
+						owner.sendSystemMessage(Component.translatable("trapani_mafia.home.evicted", o.label()).withStyle(ChatFormatting.RED));
+					} else {
+						reg = reg.with(e.getKey(), o.withUnpaid(o.unpaid() + 1));
+						owner.sendSystemMessage(Component.translatable("trapani_mafia.home.rent_unpaid", o.label(), o.unpaid() + 1, EVICTION_DAYS)
+								.withStyle(ChatFormatting.RED));
 					}
 				}
 				case MORTGAGE -> {

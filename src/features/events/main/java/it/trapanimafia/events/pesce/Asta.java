@@ -1,6 +1,5 @@
 package it.trapanimafia.events.pesce;
 
-import it.trapanimafia.arredi.ArrediInterni;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.CityWeather;
 import it.trapanimafia.core.ModLang;
@@ -89,7 +88,7 @@ public final class Asta implements DialogueOptions.Provider {
 	// ------------------------------------------------------------------ the crates and the people
 
 	private static List<SetUps.SetUp> setUps(long day) {
-		Block crate = ArrediInterni.all().get("cassetta_pesce");
+		Block crate = it.trapanimafia.arredi.ArrediFeature.CASSETTA_PESCE;
 		if (!on(day) || crate == null) {
 			return List.of();
 		}
@@ -235,7 +234,7 @@ public final class Asta implements DialogueOptions.Provider {
 
 	/** The crate of a lot, with what it is and what it cost on its paper. */
 	private static ItemStack crateOf(ServerPlayer p, AstaPesce.Lotto l, long paid) {
-		Block block = ArrediInterni.all().get("cassetta_pesce");
+		Block block = it.trapanimafia.arredi.ArrediFeature.CASSETTA_PESCE;
 		ItemStack stack = new ItemStack(block == null ? net.minecraft.world.item.Items.COD : block.asItem());
 		CompoundTag tag = new CompoundTag();
 		tag.putString("specie", l.specie().key());

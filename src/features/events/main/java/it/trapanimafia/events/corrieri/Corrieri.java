@@ -580,7 +580,7 @@ public final class Corrieri implements DialogueOptions.Provider {
 	/** The door of a player's home, or null when they have none. */
 	private static int[] home(MinecraftServer server, ServerPlayer p) {
 		for (Map.Entry<String, PropertyRegistry.Ownership> e : RealEstateService.holdings(server, p.getUUID())) {
-			if (!e.getValue().kind().equals(RealEstateService.BUSINESS)) {
+			if (!e.getValue().kind().equals(RealEstateService.BUSINESS) && !e.getValue().kind().equals(RealEstateService.CAPANNONE)) {
 				return new int[] {e.getValue().x(), e.getValue().z()};
 			}
 		}
