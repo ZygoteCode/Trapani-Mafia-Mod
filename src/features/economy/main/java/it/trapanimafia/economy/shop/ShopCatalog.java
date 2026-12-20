@@ -71,7 +71,7 @@ public final class ShopCatalog {
 		// the camera of journalists, investigators and tourists (phase 16)
 		OFFERS.put(PoiKind.ELECTRONICS, List.of(new Offer("trapani_mafia:fotocamera", 12_000, 4)));
 		OFFERS.put(PoiKind.FLORIST, List.of(new Offer("minecraft:rose_bush", 500, 12), new Offer("minecraft:sunflower", 400, 12), new Offer("minecraft:poppy", 150, 30),
-				new Offer("minecraft:cornflower", 150, 30)));
+				new Offer("minecraft:cornflower", 150, 30), new Offer("trapani_mafia:lumino_votivo", 250, 20)));
 		OFFERS.put(PoiKind.BOOKS, List.of(new Offer("minecraft:writable_book", 600, 20), new Offer("minecraft:book", 1400, 20), new Offer("minecraft:writable_book", 700, 12), new Offer("minecraft:paper", 20, 60)));
 		OFFERS.put(PoiKind.NEWSAGENT, List.of(new Offer("trapani_mafia:giornale", 150, 40)));
 		OFFERS.put(PoiKind.TOBACCO, List.of(new Offer("trapani_mafia:giornale", 150, 20), new Offer("trapani_mafia:calia_simenza", 250, 20), new Offer("minecraft:paper", 20, 40)));

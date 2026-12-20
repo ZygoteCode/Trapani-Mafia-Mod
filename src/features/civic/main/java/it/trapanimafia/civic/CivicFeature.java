@@ -58,6 +58,8 @@ public final class CivicFeature implements ModInitializer {
 	/** The register of the committee of free trade (see {@link Committee}). */
 	/** The bins of the collection in the street (see Rifiuti). */
 	static final AttachmentType<Rifiuti.Data> RIFIUTI = AttachmentRegistry.create(TrapaniIds.id("rifiuti"), b -> b.persistent(Rifiuti.Data.CODEC));
+	/** The day the ladder and the watering cans were put at the gate of the cemetery (see Cimitero). */
+	static final AttachmentType<Long> CIMITERO = AttachmentRegistry.create(TrapaniIds.id("cimitero"), b -> b.persistent(Cimitero.DONE));
 	/** The leaves taken by the pruning and the heaps of branches (see Giardinieri). */
 	static final AttachmentType<Giardinieri.Data> POTATURE = AttachmentRegistry.create(TrapaniIds.id("potature"), b -> b.persistent(Giardinieri.Data.CODEC));
 	/** The chainsaw of the crew of the public gardens. */
@@ -356,6 +358,7 @@ public final class CivicFeature implements ModInitializer {
 		Luci.register();
 		PuliziaStrade.register();
 		Giardinieri.register();
+		Cimitero.register();
 		TrapaniEvents.CULPRIT_ARRESTED.register((officer, resident, faction, homeX, homeZ) -> {
 			if (faction != null && !faction.isEmpty()) {
 				seize(officer, faction, homeX, homeZ, false);
