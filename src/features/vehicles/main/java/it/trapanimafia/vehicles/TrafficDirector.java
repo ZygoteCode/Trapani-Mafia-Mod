@@ -45,6 +45,8 @@ public final class TrafficDirector {
 	/** One vehicle on its way: the road it follows, the next vertex, the direction along the polyline. */
 	static final class Car {
 		final VehicleEntity entity;
+		/** Whether it has already stopped "for two minutes" by a shop, in the second row (phase 19 [UL-17]). */
+		boolean errand;
 		int road;
 		int next;
 		int dir;
@@ -299,6 +301,19 @@ public final class TrafficDirector {
 			cruise *= 0.75f;
 		}
 		float desired = cruise;
+		// one driver in eight stops "for two minutes" by a shop, in the second row, once; who is behind waits (phase 19 [UL-17])
+		if (!c.errand && !kind.bus() && ticks % 40 == Math.floorMod(e.getId(), 40) && Math.floorMod(e.getId() * 2654435761L, 8L) == 0) {
+			double now = CityCalendar.hour(city.getOverworldClockTime());
+			if (now >= 8 && now < 20) {
+				for (PlaceBook.Place s : PlaceBook.get().shops) {
+					if (Math.abs(s.x() - e.getX()) < 6 && Math.abs(s.z() - e.getZ()) < 6) {
+						c.errand = true;
+						c.stopTicks = 400;
+						break;
+					}
+				}
+			}
+		}
 		if (c.stopTicks > 0) {
 			c.stopTicks--;
 			desired = 0;

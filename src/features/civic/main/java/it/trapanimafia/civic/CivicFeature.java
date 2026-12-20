@@ -403,6 +403,7 @@ public final class CivicFeature implements ModInitializer {
 		Cimitero.register();
 		Viabilita.register();
 		VarchiZtl.register();
+		Sosta.register();
 		TrapaniEvents.CULPRIT_ARRESTED.register((officer, resident, faction, homeX, homeZ) -> {
 			if (faction != null && !faction.isEmpty()) {
 				seize(officer, faction, homeX, homeZ, false);
