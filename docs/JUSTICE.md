@@ -188,3 +188,7 @@ La **fotocamera** (`FotocameraItem`, € 120 nei negozi di elettronica; giornali
 
 **La traduzione** (`Custody.detain`): chi va in cella passa prima dieci secondi all'ingresso della Casa circondariale vera (il punto della mappa), all'ufficio matricola — le impronte, la fotografia, la consegna degli effetti personali, due agenti della polizia penitenziaria —; poi la cella della sezione di gioco. Il tempo della pena comincia quando la porta si chiude.
 
+## La Commissione centrale, la famiglia e la revisione (v0.11.0, fase 13)
+
+Il programma del collaboratore (`Programma`) ora ha i suoi passaggi: due giorni dopo il verbale la Commissione centrale per i programmi di protezione approva il programma speciale (il nome di copertura resta quello dato) e chiede, nella finestra delle scelte rapide, se la famiglia segue nella località protetta o resta a Trapani. Se segue, è nel programma anche lei e la mamma non chiama più la domenica per il pranzo a Trapani; se resta, tre giorni dopo la mamma scrive che sono venuti a chiedere di te (solo parole, niente di più). Il referente del Servizio centrale di protezione è tra i contatti dall'inizio. Alla fine dei due cicli, se le regole sono state rispettate, la revisione della Commissione dà la capitalizzazione di € 2.000 per ricominciare una vita.
+
