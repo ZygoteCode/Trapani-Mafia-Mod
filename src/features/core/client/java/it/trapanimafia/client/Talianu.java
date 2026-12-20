@@ -41,8 +41,8 @@ import java.util.List;
  * the mod's items;</li>
  * <li>beside: in the phone apps and on the board the Italian follows the Sicilian when switched on (I key or the IT
  * chip; the starting state comes from {@code sicilian.italianBeside});</li>
- * <li>Minecraft's own menus: in Sicilian where the mod translates them (assets/minecraft/lang/scn_it.json, phase 17: blocks, items, options,
- * menus, keys, advancements, creatures, death messages), in Italian instead of English for the rest (Minecraft has no Sicilian of its own).</li>
+ * <li>Minecraft's own texts: in Sicilian where the mod translates them (assets/minecraft/lang/scn_it.json, phase 17: all but the commands, Realms
+ * and the test and debug screens), in Italian instead of English for the rest (Minecraft has no Sicilian of its own).</li>
  * </ul>
  * Nothing happens with any other language. The Italian comes from the mod's own tables ({@link ModLang}).
  */

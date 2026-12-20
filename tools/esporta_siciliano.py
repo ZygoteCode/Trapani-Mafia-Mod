@@ -20,7 +20,8 @@ OUT = os.path.join(ROOT, "reports", "revisione-siciliano.csv")
 OUT_MC = os.path.join(ROOT, "reports", "revisione-siciliano-minecraft.csv")
 VANILLA_SCN = os.path.join(ROOT, "src", "features", "core", "client", "resources", "assets", "minecraft", "lang", "scn_it.json")
 # the attempts of the translation, to be checked first by a speaker from Trapani
-DOUBTS = ("viddanu", "cirasaru", "Scaluna", "dumanna", "Erranti", "Ossiccu", "Paludusu", "Brinatu")
+DOUBTS = ("viddanu", "cirasaru", "Scaluna", "dumanna", "Erranti", "Ossiccu", "Paludusu", "Brinatu", "Spartutu", "arrivisciat", "Sant'Andria", "cugnu", "Incursura",
+          "gurgugghìa", "scrùscia", "cìgula", "stizzìa", "Limuncuccu", "Cirinu", "Gattareddu", "Pudditru")
 HEADER = ["tipo", "feature", "chiave", "siciliano", "italiano", "inglese", "certezza", "correzione del revisore"]
 
 
