@@ -41,7 +41,8 @@ public final class ShopCatalog {
 				new Offer("trapani_mafia:cuscus_pesce", 1400, 12), new Offer("trapani_mafia:busiate_pesto", 1000, 16),
 				new Offer("trapani_mafia:pane_cunzato", 600, 10), new Offer("trapani_mafia:caffe", 150, 30));
 		OFFERS.put(PoiKind.RESTAURANT, restaurant);
-		OFFERS.put(PoiKind.FAST_FOOD, List.of(new Offer("trapani_mafia:arancina", 250, 30), new Offer("trapani_mafia:pane_cunzato", 500, 12)));
+		OFFERS.put(PoiKind.FAST_FOOD, List.of(new Offer("trapani_mafia:arancina", 250, 30), new Offer("trapani_mafia:pane_cunzato", 500, 12),
+				new Offer("trapani_mafia:cuoppu_panelle", 250, 12)));
 		OFFERS.put(PoiKind.FISHMONGER, List.of(new Offer("minecraft:cod", 700, 20), new Offer("minecraft:salmon", 900, 12)));
 		List<Offer> grocery = List.of(new Offer("minecraft:bread", 150, 30), new Offer("minecraft:apple", 60, 40),
 				new Offer("minecraft:carrot", 40, 40), new Offer("trapani_mafia:semola", 180, 30), new Offer("trapani_mafia:busiate", 220, 30), new Offer("trapani_mafia:caffe_macinato", 380, 16),
@@ -151,6 +152,9 @@ public final class ShopCatalog {
 			case BAR, CAFE, ICE_CREAM, PASTRY -> {
 				if (summer) {
 					out.add(new Offer("trapani_mafia:brioche", 150, 30));
+					if (kind == PoiKind.ICE_CREAM) {
+						out.add(new Offer("trapani_mafia:caldo_freddo", 450, 10)); // born in Trapani, they say
+					}
 					if (scursunera(shopRef)) {
 						out.add(new Offer("trapani_mafia:scursunera", 350, 8));
 					}
@@ -187,7 +191,7 @@ public final class ShopCatalog {
 	public static boolean servedAt(String itemId, double hour) {
 		return switch (itemId) {
 			case "trapani_mafia:brioche", "trapani_mafia:cornetto" -> hour >= 6 && hour < 12.5;
-			case "trapani_mafia:arancina" -> hour >= 10.5;
+			case "trapani_mafia:arancina", "trapani_mafia:cuoppu_panelle" -> hour >= 10.5;
 			case "trapani_mafia:rianata" -> hour >= 16.5;
 			default -> true;
 		};

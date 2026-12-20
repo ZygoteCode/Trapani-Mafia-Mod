@@ -138,6 +138,35 @@ def granita(name, seed, ice, shine):
 
 
 @thing("dritto")
+def cuoppu_panelle():
+    """The cuoppo of panelle (phase 16): a cone of brown paper, open, full of square chickpea fritters, golden, with the lemon on top."""
+    t = Thing("cuoppu_panelle", 3131, 64)
+    paper = lambda side, i, j, w, h: shade(hexc("#B88A58") if (i * 3 + j) % 7 else hexc("#9C7044"), SIDES.get(side, 1.0))  # noqa: E731
+    for k, (y, w) in enumerate(((1, 1.6), (3, 3), (5, 4.4), (7, 5.8), (9, 7.2))):
+        t.box("cono_%d" % k, (8 - w / 2, y, 8 - w / 2), (w, 2.1, w), paper)
+    fried = mottled("#E2B04A", "#F2CF7A", "#B8822E", often=44)
+    for k, (x, y, z, a) in enumerate(((5.2, 11, 5.6, 12), (8.2, 11.2, 5.2, -18), (6.4, 11.4, 8.4, 30), (9, 11.1, 8.6, -8), (7.2, 12.6, 6.8, 22))):
+        t.box("panella_%d" % k, (x, y, z), (2.6, 2.8, 0.7), fried, turn=(0, a, 10, (x + 1.3, y + 1.4, z + 0.35)))
+    t.box("limone", (9.4, 12.4, 6.2), (1.6, 1.2, 1.6), plain("#F2DC4A"))
+    return t
+
+
+@thing("dritto")
+def caldo_freddo():
+    """The caldo freddo (phase 16): in a glass cup, the sponge cake soaked pink at the bottom, the white ice cream, the hot chocolate poured over the top."""
+    t = Thing("caldo_freddo", 3132, 64)
+    glass = lambda side, i, j, w, h: shade(hexc("#D6E6EE") if side not in ("up", "down") and (i in (0, w - 1) or j == h - 1) else hexc("#EEF4F6"), SIDES.get(side, 1.0))  # noqa: E731
+    round_(t, "piede", 8, 2, 8, 2.8, 0.7, plain("#C8DAE3"))
+    t.box("stelo", (7.4, 2.7, 7.4), (1.2, 1.6, 1.2), plain("#C8DAE3"))
+    layers = lambda side, i, j, w, h: shade(hexc("#E7A3A0") if j >= h - 2 else hexc("#F6F0E2") if j >= 2 else hexc("#5A3424"), SIDES.get(side, 1.0)) if side not in ("up", "down") else shade(hexc("#4A2A1C"), 1.04)  # noqa: E731
+    t.box("strati", (5, 4.3, 5), (6, 6, 6), layers)
+    round_(t, "cioccolata", 8, 10.3, 8, 2.8, 0.8, mottled("#4A2A1C", "#6E4430", often=30))
+    t.box("cialda", (9.2, 10.6, 6.4), (0.7, 3.2, 2.2), plain("#D9A85A"), turn=(0, 0, 14, (9.5, 11, 7.5)))
+    t.box("cucchiaino", (5.4, 9.4, 8.6), (0.7, 6, 0.4), plain(STEEL), turn=(0, 0, 18, (5.7, 10, 8.6)))
+    return t
+
+
+@thing("dritto")
 def granita_limone():
     return granita("granita_limone", 3104, "#F3EC8E", "#FBF7C8")
 

@@ -21,17 +21,25 @@ import java.util.List;
 public final class FoodFeature implements ModInitializer {
 	public static Item ARANCINA, PANE_CUNZATO, CANNOLO, CASSATELLA, GRANITA_MANDORLA, GRANITA_LIMONE, BUSIATE_PESTO,
 			BRIOCHE, CORNETTO, SCURSUNERA, PUPO_ZUCCHERO, FRUTTA_MARTORANA, BUCCELLATO,
-			CUSCUS_PESCE, RIANATA, CAFFE, CALIA_SIMENZA, OLIVE_CONDITE, PECORINO, TORRONE, FICODINDIA, AGLIO_NUBIA, SALE_TRAPANI, SEMOLA, BUSIATE, POMODORI, MANDORLE, RICOTTA, CAFFE_MACINATO, CUSCUSU_CRUDO, BASILICO, MUDDICA, PASTA_MUDDICA;
+			CUSCUS_PESCE, RIANATA, CUOPPU_PANELLE, CALDO_FREDDO, CAFFE, CALIA_SIMENZA, OLIVE_CONDITE, PECORINO, TORRONE, FICODINDIA, AGLIO_NUBIA, SALE_TRAPANI, SEMOLA, BUSIATE, POMODORI, MANDORLE, RICOTTA, CAFFE_MACINATO, CUSCUSU_CRUDO, BASILICO, MUDDICA, PASTA_MUDDICA;
 
 	@Override
 	public void onInitialize() {
-		ARANCINA = food("arancina", 8, 0.7f, 64, null);
-		PANE_CUNZATO = food("pane_cunzato", 10, 0.8f, 16, null);
-		CANNOLO = food("cannolo", 5, 0.5f, 16, null);
+		// what one eats walking (phase 16 [NC-51]): eaten in a moment, no stop
+		ARANCINA = walking("arancina", 8, 0.7f, 64);
+		PANE_CUNZATO = walking("pane_cunzato", 10, 0.8f, 16);
+		CANNOLO = walking("cannolo", 5, 0.5f, 16);
 		CASSATELLA = food("cassatella", 4, 0.4f, 16, null);
 		RIANATA = food("rianata", 7, 0.6f, 16, null);
 		BUSIATE_PESTO = food("busiate_pesto", 12, 0.9f, 1, Items.BOWL);
-		CUSCUS_PESCE = food("cuscus_pesce", 14, 1.0f, 1, Items.BOWL);
+		// the dish of the table: who eats it near the others shares it (CuscusuItem)
+		CUSCUS_PESCE = TrapaniItems.register("cuscus_pesce", CuscusuItem::new, new Item.Properties().stacksTo(1).usingConvertsTo(Items.BOWL)
+				.food(new FoodProperties.Builder().nutrition(14).saturationModifier(1.0f).build())
+				.component(DataComponents.LORE, new ItemLore(List.of(Component.translatable("item.trapani_mafia.cuscus_pesce.lore")))));
+		// the cuoppo of panelle, six fritters eaten walking, filled again while one is in town; the caldo freddo of the ice-cream shops in summer
+		CUOPPU_PANELLE = TrapaniItems.register("cuoppu_panelle", CuoppuItem::new, new Item.Properties().stacksTo(1).durability(CuoppuItem.PORTIONS)
+				.component(DataComponents.LORE, new ItemLore(List.of(Component.translatable("item.trapani_mafia.cuoppu_panelle.lore")))));
+		CALDO_FREDDO = food("caldo_freddo", 6, 0.6f, 16, null);
 		GRANITA_MANDORLA = drink("granita_mandorla", 3, 0.3f, List.of(new MobEffectInstance(MobEffects.SPEED, 20 * 30, 0)));
 		GRANITA_LIMONE = drink("granita_limone", 3, 0.3f, List.of(new MobEffectInstance(MobEffects.SPEED, 20 * 30, 0)));
 		CAFFE = drink("caffe", 1, 0.1f, List.of(new MobEffectInstance(MobEffects.SPEED, 20 * 90, 0),
@@ -79,6 +87,14 @@ public final class FoodFeature implements ModInitializer {
 		if (container != null) {
 			props.usingConvertsTo(container);
 		}
+		return TrapaniItems.register(name, Item::new, props);
+	}
+
+	/** Food eaten walking: it takes a moment, not the long stop of a meal. */
+	private static Item walking(String name, int nutrition, float saturation, int stack) {
+		Item.Properties props = new Item.Properties().stacksTo(stack)
+				.food(new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).build(), Consumables.defaultFood().consumeSeconds(0.6f).build())
+				.component(DataComponents.LORE, new ItemLore(List.of(Component.translatable("item.trapani_mafia." + name + ".lore"))));
 		return TrapaniItems.register(name, Item::new, props);
 	}
 

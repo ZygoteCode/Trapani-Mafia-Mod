@@ -48,4 +48,20 @@ class ShopCatalogTest {
 		assertTrue(ShopCatalog.servedAt("trapani_mafia:rianata", 19));
 		assertTrue(ShopCatalog.servedAt("trapani_mafia:caffe", 3));
 	}
+
+	/** The street food of phase 16: the cuoppo of panelle at the friggitorie from late morning, the caldo freddo at the ice-cream shops in summer only. */
+	@org.junit.jupiter.api.Test
+	void streetFood() {
+		org.junit.jupiter.api.Assertions.assertTrue(ShopCatalog.offers(it.trapanimafia.world.city.CityEnums.PoiKind.FAST_FOOD).stream().anyMatch(o -> o.itemId().equals("trapani_mafia:cuoppu_panelle")));
+		org.junit.jupiter.api.Assertions.assertFalse(ShopCatalog.servedAt("trapani_mafia:cuoppu_panelle", 9));
+		org.junit.jupiter.api.Assertions.assertTrue(ShopCatalog.servedAt("trapani_mafia:cuoppu_panelle", 12));
+		boolean summer = false, winter = false;
+		for (long day = 0; day < 28; day++) {
+			boolean has = ShopCatalog.offers(it.trapanimafia.world.city.CityEnums.PoiKind.ICE_CREAM, 7L, day).stream().anyMatch(o -> o.itemId().equals("trapani_mafia:caldo_freddo"));
+			org.junit.jupiter.api.Assertions.assertEquals(it.trapanimafia.core.DailyEvents.summer(day), has, "day " + day);
+			summer |= has;
+			winter |= !has;
+		}
+		org.junit.jupiter.api.Assertions.assertTrue(summer && winter);
+	}
 }

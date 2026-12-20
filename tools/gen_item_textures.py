@@ -734,6 +734,41 @@ def pasta_muddica():
     return bowl((232, 196, 112), extra)
 
 
+def cuoppu_panelle():
+    """The cuoppo of panelle: a cone of brown paper and the square golden fritters sticking out of it."""
+    s = Sprite(93)
+    for y in range(7, 16):
+        w = (16.2 - y) * 0.55
+        for x in range(16):
+            if abs(x + 0.5 - 8) <= w:
+                s.px(x, y, mul((184, 138, 88), 1.05 - 0.05 * (x - 4) / 2) if (x + y) % 6 else (156, 112, 68))
+    fried = [(226, 176, 74), (242, 207, 122), (184, 130, 46)]
+    for (x0, y0) in ((4, 4), (7, 3), (9, 5), (5, 6), (8, 6)):
+        for dy in range(3):
+            for dx in range(3):
+                s.px(x0 + dx, y0 + dy, fried[(dx + dy * 2 + x0) % 3])
+    s.px(11, 4, (242, 220, 74)); s.px(12, 4, (242, 220, 74)); s.px(11, 5, (220, 196, 60))
+    s.outline((80, 52, 28))
+    return s
+
+
+def caldo_freddo():
+    """The caldo freddo in its glass: pink sponge at the bottom, white ice cream, the dark chocolate on top, a wafer."""
+    s = Sprite(94)
+    for y in range(4, 12):
+        for x in range(4, 12):
+            s.px(x, y, (232, 164, 160) if y >= 10 else (246, 240, 226) if y >= 6 else (90, 52, 36))
+    for y in range(4, 12):
+        s.px(3, y, (214, 230, 238)); s.px(12, y, (200, 218, 228))
+    s.rect(7, 12, 8, 13, (200, 218, 228))
+    s.rect(5, 14, 10, 14, (190, 210, 222))
+    for x in range(5, 11):
+        s.px(x, 3, (74, 42, 28))
+    s.px(10, 1, (217, 168, 90)); s.px(10, 2, (217, 168, 90)); s.px(11, 2, (200, 150, 74))
+    s.outline((60, 50, 50))
+    return s
+
+
 ITEMS = {
     "investigation": {"fotocamera": fotocamera, "foto": foto},
     "phone": {"telefono": telefono},
@@ -749,7 +784,7 @@ ITEMS = {
         "aglio_nubia": aglio, "sale_trapani": sale, "semola": semola, "busiate": busiate_secche, "pomodori": pomodori, "mandorle": mandorle, "ricotta": ricotta, "caffe_macinato": caffe_macinato,
         "cuscusu_crudo": cuscusu_crudo, "basilico": basilico,
         "brioche": brioche, "cornetto": cornetto, "scursunera": scursunera, "pupo_zucchero": pupo_zucchero, "frutta_martorana": frutta_martorana, "buccellato": buccellato,
-        "muddica": muddica, "pasta_muddica": pasta_muddica,
+        "muddica": muddica, "pasta_muddica": pasta_muddica, "cuoppu_panelle": cuoppu_panelle, "caldo_freddo": caldo_freddo,
     },
     "economy": {"pupo": pupo, "strummula": strummula, "coffa": coffa, "pallone": pallone},
     "usi": {"corallo_grezzo": corallo_grezzo, "lamina_rame": lamina_rame, "ciondolo_corallo": ciondolo_corallo},

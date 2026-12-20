@@ -6,6 +6,7 @@
 - **Le scene del momento e le nuvolette**: nove scene nuove scelte per giorno, ora ed età (il maestrale e gli aliscafi, il pesce, la banda dei Misteri, i figli lontani, la nave, la granita, il pane, la tonnara, l'università); le nuvolette vanno a capo, girano pagina, si spengono e hanno la loro portata.
 - **Uscire in comitiva**: la sera si invita un amico, lui chiama i suoi, ci si trova nel posto da passeggio e si cammina insieme chiacchierando; il giro di granite offerto; la buonanotte e l'amicizia che cresce. Gli strumenti delle anteprime hanno la luce «sera».
 - **La scuola che funziona**: la ricreazione in cortile con le sue campanelle, la gita di primavera in fila col cappellino rosso a un monumento della città, i voti raccontati dai genitori.
+- **Cibo di strada**: si mangia camminando (arancina, pane cunzato, cannolo); il cuoppo di panelle che si riempie piano; il cùscusu che si divide a tavola; il caldo freddo d'estate.
 - **I motori si sentono**: quattro loop composti da zero (motorino, utilitaria, motocarro, autobus diesel) sui mezzi accesi vicini, più alti e più forti con la velocità.
 - **Il carro attrezzi che si vede arrivare**: fatto in Blockbench con il lampeggiante e il pianale che scivola e si inclina; arriva lungo la via, sorpassa l'auto in panne, la carica con il verricello e riparte.
 - **A bordo dell'autobus**: il corridoio con corrimano, maniglie e gomma a righe (Blockbench), sei posti in piedi dopo i sedili con il gesto «regge», i due gradini della porta in salita e in discesa, l'autobus che aspetta chi è sui gradini.
