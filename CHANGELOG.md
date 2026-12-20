@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **La regata con le barche vere**: quattro gozzi da gara fatti nel MCP di Blockbench, nei colori dei quartieri, con quattro vogatori e il timoniere che vogano davvero (clip fermo, voga, festa), corrono sul percorso di 200 blocchi in mare davanti al Lungomare: si allineano alle 17:45, partono alle 18, si sorpassano, e chi vince alza i remi; il telefono dice il quartiere vincitore. Anteprime in `reports/regata` (rendering senza gioco, foglio Blockbench, cartolina).
 - **La qualità finale va in fondo**: quella che era la fase 18 è ora la fase 33, l'ultima della roadmap; il collaudo con l'autotest nel gioco, la batteria completa e il server dedicato si fanno dopo tutte le altre fasi.
 - **Le terre della cooperativa**: chi chiede a un socio diventa socio lavoratore di «Terra Ritrovata». La mattina dei giorni feriali, dalle 7 alle 12:30, si lavora nell'uliveto confiscato con i soci, con il lavoro della stagione (potatura, orto, mietitura, vendemmia, olive), le cassette e il tavolo con l'acqua; a fine turno la paga sociale di € 35, uguale per tutti, va sul conto. Chi sta con un'organizzazione non è preso.
 - **Il cartellino in vetrina**: chi ha una bottega scrive con `/trapani vetrina <testo>` il cartellino a penna attaccato al vetro («Pane caldo alle sette», «Chiuso per lutto»), fino a quaranta lettere, visto da chi si ferma a guardare.

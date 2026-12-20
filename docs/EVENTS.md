@@ -239,3 +239,10 @@ Una volta al giorno, dalle 11, a un giocatore su quattro scrive sul telefono un 
 
 Dal lunedì al venerdì, nei giorni di scuola, la campanella suona alle 8:30 e all'una in ogni scuola vicina a un giocatore (`Scuola`). Dalle 12:45 all'una davanti alla scuola di ogni bambino tra i 6 e gli 11 anni (nel censimento sono studenti) aspetta uno dei genitori, sempre lo stesso (scelto dal bambino), e la strada si riempie: l'ora dell'uscita.
 
+## La regata dei gozzi (v0.11.0, fase 16)
+
+Il giorno 14 di ogni ciclo, se non c'è maestrale, quattro equipaggi dei quartieri corrono con i gozzi davanti al Lungomare Dante Alighieri. `events/regata/Corsa` è la gara intera come funzione pura del giorno e dell'orologio: il percorso (dal centro del Lungomare il mare aperto più vicino, una linea dritta di 200 blocchi lungo la costa, girata e spostata finché le quattro corsie, sette blocchi l'una dall'altra, con lo spazio dei remi, sono tutte acqua), i quartieri in gara, quanto è avanti ogni barca a ogni tick (la forza dell'equipaggio, tra 0,94 e 1,06 dell'andatura di tre metri al secondo, e i suoi strappi, senza mai tornare indietro) e chi taglia il traguardo per primo. Le barche (`GozzoRegataEntity`, mai salvate) si allineano alle 17:45, partono alle 18 e arrivano in circa un'ora e venti di gioco; chi vince alza i remi, gli altri si fermano, e il telefono di tutti dice il quartiere vincitore. Il pubblico sta sul tratto di Lungomare davanti al percorso.
+
+Il gozzo da gara è un progetto Blockbench fatto con il MCP da `tools/gen_regata.py` (`art/blockbench/regata/gozzo_regata.bbmodel`): sei metri a doppia punta, lo scafo nel colore dell'equipaggio con la linea bianca e il rosso sotto l'acqua, quattro vogatori rivolti a poppa con un remo ciascuno a lati alterni, il timoniere con la barra; le clip «fermo», «voga» (la presa, la palata, il ritorno) e «festa» (remi alzati). Geometria e clip passano nella mod così come le esporta il MCP (`RegataModels`).
+
+Prove: `RegataTest` (il percorso è in mare con la prima corsia più vicina al molo, nessuna barca torna indietro, tutte arrivano prima che si sbaracchi alle 19:30, in 40 regate vince ogni corsia).

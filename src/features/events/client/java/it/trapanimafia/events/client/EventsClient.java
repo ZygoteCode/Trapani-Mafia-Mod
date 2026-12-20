@@ -47,6 +47,9 @@ public final class EventsClient implements ClientModInitializer {
 		it.trapanimafia.phone.client.PhoneApps.register(new TeleDrepanoApp());
 		Coriandoli.register();
 		net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(VaraRenderer.LAYER, VaraMesh::vara);
+		net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(GozzoRegataRenderer.LAYER, RegataModels::gozzoRegata);
+		net.minecraft.client.renderer.entity.EntityRendererProvider<it.trapanimafia.events.regata.GozzoRegataEntity> gozzo = GozzoRegataRenderer::new;
+		net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(EventsFeature.GOZZO_REGATA), gozzo);
 		net.minecraft.client.renderer.entity.EntityRendererProvider<it.trapanimafia.events.processioni.VaraEntity> vara = VaraRenderer::new;
 		net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(EventsFeature.VARA), vara);
 		List<Step> steps = new ArrayList<>();

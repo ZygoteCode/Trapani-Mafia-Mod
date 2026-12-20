@@ -57,6 +57,11 @@ public final class EventsFeature implements ModInitializer {
 	private static long fireworksUntil = Long.MIN_VALUE;
 	private static int launched;
 
+	/** A gozzo of the regatta with its crew (see {@link Regata}). */
+	public static final EntityType<it.trapanimafia.events.regata.GozzoRegataEntity> GOZZO_REGATA = net.minecraft.core.Registry.register(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE,
+			TrapaniIds.id("gozzo_regata"), EntityType.Builder.<it.trapanimafia.events.regata.GozzoRegataEntity>of(it.trapanimafia.events.regata.GozzoRegataEntity::new, net.minecraft.world.entity.MobCategory.MISC)
+					.noLootTable().noSave().noSummon().fireImmune().sized(2.0f, 1.4f).clientTrackingRange(16).updateInterval(1)
+					.build(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, TrapaniIds.id("gozzo_regata"))));
 	/** A vara in the streets, or a row of those who walk with it. */
 	public static final EntityType<VaraEntity> VARA = net.minecraft.core.Registry.register(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("vara"),
 			EntityType.Builder.<VaraEntity>of(VaraEntity::new, net.minecraft.world.entity.MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune().sized(2.2f, 4f).clientTrackingRange(8).updateInterval(1)
