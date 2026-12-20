@@ -48,6 +48,13 @@ public final class EventsClient implements ClientModInitializer {
 		Coriandoli.register();
 		net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(VaraRenderer.LAYER, VaraMesh::vara);
 		net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(GozzoRegataRenderer.LAYER, RegataModels::gozzoRegata);
+		net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(CestistaRenderer.PLAYER, BasketModels::cestista);
+		net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(CestistaRenderer.REFEREE, BasketModels::arbitro);
+		net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(PalloneRenderer.LAYER, BasketModels::pallone);
+		net.minecraft.client.renderer.entity.EntityRendererProvider<it.trapanimafia.events.basket.CestistaEntity> cestista = CestistaRenderer::new;
+		net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(EventsFeature.CESTISTA), cestista);
+		net.minecraft.client.renderer.entity.EntityRendererProvider<it.trapanimafia.events.basket.PalloneEntity> pallone = PalloneRenderer::new;
+		net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(EventsFeature.PALLONE), pallone);
 		net.minecraft.client.renderer.entity.EntityRendererProvider<it.trapanimafia.events.regata.GozzoRegataEntity> gozzo = GozzoRegataRenderer::new;
 		net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(EventsFeature.GOZZO_REGATA), gozzo);
 		net.minecraft.client.renderer.entity.EntityRendererProvider<it.trapanimafia.events.processioni.VaraEntity> vara = VaraRenderer::new;

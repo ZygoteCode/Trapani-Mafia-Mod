@@ -57,6 +57,15 @@ public final class EventsFeature implements ModInitializer {
 	private static long fireworksUntil = Long.MIN_VALUE;
 	private static int launched;
 
+	/** A player or a referee of the Sunday match, and its ball (see {@link Basket}). */
+	public static final EntityType<it.trapanimafia.events.basket.CestistaEntity> CESTISTA = net.minecraft.core.Registry.register(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE,
+			TrapaniIds.id("cestista"), EntityType.Builder.<it.trapanimafia.events.basket.CestistaEntity>of(it.trapanimafia.events.basket.CestistaEntity::new, net.minecraft.world.entity.MobCategory.MISC)
+					.noLootTable().noSave().noSummon().fireImmune().sized(0.7f, 2.05f).clientTrackingRange(6).updateInterval(1)
+					.build(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, TrapaniIds.id("cestista"))));
+	public static final EntityType<it.trapanimafia.events.basket.PalloneEntity> PALLONE = net.minecraft.core.Registry.register(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE,
+			TrapaniIds.id("pallone"), EntityType.Builder.<it.trapanimafia.events.basket.PalloneEntity>of(it.trapanimafia.events.basket.PalloneEntity::new, net.minecraft.world.entity.MobCategory.MISC)
+					.noLootTable().noSave().noSummon().fireImmune().sized(0.32f, 0.32f).clientTrackingRange(6).updateInterval(1)
+					.build(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, TrapaniIds.id("pallone"))));
 	/** A gozzo of the regatta with its crew (see {@link Regata}). */
 	public static final EntityType<it.trapanimafia.events.regata.GozzoRegataEntity> GOZZO_REGATA = net.minecraft.core.Registry.register(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE,
 			TrapaniIds.id("gozzo_regata"), EntityType.Builder.<it.trapanimafia.events.regata.GozzoRegataEntity>of(it.trapanimafia.events.regata.GozzoRegataEntity::new, net.minecraft.world.entity.MobCategory.MISC)
