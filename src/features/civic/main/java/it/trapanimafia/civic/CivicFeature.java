@@ -100,12 +100,12 @@ public final class CivicFeature implements ModInitializer {
 	/** The use written on the plaque. */
 	static final Map<String, String> PLAQUE_USE = Map.of("doposcuola", "Doposcuola", "biblioteca", "Biblioteca", "centro_giovanile",
 			"Centro giovanile", "antiracket", "Sportello antiracket", "cooperativa", "Cooperativa sociale", "centro_anziani", "Centro anziani", "presidio", "Presidio della Polizia Municipale",
-			"palestra", "Palestra popolare");
+			"palestra", "Palestra popolare", "campetto", "Scuola calcio popolare");
 	/** Residents volunteering now, by confiscation id. */
 	static final Map<Integer, List<UUID>> ON_DUTY = new HashMap<>();
 
 	/** The social uses a call for projects can choose among. */
-	public static final List<String> CALL_USES = List.of("doposcuola", "biblioteca", "centro_giovanile", "centro_anziani", "antiracket", "cooperativa", "presidio", "palestra");
+	public static final List<String> CALL_USES = List.of("doposcuola", "biblioteca", "centro_giovanile", "centro_anziani", "antiracket", "cooperativa", "presidio", "palestra", "campetto");
 
 	/** Client -> server: refresh the "Comune" app ("aggiorna") or propose a use for a building ("proponi"). */
 	public record CallAction(String action, int id, String use) implements net.minecraft.network.protocol.common.custom.CustomPacketPayload {

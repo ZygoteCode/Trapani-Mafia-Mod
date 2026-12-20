@@ -11,7 +11,9 @@ import it.trapanimafia.residents.model.Profession;
 import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.residents.sim.Programme;
 import it.trapanimafia.world.CityRepository;
+import it.trapanimafia.world.gen.CityHash;
 import it.trapanimafia.world.gen.interior.Trade;
+import it.trapanimafia.world.live.Campetti;
 import it.trapanimafia.world.live.Restituiti;
 import net.minecraft.server.MinecraftServer;
 
@@ -45,7 +47,12 @@ final class CasaComune {
 		/** The people's gym (phase 16 [NC-93]): boxing and gymnastics for the young of the quarter, in the evening, for a few euros a month. */
 		PALESTRA(Trade.GYM, 14, 60, 12, Activity.BAR, new Orario(17, 21, 5)),
 		/** A post of the municipal police in what the organisation owned: those who come are who has something to report. */
-		PRESIDIO(Trade.POLICE, 18, 90, 2, Activity.BAR, new Orario(8, 20, 6));
+		PRESIDIO(Trade.POLICE, 18, 90, 2, Activity.BAR, new Orario(8, 20, 6)),
+		/**
+		 * The pitch given back (phase 16 [NC-93]): the property becomes the seat and the changing rooms of a football school for the children of the
+		 * quarter, and the nearest pitch gets its goals ({@link Campetti}); after school, and in summer in the morning too.
+		 */
+		CAMPETTO(Trade.GYM, 7, 14, 14, Activity.PASSEGGIATA, new Orario(16, 19.5, 5));
 
 		final Trade trade;
 		final int youngest, oldest, guests;
@@ -71,7 +78,8 @@ final class CasaComune {
 		}
 
 		boolean open(long day, double hour) {
-			return !CityCalendar.holiday(day) && (this != DOPOSCUOLA || DailyEvents.school(day)) && hours.stream().anyMatch(o -> o.open(CityCalendar.weekday(day), hour));
+			return !CityCalendar.holiday(day) && (this != DOPOSCUOLA || DailyEvents.school(day)) && (hours.stream().anyMatch(o -> o.open(CityCalendar.weekday(day), hour))
+					|| this == CAMPETTO && DailyEvents.summer(day) && CityCalendar.weekday(day) <= 5 && hour >= 9.5 && hour < 12.5);
 		}
 
 		/** Who would look after such a place, as a job or for nothing. */
@@ -88,6 +96,9 @@ final class CasaComune {
 				// who trains the young for nothing: a fit pensioner, a student of sport, someone without work
 				case PALESTRA -> r.profession() == Profession.PENSIONATO && age < 68 || r.profession() == Profession.DISOCCUPATO && age < 50
 						|| r.profession() == Profession.STUDENTE && age >= 20;
+				// the coach of the children: who played once, who studies sport, who has the afternoon free
+				case CAMPETTO -> r.profession() == Profession.PENSIONATO && age < 70 || r.profession() == Profession.STUDENTE && age >= 20
+						|| r.profession() == Profession.DISOCCUPATO && age < 45;
 			};
 		}
 	}
@@ -103,6 +114,8 @@ final class CasaComune {
 	private static final String GOODS = "cooperativa";
 
 	private static Map<UUID, Parte> parts = Map.of();
+	/** The pitch of each football school, by the id of its property. */
+	private static Map<Integer, Campetti.Campo> fields = Map.of();
 	private static List<CivicData.Confiscation> of = List.of();
 	private static Census census;
 
@@ -131,6 +144,7 @@ final class CasaComune {
 	static void clear() {
 		parts.keySet().forEach(id -> EconomyFeature.PEDDLERS.remove(id, GOODS));
 		parts = Map.of();
+		fields = Map.of();
 		of = List.of();
 		census = null;
 	}
@@ -153,8 +167,13 @@ final class CasaComune {
 		of = open;
 		List<Restituiti.Bene> all = new ArrayList<>();
 		Map<UUID, Parte> people = new HashMap<>();
+		Map<Integer, Campetti.Campo> pitches = new HashMap<>();
 		for (CivicData.Confiscation c : open) {
 			Uso use = Uso.of(c.use());
+			Campetti.Campo field = use == Uso.CAMPETTO ? Campetti.campo(city.data(), c.x(), c.z()) : null;
+			if (field != null) {
+				pitches.put(c.id(), field);
+			}
 			Restituiti.Bene bene = Restituiti.of(city.data(), city.index(), c.x(), c.z(), use.trade);
 			if (bene != null) {
 				all.add(bene);
@@ -163,6 +182,8 @@ final class CasaComune {
 		}
 		Restituiti.set(all);
 		parts = people;
+		fields = pitches;
+		Campetti.set(List.copyOf(pitches.values()));
 	}
 
 	private static boolean sameAs(List<CivicData.Confiscation> open) {
@@ -202,7 +223,23 @@ final class CasaComune {
 		if (!p.works && p.use != Uso.DOPOSCUOLA && Math.floorMod(turn >>> 17, 3L) == 0) {
 			return null;
 		}
+		Campetti.Campo field = p.use == Uso.CAMPETTO ? fields.get(p.where.id()) : null;
+		if (field != null) {
+			int[] at = spot(field, r, day, hour, p.works);
+			return new Programme.Duty(Activity.PASSEGGIATA, at[0], at[1]);
+		}
 		return new Programme.Duty(p.works ? Activity.WORK : p.use.doing, p.where.x(), p.where.z());
+	}
+
+	/** Where somebody is on the pitch: the coach on the side line, the children all over it, somewhere else every ten minutes. Pure. */
+	static int[] spot(Campetti.Campo field, Resident r, long day, double hour, boolean coach) {
+		if (coach) {
+			return field.at(0, field.wide());
+		}
+		long h = CityHash.mix(r.id().getLeastSignificantBits() ^ day * 31 + (long) (hour * 6));
+		int along = (int) Math.floorMod(h, 2L * field.half() - 1) - (field.half() - 1);
+		int across = (int) Math.floorMod(h >>> 20, 2L * field.wide() - 1) - (field.wide() - 1);
+		return field.at(along, across);
 	}
 
 	/** How many have a part in the places given back: {who look after them, who go there}. For the tests. */

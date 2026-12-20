@@ -53,6 +53,7 @@ public final class TrapaniWorld implements ModInitializer {
 		it.trapanimafia.world.guide.Portami.register();
 		it.trapanimafia.world.live.SetUps.init();
 		it.trapanimafia.world.live.Restituiti.init();
+		it.trapanimafia.world.live.Campetti.init();
 		it.trapanimafia.world.live.Fairs.register();
 		it.trapanimafia.world.live.Fresco.register();
 		it.trapanimafia.world.live.Kiosks.register();

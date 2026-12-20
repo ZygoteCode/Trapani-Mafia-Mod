@@ -58,7 +58,7 @@ class RestituitiTest {
 	void thePeopleOfTheNeighbourhoodComeInTheirHours() {
 		var census = it.trapanimafia.residents.gen.CensusGenerator.generate(city.data(), it.trapanimafia.residents.sim.PlaceBook.get(), 42L, 2000);
 		int n = 0;
-		for (String use : List.of("doposcuola", "biblioteca", "centro_giovanile", "centro_anziani", "antiracket", "cooperativa", "presidio")) {
+		for (String use : List.of("doposcuola", "biblioteca", "centro_giovanile", "centro_anziani", "antiracket", "cooperativa", "presidio", "palestra", "campetto")) {
 			assertNotNull(CasaComune.trade(use), use + " has no rooms of its own");
 			int staff = 0, guests = 0;
 			for (ConfiscationPlanner.Pick pick : picks()) {

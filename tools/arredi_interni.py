@@ -441,6 +441,8 @@ PIECES = {
                       paints=("telo_mare", ["righe", "onde", "sole", "pesci"]), sound="wool", hard=0.2, soft=True, seat=0.6, shape=[3, 0, 0, 13, 0.6, 15]),
     "castello_sabbia": dict(names=("Castello di sabbia", "Sand Castle", "Casteddu di rina"), sound="wool", hard=0.2, soft=True, shape=[2, 0, 2, 14, 8, 14]),
     "canestro": dict(names=("Canestro da basket", "Basketball Stand", "Canestru dû baschet"), parts=[(0, 0, 0), (0, 1, 0), (0, 2, 0), (0, 3, 0)], sound="metal", hard=2),
+    "porta_calcetto": dict(names=("Porta da calcetto", "Five-a-side Goal", "Porta dû calcettu"), parts=[(x, y, 0) for y in (0, 1) for x in (0, 1, 2)], sound="metal", hard=2,
+                           walk=True),
 }
 
 

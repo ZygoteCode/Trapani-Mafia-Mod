@@ -20,6 +20,7 @@ draft.OUT = os.path.join(PACK, "models", "block", "palasport")
 SEATS = {"verde": "#2E7A56", "giallo": "#D9B64A", "bianco": "#D5DCCB"}
 draft.SIZES.update({"seggiolino_" + s: 16 for s in SEATS})
 draft.SIZES["canestro"] = 64
+draft.SIZES["porta_calcetto"] = 64
 
 
 def textures():
@@ -56,6 +57,23 @@ def textures():
             if (x + y) % 4 == 0 or (x - y) % 4 == 0:
                 a.px(x, 20 + y, shade(hexc("#F4F4F0"), 1.0 - 0.03 * y))
     a.save("canestro")
+    a = Sheet(64, 64, 4120)
+    # (0,0)-(16,16) the white paint of posts and bar, darker where the ball hits it   (16,0)-(32,16) the grey steel of the frame behind
+    # (0,16)-(48,48) the net at the back   (48,16)-(58,48) the net of a side   (0,48)-(48,58) the net on top: a thread every fourth pixel, nothing between
+    a.flat(0, 0, 16, 16, "#EEEDE6", 0.015)
+    for y in range(16):
+        a.px(0, y, shade(hexc("#EEEDE6"), 0.84))
+        a.px(15, y, shade(hexc("#EEEDE6"), 0.9))
+    for x, y in ((5, 3), (9, 11), (12, 6), (3, 13)):
+        a.px(x, y, hexc("#B9B7AE"))
+    a.flat(16, 0, 32, 16, "#5E666B", 0.03)
+    a.rim(16, 0, 32, 16, "#5E666B", 1.12, 0.8)
+    for x0, y0, x1, y1 in ((0, 16, 48, 48), (48, 16, 58, 48), (0, 48, 48, 58)):
+        for y in range(y0, y1):
+            for x in range(x0, x1):
+                if (x - x0) % 4 == 0 or (y - y0) % 4 == 0:
+                    a.px(x, y, shade(hexc("#F1F1EA"), 0.93 if (x * 7 + y * 3) % 11 == 0 else 1.0))
+    a.save("porta_calcetto")
 
 
 def seats():
@@ -92,9 +110,38 @@ def basket():
     p.write()
 
 
+def goal():
+    """
+    The five-a-side goal of the pitches given back (phase 16 [NC-93]): three blocks wide and two high like the real ones, white posts eight
+    centimetres thick, a grey frame that holds the net sixty centimetres behind. The mouth faces north (z < 0), where who shoots stands.
+    """
+    c = "porta_calcetto"
+    p = Piece("porta_calcetto", c, ao=False)
+    white, grey = R(c, 0, 0, 16, 16, True), R(c, 16, 0, 32, 16, True)
+    back, side, top = R(c, 0, 16, 48, 48, True), R(c, 48, 16, 58, 48, True), R(c, 0, 48, 48, 58, True)
+    t, f, d = 1.3, 0.8, 10.0  # the posts, the frame, how deep the net goes
+    p.box("palo_ovest", (0, 0, 0), (t, 32, t), white, ALL)
+    p.box("palo_est", (48 - t, 0, 0), (48, 32, t), white, ALL)
+    p.box("traversa", (t, 32 - t, 0), (48 - t, 32, t), white, "north south up down")
+    p.box("dietro_ovest", (0, 0, d - f), (f, 32 - f, d), grey, ALL)
+    p.box("dietro_est", (48 - f, 0, d - f), (48, 32 - f, d), grey, ALL)
+    p.box("alto_dietro", (0, 32 - f, d - f), (48, 32, d), grey, ALL)
+    p.box("terra_dietro", (f, 0, d - f), (48 - f, f, d), grey, "north south up")
+    p.box("terra_ovest", (0, 0, t), (f, f, d - f), grey, "east west up")
+    p.box("terra_est", (48 - f, 0, t), (48, f, d - f), grey, "east west up")
+    p.box("alto_ovest", (0, 32 - f, t), (f, 32, d - f), grey, "east west up down")
+    p.box("alto_est", (48 - f, 32 - f, t), (48, 32, d - f), grey, "east west up down")
+    p.box("rete_dietro", (f, f, d - f / 2), (48 - f, 32 - f, d - f / 2), back, "north south")
+    p.box("rete_ovest", (f / 2, f, t), (f / 2, 32 - f, d - f), side, "east west")
+    p.box("rete_est", (48 - f / 2, f, t), (48 - f / 2, 32 - f, d - f), side, "east west")
+    p.box("rete_alto", (t, 32 - f / 2, t), (48 - t, 32 - f / 2, d - f), top, "up down")
+    p.write()
+
+
 if __name__ == "__main__":
     textures()
     shutil.rmtree(draft.OUT, ignore_errors=True)
     seats()
     basket()
+    goal()
     print("drafts in", draft.OUT, len(os.listdir(draft.OUT)))
