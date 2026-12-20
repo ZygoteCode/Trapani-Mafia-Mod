@@ -24,7 +24,7 @@ import net.minecraft.world.phys.AABB;
 public final class CorriereRenderer extends EntityRenderer<CorriereEntity, CorriereRenderer.State> {
 	static final ModelLayerLocation LAYER = new ModelLayerLocation(TrapaniIds.id("furgone_corriere"), "main");
 	private static final Identifier[] SKINS = {TrapaniIds.id("textures/entity/corrieri/furgone_corriere_0.png"), TrapaniIds.id("textures/entity/corrieri/furgone_corriere_1.png"),
-			TrapaniIds.id("textures/entity/corrieri/furgone_corriere_2.png")};
+			TrapaniIds.id("textures/entity/corrieri/furgone_corriere_2.png"), TrapaniIds.id("textures/entity/corrieri/furgone_corriere_3.png")};
 	/** Where the clip «aperto» has the door open and still, in seconds. */
 	private static final float OPEN = 1.15f, SWING = 1.15f;
 

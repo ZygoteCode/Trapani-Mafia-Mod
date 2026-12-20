@@ -25,10 +25,13 @@ FEATURE = os.path.join(ROOT, "src", "features", "events", "client")
 OUT = os.path.join(FEATURE, "resources", "assets", "trapani_mafia", "textures", "entity", "corrieri")
 JAVA = os.path.join(FEATURE, "java", "it", "trapanimafia", "events", "client", "CorriereModels.java")
 
-van.FONT.update({"E": "111100110100111", "Z": "111001010100111", "V": "101101101101010", "P": "110101110100100", "N": "110101101101101",
+van.FONT.update({"E": "111100110100111", "Z": "111001010100111", "V": "101101101101010", "P": "110101110100100", "N": "110101101101101", "U": "101101101101111",
+                 "M": "101111111101101", "F": "111100110100100",
                  "G": "111100101101111", "R": "110101110101101", "T": "111010010010010", "A": "010101111101101", "I": "111010010010111"})
 # the three firms: the name big, the word small, the colour of the band
-FIRMS = [("PONENTE", "SPEDIZIONI", hexc("#E07A1F")), ("GRECALE", "CORRIERE", hexc("#2E8B57")), ("LEVANTE", "PACCHI", hexc("#C0392B"))]
+FIRMS = [("PONENTE", "SPEDIZIONI", hexc("#E07A1F")), ("GRECALE", "CORRIERE", hexc("#2E8B57")), ("LEVANTE", "PACCHI", hexc("#C0392B")),
+         # the van of the morning supplies to the shops (phase 19 [UL-12]): no firm, the goods it carries
+         ("FORNITURE", "ALIMENTARI", hexc("#8A5A2B"))]
 BOX_Z0, BOX_LEN, BOX_TOP = -26, 62, 38
 REAR_WHEEL = 24
 DOOR_Z0, DOOR_LEN = -26, 14
@@ -46,8 +49,10 @@ def box_side(firm, mirrored):
         if i % 14 == 13:
             return shade(van.WHITE, 0.93)
         return van.sheet_metal(side, i, j, w, h)
-    # on the right the side door takes the front of the flank: the words keep to the back of it
-    return van.words(name, 2, colour, 6 if mirrored else 0, 7, van.words(word, 1, shade(colour, 0.7), 8 if mirrored else 2, 25, under, mirrored), mirrored)
+    # on the right the side door takes the front of the flank: the words keep to the back of it; a long name is written smaller
+    big = 2 if len(name) <= 7 else 1
+    return van.words(name, big, colour, (6 if mirrored else 0) + (0 if big == 2 else 4), 7 if big == 2 else 10, van.words(word, 1, shade(colour, 0.7), 8 if mirrored else 2, 25, under,
+                     mirrored), mirrored)
 
 
 def parcels(i, j, w, h):

@@ -385,6 +385,19 @@ def martello_pneumatico_1():
     return room(at(2.6, (0, blows + hiss), (0.95, crack)), 2.6, 0.08, 284)
 
 
+@sound("events", group="carrello_casse")
+def carrello_casse_1():
+    """The trolley of the boxes on the paving of the old town (phase 19 [UL-12]): two small hard wheels jolting over the joints of the stones, the boxes
+    shaking on it."""
+    t = time(1.5)
+    out = band(noise(len(t), 306), 120, 2500) * 0.08
+    for k in range(12):
+        i = int((0.08 + k * 0.11) * RATE)
+        n = int(RATE * 0.05)
+        out[i:i + n] += band(noise(n, 307 + k), 150, 3000) * np.exp(-np.linspace(0, 7, n)) * 0.5
+    return room(out, 1.5, 0.05, 320)
+
+
 @sound("events", group="cassetta_posta")
 def cassetta_posta_1():
     """The letters into the letterbox of a door (phase 19 [UL-11]): the flap lifted, the paper that slides in and falls, the flap that claps back."""

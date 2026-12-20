@@ -46,13 +46,19 @@ public final class ShopStock {
 		this(Map.of());
 	}
 
+	/**
+	 * How much of the daily stock a shop gets on a day, from 0 to 1: all of it but for the shops of the players whose morning supply was not signed for
+	 * (phase 19 [UL-12], the Forniture of the events): {@code (shop reference, day) -> share}.
+	 */
+	public static volatile java.util.function.ToDoubleBiFunction<Long, Long> refill = (shop, day) -> 1.0;
+
 	/** The shop with stock refilled for {@code day} if a new day started since the last visit. */
 	public Shop open(long poiRef, List<ShopCatalog.Offer> offers, long day) {
 		Shop shop = shops.computeIfAbsent(Long.toString(poiRef), k -> new Shop(Long.MIN_VALUE, Map.of(), 0, 0));
 		if (shop.day != day) {
 			shop.day = day;
 			for (ShopCatalog.Offer o : offers) {
-				shop.stock.put(o.itemId(), o.dailyStock());
+				shop.stock.put(o.itemId(), (int) Math.round(o.dailyStock() * Math.clamp(refill.applyAsDouble(poiRef, day), 0.0, 1.0)));
 			}
 		}
 		return shop;

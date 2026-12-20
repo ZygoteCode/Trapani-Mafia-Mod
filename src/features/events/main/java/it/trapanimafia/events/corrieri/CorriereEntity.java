@@ -26,7 +26,7 @@ import java.util.function.BiPredicate;
  */
 public final class CorriereEntity extends Entity {
 	private static final EntityDataAccessor<Boolean> OPEN = SynchedEntityData.defineId(CorriereEntity.class, EntityDataSerializers.BOOLEAN);
-	/** Which firm: 0 Spedizioni Ponente, 1 Corriere Grecale, 2 Pacchi Levante. */
+	/** Which firm: 0 Spedizioni Ponente, 1 Corriere Grecale, 2 Pacchi Levante; 3 the van of the morning supplies to the shops. */
 	private static final EntityDataAccessor<Integer> FIRM = SynchedEntityData.defineId(CorriereEntity.class, EntityDataSerializers.INT);
 	/** What the scene does when a player uses the van: true when something happened. */
 	public static volatile BiPredicate<ServerPlayer, CorriereEntity> use = (p, van) -> false;
@@ -75,7 +75,7 @@ public final class CorriereEntity extends Entity {
 	}
 
 	public void firm(int firm) {
-		entityData.set(FIRM, Math.floorMod(firm, 3));
+		entityData.set(FIRM, Math.floorMod(firm, 4));
 	}
 
 	/** Seconds since the side door began to open or to close. */
