@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **Lo studio sullo Stato verificato**: 13 dei 16 punti «da verificare» confermati con le fonti; lo sconto per chi collabora ora è la metà (la legge dice da un terzo alla metà), non più due terzi.
 - **La regata dei gozzi**: il giorno 14 di ogni ciclo, la gente sul Lungomare e la notizia sulla Gazzetta; con il maestrale si rinvia.
 - **Casa piena**: tre giocatori nella casa di uno fanno la tavolata.
 - **I gesti del mestiere**: nei turni a bottega ogni gesto sugli arredi del mestiere fa avanzare il turno.

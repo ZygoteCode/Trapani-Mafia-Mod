@@ -51,7 +51,7 @@ Schermata "Stato di fermo": luogo, agente, capi d'imputazione con gravità e tes
 Giudice e pubblico ministero sono magistrati del censimento. Dichiarazione:
 - **Ammetto le mie responsabilità**: condanna certa, pena ridotta di un terzo (come nel patteggiamento).
 - **Mi dichiaro innocente**: decidono le prove. Probabilità di assoluzione = 55% − 7% per testimone − 6% per precedente + 20% con un avvocato di fiducia (tra 5% e 85%).
-- **Collaboro con la giustizia** (solo membri di un'organizzazione): pena ridotta di due terzi, espulsione dall'organizzazione, reputazione con la giustizia +30, segno sul profilo, un messaggio minaccioso da un numero sconosciuto e uno della Procura.
+- **Collaboro con la giustizia** (solo membri di un'organizzazione): pena ridotta della metà (la legge dice da un terzo alla metà, art. 416-bis.1, comma 3, c.p.; fino alla v0.10 il gioco dava due terzi), espulsione dall'organizzazione, reputazione con la giustizia +30, segno sul profilo, un messaggio minaccioso da un numero sconosciuto e uno della Procura.
 
 ## Pene (`Court.decide`, coperto da `CourtTest`)
 
@@ -122,7 +122,7 @@ Per chi è nelle forze dell'ordine: un collega (carabiniere, poliziotto, finanzi
 
 ## Il collaboratore di giustizia (v0.11.0)
 
-Chi collabora in udienza ha la pena ridotta di due terzi, esce dall'organizzazione ed entra nel **programma di protezione**, con le sue regole (`Programma`):
+Chi collabora in udienza ha la pena ridotta della metà (il massimo che la legge prevede), esce dall'organizzazione ed entra nel **programma di protezione**, con le sue regole (`Programma`):
 - un **nome di copertura**, che la Procura usa nei messaggi;
 - il **verbale della collaborazione** entro tre giorni: si rende a un magistrato del Palazzo di Giustizia («Sono qui per il verbale della collaborazione»), che mette a verbale tutti i fatti del fascicolo;
 - per **due cicli** lontano dalle due strade dove si incontrava l'organizzazione: un avviso la prima volta, e dopo tre minuti in tutto il programma è perso;
@@ -168,7 +168,7 @@ Se il colpevole di un caso è affiliato a un'organizzazione, alla firma del mand
 
 ## La pena che rieduca (v0.11.0, fase 13)
 
-In ogni cella della sezione di gioco della Casa circondariale ci sono un **leggio** (la biblioteca) e un **telaio** (il laboratorio), aggiunti anche alle celle costruite prima (`Rieducazione.furnish`). Chi legge si iscrive al corso: una volta per detenzione la partecipazione vale la liberazione anticipata, un sesto del tempo rimasto. Chi lavora al telaio fa un turno pagato € 2 sul conto (movimento «Lavoro in carcere») con sei secondi in meno, un turno ogni trenta secondi, al massimo dieci per detenzione. Ogni tre minuti un giorno di colloquio porta un messaggio da fuori. All'uscita tutto si azzera.
+In ogni cella della sezione di gioco della Casa circondariale ci sono un **leggio** (la biblioteca) e un **telaio** (il laboratorio), aggiunti anche alle celle costruite prima (`Rieducazione.furnish`). Chi legge si iscrive al corso: una volta per detenzione la partecipazione vale la liberazione anticipata, un sesto del tempo rimasto (una semplificazione di gioco: per la legge sono 45 giorni ogni sei mesi di partecipazione al trattamento, concessi dal magistrato di sorveglianza, art. 54 dell'ordinamento penitenziario; non c'è uno sconto per libro o per lavoro). Chi lavora al telaio fa un turno pagato € 2 sul conto (movimento «Lavoro in carcere») con sei secondi in meno, un turno ogni trenta secondi, al massimo dieci per detenzione. Ogni tre minuti un giorno di colloquio porta un messaggio da fuori. All'uscita tutto si azzera.
 
 **Sorveglianza speciale** (`Sorveglianza`): dopo la condanna definitiva del processo lungo il Tribunale, sezione misure di prevenzione, dispone la sorveglianza speciale per due cicli (56 giorni), scritta nel profilo come `sorveglianza:<ultimo giorno>`; ogni quattro giorni, fino all'ultimo compreso, compare la missione «obbligo di firma» nella caserma più vicina; poi la misura finisce da sola.
 

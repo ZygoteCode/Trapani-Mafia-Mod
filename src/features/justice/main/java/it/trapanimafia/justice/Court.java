@@ -55,7 +55,8 @@ public final class Court {
 		}
 		double factor = switch (plea) {
 			case GUILTY -> 2.0 / 3.0;
-			case COLLABORATE -> 1.0 / 3.0;
+			// art. 416-bis.1, comma 3, c.p.: for who collaborates the sentence falls by a third to a half; the game gives the half (verified 2026-12-20)
+			case COLLABORATE -> 1.0 / 2.0;
 			case NOT_GUILTY -> 1.0;
 		};
 		if (c.priors() > 0) {

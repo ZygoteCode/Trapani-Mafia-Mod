@@ -33,12 +33,12 @@ class CourtTest {
 	}
 
 	@Test
-	void collaborationCutsTheSentenceByTwoThirds() {
-		Court.Verdict guilty = Court.decide(new Court.Case(9, 5, 0, false), Court.Plea.GUILTY, 1, FINE, DETENTION);
-		Court.Verdict collaborates = Court.decide(new Court.Case(9, 5, 0, false), Court.Plea.COLLABORATE, 1, FINE, DETENTION);
-		assertEquals(6, guilty.points());
-		assertEquals(3, collaborates.points());
-		assertEquals(Court.Penalty.COMMUNITY_SERVICE, collaborates.penalty());
+	void collaborationCutsTheSentenceByHalf() {
+		Court.Verdict guilty = Court.decide(new Court.Case(10, 5, 0, false), Court.Plea.GUILTY, 1, FINE, DETENTION);
+		Court.Verdict collaborates = Court.decide(new Court.Case(10, 5, 0, false), Court.Plea.COLLABORATE, 1, FINE, DETENTION);
+		assertEquals(7, guilty.points(), "a third less for who admits it");
+		assertEquals(5, collaborates.points(), "half for who collaborates, as the law says at most");
+		assertEquals(Court.Penalty.SUSPENDED, collaborates.penalty());
 	}
 
 	@Test
