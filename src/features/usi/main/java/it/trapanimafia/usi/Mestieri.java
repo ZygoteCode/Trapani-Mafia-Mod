@@ -60,6 +60,9 @@ final class Mestieri implements DialogueOptions.Provider {
 		final String trade;
 		final int x, z;
 		final long day;
+		/** The shop of the master, and the hour the shift began. */
+		long ref;
+		double from;
 		int ticks;
 
 		Turno(String trade, int x, int z, long day) {
@@ -68,6 +71,15 @@ final class Mestieri implements DialogueOptions.Provider {
 			this.z = z;
 			this.day = day;
 		}
+	}
+
+	/** The bread a night shift at the oven puts on the counter of the bakery, and the share more it is paid (phase 16 [NC-46]). */
+	static final int NIGHT_BREAD = 12;
+	static final double NIGHT_FROM = 6, NIGHT_PAY = 1.5;
+
+	/** Whether a shift is the night one at the oven: the baker's, begun before six. */
+	static boolean night(String trade, double from) {
+		return trade.equals("panettiere") && from < NIGHT_FROM;
 	}
 
 	static final List<Mestiere> CATALOGUE = load();
@@ -176,7 +188,10 @@ final class Mestieri implements DialogueOptions.Provider {
 				return DialogueOptions.Reply.of(Dialogue.say(npc, r, p, "mestiere_si", null).orElse(null));
 			}
 			case "mestiere_turno" -> {
-				SHIFTS.put(p.getUUID(), new Turno(m.id(), r.work().x(), r.work().z(), CityCalendar.day(p.level().getOverworldClockTime())));
+				Turno shift = new Turno(m.id(), r.work().x(), r.work().z(), CityCalendar.day(p.level().getOverworldClockTime()));
+				shift.ref = r.work().poiRef();
+				shift.from = CityCalendar.hour(p.level().getOverworldClockTime());
+				SHIFTS.put(p.getUUID(), shift);
 				p.sendSystemMessage(Component.translatable("trapani_mafia.mestieri.inizio", (int) SHIFT_HOURS).withStyle(ChatFormatting.AQUA));
 				return DialogueOptions.Reply.of(Dialogue.say(npc, r, p, "mestiere_turno", null).orElse(null));
 			}
@@ -184,6 +199,16 @@ final class Mestieri implements DialogueOptions.Provider {
 				return null;
 			}
 		}
+	}
+
+	/** The loaves of a night shift go to the stock of the master's bakery for the day. */
+	private static void bake(ServerPlayer p, Turno t) {
+		MinecraftServer server = p.level().getServer();
+		it.trapanimafia.economy.shop.ShopStock.Shop shop = it.trapanimafia.economy.EconomyFeature.shops(server).open(t.ref,
+				it.trapanimafia.economy.shop.ShopCatalog.offers(it.trapanimafia.world.city.CityEnums.PoiKind.BAKERY, t.ref, t.day), t.day);
+		shop.stock.merge("minecraft:bread", NIGHT_BREAD, Integer::sum);
+		it.trapanimafia.economy.EconomyFeature.markShopsDirty(server);
+		p.sendSystemMessage(Component.translatable("trapani_mafia.mestieri.infornata", NIGHT_BREAD).withStyle(ChatFormatting.GOLD));
 	}
 
 	/** The numbered tool of a grade, from the master's hands. */
@@ -216,12 +241,12 @@ final class Mestieri implements DialogueOptions.Provider {
 			if (t.ticks >= SHIFT_HOURS * 1000) {
 				SHIFTS.remove(player);
 				WORKED.put(player, day);
-				finish(p, t.trade);
+				finish(p, t.trade, t);
 			}
 		});
 	}
 
-	private static void finish(ServerPlayer p, String trade) {
+	private static void finish(ServerPlayer p, String trade, Turno t) {
 		Mestiere m = byId(trade);
 		Profile profile = FactionsFeature.profile(p);
 		String[] l = learning(profile);
@@ -232,6 +257,11 @@ final class Mestieri implements DialogueOptions.Provider {
 		int grade = m.grade(before), next = m.grade(done);
 		FactionsFeature.setProfile(p, profile.withoutFlag(l[2]).withFlag("mestiere:" + trade + ":" + done));
 		long pay = m.pay()[Math.min(grade, m.pay().length - 1)];
+		if (night(trade, t.from)) {
+			// the night at the oven: paid half again, and the bread one made is on the counter in the morning
+			pay = Math.round(pay * NIGHT_PAY);
+			bake(p, t);
+		}
 		EconomyService.earn(p, pay, false, "trapani_mafia.ledger.turno", "trapani_mafia.mestieri." + trade);
 		p.sendSystemMessage(Component.translatable("trapani_mafia.mestieri.pagato", Money.format(pay), done).withStyle(ChatFormatting.GREEN));
 		if (next > grade) {

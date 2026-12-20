@@ -52,7 +52,7 @@ final class EconomyOptions implements DialogueOptions.Provider {
 	}
 
 	/** Where one buys from somebody: a shop of the map, or a stall; its own till and its own goods. */
-	record Counter(long ref, List<ShopCatalog.Offer> offers, String name) {
+	record Counter(long ref, List<ShopCatalog.Offer> offers, String name, it.trapanimafia.world.city.CityEnums.PoiKind kind) {
 	}
 
 	List<ShopCatalog.Offer> offers(CittadinoEntity npc, Resident r) {
@@ -63,7 +63,7 @@ final class EconomyOptions implements DialogueOptions.Provider {
 	Counter counter(CittadinoEntity npc, Resident r) {
 		String load = EconomyFeature.PEDDLERS.get(r.id());
 		if (load != null) {
-			return new Counter(Long.MIN_VALUE / 2 + r.identity().index(), ShopCatalog.stall(load), Component.translatable("trapani_mafia.economy.peddler").getString());
+			return new Counter(Long.MIN_VALUE / 2 + r.identity().index(), ShopCatalog.stall(load), Component.translatable("trapani_mafia.economy.peddler").getString(), null);
 		}
 		if (r.activity != Activity.WORK) {
 			return null;
@@ -71,11 +71,11 @@ final class EconomyOptions implements DialogueOptions.Provider {
 		Fair.Stall stall = r.onDuty ? Fair.stall(r.targetX, r.targetZ) : null;
 		if (stall != null) {
 			double dx = npc.getX() - r.targetX - 0.5, dz = npc.getZ() - r.targetZ - 0.5;
-			return dx * dx + dz * dz <= 16 ? new Counter(stall.ref(), ShopCatalog.stall(stall.goods()), Component.translatable("trapani_mafia.economy.stall").getString()) : null;
+			return dx * dx + dz * dz <= 16 ? new Counter(stall.ref(), ShopCatalog.stall(stall.goods()), Component.translatable("trapani_mafia.economy.stall").getString(), null) : null;
 		}
 		Poi shop = r.onDuty ? null : openShop(npc, r);
 		return shop == null ? null : new Counter(shop.osmRef(), ShopCatalog.offers(shop.kind(), shop.osmRef(), RoutinePlanner.day(npc.level().getOverworldClockTime())),
-				r.work().placeName().isEmpty() ? Component.translatable(r.profession().key()).getString() : r.work().placeName());
+				r.work().placeName().isEmpty() ? Component.translatable(r.profession().key()).getString() : r.work().placeName(), shop.kind());
 	}
 
 	private Poi openShop(CittadinoEntity npc, Resident r) {
@@ -104,7 +104,7 @@ final class EconomyOptions implements DialogueOptions.Provider {
 					continue; // the arancine come out of the fryer at eleven, the rianata in the evening
 				}
 				Item item = BuiltInRegistries.ITEM.getValue(Identifier.parse(o.itemId()));
-				int left = state.stock.getOrDefault(o.itemId(), 0);
+				int left = ShopCatalog.available(shop.kind(), o.itemId(), state.stock.getOrDefault(o.itemId(), 0), o.dailyStock(), hour);
 				out.add(new Option("compra:" + o.itemId(), Component.translatable("trapani_mafia.economy.option.item",
 						new ItemStack(item).getHoverName(), Money.format(price(o, RoutinePlanner.day(npc.level().getOverworldClockTime()))), left), order++));
 			}
@@ -198,8 +198,12 @@ final class EconomyOptions implements DialogueOptions.Provider {
 		ShopStock stock = EconomyFeature.shops(player.level().getServer());
 		ShopStock.Shop state = stock.open(shop.ref(), shop.offers(), day);
 		int left = state.stock.getOrDefault(itemId, 0);
-		if (left <= 0) {
-			return line(npc, r, player, "shop_empty");
+		double hour = RoutinePlanner.hour(npc.level().getOverworldClockTime());
+		if (ShopCatalog.available(shop.kind(), itemId, left, offer.dailyStock(), hour) <= 0) {
+			// the bread: still in the oven, not yet come with the round, or bought by the town
+			boolean bread = it.trapanimafia.economy.shop.Forno.BREAD.contains(itemId) && shop.kind() != null;
+			return line(npc, r, player, !bread ? "shop_empty" : !it.trapanimafia.economy.shop.Forno.ready(shop.kind(), hour)
+					? (it.trapanimafia.economy.shop.Forno.oven(shop.kind()) ? "pane_in_forno" : "pane_arriva") : "pane_finito");
 		}
 		Item item = BuiltInRegistries.ITEM.getValue(Identifier.parse(itemId));
 		ItemStack stack = new ItemStack(item);

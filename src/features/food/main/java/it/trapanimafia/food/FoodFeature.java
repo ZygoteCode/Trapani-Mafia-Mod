@@ -21,7 +21,7 @@ import java.util.List;
 public final class FoodFeature implements ModInitializer {
 	public static Item ARANCINA, PANE_CUNZATO, CANNOLO, CASSATELLA, GRANITA_MANDORLA, GRANITA_LIMONE, BUSIATE_PESTO,
 			BRIOCHE, CORNETTO, SCURSUNERA, PUPO_ZUCCHERO, FRUTTA_MARTORANA, BUCCELLATO,
-			CUSCUS_PESCE, RIANATA, CAFFE, CALIA_SIMENZA, OLIVE_CONDITE, PECORINO, TORRONE, FICODINDIA, AGLIO_NUBIA, SALE_TRAPANI, SEMOLA, BUSIATE, POMODORI, MANDORLE, RICOTTA, CAFFE_MACINATO, CUSCUSU_CRUDO, BASILICO;
+			CUSCUS_PESCE, RIANATA, CAFFE, CALIA_SIMENZA, OLIVE_CONDITE, PECORINO, TORRONE, FICODINDIA, AGLIO_NUBIA, SALE_TRAPANI, SEMOLA, BUSIATE, POMODORI, MANDORLE, RICOTTA, CAFFE_MACINATO, CUSCUSU_CRUDO, BASILICO, MUDDICA, PASTA_MUDDICA;
 
 	@Override
 	public void onInitialize() {
@@ -53,6 +53,9 @@ public final class FoodFeature implements ModInitializer {
 		CAFFE_MACINATO = ware("caffe_macinato", 16);
 		CUSCUSU_CRUDO = ware("cuscusu_crudo", 16);
 		BASILICO = ware("basilico", 64);
+		// the chain of the bread (phase 16): yesterday's bread, toasted, and the pasta it dresses
+		MUDDICA = ware("muddica", 64);
+		PASTA_MUDDICA = food("pasta_muddica", 11, 0.8f, 1, Items.BOWL);
 		// the bar of the seasons and the sweets of the calendar (phase 11)
 		BRIOCHE = food("brioche", 5, 0.5f, 16, null);
 		CORNETTO = food("cornetto", 4, 0.4f, 16, null);

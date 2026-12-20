@@ -658,6 +658,25 @@ def panaru():
 
 
 @thing
+def cufina_pane():
+    """The long basket of the bread round: wicker, a cloth of white and red over the loaves of the morning, the crusts that show, two handles."""
+    t = Thing("cufina_pane", 2163, 64)
+    wicker, dark = hexc("#C9A062"), hexc("#9C7438")
+    woven = lambda side, i, j, w, h: (dark if (i + j) % 2 else wicker) if side != "up" else None  # noqa: E731
+    t.box("cesta", (1, 0, 4), (14, 5, 8), woven)
+    t.box("fondo", (1.4, 0.8, 4.4), (13.2, 0.4, 7.2), plain("#9C7438"))
+    t.box("orlo", (0.6, 4.4, 3.6), (14.8, 1, 8.8), lambda side, i, j, w, h: None if side in ("up", "down") else shade(wicker, 1.12 if i % 2 else 0.9))
+    crust = lambda side, i, j, w, h: hexc("#EBCB8C") if side == "up" and i % 3 == 1 else shade(hexc("#C98A45"), 1.08 if j % 2 else 0.94)  # noqa: E731
+    for k, (x, z, a) in enumerate(((2.4, 5, 12), (6.2, 6.2, -8), (9.8, 5.2, 16))):
+        t.box("pagnotta_%d" % k, (x, 4.2, z), (4.4, 2.4, 3.2), crust, turn=(0, a, 0, (x + 2.2, 5, z + 1.6)))
+    t.box("panno", (1.6, 5.4, 7.4), (8.6, 0.8, 4.2), lambda side, i, j, w, h: hexc("#C0504A") if (i // 2 + j // 2) % 2 else hexc("#F0ECE0"), turn=(0, -6, 0, (6, 5.8, 9.5)))
+    for k, x in enumerate((3.2, 12)):
+        t.box("manico_%d" % k, (x, 5, 7.4), (0.8, 7, 1.2), plain("#9C7438"))
+    t.box("manico_sopra", (3.2, 11.6, 7.4), (9.6, 1, 1.2), plain("#C9A062"))
+    return t
+
+
+@thing
 def ciaccula():
     """The wooden clapper that gives the orders to who carries: a board with its handle and the loose one that strikes it."""
     t = Thing("ciaccula", 2201, 32)
@@ -882,7 +901,7 @@ DISPLAY = {
     "baule": display(((90, 0, 0), (-4.6, 5, 3), 0.72)), "baule_aperto": display(((90, 0, 0), (-4.6, 5, 3), 0.72)), "cesto_sale": display(((-90, 0, 0), (1, -1.6, 2), 0.72)), "ventaglio_carta": display(((0, 0, 0), (0, 4, 1), 0.6)),
     "tazzina": display(((35, 0, 0), (0, 3, 2), 0.5)), "fascicolo": display(((0, 0, 0), (0, 3, 1), 0.6)), "guantiera_dolci": display(((24, 0, 0), (-4.8, 4.4, 1), 0.62)), "pennello": display(((0, 0, 0), (0, 4, 1), 0.6)), "opuscolo": display(UPRIGHT),
     "bastone": display(hanging(19.4, 0.62)), "stecca": display(hanging(5, 0.64)), "rete_in_spalla": display(((-90, 0, 0), (1, 0, 6), 0.62)), "portafiltro": display(((0, 0, 0), (0, 4, 1), 0.6)), "bicchiere": display(((20, 0, 0), (0, 3, 1), 0.6)),
-    "pala_salinaro": display(((-64, 0, 0), (0, 1, 2), 0.95)), "badile": display(((-64, 0, 0), (0, 1, 2), 0.95)), "ago_rete": display(UPRIGHT), "cono_calia": display(((30, 0, 0), (0, 3, 1), 0.6)), "libro": display(UPRIGHT), "panaru": display(hanging(14.2, 0.6)),
+    "pala_salinaro": display(((-64, 0, 0), (0, 1, 2), 0.95)), "badile": display(((-64, 0, 0), (0, 1, 2), 0.95)), "ago_rete": display(UPRIGHT), "cono_calia": display(((30, 0, 0), (0, 3, 1), 0.6)), "libro": display(UPRIGHT), "panaru": display(hanging(14.2, 0.6)), "cufina_pane": display(hanging(12.2, 0.6)),
     # with the arm before the body the model's up is forward and up: these are turned until they stand
     "ciaccula": display(((20, 0, 0), (0, 3, 1), 0.66)), "cero": display(((32, 0, 0), (0, 3, 1), 0.8)), "stendardo": display(((13, 0, 0), (0, 2, 1), 1.75)), "tamburo": display(other=((46, 0, 0), (-5, 2.4, 2.6), 0.72), hand=((46, 0, 0), (5, 2.4, 2.6), 0.72)),
     "bacchetta": display(((0, 0, 0), (0, 3, 1), 0.6)),

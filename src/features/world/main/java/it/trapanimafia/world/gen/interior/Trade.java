@@ -57,7 +57,7 @@ public enum Trade {
 	public static boolean sells(PoiKind kind) {
 		return switch (kind) {
 			case BAR, CAFE, PUB, PASTRY, ICE_CREAM, BAKERY, RESTAURANT, FAST_FOOD, FISHMONGER, SUPERMARKET, CONVENIENCE, GREENGROCER, CAR_DEALER, BICYCLE, MARKETPLACE, DELI, CLOTHES, SHOES, HARDWARE, GIFT, FLORIST,
-				 BOOKS, NEWSAGENT, TOBACCO, BUTCHER, WINE -> true;
+				 BOOKS, NEWSAGENT, TOBACCO, BUTCHER, WINE, ELECTRONICS -> true;
 			default -> false;
 		};
 	}

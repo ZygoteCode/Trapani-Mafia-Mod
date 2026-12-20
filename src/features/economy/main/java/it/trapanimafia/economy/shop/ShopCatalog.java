@@ -34,7 +34,9 @@ public final class ShopCatalog {
 				new Offer("trapani_mafia:granita_mandorla", 300, 40), new Offer("trapani_mafia:granita_limone", 280, 40)));
 		OFFERS.put(PoiKind.BAKERY, List.of(
 				new Offer("trapani_mafia:pane_cunzato", 500, 16), new Offer("trapani_mafia:rianata", 350, 16),
-				new Offer("trapani_mafia:arancina", 250, 12), new Offer("minecraft:bread", 150, 40)));
+				new Offer("trapani_mafia:arancina", 250, 12), new Offer("minecraft:bread", 150, Forno.BAKERY_BREAD),
+				// what was left of yesterday's bread, toasted (the stock of the day comes from Forno)
+				new Offer(Forno.MUDDICA, 150, 2)));
 		List<Offer> restaurant = List.of(
 				new Offer("trapani_mafia:cuscus_pesce", 1400, 12), new Offer("trapani_mafia:busiate_pesto", 1000, 16),
 				new Offer("trapani_mafia:pane_cunzato", 600, 10), new Offer("trapani_mafia:caffe", 150, 30));
@@ -53,7 +55,8 @@ public final class ShopCatalog {
 		OFFERS.put(PoiKind.BICYCLE, List.of(new Offer("trapani_mafia:chiavi_motorino", 95_000, 2)));
 		OFFERS.put(PoiKind.MARKETPLACE, List.of(new Offer("minecraft:cod", 650, 30), new Offer("minecraft:apple", 50, 40)));
 		OFFERS.put(PoiKind.DELI, List.of(new Offer("trapani_mafia:pecorino", 450, 20), new Offer("trapani_mafia:olive_condite", 300, 20),
-				new Offer("trapani_mafia:aglio_nubia", 600, 10), new Offer("trapani_mafia:sale_trapani", 250, 24), new Offer("trapani_mafia:ricotta", 320, 14), new Offer("trapani_mafia:busiate", 240, 20)));
+				new Offer("trapani_mafia:aglio_nubia", 600, 10), new Offer("trapani_mafia:sale_trapani", 250, 24), new Offer("trapani_mafia:ricotta", 320, 14), new Offer("trapani_mafia:busiate", 240, 20),
+				new Offer(Forno.MUDDICA, 180, 8)));
 		OFFERS.put(PoiKind.CLOTHES, List.of(new Offer("minecraft:leather_chestplate", 6900, 6), new Offer("minecraft:leather_leggings", 4900, 6),
 				new Offer("trapani_mafia:coppola", 3500, 6), new Offer("trapani_mafia:ventaglio", 900, 10)));
 		OFFERS.put(PoiKind.SHOES, List.of(new Offer("minecraft:leather_boots", 5500, 12)));
@@ -162,6 +165,12 @@ public final class ShopCatalog {
 					out.add(new Offer("trapani_mafia:buccellato", 1200, 6));
 				}
 			}
+			case BAKERY, SUPERMARKET, CONVENIENCE -> {
+				// the chain of the bread (phase 16 [NC-46]): half on Sunday and on the holidays; at the bakery the muddica of yesterday's bread
+				out.replaceAll(o -> Forno.BREAD.contains(o.itemId()) ? new Offer(o.itemId(), o.priceCents(), Forno.daily(o.dailyStock(), day))
+						: o.itemId().equals(Forno.MUDDICA) && kind == PoiKind.BAKERY ? new Offer(o.itemId(), o.priceCents(), Forno.muddica(Forno.BAKERY_BREAD, day)) : o);
+				out.removeIf(o -> o.dailyStock() <= 0 && o.itemId().equals(Forno.MUDDICA));
+			}
 			case FISHMONGER, MARKETPLACE -> {
 				// the chain of the fish (phase 16 [NC-46]): when the boats stay ashore — the fuel stop, the maestrale — there is no fresh fish to sell
 				if (noCatch(day)) {
@@ -182,6 +191,17 @@ public final class ShopCatalog {
 			case "trapani_mafia:rianata" -> hour >= 16.5;
 			default -> true;
 		};
+	}
+
+	/**
+	 * What a shop of a kind can still sell of a thing at an hour, from what it has left (phase 16 [NC-46]): the bread is there once the oven or the round
+	 * has brought it, and the town buys its share through the morning. Everything else is what is left. {@code kind} is null for the stalls.
+	 */
+	public static int available(PoiKind kind, String itemId, int stockLeft, int daily, double hour) {
+		if (kind == null || !Forno.BREAD.contains(itemId) || !(Forno.oven(kind) || Forno.grocer(kind))) {
+			return stockLeft;
+		}
+		return Forno.ready(kind, hour) ? Forno.left(stockLeft, daily, hour) : 0;
 	}
 
 	public static boolean sells(PoiKind kind) {

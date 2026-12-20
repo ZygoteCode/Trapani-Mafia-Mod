@@ -190,6 +190,8 @@ public final class Abitudini {
 				case MEDICO, INFERMIERE -> Abitudine.keeps(FASCICOLO, null);
 				case PESCATORE -> m.doing() == Activity.FISHING ? Abitudine.keeps(RETE_IN_SPALLA, Gesto.IN_SPALLA) : NOTHING;
 				case SALINARO -> Abitudine.keeps(CESTO_SALE, Gesto.IN_SPALLA);
+				// the round of the bread (phase 16): between seven and eight a baker on the way carries the basket of the morning to the grocer
+				case PANETTIERE -> m.hour() >= 7 && m.hour() < 8 ? Abitudine.keeps(CUFINA_PANE, Gesto.PORTA) : NOTHING;
 				case GIORNALISTA -> Abitudine.keeps(MACCHINA_FOTOGRAFICA, null);
 				default -> NOTHING;
 			};

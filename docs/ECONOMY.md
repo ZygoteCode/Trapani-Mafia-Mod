@@ -94,3 +94,16 @@ Il padrone di una casa o di una bottega dà le chiavi a un altro giocatore con `
 
 Chi possiede un'attività commerciale può parlare con un disoccupato della città (tra i 18 e i 60 anni, fuori dalle organizzazioni) e offrirgli il lavoro (`Dipendenti`): «Ti va di lavorare da me? Lo stipendio è € 25 al giorno, con il contratto». Da allora il dipendente sta al banco della bottega dal lunedì al sabato, dalle 9 alle 13 e dalle 16:30 alle 20; all'incasso giornaliero si aggiunge un quarto e si paga lo stipendio. Se i soldi non ci sono, il dipendente se ne va. Un dipendente per bottega, salvato nel mondo.
 
+## La filiera del pane (v0.11.0, fase 16)
+
+`Forno` (economy/shop) mette in fila la giornata del pane, uguale per tutti e senza nessun ticchettio in sottofondo:
+
+- **Di notte** i fornai impastano dalle 3 (il loro orario c'era già); il pane esce dal forno alle **5**, e da quel momento la panetteria lo vende caldo a chi è già in piedi. Prima delle 5 il fornaio risponde che è ancora nel forno.
+- **Alle 7** il fornaio più giovane di ogni panetteria porta le ceste al supermercato o al negozio di alimentari più vicino, entro 420 blocchi (`Garzoni`, un compito del `Programme`): cammina con la *cufina* del pane in mano (il nuovo accessorio fatto in Blockbench, `CUFINA_PANE`), la consegna e torna al forno per le 7:45. Negli alimentari il pane c'è **dalle 8**: prima, «non è ancora arrivata la cesta del pane».
+- **La città compra il pane la mattina**: della dose del giorno, un terzo entro le 9, più di due terzi entro l'una, quasi tutto entro sera (`Forno.townBought`). Quello che resta per i giocatori è la scorta del negozio meno la parte già comprata dalla città (`ShopCatalog.available`), anche nelle vetrine: chi arriva tardi trova poco o niente, e il fornaio lo dice.
+- **La domenica e nei giorni di festa** si sforna la metà.
+- **La muddica**: il pane che la città non ha comprato ieri diventa la *muddica atturrata* di oggi, in panetteria (un pacchetto ogni due pagnotte rimaste) e in salumeria. Con busiate e aglio di Nubia, ai fornelli, si fa la **pasta ca' muddica** («il formaggio dei poveri»).
+- **Il turno di notte del mestiere**: l'apprendista fornaio che comincia il turno a bottega prima delle 6 è pagato una volta e mezza e mette sul banco della panetteria dodici pagnotte in più per quel giorno.
+
+Prove: `FornoTest` (forno, giro, città che compra, domenica, muddica), `GarzoniTest` (chi porta il pane e dove, sul censimento vero), `FilieraTest`, `VetrineTest`, `CucinaTest`.
+

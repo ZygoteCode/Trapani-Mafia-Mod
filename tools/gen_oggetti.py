@@ -438,6 +438,38 @@ def semola():
 
 
 @thing("dritto")
+def muddica():
+    """The paper cone of the bakery with the muddica of yesterday's bread, toasted golden, heaped over the rim."""
+    t = Thing("muddica", 3141, 64)
+    paper = lambda side, i, j, w, h: shade(hexc("#E3CDA2") if (i + j) % 3 else hexc("#CDB386"), SIDES.get(side, 1.0))  # noqa: E731
+    for k, (y, r) in enumerate(((1.6, 1.2), (3.4, 2.1), (5.2, 2.9), (7.0, 3.6))):
+        t.box("cartoccio_%d" % k, (8 - r, y, 8 - r), (2 * r, 1.9, 2 * r), paper)
+    crumbs = mottled("#D69C48", "#A8682A", "#F0C470", "#B97A34", often=55)
+    round_(t, "muddica", 8, 8.8, 8, 3.7, 0.9, crumbs)
+    round_(t, "colmo", 8, 9.6, 8, 2.4, 0.8, crumbs)
+    t.box("briciola", (10.6, 9.0, 7.2), (0.7, 0.5, 0.7), plain("#C98A3C"))
+    return t
+
+
+@thing("piatto")
+def pasta_muddica():
+    """Busiate dressed with oil and garlic, the toasted muddica on top: the cheese of the poor, as it is said in Trapani."""
+    t = Thing("pasta_muddica", 3142, 64)
+    plate(t)
+    pasta = lambda side, i, j, w, h: shade(hexc("#EBC66A") if (i + j) % 3 else hexc("#CFA046"), SIDES.get(side, 1.0))  # noqa: E731
+    round_(t, "pasta", 8, 4.5, 8, 4.4, 1.5, pasta)
+    round_(t, "colmo", 8, 6, 8, 2.9, 1.2, pasta)
+    for k, (x, z, a) in enumerate(((5, 5.4, 30), (9.4, 8.8, -40), (6, 10, 75))):
+        t.box("busiata_%d" % k, (x, 6.9 if k else 6.1, z), (4, 0.9, 0.9), lambda side, i, j, w, h: hexc("#F0D07C") if i % 2 else hexc("#CFA046"), turn=(0, a, 0, (x + 2, 6.5, z + 0.4)))
+    crumbs = mottled("#D69C48", "#A8682A", "#F0C470", often=60)
+    round_(t, "muddica", 8, 7.2, 8, 2.4, 0.4, crumbs)
+    for k, (x, z) in enumerate(((5.6, 7), (10, 7.6), (7.4, 10.4))):
+        t.box("muddica_%d" % k, (x, 7.0, z), (1.2, 0.4, 1), crumbs)
+    t.box("prezzemolo", (7.6, 7.6, 7.4), (1.6, 0.4, 1.2), plain("#4E9A3E"), turn=(0, 35, 0, (8, 7.6, 8)))
+    return t
+
+
+@thing("dritto")
 def caffe_macinato():
     return sack("caffe_macinato", 3120, [".......", ".......", ".......", "wwwwwww", "wkkwkkw", "wwwwwww", "......."], band="#F0E6D2", body="#A5302E")
 

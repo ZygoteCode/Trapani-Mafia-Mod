@@ -1,0 +1,66 @@
+{
+  "topic": "pane_in_forno",
+  "lines": [
+    {
+      "id": "eco.forn.1",
+      "topic": "pane_in_forno",
+      "scn": "U pani è ancora nnô furnu. Sfurnamu ê cincu, passa tra picca.",
+      "it": "Il pane è ancora nel forno. Sforniamo alle cinque, ripassa tra poco.",
+      "en": "The bread's still in the oven. It comes out at five, come back in a bit.",
+      "certainty": "da_verificare"
+    },
+    {
+      "id": "eco.forn.2",
+      "topic": "pane_in_forno",
+      "scn": "Ancora l'impastu sta crisciennu. Ê cincu è prontu, càudu càudu.",
+      "it": "L'impasto sta ancora lievitando. Alle cinque è pronto, caldo caldo.",
+      "en": "The dough is still rising. At five it's ready, piping hot.",
+      "certainty": "da_verificare"
+    },
+    {
+      "id": "eco.forn.3",
+      "topic": "pane_arriva",
+      "scn": "U pani ô furnaru u porta u picciottu ê setti; ccà arriva versu l'ottu.",
+      "it": "Il pane lo porta il ragazzo del forno alle sette; qui arriva verso le otto.",
+      "en": "The baker's boy brings the bread at seven; it gets here around eight.",
+      "certainty": "da_verificare"
+    },
+    {
+      "id": "eco.forn.4",
+      "topic": "pane_arriva",
+      "scn": "Ancora nun arrivau a cufina dû pani. Passassi doppu l'ottu.",
+      "it": "Non è ancora arrivata la cesta del pane. Passi dopo le otto.",
+      "en": "The bread basket hasn't come yet. Come by after eight.",
+      "certainty": "da_verificare"
+    },
+    {
+      "id": "eco.forn.5",
+      "topic": "pane_finito",
+      "scn": "U pani finìu: ccà a genti u pigghia a matina prestu. Dumani vinissi cchiù prestu.",
+      "it": "Il pane è finito: qui la gente lo prende la mattina presto. Domani venga prima.",
+      "en": "The bread's gone: people here buy it early in the morning. Come earlier tomorrow.",
+      "certainty": "da_verificare"
+    },
+    {
+      "id": "eco.forn.6",
+      "topic": "pane_finito",
+      "scn": "Mancu na fedda arristau. Si vossìa voli, c'è a muddica d'aieri.",
+      "it": "Non è rimasta nemmeno una fetta. Se vuole, c'è la muddica di ieri.",
+      "en": "Not a slice left. If you like, there's yesterday's muddica.",
+      "certainty": "da_verificare",
+      "when": {
+        "professions": [
+          "PANETTIERE"
+        ]
+      }
+    },
+    {
+      "id": "eco.forn.7",
+      "topic": "pane_finito",
+      "scn": "A duminica si sfurna a mità, e a mità finisci prima.",
+      "it": "La domenica si sforna la metà, e la metà finisce prima.",
+      "en": "On Sunday we bake half, and half runs out sooner.",
+      "certainty": "da_verificare"
+    }
+  ]
+}

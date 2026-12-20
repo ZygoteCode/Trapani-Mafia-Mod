@@ -71,6 +71,7 @@ public final class EconomyFeature implements ModInitializer {
 		DialogueOptions.register(OPTIONS);
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> EconomyService.wallet(handler.player));
 		Vendita.register();
+		Garzoni.register();
 		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("economia")
 				.executes(EconomyFeature::balance)
 				.then(Commands.literal("preleva").then(Commands.argument("euro", IntegerArgument.integer(1, 5000))
@@ -94,7 +95,7 @@ public final class EconomyFeature implements ModInitializer {
 		return s;
 	}
 
-	static void markShopsDirty(MinecraftServer server) {
+	public static void markShopsDirty(MinecraftServer server) {
 		server.overworld().setAttached(SHOPS, shops(server));
 	}
 

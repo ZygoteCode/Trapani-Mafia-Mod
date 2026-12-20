@@ -698,6 +698,42 @@ def foto():
     return s
 
 
+def muddica():
+    """A paper cartoccio of muddica atturrata, its mouth open: the back of the paper stands up behind a heap of golden crumbs, the bottom twisted shut."""
+    s = Sprite(91)
+    paper, fold, shadow = (232, 214, 176), (214, 192, 150), (190, 166, 124)
+    for y in range(3, 7):                                   # the back of the paper, above the crumbs
+        for x in range(3 + (6 - y) // 2, 13 - (6 - y) // 2):
+            s.px(x, y, paper if (x + y) % 4 else fold)
+    for y in range(6, 15):                                  # the cone, wide at the mouth, twisted at the bottom
+        half = 6 - (y - 6) * 5 // 8
+        for x in range(8 - half, 8 + half):
+            s.px(x, y, shadow if x >= 8 + half - 2 else fold if (x - y) % 5 == 0 else paper)
+    s.px(7, 15, shadow); s.px(8, 15, fold)
+    crumbs = [(222, 166, 80), (240, 198, 112), (196, 132, 56), (166, 102, 42), (230, 182, 96)]
+    for y in range(4, 9):                                   # the heap, round on top
+        w = (0, 3, 5, 6, 6)[y - 4]
+        for x in range(8 - w, 8 + w):
+            s.px(x, y, crumbs[(x * 7 + y * 13 + x * y) % 5])
+    for x, y in ((4, 9), (11, 9), (12, 8), (3, 8)):
+        s.px(x, y, crumbs[(x + y) % 5])
+    s.outline()
+    return s
+
+
+def pasta_muddica():
+    """Busiate with the muddica on top, the cheese of the poor, and a leaf of parsley."""
+    def extra(s):
+        for x in range(3, 13):
+            if x % 2 == 0:
+                s.px(x, 8, (240, 214, 120))
+                s.px(x + 1, 7, (230, 200, 104))
+        s.speckle((206, 146, 64), 34, lambda x, y: 6 <= y <= 9)
+        s.speckle((170, 108, 44), 14, lambda x, y: 6 <= y <= 9)
+        s.px(7, 7, (70, 150, 60)); s.px(8, 7, (88, 168, 70))
+    return bowl((232, 196, 112), extra)
+
+
 ITEMS = {
     "investigation": {"fotocamera": fotocamera, "foto": foto},
     "phone": {"telefono": telefono},
@@ -713,6 +749,7 @@ ITEMS = {
         "aglio_nubia": aglio, "sale_trapani": sale, "semola": semola, "busiate": busiate_secche, "pomodori": pomodori, "mandorle": mandorle, "ricotta": ricotta, "caffe_macinato": caffe_macinato,
         "cuscusu_crudo": cuscusu_crudo, "basilico": basilico,
         "brioche": brioche, "cornetto": cornetto, "scursunera": scursunera, "pupo_zucchero": pupo_zucchero, "frutta_martorana": frutta_martorana, "buccellato": buccellato,
+        "muddica": muddica, "pasta_muddica": pasta_muddica,
     },
     "economy": {"pupo": pupo, "strummula": strummula, "coffa": coffa, "pallone": pallone},
     "usi": {"corallo_grezzo": corallo_grezzo, "lamina_rame": lamina_rame, "ciondolo_corallo": ciondolo_corallo},

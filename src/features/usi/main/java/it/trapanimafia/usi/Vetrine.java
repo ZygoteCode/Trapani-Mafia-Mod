@@ -87,16 +87,23 @@ final class Vetrine {
 		if (shop.kind() == PoiKind.FISHMONGER) {
 			percent = percent * Marineria.price(RoutinePlanner.day(p.level().getOverworldClockTime())) / 100;
 		}
-		ServerPlayNetworking.send(p, new Merce(ref, percent, left(ShopCatalog.offers(shop.kind(), shop.osmRef(), RoutinePlanner.day(p.level().getOverworldClockTime())), EconomyFeature.shops(p.level().getServer()).peek(ref),
-				RoutinePlanner.day(p.level().getOverworldClockTime()))));
+		long clock = p.level().getOverworldClockTime(), day = RoutinePlanner.day(clock);
+		ServerPlayNetworking.send(p, new Merce(ref, percent, left(ShopCatalog.offers(shop.kind(), shop.osmRef(), day), EconomyFeature.shops(p.level().getServer()).peek(ref), day,
+				shop.kind(), RoutinePlanner.hour(clock))));
 	}
 
 	/** How many are left of each thing: all those of the day where nobody has bought yet. */
 	static int[] left(List<ShopCatalog.Offer> offers, ShopStock.Shop shop, long day) {
+		return left(offers, shop, day, null, 12);
+	}
+
+	/** The same at an hour of the day, for a kind of shop: the bread in the window follows the oven, the round and the town that buys it (phase 16). */
+	static int[] left(List<ShopCatalog.Offer> offers, ShopStock.Shop shop, long day, PoiKind kind, double hour) {
 		int[] left = new int[offers.size()];
 		for (int k = 0; k < left.length; k++) {
 			ShopCatalog.Offer o = offers.get(k);
-			left[k] = shop == null || shop.day != day ? o.dailyStock() : Math.max(0, shop.stock.getOrDefault(o.itemId(), 0));
+			int stock = shop == null || shop.day != day ? o.dailyStock() : Math.max(0, shop.stock.getOrDefault(o.itemId(), 0));
+			left[k] = ShopCatalog.available(kind, o.itemId(), stock, o.dailyStock(), hour);
 		}
 		return left;
 	}
