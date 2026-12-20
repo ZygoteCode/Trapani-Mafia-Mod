@@ -1,6 +1,9 @@
 package it.trapanimafia.vehicles;
 
 
+import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.residents.gen.Quartiere;
+import it.trapanimafia.residents.sim.PlaceBook;
 import it.trapanimafia.world.CityIndex;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.city.CityData;
@@ -163,7 +166,14 @@ public final class TrafficDirector {
 					}
 				}
 			}
-			if (near >= MAX_PER_PLAYER) {
+			// the hour, the quarter and the schools say how much traffic there is around the player, never more than the cap (phase 19 [UL-16])
+			long clock = city.getOverworldClockTime(), today = CityCalendar.day(clock);
+			String quarter = Quartiere.at(p.getX(), p.getZ()).name();
+			boolean school = false;
+			for (PlaceBook.Place s : PlaceBook.get().schools) {
+				school |= Math.hypot(s.x() - p.getX(), s.z() - p.getZ()) < ProfiloTraffico.NEAR_SCHOOL;
+			}
+			if (near >= ProfiloTraffico.limit(MAX_PER_PLAYER, ProfiloTraffico.factor(today, CityCalendar.hour(clock), quarter, school))) {
 				continue;
 			}
 			// with real bus lines in the data, the buses are those of the lines (LineBuses)
@@ -300,8 +310,13 @@ public final class TrafficDirector {
 		if (desired > 0 && dist > 1e-6 && TrafficLights.mustStop(city, e.getX(), e.getZ(), dx / dist, dz / dist)) {
 			desired = 0;
 		}
-		// who comes from the right goes first; the horn after a while, then the lower number goes
-		if (desired > 0 && dist > 1e-6 && PathDriver.yields(city, e, dx / dist, dz / dist, c.yielding)) {
+		// at a roundabout who goes round goes first, and who is about to enter waits (phase 19 [UL-15]); elsewhere who comes from the right goes first; the
+		// horn after a while, then the lower number goes
+		boolean round = Rotatorie.ring(c.road);
+		if (desired > 0 && dist > 1e-6 && !round && Rotatorie.mustYield(city, e, dx / dist, dz / dist)) {
+			desired = 0;
+			c.yielding = 0;
+		} else if (desired > 0 && dist > 1e-6 && !round && PathDriver.yields(city, e, dx / dist, dz / dist, c.yielding)) {
 			desired = 0;
 			if (++c.yielding == PathDriver.HORN) {
 				city.playSound(null, e.blockPosition(), VehiclesFeature.CLACSON, net.minecraft.sounds.SoundSource.NEUTRAL, 0.8f, 1.0f + (e.getId() % 5) * 0.03f);

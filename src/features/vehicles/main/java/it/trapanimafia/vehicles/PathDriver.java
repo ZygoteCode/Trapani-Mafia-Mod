@@ -128,7 +128,7 @@ public final class PathDriver {
 		boolean red = TrafficLights.mustStop(city, e.getX(), e.getZ(), fx, fz);
 		Entity blocker = red ? null : blocker(city, e, fx, fz, 0);
 		// right of way at a crossing without lights: who comes from the right goes first
-		boolean giveWay = !red && blocker == null && !last && overtaking == 0 && yields(city, e, fx, fz, yielding);
+		boolean giveWay = !red && blocker == null && !last && overtaking == 0 && (Rotatorie.mustYield(city, e, fx, fz) || yields(city, e, fx, fz, yielding));
 		if (giveWay) {
 			desired = 0;
 			yielding++;

@@ -117,7 +117,7 @@ Lungo le vie carrabili larghe almeno 7 m ci sono auto in sosta (`ParkedCars`, po
 
 ## Limiti
 
-Niente precedenze agli incroci senza semaforo (il taxi rallenta in curva ma non dà precedenza), i pedoni non aspettano il verde della loro lanterna, nessun carburante o danno, il veicolo del traffico è un corpo unico (si può attraversare con lo sguardo ma non a piedi: la hitbox è quadrata).
+Agli incroci senza semaforo la precedenza è a destra per tutti (autobus, taxi e traffico di fondo, `PathDriver.yields`, con il clacson dopo un'attesa); alle rotatorie, riconosciute dalla forma perché la mappa non le segna, chi gira passa prima e chi sta per entrare aspetta (`Rotatorie`, fase 19 [UL-15]); stop e «dare precedenza» non ci sono ancora (i dati non li hanno). I pedoni non aspettano il verde della loro lanterna, nessun carburante o danno, il veicolo del traffico è un corpo unico (si può attraversare con lo sguardo ma non a piedi: la hitbox è quadrata).
 
 ## Le feste di paese in pullman (v0.11.0, fase 11)
 
@@ -176,4 +176,8 @@ Quando il soccorso stradale chiamato dal telefono (`Danni.call`) arriva dopo la 
 ## I motori (v0.11.0, fase 16)
 
 `tools/gen_suoni.py` compone quattro loop (`engine`: un numero intero di scoppi nel loop, le armoniche dello scarico, il rumore dell'aspirazione reso periodico dal filtro, un battito su ogni scoppio, per il diesel il battito degli iniettori; i loop non hanno sfumature all'inizio e alla fine): `motore_motorino`, `motore_utilitaria`, `motore_motocarro`, `motore_autobus`. Sul client `Motori` dà un loop a ciascuno dei sei mezzi più vicini entro 26 blocchi; il minibus elettrico non si sente. Il tono va da 0,75 a 1,55 con la velocità (il motorino parte più alto, l'autobus sale meno), il volume da un mormorio a pieno; un mezzo fermo da tre secondi senza nessuno alla guida tace. `table()` ora conserva in `sounds.json` le voci della musica di `tools/gen_musica.py`.
+
+## Rotatorie e ore di punta (v0.11.0, fase 19 [UL-15, UL-16])
+
+`Rotatorie`: la mappa non segna le rotatorie, quindi sono le strade che si chiudono su se stesse, piccole (fino a 70 blocchi di diametro), a senso unico e per le auto. Chi sta per entrare (poco fuori dall'anello e diretto verso il centro) aspetta se qualcuno sta girando; chi gira non si ferma per chi viene da destra. Vale per il traffico di fondo (`TrafficDirector`) e per autobus e taxi (`PathDriver`). `ProfiloTraffico` (puro, `data/trapani_mafia/traffico/profilo.json`) dà la quota del traffico di fondo intorno a un giocatore rispetto al tetto di otto veicoli, che resta il massimo: ora per ora nei giorni feriali e la domenica, la controra d'estate (dalle 14 alle 17, per sei decimi), il sabato sera dalle 20 tutti al lungomare (sette decimi altrove), il pieno entro 80 blocchi da una scuola al suono della campanella (dalle 7:45 alle 8:25 e dalle 12:50 alle 13:20). Prove: `RotatorieTest`, `ProfiloTrafficoTest`, `PrecedenzeTest`. Anteprima: `tools/preview_rotatoria.py`.
 
