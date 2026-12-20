@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **Le scene a tre voci**: quando un terzo vicino è lì accanto, la scenetta diventa per tre, in sei battute: la doppia fila, il pacco del corriere, la partita, lo scirocco, il mercato, il cane del terzo piano.
 - **La filiera del pane**: il pane esce dal forno alle cinque, alle sette il fornaio porta la cesta agli alimentari, la città lo compra la mattina e chi arriva tardi non lo trova; la domenica si sforna la metà; il pane rimasto diventa muddica, e c'è la pasta ca' muddica. Il turno di notte dell'apprendista fornaio. Le vetrine dei negozi di elettronica mostrano la fotocamera.
 - **Lo studio sullo Stato verificato**: 13 dei 16 punti «da verificare» confermati con le fonti; lo sconto per chi collabora ora è la metà (la legge dice da un terzo alla metà), non più due terzi.
 - **La regata dei gozzi**: il giorno 14 di ogni ciclo, la gente sul Lungomare e la notizia sulla Gazzetta; con il maestrale si rinvia.
