@@ -48,10 +48,12 @@ class LineeTest {
 	void theyPassWhenTheyAreWritten() {
 		long d = day(false, false);
 		Linee.Linea l = Linee.of("23");
-		// the first leaves at ten to seven, the second at twenty past
-		assertEquals(List.of(50, 80), l.waits(d, 6, 0, 2));
-		assertEquals(0, l.next(d, 6 + 50 / 60.0 + 1e-6, 0));
-		assertEquals(29, l.next(d, 6 + 51 / 60.0 + 1e-6, 0));
+		// the first leaves at ten to seven, the second at twenty past: each as late as it happens that day
+		int r1 = l.ritardo(d, 410), r2 = l.ritardo(d, 440);
+		assertEquals(List.of(50 + r1, 80 + r2), l.waits(d, 6, 0, 2));
+		assertEquals(0, l.next(d, 6 + (50 + r1) / 60.0 + 1e-6, 0));
+		assertEquals(29 + r2 - r1, l.next(d, 6 + (51 + r1) / 60.0 + 1e-6, 0));
+		assertEquals(r1, l.late(d, 6, 0), "the board says how late the first one is");
 		assertEquals(-1, l.next(d, 23, 0));
 		// half way round it passes later, and it is going back
 		assertTrue(l.next(d, 6, l.length / 2) > 50 + 10, "half way at " + l.next(d, 6, l.length / 2));
@@ -101,5 +103,46 @@ class LineeTest {
 		assertTrue(Linee.at(Linee.TERMINAL_X, Linee.TERMINAL_Z, BusStops.SERVED_WITHIN, d, 2.2).isEmpty());
 		assertEquals(5 * 60 + 30, Linee.first(Linee.TERMINAL_X, Linee.TERMINAL_Z, BusStops.SERVED_WITHIN, d, 2.2));
 		assertNotNull(Linee.table(d));
+	}
+
+	@org.junit.jupiter.api.Test
+	void theBusesAreLateAsItHappensAndStrikeInTheGuaranteedHours() {
+		int onTime = 0, runs = 0, worst = 0;
+		long strike = -1;
+		for (long day = 1; day < 300; day++) {
+			if (Linee.sciopero(day) && strike < 0) {
+				strike = day;
+			}
+			for (Linee.Linea l : Linee.all()) {
+				int[] real = l.departures(day);
+				for (int k = 1; k < real.length; k++) {
+					org.junit.jupiter.api.Assertions.assertTrue(real[k] >= real[k - 1], "the departures in order");
+				}
+				if (!Linee.sciopero(day)) {
+					org.junit.jupiter.api.Assertions.assertEquals(l.scheduled(day).length, real.length, "no run lost on an ordinary day");
+				}
+				for (int t : l.scheduled(day)) {
+					int late = l.ritardo(day, t);
+					org.junit.jupiter.api.Assertions.assertTrue(late >= 0 && late <= 11, "late " + late);
+					worst = Math.max(worst, late);
+					onTime += late == 0 ? 1 : 0;
+					runs++;
+				}
+			}
+		}
+		System.out.printf("corse puntuali: %d su %d, il ritardo più lungo %d minuti%n", onTime, runs, worst);
+		org.junit.jupiter.api.Assertions.assertTrue(onTime > runs / 2, "most runs on time");
+		org.junit.jupiter.api.Assertions.assertTrue(strike > 0, "a strike now and then");
+		for (Linee.Linea l : Linee.all()) {
+			for (int t : l.departures(strike)) {
+				int planned = t - 11;
+				boolean inBand = false;
+				for (int p = Math.max(0, planned); p <= t; p++) {
+					inBand |= Linee.garantita(p);
+				}
+				org.junit.jupiter.api.Assertions.assertTrue(inBand, "a bus outside the guaranteed hours on a strike day: " + l.label + " " + t);
+			}
+		}
+		org.junit.jupiter.api.Assertions.assertTrue(it.trapanimafia.core.CityCalendar.weekday(strike) <= 4, "strikes on weekdays");
 	}
 }

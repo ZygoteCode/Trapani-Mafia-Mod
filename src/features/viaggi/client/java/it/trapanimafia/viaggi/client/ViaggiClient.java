@@ -17,6 +17,7 @@ import net.minecraft.world.entity.Entity;
 public final class ViaggiClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		it.trapanimafia.phone.client.PhoneApps.register(new PartenzeApp());
 		EntityRendererProvider<CabinaEntity> none = NoopRenderer::new;
 		Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(ViaggiFeature.CABINA), none);
 		EntityRendererProvider<it.trapanimafia.viaggi.TrenoEntity> train = NoopRenderer::new;

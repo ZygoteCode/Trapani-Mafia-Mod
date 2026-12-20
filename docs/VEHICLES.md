@@ -155,3 +155,11 @@ Dove non c'è semaforo vale la precedenza a destra. Ogni mezzo della città (tra
 
 Prove: `PrecedenzeTest`.
 
+## Ritardi, sciopero e l'app «Partenze» (v0.11.0, fase 16)
+
+Gli autobus erano già una funzione dell'orario, e diventano entità solo vicino ai giocatori. Ora `Linee.Linea.departures(giorno)` dà le partenze come vanno davvero: ognuna con il suo ritardo (`ritardo`: sei corse su dieci puntuali, tre da uno a tre minuti, una da quattro a nove, due minuti in più con lo scirocco), e nel giorno di sciopero di `DailyEvents` solo quelle delle fasce garantite (dalle 6 alle 9 e dalle 17:30 alle 20:30). L'orario stampato resta in `scheduled`. Autobus, paline e app leggono le stesse partenze, così quello che dicono è quello che arriva.
+
+L'app **Partenze** del telefono (`viaggi.client.PartenzeApp`) mostra la fermata più vicina con i prossimi autobus (linea, destinazione, tra quanti minuti, quanto è in ritardo), i treni per Paceco e Marsala e gli aliscafi per le Egadi (sospesi con il maestrale), e l'avviso dello sciopero.
+
+Prove: `LineeTest` (le partenze in ordine, nessuna corsa persa in un giorno normale, più di metà puntuali, il ritardo più lungo undici minuti, nello sciopero solo le fasce garantite).
+

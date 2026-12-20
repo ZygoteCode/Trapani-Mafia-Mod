@@ -5,6 +5,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.CityWeather;
 import it.trapanimafia.core.HolyWeek;
 import it.trapanimafia.core.NameDays;
 
@@ -104,8 +105,51 @@ public final class Linee {
 			return t;
 		}
 
-		/** The departures of a day, or an empty list. */
+		/**
+		 * The departures of a day as they really go (phase 16 [NC-66]): those of the timetable, each a few minutes late as it happens (most on time, some
+		 * late, more with the scirocco), and on a strike day only those of the guaranteed hours. Buses and stops read these, so they agree.
+		 */
 		public int[] departures(long day) {
+			int[] plan = scheduled(day);
+			int[] out = new int[plan.length];
+			int n = 0;
+			boolean strike = sciopero(day);
+			for (int t : plan) {
+				if (!strike || garantita(t)) {
+					out[n++] = t + ritardo(day, t);
+				}
+			}
+			int[] real = java.util.Arrays.copyOf(out, n);
+			java.util.Arrays.sort(real);
+			return real;
+		}
+
+		/** How late a run is, in minutes: most on time, three in ten one to three minutes late, one in ten four to nine; two more with the scirocco. Pure. */
+		public int ritardo(long day, int departure) {
+			long h = it.trapanimafia.world.gen.CityHash.mix(day * 0x4A7EL + departure * 31L + label.hashCode() * 0x9E37L);
+			int roll = (int) Math.floorMod(h, 100L), late = roll < 60 ? 0 : roll < 90 ? 1 + (int) Math.floorMod(h >>> 8, 3L) : 4 + (int) Math.floorMod(h >>> 12, 6L);
+			return late > 0 && CityWeather.of(day) == CityWeather.Wind.SCIROCCO ? late + 2 : late;
+		}
+
+		/** How late the next bus of the line at a point of the round is, in minutes; 0 when on time or when none comes. Pure. */
+		public int late(long day, double hour, double way) {
+			int next = next(day, hour, way);
+			if (next < 0) {
+				return 0;
+			}
+			int now = (int) Math.floor(hour * 60), ride = (int) Math.round(way / length * minutes), real = now + next - ride;
+			for (int before = 0; before <= 1; before++) {
+				for (int t : scheduled(day - before)) {
+					if (t + ritardo(day - before, t) - before * DAY == real && (!sciopero(day - before) || garantita(t))) {
+						return ritardo(day - before, t);
+					}
+				}
+			}
+			return 0;
+		}
+
+		/** The departures of the timetable of a day, as printed, or an empty list. */
+		public int[] scheduled(long day) {
 			boolean feast = CityCalendar.weekday(day) == 6 || CityCalendar.holiday(day), hot = summer(day);
 			if (summerOnly && !hot || winterOnly && hot) {
 				return new int[0];
@@ -220,6 +264,16 @@ public final class Linee {
 	}
 
 	/** Whether the summer timetable is in force: from the fifteenth of June to the twelfth of September. */
+	/** Whether the buses are on strike: the strike of the day of the town ({@link it.trapanimafia.core.DailyEvents}), on weekdays. */
+	public static boolean sciopero(long day) {
+		return it.trapanimafia.core.DailyEvents.of(day) == it.trapanimafia.core.DailyEvents.Event.SCIOPERO;
+	}
+
+	/** Whether a departure is in the hours a strike leaves running, those of the day of the town: to work and back. */
+	public static boolean garantita(int minute) {
+		return it.trapanimafia.core.DailyEvents.guaranteed(minute / 60.0);
+	}
+
 	public static boolean summer(long day) {
 		int doy = NameDays.dayOfYear(CityCalendar.cycleDay(day));
 		return doy >= 165 && doy < 255;
