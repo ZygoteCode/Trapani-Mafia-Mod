@@ -23,10 +23,10 @@ import net.minecraft.world.phys.AABB;
  */
 public final class CestelloRenderer extends EntityRenderer<CestelloEntity, CestelloRenderer.State> {
 	static final ModelLayerLocation LAYER = new ModelLayerLocation(TrapaniIds.id("cestello"), "main");
-	private static final Identifier SKIN = TrapaniIds.id("textures/entity/luci/cestello.png");
+	private static final Identifier SKIN = TrapaniIds.id("textures/entity/luci/cestello.png"), GREEN = TrapaniIds.id("textures/entity/luci/cestello_verde.png");
 
 	public static final class State extends EntityRenderState {
-		boolean down;
+		boolean down, green;
 		float since, age;
 		float yRot;
 	}
@@ -68,6 +68,7 @@ public final class CestelloRenderer extends EntityRenderer<CestelloEntity, Ceste
 	public void extractRenderState(CestelloEntity truck, State state, float partial) {
 		super.extractRenderState(truck, state, partial);
 		state.down = truck.open();
+		state.green = truck.green();
 		state.since = truck.sinceChange(partial);
 		state.age = (truck.tickCount + partial) / 20f;
 		state.yRot = truck.getYRot(partial);
@@ -79,7 +80,7 @@ public final class CestelloRenderer extends EntityRenderer<CestelloEntity, Ceste
 		pose.rotateDegrees(Axis.YP, 180 - state.yRot);
 		pose.scale(-1, -1, 1);
 		pose.translate(0, -1.501, 0);
-		collector.submitModel(model, state, pose, SKIN, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
+		collector.submitModel(model, state, pose, state.green ? GREEN : SKIN, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
 		pose.popPose();
 		super.submit(state, pose, collector, camera);
 	}

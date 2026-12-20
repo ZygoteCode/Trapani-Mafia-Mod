@@ -58,6 +58,10 @@ public final class CivicFeature implements ModInitializer {
 	/** The register of the committee of free trade (see {@link Committee}). */
 	/** The bins of the collection in the street (see Rifiuti). */
 	static final AttachmentType<Rifiuti.Data> RIFIUTI = AttachmentRegistry.create(TrapaniIds.id("rifiuti"), b -> b.persistent(Rifiuti.Data.CODEC));
+	/** The leaves taken by the pruning and the heaps of branches (see Giardinieri). */
+	static final AttachmentType<Giardinieri.Data> POTATURE = AttachmentRegistry.create(TrapaniIds.id("potature"), b -> b.persistent(Giardinieri.Data.CODEC));
+	/** The chainsaw of the crew of the public gardens. */
+	static final net.minecraft.sounds.SoundEvent MOTOSEGA = it.trapanimafia.core.TrapaniSounds.register("motosega");
 	/** The lamp posts gone out (see Luci). */
 	static final AttachmentType<Luci.Data> LUCI = AttachmentRegistry.create(TrapaniIds.id("luci"), b -> b.persistent(Luci.Data.CODEC));
 	/** The buzz of a street lamp gone out. */
@@ -351,6 +355,7 @@ public final class CivicFeature implements ModInitializer {
 		Autobotte.register();
 		Luci.register();
 		PuliziaStrade.register();
+		Giardinieri.register();
 		TrapaniEvents.CULPRIT_ARRESTED.register((officer, resident, faction, homeX, homeZ) -> {
 			if (faction != null && !faction.isEmpty()) {
 				seize(officer, faction, homeX, homeZ, false);

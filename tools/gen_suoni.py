@@ -356,6 +356,19 @@ def ronzio_lampione_1():
     return room(at(2.4, (0, soft(hum, 0.05, 0.3)), (0.6, click), (0.62, fizz), (1.5, click), (1.52, fizz)), 2.4, 0.1, 263)
 
 
+@sound("civic", group="motosega")
+def motosega_1():
+    """The chainsaw of the crew of the public gardens (phase 19 [UL-35]), heard from the street: the two-stroke idling, the throttle up as the chain bites a
+    branch and slows in the wood, the idle again; the crack of the branch giving way."""
+    t = time(3.2)
+    rev = np.interp(t, [0, 0.5, 0.7, 2.2, 2.5, 3.2], [95, 95, 190, 160, 100, 95])
+    phase = 2 * np.pi * np.cumsum(rev) / RATE
+    engine = (np.sign(np.sin(phase)) * 0.35 + np.sin(2 * phase) * 0.2 + np.sin(3 * phase) * 0.12) * 0.3
+    engine = band(engine + band(noise(len(t), 271), 300, 3000) * 0.06 * (rev / 190), 60, 6000)
+    crack = band(noise(int(RATE * 0.12), 272), 400, 5000) * np.exp(-np.linspace(0, 5, int(RATE * 0.12))) * 0.6
+    return room(at(3.2, (0, soft(engine, 0.05, 0.2)), (2.3, crack)), 3.2, 0.12, 273)
+
+
 @sound("world", group="treno_passa")
 def treno_passa_1():
     """A train that goes by: the engines that swell and fade, the beat of the wheels on the joints of the rails, two at a time."""

@@ -21,6 +21,8 @@ import net.minecraft.world.level.storage.ValueOutput;
  */
 public final class CestelloEntity extends Entity {
 	private static final EntityDataAccessor<Boolean> OPEN = SynchedEntityData.defineId(CestelloEntity.class, EntityDataSerializers.BOOLEAN);
+	/** The crew of the public gardens, in their green, instead of the electricians (phase 19 [UL-35]). */
+	private static final EntityDataAccessor<Boolean> GREEN = SynchedEntityData.defineId(CestelloEntity.class, EntityDataSerializers.BOOLEAN);
 
 	private int kept;
 	/** On the client: when the boom went up or came down, in ticks of this entity. */
@@ -35,6 +37,7 @@ public final class CestelloEntity extends Entity {
 	@Override
 	protected void defineSynchedData(SynchedEntityData.Builder builder) {
 		builder.define(OPEN, false);
+		builder.define(GREEN, false);
 	}
 
 	@Override
@@ -58,6 +61,15 @@ public final class CestelloEntity extends Entity {
 
 	public boolean open() {
 		return entityData.get(OPEN);
+	}
+
+	/** The truck of the green crew of the public gardens. */
+	public void green(boolean green) {
+		entityData.set(GREEN, green);
+	}
+
+	public boolean green() {
+		return entityData.get(GREEN);
 	}
 
 	/** Seconds since the boom went up, or came down. */

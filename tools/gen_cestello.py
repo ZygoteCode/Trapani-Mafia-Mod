@@ -26,30 +26,37 @@ OUT = os.path.join(FEATURE, "resources", "assets", "trapani_mafia", "textures", 
 JAVA = os.path.join(FEATURE, "java", "it", "trapanimafia", "vehicles", "client", "CestelloModels.java")
 
 WHITE, ORANGE, YELLOW, STEEL, TROUSERS = (240, 241, 238), hexc("#E8752A"), hexc("#E9D24A"), hexc("#9AA2A8"), hexc("#2C3440")
-van.FONT.update({"E": "111100110100111", "B": "110101110101110", "Z": "111001010100111", "M": "101111111101101"})
+van.FONT.update({"E": "111100110100111", "B": "110101110101110", "Z": "111001010100111", "M": "101111111101101", "V": "101101101101010"})
 BED_Z0, BED_LEN = -26, 58
 AXLES = (-40, 16)
 
 
+LIVERIES = {"luci": (ORANGE, "ILLUMINAZIONE", "PUBBLICA", 12), "verde": (hexc("#3C8A3E"), "VERDE", "PUBBLICO", 12)}
+LIVERY = ["luci"]
+
+
 def white(paint):
-    """A paint of the van with an orange band low on its flanks."""
+    """A paint of the van with the band of its crew low on its flanks."""
     def p(side, i, j, w, h):
         c = paint(side, i, j, w, h)
         if c is None:
             return None
         if side in ("right", "left") and j in (h - 4, h - 3):
-            return ORANGE
+            return LIVERIES[LIVERY[0]][0]
         return c
     return p
 
 
 def bed_side(mirrored):
+    """The boards of the bed: white, the band of the crew at the bottom, its words on two lines."""
+    band, first, second, offset = LIVERIES[LIVERY[0]]
+
     def under(side, i, j, w, h):
         if j in (h - 3, h - 2):
-            return ORANGE
+            return band
         return shade(WHITE, 1.04 if j == 0 else 0.86 if j == h - 1 else 1.0 - 0.03 * (i % 13 == 12))
-    ink = shade(ORANGE, 0.8)
-    return van.words("ILLUMINAZIONE", 1, ink, 2, 1, van.words("PUBBLICA", 1, ink, 12, 7, under, mirrored), mirrored)
+    ink = shade(band, 0.8)
+    return van.words(first, 1, ink, 2 if len(first) > 8 else 18, 1, van.words(second, 1, ink, offset, 7, under, mirrored), mirrored)
 
 
 def truck():
@@ -69,7 +76,7 @@ def truck():
     f.box("body", "pianale", (-17, 8, BED_Z0), (34, 2, BED_LEN), lambda side, i, j, w, h: shade(STEEL, 1.1 if side == "up" and (i + j) % 2 else 0.95))
     f.box("body", "sponda_dx", (16, 10, BED_Z0), (1, 15, BED_LEN), lambda side, i, j, w, h: bed_side(False)(side, i, j, w, h) if side == "right" else shade(WHITE, 0.9))
     f.box("body", "sponda_sx", (-17, 10, BED_Z0), (1, 15, BED_LEN), lambda side, i, j, w, h: bed_side(True)(side, i, j, w, h) if side == "left" else shade(WHITE, 0.9))
-    f.box("body", "sponda_dietro", (-16, 10, BED_Z0 + BED_LEN - 1), (32, 8, 1), lambda side, i, j, w, h: ORANGE if (i // 4) % 2 else WHITE)
+    f.box("body", "sponda_dietro", (-16, 10, BED_Z0 + BED_LEN - 1), (32, 8, 1), lambda side, i, j, w, h: LIVERIES[LIVERY[0]][0] if (i // 4) % 2 else WHITE)
     f.box("body", "paraurti_davanti", (-17, 3, -55), (34, 4, 2), lambda side, i, j, w, h: shade(van.PLASTIC, 1.15 if side == "up" else 0.85 if j == h - 1 else 1.0))
     f.box("body", "targa_davanti", (-5, 4, -55.1), (10, 2, 0), van.plate)
     f.box("body", "lampeggiante_base", (-3, 31, -38), (6, 1, 4), lambda side, i, j, w, h: van.DARK)
@@ -112,6 +119,10 @@ if __name__ == "__main__":
     os.makedirs(os.path.join(ART, "textures"), exist_ok=True)
     f.skin.img.save(os.path.join(OUT, "cestello.png"))
     f.skin.img.save(os.path.join(ART, "textures", "cestello.png"))
+    # the green crew of the public gardens (phase 19 [UL-35]): the same truck, its own colours and words
+    LIVERY[0] = "verde"
+    truck().skin.img.save(os.path.join(OUT, "cestello_verde.png"))
+    LIVERY[0] = "luci"
     mcp = Mcp()
     try:
         code = entita_bb.build(mcp, "luci", "cestello", f.dictionary(), [("cestello", f.skin.img)], "CestelloModel")
