@@ -19,6 +19,7 @@ public final class VehiclesClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		Autoradio.register();
+		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(Motori::tick);
 		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(mc -> {
 			while (HORN.consumeClick()) {
 				if (mc.player != null && mc.player.getVehicle() instanceof it.trapanimafia.vehicles.VehicleEntity

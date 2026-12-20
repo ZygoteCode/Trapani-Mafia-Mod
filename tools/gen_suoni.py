@@ -434,7 +434,8 @@ def stadio_cori_1():
 
 def pack(name, x, path):
     x = np.asarray(x, np.float64)
-    x = soft(x)
+    if name not in LOOPS:  # a loop has no beginning and no end to soften
+        x = soft(x)
     x = x / np.max(np.abs(x)) * 0.89
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with tempfile.TemporaryDirectory() as folder:
@@ -448,8 +449,16 @@ def pack(name, x, path):
 
 
 def table():
-    """sounds.json: one event for each group, with its variants; what is heard from afar is streamed or not by its length."""
-    out = {"gabbiano": {"subtitle": "subtitles.trapani_mafia.gabbiano", "sounds": ["trapani_mafia:fauna/gabbiano%d" % k for k in range(1, 5)]}}
+    """sounds.json: one event for each group, with its variants; what is heard from afar is streamed or not by its length. The entries other tools write
+    (the music of tools/gen_musica.py) stay as they are."""
+    try:
+        with open(TABLE, encoding="utf-8") as f:
+            out = json.load(f)
+    except (OSError, ValueError):
+        out = {}
+    for group in {g for _, g, _ in MADE.values()}:
+        out.pop(group, None)
+    out["gabbiano"] = {"subtitle": "subtitles.trapani_mafia.gabbiano", "sounds": ["trapani_mafia:fauna/gabbiano%d" % k for k in range(1, 5)]}
     for name, (feature, group, _) in MADE.items():
         entry = out.setdefault(group, {"subtitle": "subtitles.trapani_mafia." + group, "sounds": []})
         reach = REACH.get(group)
@@ -459,8 +468,54 @@ def table():
         f.write("\n")
 
 
+# ---------------------------------------------------------------- the engines (phase 16), loops the game plays on and on
+
+LOOPS = {"motore_motorino_1", "motore_utilitaria_1", "motore_motocarro_1", "motore_autobus_1"}
+
+
+def engine(seconds, firing, harmonics, rough, low, high, seed, beat=0.0, clatter=0.0):
+    """An engine that turns over at a pace: a whole number of firings in the loop, so it joins with itself; the harmonics of the exhaust, the noise of
+    the intake made periodic by the filter, a beat on each firing (beat 0 even, 1 a clear putt-putt) and, for the diesel, the clatter of the injectors."""
+    n = int(RATE * seconds)
+    t = np.arange(n) / RATE
+    f = round(firing * seconds) / seconds
+    tone = sum(g * np.sin(2 * np.pi * f * h * t + 0.7 * h) for h, g in harmonics)
+    pulse = (0.5 + 0.5 * np.cos(2 * np.pi * f * t)) ** 3
+    air = band(noise(n, seed), low, high)
+    air /= np.max(np.abs(air))
+    out = tone / np.max(np.abs(tone)) * (1 - beat + beat * pulse) + rough * air * (1 - 0.5 * beat + 0.5 * beat * pulse)
+    if clatter:
+        tick = (0.5 + 0.5 * np.cos(2 * np.pi * 4 * f * t)) ** 12
+        out += clatter * band(noise(n, seed + 1), 1800, 6500) / 3 * tick
+    return out
+
+
+@sound("vehicles", group="motore_motorino")
+def motore_motorino_1():
+    """The scooter: a two-stroke that buzzes, the odd harmonics strong, a hiss of air."""
+    return engine(1.0, 96, [(1, 1.0), (2, 0.45), (3, 0.62), (4, 0.22), (5, 0.38), (7, 0.18)], 0.28, 700, 5200, 401, beat=0.25)
+
+
+@sound("vehicles", group="motore_utilitaria")
+def motore_utilitaria_1():
+    """The small car: a four-cylinder that hums round, low, even."""
+    return engine(1.0, 34, [(1, 1.0), (2, 0.6), (3, 0.3), (4, 0.22), (6, 0.1)], 0.16, 90, 1200, 402, beat=0.15)
+
+
+@sound("vehicles", group="motore_motocarro")
+def motore_motocarro_1():
+    """The three-wheeler of the street vendor: one cylinder, the putt-putt that everybody in Sicily knows."""
+    return engine(1.0, 22, [(1, 1.0), (2, 0.7), (3, 0.5), (5, 0.3), (8, 0.12)], 0.3, 300, 3800, 403, beat=0.75)
+
+
+@sound("vehicles", group="motore_autobus")
+def motore_autobus_1():
+    """The city bus: a diesel that rumbles low, with the clatter of the injectors over it."""
+    return engine(2.0, 19, [(1, 1.0), (2, 0.85), (3, 0.5), (4, 0.4), (6, 0.18)], 0.3, 50, 650, 404, beat=0.3, clatter=0.35)
+
+
 # from how far one hears it, in blocks, when it is more than sixteen
-REACH = {"clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
+REACH = {"motore_autobus": 36, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
 
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(MADE)

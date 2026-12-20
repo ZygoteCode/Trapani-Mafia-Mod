@@ -8,6 +8,51 @@
       "trapani_mafia:fauna/gabbiano4"
     ]
   },
+  "musica_tarantella": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "trapani_mafia:musica/tarantella",
+        "stream": true
+      }
+    ]
+  },
+  "musica_marina": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "trapani_mafia:musica/marina",
+        "stream": true
+      }
+    ]
+  },
+  "musica_notte": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "trapani_mafia:musica/notte",
+        "stream": true
+      }
+    ]
+  },
+  "musica_inseguimento": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "trapani_mafia:musica/inseguimento",
+        "stream": true
+      }
+    ]
+  },
+  "musica_sigla_radio": {
+    "category": "record",
+    "sounds": [
+      {
+        "name": "trapani_mafia:musica/sigla_radio",
+        "stream": true
+      }
+    ]
+  },
   "ciaccula": {
     "subtitle": "subtitles.trapani_mafia.ciaccula",
     "sounds": [
@@ -199,48 +244,39 @@
       }
     ]
   },
-  "musica_tarantella": {
-    "category": "music",
+  "motore_motorino": {
+    "subtitle": "subtitles.trapani_mafia.motore_motorino",
     "sounds": [
       {
-        "name": "trapani_mafia:musica/tarantella",
-        "stream": true
+        "name": "trapani_mafia:vehicles/motore_motorino_1",
+        "attenuation_distance": 28
       }
     ]
   },
-  "musica_marina": {
-    "category": "music",
+  "motore_utilitaria": {
+    "subtitle": "subtitles.trapani_mafia.motore_utilitaria",
     "sounds": [
       {
-        "name": "trapani_mafia:musica/marina",
-        "stream": true
+        "name": "trapani_mafia:vehicles/motore_utilitaria_1",
+        "attenuation_distance": 24
       }
     ]
   },
-  "musica_notte": {
-    "category": "music",
+  "motore_motocarro": {
+    "subtitle": "subtitles.trapani_mafia.motore_motocarro",
     "sounds": [
       {
-        "name": "trapani_mafia:musica/notte",
-        "stream": true
+        "name": "trapani_mafia:vehicles/motore_motocarro_1",
+        "attenuation_distance": 28
       }
     ]
   },
-  "musica_inseguimento": {
-    "category": "music",
+  "motore_autobus": {
+    "subtitle": "subtitles.trapani_mafia.motore_autobus",
     "sounds": [
       {
-        "name": "trapani_mafia:musica/inseguimento",
-        "stream": true
-      }
-    ]
-  },
-  "musica_sigla_radio": {
-    "category": "record",
-    "sounds": [
-      {
-        "name": "trapani_mafia:musica/sigla_radio",
-        "stream": true
+        "name": "trapani_mafia:vehicles/motore_autobus_1",
+        "attenuation_distance": 36
       }
     ]
   }
