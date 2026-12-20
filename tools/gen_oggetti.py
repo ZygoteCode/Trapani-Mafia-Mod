@@ -151,6 +151,20 @@ def cuoppu_panelle():
     return t
 
 
+@thing("appeso")
+def tanica_acqua():
+    """The jerrycan full of water from the tanker (phase 19 [UL-7]), carried by its handle: white plastic, the water seen through it, the blue cap."""
+    t = Thing("tanica_acqua", 3141, 64)
+    plastic = lambda side, i, j, w, h: shade(hexc("#E9E6DA") if j < 3 or side in ("up", "down") else hexc("#B7D4EC"), SIDES.get(side, 1.0))  # noqa: E731
+    t.box("corpo", (5, 0, 6), (6, 9, 4), plastic)
+    grip = plain("#DCD7C6")
+    t.box("maniglia", (6.5, 10.2, 7.5), (3, 0.9, 1), grip)
+    t.box("maniglia_dietro", (6, 9, 7.5), (0.8, 2.1, 1), grip)
+    t.box("maniglia_davanti", (9.2, 9, 7.5), (0.8, 2.1, 1), grip)
+    t.box("tappo", (10.4, 9, 6.6), (1.4, 1.3, 1.4), plain("#2F6DB5"))
+    return t
+
+
 @thing("piatto")
 def guanti_lavoro():
     """The work gloves of the collection crew (phase 19 [UL-3]), the pair lying one on the other: grey knit, the palm dipped in black rubber, the orange cuff."""

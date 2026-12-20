@@ -790,8 +790,27 @@ def guanti_lavoro():
     return s
 
 
+def tanica_acqua():
+    """The jerrycan full of water from the tanker (phase 19 [UL-7]): white plastic, the handle on top, the blue cap, the water seen through the side."""
+    s = Sprite(96)
+    plastic, water, cap = (233, 230, 218), (150, 196, 232), (47, 109, 181)
+    for y in range(5, 15):
+        for x in range(3, 13):
+            s.px(x, y, mul(water, 0.96 + 0.04 * ((x + y) % 2)) if y >= 8 and 4 <= x <= 11 else mul(plastic, 1.0 - 0.06 * (x == 12)))
+    for x in range(5, 11):
+        s.px(x, 2, mul(plastic, 0.92))
+    for y in (3, 4):
+        s.px(5, y, mul(plastic, 0.92)); s.px(10, y, mul(plastic, 0.92))
+    s.rect(11, 3, 12, 4, cap)
+    for y in (9, 12):
+        for x in range(4, 12):
+            s.px(x, y, mul(water, 0.82))
+    s.outline((70, 70, 66))
+    return s
+
+
 ITEMS = {
-    "civic": {"guanti_lavoro": guanti_lavoro},
+    "civic": {"guanti_lavoro": guanti_lavoro, "tanica_acqua": tanica_acqua},
     "investigation": {"fotocamera": fotocamera, "foto": foto},
     "phone": {"telefono": telefono},
     "missions": {"pizzino": pizzino, "pacco": pacco},

@@ -57,6 +57,10 @@ public final class VehiclesFeature implements ModInitializer {
 	public static final EntityType<CompattatoreEntity> COMPATTATORE = Registry.register(BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("compattatore"),
 			EntityType.Builder.<CompattatoreEntity>of(CompattatoreEntity::new, MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune().sized(2.2f, 2.8f)
 					.clientTrackingRange(10).updateInterval(1).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("compattatore"))));
+	/** The water tanker of the Protezione civile (phase 19 [UL-7]). */
+	public static final EntityType<AutobotteEntity> AUTOBOTTE = Registry.register(BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("autobotte"),
+			EntityType.Builder.<AutobotteEntity>of(AutobotteEntity::new, MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune().sized(2.2f, 2.8f)
+					.clientTrackingRange(10).updateInterval(1).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("autobotte"))));
 
 	public static EntityType<VehicleEntity> type(VehicleType kind) {
 		return TYPES.get(kind);

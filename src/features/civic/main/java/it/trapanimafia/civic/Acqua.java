@@ -251,6 +251,16 @@ public final class Acqua implements DialogueOptions.Provider {
 		return false;
 	}
 
+	/** Some litres poured into the tank of a family home (the jerrycan of the tanker), never more than it holds. */
+	static void pour(ServerLevel city, Resident mother, double litres) {
+		Data d = data(city);
+		long door = BlockPos.asLong(mother.home().doorX(), 0, mother.home().doorZ());
+		Tank t = tank(d, door);
+		int capacity = t == null ? CisternaCasa.OLD : t.capacity();
+		double level = t == null ? capacity : t.level();
+		save(city, with(d, new Tank(door, capacity, Math.min(capacity, level + litres))));
+	}
+
 	/** How full the tank of the family home of a player is, from 0 to 1, or -1 when it is not known yet. */
 	public static double tankShare(ServerPlayer p) {
 		Resident mother = mother(p);

@@ -23,7 +23,9 @@ public enum Accessorio {
 	/** The maroon scarf of who goes to see the granata on Sunday. */
 	SCIARPA_GRANATA(true),
 	/** The box of who moves house, carried before the body with both hands (phase 16). */
-	SCATOLA_TRASLOCO(false);
+	SCATOLA_TRASLOCO(false),
+	/** The jerrycan of who goes to the water tanker, carried at the side by its handle (phase 19 [UL-7]). */
+	TANICA(false);
 
 	private final boolean worn;
 

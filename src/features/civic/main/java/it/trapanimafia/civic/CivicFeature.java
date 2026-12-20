@@ -62,6 +62,9 @@ public final class CivicFeature implements ModInitializer {
 	static final AttachmentType<Acqua.Data> ACQUA = AttachmentRegistry.create(TrapaniIds.id("acqua"), b -> b.persistent(Acqua.Data.CODEC));
 	/** The whistle of the air in the pipes of a dry tap. */
 	static final net.minecraft.sounds.SoundEvent FISCHIO_TUBI = it.trapanimafia.core.TrapaniSounds.register("fischio_tubi");
+	/** The jerrycan of twenty litres from the water tanker of the Protezione civile (see Autobotte). */
+	static final net.minecraft.world.item.Item TANICA_ACQUA = it.trapanimafia.core.TrapaniItems.register("tanica_acqua", net.minecraft.world.item.Item::new,
+			new net.minecraft.world.item.Item.Properties().stacksTo(1));
 	/** The numbered work gloves of the collection crew (see OperatoreEcologico). */
 	static final net.minecraft.world.item.Item GUANTI_LAVORO = it.trapanimafia.core.TrapaniItems.register("guanti_lavoro", net.minecraft.world.item.Item::new,
 			new net.minecraft.world.item.Item.Properties().stacksTo(1));
@@ -341,6 +344,7 @@ public final class CivicFeature implements ModInitializer {
 		Cumuli.register();
 		OperatoreEcologico.register();
 		Acqua.register();
+		Autobotte.register();
 		TrapaniEvents.CULPRIT_ARRESTED.register((officer, resident, faction, homeX, homeZ) -> {
 			if (faction != null && !faction.isEmpty()) {
 				seize(officer, faction, homeX, homeZ, false);

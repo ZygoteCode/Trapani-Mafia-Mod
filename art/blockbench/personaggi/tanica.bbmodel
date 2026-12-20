@@ -1,0 +1,478 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "tanica",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "8a396bef-8997-4b9d-9c51-4cc74cc99f7b",
+			"name": "corpo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				3,
+				0,
+				5
+			],
+			"to": [
+				12,
+				9,
+				9
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						9,
+						9
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						18,
+						0,
+						22,
+						9
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						9,
+						0,
+						18,
+						9
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						22,
+						0,
+						26,
+						9
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						9,
+						9,
+						13
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						9,
+						9,
+						18,
+						13
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "93017819-3b3e-4073-8a9e-cdd37a3df8a9",
+			"name": "maniglia",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				5,
+				10.2,
+				6.5
+			],
+			"to": [
+				9,
+				11.1,
+				7.5
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						13,
+						4,
+						13.9
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						8,
+						13,
+						9,
+						13.9
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						4,
+						13,
+						8,
+						13.9
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						9,
+						13,
+						10,
+						13.9
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						10,
+						13,
+						14,
+						14
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						14,
+						13,
+						18,
+						14
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "2d2ef2ae-81b3-4092-98d7-fdb6a9aa3796",
+			"name": "maniglia_dietro",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				4.4,
+				9,
+				6.5
+			],
+			"to": [
+				5.2,
+				11.1,
+				7.5
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						18,
+						9,
+						18.8,
+						11.1
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						20,
+						9,
+						21,
+						11.1
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						19,
+						9,
+						19.8,
+						11.1
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						21,
+						9,
+						22,
+						11.1
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						18,
+						13,
+						18.8,
+						14
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						19,
+						13,
+						19.8,
+						14
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "3102b2f0-c55a-44cc-93b9-c115007e62d8",
+			"name": "maniglia_davanti",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				8.8,
+				9,
+				6.5
+			],
+			"to": [
+				9.6,
+				11.1,
+				7.5
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						22,
+						9,
+						22.8,
+						11.1
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						24,
+						9,
+						25,
+						11.1
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						23,
+						9,
+						23.8,
+						11.1
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						25,
+						9,
+						26,
+						11.1
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						20,
+						13,
+						20.8,
+						14
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						21,
+						13,
+						21.8,
+						14
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "827f1a9d-55e8-4f18-8cf3-d91d08bd1d6f",
+			"name": "tappo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 4,
+			"type": "cube",
+			"from": [
+				10.2,
+				9,
+				5.6
+			],
+			"to": [
+				11.8,
+				10.4,
+				7.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						26,
+						9,
+						27.6,
+						10.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						30,
+						9,
+						31.6,
+						10.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						28,
+						9,
+						29.6,
+						10.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						32,
+						9,
+						33.6,
+						10.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						34,
+						9,
+						35.6,
+						10.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						36,
+						9,
+						37.6,
+						10.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"8a396bef-8997-4b9d-9c51-4cc74cc99f7b",
+		"93017819-3b3e-4073-8a9e-cdd37a3df8a9",
+		"2d2ef2ae-81b3-4092-98d7-fdb6a9aa3796",
+		"3102b2f0-c55a-44cc-93b9-c115007e62d8",
+		"827f1a9d-55e8-4f18-8cf3-d91d08bd1d6f"
+	],
+	"textures": [
+		{
+			"uuid": "f256e862-6177-4afb-a0ca-000522f9853f",
+			"name": "tanica.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADsElEQVR4nO2WzYocVRiG3/NTP11VHcxCcBsYCSQ0RMVE8Apcu9AL8A68k6y9A7duzD4xmmgGFZyQgQwxEEkCE7u7qrq66pyS9+vp3roLFfgeaGqq6pya877fzznm9T+nYxxHjOMI7z1iCEjSFMCIECJCCOi6DlVVYbvdIs9zuWZZhrqu4ZxDjFF+RVFgtV7j0nwu8/jN2Wwm497/4MhggliKp4iuuxDX97DWioA0TZEkiYjd3xNnrczhc46lcXmeiTGJ99hue3lfN42YwOdTxTJyXOyleSVRpCh/IaLve6zXtWQAjWiaBt47wBi0bYtxjCiLQgT2/QDvE5mTZSmMMXDWyZUmTRXLCFE0M4GimPoxBjFFIpulKMtSMgQwiHGUMcQYK39xHDPkyckxnp09FtE05e+zEzx6eFfeTxXPyHLxhAtv2w7WukPq8n0/DEjTBEniMAwDNptOansPM4T1v7hxC6vVCsMQ5P3R1YVkxXK5wlSxxgCbzUaiz6jPq/JQ70xdNrV9CTD6FEejksTLlQ2OEW6aVuaxdFgmbbsRo3aNM8NUsVwwo1eWxaFxMdVZy4TCGU3e0yj2CRpDwRRnnZN5VVXi90f38erFU5nH7z17eoLTx39MuwSyLJMIMwNoBGHEeL9/R/GMPDOA79gMOZapXbGEAIn+1WsfXewKTsy5cnRdDOQ3pop/+fIVZrNcap7RZepSPMXuIs60H1AUM6xWa/T9Fs55hGGJGCKWy6Wk/TjSuFTGn795Az7gOIrn+6lizl+fjXsDnLOo6xbzeYV1XSPPMnl+58cfkKWpGMEIMyMY2SEEZGkiAheLBc7P/8Xly+/JnKZtMfSDfIsmfP1djTEGxKGDdYnsIOAuEnrAOrgkh3Ee9fM/EcMWT77/9q0cnCy7O4Xt93zWLhc8xihNjD9Gk6LSC7EUT7OYMbznibFpNpIFzCB21nlZHv4JD1gGRr4jW2cYpM/IApIc1qVytjCGZwwL4xK8LTz396LI4X0m6bs/1nIXYF3HKOuWg04IRuqb/YCG8UTIBufcKLsCTWFDZGbQVArfZZbD8e0vJnkU9hTECLbtWhqbl2NxJ8J2R+BBhPGeotkEWfuMGM2jMTwRfnjt80kK/D/M6V/3xhCjCKeYXVpvxRTu8ywJHoBoDo+4jCjL4uGvx4eMYV/47NYnuPfTA9z89GP8/Mtv+PKrb95JQxRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURS84/wH9ThJL970GX8AAAAASUVORK5CYII=",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/tanica.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

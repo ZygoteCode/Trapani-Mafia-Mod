@@ -705,6 +705,30 @@ def scatola_trasloco():
 
 
 @thing
+def tanica():
+    """The jerrycan of the water by turns (phase 19 [UL-7]): twenty litres of white plastic gone a little yellow, the moulded handle on top, the blue
+    cap at a corner, carried at the side by the handle."""
+    t = Thing("tanica", 2402, 64)
+    plastic, dark, cap = hexc("#E9E6DA"), hexc("#C9C3B0"), hexc("#2F6DB5")
+
+    def body(side, i, j, w, h):
+        if side == "up":
+            return shade(plastic, 1.05)
+        if side == "down":
+            return shade(dark, 0.9)
+        if side in ("right", "left") and 1 <= i < w - 1 and j in (3, 6):
+            return shade(dark, 1.0)  # the moulded ribs of the flanks
+        return shade(plastic, 1.0 - 0.06 * (j == h - 1) + 0.03 * (i % 2))
+    t.box("corpo", (3, 0, 5), (9, 9, 4), body)
+    grip = plain("#DCD7C6")
+    t.box("maniglia", (5, 10.2, 6.5), (4, 0.9, 1), grip)
+    t.box("maniglia_dietro", (4.4, 9, 6.5), (0.8, 2.1, 1), grip)
+    t.box("maniglia_davanti", (8.8, 9, 6.5), (0.8, 2.1, 1), grip)
+    t.box("tappo", (10.2, 9, 5.6), (1.6, 1.4, 1.6), plain("#2F6DB5"))
+    return t
+
+
+@thing
 def ciaccula():
     """The wooden clapper that gives the orders to who carries: a board with its handle and the loose one that strikes it."""
     t = Thing("ciaccula", 2201, 32)
@@ -935,6 +959,7 @@ DISPLAY = {
     "bacchetta": display(((0, 0, 0), (0, 3, 1), 0.6)),
     # held between both hands before the chest, as the tray of sweets is (Gesto.PORTA)
     "scatola_trasloco": display(((24, 0, 0), (-4.8, 3.0, 2.0), 0.66)),
+    "tanica": display(hanging(10.6, 0.62)),
     "cannistru": display(hanging(11.2, 0.62)), "crisantemi": display(((24, 0, 0), (0, 3, 1), 0.7)), "ramo_alloro": display(((14, 0, 0), (0, 3, 1), 0.72)),
     "ciaramedda": display(((60, 0, 0), (-3.6, 4.4, 2.4), 0.78)),
 }

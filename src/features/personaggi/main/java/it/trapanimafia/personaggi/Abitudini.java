@@ -64,6 +64,10 @@ public final class Abitudini {
 		if (m.doing() == Activity.TRASLOCO && m.age() >= 12) {
 			return Abitudine.keeps(SCATOLA_TRASLOCO, Gesto.PORTA);
 		}
+		// the water by turns: the jerrycan at the side, by its handle, to the tanker and home (phase 19 [UL-7])
+		if (m.doing() == Activity.ACQUA && m.age() >= 12) {
+			return Abitudine.keeps(TANICA, null);
+		}
 		Abitudine feast = feast(m);
 		if (feast != null) {
 			return feast;

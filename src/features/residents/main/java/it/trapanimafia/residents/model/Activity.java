@@ -11,7 +11,9 @@ public enum Activity {
 	/** On the beach, on a sunbed or a towel, or with the feet in the water. */
 	MARE(true),
 	/** The morning of a move: from the van to the front door and back, a box in the arms (phase 16). */
-	TRASLOCO(true);
+	TRASLOCO(true),
+	/** The water by turns: to the queue of the water tanker and home again with the jerrycan (phase 19 [UL-7]). */
+	ACQUA(true);
 
 	private final boolean outdoors;
 
