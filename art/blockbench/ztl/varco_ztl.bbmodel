@@ -1,0 +1,751 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "varco_ztl",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 16,
+		"height": 16
+	},
+	"elements": [
+		{
+			"uuid": "bb802cbd-2b2c-4c46-96cf-109638a3cc9a",
+			"name": "base",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				6,
+				0,
+				6
+			],
+			"to": [
+				10,
+				1,
+				10
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						4,
+						1
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						4,
+						1
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						4,
+						1
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						4,
+						1
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "e49497ae-36f0-44c2-a9a0-77fd2806c531",
+			"name": "palo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				7.3,
+				1,
+				7.3
+			],
+			"to": [
+				8.7,
+				30,
+				8.7
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						1.4,
+						16
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						1.4,
+						16
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						1.4,
+						16
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						1.4,
+						16
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						1.4,
+						1.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "a15917c8-f87d-4018-afcf-1ded9b8250d5",
+			"name": "tondo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				3.5,
+				19,
+				6.8
+			],
+			"to": [
+				12.5,
+				28,
+				7.3
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 1
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "f680427e-c6b2-46d0-a21b-51058b4f112c",
+			"name": "pannello",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				4,
+				12.5,
+				6.8
+			],
+			"to": [
+				12,
+				18.5,
+				7.3
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 2
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "1ed647dc-3f64-4757-9210-79c83ec3880c",
+			"name": "braccio",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 4,
+			"type": "cube",
+			"from": [
+				7.4,
+				29,
+				2
+			],
+			"to": [
+				8.6,
+				30,
+				8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						1.2,
+						1
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						6,
+						1
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						1.2,
+						1
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						6,
+						1
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						1.2,
+						6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						1.2,
+						6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "0d155da2-e953-4f26-b796-d79f3c8ed714",
+			"name": "telecamera",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 5,
+			"type": "cube",
+			"from": [
+				6.2,
+				27,
+				0.5
+			],
+			"to": [
+				9.8,
+				29.4,
+				5
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 3
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 3
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 3
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 3
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 3
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 3
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "688c76a9-aa52-4fa5-a1f9-8c8302fc52f1",
+			"name": "luce",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 6,
+			"type": "cube",
+			"from": [
+				9,
+				9.5,
+				6.6
+			],
+			"to": [
+				11,
+				11.5,
+				7.3
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 4
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 4
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 4
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 4
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 4
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 4
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"bb802cbd-2b2c-4c46-96cf-109638a3cc9a",
+		"e49497ae-36f0-44c2-a9a0-77fd2806c531",
+		"a15917c8-f87d-4018-afcf-1ded9b8250d5",
+		"f680427e-c6b2-46d0-a21b-51058b4f112c",
+		"1ed647dc-3f64-4757-9210-79c83ec3880c",
+		"0d155da2-e953-4f26-b796-d79f3c8ed714",
+		"688c76a9-aa52-4fa5-a1f9-8c8302fc52f1"
+	],
+	"textures": [
+		{
+			"uuid": "520e06a5-362a-4cca-880d-d86bf9b3e70f",
+			"name": "palo_grigio.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABn0lEQVR4nE1T0XZbIQyTbWjaffMe97IvXlrA3pFcttycnFzAyLKk2M9fv+vxeEdm4vl8Ys6Jt8cDe22s9YXKxPvHD2QerLVwzgbrIwaezz/wGBOZhQJggIDyHFQlzt7wCJibzqsKZoYYQ4Bcexe5LsFMBf10IdcsRBXCXftcjzFV5WMMHQIlemLATm4C3Xvpd8yJvbcucSyCRAScm7zkPjDHbJroy1mJOd9g7hqHbNhQjFBwM7i7C4mdqMQYAfcehR82cPNeu+syhWbTfQ5cQrgLueeD1vpGqBMF44VDVplyg/UEdQKs1WOIRZW6XuArJi9w3fSbmQDi2yYVF40wucHC1y/3yeS6dBs4O1/jqDRpEpRBoXD3YUcKGi/jsXbIcXNkrnafaLI9BSThku8DX5+fCpTHgYGM6YTquY1OnkcrTsqkT4sjWsgLytk5JsGch7SDGrSvDfjvXQMLmOkjUEf5RYM7D7ncYCna6LTxTIlkrdEZobaQyvO3MJU9Ct/vGBzrZoPdTx4xujkY92Lb1/bwYbfXPxTT+T9sDFdKn781ek3a4kWqPwAAAABJRU5ErkJggg==",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/palo_grigio.png",
+			"width": 16,
+			"height": 16,
+			"uv_width": 16,
+			"uv_height": 16,
+			"folder": "block/arredi",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		},
+		{
+			"uuid": "4d862261-9781-4717-8f7c-72a10a67d4dc",
+			"name": "ztl_tondo.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAjklEQVR4nGPsmzrrPwMWYDV7Egr/WGoeNmUMLIQ0ooujG8SCS6POoQMo/Ct2DlgNYkG3CV0jujjMIBhgQjYVl2ZsBsH0MDFQCBhPGOj8J9Z2ZADzChOlLmAaeAOOQeMTPXrwAZhakF4mil3AgJSqiHEFsu0ggJESYQpwJWV0wIieG3FlJhjAmZnQFRCbnQFcdzwAny816AAAAABJRU5ErkJggg==",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/ztl_tondo.png",
+			"width": 16,
+			"height": 16,
+			"uv_width": 16,
+			"uv_height": 16,
+			"folder": "block/arredi",
+			"namespace": "trapani_mafia",
+			"id": "1",
+			"particle": false,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		},
+		{
+			"uuid": "2286af49-8fd4-4a89-a4d3-f4dc196a4dd5",
+			"name": "ztl_pannello.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAVUlEQVR4nGOUk1P4z0ABYAER166cIUuzlo4JAxMDhYBp6BvAgh4o+AC2wGYixTaQBeiWMOGzjZjoZcFnGzGAhShVSK7Ca8A1MlIkE8k6Bp0BjJRmZwB7UxRVozrWAQAAAABJRU5ErkJggg==",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/ztl_pannello.png",
+			"width": 16,
+			"height": 16,
+			"uv_width": 16,
+			"uv_height": 16,
+			"folder": "block/arredi",
+			"namespace": "trapani_mafia",
+			"id": "2",
+			"particle": false,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		},
+		{
+			"uuid": "dbdb53cc-9328-4ac4-8292-d740bac6bd0a",
+			"name": "telecamera_varco.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABo0lEQVR4nHWT607kMAyFT5O0M53pvhUX8QPEoyJA7B+0vAcCIR6it+l0gj4XA2LBUtrYiY+PLyken19yjFHIPM86HA5C931d1/afpkkpJfV9r+12q2HoVVUrBQ6LolDOUgjB1jAM5pRzNgds7AEFsG1bSYXdSWVZqus6Q+fSarWyPaDOAhDOsAO+BMza7/cKfDA4bXScWETGXlWVNpuNxnE0R4Ki2x1JWq/XBsLfqfJnkXuMSbvdzupE/gg6+wSKO/gBaRwdn+qr3FxfqWn+aJ73HzWhFmFd1xYFR/7QOzk903c5v7hUzks9PCiMw24cjT7V9fx+E+4hzta6VpaVUe67Tk3TaJqWXH8SohOVQsMAxoGBsGrGuPQ1/c4AWe4k6wxpB+hQZe8ttP7e3f7n+PDv3tJEcI4pWSuLp5fXvLQq2gIA/XNCl+Fi2HwWsMMCWyAfFIrHIc4sHyoAsQOI7oPXta0HDB+PBIrjMIjWYve5wBkWOEIfwG3T2P3k6P5IOHDaOPhj8hEnDfa8CcAC0VNZmjNOluM7be+1A+Iwv7PxMX8DoBtca9K6O7QAAAAASUVORK5CYII=",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/telecamera_varco.png",
+			"width": 16,
+			"height": 16,
+			"uv_width": 16,
+			"uv_height": 16,
+			"folder": "block/arredi",
+			"namespace": "trapani_mafia",
+			"id": "3",
+			"particle": false,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		},
+		{
+			"uuid": "70cdaff8-2795-477c-ad39-366587c1f36c",
+			"name": "luce_varco.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABS0lEQVR4nKWTa2oDMQyER16nSS7Sf70/9GLNa6XyyfIW8oDSGswutmY0Gsn2+fEeulsmaTG+/Emh0Bp8H1e/B741085Mi5lanbukNULXCF0cuicETdKhNe2LoEMwBMhDuhXBotDJPUk3AivwsZn2RdJLhSo7BGcPtYQ2fbmnkq6SvS/wsTUdUNFMS3mwKnRN8BBP/lWWhJ0QJLMhAYwadl4K+dIpMwM13WLEXxTquI3UXpvMsxxrw8adD9ko6fFTHthOqwjDsDwUARrgIkBIjzXvsjs2TJ/Yf61OV7O6GG4jk5qRXRYo3POMO2KIBQO2M2GzTdlrjzKspezNRPe8m3GZLFKBckCuW585oU3x0MaTj5gZv83BxceEjSEBbun2s0E6u+cXTHqQNWpIRDadps+vRhkwsfM9bG8BOOPJhP3pMU0lKY/6f/mcvwG2R/beeJGpiwAAAABJRU5ErkJggg==",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/luce_varco.png",
+			"width": 16,
+			"height": 16,
+			"uv_width": 16,
+			"uv_height": 16,
+			"folder": "block/arredi",
+			"namespace": "trapani_mafia",
+			"id": "4",
+			"particle": false,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"ambientocclusion": false,
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}
