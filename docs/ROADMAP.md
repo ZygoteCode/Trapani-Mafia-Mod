@@ -2,7 +2,7 @@
 
 Stato a v0.10.0 (2026-12-14); la v0.11.0 è in corso. ✅ fatto e verificato · 🟡 parziale · ⏳ da fare.
 
-Le fasi 9-17 vengono dagli studi del 14 dicembre 2026 in [docs/studi](studi/): i numeri tra parentesi quadre rimandano alle idee numerate di ciascuno studio. La roadmap si segue per intero: le fasi aggiunte non sostituiscono nessuna voce precedente.
+Le fasi 9-17 vengono dagli studi del 14 dicembre 2026 in [docs/studi](studi/): i numeri tra parentesi quadre rimandano alle idee numerate di ciascuno studio. Le fasi 19-32 vengono dai quattordici studi del 20 dicembre 2026 (strade e logistica, provincia viva, casa, commercio, chiese e Caritas, politica, terra e impresa, vigili del fuoco, ospedali e 118, forze armate, armi civili, droghe e dipendenze, Capodanno, vita di tutti i giorni): 719 idee numerate, da fare dopo le fasi in corso. La roadmap si segue per intero: le fasi aggiunte non sostituiscono nessuna voce precedente.
 
 ## Fase 0 — Analisi e base tecnica ✅
 Napulicraft analizzato (architettura, API 26.4), versioni verificate (MC 26.4, Loader 0.20.1, Loom 1.19.7, Fabric API 0.169.4+26.4, Gradle 9.8.2, Java 25 via toolchain), progetto a feature, test JUnit, autotest client. ⏳ server dedicato (serve accettazione EULA da parte del proprietario).
@@ -323,3 +323,390 @@ Le persone parlano siciliano; i documenti ufficiali restano in italiano.
 ## Fase 18 — Qualità finale 🟡
 ✅ test unitari e d'integrazione, report.
 ✅ Migrazioni tra versioni (v0.11.0: `MigrazioniTest` controlla che i campi obbligatori dei dati salvati dei giocatori e del mondo siano solo quelli delle prime versioni, così i salvataggi vecchi si caricano). ✅ Accessibilità (fase 16: effetti ridotti, inglese o italiano accanto al siciliano). 🟡 Packaging per Modrinth/CurseForge: testi, categorie, file e controlli pronti in [PUBBLICAZIONE.md](PUBBLICAZIONE.md); il caricamento lo fa il proprietario con i suoi account. 🟡 Revisione del siciliano con parlanti trapanesi: il foglio da compilare c'è (fase 17). ⏳ Server dedicato e multiplayer reale, test di carico: servono l'EULA di Minecraft accettata dal proprietario.
+
+## Fase 19 — Trapani che funziona: strade, servizi, logistica ⏳ (richiesta del 20 dicembre 2026; da [studi/URBANISTICA_LOGISTICA.md](studi/URBANISTICA_LOGISTICA.md) [UL])
+Le cose di tutti i giorni che fanno una città vera: il camion dei rifiuti, l'acqua a turni, il furgone in doppia fila, il pacco che non trova nessuno, il cantiere che chiude mezza via, la ZTL del centro. Ditte, corrieri e mezzi sono inventati e senza marchi; le istituzioni hanno il loro nome vero e le persone sono inventate; i disservizi non hanno colpevoli con nome. Ogni voce ha una classe pura con il suo test; i dati reali ancora «da verificare» (calendari, tariffe, orari) restano di fantasia dichiarata.
+
+**Servizi urbani**
+⏳ Calendario della raccolta differenziata con cinque contenitori e giri del camion all'alba [UL-1, UL-2]; il sacco fuori orario e il cumulo abusivo con la segnalazione al Comune [UL-4]; il giocatore operatore ecologico per quattro ore all'alba con gli adesivi sui mastelli sbagliati [UL-3].
+⏳ Turni dell'acqua per quartiere, serbatoio sul tetto con livello, cisterna di casa e autoclave, autobotte e coda alla fontanella, la crisi idrica come evento di ciclo con le fasi allerta, turni, rientro [UL-5, UL-6, UL-7, UL-8].
+⏳ Luci che si guastano e squadra degli elettricisti, spazzatrice e divieti di sosta per la pulizia, potatura degli alberi, cimitero con orari e giorni speciali (rispetto assoluto, nessuna battuta) [UL-33, UL-34, UL-35, UL-32].
+
+**Strade, traffico e sosta**
+⏳ App «Viabilità» e ordinanze del Comune (chiusure, divieti per i mezzi pesanti d'estate sul lungomare) [UL-13, UL-14]; precedenze agli incroci senza semaforo e rotatorie (chiude il limite scritto in VEHICLES.md) [UL-15]; ore di punta e traffico scolastico [UL-16].
+⏳ Doppia fila e multa del vigile, strisce blu con ausiliari e abbonamenti dei residenti, ZTL del centro con i permessi [UL-17, UL-18, UL-26]; cantieri stradali con sensi alternati, buche con segnalazione e rattoppo [UL-19, UL-20].
+⏳ Carburante e distributori, patente e autoscuola, guasti e officine, tamponamenti con la constatazione amichevole, bici a noleggio sulla ciclabile del lungomare [UL-21, UL-22, UL-23, UL-24, UL-25].
+
+**Logistica e posta**
+⏳ Corrieri con ditte inventate e furgoni in doppia fila, armadietti dei ritiri, ufficio postale e postino, rifornimenti ai negozi del mattino [UL-9, UL-10, UL-11, UL-12].
+⏳ Traffico del porto con camion e traghetti, asta del pesce all'alba, grossista di frutta, zona industriale di via Culcasi con i capannoni da affittare, Birgi come nodo di navette e taxi [UL-27, UL-28, UL-29, UL-30, UL-31].
+
+**Architettura**
+⏳ Percorso Liberty e Novecento nell'app Storia; i profili dei quartieri (portici di Cappuccinelli, verande di Fontanelle Sud, Casa Santa, Villa Rosina) come urbanistica rispettosa; ponteggi e restauri; scivoli e ascensori con il percorso senza gradini [UL-36, UL-37, UL-38, UL-39].
+
+**Mestieri del giocatore e governo della mobilità**
+⏳ Corriere, autista di autobus, navetta e taxi, camionista del porto, operaio stradale, vigile urbano come turni con gesti numerati e paga per grado [UL-40, UL-41, UL-42, UL-43, UL-44]; la giornata di un cittadino nel Diario [UL-45]; il piano urbano del traffico come gioco di governo per chi è eletto [UL-46].
+
+## Fase 20 — La provincia viva ⏳ (richiesta del 20 dicembre 2026; da [studi/PROVINCIA_VIVA.md](studi/PROVINCIA_VIVA.md) [PV])
+Ogni comune della provincia come luogo da abitare: area generata, stile urbano, strade, collegamenti, vita civica inventata, problemi veri, lavori di stagione. Un paese non è mai «il paese della mafia»: prima vengono la sua gente, il lavoro e le feste. Il numero della fase va assegnato dal coordinatore.
+
+**Fondamenta in dati**
+⏳ Profilo di ogni comune in un file di dati (abitanti, patrono, giorno nel ciclo, problemi, filiere, associazioni, testata, linee) con test di coerenza e controllo dei contenuti [PV-1].
+⏳ Tre taglie di area generata (grande, media, piccola) con budget di blocchi ed entità, punti di arrivo su strada e ordine di costruzione: Marsala, Mazara, Alcamo, Castelvetrano, poi gli altri [PV-2]. Le porte del paese con i cartelli giusti [PV-3].
+⏳ Manuale degli stili urbani e profili stradali per comune (pianta, materiali, facciate, vicoli, fondi) [PV-4, PV-5].
+
+**Spostarsi**
+⏳ Corriere di linea con orari veri e pendolari tra i paesi e Trapani, ferrovia con bus sostitutivi e riapertura, collegamenti marittimi che saltano col vento, porti minori, strada vera tra due paesi, mappa e agenda della provincia sul telefono [PV-6, PV-8, PV-9, PV-37, PV-38, PV-39]. Bollettino della viabilità provinciale [PV-7].
+
+**Vita civica inventata**
+⏳ Sindaco, giunta e consiglio inventati per ogni comune, elezioni comunali nel ciclo con soglia al 40%, Libero Consorzio con assemblea dei 25 sindaci, sei giornali e radio di zona, seduta del consiglio, sportello del Comune, rifiuti e decoro, cantieri [PV-10, PV-11, PV-12, PV-13, PV-31, PV-32, PV-33, PV-41].
+
+**I problemi veri**
+⏳ Acqua con turni e autobotti; stagione degli incendi dal lato del soccorso; spopolamento e rinascita (case a 1 euro, nuovi abitanti); turismo sotto pressione; allerte meteo e protezione civile; scuola e medico di paese; isole dipendenti dal mare [PV-14, PV-15, PV-16, PV-17, PV-18, PV-29, PV-30, PV-36, PV-40].
+
+**Lavoro, cibo e stagioni**
+⏳ Filiere in dati (vino, olio, pesce, sale, marmo, aglio, melone, capperi, formaggio), cantina sociale, frantoio, asta del pesce, marmo, mercato settimanale, corrieri e merce tra paesi, case e affitti per comune [PV-19, PV-20, PV-21, PV-22, PV-23, PV-24, PV-34, PV-35].
+
+**Feste e comunità**
+⏳ La festa patronale come modello per tutti i 25 comuni, associazioni (banda, pro loco, confraternita, squadra), sagre, derby dei paesi, figli lontani in provincia [PV-25, PV-26, PV-27, PV-28, PV-42].
+
+**Il mondo più grande**
+⏳ Simulazione aggregata dei cittadini della provincia (`ProvinciaSim`) e rilievo di tutta la provincia con il permesso del proprietario [PV-43, PV-44].
+
+## Fase 21 — Casa, condominio e immobili ⏳ (richiesta del 20 dicembre 2026; da [studi/CASA_E_IMMOBILI.md](studi/CASA_E_IMMOBILI.md) [CI])
+
+**Comprare casa**
+⏳ Bacheca degli annunci con prezzi per zona (quotazioni OMI verificate), scheda e fascicolo dell'immobile [CI-1, CI-2]; la visita con l'agente e la trattativa [CI-3, CI-4].
+⏳ Preliminare con caparra e trascrizione, rogito dal notaio con le imposte della prima casa, agevolazioni e decadenza [CI-5, CI-6, CI-7].
+⏳ Mutuo con la perizia della banca [CI-8]; i controlli prima di firmare (visura, ipoteche, urbanistica, APE) e gli abusi con la sanatoria [CI-9, CI-10].
+
+**Abitare**
+⏳ Trasloco, arredo e utenze [CI-11, CI-12, CI-13]; l'acqua a turni di Trapani [CI-14]; rifiuti e TARI [CI-15].
+⏳ Guasti e manutenzione, ristrutturazioni con CILA e SCIA, detrazioni edilizie [CI-16, CI-17, CI-18].
+
+**Condominio e vicinato**
+⏳ Il palazzo come condominio con i millesimi, l'amministratore, l'assemblea, le liti e la mediazione, il portiere [CI-19-CI-23].
+⏳ Saluti, favori, rumori e feste, liti tra vicini, pettegolezzo e reputazione del palazzo [CI-24-CI-27].
+
+**Affittare**
+⏳ I tipi di contratto, la registrazione e il deposito, il giocatore proprietario, la morosità e lo sfratto con la procedura, gli studenti [CI-28-CI-32].
+⏳ Affitti brevi, CIN e centro storico turistico [CI-33].
+
+**Fare l'agente e le agenzie**
+⏳ Il percorso per diventare agente, incarico, stima e provvigione, visite e reputazione [CI-34-CI-36]; il catalogo delle agenzie del territorio con nomi inventati [CI-37].
+
+**Raggiri da riconoscere**
+⏳ Annunci fantasma, falso proprietario, doppia vendita, abusi, ipoteche e stanze affittate a più persone, con i controlli per smascherarli e la segnalazione [CI-38-CI-42].
+
+**Case pubbliche e borghi**
+⏳ Case popolari e IACP, beni confiscati abitativi (se il proprietario lo vuole), case a un euro nel Belice, eredità, vendita della propria casa [CI-43-CI-47].
+
+**Mercato e convivenza**
+⏳ Il mercato che si muove con la città, la convivenza tra giocatori, il portafoglio di più case [CI-48-CI-50].
+
+## Fase 22 — Il commercio, gli orari e le botteghe ⏳ (richiesta del 20 dicembre 2026; da [studi/COMMERCIO_ORARI_NEGOZI.md](studi/COMMERCIO_ORARI_NEGOZI.md) [CO])
+
+**Il tempo delle serrande** [CO-1-17]
+⏳ Tabella degli orari per tipo di bottega con pausa, riposo, stagione e festivi (`OpeningPlan`, dati in `data/trapani_mafia/orari`), la saracinesca che si alza e si abbassa con l'orologio, il cartello sulla porta con ferie e lutti [CO-1, CO-2]. La controra delle botteghe, l'alba dei forni e dei bar, il forno con lo sportello di notte, domenica e festivi, estate e inverno [CO-3, CO-4, CO-5, CO-6, CO-7].
+⏳ Le farmacie di turno con il cartello e il campanello (app nel telefono), il negozio automatico h24 e i distributori senza farmaci, le edicole e i chioschi, la sera nelle vie del commercio [CO-8, CO-9, CO-10, CO-11].
+⏳ La Marina di notte, il piano acustico con il comitato dei residenti, le gelaterie dopo cena, i locali serali, i lidi d'estate e la discoteca (solo 14+ nelle modalità previste) [CO-12, CO-13, CO-14, CO-15, CO-16, CO-17].
+
+**Vestiti e botteghe di stoffa** [CO-18-26]
+⏳ Catalogo dell'abbigliamento per categorie (uomo, donna, bambini, intimo, sportivo, cerimonia, pelletteria, scarpe, merceria, outlet), camerino con specchio, vestiti che si indossano e guardaroba dei cittadini per stagione, mestiere e festa [CO-18, CO-19, CO-20].
+⏳ I saldi con le date ufficiali (inverno dal 5 gennaio al 15 marzo, estate dal 3 luglio al 15 settembre 2027) e la regola del prezzo più basso dei 30 giorni, l'atelier da cerimonia, il sarto, la merceria, il calzolaio, il centro commerciale di periferia [CO-21, CO-22, CO-23, CO-24, CO-25, CO-26].
+
+**Le botteghe specializzate** [CO-27-43]
+⏳ Ferramenta, duplicato delle chiavi (solo le proprie), ottico, gioielliere e corallaro, orologiaio, profumeria ed erboristeria senza consigli medici [CO-27, CO-28, CO-29, CO-30, CO-31, CO-32].
+⏳ Cartoleria e rientro a scuola, giocattoli, nautica e pesca, casalinghi, elettronica e riparazione del telefono, fotografo, fiorista, ceramiche e usato con origine dichiarata, barbiere, parrucchiere ed estetista, lavanderia, tappezziere e corniciaio, tabaccheria come sportello senza lotto né scommesse [CO-33, CO-34, CO-35, CO-36, CO-37, CO-38, CO-39, CO-40, CO-41, CO-42, CO-43].
+
+**Clienti, mercato e conto** [CO-44-46]
+⏳ Il cliente abituale con lista della spesa, budget e fedeltà, il mercato con la contrattazione (piazzale Ilio e il trasferimento a Fontanelle Sud), il conto segnato sul quaderno senza interessi [CO-44, CO-45, CO-46].
+
+**Il mestiere del bottegaio e gli anni** [CO-47-55]
+⏳ La vita del bottegaio NPC, la gestione attiva della propria attività (orari, prezzi, assortimento, personale, saldi), il ciclo dei negozi che chiudono e aprono negli anni, gli affitti commerciali con contratto di 6 anni [CO-47, CO-48, CO-49, CO-50].
+⏳ I controlli su scontrino, prezzi e igiene, i fornitori all'alba, il Natale e i mesi del commercio, il commesso che ti guarda (furto con ripresa e testimoni), la giornata del commercio libero [CO-51, CO-52, CO-53, CO-54, CO-55].
+
+## Fase 23 — Chiese, clero, Caritas e la vita intorno a loro ⏳ (richiesta del 20 dicembre 2026; da [studi/CHIESA_CLERO_CARITAS.md](studi/CHIESA_CLERO_CARITAS.md) [CC])
+
+**Le chiese e il clero ogni giorno**
+⏳ Orari delle messe, campane e portoni: ogni chiesa ha il suo orario feriale e festivo (verosimile, da verificare), tre tipi di campana (a distesa, a rintocchi, a morto), il portone che si apre solo nelle ore di apertura, il galateo della chiesa (silenzio, passo lento, nessun mob ostile, nessun incarico delle organizzazioni) [CC-1, CC-2].
+⏳ Il parroco inventato e la sua giornata (messe, confessioni, ufficio parrocchiale, visite, spostamenti tra più parrocchie), l'ufficio parrocchiale con i certificati e le messe in suffragio, il sacrestano come lavoro del giocatore, i diaconi, le suore e i frati carmelitani con il chiostro dell'Annunziata [CC-3, CC-4, CC-6, CC-27, CC-28, CC-47].
+⏳ La messa della domenica come evento di quartiere, con la colletta per la Caritas, il caffè sul sagrato, la confessione senza contenuto (si vede solo la fila), il calendario liturgico (Ceneri, via crucis, veglia, Corpus Domini, Immacolata, Tutti i Santi) e il bollettino parrocchiale sul telefono [CC-5, CC-13, CC-22, CC-48].
+
+**I sacramenti nella vita del censimento**
+⏳ Battesimo, prima comunione, cresima, matrimonio e funerale completo (veglia, corteo, sepoltura, cunsolo, trigesimo) come eventi delle famiglie con inviti sul telefono, regali, pranzi e lavori per il giocatore (fioraio, fotografo, impresa funebre, organista); onomastici e messe in suffragio; la visita ai malati e il cimitero con le lampade [CC-7, CC-8, CC-9, CC-10, CC-11, CC-12, CC-31, CC-32, CC-33].
+
+**Confraternite, ceti e feste**
+⏳ Le confraternite oltre i Misteri (sede, statuto, quota, cassa, mutuo soccorso, nessun giuramento), la vita dei ceti durante l'anno (prove della banda, restauro degli argenti, sottoscrizioni), le feste patronali di quartiere, la quindicina vissuta da pellegrino all'Annunziata, la benedizione delle barche, i presepi delle chiese, i concerti d'organo e il museo diocesano [CC-23, CC-24, CC-25, CC-26, CC-34, CC-35, CC-36, CC-29].
+⏳ L'archivio diocesano e le radici (ricerca genealogica sintetica per i figli lontani), il restauro di una chiesa con la raccolta di fondi, le parrocchie che si accorpano e il calo dei sacerdoti [CC-30, CC-45, CC-46].
+
+**Caritas, povertà e volontariato**
+⏳ La Caritas diocesana a Erice Casa Santa (centro di ascolto, sportello psicologico, percorsi), il pacco viveri delle parrocchie, l'invenduto di forni e ristoranti, il pranzo della Giornata mondiale dei poveri, il guardaroba, l'oratorio con catechismo e Grest, gli scout [CC-14, CC-15, CC-16, CC-17, CC-18, CC-20, CC-21].
+⏳ La povertà come la vive la città (indice di fragilità per famiglia, aiuti discreti, notti di freddo e senza fissa dimora) e la «rete della speranza» di un quartiere come dinamica di lungo periodo [CC-19, CC-37, CC-50].
+
+**Migranti, altre fedi e dialogo**
+⏳ L'accoglienza e l'integrazione con rispetto (tappe, scuola di italiano, doposcuola, casa e lavoro), la comunità musulmana (venerdì, Ramadan, festa; sala di preghiera solo se verificata), la comunità ortodossa romena e le altre chiese cristiane, il dialogo interreligioso fra Trapani e La Goulette, i cappellani di ospedale, carcere e caserme, il parroco di frontiera e il bene confiscato [CC-38, CC-39, CC-40, CC-41, CC-42, CC-43, CC-44, CC-49].
+
+## Fase 24 — Politica locale ed elezioni ⏳ (richiesta del 20 dicembre 2026; da [studi/POLITICA_ELEZIONI.md](studi/POLITICA_ELEZIONI.md) [PE])
+Il sindaco eletto dai giocatori e dai cittadini, i consigli, le campagne, il voto nelle scuole, la prima seduta, il bilancio, l'albo online, le petizioni e i comitati di quartiere, in tutti i 24 Comuni della provincia, con persone, liste e partiti sempre inventati e satirici. Le regole elettorali siciliane stanno in un file di configurazione, con i valori ancora da verificare segnati; nessuna persona vera; il voto di scambio c'è solo come reato con conseguenze.
+
+**Fondamenta**
+⏳ Registro politico di ogni Comune (sindaco, giunta, consiglio, regole per fascia di abitanti), liste e simboli inventati, temi del quartiere, comportamento dell'elettore e calendario elettorale con i giorni protetti [PE-1, 2, 3, 4, 5].
+
+**Candidarsi e fare campagna**
+⏳ Requisiti, firme, programma in tre promesse, preferenze e percorso verso la carica di sindaco; manifesti negli spazi ufficiali, comizi, porta a porta, cene di quartiere con tetto di spesa, confronti alla radio e silenzio elettorale [PE-6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16].
+
+**Il voto**
+⏳ Seggio nella scuola, scrutatori e rappresentanti di lista, spoglio, ballottaggio e reati elettorali con le loro conseguenze [PE-17, 18, 19, 20, 21].
+
+**Governare**
+⏳ Insediamento, giunta, bilancio, sedute con il numero legale, ordinanze, albo online, gare e cantieri, opposizione, bilancio di mandato [PE-22, 23, 24, 25, 26, 27, 28, 29, 30].
+
+**Antimafia e anticorruzione**
+⏳ Accesso civico, incandidabilità, Prefettura e scioglimento con il giocatore al centro, il segnalante in Comune [PE-31, 32, 33, 34].
+
+**Partecipazione**
+⏳ Petizioni, comitati di quartiere, consulta dei giovani, bilancio partecipato [PE-35, 36, 37, 38].
+
+**Sopra il Comune e nella provincia**
+⏳ Libero Consorzio con il voto di secondo livello, elezioni esterne e referendum come sfondo, ordine pubblico dei seggi, i Comuni della provincia con il loro carattere, satira, sindaci NPC con routine e vicesindaco [PE-39, 40, 41, 42, 43, 44, 45].
+
+## Fase 25 — Terra, orto e impresa ⏳ (richiesta del 20 dicembre 2026; da [studi/IMPRESA_TERRA_LAVORO.md](studi/IMPRESA_TERRA_LAVORO.md) [IT])
+
+**Orto, acqua e attrezzi** [IT-1-8]
+⏳ L'orto di casa con aiuole, semina, annaffiatura e raccolta, con il calendario delle colture dell'ovest siciliano in dati (`CropCalendar`) [IT-1, IT-2]; l'acqua come risorsa (rubinetto, cisterna, pozzo, autobotte, razionamento) e il ciclo di siccità [IT-3, IT-4]; gli attrezzi con usura e il capanno [IT-5]; parassiti, erbacce e rimedi semplici senza nomi di prodotti [IT-6]; compostiera [IT-7]; qualità dei raccolti che arrivano in cucina e sul banco [IT-8].
+
+**Comprare, affittare e coltivare la terra** [IT-9-15]
+⏳ La scheda catastale dei terreni, i prezzi per coltura in file configurabile (scala di gioco, da verificare) [IT-9]; il confinante e la prelazione con i trenta giorni [IT-10]; il notaio e il rogito [IT-11]; l'affitto del fondo [IT-12]; il pozzo con l'autorizzazione e i tempi [IT-13]; il consorzio di irrigazione e i turni dell'acqua [IT-14]; la terra abbandonata e il bando comunale [IT-15].
+
+**Frutteto, uliveto, vigna** [IT-16-21]
+⏳ Alberi che crescono in cicli e la potatura [IT-16]; la raccolta delle olive di ottobre-novembre con i raccoglitori stagionali [IT-17]; il frantoio e l'olio nuovo [IT-18]; la vigna e la vendemmia [IT-19]; la cantina e il vino liquoroso [IT-20]; i capperi a scalare e le erbe [IT-21].
+
+**Trasformare** [IT-22-27]
+⏳ La salsa di pomodoro d'estate in famiglia come rito e minigioco di tempi [IT-22]; *u strattu* al sole con i giorni di sole del meteo [IT-23]; pomodori secchi, conserve e dispensa [IT-24]; mandorle, fico d'India, marmellate, torrone [IT-25]; il laboratorio a norma con l'ispezione [IT-27]. (La voce IT-26 è scartata.)
+
+**Vendere** [IT-28-33]
+⏳ Il banco del produttore al mercato con prezzi e domanda [IT-28]; le regole della vendita diretta [IT-29]; la vendita in azienda e la cassetta settimanale [IT-30]; ristoranti e negozi che ordinano dal telefono [IT-31]; la cooperativa dei produttori [IT-32]; agriturismo, B&B e cena in campagna [IT-33].
+
+**L'impresa** [IT-34-41]
+⏳ La scelta della forma giuridica [IT-34]; la pratica di apertura con partita IVA, Comunicazione Unica e SCIA [IT-35]; il regime forfettario o ordinario con le scadenze [IT-36]; il commercialista, le fatture e la contabilità [IT-37]; l'ufficio in affitto con gli arredi e la targa [IT-38]; più dipendenti con contratti, turni e ferie [IT-39]; la banca, il fido e il prestito d'impresa [IT-40]; fallire e ripartire [IT-41].
+
+**I settori del territorio** [IT-42-47]
+⏳ Il sale come azienda [IT-42]; l'azienda agricola completa con olio, vino e conserve [IT-43]; la pesca e il laboratorio del pesce [IT-44]; il laboratorio del corallo, con l'avvertenza sulle regole [IT-45]; il marmo di Custonaci [IT-46]; il cantiere e il noleggio di barche [IT-47].
+
+**Legge, antimafia e città** [IT-48-55]
+⏳ Il racket sulle campagne e la via legale [IT-48]; l'usura e il Fondo di solidarietà [IT-49]; la white list e le gare del Comune [IT-50]; il lavoro dei giocatori nella cooperativa «Terra Ritrovata» [IT-51]; le società tra giocatori [IT-52]; il mercato locale che reagisce ai prezzi del giocatore [IT-53]; il Consorzio agrario e le fiere [IT-54]; le colture e i prezzi di ogni comune della provincia [IT-55].
+
+**Regole**: ogni valore economico e fiscale è in un file di dati con il campo `verificato`; nessun marchio, nessuna persona o azienda reale; il caporalato non è un mestiere; le conserve sono un rito, senza istruzioni; le organizzazioni restano fittizie e mai in un comune vero.
+
+## Fase 26 — I Vigili del fuoco di Trapani e il soccorso tecnico urgente ⏳ (richiesta del 20 dicembre 2026; da [studi/VIGILI_DEL_FUOCO.md](studi/VIGILI_DEL_FUOCO.md) [VF])
+La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala operativa, gli incendi veri sopra una città che non brucia mai, il soccorso a persone e animali, le indagini, la carriera, la festa di Santa Barbara. Le persone sono inventate, le istituzioni hanno il nome vero, i mezzi non hanno marche.
+
+**Caserma, chiamata, uscite**
+⏳ Sede centrale di contrada Milo completa (rimessa, aula magna, dormitorio, palestra, cucina, officina, monumento ai caduti) e una caserma per ogni sede della provincia [VF-1, VF-32].
+⏳ Il 112 con scheda e mappa, la sala operativa, il piano di partenza, le uscite sulle strade vere con la precedenza ai mezzi di soccorso e le radio [VF-2, VF-3, VF-4, VF-21].
+⏳ La flotta completa con modelli generici: autopompa serbatoio, autobotte, autoscala, autogru, mezzo soccorso, fuoristrada antincendio boschivo, nautici, cinofili, aerei ed elicotteri [VF-5, VF-14].
+
+**Fuoco e acqua**
+⏳ Livello del fuoco con celle, luoghi protetti, vento e siccità, bollettino del rischio, mai blocchi distrutti [VF-6, VF-7].
+⏳ Acqua (idranti, cisterne, autobotti, mare), manichette, lance, schiuma, estintori, controlli alle botteghe [VF-8, VF-9, VF-10].
+⏳ Incendi di sterpaglie, incendio di appartamento con autorespiratore e termocamera, incendio boschivo di Erice, Cofano e Zingaro con Corpo forestale, volontari e mezzi aerei, evacuazioni, il giorno dopo con i vincoli di legge [VF-11, VF-12, VF-13, VF-15, VF-16, VF-20, VF-22].
+⏳ Le cause come reperti e l'indagine, senza istruzioni [VF-17].
+
+**Soccorso**
+⏳ Gattini, cani, cavalli, serpenti e uccelli, il veterinario e le adozioni [VF-18, VF-19].
+⏳ Incidenti stradali con le lamiere, gas, auto in fiamme, persone bloccate, alberi caduti e allagamenti, dissesti, persone scomparse, mare e porto, aeroporto di Birgi, Pantelleria [VF-23, VF-24, VF-25, VF-26, VF-27, VF-28, VF-29, VF-30, VF-31].
+
+**Territorio, prevenzione e persone**
+⏳ Tempi di arrivo nei comuni, richiesta di una caserma, ordinanze di pulizia dei terreni, divieto di fuochi, ufficio di prevenzione, vigilanza agli eventi [VF-32, VF-33, VF-34, VF-35, VF-36, VF-37].
+⏳ Carriera, vita in caserma, sala operativa giocabile, manutenzione, esercitazioni [VF-38, VF-39, VF-40, VF-41, VF-42].
+⏳ Santa Barbara, porte aperte, ringraziamenti, rapporti, danni e assicurazioni, droni, ruoli per più giocatori, accessibilità [VF-43, VF-44, VF-45, VF-46, VF-47, VF-48, VF-49, VF-50].
+
+## Fase 27 — Ospedali, 118 ed elisoccorso ⏳ (richiesta del 20 dicembre 2026; da [studi/OSPEDALI_118_ELISOCCORSO.md](studi/OSPEDALI_118_ELISOCCORSO.md) [OS])
+
+La sanità trapanese come la vive chi ci abita: il 118, il pronto soccorso del Sant'Antonio Abate a Casa Santa e il «Paolo Borsellino» di Marsala, le ambulanze con la sirena sulle strade vere, l'elisoccorso e le isole. Medicina solo al livello di quello che vede il pubblico: niente protocolli, farmaci o dosi; chirurgia ed esami sono momenti sobri e mai cruenti; persone tutte inventate, istituzioni con il loro nome vero, niente marchi, soccorso che arriva sempre.
+
+**Salute e chiamata** [OS-1…OS-3]
+⏳ La salute del giocatore: poche condizioni generiche (ferito, malessere, intossicazione da cibo, colpo di calore, malore da sostanze) con la gravità da 1 a 5 come i codici del pronto soccorso e i sintomi che il gioco mostra senza terapie [OS-1]. Il 118 dal telefono accanto al 112, con la posizione e la richiesta in due tocchi e una regola contro gli scherzi [OS-2]. La centrale operativa Palermo-Trapani che sceglie codice e mezzo (base, medicalizzato, auto medica, elicottero), con il tempo d'arrivo dichiarato e le postazioni declassate quando manca il medico [OS-3].
+
+**Ambulanze e strada** [OS-4, OS-5, OS-18, OS-19]
+⏳ Postazioni e ambulanze che partono davvero lungo il percorso stradale reale, con sirena e lampeggianti [OS-4]; l'equipaggio che valuta, carica e trasporta, con la scena in prima persona [OS-5]; le ambulanze che lavorano anche senza giocatori vicini [OS-18]; il traffico che si apre e i giocatori avvisati se bloccano il passaggio [OS-19].
+
+**Il pronto soccorso e le cure** [OS-6…OS-12]
+⏳ La destinazione giusta per ogni condizione, con i ripieghi quando un reparto è fuori servizio [OS-6]; il pronto soccorso con triage a numeri, sala d'attesa e ticket del codice bianco [OS-7]; la sala d'attesa viva e gli otto posti di osservazione breve [OS-8]; visita ed esami (radiografia, prelievo, ecografia, TAC) come momenti rispettosi [OS-9]; l'app Salute con i referti in parole semplici [OS-10]; dimissione, ricetta generica e farmacia di turno [OS-11]; il ricovero in reparto con gli orari di visita [OS-12].
+
+**Gli edifici** [OS-13…OS-16]
+⏳ La vita dell'ospedale: parcheggio, bar, cappella, volontari [OS-13]; il Sant'Antonio Abate fuori e dentro, con il pronto soccorso nell'ex chiesa e il cantiere dell'ampliamento [OS-14]; il «Paolo Borsellino» di Marsala con il nome trattato come la Memoria richiede, cartello e scheda con le fonti [OS-15]; i presìdi di Mazara, Castelvetrano, Alcamo, Salemi e Pantelleria [OS-16].
+
+**La città che produce pazienti** [OS-17, OS-29…OS-33]
+⏳ I casi di ogni giorno generati dalla vita della città: cadute, scooter, caldo, nascite, malori [OS-17]; l'intossicazione da cibo e la qualità del cibo, con i controlli dell'ASP [OS-29]; caldo, meduse e ricci in spiaggia con i bagnini [OS-30]; gli incidenti stradali [OS-31]; Capodanno e i feriti lievi, in collegamento con lo studio dei fuochi [OS-32]; il malore da sostanze senza istruzioni, con il servizio per le dipendenze [OS-33].
+
+**Reparti e reti** [OS-20…OS-24]
+⏳ La chirurgia come momento rispettoso, dal punto di vista del paziente [OS-20]; nascere a Trapani [OS-21]; la rete dell'infarto con l'elettrocardiogramma a bordo e la UTIC [OS-22]; l'ictus e la stroke unit [OS-23]; il trauma grave e il trasferimento all'hub di Palermo [OS-24].
+
+**Elisoccorso, isole e mare** [OS-25…OS-27]
+⏳ L'elisoccorso con base, decollo, volo e atterraggio all'elisuperficie, come passeggero [OS-25]; le isole: Egadi, Pantelleria e l'ambulanza marina dell'ASP [OS-26]; il volo di notte, il vento e il ripiego con l'aereo militare [OS-27].
+
+**Il giocatore paziente** [OS-28]
+⏳ Dal malore al risveglio: chi lo vede chiama il 118, il soccorso arriva sempre, nessun permadeath e nessuna perdita di progresso [OS-28].
+
+**Servizi e rete di cura** [OS-34…OS-38]
+⏳ Medico di famiglia, guardia medica e ambulatorio [OS-34]; CUP, prenotazioni, liste d'attesa e ticket [OS-35]; laboratorio, prelievi e donazione del sangue [OS-36]; dialisi, oncologia e day hospital con il rispetto del caso [OS-37]; volontari del soccorso e trasporto sociale [OS-38].
+
+**Carriere** [OS-39…OS-42]
+⏳ Infermiere, OSS e portantino [OS-39]; medico di guardia e medico del 118 con decisioni solo narrative [OS-40]; autista-soccorritore [OS-41]; l'equipaggio dell'elicottero e il pilotaggio semplificato [OS-42].
+
+**Voce della città** [OS-43…OS-48]
+⏳ Il personale che manca e la voce dei lavoratori, raccontati con le fonti [OS-43]; la sanità nelle elezioni [OS-44]; il lutto e la camera ardente senza mai vedere il corpo [OS-45]; il referto, la polizia e le indagini [OS-46]; le maxi-emergenze [OS-47]; la sanità alle feste [OS-48].
+
+**Tutele e strumenti** [OS-49, OS-50]
+⏳ Accessibilità e avvisi sulle scene sensibili [OS-49]; l'anteprima della sanità senza il gioco (mappe, simulatore del pronto soccorso, rotte dell'elicottero) [OS-50].
+
+## Fase 28 — Forze armate, servizio militare e servizio civile ⏳ (richiesta del 20 dicembre 2026; da [studi/FORZE_ARMATE_SERVIZIO.md](studi/FORZE_ARMATE_SERVIZIO.md) [FA])
+
+**Fondamenta e zone militari**
+⏳ Interruttori e modalità scuola: sezione `forze` nella configurazione con un interruttore per ogni sistema (zone, suoni da fuori, cerimonie, carriera, servizio civile, emergenze, mezzi, poligono, voli) e comandi per gli amministratori; con la modalità scuola mezzi, poligono e voli sono spenti [FA-1].
+⏳ Zone militari come aree riservate sulla mappa: i contorni pubblici di OpenStreetMap diventano recinti generici con cartelli e cancello, interno identico e inventato per tutte le zone, nessuna pianta e nessuna sentinella in posizioni reali; la sentinella al cancello avvisa, richiama e accompagna fuori senza forza [FA-2, FA-5].
+⏳ Vita della caserma sentita da fuori: gli squilli di tromba a orari di gioco (sveglia, alzabandiera, adunata, ammainabandiera, silenzio), il rumore di voci, passo e motori attutito dal maestrale, i bar e le camere in affitto intorno, i militari inventati tra i residenti e la libera uscita serale [FA-3, FA-4, FA-6, FA-7, FA-8, FA-9].
+
+**Ricorrenze, cerimonie e fanfara**
+⏳ Calendario delle ricorrenze e cerimonie sobrie: 4 novembre e 2 giugno in piazza con scuole e onorificenze, giorno delle caserme aperte nel piazzale pubblico, giuramento di fine corso con le famiglie, ricordo dei caduti e dei reduci, la «naia» raccontata dai cittadini che hanno fatto la leva sospesa dal 2005 [FA-10, FA-11, FA-12, FA-14, FA-15, FA-16, FA-17].
+⏳ La fanfara dei bersaglieri in corsa con il cappello piumato, tre brani originali, per il 18 giugno e le cerimonie, con le strade chiuse come per le processioni [FA-13].
+
+**Il giocatore e il servizio volontario**
+⏳ Carriera militare volontaria: bando nell'app Concorsi con blocchi di domanda, prove a punteggio (corsa, flessioni, colloquio), corso di formazione di base di dodici settimane, gradi con distintivi, turni di servizio, trasferimenti e licenze; tutte le cifre sono di gioco e le età e le durate reali sono da verificare sul bando [FA-18, FA-19, FA-20, FA-21, FA-22, FA-24, FA-26].
+⏳ Poligono di addestramento inventato: ore fissate, bandiera rossa, strada chiusa, tiro con un fucile da addestramento generico a sagome di carta, mai fuori dall'area e mai contro persone o edifici [FA-23].
+⏳ Partenze e ritorni dei contingenti, solo come momento civile delle famiglie, senza combattimento [FA-25].
+
+**Servizio civile e protezione civile**
+⏳ Servizio civile universale: bando in primavera con proroga, domanda e graduatoria, progetti in otto enti di fantasia (Comune, casa di riposo, biblioteca, ambiente, museo, scuola, protezione civile), giornata tipo di venticinque ore, assegno di 519,47 € (da verificare l'importo del prossimo bando), formazione generale e specifica [FA-27, FA-28, FA-29].
+⏳ Volontariato di protezione civile e antincendio: associazioni di fantasia, esercitazione di fine maggio a Valderice ed Erice, pick-up generico, colonna mobile e centro di accoglienza a Calatafimi-Segesta [FA-30, FA-31].
+
+**Le forze armate aiutano la città**
+⏳ Pattugliamenti «Strade sicure» a Trapani, Erice, Marsala e Petrosino, in coppie con la Polizia, anche la sera e la notte in centro e alla stazione, sempre in appoggio e mai per giudicare (da verificare lo stato attuale) [FA-32].
+⏳ Emergenze: alluvione con allerte gialle, arancioni e rosse, sacchi di sabbia e pompe, ricordo del 1976; incendi d'estate con elicottero militare dalla base di Birgi nei casi gravi; esercitazione con le scuole [FA-33, FA-34, FA-36].
+⏳ Ordigno bellico ritrovato in un cantiere come evento civico: zona sgomberata, strade chiuse, autobus deviati, la città aspetta in un bar o in una sala parrocchiale e riapre nel pomeriggio, senza nessun dettaglio tecnico [FA-35].
+
+**Aeronautica e Marina**
+⏳ Voli militari da Birgi a orari fissi, con due caccia **inventati** sul golfo e il rombo che si sente in città, più fitti durante l'esercitazione internazionale annuale; giornata dell'aria con una pattuglia acrobatica inventata; navi della Marina in porto con visita a bordo e la Guardia Costiera al lavoro [FA-37, FA-38, FA-39, FA-40].
+
+**Mezzi militari di gioco (solo dentro una carriera, un'esercitazione o una zona riservata)**
+⏳ Parco mezzi e blindato a ruote generico con motore sintetizzato, convoglio settimanale in strada con vigili che fermano il traffico, mezzo cingolato con torretta su area di manovra senza rovinare il terreno [FA-41, FA-42, FA-43, FA-44].
+⏳ Caccia di addestramento in spazio aereo riservato sul mare con carriera di volo e di bordo, antiaerea generica su bersagli radiocomandati, tiro dei mezzi ai soli bersagli del poligono, e una grande esercitazione interforze autunnale di tre giorni con ordinanze, strade chiuse, proteste dei contadini e risarcimenti [FA-45, FA-46, FA-47, FA-48, FA-49, FA-50].
+
+## Fase 29 — Armi civili, licenze e caccia regolata ⏳ (richiesta del 20 dicembre 2026; da [studi/ARMI_E_LICENZE.md](studi/ARMI_E_LICENZE.md) [AR])
+Un modulo con interruttori (`armi.*`, spento nella build pubblica e nella modalità scuola) per la parte civile e regolata delle armi: licenze, poligono, caccia, vigilanza e conseguenze. Gli oggetti sono inventati, senza modelli né dati reali; nessun colpo contro le persone; le organizzazioni non hanno armi; nessun esplosivo (i simulacri inerti dell'addestramento militare a parte).
+
+**Base e documenti**
+⏳ Interruttori, catalogo e documenti: la sezione `armi` della configurazione con `dannoAPersone=false` come default [AR-1, AR-3]; il catalogo delle armi in dati e le munizioni come conteggi [AR-2, AR-7]; i documenti nel telefono (porto di fucile per caccia e per uso sportivo, certificato di idoneità, tesserino) con scadenza di cinque cicli [AR-4]; la tabella di chi può portare cosa [AR-5]; i suoni sintetizzati [AR-6].
+
+**Il percorso verso la licenza**
+⏳ L'esame di abilitazione venatoria, la visita medica, la pratica in Questura con gli accertamenti dei Carabinieri [AR-8, AR-9, AR-10]; la catena dell'uso sportivo con la sezione del Tiro a Segno, il corso di sicurezza e il certificato [AR-11, AR-16].
+
+**I luoghi**
+⏳ L'armeria con licenza, il registro e gli orari [AR-12]; la sezione del Tiro a Segno e il poligono con il direttore di tiro [AR-13]; le gare di tiro a segno e il campo di tiro a volo [AR-14, AR-15].
+
+**Casa, trasporto, famiglia**
+⏳ La denuncia di detenzione entro tre giorni, la custodia in casa, il trasporto con il posto di blocco [AR-17, AR-18, AR-19]; il fucile del nonno e il prestito tra amici [AR-20, AR-21].
+
+**La caccia**
+⏳ Il calendario venatorio in dati, la fauna cacciabile e quella tutelata, gli ATC e le zone vietate, il mattino della caccia, la cacciagione in cucina e la battuta a squadre [AR-22, AR-23, AR-24, AR-25, AR-26, AR-27]; la sospensione del calendario [AR-43].
+
+**Bracconaggio, vigilanza e giustizia**
+⏳ I reati del modulo con le gravità, la guardia forestale, il caso del bracconaggio, la perquisizione e il sequestro, la revoca della licenza [AR-28, AR-29, AR-30, AR-31, AR-32].
+
+**I cittadini**
+⏳ Paura, fuga e saracinesche; mai i colpi di Capodanno; la memoria e i giorni di sospensione [AR-33, AR-34, AR-35].
+
+**Protezioni e forze armate**
+⏳ Protezioni come oggetti semplici, il fodero degli agenti, i simulacri e l'esercitazione a fuoco simulato dell'addestramento militare [AR-36, AR-37, AR-38, AR-39].
+
+**Società e mestieri**
+⏳ L'armiere e la guardia giurata, le associazioni dei cacciatori e quelle ambientaliste, la stagione in tutta la provincia, l'elicottero della Forestale, la storia del tiro a segno nel bene confiscato [AR-40, AR-41, AR-42, AR-44, AR-45, AR-46].
+
+## Fase 30 — Droghe e dipendenze ⏳ (richiesta del 20 dicembre 2026; da [studi/DROGHE_DIPENDENZE.md](studi/DROGHE_DIPENDENZE.md) [DD])
+
+**Interruttori, stato e regole** [DD-1-12]
+⏳ Livelli di contenuto e modulo separato «Ombre»: Spento, Racconto (predefinito), Film, Pieno; conferma e avviso di tema; modalità scuola sempre spenta [DD-1]. Catalogo di sostanze inventate in tre famiglie di gioco, solo dati ammessi: nessuna dose, via o composizione [DD-2]. Stato di dipendenza con tolleranza, bisogno, astinenza e giorni puliti, sempre con una via d'uscita [DD-3]. Effetti di gioco e crollo, mai un bonus stabile, ridotti dall'opzione di accessibilità [DD-4]. Nessun mercato: le sostanze si incontrano (offerte, ritrovate, sequestrate), mai comprate né vendute [DD-5]. Scene d'uso con stacco in stile cinematografico, mai il gesto dettagliato [DD-6]. L'offerta tra pari con la possibilità di dire di no, che dà fiducia [DD-7]. Il costo in denaro e debiti, mai un profitto [DD-8]. Il lavoro perso con tre avvisi [DD-9]. La famiglia e gli amici che reagiscono, fino alla scena di intervento [DD-10]. Voci del quartiere con la loro credibilità [DD-11]. Overdose, 118 e fiala di soccorso generica, in appoggio allo studio Ospedali [DD-12].
+
+**Dopo l'uso: pronto soccorso, polizia, Prefettura** [DD-13-20]
+⏳ Notte in osservazione e dimissione con l'indirizzo del SerD [DD-13]. Controlli con unità cinofila a posti di blocco, porto e Birgi [DD-14]. Procedimento amministrativo della Prefettura con colloquio e programma [DD-15]. Guida sotto effetto con verbale e sequestro del mezzo [DD-16]. Detenzione e cessione come reati che non convengono mai [DD-17]. Il percorso al SerD nelle cinque sedi dell'ASP [DD-18]. L'app «Aiuto» con servizi verificati [DD-19]. La telefonata di ascolto [DD-20].
+
+**Recupero: comunità, gruppi, lavoro** [DD-21-26]
+⏳ La comunità terapeutica inventata [DD-21]. La ricaduta con il progresso che resta [DD-22]. Il gruppo di mutuo aiuto [DD-23]. Il reinserimento al lavoro con la borsa lavoro [DD-24]. Lo sportello per i familiari [DD-25]. Il centro di ascolto della Caritas [DD-26].
+
+**Prevenzione e ruoli** [DD-27-33]
+⏳ Incontri nelle scuole [DD-27]. Il camper della prevenzione [DD-28]. La campagna su manifesti, Tele Drepano e radio [DD-29]. La Giornata contro la droga [DD-30]. L'operatore di strada [DD-31]. Il ruolo di operatore del SerD [DD-32]. Il soccorritore del 118 e il corso di primo soccorso [DD-33].
+
+**La città e lo Stato** [DD-34-42]
+⏳ Cittadini con una storia di dipendenza, senza stigma sui quartieri [DD-34]. Stigma e compassione nei dialoghi [DD-35]. Lutti con rispetto [DD-36]. Notizie e radio [DD-37]. La parrocchia come ponte [DD-38]. L'inchiesta sul traffico delle organizzazioni fittizie, un tema della polizia e non un lavoro del giocatore [DD-39]. Controlli al porto e all'aeroporto [DD-40]. Le organizzazioni: nessuna missione con le sostanze [DD-41]. I minori tenuti lontani [DD-42].
+
+**Dipendenze senza sostanza, qualità e pubblicazione** [DD-43-48]
+⏳ L'app «Tempo» per l'uso del telefono [DD-43]. L'azzardo solo come storia e cura [DD-44]. Alcol e fumo legale (solo se il proprietario lo vuole) [DD-45]. Simulatore di equilibrio: nessuna strategia con uso è mai la migliore [DD-46]. `ContenutiTest` ampliato per il nuovo catalogo [DD-47]. Modulo separato e parere preventivo alle piattaforme [DD-48].
+
+## Fase 31 — La notte di San Silvestro ⏳ (richiesta del 20 dicembre 2026; da [studi/CAPODANNO_BOTTI.md](studi/CAPODANNO_BOTTI.md) [CB])
+
+**Catalogo, regole e negozi**
+
+⏳ Il catalogo dei prodotti pirotecnici con nomi inventati: una trentina di articoli (petardi per classe sonora, stelline, fontane, bengala, candele, batterie, razzetti, girandole, fumogeni, lancia-coriandoli), con categoria, età, distanza, miccia e comportamento; nessuna F4, nessun marchio vero, nomi bloccati nei test [CB-1]. L'etichetta con distanza, età, avvertenze e fabbricante inventato [CB-2].
+
+⏳ I controlli di vendita: età, categoria e documento al banco; le licenze e le scorte dei negozi autorizzati; lo scaffale piccolo ai supermercati; la stagione di vendita dal 26 al 31 dicembre [CB-3, CB-6].
+
+⏳ L'ordinanza del sindaco: periodo dal 31 dicembre al 6 gennaio, prodotti ammessi e vietati, sanzioni e sequestro, configurabile; il calendario del 31 dicembre nel ciclo o con la data vera [CB-4, CB-5].
+
+**Suoni, luci e opzioni**
+
+⏳ Le accensioni in mano al giocatore: stelline, fontane e bengala; i botti a terra con miccia e distanza; nessun danno e nessun blocco modificato [CB-7, CB-8, CB-11]. La sintesi dei suoni da zero, con eco nei vicoli e ritardo con la distanza [CB-9]; fumo e luce che seguono il vento [CB-10].
+
+⏳ Le impostazioni: volume massimo, particelle, lampi (al più tre al secondo), «solo luci», «Notte tranquilla»; le didascalie dei suoni; il legame con `accessibility.reduceEffects` [CB-12, CB-13].
+
+**La città nel giorno e nella notte**
+
+⏳ La giornata dei preparativi (code, spesa, chiusure anticipate), il cenone nelle case, il discorso in tv, il Te Deum e le messe del primo dell'anno [CB-14, CB-15, CB-16, CB-23].
+
+⏳ La piazza: concerto, conto alla rovescia, spettacolo professionale dal mare; la curva dei botti di mezzanotte; i cittadini sui balconi e in strada, i bambini con le stelline, gli anziani che si lamentano; il brindisi, gli auguri sul telefono e i locali aperti [CB-17, CB-18, CB-19, CB-20, CB-21, CB-24, CB-25, CB-26].
+
+⏳ Gli animali: cani che si nascondono, uccelli che si alzano, il cane scappato da ritrovare [CB-22, CB-33].
+
+**Controlli, notizie e collegamenti**
+
+⏳ Le pattuglie e le multe; il venditore abusivo e i sequestri come fenomeno, senza clan; la Gazzetta del primo gennaio con il bilancio della notte [CB-27, CB-28, CB-29].
+
+⏳ Gli agganci con ospedale e vigili del fuoco: le ustioni lievi che portano al pronto soccorso, l'ambulanza di guardia, le sterpaglie [CB-30, CB-31, CB-32].
+
+**La mattina dopo**
+
+⏳ I resti per strada, la scopa dei netturbini, i volontari, la città che dorme, i conti di fine anno, l'Epifania e la fine dell'ordinanza [CB-34, CB-35, CB-36, CB-37, CB-38, CB-39].
+
+**Più ambizioso**
+
+⏳ Il cordone di sicurezza dello spettacolo, la grammatica dei fuochi professionali, i fuochi nei comuni della provincia, la nottata sicura con l'etilometro, la «Notte tranquilla» di quartiere [CB-40, CB-41, CB-42, CB-43, CB-44].
+
+## Fase 32 — La vita di tutti i giorni ⏳ (richiesta del 20 dicembre 2026; da [studi/ALTRE_DINAMICHE.md](studi/ALTRE_DINAMICHE.md) [AD])
+
+**Emergenze e servizi**
+⏳ L'avviso a colori della Protezione civile con scuole, mercato e aliscafi che reagiscono, pioggia forte con strade basse allagate, blackout, turni dell'acqua con le autobotti, ondate di calore con il controllo degli anziani, esercitazione di protezione civile [AD-1, 2, 3, 4, 5, 65, 80].
+
+**Sportelli e burocrazia**
+⏳ Il sistema del numerino, la carta d'identità elettronica, residenza e certificati, la tabaccheria dei servizi, l'identità digitale con il nipote tuttofare, il CAF, la pensione alla Posta, il concorso pubblico [AD-7, 8, 9, 10, 11, 12, 13, 64].
+
+**Mobilità**
+⏳ Esame di teoria e guide, revisione, assicurazione e bollo, distributore con prezzo che cambia, strisce blu, bici e monopattino, meccanico di quartiere [AD-14, 15, 16, 17, 18, 19, 20].
+
+**Mare e ambiente**
+⏳ Le bandiere del mare, il conteggio dei fenicotteri, pulizia delle spiagge, stagionalità della città, tartarughe, mareggiata d'inverno, regate e pesca dal molo [AD-21, 22, 23, 24, 40, 39, 73, 74].
+
+**Casa e famiglia**
+⏳ Condominio, compleanni e onomastici, fiocco, corteo nuziale, comunione e cresima, cimitero, conto in salumeria, assistente familiare, centro anziani [AD-28, 48, 49, 50, 51, 52, 82, 6, 44].
+
+**Studio, svago, sport**
+⏳ Polo universitario e proclamazione, maturità, biblioteca, cinema e teatro, banda e filodrammatica, calcetto, campionato di calcio e basket, corsa podistica, carte, bocce, vasca della domenica, giochi di strada, centro estivo, Pasquetta e Ferragosto, gare di presepi, luminarie, raduno d'auto [AD-29 … 47, 54, 75, 76, 77].
+
+**Animali**
+⏳ Veterinario, gattare, canile, gabbiani [AD-55, 56, 57, 58].
+
+**Lavoro e comunità**
+⏳ Centro per l'impiego, lavoro stagionale in regola, sindacato, ambulanti, barbiere, rete che non va, inaugurazioni, corso di italiano [AD-61, 62, 63, 68, 69, 70, 71, 72].
+
+**Notizie e satira**
+⏳ Recensioni online, chat di quartiere, edicola, cronista della TV, lunario, cartoline, granita [AD-26, 27, 66, 67, 83, 84, 85].
