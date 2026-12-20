@@ -769,7 +769,29 @@ def caldo_freddo():
     return s
 
 
+def guanti_lavoro():
+    """The work glove of the collection crew (phase 19 [UL-3]), the palm towards whoever looks: grey knit fingers, the palm dipped in black rubber,
+    the thumb out to the side, an orange band at the cuff."""
+    s = Sprite(95)
+    knit, rubber, band = (190, 194, 202), (48, 52, 58), (232, 106, 26)
+    for k, top in enumerate((4, 2, 3, 5)):  # four fingers two pixels wide, the left column of each a shade darker
+        for y in range(top, 8):
+            s.px(3 + 2 * k, y, mul(knit, 0.82))
+            s.px(4 + 2 * k, y, knit)
+    for y in range(8, 13):  # the palm, rubber from the second row
+        for x in range(3, 11):
+            s.px(x, y, mul(knit, 0.95) if y == 8 else mul(rubber, 1.0 + 0.08 * ((x + y) % 2)))
+    for x, y in ((11, 10), (11, 11), (12, 9), (12, 10), (13, 8), (13, 9)):  # the thumb
+        s.px(x, y, rubber if y >= 10 else knit)
+    for x in range(3, 11):  # the cuff
+        s.px(x, 13, band)
+        s.px(x, 14, mul(band, 0.82))
+    s.outline((30, 32, 36))
+    return s
+
+
 ITEMS = {
+    "civic": {"guanti_lavoro": guanti_lavoro},
     "investigation": {"fotocamera": fotocamera, "foto": foto},
     "phone": {"telefono": telefono},
     "missions": {"pizzino": pizzino, "pacco": pacco},

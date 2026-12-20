@@ -40,12 +40,16 @@ import java.util.concurrent.CompletableFuture;
  * The door-to-door collection one sees (phase 19 [UL-1, UL-2]): in the evening, by the front doors near the players, the bin of the day goes out, of
  * the colour of its fraction (RifiutiCalendario); at eight the phone says which one it is; in the hours of the collection — that same evening in the old
  * town, at dawn elsewhere — the green truck goes round along the real streets, stops by the bins and the lifter tips them; what nobody has seen taken is
- * gone at the end of the hours anyway.
+ * gone at the end of the hours anyway. One neighbour in twenty is absent-minded and puts out the bin of another evening (phase 19 [UL-3, UL-4]): the crew
+ * leaves it with the yellow sticker and the chief says a word at the door; two times in three it is taken in at the end of the hours, else the next evening.
+ * A player on the crew (OperatoreEcologico) empties the bins by hand and sticks the stickers himself.
  */
 final class Rifiuti {
 	/** How near a player the bins go out, how many at a time, how near a bin must be to its stop, how far the truck goes at a tick, how long it stops. */
 	static final double NEAR = 40, PACE = 0.13, REACH = 6;
 	static final int DOORS = 16, STOP = 50, ROUND = 10;
+	/** One neighbour in so many puts out the wrong bin. */
+	static final int DISTRACTED = 20;
 
 	/** The bins in the street: where, of which quarter, put out on which evening. */
 	record Data(long out, List<Long> bins, List<String> quarters) {
@@ -114,6 +118,78 @@ final class Rifiuti {
 
 	private static void save(ServerLevel city, Data d) {
 		city.getServer().overworld().setAttached(CivicFeature.RIFIUTI, d);
+	}
+
+	/** Whether a neighbour is absent-minded on an evening and puts out the bin of another fraction: one in twenty, always the same on a day. Pure. */
+	static boolean distratto(UUID who, long day) {
+		return Math.floorMod(it.trapanimafia.world.gen.CityHash.mix(who.getLeastSignificantBits() ^ day * 0x9E3779B97F4A7C15L), (long) DISTRACTED) == 0;
+	}
+
+	/** The colour of the wrong bin of an absent-minded neighbour: that of the fraction after the right one. Pure. */
+	static String wrong(String fraction) {
+		List<String> all = RifiutiCalendario.FRACTIONS;
+		return RifiutiCalendario.colour(all.get((all.indexOf(fraction) + 1) % all.size()));
+	}
+
+	/** The colour a bin in the street should have: that of the fraction of its quarter on its evening; null for a bin not in the list. */
+	private static String expected(Data d, long bin) {
+		int k = d.bins().indexOf(bin);
+		String f = k < 0 ? null : RifiutiCalendario.fraction(d.quarters().get(k), d.out());
+		return f == null ? null : RifiutiCalendario.colour(f);
+	}
+
+	private static String name(ServerLevel city, BlockPos pos) {
+		return net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(city.getBlockState(pos).getBlock()).getPath();
+	}
+
+	/** The truck of the round under way, or null. */
+	static CompattatoreEntity truck() {
+		Giro g = giro;
+		return g == null || g.truck == null || g.truck.isRemoved() ? null : g.truck;
+	}
+
+	/** A bin of the evening emptied by hand by a player on the crew, in the hours of its quarter: true when it was one, and right. */
+	static boolean byHand(ServerLevel city, BlockPos pos) {
+		Data d = data(city);
+		String colour = expected(d, pos.asLong());
+		if (colour == null || COLLECTED.contains(pos.asLong()) || !name(city, pos).equals("mastello_" + colour)) {
+			return false;
+		}
+		int k = d.bins().indexOf(pos.asLong());
+		long clock = city.getOverworldClockTime();
+		if (!RifiutiCalendario.collecting(d.quarters().get(k), d.out(), CityCalendar.day(clock), CityCalendar.hour(clock))) {
+			return false;
+		}
+		COLLECTED.add(pos.asLong());
+		city.removeBlock(pos, false);
+		return true;
+	}
+
+	/** The yellow sticker on a bin of the wrong fraction, by a player on the crew or by the crew itself: true when it was one. */
+	static boolean sticker(ServerLevel city, BlockPos pos) {
+		Data d = data(city);
+		String colour = expected(d, pos.asLong()), n = name(city, pos);
+		if (colour == null || !n.startsWith("mastello_") || n.startsWith("mastello_adesivo") || n.equals("mastello_" + colour)) {
+			return false;
+		}
+		Block stuck = it.trapanimafia.arredi.ArrediInterni.all().get("mastello_adesivo_" + n.substring("mastello_".length()));
+		if (stuck == null) {
+			return false;
+		}
+		city.setBlock(pos, stuck.defaultBlockState(), Block.UPDATE_ALL);
+		COLLECTED.add(pos.asLong());
+		return true;
+	}
+
+	/** The half sermon of the crew chief at the door of who put out the wrong bin, for whoever is near. */
+	private static void sermon(ServerLevel city, BlockPos pos) {
+		Component line = Component.translatable("trapani_mafia.rifiuti.predica." + Math.floorMod(pos.asLong(), 3L)).withStyle(net.minecraft.ChatFormatting.GRAY,
+				net.minecraft.ChatFormatting.ITALIC);
+		for (ServerPlayer p : city.players()) {
+			if (p.blockPosition().distSqr(pos) < 18 * 18) {
+				p.sendSystemMessage(line);
+			}
+		}
 	}
 
 	/** The quarter of somebody at a place, by name (the calendar is by quarter). */
@@ -191,7 +267,7 @@ final class Rifiuti {
 				if (f == null || !RifiutiCalendario.standing(q, day, day, hour)) {
 					continue;
 				}
-				BlockPos at = place(city, r.home().doorX(), r.home().doorZ(), RifiutiCalendario.colour(f));
+				BlockPos at = place(city, r.home().doorX(), r.home().doorZ(), distratto(r.id(), day) ? wrong(f) : RifiutiCalendario.colour(f));
 				if (at != null) {
 					bins.add(at.asLong());
 					quarters.add(q);
@@ -254,13 +330,22 @@ final class Rifiuti {
 			if (RifiutiCalendario.collecting(q, d.out(), day, hour)) {
 				long bin = d.bins().get(k);
 				BlockPos pos = BlockPos.of(bin);
-				boolean there = city.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) == null
-						|| net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(city.getBlockState(pos).getBlock()).getPath().startsWith("mastello_");
-				if (there && !COLLECTED.contains(bin)) {
+				boolean loaded = city.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) != null;
+				String n = loaded ? name(city, pos) : "";
+				if ((!loaded || n.startsWith("mastello_") && !n.startsWith("mastello_adesivo")) && !COLLECTED.contains(bin)) {
 					due.add(bin);
 				}
 			} else if (!RifiutiCalendario.standing(q, d.out(), day, hour)) {
-				over.add(d.bins().get(k));
+				long bin = d.bins().get(k);
+				BlockPos pos = BlockPos.of(bin);
+				// a bin with the sticker: two times in three the neighbour takes it in now, else it stays out till the next evening
+				if (city.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) != null && name(city, pos).startsWith("mastello_adesivo")
+						&& Math.floorMod(it.trapanimafia.world.gen.CityHash.mix(bin ^ d.out()), 3L) == 0) {
+					keep.add(bin);
+					keepQ.add(q);
+					continue;
+				}
+				over.add(bin);
 				continue;
 			}
 			keep.add(d.bins().get(k));
@@ -386,13 +471,25 @@ final class Rifiuti {
 		if (g.next < g.stops.length && g.done >= g.stops[g.next]) {
 			g.truck.open(true);
 			g.paused = now + STOP;
+			city.playSound(null, g.truck.blockPosition(), VehiclesFeature.RETROMARCIA, SoundSource.NEUTRAL, 1.0f, 1.0f);
+			Data d = data(city);
 			for (long bin : g.bins.get(g.next)) {
 				BlockPos pos = BlockPos.of(bin);
-				COLLECTED.add(bin);
-				if (pos.distSqr(g.truck.blockPosition()) < (REACH + 4) * (REACH + 4)) {
-					clear(city, List.of(bin));
-					city.playSound(null, pos, SoundEvents.BARREL_CLOSE, SoundSource.BLOCKS, 0.9f, 0.7f);
+				if (pos.distSqr(g.truck.blockPosition()) >= (REACH + 4) * (REACH + 4) || COLLECTED.contains(bin)) {
+					COLLECTED.add(bin);
+					continue;
 				}
+				String colour = expected(d, bin), n = name(city, pos);
+				if (colour != null && n.startsWith("mastello_") && !n.equals("mastello_" + colour)) {
+					// the wrong bin: the crew leaves it with the sticker, and a word at the door
+					if (sticker(city, pos)) {
+						sermon(city, pos);
+					}
+					continue;
+				}
+				COLLECTED.add(bin);
+				clear(city, List.of(bin));
+				city.playSound(null, pos, SoundEvents.BARREL_CLOSE, SoundSource.BLOCKS, 0.9f, 0.7f);
 			}
 			g.next++;
 		}

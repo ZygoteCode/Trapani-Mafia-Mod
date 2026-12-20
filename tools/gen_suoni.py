@@ -324,6 +324,16 @@ def clacson_saluto_2():
     return room(at(0.6, (0, a)), 0.6, 0.12, 205)
 
 
+@sound("vehicles", group="retromarcia")
+def retromarcia_1():
+    """The reversing beeper of the collection truck at its stops (phase 19 [UL-3]): three short beeps of a small electronic buzzer, near-square, a
+    thousand and some cycles, a breath of street around them."""
+    t = time(0.16)
+    tone = np.sign(np.sin(2 * np.pi * 1180 * t)) * 0.55 + np.sin(2 * np.pi * 1180 * t) * 0.35
+    beep = band(soft(tone * 0.5, 0.004, 0.012), 700, 6000)
+    return room(at(1.5, (0, beep), (0.5, beep), (1.0, beep)), 1.5, 0.08, 241)
+
+
 @sound("world", group="treno_passa")
 def treno_passa_1():
     """A train that goes by: the engines that swell and fade, the beat of the wheels on the joints of the rails, two at a time."""

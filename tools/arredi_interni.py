@@ -450,6 +450,8 @@ PIECES = {
     "fiocco_rosa": dict(names=("Fiocco rosa", "Pink Birth Bow", "Ciocca rosa"), sound="wool", soft=True),
     "fiocco_azzurro": dict(names=("Fiocco azzurro", "Blue Birth Bow", "Ciocca celesti"), sound="wool", soft=True),
     "scatolone": dict(names=("Scatolone del trasloco", "Moving Box", "Scatuluni dô traslocu"), sound="wool", hard=0.4, shape=[2, 0, 2, 14, 10, 14]),
+    "mastello_adesivo": dict(names=("Mastello con l'adesivo giallo", "Bin with a Yellow Sticker", "Mastedda cu l'adesivu giallu"), paints=("mastello", ["marrone", "giallo", "azzurro", "verde", "grigio"]),
+                             sound="wool", hard=0.5),
     "sacco_nero": dict(names=("Sacco della spazzatura", "Rubbish Bag", "Saccu dâ munnizza"), sound="wool", hard=0.3, soft=True, shape=[4, 0, 4, 12, 10, 12]),
     "sacchi_neri": dict(names=("Sacchi della spazzatura", "Rubbish Bags", "Sacchi dâ munnizza"), sound="wool", hard=0.3, soft=True, shape=[1, 0, 1, 15, 10, 15]),
     "ingombranti": dict(names=("Ingombranti abbandonati", "Abandoned Bulky Waste", "Ngummranti abbannunati"), sound="wood", hard=0.8, shape=[1, 0, 2, 15, 15, 14]),

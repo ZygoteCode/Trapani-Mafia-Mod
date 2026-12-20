@@ -30,6 +30,8 @@ import java.util.Map;
 public final class VehiclesFeature implements ModInitializer {
 	/** The two taps of the horn of a car that greets the friends outside a bar (phase 11 [10]). */
 	public static final net.minecraft.sounds.SoundEvent CLACSON = it.trapanimafia.core.TrapaniSounds.register("clacson_saluto");
+	/** The reversing beeper of the collection truck at its stops (phase 19 [UL-3]). */
+	public static final net.minecraft.sounds.SoundEvent RETROMARCIA = it.trapanimafia.core.TrapaniSounds.register("retromarcia");
 	/** The engines, loops made by tools/gen_suoni.py (phase 16): the client plays them on the vehicles that run near the player. */
 	public static final net.minecraft.sounds.SoundEvent MOTORE_MOTORINO = it.trapanimafia.core.TrapaniSounds.register("motore_motorino"),
 			MOTORE_UTILITARIA = it.trapanimafia.core.TrapaniSounds.register("motore_utilitaria"), MOTORE_MOTOCARRO = it.trapanimafia.core.TrapaniSounds.register("motore_motocarro"),

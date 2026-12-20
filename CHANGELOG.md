@@ -7,6 +7,8 @@
 
 ### Trapani che funziona (fase 19)
 - **La raccolta differenziata porta a porta**: il calendario per quartiere con il promemoria delle 20, i mastelli dei cinque colori davanti ai portoni la sera, il compattatore verde fatto in Blockbench che all'alba (la sera nel centro storico) fa il giro sulle vie vere e li svuota con il sollevatore.
+- **L'operatore ecologico**: un turno di quattro ore all'alba sul compattatore, i mastelli svuotati a mano, l'adesivo giallo sui mastelli sbagliati dei vicini distratti con la «mezza predica» del capo squadra; paga a ore per grado, i guanti e poi la pettorina ad alta visibilità; il bip della retromarcia.
+- Corretto: il cuoppu di panelle e il caldo freddo non avevano il modello dell'icona (nell'inventario si sarebbe visto il riquadro viola e nero); `ModelliOggettiTest` controlla ora ogni oggetto.
 - **Il cumulo abusivo**: sacchi fuori giorno e ingombranti a un angolo della periferia, che crescono finché qualcuno non li segnala a un vigile o li porta via; il cartello della Municipale, i gabbiani, la squadra il giorno dopo.
 
 ### La vita di tutti i giorni (fase 16)

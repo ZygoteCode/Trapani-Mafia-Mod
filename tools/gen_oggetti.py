@@ -151,6 +151,24 @@ def cuoppu_panelle():
     return t
 
 
+@thing("piatto")
+def guanti_lavoro():
+    """The work gloves of the collection crew (phase 19 [UL-3]), the pair lying one on the other: grey knit, the palm dipped in black rubber, the orange cuff."""
+    t = Thing("guanti_lavoro", 3140, 64)
+    knit, rubber, band = plain("#B8BCC4"), plain("#2E3238"), plain("#E86A1A")
+    for g, (x, z, turn) in enumerate(((4.2, 4.6, -8), (7.4, 5.4, 12))):
+        y = g * 1.1
+        centre = (x + 2.2, y, z + 3)
+        t.box("palmo_%d" % g, (x, y, z + 2), (4.4, 1.1, 3.6), rubber, turn=(0, turn, 0, centre))
+        t.box("dorso_%d" % g, (x, y + 1.1, z + 2), (4.4, 0.3, 3.6), knit, turn=(0, turn, 0, centre))
+        for k in range(4):
+            t.box("dito_%d_%d" % (g, k), (x + 0.15 + k * 1.05, y + 0.1, z - 1.2 + (0.4 if k in (0, 3) else 0)), (0.9, 0.9, 3.4 - (0.4 if k in (0, 3) else 0)), knit,
+                  turn=(0, turn, 0, centre))
+        t.box("pollice_%d" % g, (x + 4.2, y + 0.1, z + 2.6), (1.6, 0.9, 0.9), knit, turn=(0, turn + 30, 0, centre))
+        t.box("polsino_%d" % g, (x - 0.1, y - 0.05, z + 5.6), (4.6, 1.3, 1.6), band, turn=(0, turn, 0, centre))
+    return t
+
+
 @thing("dritto")
 def caldo_freddo():
     """The caldo freddo (phase 16): in a glass cup, the sponge cake soaked pink at the bottom, the white ice cream, the hot chocolate poured over the top."""
