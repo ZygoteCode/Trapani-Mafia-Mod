@@ -84,6 +84,7 @@ public final class InvestigationFeature implements ModInitializer {
 		Decreto.register();
 		MissionsFeature.registerTicker(InvestigationService.MISSION, InvestigationService::tick);
 		Revisione.register();
+		Squadre.register();
 
 		// journalists get their first story soon after choosing the role; officers after their first shift
 		TrapaniEvents.ROLE_CHOSEN.register((player, role, faction) -> {

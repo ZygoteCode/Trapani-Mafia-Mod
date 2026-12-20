@@ -66,6 +66,11 @@ final class Decreto {
 		p.sendSystemMessage(Component.translatable("trapani_mafia.decreto.firmato", DAYS).withStyle(ChatFormatting.GOLD));
 	}
 
+	/** Whether the player carries a decree for the case that still holds on that day (the teams that listen ask for it, phase 13 [11]). */
+	static boolean holds(ServerPlayer p, String caseId, long day) {
+		return carried(p, caseId).map(issued -> valid(issued, day)).orElse(false);
+	}
+
 	/** The decree the player carries for a case: the day it was issued, if any. */
 	private static Optional<Long> carried(ServerPlayer p, String caseId) {
 		for (ItemStack s : p.getInventory().getNonEquipmentItems()) {

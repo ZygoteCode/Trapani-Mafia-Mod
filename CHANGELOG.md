@@ -13,6 +13,7 @@
 - **Minecraft in siciliano**: 7.108 testi del gioco base tradotti in due giri (blocchi, oggetti, opzioni, menu, tasti, progressi, creature, biomi, messaggi di morte, sottotitoli dei suoni, stendardi, regole del mondo, schermate di rete e dei pacchetti), con i segnaposto controllati; restano in italiano comandi, Realms e schermate di prova. `tools/esporta_siciliano.py` scrive anche il file per i revisori con le parole incerte segnate (resta in locale: ha accanto i testi di Mojang).
 
 ### Lo Stato contro le mafie (fase 13)
+- **Le squadre, con procedure e limiti**: catturandi, SCO, Nucleo investigativo, ROS, Cacciatori e GICO rispondono alle richieste delle forze dell'ordine solo nei loro limiti (ordinanza, decreto del GIP, metodo mafioso, giorno, nomi dei favoreggiatori), e quando agiscono il caso va avanti.
 - **Il falso collaboratore e la revisione**: una lettera dalla Casa circondariale apre un incarico: il fascicolo dal cancelliere, i due testimoni dell'alibi, l'istanza al PM e, due giorni dopo, l'assoluzione in revisione.
 - **Correzione**: la scelta dei tiri sbagliati nella partita di basket non si blocca più nel giorno il cui hash vale zero.
 - **Il programma di protezione completo**: la Commissione centrale approva il programma e chiede se la famiglia segue o resta (con conseguenze sul pranzo della domenica e una visita, solo parole, a chi resta); il referente del Servizio centrale tra i contatti; alla fine la revisione e la capitalizzazione per ricominciare.

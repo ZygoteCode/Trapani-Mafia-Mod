@@ -234,6 +234,29 @@ final class Latitanza implements DialogueOptions.Provider {
 		}
 	}
 
+	/** The register as it is now. */
+	static Data now() {
+		return now;
+	}
+
+	/** The street of a helper nobody knows yet, for the catturandi (phase 13 [11]); null when they are all known. */
+	static String streetOfUnknownHelper() {
+		for (String h : now.helpers()) {
+			if (now.known().contains(h)) {
+				continue;
+			}
+			try {
+				Resident helper = ResidentsFeature.resident(UUID.fromString(h));
+				if (helper != null && helper.home() != null && !helper.home().street().isEmpty()) {
+					return helper.home().street();
+				}
+			} catch (IllegalArgumentException ignored) {
+				// not a citizen
+			}
+		}
+		return null;
+	}
+
 	// ------------------------------------------------------------------ the neighbours notice
 
 	/** Whether a resident lives near a helper, and so may have seen what does not add up. */
