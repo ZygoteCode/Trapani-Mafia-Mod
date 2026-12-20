@@ -1,4 +1,4 @@
-# Pubblicazione su Modrinth e CurseForge (fase 18)
+# Pubblicazione su Modrinth e CurseForge (fase 33)
 
 Questa pagina prepara la pubblicazione: i testi, le categorie, i file e i controlli. **Caricare la mod è un passo del proprietario del progetto**, con i suoi account: niente viene pubblicato da solo, e il repository resta privato finché il proprietario non decide altrimenti (attenzione: alcuni progetti `.bbmodel` e uno studio contengono il percorso locale della cartella dell'utente, da pulire prima di rendere pubblico il codice).
 
@@ -28,4 +28,4 @@ Modrinth: Adventure, Social, Worldgen (la città), Game Mechanics; loader Fabric
 3. `ContenutiTest` e `NomiBloccatiTest`: nessun nome reale di capi, riti, armi o droghe nelle parole del gioco.
 4. `MigrazioniTest`: i salvataggi delle versioni precedenti si caricano.
 5. Il `CHANGELOG.md` della versione e le immagini della pagina (dalle anteprime in `reports/`).
-6. La prova su server dedicato (fase 18) richiede di accettare l'EULA di Minecraft: lo fa il proprietario, non il codice.
+6. La prova su server dedicato (fase 33) richiede di accettare l'EULA di Minecraft: lo fa il proprietario, non il codice.

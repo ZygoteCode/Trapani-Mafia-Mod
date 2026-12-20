@@ -2,7 +2,7 @@
 
 Stato a v0.10.0 (2026-12-14); la v0.11.0 è in corso. ✅ fatto e verificato · 🟡 parziale · ⏳ da fare.
 
-Le fasi 9-17 vengono dagli studi del 14 dicembre 2026 in [docs/studi](studi/): i numeri tra parentesi quadre rimandano alle idee numerate di ciascuno studio. Le fasi 19-32 vengono dai quattordici studi del 20 dicembre 2026 (strade e logistica, provincia viva, casa, commercio, chiese e Caritas, politica, terra e impresa, vigili del fuoco, ospedali e 118, forze armate, armi civili, droghe e dipendenze, Capodanno, vita di tutti i giorni): 719 idee numerate, da fare dopo le fasi in corso. La roadmap si segue per intero: le fasi aggiunte non sostituiscono nessuna voce precedente.
+Le fasi 9-17 vengono dagli studi del 14 dicembre 2026 in [docs/studi](studi/): i numeri tra parentesi quadre rimandano alle idee numerate di ciascuno studio. La qualità finale, prima fase 18, è ora l'ultima, la fase 33: il collaudo con l'autotest si fa alla fine di tutto. Le fasi 19-32 vengono dai quattordici studi del 20 dicembre 2026 (strade e logistica, provincia viva, casa, commercio, chiese e Caritas, politica, terra e impresa, vigili del fuoco, ospedali e 118, forze armate, armi civili, droghe e dipendenze, Capodanno, vita di tutti i giorni): 719 idee numerate, da fare dopo le fasi in corso. La roadmap si segue per intero: le fasi aggiunte non sostituiscono nessuna voce precedente.
 
 ## Fase 0 — Analisi e base tecnica ✅
 Napulicraft analizzato (architettura, API 26.4), versioni verificate (MC 26.4, Loader 0.20.1, Loom 1.19.7, Fabric API 0.169.4+26.4, Gradle 9.8.2, Java 25 via toolchain), progetto a feature, test JUnit, autotest client. ⏳ server dedicato (serve accettazione EULA da parte del proprietario).
@@ -319,10 +319,6 @@ Le persone parlano siciliano; i documenti ufficiali restano in italiano.
 ⏳ Revisione del siciliano con parlanti trapanesi (interfaccia, messaggi nuovi, battute normalizzate); dopo, togliere «sperimintali» dal nome della lingua. L'esportazione dei testi per la revisione c'è (v0.11.0: `tools/esporta_siciliano.py` scrive `reports/revisione-siciliano.csv`, 3.986 righe tra interfaccia e battute, con italiano, inglese, certezza e una colonna per la correzione del revisore). ⏳ Siciliano anche per i testi del gioco base [NC-97, NC-98].
 ✅ Sottotitoli inglesi (v0.11.0): `sicilian.besideLanguage = "en_us"` mette l'inglese al posto dell'italiano accanto e sotto il siciliano, al passaggio del mouse, nel telefono e sugli oggetti, per chi non legge l'italiano. I messaggi scritti con il sottotitolo italiano fisso restano in italiano.
 ✅ Le controparti del registro dei movimenti (Fondo antiusura, Polizia Municipale, parti civili, Casa circondariale) sono chiavi tradotte da chi legge, nel portafoglio e nel diario; «Negozio» nell'app Comune e sulla mappa del telefono pure (v0.11.0). I nomi propri (la Gazzetta della Falce, il Cous Cous Fest, il taxi) restano come sono.
-
-## Fase 18 — Qualità finale 🟡
-✅ test unitari e d'integrazione, report.
-✅ Migrazioni tra versioni (v0.11.0: `MigrazioniTest` controlla che i campi obbligatori dei dati salvati dei giocatori e del mondo siano solo quelli delle prime versioni, così i salvataggi vecchi si caricano). ✅ Accessibilità (fase 16: effetti ridotti, inglese o italiano accanto al siciliano). 🟡 Packaging per Modrinth/CurseForge: testi, categorie, file e controlli pronti in [PUBBLICAZIONE.md](PUBBLICAZIONE.md); il caricamento lo fa il proprietario con i suoi account. 🟡 Revisione del siciliano con parlanti trapanesi: il foglio da compilare c'è (fase 17). ⏳ Server dedicato e multiplayer reale, test di carico: servono l'EULA di Minecraft accettata dal proprietario.
 
 ## Fase 19 — Trapani che funziona: strade, servizi, logistica ⏳ (richiesta del 20 dicembre 2026; da [studi/URBANISTICA_LOGISTICA.md](studi/URBANISTICA_LOGISTICA.md) [UL])
 Le cose di tutti i giorni che fanno una città vera: il camion dei rifiuti, l'acqua a turni, il furgone in doppia fila, il pacco che non trova nessuno, il cantiere che chiude mezza via, la ZTL del centro. Ditte, corrieri e mezzi sono inventati e senza marchi; le istituzioni hanno il loro nome vero e le persone sono inventate; i disservizi non hanno colpevoli con nome. Ogni voce ha una classe pura con il suo test; i dati reali ancora «da verificare» (calendari, tariffe, orari) restano di fantasia dichiarata.
@@ -710,3 +706,8 @@ Un modulo con interruttori (`armi.*`, spento nella build pubblica e nella modali
 
 **Notizie e satira**
 ⏳ Recensioni online, chat di quartiere, edicola, cronista della TV, lunario, cartoline, granita [AD-26, 27, 66, 67, 83, 84, 85].
+
+## Fase 33 — Qualità finale e collaudo 🟡 (era la fase 18: il controllo qualità con l'autotest si fa alla fine di tutto, dopo la fase 32)
+✅ test unitari e d'integrazione, report.
+✅ Migrazioni tra versioni (v0.11.0: `MigrazioniTest` controlla che i campi obbligatori dei dati salvati dei giocatori e del mondo siano solo quelli delle prime versioni, così i salvataggi vecchi si caricano). ✅ Accessibilità (fase 16: effetti ridotti, inglese o italiano accanto al siciliano). 🟡 Packaging per Modrinth/CurseForge: testi, categorie, file e controlli pronti in [PUBBLICAZIONE.md](PUBBLICAZIONE.md); il caricamento lo fa il proprietario con i suoi account. 🟡 Revisione del siciliano con parlanti trapanesi: il foglio da compilare c'è (fase 17). ⏳ Server dedicato e multiplayer reale, test di carico: servono l'EULA di Minecraft accettata dal proprietario.
+⏳ Collaudo finale, quando tutte le altre fasi sono fatte: l'autotest nel gioco su ogni fase, la batteria completa dei test, le anteprime confrontate con le foto, il server dedicato con la prova di carico (serve l'EULA di Minecraft, che accetta il proprietario) e i report di rilascio.

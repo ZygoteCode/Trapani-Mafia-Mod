@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **La qualità finale va in fondo**: quella che era la fase 18 è ora la fase 33, l'ultima della roadmap; il collaudo con l'autotest nel gioco, la batteria completa e il server dedicato si fanno dopo tutte le altre fasi.
 - **Le terre della cooperativa**: chi chiede a un socio diventa socio lavoratore di «Terra Ritrovata». La mattina dei giorni feriali, dalle 7 alle 12:30, si lavora nell'uliveto confiscato con i soci, con il lavoro della stagione (potatura, orto, mietitura, vendemmia, olive), le cassette e il tavolo con l'acqua; a fine turno la paga sociale di € 35, uguale per tutti, va sul conto. Chi sta con un'organizzazione non è preso.
 - **Il cartellino in vetrina**: chi ha una bottega scrive con `/trapani vetrina <testo>` il cartellino a penna attaccato al vetro («Pane caldo alle sette», «Chiuso per lutto»), fino a quaranta lettere, visto da chi si ferma a guardare.
 - **Quattordici studi nuovi e le fasi 19-32 della roadmap** (719 idee numerate, con le fonti): strade, servizi, logistica e corrieri; la provincia viva; casa, condominio e agenzie immobiliari; commercio, orari e botteghe; chiese, clero e Caritas; politica locale ed elezioni; terra, orto e impresa; i Vigili del fuoco; ospedali, 118 ed elisoccorso; forze armate, servizio militare e servizio civile; armi civili, licenze e caccia regolata; droghe e dipendenze; la notte di San Silvestro; la vita di tutti i giorni. Ogni studio ha le domande per il proprietario e i punti «da verificare».
