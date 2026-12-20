@@ -104,6 +104,16 @@ public final class CivicFeature implements ModInitializer {
 	/** Residents volunteering now, by confiscation id. */
 	static final Map<Integer, List<UUID>> ON_DUTY = new HashMap<>();
 
+	/** Whether some property given back to the town is open with one of these uses. */
+	public static boolean opened(net.minecraft.server.MinecraftServer server, java.util.Collection<String> uses) {
+		return data(server).confiscations().stream().anyMatch(c -> c.assigned() && uses.contains(c.use()));
+	}
+
+	/** The uses of a confiscated property that are a service for the young. */
+	public static List<String> youthServices() {
+		return Giovani.SERVICES;
+	}
+
 	/** The social uses a call for projects can choose among. */
 	public static final List<String> CALL_USES = List.of("doposcuola", "biblioteca", "centro_giovanile", "centro_anziani", "antiracket", "cooperativa", "presidio", "palestra", "campetto");
 

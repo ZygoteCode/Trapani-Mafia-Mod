@@ -31,6 +31,7 @@ public final class UsiFeature implements ModInitializer {
 		Mobili.register();
 		Vetrine.register();
 		Salina.register();
+		Sogni.register();
 		Usi.register();
 		DialogueOptions.register(new Guantiera());
 		ServerTickEvents.END_SERVER_TICK.register(Tavolino::tick);

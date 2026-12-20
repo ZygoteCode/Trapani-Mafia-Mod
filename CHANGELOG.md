@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **I sogni che si avverano**: sette dei dodici sogni dei cittadini si realizzano con l'aiuto del giocatore e con lo stato vero della città (la laurea, il locale pulito alla Marina, il campetto, il nipote lontano dalla strada, la bottega senza pizzo, la vara con i nipoti, le storie in un libro).
 - **Ritardi, sciopero e partenze**: ogni corsa degli autobus ha il suo ritardo (più con lo scirocco) e nel giorno di sciopero passano solo le corse delle fasce garantite, anche alle paline; l'app «Partenze» dà gli autobus della fermata più vicina con il ritardo, i treni e gli aliscafi.
 - **La musica della città e l'autoradio**: cinque brani originali composti e suonati da zero (tarantella, marina, notte, inseguimento, sigla) che seguono quello che succede; in macchina il tasto R accende Radio Tramontana, con le battute del conduttore, poi il tuo disco, poi spegne.
 - **Scelte rapide nelle finestre di Minecraft**: le offerte tra giocatori, lo scambio dei numeri e il prestito del Fondo antiusura si accettano dalla finestra dei dialoghi vanilla, con pulsanti che valgono una volta sola e solo per chi li riceve.

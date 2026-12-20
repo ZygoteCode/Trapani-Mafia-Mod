@@ -106,3 +106,7 @@ A un mastro al lavoro si chiede «Mi prende a bottega, mastro?»: il giocatore d
 
 Durante il turno, ogni gesto del mestiere — usare uno degli arredi elencati nel catalogo alla voce `gesti` (per il fornaio il banco e gli scaffali del pane, la madia, il forno; per il barista la macchina a leva, il macinadosatore, il bancone; per il pescivendolo il banco, le cassette, la bilancia…) a meno di quattordici blocchi dalla bottega — vale sei minuti di turno, al massimo uno ogni due secondi: chi lavora con le mani finisce prima.
 
+## I sogni che si avverano (v0.11.0, fase 16)
+
+Il sogno che un cittadino racconta (`dialogue.Sogni`) si può aiutare dove è nelle mani del giocatore (`usi.Sogni`): sette dei dodici. La laurea restando a Trapani: il giocatore paga libri e tasse (€ 150) e dopo quattro giorni il cittadino dice com'è andata. Il locale alla Marina: una mano per aprirlo (€ 400), aperto pulito dopo sei giorni. Il campetto del quartiere e il nipote lontano da certa gente: quando un bene confiscato è aperto per i ragazzi (scuola calcio, doposcuola, centro giovanile, palestra). La bottega senza dare niente a nessuno: quando il comitato antiracket ha almeno cinque botteghe. La vara con i nipoti: nella Settimana Santa. La memoria del quartiere: un libro scritto, in mano. Quando il sogno si avvera: +15 di simpatia, +2 di stima della città e un messaggio sul telefono; per gli altri sogni (la Granata in serie B, il figlio che torna dal Nord, la casa sul mare...) il cittadino è contento di essere ascoltato. Prove: `SogniTest`.
+

@@ -14,15 +14,15 @@ import java.util.List;
  * Personal goals (phase 16 [NC-29]): who likes the player enough tells what they hope for, always the same thing, their own: a shop of their own, the
  * grandson out of the wrong company, the son back from the North, the Granata up a division, the corner pitch given back to the children.
  */
-final class Sogni implements DialogueOptions.Provider {
-	static final int DREAMS = 12, AFFINITY = 15;
+public final class Sogni implements DialogueOptions.Provider {
+	public static final int DREAMS = 12, AFFINITY = 15;
 
 	static void register() {
 		DialogueOptions.register(new Sogni());
 	}
 
 	/** The dream of a resident: one of the list, from their hash, the young and the old dreaming different things. */
-	static int dream(Resident r) {
+	public static int dream(Resident r) {
 		int age = r.identity().age();
 		long h = CityHash.mix(r.id().getMostSignificantBits() ^ 0x5096A1L);
 		int base = age < 30 ? 0 : age < 60 ? 4 : 8;
