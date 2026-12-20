@@ -76,6 +76,11 @@ public final class EventsFeature implements ModInitializer {
 			TrapaniIds.id("furgone_traslochi"), EntityType.Builder.<it.trapanimafia.events.traslochi.FurgoneEntity>of(it.trapanimafia.events.traslochi.FurgoneEntity::new, net.minecraft.world.entity.MobCategory.MISC)
 					.noLootTable().noSave().noSummon().fireImmune().sized(2.2f, 2.6f).clientTrackingRange(10).updateInterval(1)
 					.build(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, TrapaniIds.id("furgone_traslochi"))));
+	/** The van of a courier (phase 19 [UL-9]). */
+	public static final EntityType<it.trapanimafia.events.corrieri.CorriereEntity> CORRIERE = net.minecraft.core.Registry.register(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE,
+			TrapaniIds.id("furgone_corriere"), EntityType.Builder.<it.trapanimafia.events.corrieri.CorriereEntity>of(it.trapanimafia.events.corrieri.CorriereEntity::new, net.minecraft.world.entity.MobCategory.MISC)
+					.noLootTable().noSave().noSummon().fireImmune().sized(2.2f, 2.5f).clientTrackingRange(10).updateInterval(1)
+					.build(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, TrapaniIds.id("furgone_corriere"))));
 	/** A vara in the streets, or a row of those who walk with it. */
 	public static final EntityType<VaraEntity> VARA = net.minecraft.core.Registry.register(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("vara"),
 			EntityType.Builder.<VaraEntity>of(VaraEntity::new, net.minecraft.world.entity.MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune().sized(2.2f, 4f).clientTrackingRange(8).updateInterval(1)
@@ -133,6 +138,7 @@ public final class EventsFeature implements ModInitializer {
 		Calore.register();
 		Ambulatorio.register();
 		Consegne.register();
+		it.trapanimafia.events.corrieri.Corrieri.register();
 		Prenotazioni.register();
 		Guasti.register();
 		Enigma.register();

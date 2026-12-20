@@ -1,0 +1,106 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/corrieri/armadietto_ritiri.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "1": "trapani_mafia:block/arredi/armadietto_tastiera",
+    "2": "trapani_mafia:block/arredi/armadietto_corpo",
+    "particle": "trapani_mafia:block/arredi/armadietto_celle"
+  },
+  "elements": [
+    {
+      "name": "tastiera",
+      "from": [
+        -2.8,
+        -3.0,
+        3.9
+      ],
+      "to": [
+        2.8,
+        6.0,
+        4.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "tetto",
+      "from": [
+        -16.0,
+        13.0,
+        3.4
+      ],
+      "to": [
+        16.0,
+        14.5,
+        13.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            1.5
+          ],
+          "texture": "#2"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            10.2,
+            1.5
+          ],
+          "texture": "#2"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            1.5
+          ],
+          "texture": "#2"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            10.2,
+            1.5
+          ],
+          "texture": "#2"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            10.2
+          ],
+          "texture": "#2"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            10.2
+          ],
+          "texture": "#2"
+        }
+      }
+    }
+  ]
+}

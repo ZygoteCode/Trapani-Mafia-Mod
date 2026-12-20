@@ -1,0 +1,36 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/corrieri/armadietto_ritiri.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/armadietto_celle",
+    "particle": "trapani_mafia:block/arredi/armadietto_celle"
+  },
+  "elements": [
+    {
+      "name": "celle_sinistra",
+      "from": [
+        1.5,
+        3.0,
+        4.6
+      ],
+      "to": [
+        12.5,
+        28.5,
+        5.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            11,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

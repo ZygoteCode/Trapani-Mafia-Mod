@@ -385,6 +385,32 @@ def martello_pneumatico_1():
     return room(at(2.6, (0, blows + hiss), (0.95, crack)), 2.6, 0.08, 284)
 
 
+@sound("events", group="citofono_corriere")
+def citofono_corriere_1():
+    """The intercom pressed by the courier (phase 19 [UL-9]): the buzz of the old apartment intercom, two pushes, the hum of the line between them."""
+    t = time(1.6)
+    out = np.zeros(len(t))
+    for start, length in ((0.0, 0.45), (0.7, 0.6)):
+        n = int(RATE * length)
+        s = np.arange(n) / RATE
+        buzz = np.sign(np.sin(2 * np.pi * 420 * s)) * 0.18 + np.sin(2 * np.pi * 840 * s) * 0.08
+        env = np.minimum(1, s / 0.01) * np.minimum(1, (length - s) / 0.02)
+        i = int(start * RATE)
+        out[i:i + n] += band(buzz, 300, 3000) * env
+    return room(out, 1.6, 0.04, 298)
+
+
+@sound("events", group="portellone_corriere")
+def portellone_corriere_1():
+    """The side door of the van sliding on its rail and shutting (phase 19 [UL-9]): the roll of the little wheels, then the deep clunk of the lock."""
+    t = time(1.4)
+    n = int(RATE * 0.7)
+    roll = band(noise(n, 299), 150, 1800) * np.linspace(0.15, 0.3, n)
+    m = int(RATE * 0.3)
+    clunk = (band(noise(m, 300), 50, 600) * 0.9 + np.sin(2 * np.pi * 90 * np.arange(m) / RATE) * 0.6) * np.exp(-np.linspace(0, 8, m))
+    return room(at(1.4, (0, roll), (0.7, clunk)), 1.4, 0.05, 301)
+
+
 @sound("vehicles", group="campanello_bici")
 def campanello_bici_1():
     """The bell of a bike (phase 19 [UL-25]): two quick rings of the little dome, the strike and the bright ringing that fades, a touch of rattle."""
