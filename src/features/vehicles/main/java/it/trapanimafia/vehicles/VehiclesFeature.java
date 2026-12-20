@@ -61,10 +61,22 @@ public final class VehiclesFeature implements ModInitializer {
 	public static final EntityType<AutobotteEntity> AUTOBOTTE = Registry.register(BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("autobotte"),
 			EntityType.Builder.<AutobotteEntity>of(AutobotteEntity::new, MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune().sized(2.2f, 2.8f)
 					.clientTrackingRange(10).updateInterval(1).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("autobotte"))));
+	/** The street sweeper of the cleaning at dawn (phase 19 [UL-34]). */
+	public static final EntityType<SpazzatriceEntity> SPAZZATRICE = Registry.register(BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("spazzatrice"),
+			EntityType.Builder.<SpazzatriceEntity>of(SpazzatriceEntity::new, MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune().sized(1.4f, 1.8f)
+					.clientTrackingRange(10).updateInterval(1).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("spazzatrice"))));
 	/** The truck of the electricians of the public lighting (phase 19 [UL-33]). */
 	public static final EntityType<CestelloEntity> CESTELLO = Registry.register(BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("cestello"),
 			EntityType.Builder.<CestelloEntity>of(CestelloEntity::new, MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune().sized(2.2f, 2.8f)
 					.clientTrackingRange(10).updateInterval(1).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("cestello"))));
+
+	/**
+	 * Tows a vehicle of a player to the municipal pound for a reason of the town (the cleaning of the street, phase 19 [UL-34]): its owner hears it from
+	 * the Polizia Municipale with the message of that reason and pays the removal at the pound. False when the pound is not known.
+	 */
+	public static boolean tow(VehicleEntity v, String street, String messageKey) {
+		return Rimozione.tow(v, street, messageKey);
+	}
 
 	public static EntityType<VehicleEntity> type(VehicleType kind) {
 		return TYPES.get(kind);

@@ -83,6 +83,23 @@ final class Rimozione {
 		return pound;
 	}
 
+	/** Tows a vehicle to the pound for a reason of the town, its owner told with the message of that reason (street, fee). */
+	static boolean tow(VehicleEntity v, String street, String messageKey) {
+		double[] at = pound();
+		if (at == null || v.owner() == null || TOWED.containsKey(v.getUUID()) || v.isVehicle()) {
+			return false;
+		}
+		ServerLevel city = (ServerLevel) v.level();
+		v.teleportTo(at[0] + 0.5, CityTerrain.standY(at[0], at[1]), at[1] + 0.5);
+		TOWED.put(v.getUUID(), FEE);
+		SEEN.remove(v.getUUID());
+		ServerPlayer owner = city.getServer().getPlayerList().getPlayer(v.owner());
+		if (owner != null) {
+			PhoneService.notify(owner, Component.translatable("trapani_mafia.controparte.polizia_municipale"), "vigili", Component.translatable(messageKey, street, Money.format(FEE)));
+		}
+		return true;
+	}
+
 	/** The owner gets on a towed vehicle: they pay the removal first. @return true if they may go */
 	static boolean release(VehicleEntity v, ServerPlayer p) {
 		Long fee = TOWED.get(v.getUUID());

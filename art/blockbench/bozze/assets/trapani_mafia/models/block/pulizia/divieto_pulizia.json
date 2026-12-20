@@ -1,0 +1,189 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "0": "trapani_mafia:block/arredi/palo_zincato",
+  "1": "trapani_mafia:block/arredi/divieto_tondo",
+  "2": "trapani_mafia:block/arredi/pannello_pulizia",
+  "3": "trapani_mafia:block/arredi/base_zavorra",
+  "particle": "trapani_mafia:block/arredi/palo_zincato"
+ },
+ "elements": [
+  {
+   "name": "base",
+   "from": [
+    3,
+    0,
+    3
+   ],
+   "to": [
+    13,
+    3,
+    13
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ],
+     "texture": "#3"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ],
+     "texture": "#3"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ],
+     "texture": "#3"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ],
+     "texture": "#3"
+    },
+    "up": {
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ],
+     "texture": "#3"
+    },
+    "down": {
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ],
+     "texture": "#3"
+    }
+   }
+  },
+  {
+   "name": "palo",
+   "from": [
+    7.4,
+    3,
+    7.4
+   ],
+   "to": [
+    8.6,
+    27,
+    8.6
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      1.2,
+      16.0
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      0.0,
+      1.2,
+      16.0
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      0.0,
+      1.2,
+      16.0
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      0.0,
+      1.2,
+      16.0
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      0.0,
+      0.0,
+      1.2,
+      1.2
+     ],
+     "texture": "#0"
+    }
+   }
+  },
+  {
+   "name": "tondo",
+   "from": [
+    3.5,
+    18,
+    7
+   ],
+   "to": [
+    12.5,
+    27,
+    7.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ],
+     "texture": "#1"
+    }
+   }
+  },
+  {
+   "name": "pannello",
+   "from": [
+    4,
+    11,
+    7
+   ],
+   "to": [
+    12,
+    17,
+    7.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ],
+     "texture": "#2"
+    }
+   }
+  }
+ ]
+}

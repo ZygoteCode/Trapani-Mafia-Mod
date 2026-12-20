@@ -350,6 +350,7 @@ public final class CivicFeature implements ModInitializer {
 		Acqua.register();
 		Autobotte.register();
 		Luci.register();
+		PuliziaStrade.register();
 		TrapaniEvents.CULPRIT_ARRESTED.register((officer, resident, faction, homeX, homeZ) -> {
 			if (faction != null && !faction.isEmpty()) {
 				seize(officer, faction, homeX, homeZ, false);

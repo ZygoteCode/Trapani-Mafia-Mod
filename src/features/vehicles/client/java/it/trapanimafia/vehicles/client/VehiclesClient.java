@@ -38,6 +38,9 @@ public final class VehiclesClient implements ClientModInitializer {
 		ModelLayerRegistry.registerModelLayer(CestelloRenderer.LAYER, CestelloModels::cestello);
 		EntityRendererProvider<it.trapanimafia.vehicles.CestelloEntity> cestello = CestelloRenderer::new;
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(VehiclesFeature.CESTELLO), cestello);
+		ModelLayerRegistry.registerModelLayer(SpazzatriceRenderer.LAYER, SpazzatriceModels::spazzatrice);
+		EntityRendererProvider<it.trapanimafia.vehicles.SpazzatriceEntity> spazzatrice = SpazzatriceRenderer::new;
+		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(VehiclesFeature.SPAZZATRICE), spazzatrice);
 		EntityRendererProvider<it.trapanimafia.vehicles.CarroAttrezziEntity> carro = CarroAttrezziRenderer::new;
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(VehiclesFeature.CARRO_ATTREZZI), carro);
 		for (VehicleType kind : VehicleType.values()) {

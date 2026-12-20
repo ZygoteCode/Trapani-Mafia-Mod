@@ -450,6 +450,8 @@ PIECES = {
     "fiocco_rosa": dict(names=("Fiocco rosa", "Pink Birth Bow", "Ciocca rosa"), sound="wool", soft=True),
     "fiocco_azzurro": dict(names=("Fiocco azzurro", "Blue Birth Bow", "Ciocca celesti"), sound="wool", soft=True),
     "scatolone": dict(names=("Scatolone del trasloco", "Moving Box", "Scatuluni dô traslocu"), sound="wool", hard=0.4, shape=[2, 0, 2, 14, 10, 14]),
+    "divieto_pulizia": dict(names=("Divieto di sosta per la pulizia delle strade", "Street Cleaning No-Parking Sign", "Divietu di posteggiu pâ pulizzìa dî strati"), parts=TALL,
+                            sound="metal", hard=1.0, shape=[3, 0, 3, 13, 27, 13]),
     "serbatoio_piccolo": dict(names=("Serbatoio da 500 litri", "500-Litre Water Tank", "Sirbatoiu di 500 litri"), sound="wood", hard=1.0, shape=[1, 0, 1, 15, 15, 15]),
     "serbatoio_medio": dict(names=("Serbatoio da 1000 litri", "1000-Litre Water Tank", "Sirbatoiu di 1000 litri"), parts=TALL, sound="wood", hard=1.2, shape=[0, 0, 0, 16, 25, 16]),
     "serbatoio_grande": dict(names=("Serbatoio da 2000 litri", "2000-Litre Water Tank", "Sirbatoiu di 2000 litri"), parts=LONG, sound="wood", hard=1.4, shape=[0, 0, 0, 32, 19, 16]),
