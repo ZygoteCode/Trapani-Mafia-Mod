@@ -162,6 +162,10 @@ public final class TrapaniConfig {
 		public boolean parkedCars = true;
 		/** At most this many parked cars around each player (the nearest spots first). */
 		public int parkedCarsPerPlayer = 48;
+		/** The vehicles of the players use fuel and are filled at the pumps (phase 19 [UL-21]). */
+		public boolean fuel = true;
+		/** How many times faster than in reality fuel goes: the calendar of the game is compressed. */
+		public double fuelFactor = 10;
 	}
 
 	public static final class Gameplay {

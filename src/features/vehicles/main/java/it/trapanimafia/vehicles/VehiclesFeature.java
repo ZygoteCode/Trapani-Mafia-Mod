@@ -57,6 +57,11 @@ public final class VehiclesFeature implements ModInitializer {
 	public static final EntityType<CompattatoreEntity> COMPATTATORE = Registry.register(BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("compattatore"),
 			EntityType.Builder.<CompattatoreEntity>of(CompattatoreEntity::new, MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune().sized(2.2f, 2.8f)
 					.clientTrackingRange(10).updateInterval(1).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("compattatore"))));
+	/** The can of five litres of petrol from the pump (phase 19 [UL-21]). */
+	public static final Item TANICA_BENZINA = TrapaniItems.register("tanica_benzina", Item::new, new Item.Properties().stacksTo(4));
+	/** The filling stations whose pumps are already in place (see Distributori). */
+	static final net.fabricmc.fabric.api.attachment.v1.AttachmentType<java.util.List<Long>> DISTRIBUTORI = net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry.create(
+			TrapaniIds.id("distributori"), b -> b.persistent(Distributori.PLACED));
 	/** The water tanker of the Protezione civile (phase 19 [UL-7]). */
 	public static final EntityType<AutobotteEntity> AUTOBOTTE = Registry.register(BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("autobotte"),
 			EntityType.Builder.<AutobotteEntity>of(AutobotteEntity::new, MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune().sized(2.2f, 2.8f)
@@ -88,6 +93,7 @@ public final class VehiclesFeature implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		Distributori.register();
 		// the checkpoint and the helmet (phase 16): they look at who drives, so they live with the vehicles
 		PostoDiBlocco.register();
 		Casco.register();

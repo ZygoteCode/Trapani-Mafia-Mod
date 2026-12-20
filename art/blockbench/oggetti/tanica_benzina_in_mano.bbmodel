@@ -1,0 +1,478 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "tanica_benzina_in_mano",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "1dc97953-75f3-4f44-89b8-305e85c75f6e",
+			"name": "corpo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				5,
+				0,
+				6
+			],
+			"to": [
+				11,
+				9,
+				10
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						6,
+						9
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						12,
+						0,
+						16,
+						9
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						6,
+						0,
+						12,
+						9
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						16,
+						0,
+						20,
+						9
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						9,
+						6,
+						13
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						6,
+						9,
+						12,
+						13
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "8f70f566-8e22-4347-a521-e6584494b261",
+			"name": "maniglia",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				6.5,
+				10.2,
+				7.5
+			],
+			"to": [
+				9.5,
+				11.1,
+				8.5
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						13,
+						3,
+						13.9
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						6,
+						13,
+						7,
+						13.9
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						3,
+						13,
+						6,
+						13.9
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						7,
+						13,
+						8,
+						13.9
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						8,
+						13,
+						11,
+						14
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						11,
+						13,
+						14,
+						14
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "c8a448d2-eb43-4a62-b988-89457244783e",
+			"name": "maniglia_dietro",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				6,
+				9,
+				7.5
+			],
+			"to": [
+				6.8,
+				11.1,
+				8.5
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						9,
+						12.8,
+						11.1
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						14,
+						9,
+						15,
+						11.1
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						13,
+						9,
+						13.8,
+						11.1
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						15,
+						9,
+						16,
+						11.1
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						14,
+						13,
+						14.8,
+						14
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						15,
+						13,
+						15.8,
+						14
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "81982407-966e-4a66-b8fc-6bb9c0ec5164",
+			"name": "maniglia_davanti",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				9.2,
+				9,
+				7.5
+			],
+			"to": [
+				10,
+				11.1,
+				8.5
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						16,
+						9,
+						16.8,
+						11.1
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						18,
+						9,
+						19,
+						11.1
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						17,
+						9,
+						17.8,
+						11.1
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						19,
+						9,
+						20,
+						11.1
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						16,
+						13,
+						16.8,
+						14
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						17,
+						13,
+						17.8,
+						14
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "913403b7-bbc5-4746-b64b-af330d834897",
+			"name": "tappo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 4,
+			"type": "cube",
+			"from": [
+				10.4,
+				9,
+				6.6
+			],
+			"to": [
+				11.8,
+				10.3,
+				8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						20,
+						9,
+						21.4,
+						10.3
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						24,
+						9,
+						25.4,
+						10.3
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						22,
+						9,
+						23.4,
+						10.3
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						26,
+						9,
+						27.4,
+						10.3
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						28,
+						9,
+						29.4,
+						10.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						30,
+						9,
+						31.4,
+						10.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"1dc97953-75f3-4f44-89b8-305e85c75f6e",
+		"8f70f566-8e22-4347-a521-e6584494b261",
+		"c8a448d2-eb43-4a62-b988-89457244783e",
+		"81982407-966e-4a66-b8fc-6bb9c0ec5164",
+		"913403b7-bbc5-4746-b64b-af330d834897"
+	],
+	"textures": [
+		{
+			"uuid": "ec7476e6-04da-414e-8c5a-29b6ab8b0948",
+			"name": "tanica_benzina_in_mano.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACk0lEQVR4nO2XP28TQRDF38yd//NHkehTBSSktDR01LT0fAu+UT5I0iIhIUFAUEABHYoEcWyf73bQm90Fd5TRoflZ8p731pLf2zdza7k4fWSdGaYi4NiKwGDYJUOXElQEExFsU0IjAgHw7qbDyWLi3+H8RAWX6z0er6Z4/v4zl4yG9iYlv+CvTmaACHrL11YW9WaYq2Iw8+vK3swN4uvv6nGhyjfAd5e7T+EtzThYRHO6ItbKZ6aCo5Tvc94OzBkLSqFTVY9yjj+wNXMjKJJzLtwTkU1gErqU00DjakJ2IzSgbYqgOhLWNktBOAI+T4Esl1rgA7JBNIqlYCUJY0Nr3L0H0JGSgqEI5zzN2bDZibhYjjSJ92pP8FIoho0JrbVL4RRMgVVGrXfuLEXzM5Nw2ABrL2AJjU8+oGxuqQgi3gSLWD1ohlznYzIvDaaiPimqUYdPiLGgK1X/8XMR392aBG90pfGx9heqpenlxFRzqngcpGNMtItG0aq4IKbgftO4oLfrjYubsbunlBsjgAet4KgFroceTan76z7heKb42e/x7fypzaaKH1d7T8rdVYN+MKwWipttwr07LVQFF6+vMJsonr18c6uVo/Xxx91mrGnCuszVHW1qSZT7FJ7+nAtYMjn+rIDlvMEwGCatQiWvo3fD4I8cX8P7NGdIt18yLXe4Nj4t3Z8jBTHitclRrB+ZVfGrH9wczlMQT45LzeeBoyfno+qFbRVPQYn7bDn23PV6NqAh9X/Bi49fRiXwX8jZw2NjpLl7u1Sf58BCc+yZAAqnCR82uxx1AKfLOS43O5zMp/i07fDq6/f/ypggCIIgCIIgCIIgCIIgCIIgCIIgCIIgCIIgCIIgCIIgCIIgCIIAI+U383BSVOCBqiMAAAAASUVORK5CYII=",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/tanica_benzina_in_mano.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

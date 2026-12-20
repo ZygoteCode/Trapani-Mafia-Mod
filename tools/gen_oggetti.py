@@ -152,6 +152,20 @@ def cuoppu_panelle():
 
 
 @thing("appeso")
+def tanica_benzina():
+    """The can of petrol from the pump (phase 19 [UL-21]), carried by its handle: red steel with the stamped ribs, the yellow spout cap."""
+    t = Thing("tanica_benzina", 3142, 64)
+    steel = lambda side, i, j, w, h: shade(hexc("#962220") if side in ("right", "left") and i % 3 == 1 else hexc("#BE2C26"), SIDES.get(side, 1.0))  # noqa: E731
+    t.box("corpo", (5, 0, 6), (6, 9, 4), steel)
+    grip = plain("#A8261F")
+    t.box("maniglia", (6.5, 10.2, 7.5), (3, 0.9, 1), grip)
+    t.box("maniglia_dietro", (6, 9, 7.5), (0.8, 2.1, 1), grip)
+    t.box("maniglia_davanti", (9.2, 9, 7.5), (0.8, 2.1, 1), grip)
+    t.box("tappo", (10.4, 9, 6.6), (1.4, 1.3, 1.4), plain("#E8C43C"))
+    return t
+
+
+@thing("appeso")
 def tanica_acqua():
     """The jerrycan full of water from the tanker (phase 19 [UL-7]), carried by its handle: white plastic, the water seen through it, the blue cap."""
     t = Thing("tanica_acqua", 3141, 64)

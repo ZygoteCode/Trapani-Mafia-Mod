@@ -237,9 +237,36 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 
 	// ------------------------------------------------------------------ persistence
 
+	/** The litres in the tank of a vehicle of a player; below zero not known yet, full at the first use (phase 19 [UL-21]). */
+	private float fuel = -1;
+	private boolean warnedReserve;
+	private java.util.UUID lastRider;
+
+	/** The litres in the tank. */
+	public float fuel() {
+		return fuel < 0 ? Carburante.capacity(kind) : fuel;
+	}
+
+	/** How many litres the tank holds. */
+	public float tank() {
+		return Carburante.capacity(kind);
+	}
+
+	/** Some litres into the tank, never more than it holds. */
+	public void refuel(float litres) {
+		fuel = Math.min(tank(), fuel() + litres);
+		warnedReserve = false;
+	}
+
+	/** Whether the fuel of this vehicle is the player's business: theirs, not a bus or a taxi, with fuel on in the configuration. */
+	private boolean fuelled() {
+		return it.trapanimafia.core.TrapaniConfig.get().vehicles.fuel && owner != null && Carburante.counts(kind) && !isTaxi();
+	}
+
 	@Override
 	protected void addAdditionalSaveData(ValueOutput out) {
 		super.addAdditionalSaveData(out);
+		out.putFloat("carburante", fuel);
 		out.putInt("color", color());
 		out.putInt("stato", condition());
 		if (triangle != null) {
@@ -254,6 +281,7 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 	protected void readAdditionalSaveData(ValueInput in) {
 		super.readAdditionalSaveData(in);
 		setColor(in.getIntOr("color", 0));
+		fuel = in.getFloatOr("carburante", -1f);
 		entityData.set(CONDITION, Math.clamp(in.getIntOr("stato", 100), 0, 100));
 		long t = in.getLongOr("triangolo", Long.MIN_VALUE);
 		triangle = t == Long.MIN_VALUE ? null : net.minecraft.core.BlockPos.of(t);
@@ -519,6 +547,28 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 		if (Danni.stalls(state, tickCount, getId())) {
 			stalledUntil = tickCount + 40;
 			player.sendOverlayMessage(Component.translatable("trapani_mafia.danni.spento"));
+		}
+		if (fuelled()) {
+			// the tank: what one has on getting in, the reserve, and dry (phase 19 [UL-21])
+			double factor = it.trapanimafia.core.TrapaniConfig.get().vehicles.fuelFactor;
+			if (!player.getUUID().equals(lastRider)) {
+				lastRider = player.getUUID();
+				player.sendOverlayMessage(Component.translatable("trapani_mafia.carburante.livello", String.format(java.util.Locale.ROOT, "%.1f", fuel()),
+						(int) Math.round(Carburante.range(kind, fuel(), factor))));
+			}
+			if (Math.abs(speed) > 0.01f) {
+				fuel = (float) Math.max(0, fuel() - Math.abs(speed) * Carburante.perBlock(kind, factor));
+				if (!warnedReserve && Carburante.reserve(kind, fuel)) {
+					warnedReserve = true;
+					player.sendOverlayMessage(Component.translatable("trapani_mafia.carburante.riserva", String.format(java.util.Locale.ROOT, "%.1f", fuel)));
+				}
+			}
+			if (fuel() <= 0) {
+				forward = 0;
+				if (tickCount % 60 == 0) {
+					player.sendOverlayMessage(Component.translatable("trapani_mafia.carburante.secco"));
+				}
+			}
 		}
 		if (state <= 0 || tickCount < stalledUntil) {
 			forward = 0; // broken down, or the engine has stalled: it only rolls to a stop

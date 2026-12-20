@@ -809,13 +809,32 @@ def tanica_acqua():
     return s
 
 
+def tanica_benzina():
+    """The can of petrol (phase 19 [UL-21]): red steel, the three stamped ribs, the handle on top, the yellow spout cap."""
+    s = Sprite(97)
+    red, dark, cap = (190, 44, 38), (150, 32, 28), (232, 196, 60)
+    for y in range(5, 15):
+        for x in range(3, 13):
+            s.px(x, y, mul(red, 1.0 - 0.07 * (x == 12) + 0.05 * (x == 3)))
+    for y in range(6, 14):
+        for x in (5, 8, 11):
+            s.px(x, y, dark)
+    for x in range(5, 11):
+        s.px(x, 2, mul(red, 0.9))
+    for y in (3, 4):
+        s.px(5, y, mul(red, 0.9)); s.px(10, y, mul(red, 0.9))
+    s.rect(11, 3, 12, 4, cap)
+    s.outline((60, 20, 18))
+    return s
+
+
 ITEMS = {
     "civic": {"guanti_lavoro": guanti_lavoro, "tanica_acqua": tanica_acqua},
     "investigation": {"fotocamera": fotocamera, "foto": foto},
     "phone": {"telefono": telefono},
     "missions": {"pizzino": pizzino, "pacco": pacco},
     "vehicles": {"chiavi_motorino": chiavi((200, 54, 46)), "chiavi_utilitaria": chiavi((46, 95, 168)),
-                 "chiavi_motocarro": chiavi((78, 138, 74))},
+                 "chiavi_motocarro": chiavi((78, 138, 74)), "tanica_benzina": tanica_benzina},
     "food": {
         "arancina": arancina, "pane_cunzato": pane_cunzato, "cannolo": cannolo, "cassatella": cassatella,
         "granita_mandorla": lambda: granita((236, 230, 214), (248, 244, 232)),
