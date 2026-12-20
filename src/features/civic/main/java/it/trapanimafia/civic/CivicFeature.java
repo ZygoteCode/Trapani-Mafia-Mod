@@ -58,6 +58,10 @@ public final class CivicFeature implements ModInitializer {
 	/** The register of the committee of free trade (see {@link Committee}). */
 	/** The bins of the collection in the street (see Rifiuti). */
 	static final AttachmentType<Rifiuti.Data> RIFIUTI = AttachmentRegistry.create(TrapaniIds.id("rifiuti"), b -> b.persistent(Rifiuti.Data.CODEC));
+	/** The tanks of the family homes of the players (see Acqua). */
+	static final AttachmentType<Acqua.Data> ACQUA = AttachmentRegistry.create(TrapaniIds.id("acqua"), b -> b.persistent(Acqua.Data.CODEC));
+	/** The whistle of the air in the pipes of a dry tap. */
+	static final net.minecraft.sounds.SoundEvent FISCHIO_TUBI = it.trapanimafia.core.TrapaniSounds.register("fischio_tubi");
 	/** The numbered work gloves of the collection crew (see OperatoreEcologico). */
 	static final net.minecraft.world.item.Item GUANTI_LAVORO = it.trapanimafia.core.TrapaniItems.register("guanti_lavoro", net.minecraft.world.item.Item::new,
 			new net.minecraft.world.item.Item.Properties().stacksTo(1));
@@ -336,6 +340,7 @@ public final class CivicFeature implements ModInitializer {
 		Rifiuti.register();
 		Cumuli.register();
 		OperatoreEcologico.register();
+		Acqua.register();
 		TrapaniEvents.CULPRIT_ARRESTED.register((officer, resident, faction, homeX, homeZ) -> {
 			if (faction != null && !faction.isEmpty()) {
 				seize(officer, faction, homeX, homeZ, false);

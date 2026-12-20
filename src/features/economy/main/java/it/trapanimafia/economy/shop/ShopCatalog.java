@@ -62,7 +62,10 @@ public final class ShopCatalog {
 				new Offer("trapani_mafia:coppola", 3500, 6), new Offer("trapani_mafia:ventaglio", 900, 10)));
 		OFFERS.put(PoiKind.SHOES, List.of(new Offer("minecraft:leather_boots", 5500, 12)));
 		OFFERS.put(PoiKind.HARDWARE, List.of(new Offer("minecraft:bucket", 900, 12), new Offer("minecraft:lantern", 1800, 10), new Offer("minecraft:shears", 1200, 8),
-				new Offer("minecraft:flower_pot", 400, 20), new Offer("minecraft:ladder", 1500, 12)));
+				new Offer("minecraft:flower_pot", 400, 20), new Offer("minecraft:ladder", 1500, 12),
+				// the tanks and the autoclave of the water by turns (phase 19 [UL-6]): indicative prices
+				new Offer("trapani_mafia:serbatoio_piccolo", 9000, 3), new Offer("trapani_mafia:serbatoio_medio", 18000, 2), new Offer("trapani_mafia:serbatoio_grande", 32000, 1),
+				new Offer("trapani_mafia:autoclave", 26000, 1)));
 		OFFERS.put(PoiKind.GIFT, List.of(new Offer("trapani_mafia:pupo", 2500, 8), new Offer("trapani_mafia:strummula", 600, 12), new Offer("trapani_mafia:coffa", 2200, 6),
 				new Offer("trapani_mafia:sale_trapani", 350, 24), new Offer("trapani_mafia:ciondolo_corallo", 4800, 6)));
 		// the camera of journalists, investigators and tourists (phase 16)

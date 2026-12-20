@@ -334,6 +334,16 @@ def retromarcia_1():
     return room(at(1.5, (0, beep), (0.5, beep), (1.0, beep)), 1.5, 0.08, 241)
 
 
+@sound("civic", group="fischio_tubi")
+def fischio_tubi_1():
+    """A dry tap (phase 19 [UL-5]): the air the pipes cough when the water is not there, a hiss that rises and breaks, two gulps, a last drip."""
+    hiss = band(noise(int(RATE * 1.1), 251), 900, 4200) * np.linspace(0.2, 1.0, int(RATE * 1.1)) ** 2 * 0.35
+    whistle = np.sin(2 * np.pi * np.cumsum(np.linspace(820, 1360, int(RATE * 0.9))) / RATE) * np.exp(-np.linspace(0, 3, int(RATE * 0.9))) * 0.18
+    gulp = band(noise(int(RATE * 0.09), 252), 120, 900) * np.hanning(int(RATE * 0.09)) * 0.7
+    drip = ring(time(0.25), (1650, 2300), (0.03, 0.02), (0.35, 0.15))
+    return room(at(1.9, (0, soft(hiss)), (0.15, soft(whistle)), (1.15, gulp), (1.35, gulp), (1.7, drip)), 1.9, 0.18, 253)
+
+
 @sound("world", group="treno_passa")
 def treno_passa_1():
     """A train that goes by: the engines that swell and fade, the beat of the wheels on the joints of the rails, two at a time."""

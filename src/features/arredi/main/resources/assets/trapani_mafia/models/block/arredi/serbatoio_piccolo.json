@@ -1,0 +1,497 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/acqua/serbatoio_piccolo.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/polietilene_blu",
+    "1": "trapani_mafia:block/arredi/polietilene_bianco",
+    "2": "trapani_mafia:block/arredi/zinco_tubi",
+    "particle": "trapani_mafia:block/arredi/polietilene_blu"
+  },
+  "elements": [
+    {
+      "name": "corpo_0",
+      "from": [
+        1.5,
+        0,
+        4.295
+      ],
+      "to": [
+        14.5,
+        13,
+        11.705
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            13,
+            13
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            7.41,
+            13
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            13,
+            13
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            7.41,
+            13
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            13,
+            7.41
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            13,
+            7.41
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "corpo_1",
+      "from": [
+        2.41,
+        0,
+        2.41
+      ],
+      "to": [
+        13.59,
+        13,
+        13.59
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            11.18,
+            13
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            11.18,
+            13
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            11.18,
+            13
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            11.18,
+            13
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            11.18,
+            11.18
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            11.18,
+            11.18
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "corpo_2",
+      "from": [
+        4.295,
+        0,
+        1.5
+      ],
+      "to": [
+        11.705,
+        13,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            7.41,
+            13
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            13,
+            13
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            7.41,
+            13
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            13,
+            13
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            7.41,
+            13
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            7.41,
+            13
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "coperchio_0",
+      "from": [
+        4,
+        13,
+        5.72
+      ],
+      "to": [
+        12,
+        14.4,
+        10.28
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            8,
+            1.4
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            4.56,
+            1.4
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            8,
+            1.4
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            4.56,
+            1.4
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            8,
+            4.56
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            8,
+            4.56
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "coperchio_1",
+      "from": [
+        4.56,
+        13,
+        4.56
+      ],
+      "to": [
+        11.44,
+        14.4,
+        11.44
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            6.88,
+            1.4
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            6.88,
+            1.4
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            6.88,
+            1.4
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            6.88,
+            1.4
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            6.88,
+            6.88
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            6.88,
+            6.88
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "coperchio_2",
+      "from": [
+        5.72,
+        13,
+        4
+      ],
+      "to": [
+        10.28,
+        14.4,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            4.56,
+            1.4
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1.4
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            4.56,
+            1.4
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            8,
+            1.4
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            4.56,
+            8
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4.56,
+            8
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "uscita",
+      "from": [
+        13.6,
+        1.5,
+        7.3
+      ],
+      "to": [
+        16,
+        2.9,
+        8.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2.4,
+            1.4
+          ],
+          "texture": "#2"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            1.4,
+            1.4
+          ],
+          "texture": "#2"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            2.4,
+            1.4
+          ],
+          "texture": "#2"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1.4,
+            1.4
+          ],
+          "texture": "#2"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2.4,
+            1.4
+          ],
+          "texture": "#2"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2.4,
+            1.4
+          ],
+          "texture": "#2"
+        }
+      }
+    }
+  ]
+}

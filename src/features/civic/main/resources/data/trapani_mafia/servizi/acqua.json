@@ -1,0 +1,27 @@
+{
+  "_nota": "L'acqua a turni (fase 19 [UL-5, UL-6, UL-8]). Di fantasia dichiarata, sul modello della crisi dell'autunno 2025, quando i quartieri andarono a turno: prima il centro storico, poi la città nuova. Il calendario del gioco è compresso (un ciclo di 28 giorni è un anno): la crisi viene ogni due cicli, a fine estate, e dura otto giorni (allerta, turni, rientro). Capacità dei serbatoi e consumi sono indicativi: circa 190 litri al giorno a persona, 120 quando si risparmia.",
+  "crisi": {
+    "ogni_cicli": 2,
+    "ciclo": 1,
+    "inizio": 18,
+    "allerta": 2,
+    "turni": 4,
+    "rientro": 2
+  },
+  "gruppi": {
+    "A": ["CENTRO", "SAN_PIETRO", "BORGO", "XITTA", "CAPPUCCINELLI", "LUNGOMARE"],
+    "B": ["ANNUNZIATA", "SANT_ALBERTO", "FONTANELLE_SUD", "FONTANELLE_MILO", "VILLA_ROSINA", "CONTRADE"]
+  },
+  "finestra": [6, 22],
+  "rientro": [5, 24],
+  "senza_serbatoio": 300,
+  "serbatoi": {
+    "serbatoio_tetto": 500,
+    "serbatoio_piccolo": 500,
+    "serbatoio_medio": 1000,
+    "serbatoio_grande": 2000
+  },
+  "consumo_ora": 8,
+  "consumo_crisi_ora": 5,
+  "riempimento_ora": 150
+}

@@ -51,6 +51,10 @@ final class Casa {
 	/** A glass of water, or a bottle to fill, or a bucket. */
 	private static boolean water(ServerPlayer p, ServerLevel level, BlockPos pos, BlockState state) {
 		ItemStack hand = p.getMainHandItem();
+		// the water by turns (phase 19 [UL-5]): out of the hours of the quarter, and with the tank of home empty, the tap coughs air
+		if (!it.trapanimafia.civic.Acqua.tap(p, level, pos, hand.is(Items.BUCKET))) {
+			return true;
+		}
 		boolean bottle = hand.is(Items.GLASS_BOTTLE);
 		if (bottle || hand.is(Items.BUCKET)) {
 			ItemStack full = bottle ? PotionContents.createItemStack(Items.POTION, Potions.WATER) : new ItemStack(Items.WATER_BUCKET);
