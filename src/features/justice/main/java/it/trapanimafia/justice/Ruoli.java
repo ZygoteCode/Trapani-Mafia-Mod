@@ -31,7 +31,6 @@ final class Ruoli {
 	static final List<String> POLIZIA = List.of("catturandi", "catturandi", "sco", "penitenziaria", "penitenziaria", "penitenziaria");
 	static final List<String> CARABINIERI = List.of("nucleo_investigativo", "nucleo_investigativo", "ros", "cacciatori", "cacciatori");
 	static final List<String> FINANZA = List.of("gico");
-	static final double SHIFT_FROM = 7, SHIFT_TO = 19;
 
 	private static Map<UUID, String> roles = Map.of();
 	private static Object rolesOf;
@@ -68,29 +67,28 @@ final class Ruoli {
 		assign(by.getOrDefault(Profession.POLIZIOTTO, List.of()), POLIZIA, out);
 		assign(by.getOrDefault(Profession.CARABINIERE, List.of()), CARABINIERI, out);
 		assign(by.getOrDefault(Profession.FINANZIERE, List.of()), FINANZA, out);
-		// clerks: who works in the offices nearest to the courthouse is a court clerk, who works in the Prefecture an official of it
+		// clerks: who works in the offices nearest to the courthouse is a court clerk; the Palazzo del Governo has no point of its own on the map, so the
+		// officials of the Prefecture are clerks of the offices nearest to it (Sedi), who go there in the hours of the office
 		CityRepository.Loaded city = CityRepository.get();
 		if (city != null) {
-			Poi court = null, prefecture = null;
+			Poi court = null;
 			for (Poi p : city.data().pois()) {
 				if (p.kind() == PoiKind.COURTHOUSE && court == null) {
 					court = p;
 				}
-				String name = p.name() < 0 ? "" : city.data().string(p.name()).toLowerCase(java.util.Locale.ROOT);
-				if (prefecture == null && name.contains("prefettura")) {
-					prefecture = p;
-				}
 			}
+			Sedi.Sede seat = Sedi.of("prefettura");
+			int[] prefecture = seat == null ? null : Sedi.where(city, seat);
 			List<Resident> clerks = new ArrayList<>(), officials = new ArrayList<>();
 			for (Resident r : by.getOrDefault(Profession.IMPIEGATO, List.of())) {
 				Poi work = poi(city, r.work().poiRef());
 				if (work == null) {
 					continue;
 				}
-				if (prefecture != null && work.osmRef() == prefecture.osmRef()) {
-					officials.add(r);
-				} else if (court != null && Math.hypot(work.blockX() - court.blockX(), work.blockZ() - court.blockZ()) < 120) {
+				if (court != null && Math.hypot(work.blockX() - court.blockX(), work.blockZ() - court.blockZ()) < 120) {
 					clerks.add(r);
+				} else if (seat != null && work.osmRef() == seat.branch() || prefecture != null && Math.hypot(work.blockX() - prefecture[0], work.blockZ() - prefecture[1]) < 400) {
+					officials.add(r);
 				}
 			}
 			assign(clerks, List.of("cancelliere", "cancelliere"), out);
@@ -146,12 +144,13 @@ final class Ruoli {
 		return prison;
 	}
 
-	/** The penitentiary officers work their shift at the Casa circondariale, not at the police station. */
+	/**
+	 * Who holds a role works at the real seat of their office (Sedi): the penitentiary officers their shift at the Casa circondariale, not at the police
+	 * station; the catturandi section and the SCO at the Questura, the Nucleo investigativo at the Comando provinciale of the Carabinieri, the GICO at that of
+	 * the Guardia di Finanza, the magistrates and the clerks at the Palazzo di Giustizia, the officials at the Palazzo del Governo.
+	 */
 	private static Programme.Duty duty(Resident r, long day, double hour) {
-		if (hour < SHIFT_FROM || hour >= SHIFT_TO || r.profession() != Profession.POLIZIOTTO || !"penitenziaria".equals(roles().get(r.id()))) {
-			return null;
-		}
-		Poi p = prison();
-		return p == null ? null : new Programme.Duty(Activity.WORK, p.blockX() + (int) Math.floorMod(r.id().getLeastSignificantBits(), 5L) - 2, p.blockZ() + 2);
+		String role = roles().get(r.id());
+		return role == null ? null : Sedi.duty(r, role, day, hour);
 	}
 }

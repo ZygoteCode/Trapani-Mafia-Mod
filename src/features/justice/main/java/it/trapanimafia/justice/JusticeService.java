@@ -346,7 +346,8 @@ public final class JusticeService {
 		s.prosecutor = prosecutor == null ? Component.translatable("trapani_mafia.justice.prosecutor_office") : title(prosecutor);
 		Poi court = Places.nearest(PoiKind.COURTHOUSE, p.getX(), p.getZ());
 		if (court != null && city != null) {
-			s.courthouse = Places.name(court);
+			// the name of the place and the street of the Tribunale, as the summons writes them: «Palazzo di Giustizia, Via XXX Gennaio»
+			s.courthouse = court.osmRef() == 713765710L ? Sedi.address(Places.name(court), Sedi.of("tribunale")) : Places.name(court);
 			BlockPos at = Places.arrival(city, court.blockX(), court.blockZ());
 			p.teleportTo(city, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, Set.of(), p.getYRot(), 0f, true);
 		}

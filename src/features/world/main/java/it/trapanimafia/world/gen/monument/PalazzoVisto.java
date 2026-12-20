@@ -104,6 +104,18 @@ final class PalazzoVisto extends Palazzo {
 		return d.title;
 	}
 
+	/** The Palazzo del Governo houses the Prefettura: its plaque says so (phase 13 [9]); the others have none. */
+	@Override
+	public String plaqueText() {
+		return d == Disegno.GOVERNO ? "Prefettura di Trapani Ufficio Territoriale del Governo" : title();
+	}
+
+	/** On the wall beside the portal on Piazza Vittorio Veneto, on the right of whoever comes in, at the height of the eyes. */
+	@Override
+	public Plaque plaque() {
+		return d == Disegno.GOVERNO ? new Plaque(143, 2, -62, "north") : null;
+	}
+
 	@Override
 	public int[] entrance() {
 		return d.door.clone();

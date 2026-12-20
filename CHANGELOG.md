@@ -2,6 +2,9 @@
 
 ## 0.11.0 — in corso
 
+### Lo Stato contro le mafie (fase 13)
+- **Le sedi vere delle istituzioni**: Procura e Tribunale al Palazzo di Giustizia di via XXX Gennaio, Questura con la Squadra mobile, Comandi provinciali di Carabinieri e Guardia di Finanza, Prefettura al Palazzo del Governo, Casa circondariale «Pietro Cerulli»; chi ha un ruolo lavora alla sua sede negli orari giusti; le targhe di Tribunale, Procura, Prefettura e carcere; l'indirizzo nelle convocazioni. Chiusi con le fonti gli ultimi tre punti aperti dello studio: la sezione DIA di Trapani dipende dal Centro operativo di Palermo, la 1ª sezione della Squadra mobile è «Criminalità organizzata e catturandi», lo SCICO nasce nel 1993.
+
 ### Trapani che funziona (fase 19)
 - **La raccolta differenziata porta a porta**: il calendario per quartiere con il promemoria delle 20, i mastelli dei cinque colori davanti ai portoni la sera, il compattatore verde fatto in Blockbench che all'alba (la sera nel centro storico) fa il giro sulle vie vere e li svuota con il sollevatore.
 - **Il cumulo abusivo**: sacchi fuori giorno e ingombranti a un angolo della periferia, che crescono finché qualcuno non li segnala a un vigile o li porta via; il cartello della Municipale, i gabbiani, la squadra il giorno dopo.

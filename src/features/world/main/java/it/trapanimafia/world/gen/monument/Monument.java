@@ -161,6 +161,11 @@ public abstract class Monument {
 		return null;
 	}
 
+	/** The words on the plaque beside the main door: the title, unless the palace houses an office whose plaque says its name (phase 13 [9]). */
+	public String plaqueText() {
+		return title();
+	}
+
 	/** Where the marble plaque with its name hangs: {x, height, z} of its cell and the facing; null for none. */
 	public Plaque plaque() {
 		return null;

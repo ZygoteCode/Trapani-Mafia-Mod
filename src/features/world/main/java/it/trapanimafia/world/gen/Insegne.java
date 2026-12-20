@@ -201,13 +201,20 @@ public final class Insegne {
 					hang(w, Kind.PLATE, at[0], at[1], "targa_ottone", "", SignWords.fit(name, 7, 4.4, WIDE), 0, "");
 				}
 			}
-			case TOWNHALL, COURTHOUSE, POLICE, FIRE_STATION, SCHOOL, UNIVERSITY, LIBRARY, MUSEUM, HOSPITAL, CLINIC -> {
-				int[] at = place(w, beside(w, lo, hi), 2, 3);
-				if (at == null) {
-					at = place(w, new int[] {w.front.door}, 3, 4);
-				}
-				if (at != null) {
-					hang(w, Kind.PLAQUE, at[0], at[1], "targa_monumento", "", SignWords.fit(name, 12, 6.4, WIDE), 0, "");
+			case TOWNHALL, COURTHOUSE, POLICE, FIRE_STATION, SCHOOL, UNIVERSITY, LIBRARY, MUSEUM, HOSPITAL, CLINIC, PRISON -> {
+				// the name of the place, then the offices it houses (the Tribunale and the Procura in the Palazzo di Giustizia), a plaque each
+				List<String> plaques = new ArrayList<>();
+				plaques.add(name);
+				plaques.addAll(SignWords.offices(poi.osmRef()));
+				for (String words : plaques) {
+					int[] at = place(w, beside(w, lo, hi), 2, 3);
+					if (at == null) {
+						at = place(w, new int[] {w.front.door}, 3, 4);
+					}
+					if (at == null) {
+						break;
+					}
+					hang(w, Kind.PLAQUE, at[0], at[1], "targa_monumento", "", SignWords.fit(words, 12, 6.4, WIDE), 0, "");
 				}
 			}
 			default -> {

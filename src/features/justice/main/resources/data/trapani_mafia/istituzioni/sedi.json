@@ -1,0 +1,88 @@
+{
+  "_nota": "Le sedi vere delle istituzioni a Trapani (fase 13 [9, 10]), verificate il 20 dicembre 2026 sui siti degli uffici e su OpenStreetMap. Gli indirizzi sono quelli che gli uffici pubblicano; dove la fonte è incerta il civico è lasciato fuori. osm: l'edificio o il punto della mappa (negativo per una relazione). porta: dove si arriva quando la mappa non ha un punto. ruoli: chi lavora lì (justice/Ruoli). La sezione operativa della DIA non ha sede sulla mappa: quella attuale non è confermata, la futura è l'ex Dispensario di via Spalti.",
+  "sedi": [
+    {
+      "id": "procura",
+      "nome": "Procura della Repubblica presso il Tribunale di Trapani",
+      "indirizzo": "Via XXX Gennaio, Palazzo di Giustizia",
+      "osm": 713765710,
+      "uffici": [],
+      "ruoli": ["pm"],
+      "orario": "ufficio",
+      "fonti": ["https://procura-trapani.giustizia.it/it/dove_siamo.page"]
+    },
+    {
+      "id": "tribunale",
+      "nome": "Tribunale di Trapani",
+      "indirizzo": "Via XXX Gennaio, Palazzo di Giustizia",
+      "osm": 713765710,
+      "uffici": ["Dibattimento penale, 1° piano", "Corte d'Assise, cancelleria al 2° piano", "Sezione misure di prevenzione, cancelleria al 2° piano", "Ufficio GIP e GUP, 6° piano"],
+      "ruoli": ["gip", "gup", "presidente_collegio", "presidente_tribunale", "cancelliere"],
+      "orario": "ufficio",
+      "fonti": ["https://tribunale-trapani.giustizia.it/it/dove_siamo.page", "https://tribunale-trapani.giustizia.it/it/dislocazione_uffici.page"]
+    },
+    {
+      "id": "questura",
+      "nome": "Questura di Trapani",
+      "indirizzo": "Piazza Vittorio Veneto 1",
+      "osm": 105517830,
+      "uffici": ["Squadra Mobile"],
+      "ruoli": ["catturandi", "sco"],
+      "orario": "turno",
+      "fonti": ["https://questure.poliziadistato.it/it/Trapani"]
+    },
+    {
+      "id": "carabinieri",
+      "nome": "Comando Provinciale Carabinieri di Trapani",
+      "indirizzo": "Via Orlandini",
+      "osm": 6711222763,
+      "uffici": ["Nucleo Investigativo"],
+      "ruoli": ["nucleo_investigativo", "ros"],
+      "orario": "turno",
+      "fonti": ["https://www.tp24.it/2025/10/20/istituzioni/trapani-nuovo-comando-provinciale-dei-carabinieri-pubblicato-l-atto-di-interpello/224881"]
+    },
+    {
+      "id": "finanza",
+      "nome": "Comando Provinciale della Guardia di Finanza di Trapani",
+      "indirizzo": "Via Vallona 1",
+      "osm": 6711222761,
+      "uffici": ["Nucleo di polizia economico-finanziaria"],
+      "ruoli": ["gico"],
+      "orario": "turno",
+      "fonti": ["https://www.gdf.gov.it/it/reparti-del-corpo/sicilia/trapani/comando-provinciale-trapani"]
+    },
+    {
+      "id": "dia",
+      "nome": "Direzione Investigativa Antimafia, Sezione operativa di Trapani",
+      "indirizzo": "",
+      "osm": 0,
+      "dipende": "Centro operativo di Palermo",
+      "uffici": [],
+      "ruoli": [],
+      "orario": "ufficio",
+      "fonti": ["https://prefettura.interno.gov.it/it/prefetture/trapani/notizie/prefetto-trapani-visita-presso-sezione-operativa-dia", "https://www.trapanisi.it/trapani-nuova-area-di-sicurezza-per-la-sede-della-dia-nellex-dispensario-di-via-spalti/"]
+    },
+    {
+      "id": "prefettura",
+      "nome": "Prefettura di Trapani, Ufficio Territoriale del Governo",
+      "indirizzo": "Piazza Vittorio Veneto, Palazzo del Governo",
+      "osm": -14917016,
+      "porta": [145, -61],
+      "distaccata": {"indirizzo": "Via Giuseppe Salvo 4", "osm": 682369677},
+      "uffici": [],
+      "ruoli": ["funzionario_prefettura"],
+      "orario": "ufficio",
+      "fonti": ["https://prefettura.interno.gov.it/it/prefetture/trapani/contatti"]
+    },
+    {
+      "id": "carcere",
+      "nome": "Casa Circondariale «Pietro Cerulli»",
+      "indirizzo": "Via Madonna di Fatima 222, Erice",
+      "osm": 243766050,
+      "uffici": [],
+      "ruoli": ["penitenziaria"],
+      "orario": "turno",
+      "fonti": ["https://www.giustizia.it/giustizia/it/dettaglio_scheda.page?s=MII181625"]
+    }
+  ]
+}

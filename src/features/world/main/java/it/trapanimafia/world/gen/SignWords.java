@@ -144,6 +144,14 @@ public final class SignWords {
 	}
 
 	/** The lines, up to three, in which some words come out largest on a strip {@code wide} by {@code high}. */
+	/**
+	 * The offices a building of the map houses besides the name it has there, each with a plaque of its own beside the door (phase 13 [9]): the Palazzo di
+	 * Giustizia is the seat of the Tribunale and of the Procura (their sites, «dove siamo»).
+	 */
+	public static List<String> offices(long osmRef) {
+		return osmRef == 713765710L ? List.of("Tribunale di Trapani", "Procura della Repubblica presso il Tribunale di Trapani") : List.of();
+	}
+
 	public static List<String> fit(String text, double wide, double high, double letter) {
 		String[] words = text.trim().split("\\s+");
 		List<String> best = List.of(text.trim());

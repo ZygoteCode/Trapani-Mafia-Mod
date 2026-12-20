@@ -2531,7 +2531,7 @@ public final class CityChunkBuilder {
 	/** The plaque with the name of a monument, beside its main door. */
 	private void plaque(Monument m) {
 		Building bd = m.building();
-		String name = m.title() != null ? m.title() : bd == null || bd.name() < 0 ? null : data.string(bd.name());
+		String name = m.plaqueText() != null ? m.plaqueText() : bd == null || bd.name() < 0 ? null : data.string(bd.name());
 		Monument.Plaque at = name == null || name.isBlank() ? null : m.plaque();
 		if (at != null && inChunk(at.x(), at.z()) && get(at.x(), GROUND + at.y(), at.z()).isAir()) {
 			marble(at.x(), GROUND + at.y(), at.z(), Direction.byName(at.facing()), name);
