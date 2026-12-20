@@ -1,0 +1,329 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "sacco_nero",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 16,
+		"height": 16
+	},
+	"elements": [
+		{
+			"uuid": "a4a39809-ae1c-49da-94ae-2bed20fd5101",
+			"name": "sacco",
+			"origin": [
+				8,
+				0,
+				8
+			],
+			"rotation": [
+				0,
+				12,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				4.5,
+				0,
+				4.5
+			],
+			"to": [
+				11.5,
+				7,
+				11.5
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						7,
+						7
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						7,
+						7
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						7,
+						7
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						7,
+						7
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						7,
+						7
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						7,
+						7
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0,
+			"rotation_axis": "y"
+		},
+		{
+			"uuid": "58b7c8e8-ad92-4383-b2ba-6dfd59234400",
+			"name": "sacco_spalle",
+			"origin": [
+				8,
+				0,
+				8
+			],
+			"rotation": [
+				0,
+				12,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				5.3,
+				7,
+				5.3
+			],
+			"to": [
+				10.7,
+				8.2,
+				10.7
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						5.4,
+						1.2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						5.4,
+						1.2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						5.4,
+						1.2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						5.4,
+						1.2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						5.4,
+						5.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						5.4,
+						5.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0,
+			"rotation_axis": "y"
+		},
+		{
+			"uuid": "284fc898-91c5-43ed-ac71-4ae8b149c8a9",
+			"name": "sacco_nodo",
+			"origin": [
+				8,
+				0,
+				8
+			],
+			"rotation": [
+				0,
+				32,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				7.2,
+				8.2,
+				7.2
+			],
+			"to": [
+				8.8,
+				9.6,
+				8.8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						1.6,
+						1.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						1.6,
+						1.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						1.6,
+						1.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						1.6,
+						1.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						1.6,
+						1.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						1.6,
+						1.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0,
+			"rotation_axis": "y"
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"a4a39809-ae1c-49da-94ae-2bed20fd5101",
+		"58b7c8e8-ad92-4383-b2ba-6dfd59234400",
+		"284fc898-91c5-43ed-ac71-4ae8b149c8a9"
+	],
+	"textures": [
+		{
+			"uuid": "5ae6b226-86e1-4bb7-b481-2b4465f63fb1",
+			"name": "sacco_plastica.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB3klEQVR4nE1T7ZKbMAxc5MwlAdILhNC797iZ/ur7v0pzfCQ3F8BkAu6sjGk9Q+xI8mq1kqOPX7/dta0RRREAB+egZzfPEGPANU0T6C3KdzT1BbvdHuNo1S63awNjjF7I8jNERC85/QXmeVLbPk7QNhWiSDAMPbK8UL/QoEjGIDBxbkaeF9jtYwAR5nnG0Hc8qo+AIVZ8Lp+PgdvtTi+1bQ079MruXL4hEsE8TZ6dc3omkNCQn0p1MNhaqw7PxCm76vOPnrlORalgcXrQhMKAQIeGY5Z50RYA7pvNRnfq0NSV6kV2BBMRs6Jzv7bNIp/PliSp10hEdaAGoVx2RGhgB0MQM8VJqmBN/Yme4gF4PeZetKVL3I3ZeA0iMSjKt5VF391XMLaRO8ukjZmL80/dX162bCNU0aa6KACDqXpYbPO/EoH08EPngbbHY2QJng4Rg3D1ojo/MqMOjGG53f0b0/Rc/jsIhQotDJkoCoeIgATrurv6jtlpSeR1UE3q6qLIDAhgHKzRDmuQvpNFB/9mfId0DtL0oLX9P56cRM56KEOVX2aCi+yYmEyk6741YHo+tZWhRWxhuMwW8gUG32O0+nb0XRDl9ZhBjJ820goTGMeJnr9uLawd1jLJmAkJ+Bcgr0G5o2mA8gAAAABJRU5ErkJggg==",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/sacco_plastica.png",
+			"width": 16,
+			"height": 16,
+			"uv_width": 16,
+			"uv_height": 16,
+			"folder": "block/arredi",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"ambientocclusion": false,
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}
