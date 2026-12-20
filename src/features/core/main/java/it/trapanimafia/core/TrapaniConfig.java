@@ -166,6 +166,8 @@ public final class TrapaniConfig {
 		public boolean fuel = true;
 		/** How many times faster than in reality fuel goes: the calendar of the game is compressed. */
 		public double fuelFactor = 10;
+		/** Driving the vehicles of the players asks for the licence of the driving school (phase 19 [UL-22]); without it the checks fine. */
+		public boolean licence = true;
 	}
 
 	public static final class Gameplay {

@@ -41,6 +41,8 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 	private static final EntityDataAccessor<Boolean> TRAFFIC = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.BOOLEAN);
 	private static final EntityDataAccessor<Boolean> PARKED = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.BOOLEAN);
 	private static final EntityDataAccessor<Boolean> TAXI = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.BOOLEAN);
+	/** The car of the driving school (phase 19 [UL-22]): the roof sign, the stripe, the instructor in the other seat. */
+	private static final EntityDataAccessor<Boolean> SCHOOL = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.BOOLEAN);
 	private static final EntityDataAccessor<Boolean> SELLER = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.BOOLEAN);
 	/** On a bus: who has each seat, by the number of their entity, 0 where nobody sits; and what is written over the windscreen. */
 	private static final EntityDataAccessor<String> SEATS = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.STRING);
@@ -85,6 +87,7 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 		builder.define(TRAFFIC, false);
 		builder.define(PARKED, false);
 		builder.define(TAXI, false);
+		builder.define(SCHOOL, false);
 		builder.define(SELLER, false);
 		builder.define(SEATS, "");
 		builder.define(SIGN, "");
@@ -186,6 +189,15 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 		setNoGravity(traffic);
 	}
 
+	/** The car of the driving school: of a drive of a player with the instructor, or of a lesson passing in the traffic. */
+	public boolean isSchool() {
+		return entityData.get(SCHOOL);
+	}
+
+	public void setSchool(boolean school) {
+		entityData.set(SCHOOL, school);
+	}
+
 	/** A taxi called by a player ({@link TaxiService}): driven by the city, with a roof sign; the customer sits next to the driver. */
 	public boolean isTaxi() {
 		return entityData.get(TAXI);
@@ -268,6 +280,7 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 		super.addAdditionalSaveData(out);
 		out.putFloat("carburante", fuel);
 		out.putInt("color", color());
+		out.putBoolean("scuola", isSchool());
 		out.putInt("stato", condition());
 		if (triangle != null) {
 			out.putLong("triangolo", triangle.asLong());
@@ -281,6 +294,7 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 	protected void readAdditionalSaveData(ValueInput in) {
 		super.readAdditionalSaveData(in);
 		setColor(in.getIntOr("color", 0));
+		setSchool(in.getBooleanOr("scuola", false));
 		fuel = in.getFloatOr("carburante", -1f);
 		entityData.set(CONDITION, Math.clamp(in.getIntOr("stato", 100), 0, 100));
 		long t = in.getLongOr("triangolo", Long.MIN_VALUE);
@@ -501,6 +515,12 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 			}
 			return InteractionResult.FAIL;
 		}
+		if (isSchool() && !Autoscuola.mayRide(player, this)) {
+			if (player instanceof ServerPlayer sp) {
+				sp.sendOverlayMessage(Component.translatable("trapani_mafia.patente.non_tua"));
+			}
+			return InteractionResult.FAIL;
+		}
 		if (owner != null && !owner.equals(player.getUUID()) && getPassengers().isEmpty()) {
 			if (player instanceof ServerPlayer sp) {
 				sp.sendOverlayMessage(Component.translatable("trapani_mafia.vehicle.locked"));
@@ -610,6 +630,12 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 		if (getControllingPassenger() == null) {
 			speed = 0f;
 		}
+		// a car of the driving school left from a drive that is no more (a restart of the server): the instructor took it back
+		if (isSchool() && !isTraffic() && tickCount > 40 && level() instanceof ServerLevel && !Autoscuola.active(this)) {
+			ejectPassengers();
+			discard();
+			return;
+		}
 		if (level() instanceof ServerLevel server && getControllingPassenger() instanceof ServerPlayer driver) {
 			Vec3 pos = position();
 			double moved = lastServerPos == null ? 0 : pos.distanceTo(lastServerPos);
@@ -648,6 +674,9 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 			Vec3 away = c.position().subtract(position());
 			away = away.lengthSqr() < 1e-4 ? new Vec3(1, 0, 0) : away.normalize();
 			c.push(away.x * 0.8, 0.3, away.z * 0.8);
+			if (isSchool() && moved > 0.15) {
+				Autoscuola.pedestrian(this);
+			}
 			if (moved > 0.3 && c.residentId() != null && recentlyHit.putIfAbsent(c.residentId(), now) == null) {
 				TrapaniEvents.CRIME_COMMITTED.invoker().onCrime(driver, "investimento", 2, c.blockPosition(), c.residentId());
 				Danni.knocked(driver, Danni.day((ServerLevel) level()));

@@ -1,0 +1,81 @@
+{
+ "textures": {
+  "0": "trapani_mafia:item/patente_guida_in_mano",
+  "particle": "trapani_mafia:item/patente_guida_in_mano"
+ },
+ "texture_size": [
+  64,
+  64
+ ],
+ "elements": [
+  {
+   "name": "tessera",
+   "from": [
+    4.0,
+    0.0,
+    5.0
+   ],
+   "to": [
+    12.5,
+    0.4,
+    10.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      2.125,
+      0.1
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      2.25,
+      0.0,
+      4.375,
+      0.1
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      4.5,
+      0.0,
+      5.85,
+      0.1
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      6.0,
+      0.0,
+      7.35,
+      0.1
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      0.0,
+      0.25,
+      2.125,
+      1.6
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      2.25,
+      0.25,
+      4.375,
+      1.6
+     ],
+     "texture": "#0"
+    }
+   }
+  }
+ ]
+}

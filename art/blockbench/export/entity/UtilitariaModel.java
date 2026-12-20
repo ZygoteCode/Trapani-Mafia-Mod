@@ -23,6 +23,10 @@ public class UtilitariaModel<T extends Entity> extends EntityModel<T> {
 	private final ModelPart driver_braccio_destro;
 	private final ModelPart driver_braccio_sinistro;
 	private final ModelPart taxi_sign;
+	private final ModelPart scuola;
+	private final ModelPart istruttore;
+	private final ModelPart istruttore_braccio_destro;
+	private final ModelPart istruttore_braccio_sinistro;
 
 	public UtilitariaModel(ModelPart root) {
 		this.body = root.getChild("body");
@@ -42,6 +46,10 @@ public class UtilitariaModel<T extends Entity> extends EntityModel<T> {
 		this.driver_braccio_destro = this.driver.getChild("driver_braccio_destro");
 		this.driver_braccio_sinistro = this.driver.getChild("driver_braccio_sinistro");
 		this.taxi_sign = this.body.getChild("taxi_sign");
+		this.scuola = this.body.getChild("scuola");
+		this.istruttore = this.body.getChild("istruttore");
+		this.istruttore_braccio_destro = this.istruttore.getChild("istruttore_braccio_destro");
+		this.istruttore_braccio_sinistro = this.istruttore.getChild("istruttore_braccio_sinistro");
 	}
 
 	public static LayerDefinition createBodyLayer() {
@@ -117,6 +125,19 @@ public class UtilitariaModel<T extends Entity> extends EntityModel<T> {
 		PartDefinition driver_braccio_sinistro = driver.addOrReplaceChild("driver_braccio_sinistro", CubeListBuilder.create().texOffs(176, 105).addBox(-1.5F, -0.5F, -1.5F, 3.0F, 9.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(5.0F, -8.0F, 0.0F, -1.0123F, 0.0F, -0.1222F));
 
 		PartDefinition taxi_sign = body.addOrReplaceChild("taxi_sign", CubeListBuilder.create().texOffs(188, 105).addBox(-8.5F, -7.4F, 1.0F, 17.0F, 7.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -26.0F, 0.0F));
+
+		PartDefinition scuola = body.addOrReplaceChild("scuola", CubeListBuilder.create().texOffs(124, 171).addBox(-12.5F, -14.0F, 2.5F, 25.0F, 13.0F, 3.0F, new CubeDeformation(0.0F))
+		.texOffs(36, 192).addBox(6.0F, -1.0F, 3.0F, 2.0F, 1.0F, 2.0F, new CubeDeformation(0.0F))
+		.texOffs(44, 192).addBox(-8.0F, -1.0F, 3.0F, 2.0F, 1.0F, 2.0F, new CubeDeformation(0.0F))
+		.texOffs(0, 196).addBox(-14.05F, 14.0F, -24.0F, 0.0F, 2.0F, 48.0F, new CubeDeformation(0.0F))
+		.texOffs(0, 196).mirror().addBox(14.05F, 14.0F, -24.0F, 0.0F, 2.0F, 48.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(0.0F, -26.0F, 0.0F));
+
+		PartDefinition istruttore = body.addOrReplaceChild("istruttore", CubeListBuilder.create().texOffs(54, 158).addBox(-4.0F, -9.0F, -2.0F, 8.0F, 9.0F, 4.0F, new CubeDeformation(0.0F))
+		.texOffs(180, 171).addBox(-4.0F, -17.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.0F)), PartPose.offset(-6.0F, -8.0F, 0.6F));
+
+		PartDefinition istruttore_braccio_destro = istruttore.addOrReplaceChild("istruttore_braccio_destro", CubeListBuilder.create().texOffs(228, 105).addBox(-1.5F, -0.5F, -1.5F, 3.0F, 9.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-5.0F, -8.0F, 0.0F, -0.3142F, 0.0F, 0.1222F));
+
+		PartDefinition istruttore_braccio_sinistro = istruttore.addOrReplaceChild("istruttore_braccio_sinistro", CubeListBuilder.create().texOffs(240, 105).addBox(-1.5F, -0.5F, -1.5F, 3.0F, 9.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(5.0F, -8.0F, 0.0F, -0.3142F, 0.0F, -0.1222F));
 
 		return LayerDefinition.create(meshdefinition, 256, 256);
 	}

@@ -41,6 +41,7 @@ public final class VehicleRenderer extends LivingEntityRenderer<VehicleEntity, V
 		// the vendor who has got off is not at the wheel
 		state.cityDriver = entity.isTraffic() && (!state.seller || !entity.getPassengers().isEmpty());
 		state.taxi = entity.isTaxi();
+		state.school = entity.isSchool();
 		double hour = CityCalendar.hour(entity.level().getOverworldClockTime());
 		state.lights = (entity.isTraffic() || !entity.getPassengers().isEmpty()) && (hour < 6.8 || hour >= 18.2 || entity.level().isRaining());
 		state.hazard = entity.brokenDown();

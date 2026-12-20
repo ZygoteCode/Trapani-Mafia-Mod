@@ -118,6 +118,15 @@ public final class VeicoliMesh {
 		driver.addOrReplaceChild("driver_braccio_destro", CubeListBuilder.create().texOffs(244, 58).addBox(-1.5f, -0.5f, -1.5f, 3f, 9f, 3f), PartPose.offsetAndRotation(-5f, -8f, 0f, -1.0123f, 0f, 0.1222f));
 		driver.addOrReplaceChild("driver_braccio_sinistro", CubeListBuilder.create().texOffs(176, 105).addBox(-1.5f, -0.5f, -1.5f, 3f, 9f, 3f), PartPose.offsetAndRotation(5f, -8f, 0f, -1.0123f, 0f, -0.1222f));
 		body.addOrReplaceChild("taxi_sign", CubeListBuilder.create().texOffs(188, 105).addBox(-8.5f, -7.4f, 1f, 17f, 7f, 3f), PartPose.offset(0f, -26f, 0f));
+		body.addOrReplaceChild("scuola", CubeListBuilder.create().texOffs(124, 171).addBox(-12.5f, -14f, 2.5f, 25f, 13f, 3f)
+				.texOffs(36, 192).addBox(6f, -1f, 3f, 2f, 1f, 2f)
+				.texOffs(44, 192).addBox(-8f, -1f, 3f, 2f, 1f, 2f)
+				.texOffs(0, 196).addBox(-14.05f, 14f, -24f, 0f, 2f, 48f)
+				.texOffs(0, 196).mirror().addBox(14.05f, 14f, -24f, 0f, 2f, 48f).mirror(false), PartPose.offset(0f, -26f, 0f));
+		PartDefinition istruttore = body.addOrReplaceChild("istruttore", CubeListBuilder.create().texOffs(54, 158).addBox(-4f, -9f, -2f, 8f, 9f, 4f)
+				.texOffs(180, 171).addBox(-4f, -17f, -4f, 8f, 8f, 8f), PartPose.offset(-6f, -8f, 0.6f));
+		istruttore.addOrReplaceChild("istruttore_braccio_destro", CubeListBuilder.create().texOffs(228, 105).addBox(-1.5f, -0.5f, -1.5f, 3f, 9f, 3f), PartPose.offsetAndRotation(-5f, -8f, 0f, -0.3142f, 0f, 0.1222f));
+		istruttore.addOrReplaceChild("istruttore_braccio_sinistro", CubeListBuilder.create().texOffs(240, 105).addBox(-1.5f, -0.5f, -1.5f, 3f, 9f, 3f), PartPose.offsetAndRotation(5f, -8f, 0f, -0.3142f, 0f, -0.1222f));
 		return LayerDefinition.create(mesh, 256, 256);
 	}
 

@@ -46,9 +46,17 @@ final class Verbali {
 	private Verbali() {
 	}
 
+	/** The kinds with no reduction: driving without the licence (phase 19 [UL-22]) is not an ordinary ticket; the true rules to be checked. */
+	static final java.util.Set<String> WHOLE = java.util.Set.of("senza_patente");
+
 	/** What a ticket costs on a day: thirty per cent less within five days of it. Pure. */
 	static long due(long amount, long issued, long day) {
 		return day - issued <= REDUCED_DAYS ? Math.round(amount * (1 - REDUCTION)) : amount;
+	}
+
+	/** What a ticket of a kind costs on a day: the kinds of {@link #WHOLE} are paid whole. Pure. */
+	static long due(String kind, long amount, long issued, long day) {
+		return WHOLE.contains(kind) ? amount : due(amount, issued, day);
 	}
 
 	private static Data data(ServerLevel city) {
@@ -63,7 +71,7 @@ final class Verbali {
 		open.add(new Verbale(p.getUUID(), kind, street, amount, day));
 		city.getServer().overworld().setAttached(CivicFeature.VERBALI, new Data(List.copyOf(open)));
 		PhoneService.notify(p, Component.translatable("trapani_mafia.controparte.polizia_municipale"), "vigili", Component.translatable("trapani_mafia.verbali.nuovo." + kind,
-				street, Money.format(amount), Money.format(due(amount, day, day)), REDUCED_DAYS));
+				street, Money.format(amount), Money.format(due(kind, amount, day, day)), REDUCED_DAYS));
 	}
 
 	/** The open tickets of a player. */
@@ -82,7 +90,7 @@ final class Verbali {
 			if (!v.player().equals(p.getUUID())) {
 				continue;
 			}
-			long due = due(v.amount(), v.day(), day);
+			long due = due(v.kind(), v.amount(), v.day(), day);
 			if (!EconomyService.pay(p, due, "trapani_mafia.ledger.verbale", "trapani_mafia.controparte.polizia_municipale")) {
 				break;
 			}

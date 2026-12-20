@@ -9,6 +9,8 @@ public final class VehicleRenderState extends LivingEntityRenderState {
 	public boolean cityDriver;
 	/** A taxi: the roof light is shown. */
 	public boolean taxi;
+	/** The car of the driving school: its sign, its stripe and the instructor. */
+	public boolean school;
 	/** The load of a street vendor is shown; with nobody at the wheel, his umbrella is open. */
 	public boolean seller;
 	/** The lamps are lit. */

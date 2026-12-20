@@ -90,6 +90,10 @@ public final class VehicleKeyItem extends Item {
 		tag.putString("vehicle", v.getUUID().toString());
 		stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
 		p.sendOverlayMessage(Component.translatable("trapani_mafia.vehicle.called", Component.translatable(key.kind.nameKey())).withStyle(ChatFormatting.AQUA));
+		if (!Autoscuola.licensed(p, key.kind)) {
+			// without the licence one may still drive, at one's risk: the checks fine heavily (phase 19 [UL-22])
+			p.sendSystemMessage(Component.translatable("trapani_mafia.patente.avviso_chiavi", Component.translatable(key.kind.nameKey()), Autoscuola.NAME).withStyle(ChatFormatting.GOLD));
+		}
 		return v;
 	}
 

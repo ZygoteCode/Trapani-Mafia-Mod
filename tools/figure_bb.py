@@ -88,6 +88,9 @@ def item(name):
             raise SystemExit("no item " + name)
         with open(found[1], encoding="utf-8") as f:
             model = json.load(f)["model"]
+        # an item with an icon in the inventory and a model in the hand: the hand is the fallback of the select
+        if model.get("type") == "minecraft:select":
+            model = model.get("fallback") or model["cases"][0]["model"]
         elements, pictures, display = [], {}, {}
         for part in model.get("models", [model]):
             where = os.path.join(found[0], "models", *part["model"].split(":")[1].split("/")) + ".json"

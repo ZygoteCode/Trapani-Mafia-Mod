@@ -1,0 +1,142 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "patente_guida_in_mano",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "a3b56911-35aa-46fd-9710-9ced3a464d15",
+			"name": "tessera",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				4,
+				0,
+				5
+			],
+			"to": [
+				12.5,
+				0.4,
+				10.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						8.5,
+						0.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						18,
+						0,
+						23.4,
+						0.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						9,
+						0,
+						17.5,
+						0.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						24,
+						0,
+						29.4,
+						0.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						1,
+						8.5,
+						6.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						9,
+						1,
+						17.5,
+						6.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"a3b56911-35aa-46fd-9710-9ced3a464d15"
+	],
+	"textures": [
+		{
+			"uuid": "7c5dcfc8-c9c3-473c-aac7-0ec3cb95b80e",
+			"name": "patente_guida_in_mano.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABxUlEQVR4nO3VTYrUQBQH8H+lPtJN28xhVBTci4gO7ciILnQ3axeKeAJBRC8wKxEUBGd05QFERF14EEWZ1umkKvUh9XICdxP5/0KopEgKXt6rF/Xm4bPSKAU/DHDWIqaIUgrmboYueFhjoFWDjIL6XEwJ1TgWOGORcoZuGgBKxn4IaK2VNes7utHy7JCSrN1ah9WjuwongPp++KEcvHuPXApyzhLwavsSnn77gr0LSzz/6nF6kyTgGmgNrAaa8jgHBTSqwe7jeycioH9ltNbYu30Lf/oNci7og8fcOTSSUSCEAD9kzKyDMwo+DmiNRZ+izJUChBgwVaambf/FK6kAVQ8F3Ni5KqW6/3EN186ArkM3eFhtpJSr8bp+EC8VMFWm8x7XV5exdWqJn+sjzNtWgj/81EI1GiVHnDnr4Icg8/XsBy+ZH1KUHlD7xlSZ5WKBl6/fSgXUZpdKxp2bO7K3Pz85wLn715BzlMbVhyBbo5Q8NjdtpOnlMuEKWB8fY/vKRfkDbC2W+HH0C783Gyilcf7BLkrxEmTNdlUb5dy1iHns6PV+yluAiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiICP+Lv8Ggz5ajjKIXAAAAAElFTkSuQmCC",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/patente_guida_in_mano.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

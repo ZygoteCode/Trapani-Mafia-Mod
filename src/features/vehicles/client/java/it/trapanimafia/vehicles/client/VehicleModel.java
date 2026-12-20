@@ -14,7 +14,7 @@ import java.util.List;
 public final class VehicleModel extends EntityModel<VehicleRenderState> {
 	private final ModelPart body;
 	private final List<ModelPart> wheels = new ArrayList<>();
-	private final ModelPart driver, glass, taxiSign, vendor, load, umbrella;
+	private final ModelPart driver, glass, taxiSign, vendor, load, umbrella, school, instructor;
 
 	public VehicleModel(ModelPart root, String[] wheelNames) {
 		super(root, RenderTypes::entityTranslucent);
@@ -28,6 +28,8 @@ public final class VehicleModel extends EntityModel<VehicleRenderState> {
 		vendor = part("venditore");
 		load = part("load");
 		umbrella = part("ombrellone");
+		school = part("scuola");
+		instructor = part("istruttore");
 	}
 
 	private ModelPart part(String name) {
@@ -45,7 +47,9 @@ public final class VehicleModel extends EntityModel<VehicleRenderState> {
 		super.setupAnim(state);
 		show(driver, state.cityDriver && !state.seller);
 		show(glass, !state.occupantView);
-		show(taxiSign, state.taxi);
+		show(taxiSign, state.taxi && !state.school);
+		show(school, state.school);
+		show(instructor, state.school);
 		show(vendor, state.seller && state.cityDriver);
 		show(load, state.seller);
 		show(umbrella, state.seller && !state.cityDriver);

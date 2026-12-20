@@ -828,13 +828,58 @@ def tanica_benzina():
     return s
 
 
+def foglio_rosa():
+    """The learner permit (phase 19 [UL-22]): a pink sheet folded once, the photograph in the corner, the lines of writing and the round stamp."""
+    s = Sprite(98)
+    pink, line, fold = (240, 186, 198), (176, 118, 132), (214, 156, 170)
+    for y in range(2, 15):
+        for x in range(2, 14):
+            s.px(x, y, mul(pink, 1.0 - 0.05 * (x == 13) + 0.03 * ((x + y) % 2 == 0)))
+    for y in range(2, 15):
+        s.px(8, y, fold)
+    s.rect(3, 4, 5, 7, (120, 128, 140))
+    s.px(4, 5, (226, 190, 160)); s.px(4, 6, (90, 70, 60))
+    for y in (9, 11, 13):
+        for x in range(3, 8):
+            s.px(x, y, line)
+    for y in (4, 6, 8, 10):
+        for x in range(9, 13):
+            s.px(x, y, line)
+    for x, y in ((10, 11), (11, 11), (12, 12), (9, 12), (10, 13), (11, 13), (9, 12), (12, 12)):
+        s.px(x, y, (60, 96, 170))
+    s.outline((120, 70, 84))
+    return s
+
+
+def patente_guida():
+    """The driving licence card (phase 19 [UL-22]): pink plastic with rounded corners, the blue corner with the country letter, the photograph and the lines."""
+    s = Sprite(99)
+    pink, edge, line = (236, 176, 196), (204, 140, 166), (150, 96, 120)
+    for y in range(4, 13):
+        for x in range(1, 15):
+            if (x, y) in ((1, 4), (14, 4), (1, 12), (14, 12)):
+                continue
+            s.px(x, y, mul(pink, 1.0 + 0.04 * ((x * 3 + y) % 5 == 0)))
+    s.rect(2, 5, 4, 7, (40, 72, 160))
+    s.px(3, 6, (240, 210, 70))
+    s.rect(2, 8, 4, 11, (120, 128, 140))
+    s.px(3, 9, (226, 190, 160)); s.px(3, 10, (90, 70, 60))
+    for y in (6, 8, 10):
+        for x in range(6, 13 if y != 10 else 11):
+            s.px(x, y, line)
+    for x in range(1, 15):
+        s.px(x, 12, edge) if 1 < x < 14 else None
+    s.outline((110, 60, 84))
+    return s
+
+
 ITEMS = {
     "civic": {"guanti_lavoro": guanti_lavoro, "tanica_acqua": tanica_acqua},
     "investigation": {"fotocamera": fotocamera, "foto": foto},
     "phone": {"telefono": telefono},
     "missions": {"pizzino": pizzino, "pacco": pacco},
     "vehicles": {"chiavi_motorino": chiavi((200, 54, 46)), "chiavi_utilitaria": chiavi((46, 95, 168)),
-                 "chiavi_motocarro": chiavi((78, 138, 74)), "tanica_benzina": tanica_benzina},
+                 "chiavi_motocarro": chiavi((78, 138, 74)), "tanica_benzina": tanica_benzina, "foglio_rosa": foglio_rosa, "patente_guida": patente_guida},
     "food": {
         "arancina": arancina, "pane_cunzato": pane_cunzato, "cannolo": cannolo, "cassatella": cassatella,
         "granita_mandorla": lambda: granita((236, 230, 214), (248, 244, 232)),

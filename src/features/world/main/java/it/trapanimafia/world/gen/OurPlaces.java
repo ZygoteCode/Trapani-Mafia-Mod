@@ -38,7 +38,9 @@ public final class OurPlaces {
 			new Wish(Trade.CRAFT, "Bottega del Corallo", -330, 140),
 			new Wish(Trade.CLUB, CLUB, -420, 150), new Wish(Trade.CLUB, CLUB, 40, 190), new Wish(Trade.CLUB, CLUB, 640, -160),
 			new Wish(Trade.CLUB, CLUB, 1500, -560), new Wish(Trade.CLUB, CLUB, 2650, -620), new Wish(Trade.CLUB, CLUB, 3825, 4120),
-			new Wish(Trade.CLUB, CLUB, 6530, -2095));
+			new Wish(Trade.CLUB, CLUB, 6530, -2095),
+			// the driving school of the game (phase 19 [UL-22]), off Via Fardella; last, so that the places before keep their ground floors
+			new Wish(Trade.OFFICE, "Autoscuola Libeccio", 900, -150));
 	private static final int FAR = 120;
 
 	private record Known(CityData data, List<Place> list, Map<Long, Place> byLot) {

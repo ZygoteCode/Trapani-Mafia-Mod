@@ -165,6 +165,47 @@ def tanica_benzina():
     return t
 
 
+@thing("piatto")
+def foglio_rosa():
+    """The learner permit (phase 19 [UL-22]) lying open in the hand: the pink sheet folded once, a little raised at the fold, the photograph, the lines and the stamp."""
+    t = Thing("foglio_rosa", 3143, 64)
+
+    def page(left):
+        def paint(side, i, j, w, h):
+            if side != "up":
+                return shade(hexc("#E8B4C2"), 0.86)
+            if left and 1 <= i <= 3 and 1 <= j <= 4:
+                return hexc("#7A8190") if not (i == 2 and j in (2, 3)) else hexc("#E2BE9E")
+            if (j % 2 == 1 and j > 5 and 1 <= i < w - 1) or (not left and j in (2, 4, 6) and 1 <= i < w - 1):
+                return hexc("#B07684")
+            if not left and 8 <= j <= 9 and 2 <= i <= 4:
+                return hexc("#3C60AA")
+            return shade(hexc("#F0BAC6"), 1.0 if (i + j) % 2 else 0.97)
+        return paint
+    t.box("pagina_sinistra", (3, 0, 3), (5, 0.3, 10), page(True), turn=(0, 0, 4, (8, 0, 8)))
+    t.box("pagina_destra", (8, 0, 3), (5, 0.3, 10), page(False), turn=(0, 0, -4, (8, 0, 8)))
+    return t
+
+
+@thing("piatto")
+def patente_guida():
+    """The driving licence card (phase 19 [UL-22]): pink plastic, the blue corner with the yellow letter, the photograph and the lines of the holder."""
+    t = Thing("patente_guida", 3144, 64)
+
+    def card(side, i, j, w, h):
+        if side != "up":
+            return shade(hexc("#D896B2"), 0.8)
+        if 0 <= i <= 2 and 0 <= j <= 2:
+            return hexc("#F0D246") if (i, j) == (1, 1) else hexc("#284898")
+        if 0 <= i <= 2 and 3 <= j <= 6:
+            return hexc("#E2BE9E") if (i, j) in ((1, 4), (1, 5)) else hexc("#7A8190")
+        if j in (1, 3, 5) and 4 <= i <= w - 2:
+            return hexc("#965E78")
+        return shade(hexc("#ECB0C4"), 1.0 if (i * 3 + j) % 5 else 1.05)
+    t.box("tessera", (4, 0, 5), (8.5, 0.4, 5.4), card)
+    return t
+
+
 @thing("appeso")
 def tanica_acqua():
     """The jerrycan full of water from the tanker (phase 19 [UL-7]), carried by its handle: white plastic, the water seen through it, the blue cap."""

@@ -226,6 +226,12 @@ public final class TrafficDirector {
 			}
 			e.setTraffic(true);
 			e.setColor(rng.nextInt(VehicleType.COLORS));
+			// now and then a lesson of the driving school in the traffic, in its opening hours (phase 19 [UL-22])
+			long today = it.trapanimafia.core.CityCalendar.day(city.getOverworldClockTime());
+			if (kind == VehicleType.UTILITARIA && rng.nextInt(18) == 0 && Autoscuola.open(today, it.trapanimafia.core.CityCalendar.hour(city.getOverworldClockTime()))) {
+				e.setSchool(true);
+				e.setColor(1);
+			}
 			double nx = l.x(v + dir) / 10.0, nz = l.z(v + dir) / 10.0;
 			float yaw = yaw(nx - x, nz - z);
 			Vec3 lane = lane(loaded.data(), ri, nx - x, nz - z);
