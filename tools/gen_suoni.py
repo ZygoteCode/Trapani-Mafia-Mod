@@ -385,6 +385,20 @@ def martello_pneumatico_1():
     return room(at(2.6, (0, blows + hiss), (0.95, crack)), 2.6, 0.08, 284)
 
 
+@sound("events", group="martelletto_asta")
+def martelletto_asta_1():
+    """The gavel of the auctioneer of the fish (phase 19 [UL-28]): two dry knocks of wood on wood, the second harder, a lot sold."""
+    t = time(0.9)
+    out = np.zeros(len(t))
+    for start, loud in ((0.0, 0.5), (0.28, 0.9)):
+        n = int(RATE * 0.09)
+        s = np.arange(n) / RATE
+        knock = (band(noise(n, 330 + int(start * 10)), 300, 3000) * 0.6 + np.sin(2 * np.pi * 820 * s) * 0.4) * np.exp(-s / 0.018)
+        i = int(start * RATE)
+        out[i:i + n] += knock * loud
+    return room(out, 0.9, 0.05, 333)
+
+
 @sound("events", group="carrello_casse")
 def carrello_casse_1():
     """The trolley of the boxes on the paving of the old town (phase 19 [UL-12]): two small hard wheels jolting over the joints of the stones, the boxes
