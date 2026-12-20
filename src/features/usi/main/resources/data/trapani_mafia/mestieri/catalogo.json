@@ -1,130 +1,155 @@
 {
-  "_": "Il catalogo dei mestieri trapanesi che si imparano a bottega (fase 16 [NC-40-43]): chi è il mastro, i gradi, i turni per passare di grado, la paga di un turno per grado, l'attrezzo numerato che il mastro consegna a ogni grado. I gesti: gli arredi della bottega su cui il lavoro si fa con le mani; ogni gesto durante il turno vale sei minuti.",
-  "mestieri": [
-    {
-      "id": "panettiere",
-      "mastro": "PANETTIERE",
-      "gradi": [
-        "garzone",
-        "lavorante",
-        "mastro_fornaio"
-      ],
-      "turni": [
-        4,
-        12
-      ],
-      "paga": [
-        600,
-        1000,
-        1600
-      ],
-      "attrezzo": "minecraft:wooden_shovel",
-      "gesti": [
-        "banco_panificio",
-        "scaffale_pane",
-        "cesta_pane",
-        "madia",
-        "forno"
-      ]
-    },
-    {
-      "id": "pasticcere",
-      "mastro": "PASTICCERE",
-      "gradi": [
-        "garzone",
-        "lavorante",
-        "mastro_pasticcere"
-      ],
-      "turni": [
-        4,
-        12
-      ],
-      "paga": [
-        600,
-        1100,
-        1700
-      ],
-      "attrezzo": "minecraft:brush",
-      "gesti": [
-        "vetrina_dolci",
-        "guantiera",
-        "banco_gelati",
-        "pozzetto_granita"
-      ]
-    },
-    {
-      "id": "barista",
-      "mastro": "BARISTA",
-      "gradi": [
-        "garzone",
-        "barista",
-        "maestro_del_caffe"
-      ],
-      "turni": [
-        3,
-        10
-      ],
-      "paga": [
-        500,
-        900,
-        1400
-      ],
-      "attrezzo": "minecraft:bucket",
-      "gesti": [
-        "macchina_caffe_leva",
-        "macinadosatore",
-        "bancone_bar",
-        "cassa_bar",
-        "frigo_bibite"
-      ]
-    },
-    {
-      "id": "pescivendolo",
-      "mastro": "PESCIVENDOLO",
-      "gradi": [
-        "garzone",
-        "banconiere",
-        "mastro_pescivendolo"
-      ],
-      "turni": [
-        4,
-        12
-      ],
-      "paga": [
-        600,
-        1000,
-        1500
-      ],
-      "attrezzo": "minecraft:shears",
-      "gesti": [
-        "banco_pesce",
-        "cassetta_pesce",
-        "bilancia_bottega"
-      ]
-    },
-    {
-      "id": "corallaro",
-      "mastro": "ARTIGIANO",
-      "gradi": [
-        "apprendista",
-        "lavorante",
-        "mastro_corallaro"
-      ],
-      "turni": [
-        5,
-        15
-      ],
-      "paga": [
-        700,
-        1300,
-        2200
-      ],
-      "attrezzo": "minecraft:flint_and_steel",
-      "gesti": [
-        "banco",
-        "tavolo",
-        "vetrinetta_gioielli"
-      ]
-    }
-  ]
+ "_": "Il catalogo dei mestieri trapanesi che si imparano a bottega (fase 16 [NC-40-43]): chi è il mastro, i gradi, i turni per passare di grado, la paga di un turno per grado, l'attrezzo numerato che il mastro consegna a ogni grado. I gesti: gli arredi della bottega su cui il lavoro si fa con le mani; ogni gesto durante il turno vale sei minuti.",
+ "mestieri": [
+  {
+   "id": "panettiere",
+   "mastro": "PANETTIERE",
+   "gradi": [
+    "garzone",
+    "lavorante",
+    "mastro_fornaio"
+   ],
+   "turni": [
+    4,
+    12
+   ],
+   "paga": [
+    600,
+    1000,
+    1600
+   ],
+   "attrezzo": "minecraft:wooden_shovel",
+   "gesti": [
+    "banco_panificio",
+    "scaffale_pane",
+    "cesta_pane",
+    "madia",
+    "forno"
+   ]
+  },
+  {
+   "id": "pasticcere",
+   "mastro": "PASTICCERE",
+   "gradi": [
+    "garzone",
+    "lavorante",
+    "mastro_pasticcere"
+   ],
+   "turni": [
+    4,
+    12
+   ],
+   "paga": [
+    600,
+    1100,
+    1700
+   ],
+   "attrezzo": "minecraft:brush",
+   "gesti": [
+    "vetrina_dolci",
+    "guantiera",
+    "banco_gelati",
+    "pozzetto_granita"
+   ]
+  },
+  {
+   "id": "barista",
+   "mastro": "BARISTA",
+   "gradi": [
+    "garzone",
+    "barista",
+    "maestro_del_caffe"
+   ],
+   "turni": [
+    3,
+    10
+   ],
+   "paga": [
+    500,
+    900,
+    1400
+   ],
+   "attrezzo": "minecraft:bucket",
+   "gesti": [
+    "macchina_caffe_leva",
+    "macinadosatore",
+    "bancone_bar",
+    "cassa_bar",
+    "frigo_bibite"
+   ]
+  },
+  {
+   "id": "pescivendolo",
+   "mastro": "PESCIVENDOLO",
+   "gradi": [
+    "garzone",
+    "banconiere",
+    "mastro_pescivendolo"
+   ],
+   "turni": [
+    4,
+    12
+   ],
+   "paga": [
+    600,
+    1000,
+    1500
+   ],
+   "attrezzo": "minecraft:shears",
+   "gesti": [
+    "banco_pesce",
+    "cassetta_pesce",
+    "bilancia_bottega"
+   ]
+  },
+  {
+   "id": "corallaro",
+   "mastro": "ARTIGIANO",
+   "gradi": [
+    "apprendista",
+    "lavorante",
+    "mastro_corallaro"
+   ],
+   "turni": [
+    5,
+    15
+   ],
+   "paga": [
+    700,
+    1300,
+    2200
+   ],
+   "attrezzo": "minecraft:flint_and_steel",
+   "gesti": [
+    "banco",
+    "tavolo",
+    "vetrinetta_gioielli"
+   ]
+  },
+  {
+   "id": "panellaro",
+   "mastro": "RISTORATORE",
+   "gradi": [
+    "garzone",
+    "friggitore",
+    "mastro_panellaro"
+   ],
+   "turni": [
+    4,
+    12
+   ],
+   "paga": [
+    550,
+    950,
+    1450
+   ],
+   "attrezzo": "minecraft:bowl",
+   "gesti": [
+    "friggitrice_panelle",
+    "pentolone_panelle",
+    "tavola_panelle",
+    "vetrina_tavola_calda"
+   ]
+  }
+ ]
 }

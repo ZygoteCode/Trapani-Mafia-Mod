@@ -339,6 +339,12 @@ final class Shops {
 				on(c, 3, "macchina_caffe_leva");
 				alone("frigo_bibite", 1);
 				f.place("forno_pane", true, (i, d) -> f.away(i) * 0.4);
+				// the corner of the panellaro (phase 16 [NC-40]): the fryer and the pot of batter against the wall, the marble where the batter sets
+				f.place("friggitrice_panelle", true, (i, d) -> f.away(i) * 0.4);
+				f.place("pentolone_panelle", true, (i, d) -> f.away(i) * 0.35);
+				if (room) {
+					f.place("tavola_panelle", false, (i, d) -> d == 0 ? 2 : -1);
+				}
 				tables("tavolo_quadri", "sedia_impagliata", Math.min(8, size / 7), true);
 				picture();
 			}

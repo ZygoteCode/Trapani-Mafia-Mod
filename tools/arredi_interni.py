@@ -450,6 +450,9 @@ PIECES = {
     "fiocco_rosa": dict(names=("Fiocco rosa", "Pink Birth Bow", "Ciocca rosa"), sound="wool", soft=True),
     "fiocco_azzurro": dict(names=("Fiocco azzurro", "Blue Birth Bow", "Ciocca celesti"), sound="wool", soft=True),
     "scatolone": dict(names=("Scatolone del trasloco", "Moving Box", "Scatuluni dô traslocu"), sound="wool", hard=0.4, shape=[2, 0, 2, 14, 10, 14]),
+    "friggitrice_panelle": dict(names=("Friggitrice delle panelle", "Panelle Fryer", "Friggitrici dî panelli"), sound="metal", hard=2.5, shape=[1, 0, 2, 15, 12, 14]),
+    "pentolone_panelle": dict(names=("Pentolone dell’impasto di ceci", "Pot of Chickpea Batter", "Pignatuni di l’mpastu di ciciri"), sound="metal", hard=2, shape=[2, 0, 2, 14, 13, 14]),
+    "tavola_panelle": dict(names=("Tavola di marmo delle panelle", "Marble Table of Panelle", "Tàvula di màrmuru dî panelli"), sound="stone", hard=2.5, shape=[0, 0, 0, 16, 14, 16]),
     "pila_scatoloni": dict(names=("Pila di scatoloni del trasloco", "Stack of Moving Boxes", "Pila di scatuluna dô traslocu"), sound="wool", hard=0.4, shape=[1, 0, 1, 15, 15, 15]),
     "scatolone_aperto": dict(names=("Scatolone aperto con i libri", "Open Box of Books", "Scatuluni rapertu chî libbra"), sound="wool", hard=0.4, shape=[2, 0, 2, 14, 9, 14]),
 }

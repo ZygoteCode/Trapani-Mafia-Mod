@@ -114,3 +114,7 @@ Il sogno che un cittadino racconta (`dialogue.Sogni`) si può aiutare dove è ne
 
 Arancina, pane cunzato e cannolo si mangiano camminando (`FoodFeature.walking`: 0,6 secondi invece della sosta di un pasto). Il cuoppo di panelle (`CuoppuItem`), venduto dalle friggitorie dalle 10:30 a € 2,50, ha sei panelle: ogni clic ne mangia una senza fermarsi (3 di fame), la barra dice quante ne restano e mentre si è in città ne torna una al minuto. Il cùscusu di pesce (`CuscusuItem`) mangiato vicino agli altri giocatori, entro otto blocchi, riempie anche il loro piatto e dà a tutti dieci secondi di rigenerazione. Le gelaterie d'estate hanno il caldo freddo (€ 4,50). L'icona e l'oggetto in mano di cuoppo e caldo freddo sono fatti da `tools/gen_item_textures.py` e `tools/gen_oggetti.py` (MCP di Blockbench). Prove: `ShopCatalogTest`.
 
+## Il panellaro (v0.11.0, fase 16)
+
+Sesto mestiere del catalogo (`data/trapani_mafia/mestieri/catalogo.json`): il panellaro si impara dal ristoratore al lavoro (garzone, friggitore, mastro panellaro; paga da € 5,50 a € 14,50 per turno; la ciotola numerata come attrezzo). I gesti sono la friggitrice delle panelle, il pentolone dell'impasto di ceci, la tavola di marmo dove l'impasto si rapprende e si taglia a quadri, e la vetrina della tavola calda. I tre arredi nuovi sono fatti da `tools/gen_friggitoria.py` nel MCP di Blockbench e stanno negli interni delle friggitorie (`Shops`, voce TAKEAWAY), contro il muro, con la tavola nelle botteghe più grandi.
+
