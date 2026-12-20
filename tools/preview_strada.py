@@ -7,7 +7,7 @@ cell, the shade of every side).
     python -P -E tools/preview_strada.py corso -520 66 160 90 5             from x y z, looking to yaw 90 (west), 5 degrees down
     python -P -E tools/preview_strada.py corso -520 66 160 90 5 notte out.png 1280 720
 
-The yaw is the game's: 0 south, 90 west, 180 north, 270 east. y is the height of the eyes. "giorno" or "notte" may follow, then
+The yaw is the game's: 0 south, 90 west, 180 north, 270 east. y is the height of the eyes. "giorno", "sera" (the warm light of dusk) or "notte" may follow, then
 the picture's name and its size; and at the end "figure=<file.json>", the people and the animals to put in it (tools/figure_bb.py), and
 "acqua=#rrggbb", the colour the water has in the biome.
 """
@@ -76,8 +76,9 @@ def lamp(state):
 
 
 class Scene:
-    def __init__(self, name, night=False):
+    def __init__(self, name, night=False, dusk=False):
         self.name = name
+        self.dusk = dusk and not night
         self.palette, self.blocks, self.origin = city.load(name)
         self.assets = city.Assets()
         self.view = city.View(self.assets, 0, 16)
@@ -108,9 +109,11 @@ class Scene:
             f = level / 15
             return f / (4 - 3 * f)
 
-        day = 0.16 if self.night else 1.0
+        day = 0.16 if self.night else 0.62 if self.dusk else 1.0
         s, g = curve(sky) * day, curve(glow) * 1.15
-        colour = np.array([max(s * (0.62 if self.night else 1), g), max(s * (0.72 if self.night else 1), g * 0.88), max(s, g * 0.68)])
+        # the night is blue, the dusk is warm: the sun low over the sea, the shadows already cool
+        red, green, blue = (0.62, 0.72, 1.0) if self.night else (1.08, 0.86, 0.72) if self.dusk else (1.0, 1.0, 1.0)
+        colour = np.array([max(s * red, g), max(s * green, g * 0.88), max(s * blue, g * 0.68)])
         return np.clip(0.04 + 0.96 * colour, 0, 1)
 
     def faces(self, state, look):
@@ -253,10 +256,10 @@ class Scene:
         right = np.array([-math.cos(yaw), 0.0, -math.sin(yaw)])
         up = np.cross(right, ahead)
         eye = np.array(eye, np.float64)
-        sky_top, sky_low = (np.array(c, np.float32) for c in (((10, 14, 30), (24, 30, 52)) if self.night else ((112, 160, 228), (190, 212, 235))))
+        sky_top, sky_low = (np.array(c, np.float32) for c in (((10, 14, 30), (24, 30, 52)) if self.night else ((58, 76, 132), (238, 158, 104)) if self.dusk else ((112, 160, 228), (190, 212, 235))))
         rows = np.linspace(0, 1, height, dtype=np.float32)[:, None, None]
         canvas = np.broadcast_to(sky_top * (1 - rows) + sky_low * rows, (height, width, 3)).copy()
-        fog = np.array((20, 24, 42) if self.night else (190, 212, 235), np.float32)
+        fog = np.array((20, 24, 42) if self.night else (196, 146, 120) if self.dusk else (190, 212, 235), np.float32)
         depth = np.full((height, width), np.inf, np.float32)
         x0, y0, z0 = self.origin
         h, d, w = self.blocks.shape
@@ -409,11 +412,12 @@ def main(argv):
         if a.startswith("acqua="):  # the colour of the water in the biome, #rrggbb
             city.TINTS["water"] = tuple(int(a[-6:][k:k + 2], 16) for k in (0, 2, 4))
     night = bool(rest) and rest[0] == "notte"
-    if rest and rest[0] in ("giorno", "notte"):
+    dusk = bool(rest) and rest[0] == "sera"
+    if rest and rest[0] in ("giorno", "sera", "notte"):
         rest = rest[1:]
     out = rest[0] if rest else os.path.join(city.SRC, name + "-strada.png")
     size = (int(rest[1]), int(rest[2])) if len(rest) > 2 else (1280, 720)
-    scene = Scene(name, night)
+    scene = Scene(name, night, dusk)
     for path in figures:
         with open(path, encoding="utf-8") as f:
             scene.figures += json.load(f)

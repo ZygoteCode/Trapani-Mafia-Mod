@@ -118,6 +118,7 @@ public final class EventsFeature implements ModInitializer {
 		Lutto.register();
 		Nascite.register();
 		Traslochi.register();
+		Comitiva.register();
 		CenaSanGiuseppe.register();
 		TrombaMarina.register();
 		Partite.register();
