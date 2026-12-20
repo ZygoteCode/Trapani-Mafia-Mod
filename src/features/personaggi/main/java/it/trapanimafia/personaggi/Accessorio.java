@@ -21,7 +21,9 @@ public enum Accessorio {
 	/** For the days of the calendar (phase 11): the Carnival mask of the children, the basket of the Dead, the chrysanthemums for the cemetery, the laurel of San Giuseppe, the bagpipe of the novena. */
 	MASCHERA(true), CANNISTRU(false), CRISANTEMI(false), RAMO_ALLORO(false), CIARAMEDDA(false),
 	/** The maroon scarf of who goes to see the granata on Sunday. */
-	SCIARPA_GRANATA(true);
+	SCIARPA_GRANATA(true),
+	/** The box of who moves house, carried before the body with both hands (phase 16). */
+	SCATOLA_TRASLOCO(false);
 
 	private final boolean worn;
 

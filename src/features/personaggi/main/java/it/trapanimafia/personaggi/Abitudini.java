@@ -60,6 +60,10 @@ public final class Abitudini {
 	}
 
 	public static Abitudine of(Momento m) {
+		// the morning of a move: a box in the arms, from the van to the door and back (phase 16)
+		if (m.doing() == Activity.TRASLOCO && m.age() >= 12) {
+			return Abitudine.keeps(SCATOLA_TRASLOCO, Gesto.PORTA);
+		}
 		Abitudine feast = feast(m);
 		if (feast != null) {
 			return feast;

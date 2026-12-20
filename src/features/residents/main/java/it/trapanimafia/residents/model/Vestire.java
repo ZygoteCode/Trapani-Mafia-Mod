@@ -65,6 +65,7 @@ public final class Vestire {
 		long id = r.id().getMostSignificantBits() ^ r.id().getLeastSignificantBits() * 31;
 		// one wears the same thing for some days, and not all change on the same one
 		int outfit = (int) Math.floorMod(Math.floorDiv(day + (id & 3), 2), (long) Aspetto.OUTFITS);
-		return Aspetto.number(who.female(), who.age(), (int) (id ^ id >>> 32), dress, NameDays.dayOfYear(CityCalendar.cycleDay(day)), outfit);
+		return Aspetto.withSkin(Aspetto.number(who.female(), who.age(), (int) (id ^ id >>> 32), dress, NameDays.dayOfYear(CityCalendar.cycleDay(day)), outfit),
+				Origine.of(who).skin());
 	}
 }

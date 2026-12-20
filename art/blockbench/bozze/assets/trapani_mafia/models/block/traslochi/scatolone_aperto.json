@@ -1,0 +1,464 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "0": "trapani_mafia:block/arredi/cartone_lato",
+  "1": "trapani_mafia:block/arredi/cartone_dentro",
+  "2": "trapani_mafia:block/arredi/libri_dorsi",
+  "particle": "trapani_mafia:block/arredi/cartone_lato"
+ },
+ "elements": [
+  {
+   "name": "fianchi",
+   "from": [
+    2,
+    0,
+    2
+   ],
+   "to": [
+    14,
+    9,
+    14
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      12.0,
+      9.0
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      0.0,
+      12.0,
+      9.0
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      0.0,
+      12.0,
+      9.0
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      0.0,
+      12.0,
+      9.0
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      0.0,
+      0.0,
+      12.0,
+      12.0
+     ],
+     "texture": "#1"
+    }
+   }
+  },
+  {
+   "name": "dentro_nord",
+   "from": [
+    2.2,
+    0.5,
+    2.2
+   ],
+   "to": [
+    13.8,
+    9,
+    2.2
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0.0,
+      0.0,
+      11.6,
+      8.5
+     ],
+     "texture": "#1"
+    }
+   }
+  },
+  {
+   "name": "dentro_sud",
+   "from": [
+    2.2,
+    0.5,
+    13.8
+   ],
+   "to": [
+    13.8,
+    9,
+    13.8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      11.6,
+      8.5
+     ],
+     "texture": "#1"
+    }
+   }
+  },
+  {
+   "name": "dentro_ovest",
+   "from": [
+    2.2,
+    0.5,
+    2.2
+   ],
+   "to": [
+    2.2,
+    9,
+    13.8
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      0.0,
+      0.0,
+      11.6,
+      8.5
+     ],
+     "texture": "#1"
+    }
+   }
+  },
+  {
+   "name": "dentro_est",
+   "from": [
+    13.8,
+    0.5,
+    2.2
+   ],
+   "to": [
+    13.8,
+    9,
+    13.8
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      0.0,
+      0.0,
+      11.6,
+      8.5
+     ],
+     "texture": "#1"
+    }
+   }
+  },
+  {
+   "name": "libri",
+   "from": [
+    3,
+    0.5,
+    4
+   ],
+   "to": [
+    12,
+    8.2,
+    9
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      9.0,
+      7.7
+     ],
+     "texture": "#2"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      0.0,
+      9.0,
+      7.7
+     ],
+     "texture": "#2"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      0.0,
+      5.0,
+      7.7
+     ],
+     "texture": "#2"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      0.0,
+      5.0,
+      7.7
+     ],
+     "texture": "#2"
+    },
+    "up": {
+     "uv": [
+      0.0,
+      0.0,
+      9.0,
+      5.0
+     ],
+     "texture": "#2"
+    }
+   }
+  },
+  {
+   "name": "libro_storto",
+   "from": [
+    3.2,
+    0.5,
+    9.6
+   ],
+   "to": [
+    11.5,
+    7.6,
+    11.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      8.3,
+      7.1
+     ],
+     "texture": "#2"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      0.0,
+      8.3,
+      7.1
+     ],
+     "texture": "#2"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      0.0,
+      1.8,
+      7.1
+     ],
+     "texture": "#2"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      0.0,
+      1.8,
+      7.1
+     ],
+     "texture": "#2"
+    },
+    "up": {
+     "uv": [
+      0.0,
+      0.0,
+      8.3,
+      1.8
+     ],
+     "texture": "#2"
+    }
+   },
+   "rotation": {
+    "origin": [
+     7,
+     0.5,
+     10.5
+    ],
+    "axis": "x",
+    "angle": -18
+   }
+  },
+  {
+   "name": "falda_nord_su",
+   "from": [
+    2,
+    9,
+    -2.6
+   ],
+   "to": [
+    14,
+    9.01,
+    2
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0.0,
+      0.0,
+      12.0,
+      4.6
+     ],
+     "texture": "#1"
+    },
+    "down": {
+     "uv": [
+      0.0,
+      0.0,
+      12.0,
+      4.6
+     ],
+     "texture": "#1"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     9,
+     2
+    ],
+    "axis": "x",
+    "angle": -30
+   }
+  },
+  {
+   "name": "falda_sud_su",
+   "from": [
+    2,
+    9,
+    14
+   ],
+   "to": [
+    14,
+    9.01,
+    18.6
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0.0,
+      0.0,
+      12.0,
+      4.6
+     ],
+     "texture": "#1"
+    },
+    "down": {
+     "uv": [
+      0.0,
+      0.0,
+      12.0,
+      4.6
+     ],
+     "texture": "#1"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     9,
+     14
+    ],
+    "axis": "x",
+    "angle": 30
+   }
+  },
+  {
+   "name": "falda_ovest_su",
+   "from": [
+    -2.6,
+    9,
+    2
+   ],
+   "to": [
+    2,
+    9.01,
+    14
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0.0,
+      0.0,
+      4.6,
+      12.0
+     ],
+     "texture": "#1"
+    },
+    "down": {
+     "uv": [
+      0.0,
+      0.0,
+      4.6,
+      12.0
+     ],
+     "texture": "#1"
+    }
+   },
+   "rotation": {
+    "origin": [
+     2,
+     9,
+     8
+    ],
+    "axis": "z",
+    "angle": 30
+   }
+  },
+  {
+   "name": "falda_est_su",
+   "from": [
+    14,
+    9,
+    2
+   ],
+   "to": [
+    18.6,
+    9.01,
+    14
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0.0,
+      0.0,
+      4.6,
+      12.0
+     ],
+     "texture": "#1"
+    },
+    "down": {
+     "uv": [
+      0.0,
+      0.0,
+      4.6,
+      12.0
+     ],
+     "texture": "#1"
+    }
+   },
+   "rotation": {
+    "origin": [
+     14,
+     9,
+     8
+    ],
+    "axis": "z",
+    "angle": -30
+   }
+  }
+ ]
+}

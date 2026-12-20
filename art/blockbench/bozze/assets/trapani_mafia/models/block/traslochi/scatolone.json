@@ -1,0 +1,89 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "0": "trapani_mafia:block/arredi/cartone_lato",
+  "1": "trapani_mafia:block/arredi/cartone_sopra",
+  "2": "trapani_mafia:block/arredi/cartone_dentro",
+  "particle": "trapani_mafia:block/arredi/cartone_lato"
+ },
+ "elements": [
+  {
+   "name": "scatola",
+   "from": [
+    2,
+    0,
+    2
+   ],
+   "to": [
+    14,
+    10,
+    14
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      12.0,
+      10.0
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      0.0,
+      12.0,
+      10.0
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      0.0,
+      12.0,
+      10.0
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      0.0,
+      12.0,
+      10.0
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      0.0,
+      0.0,
+      12.0,
+      12.0
+     ],
+     "texture": "#1"
+    },
+    "down": {
+     "uv": [
+      0.0,
+      0.0,
+      12.0,
+      12.0
+     ],
+     "texture": "#2"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     5,
+     8
+    ],
+    "axis": "y",
+    "angle": 8
+   }
+  }
+ ]
+}

@@ -1,0 +1,394 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "scatola_trasloco",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "032e5c1a-bad7-4d11-9e51-768e565d0bc9",
+			"name": "scatola",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				2,
+				-2,
+				1
+			],
+			"to": [
+				14,
+				7,
+				13
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						12,
+						9
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						24,
+						0,
+						36,
+						9
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						12,
+						0,
+						24,
+						9
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						36,
+						0,
+						48,
+						9
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						9,
+						12,
+						21
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						12,
+						9,
+						24,
+						21
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "f5078ced-c919-4db9-8dec-8c581f13bf35",
+			"name": "nastro_sopra",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				6.5,
+				7,
+				0.9
+			],
+			"to": [
+				9.5,
+				7.2,
+				13.1
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						21,
+						3,
+						21.2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						6,
+						21,
+						18.2,
+						21.2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						3,
+						21,
+						6,
+						21.2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						19,
+						21,
+						31.2,
+						21.2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						22,
+						3,
+						34.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						3,
+						22,
+						6,
+						34.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "a190fa6b-e49b-439f-9347-ee10eb506932",
+			"name": "nastro_davanti",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				6.5,
+				4.4,
+				0.8
+			],
+			"to": [
+				9.5,
+				7,
+				1
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						35,
+						3,
+						37.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						6,
+						35,
+						6.2,
+						37.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						3,
+						35,
+						6,
+						37.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						7,
+						35,
+						7.2,
+						37.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						32,
+						21,
+						35,
+						21.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						35,
+						21,
+						38,
+						21.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "5f9c48d4-66c2-4510-ad12-6dcb1271369f",
+			"name": "nastro_dietro",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				6.5,
+				4.4,
+				13
+			],
+			"to": [
+				9.5,
+				7,
+				13.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						35,
+						11,
+						37.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						14,
+						35,
+						14.2,
+						37.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						11,
+						35,
+						14,
+						37.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						15,
+						35,
+						15.2,
+						37.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						38,
+						21,
+						41,
+						21.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						41,
+						21,
+						44,
+						21.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"032e5c1a-bad7-4d11-9e51-768e565d0bc9",
+		"f5078ced-c919-4db9-8dec-8c581f13bf35",
+		"a190fa6b-e49b-439f-9347-ee10eb506932",
+		"5f9c48d4-66c2-4510-ad12-6dcb1271369f"
+	],
+	"textures": [
+		{
+			"uuid": "70c48701-748c-4fad-b24f-7f091db69070",
+			"name": "scatola_trasloco.png",
+			"source": "data:image/png;base64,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",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/scatola_trasloco.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

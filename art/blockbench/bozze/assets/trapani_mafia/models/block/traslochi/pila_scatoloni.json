@@ -1,0 +1,158 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "0": "trapani_mafia:block/arredi/cartone_lato",
+  "1": "trapani_mafia:block/arredi/cartone_sopra",
+  "2": "trapani_mafia:block/arredi/cartone_dentro",
+  "particle": "trapani_mafia:block/arredi/cartone_lato"
+ },
+ "elements": [
+  {
+   "name": "sotto",
+   "from": [
+    1,
+    0,
+    1.5
+   ],
+   "to": [
+    15,
+    8,
+    14.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      14.0,
+      8.0
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      0.0,
+      14.0,
+      8.0
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      0.0,
+      13.0,
+      8.0
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      0.0,
+      13.0,
+      8.0
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      0.0,
+      0.0,
+      14.0,
+      13.0
+     ],
+     "texture": "#1"
+    },
+    "down": {
+     "uv": [
+      0.0,
+      0.0,
+      14.0,
+      13.0
+     ],
+     "texture": "#2"
+    }
+   }
+  },
+  {
+   "name": "sopra",
+   "from": [
+    3,
+    8,
+    3
+   ],
+   "to": [
+    12,
+    15,
+    12
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      9.0,
+      7.0
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      0.0,
+      9.0,
+      7.0
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      0.0,
+      9.0,
+      7.0
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      0.0,
+      9.0,
+      7.0
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      0.0,
+      0.0,
+      9.0,
+      9.0
+     ],
+     "texture": "#1"
+    },
+    "down": {
+     "uv": [
+      0.0,
+      0.0,
+      9.0,
+      9.0
+     ],
+     "texture": "#2"
+    }
+   },
+   "rotation": {
+    "origin": [
+     7.5,
+     11.5,
+     7.5
+    ],
+    "axis": "y",
+    "angle": -12
+   }
+  }
+ ]
+}

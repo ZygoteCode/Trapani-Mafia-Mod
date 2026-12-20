@@ -2,6 +2,9 @@
 
 ## 0.11.0 — in corso
 
+### La vita di tutti i giorni (fase 16)
+- **Chi arriva e chi parte**: le origini della Trapani di oggi nel censimento (una famiglia su venti nata all'estero, con i suoi nomi e le tonalità della pelle; altre dalla Sicilia, dal rientro, dall'Italia); due arrivi e due partenze a ciclo; la mattina del trasloco il furgone di Blockbench con le porte che si aprono, gli scatoloni sul marciapiede, chi trasloca con la scatola in braccio, la mano da dare con tre scatoloni, il furgone che riparte lungo la via; benvenuti, provenienze, partenze, genitori che raccontano, la mamma che avvisa e la Gazzetta.
+
 ### Il siciliano (fase 17)
 - **Minecraft in siciliano**: 7.108 testi del gioco base tradotti in due giri (blocchi, oggetti, opzioni, menu, tasti, progressi, creature, biomi, messaggi di morte, sottotitoli dei suoni, stendardi, regole del mondo, schermate di rete e dei pacchetti), con i segnaposto controllati; restano in italiano comandi, Realms e schermate di prova. `tools/esporta_siciliano.py` scrive anche il file per i revisori con le parole incerte segnate (resta in locale: ha accanto i testi di Mojang).
 

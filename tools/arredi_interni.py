@@ -449,6 +449,9 @@ PIECES = {
     "triangolo_emergenza": dict(names=("Triangolo di emergenza", "Warning Triangle", "Triangulu d’emergenza"), sound="metal", soft=True),
     "fiocco_rosa": dict(names=("Fiocco rosa", "Pink Birth Bow", "Ciocca rosa"), sound="wool", soft=True),
     "fiocco_azzurro": dict(names=("Fiocco azzurro", "Blue Birth Bow", "Ciocca celesti"), sound="wool", soft=True),
+    "scatolone": dict(names=("Scatolone del trasloco", "Moving Box", "Scatuluni dô traslocu"), sound="wool", hard=0.4, shape=[2, 0, 2, 14, 10, 14]),
+    "pila_scatoloni": dict(names=("Pila di scatoloni del trasloco", "Stack of Moving Boxes", "Pila di scatuluna dô traslocu"), sound="wool", hard=0.4, shape=[1, 0, 1, 15, 15, 15]),
+    "scatolone_aperto": dict(names=("Scatolone aperto con i libri", "Open Box of Books", "Scatuluni rapertu chî libbra"), sound="wool", hard=0.4, shape=[2, 0, 2, 14, 9, 14]),
 }
 
 

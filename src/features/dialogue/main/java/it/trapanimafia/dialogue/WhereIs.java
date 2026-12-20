@@ -81,6 +81,7 @@ final class WhereIs {
 			case RESTAURANT -> "unni_tavula";
 			case FRESCO -> "unni_friscu";
 			case MARE -> "unni_spiaggia";
+			case TRASLOCO -> "unni_trasloco";
 		};
 	}
 }

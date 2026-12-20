@@ -9,7 +9,9 @@ public enum Activity {
 	/** Sitting before the door on a summer evening, "a pigghiari u friscu". */
 	FRESCO(true),
 	/** On the beach, on a sunbed or a towel, or with the feet in the water. */
-	MARE(true);
+	MARE(true),
+	/** The morning of a move: from the van to the front door and back, a box in the arms (phase 16). */
+	TRASLOCO(true);
 
 	private final boolean outdoors;
 

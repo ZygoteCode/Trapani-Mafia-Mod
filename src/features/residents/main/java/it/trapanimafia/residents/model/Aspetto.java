@@ -25,6 +25,10 @@ public record Aspetto(List<Strato> layers, int skin, int hair, int eyes, int lip
 	private static final String AGES = "ctyae", WEATHERS = "hmc";
 
 	private static final int[] SKIN = {0xF0CDB0, 8, 0xE8BC98, 20, 0xDFAE88, 26, 0xD39E76, 22, 0xC08A62, 12, 0xA8734E, 5, 0x8A5A3C, 2, 0x6A4330, 2};
+	/** The shades of who comes from elsewhere (Origine.skin): olive and brown, dark, fair. The first is the Mediterranean one above. */
+	private static final int[][] SKINS = {SKIN, {0xD7A67E, 10, 0xC8956C, 24, 0xB78458, 28, 0xA06E48, 22, 0x87593A, 12, 0x6E4630, 4},
+			{0x8A5A3C, 10, 0x744A30, 26, 0x5E3A26, 32, 0x4A2E1E, 24, 0x3A2418, 8}, {0xF6DCC8, 18, 0xF2D0B4, 32, 0xEAC2A0, 30, 0xE0B48E, 20}};
+	private static final int[] DARK_EYES = {0x2A1C12, 40, 0x3A2818, 40, 0x4E3620, 20};
 	private static final int[] HAIR = {0x1E1A18, 20, 0x33261E, 24, 0x4A3526, 20, 0x5E4430, 12, 0x6E4A2E, 8, 0x8A5F3A, 6, 0xA97E4E, 4, 0xC9A468, 2, 0x7A3322, 2};
 	private static final int[] DYED = {0xC9A468, 10, 0xDCC08A, 6, 0x7A3322, 8, 0x9A4A2E, 6, 0x4A2A3A, 4, 0x1E1A18, 6};
 	private static final int[] GREY = {0x6E6A66, 6, 0x8C8884, 10, 0xB4B0AC, 12, 0xDEDBD6, 8};
@@ -51,6 +55,11 @@ public record Aspetto(List<Strato> layers, int skin, int hair, int eyes, int lip
 		return (female ? 1 : 0) | years << 1 | dress.ordinal() << 4 | WEATHERS.indexOf(weather(dayOfYear)) << 10 | (long) Math.floorMod(outfit, OUTFITS) << 12 | (who & 0xFFFFFFFFL) << 16;
 	}
 
+	/** The same number with the shades of the skin of an origin (0 to 3, see Origine.skin); the bits were free, so 0 changes nobody. */
+	public static long withSkin(long number, int shades) {
+		return number & ~(3L << 14) | (long) (shades & 3) << 14;
+	}
+
 	/** How warm one dresses on a day of the year: h in the summer, c in the winter, m in between. */
 	public static char weather(int dayOfYear) {
 		return dayOfYear >= 148 && dayOfYear < 268 ? 'h' : dayOfYear >= 325 || dayOfYear < 78 ? 'c' : 'm';
@@ -63,7 +72,7 @@ public record Aspetto(List<Strato> layers, int skin, int hair, int eyes, int lip
 		char age = AGES.charAt(Math.min(years, AGES.length() - 1)), weather = WEATHERS.charAt(Math.min((int) (number >> 10 & 3), WEATHERS.length() - 1));
 		Abito dress = Abito.byNumber((int) (number >> 4 & 63));
 		long who = number >>> 16 & 0xFFFFFFFFL;
-		return new Maker(female, age, weather, dress, who, number >>> 12 & 3).make();
+		return new Maker(female, age, weather, dress, who, number >>> 12 & 3, (int) (number >>> 14 & 3)).make();
 	}
 
 	/** Puts somebody together: first the body, always drawn in the same order, then the clothes. */
@@ -76,7 +85,11 @@ public record Aspetto(List<Strato> layers, int skin, int hair, int eyes, int lip
 		private final List<Strato> layers = new ArrayList<>();
 		private final Set<Parte> parts = EnumSet.of(Parte.ORECCHIE);
 
-		Maker(boolean female, char age, char weather, Abito dress, long who, long outfit) {
+		/** Which shades of the skin (SKINS). */
+		private final int shades;
+
+		Maker(boolean female, char age, char weather, Abito dress, long who, long outfit, int shades) {
+			this.shades = shades;
 			this.female = female;
 			this.age = age;
 			this.weather = weather;
@@ -87,7 +100,7 @@ public record Aspetto(List<Strato> layers, int skin, int hair, int eyes, int lip
 
 		Aspetto make() {
 			boolean child = age == 'c', old = age == 'e';
-			int skin = colour(SKIN, born), eyes = colour(EYES, born), lips = colour(female && !child ? WOMEN_LIPS : MEN_LIPS, born);
+			int skin = colour(SKINS[shades], born), eyes = colour(shades == 1 || shades == 2 ? DARK_EYES : EYES, born), lips = colour(female && !child ? WOMEN_LIPS : MEN_LIPS, born);
 			int chance = born.nextInt(100), natural = colour(HAIR, born), dyed = colour(DYED, born), grey = colour(GREY, born);
 			int hair = old ? (female && chance < 30 ? dyed : chance < 92 ? grey : natural) : age == 'a' ? (chance < 14 ? grey : female && chance < 36 ? dyed : natural) : female && !child && chance < 18 ? dyed : natural;
 			layers.add(new Strato("corpo", 0, 0));

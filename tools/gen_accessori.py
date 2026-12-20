@@ -677,6 +677,34 @@ def cufina_pane():
 
 
 @thing
+def scatola_trasloco():
+    """The box of a move, carried before the body with both hands (phase 16): brown cardboard with its flutes, the tape over the top, a white label
+    and a line of marker on the side."""
+    t = Thing("scatola_trasloco", 2401, 64)
+    card, dark, tape, ink = hexc("#B98A55"), hexc("#9A6E42"), hexc("#D9C590"), hexc("#5A3E2A")
+
+    def paint(side, i, j, w, h):
+        if side == "up":
+            return shade(card, 1.04 if j % 3 else 0.97)
+        if side == "down":
+            return shade(dark, 0.9)
+        if 1 <= i <= 4 and 1 <= j <= 3:
+            return shade((236, 232, 222), 0.95 if i == 4 or j == 3 else 1.0)  # the label
+        if (i, j) in ((1, 6), (2, 6), (3, 5), (4, 5), (5, 6), (6, 6), (7, 5)):
+            return ink  # what is inside, in marker
+        if j == h - 1:
+            return shade(dark, 0.95)
+        return shade(card, 1.05 if i % 3 == 0 else 0.97 if i % 3 == 2 else 1.0)
+    t.box("scatola", (2, -2, 1), (12, 9, 12), paint)
+    # the packing tape over the top and down the two ends, standing a hair off the cardboard
+    sticky = lambda side, i, j, w, h: shade(tape, 1.1 if side == "up" and i == 0 else 0.92 if i == w - 1 else 1.0)  # noqa: E731
+    t.box("nastro_sopra", (6.5, 7, 0.9), (3, 0.2, 12.2), sticky)
+    t.box("nastro_davanti", (6.5, 4.4, 0.8), (3, 2.6, 0.2), sticky)
+    t.box("nastro_dietro", (6.5, 4.4, 13), (3, 2.6, 0.2), sticky)
+    return t
+
+
+@thing
 def ciaccula():
     """The wooden clapper that gives the orders to who carries: a board with its handle and the loose one that strikes it."""
     t = Thing("ciaccula", 2201, 32)
@@ -905,6 +933,8 @@ DISPLAY = {
     # with the arm before the body the model's up is forward and up: these are turned until they stand
     "ciaccula": display(((20, 0, 0), (0, 3, 1), 0.66)), "cero": display(((32, 0, 0), (0, 3, 1), 0.8)), "stendardo": display(((13, 0, 0), (0, 2, 1), 1.75)), "tamburo": display(other=((46, 0, 0), (-5, 2.4, 2.6), 0.72), hand=((46, 0, 0), (5, 2.4, 2.6), 0.72)),
     "bacchetta": display(((0, 0, 0), (0, 3, 1), 0.6)),
+    # held between both hands before the chest, as the tray of sweets is (Gesto.PORTA)
+    "scatola_trasloco": display(((24, 0, 0), (-4.8, 3.0, 2.0), 0.66)),
     "cannistru": display(hanging(11.2, 0.62)), "crisantemi": display(((24, 0, 0), (0, 3, 1), 0.7)), "ramo_alloro": display(((14, 0, 0), (0, 3, 1), 0.72)),
     "ciaramedda": display(((60, 0, 0), (-3.6, 4.4, 2.4), 0.78)),
 }

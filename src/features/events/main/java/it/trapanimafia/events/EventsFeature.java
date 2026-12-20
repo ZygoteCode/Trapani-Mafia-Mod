@@ -71,6 +71,11 @@ public final class EventsFeature implements ModInitializer {
 			TrapaniIds.id("gozzo_regata"), EntityType.Builder.<it.trapanimafia.events.regata.GozzoRegataEntity>of(it.trapanimafia.events.regata.GozzoRegataEntity::new, net.minecraft.world.entity.MobCategory.MISC)
 					.noLootTable().noSave().noSummon().fireImmune().sized(2.0f, 1.4f).clientTrackingRange(16).updateInterval(1)
 					.build(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, TrapaniIds.id("gozzo_regata"))));
+	/** The removal van of a move (see {@link Traslochi}). */
+	public static final EntityType<it.trapanimafia.events.traslochi.FurgoneEntity> FURGONE = net.minecraft.core.Registry.register(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE,
+			TrapaniIds.id("furgone_traslochi"), EntityType.Builder.<it.trapanimafia.events.traslochi.FurgoneEntity>of(it.trapanimafia.events.traslochi.FurgoneEntity::new, net.minecraft.world.entity.MobCategory.MISC)
+					.noLootTable().noSave().noSummon().fireImmune().sized(2.2f, 2.6f).clientTrackingRange(10).updateInterval(1)
+					.build(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, TrapaniIds.id("furgone_traslochi"))));
 	/** A vara in the streets, or a row of those who walk with it. */
 	public static final EntityType<VaraEntity> VARA = net.minecraft.core.Registry.register(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("vara"),
 			EntityType.Builder.<VaraEntity>of(VaraEntity::new, net.minecraft.world.entity.MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune().sized(2.2f, 4f).clientTrackingRange(8).updateInterval(1)
@@ -84,6 +89,9 @@ public final class EventsFeature implements ModInitializer {
 	/** Who died, the notices, who brought the cunsolo (see {@link Lutto}). */
 	static final net.fabricmc.fabric.api.attachment.v1.AttachmentType<Lutto.Data> LUTTO = net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry.create(
 			it.trapanimafia.core.TrapaniIds.id("lutto"), b -> b.persistent(Lutto.Data.CODEC));
+	/** Who arrives in town and who leaves it, and the boxes on the pavement (see {@link Traslochi}). */
+	static final net.fabricmc.fabric.api.attachment.v1.AttachmentType<Traslochi.Data> TRASLOCHI = net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry.create(
+			it.trapanimafia.core.TrapaniIds.id("traslochi"), b -> b.persistent(Traslochi.Data.CODEC));
 	/** The births of the town and their bows on the doors (see {@link Nascite}). */
 	static final net.fabricmc.fabric.api.attachment.v1.AttachmentType<Nascite.Data> NASCITE = net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry.create(
 			it.trapanimafia.core.TrapaniIds.id("nascite"), b -> b.persistent(Nascite.Data.CODEC));
@@ -109,6 +117,7 @@ public final class EventsFeature implements ModInitializer {
 		Calendario.register();
 		Lutto.register();
 		Nascite.register();
+		Traslochi.register();
 		CenaSanGiuseppe.register();
 		TrombaMarina.register();
 		Partite.register();

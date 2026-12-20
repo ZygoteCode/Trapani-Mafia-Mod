@@ -210,7 +210,8 @@ public final class CensusGenerator {
 			members.add(person(true, age - 3 + rng.nextInt(5), motherName, flat, id));
 		}
 		link(members);
-		residents.addAll(members);
+		// where the household comes from, with numbers of its own: the rest of the census draws what it always drew (phase 16)
+		residents.addAll(Origini.household(members, seed, id));
 	}
 
 	/** Spouses (first two adults of different sex), parents and children inside one household. */

@@ -51,7 +51,7 @@ final class Mamma {
 	}
 
 	/** The mother of a player: the one of the family given at the choice of the role (FactionsFeature), alive. Null before the choice. */
-	private static Resident mother(ServerPlayer p) {
+	static Resident mother(ServerPlayer p) {
 		var family = FactionsFeature.profile(p).family();
 		// a collaborator's family that followed into the protected place is not in Trapani for Sunday lunch (phase 13)
 		if (family.isEmpty() || FactionsFeature.profile(p).has(it.trapanimafia.justice.Programma.FOLLOWS)) {
