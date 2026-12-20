@@ -18,7 +18,9 @@ public enum VehicleType {
 			new float[][]{{0.06f, 0.44f, 2.0f}, {-0.06f, 0.44f, 1.2f}, {0.06f, 0.44f, 0.3f}, {-0.06f, 0.44f, -0.5f}, {0.06f, 0.44f, -1.7f}, {-0.06f, 0.44f, -2.5f}}),
 	/** The small electric bus of the old town, the "pollicino": four seats on the side of the driver, two behind the door. */
 	MINIBUS("minibus", 2.1f, 2.7f, 0.16f, 0.006f, 4.5f, 0.04f, new float[][]{
-			{0.62f, 0.5f, 0.6f}, {0.62f, 0.5f, -0.3f}, {0.62f, 0.5f, -1.2f}, {-0.62f, 0.5f, -1.2f}, {0.62f, 0.5f, -2.1f}, {-0.62f, 0.5f, -2.1f}});
+			{0.62f, 0.5f, 0.6f}, {0.62f, 0.5f, -0.3f}, {0.62f, 0.5f, -1.2f}, {-0.62f, 0.5f, -1.2f}, {0.62f, 0.5f, -2.1f}, {-0.62f, 0.5f, -2.1f}}),
+	/** The bicycle (phase 19 [UL-25]): the bikes of the sharing on the seafront and those of the town; pedals, no engine, no fuel, no licence (~16 km/h). */
+	BICI("bici", 0.7f, 1.3f, 0.10f, 0.006f, 6.5f, 0.02f, new float[][]{{0f, 0.62f, 0.12f}});
 
 	public static final int COLORS = 4;
 
@@ -95,9 +97,14 @@ public enum VehicleType {
 		return index < seats.length ? seat(index) : stands[Math.clamp(index - seats.length, 0, stands.length - 1)];
 	}
 
-	/** Players can own it (keys sold by dealers); the bus belongs to the city. */
+	/** Players can own it (keys sold by dealers); the bus belongs to the city, the bikes of the sharing are rented. */
 	public boolean ownable() {
-		return !bus();
+		return !bus() && this != BICI;
+	}
+
+	/** Moved by the legs: no engine, no fuel, no licence. */
+	public boolean pedals() {
+		return this == BICI;
 	}
 
 	/** The buses, large and small: people get on and off at the stops. */

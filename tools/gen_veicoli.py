@@ -35,10 +35,12 @@ COLOURS = {
     "motocarro": ["#7FB2D8", "#C4322C", "#4E8A4A", "#E2D6B4"],
     "autobus": ["#ECECE8", "#E88028", "#468C50", "#285096"],
     "minibus": ["#3E9A5A", "#2F7FB8", "#E3A63C", "#C8503C"],
+    # the bike of the sharing «Bici di Mare» (phase 19 [UL-25]) first, then three bikes of the town
+    "bici": ["#1E8C8C", "#B8342C", "#2E3A58", "#E8E0C8"],
 }
 FONT = {"A": "010101111101101", "F": "111100110100100", "I": "111010010010111", "N": "110101101101101", "P": "110101110100100", "R": "110101110101101", "T": "111010010010010", "U": "101101101101111",
         "X": "101101010101101", " ": "0" * 15, "S": "111100111001111", "C": "111100100100111", "O": "111101101101111", "L": "100100100100111", "G": "111100101101111",
-        "D": "110101101101110"}
+        "D": "110101101101110", "B": "110101110101110", "M": "101111111101101", "E": "111100110100111"}
 # the blue of the driving school (phase 19 [UL-22]): the sign on the roof and the stripe on the sides
 SCHOOL_BLUE = (30, 78, 160)
 
@@ -337,6 +339,133 @@ def motorino(colour, k):
     f.box("body", "cavalletto", (-3, 1, 1.5), (1, 4, 1), plain(STEEL), -0.2)
     d = dict(DRIVERS[k % 4])
     person(f, "driver", (0, 12, 4), reach=66, helmet=["#E8E4DA", "#2E3A58", "#B8342C", "#3C3C40"][k % 4], legs=True, **d)
+    return f
+
+
+# ---------------------------------------------------------------- the bicycle (phase 19 [UL-25])
+
+def spoked(f, bone, pivot, r, hub=CHROME, parent="body"):
+    """A bicycle wheel that turns about its middle: the black tyre, the silver rim, the spokes one sees through, the hub."""
+    f.bone(bone, pivot, parent)
+    x, y, z = pivot
+    d = 2 * r
+
+    def sides(side, i, j, w, h):
+        if side not in ("right", "left"):
+            return None
+        a, b = i + 0.5 - r, j + 0.5 - r
+        far = math.hypot(a, b)
+        if far > r:
+            return None
+        if far > r * 0.8:
+            return shade(TYRE, 1.2 if (i + j) % 4 == 0 else 1.0)
+        if far > r * 0.66:
+            return shade(hub, 0.9)
+        if far < r * 0.2:
+            return shade(hub, 1.1)
+        angle = math.degrees(math.atan2(b, a)) % 45
+        return shade(hub, 0.8) if angle < 9 or angle > 36 else None
+    f.box(bone, bone + "_fianchi", (x - 0.5, y - r, z - r), (1, d, d), sides)
+    f.box(bone, bone + "_mozzo", (x - 1, y - 0.5, z - 0.5), (2, 1, 1), plain(hub))
+
+
+def tube(f, bone, a, b, size, paint, parent="body"):
+    """A straight tube of the frame from the point a to the point b, as a box turned about a."""
+    ax, ay, az = a
+    bx, by, bz = b
+    length = math.hypot(by - ay, bz - az)
+    tilt = math.degrees(math.atan2(by - ay, bz - az))
+    f.bone(bone, a, parent, (-tilt, 0, 0))
+    f.box(bone, bone + "_tubo", (ax - size / 2, ay - size / 2, az), (size, size, max(1, round(length))), paint, -0.15 if size == 1 else 0)
+
+
+def leg(f, parent, name, hip, foot, trousers, shoe=WHITE, thigh=7.0, shin=8.5):
+    """A leg from the hip to a foot on its pedal, bent at the knee forward, in the plane of the bike: the thigh and the shin as boxes turned about the
+    hip and the knee."""
+    x, hy, hz = hip
+    fy, fz = foot
+    dy, dz = fy - hy, fz - hz
+    d = min(math.hypot(dy, dz), thigh + shin - 0.01)
+    # the knee: forward of the line from the hip to the foot
+    a = math.acos(max(-1.0, min(1.0, (thigh * thigh + d * d - shin * shin) / (2 * thigh * d))))
+    base = math.atan2(dz, dy)
+    knee_angle = base - a if dz <= 0 else base + a
+    ky, kz = hy + thigh * math.cos(knee_angle), hz + thigh * math.sin(knee_angle)
+    # boxes hang down from their pivot (-y); turning about x by t moves the end to (cos t * -len, sin t * ...): match the hanging direction
+    t_thigh = math.degrees(math.atan2(-(kz - hz), -(ky - hy)))
+    t_shin = math.degrees(math.atan2(-(fz - kz), -(fy - ky)))
+    b1 = f.bone(parent + "_coscia_" + name, (x, hy, hz), parent, (t_thigh, 0, 0))
+    f.box(b1, b1 + "_box", (x - 1.5, hy - round(thigh), hz - 1.5), (3, round(thigh), 3), plain(trousers))
+    b2 = f.bone(parent + "_stinco_" + name, (x, ky, kz), parent, (t_shin, 0, 0))
+    f.box(b2, b2 + "_box", (x - 1.5, ky - round(shin), kz - 1.5), (3, round(shin), 3), lambda side, i, j, w, h: shade(trousers, 0.94) if j < h - 1 else shoe)
+
+
+def bici(colour, k):
+    f = Figure(2206, 128, 128, 0.018)
+    c = hexc(colour)
+    frame = lambda side, i, j, w, h: shade(c, {"up": 1.12, "down": 0.8}.get(side, 1.0))  # noqa: E731
+    leather = hexc("#6A4428")
+    f.bone("body", (0, 0, 0))
+    spoked(f, "front_wheel", (0, 5, -9), 5)
+    spoked(f, "rear_wheel", (0, 5, 9), 5)
+    bb, head_low, head_high, seat_top, rear = (0, 4.5, 1), (0, 11.5, -6.8), (0, 15, -6.2), (0, 15, 3.4), (0, 5, 9)
+    # the frame without the bar, so that anybody gets on: low down tube in two pieces, the seat tube, the stays to the back wheel
+    tube(f, "tubo_giu_alto", head_low, (0, 6.2, -2.6), 1, frame)
+    tube(f, "tubo_giu_basso", (0, 6.2, -2.6), bb, 1, frame)
+    tube(f, "tubo_sella", bb, seat_top, 1, frame)
+    tube(f, "foderi_bassi", bb, rear, 1, frame)
+    tube(f, "foderi_alti", rear, (0, 13.4, 3.2), 1, frame)
+    tube(f, "cannotto", head_low, head_high, 2, frame)
+    for name, s in (("destra", 1), ("sinistra", -1)):
+        f.bone("forcella_" + name, (s * 1.0, 11.5, -6.8), "body", (-12, 0, 0))
+        f.box("forcella_" + name, "forcella_" + name + "_lama", (s * 1.0 - 0.5, 4.5, -7.3), (1, 7, 1), frame, -0.2)
+        f.box("body", "parafango_dietro_" + name, (s * 0.9 - 0.5, 10, 5.5), (1, 1, 7), frame, -0.25)
+    # the mudguards over the wheels, the chain guard, the kickstand
+    f.box("body", "parafango_davanti", (-1.5, 10.2, -12.5), (3, 1, 7), frame, -0.25)
+    f.box("body", "parafango_dietro", (-1.5, 10.4, 5.5), (3, 1, 8), frame, -0.25)
+    f.box("body", "copricatena", (1.0, 3.2, 0.5), (1, 3, 9), lambda side, i, j, w, h: shade(c, 0.88) if side == "right" and j == 0 else frame(side, i, j, w, h), -0.25)
+    f.box("body", "cavalletto", (-2, 1, 6.5), (1, 4, 1), plain(STEEL), -0.3)
+    # the cranks and the pedals, at rest as when one lets the bike run
+    f.bone("pedali", bb, "body")
+    for name, s, up in (("destro", 1, 1), ("sinistro", -1, -1)):
+        f.box("pedali", "pedivella_" + name, (s * 1.6 - 0.5, 4.5 if up > 0 else 1.5, 0.5), (1, 3, 1), plain(CHROME), -0.15)
+        f.box("pedali", "pedale_" + name, (s * 2.6 - 1, 7.0 if up > 0 else 1.0, 0), (2, 1, 2), plain(DARK), -0.2)
+    f.box("pedali", "corona", (0.9, 3, -0.5), (1, 3, 3), plain(STEEL), -0.3)
+    # the handlebar swept back as on the old town bikes, the grips, the bell; the sprung leather saddle
+    f.box("body", "attacco", (-0.5, 15, -6.7), (1, 2, 1), plain(CHROME))
+    f.box("body", "manubrio", (-5, 17, -6.2), (10, 1, 1), plain(CHROME), -0.15)
+    for name, s in (("destra", 1), ("sinistra", -1)):
+        f.box("body", "piega_" + name, (s * 4.6 - 0.5, 17, -6.0), (1, 1, 3), plain(CHROME), -0.15)
+        f.box("body", "manopola_" + name, (s * 4.6 - 0.5, 17, -3.4), (1, 1, 2), plain(hexc("#3A2A20")), 0.05)
+    f.box("body", "campanello", (2.2, 17.6, -6.4), (1, 1, 1), plain(CHROME), -0.2)
+    f.box("body", "reggisella", (-0.5, 15, 3.0), (1, 2, 1), plain(CHROME), -0.2)
+    f.box("body", "sella", (-1.5, 16.6, 1.6), (3, 1, 5), lambda side, i, j, w, h: shade(leather, 1.25 if side == "up" and j in (0, h - 1) else 1.08 if side == "up" else 0.86), 0.1)
+    for n, x in enumerate((-1.2, 0.2)):
+        f.box("body", "molla_%d" % n, (x, 15.6, 5.2), (1, 1, 1), plain(STEEL), -0.3)
+    # the wicker basket on the front with the lamp, the rack at the back, the red light
+    def wicker(side, i, j, w, h):
+        if side == "down":
+            return shade(hexc("#8A6234"), 0.8)
+        if side == "up":
+            return None
+        if k == 0 and side == "front" and 1 <= j <= 5 and 0 < i < w - 1:
+            return lettering("BICI", c, 1, 1, WHITE)(side, i - 0, j, w, h)
+        return shade(hexc("#B08A52"), 1.1 if (i + j) % 2 == 0 else 0.92 if j % 2 == 0 else 1.0)
+    f.box("body", "cestino", (-3.5, 11, -12.6), (7, 5, 5), wicker)
+    for n, x in enumerate((-2.5, 1.5)):
+        f.box("body", "staffa_cestino_%d" % n, (x, 5, -10), (1, 6, 1), plain(STEEL), -0.35)
+    f.box("body", "fanale", (-1.5, 11.2, -13.4), (3, 3, 1), lambda side, i, j, w, h: (LAMP if (i, j) != (1, 1) else SPARK) if side == "front" else CHROME, -0.35)
+    f.box("body", "portapacchi", (-2, 12.2, 6), (4, 1, 6), lambda side, i, j, w, h: shade(STEEL, 1.1 if side == "up" and i % 2 == 0 else 0.9), -0.3)
+    f.box("body", "catarifrangente", (-1, 11, 12.2), (2, 1, 1), lambda side, i, j, w, h: RED if side == "back" else DARK, -0.3)
+    if k == 0:
+        # the box of the sharing, with its lock and the plate of the service
+        f.box("body", "box_noleggio", (-2, 13, 6.5), (4, 3, 5), lambda side, i, j, w, h: WHITE if side in ("right", "left") and j == 1 else shade(c, 1.05))
+    d = dict(DRIVERS[(k + 1) % 4])
+    person(f, "driver", (0, 16.6, 3.2), reach=41, **d)
+    trousers = [(58, 66, 96), (70, 70, 74), (150, 130, 100), (52, 58, 84)][k % 4]
+    # the feet on the pedals: the right one up ahead, the left one down
+    leg(f, "driver", "destra", (2, 17.4, 3.2), (7.5, 1.6), trousers)
+    leg(f, "driver", "sinistra", (-2, 17.4, 3.2), (1.6, 0.4), trousers)
     return f
 
 
@@ -772,7 +901,7 @@ def minibus(colour, k):
     return f
 
 
-MADE = {"motorino": motorino, "utilitaria": utilitaria, "motocarro": motocarro, "autobus": autobus, "minibus": minibus}
+MADE = {"motorino": motorino, "utilitaria": utilitaria, "motocarro": motocarro, "autobus": autobus, "minibus": minibus, "bici": bici}
 
 
 def lit(image):

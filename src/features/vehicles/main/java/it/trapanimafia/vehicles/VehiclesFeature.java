@@ -96,6 +96,7 @@ public final class VehiclesFeature implements ModInitializer {
 		Distributori.register();
 		Autoscuola.register();
 		Incidenti.register();
+		Bici.register();
 		// the checkpoint and the helmet (phase 16): they look at who drives, so they live with the vehicles
 		PostoDiBlocco.register();
 		Casco.register();

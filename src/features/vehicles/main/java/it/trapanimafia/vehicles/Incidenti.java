@@ -208,7 +208,7 @@ public final class Incidenti implements DialogueOptions.Provider {
 
 	/** Called by a vehicle a player drives: whether it is touching another, and with what. */
 	static void check(ServerPlayer driver, VehicleEntity mine) {
-		if (OPEN.containsKey(driver.getUUID()) || !(mine.level() instanceof ServerLevel level) || level != TrapaniWorld.level(level.getServer())) {
+		if (OPEN.containsKey(driver.getUUID()) || mine.kind().pedals() || !(mine.level() instanceof ServerLevel level) || level != TrapaniWorld.level(level.getServer())) {
 			return;
 		}
 		long now = level.getGameTime();
@@ -216,7 +216,7 @@ public final class Incidenti implements DialogueOptions.Provider {
 		if (last != null && now - last < 100) {
 			return;
 		}
-		for (VehicleEntity other : level.getEntitiesOfClass(VehicleEntity.class, mine.getBoundingBox().inflate(0.25), v -> v != mine && !v.isIncident() && !v.isSchool()
+		for (VehicleEntity other : level.getEntitiesOfClass(VehicleEntity.class, mine.getBoundingBox().inflate(0.25), v -> v != mine && !v.isIncident() && !v.isSchool() && !v.kind().pedals()
 				&& (v.isParked() || v.isTraffic() && !v.kind().bus() && !v.isTaxi() && !v.isSeller()))) {
 			double kmh = Patente.kmh(Math.hypot(mine.paceX() - other.paceX(), mine.paceZ() - other.paceZ()));
 			LAST.put(driver.getUUID(), now);

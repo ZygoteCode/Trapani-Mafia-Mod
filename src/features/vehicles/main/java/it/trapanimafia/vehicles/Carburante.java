@@ -25,6 +25,7 @@ public final class Carburante {
 			case MOTOCARRO -> 10f;
 			case UTILITARIA -> 40f;
 			case AUTOBUS, MINIBUS -> 200f;
+			case BICI -> 0f;
 		};
 	}
 
@@ -35,6 +36,7 @@ public final class Carburante {
 			case MOTOCARRO -> 5;
 			case UTILITARIA -> 6;
 			case AUTOBUS, MINIBUS -> 30;
+			case BICI -> 0;
 		};
 	}
 
@@ -66,6 +68,6 @@ public final class Carburante {
 
 	/** Whether the players have to mind the fuel of a kind of vehicle: not of the buses. */
 	static boolean counts(VehicleType kind) {
-		return !kind.bus();
+		return !kind.bus() && !kind.pedals();
 	}
 }

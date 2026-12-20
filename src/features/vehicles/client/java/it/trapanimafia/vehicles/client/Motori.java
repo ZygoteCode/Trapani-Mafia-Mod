@@ -35,7 +35,7 @@ public final class Motori {
 			case UTILITARIA -> VehiclesFeature.MOTORE_UTILITARIA;
 			case MOTOCARRO -> VehiclesFeature.MOTORE_MOTOCARRO;
 			case AUTOBUS -> VehiclesFeature.MOTORE_AUTOBUS;
-			case MINIBUS -> null;
+			case MINIBUS, BICI -> null;
 		};
 	}
 

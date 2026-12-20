@@ -385,6 +385,22 @@ def martello_pneumatico_1():
     return room(at(2.6, (0, blows + hiss), (0.95, crack)), 2.6, 0.08, 284)
 
 
+@sound("vehicles", group="campanello_bici")
+def campanello_bici_1():
+    """The bell of a bike (phase 19 [UL-25]): two quick rings of the little dome, the strike and the bright ringing that fades, a touch of rattle."""
+    t = time(1.1)
+    out = np.zeros(len(t))
+    for start in (0.0, 0.22):
+        n = int(RATE * 0.8)
+        s = np.arange(n) / RATE
+        ring = (np.sin(2 * np.pi * 2960 * s) * 0.5 + np.sin(2 * np.pi * 4210 * s) * 0.25 + np.sin(2 * np.pi * 6120 * s) * 0.1) * np.exp(-s / 0.18)
+        hit = band(noise(int(RATE * 0.012), 296), 2000, 9000) * 0.4
+        i = int(start * RATE)
+        out[i:i + n] += ring[:max(0, len(out) - i)] * 0.5
+        out[i:i + len(hit)] += hit[:max(0, len(out) - i)]
+    return room(out, 1.1, 0.05, 297)
+
+
 @sound("vehicles", group="tamponamento")
 def tamponamento_1():
     """The thud of a minor crash (phase 19 [UL-24]): a dull low blow of sheet metal and bumper, the crack of plastic, a little piece that falls and

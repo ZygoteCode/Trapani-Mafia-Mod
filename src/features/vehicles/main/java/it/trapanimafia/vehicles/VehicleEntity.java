@@ -671,6 +671,12 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 			discard();
 			return;
 		}
+		// a bike of the sharing left from a rental that is no more (a restart): the firm fetched it
+		if (kind.pedals() && !isParked() && tickCount > 40 && level() instanceof ServerLevel && !Bici.active(this)) {
+			ejectPassengers();
+			discard();
+			return;
+		}
 		// a car of a crash that is over or forgotten (a restart): it drove away
 		if (isIncident() && tickCount > 40 && level() instanceof ServerLevel && !Incidenti.active(this)) {
 			takeTriangle();
@@ -689,7 +695,7 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 				Incidenti.check(driver, this);
 			}
 			// a run into something: going fast, stopped all at once
-			int knock = isTraffic() || owner == null ? 0 : Danni.knock(lastMoved, moved, kind.maxSpeed());
+			int knock = isTraffic() || owner == null || kind.pedals() ? 0 : Danni.knock(lastMoved, moved, kind.maxSpeed());
 			if (knock > 0) {
 				damage(knock, driver);
 				Danni.knocked(driver, Danni.day(server));

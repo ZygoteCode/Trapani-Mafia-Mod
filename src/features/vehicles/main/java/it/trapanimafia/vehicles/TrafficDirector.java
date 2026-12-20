@@ -325,6 +325,7 @@ public final class TrafficDirector {
 			case MOTORINO -> 0.32f;
 			case MOTOCARRO -> 0.24f;
 			case AUTOBUS, MINIBUS -> 0.26f;
+			case BICI -> 0.2f;
 		};
 		if (r.kind() == RoadKind.RESIDENTIAL || r.kind() == RoadKind.LIVING_STREET || r.kind() == RoadKind.UNCLASSIFIED) {
 			cruise *= 0.75f;

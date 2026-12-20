@@ -448,4 +448,59 @@ public final class VeicoliMesh {
 		driver.addOrReplaceChild("driver_braccio_sinistro", CubeListBuilder.create().texOffs(190, 296).addBox(-1.5f, -0.5f, -1.5f, 3f, 9f, 3f), PartPose.offsetAndRotation(5f, -8f, 0f, -0.9774f, 0f, -0.1222f));
 		return LayerDefinition.create(mesh, 512, 512);
 	}
+
+	public static LayerDefinition bici() {
+		MeshDefinition mesh = new MeshDefinition();
+		PartDefinition root = mesh.getRoot();
+		PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(32, 22).addBox(-1.4f, -11f, 5.5f, 1f, 1f, 7f, new CubeDeformation(-0.25f))
+				.texOffs(52, 22).addBox(0.4f, -11f, 5.5f, 1f, 1f, 7f, new CubeDeformation(-0.25f))
+				.texOffs(68, 22).addBox(-1.5f, -11.2f, -12.5f, 3f, 1f, 7f, new CubeDeformation(-0.25f))
+				.texOffs(64, 35).addBox(-1.5f, -11.4f, 5.5f, 3f, 1f, 8f, new CubeDeformation(-0.25f))
+				.texOffs(86, 35).addBox(-2f, -6.2f, 0.5f, 1f, 3f, 9f, new CubeDeformation(-0.25f))
+				.texOffs(10, 30).addBox(1f, -5f, 6.5f, 1f, 4f, 1f, new CubeDeformation(-0.3f))
+				.texOffs(38, 30).addBox(-0.5f, -17f, -6.7f, 1f, 2f, 1f)
+				.texOffs(12, 20).addBox(-5f, -18f, -6.2f, 10f, 1f, 1f, new CubeDeformation(-0.15f))
+				.texOffs(42, 30).addBox(-5.1f, -18f, -6f, 1f, 1f, 3f, new CubeDeformation(-0.15f))
+				.texOffs(50, 30).addBox(-5.1f, -18f, -3.4f, 1f, 1f, 2f, new CubeDeformation(0.05f))
+				.texOffs(56, 30).addBox(4.1f, -18f, -6f, 1f, 1f, 3f, new CubeDeformation(-0.15f))
+				.texOffs(64, 30).addBox(4.1f, -18f, -3.4f, 1f, 1f, 2f, new CubeDeformation(0.05f))
+				.texOffs(34, 20).addBox(-3.2f, -18.6f, -6.4f, 1f, 1f, 1f, new CubeDeformation(-0.2f))
+				.texOffs(70, 30).addBox(-0.5f, -17f, 3f, 1f, 2f, 1f, new CubeDeformation(-0.2f))
+				.texOffs(96, 22).addBox(-1.5f, -17.6f, 1.6f, 3f, 1f, 5f, new CubeDeformation(0.1f))
+				.texOffs(38, 20).addBox(0.2f, -16.6f, 5.2f, 1f, 1f, 1f, new CubeDeformation(-0.3f))
+				.texOffs(42, 20).addBox(-1.2f, -16.6f, 5.2f, 1f, 1f, 1f, new CubeDeformation(-0.3f))
+				.texOffs(0, 47).addBox(-3.5f, -16f, -12.6f, 7f, 5f, 5f)
+				.texOffs(112, 22).addBox(1.5f, -11f, -10f, 1f, 6f, 1f, new CubeDeformation(-0.35f))
+				.texOffs(116, 22).addBox(-2.5f, -11f, -10f, 1f, 6f, 1f, new CubeDeformation(-0.35f))
+				.texOffs(74, 30).addBox(-1.5f, -14.2f, -13.4f, 3f, 3f, 1f, new CubeDeformation(-0.35f))
+				.texOffs(24, 47).addBox(-2f, -13.2f, 6f, 4f, 1f, 6f, new CubeDeformation(-0.3f))
+				.texOffs(46, 20).addBox(-1f, -12f, 12.2f, 2f, 1f, 1f, new CubeDeformation(-0.3f))
+				.texOffs(106, 35).addBox(-2f, -16f, 6.5f, 4f, 3f, 5f), PartPose.offset(0f, 24f, 0f));
+		body.addOrReplaceChild("front_wheel", CubeListBuilder.create().texOffs(0, 0).addBox(-0.5f, -5f, -5f, 1f, 10f, 10f)
+				.texOffs(0, 20).addBox(-1f, -0.5f, -0.5f, 2f, 1f, 1f), PartPose.offset(0f, -5f, -9f));
+		body.addOrReplaceChild("rear_wheel", CubeListBuilder.create().texOffs(22, 0).addBox(-0.5f, -5f, -5f, 1f, 10f, 10f)
+				.texOffs(6, 20).addBox(-1f, -0.5f, -0.5f, 2f, 1f, 1f), PartPose.offset(0f, -5f, 9f));
+		body.addOrReplaceChild("tubo_giu_alto", CubeListBuilder.create().texOffs(0, 22).addBox(-0.5f, -0.5f, 0f, 1f, 1f, 7f, new CubeDeformation(-0.15f)), PartPose.offsetAndRotation(0f, -11.5f, -6.8f, -0.9007f, 0f, 0f));
+		body.addOrReplaceChild("tubo_giu_basso", CubeListBuilder.create().texOffs(0, 30).addBox(-0.5f, -0.5f, 0f, 1f, 1f, 4f, new CubeDeformation(-0.15f)), PartPose.offsetAndRotation(0f, -6.2f, -2.6f, -0.4412f, 0f, 0f));
+		body.addOrReplaceChild("tubo_sella", CubeListBuilder.create().texOffs(0, 35).addBox(-0.5f, -0.5f, 0f, 1f, 1f, 11f, new CubeDeformation(-0.15f)), PartPose.offsetAndRotation(0f, -4.5f, 1f, 1.3461f, 0f, 0f));
+		body.addOrReplaceChild("foderi_bassi", CubeListBuilder.create().texOffs(24, 35).addBox(-0.5f, -0.5f, 0f, 1f, 1f, 8f, new CubeDeformation(-0.15f)), PartPose.offsetAndRotation(0f, -4.5f, 1f, 0.0624f, 0f, 0f));
+		body.addOrReplaceChild("foderi_alti", CubeListBuilder.create().texOffs(42, 35).addBox(-0.5f, -0.5f, 0f, 1f, 1f, 10f, new CubeDeformation(-0.15f)), PartPose.offsetAndRotation(0f, -5f, 9f, 2.1751f, 0f, 0f));
+		body.addOrReplaceChild("cannotto", CubeListBuilder.create().texOffs(16, 22).addBox(-1f, -1f, 0f, 2f, 2f, 4f), PartPose.offsetAndRotation(0f, -11.5f, -6.8f, 1.401f, 0f, 0f));
+		body.addOrReplaceChild("forcella_destra", CubeListBuilder.create().texOffs(28, 22).addBox(-0.5f, 0f, -0.5f, 1f, 7f, 1f, new CubeDeformation(-0.2f)), PartPose.offsetAndRotation(-1f, -11.5f, -6.8f, 0.2094f, 0f, 0f));
+		body.addOrReplaceChild("forcella_sinistra", CubeListBuilder.create().texOffs(48, 22).addBox(-0.5f, 0f, -0.5f, 1f, 7f, 1f, new CubeDeformation(-0.2f)), PartPose.offsetAndRotation(1f, -11.5f, -6.8f, 0.2094f, 0f, 0f));
+		body.addOrReplaceChild("pedali", CubeListBuilder.create().texOffs(14, 30).addBox(-2.1f, -3f, -0.5f, 1f, 3f, 1f, new CubeDeformation(-0.15f))
+				.texOffs(18, 30).addBox(-3.6f, -3.5f, -1f, 2f, 1f, 2f, new CubeDeformation(-0.2f))
+				.texOffs(26, 30).addBox(1.1f, 0f, -0.5f, 1f, 3f, 1f, new CubeDeformation(-0.15f))
+				.texOffs(30, 30).addBox(1.6f, 2.5f, -1f, 2f, 1f, 2f, new CubeDeformation(-0.2f))
+				.texOffs(88, 22).addBox(-1.9f, -1.5f, -1.5f, 1f, 3f, 3f, new CubeDeformation(-0.3f)), PartPose.offset(0f, -4.5f, 1f));
+		PartDefinition driver = body.addOrReplaceChild("driver", CubeListBuilder.create().texOffs(0, 57).addBox(-4f, -9f, -2f, 8f, 9f, 4f)
+				.texOffs(44, 0).addBox(-4f, -17f, -4f, 8f, 8f, 8f), PartPose.offset(0f, -16.6f, 3.2f));
+		driver.addOrReplaceChild("driver_braccio_destro", CubeListBuilder.create().texOffs(24, 57).addBox(-1.5f, -0.5f, -1.5f, 3f, 9f, 3f), PartPose.offsetAndRotation(-5f, -8f, 0f, -0.7156f, 0f, 0.1222f));
+		driver.addOrReplaceChild("driver_braccio_sinistro", CubeListBuilder.create().texOffs(36, 57).addBox(-1.5f, -0.5f, -1.5f, 3f, 9f, 3f), PartPose.offsetAndRotation(5f, -8f, 0f, -0.7156f, 0f, -0.1222f));
+		driver.addOrReplaceChild("driver_coscia_destra", CubeListBuilder.create().texOffs(44, 47).addBox(-1.5f, 0f, -1.5f, 3f, 7f, 3f), PartPose.offsetAndRotation(-2f, -0.8f, 0f, 0.8273f, 0f, 0f));
+		driver.addOrReplaceChild("driver_stinco_destra", CubeListBuilder.create().texOffs(48, 57).addBox(-1.5f, 0f, -1.5f, 3f, 8f, 3f), PartPose.offsetAndRotation(-2f, 3.9378f, 5.1529f, -0.9181f, 0f, 0f));
+		driver.addOrReplaceChild("driver_coscia_sinistra", CubeListBuilder.create().texOffs(56, 47).addBox(-1.5f, 0f, -1.5f, 3f, 7f, 3f), PartPose.offsetAndRotation(2f, -0.8f, 0f, -0.1358f, 0f, 0f));
+		driver.addOrReplaceChild("driver_stinco_sinistra", CubeListBuilder.create().texOffs(60, 57).addBox(-1.5f, 0f, -1.5f, 3f, 8f, 3f), PartPose.offsetAndRotation(2f, 6.1355f, -0.9477f, -0.206f, 0f, 0f));
+		return LayerDefinition.create(mesh, 128, 128);
+	}
 }

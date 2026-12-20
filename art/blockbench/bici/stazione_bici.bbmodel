@@ -1,0 +1,531 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "stazione_bici",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 16,
+		"height": 16
+	},
+	"elements": [
+		{
+			"uuid": "0457a937-84df-42e7-b271-0cc7c2ee7455",
+			"name": "base",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				3,
+				0,
+				4
+			],
+			"to": [
+				13,
+				2,
+				12
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						10,
+						2
+					],
+					"texture": 2
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						8,
+						2
+					],
+					"texture": 2
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						10,
+						2
+					],
+					"texture": 2
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						8,
+						2
+					],
+					"texture": 2
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						10,
+						8
+					],
+					"texture": 2
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						10,
+						8
+					],
+					"texture": 2
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "9ad48419-84a1-4834-a241-ff560b2c17ab",
+			"name": "colonna",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				5,
+				2,
+				6
+			],
+			"to": [
+				11,
+				28,
+				10
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						6,
+						16
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						4,
+						16
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						6,
+						16
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						4,
+						16
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						6,
+						4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						6,
+						4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "a3339174-5787-459b-b69d-9f6337f1d4a5",
+			"name": "schermo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				5.5,
+				16,
+				5.6
+			],
+			"to": [
+				10.5,
+				23,
+				6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 1
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "94f01185-a63d-413c-afb3-caa23b51c7fb",
+			"name": "lettore",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				7,
+				12,
+				5.4
+			],
+			"to": [
+				9,
+				14,
+				6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						2,
+						2
+					],
+					"texture": 2
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0.6,
+						2
+					],
+					"texture": 2
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						2,
+						2
+					],
+					"texture": 2
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0.6,
+						2
+					],
+					"texture": 2
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						2,
+						0.6
+					],
+					"texture": 2
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						2,
+						0.6
+					],
+					"texture": 2
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "68f8cd21-a69f-4218-b1fd-08ef7ccd1231",
+			"name": "cappello",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 4,
+			"type": "cube",
+			"from": [
+				4.6,
+				28,
+				5.6
+			],
+			"to": [
+				11.4,
+				29.4,
+				10.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						6.8,
+						1.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						4.8,
+						1.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						6.8,
+						1.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						4.8,
+						1.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						6.8,
+						4.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						6.8,
+						4.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"0457a937-84df-42e7-b271-0cc7c2ee7455",
+		"9ad48419-84a1-4834-a241-ff560b2c17ab",
+		"a3339174-5787-459b-b69d-9f6337f1d4a5",
+		"94f01185-a63d-413c-afb3-caa23b51c7fb",
+		"68f8cd21-a69f-4218-b1fd-08ef7ccd1231"
+	],
+	"textures": [
+		{
+			"uuid": "add2bead-e1f0-4a27-a454-640cf76ccac7",
+			"name": "totem_bici.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABYUlEQVR4nGVTwXHDMAwDJSXZoht0qTw6Tjboozt1GSeWmANMqjpXd4ktiQRAkLaPx8PRO1Ar9DSD1QrvHb9fd3B9fv/AXy+gNcAdvu+K4XszM7iZAgUyBs7Lx4BdLkAp2icBz5q7w4gcl1pMuN3mlvdKIFmw2/UqVW2y7PsRHECSPBHsIGFyqiVgrWhMkESiUz5rpBdrCdsmuVQrn3KVgjZ4WSsGFRBkqXFVoH2avahuk5HsIZXybQ18PnUnn7bteA/gosM0kmBRxv9W+F/9zImOFTlOViYGmC4zOE2k67yLc/3TxMKLqFvJMUjyJPODTUaXcswE9wCaECmPfe9dLPwReK7GsIWZSsPYJsYcEKIzkL/TRGrgssQol/uig9U0BjFg6QJBlcyZiVh1zixKCJc1rlECp+7cBbWTz/CLAzYHiaxKTJlrboKFXwRX12Ri1HOWtoLou4gSpIwfE6d1DLwBFQHxX5YS8v4AAAAASUVORK5CYII=",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/totem_bici.png",
+			"width": 16,
+			"height": 16,
+			"uv_width": 16,
+			"uv_height": 16,
+			"folder": "block/arredi",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		},
+		{
+			"uuid": "cce0bd77-09e4-412a-a48f-619201501106",
+			"name": "schermo_bici.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAjklEQVR4nGPUsnL5z0ABYAERQq45ZGl+t3sKAxMDhYCJUgNYSNXwiPcOnM1DjAGPkDRcMVvCoHMqBr8LHuHRAGKfCrOB853W7YAYANNESAM2wILMIUYDVgNOkagJbzQaWQSBMbHiLOiKzp1Yh8KGaUIXx+kCBjQDCQEUF2CzEd0wdHGMdICugJA4I6XZGQCrQT4/lU+CbwAAAABJRU5ErkJggg==",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/schermo_bici.png",
+			"width": 16,
+			"height": 16,
+			"uv_width": 16,
+			"uv_height": 16,
+			"folder": "block/arredi",
+			"namespace": "trapani_mafia",
+			"id": "1",
+			"particle": false,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		},
+		{
+			"uuid": "daed96c8-630b-4e94-a3ca-404774ac382a",
+			"name": "base_grigia.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABxUlEQVR4nE2TyZKjMBBEUwKz+9/nMIf5TpvFrOp4qcYxRKixROVSqerw5++/tO+7QgheVVVr21bVda1pmtT3veZ5UgjRZzEWer9fKopCXdcrStJ1Xf54HofBN2FZllqWWdeVVFWVtnWVlNQ0jWKM2vdNJX+qXzVYAd7PeZ56PB5qGogWu6EOQcqOfYeosHLbtmbmgX1dV+9TSprn2Q54AFKbklTj5Dh2pXTpsP3tmwUPqjjgO0Sfz8d9Z6LgfeSgrhuDaQEAajjgPY6jgy2K0o5oC3A/DM6tZEMxQMJjNW1rML1iF1CMQa/XyyDE2HMzEesUs/gNaJkmW4aUPCAY32+rIphJL2PifY13/xyeTpkcggNE9VFVWubZ/dP78/nU57MgEN0f6n2fFThjUXDnkcPM88BvSMguJnPmDwwNdnHESr9Ouq5zVdt2Wlf6j54d8or7tn37BcRz33/Tdi4ex7ddJCGXPKEMEa7L3ELhzTAMvnvAKDMjJmy7b/+ckwsiHneYAKAOGU5QIFTejG7JtxBcc48zI2kM45hjyDlARsH//6EQd/3gN05pYxrH7IDQAHnIpVyQUj6TrJiv+vR10goBok7rP4vBTVi4U2cAAAAAAElFTkSuQmCC",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/base_grigia.png",
+			"width": 16,
+			"height": 16,
+			"uv_width": 16,
+			"uv_height": 16,
+			"folder": "block/arredi",
+			"namespace": "trapani_mafia",
+			"id": "2",
+			"particle": false,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"ambientocclusion": false,
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

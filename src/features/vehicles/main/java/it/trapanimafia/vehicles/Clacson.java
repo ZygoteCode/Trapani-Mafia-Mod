@@ -48,6 +48,11 @@ public final class Clacson {
 			return;
 		}
 		LAST.put(p.getUUID(), now);
+		if (v.kind().pedals()) {
+			// on a bike the horn key rings the bell (phase 19 [UL-25])
+			p.level().playSound(null, v.blockPosition(), Bici.CAMPANELLO, SoundSource.NEUTRAL, 1f, 1f);
+			return;
+		}
 		float pitch = v.kind() == VehicleType.MOTORINO ? 1.35f : v.kind() == VehicleType.MOTOCARRO ? 1.15f : 1f;
 		p.level().playSound(null, v.blockPosition(), VehiclesFeature.CLACSON, SoundSource.NEUTRAL, 1.2f, pitch);
 	}
