@@ -224,6 +224,15 @@ final class Autobotte implements DialogueOptions.Provider {
 		return new double[] {s.x() - s.dx() * back - s.dz() * side, s.z() - s.dz() * back + s.dx() * side};
 	}
 
+	/** Where the tanker stands on a day, as the app says it (the square, or its street), or null when it is not out. */
+	static String where(long day) {
+		Posto s = spot;
+		if (s == null || spotDay != day || TurniIdrici.fase(day) != TurniIdrici.Fase.TURNI) {
+			return null;
+		}
+		return s.square().name() != null && !s.square().name().isBlank() ? s.square().name() : Rifiuti.quarter(s.x(), s.z());
+	}
+
 	/** Who is in today's queue goes to it with the jerrycan, waits for the turn, and home again with it. */
 	private static Programme.Duty duty(Resident r, long day, double hour) {
 		Posto s = spot;

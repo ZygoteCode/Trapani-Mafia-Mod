@@ -196,6 +196,44 @@ public final class CivicFeature implements ModInitializer {
 		}
 	}
 
+	/** One line of the «Viabilità» app: its text key and its arguments (keys themselves when they begin with trapani_mafia.). */
+	public record Riga(String key, List<String> args) {
+	}
+
+	/** Server -> client: the lines of the «Viabilità» app (phase 19 [UL-13]). */
+	public record ViabilitaRighe(List<Riga> righe) implements net.minecraft.network.protocol.common.custom.CustomPacketPayload {
+		public static final Type<ViabilitaRighe> TYPE = new Type<>(TrapaniIds.id("civic_viabilita"));
+		public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, ViabilitaRighe> CODEC =
+				net.minecraft.network.codec.StreamCodec.of((buf, l) -> {
+					buf.writeVarInt(Math.min(24, l.righe.size()));
+					for (Riga r : l.righe.subList(0, Math.min(24, l.righe.size()))) {
+						buf.writeUtf(r.key(), 96);
+						buf.writeVarInt(Math.min(6, r.args().size()));
+						for (String a : r.args().subList(0, Math.min(6, r.args().size()))) {
+							buf.writeUtf(a, 96);
+						}
+					}
+				}, buf -> {
+					int n = Math.min(24, buf.readVarInt());
+					List<Riga> out = new ArrayList<>(n);
+					for (int i = 0; i < n; i++) {
+						String key = buf.readUtf(96);
+						int m = Math.min(6, buf.readVarInt());
+						List<String> args = new ArrayList<>(m);
+						for (int k = 0; k < m; k++) {
+							args.add(buf.readUtf(96));
+						}
+						out.add(new Riga(key, List.copyOf(args)));
+					}
+					return new ViabilitaRighe(List.copyOf(out));
+				});
+
+		@Override
+		public Type<ViabilitaRighe> type() {
+			return TYPE;
+		}
+	}
+
 	/** What the "Comune" app shows to this player: open calls first, then the buildings already open. */
 	static Calls calls(ServerPlayer p) {
 		long day = RoutinePlanner.day(p.level().getOverworldClockTime());
@@ -359,6 +397,7 @@ public final class CivicFeature implements ModInitializer {
 		PuliziaStrade.register();
 		Giardinieri.register();
 		Cimitero.register();
+		Viabilita.register();
 		TrapaniEvents.CULPRIT_ARRESTED.register((officer, resident, faction, homeX, homeZ) -> {
 			if (faction != null && !faction.isEmpty()) {
 				seize(officer, faction, homeX, homeZ, false);
@@ -482,8 +521,13 @@ public final class CivicFeature implements ModInitializer {
 		})));
 		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.serverboundPlay().register(CallAction.TYPE, CallAction.CODEC);
 		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay().register(Calls.TYPE, Calls.CODEC);
+		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay().register(ViabilitaRighe.TYPE, ViabilitaRighe.CODEC);
 		net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(CallAction.TYPE, (payload, context) -> {
 			ServerPlayer p = context.player();
+			if ("viabilita".equals(payload.action())) {
+				net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(p, Viabilita.righe(p));
+				return;
+			}
 			if ("proponi".equals(payload.action())) {
 				propose(p, payload.id(), payload.use());
 			}

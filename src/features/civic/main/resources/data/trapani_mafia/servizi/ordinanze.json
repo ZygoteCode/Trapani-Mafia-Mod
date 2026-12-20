@@ -1,0 +1,8 @@
+{
+  "_nota": "Le ordinanze sulla viabilità (fase 19 [UL-14]), di fantasia dichiarata sul modello di quelle vere del Comune: il mercato del giovedì, l'isola pedonale estiva del lungomare nelle sere del fine settimana, il divieto ai mezzi da lavoro sul lungomare d'estate. Giorni della settimana da 0 (lunedì) a 6 (domenica); veicoli: «tutti» o i tipi del gioco; multe in centesimi, sul modello del codice della strada (divieto di sosta 42 euro, area pedonale 83, mezzi pesanti 87).",
+  "ordinanze": [
+    {"id": "mercato_ilio", "via": "Via Ilio", "settimana": [3], "estate": false, "dalle": 6, "alle": 14, "veicoli": ["tutti"], "multa": 4200, "motivo": "mercato"},
+    {"id": "isola_pedonale_lungomare", "via": "Lungomare Dante Alighieri", "settimana": [4, 5, 6], "estate": true, "dalle": 20, "alle": 24, "veicoli": ["tutti"], "multa": 8300, "motivo": "isola_pedonale"},
+    {"id": "mezzi_lavoro_lungomare", "via": "Lungomare Dante Alighieri", "settimana": [0, 1, 2, 3, 4, 5, 6], "estate": true, "dalle": 8, "alle": 20, "veicoli": ["MOTOCARRO"], "multa": 8700, "motivo": "mezzi_lavoro"}
+  ]
+}

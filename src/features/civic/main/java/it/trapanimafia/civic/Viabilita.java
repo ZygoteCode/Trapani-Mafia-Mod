@@ -1,0 +1,128 @@
+package it.trapanimafia.civic;
+
+import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.economy.EconomyService;
+import it.trapanimafia.economy.Money;
+import it.trapanimafia.residents.ResidentsFeature;
+import it.trapanimafia.residents.entity.CittadinoEntity;
+import it.trapanimafia.residents.model.Profession;
+import it.trapanimafia.residents.model.Resident;
+import it.trapanimafia.residents.sim.PlaceBook;
+import it.trapanimafia.vehicles.ProfiloTraffico;
+import it.trapanimafia.vehicles.VehicleEntity;
+import it.trapanimafia.world.CityLocator;
+import it.trapanimafia.world.CityRepository;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * The streets of the town as the Comune runs them (phase 19 [UL-13, UL-14]): who drives against an ordinance hears it on entering the street; under the
+ * eyes of a vigile, a policeman or a carabiniere the first time is a warning, then the fine, once a day; the «Viabilità» app of the phone gathers what the
+ * town knows about the place and the moment (ViabilitaStato).
+ */
+final class Viabilita {
+	static final double SEEN = 16;
+
+	private static final Map<UUID, String> NOTICED = new HashMap<>();
+	private static final Map<UUID, Long> FINED = new HashMap<>();
+	private static final Set<String> WARNED = new HashSet<>();
+
+	private Viabilita() {
+	}
+
+	static void register() {
+		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+			if (level.dimension() == it.trapanimafia.world.TrapaniWorld.LEVEL && level.getGameTime() % 40 == 23) {
+				tick(level);
+			}
+		});
+	}
+
+	private static boolean uniform(Resident r) {
+		Profession p = r.profession();
+		return p == Profession.POLIZIOTTO || p == Profession.CARABINIERE || p == Profession.VIGILE;
+	}
+
+	private static void tick(ServerLevel city) {
+		CityRepository.Loaded data = CityRepository.get();
+		if (data == null) {
+			return;
+		}
+		long clock = city.getOverworldClockTime(), day = CityCalendar.day(clock);
+		double hour = CityCalendar.hour(clock);
+		for (ServerPlayer p : city.players()) {
+			if (!(p.getVehicle() instanceof VehicleEntity v)) {
+				NOTICED.remove(p.getUUID());
+				continue;
+			}
+			CityLocator.StreetHit hit = CityLocator.nearestStreet(data, p.getX(), p.getZ(), 6);
+			Ordinanze.Ordinanza o = hit == null || hit.name() == null ? null : Ordinanze.against(hit.name(), v.kind().name(), day, hour);
+			if (o == null) {
+				NOTICED.remove(p.getUUID());
+				continue;
+			}
+			String key = o.id() + "@" + day;
+			if (!key.equals(NOTICED.put(p.getUUID(), key))) {
+				p.sendOverlayMessage(Component.translatable("trapani_mafia.viabilita.vietato." + o.reason(), o.street()).withStyle(ChatFormatting.GOLD));
+			}
+			if (FINED.getOrDefault(p.getUUID(), Long.MIN_VALUE) == day) {
+				continue;
+			}
+			boolean seen = !city.getEntitiesOfClass(CittadinoEntity.class, p.getBoundingBox().inflate(SEEN), e -> {
+				Resident r = e.residentId() == null ? null : ResidentsFeature.resident(e.residentId());
+				return r != null && uniform(r);
+			}).isEmpty();
+			if (!seen) {
+				continue;
+			}
+			FINED.put(p.getUUID(), day);
+			if (WARNED.add(p.getUUID() + o.id())) {
+				p.sendSystemMessage(Component.translatable("trapani_mafia.viabilita.avviso", o.street()).withStyle(ChatFormatting.GOLD));
+				continue;
+			}
+			long paid = Math.min(o.fine(), EconomyService.wallet(p).total());
+			if (paid > 0) {
+				EconomyService.pay(p, paid, "trapani_mafia.ledger.multa_ordinanza", "trapani_mafia.controparte.polizia_municipale");
+			}
+			p.sendSystemMessage(Component.translatable("trapani_mafia.viabilita.multa", o.street(), Money.format(o.fine())).withStyle(ChatFormatting.RED));
+		}
+	}
+
+	/** The place and the moment of a player, as the parts of the town say them. */
+	static ViabilitaStato.Situazione situazione(ServerPlayer p) {
+		ServerLevel city = (ServerLevel) p.level();
+		long clock = city.getOverworldClockTime(), day = CityCalendar.day(clock);
+		double hour = CityCalendar.hour(clock);
+		CityRepository.Loaded data = CityRepository.get();
+		String quarter = Rifiuti.quarter(p.getX(), p.getZ());
+		boolean school = false;
+		for (PlaceBook.Place s : PlaceBook.get().schools) {
+			school |= Math.hypot(s.x() - p.getX(), s.z() - p.getZ()) < 80;
+		}
+		CityLocator.StreetHit hit = data == null ? null : CityLocator.nearestStreet(data, p.getX(), p.getZ(), 10);
+		String street = hit == null || hit.name() == null || hit.name().isBlank() ? null : hit.name();
+		Resident mother = Acqua.mother(p);
+		String home = mother == null ? quarter : Rifiuti.quarter(mother.home().doorX(), mother.home().doorZ());
+		String dark = GuastiLuci.blackout(day);
+		return new ViabilitaStato.Situazione(ProfiloTraffico.factor(day, hour, quarter, school), Ordinanze.of(day), hour, street,
+				street != null && Spazzamento.sweeping(street, quarter, day, hour), street != null && Spazzamento.day(street, day + 1), Spazzamento.hours(quarter),
+				TurniIdrici.fase(day).name(), TurniIdrici.dayWithWater(home, day), TurniIdrici.dayWithWater(home, day + 1), Autobotte.where(day),
+				RifiutiCalendario.fraction(home, day), dark == null ? null : "trapani_mafia.quartiere." + dark.toLowerCase(java.util.Locale.ROOT),
+				dark == null ? null : new int[] {GuastiLuci.BLACKOUT_FROM, GuastiLuci.BLACKOUT_FROM + GuastiLuci.blackoutHours(day)}, Luci.out());
+	}
+
+	/** The lines of the app for a player. */
+	static CivicFeature.ViabilitaRighe righe(ServerPlayer p) {
+		return new CivicFeature.ViabilitaRighe(ViabilitaStato.righe(situazione(p)).stream().map(r -> new CivicFeature.Riga(r.key(), r.args())).toList());
+	}
+}

@@ -90,6 +90,11 @@ final class Luci implements DialogueOptions.Provider {
 		});
 	}
 
+	/** How many lamp posts are out now, as far as the town knows. */
+	static int out() {
+		return now.out().size();
+	}
+
 	private static Data data(ServerLevel city) {
 		Data d = city.getServer().overworld().getAttachedOrElse(CivicFeature.LUCI, Data.NONE);
 		now = d;

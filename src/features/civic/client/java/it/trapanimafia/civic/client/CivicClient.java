@@ -33,6 +33,38 @@ public final class CivicClient implements ClientModInitializer {
 	}
 
 	/** "Comune": the open calls for projects for the confiscated buildings, and the buildings already given back. */
+	private static CivicFeature.ViabilitaRighe viabilita = new CivicFeature.ViabilitaRighe(List.of());
+
+	/** The «Viabilità» app (phase 19 [UL-13]): what the town knows of the streets here and now, asked for on opening. */
+	static final class ViabilitaApp implements it.trapanimafia.phone.client.PhoneApps.App {
+		public String id() { return "viabilita"; }
+		public net.minecraft.network.chat.Component name() { return net.minecraft.network.chat.Component.translatable("trapani_mafia.phone.app.viabilita"); }
+		public int color() { return 0xFF1F4E9C; }
+		public String glyph() { return "Via"; }
+		public int order() { return 63; }
+
+		@Override
+		public void onOpen() {
+			request("viabilita", 0, "");
+		}
+
+		@Override
+		public int render(net.minecraft.client.gui.GuiGraphicsExtractor g, net.minecraft.client.gui.Font font, int x, int y, int w, int h, int scroll) {
+			int start = y;
+			y = ComuneApp.wrap(g, font, net.minecraft.network.chat.Component.translatable("trapani_mafia.viabilita.titolo").withStyle(net.minecraft.ChatFormatting.BOLD), x, y, w, 0xFF20242B);
+			y += 3;
+			for (CivicFeature.Riga r : viabilita.righe()) {
+				Object[] args = r.args().stream().map(a -> a.startsWith("trapani_mafia.") ? (Object) net.minecraft.network.chat.Component.translatable(a) : a).toArray();
+				int colour = r.key().contains(".ordinanza.") || r.key().contains("_ora") || r.key().contains("blackout") || r.key().contains("_no") ? 0xFFA33A2B
+						: r.key().contains("traffico.intenso") ? 0xFF8C5A2B : 0xFF2E4A6B;
+				g.fill(x, y + 3, x + 3, y + 6, colour);
+				y = ComuneApp.wrap(g, font, net.minecraft.network.chat.Component.translatable(r.key(), args), x + 6, y, w - 6, colour);
+				y += 3;
+			}
+			return y - start;
+		}
+	}
+
 	static final class ComuneApp implements it.trapanimafia.phone.client.PhoneApps.App {
 		private record Button(int x0, int y0, int x1, int y1, int id, String use) {
 		}
@@ -168,7 +200,7 @@ public final class CivicClient implements ClientModInitializer {
 		}
 
 		/** A wrapped text; with the Sicilian language the Italian shows on hover or under it (IT chip). @return the next y */
-		private static int wrap(net.minecraft.client.gui.GuiGraphicsExtractor g, net.minecraft.client.gui.Font font, net.minecraft.network.chat.Component text,
+		static int wrap(net.minecraft.client.gui.GuiGraphicsExtractor g, net.minecraft.client.gui.Font font, net.minecraft.network.chat.Component text,
 								int x, int y, int w, int color) {
 			return y + it.trapanimafia.client.Talianu.wrap(g, font, text, x, y, w, color, 0xFF6B7380);
 		}
@@ -844,7 +876,9 @@ public final class CivicClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(CivicFeature.Calls.TYPE, (payload, context) -> calls = payload);
+		net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(CivicFeature.ViabilitaRighe.TYPE, (payload, context) -> viabilita = payload);
 		it.trapanimafia.phone.client.PhoneApps.register(new ComuneApp());
+		it.trapanimafia.phone.client.PhoneApps.register(new ViabilitaApp());
 		// the free shops in green on the phone map (known once the Comune app has been opened)
 		it.trapanimafia.phone.client.PhoneApps.registerMarkers(() -> {
 			List<it.trapanimafia.phone.client.PhoneApps.Marker> out = new ArrayList<>();
