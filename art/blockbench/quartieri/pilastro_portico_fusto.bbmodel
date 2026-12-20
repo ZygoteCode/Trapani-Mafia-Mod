@@ -1,0 +1,142 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "pilastro_portico_fusto",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 16,
+		"height": 16
+	},
+	"elements": [
+		{
+			"uuid": "32763367-f3e7-444b-bd42-36f7dbab6b7b",
+			"name": "fusto",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				4,
+				0,
+				1
+			],
+			"to": [
+				12,
+				16,
+				9
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						8,
+						16
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						8,
+						16
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						8,
+						16
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						8,
+						16
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"32763367-f3e7-444b-bd42-36f7dbab6b7b"
+	],
+	"textures": [
+		{
+			"uuid": "6622c99d-b527-4972-8d6f-7f329b192ae5",
+			"name": "pilastro_cemento.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACJUlEQVR4nD2Taa7bMAyER7K8b0na+x+mF+iv3uGhfakdK961FMO8VEAQ2KTImY+0+vXzR/Tew3sHpTSu1x7TZNE0NaydEWOADwG36wXLsiHLUszLAq0UjDEwWisURQWtNfZ9RwgBznkMw0MSoBSSJAGbbNsG5ndtg/N0eD5nmKqq4M4TzjmEGCVQlgWKPJfOVKMUkCQGVVUiTVNs2440NaJWL8uCENnVIWVHAOu64TFZJImWYiFEDMOIuqpgrZUmLEgFmtKXZUVd04aCSRJcLh36vsU4TuKZJ88zTNaibRrhgxhFjSYQpRTufwe+Exb88TK9vy2xgEBLDfb9EIVsrLMsE4kxxBfEGHG/D7jdLmLhOA4p6H3APC8SW9aXbWMSGHc6VGUB5z0iJQDQCS94uUhwwQc8LEdbfQFMRRWLm9dDKRW10uIzzzIBya7vAtwDgqZd/lMNrWjnHcZpEj9/7nd0bStdmESQ3If9OGQ3XvQT9H0niq/XCzSlsgPlf/92wzCOMmOyoAog/ufAIk1dCzPuyXme0F3TfM27lAtty+dEdoJbyZExZu1T8miRi8VcxjWxUfa6riiLQuBRKg/9zvMqiWTBrrIP01NUMm4+Pn6j61twGlI1Rhz7IVAvfSfb1nWNWHzuu+wKx83FY2FTlLl8WaxM6tw8y4AxMi524iFxQGHbX9LZfXxM0BwZPZMqK39+3uWZh5DIgADfXyItNnUl0yGnf8/Zie+KROMTAAAAAElFTkSuQmCC",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/pilastro_cemento.png",
+			"width": 16,
+			"height": 16,
+			"uv_width": 16,
+			"uv_height": 16,
+			"folder": "block/arredi",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

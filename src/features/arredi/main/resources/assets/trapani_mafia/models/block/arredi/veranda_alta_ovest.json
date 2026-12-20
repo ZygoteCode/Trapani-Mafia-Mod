@@ -1,0 +1,77 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/quartieri/veranda_alta.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/veranda_alluminio",
+    "particle": "trapani_mafia:block/arredi/veranda_alluminio"
+  },
+  "elements": [
+    {
+      "name": "ovest_vetro",
+      "from": [
+        0.4,
+        0,
+        1.6
+      ],
+      "to": [
+        0.4,
+        14.4,
+        16
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "ovest_bordo",
+      "from": [
+        0,
+        14.4,
+        0
+      ],
+      "to": [
+        0.8,
+        16,
+        16
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            14,
+            8,
+            14.8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            14,
+            8,
+            14.8
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

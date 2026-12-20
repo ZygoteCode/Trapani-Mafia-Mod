@@ -2032,8 +2032,7 @@ public final class CityChunkBuilder {
 	 * in the air.
 	 */
 	static boolean unfinished(Building b, int lot) {
-		return b.lotEpoch(lot) == CityEnums.Epoch.VILLAGE && (b.flags() & CityEnums.FLAG_HISTORIC_CENTRE) == 0 && b.lotLevels(lot) >= 2 && Facades.grammar(b.kind())
-				&& b.roof() == CityEnums.RoofShape.FLAT && Math.floorMod(CityHash.mix(b.osmRef() * 131 + lot), 9) == 0;
+		return ProfiliQuartiere.unfinished(b, lot);
 	}
 
 	/** Whether the column at x, z (inside the classification window) is of the same building and lot as column i. */

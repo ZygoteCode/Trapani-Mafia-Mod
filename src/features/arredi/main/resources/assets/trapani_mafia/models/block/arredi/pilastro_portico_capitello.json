@@ -1,0 +1,122 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/quartieri/pilastro_portico_capitello.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/pilastro_cemento",
+    "particle": "trapani_mafia:block/arredi/pilastro_cemento"
+  },
+  "elements": [
+    {
+      "name": "fusto",
+      "from": [
+        4,
+        0,
+        1
+      ],
+      "to": [
+        12,
+        22,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            8,
+            16
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            8,
+            16
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            8,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "cappello",
+      "from": [
+        3.2,
+        22,
+        0.2
+      ],
+      "to": [
+        12.8,
+        25.6,
+        9.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            9.6,
+            3.6
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            9.6,
+            3.6
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            9.6,
+            3.6
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            9.6,
+            3.6
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            9.6,
+            9.6
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

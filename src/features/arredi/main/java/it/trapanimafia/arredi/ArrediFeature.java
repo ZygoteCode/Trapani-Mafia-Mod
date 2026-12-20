@@ -51,7 +51,7 @@ public final class ArrediFeature implements ModInitializer {
 	public static final List<net.minecraft.world.entity.EntityType<GozzoEntity>> GOZZI = new ArrayList<>();
 	/** The fronts of the houses (TF-5, TF-6, TF-8): windows with their shutters in three paints, sliding ones of the flats, shop windows... */
 	public static Block FINESTRA_INFERRIATA, FINESTRA_SCALA, SOLETTA_BALCONE, LESENA, MARCAPIANO, TIMPANO, TIMPANO_CURVO, PLUVIALE, CONDIZIONATORE,
-			FERRI_ATTESA, STENDITOIO_TERRAZZA;
+			FERRI_ATTESA, STENDITOIO_TERRAZZA, PILASTRO_PORTICO;
 	public static final List<Block> FINESTRE = new ArrayList<>(), PORTEFINESTRE = new ArrayList<>(), RINGHIERE = new ArrayList<>(), TENDE_SOLE = new ArrayList<>();
 	public static BlockEntityType<QuadranteEntity> QUADRANTE;
 	public static BlockEntityType<PaleMulinoEntity> PALE;
@@ -263,6 +263,10 @@ public final class ArrediFeature implements ModInitializer {
 		railing("parapetto_muratura", BlockSoundSets.STONE, Block.box(0, 0, 0.2, 16, 15.2, 3.2), Block.box(0, 0, 3.2, 2.6, 15.2, 16));
 		railing("parapetto_vetro", BlockSoundSets.GLASS, Block.box(0, 0, 1, 16, 15.6, 2.6), Block.box(0, 0, 2.6, 1, 15.6, 16));
 		LESENA = register("lesena", BlockSoundSets.STONE, 2.0f, p -> new LesenaBlock(p, Block.box(2, 0, 13, 14, 16, 16)));
+		// the quarters (phase 19 [UL-37]): the verandas of Fontanelle Sud along the balconies, the pillars of the porticoes of Cappuccinelli
+		railing("veranda_bassa", BlockSoundSets.GLASS, Block.box(0, 0, 0.6, 16, 16, 1.8), Block.box(0, 0, 1.6, 0.8, 16, 16));
+		railing("veranda_alta", BlockSoundSets.GLASS, Block.box(0, 0, 0.6, 16, 16, 1.8), Block.box(0, 0, 1.6, 0.8, 16, 16));
+		PILASTRO_PORTICO = register("pilastro_portico", BlockSoundSets.STONE, 2.5f, p -> new LesenaBlock(p, Block.box(4, 0, 1, 12, 16, 9)));
 		MARCAPIANO = arredo("marcapiano", Block.box(0, 9.4, 13.6, 16, 14.8, 16), BlockSoundSets.STONE, 1.5f);
 		TIMPANO = arredo("timpano", Block.box(0, 4.4, 11.4, 16, 12, 16), BlockSoundSets.STONE, 1.5f);
 		TIMPANO_CURVO = arredo("timpano_curvo", Block.box(0, 4.4, 11.4, 16, 12, 16), BlockSoundSets.STONE, 1.5f);

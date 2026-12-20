@@ -339,7 +339,8 @@ Le cose di tutti i giorni che fanno una città vera: il camion dei rifiuti, l'ac
 
 **Architettura**
 ✅ Percorso Liberty e Novecento nell'app Storia [UL-36] (v0.11.0: cinque tappe sui palazzi che i dati della città hanno per nome, Palazzo D'Alì, le Poste «Trapani Centro», il Palazzo del Governo, il Villino Nasi, la Casa del Mutilato; davanti a ognuno si guarda in su la facciata e si trova il dettaglio della scheda, con la data, il testo e la fonte; tutte e cinque, la cartolina del percorso; le stesse schede nell'app Storia; date e attribuzioni da verificare).
-⏳ I profili dei quartieri (portici di Cappuccinelli, verande di Fontanelle Sud, Casa Santa, Villa Rosina) come urbanistica rispettosa; ponteggi e restauri; scivoli e ascensori con il percorso senza gradini [UL-36, UL-37, UL-38, UL-39].
+✅ I profili dei quartieri come urbanistica rispettosa [UL-37] (v0.11.0: a Cappuccinelli i portici al piano terra dei blocchi, pilastri di cemento intonacato ogni tre colonne contando dalla porta sotto la soletta del primo piano, su sei fronti col portone su dieci da tre piani in su; a Fontanelle Sud le verande di alluminio e vetro che chiudono un balcone su tre da un capo all'altro; a Casa Santa i balconi continui su ogni piano; a Villa Rosina una casa su quattro cresciuta un piano alla volta, l'ultimo di mattoni forati e i ferri d'attesa sulla terrazza; confini disegnati sulle vie dei dati, quote da verificare sulle foto; pezzi nuovi veranda bassa e alta, pilastro del portico nel MCP di Blockbench).
+⏳ Ponteggi e restauri; scivoli e ascensori con il percorso senza gradini [UL-38, UL-39].
 
 **Mestieri del giocatore e governo della mobilità**
 ⏳ Corriere, autista di autobus, navetta e taxi, camionista del porto, operaio stradale, vigile urbano come turni con gesti numerati e paga per grado [UL-40, UL-41, UL-42, UL-43, UL-44]; la giornata di un cittadino nel Diario [UL-45]; il piano urbano del traffico come gioco di governo per chi è eletto [UL-46].

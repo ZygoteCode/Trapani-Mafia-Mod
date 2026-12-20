@@ -1,0 +1,25 @@
+{
+ "_nota": "I profili d'aspetto dei quartieri (fase 19 [UL-37]): scelte di architettura e di urbanistica, non giudizi sulle persone. I confini sono in blocchi, {x0, z0, x1, z1}, disegnati sulle vie dei dati; le quote dicono quanti fronti o lotti hanno il tratto. Misure e quote da verificare sulle foto di Wikimedia Commons indicate.",
+ "profili": [
+  {"id": "cappuccinelli", "nome": "Cappuccinelli", "box": [1370, -1360, 1660, -960], "tratti": {"portici": 0.6},
+   "misure": {"passo_pilastri": 3},
+   "storia_it": "Quartiere di edilizia pubblica della seconda metà del Novecento, tra l'INA-Casa e i piani di edilizia economica e popolare: blocchi in linea con i portici al piano terra e i parapetti in muratura (da verificare).",
+   "storia_en": "A quarter of public housing of the second half of the twentieth century, between INA-Casa and the plans for low-cost housing: blocks in rows with porticoes on the ground floor and masonry parapets (to be checked).",
+   "fonte": "https://commons.wikimedia.org/w/index.php?search=Cappuccinelli+Trapani"},
+  {"id": "fontanelle_sud", "nome": "Fontanelle Sud", "box": [2130, 520, 2800, 960], "tratti": {"verande": 0.35},
+   "misure": {},
+   "storia_it": "Edilizia economica e popolare degli anni Settanta e Ottanta; con gli anni molti balconi sono stati chiusi con verande in alluminio e vetro (da verificare).",
+   "storia_en": "Low-cost housing of the seventies and eighties; over the years many balconies have been closed with verandas of aluminium and glass (to be checked).",
+   "fonte": "https://commons.wikimedia.org/w/index.php?search=Fontanelle+Trapani"},
+  {"id": "casa_santa", "nome": "Casa Santa", "box": [2750, -650, 3700, 350], "tratti": {"balconi_continui": 0.85},
+   "misure": {},
+   "storia_it": "La città cresciuta in pianura ai piedi del monte, in comune di Erice, dagli anni Cinquanta: palazzine con i balconi continui uno sopra l'altro e le tapparelle (da verificare).",
+   "storia_en": "The town grown on the plain at the foot of the mountain, in the comune of Erice, from the fifties on: blocks of flats with continuous balconies one above the other and roller shutters (to be checked).",
+   "fonte": "https://commons.wikimedia.org/w/index.php?search=Casa+Santa+Erice"},
+  {"id": "villa_rosina", "nome": "Villa Rosina", "box": [3500, 900, 4520, 1700], "tratti": {"non_finito": 0.25},
+   "misure": {},
+   "storia_it": "Nata alla fine degli anni Sessanta da una lottizzazione abusiva, poi sanata; l'urbanizzazione è ancora in corso: case cresciute un piano alla volta, con i ferri d'attesa sulle terrazze (docs/studi/TRAPANI.md, sezione 2).",
+   "storia_en": "Born at the end of the sixties from an unauthorised division into lots, later regularised; the works are still going on: houses grown a storey at a time, the bars waiting on the terraces (docs/studi/TRAPANI.md, section 2).",
+   "fonte": "https://commons.wikimedia.org/w/index.php?search=Villa+Rosina+Trapani"}
+ ]
+}

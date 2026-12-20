@@ -58,6 +58,9 @@ public final class Facades {
 	}
 
 	private final Front front;
+	/** The building, and the looks of its quarter (phase 19 [UL-37]), null outside the four that have some. */
+	private final Building building;
+	private final ProfiliQuartiere.Profilo quarter;
 	private final Side side;
 	private final int n;
 	private final int[] floors;
@@ -95,6 +98,8 @@ public final class Facades {
 	private Facades(Building b, Front front, Trade trade, boolean whole, Behind behind) {
 		this.behind = behind;
 		this.front = front;
+		this.building = b;
+		this.quarter = ProfiliQuartiere.of(b);
 		this.side = front.side;
 		this.n = front.length();
 		int high = b.lotHeight(front.lot);
@@ -710,6 +715,8 @@ public final class Facades {
 		}
 		stairwell();
 		String railing = council ? "parapetto_muratura" : RAILINGS[pick(33, RAILINGS.length)];
+		// Casa Santa: the balconies run along the front on every floor, one over the other
+		boolean continuous = ProfiliQuartiere.has(building, ProfiliQuartiere.Tratto.BALCONI_CONTINUI, 51L + front.lot * 7L + side.ordinal());
 		for (int k = 1; k < levels; k++) {
 			int y = floors[k], high = floors[k + 1] - y;
 			for (int i = 0; i < bays.length; i++) {
@@ -723,13 +730,15 @@ public final class Facades {
 					modernDoor(c, y + 1, k);
 				}
 			}
-			if (main || pick(35, 2) == 0) {
+			if (main || pick(35, 2) == 0 || continuous) {
 				longBalconies(bays, y, railing);
 			}
 			if (high >= 3 && pick(37 + k, 4) == 0 && bays.length > 1) {
 				airConditioner(bays, y);
 			}
+			verandas(y, high, k);
 		}
+		portico();
 		if (pick(39, 2) == 0) {
 			for (int k = 1; k < levels; k++) {
 				int y = floors[k];
@@ -792,6 +801,73 @@ public final class Facades {
 				for (int y : behind.landings) {
 					sheet.wall(c, y, piece("finestra_scala"));
 				}
+			}
+		}
+	}
+
+	/**
+	 * Fontanelle Sud (phase 19 [UL-37]): some balconies closed from end to end with white aluminium and glass, the panel below and the glass above, as so many
+	 * have been over the years; balcony by balcony, as the quarter's share says.
+	 */
+	private void verandas(int y, int high, int k) {
+		if (quarter == null || quarter.share(ProfiliQuartiere.Tratto.VERANDE) <= 0 || high < 3) {
+			return;
+		}
+		int from = -1;
+		for (int c = 0; c <= n; c++) {
+			boolean balcony = c < n && sheet.out[c][y] != null && sheet.out[c][y].contains("soletta_balcone") && sheet.out[c][y + 1] != null
+					&& (sheet.out[c][y + 1].contains("parapetto") || sheet.out[c][y + 1].contains("ringhiera"));
+			if (balcony && from < 0) {
+				from = c;
+			} else if (!balcony && from >= 0) {
+				if (ProfiliQuartiere.has(building, ProfiliQuartiere.Tratto.VERANDE, 4001L + k * 131L + from * 17L + front.lot)) {
+					boolean clockwise = side == Side.NORTH || side == Side.EAST;
+					for (int d = from; d < c; d++) {
+						boolean low = d == from, last = d == c - 1;
+						String east = "est=" + (clockwise ? last : low), west = "ovest=" + (clockwise ? low : last);
+						sheet.out(d, y + 1, piece("veranda_bassa", east, west));
+						for (int up = 2; up < high; up++) {
+							sheet.out(d, y + up, piece("veranda_alta", east, west));
+						}
+					}
+				}
+				from = -1;
+			}
+		}
+	}
+
+	/**
+	 * Cappuccinelli (phase 19 [UL-37]): on the street front of a block, the square pillars of plastered concrete every few columns before the ground floor,
+	 * holding the slab of the first floor; never before the door nor at the ends.
+	 */
+	private void portico() {
+		if (!main || epoch != Epoch.COUNCIL || levels < 3 || floors.length < 2 || floors[1] < 3
+				|| !ProfiliQuartiere.has(building, ProfiliQuartiere.Tratto.PORTICI, 61L + front.lot * 7L + side.ordinal())) {
+			return;
+		}
+		int pitch = Math.max(2, quarter.measures().getOrDefault("passo_pilastri", 3)), top = floors[1], first = -1, last = -1;
+		for (int c = 1; c < n - 1; c++) {
+			// every few columns counting from the door, never by it; before its own cell of the wall, however the block lies on the grid
+			if (Math.floorMod(c - front.door, pitch) != 0 || Math.abs(c - front.door) < 2 || !front.room(c) || behind.at(c) == 2 || hasDoor(c) || byDoor(c)) {
+				continue;
+			}
+			boolean free = true;
+			for (int y = 1; y < top; y++) {
+				free &= sheet.out[c][y] == null;
+			}
+			if (!free) {
+				continue;
+			}
+			for (int y = 1; y < top; y++) {
+				sheet.out(c, y, piece("pilastro_portico", "tratto=" + (y == 1 ? "base" : y == top - 1 ? "capitello" : "fusto")));
+			}
+			first = first < 0 ? c : first;
+			last = c;
+		}
+		// the slab over it, where the balconies of the first floor have not put it already
+		for (int c = first; c >= 0 && c <= last; c++) {
+			if (sheet.out[c][top] == null && front.room(c) && behind.at(c) != 2) {
+				sheet.out(c, top, piece("soletta_balcone"));
 			}
 		}
 	}

@@ -257,3 +257,15 @@ Una cinta muraria (`barrier=city_wall`) è un **bastione sul mare** quando, camp
 ## Limiti attuali
 
 Un edificio su quattro ha l'altezza dedotta dai vicini; i muri di sbieco oltre gli undici gradi restano a gradini; exclave rurale del comune non generata. Sono nostre ipotesi, da verificare sul posto: i confini delle zone e delle epoche, quale facciata ha quale casa (la grammatica dice com'è fatto un quartiere, non com'è quel civico), la pianta e gli arredi di ogni interno (nessun dato dice com'è dentro una casa), dove sono i circoli, la redazione e lo sportello antiracket, la fase di ogni vasca delle saline, le chiuse e i cumuli, le navi in porto, i cartelli stradali che la mappa non ha, le fioriere, la forma e i colori dei lidi. Le altezze di San Giovanni e della Torretta Pepoli a Erice vengono da fotografie e non tornano con la carta: da misurare.
+
+## I profili dei quartieri (v0.11.0, fase 19 [UL-37])
+
+Sopra le epoche della fase 14, `world/gen/ProfiliQuartiere` (puro) legge `data/trapani_mafia/quartieri/profili.json`: quattro quartieri con i confini in blocchi disegnati sulle vie dei dati, i tratti e la loro quota, una storia breve in italiano e in inglese, la fonte (Wikimedia Commons per il confronto con le foto). Sono scelte di architettura e di urbanistica, non giudizi su chi ci abita.
+
+- **Cappuccinelli** (portici, 0,6): `Facades.portico()` mette sul fronte col portone dei blocchi `COUNCIL` da tre piani in su i pilastri `pilastro_portico` (base, fusto, capitello che arriva alla soletta) ogni tre colonne contando dalla porta, mai accanto a essa, e la soletta del primo piano sopra tutto il portico.
+- **Fontanelle Sud** (verande, 0,35): `Facades.verandas()` chiude un balcone da un capo all'altro con `veranda_bassa` (pannello e vetro) e `veranda_alta` (vetro e copertura), unite come le ringhiere (`est`, `ovest` dove il balcone finisce).
+- **Casa Santa** (balconi continui, 0,85): i balconi lunghi su ogni piano, non solo sul fronte principale.
+- **Villa Rosina** (non finito, 0,25): `ProfiliQuartiere.unfinished` (usato da `CityChunkBuilder`) dà a una casa su quattro, dei villaggi e del dopoguerra, l'ultimo piano in mattoni forati e i ferri d'attesa sulla terrazza; altrove resta una casa di villaggio su nove.
+
+Prove: `QuartieriArchitetturaTest` (profili letti e plausibili, ogni quartiere con le case della sua epoca, i portici e le verande sui fronti disegnati e sui blocchi veri, un quarto delle case di Villa Rosina in attesa del piano). Pezzi: `tools/gen_quartieri.py` nel MCP di Blockbench. Anteprima: `tools/preview_quartieri.py` (la camera cerca da sola il fronte con più pezzi).
+
