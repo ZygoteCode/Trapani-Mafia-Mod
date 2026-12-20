@@ -671,6 +671,12 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 			discard();
 			return;
 		}
+		// a car of the hire whose day is over: the firm took it back
+		if (!VehiclesFeature.RECALLED.isEmpty() && VehiclesFeature.RECALLED.remove(getUUID())) {
+			ejectPassengers();
+			discard();
+			return;
+		}
 		// a bike of the sharing left from a rental that is no more (a restart): the firm fetched it
 		if (kind.pedals() && !isParked() && tickCount > 40 && level() instanceof ServerLevel && !Bici.active(this)) {
 			ejectPassengers();

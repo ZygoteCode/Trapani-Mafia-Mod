@@ -84,24 +84,37 @@ final class Soste {
 		return null;
 	}
 
+	/** The rank of the bus terminal (phase 19 [UL-31]): three white taxis when the shuttle of the airport comes in after a landing, one all day. */
+	static final double[][] TERMINAL_RANK = {{1215.5, 446.5}, {1219.5, 446.5}, {1223.5, 446.5}};
+
+	static List<Sosta> terminal(long day) {
+		List<Sosta> out = new ArrayList<>();
+		out.add(new Sosta(VehicleType.UTILITARIA, 1, TERMINAL_RANK[2][0], TERMINAL_RANK[2][1], 90f, true, "", 7, 23));
+		for (double landing : it.trapanimafia.world.live.cielo.Voli.arrivals(day)) {
+			for (int k = 0; k < 2; k++) {
+				out.add(new Sosta(VehicleType.UTILITARIA, 1, TERMINAL_RANK[k][0], TERMINAL_RANK[k][1], 90f, true, "", landing + 0.9, Math.min(23.9, landing + 2.2)));
+			}
+		}
+		return out;
+	}
+
 	/** Every two seconds. */
 	static void tick(ServerLevel city) {
 		long clock = city.getOverworldClockTime(), day = CityCalendar.day(clock);
 		double hour = CityCalendar.hour(clock);
 		boolean cruise = DailyEvents.of(day) == DailyEvents.Event.CROCIERA;
+		List<Sosta> today = new ArrayList<>(cruise ? quay() : List.of());
+		today.addAll(terminal(day));
 		for (Iterator<Map.Entry<Sosta, VehicleEntity>> it = STANDING.entrySet().iterator(); it.hasNext(); ) {
 			Map.Entry<Sosta, VehicleEntity> e = it.next();
 			Sosta s = e.getKey();
 			double near = nearest(city, s);
-			if (e.getValue().isRemoved() || near > GONE || (!cruise || hour < s.from || hour >= s.to) && near > NEAR) {
+			if (e.getValue().isRemoved() || near > GONE || (!today.contains(s) || hour < s.from || hour >= s.to) && near > NEAR) {
 				e.getValue().discard();
 				it.remove();
 			}
 		}
-		if (!cruise) {
-			return;
-		}
-		for (Sosta s : quay()) {
+		for (Sosta s : today) {
 			double near = nearest(city, s);
 			if (STANDING.containsKey(s) || hour < s.from || hour >= s.to || near > SEEN || near < NEAR || city.getChunkSource().getChunkNow((int) Math.floor(s.x) >> 4, (int) Math.floor(s.z) >> 4) == null) {
 				continue;

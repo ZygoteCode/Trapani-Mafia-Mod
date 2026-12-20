@@ -385,6 +385,20 @@ def martello_pneumatico_1():
     return room(at(2.6, (0, blows + hiss), (0.95, crack)), 2.6, 0.08, 284)
 
 
+@sound("events", group="annuncio_navetta")
+def annuncio_navetta_1():
+    """The chime of the announcements of the bus terminal (phase 19 [UL-31]): three soft tones going down, as before the words of a station."""
+    t = time(2.0)
+    out = np.zeros(len(t))
+    for k, (start, f) in enumerate(((0.0, 988), (0.42, 784), (0.84, 659))):
+        n = int(RATE * 1.0)
+        s = np.arange(n) / RATE
+        tone = (np.sin(2 * np.pi * f * s) * 0.5 + np.sin(2 * np.pi * f * 2 * s) * 0.12) * np.exp(-s / 0.45) * np.minimum(1, s / 0.01)
+        i = int(start * RATE)
+        out[i:i + n] += tone[:max(0, len(out) - i)] * 0.6
+    return room(out, 2.0, 0.08, 340)
+
+
 @sound("events", group="martelletto_asta")
 def martelletto_asta_1():
     """The gavel of the auctioneer of the fish (phase 19 [UL-28]): two dry knocks of wood on wood, the second harder, a lot sold."""

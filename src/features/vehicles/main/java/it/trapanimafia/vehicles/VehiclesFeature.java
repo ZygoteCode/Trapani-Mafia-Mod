@@ -57,6 +57,8 @@ public final class VehiclesFeature implements ModInitializer {
 	public static final EntityType<CompattatoreEntity> COMPATTATORE = Registry.register(BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("compattatore"),
 			EntityType.Builder.<CompattatoreEntity>of(CompattatoreEntity::new, MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune().sized(2.2f, 2.8f)
 					.clientTrackingRange(10).updateInterval(1).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("compattatore"))));
+	/** Cars taken back by whoever lent them (the car hire of the terminal, phase 19 [UL-31]): they go when they are next about. */
+	public static final java.util.Set<java.util.UUID> RECALLED = java.util.concurrent.ConcurrentHashMap.newKeySet();
 	/** The can of five litres of petrol from the pump (phase 19 [UL-21]). */
 	public static final Item TANICA_BENZINA = TrapaniItems.register("tanica_benzina", Item::new, new Item.Properties().stacksTo(4));
 	/** The filling stations whose pumps are already in place (see Distributori). */

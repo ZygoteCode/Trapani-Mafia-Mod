@@ -33,7 +33,8 @@ public final class Voli {
 		return CityWeather.of(day) == CityWeather.Wind.MAESTRALE ? new double[0] : DailyEvents.summer(day) ? SUMMER_ARRIVALS : ARRIVALS;
 	}
 
-	static double[] departures(long day) {
+	/** The hours at which a flight leaves on a day: with the maestrale none does. */
+	public static double[] departures(long day) {
 		return CityWeather.of(day) == CityWeather.Wind.MAESTRALE ? new double[0] : DailyEvents.summer(day) ? SUMMER_DEPARTURES : DEPARTURES;
 	}
 
