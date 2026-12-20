@@ -80,6 +80,9 @@ final class FondoAntiusura {
 				.append(" ")
 				.append(Component.translatable("trapani_mafia.fondo.chiedi").withStyle(s -> s.withColor(ChatFormatting.GREEN).withUnderlined(true)
 						.withClickEvent(new ClickEvent.RunCommand("/trapani fondo")))));
+		it.trapanimafia.core.Scelte.chiedi(p, Component.translatable("trapani_mafia.fondo.finestra"), Component.translatable("trapani_mafia.fondo.offerta", label, Money.format(LOAN)),
+				java.util.List.of(new it.trapanimafia.core.Scelte.Opzione(Component.translatable("trapani_mafia.fondo.chiedi"), FondoAntiusura::lend),
+						new it.trapanimafia.core.Scelte.Opzione(Component.translatable("trapani_mafia.scelta.no"), x -> { })));
 	}
 
 	private static void lend(ServerPlayer p) {

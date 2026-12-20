@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **Scelte rapide nelle finestre di Minecraft**: le offerte tra giocatori, lo scambio dei numeri e il prestito del Fondo antiusura si accettano dalla finestra dei dialoghi vanilla, con pulsanti che valgono una volta sola e solo per chi li riceve.
 - **Le precedenze agli incroci**: dove non c'è semaforo i mezzi della città danno la precedenza a chi viene da destra; dopo un po' di stallo suona il clacson e passa uno. I giocatori non aspettano, ma la città aspetta loro quando vengono da destra.
 - **La partita al Palasport**: la domenica dalle 18 alle 20 il Drepanum Basket gioca davvero: dieci cestisti e due arbitri fatti nel MCP di Blockbench, con le maglie numerate e le clip di corsa, palleggio, passaggio, tiro, difesa e festa; il pallone vola al canestro, il tabellone in alto dà il punteggio per quarto, il pubblico riempie gli spalti e il telefono dà il risultato, lo stesso della Gazzetta del lunedì.
 - **Danni, guasti e guida prudente**: gli urti a velocità ammaccano il mezzo; sotto il 60% il motore fuma, sotto il 35% perde forza e si spegne ogni tanto, a zero va in panne con le quattro frecce e il triangolo d'emergenza (fatto nel MCP di Blockbench). Dal telefono «Carro attrezzi e officina» porta il mezzo all'officina più vicina e lo ripara; il meccanico sistema quello portato davanti alla porta. Chi guida prudente per seicento blocchi in un giorno è notato dalla città.

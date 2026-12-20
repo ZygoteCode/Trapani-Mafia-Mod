@@ -69,6 +69,12 @@ final class Vendita {
 						.withClickEvent(new ClickEvent.RunCommand("/trapani vendi accetta " + seller.getGameProfile().name()))
 						.withHoverEvent(new HoverEvent.ShowItem(net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(hand))))));
 		seller.sendSystemMessage(Component.translatable("trapani_mafia.vendita.proposta", buyer.getName()).withStyle(ChatFormatting.GRAY));
+		// the same offer as a window with its buttons (phase 16 [NC-101]): one click, once
+		String who = seller.getGameProfile().name();
+		it.trapanimafia.core.Scelte.chiedi(buyer, Component.translatable("trapani_mafia.vendita.finestra"),
+				Component.translatable("trapani_mafia.vendita.offerta", seller.getName(), hand.getCount(), hand.getHoverName(), Money.format(cents)),
+				java.util.List.of(new it.trapanimafia.core.Scelte.Opzione(Component.translatable("trapani_mafia.vendita.compra"), b -> accept(b, who)),
+						new it.trapanimafia.core.Scelte.Opzione(Component.translatable("trapani_mafia.scelta.no"), b -> OFFERS.remove(b.getUUID()))));
 	}
 
 	static void accept(ServerPlayer buyer, String who) {

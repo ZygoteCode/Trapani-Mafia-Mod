@@ -143,3 +143,8 @@ Differenze rispetto alle versioni precedenti che hanno già fatto perdere tempo,
 - `Mth.clamp` non c'è più: si usa `Math.clamp`, con argomenti tutti dello stesso tipo. `sendOverlayMessage` di `ServerPlayer` scrive sopra gli oggetti.
 - Blockbench mostra come striscia animata una texture alta un multiplo intero della sua larghezza: per i pezzi piatti meglio 64×32 o 32×32.
 - **Un metodo statico** di una sottoclasse con accesso di pacchetto non può nascondere quello pubblico della classe madre (`SemaforoBlock.light`, non `create`).
+
+## Scelte rapide con i dialoghi di Minecraft (v0.11.0, fase 16)
+
+`core/Scelte.chiedi(giocatore, titolo, testo, opzioni)` apre la finestra dei dialoghi vanilla (`MultiActionDialog`, aperta con `ServerPlayer.openDialog`) con un pulsante per opzione. Ogni pulsante lancia `/trapani scelta <gettone> <n>`: il gettone, dieci lettere a caso da `SecureRandom`, vale per quel giocatore soltanto, una volta, per cinque minuti (`Scelte.Registro`, puro, provato da `ScelteTest`); il tentativo di un altro giocatore non lo consuma. L'ultimo pulsante chiude anche con Esc. La usano la vendita tra giocatori (`Vendita`), lo scambio dei numeri (`Scambio`) e il prestito del Fondo antiusura; la riga in chat con il comando resta, per chi la preferisce.
+
