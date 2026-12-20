@@ -1,0 +1,420 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "fune_argano_base",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 16,
+		"height": 16
+	},
+	"elements": [
+		{
+			"uuid": "e5996f37-a26f-4d67-b50e-2f08086d1f92",
+			"name": "fune",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				7.6,
+				9,
+				5.6
+			],
+			"to": [
+				8.4,
+				16,
+				6.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						10,
+						16,
+						16
+					],
+					"texture": 1
+				},
+				"east": {
+					"uv": [
+						0,
+						10,
+						16,
+						16
+					],
+					"texture": 1
+				},
+				"south": {
+					"uv": [
+						0,
+						10,
+						16,
+						16
+					],
+					"texture": 1
+				},
+				"west": {
+					"uv": [
+						0,
+						10,
+						16,
+						16
+					],
+					"texture": 1
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "4fa1c721-fb06-4d83-b73e-fb4459cc69df",
+			"name": "gancio",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				7.2,
+				7.4,
+				5.4
+			],
+			"to": [
+				8.8,
+				9,
+				6.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						1.6,
+						1.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						1.2,
+						1.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						1.6,
+						1.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						1.2,
+						1.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						1.6,
+						1.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "8b1b44c3-b980-4f56-ae01-b223fc5ffdb8",
+			"name": "secchio",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				4.4,
+				1,
+				2.8
+			],
+			"to": [
+				11.6,
+				7,
+				10
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						10,
+						16,
+						16
+					],
+					"texture": 1
+				},
+				"east": {
+					"uv": [
+						0,
+						10,
+						16,
+						16
+					],
+					"texture": 1
+				},
+				"south": {
+					"uv": [
+						0,
+						10,
+						16,
+						16
+					],
+					"texture": 1
+				},
+				"west": {
+					"uv": [
+						0,
+						10,
+						16,
+						16
+					],
+					"texture": 1
+				},
+				"up": {
+					"uv": [
+						0,
+						10,
+						16,
+						16
+					],
+					"texture": 1
+				},
+				"down": {
+					"uv": [
+						0,
+						10,
+						16,
+						16
+					],
+					"texture": 1
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "2d008ccf-af2a-49d4-a965-d460e4b574bf",
+			"name": "manico",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				7.6,
+				7,
+				3
+			],
+			"to": [
+				8.4,
+				7.6,
+				9.8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						0.8,
+						0.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						0.8,
+						0.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0.8,
+						6.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0.8,
+						6.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"e5996f37-a26f-4d67-b50e-2f08086d1f92",
+		"4fa1c721-fb06-4d83-b73e-fb4459cc69df",
+		"8b1b44c3-b980-4f56-ae01-b223fc5ffdb8",
+		"2d008ccf-af2a-49d4-a965-d460e4b574bf"
+	],
+	"textures": [
+		{
+			"uuid": "66036f6f-bf82-4807-9715-de216755c58f",
+			"name": "tubi_ponteggio.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACUklEQVR4nD1T2Y6bQBAshsHmBnuX9eYpVv46T5HyY6tNlMRhjbnNDVG1IiOhYYbu6uqqHuPrt+8bNqCpa3i+h/v9jmma4DgOxmGEtjTapoXt2Oi6DmEYYhgGWJYFwzCgz+cvSNO/+Hw+43r9wOn1E5qmAbAhig8Y+x5+wKQe8zxjHEcs84ynJJFVMymOY/mZvJywzAsAA9u2wgDg+b6AlWX52CvXRX7L4Dguv10UeY5lWdB3Ha7XFJalMfQ9lDKFNt8oimAoJcDzNMF1PfSMaZsGh+MR4zBAaw3P87FtG8I4RtPUuN9bSiRn+/0e0zhJ72yJRZUfBFjWFco0wYd97XY7qcL1+PQMx7aFked50ipFtm0HSfICTTWJRNUJoi1LNGAVAtyyDEopSaa4tMwwIPTJXmVZhrqusW3ANU2FJoVd11UsfU4SAacOtm0jCEK4ro9xHIS5Pp1OaNsWZVkgjCJJIivT1GjbBtn1KntR3DSx39uoqxK+HwhL9fGRCj1L68cQUdCmrnA4HEVYJk3TKDEEDcJQGLJFTeSiKOD+B6FI7JlacDptxxEGfd/JLBCQjFmo6+5QTDgcDshvt0dAnt/om1inTVO04Tlf6sDK27qKa4o0GcjqnAdSo0VcqTTbCqNY2jJNU4aLQMu6IAwj6DS9SI8UhFUZxOSqKkUbuiKU51kKzTOpczJjFEUOxcnjATW4XP6I19ZuB98PRXnePCaSNu3mzHBP3V5Or9B0YRpHXH7/wm6/x/vbm9hFerxEVVUJMz5k+fSc4CYXycHPH+/4B9Itfps0fPx5AAAAAElFTkSuQmCC",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/tubi_ponteggio.png",
+			"width": 16,
+			"height": 16,
+			"uv_width": 16,
+			"uv_height": 16,
+			"folder": "block/arredi",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		},
+		{
+			"uuid": "0c6d4350-64a8-4700-9087-dd649385d3ab",
+			"name": "argano_motore.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACCklEQVR4nEVTWYoUQRB9EVlVvU2PjgfwKoIo4o8oI7icxT9/BGEQ5hauCN7Ib3WYobu2zAx5EW2bRXVVRUS+JSJbfr65a7vJ0CWBGZCroRpwa6mYq2EuhpNOUQwo1bBsBGMxjBloFFAV8eJ+NvBaNOJgKvBirv1sDszckAMECCIds+HfYmAqAfR7X0Fl4hfZ425UPJ5UIAIoJRKdcloVJBHMBcE2G4oZ+myu6GqoqEb55rlFEjQs3E8EAUQIJC5x2YoXMr/Ef8CbMWIkvB4rlJ6SAnfW6ixUxObRDgsJ4g0GsF2og9Mme0ZrerZSiIh7pnwy5xI9IRCLaPGqr+iaINh0AUjVDRNsztlafUxEpiLGWcib4FT3a1ex7g5TWoQ6ZSdd/mESp8uQyQ20wSKOmWeEcmiZhCRYtxL7eDDygf16qGjZXU4lBQilkjVJ9IU5quTh0ovdOR5/O8XbP8/w5PsWl9Mr3P+0wWV+jUdfT/Hu5jkefN7gYnyJpz9u4/3+Be59PMGH/TkeftmGAjND1y28maVkNE2DkjNqrVCNJtODf/MdQNd1vk9ZwKU07WAVpcQYmGMRAbg5pYRh6P17HIeoads2jnGtnmCzQkk5PgkyzxNyzlit1gGmyQm073tHnqYppB6YGfPO+w+XHGKhSDQ5uNIvkenp+Kei10QGoZwjMDeTiKtpkgP+BWXGRByo/FCKAAAAAElFTkSuQmCC",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/argano_motore.png",
+			"width": 16,
+			"height": 16,
+			"uv_width": 16,
+			"uv_height": 16,
+			"folder": "block/arredi",
+			"namespace": "trapani_mafia",
+			"id": "1",
+			"particle": false,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

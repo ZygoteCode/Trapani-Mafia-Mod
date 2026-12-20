@@ -128,6 +128,12 @@ final class Viabilita {
 		if (it.trapanimafia.core.DailyEvents.of(day) == it.trapanimafia.core.DailyEvents.Event.LAVORI) {
 			out.add(Math.min(1, out.size()), new CivicFeature.Riga("trapani_mafia.viabilita.cantiere", java.util.List.of()));
 		}
+		// the scaffolds of the fronts, that take the pavement on one side (phase 19 [UL-38])
+		for (it.trapanimafia.civic.edilizia.CantiereEdile.Sito s : it.trapanimafia.civic.edilizia.Ponteggi.today(day)) {
+			if (s.fase(day) != null && !s.name().isBlank()) {
+				out.add(new CivicFeature.Riga("trapani_mafia.viabilita.ponteggio", java.util.List.of(s.name())));
+			}
+		}
 		// the cars stopped after a crash, with the hazard lights (phase 19 [UL-24])
 		for (String street : it.trapanimafia.vehicles.Incidenti.streets()) {
 			out.add(0, new CivicFeature.Riga("trapani_mafia.viabilita.tamponamento", java.util.List.of(street)));

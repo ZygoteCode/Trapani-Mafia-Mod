@@ -875,6 +875,11 @@ public final class CivicClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
+		// the tower crane of a restoration (phase 19 [UL-38])
+		net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(GruRenderer.LAYER, GruModels::gru);
+		net.minecraft.client.renderer.entity.EntityRendererProvider<it.trapanimafia.civic.edilizia.GruEntity> gru = GruRenderer::new;
+		net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER,
+				net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(CivicFeature.GRU), gru);
 		net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(CivicFeature.Calls.TYPE, (payload, context) -> calls = payload);
 		net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(CivicFeature.ViabilitaRighe.TYPE, (payload, context) -> viabilita = payload);
 		it.trapanimafia.phone.client.PhoneApps.register(new ComuneApp());

@@ -51,7 +51,7 @@ public final class ArrediFeature implements ModInitializer {
 	public static final List<net.minecraft.world.entity.EntityType<GozzoEntity>> GOZZI = new ArrayList<>();
 	/** The fronts of the houses (TF-5, TF-6, TF-8): windows with their shutters in three paints, sliding ones of the flats, shop windows... */
 	public static Block FINESTRA_INFERRIATA, FINESTRA_SCALA, SOLETTA_BALCONE, LESENA, MARCAPIANO, TIMPANO, TIMPANO_CURVO, PLUVIALE, CONDIZIONATORE,
-			FERRI_ATTESA, STENDITOIO_TERRAZZA, PILASTRO_PORTICO;
+			FERRI_ATTESA, STENDITOIO_TERRAZZA, PILASTRO_PORTICO, PONTEGGIO, PONTEGGIO_TELO, ARGANO_PONTEGGIO, FUNE_ARGANO, BETONIERA;
 	public static final List<Block> FINESTRE = new ArrayList<>(), PORTEFINESTRE = new ArrayList<>(), RINGHIERE = new ArrayList<>(), TENDE_SOLE = new ArrayList<>();
 	public static BlockEntityType<QuadranteEntity> QUADRANTE;
 	public static BlockEntityType<PaleMulinoEntity> PALE;
@@ -267,6 +267,13 @@ public final class ArrediFeature implements ModInitializer {
 		railing("veranda_bassa", BlockSoundSets.GLASS, Block.box(0, 0, 0.6, 16, 16, 1.8), Block.box(0, 0, 1.6, 0.8, 16, 16));
 		railing("veranda_alta", BlockSoundSets.GLASS, Block.box(0, 0, 0.6, 16, 16, 1.8), Block.box(0, 0, 1.6, 0.8, 16, 16));
 		PILASTRO_PORTICO = register("pilastro_portico", BlockSoundSets.STONE, 2.5f, p -> new LesenaBlock(p, Block.box(4, 0, 1, 12, 16, 9)));
+		// the building sites of the fronts (phase 19 [UL-38]): the scaffold, only its posts in the way of who walks under it; the hoist, its rope, the mixer
+		VoxelShape posts = net.minecraft.world.phys.shapes.Shapes.or(Block.box(0, 0, 1, 1.2, 16, 2.2), Block.box(0, 0, 13.8, 1.2, 16, 15));
+		PONTEGGIO = register("ponteggio", BlockSoundSets.METAL, 2.0f, p -> new LesenaBlock(p, posts));
+		PONTEGGIO_TELO = register("ponteggio_telo", BlockSoundSets.METAL, 2.0f, p -> new LesenaBlock(p, posts));
+		ARGANO_PONTEGGIO = arredo("argano_ponteggio", Block.box(4.4, 0, 6.8, 11.6, 16, 15.6), BlockSoundSets.METAL, 1.5f);
+		FUNE_ARGANO = register("fune_argano", BlockSoundSets.WOOL, 0.3f, p -> new LesenaBlock(p, Block.box(7.4, 0, 5.4, 8.6, 16, 6.6)));
+		BETONIERA = arredo("betoniera", Block.box(1, 0, 2, 15, 15, 15), BlockSoundSets.METAL, 2.0f);
 		MARCAPIANO = arredo("marcapiano", Block.box(0, 9.4, 13.6, 16, 14.8, 16), BlockSoundSets.STONE, 1.5f);
 		TIMPANO = arredo("timpano", Block.box(0, 4.4, 11.4, 16, 12, 16), BlockSoundSets.STONE, 1.5f);
 		TIMPANO_CURVO = arredo("timpano_curvo", Block.box(0, 4.4, 11.4, 16, 12, 16), BlockSoundSets.STONE, 1.5f);

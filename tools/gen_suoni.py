@@ -385,6 +385,46 @@ def martello_pneumatico_1():
     return room(at(2.6, (0, blows + hiss), (0.95, crack)), 2.6, 0.08, 284)
 
 
+@sound("civic", group="martello_cantiere")
+def martello_cantiere_1():
+    """The hammer of the building site (phase 19 [UL-38]): four blows of a mason's hammer on the tube clamps of a scaffold, the ring of the steel after
+    each, then a pause; from up there, in the open air of the street."""
+    out = np.zeros(int(RATE * 2.4))
+    for k, start in enumerate((0.0, 0.42, 0.8, 1.22)):
+        n = int(RATE * 0.5)
+        s = np.arange(n) / RATE
+        knock = band(noise(n, 330 + k), 300, 6000) * np.exp(-s / 0.012) * 0.8
+        ring = (np.sin(2 * np.pi * 1780 * s) * 0.22 + np.sin(2 * np.pi * 2630 * s) * 0.12 + np.sin(2 * np.pi * 4110 * s) * 0.05) * np.exp(-s / 0.11)
+        i = int(start * RATE)
+        out[i:i + n] += (knock + ring) * (0.9 if k < 3 else 1.05)
+    return room(out, 2.4, 0.06, 334)
+
+
+@sound("civic", group="martello_cantiere")
+def martello_cantiere_2():
+    """Another moment of the hammer: two blows on wood, a board being nailed to the toe of the scaffold."""
+    out = np.zeros(int(RATE * 1.6))
+    for k, start in enumerate((0.0, 0.5)):
+        n = int(RATE * 0.3)
+        s = np.arange(n) / RATE
+        knock = band(noise(n, 335 + k), 120, 3200) * np.exp(-s / 0.02) * 0.9 + np.sin(2 * np.pi * 240 * s) * np.exp(-s / 0.04) * 0.4
+        i = int(start * RATE)
+        out[i:i + n] += knock
+    return room(out, 1.6, 0.06, 337)
+
+
+@sound("civic", group="sega_cantiere")
+def sega_cantiere_1():
+    """The disc saw of the building site cutting a board (phase 19 [UL-38]): the motor that winds up, the whine that drops as the blade bites into the wood,
+    the dust, the motor that runs free again and stops."""
+    t = time(3.2)
+    pitch = np.interp(t, (0, 0.4, 0.8, 2.2, 2.5, 3.2), (300, 2900, 2300, 2150, 2900, 600))
+    phase = 2 * np.pi * np.cumsum(pitch) / RATE
+    motor = (np.sin(phase) * 0.18 + np.sin(phase * 2) * 0.08 + np.sin(phase * 3.02) * 0.04) * np.interp(t, (0, 0.2, 2.9, 3.2), (0, 1, 1, 0))
+    cut = band(noise(len(t), 338), 900, 7000) * np.interp(t, (0, 0.8, 0.9, 2.2, 2.3, 3.2), (0, 0, 0.32, 0.36, 0, 0))
+    return room(motor + cut, 3.2, 0.05, 339)
+
+
 @sound("events", group="annuncio_navetta")
 def annuncio_navetta_1():
     """The chime of the announcements of the bus terminal (phase 19 [UL-31]): three soft tones going down, as before the words of a station."""

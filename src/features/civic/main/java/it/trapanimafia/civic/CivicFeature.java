@@ -53,6 +53,12 @@ import java.util.UUID;
  * players can lend a hand. See docs/CIVIC.md.
  */
 public final class CivicFeature implements ModInitializer {
+	/** The tower crane of a restoration (phase 19 [UL-38]). */
+	public static final net.minecraft.world.entity.EntityType<it.trapanimafia.civic.edilizia.GruEntity> GRU = net.minecraft.core.Registry.register(
+			net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE, it.trapanimafia.core.TrapaniIds.id("gru"),
+			net.minecraft.world.entity.EntityType.Builder.<it.trapanimafia.civic.edilizia.GruEntity>of(it.trapanimafia.civic.edilizia.GruEntity::new,
+							net.minecraft.world.entity.MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune().sized(1.6f, 4f).clientTrackingRange(16).updateInterval(20)
+					.build(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, it.trapanimafia.core.TrapaniIds.id("gru"))));
 	public static final AttachmentType<CivicData> CIVIC = AttachmentRegistry.create(TrapaniIds.id("civic"),
 			b -> b.persistent(CivicData.CODEC));
 	/** The register of the committee of free trade (see {@link Committee}). */
@@ -411,6 +417,7 @@ public final class CivicFeature implements ModInitializer {
 		Buche.register();
 		ControlliPatente.register();
 		Cantieri.register();
+		it.trapanimafia.civic.edilizia.Ponteggi.register();
 		TrapaniEvents.CULPRIT_ARRESTED.register((officer, resident, faction, homeX, homeZ) -> {
 			if (faction != null && !faction.isEmpty()) {
 				seize(officer, faction, homeX, homeZ, false);

@@ -158,7 +158,9 @@ GLOWING = (("vetromattoni", 13), ("tend", 12), ("merce", 11))
 JOINED = ["ringhiera_dritta", "ringhiera_moderna", "ringhiera_panciuta", "parapetto_muratura", "parapetto_vetro", "veranda_bassa", "veranda_alta"]
 
 # block id -> (property, its values): an export for each, <id>_<value>
-STAGES = {"lesena": ("tratto", ["base", "fusto", "capitello"]), "pilastro_portico": ("tratto", ["base", "fusto", "capitello"])}
+STAGES = {"lesena": ("tratto", ["base", "fusto", "capitello"]), "pilastro_portico": ("tratto", ["base", "fusto", "capitello"]),
+          "ponteggio": ("tratto", ["base", "fusto", "capitello"]), "ponteggio_telo": ("tratto", ["base", "fusto", "capitello"]),
+          "fune_argano": ("tratto", ["base", "fusto", "capitello"])}
 
 # the lamps of the traffic light: which are on in each of its states (the elements <lamp>_on and <lamp>_off of the model)
 LAMPS = {"spento": set(), "rosso": {"rosso", "pedone_verde"}, "giallo": {"giallo", "pedone_rosso"}, "verde": {"verde", "pedone_rosso"}}
@@ -191,7 +193,7 @@ def textures_of(model):
 
 def project(name):
     """The Blockbench project a model comes from, under art/blockbench."""
-    for folder in ("architettura", "arredi", "interni", "botteghe", "mercato", "palasport", "soccorso", "fiocchi", "traslochi", "friggitoria", "cumuli", "operatore", "acqua", "pulizia", "potature", "cimitero", "ztl", "carburante", "bici", "corrieri", "posta", "industria", "quartieri", "strada", "spiaggia", "monumenti", "palazzi"):
+    for folder in ("architettura", "arredi", "interni", "botteghe", "mercato", "palasport", "soccorso", "fiocchi", "traslochi", "friggitoria", "cumuli", "operatore", "acqua", "pulizia", "potature", "cimitero", "ztl", "carburante", "bici", "corrieri", "posta", "industria", "quartieri", "cantiere", "strada", "spiaggia", "monumenti", "palazzi"):
         if os.path.exists(os.path.join(ART, folder, name + ".bbmodel")):
             return folder + "/" + name + ".bbmodel"
     return "arredi/" + name + ".bbmodel"

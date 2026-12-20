@@ -1,0 +1,242 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "trapani_mafia:block/arredi/tubi_ponteggio",
+		"1": "trapani_mafia:block/arredi/argano_motore",
+		"particle": "trapani_mafia:block/arredi/tubi_ponteggio"
+	},
+	"elements": [
+		{
+			"name": "fune",
+			"from": [
+				7.6,
+				9,
+				5.6
+			],
+			"to": [
+				8.4,
+				16,
+				6.4
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						10,
+						16,
+						16
+					],
+					"texture": "#1"
+				},
+				"east": {
+					"uv": [
+						0,
+						10,
+						16,
+						16
+					],
+					"texture": "#1"
+				},
+				"south": {
+					"uv": [
+						0,
+						10,
+						16,
+						16
+					],
+					"texture": "#1"
+				},
+				"west": {
+					"uv": [
+						0,
+						10,
+						16,
+						16
+					],
+					"texture": "#1"
+				}
+			}
+		},
+		{
+			"name": "gancio",
+			"from": [
+				7.2,
+				7.4,
+				5.4
+			],
+			"to": [
+				8.8,
+				9,
+				6.6
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						1.6,
+						1.6
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						1.2,
+						1.6
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						1.6,
+						1.6
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						1.2,
+						1.6
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						1.6,
+						1.2
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "secchio",
+			"from": [
+				4.4,
+				1,
+				2.8
+			],
+			"to": [
+				11.6,
+				7,
+				10
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						10,
+						16,
+						16
+					],
+					"texture": "#1"
+				},
+				"east": {
+					"uv": [
+						0,
+						10,
+						16,
+						16
+					],
+					"texture": "#1"
+				},
+				"south": {
+					"uv": [
+						0,
+						10,
+						16,
+						16
+					],
+					"texture": "#1"
+				},
+				"west": {
+					"uv": [
+						0,
+						10,
+						16,
+						16
+					],
+					"texture": "#1"
+				},
+				"up": {
+					"uv": [
+						0,
+						10,
+						16,
+						16
+					],
+					"texture": "#1"
+				},
+				"down": {
+					"uv": [
+						0,
+						10,
+						16,
+						16
+					],
+					"texture": "#1"
+				}
+			}
+		},
+		{
+			"name": "manico",
+			"from": [
+				7.6,
+				7,
+				3
+			],
+			"to": [
+				8.4,
+				7.6,
+				9.8
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						0.8,
+						0.6
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						0.8,
+						0.6
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0.8,
+						6.8
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0.8,
+						6.8
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}
