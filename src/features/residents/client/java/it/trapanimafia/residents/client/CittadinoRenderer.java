@@ -40,6 +40,11 @@ public final class CittadinoRenderer extends HumanoidMobRenderer<CittadinoEntity
 			state.walkAnimationPos = carrier.stride(partialTick);
 			state.walkAnimationSpeed = carrier.width(partialTick);
 		}
+		if (entity.getVehicle() instanceof it.trapanimafia.residents.entity.InPiedi aisle && aisle.standing(entity)) {
+			// on foot in the aisle of a full bus: the legs straight, still
+			state.isPassenger = false;
+			state.walkAnimationSpeed = 0;
+		}
 		state.hands.extract(entity.hands(), entity.tickCount, partialTick, entity.getId(), state.walkAnimationSpeed);
 		if (entity.speaking()) {
 			String[] parts = entity.speech().split(String.valueOf(CittadinoEntity.SUBTITLE_SEPARATOR), -1);

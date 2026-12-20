@@ -13,7 +13,9 @@ public enum VehicleType {
 	/** City bus: only driven by the city's drivers on its route; players ride as passengers. */
 	AUTOBUS("autobus", 2.6f, 3.2f, 0.18f, 0.006f, 2.5f, 0.04f, new float[][]{
 			{0.7f, 0.55f, 2.4f}, {-0.7f, 0.55f, 2.4f}, {0.7f, 0.55f, 0.6f}, {-0.7f, 0.55f, 0.6f},
-			{0.7f, 0.55f, -1.2f}, {-0.7f, 0.55f, -1.2f}, {0.7f, 0.55f, -3.0f}, {-0.7f, 0.55f, -3.0f}}),
+			{0.7f, 0.55f, -1.2f}, {-0.7f, 0.55f, -1.2f}, {0.7f, 0.55f, -3.0f}, {-0.7f, 0.55f, -3.0f}},
+			// on foot in the aisle, under the rails (phase 16): the feet on the floor, which is seven pixels up
+			new float[][]{{0.06f, 0.44f, 2.0f}, {-0.06f, 0.44f, 1.2f}, {0.06f, 0.44f, 0.3f}, {-0.06f, 0.44f, -0.5f}, {0.06f, 0.44f, -1.7f}, {-0.06f, 0.44f, -2.5f}}),
 	/** The small electric bus of the old town, the "pollicino": four seats on the side of the driver, two behind the door. */
 	MINIBUS("minibus", 2.1f, 2.7f, 0.16f, 0.006f, 4.5f, 0.04f, new float[][]{
 			{0.62f, 0.5f, 0.6f}, {0.62f, 0.5f, -0.3f}, {0.62f, 0.5f, -1.2f}, {-0.62f, 0.5f, -1.2f}, {0.62f, 0.5f, -2.1f}, {-0.62f, 0.5f, -2.1f}});
@@ -28,8 +30,15 @@ public enum VehicleType {
 	private final float turnDegrees;
 	private final float maxReverse;
 	private final float[][] seats;
+	/** Where one stands, after the seats: only the big bus has an aisle with rails. */
+	private final float[][] stands;
 
 	VehicleType(String id, float width, float height, float maxSpeed, float acceleration, float turnDegrees, float maxReverse, float[][] seats) {
+		this(id, width, height, maxSpeed, acceleration, turnDegrees, maxReverse, seats, new float[0][]);
+	}
+
+	VehicleType(String id, float width, float height, float maxSpeed, float acceleration, float turnDegrees, float maxReverse, float[][] seats, float[][] stands) {
+		this.stands = stands;
 		this.id = id;
 		this.width = width;
 		this.height = height;
@@ -74,6 +83,16 @@ public enum VehicleType {
 
 	public float[] seat(int index) {
 		return seats[Math.clamp(index, 0, seats.length - 1)];
+	}
+
+	/** The places aboard: the seats, then where one stands. */
+	public int places() {
+		return seats.length + stands.length;
+	}
+
+	/** A place: a seat for the first ones, then a place on foot (the feet on the floor). */
+	public float[] place(int index) {
+		return index < seats.length ? seat(index) : stands[Math.clamp(index - seats.length, 0, stands.length - 1)];
 	}
 
 	/** Players can own it (keys sold by dealers); the bus belongs to the city. */

@@ -92,6 +92,13 @@ public final class CitizenAccessories {
 	}
 
 	public static void dress(CittadinoEntity e) {
+		// on foot in the aisle of a bus: the hands to the rail (phase 16)
+		if (e.getVehicle() instanceof it.trapanimafia.residents.entity.InPiedi aisle && aisle.standing(e)) {
+			put(e, EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+			put(e, EquipmentSlot.OFFHAND, ItemStack.EMPTY);
+			e.habit(it.trapanimafia.residents.model.Gesto.REGGE);
+			return;
+		}
 		Abitudine habits = habits(e);
 		if (habits == null) {
 			return;

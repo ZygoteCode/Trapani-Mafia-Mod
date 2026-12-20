@@ -572,6 +572,18 @@ def autobus(colour, k):
             f.box("hull", "maniglia_" + name, (s * 11 - 5, 23, z + 3), (10, 1, 1), plain(dots), -0.2, like=None if first else "maniglia_destro_0")
     for n, (x, z) in enumerate(((4, -46), (-4, -46), (4, -14), (4, 14), (-4, 34), (4, 34))):
         f.box("hull", "palo_%d" % n, (x - 0.5, 7, z), (1, 35, 1), plain(dots), -0.1, like="palo_0" if n else None)
+    # the aisle, for who stands (phase 16): the rails along the ceiling over the tops of the poles, the straps that hang from them, the floor
+    # of ribbed rubber between the seats
+    for s in (1, -1):
+        side = "destro" if s > 0 else "sinistro"
+        for n, z in enumerate((-50, -26, -2, 22)):
+            f.box("hull", "corrimano_%s_%d" % (side, n), (s * 4 - 0.5, 39.5, z), (1, 1, 24), plain(STEEL), -0.15, like=None if (s, n) == (1, 0) else "corrimano_destro_0")
+        for n, z in enumerate((-40, -26, -12, 2, 16, 30, 44)):
+            f.box("hull", "pendaglio_%s_%d" % (side, n), (s * 4 - 0.5, 36.5, z), (1, 3, 1), lambda side_, i, j, w, h: shade(dots, 1.1 if j == h - 1 else 0.92), -0.2,
+                  like=None if (s, n) == (1, 0) else "pendaglio_destro_0")
+    ribbed = lambda side, i, j, w, h: (58, 60, 66) if side == "up" and j % 3 == 0 else (72, 74, 80) if side == "up" else None  # noqa: E731
+    for n, z in enumerate((-54, -28, -2, 24)):
+        f.box("hull", "corsia_%d" % n, (-4, 7.02, z), (8, 0, 26), ribbed, like=None if n == 0 else "corsia_0")
     f.box("hull", "parete_autista", (-18, 7, -54), (14, 20, 1), lambda side, i, j, w, h: (120, 124, 130) if side in ("front", "back") and 0 < j else dots)
     f.box("hull", "cruscotto", (-18, 12, -72), (36, 5, 5), lambda side, i, j, w, h: (228, 230, 220) if side == "back" and j == 1 and 24 < i < 32 and i % 3 else (62, 64, 70))
     f.bone("volante", (-11, 17, -66), "hull", (-52, 0, 0))

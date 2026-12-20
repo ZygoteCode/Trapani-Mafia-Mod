@@ -47,6 +47,7 @@ final class Passeggeri {
 	}
 
 	static void clear() {
+		STEPS.clear();
 		WAITING.clear();
 		OFF.clear();
 		ON.clear();
@@ -77,7 +78,7 @@ final class Passeggeri {
 		}
 		long clock = city.getOverworldClockTime(), day = CityCalendar.day(clock);
 		int room = TrapaniConfig.get().population.maxActive - director.activeCount();
-		int wanted = (int) Math.min(room, Math.round(bus.entity.kind().seatCount() * crowd(CityCalendar.hour(clock), CityCalendar.weekday(day) == 6 || CityCalendar.holiday(day))
+		int wanted = (int) Math.min(room, Math.round(bus.entity.kind().places() * crowd(CityCalendar.hour(clock), CityCalendar.weekday(day) == 6 || CityCalendar.holiday(day))
 				* (0.5 + city.getRandom().nextDouble() * 0.7)));
 		// those who are on their way to a place along the line first, then whoever is on a long way
 		List<Resident> along = new ArrayList<>(), others = new ArrayList<>();
@@ -128,8 +129,78 @@ final class Passeggeri {
 		OFF.put(bus.entity.getUUID(), off);
 	}
 
+	/** Who is on the steps of a bus now, going up or down: from where to where, since when. */
+	private record Step(UUID bus, Vec3 from, Vec3 to, long start, boolean up) {
+	}
+
+	private static final Map<UUID, Step> STEPS = new HashMap<>();
+	/** How long the two steps take, in ticks; how high the floor of the bus is over the road. */
+	static final int STEP_TICKS = 14;
+	static final double FLOOR = 0.44;
+
+	/** Where one is on the steps at t (0 to 1): going along evenly, rising (or coming down) in two steps, each eased. Pure. */
+	static Vec3 onTheStep(Vec3 from, Vec3 to, double t) {
+		double k = Math.clamp(t, 0, 1);
+		if (k >= 1) {
+			return to;
+		}
+		double s = k * 2, whole = Math.floor(s), part = s - whole;
+		double lift = (whole + part * part * (3 - 2 * part)) / 2;
+		return new Vec3(from.x + (to.x - from.x) * k, from.y + (to.y - from.y) * lift, from.z + (to.z - from.z) * k);
+	}
+
+	/** Every tick: who is on the steps goes up into the bus, or down to the pavement, and when there gets on, or walks off. */
+	static void steps(ServerLevel city) {
+		if (STEPS.isEmpty()) {
+			return;
+		}
+		PopulationDirector director = ResidentsFeature.director();
+		long now = city.getGameTime();
+		var it = STEPS.entrySet().iterator();
+		while (it.hasNext()) {
+			var s = it.next();
+			Step step = s.getValue();
+			CittadinoEntity e = director == null ? null : director.entityOf(s.getKey());
+			if (e == null || e.isRemoved()) {
+				it.remove();
+				continue;
+			}
+			double t = (now - step.start()) / (double) STEP_TICKS;
+			e.getNavigation().stop();
+			e.setNoGravity(t < 1);
+			e.setPos(onTheStep(step.from(), step.to(), t));
+			if (t < 1) {
+				continue;
+			}
+			it.remove();
+			e.setDeltaMovement(Vec3.ZERO);
+			if (step.up()) {
+				if (city.getEntity(step.bus()) instanceof VehicleEntity bus && !bus.isRemoved() && bus.getPassengers().size() < bus.kind().places()) {
+					e.startRiding(bus, true, true);
+				} else {
+					letGo(city, e);
+				}
+			} else {
+				letGo(city, e);
+			}
+		}
+	}
+
+	/** Whether somebody is on the steps of that bus: it waits for them. */
+	private static boolean stepping(VehicleEntity bus) {
+		for (Step s : STEPS.values()) {
+			if (s.bus().equals(bus.getUUID())) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	/** While the doors are open, one at a time: first off, then on. True while somebody is on the step. */
 	static boolean atTheDoor(ServerLevel city, LineBuses.Bus bus) {
+		if (stepping(bus.entity)) {
+			return true;
+		}
 		List<UUID> off = OFF.getOrDefault(bus.entity.getUUID(), List.of()), on = ON.getOrDefault(bus.entity.getUUID(), List.of());
 		PopulationDirector director = ResidentsFeature.director();
 		if (off.isEmpty() && on.isEmpty() || director == null) {
@@ -143,7 +214,11 @@ final class Passeggeri {
 			if (now % 12 == 0) {
 				CittadinoEntity e = director.entityOf(off.removeLast());
 				if (e != null && e.getVehicle() == bus.entity) {
-					letGo(city, e);
+					// down the two steps of the door to the pavement, and then on foot
+					Vec3 in = inside(bus.entity);
+					e.stopRiding();
+					e.setPos(in);
+					STEPS.put(e.getUUID(), new Step(bus.entity.getUUID(), in, door(bus.entity), now, false));
 				}
 			}
 			return true;
@@ -153,7 +228,7 @@ final class Passeggeri {
 		for (int i = on.size() - 1; i >= 0; i--) {
 			UUID id = on.get(i);
 			CittadinoEntity e = director.entityOf(id);
-			if (e == null || e.isPassenger() || bus.entity.getPassengers().size() >= bus.entity.kind().seatCount()) {
+			if (e == null || e.isPassenger() || bus.entity.getPassengers().size() >= bus.entity.kind().places()) {
 				on.remove(i);
 				CALLED.remove(id);
 				continue;
@@ -167,11 +242,17 @@ final class Passeggeri {
 				CALLED.remove(id);
 				WAITING.remove(id);
 				e.getNavigation().stop();
-				e.startRiding(bus.entity, true, true);
+				// up the two steps of the door, then to a seat, or on foot in the aisle
+				STEPS.put(id, new Step(bus.entity.getUUID(), e.position(), inside(bus.entity), now, true));
 				return true;
 			}
 		}
 		return !on.isEmpty();
+	}
+
+	/** On the floor of the bus just inside the door. */
+	private static Vec3 inside(VehicleEntity bus) {
+		return bus.position().add(new Vec3(-(bus.kind().width() / 2 - 0.45), FLOOR, -0.2).yRot(-bus.getYRot() * Mth.DEG_TO_RAD));
 	}
 
 	/** Before the door, on the right of the bus. */

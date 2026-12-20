@@ -93,6 +93,8 @@ public enum Gesto {
 	DIPINGE(32, Come.STILL),
 	/** Carries something before them with both hands. */
 	PORTA(40, Come.WALKING),
+	/** Stands in the bus holding on to the rail overhead, swaying a little at every bend. */
+	REGGE(60, Come.STILL),
 	/** Lays the first stone with a bow, and goes. */
 	INCHINO(64, Come.ONCE),
 	/** Blows on the little turbine to make it turn. */

@@ -36,7 +36,7 @@ import java.util.UUID;
  * W/S accelerate and brake (and reverse), A/D steer; steering grip grows with speed. Vehicles never take damage;
  * the owner puts one away by hitting it while sneaking, and calls it back with the keys.
  */
-public final class VehicleEntity extends Mob {
+public final class VehicleEntity extends Mob implements it.trapanimafia.residents.entity.InPiedi {
 	private static final EntityDataAccessor<Integer> COLOR = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Boolean> TRAFFIC = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.BOOLEAN);
 	private static final EntityDataAccessor<Boolean> PARKED = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.BOOLEAN);
@@ -285,7 +285,28 @@ public final class VehicleEntity extends Mob {
 
 	@Override
 	protected boolean canAddPassenger(Entity passenger) {
-		return getPassengers().size() < (isTaxi() ? 1 : kind.seatCount());
+		if (isTaxi() || !kind.bus()) {
+			return getPassengers().size() < (isTaxi() ? 1 : kind.seatCount());
+		}
+		// a player always sits; the people of the town stand in the aisle when the seats are taken
+		return passenger instanceof Player ? freeSeat() >= 0 : getPassengers().size() < kind.places();
+	}
+
+	/** The first seat nobody has, or -1. */
+	private int freeSeat() {
+		int[] now = seats();
+		for (int i = 0; i < kind.seatCount(); i++) {
+			if (now[i] == 0) {
+				return i;
+			}
+		}
+		return -1;
+	}
+
+	/** Who stands in the aisle of a bus, a hand on the rail. */
+	@Override
+	public boolean standing(Entity passenger) {
+		return kind.bus() && seatOf(passenger) >= kind.seatCount();
 	}
 
 	@Override
@@ -298,17 +319,18 @@ public final class VehicleEntity extends Mob {
 	protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float scale) {
 		int taken = kind.bus() ? seatOf(passenger) : -1;
 		int index = taken >= 0 ? taken : Math.max(0, getPassengers().indexOf(passenger)) + (isTaxi() ? 1 : 0);
-		float[] s = kind.seat(Math.min(index, kind.seatCount() - 1));
-		// the citizens are held by their feet, the players by the hips
-		double y = kind.bus() && passenger instanceof CittadinoEntity c ? s[1] + CUSHION - HIPS * c.visualScale() : s[1];
+		boolean onFoot = kind.bus() && index >= kind.seatCount();
+		float[] s = onFoot ? kind.place(index) : kind.seat(Math.min(index, kind.seatCount() - 1));
+		// the citizens are held by their feet, the players by the hips; who stands has the feet on the floor
+		double y = onFoot ? s[1] : kind.bus() && passenger instanceof CittadinoEntity c ? s[1] + CUSHION - HIPS * c.visualScale() : s[1];
 		return new Vec3(s[0], y, s[2]).yRot(-getYRot() * Mth.DEG_TO_RAD);
 	}
 
 	/** On a bus: the seats, each with the number of who has it, or 0. */
 	private int[] seats() {
 		String now = entityData.get(SEATS);
-		if (!now.equals(seatsRead) || seats.length != kind.seatCount()) {
-			int[] read = new int[kind.seatCount()];
+		if (!now.equals(seatsRead) || seats.length != kind.places()) {
+			int[] read = new int[kind.places()];
 			String[] words = now.split(",");
 			for (int i = 0; i < Math.min(read.length, words.length); i++) {
 				read[i] = words[i].isEmpty() ? 0 : Integer.parseInt(words[i]);
@@ -343,12 +365,21 @@ public final class VehicleEntity extends Mob {
 	protected void addPassenger(Entity passenger) {
 		if (kind.bus() && level() instanceof ServerLevel && seatOf(passenger) < 0) {
 			int[] now = seats();
+			// a seat if there is one (a player the first free one, the others any), otherwise a place on foot
+			int from = 0, to = kind.seatCount();
 			int free = 0;
-			for (int id : now) {
-				free += id == 0 ? 1 : 0;
+			for (int i = from; i < to; i++) {
+				free += now[i] == 0 ? 1 : 0;
+			}
+			if (free == 0 && !(passenger instanceof Player)) {
+				from = kind.seatCount();
+				to = now.length;
+				for (int i = from; i < to; i++) {
+					free += now[i] == 0 ? 1 : 0;
+				}
 			}
 			int skip = free == 0 || passenger instanceof Player ? 0 : getRandom().nextInt(free);
-			for (int i = 0; i < now.length; i++) {
+			for (int i = from; i < to; i++) {
 				if (now[i] == 0 && skip-- == 0) {
 					seat(i, passenger.getId());
 					break;

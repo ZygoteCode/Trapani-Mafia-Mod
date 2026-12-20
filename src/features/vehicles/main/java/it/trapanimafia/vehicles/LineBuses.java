@@ -335,6 +335,7 @@ public final class LineBuses {
 	}
 
 	public void tick(ServerLevel city) {
+		Passeggeri.steps(city);
 		if (lines == null || lines.isDone() && closures != Closures.version()) {
 			CityRepository.Loaded loaded = CityRepository.get();
 			if (loaded == null) {

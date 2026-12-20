@@ -163,3 +163,9 @@ L'app **Partenze** del telefono (`viaggi.client.PartenzeApp`) mostra la fermata 
 
 Prove: `LineeTest` (le partenze in ordine, nessuna corsa persa in un giorno normale, più di metà puntuali, il ritardo più lungo undici minuti, nello sciopero solo le fasce garantite).
 
+## A bordo: il corridoio, i posti in piedi, i gradini (v0.11.0, fase 16)
+
+L'autobus grande (`VehicleType.AUTOBUS`) ha dopo gli otto sedili sei posti in piedi nel corridoio (`places()`, `place(i)`): i piedi sul pavimento, a sette pixel dal suolo (`Passeggeri.FLOOR`). La gente della città li prende quando i sedili sono pieni — `aboard` riempie l'autobus secondo l'affollamento dell'ora su tutti i posti, così nell'ora delle scuole e degli uffici qualcuno viaggia in piedi —, il giocatore invece sta sempre seduto (`canAddPassenger`: un giocatore sale solo se c'è un sedile libero). `VehicleEntity` è `InPiedi` (residents): chi sta in piedi ha le gambe dritte (`CittadinoRenderer`) e la mano al corrimano con il gesto `REGGE` (`CitizenAccessories`, clip «regge» fatta nel MCP di Blockbench da `tools/gen_cittadino.py`). Il modello (`tools/gen_veicoli.py`) ha i corrimano a soffitto sopra i pali, le maniglie a pendaglio e la gomma a righe del corridoio.
+
+Salire e scendere non è più un salto: chi arriva alla porta di mezzo fa i due gradini fino al pavimento in 14 tick (`Passeggeri.onTheStep`, lungo la porta in modo uniforme e in alto in due scalini addolciti), poi prende il suo posto; chi scende parte dal pavimento dentro la porta e scende i due gradini fino al marciapiede, poi va a piedi. L'autobus aspetta che i gradini siano liberi. Prove: `AutobusAPiediTest`. Anteprime: `tools/preview_autobus.py` (la fermata e il corridoio, senza il gioco).
+

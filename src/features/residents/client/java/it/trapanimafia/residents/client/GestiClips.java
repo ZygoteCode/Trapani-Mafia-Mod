@@ -199,6 +199,11 @@ public final class GestiClips {
 	public static final AnimationDefinition GESTO_PORTA = AnimationDefinition.Builder.withLength(2f).looping()
 			.addAnimation("right_arm", turn(true, key(0f, -62f, -12f, 0f), key(1f, -64f, -12f, 0f), key(2f, -62f, -12f, 0f)))
 			.addAnimation("left_arm", turn(true, key(0f, -62f, 12f, 0f), key(1f, -64f, 12f, 0f), key(2f, -62f, 12f, 0f))).build();
+	public static final AnimationDefinition GESTO_REGGE = AnimationDefinition.Builder.withLength(3f).looping()
+			.addAnimation("right_arm", turn(true, key(0f, -176f, 0f, -3f), key(1.5f, -172f, 0f, -6f), key(3f, -176f, 0f, -3f)))
+			.addAnimation("left_arm", turn(true, key(0f, -6f, 0f, -2f), key(1.5f, -8f, 0f, -3f), key(3f, -6f, 0f, -2f)))
+			.addAnimation("body", turn(true, key(0f, 0f, 0f, 1.4f), key(1.5f, 0f, 0f, -1.4f), key(3f, 0f, 0f, 1.4f)))
+			.addAnimation("head", turn(true, key(0f, -2f, -12f, 0f), key(1.5f, 2f, -16f, 0f), key(3f, -2f, -12f, 0f))).build();
 	public static final AnimationDefinition GESTO_INCHINO = AnimationDefinition.Builder.withLength(3.2f)
 			.addAnimation("body", turn(true, key(0f, 0f, 0f, 0f), key(0.8f, 46f, 0f, 0f), key(1.6f, 46f, 0f, 0f), key(2.3f, 0f, 0f, 0f), key(3.2f, 0f, 0f, 0f)))
 			.addAnimation("body", shift(new float[] {0f, 0f, 0f, 0f}, new float[] {0.8f, 0f, -3.664f, -8.632f}, new float[] {1.6f, 0f, -3.664f, -8.632f}, new float[] {2.3f, 0f, 0f, 0f}, new float[] {3.2f, 0f, 0f, 0f}))
@@ -307,6 +312,7 @@ public final class GestiClips {
 			case PIZZICA_GUANCIA -> GESTO_PIZZICA_GUANCIA;
 			case DIPINGE -> GESTO_DIPINGE;
 			case PORTA -> GESTO_PORTA;
+			case REGGE -> GESTO_REGGE;
 			case INCHINO -> GESTO_INCHINO;
 			case SOFFIA -> GESTO_SOFFIA;
 			case BAULE -> GESTO_BAULE;
