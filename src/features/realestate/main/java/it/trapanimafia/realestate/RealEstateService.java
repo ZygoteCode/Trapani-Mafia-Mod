@@ -68,6 +68,12 @@ public final class RealEstateService {
 		return "shop/" + poi.osmRef();
 	}
 
+	/** Whether a shop is a player's own. */
+	public static boolean ownsShop(MinecraftServer server, java.util.UUID player, long shopRef) {
+		PropertyRegistry.Ownership o = registry(server).get("shop/" + shopRef);
+		return o != null && o.ownedBy(player);
+	}
+
 	static boolean housing(Building b) {
 		return switch (b.kind()) {
 			case GENERIC, RESIDENTIAL, APARTMENTS, HOUSE, TERRACE -> true;

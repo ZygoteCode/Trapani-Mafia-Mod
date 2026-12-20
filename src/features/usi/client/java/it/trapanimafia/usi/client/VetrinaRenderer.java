@@ -49,18 +49,23 @@ public final class VetrinaRenderer implements BlockEntityRenderer<VetrinaEntity,
 	private static final double DEPTH = 9, SIZE = 6.2;
 	/** No thing is drawn larger than this, however small it is. */
 	private static final float LARGEST = 0.62f;
-	private static final int INK = 0xFF2B2A28, CARD = 0xF0F6F1E2, GONE = 0xFF9A3B32;
+	private static final int INK = 0xFF2B2A28, CARD = 0xF0F6F1E2, GONE = 0xFF9A3B32, PEN = 0xFF1E3A78, PAPER = 0xF4FBF8EE;
+	/** Where the shopkeeper's card is stuck on the pane, in pixels from the ground. */
+	private static final double CAPTION = 28.6;
 
 	/** One shelf ready to be drawn; {@code scale} makes every thing about as large as the others, {@code foot} is how far its lowest point is from its middle. */
 	private record Ripiano(ItemStackRenderState thing, float scale, double foot, int copies, FormattedCharSequence price, int width, int ink) {
 	}
 
-	private record Pronta(Merce goods, long at, List<Ripiano> shelves) {
+	private record Pronta(Merce goods, long at, List<Ripiano> shelves, FormattedCharSequence caption, int captionWidth) {
 	}
 
 	public static final class State extends BlockEntityRenderState {
 		Direction facing = Direction.NORTH;
 		List<Ripiano> shelves = List.of();
+		/** The card the shopkeeper wrote, null when there is none (phase 16). */
+		FormattedCharSequence caption;
+		int captionWidth;
 		boolean near;
 		long seed;
 	}
@@ -78,11 +83,11 @@ public final class VetrinaRenderer implements BlockEntityRenderer<VetrinaEntity,
 		return new State();
 	}
 
-	private List<Ripiano> ready(VetrinaEntity entity) {
+	private Pronta ready(VetrinaEntity entity) {
 		Merce goods = entity.shop() == 0 ? null : Vetrina.of(entity.shop());
 		long now = Util.getMillis();
 		if (entity.drawn instanceof Pronta p && p.goods == goods && now - p.at < KEPT) {
-			return p.shelves;
+			return p;
 		}
 		List<Ripiano> shelves = new ArrayList<>(SHELVES.length);
 		List<ShopCatalog.Offer> offers = goods == null ? List.of() : offers(entity.kind());
@@ -98,8 +103,11 @@ public final class VetrinaRenderer implements BlockEntityRenderer<VetrinaEntity,
 			float scale = (float) Math.min(LARGEST, SIZE / 16 / Math.max(0.2, Math.max(size.getXsize(), size.getYsize())));
 			shelves.add(new Ripiano(state, scale, size.minY * scale, copies, words, font.width(words), copies == 0 ? GONE : INK));
 		}
-		entity.drawn = new Pronta(goods, now, shelves);
-		return shelves;
+		FormattedCharSequence caption = goods == null || goods.caption().isEmpty() ? null
+				: Component.literal(goods.caption()).withStyle(net.minecraft.ChatFormatting.ITALIC).getVisualOrderText();
+		Pronta ready = new Pronta(goods, now, shelves, caption, caption == null ? 0 : font.width(caption));
+		entity.drawn = ready;
+		return ready;
 	}
 
 	private static List<ShopCatalog.Offer> offers(String kind) {
@@ -123,7 +131,10 @@ public final class VetrinaRenderer implements BlockEntityRenderer<VetrinaEntity,
 		if (to.x * state.facing.getStepX() + to.z * state.facing.getStepZ() < 0.2) {
 			return; // seen from inside, or from the side: the cloth is in the way
 		}
-		state.shelves = ready(entity);
+		Pronta ready = ready(entity);
+		state.shelves = ready.shelves;
+		state.caption = ready.caption;
+		state.captionWidth = ready.captionWidth;
 		state.near = to.lengthSqr() < READING * READING;
 		state.seed = entity.getBlockPos().asLong();
 		// the light of the street, and in the evening that of the window
@@ -134,7 +145,7 @@ public final class VetrinaRenderer implements BlockEntityRenderer<VetrinaEntity,
 
 	@Override
 	public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
-		if (state.shelves.isEmpty()) {
+		if (state.shelves.isEmpty() && state.caption == null) {
 			return;
 		}
 		pose.pushPose();
@@ -157,6 +168,22 @@ public final class VetrinaRenderer implements BlockEntityRenderer<VetrinaEntity,
 				card(shelf, pose, collector, SHELVES[k], state.lightCoords);
 			}
 		}
+		if (state.near && state.caption != null) {
+			caption(state, pose, collector);
+		}
+		pose.popPose();
+	}
+
+	/** The card written by hand that the shopkeeper stuck on the pane, high up, in pen. */
+	private static void caption(State state, PoseStack pose, SubmitNodeCollector collector) {
+		float scale = (float) Math.min(1.1 / 8, 13.5 / state.captionWidth) / 16;
+		pose.pushPose();
+		pose.translate(0.5, CAPTION / 16, 6.2 / 16);
+		pose.rotate(Axis.YP.rotationDegrees(180));
+		pose.rotate(Axis.ZP.rotationDegrees(Math.floorMod(state.seed, 5) - 2));
+		pose.scale(scale, -scale, scale);
+		collector.submitTextBackground(pose, -state.captionWidth / 2f - 3, -6, state.captionWidth / 2f + 3, 6, PAPER, Font.DisplayMode.NORMAL, state.lightCoords);
+		collector.submitText(pose, -state.captionWidth / 2f, -4, state.caption, false, Font.DisplayMode.POLYGON_OFFSET, state.lightCoords, PEN, 0, 0);
 		pose.popPose();
 	}
 

@@ -58,4 +58,15 @@ class VetrineTest {
 		assertEquals(0, Vetrine.left(offers, shop, 3)[0]);
 		assertTrue(Vetrine.left(offers, shop, 4)[0] > 0, "the morning after they are full");
 	}
+
+	@Test
+	void theShopkeepersCardIsCleanAndShort() {
+		assertEquals("Pane caldo alle sette", Vetrine.clean("  Pane   caldo\talle sette "), "one space between words");
+		assertEquals("Chiuso per lutto", Vetrine.clean("§cChiuso §lper lutto"), "no colours");
+		assertEquals("", Vetrine.clean(null));
+		assertEquals("", Vetrine.clean("   "), "an empty card takes it away");
+		String long_ = Vetrine.clean("Si accettano buoni pasto e si fa credito agli amici del quartiere tutti i giorni");
+		assertTrue(long_.length() <= Merce.CAPTION, long_);
+		assertTrue(long_.startsWith("Si accettano buoni pasto"));
+	}
 }

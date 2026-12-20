@@ -3,6 +3,7 @@
 ## 0.11.0 — in corso
 
 ### Lo Stato contro le mafie (fase 13)
+- **Il cartellino in vetrina**: chi ha una bottega scrive con `/trapani vetrina <testo>` il cartellino a penna attaccato al vetro («Pane caldo alle sette», «Chiuso per lutto»), fino a quaranta lettere, visto da chi si ferma a guardare.
 - **Quattordici studi nuovi e le fasi 19-32 della roadmap** (719 idee numerate, con le fonti): strade, servizi, logistica e corrieri; la provincia viva; casa, condominio e agenzie immobiliari; commercio, orari e botteghe; chiese, clero e Caritas; politica locale ed elezioni; terra, orto e impresa; i Vigili del fuoco; ospedali, 118 ed elisoccorso; forze armate, servizio militare e servizio civile; armi civili, licenze e caccia regolata; droghe e dipendenze; la notte di San Silvestro; la vita di tutti i giorni. Ogni studio ha le domande per il proprietario e i punti «da verificare».
 - **Il campetto restituito**: un bene confiscato può diventare la scuola calcio popolare del quartiere. I locali fanno da spogliatoi, il campo più vicino riceve due porte da calcetto (modello nuovo, tre blocchi per due, con la rete) e dal lunedì al sabato dalle 16 alle 19:30 i bambini del quartiere ci giocano con l'allenatore a bordo campo; d'estate anche la mattina. Il bando del Comune lo offre tra gli usi.
 - **Le scene a tre voci**: quando un terzo vicino è lì accanto, la scenetta diventa per tre, in sei battute: la doppia fila, il pacco del corriere, la partita, lo scirocco, il mercato, il cane del terzo piano.

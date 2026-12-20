@@ -45,6 +45,7 @@ Dietro il vetro dei negozi dove si compra c'è quello che è in vendita, con il 
 - Due articoli per vetrina, uno per ripiano: le vetrine di un negozio mostrano a turno tutto il listino (`Scaffale`).
 - Tre pezzi finché la scorta è piena, poi due, poi l'ultimo; finita la scorta, il cartellino dice «esaurito» fino al mattino dopo.
 - Gli articoli si vedono da 40 blocchi, i cartellini da 9.
+- Il cartellino del negoziante (fase 16): chi ha una bottega sua, entro 24 blocchi, scrive con `/trapani vetrina <testo>` un cartellino a penna, al più 40 lettere, che resta attaccato in alto sul vetro di tutte le vetrine della bottega e si legge da vicino; `/trapani vetrina` senza testo lo toglie. Si salva con il mondo; i nomi bloccati non si scrivono.
 - `VetrineTest`: il mondo e l'economia hanno lo stesso elenco di chi vende; i ripiani seguono le scorte; ogni articolo trova una vetrina.
 
 ## La guantiera

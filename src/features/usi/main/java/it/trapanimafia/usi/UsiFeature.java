@@ -11,6 +11,9 @@ import net.minecraft.sounds.SoundEvent;
 public final class UsiFeature implements ModInitializer {
 	/** The crust of the salt that breaks, the shovelful that is lifted, the mud under the bottom of the basin. */
 	static final SoundEvent CROSTA = TrapaniSounds.register("salina_crosta"), PALATA = TrapaniSounds.register("salina_palata"), FANGO = TrapaniSounds.register("salina_fango");
+	/** The cards the shopkeepers have written for their windows, by the reference of the shop (see {@link Vetrine}). */
+	static final net.fabricmc.fabric.api.attachment.v1.AttachmentType<java.util.Map<String, String>> DIDASCALIE = net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry.create(
+			it.trapanimafia.core.TrapaniIds.id("didascalie"), b -> b.persistent(com.mojang.serialization.Codec.unboundedMap(com.mojang.serialization.Codec.STRING, com.mojang.serialization.Codec.STRING)));
 
 	@Override
 	public void onInitialize() {
