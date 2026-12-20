@@ -51,6 +51,11 @@ public final class VehiclesFeature implements ModInitializer {
 			EntityType.Builder.<CarroAttrezziEntity>of(CarroAttrezziEntity::new, MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune().sized(2.2f, 2.4f)
 					.clientTrackingRange(10).updateInterval(1).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("carro_attrezzi"))));
 
+	/** The garbage truck of the collection (see the Rifiuti of civic). */
+	public static final EntityType<CompattatoreEntity> COMPATTATORE = Registry.register(BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("compattatore"),
+			EntityType.Builder.<CompattatoreEntity>of(CompattatoreEntity::new, MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune().sized(2.2f, 2.8f)
+					.clientTrackingRange(10).updateInterval(1).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("compattatore"))));
+
 	public static EntityType<VehicleEntity> type(VehicleType kind) {
 		return TYPES.get(kind);
 	}

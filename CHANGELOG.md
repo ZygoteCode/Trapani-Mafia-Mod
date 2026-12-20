@@ -2,6 +2,9 @@
 
 ## 0.11.0 — in corso
 
+### Trapani che funziona (fase 19)
+- **La raccolta differenziata porta a porta**: il calendario per quartiere con il promemoria delle 20, i mastelli dei cinque colori davanti ai portoni la sera, il compattatore verde fatto in Blockbench che all'alba (la sera nel centro storico) fa il giro sulle vie vere e li svuota con il sollevatore.
+
 ### La vita di tutti i giorni (fase 16)
 - **Le scene del momento e le nuvolette**: nove scene nuove scelte per giorno, ora ed età (il maestrale e gli aliscafi, il pesce, la banda dei Misteri, i figli lontani, la nave, la granita, il pane, la tonnara, l'università); le nuvolette vanno a capo, girano pagina, si spengono e hanno la loro portata.
 - **Uscire in comitiva**: la sera si invita un amico, lui chiama i suoi, ci si trova nel posto da passeggio e si cammina insieme chiacchierando; il giro di granite offerto; la buonanotte e l'amicizia che cresce. Gli strumenti delle anteprime hanno la luce «sera».

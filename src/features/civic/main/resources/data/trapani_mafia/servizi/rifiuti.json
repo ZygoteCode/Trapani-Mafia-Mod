@@ -1,0 +1,156 @@
+{
+ "_": "Il calendario della raccolta porta a porta per quartiere (fase 19 [UL-1]): la frazione da mettere fuori la sera di ogni giorno della settimana, da lunedì a domenica; la domenica niente. Calendario di fantasia dichiarato: la tabella reale del Comune resta da verificare. Il centro storico ritira la sera stessa, gli altri quartieri all'alba del giorno dopo; nei festivi si salta e si recupera il giorno dopo.",
+ "frazioni": {
+  "umido": "marrone",
+  "plastica": "giallo",
+  "carta": "azzurro",
+  "vetro": "verde",
+  "secco": "grigio"
+ },
+ "quartieri": {
+  "CENTRO": {
+   "sera": true,
+   "settimana": [
+    "umido",
+    "carta",
+    "secco",
+    "plastica",
+    "umido",
+    "vetro",
+    null
+   ]
+  },
+  "SAN_PIETRO": {
+   "sera": false,
+   "settimana": [
+    "umido",
+    "plastica",
+    "vetro",
+    "carta",
+    "umido",
+    "secco",
+    null
+   ]
+  },
+  "BORGO": {
+   "sera": false,
+   "settimana": [
+    "carta",
+    "umido",
+    "plastica",
+    "vetro",
+    "secco",
+    "umido",
+    null
+   ]
+  },
+  "LUNGOMARE": {
+   "sera": false,
+   "settimana": [
+    "umido",
+    "secco",
+    "carta",
+    "vetro",
+    "umido",
+    "plastica",
+    null
+   ]
+  },
+  "CAPPUCCINELLI": {
+   "sera": false,
+   "settimana": [
+    "umido",
+    "carta",
+    "secco",
+    "plastica",
+    "umido",
+    "vetro",
+    null
+   ]
+  },
+  "ANNUNZIATA": {
+   "sera": false,
+   "settimana": [
+    "umido",
+    "plastica",
+    "vetro",
+    "carta",
+    "umido",
+    "secco",
+    null
+   ]
+  },
+  "SANT_ALBERTO": {
+   "sera": false,
+   "settimana": [
+    "carta",
+    "umido",
+    "plastica",
+    "vetro",
+    "secco",
+    "umido",
+    null
+   ]
+  },
+  "FONTANELLE_SUD": {
+   "sera": false,
+   "settimana": [
+    "umido",
+    "secco",
+    "carta",
+    "vetro",
+    "umido",
+    "plastica",
+    null
+   ]
+  },
+  "FONTANELLE_MILO": {
+   "sera": false,
+   "settimana": [
+    "umido",
+    "carta",
+    "secco",
+    "plastica",
+    "umido",
+    "vetro",
+    null
+   ]
+  },
+  "VILLA_ROSINA": {
+   "sera": false,
+   "settimana": [
+    "umido",
+    "plastica",
+    "vetro",
+    "carta",
+    "umido",
+    "secco",
+    null
+   ]
+  },
+  "XITTA": {
+   "sera": true,
+   "settimana": [
+    "carta",
+    "umido",
+    "plastica",
+    "vetro",
+    "secco",
+    "umido",
+    null
+   ]
+  },
+  "CONTRADE": {
+   "sera": false,
+   "settimana": [
+    "umido",
+    "secco",
+    "carta",
+    "vetro",
+    "umido",
+    "plastica",
+    null
+   ]
+  }
+ }
+}

@@ -56,6 +56,8 @@ public final class CivicFeature implements ModInitializer {
 	public static final AttachmentType<CivicData> CIVIC = AttachmentRegistry.create(TrapaniIds.id("civic"),
 			b -> b.persistent(CivicData.CODEC));
 	/** The register of the committee of free trade (see {@link Committee}). */
+	/** The bins of the collection in the street (see Rifiuti). */
+	static final AttachmentType<Rifiuti.Data> RIFIUTI = AttachmentRegistry.create(TrapaniIds.id("rifiuti"), b -> b.persistent(Rifiuti.Data.CODEC));
 	static final AttachmentType<Committee.Data> COMMITTEE = AttachmentRegistry.create(TrapaniIds.id("committee"),
 			b -> b.persistent(Committee.Data.CODEC));
 	/** The places named after imaginary people who resisted (see {@link Targhe}). */
@@ -326,6 +328,7 @@ public final class CivicFeature implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		Rifiuti.register();
 		TrapaniEvents.CULPRIT_ARRESTED.register((officer, resident, faction, homeX, homeZ) -> {
 			if (faction != null && !faction.isEmpty()) {
 				seize(officer, faction, homeX, homeZ, false);
