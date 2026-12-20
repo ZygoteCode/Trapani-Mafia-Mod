@@ -253,3 +253,13 @@ La domenica fuori dall'estate il Drepanum Basket, squadra inventata in granata e
 
 Prove: `PartitaTest` (il punteggio non scende mai e finisce come dice la notizia, la squadra vince circa la metà delle volte, tutti restano in campo a meno di un blocco a tick, il pallone è nelle mani di chi palleggia e arriva al ferro), `BasketTest` (con `TRAPANI_BASKET` scrive le figure della partita per le anteprime).
 
+## La musica della città e l'autoradio (v0.11.0, fase 16)
+
+`tools/gen_musica.py` compone e suona da zero, campione per campione, cinque brani originali: le corde pizzicate (Karplus-Strong) di chitarra e mandolino, le ance di una fisarmonica, un tamburello, un contrabbasso, un tappeto d'archi, una campana, una batteria. La **tarantella** (6/8 in la minore armonica, forma A A B A) per le sere di festa; la **marina** (arpeggi di chitarra in re minore, la fisarmonica sopra, le onde sotto) per la sera vicino al mare; la **notte** (quattro accordi lenti e una campana ogni tanto); l'**inseguimento** (un ostinato in mi con la terza alzata e la batteria) per chi ha almeno due stelle; la **sigla** di Radio Tramontana. Sono nel `sounds.json` comune, in streaming, sul volume della musica.
+
+Sul client `events.client.Musica` sceglie il brano con le regole di `Colonna` (prima l'inseguimento, poi la festa la sera, il mare la sera, la notte all'aperto; altrimenti la musica del gioco), lo fa entrare e uscire in dissolvenza e intanto tace la musica del gioco. `audio.situationalMusic` la spegne.
+
+In macchina il tasto **R** accende l'autoradio (`vehicles.client.Autoradio`): **Radio Tramontana** suona i brani della città con la sigla tra l'uno e l'altro, e ogni tanto il conduttore dice la sua sullo schermo (il traffico in Via Fardella, lo scirocco, una dedica, lo sportello antiracket); di nuovo R e suona **la tua musica**, il primo disco che hai nell'inventario, come in un jukebox; ancora R e si spegne. Il suono viene dal mezzo e va con lui; scendendo, la radio si spegne. Mentre la radio suona, la musica della città aspetta.
+
+Prove: `ColonnaTest` (il brano giusto al momento giusto, ogni brano c'è ed è nel `sounds.json`).
+

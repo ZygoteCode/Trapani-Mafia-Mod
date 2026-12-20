@@ -46,6 +46,7 @@ public final class EventsClient implements ClientModInitializer {
 		it.trapanimafia.phone.client.PhoneApps.register(new DiarioApp());
 		it.trapanimafia.phone.client.PhoneApps.register(new TeleDrepanoApp());
 		Coriandoli.register();
+		Musica.register();
 		net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(VaraRenderer.LAYER, VaraMesh::vara);
 		net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(GozzoRegataRenderer.LAYER, RegataModels::gozzoRegata);
 		net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(CestistaRenderer.PLAYER, BasketModels::cestista);

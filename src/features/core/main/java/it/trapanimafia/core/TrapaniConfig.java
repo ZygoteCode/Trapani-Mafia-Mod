@@ -33,6 +33,13 @@ public final class TrapaniConfig {
 	public Fauna fauna = new Fauna();
 	public Server server = new Server();
 	public Accessibility accessibility = new Accessibility();
+	public Audio audio = new Audio();
+
+	/** The music of the town (phase 16): pieces made by tools/gen_musica.py. */
+	public static final class Audio {
+		/** The music that follows what happens: the feasts, the evening by the sea, the night, a chase. */
+		public boolean situationalMusic = true;
+	}
 
 	/** Accessibility (phase 16 [NC-95]): read by each client from its own configuration. */
 	public static final class Accessibility {
