@@ -52,6 +52,7 @@ public final class EventsClient implements ClientModInitializer {
 		net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(GozzoRegataRenderer.LAYER, RegataModels::gozzoRegata);
 		net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(FurgoneRenderer.LAYER, TraslochiModels::furgone);
 		net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(CorriereRenderer.LAYER, CorriereModels::corriere);
+		net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(CamionRenderer.LAYER, PortoModels::camion);
 		net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(CestistaRenderer.PLAYER, BasketModels::cestista);
 		net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(CestistaRenderer.REFEREE, BasketModels::arbitro);
 		net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(PalloneRenderer.LAYER, BasketModels::pallone);
@@ -63,6 +64,8 @@ public final class EventsClient implements ClientModInitializer {
 		net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(EventsFeature.GOZZO_REGATA), gozzo);
 		net.minecraft.client.renderer.entity.EntityRendererProvider<it.trapanimafia.events.traslochi.FurgoneEntity> furgone = FurgoneRenderer::new;
 		net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(EventsFeature.FURGONE), furgone);
+		net.minecraft.client.renderer.entity.EntityRendererProvider<it.trapanimafia.events.porto.CamionEntity> camion = CamionRenderer::new;
+		net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(EventsFeature.CAMION), camion);
 		net.minecraft.client.renderer.entity.EntityRendererProvider<it.trapanimafia.events.corrieri.CorriereEntity> corriere = CorriereRenderer::new;
 		net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(EventsFeature.CORRIERE), corriere);
 		net.minecraft.client.renderer.entity.EntityRendererProvider<it.trapanimafia.events.processioni.VaraEntity> vara = VaraRenderer::new;

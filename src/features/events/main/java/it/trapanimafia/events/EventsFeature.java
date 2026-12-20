@@ -76,6 +76,11 @@ public final class EventsFeature implements ModInitializer {
 			TrapaniIds.id("furgone_traslochi"), EntityType.Builder.<it.trapanimafia.events.traslochi.FurgoneEntity>of(it.trapanimafia.events.traslochi.FurgoneEntity::new, net.minecraft.world.entity.MobCategory.MISC)
 					.noLootTable().noSave().noSummon().fireImmune().sized(2.2f, 2.6f).clientTrackingRange(10).updateInterval(1)
 					.build(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, TrapaniIds.id("furgone_traslochi"))));
+	/** A lorry of the port (phase 19 [UL-27]). */
+	public static final EntityType<it.trapanimafia.events.porto.CamionEntity> CAMION = net.minecraft.core.Registry.register(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE,
+			TrapaniIds.id("camion"), EntityType.Builder.<it.trapanimafia.events.porto.CamionEntity>of(it.trapanimafia.events.porto.CamionEntity::new, net.minecraft.world.entity.MobCategory.MISC)
+					.noLootTable().noSave().noSummon().fireImmune().sized(2.6f, 4.2f).clientTrackingRange(12).updateInterval(1)
+					.build(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, TrapaniIds.id("camion"))));
 	/** The van of a courier (phase 19 [UL-9]). */
 	public static final EntityType<it.trapanimafia.events.corrieri.CorriereEntity> CORRIERE = net.minecraft.core.Registry.register(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE,
 			TrapaniIds.id("furgone_corriere"), EntityType.Builder.<it.trapanimafia.events.corrieri.CorriereEntity>of(it.trapanimafia.events.corrieri.CorriereEntity::new, net.minecraft.world.entity.MobCategory.MISC)
@@ -141,6 +146,7 @@ public final class EventsFeature implements ModInitializer {
 		it.trapanimafia.events.corrieri.Corrieri.register();
 		it.trapanimafia.events.posta.Posta.register();
 		it.trapanimafia.events.forniture.Forniture.register();
+		it.trapanimafia.events.porto.PortoMerci.register();
 		Prenotazioni.register();
 		Guasti.register();
 		Enigma.register();
