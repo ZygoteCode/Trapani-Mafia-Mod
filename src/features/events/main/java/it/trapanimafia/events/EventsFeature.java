@@ -84,6 +84,9 @@ public final class EventsFeature implements ModInitializer {
 	/** Who died, the notices, who brought the cunsolo (see {@link Lutto}). */
 	static final net.fabricmc.fabric.api.attachment.v1.AttachmentType<Lutto.Data> LUTTO = net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry.create(
 			it.trapanimafia.core.TrapaniIds.id("lutto"), b -> b.persistent(Lutto.Data.CODEC));
+	/** The births of the town and their bows on the doors (see {@link Nascite}). */
+	static final net.fabricmc.fabric.api.attachment.v1.AttachmentType<Nascite.Data> NASCITE = net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry.create(
+			it.trapanimafia.core.TrapaniIds.id("nascite"), b -> b.persistent(Nascite.Data.CODEC));
 	public static final SoundEvent CIACCULA = TrapaniSounds.register("ciaccula"), TAMBURO = TrapaniSounds.register("tamburo"), RULLO = TrapaniSounds.register("tamburo_rullo");
 	/** The horn of a ferry that leaves, and those of the fishing boats. */
 	public static final SoundEvent SIRENA = TrapaniSounds.register("sirena_nave"), TROMBA = TrapaniSounds.register("tromba_barca");
@@ -105,6 +108,7 @@ public final class EventsFeature implements ModInitializer {
 		Controra.register();
 		Calendario.register();
 		Lutto.register();
+		Nascite.register();
 		CenaSanGiuseppe.register();
 		TrombaMarina.register();
 		Partite.register();

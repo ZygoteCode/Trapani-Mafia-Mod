@@ -447,6 +447,8 @@ PIECES = {
     "riga_campo_angolo": dict(names=("Angolo del campo", "Pitch Corner Line", "Angulu dû campu"), sound="stone", soft=True),
     "riga_campo_t": dict(names=("Riga di metà campo", "Halfway Line Joint", "Riga di menzu campu"), sound="stone", soft=True),
     "triangolo_emergenza": dict(names=("Triangolo di emergenza", "Warning Triangle", "Triangulu d’emergenza"), sound="metal", soft=True),
+    "fiocco_rosa": dict(names=("Fiocco rosa", "Pink Birth Bow", "Ciocca rosa"), sound="wool", soft=True),
+    "fiocco_azzurro": dict(names=("Fiocco azzurro", "Blue Birth Bow", "Ciocca celesti"), sound="wool", soft=True),
 }
 
 

@@ -263,3 +263,7 @@ In macchina il tasto **R** accende l'autoradio (`vehicles.client.Autoradio`): **
 
 Prove: `ColonnaTest` (il brano giusto al momento giusto, ogni brano c'è ed è nel `sounds.json`).
 
+## Le nascite (v0.11.0, fase 16)
+
+Il censimento vive: nei giorni 6 e 20 del ciclo nasce un bambino, circa quanti ne nascono a Trapani in un anno per una città di questa grandezza (`Nascite`). La madre è una donna tra i 24 e i 42 anni, sposata, di nessuna organizzazione, scelta dal giorno; il bambino entra nel censimento (`Census.add`) con i genitori, la casa della madre e il cognome del padre, e i genitori lo hanno tra i figli. Per una settimana il fiocco rosa o azzurro (pezzi fatti nel MCP di Blockbench da `tools/gen_fiocchi.py`) sta sul muro accanto al portone, la Gazzetta dà la notizia e chi parla con i genitori può fare gli auguri (+6 di simpatia). Le morti di vecchiaia sono quelle del lutto. Prove: `NasciteTest`.
+

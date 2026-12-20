@@ -49,6 +49,14 @@ public final class Census {
 		}
 	}
 
+	/** Somebody new in the town: a child born here (phase 16). */
+	public synchronized void add(Resident r) {
+		if (!byId.containsKey(r.id())) {
+			residents.add(r);
+			byId.put(r.id(), r);
+		}
+	}
+
 	public int version() {
 		return version;
 	}
