@@ -41,6 +41,10 @@ public final class PathDriver {
 	int behind;
 	/** Ticks left on the opposite lane while overtaking a slower vehicle. */
 	int overtaking;
+	/** How long it has been giving way at a crossing, and how often it has, for diagnostics. */
+	int yielding, yieldTicks;
+	/** After this long giving way, the one with the lower number goes; at this point it sounds the horn. */
+	static final int PATIENCE = 80, HORN = 55;
 
 	/** Follows a new path (cleaned by {@link #simplify}) from its start. */
 	public void follow(List<double[]> newPath) {
@@ -123,6 +127,18 @@ public final class PathDriver {
 		double reach = Math.max(1e-6, Math.hypot(dx, dz)), fx = dx / reach, fz = dz / reach;
 		boolean red = TrafficLights.mustStop(city, e.getX(), e.getZ(), fx, fz);
 		Entity blocker = red ? null : blocker(city, e, fx, fz, 0);
+		// right of way at a crossing without lights: who comes from the right goes first
+		boolean giveWay = !red && blocker == null && !last && overtaking == 0 && yields(city, e, fx, fz, yielding);
+		if (giveWay) {
+			desired = 0;
+			yielding++;
+			yieldTicks++;
+			if (yielding == HORN) {
+				city.playSound(null, e.blockPosition(), VehiclesFeature.CLACSON, net.minecraft.sounds.SoundSource.NEUTRAL, 0.9f, 0.95f + (e.getId() % 7) * 0.02f);
+			}
+		} else {
+			yielding = 0;
+		}
 		if (red) {
 			desired = 0;
 			redTicks++;
@@ -180,6 +196,42 @@ public final class PathDriver {
 	/** Brakes to a stop (a bus at its stop). */
 	void halt() {
 		speed = 0;
+	}
+
+	/**
+	 * Right of way (phase 16 [NC-70]): whether another vehicle that is moving crosses this one's way just ahead, coming from its right. Who comes from the right
+	 * goes first, as the rule says; after {@link #PATIENCE} ticks of waiting each other, the one with the lower number goes. Players do not wait for anybody:
+	 * the town waits for them when they come from the right.
+	 */
+	static boolean yields(ServerLevel city, VehicleEntity e, double fx, double fz, int waited) {
+		double rx = -fz, rz = fx;
+		for (VehicleEntity o : city.getEntitiesOfClass(VehicleEntity.class, e.getBoundingBox().inflate(12), v -> v != e && !v.isParked())) {
+			if (Math.hypot(o.getX() - o.xo, o.getZ() - o.zo) < 0.03) {
+				continue; // standing still: it is not coming
+			}
+			double yaw = Math.toRadians(o.getYRot()), gx = -Math.sin(yaw), gz = Math.cos(yaw);
+			if (!crosses(fx, fz, o.getX() - e.getX(), o.getZ() - e.getZ(), gx, gz)) {
+				continue;
+			}
+			boolean right = (o.getX() - e.getX()) * rx + (o.getZ() - e.getZ()) * rz > 0;
+			if (right && (waited < PATIENCE || o.getId() < e.getId())) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Whether two ways cross just ahead of both: one going f from where it is, the other going g from w (where it is, from the first). Not when they are
+	 * parallel or opposite; the meeting point within eleven blocks ahead of each. Pure.
+	 */
+	static boolean crosses(double fx, double fz, double wx, double wz, double gx, double gz) {
+		double cross = fx * gz - fz * gx;
+		if (Math.abs(cross) < 0.6) {
+			return false;
+		}
+		double s = (wx * gz - gx * wz) / cross, t = (fz * wx - fx * wz) / cross;
+		return s >= 1 && s <= 11 && t >= -2 && t <= 11;
 	}
 
 	static double angle(double[] a, double[] b, double[] c) {

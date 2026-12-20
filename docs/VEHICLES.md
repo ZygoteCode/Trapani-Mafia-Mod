@@ -149,3 +149,9 @@ Dal telefono il numero «Carro attrezzi e officina» (`Numeri.SOCCORSO`) manda i
 
 Prove: `DanniTest` (l'urto solo andando forte contro qualcosa, il motore debole che fuma, rallenta e si spegne circa una volta ogni quarantacinque secondi, l'officina che chiede quello che è rotto).
 
+## Le precedenze agli incroci (v0.11.0, fase 16)
+
+Dove non c'è semaforo vale la precedenza a destra. Ogni mezzo della città (traffico di fondo, autobus, taxi) guarda i mezzi in movimento entro dodici blocchi: se la via di uno taglia la sua poco più avanti (il punto d'incontro entro undici blocchi davanti a entrambi, non per chi va parallelo o di fronte, `PathDriver.crosses`) e quello viene da destra, si ferma e aspetta (`PathDriver.yields`). I mezzi dei giocatori non aspettano nessuno, ma i mezzi della città aspettano loro quando arrivano da destra. Se due o più si aspettano a vicenda, dopo quasi tre secondi uno suona il clacson e dopo quattro passa chi ha il numero più basso.
+
+Prove: `PrecedenzeTest`.
+

@@ -48,6 +48,8 @@ public final class TrafficDirector {
 		float speed;
 		int stopTicks;
 		int stalled;
+		/** How long it has been giving way at a crossing (see {@link PathDriver#yields}). */
+		int yielding;
 		double lastStopX = Double.NaN, lastStopZ = Double.NaN;
 
 		Car(VehicleEntity entity, int road, int next, int dir) {
@@ -297,6 +299,15 @@ public final class TrafficDirector {
 		// red or amber light just ahead on this street: wait at the line (not counted as stalled)
 		if (desired > 0 && dist > 1e-6 && TrafficLights.mustStop(city, e.getX(), e.getZ(), dx / dist, dz / dist)) {
 			desired = 0;
+		}
+		// who comes from the right goes first; the horn after a while, then the lower number goes
+		if (desired > 0 && dist > 1e-6 && PathDriver.yields(city, e, dx / dist, dz / dist, c.yielding)) {
+			desired = 0;
+			if (++c.yielding == PathDriver.HORN) {
+				city.playSound(null, e.blockPosition(), VehiclesFeature.CLACSON, net.minecraft.sounds.SoundSource.NEUTRAL, 0.8f, 1.0f + (e.getId() % 5) * 0.03f);
+			}
+		} else {
+			c.yielding = 0;
 		}
 		if (desired > 0 && blocked(city, e, dx, dz, dist)) {
 			desired = 0;
