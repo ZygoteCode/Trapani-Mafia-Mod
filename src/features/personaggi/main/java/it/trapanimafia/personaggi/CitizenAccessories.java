@@ -76,8 +76,15 @@ public final class CitizenAccessories {
 		return stall == null ? Abitudini.of(now) : Abitudini.stall(stall.goods(), now);
 	}
 
+	/** A part given by another feature for the day, by who it is: what on the head and what in the hand, either null; null for nothing (phase 16: the school trip). */
+	public static volatile java.util.function.Function<java.util.UUID, Accessorio[]> part = id -> null;
+
 	/** What it should have on the head, in the right hand and in the left one now. */
 	public static ItemStack[] things(CittadinoEntity e, Abitudine habits) {
+		Accessorio[] given = e.residentId() == null ? null : part.apply(e.residentId());
+		if (given != null) {
+			return new ItemStack[] {given[0] != null ? stack(given[0]) : stack(habits.head()), given[1] != null ? stack(given[1]) : stack(habits.hand()), ItemStack.EMPTY};
+		}
 		ItemStack hand = habits.telephone() ? new ItemStack(PhoneFeature.TELEFONO) : stack(habits.hand());
 		// a traveller between the train and the hotel has the suitcase
 		if (Visitors.carrying(e.residentId(), CityCalendar.hour(e.level().getOverworldClockTime()))) {

@@ -36,14 +36,21 @@ final class Scenette {
 		/** The third voice, or null for a scene of two. */
 		final CittadinoEntity c;
 		final int scene;
+		/** A scene of the moment (SITUAZIONI), or null for one of the numbered ones. */
+		final String name;
 		int line;
 		long next;
 
 		Recita(CittadinoEntity a, CittadinoEntity b, CittadinoEntity c, int scene, long next) {
+			this(a, b, c, scene, null, next);
+		}
+
+		Recita(CittadinoEntity a, CittadinoEntity b, CittadinoEntity c, int scene, String name, long next) {
 			this.a = a;
 			this.b = b;
 			this.c = c;
 			this.scene = scene;
+			this.name = name;
 			this.next = next;
 		}
 
@@ -60,8 +67,53 @@ final class Scenette {
 		}
 
 		String key() {
-			return (c == null ? "trapani_mafia.scenette." : "trapani_mafia.scenette3.") + scene + "." + line;
+			return name != null ? "trapani_mafia.scenette." + name + "." + line : (c == null ? "trapani_mafia.scenette." : "trapani_mafia.scenette3.") + scene + "." + line;
 		}
+	}
+
+	/**
+	 * The scenes of the moment (phase 16 [NC-29]), for two, in four lines: the maestrale that stops the hydrofoils, the fish of the morning, the band that
+	 * rehearses for the Misteri, the children far away, the cruise ship in port, the granita of the summer afternoons, the price of the bread, the tuna
+	 * fishery of the old ones, the university of the young. Chosen by the day, the hour and the age of who meets, never by whether they are men or women.
+	 */
+	static final List<String> SITUAZIONI = List.of("maestrale", "pesce", "banda", "figli", "crociera", "granita", "pane", "vecchi", "giovani");
+
+	/** The scenes of the moment that fit two who meet. Pure. */
+	static List<String> situations(Resident a, Resident b, long day, double hour, boolean childAway) {
+		List<String> out = new ArrayList<>();
+		int ageA = a.identity().age(), ageB = b.identity().age();
+		int dayOfYear = it.trapanimafia.core.NameDays.dayOfYear(it.trapanimafia.core.CityCalendar.cycleDay(day));
+		int month = java.time.LocalDate.ofYearDay(2025, Math.clamp(dayOfYear, 1, 365)).getMonthValue();
+		if (it.trapanimafia.core.CityWeather.of(day) == it.trapanimafia.core.CityWeather.Wind.MAESTRALE) {
+			out.add("maestrale");
+		}
+		if (hour >= 7 && hour < 12 && it.trapanimafia.core.CityCalendar.weekday(day) != 6) {
+			out.add("pesce");
+		}
+		it.trapanimafia.core.HolyWeek.Phase holy = it.trapanimafia.core.HolyWeek.of(day);
+		if (holy == it.trapanimafia.core.HolyWeek.Phase.HOLY_WEEK || holy == it.trapanimafia.core.HolyWeek.Phase.TUESDAY || holy == it.trapanimafia.core.HolyWeek.Phase.WEDNESDAY
+				|| holy == it.trapanimafia.core.HolyWeek.Phase.THURSDAY || "scinnuta".equals(it.trapanimafia.core.CityCalendar.festa(day))) {
+			out.add("banda");
+		}
+		if (childAway || month == 8 || month == 12) {
+			out.add("figli");
+		}
+		if (it.trapanimafia.core.DailyEvents.of(day) == it.trapanimafia.core.DailyEvents.Event.CROCIERA) {
+			out.add("crociera");
+		}
+		if (it.trapanimafia.residents.model.Aspetto.weather(dayOfYear) == 'h' && hour >= 14 && hour < 20) {
+			out.add("granita");
+		}
+		if (hour >= 6.5 && hour < 11) {
+			out.add("pane");
+		}
+		if (ageA >= 65 && ageB >= 65) {
+			out.add("vecchi");
+		}
+		if (ageA >= 16 && ageA <= 25 && ageB >= 16 && ageB <= 25) {
+			out.add("giovani");
+		}
+		return out;
 	}
 
 	/** Who says a line of a scene for three: A, B or C. */
@@ -150,7 +202,12 @@ final class Scenette {
 						a.face(c, 300);
 						b.face(a, 300);
 					} else {
-						ON.add(new Recita(a, b, null, (int) Math.floorMod(key ^ now / 24000, (long) SCENES), now + 20));
+						// two times in three a scene of the moment, when one fits
+						long clock = city.getOverworldClockTime(), day = it.trapanimafia.core.CityCalendar.day(clock);
+						List<String> fit = situations(a.resident(), b.resident(), day, it.trapanimafia.core.CityCalendar.hour(clock),
+								Traslochi.goneChild(a.resident()) != null || Traslochi.goneChild(b.resident()) != null);
+						String name = !fit.isEmpty() && Math.floorMod(key ^ now / 1200, 3L) != 0 ? fit.get((int) Math.floorMod(key ^ now / 24000, (long) fit.size())) : null;
+						ON.add(new Recita(a, b, null, (int) Math.floorMod(key ^ now / 24000, (long) SCENES), name, now + 20));
 						a.face(b, 200);
 						b.face(a, 200);
 					}

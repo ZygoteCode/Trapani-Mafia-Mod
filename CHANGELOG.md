@@ -3,6 +3,8 @@
 ## 0.11.0 — in corso
 
 ### La vita di tutti i giorni (fase 16)
+- **Le scene del momento e le nuvolette**: nove scene nuove scelte per giorno, ora ed età (il maestrale e gli aliscafi, il pesce, la banda dei Misteri, i figli lontani, la nave, la granita, il pane, la tonnara, l'università); le nuvolette vanno a capo, girano pagina, si spengono e hanno la loro portata.
+- **La scuola che funziona**: la ricreazione in cortile con le sue campanelle, la gita di primavera in fila col cappellino rosso a un monumento della città, i voti raccontati dai genitori.
 - **A bordo dell'autobus**: il corridoio con corrimano, maniglie e gomma a righe (Blockbench), sei posti in piedi dopo i sedili con il gesto «regge», i due gradini della porta in salita e in discesa, l'autobus che aspetta chi è sui gradini.
 - **Chi arriva e chi parte**: le origini della Trapani di oggi nel censimento (una famiglia su venti nata all'estero, con i suoi nomi e le tonalità della pelle; altre dalla Sicilia, dal rientro, dall'Italia); due arrivi e due partenze a ciclo; la mattina del trasloco il furgone di Blockbench con le porte che si aprono, gli scatoloni sul marciapiede, chi trasloca con la scatola in braccio, la mano da dare con tre scatoloni, il furgone che riparte lungo la via; benvenuti, provenienze, partenze, genitori che raccontano, la mamma che avvisa e la Gazzetta.
 

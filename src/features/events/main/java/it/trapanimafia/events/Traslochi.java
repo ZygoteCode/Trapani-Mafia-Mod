@@ -720,7 +720,8 @@ final class Traslochi implements DialogueOptions.Provider {
 
 	// ------------------------------------------------------------------ what they say
 
-	private static Partito goneChild(Resident r) {
+	/** One of the children of somebody who has left town, or null. */
+	static Partito goneChild(Resident r) {
 		for (Partito g : now.gone()) {
 			if (r.family().children().contains(UUID.fromString(g.id()))) {
 				return g;

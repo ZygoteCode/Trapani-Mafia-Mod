@@ -128,6 +128,10 @@ public final class TrapaniConfig {
 		public boolean subtitles = true;
 		/** Seconds between ambient conversations of the same NPC pair. */
 		public int ambientCooldownSeconds = 45;
+		/** The speech bubbles over the heads (phase 16 [NC-30]): false to hide them; the subtitles at the bottom stay. */
+		public boolean bubbles = true;
+		/** How far off one sees the bubbles, in blocks (half of it with accessibility.reduceEffects). */
+		public int bubbleRange = 24;
 	}
 
 	public static final class Performance {

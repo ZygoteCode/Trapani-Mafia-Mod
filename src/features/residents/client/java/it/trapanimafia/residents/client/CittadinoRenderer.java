@@ -78,13 +78,23 @@ public final class CittadinoRenderer extends HumanoidMobRenderer<CittadinoEntity
 	@Override
 	public void submit(CittadinoRenderState state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
 		super.submit(state, pose, collector, camera);
-		if (state.speech != null && state.distanceToCameraSq < 24 * 24) {
+		it.trapanimafia.core.TrapaniConfig config = it.trapanimafia.core.TrapaniConfig.get();
+		int range = config.accessibility.reduceEffects ? Math.max(6, config.dialogue.bubbleRange / 2) : config.dialogue.bubbleRange;
+		if (state.speech != null && config.dialogue.bubbles && state.distanceToCameraSq < (double) range * range) {
+			// a page of the line at a time, at most three lines of thirty letters, and under it the page of the subtitle (NC-30)
+			int age = (int) state.ageInTicks;
+			java.util.List<String> said = it.trapanimafia.core.Nuvolette.page(state.speech, it.trapanimafia.core.Nuvolette.WIDTH, it.trapanimafia.core.Nuvolette.LINES, age,
+					it.trapanimafia.core.Nuvolette.PAGE_TICKS);
+			java.util.List<String> sub = state.subtitle == null ? java.util.List.of() : it.trapanimafia.core.Nuvolette.page(state.subtitle, it.trapanimafia.core.Nuvolette.WIDTH + 6, 2,
+					age, it.trapanimafia.core.Nuvolette.PAGE_TICKS);
 			Vec3 anchor = new Vec3(0, state.boundingBoxHeight * state.scale + 0.55, 0);
-			collector.submitNameTag(pose, anchor, state.subtitle == null ? 0 : -10,
-					Component.literal(state.speech).withStyle(ChatFormatting.YELLOW), false, state.lightCoords, camera);
-			if (state.subtitle != null) {
-				collector.submitNameTag(pose, anchor, 0, Component.literal(state.subtitle).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC),
-						false, state.lightCoords, camera);
+			int total = said.size() + sub.size();
+			for (int k = 0; k < said.size(); k++) {
+				collector.submitNameTag(pose, anchor, -10 * (total - 1 - k), Component.literal(said.get(k)).withStyle(ChatFormatting.YELLOW), false, state.lightCoords, camera);
+			}
+			for (int k = 0; k < sub.size(); k++) {
+				collector.submitNameTag(pose, anchor, -10 * (sub.size() - 1 - k), Component.literal(sub.get(k)).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC), false,
+						state.lightCoords, camera);
 			}
 		}
 	}
