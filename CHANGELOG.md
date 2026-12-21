@@ -8,6 +8,7 @@
 ### Trapani che funziona (fase 19)
 - **La raccolta differenziata porta a porta**: il calendario per quartiere con il promemoria delle 20, i mastelli dei cinque colori davanti ai portoni la sera, il compattatore verde fatto in Blockbench che all'alba (la sera nel centro storico) fa il giro sulle vie vere e li svuota con il sollevatore.
 - **L'acqua a turni**: ogni due cicli la crisi idrica (allerta, turni per quartiere a giorni alterni, rientro) con gli avvisi del Comune, i titoli della Gazzetta e le risposte della gente; la cisterna di casa che si riempie e si svuota; il rubinetto che sputa aria con il fischio dei tubi; serbatoi da 500, 1000 e 2000 litri e autoclave alla ferramenta.
+- **La giornata di un cittadino**: chiedi a un conoscente com'è la sua giornata e il Diario ne tiene la pagina, con la striscia delle ore, i viaggi, le code e gli autobus veri.
 - **Il vigile urbano**: il traffico di un incrocio diretto col corpo, la paletta e il fischietto, i controlli di documenti, permessi e tagliandi, il servizio alle processioni, tre gradi.
 - **La squadra stradale**: buche e lampioni spenti da riparare con la squadra del Comune, gesto dopo gesto, con le transenne, il bitume e il rullo; paga a ore e il commento dei vicini. Modelli in mano anche per il pacco del corriere e la cartolina.
 - **Il camionista delle isole**: l'autocarro guidabile, il carico dal grossista al traghetto delle diciannove, la ZTL e il lungomare d'estate, i camionisti al bar del porto.

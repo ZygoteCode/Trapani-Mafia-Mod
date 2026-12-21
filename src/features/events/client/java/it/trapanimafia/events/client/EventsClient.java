@@ -46,6 +46,9 @@ public final class EventsClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
+		// the page of the diary with the day of somebody one knows (phase 19 [UL-45])
+		net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(it.trapanimafia.events.mobilita.DiarioGiornate.Pagina.TYPE,
+				(payload, context) -> DiarioApp.page = payload);
 		// where a shift at the wheel goes next, the stop of the bus or the client of the taxi (phase 19 [UL-41])
 		net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(it.trapanimafia.events.autisti.Autisti.Meta.TYPE,
 				(payload, context) -> meta = payload);
