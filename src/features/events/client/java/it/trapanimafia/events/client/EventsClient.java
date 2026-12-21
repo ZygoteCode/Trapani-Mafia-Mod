@@ -33,6 +33,8 @@ import java.util.Set;
 
 /** Client entrypoint of the events feature (only the autotest): the procession leaves and moves; fireworks start. */
 public final class EventsClient implements ClientModInitializer {
+	/** Where one's shift at the wheel goes next. */
+	private static volatile it.trapanimafia.events.autisti.Autisti.Meta meta;
 	/** The doors still to do of one's courier round. */
 	private static volatile java.util.List<Integer> giro = java.util.List.of();
 	private static double progressBefore;
@@ -44,6 +46,14 @@ public final class EventsClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
+		// where a shift at the wheel goes next, the stop of the bus or the client of the taxi (phase 19 [UL-41])
+		net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(it.trapanimafia.events.autisti.Autisti.Meta.TYPE,
+				(payload, context) -> meta = payload);
+		it.trapanimafia.phone.client.PhoneApps.registerMarkers(() -> {
+			it.trapanimafia.events.autisti.Autisti.Meta m = meta;
+			return m == null || m.label().isEmpty() ? java.util.List.of()
+					: java.util.List.of(new it.trapanimafia.phone.client.PhoneApps.Marker(m.x(), m.z(), m.colour(), m.label()));
+		});
 		// the doors of the round of a player courier, as orange pins on the map of the phone (phase 19 [UL-40])
 		net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(it.trapanimafia.events.corrieri.MestiereCorriere.Segni.TYPE,
 				(payload, context) -> giro = payload.coords());

@@ -43,6 +43,8 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 	private static final EntityDataAccessor<Boolean> TAXI = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.BOOLEAN);
 	/** The car of the driving school (phase 19 [UL-22]): the roof sign, the stripe, the instructor in the other seat. */
 	private static final EntityDataAccessor<Boolean> SCHOOL = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.BOOLEAN);
+	/** A taxi or a bus that a player drives on a shift (phase 19 [UL-41]): the sign on the roof, the player at the wheel. */
+	private static final EntityDataAccessor<Boolean> DUTY = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.BOOLEAN);
 	/** A car stopped by a minor crash (phase 19 [UL-24]): the hazard lights, nobody gets in. */
 	private static final EntityDataAccessor<Boolean> INCIDENT = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.BOOLEAN);
 	/** Where it was at the last tick and how far it went since: the pace of any vehicle, driven by a player or by the city. */
@@ -92,6 +94,7 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 		builder.define(PARKED, false);
 		builder.define(TAXI, false);
 		builder.define(SCHOOL, false);
+		builder.define(DUTY, false);
 		builder.define(INCIDENT, false);
 		builder.define(SELLER, false);
 		builder.define(SEATS, "");
@@ -197,6 +200,14 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 	/** The car of the driving school: of a drive of a player with the instructor, or of a lesson passing in the traffic. */
 	public boolean isSchool() {
 		return entityData.get(SCHOOL);
+	}
+
+	public boolean isDuty() {
+		return entityData.get(DUTY);
+	}
+
+	public void setDuty(boolean duty) {
+		entityData.set(DUTY, duty);
 	}
 
 	public void setSchool(boolean school) {

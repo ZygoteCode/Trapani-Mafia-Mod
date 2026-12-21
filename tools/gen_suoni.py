@@ -425,6 +425,19 @@ def sega_cantiere_1():
     return room(motor + cut, 3.2, 0.05, 339)
 
 
+@sound("events", group="porte_autobus")
+def porte_autobus_1():
+    """The doors of a bus at a stop (phase 19 [UL-41]): the hiss of the air that lets them go, the leaves folding open with a rubber thump, the beep."""
+    t = time(1.6)
+    n = int(RATE * 0.55)
+    hiss = band(noise(n, 351), 2500, 9500) * np.interp(np.arange(n), (0, n * 0.1, n), (0, 0.32, 0)) + band(noise(n, 352), 500, 2500) * 0.08 * np.exp(-np.linspace(0, 4, n))
+    m = int(RATE * 0.14)
+    thump = band(noise(m, 353), 60, 600) * np.exp(-np.linspace(0, 8, m)) * 0.7
+    k = int(RATE * 0.22)
+    beep = np.sin(2 * np.pi * 1320 * np.arange(k) / RATE) * 0.16 * np.minimum(1, np.arange(k) / 200) * np.minimum(1, (k - np.arange(k)) / 400)
+    return room(at(1.6, (0, hiss), (0.42, thump), (0.75, beep)), 1.6, 0.05, 354)
+
+
 @sound("events", group="annuncio_navetta")
 def annuncio_navetta_1():
     """The chime of the announcements of the bus terminal (phase 19 [UL-31]): three soft tones going down, as before the words of a station."""
