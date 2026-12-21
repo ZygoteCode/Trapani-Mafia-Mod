@@ -169,13 +169,19 @@ public final class StreetLevels {
 			return CityTerrain.terrainY(x, z); // the beach below does not go up with the pavement of the promenade
 		}
 		if (pick.road >= 0) {
-			return CityTerrain.terrainAt(pick.px / 10.0, pick.pz / 10.0);
+			return axis(data, pick.road, pick.segment, pick.px, pick.pz);
 		}
 		if (pick.side >= 0) {
-			return CityTerrain.terrainAt(pick.spx / 10.0, pick.spz / 10.0);
+			return axis(data, pick.side, pick.sideSegment, pick.spx, pick.spz);
 		}
 		// the wet sand of a beach is level with the water
 		return Beaches.wet(data, x, z) ? TrapaniGrid.SEA_SURFACE_Y : CityTerrain.terrainY(x, z);
+	}
+
+	/** The level of a street at a point of its axis: the terrain there, without the false humps in the town ({@link Livellamento}). */
+	private static int axis(CityData data, int road, int segment, double px, double pz) {
+		int level = Livellamento.of(data).level(data, road, segment, px, pz);
+		return level == Integer.MIN_VALUE ? CityTerrain.terrainAt(px / 10.0, pz / 10.0) : level;
 	}
 
 	/** Weighs every road near column (x, z), as the features need it (the generator weighs a whole chunk at once). */

@@ -197,7 +197,36 @@ def bends(p):
     p.poly([(18.4, 11.4), (21.4, 15.8), (15.4, 15.8)], BLACK)
 
 
-SIGNS = {"divieto_accesso": no_entry, "senso_unico": one_way, "divieto_sosta": no_parking, "stop": stop, "precedenza": give_way, "attraversamento": crossing,
+def lorry(p, x, y, u, colour):
+    """A lorry seen from its side, going to the left, on wheels at y: the box, the cab, the wheels."""
+    p.rect(x + 4.4 * u, y - 7.4 * u, x + 15 * u, y - 1.6 * u, colour)
+    p.poly([(x + 3.8 * u, y - 1.6 * u), (x + 3.8 * u, y - 6 * u), (x + 1.6 * u, y - 6 * u), (x + 0.4 * u, y - 3.8 * u), (x + 0.4 * u, y - 1.6 * u)], colour)
+    for w in (2.6, 10.4, 13):
+        p.disc(x + w * u, y - 1.2 * u, 1.35 * u, colour)
+
+
+def no_lorries(p):
+    p.disc(16, 16, 15.6, RED)
+    p.disc(16, 16, 12, WHITE)
+    lorry(p, 7.4, 20.6, 1.1, BLACK)
+
+
+def lorry_way(way):
+    """The way advised to the lorries: white on blue, the lorry over the arrow."""
+    def draw(p):
+        square(p)
+        lorry(p, 5.6, 15.6, 1.35, WHITE)
+        if way == "dritto":
+            p.rect(14.6, 21.6, 17.4, 28.6, WHITE)
+            p.poly([(16, 17.4), (20.8, 22.6), (11.2, 22.6)], WHITE)
+        else:
+            s = 1 if way == "destra" else -1
+            p.rect(16 - 8, 21.8, 16 + 8, 24.4, WHITE) if s > 0 else p.rect(16 - 8, 21.8, 16 + 8, 24.4, WHITE)
+            p.poly([(16 + s * 11, 23.1), (16 + s * 5.6, 18.6), (16 + s * 5.6, 27.6)], WHITE)
+    return draw
+
+
+SIGNS = {"divieto_camion": no_lorries, "porto_sinistra": lorry_way("sinistra"), "porto_destra": lorry_way("destra"), "porto_dritto": lorry_way("dritto"), "divieto_accesso": no_entry, "senso_unico": one_way, "divieto_sosta": no_parking, "stop": stop, "precedenza": give_way, "attraversamento": crossing,
          "parcheggio": parking, "area_pedonale": pedestrians, "bambini": children, "passaggio_livello": gates, "curve": bends,
          "limite_30": limit("30"), "limite_40": limit("40"), "limite_50": limit("50"), "limite_80": limit("80"), "limite_100": limit("100")}
 

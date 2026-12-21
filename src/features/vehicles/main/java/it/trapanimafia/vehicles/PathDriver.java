@@ -52,6 +52,7 @@ public final class PathDriver {
 		next = 1;
 	}
 
+	/** Whether the path is over. */
 	public boolean done() {
 		return next >= path.size();
 	}

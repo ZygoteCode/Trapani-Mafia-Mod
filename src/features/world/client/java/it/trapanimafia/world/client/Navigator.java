@@ -63,7 +63,8 @@ public final class Navigator {
 	private static final double ASTRAY = 13;
 
 	private static final List<Supplier<Goal>> ASKING = new CopyOnWriteArrayList<>();
-	private static volatile BooleanSupplier driving = () -> false;
+	private static volatile BooleanSupplier driving = () -> false, heavy = () -> false;
+	private static boolean lorry;
 	private static Goal chosen;
 	private static Walk walk;
 	private static double at = -1, off;
@@ -96,6 +97,11 @@ public final class Navigator {
 	/** Who knows whether the player is driving. */
 	public static void driving(BooleanSupplier who) {
 		driving = who;
+	}
+
+	/** Who knows whether the player is at the wheel of a lorry: the way is then that of the heavy vehicles (phase 19 [UL-27]). */
+	public static void heavy(BooleanSupplier who) {
+		heavy = who;
 	}
 
 	/** Goes there: until one arrives, or {@link #stop} is called. */
@@ -174,6 +180,10 @@ public final class Navigator {
 			return;
 		}
 		boolean car = driving.getAsBoolean();
+		if (lorry != (car && heavy.getAsBoolean())) {
+			lorry = !lorry;
+			walk = null;
+		}
 		if (ticks % 20 == 0) {
 			long clock = mc.level.getOverworldClockTime();
 			RoadWorks.update(CityCalendar.day(clock), CityCalendar.hour(clock));
@@ -209,7 +219,7 @@ public final class Navigator {
 	private static void work(Minecraft mc, CityRepository.Loaded city, Goal goal, boolean car, double x, double z) {
 		asked = true;
 		CompletableFuture.supplyAsync(() -> {
-			StreetGraph graph = car ? StreetGraph.driving(city.data(), city.index()) : stepFree ? StreetGraph.stepFree(city.data(), city.index()) : StreetGraph.of(city.data(), city.index());
+			StreetGraph graph = car && lorry ? StreetGraph.heavy(city.data(), city.index()) : car ? StreetGraph.driving(city.data(), city.index()) : stepFree ? StreetGraph.stepFree(city.data(), city.index()) : StreetGraph.of(city.data(), city.index());
 			StreetGraph.Path path = graph.walk(x, z, goal.x + 0.5, goal.z + 0.5);
 			if (path == null || path.size() < 2) {
 				return null;

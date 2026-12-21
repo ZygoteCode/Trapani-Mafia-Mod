@@ -53,6 +53,11 @@ public final class VehiclesClient implements ClientModInitializer {
 			var player = net.minecraft.client.Minecraft.getInstance().player;
 			return player != null && player.getVehicle() instanceof VehicleEntity car && car.getFirstPassenger() == player;
 		});
+		// a lorry keeps to the way of the heavy vehicles, out of the old town and off the seafront (phase 19 [UL-27])
+		it.trapanimafia.world.client.Navigator.heavy(() -> {
+			var player = net.minecraft.client.Minecraft.getInstance().player;
+			return player != null && player.getVehicle() instanceof VehicleEntity car && car.kind() == VehicleType.CAMION;
+		});
 		VehicleAutotest.register();
 		TaxiClient.init();
 		BusAutotest.register();

@@ -58,7 +58,7 @@ public final class StreetGraph {
 	private record Hit(int road, int a, int b, double x, double z, double off, boolean oneWay) {
 	}
 
-	private static volatile StreetGraph walking, driving, stepFree;
+	private static volatile StreetGraph walking, driving, stepFree, heavy;
 
 	private final CityData data;
 	private final CityIndex index;
@@ -119,7 +119,25 @@ public final class StreetGraph {
 		return g;
 	}
 
+	/** The network of the heavy vehicles (phase 19 [UL-27]): the streets of {@link Pesanti}, the large ones before the others. */
+	public static StreetGraph heavy(CityData data, CityIndex index) {
+		StreetGraph g = heavy;
+		if (g == null || g.data != data) {
+			synchronized (StreetGraph.class) {
+				g = heavy;
+				if (g == null || g.data != data) {
+					heavy = g = new StreetGraph(data, index, true, false, true);
+				}
+			}
+		}
+		return g;
+	}
+
 	private StreetGraph(CityData data, CityIndex index, boolean drive, boolean level) {
+		this(data, index, drive, level, false);
+	}
+
+	private StreetGraph(CityData data, CityIndex index, boolean drive, boolean level, boolean lorries) {
 		this.data = data;
 		this.index = index;
 		this.drive = drive;
@@ -133,6 +151,9 @@ public final class StreetGraph {
 		nodesOf = new int[roads.size()][];
 		for (int r = 0; r < roads.size(); r++) {
 			Road road = roads.get(r);
+			if (lorries && !Pesanti.allowed(data, road)) {
+				continue;
+			}
 			if (drive ? !RouteFinder.drivable(road) : !walkable(road) || level && road.kind() == it.trapanimafia.world.city.CityEnums.RoadKind.STEPS) {
 				continue;
 			}
@@ -146,7 +167,7 @@ public final class StreetGraph {
 					return points.size() - 1;
 				});
 				if (v > 0 && nodes[v] != nodes[v - 1]) {
-					join(points, edges, costs, nodes[v - 1], nodes[v], r, drive ? slowness(road) : effort(road));
+					join(points, edges, costs, nodes[v - 1], nodes[v], r, drive ? slowness(road) * (lorries ? Pesanti.worse(road) : 1) : effort(road));
 					if (oneWay) {
 						edges.getLast()[3] = 1;
 					}

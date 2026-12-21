@@ -198,6 +198,9 @@ processResources {
 
 test {
 	useJUnitPlatform()
+	// the whole town in memory more than once: half a gigabyte, the default, is not enough for the whole suite; a few processes side by side finish sooner
+	maxHeapSize = '2500m'
+	maxParallelForks = Math.max(1, Math.min(3, Runtime.runtime.availableProcessors().intdiv(4)))
 	testLogging {
 		events 'failed', 'skipped'
 		exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
