@@ -80,6 +80,16 @@
       "licenza": "CC-BY-4.0"
     },
     {
+      "glob": "data/comuni/provincia.json",
+      "fonte": "Confini dei comuni, strade, ferrovia, stazioni e località della provincia da OpenStreetMap (© OpenStreetMap contributors), semplificati da ./gradlew importProvincia: vedi NOTICE",
+      "licenza": "ODbL-1.0"
+    },
+    {
+      "glob": "data/comuni/**",
+      "fonte": "Profili dei 25 comuni scritti dal progetto (tools/gen_comuni.py) con i dati ISTAT degli elenchi citati in ogni file",
+      "licenza": "MIT"
+    },
+    {
       "glob": "data/atlante/**",
       "fonte": "Mete e scene scritte dal progetto sui luoghi di OpenStreetMap",
       "licenza": "MIT"

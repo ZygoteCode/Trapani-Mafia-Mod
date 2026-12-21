@@ -235,6 +235,16 @@ tasks.register('importCity', JavaExec) {
 	]
 }
 
+// ./gradlew importProvincia  -> the map of the province: borders of the comuni, roads between the towns, railway, inhabited places
+tasks.register('importProvincia', JavaExec) {
+	group = 'trapani'
+	description = "Ricava dall'estratto OpenStreetMap la mappa della provincia: confini, strade, ferrovia, localita'."
+	classpath = sourceSets.importer.runtimeClasspath
+	mainClass = 'it.trapanimafia.importer.ProvinciaImporter'
+	maxHeapSize = '4g'
+	args = [file('city-data/osm/isole-latest.osm.pbf').absolutePath, file('src/features/core/main/resources/data/trapani_mafia/comuni/provincia.json').absolutePath]
+}
+
 // ./gradlew probeOsm -PprobeArgs="relation=39404 name=gennaio"  -> diagnostic dump of collected OSM elements
 tasks.register('probeOsm', JavaExec) {
 	group = 'trapani'

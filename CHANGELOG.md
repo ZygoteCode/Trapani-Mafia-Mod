@@ -5,6 +5,13 @@
 ### Lo Stato contro le mafie (fase 13)
 - **Le sedi vere delle istituzioni**: Procura e Tribunale al Palazzo di Giustizia di via XXX Gennaio, Questura con la Squadra mobile, Comandi provinciali di Carabinieri e Guardia di Finanza, Prefettura al Palazzo del Governo, Casa circondariale «Pietro Cerulli»; chi ha un ruolo lavora alla sua sede negli orari giusti; le targhe di Tribunale, Procura, Prefettura e carcere; l'indirizzo nelle convocazioni. Chiusi con le fonti gli ultimi tre punti aperti dello studio: la sezione DIA di Trapani dipende dal Centro operativo di Palermo, la 1ª sezione della Squadra mobile è «Criminalità organizzata e catturandi», lo SCICO nasce nel 1993.
 
+### La provincia viva (fase 20)
+- **I venticinque comuni, veri**: confini, abitanti, patroni, strade e ferrovia della provincia di Trapani in dati con le fonti; la mappa nell'app Provincia, a zone o colorata per problema, con il giocatore e i tratti chiusi.
+- **Chi governa**: ogni comune ha un sindaco inventato con il suo modo di fare, la giunta con le deleghe, il consiglio con le liste civiche; si vota ogni cinque cicli con la regola siciliana del 40% e il ballottaggio, chi ha governato bene viene riconfermato una volta.
+- **Il Libero Consorzio**: l'assemblea dei sindaci, il presidente eletto con voto ponderato, le casse di strade, scuole e ambiente, una delibera ogni mercoledì che apre cantieri veri nel bollettino.
+- **Il bollettino delle strade**: allagamenti, frane, cedimenti e lavori sulle provinciali e statali vere, con le date che slittano e i minuti in più per arrivare in ogni paese.
+- Per chi sviluppa: `tools/telefono.py` disegna le pagine del telefono con le misure e i caratteri del gioco.
+
 ### Trapani che funziona (fase 19)
 - **La raccolta differenziata porta a porta**: il calendario per quartiere con il promemoria delle 20, i mastelli dei cinque colori davanti ai portoni la sera, il compattatore verde fatto in Blockbench che all'alba (la sera nel centro storico) fa il giro sulle vie vere e li svuota con il sollevatore.
 - **L'acqua a turni**: ogni due cicli la crisi idrica (allerta, turni per quartiere a giorni alterni, rientro) con gli avvisi del Comune, i titoli della Gazzetta e le risposte della gente; la cisterna di casa che si riempie e si svuota; il rubinetto che sputa aria con il fischio dei tubi; serbatoi da 500, 1000 e 2000 litri e autoclave alla ferramenta.

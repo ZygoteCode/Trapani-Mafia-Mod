@@ -1,0 +1,11 @@
+package it.trapanimafia.provincia;
+
+import net.fabricmc.api.ModInitializer;
+
+/** The province that lives (phase 20): the comuni, who runs them, their roads, their problems, day by day. The last of the features. */
+public final class ProvinciaFeature implements ModInitializer {
+	@Override
+	public void onInitialize() {
+		ProvinciaServer.register();
+	}
+}

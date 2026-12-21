@@ -1,0 +1,79 @@
+package it.trapanimafia.provincia;
+
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonParser;
+import it.trapanimafia.core.provincia.Comuni;
+import it.trapanimafia.core.provincia.Mappa;
+import it.trapanimafia.core.provincia.Tempo;
+import org.junit.jupiter.api.Test;
+
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/** The province of a day (TRAPANI_GIORNO, or the one of the first fifteen cycles with most going on), written out for the previews without the game: tools/preview_provincia.py. */
+class ProvinciaAnteprimaTest {
+	/** The day with the most roads out of order while some comune is in campaign. */
+	private static long piena() {
+		StatoProvincia s = StatoProvincia.nuovo(100);
+		long best = 100;
+		int most = -1;
+		for (long d = 100; d < 420; d++) {
+			s.fino(d);
+			long now = d;
+			int n = 3 * s.chiusure.size() + (int) Comuni.all().stream().filter(c -> s.campagna(c, now)).count() + (int) s.chiusure.stream().filter(c -> c.rinvii > 0).count();
+			if (n > most) {
+				most = n;
+				best = d;
+			}
+		}
+		return best;
+	}
+
+	@Test
+	void writesTheProvinceOut() throws Exception {
+		String day = System.getenv("TRAPANI_GIORNO");
+		StatoProvincia s = StatoProvincia.nuovo(day == null ? piena() : Long.parseLong(day));
+		Map<String, Object> out = new LinkedHashMap<>();
+		out.put("stato", JsonParser.parseString(s.scrivi()));
+		Map<String, Object> roads = new LinkedHashMap<>(), towns = new LinkedHashMap<>(), late = new LinkedHashMap<>();
+		Tratte.all().forEach(t -> roads.put(t.id(), t));
+		Mappa.Albero today = Mappa.get().albero(Comuni.of("trapani"), Strade.chiuse(s));
+		for (Comuni.Profilo c : Comuni.all()) {
+			StatoProvincia.Paese p = s.paesi.get(c.id());
+			Amministrazione a = Amministrazione.di(c, p);
+			Map<String, Object> t = new LinkedHashMap<>();
+			t.put("sindaco", a.sindaco());
+			t.put("stile", a.stile());
+			t.put("lista", a.listaSindaco());
+			t.put("liste", a.liste());
+			t.put("giunta", a.giunta());
+			t.put("consiglio", a.consiglio());
+			t.put("prossima", Elezioni.prossima(c, s.giorno));
+			List<Object> run = new ArrayList<>();
+			if (s.campagna(c, s.giorno)) {
+				run.addAll(Elezioni.candidati(c, p));
+			}
+			t.put("candidati", run);
+			t.put("guaio", s.guaio(c.id()));
+			towns.put(c.id(), t);
+			Strade.Ritardo r = Strade.ritardo(s, c, today);
+			late.put(c.id(), Map.of("minuti", r.minuti(), "colpa", r.colpa() == null ? "" : r.colpa().strada()));
+		}
+		out.put("tratte", roads);
+		out.put("comuni", towns);
+		out.put("ritardi", late);
+		out.put("tempo", Tempo.di(s.giorno));
+		out.put("prossimaConsorzio", Consorzio.prossima(s, s.giorno + 1));
+		Path to = Path.of("build/anteprime-provincia/stato.json");
+		Files.createDirectories(to.getParent());
+		Files.writeString(to, new GsonBuilder().disableHtmlEscaping().create().toJson(out), StandardCharsets.UTF_8);
+		assertTrue(Files.size(to) > 10_000);
+	}
+}

@@ -24,12 +24,6 @@ public final class ViaggiClient implements ClientModInitializer {
 		Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(ViaggiFeature.TRENO), train);
 		EntityRendererProvider<it.trapanimafia.viaggi.AliscafoEntity> deck = NoopRenderer::new;
 		Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(ViaggiFeature.ALISCAFO), deck);
-		// the trips to the comuni of the province leave from the «Provincia» app
-		it.trapanimafia.memoria.client.ProvinciaApp.traveller = id -> ClientPlayNetworking.send(new it.trapanimafia.viaggi.Provincia.Vai(id));
-		it.trapanimafia.memoria.client.ProvinciaApp.canLeave = id -> {
-			var me = Minecraft.getInstance().player;
-			return me != null && it.trapanimafia.viaggi.Provincia.canLeave(me.getX(), me.getZ(), id);
-		};
 		ClientPlayNetworking.registerGlobalReceiver(it.trapanimafia.viaggi.Gite.Gita.TYPE, (gita, context) -> context.client().execute(() -> Minecraft.getInstance().gui.setScreen(new GitaScreen(gita.island()))));
 		ClientPlayNetworking.registerGlobalReceiver(Biglietteria.Vista.TYPE, (view, context) -> context.client().execute(() -> Minecraft.getInstance().gui.setScreen(new BiglietteriaScreen(view))));
 		FuniviaAutotest.register();

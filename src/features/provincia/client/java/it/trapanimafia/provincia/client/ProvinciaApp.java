@@ -1,0 +1,479 @@
+package it.trapanimafia.provincia.client;
+
+import it.trapanimafia.TrapaniMafiaMod;
+import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.provincia.Comuni;
+import it.trapanimafia.core.provincia.Comuni.Problema;
+import it.trapanimafia.core.provincia.Mappa;
+import it.trapanimafia.core.provincia.Tempo;
+import it.trapanimafia.memoria.client.MemoriaClient;
+import it.trapanimafia.memoria.client.PagineProvincia;
+import it.trapanimafia.phone.client.PhoneApps;
+import it.trapanimafia.provincia.Amministrazione;
+import it.trapanimafia.provincia.Consorzio;
+import it.trapanimafia.provincia.Elezioni;
+import it.trapanimafia.provincia.ProvinciaServer;
+import it.trapanimafia.provincia.Racconto;
+import it.trapanimafia.provincia.StatoProvincia;
+import it.trapanimafia.provincia.Strade;
+import it.trapanimafia.provincia.Tratte;
+import it.trapanimafia.viaggi.Provincia;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.ConfirmLinkScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.util.FormattedCharSequence;
+
+import java.net.URI;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+/**
+ * «Provincia» (phase 12; phase 20 [PV-1, 7, 10, 12, 39]): the province of Trapani as it is today. The map, coloured by zone or by a problem; the bulletin of the
+ * roads; the Libero Consorzio; and a page for each comune, that begins with today (who lives there, the feast, the problem of the moment, who runs it) and goes
+ * on with what the studies tell of it: history, landscape, work, food, feasts, words, people, and, always last, the documented history of the mafia with the response to it.
+ */
+final class ProvinciaApp implements PhoneApps.App {
+	private static final int INK = 0xFF20242B, GREY = 0xFF6A7480, SOFT = 0xFF4A5260, HEAD = 0xFF3E6B8A, GOOD = 0xFF2E7D4F, BAD = 0xFFA33A2B, GOLD = 0xFF8A6D3B, LINK = 0xFF2F5FA8;
+	private static final String KEY = "trapani_mafia.provincia.";
+
+	private enum Pagina {
+		MAPPA, STRADE, CONSORZIO, COMUNI
+	}
+
+	/** Something one can touch: its box in the content, and what it does. */
+	private record Tocco(int x0, int y0, int x1, int y1, Runnable does) {
+	}
+
+	private static volatile StatoProvincia state;
+	private final List<Tocco> touches = new ArrayList<>();
+	private Pagina page = Pagina.MAPPA;
+	/** What the map is coloured by: null the zones. */
+	private Problema theme;
+	/** The comune whose page is open, or null. */
+	private String open;
+	private boolean council;
+	/** Where the content begins: the boxes are kept from there. */
+	private int left, top;
+	/** Where the map is in the content (left, top, width, height), or null when it is not there. */
+	private int[] mapped;
+
+	static void register() {
+		ClientPlayNetworking.registerGlobalReceiver(ProvinciaServer.Vista.TYPE, (v, context) -> state = StatoProvincia.leggi(v.stato()));
+		PhoneApps.register(new ProvinciaApp());
+	}
+
+	public String id() { return "provincia"; }
+	public Component name() { return Component.translatable("trapani_mafia.phone.app.provincia"); }
+	public int color() { return HEAD; }
+	public String glyph() { return "Prv"; }
+	public int order() { return 89; }
+
+	@Override
+	public void onOpen() {
+		open = null;
+		council = false;
+		page = Pagina.MAPPA;
+		PagineProvincia.all();
+		if (ClientPlayNetworking.canSend(ProvinciaServer.Chiedi.TYPE)) {
+			ClientPlayNetworking.send(new ProvinciaServer.Chiedi());
+		}
+	}
+
+	@Override
+	public boolean back() {
+		if (open == null) {
+			return false;
+		}
+		open = null;
+		council = false;
+		return true;
+	}
+
+	@Override
+	public boolean click(double x, double y) {
+		if (mapped != null && x >= mapped[0] && x < mapped[0] + mapped[2] && y >= mapped[1] && y < mapped[1] + mapped[3]) {
+			Comuni.Profilo c = CartaProvincia.under((x - mapped[0]) * CartaProvincia.W / mapped[2], (y - mapped[1]) * CartaProvincia.H / mapped[3]);
+			if (c != null) {
+				show(c.id());
+			}
+			return true;
+		}
+		for (Tocco t : List.copyOf(touches)) {
+			if (x >= t.x0 && x < t.x1 && y >= t.y0 && y < t.y1) {
+				t.does.run();
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private void touch(int x0, int y0, int x1, int y1, Runnable does) {
+		touches.add(new Tocco(x0 - left, y0 - top, x1 - left, y1 - top, does));
+	}
+
+	private void show(String comune) {
+		open = comune;
+		council = false;
+	}
+
+	@Override
+	public int render(GuiGraphicsExtractor g, Font font, int x, int y, int w, int h, int scroll) {
+		touches.clear();
+		mapped = null;
+		left = x;
+		top = y;
+		StatoProvincia s = state;
+		if (open != null) {
+			return comune(g, font, x, y, w, s, Comuni.of(open)) - top + 4;
+		}
+		// the pages, as wide as their names, on as many rows as they take
+		int at = x;
+		for (Pagina p : Pagina.values()) {
+			Component name = Component.translatable(KEY + "pagina." + p.name().toLowerCase(Locale.ROOT));
+			int wide = font.width(name) + 7;
+			if (at > x && at + wide > x + w) {
+				at = x;
+				y += 15;
+			}
+			g.fill(at, y, at + wide, y + 13, p == page ? HEAD : 0xFFD6DCE2);
+			g.text(font, name, at + 4, y + 3, p == page ? 0xFFFFFFFF : INK, false);
+			touch(at, y, at + wide, y + 13, () -> page = p);
+			at += wide + 2;
+		}
+		y += 17;
+		if (s == null && page != Pagina.COMUNI) {
+			return wrap(g, font, Component.translatable(KEY + "attesa"), x, y, w, GREY) - top + 4;
+		}
+		return switch (page) {
+			case MAPPA -> map(g, font, x, y, w, s);
+			case STRADE -> roads(g, font, x, y, w, s);
+			case CONSORZIO -> assembly(g, font, x, y, w, s);
+			case COMUNI -> list(g, font, x, y, w, s);
+		} - top + 4;
+	}
+
+	private int map(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s) {
+		int mw = w, mh = w * CartaProvincia.H / CartaProvincia.W;
+		CartaProvincia.of(s, theme).draw(g, x, y, mw, mh);
+		int oy = y;
+		// where the player is, and the name of the comune under the mouse of who touches: a touch opens its page
+		var me = Minecraft.getInstance().player;
+		if (me != null) {
+			double[] at = CartaProvincia.at(me.getX(), me.getZ(), false);
+			int px = x + (int) (at[0] * mw / CartaProvincia.W), py = y + (int) (at[1] * mh / CartaProvincia.H);
+			if (px > x && px < x + mw && py > y && py < y + mh) {
+				g.fill(px - 2, py - 2, px + 3, py + 3, 0xFFFFFFFF);
+				g.fill(px - 1, py - 1, px + 2, py + 2, 0xFF1E6FD0);
+			}
+		}
+		mapped = new int[] {x - left, oy - top, mw, mh};
+		y += mh + 3;
+		// what the colours say: the button goes round the problems
+		Component what = theme == null ? Component.translatable(KEY + "tema.zone") : Component.translatable(KEY + "problema." + theme.name().toLowerCase(Locale.ROOT));
+		g.fill(x, y, x + w, y + 13, 0xFFE4E8EC);
+		g.text(font, Component.translatable(KEY + "tema", what), x + 4, y + 3, INK, false);
+		g.text(font, "›", x + w - 9, y + 3, HEAD, false);
+		touch(x, y, x + w, y + 13, () -> theme = theme == null ? Problema.values()[0] : theme.ordinal() + 1 < Problema.values().length ? Problema.values()[theme.ordinal() + 1] : null);
+		y += 16;
+		if (theme != null) {
+			for (int i = 0; i < w; i++) {
+				g.fill(x + i, y, x + i + 1, y + 4, CartaProvincia.indice(15 + 70.0 * i / w));
+			}
+			g.text(font, Component.translatable(KEY + "tema.male"), x, y + 6, GREY, false);
+			Component well = Component.translatable(KEY + "tema.bene");
+			g.text(font, well, x + w - font.width(well), y + 6, GREY, false);
+			y += 18;
+		}
+		y = wrap(g, font, Component.translatable(KEY + "meteo", weather(s.giorno)), x, y, w, SOFT) + 3;
+		y = wrap(g, font, Component.translatable(KEY + "ultime").withStyle(ChatFormatting.BOLD), x, y, w, HEAD);
+		return news(g, font, x, y, w, s, null, 6);
+	}
+
+	private static Component weather(long day) {
+		Tempo.Giorno t = Tempo.di(day);
+		String rain = t.pioggia() == 0 ? "asciutto" : t.pioggia() < 10 ? "pioggia" : t.pioggia() < 30 ? "pioggia_forte" : "temporale";
+		return Component.translatable(KEY + "tempo", Component.translatable(KEY + "vento." + t.vento().name().toLowerCase(Locale.ROOT)), Component.translatable(KEY + "cielo." + rain), t.massima());
+	}
+
+	/** The last facts, of the province or of a comune. */
+	private int news(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s, String comune, int most) {
+		int n = 0;
+		for (StatoProvincia.Fatto f : s.fatti) {
+			if (comune != null && !f.comune().equals(comune)) {
+				continue;
+			}
+			long ago = s.giorno - f.giorno();
+			Component when = ago <= 0 ? Component.translatable(KEY + "oggi") : ago == 1 ? Component.translatable(KEY + "ieri") : Component.translatable(KEY + "giorni_fa", ago);
+			y = wrap(g, font, Component.empty().append(when.copy().withStyle(ChatFormatting.BOLD)).append(" ").append(Racconto.di(f)), x, y, w, INK) + 2;
+			if (++n == most) {
+				break;
+			}
+		}
+		return n == 0 ? wrap(g, font, Component.translatable(KEY + "niente"), x, y, w, GREY) : y;
+	}
+
+	private int roads(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s) {
+		y = wrap(g, font, Component.translatable(KEY + "strade.titolo").withStyle(ChatFormatting.BOLD), x, y, w, HEAD);
+		if (s.chiusure.isEmpty()) {
+			y = wrap(g, font, Component.translatable(KEY + "strade.libere"), x, y, w, GOOD);
+		}
+		for (Strade.Chiusura c : s.chiusure) {
+			Tratte.Tratta t = Tratte.of(c.tratta);
+			int from = y;
+			g.fill(x, y + 1, x + 3, y + 28, c.chiusa ? 0xFFC02B22 : 0xFFF2B21B);
+			y = wrap(g, font, Racconto.tratta(t.strada(), t.da(), t.a()).withStyle(ChatFormatting.BOLD), x + 7, y, w - 7, INK);
+			y = wrap(g, font, Component.translatable(KEY + (c.chiusa ? "strade.chiusa" : "strade.alternata"), Component.translatable(KEY + "causa." + c.causa.name().toLowerCase(Locale.ROOT)), Comuni.of(t.comune()).nome()), x + 7, y, w - 7, c.chiusa ? BAD : GOLD);
+			y = wrap(g, font, Component.translatable(c.rinvii > 0 ? KEY + "strade.fine_rinviata" : KEY + "strade.fine", Racconto.giorni(Math.max(1, c.previsto - s.giorno)), Racconto.volte(c.rinvii)), x + 7, y, w - 7, GREY) + 3;
+			touch(x, from, x + w, y, () -> show(t.comune()));
+		}
+		y += 2;
+		y = wrap(g, font, Component.translatable(KEY + "strade.ritardi").withStyle(ChatFormatting.BOLD), x, y, w, HEAD);
+		Mappa.Albero today = Mappa.get().albero(Comuni.of("trapani"), Strade.chiuse(s));
+		int n = 0;
+		for (Comuni.Profilo c : Comuni.all()) {
+			Strade.Ritardo late = Strade.ritardo(s, c, today);
+			if (late.minuti() >= 2) {
+				y = wrap(g, font, Component.translatable(KEY + "strade.ritardo", c.nome(), late.minuti(), late.colpa() == null ? "" : late.colpa().strada()), x, y, w, INK);
+				n++;
+			}
+		}
+		if (n == 0) {
+			y = wrap(g, font, Component.translatable(KEY + "strade.nessun_ritardo"), x, y, w, GOOD);
+		}
+		y += 3;
+		y = wrap(g, font, Component.translatable(KEY + "strade.peggiori").withStyle(ChatFormatting.BOLD), x, y, w, HEAD);
+		for (String id : s.fondo.entrySet().stream().sorted(java.util.Map.Entry.comparingByValue()).limit(4).map(java.util.Map.Entry::getKey).toList()) {
+			Tratte.Tratta t = Tratte.of(id);
+			y = wrap(g, font, Component.translatable(KEY + "strade.fondo", Racconto.tratta(t.strada(), t.da(), t.a()), s.fondo.get(id)), x, y, w, INK);
+		}
+		return wrap(g, font, Component.translatable(KEY + "strade.nota").withStyle(ChatFormatting.ITALIC), x, y + 3, w, GREY);
+	}
+
+	private int assembly(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s) {
+		Consorzio.Dati d = s.consorzio;
+		y = wrap(g, font, Component.translatable(KEY + "consorzio.titolo").withStyle(ChatFormatting.BOLD), x, y, w, HEAD);
+		Comuni.Profilo c = Comuni.of(d.presidente);
+		if (c != null) {
+			Amministrazione a = Amministrazione.di(c, s.paesi.get(c.id()));
+			y = wrap(g, font, Component.translatable(KEY + "consorzio.presidente." + (a.sindaco().donna() ? "f" : "m"), a.sindaco().intero(), c.nome(), Racconto.quota(d.voti)), x, y, w, INK) + 2;
+			touch(x, y - 22, x + w, y, () -> show(c.id()));
+		}
+		// the twelve seats, in a half circle
+		int cx = x + w / 2, cy = y + 48, n = 0;
+		int[] colours = {0xFF2F6FA8, 0xFFB0763A, 0xFF5B8C4A};
+		for (int l = 0; l < d.seggi.length; l++) {
+			for (int k = 0; k < d.seggi[l]; k++, n++) {
+				double a = Math.PI * (1 - (n + 0.5) / Consorzio.CONSIGLIERI);
+				int sx = cx + (int) Math.round(Math.cos(a) * 58), sy = cy - (int) Math.round(Math.sin(a) * 42);
+				g.fill(sx - 5, sy - 4, sx + 5, sy + 5, colours[l]);
+				g.fill(sx - 4, sy - 5, sx + 4, sy + 6, colours[l]);
+			}
+		}
+		g.centeredText(font, Component.translatable(KEY + "consorzio.seggi", Consorzio.CONSIGLIERI), cx, cy - 10, GREY);
+		y = cy + 10;
+		for (int l = 0; l < d.seggi.length; l++) {
+			g.fill(x, y + 1, x + 7, y + 8, colours[l]);
+			g.text(font, Consorzio.LISTE.get(l) + ": " + d.seggi[l], x + 11, y, INK, false);
+			y += 11;
+		}
+		y += 3;
+		y = wrap(g, font, Component.translatable(KEY + "consorzio.casse").withStyle(ChatFormatting.BOLD), x, y, w, HEAD);
+		for (Consorzio.Voce v : Consorzio.Voce.values()) {
+			int money = d.casse[v.ordinal()];
+			Component name = Component.translatable(KEY + "consorzio.voce." + v.name().toLowerCase(Locale.ROOT));
+			String text = String.format(Locale.ITALY, "%,d.000 €", money);
+			g.text(font, name, x, y, INK, false);
+			g.text(font, text, x + w - font.width(text), y, GREY, false);
+			g.fill(x, y + 10, x + w, y + 13, 0xFFD6DCE2);
+			g.fill(x, y + 10, x + (int) (w * Math.min(1, money / 6_000.0)), y + 13, HEAD);
+			y += 17;
+		}
+		y = wrap(g, font, Component.translatable(KEY + "consorzio.delibere").withStyle(ChatFormatting.BOLD), x, y, w, HEAD);
+		for (Consorzio.Delibera q : d.delibere) {
+			Component what = Racconto.opera(q.voce.name().toLowerCase(Locale.ROOT), q.oggetto, q.comune);
+			y = wrap(g, font, what, x, y, w, INK);
+			y = wrap(g, font, Component.translatable(KEY + (q.passa ? "consorzio.passa" : "consorzio.respinta"), String.format(Locale.ITALY, "%,d.000 €", q.costo), q.si, q.no, q.assenti, Racconto.quota(q.popolazione)), x, y, w, q.passa ? GOOD : BAD) + 3;
+		}
+		y = wrap(g, font, Component.translatable(KEY + "consorzio.prossima", Racconto.giorni(Consorzio.prossima(s, s.giorno + 1) - s.giorno)), x, y, w, GREY);
+		return wrap(g, font, Component.translatable(KEY + "consorzio.nota").withStyle(ChatFormatting.ITALIC), x, y + 2, w, GREY);
+	}
+
+	private int list(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s) {
+		y = wrap(g, font, Component.translatable(KEY + "intro").withStyle(ChatFormatting.ITALIC), x, y, w, SOFT);
+		String zone = "";
+		for (Comuni.Profilo c : Comuni.all().stream().sorted(java.util.Comparator.comparingInt((Comuni.Profilo p) -> ZONE.indexOf(p.zona())).thenComparing(p -> -p.abitanti())).toList()) {
+			if (!c.zona().equals(zone)) {
+				zone = c.zona();
+				y = wrap(g, font, Component.translatable(KEY + "zona." + zone).withStyle(ChatFormatting.BOLD), x, y + 4, w, HEAD);
+			}
+			int from = y;
+			Problema bad = s == null ? null : s.guaio(c.id());
+			g.fill(x, y + 2, x + 4, y + 6, CartaProvincia.zona(zone));
+			String people = String.format(Locale.ITALY, "%,d", c.abitanti());
+			g.text(font, people, x + w - font.width(people), y, GREY, false);
+			y = wrap(g, font, Component.literal(c.nome()), x + 8, y, w - 50, INK);
+			if (bad != null) {
+				y = wrap(g, font, Component.translatable(KEY + "guaio." + bad.name().toLowerCase(Locale.ROOT)), x + 8, y, w - 8, BAD);
+			}
+			y += 1;
+			touch(x, from, x + w, y, () -> show(c.id()));
+		}
+		return y;
+	}
+
+	private static final List<String> ZONE = List.of("citta", "costa_nord", "golfo", "belice", "mazarese", "marsalese", "isole");
+
+	private int comune(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s, Comuni.Profilo c) {
+		boolean english = Minecraft.getInstance().getLanguageManager().getSelected().startsWith("en");
+		PagineProvincia.Comune told = PagineProvincia.of(c.id());
+		int from = y;
+		y = wrap(g, font, Component.translatable(KEY + "indietro").withStyle(ChatFormatting.UNDERLINE), x, y, w, LINK) + 2;
+		touch(x, from, x + w, y, () -> open = null);
+		y = wrap(g, font, Component.literal(c.nome() + (told == null || told.nameScn().equals(told.name()) ? "" : " (" + told.nameScn() + ")")).withStyle(ChatFormatting.BOLD), x, y, w, INK);
+		y = wrap(g, font, Component.translatable(KEY + "testata", String.format(Locale.ITALY, "%,d", c.abitanti()), String.format(Locale.ITALY, "%.0f", c.kmq()), c.quota()), x, y, w, GOLD);
+		long day = s == null ? 0 : s.giorno;
+		int until = Math.floorMod(c.patrono().ciclo() - CityCalendar.cycleDay(day), CityCalendar.CYCLE);
+		Component date = Component.translatable(KEY + "data", c.patrono().giorno(), Component.translatable(KEY + "mese." + c.patrono().mese()));
+		y = wrap(g, font, Component.translatable(until == 0 ? KEY + "patrono_oggi" : KEY + "patrono", c.patrono().nome(), date, Racconto.giorni(until)), x, y, w, until == 0 ? GOOD : SOFT);
+		if (s != null) {
+			y = today(g, font, x, y + 2, w, s, c);
+		}
+		// how to get there, and, from where one leaves, the trip
+		if (told != null) {
+			y = wrap(g, font, Component.translatable(KEY + "viaggio." + told.travel(), told.minutes()), x, y + 2, w, 0xFF3E6B5A);
+			if (s != null && told.travel().equals("bus")) {
+				Strade.Ritardo late = Strade.ritardo(s, c);
+				if (late.minuti() >= 2) {
+					y = wrap(g, font, Component.translatable(KEY + "strade.ritardo", c.nome(), late.minuti(), late.colpa() == null ? "" : late.colpa().strada()), x, y, w, BAD);
+				}
+			}
+			var me = Minecraft.getInstance().player;
+			if (me != null && Provincia.canLeave(me.getX(), me.getZ(), c.id())) {
+				from = y;
+				y = wrap(g, font, Component.translatable(KEY + "parti").withStyle(ChatFormatting.UNDERLINE, ChatFormatting.BOLD), x, y, w, GOOD);
+				touch(x, from, x + w, y, () -> {
+					ClientPlayNetworking.send(new Provincia.Vai(c.id()));
+					Minecraft.getInstance().gui.setScreen(null);
+				});
+			}
+			if (!told.frazioni().isEmpty()) {
+				y = wrap(g, font, Component.translatable(KEY + "frazioni", String.join(", ", told.frazioni())), x, y, w, GREY);
+			}
+			for (String section : PagineProvincia.SECTIONS) {
+				String text = told.text(section, english);
+				if (!text.isEmpty()) {
+					y = wrap(g, font, Component.translatable(KEY + "sezione." + section).withStyle(ChatFormatting.BOLD), x, y + 4, w, section.equals("mafia_antimafia") ? 0xFF6A3B3B : HEAD);
+					y = wrap(g, font, Component.literal(text), x, y, w, INK);
+				}
+			}
+			y += 4;
+			for (MemoriaClient.Source source : told.sources()) {
+				from = y;
+				y = wrap(g, font, Component.translatable("trapani_mafia.memoria.source", source.title()).withStyle(ChatFormatting.UNDERLINE), x, y, w, LINK);
+				touch(x, from, x + w, y, () -> {
+					try {
+						ConfirmLinkScreen.confirmLinkNow(Minecraft.getInstance().gui.screen(), new URI(source.url()), false);
+					} catch (Exception e) {
+						TrapaniMafiaMod.LOGGER.warn("Link non valido: {}", source.url());
+					}
+				});
+			}
+		}
+		return y;
+	}
+
+	/** The comune today: the problems as bars, who runs it, what has happened. */
+	private int today(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s, Comuni.Profilo c) {
+		StatoProvincia.Paese p = s.paesi.get(c.id());
+		Amministrazione a = Amministrazione.di(c, p);
+		for (Problema q : Problema.values()) {
+			if (c.problema(q) == 0 && p.indice(q) > 60) {
+				continue;
+			}
+			g.text(font, Component.translatable(KEY + "problema." + q.name().toLowerCase(Locale.ROOT)), x, y, INK, false);
+			g.fill(x + w - 72, y + 2, x + w, y + 7, 0xFFD6DCE2);
+			g.fill(x + w - 72, y + 2, x + w - 72 + (int) (72 * p.indice(q) / 100), y + 7, CartaProvincia.indice(p.indice(q)));
+			y += 11;
+		}
+		Problema bad = s.guaio(c.id());
+		if (bad != null) {
+			y = wrap(g, font, Component.translatable(KEY + "guaio." + bad.name().toLowerCase(Locale.ROOT)).withStyle(ChatFormatting.BOLD), x, y, w, BAD);
+		}
+		y += 2;
+		String gender = a.sindaco().donna() ? "f" : "m";
+		y = wrap(g, font, Component.translatable(KEY + "sindaco." + gender, a.sindaco().intero(), a.sindaco().eta()).withStyle(ChatFormatting.BOLD), x, y, w, HEAD);
+		y = wrap(g, font, Component.translatable("trapani_mafia.sindaco.stile." + a.stile().name().toLowerCase(Locale.ROOT) + "." + gender), x, y, w, INK);
+		y = wrap(g, font, Component.translatable(KEY + "sindaco.lista", a.liste().get(a.listaSindaco()).nome(), a.maggioranza(), c.consiglieri(), Math.round(p.consenso)), x, y, w, GREY);
+		// the vote: who runs, or how many days are left
+		long next = Elezioni.prossima(c, s.giorno + (p.voto == s.giorno ? 1 : 0));
+		if (p.attesa != Long.MIN_VALUE) {
+			y = wrap(g, font, Component.translatable(KEY + "voto.ballottaggio", Racconto.giorni(p.attesa - s.giorno)), x, y, w, GOLD);
+		} else if (next - s.giorno <= Elezioni.CAMPAGNA) {
+			y = wrap(g, font, Component.translatable(KEY + "voto.campagna", Racconto.giorni(next - s.giorno)).withStyle(ChatFormatting.BOLD), x, y, w, GOLD);
+			for (Elezioni.Candidato k : Elezioni.candidati(c, p)) {
+				g.fill(x, y + 1, x + 4, y + 8, a.liste().get(k.lista()).colore());
+				MutableComponent line = Component.translatable(k.uscente() ? KEY + "voto.uscente" : KEY + "voto.candidato", k.persona().intero(), a.liste().get(k.lista()).nome());
+				y = wrap(g, font, line, x + 8, y, w - 8, INK);
+				y = wrap(g, font, Component.translatable("trapani_mafia.elezioni.slogan." + k.programma().getFirst().name().toLowerCase(Locale.ROOT) + "." + k.persona().eta() % 3).withStyle(ChatFormatting.ITALIC), x + 8, y, w - 8, SOFT);
+			}
+		}
+		int from = y;
+		y = wrap(g, font, Component.translatable(council ? KEY + "consiglio.chiudi" : KEY + "consiglio.apri").withStyle(ChatFormatting.UNDERLINE), x, y, w, LINK);
+		touch(x, from, x + w, y, () -> council = !council);
+		if (council) {
+			y = council(g, font, x, y + 2, w, a);
+		}
+		y = wrap(g, font, Component.translatable(KEY + "oggi_qui").withStyle(ChatFormatting.BOLD), x, y + 2, w, HEAD);
+		return news(g, font, x, y, w, s, c.id(), 3);
+	}
+
+	/** The giunta with what each looks after, the seats of the council, its members. */
+	private int council(GuiGraphicsExtractor g, Font font, int x, int y, int w, Amministrazione a) {
+		for (Amministrazione.Assessore q : a.giunta()) {
+			MutableComponent looks = Component.empty();
+			for (Amministrazione.Delega d : q.deleghe()) {
+				looks.append(looks.getSiblings().isEmpty() ? "" : ", ").append(Component.translatable("trapani_mafia.delega." + d.name().toLowerCase(Locale.ROOT)));
+			}
+			y = wrap(g, font, Component.literal(q.persona().intero() + ": ").append(looks), x, y, w, INK);
+		}
+		y += 3;
+		int size = Math.min(9, w / a.consiglio().size());
+		int k = 0;
+		for (Amministrazione.Consigliere q : a.consiglio()) {
+			g.fill(x + k * size, y, x + k * size + size - 1, y + 8, a.liste().get(q.lista()).colore());
+			k++;
+		}
+		y += 11;
+		int list = -1;
+		MutableComponent names = null;
+		for (Amministrazione.Consigliere q : a.consiglio()) {
+			if (q.lista() != list) {
+				if (names != null) {
+					y = wrap(g, font, names, x + 8, y, w - 8, INK) + 1;
+				}
+				list = q.lista();
+				g.fill(x, y + 1, x + 5, y + 8, a.liste().get(list).colore());
+				names = Component.empty().append(Component.literal(a.liste().get(list).nome()).withStyle(ChatFormatting.BOLD)).append(": ");
+			} else {
+				names.append(", ");
+			}
+			names.append(q.presidente() ? Component.translatable(KEY + "consiglio.presidente", q.persona().intero()) : Component.literal(q.persona().intero()));
+		}
+		y = wrap(g, font, names, x + 8, y, w - 8, INK);
+		return wrap(g, font, Component.translatable(KEY + "consiglio.nota").withStyle(ChatFormatting.ITALIC), x, y + 1, w, GREY);
+	}
+
+	static int wrap(GuiGraphicsExtractor g, Font font, Component text, int x, int y, int w, int color) {
+		for (FormattedCharSequence l : font.split(text, w)) {
+			g.text(font, l, x, y, color, false);
+			y += 10;
+		}
+		return y;
+	}
+}

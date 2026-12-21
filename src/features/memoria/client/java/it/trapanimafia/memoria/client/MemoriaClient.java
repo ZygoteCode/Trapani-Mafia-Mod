@@ -33,7 +33,7 @@ import java.util.List;
 public final class MemoriaClient implements ClientModInitializer {
 	static final String FILE = "memoria/vittime.json";
 
-	record Source(String title, String url) {
+	public record Source(String title, String url) {
 	}
 
 	record Entry(String name, String roleIt, String roleEn, String date, String place, String textIt, String textEn, List<Source> sources,
@@ -154,7 +154,6 @@ public final class MemoriaClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		PhoneApps.register(new MemoriaApp());
 		PhoneApps.register(new StoriaApp());
-		PhoneApps.register(new ProvinciaApp());
 		// the places named after the people of the Memoria, in grey on the phone map
 		PhoneApps.registerMarkers(() -> {
 			List<PhoneApps.Marker> out = new ArrayList<>();

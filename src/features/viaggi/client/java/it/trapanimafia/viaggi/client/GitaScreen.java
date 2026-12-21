@@ -92,7 +92,7 @@ public final class GitaScreen extends Screen {
 		g.fill(left, top, left + W, top + H, PAPER);
 		g.blit(GuiPipeline.TEXTURED, TrapaniIds.id("textures/gui/cartoline/" + island + ".png"), left + 10, top + 10, 0f, 0f, 192, 108, 256, 144, 256, 144, 0xFFFFFFFF);
 		// a comune of the province: its page tells the day (phase 12)
-		var comune = it.trapanimafia.memoria.client.ProvinciaApp.of(island);
+		var comune = it.trapanimafia.memoria.client.PagineProvincia.of(island);
 		boolean english = Minecraft.getInstance().getLanguageManager().getSelected().startsWith("en");
 		Component name = comune != null ? Component.literal(comune.name()) : Component.translatable("trapani_mafia.egadi.isola." + island);
 		Component about = comune != null ? Component.literal(comune.text("lo_sapevi", english)) : Component.translatable("trapani_mafia.egadi.testo." + island);

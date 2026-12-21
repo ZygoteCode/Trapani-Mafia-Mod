@@ -51,12 +51,12 @@ public final class NomiBloccati {
 	}
 
 	/** The text as the hashes were made: small letters, no accents, words of letters only, one space between them. */
-	static String normalise(String text) {
+	public static String normalise(String text) {
 		String plain = Normalizer.normalize(text.toLowerCase(Locale.ROOT), Normalizer.Form.NFD).replaceAll("\\p{M}", "");
 		return plain.replaceAll("[^a-z]+", " ").trim();
 	}
 
-	static String hash(String words) {
+	public static String hash(String words) {
 		try {
 			return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(words.getBytes(StandardCharsets.UTF_8)));
 		} catch (NoSuchAlgorithmException e) {

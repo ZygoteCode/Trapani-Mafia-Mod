@@ -1,0 +1,236 @@
+package it.trapanimafia.provincia;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.provincia.Comuni;
+import it.trapanimafia.core.provincia.Comuni.Problema;
+import it.trapanimafia.core.provincia.Tempo;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.SplittableRandom;
+import java.util.TreeMap;
+
+/**
+ * How the province is today (phase 20 [PV-43]): the twenty-five comuni each with who runs it and how its problems stand, the roads, the Consorzio, and what has
+ * happened in the last days. It lives a day at a time, also where nobody is looking; the phone, the papers and the coaches read it. Saved and sent as text.
+ * Pure: no registry, no game.
+ */
+public final class StatoProvincia {
+	/** A comune as it is today. */
+	public static final class Paese {
+		/** How many times it has voted in the game; at which of them the mayor was first chosen, and which candidate they were; whether it is their second time. */
+		public int mandato, nascita, candidato;
+		public boolean secondo;
+		/** Whether the mayor in office runs at the election under way: only for a second time, and only with some esteem left. */
+		public boolean corre;
+		/** The shares of the lists at the last first round, in thousandths; the ones of the runoff, empty without one; how many voted. */
+		public int[] quote = {}, ballottaggio = {};
+		public int affluenza;
+		/** The day of the last first round, and the day a runoff is waited for. */
+		public long voto = Long.MIN_VALUE, attesa = Long.MIN_VALUE;
+		/** What people think of the mayor, 0 to 100. */
+		public double consenso = 55;
+		/** How each problem stands, in the order of {@link Problema}: 100 no problem at all, 0 the worst. */
+		public double[] indici = {60, 60, 60, 60, 60};
+
+		public double indice(Problema p) {
+			return indici[p.ordinal()];
+		}
+
+		void sposta(Problema p, double by) {
+			indici[p.ordinal()] = Math.clamp(indici[p.ordinal()] + by, 3, 98);
+		}
+	}
+
+	/** Something that happened: the day, where, what, and the words that go in its text. */
+	public record Fatto(long giorno, String comune, String tipo, List<String> dati) {
+	}
+
+	/** For how many days what happened is kept. */
+	public static final int MEMORIA = 14;
+	private static final Gson GSON = new GsonBuilder().disableHtmlEscaping().create();
+
+	/** The last day lived. */
+	public long giorno = Long.MIN_VALUE;
+	public Map<String, Paese> paesi = new LinkedHashMap<>();
+	public List<Strade.Chiusura> chiusure = new ArrayList<>();
+	/** The surface of the provincial stretches, 0 to 100. */
+	public Map<String, Integer> fondo = new TreeMap<>();
+	public Consorzio.Dati consorzio = new Consorzio.Dati();
+	/** The latest first. */
+	public List<Fatto> fatti = new ArrayList<>();
+
+	public StatoProvincia() {
+	}
+
+	/** The province when a world meets it: it has already lived a cycle. */
+	public static StatoProvincia nuovo(long day) {
+		StatoProvincia s = new StatoProvincia();
+		for (Comuni.Profilo c : Comuni.all()) {
+			SplittableRandom rng = Amministrazione.rng(c, 5);
+			Paese p = new Paese();
+			p.candidato = rng.nextInt(Amministrazione.quanteListe(c));
+			p.secondo = rng.nextInt(100) < 35;
+			p.quote = Elezioni.iniziali(c, p.candidato);
+			p.affluenza = 58 + rng.nextInt(9);
+			p.consenso = 42 + rng.nextInt(27);
+			for (Problema q : Problema.values()) {
+				p.indici[q.ordinal()] = Math.clamp(76 - 12 * c.problema(q) + rng.nextInt(-9, 10), 8, 96);
+			}
+			s.paesi.put(c.id(), p);
+		}
+		Strade.inizia(s);
+		s.giorno = day - CityCalendar.CYCLE - 1;
+		s.fino(day);
+		return s;
+	}
+
+	/** Lives until a day, included; at most four cycles at once: who comes back after a year finds the last months. */
+	public void fino(long day) {
+		if (day - giorno > 4L * CityCalendar.CYCLE) {
+			giorno = day - 4L * CityCalendar.CYCLE;
+		}
+		while (giorno < day) {
+			giorno++;
+			avanza(giorno);
+		}
+	}
+
+	void fatto(long day, String comune, String tipo, String... dati) {
+		fatti.addFirst(new Fatto(day, comune, tipo, List.of(dati)));
+	}
+
+	private void avanza(long day) {
+		fatti.removeIf(f -> f.giorno() <= day - MEMORIA);
+		Consorzio.avanza(this, day);
+		Strade.avanza(this, day);
+		SplittableRandom rng = new SplittableRandom(day * 0xBF58476D1CE4E5B9L ^ 0x9A35EL);
+		Tempo.Stagione season = Tempo.stagione(day);
+		Tempo.Giorno w = Tempo.di(day);
+		for (Comuni.Profilo c : Comuni.all()) {
+			Paese p = paesi.get(c.id());
+			Amministrazione.Stile way = Elezioni.candidato(c, p.nascita, p.candidato).stile();
+			double mood = 0, weights = 0;
+			for (Problema q : Problema.values()) {
+				double goal = 76 - 12 * c.problema(q) + Amministrazione.spinta(way, q) * 1.5 + season(q, c, season);
+				if (q == Problema.STRADE) {
+					goal = goal * 0.4 + Strade.fondo(this, c.id()) * 0.6;
+				}
+				p.sposta(q, (goal - p.indice(q)) * 0.05 + rng.nextDouble(-0.8, 0.8));
+				double heavy = 0.4 + c.problema(q);
+				mood += p.indice(q) * heavy;
+				weights += heavy;
+			}
+			if (w.pioggia() >= 10) {
+				p.sposta(Problema.ACQUA, w.pioggia() / 12.0);
+				p.sposta(Problema.INCENDI, 4);
+			}
+			p.consenso = Math.clamp(p.consenso + (mood / weights - 50) * 0.02 - 0.05 + rng.nextDouble(-0.9, 0.9), 8, 92);
+			vota(c, p, day);
+		}
+	}
+
+	/** What the season does to a problem: the drought and the fires of the summer, the crowds of August. */
+	private static double season(Problema q, Comuni.Profilo c, Tempo.Stagione s) {
+		boolean summer = s == Tempo.Stagione.ESTATE;
+		return switch (q) {
+			case ACQUA -> summer ? -7 * c.problema(q) : s == Tempo.Stagione.INVERNO ? 7 : 0;
+			case INCENDI -> summer ? -7 * c.problema(q) : 9;
+			case TURISMO -> summer ? -7 * c.problema(q) : 8;
+			case STRADE -> s == Tempo.Stagione.INVERNO ? -4 : 0;
+			case SPOPOLAMENTO -> summer ? 8 : -2;
+		};
+	}
+
+	private void vota(Comuni.Profilo c, Paese p, long day) {
+		if (Elezioni.prossima(c, day) - day == Elezioni.CAMPAGNA) {
+			p.corre = !p.secondo && p.consenso >= 35;
+			fatto(day, c.id(), "campagna", String.valueOf(Amministrazione.quanteListe(c)));
+		}
+		if (p.attesa == day) {
+			Elezioni.Turno t = Elezioni.secondo(c, p.quote, day);
+			p.ballottaggio = t.quote();
+			p.affluenza = t.affluenza();
+			p.attesa = Long.MIN_VALUE;
+			insedia(c, p, Elezioni.primoArrivato(t.quote()), day, true, t.quote()[Elezioni.primoArrivato(t.quote())]);
+		} else if (Elezioni.prossima(c, day) == day) {
+			Elezioni.Turno t = Elezioni.primo(c, p, day);
+			int first = Elezioni.primoArrivato(t.quote());
+			p.quote = t.quote();
+			p.ballottaggio = new int[0];
+			p.affluenza = t.affluenza();
+			p.voto = day;
+			if (t.quote()[first] >= Elezioni.SOGLIA) {
+				insedia(c, p, first, day, false, t.quote()[first]);
+			} else {
+				p.attesa = Elezioni.ballottaggio(day);
+				int second = first == 0 ? 1 : 0;
+				for (int i = 0; i < t.quote().length; i++) {
+					second = i != first && t.quote()[i] > t.quote()[second] ? i : second;
+				}
+				List<Elezioni.Candidato> run = Elezioni.candidati(c, p);
+				fatto(day, c.id(), "ballottaggio", run.get(first).persona().intero(), String.valueOf(t.quote()[first]), run.get(second).persona().intero(), String.valueOf(t.quote()[second]));
+			}
+		}
+	}
+
+	private void insedia(Comuni.Profilo c, Paese p, int won, long day, boolean runoff, int share) {
+		Elezioni.Candidato k = Elezioni.candidati(c, p).get(won);
+		p.mandato++;
+		if (k.uscente()) {
+			p.secondo = true;
+			p.consenso = Math.min(80, p.consenso + 4);
+		} else {
+			p.nascita = p.mandato;
+			p.candidato = won;
+			p.secondo = false;
+			p.consenso = 60;
+			if (consorzio.presidente.equals(c.id())) {
+				// who presides over the Consorzio is a mayor: another is chosen at the next vote
+				consorzio.eletto = day - (long) Consorzio.OGNI * CityCalendar.CYCLE;
+			}
+		}
+		p.corre = false;
+		fatto(day, c.id(), k.uscente() ? "rieletto" : "eletto", k.persona().intero(), String.valueOf(share), runoff ? "1" : "0", String.valueOf(p.affluenza));
+	}
+
+	/** Whether a comune is in campaign: the week before the first round and the one before the runoff. */
+	public boolean campagna(Comuni.Profilo c, long day) {
+		return paesi.get(c.id()).attesa >= day || Elezioni.prossima(c, day) - day <= Elezioni.CAMPAGNA;
+	}
+
+	/** What weighs most on a comune now: the problem with the lowest index, or null when none is under forty-five. */
+	public Problema guaio(String comune) {
+		Paese p = paesi.get(comune);
+		Problema worst = null;
+		for (Problema q : Problema.values()) {
+			if (p.indice(q) < 45 && (worst == null || p.indice(q) < p.indice(worst))) {
+				worst = q;
+			}
+		}
+		return worst;
+	}
+
+	public String scrivi() {
+		return GSON.toJson(this);
+	}
+
+	/** Reads what {@link #scrivi} wrote; null when it cannot be read or is not of these comuni: then one begins again. */
+	public static StatoProvincia leggi(String text) {
+		try {
+			StatoProvincia s = GSON.fromJson(text, StatoProvincia.class);
+			if (s == null || !s.paesi.keySet().equals(new java.util.LinkedHashSet<>(Comuni.IDS)) || s.giorno == Long.MIN_VALUE) {
+				return null;
+			}
+			s.chiusure.removeIf(c -> Tratte.of(c.tratta) == null);
+			s.fondo.keySet().removeIf(id -> Tratte.of(id) == null);
+			return s;
+		} catch (RuntimeException e) {
+			return null;
+		}
+	}
+}
