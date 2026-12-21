@@ -269,3 +269,11 @@ Sopra le epoche della fase 14, `world/gen/ProfiliQuartiere` (puro) legge `data/t
 
 Prove: `QuartieriArchitetturaTest` (profili letti e plausibili, ogni quartiere con le case della sua epoca, i portici e le verande sui fronti disegnati e sui blocchi veri, un quarto delle case di Villa Rosina in attesa del piano). Pezzi: `tools/gen_quartieri.py` nel MCP di Blockbench. Anteprima: `tools/preview_quartieri.py` (la camera cerca da sola il fronte con più pezzi).
 
+## Gli scivoli degli attraversamenti (v0.11.0, fase 19 [UL-39])
+
+`CityChunkBuilder.ramps()`, dopo i gradini e prima della vernice delle strisce: per ogni attraversamento di `signals/Crossings`, ai due capi delle strisce (lungo la via entro la loro metà lunghezza, di traverso dal bordo della carreggiata a un blocco e mezzo dentro il marciapiede) il cordolo diventa `pavimento_tattile` basso come la carreggiata (`StradaBlock.LOW`) e il marciapiede dietro `pavimento_tattile` intero: la pavimentazione gialla a rilievi del pericolo, quattro per quattro su un blocco (`gen_materiali_textures.pavimento_tattile`). Anteprima: `tools/preview_scivoli.py`.
+
+## Il percorso senza gradini (v0.11.0, fase 19 [UL-39])
+
+`route/StreetGraph.stepFree` è la rete di chi cammina senza le scale (`RoadKind.STEPS`) e con i tratti che salgono più dell'8 per cento chiusi nei due sensi; `route/PercorsoAccessibile` (puro) misura la pendenza sul terreno su almeno otto metri (`slope`, `steep`), conta i tratti di scale di un percorso (`steps`), trova il tratto più ripido lungo le vie (`steepest`, senza i pezzi dalla porta alla via e fino al primo incrocio) e confronta il percorso solito con quello senza gradini (`compare`). Nel telefono il quarto pulsante della Mappa, con la carrozzina, accende e spegne il percorso senza gradini del navigatore (`Navigator.stepFree`). Prove: `PercorsoAccessibileTest` (dove il percorso solito fa le scale ce n'è un altro senza, mai più ripido dell'8 per cento; nella città piana quasi uguale).
+

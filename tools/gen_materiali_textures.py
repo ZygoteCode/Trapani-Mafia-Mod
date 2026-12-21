@@ -852,6 +852,23 @@ def patch(img, rng):
             img.putpixel((x, y), shade(hexc("#3A3A3D"), 1 + rng.uniform(-0.09, 0.09)))
 
 
+def pavimento_tattile():
+    """The tactile paving at the kerb ramps of the crossings (phase 19 [UL-39]): yellow tiles of forty centimetres with the raised domes of the warning
+    pattern, four by four on a block, each lit on its top and shadowed below, the joints of the tiles darker."""
+    rng = random.Random(1986)
+    img = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            c = shade(hexc("#E2B312"), 1 + rng.uniform(-0.05, 0.05))
+            if x % 8 == 0 or y % 8 == 0:
+                c = shade(c, 0.8)  # the joint between two tiles
+            dx, dy = x % 4 - 1.5, y % 4 - 1.5
+            if math.hypot(dx, dy) < 1.3:
+                c = shade(hexc("#F2CC3C"), 1.12 if dx + dy < 0 else 0.9)  # a dome, lit from above on the left
+            img.putpixel((x, y), c)
+    save(img, "pavimento_tattile")
+
+
 def pothole(img, rng):
     """A pothole (phase 19 [UL-20]): the asphalt broken open in an uneven patch, the crumbled edge lighter, the bottom dark with gravel and a little
     water in the deepest part."""
@@ -999,6 +1016,7 @@ if __name__ == "__main__":
     asphalt_with("asfalto_caditoia", gully, 1982)
     asphalt_with("asfalto_rattoppo", patch, 1983)
     asphalt_with("asfalto_buca", pothole, 1984)
+    pavimento_tattile()
     lamiera_rossa()
     lamiera_verde()
     cemento_vista()

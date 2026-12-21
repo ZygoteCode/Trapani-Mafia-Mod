@@ -207,6 +207,7 @@ public final class CityChunkBuilder {
 				villaPalms();
 				geraniums();
 				stepSlabs();
+				ramps();
 				paint();
 			}
 		} finally {
@@ -2106,6 +2107,35 @@ public final class CityChunkBuilder {
 				case RED_STRIPE -> it.trapanimafia.world.Materiali.STRISCIA_BIANCA_ROSSA;
 			};
 			set(p.x(), GROUND + 1, p.z(), block.line(p.alongX(), p.angle(), p.place()));
+		}
+	}
+
+	/**
+	 * The kerb ramps of the zebra crossings (phase 19 [UL-39]): at both ends of the stripes the kerb comes down to the carriageway, laid with the yellow tactile
+	 * paving of the warning, and a strip of it on the pavement behind, so that a wheelchair, a pram, a stick find the way across.
+	 */
+	private void ramps() {
+		for (it.trapanimafia.world.signals.Crossings.Crossing c : it.trapanimafia.world.signals.Crossings.of(data, index)) {
+			if (!it.trapanimafia.world.signals.Crossings.touches(c, x0 - 2, z0 - 2, x0 + 17, z0 + 17)) {
+				continue;
+			}
+			for (int x = x0; x <= x0 + 15; x++) {
+				for (int z = z0; z <= z0 + 15; z++) {
+					double px = x + 0.5 - c.x(), pz = z + 0.5 - c.z();
+					double along = px * c.axisX() + pz * c.axisZ(), lateral = Math.abs(-px * c.axisZ() + pz * c.axisX());
+					if (Math.abs(along) > it.trapanimafia.world.signals.Crossings.HALF_LENGTH || lateral < c.halfWidth() - 0.5 || lateral > c.halfWidth() + 1.7) {
+						continue;
+					}
+					BlockState ground = get(x, GROUND, z);
+					boolean kerb = ground.is(it.trapanimafia.world.Materiali.CORDOLO);
+					boolean pavement = ground.is(it.trapanimafia.world.Materiali.MARCIAPIEDE) || ground.is(it.trapanimafia.world.Materiali.LASTRE_GRIGIE)
+							|| ground.is(it.trapanimafia.world.Materiali.BASOLE) || ground.is(it.trapanimafia.world.Materiali.BASOLE_DIAGONALE);
+					if ((kerb || pavement && !it.trapanimafia.world.StradaBlock.low(ground)) && get(x, GROUND + 1, z).isAir()) {
+						set(x, GROUND, z, it.trapanimafia.world.StradaBlock.at(it.trapanimafia.world.Materiali.PAVIMENTO_TATTILE.defaultBlockState(),
+								kerb ? it.trapanimafia.world.StradaBlock.LOW : it.trapanimafia.world.StradaBlock.WHOLE));
+					}
+				}
+			}
 		}
 	}
 

@@ -78,6 +78,21 @@ public final class Navigator {
 		ASKING.add(goal);
 	}
 
+	/** Whether the way on foot is worked out without steps nor steep slopes (phase 19 [UL-39]). */
+	private static boolean stepFree;
+
+	public static boolean stepFree() {
+		return stepFree;
+	}
+
+	/** On or off: the way is worked out again. */
+	public static void stepFree(boolean on) {
+		if (stepFree != on) {
+			stepFree = on;
+			walk = null;
+		}
+	}
+
 	/** Who knows whether the player is driving. */
 	public static void driving(BooleanSupplier who) {
 		driving = who;
@@ -194,7 +209,7 @@ public final class Navigator {
 	private static void work(Minecraft mc, CityRepository.Loaded city, Goal goal, boolean car, double x, double z) {
 		asked = true;
 		CompletableFuture.supplyAsync(() -> {
-			StreetGraph graph = car ? StreetGraph.driving(city.data(), city.index()) : StreetGraph.of(city.data(), city.index());
+			StreetGraph graph = car ? StreetGraph.driving(city.data(), city.index()) : stepFree ? StreetGraph.stepFree(city.data(), city.index()) : StreetGraph.of(city.data(), city.index());
 			StreetGraph.Path path = graph.walk(x, z, goal.x + 0.5, goal.z + 0.5);
 			if (path == null || path.size() < 2) {
 				return null;

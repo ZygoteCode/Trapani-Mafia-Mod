@@ -151,11 +151,19 @@ final class MapApp implements PhoneApps.App {
 		if (dragged) {
 			return;
 		}
-		if (x >= w - BUTTON - 3 && y >= 3 && y < 3 + 3 * (BUTTON + 3)) {
+		if (x >= w - BUTTON - 3 && y >= 3 && y < 3 + 4 * (BUTTON + 3)) {
 			switch ((int) ((y - 3) / (BUTTON + 3))) {
 				case 0 -> nearer(-1, 0, 0);
 				case 1 -> nearer(1, 0, 0);
-				default -> follow = true;
+				case 2 -> follow = true;
+				default -> {
+					// the way without steps (phase 19 [UL-39])
+					it.trapanimafia.world.client.Navigator.stepFree(!it.trapanimafia.world.client.Navigator.stepFree());
+					if (Minecraft.getInstance().player != null) {
+						Minecraft.getInstance().player.sendOverlayMessage(Component.translatable(it.trapanimafia.world.client.Navigator.stepFree()
+								? "trapani_mafia.mappa.senza_gradini" : "trapani_mafia.mappa.con_gradini"));
+					}
+				}
 			}
 			return;
 		}
@@ -226,9 +234,9 @@ final class MapApp implements PhoneApps.App {
 		paint(mc, city, font, there);
 		picture.draw(g, x, y, w, h);
 		write(g, font, x, y);
-		// nearer, farther, back on oneself
+		// nearer, farther, back on oneself, the way without steps
 		int bx = x + w - BUTTON - 3;
-		for (int k = 0; k < 3; k++) {
+		for (int k = 0; k < 4; k++) {
 			int by = y + 3 + k * (BUTTON + 3);
 			g.fill(bx, by, bx + BUTTON, by + BUTTON, 0xE0FFFFFF);
 			g.outline(bx, by, BUTTON, BUTTON, 0x60202428);
@@ -237,9 +245,17 @@ final class MapApp implements PhoneApps.App {
 				if (k == 0) {
 					g.fill(bx + 7, by + 4, bx + 9, by + 12, Places.INK);
 				}
-			} else {
+			} else if (k == 2) {
 				g.fill(bx + 6, by + 6, bx + 10, by + 10, follow ? 0xFFE53935 : Places.INK);
 				g.outline(bx + 4, by + 4, 8, 8, follow ? 0xFFE53935 : Places.INK);
+			} else {
+				// a wheelchair, drawn in pixels: the head, the back and the seat, the big wheel
+				int ink = it.trapanimafia.world.client.Navigator.stepFree() ? 0xFF1565C0 : Places.INK;
+				g.fill(bx + 6, by + 2, bx + 8, by + 4, ink);
+				g.fill(bx + 6, by + 5, bx + 8, by + 9, ink);
+				g.fill(bx + 6, by + 8, bx + 12, by + 10, ink);
+				g.fill(bx + 11, by + 10, bx + 13, by + 13, ink);
+				g.outline(bx + 3, by + 8, 7, 7, ink);
 			}
 		}
 		scale(g, font, x, y);

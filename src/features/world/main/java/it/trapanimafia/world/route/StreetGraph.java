@@ -58,11 +58,13 @@ public final class StreetGraph {
 	private record Hit(int road, int a, int b, double x, double z, double off, boolean oneWay) {
 	}
 
-	private static volatile StreetGraph walking, driving;
+	private static volatile StreetGraph walking, driving, stepFree;
 
 	private final CityData data;
 	private final CityIndex index;
 	private final boolean drive;
+	/** The network without steps nor slopes steeper than eight in a hundred (phase 19 [UL-39]): for a wheelchair, a pram, a walking frame. */
+	private final boolean level;
 	/** The least a metre costs: what the straight line to the goal is worth. */
 	private final double least;
 	private final double[] xs, zs;
@@ -82,7 +84,7 @@ public final class StreetGraph {
 			synchronized (StreetGraph.class) {
 				g = walking;
 				if (g == null || g.data != data) {
-					walking = g = new StreetGraph(data, index, false);
+					walking = g = new StreetGraph(data, index, false, false);
 				}
 			}
 		}
@@ -96,17 +98,32 @@ public final class StreetGraph {
 			synchronized (StreetGraph.class) {
 				g = driving;
 				if (g == null || g.data != data) {
-					driving = g = new StreetGraph(data, index, true);
+					driving = g = new StreetGraph(data, index, true, false);
 				}
 			}
 		}
 		return g;
 	}
 
-	private StreetGraph(CityData data, CityIndex index, boolean drive) {
+	/** The network for who cannot take steps (phase 19 [UL-39]): no steps, no slope over eight in a hundred. */
+	public static StreetGraph stepFree(CityData data, CityIndex index) {
+		StreetGraph g = stepFree;
+		if (g == null || g.data != data) {
+			synchronized (StreetGraph.class) {
+				g = stepFree;
+				if (g == null || g.data != data) {
+					stepFree = g = new StreetGraph(data, index, false, true);
+				}
+			}
+		}
+		return g;
+	}
+
+	private StreetGraph(CityData data, CityIndex index, boolean drive, boolean level) {
 		this.data = data;
 		this.index = index;
 		this.drive = drive;
+		this.level = level;
 		least = drive ? 0.55 : 1;
 		List<double[]> points = new ArrayList<>();
 		List<int[]> edges = new ArrayList<>();
@@ -116,7 +133,7 @@ public final class StreetGraph {
 		nodesOf = new int[roads.size()][];
 		for (int r = 0; r < roads.size(); r++) {
 			Road road = roads.get(r);
-			if (drive ? !RouteFinder.drivable(road) : !walkable(road)) {
+			if (drive ? !RouteFinder.drivable(road) : !walkable(road) || level && road.kind() == it.trapanimafia.world.city.CityEnums.RoadKind.STEPS) {
 				continue;
 			}
 			boolean oneWay = drive && road.hasFlag(CityEnums.FLAG_ONEWAY);
@@ -165,6 +182,16 @@ public final class StreetGraph {
 				to[k] = edge[1 - side];
 				way[k] = edge[2];
 				cost[k] = side == 1 && edge[3] == 1 ? Float.POSITIVE_INFINITY : costs.get(e); // against a one-way street nobody goes
+			}
+		}
+		// without steps: the legs that climb more than eight in a hundred are closed, both ways
+		if (level) {
+			for (int i = 0; i < n; i++) {
+				for (int k = first[i]; k < first[i + 1]; k++) {
+					if (PercorsoAccessibile.steep(xs[i], zs[i], xs[to[k]], zs[to[k]])) {
+						cost[k] = Float.POSITIVE_INFINITY;
+					}
+				}
 			}
 		}
 		main = networks(n);
