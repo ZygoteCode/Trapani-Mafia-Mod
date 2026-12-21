@@ -20,9 +20,9 @@ import java.util.Map;
  * Vehicles that stand somewhere for some hours: on the days of the cruise ship the coaches of the trips to Segesta and to Erice and a rank of taxis on the quay. They
  * come into being and go while nobody is near enough to see it, and are never saved.
  */
-final class Soste {
+public final class Soste {
 	/** One of them: what it is, where, what is written on it, from when to when. */
-	record Sosta(VehicleType kind, int colour, double x, double z, float yaw, boolean taxi, String sign, double from, double to) {
+	public record Sosta(VehicleType kind, int colour, double x, double z, float yaw, boolean taxi, String sign, double from, double to) {
 	}
 
 	private static final double SEEN = 150, GONE = 190, NEAR = 34;
@@ -30,7 +30,14 @@ final class Soste {
 	private static Object of;
 	private static List<Sosta> quay = List.of();
 
+	private static final List<java.util.function.LongFunction<List<Sosta>>> OTHERS = new java.util.concurrent.CopyOnWriteArrayList<>();
+
 	private Soste() {
+	}
+
+	/** Who else has vehicles that stand somewhere on a day: the tankers of the towns (phase 20 [PV-14]). The same things for the same day. */
+	public static void register(java.util.function.LongFunction<List<Sosta>> others) {
+		OTHERS.add(others);
 	}
 
 	static void clear() {
@@ -105,6 +112,7 @@ final class Soste {
 		boolean cruise = DailyEvents.of(day) == DailyEvents.Event.CROCIERA;
 		List<Sosta> today = new ArrayList<>(cruise ? quay() : List.of());
 		today.addAll(terminal(day));
+		OTHERS.forEach(o -> today.addAll(o.apply(day)));
 		for (Iterator<Map.Entry<Sosta, VehicleEntity>> it = STANDING.entrySet().iterator(); it.hasNext(); ) {
 			Map.Entry<Sosta, VehicleEntity> e = it.next();
 			Sosta s = e.getKey();

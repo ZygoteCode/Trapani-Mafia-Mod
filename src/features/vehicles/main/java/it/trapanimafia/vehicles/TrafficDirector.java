@@ -435,7 +435,7 @@ public final class TrafficDirector {
 			case MOTORINO -> 0.32f;
 			case MOTOCARRO -> 0.24f;
 			case AUTOBUS, MINIBUS, CORRIERA -> 0.26f;
-			case CAMION -> 0.24f;
+			case CAMION, CISTERNA -> 0.24f;
 			case BICI, MONOPATTINO -> 0.2f;
 			case TRATTORE -> 0.19f;
 		};
@@ -450,7 +450,7 @@ public final class TrafficDirector {
 				case TERTIARY -> 0.5f;
 				default -> 0.36f;
 			};
-			cruise = Math.max(cruise, Math.min(road, kind == VehicleType.UTILITARIA ? 1.05f : kind == VehicleType.CAMION ? 0.72f : kind == VehicleType.MOTORINO ? 0.44f : 0.32f));
+			cruise = Math.max(cruise, Math.min(road, kind == VehicleType.UTILITARIA ? 1.05f : kind == VehicleType.CAMION || kind == VehicleType.CISTERNA ? 0.72f : kind == VehicleType.MOTORINO ? 0.44f : 0.32f));
 		}
 		if (!open && (r.kind() == RoadKind.RESIDENTIAL || r.kind() == RoadKind.LIVING_STREET || r.kind() == RoadKind.UNCLASSIFIED)) {
 			cruise *= streets;

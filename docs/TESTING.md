@@ -77,6 +77,8 @@
 | `GrandeViaTest` | il navigatore da Trapani a ogni comune: la via arriva, i passi sono in ordine, intorno a un tratto chiuso; la guida trova paesi e frazioni |
 | `GreggiTest` | i pascoli sono sull'erba e la strada tra i due è libera; gli orari del gregge; `TRAPANI_GREGGE` lo scrive per le anteprime |
 | `ChiusureInStradaTest` | tutte le 256 tratte hanno un posto vero per frana, acqua, cedimento e lavori; quello che ci si mette trova il suo spazio nei chunk veri; chi arriva in auto da tutti e due i lati trova chiuso, rosso o l'altra metà |
+| `AcquedottoTest` | l'invaso nelle stagioni di 28 cicli, i turni e le autobotti paese per paese, i tubi rotti, la telefonata che li accorcia |
+| `AcquaInPaeseTest` | in tutti i 24 comuni un posto piano per l'autobotte e una via per il tubo rotto, con l'acqua, le transenne e lo scavo sul terreno vero |
 | `AllerteTest` | quante allerte gialle, arancioni e rosse in 200 cicli, le scuole chiuse, le ore della pioggia, la pioggia messa a mano |
 | `MaltempoTest` | le vie che si allagano a Trapani, Mazara, Marsala e Castellammare con l'acqua, le transenne e i sacchi accanto alle porte; le buche delle provinciali consumate, che spariscono dopo i lavori |
 | `PortiTest` | in ogni porto le barche stanno sull'acqua, lungo la banchina, nessuna sopra un'altra; `TRAPANI_PORTI` le scrive per le anteprime |

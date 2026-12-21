@@ -44,17 +44,29 @@ public final class FontanellaBlock extends ArredoBlock {
 		builder.add(TURNI);
 	}
 
+	/** Whether the fountains of a place are dry now, because its town has the water by turns (phase 20 [PV-14]); both sides. */
+	@FunctionalInterface
+	public interface Secca {
+		boolean at(double x, double z, long clock);
+	}
+
+	public static volatile Secca secca = (x, z, clock) -> false;
+
 	/** Whether there is water on a day. */
 	public static boolean flows(BlockState state, long day) {
 		return !state.getValue(TURNI) || Math.floorMod(day, 2L) == 0;
+	}
+
+	private static boolean flows(BlockState state, Level level, BlockPos pos) {
+		return flows(state, day(level)) && !secca.at(pos.getX(), pos.getZ(), level.getOverworldClockTime());
 	}
 
 	private static long day(Level level) {
 		return it.trapanimafia.core.CityCalendar.day(level.getOverworldClockTime());
 	}
 
-	private static boolean dry(BlockState state, Level level, Player player) {
-		if (flows(state, day(level))) {
+	private static boolean dry(BlockState state, Level level, BlockPos pos, Player player) {
+		if (flows(state, level, pos)) {
 			return false;
 		}
 		if (player instanceof ServerPlayer reader) {
@@ -73,7 +85,7 @@ public final class FontanellaBlock extends ArredoBlock {
 		if (!bottle && !stack.is(Items.BUCKET)) {
 			return super.useItemOn(stack, state, level, pos, player, hand, hit);
 		}
-		if (!dry(state, level, player) && !level.isClientSide()) {
+		if (!dry(state, level, pos, player) && !level.isClientSide()) {
 			ItemStack full = bottle ? PotionContents.createItemStack(Items.POTION, Potions.WATER) : new ItemStack(Items.WATER_BUCKET);
 			player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, full));
 			run(level, pos, bottle ? SoundEvents.BOTTLE_FILL : SoundEvents.BUCKET_FILL);
@@ -83,7 +95,7 @@ public final class FontanellaBlock extends ArredoBlock {
 
 	@Override
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-		if (!dry(state, level, player) && player instanceof ServerPlayer drinker) {
+		if (!dry(state, level, pos, player) && player instanceof ServerPlayer drinker) {
 			run(level, pos, SoundEvents.GENERIC_DRINK.value());
 			drinker.clearFire();
 			drinker.sendOverlayMessage(Component.translatable("trapani_mafia.fontanella.drink"));
@@ -94,7 +106,7 @@ public final class FontanellaBlock extends ArredoBlock {
 	/** The tap that never shuts well. */
 	@Override
 	public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-		if (random.nextInt(3) == 0 && flows(state, day(level))) {
+		if (random.nextInt(3) == 0 && flows(state, level, pos)) {
 			Direction facing = state.getValue(FACING);
 			double[] at = FontanaBlock.turned(facing, 0.5, 3.6 / 16);
 			level.addParticle(ParticleTypes.FALLING_WATER, pos.getX() + at[0], pos.getY() + 9.6 / 16, pos.getZ() + at[1], 0, 0, 0);

@@ -66,6 +66,8 @@ public final class StatoProvincia {
 	/** The surface of the provincial stretches, 0 to 100. */
 	public Map<String, Integer> fondo = new TreeMap<>();
 	public Consorzio.Dati consorzio = new Consorzio.Dati();
+	/** The water: the reservoir, the wells, the plants, the turns and the burst mains. */
+	public Acquedotto.Dati acqua = new Acquedotto.Dati();
 	/** The railway by Milo. */
 	public Milo.Dati milo = new Milo.Dati();
 	/** For how many days the shops of the islands still have goods. */
@@ -121,6 +123,7 @@ public final class StatoProvincia {
 		Mari.avanza(this, day);
 		Opere.avanza(this, day);
 		Sedute.avanza(this, day);
+		Acquedotto.avanza(this, day);
 		SplittableRandom rng = new SplittableRandom(day * 0xBF58476D1CE4E5B9L ^ 0x9A35EL);
 		Tempo.Stagione season = Tempo.stagione(day);
 		Tempo.Giorno w = Tempo.di(day);
@@ -133,13 +136,16 @@ public final class StatoProvincia {
 				if (q == Problema.STRADE) {
 					goal = goal * 0.4 + Strade.fondo(this, c.id()) * 0.6;
 				}
-				p.sposta(q, (goal - p.indice(q)) * 0.05 + rng.nextDouble(-0.8, 0.8));
+				if (q == Problema.ACQUA) {
+					// what reaches the taps, and what who governs does about it
+					goal = acqua.pressione.get(c.id()) + Amministrazione.spinta(way, q) * 0.8;
+				}
+				p.sposta(q, (goal - p.indice(q)) * (q == Problema.ACQUA ? 0.3 : 0.05) + rng.nextDouble(-0.8, 0.8));
 				double heavy = 0.4 + c.problema(q);
 				mood += p.indice(q) * heavy;
 				weights += heavy;
 			}
 			if (w.pioggia() >= 10) {
-				p.sposta(Problema.ACQUA, w.pioggia() / 12.0);
 				p.sposta(Problema.INCENDI, 4);
 			}
 			p.consenso = Math.clamp(p.consenso + (mood / weights - 50) * 0.02 - 0.05 + rng.nextDouble(-0.9, 0.9), 8, 92);
@@ -151,7 +157,7 @@ public final class StatoProvincia {
 	private static double season(Problema q, Comuni.Profilo c, Tempo.Stagione s) {
 		boolean summer = s == Tempo.Stagione.ESTATE;
 		return switch (q) {
-			case ACQUA -> summer ? -7 * c.problema(q) : s == Tempo.Stagione.INVERNO ? 7 : 0;
+			case ACQUA -> 0; // the reservoir says it (Acquedotto)
 			case INCENDI -> summer ? -7 * c.problema(q) : 9;
 			case TURISMO -> summer ? -7 * c.problema(q) : 8;
 			case STRADE -> s == Tempo.Stagione.INVERNO ? -4 : 0;

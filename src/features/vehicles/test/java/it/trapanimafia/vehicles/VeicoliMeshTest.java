@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class VeicoliMeshTest {
 	private static final Path CLIENT = Path.of("src/features/vehicles/client");
 	private static final Path TEXTURES = CLIENT.resolve("resources/assets/trapani_mafia/textures/entity/veicolo");
-	private static final Map<VehicleType, List<String>> PARTS = Map.of(VehicleType.MOTORINO, List.of("front_wheel", "rear_wheel", "driver"),
+	private static final Map<VehicleType, List<String>> PARTS = new java.util.HashMap<>(Map.of(VehicleType.MOTORINO, List.of("front_wheel", "rear_wheel", "driver"),
 			VehicleType.UTILITARIA, List.of("wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr", "driver", "cabin", "vetri", "taxi_sign"),
 			VehicleType.MOTOCARRO, List.of("front_wheel", "wheel_rl", "wheel_rr", "driver", "venditore", "cabin", "vetri", "load", "ombrellone"),
 			VehicleType.AUTOBUS, List.of("wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr", "driver", "hull", "vetri"),
@@ -26,7 +26,11 @@ class VeicoliMeshTest {
 			VehicleType.MONOPATTINO, List.of("front_wheel", "rear_wheel", "driver", "piantone"),
 			VehicleType.CAMION, List.of("wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr", "wheel_rl2", "wheel_rr2", "driver"),
 			VehicleType.CORRIERA, List.of("wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr", "driver", "hull", "vetri"),
-			VehicleType.TRATTORE, List.of("wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr", "driver", "rimorchio"));
+			VehicleType.TRATTORE, List.of("wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr", "driver", "rimorchio")));
+
+	static {
+		PARTS.put(VehicleType.CISTERNA, List.of("wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr", "wheel_rl2", "wheel_rr2", "driver"));
+	}
 
 	private static int count(BufferedImage image, boolean glass) {
 		int n = 0;

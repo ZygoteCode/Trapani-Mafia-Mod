@@ -220,6 +220,19 @@ public final class Acqua implements DialogueOptions.Provider {
 		}
 	}
 
+	/** Whether the mains gives water at a place out of the city at a moment, or null where the city's own turns hold (phase 20 [PV-14]). */
+	@FunctionalInterface
+	public interface Fuori {
+		Boolean at(double x, double z, long day, double hour);
+	}
+
+	public static volatile Fuori fuori = (x, z, day, hour) -> null;
+
+	/** Whether these are days of turns in the city. */
+	public static boolean crisi(long day) {
+		return TurniIdrici.fase(day) == TurniIdrici.Fase.TURNI;
+	}
+
 	/**
 	 * Whether the tap at a place gives water for a player now, taking what it gives from the tank of the family home when it is there: else it coughs air
 	 * (the whistle in the pipes) and says when the water comes back. For usi, which opens the taps of the homes.
@@ -228,12 +241,13 @@ public final class Acqua implements DialogueOptions.Provider {
 		long clock = city.getOverworldClockTime(), day = CityCalendar.day(clock);
 		double hour = CityCalendar.hour(clock);
 		String q = Rifiuti.quarter(pos.getX(), pos.getZ());
-		boolean mains = TurniIdrici.acqua(q, day, hour);
+		Boolean town = fuori.at(pos.getX(), pos.getZ(), day, hour);
+		boolean mains = town != null ? town : TurniIdrici.acqua(q, day, hour);
 		Resident mother = mother(p);
 		if (mains) {
 			return true;
 		}
-		if (mother != null && Math.abs(mother.home().doorX() - pos.getX()) <= 12 && Math.abs(mother.home().doorZ() - pos.getZ()) <= 12) {
+		if (town == null && mother != null && Math.abs(mother.home().doorX() - pos.getX()) <= 12 && Math.abs(mother.home().doorZ() - pos.getZ()) <= 12) {
 			// at home the tank gives what the mains does not, while it has some
 			Data d = data(city);
 			long door = BlockPos.asLong(mother.home().doorX(), 0, mother.home().doorZ());
@@ -247,7 +261,7 @@ public final class Acqua implements DialogueOptions.Provider {
 			}
 		}
 		city.playSound(null, pos, CivicFeature.FISCHIO_TUBI, SoundSource.BLOCKS, 0.8f, 1.0f);
-		p.sendOverlayMessage(Component.translatable("trapani_mafia.acqua.secco", (int) TurniIdrici.FROM).withStyle(ChatFormatting.GRAY));
+		p.sendOverlayMessage((town == null ? Component.translatable("trapani_mafia.acqua.secco", (int) TurniIdrici.FROM) : Component.translatable("trapani_mafia.acqua.secco_paese")).withStyle(ChatFormatting.GRAY));
 		return false;
 	}
 

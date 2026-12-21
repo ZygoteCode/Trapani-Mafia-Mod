@@ -135,6 +135,8 @@ Il traffico va su tutta la provincia: velocità per tipo di strada e per curva, 
 
 Dove una strada della provincia è chiusa le auto fanno inversione prima delle transenne; dove si passa uno alla volta aspettano il verde e vanno sull'altra metà (`TrafficDirector.ostacoli`, dato da `provincia/ChiusureInStrada`). Sulle strade piene di buche vanno a tre quarti della velocità, nell'acqua a un terzo (`TrafficDirector.passo`), con l'onda e gli schizzi.
 
+**La cisterna** (`VehicleType.CISTERNA`, `tools/gen_veicoli.py`, fase 20 [PV-14]): autocarro con serbatoio tondo, passerella, scaletta e valvola, in quattro livree (Protezione civile, vino e mosto, olio di oliva, acqua potabile). La prima sta nelle piazze dei paesi senz'acqua (`Soste.register`, per chi ha mezzi che sostano a ore) o la guida il giocatore (`provincia/GiroAutobotte`); non si compra.
+
 ## Il casco (v0.11.0, fase 16)
 
 Chi va in motorino o in motocarro senza niente in testa (va bene qualsiasi casco o elmo) e passa entro sedici blocchi da un poliziotto, un carabiniere o un vigile riceve la prima volta un avviso a voce, poi la multa di € 83 (articolo 171 del codice della strada), al massimo una volta al giorno (`vehicles/Casco`). In auto e in autobus il casco non serve.

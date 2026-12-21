@@ -10,11 +10,13 @@ import it.trapanimafia.core.provincia.Mappa;
 import it.trapanimafia.memoria.client.MemoriaClient;
 import it.trapanimafia.memoria.client.PagineProvincia;
 import it.trapanimafia.phone.client.PhoneApps;
+import it.trapanimafia.provincia.Acquedotto;
 import it.trapanimafia.provincia.AllerteMeteo;
 import it.trapanimafia.provincia.Amministrazione;
 import it.trapanimafia.provincia.Bollettino;
 import it.trapanimafia.provincia.Consorzio;
 import it.trapanimafia.provincia.Elezioni;
+import it.trapanimafia.provincia.GiroAutobotte;
 import it.trapanimafia.provincia.ProvinciaServer;
 import it.trapanimafia.provincia.Racconto;
 import it.trapanimafia.provincia.StatoProvincia;
@@ -221,9 +223,57 @@ final class ProvinciaApp implements PhoneApps.App {
 			g.text(font, well, x + w - font.width(well), y + 6, GREY, false);
 			y += 18;
 		}
+		if (theme == Problema.ACQUA) {
+			y = sources(g, font, x, y, w, s);
+		}
 		y = wrap(g, font, Component.translatable(KEY + "meteo", Racconto.SCHERMO.tempo(s.giorno)), x, y, w, SOFT) + 3;
 		y = wrap(g, font, Component.translatable(KEY + "ultime").withStyle(ChatFormatting.BOLD), x, y, w, HEAD);
 		return news(g, font, x, y, w, s, null, 6);
+	}
+
+	/** How full the reservoir and the wells are, whether the plant works, who has the water by turns. */
+	private int sources(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s) {
+		String key = "trapani_mafia.acqua_paese.";
+		for (var e : List.of(java.util.Map.entry("invaso", s.acqua.invaso), java.util.Map.entry("falda", s.acqua.falda))) {
+			g.text(font, Component.translatable(key + e.getKey()), x, y, INK, false);
+			Component much = Component.literal(Math.round(e.getValue() * 100) + "%");
+			g.text(font, much, x + w - font.width(much), y, INK, false);
+			g.fill(x, y + 10, x + w, y + 15, 0xFFD6DCE2);
+			g.fill(x, y + 10, x + (int) (w * e.getValue()), y + 15, 0xFF3E8FB8);
+			y += 19;
+		}
+		y = wrap(g, font, Component.translatable(key + (s.acqua.fermo > 0 ? "dissalatore_fermo" : "dissalatore_va"), Racconto.SCHERMO.giorni(Math.max(1, s.acqua.fermo))), x, y, w, s.acqua.fermo > 0 ? BAD : GOOD);
+		String towns = String.join(", ", s.acqua.turni.keySet().stream().map(c -> Comuni.of(c).nome()).sorted().toList());
+		return wrap(g, font, towns.isEmpty() ? Component.translatable(key + "nessun_turno") : Component.translatable(key + "chi_a_turni", towns), x, y, w, towns.isEmpty() ? GOOD : GOLD) + 4;
+	}
+
+	/** The water of a comune today: by turns or not, the tanker, a burst main; and, when nobody drives the tanker there, the offer to do it. */
+	private int water(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s, Comuni.Profilo c) {
+		String key = "trapani_mafia.acqua_paese.";
+		var level = Minecraft.getInstance().level;
+		double hour = level == null ? 0 : CityCalendar.hour(level.getOverworldClockTime());
+		if (s.acqua.guasti.containsKey(c.id())) {
+			y = wrap(g, font, Component.translatable(key + "guasto"), x, y, w, BAD);
+		}
+		if (!Acquedotto.aTurni(s, c.id())) {
+			return y;
+		}
+		boolean dry = Acquedotto.secco(s, c.id(), s.giorno);
+		y = wrap(g, font, Component.translatable(key + "turni_da", Racconto.SCHERMO.giorni(Math.max(1, s.giorno - s.acqua.turni.get(c.id())))).withStyle(ChatFormatting.BOLD), x, y, w, GOLD);
+		y = wrap(g, font, Component.translatable(key + (dry ? "oggi_no" : "oggi_si")), x, y, w, dry ? BAD : GOOD);
+		if (Acquedotto.autobotte(s, c.id(), s.giorno)) {
+			y = wrap(g, font, Component.translatable(key + "autobotte"), x, y, w, SOFT);
+		} else if (GiroAutobotte.serve(s, c.id(), s.giorno, hour)) {
+			int from = y + 1;
+			g.fill(x, from, x + 2, from + 20, HEAD);
+			y = wrap(g, font, Component.translatable(key + "porta").withStyle(ChatFormatting.UNDERLINE, ChatFormatting.BOLD), x + 6, from, w - 6, LINK);
+			y = wrap(g, font, Component.translatable(key + "porta_come"), x + 6, y, w - 6, SOFT);
+			touch(x, from, x + w, y, () -> {
+				ClientPlayNetworking.send(new GiroAutobotte.Prendi(c.id()));
+				Minecraft.getInstance().gui.setScreen(null);
+			});
+		}
+		return y + 2;
 	}
 
 	private static final int[] ALERT = {0, 0xFFF2C21B, 0xFFE8842A, 0xFFC02B22};
@@ -673,6 +723,7 @@ final class ProvinciaApp implements PhoneApps.App {
 		g.fill(x + w - 72, y + 2, x + w, y + 7, 0xFFD6DCE2);
 		g.fill(x + w - 72, y + 2, x + w - 72 + (int) (72 * p.decoro / 100), y + 7, CartaProvincia.indice(p.decoro));
 		y += 11;
+		y = water(g, font, x, y, w, s, c);
 		Problema bad = s.guaio(c.id());
 		if (bad != null) {
 			y = wrap(g, font, Component.translatable(KEY + "guaio." + bad.name().toLowerCase(Locale.ROOT)).withStyle(ChatFormatting.BOLD), x, y, w, BAD);

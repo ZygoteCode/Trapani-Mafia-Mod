@@ -90,6 +90,31 @@ class GenteAnteprimaTest {
 				}
 			}
 		}
+		// the queue behind the tanker of the towns: TRAPANI_CODA, any value
+		for (var c : System.getenv("TRAPANI_CODA") == null ? List.<it.trapanimafia.core.provincia.Comuni.Profilo>of() : it.trapanimafia.core.provincia.Comuni.all()) {
+			var middle = it.trapanimafia.core.provincia.Mappa.get().confini(c.istat());
+			if (Math.abs(middle.x() - (x0 + x1) / 2) > 3000 || Math.abs(middle.z() - (z0 + z1) / 2) > 3000) {
+				continue;
+			}
+			var l = it.trapanimafia.provincia.Piazze.trova(c.id());
+			if (l == null || l.x() < x0 || l.x() >= x1 || l.z() < z0 || l.z() >= z1) {
+				continue;
+			}
+			double[] k = l.accosto();
+			System.out.printf("autobotte a %.1f,%.1f verso %.0f%n", k[0], k[1], l.yaw());
+			List<Resident> line = all.stream().flatMap(g -> g.census().residents().stream()).filter(r -> r.identity().age() >= 16)
+					.sorted(java.util.Comparator.comparingDouble(r -> Math.hypot(r.home().doorX() - l.x(), r.home().doorZ() - l.z()))).limit(9).toList();
+			for (int n = 0; n < line.size(); n++) {
+				Resident r = line.get(n);
+				double back = 6 + 1.3 * n;
+				Resident.Identity who = r.identity();
+				Map<String, Object> o = person(r, "ACQUA", new int[] {0, 0}, Aspetto.of(Vestire.look(r, Vestire.per(r.profession(), Activity.ACQUA, who.female(), who.age(), who.index()), day)), null, Accessorio.TANICA, null, null);
+				o.put("x", k[0] - l.ux() * back - l.uz() * 2.2);
+				o.put("z", k[1] - l.uz() * back + l.ux() * 2.2);
+				o.put("fisso", l.yaw());
+				out.add(o);
+			}
+		}
 		return out;
 	}
 

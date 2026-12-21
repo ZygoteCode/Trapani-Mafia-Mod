@@ -21,7 +21,7 @@ public final class VehicleModels {
 			case UTILITARIA, AUTOBUS, MINIBUS, CORRIERA, TRATTORE -> new String[]{"wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr"};
 			// the pedals stay as the feet hold them, as when one lets the bike run
 			case BICI, MONOPATTINO -> new String[]{"front_wheel", "rear_wheel"};
-			case CAMION -> new String[]{"wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr", "wheel_rl2", "wheel_rr2"};
+			case CAMION, CISTERNA -> new String[]{"wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr", "wheel_rl2", "wheel_rr2"};
 		};
 	}
 
@@ -37,6 +37,7 @@ public final class VehicleModels {
 			case CAMION -> VeicoliMesh.autocarro();
 			case CORRIERA -> VeicoliMesh.corriera();
 			case TRATTORE -> VeicoliMesh.trattore();
+			case CISTERNA -> VeicoliMesh.cisterna();
 		};
 	}
 }

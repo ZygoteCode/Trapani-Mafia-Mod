@@ -30,7 +30,9 @@ public enum VehicleType {
 			{0.7f, 0.93f, 2.9f}, {-0.7f, 0.93f, 2.9f}, {0.7f, 0.93f, 1.3f}, {-0.7f, 0.93f, 1.3f}, {0.7f, 0.93f, -0.3f}, {-0.7f, 0.93f, -0.3f}, {0.7f, 0.93f, -1.9f}, {-0.7f, 0.93f, -1.9f},
 			{0.7f, 0.93f, -3.5f}, {-0.7f, 0.93f, -3.5f}}),
 	/** The tractor of the vineyards with its trailer (phase 20 [PV-38]): slow, in the country, with a farmer at the wheel and on the trailer what the month brings. */
-	TRATTORE("trattore", 1.9f, 2.6f, 0.12f, 0.005f, 4.6f, 0.05f, new float[][]{{0f, 1.02f, -0.35f}});
+	TRATTORE("trattore", 1.9f, 2.6f, 0.12f, 0.005f, 4.6f, 0.05f, new float[][]{{0f, 1.02f, -0.35f}}),
+	/** The tank lorry (phase 20 [PV-14, PV-20]): the water of the Protezione civile for the towns without any, and at harvest the must and the oil; the liveries say what. */
+	CISTERNA("cisterna", 2.5f, 3.4f, 0.18f, 0.005f, 2.4f, 0.04f, new float[][]{{0.56f, 1.42f, 3.35f}, {-0.56f, 1.42f, 3.35f}});
 
 	public static final int COLORS = 4;
 
@@ -109,7 +111,7 @@ public enum VehicleType {
 
 	/** Players can own it (keys sold by dealers); the bus belongs to the city, the bikes of the sharing are rented. */
 	public boolean ownable() {
-		return !bus() && !pedals() && this != TRATTORE;
+		return !bus() && !pedals() && this != TRATTORE && this != CISTERNA;
 	}
 
 	/** The bike and the electric scooter: no fuel, no licence, no crash report; a bell for a horn. */

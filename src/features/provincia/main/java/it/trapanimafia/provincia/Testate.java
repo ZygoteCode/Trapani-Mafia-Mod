@@ -25,8 +25,8 @@ public enum Testate {
 	static final int COMMENTI = 2, VUOTI = 3, RISPOSTE = 4;
 	/** What news is about: the comments and the answers go by these. */
 	static final List<String> MATERIE = List.of("strade", "politica", "servizi", "opere", "isole", "meteo");
-	private static final List<String> IMPORTANTI = List.of("milo_aperta", "eletto", "rieletto", "isola_scaffali", "ballottaggio", "consorzio_eletto", "opera_inaugurata", "isola_senza_pane", "strada_chiusa", "seduta_deserta", "rifiuti_fermi", "opera_ferma", "campagna",
-			"milo_collaudo", "milo_intoppo", "seduta_no", "seduta_si", "delibera_si", "delibera_no", "delibera_senza_soldi", "strada_alternata", "strada_rinvio", "isola_rifornita", "opera_lavori", "rifiuti_ripresi", "strada_riaperta", "opera_gara", "milo_avanza");
+	private static final List<String> IMPORTANTI = List.of("milo_aperta", "eletto", "rieletto", "isola_scaffali", "ballottaggio", "consorzio_eletto", "opera_inaugurata", "isola_senza_pane", "strada_chiusa", "acqua_turni", "acqua_volontario", "seduta_deserta", "rifiuti_fermi", "opera_ferma", "campagna",
+			"milo_collaudo", "milo_intoppo", "seduta_no", "seduta_si", "delibera_si", "delibera_no", "delibera_senza_soldi", "strada_alternata", "strada_rinvio", "isola_rifornita", "opera_lavori", "rifiuti_ripresi", "strada_riaperta", "acqua_fine", "acqua_guasto", "acqua_riparata", "opera_gara", "milo_avanza");
 
 	public final String nome;
 
@@ -59,7 +59,7 @@ public enum Testate {
 		SplittableRandom rng = new SplittableRandom(s.giorno * 0x9E3779B97F4A7C15L ^ ordinal() * 0xD6E8FEB86659FD93L);
 		// the news of the last three days of its own towns, the weightiest first; then what is of the whole province
 		List<StatoProvincia.Fatto> own = s.fatti.stream().filter(f -> s.giorno - f.giorno() < 3 && copre(f.comune())).sorted(Comparator.comparingInt((StatoProvincia.Fatto f) -> IMPORTANTI.indexOf(f.tipo()) < 0 ? 99 : IMPORTANTI.indexOf(f.tipo()))).toList();
-		List<StatoProvincia.Fatto> all = s.fatti.stream().filter(f -> s.giorno - f.giorno() < 3 && !copre(f.comune()) && (f.tipo().startsWith("milo") || f.tipo().startsWith("consorzio") || f.tipo().startsWith("delibera"))).toList();
+		List<StatoProvincia.Fatto> all = s.fatti.stream().filter(f -> s.giorno - f.giorno() < 3 && !copre(f.comune()) && (f.tipo().startsWith("milo") || f.tipo().startsWith("acqua_invaso") || f.tipo().startsWith("acqua_dissalatore") || f.tipo().startsWith("consorzio") || f.tipo().startsWith("delibera"))).toList();
 		T title, comment;
 		String about;
 		List<T> others = new ArrayList<>();

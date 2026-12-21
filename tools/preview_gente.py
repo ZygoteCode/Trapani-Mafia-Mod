@@ -100,7 +100,11 @@ def main(argv):
         if len(figures) >= most:
             break
         strolls = p["fa"] in ("PASSEGGIATA", "MARKET", "VISIT", "BAR")
-        if couple:  # two who walk together, or stop to talk: the second beside the first
+        if "fisso" in p:  # who stands exactly there, looking that way: the queue behind the tanker
+            near = [h for dx in (-0.7, 0, 0.7) for dz in (-0.7, 0, 0.7) for h in [place.ground(p["x"] + dx, p["z"] + dz)] if h is not None]
+            y = max(near) if near else None  # on the kerb one stands as high as on the pavement
+            at, yaw, talks = (p["x"], y, p["z"]) if y is not None else None, p["fisso"], False
+        elif couple:  # two who walk together, or stop to talk: the second beside the first
             ax, ay, az, yaw, talks = couple
             side = math.radians(yaw)
             dx, dz = (-math.sin(side) * 1.25, math.cos(side) * 1.25) if talks else (math.cos(side) * 0.85, math.sin(side) * 0.85)

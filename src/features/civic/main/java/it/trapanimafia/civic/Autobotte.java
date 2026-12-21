@@ -54,8 +54,8 @@ import java.util.UUID;
  * the tank of the family home; an old neighbour in the queue may ask for a hand with the stairs, and the help is worth trust, never money. Now and then two
  * neighbours argue about who came first, and the volunteer calms them down.
  */
-final class Autobotte implements DialogueOptions.Provider {
-	static final double[][] HOURS;
+public final class Autobotte implements DialogueOptions.Provider {
+	public static final double[][] HOURS;
 	static final int LITRES, QUEUE, ELDERLY;
 	static final double MINUTES;
 
@@ -81,6 +81,26 @@ final class Autobotte implements DialogueOptions.Provider {
 	record Posto(PlaceBook.Place square, String quarter, double x, double z, double dx, double dz) {
 	}
 
+	/** A tanker that stands in the square of a town of the province today (phase 20 [PV-14]): the town, where, the way the street goes, who comes to it. */
+	private static final class Paese {
+		final String town;
+		final double x, z, dx, dz;
+		final List<Resident> people;
+
+		Paese(String town, double x, double z, double dx, double dz, List<Resident> people) {
+			this.town = town;
+			this.x = x;
+			this.z = z;
+			this.dx = dx;
+			this.dz = dz;
+			this.people = people;
+		}
+	}
+
+	private static final Map<String, Paese> PAESI = new HashMap<>();
+	/** How near the tanker of a town one must be to fill a jerrycan. */
+	private static final double THERE = 14;
+
 	private static long spotDay = Long.MIN_VALUE;
 	private static Posto spot;
 	private static List<Resident> people = List.of();
@@ -105,6 +125,35 @@ final class Autobotte implements DialogueOptions.Provider {
 			}
 		}
 		return -1;
+	}
+
+	/** The same for a tanker that has come for the day: whatever the city does. */
+	public static int sessione(double hour) {
+		for (int k = 0; k < HOURS.length; k++) {
+			if (hour >= HOURS[k][0] && hour < HOURS[k][1]) {
+				return k;
+			}
+		}
+		return -1;
+	}
+
+	/** How many come in a session: six minutes each. */
+	public static int quanti(int session) {
+		return (int) Math.ceil((HOURS[session][1] - HOURS[session][0]) * 60 / MINUTES);
+	}
+
+	/** The tanker of a town is there: who queues, in the order they came. The vehicle is looked after by who says so. */
+	public static void apri(String town, double x, double z, double dx, double dz, List<Resident> people) {
+		PAESI.put(town, new Paese(town, x, z, dx, dz, List.copyOf(people)));
+	}
+
+	/** The tankers of the towns that are there are these only. */
+	public static void soltanto(java.util.Set<String> towns) {
+		PAESI.keySet().retainAll(towns);
+	}
+
+	public static boolean aperta(String town) {
+		return PAESI.containsKey(town);
 	}
 
 	/** Minutes since the session of an hour began. */
@@ -163,12 +212,14 @@ final class Autobotte implements DialogueOptions.Provider {
 	static void register() {
 		DialogueOptions.register(new Autobotte());
 		Programme.register(Autobotte::duty);
+		it.trapanimafia.residents.sim.Paesani.register(Autobotte::dutyInTown);
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == it.trapanimafia.world.TrapaniWorld.LEVEL && level.getGameTime() % 40 == 27) {
 				tick(level);
 			}
 		});
-		UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> hand == InteractionHand.MAIN_HAND && entity instanceof AutobotteEntity
+		UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> hand == InteractionHand.MAIN_HAND && (entity instanceof AutobotteEntity
+				|| entity instanceof it.trapanimafia.vehicles.VehicleEntity v && v.kind() == it.trapanimafia.vehicles.VehicleType.CISTERNA && v.isParked())
 				&& player instanceof ServerPlayer p && level instanceof ServerLevel city ? take(city, p) : InteractionResult.PASS);
 		UseItemCallback.EVENT.register((player, level, hand) -> player instanceof ServerPlayer p && level instanceof ServerLevel city && p.getItemInHand(hand).is(CivicFeature.TANICA_ACQUA)
 				? pour(city, p, hand) : InteractionResult.PASS);
@@ -220,8 +271,45 @@ final class Autobotte implements DialogueOptions.Provider {
 
 	/** Where the k-th place of the line is: behind the tanker along the street, on the side of the pavement. */
 	static double[] place(Posto s, int k) {
+		return place(s.x(), s.z(), s.dx(), s.dz(), k);
+	}
+
+	private static double[] place(double x, double z, double dx, double dz, int k) {
 		double back = 6 + 1.3 * k, side = 2.2;
-		return new double[] {s.x() - s.dx() * back - s.dz() * side, s.z() - s.dz() * back + s.dx() * side};
+		return new double[] {x - dx * back - dz * side, z - dz * back + dx * side};
+	}
+
+	/** Who is in the queue of a town: as those of the city, but the hours are those of that tanker. */
+	private static Programme.Duty dutyInTown(Resident r, long day, double hour) {
+		if (PAESI.isEmpty() || sessione(hour) < 0) {
+			return null;
+		}
+		for (Paese s : PAESI.values()) {
+			int k = s.people.indexOf(r);
+			if (k < 0) {
+				continue;
+			}
+			int at = slot(k, minutesOpen(hour));
+			if (at == -2) {
+				return null;
+			}
+			if (at == -1) {
+				return new Programme.Duty(Activity.ACQUA, r.home().doorX(), r.home().doorZ());
+			}
+			double[] p = place(s.x, s.z, s.dx, s.dz, at);
+			return new Programme.Duty(Activity.ACQUA, (int) Math.floor(p[0]), (int) Math.floor(p[1]));
+		}
+		return null;
+	}
+
+	/** The town whose tanker a player stands by, or null. */
+	private static Paese qui(ServerPlayer p) {
+		for (Paese s : PAESI.values()) {
+			if (Math.hypot(p.getX() - s.x, p.getZ() - s.z) < THERE) {
+				return s;
+			}
+		}
+		return null;
 	}
 
 	/** Where the tanker stands on a day, as the app says it (the square, or its street), or null when it is not out. */
@@ -261,6 +349,14 @@ final class Autobotte implements DialogueOptions.Provider {
 	private static void tick(ServerLevel city) {
 		long clock = city.getOverworldClockTime(), day = CityCalendar.day(clock);
 		double hour = CityCalendar.hour(clock);
+		if (!PAESI.isEmpty()) {
+			for (Paese t : PAESI.values()) {
+				if (sessione(hour) >= 0) {
+					quarrel(city, t.x, t.z, t.people, day, sessione(hour));
+				}
+			}
+			deliver(city);
+		}
 		Posto s = spot(city, day);
 		if (s == null) {
 			return;
@@ -301,7 +397,7 @@ final class Autobotte implements DialogueOptions.Provider {
 		if (city.getGameTime() % 200 == 27) {
 			city.playSound(null, truck.blockPosition(), SoundEvents.WATER_AMBIENT, SoundSource.NEUTRAL, 0.6f, 1.1f);
 		}
-		quarrel(city, s, day, session);
+		quarrel(city, s.x(), s.z(), people, day, session);
 		deliver(city);
 	}
 
@@ -322,13 +418,13 @@ final class Autobotte implements DialogueOptions.Provider {
 	}
 
 	/** Two neighbours of the queue and who did come first, the volunteer in between: once a session, for whoever is near. */
-	private static void quarrel(ServerLevel city, Posto s, long day, int session) {
+	private static void quarrel(ServerLevel city, double x, double z, List<Resident> people, long day, int session) {
 		if (people.size() < 3) {
 			return;
 		}
 		long key = day * 2 + session;
 		for (ServerPlayer p : city.players()) {
-			if (Math.hypot(p.getX() - s.x(), p.getZ() - s.z()) > 20 || QUARREL.getOrDefault(p.getUUID(), Long.MIN_VALUE) == key) {
+			if (Math.hypot(p.getX() - x, p.getZ() - z) > 20 || QUARREL.getOrDefault(p.getUUID(), Long.MIN_VALUE) == key) {
 				continue;
 			}
 			QUARREL.put(p.getUUID(), key);
@@ -342,7 +438,8 @@ final class Autobotte implements DialogueOptions.Provider {
 	/** A click on the tanker: a jerrycan of twenty litres, one a day. */
 	private static InteractionResult take(ServerLevel city, ServerPlayer p) {
 		long day = CityCalendar.day(city.getOverworldClockTime());
-		if (session(day, CityCalendar.hour(city.getOverworldClockTime())) < 0) {
+		double hour = CityCalendar.hour(city.getOverworldClockTime());
+		if (qui(p) != null ? sessione(hour) < 0 : session(day, hour) < 0) {
 			return InteractionResult.PASS;
 		}
 		if (TOOK.getOrDefault(p.getUUID(), Long.MIN_VALUE) == day) {
@@ -412,7 +509,7 @@ final class Autobotte implements DialogueOptions.Provider {
 
 	@Override
 	public void collect(ServerPlayer p, CittadinoEntity npc, Resident r, List<DialogueOptions.Option> out) {
-		if (r.identity().age() >= ELDERLY && people.contains(r) && !HELPING.containsKey(p.getUUID()) && !HELPING.containsValue(r.id())) {
+		if (r.identity().age() >= ELDERLY && (people.contains(r) || PAESI.values().stream().anyMatch(t -> t.people.contains(r))) && !HELPING.containsKey(p.getUUID()) && !HELPING.containsValue(r.id())) {
 			out.add(new DialogueOptions.Option("autobotte_aiuto", Component.translatable("trapani_mafia.autobotte.aiuto"), 30));
 		}
 	}

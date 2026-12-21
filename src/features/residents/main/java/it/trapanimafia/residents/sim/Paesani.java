@@ -254,8 +254,30 @@ public final class Paesani {
 		}
 	}
 
-	/** What the day asks of somebody of the towns: today the feast of the patron saint, when in the evening the whole town is in the square before the church. */
+	private static final List<Programme.Asking> ASKING = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+	/** A feature that gives some people of the towns something to do: asked after the feast of the patron saint. */
+	public static void register(Programme.Asking feature) {
+		ASKING.add(feature);
+	}
+
+	/** What the day asks of somebody of the towns. */
 	static Programme.Duty duty(Resident r, long clock) {
+		Programme.Duty feast = feast(r, clock);
+		if (feast != null) {
+			return feast;
+		}
+		for (Programme.Asking a : ASKING) {
+			Programme.Duty asked = a.of(r, it.trapanimafia.core.CityCalendar.day(clock), it.trapanimafia.core.CityCalendar.hour(clock));
+			if (asked != null) {
+				return asked;
+			}
+		}
+		return null;
+	}
+
+	/** What the day asks of somebody of the towns: today the feast of the patron saint, when in the evening the whole town is in the square before the church. */
+	private static Programme.Duty feast(Resident r, long clock) {
 		long day = it.trapanimafia.core.CityCalendar.day(clock);
 		double hour = it.trapanimafia.core.CityCalendar.hour(clock);
 		if (hour < 18.5 || hour >= 23.2 || r.identity().age() < 3) {

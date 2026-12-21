@@ -15,5 +15,7 @@ public final class ProvinciaFeature implements ModInitializer {
 		Sacchi.register();
 		Guadi.register();
 		AllerteMeteo.register();
+		AcquaInPaese.register();
+		GiroAutobotte.register();
 	}
 }

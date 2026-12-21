@@ -45,10 +45,13 @@ COLOURS = {
     "trattore": ["#B5382C", "#D9782C", "#3E6FA8", "#4E8240"],
     # the curtains of the lorry of a player (phase 19 [UL-42]): blue, grey, red, green
     "autocarro": ["#2F5C9A", "#8C9196", "#A8342C", "#3E7A4A"],
+    # the tank lorry (phase 20 [PV-14, PV-20]): the water of the Protezione civile, wine and must, oil, drinking water
+    "cisterna": ["#1F4E9C", "#7A2236", "#5E7A34", "#3E8FB8"],
 }
 FONT = {"A": "010101111101101", "F": "111100110100100", "I": "111010010010111", "N": "110101101101101", "P": "110101110100100", "R": "110101110101101", "T": "111010010010010", "U": "101101101101111",
         "X": "101101010101101", " ": "0" * 15, "S": "111100111001111", "C": "111100100100111", "O": "111101101101111", "L": "100100100100111", "G": "111100101101111",
-        "D": "110101101101110", "V": "101101101101010", "B": "110101110101110", "M": "101111111101101", "E": "111100110100111"}
+        "D": "110101101101110", "V": "101101101101010", "B": "110101110101110", "M": "101111111101101", "E": "111100110100111",
+        "Z": "111001010100111", "Q": "111101101111001"}
 # the blue of the driving school (phase 19 [UL-22]): the sign on the roof and the stripe on the sides
 SCHOOL_BLUE = (30, 78, 160)
 
@@ -1119,6 +1122,86 @@ def autocarro(colour, k):
     return f
 
 
+TANKS = ("PROTEZIONE CIVILE", "VINO E MOSTO", "OLIO DI OLIVA", "ACQUA POTABILE")
+
+
+def cisterna(colour, k):
+    """The tank lorry that goes from the town to the villages: the chassis and the high cab of the lorry, on it a round tank with its walkway, the hatch, the ladder and the
+    valve at the back; what it carries is written along both sides. The one of the Protezione civile has a blue cab, a blue and a yellow band and the amber beacon. No brand."""
+    f = Figure(2330 + k, 1024, 640, 0.014)
+    c = hexc(colour)
+    white, black, steel, yellow = (238, 239, 236), (30, 30, 32), (188, 194, 198), (242, 197, 24)
+    coat, tank = (c if k == 0 else white), (white if k in (0, 3) else steel)
+    f.bone("body", (0, 0, 0))
+    for name, x, z in (("wheel_fl", -16, -50), ("wheel_fr", 16, -50), ("wheel_rl", -16, 34), ("wheel_rr", 16, 34), ("wheel_rl2", -16, 51), ("wheel_rr2", 16, 51)):
+        wheel(f, name, (x, 8, z), 8, 6, cover=(178, 182, 188))
+
+    def cab(side, i, j, w, h):
+        if side == "front":
+            if 3 <= j <= 22 and 2 <= i <= w - 3:
+                return STREAK if (i + 2 * j) % 13 in (5, 6) else GLASS
+            if 26 <= j <= 33 and 6 <= i <= w - 7:
+                return (44, 46, 50) if j % 2 else (86, 90, 96)
+            if 35 <= j <= 38 and (2 <= i <= 6 or w - 7 <= i <= w - 3):
+                return LAMP
+            if 35 <= j <= 37 and (8 <= i <= 9 or w - 10 <= i <= w - 9):
+                return AMBER
+        if side in ("right", "left"):
+            front = i if side == "left" else w - 1 - i
+            if 3 <= j <= 20 and 2 <= front <= 15:
+                return STREAK if (front + j) % 9 in (3, 4) else GLASS
+            if j == 24:
+                return yellow if k == 0 else c  # a line along the door
+            if front == 17 and j > 18:
+                return shade(coat, 0.78)
+            if j >= h - 6 and 18 <= front <= 24:
+                return (70, 72, 76)
+        return shade(coat, {"up": 1.05, "down": 0.6}.get(side, 1.0) * (0.84 if j == h - 1 and side not in ("up", "down") else 1.0))
+
+    def flank(mirrored):
+        def under(side, i, j, w, h):
+            if j in (h - 7, h - 6):
+                return c
+            if j == h - 5 and k == 0:
+                return yellow
+            return shade(tank, (1.06 if j == 0 else 0.84 if j == h - 1 else 1.0) - (0.06 if i % 24 == 23 else 0))
+        return lettering(TANKS[k], c, 8, 6, under, mirrored)
+
+    def shell(side, i, j, w, h):
+        if side in ("right", "left"):
+            return flank(side == "left")(side, i, j, w, h)
+        if side in ("front", "back"):
+            return shade(tank, 0.9 if (i + j) % 7 else 0.84)
+        return shade(tank, 1.07 if side == "up" else 0.5)
+    f.box("body", "telaio", (-12, 9, -64), (24, 6, 126), metal(black))
+    f.box("body", "cabina", (-19, 14, -66), (38, 40, 28), cab)
+    f.box("body", "paraurti", (-19, 10, -68), (38, 6, 3), metal((54, 56, 60)))
+    for name, x, arm in (("specchio_sx", -23, -21), ("specchio_dx", 20, 19)):
+        f.box("body", name, (x, 38, -64), (3, 10, 2), lambda side, i, j, w, h: (150, 170, 184) if side == "back" else (58, 60, 64))
+        f.box("body", name + "_braccio", (arm, 44, -64), (2, 1, 1), metal((58, 60, 64)))
+    # the round of the tank in three boxes, one through the other: the widest has the words
+    for n, (wide, high) in enumerate(((36, 20), (30, 28), (22, 34))):
+        f.box("body", "cisterna_%d" % n, (-wide / 2, 34 - high / 2, -34), (wide, high, 98 - 2 * n), shell if n == 0 else lambda side, i, j, w, h: shade(tank, {"up": 1.07, "down": 0.5, "front": 0.88, "back": 0.86}.get(side, 0.97) * (1.03 if j == 0 else 1.0)))
+    grid = lambda side, i, j, w, h: shade((120, 126, 130), 1.12 if (i + j) % 2 else 0.86)  # noqa: E731
+    f.box("body", "passerella", (-4, 51, -26), (8, 1, 82), grid)
+    f.box("body", "boccaporto", (-4, 52, 6), (8, 3, 8), lambda side, i, j, w, h: shade((150, 156, 160), 1.1 if side == "up" else 0.9 if j else 1.05))
+    f.box("body", "selle", (-15, 14, -20), (30, 5, 68), lambda side, i, j, w, h: (72, 76, 80) if side not in ("right", "left") or i % 22 < 6 else None)
+    f.box("body", "scaletta", (8, 17, 64.6), (6, 36, 1), lambda side, i, j, w, h: (128, 134, 138) if i in (0, w - 1) or j % 5 == 2 else None)
+    f.box("body", "paracicli_sx", (-20, 9, -20), (1, 6, 44), metal((150, 156, 160)))
+    f.box("body", "paracicli_dx", (19, 9, -20), (1, 6, 44), metal((150, 156, 160)))
+    f.box("body", "barra_dietro", (-18, 9, 64), (36, 3, 2), metal((54, 56, 60)))
+    f.box("body", "fanale_sx", (-18, 13, 64.5), (5, 3, 1), lambda side, i, j, w, h: RED if side == "back" else (60, 60, 64))
+    f.box("body", "fanale_dx", (13, 13, 64.5), (5, 3, 1), lambda side, i, j, w, h: RED if side == "back" else (60, 60, 64))
+    f.box("body", "valvola", (-3, 14, 64), (6, 5, 3), metal(steel))
+    f.box("body", "volantino", (-3, 16, 67), (6, 2, 1), lambda side, i, j, w, h: (190, 40, 36) if (i + j) % 2 or side != "back" else (150, 30, 28))
+    f.box("body", "tubo_arrotolato", (13, 15, 20), (5, 9, 14), lambda side, i, j, w, h: (40, 42, 46) if side not in ("right", "left") or (i - w / 2) ** 2 / 40 + (j - h / 2) ** 2 / 18 > 0.12 else None)
+    f.box("body", "serbatoio", (12, 10, -30), (6, 7, 18), metal((150, 156, 160)))
+    # the beacon of a service vehicle: on the blue one only
+    f.box("body", "lampeggiante", (-7, 54, -56), (14, 3, 5), lambda side, i, j, w, h: None if k else AMBER if (i // 2) % 2 or side == "up" else (150, 92, 26))
+    person(f, "driver", (-9, 27, -54), DRIVERS[k % 4]["skin"], DRIVERS[k % 4]["hair"], "#D8CC3C" if k == 0 else "#5B6E8C", moustache=k % 2 == 1, reach=50)
+    return f
+
+
 # ---------------------------------------------------------------- the small electric bus of the old town
 
 def minibus(colour, k):
@@ -1278,7 +1361,7 @@ def minibus(colour, k):
     return f
 
 
-MADE = {"motorino": motorino, "utilitaria": utilitaria, "motocarro": motocarro, "autobus": autobus, "corriera": corriera, "minibus": minibus, "bici": bici, "monopattino": monopattino, "autocarro": autocarro, "trattore": trattore}
+MADE = {"motorino": motorino, "utilitaria": utilitaria, "motocarro": motocarro, "autobus": autobus, "corriera": corriera, "minibus": minibus, "bici": bici, "monopattino": monopattino, "autocarro": autocarro, "trattore": trattore, "cisterna": cisterna}
 
 
 def lit(image):
