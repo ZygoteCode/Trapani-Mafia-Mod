@@ -47,15 +47,29 @@ public final class SetUps {
 	 * @param from   from which hour to which (the day ends at 24)
 	 * @param blocks its blocks in the world, asked for only when it goes up
 	 * @param others where else it may stand, in order, when its place is taken by a tree or a pole
+	 * @param loose  whether it has no shape of its own, like earth that has slid or water that stands: the blocks that do not find their room are left out
 	 */
-	public record SetUp(String id, int x, int z, double from, double to, Supplier<Map<BlockPos, BlockState>> blocks, List<Supplier<Map<BlockPos, BlockState>>> others) {
+	public record SetUp(String id, int x, int z, double from, double to, Supplier<Map<BlockPos, BlockState>> blocks, List<Supplier<Map<BlockPos, BlockState>>> others, boolean loose) {
 		public SetUp(String id, int x, int z, double from, double to, Supplier<Map<BlockPos, BlockState>> blocks) {
 			this(id, x, z, from, to, blocks, List.of());
+		}
+
+		public SetUp(String id, int x, int z, double from, double to, Supplier<Map<BlockPos, BlockState>> blocks, List<Supplier<Map<BlockPos, BlockState>>> others) {
+			this(id, x, z, from, to, blocks, others, false);
+		}
+
+		/** Something with no shape of its own: it goes where there is room (phase 20 [PV-7]). */
+		public static SetUp loose(String id, int x, int z, double from, double to, Supplier<Map<BlockPos, BlockState>> blocks) {
+			return new SetUp(id, x, z, from, to, blocks, List.of(), true);
 		}
 
 		/** Its blocks at the first of its places that is free, among those that can be looked at now; null where none is. */
 		public Map<BlockPos, BlockState> fitting(BlockGetter world, java.util.function.Predicate<Map<BlockPos, BlockState>> loaded) {
 			Map<BlockPos, BlockState> first = blocks.get();
+			if (loose) {
+				Map<BlockPos, BlockState> some = adapted(world, first);
+				return some.size() * 3 >= first.size() && !some.isEmpty() ? some : null;
+			}
 			if (!first.isEmpty() && fits(world, first)) {
 				return first;
 			}
@@ -75,7 +89,13 @@ public final class SetUps {
 		List<SetUp> of(long day);
 	}
 
-	/** One block that was put there; and, where the ground of a street was dug or laid again, what the ground was. */
+	/** Who has things to put up all over the province: asked for a square of the world when a player gets near it. Null when it cannot say yet: it is asked again (phase 20 [PV-7]). */
+	@FunctionalInterface
+	public interface Around {
+		List<SetUp> of(long day, int x0, int z0, int side);
+	}
+
+	/** One block that was put there; and, where it took the place of something (the ground of a street, a slope, some grass), what there was. */
 	private record Placed(long pos, BlockState state, java.util.Optional<BlockState> was) {
 		static final Codec<Placed> CODEC = RecordCodecBuilder.create(i -> i.group(Codec.LONG.fieldOf("p").forGetter(Placed::pos), BlockState.CODEC.fieldOf("s").forGetter(Placed::state),
 				BlockState.CODEC.optionalFieldOf("w").forGetter(Placed::was)).apply(i, Placed::new));
@@ -87,7 +107,28 @@ public final class SetUps {
 
 	/** Whether a block of a thing takes the place of the carriageway itself: a hole, asphalt laid again (phase 19 [UL-19]). */
 	private static boolean digs(BlockState there, BlockState state) {
-		return StradaBlock.low(there) && state.hasProperty(StradaBlock.ALTEZZA);
+		return state.hasProperty(StradaBlock.ALTEZZA) && there.hasProperty(StradaBlock.ALTEZZA) && !StradaBlock.slope(there);
+	}
+
+	/** Whether the carriageway comes up to what stands on it; not to the water, that fills it to the kerbs. */
+	public static boolean lifts(SetUp s, BlockState state) {
+		return !s.loose() || !state.getCollisionShape(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, BlockPos.ZERO).isEmpty();
+	}
+
+	/** The blocks of a thing without a shape that find their room, from the ground up: earth lies on the pieces of a slope too, and on the earth under it. */
+	static Map<BlockPos, BlockState> adapted(BlockGetter world, Map<BlockPos, BlockState> blocks) {
+		Map<BlockPos, BlockState> out = new LinkedHashMap<>();
+		blocks.entrySet().stream().sorted(java.util.Comparator.comparingInt(e -> e.getKey().getY())).forEach(e -> {
+			BlockPos at = e.getKey(), under = at.below();
+			BlockState there = world.getBlockState(at), state = e.getValue();
+			if (digs(there, state)) {
+				out.put(at, state);
+			} else if ((there.canBeReplaced() && there.getFluidState().isEmpty() || StradaBlock.slope(there) && state.isCollisionShapeFullBlock(world, at))
+					&& (out.containsKey(under) || world.getBlockState(under).isFaceSturdy(world, under, Direction.UP))) {
+				out.put(at, state);
+			}
+		});
+		return out;
 	}
 
 	/** What is up: on which day, until when, with which blocks. */
@@ -111,11 +152,16 @@ public final class SetUps {
 	private static final int AT_ONCE = 3;
 
 	private static final List<Provider> PROVIDERS = new CopyOnWriteArrayList<>();
+	private static final List<Around> AROUND = new CopyOnWriteArrayList<>();
+	/** The things of today of who is asked square by square, as far as they have been asked for. */
+	private static final Map<Long, List<SetUp>> found = new HashMap<>();
+	/** Whether some square about a player is still to be asked for. */
+	private static boolean asking;
 	private static Map<String, Up> standing;
 	/** The things of today by the square of the city they are in: only those about the players are looked at. */
 	private static Map<Long, List<SetUp>> today = Map.of();
 	private static final int CELL = 128;
-	private static Set<String> names = Set.of();
+	private static Set<String> names = new HashSet<>();
 	private static long day = Long.MIN_VALUE;
 	/** What found its place taken today: not asked again. */
 	private static final Set<String> refused = new HashSet<>();
@@ -134,6 +180,16 @@ public final class SetUps {
 		}
 	}
 
+	/** Whoever has things all over the province; their names begin with {@link #FAR}. */
+	public static void register(Around provider) {
+		if (!AROUND.contains(provider)) {
+			AROUND.add(provider);
+		}
+	}
+
+	/** How the names of the things of an {@link Around} begin. */
+	public static final String FAR = "~";
+
 	public static void init() {
 		TrapaniMafiaMod.LOGGER.debug("Allestimenti salvati in {}", Saved.STANDING.identifier());
 		// the first time the doors, the beaches and the streets of the whole city are gone through: half a second, not in a tick of the game
@@ -146,6 +202,7 @@ public final class SetUps {
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
 			standing = null;
 			today = Map.of();
+			found.clear();
 			day = Long.MIN_VALUE;
 			refused.clear();
 			raised = removed = 0;
@@ -160,6 +217,13 @@ public final class SetUps {
 	/** How many of the things whose name begins so are up. */
 	public static int count(String prefix) {
 		return standing == null ? 0 : (int) standing.keySet().stream().filter(k -> k.startsWith(prefix)).count();
+	}
+
+	/** Something more for today, that nobody had foreseen this morning: it goes up as soon as a player is near. */
+	public static void add(SetUp s) {
+		if (today instanceof HashMap<Long, List<SetUp>> some && names.add(s.id())) {
+			some.computeIfAbsent(cell(Math.floorDiv(s.x(), CELL), Math.floorDiv(s.z(), CELL)), k -> new ArrayList<>()).add(s);
+		}
 	}
 
 	/** Everything of today is asked for again: an event has been forced. */
@@ -200,6 +264,8 @@ public final class SetUps {
 				names.add(s.id());
 			}
 			today = cells(all);
+			found.clear();
+			asking = !AROUND.isEmpty();
 		}
 		if (ticks % 20 == 0) {
 			RoadWorks.update(now, hour);
@@ -209,7 +275,7 @@ public final class SetUps {
 		if (ticks % 20 == 0) {
 			for (Iterator<Map.Entry<String, Up>> it = standing.entrySet().iterator(); it.hasNext(); ) {
 				Map.Entry<String, Up> e = it.next();
-				if (e.getValue().due(now, hour) || !names.contains(e.getKey())) {
+				if (e.getValue().due(now, hour) || !names.contains(e.getKey()) && !(asking && e.getKey().startsWith(FAR))) {
 					List<Placed> left = takeDown(city, e.getValue().blocks());
 					if (left.isEmpty()) {
 						it.remove();
@@ -247,20 +313,20 @@ public final class SetUps {
 			List<Placed> placed = new ArrayList<>();
 			blocks.forEach((at, state) -> {
 				BlockState there = city.getBlockState(at);
-				if (digs(there, state)) {
+				if (digs(there, state) || StradaBlock.slope(there)) {
 					city.setBlock(at, state, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
 					placed.add(new Placed(at.asLong(), state, java.util.Optional.of(there)));
 					return;
 				}
 				BlockPos under = at.below();
 				BlockState ground = city.getBlockState(under);
-				if (StradaBlock.low(ground)) {
+				if (StradaBlock.low(ground) && lifts(s, state)) {
 					// on a carriageway the ground comes up to what stands on it; written down as it was, to be put back
 					city.setBlock(under, StradaBlock.at(ground, StradaBlock.WHOLE), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
 					placed.add(new Placed(under.asLong(), ground));
 				}
 				city.setBlock(at, state, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
-				placed.add(new Placed(at.asLong(), state));
+				placed.add(new Placed(at.asLong(), state, there.isAir() ? java.util.Optional.empty() : java.util.Optional.of(there)));
 			});
 			standing.put(s.id(), new Up(now, s.from(), s.to(), List.copyOf(placed)));
 			raised++;
@@ -296,8 +362,57 @@ public final class SetUps {
 			}
 		}
 		List<SetUp> out = new ArrayList<>();
+		boolean wait = false, done = false;
 		for (long square : squares) {
 			out.addAll(today.getOrDefault(square, List.of()));
+			if (AROUND.isEmpty()) {
+				continue;
+			}
+			List<SetUp> far = found.get(square);
+			if (far == null) {
+				far = done ? null : ask(square); // one square at a time
+				done |= far != null;
+				wait |= far == null;
+			}
+			if (far != null) {
+				out.addAll(far);
+			}
+		}
+		asking = wait;
+		return out;
+	}
+
+	/** Asks for what is in a square today; null when somebody cannot say yet. */
+	private static List<SetUp> ask(long square) {
+		List<SetUp> out = new ArrayList<>();
+		for (Around a : AROUND) {
+			List<SetUp> theirs;
+			try {
+				theirs = a.of(day, (int) (square >> 32) * CELL, (int) square * CELL, CELL);
+			} catch (RuntimeException e) {
+				TrapaniMafiaMod.LOGGER.error("Allestimenti della zona non riusciti", e);
+				theirs = List.of();
+			}
+			if (theirs == null) {
+				return null;
+			}
+			out.addAll(theirs);
+		}
+		out.forEach(s -> names.add(s.id()));
+		found.put(square, out);
+		return out;
+	}
+
+	/** The things of a day in a rectangle that are asked for square by square, for the previews and the tests. */
+	public static List<SetUp> around(long day, int x0, int z0, int x1, int z1) {
+		List<SetUp> out = new ArrayList<>();
+		for (int cx = Math.floorDiv(x0, CELL); cx <= Math.floorDiv(x1, CELL); cx++) {
+			for (int cz = Math.floorDiv(z0, CELL); cz <= Math.floorDiv(z1, CELL); cz++) {
+				for (Around a : AROUND) {
+					List<SetUp> theirs = a.of(day, cx * CELL, cz * CELL, CELL);
+					out.addAll(theirs == null ? List.of() : theirs);
+				}
+			}
 		}
 		return out;
 	}

@@ -616,6 +616,43 @@ def cesta_uva():
     return t
 
 
+def umbrella(name, seed, cloth, trim):
+    """An umbrella open over the head: the crook of the handle in the hand, the shaft, the canopy in three steps with its ribs, darker underneath."""
+    t = Thing(name, seed, 128)
+    c, d = hexc(cloth), hexc(trim)
+
+    def canopy(side, i, j, w, h):
+        if side in ("up", "down"):
+            x, y = i + 0.5 - w / 2, j + 0.5 - h / 2
+            rib = abs(x) < 0.6 or abs(y) < 0.6 or abs(abs(x) - abs(y)) < 0.7
+            return shade(d if rib else c, 0.62 if side == "down" else 1.05 if (x * y > 0) == (abs(x) > abs(y)) else 0.95)
+        return shade(d, 0.95) if j == h - 1 else c
+    t.box("asta", (7.6, 2, 6.6), (0.8, 25, 0.8), plain("#B9BEC4"))
+    t.box("manico", (7.3, -2.4, 6.3), (1.4, 5, 1.4), grain("#7A4E2C", "#5E3A1E"))
+    t.box("curva", (7.3, -3.4, 6.3), (1.4, 1.2, 3.6), grain("#7A4E2C", "#5E3A1E"))
+    # the canopy: a cross of two for each step, so that its corners are cut
+    for k, (half, cut, y, high) in enumerate(((13, 7.5, 19.4, 1.4), (10, 6, 20.8, 1.6), (6, 3.6, 22.4, 1.6))):
+        t.box("tela_%da" % k, (8 - half, y, 7 - cut), (2 * half, high, 2 * cut), canopy)
+        t.box("tela_%db" % k, (8 - cut, y + 0.02, 7 - half), (2 * cut, high - 0.04, 2 * half), canopy)
+    t.box("puntale", (7.7, 24, 6.7), (0.6, 2.6, 0.6), plain("#B9BEC4"))
+    return t
+
+
+@thing
+def ombrello_nero():
+    return umbrella("ombrello_nero", 2196, "#2B2D33", "#17181C")
+
+
+@thing
+def ombrello_rosso():
+    return umbrella("ombrello_rosso", 2197, "#B23A34", "#7E2420")
+
+
+@thing
+def ombrello_blu():
+    return umbrella("ombrello_blu", 2198, "#35558C", "#22395F")
+
+
 @thing
 def stecca():
     """A billiard cue: maple, a dark butt, the chalk on the tip."""
@@ -1007,7 +1044,7 @@ DISPLAY = {
     "bastone": display(hanging(19.4, 0.62)), "stecca": display(hanging(5, 0.64)), "rete_in_spalla": display(((-90, 0, 0), (1, 0, 6), 0.62)), "portafiltro": display(((0, 0, 0), (0, 4, 1), 0.6)), "bicchiere": display(((20, 0, 0), (0, 3, 1), 0.6)),
     "pala_salinaro": display(((-64, 0, 0), (0, 1, 2), 0.95)), "zappa": display(((-64, 0, 0), (0, 1, 2), 0.95)), "cesta_uva": display(((-90, 0, 0), (1, -1.6, 2), 0.72)), "badile": display(((-64, 0, 0), (0, 1, 2), 0.95)), "ago_rete": display(UPRIGHT), "cono_calia": display(((30, 0, 0), (0, 3, 1), 0.6)), "libro": display(UPRIGHT), "panaru": display(hanging(14.2, 0.6)), "cufina_pane": display(hanging(12.2, 0.6)),
     # with the arm before the body the model's up is forward and up: these are turned until they stand
-    "ciaccula": display(((20, 0, 0), (0, 3, 1), 0.66)), "cero": display(((32, 0, 0), (0, 3, 1), 0.8)), "stendardo": display(((13, 0, 0), (0, 2, 1), 1.75)), "tamburo": display(other=((46, 0, 0), (-5, 2.4, 2.6), 0.72), hand=((46, 0, 0), (5, 2.4, 2.6), 0.72)),
+    "ciaccula": display(((20, 0, 0), (0, 3, 1), 0.66)), "cero": display(((32, 0, 0), (0, 3, 1), 0.8)), **{"ombrello_" + c: display(((32, 0, 0), (0, 2, 1), 1.05)) for c in ("nero", "rosso", "blu")}, "stendardo": display(((13, 0, 0), (0, 2, 1), 1.75)), "tamburo": display(other=((46, 0, 0), (-5, 2.4, 2.6), 0.72), hand=((46, 0, 0), (5, 2.4, 2.6), 0.72)),
     "bacchetta": display(((0, 0, 0), (0, 3, 1), 0.6)),
     # held between both hands before the chest, as the tray of sweets is (Gesto.PORTA)
     "scatola_trasloco": display(((24, 0, 0), (-4.8, 3.0, 2.0), 0.66)),

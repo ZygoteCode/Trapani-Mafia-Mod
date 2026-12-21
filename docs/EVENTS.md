@@ -157,6 +157,9 @@ Ogni giorno di gioco ha il suo vento, uguale in tutti i mondi (`CityWeather`, co
 
 Amministratori e autotest: `/trapani meteo scirocco|maestrale|calmo` impone il vento del giorno. Non c'è ancora una foschia vera nel cielo: il motore della 26.4 non permette di cambiarla senza modificare il codice del gioco.
 
+### La pioggia del giorno (v0.11.0, fase 20 [PV-40])
+`MeteoDelGiorno` mette in cielo il tempo che `core/provincia/Tempo` dà al giorno: comincia e finisce alle ore di `Allerte.pioggia`, con i tuoni sopra i 28 mm. Cambia il cielo solo nei momenti in cui deve cambiare, così chi usa `/weather` lo tiene fino al passaggio dopo; con `advance_weather` spento non tocca niente. Con la pioggia chi passeggiava resta a casa (più piove, più gente) e gli altri aprono l'ombrello, ognuno sempre il suo (`Abitudini`). Le allerte, le strade allagate e i volontari sono in [PROVINCIA.md](PROVINCIA.md#le-allerte-meteo-e-la-protezione-civile-pv-40).
+
 ## Campane (v0.3.0)
 
 Le campane delle chiese reali del centro (Cattedrale di San Lorenzo, Purgatorio, Collegio dei Gesuiti, Santuario dell'Annunziata, San Francesco, Sant'Agostino, San Domenico) suonano dodici rintocchi a mezzogiorno e sette alle 19, lenti e profondi, per i giocatori entro 160 blocchi (`ChurchBells`). Una chiesa che sta già suonando non ricomincia.

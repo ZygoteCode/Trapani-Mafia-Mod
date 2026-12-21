@@ -84,6 +84,17 @@ public final class Mappa {
 		return m;
 	}
 
+	/** The whole line of a road, from the junction where it begins to the one where it ends: x, z, x, z... */
+	public int[] linea(Strada s) {
+		int[] out = new int[s.punti().length + 4];
+		out[0] = nodi[2 * s.a()];
+		out[1] = nodi[2 * s.a() + 1];
+		System.arraycopy(s.punti(), 0, out, 2, s.punti().length);
+		out[out.length - 2] = nodi[2 * s.b()];
+		out[out.length - 1] = nodi[2 * s.b() + 1];
+		return out;
+	}
+
 	private static int[] ints(JsonArray a) {
 		int[] out = new int[a.size()];
 		for (int i = 0; i < out.length; i++) {

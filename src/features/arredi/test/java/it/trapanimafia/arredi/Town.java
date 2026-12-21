@@ -84,7 +84,7 @@ final class Town implements BlockGetter {
 		}
 		blocks.forEach((p, state) -> {
 			BlockPos under = p.below();
-			if (!it.trapanimafia.world.StradaBlock.low(getBlockState(p)) && it.trapanimafia.world.StradaBlock.low(getBlockState(under))) {
+			if (SetUps.lifts(s, state) && !it.trapanimafia.world.StradaBlock.low(getBlockState(p)) && it.trapanimafia.world.StradaBlock.low(getBlockState(under))) {
 				at(under).setBlockState(under, it.trapanimafia.world.StradaBlock.at(getBlockState(under), it.trapanimafia.world.StradaBlock.WHOLE), 0);
 			}
 			at(p).setBlockState(p, state, 0);

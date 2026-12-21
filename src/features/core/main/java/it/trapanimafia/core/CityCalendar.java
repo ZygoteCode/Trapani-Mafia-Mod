@@ -35,6 +35,12 @@ public final class CityCalendar {
 	}
 
 	/** Hour of day (0-24) from the overworld clock (tick 0 = 06:00). */
+	/** An hour of the day as a clock says it: 8.5 is «08:30». */
+	public static String clock(double hour) {
+		int minutes = (int) Math.floor(Math.floorMod((long) Math.floor(hour * 60), 1440L));
+		return String.format(java.util.Locale.ROOT, "%02d:%02d", minutes / 60, minutes % 60);
+	}
+
 	public static double hour(long clockTime) {
 		return ((Math.floorMod(clockTime, 24000L) / 1000.0) + 6.0) % 24.0;
 	}

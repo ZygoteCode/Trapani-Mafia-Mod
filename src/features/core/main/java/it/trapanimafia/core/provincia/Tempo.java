@@ -23,7 +23,17 @@ public final class Tempo {
 	/** By month: the share of days with rain in hundredths, and the average highest temperature. */
 	private static final int[] RAINY = {38, 34, 28, 22, 12, 5, 2, 5, 18, 28, 36, 40}, HIGHEST = {15, 15, 17, 19, 23, 27, 30, 31, 27, 24, 19, 16};
 
+	/** The rain of a day an administrator has asked for (for tests and storytelling), or none. */
+	private static volatile long forcedDay = Long.MIN_VALUE;
+	private static volatile int forced;
+
 	private Tempo() {
+	}
+
+	/** Makes it rain so many millimetres on a day. */
+	public static void forza(long day, int millimetres) {
+		forced = millimetres;
+		forcedDay = day;
 	}
 
 	public static int mese(long day) {
@@ -43,6 +53,9 @@ public final class Tempo {
 		double chance = RAINY[month] / 100.0 * (wind == CityWeather.Wind.SCIROCCO ? 0.4 : wind == CityWeather.Wind.MAESTRALE ? 1.4 : 1);
 		// a few millimetres most of the times, seldom a storm: the ones of the autumn are the heaviest
 		int rain = rng.nextDouble() < chance ? (int) Math.round(1 + -Math.log(1 - rng.nextDouble() * 0.985) * (month == 8 || month == 9 || month == 10 ? 17 : 10)) : 0;
+		if (day == forcedDay) {
+			rain = forced;
+		}
 		int hot = HIGHEST[month] + (wind == CityWeather.Wind.SCIROCCO ? 6 : wind == CityWeather.Wind.MAESTRALE ? -2 : 0) + rng.nextInt(-2, 3) - (rain > 0 ? 2 : 0);
 		return new Giorno(wind, rain, hot);
 	}

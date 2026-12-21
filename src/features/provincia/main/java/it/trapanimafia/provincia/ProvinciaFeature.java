@@ -9,5 +9,11 @@ public final class ProvinciaFeature implements ModInitializer {
 		ProvinciaServer.register();
 		Compaesani.register();
 		RadioFicodindia.register();
+		ChiusureInStrada.register();
+		AsfaltoConsumato.register();
+		Allagamenti.register();
+		Sacchi.register();
+		Guadi.register();
+		AllerteMeteo.register();
 	}
 }

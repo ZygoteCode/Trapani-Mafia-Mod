@@ -280,6 +280,13 @@ def uniforms():
     trousers(l, work, (112, 84, 56), boots=9)
     l.both("right_arm", from_row(10, flat((224, 206, 150))))
     add("volontario_cooperativa", l)
+    l = Layer("divisa_protezione")  # the volunteers of the bad days: yellow above and blue below, the grey strips that shine in the lamps, rubber boots; no badge
+    high, deep, strip = dyed((226, 216, 58), 3), dyed((38, 62, 116), 4), (206, 210, 214)
+    l.part("body", dyed((52, 58, 74), 2))
+    l.part("jacket", lambda side, i, j, w, h: None if side == "down" else strip if side in WALLS and j in (6, 10) else deep(side, i, j, w, h) if side in WALLS and (j == 11 or j < 1) else (120, 118, 60) if side == "front" and i in (3, 4) and j > 0 and (i + j) % 2 else high(side, i, j, w, h))
+    sleeves(l, lambda side, i, j, w, h: strip if side in WALLS and j == 8 else deep(side, i, j, w, h) if side in WALLS and j > 9 else high(side, i, j, w, h), 12, "right_sleeve")
+    trousers(l, lambda side, i, j, w, h: strip if side in WALLS and j == 5 else deep(side, i, j, w, h), (44, 84, 58), boots=8)
+    add("protezione_civile", l)
     l = Layer("divisa_giornalista")
     vest = dyed((178, 160, 122), 4)
     l.part("jacket", lambda side, i, j, w, h: None if side == "down" or side == "front" and i in (3, 4) else (146, 128, 92) if side == "front" and (j in (3, 7) or j in (4, 5, 8, 9) and i in (0, 2, 5, 7)) else vest(side, i, j, w, h))

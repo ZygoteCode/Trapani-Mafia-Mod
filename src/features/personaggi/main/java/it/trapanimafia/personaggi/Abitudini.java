@@ -18,9 +18,15 @@ public final class Abitudini {
 	 * @param there   at the place where the activity is done (behind the counter, on the bench), and not on the way
 	 * @param weather h hot, m mild, c cold
 	 * @param turn    counts the half minutes: a barman does not do the same thing all morning
+	 * @param rain    whether it is raining on them
 	 */
 	public record Momento(Profession job, Activity doing, boolean female, int age, int index, boolean seated, boolean there, char weather, boolean sunday, double hour, long turn,
-						  String feast) {
+						  String feast, boolean rain) {
+		/** Under a dry sky. */
+		public Momento(Profession job, Activity doing, boolean female, int age, int index, boolean seated, boolean there, char weather, boolean sunday, double hour, long turn, String feast) {
+			this(job, doing, female, age, index, seated, there, weather, sunday, hour, turn, feast, false);
+		}
+
 		/** A day like the others. */
 		public Momento(Profession job, Activity doing, boolean female, int age, int index, boolean seated, boolean there, char weather, boolean sunday, double hour, long turn) {
 			this(job, doing, female, age, index, seated, there, weather, sunday, hour, turn, "");
@@ -71,6 +77,10 @@ public final class Abitudini {
 		// the round of the postman: the yellow bag at the side (phase 19 [UL-11])
 		if (m.doing() == Activity.POSTA && m.age() >= 18) {
 			return Abitudine.keeps(BORSA_POSTINO, null);
+		}
+		// in the rain three in four have their umbrella, always the same one; who works in the open does without (phase 20 [PV-40])
+		if (m.rain() && m.age() >= 8 && !m.seated() && m.one(4) != 3 && m.doing() != Activity.CAMPI && m.doing() != Activity.FISHING && !(m.doing() == Activity.WORK && m.there())) {
+			return Abitudine.keeps(m.one(8) < 4 ? OMBRELLO_NERO : m.one(8) < 6 ? OMBRELLO_BLU : OMBRELLO_ROSSO, Gesto.CERO).with(head(m));
 		}
 		Abitudine feast = feast(m);
 		if (feast != null) {

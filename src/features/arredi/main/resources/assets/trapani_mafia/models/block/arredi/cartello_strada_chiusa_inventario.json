@@ -1,0 +1,475 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/protezione/cartello_strada_chiusa.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/cartello_strada_chiusa",
+    "particle": "trapani_mafia:block/arredi/cartello_strada_chiusa"
+  },
+  "elements": [
+    {
+      "name": "palo",
+      "from": [
+        7.4,
+        -6.9,
+        7.4
+      ],
+      "to": [
+        8.6,
+        22.5,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            0.3,
+            16
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            12,
+            0.3,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            12,
+            0.3,
+            16
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            12,
+            0.3,
+            16
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            12,
+            0.3,
+            12.3
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "piede_0",
+      "from": [
+        1.6,
+        -7.5,
+        7.2
+      ],
+      "to": [
+        14.4,
+        -6.7,
+        8.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            3.2,
+            12.2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            12,
+            0.4,
+            12.2
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            12,
+            3.2,
+            12.2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            12,
+            0.4,
+            12.2
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            12,
+            3.2,
+            12.4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "piede_1",
+      "from": [
+        7.2,
+        -7.5,
+        1.4
+      ],
+      "to": [
+        8.8,
+        -6.7,
+        14.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            0.4,
+            12.2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            12,
+            3.3,
+            12.2
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            12,
+            0.4,
+            12.2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            12,
+            3.3,
+            12.2
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            12,
+            0.4,
+            15.3
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "sacco_0",
+      "from": [
+        1.4,
+        -6.7,
+        9.0
+      ],
+      "to": [
+        6.4,
+        -4.3,
+        12.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            12,
+            9.25,
+            12.6
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            12,
+            8.8,
+            12.6
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            12,
+            9.25,
+            12.6
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            12,
+            8.8,
+            12.6
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            12,
+            9.25,
+            12.8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "sacco_1",
+      "from": [
+        9.6,
+        -6.7,
+        9.0
+      ],
+      "to": [
+        14.6,
+        -4.3,
+        12.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            12,
+            9.25,
+            12.6
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            12,
+            8.8,
+            12.6
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            12,
+            9.25,
+            12.6
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            12,
+            8.8,
+            12.6
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            12,
+            9.25,
+            12.8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "divieto",
+      "from": [
+        1.0,
+        9.5,
+        7.1
+      ],
+      "to": [
+        15.0,
+        23.5,
+        7.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.25,
+            0.25,
+            7.5,
+            7.25
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "divieto_dietro",
+      "from": [
+        1.0,
+        9.5,
+        7.12
+      ],
+      "to": [
+        15.0,
+        23.5,
+        7.12
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            12,
+            3.5,
+            15.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "scritta",
+      "from": [
+        0.5,
+        1.9,
+        7.0
+      ],
+      "to": [
+        15.5,
+        9.1,
+        7.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0.25,
+            15.75,
+            5.25
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "scritta_dietro",
+      "from": [
+        0.5,
+        1.9,
+        7.02
+      ],
+      "to": [
+        15.5,
+        9.1,
+        7.02
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            12,
+            3.75,
+            13.8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "deviazione",
+      "from": [
+        0.5,
+        -4.1,
+        7.0
+      ],
+      "to": [
+        15.5,
+        1.3,
+        7.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            5.75,
+            15.75,
+            9.25
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "deviazione_dietro",
+      "from": [
+        0.5,
+        -4.1,
+        7.02
+      ],
+      "to": [
+        15.5,
+        1.3,
+        7.02
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            12,
+            3.75,
+            13.35
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.403,
+        0.403,
+        0.403
+      ]
+    }
+  }
+}

@@ -302,6 +302,25 @@ public final class Paesani {
 		return best;
 	}
 
+	/** Those of the city and of the towns about who live nearest to a place, of those that will do, the nearest first: at most so many. */
+	public static List<Resident> neighbours(double x, double z, double within, java.util.function.Predicate<Resident> fit, int most) {
+		List<Resident> out = new ArrayList<>();
+		java.util.function.Consumer<Census> from = c -> {
+			for (Resident r : c.residents()) {
+				if (r.alive && r.home() != null && Math.abs(r.home().doorX() - x) < within && Math.abs(r.home().doorZ() - z) < within && fit.test(r)) {
+					out.add(r);
+				}
+			}
+		};
+		Census city = it.trapanimafia.residents.ResidentsFeature.census();
+		if (city != null) {
+			from.accept(city);
+		}
+		MADE.values().forEach(g -> from.accept(g.census()));
+		out.sort(java.util.Comparator.comparingDouble(r -> Math.hypot(r.home().doorX() - x, r.home().doorZ() - z)));
+		return out.size() > most ? new ArrayList<>(out.subList(0, most)) : out;
+	}
+
 	/** The comune somebody of the towns lives in, or null for whoever is not one of them. */
 	public static String town(UUID id) {
 		Resident r = get(id);

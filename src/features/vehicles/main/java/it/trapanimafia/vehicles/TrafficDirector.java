@@ -60,6 +60,9 @@ public final class TrafficDirector {
 		int next;
 		int dir;
 		float speed;
+		/** How fast it goes there, of what it would, and when it looks again. */
+		float slow = 1;
+		long lookAt;
 		int stopTicks;
 		int stalled;
 		/** 1 on its own half of the street, -1 on the other where the road works take its own (phase 19 [UL-19]), and between while it goes over. */
@@ -106,6 +109,25 @@ public final class TrafficDirector {
 
 	/** A street that gets more of the traffic while somebody works on it as a flagman (phase 19 [UL-19]); -1 for none. */
 	public static volatile int favoured = -1;
+
+	/** What is ahead on a road of the province (phase 20 [PV-7]): nothing; a red light; half of the road taken, so one goes over to the other half; the road closed, so one turns back. */
+	public static final int LIBERO = 0, ROSSO = 1, ALTRA_META = 2, CHIUSO = 3;
+
+	/** Who knows what is ahead of a car at a place going a way, at a second of the game. */
+	@FunctionalInterface
+	public interface Ostacolo {
+		int at(double x, double z, double fx, double fz, long second);
+	}
+
+	public static volatile Ostacolo ostacoli = (x, z, fx, fz, second) -> LIBERO;
+
+	/** How fast one goes at a place, of what one would: slower on a road full of holes or under water (phase 20 [PV-5]). Asked for now and then, not at every step. */
+	@FunctionalInterface
+	public interface Passo {
+		float at(double x, double z, long day, double hour);
+	}
+
+	public static volatile Passo passo = (x, z, day, hour) -> 1;
 
 	/** Holds a car of the traffic where it is until a tick of the game; false when it is not one of the traffic. */
 	public boolean hold(VehicleEntity e, long until) {
@@ -380,9 +402,20 @@ public final class TrafficDirector {
 		// where the road works take half of the street one goes over to the other half, and back after them (phase 19 [UL-19])
 		double leg = Math.hypot(tx - sx, tz - sz);
 		boolean steering = false;
+		int ahead = leg > 1e-6 ? ostacoli.at(e.getX(), e.getZ(), (tx - sx) / leg, (tz - sz) / leg, city.getGameTime() / 20) : LIBERO;
+		if (ahead == CHIUSO) {
+			if (r.hasFlag(it.trapanimafia.world.city.CityEnums.FLAG_ONEWAY)) {
+				return false;
+			}
+			// back where it came from
+			c.dir = -c.dir;
+			c.next = Math.clamp(c.next + c.dir, 0, l.size() - 1);
+			c.speed = 0.1f;
+			return true;
+		}
 		if (leg > 1e-6) {
 			double ux = (tx - sx) / leg, uz = (tz - sz) / leg, along = (e.getX() - sx) * ux + (e.getZ() - sz) * uz + 6;
-			boolean over = c.passing > 0 || SensiAlternati.aside(CityCalendar.day(city.getOverworldClockTime()), e.getX(), e.getZ(), ux, uz);
+			boolean over = c.passing > 0 || ahead == ALTRA_META || SensiAlternati.aside(CityCalendar.day(city.getOverworldClockTime()), e.getX(), e.getZ(), ux, uz);
 			c.side = over ? Math.max(-1, c.side - 0.07) : Math.min(1, c.side + 0.07);
 			c.passing = Math.max(0, c.passing - 1);
 			if (c.side < 1 && along < leg) {
@@ -422,6 +455,11 @@ public final class TrafficDirector {
 		if (!open && (r.kind() == RoadKind.RESIDENTIAL || r.kind() == RoadKind.LIVING_STREET || r.kind() == RoadKind.UNCLASSIFIED)) {
 			cruise *= streets;
 		}
+		if (ticks >= c.lookAt) {
+			c.lookAt = ticks + 20;
+			c.slow = passo.at(e.getX(), e.getZ(), CityCalendar.day(city.getOverworldClockTime()), CityCalendar.hour(city.getOverworldClockTime()));
+		}
+		cruise *= c.slow;
 		float desired = cruise;
 		// the bends of the country roads: the sharper, the slower, from as far as it takes to slow down
 		if (cruise > 0.4f && !steering) {
@@ -450,7 +488,7 @@ public final class TrafficDirector {
 			desired = 0;
 		}
 		// red or amber light just ahead on this street: wait at the line (not counted as stalled)
-		if (desired > 0 && dist > 1e-6 && TrafficLights.mustStop(city, e.getX(), e.getZ(), dx / dist, dz / dist)) {
+		if (ahead == ROSSO || desired > 0 && dist > 1e-6 && TrafficLights.mustStop(city, e.getX(), e.getZ(), dx / dist, dz / dist)) {
 			desired = 0;
 		}
 		// at a roundabout who goes round goes first, and who is about to enter waits (phase 19 [UL-15]); elsewhere who comes from the right goes first; the

@@ -77,6 +77,8 @@ public final class ProvinciaServer {
 			state = null;
 			of = null;
 			known(null);
+			ChiusureInStrada.aggiorna(server, null);
+			Volontari.clear();
 		});
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			if (server.getTickCount() % 200 == 73) {
@@ -118,6 +120,7 @@ public final class ProvinciaServer {
 			of = server;
 			if (state != null) {
 				known(state);
+				ChiusureInStrada.aggiorna(server, state);
 			}
 		}
 		if (state == null || state.giorno > day + 3) { // a clock put back by hand: one begins again
@@ -135,6 +138,7 @@ public final class ProvinciaServer {
 		String text = state.scrivi();
 		server.overworld().setAttached(STATO, text);
 		known(state);
+		ChiusureInStrada.aggiorna(server, state);
 		for (ServerPlayer p : server.getPlayerList().getPlayers()) {
 			ServerPlayNetworking.send(p, new Vista(text));
 		}

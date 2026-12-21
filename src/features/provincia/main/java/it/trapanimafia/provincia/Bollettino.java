@@ -1,5 +1,6 @@
 package it.trapanimafia.provincia;
 
+import it.trapanimafia.core.provincia.Allerte;
 import net.minecraft.network.chat.Component;
 
 import java.util.ArrayList;
@@ -16,6 +17,13 @@ public final class Bollettino {
 	public static List<Component> di(StatoProvincia s) {
 		List<Component> out = new ArrayList<>();
 		out.add(Component.translatable(KEY + "apre"));
+		// the weather alert before anything else: that of today, or that of tomorrow
+		Allerte.Allerta now = Allerte.di(s.giorno), next = Allerte.di(s.giorno + 1);
+		if (now.almeno(Allerte.Livello.GIALLA)) {
+			out.add(Component.translatable(KEY + "allerta.oggi", AllerteMeteo.titolo(Racconto.SCHERMO, now), AllerteMeteo.consiglio(Racconto.SCHERMO, now)));
+		} else if (next.almeno(Allerte.Livello.GIALLA)) {
+			out.add(Component.translatable(KEY + "allerta.domani", AllerteMeteo.titolo(Racconto.SCHERMO, next), AllerteMeteo.consiglio(Racconto.SCHERMO, next)));
+		}
 		int n = 0;
 		for (Strade.Chiusura c : s.chiusure) {
 			if (n++ < 4) {

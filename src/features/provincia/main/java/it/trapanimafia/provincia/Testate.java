@@ -1,6 +1,7 @@
 package it.trapanimafia.provincia;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.provincia.Allerte;
 import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.core.provincia.Comuni.Problema;
 import it.trapanimafia.residents.gen.NameBank;
@@ -23,7 +24,7 @@ public enum Testate {
 	/** How many comments a paper has for each matter, headlines for a day without news, answers of the citizens for each matter. */
 	static final int COMMENTI = 2, VUOTI = 3, RISPOSTE = 4;
 	/** What news is about: the comments and the answers go by these. */
-	static final List<String> MATERIE = List.of("strade", "politica", "servizi", "opere", "isole");
+	static final List<String> MATERIE = List.of("strade", "politica", "servizi", "opere", "isole", "meteo");
 	private static final List<String> IMPORTANTI = List.of("milo_aperta", "eletto", "rieletto", "isola_scaffali", "ballottaggio", "consorzio_eletto", "opera_inaugurata", "isola_senza_pane", "strada_chiusa", "seduta_deserta", "rifiuti_fermi", "opera_ferma", "campagna",
 			"milo_collaudo", "milo_intoppo", "seduta_no", "seduta_si", "delibera_si", "delibera_no", "delibera_senza_soldi", "strada_alternata", "strada_rinvio", "isola_rifornita", "opera_lavori", "rifiuti_ripresi", "strada_riaperta", "opera_gara", "milo_avanza");
 
@@ -63,7 +64,13 @@ public enum Testate {
 		String about;
 		List<T> others = new ArrayList<>();
 		List<Comuni.Profilo> towns = Comuni.all().stream().filter(c -> c.zona().equals(id())).toList();
-		if (!own.isEmpty()) {
+		Allerte.Allerta weather = Allerte.di(s.giorno);
+		if (weather.almeno(Allerte.Livello.ARANCIONE)) {
+			// on the days of the bad weather there is nothing else on the front page
+			about = "meteo";
+			title = in.say(KEY + "allerta." + AllerteMeteo.nome(weather.motivo()), in.say("trapani_mafia.allerta.livello." + AllerteMeteo.nome(weather.livello())), towns.get(rng.nextInt(towns.size())).nome());
+			own.stream().limit(3).forEach(f -> others.add(in.di(f)));
+		} else if (!own.isEmpty()) {
 			StatoProvincia.Fatto lead = own.getFirst();
 			about = materia(lead.tipo());
 			title = in.di(lead);

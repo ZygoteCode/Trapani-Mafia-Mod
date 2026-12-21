@@ -63,6 +63,49 @@ public final class Tratte {
 		return byId.get(id);
 	}
 
+	/** The pieces of the lines of the stretches by square of the map: the number of the stretch and the two ends of each. */
+	private static volatile Map<Long, List<int[]>> grid;
+	private static final int CELL = 512;
+
+	private static Map<Long, List<int[]>> grid() {
+		Map<Long, List<int[]>> g = grid;
+		if (g == null) {
+			g = new HashMap<>();
+			Mappa m = Mappa.get();
+			List<Tratta> l = all();
+			for (int i = 0; i < l.size(); i++) {
+				for (int e : l.get(i).archi()) {
+					int[] p = m.linea(m.strade.get(e));
+					for (int k = 0; k + 3 < p.length; k += 2) {
+						int[] piece = {i, p[k], p[k + 1], p[k + 2], p[k + 3]};
+						for (int cx = Math.floorDiv(Math.min(p[k], p[k + 2]) - 64, CELL); cx <= Math.floorDiv(Math.max(p[k], p[k + 2]) + 64, CELL); cx++) {
+							for (int cz = Math.floorDiv(Math.min(p[k + 1], p[k + 3]) - 64, CELL); cz <= Math.floorDiv(Math.max(p[k + 1], p[k + 3]) + 64, CELL); cz++) {
+								g.computeIfAbsent((long) cx << 32 | cz & 0xFFFFFFFFL, key -> new ArrayList<>()).add(piece);
+							}
+						}
+					}
+				}
+			}
+			grid = g;
+		}
+		return g;
+	}
+
+	/** The stretch a point of a road is on: the nearest one within so many blocks (at most 64), or null. */
+	public static Tratta vicina(double x, double z, double within) {
+		int best = -1;
+		double least = within;
+		for (int[] p : grid().getOrDefault((long) Math.floorDiv((int) Math.floor(x), CELL) << 32 | Math.floorDiv((int) Math.floor(z), CELL) & 0xFFFFFFFFL, List.of())) {
+			double dx = p[3] - p[1], dz = p[4] - p[2], len = dx * dx + dz * dz, t = len < 1e-6 ? 0 : Math.clamp(((x - p[1]) * dx + (z - p[2]) * dz) / len, 0, 1);
+			double d = Math.hypot(p[1] + dx * t - x, p[2] + dz * t - z);
+			if (d < least) {
+				least = d;
+				best = p[0];
+			}
+		}
+		return best < 0 ? null : all().get(best);
+	}
+
 	private static List<Tratta> cut(Mappa m) {
 		Map<String, List<Integer>> roads = new TreeMap<>();
 		for (int i = 0; i < m.strade.size(); i++) {

@@ -40,6 +40,7 @@ public enum Abito {
 	BANDISTA("divisa_bandista", "", ""),
 	VOLONTARIO_SPALLA("divisa_spalla", "", "sotto scarpe"),
 	VOLONTARIO_COOPERATIVA("divisa_cooperativa", "", ""),
+	PROTEZIONE_CIVILE("divisa_protezione", "", ""),
 	GIORNALISTA("divisa_giornalista", "", "sopra sotto scarpe"),
 	AVVOCATO("divisa_avvocato", "", ""),
 	ABITO_SCURO("divisa_abito_scuro", "", ""),

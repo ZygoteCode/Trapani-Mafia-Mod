@@ -30,12 +30,16 @@ class GenteAnteprimaTest {
 
 	@Test
 	void writesWhoIsAbout() throws Exception {
+		it.trapanimafia.provincia.Allagamenti.attesa = true;
 		String asked = System.getenv("TRAPANI_GENTE");
 		for (String one : (asked == null || asked.isBlank() ? "salemi:-14000,0,-13000,1000@8:19" : asked).split(";")) {
 			String[] parts = one.trim().split("[:@,]");
 			int x0 = Integer.parseInt(parts[1]), z0 = Integer.parseInt(parts[2]), x1 = Integer.parseInt(parts[3]), z1 = Integer.parseInt(parts[4]);
 			long clock = Math.round((Integer.parseInt(parts[5]) * 24 + Double.parseDouble(parts[6]) - 6) * 1000);
 			it.trapanimafia.world.Colture.day(Integer.parseInt(parts[5])); // the work of the fields in its month
+			if (System.getenv("TRAPANI_PIOGGIA") != null) { // so many millimetres of rain that day
+				it.trapanimafia.core.provincia.Tempo.forza(Long.parseLong(parts[5]), Integer.parseInt(System.getenv("TRAPANI_PIOGGIA")));
+			}
 			List<Map<String, Object>> people = people(x0, z0, x1, z1, clock);
 			Files.createDirectories(OUT);
 			Files.writeString(OUT.resolve(parts[0] + ".json"), new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(people));
@@ -48,7 +52,13 @@ class GenteAnteprimaTest {
 		List<Map<String, Object>> out = new ArrayList<>();
 		long day = CityCalendar.day(clock);
 		char weather = Aspetto.weather(NameDays.dayOfYear(CityCalendar.cycleDay(day)));
-		for (Paesani.Gente g : Paesani.around((x0 + x1) / 2, (z0 + z1) / 2, 42)) {
+		List<Paesani.Gente> all = new ArrayList<>(Paesani.around((x0 + x1) / 2, (z0 + z1) / 2, 42));
+		var city = it.trapanimafia.world.CityRepository.get();
+		if (city.data().inRegion(x0, z0) && city.data().inRegion(x1, z1)) { // the people of the city too
+			var places = it.trapanimafia.residents.sim.PlaceBook.get();
+			all.add(new Paesani.Gente(0L, it.trapanimafia.residents.gen.CensusGenerator.generate(city.data(), places, 42L, 2000), places));
+		}
+		for (Paesani.Gente g : all) {
 			for (Resident r : g.census().residents()) {
 				Activity doing = RoutinePlanner.activity(r, clock);
 				int[] at = RoutinePlanner.target(r, doing, g.places(), g.census());
@@ -57,27 +67,50 @@ class GenteAnteprimaTest {
 				}
 				Resident.Identity who = r.identity();
 				Abitudini.Abitudine habit = Abitudini.of(new Abitudini.Momento(r.profession(), doing, who.female(), who.age(), who.index(), false, true, weather, CityCalendar.weekday(day) == 6,
-						CityCalendar.hour(clock), clock / 600, CityCalendar.festa(day)));
-				Aspetto look = Aspetto.of(Vestire.look(r, Vestire.per(r.profession(), doing, who.female(), who.age(), who.index()), day));
-				Map<String, Object> o = new LinkedHashMap<>();
-				o.put("nome", who.firstName() + " " + who.lastName());
-				o.put("eta", who.age());
-				o.put("donna", who.female());
-				o.put("mestiere", r.profession().name());
-				o.put("fa", doing.name());
-				o.put("x", at[0]);
-				o.put("z", at[1]);
-				o.put("strati", look.layers().stream().map(l -> List.of(l.name(), l.a(), l.b())).toList());
-				o.put("tinte", Map.of("skin", look.skin(), "hair", look.hair(), "eyes", look.eyes(), "lips", look.lips()));
-				o.put("parti", look.parts().stream().map(Parte::bones).flatMap(List::stream).toList());
-				o.put("largo", look.breadth());
-				o.put("testa", habit.head() == null ? null : habit.head().id());
-				o.put("mano", habit.hand() == null ? null : habit.hand().id());
-				o.put("altra", habit.other() == null ? null : habit.other().id());
-				o.put("gesto", habit.habit() == null ? habit.act() == null ? null : habit.act().name() : habit.habit().name());
-				out.add(o);
+						CityCalendar.hour(clock), clock / 600, CityCalendar.festa(day), it.trapanimafia.core.provincia.Allerte.piove(day, CityCalendar.hour(clock)) > 0));
+				out.add(person(r, doing.name(), at, Aspetto.of(Vestire.look(r, Vestire.per(r.profession(), doing, who.female(), who.age(), who.index()), day)), habit.head(), habit.hand(), habit.other(),
+						habit.habit() == null ? habit.act() : habit.habit()));
+			}
+		}
+		// the volunteers by the streets under water, before the water and in it
+		for (int x = Math.floorDiv(x0, 128) * 128; x < x1; x += 128) {
+			for (int z = Math.floorDiv(z0, 128) * 128; z < z1; z += 128) {
+				var pool = it.trapanimafia.provincia.Allagamenti.oggi(x + 64, z + 64, day);
+				int[] heap = pool == null || !it.trapanimafia.provincia.Allagamenti.lavorano(day, CityCalendar.hour(clock)) ? null : it.trapanimafia.provincia.Allagamenti.mucchio(pool, day);
+				if (heap == null) {
+					continue;
+				}
+				List<Resident> near = all.stream().flatMap(g -> g.census().residents().stream()).filter(r -> r.identity().age() >= 19 && r.identity().age() <= 66)
+						.sorted(java.util.Comparator.comparingDouble(r -> Math.hypot(r.home().doorX() - heap[0], r.home().doorZ() - heap[1]))).limit(3).toList();
+				for (int k = 0; k < near.size(); k++) {
+					Resident r = near.get(k);
+					out.add(person(r, "WORK", new int[] {heap[0] + k - 1, heap[1] + (k == 1 ? 2 : -1)}, Aspetto.of(Vestire.look(r, it.trapanimafia.residents.model.Abito.PROTEZIONE_CIVILE, day)),
+							k == 1 ? null : Accessorio.CAPPELLINO_BLU, k == 0 ? Accessorio.BADILE : k == 1 ? null : Accessorio.TACCUINO, null,
+							k == 0 ? it.trapanimafia.residents.model.Gesto.SPALA : k == 1 ? it.trapanimafia.residents.model.Gesto.PORTA : it.trapanimafia.residents.model.Gesto.INDICA));
+				}
 			}
 		}
 		return out;
+	}
+
+	private static Map<String, Object> person(Resident r, String doing, int[] at, Aspetto look, Accessorio head, Accessorio hand, Accessorio other, it.trapanimafia.residents.model.Gesto gesture) {
+		Resident.Identity who = r.identity();
+		Map<String, Object> o = new LinkedHashMap<>();
+		o.put("nome", who.firstName() + " " + who.lastName());
+		o.put("eta", who.age());
+		o.put("donna", who.female());
+		o.put("mestiere", r.profession().name());
+		o.put("fa", doing);
+		o.put("x", at[0]);
+		o.put("z", at[1]);
+		o.put("strati", look.layers().stream().map(l -> List.of(l.name(), l.a(), l.b())).toList());
+		o.put("tinte", Map.of("skin", look.skin(), "hair", look.hair(), "eyes", look.eyes(), "lips", look.lips()));
+		o.put("parti", look.parts().stream().map(Parte::bones).flatMap(List::stream).toList());
+		o.put("largo", look.breadth());
+		o.put("testa", head == null ? null : head.id());
+		o.put("mano", hand == null ? null : hand.id());
+		o.put("altra", other == null ? null : other.id());
+		o.put("gesto", gesture == null ? null : gesture.name());
+		return o;
 	}
 }

@@ -49,6 +49,13 @@ public final class RoutinePlanner {
 				&& it.trapanimafia.core.CityWeather.sciroccoAfternoon(day(clockTime), hour(clockTime))) {
 			return Activity.HOME;
 		}
+		// when it rains most put off what can wait; the others go with the umbrella (phase 20 [PV-40])
+		if (a == Activity.PASSEGGIATA || a == Activity.MARKET || a == Activity.VISIT) {
+			int mm = it.trapanimafia.core.provincia.Allerte.piove(day(clockTime), hour(clockTime));
+			if (mm > 0 && roll(r, day(clockTime), 57) < (mm >= 28 ? 90 : mm >= 10 ? 68 : 35)) {
+				return Activity.HOME;
+			}
+		}
 		return a;
 	}
 

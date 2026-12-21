@@ -27,7 +27,9 @@ public enum Accessorio {
 	/** The jerrycan of who goes to the water tanker, carried at the side by its handle (phase 19 [UL-7]). */
 	TANICA(false),
 	/** The yellow bag of the postman, at the side by its strap (phase 19 [UL-11]). */
-	BORSA_POSTINO(false);
+	BORSA_POSTINO(false),
+	/** The umbrellas of the rainy days, open over the head (phase 20 [PV-40]). */
+	OMBRELLO_NERO(false), OMBRELLO_ROSSO(false), OMBRELLO_BLU(false);
 
 	private final boolean worn;
 

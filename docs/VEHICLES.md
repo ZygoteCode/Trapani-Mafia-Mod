@@ -133,6 +133,8 @@ Dalla fase 20 i paesi ci sono tutti, e un viaggio porta davvero alla fermata di 
 
 Il traffico va su tutta la provincia: velocità per tipo di strada e per curva, sorpassi, camion in autostrada, trattori con il rimorchio, greggi che attraversano; auto in sosta nei paesi. I particolari sono in [PROVINCIA.md](PROVINCIA.md#le-strade-tra-i-paesi-pv-38).
 
+Dove una strada della provincia è chiusa le auto fanno inversione prima delle transenne; dove si passa uno alla volta aspettano il verde e vanno sull'altra metà (`TrafficDirector.ostacoli`, dato da `provincia/ChiusureInStrada`). Sulle strade piene di buche vanno a tre quarti della velocità, nell'acqua a un terzo (`TrafficDirector.passo`), con l'onda e gli schizzi.
+
 ## Il casco (v0.11.0, fase 16)
 
 Chi va in motorino o in motocarro senza niente in testa (va bene qualsiasi casco o elmo) e passa entro sedici blocchi da un poliziotto, un carabiniere o un vigile riceve la prima volta un avviso a voce, poi la multa di € 83 (articolo 171 del codice della strada), al massimo una volta al giorno (`vehicles/Casco`). In auto e in autobus il casco non serve.

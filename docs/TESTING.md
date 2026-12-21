@@ -76,9 +76,12 @@
 | `RotteTest` | da ogni comune c'è una fermata su una strada vera e una corsa per tornare; gli orari tornano; la corriera ha una strada per entrare in ogni paese |
 | `GrandeViaTest` | il navigatore da Trapani a ogni comune: la via arriva, i passi sono in ordine, intorno a un tratto chiuso; la guida trova paesi e frazioni |
 | `GreggiTest` | i pascoli sono sull'erba e la strada tra i due è libera; gli orari del gregge; `TRAPANI_GREGGE` lo scrive per le anteprime |
+| `ChiusureInStradaTest` | tutte le 256 tratte hanno un posto vero per frana, acqua, cedimento e lavori; quello che ci si mette trova il suo spazio nei chunk veri; chi arriva in auto da tutti e due i lati trova chiuso, rosso o l'altra metà |
+| `AllerteTest` | quante allerte gialle, arancioni e rosse in 200 cicli, le scuole chiuse, le ore della pioggia, la pioggia messa a mano |
+| `MaltempoTest` | le vie che si allagano a Trapani, Mazara, Marsala e Castellammare con l'acqua, le transenne e i sacchi accanto alle porte; le buche delle provinciali consumate, che spariscono dopo i lavori |
 | `PortiTest` | in ogni porto le barche stanno sull'acqua, lungo la banchina, nessuna sopra un'altra; `TRAPANI_PORTI` le scrive per le anteprime |
 | `PaesaniTest` | la gente dei paesi: almeno quaranta persone per comune, nessuna due volte, le stesse nello stesso mondo; i contadini hanno un campo; una giornata a Salemi (i campi alle dieci, il corso e i bar alle sette) |
-| `GenteAnteprimaTest` | scrive chi c'è in un posto a un'ora (`TRAPANI_GENTE="nome:x0,z0,x1,z1@giorno:ora"`), con aspetto, oggetti e gesti, per `tools/preview_gente.py` |
+| `GenteAnteprimaTest` | scrive chi c'è in un posto a un'ora (`TRAPANI_GENTE="nome:x0,z0,x1,z1@giorno:ora"`), con aspetto, oggetti e gesti, per `tools/preview_gente.py`; dove il mondo è quello della città ci mette anche i cittadini. Con `TRAPANI_PIOGGIA=60` quel giorno piovono sessanta millimetri, qui e in `CityPreviewTest`; `TRAPANI_CHIUSURE="SP63#3/FRANA/true"` chiude un tratto e `TRAPANI_BUCHE=10` consuma le strade; `tools/preview_strada.py ... pioggia` disegna il cielo grigio e l'acqua che cade |
 | `RiquadriTempiTest` | un chunk nel centro di ogni paese sotto i 60 ms, il primo di un riquadro sotto i 9 secondi, un riquadro con i suoi piani sotto i 160 MB |
 | `VillaMargheritaTest` | aiuole e viali, i quattro cancelli con i loro otto pilastri, lampioni, panchine e busti sul lastricato e mai in un'aiuola, le palme nelle aiuole, i pappagalli dentro le gabbie |
 | `QuadranteTimeTest` | le lancette dei quadranti a ore note: ore, minuti, giorno del calendario, Sole, fase della Luna |

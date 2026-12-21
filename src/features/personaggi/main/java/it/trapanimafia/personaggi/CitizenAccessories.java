@@ -71,7 +71,7 @@ public final class CitizenAccessories {
 		long clock = e.level().getOverworldClockTime(), day = CityCalendar.day(clock);
 		Abitudini.Momento now = new Abitudini.Momento(r.profession(), e.activity(), r.identity().female(), r.identity().age(), r.identity().index(), e.seated(), e.arrived(),
 				Aspetto.weather(NameDays.dayOfYear(CityCalendar.cycleDay(day))), CityCalendar.weekday(day) == 6, CityCalendar.hour(clock), e.level().getGameTime() / 600,
-				CityCalendar.festa(day));
+				CityCalendar.festa(day), e.level().isRainingAt(e.blockPosition().above(2)));
 		Fair.Stall stall = e.activity() == Activity.WORK && r.onDuty && e.arrived() ? Fair.stall(r.targetX, r.targetZ) : null;
 		return stall == null ? Abitudini.of(now) : Abitudini.stall(stall.goods(), now);
 	}

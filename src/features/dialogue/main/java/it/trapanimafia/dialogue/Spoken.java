@@ -13,6 +13,15 @@ import java.util.UUID;
  */
 public record Spoken(String main, String it, String en, String certainty) {
 
+	/** The same words in the three languages, said first in the one the player has chosen. */
+	public static Spoken of(String scn, String it, String en, String certainty) {
+		return new Spoken(switch (TrapaniConfig.get().dialogue.language) {
+			case "it" -> it;
+			case "en" -> en;
+			default -> scn;
+		}, it, en, certainty);
+	}
+
 	public static Spoken of(DialogueLine line, Map<String, String> vars) {
 		String scn = fill(line.scn(), vars);
 		String it = fill(line.it(), vars);

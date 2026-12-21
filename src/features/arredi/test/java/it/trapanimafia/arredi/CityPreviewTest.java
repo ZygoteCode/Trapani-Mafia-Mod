@@ -61,6 +61,11 @@ class CityPreviewTest {
 			m.setAccessible(true);
 			m.invoke(null);
 		}
+		for (String other : new String[] {"it.trapanimafia.provincia.Allagamenti"}) {
+			java.lang.reflect.Method m = Class.forName(other).getDeclaredMethod("register");
+			m.setAccessible(true);
+			m.invoke(null);
+		}
 		it.trapanimafia.world.live.Mastelli.register();
 		it.trapanimafia.world.live.Lidi.register();
 		it.trapanimafia.residents.sim.Programme.register();
@@ -146,6 +151,32 @@ class CityPreviewTest {
 			if (s.x() >= x0 && s.x() < x1 && s.z() >= z0 && s.z() < z1 && now.hour() >= s.from() && now.hour() < s.to()) {
 				up += town.raise(s) ? 1 : 0;
 			}
+		}
+		// what is asked for square by square, and the closed roads one wants to see: TRAPANI_CHIUSURE="SP33#2/FRANA/true;..."
+		for (var s : it.trapanimafia.world.live.SetUps.around(now.day(), x0, z0, x1, z1)) {
+			if (s.x() >= x0 && s.x() < x1 && s.z() >= z0 && s.z() < z1 && now.hour() >= s.from() && now.hour() < s.to()) {
+				up += town.raise(s) ? 1 : 0;
+			}
+		}
+		if (System.getenv("TRAPANI_BUCHE") != null) { // the holes of the worn roads, as if every stretch had that surface
+			var province = it.trapanimafia.provincia.StatoProvincia.nuovo(now.day());
+			province.fondo.replaceAll((id, v) -> Integer.parseInt(System.getenv("TRAPANI_BUCHE")));
+			for (int x = Math.floorDiv(x0, 128) * 128; x < x1; x += 128) {
+				for (int z = Math.floorDiv(z0, 128) * 128; z < z1; z += 128) {
+					for (var s : it.trapanimafia.provincia.AsfaltoConsumato.buche(province, city, x, z, 128)) {
+						up += town.raise(s) ? 1 : 0;
+					}
+				}
+			}
+		}
+		String shut = System.getenv("TRAPANI_CHIUSURE");
+		for (String one : shut == null || shut.isBlank() ? new String[0] : shut.split(";")) {
+			String[] v = one.split("/");
+			var p = it.trapanimafia.provincia.ChiusureInStrada.trova(it.trapanimafia.provincia.Tratte.of(v[0]), it.trapanimafia.provincia.Strade.Causa.valueOf(v[1]), Boolean.parseBoolean(v[2]), now.day());
+			for (var s : it.trapanimafia.provincia.ChiusureInStrada.cose(p)) {
+				up += town.raise(s) ? 1 : 0;
+			}
+			System.out.printf("%s a %.0f,%.0f, la strada va %.2f,%.2f, mezza %.1f, lato %d%n", one, p.x(), p.z(), p.point(0, 0)[2], p.point(0, 0)[3], p.half(), p.side());
 		}
 		// the lights on wheels of the road works, five seconds into their turns
 		for (var s : it.trapanimafia.world.live.SensiAlternati.today(now.day())) {
@@ -308,6 +339,7 @@ class CityPreviewTest {
 
 	@Test
 	void buildsTheStreets() throws Exception {
+		it.trapanimafia.provincia.Allagamenti.attesa = true;
 		CityRepository.Loaded city = CityRepository.get();
 		assertNotNull(city, "city data");
 		String asked = System.getenv("TRAPANI_ANTEPRIMA");
@@ -318,6 +350,9 @@ class CityPreviewTest {
 		String hour = System.getenv("TRAPANI_ORA");
 		if (hour != null && hour.contains(":")) {
 			it.trapanimafia.world.Colture.day(Long.parseLong(hour.split(":")[0])); // the fields in their month
+			if (System.getenv("TRAPANI_PIOGGIA") != null) { // so many millimetres of rain that day
+				it.trapanimafia.core.provincia.Tempo.forza(Long.parseLong(hour.split(":")[0]), Integer.parseInt(System.getenv("TRAPANI_PIOGGIA")));
+			}
 		}
 		for (String place : (asked == null || asked.isBlank() ? PLACES : asked).split(";")) {
 			String[] named = place.split(":"), at = named[1].split(",");

@@ -3,12 +3,14 @@ package it.trapanimafia.provincia.client;
 import it.trapanimafia.TrapaniMafiaMod;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.TrapaniIds;
+import it.trapanimafia.core.provincia.Allerte;
 import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.core.provincia.Comuni.Problema;
 import it.trapanimafia.core.provincia.Mappa;
 import it.trapanimafia.memoria.client.MemoriaClient;
 import it.trapanimafia.memoria.client.PagineProvincia;
 import it.trapanimafia.phone.client.PhoneApps;
+import it.trapanimafia.provincia.AllerteMeteo;
 import it.trapanimafia.provincia.Amministrazione;
 import it.trapanimafia.provincia.Bollettino;
 import it.trapanimafia.provincia.Consorzio;
@@ -202,6 +204,7 @@ final class ProvinciaApp implements PhoneApps.App {
 		}
 		mapped = new int[] {x - left, oy - top, mw, mh};
 		y += mh + 3;
+		y = alert(g, font, x, y, w, s);
 		// what the colours say: the button goes round the problems
 		Component what = theme == null ? Component.translatable(KEY + "tema.zone") : Component.translatable(KEY + "problema." + theme.name().toLowerCase(Locale.ROOT));
 		g.fill(x, y, x + w, y + 13, 0xFFE4E8EC);
@@ -221,6 +224,26 @@ final class ProvinciaApp implements PhoneApps.App {
 		y = wrap(g, font, Component.translatable(KEY + "meteo", Racconto.SCHERMO.tempo(s.giorno)), x, y, w, SOFT) + 3;
 		y = wrap(g, font, Component.translatable(KEY + "ultime").withStyle(ChatFormatting.BOLD), x, y, w, HEAD);
 		return news(g, font, x, y, w, s, null, 6);
+	}
+
+	private static final int[] ALERT = {0, 0xFFF2C21B, 0xFFE8842A, 0xFFC02B22};
+
+	/** The weather alert of today, or in the evening the one for tomorrow, in its colour, with what to do. */
+	private int alert(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s) {
+		var level = Minecraft.getInstance().level;
+		Allerte.Allerta now = Allerte.di(s.giorno), next = Allerte.di(s.giorno + 1);
+		boolean today = now.almeno(Allerte.Livello.GIALLA);
+		if (!today && (!next.almeno(Allerte.Livello.GIALLA) || level == null || CityCalendar.hour(level.getOverworldClockTime()) < 16)) {
+			return y;
+		}
+		Allerte.Allerta a = today ? now : next;
+		Component text = Component.translatable(KEY + (today ? "allerta.oggi" : "allerta.domani"), AllerteMeteo.titolo(Racconto.SCHERMO, a)).withStyle(ChatFormatting.BOLD);
+		int high = 6 + 10 * font.split(text, w - 12).size() + 10 * font.split(AllerteMeteo.consiglio(Racconto.SCHERMO, a), w - 12).size();
+		g.fill(x, y, x + w, y + high, 0xFFFFF6E4);
+		g.fill(x, y, x + 5, y + high, ALERT[a.livello().ordinal()]);
+		int in = wrap(g, font, text, x + 9, y + 3, w - 12, a.livello() == Allerte.Livello.ROSSA ? BAD : INK);
+		wrap(g, font, AllerteMeteo.consiglio(Racconto.SCHERMO, a), x + 9, in, w - 12, SOFT);
+		return y + high + 4;
 	}
 
 	/** The last facts, of the province or of a comune. */

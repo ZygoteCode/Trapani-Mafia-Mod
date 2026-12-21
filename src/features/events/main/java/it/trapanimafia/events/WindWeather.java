@@ -31,7 +31,10 @@ public final class WindWeather {
 		if (wind == CityWeather.Wind.CALMO || hour < 8 || hour >= 20) {
 			return;
 		}
-		// the scirocco is a dry wind: no rain on its days
+		// the scirocco is a dry wind: no rain on its days, unless it brings the one with the sand in it
+		if (it.trapanimafia.core.provincia.Allerte.piove(day, hour) > 0) {
+			return;
+		}
 		if (wind == CityWeather.Wind.SCIROCCO && city.getGameTime() % 200 == 1 && (city.isRaining() || city.getServer().overworld().isRaining())) {
 			var server = city.getServer();
 			server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), "weather clear 12000");

@@ -229,6 +229,20 @@ public final class EventsFeature implements ModInitializer {
 				FishingFleet.get().returnAll(city);
 			}
 		});
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(MeteoDelGiorno::tick);
+		ServerLifecycleEvents.SERVER_STARTED.register(server -> MeteoDelGiorno.again());
+		// the rain of today by hand: the sky, the alerts and the streets under water follow (phase 20 [PV-40])
+		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("pioggia").requires(TrapaniCommands.ADMIN)
+				.then(Commands.argument("millimetri", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 150)).executes(c -> {
+					int mm = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "millimetri");
+					long day = RoutinePlanner.day(c.getSource().getServer().overworld().getOverworldClockTime());
+					it.trapanimafia.core.provincia.Tempo.forza(day, mm);
+					MeteoDelGiorno.again();
+					it.trapanimafia.world.live.SetUps.again();
+					double[] r = it.trapanimafia.core.provincia.Allerte.pioggia(day);
+					c.getSource().sendSuccess(() -> Component.translatable("trapani_mafia.weather.rain", mm, r == null ? "-" : it.trapanimafia.core.CityCalendar.clock(r[0]), r == null ? "-" : it.trapanimafia.core.CityCalendar.clock(r[1])), true);
+					return 1;
+				}))));
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
 			Ambulante.clear();
 			Panaru.clear();

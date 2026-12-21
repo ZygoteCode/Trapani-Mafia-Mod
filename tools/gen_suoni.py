@@ -913,6 +913,47 @@ def abbaio_2():
     return bark((0.0, 0.27, 0.62), 190)
 
 
+@sound("provincia", group="sacco_sabbia")
+def sacco_sabbia_1():
+    """A sandbag that lands on another: a dull thud, and the sand that settles in the jute."""
+    return sandbag(0)
+
+
+@sound("provincia", group="sacco_sabbia")
+def sacco_sabbia_2():
+    return sandbag(1)
+
+
+def sandbag(k):
+    t = time(0.42)
+    thud = np.sin(2 * np.pi * np.cumsum(92 - 8 * k + 60 * np.exp(-t * 60)) / RATE) * np.exp(-t * 24) * np.minimum(1, t * 500)
+    settle = band(noise(len(t), 701 + k), 900, 4200) * np.minimum(1, t * 90) * np.exp(-t * (11 + 3 * k))
+    return thud + 0.42 * settle + 0.5 * band(noise(len(t), 711 + k), 120, 520) * np.exp(-t * 30)
+
+
+@sound("provincia", group="ruote_acqua")
+def ruote_acqua_1():
+    """Wheels through a street under water: the wave that opens before them, and the drops that fall back."""
+    return wade(0)
+
+
+@sound("provincia", group="ruote_acqua")
+def ruote_acqua_2():
+    return wade(1)
+
+
+def wade(k):
+    t = time(1.0)
+    swell = np.sin(np.pi * np.minimum(1, t / (0.62 + 0.12 * k))) ** 1.4 * np.exp(-np.maximum(0, t - 0.35) * 3)
+    wave = band(noise(len(t), 721 + k), 260, 2600) * swell
+    drops = np.zeros(len(t))
+    r = rng(731 + k)
+    for start in np.sort(r.uniform(0.2, 0.9, 16)):
+        u = np.maximum(0, t - start)
+        drops += (t >= start) * np.sin(2 * np.pi * (r.uniform(900, 2100) + 900 * u) * u) * np.exp(-u * 60) * r.uniform(0.1, 0.35)
+    return wave + drops
+
+
 def bark(starts, low):
     t = time(starts[-1] + 0.4)
     out = np.zeros(len(t))
