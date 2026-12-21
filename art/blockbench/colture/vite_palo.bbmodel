@@ -1,0 +1,143 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "vite_palo",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 16,
+		"height": 16
+	},
+	"elements": [
+		{
+			"uuid": "607761ef-ba2e-4ae0-9fe2-286fee1da3e8",
+			"name": "palo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				0,
+				0,
+				7
+			],
+			"to": [
+				1.8,
+				27,
+				9
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						1.8,
+						16
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						2,
+						16
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						1.8,
+						16
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						2,
+						16
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						1.8,
+						2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"607761ef-ba2e-4ae0-9fe2-286fee1da3e8"
+	],
+	"textures": [
+		{
+			"uuid": "04a21101-0c5f-4529-a500-27fa6cc5aacd",
+			"name": "vite_palo.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACjElEQVR4nD2T65KaQBSEGxiY4Sqo0XXdtUweLo+Q/3nRbDaVVeMNVOQ2XFLnmApVFlXImdP9dWN8//Z1KO4llJIQwsJoFOCcXlHcK4zHEUzTRN/38DyF8/mKOA5wPl3gBS7fzTDw+E/Xk6jrBmVZo6k1Xl/nOJ4y2LbgX5rd0A8D6IqTCFl6w2QSQ2y2B6xXz9hs9oiTEEpKSOmgKCpMJwk/F0LAcWxYpsnq7nmJ1WqBoqwg5vMJ8rzA4vkTttsjpGqgpMObpLQRhj4AA1LZCDwPP37+RhyHOJ8vGDDAJLld3+PjYw+lHPRdj9MpYxX3ewnDMGA7AsKysNsdkcQRtG7hBy48pWBGkY+u60BKaEBrzZ7brmPZtEA3GodDirppmBctMQ0DQehBEO3JeIS39w3WqwXyvIRyJeqqweXyADd/mvBhNESQw8hnhW9vHzDLqsL7ry2kQ74NDAZQFhV022I2G/NgfisYnOsqNI3+D5K4CYpCuSUMGGi0hmMLztv3FVOmXhDcIPCQZlcEgftgNQyoqxrmMAycKYEh713X8xB1gGI3TQOr1ROKokRdaz6cypVdbrhccpi0JYoCfkD+WPK9hO+5DJcOpCQIahh6cKTN8qkTSTKCqMqGc03TC47HlF/u+wEvLzNo3WG/P/HGL+slGt3CsiyuPKVFagTVlzYtlzNOIIlD7P6ccNin8AMP02kCz5U4/LMUeC4Xj9SSCrNtO+x2J2RZDmFbuOUFqrphSFQoyp0g0oCrHOwPZ7YxncaQroQ5ncRYLKYcD7WNrsD3UNU1fN9lv7a00bYtQ/u8XuJ2vSNNr6xMUJ/pg3pZPjyTPIqWvgOyR3Dn8zHGScQq+uHRQqkkjscMfwF1NYX0s+CRZwAAAABJRU5ErkJggg==",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/vite_palo.png",
+			"width": 16,
+			"height": 16,
+			"uv_width": 16,
+			"uv_height": 16,
+			"folder": "block/arredi",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"ambientocclusion": false,
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

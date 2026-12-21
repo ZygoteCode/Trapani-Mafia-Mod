@@ -1,6 +1,7 @@
 package it.trapanimafia.world.gen;
 
 import it.trapanimafia.world.CityIndex;
+import it.trapanimafia.world.Derivato;
 import it.trapanimafia.world.city.CityData;
 import it.trapanimafia.world.city.CityEnums.BuildingKind;
 import it.trapanimafia.world.city.CityFeatures.Building;
@@ -46,22 +47,17 @@ public final class Houses {
 		}
 	}
 
-	private record Known(CityData data, Recent houses, ConcurrentHashMap<Long, Object> trades, ConcurrentHashMap<Integer, Object> churches) {
+	private record Known(Recent houses, ConcurrentHashMap<Long, Object> trades, ConcurrentHashMap<Integer, Object> churches) {
 	}
 
 	private static final Object NONE = new Object();
-	private static volatile Known known;
+	private static final Derivato<Known> KEPT = new Derivato<>((data, index) -> new Known(new Recent(), new ConcurrentHashMap<>(), new ConcurrentHashMap<>()));
 
 	private Houses() {
 	}
 
 	private static Known known(CityData data) {
-		Known k = known;
-		if (k == null || k.data != data) {
-			k = new Known(data, new Recent(), new ConcurrentHashMap<>(), new ConcurrentHashMap<>());
-			known = k;
-		}
-		return k;
+		return KEPT.of(data);
 	}
 
 	/** A building with its fronts and its rooms, or null for those that have no grammar: churches, towers, ruins. */

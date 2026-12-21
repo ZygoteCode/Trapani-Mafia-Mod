@@ -9,8 +9,11 @@ import java.io.IOException;
 import java.io.InputStream;
 
 /**
- * Lazily loads the bundled city dataset and its spatial index exactly once (thread-safe: world generation
- * workers may request it concurrently).
+ * The datasets of the world with their spatial index, read the first time they are needed (thread-safe: world generation workers may ask for them at once).
+ * <p>
+ * The city of Trapani is one ({@link #get}), read once and kept: everything that lives in the city uses it. The rest of the province is in squares of
+ * {@link #SIDE} blocks made by the same importer (phase 20 [PV-2]): {@link #at} gives the one of a place, reading it when somebody gets there. The last
+ * {@link #LATELY} asked for are kept; the others as long as there is memory for them.
  */
 public final class CityRepository {
 	public static final String RESOURCE = "/data/trapani_mafia/city/trapani_city.tpcd";
@@ -55,6 +58,21 @@ public final class CityRepository {
 		}
 	}
 
+	/** The side of the squares of the province; square (c, r) goes from (c * SIDE, r * SIDE). Each has some blocks of the next ones around it. */
+	public static final int SIDE = 8192;
+	private static final String SQUARE = "/data/trapani_mafia/provincia/r_%d_%d.tpcd";
+	/** How many squares are kept in any case, some twenty megabytes each: the four of whoever is near a corner, and as many for somebody else. */
+	private static final int LATELY = 9;
+
+	private static final class Square {
+		private volatile java.lang.ref.SoftReference<Loaded> known;
+		private volatile boolean none;
+	}
+
+	private static final java.util.concurrent.ConcurrentHashMap<Long, Square> SQUARES = new java.util.concurrent.ConcurrentHashMap<>();
+	private static final java.util.ArrayDeque<Loaded> RECENT = new java.util.ArrayDeque<>();
+	private static volatile Loaded last;
+
 	private static volatile Loaded loaded;
 	private static volatile boolean failed;
 
@@ -85,6 +103,100 @@ public final class CityRepository {
 				}
 			}
 			return loaded;
+		}
+	}
+
+	/** The dataset of a place: the city where it reaches, elsewhere the square of the province; null in the open sea and beyond the province. */
+	public static Loaded at(int x, int z) {
+		return over(x, z, x, z);
+	}
+
+	/** The dataset a rectangle is built from: the city when it is all inside its region, or else the square of its middle, which reaches a little beyond its sides. */
+	public static Loaded over(int x0, int z0, int x1, int z1) {
+		Loaded city = get();
+		if (city != null && city.data().inRegion(x0, z0) && city.data().inRegion(x1, z1)) {
+			return city;
+		}
+		return square(Math.floorDiv((x0 + x1) / 2, SIDE), Math.floorDiv((z0 + z1) / 2, SIDE));
+	}
+
+	/** Like {@link #at}, for whoever cannot wait a second (the screen): null while the square is being read aside. */
+	public static Loaded ready(int x, int z) {
+		Loaded city = get();
+		if (city != null && city.data().inRegion(x, z)) {
+			return city;
+		}
+		int c = Math.floorDiv(x, SIDE), r = Math.floorDiv(z, SIDE);
+		Square s = SQUARES.get(key(c, r));
+		Loaded known = s == null || s.known == null ? null : s.known.get();
+		if (known == null && (s == null || !s.none) && READING.add(key(c, r))) {
+			Thread.ofVirtual().name("trapani-riquadro").start(() -> {
+				try {
+					square(c, r);
+				} finally {
+					READING.remove(key(c, r));
+				}
+			});
+		}
+		return known;
+	}
+
+	private static final java.util.Set<Long> READING = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+	private static long key(int c, int r) {
+		return (long) c << 32 | r & 0xFFFFFFFFL;
+	}
+
+	/** Square (c, r) of the province, or null when there is none: only the sea is there, or another province. */
+	public static Loaded square(int c, int r) {
+		Loaded l = last;
+		if (l != null && Math.floorDiv((l.data().regionMinX() + l.data().regionMaxX()) / 2, SIDE) == c && Math.floorDiv((l.data().regionMinZ() + l.data().regionMaxZ()) / 2, SIDE) == r) {
+			return l;
+		}
+		Square s = SQUARES.computeIfAbsent(key(c, r), k -> new Square());
+		if (s.none) {
+			return null;
+		}
+		l = s.known == null ? null : s.known.get();
+		if (l == null) {
+			synchronized (s) {
+				l = s.known == null ? null : s.known.get();
+				if (l == null && !s.none) {
+					l = read(c, r);
+					s.none = l == null;
+					s.known = new java.lang.ref.SoftReference<>(l);
+				}
+			}
+		}
+		if (l != null) {
+			last = l;
+			synchronized (RECENT) {
+				if (RECENT.peekFirst() != l) {
+					RECENT.remove(l);
+					RECENT.addFirst(l);
+					while (RECENT.size() > LATELY) {
+						RECENT.removeLast();
+					}
+				}
+			}
+		}
+		return l;
+	}
+
+	private static Loaded read(int c, int r) {
+		long t0 = System.nanoTime();
+		String name = String.format(java.util.Locale.ROOT, SQUARE, c, r);
+		try (InputStream in = CityRepository.class.getResourceAsStream(name)) {
+			if (in == null) {
+				return null;
+			}
+			CityData data = CityDataIO.read(in);
+			Loaded l = new Loaded(data, new CityIndex(data));
+			TrapaniMafiaMod.LOGGER.info("Riquadro {} {} della provincia caricato in {} ms: {} edifici, {} strade", c, r, (System.nanoTime() - t0) / 1_000_000, data.buildings().size(), data.roads().size());
+			return l;
+		} catch (IOException | RuntimeException e) {
+			TrapaniMafiaMod.LOGGER.error("Impossibile caricare il riquadro {} {} della provincia", c, r, e);
+			return null;
 		}
 	}
 }

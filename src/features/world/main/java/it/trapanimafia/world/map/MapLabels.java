@@ -53,6 +53,9 @@ public final class MapLabels {
 	 * @param width  how wide a text is, in the same pixels
 	 * @param height how high a line is
 	 */
+	/** The names written large: the towns with a Comune of their own. */
+	private static final java.util.Set<String> TOWNS = it.trapanimafia.core.provincia.Comuni.all().stream().map(it.trapanimafia.core.provincia.Comuni.Profilo::nome).collect(java.util.stream.Collectors.toUnmodifiableSet());
+
 	public static List<Label> of(CityRepository.Loaded city, double cx, double cz, double blocks, int w, int h, String language, ToIntFunction<String> width, int height) {
 		CityData data = city.data();
 		double x0 = cx - w / 2.0 * blocks, z0 = cz - h / 2.0 * blocks;
@@ -64,7 +67,7 @@ public final class MapLabels {
 			if (p.kind() != PoiKind.QUARTIERE || name == null) {
 				continue;
 			}
-			boolean town = name.equals("Trapani") || name.equals("Erice") || name.equals("Paceco") || name.equals("Valderice");
+			boolean town = TOWNS.contains(name);
 			if (town ? blocks >= 2.5 : blocks < 14 && blocks > 0.9) {
 				wanted.add(new Wanted(new Label(name, town ? Kind.TOWN : Kind.QUARTER, (p.blockX() + 0.5 - x0) / blocks, (p.blockZ() + 0.5 - z0) / blocks, 0, null), town ? 0 : 3, 0));
 			}

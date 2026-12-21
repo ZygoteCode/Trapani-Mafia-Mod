@@ -81,7 +81,7 @@ public final class House {
 		this.sells = sells;
 		this.building = data.buildings().get(b);
 		this.trades = trades;
-		this.erice = lot -> onTheMountain(CityTerrain.lotY(data, index, b, lot));
+		this.erice = lot -> data.city() && onTheMountain(CityTerrain.lotY(data, index, b, lot));
 		this.grounds = Grounds.of(data, index, b);
 		this.fronts = Fronts.of(building, (x, z) -> !CityTerrain.built(data, index, x, z));
 		this.lots = new AtomicReferenceArray<>(Math.max(1, building.lots().size()));
@@ -347,6 +347,9 @@ public final class House {
 
 	/** Whether a building has a terrace instead of a roof of tiles: the little rooms down in the city, not the low houses of Erice. */
 	static boolean flat(Building b, int height, boolean erice) {
+		if (Stili.dammuso(b)) {
+			return false; // the vault of a dammuso, however low it is
+		}
 		return switch (b.roof()) {
 			case FLAT, NONE -> true;
 			default -> height < 4 || height < 6 && !erice;

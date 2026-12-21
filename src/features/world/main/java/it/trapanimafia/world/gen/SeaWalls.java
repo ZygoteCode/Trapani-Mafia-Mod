@@ -1,6 +1,7 @@
 package it.trapanimafia.world.gen;
 
 import it.trapanimafia.world.CityIndex;
+import it.trapanimafia.world.Derivato;
 import it.trapanimafia.world.city.CityData;
 import it.trapanimafia.world.city.CityEnums.BarrierKind;
 import it.trapanimafia.world.city.CityFeatures.Barrier;
@@ -30,22 +31,13 @@ public final class SeaWalls {
 		}
 	}
 
-	private static volatile CityData cachedFor;
-	private static volatile Plan cached;
+	private static final Derivato<Plan> KEPT = new Derivato<>((data, index) -> plan(data));
 
 	private SeaWalls() {
 	}
 
 	public static Plan of(CityData data, CityIndex index) {
-		if (cachedFor != data) {
-			synchronized (SeaWalls.class) {
-				if (cachedFor != data) {
-					cached = plan(data);
-					cachedFor = data;
-				}
-			}
-		}
-		return cached;
+		return KEPT.of(data);
 	}
 
 	static Plan plan(CityData data) {

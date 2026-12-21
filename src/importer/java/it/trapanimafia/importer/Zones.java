@@ -31,7 +31,76 @@ final class Zones {
 	private Zones() {
 	}
 
+	/** The towns of the province, while a square of it is being built (RiquadriImporter); null for the city. */
+	static Towns towns;
+
+	/** The old middles of the towns: where, and how far they go. */
+	static final class Towns {
+		/** A town: its middle in blocks, how far its old houses go, whether they are of the Middle Ages or of the baroque, how many of the low ones have a roof of tiles. */
+		record Town(double x, double z, int radius, boolean medieval, double tiles) {
+		}
+
+		/** Pantelleria, the only island of the dammusi: south of here in blocks. */
+		private static final double DAMMUSI = 100_000;
+
+		/** The roof of a low house nobody has seen from above. */
+		it.trapanimafia.world.city.CityEnums.RoofShape roof(double x, double z, Epoch epoch, double height, double area, long hash) {
+			int roll = (int) Math.floorMod(hash >> 7, 100);
+			if (z > DAMMUSI) {
+				return (epoch == Epoch.COUNTRY || epoch == Epoch.VILLAGE) && height < 7.5 && area < 280 && roll < 82 ? it.trapanimafia.world.city.CityEnums.RoofShape.DOME : it.trapanimafia.world.city.CityEnums.RoofShape.FLAT;
+			}
+			Town t = nearest(x, z);
+			double share = t == null ? 0.2 : epoch == Epoch.POSTWAR ? t.tiles * 0.35 : t.tiles;
+			return height < 16 && area < 460 && roll < share * 100 ? it.trapanimafia.world.city.CityEnums.RoofShape.HIPPED : it.trapanimafia.world.city.CityEnums.RoofShape.FLAT;
+		}
+
+		final java.util.List<Town> all;
+
+		Towns(java.util.List<Town> all) {
+			this.all = all;
+		}
+
+		private Town nearest(double x, double z) {
+			Town best = null;
+			for (Town t : all) {
+				if (best == null || Math.hypot(t.x - x, t.z - z) / Math.max(120, t.radius) < Math.hypot(best.x - x, best.z - z) / Math.max(120, best.radius)) {
+					best = t;
+				}
+			}
+			return best;
+		}
+
+		boolean old(double x, double z) {
+			Town t = nearest(x, z);
+			return t != null && Math.hypot(t.x - x, t.z - z) < t.radius;
+		}
+
+		/** The old middle, the streets of the nineteenth century round it, what was built after the war, the villages and the farms. */
+		Epoch of(double x, double z, BuildingKind kind, boolean shed, double density) {
+			if (shed || kind == BuildingKind.INDUSTRIAL || kind == BuildingKind.WAREHOUSE) {
+				return Epoch.WORKS;
+			}
+			Town t = nearest(x, z);
+			double far = t == null ? 1e9 : Math.hypot(t.x - x, t.z - z);
+			if (t != null && t.radius > 0) {
+				if (far < t.radius) {
+					return t.medieval ? Epoch.MEDIEVAL : Epoch.BAROQUE;
+				}
+				if (far < t.radius * 1.35 && density >= SPARSE) {
+					return Epoch.NINETEENTH;
+				}
+				if (far < t.radius * 1.8 && density >= SPARSE) {
+					return Epoch.TWENTIETH;
+				}
+			}
+			return density < SPARSE ? Epoch.COUNTRY : far < 2_600 ? Epoch.POSTWAR : Epoch.VILLAGE;
+		}
+	}
+
 	static boolean onTheMountain(double x, double z) {
+		if (towns != null) {
+			return false; // the towns on the hills are not Erice
+		}
 		TerrainModel terrain = TerrainModel.get();
 		return terrain != null && terrain.heightAt(x, z) >= BORGO;
 	}
@@ -41,6 +110,9 @@ final class Zones {
 	 * @param density how much of the ground round it is built on
 	 */
 	static Epoch of(double x, double z, BuildingKind kind, boolean historic, boolean shed, double density) {
+		if (towns != null) {
+			return towns.of(x, z, kind, shed, density);
+		}
 		if (onTheMountain(x, z)) {
 			return Epoch.ERICE;
 		}

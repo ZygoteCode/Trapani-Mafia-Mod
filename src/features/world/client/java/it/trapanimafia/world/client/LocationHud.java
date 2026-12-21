@@ -53,9 +53,16 @@ public final class LocationHud {
 	}
 
 	static void update(Minecraft mc) {
-		CityRepository.Loaded city = CityRepository.get();
-		if (mc.player == null || mc.level == null || city == null || mc.level.dimension() != TrapaniWorld.LEVEL) {
+		if (mc.player == null || mc.level == null || mc.level.dimension() != TrapaniWorld.LEVEL) {
 			lines = List.of();
+			return;
+		}
+		CityRepository.Loaded city = CityRepository.ready(mc.player.getBlockX(), mc.player.getBlockZ());
+		it.trapanimafia.core.provincia.Comuni.Profilo comune = it.trapanimafia.core.provincia.Comuni.at(mc.player.getX(), mc.player.getZ());
+		if (city == null) {
+			// the open sea, or a square of the province that is still being read
+			lines = List.of(Component.translatable(comune == null ? "trapani_mafia.hud.sea" : "trapani_mafia.hud.no_street").withStyle(ChatFormatting.BOLD),
+					comune == null ? Component.translatable("trapani_mafia.hud.canale") : Component.literal(comune.nome()));
 			return;
 		}
 		var look = mc.player.getLookAngle();
@@ -64,11 +71,11 @@ public final class LocationHud {
 		MutableComponent street = here.street() == null ? Component.translatable("trapani_mafia.hud.no_street")
 				: here.number() == null ? Component.literal(here.street()) : Component.translatable("trapani_mafia.hud.street_number", here.street(), here.number());
 		out.add(street.withStyle(ChatFormatting.BOLD));
-		String other = here.inComune() ? null : CityPlaces.comuneOf(here.quarter());
+		String other = here.inComune() ? null : comune != null && !comune.id().equals("trapani") ? comune.nome() : CityPlaces.comuneOf(here.quarter());
 		Component where = other != null ? Component.translatable("trapani_mafia.hud.comune", other)
 				: Component.translatable(here.inComune() ? "trapani_mafia.hud.in_comune" : "trapani_mafia.hud.out_comune");
 		// "Il Palazzo · Trapani", "Xitta · Trapani", "Erice · fuori dal comune di Trapani"; never "Trapani · Trapani"
-		boolean same = here.quarter() == null || (here.inComune() && here.quarter().equals("Trapani"));
+		boolean same = here.quarter() == null || (here.inComune() && here.quarter().equals("Trapani")) || here.quarter().equals(other);
 		out.add(same ? where.copy() : Component.literal(here.quarter() + " · ").append(where));
 		boolean sea = mc.level.getBlockState(mc.player.blockPosition()).is(Blocks.WATER)
 				|| mc.level.getBlockState(mc.player.blockPosition().below()).is(Blocks.WATER);

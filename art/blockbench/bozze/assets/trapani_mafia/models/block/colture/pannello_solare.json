@@ -1,0 +1,172 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "0": "trapani_mafia:block/arredi/pannello_solare",
+  "1": "trapani_mafia:block/arredi/gamba_zincata",
+  "particle": "trapani_mafia:block/arredi/pannello_solare"
+ },
+ "elements": [
+  {
+   "name": "pannello",
+   "from": [
+    0,
+    13,
+    1
+   ],
+   "to": [
+    16,
+    13.8,
+    17
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#0"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#0"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     13,
+     9
+    ],
+    "axis": "x",
+    "angle": 28
+   }
+  },
+  {
+   "name": "gamba_nord",
+   "from": [
+    7,
+    0,
+    3
+   ],
+   "to": [
+    8.4,
+    17,
+    4.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      1.4,
+      16
+     ],
+     "texture": "#1"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      1.4,
+      16
+     ],
+     "texture": "#1"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      1.4,
+      16
+     ],
+     "texture": "#1"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      1.4,
+      16
+     ],
+     "texture": "#1"
+    }
+   }
+  },
+  {
+   "name": "gamba_sud",
+   "from": [
+    7,
+    0,
+    13
+   ],
+   "to": [
+    8.4,
+    11,
+    14.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      1.4,
+      11
+     ],
+     "texture": "#1"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      1.4,
+      11
+     ],
+     "texture": "#1"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      1.4,
+      11
+     ],
+     "texture": "#1"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      1.4,
+      11
+     ],
+     "texture": "#1"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,324 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "pomodoro_1",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 16,
+		"height": 16
+	},
+	"elements": [
+		{
+			"uuid": "1ca37c65-8eae-4e70-8858-73bbb5ed6d7e",
+			"name": "foglie",
+			"origin": [
+				8,
+				0,
+				8
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				0,
+				0,
+				8
+			],
+			"to": [
+				16,
+				18,
+				8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0,
+			"rotation_axis": "y"
+		},
+		{
+			"uuid": "ed73757b-458e-4ac5-b3b7-f74221c03f9a",
+			"name": "foglie",
+			"origin": [
+				8,
+				0,
+				8
+			],
+			"rotation": [
+				0,
+				60,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				0,
+				0,
+				8
+			],
+			"to": [
+				16,
+				18,
+				8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0,
+			"rotation_axis": "y"
+		},
+		{
+			"uuid": "46870feb-40fb-43d9-98cc-1b2bca592340",
+			"name": "foglie",
+			"origin": [
+				8,
+				0,
+				8
+			],
+			"rotation": [
+				0,
+				-60,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				0,
+				0,
+				8
+			],
+			"to": [
+				16,
+				18,
+				8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0,
+			"rotation_axis": "y"
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"1ca37c65-8eae-4e70-8858-73bbb5ed6d7e",
+		"ed73757b-458e-4ac5-b3b7-f74221c03f9a",
+		"46870feb-40fb-43d9-98cc-1b2bca592340"
+	],
+	"textures": [
+		{
+			"uuid": "0b224c77-d80a-476e-b430-e7e160d00c5a",
+			"name": "pomodoro_1.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABrklEQVR4nKWTTWvUUBSGn3xOkplJ22kjqCiuSitVEK0FF4IKggtxIX7tXOjCjSuh/0AXgnThUvwHoogLf4KIunYjWJgyONo2Jk0yyUxypFFRO1+K7+Zw7r3nOee+lwtj9OLRVRm1r44D+BsB/wWYbLj/Bjh2af6PkR9/XP17wNK1BemEGYuXD5aQC8tL4rcizt85XubX756U0RMo4O130UytTKUQag0L3VC5+eCU+J/jPoj6e2I5Ok5VK+O2nt9/rTQ/BDy990rRNJWJGbtssqPnL527fVS21hPcXQ7BZkawnpBFXZwpi7dP3u8oHTCBqirUZ2yKnuB/ikFg3+wkvTTnzI3DMhaQ9wo2WxGt1ZA0ykoPwo0O3m6H9lrM2VtHxpgI1Kdt8iyn4hiIQG3KwrB0OmFKey1i8eLccBNfPnyn2IZKUQizh6ZpeBZf2xFJmGJPVMqJRpoIMH/6gGRxF7Nq4u1xyjWjolGvmTxbedN3vu8K3t5q6bpV1XHrJlthF9vUBhZv6/uD/9CJK3MSfEnQdI3YT2kWQhJkNPPhH3KAiRaSC7ZrUvyMvWIo4Bv5P55NIJfWiwAAAABJRU5ErkJggg==",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/pomodoro_1.png",
+			"width": 16,
+			"height": 16,
+			"uv_width": 16,
+			"uv_height": 16,
+			"folder": "block/arredi",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"ambientocclusion": false,
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

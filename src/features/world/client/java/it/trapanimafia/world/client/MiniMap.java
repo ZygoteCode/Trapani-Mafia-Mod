@@ -56,8 +56,8 @@ public final class MiniMap {
 				}
 			}
 			if (++ticks % 20 == 0) {
-				CityRepository.Loaded city = CityRepository.get();
-				Poi near = mc.player == null || city == null ? null : CityPlaces.nearestQuarterPoi(city, mc.player.getBlockX(), mc.player.getBlockZ());
+				CityRepository.Loaded city = mc.player == null ? null : CityRepository.ready(mc.player.getBlockX(), mc.player.getBlockZ());
+				Poi near = city == null ? null : CityPlaces.nearestQuarterPoi(city, mc.player.getBlockX(), mc.player.getBlockZ());
 				String name = near == null ? null : city.data().string(near.name());
 				quarter = name == null ? "" : name;
 			}

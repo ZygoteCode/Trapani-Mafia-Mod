@@ -1,5 +1,6 @@
 package it.trapanimafia.world.gen;
 
+import it.trapanimafia.world.Derivato;
 import it.trapanimafia.world.city.CityData;
 import it.trapanimafia.world.city.CityEnums;
 import it.trapanimafia.world.city.CityFeatures.Building;
@@ -65,8 +66,7 @@ public final class FishMarket {
 	private record Place(double distance, Run run, double along, boolean square) {
 	}
 
-	private static volatile CityData cachedFor;
-	private static volatile FishMarket cached;
+	private static final Derivato<FishMarket> KEPT = new Derivato<>((data, index) -> find(data));
 
 	private final Polygon2 shape;
 	private final double fountainX, fountainZ;
@@ -79,30 +79,29 @@ public final class FishMarket {
 
 	/** The market of the city data, or null if the building or its fountain is missing. */
 	public static FishMarket of(CityData data) {
-		if (cachedFor != data) {
-			FishMarket found = null;
-			for (Building b : data.buildings()) {
-				if (b.landmark() != CityEnums.Landmark.MERCATO_PESCE) {
-					continue;
-				}
-				double[] c = b.shape().centroid();
-				Poi fountain = null;
-				for (Poi p : data.pois()) {
-					if (p.kind() == CityEnums.PoiKind.MONUMENT && Math.hypot(p.xDm() - c[0], p.zDm() - c[1]) < 400 && !b.shape().contains(p.xDm(), p.zDm())
-							&& (fountain == null || Math.hypot(p.xDm() - c[0], p.zDm() - c[1]) < Math.hypot(fountain.xDm() - c[0], fountain.zDm() - c[1]))) {
-						fountain = p;
-					}
-				}
-				if (fountain != null) {
-					FishMarket market = new FishMarket(b.shape(), fountain.xDm() / 10.0, fountain.zDm() / 10.0);
-					found = market.runs.isEmpty() ? null : market;
-				}
-				break;
+		return KEPT.of(data);
+	}
+
+	private static FishMarket find(CityData data) {
+		for (Building b : data.buildings()) {
+			if (b.landmark() != CityEnums.Landmark.MERCATO_PESCE) {
+				continue;
 			}
-			cached = found;
-			cachedFor = data;
+			double[] c = b.shape().centroid();
+			Poi fountain = null;
+			for (Poi p : data.pois()) {
+				if (p.kind() == CityEnums.PoiKind.MONUMENT && Math.hypot(p.xDm() - c[0], p.zDm() - c[1]) < 400 && !b.shape().contains(p.xDm(), p.zDm())
+						&& (fountain == null || Math.hypot(p.xDm() - c[0], p.zDm() - c[1]) < Math.hypot(fountain.xDm() - c[0], fountain.zDm() - c[1]))) {
+					fountain = p;
+				}
+			}
+			if (fountain == null) {
+				return null;
+			}
+			FishMarket market = new FishMarket(b.shape(), fountain.xDm() / 10.0, fountain.zDm() / 10.0);
+			return market.runs.isEmpty() ? null : market;
 		}
-		return cached;
+		return null;
 	}
 
 	FishMarket(Polygon2 shape, double fountainX, double fountainZ) {

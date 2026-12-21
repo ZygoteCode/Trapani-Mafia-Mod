@@ -1,0 +1,323 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "alberello_3",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 16,
+		"height": 16
+	},
+	"elements": [
+		{
+			"uuid": "dab7b0b2-6b05-4021-837c-eabde370814f",
+			"name": "foglie",
+			"origin": [
+				8,
+				0,
+				8
+			],
+			"rotation": [
+				0,
+				45,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				0.5,
+				0,
+				8
+			],
+			"to": [
+				15.5,
+				14,
+				8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0,
+			"rotation_axis": "y"
+		},
+		{
+			"uuid": "adbc22f5-bcf8-4a1a-89d5-1ab3241663e0",
+			"name": "foglie",
+			"origin": [
+				8,
+				0,
+				8
+			],
+			"rotation": [
+				0,
+				-45,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				0.5,
+				0,
+				8
+			],
+			"to": [
+				15.5,
+				14,
+				8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0,
+			"rotation_axis": "y"
+		},
+		{
+			"uuid": "008599c6-6e24-4b5b-9a4f-2e96679ec1fd",
+			"name": "cima",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				4.6,
+				9.6,
+				4.6
+			],
+			"to": [
+				11.4,
+				9.6,
+				11.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"up": {
+					"uv": [
+						4,
+						4,
+						12,
+						9
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						4,
+						4,
+						12,
+						9
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"dab7b0b2-6b05-4021-837c-eabde370814f",
+		"adbc22f5-bcf8-4a1a-89d5-1ab3241663e0",
+		"008599c6-6e24-4b5b-9a4f-2e96679ec1fd"
+	],
+	"textures": [
+		{
+			"uuid": "5e716684-b7dc-48e5-8717-047f2ffa2d4c",
+			"name": "alberello_3.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABoklEQVR4nGNgGAWDGNRbqfxH5u/J0kDhwwATNsGdGer/Rf//ZZhTbQLWNLPC+P+Lq38YljSaYxjCiC5wepbt/x1n3zN4mwoxvHj3k+HXzg8MvBqMDOwsTAw2E68xEnTBlcc/GGpnXmF8/vYHw/+77xnE9ZgZzl/5z/Dt11+GjW2m/2dVGoNdMcdGCUwzwjSucFD9H3HgNuPmdrP/oq++MHyS4WMQFWBjYLzxjmHHN0YG4QtfGV4xMjP8+PuPgY+NhcE8RJjh87c/EAO2dJj953r8iUHeRorh9oLnDOeVWRiYGBkZmJkZGWQvf2PQNONg0Ou8zLgxRfX/j7sMDELsLAyuO64zwr1wYsNbBhkBNobdkx8wcHoLMlio8zLwnvvM8OzoR4aPv/4y8BiKMfTk6f+XMJFgCN9/m3HuL3aGCCcDhBea0rT/C1/+xsDiIMTAf+ITg5YZB8MZNg4Ghv8MDE9ff2f4f+UngxUvK8MtPQ6GS7c4GGZsOAb3Opix2lHtvyA7C4PLDkQoX1vk8H/r6XcMgVYiDO8+/WYwSz+MEQNUAQCD6pRybJWUXQAAAABJRU5ErkJggg==",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/alberello_3.png",
+			"width": 16,
+			"height": 16,
+			"uv_width": 16,
+			"uv_height": 16,
+			"folder": "block/arredi",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"ambientocclusion": false,
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

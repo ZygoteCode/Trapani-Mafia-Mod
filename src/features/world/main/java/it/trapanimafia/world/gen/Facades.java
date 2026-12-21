@@ -151,7 +151,7 @@ public final class Facades {
 	/** Whether the fronts of a kind of building follow the grammar of its epoch; churches, towers, ruins and canopies have their own ways. */
 	public static boolean grammar(BuildingKind kind) {
 		return switch (kind) {
-			case CHURCH, CHAPEL, CATHEDRAL, TOWER, FORTIFICATION, CASTLE, RUINS, ROOF, GREENHOUSE, STADIUM, CONSTRUCTION -> false;
+			case CHURCH, CHAPEL, CATHEDRAL, TOWER, FORTIFICATION, CASTLE, RUINS, ROOF, GREENHOUSE, STADIUM, CONSTRUCTION, SILO -> false;
 			default -> true;
 		};
 	}

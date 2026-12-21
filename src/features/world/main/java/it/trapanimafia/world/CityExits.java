@@ -30,19 +30,14 @@ public final class CityExits {
 	public record Exit(String road, int x, int z, int inX, int inZ, RoadKind kind) {
 	}
 
-	private static volatile CityData cachedFor;
-	private static volatile List<Exit> cached = List.of();
+	private static final Derivato<List<Exit>> KEPT = new Derivato<>((data, index) -> of(data));
 
 	private CityExits() {
 	}
 
 	/** The gates of this dataset, computed once. */
 	public static List<Exit> cached(CityData data) {
-		if (cachedFor != data) {
-			cached = of(data);
-			cachedFor = data;
-		}
-		return cached;
+		return KEPT.of(data);
 	}
 
 	public static List<Exit> of(CityData data) {

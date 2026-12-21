@@ -1,5 +1,6 @@
 package it.trapanimafia.world.gen.monument;
 
+import it.trapanimafia.world.Derivato;
 import it.trapanimafia.world.city.CityData;
 import it.trapanimafia.world.city.CityEnums.Landmark;
 import it.trapanimafia.world.city.CityFeatures.Building;
@@ -432,23 +433,26 @@ public abstract class Monument {
 
 	// ------------------------------------------------------------------ the monuments of the city
 
-	private record City(CityData data, List<Monument> list, Map<Integer, Monument> byBuilding) {
+	private record City(List<Monument> list, Map<Integer, Monument> byBuilding) {
 	}
 
-	private static volatile City city;
+	private static final Derivato<City> KEPT = new Derivato<>((data, index) -> find(data));
 
 	private static City city(CityData data) {
-		City c = city;
-		if (c == null || c.data() != data) {
-			List<Monument> list = new ArrayList<>(all(data.buildings()));
-			Map<Integer, Monument> by = new HashMap<>();
-			for (Monument m : list) {
-				by.put(m.index(), m);
-				for (int b : m.also()) {
-					by.put(b, m);
-				}
+		return KEPT.of(data);
+	}
+
+	private static City find(CityData data) {
+		List<Monument> list = new ArrayList<>(all(data.buildings()));
+		Map<Integer, Monument> by = new HashMap<>();
+		for (Monument m : list) {
+			by.put(m.index(), m);
+			for (int b : m.also()) {
+				by.put(b, m);
 			}
-			addPlaces(data, list);
+		}
+		addPlaces(data, list);
+		if (data.city()) {
 			// the cableway of Erice: the upper station on an outline of its own, the pylons
 			FuniviaMonte monte = new FuniviaMonte(data);
 			list.add(monte);
@@ -458,14 +462,16 @@ public abstract class Monument {
 			for (it.trapanimafia.world.live.funivia.Linea.Pilone p : it.trapanimafia.world.live.funivia.Linea.PILONI) {
 				list.add(new Pilone(p));
 			}
-			addHeaps(data, list);
+		}
+		addHeaps(data, list);
+		if (data.city()) {
 			Porto.add(data, list);
 			// the confiscated concrete works, an invention, in an industrial lot with no name
 			list.add(new Calcestruzzi());
-			c = new City(data, List.copyOf(list), Map.copyOf(by));
-			city = c;
+		} else {
+			Campestre.add(data, list);
 		}
-		return c;
+		return new City(List.copyOf(list), Map.copyOf(by));
 	}
 
 	/** The monuments of a list of buildings that have a plan of their own. */

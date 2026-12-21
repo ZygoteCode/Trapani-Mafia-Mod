@@ -54,11 +54,10 @@ public final class MapTiles implements MapView.Tiles {
 		long key = (long) level << 56 | (tx & 0xFFFFFFFL) << 28 | tz & 0xFFFFFFFL;
 		int[] px = done.get(key);
 		if (px == null && asked.size() < 48 && asked.add(key)) {
-			CityRepository.Loaded city = CityRepository.get();
 			Util.backgroundExecutor().execute(() -> {
 				int[] made = null;
 				try {
-					made = city == null ? null : MapTile.draw(city.data(), city.index(), level, tx, tz);
+					made = CityRepository.get() == null ? null : MapTile.draw(level, tx, tz);
 				} finally {
 					arrived.add(new Made(key, made));
 				}

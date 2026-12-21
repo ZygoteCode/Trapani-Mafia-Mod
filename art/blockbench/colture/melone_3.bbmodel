@@ -1,0 +1,233 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "melone_3",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 16,
+		"height": 16
+	},
+	"elements": [
+		{
+			"uuid": "b052a2d5-3929-4238-8938-700f63368fa7",
+			"name": "tralci",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				0,
+				1.2,
+				0
+			],
+			"to": [
+				16,
+				1.2,
+				16
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "730d5285-af48-4286-adde-e385cb476097",
+			"name": "foglie",
+			"origin": [
+				8,
+				0,
+				8
+			],
+			"rotation": [
+				0,
+				30,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				1,
+				0,
+				8
+			],
+			"to": [
+				15,
+				5,
+				8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						4,
+						15,
+						9
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"south": {
+					"uv": [
+						1,
+						4,
+						15,
+						9
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0,
+			"rotation_axis": "y"
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"b052a2d5-3929-4238-8938-700f63368fa7",
+		"730d5285-af48-4286-adde-e385cb476097"
+	],
+	"textures": [
+		{
+			"uuid": "bc72cac8-39a0-4778-b2e3-2222c0a53623",
+			"name": "melone_3.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABaUlEQVR4nGNgIBK8OFn0H8a+uSfr//6FYWA+IzGar+3K/H/v0XsGTWURht9//jHcefiOQV9TnOHJ41cMTDBFD45VgU1c0OIGtwkG/vz5xyAtzsvw+esvBgF+DrBB7z58Z/j3D6r0/ZXm/7uXpf1/faEBLLJhoi+GITCwa04wihwT2Ia//xj0NKUYWFiYGVb1eP2/9fA9w8JWdwxD9swL/X//6SeGzdMD4HIsIEJUvx4eFiAvyEvxMfz48QdFM0ick4OFQV1RkOH373+YTju9Ifk/ugZYeCCz0QETiDi6OvH/5ZuvGA6tiIcrSqjZhRJD6HwUAz5+/sEgI8nH8PX7bwZcYGW/D1YXMKI7G91WkJiAACfDzfvvGNSVhBg+vP+O4hoWZI24nAlymbW1HsPLJ4/hhmJ1ATYAUqyipcpw/fYrBgVZQQbXqFkoepiw6sICtNTEGX7//oshDvYCIWATNBWnS4l2Ac0MAACNIZ95fcoHjQAAAABJRU5ErkJggg==",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/melone_3.png",
+			"width": 16,
+			"height": 16,
+			"uv_width": 16,
+			"uv_height": 16,
+			"folder": "block/arredi",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"ambientocclusion": false,
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

@@ -53,6 +53,14 @@ Comunicazione senza dipendenze circolari:
 - **residents/sim**: chi ci va. `Programme` (il compito di ciascuno oggi), `Journey` (i tragitti), `Visitors` (chi viene da fuori), `PopulationDirector` (chi si vede).
 - Il mondo non conosce i residenti: chiede chi c'è con agganci che loro riempiono (`Fair.manned`, `Fresco.hosts`, `TownLife.tenants`), così la regola delle dipendenze resta intera.
 
+### Molti insiemi di dati (v0.11.0, fase 20)
+
+La mappa del mondo è la città più settanta riquadri della provincia. Regole:
+
+- `CityRepository.get()` è **la città**, sempre in memoria: la usa tutto quello che vive a Trapani (residenti, traffico, eventi, missioni). `at(x, z)` e `over(...)` danno i dati **del posto**: li usano il generatore, i biomi, `CityTerrain`, le case vive (`TownLife`), la mappa e il pannello del luogo. `ready(x, z)` è per lo schermo: non aspetta mai, e intanto fa leggere il riquadro.
+- Una cosa calcolata da un insieme di dati è un `Derivato<T>`: sta nel `CityData` stesso e se ne va con lui. Niente più campi statici con «l'ultimo insieme visto».
+- Chi dà un numero a un edificio lo unisce al numero dell'insieme (`CityData.kept().number`), perché l'edificio 12 c'è in ogni riquadro (`LotLife.key`).
+
 ## Dati persistenti
 
 | Dato | Dove | Note |

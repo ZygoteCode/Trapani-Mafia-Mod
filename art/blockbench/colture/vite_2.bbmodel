@@ -1,0 +1,439 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "vite_2",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 16,
+		"height": 16
+	},
+	"elements": [
+		{
+			"uuid": "671245fb-a684-402a-b427-2e4644604fcd",
+			"name": "foglie_nord",
+			"origin": [
+				8,
+				8,
+				6.4
+			],
+			"rotation": [
+				5,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				0,
+				8,
+				6.4
+			],
+			"to": [
+				16,
+				26,
+				6.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0,
+			"rotation_axis": "x"
+		},
+		{
+			"uuid": "bbd175d2-5cbc-452d-b45e-1d8efbdeea89",
+			"name": "foglie_sud",
+			"origin": [
+				8,
+				8,
+				9.6
+			],
+			"rotation": [
+				-5,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				0,
+				8,
+				9.6
+			],
+			"to": [
+				16,
+				26,
+				9.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0,
+			"rotation_axis": "x"
+		},
+		{
+			"uuid": "a3693ab6-4982-4c82-b129-5d7b4d6be9e5",
+			"name": "cima",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				0,
+				24.6,
+				5.4
+			],
+			"to": [
+				16,
+				24.6,
+				10.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"up": {
+					"uv": [
+						0,
+						1,
+						16,
+						7
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						1,
+						16,
+						7
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "ae69986a-784e-47c7-b65c-f69943362a7b",
+			"name": "ceppo",
+			"origin": [
+				8,
+				0,
+				8
+			],
+			"rotation": [
+				0,
+				0,
+				7
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				7.1,
+				0,
+				7.1
+			],
+			"to": [
+				8.9,
+				9.5,
+				8.9
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						1.8,
+						9.5
+					],
+					"texture": 1
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						1.8,
+						9.5
+					],
+					"texture": 1
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						1.8,
+						9.5
+					],
+					"texture": 1
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						1.8,
+						9.5
+					],
+					"texture": 1
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0,
+			"rotation_axis": "z"
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"671245fb-a684-402a-b427-2e4644604fcd",
+		"bbd175d2-5cbc-452d-b45e-1d8efbdeea89",
+		"a3693ab6-4982-4c82-b129-5d7b4d6be9e5",
+		"ae69986a-784e-47c7-b65c-f69943362a7b"
+	],
+	"textures": [
+		{
+			"uuid": "21cdb4e8-d142-4dc9-8323-c4c48438f6ee",
+			"name": "vite_2.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAASCAYAAABSO15qAAADVklEQVR4nHVUXWgUVxT+7mTW7M5uZif7n2YTE1NNootGjYhSf2ulBUHxwbaKlqb+BIsPvsWH/gml1UIffJC8SPrjgyj0oS0iVVoQLQutsGxEY2ubqCW72Wyym/ndnZmdW+aKS5bS+3A559xz7v3Od865wP+sHSfW0sX6e19sb9BfLO6FcPjsK3WHLUNrqDpnYOfwOrrhwEp67MsdtDyj4d3PtzKfdz7dUvcl7jZ0fhst5TRIMQFjZ26T7ccGaGdnC6bzOrq6RYzfK2DtpgRAAUopCk9kiBEfbNN5joD3NKE14YfjUKzb30eTST8WijriES+oQ0EIwfRTBRP351iQG8wvaYJaroC7OHqRyj/MYzD4JjaG32aHboAU98MnLkHhqYy+VAhuCqZuY714AG2PfKioFkJtAZCDH26mswUdN0czZM/pQaooNtriPuTyOpZ2i+A4ArNiY/LxAiqKCV+wGRzPwUWZuZsDSb3eQ/tWh6EZNuRZAz2pCGafyZBiflDHgcfLszSm/pZRsx2GrqMzAHnOQKS9BZypW1A0CzXLgSA1o6pbkKICeA8HSoFvP7hDLn90l9z5epwkYj78evk+cc8CkpcRSl4bHqBK0YAYFVAqVhjkrp7n0N0XXejtHQF4BQ/mcyoCrV48nighkhDw86Us4a1KDapiQwjW8Nu1h6yszYdX0USyBfM5DcuWSygWDYYoGBUwkZ2DIVcxYzp49ehqyhXzOjPkphTWGNuOpKghm8im82gJe+HUHJZeeaGKUqkCx3YYkaSJMM74s4f60dvXjemcjFOOQ/nmJqiqzVpsIlNE75oIlAUT54Y2oaLNIxpPMG4IH8bI2I/g3OZRNRPLe8KoahZykzJqVg1V1WSXTP1Zhj/AQ5TaEAzFMDuTR+KlboREA7+MjRO+P7UBVWMGb5z6rl6y9JXTUNUqJv/6A8c/uwV/wIMVL8dx43oG/alBPMimceGnSbhNyK1a/zHR5CJCcR+i7X6EEz78nr6N/LMMRNHLSqsqFg5+8hV27d6FkUvfo2PZAEN3cvgkIx1v7RxoGNXrV/fSbPp9Orxvc92+2GfkyO66zIapKxlrmPFvRp8g2JpssEmiUJen/ik0/gdlWf3PR7G09wwpy3pdXywvvuxfrSp6sIUXyCQAAAAASUVORK5CYII=",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/vite_2.png",
+			"width": 16,
+			"height": 18,
+			"uv_width": 16,
+			"uv_height": 16,
+			"folder": "block/arredi",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		},
+		{
+			"uuid": "aa0cf518-61d8-4f3b-b447-d405a983ef7a",
+			"name": "vite_ceppo.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACpUlEQVR4nD2TaXKbQBCFHwNCYt9sLZZlSXbKyRFyidwil7bjVS7tAiEWoQ1Idacq/AJmpt/r199Iv3/9rIvihPGgjef3OQLPhOeYeP9a4eGuC0kCP4fTGUVxwGabQZEFagC9tg+FNuiaisUmxmjQ5sU020NIwKUs8TVb41JWqOoaDVmGJEkwjRbiZI/pIoRC6udLicfxDU6XEudziSjO4TkGyqrCuazwOOpxETr8OlmwIxIaDzpQqqpGO7AxW0VwbRNCkuDaGm/aFwd4toG6Bra7FFUN2KbGgnT46W0G4To6LFPHvjhil+aIdikcy0Sz2US4zbBL91wszQ+49m0cDic0GwreJkt4rgFBDuiDLCZpgX7bx+F0gdFS0e8G3O8yjNHvBJCFgKapWEUpbEvDlWdDBK7FtmmRfj69z7EvCsw3W8RJ9r/fr/kGZVlxkO3AQrTLEcUJBNke3rbhOwbSrMD3cY/DyvMj2yYBcvlt2MXzxxy2ZbDgbTfAOsqg0DiO5wvipGAWaBJRnMG2dNR1jclsA8/REcYp1IYMISSsIwo04ULK6LbDsNA4iY5NnOCuf43pPMTDsMvqBNFktsaw38Zkusa1b8F3LWTFCeLPx4znfdMJkGQ590wU9nsBHwypTyGhocicPnFBY32dLJHnewgC5uVjgaaqwHcsHpOqyKxMjkxDZ6uENUFEUFGArWYDsiygOJbBKa/CGFe+A11rIvBsTKYrtFoqrjwHn9MVXFtn6zRSyqYTuIy3UBsKVmEKz7EQxSm2SY7XzwVGgw5fql2asQOiz9A10N2iiZRVzS5FcTzh/q6Dl88FwjjDj/s+W6MiWV6wGq231AYXIVVaq+qKqRXz5ZZffJeY/0clhUaJW4aObbJnoIg+rdlgN6bZYqCK4oi/Lbh97SbbsBcAAAAASUVORK5CYII=",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/vite_ceppo.png",
+			"width": 16,
+			"height": 16,
+			"uv_width": 16,
+			"uv_height": 16,
+			"folder": "block/arredi",
+			"namespace": "trapani_mafia",
+			"id": "1",
+			"particle": false,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"ambientocclusion": false,
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

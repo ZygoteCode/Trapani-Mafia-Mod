@@ -25,8 +25,7 @@ final class Livellamento {
 	static final double MOST = 1.35;
 	private static final int PASSES = 4;
 
-	private static volatile CityData cachedFor;
-	private static volatile Livellamento cached;
+	private static final Derivato<Livellamento> KEPT = new Derivato<>((data, index) -> new Livellamento(data));
 
 	/** For each street of the town the level of the ground block at each metre of its axis, and where its segments begin; null for the others. */
 	private final short[][] levels;
@@ -35,15 +34,7 @@ final class Livellamento {
 	final int flattened;
 
 	static Livellamento of(CityData data) {
-		if (cachedFor != data) {
-			synchronized (Livellamento.class) {
-				if (cachedFor != data) {
-					cached = new Livellamento(data);
-					cachedFor = data;
-				}
-			}
-		}
-		return cached;
+		return KEPT.of(data);
 	}
 
 	/** The ground block of a street at a point of its axis, on one of its segments; {@link Integer#MIN_VALUE} for the streets that keep the terrain. */

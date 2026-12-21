@@ -42,10 +42,7 @@ public final class CityTerrain {
 
 	// ------------------------------------------------------------------ lots
 
-	private record LotLevels(CityData data, ConcurrentHashMap<Long, Integer> levels) {
-	}
-
-	private static volatile LotLevels lotLevels;
+	private static final Derivato<ConcurrentHashMap<Long, Integer>> LEVELS = new Derivato<>((data, index) -> new ConcurrentHashMap<>());
 
 	/**
 	 * The ground block of lot {@code lot} of building {@code b}: the level of the street in front of its door (the
@@ -53,16 +50,12 @@ public final class CityTerrain {
 	 * door); without a door, the terrain at the seed of the lot or at the middle of the building.
 	 */
 	public static int lotY(CityData data, CityIndex index, int b, int lot) {
-		LotLevels cache = lotLevels;
-		if (cache == null || cache.data() != data) {
-			cache = new LotLevels(data, new ConcurrentHashMap<>());
-			lotLevels = cache;
-		}
+		ConcurrentHashMap<Long, Integer> levels = LEVELS.of(data);
 		long key = ((long) b << 20) | (lot & 0xFFFFF);
-		Integer level = cache.levels().get(key);
+		Integer level = levels.get(key);
 		if (level == null) {
 			level = computeLotY(data, index, b, lot);
-			cache.levels().put(key, level);
+			levels.put(key, level);
 		}
 		return level;
 	}
@@ -146,7 +139,7 @@ public final class CityTerrain {
 	 * bridges. No building is looked up (vehicles, poles, benches).
 	 */
 	public static int streetY(int x, int z) {
-		CityRepository.Loaded city = CityRepository.get();
+		CityRepository.Loaded city = CityRepository.at(x, z);
 		if (city == null) {
 			return terrainY(x, z);
 		}
@@ -158,7 +151,7 @@ public final class CityTerrain {
 	 * ground elsewhere. Looks the building up in the city data (the flat ground without data).
 	 */
 	public static int groundY(int x, int z) {
-		CityRepository.Loaded city = CityRepository.get();
+		CityRepository.Loaded city = CityRepository.at(x, z);
 		if (city != null) {
 			for (int b : city.index().buildings(x, z, x, z)) {
 				Building building = city.data().buildings().get(b);

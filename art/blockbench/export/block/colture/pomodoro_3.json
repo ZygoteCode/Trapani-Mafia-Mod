@@ -1,0 +1,130 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "trapani_mafia:block/arredi/pomodoro_3",
+		"particle": "trapani_mafia:block/arredi/pomodoro_3"
+	},
+	"elements": [
+		{
+			"name": "foglie",
+			"from": [
+				0,
+				0,
+				8
+			],
+			"to": [
+				16,
+				18,
+				8
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "foglie",
+			"from": [
+				0,
+				0,
+				8
+			],
+			"to": [
+				16,
+				18,
+				8
+			],
+			"rotation": {
+				"x": 0,
+				"y": 60,
+				"z": 0,
+				"origin": [
+					8,
+					0,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "foglie",
+			"from": [
+				0,
+				0,
+				8
+			],
+			"to": [
+				16,
+				18,
+				8
+			],
+			"rotation": {
+				"x": 0,
+				"y": -60,
+				"z": 0,
+				"origin": [
+					8,
+					0,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

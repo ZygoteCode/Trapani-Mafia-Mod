@@ -19,6 +19,8 @@ public final class Beaches {
 	/** The distance from the shore at which the water is as many blocks deep as the index, and one more. */
 	private static final double[] DEEPER = {0, 5, 12, 22, 34, 46};
 	private static final int MARGIN = 48;
+	/** The side of the pieces a beach is worked out in, and how far round each of them one looks: farther than any distance that counts. */
+	private static final int TILE = 256, ROUND = 66;
 
 	/** One beach: its outline, and for every cell of a rectangle round it what it is. */
 	public static final class Beach {
@@ -26,10 +28,11 @@ public final class Beaches {
 		/** The number of the area in the data: what a beach is called by. */
 		public final int number;
 		final int x0, z0, w, h;
-		/** 0 nothing of the beach, 1 dry sand, 2 wet sand, 10 and more water so many blocks deep. */
-		private final byte[] cells;
+		private final int across;
+		/** By pieces, null where there is nothing of the beach: 0 nothing, 1 dry sand, 2 wet sand, 10 and more water so many blocks deep. */
+		private final byte[][] cells;
 		/** How far from the water a cell of sand is, in halves of a block, at most 127. */
-		private final byte[] inland;
+		private final byte[][] inland;
 
 		private Beach(CityData data, int number) {
 			this.number = number;
@@ -39,76 +42,107 @@ public final class Beaches {
 			z0 = Math.floorDiv(p.minZ, 10) - MARGIN;
 			w = Math.floorDiv(p.maxX, 10) + MARGIN - x0 + 1;
 			h = Math.floorDiv(p.maxZ, 10) + MARGIN - z0 + 1;
-			cells = new byte[w * h];
-			inland = new byte[w * h];
-			boolean[] land = new boolean[w * h], in = new boolean[w * h], water = new boolean[w * h], sand = new boolean[w * h];
-			for (int dz = 0; dz < h; dz++) {
-				for (int dx = 0; dx < w; dx++) {
-					int i = dz * w + dx;
-					land[i] = CityTerrain.land(data, x0 + dx, z0 + dz);
-					water[i] = !land[i];
-					in[i] = land[i] && p.containsBlock(x0 + dx, z0 + dz);
+			across = (w + TILE - 1) / TILE;
+			int down = (h + TILE - 1) / TILE;
+			cells = new byte[across * down][];
+			inland = new byte[across * down][];
+			for (int tz = 0; tz < down; tz++) {
+				for (int tx = 0; tx < across; tx++) {
+					piece(data, p, tx, tz);
 				}
 			}
-			float[] toWater = distances(water, w, h), toBeach = distances(in, w, h);
-			for (int i = 0; i < w * h; i++) {
+		}
+
+		/** A piece of the beach, from what is in it and round it: a beach may be five kilometres long and slanting, and its rectangle nearly all sea and fields. */
+		private void piece(CityData data, Polygon2 p, int tx, int tz) {
+			int side = TILE + 2 * ROUND, bx = x0 + tx * TILE - ROUND, bz = z0 + tz * TILE - ROUND;
+			boolean[] in = new boolean[side * side];
+			boolean any = false;
+			double[][] cuts = {new double[32]};
+			for (int dz = 0; dz < side; dz++) {
+				int n = p.crossings((bz + dz) * 10.0 + 5, cuts);
+				for (int k = 0; k + 1 < n; k += 2) {
+					for (int x = Math.max(bx, (int) Math.ceil((cuts[0][k] - 5) / 10)); x < bx + side && x * 10.0 + 5 < cuts[0][k + 1]; x++) {
+						in[dz * side + x - bx] = true;
+						any = true;
+					}
+				}
+			}
+			if (!any) {
+				return;
+			}
+			boolean[] land = new boolean[side * side], water = new boolean[side * side], sand = new boolean[side * side];
+			for (int i = 0; i < land.length; i++) {
+				land[i] = CityTerrain.land(data, bx + i % side, bz + i / side);
+				water[i] = !land[i];
+				in[i] &= land[i];
+			}
+			float[] toWater = distances(water, side, side), toBeach = distances(in, side, side);
+			for (int i = 0; i < sand.length; i++) {
 				sand[i] = in[i] || land[i] && toBeach[i] <= BEYOND && toWater[i] <= BEYOND;
 			}
-			float[] toSand = distances(sand, w, h);
-			for (int i = 0; i < w * h; i++) {
-				if (sand[i]) {
-					cells[i] = (byte) (toWater[i] <= WET ? 2 : 1);
-					inland[i] = (byte) Math.min(127, Math.round(toWater[i] * 2));
-				} else if (water[i] && toSand[i] < DEEPER[DEEPER.length - 1]) {
-					int deep = 1;
-					while (toSand[i] >= DEEPER[deep]) {
-						deep++;
+			float[] toSand = distances(sand, side, side);
+			byte[] mine = new byte[TILE * TILE], far = new byte[TILE * TILE];
+			boolean some = false;
+			for (int dz = 0; dz < TILE; dz++) {
+				for (int dx = 0; dx < TILE; dx++) {
+					int i = (dz + ROUND) * side + dx + ROUND, o = dz * TILE + dx;
+					if (tx * TILE + dx >= w || tz * TILE + dz >= h) {
+						continue;
 					}
-					cells[i] = (byte) (10 + deep);
+					if (sand[i]) {
+						mine[o] = (byte) (toWater[i] <= WET ? 2 : 1);
+						far[o] = (byte) Math.min(127, Math.round(toWater[i] * 2));
+						some = true;
+					} else if (water[i] && toSand[i] < DEEPER[DEEPER.length - 1]) {
+						int deep = 1;
+						while (toSand[i] >= DEEPER[deep]) {
+							deep++;
+						}
+						mine[o] = (byte) (10 + deep);
+						some = true;
+					}
 				}
+			}
+			if (some) {
+				cells[tz * across + tx] = mine;
+				inland[tz * across + tx] = far;
 			}
 		}
 
 		private int cell(int x, int z) {
 			int dx = x - x0, dz = z - z0;
-			return dx < 0 || dz < 0 || dx >= w || dz >= h ? 0 : cells[dz * w + dx];
+			byte[] piece = dx < 0 || dz < 0 || dx >= w || dz >= h ? null : cells[dz / TILE * across + dx / TILE];
+			return piece == null ? 0 : piece[dz % TILE * TILE + dx % TILE];
 		}
 
 		/** How far a cell of its sand is from the water, in blocks (63 for far away); -1 where it has no sand. */
 		public double inland(int x, int z) {
 			int c = cell(x, z);
-			return c == 1 || c == 2 ? inland[(z - z0) * w + x - x0] / 2.0 : -1;
+			return c == 1 || c == 2 ? inland[(z - z0) / TILE * across + (x - x0) / TILE][(z - z0) % TILE * TILE + (x - x0) % TILE] / 2.0 : -1;
 		}
 	}
 
-	private record Known(CityData data, List<Beach> beaches) {
-	}
-
-	private static volatile Known known;
+	private static final Derivato<List<Beach>> KEPT = new Derivato<>((data, index) -> find(data));
 
 	private Beaches() {
 	}
 
 	/** The beaches of sand; those of rock have nothing of this. */
 	public static List<Beach> of(CityData data) {
-		Known k = known;
-		if (k == null || k.data != data) {
-			synchronized (Beaches.class) {
-				k = known;
-				if (k == null || k.data != data) {
-					List<Beach> all = new ArrayList<>();
-					for (int a = 0; a < data.areas().size(); a++) {
-						Area area = data.areas().get(a);
-						String name = data.string(area.name());
-						if (area.kind() == AreaKind.BEACH && (name == null || !name.startsWith("Caletta")) && area.shape().areaSquareMetres() > 400) {
-							all.add(new Beach(data, a));
-						}
-					}
-					known = k = new Known(data, List.copyOf(all));
-				}
+		return KEPT.of(data);
+	}
+
+	private static List<Beach> find(CityData data) {
+		List<Beach> all = new ArrayList<>();
+		for (int a = 0; a < data.areas().size(); a++) {
+			Area area = data.areas().get(a);
+			String name = data.string(area.name());
+			if (area.kind() == AreaKind.BEACH && (name == null || !name.startsWith("Caletta")) && area.shape().areaSquareMetres() > 400) {
+				all.add(new Beach(data, a));
 			}
 		}
-		return k.beaches;
+		return List.copyOf(all);
 	}
 
 	private static int cell(CityData data, int x, int z) {

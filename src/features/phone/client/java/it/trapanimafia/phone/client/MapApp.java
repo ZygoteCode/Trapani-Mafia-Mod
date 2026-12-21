@@ -4,7 +4,6 @@ import it.trapanimafia.client.Picture;
 import it.trapanimafia.client.Talianu;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.TrapaniWorld;
-import it.trapanimafia.world.city.CityData;
 import it.trapanimafia.world.city.CityFeatures.Poi;
 import it.trapanimafia.world.client.MapMarkers;
 import it.trapanimafia.world.client.MapTiles;
@@ -123,12 +122,9 @@ final class MapApp implements PhoneApps.App {
 	}
 
 	private void move(double x, double z) {
-		CityRepository.Loaded city = CityRepository.get();
-		if (city != null) {
-			CityData d = city.data();
-			cx = Math.clamp(x, d.regionMinX(), d.regionMaxX());
-			cz = Math.clamp(z, d.regionMinZ(), d.regionMaxZ());
-		}
+		// the whole province, down to Pantelleria
+		cx = Math.clamp(x, -7 * CityRepository.SIDE, 7 * CityRepository.SIDE - 1);
+		cz = Math.clamp(z, -3 * CityRepository.SIDE, 18 * CityRepository.SIDE - 1);
 	}
 
 	@Override
@@ -184,8 +180,7 @@ final class MapApp implements PhoneApps.App {
 	}
 
 	private void choose(double x, double y) {
-		CityRepository.Loaded city = CityRepository.get();
-		if (city == null || view == null) {
+		if (view == null) {
 			return;
 		}
 		Guida.Found best = null;
@@ -204,7 +199,8 @@ final class MapApp implements PhoneApps.App {
 			}
 		}
 		double[] under = view.under(x * FINE, y * FINE);
-		chosen = best != null ? best : Places.point(city, (int) Math.floor(under[0]), (int) Math.floor(under[1]));
+		CityRepository.Loaded city = CityRepository.ready((int) Math.floor(under[0]), (int) Math.floor(under[1]));
+		chosen = best != null ? best : city == null ? null : Places.point(city, (int) Math.floor(under[0]), (int) Math.floor(under[1]));
 	}
 
 	// ------------------------------------------------------------------ drawing
@@ -287,6 +283,8 @@ final class MapApp implements PhoneApps.App {
 		view.map(MapTiles.INSTANCE, cx, cz, blocks, 180);
 		if (names) {
 			labelled = now;
+			CityRepository.Loaded here = CityRepository.ready((int) cx, (int) cz);
+			city = here == null ? city : here;
 			pins = around(city);
 			float size = size(mc);
 			labels = MapLabels.of(city, cx, cz, ZOOMS[zoom], w, h, Places.language(), s -> (int) Math.ceil(font.width(s) * size), (int) Math.ceil(9 * size));

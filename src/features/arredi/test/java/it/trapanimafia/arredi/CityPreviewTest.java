@@ -315,16 +315,22 @@ class CityPreviewTest {
 		Files.createDirectories(dir);
 		// the cycle lane of the traffic plan on the avenue (phase 19 [UL-46])
 		it.trapanimafia.world.signals.Righe.cycle = System.getenv("TRAPANI_CICLABILE") != null;
+		String hour = System.getenv("TRAPANI_ORA");
+		if (hour != null && hour.contains(":")) {
+			it.trapanimafia.world.Colture.day(Long.parseLong(hour.split(":")[0])); // the fields in their month
+		}
 		for (String place : (asked == null || asked.isBlank() ? PLACES : asked).split(";")) {
 			String[] named = place.split(":"), at = named[1].split(",");
 			int x0 = Integer.parseInt(at[0]), z0 = Integer.parseInt(at[1]), x1 = Integer.parseInt(at[2]), z1 = Integer.parseInt(at[3]);
+			city = java.util.Objects.requireNonNullElse(CityRepository.over(x0, z0, x1, z1), CityRepository.get());
 			long t0 = System.nanoTime();
 			Map<Long, ProtoChunk> chunks = new HashMap<>();
 			int low = Integer.MAX_VALUE, high = Integer.MIN_VALUE;
 			for (int cz = z0 >> 4; cz <= z1 >> 4; cz++) {
 				for (int cx = x0 >> 4; cx <= x1 >> 4; cx++) {
 					ProtoChunk chunk = chunk(new ChunkPos(cx, cz));
-					CityChunkBuilder.build(chunk, city);
+					int bx = cx << 4, bz = cz << 4;
+					CityChunkBuilder.build(chunk, CityRepository.over(bx - 4, bz - 4, bx + 19, bz + 19));
 					assertEquals(heights(chunk), gameHeights(chunk), "height maps of the chunk " + cx + "," + cz);
 					chunks.put(((long) cx << 32) | (cz & 0xFFFFFFFFL), chunk);
 				}

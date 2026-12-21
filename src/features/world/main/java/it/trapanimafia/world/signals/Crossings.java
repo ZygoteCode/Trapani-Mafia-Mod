@@ -1,6 +1,7 @@
 package it.trapanimafia.world.signals;
 
 import it.trapanimafia.world.CityIndex;
+import it.trapanimafia.world.Derivato;
 import it.trapanimafia.world.city.CityData;
 import it.trapanimafia.world.city.CityEnums.PoiKind;
 import it.trapanimafia.world.city.CityFeatures.Poi;
@@ -21,22 +22,13 @@ public final class Crossings {
 	public record Crossing(double x, double z, double axisX, double axisZ, double halfWidth) {
 	}
 
-	private static volatile CityData cachedFor;
-	private static volatile List<Crossing> cached = List.of();
+	private static final Derivato<List<Crossing>> KEPT = new Derivato<>((data, index) -> List.copyOf(plan(data, index)));
 
 	private Crossings() {
 	}
 
 	public static List<Crossing> of(CityData data, CityIndex index) {
-		if (cachedFor != data) {
-			synchronized (Crossings.class) {
-				if (cachedFor != data) {
-					cached = List.copyOf(plan(data, index));
-					cachedFor = data;
-				}
-			}
-		}
-		return cached;
+		return KEPT.of(data, index);
 	}
 
 	public static List<Crossing> plan(CityData data, CityIndex index) {

@@ -101,7 +101,7 @@ def carry(mcp, folder, names):
         if bad or found.get("ok") is False or found.get("passed") is False:
             print(name + ":", json.dumps(bad or found)[:400])
         # the cornice is a building material, the palms are trees, the rest is furniture: each has its own tool that brings it into the mod
-        kind = "materiali" if name.startswith(("cornicione", "volta")) else "palme" if folder == "palme" else "arredi"
+        kind = "materiali" if name.startswith(("cornicione", "volta")) else folder if folder in ("palme", "colture") else "arredi"
         mcp.tool("bbmodel_export_java_block", file=project, output="export/block/" + kind + "/" + name + ".json", export_groups=False, export_pivots=False, overwrite=True)
     print("through the MCP:", len(names), "models into", folder)
 

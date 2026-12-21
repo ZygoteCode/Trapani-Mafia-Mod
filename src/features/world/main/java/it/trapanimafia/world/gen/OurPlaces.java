@@ -1,6 +1,7 @@
 package it.trapanimafia.world.gen;
 
 import it.trapanimafia.world.CityIndex;
+import it.trapanimafia.world.Derivato;
 import it.trapanimafia.world.city.CityData;
 import it.trapanimafia.world.city.CityFeatures.Building;
 import it.trapanimafia.world.city.CityFeatures.Lot;
@@ -45,30 +46,30 @@ public final class OurPlaces {
 			new Wish(Trade.OFFICE, "Spedizioni Ponente", 1100, 250));
 	private static final int FAR = 120;
 
-	private record Known(CityData data, List<Place> list, Map<Long, Place> byLot) {
+	private record Known(List<Place> list, Map<Long, Place> byLot) {
 	}
 
-	private static volatile Known known;
+	private static final Derivato<Known> KEPT = new Derivato<>(OurPlaces::choose);
 
 	private OurPlaces() {
 	}
 
 	private static Known known(CityData data, CityIndex index) {
-		Known k = known;
-		if (k == null || k.data != data) {
-			List<Place> list = new ArrayList<>();
-			Map<Long, Place> by = new HashMap<>();
-			for (Wish w : WISHES) {
-				Place p = find(data, index, w, by);
-				if (p != null) {
-					list.add(p);
-					by.put(key(p.building, p.lot), p);
-				}
+		return KEPT.of(data, index);
+	}
+
+	/** The wishes are of the city: a square of the province has none of them. */
+	private static Known choose(CityData data, CityIndex index) {
+		List<Place> list = new ArrayList<>();
+		Map<Long, Place> by = new HashMap<>();
+		for (Wish w : data.city() ? WISHES : List.<Wish>of()) {
+			Place p = find(data, index, w, by);
+			if (p != null) {
+				list.add(p);
+				by.put(key(p.building, p.lot), p);
 			}
-			k = new Known(data, List.copyOf(list), by);
-			known = k;
 		}
-		return k;
+		return new Known(List.copyOf(list), by);
 	}
 
 	private static long key(int building, int lot) {

@@ -1,6 +1,7 @@
 package it.trapanimafia.world.signals;
 
 import it.trapanimafia.world.CityIndex;
+import it.trapanimafia.world.Derivato;
 import it.trapanimafia.world.city.CityData;
 import it.trapanimafia.world.city.CityEnums.PoiKind;
 import it.trapanimafia.world.city.CityFeatures.Building;
@@ -38,23 +39,14 @@ public final class SignalPlan {
 	public record Signal(int x, int z, double axisX, double axisZ, int poleX, int poleZ, int junction, int group, int offset, double headX, double headZ, boolean both) {
 	}
 
-	private static volatile CityData cachedFor;
-	private static volatile List<Signal> cached = List.of();
+	private static final Derivato<List<Signal>> KEPT = new Derivato<>((data, index) -> List.copyOf(plan(data, index)));
 
 	private SignalPlan() {
 	}
 
 	/** The plan of the loaded city, computed once (thread-safe: the generator asks from its worker threads). */
 	public static List<Signal> of(CityData data, CityIndex index) {
-		if (cachedFor != data) {
-			synchronized (SignalPlan.class) {
-				if (cachedFor != data) {
-					cached = List.copyOf(plan(data, index));
-					cachedFor = data;
-				}
-			}
-		}
-		return cached;
+		return KEPT.of(data, index);
 	}
 
 	public static List<Signal> plan(CityData data, CityIndex index) {

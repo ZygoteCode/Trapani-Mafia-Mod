@@ -113,6 +113,29 @@ Il radar del Copernicus DEM arrotonda le cime tra i dirupi: Monte Cofano ci risu
 | `comuni/pendolari.json`: chi va da un comune all'altro per studio e lavoro | ISTAT, [matrice del pendolarismo del censimento 2011](https://www.istat.it/storage/cartografia/matrici_pendolarismo/matrici_pendolarismo_2011.zip) (36 MB, in `city-data/istat`) | CC BY 4.0 ([note legali](https://www.istat.it/note-legali/)) | `python -I tools/gen_pendolari.py` |
 | `comuni/corriere.json`: linee, orari e prezzi delle corriere | inventati, con i minuti calcolati sulla rete di OpenStreetMap | testi e scelte del progetto | `python -P -E tools/gen_orari_corriere.py` e `./gradlew importBus` |
 
+## Tutta la provincia a scala 1:1 (v0.11.0, fase 20 [PV-2])
+
+La provincia fuori dalla regione della città sta in **70 riquadri** di 8.192 blocchi (`data/trapani_mafia/provincia/r_<colonna>_<riga>.tpcd`, 29 MB): lo stesso formato e lo stesso importer della città, quindi lo stesso generatore. In tutto 352.285 edifici, 51.327 tratti di strada, 99.154 aree, 11.719 luoghi.
+
+| Fonte | Cosa dà | Licenza | Dove |
+|---|---|---|---|
+| **OpenStreetMap**, estratto isole | strade, coste, case, aree, nomi, torrenti | ODbL 1.0 | `osm` |
+| **Regione Siciliana, SITR**, Carta Tecnica 1:2000 (CART 2000) | 343.033 unità volumetriche: le case dei centri con la quota della gronda (118.718 case in più di OSM) | CC BY 4.0, scritto sulla [pagina di scarico](https://www.sitr.regione.sicilia.it/download/download-carta-tecnica-2000/) | `sitr-2000/riquadri` |
+| **Regione Siciliana, SITR**, CTR 1:10.000 edizione 2012-13 in shapefile | la campagna: 44.083 vigneti, 16.152 uliveti, 20.939 frutteti, 2.000 boschi, 100.414 case rurali con il loro tipo, 5.495 serre, 11.285 ruderi, 23.421 muri a secco, corsi d'acqua, vasche, piscine, alberi isolati, 286 pale eoliche, tralicci, pozzi, 7.022 toponimi | CC BY 4.0, scritto sulla [pagina di scarico](https://www.sitr.regione.sicilia.it/download/download-carta-tecnica-regionale-10000/ata1213-shape/) | `ctr-10000` |
+| **Microsoft**, Global ML Building Footprints, quattro riquadri | le case nate dopo la carta (17.879) | CDLA-Permissive-2.0 | `microsoft-edifici` |
+| **ESA WorldCover** 10 m 2021 v200 | che cosa copre il suolo dove la carta tace: seminativi, pascoli, macchia, boschi | CC BY 4.0 | `worldcover` |
+| **INGV, TINITALY 1.1** e **EMODnet DTM 2024** | quote a 10 m e fondali, su celle di 16 blocchi | CC BY 4.0 | `dem` |
+
+```powershell
+python -X utf8 -P -E tools/scarica_volumi_provincia.py     # la carta 1:2000, riquadro per riquadro (tre domande alla volta)
+python -X utf8 -P -E tools/prepara_campagna.py             # la CTR 1:10.000 dagli archivi B, C, D, E, G, L di city-data/ctr-10000
+python -X utf8 -P -E tools/build_rilievo_provincia.py      # rilievo.tpth e rilievo_pantelleria.tpth
+python -X utf8 -P -E tools/build_suolo.py                  # suolo.tpls e suolo_pantelleria.tpls
+.\gradlew.bat importRiquadri                                # tutti i riquadri, 72 secondi (TRAPANI_FILI: quanti insieme); -Priquadri="-1_2,3_2" per alcuni
+```
+
+`tools/shapefile.py` legge gli shapefile dentro gli zip senza scompattarli. `TRAPANI_MAPPE=1` disegna la pianta di ogni riquadro in `build/anteprime-provincia/mappe`.
+
 ## Fonti consultate ma non usate
 
 - **SITR del Comune di Trapani** (WebGIS: ortofoto, CTR, PRG): consultabile, ma le condizioni di riuso dei singoli livelli non sono state verificate. Nessun dato di questi livelli è incluso.

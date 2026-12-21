@@ -1,5 +1,6 @@
 package it.trapanimafia.world.gen;
 
+import it.trapanimafia.world.Derivato;
 import it.trapanimafia.world.city.CityData;
 import it.trapanimafia.world.city.CityEnums.AreaKind;
 import it.trapanimafia.world.city.CityFeatures.Area;
@@ -32,10 +33,7 @@ public final class VillaMargherita {
 	public record Piece(String id, int x, int z, String facing) {
 	}
 
-	private record Cached(CityData data, VillaMargherita villa) {
-	}
-
-	private static volatile Cached cached;
+	private static final Derivato<VillaMargherita> KEPT = new Derivato<>((data, index) -> find(data));
 
 	private final Polygon2 park;
 	private final List<Polygon2> beds = new ArrayList<>();
@@ -46,16 +44,15 @@ public final class VillaMargherita {
 
 	/** The garden of the city data, or null when the data has none. */
 	public static VillaMargherita of(CityData data) {
-		Cached c = cached;
-		if (c == null || c.data() != data) {
-			Polygon2 park = null;
-			for (Area a : data.areas()) {
-				park = a.osmRef() == PARK ? a.shape() : park;
-			}
-			c = new Cached(data, park == null ? null : new VillaMargherita(data, park));
-			cached = c;
+		return KEPT.of(data);
+	}
+
+	private static VillaMargherita find(CityData data) {
+		Polygon2 park = null;
+		for (Area a : data.areas()) {
+			park = a.osmRef() == PARK ? a.shape() : park;
 		}
-		return c.villa();
+		return park == null ? null : new VillaMargherita(data, park);
 	}
 
 	private VillaMargherita(CityData data, Polygon2 park) {

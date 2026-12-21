@@ -35,9 +35,9 @@ class CityPlacesTest {
 	@Test
 	void namesAreMatchedForgivingly() {
 		assertEquals("via dell ancora", CityPlaces.norm(" Via dell'Àncora "));
-		assertEquals("Via Giovanbattista Fardella", CityPlaces.best(CityPlaces.names(city, "via"), "giovanbattista fardella"));
-		assertEquals("Corso Vittorio Emanuele", CityPlaces.best(CityPlaces.names(city, "via"), "corso vittorio emanuele"));
-		assertEquals("Piazza Vittorio Emanuele", CityPlaces.best(CityPlaces.names(city, "piazza"), "vittorio emanuele"));
+		assertEquals("Via Giovanbattista Fardella", CityPlaces.best(city, CityPlaces.names(city, "via"), "giovanbattista fardella"));
+		assertEquals("Corso Vittorio Emanuele", CityPlaces.best(city, CityPlaces.names(city, "via"), "corso vittorio emanuele"));
+		assertEquals("Piazza Vittorio Emanuele", CityPlaces.best(city, CityPlaces.names(city, "piazza"), "vittorio emanuele"));
 	}
 
 	@Test

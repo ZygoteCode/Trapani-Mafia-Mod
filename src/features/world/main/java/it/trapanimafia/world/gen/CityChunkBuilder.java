@@ -65,6 +65,8 @@ import java.util.List;
  */
 public final class CityChunkBuilder {
 	private static final int M = 4;
+	/** How far beyond its sides a chunk looks at the data. */
+	static final int MARGIN = M;
 	private static final int W = 16 + 2 * M;
 	private static final int GROUND = TrapaniGrid.GROUND_Y;
 	private static final int SEA = TrapaniGrid.SEA_SURFACE_Y;
@@ -146,6 +148,13 @@ public final class CityChunkBuilder {
 	private static final int NO_LIFT = Integer.MIN_VALUE;
 	private final double[][] holder = {new double[64]};
 	private boolean historicChunk;
+	/** The country of a square of the province; null in the city, whose fields are drawn as they always were. */
+	private final Campagna country;
+	private final Abitato lived;
+	/** What each column of the open country is used for (the number of its Campagna.Uso, plus one), 0 for the rest; how far the middle of a stream is, in blocks. */
+	private final byte[] use = new byte[W * W];
+	private final float[] stream = new float[W * W];
+	private static final Campagna.Uso[] USES = Campagna.Uso.values();
 
 	private CityChunkBuilder(ChunkAccess chunk, CityRepository.Loaded city) {
 		this.chunk = chunk;
@@ -159,6 +168,8 @@ public final class CityChunkBuilder {
 		this.minY = chunk.getMinY();
 		this.maxY = chunk.getMinY() + chunk.getHeight() - 1;
 		this.sections = chunk.getSections();
+		this.country = data == null || data.city() ? null : new Campagna(data);
+		this.lived = country == null ? null : Abitato.of(data);
 		Arrays.fill(high, minY - 1);
 	}
 
@@ -178,7 +189,11 @@ public final class CityChunkBuilder {
 			if (data == null) {
 				for (int lz = 0; lz < 16; lz++) {
 					for (int lx = 0; lx < 16; lx++) {
-						sea(x0 + lx, z0 + lz);
+						if (wild(x0 + lx, z0 + lz)) {
+							hills(x0 + lx, z0 + lz);
+						} else {
+							sea(x0 + lx, z0 + lz);
+						}
 					}
 				}
 			} else {
@@ -202,6 +217,7 @@ public final class CityChunkBuilder {
 				streetThings();
 				benches();
 				mappedTrees();
+				fields();
 				seenPlants();
 				flowerBeds();
 				villaPalms();
@@ -278,6 +294,7 @@ public final class CityChunkBuilder {
 		Arrays.fill(carEdge, Float.MAX_VALUE);
 		Arrays.fill(footEdge, Float.MAX_VALUE);
 		Arrays.fill(onFoot, -1);
+		Arrays.fill(stream, Float.MAX_VALUE);
 		data.landMask().fill(gx, gz, W, W, land);
 		for (int dz = 0; dz < W; dz++) {
 			for (int dx = 0; dx < W; dx++) {
@@ -295,7 +312,7 @@ public final class CityChunkBuilder {
 		// a car park in a square of the new town: the asphalt with its stalls goes over the paving
 		int[] lots = null;
 		for (int a : index.areas(gx, gz, x1, z1)) {
-			if (data.areas().get(a).kind() == AreaKind.PARKING && gx > oldTownEastX()) {
+			if (data.areas().get(a).kind() == AreaKind.PARKING && !oldTown(gx)) {
 				lots = lots == null ? new int[W * W] : lots;
 				Arrays.fill(lots, -1);
 				raster(data.areas().get(a).shape(), a, lots, false);
@@ -332,6 +349,8 @@ public final class CityChunkBuilder {
 			int x = gx + i % W, z = gz + i / W;
 			if (building[i] >= 0) {
 				lift[i] = it.trapanimafia.world.CityTerrain.lotY(data, index, building[i], lot[i]) - GROUND;
+			} else if (land[i] && water(i) && (picks[i] == null || picks[i].road() < 0)) {
+				lift[i] = Rurali.of(data).level(area[i]) - GROUND;
 			} else if (land[i]) {
 				lift[i] = StreetLevels.level(data, picks[i] == null ? StreetLevels.NONE : picks[i], x, z, true) - GROUND;
 			} else {
@@ -366,8 +385,12 @@ public final class CityChunkBuilder {
 				continue; // drawn with its parapet
 			}
 			Barrier br = data.barriers().get(w);
+			if (br.kind() == BarrierKind.STREAM) {
+				bed(br);
+				continue;
+			}
 			double half = br.kind() == BarrierKind.CITY_WALL ? 15 : 5;
-			line(br.line(), half, w, br.kind() == BarrierKind.FENCE || br.kind() == BarrierKind.HEDGE);
+			line(br.line(), half, w, br.kind() == BarrierKind.FENCE || br.kind() == BarrierKind.HEDGE || br.kind() == BarrierKind.DRY_WALL);
 		}
 		for (int r : index.roads(gx, gz, x1, z1)) {
 			roadRaster(r);
@@ -426,6 +449,91 @@ public final class CityChunkBuilder {
 			Road rd = road[i] >= 0 ? data.roads().get(road[i]) : null;
 			if (!deck[i] && (rd == null || !rd.kind().carriesCars())) {
 				fore[i] = walls != null && walls.shore(x, z) || barrier[i] < 0 && SeaWalls.seaward(data, seaPlan, ramparts, x + 0.5, z + 0.5) > SeaWalls.HALF;
+			}
+		}
+		for (int i = 0; i < W * W && country != null; i++) {
+			use[i] = (byte) use(gx + i % W, gz + i / W, i);
+		}
+	}
+
+	/** What a column of the province is used for, as a number of {@link #USES} plus one; 0 where it is a town, a street, a house, a square, a beach. */
+	private int use(int x, int z, int i) {
+		if (!land[i] || building[i] >= 0 || road[i] >= 0 || plan[i] != null || seafront[i] != null || bed[i]) {
+			return 0;
+		}
+		AreaKind ak = area[i] >= 0 ? data.areas().get(area[i]).kind() : null;
+		boolean plain = ak == null || ak == AreaKind.RESIDENTIAL;
+		if (plain && (lived.town(x, z) || nearBuilding[i] || it.trapanimafia.world.Beaches.sand(data, x, z))) {
+			return 0;
+		}
+		if (!plain && !ak.grove() && ak != AreaKind.FARMLAND && ak != AreaKind.MEADOW && ak != AreaKind.GRASS && ak != AreaKind.SCRUB && ak != AreaKind.FOREST && ak != AreaKind.WETLAND && ak != AreaKind.SOLAR
+				&& ak != AreaKind.QUARRY) {
+			return 0;
+		}
+		return country.use(x, z, ak, steep(i), lived.hamlet(x, z)).ordinal() + 1;
+	}
+
+	/** Whether the ground round a column climbs two blocks in two. */
+	private boolean steep(int i) {
+		int dx = i % W, dz = i / W;
+		for (Direction d : SIDES) {
+			int nx = dx + 2 * d.getStepX(), nz = dz + 2 * d.getStepZ();
+			if (nx >= 0 && nz >= 0 && nx < W && nz < W && land[nz * W + nx] && Math.abs(lift[nz * W + nx] - lift[i]) >= 2) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** The area a column of the country belongs to when it is a field of the map, or -1. */
+	private int fieldOf(int i) {
+		return area[i] >= 0 && (data.areas().get(area[i]).kind().grove() || data.areas().get(area[i]).kind() == AreaKind.FARMLAND || data.areas().get(area[i]).kind() == AreaKind.SOLAR) ? area[i] : -1;
+	}
+
+	/** Whether a column of the province is a lake, a tank or a pool: they are level, whatever the ground does under them. */
+	private boolean water(int i) {
+		AreaKind ak = country == null || area[i] < 0 ? null : data.areas().get(area[i]).kind();
+		return ak == AreaKind.WATER || ak == AreaKind.TANK || ak == AreaKind.POOL;
+	}
+
+	/** Whether the streets here have pavements: everywhere in the city, in the province where the houses stand close. */
+	private boolean town(int x, int z) {
+		return country == null || lived.town(x, z);
+	}
+
+	/** The bed of a stream: how far each column is from its middle; the wide ones count as nearer. */
+	private void bed(Barrier br) {
+		double wide = br.height() > 1 ? 1.4 : 0;
+		Polyline2 l = br.line();
+		for (int s = 1; s < l.size(); s++) {
+			double ax = l.x(s - 1), az = l.z(s - 1), bx = l.x(s), bz = l.z(s);
+			if (Math.max(ax, bx) / 10 < gx - 5 || Math.min(ax, bx) / 10 > gx + W + 5 || Math.max(az, bz) / 10 < gz - 5 || Math.min(az, bz) / 10 > gz + W + 5) {
+				continue;
+			}
+			for (int i = 0; i < W * W; i++) {
+				double d = Polygon2.segmentDistance((gx + i % W) * 10.0 + 5, (gz + i / W) * 10.0 + 5, ax, az, bx, bz) / 10 - wide;
+				stream[i] = Math.min(stream[i], (float) d);
+			}
+		}
+	}
+
+	/** What grows in the fields of the country, stands in them or lies about: after the trees, whose trunks were there before. */
+	private void fields() {
+		for (int lz = 0; lz < 16 && country != null; lz++) {
+			for (int lx = 0; lx < 16; lx++) {
+				int i = (lz + M) * W + lx + M, x = x0 + lx, z = z0 + lz;
+				if (use[i] == 0 || barrier[i] >= 0 || carEdge[i] <= 1.3f || !get(x, GROUND + 1, z).isAir() || rocky(i, null, area[i] < 0 ? null : data.areas().get(area[i]).kind())) {
+					continue;
+				}
+				BlockState plant;
+				if (stream[i] < 2.4f) {
+					plant = stream[i] > 0.7f && CityHash.at(x, z, 0x540) % 100 < 42 ? it.trapanimafia.world.Colture.CANNA.defaultBlockState() : null;
+				} else {
+					plant = country.plant(x, z, USES[use[i] - 1], fieldOf(i));
+				}
+				if (plant != null) {
+					set(x, GROUND + 1, z, plant);
+				}
 			}
 		}
 	}
@@ -665,6 +773,29 @@ public final class CityChunkBuilder {
 		return wade > 0 ? Math.max(bed, SEA - wade) : bed; // one wades in from a beach
 	}
 
+	/** Whether there is land in a column of which no dataset says anything: the hills of the next province, by their height alone. */
+	static boolean wild(int x, int z) {
+		it.trapanimafia.world.TerrainModel t = it.trapanimafia.world.TerrainModel.get();
+		return t != null && t.heightAt(x + 0.5, z + 0.5) > 0.5;
+	}
+
+	/** A column of the hills beyond the province: nobody has drawn them, they are grass and stone. */
+	private void hills(int x, int z) {
+		int top = it.trapanimafia.world.CityTerrain.terrainY(x, z);
+		setRaw(x, minY, z, BEDROCK);
+		for (int y = minY + 1; y < top - 3; y++) {
+			setRaw(x, y, z, STONE);
+		}
+		for (int y = Math.max(minY + 1, top - 3); y < top; y++) {
+			setRaw(x, y, z, DIRT);
+		}
+		int h = CityHash.at(x, z, 0x3A1);
+		setRaw(x, top, z, h % 41 == 0 ? COARSE : GRASS);
+		if (h % 5 == 0) {
+			setRaw(x, top + 1, z, Blocks.SHORT_GRASS.defaultBlockState());
+		}
+	}
+
 	private boolean inChunk(int x, int z) {
 		return x >= x0 && x < x0 + 16 && z >= z0 && z < z0 + 16;
 	}
@@ -764,6 +895,10 @@ public final class CityChunkBuilder {
 			buildingColumn(x, z, i, b);
 			return;
 		}
+		if (water(i) && rd == null) {
+			basin(x, z, i, ak);
+			return;
+		}
 		if (ak == AreaKind.WATER && rd == null) {
 			set(x, GROUND - 3, z, SAND);
 			fill(x, z, GROUND - 2, GROUND - 1, WATER);
@@ -783,7 +918,7 @@ public final class CityChunkBuilder {
 			}
 		}
 		// where the houses stand on the street itself a strip of stone along their walls is the pavement, as in the old town
-		boolean cars = rd != null && carriageway(rd) && onFoot[i] < 0 && !erice(i), strip = cars && besideBuilding(i % W, i / W);
+		boolean cars = rd != null && carriageway(rd) && onFoot[i] < 0 && !erice(i), strip = cars && besideBuilding(i % W, i / W) && town(x, z);
 		BlockState paving = bed[i] ? DIRT : rocky(i, rd, ak) ? rockTop(x, z, i) : strip ? historicChunk ? basole : marciapiede : surface(x, z, i, rd, ak);
 		BlockState laid = bed[i] ? paving : asphalt(x, z, i, rd, paving);
 		set(x, GROUND, z, cars && !strip || carPark(i) ? it.trapanimafia.world.StradaBlock.at(laid, it.trapanimafia.world.StradaBlock.LOW) : laid);
@@ -1142,7 +1277,7 @@ public final class CityChunkBuilder {
 
 	/** The town on the mountain: Erice and its lanes stand more than four hundred metres up. */
 	private boolean erice(int i) {
-		return House.onTheMountain(GROUND + lift[i]);
+		return data.city() && House.onTheMountain(GROUND + lift[i]);
 	}
 
 	/** Whether the cars go over a street between two pavements, a step lower than these: not the yards, the tracks, the streets shared with those on foot. */
@@ -1185,6 +1320,16 @@ public final class CityChunkBuilder {
 		}
 		if (villa != null && ak == AreaKind.PARK && (rd == null || !rd.kind().carriesCars()) && villa.ground(x, z) == VillaMargherita.Ground.AVENUE) {
 			return marciapiede; // whatever is not a bed is avenue, not only the two metres OSM gives the paths
+		}
+		if (use[i] > 0) {
+			int h = CityHash.at(x, z, 0x541) % 100;
+			if (carEdge[i] <= 1.3f) {
+				return h < 34 ? GRAVEL : h < 70 ? COARSE : GRASS; // the verge of a country road
+			}
+			if (stream[i] < 1.3f) {
+				return h < 55 ? GRAVEL : h < 80 ? COARSE : Blocks.CLAY.defaultBlockState();
+			}
+			return country.ground(x, z, USES[use[i] - 1], fieldOf(i));
 		}
 		boolean erice = erice(i);
 		if (rd != null && rd.kind().carriesCars() && onFoot[i] >= 0) {
@@ -1280,6 +1425,11 @@ public final class CityChunkBuilder {
 		// the kerb of grey granite along the carriageway, then the pavement; in the town the paving goes on to the
 		// facades, where the first cities had strips of grass (TF-11)
 		boolean urban = ak == null || ak == AreaKind.RESIDENTIAL || ak == AreaKind.COMMERCIAL || ak == AreaKind.RETAIL;
+		if (!town(x, z) && (ak == null || ak == AreaKind.RESIDENTIAL)) {
+			// the yard of a house in the country: beaten earth, concrete, gravel, by the house
+			int h = CityHash.at(Math.floorDiv(x, 24), Math.floorDiv(z, 24), 0x542) % 4;
+			return h == 0 ? it.trapanimafia.world.Materiali.BATTUTO.defaultBlockState() : h == 1 ? GRAVEL : h == 2 ? it.trapanimafia.world.Materiali.COTTO.defaultBlockState() : COARSE;
+		}
 		if (carEdge[i] <= 0.6f && !erice) {
 			return cordolo;
 		}
@@ -1405,6 +1555,12 @@ public final class CityChunkBuilder {
 						.setValue(net.minecraft.world.level.block.IronBarsBlock.SOUTH, joins(i + W)).setValue(net.minecraft.world.level.block.IronBarsBlock.WEST, joins(i - 1))
 						.setValue(net.minecraft.world.level.block.IronBarsBlock.EAST, joins(i + 1)));
 			}
+			case DRY_WALL -> {
+				int i = (z - gz) * W + x - gx;
+				if (country != null) {
+					set(x, fromY, z, country.joined(joins(i - W), joins(i + 1), joins(i + W), joins(i - 1)));
+				}
+			}
 			// clipped at the knee round the beds of the Villa and of the squares of the town, at a man's height elsewhere
 			case HEDGE -> {
 				if (villa != null && villa.ground(x, z) != VillaMargherita.Ground.OUTSIDE || Piazzali.oldTown(x, z)) {
@@ -1508,6 +1664,9 @@ public final class CityChunkBuilder {
 		boolean monument = bd.landmark() != CityEnums.Landmark.NONE;
 		// up on the mountain the houses of Erice are of its stone (TF-22); below, the plasters and the tufa of Trapani
 		Palette palette = erice(i) ? Palette.erice(bd, lt.style()) : Palette.of(bd, it.trapanimafia.world.city.CaseViste.style(bd, li), bd.lotEpoch(li), li);
+		if (country != null) {
+			palette = Stili.dress(palette, Stili.of(data, b), bd, bd.lotEpoch(li), it.trapanimafia.world.city.CaseViste.style(bd, li)); // the materials of the town it stands in
+		}
 		return new Facade(bd, lt, li, palette, levels, height, GROUND + height, wall, exterior, corner, along,
 				lt.style() % 3, religious, monument, it.trapanimafia.world.city.Storeys.floors(levels, height));
 	}
@@ -1669,6 +1828,118 @@ public final class CityChunkBuilder {
 				: (x == l.doorX() && Math.abs(z - l.doorZ()) == 1);
 	}
 
+	/**
+	 * The buildings of the country that are no houses: the greenhouses with their tunnels, the ruins, the silos, the houses left at their pillars.
+	 *
+	 * @return whether it was one of them
+	 */
+	private boolean rural(int x, int z, int i, int b, Facade f) {
+		int h = CityHash.at(x, z, 0x550);
+		switch (f.building().kind()) {
+			case GREENHOUSE -> {
+				Rurali plan = Rurali.of(data);
+				BlockState sheet = it.trapanimafia.world.Colture.TELO_SERRA.defaultBlockState();
+				int top = GROUND + 2 + (int) Math.round(2.4 * Math.sin(Math.PI * Math.clamp(plan.across(b, x, z), 0.06, 0.94)));
+				set(x, GROUND, z, it.trapanimafia.world.Colture.TERRA_BRUNA.defaultBlockState());
+				boolean door = f.wall() && isDoor(f, x, z);
+				if (f.wall()) {
+					fill(x, z, door ? GROUND + 3 : GROUND + 1, top, sheet);
+				} else {
+					set(x, top, z, sheet);
+					if (plan.row(b, x, z) % 2 == 0) {
+						set(x, GROUND + 1, z, it.trapanimafia.world.Colture.POMODORO.defaultBlockState().setValue(it.trapanimafia.world.ColturaBlock.FASE, 2));
+					}
+				}
+				return true;
+			}
+			case RUINS -> {
+				boolean tall = CityHash.at(Math.floorDiv(x, 3), Math.floorDiv(z, 3), 0x551) % 5 == 0;
+				int left = f.wall() ? 1 + CityHash.at(Math.floorDiv(x, 2), Math.floorDiv(z, 2), 0x552) % (tall ? 5 : 3) + h % 2 : 0;
+				set(x, GROUND, z, h % 3 == 0 ? COARSE : f.wall() ? it.trapanimafia.world.Materiali.TUFO.defaultBlockState() : GRASS);
+				for (int y = GROUND + 1; y <= GROUND + left; y++) {
+					set(x, y, z, CityHash.at(x, z, y) % 4 == 0 ? it.trapanimafia.world.Colture.MURO_SECCO.defaultBlockState() : it.trapanimafia.world.Materiali.TUFO.defaultBlockState());
+				}
+				if (left == 0) {
+					BlockState heap = h % 11 == 0 ? it.trapanimafia.world.Materiali.TUFO_LASTRA.defaultBlockState() : h % 11 == 1 ? it.trapanimafia.world.Colture.MURO_SECCO.defaultBlockState()
+							: h % 11 < 5 ? Blocks.SHORT_GRASS.defaultBlockState() : h % 47 == 7 ? it.trapanimafia.world.Colture.FICODINDIA.now() : null;
+					if (heap != null) {
+						set(x, GROUND + 1, z, heap);
+					}
+				}
+				return true;
+			}
+			case SILO -> {
+				double in = f.building().shape().distanceToEdge(x * 10.0 + 5, z * 10.0 + 5) / 10;
+				BlockState steel = it.trapanimafia.world.Materiali.ACCIAIO_BIANCO.defaultBlockState();
+				int top = GROUND + Math.max(6, Math.min(12, f.height()));
+				set(x, GROUND, z, it.trapanimafia.world.Materiali.BATTUTO.defaultBlockState());
+				fill(x, z, GROUND + 1, top, steel);
+				if (in > 1.4) {
+					set(x, top + 1, z, in > 2.6 ? steel : it.trapanimafia.world.Materiali.ACCIAIO_BIANCO_LASTRA.defaultBlockState());
+				}
+				return true;
+			}
+			case CONSTRUCTION -> {
+				// the pillars and the floors of a house nobody has finished, the bricks of a storey, the irons that wait for the next one
+				BlockState concrete = it.trapanimafia.world.Materiali.CEMENTO_VISTA.defaultBlockState();
+				int storeys = 1 + Math.floorMod(f.building().osmRef(), 3) % 2;
+				boolean pillar = Math.floorMod(x, 5) == 0 && Math.floorMod(z, 5) == 0 || f.wall() && f.corner();
+				set(x, GROUND, z, concrete);
+				for (int s = 0; s < storeys; s++) {
+					int floor = GROUND + 4 * s;
+					if (pillar) {
+						fill(x, z, floor + 1, floor + 3, concrete);
+					} else if (f.wall() && s == 0 && Math.floorMod(f.along(), 7) > 2) {
+						fill(x, z, floor + 1, floor + 3, it.trapanimafia.world.Materiali.MATTONI_FORATI.defaultBlockState());
+					}
+					set(x, floor + 4, z, concrete);
+				}
+				if (pillar) {
+					set(x, GROUND + 4 * storeys + 1, z, Blocks.IRON_BARS.defaultBlockState());
+				}
+				return true;
+			}
+			default -> {
+				return false;
+			}
+		}
+	}
+
+	/** A column of a lake with its bottom that goes down from the shore, of a tank of the fields between its walls of concrete, of a pool with its rim. */
+	private void basin(int x, int z, int i, AreaKind ak) {
+		boolean rim = false;
+		for (int d : new int[] {-1, 1, -W, W}) {
+			int j = i + d;
+			rim |= j >= 0 && j < W * W && area[j] != area[i];
+		}
+		if (ak == AreaKind.POOL) {
+			set(x, GROUND - 2, z, it.trapanimafia.world.Colture.MOSAICO_PISCINA.defaultBlockState());
+			if (rim) {
+				fill(x, z, GROUND - 1, GROUND, it.trapanimafia.world.Materiali.COTTO.defaultBlockState());
+			} else {
+				set(x, GROUND - 1, z, WATER);
+			}
+			return;
+		}
+		if (ak == AreaKind.TANK) {
+			BlockState concrete = it.trapanimafia.world.Materiali.CEMENTO_VISTA.defaultBlockState();
+			fill(x, z, GROUND - 1, rim ? GROUND + 1 : GROUND - 1, concrete);
+			if (!rim) {
+				set(x, GROUND, z, WATER);
+			}
+			return;
+		}
+		double out = data.areas().get(area[i]).shape().distanceToEdge(x * 10.0 + 5, z * 10.0 + 5) / 10;
+		int deep = 2 + (int) Math.min(9, out / 4);
+		int h = CityHash.at(x, z, 0x560) % 10;
+		fill(x, z, GROUND - deep - 2, GROUND - deep - 1, STONE);
+		set(x, GROUND - deep, z, h < 4 ? Blocks.MUD.defaultBlockState() : h < 7 ? GRAVEL : Blocks.CLAY.defaultBlockState());
+		fill(x, z, GROUND - deep + 1, GROUND - 1, WATER);
+		if (deep == 2 && h < 4) {
+			set(x, GROUND, z, it.trapanimafia.world.Colture.CANNA.defaultBlockState());
+		}
+	}
+
 	private void buildingColumn(int x, int z, int i, int b) {
 		Facade f = facade(x, z, i);
 		Building bd = f.building();
@@ -1693,6 +1964,9 @@ public final class CityChunkBuilder {
 			set(x, top, z, Blocks.SMOOTH_STONE_SLAB.defaultBlockState());
 			return;
 		}
+		if (country != null && rural(x, z, i, b, f)) {
+			return;
+		}
 		House house = house(b);
 		if (house != null) {
 			houseColumn(x, z, i, f, house);
@@ -1702,6 +1976,8 @@ public final class CityChunkBuilder {
 		// churches without a plan of their own, towers, castles
 		it.trapanimafia.world.gen.interior.Chiesa church = f.religious() ? Houses.church(data, index, b) : null;
 		boolean masonry = church == null ? f.wall() : !church.plot.room(x, z);
+		Prospetto front = country == null || !f.religious() ? null : Prospetto.of(data, index, b);
+		boolean fronted = front != null && masonry && front.covers(x, z);
 		set(x, GROUND, z, masonry ? p.base() : p.floor());
 		if (masonry) {
 			boolean door = isDoor(f, x, z);
@@ -1721,8 +1997,12 @@ public final class CityChunkBuilder {
 					} else if ((in == 2 || in == 3) && rel < f.height() && f.windowColumn()) {
 						state = GLASS;
 					}
-				} else if (f.corner() && f.religious() && rel > 1) {
+				} else if (f.corner() && f.religious() && rel > 1 && (country == null || corner(f.building().shape(), x, z))) {
 					state = p.trim();
+				}
+				if (fronted && !(door && rel <= 2)) {
+					BlockState drawn = front.at(x, z, rel, p);
+					state = drawn != null ? drawn : rel == 1 ? p.base() : p.wall();
 				}
 				set(x, y, z, church == null ? state : it.trapanimafia.world.MuroBlock.lined(state, church.lining(x, z)));
 			}
@@ -1744,8 +2024,16 @@ public final class CityChunkBuilder {
 				parapetOf(x, z, top, p, kind == BuildingKind.TOWER || kind == BuildingKind.FORTIFICATION || kind == BuildingKind.CASTLE);
 			}
 		} else {
-			set(x, top, z, masonry ? p.wall() : p.floor());
+			set(x, top, z, fronted ? p.trim() : masonry ? p.wall() : p.floor());
 			roofOf(x, z, i, f, p, top);
+		}
+		if (front != null) {
+			BlockState[] over = front.over(x, z, p);
+			for (int y = 0; y < over.length; y++) {
+				if (over[y] != null || front.tower(x, z)) {
+					set(x, top + 1 + y, z, over[y] == null ? AIR : over[y]);
+				}
+			}
 		}
 		if (church != null && !masonry) {
 			BlockState[] blocks = blocks(church.blocks, p);
@@ -1764,6 +2052,20 @@ public final class CityChunkBuilder {
 		passage(f, p, x, z, i, null);
 	}
 
+	/** Whether a column stands at a corner of an outline, and not only at one of the steps a slanting wall goes down by. */
+	private static boolean corner(Polygon2 p, int x, int z) {
+		int[] xs = p.ringX(0), zs = p.ringZ(0);
+		for (int i = 0, n = xs.length; i < n; i++) {
+			if (Math.abs(xs[i] - x * 10 - 5) <= 11 && Math.abs(zs[i] - z * 10 - 5) <= 11) {
+				double ax = xs[i] - xs[(i + n - 1) % n], az = zs[i] - zs[(i + n - 1) % n], bx = xs[(i + 1) % n] - xs[i], bz = zs[(i + 1) % n] - zs[i];
+				if (Math.abs(ax * bz - az * bx) > 0.5 * Math.hypot(ax, az) * Math.hypot(bx, bz)) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
 	/** The parapet of a terrace: a wall at waist height under a coping as thick as a hand (AR-17), or the merlons of a tower. */
 	private void parapetOf(int x, int z, int top, Palette p, boolean crenel) {
 		if (!crenel || Math.floorMod(x + z, 2) == 0) {
@@ -1778,6 +2080,18 @@ public final class CityChunkBuilder {
 	/** A dome, or a roof of tiles with its chimneys, over the line of the eaves. */
 	private void roofOf(int x, int z, int i, Facade f, Palette p, int top) {
 		Building bd = f.building();
+		if (country != null && Stili.dammuso(bd)) {
+			// the white vault of a dammuso, low, that brings the rain to the cistern
+			double in = bd.shape().distanceToEdge(x * 10.0 + 5, z * 10.0 + 5) / 10;
+			int halves = (int) Math.round(3.4 * Math.sin(Math.PI / 2 * Math.min(1, in / 4)));
+			for (int y = 1; y <= halves / 2; y++) {
+				set(x, top + y, z, p.tiles());
+			}
+			if (halves % 2 == 1) {
+				set(x, top + 1 + halves / 2, z, Blocks.SMOOTH_QUARTZ_SLAB.defaultBlockState());
+			}
+			return;
+		}
 		if (bd.roof() == RoofShape.DOME) {
 			set(x, top + 1 + (int) Math.min(10, Math.floor(bd.shape().distanceToEdge(x * 10.0 + 5, z * 10.0 + 5) / 10.0)), z, p.tiles());
 		} else {
@@ -1887,6 +2201,9 @@ public final class CityChunkBuilder {
 	/** Whether a building has a terrace instead of a roof of tiles: the little rooms down in the city, not the low houses of Erice. */
 	private static boolean flat(Facade f) {
 		RoofShape roof = f.building().roof();
+		if (Stili.dammuso(f.building())) {
+			return false;
+		}
 		return roof == RoofShape.FLAT || roof == RoofShape.NONE || f.height() < 4 || f.height() < 6 && f.palette().tiles().getBlock() != it.trapanimafia.world.Materiali.COPPI_VECCHI;
 	}
 
@@ -2827,11 +3144,18 @@ public final class CityChunkBuilder {
 				// unmapped: the residential city had none, TF-12)
 				boolean urban = ak == null || ak == AreaKind.RESIDENTIAL || ak == AreaKind.COMMERCIAL || ak == AreaKind.RETAIL
 						|| ak == AreaKind.PEDESTRIAN || ak == AreaKind.PARKING || ak == AreaKind.HARBOUR;
-				if (urban && carEdge[i] > 0.4f && carEdge[i] <= 1.8f && h % 23 == 0 && !besideBuilding(dx, dz) && !StreetThings.ownLamps(data, index, x, z)) {
+				if (use[i] > 0) {
+					Campagna.Uso u = USES[use[i] - 1];
+					TreeKind kind = carEdge[i] <= 2 || stream[i] < 2 ? null : country.tree(x, z, u, fieldOf(i));
+					if (kind != null && clearAround(dx, dz) && !nearMappedTree(x, z)) {
+						Trees.build(kind, x, GROUND + lift[i], z, Campagna.height(kind, u, Trees.height(kind, 0, CityHash.at(x, z, 31))), M, treePlacer);
+					}
+				}
+				if (urban && (country == null || lived.hamlet(x, z)) && carEdge[i] > 0.4f && carEdge[i] <= 1.8f && h % 23 == 0 && !besideBuilding(dx, dz) && !StreetThings.ownLamps(data, index, x, z)) {
 					lamp(x, z);
 				} else if (villa != null && ak == AreaKind.PARK) {
 					villaBed(x, z, i, h);
-				} else if (ak != null) {
+				} else if (ak != null && use[i] == 0) {
 					boolean up = erice(i) && (ak == AreaKind.PARK || ak == AreaKind.GARDEN);
 					if (up) {
 						balioBed(x, z, i, h);
@@ -3111,11 +3435,10 @@ public final class CityChunkBuilder {
 	 * Torrearsa): on the edge of the paving, about every twenty blocks on each side, never in front of a door.
 	 */
 	private void pedestrianLamps() {
-		int east = oldTownEastX();
 		for (int lz = 0; lz < 16; lz++) {
 			for (int lx = 0; lx < 16; lx++) {
 				int dx = lx + M, dz = lz + M, i = dz * W + dx, x = x0 + lx, z = z0 + lz;
-				if (x >= east || road[i] < 0 || !land[i] || building[i] >= 0) {
+				if (!oldTown(x) || road[i] < 0 || !land[i] || building[i] >= 0) {
 					continue;
 				}
 				Road rd = data.roads().get(road[i]);
@@ -3225,7 +3548,7 @@ public final class CityChunkBuilder {
 	private void lamp(int x, int z) {
 		// the old town (west of Via Trenta Gennaio) has the cast-iron lamp posts; the new city, and the seafront from one end to the
 		// other (E-05), the steel poles with their arm and lamp reaching out over the carriageway
-		BlockState[] parts = x < oldTownEastX() && !it.trapanimafia.world.Lungomare.of(data).by(x, z) ? historicLamp() : modernLamp(towardRoad(x, z));
+		BlockState[] parts = oldTown(x) && !it.trapanimafia.world.Lungomare.of(data).by(x, z) ? historicLamp() : modernLamp(towardRoad(x, z));
 		if (parts.length > 0) {
 			if (x < x0 || x >= x0 + 16 || z < z0 || z >= z0 + 16) {
 				return;
@@ -3261,6 +3584,11 @@ public final class CityChunkBuilder {
 		net.minecraft.world.level.block.state.properties.EnumProperty<Direction> facingProperty =
 				(net.minecraft.world.level.block.state.properties.EnumProperty<Direction>) property;
 		return block.defaultBlockState().setValue(facingProperty, facing);
+	}
+
+	/** Whether column x is of an old town: in the city what is west of Via Trenta Gennaio, in the towns of the province the streets between old houses. */
+	private boolean oldTown(int x) {
+		return data.city() ? x < oldTownEastX() : historicChunk;
 	}
 
 	private static volatile Integer oldTownEastX;

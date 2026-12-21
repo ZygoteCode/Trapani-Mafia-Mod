@@ -37,8 +37,7 @@ public final class Viali {
 		}
 	}
 
-	private static volatile CityData cachedFor;
-	private static volatile Viali cached;
+	private static final Derivato<Viali> KEPT = new Derivato<>((data, index) -> new Viali(data));
 
 	private final CityData data;
 	/** The carriageways that reach a square of the city. */
@@ -63,15 +62,7 @@ public final class Viali {
 	}
 
 	public static Viali of(CityData data) {
-		if (cachedFor != data) {
-			synchronized (Viali.class) {
-				if (cachedFor != data) {
-					cached = new Viali(data);
-					cachedFor = data;
-				}
-			}
-		}
-		return cached;
+		return KEPT.of(data);
 	}
 
 	/** Whether a street is one of the two carriageways of an avenue. */

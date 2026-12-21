@@ -281,7 +281,7 @@ public final class Insegne {
 			return;
 		}
 		int y = run[2];
-		boolean oldTown = building.hasFlag(CityEnums.FLAG_HISTORIC_CENTRE) || House.onTheMountain(CityTerrain.lotY(data, index, number, lot));
+		boolean oldTown = building.hasFlag(CityEnums.FLAG_HISTORIC_CENTRE) || data.city() && House.onTheMountain(CityTerrain.lotY(data, index, number, lot));
 		boolean food = SignWords.group(kind) == SignWords.Group.FOOD;
 		boolean modern = switch (kind) {
 			case PHARMACY, BANK, POST_OFFICE, SUPERMARKET, ELECTRONICS, TOBACCO, CINEMA, GYM -> true;

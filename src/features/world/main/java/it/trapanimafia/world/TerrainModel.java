@@ -8,18 +8,23 @@ import java.util.zip.DataFormatException;
 import java.util.zip.Inflater;
 
 /**
- * The real terrain of the city region (docs/studi/TRAPANI_FEDELTA_VISIVA.md, TF-16 and TF-18): the land from the
+ * The real terrain (docs/studi/TRAPANI_FEDELTA_VISIVA.md, TF-16 and TF-18). In the city region the land from the
  * LiDAR terrain at 2 m of the Regione Siciliana (SITR, MDT 2013), the INGV's TINITALY at 10 m where that has no data,
  * and the depth of the sea from EMODnet, built by tools/build_terrain.py into
  * {@code data/trapani_mafia/city/trapani_terrain.tpth}. Heights are kept in quarters of a metre on cells of four
  * blocks and interpolated between the centres of the cells; the tiles of the file are inflated the first time they
  * are needed. The old town lies about 5 m above the sea, the top of Monte Erice at about 750 m.
  * <p>
- * The generator does not use it yet: the city is still built on the flat ground of TrapaniGrid.GROUND_Y, and moving
- * every feature to the real ground is roadmap phase 14 (TF-16).
+ * Beyond the city region the rest of the province, on cells of sixteen blocks (phase 20 [PV-2], tools/build_rilievo_provincia.py): the two meet without a step, over
+ * {@link #SEAM} blocks, and the peaks of the province, higher than the world, are lowered ({@link #soft}).
  */
 public final class TerrainModel {
 	public static final String RESOURCE = "/data/trapani_mafia/city/trapani_terrain.tpth";
+	private static final String[] PROVINCE = {"/data/trapani_mafia/provincia/rilievo.tpth", "/data/trapani_mafia/provincia/rilievo_pantelleria.tpth"};
+	/** Over how many blocks beyond the city region the fine terrain fades into the coarse one. */
+	private static final double SEAM = 128;
+	/** The height from which the mountains of the province grow less than the real ones: a kilometre and more would not fit under the ceiling of the world. */
+	private static final double TALL = 650;
 	private static final int MAGIC = 0x54505448; // "TPTH"
 	private static final int VERSION = 2;
 
@@ -27,6 +32,9 @@ public final class TerrainModel {
 	private final byte[][] packed;
 	/** Tiles already inflated, published safely to the threads that generate chunks. */
 	private final java.util.concurrent.atomic.AtomicReferenceArray<short[]> decoded;
+
+	/** What covers the rest of the province; none for a terrain read by itself. */
+	private TerrainModel[] beyond = {};
 
 	private static volatile TerrainModel instance;
 	private static volatile boolean missing;
@@ -54,7 +62,9 @@ public final class TerrainModel {
 						if (in == null) {
 							missing = true;
 						} else {
-							instance = load(in);
+							TerrainModel city = load(in);
+							city.beyond = province();
+							instance = city;
 						}
 					} catch (IOException e) {
 						missing = true;
@@ -64,6 +74,24 @@ public final class TerrainModel {
 			}
 		}
 		return t;
+	}
+
+	private static TerrainModel[] province() throws IOException {
+		java.util.List<TerrainModel> out = new java.util.ArrayList<>();
+		for (String name : PROVINCE) {
+			try (InputStream in = TerrainModel.class.getResourceAsStream(name)) {
+				if (in != null) {
+					out.add(load(in));
+				}
+			}
+		}
+		return out.toArray(new TerrainModel[0]);
+	}
+
+	/** A height of the province as it is built: the same up to {@link #TALL}, from there a quarter of the slope and a little more at the start, so that nobody sees where it changes. */
+	static double soft(double h) {
+		double over = h - TALL;
+		return over <= 0 ? h : TALL + 0.25 * over + 37.5 * (1 - Math.exp(-over / 50));
 	}
 
 	public static TerrainModel load(InputStream source) throws IOException {
@@ -85,16 +113,27 @@ public final class TerrainModel {
 		return new TerrainModel(cell, minX, minZ, cols, rows, tile, packed);
 	}
 
-	/** Whether block (x, z) lies inside the region the terrain covers. */
+	/** Whether block (x, z) lies inside the region the terrain of the city covers, on cells of four blocks. */
 	public boolean covers(double x, double z) {
 		return x >= minX && z >= minZ && x < minX + (double) cols * cell && z < minZ + (double) rows * cell;
 	}
 
-	/** The height in metres above the sea at block (x, z), negative at sea; NaN outside the region. */
+	/** The height in metres above the sea at block (x, z), negative at sea; NaN outside the province. */
 	public double heightAt(double x, double z) {
-		if (!covers(x, z)) {
-			return Double.NaN;
+		if (covers(x, z)) {
+			return own(x, z);
 		}
+		for (TerrainModel t : beyond) {
+			if (t.covers(x, z)) {
+				double h = soft(t.own(x, z));
+				double cx = Math.clamp(x, minX, minX + (double) cols * cell), cz = Math.clamp(z, minZ, minZ + (double) rows * cell), far = Math.hypot(x - cx, z - cz);
+				return far >= SEAM ? h : h + (own(cx, cz) - soft(t.own(cx, cz))) * (1 - far / SEAM);
+			}
+		}
+		return Double.NaN;
+	}
+
+	private double own(double x, double z) {
 		double fx = (x - minX - cell / 2.0) / cell, fz = (z - minZ - cell / 2.0) / cell;
 		int ix = (int) Math.floor(fx), iz = (int) Math.floor(fz);
 		ix = Math.max(0, Math.min(cols - 2, ix));

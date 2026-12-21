@@ -357,14 +357,16 @@ Ogni comune della provincia come luogo da abitare: area generata, stile urbano, 
 
 **Fondamenta in dati**
 ✅ Profilo di ogni comune in un file di dati (abitanti, patrono, giorno nel ciclo, problemi, filiere, zona, fonti) con test di coerenza e controllo dei contenuti; i confini veri dei 25 comuni, la rete delle strade, la ferrovia e le località da OpenStreetMap; la mappa della provincia nell'app, a zone o per problema [PV-1; parte di PV-39]. Da aggiungere con le loro voci: associazioni, testata, linee.
-⏳ Tre taglie di area generata (grande, media, piccola) con budget di blocchi ed entità, punti di arrivo su strada e ordine di costruzione: Marsala, Mazara, Alcamo, Castelvetrano, poi gli altri [PV-2]. Le porte del paese con i cartelli giusti [PV-3].
-⏳ Manuale degli stili urbani e profili stradali per comune (pianta, materiali, facciate, vicoli, fondi) [PV-4, PV-5].
+✅ **Tutta la provincia a scala 1:1** [PV-2, PV-44] (v0.11.0: al posto delle tre taglie di area, tutto: 70 riquadri di otto chilometri con lo stesso formato e lo stesso generatore della città, da San Vito a Pantelleria, senza cambiare dimensione; 352.285 edifici, con le case e le altezze della carta 1:2000 della Regione, e la campagna della CTR 1:10.000: vigneti, uliveti, frutteti, serre, ruderi, muri a secco, torrenti, vasche, piscine, pale eoliche, pozzi, 7.022 nomi di contrada; il rilievo e i fondali di tutta la provincia, i seminativi e la macchia dove li ha visti il satellite; le coltivazioni in Blockbench con quattro stagioni; un chunk in 4,7 ms). Le porte dei paesi con il nome, gli abitanti e il limite di 50 [PV-3]. Resta: la gente nei paesi, le insegne in ceramica e i dettagli da controllare sulle foto.
+✅ Manuale degli stili urbani in dati [PV-4] (v0.11.0: ventuno stili per i venticinque comuni, muri vecchi e nuovi, zoccolo, tetti di coppi nei paesi di collina, case bianche a San Vito, tufo alle Egadi, dammusi di pietra lavica con la volta bianca a Pantelleria; la grammatica delle facciate di chiesa con portale, frontone e campanile).
+🟡 Profili stradali [PV-5]: marciapiedi solo dove le case sono fitte, lampioni solo dove si vive, ciglio di ghiaia in campagna. Restano la manutenzione che si vede e le strade che si allagano nei punti bassi.
 
 **Spostarsi**
 ✅ Dieci linee di corriere di una compagnia inventata che girano davvero in città e arrivano al Terminal con il loro orario, il modello della corriera fatto in Blockbench, i pendolari che vengono dai paesi nelle proporzioni del censimento ISTAT e raccontano viaggio e novità, il biglietto per la corsa giusta [PV-6].
 ✅ La ferrovia via Milo chiusa, con l'autobus sostitutivo S1 che ritarda e a volte salta, i lavori con gli intoppi e la riapertura con la festa dopo i cicli scelti nella configurazione [PV-8]. Resta il treno che si vede sul binario di Milo a linea riaperta.
 ✅ Sei collegamenti di mare che restano in porto col vento e le scorte delle isole [PV-9; parte di PV-36]; agenda e orari della provincia sul telefono [PV-39].
-⏳ Porti minori e strada vera tra due paesi, con le aree generate [PV-37, PV-38].
+✅ La strada vera tra due paesi [PV-38]: si va da Trapani a ogni comune sulle strade di OpenStreetMap, senza stacchi.
+⏳ Porti minori con barche e reti [PV-37]; il navigatore da un paese all'altro.
 ✅ Bollettino della viabilità provinciale: 256 tratti con il loro nome, allagamenti, frane, cedimenti e lavori sulla rete vera, le date che slittano, i minuti in più per ogni paese [PV-7].
 
 **Vita civica inventata**

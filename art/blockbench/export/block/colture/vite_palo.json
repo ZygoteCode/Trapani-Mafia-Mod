@@ -1,0 +1,71 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "trapani_mafia:block/arredi/vite_palo",
+		"particle": "trapani_mafia:block/arredi/vite_palo"
+	},
+	"elements": [
+		{
+			"name": "palo",
+			"from": [
+				0,
+				0,
+				7
+			],
+			"to": [
+				1.8,
+				27,
+				9
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						1.8,
+						16
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						2,
+						16
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						1.8,
+						16
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						2,
+						16
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						1.8,
+						2
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

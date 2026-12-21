@@ -237,6 +237,20 @@ Una cinta muraria (`barrier=city_wall`) è un **bastione sul mare** quando, camp
 - **Il Giardino del Balio**: aiuole con siepi, fiori e felci, gli alberi di montagna (pini, cedri, cipressi), busti e fontanella (`Memoria`, `FontanaOcchio`).
 - **La nebbia** (`Nebbia`, pura): sulla cima, all'alba, due mattine su tre, fino alle nove e mezza; con la pioggia sempre. Il client la trasforma nella distanza a cui si vede (`Atmosphere`).
 
+## La provincia (v0.11.0, fase 20 [PV-2, PV-3, PV-4, PV-44])
+
+Fuori dalla regione della città il generatore lavora sui **riquadri**: `CityRepository.over(rettangolo)` dà la città se il chunk ci sta tutto, altrimenti il riquadro del suo centro (che ha 64 blocchi in più per lato); null è mare aperto, o le colline oltre il confine, che hanno solo la quota. Un riquadro si legge in 5-60 ms quando ci si arriva; gli ultimi nove restano in memoria (14-22 MB l'uno).
+
+- **Quello che si calcola da un insieme di dati vive dentro di lui** (`Derivato`): semafori, spiagge, mura, livelli delle strade, grafo delle vie. Prima c'era un posto solo per tutta la mod.
+- **Il terreno** (`TerrainModel`): celle di 4 m nella città, di 16 m nel resto; le due si incontrano in 128 blocchi senza gradini (al massimo 1,5 m in due, `RiquadriTest`). Sopra i 650 m le cime crescono un quarto del vero: Monte Sparagio (1.110 m) arriva a 800, sotto il tetto del mondo.
+- **La campagna** (`Campagna`, blocchi in `Colture`, modelli in Blockbench da `tools/gen_colture.py`): vigneti a filari di tre blocchi nel verso del campo, uliveti ogni otto, frutteti ogni sei, zibibbo ad alberello a Pantelleria; dove la carta tace, per copertura del suolo, seminativi a parcelle (grano, sulla, meloni gialli, pomodori, maggese), pascoli, macchia (lentisco, timo, euforbia, palma nana, fichi d'India, agavi), boschi. Terra rossa sulla calcarenite, bruna sull'argilla. Le piante hanno quattro fasi e seguono i mesi (`ColturaBlock`, `Colture.month`).
+- **Le case di campagna** (`CityChunkBuilder.rural`): serre a tunnel, ruderi, silos, case non finite; piscine, vasche (gebbie), laghi col livello pari da riva a riva (`Rurali`).
+- **Che cosa è paese** (`Abitato`): la parte di suolo costruita negli ottanta metri attorno. Sopra il 17% marciapiedi e cordoli, sopra il 4,5% lampioni, sotto niente: ciglio d'erba e ghiaia.
+- **Gli stili [PV-4]** (`Stili`, `comuni/stili.json`): ventuno stili con i muri vecchi e nuovi, lo zoccolo, quante case basse hanno i coppi; a Pantelleria i dammusi di pietra lavica con la volta bianca. Scelte di gioco, da controllare sulle foto.
+- **Le chiese senza un disegno proprio** (`Prospetto`): portale di pietra con la cornice, paraste, marcapiano, finestra tonda, frontone con la croce; sulle più grandi il campanile con gli archi, la campana e la cupoletta di coppi o di maiolica.
+- **Quello che sta nei campi** (`monument/Campestre`): pale eoliche di 62 blocchi al mozzo, tralicci, pali, pozzi, abbeveratoi, croci, dove li ha la carta.
+- **Le porte dei paesi [PV-3]** (`StreetThings.gates`): dove una strada esce dai campi ed entra tra le case, il cartello col nome e gli abitanti e, poco dopo, il limite di 50.
+
 ## Strumenti di controllo
 
 - **Le strade senza aprire il gioco** (v0.11.0): `CityPreviewTest` costruisce i chunk di un luogo con il generatore vero e ne scrive i blocchi in `build/anteprime-citta`; due strumenti li disegnano con i modelli, le texture e la luce del gioco.

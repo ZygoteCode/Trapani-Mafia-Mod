@@ -242,7 +242,8 @@ final class HouseMeasures {
 			int roll = (int) Math.floorMod(CityBuilder.mixHash(b.osmRef() * 31 + li), 7);
 			dm[li] = (int) Math.round(Math.max(3, height + (dm.length == 1 || roll > 2 ? 0 : (roll - 1) * 3)) * 10);
 		}
-		RoofShape roof = b.roof() != RoofShape.FLAT ? b.roof() : tiled(epoch, height, hash) ? RoofShape.HIPPED : RoofShape.FLAT;
+		RoofShape roof = b.roof() != RoofShape.FLAT ? b.roof() : Zones.towns != null ? Zones.towns.roof(centres[i][0] / 10, centres[i][1] / 10, epoch, height, b.shape().areaSquareMetres(), hash)
+				: tiled(epoch, height, hash) ? RoofShape.HIPPED : RoofShape.FLAT;
 		return storeys(b, b.shape(), roof, HeightSource.ESTIMATED, height, dm, epoch);
 	}
 
@@ -264,6 +265,10 @@ final class HouseMeasures {
 			return b.roof();
 		}
 		if (!s.byLaser) {
+			if (Zones.towns != null && Zones.houses(b.kind())) {
+				double[] c = b.shape().centroid();
+				return Zones.towns.roof(c[0] / 10, c[1] / 10, epoch, s.typical, b.shape().areaSquareMetres(), CityBuilder.mixHash(b.osmRef()));
+			}
 			return b.kind().isReligious() || b.kind() == BuildingKind.WAREHOUSE || b.kind() == BuildingKind.INDUSTRIAL
 					|| Zones.houses(b.kind()) && tiled(epoch, s.typical, CityBuilder.mixHash(b.osmRef())) ? RoofShape.HIPPED : RoofShape.FLAT;
 		}

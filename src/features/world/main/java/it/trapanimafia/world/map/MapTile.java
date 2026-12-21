@@ -1,6 +1,7 @@
 package it.trapanimafia.world.map;
 
 import it.trapanimafia.world.CityIndex;
+import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.TerrainModel;
 import it.trapanimafia.world.city.CityData;
@@ -48,6 +49,42 @@ public final class MapTile {
 	/** How many blocks a pixel of a level covers: 0.5, 1, 2, 4... */
 	public static double blocks(int level) {
 		return Math.scalb(0.5, level);
+	}
+
+	/**
+	 * The tile (tx, tz) of a level wherever it is: the city, the squares of the province it touches, each for its own part, and by the terrain alone the sea and
+	 * the hills nobody has drawn.
+	 */
+	public static int[] draw(int level, int tx, int tz) {
+		double blocks = blocks(level), side = SIZE * blocks;
+		int x0 = (int) Math.floor(tx * side), z0 = (int) Math.floor(tz * side), x1 = (int) Math.ceil((tx + 1) * side) - 1, z1 = (int) Math.ceil((tz + 1) * side) - 1;
+		CityRepository.Loaded whole = CityRepository.get();
+		if (whole != null && whole.data().inRegion(x0, z0) && whole.data().inRegion(x1, z1)) {
+			return draw(whole.data(), whole.index(), level, tx, tz);
+		}
+		java.util.Map<Object, int[]> drawn = new java.util.IdentityHashMap<>();
+		int[] out = new int[SIZE * SIZE];
+		Object nothing = new Object();
+		for (int j = 0; j < SIZE; j++) {
+			for (int i = 0; i < SIZE; i++) {
+				CityRepository.Loaded at = CityRepository.at((int) Math.floor((tx * SIZE + i + 0.5) * blocks), (int) Math.floor((tz * SIZE + j + 0.5) * blocks));
+				int[] tile = drawn.get(at == null ? nothing : at);
+				if (tile == null) {
+					tile = at == null ? blank(blocks, tx * side, tz * side) : draw(at.data(), at.index(), level, tx, tz);
+					drawn.put(at == null ? nothing : at, tile);
+				}
+				out[j * SIZE + i] = tile[j * SIZE + i];
+			}
+		}
+		return out;
+	}
+
+	/** A tile with the heights and the depths only. */
+	private static int[] blank(double blocks, double ox, double oz) {
+		MapTile t = new MapTile(null, blocks / SS, ox, oz);
+		t.ground();
+		t.relief();
+		return t.shrink();
 	}
 
 	/** The tile (tx, tz) of a level: {@link #SIZE} x {@link #SIZE} opaque colours, row by row from the north-west. */
@@ -106,13 +143,11 @@ public final class MapTile {
 			double z = oz + (j + 0.5) * step;
 			for (int i = 0; i < N; i++) {
 				double x = ox + (i + 0.5) * step;
-				if (CityTerrain.land(data, (int) Math.floor(x), (int) Math.floor(z))) {
+				double h = terrain == null ? Double.NaN : terrain.heightAt(x, z);
+				if (data == null ? h > 0.5 : CityTerrain.land(data, (int) Math.floor(x), (int) Math.floor(z))) {
 					px[j * N + i] = LAND;
 					continue;
 				}
-				// beyond the survey the sea goes on as deep as at its border
-				double h = terrain == null ? Double.NaN : terrain.heightAt(Math.clamp(x, data.regionMinX() + 8.0, data.regionMaxX() - 8.0),
-						Math.clamp(z, data.regionMinZ() + 8.0, data.regionMaxZ() - 8.0));
 				double depth = Double.isNaN(h) ? 30 : Math.max(0, -h);
 				px[j * N + i] = mix(0xB4DDEA, 0x5E9DC8, Math.min(1, Math.sqrt(depth / 45)));
 			}
@@ -126,6 +161,11 @@ public final class MapTile {
 			case MILITARY -> 0xE8DCD2;
 			case FARMLAND -> 0xEFEACB;
 			case VINEYARD, ORCHARD -> 0xDEE7B8;
+			case OLIVE_GROVE, CITRUS_GROVE -> 0xCFDDB0;
+			case SOLAR -> 0xB9C4D6;
+			case QUARRY -> 0xE4DED2;
+			case POOL -> 0x8FD3E8;
+			case TANK -> 0xA9CDDC;
 			case MEADOW, GRASS -> 0xD2E5B2;
 			case SCRUB -> 0xD0DDAD;
 			case FOREST -> 0xAFD097;

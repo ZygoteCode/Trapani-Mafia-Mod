@@ -85,10 +85,7 @@ public final class WallWalk {
 		}
 	}
 
-	private record Cached(CityData data, WallWalk walk) {
-	}
-
-	private static volatile Cached cached;
+	private static final Derivato<WallWalk> KEPT = new Derivato<>((data, index) -> find(data));
 
 	private final Way walk, bank;
 	private final List<Way> ways = new ArrayList<>(), gates = new ArrayList<>();
@@ -97,16 +94,15 @@ public final class WallWalk {
 
 	/** The promenade of the city data, or null when the data lacks it. */
 	public static WallWalk of(CityData data) {
-		Cached c = cached;
-		if (c == null || c.data() != data) {
-			Road road = null;
-			for (Road r : data.roads()) {
-				road = r.osmRef() == WALK ? r : road;
-			}
-			c = new Cached(data, road == null ? null : new WallWalk(data, road));
-			cached = c;
+		return KEPT.of(data);
+	}
+
+	private static WallWalk find(CityData data) {
+		Road road = null;
+		for (Road r : data.roads()) {
+			road = r.osmRef() == WALK ? r : road;
 		}
-		return c.walk();
+		return road == null ? null : new WallWalk(data, road);
 	}
 
 	private WallWalk(CityData data, Road road) {

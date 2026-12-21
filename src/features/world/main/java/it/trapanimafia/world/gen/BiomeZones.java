@@ -35,6 +35,13 @@ public final class BiomeZones {
 	private BiomeZones() {
 	}
 
+	/** The zone where there is no dataset: the open sea round the province, the hills beyond its border. */
+	static Zone wild(int x, int z) {
+		TerrainModel terrain = TerrainModel.get();
+		double h = terrain == null ? Double.NaN : terrain.heightAt(x + 0.5, z + 0.5);
+		return h > 0 ? h >= MOUNTAIN ? Zone.ERICE : Zone.CITTA : Double.isNaN(h) || h < SHELF ? Zone.MARE_APERTO : h < SANDS ? Zone.MARE : Zone.MARE_BASSO;
+	}
+
 	/** The zone of column (x, z). */
 	public static Zone at(CityData data, int x, int z) {
 		SaltPans pans = SaltPans.of(data);
@@ -53,7 +60,7 @@ public final class BiomeZones {
 		if (land) {
 			return h >= MOUNTAIN ? Zone.ERICE : Zone.CITTA;
 		}
-		if (HarbourWorks.harbour(x, z)) {
+		if (data.city() && HarbourWorks.harbour(x, z)) {
 			return Zone.PORTO;
 		}
 		return Double.isNaN(h) || h < SHELF ? Zone.MARE_APERTO : h < SANDS ? Zone.MARE : Zone.MARE_BASSO;

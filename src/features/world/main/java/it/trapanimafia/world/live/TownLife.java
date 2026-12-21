@@ -12,7 +12,6 @@ import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.PavimentoBlock;
 import it.trapanimafia.world.TrapaniWorld;
-import it.trapanimafia.world.city.CityData;
 import it.trapanimafia.world.city.CityFeatures.Building;
 import it.trapanimafia.world.city.CityFeatures.Lot;
 import it.trapanimafia.world.gen.Facades;
@@ -91,7 +90,6 @@ public final class TownLife {
 	private List<BlockPos> looked = List.of();
 	private boolean looking;
 	private long ticks;
-	private CityData data;
 
 	/** For the autotest and the telemetry: how many things have changed since the server started, and the time of the last tick. */
 	public long changes, lastNanos, maxNanos;
@@ -143,15 +141,10 @@ public final class TownLife {
 	}
 
 	private void tick(ServerLevel city) {
-		CityRepository.Loaded loaded = CityRepository.get();
-		if (loaded == null || city.players().isEmpty()) {
+		if (CityRepository.get() == null || city.players().isEmpty()) {
 			return;
 		}
 		long t0 = System.nanoTime();
-		if (data != loaded.data()) {
-			clear();
-			data = loaded.data();
-		}
 		for (Map.Entry<Long, LotLife> a = arrived.poll(); a != null; a = arrived.poll()) {
 			asked.remove(a.getKey());
 			if (a.getValue() != null) {
@@ -159,10 +152,10 @@ public final class TownLife {
 			}
 		}
 		if (ticks % 30 == 0) {
-			round(city, loaded);
+			round(city);
 		}
 		if (ticks % 10 == 0) {
-			inhabited(city, loaded);
+			inhabited(city);
 		}
 		ticks++;
 		TrapaniConfig.TownLife cfg = TrapaniConfig.get().townLife;
@@ -184,7 +177,7 @@ public final class TownLife {
 			if (p.shown == 2 || !p.thing.far() && near.get(house).getValue() > cfg.radius / 2.0) {
 				continue;
 			}
-			boolean wanted = life.wanted(p, now, tenants, present.contains(life.building + "/" + life.lot + "/" + p.unit));
+			boolean wanted = life.wanted(p, now, tenants, present.contains(life.key + "/" + p.unit));
 			if (p.shown != (wanted ? 1 : 0) && put(city, p, wanted, now.day())) {
 				left--;
 				changes++;
@@ -195,11 +188,17 @@ public final class TownLife {
 	}
 
 	/** The houses round the players, the nearest first; the plans that are missing are made on another thread. */
-	private void round(ServerLevel city, CityRepository.Loaded loaded) {
+	private void round(ServerLevel city) {
 		int r = TrapaniConfig.get().townLife.radius;
 		Map<Long, Double> wanted = new HashMap<>();
+		Map<Integer, CityRepository.Loaded> places = new HashMap<>();
 		for (ServerPlayer p : city.players()) {
 			int px = p.getBlockX(), pz = p.getBlockZ();
+			CityRepository.Loaded loaded = CityRepository.at(px, pz);
+			if (loaded == null) {
+				continue; // at sea
+			}
+			places.put(loaded.data().kept().number, loaded);
 			for (int b : loaded.index().buildings(px - r, pz - r, px + r, pz + r)) {
 				Building bd = loaded.data().buildings().get(b);
 				if (!Facades.grammar(bd.kind())) {
@@ -210,7 +209,7 @@ public final class TownLife {
 					double x = l == null ? (bd.shape().minX + bd.shape().maxX) / 20.0 : l.seedXDm() / 10.0, z = l == null ? (bd.shape().minZ + bd.shape().maxZ) / 20.0 : l.seedZDm() / 10.0;
 					double d = Math.hypot(x - px, z - pz);
 					if (d <= r) {
-						wanted.merge((long) b << 20 | li, d, Math::min);
+						wanted.merge(LotLife.key(loaded.data(), b, li), d, Math::min);
 					}
 				}
 			}
@@ -218,7 +217,7 @@ public final class TownLife {
 		LotLife at = house < near.size() ? near.get(house).getKey() : null;
 		Set<Long> before = new HashSet<>();
 		for (Map.Entry<LotLife, Double> e : near) {
-			before.add((long) e.getKey().building << 20 | e.getKey().lot);
+			before.add(e.getKey().key);
 		}
 		near.clear();
 		List<Map.Entry<Long, Double>> order = new ArrayList<>(wanted.entrySet());
@@ -226,7 +225,8 @@ public final class TownLife {
 		int fresh = 0;
 		for (Map.Entry<Long, Double> e : order) {
 			long key = e.getKey();
-			int b = (int) (key >> 20), li = (int) (key & 0xFFFFF);
+			int b = (int) (key >> 20 & 0xFFFFF), li = (int) (key & 0xFFFFF);
+			CityRepository.Loaded loaded = places.get((int) (key >> 40));
 			LotLife life = plans.get(key);
 			if (life == null) {
 				if (asked.size() < 64 && asked.add(key)) {
@@ -268,7 +268,7 @@ public final class TownLife {
 	 * In which dwellings the players are. The plan of a house may have to be made again for it, so it is asked on another thread and
 	 * the answer comes a moment later.
 	 */
-	private void inhabited(ServerLevel city, CityRepository.Loaded loaded) {
+	private void inhabited(ServerLevel city) {
 		if (looking) {
 			return;
 		}
@@ -281,6 +281,10 @@ public final class TownLife {
 		java.util.concurrent.CompletableFuture.supplyAsync(() -> {
 			Set<String> out = new HashSet<>();
 			for (BlockPos at : where) {
+				CityRepository.Loaded loaded = CityRepository.at(at.getX(), at.getZ());
+				if (loaded == null) {
+					continue;
+				}
 				for (int b : loaded.index().buildings(at.getX(), at.getZ(), at.getX(), at.getZ())) {
 					Building bd = loaded.data().buildings().get(b);
 					if (!bd.shape().containsBlock(at.getX(), at.getZ())) {
@@ -291,7 +295,7 @@ public final class TownLife {
 					Interior in = house == null ? null : house.lot(li).at(at.getX(), at.getZ());
 					int storey = in == null ? -1 : in.storeyAt(at.getY() - CityTerrain.lotY(loaded.data(), loaded.index(), b, li));
 					Space s = storey < 0 ? null : in.at(at.getX(), at.getZ(), storey);
-					out.add(b + "/" + li + "/" + (s == null ? 0 : s.unit));
+					out.add(LotLife.key(loaded.data(), b, li) + "/" + (s == null ? 0 : s.unit));
 				}
 			}
 			return out;

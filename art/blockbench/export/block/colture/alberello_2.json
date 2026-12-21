@@ -1,0 +1,128 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "trapani_mafia:block/arredi/alberello_2",
+		"particle": "trapani_mafia:block/arredi/alberello_2"
+	},
+	"elements": [
+		{
+			"name": "foglie",
+			"from": [
+				0.5,
+				0,
+				8
+			],
+			"to": [
+				15.5,
+				14,
+				8
+			],
+			"rotation": {
+				"angle": 45,
+				"axis": "y",
+				"origin": [
+					8,
+					0,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "foglie",
+			"from": [
+				0.5,
+				0,
+				8
+			],
+			"to": [
+				15.5,
+				14,
+				8
+			],
+			"rotation": {
+				"angle": -45,
+				"axis": "y",
+				"origin": [
+					8,
+					0,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "cima",
+			"from": [
+				4.6,
+				9.6,
+				4.6
+			],
+			"to": [
+				11.4,
+				9.6,
+				11.4
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						4,
+						4,
+						12,
+						9
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						4,
+						4,
+						12,
+						9
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

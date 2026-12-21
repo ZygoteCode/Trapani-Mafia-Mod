@@ -1,5 +1,6 @@
 package it.trapanimafia.world.gen;
 
+import it.trapanimafia.world.Derivato;
 import it.trapanimafia.world.TerrainModel;
 import it.trapanimafia.world.city.CityData;
 import it.trapanimafia.world.city.CityEnums.RoadKind;
@@ -30,22 +31,14 @@ public final class HarbourWorks {
 	/** The outline of the small floating dock, which OSM has as a pier: drawn by the port (gen/monument). */
 	public static final long SMALL_DOCK = 682369766L;
 
-	private record Cached(CityData data, HarbourWorks works) {
-	}
-
-	private static volatile Cached cached;
+	private static final Derivato<HarbourWorks> KEPT = new Derivato<>((data, index) -> new HarbourWorks(data));
 
 	/** How high the floor is in a column, in half blocks over the first block out of the water. */
 	private final Map<Long, Integer> floors = new HashMap<>();
 	private final Set<Long> piles = new HashSet<>();
 
 	public static HarbourWorks of(CityData data) {
-		Cached c = cached;
-		if (c == null || c.data() != data) {
-			c = new Cached(data, new HarbourWorks(data));
-			cached = c;
-		}
-		return c.works();
+		return KEPT.of(data);
 	}
 
 	private HarbourWorks(CityData data) {

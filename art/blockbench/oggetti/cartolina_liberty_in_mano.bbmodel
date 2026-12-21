@@ -17,7 +17,7 @@
 	},
 	"elements": [
 		{
-			"uuid": "b2214bee-f29e-4613-b2a4-5d33d27a4cb8",
+			"uuid": "7abf0d79-330b-465f-88a5-b641385e4e7d",
 			"name": "cartoncino",
 			"origin": [
 				0,
@@ -98,17 +98,185 @@
 			"render_order": "default",
 			"allow_mirror_modeling": true,
 			"autouv": 0
+		},
+		{
+			"uuid": "14dd19bf-82a4-48df-b315-78851c61feac",
+			"name": "francobollo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				11.2,
+				-0.08,
+				5
+			],
+			"to": [
+				12.9,
+				0.02,
+				7.1
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						36,
+						0,
+						37.7,
+						0.1
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						40,
+						0,
+						42.1,
+						0.1
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						38,
+						0,
+						39.7,
+						0.1
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						43,
+						0,
+						45.1,
+						0.1
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						8,
+						1.7,
+						10.1
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						2,
+						8,
+						3.7,
+						10.1
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "2d6361a3-fa85-481f-8140-2c6c1a9a9ab8",
+			"name": "angolo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				2.5,
+				0.2,
+				10.2
+			],
+			"to": [
+				3.8,
+				0.55,
+				11.5
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						46,
+						0,
+						47.3,
+						0.35
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						50,
+						0,
+						51.3,
+						0.35
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						48,
+						0,
+						49.3,
+						0.35
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						52,
+						0,
+						53.3,
+						0.35
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						4,
+						8,
+						5.3,
+						9.3
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						6,
+						8,
+						7.3,
+						9.3
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
 		}
 	],
 	"groups": [],
 	"outliner": [
-		"b2214bee-f29e-4613-b2a4-5d33d27a4cb8"
+		"7abf0d79-330b-465f-88a5-b641385e4e7d",
+		"14dd19bf-82a4-48df-b315-78851c61feac",
+		"2d6361a3-fa85-481f-8140-2c6c1a9a9ab8"
 	],
 	"textures": [
 		{
-			"uuid": "25c871ed-222d-4814-9d16-5cf792d65bca",
+			"uuid": "1b32b585-304c-4b14-8756-1e45e715b343",
 			"name": "cartolina_liberty_in_mano.png",
-			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACSElEQVR4nO3VvYrVQBQH8H+SmSQ3G1xRsBC1sLJSG99AH8BSBdHVzs5eKyvBd3B3XRtBX0Cw0GWxsfABxEK84sfu6t18Z2bknLsIthYLV/4/GMIkmWTOzMlJ9Onj+2CMQQgB3ntEUYQkSdB1HUSaphjHEdZa1HWDNLXaH50DAlAuFXDeo21bxHGs4yeTXMfOZhWsNXpenjkMg47Nsgzyzr2qgjVGx0iT9586fT7CAYr6djdUVaWBygSEBCsByVEmXJalXpv92tGJSzBxLJOOUVU18jyDc06fIX25fvjoyQMN5F/FsivNdBP159d4cOcK+q9b2P7wEo/u3kA7fQP3/S3u3bqsgb14/gwbT1a1ra891h0tionusgTt3KgZYkyCRRHtbk/Du1eryDOrqTqOTluep2jaHsUkQ9v1uHBxBdYAXdfrQMkOWQAJvmnm6S9ZIpkgKV4uH1+IDDBlWeDc2TM68TiK0bSdBl83HYzsqvfIs3kd2Fhf1dSXBfI+4ObK7f3FytHIJ7P/eUhbFNHPnS/h4abDOHRa1GJj5wVpHJDYFEPfAiHg/qVDCH7QYilFbm+v0vukJsjiOeeRJPGf61lxbDEyoCgmGPsfCEEKYATXt7CTJe177+DdCGMzDezpxpoGHCTVvcfVa9f1e5cFkKNkiey+/C0WRVTNvgWp3n3faxWX358EIoEOw6gVXna2qhqkdr7jQhakruu/+vJXkLog55aPnFiIDCAiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiL8N34Dg88hIJV/JnkAAAAASUVORK5CYII=",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACnklEQVR4nO2Vz44NQRTGv+6u/nN7OkYQDGNNLFh5Ax7AEokw7OzsWVlJvIOZMTYSXkBiwURsLDyAWIgRzB/u9P+uKvnOnUzYTWzkTs4vqfSt7ltV59T56qvg86cP3hgD7z2ccwiCAFEUoW1bkCRJMAwD4jhGVdVIklj6g7WAB4qZHNY5NE2DMAxl/GiUydjxuEQcG3nPOfu+l7FpmoJrbpclYmNkDBvXPz53Es55tG0n8zhnYQcr6/0Zpxva3TXZOCdh3NZaHJs/G2APBF2z5cuylEQ5MWGynJxPBlwUhXwb/9qUIJhMGDLoEGVZIctSWZRzsM/vBw+f2lMA/5uQVanXVlF9eY0Hd66g+/YWGx9f4tHdG2jW3sD+eId7ty5LYi+eP8PKk0Vpy0uPpaJ5PpIqM2lrB1GIMRGmhWBrY82/f7WILI1FSgPlNlhkWYK66ZCPUjRthwsXFxAbSqyTgVQHN4DJ1/VEilQJlUA5FrMnpkIBpihynD93RgIPgxB100ryVd3CsKrOIUsnPrCyvCjS5wbxnN5cuL2zWRlqHpmd48E2LQQ/N7/6h6sWQ9+KqYUmnhjS0COKE/RdA3iP+5cOwLteTIjmtL1dyv/oCdw8ax2iKNz9nuZHp0MBeT7C0K3DexpgANs1iEcz0qcDOzvAxKkk9nRlaeLElLpzuHrtupx3bgCfVAmrz9tiWgjK8XdP9+66Tlyc1wgTYaJ9P4jDs7JlWSOJJxUn3JCqqv7q81agL/Dd7KH56VDA0Dfo2kqqH4Ue1XhdfgdpgoBynpkOM/tXDCs3aQ51Xe/eBKxk1/XY7xjKlXc3rzcmfmTu9L6uuKIoiqIoiqIoiqIoiqIoiqIoiqIoiqIoiqIoiqIoiqIoiqIoiqIoCvYzvwGVJ2kll+4n6wAAAABJRU5ErkJggg==",
 			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/cartolina_liberty_in_mano.png",
 			"width": 64,
 			"height": 64,

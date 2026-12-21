@@ -1,6 +1,7 @@
 package it.trapanimafia.world.route;
 
 import it.trapanimafia.world.CityIndex;
+import it.trapanimafia.world.Derivato;
 import it.trapanimafia.world.city.CityData;
 import it.trapanimafia.world.city.CityEnums;
 import it.trapanimafia.world.city.CityEnums.AreaKind;
@@ -58,7 +59,9 @@ public final class StreetGraph {
 	private record Hit(int road, int a, int b, double x, double z, double off, boolean oneWay) {
 	}
 
-	private static volatile StreetGraph walking, driving, stepFree, heavy;
+	private static final Derivato<StreetGraph> WALKING = new Derivato<>((data, index) -> new StreetGraph(data, index, false, false)),
+			DRIVING = new Derivato<>((data, index) -> new StreetGraph(data, index, true, false)), STEP_FREE = new Derivato<>((data, index) -> new StreetGraph(data, index, false, true)),
+			HEAVY = new Derivato<>((data, index) -> new StreetGraph(data, index, true, false, true));
 
 	private final CityData data;
 	private final CityIndex index;
@@ -77,60 +80,24 @@ public final class StreetGraph {
 	/** The nodes on the edge or inside of each square. */
 	private final Map<Integer, int[]> squares = new HashMap<>();
 
-	/** The network of a dataset for those who walk (the last one asked for is kept). */
+	/** The network of a dataset for those who walk (kept with it). */
 	public static StreetGraph of(CityData data, CityIndex index) {
-		StreetGraph g = walking;
-		if (g == null || g.data != data) {
-			synchronized (StreetGraph.class) {
-				g = walking;
-				if (g == null || g.data != data) {
-					walking = g = new StreetGraph(data, index, false, false);
-				}
-			}
-		}
-		return g;
+		return WALKING.of(data, index);
 	}
 
 	/** The network for those who drive. */
 	public static StreetGraph driving(CityData data, CityIndex index) {
-		StreetGraph g = driving;
-		if (g == null || g.data != data) {
-			synchronized (StreetGraph.class) {
-				g = driving;
-				if (g == null || g.data != data) {
-					driving = g = new StreetGraph(data, index, true, false);
-				}
-			}
-		}
-		return g;
+		return DRIVING.of(data, index);
 	}
 
 	/** The network for who cannot take steps (phase 19 [UL-39]): no steps, no slope over eight in a hundred. */
 	public static StreetGraph stepFree(CityData data, CityIndex index) {
-		StreetGraph g = stepFree;
-		if (g == null || g.data != data) {
-			synchronized (StreetGraph.class) {
-				g = stepFree;
-				if (g == null || g.data != data) {
-					stepFree = g = new StreetGraph(data, index, false, true);
-				}
-			}
-		}
-		return g;
+		return STEP_FREE.of(data, index);
 	}
 
 	/** The network of the heavy vehicles (phase 19 [UL-27]): the streets of {@link Pesanti}, the large ones before the others. */
 	public static StreetGraph heavy(CityData data, CityIndex index) {
-		StreetGraph g = heavy;
-		if (g == null || g.data != data) {
-			synchronized (StreetGraph.class) {
-				g = heavy;
-				if (g == null || g.data != data) {
-					heavy = g = new StreetGraph(data, index, true, false, true);
-				}
-			}
-		}
-		return g;
+		return HEAVY.of(data, index);
 	}
 
 	private StreetGraph(CityData data, CityIndex index, boolean drive, boolean level) {

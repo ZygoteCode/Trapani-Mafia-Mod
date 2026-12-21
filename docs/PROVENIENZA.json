@@ -80,6 +80,21 @@
       "licenza": "CC-BY-4.0"
     },
     {
+      "glob": "data/provincia/r_*.tpcd",
+      "fonte": "I riquadri della provincia (./gradlew importRiquadri): strade, case, campi e coste di OpenStreetMap (© OpenStreetMap contributors); case e altezze della Carta Tecnica 1:2000 e campagna della CTR 1:10.000 della Regione Siciliana, SITR (CC BY 4.0); impronte di Microsoft (CDLA-Permissive-2.0): vedi NOTICE",
+      "licenza": "ODbL-1.0"
+    },
+    {
+      "glob": "data/provincia/rilievo*.tpth",
+      "fonte": "Quote da TINITALY 1.1 (INGV) e fondali da EMODnet DTM 2024, celle di 16 m (tools/build_rilievo_provincia.py): vedi NOTICE",
+      "licenza": "CC-BY-4.0"
+    },
+    {
+      "glob": "data/provincia/suolo*.tpls",
+      "fonte": "Copertura del suolo da ESA WorldCover 10 m 2021 v200, celle di 16 m (tools/build_suolo.py): vedi NOTICE",
+      "licenza": "CC-BY-4.0"
+    },
+    {
       "glob": "data/comuni/provincia.json",
       "fonte": "Confini dei comuni, strade, ferrovia, stazioni e località della provincia da OpenStreetMap (© OpenStreetMap contributors), semplificati da ./gradlew importProvincia: vedi NOTICE",
       "licenza": "ODbL-1.0"

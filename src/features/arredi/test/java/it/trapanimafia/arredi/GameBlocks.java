@@ -38,7 +38,7 @@ public final class GameBlocks {
 		for (Registry<?> r : registries) {
 			frozen(r, false);
 		}
-		for (String materials : new String[] {"it.trapanimafia.world.Materiali", "it.trapanimafia.world.Verde"}) {
+		for (String materials : new String[] {"it.trapanimafia.world.Materiali", "it.trapanimafia.world.Verde", "it.trapanimafia.world.Colture"}) {
 			Method register = Class.forName(materials).getDeclaredMethod("register");
 			register.setAccessible(true);
 			register.invoke(null);

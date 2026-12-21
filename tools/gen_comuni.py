@@ -56,6 +56,10 @@ TOWNS = [
 ZONES = {"citta": ["trapani"], "costa_nord": ["erice", "valderice", "paceco", "misiliscemi", "custonaci", "buseto_palizzolo", "san_vito_lo_capo"], "golfo": ["alcamo", "castellammare_del_golfo", "calatafimi_segesta"],
          "belice": ["vita", "salemi", "gibellina", "santa_ninfa", "partanna", "poggioreale", "salaparuta"], "mazarese": ["mazara_del_vallo", "campobello_di_mazara", "castelvetrano"], "marsalese": ["marsala", "petrosino"],
          "isole": ["favignana", "pantelleria"]}
+# how far from the town hall the old houses go, in metres (0: the town was built again after the war or the earthquake), and whether they are of the Middle Ages
+OLD = {"marsala": (430, False), "mazara_del_vallo": (430, True), "alcamo": (470, True), "castelvetrano": (420, False), "castellammare_del_golfo": (300, False), "salemi": (330, True), "san_vito_lo_capo": (190, False), "favignana": (260, False),
+       "pantelleria": (170, False), "calatafimi_segesta": (300, True), "partanna": (330, True), "santa_ninfa": (230, False), "vita": (170, False), "custonaci": (190, False), "buseto_palizzolo": (130, False), "campobello_di_mazara": (330, False),
+       "erice": (0, True), "valderice": (150, False), "paceco": (260, False), "petrosino": (0, False), "misiliscemi": (0, False), "gibellina": (0, False), "poggioreale": (0, False), "salaparuta": (0, False), "trapani": (0, False)}
 PROBLEMS = ("acqua", "incendi", "strade", "spopolamento", "turismo")
 
 
@@ -66,7 +70,7 @@ def main():
         saint = {"nome": patron[0], "giorno": patron[1], "mese": patron[2], "ciclo": patron[3]}
         if len(patron) > 4:
             saint["nota"] = patron[4]
-        data = {"id": key, "nome": name, "istat": istat, "abitante": [one, many], "abitanti": people, "kmq": km2, "quota": height, "taglia": size, "zona": zone[key], "costa": coast, "isola": island, "patrono": saint, "stile": style,
+        data = {"id": key, "nome": name, "istat": istat, "abitante": [one, many], "abitanti": people, "kmq": km2, "quota": height, "taglia": size, "zona": zone[key], "costa": coast, "isola": island, "patrono": saint, "stile": style, "centro_antico": {"raggio": OLD[key][0], "medievale": OLD[key][1]},
                 "filiere": trades, "problemi": dict(zip(PROBLEMS, weights)), "viaggio": {"mezzo": trip[0], "minuti": trip[1]}, "fonti": [study] + LISTS}
         with open(os.path.join(OUT, key + ".json"), "w", encoding="utf-8", newline="\n") as f:
             json.dump(data, f, ensure_ascii=False, indent=1)

@@ -17,7 +17,7 @@
 	},
 	"elements": [
 		{
-			"uuid": "7ad2d83c-df6e-430c-99cc-66b20856aa71",
+			"uuid": "450b3635-7b67-4862-91f0-8c8665e3a55d",
 			"name": "foglio",
 			"origin": [
 				0,
@@ -100,7 +100,7 @@
 			"autouv": 0
 		},
 		{
-			"uuid": "82a2d565-a326-4092-ba56-e47fe66bf4fe",
+			"uuid": "91610e4c-eecf-4f0a-a137-c973e5d4f6a8",
 			"name": "angolo",
 			"origin": [
 				11.3,
@@ -186,18 +186,102 @@
 			"render_order": "default",
 			"allow_mirror_modeling": true,
 			"autouv": 0
+		},
+		{
+			"uuid": "3c06daf0-4ee6-4688-858f-63d9eb092b7f",
+			"name": "copia",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				3.9,
+				-0.16,
+				2.9
+			],
+			"to": [
+				12.9,
+				0,
+				13.9
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						48,
+						0,
+						57,
+						0.16
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						13,
+						12,
+						24,
+						12.16
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						4,
+						12,
+						13,
+						12.16
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						24,
+						12,
+						35,
+						12.16
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						18,
+						1,
+						27,
+						12
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						27,
+						1,
+						36,
+						12
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
 		}
 	],
 	"groups": [],
 	"outliner": [
-		"7ad2d83c-df6e-430c-99cc-66b20856aa71",
-		"82a2d565-a326-4092-ba56-e47fe66bf4fe"
+		"450b3635-7b67-4862-91f0-8c8665e3a55d",
+		"91610e4c-eecf-4f0a-a137-c973e5d4f6a8",
+		"3c06daf0-4ee6-4688-858f-63d9eb092b7f"
 	],
 	"textures": [
 		{
-			"uuid": "2453edbf-09e0-435d-94df-0837daf45e9b",
+			"uuid": "314e8024-9564-485a-a11d-c6f7494a4ee5",
 			"name": "constatazione_amichevole_in_mano.png",
-			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACuElEQVR4nO2Wv2sUQRTHvzM7t3ub08BZpRIMBKwkjW1ALKwCsTAWmiaVYO3fYG1tkyIJxCME0U4IsfeUJBoLsdQqCAl7u3t7+0O+b9njalPIwvvA3uy8+XH7Zr5v5pmjow+VtRZVVYGUZYkGYww8z8NkMpHS9ztIklTsvu9LX47N8xxFUcAYizDsyvt4PEYQBDKW/TqdjvRN07HMwzlYZ5mm9Zzdblf+l32KIhfb4uItKeM4RrcbyH9wvjAMxb6wcNPgCpgo+lPxI5OvT8Rw4+4+Nl+ewnM+Xr+4Lbbh8LMskHNOnOUHlGWFsiyknfaVlftX+pD/heXq0wFyvecQRTGs51DkY0RRhCzLprvMhWLJlQ8CX8bMzc3JjrcV1+v1RG6MgCQt0PU70mCtEwlzcZIkkXcuBKEa6DRtbKO824q5+PSgStIS15b3JG4bNZDnr35KKDy7F8muUw1N/DMmGYcsWx0CUVzAOSO7urd3gLOz7xgM3kpjWTLeebgZiXvKnyqoD7x6zKwy2oij89mkhMkybG4+RZomWFpakt32vA7KYiLKoMx5E9QnN6TOBaCNKmgr1rMGYeCJnLe33+Dk5Bt+rD2aHmzWqx2l48558p5lk+mBOBrF0yu0jbi8qBD4FqPRCBsbj8Xxi8Eu+v0+quo3UOYS81QEY50lHeZT3++u1SFg6UgU55ifn8fW1i6Gwy84OHgvC8Hr0HieJD+NChjzTRJD+bPfbPLUNhxg0As9XF5eYn19TbKx5eU74hidzrNU7vzZXacSWLLO0GEu0VYsf+K0vtP399/h+PgUOzsDOfiqsoDzQ9lpPo3TTZ0HYZMOtxVzfv6rYjZ3ePhRnFtdfdjK+/xfsXUmWMt9NglSFEVRFEVRFEVRFEVRFEVRFEVRFEVRFEVRFEVRFEVRFEVRFEVRFLSSvxdMdMFenWDsAAAAAElFTkSuQmCC",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAEc0lEQVR4nO2Wu48cRRDGv5nueR9nHQ6IQGDrJCeAhURoJCIy5IQjACcXQUTE30BIRETiwLZkn04nBJklywgkogPZxiZwDJGFxN3szrNn0Fe9vToCZ7Ak9dPt9e70Y7qqvqru6P79u3Mcx5jnGWSaJgSiKIIxBsMwSJumCZqmledpmspYzh3HEc45RFGMosjle9d1yLJM5nJckiQytm07WYdr8DfbtvVr5nku7+UY50Z5duHCa9Iul0vkeSbv4HpFUcjz03F7vXbYB+cCfj1jLV4+n0V4DlFd/zlzk82vH8mDF98+xP4Xj2Bsiq8/vyTPjo9/FgdZa+Ul3MA0zZgmJ/18fvH1K4hWr+HYaitFu3Rw04SqStB1M3768QfZNDfJOX3fi5OCg7j2++9dee5m/wtiep+bIS9UFnW9RGws3NihrmvZZPAuHcWWRmRZKnPKslwbZG2CskxgjAUoKBmXoG2dOIXrhKjzQ6M5NhJleBVsmriqKokcM6BpnchTOmIr0eEmm6aRlkYyFWgMjWZ/6MtWKjs97aSt6x7GMLWAPDerFPFjuAbxahhhYqZXhr7zczeJ7R/voWknnHvrjuQtjfvqs4vS+emXTyUVPnnX5xvV4KOfSU4yDzmeEu7aCcM4rusIU6BZDuKAyRnQdM5n7Ri4ThyvUmoABUh1RfH/oIB6SflGYsjt20d48uQ3HBx8szKE+e4jR6Mof0o4RJNz6AwpomCkU2xt+d9951UyzxMmyl+iLnkBmyTiCO9QnxZZlsv3TWNpfD9MiPoe+/sfo20b7O7uyuaMSTC5QZTh89Wschjymw7gM6qBDur7SfrywmIhKWCRJBbOTeuq3nWtzO17ngapqICOGocBSerryiaJTRyhyIzI+caNO3j48DGeXv1ANuUHeENpuLU+//t+WBfExWK5PkKryiLPrcg9OIokSSzB57BwfGZZIU7mOjImTcXRm8aObkaWxlgsFrh27UMx/K+DW9jZ2cE8/wFM41qu4eiiwSH3GeFQ2VkA49isou5EHVR103Qoy+wfR15QAp0YVJAXxcYdENOQejlie3sb16/fwvHxLzg6+k42xOMwMkYuP0EFNCJcYmggx/mIGlRbNNBhHL3xVMTQO7nAtK2vH8FxcRSJ4UVRytizF7BNYlmUqsLg5OQEe3tX5fZ0+fIbqwI2Y+xbOfPPRp0bZ8vfTB2e4V3nkCT+OEsSFlDg5KRFUeaSEqRrW6RZ5m9rLK68U/COwRMgAtzqFNkkMf8tW3+mHx5+iwcPHuHmzQN/JE4ONi0kQiFKofDxQwmH63CaGfpS5vX9LAZVVY6uZREdUZb0dbSuHbw0JUkqSqDTI/i+TRM9e/b7zNvcvXvfi3G7b74jEeFmwk1tGHrkeYGmWUr0y2oLbmS/L2g8OWgA/yjps3KmQ3jZYst1y6oSxdDoMJfr0KGvvlRt/CJguTlGJNz1L71yfvO3EUVRFEVRFEVRFEVRFEVRFEVRFEVRFEVRFEVRFEVRFEVRFEVRFEXBv8XfrZyR45sQ1JwAAAAASUVORK5CYII=",
 			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/constatazione_amichevole_in_mano.png",
 			"width": 64,
 			"height": 64,

@@ -1,0 +1,189 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "trapani_mafia:block/arredi/vite_2_nera",
+		"1": "trapani_mafia:block/arredi/vite_ceppo",
+		"particle": "trapani_mafia:block/arredi/vite_2_nera"
+	},
+	"elements": [
+		{
+			"name": "foglie_nord",
+			"from": [
+				0,
+				8,
+				6.4
+			],
+			"to": [
+				16,
+				26,
+				6.4
+			],
+			"rotation": {
+				"angle": 5,
+				"axis": "x",
+				"origin": [
+					8,
+					8,
+					6.4
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "foglie_sud",
+			"from": [
+				0,
+				8,
+				9.6
+			],
+			"to": [
+				16,
+				26,
+				9.6
+			],
+			"rotation": {
+				"angle": -5,
+				"axis": "x",
+				"origin": [
+					8,
+					8,
+					9.6
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "cima",
+			"from": [
+				0,
+				24.6,
+				5.4
+			],
+			"to": [
+				16,
+				24.6,
+				10.6
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						1,
+						16,
+						7
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						0,
+						1,
+						16,
+						7
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "ceppo",
+			"from": [
+				7.1,
+				0,
+				7.1
+			],
+			"to": [
+				8.9,
+				9.5,
+				8.9
+			],
+			"rotation": {
+				"angle": 7,
+				"axis": "z",
+				"origin": [
+					8,
+					0,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						1.8,
+						9.5
+					],
+					"texture": "#1"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						1.8,
+						9.5
+					],
+					"texture": "#1"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						1.8,
+						9.5
+					],
+					"texture": "#1"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						1.8,
+						9.5
+					],
+					"texture": "#1"
+				}
+			}
+		}
+	]
+}

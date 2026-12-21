@@ -1,0 +1,649 @@
+{
+ "nota": "Il manuale degli stili urbani della provincia (fase 20 [PV-4]). Per ogni stile: quante case basse hanno il tetto di coppi (0-1), di cosa sono i muri vecchi e i nuovi (un nome ripetuto pesa di più), lo zoccolo. Scelte di gioco, da controllare sulle fotografie.",
+ "stili": {
+  "barocco_chiaro": {
+   "coppi": 0.1,
+   "vecchi": [
+    "tufo",
+    "tufo",
+    "tufo",
+    "intonaco_paglierino",
+    "intonaco_paglierino",
+    "intonaco_paglierino",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "pietra_da_taglio",
+    "pietra_da_taglio",
+    "intonaco_ocra",
+    "intonaco_rosa"
+   ],
+   "nuovi": [
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_paglierino",
+    "intonaco_paglierino",
+    "graffiato_avana",
+    "graffiato_sabbia",
+    "tufo"
+   ],
+   "zoccolo": "tufo",
+   "nota": "Marsala: il barocco chiaro del Cassaro, la calcarenite a vista, gli intonaci color paglia."
+  },
+  "porto_canale_e_kasbah": {
+   "coppi": 0.05,
+   "vecchi": [
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_crema",
+    "intonaco_crema",
+    "tufo",
+    "tufo",
+    "tufo",
+    "intonaco_ocra",
+    "intonaco_ocra",
+    "intonaco_paglierino",
+    "intonaco_paglierino",
+    "intonaco_rosa",
+    "intonaco_scrostato"
+   ],
+   "nuovi": [
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_ocra",
+    "intonaco_paglierino",
+    "intonaco_paglierino",
+    "graffiato_avana"
+   ],
+   "zoccolo": "pietra_grigia",
+   "nota": "Mazara del Vallo: i vicoli e i cortili della Kasbah, bianchi e ocra, tra il porto-canale e le chiese."
+  },
+  "castello_in_collina": {
+   "coppi": 0.75,
+   "vecchi": [
+    "tufo",
+    "tufo",
+    "tufo",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_grigio",
+    "intonaco_ocra",
+    "intonaco_scrostato",
+    "intonaco_scrostato",
+    "muro_secco"
+   ],
+   "nuovi": [
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_paglierino",
+    "intonaco_paglierino",
+    "graffiato_avana",
+    "graffiato_sabbia"
+   ],
+   "zoccolo": "tufo",
+   "nota": "Salemi: le case di pietra e di calce che salgono al castello, con i tetti di coppi."
+  },
+  "borgo_di_collina": {
+   "coppi": 0.75,
+   "vecchi": [
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "tufo",
+    "tufo",
+    "intonaco_scrostato",
+    "intonaco_scrostato",
+    "intonaco_ocra",
+    "muro_secco"
+   ],
+   "nuovi": [
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_paglierino",
+    "intonaco_paglierino",
+    "graffiato_avana"
+   ],
+   "zoccolo": "tufo",
+   "nota": "Calatafimi e Vita: borghi di collina, tetti di coppi e vie a gradoni."
+  },
+  "castello_e_camarro": {
+   "coppi": 0.7,
+   "vecchi": [
+    "tufo",
+    "tufo",
+    "tufo",
+    "intonaco_paglierino",
+    "intonaco_paglierino",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_scrostato",
+    "intonaco_ocra"
+   ],
+   "nuovi": [
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "graffiato_sabbia",
+    "intonaco_paglierino",
+    "intonaco_paglierino"
+   ],
+   "zoccolo": "tufo",
+   "nota": "Partanna: il castello dei Grifeo e le case basse color pietra."
+  },
+  "pianta_radiale": {
+   "coppi": 0.6,
+   "vecchi": [
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "tufo",
+    "tufo",
+    "intonaco_paglierino",
+    "intonaco_paglierino",
+    "intonaco_grigio"
+   ],
+   "nuovi": [
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "graffiato_avana",
+    "graffiato_sabbia",
+    "intonaco_rosa"
+   ],
+   "zoccolo": "pietra_grigia",
+   "nota": "Santa Ninfa: le vie che partono a raggi, in gran parte ricostruita dopo il terremoto del 1968."
+  },
+  "castello_e_corso": {
+   "coppi": 0.4,
+   "vecchi": [
+    "intonaco_ocra",
+    "intonaco_ocra",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_paglierino",
+    "intonaco_paglierino",
+    "intonaco_paglierino",
+    "intonaco_rosa",
+    "intonaco_rosa",
+    "tufo",
+    "tufo",
+    "intonaco_grigio",
+    "intonaco_siena"
+   ],
+   "nuovi": [
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_paglierino",
+    "intonaco_paglierino",
+    "graffiato_avana",
+    "graffiato_avana",
+    "graffiato_sabbia",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_rosa"
+   ],
+   "zoccolo": "pietra_grigia",
+   "nota": "Alcamo: il castello dei Conti di Modica, il corso e le case del Sette e Ottocento."
+  },
+  "piazze_e_templi": {
+   "coppi": 0.45,
+   "vecchi": [
+    "tufo",
+    "tufo",
+    "tufo",
+    "intonaco_paglierino",
+    "intonaco_paglierino",
+    "intonaco_paglierino",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_ocra",
+    "intonaco_ocra",
+    "intonaco_bianco"
+   ],
+   "nuovi": [
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_paglierino",
+    "intonaco_paglierino",
+    "graffiato_avana",
+    "tufo"
+   ],
+   "zoccolo": "tufo",
+   "nota": "Castelvetrano: il sistema di piazze, la calcarenite dorata come quella dei templi."
+  },
+  "castello_sul_mare": {
+   "coppi": 0.3,
+   "vecchi": [
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_rosa",
+    "intonaco_rosa",
+    "intonaco_paglierino",
+    "intonaco_paglierino",
+    "intonaco_ocra",
+    "intonaco_ocra",
+    "intonaco_siena"
+   ],
+   "nuovi": [
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_rosa",
+    "intonaco_paglierino",
+    "intonaco_paglierino",
+    "graffiato_avana"
+   ],
+   "zoccolo": "pietra_grigia",
+   "nota": "Castellammare del Golfo: i colori pastello che scendono al castello e alla marina."
+  },
+  "bianco_sul_mare": {
+   "coppi": 0.05,
+   "vecchi": [
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_rosa",
+    "tufo"
+   ],
+   "nuovi": [
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_rosa"
+   ],
+   "zoccolo": "tufo",
+   "nota": "San Vito Lo Capo: case basse e bianche attorno al santuario, a due passi dalla spiaggia."
+  },
+  "tufo_e_mare": {
+   "coppi": 0.03,
+   "vecchi": [
+    "tufo",
+    "tufo",
+    "tufo",
+    "tufo",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_crema",
+    "intonaco_crema"
+   ],
+   "nuovi": [
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "tufo",
+    "tufo",
+    "tufo",
+    "intonaco_crema",
+    "intonaco_crema"
+   ],
+   "zoccolo": "tufo",
+   "nota": "Favignana, Levanzo e Marettimo: il tufo delle cave e la calce bianca."
+  },
+  "dammusi_neri": {
+   "coppi": 0.0,
+   "vecchi": [
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_rosa",
+    "muro_secco_lavico"
+   ],
+   "nuovi": [
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_crema",
+    "muro_secco_lavico",
+    "muro_secco_lavico"
+   ],
+   "zoccolo": "muro_secco_lavico",
+   "nota": "Pantelleria: i dammusi di pietra lavica con la volta bianca, il porto ricostruito dopo la guerra."
+  },
+  "citta_d_arte": {
+   "coppi": 0.1,
+   "vecchi": [
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_grigio",
+    "intonaco_grigio",
+    "cemento_vista",
+    "cemento_vista",
+    "graffiato_sabbia",
+    "graffiato_sabbia",
+    "intonaco_crema",
+    "intonaco_crema"
+   ],
+   "nuovi": [
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_grigio",
+    "intonaco_grigio",
+    "cemento_vista",
+    "cemento_vista",
+    "graffiato_sabbia",
+    "graffiato_sabbia",
+    "intonaco_crema",
+    "intonaco_crema"
+   ],
+   "zoccolo": "cemento_facciata",
+   "nota": "Gibellina: la città nuova, con le grandi piazze, le opere e le architetture d'autore."
+  },
+  "paese_ricostruito": {
+   "coppi": 0.35,
+   "vecchi": [
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "graffiato_avana",
+    "graffiato_avana",
+    "intonaco_paglierino",
+    "intonaco_paglierino",
+    "intonaco_rosa",
+    "intonaco_siena"
+   ],
+   "nuovi": [
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "graffiato_avana",
+    "graffiato_avana",
+    "intonaco_paglierino",
+    "intonaco_paglierino",
+    "intonaco_rosa",
+    "intonaco_siena"
+   ],
+   "zoccolo": "cemento_facciata",
+   "nota": "Poggioreale e Salaparuta: i paesi rifatti a valle dopo il terremoto, con vie larghe e case a schiera."
+  },
+  "marmo_bianco": {
+   "coppi": 0.3,
+   "vecchi": [
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_crema",
+    "perlato",
+    "perlato",
+    "intonaco_paglierino"
+   ],
+   "nuovi": [
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_crema",
+    "perlato",
+    "intonaco_paglierino",
+    "graffiato_avana"
+   ],
+   "zoccolo": "perlato",
+   "nota": "Custonaci: il paese del marmo Perlato di Sicilia."
+  },
+  "baglio_e_pianura": {
+   "coppi": 0.2,
+   "vecchi": [
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "tufo",
+    "tufo",
+    "tufo",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_paglierino",
+    "intonaco_paglierino",
+    "intonaco_rosa"
+   ],
+   "nuovi": [
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_crema",
+    "tufo",
+    "tufo",
+    "intonaco_paglierino",
+    "graffiato_avana"
+   ],
+   "zoccolo": "tufo",
+   "nota": "Paceco, Misiliscemi e Petrosino: la pianura dei bagli e delle case basse bianche."
+  },
+  "bagli_sparsi": {
+   "coppi": 0.5,
+   "vecchi": [
+    "tufo",
+    "tufo",
+    "tufo",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_crema",
+    "intonaco_crema",
+    "muro_secco"
+   ],
+   "nuovi": [
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_crema",
+    "tufo",
+    "tufo",
+    "intonaco_paglierino"
+   ],
+   "zoccolo": "tufo",
+   "nota": "Buseto Palizzolo: contrade e bagli sparsi tra i pascoli."
+  },
+  "pendio": {
+   "coppi": 0.3,
+   "vecchi": [
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_paglierino",
+    "intonaco_paglierino",
+    "tufo",
+    "intonaco_rosa"
+   ],
+   "nuovi": [
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_paglierino",
+    "intonaco_paglierino",
+    "graffiato_avana",
+    "intonaco_rosa",
+    "graffiato_salvia"
+   ],
+   "zoccolo": "pietra_grigia",
+   "nota": "Valderice: le case sul pendio tra Erice e il golfo."
+  },
+  "corso_dritto": {
+   "coppi": 0.3,
+   "vecchi": [
+    "tufo",
+    "tufo",
+    "tufo",
+    "intonaco_paglierino",
+    "intonaco_paglierino",
+    "intonaco_paglierino",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_ocra"
+   ],
+   "nuovi": [
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_paglierino",
+    "intonaco_paglierino",
+    "tufo",
+    "graffiato_avana"
+   ],
+   "zoccolo": "tufo",
+   "nota": "Campobello di Mazara: il corso dritto e le case basse di calcarenite."
+  },
+  "pietra_e_nebbia": {
+   "coppi": 0.9,
+   "vecchi": [
+    "pietra_erice",
+    "pietra_erice",
+    "pietra_erice",
+    "pietra_erice",
+    "pietra_erice",
+    "pietra_erice",
+    "pietra_erice",
+    "intonaco_bianco",
+    "intonaco_crema"
+   ],
+   "nuovi": [
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_crema",
+    "pietra_erice",
+    "pietra_erice",
+    "graffiato_avana"
+   ],
+   "zoccolo": "pietra_erice",
+   "nota": "Erice e le sue frazioni a valle."
+  },
+  "falce": {
+   "coppi": 0.2,
+   "vecchi": [
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_paglierino",
+    "intonaco_paglierino",
+    "intonaco_ocra",
+    "tufo"
+   ],
+   "nuovi": [
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_bianco",
+    "intonaco_crema",
+    "intonaco_crema",
+    "intonaco_crema",
+    "graffiato_avana",
+    "graffiato_sabbia",
+    "intonaco_rosa"
+   ],
+   "zoccolo": "tufo",
+   "nota": "Trapani fuori dalle mura e le sue borgate."
+  }
+ }
+}

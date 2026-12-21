@@ -26,7 +26,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
 
 /**
- * Chunk generator of the {@code trapani_mafia:trapani} dimension: the real city of Trapani rebuilt at
+ * Chunk generator of the {@code trapani_mafia:trapani} dimension: the real city of Trapani, and the rest of its province around it, rebuilt at
  * 1 m = 1 block from OpenStreetMap data. Generation is progressive by nature (chunks are generated on
  * demand around players, saved once, and never regenerated), so player builds are never overwritten.
  */
@@ -49,7 +49,8 @@ public final class TrapaniChunkGenerator extends ChunkGenerator {
 													   StructureManager structures, WorldGenRegion region,
 													   Set<Holder<Biome>> biomes) {
 		long t0 = System.nanoTime();
-		CityChunkBuilder.build(chunk, CityRepository.get());
+		int x = chunk.getPos().getMinBlockX(), z = chunk.getPos().getMinBlockZ();
+		CityChunkBuilder.build(chunk, CityRepository.over(x - CityChunkBuilder.MARGIN, z - CityChunkBuilder.MARGIN, x + 15 + CityChunkBuilder.MARGIN, z + 15 + CityChunkBuilder.MARGIN));
 		GenerationStats.record(System.nanoTime() - t0);
 		return CompletableFuture.completedFuture(chunk);
 	}
@@ -92,14 +93,14 @@ public final class TrapaniChunkGenerator extends ChunkGenerator {
 	public NoiseColumn getBaseColumn(int x, int z, LevelHeightAccessor level, RandomState random) {
 		int minY = level.getMinY();
 		NoiseColumn column = new NoiseColumn(minY, level.getHeight());
-		CityRepository.Loaded city = CityRepository.get();
-		boolean land = city != null && it.trapanimafia.world.CityTerrain.land(city, x, z);
+		CityRepository.Loaded city = CityRepository.at(x, z);
+		boolean land = city != null ? it.trapanimafia.world.CityTerrain.land(city, x, z) : CityChunkBuilder.wild(x, z);
 		// the real terrain (CityTerrain): the ground of the land, the sea bed under the water
 		it.trapanimafia.world.TerrainModel terrain = it.trapanimafia.world.TerrainModel.get();
 		double h = terrain == null ? Double.NaN : terrain.heightAt(x + 0.5, z + 0.5);
 		int bed = Double.isNaN(h) ? TrapaniGrid.SEA_BED_Y
 				: Math.max(minY + 2, Math.min(TrapaniGrid.SEA_SURFACE_Y - 2, TrapaniGrid.SEA_SURFACE_Y + (int) Math.round(h)));
-		int top = land ? it.trapanimafia.world.StreetLevels.at(city.data(), city.index(), x, z, true) : bed;
+		int top = !land ? bed : city == null ? it.trapanimafia.world.CityTerrain.terrainY(x, z) : it.trapanimafia.world.StreetLevels.at(city.data(), city.index(), x, z, true);
 		for (int y = minY; y <= top; y++) {
 			column.setSolid(y - minY);
 		}

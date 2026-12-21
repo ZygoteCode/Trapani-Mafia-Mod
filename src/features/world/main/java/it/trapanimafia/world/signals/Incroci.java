@@ -1,6 +1,7 @@
 package it.trapanimafia.world.signals;
 
 import it.trapanimafia.world.CityIndex;
+import it.trapanimafia.world.Derivato;
 import it.trapanimafia.world.city.CityData;
 import it.trapanimafia.world.city.CityEnums.RoadKind;
 import it.trapanimafia.world.city.CityFeatures.Road;
@@ -54,8 +55,7 @@ public final class Incroci {
 		}
 	}
 
-	private static CityData of;
-	private static List<Incrocio> found = List.of();
+	private static final Derivato<List<Incrocio>> KEPT = new Derivato<>(Incroci::find);
 
 	private Incroci() {
 	}
@@ -71,12 +71,8 @@ public final class Incroci {
 	}
 
 	/** The crossings of the officers, the busiest first. */
-	public static synchronized List<Incrocio> of(CityData data, CityIndex index) {
-		if (of != data) {
-			found = find(data, index);
-			of = data;
-		}
-		return found;
+	public static List<Incrocio> of(CityData data, CityIndex index) {
+		return KEPT.of(data, index);
 	}
 
 	private static List<Incrocio> find(CityData data, CityIndex index) {

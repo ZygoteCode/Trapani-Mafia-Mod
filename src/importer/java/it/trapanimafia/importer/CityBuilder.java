@@ -63,6 +63,22 @@ final class CityBuilder {
 		this.map = map;
 	}
 
+	/** A square of the province (RiquadriImporter) instead of the city: its corners, the outlines Microsoft has recognised in it. */
+	private int[] square;
+	private List<String> recognised = List.of();
+	/** The heights of the technical map in the square. */
+	private HeightGrid eaves;
+	/** What the map 1:10.000 says of the country; empty for the city. */
+	private Campagna country = new Campagna();
+
+	static CityBuilder square(OsmCollector osm, int x0, int z0, int x1, int z1, java.nio.file.Path map, Campagna country, List<String> recognised) {
+		CityBuilder b = new CityBuilder(osm, null, map, null);
+		b.country = country;
+		b.square = new int[] {x0, z0, x1, z1};
+		b.recognised = recognised;
+		return b;
+	}
+
 	/** Collected statistics for the coverage report. */
 	static final class Stats {
 		final Map<String, Integer> buildingKinds = new java.util.TreeMap<>();
@@ -81,7 +97,7 @@ final class CityBuilder {
 		int buildingsInComune, buildingsHistoric, poisInComune, roadsInComune;
 		int busLines, busStops;
 		int trees, treeRows;
-		int mapHouses, recognised, courtyards;
+		int mapHouses, drawnHouses, recognised, courtyards;
 		double courtyardArea;
 		final Map<CityEnums.Epoch, Integer> epochs = new java.util.TreeMap<>();
 		double buildingFootprintArea;
@@ -94,10 +110,19 @@ final class CityBuilder {
 	}
 
 	CityData build() throws java.io.IOException {
-		buildComune();
-		computeRegion();
+		if (square == null) {
+			buildComune();
+			computeRegion();
+		} else {
+			regionMinX = square[0];
+			regionMinZ = square[1];
+			regionMaxX = square[2];
+			regionMaxZ = square[3];
+		}
 		CoastlineRasterizer.Result coastline = buildCoastline();
-		computeHistoricLimit();
+		if (square == null) {
+			computeHistoricLimit();
+		}
 
 		List<Building> buildings = buildBuildings();
 		List<Road> roads = buildRoads();
@@ -115,6 +140,13 @@ final class CityBuilder {
 				System.out.printf("Impronte di Microsoft: %,d aggiunte, %,d scartate perché il laser non vede nessuna casa%n", houses.recognised, houses.notThere);
 			}
 		}
+		if (square != null) {
+			eaves = houses.drawn;
+			houses.draw(buildings, country.buildings);
+			stats.drawnHouses = houses.drawnHouses;
+			houses.recognise(buildings, recognised, (x, z) -> true);
+			stats.recognised = houses.recognised;
+		}
 		LotSubdivider lots = new LotSubdivider(roads, this::str);
 		buildings = lots.subdivide(buildings, houses.doors);
 		stats.lotsCreated = lots.lotsCreated;
@@ -126,7 +158,7 @@ final class CityBuilder {
 		BuildingGrid grid = new BuildingGrid(buildings);
 		List<Poi> pois = buildPois(buildings, grid);
 		buildings = measured(monumentDoors(assignAddresses(buildings, grid), roads), coastline.mask());
-		List<CityFeatures.BusLine> busLines = buildBusLines();
+		List<CityFeatures.BusLine> busLines = square == null ? buildBusLines() : List.of();
 		List<CityFeatures.Tree> trees = buildTrees();
 		List<CityFeatures.Fixture> fixtures = buildFixtures();
 		// the last of all, so that the houses and their doors stay where they are: the promenade as wide as it is
@@ -172,7 +204,7 @@ final class CityBuilder {
 	/** The houses with their measured heights, their epoch, their roofs and their courtyards; not what has a plan of its own. */
 	private List<Building> measured(List<Building> buildings, it.trapanimafia.world.city.LandMask land) {
 		java.util.Set<Integer> drawn = drawn(buildings);
-		HouseMeasures measures = new HouseMeasures(heights);
+		HouseMeasures measures = new HouseMeasures(heights != null ? heights : eaves);
 		List<Building> out = measures.apply(buildings, i -> sheds.contains(buildings.get(i).osmRef()), i -> toldRoofs.contains(buildings.get(i).osmRef()), drawn);
 		stats.heightSources.clear();
 		for (Building b : out) {
@@ -261,9 +293,50 @@ final class CityBuilder {
 				carry = t - length;
 			}
 		}
+		long ref = COUNTRY_REF;
+		for (Campagna.Point t : country.trees) {
+			ref++;
+			if (inRegion(t.xDm(), t.zDm())) {
+				out.add(new CityFeatures.Tree(ref, t.xDm(), t.zDm(), str(t.what().isEmpty() ? lonely(t.xDm(), t.zDm()) : t.what()), 0, 0));
+			}
+		}
+		for (Campagna.Row r : country.rows) {
+			rows++;
+			for (double at = 20; at < r.line().lengthMetres() * 10; at += ROW_SPACING_DM) {
+				double[] p = along(r.line(), at);
+				ref++;
+				if (inRegion(p[0], p[1])) {
+					out.add(new CityFeatures.Tree(ref, (int) Math.round(p[0]), (int) Math.round(p[1]), str(r.species().isEmpty() ? "cupressus" : r.species()), 0, CityFeatures.Tree.ROW));
+				}
+			}
+		}
 		stats.trees = out.size();
 		stats.treeRows = rows;
 		return out;
+	}
+
+	/** The references of the trees, the points and the names of the country, in the order of its file. */
+	private static final long COUNTRY_REF = 5_000_000_000_000_000L;
+
+	private boolean inRegion(double xdm, double zdm) {
+		return xdm / 10 >= regionMinX && xdm / 10 <= regionMaxX && zdm / 10 >= regionMinZ && zdm / 10 <= regionMaxZ;
+	}
+
+	/** What a tree that stands alone in the fields is, when the map does not say: an olive, a carob, a pine, a palm near a baglio, a eucalyptus of the reclamation. */
+	private static String lonely(int xdm, int zdm) {
+		int h = Math.floorMod(xdm * 73_856_093 ^ zdm * 19_349_663, 100);
+		return h < 34 ? "olivo" : h < 58 ? "broadleaved" : h < 72 ? "pinus" : h < 82 ? "citrus" : h < 91 ? "phoenix canariensis" : h < 95 ? "cupressus" : "washingtonia";
+	}
+
+	private static double[] along(Polyline2 l, double at) {
+		for (int s = 1; s < l.size(); s++) {
+			double dx = l.x(s) - l.x(s - 1), dz = l.z(s) - l.z(s - 1), length = Math.hypot(dx, dz);
+			if (at <= length && length > 0) {
+				return new double[] {l.x(s - 1) + dx * at / length, l.z(s - 1) + dz * at / length};
+			}
+			at -= length;
+		}
+		return new double[] {l.x(l.size() - 1), l.z(l.size() - 1)};
 	}
 
 	private void addTree(List<CityFeatures.Tree> out, long ref, OsmElement e, double xdm, double zdm, int flags) {
@@ -460,7 +533,7 @@ final class CityBuilder {
 	}
 
 	private boolean inComune(double xdm, double zdm) {
-		return comune != null && comune.contains(xdm, zdm);
+		return square != null || comune != null && comune.contains(xdm, zdm);
 	}
 
 	// ------------------------------------------------------------------ comune and region
@@ -598,6 +671,9 @@ final class CityBuilder {
 	}
 
 	private boolean isHistoric(double xdm, double zdm) {
+		if (square != null) {
+			return Zones.towns != null && Zones.towns.old(xdm / 10, zdm / 10);
+		}
 		if (historicLimitZ.length < 2) {
 			return xdm < 3000;
 		}
@@ -669,7 +745,7 @@ final class CityBuilder {
 		boolean historic = isHistoric(c[0], c[1]);
 		boolean inside = inComune(c[0], c[1]);
 		BuildingKind kind = buildingKind(e);
-		Landmark landmark = landmark(e, kind);
+		Landmark landmark = square == null ? landmark(e, kind) : Landmark.NONE; // those are the monuments of Trapani
 		long hash = mixHash(ref);
 
 		int height;
@@ -1228,6 +1304,12 @@ final class CityBuilder {
 			}
 			addArea(out, -rel.id, rel, kind, shape);
 		}
+		for (Area a : country.areas) {
+			if (overlapsRegion(a.shape().minX, a.shape().minZ, a.shape().maxX, a.shape().maxZ)) {
+				out.add(a);
+				count(stats.areaKinds, a.kind());
+			}
+		}
 		// draw low priority first so the generator can let later areas win
 		out.sort((a, b) -> Integer.compare(a.kind().priority(), b.kind().priority()));
 		return out;
@@ -1393,6 +1475,12 @@ final class CityBuilder {
 			out.add(new Barrier(way.id, kind, line, height, inComune(mx, mz) ? CityEnums.FLAG_IN_COMUNE : 0));
 			count(stats.barrierKinds, kind);
 		}
+		for (Barrier b : country.barriers) {
+			if (overlapsRegion(b.line().minX, b.line().minZ, b.line().maxX, b.line().maxZ)) {
+				out.add(b);
+				count(stats.barrierKinds, b.kind());
+			}
+		}
 		return out;
 	}
 
@@ -1497,7 +1585,48 @@ final class CityBuilder {
 				addPoi(out, node.id, node, PoiKind.QUARTIERE, b[0] * 10, b[1] * 10, grid);
 			}
 		}
+		// the contrade, the hamlets and the bagli of the country, those OSM does not name already
+		long ref = COUNTRY_REF + 2_000_000;
+		Map<String, List<int[]>> known = new HashMap<>();
+		for (Poi p : out) {
+			if (p.kind() == PoiKind.QUARTIERE && p.name() >= 0) {
+				known.computeIfAbsent(plain(names().get(p.name())), k -> new ArrayList<>()).add(new int[] {p.xDm(), p.zDm()});
+			}
+		}
+		for (Campagna.Name n : country.names) {
+			ref++;
+			boolean place = switch (n.code()) {
+				case "L001", "L002", "L006", "L007", "L008", "L009" -> n.text().indexOf(' ') > 0 || !WORDS.contains(n.text());
+				case "L003" -> n.text().startsWith("Baglio ") || n.text().startsWith("Torre ") || n.text().startsWith("Villa ") || n.text().startsWith("Masseria ");
+				default -> false;
+			};
+			if (!place || !inRegion(n.xDm(), n.zDm())) {
+				continue;
+			}
+			List<int[]> same = known.computeIfAbsent(plain(n.text()), k -> new ArrayList<>());
+			if (same.stream().anyMatch(s -> Math.hypot(s[0] - n.xDm(), s[1] - n.zDm()) < 15_000)) {
+				continue;
+			}
+			same.add(new int[] {n.xDm(), n.zDm()});
+			out.add(new Poi(ref, PoiKind.QUARTIERE, n.xDm(), n.zDm(), str(n.text()), -1, -1, -1, 0));
+		}
 		return out;
+	}
+
+	/** Words of the map that by themselves name nothing: what is left of a name written over many lines. */
+	private static final java.util.Set<String> WORDS = java.util.Set.of("Montagna", "Monte", "Monti", "Del", "Della", "Di", "Valle", "Acqua", "Rocca", "Don", "Rocche", "Bosco", "Comune", "Bacino", "Pile", "Torre", "Forche",
+			"Madonna", "Buona", "Piana", "Dagala", "Fonda", "Timpone", "Costa", "Fontanelle", "Aeroporto", "Conca", "Trinita", "Giovanna", "Giovanni", "Mandra", "Serra", "Serre", "Pizzo", "Punta", "Portella", "Cozzo", "Poggio",
+			"Sottana", "Soprana", "Grande", "Piccolo", "Piccola", "Vecchia", "Vecchio", "Nuova", "Nuovo", "Alta", "Bassa", "Lido", "Porto", "Molo", "Isola", "Isole", "Scoglio", "Scogli", "Caletta", "Cala", "Spiaggia", "Pern",
+			"Filippo", "Giacomo", "Rosalia", "Teresa", "Santi", "Scavi", "Monaco", "Aquila", "Porcello", "Abita", "Tamaio", "Vallone", "Lago", "Fiume", "Torrente", "Canale", "Contrada", "Pianura", "Colle", "Passo");
+
+	private static String plain(String name) {
+		String n = java.text.Normalizer.normalize(name, java.text.Normalizer.Form.NFD).replaceAll("\\p{M}", "").toLowerCase(java.util.Locale.ROOT);
+		return n.replaceFirst("^(contrada|c\\.da|frazione|localita) ", "").trim();
+	}
+
+	/** The strings of the dataset so far, by their index. */
+	private List<String> names() {
+		return new ArrayList<>(stringIndex.keySet());
 	}
 
 	/** What stands in the streets, from the nodes of the map (Fixtures), in the order of the file. */
@@ -1516,6 +1645,14 @@ final class CityBuilder {
 			int flags = (inComune(b[0] * 10, b[1] * 10) ? CityEnums.FLAG_IN_COMUNE : 0) | (isHistoric(b[0] * 10, b[1] * 10) ? CityEnums.FLAG_HISTORIC_CENTRE : 0);
 			out.add(new CityFeatures.Fixture(node.id, str(known.what()), (int) Math.round(b[0] * 10), (int) Math.round(b[1] * 10), str(known.note()), flags));
 			found.merge(known.what(), 1, Integer::sum);
+		}
+		long ref = COUNTRY_REF + 1_000_000;
+		for (Campagna.Point p : country.points) {
+			ref++;
+			if (inRegion(p.xDm(), p.zDm())) {
+				out.add(new CityFeatures.Fixture(ref, str(p.what()), p.xDm(), p.zDm(), -1, 0));
+				found.merge(p.what(), 1, Integer::sum);
+			}
 		}
 		System.out.println("Arredi di strada: " + out.size() + " " + found);
 		return out;

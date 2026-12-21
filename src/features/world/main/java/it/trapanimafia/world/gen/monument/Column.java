@@ -8,7 +8,7 @@ package it.trapanimafia.world.gen.monument;
  */
 public final class Column {
 	/** The heights go from MIN, included, to MAX, left out: down to the foot of the walls of a castle on its crag. */
-	public static final int MIN = -40, MAX = 64;
+	public static final int MIN = -40, MAX = 96;
 	public static final String AIR = "minecraft:air";
 
 	private final String[] blocks = new String[MAX - MIN];

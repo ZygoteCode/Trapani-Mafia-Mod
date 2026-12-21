@@ -43,6 +43,7 @@ public final class TrapaniWorld implements ModInitializer {
 		it.trapanimafia.core.Prossimita.inCity = TrapaniWorld::isInCity;
 		Materiali.register();
 		Verde.register();
+		Colture.register();
 		TerrainEra.register();
 		Registry.register(BuiltInRegistries.CHUNK_GENERATOR, TrapaniIds.id("city"), TrapaniChunkGenerator.CODEC);
 		Registry.register(BuiltInRegistries.BIOME_SOURCE, TrapaniIds.id("trapani"), it.trapanimafia.world.gen.TrapaniBiomeSource.CODEC);

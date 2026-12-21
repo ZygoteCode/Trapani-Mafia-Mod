@@ -3,6 +3,7 @@ package it.trapanimafia.world.signals;
 import it.trapanimafia.world.CityIndex;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.CityTerrain;
+import it.trapanimafia.world.Derivato;
 import it.trapanimafia.world.city.CityData;
 import it.trapanimafia.world.city.CityEnums.PoiKind;
 import it.trapanimafia.world.city.CityFeatures.Building;
@@ -63,10 +64,10 @@ public final class Premises {
 	private record Where(long ref, int building, int lot, int x, int z, boolean worship) {
 	}
 
-	private record Known(CityData data, Map<Long, Where> byColumn, ConcurrentHashMap<Long, CompletableFuture<Place>> places) {
+	private record Known(Map<Long, Where> byColumn, ConcurrentHashMap<Long, CompletableFuture<Place>> places) {
 	}
 
-	private static volatile Known known;
+	private static final Derivato<Known> KEPT = new Derivato<>(Premises::known);
 	/** Gatherings in the open that come and go: the market of a Thursday, the square of a concert, the chairs before a door. */
 	@FunctionalInterface
 	public interface Gathering {
@@ -103,24 +104,19 @@ public final class Premises {
 	}
 
 	private static Known known(CityData data, CityIndex index) {
-		Known k = known;
-		if (k == null || k.data != data) {
-			Map<Long, Poi> first = new HashMap<>();
-			for (Poi p : data.pois()) {
-				if (p.building() >= 0) {
-					first.merge(key(p.blockX(), p.blockZ()), p, (a, b) -> a.name() >= 0 || b.name() < 0 ? a : b);
-				}
+		Map<Long, Poi> first = new HashMap<>();
+		for (Poi p : data.pois()) {
+			if (p.building() >= 0) {
+				first.merge(key(p.blockX(), p.blockZ()), p, (a, b) -> a.name() >= 0 || b.name() < 0 ? a : b);
 			}
-			Map<Long, Where> by = new HashMap<>();
-			first.forEach((column, p) -> by.put(column, where(p)));
-			// the places of the game are known by their door
-			for (OurPlaces.Place o : OurPlaces.all(data, index)) {
-				by.put(key(o.doorX(), o.doorZ()), new Where(0, o.building(), o.lot(), o.doorX(), o.doorZ(), false));
-			}
-			k = new Known(data, by, new ConcurrentHashMap<>());
-			known = k;
 		}
-		return k;
+		Map<Long, Where> by = new HashMap<>();
+		first.forEach((column, p) -> by.put(column, where(p)));
+		// the places of the game are known by their door
+		for (OurPlaces.Place o : OurPlaces.all(data, index)) {
+			by.put(key(o.doorX(), o.doorZ()), new Where(0, o.building(), o.lot(), o.doorX(), o.doorZ(), false));
+		}
+		return new Known(by, new ConcurrentHashMap<>());
 	}
 
 	/**
@@ -132,11 +128,11 @@ public final class Premises {
 		if (gathering != null) {
 			return gathering;
 		}
-		CityRepository.Loaded city = CityRepository.get();
+		CityRepository.Loaded city = CityRepository.at(x, z);
 		if (city == null) {
 			return NOWHERE;
 		}
-		Known k = known(city.data(), city.index());
+		Known k = KEPT.of(city.data(), city.index());
 		Where at = k.byColumn.get(key(x, z));
 		if (at == null) {
 			return NOWHERE;

@@ -2,6 +2,7 @@ package it.trapanimafia.world.gen;
 
 import it.trapanimafia.world.CityIndex;
 import it.trapanimafia.world.CityTerrain;
+import it.trapanimafia.world.Derivato;
 import it.trapanimafia.world.city.CityData;
 import it.trapanimafia.world.city.CityEnums;
 import it.trapanimafia.world.city.CityFeatures.Building;
@@ -34,8 +35,7 @@ public final class LignyTower {
 	/** Where the rings end, in blocks from the outline. The inner wall is 1.4 thick: enough, at any angle, for its edge to be a line of blocks joined side by side. */
 	private static final double FIRST = 1, SECOND = 2, WALLS = 3.4;
 
-	private static volatile CityData cachedFor;
-	private static volatile LignyTower cached;
+	private static final Derivato<LignyTower> KEPT = new Derivato<>(LignyTower::find);
 
 	private final Polygon2 shape;
 	private int doorX, doorZ, outX, outZ;
@@ -47,29 +47,27 @@ public final class LignyTower {
 
 	/** The tower of the city data, or null if it has none. */
 	public static LignyTower of(CityData data, CityIndex index) {
-		if (cachedFor != data) {
-			LignyTower found = null;
-			for (Building b : data.buildings()) {
-				if (b.landmark() == CityEnums.Landmark.TORRE_DI_LIGNY) {
-					int dx = Integer.MIN_VALUE, dz = 0, ox = 0, oz = 0;
-					for (Lot l : b.lots()) {
-						int[] out = l.doorX() == Integer.MIN_VALUE ? null : CityTerrain.doorSide(data, index, l.doorX(), l.doorZ());
-						if (out != null) {
-							dx = l.doorX();
-							dz = l.doorZ();
-							ox = out[0] - dx;
-							oz = out[1] - dz;
-							break;
-						}
+		return KEPT.of(data, index);
+	}
+
+	private static LignyTower find(CityData data, CityIndex index) {
+		for (Building b : data.buildings()) {
+			if (b.landmark() == CityEnums.Landmark.TORRE_DI_LIGNY) {
+				int dx = Integer.MIN_VALUE, dz = 0, ox = 0, oz = 0;
+				for (Lot l : b.lots()) {
+					int[] out = l.doorX() == Integer.MIN_VALUE ? null : CityTerrain.doorSide(data, index, l.doorX(), l.doorZ());
+					if (out != null) {
+						dx = l.doorX();
+						dz = l.doorZ();
+						ox = out[0] - dx;
+						oz = out[1] - dz;
+						break;
 					}
-					found = new LignyTower(b.shape(), dx, dz, ox, oz);
-					break;
 				}
+				return new LignyTower(b.shape(), dx, dz, ox, oz);
 			}
-			cached = found;
-			cachedFor = data;
 		}
-		return cached;
+		return null;
 	}
 
 	/**

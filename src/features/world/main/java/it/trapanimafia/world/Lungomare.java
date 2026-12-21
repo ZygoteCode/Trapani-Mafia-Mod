@@ -58,8 +58,7 @@ public final class Lungomare {
 	public record Place(Part part, Wall wall, double out, double along, int level) {
 	}
 
-	private static volatile CityData cachedFor;
-	private static volatile Lungomare cached;
+	private static final Derivato<Lungomare> KEPT = new Derivato<>((data, index) -> new Lungomare(data));
 
 	private final List<Wall> walls;
 	private final boolean[] barriers;
@@ -108,15 +107,7 @@ public final class Lungomare {
 	}
 
 	public static Lungomare of(CityData data) {
-		if (cachedFor != data) {
-			synchronized (Lungomare.class) {
-				if (cachedFor != data) {
-					cached = new Lungomare(data);
-					cachedFor = data;
-				}
-			}
-		}
-		return cached;
+		return KEPT.of(data);
 	}
 
 	private static long key(int cx, int cz) {

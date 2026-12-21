@@ -98,7 +98,7 @@ public final class Comuni {
 		return m;
 	}
 
-	static JsonObject json(String name) {
+	public static JsonObject json(String name) {
 		try (InputStream in = Comuni.class.getResourceAsStream("/data/trapani_mafia/comuni/" + name + ".json")) {
 			if (in == null) {
 				throw new IllegalStateException("missing data: comuni/" + name + ".json");

@@ -1,5 +1,6 @@
 package it.trapanimafia.world.gen;
 
+import it.trapanimafia.world.Derivato;
 import it.trapanimafia.world.TerrainModel;
 import it.trapanimafia.world.city.CityData;
 import it.trapanimafia.world.city.CityEnums.AreaKind;
@@ -62,10 +63,7 @@ public final class SaltPans {
 
 	private static final Cell BANK = new Cell(null);
 
-	private record Cached(CityData data, SaltPans pans) {
-	}
-
-	private static volatile Cached cached;
+	private static final Derivato<SaltPans> KEPT = new Derivato<>((data, index) -> new SaltPans(data));
 
 	/** Side of the cells the basins are looked up by, in blocks. */
 	private static final int CELL = 32;
@@ -76,12 +74,7 @@ public final class SaltPans {
 	private volatile SaltWorks works;
 
 	public static SaltPans of(CityData data) {
-		Cached c = cached;
-		if (c == null || c.data() != data) {
-			c = new Cached(data, new SaltPans(data));
-			cached = c;
-		}
-		return c.pans();
+		return KEPT.of(data);
 	}
 
 	private SaltPans(CityData data) {

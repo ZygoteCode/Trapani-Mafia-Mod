@@ -2,7 +2,7 @@
 
 *La città è piccola. I favori sono tanti. La memoria è lunga.*
 
-Trapani Mafia Mod è una mod **Fabric** per **Minecraft Java Edition 26.4** che ricostruisce la città di Trapani in scala 1:1 (1 metro = 1 blocco) a partire dai dati OpenStreetMap, dal rilievo laser e dalla carta tecnica, la popola con migliaia di cittadini virtuali persistenti che parlano siciliano, e la trasforma in un sandbox satirico: puoi vivere da cittadino onesto, poliziotto, imprenditore, giornalista o avvocato, oppure entrare in una delle quattro organizzazioni **immaginarie** della città.
+Trapani Mafia Mod è una mod **Fabric** per **Minecraft Java Edition 26.4** che ricostruisce la città di Trapani, e dalla v0.11.0 **tutta la sua provincia**, in scala 1:1 (1 metro = 1 blocco) a partire dai dati OpenStreetMap, dal rilievo e dalle carte tecniche della Regione, la popola con migliaia di cittadini virtuali persistenti che parlano siciliano, e la trasforma in un sandbox satirico: puoi vivere da cittadino onesto, poliziotto, imprenditore, giornalista o avvocato, oppure entrare in una delle quattro organizzazioni **immaginarie** della città.
 
 > Organizzazioni, capi e fatti criminali del gioco sono inventati e satirici. La Sicilia non è la mafia: la mod mette in scena soprattutto la vita ordinaria di una città vera.
 
@@ -21,8 +21,9 @@ Trapani Mafia Mod è una mod **Fabric** per **Minecraft Java Edition 26.4** che 
 - **I mestieri del giocatore**: operatore ecologico, manovale, corriere col motocarro, autista di autobus, pollicino e taxi, camionista delle isole, operaio della squadra stradale, moviere al cantiere, vigile urbano agli incroci.
 - **Il governo della città**: la giornata di chi conosci nel Diario, viaggi e code compresi; il **piano del traffico** da comporre e portare in consiglio, con la pista ciclabile di via Fardella che si dipinge davvero nella notte.
 
-**La provincia viva, in breve (fase 20, appena iniziata)**
+**La provincia viva, in breve (fase 20, in corso)**
 
+- **Tutta la provincia a scala 1:1**: 352.285 edifici, le strade, le coste, i laghi e il rilievo veri da San Vito Lo Capo a Pantelleria, senza cambiare dimensione; la campagna con i vigneti, gli uliveti, le serre, i muri a secco e le pale eoliche dove stanno davvero, il grano e la macchia che cambiano con i mesi; ogni paese con il suo stile, dai tetti di coppi di Salemi ai dammusi di Pantelleria.
 - **I venticinque comuni**: confini, strade e ferrovia veri nell'app Provincia, con la mappa del giorno; ogni comune ha sindaco, giunta e consiglio inventati, le elezioni con il ballottaggio, i suoi problemi (acqua, incendi, strade, chi parte, la folla d'estate).
 - **Muoversi tra i paesi**: dieci linee di corriere che arrivano davvero al Terminal con i pendolari a bordo, l'autobus che sostituisce il treno via Milo finché i lavori non finiscono, gli aliscafi che restano in porto col maestrale, l'agenda di feste e votazioni.
 - **Le voci dei paesi**: sei giornali di zona e Radio Ficodindia (inventati) che raccontano le stesse cose ognuno a modo suo, i consigli comunali in diretta sul telefono, le opere pubbliche che si fermano per un mosaico e un giorno si inaugurano.
@@ -33,6 +34,7 @@ La v0.2.0 è stata il **primo ciclo giocabile completo**. La v0.11.0, in corso, 
 | Sistema | Stato |
 |---|---|
 | Dimensione `trapani_mafia:trapani` generata dai dati OSM (edifici, lotti, strade, piazze, porto, mura, saline, mare) | ✅ giocabile |
+| **Tutta la provincia di Trapani** (v0.11.0): 70 riquadri con i 25 comuni, la campagna della carta regionale, rilievo e fondali, un chunk in circa 5 ms | 🟡 codice e prove fatti; da guardare nel gioco (vedi [docs/PROVINCIA.md](docs/PROVINCIA.md)) |
 | Monumenti fatti a mano sul contorno vero (Torre di Ligny, Cattedrale, Purgatorio, Palazzo Senatorio, Colombaia, la Villa Margherita, i castelli e il Duomo di Erice, i mulini delle saline…): più di sessanta luoghi (v0.11.0) | 🟡 codice e prove fatti; da guardare nel gioco (vedi [docs/CITY_GENERATION.md](docs/CITY_GENERATION.md)) |
 | Censimento di 3.600 residenti persistenti (nomi, famiglie, lavori presso attività reali, case nei lotti reali, carattere), dodici quartieri ognuno con le sue famiglie e i suoi mestieri, figli lontani che tornano (v0.11.0) | ✅ (quartieri e figli lontani: codice e prove fatti, da guardare nel gioco; vedi [docs/NPC_SIMULATION.md](docs/NPC_SIMULATION.md)) |
 | Routine siciliane (bar al mattino, controra, negozi 16:30–20, passeggiata serale, messa domenicale, pescatori all'alba) | ✅ |

@@ -65,8 +65,8 @@ public final class TrapaniBiomeSource extends BiomeSource {
 			int slot = (x & 7) << 3 | z & 7;
 			Kept k = kept[slot];
 			if (k == null || k.x() != x || k.z() != z) {
-				CityRepository.Loaded city = CityRepository.get();
-				Zone zone = city == null ? Zone.CITTA : BiomeZones.cell(city.data(), x, z);
+				CityRepository.Loaded city = CityRepository.at(x * 4 + 2, z * 4 + 2);
+				Zone zone = city == null ? BiomeZones.wild(x * 4 + 2, z * 4 + 2) : BiomeZones.cell(city.data(), x, z);
 				k = new Kept(x, z, biomes.get(zone.ordinal()));
 				kept[slot] = k;
 			}

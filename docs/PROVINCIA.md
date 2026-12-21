@@ -16,6 +16,10 @@ La fase 20 della roadmap ([ROADMAP.md](ROADMAP.md)), dallo studio [studi/PROVINC
 - `core/provincia/Comuni` legge i profili, `Mappa` i confini e la rete: `comuneAt(x, z)`, `via(a, b, chiuse)`, `albero(da, chiuse)` per chiedere molti tempi in una volta. Le velocità per tipo di strada sono tarate sui tempi di un router vero (OSRM) verso dodici paesi: scarto medio circa un decimo.
 - `core/provincia/Tempo`: il mese di ogni giorno del ciclo, il vento della città, la pioggia e la temperatura della provincia.
 
+## I luoghi: tutta la provincia a scala 1:1 [PV-2, PV-3, PV-4, PV-44]
+
+Si cammina da Trapani a Pantelleria senza cambiare dimensione: 70 riquadri con 352.285 edifici, le strade vere, i campi veri della carta regionale, le quote. Come sono fatti: [CITY_GENERATION.md](CITY_GENERATION.md#la-provincia-v0110-fase-20-pv-2-pv-3-pv-4-pv-44); da dove vengono: [CITY_DATA_SOURCES.md](CITY_DATA_SOURCES.md#tutta-la-provincia-a-scala-11-v0110-fase-20-pv-2). Le tre taglie di area dello studio non servono più: ogni comune c'è tutto. La gente nei paesi arriva con i prossimi pezzi.
+
 ## Lo stato
 
 `StatoProvincia` (puro) è la provincia di oggi: per ogni comune chi lo governa, il consenso, cinque indici da 0 a 100 (100 nessun problema), poi le strade, il Consorzio e i fatti degli ultimi quattordici giorni. Vive un giorno alla volta con `fino(day)`; si salva come testo nel mondo (`ProvinciaServer.STATO`) e si manda al telefono di chi apre l'app. Un mondo che lo incontra per la prima volta trova una provincia che ha già vissuto un ciclo.

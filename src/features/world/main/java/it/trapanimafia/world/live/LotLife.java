@@ -94,6 +94,8 @@ public final class LotLife {
 	private static final int FISHERS_X = 64, FISHERS_Z = 325, FISHERS = 260;
 
 	public final int building, lot;
+	/** Its key among the houses of every dataset. */
+	public final long key;
 	/** The reference of the building in OpenStreetMap: what a property is registered with. */
 	public final long ref;
 	public final List<Piece> pieces = new ArrayList<>();
@@ -110,6 +112,7 @@ public final class LotLife {
 		Building bd = data.buildings().get(b);
 		building = b;
 		lot = li;
+		key = key(data, b, li);
 		ref = bd.osmRef();
 		Lot l = bd.lots().isEmpty() ? null : bd.lots().get(li);
 		seed = CityHash.mix(bd.osmRef() * 131 + li);
@@ -141,6 +144,11 @@ public final class LotLife {
 	}
 
 	/** The things of a lot; empty for a church, a tower, a ruin. */
+	/** The key of a lot among those of every dataset: the number of the dataset, the building, the lot. */
+	static long key(CityData data, int b, int li) {
+		return (long) data.kept().number << 40 | (long) b << 20 | li;
+	}
+
 	public static LotLife of(CityData data, CityIndex index, int b, int li) {
 		return new LotLife(data, index, b, li);
 	}

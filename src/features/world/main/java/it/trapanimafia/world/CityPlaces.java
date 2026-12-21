@@ -44,10 +44,11 @@ public final class CityPlaces {
 	private static final String[] PREFIXES = {"", "via ", "viale ", "corso ", "piazza ", "piazzale ", "largo ", "vicolo ", "lungomare ", "salita ",
 			"discesa ", "traversa ", "contrada "};
 
-	private static volatile CityData cachedFor;
-	private static volatile Map<String, List<String>> namesByKind = Map.of();
-	/** Total length of the streets with each name (the longer, the more likely the one meant). */
-	private static volatile Map<String, Double> lengths = Map.of();
+	/** The names of the map by kind, and the total length of the streets with each name (the longer, the more likely the one meant). */
+	private record Names(Map<String, List<String>> byKind, Map<String, Double> lengths) {
+	}
+
+	private static final Derivato<Names> KEPT = new Derivato<>((data, index) -> names(data));
 
 	private CityPlaces() {
 	}
@@ -62,53 +63,41 @@ public final class CityPlaces {
 
 	/** Street names, square names and neighbourhood names of the map, for suggestions. */
 	public static List<String> names(CityRepository.Loaded city, String kind) {
-		ensureNames(city);
-		return namesByKind.getOrDefault(kind, List.of());
+		return KEPT.of(city.data()).byKind().getOrDefault(kind, List.of());
 	}
 
-	private static void ensureNames(CityRepository.Loaded city) {
-		CityData data = city.data();
-		if (cachedFor == data) {
-			return;
+	private static Names names(CityData data) {
+		TreeSet<String> streets = new TreeSet<>(), squares = new TreeSet<>(), quarters = new TreeSet<>();
+		Map<String, Double> len = new HashMap<>();
+		for (Road r : data.roads()) {
+			String n = data.string(r.name());
+			if (n != null && !n.isBlank()) {
+				(norm(n).startsWith("piazza") || norm(n).startsWith("largo") ? squares : streets).add(n);
+				len.merge(n, r.line().lengthMetres(), Double::sum);
+			}
 		}
-		synchronized (CityPlaces.class) {
-			if (cachedFor == data) {
-				return;
+		for (Area a : data.areas()) {
+			String n = data.string(a.name());
+			if (n != null && (a.kind() == AreaKind.PEDESTRIAN || norm(n).startsWith("piazza") || norm(n).startsWith("largo"))) {
+				squares.add(n);
 			}
-			TreeSet<String> streets = new TreeSet<>(), squares = new TreeSet<>(), quarters = new TreeSet<>();
-			Map<String, Double> len = new HashMap<>();
-			for (Road r : data.roads()) {
-				String n = data.string(r.name());
-				if (n != null && !n.isBlank()) {
-					(norm(n).startsWith("piazza") || norm(n).startsWith("largo") ? squares : streets).add(n);
-					len.merge(n, r.line().lengthMetres(), Double::sum);
-				}
-			}
-			lengths = Map.copyOf(len);
-			for (Area a : data.areas()) {
-				String n = data.string(a.name());
-				if (n != null && (a.kind() == AreaKind.PEDESTRIAN || norm(n).startsWith("piazza") || norm(n).startsWith("largo"))) {
-					squares.add(n);
-				}
-			}
-			for (Poi p : data.pois()) {
-				String n = data.string(p.name());
-				if (p.kind() == PoiKind.QUARTIERE && n != null) {
-					quarters.add(n);
-				}
-			}
-			Map<String, List<String>> m = new HashMap<>();
-			m.put("via", List.copyOf(streets));
-			m.put("piazza", List.copyOf(squares));
-			m.put("quartiere", List.copyOf(quarters));
-			namesByKind = m;
-			cachedFor = data;
 		}
+		for (Poi p : data.pois()) {
+			String n = data.string(p.name());
+			if (p.kind() == PoiKind.QUARTIERE && n != null) {
+				quarters.add(n);
+			}
+		}
+		Map<String, List<String>> m = new HashMap<>();
+		m.put("via", List.copyOf(streets));
+		m.put("piazza", List.copyOf(squares));
+		m.put("quartiere", List.copyOf(quarters));
+		return new Names(m, Map.copyOf(len));
 	}
 
 	/** The best name among {@code names} for what the player typed ("fardella" finds "Via Giovanbattista Fardella"). */
-	static String best(List<String> names, String query) {
-		List<String> c = candidates(names, query);
+	static String best(CityRepository.Loaded city, List<String> names, String query) {
+		List<String> c = candidates(city, names, query);
 		return c.isEmpty() ? null : c.getFirst();
 	}
 
@@ -116,7 +105,7 @@ public final class CityPlaces {
 	 * Every name that matches what was typed as well as the best one does, the most important first: the longest
 	 * street (the main avenue rather than a lane with the same surname), then the shortest name.
 	 */
-	static List<String> candidates(List<String> names, String query) {
+	static List<String> candidates(CityRepository.Loaded city, List<String> names, String query) {
 		String q = norm(query);
 		List<String> out = new ArrayList<>();
 		if (q.isEmpty()) {
@@ -135,7 +124,7 @@ public final class CityPlaces {
 			}
 			out.add(name);
 		}
-		Map<String, Double> len = lengths;
+		Map<String, Double> len = KEPT.of(city.data()).lengths();
 		out.sort(Comparator.comparingDouble((String n) -> -len.getOrDefault(n, 0.0)).thenComparingInt(String::length).thenComparing(n -> n));
 		return out;
 	}
@@ -193,7 +182,7 @@ public final class CityPlaces {
 		}
 		List<String> all = new ArrayList<>(names(city, "via"));
 		all.addAll(names(city, "piazza"));
-		List<String> matching = candidates(all, name);
+		List<String> matching = candidates(city, all, name);
 		if (matching.isEmpty()) {
 			return null;
 		}
@@ -274,7 +263,7 @@ public final class CityPlaces {
 
 	/** A square (or a named pedestrian area): its centre. */
 	public static Target square(CityRepository.Loaded city, String query) {
-		String found = best(names(city, "piazza"), query);
+		String found = best(city, names(city, "piazza"), query);
 		if (found == null) {
 			return null;
 		}
@@ -330,7 +319,7 @@ public final class CityPlaces {
 
 	/** A neighbourhood, hamlet or town of the map (OSM place nodes). */
 	public static Target quarter(CityRepository.Loaded city, String query) {
-		String found = best(names(city, "quartiere"), query);
+		String found = best(city, names(city, "quartiere"), query);
 		if (found == null) {
 			return null;
 		}

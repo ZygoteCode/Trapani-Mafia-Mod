@@ -184,6 +184,7 @@ def foglio_rosa():
         return paint
     t.box("pagina_sinistra", (3, 0, 3), (5, 0.3, 10), page(True), turn=(0, 0, 4, (8, 0, 8)))
     t.box("pagina_destra", (8, 0, 3), (5, 0.3, 10), page(False), turn=(0, 0, -4, (8, 0, 8)))
+    t.box("marca", (10.6, 0.05, 10.2), (1.6, 0.18, 1.9), plain("#4C7FB4"), turn=(0, 0, -4, (8, 0, 8)))  # the duty stamp
     return t
 
 
@@ -203,6 +204,8 @@ def patente_guida():
             return hexc("#965E78")
         return shade(hexc("#ECB0C4"), 1.0 if (i * 3 + j) % 5 else 1.05)
     t.box("tessera", (4, 0, 5), (8.5, 0.4, 5.4), card)
+    t.box("ologramma", (10.7, 0.38, 8.4), (1.3, 0.08, 1.3), plain("#BFD8D2"))
+    t.box("banda", (4.4, -0.06, 5.5), (7.7, 0.06, 1.2), plain("#3A3A42"))  # the dark band on the back
     return t
 
 
@@ -228,6 +231,7 @@ def constatazione_amichevole():
         return shade(hexc("#F2F2EC"), 1.0 if (i + j) % 3 else 0.98)
     t.box("foglio", (3.5, 0, 2.5), (9, 0.3, 11), sheet)
     t.box("angolo", (11.3, 0.3, 12.3), (1.2, 0.3, 1.2), plain("#E4E4DE"), turn=(0, 0, -25, (11.3, 0.3, 12.9)))
+    t.box("copia", (3.9, -0.16, 2.9), (9, 0.16, 11), plain("#DDE6F2"))  # the second sheet, the copy for the other driver
     return t
 
 
@@ -282,6 +286,9 @@ def cartolina_liberty():
             return hexc("#9A9688") if j % 2 and i > w * 0.55 and 0 < j < h - 1 else hexc("#F4F1E6")
         return hexc("#E4E0D2")
     t.box("cartoncino", (2.5, 0, 4.5), (11, 0.25, 7), face)
+    # the stamp in its corner on the back, and a corner bent by the pocket it was in
+    t.box("francobollo", (11.2, -0.08, 5), (1.7, 0.1, 2.1), lambda side, i, j, w, h: hexc("#F4F1E6") if i in (0, w - 1) or j in (0, h - 1) else hexc("#B5442E"))
+    t.box("angolo", (2.5, 0.2, 10.2), (1.3, 0.35, 1.3), lambda side, i, j, w, h: hexc("#EDE8DA"))
     return t
 
 

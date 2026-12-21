@@ -12,14 +12,16 @@ public final class CityEnums {
 		GENERIC, RESIDENTIAL, HOUSE, APARTMENTS, TERRACE, COMMERCIAL, RETAIL, OFFICE, INDUSTRIAL, WAREHOUSE,
 		CHURCH, CHAPEL, CATHEDRAL, MONASTERY, SCHOOL, UNIVERSITY, HOSPITAL, PUBLIC, GOVERNMENT, CIVIC,
 		HOTEL, GARAGE, SHED, ROOF, RUINS, CONSTRUCTION, TOWER, FORTIFICATION, TRAIN_STATION, TRANSPORTATION,
-		SPORTS, KIOSK, FARM, GREENHOUSE, SERVICE, CASTLE, STADIUM;
+		SPORTS, KIOSK, FARM, GREENHOUSE, SERVICE, CASTLE, STADIUM,
+		/** A round tank of steel or of concrete: the wine of a winery, the grain of a farm. */
+		SILO;
 
 		public boolean isReligious() {
 			return this == CHURCH || this == CHAPEL || this == CATHEDRAL || this == MONASTERY;
 		}
 
 		public boolean isLowStructure() {
-			return this == GARAGE || this == SHED || this == ROOF || this == KIOSK || this == GREENHOUSE || this == RUINS;
+			return this == GARAGE || this == SHED || this == ROOF || this == KIOSK || this == GREENHOUSE || this == RUINS || this == SILO;
 		}
 	}
 
@@ -92,13 +94,22 @@ public final class CityEnums {
 	public enum AreaKind {
 		// Background land use first (lowest priority), water and paved public spaces last (highest).
 		RESIDENTIAL, COMMERCIAL, RETAIL, INDUSTRIAL, RAILWAY, MILITARY, CONSTRUCTION, BROWNFIELD,
-		FARMLAND, VINEYARD, ORCHARD, MEADOW, GRASS, SCRUB, FOREST, WETLAND, BARE_ROCK, SAND, BEACH,
+		/** A quarry, a field of solar panels. */
+		QUARRY,
+		FARMLAND, VINEYARD, ORCHARD, OLIVE_GROVE, CITRUS_GROVE, SOLAR, MEADOW, GRASS, SCRUB, FOREST, WETLAND, BARE_ROCK, SAND, BEACH,
 		CEMETERY, PARK, GARDEN, PLAYGROUND, PITCH, PARKING, HARBOUR, PEDESTRIAN, PIER, BREAKWATER,
+		/** A swimming pool; a tank of water for the fields, the gebbia. */
+		POOL, TANK,
 		SALT_POND, WATER;
 
 		/** Higher wins when areas overlap. */
 		public int priority() {
 			return ordinal();
+		}
+
+		/** What is grown in rows. */
+		public boolean grove() {
+			return this == VINEYARD || this == ORCHARD || this == OLIVE_GROVE || this == CITRUS_GROVE;
 		}
 	}
 
@@ -125,7 +136,9 @@ public final class CityEnums {
 	}
 
 	public enum BarrierKind {
-		CITY_WALL, WALL, RETAINING_WALL, FENCE, HEDGE
+		CITY_WALL, WALL, RETAINING_WALL, FENCE, HEDGE,
+		/** The low wall of stones without mortar between two fields; the bed of a stream, dry for most of the year. */
+		DRY_WALL, STREAM
 	}
 
 	/**

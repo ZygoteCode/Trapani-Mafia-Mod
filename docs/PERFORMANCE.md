@@ -39,6 +39,10 @@ La misura è più alta di quella del gioco: nelle prove mancano i tag dei blocch
 - Le case usate da poco restano in memoria, 1.200 al massimo, circa 90 KB l'una nel centro storico: quelle che nessuno chiede più se ne vanno per prime.
 - La roccia sotto terra si scrive a sezioni intere: a Erice sono settecento blocchi per colonna.
 
+## I riquadri della provincia (v0.11.0, 21 dicembre 2026)
+
+`RiquadriTempiTest`, chunk nel centro di ventitré paesi: in media 4,7 ms, il più lento 9,9. Il primo chunk di un riquadro costa di più, perché calcola i piani di tutto il riquadro (parcheggi, spiagge, cartelli): da 5 ms a 1,7 s, una volta sola e su un filo di lavoro. La prima misura aveva trovato 41 secondi a Campobello: la spiaggia di Tre Fontane, lunga cinque chilometri, si calcolava su un rettangolo quasi tutto di mare; ora si calcola a pezzi, con lo stesso risultato cella per cella. Memoria: 4-22 MB per riquadro con i suoi piani.
+
 ## La città che vive (v0.11.0)
 
 Misurato senza il gioco il 15 dicembre 2026:

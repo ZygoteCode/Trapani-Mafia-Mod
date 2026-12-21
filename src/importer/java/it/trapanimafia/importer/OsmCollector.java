@@ -162,6 +162,72 @@ final class OsmCollector implements PbfReader.Handler {
 		return out;
 	}
 
+	/** The part of another collector that touches a box: the same nodes, fewer ways and relations. */
+	private OsmCollector(OsmCollector all, double minLat, double minLon, double maxLat, double maxLon) {
+		this.minLatE7 = (int) Math.round(minLat * 1e7);
+		this.maxLatE7 = (int) Math.round(maxLat * 1e7);
+		this.minLonE7 = (int) Math.round(minLon * 1e7);
+		this.maxLonE7 = (int) Math.round(maxLon * 1e7);
+		replicationTimestamp = all.replicationTimestamp;
+		writingProgram = all.writingProgram;
+		nodeKeys = all.nodeKeys;
+		nodeSlots = all.nodeSlots;
+		nodeMask = all.nodeMask;
+		nodeCount = all.nodeCount;
+		lat = all.lat;
+		lon = all.lon;
+		for (OsmElement e : all.taggedNodes) {
+			if (e.latE7 >= minLatE7 && e.latE7 <= maxLatE7 && e.lonE7 >= minLonE7 && e.lonE7 <= maxLonE7) {
+				taggedNodes.add(e);
+			}
+		}
+		for (OsmElement w : all.ways.values()) {
+			int[] b = all.box(w);
+			if (b[0] <= maxLatE7 && b[1] >= minLatE7 && b[2] <= maxLonE7 && b[3] >= minLonE7) {
+				ways.put(w.id, w);
+			}
+		}
+		for (OsmElement r : all.relations) {
+			boolean near = false;
+			for (int i = 0; i < r.refs.length && !near; i++) {
+				near = r.memberTypes[i] == 1 && ways.containsKey(r.refs[i]);
+			}
+			if (near) {
+				relations.add(r);
+				// a polygon needs all its pieces, also those that are elsewhere
+				for (int i = 0; i < r.refs.length; i++) {
+					OsmElement w = r.memberTypes[i] == 1 && !"administrative".equals(r.tag("boundary")) ? all.ways.get(r.refs[i]) : null;
+					if (w != null) {
+						ways.putIfAbsent(w.id, w);
+					}
+				}
+			}
+		}
+	}
+
+	OsmCollector within(double minLat, double minLon, double maxLat, double maxLon) {
+		return new OsmCollector(this, minLat, minLon, maxLat, maxLon);
+	}
+
+	private final Map<Long, int[]> boxes = new java.util.concurrent.ConcurrentHashMap<>();
+
+	/** Where a way is: {south, north, west, east}, worked out once. */
+	private int[] box(OsmElement w) {
+		return boxes.computeIfAbsent(w.id, k -> {
+			int[] b = {Integer.MAX_VALUE, Integer.MIN_VALUE, Integer.MAX_VALUE, Integer.MIN_VALUE};
+			for (long ref : w.refs) {
+				int s = slot(ref);
+				if (s >= 0) {
+					b[0] = Math.min(b[0], lat[s]);
+					b[1] = Math.max(b[1], lat[s]);
+					b[2] = Math.min(b[2], lon[s]);
+					b[3] = Math.max(b[3], lon[s]);
+				}
+			}
+			return b;
+		});
+	}
+
 	// ------------------------------------------------------------ node storage
 
 	int nodeCount() {

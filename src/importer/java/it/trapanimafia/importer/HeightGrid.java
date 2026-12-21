@@ -28,6 +28,12 @@ final class HeightGrid {
 		this.layers = layers;
 	}
 
+	/** A grid with the heights of the technical map only, a byte a block: quarters of a metre plus one, 0 where there is nothing (a square of the province). */
+	static HeightGrid drawn(int minX, int minZ, int cols, int rows, byte[] eaves) {
+		int side = Math.max(cols, rows);
+		return new HeightGrid(minX, minZ, cols, rows, side, new byte[][][] {{null}, {eaves}});
+	}
+
 	/** The grid, or null when the file has not been built: the importer then estimates every height as before. */
 	static HeightGrid read(Path file) throws IOException {
 		if (file == null || !Files.isRegularFile(file)) {

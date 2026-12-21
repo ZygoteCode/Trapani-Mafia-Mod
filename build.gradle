@@ -218,6 +218,17 @@ tasks.register('importBus', JavaExec) {
 		file('src/features/world/main/resources/data/trapani_mafia/autobus/linee.json').absolutePath, file('city-data/atm/corriere.json').absolutePath]
 }
 
+// ./gradlew importRiquadri [-Priquadri="-1_3,0_3"]  -> the rest of the province in squares of eight kilometres (phase 20 [PV-2])
+tasks.register('importRiquadri', JavaExec) {
+	group = 'trapani'
+	description = "Costruisce i dati dei riquadri della provincia: strade, case, campi e coste di OpenStreetMap, case riconosciute da Microsoft."
+	classpath = sourceSets.importer.runtimeClasspath
+	mainClass = 'it.trapanimafia.importer.RiquadriImporter'
+	maxHeapSize = '10g'
+	args = [file('city-data/osm/isole-latest.osm.pbf').absolutePath, file('src/features/core/main/resources/data/trapani_mafia/comuni').absolutePath, file('city-data/microsoft-edifici').absolutePath,
+		file('src/features/world/main/resources/data/trapani_mafia/provincia').absolutePath, file('city-data/sitr-2000/riquadri').absolutePath, file('city-data/ctr-10000/riquadri').absolutePath, (findProperty('riquadri') ?: '').toString()]
+}
+
 // ./gradlew importCity  -> regenerates the city data from the Geofabrik extract (see docs/CITY_DATA_SOURCES.md)
 tasks.register('importCity', JavaExec) {
 	group = 'trapani'

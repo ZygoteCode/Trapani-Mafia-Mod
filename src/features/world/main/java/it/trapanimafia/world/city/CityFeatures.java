@@ -32,6 +32,8 @@ public final class CityFeatures {
 						   int flags, java.util.List<Lot> lots, Epoch epoch) {
 		/** The references from here on are units of the 1:2000 technical map of the Region, and from the second outlines recognised by Microsoft. */
 		public static final long MAP_REF = 1_000_000_000_000_000L, RECOGNISED_REF = 2_000_000_000_000_000L;
+		/** From here on the houses of the country, from the technical map 1:10.000. */
+		public static final long DRAWN_REF = 3_000_000_000_000_000L;
 
 		/** A building of the data made before the epochs (format 4): the old town or the new one. */
 		public Building(long osmRef, BuildingKind kind, Polygon2 shape, int height, int levels, RoofShape roof, HeightSource heightSource,

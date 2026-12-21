@@ -80,6 +80,8 @@ final class MapHouses {
 	final Map<Integer, List<Door>> doors = new HashMap<>();
 	int added, merged, alreadyMapped, onRoads, inWater, recognised, notThere;
 	private final HeightGrid heights;
+	/** The heights of the technical map, when there is no survey; null otherwise. */
+	HeightGrid drawn;
 	/** The outlines already in the data, by cells of {@link #CELL} blocks: what a recognised outline must not cover. */
 	private final Map<Long, List<Polygon2>> outlines = new HashMap<>();
 
@@ -166,6 +168,19 @@ final class MapHouses {
 			cells(b.shape(), (x, z) -> set(built, x, z));
 		}
 		List<Unit> units = read(map);
+		if (heights == null) { // a square of the province: the heights of the map are all there is, for the houses OSM has too
+			byte[] eaves = new byte[cols * rows];
+			for (Unit u : units) {
+				int v = Math.clamp((int) Math.round(u.height * 4) + 1, 1, 255);
+				cells(u.shape, (x, z) -> {
+					if (x >= minX && z >= minZ && x < minX + cols && z < minZ + rows) {
+						int i = (z - minZ) * cols + x - minX;
+						eaves[i] = (byte) Math.max(eaves[i] & 0xFF, v);
+					}
+				});
+			}
+			drawn = HeightGrid.drawn(minX, minZ, cols, rows, eaves);
+		}
 		units.removeIf(u -> !free(u));
 		// the great ones first: where two units overlap the house wins over its canopy
 		units.sort(Comparator.comparingInt((Unit u) -> -u.cells.size()).thenComparingLong(u -> u.ref));
@@ -221,25 +236,56 @@ final class MapHouses {
 
 	/** The houses of Microsoft's outlines, after all the others. */
 	void recognise(List<Building> all, Path footprints, java.util.function.BiPredicate<Double, Double> comune) throws IOException {
-		for (Building b : all) {
-			index(b.shape());
-		}
-		List<Unit> units = new ArrayList<>();
 		try (java.io.BufferedReader in = new java.io.BufferedReader(new java.io.InputStreamReader(
 				new java.util.zip.GZIPInputStream(Files.newInputStream(footprints)), java.nio.charset.StandardCharsets.UTF_8))) {
-			for (String line; (line = in.readLine()) != null; ) {
-				Unit u = footprint(new JsonReader(new java.io.StringReader(line)));
-				if (u != null) {
-					units.add(u);
-				}
+			recognise(all, in.lines().toList(), comune);
+		}
+	}
+
+	/** The same from the outlines themselves, one a line. */
+	void recognise(List<Building> all, List<String> footprints, java.util.function.BiPredicate<Double, Double> comune) throws IOException {
+		List<Unit> units = new ArrayList<>();
+		for (String line : footprints) {
+			Unit u = footprint(new JsonReader(new java.io.StringReader(line)));
+			if (u != null) {
+				units.add(u);
 			}
 		}
 		units.removeIf(u -> !free(u) || u.cells.size() < RECOGNISED || inGraveyard(u) || !standing(u));
+		recognised += take(all, units, RECOGNISED, comune);
+	}
+
+	/** The houses of the country as the map 1:10.000 draws them (a square of the province), with what each of them is: before the outlines recognised on a picture. */
+	void draw(List<Building> all, List<Campagna.Outline> outlines) {
+		List<Unit> units = new ArrayList<>();
+		for (Campagna.Outline o : outlines) {
+			Polygon2 p = o.shape();
+			if (p.minX / 10 < minX + 2 || p.minZ / 10 < minZ + 2 || p.maxX / 10 > minX + cols - 3 || p.maxZ / 10 > minZ + rows - 3) {
+				continue;
+			}
+			double[] c = p.centroid();
+			units.add(new Unit(Building.DRAWN_REF + (Math.round(c[0] / 5) + 200_000) * 1_000_000 + Math.round(c[1] / 5) + 200_000, o.code(), 0, p));
+		}
+		units.removeIf(u -> !free(u) || u.cells.size() < SHED || inGraveyard(u));
+		drawnHouses = take(all, units, SHED, (x, z) -> true);
+	}
+
+	int drawnHouses;
+	/** How many of the buildings are in {@link #outlines} already. */
+	private int indexed;
+
+	/** Puts the units that are still free among the buildings, the great ones first, and finds them a door. @return how many */
+	private int take(List<Building> all, List<Unit> units, int least, java.util.function.BiPredicate<Double, Double> comune) {
+		int taken = 0;
+		waiting.clear();
+		for (; indexed < all.size(); indexed++) {
+			index(all.get(indexed).shape());
+		}
 		units.sort(Comparator.comparingInt((Unit u) -> -u.cells.size()).thenComparingLong(u -> u.ref));
 		for (Unit u : units) {
 			int before = u.cells.size();
 			u.cells.removeIf(c -> get(built, c[0], c[1]));
-			if (u.cells.size() < RECOGNISED) {
+			if (u.cells.size() < least) {
 				continue;
 			}
 			if (u.cells.size() < before) {
@@ -251,7 +297,7 @@ final class MapHouses {
 				u.cells.clear();
 				cells(rest, (x, z) -> u.cells.add(new int[] {x, z}));
 				u.cells.removeIf(c -> get(built, c[0], c[1]));
-				if (u.cells.size() < RECOGNISED) {
+				if (u.cells.size() < least) {
 					continue;
 				}
 			}
@@ -259,10 +305,19 @@ final class MapHouses {
 				set(built, c[0], c[1]);
 			}
 			index(u.shape);
+			indexed++;
 			u.gone = false;
-			recognised++;
+			taken++;
 			double[] c = u.shape.centroid();
-			all.add(new Building(u.ref, u.cells.size() < SMALL + 10 ? BuildingKind.SHED : BuildingKind.GENERIC, u.shape, 7, 2, RoofShape.FLAT,
+			BuildingKind kind = drawn(u);
+			int high = switch (kind) {
+				case RUINS -> 3;
+				case ROOF, GREENHOUSE, SHED -> 4;
+				case FARM -> 5;
+				case SILO, CHURCH -> 9;
+				default -> 7;
+			};
+			all.add(new Building(u.ref, kind, u.shape, high, high < 7 ? 1 : 2, RoofShape.FLAT,
 					HeightSource.ESTIMATED, -1, -1, -1, Landmark.NONE, comune.test(c[0], c[1]) ? CityEnums.FLAG_IN_COMUNE : 0, List.of()));
 			waiting.put(all.size() - 1, u);
 		}
@@ -276,6 +331,25 @@ final class MapHouses {
 				}
 			}
 		}
+		return taken;
+	}
+
+	/** What an outline without a height is: by the code of the map 1:10.000, by its size when it was recognised on a picture. */
+	private static BuildingKind drawn(Unit u) {
+		int area = u.cells.size();
+		return switch (u.code) {
+			case "B002" -> area < 90 ? BuildingKind.SHED : BuildingKind.INDUSTRIAL;
+			case "B003" -> area >= 60 ? BuildingKind.CHURCH : BuildingKind.CHAPEL;
+			case "B004" -> area < 40 ? BuildingKind.SHED : BuildingKind.CONSTRUCTION;
+			case "B005" -> BuildingKind.RUINS;
+			case "B006" -> BuildingKind.SHED;
+			case "B007" -> BuildingKind.ROOF;
+			case "B009" -> BuildingKind.SERVICE;
+			case "B010" -> BuildingKind.GREENHOUSE;
+			case "B011" -> BuildingKind.FARM;
+			case "B021" -> area < 180 ? BuildingKind.SILO : BuildingKind.SERVICE;
+			default -> area < SMALL + 10 ? BuildingKind.SHED : BuildingKind.GENERIC;
+		};
 	}
 
 	private final Map<Integer, Unit> waiting = new java.util.TreeMap<>();
@@ -392,8 +466,11 @@ final class MapHouses {
 		return switch (u.code) {
 			case "B002" -> BuildingKind.INDUSTRIAL;
 			case "B003" -> area >= 60 ? BuildingKind.CHURCH : BuildingKind.CHAPEL;
-			case "B006", "B011" -> BuildingKind.SHED;
-			case "B009", "B021" -> BuildingKind.SERVICE;
+			case "B006" -> BuildingKind.SHED;
+			case "B009" -> BuildingKind.SERVICE;
+			case "B010" -> BuildingKind.GREENHOUSE;
+			case "B011" -> BuildingKind.FARM;
+			case "B021" -> area < 180 ? BuildingKind.SILO : BuildingKind.SERVICE;
 			default -> area < SMALL || u.height < 2.6 ? BuildingKind.SHED : u.height >= 9.5 && area >= 140 ? BuildingKind.APARTMENTS
 					: u.height < 9.5 && area < 220 ? BuildingKind.HOUSE : BuildingKind.RESIDENTIAL;
 		};
@@ -584,7 +661,8 @@ final class MapHouses {
 	/** The units of the file that can be houses, inside the region, in decimetres of the grid. */
 	private List<Unit> read(Path map) throws IOException {
 		List<Unit> out = new ArrayList<>();
-		try (JsonReader in = new JsonReader(Files.newBufferedReader(map))) {
+		java.io.InputStream raw = Files.newInputStream(map);
+		try (JsonReader in = new JsonReader(new java.io.InputStreamReader(map.toString().endsWith(".gz") ? new java.util.zip.GZIPInputStream(raw) : raw, java.nio.charset.StandardCharsets.UTF_8))) {
 			in.beginArray();
 			while (in.hasNext()) {
 				Unit u = unit(in);

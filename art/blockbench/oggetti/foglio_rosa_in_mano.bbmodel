@@ -17,7 +17,7 @@
 	},
 	"elements": [
 		{
-			"uuid": "a910e38a-10c0-4455-8652-a085fa28068e",
+			"uuid": "0bbb4439-e877-4521-a4b6-9bdc8084a79f",
 			"name": "pagina_sinistra",
 			"origin": [
 				8,
@@ -105,7 +105,7 @@
 			"autouv": 0
 		},
 		{
-			"uuid": "fbd20da4-76c7-4101-af33-3401ff45acb4",
+			"uuid": "745949f2-27c3-43a0-b96f-05a247d984c5",
 			"name": "pagina_destra",
 			"origin": [
 				8,
@@ -191,18 +191,107 @@
 			"render_order": "default",
 			"allow_mirror_modeling": true,
 			"autouv": 0
+		},
+		{
+			"uuid": "6fe42b07-7c98-4b1e-ab8d-2a39ba6c2eb1",
+			"name": "marca",
+			"origin": [
+				8,
+				0,
+				8
+			],
+			"rotation": [
+				0,
+				0,
+				-4
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				10.6,
+				0.05,
+				10.2
+			],
+			"to": [
+				12.2,
+				0.23,
+				12.1
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						60,
+						0,
+						61.6,
+						0.18
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						11,
+						1.9,
+						11.18
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						62,
+						0,
+						63.6,
+						0.18
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						2,
+						11,
+						3.9,
+						11.18
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						12,
+						1.6,
+						13.9
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						2,
+						12,
+						3.6,
+						13.9
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
 		}
 	],
 	"groups": [],
 	"outliner": [
-		"a910e38a-10c0-4455-8652-a085fa28068e",
-		"fbd20da4-76c7-4101-af33-3401ff45acb4"
+		"0bbb4439-e877-4521-a4b6-9bdc8084a79f",
+		"745949f2-27c3-43a0-b96f-05a247d984c5",
+		"6fe42b07-7c98-4b1e-ab8d-2a39ba6c2eb1"
 	],
 	"textures": [
 		{
-			"uuid": "2adf8028-8528-4733-9fa3-444805818fb6",
+			"uuid": "1cdadc8e-6f16-4346-af5d-31ccd18f8d73",
 			"name": "foglio_rosa_in_mano.png",
-			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACxklEQVR4nO2WP2sUQRjGn9mZ3T1DsLCxsEsn2AhRMfFijCmSSzohjZ1NaouAn0KwEMTa0sbCIIakuAS1jFgefoOIiLn9N7uz8rx3OfAT6ML7O469vZmdmfff8645efWmTVwMY4DQtjAwKH0Fay1sFCHi1xjUTQO0Laq6RhLHqJsaNrLwdQ1n7WQckDHC8chEskbpvVy5ZuU90iRBCAGxc3LvnENd12hCA56Fh/Hey1pcn/ObpkEdAsx0Dz7fhIC2bWV/Y4ycNStyORf/47O9JEVWFnImzlnefcwlZrgbCws4+PARc2kPoQ24v76Gr6MR0pkhDfKqwrMvDntXv8vhuPnGYAOno5Esyg15EB5s8cnOXxv877jzLMNge4CiLFGHBuM8k8jQu772MCbC/NwcrDN4fnYdJrJ4++gKsjyXzGD0iqpCV3FMr/33+5J6jOad/pI4gL+ZRows0+/dzjUcHRwithbDowabg01JOWbIpTSV+fx0DVdWFba2t3A+HiNNU6lFGsX6ZUmwdln3NJApzqjT8HHOWqM+RMjLcuawruF6aYpxlotA0RmMPg1n5ClkfhpXOmVppQ/e2KlzaDgdwmc5hyLWNRyV8uXpNxE2CtzTxZsiaowunSBdIIpk/PPwRDoFy6D/YFUifqHgkjVRhK7hekkiQrfbn8frk9+ztCc0FlMxpBDevrcEayOEJsAzO9gCnZu0zGmL6xqOCV5VBdL4sogdWsiV0ZR+L304RVYU+DQ8lvHEOSyvrogz2K8v6p9i2DXc5MXF4MXhD4kiDadBTOmJDjSTTACwtv5Q/uOLEiPfS3qo/FQ3QpAXnq7hzn79xN7dWwihhXMWeVFMRM2wxdVo0Yq4FVWJNE4kzeM4FsGkIy6yheVAQVQURVEURVEURVEURVEURVEURVEURVEURVEURVEURVEURVEURVEURVHw7/gDHmFb57lmibQAAAAASUVORK5CYII=",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAC8klEQVR4nO2WPWsUURSG3/sxM+sSUthY2KUTbISoGE2MMUWySSfkB9iIpUXAzspWsBDE2tJGRBFDUsSgdka0Wyy0ThAxO99zR96zm/wBq8HzLMvs7J25cz7fM2bv6fM29hGMAULbwsCgqEo45+CsheXXGNRNA7QtyrpGHEWomxrOOlR1De/ceB2QNcJ1a6zsUVSVHLlnWVVI4hghBETey7n3HnVdowkNaAuNqapK9uL+vL5pGtQhwEyewfubENC2rTzfGCO2pnkmdvE/3tuLE6RFLjbxmoc/+7A+QpWP4OMe/PmZGWy9fYd+0kNoA64vL+HLcIjkxJEGWVni/iePzTPfxTg+fGWwgv3hUDblA2kIDZu9vUEbO4M/SlMM1gfIiwJ1aDDKUskMo1vVFYyxmOr34bzBo4NzMNbhxa3TSLNMKoPZy8sSXcWzvN68fiOlx2xenp+TAPA3y4iZZfm93DiLna1tRM5hd6fB6mBVSo4VcipJ5Hp+uoYvyhJr62s4Go2QJIn0Ip1i/7Il2LvsezrIEmfW6fgoY69RHyyyojgJWNfwvSTBKM1EoBgMZp+OM/MUsmqSVwZlbmEePHGT4NBxBoT38hqKWNfwVMon+19F2Chw92YviKgxuwyCTAFrZf3j7p5MCrbB/I1FyfixgkvVWIuu4XtxLEJ3Z34Kz/b+nJQ9obOYiCGF8NK1OThnEZqAitXBEej9eGRORlzX8CzwssyRRNMidmghR2ZT5r3M4QRpnuPD7ntZj73H1cUFCQbn9XH/Uwy7hh+/uBg83j6ULNJxOsSSHutAM64EAEvLN+U/vigx8724h7Ka6EYI8sLTNfzB71/YvHIRIbTw3iHL87GoGY64Gi1aEbe8LJBEsZR5FEUimAzEcbWwHSiIXcPf/VwAbQZjPYy1ePVgtXte/AM+6U+jqXIc/vgG62P8b1j2tGTfedECRVEURVEURVEURVEURVEURVEURVEURVEURVEURVEURVEURVEURUGn+QusCW3ijbQyvAAAAABJRU5ErkJggg==",
 			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/foglio_rosa_in_mano.png",
 			"width": 64,
 			"height": 64,

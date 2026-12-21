@@ -1,6 +1,7 @@
 package it.trapanimafia.world.signals;
 
 import it.trapanimafia.world.CityIndex;
+import it.trapanimafia.world.Derivato;
 import it.trapanimafia.world.city.CityData;
 import it.trapanimafia.world.city.CityEnums.AreaKind;
 import it.trapanimafia.world.city.CityFeatures.Area;
@@ -34,33 +35,28 @@ public final class Parcheggi {
 	public record Lot(int area, List<Stall> stalls, int x0, int z0, int x1, int z1) {
 	}
 
-	private static volatile CityData cachedFor;
-	private static volatile List<Lot> cached = List.of();
+	private static final Derivato<List<Lot>> KEPT = new Derivato<>(Parcheggi::plan);
 
 	private Parcheggi() {
 	}
 
 	public static List<Lot> of(CityData data, CityIndex index) {
-		if (cachedFor != data) {
-			synchronized (Parcheggi.class) {
-				if (cachedFor != data) {
-					List<Lot> out = new ArrayList<>();
-					for (int a = 0; a < data.areas().size(); a++) {
-						Area area = data.areas().get(a);
-						// where the buses stand there are no cars
-						if (area.kind() == AreaKind.PARKING && area.shape().areaSquareMetres() >= SMALLEST && !area.shape().contains(Linee.BAYS[1][0] * 10, Linee.BAYS[1][1] * 10)) {
-							Lot lot = lot(data, index, a);
-							if (!lot.stalls.isEmpty()) {
-								out.add(lot);
-							}
-						}
-					}
-					cached = List.copyOf(out);
-					cachedFor = data;
+		return KEPT.of(data, index);
+	}
+
+	private static List<Lot> plan(CityData data, CityIndex index) {
+		List<Lot> out = new ArrayList<>();
+		for (int a = 0; a < data.areas().size(); a++) {
+			Area area = data.areas().get(a);
+			// where the buses stand there are no cars
+			if (area.kind() == AreaKind.PARKING && area.shape().areaSquareMetres() >= SMALLEST && !area.shape().contains(Linee.BAYS[1][0] * 10, Linee.BAYS[1][1] * 10)) {
+				Lot lot = lot(data, index, a);
+				if (!lot.stalls.isEmpty()) {
+					out.add(lot);
 				}
 			}
 		}
-		return cached;
+		return List.copyOf(out);
 	}
 
 	/** The car parks that touch a rectangle. */

@@ -1,6 +1,7 @@
 package it.trapanimafia.world.signals;
 
 import it.trapanimafia.world.CityIndex;
+import it.trapanimafia.world.Derivato;
 import it.trapanimafia.world.city.CityData;
 import it.trapanimafia.world.city.CityEnums.PoiKind;
 import it.trapanimafia.world.city.CityFeatures.Building;
@@ -38,31 +39,19 @@ public final class BusStops {
 		}
 	}
 
-	private static volatile CityData cachedFor;
-	private static volatile List<Stop> cached = List.of();
-	private static volatile List<Zone> zones = List.of();
+	private static final Derivato<List<Stop>> KEPT = new Derivato<>((data, index) -> List.copyOf(plan(data, index)));
+	private static final Derivato<List<Zone>> ZONES = new Derivato<>((data, index) -> of(data, index).stream().map(s -> zone(data, index, s)).filter(java.util.Objects::nonNull).toList());
 
 	private BusStops() {
 	}
 
 	public static List<Stop> of(CityData data, CityIndex index) {
-		if (cachedFor != data) {
-			synchronized (BusStops.class) {
-				if (cachedFor != data) {
-					List<Stop> plan = List.copyOf(plan(data, index));
-					zones = plan.stream().map(s -> zone(data, index, s)).filter(java.util.Objects::nonNull).toList();
-					cached = plan;
-					cachedFor = data;
-				}
-			}
-		}
-		return cached;
+		return KEPT.of(data, index);
 	}
 
 	/** Where the buses stop along the streets, a stretch for each pole that has one. */
 	public static List<Zone> zones(CityData data, CityIndex index) {
-		of(data, index);
-		return zones;
+		return ZONES.of(data, index);
 	}
 
 	private static Zone zone(CityData data, CityIndex index, Stop s) {

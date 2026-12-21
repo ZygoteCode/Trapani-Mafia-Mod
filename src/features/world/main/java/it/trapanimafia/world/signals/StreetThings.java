@@ -2,6 +2,7 @@ package it.trapanimafia.world.signals;
 
 import it.trapanimafia.world.CityIndex;
 import it.trapanimafia.world.CityTerrain;
+import it.trapanimafia.world.Derivato;
 import it.trapanimafia.world.StreetLevels;
 import it.trapanimafia.world.city.CityData;
 import it.trapanimafia.world.city.CityEnums;
@@ -46,10 +47,10 @@ public final class StreetThings {
 	public record Thing(String piece, int x, int y, int z, int way, String state, List<String> words, int part) {
 	}
 
-	private record Known(CityData data, List<Thing> all, Map<Long, List<Thing>> chunks) {
+	private record Known(List<Thing> all, Map<Long, List<Thing>> chunks) {
 	}
 
-	private static volatile Known known;
+	private static final Derivato<Known> KEPT = new Derivato<>(StreetThings::work);
 
 	private final CityData data;
 	private final CityIndex index;
@@ -64,28 +65,23 @@ public final class StreetThings {
 	}
 
 	private static Known known(CityData data, CityIndex index) {
-		Known k = known;
-		if (k == null || k.data != data) {
-			synchronized (StreetThings.class) {
-				k = known;
-				if (k == null || k.data != data) {
-					List<Thing> all = plan(data, index);
-					Map<Long, List<Thing>> chunks = new HashMap<>();
-					for (Thing t : all) {
-						// a big piece may reach into the chunk beside
-						Set<Long> keys = new HashSet<>();
-						for (int dx = -3; dx <= 3; dx += 3) {
-							for (int dz = -3; dz <= 3; dz += 3) {
-								keys.add(key(t.x + dx >> 4, t.z + dz >> 4));
-							}
-						}
-						keys.forEach(c -> chunks.computeIfAbsent(c, n -> new ArrayList<>()).add(t));
-					}
-					known = k = new Known(data, all, chunks);
+		return KEPT.of(data, index);
+	}
+
+	private static Known work(CityData data, CityIndex index) {
+		List<Thing> all = plan(data, index);
+		Map<Long, List<Thing>> chunks = new HashMap<>();
+		for (Thing t : all) {
+			// a big piece may reach into the chunk beside
+			Set<Long> keys = new HashSet<>();
+			for (int dx = -3; dx <= 3; dx += 3) {
+				for (int dz = -3; dz <= 3; dz += 3) {
+					keys.add(key(t.x + dx >> 4, t.z + dz >> 4));
 				}
 			}
+			keys.forEach(c -> chunks.computeIfAbsent(c, n -> new ArrayList<>()).add(t));
 		}
-		return k;
+		return new Known(all, chunks);
 	}
 
 	/** Everything there is in the city. */
@@ -109,6 +105,9 @@ public final class StreetThings {
 			s.fixture(f);
 		}
 		s.borders();
+		if (!data.city()) {
+			s.gates();
+		}
 		s.levelCrossings();
 		s.playgrounds();
 		s.oneWays();
@@ -459,6 +458,93 @@ public final class StreetThings {
 						add("cartello_citta", two[0], 1, two[1], at[2], "", words, 4);
 					}
 				}
+			}
+		}
+	}
+
+	/** From how closely the houses stand one is in the town; how little is built on where the country still is. */
+	private static final double WITHIN = 0.10, WITHOUT = 0.055;
+	/** How far from the middle of a town its gates are looked for, and how far one from the other, in blocks; how many it has at most. */
+	private static final int REACH = 3400, APART = 320, GATES = 12;
+
+	/** A gate of a town: where a road comes in, and which way. */
+	public record Porta(String comune, double x, double z, double hx, double hz) {
+	}
+
+	/**
+	 * The gates of the towns of the province (phase 20 [PV-3]): where a road comes out of the fields and in among the houses, the farthest first, never two close to each
+	 * other. From the houses alone: OpenStreetMap has almost none of these signs.
+	 */
+	public static List<Porta> gates(CityData data) {
+		it.trapanimafia.world.gen.Abitato lived = it.trapanimafia.world.gen.Abitato.of(data);
+		List<Porta> out = new ArrayList<>();
+		for (it.trapanimafia.core.provincia.Comuni.Profilo town : it.trapanimafia.core.provincia.Comuni.all()) {
+			it.trapanimafia.core.provincia.Mappa.Confini c = it.trapanimafia.core.provincia.Mappa.get().confini(town.istat());
+			if (c == null || c.x() < data.regionMinX() - REACH || c.x() > data.regionMaxX() + REACH || c.z() < data.regionMinZ() - REACH || c.z() > data.regionMaxZ() + REACH) {
+				continue;
+			}
+			List<Porta> found = new ArrayList<>();
+			for (Road r : data.roads()) {
+				RoadKind k = r.kind();
+				if (k != RoadKind.PRIMARY && k != RoadKind.SECONDARY && k != RoadKind.TERTIARY && k != RoadKind.TRUNK && k != RoadKind.UNCLASSIFIED || r.layer() != 0
+						|| Math.max(r.line().minX / 10 - c.x(), c.x() - r.line().maxX / 10) > REACH || Math.max(r.line().minZ / 10 - c.z(), c.z() - r.line().maxZ / 10) > REACH) {
+					continue;
+				}
+				for (int i = 1; i < r.line().size(); i++) {
+					double ax = r.line().x(i - 1) / 10.0, az = r.line().z(i - 1) / 10.0, bx = r.line().x(i) / 10.0, bz = r.line().z(i) / 10.0, length = Math.hypot(bx - ax, bz - az);
+					for (double at = 0; at < length; at += 10) {
+						double x = ax + (bx - ax) * at / length, z = az + (bz - az) * at / length, hx = (bx - ax) / length, hz = (bz - az) / length;
+						if ((c.x() - x) * hx + (c.z() - z) * hz < 0) {
+							hx = -hx; // the way that goes to the town
+							hz = -hz;
+						}
+						if (lived.at((int) x, (int) z) >= WITHIN && lived.at((int) (x - 10 * hx), (int) (z - 10 * hz)) < WITHIN && Math.hypot(c.x() - x, c.z() - z) < REACH
+								&& mean(lived, x, z, -hx, -hz, 9) < WITHOUT && mean(lived, x, z, hx, hz, 6) >= WITHIN && data.inRegion((int) x, (int) z)
+								&& town.equals(it.trapanimafia.core.provincia.Comuni.at(x, z))) {
+							found.add(new Porta(town.nome(), x, z, hx, hz));
+						}
+					}
+				}
+			}
+			found.sort(java.util.Comparator.comparingDouble(p -> -Math.hypot(p.x - c.x(), p.z - c.z())));
+			List<Porta> kept = new ArrayList<>();
+			for (Porta p : found) {
+				if (kept.size() < GATES && kept.stream().noneMatch(q -> Math.hypot(q.x - p.x, q.z - p.z) < APART)) {
+					kept.add(p);
+				}
+			}
+			out.addAll(kept);
+		}
+		return out;
+	}
+
+	private static double mean(it.trapanimafia.world.gen.Abitato lived, double x, double z, double hx, double hz, int steps) {
+		double sum = 0;
+		for (int k = 1; k <= steps; k++) {
+			sum += lived.at((int) (x + 10 * k * hx), (int) (z + 10 * k * hz));
+		}
+		return sum / steps;
+	}
+
+	/** At each gate the name of the town with how many live there, and a little farther in the limit of fifty. */
+	private void gates() {
+		for (Porta p : gates(data)) {
+			Road r = road(p.x, p.z, 12);
+			int[] at = r == null ? null : right(p.x, p.z, p.hx, p.hz, half(r)), two = at == null ? null : pair(at[0], at[1], way(-p.hx, -p.hz));
+			if (two == null) {
+				continue;
+			}
+			taken.add(key(two[2], two[3]));
+			List<String> words = new ArrayList<>(SignWords.fit(p.comune, 25, 6.4, 0.5));
+			for (it.trapanimafia.core.provincia.Comuni.Profilo town : it.trapanimafia.core.provincia.Comuni.all()) {
+				if (town.nome().equals(p.comune)) {
+					words.add(String.format(java.util.Locale.ITALY, "%,d abitanti", town.abitanti()));
+				}
+			}
+			add("cartello_citta", two[0], 1, two[1], way(-p.hx, -p.hz), "", words, 4);
+			int[] limit = right(p.x + 14 * p.hx, p.z + 14 * p.hz, p.hx, p.hz, half(r));
+			if (limit != null) {
+				add("cartello_limite_50", limit, way(-p.hx, -p.hz));
 			}
 		}
 	}
