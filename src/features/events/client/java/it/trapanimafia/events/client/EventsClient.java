@@ -52,7 +52,8 @@ public final class EventsClient implements ClientModInitializer {
 		it.trapanimafia.phone.client.PhoneApps.registerMarkers(() -> {
 			it.trapanimafia.events.autisti.Autisti.Meta m = meta;
 			return m == null || m.label().isEmpty() ? java.util.List.of()
-					: java.util.List.of(new it.trapanimafia.phone.client.PhoneApps.Marker(m.x(), m.z(), m.colour(), m.label()));
+					: java.util.List.of(new it.trapanimafia.phone.client.PhoneApps.Marker(m.x(), m.z(), m.colour(),
+							m.label().startsWith("trapani_mafia.") ? net.minecraft.network.chat.Component.translatable(m.label()).getString() : m.label()));
 		});
 		// the doors of the round of a player courier, as orange pins on the map of the phone (phase 19 [UL-40])
 		net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(it.trapanimafia.events.corrieri.MestiereCorriere.Segni.TYPE,

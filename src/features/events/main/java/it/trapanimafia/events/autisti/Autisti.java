@@ -61,7 +61,7 @@ public final class Autisti implements DialogueOptions.Provider {
 	static final double AT_STOP = 7, AT_DOOR = 7, STILL = 0.06;
 	static final int AWAY = 2400, NEXT_CALL = 900;
 
-	/** Server -> client: where the shift goes next, a pin on the map; empty when nowhere. */
+	/** Server -> client: where the shift goes next, a pin on the map; its label is the name of a stop or a key, translated by who reads it; empty when nowhere. */
 	public record Meta(int x, int z, String label, int colour) implements CustomPacketPayload {
 		public static final Type<Meta> TYPE = new Type<>(TrapaniIds.id("autisti_meta"));
 		public static final StreamCodec<RegistryFriendlyByteBuf, Meta> CODEC = StreamCodec.of((buf, m) -> {
@@ -237,7 +237,7 @@ public final class Autisti implements DialogueOptions.Provider {
 			m = new Meta(f.x(), f.z(), f.name(), 0xFF1E88E5);
 		} else if (s != null && s.pickup != null) {
 			int[] at = s.aboard ? s.drop : s.pickup;
-			m = new Meta(at[0], at[1], Component.translatable(s.aboard ? "trapani_mafia.autisti.meta.arrivo" : "trapani_mafia.autisti.meta.cliente").getString(), 0xFFF6C21C);
+			m = new Meta(at[0], at[1], s.aboard ? "trapani_mafia.autisti.meta.arrivo" : "trapani_mafia.autisti.meta.cliente", 0xFFF6C21C);
 		}
 		if (ServerPlayNetworking.canSend(p, Meta.TYPE)) {
 			ServerPlayNetworking.send(p, m);
@@ -365,7 +365,7 @@ public final class Autisti implements DialogueOptions.Provider {
 		s.lastZ = v.getZ();
 		if (still && Math.hypot(v.getX() - s.drop[0], v.getZ() - s.drop[1]) <= AT_DOOR + 1) {
 			long fare = TurnoAutista.tassametro(s.metres, 0, TurnoAutista.night(hour) || CityCalendar.holiday(day));
-			EconomyService.earn(p, fare, false, "trapani_mafia.ledger.corsa_taxi", Component.translatable("trapani_mafia.autisti.cliente").getString());
+			EconomyService.earn(p, fare, false, "trapani_mafia.ledger.corsa_taxi", "trapani_mafia.autisti.cliente");
 			s.fares += fare;
 			s.rides++;
 			city.playSound(null, v.getX(), v.getY() + 1, v.getZ(), SoundEvents.IRON_DOOR_OPEN, SoundSource.NEUTRAL, 0.6f, 1.4f);

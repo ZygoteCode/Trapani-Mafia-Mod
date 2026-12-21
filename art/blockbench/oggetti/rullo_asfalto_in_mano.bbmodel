@@ -1,0 +1,646 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "rullo_asfalto_in_mano",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "25480690-516f-4b69-92fa-e48a2bb35782",
+			"name": "tamburo_a",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				3,
+				0.7,
+				5.4
+			],
+			"to": [
+				13,
+				4.3,
+				10.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						10,
+						3.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						20,
+						0,
+						25.2,
+						3.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						10,
+						0,
+						20,
+						3.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						26,
+						0,
+						31.2,
+						3.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						4,
+						10,
+						9.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						10,
+						4,
+						20,
+						9.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "0f60f0cb-87f1-4079-aa22-986fd908373e",
+			"name": "tamburo_b",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				3.02,
+				0,
+				6.2
+			],
+			"to": [
+				12.98,
+				5,
+				9.8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						20,
+						4,
+						29.96,
+						9
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						40,
+						4,
+						43.6,
+						9
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						30,
+						4,
+						39.96,
+						9
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						44,
+						4,
+						47.6,
+						9
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						32,
+						0,
+						41.96,
+						3.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						42,
+						0,
+						51.96,
+						3.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "9a50a85b-cd50-4eb3-8985-7ea6ad6ba210",
+			"name": "forca_sx",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				2.3,
+				2,
+				7.4
+			],
+			"to": [
+				3,
+				6.6,
+				8.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						48,
+						4,
+						48.7,
+						8.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						50,
+						4,
+						51.2,
+						8.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						49,
+						4,
+						49.7,
+						8.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						52,
+						4,
+						53.2,
+						8.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						52,
+						0,
+						52.7,
+						1.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						53,
+						0,
+						53.7,
+						1.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "7c6b1a89-f03a-4fca-afc5-a4ed31bb137c",
+			"name": "forca_dx",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				13,
+				2,
+				7.4
+			],
+			"to": [
+				13.7,
+				6.6,
+				8.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						54,
+						4,
+						54.7,
+						8.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						56,
+						4,
+						57.2,
+						8.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						55,
+						4,
+						55.7,
+						8.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						58,
+						4,
+						59.2,
+						8.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						54,
+						0,
+						54.7,
+						1.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						55,
+						0,
+						55.7,
+						1.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "643a415b-71c5-4ce6-993f-e13657d160de",
+			"name": "traversa",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 4,
+			"type": "cube",
+			"from": [
+				2.3,
+				6.3,
+				7.4
+			],
+			"to": [
+				13.7,
+				7.1,
+				8.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						10,
+						11.4,
+						10.8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						24,
+						10,
+						25.2,
+						10.8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						12,
+						10,
+						23.4,
+						10.8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						26,
+						10,
+						27.2,
+						10.8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						11,
+						11.4,
+						12.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						12,
+						11,
+						23.4,
+						12.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "bcaae022-09e1-4e1a-a05c-230192619861",
+			"name": "asta",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 5,
+			"type": "cube",
+			"from": [
+				7.5,
+				7,
+				7.5
+			],
+			"to": [
+				8.5,
+				16,
+				8.5
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						13,
+						1,
+						22
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						2,
+						13,
+						3,
+						22
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						1,
+						13,
+						2,
+						22
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						3,
+						13,
+						4,
+						22
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						28,
+						10,
+						29,
+						11
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						29,
+						10,
+						30,
+						11
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "1025f0c7-ede6-4517-a9d3-3c6ccf8ba906",
+			"name": "impugnatura",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 6,
+			"type": "cube",
+			"from": [
+				7.2,
+				13.4,
+				7.2
+			],
+			"to": [
+				8.8,
+				16.8,
+				8.8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						56,
+						0,
+						57.6,
+						3.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						60,
+						0,
+						61.6,
+						3.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						58,
+						0,
+						59.6,
+						3.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						62,
+						0,
+						63.6,
+						3.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						24,
+						11,
+						25.6,
+						12.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						26,
+						11,
+						27.6,
+						12.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"25480690-516f-4b69-92fa-e48a2bb35782",
+		"0f60f0cb-87f1-4079-aa22-986fd908373e",
+		"9a50a85b-cd50-4eb3-8985-7ea6ad6ba210",
+		"7c6b1a89-f03a-4fca-afc5-a4ed31bb137c",
+		"643a415b-71c5-4ce6-993f-e13657d160de",
+		"bcaae022-09e1-4e1a-a05c-230192619861",
+		"1025f0c7-ede6-4517-a9d3-3c6ccf8ba906"
+	],
+	"textures": [
+		{
+			"uuid": "267be7b2-0202-4307-a5e3-e37300f6a39c",
+			"name": "rullo_asfalto_in_mano.png",
+			"source": "data:image/png;base64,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",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/rullo_asfalto_in_mano.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

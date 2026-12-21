@@ -809,6 +809,59 @@ def tanica_acqua():
     return s
 
 
+def secchio_bitume():
+    """The bucket of hot asphalt of the road crew (phase 19 [UL-43]): battered steel, the arc of the handle, the black mass over the rim, a wisp of steam."""
+    s = Sprite(103)
+    steel, tar = (146, 152, 156), (28, 28, 30)
+    for y in range(7, 15):
+        for x in range(3 + (y - 7) // 3, 13 - (y - 7) // 3):
+            s.px(x, y, mul(steel, 1.0 - 0.12 * (x > 10) + 0.06 * (x == 5)))
+    for x in range(3, 13):
+        s.px(x, 7, mul(steel, 1.14))
+        s.px(x, 6, tar if x not in (3, 12) else mul(steel, 1.14))
+    for x in range(5, 11):
+        s.px(x, 5, mul(tar, 1.5 if x % 2 else 1.0))
+    for x, y in ((3, 5), (3, 4), (4, 3), (5, 2), (6, 1), (7, 1), (8, 1), (9, 1), (10, 2), (11, 3), (12, 4), (12, 5)):
+        s.px(x, y, (74, 78, 82))
+    s.outline((40, 42, 46))
+    return s
+
+
+def rullo_asfalto():
+    """The hand roller of the road crew (phase 19 [UL-43]): the steel drum black with tar, its fork, the long handle with the orange grip."""
+    s = Sprite(104)
+    drum, fork, grip = (120, 126, 130), (70, 74, 78), (232, 106, 26)
+    for k in range(9):  # the handle, from the drum up to the right
+        s.px(6 + k, 9 - k, grip if k > 5 else fork)
+        s.px(7 + k if k < 8 else 14, 9 - k, mul(grip, 0.85) if k > 5 else mul(fork, 0.85))
+    for y in range(9, 15):
+        for x in range(1, 9):
+            s.px(x, y, mul(drum, 1.12 if y == 10 else 0.82 if y > 12 else 1.0))
+    for x in (2, 5, 7):
+        s.px(x, 13, (34, 34, 36))
+        s.px(x + 1, 12, (34, 34, 36))
+    s.outline((36, 38, 42))
+    return s
+
+
+def lampadina():
+    """The bulb of a street lamp (phase 19 [UL-43]): the frosted globe with its shine, the brass screw below."""
+    s = Sprite(105)
+    glass, shine, brass = (244, 236, 206), (255, 255, 246), (190, 150, 70)
+    for y in range(1, 10):
+        for x in range(3, 13):
+            if math.hypot(x - 7.5, y - 5.2) < 4.7:
+                s.px(x, y, mul(glass, 1.0 - 0.05 * max(0, x + y - 13)))
+    for x, y in ((5, 3), (6, 2), (5, 4)):
+        s.px(x, y, shine)
+    for y in range(10, 14):
+        for x in range(6, 10):
+            s.px(x, y, mul(brass, 1.12 if y % 2 else 0.84))
+    s.px(7, 14, (60, 60, 64)); s.px(8, 14, (60, 60, 64))
+    s.outline((92, 86, 70))
+    return s
+
+
 def tanica_benzina():
     """The can of petrol (phase 19 [UL-21]): red steel, the three stamped ribs, the handle on top, the yellow spout cap."""
     s = Sprite(97)
@@ -938,7 +991,7 @@ def cartolina_liberty():
 
 
 ITEMS = {
-    "civic": {"guanti_lavoro": guanti_lavoro, "tanica_acqua": tanica_acqua},
+    "civic": {"guanti_lavoro": guanti_lavoro, "tanica_acqua": tanica_acqua, "secchio_bitume": secchio_bitume, "rullo_asfalto": rullo_asfalto, "lampadina": lampadina},
     "investigation": {"fotocamera": fotocamera, "foto": foto},
     "phone": {"telefono": telefono},
     "missions": {"pizzino": pizzino, "pacco": pacco},

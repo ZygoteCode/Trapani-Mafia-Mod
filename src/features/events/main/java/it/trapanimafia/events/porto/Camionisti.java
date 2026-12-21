@@ -173,7 +173,10 @@ public final class Camionisti implements DialogueOptions.Provider {
 		TRIPS.put(p.getUUID(), new Viaggio(lorry.getUUID(), carico, isola, day));
 		boolean summer = DailyEvents.summer(day);
 		PhoneService.notify(p, Component.literal(DITTA), "comune", Component.translatable(summer ? "trapani_mafia.camion.istruzioni_estate" : "trapani_mafia.camion.istruzioni"));
-		return DialogueOptions.Reply.of(say("trapani_mafia.camion.dice.carico", Component.translatable("trapani_mafia.camion.carico." + carico).getString(), isola));
+		// the load said in each language with its own name
+		String key = "trapani_mafia.camion.dice.carico", load = "trapani_mafia.camion.carico." + carico;
+		return DialogueOptions.Reply.of(new Spoken(ModLang.text(ModLang.SICILIAN, key, ModLang.text(ModLang.SICILIAN, load), isola),
+				ModLang.text(ModLang.ITALIAN, key, ModLang.text(ModLang.ITALIAN, load), isola), ModLang.text(ModLang.ENGLISH, key, ModLang.text(ModLang.ENGLISH, load), isola), "comune"));
 	}
 
 	private static void tick(MinecraftServer server) {

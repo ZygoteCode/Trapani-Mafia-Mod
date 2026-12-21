@@ -1,0 +1,83 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"texture_size": [
+		64,
+		64
+	],
+	"textures": {
+		"0": "trapani_mafia:item/cartolina_liberty_in_mano",
+		"particle": "trapani_mafia:item/cartolina_liberty_in_mano"
+	},
+	"elements": [
+		{
+			"name": "cartoncino",
+			"from": [
+				2.5,
+				0,
+				4.5
+			],
+			"to": [
+				13.5,
+				0.25,
+				11.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						2.75,
+						0.0625
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						5.5,
+						0,
+						7.25,
+						0.0625
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						2.75,
+						0,
+						5.5,
+						0.0625
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						7.25,
+						0,
+						9,
+						0.0625
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						0,
+						0.25,
+						2.75,
+						2
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						2.75,
+						0.25,
+						5.5,
+						2
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

@@ -106,6 +106,26 @@ final class Luci implements DialogueOptions.Provider {
 		now = d;
 	}
 
+	/** The lamp posts out now (for the road crew, SquadraStrade). */
+	static List<Guasto> broken(ServerLevel city) {
+		return data(city).out();
+	}
+
+	/** The bulb changed by the crew before the day of the repair: lit again; false where it is no longer out. */
+	static boolean mend(ServerLevel city, long pos) {
+		Data d = data(city);
+		for (Guasto g : d.out()) {
+			if (g.pos() == pos) {
+				List<Guasto> out = new ArrayList<>(d.out());
+				out.remove(g);
+				save(city, new Data(List.copyOf(out)));
+				light(city, pos, true);
+				return true;
+			}
+		}
+		return false;
+	}
+
 	/** The bases of the street lamp posts around a point. */
 	static List<BlockPos> lamps(ServerLevel city, int x, int z, int r) {
 		List<BlockPos> out = new ArrayList<>();

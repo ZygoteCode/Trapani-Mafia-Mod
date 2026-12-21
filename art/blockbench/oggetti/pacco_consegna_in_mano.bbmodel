@@ -1,0 +1,310 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "pacco_consegna_in_mano",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "87cbf8d1-a15e-4f8b-9c31-4ea0da83dcb3",
+			"name": "scatola",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				3,
+				1,
+				4
+			],
+			"to": [
+				13,
+				9,
+				12
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						10,
+						8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						20,
+						0,
+						28,
+						8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						10,
+						0,
+						20,
+						8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						28,
+						0,
+						36,
+						8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						36,
+						0,
+						46,
+						8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						46,
+						0,
+						56,
+						8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "a3e65c06-e11a-4ab9-a1d7-13ac3434ad56",
+			"name": "etichetta",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				2.9,
+				3.6,
+				6
+			],
+			"to": [
+				3.1,
+				7,
+				10.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						8,
+						0.2,
+						11.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						2,
+						8,
+						6.4,
+						11.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						1,
+						8,
+						1.2,
+						11.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						7,
+						8,
+						11.4,
+						11.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						12,
+						0.2,
+						16.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						1,
+						12,
+						1.2,
+						16.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "8246fe7b-a71c-40a9-91fa-1768922ee24c",
+			"name": "etichetta_dx",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				12.9,
+				3.6,
+				5.6
+			],
+			"to": [
+				13.1,
+				7,
+				10
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						8,
+						12.2,
+						11.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						14,
+						8,
+						18.4,
+						11.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						13,
+						8,
+						13.2,
+						11.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						19,
+						8,
+						23.4,
+						11.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						2,
+						12,
+						2.2,
+						16.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						3,
+						12,
+						3.2,
+						16.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"87cbf8d1-a15e-4f8b-9c31-4ea0da83dcb3",
+		"a3e65c06-e11a-4ab9-a1d7-13ac3434ad56",
+		"8246fe7b-a71c-40a9-91fa-1768922ee24c"
+	],
+	"textures": [
+		{
+			"uuid": "10a00e55-dc70-4c6b-8407-774d48bb0164",
+			"name": "pacco_consegna_in_mano.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAE2UlEQVR4nO1Xu44kRRCMenX3PHYw+AE8DMBAwkBn3C/gggEYYCCwMLCwMcEFgQHSCQnxAXjgcEh8AELwA5zBstxpZvtVLxRZPSMcGIyT2NNVrEa93V2VlZERmbOr7rz/Um6sQYgJXWPw3O1bsNYgpYzvv/kOm87BGo1xjlAK2Pcznr/9ItrWQSmFn+7+CB8iYsoIIWHyAbtNixgTjNESt8S2GKeADEArQGsFZ43szRlwzuDQT7j1wtMAMkYf8dSzz2AYPbbrFvd+/UXWKgBJAd/e/RkpldjOGISUJA5jM985REw+4oM7P3DLP0Jbo9A4jXVrJSmjNS6v9sgpo3NGiLEYITLRjHXnkHLG/Qc9+mHCMAU5sG0s1isnBfMhgZnOPi6ElxwU0Dojz/opYJyDFJHncsWmaxBzljNXjYU1Bl3r5J5rhjlIURtTCqe1hlalyNMc4IyWdSwEeTDGOVgmwABMwceE62GSQ4dpPqnF7JhERqI4cvATuxWMMTBaSaV5IHkyBveZrIQg3TDGIEVkQiRBxzFZrmORjFGFpFJSdLqIeU2zR+MsLv/cI4SI7eJGia8VvI9wVsPHXNwUI0LMskZK/q/aLw5QgGxiEkxgu+mwXXenBSRRbKbFFY0rqtAN46lIrDqVS/KercDrBclTtaU4YSFJB2mji5p0RIYoKCpPHjEW1/XjLK20267AAHQZ4/EsKs9S+yU3xmmsFSfT1TGn8+wBaG60uijAqg7DLAmOo5eqds4Kcb5nElTs6v5ByssfKsAYtK5YPUPu6QruI3kmNM1RSFmryyygo6S1SrH4kdmgihMZqnW2WNtZIcl97HW5Lq7l88PohQzbgs9ZnNZacdHZAsSFnCSYeaUCCRfbTgLaRSnaiYdxLR3CNf04iQ0JWpfr6AgeS5UIJkRC2nC+KNnXtVYWUU29FLUQSFBaycCUgUZlZXh69JMX8sxhs2pkUNIxzKexWmLwPduTZ5MLC34OVuyW2d+lEBeblVi5bdxpmrKSKTKjZXo7I8+oGl1CRahsUUVMIAQYh6T5SanMh+OUpkNoaYrUD16KwmIc94uzrJE24BlHZ5EUheEs2a1byV0pDsOiNtuZs4DOY4yzDhg9e+o4qdnXXsjNPhQby9BTMiNkDKYs7+Y5yOEkyay5jipwgBFcz6/TkjSkQFRf+l3ilpbjnrYpQ5EqsygclrT1/LfzNyu3TH6FwzCLSwgKRLIUjw46Fo6x6bBzUNO4zzFGTNOE9XqNEEjOl68mKp8SVqsVvGdrcGIbWGsxDIP8zvXOOXnPe15pw81mg3mecbF78j/M4v8Pdr/fn4i8/OrbiJFVK+S/+OwjWUSyHEQEC3Ik//qb70pRuJb3n3/6Ibquk1j8FDPfbKjD/ipTwRBofY2+78UJ19fXojRBUiTKeyrMD0nzOdfxStUJFuJwOMh7xulWu5vtAO+9EOv7AW+89Z5Yn33OkfDVnY9FSbZHUZQE7akwr7z2jhA9uuDrLz+RgjRNmdLcd+Nx+ftveegfZM6CPy7v3XzPPmRY2pRKyVQ2Bo8bNHuXFuaVs+BxgyV5Epd/Ph6Fnn3IsMc/Hfln7HGSV1RUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFTgUcZfFl8P4MczI6UAAAAASUVORK5CYII=",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/pacco_consegna_in_mano.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

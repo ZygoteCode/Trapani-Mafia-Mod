@@ -320,7 +320,7 @@ public final class Ponteggi implements DialogueOptions.Provider {
 			} else if (d <= STAY && (e.getValue()[1] += 40) >= SHIFT_TICKS) {
 				it.remove();
 				WORKED.put(p.getUUID(), day);
-				EconomyService.earn(p, PAY, false, "trapani_mafia.ledger.giornata_cantiere", Component.translatable("trapani_mafia.cantiere.impresa").getString());
+				EconomyService.earn(p, PAY, false, "trapani_mafia.ledger.giornata_cantiere", "trapani_mafia.cantiere.impresa");
 				PhoneService.notify(p, Component.translatable("trapani_mafia.cantiere.titolo"), "comune", Component.translatable("trapani_mafia.cantiere.pagato", Money.format(PAY)));
 			}
 		}

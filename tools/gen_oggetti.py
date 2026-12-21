@@ -245,6 +245,87 @@ def tanica_acqua():
     return t
 
 
+@thing("dritto")
+def pacco_consegna():
+    """The parcel of a courier round (phase 19 [UL-40]): a cardboard box, the tape across it and down its sides, the white label with its lines."""
+    t = Thing("pacco_consegna", 3158, 64)
+
+    def board(side, i, j, w, h):
+        c = hexc("#C49C68") if side == "up" else hexc("#AA8052")
+        if abs(i - w // 2) <= 1 and side in ("up", "front", "back"):
+            c = hexc("#D8BE8C")  # the tape
+        return shade(c, SIDES.get(side, 1.0) * (0.96 if (i + 2 * j) % 7 == 0 else 1.0))
+
+    def label(side, i, j, w, h):
+        return hexc("#50545C") if side == "right" and j in (1, 3) and i % 5 else hexc("#F2F1EC")
+    t.box("scatola", (3, 1, 4), (10, 8, 8), board)
+    t.box("etichetta", (2.9, 3.6, 6), (0.2, 3.4, 4.4), label)
+    t.box("etichetta_dx", (12.9, 3.6, 5.6), (0.2, 3.4, 4.4), label)
+    return t
+
+
+@thing("piatto")
+def cartolina_liberty():
+    """The postcard of the Liberty walk (phase 19 [UL-36]): the pale palace with its arches under the blue sky, the white border; the lines of the address behind."""
+    t = Thing("cartolina_liberty", 3159, 64)
+
+    def face(side, i, j, w, h):
+        if side == "up":
+            if i in (0, w - 1) or j in (0, h - 1):
+                return hexc("#F6F4EC")
+            if j < h * 0.4:
+                return hexc("#78B0E0")
+            if j == int(h * 0.4) or j == int(h * 0.66):
+                return hexc("#C4B28C")
+            return hexc("#7A5E44") if i % 3 == 1 and j > h * 0.5 else hexc("#E8D6AC")
+        if side == "down":
+            return hexc("#9A9688") if j % 2 and i > w * 0.55 and 0 < j < h - 1 else hexc("#F4F1E6")
+        return hexc("#E4E0D2")
+    t.box("cartoncino", (2.5, 0, 4.5), (11, 0.25, 7), face)
+    return t
+
+
+@thing("appeso")
+def secchio_bitume():
+    """The bucket of hot asphalt of the road crew (phase 19 [UL-43]), carried by its handle: battered steel, the black mass over the rim."""
+    t = Thing("secchio_bitume", 3160, 64)
+    steel, tar = mottled("#8E9498", "#7A8084", "#A4AAAE", often=16), mottled("#1C1C1E", "#34343A", "#0E0E10", often=34)
+    t.box("fondo", (5.3, 0, 5.3), (5.4, 1, 5.4), steel)
+    t.box("corpo", (4.8, 1, 4.8), (6.4, 6, 6.4), steel)
+    t.box("orlo", (4.5, 6.6, 4.5), (7, 0.7, 7), plain("#A9AFB3"))
+    t.box("bitume", (5.1, 7.2, 5.1), (5.8, 0.7, 5.8), tar)
+    t.box("bitume_colmo", (6.2, 7.8, 6.4), (3.4, 0.6, 3), tar)
+    for side, x in (("sx", 4.5), ("dx", 10.9)):
+        t.box("manico_" + side, (x, 7.2, 7.6), (0.6, 3.6, 0.8), plain("#54585C"))
+    t.box("manico", (4.5, 10.6, 7.6), (7, 0.7, 0.8), plain("#2A2A2C"))
+    return t
+
+
+@thing("dritto")
+def rullo_asfalto():
+    """The hand roller of the road crew (phase 19 [UL-43]): the steel drum black with tar, its fork, the long handle with the orange grip."""
+    t = Thing("rullo_asfalto", 3161, 64)
+    drum, fork = mottled("#7E8488", "#2A2A2C", "#9AA0A4", often=30), plain("#50545A")
+    t.box("tamburo_a", (3, 0.7, 5.4), (10, 3.6, 5.2), drum)
+    t.box("tamburo_b", (3.02, 0, 6.2), (9.96, 5, 3.6), drum)
+    for side, x in (("sx", 2.3), ("dx", 13)):
+        t.box("forca_" + side, (x, 2, 7.4), (0.7, 4.6, 1.2), fork)
+    t.box("traversa", (2.3, 6.3, 7.4), (11.4, 0.8, 1.2), fork)
+    t.box("asta", (7.5, 7, 7.5), (1, 9, 1), fork)
+    t.box("impugnatura", (7.2, 13.4, 7.2), (1.6, 3.4, 1.6), plain("#E86A1A"))
+    return t
+
+
+@thing("dritto")
+def lampadina():
+    """The bulb of a street lamp (phase 19 [UL-43]): the frosted globe, the brass screw."""
+    t = Thing("lampadina", 3162, 64)
+    ball(t, "globo", 8, 9, 8, 3.6, mottled("#F4ECCE", "#FFFFF6", often=20))
+    round_(t, "ghiera", 8, 2.6, 8, 1.7, 3.2, banded("#D8AE58", "#9A7830", "#D8AE58"))
+    t.box("contatto", (7.4, 2, 7.4), (1.2, 0.7, 1.2), plain("#3A3A3E"))
+    return t
+
+
 @thing("piatto")
 def guanti_lavoro():
     """The work gloves of the collection crew (phase 19 [UL-3]), the pair lying one on the other: grey knit, the palm dipped in black rubber, the orange cuff."""

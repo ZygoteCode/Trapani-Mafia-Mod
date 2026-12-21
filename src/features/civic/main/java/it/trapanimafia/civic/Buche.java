@@ -213,6 +213,29 @@ final class Buche implements DialogueOptions.Provider {
 		}
 	}
 
+	/** The potholes open now, as far as the town knows (for the road crew, SquadraStrade). */
+	static List<Buca> open(ServerLevel city) {
+		return data(city).open();
+	}
+
+	/** Mended before its day by the crew: the patch at the height of the asphalt it broke; false where it is no longer open. */
+	static boolean patch(ServerLevel city, long pos) {
+		Data d = data(city);
+		for (Buca b : d.open()) {
+			if (b.pos() == pos) {
+				BlockPos at = BlockPos.of(pos);
+				if (city.getBlockState(at).is(Materiali.ASFALTO_BUCA) || city.getBlockState(at).is(Materiali.ASFALTO_RATTOPPO)) {
+					city.setBlock(at, Materiali.ASFALTO_RATTOPPO.defaultBlockState().setValue(StradaBlock.ALTEZZA, b.height()), Block.UPDATE_ALL);
+				}
+				List<Buca> open = new ArrayList<>(d.open());
+				open.remove(b);
+				save(city, new Data(List.copyOf(open), d.done()));
+				return true;
+			}
+		}
+		return false;
+	}
+
 	// ------------------------------------------------------------------ telling a vigile
 
 	private static Buca untold(ServerPlayer p) {

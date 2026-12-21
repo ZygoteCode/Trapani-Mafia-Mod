@@ -413,6 +413,37 @@ def martello_cantiere_2():
     return room(out, 1.6, 0.06, 337)
 
 
+@sound("civic", group="bitume_versato")
+def bitume_versato_1():
+    """Hot asphalt out of the bucket into a pothole (phase 19 [UL-43]): the scrape of the steel, the thick mass that slides and lands, the crackle of the
+    grit and a breath of steam."""
+    t = time(2.2)
+    out = band(noise(len(t), 361), 300, 3200) * np.interp(t, (0, 0.15, 0.5, 1.5, 2.2), (0, 0.16, 0.3, 0.12, 0)) * 0.5
+    for k, start in enumerate((0.45, 0.72, 0.98)):
+        n = int(RATE * 0.22)
+        i = int(start * RATE)
+        out[i:i + n] += band(noise(n, 362 + k), 40, 420) * np.exp(-np.linspace(0, 6, n)) * 0.9
+    steam = band(noise(len(t), 366), 3500, 9000) * np.interp(t, (0, 0.8, 1.1, 2.2), (0, 0, 0.09, 0)) * (0.7 + 0.3 * np.sin(2 * np.pi * 7 * t))
+    return room(out + steam, 2.2, 0.05, 367)
+
+
+@sound("civic", group="rullo_asfalto")
+def rullo_asfalto_1():
+    """The hand roller on fresh asphalt (phase 19 [UL-43]): the low rumble of the drum going there and back, the axle that squeaks at each turn."""
+    t = time(2.6)
+    push = np.abs(np.sin(2 * np.pi * t / 2.6))
+    rumble = band(noise(len(t), 368), 45, 320) * push * 0.75
+    grit = band(noise(len(t), 369), 900, 4200) * push * 0.1
+    out = rumble + grit
+    for k, start in enumerate((0.25, 0.95, 1.55, 2.2)):
+        n = int(RATE * 0.12)
+        s = np.arange(n) / RATE
+        i = int(start * RATE)
+        m = min(n, len(out) - i)
+        out[i:i + m] += (np.sin(2 * np.pi * (1450 + 120 * (k % 2)) * s) * np.sin(np.pi * s / 0.12) * 0.07)[:m]
+    return room(out, 2.6, 0.05, 370)
+
+
 @sound("civic", group="sega_cantiere")
 def sega_cantiere_1():
     """The disc saw of the building site cutting a board (phase 19 [UL-38]): the motor that winds up, the whine that drops as the blade bites into the wood,

@@ -1,0 +1,142 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "cartolina_liberty_in_mano",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "b2214bee-f29e-4613-b2a4-5d33d27a4cb8",
+			"name": "cartoncino",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				2.5,
+				0,
+				4.5
+			],
+			"to": [
+				13.5,
+				0.25,
+				11.5
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						11,
+						0.25
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						22,
+						0,
+						29,
+						0.25
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						11,
+						0,
+						22,
+						0.25
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						29,
+						0,
+						36,
+						0.25
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						1,
+						11,
+						8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						11,
+						1,
+						22,
+						8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"b2214bee-f29e-4613-b2a4-5d33d27a4cb8"
+	],
+	"textures": [
+		{
+			"uuid": "25c871ed-222d-4814-9d16-5cf792d65bca",
+			"name": "cartolina_liberty_in_mano.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACSElEQVR4nO3VvYrVQBQH8H+SmSQ3G1xRsBC1sLJSG99AH8BSBdHVzs5eKyvBd3B3XRtBX0Cw0GWxsfABxEK84sfu6t18Z2bknLsIthYLV/4/GMIkmWTOzMlJ9Onj+2CMQQgB3ntEUYQkSdB1HUSaphjHEdZa1HWDNLXaH50DAlAuFXDeo21bxHGs4yeTXMfOZhWsNXpenjkMg47Nsgzyzr2qgjVGx0iT9586fT7CAYr6djdUVaWBygSEBCsByVEmXJalXpv92tGJSzBxLJOOUVU18jyDc06fIX25fvjoyQMN5F/FsivNdBP159d4cOcK+q9b2P7wEo/u3kA7fQP3/S3u3bqsgb14/gwbT1a1ra891h0tionusgTt3KgZYkyCRRHtbk/Du1eryDOrqTqOTluep2jaHsUkQ9v1uHBxBdYAXdfrQMkOWQAJvmnm6S9ZIpkgKV4uH1+IDDBlWeDc2TM68TiK0bSdBl83HYzsqvfIs3kd2Fhf1dSXBfI+4ObK7f3FytHIJ7P/eUhbFNHPnS/h4abDOHRa1GJj5wVpHJDYFEPfAiHg/qVDCH7QYilFbm+v0vukJsjiOeeRJPGf61lxbDEyoCgmGPsfCEEKYATXt7CTJe177+DdCGMzDezpxpoGHCTVvcfVa9f1e5cFkKNkiey+/C0WRVTNvgWp3n3faxWX358EIoEOw6gVXna2qhqkdr7jQhakruu/+vJXkLog55aPnFiIDCAiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiL8N34Dg88hIJV/JnkAAAAASUVORK5CYII=",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/cartolina_liberty_in_mano.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}
