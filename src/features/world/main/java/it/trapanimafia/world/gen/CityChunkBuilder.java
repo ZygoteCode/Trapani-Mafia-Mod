@@ -2096,17 +2096,10 @@ public final class CityChunkBuilder {
 	private void paint() {
 		for (it.trapanimafia.world.signals.Righe.Piece p : it.trapanimafia.world.signals.Righe.in(data, index, x0, z0, x0 + 15, z0 + 15)) {
 			int i = (p.z() - gz) * W + p.x() - gx;
-			if (!land[i] || building[i] >= 0 || !carPark(i) && (road[i] < 0 || !data.roads().get(road[i]).kind().carriesCars()) || !get(p.x(), GROUND + 1, p.z()).isAir() || !asphalted(get(p.x(), GROUND, p.z()))) {
+			if (!land[i] || building[i] >= 0 || !carPark(i) && (road[i] < 0 || !data.roads().get(road[i]).kind().carriesCars()) || !get(p.x(), GROUND + 1, p.z()).isAir() || !it.trapanimafia.world.Materiali.asphalted(get(p.x(), GROUND, p.z()))) {
 				continue;
 			}
-			it.trapanimafia.world.RigaBlock block = switch (p.paint()) {
-				case WHITE -> it.trapanimafia.world.Materiali.RIGA_BIANCA;
-				case BLUE -> it.trapanimafia.world.Materiali.RIGA_BLU;
-				case YELLOW -> it.trapanimafia.world.Materiali.RIGA_GIALLA;
-				case STRIPE -> it.trapanimafia.world.Materiali.STRISCIA_BIANCA;
-				case RED_STRIPE -> it.trapanimafia.world.Materiali.STRISCIA_BIANCA_ROSSA;
-			};
-			set(p.x(), GROUND + 1, p.z(), block.line(p.alongX(), p.angle(), p.place()));
+			set(p.x(), GROUND + 1, p.z(), it.trapanimafia.world.Materiali.painted(p));
 		}
 	}
 
@@ -2137,11 +2130,6 @@ public final class CityChunkBuilder {
 				}
 			}
 		}
-	}
-
-	private static boolean asphalted(BlockState state) {
-		return it.trapanimafia.world.StradaBlock.low(state) && (state.is(it.trapanimafia.world.Materiali.ASFALTO) || state.is(it.trapanimafia.world.Materiali.ASFALTO_TOMBINO) || state.is(it.trapanimafia.world.Materiali.ASFALTO_CADITOIA)
-				|| state.is(it.trapanimafia.world.Materiali.ASFALTO_RATTOPPO));
 	}
 
 	/** Puts up a piece of one column, its parts one over the other, where all its cells are free and it has ground to stand on. */
@@ -2810,7 +2798,7 @@ public final class CityChunkBuilder {
 				if (same && getRaw(x, level + 1, z).isAir()) {
 					BlockState paving = getRaw(x, level, z);
 					setRaw(x, level, z, it.trapanimafia.world.StradaBlock.at(paving, it.trapanimafia.world.StradaBlock.WHOLE));
-					setRaw(x, level + 1, z, it.trapanimafia.world.StradaBlock.at(asphalted(paving) ? asfalto : paving, 3 - far));
+					setRaw(x, level + 1, z, it.trapanimafia.world.StradaBlock.at(it.trapanimafia.world.Materiali.asphalted(paving) ? asfalto : paving, 3 - far));
 					GenerationStats.stepSlabs.incrementAndGet();
 					return true;
 				}

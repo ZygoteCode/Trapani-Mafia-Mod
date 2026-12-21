@@ -350,6 +350,9 @@ public final class RealEstateService {
 		};
 	}
 
+	/** What the traffic plan of the town makes of the takings of a shop at a place, one being as ever (phase 19 [UL-46]). */
+	public static volatile java.util.function.ToDoubleBiFunction<Integer, Integer> plan = (x, z) -> 1;
+
 	/** Daily income of a business from the town's customers (players' purchases come on top). */
 	static long businessDaily(PoiKind kind) {
 		return switch (kind) {
@@ -467,7 +470,8 @@ public final class RealEstateService {
 				case BUSINESS -> {
 					long till = tillOf(shops, e.getKey());
 					long fromPlayers = Math.max(0, till - o.lastTill()) * 3 / 10;
-					long income = o.dailyCents() + fromPlayers;
+					// with the traffic plan of the town in force the shops of a quarter take more or less (phase 19 [UL-46])
+					long income = Math.round(o.dailyCents() * plan.applyAsDouble(o.x(), o.z())) + fromPlayers;
 					// a member of an organisation under the anti-mafia interdiction: no more public work, four tenths less until they change partners
 					it.trapanimafia.factions.Profile profile = it.trapanimafia.factions.FactionsFeature.profile(owner);
 					String faction = profile.faction();

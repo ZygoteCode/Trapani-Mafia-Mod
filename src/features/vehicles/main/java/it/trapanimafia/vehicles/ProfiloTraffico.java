@@ -60,6 +60,10 @@ public final class ProfiloTraffico {
 		return false;
 	}
 
+	/** What the traffic plan of the town leaves of the cars in a quarter, and at the bells of the schools (phase 19 [UL-46]): one with no plan. */
+	public static volatile java.util.function.ToDoubleFunction<String> plan = quarter -> 1;
+	public static volatile double bells = 1;
+
 	/** The share of the most traffic at an hour of a day, in a quarter, near a school or not: from a little to one, never more. */
 	public static double factor(long day, double hour, String quarter, boolean nearSchool) {
 		int wd = CityCalendar.weekday(day), h = (int) Math.floorMod((long) Math.floor(hour), 24L);
@@ -72,9 +76,9 @@ public final class ProfiloTraffico {
 			f = "LUNGOMARE".equals(quarter) ? Math.max(f, SEAFRONT) : f * ELSEWHERE;
 		}
 		if (nearSchool && !sunday && DailyEvents.school(day) && bell(hour)) {
-			f = 1.0;
+			f = bells;
 		}
-		return Math.clamp(f, 0.0, 1.0);
+		return Math.clamp(f * plan.applyAsDouble(quarter), 0.0, 1.0);
 	}
 
 	/** How many vehicles around a player at most, for a share: at least one, never more than the cap. */

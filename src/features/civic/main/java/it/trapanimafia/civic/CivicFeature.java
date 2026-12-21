@@ -106,6 +106,8 @@ public final class CivicFeature implements ModInitializer {
 			new net.minecraft.world.item.Item.Properties().stacksTo(1));
 	static final net.minecraft.sounds.SoundEvent BITUME_VERSATO = it.trapanimafia.core.TrapaniSounds.register("bitume_versato"),
 			RULLO = it.trapanimafia.core.TrapaniSounds.register("rullo_asfalto");
+	/** The traffic plan in force and the one before the council (see PianoComune). */
+	static final AttachmentType<PianoComune.Data> PIANO = AttachmentRegistry.create(TrapaniIds.id("piano_traffico"), b -> b.persistent(PianoComune.Data.CODEC));
 	/** The barriers of the crew standing in a street, to be put back as it was (see SquadraStrade). */
 	static final AttachmentType<List<SquadraStrade.Posata>> TRANSENNE = AttachmentRegistry.create(TrapaniIds.id("transenne_squadra"),
 			b -> b.persistent(SquadraStrade.Posata.CODEC.listOf()));
@@ -437,6 +439,7 @@ public final class CivicFeature implements ModInitializer {
 		it.trapanimafia.civic.edilizia.Ponteggi.register();
 		SquadraStrade.register();
 		VigileUrbano.register();
+		PianoComune.register();
 		TrapaniEvents.CULPRIT_ARRESTED.register((officer, resident, faction, homeX, homeZ) -> {
 			if (faction != null && !faction.isEmpty()) {
 				seize(officer, faction, homeX, homeZ, false);
@@ -565,6 +568,10 @@ public final class CivicFeature implements ModInitializer {
 			ServerPlayer p = context.player();
 			if ("viabilita".equals(payload.action())) {
 				net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(p, Viabilita.righe(p));
+				return;
+			}
+			if (payload.action().startsWith("piano")) {
+				PianoComune.request(p, payload.action(), payload.id());
 				return;
 			}
 			if ("proponi".equals(payload.action())) {

@@ -22,7 +22,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * through one of eight places, so that a street turned six degrees from the blocks has straight lines (Righe says which). The models come
  * from tools/gen_segnaletica.py. One walks and drives over it, and whatever is put there takes its place.
  */
-public final class RigaBlock extends Block {
+public class RigaBlock extends Block {
 	/** Along z, or along x: the same line turned by a right angle. */
 	public static final EnumProperty<Direction.Axis> ASSE = EnumProperty.create("asse", Direction.Axis.class, Direction.Axis.X, Direction.Axis.Z);
 	public static final IntegerProperty ANGOLO = IntegerProperty.create("angolo", 0, 11), POSTO = IntegerProperty.create("posto", 0, 7);

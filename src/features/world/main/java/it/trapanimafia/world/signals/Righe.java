@@ -24,14 +24,17 @@ import java.util.Map;
  * <p>
  * Besides the streets, the stalls of the car parks (Parcheggi), the yellow box of each bus stop, the bays of the terminal.
  * <p>
- * Pure function of the dataset. Where the streets meet there are no lines, and none on the setts of the old town.
+ * Pure function of the dataset. Where the streets meet there are no lines, and none on the setts of the old town. With the cycle lane of the traffic plan
+ * ({@link #cycle}) the two carriageways of Via Fardella have a red lane beside the stalls and one lane for the cars instead of two (phase 19 [UL-46]).
  */
 public final class Righe {
 	public enum Paint {
 		/** A line twelve centimetres wide; the yellow ones are where the buses stop and stand. */
 		WHITE, BLUE, YELLOW,
 		/** A stripe half a metre wide; and the same with the red one beside it that fills the gap, along the harbour. */
-		STRIPE, RED_STRIPE
+		STRIPE, RED_STRIPE,
+		/** The cycle lane, a metre and a half of red between two white lines; the same with the bicycle on it, for who rides as the piece is turned and the other way. */
+		CYCLE, BIKE, BIKE_BACK
 	}
 
 	/**
@@ -51,6 +54,12 @@ public final class Righe {
 	public static final double PARKING = 2;
 	public static final int WIDE_DM = 108;
 
+	/** The cycle lane of the avenue: how wide, how far its middle is from the line of the stalls (a door that opens has room), how often there is a bicycle on it. */
+	public static final double CYCLE_WIDE = 1.5, CYCLE_FROM_STALLS = 1, BIKE_EVERY = 24;
+	private static final String AVENUE = "Via Giovanbattista Fardella";
+	/** Whether the cycle lane is there now: the traffic plan of the Comune says it. */
+	public static volatile boolean cycle;
+
 	/** The streets whose crossings are red between the white stripes (photographs of Via Ammiraglio Staiti). */
 	private static final java.util.Set<String> RED = java.util.Set.of("Via Ammiraglio Staiti");
 
@@ -61,8 +70,10 @@ public final class Righe {
 	private final List<Crossings.Crossing> crossings = new ArrayList<>();
 	private final List<Integer> streets = new ArrayList<>();
 	private final List<BusStops.Zone> zones;
+	private final boolean lanes;
 
-	private Righe(CityData data, CityIndex index, int x0, int z0, int x1, int z1) {
+	private Righe(CityData data, CityIndex index, int x0, int z0, int x1, int z1, boolean lanes) {
+		this.lanes = lanes;
 		this.data = data;
 		this.index = index;
 		this.x0 = x0;
@@ -74,7 +85,12 @@ public final class Righe {
 
 	/** Every piece of paint in a rectangle, each column once. */
 	public static Collection<Piece> in(CityData data, CityIndex index, int x0, int z0, int x1, int z1) {
-		Righe r = new Righe(data, index, x0, z0, x1, z1);
+		return in(data, index, x0, z0, x1, z1, cycle);
+	}
+
+	/** The same, with the cycle lane of the avenue or without. */
+	public static Collection<Piece> in(CityData data, CityIndex index, int x0, int z0, int x1, int z1, boolean lanes) {
+		Righe r = new Righe(data, index, x0, z0, x1, z1, lanes);
 		for (int s : index.roads(x0 - 12, z0 - 12, x1 + 12, z1 + 12)) {
 			if (data.roads().get(s).kind().carriesCars() && data.roads().get(s).layer() == 0) {
 				r.streets.add(s);
@@ -158,6 +174,17 @@ public final class Righe {
 		return new boolean[] {r.widthDm() >= WIDE_DM, r.widthDm() >= WIDE_DM};
 	}
 
+	/** Whether a street has the cycle lane when there is one: a carriageway of the avenue, with the room for it. */
+	public static boolean cycleLane(CityData data, int road) {
+		Road r = data.roads().get(road);
+		return r.name() >= 0 && r.widthDm() >= 90 && r.hasFlag(CityEnums.FLAG_ONEWAY) && AVENUE.equals(data.string(r.name())) && Viali.of(data).carriageway(road);
+	}
+
+	/** How far to the right of the axis of its street the middle of the cycle lane runs. */
+	public static double cyclePath(CityData data, int road) {
+		return data.roads().get(road).widthDm() / 20.0 - PARKING - CYCLE_FROM_STALLS;
+	}
+
 	/** How far to the right of the axis of a street the cars go: in the middle of the lane on the right, whatever is parked beside it. */
 	public static double lane(CityData data, int road) {
 		Road r = data.roads().get(road);
@@ -166,7 +193,7 @@ public final class Righe {
 		if (!stalls[0] && !stalls[1]) {
 			return Math.min(2.6, Math.max(4.0, r.widthDm() / 10.0) / 4.0);
 		}
-		double left = -half + (stalls[0] ? PARKING : 0), right = half - (stalls[1] ? PARKING : 0);
+		double left = -half + (stalls[0] ? PARKING : 0), right = cycle && cycleLane(data, road) ? cyclePath(data, road) - CYCLE_WIDE / 2 : half - (stalls[1] ? PARKING : 0);
 		return r.hasFlag(CityEnums.FLAG_ONEWAY) ? right - left >= 6.4 ? (left + 3 * right) / 4 : (left + right) / 2 : right / 2;
 	}
 
@@ -176,6 +203,8 @@ public final class Righe {
 		boolean oneway = r.hasFlag(CityEnums.FLAG_ONEWAY);
 		boolean[] stalls = stalls(data, road);
 		double left = -half + (stalls[0] ? PARKING : 0), right = half - (stalls[1] ? PARKING : 0);
+		boolean bikes = lanes && cycleLane(data, road);
+		double path = bikes ? cyclePath(data, road) : 0, cars = bikes ? path - CYCLE_WIDE / 2 : right;
 		// the stalls one pays for are blue: those of the avenues and of the centre
 		Paint stall = Viali.of(data).carriageway(road) ? Paint.BLUE : Paint.WHITE;
 		Polyline2 l = r.line();
@@ -188,7 +217,10 @@ public final class Righe {
 			ux /= len;
 			uz /= len;
 			if (Math.max(ax, ax + ux * len) > x0 - 12 && Math.min(ax, ax + ux * len) < x1 + 12 && Math.max(az, az + uz * len) > z0 - 12 && Math.min(az, az + uz * len) < z1 + 12) {
-				if ((!oneway && r.widthDm() >= 65 || right - left >= 6.4)) {
+				if (bikes) {
+					band(road, ax, az, ux, uz, path, len, gone);
+				}
+				if ((!oneway && r.widthDm() >= 65 || cars - left >= 6.4)) {
 					double at = oneway ? (left + right) / 2 : 0;
 					for (double d = Math.floor(gone / PERIOD) * PERIOD - gone; d < len; d += PERIOD) {
 						line(road, ax, az, ux, uz, at, Math.max(0, d), Math.min(len, d + DASH), Paint.WHITE);
@@ -208,6 +240,39 @@ public final class Righe {
 				}
 			}
 			gone += len;
+		}
+	}
+
+	/**
+	 * The cycle lane along a stretch of a street: a piece for each block of the way, never two over the same length, and a bicycle every so often.
+	 *
+	 * @param gone how much of the street there is before the stretch
+	 */
+	private void band(int road, double ax, double az, double ux, double uz, double across, double len, double gone) {
+		boolean alongX = Math.abs(ux) >= Math.abs(uz);
+		double px = ax - uz * across, pz = az + ux * across, from = alongX ? px : pz, step = alongX ? ux : uz;
+		int first = (int) Math.floor(Math.min(from, from + step * len)), last = (int) Math.floor(Math.max(from, from + step * len));
+		for (int c = first; c <= last; c++) {
+			double t = (c + 0.5 - from) / step;
+			if (t < 0 || t >= len) {
+				continue;
+			}
+			int x = alongX ? c : (int) Math.floor(px + ux * t), z = alongX ? (int) Math.floor(pz + uz * t) : c;
+			if (x < x0 || x > x1 || z < z0 || z > z1 || out.containsKey((long) x << 32 | z & 0xFFFFFFFFL) || meets(road, x + 0.5, z + 0.5)) {
+				continue;
+			}
+			double cx = x + 0.5 - px, cz = z + 0.5 - pz, along = cx * ux + cz * uz;
+			Piece p = piece(x, z, ux, uz, along * ux - cx, along * uz - cz, Paint.CYCLE);
+			if (p == null) {
+				continue;
+			}
+			// the block of the way in which a multiple of the distance between two bicycles falls
+			double block = 1 / Math.abs(step), at = gone + t;
+			if (Math.floor((at + block / 2) / BIKE_EVERY) > Math.floor((at - block / 2) / BIKE_EVERY)) {
+				double[] w = way(p.alongX(), p.angle());
+				p = new Piece(x, z, w[0] * ux + w[1] * uz > 0 ? Paint.BIKE : Paint.BIKE_BACK, p.alongX(), p.angle(), p.place());
+			}
+			out.put((long) x << 32 | z & 0xFFFFFFFFL, p);
 		}
 	}
 

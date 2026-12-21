@@ -22,6 +22,9 @@ import java.util.List;
  * terminal and back to it. Pure, the same on both sides.
  */
 public final class Linee {
+	/** The lines the town pays for on a day (the pollicino of the traffic plan, phase 19 [UL-46]): none by itself. */
+	public static volatile java.util.function.BiPredicate<Linea, Long> free = (line, day) -> false;
+
 	/** A stop: how far along the round it is, where, and its name. */
 	public record Fermata(double way, int x, int z, String name) {
 	}
@@ -158,7 +161,7 @@ public final class Linee {
 			if (t == null || !feast && winter == null && !winterOnly) { // a line of the Sundays
 				return new int[0];
 			}
-			if (gratis(day, 20) && t[t.length - 1] < LATE) { // on the night of the Misteri the two of the old town go on until a quarter to three
+			if (misteri(day, 20) && t[t.length - 1] < LATE) { // on the night of the Misteri the two of the old town go on until a quarter to three
 				int last = t[t.length - 1], more = (LATE - last) / EVERY;
 				int[] night = java.util.Arrays.copyOf(t, t.length + more);
 				for (int k = 1; k <= more; k++) {
@@ -171,6 +174,10 @@ public final class Linee {
 
 		/** Whether one rides for nothing: the night of the Misteri, on the two lines of the old town, until a quarter to three. */
 		public boolean gratis(long day, double hour) {
+			return misteri(day, hour) || free.test(this, day);
+		}
+
+		private boolean misteri(long day, double hour) {
 			boolean mine = label.equals("2") || label.equals("10");
 			return mine && (HolyWeek.of(day) == HolyWeek.Phase.GOOD_FRIDAY && hour >= 14 || HolyWeek.of(day - 1) == HolyWeek.Phase.GOOD_FRIDAY && hour < 2.75);
 		}

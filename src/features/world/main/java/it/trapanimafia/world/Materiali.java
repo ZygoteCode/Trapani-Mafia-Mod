@@ -85,6 +85,8 @@ public final class Materiali {
 	public static Block TRONCO_GRIGIO, TRONCO_SOTTILE, ASFALTO_TOMBINO, ASFALTO_CADITOIA, ASFALTO_RATTOPPO, ASFALTO_BUCA, PAVIMENTO_TATTILE;
 	/** The paint of the streets (ST-06), a layer on the asphalt: lines white and blue, the stripes of the crossings. */
 	public static RigaBlock RIGA_BIANCA, RIGA_BLU, RIGA_GIALLA, STRISCIA_BIANCA, STRISCIA_BIANCA_ROSSA;
+	/** The cycle lane of the avenue, a metre and a half of red between two white lines, and the bicycle painted on it (phase 19 [UL-46]). */
+	public static RigaBlock PISTA_CICLABILE, SIMBOLO_BICI;
 	/** The dark red pavers of the Lungomare Dante Alighieri. */
 	public static Block MARCIAPIEDE_ROSSO, MARCIAPIEDE_ROSSO_LASTRA;
 	/** What the open ground of the town is made of (Piazzali): interlocking pavers, the slabs of the quays, the concrete of the yards. */
@@ -123,6 +125,8 @@ public final class Materiali {
 		RIGA_GIALLA = paint("riga_gialla");
 		STRISCIA_BIANCA = paint("striscia_bianca");
 		STRISCIA_BIANCA_ROSSA = paint("striscia_bianca_rossa");
+		PISTA_CICLABILE = paint("pista_ciclabile");
+		SIMBOLO_BICI = paint("simbolo_bici", SimboloBiciBlock::new);
 		TRONCO_GRIGIO = block("tronco_grigio", 2.0f, BlockSoundSets.WOOD, net.minecraft.world.level.block.RotatedPillarBlock::new);
 		TRONCO_SOTTILE = block("tronco_sottile", 2.0f, BlockSoundSets.WOOD, p -> new FustoBlock(p.noOcclusion(), 10));
 		PILONE_ZINCATO = block("pilone_zincato", 4.0f, BlockSoundSets.METAL, p -> new FustoBlock(p.noOcclusion(), 14)); // the pylons of the cableway
@@ -286,8 +290,32 @@ public final class Materiali {
 
 	/** Paint has no item: it is the city that lays it. */
 	private static RigaBlock paint(String name) {
+		return paint(name, RigaBlock::new);
+	}
+
+	/** The block of a piece of paint of the streets, turned as the line it belongs to. */
+	public static net.minecraft.world.level.block.state.BlockState painted(it.trapanimafia.world.signals.Righe.Piece p) {
+		RigaBlock block = switch (p.paint()) {
+			case WHITE -> RIGA_BIANCA;
+			case BLUE -> RIGA_BLU;
+			case YELLOW -> RIGA_GIALLA;
+			case STRIPE -> STRISCIA_BIANCA;
+			case RED_STRIPE -> STRISCIA_BIANCA_ROSSA;
+			case CYCLE -> PISTA_CICLABILE;
+			case BIKE, BIKE_BACK -> SIMBOLO_BICI;
+		};
+		net.minecraft.world.level.block.state.BlockState state = block.line(p.alongX(), p.angle(), p.place());
+		return block == SIMBOLO_BICI ? state.setValue(SimboloBiciBlock.VERSO, p.paint() == it.trapanimafia.world.signals.Righe.Paint.BIKE) : state;
+	}
+
+	/** Whether the ground of a street takes the paint: asphalt, at the height of the carriageway. */
+	public static boolean asphalted(net.minecraft.world.level.block.state.BlockState ground) {
+		return StradaBlock.low(ground) && (ground.is(ASFALTO) || ground.is(ASFALTO_TOMBINO) || ground.is(ASFALTO_CADITOIA) || ground.is(ASFALTO_RATTOPPO));
+	}
+
+	private static RigaBlock paint(String name, java.util.function.Function<BlockBehaviour.Properties, RigaBlock> maker) {
 		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, TrapaniIds.id(name));
-		return Registry.register(BuiltInRegistries.BLOCK, key, new RigaBlock(BlockBehaviour.Properties.of().strength(0).sound(BlockSoundSets.STONE).noOcclusion().noCollision().replaceable().noLootTable()
+		return Registry.register(BuiltInRegistries.BLOCK, key, maker.apply(BlockBehaviour.Properties.of().strength(0).sound(BlockSoundSets.STONE).noOcclusion().noCollision().replaceable().noLootTable()
 				.pushReaction(net.minecraft.world.level.material.PushReaction.POPPED).setId(key)));
 	}
 }

@@ -74,6 +74,54 @@ class RigheTest {
 		assertTrue(off < points * 0.03, "off the line: " + off + " of " + points);
 	}
 
+	/** The cycle lane of the traffic plan (phase 19 [UL-46]): along both carriageways, in one piece between a street and the next, clear of the stalls and of the cars. */
+	@Test
+	void theCycleLaneOfTheAvenue() {
+		int blocks = 0, covered = 0, bikes = 0, wrong = 0, streets = 0;
+		for (int r = 0; r < data.roads().size(); r++) {
+			if (!Righe.cycleLane(data, r)) {
+				continue;
+			}
+			streets++;
+			Road road = data.roads().get(r);
+			Polyline2 l = road.line();
+			double across = Righe.cyclePath(data, r);
+			assertTrue(road.widthDm() / 20.0 - Righe.PARKING - across - Righe.CYCLE_WIDE / 2 > 0.2, "room for a door that opens");
+			Righe.cycle = true;
+			double cars = Righe.lane(data, r);
+			Righe.cycle = false;
+			assertTrue(cars + 0.95 < across - Righe.CYCLE_WIDE / 2, "the cars keep out of it: " + cars + " and " + across);
+			assertTrue(cars - 0.95 > -road.widthDm() / 20.0, "and off the reservation");
+			for (int s = 1; s < l.size(); s++) {
+				double ax = l.x(s - 1) / 10.0, az = l.z(s - 1) / 10.0, ux = l.x(s) / 10.0 - ax, uz = l.z(s) / 10.0 - az, len = Math.hypot(ux, uz);
+				ux /= len;
+				uz /= len;
+				int x0 = (int) Math.min(ax, ax + ux * len) - 6, z0 = (int) Math.min(az, az + uz * len) - 6, x1 = (int) Math.max(ax, ax + ux * len) + 6, z1 = (int) Math.max(az, az + uz * len) + 6;
+				List<Righe.Piece> red = Righe.in(data, index, x0, z0, x1, z1, true).stream().filter(p -> p.paint() == Righe.Paint.CYCLE || p.paint() == Righe.Paint.BIKE || p.paint() == Righe.Paint.BIKE_BACK).toList();
+				assertEquals(0, Righe.in(data, index, x0, z0, x1, z1, false).stream().filter(p -> p.paint().ordinal() >= Righe.Paint.CYCLE.ordinal()).count(), "none without the plan");
+				for (double t = 1; t < len - 1; t += 1) {
+					double x = ax + ux * t - uz * across, z = az + uz * t + ux * across;
+					blocks++;
+					covered += red.stream().anyMatch(p -> Math.abs(p.x() - x) < 2 && Math.abs(p.z() - z) < 2 && distance(p, x, z) < 0.12) ? 1 : 0;
+				}
+				for (Righe.Piece p : red) {
+					// those of the other carriageway go the other way
+					double px = p.x() + 0.5 - ax, pz = p.z() + 0.5 - az, along = px * ux + pz * uz;
+					if (p.paint() != Righe.Paint.CYCLE && along > 0 && along < len && Math.abs(-px * uz + pz * ux - across) < 1) {
+						bikes++;
+						double[] w = Righe.way(p.alongX(), p.angle());
+						wrong += (w[0] * ux + w[1] * uz > 0) == (p.paint() == Righe.Paint.BIKE) ? 0 : 1;
+					}
+				}
+			}
+		}
+		System.out.printf("pista ciclabile di Via Fardella: %d tratti, %d metri su %d, %d biciclette%n", streets, covered, blocks, bikes);
+		assertTrue(streets >= 6 && blocks > 2000, "both carriageways: " + streets + " stretches, " + blocks + " m");
+		assertTrue(covered > blocks * 0.6, "painted but for the crossings: " + covered + " of " + blocks);
+		assertTrue(bikes > blocks / 60, "bicycles: " + bikes);
+		assertEquals(0, wrong, "every bicycle upright for who rides");
+	}
+
 	@Test
 	void everyCrossingHasItsStripes() {
 		int with = 0, stripes = 0, all = 0;

@@ -884,6 +884,7 @@ public final class CivicClient implements ClientModInitializer {
 		net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(CivicFeature.ViabilitaRighe.TYPE, (payload, context) -> viabilita = payload);
 		it.trapanimafia.phone.client.PhoneApps.register(new ComuneApp());
 		it.trapanimafia.phone.client.PhoneApps.register(new ViabilitaApp());
+		PianoApp.register();
 		// the free shops in green on the phone map (known once the Comune app has been opened)
 		it.trapanimafia.phone.client.PhoneApps.registerMarkers(() -> {
 			List<it.trapanimafia.phone.client.PhoneApps.Marker> out = new ArrayList<>();

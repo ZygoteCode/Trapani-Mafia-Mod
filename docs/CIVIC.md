@@ -247,3 +247,23 @@ Prove: `CantiereEdileTest` (tre facciate a ciclo sui dati veri, il ponteggio sem
 
 `VigileUrbano`: nelle ore degli incroci (`Vigili.hours`) il vigile in servizio cede il posto, la paletta (`paletta_vigile`), il fischietto e il blocchetto dei verbali; lui va a prendersi il caffè (`Vigili.relieve`). Entro due blocchi e mezzo dal centro, con la paletta in una delle mani, il traffico segue il corpo del giocatore (`Vigili.direct`, letto da `TrafficLights.mustStop`), con tre secondi di fermi tutti a ogni cambio; fuori dal centro l'incrocio va da solo. La paletta su un'auto del traffico la ferma (`TrafficDirector.hold`), il blocchetto ne controlla i documenti; sulle auto in sosta guarda il tagliando nelle ore e nelle vie a pagamento; sui mezzi degli altri giocatori vale la stessa regola delle ronde (`Sosta.inspect`), un verbale al giorno per mezzo. Con una processione in strada un vigile chiede una mano: il servizio conta entro 18 blocchi da una vara. Il turno dura un'ora e mezza di gioco, uno per ogni fascia oraria; il Comune paga in banca (`turno_vigile`), i verbali non danno niente a chi li scrive. Suono sintetizzato `fischietto`, usato anche dai vigili della città; oggetti in mano nel MCP di Blockbench. Prove: `TurnoVigileTest`. Anteprima: `tools/preview_vigile.py`.
 
+## Il piano del traffico (v0.11.0, fase 19 [UL-46])
+
+L'app «Piano traffico» fa comporre un pacchetto di sei misure e dice che cosa ne viene: `PianoTraffico` è il modello, puro, con quattro zone (centro storico, città nuova, lungomare, periferie) e per ognuna le auto dell'ora di punta, i minuti di un tragitto (cresce con la quarta potenza di quanto la via è piena), i decibel, gli incassi dei negozi, la stima di chi ci abita, più i conti del Comune. Le auto tenute fuori da una zona in parte passano da un'altra; chi deve pagare o lasciare l'auto brontola; una via quieta fa bene ai negozi. Il test controlla che i soldi tornino, che nessuna misura porti più auto nella città intera e che nessun pacchetto sia il migliore su tutto.
+
+`PianoComune` porta il pacchetto in consiglio: serve la stima della città (20), nessuna organizzazione alle spalle, uno a ciclo, mai col Comune commissariato. Si vota il giorno dopo alle 18, ventiquattro seggi, tredici voti; il risultato arriva sul telefono a tutti. Il piano approvato è un allegato del mondo e vale da subito:
+
+| Misura | Che cosa cambia davvero |
+|---|---|
+| ZTL la sera | gli orari estivi della sera tutto l'anno, al varco e per i vigili |
+| Strisce blu a 1,50 € | il parcometro |
+| Pollicino gratis | il biglietto delle linee del pollicino, anche sulle paline |
+| Ciclabile in via Fardella | la pista sull'asfalto, una corsia per le auto invece di due, due ciclisti in più |
+| Strade scolastiche | poco più di metà delle auto alla campanella |
+| Zona 30 | la velocità del traffico nelle vie strette |
+
+Tutte insieme cambiano il traffico per quartiere (`ProfiloTraffico.plan`), l'incasso delle attività dei giocatori (`RealEstateService.plan`), una riga del bilancio e le chiacchiere della gente.
+
+**La pista.** `Righe` la disegna come le altre righe (24 angoli, 8 posti): un metro e mezzo di rosso tra due righe bianche, a un quarto di metro dagli stalli blu per le portiere, una bicicletta ogni 24 metri dritta per chi pedala, interrotta alle traverse, alle strisce e alle fermate. La squadra la dipinge dalle due della notte dopo il voto: `PistaFardella` rifà la vernice dei chunk caricati, quattro al secondo, e il risultato è identico, blocco per blocco, alla città costruita con la pista; un piano che non la vuole la toglie nello stesso modo. I ciclisti la percorrono nel verso delle auto e si fermano al rosso.
+
+Limiti: il consiglio non ha volti finché non arrivano le elezioni (fase 24); il cambio dei sensi unici è da fare; cifre e modello sono del gioco, non un piano vero del Comune. Anteprime: `tools/mappa_piano.py`, `tools/preview_ciclabile.py`, `tools/preview_piano.py`.

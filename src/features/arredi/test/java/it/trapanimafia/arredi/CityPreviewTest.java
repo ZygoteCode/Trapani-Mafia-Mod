@@ -65,6 +65,11 @@ class CityPreviewTest {
 		it.trapanimafia.residents.sim.Programme.register();
 	}
 
+	@org.junit.jupiter.api.AfterEach
+	void asItWas() {
+		it.trapanimafia.world.signals.Righe.cycle = false;
+	}
+
 	private static ProtoChunk chunk(ChunkPos pos) {
 		return new ProtoChunk(pos, UpgradeData.EMPTY, LevelHeightAccessor.create(-64, 960), containers, null);
 	}
@@ -292,6 +297,8 @@ class CityPreviewTest {
 		String asked = System.getenv("TRAPANI_ANTEPRIMA");
 		Path dir = Path.of("build/anteprime-citta");
 		Files.createDirectories(dir);
+		// the cycle lane of the traffic plan on the avenue (phase 19 [UL-46])
+		it.trapanimafia.world.signals.Righe.cycle = System.getenv("TRAPANI_CICLABILE") != null;
 		for (String place : (asked == null || asked.isBlank() ? PLACES : asked).split(";")) {
 			String[] named = place.split(":"), at = named[1].split(",");
 			int x0 = Integer.parseInt(at[0]), z0 = Integer.parseInt(at[1]), x1 = Integer.parseInt(at[2]), z1 = Integer.parseInt(at[3]);

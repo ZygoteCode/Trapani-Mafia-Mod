@@ -43,5 +43,7 @@ class BiciStazioniTest {
 		assertEquals(Ciclabile.CYCLISTS, Ciclabile.wanted(7.5), "most in the early morning");
 		assertEquals(1, Ciclabile.wanted(12));
 		assertEquals(0, Ciclabile.wanted(23), "nobody at night");
+		assertEquals(0, Ciclabile.wanted(23, true), "nor on the lane of the avenue");
+		assertEquals(Ciclabile.wanted(12) + Ciclabile.LANE_CYCLISTS, Ciclabile.wanted(12, true), "more with the lane of the avenue");
 	}
 }

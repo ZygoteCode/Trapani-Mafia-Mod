@@ -61,7 +61,9 @@ final class Sosta {
 			SPENT_DAY.put(p.getUUID(), day);
 			SPENT.put(p.getUUID(), 0L);
 		}
-		long spent = SPENT.get(p.getUUID()), price = Math.min(SostaPagamento.HOUR, SostaPagamento.DAY_CAP - spent);
+		// dearer by a half with the traffic plan that wants it (phase 19 [UL-46])
+		long tariff = PianoComune.has(PianoTraffico.Misura.SOSTA_CARA) ? SostaPagamento.HOUR * 3 / 2 : SostaPagamento.HOUR;
+		long spent = SPENT.get(p.getUUID()), price = Math.min(tariff, SostaPagamento.DAY_CAP - spent);
 		if (price <= 0) {
 			p.sendOverlayMessage(Component.translatable("trapani_mafia.sosta.tetto").withStyle(ChatFormatting.GRAY));
 			return InteractionResult.SUCCESS;
@@ -71,7 +73,7 @@ final class Sosta {
 			return InteractionResult.SUCCESS;
 		}
 		SPENT.put(p.getUUID(), spent + price);
-		double until = Math.max(TICKET.getOrDefault(p.getUUID(), now), now) + price / (double) SostaPagamento.HOUR;
+		double until = Math.max(TICKET.getOrDefault(p.getUUID(), now), now) + price / (double) tariff;
 		TICKET.put(p.getUUID(), until);
 		city.playSound(null, p.blockPosition(), SoundEvents.NOTE_BLOCK_HAT.value(), SoundSource.BLOCKS, 0.7f, 1.4f);
 		int h = (int) Math.floor(until) % 24, m = (int) Math.round((until - Math.floor(until)) * 60) % 60;

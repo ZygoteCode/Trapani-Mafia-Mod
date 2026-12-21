@@ -70,7 +70,8 @@ final class ZTL {
 				return true;
 			}
 		}
-		if (DailyEvents.bathing(day)) {
+		// the evening hours of the summer hold all the year with the traffic plan that wants it (phase 19 [UL-46])
+		if (DailyEvents.bathing(day) || PianoComune.has(PianoTraffico.Misura.ZTL_SERA)) {
 			for (double[] h : SUMMER) {
 				if (hour >= h[0] && hour < h[1]) {
 					return true;

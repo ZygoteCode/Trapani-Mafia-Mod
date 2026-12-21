@@ -83,6 +83,9 @@ public final class TrafficDirector {
 		return cars.size();
 	}
 
+	/** How fast one goes in the narrow streets against the others: three quarters, less with the thirty an hour of the traffic plan (phase 19 [UL-46]). */
+	public static volatile float streets = 0.75f;
+
 	/** Holds a car of the traffic where it is until a tick of the game; false when it is not one of the traffic. */
 	public boolean hold(VehicleEntity e, long until) {
 		if (!cars.containsKey(e.getUUID())) {
@@ -329,7 +332,7 @@ public final class TrafficDirector {
 			case BICI -> 0.2f;
 		};
 		if (r.kind() == RoadKind.RESIDENTIAL || r.kind() == RoadKind.LIVING_STREET || r.kind() == RoadKind.UNCLASSIFIED) {
-			cruise *= 0.75f;
+			cruise *= streets;
 		}
 		float desired = cruise;
 		// one driver in eight stops "for two minutes" by a shop, in the second row, once; who is behind waits (phase 19 [UL-17])

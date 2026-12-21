@@ -20,13 +20,13 @@ import java.util.Map;
  * The blocks of the game and of the mod without the game: the registries opened again, what Fabric registers at the start of the
  * mod, the registries closed. Once for all the tests that build real chunks or ask a block for its shape.
  */
-final class GameBlocks {
+public final class GameBlocks {
 	private static PalettedContainerFactory containers;
 
 	private GameBlocks() {
 	}
 
-	static synchronized PalettedContainerFactory containers() throws Exception {
+	public static synchronized PalettedContainerFactory containers() throws Exception {
 		if (containers != null) {
 			return containers;
 		}

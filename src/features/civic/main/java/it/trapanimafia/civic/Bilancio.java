@@ -66,7 +66,11 @@ final class Bilancio {
 			open += CivicData.Phase.of(c, day) == CivicData.Phase.OPEN ? 1 : 0;
 		}
 		StringBuilder s = new StringBuilder();
-		for (Voce v : lines(adults, DAMAGES.get(), open, feasts(day), Comune.data(server).dissolved(day))) {
+		List<Voce> all = lines(adults, DAMAGES.get(), open, feasts(day), Comune.data(server).dissolved(day));
+		if (PianoComune.current() != 0) {
+			all.add(new Voce("piano", PianoTraffico.of(PianoTraffico.decode(PianoComune.current())).cents()));
+		}
+		for (Voce v : all) {
 			s.append(s.isEmpty() ? "" : ";").append(v.key()).append('=').append(v.cents());
 		}
 		return s.toString();

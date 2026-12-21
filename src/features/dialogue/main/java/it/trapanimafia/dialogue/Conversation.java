@@ -152,6 +152,13 @@ public final class Conversation {
 		return DialogueLibrary.get().topics().containsKey(own) ? own : "turista_smalltalk";
 	}
 
+	/** The features with something the town is talking about now: they add their topics and how much they are talked of. */
+	private static final List<java.util.function.BiConsumer<Resident, Map<String, Integer>>> TALKING = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+	public static void talking(java.util.function.BiConsumer<Resident, Map<String, Integer>> more) {
+		TALKING.add(more);
+	}
+
 	/** Topic chosen for small talk, weighted by the speaker's life. */
 	static String smalltalkTopic(Resident r, RandomSource random) {
 		Map<String, Integer> w = new LinkedHashMap<>();
@@ -171,6 +178,9 @@ public final class Conversation {
 		w.put("barriere", r.identity().age() >= 70 ? 2 : r.identity().age() >= 28 && r.identity().age() <= 42 ? 1 : 0);
 		w.put("spiaggia", r.activity == Activity.MARE ? 12 : 0);
 		w.put("job_" + p.name().toLowerCase(java.util.Locale.ROOT), 4);
+		for (java.util.function.BiConsumer<Resident, Map<String, Integer>> more : TALKING) {
+			more.accept(r, w);
+		}
 		List<String> keys = new ArrayList<>();
 		int total = 0;
 		for (Map.Entry<String, Integer> e : w.entrySet()) {

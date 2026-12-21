@@ -327,7 +327,7 @@ public final class Bici {
 			}
 			return gone;
 		});
-		int want = Ciclabile.wanted(CityCalendar.hour(city.getOverworldClockTime()));
+		int want = Ciclabile.wanted(CityCalendar.hour(city.getOverworldClockTime()), it.trapanimafia.world.signals.Righe.cycle);
 		List<List<double[]>> pieces = Ciclabile.pieces();
 		if (RIDERS.size() >= want || pieces.isEmpty()) {
 			return;
@@ -350,7 +350,7 @@ public final class Bici {
 					continue;
 				}
 				long seed = CityHash.mix(now ^ p.getUUID().getMostSignificantBits() ^ k);
-				int dir = (seed & 1) == 0 ? 1 : -1;
+				int dir = Ciclabile.lane(k) || (seed & 1) == 0 ? 1 : -1;
 				double start = Math.clamp(best - dir * 40, 0, length);
 				double[] at = BiciNoleggio.at(piece, start);
 				VehicleEntity bike = VehiclesFeature.type(VehicleType.BICI).create(city, EntitySpawnReason.EVENT);
@@ -383,6 +383,10 @@ public final class Bici {
 			if (c.bike.isRemoved()) {
 				continue;
 			}
+			if (c.piece >= pieces.size()) {
+				c.bike.discard(); // the lane of the avenue is no more
+				continue;
+			}
 			List<double[]> piece = pieces.get(c.piece);
 			double length = BiciNoleggio.length(piece);
 			double[] here = BiciNoleggio.at(piece, c.s);
@@ -397,6 +401,10 @@ public final class Bici {
 			if (blocked && now - c.rang > 100) {
 				c.rang = now;
 				city.playSound(null, c.bike.blockPosition(), CAMPANELLO, SoundSource.NEUTRAL, 0.9f, 1f);
+			}
+			// on the avenue one stops at the red, as the cars do
+			if (Ciclabile.lane(c.piece) && TrafficLights.mustStop(city, c.bike.getX(), c.bike.getZ(), fx, fz)) {
+				continue;
 			}
 			c.s += c.dir * (blocked ? SLOW : RIDE);
 			if (c.s < 0 || c.s > length) {
