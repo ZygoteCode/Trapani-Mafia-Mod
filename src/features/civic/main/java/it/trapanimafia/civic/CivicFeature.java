@@ -99,6 +99,11 @@ public final class CivicFeature implements ModInitializer {
 			new net.minecraft.world.item.Item.Properties().stacksTo(1));
 	static final net.minecraft.world.item.Item LAMPADINA = it.trapanimafia.core.TrapaniItems.register("lampadina", net.minecraft.world.item.Item::new,
 			new net.minecraft.world.item.Item.Properties().stacksTo(16));
+	/** The whistle and the ticket book of who takes the place of an officer (see VigileUrbano). */
+	static final net.minecraft.world.item.Item FISCHIETTO = it.trapanimafia.core.TrapaniItems.register("fischietto", net.minecraft.world.item.Item::new,
+			new net.minecraft.world.item.Item.Properties().stacksTo(1));
+	static final net.minecraft.world.item.Item BLOCCHETTO_VERBALI = it.trapanimafia.core.TrapaniItems.register("blocchetto_verbali", net.minecraft.world.item.Item::new,
+			new net.minecraft.world.item.Item.Properties().stacksTo(1));
 	static final net.minecraft.sounds.SoundEvent BITUME_VERSATO = it.trapanimafia.core.TrapaniSounds.register("bitume_versato"),
 			RULLO = it.trapanimafia.core.TrapaniSounds.register("rullo_asfalto");
 	/** The barriers of the crew standing in a street, to be put back as it was (see SquadraStrade). */
@@ -431,6 +436,7 @@ public final class CivicFeature implements ModInitializer {
 		Cantieri.register();
 		it.trapanimafia.civic.edilizia.Ponteggi.register();
 		SquadraStrade.register();
+		VigileUrbano.register();
 		TrapaniEvents.CULPRIT_ARRESTED.register((officer, resident, faction, homeX, homeZ) -> {
 			if (faction != null && !faction.isEmpty()) {
 				seize(officer, faction, homeX, homeZ, false);

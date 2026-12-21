@@ -41,11 +41,15 @@ public final class Incroci {
 
 		/** Whether a driver at (x, z) going that way has to wait for the officer. */
 		public boolean stops(double px, double pz, double fx, double fz, long second) {
+			return stops(px, pz, fx, fz, mainGoes(second));
+		}
+
+		/** The same with somebody else to decide (phase 19 [UL-44]): the main street goes (true), the other (false), nobody (null). */
+		public boolean stops(double px, double pz, double fx, double fz, Boolean go) {
 			double dx = x + 0.5 - px, dz = z + 0.5 - pz, ahead = dx * fx + dz * fz;
 			if (ahead < LINE || ahead > SAY || Math.abs(dx * fz - dz * fx) > 7) {
 				return false;
 			}
-			Boolean go = mainGoes(second);
 			return go == null || go != main(fx, fz);
 		}
 	}

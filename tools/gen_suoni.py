@@ -413,6 +413,24 @@ def martello_cantiere_2():
     return room(out, 1.6, 0.06, 337)
 
 
+@sound("personaggi", group="fischietto")
+def fischietto_1():
+    """The pea whistle of an officer at a crossing (phase 19 [UL-44]): two short blows and a long one, the pitch wavering as the ball turns inside."""
+    t = time(1.35)
+    out = np.zeros(len(t))
+    for start, length in ((0.0, 0.16), (0.26, 0.16), (0.52, 0.62)):
+        n = int(RATE * length)
+        s = np.arange(n) / RATE
+        ball = np.sin(2 * np.pi * 42 * s)
+        phase = 2 * np.pi * np.cumsum(2850 + 90 * ball) / RATE
+        tone = np.sin(phase) * 0.42 + np.sin(phase * 1.055) * 0.2 + np.sin(phase * 2.01) * 0.06
+        env = np.minimum(1, s / 0.012) * np.minimum(1, (length - s) / 0.03) * (0.78 + 0.22 * ball)
+        breath = band(noise(n, 371), 2500, 9500) * 0.08
+        i = int(start * RATE)
+        out[i:i + n] += (tone + breath) * env
+    return room(out, 1.35, 0.07, 372)
+
+
 @sound("civic", group="bitume_versato")
 def bitume_versato_1():
     """Hot asphalt out of the bucket into a pothole (phase 19 [UL-43]): the scrape of the steel, the thick mass that slides and lands, the crackle of the

@@ -844,6 +844,50 @@ def rullo_asfalto():
     return s
 
 
+def fischietto():
+    """The pea whistle of the officers (phase 19 [UL-44]): chromed metal, the slot, the ball inside, the ring and its blue cord."""
+    s = Sprite(106)
+    chrome, dark = (196, 202, 208), (60, 64, 70)
+    for y in range(6, 14):
+        for x in range(1, 10):
+            if math.hypot(x - 5, y - 9.6) < 4.2:
+                s.px(x, y, mul(chrome, 1.14 if x + y < 13 else 0.86 if x + y > 17 else 1.0))
+    for y in range(6, 9):
+        for x in range(6, 15):
+            s.px(x, y, mul(chrome, 1.16 if y == 6 else 0.92))
+    for x in (8, 9):
+        s.px(x, 6, dark)
+        s.px(x, 7, dark)
+    for x, y in ((5, 9), (4, 10), (5, 10)):
+        s.px(x, y, (176, 60, 44))
+    for x, y in ((2, 5), (1, 4), (1, 3), (2, 2), (3, 1), (4, 1), (5, 2)):
+        s.px(x, y, (46, 92, 160))
+    s.outline((44, 48, 54))
+    return s
+
+
+def blocchetto_verbali():
+    """The ticket book of the officers (phase 19 [UL-44]): the pad with its blue band, the printed lines, the carbon pink of the second sheet, the pen."""
+    s = Sprite(107)
+    for y in range(2, 15):
+        for x in range(3, 12):
+            s.px(x, y, (246, 246, 240))
+    for y in range(3, 15):
+        s.px(12, y, (236, 176, 182))
+    for x in range(3, 12):
+        s.px(x, 2, (46, 92, 160))
+        s.px(x, 3, (46, 92, 160))
+    for y in (6, 8, 10):
+        for x in range(4, 11 if y != 10 else 8):
+            s.px(x, y, (130, 136, 146))
+    for x in range(8, 11):
+        s.px(x, 12, (176, 60, 44))
+    for k in range(6):
+        s.px(13 - k // 3, 5 + k, (34, 40, 60))
+    s.outline((70, 74, 82))
+    return s
+
+
 def lampadina():
     """The bulb of a street lamp (phase 19 [UL-43]): the frosted globe with its shine, the brass screw below."""
     s = Sprite(105)
@@ -991,7 +1035,8 @@ def cartolina_liberty():
 
 
 ITEMS = {
-    "civic": {"guanti_lavoro": guanti_lavoro, "tanica_acqua": tanica_acqua, "secchio_bitume": secchio_bitume, "rullo_asfalto": rullo_asfalto, "lampadina": lampadina},
+    "civic": {"guanti_lavoro": guanti_lavoro, "tanica_acqua": tanica_acqua, "secchio_bitume": secchio_bitume, "rullo_asfalto": rullo_asfalto, "lampadina": lampadina, "fischietto": fischietto,
+              "blocchetto_verbali": blocchetto_verbali},
     "investigation": {"fotocamera": fotocamera, "foto": foto},
     "phone": {"telefono": telefono},
     "missions": {"pizzino": pizzino, "pacco": pacco},

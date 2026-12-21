@@ -317,6 +317,38 @@ def rullo_asfalto():
 
 
 @thing("dritto")
+def fischietto():
+    """The pea whistle of the officers (phase 19 [UL-44]): the round chamber with its slot, the mouthpiece, the ball seen in the slot, the ring of the cord."""
+    t = Thing("fischietto", 3163, 64)
+    chrome = mottled("#C4CAD0", "#DDE2E6", "#A8AEB6", often=22)
+    t.box("camera_a", (5, 5, 6.2), (5, 6, 3.6), chrome)
+    t.box("camera_b", (4.3, 5.8, 6.22), (6.4, 4.4, 3.56), chrome)
+    t.box("bocca", (9.4, 9.2, 6.4), (4.4, 1.8, 3.2), chrome)
+    t.box("fessura", (8.6, 10.92, 6.9), (1.6, 0.14, 2.2), plain("#2A2D32"))
+    t.box("pallina", (6.6, 6.8, 6.1), (1.6, 1.6, 0.14), plain("#B03C2C"))
+    t.box("anello", (4, 10.6, 7.6), (1.2, 1.2, 0.8), plain("#8A9098"))
+    t.box("laccio", (3.4, 11.4, 7.7), (0.6, 4.2, 0.6), plain("#2E5CA0"))
+    return t
+
+
+@thing("piatto")
+def blocchetto_verbali():
+    """The ticket book of the officers (phase 19 [UL-44]): the pad with the blue band, the printed lines, the pink carbon sheet, the pen on it."""
+    t = Thing("blocchetto_verbali", 3164, 64)
+
+    def sheet(side, i, j, w, h):
+        if side == "up":
+            if j < 2:
+                return hexc("#2E5CA0")
+            return hexc("#8C929C") if j in (4, 6, 8) and 1 <= i <= w - 3 else hexc("#F6F6F0")
+        return hexc("#ECB0B6") if side in ("right", "back") else hexc("#E4E4DC")
+    t.box("blocco", (4.5, 0, 4), (6, 1.4, 8.6), sheet)
+    t.box("penna", (8.6, 1.4, 5.4), (0.6, 0.6, 5.4), plain("#22283C"), turn=(0, 24, 0, (8.9, 1.7, 8)))
+    t.box("punta", (8.7, 1.45, 4.9), (0.4, 0.4, 0.6), plain("#C4CAD0"), turn=(0, 24, 0, (8.9, 1.7, 8)))
+    return t
+
+
+@thing("dritto")
 def lampadina():
     """The bulb of a street lamp (phase 19 [UL-43]): the frosted globe, the brass screw."""
     t = Thing("lampadina", 3162, 64)

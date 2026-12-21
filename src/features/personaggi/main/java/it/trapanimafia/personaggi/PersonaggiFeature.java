@@ -80,6 +80,8 @@ public final class PersonaggiFeature implements ModInitializer {
 
 	/** The things of the citizens ({@link Accessorio}): Minecraft draws a head item and a held one with their models, so players can have them too. */
 	private static final Map<Accessorio, Item> ITEMS = new EnumMap<>(Accessorio.class);
+	/** The pea whistle of the officers at the crossings, and of who takes their place (phase 19 [UL-44]). */
+	public static final net.minecraft.sounds.SoundEvent FISCHIETTO = it.trapanimafia.core.TrapaniSounds.register("fischietto");
 
 	public static Item item(Accessorio thing) {
 		return ITEMS.get(thing);

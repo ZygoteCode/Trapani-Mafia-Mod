@@ -39,6 +39,9 @@ public final class Vigili {
 	private static Object of;
 	/** The crossings where the officer is really there, in the middle. */
 	private static List<Incrocio> held = List.of();
+	/** The crossings whose officer a player has relieved, and who goes where a player directs: the main street, the other, nobody (phase 19 [UL-44]). */
+	private static final java.util.Set<Incrocio> RELIEVED = java.util.concurrent.ConcurrentHashMap.newKeySet();
+	private static final Map<Incrocio, java.util.Optional<Boolean>> DIRECTED = new java.util.concurrent.ConcurrentHashMap<>();
 
 	private Vigili() {
 	}
@@ -59,6 +62,32 @@ public final class Vigili {
 			}
 		}
 		return false;
+	}
+
+	/** The crossing of an officer now, or null. */
+	public static Incrocio crossing(UUID officer) {
+		return AT.get(officer);
+	}
+
+	/** A player takes the place of the officer at a crossing, who goes off it. */
+	public static void relieve(Incrocio c) {
+		RELIEVED.add(c);
+	}
+
+	/** Who goes at a crossing a player directs: the main street (true), the other (false), nobody (null). */
+	public static void direct(Incrocio c, Boolean go) {
+		DIRECTED.put(c, java.util.Optional.ofNullable(go));
+	}
+
+	/** Nobody in the middle for a moment: the traffic does as at any other crossing. */
+	public static void leave(Incrocio c) {
+		DIRECTED.remove(c);
+	}
+
+	/** The crossing back to its officer. */
+	public static void back(Incrocio c) {
+		DIRECTED.remove(c);
+		RELIEVED.remove(c);
 	}
 
 	private static List<Incrocio> crossings() {
@@ -87,7 +116,7 @@ public final class Vigili {
 		}
 		choose(day);
 		Incrocio at = AT.get(r.id());
-		return at == null ? null : new Programme.Duty(Activity.WORK, at.x(), at.z());
+		return at == null || RELIEVED.contains(at) ? null : new Programme.Duty(Activity.WORK, at.x(), at.z());
 	}
 
 	private static Premises.Place place(int x, int z) {
@@ -101,6 +130,11 @@ public final class Vigili {
 
 	/** Whether an officer makes a driver at (x, z) going that way wait. */
 	public static boolean stops(ServerLevel level, double x, double z, double fx, double fz) {
+		for (Map.Entry<Incrocio, java.util.Optional<Boolean>> d : DIRECTED.entrySet()) {
+			if (d.getKey().stops(x, z, fx, fz, d.getValue().orElse(null))) {
+				return true;
+			}
+		}
 		for (Incrocio c : held) {
 			if (c.stops(x, z, fx, fz, level.getGameTime() / 20)) {
 				return true;
@@ -119,7 +153,7 @@ public final class Vigili {
 				continue;
 			}
 			Incrocio c = at.getValue();
-			boolean there = e.activity() == Activity.WORK && e.inPlace() && Math.hypot(e.getX() - c.x() - 0.5, e.getZ() - c.z() - 0.5) < 1.5;
+			boolean there = !RELIEVED.contains(c) && e.activity() == Activity.WORK && e.inPlace() && Math.hypot(e.getX() - c.x() - 0.5, e.getZ() - c.z() - 0.5) < 1.5;
 			if (!there) {
 				if (e.occasion() == Abito.VIGILE) {
 					CitizenAccessories.release(e);
@@ -136,7 +170,7 @@ public final class Vigili {
 			long step = Math.floorMod(second + c.x() * 7L + c.z() * 3L, (long) Incroci.PHASE);
 			if (step == 0) {
 				e.gesture(Gesto.FISCHIA);
-				city.playSound(null, e.blockPosition(), SoundEvents.NOTE_BLOCK_FLUTE.value(), SoundSource.NEUTRAL, 0.9f, 1.95f);
+				city.playSound(null, e.blockPosition(), it.trapanimafia.personaggi.PersonaggiFeature.FISCHIETTO, SoundSource.NEUTRAL, 0.9f, 1.0f);
 			} else if (step == 1) {
 				e.gesture(Gesto.ALT);
 			} else if (step == 5 || step == 9) {
@@ -148,6 +182,8 @@ public final class Vigili {
 
 	static void clear() {
 		AT.clear();
+		RELIEVED.clear();
+		DIRECTED.clear();
 		held = List.of();
 		shift = Long.MIN_VALUE;
 		of = null;

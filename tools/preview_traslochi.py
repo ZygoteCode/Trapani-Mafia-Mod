@@ -23,12 +23,12 @@ REPORT = os.path.join(ROOT, "reports", "traslochi")
 OLIVE = ["#D7A67E", "#C8956C", "#B78458", "#A06E48", "#87593A", "#C8956C", "#B78458", "#A06E48"]
 
 
-def citizen(rng, index, n, female, age, weather, tones=None, **more):
+def citizen(rng, index, n, female, age, weather, tones=None, code="civile", **more):
     saved = gen_aspetti.TONES
     if tones:
         gen_aspetti.TONES = tones
     try:
-        skin, parts = gen_aspetti.one(rng, index, female, age, weather)
+        skin, parts = gen_aspetti.one(rng, index, female, age, weather, code)
     finally:
         gen_aspetti.TONES = saved
     path = os.path.join(OUT, "pelle_%d.png" % n)

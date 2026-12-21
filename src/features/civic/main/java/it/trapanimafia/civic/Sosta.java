@@ -126,6 +126,32 @@ final class Sosta {
 		}
 	}
 
+	/** Whether the stalls of a street are the blue ones of the avenues, paid by the meter. */
+	static boolean blue(CityRepository.Loaded data, CityLocator.StreetHit hit) {
+		return hit != null && Viali.of(data.data()).carriageway(data.data().roads().indexOf(hit.road()));
+	}
+
+	/**
+	 * An officer looks at the parked car of a player (phase 19 [UL-44]): "doppia_fila", "sosta" or null when it is in order; the ticket is written once a day
+	 * for a car, by whoever finds it first.
+	 */
+	static String inspect(ServerLevel city, VehicleEntity v, ServerPlayer owner) {
+		CityRepository.Loaded data = CityRepository.get();
+		CityLocator.StreetHit hit = data == null ? null : CityLocator.nearestStreet(data, v.getX(), v.getZ(), 8);
+		if (hit == null) {
+			return null;
+		}
+		long clock = city.getOverworldClockTime(), day = CityCalendar.day(clock);
+		double hour = CityCalendar.hour(clock);
+		String kind = SostaPagamento.secondRow(hit.distance()) ? "doppia_fila" : blue(data, hit) && SostaPagamento.paid(day, hour)
+				&& TICKET.getOrDefault(owner.getUUID(), Double.NEGATIVE_INFINITY) <= day * 24 + hour && !resident(owner, v) ? "sosta" : null;
+		if (kind != null && FINED.add(v.getUUID() + (kind.equals("sosta") ? "@sosta@" : "@doppia@") + day)) {
+			Verbali.issue(owner, kind, hit.name() == null ? "" : hit.name(), SostaPagamento.FINE);
+			WIPER.add(v.getUUID());
+		}
+		return kind;
+	}
+
 	/** The residents' permit: who parks by the family home does not pay. */
 	private static boolean resident(ServerPlayer owner, VehicleEntity v) {
 		Resident mother = Acqua.mother(owner);

@@ -1,0 +1,320 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "blocchetto_verbali_in_mano",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "4b6b2704-b6cf-49f9-aa95-9df37ed72bb0",
+			"name": "blocco",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				4.5,
+				0,
+				4
+			],
+			"to": [
+				10.5,
+				1.4,
+				12.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						6,
+						1.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						12,
+						0,
+						20.6,
+						1.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						6,
+						0,
+						12,
+						1.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						21,
+						0,
+						29.6,
+						1.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						2,
+						6,
+						10.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						6,
+						2,
+						12,
+						10.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "04a2f8df-8918-408f-bd81-19d90d5ce248",
+			"name": "penna",
+			"origin": [
+				8.9,
+				1.7,
+				8
+			],
+			"rotation": [
+				0,
+				24,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				8.6,
+				1.4,
+				5.4
+			],
+			"to": [
+				9.2,
+				2,
+				10.8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						30,
+						0,
+						30.6,
+						0.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						32,
+						0,
+						37.4,
+						0.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						31,
+						0,
+						31.6,
+						0.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						38,
+						0,
+						43.4,
+						0.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						12,
+						2,
+						12.6,
+						7.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						13,
+						2,
+						13.6,
+						7.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "ad758e5e-3527-401a-82da-df90145cb01b",
+			"name": "punta",
+			"origin": [
+				8.9,
+				1.7,
+				8
+			],
+			"rotation": [
+				0,
+				24,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				8.7,
+				1.45,
+				4.9
+			],
+			"to": [
+				9.1,
+				1.85,
+				5.5
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						44,
+						0,
+						44.4,
+						0.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						46,
+						0,
+						46.6,
+						0.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						45,
+						0,
+						45.4,
+						0.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						47,
+						0,
+						47.6,
+						0.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						48,
+						0,
+						48.4,
+						0.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						49,
+						0,
+						49.4,
+						0.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"4b6b2704-b6cf-49f9-aa95-9df37ed72bb0",
+		"04a2f8df-8918-408f-bd81-19d90d5ce248",
+		"ad758e5e-3527-401a-82da-df90145cb01b"
+	],
+	"textures": [
+		{
+			"uuid": "8b23752f-f293-416a-b1b6-d006396e9b69",
+			"name": "blocchetto_verbali_in_mano.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACSUlEQVR4nO3WvYoUQRAH8H/39Hys54FvcKEGJhqImSIIRgpiJriceIdo5Gv4AIqIiMGBkWLiGxgJHpgZ3QWCdxidsPPRPdMtVcOu+WJwDP8fLDP0zs52VVfXjDk6OkzDMKDrPLLMoqoqeO9x7vshYkqIMQFIaL1H7hwya9F4D2ctjDE6JsfQ90gpwWUZuisX9LzrOpRlibZt4ZxDCEGP4trNbSAlGGv1WrlHShHWOsTYw8AAxsAYq/8/Mtjbe4HFYqH3Dd7j7OYm9r99xe72A4M1uLpuUFUlZrMKkoi+73UyQ4youxZVUcLZTCcuwYo8y/QaSVAnQVmrCZDkyLj3Qe9ZFIUGl+e5nscY9XuZ/MGPL2tN+Orli/ifzMnJ72Stxet3nzQBMuFnT+/j+PiXTlwSImMyeTneuLWLrv2Dnwf7awVw2jhd2TzH44d3V6uvJR2CBiyfsiy0FKX0JFlpWZFTSUDf93j55gNC8FqqTx7dw2w204qQlZe9J8FLosakyNg0OGl+RZFjZ35bA5aESJCrXjAMGvzGxhm0bac/kvGpcFVVoO8HvHr7UQdkxaUH/FvtpNshhH7VIyaVAMDovt6Z30GWZVr6Y9mPgUvQkgypDNkeU+sBZhiatGx4QgKWIOUpIEHLI6tpGk2KjG9tnZ/O8gNwl+bvYaxDGgKMlbKPSIPH5+fXNeCmafWZPvaD6TS/JadBD0E7fYwBNiuQ4viyUte1vhlKEsSySoiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiICKfTXySaLpXwAAwiAAAAAElFTkSuQmCC",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/blocchetto_verbali_in_mano.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}
