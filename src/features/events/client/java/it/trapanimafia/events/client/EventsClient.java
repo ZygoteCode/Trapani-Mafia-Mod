@@ -33,6 +33,8 @@ import java.util.Set;
 
 /** Client entrypoint of the events feature (only the autotest): the procession leaves and moves; fireworks start. */
 public final class EventsClient implements ClientModInitializer {
+	/** The doors still to do of one's courier round. */
+	private static volatile java.util.List<Integer> giro = java.util.List.of();
 	private static double progressBefore;
 	private static int launchedBefore;
 
@@ -42,6 +44,18 @@ public final class EventsClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
+		// the doors of the round of a player courier, as orange pins on the map of the phone (phase 19 [UL-40])
+		net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(it.trapanimafia.events.corrieri.MestiereCorriere.Segni.TYPE,
+				(payload, context) -> giro = payload.coords());
+		it.trapanimafia.phone.client.PhoneApps.registerMarkers(() -> {
+			java.util.List<it.trapanimafia.phone.client.PhoneApps.Marker> out = new java.util.ArrayList<>();
+			java.util.List<Integer> c = giro;
+			for (int k = 0; k + 1 < c.size(); k += 2) {
+				out.add(new it.trapanimafia.phone.client.PhoneApps.Marker(c.get(k), c.get(k + 1), 0xFFF08A1C,
+						net.minecraft.network.chat.Component.translatable("trapani_mafia.giro.segno", k / 2 + 1).getString()));
+			}
+			return out;
+		});
 		it.trapanimafia.phone.client.PhoneApps.register(new PrimiPassiApp());
 		it.trapanimafia.phone.client.PhoneApps.register(new DiarioApp());
 		it.trapanimafia.phone.client.PhoneApps.register(new TeleDrepanoApp());

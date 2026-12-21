@@ -8,6 +8,7 @@
 ### Trapani che funziona (fase 19)
 - **La raccolta differenziata porta a porta**: il calendario per quartiere con il promemoria delle 20, i mastelli dei cinque colori davanti ai portoni la sera, il compattatore verde fatto in Blockbench che all'alba (la sera nel centro storico) fa il giro sulle vie vere e li svuota con il sollevatore.
 - **L'acqua a turni**: ogni due cicli la crisi idrica (allerta, turni per quartiere a giorni alterni, rientro) con gli avvisi del Comune, i titoli della Gazzetta e le risposte della gente; la cisterna di casa che si riempie e si svuota; il rubinetto che sputa aria con il fischio dei tubi; serbatoi da 500, 1000 e 2000 litri e autoclave alla ferramenta.
+- **Il corriere**: un giro di dieci pacchi dal deposito «Spedizioni Ponente», il motocarro della ditta, il citofono, il vicino e l'armadietto, la paga a pacco.
 - **Scivoli e percorso senza gradini**: la pavimentazione tattile agli attraversamenti, il navigatore senza scale e salite oltre l'8 per cento, le battute di chi ha un bastone o un passeggino.
 - **Ponteggi, restauri e gru**: tre facciate a ciclo col ponteggio, l'argano, la betoniera e i muratori; i restauri della Colombaia e del Purgatorio col telo stampato e la gru a torre animata; il turno da manovale.
 - **I profili dei quartieri**: i portici di Cappuccinelli, le verande di Fontanelle Sud, i balconi continui di Casa Santa, le case di Villa Rosina cresciute un piano alla volta.

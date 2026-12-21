@@ -895,6 +895,30 @@ def constatazione_amichevole():
     return s
 
 
+def pacco_consegna():
+    """The parcel of a courier round (phase 19 [UL-40]): a box of brown cardboard seen at three quarters, the tape across it, the white label of the address."""
+    s = Sprite(102)
+    top, left, right = (196, 156, 104), (170, 128, 82), (148, 108, 66)
+    for y in range(3, 7):
+        for x in range(3 + (6 - y), 13 - (y - 3) // 2):
+            s.px(x, y, top)
+    for y in range(7, 14):
+        for x in range(2, 8):
+            s.px(x, y, left)
+        for x in range(8, 14):
+            s.px(x, y, right)
+    for x in range(2, 14):
+        s.px(x, 7, (214, 190, 140))
+    for y in range(7, 14):
+        s.px(7, y, (214, 190, 140))
+    for y in range(9, 12):
+        for x in range(9, 13):
+            s.px(x, y, (240, 240, 236))
+    s.px(10, 10, (90, 90, 96)); s.px(11, 10, (90, 90, 96))
+    s.outline((92, 64, 36))
+    return s
+
+
 def cartolina_liberty():
     """The postcard of the Liberty walk (phase 19 [UL-36]): a pale palace with its arches and balconies under the blue sky, the white border of a postcard."""
     s = Sprite(101)
@@ -918,7 +942,7 @@ ITEMS = {
     "investigation": {"fotocamera": fotocamera, "foto": foto},
     "phone": {"telefono": telefono},
     "missions": {"pizzino": pizzino, "pacco": pacco},
-    "events": {"cartolina_liberty": cartolina_liberty},
+    "events": {"cartolina_liberty": cartolina_liberty, "pacco_consegna": pacco_consegna},
     "vehicles": {"chiavi_motorino": chiavi((200, 54, 46)), "chiavi_utilitaria": chiavi((46, 95, 168)),
                  "chiavi_motocarro": chiavi((78, 138, 74)), "tanica_benzina": tanica_benzina, "foglio_rosa": foglio_rosa, "patente_guida": patente_guida,
                  "constatazione_amichevole": constatazione_amichevole},
