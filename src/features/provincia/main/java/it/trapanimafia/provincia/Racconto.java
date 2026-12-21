@@ -102,6 +102,8 @@ public final class Racconto<T> {
 			case "seduta_si" -> in.say(key, town, in.say("trapani_mafia.seduta.curiosita." + d.get(0)), d.get(1), d.get(2));
 			case "seduta_no" -> in.say(key, town, in.say("trapani_mafia.seduta.curiosita." + d.get(0)), d.get(2), d.get(1));
 			case "acqua_invaso" -> in.say(key, d.get(0));
+			case "incendio" -> in.say(key, town, d.get(0));
+			case "incendio_spento" -> in.say(key, town, d.get(0).replace('.', ','));
 			case "acqua_dissalatore_fermo", "acqua_fine" -> in.say(key, town, giorni(Long.parseLong(d.get(0))));
 			case "milo_intoppo" -> in.say(key + "." + d.get(0));
 			case "milo_avanza" -> in.say(key, d.get(0));

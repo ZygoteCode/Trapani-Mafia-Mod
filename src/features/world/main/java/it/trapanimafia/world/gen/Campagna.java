@@ -321,6 +321,48 @@ public final class Campagna {
 		return use == Uso.PASCOLO || use == Uso.INCOLTO || use == Uso.MACCHIA;
 	}
 
+	/**
+	 * How well what grows in a column burns in the dry season, 0 to 100 (phase 20 [PV-15]). Nought for the houses and what is near them, the streets, the water, the ploughed land, the
+	 * gardens, the parks, the cemeteries: what must never burn.
+	 *
+	 * @param ripe whether the wheat stands ripe or has just been cut
+	 */
+	public static int fuel(CityData data, it.trapanimafia.world.CityIndex index, int x, int z, boolean ripe) {
+		if (!data.landMask().isLand(x, z) || index.buildings(x - 8, z - 8, x + 8, z + 8).length > 0 || it.trapanimafia.world.Beaches.sand(data, x, z) || Abitato.of(data).hamlet(x, z)) {
+			return 0;
+		}
+		for (int r : index.roads(x - 8, z - 8, x + 8, z + 8)) {
+			var road = data.roads().get(r);
+			if (road.kind().carriesCars() && road.line().distance(x * 10.0 + 5, z * 10.0 + 5) < road.widthDm() / 2.0 + 12) {
+				return 0;
+			}
+		}
+		AreaKind kind = null;
+		for (int a : index.areas(x, z, x, z)) {
+			Area area = data.areas().get(a);
+			if (area.shape().containsBlock(x, z) && (kind == null || area.kind().ordinal() > kind.ordinal())) {
+				kind = area.kind();
+			}
+		}
+		if (kind != null && kind != AreaKind.FARMLAND && kind != AreaKind.MEADOW && kind != AreaKind.GRASS && kind != AreaKind.SCRUB && kind != AreaKind.FOREST && kind != AreaKind.WETLAND && !kind.grove()
+				|| kind == null && data.city()) {
+			return 0;
+		}
+		return switch (KEPT.of(data, index).use(x, z, kind, false, false)) {
+			case MACCHIA -> 90;
+			case BOSCO -> 78;
+			case INCOLTO -> 74;
+			case PASCOLO -> 62;
+			case GRANO -> ripe ? 85 : 8;
+			case PALUDE -> 34;
+			case SULLA -> 26;
+			case ULIVETO -> 20;
+			case FRUTTETO, AGRUMETO -> 7;
+			case VIGNA, ALBERELLO -> 4;
+			default -> 0;
+		};
+	}
+
 	private static BlockState grass(int k) {
 		double m = Colture.month();
 		boolean green = m >= 11 || m < 5;

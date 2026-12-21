@@ -24,8 +24,8 @@ public enum Testate {
 	/** How many comments a paper has for each matter, headlines for a day without news, answers of the citizens for each matter. */
 	static final int COMMENTI = 2, VUOTI = 3, RISPOSTE = 4;
 	/** What news is about: the comments and the answers go by these. */
-	static final List<String> MATERIE = List.of("strade", "politica", "servizi", "opere", "isole", "meteo");
-	private static final List<String> IMPORTANTI = List.of("milo_aperta", "eletto", "rieletto", "isola_scaffali", "ballottaggio", "consorzio_eletto", "opera_inaugurata", "isola_senza_pane", "strada_chiusa", "acqua_turni", "acqua_volontario", "seduta_deserta", "rifiuti_fermi", "opera_ferma", "campagna",
+	static final List<String> MATERIE = List.of("strade", "politica", "servizi", "opere", "isole", "meteo", "fuoco");
+	private static final List<String> IMPORTANTI = List.of("milo_aperta", "eletto", "rieletto", "isola_scaffali", "ballottaggio", "consorzio_eletto", "opera_inaugurata", "isola_senza_pane", "incendio_spento", "incendio", "strada_chiusa", "acqua_turni", "acqua_volontario", "seduta_deserta", "rifiuti_fermi", "opera_ferma", "campagna",
 			"milo_collaudo", "milo_intoppo", "seduta_no", "seduta_si", "delibera_si", "delibera_no", "delibera_senza_soldi", "strada_alternata", "strada_rinvio", "isola_rifornita", "opera_lavori", "rifiuti_ripresi", "strada_riaperta", "acqua_fine", "acqua_guasto", "acqua_riparata", "opera_gara", "milo_avanza");
 
 	public final String nome;
@@ -52,7 +52,7 @@ public enum Testate {
 	}
 
 	static String materia(String fact) {
-		return fact.startsWith("strada") || fact.startsWith("milo") ? "strade" : fact.startsWith("isola") ? "isole" : fact.startsWith("opera") ? "opere" : fact.startsWith("rifiuti") || fact.startsWith("acqua") ? "servizi" : "politica";
+		return fact.startsWith("strada") || fact.startsWith("milo") ? "strade" : fact.startsWith("isola") ? "isole" : fact.startsWith("opera") ? "opere" : fact.startsWith("incendio") ? "fuoco" : fact.startsWith("rifiuti") || fact.startsWith("acqua") ? "servizi" : "politica";
 	}
 
 	public <T> Pagina<T> prima(Racconto<T> in, StatoProvincia s) {

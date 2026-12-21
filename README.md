@@ -27,6 +27,7 @@ Trapani Mafia Mod è una mod **Fabric** per **Minecraft Java Edition 26.4** che 
 - **Le strade tra i paesi vivono**: traffico su tutta la provincia, trattori con il rimorchio della stagione, greggi con cane e pastore che attraversano e fermano le auto; il navigatore porta da un paese all'altro.
 - **Si viaggia davvero**: corriere, treni e navi portano alla fermata vera di ogni comune e delle isole, andata e ritorno; la corriera si vede entrare in paese in orario; nei sedici porti minori ci sono gozzi, reti e i pescherecci di Mazara, su cui si sale.
 - **Il maltempo**: allerte gialle, arancioni e rosse sul telefono e in radio, la pioggia che cade nelle ore giuste, gli ombrelli, le vie basse sott'acqua con i sacchi di sabbia e i volontari da aiutare; frane e strade chiuse che si vedono dove il bollettino le dice.
+- **Gli incendi, dal lato di chi li spegne**: il pericolo del giorno, il fumo all'orizzonte, il 112, le squadre col flabello, l'elicottero e l'aereo anfibio; il nero che torna verde. Nessuno può accenderne uno.
 - **L'acqua dei paesi**: invaso, pozzi e dissalatore giorno per giorno; quando manca, turni, fontane a secco, l'autobotte in piazza con la coda delle taniche, e il giocatore che può guidarla fin lì.
 - **La gente dei paesi**: chi arriva in un paese ci trova i suoi abitanti (circa 24.000 in tutta la provincia), con casa, famiglia, bar, corso e il mestiere del posto; i contadini a squadre nei vigneti veri, con la zappa e le ceste della vendemmia; a ognuno si chiede com'è vivere lì.
 - **I venticinque comuni**: confini, strade e ferrovia veri nell'app Provincia, con la mappa del giorno; ogni comune ha sindaco, giunta e consiglio inventati, le elezioni con il ballottaggio, i suoi problemi (acqua, incendi, strade, chi parte, la folla d'estate).
@@ -147,6 +148,7 @@ La roadmap completa è in [docs/ROADMAP.md](docs/ROADMAP.md). Gli studi da cui n
 | `/trapani veicolo <tipo>` | fa comparire un veicolo (motorino, utilitaria, motocarro, autobus) | operatori |
 | `/trapani evento misteri\|festa\|fine` | avvia la Processione dei Misteri o i fuochi della festa, o li termina | operatori |
 | `/trapani evento sciopero\|lavori\|concerto\|crociera\|mostra\|normale` | fa di oggi un giorno così, o lo riporta normale (v0.11.0) | operatori |
+| `/trapani incendio` · `incendio spegni` | prova un incendio di campagna vicino, li spegne tutti | operatori |
 | `/trapani pioggia <mm>` | la pioggia di oggi: cielo, allerte e strade allagate seguono | operatori |
 | `/trapani provincia` | i gruppi immaginari della provincia: zone, alleanze, reti, forza | tutti |
 | `/trapani provincia giorno\|operazione` | fa passare un giorno nella provincia o parte un'operazione delle forze dell'ordine | operatori |

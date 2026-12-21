@@ -29,7 +29,9 @@ public enum Accessorio {
 	/** The yellow bag of the postman, at the side by its strap (phase 19 [UL-11]). */
 	BORSA_POSTINO(false),
 	/** The umbrellas of the rainy days, open over the head (phase 20 [PV-40]). */
-	OMBRELLO_NERO(false), OMBRELLO_ROSSO(false), OMBRELLO_BLU(false);
+	OMBRELLO_NERO(false), OMBRELLO_ROSSO(false), OMBRELLO_BLU(false),
+	/** The beater of the volunteers who put out the fires of the grass (phase 20 [PV-15]): a player can use it too. */
+	FLABELLO(false);
 
 	private final boolean worn;
 

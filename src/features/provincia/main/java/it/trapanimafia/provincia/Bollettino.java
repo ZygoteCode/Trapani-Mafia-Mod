@@ -24,6 +24,10 @@ public final class Bollettino {
 		} else if (next.almeno(Allerte.Livello.GIALLA)) {
 			out.add(Component.translatable(KEY + "allerta.domani", AllerteMeteo.titolo(Racconto.SCHERMO, next), AllerteMeteo.consiglio(Racconto.SCHERMO, next)));
 		}
+		it.trapanimafia.provincia.fuoco.Rischio.Livello fire = it.trapanimafia.provincia.fuoco.Rischio.livello(it.trapanimafia.provincia.fuoco.Rischio.di(s.giorno));
+		if (fire.ordinal() >= 2) {
+			out.add(Component.translatable(KEY + "incendi." + fire.name().toLowerCase(java.util.Locale.ROOT)));
+		}
 		int n = 0;
 		for (Strade.Chiusura c : s.chiusure) {
 			if (n++ < 4) {

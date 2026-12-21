@@ -616,6 +616,18 @@ def cesta_uva():
     return t
 
 
+@thing
+def flabello():
+    """The beater of who fights the fires of the grass: a long ash handle and at its end the strips of old hose, black, spread like a fan."""
+    t = Thing("flabello", 2199, 64)
+    t.box("manico", (7.4, -9, 6.4), (1.2, 22, 1.2), grain("#C9A66C", "#A98650"))
+    t.box("fascetta", (7, 12, 6), (2, 2, 2), plain("#B9BEC4"))
+    rubber = lambda side, i, j, w, h: shade(hexc("#26272B"), 1.25 if i == 0 else 0.9 if (i + j) % 3 == 0 else 1.0)  # noqa: E731
+    for k, (x, turn) in enumerate(((3.4, 14), (5.8, 5), (8.2, -5), (10.6, -14))):
+        t.box("striscia_%d" % k, (x, 12.6, 6.6 + 0.1 * k), (2, 10, 0.7), rubber, turn=(0, 0, turn, (8, 13, 7)))
+    return t
+
+
 def umbrella(name, seed, cloth, trim):
     """An umbrella open over the head: the crook of the handle in the hand, the shaft, the canopy in three steps with its ribs, darker underneath."""
     t = Thing(name, seed, 128)
@@ -1042,7 +1054,7 @@ DISPLAY = {
     "baule": display(((90, 0, 0), (-4.6, 5, 3), 0.72)), "baule_aperto": display(((90, 0, 0), (-4.6, 5, 3), 0.72)), "cesto_sale": display(((-90, 0, 0), (1, -1.6, 2), 0.72)), "ventaglio_carta": display(((0, 0, 0), (0, 4, 1), 0.6)),
     "tazzina": display(((35, 0, 0), (0, 3, 2), 0.5)), "fascicolo": display(((0, 0, 0), (0, 3, 1), 0.6)), "guantiera_dolci": display(((24, 0, 0), (-4.8, 4.4, 1), 0.62)), "pennello": display(((0, 0, 0), (0, 4, 1), 0.6)), "opuscolo": display(UPRIGHT),
     "bastone": display(hanging(19.4, 0.62)), "stecca": display(hanging(5, 0.64)), "rete_in_spalla": display(((-90, 0, 0), (1, 0, 6), 0.62)), "portafiltro": display(((0, 0, 0), (0, 4, 1), 0.6)), "bicchiere": display(((20, 0, 0), (0, 3, 1), 0.6)),
-    "pala_salinaro": display(((-64, 0, 0), (0, 1, 2), 0.95)), "zappa": display(((-64, 0, 0), (0, 1, 2), 0.95)), "cesta_uva": display(((-90, 0, 0), (1, -1.6, 2), 0.72)), "badile": display(((-64, 0, 0), (0, 1, 2), 0.95)), "ago_rete": display(UPRIGHT), "cono_calia": display(((30, 0, 0), (0, 3, 1), 0.6)), "libro": display(UPRIGHT), "panaru": display(hanging(14.2, 0.6)), "cufina_pane": display(hanging(12.2, 0.6)),
+    "pala_salinaro": display(((-64, 0, 0), (0, 1, 2), 0.95)), "zappa": display(((-64, 0, 0), (0, 1, 2), 0.95)), "cesta_uva": display(((-90, 0, 0), (1, -1.6, 2), 0.72)), "badile": display(((-64, 0, 0), (0, 1, 2), 0.95)), "flabello": display(((-64, 0, 0), (0, 1, 2), 0.95)), "ago_rete": display(UPRIGHT), "cono_calia": display(((30, 0, 0), (0, 3, 1), 0.6)), "libro": display(UPRIGHT), "panaru": display(hanging(14.2, 0.6)), "cufina_pane": display(hanging(12.2, 0.6)),
     # with the arm before the body the model's up is forward and up: these are turned until they stand
     "ciaccula": display(((20, 0, 0), (0, 3, 1), 0.66)), "cero": display(((32, 0, 0), (0, 3, 1), 0.8)), **{"ombrello_" + c: display(((32, 0, 0), (0, 2, 1), 1.05)) for c in ("nero", "rosso", "blu")}, "stendardo": display(((13, 0, 0), (0, 2, 1), 1.75)), "tamburo": display(other=((46, 0, 0), (-5, 2.4, 2.6), 0.72), hand=((46, 0, 0), (5, 2.4, 2.6), 0.72)),
     "bacchetta": display(((0, 0, 0), (0, 3, 1), 0.6)),

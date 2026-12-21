@@ -90,6 +90,26 @@ class GenteAnteprimaTest {
 				}
 			}
 		}
+		// a team of the volunteers at a fire: TRAPANI_SQUADRA="x,z,yaw;..."
+		String teams = System.getenv("TRAPANI_SQUADRA");
+		for (String one : teams == null || teams.isBlank() ? new String[0] : teams.split(";")) {
+			String[] v = one.split(",");
+			double sx = Double.parseDouble(v[0]), sz = Double.parseDouble(v[1]);
+			if (sx < x0 || sx >= x1 || sz < z0 || sz >= z1) {
+				continue;
+			}
+			List<Resident> near = all.stream().flatMap(g -> g.census().residents().stream()).filter(r -> r.identity().age() >= 19 && r.identity().age() <= 60)
+					.sorted(java.util.Comparator.comparingLong(r -> Math.floorMod(r.id().getLeastSignificantBits() ^ (long) sx, 1_000_003L))).limit(3).toList();
+			for (int k = 0; k < near.size(); k++) {
+				Resident r = near.get(k);
+				Map<String, Object> o = person(r, "WORK", new int[] {0, 0}, Aspetto.of(Vestire.look(r, it.trapanimafia.residents.model.Abito.PROTEZIONE_CIVILE, day)), Accessorio.ELMETTO_CANTIERE, k == 2 ? null : Accessorio.FLABELLO, null,
+						k == 2 ? it.trapanimafia.residents.model.Gesto.INDICA : it.trapanimafia.residents.model.Gesto.SPALA);
+				o.put("x", sx + k * 2.1 - 2);
+				o.put("z", sz + (k == 1 ? 1.4 : 0));
+				o.put("fisso", Double.parseDouble(v[2]) + k * 14 - 14);
+				out.add(o);
+			}
+		}
 		// the queue behind the tanker of the towns: TRAPANI_CODA, any value
 		for (var c : System.getenv("TRAPANI_CODA") == null ? List.<it.trapanimafia.core.provincia.Comuni.Profilo>of() : it.trapanimafia.core.provincia.Comuni.all()) {
 			var middle = it.trapanimafia.core.provincia.Mappa.get().confini(c.istat());

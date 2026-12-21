@@ -17,5 +17,6 @@ public final class ProvinciaFeature implements ModInitializer {
 		AllerteMeteo.register();
 		AcquaInPaese.register();
 		GiroAutobotte.register();
+		it.trapanimafia.provincia.fuoco.Fuochi.register();
 	}
 }

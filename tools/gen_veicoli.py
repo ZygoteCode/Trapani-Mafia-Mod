@@ -47,6 +47,8 @@ COLOURS = {
     "autocarro": ["#2F5C9A", "#8C9196", "#A8342C", "#3E7A4A"],
     # the tank lorry (phase 20 [PV-14, PV-20]): the water of the Protezione civile, wine and must, oil, drinking water
     "cisterna": ["#1F4E9C", "#7A2236", "#5E7A34", "#3E8FB8"],
+    # the pick-up of the country (phase 20 [PV-15]): the volunteers of the fires, the foresters, two farmers
+    "fuoristrada": ["#C2352B", "#2F6B45", "#DADAD4", "#5B7FA0"],
 }
 FONT = {"A": "010101111101101", "F": "111100110100100", "I": "111010010010111", "N": "110101101101101", "P": "110101110100100", "R": "110101110101101", "T": "111010010010010", "U": "101101101101111",
         "X": "101101010101101", " ": "0" * 15, "S": "111100111001111", "C": "111100100100111", "O": "111101101101111", "L": "100100100100111", "G": "111100101101111",
@@ -1202,6 +1204,88 @@ def cisterna(colour, k):
     return f
 
 
+def fuoristrada(colour, k):
+    """The pick-up that climbs the tracks: a square bonnet, a cab for two, the open bed behind. The volunteers of the fires (red, with their yellow band) and the foresters (green and
+    white, with their name on the doors) carry on it the small tank with the reel and the pump, and the light on the roof; the farmers a crate, a can and a coil of rope. No brand."""
+    f = Figure(2350 + k, 512, 512, 0.014)
+    c = hexc(colour)
+    aib = k < 2
+    white, black, band = (238, 238, 234), (34, 34, 38), hexc("#F0C62A") if k == 0 else (240, 240, 236)
+    f.bone("body", (0, 0, 0))
+    for name, x, z in (("wheel_fl", -13, -25), ("wheel_fr", 13, -25), ("wheel_rl", -13, 25), ("wheel_rr", 13, 25)):
+        wheel(f, name, (x, 6, z), 6, 5, cover=(150, 154, 160))
+
+    def sheet(side, i, j, w, h):
+        base = shade(c, {"up": 1.05, "down": 0.55, "back": 0.92}.get(side, 1.0) * (1.06 if j == 0 else 0.86 if j == h - 1 else 1.0))
+        return shade(band, 1.0) if aib and side in ("right", "left") and h - 6 <= j < h - 3 else base
+
+    def bonnet(side, i, j, w, h):
+        if side == "front":
+            if 2 <= j <= 5 and (1 <= i <= 5 or w - 6 <= i <= w - 2):
+                return LAMP if (i % 5) else (210, 210, 200)
+            if 2 <= j <= 6 and 7 <= i <= w - 8:
+                return (40, 42, 46) if j % 2 else (92, 96, 102)
+            if 7 <= j <= 8 and (1 <= i <= 4 or w - 5 <= i <= w - 2):
+                return AMBER
+        if side == "up" and i in (4, w - 5):
+            return shade(c, 0.88)
+        return sheet(side, i, j, w, h)
+
+    def cab(side, i, j, w, h):
+        if side in ("front", "back"):
+            if 1 <= j <= 8 and 1 <= i <= w - 2:
+                return STREAK if (i + 2 * j) % 11 in (4, 5) else GLASS
+        if side in ("right", "left"):
+            front = i if side == "left" else w - 1 - i
+            if 1 <= j <= 8 and (2 <= front <= 11 or 13 <= front <= 20):
+                return STREAK if (front + j) % 9 in (3, 4) else GLASS
+        return shade(c, {"up": 1.05, "down": 0.6}.get(side, 0.98))
+    f.box("body", "telaio", (-11, 6, -40), (22, 4, 80), metal(black))
+    f.box("body", "cofano", (-14, 10, -42), (28, 10, 18), bonnet)
+
+    def door(mirrored):
+        def paint(side, i, j, w, h):
+            front = (w - 1 - i) if mirrored else i
+            if front in (3, 23) and j > 0:
+                return shade(c, 0.76)
+            if j == 3 and 18 <= front <= 20:
+                return (48, 50, 54)
+            return sheet(side, i, j, w, h)
+        return paint
+    words = "AIB" if k == 0 else None
+
+    def low(side, i, j, w, h):
+        if side in ("right", "left"):
+            under = door(side == "right")
+            return lettering(words, white, 8, 1, under, mirrored=side == "left")(side, i, j, w, h) if words else under(side, i, j, w, h)
+        return sheet(side, i, j, w, h)
+    f.box("body", "cabina_bassa", (-14, 10, -24), (28, 10, 26), low)
+    f.box("body", "cabina_alta", (-13, 20, -21), (26, 10, 22), cab)
+    f.box("body", "paraurti", (-14, 6, -44), (28, 5, 3), metal((56, 58, 62)))
+    f.box("body", "paraurti_dietro", (-14, 6, 39), (28, 4, 2), metal((56, 58, 62)))
+    f.box("body", "targa", (-5, 7, 41), (10, 2, 0), lambda side, i, j, w, h: WHITE if side == "back" else None)
+    for name, x in (("specchio_sx", -17), ("specchio_dx", 15)):
+        f.box("body", name, (x, 20, -21), (2, 4, 1), lambda side, i, j, w, h: (150, 170, 184) if side == "back" else (52, 54, 58))
+    # the open bed
+    f.box("body", "pianale", (-13, 10, 2), (26, 2, 36), lambda side, i, j, w, h: (88, 92, 96) if side == "up" and i % 4 else (70, 74, 78))
+    for name, x in (("sponda_sx", -14), ("sponda_dx", 12)):
+        f.box("body", name, (x, 10, 2), (2, 10, 37), (lambda side, i, j, w, h: lettering("FORESTALE", white, 1, 0, sheet, mirrored=side == "left")(side, i, j, w, h) if side in ("right", "left") else sheet(side, i, j, w, h)) if k == 1 else sheet)
+    f.box("body", "sponda_dietro", (-12, 11, 37), (24, 9, 2), lambda side, i, j, w, h: RED if side == "back" and (i < 2 or i >= w - 2) and 2 < j < 7 else sheet(side, i, j, w, h))
+    f.box("body", "sponda_davanti", (-12, 12, 2), (24, 9, 1), sheet)
+    if aib:
+        # the module: the tank, the pump, the reel with its hose, the beaters lashed on top
+        f.box("body", "serbatoio", (-10, 12, 5), (20, 13, 18), lambda side, i, j, w, h: shade((224, 226, 222) if k else (240, 206, 60), (1.05 if side == "up" else 0.96) * (0.9 if i % 6 == 5 else 1)))
+        f.box("body", "naspo", (-8, 13, 25), (16, 11, 10), lambda side, i, j, w, h: (196, 44, 38) if side in ("right", "left") and math.hypot(i - w / 2 + 0.5, j - h / 2 + 0.5) < 1.6 else (58, 60, 64) if side in ("right", "left") else shade((214, 200, 60), 1.0 if (j if side in ("front", "back") else i) % 2 else 0.8))
+        f.box("body", "pompa", (9, 13, 27), (3, 6, 7), metal((150, 40, 34)))
+    else:
+        f.box("body", "cassetta", (-9, 12, 6), (12, 7, 10), lambda side, i, j, w, h: WOOD if side != "up" and j % 3 != 2 else (96, 132, 60) if side == "up" else PLANK)
+        f.box("body", "tanica", (5, 12, 8), (5, 9, 7), lambda side, i, j, w, h: shade((60, 104, 150), 1.05 if side == "up" else 0.95))
+        f.box("body", "corda", (-6, 12, 24), (9, 3, 9), lambda side, i, j, w, h: shade((198, 168, 112), 1.0 if (i + j) % 2 else 0.82))
+    f.box("body", "lampeggiante", (-6, 30, -14), (12, 3, 4), lambda side, i, j, w, h: None if not aib else AMBER if (i // 2) % 2 or side == "up" else (150, 92, 26))
+    person(f, "driver", (-6, 13, -9), DRIVERS[k % 4]["skin"], DRIVERS[k % 4]["hair"], ("#E2CE3A", "#5E7A4A", "#B84A3A", "#7A8FB0")[k], moustache=k == 2, reach=54)
+    return f
+
+
 # ---------------------------------------------------------------- the small electric bus of the old town
 
 def minibus(colour, k):
@@ -1361,7 +1445,7 @@ def minibus(colour, k):
     return f
 
 
-MADE = {"motorino": motorino, "utilitaria": utilitaria, "motocarro": motocarro, "autobus": autobus, "corriera": corriera, "minibus": minibus, "bici": bici, "monopattino": monopattino, "autocarro": autocarro, "trattore": trattore, "cisterna": cisterna}
+MADE = {"motorino": motorino, "utilitaria": utilitaria, "motocarro": motocarro, "autobus": autobus, "corriera": corriera, "minibus": minibus, "bici": bici, "monopattino": monopattino, "autocarro": autocarro, "trattore": trattore, "cisterna": cisterna, "fuoristrada": fuoristrada}
 
 
 def lit(image):

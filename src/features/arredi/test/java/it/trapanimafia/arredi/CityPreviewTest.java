@@ -356,6 +356,31 @@ class CityPreviewTest {
 		}
 		for (String place : (asked == null || asked.isBlank() ? PLACES : asked).split(";")) {
 			String[] named = place.split(":"), at = named[1].split(",");
+			it.trapanimafia.provincia.fuoco.Incendio fire = null;
+			if (named[1].startsWith("fuoco")) { // "name:fuoco,town,seed,steps,half the side": a fire of the country after so many steps, on the day of TRAPANI_ORA
+				int seed = Integer.parseInt(at[2]), half = Integer.parseInt(at[4]);
+				long day = Long.parseLong(hour.split(":")[0]);
+				int[] where = it.trapanimafia.provincia.fuoco.Terreno.luogo(it.trapanimafia.core.provincia.Comuni.of(at[1]), new java.util.SplittableRandom(seed), 0, 0, 0);
+				fire = it.trapanimafia.provincia.fuoco.Terreno.prepara(1, at[1], where[0], where[1], day, seed);
+				fire.accendi(fire.cell(where[0], where[1]));
+				for (int k = 0; k < Integer.parseInt(at[3]) && !fire.finito(); k++) {
+					fire.passo(false);
+				}
+				double[] head = fire.testa();
+				at = new String[] {String.valueOf((int) head[0] - half), String.valueOf((int) head[1] - half), String.valueOf((int) head[0] + half), String.valueOf((int) head[1] + half)};
+				com.google.gson.JsonObject o = new com.google.gson.JsonObject();
+				o.addProperty("x0", fire.x0);
+				o.addProperty("z0", fire.z0);
+				o.addProperty("wx", fire.wx());
+				o.addProperty("wz", fire.wz());
+				com.google.gson.JsonArray cells = new com.google.gson.JsonArray();
+				for (byte b : fire.state) {
+					cells.add(b);
+				}
+				o.add("cells", cells);
+				Files.writeString(dir.resolve(named[0] + "-fuoco.json"), o.toString());
+				System.out.printf("fuoco %s: comincia a %d,%d, testa a %.0f,%.0f, vento %.2f,%.2f, accese %d, bruciate %d%n", named[0], where[0], where[1], head[0], head[1], fire.wx(), fire.wz(), fire.accese(), fire.bruciate());
+			}
 			int x0 = Integer.parseInt(at[0]), z0 = Integer.parseInt(at[1]), x1 = Integer.parseInt(at[2]), z1 = Integer.parseInt(at[3]);
 			city = java.util.Objects.requireNonNullElse(CityRepository.over(x0, z0, x1, z1), CityRepository.get());
 			long t0 = System.nanoTime();

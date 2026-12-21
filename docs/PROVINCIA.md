@@ -65,6 +65,17 @@ Si cammina da Trapani a Pantelleria senza cambiare dimensione: 70 riquadri con 3
 - Trapani città resta con i suoi turni a quartieri (`civic/TurniIdrici`, fase 19).
 - Tutti i numeri sono del gioco. Che Trapani e una ventina di comuni dipendano da un grande acquedotto alimentato da un invaso, e che in città ci sia un dissalatore, viene dagli studi.
 
+### La stagione degli incendi [PV-15] (e base della fase 26 [VF-6, VF-7, VF-14, VF-15])
+Pacchetto `provincia/fuoco`. Gli incendi sono eventi del mondo: nessuno nel gioco può accenderne uno e nessun testo dice come si fa. Nessun incendio vero viene ricostruito.
+- `Rischio` (puro): il pericolo del giorno da 0 a 100 da stagione, giorni senza pioggia, caldo e vento; per comune conta anche quanto sono puliti i margini. Basso, medio, alto, estremo: nell'app (mappa, tema incendi), alla radio, sul telefono nei giorni estremi.
+- `Incendio` (puro): un quadrato di 96 celle di quattro blocchi, ognuna con quello che può bruciare; va col vento e in salita, salta con le faville, rallenta di notte e **finisce sempre da solo**. Con lo stesso seme e lo stesso aiuto è sempre lo stesso.
+- `Terreno` legge le mappe: macchia, bosco, incolto, pascolo e grano maturo bruciano; vigne e uliveti quasi niente; case (con otto metri attorno), strade, acqua, terra arata, giardini, parchi e cimiteri mai. Un incendio comincia sempre a più di novanta metri da una casa.
+- `Fuochi` decide ogni giorno dove e quando, al massimo due insieme; dopo un po' qualcuno chiama, o chiama il giocatore dal **112**; arrivano le squadre, poi l'elicottero col secchio e, sui più grandi, l'aereo anfibio che viene dal mare (`Volo`, funzione pura dell'orologio, uguale per chi bagna e per chi disegna).
+- **Nessun blocco del mondo cambia**: fiamme e fumo li disegna `FuocoClient` (la colonna si vede da chilometri), il terreno bruciato è una tinta sul verde (`Bruciato`) che diventa cenere e poi germogli in quattordici giorni. `tools/tinte_fuoco.py` dà la tinta alle piante del mod, all'erba secca e ai fiori.
+- `Squadre`: volontari e forestali con il fuoristrada nuovo (Blockbench, quattro livree) battono il bordo col **flabello**; chi chiede se serve una mano ne riceve uno: tre colpi per chiazza, chi sta nelle fiamme si scotta. Alla fine il grazie conta i metri quadri spenti a mano.
+- `Margini`: a maggio e giugno le sterpaglie lungo le strade di campagna, tante quanto il comune è tenuto male; si strappano a mani nude e il pericolo di quel comune scende.
+- `/trapani incendio` ne prova uno vicino, `/trapani incendio spegni` li spegne. Con la fase 26 arrivano caserme, evacuazioni, indagini e il grande evento.
+
 ### Le corriere e i pendolari [PV-6]
 - `core/provincia/Corriere` (`comuni/corriere.json`, da `tools/gen_orari_corriere.py`): dieci linee delle «Autolinee Poiana» (inventate, C1-C10) con tappe, minuti sulla rete vera, prezzi e partenze per inverno, estate e festivi, più la S1 che sostituisce il treno. Dentro la città sono linee di `Linee` come gli autobus (`city-data/atm/corriere.json` + `./gradlew importBus`): si vedono arrivare al Terminal, stanno sui tabelloni e nell'app Partenze, scioperano, fanno ritardo.
 - Il mezzo è `VehicleType.CORRIERA` (Blockbench, `tools/gen_veicoli.py`): quattro livree, compagnia dei paesi, navetta di Birgi, gite, sostitutivi.

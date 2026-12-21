@@ -137,6 +137,8 @@ Dove una strada della provincia è chiusa le auto fanno inversione prima delle t
 
 **La cisterna** (`VehicleType.CISTERNA`, `tools/gen_veicoli.py`, fase 20 [PV-14]): autocarro con serbatoio tondo, passerella, scaletta e valvola, in quattro livree (Protezione civile, vino e mosto, olio di oliva, acqua potabile). La prima sta nelle piazze dei paesi senz'acqua (`Soste.register`, per chi ha mezzi che sostano a ore) o la guida il giocatore (`provincia/GiroAutobotte`); non si compra.
 
+**Il fuoristrada** (`VehicleType.FUORISTRADA`, fase 20 [PV-15]): pick-up con cassone aperto; livree dei volontari antincendio e dei forestali, con serbatoio, naspo e lampeggiante, e due di contadini, che si incontrano nel traffico di campagna.
+
 ## Il casco (v0.11.0, fase 16)
 
 Chi va in motorino o in motocarro senza niente in testa (va bene qualsiasi casco o elmo) e passa entro sedici blocchi da un poliziotto, un carabiniere o un vigile riceve la prima volta un avviso a voce, poi la multa di € 83 (articolo 171 del codice della strada), al massimo una volta al giorno (`vehicles/Casco`). In auto e in autobus il casco non serve.

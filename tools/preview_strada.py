@@ -10,7 +10,7 @@ cell, the shade of every side).
 The yaw is the game's: 0 south, 90 west, 180 north, 270 east. y is the height of the eyes. "giorno", "sera" (the warm light of dusk), "notte" or "pioggia" (a grey sky, and
 the rain that falls from it) may follow, then
 the picture's name and its size; and at the end "figure=<file.json>", the people and the animals to put in it (tools/figure_bb.py), and
-"acqua=#rrggbb", the colour the water has in the biome.
+"acqua=#rrggbb", the colour the water has in the biome; "fuoco=<file.json>", a fire of the country (CityPreviewTest writes it): its flames, its smoke, the black behind it.
 """
 import json
 import math
@@ -81,6 +81,7 @@ class Scene:
         self.name = name
         self.dusk = dusk and not night
         self.rain = False
+        self.fire = None
         self.palette, self.blocks, self.origin = city.load(name)
         self.assets = city.Assets()
         self.view = city.View(self.assets, 0, 16)
@@ -286,6 +287,7 @@ class Scene:
             y, z, x = int(ys[k]), int(zs[k]), int(xs[k])
             state = self.palette[self.blocks[y, z, x]]
             corner = np.array([x + x0, y + y0, z + z0], np.float64) - eye
+            black = self.fire is not None and self.burnt(x + x0, z + z0, state)
             for c, n, uv, spin, texture, tint, glow, on, as_if in self.faces(state, self.view.look(state, x + x0, y + y0, z + z0)):
                 p = c + corner
                 if np.dot(n, p[0]) >= -1e-6:
@@ -308,7 +310,13 @@ class Scene:
                 else:
                     side = as_if or n[0] ** 2 * 0.6 + n[2] ** 2 * 0.8 + n[1] ** 2 * (1.0 if n[1] > 0 else 0.5)
                     light = self.light(*cell) * side
-                drawn += self.fill(canvas, depth, veils, (a, b, c0, e0), p, n, uv, spin, texture, tint, light, right, up, ahead, f, width, height, fog, far)
+                drawn += self.fill(canvas, depth, veils, (a, b, c0, e0), p, n, uv, spin, texture, black or tint, light, right, up, ahead, f, width, height, fog, far)
+        if self.fire is not None:
+            for p, n, uv, texture, light in self.blaze(eye):
+                cam = np.stack([p @ right, p @ up, p @ ahead], 1)
+                box = self.bounds(cam, f, width, height)
+                if box is not None:
+                    drawn += self.fill(canvas, depth, veils, box, p, n, uv, 0, texture, None, light, right, up, ahead, f, width, height, fog, 4000)
         for c, n, texture, light, uv, spin in self.goods(eye):
             p = c - eye
             if np.dot(n, p[0]) < -1e-6:
@@ -349,6 +357,81 @@ class Scene:
             self.drops(canvas, depth, f, width, height)
         print("%d blocks, %d faces" % (len(order), drawn))
         return Image.fromarray(np.clip(canvas, 0, 255).astype(np.uint8))
+
+    # what takes the colour of the ashes: as Bruciato has it in the game
+    BURNS = ("grass_block", "short_grass", "short_dry_grass", "tall_dry_grass", "poppy", "dandelion", "oxeye_daisy", "allium", "coarse_dirt", "fern", "bush", "tall_grass", "large_fern", "_leaves", "leaf_litter", "lentisco", "timo", "euforbia", "agave", "ficodindia", "grano", "sulla", "canna", "terra_rossa", "terra_bruna", "palma_nana",
+             "foglie_olivo", "foglie_pino", "foglie_agrumi", "foglie_oleandro")
+
+    def burnt(self, x, z, state):
+        """The colour of the ashes for a block a fire has gone over, or None."""
+        q = self.fire
+        h = (x * 73856093 ^ z * 19349663) & 0xFFFF
+        c, r = (x - q["x0"] + h % 5 - 2) // 4, (z - q["z0"] + (h >> 4) % 5 - 2) // 4
+        if not (0 <= c < 96 and 0 <= r < 96) or q["cells"][r * 96 + c] not in (1, 2):
+            return None
+        name = state.split("[")[0].split(":")[1]
+        return tuple(int(v * (0.85 + (h >> 8) % 30 / 100)) for v in (29, 26, 23)) if any(b in name for b in self.BURNS) and "arata" not in name else None
+
+    def blaze(self, eye):
+        """The flames on the cells that burn and the column of smoke, as FuocoClient draws them: (corners from the eye, normal, uv, picture, light)."""
+        q = self.fire
+        base = os.path.join(city.ROOT, "src", "features", "provincia", "client", "resources", "assets", "trapani_mafia", "textures", "entity", "fuoco")
+        flames, smoke = (np.asarray(Image.open(os.path.join(base, n + ".png")).convert("RGBA")) for n in ("fiamme", "fumo"))
+        live = [i for i, c in enumerate(q["cells"]) if c == 1]
+        r = np.random.default_rng(3)
+        x0, y0, z0 = self.origin
+        h, d, w = self.blocks.shape
+
+        def top(x, z):
+            i, k = int(x) - x0, int(z) - z0
+            if not (0 <= i < w and 0 <= k < d):
+                return None
+            column = np.flatnonzero(self.whole[self.blocks[:, k, i]])
+            return y0 + (int(column[-1]) + 1 if len(column) else 0)
+        for i in live:
+            for k in range(3):
+                x, z = q["x0"] + (i % 96) * 4 + r.uniform(0, 4), q["z0"] + (i // 96) * 4 + r.uniform(0, 4)
+                y = top(x, z)
+                if y is None or math.hypot(x - eye[0], z - eye[2]) > 170:
+                    continue
+                high = r.uniform(1.1, 3.2)
+                dx, dz = x - eye[0], z - eye[2]
+                n = max(0.01, math.hypot(dx, dz))
+                rx, rz = -dz / n * high * 0.36, dx / n * high * 0.36
+                lx, lz = q["wx"] * high * 0.45, q["wz"] * high * 0.45
+                p = np.array([(x - rx + lx, y + high, z - rz + lz), (x + rx + lx, y + high, z + rz + lz), (x + rx, y, z + rz), (x - rx, y, z - rz)]) - eye
+                m = np.cross(p[3] - p[0], p[1] - p[0])
+                m /= np.linalg.norm(m)
+                if np.dot(m, p[0]) > 0:
+                    m = -m
+                frame = int(r.integers(8))
+                yield p, m, (frame * 2, 0, frame * 2 + 2, 16), flames, np.array([1.15, 1.08, 1.0])
+        if not live:
+            return
+        strong = min(1, max(0.12, len(live) / 170))
+        sky = np.array([0.42, 0.36, 0.3]) if self.dusk else np.array([0.2, 0.2, 0.22]) if self.night else np.array([1.0, 1.0, 1.0])
+        some = [live[k * len(live) // min(14, len(live))] for k in range(min(14, len(live)))]
+        for k in range(420):
+            age = (k + 0.5) / 420
+            i = some[int(r.integers(len(some)))]
+            bx, bz = q["x0"] + (i % 96 + 0.5) * 4, q["z0"] + (i // 96 + 0.5) * 4
+            up, ground = age ** 0.8 * (50 + 190 * strong), top(bx, bz)
+            ground = ground if ground is not None else top(x0 + w // 2, z0 + d // 2)
+            lean = up * 0.95 * age + 6 * age
+            c = np.array([bx + q["wx"] * lean + math.sin(age * 9 + k) * (2 + 9 * age), ground + 2 + up, bz + q["wz"] * lean + math.cos(age * 8 + k) * (2 + 9 * age)]) - eye
+            size = (9 + age * (34 + 66 * strong)) * r.uniform(0.8, 1.3)
+            to = c / np.linalg.norm(c)
+            across = np.cross(to, (0, 1, 0))
+            across = across / np.linalg.norm(across) * size / 2
+            high = np.cross(across, to)
+            high = high / np.linalg.norm(high) * size / 2
+            p = np.array([c - across + high, c + across + high, c + across - high, c - across - high])
+            grey = (70 + 105 * age + r.uniform(0, 15)) / 255
+            much = min(1, age * 10) * (1 - age) ** 1.1 * (0.36 + 0.3 * strong) * 0.72
+            tile = smoke[:, 32 * (k % 4):32 * (k % 4) + 32].copy()
+            tile[..., :3] = np.clip(tile[..., :3] * grey * np.array([1.0, 0.96, 0.9]) * 1.25, 0, 255)
+            tile[..., 3] = np.minimum(240, tile[..., 3] * much).astype(np.uint8)
+            yield p, -to, (0, 0, 16, 16), tile, sky
 
     @staticmethod
     def drops(canvas, depth, f, width, height):
@@ -426,7 +509,7 @@ def main(argv):
     if len(argv) < 6:
         print(__doc__)
         return
-    name, numbers, rest = argv[0], [float(v) for v in argv[1:6]], [a for a in argv[6:] if not a.startswith(("figure=", "acqua="))]
+    name, numbers, rest = argv[0], [float(v) for v in argv[1:6]], [a for a in argv[6:] if not a.startswith(("figure=", "acqua=", "fuoco="))]
     figures = [a[7:] for a in argv[6:] if a.startswith("figure=")]
     for a in argv[6:]:
         if a.startswith("acqua="):  # the colour of the water in the biome, #rrggbb
@@ -440,6 +523,10 @@ def main(argv):
     size = (int(rest[1]), int(rest[2])) if len(rest) > 2 else (1280, 720)
     scene = Scene(name, night, dusk)
     scene.rain = rain
+    for a in argv[6:]:
+        if a.startswith("fuoco="):
+            with open(a[6:], encoding="utf-8") as f:
+                scene.fire = json.load(f)
     for path in figures:
         with open(path, encoding="utf-8") as f:
             scene.figures += json.load(f)

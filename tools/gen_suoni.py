@@ -954,6 +954,79 @@ def wade(k):
     return wave + drops
 
 
+@sound("provincia", group="fuoco_crepitio")
+def fuoco_crepitio_1():
+    """Dry grass and bushes that burn: a low breath that comes and goes, and over it the snaps, near and far."""
+    return blaze(0)
+
+
+@sound("provincia", group="fuoco_crepitio")
+def fuoco_crepitio_2():
+    return blaze(1)
+
+
+def blaze(k):
+    t = time(2.4)
+    r = rng(761 + k)
+    breath = band(noise(len(t), 771 + k), 90, 620) * (0.6 + 0.25 * np.sin(2 * np.pi * 0.8 * t + k) + 0.15 * np.sin(2 * np.pi * 2.3 * t))
+    snaps = np.zeros(len(t))
+    for start in np.sort(r.uniform(0, 2.3, 46)):
+        u = np.maximum(0, t - start)
+        snaps += (t >= start) * band(noise(len(t), int(start * 9000) + k), 1400, 7200) * np.exp(-u * r.uniform(170, 520)) * r.uniform(0.4, 2.6)
+    edge = np.minimum(1, np.minimum(t, 2.4 - t) * 8)
+    return (0.55 * breath + snaps) * edge
+
+
+@sound("provincia", group="flabello_colpo")
+def flabello_colpo_1():
+    """The beater comes down flat on the grass: rubber on the ground, the sparks that hiss."""
+    return beat(0)
+
+
+@sound("provincia", group="flabello_colpo")
+def flabello_colpo_2():
+    return beat(1)
+
+
+def beat(k):
+    t = time(0.36)
+    slap = band(noise(len(t), 781 + k), 180, 1500) * np.exp(-t * 34) * np.minimum(1, t * 900)
+    hiss = 0.35 * band(noise(len(t), 791 + k), 3000, 8000) * np.minimum(1, t * 60) * np.exp(-t * 13)
+    return slap + hiss + 0.6 * np.sin(2 * np.pi * (120 - 10 * k) * t) * np.exp(-t * 40)
+
+
+@sound("provincia", group="elicottero_aib")
+def elicottero_aib_1():
+    """The blades of a light helicopter: a soft thump eighteen times a second, the whine of the turbine over it."""
+    t = time(1.0)
+    beat_ = 18.0
+    phase = (t * beat_) % 1
+    thump = np.exp(-phase * 7) * (np.sin(2 * np.pi * 74 * t) + 0.6 * band(noise(len(t), 801), 90, 420))
+    whine = 0.12 * np.sin(2 * np.pi * 1180 * t) + 0.07 * np.sin(2 * np.pi * 2360 * t) + 0.12 * band(noise(len(t), 802), 900, 3600)
+    edge = np.minimum(1, np.minimum(t, 1.0 - t) * 14)
+    return (thump + whine) * edge
+
+
+@sound("provincia", group="anfibio_aib")
+def anfibio_aib_1():
+    """Two turboprops low over the hill: the drone of the propellers a little out of step."""
+    t = time(1.8)
+    drone = sum(g * np.sin(2 * np.pi * h * 46 * t) + 0.8 * g * np.sin(2 * np.pi * h * 47.3 * t) for h, g in ((1, 1.0), (2, 0.8), (3, 0.55), (4, 0.3), (6, 0.2), (8, 0.1)))
+    air = 0.5 * band(noise(len(t), 811), 200, 1800)
+    edge = np.minimum(1, np.minimum(t, 1.8 - t) * 5)
+    return (drone + air) * edge
+
+
+@sound("provincia", group="lancio_acqua")
+def lancio_acqua_1():
+    """Tons of water that fall on a hill: a rush, the blow, the rain that follows."""
+    t = time(2.6)
+    rush = band(noise(len(t), 821), 500, 5200) * np.minimum(1, t * 2.4) * np.exp(-np.maximum(0, t - 0.9) * 2.4)
+    blow = 1.4 * band(noise(len(t), 822), 60, 500) * np.exp(-np.abs(t - 0.95) * 7)
+    rain = 0.35 * band(noise(len(t), 823), 1800, 8000) * np.clip((t - 1.0) * 3, 0, 1) * np.exp(-np.maximum(0, t - 1.2) * 1.9)
+    return rush + blow + rain
+
+
 def bark(starts, low):
     t = time(starts[-1] + 0.4)
     out = np.zeros(len(t))
@@ -979,7 +1052,7 @@ def cowbell(k):
 
 
 # from how far one hears it, in blocks, when it is more than sixteen
-REACH = {"campanaccio": 40, "motore_autobus": 36, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
+REACH = {"campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
 
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(MADE)

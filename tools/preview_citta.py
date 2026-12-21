@@ -33,6 +33,8 @@ SKY = (168, 200, 228)
 # the light on each side, as in the game
 LIGHT = {"up": 1.0, "down": 0.5, "north": 0.8, "south": 0.8, "west": 0.6, "east": 0.6}
 TINTS = {"grass": (138, 155, 92), "leaves": (98, 130, 66), "water": (63, 118, 228)}
+# what takes a colour only when a fire has gone over it (tools/tinte_fuoco.py): painted as it is
+WHITE = ("dry_grass", "poppy", "dandelion", "oxeye_daisy", "allium", "coarse_dirt", "trapani_mafia:")
 
 
 class Assets:
@@ -206,7 +208,7 @@ class View:
                             corners = [turn(c, axis, -v[axis]) for c in corners]
                     uv = f.get("uv") or default_uv(face, a, b)
                     tint = None
-                    if "tintindex" in f:
+                    if "tintindex" in f and not any(w in name for w in WHITE):
                         tint = TINTS["grass" if "grass" in name else "leaves"]
                     out.append((corners, uv, f.get("rotation", 0), texture, tint, e.get("light_emission", 0), e.get("shade_direction_override")))
         return out

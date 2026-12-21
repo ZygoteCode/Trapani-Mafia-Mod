@@ -7,5 +7,6 @@ public final class ProvinciaClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		ProvinciaApp.register();
+		it.trapanimafia.provincia.client.fuoco.FuocoClient.register();
 	}
 }

@@ -41,16 +41,20 @@ public final class Volontari {
 	}
 
 	/** Keeps a team at a place, or sends it home. To be called every couple of seconds. */
-	static void tiene(ServerLevel city, String key, int x, int z, int many, boolean active, Compito job) {
+	public static void tiene(ServerLevel city, String key, int x, int z, int many, boolean active, Compito job) {
 		boolean near = active && city.players().stream().anyMatch(p -> Math.hypot(p.getX() - x, p.getZ() - z) < NEAR) && city.getChunkSource().getChunkNow(x >> 4, z >> 4) != null;
 		if (!near) {
 			congeda(key);
 			return;
 		}
 		Turno t = TURNI.computeIfAbsent(key, k -> new Turno(x, z, new ArrayList<>()));
+		if (t.x() != x || t.z() != z) { // the place moves: a team along the edge of a fire
+			t = new Turno(x, z, t.chi());
+			TURNI.put(key, t);
+		}
 		t.chi().removeIf(id -> ResidentsFeature.director().entityOf(id) == null);
 		if (t.chi().size() < many) {
-			List<Resident> near20 = Paesani.neighbours(x, z, 900, r -> r.faction.isEmpty() && !r.profession().lawEnforcement() && r.identity().age() >= 19 && r.identity().age() <= 66
+			List<Resident> near20 = Paesani.neighbours(x, z, key.startsWith("fuoco/") ? 6_000 : 900, r -> r.faction.isEmpty() && !r.profession().lawEnforcement() && r.identity().age() >= 19 && r.identity().age() <= 66
 					&& ResidentsFeature.director().entityOf(r.id()) == null && !inTurno(r.id()), 24);
 			near20.sort(Comparator.comparingLong(r -> CityHash.mix(r.id().getLeastSignificantBits() ^ key.hashCode())));
 			for (Resident r : near20) {
@@ -88,7 +92,7 @@ public final class Volontari {
 	}
 
 	/** Sends home the teams of a kind that are not among those given. */
-	static void soltanto(String prefix, java.util.Set<String> keys) {
+	public static void soltanto(String prefix, java.util.Set<String> keys) {
 		for (Iterator<String> i = new ArrayList<>(TURNI.keySet()).iterator(); i.hasNext(); ) {
 			String key = i.next();
 			if (key.startsWith(prefix) && !keys.contains(key)) {
@@ -102,7 +106,7 @@ public final class Volontari {
 	}
 
 	/** At which place of a kind somebody is a volunteer now, or null. */
-	static String posto(String prefix, UUID who) {
+	public static String posto(String prefix, UUID who) {
 		for (Map.Entry<String, Turno> e : TURNI.entrySet()) {
 			if (e.getKey().startsWith(prefix) && e.getValue().chi().contains(who)) {
 				return e.getKey();
@@ -112,7 +116,7 @@ public final class Volontari {
 	}
 
 	/** Puts the yellow jacket on somebody. */
-	static void veste(CittadinoEntity e, it.trapanimafia.personaggi.Accessorio head, it.trapanimafia.personaggi.Accessorio hand, it.trapanimafia.residents.model.Gesto habit) {
+	public static void veste(CittadinoEntity e, it.trapanimafia.personaggi.Accessorio head, it.trapanimafia.personaggi.Accessorio hand, it.trapanimafia.residents.model.Gesto habit) {
 		CitizenAccessories.part(e, Abito.PROTEZIONE_CIVILE, head, hand, null, habit);
 	}
 

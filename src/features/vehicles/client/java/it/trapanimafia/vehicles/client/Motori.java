@@ -32,7 +32,7 @@ public final class Motori {
 	static net.minecraft.sounds.SoundEvent sound(VehicleType kind) {
 		return switch (kind) {
 			case MOTORINO -> VehiclesFeature.MOTORE_MOTORINO;
-			case UTILITARIA -> VehiclesFeature.MOTORE_UTILITARIA;
+			case UTILITARIA, FUORISTRADA -> VehiclesFeature.MOTORE_UTILITARIA;
 			case MOTOCARRO -> VehiclesFeature.MOTORE_MOTOCARRO;
 			case AUTOBUS, CAMION, CORRIERA, CISTERNA -> VehiclesFeature.MOTORE_AUTOBUS;
 			case TRATTORE -> VehiclesFeature.MOTORE_TRATTORE;

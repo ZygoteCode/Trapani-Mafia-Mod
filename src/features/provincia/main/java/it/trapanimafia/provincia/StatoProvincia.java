@@ -111,6 +111,16 @@ public final class StatoProvincia {
 		}
 	}
 
+	/** Something that happened in the world and not in the numbers: a fire, for who has a package of its own. */
+	public void nota(long day, String comune, String tipo, String... dati) {
+		fatto(day, comune, tipo, dati);
+	}
+
+	/** Moves how a problem of a comune stands. */
+	public void muovi(String comune, Problema p, double by) {
+		paesi.get(comune).sposta(p, by);
+	}
+
 	void fatto(long day, String comune, String tipo, String... dati) {
 		fatti.addFirst(new Fatto(day, comune, tipo, List.of(dati)));
 	}

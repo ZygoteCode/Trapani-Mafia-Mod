@@ -9,6 +9,7 @@ import it.trapanimafia.core.provincia.Allerte.Livello;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.dialogue.Spoken;
 import it.trapanimafia.phone.PhoneService;
+import it.trapanimafia.provincia.fuoco.Rischio;
 import it.trapanimafia.residents.entity.CittadinoEntity;
 import it.trapanimafia.residents.model.Resident;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -30,7 +31,7 @@ public final class AllerteMeteo implements DialogueOptions.Provider {
 	private static final String KEY = "trapani_mafia.allerta.";
 	/** When the alert for tomorrow is given, and when the one of today is said again. */
 	static final double AVVISO = 16, MATTINA = 6.5;
-	private static final Map<UUID, Long> DOMANI = new HashMap<>(), OGGI = new HashMap<>();
+	private static final Map<UUID, Long> DOMANI = new HashMap<>(), OGGI = new HashMap<>(), FUOCO = new HashMap<>();
 
 	private AllerteMeteo() {
 	}
@@ -70,6 +71,10 @@ public final class AllerteMeteo implements DialogueOptions.Provider {
 				DOMANI.put(p.getUUID(), day);
 				PhoneService.notify(p, from, "comune", Component.translatable(KEY + "domani", titolo(Racconto.SCHERMO, next), consiglio(Racconto.SCHERMO, next),
 						Allerte.scuoleChiuse(day + 1) && DailyEvents.schoolShut.test(day + 1) ? Component.translatable(KEY + "scuole") : Component.empty()));
+			}
+			if (hour >= 8 && hour < 18 && Rischio.livello(Rischio.di(day)) == Rischio.Livello.ESTREMO && FUOCO.getOrDefault(p.getUUID(), Long.MIN_VALUE) != day) {
+				FUOCO.put(p.getUUID(), day);
+				PhoneService.notify(p, from, "comune", Component.translatable(KEY + "incendi"));
 			}
 			if (hour >= MATTINA && hour < 20 && now.almeno(Livello.ARANCIONE) && OGGI.getOrDefault(p.getUUID(), Long.MIN_VALUE) != day) {
 				OGGI.put(p.getUUID(), day);

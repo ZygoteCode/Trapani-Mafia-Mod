@@ -315,7 +315,8 @@ public final class TrafficDirector {
 				return;
 			}
 			e.setTraffic(true);
-			e.setColor(rng.nextInt(VehicleType.COLORS));
+			// of the pick-ups most are of the farmers, one in ten of the foresters; that of the fires goes only where there is one
+			e.setColor(kind != VehicleType.FUORISTRADA ? rng.nextInt(VehicleType.COLORS) : rng.nextInt(10) == 0 ? 1 : 2 + rng.nextInt(2));
 			// now and then a lesson of the driving school in the traffic, in its opening hours (phase 19 [UL-22])
 			long today = it.trapanimafia.core.CityCalendar.day(city.getOverworldClockTime());
 			if (kind == VehicleType.UTILITARIA && rng.nextInt(18) == 0 && Autoscuola.open(today, it.trapanimafia.core.CityCalendar.hour(city.getOverworldClockTime()))) {
@@ -344,7 +345,7 @@ public final class TrafficDirector {
 			return roll < 84 ? VehicleType.UTILITARIA : VehicleType.CAMION;
 		}
 		if (country) {
-			return roll < 70 ? VehicleType.UTILITARIA : roll < 78 ? VehicleType.CAMION : roll < 82 ? VehicleType.MOTORINO : VehicleType.MOTOCARRO;
+			return roll < 70 ? VehicleType.UTILITARIA : roll < 78 ? VehicleType.CAMION : roll < 82 ? VehicleType.MOTORINO : roll < 91 ? VehicleType.FUORISTRADA : VehicleType.MOTOCARRO;
 		}
 		if (province) { // in the towns the three-wheeler is still a way of life
 			return roll < 64 ? VehicleType.UTILITARIA : roll < 78 ? VehicleType.MOTORINO : VehicleType.MOTOCARRO;
@@ -438,6 +439,7 @@ public final class TrafficDirector {
 			case CAMION, CISTERNA -> 0.24f;
 			case BICI, MONOPATTINO -> 0.2f;
 			case TRATTORE -> 0.19f;
+			case FUORISTRADA -> 0.34f;
 		};
 		boolean open = !Abitato.of(data).hamlet(e.getBlockX(), e.getBlockZ());
 		if (open && kind != VehicleType.TRATTORE && !kind.pedals()) {

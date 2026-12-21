@@ -22,6 +22,7 @@ import it.trapanimafia.provincia.Racconto;
 import it.trapanimafia.provincia.StatoProvincia;
 import it.trapanimafia.provincia.Strade;
 import it.trapanimafia.provincia.Tratte;
+import it.trapanimafia.provincia.fuoco.Rischio;
 import it.trapanimafia.viaggi.Provincia;
 import it.trapanimafia.viaggi.Rotte;
 import it.trapanimafia.core.provincia.Corriere;
@@ -225,6 +226,13 @@ final class ProvinciaApp implements PhoneApps.App {
 		}
 		if (theme == Problema.ACQUA) {
 			y = sources(g, font, x, y, w, s);
+		} else if (theme == Problema.INCENDI) {
+			int danger = Rischio.di(s.giorno);
+			Rischio.Livello level = Rischio.livello(danger);
+			g.fill(x, y, x + w, y + 7, 0xFFD6DCE2);
+			g.fill(x, y, x + w * danger / 100, y + 7, new int[] {0xFF5E9E4A, 0xFFE8C22A, 0xFFE8842A, 0xFFC02B22}[level.ordinal()]);
+			y = wrap(g, font, Component.translatable("trapani_mafia.fuoco.rischio", Component.translatable("trapani_mafia.fuoco.livello." + level.name().toLowerCase(Locale.ROOT))).withStyle(ChatFormatting.BOLD), x, y + 10, w, INK);
+			y = wrap(g, font, Component.translatable("trapani_mafia.fuoco.consiglio." + level.name().toLowerCase(Locale.ROOT)), x, y, w, SOFT) + 3;
 		}
 		y = wrap(g, font, Component.translatable(KEY + "meteo", Racconto.SCHERMO.tempo(s.giorno)), x, y, w, SOFT) + 3;
 		y = wrap(g, font, Component.translatable(KEY + "ultime").withStyle(ChatFormatting.BOLD), x, y, w, HEAD);

@@ -29,6 +29,7 @@ class VeicoliMeshTest {
 			VehicleType.TRATTORE, List.of("wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr", "driver", "rimorchio")));
 
 	static {
+		PARTS.put(VehicleType.FUORISTRADA, List.of("wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr", "driver"));
 		PARTS.put(VehicleType.CISTERNA, List.of("wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr", "wheel_rl2", "wheel_rr2", "driver"));
 	}
 
