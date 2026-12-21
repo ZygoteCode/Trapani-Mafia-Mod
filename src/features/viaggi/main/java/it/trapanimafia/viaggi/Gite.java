@@ -118,8 +118,9 @@ public final class Gite {
 	}
 
 	private static void back(ServerPlayer p, String island) {
-		boolean feast = Feste.PLACES.contains(island);
 		Provincia.Meta comune = Provincia.TRIPS.get(island);
+		boolean feast = Feste.PLACES.contains(island) && (comune == null || island.equals(Feste.of(CityCalendar.day(p.level().getOverworldClockTime()))));
+		comune = feast ? null : comune;
 		if (AWAY.remove(p.getUUID()) == null || !ISLANDS.contains(island) && !island.equals(MARSALA) && !feast && comune == null) {
 			return;
 		}

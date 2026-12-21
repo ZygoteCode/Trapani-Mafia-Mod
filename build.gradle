@@ -215,7 +215,7 @@ tasks.register('importBus', JavaExec) {
 	mainClass = 'it.trapanimafia.importer.BusImporter'
 	maxHeapSize = '4g'
 	args = [file('city-data/atm/linee.json').absolutePath, file('src/features/world/main/resources/data/trapani_mafia/city/trapani_city.tpcd').absolutePath,
-		file('src/features/world/main/resources/data/trapani_mafia/autobus/linee.json').absolutePath]
+		file('src/features/world/main/resources/data/trapani_mafia/autobus/linee.json').absolutePath, file('city-data/atm/corriere.json').absolutePath]
 }
 
 // ./gradlew importCity  -> regenerates the city data from the Geofabrik extract (see docs/CITY_DATA_SOURCES.md)

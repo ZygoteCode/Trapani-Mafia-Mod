@@ -61,6 +61,10 @@ public final class StatoProvincia {
 	/** The surface of the provincial stretches, 0 to 100. */
 	public Map<String, Integer> fondo = new TreeMap<>();
 	public Consorzio.Dati consorzio = new Consorzio.Dati();
+	/** The railway by Milo. */
+	public Milo.Dati milo = new Milo.Dati();
+	/** For how many days the shops of the islands still have goods. */
+	public Map<String, Integer> scorte = new TreeMap<>();
 	/** The latest first. */
 	public List<Fatto> fatti = new ArrayList<>();
 
@@ -108,6 +112,8 @@ public final class StatoProvincia {
 		fatti.removeIf(f -> f.giorno() <= day - MEMORIA);
 		Consorzio.avanza(this, day);
 		Strade.avanza(this, day);
+		Milo.avanza(this, day);
+		Mari.avanza(this, day);
 		SplittableRandom rng = new SplittableRandom(day * 0xBF58476D1CE4E5B9L ^ 0x9A35EL);
 		Tempo.Stagione season = Tempo.stagione(day);
 		Tempo.Giorno w = Tempo.di(day);
@@ -195,7 +201,7 @@ public final class StatoProvincia {
 			}
 		}
 		p.corre = false;
-		fatto(day, c.id(), k.uscente() ? "rieletto" : "eletto", k.persona().intero(), String.valueOf(share), runoff ? "1" : "0", String.valueOf(p.affluenza));
+		fatto(day, c.id(), k.uscente() ? "rieletto" : "eletto", k.persona().intero(), String.valueOf(share), runoff ? "1" : "0", String.valueOf(p.affluenza), k.persona().donna() ? "1" : "0");
 	}
 
 	/** Whether a comune is in campaign: the week before the first round and the one before the runoff. */

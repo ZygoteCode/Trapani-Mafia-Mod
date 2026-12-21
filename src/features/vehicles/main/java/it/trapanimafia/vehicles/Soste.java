@@ -56,7 +56,7 @@ final class Soste {
 		for (int k = 0; k < signs.length; k++) {
 			int[] at = room(city, out, (int) foot[0] - 16 - 7 * k, (int) foot[1] - 14, 2, 6);
 			if (at != null) {
-				out.add(new Sosta(VehicleType.AUTOBUS, 3, at[0] + 0.5, at[1] + 0.5, 0f, false, signs[k], from, to));
+				out.add(new Sosta(VehicleType.CORRIERA, 2, at[0] + 0.5, at[1] + 0.5, 0f, false, signs[k], from, to));
 			}
 		}
 		for (int k = 0; k < 4; k++) {

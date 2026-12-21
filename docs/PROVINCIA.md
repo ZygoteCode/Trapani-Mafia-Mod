@@ -33,9 +33,20 @@ La fase 20 della roadmap ([ROADMAP.md](ROADMAP.md)), dallo studio [studi/PROVINC
 - `Tratte`: provinciali, regionali e statali tagliate in 256 tratti con un nome («SP21, tra Palma e Marausa»).
 - `Strade`: con le piogge forti gli allagamenti in pianura e le frane in collina, i cedimenti dove il fondo è finito, i lavori del Consorzio; chiuse o a senso unico alternato, con la data che slitta; il fondo che si consuma e che solo i lavori rimettono a posto. Nessun paese resta isolato (se succederebbe, il tratto resta aperto a senso alternato). `ritardo(comune)` dice quanti minuti in più ci vogliono da Trapani.
 
+### Le corriere e i pendolari [PV-6]
+- `core/provincia/Corriere` (`comuni/corriere.json`, da `tools/gen_orari_corriere.py`): dieci linee delle «Autolinee Poiana» (inventate, C1-C10) con tappe, minuti sulla rete vera, prezzi e partenze per inverno, estate e festivi, più la S1 che sostituisce il treno. Dentro la città sono linee di `Linee` come gli autobus (`city-data/atm/corriere.json` + `./gradlew importBus`): si vedono arrivare al Terminal, stanno sui tabelloni e nell'app Partenze, scioperano, fanno ritardo.
+- Il mezzo è `VehicleType.CORRIERA` (Blockbench, `tools/gen_veicoli.py`): quattro livree, compagnia dei paesi, navetta di Birgi, gite, sostitutivi.
+- `core/provincia/Pendolari` (`comuni/pendolari.json`, da `tools/gen_pendolari.py`): gli spostamenti tra i 25 comuni per studio e lavoro dal censimento ISTAT 2011 (15.397 persone verso Trapani). I pendolari di `Visitors` vengono dai paesi in queste proporzioni, con la loro corsa e il ritardo di oggi; `Compaesani` li fa parlare del viaggio e del paese.
+- `viaggi/Provincia`: il biglietto vale per la prossima corsa; alla partenza si sale se si è vicino al Terminal, altrimenti il biglietto passa alla corsa dopo.
+
+### La ferrovia e il mare [PV-8, PV-9, PV-36]
+- `Milo`: i lavori della linea via Milo giorno per giorno, con gli intoppi; il collaudo; la riapertura di sabato. `gameplay.miloCycles` dice quanto dura (0: mai). Finché è chiusa gira la S1, che quattro volte su dieci è puntuale e una su dodici non passa.
+- `Mari`: sei collegamenti con la loro stagione e il vento che li ferma; le scorte di Favignana e Pantelleria, che senza nave calano.
+- `Agenda`: patroni, votazioni, assemblee e inaugurazioni dei prossimi giorni.
+
 ## Sul telefono
 
-L'app **Provincia** (`provincia/client/ProvinciaApp`) ha quattro pagine: la **mappa** disegnata dai dati (`CartaProvincia`: zone o un problema a colori, strade, ferrovia, tratti chiusi, il giocatore; si tocca un comune per aprirlo), le **strade**, il **Consorzio** con l'emiciclo, le casse e le delibere, i **comuni**. La pagina di un comune comincia da oggi (abitanti, patrono, problemi, sindaco, voto, giunta e consiglio, ultime notizie) e continua con le pagine degli studi (`memoria/client/PagineProvincia`).
+L'app **Provincia** (`provincia/client/ProvinciaApp`) ha sei pagine: la **mappa** disegnata dai dati (`CartaProvincia`: zone o un problema a colori, strade, ferrovia, tratti chiusi, il giocatore; si tocca un comune per aprirlo), le **strade**, gli **orari** di corriere, treni e mare, l'**agenda** delle due settimane, il **Consorzio** con l'emiciclo, le casse e le delibere, i **comuni**. La pagina di un comune comincia da oggi (abitanti, patrono, problemi, sindaco, voto, giunta e consiglio, ultime notizie) e continua con le pagine degli studi (`memoria/client/PagineProvincia`).
 
 ## Prove e anteprime
 

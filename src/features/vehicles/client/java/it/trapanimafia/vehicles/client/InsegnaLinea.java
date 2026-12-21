@@ -34,7 +34,12 @@ final class InsegnaLinea extends RenderLayer<VehicleRenderState, VehicleModel> {
 	private record Where(float y, float z, float lean, float wide, float tall, float sideZ, float sideX, float sideY, float backY, float backZ) {
 	}
 
-	private static final Where LARGE = new Where(39, -73.15f, 0, 35, 3.7f, -43, 20.1f, 40.1f, 39.3f, 73.15f), SMALL = new Where(35.3f, -43.65f, 9, 27, 2.9f, -16.5f, 17.1f, 36.1f, 35.8f, 43.15f);
+	private static final Where LARGE = new Where(39, -73.15f, 0, 35, 3.7f, -43, 20.1f, 40.1f, 39.3f, 73.15f), SMALL = new Where(35.3f, -43.65f, 9, 27, 2.9f, -16.5f, 17.1f, 36.1f, 35.8f, 43.15f),
+			COACH = new Where(47, -81.15f, 0, 35, 3.7f, -52, 20.1f, 46.3f, 47, 81.15f);
+
+	private static Where where(VehicleType kind) {
+		return kind == VehicleType.MINIBUS ? SMALL : kind == VehicleType.CORRIERA ? COACH : LARGE;
+	}
 
 	private final Font font;
 	private final Where where;
@@ -42,12 +47,12 @@ final class InsegnaLinea extends RenderLayer<VehicleRenderState, VehicleModel> {
 	InsegnaLinea(RenderLayerParent<VehicleRenderState, VehicleModel> parent, Font font, VehicleType kind) {
 		super(parent);
 		this.font = font;
-		where = kind == VehicleType.MINIBUS ? SMALL : LARGE;
+		where = where(kind);
 	}
 
 	/** The words of a sign "23 Ospedale", the end of the line in pieces that find room beside the number. */
 	static Words words(Font font, String sign, VehicleType kind) {
-		Where w = kind == VehicleType.MINIBUS ? SMALL : LARGE;
+		Where w = where(kind);
 		int space = sign.indexOf(' ');
 		String number = space < 0 ? sign : sign.substring(0, space), end = space < 0 ? "" : sign.substring(space + 1);
 		int wide = font.width(number), room = (int) (w.wide / (w.tall / CAPITAL)) - Math.max(wide, 12) - 5;

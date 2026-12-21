@@ -1,5 +1,7 @@
 package it.trapanimafia.residents.sim;
 
+import it.trapanimafia.core.provincia.Pendolari;
+import it.trapanimafia.core.provincia.Corriere;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DailyEvents;
 import it.trapanimafia.residents.gen.NameBank;
@@ -45,7 +47,11 @@ public final class Visitors {
 	private record Stop(double from, Activity activity, int x, int z) {
 	}
 
-	private record Guest(Resident who, Kind kind, List<Stop> stops, double[][] luggage) {
+	/** @param town the comune a commuter comes from, and {@code run} the coach or the train they come with; empty for the others */
+	private record Guest(Resident who, Kind kind, List<Stop> stops, double[][] luggage, String town, String run) {
+		Guest(Resident who, Kind kind, List<Stop> stops, double[][] luggage) {
+			this(who, kind, stops, luggage, "", "");
+		}
 	}
 
 	/** The sights one goes to, in the order of a walk from the port to the sea beyond the walls; those farther off need the bus. */
@@ -440,22 +446,66 @@ public final class Visitors {
 	private static void commuters(CityRepository.Loaded city, long day, List<Guest> all) {
 		int weekday = CityCalendar.weekday(day);
 		List<int[]> schools = pois(city, PoiKind.SCHOOL, PoiKind.UNIVERSITY), offices = pois(city, PoiKind.OFFICE, PoiKind.BANK, PoiKind.TOWNHALL, PoiKind.COURTHOUSE, PoiKind.HOSPITAL);
-		int[] buses = poi(city, PoiKind.BUS_STATION, 1), trains = sight(city, "stazione");
-		if (weekday == 6 || CityCalendar.holiday(day) || buses == null || trains == null || schools.isEmpty() || offices.isEmpty()) {
+		int[] buses = near(city.data(), city.index(), Linee.TERMINAL_X, Linee.TERMINAL_Z), trains = sight(city, "stazione");
+		if (weekday == 6 || CityCalendar.holiday(day) || trains == null || schools.isEmpty() || offices.isEmpty()) {
 			return;
 		}
+		// those of the census who come by coach or by train: from each town as many as they are
+		List<Pendolari.Flusso> in = Pendolari.verso("trapani").stream().filter(f -> f.mezzi() > 0 && (f.treno() > 0 || Corriere.serve(f.da()))).toList();
+		double people = in.stream().mapToDouble(Pendolari.Flusso::mezzi).sum();
 		for (int n = 0; n < COMMUTERS; n++) {
 			SplittableRandom rng = random(17, 4, n); // the same people every day
-			boolean pupil = n % 5 < 3, female = rng.nextBoolean();
+			double pick = rng.nextDouble() * people;
+			Pendolari.Flusso flow = in.getLast();
+			for (Pendolari.Flusso f : in) {
+				pick -= f.mezzi();
+				if (pick <= 0) {
+					flow = f;
+					break;
+				}
+			}
+			boolean pupil = n % 5 < 3 && flow.studio() > 0, female = rng.nextBoolean();
 			if (!pupil && weekday == 5) {
 				continue;
 			}
-			int[] from = rng.nextInt(3) == 0 ? trains : buses, to = pupil ? schools.get(rng.nextInt(schools.size())) : offices.get(rng.nextInt(offices.size()));
+			boolean train = !Corriere.serve(flow.da()) || rng.nextInt(flow.corriera() + flow.treno()) < flow.treno();
+			int[] from = train ? trains : buses, to = pupil ? schools.get(rng.nextInt(schools.size())) : offices.get(rng.nextInt(offices.size()));
 			int age = pupil ? 14 + rng.nextInt(6) : 25 + rng.nextInt(38);
 			Resident who = person("pendolare:" + n, female, age, NameBank.firstName(female, age, rng), NameBank.surname(rng), pupil ? Profession.STUDENTE : Profession.IMPIEGATO, from, to, "", 5000 + n, rng);
-			double arrives = 7.2 + rng.nextDouble() * 0.5, leaves = pupil ? 13.5 + rng.nextDouble() * 0.2 : rng.nextBoolean() ? 14 + rng.nextDouble() * 0.3 : 17.5 + rng.nextDouble() * 0.4;
+			double arrives = 7.2 + rng.nextDouble() * 0.5, leaves = pupil ? 13.5 + rng.nextDouble() * 0.2 : rng.nextBoolean() ? 14 + rng.nextDouble() * 0.3 : 17.5 + rng.nextDouble() * 0.4, gone = leaves + 1.1;
+			String run = "treno";
+			if (!train) {
+				// the last coach that is in time, as late as the roads make it today; and home with the first after school, or after work
+				Corriere.Corsa come = null, back = null;
+				for (Corriere.Corsa c : Corriere.ritorno(flow.da(), day)) {
+					come = come == null || c.arriva() <= (pupil ? 485 : 530) ? c : come;
+				}
+				int free = pupil ? 13 * 60 + 40 : rng.nextBoolean() ? 14 * 60 : 16 * 60 + 50;
+				for (Corriere.Corsa c : Corriere.andata(flow.da(), day)) {
+					back = back == null || back.parte() < free ? c : back;
+				}
+				if (come == null || back == null) {
+					continue;
+				}
+				arrives = (come.arriva() + Pendolari.ritardo.applyAsInt(flow.da())) / 60.0 + rng.nextDouble() * 0.05;
+				gone = back.parte() / 60.0;
+				leaves = Math.max(arrives + 1, gone - 0.35 - rng.nextDouble() * 0.2);
+				run = come.linea().codice();
+			}
 			all.add(new Guest(who, Kind.COMMUTER, List.of(new Stop(arrives, Activity.PASSEGGIATA, from[0], from[1]), new Stop(arrives + 0.3, pupil ? Activity.SCHOOL : Activity.WORK, to[0], to[1]),
-					new Stop(leaves, Activity.PASSEGGIATA, from[0], from[1]), new Stop(leaves + 1.1, Activity.SLEEP, from[0], from[1])), new double[0][]));
+					new Stop(leaves, Activity.PASSEGGIATA, from[0], from[1]), new Stop(gone, Activity.SLEEP, from[0], from[1])), new double[0][], flow.da(), run));
 		}
+	}
+
+	/** The town a commuter comes from, by the id of the comune; null for everybody else. */
+	public static String town(UUID id) {
+		Guest g = BY_ID.get(id);
+		return g == null || g.town.isEmpty() ? null : g.town;
+	}
+
+	/** The coach a commuter comes with («C5»), or "treno"; null for everybody else. */
+	public static String run(UUID id) {
+		Guest g = BY_ID.get(id);
+		return g == null || g.run.isEmpty() ? null : g.run;
 	}
 }

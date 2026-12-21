@@ -24,7 +24,11 @@ public enum VehicleType {
 	/** The electric scooter for hire (phase 19 [UL-25]): one stands on it, twenty an hour at the most, no fuel, no licence, a helmet. */
 	MONOPATTINO("monopattino", 0.6f, 1.3f, 0.125f, 0.007f, 6.0f, 0.02f, new float[][]{{0f, 0.8f, -0.05f}}),
 	/** The lorry of a player who carries goods to the ferry (phase 19 [UL-42]): eight metres, a high cab, the box with the curtains; the C licence is the B here. */
-	CAMION("autocarro", 2.5f, 3.6f, 0.19f, 0.005f, 2.4f, 0.04f, new float[][]{{0.56f, 1.6f, 3.35f}, {-0.56f, 1.6f, 3.35f}});
+	CAMION("autocarro", 2.5f, 3.6f, 0.19f, 0.005f, 2.4f, 0.04f, new float[][]{{0.56f, 1.6f, 3.35f}, {-0.56f, 1.6f, 3.35f}}),
+	/** The coach of the towns of the province (phase 20 [PV-6]): ten metres, a high floor with the luggage under it, five rows of high seats, one door by the driver. */
+	CORRIERA("corriera", 2.6f, 3.4f, 0.2f, 0.006f, 2.3f, 0.04f, new float[][]{
+			{0.7f, 0.93f, 2.9f}, {-0.7f, 0.93f, 2.9f}, {0.7f, 0.93f, 1.3f}, {-0.7f, 0.93f, 1.3f}, {0.7f, 0.93f, -0.3f}, {-0.7f, 0.93f, -0.3f}, {0.7f, 0.93f, -1.9f}, {-0.7f, 0.93f, -1.9f},
+			{0.7f, 0.93f, -3.5f}, {-0.7f, 0.93f, -3.5f}});
 
 	public static final int COLORS = 4;
 
@@ -111,9 +115,18 @@ public enum VehicleType {
 		return this == BICI || this == MONOPATTINO;
 	}
 
-	/** The buses, large and small: people get on and off at the stops. */
+	/** The buses, large and small, and the coach: people get on and off at the stops. */
 	public boolean bus() {
-		return this == AUTOBUS || this == MINIBUS;
+		return this == AUTOBUS || this == MINIBUS || this == CORRIERA;
+	}
+
+	/** Where the door one gets on by is, ahead of the middle: by the driver on the coach. And how high the floor is over the road. */
+	double door() {
+		return this == CORRIERA ? 4.2 : -0.2;
+	}
+
+	double floor() {
+		return this == CORRIERA ? 0.81 : Passeggeri.FLOOR;
 	}
 
 	public String nameKey() {

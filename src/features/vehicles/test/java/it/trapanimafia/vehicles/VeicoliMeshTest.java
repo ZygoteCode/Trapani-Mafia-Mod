@@ -24,7 +24,8 @@ class VeicoliMeshTest {
 			VehicleType.MINIBUS, List.of("wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr", "driver", "hull", "vetri"),
 			VehicleType.BICI, List.of("front_wheel", "rear_wheel", "driver", "pedali"),
 			VehicleType.MONOPATTINO, List.of("front_wheel", "rear_wheel", "driver", "piantone"),
-			VehicleType.CAMION, List.of("wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr", "wheel_rl2", "wheel_rr2", "driver"));
+			VehicleType.CAMION, List.of("wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr", "wheel_rl2", "wheel_rr2", "driver"),
+			VehicleType.CORRIERA, List.of("wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr", "driver", "hull", "vetri"));
 
 	private static int count(BufferedImage image, boolean glass) {
 		int n = 0;
@@ -70,6 +71,7 @@ class VeicoliMeshTest {
 		assertWindow(VehicleType.AUTOBUS, 20, 38);
 		assertWindow(VehicleType.MINIBUS, 17, 34);
 		assertWindow(VehicleType.CAMION, 36, 55);
+		assertWindow(VehicleType.CORRIERA, 26, 43);
 	}
 
 	private static void assertWindow(VehicleType kind, int low, int high) {

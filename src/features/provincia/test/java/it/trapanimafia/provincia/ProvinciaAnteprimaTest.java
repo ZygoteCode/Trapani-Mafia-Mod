@@ -2,7 +2,9 @@ package it.trapanimafia.provincia;
 
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParser;
+import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.provincia.Comuni;
+import it.trapanimafia.core.provincia.Corriere;
 import it.trapanimafia.core.provincia.Mappa;
 import it.trapanimafia.core.provincia.Tempo;
 import org.junit.jupiter.api.Test;
@@ -70,6 +72,15 @@ class ProvinciaAnteprimaTest {
 		out.put("comuni", towns);
 		out.put("ritardi", late);
 		out.put("tempo", Tempo.di(s.giorno));
+		List<Object> lines = new ArrayList<>(), sea = new ArrayList<>();
+		for (Corriere.Linea l : Corriere.all()) {
+			lines.add(Map.of("codice", l.codice(), "capolinea", l.capolinea(), "tappe", l.tappe(), "partenze", l.partenze(s.giorno)));
+		}
+		out.put("corriere", lines);
+		out.put("treni", it.trapanimafia.world.live.treno.Treni.departures(s.giorno).stream().map(t -> Corriere.ora((int) (CityCalendar.hour(t.longValue()) * 60))).toList());
+		Mari.CORSE.forEach(c -> sea.add(Map.of("porto", c.porto(), "meta", c.meta(), "mezzo", c.mezzo(), "minuti", c.minuti(), "esito", Mari.oggi(c, s.giorno).name().toLowerCase())));
+		out.put("mare", sea);
+		out.put("agenda", Agenda.prossimi(s, s.giorno, 15));
 		out.put("prossimaConsorzio", Consorzio.prossima(s, s.giorno + 1));
 		Path to = Path.of("build/anteprime-provincia/stato.json");
 		Files.createDirectories(to.getParent());

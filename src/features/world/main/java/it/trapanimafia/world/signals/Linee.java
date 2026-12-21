@@ -25,6 +25,9 @@ public final class Linee {
 	/** The lines the town pays for on a day (the pollicino of the traffic plan, phase 19 [UL-46]): none by itself. */
 	public static volatile java.util.function.BiPredicate<Linea, Long> free = (line, day) -> false;
 
+	/** The lines that do not run any more on a day: the coaches that stand in for the trains, when the railway is open again (phase 20 [PV-8]). */
+	public static volatile java.util.function.BiPredicate<Linea, Long> suspended = (line, day) -> false;
+
 	/** A stop: how far along the round it is, where, and its name. */
 	public record Fermata(double way, int x, int z, String name) {
 	}
@@ -118,7 +121,7 @@ public final class Linee {
 			int n = 0;
 			boolean strike = sciopero(day);
 			for (int t : plan) {
-				if (!strike || garantita(t)) {
+				if ((!strike || garantita(t)) && !salta(day, t)) {
 					out[n++] = t + ritardo(day, t);
 				}
 			}
@@ -130,8 +133,22 @@ public final class Linee {
 		/** How late a run is, in minutes: most on time, three in ten one to three minutes late, one in ten four to nine; two more with the scirocco. Pure. */
 		public int ritardo(long day, int departure) {
 			long h = it.trapanimafia.world.gen.CityHash.mix(day * 0x4A7EL + departure * 31L + label.hashCode() * 0x9E37L);
-			int roll = (int) Math.floorMod(h, 100L), late = roll < 60 ? 0 : roll < 90 ? 1 + (int) Math.floorMod(h >>> 8, 3L) : 4 + (int) Math.floorMod(h >>> 12, 6L);
+			int roll = (int) Math.floorMod(h, 100L);
+			if (instead()) { // the coach that stands in for the train: on time four times in ten, a quarter of an hour late often, half an hour now and then
+				return roll < 40 ? 0 : roll < 75 ? 5 + (int) Math.floorMod(h >>> 8, 11L) : 18 + (int) Math.floorMod(h >>> 12, 20L);
+			}
+			int late = roll < 60 ? 0 : roll < 90 ? 1 + (int) Math.floorMod(h >>> 8, 3L) : 4 + (int) Math.floorMod(h >>> 12, 6L);
 			return late > 0 && CityWeather.of(day) == CityWeather.Wind.SCIROCCO ? late + 2 : late;
+		}
+
+		/** Whether it stands in for the trains of a line that is shut. */
+		public boolean instead() {
+			return label.startsWith("S");
+		}
+
+		/** Whether a run is left out without a word: one in twelve of those that stand in for the trains. Pure. */
+		public boolean salta(long day, int departure) {
+			return instead() && Math.floorMod(it.trapanimafia.world.gen.CityHash.mix(day * 0x5A17AL + departure * 53L), 12L) == 0;
 		}
 
 		/** How late the next bus of the line at a point of the round is, in minutes; 0 when on time or when none comes. Pure. */
@@ -154,7 +171,7 @@ public final class Linee {
 		/** The departures of the timetable of a day, as printed, or an empty list. */
 		public int[] scheduled(long day) {
 			boolean feast = CityCalendar.weekday(day) == 6 || CityCalendar.holiday(day), hot = summer(day);
-			if (summerOnly && !hot || winterOnly && hot) {
+			if (summerOnly && !hot || winterOnly && hot || suspended.test(this, day)) {
 				return new int[0];
 			}
 			int[] t = feast ? sunday : hot && summer != null ? summer : winter != null ? winter : sunday;

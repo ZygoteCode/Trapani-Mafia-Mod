@@ -252,12 +252,12 @@ final class Passeggeri {
 
 	/** On the floor of the bus just inside the door. */
 	private static Vec3 inside(VehicleEntity bus) {
-		return bus.position().add(new Vec3(-(bus.kind().width() / 2 - 0.45), FLOOR, -0.2).yRot(-bus.getYRot() * Mth.DEG_TO_RAD));
+		return bus.position().add(new Vec3(-(bus.kind().width() / 2 - 0.45), bus.kind().floor(), bus.kind().door()).yRot(-bus.getYRot() * Mth.DEG_TO_RAD));
 	}
 
 	/** Before the door, on the right of the bus. */
 	private static Vec3 door(VehicleEntity bus) {
-		return bus.position().add(new Vec3(-(bus.kind().width() / 2 + 0.9), 0, -0.2).yRot(-bus.getYRot() * Mth.DEG_TO_RAD));
+		return bus.position().add(new Vec3(-(bus.kind().width() / 2 + 0.9), 0, bus.kind().door()).yRot(-bus.getYRot() * Mth.DEG_TO_RAD));
 	}
 
 	/** Off the bus, or away from the pole, and on foot to where they were going. */

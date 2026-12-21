@@ -31,7 +31,8 @@ public final class BusImporter {
 	}
 
 	public static void main(String[] args) throws Exception {
-		Path in = Path.of(args[0]), city = Path.of(args[1]), out = Path.of(args[2]);
+		// the urban lines, then those of the coaches of the towns (tools/gen_orari_corriere.py)
+		Path in = Path.of(args[0]), city = Path.of(args[1]), out = Path.of(args[2]), coaches = args.length > 3 ? Path.of(args[3]) : null;
 		CityData data;
 		try (InputStream stream = Files.newInputStream(city)) {
 			data = CityDataIO.read(stream);
@@ -39,6 +40,9 @@ public final class BusImporter {
 		CityIndex index = new CityIndex(data);
 		int[] zone = {-1900, -4600, 13800, 10900};
 		JsonObject all = JsonParser.parseString(Files.readString(in)).getAsJsonObject();
+		if (coaches != null) {
+			JsonParser.parseString(Files.readString(coaches)).getAsJsonObject().getAsJsonArray("linee").forEach(all.getAsJsonArray("linee")::add);
+		}
 		JsonArray lines = new JsonArray();
 		for (JsonElement e : all.getAsJsonArray("linee")) {
 			JsonObject line = e.getAsJsonObject();

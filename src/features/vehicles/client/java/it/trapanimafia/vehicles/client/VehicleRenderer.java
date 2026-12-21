@@ -70,7 +70,7 @@ public final class VehicleRenderer extends LivingEntityRenderer<VehicleEntity, V
 	/** Vehicles are longer than their (square) hitbox: cull with a box as long as the model. */
 	@Override
 	protected net.minecraft.world.phys.AABB getBoundingBoxForCulling(VehicleEntity entity, float partialTick) {
-		double reach = entity.kind() == VehicleType.AUTOBUS ? 5.0 : entity.kind() == VehicleType.MINIBUS ? 3.0 : 2.0;
+		double reach = entity.kind() == VehicleType.AUTOBUS ? 5.0 : entity.kind() == VehicleType.CORRIERA ? 5.4 : entity.kind() == VehicleType.MINIBUS ? 3.0 : 2.0;
 		return super.getBoundingBoxForCulling(entity, partialTick).inflate(reach, 0.5, reach);
 	}
 }

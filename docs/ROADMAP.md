@@ -361,7 +361,10 @@ Ogni comune della provincia come luogo da abitare: area generata, stile urbano, 
 ⏳ Manuale degli stili urbani e profili stradali per comune (pianta, materiali, facciate, vicoli, fondi) [PV-4, PV-5].
 
 **Spostarsi**
-⏳ Corriere di linea con orari veri e pendolari tra i paesi e Trapani, ferrovia con bus sostitutivi e riapertura, collegamenti marittimi che saltano col vento, porti minori, strada vera tra due paesi, mappa e agenda della provincia sul telefono [PV-6, PV-8, PV-9, PV-37, PV-38, PV-39].
+✅ Dieci linee di corriere di una compagnia inventata che girano davvero in città e arrivano al Terminal con il loro orario, il modello della corriera fatto in Blockbench, i pendolari che vengono dai paesi nelle proporzioni del censimento ISTAT e raccontano viaggio e novità, il biglietto per la corsa giusta [PV-6].
+✅ La ferrovia via Milo chiusa, con l'autobus sostitutivo S1 che ritarda e a volte salta, i lavori con gli intoppi e la riapertura con la festa dopo i cicli scelti nella configurazione [PV-8]. Resta il treno che si vede sul binario di Milo a linea riaperta.
+✅ Sei collegamenti di mare che restano in porto col vento e le scorte delle isole [PV-9; parte di PV-36]; agenda e orari della provincia sul telefono [PV-39].
+⏳ Porti minori e strada vera tra due paesi, con le aree generate [PV-37, PV-38].
 ✅ Bollettino della viabilità provinciale: 256 tratti con il loro nome, allagamenti, frane, cedimenti e lavori sulla rete vera, le date che slittano, i minuti in più per ogni paese [PV-7].
 
 **Vita civica inventata**

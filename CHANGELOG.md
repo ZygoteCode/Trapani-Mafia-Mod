@@ -10,6 +10,10 @@
 - **Chi governa**: ogni comune ha un sindaco inventato con il suo modo di fare, la giunta con le deleghe, il consiglio con le liste civiche; si vota ogni cinque cicli con la regola siciliana del 40% e il ballottaggio, chi ha governato bene viene riconfermato una volta.
 - **Il Libero Consorzio**: l'assemblea dei sindaci, il presidente eletto con voto ponderato, le casse di strade, scuole e ambiente, una delibera ogni mercoledì che apre cantieri veri nel bollettino.
 - **Il bollettino delle strade**: allagamenti, frane, cedimenti e lavori sulle provinciali e statali vere, con le date che slittano e i minuti in più per arrivare in ogni paese.
+- **Le corriere dei paesi**: dieci linee delle «Autolinee Poiana» (inventate) che arrivano davvero al Terminal con il loro orario, la corriera nuova fatta in Blockbench con il bagagliaio e le tendine, i pendolari della mattina che vengono dai paesi nelle proporzioni vere del censimento e raccontano com'è andato il viaggio e che cosa succede da loro; il biglietto vale per una corsa e la corriera parte senza chi non c'è.
+- **La ferrovia via Milo**: chiusa come nella realtà, con l'autobus sostitutivo S1 che ritarda e a volte non passa, i lavori che inciampano nei tombini dell'Ottocento e la riapertura con la festa (`gameplay.miloCycles`).
+- **Per mare**: aliscafi, traghetto e gite in barca che restano in porto col vento; quando la nave non parte a Favignana e Pantelleria finisce il pane fresco.
+- **Orari e agenda**: due pagine nuove dell'app Provincia, con le prossime corse, i treni, il mare e le feste, i voti e le assemblee dei venticinque comuni.
 - Per chi sviluppa: `tools/telefono.py` disegna le pagine del telefono con le misure e i caratteri del gioco.
 
 ### Trapani che funziona (fase 19)

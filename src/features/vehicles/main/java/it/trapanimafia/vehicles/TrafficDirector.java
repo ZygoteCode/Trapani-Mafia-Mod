@@ -346,7 +346,7 @@ public final class TrafficDirector {
 			case UTILITARIA -> 0.36f;
 			case MOTORINO -> 0.32f;
 			case MOTOCARRO -> 0.24f;
-			case AUTOBUS, MINIBUS -> 0.26f;
+			case AUTOBUS, MINIBUS, CORRIERA -> 0.26f;
 			case CAMION -> 0.24f;
 			case BICI, MONOPATTINO -> 0.2f;
 		};
@@ -509,7 +509,7 @@ public final class TrafficDirector {
 			return false;
 		}
 		double fx = dx / dist, fz = dz / dist;
-		double reach = e.kind() == VehicleType.AUTOBUS ? 5.8 : e.kind() == VehicleType.MINIBUS ? 3.9 : 1.2 + e.kind().width();
+		double reach = e.kind() == VehicleType.AUTOBUS ? 5.8 : e.kind() == VehicleType.CORRIERA ? 6.3 : e.kind() == VehicleType.MINIBUS ? 3.9 : 1.2 + e.kind().width();
 		Vec3 ahead = e.position().add(fx * reach, 0, fz * reach);
 		AABB box = new AABB(ahead.x - 1.1, ahead.y, ahead.z - 1.1, ahead.x + 1.1, ahead.y + 2, ahead.z + 1.1);
 		for (Entity other : city.getEntities(e, box, x -> x instanceof LivingEntity && !e.hasPassenger(x) && !(x.getVehicle() == e))) {

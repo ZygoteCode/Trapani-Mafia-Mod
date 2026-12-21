@@ -1,17 +1,36 @@
 package it.trapanimafia.provincia;
 
+import it.trapanimafia.core.ModLang;
 import it.trapanimafia.core.provincia.Comuni;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 
 import java.util.List;
 import java.util.Locale;
 
-/** What happens in the province, in words (phase 20): the same facts for the app, the papers and the radio. */
-public final class Racconto {
+/**
+ * What happens in the province, in words (phase 20): the same facts for the app, the papers, the radio and who tells them in the street. {@code T} is what the words are
+ * made of: a component for the screen, or a plain string in one of the languages for who speaks.
+ */
+public final class Racconto<T> {
 	private static final String KEY = "trapani_mafia.provincia.";
 
-	private Racconto() {
+	/** Puts a text together from its key and what goes in it. */
+	public interface Lingua<T> {
+		T say(String key, Object... args);
+	}
+
+	/** For the screen of the player. */
+	public static final Racconto<Component> SCHERMO = new Racconto<>(Component::translatable);
+
+	/** For who speaks a language of the mod (ModLang.SICILIAN, ITALIAN, ENGLISH). */
+	public static Racconto<String> voce(String language) {
+		return new Racconto<>((key, args) -> ModLang.text(language, key, args));
+	}
+
+	private final Lingua<T> in;
+
+	private Racconto(Lingua<T> in) {
+		this.in = in;
 	}
 
 	/** «42,3%» from thousandths. */
@@ -20,48 +39,72 @@ public final class Racconto {
 	}
 
 	/** «un giorno», «12 giorni». */
-	public static MutableComponent giorni(long n) {
-		return n == 1 ? Component.translatable(KEY + "giorno_uno") : Component.translatable(KEY + "giorni", n);
+	public T giorni(long n) {
+		return n == 1 ? in.say(KEY + "giorno_uno") : in.say(KEY + "giorni", String.valueOf(n));
 	}
 
 	/** «una volta», «3 volte». */
-	public static MutableComponent volte(int n) {
-		return n == 1 ? Component.translatable(KEY + "volta_una") : Component.translatable(KEY + "volte", n);
+	public T volte(int n) {
+		return n == 1 ? in.say(KEY + "volta_una") : in.say(KEY + "volte", String.valueOf(n));
 	}
 
 	/** «SP21, tra Marausa e Birgi». */
-	public static MutableComponent tratta(String strada, String da, String a) {
-		return a.isEmpty() ? Component.translatable(KEY + "tratta_una", strada, da) : Component.translatable(KEY + "tratta", strada, da, a);
+	public T tratta(String strada, String da, String a) {
+		return a.isEmpty() ? in.say(KEY + "tratta_una", strada, da) : in.say(KEY + "tratta", strada, da, a);
 	}
 
 	/** What the Consorzio does with a decision: a road done again, or one of the works for schools and environment. */
-	public static MutableComponent opera(String voce, String oggetto, String comune) {
+	public T opera(String voce, String oggetto, String comune) {
 		if (voce.equals("strade")) {
 			Tratte.Tratta t = Tratte.of(oggetto);
-			return t == null ? Component.translatable(KEY + "opera.strade.nessuna") : Component.translatable(KEY + "opera.strade", tratta(t.strada(), t.da(), t.a()));
+			return t == null ? in.say(KEY + "opera.strade.nessuna") : in.say(KEY + "opera.strade", tratta(t.strada(), t.da(), t.a()));
 		}
-		return Component.translatable(KEY + "opera." + voce + "." + oggetto, Comuni.of(comune).nome());
+		return in.say(KEY + "opera." + voce + "." + oggetto, Comuni.of(comune).nome());
 	}
 
-	private static String soldi(String thousands) {
-		return String.format(Locale.ITALY, "%,d.000 €", Integer.parseInt(thousands));
+	/** «47 min», «7 h 30». */
+	public static String durata(int minutes) {
+		return minutes < 100 ? minutes + " min" : String.format(Locale.ROOT, "%d h %02d", minutes / 60, minutes % 60);
+	}
+
+	static String soldi(int thousands) {
+		return String.format(Locale.ITALY, "%,d.000 €", thousands);
 	}
 
 	/** A fact in a sentence. */
-	public static MutableComponent di(StatoProvincia.Fatto f) {
+	public T di(StatoProvincia.Fatto f) {
 		String town = Comuni.of(f.comune()).nome(), key = KEY + "fatto." + f.tipo();
 		List<String> d = f.dati();
+		// the town after a road, unless the road already says it
+		String where = f.tipo().startsWith("strada_") && !town.equals(d.get(1)) && !town.equals(d.get(2)) ? " (" + town + ")" : "";
 		return switch (f.tipo()) {
-			case "strada_riaperta" -> Component.translatable(key, tratta(d.get(0), d.get(1), d.get(2)), town);
-			case "strada_rinvio" -> Component.translatable(key, tratta(d.get(0), d.get(1), d.get(2)), town, giorni(Long.parseLong(d.get(3))));
-			case "strada_chiusa", "strada_alternata" -> Component.translatable(key, tratta(d.get(0), d.get(1), d.get(2)), town, Component.translatable(KEY + "causa." + d.get(3)), giorni(Long.parseLong(d.get(4))));
-			case "delibera_si", "delibera_no" -> Component.translatable(key, opera(d.get(0), d.get(1), f.comune()), soldi(d.get(2)), d.get(3), d.get(4));
-			case "delibera_senza_soldi" -> Component.translatable(key, opera(d.get(0), d.get(1), f.comune()), soldi(d.get(2)));
-			case "consorzio_eletto" -> Component.translatable(key, town, quota(Integer.parseInt(d.get(0))));
-			case "campagna" -> Component.translatable(key, town, d.get(0));
-			case "ballottaggio" -> Component.translatable(key, town, d.get(0), quota(Integer.parseInt(d.get(1))), d.get(2), quota(Integer.parseInt(d.get(3))));
-			case "eletto", "rieletto" -> Component.translatable(d.get(2).equals("1") ? key + "_ballottaggio" : key, town, d.get(0), quota(Integer.parseInt(d.get(1))), d.get(3));
-			default -> Component.translatable(key, town);
+			case "strada_riaperta" -> in.say(key, tratta(d.get(0), d.get(1), d.get(2)), where);
+			case "strada_rinvio" -> in.say(key, tratta(d.get(0), d.get(1), d.get(2)), where, giorni(Long.parseLong(d.get(3))));
+			case "strada_chiusa", "strada_alternata" -> in.say(key, tratta(d.get(0), d.get(1), d.get(2)), where, in.say(KEY + "causa." + d.get(3)), giorni(Long.parseLong(d.get(4))));
+			case "delibera_si", "delibera_no" -> in.say(key, opera(d.get(0), d.get(1), f.comune()), soldi(Integer.parseInt(d.get(2))), d.get(3), d.get(4));
+			case "delibera_senza_soldi" -> in.say(key, opera(d.get(0), d.get(1), f.comune()), soldi(Integer.parseInt(d.get(2))));
+			case "consorzio_eletto" -> in.say(key, town, quota(Integer.parseInt(d.get(0))));
+			case "campagna" -> in.say(key, town, d.get(0));
+			case "ballottaggio" -> in.say(key, town, d.get(0), quota(Integer.parseInt(d.get(1))), d.get(2), quota(Integer.parseInt(d.get(3))));
+			case "eletto", "rieletto" -> in.say(key + (d.get(2).equals("1") ? "_ballottaggio" : "") + (d.get(4).equals("1") ? "_f" : ""), town, d.get(0), quota(Integer.parseInt(d.get(1))), d.get(3));
+			case "milo_intoppo" -> in.say(key + "." + d.get(0));
+			case "milo_avanza" -> in.say(key, d.get(0));
+			case "milo_collaudo" -> in.say(key, giorni(Long.parseLong(d.get(0))));
+			default -> in.say(key, town);
 		};
+	}
+
+	/** Something of the agenda. */
+	public T di(Agenda.Voce v) {
+		Object[] args = new Object[v.dati().size() + 1];
+		args[0] = Comuni.of(v.comune()).nome();
+		for (int i = 1; i < args.length; i++) {
+			args[i] = v.dati().get(i - 1);
+		}
+		return in.say(KEY + "agenda." + v.tipo(), args);
+	}
+
+	T say(String key, Object... args) {
+		return in.say(key, args);
 	}
 }

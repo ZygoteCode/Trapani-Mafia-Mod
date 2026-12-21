@@ -35,7 +35,7 @@ public final class PrimiPassi {
 		NOME(PrimiPassi::introduced),
 		CORSO(p -> nearStreet(p, "Corso Vittorio Emanuele", 30)),
 		ARANCINA(p -> used(p, FoodFeature.ARANCINA)),
-		AUTOBUS(p -> p.getVehicle() instanceof VehicleEntity v && (v.kind() == VehicleType.AUTOBUS || v.kind() == VehicleType.MINIBUS)),
+		AUTOBUS(p -> p.getVehicle() instanceof VehicleEntity v && (v.kind().bus())),
 		MURA(p -> onTheWalls(p.getX(), p.getZ()));
 
 		final Predicate<ServerPlayer> done;

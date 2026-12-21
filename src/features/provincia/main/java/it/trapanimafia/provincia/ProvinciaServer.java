@@ -3,11 +3,17 @@ package it.trapanimafia.provincia;
 import com.mojang.serialization.Codec;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.TrapaniIds;
+import it.trapanimafia.core.provincia.Comuni;
+import it.trapanimafia.core.provincia.Mappa;
+import it.trapanimafia.core.provincia.Pendolari;
+import it.trapanimafia.viaggi.Provincia;
+import it.trapanimafia.world.signals.Linee;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -15,6 +21,9 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 /** The province in a world (phase 20 [PV-1, PV-43]): kept with the overworld, a day more every day, sent to who opens the app. */
 public final class ProvinciaServer {
@@ -55,12 +64,37 @@ public final class ProvinciaServer {
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
 			state = null;
 			of = null;
+			known(null);
 		});
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			if (server.getTickCount() % 200 == 73) {
 				today(server);
 			}
 		});
+		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> send(handler.player));
+		// what the others ask of the province: how late the coaches are, whether the railway is open, whether the ferry sails
+		Pendolari.ritardo = comune -> LATE.getOrDefault(comune, 0);
+		Linee.suspended = (line, day) -> line.instead() && seen != null && seen.milo.stato == Milo.Stato.APERTA;
+		Provincia.sails = (comune, day) -> !comune.equals("pantelleria") || Mari.oggi(Mari.of("pantelleria"), day) == Mari.Esito.PARTE;
+	}
+
+	/** The province as this side knows it: that of the server, or the last one it sent. */
+	public static volatile StatoProvincia seen;
+	private static final Map<String, Integer> LATE = new ConcurrentHashMap<>();
+
+	/** Something has changed: how late the coaches are is worked out again. Both sides. */
+	public static void known(StatoProvincia s) {
+		seen = s;
+		LATE.clear();
+		if (s != null && !s.chiusure.isEmpty()) {
+			Mappa.Albero ways = Mappa.get().albero(Comuni.of("trapani"), Strade.chiuse(s));
+			for (Comuni.Profilo c : Comuni.all()) {
+				int late = Strade.ritardo(s, c, ways).minuti();
+				if (late > 0) {
+					LATE.put(c.id(), late);
+				}
+			}
+		}
 	}
 
 	/** The province today: read, or begun, and brought to the day of the world. */
@@ -70,6 +104,9 @@ public final class ProvinciaServer {
 			String saved = server.overworld().getAttached(STATO);
 			state = saved == null ? null : StatoProvincia.leggi(saved);
 			of = server;
+			if (state != null) {
+				known(state);
+			}
 		}
 		if (state == null || state.giorno > day + 3) { // a clock put back by hand: one begins again
 			state = StatoProvincia.nuovo(day);
@@ -81,9 +118,14 @@ public final class ProvinciaServer {
 		return state;
 	}
 
-	/** Whoever changes something of the province says so: it is written down. */
+	/** Whoever changes something of the province says so: it is written down, and everybody knows. */
 	public static void save(MinecraftServer server) {
-		server.overworld().setAttached(STATO, state.scrivi());
+		String text = state.scrivi();
+		server.overworld().setAttached(STATO, text);
+		known(state);
+		for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+			ServerPlayNetworking.send(p, new Vista(text));
+		}
 	}
 
 	static void send(ServerPlayer p) {

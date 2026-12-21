@@ -7,5 +7,6 @@ public final class ProvinciaFeature implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ProvinciaServer.register();
+		Compaesani.register();
 	}
 }

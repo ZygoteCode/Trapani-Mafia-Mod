@@ -184,6 +184,7 @@ class App:
         key = "fatto." + kind
         if kind.startswith("strada"):
             road = self.tratta(*d[:3])
+            town = "" if town in d[1:3] else " (" + town + ")"
             return self.t(key, road, town, *([self.t("causa." + d[3]), self.giorni(d[4])] if len(d) == 5 else [self.giorni(v) for v in d[3:]]))
         if kind.startswith("delibera"):
             return self.t(key, self.opera(d[0], d[1], f["comune"]), self.soldi(d[2]), *d[3:])
@@ -191,13 +192,19 @@ class App:
             return self.t(key, town, self.quota(int(d[0])))
         if kind == "ballottaggio":
             return self.t(key, town, d[0], self.quota(int(d[1])), d[2], self.quota(int(d[3])))
+        if kind == "milo_intoppo":
+            return self.t(key + "." + d[0])
+        if kind == "milo_avanza":
+            return self.t(key, d[0])
+        if kind == "milo_collaudo":
+            return self.t(key, self.giorni(d[0]))
         if kind in ("eletto", "rieletto"):
-            return self.t(key + ("_ballottaggio" if d[2] == "1" else ""), town, d[0], self.quota(int(d[1])), d[3])
+            return self.t(key + ("_ballottaggio" if d[2] == "1" else "") + ("_f" if d[4] == "1" else ""), town, d[0], self.quota(int(d[1])), d[3])
         return self.t(key, town, *d)
 
     def tabs(self, g, x, y, w, on):
         at = x
-        for n, p in enumerate(("mappa", "strade", "consorzio", "comuni")):
+        for n, p in enumerate(("mappa", "strade", "orari", "agenda", "consorzio", "comuni")):
             wide = g.width(self.t("pagina." + p)) + 7
             if at > x and at + wide > x + w:
                 at, y = x, y + 15
@@ -205,6 +212,10 @@ class App:
             g.text(self.t("pagina." + p), at + 4, y + 3, 0xFFFFFFFF if n == on else INK)
             at += wide + 2
         return y + 17
+
+    @staticmethod
+    def durata(m):
+        return "%d min" % m if m < 100 else "%d h %02d" % (m // 60, m % 60)
 
     def giorni(self, n):
         return self.t("giorno_uno") if int(n) == 1 else self.t("giorni", n)
@@ -264,8 +275,64 @@ class App:
             y = g.wrap(self.t("strade.fondo", self.tratta(q["strada"], q["da"], q["a"]), v), x, y, w, INK)
         return g.wrap(self.t("strade.nota"), x, y + 3, w, GREY, italic=True)
 
-    def consorzio(self, g, x, y, w):
+    def orari(self, g, x, y, w, now=13 * 60 + 5, line="C5"):
+        ora = lambda t: "%d:%02d" % (t // 60, t % 60)  # noqa: E731
         y = self.tabs(g, x, y, w, 2)
+        y = g.wrap(self.t("orari.corriere", "Autolinee Poiana"), x, y, w, HEAD, True)
+        milo = self.s["milo"]
+        for l in self.d["corriere"]:
+            instead = l["codice"].startswith("S")
+            if instead and milo["stato"] == "APERTA":
+                continue
+            g.fill(x, y, x + 19, y + 10, 0xFFC08A2E if instead else 0xFF2F6B4F)
+            g.centered(l["codice"], x + 10, y + 1, 0xFFFFFFFF)
+            g.text(l["capolinea"], x + 23, y + 1, INK)
+            y += 11
+            left = [ora(t) for t in l["partenze"] if t >= now][:4]
+            y = g.wrap("  ".join(left) if left else self.t("orari.finite"), x + 23, y, w - 23, SOFT if left else GREY)
+            if l["codice"] == line:
+                for q in l["tappe"]:
+                    late = self.d["ritardi"][q["comune"]]["minuti"]
+                    y = g.wrap(self.t("orari.tappa", self.profiles[q["comune"]]["nome"], self.durata(q["minuti"] + late), ("%.2f €" % (q["prezzo"] / 100)).replace(".", ",")), x + 23, y, w - 23, BAD if late >= 2 else INK)
+            y += 2
+        y = g.wrap(self.t("orari.treni"), x, y + 2, w, HEAD, True)
+        y = g.wrap(self.t("orari.marsala", "  ".join(self.d["treni"])), x, y, w, INK)
+        done = int(milo["fatto"] / 10)
+        y = g.wrap(self.t("orari.milo." + milo["stato"].lower(), done, self.giorni(max(1, milo["apertura"] - self.s["giorno"]))), x, y, w, GOOD if milo["stato"] == "APERTA" else GOLD)
+        if milo["stato"] == "LAVORI":
+            g.fill(x, y + 1, x + w, y + 5, 0xFFD6DCE2)
+            g.fill(x, y + 1, x + w * milo["fatto"] / 1000, y + 5, 0xFFC08A2E)
+            y += 8
+        y = g.wrap(self.t("orari.mare"), x, y + 3, w, HEAD, True)
+        for c in self.d["mare"]:
+            colour = {"parte": GOOD, "mare_grosso": BAD}.get(c["esito"], GREY)
+            g.fill(x, y + 2, x + 5, y + 7, colour)
+            y = g.wrap(self.t("orari.rotta", self.profiles[c["porto"]]["nome"], self.profiles[c["meta"]]["nome"], self.t("orari.mezzo." + c["mezzo"]), self.durata(c["minuti"])), x + 9, y, w - 9, INK)
+            y = g.wrap(self.t("orari.esito." + c["esito"]), x + 9, y, w - 9, colour) + 1
+        for k in ("favignana", "pantelleria"):
+            left = self.s["scorte"].get(k, 6)
+            y = g.wrap(self.t("orari.scorte_piene" if left >= 5 else "orari.scorte" if left else "orari.scorte_finite", self.profiles[k]["nome"], self.giorni(max(1, left))), x, y, w, GREY if left >= 5 else BAD)
+        return g.wrap(self.t("orari.nota"), x, y + 3, w, GREY, italic=True)
+
+    def agenda(self, g, x, y, w):
+        y = self.tabs(g, x, y, w, 3)
+        y = g.wrap(self.t("agenda.titolo"), x, y, w, HEAD, True)
+        day = None
+        for v in self.d["agenda"]:
+            if v["giorno"] != day:
+                day = v["giorno"]
+                left = day - self.s["giorno"]
+                when = self.t("giorno.%d" % (day % 7))
+                when = self.t("agenda.oggi", when) if left == 0 else self.t("agenda.domani", when) if left == 1 else self.t("agenda.tra", when, left)
+                y += 3
+                g.fill(x, y + 9, x + w, y + 10, 0xFFD6DCE2)
+                y = g.wrap(when, x, y, w, GOOD if left == 0 else GOLD, True) + 1
+            g.fill(x, y + 2, x + 4, y + 6, 0xFF000000 | ZONES[self.profiles[v["comune"]]["zona"]])
+            y = g.wrap(self.t("agenda." + v["tipo"], self.profiles[v["comune"]]["nome"], *v["dati"]), x + 8, y, w - 8, INK) + 1
+        return y
+
+    def consorzio(self, g, x, y, w):
+        y = self.tabs(g, x, y, w, 4)
         d = self.s["consorzio"]
         y = g.wrap(self.t("consorzio.titolo"), x, y, w, HEAD, True)
         a = self.d["comuni"][d["presidente"]]["sindaco"]
@@ -368,6 +435,12 @@ def main():
         p = Telefono(app.lang["trapani_mafia.phone.app.provincia"], HEAD, lungo=True)
         p.pagina(draw)
         phones.append(p)
+    more = []
+    for draw in (app.mappa, app.orari, app.agenda):
+        p = Telefono(app.lang["trapani_mafia.phone.app.provincia"], HEAD, lungo=True, ora="13:05")
+        p.pagina(draw)
+        more.append(p)
+    affianca(os.path.join(OUT, "telefono-orari.png"), more, "Le pagine Orari e Agenda dell'app Provincia, disegnate fuori dal gioco con gli stessi dati e le stesse misure: non sono schermate.")
     affianca(os.path.join(OUT, "telefono.png"), phones, "L'app Provincia disegnata fuori dal gioco con gli stessi dati e le stesse misure: non è una schermata. Le pagine lunghe sono mostrate per intero.")
     carta(data, app.lang)
 

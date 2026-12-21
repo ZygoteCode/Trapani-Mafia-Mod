@@ -34,6 +34,8 @@ COLOURS = {
     "utilitaria": ["#B3261E", "#E8E8E6", "#2E5FA8", "#E3B23C"],
     "motocarro": ["#7FB2D8", "#C4322C", "#4E8A4A", "#E2D6B4"],
     "autobus": ["#ECECE8", "#E88028", "#468C50", "#285096"],
+    # the coach: «Autolinee Poiana» (invented) first, then the shuttle of Birgi, the trips, the coaches that stand in for the trains (phase 20 [PV-6, PV-8])
+    "corriera": ["#2F6B4F", "#2F5C9A", "#A8342C", "#C08A2E"],
     "minibus": ["#3E9A5A", "#2F7FB8", "#E3A63C", "#C8503C"],
     # the bike of the sharing «Bici di Mare» (phase 19 [UL-25]) first, then three bikes of the town
     "bici": ["#1E8C8C", "#B8342C", "#2E3A58", "#E8E0C8"],
@@ -44,7 +46,7 @@ COLOURS = {
 }
 FONT = {"A": "010101111101101", "F": "111100110100100", "I": "111010010010111", "N": "110101101101101", "P": "110101110100100", "R": "110101110101101", "T": "111010010010010", "U": "101101101101111",
         "X": "101101010101101", " ": "0" * 15, "S": "111100111001111", "C": "111100100100111", "O": "111101101101111", "L": "100100100100111", "G": "111100101101111",
-        "D": "110101101101110", "B": "110101110101110", "M": "101111111101101", "E": "111100110100111"}
+        "D": "110101101101110", "V": "101101101101010", "B": "110101110101110", "M": "101111111101101", "E": "111100110100111"}
 # the blue of the driving school (phase 19 [UL-22]): the sign on the roof and the stripe on the sides
 SCHOOL_BLUE = (30, 78, 160)
 
@@ -786,6 +788,172 @@ def autobus(colour, k):
     return f
 
 
+# ---------------------------------------------------------------- the coach of the towns (phase 20 [PV-6])
+
+# the buzzard that glides, as one sees it from the road: the fingers of the wings, the fan of the tail
+BUZZARD = ("#.#.............#.#", "##.#...........#.##", ".###.#.......#.###.", "..#####.....#####..", "...######.######...", ".....#########.....", "........###........", "........###........", ".......#####.......",
+           "......#######......", "...................")
+
+def corriera(colour, k):
+    """The coach that ties the towns of the province to Trapani: ten metres, a high floor with the luggage under it, large windows with their curtains, high seats
+    with the rack over them, one door by the driver. Cream, with the colour of the firm that climbs along the side: «Autolinee Poiana» (invented) in green;
+    the others are the shuttle of the airport, the trips, the coaches that stand in for the trains."""
+    f = Figure(2420 + k, 512, 1024, 0.014)
+    c, cream = hexc(colour), hexc("#EFE8D6")
+    paint = metal(cream)
+    f.bone("body", (0, 0, 0))
+    f.bone("hull", (0, 4, 0), "body")
+    f.bone("vetri", (0, 4, 0), "body")
+    for name, x, z in (("wheel_fl", -17.9, -48), ("wheel_fr", 17.9, -48), ("wheel_rl", -17.9, 46), ("wheel_rr", 17.9, 46)):
+        wheel(f, name, (x, 7, z), 7, 5, cover=(196, 198, 200))
+    low, top, roof, bottom = 26, 43, 50, 5
+    door = (-75, -60)
+    word = "AUTOLINEE POIANA" if k == 0 else "BIRGI TRAPANI" if k == 1 else "GITE E FESTE" if k == 2 else "AUTOBUS SOSTITUTIVO"
+
+    def at(side, i, j, z0):
+        """(z, y) of the middle of a pixel of a wall of forty that begins at z0, seen from outside."""
+        return z0 + 40 - i - 0.5, roof - j - 0.5
+
+    def window(right, z, y):
+        if right and door[0] < z < door[1]:
+            return 9 < y < top and 1.5 < (z - door[0]) < door[1] - door[0] - 1.5
+        n = (z + 58) % 23
+        return low < y < top and -58 < z < 76 and 1 < n < 22
+
+    def sweep(z, y):
+        """The band of the firm: low at the front, it climbs behind the last windows as a wing does."""
+        up = 13 + 3.2 * math.sin(z / 26) if z < 30 else 13 + 3.2 * math.sin(30 / 26) + (z - 30) ** 1.55 / 11
+        wide = 4.5 + max(0, z + 20) * 0.075
+        return up - wide < y < up + wide * 0.45, up + wide * 0.45 <= y < up + wide * 0.45 + 1.6
+
+    def wall(right, z0):
+        here = "right" if right else "left"
+
+        def colour_of(side, i, j, w, h):
+            if side not in ("right", "left"):
+                return None
+            z, y = at(here, i, j, z0)
+            if window(right, z, y):
+                n = (z + 58) % 23
+                if y < top and z > -58 and (n < 3.4 or n > 19.6) and y > low + 3:
+                    return shade(c, 0.86 if int(n * 2) % 2 else 1.05)  # the curtain, drawn aside
+                return None
+            if side != here:
+                return (204, 200, 190) if y > low - 1 else (150, 146, 138)
+            if right and door[0] < z < door[1]:
+                return (40, 42, 46) if y < top + 1 else shade(cream, 0.92)
+            if min(math.hypot(z + 48, y - 7), math.hypot(z - 46, y - 7)) < 9:
+                return (22, 22, 24)
+            if y < bottom + 1.2:
+                return (58, 60, 62)
+            if low - 1 < y < top + 1 and -59 < z < 77:
+                return (34, 36, 40)  # the pillars between the windows are dark, as if the glass went on
+            if y > top + 1 and right and -58 < z < -46 and y < top + 5.6:
+                return (24, 24, 26)  # the number of the line, beside the door (InsegnaLinea)
+            band, edge = sweep(z, y)
+            if y < 22 and any(abs(z - q) < 0.6 for q in (-34, -17, 0, 17, 33)) or y < 22 and 21 < y + 0.5 and -34 < z < 33:
+                return shade(c if band else cream, 0.7)  # the flaps of the luggage
+            if y > top + 1.5:
+                return shade(c, 1.0) if y < top + 2.6 else shade(cream, 1.05 if y > roof - 1.6 else 1.0)
+            return shade(c, 0.95 if y < 9 else 1.0) if band else shade(mix(c, cream, 0.55), 1.0) if edge else shade(cream, 0.93 if y < 12 else 1.0)
+        return colour_of
+    for n, z0 in enumerate((-80, -40, 0, 40)):
+        for right in (True, False):
+            name = ("destra" if right else "sinistra") + "_%d" % n
+            f.box("hull", "parete_" + name, (19 if right else -20, bottom, z0), (1, roof - bottom, 40), wall(right, z0))
+            f.box("vetri", "vetro_" + name, (19.5 if right else -19.5, bottom, z0), (0, roof - bottom, 40),
+                  lambda side, i, j, w, h, r=right, z=z0: None if side not in ("right", "left") or not window(r, *at("right" if r else "left", i, j, z)) else STREAK if (i + j) % 23 in (4, 5) else (126, 158, 170, 96))
+        f.box("hull", "tetto_%d" % n, (-19, roof, z0), (38, 2, 40), lambda side, i, j, w, h: (222, 218, 206) if side == "down" else shade(cream, 1.05 if side == "up" and i % 12 else 0.96), like="tetto_0" if n else None)
+        f.box("hull", "pavimento_%d" % n, (-19, 12, z0), (38, 1, 40), lambda side, i, j, w, h: (86, 84, 88) if side == "up" and (i + j) % 5 else (72, 70, 74) if side == "up" else DARK if side == "down" else None, like="pavimento_0" if n else None)
+    # the name of the firm, over the windows
+    for right in (True, False):
+        long = 4 * len(word) + 1
+        f.box("hull", "nome_" + ("destra" if right else "sinistra"), (20.02 if right else -20.02, top + 1.9, -4 - long / 2 + (10 if right else 6)), (0, 5, long),
+              lambda side, i, j, w, h, r=right: lettering(word, shade(c, 0.8), 1, 0, None, not r)(side, i, j, w, h) if side == ("right" if r else "left") else None)
+    if k == 0:  # the buzzard, on the flank behind and on the back
+        for right in (True, False):
+            def bird(side, i, j, w, h, r=right):
+                return shade(c, 0.72) if side == ("right" if r else "left") and BUZZARD[j][i] == "#" else None
+            f.box("hull", "poiana_" + ("destra" if right else "sinistra"), (20.03 if right else -20.03, 12, 57), (0, 11, 19), bird)
+    f.box("hull", "clima", (-12, roof + 2, -6), (24, 3, 40), lambda side, i, j, w, h: shade((206, 206, 202), 0.8 if side == "up" and j % 4 == 0 else 1.0))
+    f.box("hull", "botola", (-7, roof + 1.6, -44), (14, 1, 14), lambda side, i, j, w, h: shade((190, 190, 186), 0.86 if i in (0, w - 1) or j in (0, h - 1) else 1.0))
+
+    def front(side, i, j, w, h):
+        y = roof - j - 0.5
+        if side not in ("front", "back"):
+            return paint(side, i, j, w, h)
+        a = min(i, w - 1 - i)
+        if 20 < y < 44 and a > 1:
+            return None
+        if side == "back":
+            return (160, 156, 148)
+        if y >= 44:
+            return (24, 24, 26) if a > 1 else shade(cream, 0.95)  # where the game writes where it goes (InsegnaLinea)
+        if 11 < y < 15.5 and 1 < a < 9:
+            return LAMP if a not in (2, 5) else (60, 62, 66)
+        if 9.5 < y < 11 and 1 < a < 8:
+            return AMBER
+        if y < 7.5:
+            return (58, 60, 62)
+        if 7.5 < y < 13 and a > 11:
+            return (46, 48, 52) if j % 2 else (70, 72, 76)
+        return shade(c, 1.0) if 13.5 < y < 18.5 else shade(cream, 1.0)
+    f.box("hull", "davanti", (-20, bottom, -81), (40, roof - bottom, 1), front)
+    f.box("vetri", "vetro_davanti", (-18, 20, -80.5), (36, 24, 0), lambda side, i, j, w, h: None if side not in ("front", "back") else STREAK if (i + j) % 23 in (4, 5) else (140, 174, 188, 84))
+    for n, x in enumerate((-16, 1)):
+        f.box("hull", "tergi_%d" % n, (x, 20.6, -81.3), (15, 1, 0), lambda side, i, j, w, h: TREAD)
+    f.box("hull", "paraurti", (-20, bottom - 1, -82), (40, 3, 1), plain((58, 60, 62)))
+    f.box("hull", "targa_davanti", (-5, 5.2, -82.2), (10, 2, 0), lambda side, i, j, w, h: (48, 70, 150) if i in (0, w - 1) else WHITE)
+
+    def behind(side, i, j, w, h):
+        y = roof - j - 0.5
+        if side not in ("front", "back"):
+            return paint(side, i, j, w, h)
+        a = min(i, w - 1 - i)
+        if 31 < y < 43 and a > 4:
+            return None
+        if side == "front":
+            return (160, 156, 148)
+        if y > 44 and a > 11:
+            return (24, 24, 26)
+        if a in (1, 2, 3, 4) and 12 < y < 24:
+            return AMBER if y > 21 else RED if y > 15 else (238, 236, 230)
+        if 8 < y < 17 and a > 7:
+            return (58, 60, 64) if j % 2 else (82, 84, 88)
+        return shade(c, 1.0) if 18 < y < 29 else shade(cream, 0.94)
+    f.box("hull", "dietro", (-20, bottom, 80), (40, roof - bottom, 1), behind)
+    f.box("vetri", "vetro_dietro", (-15, 31, 80.5), (30, 12, 0), glass(every=23))
+    f.box("hull", "targa_dietro", (-5, 6, 81.2), (10, 2, 0), lambda side, i, j, w, h: (48, 70, 150) if i in (0, w - 1) else WHITE)
+    # the mirrors hang before the windscreen as the ears of an animal
+    for name, s in (("destro", 1), ("sinistro", -1)):
+        f.box("hull", "braccetto_" + name, (s * 19 - 1, 42, -86), (2, 2, 5), plain(RUBBER))
+        f.box("hull", "specchio_" + name, (s * 19.6 - 2, 32, -86.4), (4, 10, 2), lambda side, i, j, w, h: (190, 210, 220) if side == "back" else shade(cream, 0.9))
+    # inside: five rows of high seats with the headrest in white cloth, the rack over them, the driver's place
+    cloth, dots = mix(c, (60, 62, 74), 0.45), shade(mix(c, cream, 0.5), 1.05)
+    for n, z in enumerate((-46.4, -20.8, 4.8, 30.4, 56)):
+        for s in (1, -1):
+            name = "%s_%d" % ("destro" if s > 0 else "sinistro", n)
+            first = name == "destro_0"
+            fabric = lambda side, i, j, w, h: dots if (i * 5 + j * 3) % 13 == 0 else shade(cloth, 0.86 if side in ("right", "left") or i == w // 2 else 1.0)  # noqa: E731
+            f.box("hull", "posto_" + name, (s * 11 - 7, 13, z - 4), (14, 5, 8), fabric, like=None if first else "posto_destro_0")
+            f.box("hull", "spalliera_" + name, (s * 11 - 7, 18, z + 3), (14, 15, 2), lambda side, i, j, w, h: (232, 230, 222) if j < 4 and side in ("front", "up") and i % 7 not in (0, 6) else fabric(side, i, j, w, h), 0.3, like=None if first else "spalliera_destro_0")
+    for s in (1, -1):
+        side = "destra" if s > 0 else "sinistra"
+        for n, z0 in enumerate((-56, -14, 28)):
+            f.box("hull", "cappelliera_%s_%d" % (side, n), (13 if s > 0 else -19, 44, z0), (6, 1, 42), lambda side_, i, j, w, h: (176, 178, 180) if side_ in ("up", "down") and i % 3 == 0 or side_ not in ("up", "down") else (120, 122, 126) if side_ in ("up", "down") else None, like=None if (s, n) == (1, 0) else "cappelliera_destra_0")
+    for n, z in enumerate((-58, -16, 26)):
+        f.box("hull", "corsia_%d" % n, (-4, 13.02, z), (8, 0, 42), lambda side, i, j, w, h: shade(c, 0.62 if j % 4 else 0.72) if side == "up" else None, like=None if n == 0 else "corsia_0")
+    f.box("hull", "parete_autista", (-18, 13, -58), (14, 16, 1), lambda side, i, j, w, h: (120, 124, 130) if side in ("front", "back") and 0 < j else dots)
+    f.box("hull", "cruscotto", (-18, 17, -79), (36, 5, 6), lambda side, i, j, w, h: (228, 230, 220) if side == "back" and j == 1 and 24 < i < 32 and i % 3 else (62, 64, 70))
+    f.bone("volante", (-11, 22, -72), "hull", (-52, 0, 0))
+    ring = lambda side, i, j, w, h: None if side not in ("front", "back") else TREAD if 3.4 < math.hypot(i - 4.5, j - 4.5) < 5.1 or j == 5 and 1 <= i <= 8 else None  # noqa: E731
+    f.box("volante", "volante_corona", (-16, 18, -72), (10, 10, 0), ring)
+    f.box("hull", "sedile_autista", (-15, 13, -67), (8, 6, 7), plain(DARK))
+    f.box("hull", "spalliera_autista", (-15, 19, -61), (8, 12, 2), plain(DARK))
+    person(f, "driver", (-11, 19, -64), DRIVERS[(k + 1) % 4]["skin"], DRIVERS[(k + 1) % 4]["hair"], "#C9D4DE", moustache=k == 0, reach=56)
+    return f
+
+
 # ---------------------------------------------------------------- the lorry of a player (phase 19 [UL-42])
 def autocarro(colour, k):
     """The lorry of who carries goods to the ferry: eight metres, a flat white cab high over the road with its windscreen, its door windows and the
@@ -1014,7 +1182,7 @@ def minibus(colour, k):
     return f
 
 
-MADE = {"motorino": motorino, "utilitaria": utilitaria, "motocarro": motocarro, "autobus": autobus, "minibus": minibus, "bici": bici, "monopattino": monopattino, "autocarro": autocarro}
+MADE = {"motorino": motorino, "utilitaria": utilitaria, "motocarro": motocarro, "autobus": autobus, "corriera": corriera, "minibus": minibus, "bici": bici, "monopattino": monopattino, "autocarro": autocarro}
 
 
 def lit(image):

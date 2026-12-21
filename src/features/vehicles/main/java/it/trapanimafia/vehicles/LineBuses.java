@@ -40,8 +40,17 @@ public final class LineBuses {
 	/** Farther than this from everybody a bus is gone; so far from the player it comes into being; so near a line has to go by. */
 	private static final double DESPAWN = 176, APPROACH = 84, NEAR = 72;
 	private static final int DWELL_TICKS = 100;
-	/** The colour of the coaches. */
-	static final int COACH = 3;
+	/** The colours of the coaches: the firm of the towns, the shuttle of the airport, those that stand in for the trains. */
+	static final int TOWNS = 0, SHUTTLE = 1, INSTEAD = 3;
+
+	/** The vehicle of a line: the small bus of the old town, a coach, a town bus. */
+	static VehicleType kind(Linee.Linea l) {
+		return l != null && l.small ? VehicleType.MINIBUS : l != null && l.coach ? VehicleType.CORRIERA : VehicleType.AUTOBUS;
+	}
+
+	static int colour(Linee.Linea l) {
+		return l == null || !l.small && !l.coach ? 1 : l.small ? 0 : l.label.equals(Linee.SHUTTLE) ? SHUTTLE : l.label.startsWith("S") ? INSTEAD : TOWNS;
+	}
 	private static final float CRUISE = 0.5f, STREET = 0.4f;
 	/** From how far before a stop a bus draws up to the kerb. */
 	private static final double DRAWS_UP = 26;
@@ -608,13 +617,12 @@ public final class LineBuses {
 	}
 
 	private static VehicleEntity make(ServerLevel city, Linee.Linea l, double x, double z, float yaw) {
-		boolean small = l != null && l.small;
-		VehicleEntity e = VehiclesFeature.type(small ? VehicleType.MINIBUS : VehicleType.AUTOBUS).create(city, EntitySpawnReason.EVENT);
+		VehicleEntity e = VehiclesFeature.type(kind(l)).create(city, EntitySpawnReason.EVENT);
 		if (e == null) {
 			return null;
 		}
 		e.setTraffic(true);
-		e.setColor(small ? 0 : l != null && l.coach ? COACH : 1);
+		e.setColor(colour(l));
 		e.snapTo(x, it.trapanimafia.world.CityTerrain.surfaceY(e.level(), x, z), z, yaw, 0f);
 		e.setYBodyRot(yaw);
 		e.setYHeadRot(yaw);
@@ -702,7 +710,7 @@ public final class LineBuses {
 		double now = CityCalendar.hour(clock) * 60;
 		Run best = null;
 		for (Line l : lines()) {
-			if (as != null && (l.linea.small != (as.kind() == VehicleType.MINIBUS) || l.linea.coach != (as.color() == COACH)) || buses.values().stream().anyMatch(b -> b.phase == Phase.BAY && b.on(l.label()))) {
+			if (as != null && (kind(l.linea) != as.kind() || colour(l.linea) != as.color()) || buses.values().stream().anyMatch(b -> b.phase == Phase.BAY && b.on(l.label()))) {
 				continue;
 			}
 			for (int wait : l.linea.waits(day, CityCalendar.hour(clock), 0, 8)) {

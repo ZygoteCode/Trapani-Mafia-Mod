@@ -188,6 +188,11 @@ public final class TrapaniConfig {
 		public int proximityChat = 0;
 		/** In the city, in survival, one breaks only the blocks placed by players, those of one's own lots and what grows (phase 16 [NC-82]). */
 		public boolean protectCity = true;
+		/**
+		 * After how many cycles of twenty-eight days, more or less, the railway from Trapani to Palermo by Milo opens again (phase 20 [PV-8]; in the world it is
+		 * announced for 2028); 0 = never: the coaches go on standing in for the trains.
+		 */
+		public int miloCycles = 12;
 	}
 
 	public static TrapaniConfig get() {

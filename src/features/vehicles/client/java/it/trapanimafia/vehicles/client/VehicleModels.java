@@ -18,7 +18,7 @@ public final class VehicleModels {
 		return switch (kind) {
 			case MOTORINO -> new String[]{"front_wheel", "rear_wheel"};
 			case MOTOCARRO -> new String[]{"front_wheel", "wheel_rl", "wheel_rr"};
-			case UTILITARIA, AUTOBUS, MINIBUS -> new String[]{"wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr"};
+			case UTILITARIA, AUTOBUS, MINIBUS, CORRIERA -> new String[]{"wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr"};
 			// the pedals stay as the feet hold them, as when one lets the bike run
 			case BICI, MONOPATTINO -> new String[]{"front_wheel", "rear_wheel"};
 			case CAMION -> new String[]{"wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr", "wheel_rl2", "wheel_rr2"};
@@ -35,6 +35,7 @@ public final class VehicleModels {
 			case BICI -> VeicoliMesh.bici();
 			case MONOPATTINO -> VeicoliMesh.monopattino();
 			case CAMION -> VeicoliMesh.autocarro();
+			case CORRIERA -> VeicoliMesh.corriera();
 		};
 	}
 }

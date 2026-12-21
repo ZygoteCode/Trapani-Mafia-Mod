@@ -18,6 +18,13 @@ import it.trapanimafia.provincia.StatoProvincia;
 import it.trapanimafia.provincia.Strade;
 import it.trapanimafia.provincia.Tratte;
 import it.trapanimafia.viaggi.Provincia;
+import it.trapanimafia.core.provincia.Corriere;
+import it.trapanimafia.core.provincia.Pendolari;
+import it.trapanimafia.provincia.Agenda;
+import it.trapanimafia.provincia.Mari;
+import it.trapanimafia.provincia.Milo;
+import it.trapanimafia.world.live.treno.Treni;
+import it.trapanimafia.world.signals.Linee;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -43,7 +50,7 @@ final class ProvinciaApp implements PhoneApps.App {
 	private static final String KEY = "trapani_mafia.provincia.";
 
 	private enum Pagina {
-		MAPPA, STRADE, CONSORZIO, COMUNI
+		MAPPA, STRADE, ORARI, AGENDA, CONSORZIO, COMUNI
 	}
 
 	/** Something one can touch: its box in the content, and what it does. */
@@ -64,7 +71,10 @@ final class ProvinciaApp implements PhoneApps.App {
 	private int[] mapped;
 
 	static void register() {
-		ClientPlayNetworking.registerGlobalReceiver(ProvinciaServer.Vista.TYPE, (v, context) -> state = StatoProvincia.leggi(v.stato()));
+		ClientPlayNetworking.registerGlobalReceiver(ProvinciaServer.Vista.TYPE, (v, context) -> {
+			state = StatoProvincia.leggi(v.stato());
+			ProvinciaServer.known(state);
+		});
 		PhoneApps.register(new ProvinciaApp());
 	}
 
@@ -153,6 +163,8 @@ final class ProvinciaApp implements PhoneApps.App {
 		return switch (page) {
 			case MAPPA -> map(g, font, x, y, w, s);
 			case STRADE -> roads(g, font, x, y, w, s);
+			case ORARI -> hours(g, font, x, y, w, s);
+			case AGENDA -> agenda(g, font, x, y, w, s);
 			case CONSORZIO -> assembly(g, font, x, y, w, s);
 			case COMUNI -> list(g, font, x, y, w, s);
 		} - top + 4;
@@ -210,7 +222,7 @@ final class ProvinciaApp implements PhoneApps.App {
 			}
 			long ago = s.giorno - f.giorno();
 			Component when = ago <= 0 ? Component.translatable(KEY + "oggi") : ago == 1 ? Component.translatable(KEY + "ieri") : Component.translatable(KEY + "giorni_fa", ago);
-			y = wrap(g, font, Component.empty().append(when.copy().withStyle(ChatFormatting.BOLD)).append(" ").append(Racconto.di(f)), x, y, w, INK) + 2;
+			y = wrap(g, font, Component.empty().append(when.copy().withStyle(ChatFormatting.BOLD)).append(" ").append(Racconto.SCHERMO.di(f)), x, y, w, INK) + 2;
 			if (++n == most) {
 				break;
 			}
@@ -227,9 +239,9 @@ final class ProvinciaApp implements PhoneApps.App {
 			Tratte.Tratta t = Tratte.of(c.tratta);
 			int from = y;
 			g.fill(x, y + 1, x + 3, y + 28, c.chiusa ? 0xFFC02B22 : 0xFFF2B21B);
-			y = wrap(g, font, Racconto.tratta(t.strada(), t.da(), t.a()).withStyle(ChatFormatting.BOLD), x + 7, y, w - 7, INK);
+			y = wrap(g, font, Racconto.SCHERMO.tratta(t.strada(), t.da(), t.a()).copy().withStyle(ChatFormatting.BOLD), x + 7, y, w - 7, INK);
 			y = wrap(g, font, Component.translatable(KEY + (c.chiusa ? "strade.chiusa" : "strade.alternata"), Component.translatable(KEY + "causa." + c.causa.name().toLowerCase(Locale.ROOT)), Comuni.of(t.comune()).nome()), x + 7, y, w - 7, c.chiusa ? BAD : GOLD);
-			y = wrap(g, font, Component.translatable(c.rinvii > 0 ? KEY + "strade.fine_rinviata" : KEY + "strade.fine", Racconto.giorni(Math.max(1, c.previsto - s.giorno)), Racconto.volte(c.rinvii)), x + 7, y, w - 7, GREY) + 3;
+			y = wrap(g, font, Component.translatable(c.rinvii > 0 ? KEY + "strade.fine_rinviata" : KEY + "strade.fine", Racconto.SCHERMO.giorni(Math.max(1, c.previsto - s.giorno)), Racconto.SCHERMO.volte(c.rinvii)), x + 7, y, w - 7, GREY) + 3;
 			touch(x, from, x + w, y, () -> show(t.comune()));
 		}
 		y += 2;
@@ -250,9 +262,99 @@ final class ProvinciaApp implements PhoneApps.App {
 		y = wrap(g, font, Component.translatable(KEY + "strade.peggiori").withStyle(ChatFormatting.BOLD), x, y, w, HEAD);
 		for (String id : s.fondo.entrySet().stream().sorted(java.util.Map.Entry.comparingByValue()).limit(4).map(java.util.Map.Entry::getKey).toList()) {
 			Tratte.Tratta t = Tratte.of(id);
-			y = wrap(g, font, Component.translatable(KEY + "strade.fondo", Racconto.tratta(t.strada(), t.da(), t.a()), s.fondo.get(id)), x, y, w, INK);
+			y = wrap(g, font, Component.translatable(KEY + "strade.fondo", Racconto.SCHERMO.tratta(t.strada(), t.da(), t.a()), s.fondo.get(id)), x, y, w, INK);
 		}
 		return wrap(g, font, Component.translatable(KEY + "strade.nota").withStyle(ChatFormatting.ITALIC), x, y + 3, w, GREY);
+	}
+
+	/** The line whose stops are shown. */
+	private String line;
+
+	/** The coaches of the towns with their next runs, the trains, the sea. */
+	private int hours(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s) {
+		var level = Minecraft.getInstance().level;
+		double hour = level == null ? 8 : CityCalendar.hour(level.getOverworldClockTime());
+		int now = (int) (hour * 60);
+		y = wrap(g, font, Component.translatable(KEY + "orari.corriere", Corriere.AZIENDA).withStyle(ChatFormatting.BOLD), x, y, w, HEAD);
+		if (Linee.sciopero(s.giorno)) {
+			y = wrap(g, font, Component.translatable(KEY + "sciopero"), x, y, w, BAD);
+		}
+		for (Corriere.Linea l : Corriere.all()) {
+			boolean instead = l.codice().startsWith("S");
+			if (instead && s.milo.stato == Milo.Stato.APERTA) {
+				continue;
+			}
+			int from = y;
+			g.fill(x, y, x + 19, y + 10, instead ? 0xFFC08A2E : 0xFF2F6B4F);
+			g.centeredText(font, l.codice(), x + 10, y + 1, 0xFFFFFFFF);
+			g.text(font, l.capolinea(), x + 23, y + 1, INK, false);
+			y += 11;
+			StringBuilder next = new StringBuilder();
+			int n = 0;
+			for (int t : l.partenze(s.giorno)) {
+				if (t >= now && n < 4) {
+					next.append(n++ == 0 ? "" : "  ").append(Corriere.ora(t));
+				}
+			}
+			y = wrap(g, font, n == 0 ? Component.translatable(KEY + "orari.finite") : Component.literal(next.toString()), x + 23, y, w - 23, n == 0 ? GREY : SOFT);
+			if (l.codice().equals(line)) {
+				for (Corriere.Tappa t : l.tappe()) {
+					int late = Pendolari.ritardo.applyAsInt(t.comune());
+					Component stop = Component.translatable(KEY + "orari.tappa", Comuni.of(t.comune()).nome(), Racconto.durata(t.minuti() + late), String.format(Locale.ITALY, "%.2f €", t.prezzo() / 100.0));
+					y = wrap(g, font, stop, x + 23, y, w - 23, late >= 2 ? BAD : INK);
+				}
+			}
+			y += 2;
+			touch(x, from, x + w, y, () -> line = l.codice().equals(line) ? null : l.codice());
+		}
+		y = wrap(g, font, Component.translatable(KEY + "orari.treni").withStyle(ChatFormatting.BOLD), x, y + 2, w, HEAD);
+		StringBuilder trains = new StringBuilder();
+		for (double t : Treni.departures(s.giorno)) {
+			trains.append(trains.isEmpty() ? "" : "  ").append(Corriere.ora((int) (CityCalendar.hour((long) t) * 60)));
+		}
+		y = wrap(g, font, Component.translatable(KEY + "orari.marsala", trains.toString()), x, y, w, INK);
+		y = wrap(g, font, Component.translatable(KEY + "orari.milo." + s.milo.stato.name().toLowerCase(Locale.ROOT), (int) (s.milo.fatto / 10), Racconto.SCHERMO.giorni(Math.max(1, s.milo.apertura - s.giorno))), x, y, w, s.milo.stato == Milo.Stato.APERTA ? GOOD : GOLD);
+		if (s.milo.stato == Milo.Stato.LAVORI) {
+			g.fill(x, y + 1, x + w, y + 5, 0xFFD6DCE2);
+			g.fill(x, y + 1, x + (int) (w * s.milo.fatto / 1000), y + 5, 0xFFC08A2E);
+			y += 8;
+		}
+		y = wrap(g, font, Component.translatable(KEY + "orari.mare").withStyle(ChatFormatting.BOLD), x, y + 3, w, HEAD);
+		for (Mari.Corsa c : Mari.CORSE) {
+			Mari.Esito today = Mari.oggi(c, s.giorno);
+			int colour = today == Mari.Esito.PARTE ? GOOD : today == Mari.Esito.MARE_GROSSO ? BAD : GREY;
+			g.fill(x, y + 2, x + 5, y + 7, colour);
+			y = wrap(g, font, Component.translatable(KEY + "orari.rotta", Comuni.of(c.porto()).nome(), Comuni.of(c.meta()).nome(), Component.translatable(KEY + "orari.mezzo." + c.mezzo()), Racconto.durata(c.minuti())), x + 9, y, w - 9, INK);
+			y = wrap(g, font, Component.translatable(KEY + "orari.esito." + today.name().toLowerCase(Locale.ROOT)), x + 9, y, w - 9, colour) + 1;
+		}
+		for (String island : List.of("favignana", "pantelleria")) {
+			int left = Mari.scorte(s, island);
+			y = wrap(g, font, Component.translatable(KEY + (left >= 5 ? "orari.scorte_piene" : left > 0 ? "orari.scorte" : "orari.scorte_finite"), Comuni.of(island).nome(), Racconto.SCHERMO.giorni(Math.max(1, left))), x, y, w, left >= 5 ? GREY : BAD);
+		}
+		return wrap(g, font, Component.translatable(KEY + "orari.nota").withStyle(ChatFormatting.ITALIC), x, y + 3, w, GREY);
+	}
+
+	/** What is on in the towns in the next two weeks. */
+	private int agenda(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s) {
+		y = wrap(g, font, Component.translatable(KEY + "agenda.titolo").withStyle(ChatFormatting.BOLD), x, y, w, HEAD);
+		long day = Long.MIN_VALUE;
+		for (Agenda.Voce v : Agenda.prossimi(s, s.giorno, 15)) {
+			if (v.giorno() != day) {
+				day = v.giorno();
+				long in = day - s.giorno;
+				MutableComponent when = Component.translatable(KEY + "giorno." + CityCalendar.weekday(day));
+				when = in == 0 ? Component.translatable(KEY + "agenda.oggi", when) : in == 1 ? Component.translatable(KEY + "agenda.domani", when) : Component.translatable(KEY + "agenda.tra", when, in);
+				y += 3;
+				g.fill(x, y + 9, x + w, y + 10, 0xFFD6DCE2);
+				y = wrap(g, font, when.withStyle(ChatFormatting.BOLD), x, y, w, in == 0 ? GOOD : GOLD) + 1;
+			}
+			int from = y;
+			g.fill(x, y + 2, x + 4, y + 6, CartaProvincia.zona(Comuni.of(v.comune()).zona()));
+			y = wrap(g, font, Racconto.SCHERMO.di(v), x + 8, y, w - 8, INK) + 1;
+			String town = v.comune();
+			touch(x, from, x + w, y, () -> show(town));
+		}
+		return day == Long.MIN_VALUE ? wrap(g, font, Component.translatable(KEY + "niente"), x, y, w, GREY) : y;
 	}
 
 	private int assembly(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s) {
@@ -296,11 +398,11 @@ final class ProvinciaApp implements PhoneApps.App {
 		}
 		y = wrap(g, font, Component.translatable(KEY + "consorzio.delibere").withStyle(ChatFormatting.BOLD), x, y, w, HEAD);
 		for (Consorzio.Delibera q : d.delibere) {
-			Component what = Racconto.opera(q.voce.name().toLowerCase(Locale.ROOT), q.oggetto, q.comune);
+			Component what = Racconto.SCHERMO.opera(q.voce.name().toLowerCase(Locale.ROOT), q.oggetto, q.comune);
 			y = wrap(g, font, what, x, y, w, INK);
 			y = wrap(g, font, Component.translatable(KEY + (q.passa ? "consorzio.passa" : "consorzio.respinta"), String.format(Locale.ITALY, "%,d.000 €", q.costo), q.si, q.no, q.assenti, Racconto.quota(q.popolazione)), x, y, w, q.passa ? GOOD : BAD) + 3;
 		}
-		y = wrap(g, font, Component.translatable(KEY + "consorzio.prossima", Racconto.giorni(Consorzio.prossima(s, s.giorno + 1) - s.giorno)), x, y, w, GREY);
+		y = wrap(g, font, Component.translatable(KEY + "consorzio.prossima", Racconto.SCHERMO.giorni(Consorzio.prossima(s, s.giorno + 1) - s.giorno)), x, y, w, GREY);
 		return wrap(g, font, Component.translatable(KEY + "consorzio.nota").withStyle(ChatFormatting.ITALIC), x, y + 2, w, GREY);
 	}
 
@@ -340,7 +442,7 @@ final class ProvinciaApp implements PhoneApps.App {
 		long day = s == null ? 0 : s.giorno;
 		int until = Math.floorMod(c.patrono().ciclo() - CityCalendar.cycleDay(day), CityCalendar.CYCLE);
 		Component date = Component.translatable(KEY + "data", c.patrono().giorno(), Component.translatable(KEY + "mese." + c.patrono().mese()));
-		y = wrap(g, font, Component.translatable(until == 0 ? KEY + "patrono_oggi" : KEY + "patrono", c.patrono().nome(), date, Racconto.giorni(until)), x, y, w, until == 0 ? GOOD : SOFT);
+		y = wrap(g, font, Component.translatable(until == 0 ? KEY + "patrono_oggi" : KEY + "patrono", c.patrono().nome(), date, Racconto.SCHERMO.giorni(until)), x, y, w, until == 0 ? GOOD : SOFT);
 		if (s != null) {
 			y = today(g, font, x, y + 2, w, s, c);
 		}
@@ -413,9 +515,9 @@ final class ProvinciaApp implements PhoneApps.App {
 		// the vote: who runs, or how many days are left
 		long next = Elezioni.prossima(c, s.giorno + (p.voto == s.giorno ? 1 : 0));
 		if (p.attesa != Long.MIN_VALUE) {
-			y = wrap(g, font, Component.translatable(KEY + "voto.ballottaggio", Racconto.giorni(p.attesa - s.giorno)), x, y, w, GOLD);
+			y = wrap(g, font, Component.translatable(KEY + "voto.ballottaggio", Racconto.SCHERMO.giorni(p.attesa - s.giorno)), x, y, w, GOLD);
 		} else if (next - s.giorno <= Elezioni.CAMPAGNA) {
-			y = wrap(g, font, Component.translatable(KEY + "voto.campagna", Racconto.giorni(next - s.giorno)).withStyle(ChatFormatting.BOLD), x, y, w, GOLD);
+			y = wrap(g, font, Component.translatable(KEY + "voto.campagna", Racconto.SCHERMO.giorni(next - s.giorno)).withStyle(ChatFormatting.BOLD), x, y, w, GOLD);
 			for (Elezioni.Candidato k : Elezioni.candidati(c, p)) {
 				g.fill(x, y + 1, x + 4, y + 8, a.liste().get(k.lista()).colore());
 				MutableComponent line = Component.translatable(k.uscente() ? KEY + "voto.uscente" : KEY + "voto.candidato", k.persona().intero(), a.liste().get(k.lista()).nome());

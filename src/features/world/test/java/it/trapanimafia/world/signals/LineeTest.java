@@ -27,7 +27,7 @@ class LineeTest {
 	private static Set<String> running(long day) {
 		Set<String> out = new HashSet<>();
 		for (Linee.Linea l : Linee.all()) {
-			if (l.departures(day).length > 0) {
+			if (l.departures(day).length > 0 && !l.label.startsWith("C") && !l.instead()) {
 				out.add(l.label);
 			}
 		}
@@ -36,7 +36,7 @@ class LineeTest {
 
 	@Test
 	void theLinesOfEachDay() {
-		assertEquals(18, Linee.all().size());
+		assertEquals(29, Linee.all().size(), "eighteen of the town, ten of the towns of the province, one instead of the trains");
 		assertEquals(Set.of("2", "10", "12", "21", "22", "23", "24", "25", "26", "27", "28", "30", "31N", "31R", "BIRGI"), running(day(false, false)));
 		assertEquals(Set.of("2", "10", "21", "22", "23", "25", "26", "28", "30", "31N", "31R", "BIRGI"), running(day(true, false)));
 		assertEquals(Set.of("2", "12", "200", "202", "BIRGI"), running(day(false, true)));
@@ -62,7 +62,7 @@ class LineeTest {
 		for (Linee.Linea any : Linee.all()) {
 			assertTrue(any.minutes >= 12 && any.minutes <= 150, any.label + " goes round in " + any.minutes);
 			double speed = any.length / 1000 / any.minutes * 60;
-			assertTrue(speed > 8 && speed < 45, any.label + " at " + speed + " km/h");
+			assertTrue(speed > 8 && speed < (any.coach ? 60 : 45), any.label + " at " + speed + " km/h");
 		}
 	}
 
@@ -113,7 +113,7 @@ class LineeTest {
 			if (Linee.sciopero(day) && strike < 0) {
 				strike = day;
 			}
-			for (Linee.Linea l : Linee.all()) {
+			for (Linee.Linea l : Linee.all().stream().filter(q -> !q.instead()).toList()) {
 				int[] real = l.departures(day);
 				for (int k = 1; k < real.length; k++) {
 					org.junit.jupiter.api.Assertions.assertTrue(real[k] >= real[k - 1], "the departures in order");

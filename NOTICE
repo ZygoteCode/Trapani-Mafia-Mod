@@ -14,6 +14,10 @@ means to reproduce it from the original OpenStreetMap data; see docs/CITY_DATA_S
 Synthetic house numbers and procedural lots are flagged as such in the data and are not
 OpenStreetMap facts.
 
+The file data/trapani_mafia/comuni/provincia.json (borders of the twenty-five comuni of the province of Trapani, roads,
+railway, stations, places, simplified) is a Derivative Database produced from the same extract by
+it.trapanimafia.importer.ProvinciaImporter, and is made available under the ODbL 1.0 too.
+
 The same file also holds, marked by their own references (from 10^15 and from 2*10^15 on), houses that OpenStreetMap does
 not have, and the heights of all of them:
 - Regione Siciliana, Sistema Informativo Territoriale Regionale (SITR), Carta Tecnica Numerica 1:2000, volumetric units
@@ -25,6 +29,13 @@ not have, and the heights of all of them:
   surface and terrain models at 2 m (https://sim.mase.gov.it/pst/) - CC BY 4.0. The height of each house is taken from the
   difference of the two models; the surveys are of 2008-2013.
 None of these licences is withdrawn by the ODbL of the file: whoever uses the data must credit these sources too.
+
+This product includes statistical data
+-------------------------------------------------
+The file data/trapani_mafia/comuni/pendolari.json (who goes from one comune to another to study and to work) is taken from the
+matrix of commuting of the 2011 census: ISTAT, Istituto Nazionale di Statistica, https://www.istat.it - CC BY 4.0
+(https://www.istat.it/note-legali/). Only the flows between the comuni of the province are kept, summed by purpose and with the
+means of transport in hundredths; those of Misiliscemi, a comune since 2021, are an estimate of the project.
 
 This product includes elevation data
 -------------------------------------------------

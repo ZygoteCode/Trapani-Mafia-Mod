@@ -52,7 +52,7 @@ class ProvinciaTest {
 
 	@Test
 	void everyTripHasItsPostcard() throws IOException {
-		assertEquals(17, Provincia.TRIPS.size());
+		assertEquals(18, Provincia.TRIPS.size());
 		String lang = Files.readString(Path.of("src", "features", "viaggi", "main", "lang", "it_it.json"), StandardCharsets.UTF_8);
 		for (var e : Provincia.TRIPS.entrySet()) {
 			String id = e.getKey();

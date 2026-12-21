@@ -104,6 +104,15 @@ Il radar del Copernicus DEM arrotonda le cime tra i dirupi: Monte Cofano ci risu
 - **Wikipedia**, voce «Funivia Trapani-Erice»: la storia (la prima funivia degli anni Cinquanta, la nuova del 2005), 42 cabine, 3.016,9 m di linea, 663 m di dislivello, 5 m/s. Il gioco ne ha 47 per tenerle a 140 m l'una dall'altra.
 - Il colore delle cabine e l'aspetto delle due stazioni non sono stati verificati: sono disegnati come le funivie di quegli anni, senza marchi.
 
+## La provincia (v0.11.0, fase 20)
+
+| File nella mod | Da dove viene | Licenza | Come si rifà |
+|---|---|---|---|
+| `comuni/provincia.json`: confini dei 25 comuni, 2.140 km di strade come rete, ferrovia, stazioni, località, terra oltre il confine | OpenStreetMap, lo stesso estratto delle isole | ODbL 1.0 | `./gradlew importProvincia` |
+| `comuni/<id>.json`: un profilo per comune | abitanti e superfici dalle tabelle [tuttitalia.it](https://www.tuttitalia.it/sicilia/provincia-di-trapani/54-comuni/popolazione/) su stime ISTAT al 1° gennaio 2026, codici da [comuni-italiani.it](https://www.comuni-italiani.it/081/index.html), il resto dagli studi in `docs/studi` | testi e scelte del progetto | `python -P -E tools/gen_comuni.py` |
+| `comuni/pendolari.json`: chi va da un comune all'altro per studio e lavoro | ISTAT, [matrice del pendolarismo del censimento 2011](https://www.istat.it/storage/cartografia/matrici_pendolarismo/matrici_pendolarismo_2011.zip) (36 MB, in `city-data/istat`) | CC BY 4.0 ([note legali](https://www.istat.it/note-legali/)) | `python -I tools/gen_pendolari.py` |
+| `comuni/corriere.json`: linee, orari e prezzi delle corriere | inventati, con i minuti calcolati sulla rete di OpenStreetMap | testi e scelte del progetto | `python -P -E tools/gen_orari_corriere.py` e `./gradlew importBus` |
+
 ## Fonti consultate ma non usate
 
 - **SITR del Comune di Trapani** (WebGIS: ortofoto, CTR, PRG): consultabile, ma le condizioni di riuso dei singoli livelli non sono state verificate. Nessun dato di questi livelli è incluso.
