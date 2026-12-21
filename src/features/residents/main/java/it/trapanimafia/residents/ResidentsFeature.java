@@ -47,6 +47,10 @@ public final class ResidentsFeature implements ModInitializer {
 	public static final AttachmentType<Census> CENSUS = AttachmentRegistry.create(TrapaniIds.id("census"),
 			builder -> builder.persistent(Census.CODEC));
 
+	/** Whom the players know in the towns of the province ({@link it.trapanimafia.residents.sim.Paesani}): by the person, by the player. Their people are made again, this is saved. */
+	public static final AttachmentType<java.util.Map<String, java.util.Map<String, Resident.Relation>>> LEGAMI = AttachmentRegistry.create(TrapaniIds.id("paesani_legami"),
+			b -> b.persistent(com.mojang.serialization.Codec.unboundedMap(com.mojang.serialization.Codec.STRING, com.mojang.serialization.Codec.unboundedMap(com.mojang.serialization.Codec.STRING, Resident.Relation.CODEC))));
+
 	private static volatile Census census;
 	private static volatile MinecraftServer server;
 	private static final PopulationDirector DIRECTOR = new PopulationDirector();
@@ -77,6 +81,7 @@ public final class ResidentsFeature implements ModInitializer {
 		TrapaniCommands.contribute(ResidentCommands::register);
 		it.trapanimafia.world.live.TownLife.tenants(it.trapanimafia.residents.sim.Households::awake);
 		it.trapanimafia.residents.sim.Programme.register();
+		it.trapanimafia.residents.sim.Paesani.register();
 	}
 
 	private static void loadOrGenerate(MinecraftServer s) {
@@ -108,11 +113,12 @@ public final class ResidentsFeature implements ModInitializer {
 		return census;
 	}
 
-	/** Somebody of the census, or one of those who are visiting today (Visitors). */
+	/** Somebody of the census, one of those who are visiting today (Visitors), or of the towns of the province (Paesani). */
 	public static Resident resident(UUID id) {
 		Census c = census;
 		Resident r = c == null ? null : c.get(id);
-		return r != null ? r : it.trapanimafia.residents.sim.Visitors.get(id);
+		r = r != null ? r : it.trapanimafia.residents.sim.Visitors.get(id);
+		return r != null ? r : it.trapanimafia.residents.sim.Paesani.get(id);
 	}
 
 	/** Who has a part in the story ({@link it.trapanimafia.residents.gen.Ruoli}), or null. */

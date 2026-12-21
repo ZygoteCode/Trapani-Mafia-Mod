@@ -59,7 +59,8 @@ final class WhereIs {
 		PopulationDirector director = ResidentsFeature.director();
 		long clock = npc.level().getOverworldClockTime();
 		double[] at = director.position(other, clock);
-		CityPlaces.Here here = CityPlaces.describe(city, at[0], at[1]);
+		CityRepository.Loaded there = CityRepository.at((int) Math.floor(at[0]), (int) Math.floor(at[1]));
+		CityPlaces.Here here = CityPlaces.describe(there == null ? city : there, at[0], at[1]);
 		String place = here.street() != null ? here.street() : here.place() != null ? here.place() : here.quarter() == null ? "Trapani" : here.quarter();
 		if (other.activity == Activity.WORK && !other.onDuty && !other.work().placeName().isEmpty()) {
 			place = other.work().placeName();
@@ -78,6 +79,7 @@ final class WhereIs {
 			case CHURCH -> "unni_chiesa";
 			case MARKET -> "unni_mircatu";
 			case FISHING -> "unni_mari";
+			case CAMPI -> "unni_campi";
 			case RESTAURANT -> "unni_tavula";
 			case FRESCO -> "unni_friscu";
 			case MARE -> "unni_spiaggia";

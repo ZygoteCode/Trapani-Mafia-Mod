@@ -47,6 +47,8 @@ public enum Quartiere {
 	public final double work;
 	/** What they do who have no shop or office of the map to work in, with their weights. */
 	final Map<Profession, Integer> trades;
+	/** The same for the census. */
+	final Luogo.Vita life;
 
 	Quartiere(int x, int z, int reach, int lived, int[] households, double work, Map<Profession, Integer> trades) {
 		this.x = x;
@@ -56,6 +58,7 @@ public enum Quartiere {
 		this.households = households;
 		this.work = work;
 		this.trades = new EnumMap<>(trades);
+		this.life = new Luogo.Vita(lived, households, work, this.trades, name().equals("CENTRO") || name().equals("XITTA"));
 	}
 
 	/** The quarter of a place: the one it is most inside of, or the country. */

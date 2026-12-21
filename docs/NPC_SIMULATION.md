@@ -66,6 +66,15 @@ Non sono nel censimento e non si salvano: li fa ogni giorno il numero del giorno
 
 Hanno nomi comuni dei loro paesi messi insieme dal caso, battute proprie (`turista_*`: italiano, inglese, francese, tedesco, spagnolo, con i sottotitoli) e nessuna caricatura.
 
+### La gente dei paesi (`Paesani`, v0.11.0, fase 20 [PV-2, PV-43])
+
+Fuori da Trapani non c'è un censimento salvato: ogni riquadro della provincia fa i suoi abitanti quando un giocatore ci arriva vicino (380 blocchi dal bordo), con lo stesso generatore della città (`CensusGenerator`) e un `Luogo` che dice quale parte dei dati prendere e come ci si vive (alloggi abitati, famiglie, lavoro, mestieri dalle filiere del comune). I paesi attorno a Trapani, che stanno nell'insieme di dati della città (Erice, Paceco, Valderice, Casa Santa), sono un riquadro a sé.
+- `PlaceBook` di un paese: bar, scuole, chiese e negozi della mappa, i campi, il corso (vie pedonali, «Corso …», via Roma, Garibaldi, Vittorio Emanuele, dove le case sono fitte) e le piazze.
+- Un posto di lavoro della mappa sta entro 2.600 blocchi da casa; quasi metà di chi lavora ha un mestiere senza bottega (campi, barche, cantieri).
+- Il contadino (`Profession.CONTADINO`, `Activity.CAMPI`): dall'alba, d'estate con la controra; tre su quattro lavorano in una squadra di al massimo nove sullo stesso campo.
+- Le estrazioni a caso per la città restano nello stesso ordine: chi ha un mondo salvato ritrova gli stessi trapanesi.
+- `ResidentsFeature.resident(id)` trova anche loro; `Paesani.town(id)` dice il comune.
+
 ## Materializzazione (`PopulationDirector`)
 
 Una volta al secondo, lavoro limitato:

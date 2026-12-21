@@ -587,6 +587,36 @@ def pala_salinaro():
 
 
 @thing
+def zappa():
+    """The hoe of who works the land: an ash handle, the broad blade across it, bright where the earth rubs it."""
+    t = Thing("zappa", 2190, 64)
+    ash = grain("#C9A66C", "#A98650")
+    t.box("manico", (7.4, -9, 6.4), (1.2, 25, 1.2), ash)
+    steel = lambda side, i, j, w, h: shade(hexc("#C9CED2") if side in ("front", "back") and j >= h - 2 else hexc("#70757A"), 0.94 if (i + j) % 4 == 0 else 1.0)  # noqa: E731
+    t.box("occhio", (6.9, 14.4, 5.4), (2.2, 2.2, 3.2), steel)
+    t.box("lama", (5, 8.6, 9.4), (6, 8, 0.8), steel, turn=(24, 0, 0, (8, 16, 8.4)))
+    return t
+
+
+@thing
+def cesta_uva():
+    """The basket of the grape harvest on the shoulder: chestnut strips, the bunches over its rim, a leaf here and there."""
+    t = Thing("cesta_uva", 2191, 64)
+    wicker, dark = hexc("#A97C44"), hexc("#7E5828")
+    woven = lambda side, i, j, w, h: dark if (i + j) % 2 else wicker  # noqa: E731
+    t.box("cesta", (3, 0, 3), (10, 8, 10), woven)
+    t.box("orlo", (2.6, 7.4, 2.6), (10.8, 1.2, 10.8), lambda side, i, j, w, h: None if side in ("up", "down") else shade(wicker, 1.12 if i % 2 else 0.9))
+    grapes = [hexc("#C9BE62"), hexc("#B5A94E"), hexc("#DAD07E"), hexc("#A79A44")]
+    bunch = lambda side, i, j, w, h: grapes[(i * 7 + j * 11 + len(side)) % 4]  # noqa: E731
+    t.box("grappoli_1", (3.4, 7.8, 3.4), (9.2, 1.8, 9.2), bunch)
+    t.box("grappoli_2", (4.8, 9.4, 4.4), (6, 1.5, 6.6), bunch)
+    t.box("grappolo_fuori", (11.6, 5.2, 6), (1.8, 4, 2.4), bunch)
+    t.box("foglia_1", (4, 10.6, 8.4), (3.2, 0.3, 3), plain("#6B8C3A"), turn=(0, 24, 8, (5.5, 10.7, 9.8)))
+    t.box("foglia_2", (9, 10.2, 4.2), (2.8, 0.3, 2.8), plain("#7E9C48"), turn=(0, -18, -10, (10.4, 10.3, 5.6)))
+    return t
+
+
+@thing
 def stecca():
     """A billiard cue: maple, a dark butt, the chalk on the tip."""
     t = Thing("stecca", 2162, 64)
@@ -975,7 +1005,7 @@ DISPLAY = {
     "baule": display(((90, 0, 0), (-4.6, 5, 3), 0.72)), "baule_aperto": display(((90, 0, 0), (-4.6, 5, 3), 0.72)), "cesto_sale": display(((-90, 0, 0), (1, -1.6, 2), 0.72)), "ventaglio_carta": display(((0, 0, 0), (0, 4, 1), 0.6)),
     "tazzina": display(((35, 0, 0), (0, 3, 2), 0.5)), "fascicolo": display(((0, 0, 0), (0, 3, 1), 0.6)), "guantiera_dolci": display(((24, 0, 0), (-4.8, 4.4, 1), 0.62)), "pennello": display(((0, 0, 0), (0, 4, 1), 0.6)), "opuscolo": display(UPRIGHT),
     "bastone": display(hanging(19.4, 0.62)), "stecca": display(hanging(5, 0.64)), "rete_in_spalla": display(((-90, 0, 0), (1, 0, 6), 0.62)), "portafiltro": display(((0, 0, 0), (0, 4, 1), 0.6)), "bicchiere": display(((20, 0, 0), (0, 3, 1), 0.6)),
-    "pala_salinaro": display(((-64, 0, 0), (0, 1, 2), 0.95)), "badile": display(((-64, 0, 0), (0, 1, 2), 0.95)), "ago_rete": display(UPRIGHT), "cono_calia": display(((30, 0, 0), (0, 3, 1), 0.6)), "libro": display(UPRIGHT), "panaru": display(hanging(14.2, 0.6)), "cufina_pane": display(hanging(12.2, 0.6)),
+    "pala_salinaro": display(((-64, 0, 0), (0, 1, 2), 0.95)), "zappa": display(((-64, 0, 0), (0, 1, 2), 0.95)), "cesta_uva": display(((-90, 0, 0), (1, -1.6, 2), 0.72)), "badile": display(((-64, 0, 0), (0, 1, 2), 0.95)), "ago_rete": display(UPRIGHT), "cono_calia": display(((30, 0, 0), (0, 3, 1), 0.6)), "libro": display(UPRIGHT), "panaru": display(hanging(14.2, 0.6)), "cufina_pane": display(hanging(12.2, 0.6)),
     # with the arm before the body the model's up is forward and up: these are turned until they stand
     "ciaccula": display(((20, 0, 0), (0, 3, 1), 0.66)), "cero": display(((32, 0, 0), (0, 3, 1), 0.8)), "stendardo": display(((13, 0, 0), (0, 2, 1), 1.75)), "tamburo": display(other=((46, 0, 0), (-5, 2.4, 2.6), 0.72), hand=((46, 0, 0), (5, 2.4, 2.6), 0.72)),
     "bacchetta": display(((0, 0, 0), (0, 3, 1), 0.6)),

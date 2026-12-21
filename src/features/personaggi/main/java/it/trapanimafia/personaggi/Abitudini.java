@@ -76,7 +76,7 @@ public final class Abitudini {
 		if (feast != null) {
 			return feast;
 		}
-		Abitudine hands = m.doing() == Activity.WORK || m.doing() == Activity.FISHING ? work(m) : leisure(m);
+		Abitudine hands = m.doing() == Activity.CAMPI && m.age() >= 16 ? field(m) : m.doing() == Activity.WORK || m.doing() == Activity.FISHING ? work(m) : leisure(m);
 		return hands.with(fan(m) ? SCIARPA_GRANATA : head(m));
 	}
 
@@ -120,6 +120,9 @@ public final class Abitudini {
 		boolean hot = m.weather() == 'h', cold = m.weather() == 'c';
 		if (m.doing() == Activity.CHURCH && m.there()) {
 			return null; // one takes the hat off in church
+		}
+		if (m.doing() == Activity.CAMPI && m.age() >= 16) {
+			return hot || m.one(3) != 0 ? CAPPELLO_PAGLIA : cold ? BERRETTO_LANA : COPPOLA;
 		}
 		if (m.doing() == Activity.WORK || m.doing() == Activity.FISHING) {
 			switch (m.job()) {
@@ -193,6 +196,21 @@ public final class Abitudini {
 			default -> Abitudine.does(null, m.now(2) == 0 ? Gesto.ABBANNIA : Gesto.SERVE);
 		};
 		return hands.with(head(m));
+	}
+
+	/** In the fields (phase 20): the hoe on the shoulder on the way, then one digs, one ties the vines, and in September the baskets go to the end of the row. */
+	private static Abitudine field(Momento m) {
+		if (!m.there()) {
+			return Abitudine.keeps(ZAPPA, Gesto.IN_SPALLA);
+		}
+		double month = it.trapanimafia.world.Colture.month();
+		boolean harvest = month >= 8 && month < 10;
+		return switch (m.now(4)) {
+			case 0 -> harvest ? Abitudine.keeps(CESTA_UVA, Gesto.IN_SPALLA) : Abitudine.keeps(ZAPPA, Gesto.SPALA);
+			case 1 -> harvest ? Abitudine.keeps(CESTA_UVA, Gesto.PORTA) : Abitudine.keeps(null, Gesto.RAMMENDA);
+			case 2 -> Abitudine.keeps(ZAPPA, Gesto.SPALA);
+			default -> Abitudine.does(ZAPPA, Gesto.INDICA);
+		};
 	}
 
 	private static Abitudine work(Momento m) {

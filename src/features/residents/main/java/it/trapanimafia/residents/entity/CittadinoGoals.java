@@ -105,8 +105,9 @@ final class CittadinoGoals {
 		@Override
 		public void start() {
 			double tx, tz;
+			it.trapanimafia.residents.sim.Paesani.Gente home = it.trapanimafia.residents.sim.Paesani.of(npc.getUUID());
 			if (npc.activity() == Activity.PASSEGGIATA && npc.getRandom().nextBoolean()) {
-				PlaceBook.Place next = PlaceBook.nearAmong(PlaceBook.get().strollSpots, npc.getBlockX(), npc.getBlockZ(), 4,
+				PlaceBook.Place next = PlaceBook.nearAmong((home == null ? PlaceBook.get() : home.places()).strollSpots, npc.getBlockX(), npc.getBlockZ(), 4,
 						npc.getRandom().nextInt(4));
 				if (next != null && next.distanceSq(npc.target().getX(), npc.target().getZ()) < 30 * 30) {
 					tx = next.x() + 0.5;
@@ -260,7 +261,7 @@ final class CittadinoGoals {
 			if (npc.getRandom().nextInt(100) >= (resident.identity().age() >= 60 ? 60 : 15)) {
 				return false;
 			}
-			var city = it.trapanimafia.world.CityRepository.get();
+			var city = it.trapanimafia.world.CityRepository.at(npc.getBlockX(), npc.getBlockZ());
 			if (city == null) {
 				return false;
 			}

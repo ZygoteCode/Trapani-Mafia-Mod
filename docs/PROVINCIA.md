@@ -18,7 +18,16 @@ La fase 20 della roadmap ([ROADMAP.md](ROADMAP.md)), dallo studio [studi/PROVINC
 
 ## I luoghi: tutta la provincia a scala 1:1 [PV-2, PV-3, PV-4, PV-44]
 
-Si cammina da Trapani a Pantelleria senza cambiare dimensione: 70 riquadri con 352.285 edifici, le strade vere, i campi veri della carta regionale, le quote. Come sono fatti: [CITY_GENERATION.md](CITY_GENERATION.md#la-provincia-v0110-fase-20-pv-2-pv-3-pv-4-pv-44); da dove vengono: [CITY_DATA_SOURCES.md](CITY_DATA_SOURCES.md#tutta-la-provincia-a-scala-11-v0110-fase-20-pv-2). Le tre taglie di area dello studio non servono più: ogni comune c'è tutto. La gente nei paesi arriva con i prossimi pezzi.
+Si cammina da Trapani a Pantelleria senza cambiare dimensione: 70 riquadri con 352.285 edifici, le strade vere, i campi veri della carta regionale, le quote. Come sono fatti: [CITY_GENERATION.md](CITY_GENERATION.md#la-provincia-v0110-fase-20-pv-2-pv-3-pv-4-pv-44); da dove vengono: [CITY_DATA_SOURCES.md](CITY_DATA_SOURCES.md#tutta-la-provincia-a-scala-11-v0110-fase-20-pv-2). Le tre taglie di area dello studio non servono più: ogni comune c'è tutto. 
+
+## La gente dei paesi [PV-2, PV-43]
+
+`residents/sim/Paesani`: dove arriva un giocatore, i numeri dei registri diventano persone. Una ogni undici alloggi, al massimo 2.600 in un riquadro: circa 24.000 in tutta la provincia (le prove: da 114 a Misiliscemi a 3.600 a Castelvetrano), con casa, famiglia, bar, chiesa e corso del loro paese, lavoro nei negozi, nelle scuole e nei campi della mappa. Il mestiere viene dalle filiere del comune: pescatori a Mazara, contadini nel Belice, cavatori a Custonaci; dove la gente parte ci sono più anziani e più case chiuse, a San Vito e alle Egadi molte case aprono solo d'estate.
+- Nascono su un filo a parte (da 0,1 a 2 secondi a riquadro), sempre le stesse nello stesso mondo, e non si salvano; si salva chi ha conosciuto chi (`paesani_legami`). Restano in memoria gli ultimi nove riquadri.
+- Il direttore della popolazione muove solo chi ha casa, lavoro, bar o passeggio entro 460 blocchi da un giocatore.
+- I contadini vanno nei vigneti, negli uliveti e nei frutteti veri, a squadre fino a nove: zappa in spalla all'alba, controra d'estate, ceste di uva a settembre.
+- La sera della festa del patrono il paese è davanti alla sua chiesa.
+- A chi vive in un paese si può chiedere com'è viverci (due risposte per ognuno dei venticinque comuni), che cosa c'è di nuovo, com'è il sindaco, e farsi prestare il giornale di zona (`Compaesani`).
 
 ## Lo stato
 

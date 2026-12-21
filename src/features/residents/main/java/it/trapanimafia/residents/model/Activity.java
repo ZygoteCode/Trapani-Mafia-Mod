@@ -15,7 +15,9 @@ public enum Activity {
 	/** The water by turns: to the queue of the water tanker and home again with the jerrycan (phase 19 [UL-7]). */
 	ACQUA(true),
 	/** The round of the postman, from letterbox to letterbox (phase 19 [UL-11]). */
-	POSTA(true);
+	POSTA(true),
+	/** In the fields: the hoe, the vines, the harvest (phase 20 [PV-2]). */
+	CAMPI(true);
 
 	private final boolean outdoors;
 

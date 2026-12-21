@@ -9,6 +9,7 @@ import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.dialogue.Spoken;
 import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.residents.entity.CittadinoEntity;
+import it.trapanimafia.residents.sim.Paesani;
 import it.trapanimafia.residents.sim.Visitors;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.chat.Component;
@@ -20,7 +21,8 @@ import java.util.function.Function;
 
 /**
  * A word with who comes from the towns of the province every morning (phase 20 [PV-6]): where they are from and how the trip was, with the coach of their line, the
- * train or the coach that stands in for it, as late as the roads make it today; and what is new in their town, from the province that lives.
+ * train or the coach that stands in for it, as late as the roads make it today; and what is new in their town, from the province that lives. With who lives in a town and
+ * is met there (Paesani): how one lives in it, what is new, what they think of who governs it, the paper of the zone.
  */
 final class Compaesani implements DialogueOptions.Provider {
 	private static final String KEY = "trapani_mafia.compaesani.";
@@ -31,6 +33,17 @@ final class Compaesani implements DialogueOptions.Provider {
 
 	@Override
 	public void collect(ServerPlayer p, CittadinoEntity npc, Resident r, List<DialogueOptions.Option> out) {
+		String home = Paesani.town(r.id());
+		if (home != null && r.identity().age() >= 12 && npc.distanceTo(p) <= 8) {
+			String name = Comuni.of(home).nome();
+			out.add(new DialogueOptions.Option("paese_vita", Component.translatable(KEY + "opzione.vita", name), 30));
+			out.add(new DialogueOptions.Option("paese_novita", Component.translatable(KEY + "opzione.novita", name), 31));
+			out.add(new DialogueOptions.Option("paese_giornale", Component.translatable(KEY + "opzione.giornale"), 32));
+			if (r.identity().age() >= 18 && !home.equals("trapani")) {
+				out.add(new DialogueOptions.Option("paese_sindaco", Component.translatable(KEY + "opzione.sindaco"), 33));
+			}
+			return;
+		}
 		String town = Visitors.town(r.id());
 		if (town != null && npc.distanceTo(p) <= 8) {
 			out.add(new DialogueOptions.Option("paese_viaggio", Component.translatable(KEY + "opzione.viaggio"), 30));
@@ -41,7 +54,14 @@ final class Compaesani implements DialogueOptions.Provider {
 
 	@Override
 	public DialogueOptions.Reply handle(ServerPlayer p, CittadinoEntity npc, Resident r, String id) {
-		String town = Visitors.town(r.id());
+		String home = Paesani.town(r.id()), town = home != null ? home : Visitors.town(r.id());
+		if (home != null && id.equals("paese_vita")) {
+			return DialogueOptions.Reply.of(spoken(l -> l.say(KEY + "vita." + home + "." + r.identity().index() % 2)));
+		}
+		if (home != null && id.equals("paese_sindaco")) {
+			StatoProvincia.Paese state = ProvinciaServer.today(p.level().getServer()).paesi.get(home);
+			return state == null ? null : DialogueOptions.Reply.of(spoken(l -> sindaco(l, Comuni.of(home), state)));
+		}
 		if (town != null && id.equals("paese_giornale")) {
 			// the paper of their town, from hand to hand
 			Testate paper = Testate.di(Comuni.of(town));
@@ -57,6 +77,12 @@ final class Compaesani implements DialogueOptions.Provider {
 
 	private static Spoken spoken(Function<Racconto<String>, String> says) {
 		return new Spoken(says.apply(Racconto.voce(ModLang.SICILIAN)), says.apply(Racconto.voce(ModLang.ITALIAN)), says.apply(Racconto.voce(ModLang.ENGLISH)), "comune");
+	}
+
+	/** What one thinks of who governs the town: by how many are with them today. */
+	static String sindaco(Racconto<String> in, Comuni.Profilo town, StatoProvincia.Paese state) {
+		Amministrazione.Persona who = Amministrazione.di(town, state).sindaco();
+		return in.say(KEY + "sindaco." + (state.consenso >= 55 ? "bene" : state.consenso >= 38 ? "cosi" : "male"), who.nome() + " " + who.cognome());
 	}
 
 	/** How the trip was: by train, with the coach that stands in for it, by coach on time or late. */

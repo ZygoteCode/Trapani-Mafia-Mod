@@ -213,12 +213,18 @@ public final class Resident {
 		return new Resident(identity, home, work, habits, family, money, faction, factionRank, relationsByString(), alive);
 	}
 
+	/** Gives back what they thought of a player: those of the towns of the province are made again, their friendships are not. */
+	public void know(UUID player, Relation relation) {
+		relations.put(player, relation);
+	}
+
 	/** How many players know them. */
 	public int relationCount() {
 		return relations.size();
 	}
 
-	private Map<String, Relation> relationsByString() {
+	/** What this person thinks of each player, by the number of the player as text. */
+	public Map<String, Relation> relationsByString() {
 		Map<String, Relation> out = new HashMap<>();
 		relations.forEach((k, v) -> out.put(k.toString(), v));
 		return out;

@@ -97,7 +97,24 @@ public final class PopulationDirector {
 				plan(all.get(cursor++ % all.size()), clock, places, census, true);
 			}
 		}
-		rebuildGrid(all, clock);
+		List<Resident> far = Paesani.near(city);
+		if (far != province) {
+			province = far;
+			provinceCursor = 0;
+			fresh = true; // those who have just been made are where they have to be, and do not set out for it now
+		}
+		for (int i = 0; i < Math.max(cfg.simulationSlice, far.size() / 8) && !far.isEmpty(); i++) {
+			Resident r = far.get(provinceCursor++ % far.size());
+			Paesani.Gente home = Paesani.of(r.id());
+			if (home != null) {
+				plan(r, clock, home.places(), home.census(), !fresh);
+			}
+			if (provinceCursor >= far.size()) {
+				provinceCursor = 0;
+				fresh = false;
+			}
+		}
+		rebuildGrid(all, far, clock);
 		List<ServerPlayer> players = city.players();
 		despawn(city, players, cfg, clock);
 		if (!players.isEmpty()) {
@@ -125,6 +142,11 @@ public final class PopulationDirector {
 
 	private long lastBudgetWarning = Long.MIN_VALUE / 2;
 
+	/** Those of the towns of the province who may be met now ({@link Paesani}), and whose turn it is to be planned. */
+	private List<Resident> province = List.of();
+	private int provinceCursor;
+	private boolean fresh;
+
 	private List<Resident> everybody = List.of();
 	private Census everybodyOf;
 	private List<Resident> visiting;
@@ -149,7 +171,7 @@ public final class PopulationDirector {
 		}
 		Programme.Duty duty = Visitors.plan(r.id(), clock);
 		if (duty == null) {
-			duty = Programme.of(r, clock);
+			duty = Paesani.of(r.id()) == null ? Programme.of(r, clock) : Paesani.duty(r, clock);
 		}
 		Activity a = duty != null ? duty.activity() : RoutinePlanner.activity(r, clock);
 		boolean first = r.lastPlannedTick == Long.MIN_VALUE;
@@ -189,8 +211,13 @@ public final class PopulationDirector {
 		return e != null ? !e.atTarget(8) : r.journey != null && r.journey.going(clock);
 	}
 
-	private void rebuildGrid(List<Resident> all, long clock) {
+	private void rebuildGrid(List<Resident> all, List<Resident> far, long clock) {
 		outdoorGrid.clear();
+		place(all, clock);
+		place(far, clock);
+	}
+
+	private void place(List<Resident> all, long clock) {
 		for (Resident r : all) {
 			if (!r.alive) {
 				continue;

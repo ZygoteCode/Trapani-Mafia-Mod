@@ -34,6 +34,7 @@ public enum Abito {
 	MECCANICO("divisa_meccanico", "", ""),
 	MURATORE("divisa_muratore", "", ""),
 	SALINARO("divisa_salinaro", "", ""),
+	CONTADINO("divisa_contadino", "", ""),
 	AUTISTA("divisa_autista", "", ""),
 	PARRUCCHIERE("divisa_parrucchiere", "", ""),
 	BANDISTA("divisa_bandista", "", ""),

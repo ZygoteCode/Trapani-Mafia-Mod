@@ -32,7 +32,7 @@ final class Intercom {
 
 	/** Answers through the plate at {@code pos}; false when nobody does. */
 	static boolean answer(ServerPlayer player, BlockPos pos) {
-		CityRepository.Loaded city = CityRepository.get();
+		CityRepository.Loaded city = CityRepository.at(pos.getX(), pos.getZ());
 		var state = player.level().getBlockState(pos);
 		if (city == null || !state.hasProperty(HorizontalDirectionalBlock.FACING)) {
 			return false;

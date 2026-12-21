@@ -242,6 +242,11 @@ def uniforms():
     l.both("right_leg", where(lambda side, i, j, w, h: side in WALLS and j == 8, flat((160, 142, 108))))
     l.part("body", where(lambda side, i, j, w, h: side in WALLS and j in (9, 10), flat((150, 48, 44))))
     add("salinaro", l)
+    l = Layer("divisa_contadino")  # who works the land: a flannel shirt in squares, the sleeves rolled up, corduroy trousers in the boots
+    flannel = lambda side, i, j, w, h: (156, 62, 52) if i % 4 == 1 or j % 4 == 2 else dyed((74, 92, 118), 6)(side, i, j, w, h) if (i // 2 + j // 2) % 2 else dyed((206, 198, 180), 6)(side, i, j, w, h)  # noqa: E731
+    shirt(l, flannel, 7, button=(230, 224, 206))
+    trousers(l, dyed((108, 86, 62), 4), (66, 48, 34), boots=8)
+    add("contadino", l)
     l = trousers(shirt(Layer("divisa_autista"), dyed(blue, 3), 12, tie=NAVY), dyed(NAVY, 2))
     epaulettes(l, NAVY)
     add("autista", l)

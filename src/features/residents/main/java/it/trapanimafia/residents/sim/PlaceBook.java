@@ -48,6 +48,8 @@ public final class PlaceBook {
 	public final List<Place> offices = new ArrayList<>();
 	public final List<Place> industry = new ArrayList<>();
 	public final List<Place> saltPans = new ArrayList<>();
+	/** The vineyards, the groves and the ploughed land of the map, where who works the land goes: only in the towns of the province. */
+	public final List<Place> fields = new ArrayList<>();
 
 	private static volatile PlaceBook instance;
 
@@ -80,8 +82,14 @@ public final class PlaceBook {
 	}
 
 	public PlaceBook(CityData data) {
+		this(data, it.trapanimafia.residents.gen.Luogo.TRAPANI);
+	}
+
+	/** The places of a part of a dataset: the city of Trapani, or the towns of a square of the province. */
+	public PlaceBook(CityData data, it.trapanimafia.residents.gen.Luogo where) {
+		boolean town = where != it.trapanimafia.residents.gen.Luogo.TRAPANI;
 		for (Poi p : data.pois()) {
-			if ((p.flags() & CityEnums.FLAG_IN_COMUNE) == 0) {
+			if (!where.here(p.flags(), p.blockX(), p.blockZ())) {
 				continue;
 			}
 			Place place = new Place(p.blockX(), p.blockZ(), p.osmRef(), data.string(p.name()));
@@ -98,11 +106,14 @@ public final class PlaceBook {
 			}
 		}
 		for (Building b : data.buildings()) {
-			if ((b.flags() & CityEnums.FLAG_IN_COMUNE) == 0) {
+			if (!town && (b.flags() & CityEnums.FLAG_IN_COMUNE) == 0) {
 				continue;
 			}
 			double[] c = b.shape().centroid();
 			int x = (int) Math.floor(c[0] / 10), z = (int) Math.floor(c[1] / 10);
+			if (town && !where.here(b.flags(), x, z)) {
+				continue;
+			}
 			switch (b.kind()) {
 				case INDUSTRIAL, WAREHOUSE -> industry.add(new Place(x, z, b.osmRef(), data.string(b.name())));
 				case OFFICE, GOVERNMENT, PUBLIC, CIVIC -> offices.add(new Place(x, z, b.osmRef(), data.string(b.name())));
@@ -117,27 +128,50 @@ public final class PlaceBook {
 			String name = data.string(r.name());
 			boolean stroll = (name != null && PASSEGGIATA_STREETS.contains(name))
 					|| (r.kind() == RoadKind.PEDESTRIAN && r.hasFlag(CityEnums.FLAG_HISTORIC_CENTRE));
+			if (town) {
+				int mid = r.line().size() / 2, mx = r.line().x(mid) / 10, mz = r.line().z(mid) / 10;
+				if (!where.here(r.flags(), mx, mz)) {
+					continue;
+				}
+				// every town has its corso: where the houses stand close, the street with that name, or the one that goes to the square
+				stroll = it.trapanimafia.world.gen.Abitato.of(data).town(mx, mz) && (r.kind() == RoadKind.PEDESTRIAN || name != null && r.kind() != RoadKind.RAIL && corso(name));
+			}
 			if (stroll) {
 				sample(r.line(), 25.0, r.osmRef(), name, strollSpots);
 			}
-			if (r.kind() == RoadKind.PIER && r.hasFlag(CityEnums.FLAG_IN_COMUNE)) {
+			if (r.kind() == RoadKind.PIER && (town || r.hasFlag(CityEnums.FLAG_IN_COMUNE))) {
 				sample(r.line(), 12.0, r.osmRef(), name, harbour);
 			}
 		}
 		for (Area a : data.areas()) {
-			if ((a.flags() & CityEnums.FLAG_IN_COMUNE) == 0) {
+			if (!town && (a.flags() & CityEnums.FLAG_IN_COMUNE) == 0) {
 				continue;
 			}
 			double[] c = a.shape().centroid();
 			int x = (int) Math.floor(c[0] / 10), z = (int) Math.floor(c[1] / 10);
+			if (town && !where.here(a.flags(), x, z)) {
+				continue;
+			}
+			if (town && (a.kind().grove() || a.kind() == AreaKind.FARMLAND)) {
+				if (a.shape().containsBlock(x, z)) {
+					fields.add(new Place(x, z, a.osmRef(), null));
+				}
+				continue;
+			}
 			if (a.kind() == AreaKind.PEDESTRIAN && a.shape().containsBlock(x, z)) {
 				strollSpots.add(new Place(x, z, a.osmRef(), data.string(a.name())));
 			} else if (a.kind() == AreaKind.SALT_POND) {
 				saltPans.add(new Place(x, z, a.osmRef(), data.string(a.name())));
-			} else if (a.kind() == AreaKind.PARK && a.shape().containsBlock(x, z) && (a.flags() & CityEnums.FLAG_IN_COMUNE) != 0) {
+			} else if (a.kind() == AreaKind.PARK && a.shape().containsBlock(x, z) && (town || (a.flags() & CityEnums.FLAG_IN_COMUNE) != 0)) {
 				strollSpots.add(new Place(x, z, a.osmRef(), data.string(a.name())));
 			}
 		}
+	}
+
+	/** Whether a street of a town is one people walk up and down of an evening. */
+	private static boolean corso(String name) {
+		return name.startsWith("Corso ") || name.startsWith("Piazza ") || name.startsWith("Lungomare ") || name.equals("Via Roma") || name.startsWith("Via Vittorio Emanuele") || name.equals("Via Garibaldi") || name.equals("Via Giuseppe Garibaldi")
+				|| name.equals("Via Savoia") || name.equals("Via Nazionale") || name.startsWith("Viale Regina ") || name.startsWith("Via Regina ");
 	}
 
 	private static void sample(Polyline2 line, double spacingMetres, long ref, String name, List<Place> out) {

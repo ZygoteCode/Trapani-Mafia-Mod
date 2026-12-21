@@ -48,7 +48,7 @@ public final class Households {
 			read(census);
 		}
 		List<List<Resident>> there = HOMES.get(new Key(doorX, doorZ, storey));
-		return there == null || nth >= there.size() ? null : there.get(nth);
+		return there == null ? Paesani.family(doorX, doorZ, storey, nth) : nth >= there.size() ? null : there.get(nth);
 	}
 
 	/** Whether somebody of that family is at home and awake; null for a family that is not in the census. */

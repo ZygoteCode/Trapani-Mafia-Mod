@@ -1,0 +1,315 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "zappa",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "d6e1aa02-e654-43ec-939f-7a577d0eeb26",
+			"name": "manico",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				7.4,
+				-9,
+				6.4
+			],
+			"to": [
+				8.6,
+				16,
+				7.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						1.2,
+						25
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						4,
+						0,
+						5.2,
+						25
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						2,
+						0,
+						3.2,
+						25
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						6,
+						0,
+						7.2,
+						25
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						25,
+						1.2,
+						26.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						2,
+						25,
+						3.2,
+						26.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "f459db6b-781a-4a9c-b296-c646e53ec9a2",
+			"name": "occhio",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				6.9,
+				14.4,
+				5.4
+			],
+			"to": [
+				9.1,
+				16.6,
+				8.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						27,
+						2.2,
+						29.2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						6,
+						27,
+						9.2,
+						29.2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						3,
+						27,
+						5.2,
+						29.2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						10,
+						27,
+						13.2,
+						29.2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						30,
+						2.2,
+						33.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						3,
+						30,
+						5.2,
+						33.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "3122641a-b394-4724-8ca9-6a834e024715",
+			"name": "lama",
+			"origin": [
+				8,
+				16,
+				8.4
+			],
+			"rotation": [
+				24,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				5,
+				8.6,
+				9.4
+			],
+			"to": [
+				11,
+				16.6,
+				10.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						34,
+						6,
+						42
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						12,
+						34,
+						12.8,
+						42
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						6,
+						34,
+						12,
+						42
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						13,
+						34,
+						13.8,
+						42
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						4,
+						25,
+						10,
+						25.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						10,
+						25,
+						16,
+						25.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"d6e1aa02-e654-43ec-939f-7a577d0eeb26",
+		"f459db6b-781a-4a9c-b296-c646e53ec9a2",
+		"3122641a-b394-4724-8ca9-6a834e024715"
+	],
+	"textures": [
+		{
+			"uuid": "58f29a38-883a-48de-b6b1-01b93dcd561d",
+			"name": "zappa.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAEDElEQVR4nO2az4okRRDGv8yK+tPVPVcPLoMgs0/iG7jgyb15EVkRxFfwoIIjuB70uIIwiHoQH2JvXvWgwl5cXHC3e7q6Kisz5YvsmuvicbLzB0VW9/QlMr/4IiIZ8/i7B/G33/+CiMX5+asYpxl//PkEsw+4eP0cb7zzjUHGiDUGTW0RI8BID6NDLVbfvY/IHfEhIAQgxIimETR1hcC4DVDZrA9fkRgj6jqdeIrXwPsAa41uSu5ILRUO46wfltWHqCkhlUXuWKZA1wja40MV0Bd4+jTC3LE0OmOAEIKevJu5BlACVEfu2LapME4elbWY3IwQor7nn/0JOzmvzk8VNLXAWANrcawG+W+DMETmOmNlE8RCwHemxDQlU8wZSwNkvefDnDdHEyTVCVQBYc7T/KgCyn72EdPsdRPc7HESZdCHqKVwdJR81HJIEZijEnLGsgIskm80BQwWY1y1gtyxjJ3DD1UwOk8BoGtS/deZIHNs19Ra+1PjY48+kDpAVoLcERqe8+GmAdIhiGrw/lSqQIBUnH2T69MDWAmoBseUyBzpWqYAJz8Djsa8EGF7THOwbAkzR9Ips/an4YdXY4RtMKtB7ggDZa7T99kKTy7oRMixuO9qnEQrbFgLj9dg2hLEqCXwFO4DhMZHqTPnOQSxDNZ18gBejeWO5QjcMmAdiKwORbwkWVIjd+wwOn2hEuj+VAGrAVOCnpA75pfLt+LFxWu4+vkx7tx5Bb++uAvnHEQEVcXZwOL6eoemaTDPs66Em8TfffXFZ7d6YhIaIE8/Isn+8tOPb3VA/xfz7vsfxtVqpafJzeCpD8Oga9O2iCHA8I6QqzH6HA6HW3/yC3L//ts3gVHew7BHDBE//PiT/mD2M+YxNUTcKKYB0yMXhCdd1zWePv0bq77H2eZMp0BuCPN8HCes12v9TGX0fZ/VlChXV99ju32hQXo/31SBLz//JAuJvwx7OAwafJJ2Danrk7gKW7DLxJfyf1CzO4UpcMEudX2320Gk0mqQU46/DPPeBx9FGiGhGe62W7Rdp+8sd1z5d+cmODfD+1QRvn54mUWeCBVA02OQ2+32xg+madLgdRVJ/iBpPJ5dap+zuRKLx7a2ZePD/xRpWx2Jedqs+eM4ohfR1ODf2RjlgrVVpYHR+JbnerfDfr9PwRqD9Wajm0CVpPkgC/UrMuz32txQ1jxtmmHXtXozTA9om0bTQI4pQnLaAJsaII9KRANku8urIQa54clPUzp5EfT9Cl3bYr3eIBfk3r030XUdnj//F23b6QZQ7ku/z3fOB5vNmX736NG3cG5ELtgYA3a7rQbI/KcZ7vfXePbsH5U+T3+16vW7xRPqOvUOhUKhUCgUCoVCoVAoFAqFQqFQKOBW8R8yDB4C/YcsIQAAAABJRU5ErkJggg==",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/zappa.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

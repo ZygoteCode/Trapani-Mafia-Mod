@@ -25,7 +25,7 @@ public final class Vestire {
 		if (job == Profession.TURISTA) {
 			return Abito.TURISTA;
 		}
-		if (doing != Activity.WORK && doing != Activity.FISHING) {
+		if (doing != Activity.WORK && doing != Activity.FISHING && doing != Activity.CAMPI) {
 			return Abito.CIVILE;
 		}
 		int which = Math.floorMod(index, 3);
@@ -54,6 +54,7 @@ public final class Vestire {
 			case OPERAIO -> which == 0 ? Abito.MECCANICO : Abito.PORTUALE;
 			case MURATORE -> Abito.MURATORE;
 			case SALINARO -> Abito.SALINARO;
+			case CONTADINO -> Abito.CONTADINO;
 			case PESCATORE -> which == 0 ? Abito.PESCATORE_2 : Abito.PESCATORE;
 			default -> Abito.CIVILE;
 		};

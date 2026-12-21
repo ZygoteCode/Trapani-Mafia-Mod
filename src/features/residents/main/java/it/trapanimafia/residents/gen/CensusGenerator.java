@@ -30,7 +30,7 @@ import java.util.UUID;
  * real shops, offices and services mapped in OpenStreetMap, where there is somebody in each before there are two in one.
  */
 public final class CensusGenerator {
-	private record Flat(int doorX, int doorZ, int floor, long buildingRef, String street, String number, Quartiere quarter) {
+	private record Flat(int doorX, int doorZ, int floor, long buildingRef, String street, String number, Luogo.Vita life) {
 	}
 
 	private record WorkSlot(Profession job, Poi poi) {
@@ -38,8 +38,13 @@ public final class CensusGenerator {
 
 	private final CityData data;
 	private final PlaceBook places;
+	/** The fields of the towns of the province that have hands already, and how many. */
+	private final Map<Place, Integer> farms = new java.util.LinkedHashMap<>();
 	private final SplittableRandom rng;
 	private final long seed;
+	private final Luogo where;
+	/** What the names of the people are made from beside the seed: nothing for the city, whose people are the same since the first world. */
+	private final String mark;
 	private final List<Resident> residents = new ArrayList<>();
 	private final List<Flat> flats = new ArrayList<>();
 	private final List<WorkSlot> slots = new ArrayList<>();
@@ -47,15 +52,17 @@ public final class CensusGenerator {
 	private int nextSlot;
 	private int household;
 
-	private CensusGenerator(CityData data, PlaceBook places, long seed) {
+	private CensusGenerator(CityData data, PlaceBook places, long seed, Luogo where, String mark) {
 		this.data = data;
 		this.places = places;
 		this.seed = seed;
+		this.where = where;
+		this.mark = mark;
 		this.rng = new SplittableRandom(seed ^ 0x7472617061_6E69L);
 	}
 
 	public static Census generate(CityData data, PlaceBook places, long seed, int target) {
-		CensusGenerator g = new CensusGenerator(data, places, seed);
+		CensusGenerator g = new CensusGenerator(data, places, seed, Luogo.TRAPANI, "");
 		g.collectFlats();
 		g.collectWorkplaces();
 		while (g.residents.size() < target && !g.flats.isEmpty()) {
@@ -65,13 +72,41 @@ public final class CensusGenerator {
 		return Ruoli.settle(new Census(Census.VERSION, seed, data.osmTimestamp(), g.residents), data);
 	}
 
+	/**
+	 * The people of the towns of a square of the province (phase 20 [PV-2]): one for so many flats, never more than {@code most}. They have no part in the story of the city
+	 * and are not saved: the same world makes the same people every time.
+	 */
+	public static Census generate(CityData data, PlaceBook places, long seed, Luogo where, String mark, int flatsEach, int most) {
+		CensusGenerator g = new CensusGenerator(data, places, seed ^ CityHashes.mix(mark.hashCode()), where, mark);
+		g.collectFlats();
+		g.collectWorkplaces();
+		int target = Math.clamp(g.flats.size() / flatsEach, Math.min(40, g.flats.size()), most);
+		while (g.residents.size() < target && !g.flats.isEmpty()) {
+			g.household();
+		}
+		g.friends();
+		return new Census(Census.VERSION, seed, data.osmTimestamp(), g.residents);
+	}
+
+	private static final class CityHashes {
+		static long mix(long v) {
+			return it.trapanimafia.world.gen.CityHash.mix(v);
+		}
+	}
+
 	// ------------------------------------------------------------------ inputs
 
 	private void collectFlats() {
 		for (int index = 0; index < data.buildings().size(); index++) {
 			Building b = data.buildings().get(index);
-			if (!b.hasFlag(CityEnums.FLAG_IN_COMUNE)) {
+			if (where == Luogo.TRAPANI && !b.hasFlag(CityEnums.FLAG_IN_COMUNE)) {
 				continue;
+			}
+			if (where != Luogo.TRAPANI) {
+				double[] c = b.shape().centroid();
+				if (!where.here(b.flags(), c[0] / 10, c[1] / 10)) {
+					continue;
+				}
 			}
 			boolean housing = switch (b.kind()) {
 				case GENERIC, RESIDENTIAL, APARTMENTS, HOUSE, TERRACE -> true;
@@ -95,13 +130,16 @@ public final class CensusGenerator {
 				}
 				String street = data.string(lot.street());
 				String number = data.string(lot.houseNumber());
-				Quartiere quarter = Quartiere.at(lot.doorX(), lot.doorZ());
+				if (where != Luogo.TRAPANI && lot.doorX() == Integer.MIN_VALUE) {
+					continue; // walled in: nobody goes in or out
+				}
+				Luogo.Vita life = where.life(lot.doorX(), lot.doorZ());
 				for (int k = 0; k < count; k++) {
-					if (rng.nextInt(100) >= quarter.lived) {
+					if (rng.nextInt(100) >= life.lived()) {
 						continue; // a room to let, or a house that is shut
 					}
 					int floor = b.kind() == BuildingKind.COMMERCIAL || b.kind() == BuildingKind.RETAIL ? 1 + k % Math.max(1, levels - 1) : k % levels;
-					flats.add(new Flat(lot.doorX(), lot.doorZ(), floor, b.osmRef(), street == null ? "" : street, number == null ? "" : number, quarter));
+					flats.add(new Flat(lot.doorX(), lot.doorZ(), floor, b.osmRef(), street == null ? "" : street, number == null ? "" : number, life));
 				}
 			}
 		}
@@ -112,7 +150,7 @@ public final class CensusGenerator {
 	private void collectWorkplaces() {
 		List<List<WorkSlot>> rounds = new ArrayList<>();
 		for (Poi p : data.pois()) {
-			if ((p.flags() & CityEnums.FLAG_IN_COMUNE) == 0) {
+			if (!where.here(p.flags(), p.blockX(), p.blockZ())) {
 				continue;
 			}
 			Profession job = Profession.forPoi(p.kind());
@@ -162,12 +200,12 @@ public final class CensusGenerator {
 		int id = household++;
 		int roll = rng.nextInt(100);
 		// which of the six households, as common as it is in this quarter
-		int[] shares = flat.quarter().households;
+		int[] shares = flat.life().households();
 		int kind = 0;
 		for (int left = roll; kind < shares.length - 1 && left >= shares[kind]; kind++) {
 			left -= shares[kind];
 		}
-		boolean old = flat.quarter() == Quartiere.CENTRO || flat.quarter() == Quartiere.XITTA;
+		boolean old = flat.life().old();
 		String fatherName = NameBank.surname(rng);
 		String motherName = NameBank.surname(rng);
 		List<Resident> members = new ArrayList<>();
@@ -250,8 +288,8 @@ public final class CensusGenerator {
 
 	private Resident person(boolean female, int age, String surname, Flat flat, int householdId) {
 		int index = personCounter++;
-		UUID id = UUID.nameUUIDFromBytes(("trapani_mafia:resident:" + seed + ":" + index).getBytes(StandardCharsets.UTF_8));
-		Profession job = profession(female, age, flat.quarter());
+		UUID id = UUID.nameUUIDFromBytes(("trapani_mafia:resident:" + mark + seed + ":" + index).getBytes(StandardCharsets.UTF_8));
+		Profession job = profession(female, age, flat.life());
 		Resident.Work work = workFor(job, flat);
 		job = work.job();
 		List<String> traits = new ArrayList<>();
@@ -293,7 +331,7 @@ public final class CensusGenerator {
 
 	private int personCounter;
 
-	private Profession profession(boolean female, int age, Quartiere quarter) {
+	private Profession profession(boolean female, int age, Luogo.Vita life) {
 		if (age < 6) {
 			return Profession.BAMBINO;
 		}
@@ -303,7 +341,7 @@ public final class CensusGenerator {
 		if (age >= 67) {
 			return Profession.PENSIONATO;
 		}
-		if (rng.nextInt(100) < Quartiere.employed(female, age) * quarter.work) {
+		if (rng.nextInt(100) < Quartiere.employed(female, age) * life.work()) {
 			return Profession.IMPIEGATO; // placeholder: replaced by a real workplace in workFor()
 		}
 		// who has none: the young study or look for it, the others look for it, keep house, have stopped early
@@ -323,20 +361,65 @@ public final class CensusGenerator {
 		}
 		// most workers fill the jobs of the real businesses mapped in OSM; about one in seven does a job without a
 		// mapped workplace (fishermen, builders, office clerks, journalists, lawyers, salt workers, drivers...)
-		if (nextSlot < slots.size() && rng.nextInt(100) >= 15) {
+		// in the towns of the province nearly half: the fields, the boats, the building sites
+		if (nextSlot < slots.size() && rng.nextInt(100) >= (where == Luogo.TRAPANI ? 15 : 46)) {
+			if (where != Luogo.TRAPANI) {
+				// a square has more than one town in it: the job nearest to home among the next ones, and none at all beyond an hour's walk
+				int best = -1;
+				double least = 2_600.0 * 2_600;
+				for (int k = nextSlot; k < Math.min(slots.size(), nextSlot + 240); k++) {
+					double dx = slots.get(k).poi().blockX() - flat.doorX(), dz = slots.get(k).poi().blockZ() - flat.doorZ(), d = dx * dx + dz * dz;
+					if (d < least) {
+						least = d;
+						best = k;
+					}
+				}
+				if (best < 0) {
+					return trade(flat);
+				}
+				java.util.Collections.swap(slots, nextSlot, best);
+			}
 			WorkSlot slot = slots.get(nextSlot++);
 			Poi poi = slot.poi();
 			String name = data.string(poi.name());
 			return new Resident.Work(slot.job().name(), poi.blockX(), poi.blockZ(), poi.osmRef(), name == null ? "" : name);
 		}
+		return trade(flat);
+	}
+
+	/** A job without a shop or an office of the map: by what is done in the quarter, or in the town. */
+	private Resident.Work trade(Flat flat) {
 		Profession job = Profession.OPERAIO;
-		int left = rng.nextInt(flat.quarter().trades.values().stream().mapToInt(Integer::intValue).sum());
-		for (Map.Entry<Profession, Integer> t : flat.quarter().trades.entrySet()) {
+		int left = rng.nextInt(flat.life().trades().values().stream().mapToInt(Integer::intValue).sum());
+		for (Map.Entry<Profession, Integer> t : flat.life().trades().entrySet()) {
 			if (left < t.getValue()) {
 				job = t.getKey();
 				break;
 			}
 			left -= t.getValue();
+		}
+		if (job == Profession.CONTADINO) {
+			// three in four work with others, on a farm that already has hands and is not too far; the rest on their own land, a field one can walk to from home
+			Place field = null;
+			if (rng.nextInt(100) < 76) {
+				double least = 2_200.0 * 2_200;
+				for (Map.Entry<Place, Integer> farm : farms.entrySet()) {
+					double d = farm.getKey().distanceSq(flat.doorX(), flat.doorZ());
+					if (farm.getValue() < 9 && d < least) {
+						least = d;
+						field = farm.getKey();
+					}
+				}
+			}
+			for (int k = 0; k < 40 && field == null && !places.fields.isEmpty(); k++) {
+				Place f = places.fields.get(rng.nextInt(places.fields.size()));
+				field = f.distanceSq(flat.doorX(), flat.doorZ()) < 1500.0 * 1500 ? f : null;
+			}
+			field = field == null ? PlaceBook.nearest(places.fields, flat.doorX(), flat.doorZ()) : field;
+			if (field != null) {
+				farms.merge(field, 1, Integer::sum);
+			}
+			return field == null ? new Resident.Work(job.name(), Resident.Work.NONE, Resident.Work.NONE, 0, "") : new Resident.Work(job.name(), field.x(), field.z(), field.ref(), "");
 		}
 		List<Place> pool = switch (job) {
 			case PESCATORE, PORTUALE -> places.harbour;
@@ -344,7 +427,10 @@ public final class CensusGenerator {
 			case OPERAIO, MURATORE -> places.industry;
 			default -> places.offices;
 		};
-		Place p = pool.isEmpty() ? null : pool.get(rng.nextInt(pool.size()));
+		Place p = pool.isEmpty() ? null : where == Luogo.TRAPANI ? pool.get(rng.nextInt(pool.size())) : PlaceBook.nearAmong(pool, flat.doorX(), flat.doorZ(), 6, rng.nextInt(6));
+		if (p != null && where != Luogo.TRAPANI && p.distanceSq(flat.doorX(), flat.doorZ()) > 4_000.0 * 4_000) {
+			p = null; // the harbour of another town
+		}
 		if (p == null) {
 			return new Resident.Work(job.name(), Resident.Work.NONE, Resident.Work.NONE, 0, "");
 		}

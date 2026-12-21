@@ -19,7 +19,7 @@ final class Rioni implements DialogueOptions.Provider {
 
 	/** The quarter somebody can tell about where they are: their own. */
 	private static Quartiere own(CittadinoEntity npc, Resident r) {
-		if (r.identity().age() < 12 || r.profession() == Profession.TURISTA || Visitors.kind(r.id()) != null) {
+		if (r.identity().age() < 12 || r.profession() == Profession.TURISTA || Visitors.kind(r.id()) != null || it.trapanimafia.residents.sim.Paesani.of(r.id()) != null) {
 			return null;
 		}
 		Quartiere home = Quartiere.at(r.home().doorX(), r.home().doorZ());

@@ -71,7 +71,7 @@ public final class Journey {
 
 	/** Works out the streets, aside; once. */
 	public void lookUp(Executor aside) {
-		CityRepository.Loaded city = CityRepository.get();
+		CityRepository.Loaded city = CityRepository.at((int) Math.floor((fromX + toX) / 2), (int) Math.floor((fromZ + toZ) / 2));
 		if (asked || city == null) {
 			return;
 		}

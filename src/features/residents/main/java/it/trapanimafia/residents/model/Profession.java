@@ -48,6 +48,8 @@ public enum Profession {
 	OPERAIO(Schedule.OFFICE, 130_000, 0),
 	MURATORE(Schedule.OFFICE, 130_000, 0),
 	SALINARO(Schedule.FISHING, 110_000, 0),
+	/** Who works the land, their own or somebody else's: only in the towns of the province (phase 20). */
+	CONTADINO(Schedule.FIELD, 105_000, 0),
 	STUDENTE(Schedule.STUDENT, 0, 0),
 	PENSIONATO(Schedule.RETIRED, 110_000, 0),
 	CASALINGO(Schedule.HOME, 0, 0),
@@ -58,7 +60,7 @@ public enum Profession {
 
 	/** Daily pattern used by the routine planner. */
 	public enum Schedule {
-		OFFICE, SHOP, SHOP_EARLY, RESTAURANT, BAKERY, MARKET, SCHOOL, SHIFT, CHURCH, FISHING, STUDENT, RETIRED, HOME, CHILD, VISITOR
+		OFFICE, SHOP, SHOP_EARLY, RESTAURANT, BAKERY, MARKET, SCHOOL, SHIFT, CHURCH, FISHING, FIELD, STUDENT, RETIRED, HOME, CHILD, VISITOR
 	}
 
 	private final Schedule schedule;

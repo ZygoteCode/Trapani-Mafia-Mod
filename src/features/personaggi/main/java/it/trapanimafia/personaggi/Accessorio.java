@@ -14,7 +14,7 @@ public enum Accessorio {
 	ELMETTO_CANTIERE(true), BERRETTO_LANA(true), CAPPELLO_VIAGGIO(true), CAPPELLINO_ROSSO(true), CAPPELLINO_BLU(true), CUFFIE_ANTIRUMORE(true), CUFFIE_MUSICA(true),
 	SGOMBRO(false), GIORNALE(false), VENTAGLIO(false), VENTAGLIO_CARTA(false), PALETTA_VIGILE(false), MACCHINA_FOTOGRAFICA(false), TACCUINO(false), PENNA(false), CARTE_SICILIANE(false), TROMBA(false), CLARINETTO(false),
 	GRANCASSA(false), MAZZA(false), BORSA_AVVOCATO(false), TROLLEY(false), MODELLINO_PALA(false), MARTELLETTO(false), CAZZUOLA_ORO(false), FORBICI_GIGANTI(false), TIMBRO(false), BAULE(false), BAULE_APERTO(false), CESTO_SALE(false),
-	TAZZINA(false), FASCICOLO(false), GUANTIERA_DOLCI(false), PENNELLO(false), OPUSCOLO(false), BASTONE(false), RETE_IN_SPALLA(false), PORTAFILTRO(false), BICCHIERE(false), PALA_SALINARO(false), BADILE(false), AGO_RETE(false),
+	TAZZINA(false), FASCICOLO(false), GUANTIERA_DOLCI(false), PENNELLO(false), OPUSCOLO(false), BASTONE(false), RETE_IN_SPALLA(false), PORTAFILTRO(false), BICCHIERE(false), PALA_SALINARO(false), ZAPPA(false), CESTA_UVA(false), BADILE(false), AGO_RETE(false),
 	CONO_CALIA(false), LIBRO(false), PANARU(false), STECCA(false), CUFINA_PANE(false),
 	/** For the processions: the clapper of who gives the orders, the candle, the banner of the guilds, the muffled drum and its stick. */
 	CIACCULA(false), CERO(false), STENDARDO(false), TAMBURO(false), BACCHETTA(false),

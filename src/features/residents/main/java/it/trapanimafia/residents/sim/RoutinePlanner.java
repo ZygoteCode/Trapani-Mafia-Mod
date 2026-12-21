@@ -141,6 +141,18 @@ public final class RoutinePlanner {
 				}
 				return h >= 21.5 || h < 3.5 ? Activity.SLEEP : Activity.HOME;
 			}
+			case FIELD -> {
+				// with the light: early and late in the hot months, the middle of the day in winter; on Sunday the mass or the bar
+				int month = it.trapanimafia.core.provincia.Tempo.mese(day);
+				boolean summer = month >= 5 && month <= 9;
+				if (sunday) {
+					return h >= 10 && h < 11.5 && roll(r, day, 33) < 45 ? Activity.CHURCH : h >= 12.5 && h < 16 ? Activity.LUNCH : h >= 17 && h < 20 ? roll(r, day, 34) < 60 ? Activity.BAR : Activity.PASSEGGIATA : Activity.HOME;
+				}
+				if (summer ? h >= 6.5 && h < 11.5 || h >= 17 && h < 19.5 : h >= 7.2 && h < 12.3 || h >= 13.8 && h < 16.8) {
+					return Activity.CAMPI;
+				}
+				return h >= 11.5 && h < 16 ? Activity.LUNCH : h >= 19.5 && h < 21.5 && roll(r, day, 35) < 55 ? Activity.BAR : h >= 22 ? Activity.SLEEP : Activity.HOME;
+			}
 			case BAKERY -> {
 				if (h >= 3 && h < 11) {
 					return Activity.WORK;
@@ -248,7 +260,7 @@ public final class RoutinePlanner {
 	public static int[] target(Resident r, Activity a, PlaceBook places, Census census) {
 		int hx = r.home().doorX(), hz = r.home().doorZ();
 		switch (a) {
-			case WORK, FISHING -> {
+			case WORK, FISHING, CAMPI -> {
 				if (r.profession() == Profession.GIORNALISTA && !places.newsrooms.isEmpty()) {
 					return new int[]{places.newsrooms.getFirst().x(), places.newsrooms.getFirst().z()};
 				}
@@ -314,6 +326,7 @@ public final class RoutinePlanner {
 			case MARKET -> 7;
 			case BAR, CHURCH, VISIT, RESTAURANT -> 4;
 			case FISHING -> 6;
+			case CAMPI -> 9;
 			default -> 3;
 		};
 	}
