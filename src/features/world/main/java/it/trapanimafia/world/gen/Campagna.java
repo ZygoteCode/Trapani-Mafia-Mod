@@ -300,6 +300,27 @@ public final class Campagna {
 	}
 
 	/** The grass of the fields: green from the first rains to April, yellow after. */
+	private static final Derivato<Campagna> KEPT = new Derivato<>((data, index) -> new Campagna(data));
+
+	/** Whether sheep can graze in a column: open country with grass or thin maquis on it, no house, road or water near; never in the city's own data. */
+	public static boolean grass(CityData data, it.trapanimafia.world.CityIndex index, int x, int z) {
+		if (data.city() || !data.landMask().isLand(x, z) || index.buildings(x - 6, z - 6, x + 6, z + 6).length > 0 || it.trapanimafia.world.Beaches.sand(data, x, z) || Abitato.of(data).hamlet(x, z)) {
+			return false;
+		}
+		AreaKind kind = null;
+		for (int a : index.areas(x, z, x, z)) {
+			Area area = data.areas().get(a);
+			if (area.shape().containsBlock(x, z) && (kind == null || area.kind().ordinal() > kind.ordinal())) {
+				kind = area.kind();
+			}
+		}
+		if (kind != null && kind != AreaKind.MEADOW && kind != AreaKind.GRASS && kind != AreaKind.SCRUB && kind != AreaKind.FARMLAND) {
+			return false;
+		}
+		Uso use = KEPT.of(data, index).use(x, z, kind, false, false);
+		return use == Uso.PASCOLO || use == Uso.INCOLTO || use == Uso.MACCHIA;
+	}
+
 	private static BlockState grass(int k) {
 		double m = Colture.month();
 		boolean green = m >= 11 || m < 5;

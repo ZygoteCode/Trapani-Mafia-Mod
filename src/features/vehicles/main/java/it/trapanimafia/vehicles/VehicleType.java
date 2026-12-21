@@ -28,7 +28,9 @@ public enum VehicleType {
 	/** The coach of the towns of the province (phase 20 [PV-6]): ten metres, a high floor with the luggage under it, five rows of high seats, one door by the driver. */
 	CORRIERA("corriera", 2.6f, 3.4f, 0.2f, 0.006f, 2.3f, 0.04f, new float[][]{
 			{0.7f, 0.93f, 2.9f}, {-0.7f, 0.93f, 2.9f}, {0.7f, 0.93f, 1.3f}, {-0.7f, 0.93f, 1.3f}, {0.7f, 0.93f, -0.3f}, {-0.7f, 0.93f, -0.3f}, {0.7f, 0.93f, -1.9f}, {-0.7f, 0.93f, -1.9f},
-			{0.7f, 0.93f, -3.5f}, {-0.7f, 0.93f, -3.5f}});
+			{0.7f, 0.93f, -3.5f}, {-0.7f, 0.93f, -3.5f}}),
+	/** The tractor of the vineyards with its trailer (phase 20 [PV-38]): slow, in the country, with a farmer at the wheel and on the trailer what the month brings. */
+	TRATTORE("trattore", 1.9f, 2.6f, 0.12f, 0.005f, 4.6f, 0.05f, new float[][]{{0f, 1.02f, -0.35f}});
 
 	public static final int COLORS = 4;
 
@@ -107,7 +109,7 @@ public enum VehicleType {
 
 	/** Players can own it (keys sold by dealers); the bus belongs to the city, the bikes of the sharing are rented. */
 	public boolean ownable() {
-		return !bus() && !pedals();
+		return !bus() && !pedals() && this != TRATTORE;
 	}
 
 	/** The bike and the electric scooter: no fuel, no licence, no crash report; a bell for a horn. */

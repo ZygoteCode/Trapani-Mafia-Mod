@@ -11,6 +11,7 @@ import it.trapanimafia.world.route.Directions;
 import it.trapanimafia.world.route.Directions.Step;
 import it.trapanimafia.world.route.Directions.Turn;
 import it.trapanimafia.world.route.DirectionsText;
+import it.trapanimafia.world.route.GrandeVia;
 import it.trapanimafia.world.route.StreetGraph;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -54,7 +55,7 @@ public final class Navigator {
 	}
 
 	/** The way to a goal, as it was worked out. */
-	public record Walk(Goal goal, boolean driving, StreetGraph.Path path, double[] along, List<Step> steps) {
+	public record Walk(Goal goal, boolean driving, StreetGraph.Path path, double[] along, List<Step> steps, boolean lunga) {
 	}
 
 	private static final Identifier ICONS = TrapaniIds.id("textures/gui/navigatore.png");
@@ -205,26 +206,28 @@ public final class Navigator {
 			}
 			at = here.at();
 			// the last metres, from the street to the door, are not along the way
-			boolean lost = off > (car ? ASTRAY + 8 : ASTRAY);
+			// the big roads of the province are drawn with fewer points than they have
+			boolean lost = off > (walk.lunga ? 70 : car ? ASTRAY + 8 : ASTRAY);
 			astray = lost ? astray + 1 : 0;
 		}
 		if (wait > 0) {
 			wait--;
 		}
 		if ((walk == null || astray > 6) && !asked && wait == 0) {
-			work(mc, city, goal, car, x, z);
+			work(mc, goal, car, x, z);
 		}
 	}
 
-	private static void work(Minecraft mc, CityRepository.Loaded city, Goal goal, boolean car, double x, double z) {
+	private static void work(Minecraft mc, Goal goal, boolean car, double x, double z) {
 		asked = true;
 		CompletableFuture.supplyAsync(() -> {
-			StreetGraph graph = car && lorry ? StreetGraph.heavy(city.data(), city.index()) : car ? StreetGraph.driving(city.data(), city.index()) : stepFree ? StreetGraph.stepFree(city.data(), city.index()) : StreetGraph.of(city.data(), city.index());
-			StreetGraph.Path path = graph.walk(x, z, goal.x + 0.5, goal.z + 0.5);
-			if (path == null || path.size() < 2) {
-				return null;
+			// in the same town along its streets, from one to another along the roads of the province (phase 20 [PV-38])
+			CityRepository.Loaded here = CityRepository.at((int) Math.floor(x), (int) Math.floor(z)), there = CityRepository.at(goal.x, goal.z);
+			if (here == null || there == null || here.data() != there.data() || Math.hypot(goal.x - x, goal.z - z) > GrandeVia.FAR) {
+				GrandeVia.Lunga far = GrandeVia.of(x, z, goal.x + 0.5, goal.z + 0.5, car);
+				return far == null ? null : new Walk(goal, car, far.path(), Directions.along(far.path()), far.steps(), true);
 			}
-			return new Walk(goal, car, path, Directions.along(path), Directions.of(path, city.data(), CityTerrain::streetY));
+			return along(here, goal, car, x, z);
 		}, Util.backgroundExecutor()).whenCompleteAsync((made, error) -> {
 			asked = false;
 			wait = made == null ? 40 : 6; // without a way one tries again later, from somewhere else
@@ -234,6 +237,16 @@ public final class Navigator {
 				at = -1;
 			}
 		}, mc);
+	}
+
+	/** The way inside a dataset: the city, a square of the province. */
+	private static Walk along(CityRepository.Loaded city, Goal goal, boolean car, double x, double z) {
+		StreetGraph graph = car && lorry ? StreetGraph.heavy(city.data(), city.index()) : car ? StreetGraph.driving(city.data(), city.index()) : stepFree ? StreetGraph.stepFree(city.data(), city.index()) : StreetGraph.of(city.data(), city.index());
+		StreetGraph.Path path = graph.walk(x, z, goal.x + 0.5, goal.z + 0.5);
+		if (path == null || path.size() < 2) {
+			return null;
+		}
+		return new Walk(goal, car, path, Directions.along(path), Directions.of(path, city.data(), CityTerrain::streetY), false);
 	}
 
 	// ------------------------------------------------------------------ the panel

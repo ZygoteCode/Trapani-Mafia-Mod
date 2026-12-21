@@ -275,7 +275,7 @@ public final class PathDriver {
 		double ahead = reachFactor > 1 ? 1.0 + reach / 2 : 1.0, side = 1.0;
 		double ex = Math.abs(fx) * ahead + Math.abs(rx) * side, ez = Math.abs(fz) * ahead + Math.abs(rz) * side;
 		AABB box = new AABB(ax - ex - 1, e.getY(), az - ez - 1, ax + ex + 1, e.getY() + 2, az + ez + 1);
-		for (Entity other : city.getEntities(e, box, x -> x instanceof LivingEntity && !e.hasPassenger(x)
+		for (Entity other : city.getEntities(e, box, x -> (x instanceof LivingEntity || x instanceof it.trapanimafia.personaggi.fauna.AnimaleEntity) && !e.hasPassenger(x)
 				&& !(x instanceof VehicleEntity v && v.isParked()))) {
 			double ox = other.getX() - ax, oz = other.getZ() - az, half = other.getBbWidth() / 2;
 			if (Math.abs(ox * fx + oz * fz) <= ahead + half && Math.abs(ox * rx + oz * rz) <= side + half) {

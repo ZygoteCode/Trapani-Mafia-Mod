@@ -70,6 +70,15 @@ public final class PersonaggiFeature implements ModInitializer {
 	public static final EntityType<UccelloEntity> GABBIANO = register("gabbiano",
 			EntityType.Builder.<UccelloEntity>of(UccelloEntity::new, MobCategory.MISC)
 					.noLootTable().noSave().sized(0.45f, 0.4f).clientTrackingRange(8).updateInterval(2));
+	/** The ewes of the flocks and the dog that looks after them (phase 20 [PV-38]), looked after by {@link it.trapanimafia.personaggi.fauna.Greggi}: never saved. */
+	public static final EntityType<it.trapanimafia.personaggi.fauna.AnimaleEntity> PECORA = register("pecora",
+			EntityType.Builder.<it.trapanimafia.personaggi.fauna.AnimaleEntity>of(it.trapanimafia.personaggi.fauna.AnimaleEntity::new, MobCategory.MISC)
+					.noLootTable().noSave().sized(0.8f, 1.0f).clientTrackingRange(9).updateInterval(2));
+	public static final EntityType<it.trapanimafia.personaggi.fauna.AnimaleEntity> CANE_MANNARA = register("cane_mannara",
+			EntityType.Builder.<it.trapanimafia.personaggi.fauna.AnimaleEntity>of(it.trapanimafia.personaggi.fauna.AnimaleEntity::new, MobCategory.MISC)
+					.noLootTable().noSave().sized(0.7f, 1.1f).clientTrackingRange(9).updateInterval(2));
+	/** The bell of a ewe, the bark of the dog. */
+	public static final net.minecraft.sounds.SoundEvent CAMPANACCIO = it.trapanimafia.core.TrapaniSounds.register("campanaccio"), ABBAIO = it.trapanimafia.core.TrapaniSounds.register("abbaio");
 	/** The basket that comes down from a balcony (A-28). */
 	public static final EntityType<PanaruEntity> PANARU = register("panaru",
 			EntityType.Builder.<PanaruEntity>of(PanaruEntity::new, MobCategory.MISC)
@@ -106,8 +115,11 @@ public final class PersonaggiFeature implements ModInitializer {
 		FabricDefaultAttributeRegistry.register(PESCIVENDOLO, PescivendoloEntity.attributes());
 		ServerTickEvents.END_SERVER_TICK.register(PescivendoloKeeper::tick);
 		ServerTickEvents.END_SERVER_TICK.register(Fauna::tick);
+		it.trapanimafia.personaggi.fauna.Greggi.register();
+		ServerTickEvents.END_LEVEL_TICK.register(it.trapanimafia.personaggi.fauna.Greggi::tick);
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
 			Fauna.clear();
+			it.trapanimafia.personaggi.fauna.Greggi.clear();
 			Capi.clear();
 			Vita.clear();
 		});

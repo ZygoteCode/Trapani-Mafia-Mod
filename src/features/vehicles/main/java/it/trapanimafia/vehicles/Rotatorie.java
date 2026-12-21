@@ -25,9 +25,6 @@ final class Rotatorie {
 	/** How big a ring may be to be a roundabout, how far before it one gives way. */
 	static final double LARGEST = 70, BEFORE = 8, INSIDE = 1.5;
 
-	private static List<Anello> rings = List.of();
-	private static Map<Integer, Anello> byRoad = Map.of();
-	private static Object of;
 
 	private Rotatorie() {
 	}
@@ -58,22 +55,16 @@ final class Rotatorie {
 		return out;
 	}
 
-	private static synchronized void load() {
-		CityRepository.Loaded city = CityRepository.get();
-		if (city == null || of == city.data()) {
-			return;
-		}
-		of = city.data();
-		rings = find(city.data());
+	/** The roundabouts of a dataset, by their road. */
+	private static final it.trapanimafia.world.Derivato<Map<Integer, Anello>> RINGS = new it.trapanimafia.world.Derivato<>((data, index) -> {
 		Map<Integer, Anello> m = new HashMap<>();
-		rings.forEach(a -> m.put(a.road(), a));
-		byRoad = m;
-	}
+		find(data).forEach(a -> m.put(a.road(), a));
+		return m;
+	});
 
-	/** Whether a road is a roundabout. */
-	static boolean ring(int road) {
-		load();
-		return byRoad.containsKey(road);
+	/** Whether a road of a dataset is a roundabout. */
+	static boolean ring(CityData data, int road) {
+		return RINGS.of(data).containsKey(road);
 	}
 
 	/** Whether one at a place going a way is about to enter a roundabout: just outside it, heading for it. Pure. */
@@ -90,8 +81,11 @@ final class Rotatorie {
 
 	/** Whether a vehicle about to enter a roundabout must wait: somebody is going round it. */
 	static boolean mustYield(ServerLevel city, VehicleEntity e, double fx, double fz) {
-		load();
-		for (Anello a : rings) {
+		CityRepository.Loaded here = CityRepository.at(e.getBlockX(), e.getBlockZ());
+		if (here == null) {
+			return false;
+		}
+		for (Anello a : RINGS.of(here.data()).values()) {
 			if (Math.abs(a.x() - e.getX()) > a.radius() + BEFORE || Math.abs(a.z() - e.getZ()) > a.radius() + BEFORE || !entering(a, e.getX(), e.getZ(), fx, fz)) {
 				continue;
 			}

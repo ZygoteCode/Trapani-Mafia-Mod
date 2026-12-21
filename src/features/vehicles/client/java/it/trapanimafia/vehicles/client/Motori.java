@@ -35,6 +35,7 @@ public final class Motori {
 			case UTILITARIA -> VehiclesFeature.MOTORE_UTILITARIA;
 			case MOTOCARRO -> VehiclesFeature.MOTORE_MOTOCARRO;
 			case AUTOBUS, CAMION, CORRIERA -> VehiclesFeature.MOTORE_AUTOBUS;
+			case TRATTORE -> VehiclesFeature.MOTORE_TRATTORE;
 			case MONOPATTINO -> it.trapanimafia.vehicles.Monopattini.MOTORE;
 			case MINIBUS, BICI -> null;
 		};

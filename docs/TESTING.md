@@ -74,6 +74,8 @@
 | `PortoTest` | il porto (TF-21): ogni nave galleggia in acqua libera, il bacino tiene le sue, al traghetto si sale a piedi dalla banchina e si arriva in cima, gli scivoli arrivano sott'acqua, gru e carroponti stanno sull'asciutto |
 | `RiquadriTest` | la provincia a riquadri: i 25 comuni con case, porte, strade e quota giusta; la città che resta il suo insieme di dati; nessun gradino nel terreno al confine della città; le cime sotto il tetto del mondo; uliveti e vigneti di Castelvetrano, dammusi di Pantelleria; ogni stile con i suoi blocchi; le porte dei paesi |
 | `RotteTest` | da ogni comune c'è una fermata su una strada vera e una corsa per tornare; gli orari tornano; la corriera ha una strada per entrare in ogni paese |
+| `GrandeViaTest` | il navigatore da Trapani a ogni comune: la via arriva, i passi sono in ordine, intorno a un tratto chiuso; la guida trova paesi e frazioni |
+| `GreggiTest` | i pascoli sono sull'erba e la strada tra i due è libera; gli orari del gregge; `TRAPANI_GREGGE` lo scrive per le anteprime |
 | `PortiTest` | in ogni porto le barche stanno sull'acqua, lungo la banchina, nessuna sopra un'altra; `TRAPANI_PORTI` le scrive per le anteprime |
 | `PaesaniTest` | la gente dei paesi: almeno quaranta persone per comune, nessuna due volte, le stesse nello stesso mondo; i contadini hanno un campo; una giornata a Salemi (i campi alle dieci, il corso e i bar alle sette) |
 | `GenteAnteprimaTest` | scrive chi c'è in un posto a un'ora (`TRAPANI_GENTE="nome:x0,z0,x1,z1@giorno:ora"`), con aspetto, oggetti e gesti, per `tools/preview_gente.py` |

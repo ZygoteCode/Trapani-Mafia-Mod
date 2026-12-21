@@ -283,6 +283,25 @@ public final class Paesani {
 		return WHERE.get(id);
 	}
 
+	/** Who of those who are about does a job nearest to a place, not farther than so much, of those that will do; null when there is none. */
+	public static Resident nearest(Profession job, double x, double z, double within, java.util.function.Predicate<Resident> fit) {
+		Resident best = null;
+		double least = within;
+		for (Gente g : MADE.values()) {
+			for (Resident r : g.census().residents()) {
+				if (r.profession() != job || !r.alive) {
+					continue;
+				}
+				double d = Math.hypot(r.home().doorX() - x, r.home().doorZ() - z);
+				if (d < least && fit.test(r)) {
+					least = d;
+					best = r;
+				}
+			}
+		}
+		return best;
+	}
+
 	/** The comune somebody of the towns lives in, or null for whoever is not one of them. */
 	public static String town(UUID id) {
 		Resident r = get(id);

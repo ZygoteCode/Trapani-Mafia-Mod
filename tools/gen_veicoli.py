@@ -41,6 +41,8 @@ COLOURS = {
     "bici": ["#1E8C8C", "#B8342C", "#2E3A58", "#E8E0C8"],
     # the electric scooter for hire of «Monopattini Zefiro» (phase 19 [UL-25]) first, then three of the town
     "monopattino": ["#9CCB3B", "#2A2C30", "#E6E6E2", "#B8342C"],
+    # the tractors of the vineyards (phase 20 [PV-38]): red, orange, blue, green, by how old they are
+    "trattore": ["#B5382C", "#D9782C", "#3E6FA8", "#4E8240"],
     # the curtains of the lorry of a player (phase 19 [UL-42]): blue, grey, red, green
     "autocarro": ["#2F5C9A", "#8C9196", "#A8342C", "#3E7A4A"],
 }
@@ -955,6 +957,100 @@ def corriera(colour, k):
 
 
 # ---------------------------------------------------------------- the lorry of a player (phase 19 [UL-42])
+def trattore(colour, k):
+    """A small tractor of the vineyards with its trailer: the narrow bonnet, the big wheels behind, the bar over the seat, a farmer with the straw hat; on the trailer what the month brings."""
+    f = Figure(2310 + k, 512, 512, 0.03)
+    c = hexc(colour)
+    old = k in (1, 3)  # the older ones have lost their shine
+
+    def paint(side, i, j, w, h):
+        base = metal(c)(side, i, j, w, h)
+        if old and math.sin(i * 12.9 + j * 78.2 + w) * 43758.5 % 1 > 0.9:
+            return mix(base, (126, 82, 54), 0.6)
+        return base
+    f.bone("body", (0, 0, 0))
+    # the engine under its bonnet, the grille, the lamps
+    f.box("body", "telaio", (-4, 7, -28), (8, 6, 44), lambda side, i, j, w, h: shade(DARK, 1.15 if (i // 3 + j) % 4 == 0 else 1.0))
+    f.box("body", "motore", (-4.5, 12, -24), (9, 4, 20), lambda side, i, j, w, h: shade((84, 86, 90), 0.8 if i % 3 == 0 else 1.05))
+
+    def bonnet(side, i, j, w, h):
+        if side == "front":
+            return DARK if 1 <= i <= w - 2 and 1 <= j <= h - 2 and j % 2 else shade(c, 0.92)
+        if side in ("right", "left") and 3 <= j <= 6 and 4 < i < 13:
+            return shade(DARK, 0.9) if i % 2 else shade(c, 0.8)  # the slits on the sides
+        if side in ("right", "left") and j == 1:
+            return WHITE if not old else mix(WHITE, c, 0.4)
+        return paint(side, i, j, w, h)
+    f.box("body", "cofano", (-5, 16, -29), (10, 9, 24), bonnet)
+    f.box("body", "cofano_punta", (-4, 17, -31), (8, 7, 2), lambda side, i, j, w, h: shade(DARK, 1.0 if j % 2 else 0.8) if side == "front" and 0 < i < w - 1 and 0 < j < h - 1 else paint(side, i, j, w, h))
+    for name, s in (("destro", 1), ("sinistro", -1)):
+        f.box("body", "faro_" + name, (s * 6.5 - 1.5, 19, -28), (3, 3, 2), lambda side, i, j, w, h: (LAMP if (i, j) != (0, 0) else SPARK) if side == "front" else DARK)
+        f.box("body", "fanalino_" + name, (s * 12 - 1.5, 26, 15.5), (3, 2, 1), lambda side, i, j, w, h: (RED if i else AMBER) if side == "back" else shade(RUBBER, 0.9))
+        f.box("body", "assale_" + name, (3 if s > 0 else -8, 6, -21), (5, 2, 3), plain(DARK))
+        f.box("body", "assale_dietro_" + name, (3 if s > 0 else -11, 10, 6), (8, 5, 5), plain(shade(DARK, 0.9)))
+    f.box("body", "zavorra", (-4, 8, -32), (8, 5, 3), lambda side, i, j, w, h: shade((70, 72, 76), 0.8 if i % 2 else 1.0))
+    # the exhaust, with its rain cap
+    f.box("body", "marmitta", (3, 25, -20), (2, 5, 2), plain((74, 70, 68)))
+    f.box("body", "scarico", (3.5, 30, -19.5), (1, 9, 1), plain((112, 104, 98)))
+    f.box("body", "scarico_tappo", (3, 39, -20), (2, 1, 2), plain((60, 58, 56)))
+    wheel(f, "wheel_fl", (-9.5, 7, -19.5), 7, 5, hub=(222, 214, 196), cover=None)
+    wheel(f, "wheel_fr", (9.5, 7, -19.5), 7, 5, hub=(222, 214, 196), cover=None)
+    wheel(f, "wheel_rl", (-13, 12, 8.5), 12, 7, hub=(222, 214, 196), cover=c)
+    wheel(f, "wheel_rr", (13, 12, 8.5), 12, 7, hub=(222, 214, 196), cover=c)
+    # the footboards, the mudguards, the seat, the wheel, the levers
+    f.pair("body", "pedana", (4, 11, -7), (6, 1, 12), lambda side, i, j, w, h: (96, 98, 102) if (i + j) % 2 else (78, 80, 84))
+    f.pair("body", "parafango", (8.5, 25, -3), (8, 1, 20), lambda side, i, j, w, h: shade(c, 1.08 if side == "up" else 0.8))
+    f.pair("body", "parafango_davanti", (8.5, 16, -4), (8, 9, 1), paint)
+    f.pair("body", "parafango_fianco", (8, 17, -3), (1, 8, 18), paint)
+    f.box("body", "sotto_sedile", (-5, 13, 2), (10, 5, 11), plain(DARK))
+    f.box("body", "sedile", (-5, 18, 2), (10, 2, 9), lambda side, i, j, w, h: shade((54, 54, 58), 1.1 if (i + j) % 5 else 0.8))
+    f.box("body", "schienale", (-5, 20, 10), (10, 5, 2), lambda side, i, j, w, h: (196, 160, 74) if side in ("front", "back") and i in (3, 4) and j in (1, 2) else (54, 54, 58))
+    f.box("body", "cruscotto", (-4, 24, -6), (8, 3, 3), lambda side, i, j, w, h: (214, 220, 206) if side == "back" and j == 0 and 1 < i < 6 else DARK)
+    f.bone("volante", (0, 27, -3.5), "body", (-32, 0, 0))
+    f.box("volante", "piantone", (-0.5, 21, -4), (1, 6, 1), plain(STEEL))
+    f.box("volante", "corona", (-4, 27, -7.5), (8, 1, 8), lambda side, i, j, w, h: None if side in ("up", "down") and 0 < i < w - 1 and 0 < j < h - 1 and i not in (3, 4) and j != 4 else TREAD)
+    f.pair("body", "leva", (5, 20, 1), (1, 6, 1), lambda side, i, j, w, h: (196, 44, 36) if j == 0 else STEEL)
+    # the bar over the seat, with the lamp that turns
+    f.pair("body", "arco", (7, 19, 13), (2, 27, 2), plain(shade(c, 0.72)))
+    f.box("body", "arco_sopra", (-9, 46, 13), (18, 2, 2), plain(shade(c, 0.72)))
+    f.box("body", "girofaro", (-1.5, 48, 12.5), (3, 3, 3), lambda *_: AMBER)
+    f.box("body", "targa", (-4, 27, 15.2), (8, 3, 0), lambda side, i, j, w, h: (214, 176, 46) if 0 < i < w - 1 else (60, 60, 60))
+    d = DRIVERS[(k + 1) % 4]
+    person(f, "driver", (0, 20, 6), d["skin"], d["hair"], ["#B5483C", "#4A6C96", "#C8B48A", "#5E7A4A"][k], moustache=k % 2 == 0, reach=54, legs=True, trousers=(78, 66, 52))
+    straw = hexc("#E0BE74")
+    f.box("driver", "driver_paglia", (-4, 34, 2), (8, 4, 8), lambda side, i, j, w, h: None if side == "down" else (150, 60, 44) if side != "up" and j == 2 else shade(straw, 0.88 if (i + j) % 3 == 0 else 1.04), 0.5)
+    f.box("driver", "driver_tesa", (-7, 34, -1), (14, 1, 14), lambda side, i, j, w, h: shade(straw, 0.84 if (i // 2 + j // 2) % 2 else 1.0))
+    # ---- the trailer, that turns on its hitch
+    f.bone("rimorchio", (0, 9, 20), "body")
+    f.box("rimorchio", "timone", (-1, 8, 19), (2, 2, 16), plain(shade(c, 0.6)))
+    f.box("rimorchio", "rimorchio_telaio", (-8, 9, 34), (16, 3, 40), plain(shade(DARK, 1.1)))
+    wood = lambda side, i, j, w, h: shade(PLANK if j % 4 == 3 else WOOD, 0.9 + 0.1 * ((i // 9 + j // 4) % 2))  # noqa: E731
+    f.box("rimorchio", "rimorchio_piano", (-14, 12, 34), (28, 1, 40), lambda side, i, j, w, h: shade(PLANK if i % 5 == 4 else WOOD, 0.92 + 0.06 * ((i // 5 + j // 11) % 2)) if side == "up" else shade(DARK, 0.9))
+    f.pair("rimorchio", "rimorchio_sponda", (13, 13, 34), (1, 8, 40), lambda side, i, j, w, h: shade(c, 0.8) if i % 13 == 6 else wood(side, i, j, w, h))
+    f.box("rimorchio", "rimorchio_testa", (-13, 13, 34), (26, 8, 1), wood)
+    f.box("rimorchio", "rimorchio_coda", (-13, 13, 73), (26, 8, 1), lambda side, i, j, w, h: (RED if side == "back" and j == 5 and i in (1, 2, w - 2, w - 3) else wood(side, i, j, w, h)))
+    f.box("rimorchio", "rimorchio_triangolo", (-3, 9, 74), (6, 4, 0), lambda side, i, j, w, h: (214, 60, 44) if abs(i - 2.5) <= j * 0.9 else None)
+    wheel(f, "rimorchio_ruota_s", (-11.5, 7, 55), 7, 4, hub=STEEL, parent="rimorchio")
+    wheel(f, "rimorchio_ruota_d", (11.5, 7, 55), 7, 4, hub=STEEL, parent="rimorchio")
+    grape, olive, straw2 = hexc("#5E3A6E"), hexc("#6E7A3A"), hexc("#D8B866")
+
+    def fruit(colour, leaf):
+        return lambda side, i, j, w, h: (shade(leaf, 1.0) if (i * 7 + j * 5) % 11 == 0 else shade(colour, 0.78 + 0.4 * ((i * 3 + j * 5) % 7) / 7)) if side == "up" else shade(PLANK if j == 2 else WOOD, 0.95 if i % 5 else 0.7)
+    for bone, paint_ in (("carico_uva", fruit(grape, hexc("#7A9A4A"))), ("carico_olive", fruit(olive, hexc("#8FA35A")))):
+        f.bone(bone, (0, 13, 54), "rimorchio")
+        for n in range(8):
+            f.box(bone, "%s_%d" % (bone, n), (-12 + 12 * (n % 2), 13, 36 + 9 * (n // 2)), (12, 5, 9), paint_, like="%s_0" % bone if n else None)
+        for n in range(4):
+            f.box(bone, "%s_su_%d" % (bone, n), (-12 + 12 * (n % 2), 18, 40 + 9 * (n // 2)), (12, 5, 9), None, like="%s_0" % bone)
+    f.bone("carico_fieno", (0, 13, 54), "rimorchio")
+    bale = lambda side, i, j, w, h: (168, 130, 70) if j in (2, 6) and side != "up" else shade(straw2, 0.84 + 0.24 * ((i * 5 + j * 3) % 6) / 6)  # noqa: E731
+    for n in range(6):
+        f.box("carico_fieno", "balla_%d" % n, (-13 + 13 * (n % 2), 13, 36 + 12 * (n // 2)), (13, 9, 12), bale, like="balla_0" if n else None)
+    for n in range(4):
+        f.box("carico_fieno", "balla_su_%d" % n, (-13 + 13 * (n % 2), 22, 42 + 12 * (n // 2)), (13, 9, 12), None, like="balla_0")
+    return f
+
+
 def autocarro(colour, k):
     """The lorry of who carries goods to the ferry: eight metres, a flat white cab high over the road with its windscreen, its door windows and the
     mirrors on their arms, the grille and the lamps; the box with the curtains of one colour drawn tight, their folds, buckles and straps, the doors at the
@@ -1182,7 +1278,7 @@ def minibus(colour, k):
     return f
 
 
-MADE = {"motorino": motorino, "utilitaria": utilitaria, "motocarro": motocarro, "autobus": autobus, "corriera": corriera, "minibus": minibus, "bici": bici, "monopattino": monopattino, "autocarro": autocarro}
+MADE = {"motorino": motorino, "utilitaria": utilitaria, "motocarro": motocarro, "autobus": autobus, "corriera": corriera, "minibus": minibus, "bici": bici, "monopattino": monopattino, "autocarro": autocarro, "trattore": trattore}
 
 
 def lit(image):
@@ -1212,6 +1308,6 @@ if __name__ == "__main__":
             out.write(entita_bb.shape("it.trapanimafia.vehicles.client", "VeicoliMesh", DOC, "\n".join(bodies)))
         print(MESH)
         if len(sys.argv) > 1:
-            entita_bb.sheet(mcp, sys.argv[1], [("veicoli/" + n, None, 0, v) for n in MADE for v in ("three-quarter", "front", "left", "back")], cols=4, size=480)
+            entita_bb.sheet(mcp, sys.argv[1], [("veicoli/" + n, None, 0, v) for n in MADE if len(sys.argv) < 3 or n in sys.argv[2:] for v in ("three-quarter", "front", "left", "back")], cols=4, size=480)
     finally:
         mcp.close()

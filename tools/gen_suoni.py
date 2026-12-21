@@ -798,7 +798,7 @@ def table():
 
 # ---------------------------------------------------------------- the engines (phase 16), loops the game plays on and on
 
-LOOPS = {"motore_motorino_1", "motore_monopattino_1", "motore_utilitaria_1", "motore_motocarro_1", "motore_autobus_1"}
+LOOPS = {"motore_motorino_1", "motore_monopattino_1", "motore_utilitaria_1", "motore_motocarro_1", "motore_autobus_1", "motore_trattore_1"}
 
 
 def engine(seconds, firing, harmonics, rough, low, high, seed, beat=0.0, clatter=0.0):
@@ -880,8 +880,65 @@ def motore_autobus_1():
     return engine(2.0, 19, [(1, 1.0), (2, 0.85), (3, 0.5), (4, 0.4), (6, 0.18)], 0.3, 50, 650, 404, beat=0.3, clatter=0.35)
 
 
+@sound("vehicles", group="motore_trattore")
+def motore_trattore_1():
+    """The tractor of the vineyards: an old diesel of three cylinders that thumps slowly, each blow apart, with the rattle of its injectors."""
+    return engine(2.0, 13, [(1, 1.0), (2, 0.9), (3, 0.62), (4, 0.36), (6, 0.24), (9, 0.1)], 0.34, 60, 900, 417, beat=0.86, clatter=0.55)
+
+
+@sound("personaggi", group="campanaccio")
+def campanaccio_1():
+    """The bell of a ewe: a box of beaten sheet, a clank that dies at once, and a second lighter knock."""
+    return cowbell(0)
+
+
+@sound("personaggi", group="campanaccio")
+def campanaccio_2():
+    return cowbell(1)
+
+
+@sound("personaggi", group="campanaccio")
+def campanaccio_3():
+    return cowbell(2)
+
+
+@sound("personaggi", group="abbaio")
+def abbaio_1():
+    """The dog of the sheepfold: two deep barks, the second a little higher."""
+    return bark((0.0, 0.34), 205)
+
+
+@sound("personaggi", group="abbaio")
+def abbaio_2():
+    return bark((0.0, 0.27, 0.62), 190)
+
+
+def bark(starts, low):
+    t = time(starts[-1] + 0.4)
+    out = np.zeros(len(t))
+    for n, start in enumerate(starts):
+        u = np.maximum(0, t - start)
+        pitch = low * (1 + 0.06 * n) * (1 + 0.9 * np.exp(-u * 26) + 0.25 * np.sin(np.minimum(np.pi, u * 22)))
+        phase = 2 * np.pi * np.cumsum(pitch) / RATE
+        throat = sum(g * np.sin(h * phase) for h, g in ((1, 0.7), (2, 1.0), (3, 0.9), (4, 0.55), (5, 0.4), (7, 0.2)))
+        body = np.minimum(1, u * 160) * np.exp(-np.maximum(0, u - 0.05) * 17) * (t >= start)
+        out += body * (throat + 0.9 * band(noise(len(t), 631 + n), 500, 2600))
+    return out
+
+
+def cowbell(k):
+    base = (612, 548, 690)[k]
+    t = time(0.7)
+    out = np.zeros(len(t))
+    for start, loud in ((0.0, 1.0), ((0.16, 0.21, 0.13)[k], 0.45)):
+        u = np.maximum(0, t - start)
+        ring = sum(g * np.sin(2 * np.pi * base * r * u) * np.exp(-u * d) for r, g, d in ((1, 1.0, 13), (1.47, 0.8, 17), (2.09, 0.5, 24), (2.93, 0.4, 32), (4.1, 0.25, 44)))
+        out += loud * ring * (t >= start) + loud * 0.3 * band(noise(len(t), 611 + k), 1500, 6000) * np.exp(-u * 90) * (t >= start)
+    return out
+
+
 # from how far one hears it, in blocks, when it is more than sixteen
-REACH = {"motore_autobus": 36, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
+REACH = {"campanaccio": 40, "motore_autobus": 36, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
 
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(MADE)

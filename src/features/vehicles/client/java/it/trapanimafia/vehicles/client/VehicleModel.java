@@ -14,7 +14,8 @@ import java.util.List;
 public final class VehicleModel extends EntityModel<VehicleRenderState> {
 	private final ModelPart body;
 	private final List<ModelPart> wheels = new ArrayList<>();
-	private final ModelPart driver, glass, taxiSign, vendor, load, umbrella, school, instructor;
+	private final ModelPart driver, glass, taxiSign, vendor, load, umbrella, school, instructor, trailer;
+	private static final String[] GOODS = {"carico_uva", "carico_olive", "carico_fieno"};
 
 	public VehicleModel(ModelPart root, String[] wheelNames) {
 		super(root, RenderTypes::entityTranslucent);
@@ -30,6 +31,7 @@ public final class VehicleModel extends EntityModel<VehicleRenderState> {
 		umbrella = part("ombrellone");
 		school = part("scuola");
 		instructor = part("istruttore");
+		trailer = part("rimorchio");
 	}
 
 	private ModelPart part(String name) {
@@ -54,6 +56,15 @@ public final class VehicleModel extends EntityModel<VehicleRenderState> {
 		show(load, state.seller);
 		show(umbrella, state.seller && !state.cityDriver);
 		float spin = state.walkAnimationPos * 1.8f;
+		if (trailer != null) {
+			trailer.yRot = (float) Math.toRadians(state.trailer);
+			for (int k = 0; k < GOODS.length; k++) {
+				trailer.getChild(GOODS[k]).visible = state.goods == k + 1;
+			}
+			trailer.getChild("rimorchio_ruota_s").xRot = spin;
+			trailer.getChild("rimorchio_ruota_d").xRot = spin;
+			spin *= 0.8f; // its wheels are bigger
+		}
 		for (ModelPart w : wheels) {
 			w.xRot = spin;
 		}

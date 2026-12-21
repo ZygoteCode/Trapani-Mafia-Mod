@@ -46,11 +46,26 @@ public final class ParkingSpots {
 				&& !r.hasFlag(CityEnums.FLAG_TUNNEL) && !r.hasFlag(CityEnums.FLAG_PASSAGE) && r.line().size() >= 2;
 	}
 
+	/** The same in a dataset: in the towns of the province also along the narrow one-way streets, on the left, with two wheels on the pavement. */
+	public static boolean parkable(CityData data, Road r) {
+		return parkable(r) || narrow(data, r);
+	}
+
+	private static boolean narrow(CityData data, Road r) {
+		return !data.city() && r.hasFlag(CityEnums.FLAG_ONEWAY) && r.widthDm() >= 45 && r.widthDm() < MIN_WIDTH_DM && (r.kind() == RoadKind.RESIDENTIAL || r.kind() == RoadKind.TERTIARY || r.kind() == RoadKind.UNCLASSIFIED)
+				&& r.layer() == 0 && !r.hasFlag(CityEnums.FLAG_BRIDGE) && !r.hasFlag(CityEnums.FLAG_TUNNEL) && !r.hasFlag(CityEnums.FLAG_PASSAGE) && r.line().size() >= 2;
+	}
+
 	/** Lateral distance of a parked car's centre from the axis of the street, in blocks: in the middle of its stall, or over the kerb. */
 	public static double offset(CityData data, int road) {
 		boolean[] stalls = Righe.stalls(data, road);
 		double half = data.roads().get(road).widthDm() / 20.0;
-		return stalls[0] || stalls[1] ? half - Righe.PARKING / 2 : half + 0.15;
+		return stalls[0] || stalls[1] ? half - Righe.PARKING / 2 : half + (narrow(data, data.roads().get(road)) ? 0.35 : 0.15);
+	}
+
+	/** What tells the spots of a square of the province from those of the city and of the other squares, whose streets have the same numbers. */
+	public static long salt(CityData data) {
+		return data.city() ? 0 : mix(data.regionMinX() * 31L + data.regionMinZ()) & ~LOT;
 	}
 
 	/**
@@ -60,7 +75,7 @@ public final class ParkingSpots {
 	public static List<Spot> of(CityData data, int roadIndex) {
 		Road r = data.roads().get(roadIndex);
 		List<Spot> out = new ArrayList<>();
-		if (!parkable(r)) {
+		if (!parkable(data, r)) {
 			return out;
 		}
 		Polyline2 l = r.line();

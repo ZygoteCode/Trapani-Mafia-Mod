@@ -564,6 +564,15 @@ final class ProvinciaApp implements PhoneApps.App {
 		if (c.id().equals("favignana")) {
 			y = trip(g, font, x, trip(g, font, x, y, w, "levanzo"), w, "marettimo");
 		}
+		// there by oneself: on foot, by scooter, by car (phase 20 [PV-38])
+		var place = it.trapanimafia.core.provincia.Mappa.get().confini(c.istat());
+		int lead = y;
+		y = wrap(g, font, Component.translatable(KEY + "portami").withStyle(ChatFormatting.UNDERLINE), x, y, w, LINK);
+		touch(x, lead, x + w, y, () -> {
+			it.trapanimafia.world.route.GrandeVia.closed = () -> s == null ? java.util.Set.of() : Strade.chiuse(s);
+			it.trapanimafia.world.client.Navigator.go(Component.literal(c.nome()), place.x(), place.z(), 0x2F6B4F);
+			Minecraft.getInstance().gui.setScreen(null);
+		});
 		// how to get there
 		if (told != null) {
 			y = wrap(g, font, Component.translatable(KEY + "viaggio." + told.travel(), told.minutes()), x, y + 2, w, 0xFF3E6B5A);

@@ -671,8 +671,28 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 		return speed;
 	}
 
+	/** Which way the trailer of a tractor looks: it follows the hitch, so it comes round after it (on the screen only). */
+	private float trailer = Float.NaN, trailerBefore;
+
+	public float trailerYaw(float partial) {
+		return Float.isNaN(trailer) ? getYRot() : trailerBefore + net.minecraft.util.Mth.wrapDegrees(trailer - trailerBefore) * partial;
+	}
+
+	private void tow() {
+		if (Float.isNaN(trailer)) {
+			trailer = getYRot();
+		}
+		trailerBefore = trailer;
+		double gone = Math.hypot(getX() - xo, getZ() - zo);
+		// a pole of two blocks and a half behind the hitch
+		trailer += net.minecraft.util.Mth.wrapDegrees(getYRot() - trailer) * (float) Math.min(1, gone / 2.6);
+	}
+
 	@Override
 	public void tick() {
+		if (kind == VehicleType.TRATTORE && level().isClientSide()) {
+			tow();
+		}
 		super.tick();
 		if (getControllingPassenger() == null) {
 			speed = 0f;

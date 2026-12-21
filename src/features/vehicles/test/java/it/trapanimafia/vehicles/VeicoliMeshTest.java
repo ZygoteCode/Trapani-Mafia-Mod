@@ -25,7 +25,8 @@ class VeicoliMeshTest {
 			VehicleType.BICI, List.of("front_wheel", "rear_wheel", "driver", "pedali"),
 			VehicleType.MONOPATTINO, List.of("front_wheel", "rear_wheel", "driver", "piantone"),
 			VehicleType.CAMION, List.of("wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr", "wheel_rl2", "wheel_rr2", "driver"),
-			VehicleType.CORRIERA, List.of("wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr", "driver", "hull", "vetri"));
+			VehicleType.CORRIERA, List.of("wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr", "driver", "hull", "vetri"),
+			VehicleType.TRATTORE, List.of("wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr", "driver", "rimorchio"));
 
 	private static int count(BufferedImage image, boolean glass) {
 		int n = 0;
@@ -55,7 +56,7 @@ class VeicoliMeshTest {
 				BufferedImage image = ImageIO.read(TEXTURES.resolve(kind.id() + "_" + colour + ".png").toFile());
 				assertEquals(Integer.parseInt(size.group(1)), image.getWidth(), kind.id());
 				assertEquals(Integer.parseInt(size.group(2)), image.getHeight(), kind.id());
-				assertTrue(kind == VehicleType.MOTORINO || kind.pedals() || count(image, true) > 100, kind.id() + " has windows");
+				assertTrue(kind == VehicleType.MOTORINO || kind == VehicleType.TRATTORE || kind.pedals() || count(image, true) > 100, kind.id() + " has windows");
 			}
 			BufferedImage lights = ImageIO.read(TEXTURES.resolve(kind.id() + "_luci.png").toFile());
 			int lamps = count(lights, false);

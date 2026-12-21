@@ -3,6 +3,7 @@ package it.trapanimafia.vehicles;
 import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.city.CityFeatures.Road;
+import it.trapanimafia.world.gen.Abitato;
 import it.trapanimafia.world.geo.TrapaniGrid;
 import it.trapanimafia.world.live.RoadWorks;
 import it.trapanimafia.world.signals.Parcheggi;
@@ -33,10 +34,24 @@ public final class ParkedCars {
 	private static final int MAX_TOTAL = 160;
 	private static final int SPAWNS_PER_PASS = 12;
 
-	private final Map<Long, VehicleEntity> cars = new HashMap<>();
-	private final Map<Integer, List<ParkingSpots.Spot>> spotsByRoad = new HashMap<>(), spotsByLot = new HashMap<>();
+	/** A spot of a dataset: the city, or a square of the province (phase 20 [PV-38]). */
+	private record Key(int set, long spot) {
+	}
+
+	private static final class Placed {
+		final VehicleEntity entity;
+		final it.trapanimafia.world.city.CityData data;
+
+		Placed(VehicleEntity entity, it.trapanimafia.world.city.CityData data) {
+			this.entity = entity;
+			this.data = data;
+		}
+	}
+
+	private final Map<Key, Placed> cars = new HashMap<>();
+	private final Map<Key, List<ParkingSpots.Spot>> spotsByRoad = new HashMap<>(), spotsByLot = new HashMap<>();
 	/** Spots found blocked (a lamp post, a tree, a junction) in the current session. */
-	private final Set<Long> blocked = new HashSet<>();
+	private final Set<Key> blocked = new HashSet<>();
 
 	private ParkedCars() {
 	}
@@ -50,11 +65,13 @@ public final class ParkedCars {
 	}
 
 	public void clear() {
-		for (VehicleEntity e : cars.values()) {
-			e.discard();
+		for (Placed c : cars.values()) {
+			c.entity.discard();
 		}
 		cars.clear();
 		blocked.clear();
+		spotsByRoad.clear();
+		spotsByLot.clear();
 	}
 
 	/** Every two seconds. */
@@ -62,13 +79,12 @@ public final class ParkedCars {
 		TrapaniConfig.Vehicles cfg = TrapaniConfig.get().vehicles;
 		long day = it.trapanimafia.core.CityCalendar.day(city.getOverworldClockTime());
 		double hour = it.trapanimafia.core.CityCalendar.hour(city.getOverworldClockTime());
-		CityRepository.Loaded loaded = CityRepository.get();
 		List<ServerPlayer> players = city.players();
-		Iterator<Map.Entry<Long, VehicleEntity>> it = cars.entrySet().iterator();
+		Iterator<Map.Entry<Key, Placed>> it = cars.entrySet().iterator();
 		while (it.hasNext()) {
-			Map.Entry<Long, VehicleEntity> entry = it.next();
-			VehicleEntity e = entry.getValue();
-			if (e.isRemoved() || !cfg.parkedCars || loaded != null && ParkingSpots.cleared(loaded.data(), entry.getKey(), day, hour) || RoadWorks.covers(day, e.getX(), e.getZ()) || nearestSq(players, e.getX(), e.getZ()) > (double) DESPAWN * DESPAWN) {
+			Map.Entry<Key, Placed> entry = it.next();
+			VehicleEntity e = entry.getValue().entity;
+			if (e.isRemoved() || !cfg.parkedCars || entry.getValue().data.city() && ParkingSpots.cleared(entry.getValue().data, entry.getKey().spot(), day, hour) || RoadWorks.covers(day, e.getX(), e.getZ()) || nearestSq(players, e.getX(), e.getZ()) > (double) DESPAWN * DESPAWN) {
 				e.discard();
 				it.remove();
 			}
@@ -76,8 +92,9 @@ public final class ParkedCars {
 		if (!cfg.parkedCars) {
 			return;
 		}
-		if (loaded == null) {
-			return;
+		if (spotsByRoad.size() > 4000) { // whoever has travelled far
+			spotsByRoad.clear();
+			spotsByLot.clear();
 		}
 		int spawned = 0;
 		for (ServerPlayer p : players) {
@@ -85,25 +102,32 @@ public final class ParkedCars {
 				break;
 			}
 			double px = p.getX(), pz = p.getZ();
+			CityRepository.Loaded loaded = CityRepository.at(p.getBlockX(), p.getBlockZ());
+			if (loaded == null) {
+				continue; // at sea
+			}
+			int set = loaded.data().kept().number;
+			long salt = ParkingSpots.salt(loaded.data());
+			boolean town = loaded.data().city();
 			List<ParkingSpots.Spot> near = new ArrayList<>();
 			int x = p.getBlockX(), z = p.getBlockZ();
 			for (int ri : loaded.index().roads(x - RADIUS, z - RADIUS, x + RADIUS, z + RADIUS)) {
 				Road r = loaded.data().roads().get(ri);
-				if (!ParkingSpots.parkable(r)) {
-					continue;
+				if (!ParkingSpots.parkable(loaded.data(), r) || !town && !Abitato.of(loaded.data()).hamlet(x, z)) {
+					continue; // nobody leaves a car on the edge of a country road
 				}
-				List<ParkingSpots.Spot> spots = spotsByRoad.computeIfAbsent(ri, k -> ParkingSpots.of(loaded.data(), k));
+				List<ParkingSpots.Spot> spots = spotsByRoad.computeIfAbsent(new Key(set, ri), k -> ParkingSpots.of(loaded.data(), ri));
 				for (ParkingSpots.Spot s : spots) {
 					double dx = s.x() - px, dz = s.z() - pz;
-					if (dx * dx + dz * dz < (double) RADIUS * RADIUS && ParkingSpots.occupied(s.key()) && !RoadWorks.covers(day, s.x(), s.z())) {
+					if (dx * dx + dz * dz < (double) RADIUS * RADIUS && ParkingSpots.occupied(s.key() ^ salt) && !RoadWorks.covers(day, s.x(), s.z())) {
 						near.add(s);
 					}
 				}
 			}
 			for (Parcheggi.Lot lot : Parcheggi.in(loaded.data(), loaded.index(), x - RADIUS, z - RADIUS, x + RADIUS, z + RADIUS)) {
-				for (ParkingSpots.Spot s : spotsByLot.computeIfAbsent(lot.area(), k -> ParkingSpots.of(lot))) {
+				for (ParkingSpots.Spot s : spotsByLot.computeIfAbsent(new Key(set, lot.area()), k -> ParkingSpots.of(lot))) {
 					double dx = s.x() - px, dz = s.z() - pz;
-					if (dx * dx + dz * dz < (double) RADIUS * RADIUS && ParkingSpots.occupied(s.key()) && !ParkingSpots.cleared(loaded.data(), s.key(), day, hour)) {
+					if (dx * dx + dz * dz < (double) RADIUS * RADIUS && ParkingSpots.occupied(s.key() ^ salt) && !(town && ParkingSpots.cleared(loaded.data(), s.key(), day, hour))) {
 						near.add(s);
 					}
 				}
@@ -114,11 +138,12 @@ public final class ParkedCars {
 				if (around >= cfg.parkedCarsPerPlayer || spawned >= SPAWNS_PER_PASS || cars.size() >= MAX_TOTAL) {
 					break;
 				}
-				if (cars.containsKey(s.key())) {
+				Key key = new Key(set, s.key());
+				if (cars.containsKey(key)) {
 					around++;
 					continue;
 				}
-				if (blocked.contains(s.key())) {
+				if (blocked.contains(key)) {
 					continue;
 				}
 				int bx = (int) Math.floor(s.x()), bz = (int) Math.floor(s.z());
@@ -127,12 +152,12 @@ public final class ParkedCars {
 				}
 				int ri = (int) (s.key() >>> 20);
 				if (!ParkingSpots.lot(s.key()) && !ParkingSpots.clear(s, loaded.data(), loaded.index(), ri) || !roomFor(city, s)) {
-					blocked.add(s.key());
+					blocked.add(key);
 					continue;
 				}
-				VehicleEntity e = spawn(city, s);
+				VehicleEntity e = spawn(city, s, salt);
 				if (e != null) {
-					cars.put(s.key(), e);
+					cars.put(key, new Placed(e, loaded.data()));
 					spawned++;
 					around++;
 				}
@@ -140,13 +165,13 @@ public final class ParkedCars {
 		}
 	}
 
-	private static VehicleEntity spawn(ServerLevel city, ParkingSpots.Spot s) {
-		VehicleEntity e = VehiclesFeature.type(ParkingSpots.kindFor(s.key())).create(city, EntitySpawnReason.EVENT);
+	private static VehicleEntity spawn(ServerLevel city, ParkingSpots.Spot s, long salt) {
+		VehicleEntity e = VehiclesFeature.type(ParkingSpots.kindFor(s.key() ^ salt)).create(city, EntitySpawnReason.EVENT);
 		if (e == null) {
 			return null;
 		}
 		e.setParked(true);
-		e.setColor(ParkingSpots.colorFor(s.key()));
+		e.setColor(ParkingSpots.colorFor(s.key() ^ salt));
 		e.snapTo(s.x(), it.trapanimafia.world.CityTerrain.surfaceY(e.level(), s.x(), s.z()), s.z(), s.yaw(), 0f);
 		e.setYBodyRot(s.yaw());
 		e.setYHeadRot(s.yaw());

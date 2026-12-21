@@ -19,6 +19,9 @@ public final class VehicleRenderState extends LivingEntityRenderState {
 	public boolean hazard, blink;
 	/** What a bus has on its signs, or null. */
 	InsegnaLinea.Words words;
+	/** How far the trailer of a tractor is turned from it, in degrees; what is on it: 0 nothing, 1 grapes, 2 olives, 3 hay. */
+	public float trailer;
+	public int goods;
 	/** The local player sits inside and looks in first person. */
 	public boolean occupantView;
 }

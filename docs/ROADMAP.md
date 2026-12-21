@@ -369,7 +369,7 @@ Ogni comune della provincia come luogo da abitare: area generata, stile urbano, 
 ✅ La strada vera tra due paesi [PV-38]: si va da Trapani a ogni comune sulle strade di OpenStreetMap, senza stacchi.
 ✅ **Si arriva davvero nei paesi** [PV-6, PV-8, PV-9] (v0.11.0: corriere, treni, aliscafi e traghetto portano alla fermata vera di ogni comune e delle isole, e da lì si torna o si va avanti; la corriera si vede entrare in paese all'ora dell'orario, si ferma al suo palo e riparte; biglietto dall'app o a bordo, l'attesa che si può saltare da soli, la pagina e la cartolina del paese da leggere in viaggio; quattro cartoline nuove).
 ✅ **Porti minori** [PV-37] (v0.11.0: sedici porti con banchine, bitte, reti, gozzi e i pescherecci d'altura fatti in Blockbench su cui si sale; il porto canale di Mazara aperto al mare come nella realtà).
-⏳ Il navigatore da un paese all'altro; auto, trattori e greggi sulle strade della provincia.
+✅ **Le strade tra i paesi vivono** [PV-38] (v0.11.0: il traffico va su tutta la provincia, più veloce fuori dai paesi e piano nelle curve; camion sull'autostrada, Api nei paesi, trattori con rimorchio fatti in Blockbench che portano fieno, uva od olive secondo il mese e che si sorpassano quando la strada è libera; auto in sosta nei paesi; le greggi della Valle del Belice con il cane di mannara e il pastore, che due volte al giorno attraversano la strada mentre le auto aspettano; il navigatore porta da un paese all'altro sulle provinciali vere, intorno ai tratti chiusi).
 ✅ Bollettino della viabilità provinciale: 256 tratti con il loro nome, allagamenti, frane, cedimenti e lavori sulla rete vera, le date che slittano, i minuti in più per ogni paese [PV-7].
 
 **Vita civica inventata**

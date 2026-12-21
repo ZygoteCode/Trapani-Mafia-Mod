@@ -1,6 +1,9 @@
 package it.trapanimafia.vehicles;
 
 
+import it.trapanimafia.world.gen.Abitato;
+import it.trapanimafia.core.provincia.Mappa;
+import it.trapanimafia.core.DailyEvents;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.residents.gen.Quartiere;
 import it.trapanimafia.residents.sim.PlaceBook;
@@ -32,9 +35,12 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * City traffic: cars, scooters, three-wheelers and buses driven along the real road network, on the right-hand
+ * The traffic: cars, scooters, three-wheelers and buses driven along the real road network, on the right-hand
  * lane, respecting one-way streets, stopping for whatever is in front of them and, for buses, at the real bus
  * stops. Vehicles appear out of sight near players and disappear far from them; they are never saved.
+ * <p>
+ * All over the province (phase 20 [PV-38]): each vehicle goes along the streets of the dataset it is in, and passes from one to the next. Out of the towns one goes faster,
+ * the more the bigger the road, and slows down for the bends; by day there are tractors, and the cars that pass them when the road is clear.
  */
 public final class TrafficDirector {
 	private static final TrafficDirector INSTANCE = new TrafficDirector();
@@ -42,6 +48,8 @@ public final class TrafficDirector {
 	private static final int MAX_TOTAL = 40;
 	private static final int MAX_BUSES_PER_PLAYER = 1;
 	private static final double SPAWN_MIN = 40, SPAWN_MAX = 96, DESPAWN = 128;
+	/** In the country one sees farther, and the cars come faster. */
+	private static final double COUNTRY_MIN = 72, COUNTRY_MAX = 150, COUNTRY_DESPAWN = 190;
 
 	/** One vehicle on its way: the road it follows, the next vertex, the direction along the polyline. */
 	static final class Car {
@@ -58,10 +66,17 @@ public final class TrafficDirector {
 		double side = 1;
 		/** How long it has been giving way at a crossing (see {@link PathDriver#yields}). */
 		int yielding;
+		/** The streets it goes along: the city, or a square of the province. */
+		CityRepository.Loaded at;
+		/** How long it has been behind somebody slow on a country road; how many ticks more it stays on the other lane to pass them. */
+		int behind, passing;
+		/** Whether it came from far, on a country road: it goes away farther too. */
+		boolean country;
 		double lastStopX = Double.NaN, lastStopZ = Double.NaN;
 
-		Car(VehicleEntity entity, int road, int next, int dir) {
+		Car(VehicleEntity entity, CityRepository.Loaded at, int road, int next, int dir) {
 			this.entity = entity;
+			this.at = at;
 			this.road = road;
 			this.next = next;
 			this.dir = dir;
@@ -115,12 +130,10 @@ public final class TrafficDirector {
 	}
 
 	public void tick(ServerLevel city) {
-		CityRepository.Loaded loaded = CityRepository.get();
-		if (loaded == null) {
+		if (CityRepository.get() == null) {
 			return;
 		}
 		ticks++;
-		CityData data = loaded.data();
 		Iterator<Car> it = cars.values().iterator();
 		while (it.hasNext()) {
 			Car c = it.next();
@@ -131,7 +144,7 @@ public final class TrafficDirector {
 				}
 				held.remove(c.entity.getUUID());
 			}
-			if (c.entity.isRemoved() || !drive(city, loaded, c)) {
+			if (c.entity.isRemoved() || !drive(city, c.at, c)) {
 				c.entity.ejectPassengers();
 				c.entity.discard();
 				it.remove();
@@ -139,7 +152,7 @@ public final class TrafficDirector {
 			}
 		}
 		if (ticks % 20 == 3) {
-			manage(city, loaded, data);
+			manage(city);
 		}
 		if (ticks % 20 == 11) {
 			greet(city);
@@ -170,7 +183,13 @@ public final class TrafficDirector {
 
 	// ------------------------------------------------------------------ spawning and despawning
 
-	private void manage(ServerLevel city, CityRepository.Loaded loaded, CityData data) {
+	/** How much there is around a player in the province against the city: in a town, along the houses of a contrada, on the roads of the country. */
+	private static double share(CityRepository.Loaded loaded, double x, double z) {
+		Abitato lived = Abitato.of(loaded.data());
+		return lived.town((int) x, (int) z) ? 0.85 : lived.hamlet((int) x, (int) z) ? 0.6 : 0.55;
+	}
+
+	private void manage(ServerLevel city) {
 		List<ServerPlayer> players = city.players();
 		Iterator<Car> it = cars.values().iterator();
 		while (it.hasNext()) {
@@ -179,7 +198,8 @@ public final class TrafficDirector {
 			for (ServerPlayer p : players) {
 				nearest = Math.min(nearest, p.distanceToSqr(c.entity));
 			}
-			if ((nearest > DESPAWN * DESPAWN && c.entity.getPassengers().isEmpty()) || c.stalled > 600) {
+			double gone = c.country ? COUNTRY_DESPAWN : DESPAWN;
+			if ((nearest > gone * gone && c.entity.getPassengers().isEmpty()) || c.stalled > 600) {
 				c.entity.ejectPassengers();
 				c.entity.discard();
 				it.remove();
@@ -191,9 +211,16 @@ public final class TrafficDirector {
 			if (cars.size() >= MAX_TOTAL) {
 				return;
 			}
+			CityRepository.Loaded loaded = CityRepository.at(p.getBlockX(), p.getBlockZ());
+			if (loaded == null) {
+				continue; // at sea
+			}
+			CityData data = loaded.data();
+			boolean country = !Abitato.of(data).hamlet(p.getBlockX(), p.getBlockZ());
+			double about = country ? COUNTRY_MAX : SPAWN_MAX;
 			int near = 0, buses = 0;
 			for (Car c : cars.values()) {
-				if (c.entity.distanceToSqr(p) < SPAWN_MAX * SPAWN_MAX) {
+				if (c.entity.distanceToSqr(p) < about * about) {
 					near++;
 					if (c.entity.kind().bus()) {
 						buses++;
@@ -204,29 +231,38 @@ public final class TrafficDirector {
 			long clock = city.getOverworldClockTime(), today = CityCalendar.day(clock);
 			String quarter = Quartiere.at(p.getX(), p.getZ()).name();
 			boolean school = false;
-			for (PlaceBook.Place s : PlaceBook.get().schools) {
+			boolean comune = "081021".equals(Mappa.get().comuneAt(p.getX(), p.getZ()));
+			for (PlaceBook.Place s : comune ? PlaceBook.get().schools : List.<PlaceBook.Place>of()) {
 				school |= Math.hypot(s.x() - p.getX(), s.z() - p.getZ()) < ProfiloTraffico.NEAR_SCHOOL;
 			}
-			if (near >= ProfiloTraffico.limit(MAX_PER_PLAYER, ProfiloTraffico.factor(today, CityCalendar.hour(clock), quarter, school))) {
+			double much = ProfiloTraffico.factor(today, CityCalendar.hour(clock), comune ? quarter : "", school) * (comune && !country ? 1 : share(loaded, p.getX(), p.getZ()));
+			if (near >= ProfiloTraffico.limit(MAX_PER_PLAYER, much)) {
 				continue;
 			}
 			// with real bus lines in the data, the buses are those of the lines (LineBuses)
-			boolean bus = buses < MAX_BUSES_PER_PLAYER && rng.nextInt(6) == 0 && !LineBuses.get().hasLines();
-			trySpawn(city, loaded, data, p, rng, bus);
+			boolean bus = comune && buses < MAX_BUSES_PER_PLAYER && rng.nextInt(6) == 0 && !LineBuses.get().hasLines();
+			trySpawn(city, loaded, data, p, rng, bus, country);
 		}
 	}
 
-	private void trySpawn(ServerLevel city, CityRepository.Loaded loaded, CityData data, ServerPlayer p, RandomSource rng, boolean bus) {
+	private void trySpawn(ServerLevel city, CityRepository.Loaded loaded, CityData data, ServerPlayer p, RandomSource rng, boolean bus, boolean country) {
 		int px = p.getBlockX(), pz = p.getBlockZ();
-		int[] roads = loaded.index().roads(px - (int) SPAWN_MAX, pz - (int) SPAWN_MAX, px + (int) SPAWN_MAX, pz + (int) SPAWN_MAX);
+		double from = country ? COUNTRY_MIN : SPAWN_MIN, to = country ? COUNTRY_MAX : SPAWN_MAX, hour = CityCalendar.hour(city.getOverworldClockTime());
+		int[] roads = loaded.index().roads(px - (int) to, pz - (int) to, px + (int) to, pz + (int) to);
 		if (roads.length == 0) {
 			return;
 		}
 		Vec3 look = p.getLookAngle();
-		for (int attempt = 0; attempt < 8; attempt++) {
-			int ri = favoured >= 0 && favoured < data.roads().size() && attempt % 2 == 0 ? favoured : roads[rng.nextInt(roads.length)];
+		// a tractor now and then, in the country, by day, not in the heat of the summer afternoon
+		boolean tractor = country && !bus && hour >= 6.5 && hour < 18.5 && !(DailyEvents.summer(CityCalendar.day(city.getOverworldClockTime())) && hour >= 13 && hour < 16.5) && rng.nextInt(7) == 0;
+		for (int attempt = 0; attempt < (country ? 14 : 8); attempt++) {
+			int ri = data.city() && favoured >= 0 && favoured < data.roads().size() && attempt % 2 == 0 ? favoured : roads[rng.nextInt(roads.length)];
 			Road r = data.roads().get(ri);
-			if (!drivable(r, bus) || r.line().size() < 2) {
+			if (!(tractor ? r.kind() == RoadKind.SECONDARY || r.kind() == RoadKind.TERTIARY || r.kind() == RoadKind.UNCLASSIFIED || r.kind() == RoadKind.TRACK : drivable(r, bus)) || r.line().size() < 2) {
+				continue;
+			}
+			// most of the cars of the country are on the bigger roads
+			if (country && !tractor && attempt < 9 && r.kind() != RoadKind.MOTORWAY && r.kind() != RoadKind.TRUNK && r.kind() != RoadKind.PRIMARY && r.kind() != RoadKind.SECONDARY && rng.nextInt(3) > 0) {
 				continue;
 			}
 			Polyline2 l = r.line();
@@ -234,7 +270,7 @@ public final class TrafficDirector {
 			double x = l.x(v) / 10.0, z = l.z(v) / 10.0;
 			double dx = x - p.getX(), dz = z - p.getZ();
 			double d = Math.sqrt(dx * dx + dz * dz);
-			if (d < SPAWN_MIN || d > SPAWN_MAX || (d < 70 && (dx * look.x + dz * look.z) / d > 0.2)) {
+			if (d < from || d > to || (d < (country ? 118 : 70) && (dx * look.x + dz * look.z) / d > 0.2)) {
 				continue;
 			}
 			if (city.getChunkSource().getChunkNow((int) Math.floor(x) >> 4, (int) Math.floor(z) >> 4) == null || crowded(x, z)) {
@@ -248,10 +284,10 @@ public final class TrafficDirector {
 				}
 				dir = -dir;
 			}
-			if (Closures.leg(ri, v, v + dir) || SensiAlternati.inside(CityCalendar.day(city.getOverworldClockTime()), x, z) != null) {
+			if (data.city() && Closures.leg(ri, v, v + dir) || SensiAlternati.inside(CityCalendar.day(city.getOverworldClockTime()), x, z) != null) {
 				continue; // the road works
 			}
-			VehicleType kind = bus ? VehicleType.AUTOBUS : pickKind(rng);
+			VehicleType kind = bus ? VehicleType.AUTOBUS : tractor ? VehicleType.TRATTORE : pickKind(rng, r.kind(), country, !data.city());
 			VehicleEntity e = VehiclesFeature.type(kind).create(city, EntitySpawnReason.EVENT);
 			if (e == null) {
 				return;
@@ -271,15 +307,26 @@ public final class TrafficDirector {
 			e.setYBodyRot(yaw);
 			e.setYHeadRot(yaw);
 			if (city.addFreshEntity(e)) {
-				cars.put(e.getUUID(), new Car(e, ri, v + dir, dir));
+				Car car = new Car(e, loaded, ri, v + dir, dir);
+				car.country = country;
+				cars.put(e.getUUID(), car);
 				spawned++;
 			}
 			return;
 		}
 	}
 
-	private static VehicleType pickKind(RandomSource rng) {
+	private static VehicleType pickKind(RandomSource rng, RoadKind road, boolean country, boolean province) {
 		int roll = rng.nextInt(100);
+		if (road == RoadKind.MOTORWAY || road == RoadKind.TRUNK) {
+			return roll < 84 ? VehicleType.UTILITARIA : VehicleType.CAMION;
+		}
+		if (country) {
+			return roll < 70 ? VehicleType.UTILITARIA : roll < 78 ? VehicleType.CAMION : roll < 82 ? VehicleType.MOTORINO : VehicleType.MOTOCARRO;
+		}
+		if (province) { // in the towns the three-wheeler is still a way of life
+			return roll < 64 ? VehicleType.UTILITARIA : roll < 78 ? VehicleType.MOTORINO : VehicleType.MOTOCARRO;
+		}
 		return roll < 62 ? VehicleType.UTILITARIA : roll < 86 ? VehicleType.MOTORINO : VehicleType.MOTOCARRO;
 	}
 
@@ -304,18 +351,25 @@ public final class TrafficDirector {
 
 	/** One tick of driving. @return false when the vehicle should be removed */
 	private boolean drive(ServerLevel city, CityRepository.Loaded loaded, Car c) {
+		VehicleEntity e = c.entity;
+		if (ticks % 10 == Math.floorMod(e.getId(), 10)) {
+			// out of a square of the province, or of the city: along the same street, by the data of the other side
+			CityRepository.Loaded here = CityRepository.at(e.getBlockX(), e.getBlockZ());
+			if (here != null && here.data() != loaded.data() && adopt(c, here)) {
+				loaded = here;
+			}
+		}
 		CityData data = loaded.data();
 		Road r = data.roads().get(c.road);
 		Polyline2 l = r.line();
 		boolean end = c.next < 0 || c.next >= l.size();
-		if (end || Closures.leg(c.road, c.next - c.dir, c.next) && reached(c, l)) {
+		if (end || data.city() && Closures.leg(c.road, c.next - c.dir, c.next) && reached(c, l)) {
 			if (!junction(loaded, c, end ? c.dir > 0 ? l.size() - 1 : 0 : c.next - c.dir)) {
 				return false;
 			}
 			r = data.roads().get(c.road);
 			l = r.line();
 		}
-		VehicleEntity e = c.entity;
 		if (city.getChunkSource().getChunkNow(e.getBlockX() >> 4, e.getBlockZ() >> 4) == null) {
 			return false;
 		}
@@ -328,8 +382,9 @@ public final class TrafficDirector {
 		boolean steering = false;
 		if (leg > 1e-6) {
 			double ux = (tx - sx) / leg, uz = (tz - sz) / leg, along = (e.getX() - sx) * ux + (e.getZ() - sz) * uz + 6;
-			boolean over = SensiAlternati.aside(CityCalendar.day(city.getOverworldClockTime()), e.getX(), e.getZ(), ux, uz);
+			boolean over = c.passing > 0 || SensiAlternati.aside(CityCalendar.day(city.getOverworldClockTime()), e.getX(), e.getZ(), ux, uz);
 			c.side = over ? Math.max(-1, c.side - 0.07) : Math.min(1, c.side + 0.07);
+			c.passing = Math.max(0, c.passing - 1);
 			if (c.side < 1 && along < leg) {
 				steering = true;
 				tx = sx + ux * along;
@@ -349,13 +404,33 @@ public final class TrafficDirector {
 			case AUTOBUS, MINIBUS, CORRIERA -> 0.26f;
 			case CAMION -> 0.24f;
 			case BICI, MONOPATTINO -> 0.2f;
+			case TRATTORE -> 0.19f;
 		};
-		if (r.kind() == RoadKind.RESIDENTIAL || r.kind() == RoadKind.LIVING_STREET || r.kind() == RoadKind.UNCLASSIFIED) {
+		boolean open = !Abitato.of(data).hamlet(e.getBlockX(), e.getBlockZ());
+		if (open && kind != VehicleType.TRATTORE && !kind.pedals()) {
+			// out of the houses one goes as the road allows, and no engine goes faster than it can
+			float road = switch (r.kind()) {
+				case MOTORWAY -> 1.05f;
+				case TRUNK -> 0.85f;
+				case PRIMARY -> 0.64f;
+				case SECONDARY -> 0.58f;
+				case TERTIARY -> 0.5f;
+				default -> 0.36f;
+			};
+			cruise = Math.max(cruise, Math.min(road, kind == VehicleType.UTILITARIA ? 1.05f : kind == VehicleType.CAMION ? 0.72f : kind == VehicleType.MOTORINO ? 0.44f : 0.32f));
+		}
+		if (!open && (r.kind() == RoadKind.RESIDENTIAL || r.kind() == RoadKind.LIVING_STREET || r.kind() == RoadKind.UNCLASSIFIED)) {
 			cruise *= streets;
 		}
 		float desired = cruise;
+		// the bends of the country roads: the sharper, the slower, from as far as it takes to slow down
+		if (cruise > 0.4f && !steering) {
+			desired = Math.min(desired, bend(r, c, dist));
+		} else if (cruise > 0.4f) {
+			desired = Math.min(desired, bend(r, c, leg - ((e.getX() - sx) * (l.x(c.next) / 10.0 - sx) + (e.getZ() - sz) * (l.z(c.next) / 10.0 - sz)) / Math.max(1e-6, leg)));
+		}
 		// one driver in eight stops "for two minutes" by a shop, in the second row, once; who is behind waits (phase 19 [UL-17])
-		if (!c.errand && !kind.bus() && ticks % 40 == Math.floorMod(e.getId(), 40) && Math.floorMod(e.getId() * 2654435761L, 8L) == 0) {
+		if (data.city() && !c.errand && !kind.bus() && ticks % 40 == Math.floorMod(e.getId(), 40) && Math.floorMod(e.getId() * 2654435761L, 8L) == 0) {
 			double now = CityCalendar.hour(city.getOverworldClockTime());
 			if (now >= 8 && now < 20) {
 				for (PlaceBook.Place s : PlaceBook.get().shops) {
@@ -380,7 +455,7 @@ public final class TrafficDirector {
 		}
 		// at a roundabout who goes round goes first, and who is about to enter waits (phase 19 [UL-15]); elsewhere who comes from the right goes first; the
 		// horn after a while, then the lower number goes
-		boolean round = Rotatorie.ring(c.road);
+		boolean round = Rotatorie.ring(data, c.road);
 		if (desired > 0 && dist > 1e-6 && !round && Rotatorie.mustYield(city, e, dx / dist, dz / dist)) {
 			desired = 0;
 			c.yielding = 0;
@@ -392,16 +467,31 @@ public final class TrafficDirector {
 		} else {
 			c.yielding = 0;
 		}
-		if (desired > 0 && blocked(city, e, dx, dz, dist)) {
+		double clear = desired > 0 ? ahead(city, e, dx, dz, dist, c.speed) : 0;
+		if (desired > 0 && clear <= 0) {
 			desired = 0;
 			c.stalled++;
 		} else if (desired > 0) {
 			c.stalled = 0;
+			if (clear < Double.MAX_VALUE) { // there is somebody farther on: as fast as one can still stop
+				desired = (float) Math.min(desired, Math.max(slowest, Math.sqrt(0.1 * clear)));
+			}
+		}
+		// stuck behind a tractor on an open road: past it, when nobody comes
+		if (open && slowest > 0 && slowest < cruise * 0.7 && c.passing == 0 && kind != VehicleType.TRATTORE && !kind.pedals()) {
+			if (++c.behind > 50 && r.widthDm() >= 50 && l.size() > 1 && dist > 34 && free(city, e, dx / dist, dz / dist, lane)) {
+				c.passing = 95;
+				c.behind = 0;
+			}
+		} else {
+			c.behind = Math.max(0, c.behind - 1);
 		}
 		c.speed = desired > c.speed ? Math.min(desired, c.speed + 0.02f) : Math.max(desired, c.speed - 0.06f);
-		if (dist < 0.7 && !steering) {
+		if (dist < Math.max(0.7, c.speed) && !steering) {
 			c.next += c.dir;
-			return true;
+			if (c.speed < 0.45f || c.next < 0 || c.next >= l.size()) {
+				return true;
+			}
 		}
 		double step = Math.min(dist, c.speed);
 		double nx = e.getX() + dx / dist * step, nz = e.getZ() + dz / dist * step;
@@ -446,7 +536,7 @@ public final class TrafficDirector {
 				continue;
 			}
 			Road o = data.roads().get(ri);
-			if (!drivable(o, bus) || o.line().size() < 2) {
+			if (!drivable(o, bus) && !(c.entity.kind() == VehicleType.TRATTORE && o.kind() == RoadKind.TRACK) || o.line().size() < 2) {
 				continue;
 			}
 			boolean oneway = o.hasFlag(it.trapanimafia.world.city.CityEnums.FLAG_ONEWAY);
@@ -461,7 +551,7 @@ public final class TrafficDirector {
 						continue;
 					}
 					int n = v + d;
-					if (n < 0 || n >= ol.size() || Closures.leg(ri, v, n)) {
+					if (n < 0 || n >= ol.size() || data.city() && Closures.leg(ri, v, n)) {
 						continue;
 					}
 					double ox = ol.x(n) / 10.0 - vx, oz = ol.z(n) / 10.0 - vz;
@@ -503,19 +593,93 @@ public final class TrafficDirector {
 		return true;
 	}
 
-	/** Something in front within a couple of blocks (people, animals, other vehicles): wait. */
-	private boolean blocked(ServerLevel city, VehicleEntity e, double dx, double dz, double dist) {
+	/** How fast whoever is just ahead goes, after {@link #ahead}; 0 when nobody is. */
+	private double slowest;
+
+	/**
+	 * How far the way ahead is clear, as far as it takes to stop at that speed: 0 when something stands within a couple of blocks (people, animals, other vehicles), the
+	 * blocks to whoever is nearest farther on, or as far as one likes.
+	 */
+	private double ahead(ServerLevel city, VehicleEntity e, double dx, double dz, double dist, float speed) {
+		slowest = 0;
 		if (dist < 1e-6) {
-			return false;
+			return Double.MAX_VALUE;
 		}
 		double fx = dx / dist, fz = dz / dist;
-		double reach = e.kind() == VehicleType.AUTOBUS ? 5.8 : e.kind() == VehicleType.CORRIERA ? 6.3 : e.kind() == VehicleType.MINIBUS ? 3.9 : 1.2 + e.kind().width();
-		Vec3 ahead = e.position().add(fx * reach, 0, fz * reach);
-		AABB box = new AABB(ahead.x - 1.1, ahead.y, ahead.z - 1.1, ahead.x + 1.1, ahead.y + 2, ahead.z + 1.1);
-		for (Entity other : city.getEntities(e, box, x -> x instanceof LivingEntity && !e.hasPassenger(x) && !(x.getVehicle() == e))) {
-			return true;
+		double reach = e.kind() == VehicleType.AUTOBUS ? 5.8 : e.kind() == VehicleType.CORRIERA ? 6.3 : e.kind() == VehicleType.MINIBUS ? 3.9 : e.kind() == VehicleType.CAMION ? 5.4 : 1.2 + e.kind().width();
+		double far = speed < 0.4 ? 0 : Math.min(22, speed * speed / 0.1);
+		for (double more = 0; more <= far; more += 2) {
+			Vec3 at = e.position().add(fx * (reach + more), 0, fz * (reach + more));
+			AABB box = new AABB(at.x - 1.1, at.y - (more > 4 ? 1.5 : 0), at.z - 1.1, at.x + 1.1, at.y + 2.5, at.z + 1.1);
+			for (Entity other : city.getEntities(e, box, x -> (x instanceof LivingEntity || x instanceof it.trapanimafia.personaggi.fauna.AnimaleEntity) && !e.hasPassenger(x) && !(x.getVehicle() == e))) {
+				slowest = Math.max(0, (other.getX() - other.xo) * fx + (other.getZ() - other.zo) * fz);
+				return more;
+			}
 		}
-		return false;
+		return Double.MAX_VALUE;
+	}
+
+	/** Whether the other lane is clear for so long that one can pass who is ahead: nobody on it, and nobody who comes. */
+	private static boolean free(ServerLevel city, VehicleEntity e, double fx, double fz, Vec3 lane) {
+		double nx = -fz, nz = fx, off = Math.max(1.4, Math.hypot(lane.x, lane.z)) * 2;
+		for (VehicleEntity o : city.getEntitiesOfClass(VehicleEntity.class, e.getBoundingBox().inflate(90, 12, 90), v -> v != e)) {
+			double along = (o.getX() - e.getX()) * fx + (o.getZ() - e.getZ()) * fz, across = (o.getX() - e.getX()) * nx + (o.getZ() - e.getZ()) * nz;
+			if (along > -4 && along < 90 && Math.abs(across + off) < 1.7) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/** How fast one takes the next point of a road, that far away: by how much the road turns there. */
+	private static float bend(Road r, Car c, double away) {
+		Polyline2 l = r.line();
+		int a = c.next - c.dir, b = c.next, d = c.next + c.dir;
+		if (a < 0 || a >= l.size() || d < 0 || d >= l.size()) {
+			// at the end of a road there is a crossing, but the big ones only change their number there
+			boolean goesOn = r.kind() == RoadKind.MOTORWAY || r.kind() == RoadKind.TRUNK || r.kind() == RoadKind.PRIMARY;
+			return goesOn || away >= 16 ? Float.MAX_VALUE : r.kind() == RoadKind.SECONDARY ? 0.5f : 0.42f;
+		}
+		double ax = l.x(b) - l.x(a), az = l.z(b) - l.z(a), bx = l.x(d) - l.x(b), bz = l.z(d) - l.z(b);
+		double turn = Math.toDegrees(Math.acos(Math.clamp((ax * bx + az * bz) / Math.max(1e-6, Math.hypot(ax, az) * Math.hypot(bx, bz)), -1, 1)));
+		if (turn < 14) {
+			return Float.MAX_VALUE;
+		}
+		double there = turn > 80 ? 0.22 : turn > 50 ? 0.3 : turn > 28 ? 0.42 : 0.58;
+		return (float) Math.sqrt(there * there + 0.1 * Math.max(0, away));
+	}
+
+	/** Goes on along the streets of another dataset, from where it is: the nearest road that goes its way. False when there is none. */
+	private boolean adopt(Car c, CityRepository.Loaded other) {
+		VehicleEntity e = c.entity;
+		double rad = Math.toRadians(e.getYRot()), fx = -Math.sin(rad), fz = Math.cos(rad), best = 7;
+		int x = e.getBlockX(), z = e.getBlockZ(), road = -1, next = 0, dir = 1;
+		for (int ri : other.index().roads(x - 8, z - 8, x + 8, z + 8)) {
+			Road r = other.data().roads().get(ri);
+			if (!drivable(r, e.kind().bus()) && !(e.kind() == VehicleType.TRATTORE && r.kind() == RoadKind.TRACK)) {
+				continue;
+			}
+			Polyline2 l = r.line();
+			for (int i = 1; i < l.size(); i++) {
+				double ax = l.x(i - 1) / 10.0, az = l.z(i - 1) / 10.0, dx = l.x(i) / 10.0 - ax, dz = l.z(i) / 10.0 - az, len = Math.max(1e-6, Math.hypot(dx, dz));
+				double along = Math.clamp(((e.getX() - ax) * dx + (e.getZ() - az) * dz) / len, 0, len), d = Math.hypot(ax + dx / len * along - e.getX(), az + dz / len * along - e.getZ());
+				double same = (dx * fx + dz * fz) / len;
+				if (d < best && Math.abs(same) > 0.7 && (same > 0 || !r.hasFlag(it.trapanimafia.world.city.CityEnums.FLAG_ONEWAY))) {
+					best = d;
+					road = ri;
+					dir = same > 0 ? 1 : -1;
+					next = same > 0 ? i : i - 1;
+				}
+			}
+		}
+		if (road < 0) {
+			return false;
+		}
+		c.at = other;
+		c.road = road;
+		c.next = next;
+		c.dir = dir;
+		return true;
 	}
 
 	private boolean atNewBusStop(Car c, VehicleEntity e) {

@@ -60,12 +60,16 @@ final class WorldCommands {
 				}))
 				.executes(WorldCommands::goComune)));
 		// the places of the Atlante by their name, and anything the guide of the phone finds
-		for (String kind : new String[]{"meta", "posto"}) {
+		for (String kind : new String[]{"meta", "posto", "paese"}) {
 			go.then(Commands.literal(kind).then(Commands.argument("nome", net.minecraft.commands.arguments.StringArgument.greedyString())
 					.suggests(net.minecraft.commands.suggestions.SuggestionProviders.serverOnly((server, ctx, builder) -> {
 						CityRepository.Loaded city = CityRepository.get();
 						String typed = builder.getRemaining();
-						if (city != null && kind.equals("meta")) {
+						if (kind.equals("paese")) {
+							String q = it.trapanimafia.world.CityPlaces.norm(typed);
+							it.trapanimafia.core.provincia.Comuni.all().stream().filter(k -> it.trapanimafia.world.CityPlaces.norm(k.nome()).contains(q)).forEach(k -> builder.suggest(k.nome()));
+							it.trapanimafia.core.provincia.Mappa.get().localita.stream().filter(k -> it.trapanimafia.world.CityPlaces.norm(k.nome()).contains(q)).forEach(k -> builder.suggest(k.nome()));
+						} else if (city != null && kind.equals("meta")) {
 							for (Atlante.Meta m : Atlante.all()) {
 								if (m.id().contains(typed.toLowerCase(Locale.ROOT).replace(' ', '_'))) {
 									builder.suggest(m.id());
@@ -285,6 +289,9 @@ final class WorldCommands {
 		String query = net.minecraft.commands.arguments.StringArgument.getString(c, "nome").trim();
 		String language = player.clientInformation().language();
 		Guida.Found f = Guida.byId(city, kind + ":" + query, language);
+		if (f != null && kind.equals("paese")) {
+			city = CityRepository.at(f.x(), f.z());
+		}
 		if (f == null) {
 			java.util.List<Guida.Found> answers = found(city, query, player.getX(), player.getZ(), 1);
 			f = answers.isEmpty() ? null : answers.getFirst();

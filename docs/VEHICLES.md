@@ -125,9 +125,13 @@ Nei giorni delle feste della provincia l'autista dei pullman (un autista della c
 
 Al **Cous Cous Fest** si può anche **iscriversi alla gara**: si apre il catino del cùscusu e lo si incoccia davanti alla giuria; con tre porzioni il primo premio della giuria popolare (€ 200), con due il terzo (€ 80), altrimenti un grazie. Poi il pullman della sera.
 
-## La provincia a tappe (v0.11.0, fase 12)
+## I viaggi nella provincia (v0.11.0, fasi 12 e 20)
 
-Le pagine dei comuni (`memoria/provincia_ae.json`, `provincia_so.json`, `provincia_eb.json`, scritte dagli studi della provincia con le fonti e controllate da `ContenutiTest` per i nomi bloccati) danno all'app Provincia del telefono le dieci sezioni di ogni comune. `tools/sync_provincia.py` ne ricava la tabella `Provincia.TRIPS` (tra `TRIPS-BEGIN` e `TRIPS-END`) e dipinge con `gen_cartoline.paese` la cartolina di ogni comune raggiungibile: restano fuori i comuni sulla mappa (Erice, Valderice, Paceco, Misiliscemi), le Egadi (aliscafi) e i posti che hanno già un viaggio e una cartolina (Marsala in treno, Custonaci a Natale). Diciassette viaggi: dodici in corriera (Buseto Palizzolo, San Vito Lo Capo, Alcamo, Castellammare del Golfo, Calatafimi-Segesta, Vita, Salemi, Gibellina, Santa Ninfa, Partanna, Poggioreale, Salaparuta), quattro in treno (Petrosino, Mazara del Vallo, Campobello di Mazara, Castelvetrano) e Pantelleria con il traghetto di notte. Biglietto € 6 in corriera, € 5 in treno, € 45 il traghetto; si parte dalla stazione (o dal porto per Pantelleria) entro 48 blocchi; da soli si torna la sera alle 19:30, da Pantelleria la mattina dopo alle 8; la cartolina del paese nell'inventario. Le cartoline hanno il segno del posto: il tempio di Segesta, il Cretto di Burri, le colonne di Selinunte, i dammusi sulla lava, i castelli di Salemi, Partanna e Alcamo, i ruderi dei paesi vecchi di Poggioreale e Salaparuta.
+Dalla fase 20 i paesi ci sono tutti, e un viaggio porta davvero alla fermata di uno di loro: come funziona è in [PROVINCIA.md](PROVINCIA.md#le-corriere-e-i-pendolari-pv-6). Le pagine dei ventiquattro comuni (`memoria/provincia_*.json`, dagli studi) si leggono in viaggio con la cartolina del posto (`tools/gen_cartoline.py`, `tools/sync_provincia.py`). Restano gite di un giorno, con ritorno alla stazione, le feste di paese in pullman.
+
+## Fuori città (v0.11.0, fase 20 [PV-38])
+
+Il traffico va su tutta la provincia: velocità per tipo di strada e per curva, sorpassi, camion in autostrada, trattori con il rimorchio, greggi che attraversano; auto in sosta nei paesi. I particolari sono in [PROVINCIA.md](PROVINCIA.md#le-strade-tra-i-paesi-pv-38).
 
 ## Il casco (v0.11.0, fase 16)
 

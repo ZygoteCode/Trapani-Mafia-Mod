@@ -146,7 +146,9 @@ final class GuideApp implements PhoneApps.App {
 	/** Looks for what was typed, or fills the list, on another thread. */
 	private void ask() {
 		Minecraft mc = Minecraft.getInstance();
-		CityRepository.Loaded city = CityRepository.get();
+		// in a town of the province, the places of that town
+		CityRepository.Loaded near = mc.player == null ? null : CityRepository.ready(mc.player.getBlockX(), mc.player.getBlockZ());
+		CityRepository.Loaded city = near == null ? CityRepository.get() : near;
 		if (mc.player == null || city == null) {
 			shown = List.of();
 			return;

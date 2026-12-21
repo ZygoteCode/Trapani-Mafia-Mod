@@ -97,6 +97,22 @@ public final class Guida {
 				c == null ? 0x8A8F98 : c.colour, at[0], at[1]);
 	}
 
+	/** A town or a hamlet of the province: {@code paese:salemi}, {@code paese:Marausa Lido}; null when there is none with that name. */
+	public static Found paese(String what) {
+		for (var c : it.trapanimafia.core.provincia.Comuni.all()) {
+			if (c.id().equals(what) || CityPlaces.norm(c.nome()).equals(CityPlaces.norm(what))) {
+				var at = it.trapanimafia.core.provincia.Mappa.get().confini(c.istat());
+				return new Found("paese:" + c.id(), c.nome(), "trapani_mafia.guida.comune", null, null, 0x2F6B4F, at.x(), at.z());
+			}
+		}
+		for (var l : it.trapanimafia.core.provincia.Mappa.get().localita) {
+			if (CityPlaces.norm(l.nome()).equals(CityPlaces.norm(what))) {
+				return new Found("paese:" + l.nome(), l.nome(), "trapani_mafia.guida.frazione", null, null, 0x6E8B4E, l.x(), l.z());
+			}
+		}
+		return null;
+	}
+
 	/** The street in front of the door of a place; the place itself when it has no door. */
 	public static int[] door(CityRepository.Loaded city, Poi p) {
 		if (p.building() >= 0) {
@@ -118,6 +134,9 @@ public final class Guida {
 		}
 		String what = id.substring(colon + 1);
 		switch (id.substring(0, colon)) {
+			case "paese" -> {
+				return paese(what);
+			}
 			case "meta" -> {
 				Atlante.Meta m = Atlante.get(what);
 				return m == null ? null : of(m, language);
@@ -223,6 +242,20 @@ public final class Guida {
 			if (best >= 0) {
 				Found f = of(m, language);
 				hits.add(new Hit(f, best * 10 + far(f, x, z)));
+			}
+		}
+		// the towns and the hamlets of the province (phase 20)
+		for (var c : it.trapanimafia.core.provincia.Comuni.all()) {
+			int s = score(CityPlaces.norm(c.nome()), q);
+			if (s >= 0) {
+				hits.add(new Hit(paese(c.id()), s * 10 - 2));
+			}
+		}
+		for (var l : it.trapanimafia.core.provincia.Mappa.get().localita) {
+			int s = score(CityPlaces.norm(l.nome()), q);
+			if (s >= 0 && it.trapanimafia.core.provincia.Comuni.all().stream().noneMatch(c -> c.nome().equals(l.nome()))) {
+				Found f = paese(l.nome());
+				hits.add(new Hit(f, s * 10 + 1 + far(f, x, z)));
 			}
 		}
 		// a street with its number is one answer, the others are the names that match

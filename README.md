@@ -24,6 +24,7 @@ Trapani Mafia Mod è una mod **Fabric** per **Minecraft Java Edition 26.4** che 
 **La provincia viva, in breve (fase 20, in corso)**
 
 - **Tutta la provincia a scala 1:1**: 352.285 edifici, le strade, le coste, i laghi e il rilievo veri da San Vito Lo Capo a Pantelleria, senza cambiare dimensione; la campagna con i vigneti, gli uliveti, le serre, i muri a secco e le pale eoliche dove stanno davvero, il grano e la macchia che cambiano con i mesi; ogni paese con il suo stile, dai tetti di coppi di Salemi ai dammusi di Pantelleria.
+- **Le strade tra i paesi vivono**: traffico su tutta la provincia, trattori con il rimorchio della stagione, greggi con cane e pastore che attraversano e fermano le auto; il navigatore porta da un paese all'altro.
 - **Si viaggia davvero**: corriere, treni e navi portano alla fermata vera di ogni comune e delle isole, andata e ritorno; la corriera si vede entrare in paese in orario; nei sedici porti minori ci sono gozzi, reti e i pescherecci di Mazara, su cui si sale.
 - **La gente dei paesi**: chi arriva in un paese ci trova i suoi abitanti (circa 24.000 in tutta la provincia), con casa, famiglia, bar, corso e il mestiere del posto; i contadini a squadre nei vigneti veri, con la zappa e le ceste della vendemmia; a ognuno si chiede com'è vivere lì.
 - **I venticinque comuni**: confini, strade e ferrovia veri nell'app Provincia, con la mappa del giorno; ogni comune ha sindaco, giunta e consiglio inventati, le elezioni con il ballottaggio, i suoi problemi (acqua, incendi, strade, chi parte, la folla d'estate).
