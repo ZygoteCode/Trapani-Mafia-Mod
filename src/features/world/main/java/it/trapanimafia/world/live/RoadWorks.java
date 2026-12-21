@@ -93,6 +93,9 @@ public final class RoadWorks {
 
 	/** Whether a place is in the site, or at its edge: no car is parked there that day. */
 	public static boolean covers(long day, double x, double z) {
+		if (SensiAlternati.covers(day, x, z)) {
+			return true;
+		}
 		if (DailyEvents.of(day) != DailyEvents.Event.LAVORI) {
 			return false;
 		}

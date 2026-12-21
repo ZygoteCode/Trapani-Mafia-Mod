@@ -92,7 +92,10 @@ public final class PathDriver {
 		double sl = Math.max(1e-6, Math.hypot(sx, sz));
 		boolean last = next == path.size() - 1;
 		// lane changes are gradual: about a tenth of a block per tick
-		double targetLane = overtaking > 0 ? -LANE : keep;
+		// where the road works take our half of the street, by the other one (phase 19 [UL-19])
+		long day = it.trapanimafia.core.CityCalendar.day(city.getOverworldClockTime());
+		boolean over = it.trapanimafia.world.live.SensiAlternati.aside(day, e.getX(), e.getZ(), sx / sl, sz / sl);
+		double targetLane = overtaking > 0 || over ? -LANE : keep;
 		lane += Math.signum(targetLane - lane) * Math.min(0.12, Math.abs(targetLane - lane));
 		double tx = b[0] + (last ? 0 : -sz / sl * lane), tz = b[1] + (last ? 0 : sx / sl * lane);
 		double dx = tx - e.getX(), dz = tz - e.getZ();
@@ -153,7 +156,7 @@ public final class PathDriver {
 			// (the next corner may be far: a sharp one a hundred blocks away does not forbid it)
 			boolean stuck = blocker instanceof VehicleEntity && (stalled > 8 || behind > 45);
 			boolean room = dist > 18 || (dist > 10 && turn <= 35);
-			boolean clear = stuck && room && !last && blocker(city, e, fx, fz, -2 * LANE) == null && blocker(city, e, fx, fz, -2 * LANE, 2.2) == null;
+			boolean clear = stuck && room && !last && it.trapanimafia.world.live.SensiAlternati.inside(day, e.getX(), e.getZ()) == null && blocker(city, e, fx, fz, -2 * LANE) == null && blocker(city, e, fx, fz, -2 * LANE, 2.2) == null;
 			if (overtaking == 0 && clear) {
 				overtaking = 70;
 				overtakes++;

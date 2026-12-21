@@ -205,7 +205,7 @@ public final class Ponteggi implements DialogueOptions.Provider {
 	// ------------------------------------------------------------------ the men
 
 	/** The masons at work on the sites of a day: three to a site, the first the foreman. */
-	static synchronized Map<UUID, Integer> men(long day) {
+	public static synchronized Map<UUID, Integer> men(long day) {
 		Census census = ResidentsFeature.census();
 		if (census == null) {
 			return Map.of();

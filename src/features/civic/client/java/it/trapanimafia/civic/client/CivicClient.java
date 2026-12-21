@@ -880,6 +880,12 @@ public final class CivicClient implements ClientModInitializer {
 		net.minecraft.client.renderer.entity.EntityRendererProvider<it.trapanimafia.civic.edilizia.GruEntity> gru = GruRenderer::new;
 		net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER,
 				net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(CivicFeature.GRU), gru);
+		// the excavator and the roller of the road works (phase 19 [UL-19])
+		net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(MezzoLavoriRenderer.DIGGER, MezziLavoriModels::escavatore);
+		net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(MezzoLavoriRenderer.ROLLER, MezziLavoriModels::rullo);
+		net.minecraft.client.renderer.entity.EntityRendererProvider<it.trapanimafia.civic.lavori.MezzoLavoriEntity> machine = MezzoLavoriRenderer::new;
+		net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER,
+				net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(it.trapanimafia.civic.lavori.CantieriAperti.MEZZO), machine);
 		net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(CivicFeature.Calls.TYPE, (payload, context) -> calls = payload);
 		net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(CivicFeature.ViabilitaRighe.TYPE, (payload, context) -> viabilita = payload);
 		it.trapanimafia.phone.client.PhoneApps.register(new ComuneApp());

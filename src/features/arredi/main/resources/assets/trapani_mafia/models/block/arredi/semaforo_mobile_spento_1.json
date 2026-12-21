@@ -1,0 +1,87 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/lavori/semaforo_mobile.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/semaforo_mobile",
+    "particle": "trapani_mafia:block/arredi/semaforo_mobile"
+  },
+  "elements": [
+    {
+      "name": "asta",
+      "from": [
+        7.1,
+        -4.0,
+        7.1
+      ],
+      "to": [
+        8.9,
+        14.0,
+        8.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            8,
+            8.9,
+            13
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            8,
+            8.9,
+            13
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            8,
+            8.9,
+            13
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            8,
+            8.9,
+            13
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "verde_off",
+      "from": [
+        5.8,
+        13.0,
+        3.66
+      ],
+      "to": [
+        10.2,
+        17.4,
+        3.66
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            4,
+            12,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

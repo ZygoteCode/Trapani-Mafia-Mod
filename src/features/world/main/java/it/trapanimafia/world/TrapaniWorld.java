@@ -62,6 +62,7 @@ public final class TrapaniWorld implements ModInitializer {
 		it.trapanimafia.world.live.Mastelli.register();
 		it.trapanimafia.world.live.Lidi.register();
 		it.trapanimafia.world.live.RoadWorks.register();
+		it.trapanimafia.world.live.SensiAlternati.register();
 		it.trapanimafia.world.live.Concert.register();
 		it.trapanimafia.world.live.Opening.register();
 		// Load the dataset off the critical path as soon as a server starts.

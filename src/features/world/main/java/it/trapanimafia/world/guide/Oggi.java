@@ -57,6 +57,11 @@ public final class Oggi {
 			default -> {
 			}
 		}
+		// the streets where the road works take one half, the traffic in turns (phase 19 [UL-19])
+		for (it.trapanimafia.world.live.SensiAlternati.Sito s : it.trapanimafia.world.live.SensiAlternati.today(day)) {
+			int[] at = s.cell(it.trapanimafia.world.live.SensiAlternati.CLOSED / 2, 0);
+			out.add(new Voce("alternato", null, new Guida.Found("oggi:alternato/" + s.tratto().road(), s.tratto().name(), "trapani_mafia.oggi.alternato", null, null, 0xD98A2B, at[0], at[1]), 0, 24));
+		}
 		out.removeIf(v -> hour >= v.to);
 		return out;
 	}

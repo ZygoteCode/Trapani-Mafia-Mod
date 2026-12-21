@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "trapani_mafia:tubi_cantiere",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "trapani_mafia:tubi_cantiere",
+            "state": {
+              "part": "0"
+            }
+          }
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "trapani_mafia:blocks/tubi_cantiere"
+}

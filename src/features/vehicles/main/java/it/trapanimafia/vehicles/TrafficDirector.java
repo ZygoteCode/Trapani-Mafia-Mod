@@ -13,6 +13,7 @@ import it.trapanimafia.world.city.CityFeatures.Poi;
 import it.trapanimafia.world.city.CityFeatures.Road;
 import it.trapanimafia.world.city.Polyline2;
 import it.trapanimafia.world.geo.TrapaniGrid;
+import it.trapanimafia.world.live.SensiAlternati;
 import it.trapanimafia.world.route.Closures;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -53,6 +54,8 @@ public final class TrafficDirector {
 		float speed;
 		int stopTicks;
 		int stalled;
+		/** 1 on its own half of the street, -1 on the other where the road works take its own (phase 19 [UL-19]), and between while it goes over. */
+		double side = 1;
 		/** How long it has been giving way at a crossing (see {@link PathDriver#yields}). */
 		int yielding;
 		double lastStopX = Double.NaN, lastStopZ = Double.NaN;
@@ -85,6 +88,9 @@ public final class TrafficDirector {
 
 	/** How fast one goes in the narrow streets against the others: three quarters, less with the thirty an hour of the traffic plan (phase 19 [UL-46]). */
 	public static volatile float streets = 0.75f;
+
+	/** A street that gets more of the traffic while somebody works on it as a flagman (phase 19 [UL-19]); -1 for none. */
+	public static volatile int favoured = -1;
 
 	/** Holds a car of the traffic where it is until a tick of the game; false when it is not one of the traffic. */
 	public boolean hold(VehicleEntity e, long until) {
@@ -218,7 +224,7 @@ public final class TrafficDirector {
 		}
 		Vec3 look = p.getLookAngle();
 		for (int attempt = 0; attempt < 8; attempt++) {
-			int ri = roads[rng.nextInt(roads.length)];
+			int ri = favoured >= 0 && favoured < data.roads().size() && attempt % 2 == 0 ? favoured : roads[rng.nextInt(roads.length)];
 			Road r = data.roads().get(ri);
 			if (!drivable(r, bus) || r.line().size() < 2) {
 				continue;
@@ -242,7 +248,7 @@ public final class TrafficDirector {
 				}
 				dir = -dir;
 			}
-			if (Closures.leg(ri, v, v + dir)) {
+			if (Closures.leg(ri, v, v + dir) || SensiAlternati.inside(CityCalendar.day(city.getOverworldClockTime()), x, z) != null) {
 				continue; // the road works
 			}
 			VehicleType kind = bus ? VehicleType.AUTOBUS : pickKind(rng);
@@ -317,8 +323,21 @@ public final class TrafficDirector {
 		double sx = l.x(prev) / 10.0, sz = l.z(prev) / 10.0;
 		double tx = l.x(c.next) / 10.0, tz = l.z(c.next) / 10.0;
 		Vec3 lane = lane(data, c.road, tx - sx, tz - sz);
-		tx += lane.x;
-		tz += lane.z;
+		// where the road works take half of the street one goes over to the other half, and back after them (phase 19 [UL-19])
+		double leg = Math.hypot(tx - sx, tz - sz);
+		boolean steering = false;
+		if (leg > 1e-6) {
+			double ux = (tx - sx) / leg, uz = (tz - sz) / leg, along = (e.getX() - sx) * ux + (e.getZ() - sz) * uz + 6;
+			boolean over = SensiAlternati.aside(CityCalendar.day(city.getOverworldClockTime()), e.getX(), e.getZ(), ux, uz);
+			c.side = over ? Math.max(-1, c.side - 0.07) : Math.min(1, c.side + 0.07);
+			if (c.side < 1 && along < leg) {
+				steering = true;
+				tx = sx + ux * along;
+				tz = sz + uz * along;
+			}
+		}
+		tx += lane.x * c.side;
+		tz += lane.z * c.side;
 		double dx = tx - e.getX(), dz = tz - e.getZ();
 		double dist = Math.sqrt(dx * dx + dz * dz);
 
@@ -380,7 +399,7 @@ public final class TrafficDirector {
 			c.stalled = 0;
 		}
 		c.speed = desired > c.speed ? Math.min(desired, c.speed + 0.02f) : Math.max(desired, c.speed - 0.06f);
-		if (dist < 0.7) {
+		if (dist < 0.7 && !steering) {
 			c.next += c.dir;
 			return true;
 		}

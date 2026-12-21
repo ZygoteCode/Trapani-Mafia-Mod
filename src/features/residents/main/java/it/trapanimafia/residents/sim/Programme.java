@@ -70,6 +70,11 @@ public final class Programme {
 	private Programme() {
 	}
 
+	/** The census the day is worked out from: that of the game, or of a test. */
+	public static Census census() {
+		return source.get();
+	}
+
 	/** Where the citizens come from: the tests have their own. */
 	public static void census(java.util.function.Supplier<Census> from) {
 		source = from;

@@ -127,7 +127,7 @@ public final class Crociera {
 
 	/** Who has which place today: for each trade, one of those who do it, another every time a ship comes. */
 	private static void choose(long day) {
-		Census census = ResidentsFeature.census();
+		Census census = Programme.census();
 		if (census == null || census == chosenOf && chosenFor == day) {
 			return;
 		}

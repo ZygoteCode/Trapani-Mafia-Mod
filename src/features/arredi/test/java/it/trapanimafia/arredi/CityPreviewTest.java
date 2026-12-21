@@ -50,6 +50,7 @@ class CityPreviewTest {
 		it.trapanimafia.world.live.Fairs.register();
 		it.trapanimafia.world.live.Fresco.register();
 		it.trapanimafia.world.live.RoadWorks.register();
+		it.trapanimafia.world.live.SensiAlternati.register();
 		it.trapanimafia.world.live.Concert.register();
 		it.trapanimafia.world.live.Opening.register();
 		it.trapanimafia.world.live.Crates.register();
@@ -144,6 +145,21 @@ class CityPreviewTest {
 		for (var s : it.trapanimafia.world.live.SetUps.of(now.day())) {
 			if (s.x() >= x0 && s.x() < x1 && s.z() >= z0 && s.z() < z1 && now.hour() >= s.from() && now.hour() < s.to()) {
 				up += town.raise(s) ? 1 : 0;
+			}
+		}
+		// the lights on wheels of the road works, five seconds into their turns
+		for (var s : it.trapanimafia.world.live.SensiAlternati.today(now.day())) {
+			for (int way = 1; way >= -1; way -= 2) {
+				long seconds = 5 - s.tratto().road() * 7L;
+				for (int k = 0; k < 30; k++) {
+					int[] foot = it.trapanimafia.world.live.SensiAlternati.lights(s, way).get(k / 3);
+					net.minecraft.core.BlockPos at = new net.minecraft.core.BlockPos(foot[0], it.trapanimafia.world.CityTerrain.streetY(foot[0], foot[1]) + 1 + k % 3, foot[1]);
+					BlockState state = world.apply(at);
+					if (state.getBlock() instanceof SemaforoBlock) {
+						chunks.get(((long) (at.getX() >> 4) << 32) | ((at.getZ() >> 4) & 0xFFFFFFFFL)).setBlockState(at, state.setValue(SemaforoBlock.LUCE,
+								it.trapanimafia.world.live.SensiAlternati.lamp(s, way, seconds) == it.trapanimafia.world.live.SensiAlternati.Luce.VERDE ? SemaforoBlock.Luce.VERDE : SemaforoBlock.Luce.ROSSO), 0);
+					}
+				}
 			}
 		}
 		System.out.println("at " + asked + ": " + changed + " blocks changed, " + up + " things put up");

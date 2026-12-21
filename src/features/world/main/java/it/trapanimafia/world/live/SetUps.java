@@ -46,8 +46,27 @@ public final class SetUps {
 	 * @param x      about where it is
 	 * @param from   from which hour to which (the day ends at 24)
 	 * @param blocks its blocks in the world, asked for only when it goes up
+	 * @param others where else it may stand, in order, when its place is taken by a tree or a pole
 	 */
-	public record SetUp(String id, int x, int z, double from, double to, Supplier<Map<BlockPos, BlockState>> blocks) {
+	public record SetUp(String id, int x, int z, double from, double to, Supplier<Map<BlockPos, BlockState>> blocks, List<Supplier<Map<BlockPos, BlockState>>> others) {
+		public SetUp(String id, int x, int z, double from, double to, Supplier<Map<BlockPos, BlockState>> blocks) {
+			this(id, x, z, from, to, blocks, List.of());
+		}
+
+		/** Its blocks at the first of its places that is free, among those that can be looked at now; null where none is. */
+		public Map<BlockPos, BlockState> fitting(BlockGetter world, java.util.function.Predicate<Map<BlockPos, BlockState>> loaded) {
+			Map<BlockPos, BlockState> first = blocks.get();
+			if (!first.isEmpty() && fits(world, first)) {
+				return first;
+			}
+			for (Supplier<Map<BlockPos, BlockState>> other : others) {
+				Map<BlockPos, BlockState> there = other.get();
+				if (!there.isEmpty() && loaded.test(there) && fits(world, there)) {
+					return there;
+				}
+			}
+			return null;
+		}
 	}
 
 	/** Who has things to put up: those of a day. */
@@ -56,10 +75,19 @@ public final class SetUps {
 		List<SetUp> of(long day);
 	}
 
-	/** One block that was put there. */
-	private record Placed(long pos, BlockState state) {
-		static final Codec<Placed> CODEC = RecordCodecBuilder.create(i -> i.group(Codec.LONG.fieldOf("p").forGetter(Placed::pos), BlockState.CODEC.fieldOf("s").forGetter(Placed::state))
-				.apply(i, Placed::new));
+	/** One block that was put there; and, where the ground of a street was dug or laid again, what the ground was. */
+	private record Placed(long pos, BlockState state, java.util.Optional<BlockState> was) {
+		static final Codec<Placed> CODEC = RecordCodecBuilder.create(i -> i.group(Codec.LONG.fieldOf("p").forGetter(Placed::pos), BlockState.CODEC.fieldOf("s").forGetter(Placed::state),
+				BlockState.CODEC.optionalFieldOf("w").forGetter(Placed::was)).apply(i, Placed::new));
+
+		Placed(long pos, BlockState state) {
+			this(pos, state, java.util.Optional.empty());
+		}
+	}
+
+	/** Whether a block of a thing takes the place of the carriageway itself: a hole, asphalt laid again (phase 19 [UL-19]). */
+	private static boolean digs(BlockState there, BlockState state) {
+		return StradaBlock.low(there) && state.hasProperty(StradaBlock.ALTEZZA);
 	}
 
 	/** What is up: on which day, until when, with which blocks. */
@@ -208,7 +236,8 @@ public final class SetUps {
 				continue;
 			}
 			n++;
-			if (blocks.isEmpty() || !fits(city, blocks)) {
+			blocks = s.fitting(city, m -> loaded(city, m));
+			if (blocks == null) {
 				refused.add(s.id());
 				continue;
 			}
@@ -217,6 +246,12 @@ public final class SetUps {
 			}
 			List<Placed> placed = new ArrayList<>();
 			blocks.forEach((at, state) -> {
+				BlockState there = city.getBlockState(at);
+				if (digs(there, state)) {
+					city.setBlock(at, state, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+					placed.add(new Placed(at.asLong(), state, java.util.Optional.of(there)));
+					return;
+				}
 				BlockPos under = at.below();
 				BlockState ground = city.getBlockState(under);
 				if (StradaBlock.low(ground)) {
@@ -291,6 +326,10 @@ public final class SetUps {
 		int low = blocks.keySet().stream().mapToInt(BlockPos::getY).min().orElse(0), stands = 0, hangs = 0;
 		for (BlockPos at : blocks.keySet()) {
 			BlockState there = world.getBlockState(at);
+			if (digs(there, blocks.get(at))) {
+				stands++;
+				continue;
+			}
 			if (!there.canBeReplaced() || !there.getFluidState().isEmpty()) {
 				return false;
 			}
@@ -327,6 +366,10 @@ public final class SetUps {
 			BlockPos at = BlockPos.of(p.pos());
 			if (city.getChunkSource().getChunkNow(at.getX() >> 4, at.getZ() >> 4) == null) {
 				left.add(p);
+			} else if (p.was().isPresent()) {
+				if (city.getBlockState(at).is(p.state().getBlock())) {
+					city.setBlock(at, p.was().get(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+				}
 			} else if (StradaBlock.low(p.state())) {
 				if (city.getBlockState(at).is(p.state().getBlock())) {
 					city.setBlock(at, p.state(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);

@@ -128,6 +128,13 @@ final class Viabilita {
 		if (it.trapanimafia.core.DailyEvents.of(day) == it.trapanimafia.core.DailyEvents.Event.LAVORI) {
 			out.add(Math.min(1, out.size()), new CivicFeature.Riga("trapani_mafia.viabilita.cantiere", java.util.List.of()));
 		}
+		// half a street taken by the road works, the traffic in turns (phase 19 [UL-19])
+		for (it.trapanimafia.world.live.SensiAlternati.Sito s : it.trapanimafia.world.live.SensiAlternati.today(day)) {
+			long left = s.last() - day;
+			String why = "trapani_mafia.lavori." + s.lavoro().name().toLowerCase(java.util.Locale.ROOT);
+			out.add(Math.min(1, out.size()), left == 0 ? new CivicFeature.Riga("trapani_mafia.viabilita.alternato_oggi", java.util.List.of(s.tratto().name(), why))
+					: new CivicFeature.Riga("trapani_mafia.viabilita.alternato", java.util.List.of(s.tratto().name(), why, Long.toString(left + 1))));
+		}
 		// the road crew at a pothole or a lamp (phase 19 [UL-43])
 		if (SquadraStrade.street() != null) {
 			out.add(Math.min(1, out.size()), new CivicFeature.Riga("trapani_mafia.viabilita.squadra", java.util.List.of(SquadraStrade.street())));

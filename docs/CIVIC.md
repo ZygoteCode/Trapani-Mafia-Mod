@@ -225,7 +225,19 @@ Rispetto assoluto: nessuna battuta, nessun nome reale. `ServizioCimitero` (puro)
 
 `BucheStradali` (puro): ogni ciclo una via su quaranta si apre una buca, una su quattordici dopo le piogge, da novembre a marzo (`wet`, `has`). È sempre la stessa via, nello stesso giorno del ciclo (`opens`) e nello stesso punto della sua linea (`along`). Il rattoppo arriva tra due giorni e tre settimane dopo, o due giorni dopo la segnalazione (`patched`). `Buche`: entro 48 blocchi da un giocatore, nel suo giorno, l'asfalto della via si rompe un blocco e mezzo a destra del mezzo della via. Il blocco diventa `asfalto_buca`, un'altezza più basso della strada, con la texture rotta e il bordo sbriciolato (`gen_materiali_textures.pothole`). Chi ci passa sopra col mezzo sente il tonfo della ruota. A un vigile si può dire «C'è una buca in via …» (+1 di stima). Nel giorno del rattoppo la buca diventa `asfalto_rattoppo` all'altezza di prima.
 
-`Cantieri`: nei giorni dei lavori (il cantiere di via Fardella di `RoadWorks`, con la strada chiusa, le transenne, i coni, i cumuli e gli operai) si sente il martello pneumatico (`martello_pneumatico`, sintetizzato), solo negli orari del cantiere e per chi è vicino. L'app «Viabilità» lo dice. Limite: un solo cantiere alla volta, chiuso del tutto; il senso unico alternato con il semaforo mobile resta da fare. Prove: `BucheStradaliTest`. Anteprima: `tools/preview_buche.py`.
+`Cantieri`: nei giorni dei lavori (il cantiere di via Fardella di `RoadWorks`, con la strada chiusa, le transenne, i coni, i cumuli e gli operai) si sente il martello pneumatico (`martello_pneumatico`, sintetizzato), solo negli orari del cantiere e per chi è vicino. L'app «Viabilità» lo dice. È l'unico chiuso del tutto; gli altri prendono mezza via, qui sotto. Prove: `BucheStradaliTest`. Anteprima: `tools/preview_buche.py`.
+
+### Il senso unico alternato (v0.11.0, fase 19 [UL-19])
+
+`SensiAlternati` (world, puro) sceglie da quattro a sei cantieri a ciclo, da due a sei giorni l'uno, tutti dentro il ciclo, mai due aperti insieme a meno di 500 blocchi. I posti sono i 71 tratti della città dove ci stanno: vie vere a doppio senso, asfaltate, larghe almeno sei metri e mezzo, un tratto dritto e piano di 58 metri senza traverse, strisce, fermate e semafori, e senza case che entrano nella carreggiata. Mezza via resta chiusa per 18 metri, per cambiare un tubo dell'acqua, posare un cavo o rifare l'asfalto (l'ultimo giorno è quello dell'asfalto fresco).
+
+- **Il terreno cambia davvero.** `SetUps` ora può scavare la carreggiata: annota il blocco che c'era e lo rimette, anche dopo un riavvio. Un allestimento può avere più posti di riserva, se il primo è preso da un albero o da un palo.
+- **I semafori su carrello** seguono `lamp`: 16 secondi di verde per parte, 3 di giallo, 13 perché esca l'ultimo; mai verde per tutti e due. `TrafficLights.mustStop` ferma alla riga chi trova rosso, o verde con qualcuno che arriva ancora.
+- **Il traffico** passa sull'altra metà e torna sulla sua (`aside`, in `TrafficDirector` e `PathDriver`: auto, taxi, autobus), senza sorpassare lì in mezzo; nessuno parcheggia nel cantiere (`covers`).
+- **Il cantiere vivo** (`lavori/CantieriAperti`): tre muratori della città, mai quelli dei ponteggi; il mini-escavatore che scava e versa sul cumulo o il rullo che va avanti e indietro, clip di Blockbench (`gen_mezzi_lavori.py`); motore, cicalino, rullo sintetizzati.
+- **Il moviere** (`TurnoMoviere`): il più anziano spegne i semafori e dà la paletta; ci si mette a un capo, tasto destro per dare il cambio, giusto tra 8 e 35 secondi; dopo 45 suonano; tre ore del gioco, 6 euro l'ora e 20 centesimi a cambio giusto, un punto di stima. Mentre si lavora sulla via passano più auto (`TrafficDirector.favoured`).
+
+Prove: `SensiAlternatiTest`, `SensiAlternatiInCittaTest` (25 cantieri nella città generata: terreno 25 su 25, semafori e cartelli 50 su 50), `TurnoMoviereTest`. Anteprima: `tools/preview_lavori.py`. Limiti: di notte nel centro non si lavora ancora; il giocatore che passa col rosso non prende multe.
 
 ## Ponteggi, restauri e gru (v0.11.0, fase 19 [UL-38])
 

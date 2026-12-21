@@ -437,6 +437,7 @@ public final class CivicFeature implements ModInitializer {
 		ControlliPatente.register();
 		Cantieri.register();
 		it.trapanimafia.civic.edilizia.Ponteggi.register();
+		it.trapanimafia.civic.lavori.CantieriAperti.register();
 		SquadraStrade.register();
 		VigileUrbano.register();
 		PianoComune.register();

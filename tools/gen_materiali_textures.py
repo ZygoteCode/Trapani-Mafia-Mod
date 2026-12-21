@@ -852,6 +852,33 @@ def patch(img, rng):
             img.putpixel((x, y), shade(hexc("#3A3A3D"), 1 + rng.uniform(-0.09, 0.09)))
 
 
+def dug(img, rng):
+    """The bottom of a trench: damp brown earth, the stones in it, the marks of the bucket's teeth."""
+    for y in range(16):
+        for x in range(16):
+            f = (0.82 if x % 5 == 1 else 1.0) * (1 + rng.uniform(-0.11, 0.11))
+            img.putpixel((x, y), shade(hexc("#6B4F36"), f))
+    for _ in range(9):
+        x, y = rng.randrange(15), rng.randrange(15)
+        for dx, dy, f in ((0, 0, 1.1), (1, 0, 0.95), (0, 1, 0.8)):
+            img.putpixel((x + dx, y + dy), shade(hexc("#A39A88"), f))
+
+
+def milled(img, rng):
+    """The asphalt after the milling machine: grey, in fine furrows, the stones cut open."""
+    for y in range(16):
+        for x in range(16):
+            stone = rng.random() < 0.1
+            img.putpixel((x, y), shade(hexc("#A7A39A") if stone else hexc("#6E6C69"), (0.78 if y % 3 == 0 else 1.05) * (1 + rng.uniform(-0.07, 0.07))))
+
+
+def fresh(img, rng):
+    """The asphalt just laid: almost black, shining a little, rolled flat."""
+    for y in range(16):
+        for x in range(16):
+            img.putpixel((x, y), shade(hexc("#232327"), (1.35 if rng.random() < 0.06 else 1.0) * (1 + rng.uniform(-0.08, 0.08))))
+
+
 def pavimento_tattile():
     """The tactile paving at the kerb ramps of the crossings (phase 19 [UL-39]): yellow tiles of forty centimetres with the raised domes of the warning
     pattern, four by four on a block, each lit on its top and shadowed below, the joints of the tiles darker."""
@@ -1016,6 +1043,9 @@ if __name__ == "__main__":
     asphalt_with("asfalto_caditoia", gully, 1982)
     asphalt_with("asfalto_rattoppo", patch, 1983)
     asphalt_with("asfalto_buca", pothole, 1984)
+    asphalt_with("scavo", dug, 1985)
+    asphalt_with("asfalto_fresato", milled, 1986)
+    asphalt_with("asfalto_fresco", fresh, 1987)
     pavimento_tattile()
     lamiera_rossa()
     lamiera_verde()

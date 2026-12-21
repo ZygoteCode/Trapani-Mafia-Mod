@@ -445,6 +445,47 @@ def bitume_versato_1():
     return room(out + steam, 2.2, 0.05, 367)
 
 
+@sound("civic", group="escavatore")
+def escavatore_1():
+    """The mini excavator at work (phase 19 [UL-19]): the small diesel that labours when the bucket bites, the hiss of the hydraulics, the bucket that knocks."""
+    t = time(4.0)
+    load = 0.55 + 0.45 * np.clip(np.sin(2 * np.pi * (t - 0.4) / 4.0), 0, 1)
+    f = 31 + 5 * load
+    phase = 2 * np.pi * np.cumsum(f) / RATE
+    engine = (np.sin(phase) + 0.7 * np.sin(2 * phase + 0.4) + 0.5 * np.sign(np.sin(3 * phase)) * 0.4 + 0.3 * np.sin(5 * phase)) * 0.22 * load
+    rattle = band(noise(len(t), 401), 180, 1400) * (0.5 + 0.5 * np.sin(phase)) * 0.16 * load
+    hydraulics = band(noise(len(t), 402), 1600, 5200) * 0.07 * (np.sin(2 * np.pi * t / 1.7) > 0.2)
+    parts = [(0, engine + rattle + hydraulics)]
+    for k, (start, gain) in enumerate(((0.9, 0.5), (2.6, 0.7), (2.78, 0.35))):
+        n = int(RATE * 0.22)
+        s = np.arange(n) / RATE
+        parts.append((start, (np.sin(2 * np.pi * 340 * s) + 0.6 * np.sin(2 * np.pi * 905 * s) + band(noise(n, 410 + k), 300, 3500) * 1.2) * np.exp(-s * 26) * gain * 0.35))
+    return room(at(4.0, *parts), 4.0, 0.07, 403)
+
+
+@sound("civic", group="cicalino_retromarcia")
+def cicalino_retromarcia_1():
+    """The alarm of a machine that backs up: four beeps."""
+    parts = []
+    for k in range(4):
+        n = int(RATE * 0.32)
+        s = np.arange(n) / RATE
+        env = np.minimum(1, np.minimum(s, 0.32 - s) / 0.012)
+        parts.append((0.05 + 0.72 * k, (np.sin(2 * np.pi * 1240 * s) + 0.3 * np.sin(2 * np.pi * 2480 * s)) * env * 0.3))
+    return room(at(3.0, *parts), 3.0, 0.08, 404)
+
+
+@sound("civic", group="rullo_compressore")
+def rullo_compressore_1():
+    """The roller on the hot asphalt: the diesel, the drums that shake the ground, the grit under them."""
+    t = time(4.0)
+    phase = 2 * np.pi * 38 * t
+    engine = (np.sin(phase) + 0.6 * np.sin(2 * phase) + 0.3 * np.sin(4 * phase + 0.6)) * 0.2
+    shake = np.sin(2 * np.pi * 27 * t) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.5 * t)) * 0.3
+    grit = band(noise(len(t), 405), 700, 3800) * 0.1 * (0.6 + 0.4 * np.sin(2 * np.pi * 27 * t))
+    return room(engine + shake + grit, 4.0, 0.06, 406)
+
+
 @sound("civic", group="rullo_asfalto")
 def rullo_asfalto_1():
     """The hand roller on fresh asphalt (phase 19 [UL-43]): the low rumble of the drum going there and back, the axle that squeaks at each turn."""

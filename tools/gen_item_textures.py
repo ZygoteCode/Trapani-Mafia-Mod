@@ -888,6 +888,23 @@ def blocchetto_verbali():
     return s
 
 
+def paletta_moviere():
+    """The paddle of the flagman (phase 19 [UL-19]): the green disc with its white rim, the red of the other side peeping out, the wooden handle."""
+    s = Sprite(108)
+    for y in range(0, 12):
+        for x in range(0, 14):
+            d, e = math.hypot(x - 5.4, y - 5.4), math.hypot(x - 7.0, y - 5.4)
+            if d < 5.5:
+                s.px(x, y, (236, 236, 230) if d > 4.3 else mul((34, 150, 78), 1.1 if x + y < 10 else 0.94))
+            elif e < 5.5:
+                s.px(x, y, (190, 44, 36))
+    for k in range(6):
+        for w in range(2):
+            s.px(8 + k + w, 10 + k, (178, 132, 78) if w == 0 else (140, 98, 54))
+    s.outline((40, 44, 40))
+    return s
+
+
 def lampadina():
     """The bulb of a street lamp (phase 19 [UL-43]): the frosted globe with its shine, the brass screw below."""
     s = Sprite(105)
@@ -1036,7 +1053,7 @@ def cartolina_liberty():
 
 ITEMS = {
     "civic": {"guanti_lavoro": guanti_lavoro, "tanica_acqua": tanica_acqua, "secchio_bitume": secchio_bitume, "rullo_asfalto": rullo_asfalto, "lampadina": lampadina, "fischietto": fischietto,
-              "blocchetto_verbali": blocchetto_verbali},
+              "blocchetto_verbali": blocchetto_verbali, "paletta_moviere": paletta_moviere},
     "investigation": {"fotocamera": fotocamera, "foto": foto},
     "phone": {"telefono": telefono},
     "missions": {"pizzino": pizzino, "pacco": pacco},

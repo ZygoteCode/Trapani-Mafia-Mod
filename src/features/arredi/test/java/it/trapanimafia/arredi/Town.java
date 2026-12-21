@@ -77,11 +77,18 @@ final class Town implements BlockGetter {
 
 	/** Puts up what finds its room, as the game does. @return whether it did */
 	boolean raise(SetUps.SetUp s) {
-		Map<BlockPos, BlockState> blocks = s.blocks().get();
-		if (blocks.keySet().stream().anyMatch(p -> !has(p.getX(), p.getZ())) || !SetUps.fits(this, blocks)) {
+		java.util.function.Predicate<Map<BlockPos, BlockState>> built = m -> m.keySet().stream().allMatch(p -> has(p.getX(), p.getZ()));
+		Map<BlockPos, BlockState> blocks = built.test(s.blocks().get()) ? s.fitting(this, built) : null;
+		if (blocks == null) {
 			return false;
 		}
-		blocks.forEach((p, state) -> at(p).setBlockState(p, state, 0));
+		blocks.forEach((p, state) -> {
+			BlockPos under = p.below();
+			if (!it.trapanimafia.world.StradaBlock.low(getBlockState(p)) && it.trapanimafia.world.StradaBlock.low(getBlockState(under))) {
+				at(under).setBlockState(under, it.trapanimafia.world.StradaBlock.at(getBlockState(under), it.trapanimafia.world.StradaBlock.WHOLE), 0);
+			}
+			at(p).setBlockState(p, state, 0);
+		});
 		return true;
 	}
 }

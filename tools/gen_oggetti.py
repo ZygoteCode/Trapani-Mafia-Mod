@@ -331,6 +331,24 @@ def fischietto():
     return t
 
 
+@thing("dritto")
+def paletta_moviere():
+    """The paddle of the flagman (phase 19 [UL-19]): a disc green on one side and red on the other, both with a white rim, on a wooden handle."""
+    t = Thing("paletta_moviere", 3165, 64)
+    t.box("manico", (7.3, 0, 7.4), (1.4, 7, 1.2), plain("#B2844E"))
+    for k, (x, y, w, h) in enumerate(((3.6, 8.4, 8.8, 5.2), (5.4, 6.6, 5.2, 8.8), (4.4, 7.4, 7.2, 7.2))):
+        def face(side, i, j, iw, ih, x=x, y=y, w=w, h=h):
+            u, v = x + (i + 0.5) * w / iw - 8, y + h - (j + 0.5) * h / ih - 11
+            rim = math.hypot(u, v) > 3.6
+            if side == "front":
+                return hexc("#ECECE6") if rim else hexc("#22964E")
+            if side == "back":
+                return hexc("#ECECE6") if rim else hexc("#BE2C24")
+            return hexc("#D8D8D2")
+        t.box("disco_%d" % k, (x, y, 7.6 - 0.01 * k), (w, h, 0.8 + 0.02 * k), face)
+    return t
+
+
 @thing("piatto")
 def blocchetto_verbali():
     """The ticket book of the officers (phase 19 [UL-44]): the pad with the blue band, the printed lines, the pink carbon sheet, the pen on it."""

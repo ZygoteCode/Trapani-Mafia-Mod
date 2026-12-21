@@ -1,0 +1,468 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/lavori/semaforo_mobile.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/semaforo_mobile",
+    "particle": "trapani_mafia:block/arredi/semaforo_mobile"
+  },
+  "elements": [
+    {
+      "name": "cassa_batteria",
+      "from": [
+        3.4,
+        2.0,
+        4.0
+      ],
+      "to": [
+        12.6,
+        11.0,
+        13.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "coperchio",
+      "from": [
+        3.0,
+        11.0,
+        3.6
+      ],
+      "to": [
+        13.0,
+        12.0,
+        13.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            16,
+            0.5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            16,
+            0.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            16,
+            0.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            16,
+            0.5
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            16,
+            4.9
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            16,
+            4.9
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "ruota_sx",
+      "from": [
+        1.8,
+        0.0,
+        9.0
+      ],
+      "to": [
+        3.2,
+        5.0,
+        14.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            13,
+            8.7,
+            15.5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            13,
+            10.5,
+            15.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            13,
+            8.7,
+            15.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            13,
+            10.5,
+            15.5
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            13,
+            8.7,
+            15.5
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            13,
+            8.7,
+            15.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "ruota_dx",
+      "from": [
+        12.8,
+        0.0,
+        9.0
+      ],
+      "to": [
+        14.2,
+        5.0,
+        14.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            13,
+            8.7,
+            15.5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            13,
+            10.5,
+            15.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            13,
+            8.7,
+            15.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            13,
+            10.5,
+            15.5
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            13,
+            8.7,
+            15.5
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            13,
+            8.7,
+            15.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "piede",
+      "from": [
+        4.0,
+        0.0,
+        3.4
+      ],
+      "to": [
+        12.0,
+        0.8,
+        4.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            8,
+            12,
+            8.4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            8,
+            8.7,
+            8.4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            8,
+            12,
+            8.4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            8,
+            8.7,
+            8.4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            8,
+            12,
+            8.7
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "gamba",
+      "from": [
+        7.4,
+        0.8,
+        3.6
+      ],
+      "to": [
+        8.6,
+        2.6,
+        4.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            8,
+            8.6,
+            8.9
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            8,
+            8.6,
+            8.9
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            8,
+            8.6,
+            8.9
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            8,
+            8.6,
+            8.9
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "manico",
+      "from": [
+        5.0,
+        9.0,
+        13.0
+      ],
+      "to": [
+        11.0,
+        10.0,
+        15.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            8,
+            11,
+            8.5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            8,
+            9.3,
+            8.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            8,
+            11,
+            8.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            8,
+            9.3,
+            8.5
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            8,
+            11,
+            9.3
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            8,
+            11,
+            9.3
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

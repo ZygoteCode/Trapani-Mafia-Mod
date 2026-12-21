@@ -5,6 +5,7 @@ import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.signals.SignalPlan;
 import it.trapanimafia.world.signals.SignalPlan.Lamp;
 import it.trapanimafia.world.signals.SignalPlan.Signal;
+import it.trapanimafia.world.live.SensiAlternati;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -68,11 +69,36 @@ public final class TrafficLights {
 
 	/** Whether a driver at (x, z) heading (fx, fz) has a red or amber light just ahead on its own axis, or an officer who says to wait. */
 	public static boolean mustStop(ServerLevel level, double x, double z, double fx, double fz) {
-		if (it.trapanimafia.personaggi.vita.Vigili.stops(level, x, z, fx, fz)) {
+		if (it.trapanimafia.personaggi.vita.Vigili.stops(level, x, z, fx, fz) || alternate(level, x, z, fx, fz)) {
 			return true;
 		}
 		List<Signal> near = near(x, z);
 		return !near.isEmpty() && SignalPlan.mustStop(near, x, z, fx, fz, level.getGameTime() / 20);
+	}
+
+	/**
+	 * The lights on wheels of the road works that take half a street (phase 19 [UL-19]): red, or green with somebody who comes the other way still in the
+	 * narrow part.
+	 */
+	private static boolean alternate(ServerLevel level, double x, double z, double fx, double fz) {
+		long day = it.trapanimafia.core.CityCalendar.day(level.getOverworldClockTime());
+		SensiAlternati.Sito s = SensiAlternati.atLine(day, x, z, fx, fz);
+		if (s == null) {
+			return false;
+		}
+		int way = s.way(fx, fz);
+		if (SensiAlternati.lamp(s, way, level.getGameTime() / 20) != SensiAlternati.Luce.VERDE) {
+			return true;
+		}
+		double[] middle = s.point(SensiAlternati.CLOSED / 2, 0);
+		double reach = SensiAlternati.CLOSED / 2 + SensiAlternati.LINE;
+		for (VehicleEntity v : level.getEntitiesOfClass(VehicleEntity.class, new net.minecraft.world.phys.AABB(middle[0] - reach, level.getMinY(), middle[1] - reach, middle[0] + reach, level.getMaxY(), middle[1] + reach), v -> !v.isParked())) {
+			double yaw = Math.toRadians(v.getYRot());
+			if (s.way(-Math.sin(yaw), Math.cos(yaw)) == -way && SensiAlternati.inside(day, v.getX(), v.getZ()) == s) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/** Once a second: the lamps of the lights near players follow the phases. */
