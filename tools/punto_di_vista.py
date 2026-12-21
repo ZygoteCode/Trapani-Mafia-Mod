@@ -3,7 +3,7 @@
 Where to stand to take a picture of a place CityPreviewTest wrote: of the free spots at eye level under the open sky, the ones that see most of the figures of a list,
 near enough and not one behind the other, with a long view and no wall in the face. Prints the arguments of tools/preview_strada.py.
 
-    python -P -E tools/punto_di_vista.py salemi build/anteprime-gente/salemi-figure.json [how many]
+    python -P -E tools/punto_di_vista.py salemi build/anteprime-gente/salemi-figure.json [how many [how far one sees them, 34 blocks for people]]
     python -P -E tools/punto_di_vista.py salemi - [how many]               without figures: the longest and fullest views
 """
 import json
@@ -25,6 +25,7 @@ def main(argv):
         print(__doc__)
         return
     name, listed, many = argv[0], argv[1], int(argv[2]) if len(argv) > 2 else 4
+    far = float(argv[3]) if len(argv) > 3 else 34
     place = preview_gente.Posto(name)
     clear = place.free[place.blocks]
     height, deep, wide = clear.shape
@@ -45,15 +46,17 @@ def main(argv):
     for gx in range(place.x + 4, place.x + wide - 4, STEP):
         for gz in range(place.z + 4, place.z + deep - 4, STEP):
             x, z = gx + 0.5, gz + 0.5
-            if people and min(math.hypot(p[0] - x, p[2] - z) for p in people) > 26:
+            if people and min(math.hypot(p[0] - x, p[2] - z) for p in people) > far * 0.77:
                 continue
             y = place.ground(x, z)
             if y is None:
                 continue
             y += EYE
+            if int(y) - place.y >= height:
+                continue
             views = [(p, math.degrees(math.atan2(-(p[0] - x), p[2] - z)), math.hypot(p[0] - x, p[2] - z)) for p in people]
-            views = [(a, d) for p, a, d in views if d < 34 and (d >= 3.2 or -1) and seen(x, y, z, p[0], p[1] + 1.4, p[2])]
-            if any(d < 2.4 for _, d in views):
+            views = [(a, d) for p, a, d in views if d < far and seen(x, y, z, p[0], p[1] + 1.4, p[2])]
+            if any(d < far * 0.07 for _, d in views):
                 continue
             for yaw in range(0, 360, 15):
                 inside = sorted(((a - yaw + 180) % 360 - 180, d) for a, d in views if abs((a - yaw + 180) % 360 - 180) < HALF)
@@ -62,7 +65,7 @@ def main(argv):
                 # nearer people count more; two on the same line count as one
                 score, last = 0.0, -999
                 for a, d in inside:
-                    score += (1.0 if a - last > 2.2 else 0.25) * (1.6 if d < 9 else 1.0 if d < 18 else 0.5)
+                    score += (1.0 if a - last > 2.2 else 0.25) * (1.6 if d < far * 0.27 else 1.0 if d < far * 0.55 else 0.5)
                     last = a
                 rad = math.radians(yaw)
                 reach = []

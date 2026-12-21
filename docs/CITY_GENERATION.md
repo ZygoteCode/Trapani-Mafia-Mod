@@ -249,6 +249,8 @@ Fuori dalla regione della città il generatore lavora sui **riquadri**: `CityRep
 - **Gli stili [PV-4]** (`Stili`, `comuni/stili.json`): ventuno stili con i muri vecchi e nuovi, lo zoccolo, quante case basse hanno i coppi; a Pantelleria i dammusi di pietra lavica con la volta bianca. Scelte di gioco, da controllare sulle foto.
 - **Le chiese senza un disegno proprio** (`Prospetto`): portale di pietra con la cornice, paraste, marcapiano, finestra tonda, frontone con la croce; sulle più grandi il campanile con gli archi, la campana e la cupoletta di coppi o di maiolica.
 - **Quello che sta nei campi** (`monument/Campestre`): pale eoliche di 62 blocchi al mozzo, tralicci, pali, pozzi, abbeveratoi, croci, dove li ha la carta.
+- **I porti minori [PV-37]** (`Porti`, `provincia/porti.json`): dentro il raggio di un porto il suolo entro dieci blocchi dall'acqua è banchina, poi asfalto; cordolo, bitte, copertoni, reti con le stesse regole del porto di Trapani (`HarbourWorks.harbour` vale per tutti). Gli ormeggi seguono la linea della costa (la direzione viene dai dieci blocchi di riva da una parte e dall'altra): prima i pescherecci, poi i gozzi, mai uno sull'altro né dove attraccano gli aliscafi. Sotto i pescherecci c'è `ponte_nave`, un blocco che non si vede e su cui si cammina.
+- **Foci e porti canale** (`importer/Foci`): l'acqua di un fiume che tocca il mare ed è alla sua quota (fino a 2,4 m) diventa mare; così il porto canale di Mazara è mare dentro la città.
 - **Le porte dei paesi [PV-3]** (`StreetThings.gates`): dove una strada esce dai campi ed entra tra le case, il cartello col nome e gli abitanti e, poco dopo, il limite di 50.
 
 ## Strumenti di controllo

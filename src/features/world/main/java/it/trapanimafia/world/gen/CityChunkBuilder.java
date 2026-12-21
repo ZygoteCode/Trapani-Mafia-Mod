@@ -463,7 +463,7 @@ public final class CityChunkBuilder {
 		}
 		AreaKind ak = area[i] >= 0 ? data.areas().get(area[i]).kind() : null;
 		boolean plain = ak == null || ak == AreaKind.RESIDENTIAL;
-		if (plain && (lived.town(x, z) || nearBuilding[i] || it.trapanimafia.world.Beaches.sand(data, x, z))) {
+		if (plain && (lived.town(x, z) || nearBuilding[i] || it.trapanimafia.world.Beaches.sand(data, x, z) || quayside(x, z) != null)) {
 			return 0;
 		}
 		if (!plain && !ak.grove() && ak != AreaKind.FARMLAND && ak != AreaKind.MEADOW && ak != AreaKind.GRASS && ak != AreaKind.SCRUB && ak != AreaKind.FOREST && ak != AreaKind.WETLAND && ak != AreaKind.SOLAR
@@ -471,6 +471,11 @@ public final class CityChunkBuilder {
 			return 0;
 		}
 		return country.use(x, z, ak, steep(i), lived.hamlet(x, z)).ordinal() + 1;
+	}
+
+	/** The paving by the water in a small port of the province (phase 20 [PV-37]): the slabs of the quay, the asphalt behind them; null elsewhere. */
+	private Piazzali.Ground quayside(int x, int z) {
+		return country == null || !HarbourWorks.harbour(x, z) || it.trapanimafia.world.Beaches.sand(data, x, z) ? null : Piazzali.quayside(data, x, z);
 	}
 
 	/** Whether the ground round a column climbs two blocks in two. */
@@ -823,6 +828,14 @@ public final class CityChunkBuilder {
 		fill(x, z, minY + 1, bed - 1, STONE);
 		fill(x, z, bed + 1, SEA, WATER);
 		seaFloor(x, z, bed);
+		deck(x, z);
+	}
+
+	/** What one walks on aboard the trawlers of the small ports of the province (Porti). */
+	private void deck(int x, int z) {
+		if (country != null && Porti.ponte(data, index, x, z)) {
+			set(x, SEA + 1, z, it.trapanimafia.world.Colture.PONTE_NAVE.defaultBlockState());
+		}
 	}
 
 	/** The bottom of the sea in column (x, z), and what grows on it (SeaBed). */
@@ -1185,6 +1198,9 @@ public final class CityChunkBuilder {
 		fill(x, z, bed + 1, SEA, WATER);
 		seaFloor(x, z, bed);
 		HarbourWorks harbour = HarbourWorks.of(data);
+		if (b < 0) {
+			deck(x, z);
+		}
 		if (b < 0 && (harbour.floor(x, z) > 0 || harbour.pile(x, z) || rd != null && rd.kind() == RoadKind.PIER)) {
 			pier(x, z, rd, harbour, bed);
 			return;
@@ -1330,6 +1346,12 @@ public final class CityChunkBuilder {
 				return h < 55 ? GRAVEL : h < 80 ? COARSE : Blocks.CLAY.defaultBlockState();
 			}
 			return country.ground(x, z, USES[use[i] - 1], fieldOf(i));
+		}
+		if (country != null && rd == null && building[i] < 0 && land[i] && (ak == null || ak == AreaKind.RESIDENTIAL || ak == AreaKind.HARBOUR || ak == AreaKind.INDUSTRIAL)) {
+			Piazzali.Ground quay = quayside(x, z);
+			if (quay != null && (quay == Piazzali.Ground.QUAY || !town(x, z) && !nearBuilding[i])) {
+				return quay == Piazzali.Ground.QUAY ? it.trapanimafia.world.Materiali.LASTRE_BANCHINA.defaultBlockState() : asfalto;
+			}
 		}
 		boolean erice = erice(i);
 		if (rd != null && rd.kind().carriesCars() && onFoot[i] >= 0) {

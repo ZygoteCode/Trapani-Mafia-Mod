@@ -129,6 +129,29 @@ public final class Corriere {
 		return out;
 	}
 
+	/** The runs of a day between two places of the same line, Trapani among them, the first to leave first; from town to town the fare goes by the kilometres between them. */
+	public static List<Corsa> tra(String da, String a, long day) {
+		if (da.equals("trapani") || a.equals("trapani")) {
+			return da.equals(a) ? List.of() : da.equals("trapani") ? andata(a, day) : ritorno(da, day);
+		}
+		List<Corsa> out = new ArrayList<>();
+		for (Linea l : ALL) {
+			Tappa from = l.tappa(da), to = l.tappa(a);
+			if (from == null || to == null || from == to) {
+				continue;
+			}
+			boolean outward = to.minuti() > from.minuti();
+			int minutes = Math.abs(to.minuti() - from.minuti()), km = Math.abs(to.km() - from.km());
+			Tappa stop = new Tappa(a, minutes, km, Math.max(130, Math.round((130 + km * 8.5f) / 10) * 10));
+			for (int leaves : l.partenze(day)) {
+				int at = outward ? leaves + from.minuti() : leaves + l.giro() - from.minuti();
+				out.add(new Corsa(l, stop, at, at + minutes));
+			}
+		}
+		out.sort(Comparator.comparingInt(Corsa::parte));
+		return out;
+	}
+
 	/** «7:05» from minutes. */
 	public static String ora(int minutes) {
 		int m = Math.floorMod(minutes, 24 * 60);

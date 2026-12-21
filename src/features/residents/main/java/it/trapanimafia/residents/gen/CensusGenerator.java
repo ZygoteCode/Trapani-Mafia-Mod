@@ -317,6 +317,11 @@ public final class CensusGenerator {
 		long money = job.monthlyIncomeCents() * (1 + rng.nextInt(8)) + rng.nextInt(50_000);
 		Place bar = PlaceBook.nearAmong(places.bars, flat.doorX(), flat.doorZ(), 3, rng.nextInt(3));
 		Place stroll = PlaceBook.nearAmong(places.strollSpots, flat.doorX(), flat.doorZ(), 12, rng.nextInt(12));
+		int[] heart = where.heart(flat.doorX(), flat.doorZ());
+		if (heart != null && Math.hypot(heart[0] - flat.doorX(), heart[1] - flat.doorZ()) < 1_600 && rng.nextInt(100) < 64) {
+			// a town has one corso, and one goes there also from the other end
+			stroll = PlaceBook.nearAmong(places.strollSpots, heart[0], heart[1], 26, rng.nextInt(26));
+		}
 		Place church = PlaceBook.nearest(places.churches, flat.doorX(), flat.doorZ());
 		Resident.Habits habits = new Resident.Habits(
 				bar == null ? flat.doorX() : bar.x(), bar == null ? flat.doorZ() : bar.z(),

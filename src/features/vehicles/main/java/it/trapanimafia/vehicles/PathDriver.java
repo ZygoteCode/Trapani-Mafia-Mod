@@ -52,6 +52,12 @@ public final class PathDriver {
 		next = 1;
 	}
 
+	/** Keeps to a lane so far from the middle of the street, for the narrow streets of the towns; the usual one is 1.6. */
+	public void lane(double offset) {
+		keep = offset;
+		lane = offset;
+	}
+
 	/** Whether the path is over. */
 	public boolean done() {
 		return next >= path.size();

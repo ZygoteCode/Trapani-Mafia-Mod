@@ -72,12 +72,13 @@ final class EgadiAutotest {
 			ctx.mc.gui.screen().onClose();
 			return true;
 		});
-		steps.add(ClientAutotest.waitTicks(40));
+		steps.add(ClientAutotest.waitTicks(200));
 		steps.add(ctx -> {
+			ctx.screenshot("165b-favignana-dal-molo");
 			ctx.onServer(s -> {
 				ServerPlayer p = player(s);
 				boolean card = p.getInventory().contains(new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(it.trapanimafia.core.TrapaniIds.id("cartolina_favignana"))));
-				ctx.check(!p.isPassenger() && Math.abs(p.getX() + 91.5) < 3 && card, "back on the quay of Trapani with the postcard of Favignana");
+				ctx.check(!p.isPassenger() && Math.hypot(p.getX() + 16780, p.getZ() - 9028) < 40 && card, "on the quay of Favignana, for real, with its postcard");
 			});
 			return true;
 		});

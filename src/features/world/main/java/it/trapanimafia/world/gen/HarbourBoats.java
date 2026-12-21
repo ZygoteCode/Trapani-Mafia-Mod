@@ -87,6 +87,14 @@ public final class HarbourBoats {
 				}
 			}
 		}
+		// along the quays of the small ports of the province (phase 20 [PV-37])
+		if (Porti.at(x0 + 8, z0 + 8) != null || Porti.at(x0, z0) != null || Porti.at(x0 + 15, z0 + 15) != null) {
+			for (Porti.Ormeggio o : Porti.barche(data, index).gozzi()) {
+				if (o.x() >= x0 && o.x() < x0 + 16 && o.z() >= z0 && o.z() < z0 + 16) {
+					out.add(new double[]{o.x(), o.z(), o.yaw()});
+				}
+			}
+		}
 		return out;
 	}
 
@@ -106,12 +114,12 @@ public final class HarbourBoats {
 
 	/** Adds the boats of the region's centre chunk. */
 	static void spawn(WorldGenRegion region) {
-		CityRepository.Loaded city = CityRepository.get();
+		ChunkPos c = region.getCenter();
+		int x0 = c.getMinBlockX(), z0 = c.getMinBlockZ();
+		CityRepository.Loaded city = CityRepository.at(x0, z0);
 		if (city == null) {
 			return;
 		}
-		ChunkPos c = region.getCenter();
-		int x0 = c.getMinBlockX(), z0 = c.getMinBlockZ();
 		int i = 0;
 		for (double[] s : spots(city.data(), city.index(), x0, z0)) {
 			BlockPos water = BlockPos.containing(s[0], TrapaniGrid.SEA_SURFACE_Y, s[1]);

@@ -124,8 +124,43 @@ public record Palina(String stop, List<Corsa> lines, String table, String note, 
 		return best < 0 ? "—" : clock(best);
 	}
 
+	/** The panel of a stop of the coaches in a town of the province (phase 20 [PV-6]): the next runs towards Trapani and away from it. Pure. */
+	static Palina coaches(it.trapanimafia.core.provincia.Fermate.Fermata f, long day, double hour, boolean strike) {
+		List<Corsa> lines = new ArrayList<>();
+		int now = (int) Math.floor(hour * 60), first = -1;
+		for (it.trapanimafia.core.provincia.Corriere.Linea l : it.trapanimafia.core.provincia.Corriere.all()) {
+			var here = l.tappa(f.comune());
+			if (here == null || strike) {
+				continue;
+			}
+			boolean ends = l.tappe().getLast() == here;
+			for (boolean home : new boolean[] {true, false}) {
+				if (!home && ends) {
+					continue;
+				}
+				List<Integer> due = new ArrayList<>();
+				for (int leaves : l.partenze(day)) {
+					due.add(home ? leaves + l.giro() - here.minuti() : leaves + here.minuti());
+				}
+				first = due.isEmpty() ? first : first < 0 ? due.getFirst() : Math.min(first, due.getFirst());
+				due.removeIf(t -> t < now);
+				if (!due.isEmpty()) {
+					lines.add(new Corsa(l.codice(), home ? "Trapani" : l.capolinea(), due.getFirst() - now, false, due.stream().skip(1).limit(MORE).map(Palina::clock).toList()));
+				}
+			}
+		}
+		lines.sort(Comparator.comparingInt(Corsa::minutes));
+		return new Palina(f.nome(), List.copyOf(lines.subList(0, Math.min(ROWS, lines.size()))), Linee.table(day), strike ? "sciopero" : lines.isEmpty() ? "notte" : "indicativi", lines.isEmpty() ? first < 0 ? "—" : clock(first) : "");
+	}
+
 	private static boolean read(ServerPlayer p, ServerLevel level, BlockPos pos, BlockState state) {
-		CityRepository.Loaded city = CityRepository.get();
+		var coach = it.trapanimafia.core.provincia.Fermate.near(pos.getX() + 0.5, pos.getZ() + 0.5, 9);
+		if (coach != null && coach.mezzo() == it.trapanimafia.core.provincia.Fermate.Mezzo.CORRIERA) {
+			long now = level.getOverworldClockTime();
+			ServerPlayNetworking.send(p, coaches(coach, CityCalendar.day(now), CityCalendar.hour(now), Linee.sciopero(CityCalendar.day(now))));
+			return true;
+		}
+		CityRepository.Loaded city = CityRepository.at(pos.getX(), pos.getZ());
 		BusStops.Stop stop = city == null ? null : BusStops.of(city.data(), city.index()).stream().filter(s -> Math.hypot(s.signX() - pos.getX(), s.signZ() - pos.getZ()) < 3).findFirst().orElse(null);
 		if (stop == null) {
 			Usi.tell(p, "stop.nobody");

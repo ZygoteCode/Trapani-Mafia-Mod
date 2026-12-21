@@ -367,7 +367,9 @@ Ogni comune della provincia come luogo da abitare: area generata, stile urbano, 
 ✅ La ferrovia via Milo chiusa, con l'autobus sostitutivo S1 che ritarda e a volte salta, i lavori con gli intoppi e la riapertura con la festa dopo i cicli scelti nella configurazione [PV-8]. Resta il treno che si vede sul binario di Milo a linea riaperta.
 ✅ Sei collegamenti di mare che restano in porto col vento e le scorte delle isole [PV-9; parte di PV-36]; agenda e orari della provincia sul telefono [PV-39].
 ✅ La strada vera tra due paesi [PV-38]: si va da Trapani a ogni comune sulle strade di OpenStreetMap, senza stacchi.
-⏳ Porti minori con barche e reti [PV-37]; il navigatore da un paese all'altro.
+✅ **Si arriva davvero nei paesi** [PV-6, PV-8, PV-9] (v0.11.0: corriere, treni, aliscafi e traghetto portano alla fermata vera di ogni comune e delle isole, e da lì si torna o si va avanti; la corriera si vede entrare in paese all'ora dell'orario, si ferma al suo palo e riparte; biglietto dall'app o a bordo, l'attesa che si può saltare da soli, la pagina e la cartolina del paese da leggere in viaggio; quattro cartoline nuove).
+✅ **Porti minori** [PV-37] (v0.11.0: sedici porti con banchine, bitte, reti, gozzi e i pescherecci d'altura fatti in Blockbench su cui si sale; il porto canale di Mazara aperto al mare come nella realtà).
+⏳ Il navigatore da un paese all'altro; auto, trattori e greggi sulle strade della provincia.
 ✅ Bollettino della viabilità provinciale: 256 tratti con il loro nome, allagamenti, frane, cedimenti e lavori sulla rete vera, le date che slittano, i minuti in più per ogni paese [PV-7].
 
 **Vita civica inventata**

@@ -27,6 +27,11 @@ public interface Luogo {
 
 	Vita life(int x, int z);
 
+	/** The middle of the town a place is in, {x, z}, where its people go of an evening; null where every quarter has its own. */
+	default int[] heart(int x, int z) {
+		return null;
+	}
+
 	/** The comune of Trapani, quarter by quarter. */
 	Luogo TRAPANI = new Luogo() {
 		@Override

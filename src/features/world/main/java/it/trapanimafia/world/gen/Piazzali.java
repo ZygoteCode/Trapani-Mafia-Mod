@@ -61,9 +61,9 @@ public final class Piazzali {
 		}
 		if (HarbourWorks.harbour(x, z)) {
 			if (water(data, x, z, SLABS)) {
-				return x < BOATYARDS ? Ground.QUAY : Ground.YARD;
+				return x < BOATYARDS || !HarbourWorks.trapani(x, z) ? Ground.QUAY : Ground.YARD;
 			}
-			if (water(data, x, z, 48) || z >= DOCKS) {
+			if (water(data, x, z, 48) || z >= DOCKS && HarbourWorks.trapani(x, z)) {
 				return Ground.ASPHALT;
 			}
 		}
@@ -71,6 +71,11 @@ public final class Piazzali {
 			return x < -880 ? Ground.ASPHALT : Ground.PAVING; // out there the barracks and the yards of the port
 		}
 		return house(data, near, x, z, YARD) <= YARD ? Ground.YARD : Ground.EARTH;
+	}
+
+	/** By the water of a small port of the province: the slabs of the quay, the asphalt of what is behind it, null farther from the water. */
+	static Ground quayside(CityData data, int x, int z) {
+		return water(data, x, z, SLABS) ? Ground.QUAY : water(data, x, z, 36) ? Ground.ASPHALT : null;
 	}
 
 	/** The old town, from the barracks on the point to Via XXX Gennaio and Piazza Vittorio Veneto, between the two seas; to the south it goes as far as the bastion. */

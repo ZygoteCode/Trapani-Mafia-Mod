@@ -74,8 +74,14 @@ public final class BusStops {
 	public static List<Stop> plan(CityData data, CityIndex index) {
 		List<Stop> out = new ArrayList<>();
 		add(out, data, index, Linee.TERMINAL_X, Linee.TERMINAL_Z); // the board of the departures
+		// the stops of the coaches in the towns of the province (phase 20 [PV-6])
+		List<it.trapanimafia.core.provincia.Fermate.Fermata> coaches = it.trapanimafia.core.provincia.Fermate.all().stream()
+				.filter(f -> f.mezzo() == it.trapanimafia.core.provincia.Fermate.Mezzo.CORRIERA && data.inRegion(f.x(), f.z())).toList();
+		for (var f : coaches) {
+			add(out, data, index, f.x(), f.z());
+		}
 		for (Poi p : data.pois()) {
-			if (p.kind() != PoiKind.BUS_STOP) {
+			if (p.kind() != PoiKind.BUS_STOP || coaches.stream().anyMatch(f -> Math.hypot(f.x() - p.blockX(), f.z() - p.blockZ()) < 16)) {
 				continue;
 			}
 			int x = p.blockX(), z = p.blockZ();
@@ -137,6 +143,10 @@ public final class BusStops {
 			if (l.stops.stream().anyMatch(f -> Math.hypot(f.x() - x, f.z() - z) < SERVED_WITHIN)) {
 				labels.add(l.label);
 			}
+		}
+		var coach = it.trapanimafia.core.provincia.Fermate.near(x + 0.5, z + 0.5, 4);
+		if (coach != null) {
+			labels.addAll(coach.giri().keySet());
 		}
 		return List.copyOf(labels);
 	}

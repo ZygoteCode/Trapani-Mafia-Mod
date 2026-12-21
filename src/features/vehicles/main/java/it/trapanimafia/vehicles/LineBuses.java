@@ -302,10 +302,20 @@ public final class LineBuses {
 		return b == null || b.line == null ? null : b.line.label();
 	}
 
+	/** Who gets on a coach that is not one of these, in the towns of the province (phase 20): what happens then. */
+	public static volatile java.util.function.BiConsumer<VehicleEntity, ServerPlayer> elsewhere = (coach, player) -> {
+	};
+
+	/** The colour of a coach by the code of its line: of the towns, or in place of a train. */
+	public static int livery(String line) {
+		return line.startsWith("S") ? INSTEAD : TOWNS;
+	}
+
 	/** Somebody has got on: which line it is, where it goes, the next stop. */
 	void aboard(VehicleEntity e, ServerPlayer p) {
 		Bus b = buses.get(e.getUUID());
 		if (b == null) {
+			elsewhere.accept(e, p);
 			return;
 		}
 		long clock = p.level().getOverworldClockTime();

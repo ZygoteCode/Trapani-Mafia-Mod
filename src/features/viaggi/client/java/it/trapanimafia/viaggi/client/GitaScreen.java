@@ -21,12 +21,15 @@ public final class GitaScreen extends Screen {
 	private static final int W = 356, H = 214, PAPER = 0xFFF6F3EA, INK = 0xFF263040, SEA = 0xFF1E5AA0, DIM = 0xFF6A7480;
 
 	private String island;
+	/** Where one gets off when the page is closed; empty for the feasts, from which one comes home. */
+	private final String verso;
 	private int left, top;
 	private boolean sent;
 
-	public GitaScreen(String island) {
+	public GitaScreen(String island, String verso) {
 		super(Component.translatable("trapani_mafia.egadi.titolo"));
 		this.island = island;
+		this.verso = verso;
 	}
 
 	@Override
@@ -62,7 +65,7 @@ public final class GitaScreen extends Screen {
 			ClientPlayNetworking.send(new it.trapanimafia.viaggi.Feste.Gara());
 			super.onClose();
 		} else if (k < 3) {
-			if (Gite.ISLANDS.contains(island)) {
+			if (choice()) {
 				island = Gite.ISLANDS.get(k);
 			}
 		} else {
@@ -71,7 +74,12 @@ public final class GitaScreen extends Screen {
 		return true;
 	}
 
-	/** Closing the screen is coming back: from the island one is on. */
+	/** Whether one still chooses the island: aboard the hydrofoil that has left the harbour. */
+	private boolean choice() {
+		return Gite.ISLANDS.contains(island) && Gite.ISLANDS.contains(verso) && Minecraft.getInstance().player != null && Minecraft.getInstance().player.isPassenger();
+	}
+
+	/** Closing the screen is getting off: on the island one has chosen, in the town the run goes to. */
 	@Override
 	public void onClose() {
 		if (!sent && ClientPlayNetworking.canSend(Gite.Ritorno.TYPE)) {
@@ -113,14 +121,18 @@ public final class GitaScreen extends Screen {
 			g.fill(left + 10, top + 170, left + 160, top + 202, over == 4 ? 0xFFD07A2C : 0xFFB8601E);
 			g.centeredText(font, Component.translatable("trapani_mafia.feste.iscriviti"), left + 85, top + 182, 0xFFFFFFFF);
 		}
-		for (int k = 0; k < (Gite.ISLANDS.contains(island) ? 3 : 0); k++) {
+		for (int k = 0; k < (choice() ? 3 : 0); k++) {
 			int x = left + 10 + k * 68, yy = top + 170;
 			boolean on = Gite.ISLANDS.get(k).equals(island);
 			g.fill(x, yy, x + 64, yy + 18, on ? SEA : k == over ? 0xFFB8C8DC : 0xFFDCE2EA);
 			g.centeredText(font, Component.translatable("trapani_mafia.egadi.isola." + Gite.ISLANDS.get(k)), x + 32, yy + 5, on ? 0xFFFFFFFF : INK);
 		}
 		g.fill(left + W - 120, top + 170, left + W - 10, top + 202, over == 3 ? 0xFF2C70BC : SEA);
-		g.centeredText(font, Component.translatable("trapani_mafia.egadi.torna"), left + W - 65, top + 182, 0xFFFFFFFF);
+		g.centeredText(font, Component.translatable(verso.isEmpty() ? "trapani_mafia.egadi.torna" : "trapani_mafia.provincia.scendi"), left + W - 65, verso.isEmpty() ? top + 182 : top + 177, 0xFFFFFFFF);
+		if (!verso.isEmpty()) {
+			String where = it.trapanimafia.viaggi.Rotte.nome(choice() ? island : verso);
+			g.centeredText(font, where.length() > 18 ? where.substring(0, 17) + "." : where, left + W - 65, top + 188, 0xFFCFE0F4);
+		}
 		super.extractRenderState(g);
 	}
 

@@ -118,7 +118,7 @@ public final class FishingFleet {
 		Set<UUID> seen = new HashSet<>();
 		for (ServerPlayer p : city.players()) {
 			for (AbstractBoat b : city.getEntitiesOfClass(AbstractBoat.class, p.getBoundingBox().inflate(120),
-					b -> b.getPassengers().isEmpty() && !b.entityTags().contains(TAG) && !trips.containsKey(b.getUUID()))) {
+					b -> it.trapanimafia.world.gen.HarbourWorks.trapani(b.getBlockX(), b.getBlockZ()) && b.getPassengers().isEmpty() && !b.entityTags().contains(TAG) && !trips.containsKey(b.getUUID()))) {
 				if (seen.add(b.getUUID())) {
 					moored.add(b);
 				}

@@ -56,6 +56,9 @@ public final class ViaggiFeature implements ModInitializer {
 			TrapaniItems.register("cartolina_" + island, Item::new, new Item.Properties().stacksTo(16));
 		}
 		TrapaniItems.register("cartolina_" + Gite.MARSALA, Item::new, new Item.Properties().stacksTo(16));
+		for (String near : java.util.List.of("erice", "valderice", "paceco", "misiliscemi")) {
+			TrapaniItems.register("cartolina_" + near, Item::new, new Item.Properties().stacksTo(16));
+		}
 		for (String feast : Feste.PLACES) {
 			TrapaniItems.register("cartolina_" + feast, Item::new, new Item.Properties().stacksTo(16));
 		}
@@ -66,6 +69,7 @@ public final class ViaggiFeature implements ModInitializer {
 		}
 		Biglietteria.register();
 		Gite.register();
+		CorriereInPaese.register();
 		// the newspaper of the town knows when the cableway does not run, and when it opens again
 		it.trapanimafia.phone.NewsDesk.addSpecial(day -> {
 			Funivia.Stato shut = Funivia.shut(day);

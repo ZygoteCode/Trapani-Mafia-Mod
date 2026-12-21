@@ -118,6 +118,13 @@ public final class Paesani {
 				Comuni.Profilo known = town == null ? Comuni.of("misiliscemi") : town;
 				return LIVES.computeIfAbsent(known.id(), k -> Paesani.life(known));
 			}
+
+			@Override
+			public int[] heart(int x, int z) {
+				Comuni.Profilo town = Comuni.at(x, z);
+				var middle = town == null ? null : it.trapanimafia.core.provincia.Mappa.get().confini(town.istat());
+				return middle == null ? null : new int[] {middle.x(), middle.z()};
+			}
 		};
 	}
 

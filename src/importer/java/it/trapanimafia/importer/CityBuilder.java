@@ -119,7 +119,7 @@ final class CityBuilder {
 			regionMaxX = square[2];
 			regionMaxZ = square[3];
 		}
-		CoastlineRasterizer.Result coastline = buildCoastline();
+		CoastlineRasterizer.Result coast = buildCoastline();
 		if (square == null) {
 			computeHistoricLimit();
 		}
@@ -127,6 +127,12 @@ final class CityBuilder {
 		List<Building> buildings = buildBuildings();
 		List<Road> roads = buildRoads();
 		List<Area> areas = buildAreas();
+		Foci mouths = new Foci();
+		CoastlineRasterizer.Result coastline = square == null ? coast : new CoastlineRasterizer.Result(mouths.open(coast.mask(), areas, regionMinX, regionMinZ, regionMaxX, regionMaxZ), coast.seaCells(), coast.landCells(),
+				coast.seaComponents(), coast.landComponents(), coast.contestedComponents());
+		if (mouths.opened > 0) {
+			System.out.printf("Foci e porti canale: %,d colonne di fiume diventano mare%n", mouths.opened);
+		}
 		List<Barrier> barriers = buildBarriers();
 		MapHouses houses = new MapHouses(coastline.mask(), roads, areas, heights, regionMinX, regionMinZ, regionMaxX, regionMaxZ);
 		if (map != null) {

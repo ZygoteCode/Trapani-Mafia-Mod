@@ -79,6 +79,15 @@ public final class Treni {
 		return out;
 	}
 
+	/** When the trains of a day come in at Trapani, on the clock of the town. */
+	public static List<Double> arrivals(long day) {
+		List<Double> out = new ArrayList<>();
+		for (int k = 0; k < runs(); k++) {
+			out.add(leaves(day, k) + 2 * HALF + DWELL);
+		}
+		return out;
+	}
+
 	/** How many runs a day has. */
 	static int runs() {
 		return (int) ((LAST - FIRST) * 1000 / PERIOD) + 1;

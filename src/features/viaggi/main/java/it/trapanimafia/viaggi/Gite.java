@@ -26,9 +26,10 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * A day on the Egadi (phase 9 [2], phase 12 [AE 23-25]): the islands are not built, so once the hydrofoil is out of the harbour the day is told, as it is written in
- * docs/studi/PROVINCIA_AGRO_ERICINO.md, on a postcard one chooses (Favignana, Levanzo, Marettimo), and one comes back to the quay of Trapani with the postcard in the
- * pocket. Who plays alone comes back with the hydrofoil of the evening: the clock goes on to it; with others online it does not move for anybody.
+ * On the way (phase 9 [2], phase 12 [AE 23-25], phase 20): once the hydrofoil is out of the harbour, or a coach, a train, a ferry has left with somebody ({@link Rotte}),
+ * the place one goes to is told on a page with its postcard, and when one closes it one is there, on the quay, at the stop, before the station, with the postcard in the
+ * pocket. Who plays alone finds the clock where the run gets there; with others online it does not move for anybody. From the feasts of the province one comes home as
+ * before, in the evening, to the station of Trapani.
  */
 public final class Gite {
 	public static final List<String> ISLANDS = List.of("favignana", "levanzo", "marettimo");
@@ -39,10 +40,20 @@ public final class Gite {
 	/** Where who is away is. */
 	private static final Map<UUID, String> WHERE = new HashMap<>();
 
-	/** The day begins: the screen of the islands. */
-	public record Gita(String island) implements CustomPacketPayload {
+	/** A run somebody is on, and how many minutes late it is. */
+	private record InViaggio(Rotte.Corsa corsa, int late) {
+	}
+
+	private static final Map<UUID, InViaggio> ON_THE_WAY = new HashMap<>();
+
+	/**
+	 * One is on the way: the screen with the page and the postcard of a place.
+	 *
+	 * @param verso where one gets off, when the screen is closed; empty when one comes home to Trapani from a feast
+	 */
+	public record Gita(String island, String verso) implements CustomPacketPayload {
 		public static final Type<Gita> TYPE = new Type<>(TrapaniIds.id("gita_egadi"));
-		public static final StreamCodec<RegistryFriendlyByteBuf, Gita> CODEC = StreamCodec.composite(ByteBufCodecs.STRING_UTF8, Gita::island, Gita::new);
+		public static final StreamCodec<RegistryFriendlyByteBuf, Gita> CODEC = StreamCodec.composite(ByteBufCodecs.STRING_UTF8, Gita::island, ByteBufCodecs.STRING_UTF8, Gita::verso, Gita::new);
 
 		@Override
 		public Type<Gita> type() {
@@ -67,11 +78,69 @@ public final class Gite {
 	static void register() {
 		PayloadTypeRegistry.clientboundPlay().register(Gita.TYPE, Gita.CODEC);
 		PayloadTypeRegistry.serverboundPlay().register(Ritorno.TYPE, Ritorno.CODEC);
-		ServerPlayNetworking.registerGlobalReceiver(Ritorno.TYPE, (r, context) -> back(context.player(), r.island()));
+		ServerPlayNetworking.registerGlobalReceiver(Ritorno.TYPE, (r, context) -> {
+			if (!arrives(context.player())) {
+				back(context.player(), r.island());
+			}
+		});
 	}
 
 	static void clear() {
 		AWAY.clear();
+		WHERE.clear();
+		ON_THE_WAY.clear();
+	}
+
+	// ------------------------------------------------------------------ the runs of the province: one gets off where they go
+
+	/** A run leaves with a player: the page of the place, to read on the way. */
+	static void parte(ServerPlayer p, Rotte.Corsa c, int late) {
+		p.stopRiding();
+		ON_THE_WAY.put(p.getUUID(), new InViaggio(c, late));
+		ServerPlayNetworking.send(p, new Gita(c.a().equals(Rotte.TRAPANI) ? c.da() : c.a(), c.a()));
+	}
+
+	/** The end of the way: the clock where the run gets there, for who plays alone; the player at the stop, on the quay, before the station. */
+	private static boolean arrives(ServerPlayer p) {
+		InViaggio v = ON_THE_WAY.remove(p.getUUID());
+		if (v == null) {
+			return false;
+		}
+		if (Provincia.alone(p)) {
+			Provincia.skip(p, Math.round((v.corsa.minuti() + v.late) * 1000 / 60.0));
+		}
+		lands(p, v.corsa.a(), v.corsa.mezzo());
+		return true;
+	}
+
+	/** Who left the game on the way: there, without the clock. */
+	static void lost(ServerPlayer p) {
+		InViaggio v = ON_THE_WAY.remove(p.getUUID());
+		if (v != null) {
+			Arrivi.porta(p, v.corsa.a(), v.corsa.mezzo());
+		}
+	}
+
+	/** In a place, with its postcard in the pocket the first time, and the runs to come home by. */
+	private static void lands(ServerPlayer p, String place, it.trapanimafia.core.provincia.Fermate.Mezzo mezzo) {
+		String stop = Arrivi.porta(p, place, mezzo);
+		var card = BuiltInRegistries.ITEM.getOptional(TrapaniIds.id("cartolina_" + place));
+		if (card.isPresent() && !place.equals(Rotte.TRAPANI) && !p.getInventory().hasAnyMatching(s -> s.is(card.get()))) {
+			ItemStack one = new ItemStack(card.get());
+			if (!p.getInventory().add(one)) {
+				p.drop(one, false, net.minecraft.util.Prediction.SERVER_ONLY);
+			}
+		}
+		p.sendSystemMessage(Component.translatable("trapani_mafia.provincia.arrivo", Rotte.nome(place), stop).withStyle(ChatFormatting.AQUA));
+		if (place.equals(Rotte.TRAPANI)) {
+			return;
+		}
+		long clock = p.level().getOverworldClockTime(), day = CityCalendar.day(clock);
+		Rotte.Prossima home = Rotte.prossima(Rotte.qui(p.getX(), p.getZ()), Rotte.TRAPANI, day, CityCalendar.hour(clock));
+		if (home != null) {
+			p.sendSystemMessage(Component.translatable("trapani_mafia.provincia.per_tornare." + (home.day() == day ? "oggi" : "poi"), Provincia.mezzo(home.corsa()), it.trapanimafia.core.provincia.Corriere.ora(home.corsa().parte()))
+					.withStyle(ChatFormatting.GRAY));
+		}
 	}
 
 	/** Where one stands on the pier beside a berth of the hydrofoils. */
@@ -96,7 +165,7 @@ public final class Gite {
 	static void begin(ServerPlayer p, long day, String place) {
 		if (AWAY.putIfAbsent(p.getUUID(), day) == null) {
 			WHERE.put(p.getUUID(), place);
-			ServerPlayNetworking.send(p, new Gita(place));
+			ServerPlayNetworking.send(p, new Gita(place, ISLANDS.contains(place) || place.equals(MARSALA) ? place : ""));
 		}
 	}
 
@@ -118,36 +187,34 @@ public final class Gite {
 	}
 
 	private static void back(ServerPlayer p, String island) {
-		Provincia.Meta comune = Provincia.TRIPS.get(island);
-		boolean feast = Feste.PLACES.contains(island) && (comune == null || island.equals(Feste.of(CityCalendar.day(p.level().getOverworldClockTime()))));
-		comune = feast ? null : comune;
-		if (AWAY.remove(p.getUUID()) == null || !ISLANDS.contains(island) && !island.equals(MARSALA) && !feast && comune == null) {
+		boolean feast = Feste.PLACES.contains(island), there = ISLANDS.contains(island) || island.equals(MARSALA);
+		if (AWAY.remove(p.getUUID()) == null || !there && !feast) {
 			return;
 		}
 		WHERE.remove(p.getUUID());
+		if (there) {
+			// with the hydrofoil that has left the harbour, or with the train of Marsala: the rest of the way, and one is there
+			p.stopRiding();
+			if (Provincia.alone(p)) {
+				Provincia.skip(p, island.equals(MARSALA) ? 400 : island.equals("marettimo") ? 1100 : 450);
+			}
+			lands(p, island, island.equals(MARSALA) ? it.trapanimafia.core.provincia.Fermate.Mezzo.TRENO : it.trapanimafia.core.provincia.Fermate.Mezzo.NAVE);
+			return;
+		}
 		p.stopRiding();
 		var server = p.level().getServer();
 		boolean alone = server.getPlayerList().getPlayerCount() == 1;
 		if (alone) {
-			// the evening hydrofoil: the clock goes on to it, who plays alone has spent the day away
-			long clock = server.overworld().getOverworldClockTime(), day = CityCalendar.day(clock);
-			double home = Navigazione.clock(day, 17.85) + 200;
-			long target = (long) (home > clock + 2000 ? home : clock + 6000);
-			if (feast || comune != null) {
-				// the evening coach or train home at its hour; from Pantelleria the night ferry, in the morning
-				double now = CityCalendar.hour(clock), back = feast ? Feste.home(island) : comune.travel().equals("ferry") ? 8 : 19.5;
-				target = clock + Math.max(2000, (long) (((back - now + 24) % 24) * 1000));
-			}
-			server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), "time add " + (target - clock));
+			// the evening coach or train home at its hour
+			double now = CityCalendar.hour(server.overworld().getOverworldClockTime());
+			Provincia.skip(p, Math.max(2000, (long) (((Feste.home(island) - now + 24) % 24) * 1000)));
 		}
-		Vec3 at = comune != null ? Provincia.departure(comune) : island.equals(MARSALA) || feast ? station() : quay(Navigazione.HYDROFOIL_A);
+		Vec3 at = station();
 		p.teleportTo(TrapaniWorld.level(server), at.x, at.y, at.z, Set.of(), 90f, 0f, true);
 		ItemStack card = new ItemStack(BuiltInRegistries.ITEM.getValue(TrapaniIds.id("cartolina_" + island)));
 		if (!p.getInventory().add(card)) {
 			p.drop(card, false, net.minecraft.util.Prediction.SERVER_ONLY);
 		}
-		p.sendSystemMessage(comune != null ? Component.translatable("trapani_mafia.provincia.ritorno." + comune.travel(), comune.name()).withStyle(ChatFormatting.AQUA)
-				: Component.translatable(feast ? "trapani_mafia.feste.ritorno" : island.equals(MARSALA) ? "trapani_mafia.treno.ritorno" : alone ? "trapani_mafia.egadi.ritorno_sera" : "trapani_mafia.egadi.ritorno", Component.translatable("trapani_mafia.egadi.isola." + island))
-				.withStyle(ChatFormatting.AQUA));
+		p.sendSystemMessage(Component.translatable("trapani_mafia.feste.ritorno", Component.translatable("trapani_mafia.egadi.isola." + island)).withStyle(ChatFormatting.AQUA));
 	}
 }

@@ -388,6 +388,43 @@ def paese(name, coastal, sign, seed):
             draw.rectangle((cx + 31 + k * 5, ground - 41, cx + 33 + k * 5, ground - 36), fill=(204, 182, 144))
         draw.rectangle((cx + 8, ground - 30, cx + 11, ground - 25), fill=(70, 58, 46))
         draw.rectangle((cx + 35, ground - 24, cx + 38, ground - 20), fill=(70, 58, 46))
+    elif sign == "mulino":
+        # a mill of the salt pans with its sails, and the heaps of salt under their tiles
+        for k in range(4):
+            draw.polygon([(150 + k * 24, 122), (162 + k * 24, 108), (174 + k * 24, 122)], fill=(236, 232, 226))
+            draw.line((150 + k * 24, 122, 162 + k * 24, 108), fill=(196, 122, 84), width=2)
+        draw.polygon([(196, 104), (199, 70), (213, 70), (216, 104)], fill=(226, 206, 168))
+        draw.polygon([(197, 70), (206, 58), (215, 70)], fill=(182, 74, 54))
+        for k in range(6):
+            a = math.pi * 2 * k / 6 + 0.3
+            draw.line((206, 72, 206 + 22 * math.cos(a), 72 + 22 * math.sin(a)), fill=(120, 92, 66), width=1)
+            draw.polygon([(206 + 7 * math.cos(a), 72 + 7 * math.sin(a)), (206 + 21 * math.cos(a), 72 + 21 * math.sin(a)), (206 + 18 * math.cos(a + 0.26), 72 + 18 * math.sin(a + 0.26))], fill=(244, 240, 230))
+        draw.rectangle((203, 92, 209, 104), fill=(96, 72, 50))
+    elif sign == "baglio":
+        # a fortified farm: the high wall, the gate with its arch, the tower, two palms
+        draw.rectangle((150, 88, 236, 112), fill=(218, 194, 150))
+        draw.rectangle((186, 76, 200, 112), fill=(206, 180, 136))
+        draw.polygon([(150, 88), (236, 88), (230, 82), (156, 82)], fill=(188, 116, 78))
+        draw.rectangle((188, 98, 198, 112), fill=(92, 66, 44))
+        draw.ellipse((188, 93, 198, 103), fill=(92, 66, 44))
+        for x in (160, 224):
+            draw.line((x, 112, x + 1, 70), fill=(120, 96, 66), width=2)
+            for k in range(7):
+                a = math.pi * (1.05 + k * 0.15)
+                draw.line((x + 1, 70, x + 1 + 11 * math.cos(a), 70 + 8 * math.sin(a) + abs(math.cos(a)) * 5), fill=(74, 116, 58), width=1)
+    elif sign == "vetta":
+        # a town on a rock over the sea, with its castle on the edge and a scarf of fog
+        hill(img, horizon + 14, 62, 60, 330, (132, 126, 112), seed + 9, 1.5)
+        draw = ImageDraw.Draw(img)
+        for k in range(12):
+            x = 128 + k * 9
+            draw.rectangle((x, 60 - rnd.randint(0, 7), x + 7, 70), fill=rnd.choice([(196, 188, 170), (182, 172, 152), (210, 200, 180)]))
+        draw.rectangle((214, 44, 232, 66), fill=(170, 162, 146))
+        for k in range(4):
+            draw.rectangle((214 + k * 5, 41, 216 + k * 5, 44), fill=(170, 162, 146))
+        draw.rectangle((146, 40, 152, 62), fill=(186, 176, 156))
+        for k in range(3):
+            draw.ellipse((90 + k * 44, 76 + k % 2 * 5, 170 + k * 44, 86 + k % 2 * 5), fill=(236, 238, 240))
     elif sign == "ruderi":
         # the old town left after the earthquake of 1968: walls without roofs on the hill, grass in the rooms
         for k in range(9):
@@ -422,7 +459,10 @@ if __name__ == "__main__":
     os.makedirs(ITEMS, exist_ok=True)
     os.makedirs(MODELS, exist_ok=True)
     for n, (name, paint) in enumerate((("favignana", favignana), ("levanzo", levanzo), ("marettimo", marettimo), ("marsala", marsala),
-                                    ("san_vito", san_vito), ("castellammare", castellammare), ("mazara", mazara), ("cous_cous", cous_cous), ("custonaci", custonaci))):
+                                    ("san_vito", san_vito), ("castellammare", castellammare), ("mazara", mazara), ("cous_cous", cous_cous), ("custonaci", custonaci),
+                                    # the comuni round Trapani, that have a stop of the coaches as the others (phase 20)
+                                    ("erice", lambda: paese("Erice", True, "vetta", 8101)), ("valderice", lambda: paese("Valderice", True, None, 8202)),
+                                    ("paceco", lambda: paese("Paceco", False, "mulino", 8303)), ("misiliscemi", lambda: paese("Misiliscemi", False, "baglio", 8404)))):
         card = paint()
         card.save(os.path.join(GUI, name + ".png"))
         icon(card, n).save(os.path.join(ITEMS, "cartolina_" + name + ".png"))

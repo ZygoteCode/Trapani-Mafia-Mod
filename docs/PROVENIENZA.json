@@ -95,6 +95,16 @@
       "licenza": "CC-BY-4.0"
     },
     {
+      "glob": "data/provincia/porti.json",
+      "fonte": "Posizione dei porti minori da OpenStreetMap (© OpenStreetMap contributors); quante barche ci stanno e che cosa c'è sulle banchine sono scelte del progetto: vedi NOTICE",
+      "licenza": "ODbL-1.0"
+    },
+    {
+      "glob": "data/comuni/fermate.json",
+      "fonte": "Fermate delle corriere, stazioni e moli dei comuni, e le strade per cui passa la corriera, da OpenStreetMap (© OpenStreetMap contributors) con tools/gen_fermate.py: vedi NOTICE",
+      "licenza": "ODbL-1.0"
+    },
+    {
       "glob": "data/comuni/provincia.json",
       "fonte": "Confini dei comuni, strade, ferrovia, stazioni e località della provincia da OpenStreetMap (© OpenStreetMap contributors), semplificati da ./gradlew importProvincia: vedi NOTICE",
       "licenza": "ODbL-1.0"

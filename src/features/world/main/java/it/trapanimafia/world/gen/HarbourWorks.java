@@ -36,6 +36,8 @@ public final class HarbourWorks {
 	/** How high the floor is in a column, in half blocks over the first block out of the water. */
 	private final Map<Long, Integer> floors = new HashMap<>();
 	private final Set<Long> piles = new HashSet<>();
+	/** The columns of the moles, in the small ports of the province. */
+	private final Set<Long> moles = new HashSet<>();
 
 	public static HarbourWorks of(CityData data) {
 		return KEPT.of(data);
@@ -45,6 +47,15 @@ public final class HarbourWorks {
 		for (Road r : data.roads()) {
 			if (floating(r)) {
 				pontoon(data, r.line());
+			} else if (r.kind() == RoadKind.PIER && Porti.at((r.line().minX + r.line().maxX) / 20, (r.line().minZ + r.line().maxZ) / 20) != null) {
+				Polyline2 l = r.line();
+				for (int z = Math.floorDiv(l.minZ, 10) - 4; z <= Math.floorDiv(l.maxZ, 10) + 4; z++) {
+					for (int x = Math.floorDiv(l.minX, 10) - 4; x <= Math.floorDiv(l.maxX, 10) + 4; x++) {
+						if (l.distance(x * 10 + 5, z * 10 + 5) <= r.widthDm() / 2.0 + 4) {
+							moles.add(key(x, z));
+						}
+					}
+				}
 			}
 		}
 		piles.removeAll(floors.keySet());
@@ -52,18 +63,30 @@ public final class HarbourWorks {
 
 	/** The harbour, from the mouth under the Colombaia to the fishermen's quays, with the small one of the trawlers on the point. */
 	public static boolean harbour(int x, int z) {
+		return trapani(x, z) || Porti.at(x, z) != null;
+	}
+
+	/** The harbour of the city, without the small ports of the province. */
+	public static boolean trapani(int x, int z) {
 		return x > -1240 && x < 800 && z > 290 && z < 960 || x > -1480 && x <= -1200 && z > 190 && z < 520;
 	}
 
 	/** The quays where the fishermen leave their gear: the trawlers' one on the point and the ones of the boatyards. */
 	public static boolean fishermen(int x, int z) {
-		return harbour(x, z) && (x < -1200 || x > 270 && z < 530);
+		return trapani(x, z) ? x < -1200 || x > 270 && z < 530 : Porti.reti(x, z);
 	}
 
 	/** Whether a pier of OSM is a floating pontoon of the harbour. */
 	public static boolean floating(Road r) {
 		Polyline2 l = r.line();
-		return r.kind() == RoadKind.PIER && r.osmRef() != SMALL_DOCK && l.minX > -12400 && l.maxX < 8000 && l.minZ > 2900 && l.maxZ < 5300 && l.lengthMetres() < LONGEST;
+		if (r.kind() != RoadKind.PIER || r.osmRef() == SMALL_DOCK || l.lengthMetres() >= LONGEST) {
+			return false;
+		}
+		if (l.minX > -12400 && l.maxX < 8000 && l.minZ > 2900 && l.maxZ < 5300) {
+			return true;
+		}
+		Porti.Porto port = Porti.at((l.minX + l.maxX) / 20, (l.minZ + l.maxZ) / 20);
+		return port != null && port.pontili();
 	}
 
 	private static long key(int x, int z) {
@@ -110,6 +133,11 @@ public final class HarbourWorks {
 	/** The floor of the pontoon in column (x, z), in half blocks over the first block out of the water; 0 where there is none. */
 	public int floor(int x, int z) {
 		return floors.getOrDefault(key(x, z), 0);
+	}
+
+	/** Whether column (x, z) is on a mole of masonry. */
+	public boolean mole(int x, int z) {
+		return moles.contains(key(x, z));
 	}
 
 	/** Whether a mooring pile stands in column (x, z). */

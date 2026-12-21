@@ -15,6 +15,7 @@ public final class WorldClient implements ClientModInitializer {
 		Navigator.register();
 		MiniMap.register();
 		it.trapanimafia.world.client.mare.NaviRenderer.register();
+		it.trapanimafia.world.client.mare.PescherecciRenderer.register();
 		it.trapanimafia.world.client.cielo.AereiRenderer.register();
 		it.trapanimafia.world.client.funivia.FuniviaRenderer.register();
 		TrombaRenderer.register();

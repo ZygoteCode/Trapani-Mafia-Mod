@@ -19,6 +19,7 @@ import it.trapanimafia.provincia.StatoProvincia;
 import it.trapanimafia.provincia.Strade;
 import it.trapanimafia.provincia.Tratte;
 import it.trapanimafia.viaggi.Provincia;
+import it.trapanimafia.viaggi.Rotte;
 import it.trapanimafia.core.provincia.Corriere;
 import it.trapanimafia.core.provincia.Pendolari;
 import it.trapanimafia.provincia.Agenda;
@@ -369,6 +370,25 @@ final class ProvinciaApp implements PhoneApps.App {
 		var level = Minecraft.getInstance().level;
 		double hour = level == null ? 8 : CityCalendar.hour(level.getOverworldClockTime());
 		int now = (int) (hour * 60);
+		// in a town, first what leaves from there
+		var me = Minecraft.getInstance().player;
+		for (Rotte.Luogo l : me == null || level == null ? List.<Rotte.Luogo>of() : Rotte.qui(me.getX(), me.getZ())) {
+			if (l.comune().equals(Rotte.TRAPANI)) {
+				continue;
+			}
+			y = wrap(g, font, Component.translatable(KEY + "orari.da_qui", Rotte.nome(l.comune()), it.trapanimafia.core.provincia.Fermate.of(l.comune(), l.mezzo()).nome()).withStyle(ChatFormatting.BOLD), x, y, w, HEAD);
+			for (Rotte.Prossima p : Rotte.tabellone(l, CityCalendar.day(level.getOverworldClockTime()), hour).stream().limit(6).toList()) {
+				int from = y;
+				String when = Corriere.ora(p.corsa().parte());
+				g.text(font, when, x + 28 - font.width(when), y, p.day() == CityCalendar.day(level.getOverworldClockTime()) ? INK : GREY, false);
+				y = wrap(g, font, Component.literal(Rotte.nome(p.corsa().a()) + (p.corsa().codice().isEmpty() ? "" : "  " + p.corsa().codice())).withStyle(ChatFormatting.UNDERLINE), x + 34, y, w - 34, LINK);
+				touch(x, from, x + w, y, () -> {
+					ClientPlayNetworking.send(new Provincia.Vai(p.corsa().a()));
+					Minecraft.getInstance().gui.setScreen(null);
+				});
+			}
+			y += 4;
+		}
 		y = wrap(g, font, Component.translatable(KEY + "orari.corriere", Corriere.AZIENDA).withStyle(ChatFormatting.BOLD), x, y, w, HEAD);
 		if (Linee.sciopero(s.giorno)) {
 			y = wrap(g, font, Component.translatable(KEY + "sciopero"), x, y, w, BAD);
@@ -540,7 +560,11 @@ final class ProvinciaApp implements PhoneApps.App {
 		if (s != null) {
 			y = today(g, font, x, y + 2, w, s, c);
 		}
-		// how to get there, and, from where one leaves, the trip
+		y = trip(g, font, x, y + 2, w, c.id());
+		if (c.id().equals("favignana")) {
+			y = trip(g, font, x, trip(g, font, x, y, w, "levanzo"), w, "marettimo");
+		}
+		// how to get there
 		if (told != null) {
 			y = wrap(g, font, Component.translatable(KEY + "viaggio." + told.travel(), told.minutes()), x, y + 2, w, 0xFF3E6B5A);
 			if (s != null && told.travel().equals("bus")) {
@@ -548,15 +572,6 @@ final class ProvinciaApp implements PhoneApps.App {
 				if (late.minuti() >= 2) {
 					y = wrap(g, font, Component.translatable(KEY + "strade.ritardo", c.nome(), late.minuti(), late.colpa() == null ? "" : late.colpa().strada()), x, y, w, BAD);
 				}
-			}
-			var me = Minecraft.getInstance().player;
-			if (me != null && Provincia.canLeave(me.getX(), me.getZ(), c.id())) {
-				from = y;
-				y = wrap(g, font, Component.translatable(KEY + "parti").withStyle(ChatFormatting.UNDERLINE, ChatFormatting.BOLD), x, y, w, GOOD);
-				touch(x, from, x + w, y, () -> {
-					ClientPlayNetworking.send(new Provincia.Vai(c.id()));
-					Minecraft.getInstance().gui.setScreen(null);
-				});
 			}
 			if (!told.frazioni().isEmpty()) {
 				y = wrap(g, font, Component.translatable(KEY + "frazioni", String.join(", ", told.frazioni())), x, y, w, GREY);
@@ -581,6 +596,31 @@ final class ProvinciaApp implements PhoneApps.App {
 				});
 			}
 		}
+		return y;
+	}
+
+	/** At a stop, a station or a quay, wherever it is in the province: the next run to a place, with its ticket. */
+	private int trip(GuiGraphicsExtractor g, Font font, int x, int y, int w, String id) {
+		var me = Minecraft.getInstance().player;
+		var level = Minecraft.getInstance().level;
+		List<Rotte.Luogo> here = me == null || level == null ? List.of() : Rotte.qui(me.getX(), me.getZ());
+		if (here.isEmpty()) {
+			return y;
+		}
+		long clock = level.getOverworldClockTime(), today = CityCalendar.day(clock);
+		Rotte.Prossima next = Rotte.prossima(here, id, today, CityCalendar.hour(clock));
+		if (next == null) {
+			return y;
+		}
+		Rotte.Corsa run = next.corsa();
+		int from = y;
+		g.fill(x, y, x + 2, y + 20, GOOD);
+		y = wrap(g, font, Component.translatable(KEY + "app.biglietto", Rotte.nome(id), String.format(Locale.ITALY, "%.2f €", run.prezzo() / 100.0)).withStyle(ChatFormatting.UNDERLINE, ChatFormatting.BOLD), x + 6, y, w - 6, GOOD);
+		y = wrap(g, font, Component.translatable(KEY + "app.biglietto." + run.mezzo().name().toLowerCase(Locale.ROOT) + (next.day() == today ? "" : ".domani"), run.codice(), Corriere.ora(run.parte()), Corriere.ora(run.arriva())), x + 6, y, w - 6, SOFT) + 3;
+		touch(x, from, x + w, y, () -> {
+			ClientPlayNetworking.send(new Provincia.Vai(id));
+			Minecraft.getInstance().gui.setScreen(null);
+		});
 		return y;
 	}
 

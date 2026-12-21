@@ -36,6 +36,8 @@ public final class Colture {
 	public static ColturaBlock.Vite VITE;
 	public static ColturaBlock ALBERELLO, GRANO, SULLA, MELONE, POMODORO, FICODINDIA, TIMO, EUFORBIA;
 	public static Block AGAVE, CANNA, LENTISCO, PANNELLO_SOLARE, TELO_SERRA, MOSAICO_PISCINA, PERLATO;
+	/** The deck of a trawler, to walk on: nobody sees it, and it has no item. */
+	public static Block PONTE_NAVE;
 	public static Block TERRA_ROSSA, TERRA_ROSSA_ARATA, TERRA_BRUNA, TERRA_BRUNA_ARATA;
 	/** The dry stones of the walls: the pale ones of the plain, the lava of Pantelleria. */
 	public static Block MURO_SECCO, MURETTO_SECCO, MURO_SECCO_LAVICO, MURETTO_SECCO_LAVICO;
@@ -69,6 +71,10 @@ public final class Colture {
 		LENTISCO = plant("lentisco", p -> new Pianta(p, 15, 14), MapColor.PLANT);
 		CANNA = plant("canna", p -> new Pianta(p, 12, 16), MapColor.GRASS);
 		PANNELLO_SOLARE = block("pannello_solare", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(2).sound(BlockSoundSets.METAL).noOcclusion());
+		// what one walks on aboard a trawler of the small ports: the boat itself is drawn by the screen (PescherecciRenderer)
+		ResourceKey<Block> deck = ResourceKey.create(Registries.BLOCK, TrapaniIds.id("ponte_nave"));
+		PONTE_NAVE = Registry.register(BuiltInRegistries.BLOCK, deck, new Ponte(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(-1, 3_600_000).sound(BlockSoundSets.WOOD).noOcclusion().noLootTable()
+				.isSuffocating((s, l, p) -> false).isValidSpawn((s, l, p, t) -> false).setId(deck)));
 		TELO_SERRA = block("telo_serra", Telo::new, BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(0.4f).sound(BlockSoundSets.WOOL).noOcclusion().isSuffocating((s, l, p) -> false)
 				.isRedstoneConductor((s, l, p) -> false));
 		MOSAICO_PISCINA = block("mosaico_piscina", Block::new, stone(MapColor.COLOR_LIGHT_BLUE));
@@ -120,6 +126,23 @@ public final class Colture {
 		@Override
 		protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
 			return shape;
+		}
+	}
+
+	/** The deck of a boat that is drawn by the screen: hard, and not to be seen. */
+	private static final class Ponte extends Block {
+		private Ponte(Properties properties) {
+			super(properties);
+		}
+
+		@Override
+		protected net.minecraft.world.level.block.RenderShape getRenderShape(BlockState state) {
+			return net.minecraft.world.level.block.RenderShape.INVISIBLE;
+		}
+
+		@Override
+		protected boolean propagatesSkylightDown(BlockState state) {
+			return true;
 		}
 	}
 

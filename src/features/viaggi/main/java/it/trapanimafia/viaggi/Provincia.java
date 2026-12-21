@@ -5,6 +5,7 @@ import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.economy.EconomyService;
 import it.trapanimafia.economy.Money;
 import it.trapanimafia.core.provincia.Corriere;
+import it.trapanimafia.core.provincia.Fermate;
 import it.trapanimafia.core.provincia.Pendolari;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.TrapaniWorld;
@@ -27,11 +28,10 @@ import java.util.UUID;
 import java.util.Map;
 
 /**
- * The province by stages (phase 12): every comune beyond the map is a day trip with a declared jump in time, as the Egadi already are. From the «Provincia» app,
- * who stands where the trip leaves (the coaches at the Terminal, the trains at the station, the night ferry for Pantelleria at the port) buys the ticket; the
- * coaches leave at the time of their timetable (phase 20 [PV-6]): one waits at the Terminal, and who is not there keeps the ticket for the next run. The day
- * is told by the page of the comune and its postcard; one comes back in the evening (from Pantelleria, the next morning). The comuni already on the map are
- * reached on foot, by car or by the cableway, and the islands of the Egadi with the hydrofoil, as before.
+ * The trips in the province (phase 12, and since the towns are all there phase 20 [PV-6, PV-8, PV-9]): from the «Provincia» app, who stands at a stop buys the ticket for
+ * another place of the lines that go by it ({@link Rotte}): the coaches at the Terminal and in the squares of the towns, the trains at the stations, the boats at the quays.
+ * The run leaves at the time of its timetable; who is not there keeps the ticket for the next one, and who plays alone can sit down and wait for it. The way is a page to
+ * read with the postcard of the place ({@link Gite}), with a declared jump in time, and at the end of it one gets off there, for real.
  */
 public final class Provincia {
 	/** A comune beyond the map: its name, how one gets there, in how long. */
@@ -100,13 +100,10 @@ public final class Provincia {
 			}
 		});
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(server -> TICKETS.clear());
+		// who leaves the game on the way gets off where the run was going
+		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> Gite.lost(handler.getPlayer()));
 		PayloadTypeRegistry.serverboundPlay().register(Vai.TYPE, Vai.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(Vai.TYPE, (v, context) -> go(context.player(), v.id()));
-	}
-
-	/** Where a trip leaves from: the Terminal for the coaches, the station for the trains, the port for the ferry. */
-	public static Vec3 departure(Meta m) {
-		return m.travel().equals("ferry") ? Gite.quay(it.trapanimafia.world.live.mare.Navigazione.HYDROFOIL_B) : m.travel().equals("bus") ? terminal() : Gite.station();
 	}
 
 	/** By the shelters of the Terminal, where the coaches of the towns stand. */
@@ -115,93 +112,100 @@ public final class Provincia {
 		return new Vec3(x, CityTerrain.standY(x, z), z);
 	}
 
-	/** Whether a player at a place can leave for a comune now. */
+	/** Whether from a place one can leave for a comune, or for an island, one of these days. */
 	public static boolean canLeave(double x, double z, String id) {
-		Meta m = TRIPS.get(id);
-		if (m == null || !m.byTicket()) {
-			return false;
-		}
-		Vec3 at = departure(m);
-		return Math.hypot(at.x - x, at.z - z) < HERE;
+		List<Rotte.Luogo> here = Rotte.qui(x, z);
+		return !here.isEmpty() && !Rotte.mete(here, 8).isEmpty() && Rotte.mete(here, 8).contains(id);
 	}
 
 	private static void go(ServerPlayer p, String id) {
-		Meta m = TRIPS.get(id);
-		if (m == null || !canLeave(p.getX(), p.getZ(), id)) {
+		List<Rotte.Luogo> here = p.level().dimension() == TrapaniWorld.LEVEL ? Rotte.qui(p.getX(), p.getZ()) : List.of();
+		if (here.isEmpty()) {
 			p.sendOverlayMessage(Component.translatable("trapani_mafia.provincia.lontano"));
 			return;
 		}
-		if (m.travel().equals("bus")) {
-			ticket(p, id, m);
+		long clock = p.level().getOverworldClockTime(), day = CityCalendar.day(clock);
+		Biglietto had = TICKETS.get(p.getUUID());
+		if (had != null && had.corsa().a().equals(id) && here.contains(had.da())) {
+			waits(p, had, clock);
 			return;
 		}
-		if (m.travel().equals("ferry") && !sails.test(id, CityCalendar.day(p.level().getOverworldClockTime()))) {
-			p.sendSystemMessage(Component.translatable("trapani_mafia.provincia.mare_grosso", m.name()).withStyle(ChatFormatting.YELLOW));
+		Rotte.Prossima next = Rotte.prossima(here, id, day, CityCalendar.hour(clock));
+		if (next == null) {
+			p.sendSystemMessage(Component.translatable("trapani_mafia.provincia.nessuna_corsa", Rotte.nome(id)).withStyle(ChatFormatting.YELLOW));
 			return;
 		}
-		if (!EconomyService.pay(p, m.price(), "trapani_mafia.ledger.provincia", id)) {
+		Rotte.Corsa c = next.corsa();
+		// what one had paid for another place is lost only when that run was to leave from here
+		if (!EconomyService.pay(p, c.prezzo(), "trapani_mafia.ledger.provincia", id)) {
 			p.sendOverlayMessage(Component.translatable("trapani_mafia.justice.no_money"));
 			return;
 		}
-		p.sendSystemMessage(Component.translatable("trapani_mafia.provincia.partenza." + m.travel(), Money.format(m.price())).withStyle(ChatFormatting.AQUA));
-		Gite.begin(p, CityCalendar.day(p.level().getOverworldClockTime()), id);
+		TICKETS.put(p.getUUID(), new Biglietto(next.day(), c, false));
+		p.sendSystemMessage(Component.translatable("trapani_mafia.provincia.biglietto." + (next.day() == day ? "oggi" : "poi"), Rotte.nome(id), Money.format(c.prezzo()), mezzo(c), Corriere.ora(c.parte()))
+				.withStyle(ChatFormatting.AQUA));
+		if (alone(p)) {
+			p.sendSystemMessage(Component.translatable("trapani_mafia.provincia.puoi_aspettare").withStyle(ChatFormatting.GRAY));
+		}
 	}
 
-	// ------------------------------------------------------------------ the coaches, at their time
+	/** «la corriera C5», «il treno», «la nave»: with the article, for the sentences. */
+	static Component mezzo(Rotte.Corsa c) {
+		return Component.translatable("trapani_mafia.provincia.mezzo." + c.mezzo().name().toLowerCase(java.util.Locale.ROOT) + (c.mezzo() == Fermate.Mezzo.NAVE && c.minuti() < 120 ? "_veloce" : ""), c.codice());
+	}
 
-	/** A ticket not used yet: for where, with which run, of which day. */
-	record Biglietto(String comune, Corriere.Corsa corsa, long day, boolean told) {
+	static boolean alone(ServerPlayer p) {
+		return p.level().getServer().getPlayerList().getPlayerCount() == 1;
+	}
+
+	/** Moves the clock of the town on, for who plays alone. */
+	static void skip(ServerPlayer p, long ticks) {
+		var server = p.level().getServer();
+		if (ticks > 0) {
+			server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), "time add " + ticks);
+		}
+	}
+
+	/** On the bench of the stop until two minutes before the run leaves: who plays alone need not look at the clock. */
+	private static void waits(ServerPlayer p, Biglietto b, long clock) {
+		if (!alone(p)) {
+			p.sendSystemMessage(Component.translatable("trapani_mafia.provincia.non_da_solo", Corriere.ora(b.corsa().parte())).withStyle(ChatFormatting.GRAY));
+			return;
+		}
+		long until = b.day() * 24_000 - 6_000 + Math.round((b.corsa().parte() - 2) * 1000 / 60.0);
+		if (until > clock) {
+			skip(p, until - clock);
+			p.sendSystemMessage(Component.translatable("trapani_mafia.provincia.aspetti", Corriere.ora(b.corsa().parte() - 2)).withStyle(ChatFormatting.GRAY));
+		}
+	}
+
+	// ------------------------------------------------------------------ the tickets, and the runs at their time
+
+	/** A ticket not used yet: with which run, of which day, and whether one has been told that it is about to leave. */
+	record Biglietto(long day, Rotte.Corsa corsa, boolean told) {
+		Rotte.Luogo da() {
+			return new Rotte.Luogo(corsa.da(), corsa.mezzo());
+		}
 	}
 
 	private static final Map<UUID, Biglietto> TICKETS = new HashMap<>();
-	/** How far from the shelters one may be when the coach leaves. */
-	private static final double HERE = 48;
-
-	/** The next run for a comune from a moment on, today or on one of the next days: {day, run}; null when no coach goes there. */
-	static Map.Entry<Long, Corriere.Corsa> next(String comune, long day, double hour, int late) {
-		int now = (int) Math.floor(hour * 60);
-		for (long d = day; d < day + 4; d++) {
-			for (Corriere.Corsa c : Corriere.andata(comune, d)) {
-				if (d > day || c.parte() + late > now) {
-					return Map.entry(d, c);
-				}
-			}
-		}
-		return null;
-	}
 
 	/** Which run a player has a ticket for, or null. */
-	public static Biglietto ticketOf(UUID player) {
+	static Biglietto ticketOf(UUID player) {
 		return TICKETS.get(player);
 	}
 
-	private static void ticket(ServerPlayer p, String id, Meta m) {
-		long clock = p.level().getOverworldClockTime(), day = CityCalendar.day(clock);
-		if (Linee.sciopero(day)) {
-			p.sendSystemMessage(Component.translatable("trapani_mafia.provincia.sciopero").withStyle(ChatFormatting.YELLOW));
-			return;
-		}
-		Map.Entry<Long, Corriere.Corsa> run = next(id, day, CityCalendar.hour(clock), 0);
-		if (run == null) {
-			return;
-		}
-		Corriere.Corsa c = run.getValue();
-		if (run.getKey() != day) {
-			p.sendSystemMessage(Component.translatable("trapani_mafia.provincia.corse_finite", m.name(), c.linea().codice(), Corriere.ora(c.parte())).withStyle(ChatFormatting.YELLOW));
-			return;
-		}
-		Biglietto had = TICKETS.get(p.getUUID());
-		if (had == null || !had.comune().equals(id)) {
-			if (!EconomyService.pay(p, c.tappa().prezzo(), "trapani_mafia.ledger.provincia", id)) {
-				p.sendOverlayMessage(Component.translatable("trapani_mafia.justice.no_money"));
-				return;
-			}
-		}
-		TICKETS.put(p.getUUID(), new Biglietto(id, c, day, false));
-		p.sendSystemMessage(Component.translatable("trapani_mafia.provincia.biglietto", m.name(), Money.format(c.tappa().prezzo()), c.linea().codice(), Corriere.ora(c.parte())).withStyle(ChatFormatting.AQUA));
+	/** A ticket sold aboard: the run leaves with who has it. */
+	static void sell(ServerPlayer p, long day, Rotte.Corsa c) {
+		TICKETS.put(p.getUUID(), new Biglietto(day, c, true));
 	}
 
-	/** Twice a second: who has a ticket and is there leaves with the coach; who is not waits for the next one. */
+	/** How many minutes more a coach takes today, by the roads of the town at the other end; the trains and the boats keep their time. */
+	static int late(Rotte.Corsa c) {
+		return c.mezzo() != Fermate.Mezzo.CORRIERA ? 0 : Pendolari.ritardo.applyAsInt(c.a().equals(Rotte.TRAPANI) ? c.da() : c.a());
+	}
+
+	/** Twice a second: who has a ticket and is at the stop leaves with the run; who is not waits for the next one. */
 	static void tick(ServerLevel city) {
 		if (TICKETS.isEmpty()) {
 			return;
@@ -215,33 +219,34 @@ public final class Provincia {
 			if (p == null) {
 				continue;
 			}
-			boolean time = day > b.day() || day == b.day() && now >= b.corsa().parte();
+			Rotte.Corsa c = b.corsa();
+			boolean time = day > b.day() || day == b.day() && now >= c.parte();
 			if (!time) {
-				if (!b.told() && day == b.day() && b.corsa().parte() - now <= 8) {
-					TICKETS.put(e.getKey(), new Biglietto(b.comune(), b.corsa(), b.day(), true));
-					p.sendSystemMessage(Component.translatable("trapani_mafia.provincia.tra_poco", b.corsa().linea().codice(), TRIPS.get(b.comune()).name()).withStyle(ChatFormatting.AQUA));
+				if (!b.told() && day == b.day() && c.parte() - now <= 8) {
+					TICKETS.put(e.getKey(), new Biglietto(b.day(), c, true));
+					p.sendSystemMessage(Component.translatable("trapani_mafia.provincia.tra_poco", mezzo(c), Rotte.nome(c.a())).withStyle(ChatFormatting.AQUA));
 				}
 				continue;
 			}
-			Vec3 at = terminal();
-			if (p.level() == city && Math.hypot(p.getX() - at.x, p.getZ() - at.z) < HERE) {
+			// a run missed by hours is not the one that is leaving now
+			boolean leaving = day == b.day() && now - c.parte() <= 12;
+			if (leaving && p.level() == city && Rotte.qui(p.getX(), p.getZ()).contains(b.da())) {
 				TICKETS.remove(e.getKey());
-				p.stopRiding();
-				int late = Pendolari.ritardo.applyAsInt(b.comune());
-				p.sendSystemMessage(Component.translatable("trapani_mafia.provincia.si_parte", b.corsa().linea().codice(), TRIPS.get(b.comune()).name(), Corriere.ora(b.corsa().arriva() + late)).withStyle(ChatFormatting.AQUA));
+				int late = late(c);
+				p.sendSystemMessage(Component.translatable("trapani_mafia.provincia.si_parte", mezzo(c), Rotte.nome(c.a()), Corriere.ora(c.arriva() + late)).withStyle(ChatFormatting.AQUA));
 				if (late > 0) {
 					p.sendSystemMessage(Component.translatable("trapani_mafia.provincia.si_parte_tardi", late).withStyle(ChatFormatting.YELLOW));
 				}
-				Gite.begin(p, day, b.comune());
+				Gite.parte(p, c, late);
 				continue;
 			}
-			Map.Entry<Long, Corriere.Corsa> again = next(b.comune(), day, hour, 0);
+			Rotte.Prossima again = Rotte.prossima(List.of(b.da()), c.a(), day, hour);
 			if (again == null) {
 				TICKETS.remove(e.getKey());
 				continue;
 			}
-			TICKETS.put(e.getKey(), new Biglietto(b.comune(), again.getValue(), again.getKey(), false));
-			p.sendSystemMessage(Component.translatable(again.getKey() == day ? "trapani_mafia.provincia.persa" : "trapani_mafia.provincia.persa_domani", TRIPS.get(b.comune()).name(), Corriere.ora(again.getValue().parte())).withStyle(ChatFormatting.YELLOW));
+			TICKETS.put(e.getKey(), new Biglietto(again.day(), again.corsa(), false));
+			p.sendSystemMessage(Component.translatable(again.day() == day ? "trapani_mafia.provincia.persa" : "trapani_mafia.provincia.persa_domani", mezzo(c), Rotte.nome(c.a()), Corriere.ora(again.corsa().parte())).withStyle(ChatFormatting.YELLOW));
 		}
 	}
 }
