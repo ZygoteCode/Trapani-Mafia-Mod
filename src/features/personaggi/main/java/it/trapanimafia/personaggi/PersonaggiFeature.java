@@ -129,7 +129,7 @@ public final class PersonaggiFeature implements ModInitializer {
 		Vita.register();
 		ServerTickEvents.END_SERVER_TICK.register(Vita::tick);
 		for (Accessorio thing : Accessorio.values()) {
-			Item.Properties one = new Item.Properties().stacksTo(thing == Accessorio.SGOMBRO || thing == Accessorio.GIORNALE ? 16 : 1);
+			Item.Properties one = new Item.Properties().stacksTo(thing == Accessorio.SGOMBRO || thing == Accessorio.GIORNALE ? 16 : thing == Accessorio.SECCHIO_CALCINACCI ? 3 : 1);
 			ITEMS.put(thing, TrapaniItems.register(thing.id(), Item::new, thing.worn() ? one.equippable(EquipmentSlot.HEAD) : one));
 		}
 		ServerTickEvents.END_SERVER_TICK.register(CitizenAccessories::tick);

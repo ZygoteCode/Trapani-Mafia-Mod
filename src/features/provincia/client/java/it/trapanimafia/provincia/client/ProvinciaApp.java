@@ -7,6 +7,7 @@ import it.trapanimafia.core.provincia.Allerte;
 import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.core.provincia.Comuni.Problema;
 import it.trapanimafia.core.provincia.Mappa;
+import it.trapanimafia.economy.Money;
 import it.trapanimafia.memoria.client.MemoriaClient;
 import it.trapanimafia.memoria.client.PagineProvincia;
 import it.trapanimafia.phone.client.PhoneApps;
@@ -14,12 +15,15 @@ import it.trapanimafia.provincia.Acquedotto;
 import it.trapanimafia.provincia.AllerteMeteo;
 import it.trapanimafia.provincia.Amministrazione;
 import it.trapanimafia.provincia.Bollettino;
+import it.trapanimafia.provincia.CantieriEuro;
+import it.trapanimafia.provincia.CaseAntiche;
 import it.trapanimafia.provincia.Consorzio;
 import it.trapanimafia.provincia.Demografia;
 import it.trapanimafia.provincia.Elezioni;
 import it.trapanimafia.provincia.GiroAutobotte;
 import it.trapanimafia.provincia.ProvinciaServer;
 import it.trapanimafia.provincia.Racconto;
+import it.trapanimafia.provincia.Rinascita;
 import it.trapanimafia.provincia.StatoProvincia;
 import it.trapanimafia.provincia.Strade;
 import it.trapanimafia.provincia.Tratte;
@@ -302,6 +306,106 @@ final class ProvinciaApp implements PhoneApps.App {
 			y = wrap(g, font, Component.translatable(key + "posta"), x, y, w, GOLD);
 		}
 		return wrap(g, font, Component.translatable(key + "farmacia", Demografia.farmacia(c.zona(), s.giorno).nome()), x, y, w, SOFT) + 2;
+	}
+
+	/** The colours of the plaster a town allows, as they look on the wall: in the order of Restauro.colore. */
+	private static final int[] INTONACI = {0xFFEFEBE2, 0xFFE9DEC5, 0xFFD5AD6B, 0xFFDEB19A, 0xFFC3885B, 0xFFE2CC95};
+
+	/** The houses for one euro of a comune: those still free, how far the others are, and what to do with one's own. */
+	private int euro(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s, Comuni.Profilo c) {
+		if (!Rinascita.adatto(c)) {
+			return y;
+		}
+		String key = "trapani_mafia.euro.";
+		var me = Minecraft.getInstance().player;
+		String who = me == null ? "" : me.getUUID().toString();
+		y = wrap(g, font, Component.translatable(key + "titolo").withStyle(ChatFormatting.BOLD), x, y + 2, w, HEAD);
+		List<Rinascita.Casa> all = s.rinascita.paesi.getOrDefault(c.id(), List.of());
+		int done = s.rinascita.finite(c.id());
+		if (all.isEmpty()) {
+			return wrap(g, font, Component.translatable(key + "nessuna", done), x, y, w, GREY) + 2;
+		}
+		if (done > 0) {
+			y = wrap(g, font, Component.translatable(key + "riaperte", done), x, y, w, GOOD);
+		}
+		List<CaseAntiche.Vecchia> where = CaseAntiche.di(c.id());
+		if (where == null) {
+			return wrap(g, font, Component.translatable(KEY + "attesa"), x, y, w, GREY) + 2;
+		}
+		for (Rinascita.Casa h : all) {
+			if (h.quale >= where.size()) {
+				continue;
+			}
+			CaseAntiche.Vecchia v = where.get(h.quale);
+			boolean mine = h.di(who), free = h.fase == Rinascita.Fase.LIBERA;
+			int from = y, in = x + 7, wide = w - 7;
+			y = wrap(g, font, Component.translatable(key + "voce", v.via(), v.metri()).withStyle(ChatFormatting.BOLD), in, y, wide, INK);
+			Component stage = Component.translatable(key + "fase." + h.fase.name().toLowerCase(Locale.ROOT), Money.format(Rinascita.CAUZIONE));
+			if (free) {
+				y = wrap(g, font, stage, in, y, wide, GOLD);
+			} else if (mine) {
+				y = wrap(g, font, Component.translatable(key + "tua").withStyle(ChatFormatting.BOLD), in, y, wide, GOOD);
+				if (h.fase == Rinascita.Fase.FINITA) {
+					y = wrap(g, font, stage, in, y, wide, GOOD);
+				} else {
+					y = wrap(g, font, h.fino != null ? Component.translatable(key + "in_corso", stage, Racconto.SCHERMO.giorni(Math.max(1, h.fino - s.giorno))) : Component.translatable(key + "da_pagare", stage, Money.format(Rinascita.costo(h.fase, v.metri()))), in, y, wide, SOFT);
+					// how far the works are: six pieces
+					for (int k = 1; k < Rinascita.Fase.FINITA.ordinal(); k++) {
+						int px = in + (k - 1) * (wide / 5);
+						g.fill(px, y + 1, px + wide / 5 - 2, y + 5, k < h.fase.ordinal() ? GOOD : k == h.fase.ordinal() ? h.fino != null ? 0xFFC08A2E : 0xFFE0C88E : 0xFFD6DCE2);
+					}
+					y += 8;
+					if (h.fase == Rinascita.Fase.SGOMBERO && h.fino == null) {
+						y = wrap(g, font, Component.translatable(key + "a_mano"), in, y, wide, GREY);
+					}
+					if (h.fase == Rinascita.Fase.FINITURE && h.fino == null) {
+						y = wrap(g, font, Component.translatable(key + "colore"), in, y, wide, INK);
+						for (int k = 0; k < INTONACI.length; k++) {
+							int px = in + k * 17, colour = k;
+							g.fill(px, y, px + 14, y + 12, k == h.colore ? INK : 0xFFB9C0C6);
+							g.fill(px + 1, y + 1, px + 13, y + 11, INTONACI[k]);
+							touch(px, y, px + 14, y + 12, () -> ClientPlayNetworking.send(new CantieriEuro.Mossa(c.id(), h.quale, "colore", colour)));
+						}
+						y += 15;
+					}
+					y = wrap(g, font, Component.translatable(key + "scade", Racconto.SCHERMO.giorni(Math.max(0, h.scadenza - s.giorno))), in, y, wide, GREY);
+				}
+			} else {
+				y = wrap(g, font, Component.translatable(key + "di", h.nuovi() ? Component.translatable("trapani_mafia.rinascita.chi." + h.nome) : Component.literal(h.nome)).append(": ").append(stage), in, y, wide, SOFT);
+			}
+			int at = in;
+			at = bottone(g, font, at, y, Component.translatable(key + "portami"), LINK, () -> {
+				it.trapanimafia.world.route.GrandeVia.closed = () -> Strade.chiuse(s);
+				it.trapanimafia.world.client.Navigator.go(Component.literal(v.via()), v.x(), v.z(), 0x2F6B4F);
+				Minecraft.getInstance().gui.setScreen(null);
+			});
+			if (free && me != null && Math.hypot(me.getX() - v.x(), me.getZ() - v.z()) < 40 && Rinascita.inCorso(s, who) == null) {
+				at = bottone(g, font, at, y, Component.translatable(key + "prendi"), GOOD, () -> ClientPlayNetworking.send(new CantieriEuro.Mossa(c.id(), h.quale, "prendi", 0)));
+			}
+			if (mine && h.fase != Rinascita.Fase.FINITA) {
+				if (h.fino == null) {
+					at = bottone(g, font, at, y, Component.translatable(key + "ordina"), GOOD, () -> ClientPlayNetworking.send(new CantieriEuro.Mossa(c.id(), h.quale, "paga", 0)));
+				}
+				if (at + font.width(Component.translatable(key + "rinuncia")) + 8 > x + w) {
+					at = in;
+					y += 15;
+				}
+				bottone(g, font, at, y, Component.translatable(key + "rinuncia"), 0xFF9A7B73, () -> ClientPlayNetworking.send(new CantieriEuro.Mossa(c.id(), h.quale, "rinuncia", 0)));
+			}
+			y += 15;
+			g.fill(x, from + 1, x + 3, y - 3, mine ? GOOD : free ? 0xFFE0B040 : 0xFFB9C0C6);
+			y += 2;
+		}
+		return wrap(g, font, Component.translatable(key + "regola").withStyle(ChatFormatting.ITALIC), x, y, w, GREY) + 3;
+	}
+
+	/** A button as wide as its words. @return where the next one begins */
+	private int bottone(GuiGraphicsExtractor g, Font font, int x, int y, Component words, int colour, Runnable does) {
+		int wide = font.width(words) + 8;
+		g.fill(x, y, x + wide, y + 13, colour);
+		g.text(font, words, x + 4, y + 3, 0xFFFFFFFF, false);
+		touch(x, y, x + wide, y + 13, does);
+		return x + wide + 4;
 	}
 
 	private static int share(GuiGraphicsExtractor g, Font font, int x, int y, int w, Component what, double much) {
@@ -807,6 +911,7 @@ final class ProvinciaApp implements PhoneApps.App {
 		y += 11;
 		y = water(g, font, x, y, w, s, c);
 		y = people(g, font, x, y, w, s, c);
+		y = euro(g, font, x, y, w, s, c);
 		Problema bad = s.guaio(c.id());
 		if (bad != null) {
 			y = wrap(g, font, Component.translatable(KEY + "guaio." + bad.name().toLowerCase(Locale.ROOT)).withStyle(ChatFormatting.BOLD), x, y, w, BAD);

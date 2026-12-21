@@ -115,6 +115,9 @@ class CityPreviewTest {
 		int changed = 0;
 		// in the towns of the province many houses are shut (phase 20 [PV-16])
 		var people = it.trapanimafia.provincia.StatoProvincia.nuovo(now.day());
+		if (System.getenv("TRAPANI_EURO") != null) { // the houses of the calls have their own boards
+			it.trapanimafia.core.provincia.Comuni.all().forEach(c -> people.rinascita.uscite.put(c.id(), it.trapanimafia.provincia.Rinascita.VECCHIE));
+		}
 		LotLife.vuoti = it.trapanimafia.provincia.CaseVuote.di(people);
 		for (int b : city.index().buildings(x0, z0, x1, z1)) {
 			for (int li = 0; li < Math.max(1, city.data().buildings().get(b).lots().size()); li++) {
@@ -169,6 +172,41 @@ class CityPreviewTest {
 			}
 		}
 		LotLife.vuoti = null;
+		// the houses for one euro one wants to see: TRAPANI_EURO="salemi/0/LIBERA/2;..." (town, which one, stage, colour of the plaster)
+		String euro = System.getenv("TRAPANI_EURO");
+		for (String one : euro == null || euro.isBlank() ? new String[0] : euro.split(";")) {
+			String[] v = one.split("/");
+			var old = it.trapanimafia.provincia.CaseAntiche.trova(v[0]).get(Integer.parseInt(v[1]));
+			var stage = it.trapanimafia.provincia.Rinascita.Fase.valueOf(v[2]);
+			var blocks = new it.trapanimafia.provincia.Restauro.Mondo() {
+				@Override
+				public BlockState guarda(net.minecraft.core.BlockPos at) {
+					return world.apply(at);
+				}
+
+				@Override
+				public void metti(net.minecraft.core.BlockPos at, BlockState state) {
+					ProtoChunk chunk = chunks.get(((long) (at.getX() >> 4) << 32) | ((at.getZ() >> 4) & 0xFFFFFFFFL));
+					if (chunk != null) {
+						chunk.setBlockState(at, state, 0);
+					}
+				}
+			};
+			var state = it.trapanimafia.provincia.Restauro.rovina(blocks, it.trapanimafia.provincia.CaseAntiche.dati(v[0], true), old);
+			it.trapanimafia.provincia.Restauro.porta(blocks, state, stage.ordinal() < 3 ? 0 : stage.ordinal() - 2, v.length > 3 ? Integer.parseInt(v[3]) : 2);
+			for (var s : it.trapanimafia.provincia.Cantiere.cose(old, stage)) {
+				up += town.raise(s) ? 1 : 0;
+			}
+			if (stage == it.trapanimafia.provincia.Rinascita.Fase.FINITA && System.getenv("TRAPANI_CENA") != null) { // the dinner with the neighbours
+				java.util.List<it.trapanimafia.world.signals.Premises.Spot> chairs = new java.util.ArrayList<>();
+				var table = it.trapanimafia.provincia.CenaVicini.posto(town, m -> m.keySet().stream().allMatch(p -> town.has(p.getX(), p.getZ())), old, chairs);
+				if (table != null) {
+					town.raise(new it.trapanimafia.world.live.SetUps.SetUp("cena", old.x(), old.z(), 0, 24, () -> table));
+					System.out.println("SEDIE " + chairs.stream().map(c -> c.x() + "," + c.y() + "," + c.z() + "," + c.way()).toList());
+				}
+			}
+			System.out.println("casa a un euro: " + old.via() + " a " + old.x() + "," + old.z() + " verso " + old.fronte().verso() + ", " + stage);
+		}
 		if (System.getenv("TRAPANI_BUCHE") != null) { // the holes of the worn roads, as if every stretch had that surface
 			var province = it.trapanimafia.provincia.StatoProvincia.nuovo(now.day());
 			province.fondo.replaceAll((id, v) -> Integer.parseInt(System.getenv("TRAPANI_BUCHE")));

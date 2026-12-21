@@ -14,7 +14,6 @@ import it.trapanimafia.economy.EconomyService;
 import it.trapanimafia.economy.Money;
 import it.trapanimafia.events.corrieri.Corrieri;
 import it.trapanimafia.phone.PhoneService;
-import it.trapanimafia.realestate.PropertyRegistry;
 import it.trapanimafia.realestate.RealEstateService;
 import it.trapanimafia.residents.ResidentsFeature;
 import it.trapanimafia.residents.entity.CittadinoEntity;
@@ -177,13 +176,9 @@ public final class Posta implements DialogueOptions.Provider {
 	// ------------------------------------------------------------------ the bills of who has a home
 
 	private static int[] home(MinecraftServer server, UUID player) {
-		for (Map.Entry<String, PropertyRegistry.Ownership> e : RealEstateService.holdings(server, player)) {
-			if (!e.getValue().kind().equals(RealEstateService.BUSINESS) && !e.getValue().kind().equals(RealEstateService.CAPANNONE)) {
-				return new int[] {e.getValue().x(), e.getValue().z()};
-			}
-		}
-		return null;
+		return RealEstateService.portaInCitta(server, player);
 	}
+
 
 	static List<Bolletta> bills(ServerPlayer p) {
 		return p.getAttachedOrElse(BOLLETTE, List.of());

@@ -259,6 +259,39 @@ class App:
             y = g.wrap(self.t(key + "posta"), x, y, w, GOLD)
         return g.wrap(self.t(key + "farmacia", q["farmacia"]), x, y, w, SOFT) + 2
 
+    def euro(self, g, x, y, w, name):
+        """The houses for one euro: ProvinciaApp.euro."""
+        key = "trapani_mafia.euro."
+        y = g.wrap(self.t(key + "titolo"), x, y + 2, w, HEAD, True)
+        y = g.wrap(self.t(key + "riaperte", 2), x, y, w, GOOD)
+        for h in self.d["euro"][name]:
+            start, ix, wide = y, x + 7, w - 7
+            free = h["fase"] == "libera"
+            y = g.wrap(self.t(key + "voce", h["via"], h["metri"]), ix, y, wide, INK, True)
+            stage = self.t(key + "fase." + h["fase"], "500,00 €")
+            if free:
+                y = g.wrap(stage, ix, y, wide, GOLD)
+            elif h["mia"]:
+                y = g.wrap(self.t(key + "tua"), ix, y, wide, GOOD, True)
+                y = g.wrap(self.t(key + "in_corso", stage, self.giorni(h["giorni"])), ix, y, wide, SOFT)
+                for k in range(1, 6):
+                    px = ix + (k - 1) * (wide // 5)
+                    g.fill(px, y + 1, px + wide // 5 - 2, y + 5, GOOD if k < h["ordine"] else 0xFFC08A2E if k == h["ordine"] else 0xFFD6DCE2)
+                y += 8
+                y = g.wrap(self.t(key + "scade", self.giorni(h["scade"])), ix, y, wide, GREY)
+            else:
+                y = g.wrap(self.t(key + "di", self.t("trapani_mafia.rinascita.chi." + h["nome"])) + ": " + stage, ix, y, wide, SOFT)
+            at = ix
+            for words, colour in [("portami", LINK)] + ([("prendi", GOOD)] if free and h["via"] == self.d["euro"][name][1]["via"] else []) + ([("rinuncia", 0xFF9A7B73)] if h["mia"] else []):
+                text = self.t(key + words)
+                g.fill(at, y, at + g.width(text) + 8, y + 13, colour)
+                g.text(text, at + 4, y + 3, 0xFFFFFFFF)
+                at += g.width(text) + 12
+            y += 15
+            g.fill(x, start + 1, x + 3, y - 3, GOOD if h["mia"] else 0xFFE0B040 if free else 0xFFB9C0C6)
+            y += 2
+        return g.wrap(self.t(key + "regola"), x, y, w, GREY, italic=True) + 3
+
     def si_svuota(self, g, x, y, w):
         """The map by how many leave, and who loses and who gains: ProvinciaApp.leaving."""
         y = self.tabs(g, x, y, w, 0)
@@ -278,6 +311,8 @@ class App:
         rows = sorted(((100 * v["abitanti"] / v["storia"][0] - 100, self.profiles[k]["nome"]) for k, v in self.s["demografia"]["paesi"].items()))
         for change, town in rows[:6] + [r for r in rows[-3:] if r[0] > 0]:
             middle, wide = x + w - 58, min(34, abs(change) * 1.9)
+            while g.width(town) > w - 98:  # as the game cuts it
+                town = town[:-1]
             g.text(town, x, y, INK)
             much = ("%+.1f%%" % change).replace(".", ",")
             g.text(much, x + w - g.width(much), y, BAD if change < 0 else GOOD)
@@ -303,6 +338,8 @@ class App:
                 g.fill(x + w - 72, y + 2, x + w - 72 + 72 * v / 100, y + 7, 0xFF000000 | r[0] << 16 | r[1] << 8 | r[2])
                 y += 11
             y = self.gente(g, x, y, w, name)
+            if name in self.d.get("euro", {}):
+                y = self.euro(g, x, y, w, name)
             y = g.wrap(self.t("oggi_qui"), x, y + 2, w, HEAD, True)
             return self.news(g, x, y, w, name, 4)
         return page
@@ -548,7 +585,7 @@ def main():
     affianca(os.path.join(OUT, "telefono-orari.png"), more, "Le pagine Orari e Agenda dell'app Provincia, disegnate fuori dal gioco con gli stessi dati e le stesse misure: non sono schermate.")
     affianca(os.path.join(OUT, "telefono.png"), phones, "L'app Provincia disegnata fuori dal gioco con gli stessi dati e le stesse misure: non è una schermata. Le pagine lunghe sono mostrate per intero.")
     people = []
-    for draw in (app.si_svuota, app.paese("vita"), app.paese("san_vito_lo_capo")):
+    for draw in (app.si_svuota, app.paese("salemi"), app.paese("vita"), app.paese("san_vito_lo_capo")):
         p = Telefono(app.lang["trapani_mafia.phone.app.provincia"], HEAD, lungo=True, ora="11:20")
         p.pagina(draw)
         people.append(p)

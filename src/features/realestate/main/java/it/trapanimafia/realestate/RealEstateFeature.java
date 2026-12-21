@@ -112,7 +112,8 @@ public final class RealEstateFeature implements ModInitializer {
 		// the taxi knows the way home
 		it.trapanimafia.vehicles.TaxiService.addDestinations(p -> {
 			java.util.Map.Entry<String, PropertyRegistry.Ownership> home = RealEstateService.home(p.level().getServer(), p.getUUID());
-			return home == null ? java.util.List.of() : java.util.List.of(new it.trapanimafia.vehicles.TaxiService.Destination("casa",
+			var city = it.trapanimafia.world.CityRepository.get();
+			return home == null || city != null && !city.data().inRegion(home.getValue().x(), home.getValue().z()) ? java.util.List.of() : java.util.List.of(new it.trapanimafia.vehicles.TaxiService.Destination("casa",
 					"trapani_mafia.taxi.home", home.getValue().x(), home.getValue().z()));
 		});
 		// in the house of a player the lamps and the shutters are theirs

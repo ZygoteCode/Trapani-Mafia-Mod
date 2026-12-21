@@ -103,10 +103,19 @@ public final class Paesani {
 
 	private static final Map<String, Luogo.Vita> LIVES = new ConcurrentHashMap<>();
 
+	/** The houses of a square nobody may live in, by their numbers: asked where the people are made, aside. */
+	public static volatile java.util.function.Function<CityRepository.Loaded, Set<Long>> riservate = square -> Set.of();
+
 	/** The part of the province a key stands for: a square without what the city's own dataset covers, or that dataset without the comune of Trapani. */
-	private static Luogo place(long key) {
+	private static Luogo place(long key, CityRepository.Loaded data) {
 		CityRepository.Loaded city = CityRepository.get();
+		Set<Long> kept = riservate.apply(data);
 		return new Luogo() {
+			@Override
+			public boolean vuota(long seme) {
+				return kept.contains(seme);
+			}
+
 			@Override
 			public boolean here(int flags, double x, double z) {
 				return key == HINTERLAND ? (flags & CityEnums.FLAG_IN_COMUNE) == 0 : city == null || !city.data().inRegion((int) x, (int) z);
@@ -135,7 +144,7 @@ public final class Paesani {
 			return new Gente(key, new Census(Census.VERSION, seed, "", List.of()), new PlaceBook(emptyOf(), Luogo.TRAPANI));
 		}
 		long t0 = System.nanoTime();
-		Luogo where = place(key);
+		Luogo where = place(key, data);
 		PlaceBook places = new PlaceBook(data.data(), where);
 		Census census = CensusGenerator.generate(data.data(), places, seed, where, "paese:" + key + ":", FLATS, MOST);
 		TrapaniMafiaMod.LOGGER.info("Gente della provincia, riquadro {}: {} persone in {} ms", key == HINTERLAND ? "attorno a Trapani" : (int) (key >> 32) + " " + (int) key, census.size(), (System.nanoTime() - t0) / 1_000_000);

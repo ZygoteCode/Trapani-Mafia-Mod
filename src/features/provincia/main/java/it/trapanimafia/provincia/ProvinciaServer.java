@@ -80,6 +80,7 @@ public final class ProvinciaServer {
 			ChiusureInStrada.aggiorna(server, null);
 			Volontari.clear();
 			GiroAutobotte.clear();
+			CenaVicini.clear();
 			AcquaInPaese.aggiorna(server, null);
 		});
 		ServerTickEvents.END_SERVER_TICK.register(server -> {

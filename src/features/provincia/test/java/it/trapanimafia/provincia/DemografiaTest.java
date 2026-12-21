@@ -69,6 +69,17 @@ class DemografiaTest {
 		}
 	}
 
+	@Test
+	void theYearsBefore() {
+		StatoProvincia s = StatoProvincia.nuovo(0);
+		for (Comuni.Profilo c : Comuni.all()) {
+			Demografia.Vita v = Demografia.di(s, c.id());
+			assertEquals(Demografia.STORIA, v.storia.size());
+			int w = c.problema(Problema.SPOPOLAMENTO);
+			assertTrue(w == 0 ? v.storia.getFirst() < v.storia.getLast() : v.storia.getFirst() > v.storia.getLast(), c.nome() + ", weight " + w + ": " + v.storia + ", what empties was fuller");
+		}
+	}
+
 	private static double change(StatoProvincia s, Map<String, Integer> before, int from, int to) {
 		double was = 0, is = 0;
 		for (Comuni.Profilo c : Comuni.all()) {
@@ -114,9 +125,10 @@ class DemografiaTest {
 		for (Rinascita.Fase f = Rinascita.Fase.PROGETTO; f != Rinascita.Fase.FINITA; f = h.fase) {
 			if (f == Rinascita.Fase.SGOMBERO) {
 				for (int k = 1; k < Rinascita.CARRIOLE; k++) {
-					assertFalse(Rinascita.carriola(s, salemi, h, day));
+					assertFalse(Rinascita.scarica(s, salemi, h, 1, false, day));
 				}
-				assertTrue(Rinascita.carriola(s, salemi, h, day), "by hand");
+				assertTrue(Rinascita.scarica(s, salemi, h, 1, true, day), "by hand");
+				assertEquals(Rinascita.CARRIOLE, h.carriole);
 				continue;
 			}
 			assertTrue(Rinascita.paga(h, day));

@@ -18,6 +18,9 @@ public final class ProvinciaFeature implements ModInitializer {
 		AcquaInPaese.register();
 		GiroAutobotte.register();
 		CaseVuote.register();
+		it.trapanimafia.residents.sim.Paesani.riservate = CaseAntiche::riservate;
+		CantieriEuro.register();
+		Listino.register();
 		Partiti.register();
 		Servizi.register();
 		it.trapanimafia.provincia.fuoco.Fuochi.register();

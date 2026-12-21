@@ -70,6 +70,25 @@ class ProvinciaAnteprimaTest {
 			Strade.Ritardo r = Strade.ritardo(s, c, today);
 			late.put(c.id(), Map.of("minuti", r.minuti(), "colpa", r.colpa() == null ? "" : r.colpa().strada()));
 		}
+		// the houses for one euro of Salemi as somebody who is mending one sees them
+		List<Rinascita.Casa> houses = s.rinascita.paesi.computeIfAbsent("salemi", k -> new ArrayList<>());
+		houses.clear();
+		Rinascita.Fase[] stages = {Rinascita.Fase.TETTO, Rinascita.Fase.LIBERA, Rinascita.Fase.FINITURE, Rinascita.Fase.LIBERA};
+		List<Object> shown = new ArrayList<>();
+		for (int k = 0; k < stages.length; k++) {
+			Rinascita.Casa h = new Rinascita.Casa();
+			h.quale = k;
+			if (stages[k] != Rinascita.Fase.LIBERA) {
+				Rinascita.prende(h, k == 0 ? "io" : Rinascita.NUOVI, k == 0 ? "io" : "3", s.giorno - 9);
+				h.fase = stages[k];
+				h.fino = k == 0 ? (Long) (s.giorno + 2) : null;
+			}
+			houses.add(h);
+			CaseAntiche.Vecchia v = CaseAntiche.trova("salemi").get(k);
+			shown.add(Map.of("via", v.via(), "metri", v.metri(), "fase", h.fase.name().toLowerCase(), "ordine", h.fase.ordinal(), "mia", h.di("io"), "nome", h.nome, "giorni", h.fino == null ? 0 : h.fino - s.giorno, "scade", h.scadenza == null ? 0 : h.scadenza - s.giorno));
+		}
+		s.rinascita.uscite.put("salemi", 6);
+		out.put("euro", Map.of("salemi", shown));
 		out.put("tratte", roads);
 		out.put("comuni", towns);
 		out.put("ritardi", late);

@@ -16,7 +16,6 @@ import it.trapanimafia.economy.EconomyService;
 import it.trapanimafia.economy.Money;
 import it.trapanimafia.events.EventsFeature;
 import it.trapanimafia.phone.PhoneService;
-import it.trapanimafia.realestate.PropertyRegistry;
 import it.trapanimafia.realestate.RealEstateService;
 import it.trapanimafia.residents.ResidentsFeature;
 import it.trapanimafia.residents.entity.CittadinoEntity;
@@ -579,13 +578,9 @@ public final class Corrieri implements DialogueOptions.Provider {
 
 	/** The door of a player's home, or null when they have none. */
 	private static int[] home(MinecraftServer server, ServerPlayer p) {
-		for (Map.Entry<String, PropertyRegistry.Ownership> e : RealEstateService.holdings(server, p.getUUID())) {
-			if (!e.getValue().kind().equals(RealEstateService.BUSINESS) && !e.getValue().kind().equals(RealEstateService.CAPANNONE)) {
-				return new int[] {e.getValue().x(), e.getValue().z()};
-			}
-		}
-		return null;
+		return RealEstateService.portaInCitta(server, p.getUUID());
 	}
+
 
 	/** A van comes to the street of a door: it starts behind, drives to the place in double file. */
 	private static boolean start(ServerLevel city, Pacco parcel, int doorX, int doorZ, int firm) {

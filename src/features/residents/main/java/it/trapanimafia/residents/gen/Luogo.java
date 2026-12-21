@@ -27,6 +27,11 @@ public interface Luogo {
 
 	Vita life(int x, int z);
 
+	/** Whether nobody may live in a house, by its number (LotLife.seme): an old one the town gives away (phase 20 [PV-17]). */
+	default boolean vuota(long seme) {
+		return false;
+	}
+
 	/** The middle of the town a place is in, {x, z}, where its people go of an evening; null where every quarter has its own. */
 	default int[] heart(int x, int z) {
 		return null;

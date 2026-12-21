@@ -2,19 +2,12 @@ package it.trapanimafia.provincia;
 
 import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.core.provincia.Comuni.Problema;
+import it.trapanimafia.provincia.Facciate.Colonna;
+import it.trapanimafia.provincia.Facciate.Fronte;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.CityTerrain;
-import it.trapanimafia.world.city.CityEnums.BuildingKind;
 import it.trapanimafia.world.city.CityEnums.PoiKind;
-import it.trapanimafia.world.city.CityFeatures.Building;
-import it.trapanimafia.world.city.CityFeatures.Lot;
-import it.trapanimafia.world.city.CityFeatures.Poi;
 import it.trapanimafia.world.gen.CityHash;
-import it.trapanimafia.world.gen.Facades;
-import it.trapanimafia.world.gen.Fronts.Front;
-import it.trapanimafia.world.gen.House;
-import it.trapanimafia.world.gen.Houses;
-import it.trapanimafia.world.gen.monument.Monument;
 import it.trapanimafia.world.live.LotLife;
 import it.trapanimafia.world.live.Pieces;
 import it.trapanimafia.world.live.SetUps;
@@ -34,17 +27,9 @@ import java.util.concurrent.ConcurrentHashMap;
  * house of the town shuts, when somebody comes back one opens again. Nothing of this is written in the world for good.
  */
 public final class CaseVuote implements LotLife.Vuoti {
-	/** One column of a front on the street: the cell before the wall, and whether something can hang there and stand at its foot. */
-	private record Colonna(int x, int z, boolean muro, boolean libera) {
-	}
-
-	/** A house by its front on the street: the column of its door, whether that is a door of one leaf, whether there is a shop nobody knows of, or a place of the map, which way it looks. */
-	private record Fronte(String paese, String id, long seme, boolean intera, boolean bottega, Poi luogo, List<Colonna> colonne, int porta, boolean anta, int verso) {
-	}
-
 	/** How many squares of the world keep their fronts. */
 	private static final int KEPT = 80;
-	private static final String[] ERBE = {"erbacce_parietaria", "erbacce_gramigna", "erbacce_cappero"};
+	static final String[] ERBE = {"erbacce_parietaria", "erbacce_gramigna", "erbacce_cappero"};
 	private static final Map<Long, List<Fronte>> FRONTI = java.util.Collections.synchronizedMap(new LinkedHashMap<>(64, 0.75f, true) {
 		@Override
 		protected boolean removeEldestEntry(Map.Entry<Long, List<Fronte>> eldest) {
@@ -81,6 +66,10 @@ public final class CaseVuote implements LotLife.Vuoti {
 		StatoProvincia s = stato.get();
 		if (s == null) {
 			return false;
+		}
+		CaseAntiche.Vecchia old = CaseAntiche.of(town, seed);
+		if (old != null) {
+			return Rinascita.fase(s, town, old.quale()) != Rinascita.Fase.FINITA; // one of the houses for one euro: shut until somebody has mended it
 		}
 		Comuni.Profilo c = Comuni.of(town);
 		int roll = sorte(seed), shut = (int) Demografia.di(s, town).case_;
@@ -132,7 +121,7 @@ public final class CaseVuote implements LotLife.Vuoti {
 				Util.backgroundExecutor().execute(() -> {
 					List<Fronte> found = List.of();
 					try {
-						found = fronti(data, x0, z0, side);
+						found = Facciate.del(data, x0, z0, side);
 					} catch (RuntimeException e) {
 						it.trapanimafia.TrapaniMafiaMod.LOGGER.warn("Case vuote: {} {}", x0, z0, e);
 					}
@@ -142,17 +131,28 @@ public final class CaseVuote implements LotLife.Vuoti {
 			}
 			return null;
 		}
-		return cose(s, fronts, day);
+		// the houses for one euro have boards of their own: first one has to know which they are
+		boolean known = true;
+		for (Fronte f : fronts) {
+			known &= !Rinascita.adatto(Comuni.of(f.paese())) || CaseAntiche.di(f.paese()) != null;
+		}
+		return known ? cose(s, fronts, day) : null;
 	}
 
 	/** What hangs on the houses of a square on a day, worked out here and now: for the previews and the tests. */
 	public static List<SetUps.SetUp> cose(StatoProvincia s, CityRepository.Loaded data, long day, int x0, int z0, int side) {
-		return cose(s, fronti(data, x0, z0, side), day);
+		List<Fronte> fronts = Facciate.del(data, x0, z0, side);
+		fronts.stream().map(Fronte::paese).distinct().filter(t -> Rinascita.adatto(Comuni.of(t))).forEach(CaseAntiche::trova);
+		return cose(s, fronts, day);
 	}
 
 	private static List<SetUps.SetUp> cose(StatoProvincia s, List<Fronte> fronts, long day) {
 		List<SetUps.SetUp> out = new ArrayList<>();
 		for (Fronte f : fronts) {
+			CaseAntiche.Vecchia one = CaseAntiche.of(f.paese(), f.seme());
+			if (one != null && Rinascita.fase(s, f.paese(), one.quale()) != null) {
+				continue; // the works have their own things there (Cantiere)
+			}
 			Demografia.Vita v = Demografia.di(s, f.paese());
 			Comuni.Profilo c = Comuni.of(f.paese());
 			int h = (int) Math.floorMod(CityHash.mix(f.seme() ^ 0x5B0F0L), 1_000_000L), home = sorte(f.seme()), shop = sorteBottega(f.seme());
@@ -177,9 +177,9 @@ public final class CaseVuote implements LotLife.Vuoti {
 			}
 			Colonna door = f.colonne().get(f.porta());
 			int weeds = season ? 0 : old ? 62 : shut ? 34 : 18;
-			out.add(SetUps.SetUp.loose(SetUps.FAR + "vuota/" + f.id(), door.x(), door.z(), 0, 24, () -> {
+			out.add(SetUps.SetUp.loose(SetUps.FAR + "vuota/" + f.id() + "/" + door.x(), door.x(), door.z(), 0, 24, () -> {
 				Pieces p = new Pieces();
-				int beside = accanto(f);
+				int beside = f.accanto(1);
 				for (int k = 0; k < f.colonne().size(); k++) {
 					Colonna q = f.colonne().get(k);
 					boolean sign = k == beside && !hang.isEmpty() && hang.getFirst()[1].equals("accanto");
@@ -201,92 +201,6 @@ public final class CaseVuote implements LotLife.Vuoti {
 			}));
 		}
 		return out;
-	}
-
-	/** The column beside the door where a board can hang: on one side or on the other, the nearest. */
-	private static int accanto(Fronte f) {
-		int first = f.seme() % 2 == 0 ? 1 : -1;
-		for (int r = 1; r <= 4; r++) {
-			for (int way = first; way == first || way == -first; way = way == first ? -first : 99) {
-				int k = f.porta() + r * way;
-				if (k >= 0 && k < f.colonne().size() && f.colonne().get(k).muro() && f.colonne().get(k).libera()) {
-					return k;
-				}
-			}
-		}
-		return -1;
-	}
-
-	/** The fronts with a door of the houses of a square that belong to a town: any thread. */
-	private static List<Fronte> fronti(CityRepository.Loaded data, int x0, int z0, int side) {
-		List<Fronte> out = new ArrayList<>();
-		for (int b : data.index().buildings(x0, z0, x0 + side, z0 + side)) {
-			Building bd = data.data().buildings().get(b);
-			if (!Facades.grammar(bd.kind()) || bd.lots().isEmpty() || Monument.ofBuilding(data.data(), b) != null || !abitata(bd.kind())) {
-				continue;
-			}
-			House house = null;
-			for (int li = 0; li < bd.lots().size(); li++) {
-				Lot l = bd.lots().get(li);
-				if (l.doorX() == Integer.MIN_VALUE || l.doorX() < x0 || l.doorZ() < z0 || l.doorX() >= x0 + side || l.doorZ() >= z0 + side) {
-					continue;
-				}
-				String town = AcquaInPaese.paese(l.doorX(), l.doorZ());
-				if (town == null) {
-					continue;
-				}
-				house = house == null ? Houses.of(data.data(), data.index(), b) : house;
-				if (house == null) {
-					break;
-				}
-				Poi place = Houses.business(data.data(), data.index(), b, li);
-				int level = CityTerrain.lotY(data.data(), data.index(), b, li);
-				for (Map.Entry<Front, Facades.Sheet> e : house.lot(li).sheets().entrySet()) {
-					Front f = e.getKey();
-					if (f.door < 0 || f.yard) {
-						continue;
-					}
-					List<Colonna> columns = new ArrayList<>();
-					boolean shutter = false;
-					for (int c = 0; c < f.length(); c++) {
-						int x = f.x(c) + f.side.dx, z = f.z(c) + f.side.dz, y = CityTerrain.streetY(x, z) + 1 - level;
-						columns.add(new Colonna(x, z, piano(e.getValue(), c, y) && piano(e.getValue(), c, y + 1), vuoto(e.getValue(), c, y) && vuoto(e.getValue(), c, y + 1)));
-						shutter |= y >= 1 && y < e.getValue().out[c].length && e.getValue().out[c][y] != null && e.getValue().out[c][y].contains("serranda");
-					}
-					String door = e.getValue().wall[f.door][1];
-					int way = switch (f.side) {
-						case NORTH -> 0;
-						case EAST -> 1;
-						case SOUTH -> 2;
-						case WEST -> 3;
-					};
-					out.add(new Fronte(town, bd.osmRef() + "/" + li + "/" + l.doorX(), LotLife.seme(bd, li), LotLife.intera(bd, li), shutter && place == null, place, List.copyOf(columns), f.door,
-							door != null && door.contains("porta_") && door.contains("half=lower"), way));
-					break;
-				}
-			}
-		}
-		return List.copyOf(out);
-	}
-
-	private static boolean abitata(BuildingKind k) {
-		return switch (k) {
-			case GENERIC, RESIDENTIAL, APARTMENTS, HOUSE, TERRACE, COMMERCIAL, RETAIL -> true;
-			default -> false;
-		};
-	}
-
-	/** Whether the wall is only a wall there: no window, no door, no shop. */
-	private static boolean piano(Facades.Sheet s, int c, int y) {
-		if (y < 1 || y > s.top) {
-			return y < 1; // the base of a house on a slope
-		}
-		String w = s.wall[c][y];
-		return w == null || !w.contains("[") && !w.contains("porta") && !w.contains("finestra") && !w.contains("vetr");
-	}
-
-	private static boolean vuoto(Facades.Sheet s, int c, int y) {
-		return y < 1 || y >= s.out[c].length || s.out[c][y] == null;
 	}
 
 	/** Whether a comune is one of those that empty, for who asks why. */

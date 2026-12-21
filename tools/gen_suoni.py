@@ -988,6 +988,43 @@ def flabello_colpo_2():
     return beat(1)
 
 
+@sound("provincia", group="calcinacci")
+def calcinacci_1():
+    """A bucket of rubble: pieces of tufa and tile that knock on each other, the dust behind them."""
+    return rubble(0, 0.7, 16)
+
+
+@sound("provincia", group="calcinacci")
+def calcinacci_2():
+    return rubble(1, 0.7, 18)
+
+
+@sound("provincia", group="calcinacci_cassone")
+def calcinacci_cassone_1():
+    """A bucket emptied into the skip: the same pieces on the iron, that rings under them."""
+    return rubble(2, 1.3, 34, 1)
+
+
+@sound("provincia", group="calcinacci_cassone")
+def calcinacci_cassone_2():
+    return rubble(3, 1.3, 38, 1)
+
+
+def rubble(k, long, many, iron=0):
+    t = time(long)
+    r = rng(811 + k)
+    out = band(noise(len(t), 821 + k), 300, 2600) * np.exp(-((t - long * 0.3) / (long * 0.28)) ** 2) * 0.35
+    for start in np.sort(r.beta(1.6, 2.6, many)) * long * 0.8:
+        u = np.maximum(0, t - start)
+        on, pitch, loud = t >= start, r.uniform(420, 1900), r.uniform(0.3, 1.2)
+        # a stone: a short thud with a note of its own; on the iron a longer one, lower
+        out += on * loud * (0.7 * band(noise(len(t), int(start * 8000) + 31 * k), 500, 5200) * np.exp(-u * 95) + 0.45 * np.sin(2 * np.pi * pitch * u) * np.exp(-u * 70))
+        if iron:
+            for n, partial in enumerate((1, 2.31, 3.87)):
+                out += on * loud * 0.16 / (n + 1) * np.sin(2 * np.pi * (168 + 14 * k) * partial * u) * np.exp(-u * (9 + 5 * n))
+    return out * np.minimum(1, (long - t) * 14)
+
+
 def beat(k):
     t = time(0.36)
     slap = band(noise(len(t), 781 + k), 180, 1500) * np.exp(-t * 34) * np.minimum(1, t * 900)

@@ -133,6 +133,9 @@ public final class CensusGenerator {
 				if (where != Luogo.TRAPANI && lot.doorX() == Integer.MIN_VALUE) {
 					continue; // walled in: nobody goes in or out
 				}
+				if (where != Luogo.TRAPANI && where.vuota(it.trapanimafia.world.live.LotLife.seme(b, b.lots().indexOf(lot)))) {
+					continue; // one of the old houses the town gives away
+				}
 				Luogo.Vita life = where.life(lot.doorX(), lot.doorZ());
 				for (int k = 0; k < count; k++) {
 					if (rng.nextInt(100) >= life.lived()) {

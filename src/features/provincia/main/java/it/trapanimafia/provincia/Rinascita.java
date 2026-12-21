@@ -18,9 +18,9 @@ import java.util.TreeMap;
 public final class Rinascita {
 	/** How far a house is: to be taken, the project, the rubble carried away, the roof, the pipes and the wires, the plaster and the windows, lived in. */
 	public enum Fase {
-		LIBERA(0, 0), PROGETTO(3, 12_000), SGOMBERO(1, 9_000), TETTO(3, 38_000), IMPIANTI(2, 24_000), FINITURE(2, 19_000), FINITA(0, 0);
+		LIBERA(0, 0), PROGETTO(3, 9_000), SGOMBERO(1, 7_000), TETTO(3, 29_000), IMPIANTI(2, 19_000), FINITURE(2, 15_000), FINITA(0, 0);
 
-		/** How many days it takes once it is paid for, and how much, in cents, for a house of seventy square metres. */
+		/** How many days it takes once it is paid for, and how much, in cents, for a house of a hundred and ten square metres. */
 		public final int giorni, centesimi;
 
 		Fase(int giorni, int centesimi) {
@@ -50,10 +50,11 @@ public final class Rinascita {
 		public Long fino;
 		/** Within when it must be finished, or null while nobody has it. */
 		public Long scadenza;
-		/** The colour of the plaster, among those the town allows, and how many barrows of rubble have been carried out. */
+		/** The colour of the plaster, among those the town allows, and how many buckets of rubble have been carried out by hand. */
 		public int colore = -1, carriole;
-		/** Whether the neighbours have been to dinner. */
+		/** Whether the neighbours have been to dinner, and of which stage who has it has been told last. */
 		public boolean cena;
+		public int detto;
 
 		public boolean nuovi() {
 			return chi.equals(NUOVI);
@@ -90,7 +91,7 @@ public final class Rinascita {
 	public static final int PREZZO = 100, CAUZIONE = 50_000;
 	/** Within how many days the project, and within how many the end of the works. */
 	public static final int PROGETTO_ENTRO = CityCalendar.CYCLE, LAVORI_ENTRO = 3 * CityCalendar.CYCLE;
-	/** How many barrows it takes to clear a house. */
+	/** How many heaps of rubble there are at most in a house. */
 	public static final int CARRIOLE = 10;
 	/** How many old houses of a town are looked for on the map, and how many a call puts out. */
 	public static final int VECCHIE = 12, BANDO = 4;
@@ -98,6 +99,22 @@ public final class Rinascita {
 	public static final int COLORI = 6;
 
 	private Rinascita() {
+	}
+
+	/** One of the houses put out by a comune, by its number; null for one that has new people in it already, or that has not been put out. */
+	public static Casa casa(StatoProvincia s, String comune, int quale) {
+		for (Casa h : s.rinascita.paesi.getOrDefault(comune, List.of())) {
+			if (h.quale == quale) {
+				return h;
+			}
+		}
+		return null;
+	}
+
+	/** How far one of the old houses of a comune is, by its number; null when the comune has not put it out yet. */
+	public static Fase fase(StatoProvincia s, String comune, int quale) {
+		Casa h = casa(s, comune, quale);
+		return h != null ? h.fase : quale < s.rinascita.uscite.getOrDefault(comune, 0) ? Fase.FINITA : null;
 	}
 
 	/** The towns that do it: those that lose the most people and have an old centre to save; not the three of the Belice that were built again from nothing after 1968. */
@@ -109,7 +126,7 @@ public final class Rinascita {
 
 	/** What a stage of the works costs, by the size of the house. */
 	public static long costo(Fase f, int squareMetres) {
-		return Math.round(f.centesimi * Math.clamp(squareMetres / 70.0, 0.6, 1.8) / 100.0) * 100;
+		return Math.round(f.centesimi * Math.clamp(squareMetres / 110.0, 0.6, 1.5) / 100.0) * 100;
 	}
 
 	static void avanza(StatoProvincia s, long day) {
@@ -178,6 +195,7 @@ public final class Rinascita {
 		h.carriole = 0;
 		h.colore = -1;
 		h.cena = false;
+		h.detto = Fase.PROGETTO.ordinal();
 	}
 
 	private static void libera(Casa h, long day) {
@@ -221,15 +239,33 @@ public final class Rinascita {
 		return true;
 	}
 
-	/** Another barrow of rubble out of the door. @return whether the house is clear */
-	static boolean carriola(StatoProvincia s, Comuni.Profilo c, Casa h, long day) {
+	/** Some buckets of rubble end up in the skip; the last ones when nothing is left in the house. @return whether the house is clear */
+	static boolean scarica(StatoProvincia s, Comuni.Profilo c, Casa h, int buckets, boolean last, long day) {
 		if (h.fase != Fase.SGOMBERO || h.fino != null) {
 			return false;
 		}
-		if (++h.carriole >= CARRIOLE) {
+		h.carriole += buckets;
+		if (last) {
 			passa(s, c, h, day);
 			return true;
 		}
 		return false;
+	}
+
+	/** Gives a house back to the town, before it is finished. */
+	static void rinuncia(Casa h, long day) {
+		libera(h, day);
+	}
+
+	/** The house somebody is mending, or null: one at a time. */
+	public static Casa inCorso(StatoProvincia s, String who) {
+		for (List<Casa> all : s.rinascita.paesi.values()) {
+			for (Casa h : all) {
+				if (h.di(who) && h.fase != Fase.FINITA) {
+					return h;
+				}
+			}
+		}
+		return null;
 	}
 }

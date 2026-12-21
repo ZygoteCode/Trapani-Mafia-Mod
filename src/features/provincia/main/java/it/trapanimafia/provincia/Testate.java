@@ -25,7 +25,7 @@ public enum Testate {
 	static final int COMMENTI = 2, VUOTI = 3, RISPOSTE = 4;
 	/** What news is about: the comments and the answers go by these. */
 	static final List<String> MATERIE = List.of("strade", "politica", "servizi", "opere", "isole", "meteo", "fuoco", "gente");
-	private static final List<String> IMPORTANTI = List.of("milo_aperta", "eletto", "rieletto", "isola_scaffali", "ballottaggio", "consorzio_eletto", "opera_inaugurata", "isola_senza_pane", "incendio_spento", "incendio", "strada_chiusa", "acqua_turni", "acqua_volontario", "scuola_pluriclasse", "euro_finita", "nascita", "medico_arriva", "seduta_deserta", "rifiuti_fermi", "euro_bando", "medico_pensione", "sportello_chiude",
+	private static final List<String> IMPORTANTI = List.of("milo_aperta", "eletto", "rieletto", "isola_scaffali", "ballottaggio", "consorzio_eletto", "opera_inaugurata", "isola_senza_pane", "incendio_spento", "incendio", "strada_chiusa", "acqua_turni", "acqua_volontario", "scuola_pluriclasse", "euro_finita", "euro_tua", "nascita", "medico_arriva", "seduta_deserta", "rifiuti_fermi", "euro_bando", "medico_pensione", "sportello_chiude",
 			"scuola_classe", "famiglia_torna", "opera_ferma", "campagna", "euro_presa", "famiglia_parte", "negozio_apre", "negozio_chiude", "sportello_riapre", "scuola_deroga", "euro_persa",
 			"milo_collaudo", "milo_intoppo", "seduta_no", "seduta_si", "delibera_si", "delibera_no", "delibera_senza_soldi", "strada_alternata", "strada_rinvio", "isola_rifornita", "opera_lavori", "rifiuti_ripresi", "strada_riaperta", "acqua_fine", "acqua_guasto", "acqua_riparata", "opera_gara", "milo_avanza");
 

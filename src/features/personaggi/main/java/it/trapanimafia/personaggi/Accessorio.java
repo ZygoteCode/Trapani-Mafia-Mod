@@ -31,7 +31,9 @@ public enum Accessorio {
 	/** The umbrellas of the rainy days, open over the head (phase 20 [PV-40]). */
 	OMBRELLO_NERO(false), OMBRELLO_ROSSO(false), OMBRELLO_BLU(false),
 	/** The beater of the volunteers who put out the fires of the grass (phase 20 [PV-15]): a player can use it too. */
-	FLABELLO(false);
+	FLABELLO(false),
+	/** The bucket of rubble of the masons (phase 20 [PV-17]): who mends an old house carries it to the skip. */
+	SECCHIO_CALCINACCI(false);
 
 	private final boolean worn;
 

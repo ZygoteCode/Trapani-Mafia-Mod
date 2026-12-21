@@ -55,6 +55,57 @@ class GenteParlaTest {
 		assertTrue(kinds.size() >= 17);
 	}
 
+	@Test
+	void whatIsSaidOfAHouseForOneEuro() {
+		String key = "trapani_mafia.euro.";
+		for (String l : new String[] {ModLang.SICILIAN, ModLang.ITALIAN, ModLang.ENGLISH}) {
+			for (Rinascita.Fase f : Rinascita.Fase.values()) {
+				String name = f.name().toLowerCase(java.util.Locale.ROOT);
+				whole(ModLang.text(l, key + "fase." + name, "500,00 €"));
+				if (f != Rinascita.Fase.LIBERA && f != Rinascita.Fase.FINITA) {
+					whole(ModLang.text(l, key + "sms.pagato." + name, "Via Brandi 4", "3"));
+				}
+				if (f.ordinal() > Rinascita.Fase.PROGETTO.ordinal() && f != Rinascita.Fase.FINITA) {
+					whole(ModLang.text(l, key + "sms.pronta." + name, "Via Brandi 4", "380,00 €"));
+				}
+			}
+			for (String when : new String[] {"prima", "cantiere", "finita", "amici"}) {
+				for (int k = 0; k < 3; k++) {
+					whole(ModLang.text(l, key + "vicino." + when + "." + k));
+				}
+			}
+			for (int k = 0; k < 6; k++) {
+				whole(ModLang.text(l, key + "tavola." + k, "Nicu"));
+			}
+			for (String one : new String[] {"mittente", "riprova", "presa", "vai_a_vederla", "una_per_volta", "rinunciato", "esci", "ci_pensano_loro", "mani_libere", "pesano", "secchio", "cassone", "nel_cassone", "sgombra", "cena_fatta", "sms.presa", "sms.persa",
+					"sms.finita", "sms.cena", "opzione.vicino", "titolo", "nessuna", "riaperte", "voce", "di", "tua", "in_corso", "da_pagare", "a_mano", "scade", "portami", "prendi", "ordina", "rinuncia", "colore", "regola"}) {
+				whole(ModLang.text(l, key + one, "a", "b", "c"));
+			}
+			whole(Racconto.voce(l).di(fact("euro_tua", "Nicu")));
+		}
+	}
+
+	@Test
+	void whatAHomeCosts() {
+		assertTrue(Listino.prezzo("salemi") < Listino.prezzo("trapani") && Listino.prezzo("trapani") < Listino.prezzo("castellammare_del_golfo") && Listino.prezzo("castellammare_del_golfo") < Listino.prezzo("san_vito_lo_capo"));
+		// all the works on an old house come to less than a house already mended, or nobody would do them
+		for (int metres : new int[] {60, 110, 170}) {
+			long works = 0;
+			for (Rinascita.Fase f : Rinascita.Fase.values()) {
+				works += Rinascita.costo(f, metres);
+			}
+			assertTrue(works > 30_000 && works < 130_000, metres + " m²: " + works);
+		}
+		Comuni.Profilo sea = Comuni.of("san_vito_lo_capo"), hill = Comuni.of("salemi");
+		assertTrue(Listino.canone(sea, 16) > Listino.canone(sea, 0) * 1.6, "in August by the sea");
+		assertTrue(Listino.canone(hill, 16) == Listino.canone(hill, 0), "on the hills the rent does not know the summer");
+		for (Comuni.Profilo c : Comuni.all()) {
+			for (int day = 0; day < 28; day++) {
+				assertTrue(Listino.canone(c, day) > 0.5 && Listino.canone(c, day) < 5, c.nome());
+			}
+		}
+	}
+
 	private static StatoProvincia.Fatto fact(String kind, String... data) {
 		return new StatoProvincia.Fatto(3, "vita", kind, List.of(data));
 	}

@@ -628,6 +628,33 @@ def flabello():
     return t
 
 
+@thing
+def secchio_calcinacci():
+    """The black rubber bucket of the masons, full of rubble (phase 20 [PV-17]): a worn rim with lime on it, pieces of tufa, plaster and tile that stick out, the wire handle."""
+    t = Thing("secchio_calcinacci", 2201, 64)
+    rubber, lime = hexc("#2B2C30"), hexc("#8E8A82")
+
+    def wall(side, i, j, w, h):
+        if j == 0:
+            return shade(lime, 0.9 + 0.12 * (i % 2))
+        return shade(lime, 0.75) if (i * 7 + j * 5) % 23 == 0 else shade(rubber, 1.16 - 0.05 * j)
+    t.box("fondo", (4.6, 0, 3.6), (6.8, 2.4, 6.8), wall)
+    t.box("pancia", (4, 2.4, 3), (8, 4.6, 8), wall)
+    t.box("orlo", (3.6, 7, 2.6), (8.8, 0.9, 8.8), plain("#3A3B40"))
+    dust = lambda side, i, j, w, h: shade(hexc(("#C9B48C", "#B8A27C", "#D9CBAA")[(i * 5 + j * 3) % 3]), 1.0)  # noqa: E731
+    t.box("polvere", (4.4, 7.2, 3.4), (7.2, 1, 7.2), dust)
+    tufa, tile = plain("#D9BE86"), plain("#B4633E")
+    for k, (at, size, paint, turn) in enumerate((((4.8, 7.6, 3.8), (3.4, 2.6, 3), tufa, (8, 24, 12)), ((8, 7.8, 6.4), (3.2, 2.2, 3.4), plain("#CBB79C"), (0, -30, 14)), ((5.2, 7.8, 7.2), (3.6, 0.9, 2.6), tile, (20, 18, 0)),
+                                                 ((8.2, 8, 3.8), (3, 0.9, 2.4), tile, (-16, 40, 10)))):
+        t.box("pezzo_%d" % k, at, size, paint, turn=(*turn, (at[0] + size[0] / 2, at[1], at[2] + size[2] / 2)))
+    wire = plain("#9DA2A8")
+    t.box("manico_sx", (3.4, 7, 6.7), (0.6, 5.4, 0.6), wire)
+    t.box("manico_dx", (12, 7, 6.7), (0.6, 5.4, 0.6), wire)
+    t.box("manico", (3.4, 12.4, 6.7), (9.2, 0.6, 0.6), wire)
+    t.box("impugnatura", (6.2, 12.1, 6.4), (3.6, 1.2, 1.2), grain("#7A4E2C", "#5E3A1E"))
+    return t
+
+
 def umbrella(name, seed, cloth, trim):
     """An umbrella open over the head: the crook of the handle in the hand, the shaft, the canopy in three steps with its ribs, darker underneath."""
     t = Thing(name, seed, 128)
@@ -1060,7 +1087,7 @@ DISPLAY = {
     "bacchetta": display(((0, 0, 0), (0, 3, 1), 0.6)),
     # held between both hands before the chest, as the tray of sweets is (Gesto.PORTA)
     "scatola_trasloco": display(((24, 0, 0), (-4.8, 3.0, 2.0), 0.66)),
-    "tanica": display(hanging(10.6, 0.62)),
+    "tanica": display(hanging(10.6, 0.62)), "secchio_calcinacci": display(hanging(12.7, 0.62)),
     "borsa_postino": display(hanging(13.0, 0.62)),
     "cannistru": display(hanging(11.2, 0.62)), "crisantemi": display(((24, 0, 0), (0, 3, 1), 0.7)), "ramo_alloro": display(((14, 0, 0), (0, 3, 1), 0.72)),
     "ciaramedda": display(((60, 0, 0), (-3.6, 4.4, 2.4), 0.78)),

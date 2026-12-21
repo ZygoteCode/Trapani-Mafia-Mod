@@ -46,6 +46,12 @@ public final class RealEstateService {
 	public static final String CAPANNONE = "capannone";
 	/** What the activity in a rented warehouse makes in a day, by its key (the events feature knows): {@code key -> cents}. */
 	public static volatile java.util.function.ToLongFunction<String> warehouseIncome = key -> 0;
+	/** An old house taken for one euro while the works are going on (phase 20 [PV-17]): of the player already, but nobody can live there yet. */
+	public static final String EURO = "euro";
+	/** What a house costs at a place, one being as in Trapani, and what one pays there for the rent today: the towns of the province say it (phase 20 [PV-35]). */
+	public static volatile java.util.function.ToDoubleBiFunction<Integer, Integer> listino = (x, z) -> 1, canoni = (x, z) -> 1;
+	/** The houses nobody rents or sells, by their key: those a town gives away. */
+	public static volatile java.util.function.Predicate<String> riservata = key -> false;
 	static final int EVICTION_DAYS = 3;
 
 	private RealEstateService() {
@@ -97,9 +103,9 @@ public final class RealEstateService {
 
 	// ------------------------------------------------------------------ offers and lookups
 
-	/** Free homes around the player: the nearest residential lots of different buildings. */
+	/** Free homes around the player, wherever in the province: the nearest residential lots of different buildings. */
 	public static List<Offer> offers(ServerPlayer p) {
-		CityRepository.Loaded city = CityRepository.get();
+		CityRepository.Loaded city = CityRepository.ready(p.getBlockX(), p.getBlockZ());
 		if (city == null) {
 			return List.of();
 		}
@@ -127,7 +133,7 @@ public final class RealEstateService {
 					doorX = (int) Math.floor(c[0] / 10.0);
 					doorZ = (int) Math.floor(c[1] / 10.0);
 				}
-				if (reg.get(key) != null) {
+				if (reg.get(key) != null || riservata.test(key)) {
 					continue;
 				}
 				int streetIndex = l != null && l.street() >= 0 ? l.street() : b.street();
@@ -137,13 +143,19 @@ public final class RealEstateService {
 				String number = numberIndex >= 0 ? data.string(numberIndex) : null;
 				String label = (street == null ? "" : street) + (number == null || number.isEmpty() ? "" : " " + number);
 				long rent = rentCents(b, perLot);
-				out.add(new Offer(key, label.isBlank() ? "—" : label.trim(), perLot, rent, rent * 150, doorX, doorZ,
+				double dear = listino.applyAsDouble(doorX, doorZ), season = canoni.applyAsDouble(doorX, doorZ);
+				out.add(new Offer(key, label.isBlank() ? "—" : label.trim(), perLot, season == 1 ? rent : tondo(rent * season), dear == 1 ? rent * 150 : tondo(rent * 150 * dear), doorX, doorZ,
 						b.hasFlag(CityEnums.FLAG_HISTORIC_CENTRE)));
 				break;
 			}
 		}
 		out.sort(Comparator.comparingDouble(o -> Math.hypot(o.x() - px, o.z() - pz)));
 		return out.size() > 6 ? List.copyOf(out.subList(0, 6)) : List.copyOf(out);
+	}
+
+	/** An amount in cents without the odd ones. */
+	private static long tondo(double cents) {
+		return Math.max(300, Math.round(cents / 10) * 10);
 	}
 
 	/** The registry entries of a player (homes first). */
@@ -160,16 +172,59 @@ public final class RealEstateService {
 
 	static Map.Entry<String, Ownership> home(MinecraftServer server, UUID player) {
 		for (Map.Entry<String, Ownership> e : holdings(server, player)) {
-			if (!e.getValue().kind().equals(BUSINESS) && !e.getValue().kind().equals(CAPANNONE)) {
+			if (casa(e.getValue())) {
 				return e;
 			}
 		}
 		return null;
 	}
 
+	/** Whether a property is a home one can live in: no business, no warehouse, no house still to be mended. */
+	public static boolean casa(Ownership o) {
+		return !o.kind().equals(BUSINESS) && !o.kind().equals(CAPANNONE) && !o.kind().equals(EURO);
+	}
+
+	/** The door of the home of a player in the city, {x, z}: where the postman and the vans of the couriers go; null when they have none there. */
+	public static int[] portaInCitta(MinecraftServer server, UUID player) {
+		CityRepository.Loaded city = CityRepository.get();
+		for (Map.Entry<String, Ownership> e : holdings(server, player)) {
+			if (casa(e.getValue()) && (city == null || city.data().inRegion(e.getValue().x(), e.getValue().z()))) {
+				return new int[] {e.getValue().x(), e.getValue().z()};
+			}
+		}
+		return null;
+	}
+
+	/** An old house of a town becomes a player's for one euro: the works begin. */
+	public static void euro(ServerPlayer p, String key, String label, int x, int z) {
+		MinecraftServer server = p.level().getServer();
+		save(server, registry(server).with(key, new Ownership(p.getUUID().toString(), EURO, RoutinePlanner.day(p.level().getOverworldClockTime()), 0, 0, 0, label, x, z, 0)));
+	}
+
+	/** Whose an old house is while it is being mended, or once it is done; null when nobody has it. */
+	public static Ownership of(MinecraftServer server, String key) {
+		return registry(server).get(key);
+	}
+
+	/** The works on an old house are over: it is a home like the others. */
+	public static void euroFinita(MinecraftServer server, String key) {
+		Ownership o = registry(server).get(key);
+		if (o != null && o.kind().equals(EURO)) {
+			save(server, registry(server).with(key, new Ownership(o.owner(), OWNED, o.since(), 0, 0, 0, o.label(), o.x(), o.z(), 0)));
+		}
+	}
+
+	/** An old house goes back to the town. */
+	public static void euroPersa(MinecraftServer server, String key) {
+		Ownership o = registry(server).get(key);
+		if (o != null && o.kind().equals(EURO)) {
+			save(server, registry(server).with(key, null));
+		}
+	}
+
 	/** Owner of the lot at a block, or null when nobody owns it. */
 	public static Ownership lotOwnerAt(MinecraftServer server, int x, int z) {
-		CityRepository.Loaded city = CityRepository.get();
+		CityRepository.Loaded city = CityRepository.ready(x, z);
 		if (city == null) {
 			return null;
 		}
@@ -272,9 +327,13 @@ public final class RealEstateService {
 		if (o == null || !o.ownedBy(p.getUUID()) || o.kind().equals(BUSINESS)) {
 			return false;
 		}
+		if (o.kind().equals(EURO)) {
+			p.sendSystemMessage(Component.translatable("trapani_mafia.home.euro_lascia", o.label()).withStyle(ChatFormatting.GRAY));
+			return false;
+		}
 		if (o.kind().equals(MORTGAGE)) {
 			// sold with the mortgage still open: the bank is paid first
-			long sale = estimateRent(key) * 150 * 7 / 10;
+			long sale = value(key, o) * 7 / 10;
 			long proceeds = Mortgage.saleProceeds(sale, o.debt());
 			if (proceeds < 0 && !EconomyService.pay(p, -proceeds, "trapani_mafia.ledger.mortgage_close", o.label())) {
 				p.sendSystemMessage(Component.translatable("trapani_mafia.home.mortgage_sale_short", Money.format(-proceeds)).withStyle(ChatFormatting.RED));
@@ -289,7 +348,7 @@ public final class RealEstateService {
 		}
 		save(server, registry(server).with(key, null));
 		if (o.kind().equals(OWNED)) {
-			long value = Math.max(o.dailyCents(), estimateRent(key)) * 150 * 7 / 10;
+			long value = value(key, o) * 7 / 10;
 			EconomyService.earn(p, value, true, "trapani_mafia.ledger.home_sale", o.label());
 			p.sendSystemMessage(Component.translatable("trapani_mafia.home.sold", o.label(), Money.format(value)).withStyle(ChatFormatting.GOLD));
 		} else {
@@ -298,20 +357,21 @@ public final class RealEstateService {
 		return true;
 	}
 
-	private static long estimateRent(String key) {
-		CityRepository.Loaded city = CityRepository.get();
-		if (city == null) {
-			return 2000;
-		}
-		String[] parts = key.split("/");
-		long ref = Long.parseLong(parts[1]);
-		for (Building b : city.data().buildings()) {
-			if (b.osmRef() == ref) {
-				int perLot = (int) Math.max(30, b.shape().areaSquareMetres() / Math.max(1, b.lots().size()));
-				return rentCents(b, perLot);
+	/** What a home is worth where it stands. */
+	private static long value(String key, Ownership o) {
+		long rent = 2000;
+		CityRepository.Loaded city = CityRepository.at(o.x(), o.z());
+		if (city != null) {
+			long ref = Long.parseLong(key.split("/")[1]);
+			for (int bi : city.index().buildings(o.x() - 60, o.z() - 60, o.x() + 60, o.z() + 60)) {
+				Building b = city.data().buildings().get(bi);
+				if (b.osmRef() == ref) {
+					rent = rentCents(b, (int) Math.max(30, b.shape().areaSquareMetres() / Math.max(1, b.lots().size())));
+				}
 			}
 		}
-		return 2000;
+		double dear = listino.applyAsDouble(o.x(), o.z());
+		return dear == 1 ? rent * 150 : tondo(rent * 150 * dear);
 	}
 
 	/** Takes the player to the door of their home. */

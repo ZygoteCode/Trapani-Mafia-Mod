@@ -73,10 +73,10 @@ public final class Demografia {
 			Vita v = new Vita();
 			int w = c.problema(Problema.SPOPOLAMENTO);
 			v.abitanti = c.abitanti();
-			// the years before: as many more as the town has been losing, the oldest first
-			double each = anno(c) / 1000.0;
+			// the years before: as many more as the town has been losing since, the oldest first
+			double lost = anno(c) / 1000.0;
 			for (int k = STORIA; k > 0; k--) {
-				v.storia.add((int) Math.round(c.abitanti() * Math.pow(1 - each, k) * (1 + rng.nextDouble(-0.0015, 0.0015))));
+				v.storia.add((int) Math.round(c.abitanti() * Math.pow(1 + lost, k) * (1 + rng.nextDouble(-0.0015, 0.0015))));
 			}
 			v.case_ = decimo(caseObiettivo(s, c, v));
 			v.botteghe = decimo(botteghe(s, c));
