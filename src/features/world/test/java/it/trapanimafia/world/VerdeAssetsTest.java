@@ -23,6 +23,9 @@ class VerdeAssetsTest {
 	private static final List<String> NAMES = List.of("foglie_eritrina", "foglie_ficus", "foglie_olivo", "foglie_palma",
 			"foglie_palma_secca", "foglie_oleandro", "foglie_pino", "foglie_agrumi", "foglie_siepe");
 
+	/** Those the fires of the summer can go over (tools/tinte_fuoco.py). */
+	private static final List<String> BURN = List.of("foglie_olivo", "foglie_pino", "foglie_agrumi", "foglie_oleandro");
+
 	private static JsonObject json(Path p) throws IOException {
 		return JsonParser.parseString(Files.readString(p)).getAsJsonObject();
 	}
@@ -40,7 +43,14 @@ class VerdeAssetsTest {
 					.get("model").getAsString();
 			assertEquals("trapani_mafia:block/verde/" + name, model, name + ": blockstate");
 			JsonObject m = json(ASSETS.resolve("models/block/verde/" + name + ".json"));
-			assertEquals("minecraft:block/cube_all", m.get("parent").getAsString(), name + ": a model without the tint of the biome");
+			// painted as they are, never with the tint of the biome: those a fire can blacken take a colour, and the mod gives them its own, white where nothing has burnt
+			boolean burns = BURN.contains(name);
+			assertEquals(burns ? "minecraft:block/leaves" : "minecraft:block/cube_all", m.get("parent").getAsString(), name + ": the model for its tint");
+			if (burns) {
+				String white = Files.readString(Path.of("src/features/provincia/client/java/it/trapanimafia/provincia/client/fuoco/Bruciato.java")).lines()
+						.filter(l -> l.contains("Verde." + name.toUpperCase(java.util.Locale.ROOT))).findFirst().orElse("");
+				assertTrue(!white.isEmpty(), name + ": has no colour of its own (Bruciato), it would take that of the biome");
+			}
 			assertTrue(Files.exists(ASSETS.resolve("items/" + name + ".json")), name + ": item");
 		}
 	}
