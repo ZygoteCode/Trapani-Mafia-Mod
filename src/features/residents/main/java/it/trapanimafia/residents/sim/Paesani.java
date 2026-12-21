@@ -179,6 +179,7 @@ public final class Paesani {
 		}
 		looked = now;
 		Set<Resident> out = new LinkedHashSet<>();
+		long day = it.trapanimafia.core.CityCalendar.day(level.getOverworldClockTime());
 		for (ServerPlayer p : level.players()) {
 			for (long key : keys(p.getX(), p.getZ())) {
 				Gente g = MADE.get(key);
@@ -196,9 +197,15 @@ public final class Paesani {
 					continue;
 				}
 				for (Resident r : g.census().residents()) {
+					if (out.contains(r)) {
+						continue;
+					}
 					if (within(r.home().doorX(), r.home().doorZ(), p) || r.work().hasPlace() && within(r.work().x(), r.work().z(), p) || within(r.habits().barX(), r.habits().barZ(), p)
 							|| within(r.habits().strollX(), r.habits().strollZ(), p) || within(r.targetX, r.targetZ, p)) {
-						out.add(r);
+						String town = town(r.id());
+						if (town == null || !lontani.via(r, town, day)) {
+							out.add(r);
+						}
 					}
 				}
 			}
@@ -206,6 +213,14 @@ public final class Paesani {
 		close = List.copyOf(out);
 		return close;
 	}
+
+	/** Who of the towns is not there on a day (phase 20 [PV-16]): those who work or study elsewhere, and come back for the holidays. */
+	@FunctionalInterface
+	public interface Lontani {
+		boolean via(Resident r, String town, long day);
+	}
+
+	public static volatile Lontani lontani = (r, town, day) -> false;
 
 	private static boolean within(double x, double z, ServerPlayer p) {
 		return Math.abs(x - p.getX()) < ROUND && Math.abs(z - p.getZ()) < ROUND;

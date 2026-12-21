@@ -43,16 +43,22 @@ public final class Piazze {
 
 	/** The one of a comune; null while it is being looked for, or when there is none. */
 	public static Largo di(String comune) {
-		Optional<Largo> l = KNOWN.get(comune);
-		if (l == null && ASKED.add(comune)) {
+		return di(comune, 0);
+	}
+
+	/** Another of its places, by a number: where the counter of the bank stands on its day, away from the tanker. */
+	public static Largo di(String comune, int salt) {
+		String key = salt == 0 ? comune : comune + "#" + salt;
+		Optional<Largo> l = KNOWN.get(key);
+		if (l == null && ASKED.add(key)) {
 			Util.backgroundExecutor().execute(() -> {
 				Optional<Largo> found = Optional.empty();
 				try {
-					found = Optional.ofNullable(trova(comune));
+					found = Optional.ofNullable(trova(comune, salt));
 				} catch (RuntimeException e) {
 					it.trapanimafia.TrapaniMafiaMod.LOGGER.warn("Piazze: {}", comune, e);
 				}
-				KNOWN.put(comune, found);
+				KNOWN.put(key, found);
 			});
 		}
 		return l == null ? null : l.orElse(null);
@@ -78,13 +84,17 @@ public final class Piazze {
 
 	/** Looks for it: any thread. */
 	public static Largo trova(String comune) {
+		return trova(comune, 0);
+	}
+
+	public static Largo trova(String comune, int salt) {
 		int[] at = centro(comune);
 		CityRepository.Loaded data = CityRepository.at(at[0], at[1]);
 		if (data == null) {
 			return null;
 		}
-		Largo wide = cerca(data, at[0], at[1], 22, 130, LEVEL, 0);
-		return wide != null ? wide : cerca(data, at[0], at[1], 10, 420, 6, 0); // the islands: the streets by the quay are short and narrow
+		Largo wide = cerca(data, at[0], at[1], 22, salt == 0 ? 130 : 190, LEVEL, salt);
+		return wide != null ? wide : cerca(data, at[0], at[1], 10, 420, 6, salt); // the islands: the streets by the quay are short and narrow
 	}
 
 	/**

@@ -15,6 +15,7 @@ import it.trapanimafia.provincia.AllerteMeteo;
 import it.trapanimafia.provincia.Amministrazione;
 import it.trapanimafia.provincia.Bollettino;
 import it.trapanimafia.provincia.Consorzio;
+import it.trapanimafia.provincia.Demografia;
 import it.trapanimafia.provincia.Elezioni;
 import it.trapanimafia.provincia.GiroAutobotte;
 import it.trapanimafia.provincia.ProvinciaServer;
@@ -233,10 +234,83 @@ final class ProvinciaApp implements PhoneApps.App {
 			g.fill(x, y, x + w * danger / 100, y + 7, new int[] {0xFF5E9E4A, 0xFFE8C22A, 0xFFE8842A, 0xFFC02B22}[level.ordinal()]);
 			y = wrap(g, font, Component.translatable("trapani_mafia.fuoco.rischio", Component.translatable("trapani_mafia.fuoco.livello." + level.name().toLowerCase(Locale.ROOT))).withStyle(ChatFormatting.BOLD), x, y + 10, w, INK);
 			y = wrap(g, font, Component.translatable("trapani_mafia.fuoco.consiglio." + level.name().toLowerCase(Locale.ROOT)), x, y, w, SOFT) + 3;
+		} else if (theme == Problema.SPOPOLAMENTO) {
+			y = leaving(g, font, x, y, w, s);
 		}
 		y = wrap(g, font, Component.translatable(KEY + "meteo", Racconto.SCHERMO.tempo(s.giorno)), x, y, w, SOFT) + 3;
 		y = wrap(g, font, Component.translatable(KEY + "ultime").withStyle(ChatFormatting.BOLD), x, y, w, HEAD);
 		return news(g, font, x, y, w, s, null, 6);
+	}
+
+	/** The towns that have lost the most people in the last twelve years of the calendar, and those that have gained some. */
+	private int leaving(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s) {
+		record Riga(Comuni.Profilo town, double change) {
+		}
+		List<Riga> all = Comuni.all().stream().map(c -> {
+			Demografia.Vita v = Demografia.di(s, c.id());
+			return new Riga(c, 100.0 * v.abitanti / v.storia.getFirst() - 100);
+		}).sorted(java.util.Comparator.comparingDouble(Riga::change)).toList();
+		y = wrap(g, font, Component.translatable("trapani_mafia.gente.classifica").withStyle(ChatFormatting.BOLD), x, y, w, HEAD);
+		List<Riga> shown = new ArrayList<>(all.subList(0, 6));
+		all.reversed().stream().filter(r -> r.change() > 0).limit(3).toList().reversed().forEach(shown::add);
+		for (Riga r : shown) {
+			int from = y, middle = x + w - 58, wide = (int) Math.min(34, Math.abs(r.change()) * 1.9);
+			boolean down = r.change() < 0;
+			g.text(font, font.plainSubstrByWidth(r.town().nome(), w - 98), x, y, INK, false);
+			Component much = Component.literal(String.format(Locale.ITALY, "%+.1f%%", r.change()));
+			g.text(font, much, x + w - font.width(much), y, down ? BAD : GOOD, false);
+			g.fill(down ? middle - wide : middle - 34, y + 2, down ? middle : middle - 34 + wide, y + 7, down ? 0xFFC9705E : 0xFF6FAE86);
+			y += 11;
+			touch(x, from, x + w, y, () -> show(r.town().id()));
+		}
+		return y + 4;
+	}
+
+	/** Who lives in a comune: how many, how it goes, the shut homes, the school, the doctor, the bank, the post office. */
+	private int people(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s, Comuni.Profilo c) {
+		String key = "trapani_mafia.gente.";
+		Demografia.Vita v = Demografia.di(s, c.id());
+		y = wrap(g, font, Component.translatable(key + "titolo").withStyle(ChatFormatting.BOLD), x, y + 2, w, HEAD);
+		int change = Demografia.saldo(v);
+		y = wrap(g, font, Component.translatable(key + (change < 0 ? "meno" : "piu"), String.format(Locale.ITALY, "%,d", v.abitanti), String.format(Locale.ITALY, "%,d", Math.abs(change))), x, y, w, change < 0 ? BAD : GOOD);
+		// the years: a bar each, from a little under the least of them
+		List<Integer> years = new ArrayList<>(v.storia);
+		years.add(v.abitanti);
+		int least = years.stream().mapToInt(Integer::intValue).min().orElse(0), most = years.stream().mapToInt(Integer::intValue).max().orElse(1), high = 26, wide = w / years.size();
+		double low = least - Math.max(1, (most - least) * 0.35);
+		for (int k = 0; k < years.size(); k++) {
+			int up = (int) Math.max(2, high * (years.get(k) - low) / (most - low));
+			g.fill(x + k * wide, y + 2 + high - up, x + k * wide + wide - 2, y + 2 + high, k == years.size() - 1 ? HEAD : 0xFFA9BCC9);
+		}
+		y += high + 5;
+		y = share(g, font, x, y, w, Component.translatable(key + "case"), v.case_ / 1000);
+		y = share(g, font, x, y, w, Component.translatable(key + "botteghe"), Demografia.serrande(s, c, s.giorno) / 1000.0);
+		if (Demografia.seconde(c) >= 150) {
+			y = share(g, font, x, y, w, Component.translatable(key + "seconde"), Demografia.seconde(c) / 1000.0);
+		}
+		y = wrap(g, font, Component.translatable(key + "scuola", Demografia.alunni(v), v.classi), x, y + 1, w, INK);
+		if (v.pluriclassi > 0) {
+			y = wrap(g, font, Component.translatable(key + (v.pluriclassi == 1 ? "pluriclasse" : "pluriclassi"), v.pluriclassi), x, y, w, GOLD);
+		}
+		int[] days = Demografia.giorni(c);
+		y = v.medici >= v.medici_dovuti ? wrap(g, font, Component.translatable(key + "medici", v.medici), x, y, w, INK) : v.medici > 0 ? wrap(g, font, Component.translatable(key + "medici_pochi", v.medici, v.medici_dovuti), x, y, w, GOLD)
+				: wrap(g, font, Component.translatable(key + "medico_giorni", Component.translatable(KEY + "giorno." + days[0]), Component.translatable(KEY + "giorno." + days[1])), x, y, w, BAD);
+		if (v.banca != null) {
+			y = wrap(g, font, Component.translatable(key + "banca", Component.translatable(KEY + "giorno." + Demografia.sportelloMobile(c))), x, y, w, GOLD);
+		}
+		if (Demografia.postaRidotta(c)) {
+			y = wrap(g, font, Component.translatable(key + "posta"), x, y, w, GOLD);
+		}
+		return wrap(g, font, Component.translatable(key + "farmacia", Demografia.farmacia(c.zona(), s.giorno).nome()), x, y, w, SOFT) + 2;
+	}
+
+	private static int share(GuiGraphicsExtractor g, Font font, int x, int y, int w, Component what, double much) {
+		g.text(font, what, x, y, INK, false);
+		Component number = Component.translatable("trapani_mafia.gente.su_cento", Math.round(much * 100));
+		g.text(font, number, x + w - font.width(number), y, SOFT, false);
+		g.fill(x, y + 10, x + w, y + 12, 0xFFD6DCE2);
+		g.fill(x, y + 10, x + (int) (w * Math.min(1, much)), y + 12, 0xFFB98A5A);
+		return y + 15;
 	}
 
 	/** How full the reservoir and the wells are, whether the plant works, who has the water by turns. */
@@ -612,7 +686,7 @@ final class ProvinciaApp implements PhoneApps.App {
 			int from = y;
 			Problema bad = s == null ? null : s.guaio(c.id());
 			g.fill(x, y + 2, x + 4, y + 6, CartaProvincia.zona(zone));
-			String people = String.format(Locale.ITALY, "%,d", c.abitanti());
+			String people = String.format(Locale.ITALY, "%,d", s == null ? c.abitanti() : Demografia.di(s, c.id()).abitanti);
 			g.text(font, people, x + w - font.width(people), y, GREY, false);
 			y = wrap(g, font, Component.literal(c.nome()), x + 8, y, w - 50, INK);
 			if (bad != null) {
@@ -633,7 +707,7 @@ final class ProvinciaApp implements PhoneApps.App {
 		y = wrap(g, font, Component.translatable(KEY + "indietro").withStyle(ChatFormatting.UNDERLINE), x, y, w, LINK) + 2;
 		touch(x, from, x + w, y, () -> open = null);
 		y = wrap(g, font, Component.literal(c.nome() + (told == null || told.nameScn().equals(told.name()) ? "" : " (" + told.nameScn() + ")")).withStyle(ChatFormatting.BOLD), x, y, w, INK);
-		y = wrap(g, font, Component.translatable(KEY + "testata", String.format(Locale.ITALY, "%,d", c.abitanti()), String.format(Locale.ITALY, "%.0f", c.kmq()), c.quota()), x, y, w, GOLD);
+		y = wrap(g, font, Component.translatable(KEY + "testata", String.format(Locale.ITALY, "%,d", s == null ? c.abitanti() : Demografia.di(s, c.id()).abitanti), String.format(Locale.ITALY, "%.0f", c.kmq()), c.quota()), x, y, w, GOLD);
 		long day = s == null ? 0 : s.giorno;
 		int until = Math.floorMod(c.patrono().ciclo() - CityCalendar.cycleDay(day), CityCalendar.CYCLE);
 		Component date = Component.translatable(KEY + "data", c.patrono().giorno(), Component.translatable(KEY + "mese." + c.patrono().mese()));
@@ -732,6 +806,7 @@ final class ProvinciaApp implements PhoneApps.App {
 		g.fill(x + w - 72, y + 2, x + w - 72 + (int) (72 * p.decoro / 100), y + 7, CartaProvincia.indice(p.decoro));
 		y += 11;
 		y = water(g, font, x, y, w, s, c);
+		y = people(g, font, x, y, w, s, c);
 		Problema bad = s.guaio(c.id());
 		if (bad != null) {
 			y = wrap(g, font, Component.translatable(KEY + "guaio." + bad.name().toLowerCase(Locale.ROOT)).withStyle(ChatFormatting.BOLD), x, y, w, BAD);

@@ -165,3 +165,11 @@ Sotto le opzioni del dialogo c'è una riga per scrivere una domanda libera (fino
 
 Ogni famiglia generata ha un'origine (`Origine`, nel tratto `origine:<codice>` dell'identità): su mille, circa 820 sono di Trapani, 60 del resto della Sicilia, 30 tornate dall'estero o dal Nord, 40 trasferite dal resto d'Italia e 50 nate all'estero (Romania, Tunisia, Marocco, Sri Lanka, Bangladesh, Senegal, Nigeria, Ucraina, Cina, nord Europa); tra chi è nato all'estero nessuno ha più di 64 anni. `Origini.household` sceglie con numeri suoi, dal seme e dal numero della famiglia, così il resto del censimento estrae gli stessi numeri di prima e lo stesso mondo ha le stesse persone; chi ha nomi stranieri non ha ancora un'ingiuria. L'aspetto porta nei bit 14-15 del suo numero le tonalità della pelle dell'origine (`Aspetto.withSkin`: mediterranea, olivastra, scura, chiara): per chi è di Trapani quei bit restano a zero e nessuno cambia. L'origine non decide mai il mestiere, la fede o il carattere. I censimenti già salvati non hanno origini: tutti risultano di Trapani, e i nuovi arrivi (`Traslochi`) le portano.
 
+## Le ultime aggiunte per i paesi (fase 20)
+
+- **La pioggia**: `RoutinePlanner` tiene in casa chi non ha da fare quando piove forte, `Abitudini` dà l'ombrello (nero, rosso o blu) a chi cammina sotto l'acqua.
+- **I volontari** (`provincia/Volontari`): due o tre vicini del posto presi tra chi abita più vicino, con il giubbotto giallo; restano finché serve e un giocatore è vicino, poi riprendono la loro giornata. Li usano sacchi di sabbia, autobotte e incendi.
+- **Chi è via** (`Paesani.lontani`): una funzione che dice, per ogni persona dei paesi e per ogni giorno, se è altrove. `provincia/Partiti` la usa per i giovani che vivono fuori e per chi lavora dove è chiuso fino a Pasqua. Chi è via non viene pianificato e non occupa la simulazione.
+- **La valigia** (`CitizenAccessories.valigia`): chi arriva o riparte per le feste ce l'ha in mano per un'ora e mezza.
+- **I compiti dei paesi** (`Paesani.register`): dopo la festa del patrono si chiede a chi ne ha uno da dare; oggi la coda dell'autobotte e quella della banca col furgone.
+- **Le abitudini delle case** (`world/live/LotLife.vuoti`): nei paesi le case vuote, quelle delle vacanze e le botteghe chiuse le decide la demografia del comune, non più la quota fissa della città.

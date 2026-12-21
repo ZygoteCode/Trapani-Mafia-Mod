@@ -200,7 +200,112 @@ class App:
             return self.t(key, self.giorni(d[0]))
         if kind in ("eletto", "rieletto"):
             return self.t(key + ("_ballottaggio" if d[2] == "1" else "") + ("_f" if d[4] == "1" else ""), town, d[0], self.quota(int(d[1])), d[3])
+        gente = "trapani_mafia.demografia."
+        if kind in ("nascita", "medico_arriva"):
+            return self.t(key + ("_f" if d[-1] == "1" else ""), town, d[0])
+        if kind in ("famiglia_parte", "famiglia_torna"):
+            return self.t(key, town, d[0], self.t(gente + "meta." + d[1]))
+        if kind in ("negozio_chiude", "negozio_apre"):
+            return self.t(key, town, self.t(gente + "bottega." + d[0]))
+        if kind in ("euro_presa", "euro_finita"):
+            return self.t(key, town, self.t("trapani_mafia.rinascita.chi." + d[0]))
+        if kind == "bilancio":
+            return self.t(key + ("_su" if d[3] == "1" else ""), *(self.migliaia(v) for v in d[:3]))
         return self.t(key, town, *d)
+
+    @staticmethod
+    def migliaia(v):
+        return "{:,}".format(int(v)).replace(",", ".")
+
+    def quota_case(self, g, x, y, w, what, much):
+        """A share of a hundred with its bar."""
+        g.text(what, x, y, INK)
+        n = self.t("trapani_mafia.gente.su_cento", round(much * 100))
+        g.text(n, x + w - g.width(n), y, SOFT)
+        g.fill(x, y + 10, x + w, y + 12, 0xFFD6DCE2)
+        g.fill(x, y + 10, x + w * min(1, much), y + 12, 0xFFB98A5A)
+        return y + 15
+
+    def gente(self, g, x, y, w, name):
+        """Who lives in a comune: ProvinciaApp.people."""
+        key, v, q = "trapani_mafia.gente.", self.s["demografia"]["paesi"][name], self.d["comuni"][name]["gente"]
+        day = lambda n: self.t("giorno.%d" % n)
+        y = g.wrap(self.t(key + "titolo"), x, y + 2, w, HEAD, True)
+        change = q["saldo"]
+        y = g.wrap(self.t(key + ("meno" if change < 0 else "piu"), self.migliaia(v["abitanti"]), self.migliaia(abs(change))), x, y, w, BAD if change < 0 else GOOD)
+        years = v["storia"] + [v["abitanti"]]
+        least, most, high, wide = min(years), max(years), 26, w // len(years)
+        low = least - max(1, (most - least) * 0.35)
+        for k, n in enumerate(years):
+            up = max(2, high * (n - low) / (most - low))
+            g.fill(x + k * wide, y + 2 + high - up, x + k * wide + wide - 2, y + 2 + high, HEAD if k == len(years) - 1 else 0xFFA9BCC9)
+        y += high + 5
+        y = self.quota_case(g, x, y, w, self.t(key + "case"), v["case_"] / 1000)
+        y = self.quota_case(g, x, y, w, self.t(key + "botteghe"), q["serrande"] / 1000)
+        if q["seconde"] >= 150:
+            y = self.quota_case(g, x, y, w, self.t(key + "seconde"), q["seconde"] / 1000)
+        y = g.wrap(self.t(key + "scuola", q["alunni"], v["classi"]), x, y + 1, w, INK)
+        if v["pluriclassi"]:
+            y = g.wrap(self.t(key + ("pluriclasse" if v["pluriclassi"] == 1 else "pluriclassi"), v["pluriclassi"]), x, y, w, GOLD)
+        if v["medici"] >= v["medici_dovuti"]:
+            y = g.wrap(self.t(key + "medici", v["medici"]), x, y, w, INK)
+        elif v["medici"]:
+            y = g.wrap(self.t(key + "medici_pochi", v["medici"], v["medici_dovuti"]), x, y, w, GOLD)
+        else:
+            y = g.wrap(self.t(key + "medico_giorni", day(q["giorni"][0]), day(q["giorni"][1])), x, y, w, BAD)
+        if "banca" in v:
+            y = g.wrap(self.t(key + "banca", day(q["sportello"])), x, y, w, GOLD)
+        if q["postaRidotta"]:
+            y = g.wrap(self.t(key + "posta"), x, y, w, GOLD)
+        return g.wrap(self.t(key + "farmacia", q["farmacia"]), x, y, w, SOFT) + 2
+
+    def si_svuota(self, g, x, y, w):
+        """The map by how many leave, and who loses and who gains: ProvinciaApp.leaving."""
+        y = self.tabs(g, x, y, w, 0)
+        mh = w * PH // PW
+        g.paste(self.map.draw("SPOPOLAMENTO"), x, y, w, mh)
+        y += mh + 3
+        g.fill(x, y, x + w, y + 13, 0xFFE4E8EC)
+        g.text(self.t("tema", self.t("problema.spopolamento")), x + 4, y + 3, INK)
+        g.text("›", x + w - 9, y + 3, HEAD)
+        y += 16
+        for i in range(int(w)):
+            r = indice(15 + 70 * i / w)
+            g.fill(x + i, y, x + i + 1, y + 4, 0xFF000000 | r[0] << 16 | r[1] << 8 | r[2])
+        g.text(self.t("tema.male"), x, y + 6, GREY)
+        g.text(self.t("tema.bene"), x + w - g.width(self.t("tema.bene")), y + 6, GREY)
+        y = g.wrap(self.t("trapani_mafia.gente.classifica"), x, y + 18, w, HEAD, True)
+        rows = sorted(((100 * v["abitanti"] / v["storia"][0] - 100, self.profiles[k]["nome"]) for k, v in self.s["demografia"]["paesi"].items()))
+        for change, town in rows[:6] + [r for r in rows[-3:] if r[0] > 0]:
+            middle, wide = x + w - 58, min(34, abs(change) * 1.9)
+            g.text(town, x, y, INK)
+            much = ("%+.1f%%" % change).replace(".", ",")
+            g.text(much, x + w - g.width(much), y, BAD if change < 0 else GOOD)
+            g.fill(middle - wide if change < 0 else middle - 34, y + 2, middle if change < 0 else middle - 34 + wide, y + 7, 0xFFC9705E if change < 0 else 0xFF6FAE86)
+            y += 11
+        y = g.wrap(self.t("ultime"), x, y + 4, w, HEAD, True)
+        return self.news(g, x, y, w, None, 5)
+
+    def paese(self, name):
+        """The page of a comune as far as its people."""
+        def page(g, x, y, w):
+            p, now = self.profiles[name], self.s["paesi"][name]
+            y = g.wrap(self.t("indietro"), x, y, w, LINK, underline=True) + 2
+            y = g.wrap(p["nome"], x, y, w, INK, True)
+            y = g.wrap(self.t("testata", self.migliaia(self.s["demografia"]["paesi"][name]["abitanti"]), "%.0f" % p["kmq"], p["quota"]), x, y, w, GOLD) + 2
+            for n, q in enumerate(PROBLEMS):
+                v = now["indici"][n]
+                if p["problemi"][q.lower()] == 0 and v > 60:
+                    continue
+                g.text(self.t("problema." + q.lower()), x, y, INK)
+                g.fill(x + w - 72, y + 2, x + w, y + 7, 0xFFD6DCE2)
+                r = indice(v)
+                g.fill(x + w - 72, y + 2, x + w - 72 + 72 * v / 100, y + 7, 0xFF000000 | r[0] << 16 | r[1] << 8 | r[2])
+                y += 11
+            y = self.gente(g, x, y, w, name)
+            y = g.wrap(self.t("oggi_qui"), x, y + 2, w, HEAD, True)
+            return self.news(g, x, y, w, name, 4)
+        return page
 
     def tabs(self, g, x, y, w, on):
         at = x
@@ -442,6 +547,12 @@ def main():
         more.append(p)
     affianca(os.path.join(OUT, "telefono-orari.png"), more, "Le pagine Orari e Agenda dell'app Provincia, disegnate fuori dal gioco con gli stessi dati e le stesse misure: non sono schermate.")
     affianca(os.path.join(OUT, "telefono.png"), phones, "L'app Provincia disegnata fuori dal gioco con gli stessi dati e le stesse misure: non è una schermata. Le pagine lunghe sono mostrate per intero.")
+    people = []
+    for draw in (app.si_svuota, app.paese("vita"), app.paese("san_vito_lo_capo")):
+        p = Telefono(app.lang["trapani_mafia.phone.app.provincia"], HEAD, lungo=True, ora="11:20")
+        p.pagina(draw)
+        people.append(p)
+    affianca(os.path.join(OUT, "telefono-gente.png"), people, "Chi si svuota e chi cresce, e chi ci vive: pagine dell'app Provincia disegnate fuori dal gioco con gli stessi dati e le stesse misure, non sono schermate.")
     carta(data, app.lang)
 
 

@@ -113,6 +113,9 @@ class CityPreviewTest {
 			return chunk == null ? net.minecraft.world.level.block.Blocks.AIR.defaultBlockState() : chunk.getBlockState(p);
 		};
 		int changed = 0;
+		// in the towns of the province many houses are shut (phase 20 [PV-16])
+		var people = it.trapanimafia.provincia.StatoProvincia.nuovo(now.day());
+		LotLife.vuoti = it.trapanimafia.provincia.CaseVuote.di(people);
 		for (int b : city.index().buildings(x0, z0, x1, z1)) {
 			for (int li = 0; li < Math.max(1, city.data().buildings().get(b).lots().size()); li++) {
 				LotLife life = LotLife.of(city.data(), city.index(), b, li);
@@ -158,6 +161,14 @@ class CityPreviewTest {
 				up += town.raise(s) ? 1 : 0;
 			}
 		}
+		for (int x = Math.floorDiv(x0, 128) * 128; x < x1; x += 128) {
+			for (int z = Math.floorDiv(z0, 128) * 128; z < z1; z += 128) {
+				for (var s : it.trapanimafia.provincia.CaseVuote.cose(people, city, now.day(), x, z, 128)) {
+					up += s.x() >= x0 && s.x() < x1 && s.z() >= z0 && s.z() < z1 && town.raise(s) ? 1 : 0;
+				}
+			}
+		}
+		LotLife.vuoti = null;
 		if (System.getenv("TRAPANI_BUCHE") != null) { // the holes of the worn roads, as if every stretch had that surface
 			var province = it.trapanimafia.provincia.StatoProvincia.nuovo(now.day());
 			province.fondo.replaceAll((id, v) -> Integer.parseInt(System.getenv("TRAPANI_BUCHE")));

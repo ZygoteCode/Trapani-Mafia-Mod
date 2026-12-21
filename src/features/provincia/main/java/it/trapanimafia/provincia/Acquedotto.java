@@ -5,7 +5,6 @@ import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.core.provincia.Comuni.Problema;
 import it.trapanimafia.core.provincia.Tempo;
 
-import java.util.Map;
 import java.util.SplittableRandom;
 import java.util.TreeMap;
 
@@ -36,10 +35,10 @@ public final class Acquedotto {
 		/** For how many days the desalination plant of Trapani is still stopped. */
 		public int fermo;
 		/** By comune: how much reaches the taps, 0 to 100. */
-		public Map<String, Double> pressione = new TreeMap<>();
+		public TreeMap<String, Double> pressione = new TreeMap<>();
 		/** By comune: since when it has its water by turns. */
-		public Map<String, Long> turni = new TreeMap<>();
-		public Map<String, Guasto> guasti = new TreeMap<>();
+		public TreeMap<String, Long> turni = new TreeMap<>();
+		public TreeMap<String, Guasto> guasti = new TreeMap<>();
 	}
 
 	/** Of what the water of a comune is made: of the reservoir, of the plant of Trapani, of the wells, of a plant of its own. In hundredths. */

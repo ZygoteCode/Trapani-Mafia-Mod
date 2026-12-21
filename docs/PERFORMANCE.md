@@ -74,3 +74,12 @@ Misurato senza il gioco il 15 dicembre 2026:
 ## Da fare
 
 Test di carico con più giocatori su server dedicato, profilazione con Spark, LOD visivo per gli NPC lontani; misurare nel gioco il mercato pieno e le finestre che si accendono.
+
+## La provincia viva (fase 20): che cosa costa
+
+- **Un giorno della provincia** (`StatoProvincia.fino`): acqua, strade, voti, gente, case; ventotto cicli si simulano in un paio di secondi, un giorno in meno di un millesimo. Lo stato salvato e mandato ai giocatori è di circa 45 mila caratteri, una volta al giorno e quando cambia qualcosa.
+- **La gente dei paesi**: un riquadro di 8 chilometri si fa a parte la prima volta che qualcuno ci si avvicina; ne restano in memoria nove, e si pianifica solo chi sta entro 460 blocchi da un giocatore.
+- **Le case chiuse**: i fronti di un quadrato di 128 blocchi si calcolano a parte (pochi millesimi nei paesi) e se ne tengono ottanta; quello che ci si appende si decide una volta al giorno. Per ogni casa il comune si cerca una volta sola, quando se ne fa il piano.
+- **Gli incendi**: al massimo due insieme, 96 × 96 celle ciascuno, un passo ogni pochi secondi; nessun blocco cambia, il verde bruciato è una tinta che il client rifà a pezzi.
+- **Il traffico dei paesi e le greggi** esistono solo intorno ai giocatori e seguono i limiti della configurazione come in città.
+- Tutto questo è misurato nelle prove fuori dal gioco; il tempo di un tick con la provincia intera va ancora guardato dentro il gioco.

@@ -64,14 +64,17 @@ public final class StatoProvincia {
 	public Map<String, Paese> paesi = new LinkedHashMap<>();
 	public List<Strade.Chiusura> chiusure = new ArrayList<>();
 	/** The surface of the provincial stretches, 0 to 100. */
-	public Map<String, Integer> fondo = new TreeMap<>();
+	public TreeMap<String, Integer> fondo = new TreeMap<>();
 	public Consorzio.Dati consorzio = new Consorzio.Dati();
 	/** The water: the reservoir, the wells, the plants, the turns and the burst mains. */
 	public Acquedotto.Dati acqua = new Acquedotto.Dati();
 	/** The railway by Milo. */
 	public Milo.Dati milo = new Milo.Dati();
+	/** Who lives in each comune, their school, their doctor; and the houses for one euro. */
+	public Demografia.Dati demografia = new Demografia.Dati();
+	public Rinascita.Dati rinascita = new Rinascita.Dati();
 	/** For how many days the shops of the islands still have goods. */
-	public Map<String, Integer> scorte = new TreeMap<>();
+	public TreeMap<String, Integer> scorte = new TreeMap<>();
 	/** The latest first. */
 	public List<Fatto> fatti = new ArrayList<>();
 
@@ -96,6 +99,7 @@ public final class StatoProvincia {
 		}
 		Strade.inizia(s);
 		s.giorno = day - CityCalendar.CYCLE - 1;
+		Demografia.inizia(s);
 		s.fino(day);
 		return s;
 	}
@@ -134,6 +138,8 @@ public final class StatoProvincia {
 		Opere.avanza(this, day);
 		Sedute.avanza(this, day);
 		Acquedotto.avanza(this, day);
+		Demografia.avanza(this, day);
+		Rinascita.avanza(this, day);
 		SplittableRandom rng = new SplittableRandom(day * 0xBF58476D1CE4E5B9L ^ 0x9A35EL);
 		Tempo.Stagione season = Tempo.stagione(day);
 		Tempo.Giorno w = Tempo.di(day);
@@ -145,6 +151,9 @@ public final class StatoProvincia {
 				double goal = 76 - 12 * c.problema(q) + Amministrazione.spinta(way, q) * 1.5 + season(q, c, season);
 				if (q == Problema.STRADE) {
 					goal = goal * 0.4 + Strade.fondo(this, c.id()) * 0.6;
+				}
+				if (q == Problema.SPOPOLAMENTO) {
+					goal += Demografia.spinta(this, c);
 				}
 				if (q == Problema.ACQUA) {
 					// what reaches the taps, and what who governs does about it
@@ -257,6 +266,10 @@ public final class StatoProvincia {
 			}
 			s.chiusure.removeIf(c -> Tratte.of(c.tratta) == null);
 			s.fondo.keySet().removeIf(id -> Tratte.of(id) == null);
+			if (!s.demografia.paesi.keySet().equals(s.paesi.keySet())) { // a world begun before the towns had their people
+				s.demografia.paesi.clear();
+				Demografia.inizia(s);
+			}
 			return s;
 		} catch (RuntimeException e) {
 			return null;

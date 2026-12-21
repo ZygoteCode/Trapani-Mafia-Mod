@@ -180,7 +180,7 @@ class ProvinciaVivaTest {
 		back.fino(340);
 		assertEquals(s.scrivi(), back.scrivi(), "it goes on the same after it has been read again");
 		System.out.println("stato: " + s.scrivi().length() + " caratteri");
-		assertTrue(s.scrivi().length() < 30_000);
+		assertTrue(s.scrivi().length() < 50_000);
 		assertEquals(null, StatoProvincia.leggi("{}"));
 		assertEquals(null, StatoProvincia.leggi("rotto"));
 	}

@@ -79,6 +79,9 @@ public final class CitizenAccessories {
 	/** A part given by another feature for the day, by who it is: what on the head and what in the hand, either null; null for nothing (phase 16: the school trip). */
 	public static volatile java.util.function.Function<java.util.UUID, Accessorio[]> part = id -> null;
 
+	/** Who else has a suitcase now, by who they are and the clock: those of the towns who come home for the holidays (phase 20 [PV-16]). */
+	public static volatile java.util.function.BiPredicate<java.util.UUID, Long> valigia = (id, clock) -> false;
+
 	/** What it should have on the head, in the right hand and in the left one now. */
 	public static ItemStack[] things(CittadinoEntity e, Abitudine habits) {
 		Accessorio[] given = e.residentId() == null ? null : part.apply(e.residentId());
@@ -87,7 +90,7 @@ public final class CitizenAccessories {
 		}
 		ItemStack hand = habits.telephone() ? new ItemStack(PhoneFeature.TELEFONO) : stack(habits.hand());
 		// a traveller between the train and the hotel has the suitcase
-		if (Visitors.carrying(e.residentId(), CityCalendar.hour(e.level().getOverworldClockTime()))) {
+		if (Visitors.carrying(e.residentId(), CityCalendar.hour(e.level().getOverworldClockTime())) || e.residentId() != null && e.resident() != null && valigia.test(e.residentId(), e.level().getOverworldClockTime())) {
 			int which = Math.floorMod(e.resident().identity().index(), 4);
 			hand = which == 3 ? stack(Accessorio.TROLLEY) : new ItemStack(it.trapanimafia.arredi.ArrediInterni.all().get("valigia_" + new String[] {"rosso", "azzurro", "grigio"}[which]));
 		}

@@ -64,6 +64,8 @@ class ProvinciaAnteprimaTest {
 			}
 			t.put("candidati", run);
 			t.put("guaio", s.guaio(c.id()));
+			t.put("gente", Map.of("serrande", Demografia.serrande(s, c, s.giorno), "seconde", Demografia.seconde(c), "giorni", Demografia.giorni(c), "sportello", Demografia.sportelloMobile(c), "postaRidotta", Demografia.postaRidotta(c),
+					"farmacia", Demografia.farmacia(c.zona(), s.giorno).nome(), "saldo", Demografia.saldo(Demografia.di(s, c.id())), "alunni", Demografia.alunni(Demografia.di(s, c.id()))));
 			towns.put(c.id(), t);
 			Strade.Ritardo r = Strade.ritardo(s, c, today);
 			late.put(c.id(), Map.of("minuti", r.minuti(), "colpa", r.colpa() == null ? "" : r.colpa().strada()));

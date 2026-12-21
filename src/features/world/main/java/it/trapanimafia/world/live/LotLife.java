@@ -63,6 +63,34 @@ public final class LotLife {
 		Boolean awake(int doorX, int doorZ, int storey, int nth);
 	}
 
+	/** Who says which homes and which shops of a place nobody opens on a day (phase 20 [PV-16]): the towns of the province say it; the city goes by its habits. */
+	public interface Vuoti {
+		/** The town a place is of, asked once for each house; null where the habits of the city hold. */
+		String paese(int x, int z);
+
+		/** Whether nobody opens a home of a town on a day, by its number. */
+		boolean casa(String town, long seed, long day);
+
+		/** Whether a shop of a town stays with its shutter down on a day. */
+		boolean bottega(String town, long seed, long day);
+
+		/** Whether a place of the map does not open at all on a day, by its kind and its number: the post office three days in six, the doctor who is not there, by the sea what waits for Easter. */
+		boolean ufficio(String town, PoiKind kind, long ref, long day);
+	}
+
+	public static volatile Vuoti vuoti;
+
+	/** The number a house goes by for its habits. */
+	public static long seme(Building b, int li) {
+		return CityHash.mix(b.osmRef() * 131 + li);
+	}
+
+	/** Whether a house is small enough to be of one family: it is shut whole, or not at all. */
+	public static boolean intera(Building b, int li) {
+		int levels = Math.max(1, b.levels() + (b.lots().isEmpty() ? 0 : b.lots().get(li).levelsDelta()));
+		return Math.round(b.shape().areaSquareMetres() / Math.max(1, b.lots().size()) * levels / 85.0) <= 3;
+	}
+
 	/** One thing of the house. */
 	public static final class Piece {
 		public final int x, y, z;
@@ -106,7 +134,16 @@ public final class LotLife {
 	private final int doorX, doorZ;
 	/** What opens and closes on the ground floor, or null; {@link #office} for what has no place in the data. */
 	private final PoiKind kind;
+	private final long poiRef;
 	private final Trade trade;
+	private final boolean whole;
+	/** The town it is of, or null for the city; whoever knows of its shut houses. */
+	private final String town;
+	private final Vuoti empty;
+	/** Who lives in each home on the day one last looked, and whether the shop is one of those that stay shut. */
+	private final Map<Integer, Habits.Family> families = new HashMap<>();
+	private long lookedDay = Long.MIN_VALUE;
+	private boolean shut;
 
 	private LotLife(CityData data, CityIndex index, int b, int li) {
 		Building bd = data.buildings().get(b);
@@ -115,15 +152,19 @@ public final class LotLife {
 		key = key(data, b, li);
 		ref = bd.osmRef();
 		Lot l = bd.lots().isEmpty() ? null : bd.lots().get(li);
-		seed = CityHash.mix(bd.osmRef() * 131 + li);
+		seed = seme(bd, li);
+		whole = intera(bd, li);
+		empty = vuoti;
 		doorX = l == null ? Integer.MIN_VALUE : l.doorX();
 		doorZ = l == null ? Integer.MIN_VALUE : l.doorZ();
 		x = l == null ? (bd.shape().minX + bd.shape().maxX) / 20 : l.seedXDm() / 10;
 		z = l == null ? (bd.shape().minZ + bd.shape().maxZ) / 20 : l.seedZDm() / 10;
 		harbour = Math.hypot(x - FISHERS_X, z - FISHERS_Z) < FISHERS;
+		town = empty == null ? null : empty.paese(x, z);
 		Poi poi = Houses.business(data, index, b, li);
 		OurPlaces.Place ours = OurPlaces.at(data, index, b, li);
 		kind = ours == null && poi != null ? poi.kind() : null;
+		poiRef = kind == null ? 0 : poi.osmRef();
 		trade = Houses.trade(data, index, b, li);
 		House house = Houses.of(data, index, b);
 		if (house != null) {
@@ -224,6 +265,25 @@ public final class LotLife {
 		return Habits.family(family(unit), harbour);
 	}
 
+	/** Who lives in a home on a day: in a town that empties many are shut, and by the sea many open only in summer (phase 20 [PV-16, PV-35]). */
+	public Habits.Family familyOf(int unit, long day) {
+		if (day != lookedDay) {
+			families.clear();
+			lookedDay = day;
+			shut = town != null && kind == null && empty.bottega(town, seed, day);
+		}
+		return families.computeIfAbsent(unit, u -> {
+			Habits.Family f = familyOf(u);
+			return town == null ? f : empty.casa(town, whole ? seed : family(u), day) ? Habits.Family.EMPTY : f == Habits.Family.EMPTY ? Habits.Family.ELDERLY : f;
+		});
+	}
+
+	/** Whether the shop on the ground floor stays with its shutter down all day. */
+	public boolean shut(long day) {
+		familyOf(0, day);
+		return shut;
+	}
+
 	/** Whether the business on the ground floor is open, {@code late} hours after it closes still counting as open. */
 	private boolean open(Moment m, double late) {
 		double own = Math.floorMod(seed, 100L) / 100.0 * 0.2 - 0.1; // nobody looks at the clock to the minute
@@ -240,6 +300,9 @@ public final class LotLife {
 					return true;
 				}
 			}
+			return false;
+		}
+		if (town != null && kind != null && empty.ufficio(town, kind, poiRef, m.day)) {
 			return false;
 		}
 		PoiKind k = kind != null ? kind : trade != null ? PoiKind.SHOP_OTHER : PoiKind.OFFICE;
@@ -259,14 +322,14 @@ public final class LotLife {
 		switch (p.thing) {
 			case ROLLER -> {
 				// the ones that are always down hide a shop that has closed for good, unless the map has one there
-				return (p.flag || kind != null) && open(m, 0.1);
+				return (p.flag || kind != null) && !shut(m.day) && open(m, 0.1);
 			}
 			case SIGN -> {
 				// until a little after the shutter has come down; that of a hotel all night
-				return kind == PoiKind.HOTEL || kind == PoiKind.GUEST_HOUSE || open(m, 0.4);
+				return kind == PoiKind.HOTEL || kind == PoiKind.GUEST_HOUSE || !shut(m.day) && open(m, 0.4);
 			}
 			case WASHING -> {
-				return Habits.washing(own ^ p.x * 31L + p.z, m.day, m.hour, m.rain);
+				return familyOf(p.unit, m.day) != Habits.Family.EMPTY && Habits.washing(own ^ p.x * 31L + p.z, m.day, m.hour, m.rain);
 			}
 			default -> {
 			}
@@ -278,17 +341,20 @@ public final class LotLife {
 				case WORKS -> present || CityCalendar.weekday(m.day) < 5 && m.hour >= 7 && m.hour < 17.5;
 				case GUEST -> present || Habits.dark(m.hour) && Habits.lamp(Habits.Family.YOUNG, own + p.room, Use.LIVING, p.flag, p.room, m.day, m.hour, null);
 				case CLASSROOM -> present || CityCalendar.weekday(m.day) < 5 && m.hour >= 7.8 && m.hour < 14;
-				default -> present || open(m, 0.35);
+				default -> present || !shut(m.day) && open(m, 0.35);
 			};
 		}
-		Habits.Family family = Habits.family(own, harbour);
 		Boolean home = tenants == null || p.unit == 0 ? null : tenants.awake(doorX, doorZ, p.storey, p.nth);
+		Habits.Family family = familyOf(p.unit, m.day);
+		if (home != null && family == Habits.Family.EMPTY) {
+			family = Habits.Family.FAMILY; // somebody of the census lives there
+		}
 		return switch (p.thing) {
 			case LAMP, GLOW -> present && (p.flag || Habits.dark(m.hour)) || Habits.lamp(family, own, p.use, p.flag, p.room, m.day, m.hour, home);
 			case MIRROR -> Habits.lamp(family, own, Use.BATH, p.flag, p.room, m.day, m.hour, home);
 			case SCREEN -> Habits.television(family, own, m.day, m.hour, home);
 			case BEDSIDE -> Habits.bedside(family, own, p.room, m.day, m.hour, home);
-			default -> Habits.shutters(home != null && family == Habits.Family.EMPTY ? Habits.Family.FAMILY : family, own, p.use, p.room, p.flag, m.day, m.hour);
+			default -> Habits.shutters(family, own, p.use, p.room, p.flag, m.day, m.hour);
 		};
 	}
 }

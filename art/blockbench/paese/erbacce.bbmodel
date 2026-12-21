@@ -1,0 +1,323 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "erbacce",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 16,
+		"height": 16
+	},
+	"elements": [
+		{
+			"uuid": "c323650d-4567-4696-8951-2a0be5c32bae",
+			"name": "muro",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				0,
+				0,
+				15.4
+			],
+			"to": [
+				16,
+				16,
+				15.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "8ab63fbd-ebd4-47da-96ec-dc20b4a05f84",
+			"name": "croce_0",
+			"origin": [
+				8,
+				0,
+				11.4
+			],
+			"rotation": [
+				0,
+				24,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				0.6,
+				0,
+				11.4
+			],
+			"to": [
+				15.4,
+				13,
+				11.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0,
+			"rotation_axis": "y"
+		},
+		{
+			"uuid": "11336b62-440a-4860-ada4-c5b99cf11340",
+			"name": "croce_1",
+			"origin": [
+				8,
+				0,
+				11.4
+			],
+			"rotation": [
+				0,
+				-31,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				0.6,
+				0,
+				11.4
+			],
+			"to": [
+				15.4,
+				11,
+				11.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						16,
+						0,
+						0,
+						16
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0,
+			"rotation_axis": "y"
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"c323650d-4567-4696-8951-2a0be5c32bae",
+		"8ab63fbd-ebd4-47da-96ec-dc20b4a05f84",
+		"11336b62-440a-4860-ada4-c5b99cf11340"
+	],
+	"textures": [
+		{
+			"uuid": "2afb0dc1-89eb-49ce-a8f0-e929df54d654",
+			"name": "erbacce_parietaria.png",
+			"source": "data:image/png;base64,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",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/erbacce_parietaria.png",
+			"width": 32,
+			"height": 32,
+			"uv_width": 16,
+			"uv_height": 16,
+			"folder": "block/arredi",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"ambientocclusion": false,
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

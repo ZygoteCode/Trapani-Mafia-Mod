@@ -79,6 +79,9 @@
 | `ChiusureInStradaTest` | tutte le 256 tratte hanno un posto vero per frana, acqua, cedimento e lavori; quello che ci si mette trova il suo spazio nei chunk veri; chi arriva in auto da tutti e due i lati trova chiuso, rosso o l'altra metà |
 | `AcquedottoTest` | l'invaso nelle stagioni di 28 cicli, i turni e le autobotti paese per paese, i tubi rotti, la telefonata che li accorcia |
 | `AcquaInPaeseTest` | in tutti i 24 comuni un posto piano per l'autobotte e una via per il tubo rotto, con l'acqua, le transenne e lo scavo sul terreno vero |
+| `DemografiaTest` | dieci anni della gente dei 25 comuni: nessuno compare dal nulla, le colline perdono più della costa, medici, banche, classi della primaria; le case a un euro tenute e perse |
+| `CaseVuoteTest` | sulle case vere di Vita e San Vito: chiuse quante devono, sempre le stesse, d'estate riaperte; cartelli, assi ed erbacce trovano posto a Vita, Salemi, Partanna |
+| `GenteParlaTest` | ogni fatto e ogni risposta sulla gente dei paesi intera nelle tre lingue |
 | `IncendioTest` | il pericolo mese per mese; trentadue incendi su terreni veri di otto comuni: finiscono sempre, vanno col vento, non toccano case né mare, l'aiuto li riduce, lo stesso seme dà lo stesso incendio |
 | `VoloTest` | elicottero e aereo arrivano da lontano, passano sul punto col carico, se ne vanno senza scatti e mai sotto venti blocchi |
 | `AllerteTest` | quante allerte gialle, arancioni e rosse in 200 cicli, le scuole chiuse, le ore della pioggia, la pioggia messa a mano |
