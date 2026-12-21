@@ -152,6 +152,12 @@ public final class Capannoni implements DialogueOptions.Provider {
 		return sheds;
 	}
 
+	/** Where the depot of the wholesaler is, {x, z}, or null: the lorries of the islands load there (phase 19 [UL-42]). */
+	public static synchronized int[] grossista() {
+		sheds();
+		return wholesaler == null ? null : new int[] {wholesaler.x(), wholesaler.z()};
+	}
+
 	private static Capannone shed(long osm) {
 		return sheds().stream().filter(s -> s.osm() == osm).findFirst().orElse(null);
 	}

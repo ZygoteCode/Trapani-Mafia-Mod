@@ -165,6 +165,8 @@ public final class Conversation {
 		w.put("football", r.identity().female() ? 1 : 2);
 		w.put("proverb", r.identity().age() >= 60 ? 3 : 1);
 		w.put("youth", r.identity().age() < 30 ? 3 : 0);
+		// the drivers who wait for the evening ferry at the bar of the port (phase 19 [UL-42])
+		w.put("camionisti", p == Profession.AUTISTA && r.activity == Activity.BAR ? 8 : 0);
 		// the steps, the ramps, the lift (phase 19 [UL-39]): the old and those who push a pram
 		w.put("barriere", r.identity().age() >= 70 ? 2 : r.identity().age() >= 28 && r.identity().age() <= 42 ? 1 : 0);
 		w.put("spiaggia", r.activity == Activity.MARE ? 12 : 0);

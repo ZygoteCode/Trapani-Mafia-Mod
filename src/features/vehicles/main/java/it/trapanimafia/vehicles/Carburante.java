@@ -25,6 +25,7 @@ public final class Carburante {
 			case MOTOCARRO -> 10f;
 			case UTILITARIA -> 40f;
 			case AUTOBUS, MINIBUS -> 200f;
+			case CAMION -> 300f;
 			case BICI -> 0f;
 		};
 	}
@@ -36,6 +37,7 @@ public final class Carburante {
 			case MOTOCARRO -> 5;
 			case UTILITARIA -> 6;
 			case AUTOBUS, MINIBUS -> 30;
+			case CAMION -> 28;
 			case BICI -> 0;
 		};
 	}

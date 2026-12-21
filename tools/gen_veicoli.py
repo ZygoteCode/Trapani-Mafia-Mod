@@ -37,6 +37,8 @@ COLOURS = {
     "minibus": ["#3E9A5A", "#2F7FB8", "#E3A63C", "#C8503C"],
     # the bike of the sharing «Bici di Mare» (phase 19 [UL-25]) first, then three bikes of the town
     "bici": ["#1E8C8C", "#B8342C", "#2E3A58", "#E8E0C8"],
+    # the curtains of the lorry of a player (phase 19 [UL-42]): blue, grey, red, green
+    "autocarro": ["#2F5C9A", "#8C9196", "#A8342C", "#3E7A4A"],
 }
 FONT = {"A": "010101111101101", "F": "111100110100100", "I": "111010010010111", "N": "110101101101101", "P": "110101110100100", "R": "110101110101101", "T": "111010010010010", "U": "101101101101111",
         "X": "101101010101101", " ": "0" * 15, "S": "111100111001111", "C": "111100100100111", "O": "111101101101111", "L": "100100100100111", "G": "111100101101111",
@@ -742,6 +744,75 @@ def autobus(colour, k):
     return f
 
 
+# ---------------------------------------------------------------- the lorry of a player (phase 19 [UL-42])
+def autocarro(colour, k):
+    """The lorry of who carries goods to the ferry: eight metres, a flat white cab high over the road with its windscreen, its door windows and the
+    mirrors on their arms, the grille and the lamps; the box with the curtains of one colour drawn tight, their folds, buckles and straps, the doors at the
+    back; three axles, two behind. No brand, no name."""
+    f = Figure(2310 + k, 512, 512, 0.014)
+    c = hexc(colour)
+    white, black = (236, 236, 232), (30, 30, 32)
+    f.bone("body", (0, 0, 0))
+    for name, x, z in (("wheel_fl", -16, -50), ("wheel_fr", 16, -50), ("wheel_rl", -16, 34), ("wheel_rr", 16, 34), ("wheel_rl2", -16, 51), ("wheel_rr2", 16, 51)):
+        wheel(f, name, (x, 8, z), 8, 6, cover=(178, 182, 188))
+
+    def cab(side, i, j, w, h):
+        if side == "front":
+            if 3 <= j <= 22 and 2 <= i <= w - 3:
+                return STREAK if (i + 2 * j) % 13 in (5, 6) else GLASS
+            if 26 <= j <= 33 and 6 <= i <= w - 7:
+                return (44, 46, 50) if j % 2 else (86, 90, 96)  # the grille
+            if 35 <= j <= 38 and (2 <= i <= 6 or w - 7 <= i <= w - 3):
+                return LAMP
+            if 35 <= j <= 37 and (8 <= i <= 9 or w - 10 <= i <= w - 9):
+                return AMBER
+        if side in ("right", "left"):
+            front = i if side == "left" else w - 1 - i  # counted from the front of the cab
+            if 3 <= j <= 20 and 2 <= front <= 15:
+                return STREAK if (front + j) % 9 in (3, 4) else GLASS
+            if j == 18 or front == 17 and j > 18:
+                return shade(white, 0.78)  # the edges of the door
+            if j >= h - 6 and 18 <= front <= 24:
+                return (70, 72, 76)  # the steps
+        return shade(white, {"up": 1.05, "down": 0.6}.get(side, 1.0) * (0.84 if j == h - 1 and side not in ("up", "down") else 1.0))
+
+    def box(side, i, j, w, h):
+        if side in ("right", "left"):
+            if j <= 1 or j >= h - 2:
+                return (150, 156, 160)  # the rails
+            if j == h - 5 and i % 10 in (4, 5):
+                return (40, 40, 42)  # a buckle
+            if i % 10 == 5 and j > 2:
+                return shade(c, 0.78)  # the strap
+            fold = 0.92 if i % 5 == 0 else 1.0
+            return shade(c, fold * (1.03 if j < h // 3 else 1.0))
+        if side == "back":
+            if i in (0, w - 1, w // 2) or j in (0, h - 1):
+                return (120, 124, 128)
+            if (i in (w // 4, 3 * w // 4)) and 4 < j < h - 4:
+                return (90, 94, 98)  # the bars of the doors
+            return (176, 180, 184)
+        if side == "front":
+            return shade(c, 0.86)
+        return (164, 168, 172) if side == "up" else (60, 62, 66)
+
+    f.box("body", "telaio", (-12, 9, -64), (24, 6, 126), metal(black))
+    f.box("body", "cabina", (-19, 14, -66), (38, 44, 28), cab)
+    f.box("body", "paraurti", (-19, 10, -68), (38, 6, 3), metal((54, 56, 60)))
+    for name, x, arm in (("specchio_sx", -23, -21), ("specchio_dx", 20, 19)):
+        f.box("body", name, (x, 40, -64), (3, 10, 2), lambda side, i, j, w, h: (150, 170, 184) if side == "back" else (58, 60, 64))
+        f.box("body", name + "_braccio", (arm, 46, -64), (2, 1, 1), metal((58, 60, 64)))
+    f.box("body", "cassone", (-20, 18, -36), (40, 42, 100), box)
+    f.box("body", "paracicli_sx", (-20, 9, -20), (1, 6, 44), metal((150, 156, 160)))
+    f.box("body", "paracicli_dx", (19, 9, -20), (1, 6, 44), metal((150, 156, 160)))
+    f.box("body", "barra_dietro", (-18, 9, 64), (36, 3, 2), metal((54, 56, 60)))
+    f.box("body", "fanale_sx", (-18, 13, 64.5), (5, 3, 1), lambda side, i, j, w, h: RED if side == "back" else (60, 60, 64))
+    f.box("body", "fanale_dx", (13, 13, 64.5), (5, 3, 1), lambda side, i, j, w, h: RED if side == "back" else (60, 60, 64))
+    f.box("body", "serbatoio", (12, 10, -30), (6, 7, 18), metal((150, 156, 160)))
+    person(f, "driver", (-9, 30, -54), DRIVERS[k % 4]["skin"], DRIVERS[k % 4]["hair"], "#5B6E8C", moustache=k % 2 == 0, reach=50)
+    return f
+
+
 # ---------------------------------------------------------------- the small electric bus of the old town
 
 def minibus(colour, k):
@@ -901,7 +972,7 @@ def minibus(colour, k):
     return f
 
 
-MADE = {"motorino": motorino, "utilitaria": utilitaria, "motocarro": motocarro, "autobus": autobus, "minibus": minibus, "bici": bici}
+MADE = {"motorino": motorino, "utilitaria": utilitaria, "motocarro": motocarro, "autobus": autobus, "minibus": minibus, "bici": bici, "autocarro": autocarro}
 
 
 def lit(image):
