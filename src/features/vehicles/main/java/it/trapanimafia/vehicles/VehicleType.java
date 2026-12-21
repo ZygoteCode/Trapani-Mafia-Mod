@@ -21,6 +21,8 @@ public enum VehicleType {
 			{0.62f, 0.5f, 0.6f}, {0.62f, 0.5f, -0.3f}, {0.62f, 0.5f, -1.2f}, {-0.62f, 0.5f, -1.2f}, {0.62f, 0.5f, -2.1f}, {-0.62f, 0.5f, -2.1f}}),
 	/** The bicycle (phase 19 [UL-25]): the bikes of the sharing on the seafront and those of the town; pedals, no engine, no fuel, no licence (~16 km/h). */
 	BICI("bici", 0.7f, 1.3f, 0.10f, 0.006f, 6.5f, 0.02f, new float[][]{{0f, 0.62f, 0.12f}}),
+	/** The electric scooter for hire (phase 19 [UL-25]): one stands on it, twenty an hour at the most, no fuel, no licence, a helmet. */
+	MONOPATTINO("monopattino", 0.6f, 1.3f, 0.125f, 0.007f, 6.0f, 0.02f, new float[][]{{0f, 0.8f, -0.05f}}),
 	/** The lorry of a player who carries goods to the ferry (phase 19 [UL-42]): eight metres, a high cab, the box with the curtains; the C licence is the B here. */
 	CAMION("autocarro", 2.5f, 3.6f, 0.19f, 0.005f, 2.4f, 0.04f, new float[][]{{0.56f, 1.6f, 3.35f}, {-0.56f, 1.6f, 3.35f}});
 
@@ -101,12 +103,12 @@ public enum VehicleType {
 
 	/** Players can own it (keys sold by dealers); the bus belongs to the city, the bikes of the sharing are rented. */
 	public boolean ownable() {
-		return !bus() && this != BICI;
+		return !bus() && !pedals();
 	}
 
-	/** Moved by the legs: no engine, no fuel, no licence. */
+	/** The bike and the electric scooter: no fuel, no licence, no crash report; a bell for a horn. */
 	public boolean pedals() {
-		return this == BICI;
+		return this == BICI || this == MONOPATTINO;
 	}
 
 	/** The buses, large and small: people get on and off at the stops. */

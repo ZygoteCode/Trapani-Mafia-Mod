@@ -27,7 +27,7 @@ import java.util.UUID;
  * municipal officer, gets the fine on the spot, once a day; the first time only a warning. Any helmet will do.
  */
 final class Casco {
-	static final long FINE = 8_300;
+	static final long FINE = 8_300, SCOOTER_FINE = 5_000;
 	static final double SEEN = 16;
 
 	private static final Map<UUID, Long> FINED = new HashMap<>();
@@ -44,9 +44,9 @@ final class Casco {
 		});
 	}
 
-	/** Whether who rides a vehicle must wear a helmet: on two wheels and on the three-wheeler. */
+	/** Whether who rides a vehicle must wear a helmet: on two wheels and on the three-wheeler, and on the electric scooter at any age. */
 	static boolean needsHelmet(VehicleType kind) {
-		return kind == VehicleType.MOTORINO || kind == VehicleType.MOTOCARRO;
+		return kind == VehicleType.MOTORINO || kind == VehicleType.MOTOCARRO || kind == VehicleType.MONOPATTINO;
 	}
 
 	private static boolean uniform(Resident r) {
@@ -77,11 +77,12 @@ final class Casco {
 				p.sendSystemMessage(Component.translatable("trapani_mafia.casco.avviso").withStyle(ChatFormatting.GOLD));
 				continue;
 			}
-			long paid = Math.min(FINE, EconomyService.wallet(p).total());
+			long fine = v.kind() == VehicleType.MONOPATTINO ? SCOOTER_FINE : FINE;
+			long paid = Math.min(fine, EconomyService.wallet(p).total());
 			if (paid > 0) {
 				EconomyService.pay(p, paid, "trapani_mafia.ledger.multa_casco", "trapani_mafia.controparte.polizia_municipale");
 			}
-			p.sendSystemMessage(Component.translatable("trapani_mafia.casco.multa", Money.format(FINE)).withStyle(ChatFormatting.RED));
+			p.sendSystemMessage(Component.translatable("trapani_mafia.casco.multa", Money.format(fine)).withStyle(ChatFormatting.RED));
 		}
 	}
 }

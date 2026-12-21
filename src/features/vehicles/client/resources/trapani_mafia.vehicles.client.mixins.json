@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "it.trapanimafia.vehicles.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"AvatarRendererMixin",
+		"PlayerModelMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

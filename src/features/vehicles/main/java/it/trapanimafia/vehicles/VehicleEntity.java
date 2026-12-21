@@ -286,6 +286,8 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 	/** The litres in the tank of a vehicle of a player; below zero not known yet, full at the first use (phase 19 [UL-21]). */
 	private float fuel = -1;
 	private boolean warnedReserve;
+	/** The part of its pace a scooter for hire keeps where it is now. */
+	private float walkingPace = 1f;
 	private java.util.UUID lastRider;
 
 	/** The litres in the tank. */
@@ -379,10 +381,10 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 		return -1;
 	}
 
-	/** Who stands in the aisle of a bus, a hand on the rail. */
+	/** Who stands in the aisle of a bus, a hand on the rail, and who rides an electric scooter. */
 	@Override
 	public boolean standing(Entity passenger) {
-		return kind.bus() && seatOf(passenger) >= kind.seatCount();
+		return kind == VehicleType.MONOPATTINO || kind.bus() && seatOf(passenger) >= kind.seatCount();
 	}
 
 	@Override
@@ -637,7 +639,12 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 			}
 		}
 		if (forward > 0.01f) {
-			speed = Math.min(kind.maxSpeed() * Danni.pace(state), speed + kind.acceleration());
+			// where one goes on foot the scooters for hire slow down by themselves (phase 19 [UL-25])
+			if (kind == VehicleType.MONOPATTINO && tickCount % 5 == 0) {
+				walkingPace = Monopattini.limit(level(), getX(), getZ());
+			}
+			float most = kind.maxSpeed() * Danni.pace(state) * walkingPace;
+			speed = speed > most ? Math.max(most, speed - kind.acceleration() * 2) : Math.min(most, speed + kind.acceleration());
 		} else if (forward < -0.01f) {
 			speed = speed > 0 ? Math.max(0f, speed - kind.acceleration() * 3f) : Math.max(-kind.maxReverse(), speed - kind.acceleration());
 		} else {
@@ -689,7 +696,7 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 			return;
 		}
 		// a bike of the sharing left from a rental that is no more (a restart): the firm fetched it
-		if (kind.pedals() && !isParked() && tickCount > 40 && level() instanceof ServerLevel && !Bici.active(this)) {
+		if (kind.pedals() && !isParked() && tickCount > 40 && level() instanceof ServerLevel && !Bici.active(this) && !Monopattini.active(this)) {
 			ejectPassengers();
 			discard();
 			return;

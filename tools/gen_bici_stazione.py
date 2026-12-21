@@ -58,6 +58,37 @@ def textures():
 TOTEM, SCREEN, BASE = R("totem_bici", 0, 0, 16, 16, True), R("schermo_bici", 0, 0, 16, 16, False), R("base_grigia", 0, 0, 16, 16, True)
 
 
+def scooter_sign():
+    """The sign of a stall of the electric scooters «Monopattini Zefiro» (phase 19 [UL-25]): the grey post, the blue square with the scooter and the lime band."""
+    draft.SIZES["cartello_monopattini"] = 32
+    a = Sheet(32, 32, 4923)
+    for y in range(32):
+        for x in range(32):
+            if x < 20 and y < 24:
+                edge = x in (0, 19) or y in (0, 23)
+                a.px(x, y, hexc("#F2F2EE") if edge else hexc("#9CCB3B") if y >= 19 else hexc("#1F5FA8"))
+            else:
+                a.px(x, y, shade(hexc("#8E9296"), 1.0 + a.rng.uniform(-0.05, 0.05)))
+    white = hexc("#F2F2EE")
+    # the scooter: the stem, the handlebar, the deck, the two wheels
+    for y in range(3, 14):
+        a.px(13 + (0 if y < 9 else 1), y, white)
+    for x in range(10, 14):
+        a.px(x, 3, white)
+    for x in range(5, 15):
+        a.px(x, 14, white)
+    for cx in (4, 15):
+        for dx, dy in ((-1, 0), (0, -1), (1, 0), (0, 1)):
+            a.px(cx + dx, 15 + dy, white)
+    a.save("cartello_monopattini")
+    face, post = R("cartello_monopattini", 0, 0, 20, 24, False), R("cartello_monopattini", 20, 0, 32, 32, True)
+    p = Piece("stallo_monopattini", "cartello_monopattini", ao=False)
+    p.box("base", (5, 0, 5), (11, 1, 11), post, "north south east west up")
+    p.box("palo", (7.3, 1, 7.6), (8.7, 30, 9), post, "north south east west up")
+    p.box("cartello", (3, 17.4, 7), (13, 29.4, 7.6), post, ALL, {"north": face})
+    p.write()
+
+
 def totem():
     p = Piece("stazione_bici", "totem_bici", "schermo_bici", "base_grigia", ao=False)
     p.box("base", (3, 0, 4), (13, 2, 12), BASE, ALL)
@@ -72,4 +103,5 @@ if __name__ == "__main__":
     textures()
     shutil.rmtree(draft.OUT, ignore_errors=True)
     totem()
+    scooter_sign()
     print("drafts in", draft.OUT, len(os.listdir(draft.OUT)))

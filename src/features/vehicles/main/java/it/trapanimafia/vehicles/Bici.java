@@ -353,7 +353,8 @@ public final class Bici {
 				int dir = Ciclabile.lane(k) || (seed & 1) == 0 ? 1 : -1;
 				double start = Math.clamp(best - dir * 40, 0, length);
 				double[] at = BiciNoleggio.at(piece, start);
-				VehicleEntity bike = VehiclesFeature.type(VehicleType.BICI).create(city, EntitySpawnReason.EVENT);
+				// now and then, on the lane of the avenue, somebody goes by on an electric scooter
+				VehicleEntity bike = VehiclesFeature.type(Ciclabile.lane(k) && Math.floorMod(seed >> 7, 4L) == 0 ? VehicleType.MONOPATTINO : VehicleType.BICI).create(city, EntitySpawnReason.EVENT);
 				if (bike == null || city.getChunkSource().getChunkNow((int) Math.floor(at[0]) >> 4, (int) Math.floor(at[1]) >> 4) == null) {
 					return;
 				}

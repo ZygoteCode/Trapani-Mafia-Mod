@@ -12,6 +12,7 @@ class CascoTest {
 	void helmetOnTwoWheels() {
 		assertTrue(Casco.needsHelmet(VehicleType.MOTORINO));
 		assertTrue(Casco.needsHelmet(VehicleType.MOTOCARRO));
+		assertTrue(Casco.needsHelmet(VehicleType.MONOPATTINO));
 		assertFalse(Casco.needsHelmet(VehicleType.UTILITARIA));
 		assertFalse(Casco.needsHelmet(VehicleType.AUTOBUS));
 	}

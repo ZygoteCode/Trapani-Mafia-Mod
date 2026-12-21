@@ -798,7 +798,7 @@ def table():
 
 # ---------------------------------------------------------------- the engines (phase 16), loops the game plays on and on
 
-LOOPS = {"motore_motorino_1", "motore_utilitaria_1", "motore_motocarro_1", "motore_autobus_1"}
+LOOPS = {"motore_motorino_1", "motore_monopattino_1", "motore_utilitaria_1", "motore_motocarro_1", "motore_autobus_1"}
 
 
 def engine(seconds, firing, harmonics, rough, low, high, seed, beat=0.0, clatter=0.0):
@@ -822,6 +822,12 @@ def engine(seconds, firing, harmonics, rough, low, high, seed, beat=0.0, clatter
 def motore_motorino_1():
     """The scooter: a two-stroke that buzzes, the odd harmonics strong, a hiss of air."""
     return engine(1.0, 96, [(1, 1.0), (2, 0.45), (3, 0.62), (4, 0.22), (5, 0.38), (7, 0.18)], 0.28, 700, 5200, 401, beat=0.25)
+
+
+@sound("vehicles", group="motore_monopattino")
+def motore_monopattino_1():
+    """The electric scooter: the thin whine of a small motor in the wheel, the rubber on the ground."""
+    return engine(2.0, 236, [(1, 0.8), (2, 1.0), (3, 0.24), (4, 0.3), (6, 0.08)], 0.22, 300, 2600, 407) * 0.5
 
 
 @sound("vehicles", group="motore_utilitaria")

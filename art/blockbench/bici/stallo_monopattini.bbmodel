@@ -1,0 +1,311 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "stallo_monopattini",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 16,
+		"height": 16
+	},
+	"elements": [
+		{
+			"uuid": "d32f0e6d-a995-4101-a5a5-21650ae35c03",
+			"name": "base",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				5,
+				0,
+				5
+			],
+			"to": [
+				11,
+				1,
+				11
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						0,
+						13,
+						0.5
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						10,
+						0,
+						13,
+						0.5
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						10,
+						0,
+						13,
+						0.5
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						10,
+						0,
+						13,
+						0.5
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						10,
+						0,
+						13,
+						3
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "6525eafc-ade5-464f-8376-038d9ca95fda",
+			"name": "palo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				7.3,
+				1,
+				7.6
+			],
+			"to": [
+				8.7,
+				30,
+				9
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						0,
+						10.7,
+						14.5
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						10,
+						0,
+						10.7,
+						14.5
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						10,
+						0,
+						10.7,
+						14.5
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						10,
+						0,
+						10.7,
+						14.5
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						10,
+						0,
+						10.7,
+						0.7
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "fa068c98-da9f-4226-b348-2a731be3dd6c",
+			"name": "cartello",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				3,
+				17.4,
+				7
+			],
+			"to": [
+				13,
+				29.4,
+				7.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						10,
+						12
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						10,
+						0,
+						10.3,
+						6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						10,
+						0,
+						15,
+						6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						10,
+						0,
+						10.3,
+						6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						10,
+						0,
+						15,
+						0.3
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						10,
+						0,
+						15,
+						0.3
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"d32f0e6d-a995-4101-a5a5-21650ae35c03",
+		"6525eafc-ade5-464f-8376-038d9ca95fda",
+		"fa068c98-da9f-4226-b348-2a731be3dd6c"
+	],
+	"textures": [
+		{
+			"uuid": "45329fa6-7d59-4ad5-83b2-c8acd2ea7fa3",
+			"name": "cartello_monopattini.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEPUlEQVR4nLWX2Y3cRhRFH4s7u2fS8JfTUAiOwgpBUQgCbEA/ApyB/5yG8/DHNPdVOLdYVGM8I4wNqoAGyepive3WfZfR09M/m504fvv8h+V5rvtlWfSL49jiJLGubS0yMxfHZrbZtpklLPz5/V+nGP/74zurqsrWdbW2be1yudi2bXqe+173ROvMrCwr6/veO3Dm6LrWosgZ4TnnFP223xM1/xVFIeNZlr3dAaK7H69lLS9KW5dFRoZhUPQYwhEGJZmmSfNN07zdgXuDz525H+MwWJqmFkVU2yxJEhlijixgmDmeNWcnDwCIEdLO4JoXxV4Ck2P8giPubAfGcZSxeZ5lhDJM46h75suy1Bocber6fAeIuO87RUmEGNo2bxwcgAEwwVBmznaAzXUKzGSQDCSJrz/GGZwAMsTc/3IAQL4GxGHoFTmZiJzTNcvyg5AY4JN5nk/nAbBHytfVrK1r1ZznNM08Ic2zHKJEy7KeX4Kyqsy52J8GCGgnoq5rBL5lnlWWkAF3tgPi+/0UyImdeEIGcAjDOEMpTi+BCCZJFCXRJmkqTOAEoCuK0uhI0JQA+nyD77HcS2ufUzJGMEb0g5nuaTw4Fo5oOBE6qi9t+NLGrxl/vrbrOhmnBNByluc2jsO3tryfhNAr3P2mbzX+vbWkO/AAxqfJsx4Z4D//fyQuwIl/leC/aIOX1nrGcwcGirIS4ALo8rzwPQAScu58EML7pBywcQJwZidAnX+MUw5KBSbkwIdfP55k/p1leSHhQQbgBJSRDCWJZJlUEPewYPIDuiHG6QfUnWwEfchp2FYYcvEybVl857STB2CT0tHZHw/WwylIKIgSsvFDBEnT1LpiGLoB6QhVacN1Ff8zwAhZEQZ++enP0xyg9cIBUC+DiOu6PrJwuVwF0vr2JIwkn37/cpxT0Kn07H0c70nn9fqgI8Q9m7AZ6V3XzWLnJCx8p5sUoX+/9zVPU0W7LHTBTEzI/PXh0bNiURQWx4kAgRMYhiiKXTpJ29t20CvRYaiqLlpPFBj0ImORQ8wpC1mmoIa+253z9LugGW3XA1mWyaiPYrNcXvaHnKa1ovWDzuOKcVIyT9MhMFmLk3TCpr5pnndFPkWxlwW17LR26Hv/7TDAx875Nhr5zyaOCIvZGONc8b66XFRXafq6FpIpB6ID1JM1z/ke4W3b+P1QJ7sUCw6rjPPM/743k7bb7aa0kDqig8sVyS4wcRJ6JVJKw1rueR/C6WG3dVWpKC0/GhIOFXsWhIFdsstxga30tHm9XuXl8WERPq/SVC8EjNx/eLIxa4IKDp9i6gX7miiaFEQWMDFQ4s2/W1WVGAtuVibK8tiQOTYiOp6Jlk3ITpDZ93gJYpT1QQEz0IRggz0AI6cilNiRjfDZpDR33VEvDDw+PipDQUrJcJKoviHiIDCC3H544Nh+qzWgFTXv0uz+4+UrIEoQwc7UkXYAAAAASUVORK5CYII=",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/cartello_monopattini.png",
+			"width": 32,
+			"height": 32,
+			"uv_width": 16,
+			"uv_height": 16,
+			"folder": "block/arredi",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"ambientocclusion": false,
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

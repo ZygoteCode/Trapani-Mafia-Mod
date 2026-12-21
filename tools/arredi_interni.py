@@ -459,6 +459,7 @@ PIECES = {
                               shape=[0, 0, 3.4, 32, 30.5, 13.6]),
     "stazione_bici": dict(names=("Stazione delle bici a noleggio", "Bike Sharing Station", "Stazzioni dî bici a nolu"), parts=TALL, sound="metal", hard=2.0, light=3,
                           shape=[3, 0, 4, 13, 29.4, 12]),
+    "stallo_monopattini": dict(names=("Stallo dei monopattini", "Scooter Stall Sign", "Stallu dî monopattini"), parts=TALL, sound="metal", hard=1.5, shape=[5, 0, 5, 11, 30, 11]),
     "varco_ztl": dict(names=("Varco della ZTL", "ZTL Gate", "Varcu dâ ZTL"), parts=TALL, sound="metal", hard=2.0, light=4, shape=[3, 0, 0, 13, 30, 10]),
     "semaforo_mobile": dict(names=("Semaforo mobile da cantiere", "Mobile Traffic Light", "Simàfuru di cantieri"), parts=POST, sound="metal", hard=1.5, made="semaforo",
                             shape=[[1.6, 0, 3.4, 14.4, 16, 14.6], [6.6, 0, 6.6, 9.4, 16, 9.4], [3.4, 0, 1.2, 12.6, 14, 7.6]]),

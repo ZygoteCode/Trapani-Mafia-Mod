@@ -37,6 +37,8 @@ COLOURS = {
     "minibus": ["#3E9A5A", "#2F7FB8", "#E3A63C", "#C8503C"],
     # the bike of the sharing «Bici di Mare» (phase 19 [UL-25]) first, then three bikes of the town
     "bici": ["#1E8C8C", "#B8342C", "#2E3A58", "#E8E0C8"],
+    # the electric scooter for hire of «Monopattini Zefiro» (phase 19 [UL-25]) first, then three of the town
+    "monopattino": ["#9CCB3B", "#2A2C30", "#E6E6E2", "#B8342C"],
     # the curtains of the lorry of a player (phase 19 [UL-42]): blue, grey, red, green
     "autocarro": ["#2F5C9A", "#8C9196", "#A8342C", "#3E7A4A"],
 }
@@ -468,6 +470,46 @@ def bici(colour, k):
     # the feet on the pedals: the right one up ahead, the left one down
     leg(f, "driver", "destra", (2, 17.4, 3.2), (7.5, 1.6), trousers)
     leg(f, "driver", "sinistra", (-2, 17.4, 3.2), (1.6, 0.4), trousers)
+    return f
+
+
+def monopattino(colour, k):
+    """The electric scooter: small solid wheels, the deck with its grip, the folding stem, the handlebar with the display, the lamp, the box of the hire."""
+    f = Figure(2210, 128, 128, 0.018)
+    c = hexc(colour)
+    paint = lambda side, i, j, w, h: shade(c, {"up": 1.12, "down": 0.78}.get(side, 1.0))  # noqa: E731
+    f.bone("body", (0, 0, 0))
+    wheel(f, "front_wheel", (0, 2, -8), 2, 1, hub=c)
+    wheel(f, "rear_wheel", (0, 2, 8), 2, 1, hub=c)
+    f.box("body", "pedana", (-2, 2, -5), (4, 1, 11), lambda side, i, j, w, h: shade((38, 38, 42), 1.25 if (i + j) % 2 else 0.95) if side == "up" else paint(side, i, j, w, h))
+    f.box("body", "batteria", (-1, 1, -3), (2, 1, 8), plain(DARK), -0.1)
+    f.box("body", "forcella_dietro", (-1, 2, 6), (2, 1, 2), plain(DARK), -0.2)
+    f.box("body", "parafango_dietro", (-1, 4, 6), (2, 1, 4), paint, -0.2)
+    f.box("body", "luce_dietro", (-1, 4, 10), (2, 1, 1), lambda side, i, j, w, h: RED if side == "back" else DARK, -0.25)
+    f.box("body", "cavalletto", (-2, 0, 3), (1, 2, 1), plain(STEEL), -0.3)
+    tube(f, "collo", (0, 3, -5), (0, 5, -7.6), 2, paint)
+    f.box("body", "parafango_davanti", (-1, 4, -10), (2, 1, 3), paint, -0.2)
+    for name, x in (("destra", 0.8), ("sinistra", -1.8)):
+        f.box("body", "forcella_" + name, (x, 2, -9), (1, 3, 1), plain(DARK), -0.25)
+    f.bone("piantone", (0, 5, -7.6), "body", (-8, 0, 0))
+    f.box("piantone", "piantone_tubo", (-1, 5, -8.6), (2, 14, 2), lambda side, i, j, w, h: WHITE if k == 0 and side == "front" and 3 <= j <= 8 else paint(side, i, j, w, h), -0.2)
+    f.box("piantone", "manubrio", (-5, 19, -8.1), (10, 1, 1), plain(DARK))
+    for name, x in (("destra", 3), ("sinistra", -6)):
+        f.box("piantone", "manopola_" + name, (x, 19, -8.1), (3, 1, 1), plain((26, 26, 28)), 0.15)
+    f.box("piantone", "schermo", (-1, 20, -8.4), (2, 1, 2), lambda side, i, j, w, h: (120, 210, 230) if side == "up" else DARK, -0.1)
+    f.box("piantone", "fanale", (-1, 15, -9.4), (2, 2, 1), lambda side, i, j, w, h: (LAMP if (i, j) != (0, 0) else SPARK) if side == "front" else DARK, -0.1)
+    if k == 0:
+        # the box of the hire on the stem, with the helmet in it, and its plate
+        f.box("piantone", "bauletto", (-2, 9, -11.4), (4, 5, 3), lambda side, i, j, w, h: WHITE if side == "front" and j == 2 else shade(c, 1.05 if side != "down" else 0.75))
+        f.box("body", "targa", (-1, 1, 10), (2, 2, 1), lambda side, i, j, w, h: WHITE if side == "back" else DARK, -0.3)
+    d = dict(DRIVERS[k % 4])
+    trousers = [(70, 70, 74), (58, 66, 96), (52, 58, 84), (150, 130, 100)][k % 4]
+    person(f, "driver", (0, 15, 0.4), reach=64, helmet=["#E6E6E2", "#2A2C30", "#3A6EA8", "#E6E6E2"][k % 4], **d)
+    # on their feet, one ahead of the other
+    f.box("driver", "driver_gamba_destra", (-1, 4, -2), (3, 12, 3), plain(trousers))
+    f.box("driver", "driver_gamba_sinistra", (-2, 4, 1), (3, 12, 3), lambda side, i, j, w, h: shade(trousers, 0.94))
+    f.box("driver", "driver_scarpa_destra", (-1, 3, -4), (3, 1, 5), plain(WHITE))
+    f.box("driver", "driver_scarpa_sinistra", (-2, 3, 1), (3, 1, 4), plain(WHITE))
     return f
 
 
@@ -972,7 +1014,7 @@ def minibus(colour, k):
     return f
 
 
-MADE = {"motorino": motorino, "utilitaria": utilitaria, "motocarro": motocarro, "autobus": autobus, "minibus": minibus, "bici": bici, "autocarro": autocarro}
+MADE = {"motorino": motorino, "utilitaria": utilitaria, "motocarro": motocarro, "autobus": autobus, "minibus": minibus, "bici": bici, "monopattino": monopattino, "autocarro": autocarro}
 
 
 def lit(image):
