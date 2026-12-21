@@ -369,7 +369,8 @@ Ogni comune della provincia come luogo da abitare: area generata, stile urbano, 
 
 **Vita civica inventata**
 ✅ Sindaco, giunta e consiglio inventati per ogni comune, con otto modi di governare e nessun nome di amministratori veri; elezioni comunali nel ciclo con soglia al 40%, ballottaggio e riconferma; Libero Consorzio con l'assemblea dei 25 sindaci, il voto ponderato, le casse e le delibere [PV-10, PV-11, PV-12]. Restano il voto e la candidatura del giocatore, che arrivano con la casa nei paesi [PV-35] e la fase 24.
-⏳ Sei giornali e radio di zona, seduta del consiglio, sportello del Comune, rifiuti e decoro, cantieri [PV-13, PV-31, PV-32, PV-33, PV-41].
+✅ Sei giornali di zona inventati, ognuno col suo tono e la rubrica «Rispondono i cittadini», e Radio Ficodindia col bollettino in auto e nell'app [PV-13]; le sedute dei consigli con la diretta sul telefono e i voti che contano [PV-32]; rifiuti e decoro [PV-33]; le opere pubbliche che vanno a rilento fino al nastro [PV-41]. Quello che si vede per strada (sacchi, ponteggi, sala consiliare) arriva con le aree generate.
+⏳ Sportello del Comune di paese [PV-31], con le case nei paesi e il mercato settimanale.
 
 **I problemi veri**
 ⏳ Acqua con turni e autobotti; stagione degli incendi dal lato del soccorso; spopolamento e rinascita (case a 1 euro, nuovi abitanti); turismo sotto pressione; allerte meteo e protezione civile; scuola e medico di paese; isole dipendenti dal mare [PV-14, PV-15, PV-16, PV-17, PV-18, PV-29, PV-30, PV-36, PV-40].

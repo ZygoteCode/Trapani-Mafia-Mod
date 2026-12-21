@@ -2,6 +2,7 @@ package it.trapanimafia.provincia;
 
 import it.trapanimafia.core.ModLang;
 import it.trapanimafia.core.provincia.Comuni;
+import it.trapanimafia.core.provincia.Tempo;
 import net.minecraft.network.chat.Component;
 
 import java.util.List;
@@ -53,6 +54,13 @@ public final class Racconto<T> {
 		return a.isEmpty() ? in.say(KEY + "tratta_una", strada, da) : in.say(KEY + "tratta", strada, da, a);
 	}
 
+	/** «poco vento, cielo asciutto, massima 25°.» */
+	public T tempo(long day) {
+		Tempo.Giorno t = Tempo.di(day);
+		String rain = t.pioggia() == 0 ? "asciutto" : t.pioggia() < 10 ? "pioggia" : t.pioggia() < 30 ? "pioggia_forte" : "temporale";
+		return in.say(KEY + "tempo", in.say(KEY + "vento." + t.vento().name().toLowerCase(Locale.ROOT)), in.say(KEY + "cielo." + rain), String.valueOf(t.massima()));
+	}
+
 	/** What the Consorzio does with a decision: a road done again, or one of the works for schools and environment. */
 	public T opera(String voce, String oggetto, String comune) {
 		if (voce.equals("strade")) {
@@ -87,6 +95,12 @@ public final class Racconto<T> {
 			case "campagna" -> in.say(key, town, d.get(0));
 			case "ballottaggio" -> in.say(key, town, d.get(0), quota(Integer.parseInt(d.get(1))), d.get(2), quota(Integer.parseInt(d.get(3))));
 			case "eletto", "rieletto" -> in.say(key + (d.get(2).equals("1") ? "_ballottaggio" : "") + (d.get(4).equals("1") ? "_f" : ""), town, d.get(0), quota(Integer.parseInt(d.get(1))), d.get(3));
+			case "opera_gara", "opera_lavori", "opera_inaugurata" -> in.say(key, town, in.say("trapani_mafia.opera." + d.get(0)));
+			case "opera_ferma" -> in.say(key, town, in.say("trapani_mafia.opera." + d.get(0)), in.say("trapani_mafia.opera.perche." + d.get(1)));
+			case "rifiuti_fermi" -> in.say(key, town, in.say("trapani_mafia.rifiuti.scusa." + d.get(0)));
+			case "seduta_deserta" -> in.say(key, town, d.get(0), d.get(1));
+			case "seduta_si" -> in.say(key, town, in.say("trapani_mafia.seduta.curiosita." + d.get(0)), d.get(1), d.get(2));
+			case "seduta_no" -> in.say(key, town, in.say("trapani_mafia.seduta.curiosita." + d.get(0)), d.get(2), d.get(1));
 			case "milo_intoppo" -> in.say(key + "." + d.get(0));
 			case "milo_avanza" -> in.say(key, d.get(0));
 			case "milo_collaudo" -> in.say(key, giorni(Long.parseLong(d.get(0))));
@@ -96,6 +110,9 @@ public final class Racconto<T> {
 
 	/** Something of the agenda. */
 	public T di(Agenda.Voce v) {
+		if (v.tipo().equals("opera")) {
+			return in.say(KEY + "agenda.opera", Comuni.of(v.comune()).nome(), in.say("trapani_mafia.opera." + v.dati().getFirst()));
+		}
 		Object[] args = new Object[v.dati().size() + 1];
 		args[0] = Comuni.of(v.comune()).nome();
 		for (int i = 1; i < args.length; i++) {

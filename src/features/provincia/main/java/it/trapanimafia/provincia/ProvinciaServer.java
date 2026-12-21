@@ -51,6 +51,17 @@ public final class ProvinciaServer {
 		}
 	}
 
+	/** Server -> client: somebody shows a local paper. */
+	public record Giornale(String testata) implements CustomPacketPayload {
+		public static final Type<Giornale> TYPE = new Type<>(TrapaniIds.id("giornale_zona"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, Giornale> CODEC = StreamCodec.composite(ByteBufCodecs.STRING_UTF8, Giornale::testata, Giornale::new);
+
+		@Override
+		public Type<Giornale> type() {
+			return TYPE;
+		}
+	}
+
 	private static StatoProvincia state;
 	private static MinecraftServer of;
 
@@ -60,6 +71,7 @@ public final class ProvinciaServer {
 	static void register() {
 		PayloadTypeRegistry.serverboundPlay().register(Chiedi.TYPE, Chiedi.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(Vista.TYPE, Vista.CODEC);
+		PayloadTypeRegistry.clientboundPlay().register(Giornale.TYPE, Giornale.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(Chiedi.TYPE, (c, context) -> send(context.player()));
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
 			state = null;

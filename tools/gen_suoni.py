@@ -824,6 +824,38 @@ def motore_motorino_1():
     return engine(1.0, 96, [(1, 1.0), (2, 0.45), (3, 0.62), (4, 0.22), (5, 0.38), (7, 0.18)], 0.28, 700, 5200, 401, beat=0.25)
 
 
+@sound("provincia", group="radio_ficodindia")
+def radio_ficodindia_1():
+    """The jingle of «Radio Ficodindia» (phase 20 [PV-13]): the dial that finds the station through the hiss, then five notes plucked in thirds as on a mandolin, the
+    last one held with its tremolo, a tambourine on the beat; the voice of a small loudspeaker."""
+    t = time(3.4)
+    out = np.zeros(len(t))
+    # the hiss of the dial, with a whistle that slides on to the station
+    n = int(RATE * 0.7)
+    s = np.arange(n) / RATE
+    hiss = band(noise(n, 611), 700, 5200) * 0.28 * np.exp(-(s - 0.25) ** 2 / 0.06)
+    slide = np.sin(2 * np.pi * np.cumsum(1500 - 1300 * np.minimum(1, s / 0.55)) / RATE) * 0.07 * np.minimum(1, (0.7 - s) / 0.1)
+    out[:n] += hiss + slide
+    # the tune: E G A, down to E, up and held
+    for k, (start, f, long) in enumerate(((0.75, 659.3, 0.5), (0.98, 784.0, 0.5), (1.21, 880.0, 0.6), (1.6, 784.0, 0.45), (1.83, 987.8, 1.4))):
+        for g, loud in ((f, 1.0), (f * 0.8, 0.55)):
+            strokes = [0.0] if k < 4 else [j * 0.085 for j in range(13)]
+            for j, late in enumerate(strokes):
+                m = int(RATE * min(long, 0.55))
+                q = np.arange(m) / RATE
+                pluck = sum(np.sin(2 * np.pi * g * h * q) * np.exp(-q * (5 + 3.4 * h)) / h ** 1.15 for h in range(1, 8))
+                i = int((start + late) * RATE)
+                part = pluck * loud * 0.22 * (1 if k < 4 else 0.62 * (1 - j / 17))
+                out[i:i + m] += part[:max(0, len(out) - i)]
+    # the tambourine
+    for start in (0.75, 1.21, 1.6, 1.83, 2.29):
+        m = int(RATE * 0.16)
+        q = np.arange(m) / RATE
+        i = int(start * RATE)
+        out[i:i + m] += band(noise(m, 620 + int(start * 10)), 4200, 9500) * np.exp(-q / 0.035) * 0.2
+    return room(band(out, 220, 7000), 0.7, 0.06, 612)
+
+
 @sound("vehicles", group="motore_monopattino")
 def motore_monopattino_1():
     """The electric scooter: the thin whine of a small motor in the wheel, the rubber on the ground."""

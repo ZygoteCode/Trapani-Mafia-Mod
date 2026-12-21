@@ -81,6 +81,11 @@ class ProvinciaAnteprimaTest {
 		Mari.CORSE.forEach(c -> sea.add(Map.of("porto", c.porto(), "meta", c.meta(), "mezzo", c.mezzo(), "minuti", c.minuti(), "esito", Mari.oggi(c, s.giorno).name().toLowerCase())));
 		out.put("mare", sea);
 		out.put("agenda", Agenda.prossimi(s, s.giorno, 15));
+		Map<String, Object> papers = new LinkedHashMap<>();
+		for (Testate t : Testate.values()) {
+			papers.put(t.id(), Map.of("nome", t.nome, "pagina", t.prima(Racconto.voce(it.trapanimafia.core.ModLang.ITALIAN), s)));
+		}
+		out.put("giornali", papers);
 		out.put("prossimaConsorzio", Consorzio.prossima(s, s.giorno + 1));
 		Path to = Path.of("build/anteprime-provincia/stato.json");
 		Files.createDirectories(to.getParent());

@@ -42,11 +42,15 @@ La fase 20 della roadmap ([ROADMAP.md](ROADMAP.md)), dallo studio [studi/PROVINC
 ### La ferrovia e il mare [PV-8, PV-9, PV-36]
 - `Milo`: i lavori della linea via Milo giorno per giorno, con gli intoppi; il collaudo; la riapertura di sabato. `gameplay.miloCycles` dice quanto dura (0: mai). Finché è chiusa gira la S1, che quattro volte su dieci è puntuale e una su dodici non passa.
 - `Mari`: sei collegamenti con la loro stagione e il vento che li ferma; le scorte di Favignana e Pantelleria, che senza nave calano.
-- `Agenda`: patroni, votazioni, assemblee e inaugurazioni dei prossimi giorni.
+- `Testate`: i sei giornali di zona, tutti inventati (nomi cercati sul web il 21 dicembre 2026). La prima pagina nasce dai fatti degli ultimi tre giorni della sua zona, il più importante davanti; il commento è nel tono della testata; due cittadini rispondono alla domanda del giorno. Senza notizie c'è sempre una notizia. Testate disegnate da `tools/gen_testate.py`; schermo `GiornaleZonaScreen`.
+- `Bollettino` e `RadioFicodindia`: strade fuori posto, mare e una chiusura, alle 7:30, alle 13 e alle 18:15 per chi è su un mezzo, con la sigla composta da zero; le stesse parole nella pagina Strade.
+- `Sedute` [PV-32]: una seduta ogni quattro settimane per comune, di giovedì alle 18:30 (o il giorno buono più vicino), con i due problemi più pesanti, a volte il bilancio e sempre una curiosità; senza metà dei consiglieri non comincia. I punti approvati aiutano il problema di cui parlano. Nell'app si segue in diretta.
+- `Opere` [PV-41, PV-33]: undici tipi di opera con progetto, gara, lavori, fermi, collaudo e inaugurazione; il decoro delle strade e i giorni senza raccolta.
+- `Agenda`: patroni, votazioni, sedute, inaugurazioni, assemblee e inaugurazioni dei prossimi giorni.
 
 ## Sul telefono
 
-L'app **Provincia** (`provincia/client/ProvinciaApp`) ha sei pagine: la **mappa** disegnata dai dati (`CartaProvincia`: zone o un problema a colori, strade, ferrovia, tratti chiusi, il giocatore; si tocca un comune per aprirlo), le **strade**, gli **orari** di corriere, treni e mare, l'**agenda** delle due settimane, il **Consorzio** con l'emiciclo, le casse e le delibere, i **comuni**. La pagina di un comune comincia da oggi (abitanti, patrono, problemi, sindaco, voto, giunta e consiglio, ultime notizie) e continua con le pagine degli studi (`memoria/client/PagineProvincia`).
+L'app **Provincia** (`provincia/client/ProvinciaApp`) ha sette pagine, con l'**edicola** dei sei giornali: la **mappa** disegnata dai dati (`CartaProvincia`: zone o un problema a colori, strade, ferrovia, tratti chiusi, il giocatore; si tocca un comune per aprirlo), le **strade**, gli **orari** di corriere, treni e mare, l'**agenda** delle due settimane, il **Consorzio** con l'emiciclo, le casse e le delibere, i **comuni**. La pagina di un comune comincia da oggi (abitanti, patrono, problemi, sindaco, voto, giunta e consiglio, ultime notizie) e continua con le pagine degli studi (`memoria/client/PagineProvincia`).
 
 ## Prove e anteprime
 

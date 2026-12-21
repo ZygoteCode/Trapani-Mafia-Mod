@@ -34,6 +34,11 @@ public final class StatoProvincia {
 		public long voto = Long.MIN_VALUE, attesa = Long.MIN_VALUE;
 		/** What people think of the mayor, 0 to 100. */
 		public double consenso = 55;
+		/** The last session of the council, the public work of the town, how clean the streets are (0 to 100) and for how many days the rubbish lorries do not come. */
+		public Sedute.Seduta seduta;
+		public Opere.Opera opera = new Opere.Opera();
+		public double decoro = 72;
+		public int rifiuti;
 		/** How each problem stands, in the order of {@link Problema}: 100 no problem at all, 0 the worst. */
 		public double[] indici = {60, 60, 60, 60, 60};
 
@@ -114,6 +119,8 @@ public final class StatoProvincia {
 		Strade.avanza(this, day);
 		Milo.avanza(this, day);
 		Mari.avanza(this, day);
+		Opere.avanza(this, day);
+		Sedute.avanza(this, day);
 		SplittableRandom rng = new SplittableRandom(day * 0xBF58476D1CE4E5B9L ^ 0x9A35EL);
 		Tempo.Stagione season = Tempo.stagione(day);
 		Tempo.Giorno w = Tempo.di(day);

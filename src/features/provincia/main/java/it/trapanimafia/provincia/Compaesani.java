@@ -10,6 +10,7 @@ import it.trapanimafia.dialogue.Spoken;
 import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.residents.entity.CittadinoEntity;
 import it.trapanimafia.residents.sim.Visitors;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -34,12 +35,19 @@ final class Compaesani implements DialogueOptions.Provider {
 		if (town != null && npc.distanceTo(p) <= 8) {
 			out.add(new DialogueOptions.Option("paese_viaggio", Component.translatable(KEY + "opzione.viaggio"), 30));
 			out.add(new DialogueOptions.Option("paese_novita", Component.translatable(KEY + "opzione.novita", Comuni.of(town).nome()), 31));
+			out.add(new DialogueOptions.Option("paese_giornale", Component.translatable(KEY + "opzione.giornale"), 32));
 		}
 	}
 
 	@Override
 	public DialogueOptions.Reply handle(ServerPlayer p, CittadinoEntity npc, Resident r, String id) {
 		String town = Visitors.town(r.id());
+		if (town != null && id.equals("paese_giornale")) {
+			// the paper of their town, from hand to hand
+			Testate paper = Testate.di(Comuni.of(town));
+			ServerPlayNetworking.send(p, new ProvinciaServer.Giornale(paper.id()));
+			return DialogueOptions.Reply.of(spoken(l -> l.say(KEY + "giornale." + r.identity().age() % 2, paper.nome)));
+		}
 		if (town == null || !id.equals("paese_viaggio") && !id.equals("paese_novita")) {
 			return null;
 		}

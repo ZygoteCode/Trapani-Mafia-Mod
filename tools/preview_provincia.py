@@ -204,7 +204,7 @@ class App:
 
     def tabs(self, g, x, y, w, on):
         at = x
-        for n, p in enumerate(("mappa", "strade", "orari", "agenda", "consorzio", "comuni")):
+        for n, p in enumerate(("mappa", "strade", "orari", "agenda", "giornali", "consorzio", "comuni")):
             wide = g.width(self.t("pagina." + p)) + 7
             if at > x and at + wide > x + w:
                 at, y = x, y + 15
@@ -332,7 +332,7 @@ class App:
         return y
 
     def consorzio(self, g, x, y, w):
-        y = self.tabs(g, x, y, w, 4)
+        y = self.tabs(g, x, y, w, 5)
         d = self.s["consorzio"]
         y = g.wrap(self.t("consorzio.titolo"), x, y, w, HEAD, True)
         a = self.d["comuni"][d["presidente"]]["sindaco"]

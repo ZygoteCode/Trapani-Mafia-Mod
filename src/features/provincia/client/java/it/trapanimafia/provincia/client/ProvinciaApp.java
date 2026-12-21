@@ -2,14 +2,15 @@ package it.trapanimafia.provincia.client;
 
 import it.trapanimafia.TrapaniMafiaMod;
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.core.provincia.Comuni.Problema;
 import it.trapanimafia.core.provincia.Mappa;
-import it.trapanimafia.core.provincia.Tempo;
 import it.trapanimafia.memoria.client.MemoriaClient;
 import it.trapanimafia.memoria.client.PagineProvincia;
 import it.trapanimafia.phone.client.PhoneApps;
 import it.trapanimafia.provincia.Amministrazione;
+import it.trapanimafia.provincia.Bollettino;
 import it.trapanimafia.provincia.Consorzio;
 import it.trapanimafia.provincia.Elezioni;
 import it.trapanimafia.provincia.ProvinciaServer;
@@ -23,6 +24,10 @@ import it.trapanimafia.core.provincia.Pendolari;
 import it.trapanimafia.provincia.Agenda;
 import it.trapanimafia.provincia.Mari;
 import it.trapanimafia.provincia.Milo;
+import it.trapanimafia.provincia.Opere;
+import it.trapanimafia.provincia.RadioFicodindia;
+import it.trapanimafia.provincia.Sedute;
+import it.trapanimafia.provincia.Testate;
 import it.trapanimafia.world.live.treno.Treni;
 import it.trapanimafia.world.signals.Linee;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -30,7 +35,9 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.ConfirmLinkScreen;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.FormattedCharSequence;
@@ -50,7 +57,7 @@ final class ProvinciaApp implements PhoneApps.App {
 	private static final String KEY = "trapani_mafia.provincia.";
 
 	private enum Pagina {
-		MAPPA, STRADE, ORARI, AGENDA, CONSORZIO, COMUNI
+		MAPPA, STRADE, ORARI, AGENDA, GIORNALI, CONSORZIO, COMUNI
 	}
 
 	/** Something one can touch: its box in the content, and what it does. */
@@ -74,6 +81,13 @@ final class ProvinciaApp implements PhoneApps.App {
 		ClientPlayNetworking.registerGlobalReceiver(ProvinciaServer.Vista.TYPE, (v, context) -> {
 			state = StatoProvincia.leggi(v.stato());
 			ProvinciaServer.known(state);
+		});
+		ClientPlayNetworking.registerGlobalReceiver(ProvinciaServer.Giornale.TYPE, (v, context) -> {
+			for (Testate t : Testate.values()) {
+				if (t.id().equals(v.testata()) && state != null) {
+					context.client().execute(() -> Minecraft.getInstance().gui.setScreen(new GiornaleZonaScreen(t, state)));
+				}
+			}
 		});
 		PhoneApps.register(new ProvinciaApp());
 	}
@@ -165,6 +179,7 @@ final class ProvinciaApp implements PhoneApps.App {
 			case STRADE -> roads(g, font, x, y, w, s);
 			case ORARI -> hours(g, font, x, y, w, s);
 			case AGENDA -> agenda(g, font, x, y, w, s);
+			case GIORNALI -> papers(g, font, x, y, w, s);
 			case CONSORZIO -> assembly(g, font, x, y, w, s);
 			case COMUNI -> list(g, font, x, y, w, s);
 		} - top + 4;
@@ -202,15 +217,9 @@ final class ProvinciaApp implements PhoneApps.App {
 			g.text(font, well, x + w - font.width(well), y + 6, GREY, false);
 			y += 18;
 		}
-		y = wrap(g, font, Component.translatable(KEY + "meteo", weather(s.giorno)), x, y, w, SOFT) + 3;
+		y = wrap(g, font, Component.translatable(KEY + "meteo", Racconto.SCHERMO.tempo(s.giorno)), x, y, w, SOFT) + 3;
 		y = wrap(g, font, Component.translatable(KEY + "ultime").withStyle(ChatFormatting.BOLD), x, y, w, HEAD);
 		return news(g, font, x, y, w, s, null, 6);
-	}
-
-	private static Component weather(long day) {
-		Tempo.Giorno t = Tempo.di(day);
-		String rain = t.pioggia() == 0 ? "asciutto" : t.pioggia() < 10 ? "pioggia" : t.pioggia() < 30 ? "pioggia_forte" : "temporale";
-		return Component.translatable(KEY + "tempo", Component.translatable(KEY + "vento." + t.vento().name().toLowerCase(Locale.ROOT)), Component.translatable(KEY + "cielo." + rain), t.massima());
 	}
 
 	/** The last facts, of the province or of a comune. */
@@ -231,6 +240,23 @@ final class ProvinciaApp implements PhoneApps.App {
 	}
 
 	private int roads(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s) {
+		// the radio: the same bulletin, read by who has a voice for it
+		g.fill(x, y, x + w, y + 13, 0xFFE9D9C4);
+		g.text(font, Component.translatable("trapani_mafia.radio_ficodindia.ascolta"), x + 14, y + 3, 0xFF963A26, false);
+		g.text(font, "♪", x + 5, y + 3, 0xFF963A26, false);
+		touch(x, y, x + w, y + 13, () -> {
+			radio = !radio;
+			if (radio) {
+				Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(RadioFicodindia.SIGLA), 1f, 0.7f));
+			}
+		});
+		y += 16;
+		if (radio) {
+			for (Component l : Bollettino.di(s)) {
+				y = wrap(g, font, l.copy().withStyle(ChatFormatting.ITALIC), x + 4, y, w - 4, SOFT) + 1;
+			}
+			y += 2;
+		}
 		y = wrap(g, font, Component.translatable(KEY + "strade.titolo").withStyle(ChatFormatting.BOLD), x, y, w, HEAD);
 		if (s.chiusure.isEmpty()) {
 			y = wrap(g, font, Component.translatable(KEY + "strade.libere"), x, y, w, GOOD);
@@ -265,6 +291,74 @@ final class ProvinciaApp implements PhoneApps.App {
 			y = wrap(g, font, Component.translatable(KEY + "strade.fondo", Racconto.SCHERMO.tratta(t.strada(), t.da(), t.a()), s.fondo.get(id)), x, y, w, INK);
 		}
 		return wrap(g, font, Component.translatable(KEY + "strade.nota").withStyle(ChatFormatting.ITALIC), x, y + 3, w, GREY);
+	}
+
+	/** The news-stand: the six mastheads, each with the news of its first page; a touch opens the paper. */
+	private int papers(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s) {
+		y = wrap(g, font, Component.translatable(KEY + "giornali.titolo").withStyle(ChatFormatting.BOLD), x, y, w, HEAD) + 2;
+		for (Testate t : Testate.values()) {
+			int from = y, high = w * 64 / 576;
+			Testate.Pagina<Component> page = t.prima(Racconto.SCHERMO, s);
+			int text = 0;
+			for (FormattedCharSequence ignored : font.split(page.titolo(), w - 8)) {
+				text += 10;
+			}
+			g.fill(x, y, x + w, y + high + text + 9, 0xFFF1E9D6);
+			g.fill(x, y + high + 3, x + w, y + high + 4, 0xFF9A8F7C);
+			g.blit(GuiPipeline.TEXTURED, TrapaniIds.id("textures/gui/testate/" + t.id() + ".png"), x + 1, y + 2, 0f, 0f, w - 2, high, 576, 64, 576, 64, 0xFFFFFFFF);
+			wrap(g, font, page.titolo(), x + 4, y + high + 7, w - 8, INK);
+			y += high + text + 13;
+			touch(x, from, x + w, y, () -> Minecraft.getInstance().gui.setScreen(new GiornaleZonaScreen(t, s)));
+		}
+		return wrap(g, font, Component.translatable(KEY + "giornali.nota").withStyle(ChatFormatting.ITALIC), x, y, w, GREY);
+	}
+
+	/** Whether the bulletin of the radio is open. */
+	private boolean radio;
+
+	/** The council of a comune: live this evening, or how the last session went; when the next one is. */
+	private int session(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s, Comuni.Profilo c, Amministrazione a) {
+		String key = "trapani_mafia.seduta.";
+		y = wrap(g, font, Component.translatable(key + "titolo").withStyle(ChatFormatting.BOLD), x, y, w, HEAD);
+		Sedute.Seduta q = s.paesi.get(c.id()).seduta;
+		var level = Minecraft.getInstance().level;
+		double hour = level == null ? 0 : CityCalendar.hour(level.getOverworldClockTime());
+		boolean today = q != null && q.giorno() == s.giorno, live = today && hour >= Sedute.INIZIO && hour < Sedute.INIZIO + Sedute.PUNTO * (q.punti().size() + 1);
+		if (today && hour < Sedute.INIZIO) {
+			return wrap(g, font, Component.translatable(key + "stasera"), x, y, w, GOLD);
+		}
+		if (q == null || s.giorno - q.giorno() > 6) {
+			return wrap(g, font, Component.translatable(key + "prossima", Racconto.SCHERMO.giorni(Sedute.prossima(c, s.giorno) - s.giorno)), x, y, w, GREY);
+		}
+		if (!q.valida()) {
+			return wrap(g, font, Component.translatable(key + "deserta", q.presenti(), c.consiglieri()), x, y, w, BAD);
+		}
+		y = live ? wrap(g, font, Component.translatable(key + "diretta", q.presenti(), c.consiglieri()).withStyle(ChatFormatting.BOLD), x, y, w, BAD)
+				: wrap(g, font, Component.translatable(key + "ultima", Racconto.SCHERMO.giorni(Math.max(1, s.giorno - q.giorno())), q.presenti(), c.consiglieri()), x, y, w, GREY);
+		int voted = live ? Sedute.votati(q, hour) : q.punti().size();
+		for (int k = 0; k < q.punti().size() && k <= voted; k++) {
+			Sedute.Punto t = q.punti().get(k);
+			Component what = Component.translatable(t.tipo().startsWith("curiosita") ? key + t.tipo() : key + "punto." + t.tipo());
+			if (k == voted) {
+				y = wrap(g, font, Component.translatable(key + "si_discute", what), x, y + 1, w, GOLD);
+				y = says(g, font, x, y, w, a, t.pro(), "pro." + t.vocePro());
+				break;
+			}
+			y = wrap(g, font, what, x, y + 1, w, INK);
+			y = says(g, font, x, y, w, a, t.pro(), "pro." + t.vocePro());
+			y = says(g, font, x, y, w, a, t.contro(), "contro." + t.voceContro());
+			y = wrap(g, font, Component.translatable(key + (t.passa() ? "approvato" : "respinto"), t.si(), t.no(), t.astenuti()), x, y, w, t.passa() ? GOOD : BAD);
+		}
+		return y;
+	}
+
+	private int says(GuiGraphicsExtractor g, Font font, int x, int y, int w, Amministrazione a, int who, String words) {
+		if (who >= a.consiglio().size()) {
+			return y; // the council has changed since
+		}
+		Amministrazione.Consigliere q = a.consiglio().get(who);
+		g.fill(x + 2, y + 1, x + 4, y + 9, a.liste().get(q.lista()).colore());
+		return wrap(g, font, Component.translatable("trapani_mafia.seduta.dice", q.persona().cognome(), a.liste().get(q.lista()).nome(), Component.translatable("trapani_mafia.seduta." + words)), x + 8, y, w - 8, SOFT);
 	}
 
 	/** The line whose stops are shown. */
@@ -503,9 +597,24 @@ final class ProvinciaApp implements PhoneApps.App {
 			g.fill(x + w - 72, y + 2, x + w - 72 + (int) (72 * p.indice(q) / 100), y + 7, CartaProvincia.indice(p.indice(q)));
 			y += 11;
 		}
+		g.text(font, Component.translatable(KEY + "decoro"), x, y, INK, false);
+		g.fill(x + w - 72, y + 2, x + w, y + 7, 0xFFD6DCE2);
+		g.fill(x + w - 72, y + 2, x + w - 72 + (int) (72 * p.decoro / 100), y + 7, CartaProvincia.indice(p.decoro));
+		y += 11;
 		Problema bad = s.guaio(c.id());
 		if (bad != null) {
 			y = wrap(g, font, Component.translatable(KEY + "guaio." + bad.name().toLowerCase(Locale.ROOT)).withStyle(ChatFormatting.BOLD), x, y, w, BAD);
+		}
+		if (p.opera.fase != Opere.Fase.FINITA) {
+			boolean still = p.opera.fase == Opere.Fase.FERMA;
+			Component phase = Component.translatable(KEY + "opera_fase." + p.opera.fase.name().toLowerCase(Locale.ROOT));
+			y = wrap(g, font, Component.translatable(KEY + "opera_in_corso", Component.translatable("trapani_mafia.opera." + p.opera.tipo.name().toLowerCase(Locale.ROOT))).append(" · ").append(phase), x, y + 1, w, still ? BAD : SOFT);
+			if (still) {
+				y = wrap(g, font, Component.translatable("trapani_mafia.opera.perche." + p.opera.perche).withStyle(ChatFormatting.ITALIC), x, y, w, GREY);
+			}
+			g.fill(x, y, x + w, y + 3, 0xFFD6DCE2);
+			g.fill(x, y, x + (int) (w * p.opera.fatto / 1000), y + 3, still ? BAD : 0xFFC08A2E);
+			y += 6;
 		}
 		y += 2;
 		String gender = a.sindaco().donna() ? "f" : "m";
@@ -531,6 +640,7 @@ final class ProvinciaApp implements PhoneApps.App {
 		if (council) {
 			y = council(g, font, x, y + 2, w, a);
 		}
+		y = session(g, font, x, y + 2, w, s, c, a);
 		y = wrap(g, font, Component.translatable(KEY + "oggi_qui").withStyle(ChatFormatting.BOLD), x, y + 2, w, HEAD);
 		return news(g, font, x, y, w, s, c.id(), 3);
 	}

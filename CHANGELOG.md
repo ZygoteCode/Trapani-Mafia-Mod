@@ -13,6 +13,9 @@
 - **Le corriere dei paesi**: dieci linee delle «Autolinee Poiana» (inventate) che arrivano davvero al Terminal con il loro orario, la corriera nuova fatta in Blockbench con il bagagliaio e le tendine, i pendolari della mattina che vengono dai paesi nelle proporzioni vere del censimento e raccontano com'è andato il viaggio e che cosa succede da loro; il biglietto vale per una corsa e la corriera parte senza chi non c'è.
 - **La ferrovia via Milo**: chiusa come nella realtà, con l'autobus sostitutivo S1 che ritarda e a volte non passa, i lavori che inciampano nei tombini dell'Ottocento e la riapertura con la festa (`gameplay.miloCycles`).
 - **Per mare**: aliscafi, traghetto e gite in barca che restano in porto col vento; quando la nave non parte a Favignana e Pantelleria finisce il pane fresco.
+- **Sei giornali di zona**: «Il Perlato Quotidiano», «Il Faraglione Curioso», «La Cipolla del Mattino», «Il Gambero Informato», «Lo Stagnone della Sera» e «Il Cappero Parlante» (inventati) raccontano le stesse notizie ognuno a modo suo, con le testate disegnate e la rubrica «Rispondono i cittadini»; si leggono nell'app o dalle mani di un pendolare. **Radio Ficodindia** dà il bollettino delle strade in auto e sul telefono.
+- **I consigli comunali in diretta**: ogni comune ha la sua seduta, con le voci dell'aula, i voti punto per punto e la delibera che nessuno aveva chiesto; a volte non si presenta nessuno.
+- **Opere pubbliche e decoro**: piazze, scuole e belvedere che partono, si fermano per un mosaico o una firma, e un sabato si inaugurano; i camion dei rifiuti che ogni tanto non passano.
 - **Orari e agenda**: due pagine nuove dell'app Provincia, con le prossime corse, i treni, il mare e le feste, i voti e le assemblee dei venticinque comuni.
 - Per chi sviluppa: `tools/telefono.py` disegna le pagine del telefono con le misure e i caratteri del gioco.
 

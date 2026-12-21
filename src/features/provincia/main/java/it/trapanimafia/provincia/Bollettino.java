@@ -1,0 +1,36 @@
+package it.trapanimafia.provincia;
+
+import net.minecraft.network.chat.Component;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** What «Radio Ficodindia» says of the roads (phase 20 [PV-13]): the words only, the same on the air and in the app. Pure. */
+public final class Bollettino {
+	private static final String KEY = "trapani_mafia.radio_ficodindia.";
+
+	private Bollettino() {
+	}
+
+	/** What the speaker says today: the roads out of order, the sea, and something to end with. */
+	public static List<Component> di(StatoProvincia s) {
+		List<Component> out = new ArrayList<>();
+		out.add(Component.translatable(KEY + "apre"));
+		int n = 0;
+		for (Strade.Chiusura c : s.chiusure) {
+			if (n++ < 4) {
+				Tratte.Tratta t = Tratte.of(c.tratta);
+				out.add(Racconto.SCHERMO.di(new StatoProvincia.Fatto(s.giorno, t.comune(), c.chiusa ? "strada_chiusa" : "strada_alternata",
+						List.of(t.strada(), t.da(), t.a(), c.causa.name().toLowerCase(java.util.Locale.ROOT), String.valueOf(Math.max(1, c.previsto - s.giorno))))));
+			}
+		}
+		if (n == 0) {
+			out.add(Component.translatable(KEY + "libere"));
+		}
+		if (Mari.oggi(Mari.of("egadi"), s.giorno) != Mari.Esito.PARTE) {
+			out.add(Component.translatable(KEY + "mare"));
+		}
+		out.add(Component.translatable(KEY + "chiude." + Math.floorMod(s.giorno, 4L)));
+		return out;
+	}
+}

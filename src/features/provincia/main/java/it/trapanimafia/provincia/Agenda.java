@@ -27,6 +27,13 @@ public final class Agenda {
 				if (CityCalendar.cycleDay(day) == c.patrono().ciclo()) {
 					out.add(new Voce(day, c.id(), "patrono", List.of(c.patrono().nome())));
 				}
+				Opere.Opera work = s.paesi.get(c.id()).opera;
+				if (work.fase == Opere.Fase.COLLAUDO && work.fino == day) {
+					out.add(new Voce(day, c.id(), "opera", List.of(work.tipo.name().toLowerCase(java.util.Locale.ROOT))));
+				}
+				if (day - from < 3 && Sedute.oggi(c, day)) { // six towns every Thursday: only those that are near
+					out.add(new Voce(day, c.id(), "seduta", List.of()));
+				}
 				if (s.paesi.get(c.id()).attesa == day) {
 					out.add(new Voce(day, c.id(), "ballottaggio", List.of()));
 				} else if (Elezioni.prossima(c, day) == day) {

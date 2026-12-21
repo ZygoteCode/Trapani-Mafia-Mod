@@ -8,5 +8,6 @@ public final class ProvinciaFeature implements ModInitializer {
 	public void onInitialize() {
 		ProvinciaServer.register();
 		Compaesani.register();
+		RadioFicodindia.register();
 	}
 }
