@@ -59,6 +59,26 @@ public final class VehiclesFeature implements ModInitializer {
 					.clientTrackingRange(10).updateInterval(1).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("compattatore"))));
 	/** Cars taken back by whoever lent them (the car hire of the terminal, phase 19 [UL-31]): they go when they are next about. */
 	public static final java.util.Set<java.util.UUID> RECALLED = java.util.concurrent.ConcurrentHashMap.newKeySet();
+	/** What firms and comuni have lent for a shift that is under way: a vehicle of theirs that is not here any more goes back by itself. */
+	static final java.util.Set<java.util.UUID> IN_SERVIZIO = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+	/** Lends a vehicle to a player for a shift: it is theirs to drive and nobody else's, and never theirs to keep. To be called before it is put in the world, and again after a restart by who saves the shift. */
+	public static void affida(VehicleEntity v, java.util.UUID chi) {
+		v.setOwner(chi);
+		v.setDitta(true);
+		IN_SERVIZIO.add(v.getUUID());
+	}
+
+	/** The shift goes on after a restart: its vehicle is still lent. */
+	public static void ancora(java.util.UUID vehicle) {
+		IN_SERVIZIO.add(vehicle);
+	}
+
+	/** The shift is over: the vehicle goes back as soon as it is about, wherever it was left. */
+	public static void ritira(java.util.UUID vehicle) {
+		IN_SERVIZIO.remove(vehicle);
+		RECALLED.add(vehicle);
+	}
 	/** The can of five litres of petrol from the pump (phase 19 [UL-21]). */
 	public static final Item TANICA_BENZINA = TrapaniItems.register("tanica_benzina", Item::new, new Item.Properties().stacksTo(4));
 	/** The filling stations whose pumps are already in place (see Distributori). */
@@ -144,6 +164,10 @@ public final class VehiclesFeature implements ModInitializer {
 			TaxiService.clear();
 			TrafficLights.clear();
 			LineBuses.get().clear();
+		});
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(s -> {
+			IN_SERVIZIO.clear();
+			RECALLED.clear();
 		});
 		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> TaxiService.forget(handler.player.getUUID()));
 		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.serverboundPlay().register(TaxiPayloads.Request.TYPE, TaxiPayloads.Request.CODEC);

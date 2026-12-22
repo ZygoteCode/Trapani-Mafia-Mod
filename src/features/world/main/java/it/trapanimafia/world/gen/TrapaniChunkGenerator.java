@@ -50,7 +50,9 @@ public final class TrapaniChunkGenerator extends ChunkGenerator {
 													   Set<Holder<Biome>> biomes) {
 		long t0 = System.nanoTime();
 		int x = chunk.getPos().getMinBlockX(), z = chunk.getPos().getMinBlockZ();
-		CityChunkBuilder.build(chunk, CityRepository.over(x - CityChunkBuilder.MARGIN, z - CityChunkBuilder.MARGIN, x + 15 + CityChunkBuilder.MARGIN, z + 15 + CityChunkBuilder.MARGIN));
+		CityRepository.Loaded city = CityRepository.over(x - CityChunkBuilder.MARGIN, z - CityChunkBuilder.MARGIN, x + 15 + CityChunkBuilder.MARGIN, z + 15 + CityChunkBuilder.MARGIN);
+		CityRepository.intera();
+		CityChunkBuilder.build(chunk, city);
 		GenerationStats.record(System.nanoTime() - t0);
 		return CompletableFuture.completedFuture(chunk);
 	}

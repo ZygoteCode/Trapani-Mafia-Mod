@@ -41,7 +41,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
@@ -225,7 +224,7 @@ public final class Autisti implements DialogueOptions.Provider {
 		v.snapTo(x, CityTerrain.surfaceY(city, x, z), z, yaw, 0f);
 		v.setYBodyRot(yaw);
 		v.setYHeadRot(yaw);
-		v.setOwner(p.getUUID());
+		VehiclesFeature.affida(v, p.getUUID());
 		v.setDuty(true);
 		return city.addFreshEntity(v) ? v : null;
 	}
@@ -270,7 +269,7 @@ public final class Autisti implements DialogueOptions.Provider {
 				it.remove();
 				continue;
 			}
-			boolean still = v.getDeltaMovement().horizontalDistance() < STILL;
+			boolean still = v.passo() < STILL;
 			if (s.corsa != null) {
 				run(city, p, v, s, still, (int) (hour * 60));
 			} else {
@@ -383,13 +382,7 @@ public final class Autisti implements DialogueOptions.Provider {
 		if (s == null) {
 			return;
 		}
-		Entity v = city.getEntity(s.vehicle);
-		if (v != null && (p == null || p.getVehicle() != v)) {
-			v.ejectPassengers();
-			v.discard();
-		} else if (v != null) {
-			VehiclesFeature.RECALLED.add(v.getUUID());
-		}
+		VehiclesFeature.ritira(s.vehicle); // also when it was left where nothing is loaded now
 		if (p != null) {
 			meta(p, null);
 			if (s.corsa == null && s.rides > 0) {

@@ -165,7 +165,7 @@ public final class Camionisti implements DialogueOptions.Provider {
 		lorry.setYBodyRot((float) park[2]);
 		lorry.setYHeadRot((float) park[2]);
 		lorry.setColor((int) Math.floorMod(CityHash.mix(seed), (long) VehicleType.COLORS));
-		lorry.setOwner(p.getUUID());
+		VehiclesFeature.affida(lorry, p.getUUID());
 		if (!city.addFreshEntity(lorry)) {
 			return null;
 		}
@@ -192,20 +192,18 @@ public final class Camionisti implements DialogueOptions.Provider {
 			Viaggio v = e.getValue();
 			Entity found = city.getEntity(v.lorry());
 			if (p == null || found == null || found.isRemoved() || v.day() != day) {
-				if (found != null) {
-					VehiclesFeature.RECALLED.add(found.getUUID());
-				}
+				VehiclesFeature.ritira(v.lorry());
 				it.remove();
 				continue;
 			}
 			if (TurnoCamion.gone(hour)) {
 				p.sendSystemMessage(Component.translatable("trapani_mafia.camion.perso", v.isola()).withStyle(ChatFormatting.RED));
-				VehiclesFeature.RECALLED.add(found.getUUID());
+				VehiclesFeature.ritira(v.lorry());
 				it.remove();
 				continue;
 			}
 			double queueX = PortoMerci.STERN_X - PortoMerci.AWAY_X * 20, queueZ = PortoMerci.STERN_Z - PortoMerci.AWAY_Z * 20;
-			boolean there = Math.hypot(found.getX() - queueX, found.getZ() - queueZ) <= QUEUE && found.getDeltaMovement().horizontalDistance() < STILL;
+			boolean there = Math.hypot(found.getX() - queueX, found.getZ() - queueZ) <= QUEUE && found instanceof VehicleEntity truck && truck.passo() < STILL;
 			if (there && p.getVehicle() == found) {
 				long pay = TurnoCamion.pay(hour);
 				if (pay > 0) {
@@ -213,7 +211,7 @@ public final class Camionisti implements DialogueOptions.Provider {
 				}
 				p.sendSystemMessage(Component.translatable("trapani_mafia.camion.imbarcato", Component.translatable("trapani_mafia.camion.carico." + v.carico()), v.isola(),
 						Money.format(pay)).withStyle(ChatFormatting.GREEN));
-				VehiclesFeature.RECALLED.add(found.getUUID());
+				VehiclesFeature.ritira(v.lorry());
 				it.remove();
 			}
 		}

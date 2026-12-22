@@ -23,6 +23,7 @@ public final class TrapaniMafiaClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		TrapaniMafiaMod.LOGGER.info("Client Trapani Mafia pronto.");
 		Talianu.init();
+		SessioneClient.init();
 		List<Step> steps = new ArrayList<>();
 		steps.add(ctx -> {
 			var lm = ctx.mc.getLanguageManager();

@@ -49,10 +49,16 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 	private static final EntityDataAccessor<Boolean> INCIDENT = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.BOOLEAN);
 	/** Where it was at the last tick and how far it went since: the pace of any vehicle, driven by a player or by the city. */
 	private double paceFromX = Double.NaN, paceFromZ, paceX, paceZ;
+	/** The pace of the last ticks: what a player drives comes to the server in packets, now and then two in a tick and then none. */
+	private final double[] passi = new double[4];
+	/** Whether it belongs to a firm or to a comune that has lent it for a shift: it goes back when the shift is no more, also after a restart. */
+	private boolean ditta;
 	private static final EntityDataAccessor<Boolean> SELLER = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.BOOLEAN);
 	/** On a bus: who has each seat, by the number of their entity, 0 where nobody sits; and what is written over the windscreen. */
 	private static final EntityDataAccessor<String> SEATS = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.STRING);
 	private static final EntityDataAccessor<String> SIGN = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.STRING);
+	/** The litres in the tank of a vehicle of a player; below zero not known yet, full at the first use (phase 19 [UL-21]). The server uses them up, who drives reads them. */
+	private static final EntityDataAccessor<Float> FUEL = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.FLOAT);
 	/** How sound it is, from 100 down to 0, broken down (see {@link Danni}). */
 	private static final EntityDataAccessor<Integer> CONDITION = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.INT);
 	/** How far the seat of a bus is over the point that the seats of the players are measured from, and the hips of who sits over their feet. */
@@ -100,6 +106,7 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 		builder.define(SEATS, "");
 		builder.define(SIGN, "");
 		builder.define(CONDITION, 100);
+		builder.define(FUEL, -1f);
 	}
 
 	/** How sound the vehicle is: 100 new, 0 broken down. */
@@ -232,6 +239,20 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 		return paceZ;
 	}
 
+	/** How fast it really goes, in blocks a tick. On the server the movement of what a player drives is always nothing (it is the client that moves it): this is what counts there. */
+	public double passo() {
+		return Math.max(Math.max(passi[0], passi[1]), Math.max(passi[2], passi[3]));
+	}
+
+	/** Whether it is lent for a shift (see {@link VehiclesFeature#affida}). */
+	public boolean dittaria() {
+		return ditta;
+	}
+
+	void setDitta(boolean ditta) {
+		this.ditta = ditta;
+	}
+
 	/** A taxi called by a player ({@link TaxiService}): driven by the city, with a roof sign; the customer sits next to the driver. */
 	public boolean isTaxi() {
 		return entityData.get(TAXI);
@@ -283,8 +304,8 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 
 	// ------------------------------------------------------------------ persistence
 
-	/** The litres in the tank of a vehicle of a player; below zero not known yet, full at the first use (phase 19 [UL-21]). */
-	private float fuel = -1;
+	/** What has been used and not yet taken from the tank: a packet every twentieth of a litre, not one a tick. */
+	private double used;
 	private boolean warnedReserve;
 	/** The part of its pace a scooter for hire keeps where it is now. */
 	private float walkingPace = 1f;
@@ -292,7 +313,8 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 
 	/** The litres in the tank. */
 	public float fuel() {
-		return fuel < 0 ? Carburante.capacity(kind) : fuel;
+		float now = entityData.get(FUEL);
+		return now < 0 ? Carburante.capacity(kind) : now;
 	}
 
 	/** How many litres the tank holds. */
@@ -302,19 +324,46 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 
 	/** Some litres into the tank, never more than it holds. */
 	public void refuel(float litres) {
-		fuel = Math.min(tank(), fuel() + litres);
+		entityData.set(FUEL, Math.min(tank(), fuel() + litres));
 		warnedReserve = false;
+	}
+
+	/** The tank, tick by tick (phase 19 [UL-21]): what one has on getting in, the reserve, and dry. On the server. */
+	private void consuma(ServerPlayer driver, double moved) {
+		if (!fuelled()) {
+			return;
+		}
+		double factor = it.trapanimafia.core.TrapaniConfig.get().vehicles.fuelFactor;
+		if (!driver.getUUID().equals(lastRider)) {
+			lastRider = driver.getUUID();
+			driver.sendOverlayMessage(Component.translatable("trapani_mafia.carburante.livello", String.format(java.util.Locale.ROOT, "%.1f", fuel()), (int) Math.round(Carburante.range(kind, fuel(), factor))));
+		}
+		if (moved > 0.01 && moved < 3) {
+			used += moved * Carburante.perBlock(kind, factor);
+			if (used >= 0.05 || used >= fuel()) {
+				entityData.set(FUEL, (float) Math.max(0, fuel() - used));
+				used = 0;
+				if (!warnedReserve && fuel() > 0 && Carburante.reserve(kind, fuel())) {
+					warnedReserve = true;
+					driver.sendOverlayMessage(Component.translatable("trapani_mafia.carburante.riserva", String.format(java.util.Locale.ROOT, "%.1f", fuel())));
+				}
+			}
+		}
+		if (fuel() <= 0 && tickCount % 60 == 0) {
+			driver.sendOverlayMessage(Component.translatable("trapani_mafia.carburante.secco"));
+		}
 	}
 
 	/** Whether the fuel of this vehicle is the player's business: theirs, not a bus or a taxi, with fuel on in the configuration. */
 	private boolean fuelled() {
-		return it.trapanimafia.core.TrapaniConfig.get().vehicles.fuel && owner != null && Carburante.counts(kind) && !isTaxi();
+		return it.trapanimafia.core.TrapaniConfig.get().vehicles.fuel && owner != null && Carburante.counts(kind) && !isTaxi() && !ditta;
 	}
 
 	@Override
 	protected void addAdditionalSaveData(ValueOutput out) {
 		super.addAdditionalSaveData(out);
-		out.putFloat("carburante", fuel);
+		out.putFloat("carburante", entityData.get(FUEL));
+		out.putBoolean("ditta", ditta);
 		out.putInt("color", color());
 		out.putBoolean("scuola", isSchool());
 		out.putInt("stato", condition());
@@ -331,7 +380,8 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 		super.readAdditionalSaveData(in);
 		setColor(in.getIntOr("color", 0));
 		setSchool(in.getBooleanOr("scuola", false));
-		fuel = in.getFloatOr("carburante", -1f);
+		entityData.set(FUEL, in.getFloatOr("carburante", -1f));
+		ditta = in.getBooleanOr("ditta", false);
 		entityData.set(CONDITION, Math.clamp(in.getIntOr("stato", 100), 0, 100));
 		long t = in.getLongOr("triangolo", Long.MIN_VALUE);
 		triangle = t == Long.MIN_VALUE ? null : net.minecraft.core.BlockPos.of(t);
@@ -610,27 +660,8 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 			stalledUntil = tickCount + 40;
 			player.sendOverlayMessage(Component.translatable("trapani_mafia.danni.spento"));
 		}
-		if (fuelled()) {
-			// the tank: what one has on getting in, the reserve, and dry (phase 19 [UL-21])
-			double factor = it.trapanimafia.core.TrapaniConfig.get().vehicles.fuelFactor;
-			if (!player.getUUID().equals(lastRider)) {
-				lastRider = player.getUUID();
-				player.sendOverlayMessage(Component.translatable("trapani_mafia.carburante.livello", String.format(java.util.Locale.ROOT, "%.1f", fuel()),
-						(int) Math.round(Carburante.range(kind, fuel(), factor))));
-			}
-			if (Math.abs(speed) > 0.01f) {
-				fuel = (float) Math.max(0, fuel() - Math.abs(speed) * Carburante.perBlock(kind, factor));
-				if (!warnedReserve && Carburante.reserve(kind, fuel)) {
-					warnedReserve = true;
-					player.sendOverlayMessage(Component.translatable("trapani_mafia.carburante.riserva", String.format(java.util.Locale.ROOT, "%.1f", fuel)));
-				}
-			}
-			if (fuel() <= 0) {
-				forward = 0;
-				if (tickCount % 60 == 0) {
-					player.sendOverlayMessage(Component.translatable("trapani_mafia.carburante.secco"));
-				}
-			}
+		if (Carburante.counts(kind) && entityData.get(FUEL) == 0f && it.trapanimafia.core.TrapaniConfig.get().vehicles.fuel) {
+			forward = 0; // dry: the server says so (consuma), here it only rolls to a stop
 		}
 		if (state <= 0 || tickCount < stalledUntil) {
 			forward = 0; // broken down, or the engine has stalled: it only rolls to a stop
@@ -700,11 +731,18 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 		if (!Double.isNaN(paceFromX)) {
 			paceX = getX() - paceFromX;
 			paceZ = getZ() - paceFromZ;
+			passi[tickCount & 3] = Math.hypot(paceX, paceZ);
 		}
 		paceFromX = getX();
 		paceFromZ = getZ();
 		// a car of the driving school left from a drive that is no more (a restart of the server): the instructor took it back
 		if (isSchool() && !isTraffic() && tickCount > 40 && level() instanceof ServerLevel && !Autoscuola.active(this)) {
+			ejectPassengers();
+			discard();
+			return;
+		}
+		// what was lent for a shift that is no more (a restart of the server, a stretch of road that was not loaded when it ended): the firm fetched it
+		if (ditta && tickCount > 200 && level() instanceof ServerLevel && !VehiclesFeature.IN_SERVIZIO.contains(getUUID())) {
 			ejectPassengers();
 			discard();
 			return;
@@ -731,6 +769,7 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 			Vec3 pos = position();
 			double moved = lastServerPos == null ? 0 : pos.distanceTo(lastServerPos);
 			lastServerPos = pos;
+			consuma(driver, moved);
 			if (moved > 0.2) {
 				hitPedestrians(driver, moved);
 			}
@@ -750,6 +789,7 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 		} else {
 			lastServerPos = null;
 			lastMoved = 0;
+			lastRider = null;
 		}
 		// the engine that smokes, from the bonnet
 		int puff = Danni.smoke(condition());

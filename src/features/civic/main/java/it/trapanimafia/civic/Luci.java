@@ -21,8 +21,6 @@ import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.CityTerrain;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -60,10 +58,12 @@ final class Luci implements DialogueOptions.Provider {
 		}
 	}
 
-	record Data(List<Guasto> out) {
-		static final Data NONE = new Data(List.of());
+	/** The lamp posts that are out; {@code dark} those of a blackout, or mended where nobody was, that are still to be lit again. */
+	record Data(List<Guasto> out, List<Long> dark) {
+		static final Data NONE = new Data(List.of(), List.of());
 		static final Codec<Data> CODEC = RecordCodecBuilder.create(i -> i.group(
-				Guasto.CODEC.listOf().optionalFieldOf("out", List.of()).forGetter(Data::out)
+				Guasto.CODEC.listOf().optionalFieldOf("out", List.of()).forGetter(Data::out),
+				Codec.LONG.listOf().optionalFieldOf("dark", List.of()).forGetter(Data::dark)
 		).apply(i, Data::new));
 	}
 
@@ -71,7 +71,9 @@ final class Luci implements DialogueOptions.Provider {
 	static final int NEAR = 40, WORK = 1200, REPAIR_FROM = 9, REPAIR_TO = 12, EVENING = 18;
 
 	private static final Map<UUID, Long> SCANNED = new HashMap<>();
+	/** The lamp posts to be lit again: one goes off this list only when it has really been lit. */
 	private static final Set<Long> DARK = new HashSet<>();
+	private static Object read;
 	private static String darkQuarter;
 	private static long darkDay = Long.MIN_VALUE;
 	private static CestelloEntity truck;
@@ -97,6 +99,11 @@ final class Luci implements DialogueOptions.Provider {
 
 	private static Data data(ServerLevel city) {
 		Data d = city.getServer().overworld().getAttachedOrElse(CivicFeature.LUCI, Data.NONE);
+		if (read != city.getServer()) { // those left dark when the game was closed
+			read = city.getServer();
+			DARK.clear();
+			DARK.addAll(d.dark());
+		}
 		now = d;
 		return d;
 	}
@@ -118,8 +125,8 @@ final class Luci implements DialogueOptions.Provider {
 			if (g.pos() == pos) {
 				List<Guasto> out = new ArrayList<>(d.out());
 				out.remove(g);
-				save(city, new Data(List.copyOf(out)));
-				light(city, pos, true);
+				accendi(city, pos);
+				save(city, new Data(List.copyOf(out), List.copyOf(DARK)));
 				return true;
 			}
 		}
@@ -149,15 +156,24 @@ final class Luci implements DialogueOptions.Provider {
 		return out;
 	}
 
-	private static void light(ServerLevel city, long pos, boolean lit) {
+	/** Lights one again, now or as soon as somebody is near. */
+	private static void accendi(ServerLevel city, long pos) {
+		if (!light(city, pos, true)) {
+			DARK.add(pos);
+		}
+	}
+
+	/** @return false when nothing is loaded there, and nothing has been done */
+	private static boolean light(ServerLevel city, long pos, boolean lit) {
 		BlockPos p = BlockPos.of(pos);
 		if (city.getChunkSource().getChunkNow(p.getX() >> 4, p.getZ() >> 4) == null) {
-			return;
+			return false;
 		}
 		BlockState s = city.getBlockState(p);
 		if (s.getBlock() instanceof MultiArredoBlock m && m.lamp()) {
 			m.setLit(city, p, s.getValue(HorizontalDirectionalBlock.FACING), lit);
 		}
+		return true;
 	}
 
 	private static void tick(ServerLevel city) {
@@ -192,7 +208,7 @@ final class Luci implements DialogueOptions.Provider {
 			truck = null;
 			long done = truckAt;
 			out.removeIf(g -> g.pos() == done);
-			light(city, done, true);
+			accendi(city, done);
 			changed = true;
 		}
 		if (truck != null) {
@@ -220,7 +236,7 @@ final class Luci implements DialogueOptions.Provider {
 			} else if (near == null && city.getChunkSource().getChunkNow(p.getX() >> 4, p.getZ() >> 4) != null) {
 				// nobody to see it: mended all the same
 				out.remove(k);
-				light(city, g.pos(), true);
+				accendi(city, g.pos());
 				changed = true;
 			}
 		}
@@ -233,14 +249,15 @@ final class Luci implements DialogueOptions.Provider {
 				}
 			}
 		}
-		blackout(city, day, hour);
+		changed |= blackout(city, day, hour);
 		if (changed) {
-			save(city, new Data(List.copyOf(out)));
+			save(city, new Data(List.copyOf(out), List.copyOf(DARK)));
 		}
 	}
 
 	/** The summer evening of the blackout: the lamp posts of the quarter around the players go dark, and light again at the end. */
-	private static void blackout(ServerLevel city, long day, double hour) {
+	private static boolean blackout(ServerLevel city, long day, double hour) {
+		int before = DARK.size();
 		String q = GuastiLuci.blackout(day);
 		if (q != null && GuastiLuci.dark(q, day, hour)) {
 			if (darkDay != day) {
@@ -261,21 +278,18 @@ final class Luci implements DialogueOptions.Provider {
 					}
 				}
 			}
-		} else if (!DARK.isEmpty() && darkQuarter != null) {
+		} else if (!DARK.isEmpty()) {
+			// those that are broken stay out; one far from everybody is lit when somebody comes
 			Set<Long> broken = new HashSet<>();
 			now.out().forEach(g -> broken.add(g.pos()));
-			for (long lamp : DARK) {
-				if (!broken.contains(lamp)) {
-					light(city, lamp, true);
-				}
-			}
-			DARK.clear();
-			for (ServerPlayer p : city.players()) {
+			DARK.removeIf(lamp -> broken.contains(lamp) || light(city, lamp, true));
+			for (ServerPlayer p : darkQuarter == null ? List.<ServerPlayer>of() : city.players()) {
 				PhoneService.notify(p, Component.translatable("trapani_mafia.luci.mittente"), "comune", Component.translatable("trapani_mafia.luci.tornata",
 						Component.translatable("trapani_mafia.quartiere." + darkQuarter.toLowerCase(java.util.Locale.ROOT))));
 			}
 			darkQuarter = null;
 		}
+		return DARK.size() != before;
 	}
 
 	// ------------------------------------------------------------------ telling a vigile
@@ -311,7 +325,7 @@ final class Luci implements DialogueOptions.Provider {
 		long day = CityCalendar.day(city.getOverworldClockTime());
 		List<Guasto> out = new ArrayList<>(data(city).out());
 		out.set(out.indexOf(g), g.told(day));
-		save(city, new Data(List.copyOf(out)));
+		save(city, new Data(List.copyOf(out), List.copyOf(DARK)));
 		FactionsFeature.setProfile(p, FactionsFeature.profile(p).withReputation(Profile.CITY, 1));
 		String key = "trapani_mafia.luci.risposta";
 		String ital = ModLang.text("it_it", key), eng = ModLang.text("en_us", key), sic = ModLang.text("scn_it", key);

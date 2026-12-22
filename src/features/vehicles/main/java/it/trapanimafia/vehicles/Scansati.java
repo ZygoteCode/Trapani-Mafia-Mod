@@ -44,12 +44,11 @@ final class Scansati {
 			if (!(p.getVehicle() instanceof VehicleEntity v)) {
 				continue;
 			}
-			Vec3 motion = v.getDeltaMovement();
-			double speed = Math.hypot(motion.x, motion.z);
+			double speed = Math.hypot(v.paceX(), v.paceZ());
 			if (speed < MOVING) {
 				continue;
 			}
-			double dx = motion.x / speed, dz = motion.z / speed, reach = AHEAD + speed * 12;
+			double dx = v.paceX() / speed, dz = v.paceZ() / speed, reach = AHEAD + speed * 12;
 			Vec3 front = v.position().add(dx * reach / 2, 0, dz * reach / 2);
 			AABB box = new AABB(front.x - reach / 2, v.getY() - 1, front.z - reach / 2, front.x + reach / 2, v.getY() + 2.5, front.z + reach / 2);
 			for (CittadinoEntity e : city.getEntitiesOfClass(CittadinoEntity.class, box, x -> !x.isPassenger())) {

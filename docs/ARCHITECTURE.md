@@ -59,6 +59,11 @@ La mappa del mondo è la città più settanta riquadri della provincia. Regole:
 
 - `CityRepository.get()` è **la città**, sempre in memoria: la usa tutto quello che vive a Trapani (residenti, traffico, eventi, missioni). `at(x, z)` e `over(...)` danno i dati **del posto**: li usano il generatore, i biomi, `CityTerrain`, le case vive (`TownLife`), la mappa e il pannello del luogo. `ready(x, z)` è per lo schermo: non aspetta mai, e intanto fa leggere il riquadro.
 - Una cosa calcolata da un insieme di dati è un `Derivato<T>`: sta nel `CityData` stesso e se ne va con lui. Niente più campi statici con «l'ultimo insieme visto».
+- **Lo stato di una partita finisce con la partita** (`core/Sessione`): in singolo lo stesso programma apre un mondo dopo l'altro. Le classi del server che tengono qualcosa in un campo statico sono elencate in `sessione/stati.txt`: al primo avvio di un mondo si guarda com'è ogni campo, quando il mondo si chiude lo si rimette così (quello che una funzione ha registrato all'avvio resta). L'elenco lo controlla `StatiDiPartitaTest`, che lo riscrive con `TRAPANI_STATI=1`. Per lo schermo c'è `sessione/stati_client.txt`, scritto a mano, campo per campo (`SessioneClient`).
+- **Quando si toglie denaro, quello che si deve in cambio è già salvato** (`core/DelMondo<T>`): un valore del mondo a portata di mano in memoria e salvato con lui; si crea in `register()`.
+- **Un elenco di blocchi da togliere si accorcia solo quando il blocco è stato tolto davvero**: un chunk scaricato non risponde, e la voce resta.
+- **Modelli**: due facce con disegni diversi non stanno mai sullo stesso piano. Ci pensa `tools/facce.py`, chiamato da `sync_arredi.py`, `sync_personaggi.py` e dai generatori che scrivono i modelli da soli; `python tools/facce.py correggi` sistema gli altri. Le forme tonde si fanno con `tondo` di `tools/gen_rifatti.py`.
+- **La velocità di un mezzo sul server è `VehicleEntity.passo()`**: `getDeltaMovement()` lì è sempre zero quando guida un giocatore, perché è il client che muove il mezzo. Un mezzo prestato per un turno si dà con `VehiclesFeature.affida` e si riprende con `ritira`. Lo controlla `PassoTest`.
 - Chi dà un numero a un edificio lo unisce al numero dell'insieme (`CityData.kept().number`), perché l'edificio 12 c'è in ogni riquadro (`LotLife.key`).
 
 ## Dati persistenti

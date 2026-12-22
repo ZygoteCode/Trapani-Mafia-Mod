@@ -59,7 +59,7 @@ final class ControlliPatente {
 		long day = CityCalendar.day(city.getOverworldClockTime());
 		for (ServerPlayer p : city.players()) {
 			if (!(p.getVehicle() instanceof VehicleEntity v) || v.getControllingPassenger() != p || !p.getUUID().equals(v.owner()) || Autoscuola.licensed(p, v.kind())
-					|| v.getDeltaMovement().horizontalDistance() < 0.05 || CHECKED.getOrDefault(p.getUUID(), Long.MIN_VALUE) == day) {
+					|| v.passo() < 0.05 || CHECKED.getOrDefault(p.getUUID(), Long.MIN_VALUE) == day) {
 				continue;
 			}
 			CittadinoEntity vigile = null;

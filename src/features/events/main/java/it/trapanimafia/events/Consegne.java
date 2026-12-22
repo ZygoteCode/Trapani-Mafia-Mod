@@ -1,5 +1,11 @@
 package it.trapanimafia.events;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import it.trapanimafia.core.DelMondo;
+import net.minecraft.core.UUIDUtil;
+import java.util.ArrayList;
+import java.util.concurrent.ConcurrentHashMap;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.TrapaniCommands;
@@ -29,7 +35,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Supplier;
 
 /**
@@ -49,27 +54,17 @@ final class Consegne {
 			"busiate", new Piatto(() -> FoodFeature.BUSIATE_PESTO, 1, 1_400),
 			"cannoli", new Piatto(() -> FoodFeature.CANNOLO, 3, 900));
 
-	/** An order on its way. */
-	static final class Ordine {
-		final UUID rider, player;
-		final String what;
-		final long day, cents;
-		final double until;
-		volatile int x, z;
-
-		Ordine(UUID rider, UUID player, String what, long day, long cents, double until, int x, int z) {
-			this.rider = rider;
-			this.player = player;
-			this.what = what;
-			this.day = day;
-			this.cents = cents;
-			this.until = until;
-			this.x = x;
-			this.z = z;
-		}
+	/** An order on its way: who brings it, to whom, what it has cost, until when, and where they were when they ordered it. */
+	record Ordine(UUID rider, UUID player, String what, long day, long cents, double until, int x, int z) {
+		static final Codec<Ordine> CODEC = RecordCodecBuilder.create(i -> i.group(UUIDUtil.STRING_CODEC.fieldOf("rider").forGetter(Ordine::rider), UUIDUtil.STRING_CODEC.fieldOf("player").forGetter(Ordine::player),
+				Codec.STRING.fieldOf("what").forGetter(Ordine::what), Codec.LONG.fieldOf("day").forGetter(Ordine::day), Codec.LONG.fieldOf("cents").forGetter(Ordine::cents), Codec.DOUBLE.fieldOf("until").forGetter(Ordine::until),
+				Codec.INT.fieldOf("x").forGetter(Ordine::x), Codec.INT.fieldOf("z").forGetter(Ordine::z)).apply(i, Ordine::new));
 	}
 
-	private static final List<Ordine> ON_THE_WAY = new CopyOnWriteArrayList<>();
+	/** The orders that have been paid for: saved, so that nobody loses a dinner by closing the game. */
+	private static DelMondo<List<Ordine>> orders;
+	/** Where who has ordered is now, by the one who brings it. */
+	private static final Map<UUID, int[]> DOVE = new ConcurrentHashMap<>();
 	private static List<UUID> riders = List.of();
 	private static Object ridersOf;
 
@@ -77,6 +72,7 @@ final class Consegne {
 	}
 
 	static void register() {
+		orders = new DelMondo<>("consegne", Ordine.CODEC.listOf(), List.of());
 		Programme.register(Consegne::duty);
 		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("ordina")
 				.then(Commands.argument("piatto", StringArgumentType.word()).suggests((c, b) -> {
@@ -87,7 +83,7 @@ final class Consegne {
 					return 1;
 				}))));
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
-			if (server.getTickCount() % 40 == 37 && !ON_THE_WAY.isEmpty()) {
+			if (server.getTickCount() % 40 == 37 && !orders.di(server).isEmpty()) {
 				tick(server);
 			}
 		});
@@ -117,7 +113,8 @@ final class Consegne {
 		}
 		long clock = city.getOverworldClockTime();
 		double hour = CityCalendar.hour(clock);
-		List<UUID> free = riders().stream().filter(id -> ON_THE_WAY.stream().noneMatch(o -> o.rider.equals(id))).toList();
+		List<Ordine> all = orders.di(p.level().getServer());
+		List<UUID> free = riders().stream().filter(id -> all.stream().noneMatch(o -> o.rider.equals(id))).toList();
 		if (free.isEmpty() || hour < 11 || hour + WAIT >= 23.5) {
 			p.sendSystemMessage(Component.translatable("trapani_mafia.consegne.chiuso").withStyle(ChatFormatting.GRAY));
 			return;
@@ -126,14 +123,17 @@ final class Consegne {
 			p.sendSystemMessage(Component.translatable("trapani_mafia.consegne.soldi", Money.format(dish.cents())).withStyle(ChatFormatting.RED));
 			return;
 		}
-		ON_THE_WAY.add(new Ordine(free.getFirst(), p.getUUID(), what, CityCalendar.day(clock), dish.cents(), hour + WAIT, p.getBlockX(), p.getBlockZ()));
+		List<Ordine> now = new ArrayList<>(all);
+		now.add(new Ordine(free.getFirst(), p.getUUID(), what, CityCalendar.day(clock), dish.cents(), hour + WAIT, p.getBlockX(), p.getBlockZ()));
+		orders.salva(p.level().getServer(), List.copyOf(now));
 		p.sendSystemMessage(Component.translatable("trapani_mafia.consegne.preso", Money.format(dish.cents())).withStyle(ChatFormatting.GOLD));
 	}
 
 	private static Programme.Duty duty(Resident r, long day, double hour) {
-		for (Ordine o : ON_THE_WAY) {
+		for (Ordine o : orders == null ? List.<Ordine>of() : orders.noto()) {
 			if (o.rider.equals(r.id()) && o.day == day && hour < o.until) {
-				return new Programme.Duty(Activity.WORK, o.x + 1, o.z);
+				int[] at = DOVE.getOrDefault(o.rider, new int[] {o.x, o.z});
+				return new Programme.Duty(Activity.WORK, at[0] + 1, at[1]);
 			}
 		}
 		return null;
@@ -146,11 +146,13 @@ final class Consegne {
 		}
 		long clock = city.getOverworldClockTime(), day = CityCalendar.day(clock);
 		double hour = CityCalendar.hour(clock);
-		for (Ordine o : ON_THE_WAY) {
+		List<Ordine> left = new ArrayList<>(orders.di(server));
+		for (Ordine o : orders.di(server)) {
 			ServerPlayer p = server.getPlayerList().getPlayer(o.player);
 			if (o.day != day || hour >= o.until) {
-				ON_THE_WAY.remove(o);
-				if (p != null) {
+				if (p != null) { // who is away has the money back when they are here again
+					left.remove(o);
+					DOVE.remove(o.rider);
 					EconomyService.earn(p, o.cents, false, "trapani_mafia.ledger.consegna_rimborso", "trapani_mafia.controparte.consegne");
 					p.sendSystemMessage(Component.translatable("trapani_mafia.consegne.mancata").withStyle(ChatFormatting.GRAY));
 				}
@@ -159,10 +161,10 @@ final class Consegne {
 			if (p == null || p.level() != city) {
 				continue;
 			}
-			o.x = p.getBlockX();
-			o.z = p.getBlockZ();
+			DOVE.put(o.rider, new int[] {p.getBlockX(), p.getBlockZ()});
 			if (!city.getEntitiesOfClass(CittadinoEntity.class, p.getBoundingBox().inflate(3), e -> o.rider.equals(e.residentId())).isEmpty()) {
-				ON_THE_WAY.remove(o);
+				left.remove(o);
+				DOVE.remove(o.rider);
 				Piatto dish = MENU.get(o.what);
 				ItemStack stack = new ItemStack(dish.item().get(), dish.count());
 				if (!p.getInventory().add(stack)) {
@@ -171,6 +173,9 @@ final class Consegne {
 				Resident rider = ResidentsFeature.resident(o.rider);
 				p.sendSystemMessage(Component.translatable("trapani_mafia.consegne.arrivata", rider == null ? "" : rider.identity().firstName()).withStyle(ChatFormatting.GREEN));
 			}
+		}
+		if (left.size() != orders.di(server).size()) {
+			orders.salva(server, List.copyOf(left));
 		}
 	}
 }

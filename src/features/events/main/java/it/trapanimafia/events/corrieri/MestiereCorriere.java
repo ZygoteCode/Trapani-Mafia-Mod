@@ -224,7 +224,7 @@ public final class MestiereCorriere implements DialogueOptions.Provider {
 			v.setYBodyRot((float) park[2]);
 			v.setYHeadRot((float) park[2]);
 			v.setColor(0);
-			v.setOwner(p.getUUID());
+			VehiclesFeature.affida(v, p.getUUID());
 			if (city.addFreshEntity(v)) {
 				van = Optional.of(v.getUUID());
 			}
@@ -270,6 +270,7 @@ public final class MestiereCorriere implements DialogueOptions.Provider {
 				end(p, t);
 				continue;
 			}
+			t.van().ifPresent(VehiclesFeature::ancora); // the round is saved with the player: the motocarro stays theirs until it is over
 			if (!p.isShiftKeyDown()) {
 				RUNG.remove(p.getUUID());
 				continue;
@@ -340,7 +341,7 @@ public final class MestiereCorriere implements DialogueOptions.Provider {
 				stack.setCount(0);
 			}
 		}
-		t.van().ifPresent(VehiclesFeature.RECALLED::add);
+		t.van().ifPresent(VehiclesFeature::ritira);
 		p.removeAttached(TURNO);
 		pins(p);
 		if (left > 0) {

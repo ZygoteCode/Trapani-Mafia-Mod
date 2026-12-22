@@ -1,5 +1,10 @@
 package it.trapanimafia.events;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import it.trapanimafia.core.DelMondo;
+import net.minecraft.core.UUIDUtil;
+import java.util.ArrayList;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.dialogue.Dialogue;
 import it.trapanimafia.dialogue.DialogueOptions;
@@ -34,15 +39,19 @@ final class Amicizia implements DialogueOptions.Provider {
 
 	/** A loan: to whom, how much, and the day it was given. */
 	record Prestito(UUID friend, UUID player, long cents, long day) {
+		static final Codec<Prestito> CODEC = RecordCodecBuilder.create(i -> i.group(UUIDUtil.STRING_CODEC.fieldOf("friend").forGetter(Prestito::friend), UUIDUtil.STRING_CODEC.fieldOf("player").forGetter(Prestito::player),
+				Codec.LONG.fieldOf("cents").forGetter(Prestito::cents), Codec.LONG.fieldOf("day").forGetter(Prestito::day)).apply(i, Prestito::new));
 	}
 
-	private static final Map<UUID, Prestito> LOANS = new ConcurrentHashMap<>();
+	/** The loans that are out: saved, or the friend would forget them with the game. */
+	private static DelMondo<List<Prestito>> loans;
 	private static final Map<UUID, Long> ASKED = new ConcurrentHashMap<>();
 	/** Who has asked whom, waiting for the answer: friend -> player. */
 	private static final Map<UUID, UUID> ASKING = new ConcurrentHashMap<>();
 	private static long askedDay = Long.MIN_VALUE;
 
 	static void register() {
+		loans = new DelMondo<>("prestiti_amici", Prestito.CODEC.listOf(), List.of());
 		DialogueOptions.register(new Amicizia());
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			if (server.getTickCount() % 400 == 357) {
@@ -72,7 +81,7 @@ final class Amicizia implements DialogueOptions.Provider {
 				continue;
 			}
 			for (Resident r : census.residents()) {
-				if (r.alive && shortOfMoney(r) && r.identity().age() >= 18 && !LOANS.containsKey(r.id()) && !ASKING.containsKey(r.id())
+				if (r.alive && shortOfMoney(r) && r.identity().age() >= 18 && loans.di(server).stream().noneMatch(l -> l.friend().equals(r.id())) && !ASKING.containsKey(r.id())
 						&& ASKED.getOrDefault(r.id(), Long.MIN_VALUE) != day / CityCalendar.CYCLE && r.relation(p.getUUID()).affinity >= FRIEND) {
 					ASKED.put(r.id(), day / CityCalendar.CYCLE);
 					ASKING.put(r.id(), p.getUUID());
@@ -102,7 +111,9 @@ final class Amicizia implements DialogueOptions.Provider {
 					p.sendSystemMessage(Component.translatable("trapani_mafia.amicizia.soldi").withStyle(ChatFormatting.GRAY));
 					return null;
 				}
-				LOANS.put(r.id(), new Prestito(r.id(), p.getUUID(), LOAN, CityCalendar.day(p.level().getOverworldClockTime())));
+				List<Prestito> all = new ArrayList<>(loans.di(p.level().getServer()));
+				all.add(new Prestito(r.id(), p.getUUID(), LOAN, CityCalendar.day(p.level().getOverworldClockTime())));
+				loans.salva(p.level().getServer(), List.copyOf(all));
 				r.relation(p.getUUID()).changeAffinity(4);
 				ResidentsFeature.markDirty();
 				return DialogueOptions.Reply.of(Dialogue.say(npc, r, p, "prestito_grazie", null).orElse(null));
@@ -132,15 +143,13 @@ final class Amicizia implements DialogueOptions.Provider {
 		if (CityCalendar.weekday(day) != SATURDAY) {
 			return;
 		}
-		LOANS.forEach((friend, l) -> {
-			if (day <= l.day()) {
-				return;
-			}
+		for (Prestito l : loans.di(server)) {
+			UUID friend = l.friend();
 			ServerPlayer p = server.getPlayerList().getPlayer(l.player());
-			if (p == null) {
-				return;
+			if (day <= l.day() || p == null) {
+				continue;
 			}
-			LOANS.remove(friend);
+			loans.salva(server, loans.di(server).stream().filter(o -> !o.friend().equals(friend)).toList());
 			Resident r = ResidentsFeature.resident(friend);
 			String name = r == null ? "" : r.fullName();
 			if (repaid(friend, l.day())) {
@@ -153,6 +162,6 @@ final class Amicizia implements DialogueOptions.Provider {
 			} else {
 				p.sendSystemMessage(Component.translatable("trapani_mafia.amicizia.perso", name).withStyle(ChatFormatting.GRAY));
 			}
-		});
+		}
 	}
 }

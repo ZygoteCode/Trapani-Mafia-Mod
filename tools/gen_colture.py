@@ -8,6 +8,7 @@ greenhouses, the solar panels; the red and the brown earth, ploughed and not. Ea
     python -X utf8 tools/blockbench_mcp.py porta colture        takes them through the Blockbench MCP: projects, checks, exports
     python -X utf8 -P -E tools/gen_colture.py consegna          brings the exports into the mod: models, block states, items, names
 """
+import facce
 import json
 import math
 import os
@@ -413,6 +414,7 @@ class Model:
         path = os.path.join(PACK, "models", "block", "colture", self.name + ".json")
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8", newline="\n") as f:
+            facce.separa({"elements": self.elements})
             json.dump({"ambientocclusion": False, "textures": names, "elements": self.elements}, f, indent=1)
             f.write("\n")
         print("%-22s %3d elements %4d faces" % (self.name, len(self.elements), sum(len(e["faces"]) for e in self.elements)))

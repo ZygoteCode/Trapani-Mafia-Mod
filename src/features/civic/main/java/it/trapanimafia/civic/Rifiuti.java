@@ -247,8 +247,14 @@ final class Rifiuti {
 		List<Long> bins = new ArrayList<>(d.out() == day ? d.bins() : List.of());
 		List<String> quarters = new ArrayList<>(d.out() == day ? d.quarters() : List.of());
 		if (d.out() != day && !d.bins().isEmpty()) {
-			// yesterday's bins that nobody took: they are gone
-			clear(city, d.bins());
+			// yesterday's bins that nobody took: they are gone; those far from everybody stay on the list until somebody comes near
+			Set<Long> left = clear(city, d.bins());
+			for (int k = 0; k < d.bins().size(); k++) {
+				if (left.contains(d.bins().get(k))) {
+					bins.add(d.bins().get(k));
+					quarters.add(d.quarters().get(k));
+				}
+			}
 		}
 		int placed = 0;
 		for (ServerPlayer p : city.players()) {
@@ -308,14 +314,18 @@ final class Rifiuti {
 		return null;
 	}
 
-	private static void clear(ServerLevel city, List<Long> bins) {
+	/** Takes some bins away. @return those that could not be, because nothing is loaded where they are: whoever keeps the list keeps them */
+	private static Set<Long> clear(ServerLevel city, List<Long> bins) {
+		Set<Long> left = new HashSet<>();
 		for (long at : bins) {
 			BlockPos pos = BlockPos.of(at);
-			if (city.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) != null
-					&& net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(city.getBlockState(pos).getBlock()).getPath().startsWith("mastello_")) {
+			if (city.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) == null) {
+				left.add(at);
+			} else if (net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(city.getBlockState(pos).getBlock()).getPath().startsWith("mastello_")) {
 				city.removeBlock(pos, false);
 			}
 		}
+		return left;
 	}
 
 	/** In the hours of the collection the truck goes round the bins near a player; the bins of quarters whose hours are over are gone. */
@@ -324,7 +334,7 @@ final class Rifiuti {
 			return;
 		}
 		List<Long> keep = new ArrayList<>(), due = new ArrayList<>(), over = new ArrayList<>();
-		List<String> keepQ = new ArrayList<>();
+		List<String> keepQ = new ArrayList<>(), overQ = new ArrayList<>();
 		for (int k = 0; k < d.bins().size(); k++) {
 			String q = d.quarters().get(k);
 			if (RifiutiCalendario.collecting(q, d.out(), day, hour)) {
@@ -346,13 +356,20 @@ final class Rifiuti {
 					continue;
 				}
 				over.add(bin);
+				overQ.add(q);
 				continue;
 			}
 			keep.add(d.bins().get(k));
 			keepQ.add(d.quarters().get(k));
 		}
-		if (!over.isEmpty()) {
-			clear(city, over);
+		Set<Long> left = clear(city, over);
+		if (left.size() < over.size()) {
+			for (int k = 0; k < over.size(); k++) {
+				if (left.contains(over.get(k))) {
+					keep.add(over.get(k));
+					keepQ.add(overQ.get(k));
+				}
+			}
 			save(city, new Data(d.out(), List.copyOf(keep), List.copyOf(keepQ)));
 		}
 		if (planning != null && planning.isDone()) {

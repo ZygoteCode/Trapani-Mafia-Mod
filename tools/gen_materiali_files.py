@@ -8,6 +8,7 @@ FAMILIES below; it rewrites the same files and adds only what is missing to the 
 
 The classes of the blocks are registered in Materiali.java; the textures come from tools/gen_materiali_textures.py.
 """
+import facce
 import json
 import os
 import shutil
@@ -412,6 +413,7 @@ def masonry(base, pieces, labels):
         elements = [{"from": [x0, 0, z0], "to": [x1, 16, z1], "faces": faces(x0, x1, z0, z1)} for (x0, x1), (z0, z1) in boxes]
         for y in (2, 6, 10, 14):  # the rungs, on the side that looks south
             elements.append({"from": [5, y, 15], "to": [11, y + 1, 16.4], "faces": {f: {"uv": [0, 0, 6, 1], "texture": "#rung"} for f in ("north", "south", "east", "west", "up", "down")}})
+        facce.separa({"elements": elements})
         state(base, {"variants": {"axis=x": {"model": texture, "x": 90, "y": 90}, "axis=y": {"model": texture}, "axis=z": {"model": texture, "x": 90}}})
         model(base, {"parent": "minecraft:block/block", "textures": {"particle": texture, "side": texture, "end": texture + "_testa", "rung": texture + "_piolo"}, "elements": elements})
         item(base, base)

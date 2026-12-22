@@ -572,7 +572,7 @@ public final class Autoscuola implements DialogueOptions.Provider {
 		if (t == null) {
 			return;
 		}
-		double speed = v.getDeltaMovement().horizontalDistance(), kmh = Patente.kmh(speed);
+		double speed = v.passo(), kmh = Patente.kmh(speed);
 		double d = Math.hypot(v.getX() - t.x() - 0.5, v.getZ() - t.z() - 0.5);
 		if (t.stop()) {
 			if (d < STOP_RADIUS) {

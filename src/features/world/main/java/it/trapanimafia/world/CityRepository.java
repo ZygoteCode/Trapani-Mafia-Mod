@@ -75,6 +75,16 @@ public final class CityRepository {
 
 	private static volatile Loaded loaded;
 	private static volatile boolean failed;
+	/** What went wrong reading the map, or null: a file that is there and cannot be read, not the sea where there is none [NC2-11]. */
+	private static volatile Exception broken;
+
+	/** For who is about to write a chunk for good: when the map cannot be read it is better to stop than to save open sea where a town is. */
+	public static void intera() {
+		Exception e = broken;
+		if (e != null) {
+			throw new IllegalStateException("La mappa di Trapani Mafia non si legge: il file della mod è rovinato o è stato sostituito mentre si giocava. Il mondo non è stato toccato: chiudi il gioco, rimetti la mod e riaprilo.", e);
+		}
+	}
 
 	private CityRepository() {
 	}
@@ -99,6 +109,7 @@ public final class CityRepository {
 							data.areas().size(), data.pois().size(), data.osmTimestamp());
 				} catch (IOException | RuntimeException e) {
 					failed = true;
+					broken = e;
 					TrapaniMafiaMod.LOGGER.error("Impossibile caricare i dati della città di Trapani", e);
 				}
 			}
@@ -195,6 +206,7 @@ public final class CityRepository {
 			TrapaniMafiaMod.LOGGER.info("Riquadro {} {} della provincia caricato in {} ms: {} edifici, {} strade", c, r, (System.nanoTime() - t0) / 1_000_000, data.buildings().size(), data.roads().size());
 			return l;
 		} catch (IOException | RuntimeException e) {
+			broken = e;
 			TrapaniMafiaMod.LOGGER.error("Impossibile caricare il riquadro {} {} della provincia", c, r, e);
 			return null;
 		}

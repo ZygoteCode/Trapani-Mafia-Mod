@@ -122,7 +122,7 @@ public final class GiroAutobotte {
 		truck.setYBodyRot((float) park[2]);
 		truck.setYHeadRot((float) park[2]);
 		truck.setColor(0);
-		truck.setOwner(p.getUUID());
+		VehiclesFeature.affida(truck, p.getUUID());
 		if (!city.addFreshEntity(truck)) {
 			return;
 		}
@@ -155,11 +155,11 @@ public final class GiroAutobotte {
 					meta(p, 0, 0, "");
 					p.sendSystemMessage(Component.translatable(KEY + "tardi", Comuni.of(v.comune()).nome()).withStyle(ChatFormatting.GRAY));
 				}
-				VehiclesFeature.RECALLED.add(v.truck());
+				VehiclesFeature.ritira(v.truck());
 				i.remove();
 				continue;
 			}
-			if (found instanceof VehicleEntity truck && p.getVehicle() == truck && Math.hypot(truck.getX() - to.x(), truck.getZ() - to.z()) <= QUI && truck.getDeltaMovement().horizontalDistance() < STILL) {
+			if (found instanceof VehicleEntity truck && p.getVehicle() == truck && Math.hypot(truck.getX() - to.x(), truck.getZ() - to.z()) <= QUI && truck.passo() < STILL) {
 				arriva(city, p, truck, v.comune(), to, day, hour);
 				i.remove();
 			}

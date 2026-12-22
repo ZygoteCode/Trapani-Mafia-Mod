@@ -18,6 +18,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import facce  # noqa: E402
 from gen_accessori import DISPLAY as OTHERS  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -61,6 +62,7 @@ def write(path, data):
 def sync(item_id):
     with open(os.path.join(EXPORT, item_id + ".json"), encoding="utf-8") as f:
         model = json.load(f)
+    facce.separa(model)
     texture = "trapani_mafia:item/" + item_id
     out = {"format_version": model.get("format_version", "26.3"), "parent": "minecraft:block/block",
            "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/personaggi/" + item_id + ".bbmodel)"}

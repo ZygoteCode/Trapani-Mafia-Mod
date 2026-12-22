@@ -132,6 +132,8 @@ public final class TownLife {
 		near.clear();
 		present.clear();
 		hands.clear();
+		looked = List.of();
+		looking = false;
 		changes = 0;
 	}
 

@@ -1,5 +1,8 @@
 package it.trapanimafia.civic;
 
+import com.mojang.serialization.Codec;
+import it.trapanimafia.core.DelMondo;
+import net.minecraft.core.UUIDUtil;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.economy.EconomyService;
 import it.trapanimafia.economy.Money;
@@ -33,8 +36,8 @@ import java.util.UUID;
  * and leaves the ticket under the wiper: the owner hears it from the phone (Verbali) and sees it when getting in.
  */
 final class Sosta {
-	/** Until when each player's ticket holds, in hours of the game (day * 24 + hour). */
-	private static final Map<UUID, Double> TICKET = new HashMap<>();
+	/** Until when each player's ticket holds, in hours of the game (day * 24 + hour): paid for, so saved. */
+	private static DelMondo<Map<UUID, Double>> tickets;
 	private static final Map<UUID, Long> SPENT_DAY = new HashMap<>(), SPENT = new HashMap<>();
 	private static final Set<String> FINED = new HashSet<>();
 	private static final Set<UUID> WIPER = new HashSet<>();
@@ -44,6 +47,7 @@ final class Sosta {
 	}
 
 	static void register() {
+		tickets = new DelMondo<>("tagliandi_sosta", Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.DOUBLE), Map.of());
 		UseBlockCallback.EVENT.register((player, level, hand, hit) -> hand == InteractionHand.MAIN_HAND && player instanceof ServerPlayer p && level instanceof ServerLevel city
 				&& BuiltInRegistries.BLOCK.getKey(city.getBlockState(hit.getBlockPos()).getBlock()).getPath().startsWith("parchimetro") ? meter(city, p) : InteractionResult.PASS);
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
@@ -73,8 +77,11 @@ final class Sosta {
 			return InteractionResult.SUCCESS;
 		}
 		SPENT.put(p.getUUID(), spent + price);
-		double until = Math.max(TICKET.getOrDefault(p.getUUID(), now), now) + price / (double) tariff;
-		TICKET.put(p.getUUID(), until);
+		double until = Math.max(tickets.di(city.getServer()).getOrDefault(p.getUUID(), now), now) + price / (double) tariff;
+		Map<UUID, Double> all = new HashMap<>(tickets.di(city.getServer()));
+		all.values().removeIf(t -> t < now); // those that are over
+		all.put(p.getUUID(), until);
+		tickets.salva(city.getServer(), Map.copyOf(all));
 		city.playSound(null, p.blockPosition(), SoundEvents.NOTE_BLOCK_HAT.value(), SoundSource.BLOCKS, 0.7f, 1.4f);
 		int h = (int) Math.floor(until) % 24, m = (int) Math.round((until - Math.floor(until)) * 60) % 60;
 		p.sendOverlayMessage(Component.translatable("trapani_mafia.sosta.tagliando", String.format("%02d:%02d", h, m)).withStyle(ChatFormatting.AQUA));
@@ -118,7 +125,7 @@ final class Sosta {
 				continue;
 			}
 			boolean blue = avenues.carriageway(data.data().roads().indexOf(hit.road()));
-			if (!blue || !SostaPagamento.paid(day, hour) || TICKET.getOrDefault(owner.getUUID(), Double.NEGATIVE_INFINITY) > day * 24 + hour || resident(owner, v)) {
+			if (!blue || !SostaPagamento.paid(day, hour) || tickets.di(owner.level().getServer()).getOrDefault(owner.getUUID(), Double.NEGATIVE_INFINITY) > day * 24 + hour || resident(owner, v)) {
 				continue;
 			}
 			if (SostaPagamento.found(v.getUUID(), hourKey, SostaPagamento.FOUND_UNPAID) && FINED.add(v.getUUID() + "@sosta@" + day)) {
@@ -146,7 +153,7 @@ final class Sosta {
 		long clock = city.getOverworldClockTime(), day = CityCalendar.day(clock);
 		double hour = CityCalendar.hour(clock);
 		String kind = SostaPagamento.secondRow(hit.distance()) ? "doppia_fila" : blue(data, hit) && SostaPagamento.paid(day, hour)
-				&& TICKET.getOrDefault(owner.getUUID(), Double.NEGATIVE_INFINITY) <= day * 24 + hour && !resident(owner, v) ? "sosta" : null;
+				&& tickets.di(owner.level().getServer()).getOrDefault(owner.getUUID(), Double.NEGATIVE_INFINITY) <= day * 24 + hour && !resident(owner, v) ? "sosta" : null;
 		if (kind != null && FINED.add(v.getUUID() + (kind.equals("sosta") ? "@sosta@" : "@doppia@") + day)) {
 			Verbali.issue(owner, kind, hit.name() == null ? "" : hit.name(), SostaPagamento.FINE);
 			WIPER.add(v.getUUID());
@@ -158,11 +165,6 @@ final class Sosta {
 	private static boolean resident(ServerPlayer owner, VehicleEntity v) {
 		Resident mother = Acqua.mother(owner);
 		return mother != null && Math.hypot(mother.home().doorX() - v.getX(), mother.home().doorZ() - v.getZ()) < 60;
-	}
-
-	/** For the autotest and the tests: a ticket until an hour of the game. */
-	static void ticket(UUID player, double until) {
-		TICKET.put(player, until);
 	}
 
 	static String money(long cents) {
