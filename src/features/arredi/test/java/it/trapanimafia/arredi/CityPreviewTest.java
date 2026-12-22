@@ -253,6 +253,19 @@ class CityPreviewTest {
 			} else if (v[0].equals("banco")) { // the stall one has rented at the market of a town, with goods on it
 				int[] my = it.trapanimafia.world.live.Mercati.di(v[1]).mio();
 				up += town.raise(new it.trapanimafia.world.live.SetUps.SetUp("banco", my[0], my[2], 0, 24, () -> new it.trapanimafia.world.live.Pieces().add("banco_mio_pieno", my[0], my[1] + 1, my[2], my[3]).blocks())) ? 1 : 0;
+			} else if (v[0].equals("festa")) { // the lights and the stands of the feast of the patron
+				var rito = it.trapanimafia.events.processioni.Rito.paese(v[1]);
+				var way = it.trapanimafia.events.processioni.Percorso.paese(v[1]);
+				for (var s : it.trapanimafia.events.processioni.FestaPaese.allestimenti(rito, city, 28 + rito.paese.patrono().ciclo())) {
+					if (s.x() < x0 || s.x() >= x1 || s.z() < z0 || s.z() >= z1) {
+						continue;
+					}
+					var where = s.fitting(town, m -> true);
+					System.out.println("festa " + s.id() + " " + town.raise(s) + " a " + (where == null || where.isEmpty() ? "-" : where.keySet().iterator().next()));
+				}
+				for (double w = 0; w < way.length(); w += 20) {
+					System.out.printf(java.util.Locale.ROOT, "giro %.0f: %.1f,%.1f verso %.0f%n", w, way.point(w, 0)[0], way.point(w, 0)[1], way.yaw(w));
+				}
 			} else if (v[0].equals("asta")) { // the crates of the fish auction
 				var crates = it.trapanimafia.events.pesce.Banchine.cassette(v[1], now.day());
 				System.out.println("asta " + v[1] + ": " + (crates == null ? "oggi no" : town.raise(crates)));

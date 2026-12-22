@@ -3,6 +3,7 @@ package it.trapanimafia.events.processioni;
 import it.trapanimafia.residents.model.Activity;
 import it.trapanimafia.residents.model.Profession;
 import it.trapanimafia.residents.model.Resident;
+import it.trapanimafia.residents.sim.Paesani;
 import it.trapanimafia.residents.sim.Programme;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.gen.CityHash;
@@ -39,7 +40,8 @@ public final class Folla {
 
 	public static void register() {
 		Premises.open(Folla::at);
-		Programme.register(Folla::goes);
+		Programme.register((r, day, hour) -> goes(r, null, day, hour));
+		Paesani.register((r, day, hour) -> goes(r, Paesani.town(r.id()), day, hour));
 	}
 
 	static void clear() {
@@ -85,7 +87,7 @@ public final class Folla {
 	}
 
 	/** Where somebody goes now for a procession, or null. */
-	private static Programme.Duty goes(Resident r, long day, double hour) {
+	private static Programme.Duty goes(Resident r, String town, long day, double hour) {
 		Map<Rito, Corteo> out = Processioni.all();
 		if (out.isEmpty() || r.identity().age() < 5) {
 			return null;
@@ -93,6 +95,9 @@ public final class Folla {
 		for (Map.Entry<Rito, Corteo> e : out.entrySet()) {
 			Rito rito = e.getKey();
 			Corteo c = e.getValue();
+			if (rito.paese == null ? town != null : !rito.paese.id().equals(town)) {
+				continue; // everybody goes to that of their own town
+			}
 			double h = hour < rito.orario.leaves() - 2 ? hour + 24 : hour;
 			long dice = CityHash.mix(r.id().getLeastSignificantBits() ^ (day * 131L + rito.ordinal()) * 0x51ED27L);
 			if (Math.floorMod(dice, 100L) >= rito.crowd() || !free(r, h)) {

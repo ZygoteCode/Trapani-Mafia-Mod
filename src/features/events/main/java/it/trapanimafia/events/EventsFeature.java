@@ -3,6 +3,7 @@ package it.trapanimafia.events;
 import it.trapanimafia.core.TrapaniCommands;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.TrapaniSounds;
+import it.trapanimafia.events.processioni.FestaPaese;
 import it.trapanimafia.events.processioni.Folla;
 import it.trapanimafia.events.processioni.Processioni;
 import it.trapanimafia.events.processioni.Rito;
@@ -13,7 +14,6 @@ import it.trapanimafia.world.CityLocator;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.city.CityEnums.Landmark;
-import it.trapanimafia.world.geo.TrapaniGrid;
 import it.unimi.dsi.fastutil.ints.IntList;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -190,12 +190,14 @@ public final class EventsFeature implements ModInitializer {
 			default -> null;
 		});
 		Folla.register();
+		FestaPaese.register();
 		it.trapanimafia.dialogue.DialogueOptions.register(new it.trapanimafia.events.processioni.Cetu());
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() != TrapaniWorld.LEVEL) {
 				return;
 			}
 			Processioni.tick(level);
+			FestaPaese.tick(level);
 			WindWeather.tick(level);
 			FishingFleet.get().tick(level);
 			MemoriaMarch.get().tick(level);
@@ -361,16 +363,29 @@ public final class EventsFeature implements ModInitializer {
 		}
 	}
 
+	/** One rocket from the highest thing at a place, if it is under the sky and somebody is near enough for it to be loaded. */
+	public static void launchFireworkAt(ServerLevel city, int x, int z) {
+		if (city.getChunkSource().getChunkNow(x >> 4, z >> 4) == null) {
+			return;
+		}
+		int top = city.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
+		city.addFreshEntity(new FireworkRocketEntity(city, x + 0.5, top + 1.5, z + 0.5, razzo(city.getRandom())));
+		launched++;
+	}
+
+	private static ItemStack razzo(RandomSource rng) {
+		int[] palette = {0xE53935, 0xFFFFFF, 0x43A047, 0xFDD835, 0x1E88E5, 0xFB8C00};
+		FireworkExplosion.Shape[] shapes = {FireworkExplosion.Shape.LARGE_BALL, FireworkExplosion.Shape.SMALL_BALL, FireworkExplosion.Shape.BURST, FireworkExplosion.Shape.STAR};
+		ItemStack rocket = new ItemStack(Items.FIREWORK_ROCKET);
+		rocket.set(DataComponents.FIREWORKS, new Fireworks(2 + rng.nextInt(2), List.of(new FireworkExplosion(shapes[rng.nextInt(shapes.length)],
+				IntList.of(palette[rng.nextInt(palette.length)], palette[rng.nextInt(palette.length)]), IntList.of(palette[rng.nextInt(palette.length)]), rng.nextBoolean(), rng.nextBoolean()))));
+		return rocket;
+	}
+
 	/** One rocket from the water round a point. */
 	public static void launchFirework(ServerLevel city, int[] at) {
 		RandomSource rng = city.getRandom();
-		int[] palette = {0xE53935, 0xFFFFFF, 0x43A047, 0xFDD835, 0x1E88E5, 0xFB8C00};
-		FireworkExplosion.Shape[] shapes = {FireworkExplosion.Shape.LARGE_BALL, FireworkExplosion.Shape.SMALL_BALL,
-				FireworkExplosion.Shape.BURST, FireworkExplosion.Shape.STAR};
-		ItemStack rocket = new ItemStack(Items.FIREWORK_ROCKET);
-		rocket.set(DataComponents.FIREWORKS, new Fireworks(2 + rng.nextInt(2), List.of(new FireworkExplosion(shapes[rng.nextInt(shapes.length)],
-				IntList.of(palette[rng.nextInt(palette.length)], palette[rng.nextInt(palette.length)]), IntList.of(palette[rng.nextInt(palette.length)]),
-				rng.nextBoolean(), rng.nextBoolean()))));
+		ItemStack rocket = razzo(rng);
 		// from the water around the Colombaia (a rocket born inside a quay or a wall would burst at once)
 		for (int attempt = 0; attempt < 16; attempt++) {
 			double angle = rng.nextDouble() * Math.PI * 2, dist = 14 + rng.nextDouble() * 50;

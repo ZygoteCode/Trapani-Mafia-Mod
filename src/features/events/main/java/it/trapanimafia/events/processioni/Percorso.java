@@ -73,6 +73,9 @@ public final class Percorso {
 
 	/** The way with that name in the town as it is loaded, or null when one cannot go that way. */
 	public static synchronized Percorso of(CityRepository.Loaded city, String name) {
+		if (name.startsWith(PAESE)) {
+			return paese(name.substring(PAESE.length()));
+		}
 		if (city != of) {
 			of = city;
 			KNOWN.clear();
@@ -81,6 +84,91 @@ public final class Percorso {
 			KNOWN.put(name, read(city, name));
 		}
 		return KNOWN.get(name);
+	}
+
+	/** How the names of the ways of the towns begin: they are written as lines, found once on the map (FestaPaeseTest writes processioni/paesi.json). */
+	static final String PAESE = "paese/";
+	private static JsonObject towns;
+
+	private static synchronized JsonObject towns() {
+		if (towns == null) {
+			try (InputStream in = Percorso.class.getResourceAsStream("/data/trapani_mafia/processioni/paesi.json")) {
+				towns = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+			} catch (IOException | NullPointerException e) {
+				throw new IllegalStateException("processioni/paesi.json", e);
+			}
+		}
+		return towns;
+	}
+
+	static boolean haPaese(String comune) {
+		return towns().has(comune);
+	}
+
+	/** The way of the patron of a town. */
+	public static synchronized Percorso paese(String comune) {
+		String name = PAESE + comune;
+		if (!TOWNS.containsKey(name) && haPaese(comune)) {
+			List<double[]> line = new ArrayList<>();
+			for (JsonElement p : towns().getAsJsonObject(comune).getAsJsonArray("linea")) {
+				line.add(new double[] {p.getAsJsonArray().get(0).getAsDouble(), p.getAsJsonArray().get(1).getAsDouble()});
+			}
+			TOWNS.put(name, new Percorso(List.copyOf(line), -1, List.of()));
+		}
+		return TOWNS.get(name);
+	}
+
+	private static final Map<String, Percorso> TOWNS = new HashMap<>();
+
+	/** Looks for the way of a town: out of its church, round the middle of the town and back; its points, or null. Any thread; slow. */
+	public static List<double[]> trova(CityRepository.Loaded city, int[] church, int[] middle, int[] door) {
+		List<double[]> best = null;
+		double least = Double.MAX_VALUE;
+		for (int radius : new int[] {110, 150, 190, 240}) {
+			for (int turn = 0; turn < 6; turn++) {
+				List<StreetRoute.Step> steps = new ArrayList<>();
+				steps.add(StreetRoute.Step.at(door[0], door[1]));
+				double first = Math.atan2(door[1] - middle[1], door[0] - middle[0]) + (turn - 2.5) * 0.22;
+				for (int k = 1; k <= 3; k++) {
+					double a = first + k * Math.PI / 2;
+					steps.add(StreetRoute.Step.at((int) Math.round(middle[0] + Math.cos(a) * radius), (int) Math.round(middle[1] + Math.sin(a) * radius)));
+				}
+				steps.add(StreetRoute.Step.at(door[0], door[1]));
+				StreetRoute.Way way = StreetRoute.follow(city.data(), city.index(), steps);
+				if (way == null) {
+					continue;
+				}
+				List<double[]> line = new ArrayList<>();
+				double[] inside = inside(door, church);
+				line.add(inside);
+				line.add(new double[] {door[0] + 0.5, door[1] + 0.5});
+				line.addAll(way.line());
+				line.add(new double[] {door[0] + 0.5, door[1] + 0.5});
+				line.add(inside);
+				Percorso p = new Percorso(clean(line, null), -1, List.of());
+				if (p.line.size() < 6) {
+					continue;
+				}
+				// about eight hundred metres, without going over the same stones twice, nor up steps too steep for a vara
+				double twice = 0, steep = 0;
+				for (double w = 14; w < p.length() - 14; w += 6) {
+					double[] a = p.point(w, 0), b = p.point(w + 6, 0);
+					for (double o = w + 40; o < p.length() - 14; o += 6) {
+						if (far(a, p.point(o, 0)) < 4) {
+							twice += 6;
+							break;
+						}
+					}
+					steep += Math.max(0, Math.abs(it.trapanimafia.world.CityTerrain.streetY((int) a[0], (int) a[1]) - it.trapanimafia.world.CityTerrain.streetY((int) b[0], (int) b[1])) - 1) * 12;
+				}
+				double worth = Math.abs(p.length() - 800) + twice * 1.6 + steep;
+				if (p.length() > 380 && p.length() < 1_500 && worth < least) {
+					least = worth;
+					best = p.line;
+				}
+			}
+		}
+		return best;
 	}
 
 	private static Percorso read(CityRepository.Loaded city, String name) {

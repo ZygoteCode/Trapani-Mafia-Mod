@@ -12,7 +12,6 @@ import org.junit.jupiter.api.Test;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -83,7 +82,7 @@ class ProcessioniTest {
 
 	@Test
 	void theYearHasItsProcessions() {
-		Map<Rito, Integer> times = new EnumMap<>(Rito.class);
+		Map<Rito, Integer> times = new java.util.HashMap<>();
 		for (long d = 1; d <= CityCalendar.CYCLE * 10L; d++) {
 			int out = 0;
 			for (Rito r : Rito.values()) {

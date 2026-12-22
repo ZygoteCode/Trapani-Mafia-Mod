@@ -43,7 +43,12 @@ public enum Gruppo {
 	ALBERTO(List.of()),
 	MADONNA(List.of(Profession.PESCATORE, Profession.PORTUALE), PoiKind.FISHMONGER),
 	/** San Francesco di Paola, "Santu Patri", the patron of who goes to sea: on a cart, down to the port. */
-	PAOLA(List.of(Profession.PESCATORE, Profession.PORTUALE), PoiKind.FISHMONGER, PoiKind.MARINA);
+	PAOLA(List.of(Profession.PESCATORE, Profession.PORTUALE), PoiKind.FISHMONGER, PoiKind.MARINA),
+	/** The patrons of the towns of the province (phase 20 [PV-25]): a saint, a woman saint, the Madonna, the Crucifix; whoever offers their shoulders carries them. */
+	SANTO(List.of()),
+	SANTA(List.of()),
+	MARIA(List.of()),
+	CROCIFISSO(List.of());
 
 	/** The twenty of Good Friday, in the order in which they leave. */
 	public static final List<Gruppo> MISTERI = List.of(values()).subList(0, 20);

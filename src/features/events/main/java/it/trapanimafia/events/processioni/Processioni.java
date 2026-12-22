@@ -11,6 +11,7 @@ import it.trapanimafia.residents.model.Abito;
 import it.trapanimafia.residents.model.Census;
 import it.trapanimafia.residents.model.Gesto;
 import it.trapanimafia.residents.model.Resident;
+import it.trapanimafia.residents.sim.Paesani;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.city.CityData;
@@ -49,9 +50,9 @@ public final class Processioni {
 	/** A slow march for the feasts: note-block pitches (0-24), sixteen beats and a rest. */
 	private static final int[] MARCH = {12, 12, 16, 19, 17, 16, 14, 12, 11, 12, 14, 16, 14, 12, 11, 7};
 
-	private static final Map<Rito, Corso> RUNNING = new EnumMap<>(Rito.class);
+	private static final Map<Rito, Corso> RUNNING = new HashMap<>();
 	/** The day on which each was last seen to its end, or stopped by hand. */
-	private static final Map<Rito, Long> DONE = new EnumMap<>(Rito.class);
+	private static final Map<Rito, Long> DONE = new HashMap<>();
 
 	private Processioni() {
 	}
@@ -98,8 +99,8 @@ public final class Processioni {
 	}
 
 	private static boolean begin(ServerLevel city, Rito rito, long day, long forced) {
-		CityRepository.Loaded loaded = CityRepository.get();
-		if (loaded == null || RUNNING.containsKey(rito)) {
+		CityRepository.Loaded loaded = rito.paese == null ? CityRepository.get() : null;
+		if (loaded == null && rito.paese == null || RUNNING.containsKey(rito)) {
 			return false;
 		}
 		Percorso percorso = Percorso.of(loaded, rito.itinerary());
@@ -108,9 +109,12 @@ public final class Processioni {
 			DONE.put(rito, day);
 			return false;
 		}
-		Corteo corteo = new Corteo(percorso, rito.orario, rito.gruppi, g -> percorso.saluti(loaded, g.botteghe, rito == Rito.MISTERI ? 3 : 4));
+		Corteo corteo = new Corteo(percorso, rito.orario, rito.gruppi, g -> loaded == null ? List.of() : percorso.saluti(loaded, g.botteghe, rito == Rito.MISTERI ? 3 : 4));
 		Corso c = new Corso(rito, day, forced, corteo);
 		people(c);
+		if (rito.paese != null && c.squadre.getFirst().bearers.size() < 6) {
+			return false; // the people of the town are not there yet: in a moment
+		}
 		RUNNING.put(rito, c);
 		double hour = c.hour(city.getOverworldClockTime());
 		corteo.place(hour);
@@ -119,6 +123,12 @@ public final class Processioni {
 			double[] at = percorso.point(6, 0);
 			city.playSound(null, at[0], CityTerrain.streetStandY(at[0], at[1]) + 8, at[1], SoundEvents.BELL_BLOCK, SoundSource.AMBIENT, 4f, 0.8f);
 			for (ServerPlayer p : city.players()) {
+				if (rito.paese != null) {
+					if (Math.hypot(p.getX() - at[0], p.getZ() - at[1]) < 2_500) {
+						p.sendSystemMessage(Component.translatable("trapani_mafia.event.patrono.announce", rito.paese.nome(), rito.paese.patrono().nome()));
+					}
+					continue;
+				}
 				p.sendSystemMessage(Component.translatable("trapani_mafia.event." + rito.key() + ".announce" + (rito == Rito.MISTERI && Rito.collegio() ? "_collegio" : "")));
 			}
 		}
@@ -203,7 +213,7 @@ public final class Processioni {
 	}
 
 	static Map<Rito, Corteo> all() {
-		Map<Rito, Corteo> out = new EnumMap<>(Rito.class);
+		Map<Rito, Corteo> out = new HashMap<>();
 		RUNNING.forEach((r, c) -> out.put(r, c.corteo));
 		return out;
 	}
@@ -217,7 +227,9 @@ public final class Processioni {
 	// ------------------------------------------------------------------ the people of each group
 
 	private static void people(Corso c) {
-		for (Squadre.Squadra of : Squadre.of(ResidentsFeature.census(), c.rito)) {
+		double[] door = c.corteo.percorso().point(0, 0);
+		String town = c.rito.paese == null ? null : c.rito.paese.id();
+		for (Squadre.Squadra of : town == null ? Squadre.of(ResidentsFeature.census(), c.rito) : Squadre.of(Paesani.neighbours(door[0], door[1], 1_600, r -> town.equals(Paesani.town(r.id())), 500), c.rito)) {
 			Squadra s = new Squadra();
 			s.bearers.addAll(of.bearers());
 			s.before.addAll(of.before());
@@ -242,7 +254,7 @@ public final class Processioni {
 		if (now % 20 == 13 && (!RUNNING.isEmpty() || Affacciati.out() > 0)) {
 			List<VaraEntity> near = new ArrayList<>();
 			for (Corso c : RUNNING.values()) {
-				for (VaraEntity v : c.vare.values()) {
+				for (VaraEntity v : c.rito.paese != null ? List.<VaraEntity>of() : c.vare.values()) { // the balconies are those of the city
 					if (nearest(city, v.getX(), v.getZ()) < PEOPLE) {
 						near.add(v);
 					}
@@ -254,7 +266,16 @@ public final class Processioni {
 
 	private static void schedule(ServerLevel city, long clock) {
 		long day = it.trapanimafia.core.CityCalendar.day(clock);
-		for (Rito r : Rito.values()) {
+		List<Rito> all = new ArrayList<>(Rito.values());
+		for (Rito r : Rito.paesi()) {
+			if (r.on(day)) { // only where somebody is there to see it
+				double[] door = Percorso.paese(r.paese.id()).point(0, 0);
+				if (nearest(city, door[0], door[1]) < 1_500) {
+					all.add(r);
+				}
+			}
+		}
+		for (Rito r : all) {
 			if (RUNNING.containsKey(r)) {
 				continue;
 			}
@@ -575,7 +596,7 @@ public final class Processioni {
 			Gruppo g = c.rito.gruppi.get(entry.getKey());
 			for (ServerPlayer p : city.players()) {
 				if (p.distanceToSqr(e) < 15 * 15 && c.told.add(p.getUUID() + g.key())) {
-					p.sendOverlayMessage(Component.translatable("trapani_mafia.vara." + g.key()).append(" · ").append(Component.translatable("trapani_mafia.ceto." + g.key())));
+					p.sendOverlayMessage(c.rito.paese != null ? Component.translatable("trapani_mafia.vara.patrono", c.rito.paese.patrono().nome(), c.rito.paese.nome()) : Component.translatable("trapani_mafia.vara." + g.key()).append(" · ").append(Component.translatable("trapani_mafia.ceto." + g.key())));
 				}
 			}
 			Corteo.Vara v = c.corteo.vare().get(entry.getKey());
@@ -596,7 +617,7 @@ public final class Processioni {
 		for (CittadinoEntity who : city.getEntitiesOfClass(CittadinoEntity.class, e.getBoundingBox().inflate(13), w -> !w.isPassenger() && w.occasion() == null && !w.speaking() && w.resident() != null)) {
 			if (who.getRandom().nextInt(3) == 0) {
 				who.face(e, 120);
-				Dialogue.say(who, who.resident(), null, c.rito == Rito.PAOLA ? "paola_spettatore" : c.rito == Rito.ALBERTO ? "alberto_spettatore" : c.rito == Rito.RISORTO ? "risorto_spettatore" : c.rito.mourning() ? "misteri_spettatore" : "madonna_spettatore", null);
+				Dialogue.say(who, who.resident(), null, c.rito.paese != null ? "patrono_spettatore" : c.rito == Rito.PAOLA ? "paola_spettatore" : c.rito == Rito.ALBERTO ? "alberto_spettatore" : c.rito == Rito.RISORTO ? "risorto_spettatore" : c.rito.mourning() ? "misteri_spettatore" : "madonna_spettatore", null);
 				return;
 			}
 		}
@@ -637,7 +658,7 @@ public final class Processioni {
 		if (city != null) {
 			CityData data = city.data();
 			for (Corso c : RUNNING.values()) {
-				for (VaraEntity v : c.vare.values()) {
+				for (VaraEntity v : c.rito.paese != null ? List.<VaraEntity>of() : c.vare.values()) {
 					int x = v.getBlockX(), z = v.getBlockZ(), reach = 24;
 					for (int ri : city.index().roads(x - reach, z - reach, x + reach, z + reach)) {
 						Polyline2 l = data.roads().get(ri).line();

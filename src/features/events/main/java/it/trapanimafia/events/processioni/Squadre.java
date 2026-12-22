@@ -25,16 +25,20 @@ public final class Squadre {
 	}
 
 	public static List<Squadra> of(Census census, Rito rito) {
+		return of(census == null ? null : census.residents(), rito);
+	}
+
+	public static List<Squadra> of(java.util.Collection<Resident> people, Rito rito) {
 		List<Squadra> out = new ArrayList<>();
 		Set<UUID> taken = new HashSet<>();
 		for (Gruppo g : rito.gruppi) {
 			Squadra s = new Squadra(g, new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
 			out.add(s);
-			if (census == null) {
+			if (people == null) {
 				continue;
 			}
 			List<Resident> fit = new ArrayList<>();
-			for (Resident r : census.residents()) {
+			for (Resident r : people) {
 				int age = r.identity().age();
 				if (r.alive && r.faction.isEmpty() && !r.profession().lawEnforcement() && r.profession() != Profession.PRETE && age >= 16 && age <= 66 && !taken.contains(r.id())) {
 					fit.add(r);

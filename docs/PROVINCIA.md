@@ -145,6 +145,12 @@ Pacchetto `provincia/fuoco`. Gli incendi sono eventi del mondo: nessuno nel gioc
 ### I pacchi tra i paesi [PV-34]
 - Dalla pagina del comune in cui ci si trova, dalle 8 alle 17 nei giorni di lavoro (`Commissioni`, tipo `pacco`): si ritira allo sportello e si consegna in giornata a un negozio di un altro paese, tra 4 e 26 km. Il compenso segue la distanza; con le strade chiuse un quarto in più. La destinazione cambia ogni due ore. Nessuna isola.
 
+### La festa del patrono in ogni paese [PV-25]
+- **Lo stesso motore di Trapani** (`events/processioni`): `Rito` ora comprende, oltre alle processioni della città, una per ognuno degli altri 24 comuni, nel giorno del suo patrono (`Rito.paesi`). La vara esce alle 19 d'estate e alle 16:30 d'inverno, la portano otto del paese, dietro c'è la banda, e chi guarda aspetta lungo i muri. Nessuna immagine sacra: forme coperte da un panno, come per i Misteri. Quattro vare: santo, santa, Madonna, Crocifisso.
+- **Il giro** (`processioni/paesi.json`): dalla chiesa più grande vicino al centro, attorno al paese e ritorno, da 480 a 1.230 metri sulle strade vere. È del gioco, non è l'itinerario della processione vera. A Vita e Misiliscemi, dove la mappa non ha chiese vicine, parte dalla piazza. Si rifà con `TRAPANI_FESTE=1` e `FestaPaeseTest.theWays`.
+- **Le luminarie** (`FestaPaese`): fino a undici archi sul giro, accesi dalle 17 della vigilia; nei vicoli la fila va da muro a muro, nelle strade larghe ci sono i pali e il rosone. Vicino alla chiesa la cassa armonica e quattro banchi; la calia si compra toccando il banco.
+- Campane alle 8 e prima dell'uscita, fuochi un quarto d'ora dopo il rientro.
+
 ### Le corriere e i pendolari [PV-6]
 - `core/provincia/Corriere` (`comuni/corriere.json`, da `tools/gen_orari_corriere.py`): dieci linee delle «Autolinee Poiana» (inventate, C1-C10) con tappe, minuti sulla rete vera, prezzi e partenze per inverno, estate e festivi, più la S1 che sostituisce il treno. Dentro la città sono linee di `Linee` come gli autobus (`city-data/atm/corriere.json` + `./gradlew importBus`): si vedono arrivare al Terminal, stanno sui tabelloni e nell'app Partenze, scioperano, fanno ritardo.
 - Il mezzo è `VehicleType.CORRIERA` (Blockbench, `tools/gen_veicoli.py`): quattro livree, compagnia dei paesi, navetta di Birgi, gite, sostitutivi.

@@ -406,7 +406,8 @@ Ogni comune della provincia come luogo da abitare: area generata, stile urbano, 
 ⏳ La cava di Custonaci con l'escavatore e il filo; i camion di marmo verso il porto di Trapani; le barche che lasciano davvero l'ormeggio quando la flotta è fuori.
 
 **Feste e comunità**
-⏳ La festa patronale come modello per tutti i 25 comuni, associazioni (banda, pro loco, confraternita, squadra), sagre, derby dei paesi, figli lontani in provincia [PV-25, PV-26, PV-27, PV-28, PV-42].
+✅ **La festa patronale in ogni paese** [PV-25] (v0.11.0: ventiquattro feste, ognuna nel suo giorno: luminarie accese dalla vigilia, cassa armonica, banchi di calia, campane, la vara portata a spalla con la banda su un giro vero del paese, la gente lungo i muri, i fuochi).
+⏳ Associazioni (banda, pro loco, confraternita, squadra), sagre, derby dei paesi, figli lontani in provincia [PV-26, PV-27, PV-28, PV-42].
 
 **Il mondo più grande**
 🟡 Simulazione aggregata dei cittadini della provincia [PV-43]: i comuni vivono come numeri (`StatoProvincia`), chi arriva in un paese ne incontra una parte come persone (`Paesani`). Restano nascite, partenze e ritorni che cambiano i paesi. Il rilievo di tutta la provincia c'è [PV-44].

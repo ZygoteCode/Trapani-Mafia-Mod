@@ -90,6 +90,7 @@
 | `BancoMercatoTest` | i prezzi al banco: meno dove una cosa si produce, di più da lontano; una mattina ripaga il posto |
 | `BanchinaMazaraTest` | cassette, banditore e compratori hanno posto sulla banchina vera di Mazara, accanto a un peschereccio; dieci anni di uscite e rientri della flotta |
 | `PacchiTest` | i pacchi tra i paesi: mai verso un'isola né di notte, quasi tutti i comuni raggiunti, quanto si paga |
+| `FestaPaeseTest` | la festa del patrono in 24 comuni: una volta l'anno, un giro che torna nella stessa chiesa, archi di luminarie, cassa armonica e banchi in piedi sulle strade vere |
 | `VilleggiantiTest` | chi viene nei paesi: quanti ad agosto e a febbraio, chi è al mare a mezzogiorno, sempre gli stessi |
 | `StatiDiPartitaTest` | l'elenco delle classi che tengono qualcosa di una partita è intero, e chiudere un mondo le rimette com'erano |
 | `FacceTest` | nessun modello della mod ha due facce diverse sullo stesso piano, che nel gioco sfarfallerebbero |

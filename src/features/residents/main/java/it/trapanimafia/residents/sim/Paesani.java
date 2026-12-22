@@ -342,7 +342,7 @@ public final class Paesani {
 			return null;
 		}
 		int h = Math.floorMod(r.id().hashCode() ^ (int) day, 100);
-		return h < 78 ? new Programme.Duty(it.trapanimafia.residents.model.Activity.PASSEGGIATA, r.habits().churchX(), r.habits().churchZ()) : null;
+		return h < 36 ? new Programme.Duty(it.trapanimafia.residents.model.Activity.PASSEGGIATA, r.habits().churchX(), r.habits().churchZ()) : null;
 	}
 
 	// ------------------------------------------------------------------ questions

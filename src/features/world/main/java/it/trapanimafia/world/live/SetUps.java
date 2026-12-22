@@ -475,6 +475,12 @@ public final class SetUps {
 	}
 
 	/** Takes away the blocks that are still as they were put. @return those that cannot be looked at now */
+	/** Where something of today stands, by its name: its first block; null when it is not up. Server thread. */
+	public static BlockPos posto(String id) {
+		Up up = standing == null ? null : standing.get(id);
+		return up == null || up.blocks().isEmpty() ? null : BlockPos.of(up.blocks().getFirst().pos());
+	}
+
 	/** The same cell of another piece of the same size: turned the same way, the same part of it. The parts of two pieces are not the same property, only the same name. */
 	public static BlockState come(Block block, BlockState as) {
 		BlockState out = block.defaultBlockState();
