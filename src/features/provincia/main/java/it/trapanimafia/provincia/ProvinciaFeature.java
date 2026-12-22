@@ -36,6 +36,8 @@ public final class ProvinciaFeature implements ModInitializer {
 		Marmo.register();
 		RitornoInPorto.register();
 		Partita.register();
+		Sagre.register();
+		Associazioni.register();
 		it.trapanimafia.provincia.fuoco.Fuochi.register();
 	}
 }

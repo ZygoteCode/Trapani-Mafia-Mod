@@ -18,6 +18,7 @@ import it.trapanimafia.provincia.Amministrazione;
 import it.trapanimafia.provincia.Bollettino;
 import it.trapanimafia.provincia.CantieriEuro;
 import it.trapanimafia.provincia.CaseAntiche;
+import it.trapanimafia.provincia.Associazioni;
 import it.trapanimafia.provincia.BancoMercato;
 import it.trapanimafia.provincia.Commissioni;
 import it.trapanimafia.provincia.Conferimento;
@@ -34,6 +35,7 @@ import it.trapanimafia.provincia.Opificio;
 import it.trapanimafia.provincia.ProvinciaServer;
 import it.trapanimafia.provincia.Racconto;
 import it.trapanimafia.provincia.Rinascita;
+import it.trapanimafia.provincia.Soci;
 import it.trapanimafia.provincia.StatoProvincia;
 import it.trapanimafia.provincia.Torneo;
 import it.trapanimafia.provincia.Strade;
@@ -504,6 +506,35 @@ final class ProvinciaApp implements PhoneApps.App {
 				y += 10;
 				touch(x, from, x + w, y, () -> show(r.comune()));
 			}
+		}
+		return y + 2;
+	}
+
+	/** The associations of a comune: what they are called, who presides, when they next need somebody, and the card. */
+	private int clubs(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s, Comuni.Profilo c) {
+		if (c.id().equals("trapani")) {
+			return y;
+		}
+		String key = "trapani_mafia.associazioni.";
+		var me = Minecraft.getInstance().player;
+		java.util.Map<String, Integer> mine = me == null ? java.util.Map.of() : me.getAttachedOrElse(Associazioni.SOCIO, java.util.Map.of());
+		y = wrap(g, font, Component.translatable(key + "titolo").withStyle(ChatFormatting.BOLD), x, y + 2, w, HEAD);
+		for (Associazioni.Tipo t : Associazioni.Tipo.values()) {
+			Integer times = mine.get(Associazioni.chiave(c.id(), t));
+			Soci.Presidente boss = Soci.presidente(c.id(), t);
+			long next = Soci.prossimo(c.id(), t, s.giorno) - s.giorno;
+			int from = y;
+			g.fill(x, y, x + 2, y + 18, times == null ? 0xFFD6DCE2 : GOOD);
+			y = wrap(g, font, Component.literal(Soci.nome(c.id(), t)), x + 6, y, w - 6, times == null ? INK : GOOD);
+			y = wrap(g, font, Component.translatable(key + (boss.donna() ? "presidente_f" : "presidente"), boss.nome()), x + 6, y, w - 6, GREY);
+			if (next >= 0) {
+				y = wrap(g, font, Component.translatable(key + "impegno." + t.key()).append(" · ").append(next == 0 ? Component.translatable("trapani_mafia.torneo.app.oggi") : Component.translatable("trapani_mafia.torneo.app.tra", next)), x + 6, y, w - 6, next == 0 ? GOLD : SOFT);
+			}
+			if (times != null) {
+				y = wrap(g, font, Component.translatable(key + "tessera." + Soci.grado(times), times), x + 6, y, w - 6, GOOD);
+			}
+			bottone(g, font, x + 6, y + 1, Component.translatable(key + (times == null ? "iscriviti" : "lascia")), times == null ? LINK : 0xFF9A7B73, () -> ClientPlayNetworking.send(new Associazioni.Iscrizione(c.id(), t.key())));
+			y = Math.max(y + 16, from + 20);
 		}
 		return y + 2;
 	}
@@ -1251,6 +1282,7 @@ final class ProvinciaApp implements PhoneApps.App {
 		y = market(g, font, x, y, w, s, c);
 		y = trawlers(g, font, x, y, w, s, c);
 		y = team(g, font, x, y, w, s, c);
+		y = clubs(g, font, x, y, w, s, c);
 		y = crowd(g, font, x, y, w, s, c);
 		y = school(g, font, x, y, w, c);
 		y = errands(g, font, x, y, w, s, c);

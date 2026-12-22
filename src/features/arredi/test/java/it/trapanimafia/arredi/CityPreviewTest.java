@@ -272,6 +272,11 @@ class CityPreviewTest {
 					up += town.raise(s) ? 1 : 0;
 				}
 				System.out.println("partita: " + pitch);
+			} else if (v[0].equals("sagra")) { // the pot, the tables, the bandstand of the food feast
+				for (var s : it.trapanimafia.provincia.Sagre.allestimenti(it.trapanimafia.provincia.Sagre.di(v[1]))) {
+					var where = s.fitting(town, m -> true);
+					System.out.println("sagra " + s.id() + " " + town.raise(s) + " a " + (where == null || where.isEmpty() ? "-" : where.keySet().iterator().next()));
+				}
 			} else if (v[0].equals("asta")) { // the crates of the fish auction
 				var crates = it.trapanimafia.events.pesce.Banchine.cassette(v[1], now.day());
 				System.out.println("asta " + v[1] + ": " + (crates == null ? "oggi no" : town.raise(crates)));

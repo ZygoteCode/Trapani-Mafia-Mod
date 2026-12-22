@@ -503,6 +503,10 @@ PIECES = {
     "cartello_completo": dict(names=("Cartello «Parcheggio completo»", "Car Park Full Sign", "Cartellu «Parcheggiu chinu»"), parts=POST, sound="metal", hard=0.8),
     "cartello_navetta": dict(names=("Fermata della navetta", "Shuttle Stop", "Firmata dâ navetta"), parts=POST, sound="metal", hard=0.8),
     "lavagna_spiaggia": dict(names=("Lavagna «Oggi posti finiti»", "Beach Full Blackboard", "Lavagna «Oggi posti finuti»"), sound="wood", hard=0.4),
+    # the food feasts of the towns (phase 20 [PV-27])
+    "pentolone_sagra": dict(names=("Pentolone della sagra", "Feast Cooking Pot", "Pignatuni dâ sagra"), sound="metal", hard=1.5, light=7),
+    "tavolata_sagra": dict(names=("Tavolata della sagra", "Feast Table", "Tavulata dâ sagra"), parts=LONG, sound="wood", hard=1.0),
+    "panca_sagra": dict(names=("Panca della sagra", "Feast Bench", "Panca dâ sagra"), parts=LONG, sound="wood", hard=1.0, seat=8.2),
     # the lights of the feasts and the bandstand (phase 20 [PV-25])
     "luminaria_palo": dict(names=("Palo delle luminarie", "Festive Light Pole", "Palu dâ luminaria"), sound="wood", hard=1.0, light=9),
     "luminaria_fila": dict(names=("Fila di luminarie", "String of Festive Lights", "Fila di luminaria"), sound="wood", hard=0.6, light=12, soft=True),

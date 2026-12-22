@@ -156,6 +156,11 @@ Pacchetto `provincia/fuoco`. Gli incendi sono eventi del mondo: nessuno nel gioc
 - **La partita** (`Partita`): alle 15:30 sul campo della mappa più vicino al centro di chi gioca in casa, con porte e righe; sei contro sei in maglia, il pallone, il pubblico del paese, le reti annunciate a chi è lì. Chi gioca abita sempre nel paese di casa: è un limite.
 - Nell'app la pagina «Torneo» con giornate e classifiche, e la squadra in ogni comune. Derby, semifinali e finale finiscono sui giornali.
 
+### Associazioni e sagre [PV-26, PV-27]
+- **Le associazioni** (`Soci` i fatti, `Associazioni` il gioco): in ogni paese Pro Loco, banda, portatori del patrono e squadra. Nomi e presidenti sono inventati. Dalla pagina del comune si prende la tessera, al massimo sei; la mattina dell'impegno arriva un messaggio. Nessuna paga: si diventa conosciuti, da socio a colonna.
+- **Gli impegni**: alla sagra si servono dieci piatti, tre alla volta, passando vicino alla gente; la domenica mattina si batte il tempo con la banda, chinandosi quando compare la nota (almeno 9 su 14); il giorno del patrono si cammina 75 secondi accanto alla vara; quando la squadra gioca in casa si sta a bordo campo. Chi non è socio può farli lo stesso.
+- **Le sagre** (`Sagre`): ventitré, una per paese in un fine settimana, dalle 18:30 alle 23:12, di quello che il posto coltiva o cucina. Giorni e nomi sono del gioco. San Vito Lo Capo non ne ha: ha già il suo festival. Pentolone, tavolate con le panche, un banco, cassa armonica, tre ai fornelli e le famiglie attorno. Un piatto costa 4 €.
+
 ### Le corriere e i pendolari [PV-6]
 - `core/provincia/Corriere` (`comuni/corriere.json`, da `tools/gen_orari_corriere.py`): dieci linee delle «Autolinee Poiana» (inventate, C1-C10) con tappe, minuti sulla rete vera, prezzi e partenze per inverno, estate e festivi, più la S1 che sostituisce il treno. Dentro la città sono linee di `Linee` come gli autobus (`city-data/atm/corriere.json` + `./gradlew importBus`): si vedono arrivare al Terminal, stanno sui tabelloni e nell'app Partenze, scioperano, fanno ritardo.
 - Il mezzo è `VehicleType.CORRIERA` (Blockbench, `tools/gen_veicoli.py`): quattro livree, compagnia dei paesi, navetta di Birgi, gite, sostitutivi.

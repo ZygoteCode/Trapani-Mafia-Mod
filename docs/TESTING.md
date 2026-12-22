@@ -93,6 +93,7 @@
 | `FestaPaeseTest` | la festa del patrono in 24 comuni: una volta l'anno, un giro che torna nella stessa chiesa, archi di luminarie, cassa armonica e banchi in piedi sulle strade vere |
 | `TorneoTest` | quarant'anni di torneo dei paesi: tutti contro tutti una volta, le reti al minuto, un vincitore ogni anno |
 | `PartitaTest` | il campo di ognuno dei 24 paesi, con porte e righe sul terreno vero |
+| `SagreTest` | ventitré sagre nel fine settimana, con il pentolone e le tavolate in piedi nelle piazze vere; nomi delle associazioni mai doppi |
 | `VilleggiantiTest` | chi viene nei paesi: quanti ad agosto e a febbraio, chi è al mare a mezzogiorno, sempre gli stessi |
 | `StatiDiPartitaTest` | l'elenco delle classi che tengono qualcosa di una partita è intero, e chiudere un mondo le rimette com'erano |
 | `FacceTest` | nessun modello della mod ha due facce diverse sullo stesso piano, che nel gioco sfarfallerebbero |

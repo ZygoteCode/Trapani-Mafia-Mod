@@ -97,6 +97,11 @@ public final class Partita {
 		}).orElse(null);
 	}
 
+	/** The pitch of a town, if it has been looked for already; null otherwise. */
+	static Campetti.Campo noto(String comune) {
+		return CAMPI.getOrDefault(comune, Optional.empty()).orElse(null);
+	}
+
 	/** The goals and the lines, a set-up for each block of a line, so that a bush does not keep the others away. */
 	public static List<SetUps.SetUp> allestimenti(String comune, Campetti.Campo c) {
 		Map<BlockPos, BlockState> goals = new HashMap<>(), rest = new HashMap<>();

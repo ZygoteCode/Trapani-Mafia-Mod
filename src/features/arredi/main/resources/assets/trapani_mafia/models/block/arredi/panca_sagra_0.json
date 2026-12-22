@@ -1,0 +1,123 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/sagra/panca_sagra.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/sagra",
+    "particle": "trapani_mafia:block/arredi/sagra"
+  },
+  "elements": [
+    {
+      "name": "gamba_0",
+      "from": [
+        3.0,
+        0.0,
+        5.0
+      ],
+      "to": [
+        5.4,
+        7.0,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            12.6,
+            1.75
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            13.5,
+            1.75
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            12.6,
+            1.75
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            13.5,
+            1.75
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "asse_0",
+      "from": [
+        0.4,
+        7.0,
+        4.0
+      ],
+      "to": [
+        16.0,
+        8.2,
+        12.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            15.9,
+            0.3
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            15.9,
+            0.3
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            14,
+            0.3
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            15.9,
+            2
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            15.9,
+            2
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

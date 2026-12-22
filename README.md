@@ -35,6 +35,7 @@ Trapani Mafia Mod è una mod **Fabric** per **Minecraft Java Edition 26.4** che 
 - **I mercati dei paesi**: diciotto mercati settimanali nelle piazze vere, ambulanti che si rincontrano di paese in paese, un posto in affitto per vendere i prodotti comprati altrove.
 - **Il lavoro della provincia**: l'asta del pesce a Mazara quando rientra la flotta, la segheria di marmo a Custonaci, i pacchi da portare di paese in paese.
 - **La festa del patrono in ogni paese**: luminarie, banda, vara a spalla per le strade vere, calia e fuochi, ventiquattro volte l'anno.
+- **Associazioni, sagre e torneo**: la tessera della Pro Loco o della banda, i piatti da servire alla sagra, il torneo di calcio tra i paesi sui campi veri.
 - **Si dà una mano**: lo scuolabus giallo da guidare la mattina, le medicine e la spesa per chi non può uscire, il pane per le isole quando la nave è mancata; e i negozi di tutti i paesi aperti davvero.
 - **L'acqua dei paesi**: invaso, pozzi e dissalatore giorno per giorno; quando manca, turni, fontane a secco, l'autobotte in piazza con la coda delle taniche, e il giocatore che può guidarla fin lì.
 - **La gente dei paesi**: chi arriva in un paese ci trova i suoi abitanti (circa 24.000 in tutta la provincia), con casa, famiglia, bar, corso e il mestiere del posto; i contadini a squadre nei vigneti veri, con la zappa e le ceste della vendemmia; a ognuno si chiede com'è vivere lì.
