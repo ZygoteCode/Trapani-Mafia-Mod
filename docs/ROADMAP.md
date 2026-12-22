@@ -420,9 +420,7 @@ Ogni comune della provincia come luogo da abitare: area generata, stile urbano, 
 ## Fase 21 — Casa, condominio e immobili ⏳ (richiesta del 20 dicembre 2026; da [studi/CASA_E_IMMOBILI.md](studi/CASA_E_IMMOBILI.md) [CI])
 
 **Comprare casa**
-⏳ Bacheca degli annunci con prezzi per zona (quotazioni OMI verificate), scheda e fascicolo dell'immobile [CI-1, CI-2]; la visita con l'agente e la trattativa [CI-3, CI-4].
-⏳ Preliminare con caparra e trascrizione, rogito dal notaio con le imposte della prima casa, agevolazioni e decadenza [CI-5, CI-6, CI-7].
-⏳ Mutuo con la perizia della banca [CI-8]; i controlli prima di firmare (visura, ipoteche, urbanistica, APE) e gli abusi con la sanatoria [CI-9, CI-10].
+✅ **Dall'annuncio alle chiavi** [CI-1…CI-10] (v0.11.0: ogni casa in vendita ha una scheda con piano, anno, stato, classe energetica, agenzia o privato e prezzo; i cartelli «Vendesi» accanto ai portoni della città, che cambiano ogni settimana, e l'app che mostra prima quelle col cartello; la visita con chi ha le chiavi davanti al portone, che fa vedere umidità, impianti vecchi e rumore; visura, ispezione ipotecaria e conformità urbanistica da chiedere, che arrivano dopo uno o due giorni; la trattativa, in cui chi conosce i difetti ottiene di più; il preliminare con la caparra e la trascrizione; il mutuo con la perizia della banca; il rogito col notaio, in banca, con l'imposta del 2% per la prima casa; la veranda che si sana e il piano abusivo su cui nessun notaio firma). Restano: i prezzi per quartiere sulle quotazioni ufficiali, da verificare; la decadenza dalle agevolazioni, che ha senso con più di una casa [CI-50].
 
 **Abitare**
 ⏳ Trasloco, arredo e utenze [CI-11, CI-12, CI-13]; l'acqua a turni di Trapani [CI-14]; rifiuti e TARI [CI-15].
@@ -440,7 +438,7 @@ Ogni comune della provincia come luogo da abitare: area generata, stile urbano, 
 ⏳ Il percorso per diventare agente, incarico, stima e provvigione, visite e reputazione [CI-34-CI-36]; il catalogo delle agenzie del territorio con nomi inventati [CI-37].
 
 **Raggiri da riconoscere**
-⏳ Annunci fantasma, falso proprietario, doppia vendita, abusi, ipoteche e stanze affittate a più persone, con i controlli per smascherarli e la segnalazione [CI-38-CI-42].
+✅ **Raggiri da riconoscere** [CI-38…CI-42] (v0.11.0: l'annuncio fantasma, il finto proprietario, la casa già promessa a un altro; ognuno ha almeno due segnali già nell'annuncio e un controllo che lo scopre, il preliminare trascritto protegge dalla doppia vendita, chi ha perso la caparra denuncia alla Polizia Postale e a volte ne riavrà una parte; il giocatore non può mai ingannare nessuno). Resta la stanza affittata a più persone, con gli affitti.
 
 **Case pubbliche e borghi**
 ⏳ Case popolari e IACP, beni confiscati abitativi (se il proprietario lo vuole), case a un euro nel Belice, eredità, vendita della propria casa [CI-43-CI-47].

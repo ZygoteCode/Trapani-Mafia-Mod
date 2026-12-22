@@ -5,6 +5,10 @@
 ### Lo Stato contro le mafie (fase 13)
 - **Le sedi vere delle istituzioni**: Procura e Tribunale al Palazzo di Giustizia di via XXX Gennaio, Questura con la Squadra mobile, Comandi provinciali di Carabinieri e Guardia di Finanza, Prefettura al Palazzo del Governo, Casa circondariale «Pietro Cerulli»; chi ha un ruolo lavora alla sua sede negli orari giusti; le targhe di Tribunale, Procura, Prefettura e carcere; l'indirizzo nelle convocazioni. Chiusi con le fonti gli ultimi tre punti aperti dello studio: la sezione DIA di Trapani dipende dal Centro operativo di Palermo, la 1ª sezione della Squadra mobile è «Criminalità organizzata e catturandi», lo SCICO nasce nel 1993.
 
+### Casa, condominio e immobili (fase 21)
+- **Comprare casa sul serio**: cartelli «Vendesi» accanto ai portoni, la scheda sul telefono, la visita con chi ha le chiavi, le carte da chiedere prima di firmare, la trattativa, il preliminare con la caparra, il mutuo con la perizia della banca, il rogito davanti al notaio.
+- **Occhio agli annunci**: ce ne sono di finti. Il prezzo troppo basso, il proprietario all'estero, la fretta: si riconoscono prima di pagare, e chi ci è cascato può denunciare.
+
 ### Corretto
 - **Al volante**: l'esame di guida conta davvero la velocità e gli stop, il vigile ferma chi guida senza patente, la gente si scansa, le fermate di autobus, scuolabus, navetta, autobotte e camion valgono solo da fermi. Prima il server credeva sempre fermi i mezzi guidati dai giocatori.
 - **Il carburante si consuma**: il livello si vede salendo, la riserva avvisa, la pompa fa pagare quello che manca.

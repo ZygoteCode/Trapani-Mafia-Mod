@@ -200,7 +200,7 @@ class GenteAnteprimaTest {
 				}
 			}
 		}
-		// some people one wants to see standing somewhere, by age and by what they do: TRAPANI_GRUPPO="x,z,yaw,from,to,how many,SCHOOL;..."
+		// some people one wants to see standing somewhere, by age and by what they do: TRAPANI_GRUPPO="x,z,yaw,from,to,how many,SCHOOL;...", and at the end if wanted an outfit and what is in the hand: ",ABITO_SCURO,FASCICOLO"
 		String groups = System.getenv("TRAPANI_GRUPPO");
 		for (String one : groups == null || groups.isBlank() ? new String[0] : groups.split(";")) {
 			String[] v = one.split(",");
@@ -216,7 +216,7 @@ class GenteAnteprimaTest {
 				Resident r = near.get(n);
 				Resident.Identity who = r.identity();
 				Abitudini.Abitudine habit = Abitudini.of(new Abitudini.Momento(r.profession(), doing, who.female(), who.age(), who.index(), false, true, weather, false, CityCalendar.hour(clock), clock / 600, null, false));
-				Map<String, Object> o = person(r, doing.name(), new int[] {0, 0}, Aspetto.of(Vestire.look(r, Vestire.per(r.profession(), doing, who.female(), who.age(), who.index()), day)), habit.head(), habit.hand(), habit.other(), habit.habit() == null ? habit.act() : habit.habit());
+				Map<String, Object> o = person(r, doing.name(), new int[] {0, 0}, Aspetto.of(Vestire.look(r, v.length > 7 ? it.trapanimafia.residents.model.Abito.valueOf(v[7]) : Vestire.per(r.profession(), doing, who.female(), who.age(), who.index()), day)), v.length > 7 ? null : habit.head(), v.length > 8 ? Accessorio.valueOf(v[8]) : habit.hand(), habit.other(), habit.habit() == null ? habit.act() : habit.habit());
 				double along = (n - (near.size() - 1) / 2.0) * 1.15, back = n % 2 * 0.8 + n % 3 * 0.25;
 				o.put("x", gx + Math.cos(side) * along + Math.sin(side) * back);
 				o.put("z", gz + Math.sin(side) * along - Math.cos(side) * back);

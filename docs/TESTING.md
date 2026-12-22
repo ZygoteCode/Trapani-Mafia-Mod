@@ -95,6 +95,8 @@
 | `PartitaTest` | il campo di ognuno dei 24 paesi, con porte e righe sul terreno vero |
 | `SagreTest` | ventitré sagre nel fine settimana, con il pentolone e le tavolate in piedi nelle piazze vere; nomi delle associazioni mai doppi |
 | `PraticaTest` | quanto ci mettono le pratiche del Comune, sempre pronte in un giorno di lavoro; i voti si contano nella notte |
+| `CompraTest`, `AcquistoTest` | comprare casa: ogni difetto e ogni raggiro si può scoprire prima di firmare, nessun onesto è accusato, il venditore non scende sotto il suo minimo, le imposte; scrive le pagine del telefono in `build/pagine/compra.json` per `tools/preview_casa.py` |
+| `VendesiTest` | i cartelli delle case in vendita: accanto alla porta, altri la settimana dopo |
 | `ManovraTest` | davanti a una strada chiusa o a un ostacolo: nessuno resta fermo per sempre, nessuno investe chi ha dietro |
 | `VilleggiantiTest` | chi viene nei paesi: quanti ad agosto e a febbraio, chi è al mare a mezzogiorno, sempre gli stessi |
 | `StatiDiPartitaTest` | l'elenco delle classi che tengono qualcosa di una partita è intero, e chiudere un mondo le rimette com'erano |

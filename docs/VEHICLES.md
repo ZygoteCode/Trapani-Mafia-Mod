@@ -32,6 +32,8 @@ Dalla v0.11.0 i veicoli (motorino, utilitaria, motocarro, autobus e il minibus e
 - ogni veicolo del traffico ha un **conducente** visibile;
 - compaiono fuori dalla vista dei giocatori (40–96 blocchi), al massimo 8 per giocatore e 40 in tutto; spariscono oltre 128 blocchi o se restano bloccati per 30 secondi; non vengono mai salvati e non si possono rubare.
 
+**Chi trova la strada chiusa** (`Manovra`, [NC2-16]): si ferma a guardare, fa marcia indietro, si gira e se ne va; per cinque minuti quasi nessuno riprende quella strada. Davanti a un ostacolo fermo prova due volte a passare sull'altra metà. Chi è in coda dietro ad altre auto non si muove.
+
 ## L'ambulante (v0.11.0)
 
 Il motocarro del venditore ambulante (`VehicleEntity.setSeller`) lo guida `events/Ambulante` con lo stesso `PathDriver` di taxi e autobus, a circa 8 km/h: vedi [EVENTS.md](EVENTS.md). Non si ruba, non si compra e non si salva.

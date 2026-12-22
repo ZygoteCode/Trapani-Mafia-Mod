@@ -1,7 +1,8 @@
 package it.trapanimafia.provincia;
 
 import it.trapanimafia.core.provincia.Comuni;
-import it.trapanimafia.provincia.Facciate.Fronte;
+import it.trapanimafia.world.guide.Facciate;
+import it.trapanimafia.world.guide.Facciate.Fronte;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.city.CityEnums.BuildingKind;
@@ -104,7 +105,7 @@ public final class CaseAntiche {
 				if (out.stream().anyMatch(v -> Math.hypot(v.x() - m[2], v.z() - m[3]) < TRA)) {
 					continue;
 				}
-				Fronte f = Facciate.di(data, m[0], m[1]);
+				Fronte f = Facciate.di(data, AcquaInPaese::paese, m[0], m[1]);
 				if (f == null || !f.paese().equals(comune) || !f.anta() || !f.ingresso().libera() || f.colonne().size() < 4 || f.accanto(1) < 0
 						|| CityTerrain.streetY(f.ingresso().x(), f.ingresso().z()) != f.livello() || !piano(f)) {
 					continue;

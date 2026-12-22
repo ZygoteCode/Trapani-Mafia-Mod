@@ -2,8 +2,9 @@ package it.trapanimafia.provincia;
 
 import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.core.provincia.Comuni.Problema;
-import it.trapanimafia.provincia.Facciate.Colonna;
-import it.trapanimafia.provincia.Facciate.Fronte;
+import it.trapanimafia.world.guide.Facciate;
+import it.trapanimafia.world.guide.Facciate.Colonna;
+import it.trapanimafia.world.guide.Facciate.Fronte;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.city.CityEnums.PoiKind;
@@ -121,7 +122,7 @@ public final class CaseVuote implements LotLife.Vuoti {
 				Util.backgroundExecutor().execute(() -> {
 					List<Fronte> found = List.of();
 					try {
-						found = Facciate.del(data, x0, z0, side);
+						found = Facciate.del(data, AcquaInPaese::paese, x0, z0, side);
 					} catch (RuntimeException e) {
 						it.trapanimafia.TrapaniMafiaMod.LOGGER.warn("Case vuote: {} {}", x0, z0, e);
 					}
@@ -141,7 +142,7 @@ public final class CaseVuote implements LotLife.Vuoti {
 
 	/** What hangs on the houses of a square on a day, worked out here and now: for the previews and the tests. */
 	public static List<SetUps.SetUp> cose(StatoProvincia s, CityRepository.Loaded data, long day, int x0, int z0, int side) {
-		List<Fronte> fronts = Facciate.del(data, x0, z0, side);
+		List<Fronte> fronts = Facciate.del(data, AcquaInPaese::paese, x0, z0, side);
 		fronts.stream().map(Fronte::paese).distinct().filter(t -> Rinascita.adatto(Comuni.of(t))).forEach(CaseAntiche::trova);
 		return cose(s, fronts, day);
 	}

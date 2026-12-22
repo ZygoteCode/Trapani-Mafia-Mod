@@ -19,7 +19,7 @@ public record PropertyRegistry(Map<String, Ownership> owned, long lastSettledDay
 	/**
 	 * @param kind     affitto (rented home), proprieta (bought home), mutuo (home bought with a mortgage) or attivita (business)
 	 * @param unpaid   rent days not paid in a row (eviction at 3)
-	 * @param lastTill shop till at the last settlement (businesses: income from players' purchases)
+	 * @param lastTill shop till at the last settlement (businesses: income from players' purchases); for a home bought at the notary's what was paid for it
 	 */
 	public record Ownership(String owner, String kind, long since, int unpaid, long lastTill, long dailyCents, String label, int x, int z,
 							long debt) {

@@ -2,8 +2,8 @@ package it.trapanimafia.provincia;
 
 import it.trapanimafia.arredi.LesenaBlock;
 import it.trapanimafia.provincia.CaseAntiche.Vecchia;
-import it.trapanimafia.provincia.Facciate.Colonna;
-import it.trapanimafia.provincia.Facciate.Fronte;
+import it.trapanimafia.world.guide.Facciate.Colonna;
+import it.trapanimafia.world.guide.Facciate.Fronte;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.gen.CityHash;
 import it.trapanimafia.world.live.Pieces;

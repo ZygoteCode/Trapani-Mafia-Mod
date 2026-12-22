@@ -94,7 +94,7 @@ public final class ScuolaPlan {
 			List<Fermata> maybe = new ArrayList<>();
 			for (int b : data.index().buildings(sx - LONTANO, sz - LONTANO, sx + LONTANO, sz + LONTANO)) {
 				Building bd = data.data().buildings().get(b);
-				if (bd.lots().isEmpty() || CityHash.at(b, sx, 0x5C0) % 9 != 0 || !Facciate.abitata(data, b)) {
+				if (bd.lots().isEmpty() || CityHash.at(b, sx, 0x5C0) % 9 != 0 || !it.trapanimafia.world.guide.Facciate.abitata(data, b)) {
 					continue;
 				}
 				Lot l = bd.lots().getFirst();

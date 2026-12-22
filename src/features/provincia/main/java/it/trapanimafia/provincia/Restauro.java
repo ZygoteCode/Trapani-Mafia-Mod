@@ -3,7 +3,7 @@ package it.trapanimafia.provincia;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.trapanimafia.provincia.CaseAntiche.Vecchia;
-import it.trapanimafia.provincia.Facciate.Colonna;
+import it.trapanimafia.world.guide.Facciate.Colonna;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.Materiali;
 import it.trapanimafia.world.MuroBlock;

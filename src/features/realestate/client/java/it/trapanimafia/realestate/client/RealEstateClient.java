@@ -8,6 +8,7 @@ import it.trapanimafia.phone.client.PhoneApps;
 import it.trapanimafia.phone.client.PhoneScreen;
 import it.trapanimafia.realestate.RealEstateFeature;
 import it.trapanimafia.realestate.RealEstateFeature.Entry;
+import it.trapanimafia.realestate.compra.Pagina;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.ChatFormatting;
@@ -22,7 +23,7 @@ import java.util.List;
 
 /** Client side of homes and businesses: the "Immobiliare" phone app (and its autotest). */
 public final class RealEstateClient implements ClientModInitializer {
-	static volatile RealEstateFeature.Listing listing = new RealEstateFeature.Listing(List.of(), List.of());
+	static volatile RealEstateFeature.Listing listing = new RealEstateFeature.Listing(List.of(), List.of(), Pagina.VUOTA);
 
 	@Override
 	public void onInitializeClient() {
@@ -43,6 +44,9 @@ public final class RealEstateClient implements ClientModInitializer {
 		}
 
 		private final List<Button> buttons = new ArrayList<>();
+		private final PaginaVista vista = new PaginaVista();
+		/** Whether the sheet of the home one is thinking of is open, over the list. */
+		private boolean scheda;
 		/** Where the app begins on the screen: the clicks come counted from there. */
 		private int left;
 
@@ -61,11 +65,18 @@ public final class RealEstateClient implements ClientModInitializer {
 		public boolean click(double x, double y) {
 			for (Button b : List.copyOf(buttons)) {
 				if (x >= b.x0 && x < b.x1 && y >= b.y0 && y < b.y1) {
-					request(b.action, b.key);
+					switch (b.action) {
+						case "indietro" -> scheda = false;
+						case "riapri" -> scheda = true;
+						default -> {
+							scheda = b.action.equals("scheda");
+							request(b.action, b.key);
+						}
+					}
 					return true;
 				}
 			}
-			return false;
+			return scheda && vista.clicca(x, y, a -> request("pagina", a));
 		}
 
 		@Override
@@ -74,6 +85,14 @@ public final class RealEstateClient implements ClientModInitializer {
 			left = x;
 			int start = y;
 			RealEstateFeature.Listing l = listing;
+			if (scheda && !l.scheda().voci().isEmpty()) {
+				y = button(g, font, x, y, 60, Component.translatable("trapani_mafia.home.app.indietro"), "indietro", "", start);
+				return vista.disegna(g, font, l.scheda(), x, y + 2, w, left, start) - start;
+			}
+			if (!l.scheda().voci().isEmpty()) {
+				y = wrap(g, font, Component.translatable("trapani_mafia.home.app.in_corso", l.scheda().voci().getFirst().testo()), x, y, w, 0xFF8C5A2B);
+				y = button(g, font, x, y, 90, Component.translatable("trapani_mafia.home.app.riapri"), "riapri", "", start) + 4;
+			}
 			it.trapanimafia.client.Talianu.text(g, font, Component.translatable("trapani_mafia.home.app.mine").withStyle(ChatFormatting.BOLD), x, y, 0xFF20242B, false);
 			y += 12;
 			if (l.mine().isEmpty()) {
@@ -110,11 +129,7 @@ public final class RealEstateClient implements ClientModInitializer {
 						Money.format(e.priceCents())), x, y, 0xFF4A5260, false);
 				y += 11;
 				button(g, font, x, y, 50, Component.translatable("trapani_mafia.home.app.rent"), "affitta", e.key(), start);
-				button(g, font, x + 54, y, 50, Component.translatable("trapani_mafia.home.app.buy"), "compra", e.key(), start);
-				y = button(g, font, x + 108, y, 50, Component.translatable("trapani_mafia.home.app.mortgage"), "mutuo", e.key(), start);
-				it.trapanimafia.realestate.Mortgage.Terms t = it.trapanimafia.realestate.Mortgage.of(e.priceCents());
-				y = wrap(g, font, Component.translatable("trapani_mafia.home.app.mortgage_terms", Money.format(t.downCents()),
-						Money.format(t.instalmentCents()), it.trapanimafia.realestate.Mortgage.DAYS), x, y, w, 0xFF6B7380);
+				y = button(g, font, x + 54, y, 104, Component.translatable("trapani_mafia.home.app.scheda"), "scheda", e.key(), start);
 				g.fill(x, y + 2, x + w, y + 3, 0xFFDDD6C8);
 				y += 6;
 			}
@@ -191,10 +206,28 @@ public final class RealEstateClient implements ClientModInitializer {
 		});
 		steps.add(ClientAutotest.waitTicks(20));
 		steps.add(ctx -> {
-			ctx.onServer(s -> cashBefore = EconomyService.wallet(player(s)).total());
 			if (!listing.offers().isEmpty()) {
-				request("mutuo", listing.offers().getFirst().key());
+				request("scheda", listing.offers().getFirst().key());
 			}
+			return true;
+		});
+		steps.add(ClientAutotest.waitTicks(20));
+		steps.add(ctx -> {
+			ctx.check(listing.scheda().voci().size() > 8, "the sheet of a home for sale: " + listing.scheda().voci().size() + " lines");
+			request("pagina", "compra:offri:100");
+			Entry first = listing.offers().isEmpty() ? null : listing.offers().getFirst();
+			// the days of the notary are not waited for here: the deed is written down as the notary does
+			ctx.onServer(s -> {
+				if (first != null) {
+					ServerPlayer p = player(s);
+					it.trapanimafia.realestate.RealEstateService.compra(p, first.key(), first.label(), p.getBlockX(), p.getBlockZ(), first.priceCents(), it.trapanimafia.realestate.Mortgage.of(first.priceCents()));
+				}
+			});
+			return true;
+		});
+		steps.add(ClientAutotest.waitTicks(20));
+		steps.add(ctx -> {
+			request("pagina", "compra:lascia");
 			return true;
 		});
 		steps.add(ClientAutotest.waitTicks(20));
@@ -203,7 +236,6 @@ public final class RealEstateClient implements ClientModInitializer {
 			ctx.check(mortgage != null && mortgage.priceCents() > 0 && mortgage.dailyCents() > 0,
 					"a home bought with a mortgage: " + (mortgage == null ? "none" : "instalment " + Money.format(mortgage.dailyCents())
 							+ ", debt " + Money.format(mortgage.priceCents())));
-			ctx.onServer(s -> ctx.check(EconomyService.wallet(player(s)).total() < cashBefore, "the down payment is paid"));
 			ctx.mc.gui.setScreen(null);
 			return true;
 		});

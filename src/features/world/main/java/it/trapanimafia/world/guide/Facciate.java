@@ -1,4 +1,4 @@
-package it.trapanimafia.provincia;
+package it.trapanimafia.world.guide;
 
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.CityTerrain;
@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * The houses of the towns as one sees them from the street: the front with the door, column by column, with where something can hang and stand (phase 20 [PV-16, PV-17]). Read from the
+ * The houses as one sees them from the street: the front with the door, column by column, with where something can hang and stand (phase 20 [PV-16, PV-17]). Read from the
  * plans the generator builds from, never from the world. Any thread.
  */
 public final class Facciate {
@@ -63,11 +63,17 @@ public final class Facciate {
 		}
 	}
 
+	/** The town of a place, or null for those that are not looked at. */
+	@FunctionalInterface
+	public interface Dove {
+		String paese(int x, int z);
+	}
+
 	private Facciate() {
 	}
 
 	/** The fronts with a door of the houses of a square that belong to a town. */
-	static List<Fronte> del(CityRepository.Loaded data, int x0, int z0, int side) {
+	public static List<Fronte> del(CityRepository.Loaded data, Dove where, int x0, int z0, int side) {
 		List<Fronte> out = new ArrayList<>();
 		for (int b : data.index().buildings(x0, z0, x0 + side, z0 + side)) {
 			Building bd = data.data().buildings().get(b);
@@ -76,7 +82,7 @@ public final class Facciate {
 				if (l.doorX() == Integer.MIN_VALUE || l.doorX() < x0 || l.doorZ() < z0 || l.doorX() >= x0 + side || l.doorZ() >= z0 + side) {
 					continue;
 				}
-				Fronte f = di(data, b, li);
+				Fronte f = di(data, where, b, li);
 				if (f != null) {
 					out.add(f);
 				}
@@ -86,7 +92,7 @@ public final class Facciate {
 	}
 
 	/** Whether a building is a house, for who lives in it. */
-	static boolean abitata(CityRepository.Loaded data, int b) {
+	public static boolean abitata(CityRepository.Loaded data, int b) {
 		Building bd = data.data().buildings().get(b);
 		return Facades.grammar(bd.kind()) && !bd.lots().isEmpty() && Monument.ofBuilding(data.data(), b) == null && casa(bd.kind());
 	}
@@ -98,14 +104,14 @@ public final class Facciate {
 		};
 	}
 
-	/** The front of a house of a town; null for what is no house, for one of the city, for one without a door on the street. */
-	static Fronte di(CityRepository.Loaded data, int b, int li) {
+	/** The front of a house of a town; null for what is no house, for one that is not looked at, for one without a door on the street. */
+	public static Fronte di(CityRepository.Loaded data, Dove where, int b, int li) {
 		Building bd = data.data().buildings().get(b);
 		Lot l = bd.lots().get(li);
 		if (l.doorX() == Integer.MIN_VALUE || !abitata(data, b)) {
 			return null;
 		}
-		String town = AcquaInPaese.paese(l.doorX(), l.doorZ());
+		String town = where.paese(l.doorX(), l.doorZ());
 		House house = town == null ? null : Houses.of(data.data(), data.index(), b);
 		if (house == null) {
 			return null;
@@ -137,10 +143,10 @@ public final class Facciate {
 			};
 			int levels = Math.max(1, bd.levels() + l.levelsDelta());
 			int street = l.street() >= 0 ? l.street() : bd.street(), number = l.houseNumber() >= 0 ? l.houseNumber() : bd.houseNumber();
-			String where = street < 0 ? "" : data.data().string(street), at = number < 0 ? "" : data.data().string(number);
+			String via = street < 0 ? "" : data.data().string(street), at = number < 0 ? "" : data.data().string(number);
 			return new Fronte(town, b, li, bd.osmRef() + "/" + li, LotLife.seme(bd, li), LotLife.intera(bd, li), shutter && place == null, place, List.copyOf(columns), f.door,
 					door != null && door.contains("porta_") && door.contains("half=lower"), way, level, s.top, (int) Math.round(bd.shape().areaSquareMetres() / bd.lots().size() * levels),
-					((where == null ? "" : where) + (at == null || at.isEmpty() ? "" : " " + at)).trim());
+					((via == null ? "" : via) + (at == null || at.isEmpty() ? "" : " " + at)).trim());
 		}
 		return null;
 	}

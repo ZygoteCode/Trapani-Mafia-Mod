@@ -58,7 +58,7 @@ public final class RealEstateService {
 	}
 
 	/** A home on offer. */
-	public record Offer(String key, String label, int areaM2, long rentCents, long priceCents, int x, int z, boolean historic) {
+	public record Offer(String key, String label, int areaM2, long rentCents, long priceCents, int x, int z, boolean historic, int levels) {
 	}
 
 	static PropertyRegistry registry(MinecraftServer server) {
@@ -109,12 +109,17 @@ public final class RealEstateService {
 		if (city == null) {
 			return List.of();
 		}
-		return offersAround(city.data(), city.index(), registry(p.level().getServer()), p.getBlockX(), p.getBlockZ());
+		long day = it.trapanimafia.core.CityCalendar.day(p.level().getServer().overworld().getOverworldClockTime());
+		return offersAround(city.data(), city.index(), registry(p.level().getServer()), p.getBlockX(), p.getBlockZ(), key -> it.trapanimafia.realestate.compra.Vendesi.cartello(key, day));
 	}
 
 	/** Pure part of {@link #offers}: the six nearest free residential lots (one per building) around a point. */
-	public static List<Offer> offersAround(it.trapanimafia.world.city.CityData data, it.trapanimafia.world.CityIndex index,
-										  PropertyRegistry reg, int px, int pz) {
+	public static List<Offer> offersAround(it.trapanimafia.world.city.CityData data, it.trapanimafia.world.CityIndex index, PropertyRegistry reg, int px, int pz) {
+		return offersAround(data, index, reg, px, pz, key -> false);
+	}
+
+	/** The same, with the homes that have a board beside the door before the others. */
+	public static List<Offer> offersAround(it.trapanimafia.world.city.CityData data, it.trapanimafia.world.CityIndex index, PropertyRegistry reg, int px, int pz, java.util.function.Predicate<String> board) {
 		List<Offer> out = new ArrayList<>();
 		for (int bi : index.buildings(px - 250, pz - 250, px + 250, pz + 250)) {
 			Building b = data.buildings().get(bi);
@@ -123,7 +128,12 @@ public final class RealEstateService {
 			}
 			int lots = Math.max(1, b.lots().size());
 			int perLot = (int) Math.max(30, b.shape().areaSquareMetres() / lots);
-			for (int li = 0; li < lots; li++) {
+			int first = 0; // in a building with a board, the home the board is for
+			while (first < lots && !board.test(lotKey(b, first))) {
+				first++;
+			}
+			for (int n = 0; n < lots; n++) {
+				int li = first == lots ? n : (first + n) % lots;
 				Lot l = b.lots().isEmpty() ? null : b.lots().get(li);
 				String key = lotKey(b, li);
 				int doorX = l == null ? Integer.MIN_VALUE : l.doorX();
@@ -145,11 +155,11 @@ public final class RealEstateService {
 				long rent = rentCents(b, perLot);
 				double dear = listino.applyAsDouble(doorX, doorZ), season = canoni.applyAsDouble(doorX, doorZ);
 				out.add(new Offer(key, label.isBlank() ? "—" : label.trim(), perLot, season == 1 ? rent : tondo(rent * season), dear == 1 ? rent * 150 : tondo(rent * 150 * dear), doorX, doorZ,
-						b.hasFlag(CityEnums.FLAG_HISTORIC_CENTRE)));
+						b.hasFlag(CityEnums.FLAG_HISTORIC_CENTRE), Math.max(1, b.levels())));
 				break;
 			}
 		}
-		out.sort(Comparator.comparingDouble(o -> Math.hypot(o.x() - px, o.z() - pz)));
+		out.sort(Comparator.comparingDouble(o -> Math.hypot(o.x() - px, o.z() - pz) - (board.test(o.key()) ? 1_000 : 0)));
 		return out.size() > 6 ? List.copyOf(out.subList(0, 6)) : List.copyOf(out);
 	}
 
@@ -239,15 +249,8 @@ public final class RealEstateService {
 
 	// ------------------------------------------------------------------ homes
 
-	/** Rents (or buys) a home on offer near the player. */
-	static boolean take(ServerPlayer p, String key, boolean buy) {
-		return take(p, key, buy ? OWNED : RENTED);
-	}
-
-	/** Rents, buys or buys with a mortgage a home on offer near the player. */
-	static boolean take(ServerPlayer p, String key, String kind) {
-		boolean buy = OWNED.equals(kind);
-		boolean mortgage = MORTGAGE.equals(kind);
+	/** Rents a home on offer near the player. Who wants to buy goes through the sheet of the home and the notary ({@link it.trapanimafia.realestate.compra.Acquisti}). */
+	static boolean take(ServerPlayer p, String key) {
 		MinecraftServer server = p.level().getServer();
 		Offer offer = offers(p).stream().filter(o -> o.key().equals(key)).findFirst().orElse(null);
 		if (offer == null) {
@@ -258,28 +261,38 @@ public final class RealEstateService {
 			p.sendSystemMessage(Component.translatable("trapani_mafia.home.already").withStyle(ChatFormatting.RED));
 			return false;
 		}
-		Mortgage.Terms terms = Mortgage.of(offer.priceCents());
-		long cost = mortgage ? terms.downCents() : buy ? offer.priceCents() : offer.rentCents();
-		String reason = mortgage ? "trapani_mafia.ledger.mortgage_down" : buy ? "trapani_mafia.ledger.home_purchase" : "trapani_mafia.ledger.rent";
-		if (!EconomyService.pay(p, cost, reason, offer.label())) {
-			p.sendSystemMessage(Component.translatable("trapani_mafia.home.no_money", Money.format(cost)).withStyle(ChatFormatting.RED));
+		if (!EconomyService.pay(p, offer.rentCents(), "trapani_mafia.ledger.rent", offer.label())) {
+			p.sendSystemMessage(Component.translatable("trapani_mafia.home.no_money", Money.format(offer.rentCents())).withStyle(ChatFormatting.RED));
 			return false;
 		}
 		long day = RoutinePlanner.day(p.level().getOverworldClockTime());
-		save(server, registry(server).with(key, new Ownership(p.getUUID().toString(), mortgage ? MORTGAGE : buy ? OWNED : RENTED, day, 0, 0,
-				mortgage ? terms.instalmentCents() : buy ? 0 : offer.rentCents(), offer.label(), offer.x(), offer.z(), mortgage ? terms.debtCents() : 0)));
-		if (mortgage) {
-			p.sendSystemMessage(Component.translatable("trapani_mafia.home.mortgaged", offer.label(), Money.format(terms.downCents()),
-					Money.format(terms.instalmentCents()), Mortgage.DAYS).withStyle(ChatFormatting.GREEN));
-			PhoneService.notify(p, Component.literal("Banca del Mediterraneo"), "banca", Component.translatable("trapani_mafia.sms.home.mortgage",
-					offer.label(), Money.format(terms.instalmentCents()), Mortgage.DAYS));
-			return true;
-		}
-		p.sendSystemMessage(Component.translatable(buy ? "trapani_mafia.home.bought" : "trapani_mafia.home.rented", offer.label(),
-				Money.format(offer.rentCents())).withStyle(ChatFormatting.GREEN));
-		PhoneService.notify(p, Component.literal("Agenzia Immobiliare Drepanon"), "agenzia",
-				Component.translatable(buy ? "trapani_mafia.sms.home.bought" : "trapani_mafia.sms.home.rented", offer.label()));
+		save(server, registry(server).with(key, new Ownership(p.getUUID().toString(), RENTED, day, 0, 0, offer.rentCents(), offer.label(), offer.x(), offer.z(), 0)));
+		p.sendSystemMessage(Component.translatable("trapani_mafia.home.rented", offer.label(), Money.format(offer.rentCents())).withStyle(ChatFormatting.GREEN));
+		PhoneService.notify(p, Component.literal("Agenzia Immobiliare Drepanon"), "agenzia", Component.translatable("trapani_mafia.sms.home.rented", offer.label()));
 		return true;
+	}
+
+	/** Whether nobody has a home yet, of those that can be had. */
+	public static boolean libera(MinecraftServer server, String key) {
+		return registry(server).get(key) == null && !riservata.test(key);
+	}
+
+	/** Whether a player has a home already, rented or bought. */
+	public static boolean haCasa(MinecraftServer server, UUID player) {
+		return home(server, player) != null;
+	}
+
+	/** Whether a home has been bought, with the bank or without. */
+	public static boolean posseduta(Ownership o) {
+		return o.kind().equals(OWNED) || o.kind().equals(MORTGAGE);
+	}
+
+	/** Writes a home down as a player's after the deed (phase 21 [CI-6]): everything has been paid but the mortgage, when there is one. The price stays with it: nobody sells it for more. */
+	public static void compra(ServerPlayer p, String key, String label, int x, int z, long price, Mortgage.Terms terms) {
+		MinecraftServer server = p.level().getServer();
+		long day = RoutinePlanner.day(p.level().getOverworldClockTime());
+		save(server, registry(server).with(key, new Ownership(p.getUUID().toString(), terms == null ? OWNED : MORTGAGE, day, 0, price, terms == null ? 0 : terms.instalmentCents(), label, x, z,
+				terms == null ? 0 : terms.debtCents())));
 	}
 
 	/** The warehouse of a key, or null when nobody rents it. */
@@ -371,7 +384,8 @@ public final class RealEstateService {
 			}
 		}
 		double dear = listino.applyAsDouble(o.x(), o.z());
-		return dear == 1 ? rent * 150 : tondo(rent * 150 * dear);
+		long worth = dear == 1 ? rent * 150 : tondo(rent * 150 * dear);
+		return o.lastTill() > 0 ? Math.min(worth, o.lastTill()) : worth; // bought at a bargain it does not sell for more
 	}
 
 	/** Takes the player to the door of their home. */

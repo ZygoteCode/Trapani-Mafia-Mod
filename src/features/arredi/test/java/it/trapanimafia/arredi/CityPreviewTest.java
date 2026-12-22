@@ -250,6 +250,13 @@ class CityPreviewTest {
 						}
 					}
 				}
+			} else if (v[0].equals("vendesi")) { // the boards of the homes for sale in the city
+				for (var f : it.trapanimafia.realestate.compra.Vendesi.fronti(city, now.day(), x0, z0, Math.max(x1 - x0, z1 - z0))) {
+					var s = it.trapanimafia.realestate.compra.Vendesi.cartello(city, f, now.day());
+					boolean raised = town.raise(s);
+					up += raised ? 1 : 0;
+					System.out.println("vendesi " + f.via() + " a " + s.x() + "," + s.z() + " verso " + f.verso() + " " + raised);
+				}
 			} else if (v[0].equals("banco")) { // the stall one has rented at the market of a town, with goods on it
 				int[] my = it.trapanimafia.world.live.Mercati.di(v[1]).mio();
 				up += town.raise(new it.trapanimafia.world.live.SetUps.SetUp("banco", my[0], my[2], 0, 24, () -> new it.trapanimafia.world.live.Pieces().add("banco_mio_pieno", my[0], my[1] + 1, my[2], my[3]).blocks())) ? 1 : 0;
