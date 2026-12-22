@@ -35,6 +35,7 @@ import it.trapanimafia.provincia.ProvinciaServer;
 import it.trapanimafia.provincia.Racconto;
 import it.trapanimafia.provincia.Rinascita;
 import it.trapanimafia.provincia.StatoProvincia;
+import it.trapanimafia.provincia.Torneo;
 import it.trapanimafia.provincia.Strade;
 import it.trapanimafia.provincia.Tratte;
 import it.trapanimafia.provincia.Turismo;
@@ -85,7 +86,7 @@ final class ProvinciaApp implements PhoneApps.App {
 	private static final String KEY = "trapani_mafia.provincia.";
 
 	private enum Pagina {
-		MAPPA, STRADE, ORARI, AGENDA, RACCOLTI, GIORNALI, CONSORZIO, COMUNI
+		MAPPA, STRADE, ORARI, AGENDA, RACCOLTI, TORNEO, GIORNALI, CONSORZIO, COMUNI
 	}
 
 	/** Something one can touch: its box in the content, and what it does. */
@@ -208,6 +209,7 @@ final class ProvinciaApp implements PhoneApps.App {
 			case ORARI -> hours(g, font, x, y, w, s);
 			case AGENDA -> agenda(g, font, x, y, w, s);
 			case RACCOLTI -> harvests(g, font, x, y, w, s);
+			case TORNEO -> league(g, font, x, y, w, s);
 			case GIORNALI -> papers(g, font, x, y, w, s);
 			case CONSORZIO -> assembly(g, font, x, y, w, s);
 			case COMUNI -> list(g, font, x, y, w, s);
@@ -450,6 +452,89 @@ final class ProvinciaApp implements PhoneApps.App {
 		g.fill(x, y + 10, x + w, y + 12, 0xFFD6DCE2);
 		g.fill(x, y + 10, x + (int) (w * Math.min(1, much)), y + 12, 0xFFB98A5A);
 		return y + 15;
+	}
+
+	private double hour() {
+		var level = Minecraft.getInstance().level;
+		return level == null ? 0 : CityCalendar.hour(level.getOverworldClockTime());
+	}
+
+	/** The tournament of the towns: the round that is next or on, the four tables, who won it last. */
+	private int league(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s) {
+		String key = "trapani_mafia.torneo.app.";
+		long season = Torneo.stagione(s.giorno);
+		int done = Torneo.giocati(s.giorno, hour()), next = Torneo.prossimo(s.giorno, hour());
+		y = wrap(g, font, Component.translatable(key + "titolo").withStyle(ChatFormatting.BOLD), x, y, w, HEAD);
+		y = wrap(g, font, Component.translatable(key + "intro"), x, y, w, GREY) + 2;
+		if (season > 0 && next == 0 || season > 0 && done < 7) {
+			y = wrap(g, font, Component.translatable(key + "campione", Torneo.squadra(Torneo.vince(Torneo.turno(season - 1, 6).getFirst()))), x, y, w, GOLD) + 2;
+		} else if (done == 7) {
+			y = wrap(g, font, Component.translatable(key + "vinto", Torneo.squadra(Torneo.vince(Torneo.turno(season, 6).getFirst()))).withStyle(ChatFormatting.BOLD), x, y, w, GOLD) + 2;
+		}
+		for (int t = Math.max(0, done - 1); t < Math.min(7, done + 1); t++) { // the last one played and the next
+			boolean past = t < done;
+			if (t >= 5 && Torneo.giocati(s.giorno, hour()) < t) {
+				break; // who plays is not known yet
+			}
+			long in = Torneo.quando(season, t) - s.giorno;
+			Component when = in == 0 ? Component.translatable(key + "oggi") : in > 0 ? Component.translatable(key + "tra", in) : Component.translatable(key + "fa", -in);
+			y = wrap(g, font, Component.translatable(key + (t == 6 ? "finale" : t == 5 ? "semifinali" : "giornata"), t + 1).append(" · ").append(when).withStyle(ChatFormatting.BOLD), x, y + 2, w, INK);
+			for (Torneo.Gara m : Torneo.turno(season, t)) {
+				int[] now = m.punteggio(hour());
+				boolean live = in == 0 && hour() >= Torneo.INIZIO && !past;
+				Component score = past ? Component.literal(m.golCasa() + " - " + m.golOspiti()) : live ? Component.literal(now[0] + " - " + now[1]) : Component.literal("-");
+				int from = y;
+				g.text(font, Component.literal(font.plainSubstrByWidth(Torneo.squadra(m.casa()), w / 2 - 20)), x, y, m.derby() ? HEAD : INK, false);
+				g.text(font, score, x + w / 2 - font.width(score) / 2, y, live ? GOOD : SOFT, false);
+				String other = font.plainSubstrByWidth(Torneo.squadra(m.ospiti()), w / 2 - 20);
+				g.text(font, Component.literal(other), x + w - font.width(other), y, m.derby() ? HEAD : INK, false);
+				y += 10;
+				touch(x, from, x + w, y, () -> show(m.casa()));
+			}
+		}
+		for (int group = 0; group < 4; group++) {
+			y = wrap(g, font, Component.translatable(key + "girone", String.valueOf((char) ('A' + group))).withStyle(ChatFormatting.BOLD), x, y + 4, w, HEAD);
+			int place = 1;
+			for (Torneo.Riga r : Torneo.classifica(season, group, Math.min(5, done))) {
+				int from = y;
+				g.text(font, Component.literal(place++ + "."), x, y, GREY, false);
+				g.text(font, Component.literal(Torneo.squadra(r.comune())), x + 14, y, place == 2 && done >= 5 ? GOOD : INK, false);
+				Component points = Component.literal(r.punti() + "  (" + r.fatti() + ":" + r.subiti() + ")");
+				g.text(font, points, x + w - font.width(points), y, SOFT, false);
+				y += 10;
+				touch(x, from, x + w, y, () -> show(r.comune()));
+			}
+		}
+		return y + 2;
+	}
+
+	/** The team of a comune: its place, the next match. */
+	private int team(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s, Comuni.Profilo c) {
+		int group = Torneo.girone(c.id());
+		if (group < 0) {
+			return y;
+		}
+		String key = "trapani_mafia.torneo.app.";
+		long season = Torneo.stagione(s.giorno);
+		int done = Torneo.giocati(s.giorno, hour()), place = 1;
+		for (Torneo.Riga r : Torneo.classifica(season, group, Math.min(5, done))) {
+			if (r.comune().equals(c.id())) {
+				break;
+			}
+			place++;
+		}
+		int from = y;
+		y = wrap(g, font, Component.translatable(key + "squadra", Torneo.squadra(c.id()), place, String.valueOf((char) ('A' + group))), x, y, w, INK);
+		for (int t = done; t < 5; t++) {
+			Torneo.Gara m = Torneo.turno(season, t).stream().filter(q -> q.gioca(c.id())).findFirst().orElse(null);
+			if (m != null) {
+				long in = Torneo.quando(season, t) - s.giorno;
+				y = wrap(g, font, Component.translatable(key + (m.casa().equals(c.id()) ? "in_casa" : "fuori"), Torneo.squadra(m.casa().equals(c.id()) ? m.ospiti() : m.casa()), in == 0 ? Component.translatable(key + "oggi") : Component.translatable(key + "tra", in)), x, y, w, m.derby() ? HEAD : SOFT);
+				break;
+			}
+		}
+		touch(x, from, x + w, y, () -> page = Pagina.TORNEO);
+		return y + 2;
 	}
 
 	/** The calendar of what the province makes: a row of twelve months for each thing, how the year goes, what a kilo is worth; then the wineries and the mills. */
@@ -1165,6 +1250,7 @@ final class ProvinciaApp implements PhoneApps.App {
 		y = trades(g, font, x, y, w, s, c);
 		y = market(g, font, x, y, w, s, c);
 		y = trawlers(g, font, x, y, w, s, c);
+		y = team(g, font, x, y, w, s, c);
 		y = crowd(g, font, x, y, w, s, c);
 		y = school(g, font, x, y, w, c);
 		y = errands(g, font, x, y, w, s, c);

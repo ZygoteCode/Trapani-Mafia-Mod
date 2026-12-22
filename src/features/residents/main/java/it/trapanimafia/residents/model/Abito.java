@@ -50,6 +50,8 @@ public enum Abito {
 	ZU_AL_FRESCO("divisa_zu_al_fresco", "", ""),
 	VESTAGLIA("divisa_vestaglia", "", "", Parte.GONNA),
 	SCOLARO("divisa_scolaro", "", "sotto scarpe", Parte.GONNA),
+	CALCIATORE_CASA("divisa_calciatore_casa", "", ""),
+	CALCIATORE_OSPITI("divisa_calciatore_ospiti", "", ""),
 	TURISTA("divisa_turista", "", "sopra sotto scarpe extra"),
 	MARE_UOMO("divisa_mare_uomo", "", ""),
 	MARE_DONNA("divisa_mare_donna", "", "", Parte.GONNA),

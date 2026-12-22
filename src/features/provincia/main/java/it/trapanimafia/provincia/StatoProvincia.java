@@ -148,6 +148,12 @@ public final class StatoProvincia {
 		if (it.trapanimafia.world.live.Flotta.fermo(day) != it.trapanimafia.world.live.Flotta.fermo(day - 1)) {
 			fatto(day, "mazara_del_vallo", it.trapanimafia.world.live.Flotta.fermo(day) ? "raccolto_fermo" : "raccolto_fermo_fine");
 		}
+		int played = Torneo.turno(day - 1); // the matches of yesterday that are talked about: the derbies, and who goes on
+		for (Torneo.Gara g : played < 0 ? List.<Torneo.Gara>of() : Torneo.turno(Torneo.stagione(day - 1), played)) {
+			if (played >= 5 || g.derby()) {
+				fatto(day, g.casa(), played == 6 ? "sport_finale" : played == 5 ? "sport_semifinale" : "sport_derby", Torneo.squadra(g.casa()), Torneo.squadra(g.ospiti()), String.valueOf(g.golCasa()), String.valueOf(g.golOspiti()), Torneo.squadra(Torneo.vince(g)));
+			}
+		}
 		for (Filiera f : Filiera.tutte()) { // the harvests that begin and end, said by the comune that has the most of it
 			if (f.raccolta()[1] - f.raccolta()[0] < 11 && f.raccoglie(day) != f.raccoglie(day - 1)) {
 				String first = f.comuni().entrySet().stream().max(Map.Entry.comparingByValue()).orElseThrow().getKey();

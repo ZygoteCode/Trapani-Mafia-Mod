@@ -38,6 +38,10 @@ public final class Agenda {
 				if (c.id().equals("mazara_del_vallo") && day - from < 4 && it.trapanimafia.world.live.Flotta.rientro(day) >= 0) {
 					out.add(new Voce(day, c.id(), "rientro", List.of()));
 				}
+				Torneo.Gara match = day - from < 5 ? Torneo.oggi(c.id(), day) : null;
+				if (match != null && match.casa().equals(c.id()) && (match.turno() > 4 || match.derby() || day - from < 2)) {
+					out.add(new Voce(day, c.id(), match.turno() == 6 ? "finale" : match.derby() ? "derby" : "partita", List.of(Torneo.squadra(match.casa()), Torneo.squadra(match.ospiti()))));
+				}
 				if (day - from < 3 && Sedute.oggi(c, day)) { // six towns every Thursday: only those that are near
 					out.add(new Voce(day, c.id(), "seduta", List.of()));
 				}

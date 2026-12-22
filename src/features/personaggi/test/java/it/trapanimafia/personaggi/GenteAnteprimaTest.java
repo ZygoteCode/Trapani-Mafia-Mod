@@ -174,6 +174,32 @@ class GenteAnteprimaTest {
 				}
 			}
 		}
+		// two teams on the pitch of a town, the ball at so much along and across: TRAPANI_PARTITA="marsala,6,-3"
+		String match = System.getenv("TRAPANI_PARTITA");
+		if (match != null && !match.isBlank()) {
+			String[] v = match.split(",");
+			int[] middle = it.trapanimafia.provincia.Piazze.centro(v[0]);
+			var pitch = it.trapanimafia.provincia.Partita.campo(v[0], it.trapanimafia.world.CityRepository.at(middle[0], middle[1]));
+			if (pitch.x() >= x0 && pitch.x() < x1 && pitch.z() >= z0 && pitch.z() < z1) {
+				List<Resident> eleven = all.stream().flatMap(g -> g.census().residents().stream()).filter(r -> r.identity().age() >= 17 && r.identity().age() <= 38).sorted(java.util.Comparator.comparingLong(r -> Math.floorMod(r.id().getLeastSignificantBits() * 17, 1_000_003L))).limit(12).toList();
+				double bx = Double.parseDouble(v[1]), bz = Double.parseDouble(v[2]);
+				double[][] places = {{-0.95, 0}, {-0.55, -0.5}, {-0.55, 0.5}, {-0.1, -0.6}, {-0.1, 0.6}, {0.45, 0}};
+				for (int k = 0; k < eleven.size(); k++) {
+					Resident r = eleven.get(k);
+					int way = k % 2 == 0 ? 1 : -1, n = k / 2;
+					double pull = n == 0 ? 0 : n == 5 || n == 3 ? 0.65 : 0.35, along = places[n][0] * pitch.half() * way, across = places[n][1] * pitch.wide() * way;
+					along += (bx - along) * pull + (n == 0 ? 0 : way * -0.8);
+					across += (bz - across) * pull;
+					int[] zero = pitch.at(0, 0), one = pitch.at(1, 0), side = pitch.at(0, 1);
+					Map<String, Object> o = person(r, "PASSEGGIATA", new int[] {0, 0}, Aspetto.of(Vestire.look(r, k % 2 == 0 ? it.trapanimafia.residents.model.Abito.CALCIATORE_CASA : it.trapanimafia.residents.model.Abito.CALCIATORE_OSPITI, day)), null, null, null, null);
+					o.put("x", zero[0] + 0.5 + (one[0] - zero[0]) * along + (side[0] - zero[0]) * across);
+					o.put("z", zero[1] + 0.5 + (one[1] - zero[1]) * along + (side[1] - zero[1]) * across);
+					double tx = (one[0] - zero[0]) * (bx - along) + (side[0] - zero[0]) * (bz - across), tz = (one[1] - zero[1]) * (bx - along) + (side[1] - zero[1]) * (bz - across);
+					o.put("fisso", Math.toDegrees(Math.atan2(-tx, tz)));
+					out.add(o);
+				}
+			}
+		}
 		// some people one wants to see standing somewhere, by age and by what they do: TRAPANI_GRUPPO="x,z,yaw,from,to,how many,SCHOOL;..."
 		String groups = System.getenv("TRAPANI_GRUPPO");
 		for (String one : groups == null || groups.isBlank() ? new String[0] : groups.split(";")) {

@@ -24,10 +24,10 @@ public enum Testate {
 	/** How many comments a paper has for each matter, headlines for a day without news, answers of the citizens for each matter. */
 	static final int COMMENTI = 2, VUOTI = 3, RISPOSTE = 4;
 	/** What news is about: the comments and the answers go by these. */
-	static final List<String> MATERIE = List.of("strade", "politica", "servizi", "opere", "isole", "meteo", "fuoco", "gente", "turismo", "terra");
-	private static final List<String> IMPORTANTI = List.of("milo_aperta", "eletto", "rieletto", "isola_scaffali", "ballottaggio", "consorzio_eletto", "opera_inaugurata", "isola_senza_pane", "isola_pane_volontario", "incendio_spento", "incendio", "turismo_pieno", "strada_chiusa", "raccolto_comincia", "turismo_misure", "turismo_navetta", "turismo_chiuso", "turismo_attesa", "acqua_turni", "acqua_volontario", "scuola_salva", "scuola_pluriclasse", "euro_finita", "euro_tua", "nascita", "medico_arriva", "seduta_deserta", "rifiuti_fermi", "euro_bando", "medico_pensione", "sportello_chiude",
+	static final List<String> MATERIE = List.of("strade", "politica", "servizi", "opere", "isole", "meteo", "fuoco", "gente", "turismo", "terra", "sport");
+	private static final List<String> IMPORTANTI = List.of("milo_aperta", "eletto", "rieletto", "isola_scaffali", "ballottaggio", "consorzio_eletto", "opera_inaugurata", "isola_senza_pane", "isola_pane_volontario", "incendio_spento", "incendio", "turismo_pieno", "strada_chiusa", "raccolto_comincia", "sport_finale", "turismo_misure", "turismo_navetta", "turismo_chiuso", "turismo_attesa", "acqua_turni", "acqua_volontario", "scuola_salva", "scuola_pluriclasse", "euro_finita", "euro_tua", "nascita", "medico_arriva", "seduta_deserta", "rifiuti_fermi", "euro_bando", "medico_pensione", "sportello_chiude",
 			"scuola_classe", "famiglia_torna", "opera_ferma", "campagna", "euro_presa", "famiglia_parte", "negozio_apre", "negozio_chiude", "sportello_riapre", "scuola_deroga", "euro_persa",
-			"milo_collaudo", "milo_intoppo", "seduta_no", "seduta_si", "delibera_si", "delibera_no", "delibera_senza_soldi", "strada_alternata", "strada_rinvio", "isola_rifornita", "opera_lavori", "rifiuti_ripresi", "strada_riaperta", "acqua_fine", "acqua_guasto", "acqua_riparata", "opera_gara", "turismo_fine", "raccolto_finisce", "milo_avanza");
+			"milo_collaudo", "milo_intoppo", "seduta_no", "seduta_si", "delibera_si", "delibera_no", "delibera_senza_soldi", "strada_alternata", "strada_rinvio", "isola_rifornita", "opera_lavori", "rifiuti_ripresi", "strada_riaperta", "acqua_fine", "acqua_guasto", "acqua_riparata", "opera_gara", "turismo_fine", "raccolto_finisce", "sport_semifinale", "sport_derby", "milo_avanza");
 
 	public final String nome;
 
@@ -53,7 +53,7 @@ public enum Testate {
 	}
 
 	static String materia(String fact) {
-		return fact.startsWith("turismo") ? "turismo" : fact.startsWith("raccolto") ? "terra" : fact.matches("nascita|bilancio|(famiglia|negozio|medico|sportello|scuola|euro)_.*") ? "gente" : fact.startsWith("strada") || fact.startsWith("milo") ? "strade" : fact.startsWith("isola") ? "isole" : fact.startsWith("opera") ? "opere" : fact.startsWith("incendio") ? "fuoco" : fact.startsWith("rifiuti") || fact.startsWith("acqua") ? "servizi" : "politica";
+		return fact.startsWith("turismo") ? "turismo" : fact.startsWith("raccolto") ? "terra" : fact.startsWith("sport_") ? "sport" : fact.matches("nascita|bilancio|(famiglia|negozio|medico|sportello|scuola|euro)_.*") ? "gente" : fact.startsWith("strada") || fact.startsWith("milo") ? "strade" : fact.startsWith("isola") ? "isole" : fact.startsWith("opera") ? "opere" : fact.startsWith("incendio") ? "fuoco" : fact.startsWith("rifiuti") || fact.startsWith("acqua") ? "servizi" : "politica";
 	}
 
 	public <T> Pagina<T> prima(Racconto<T> in, StatoProvincia s) {

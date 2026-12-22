@@ -35,6 +35,7 @@ public final class ProvinciaFeature implements ModInitializer {
 		BancoMercato.register();
 		Marmo.register();
 		RitornoInPorto.register();
+		Partita.register();
 		it.trapanimafia.provincia.fuoco.Fuochi.register();
 	}
 }

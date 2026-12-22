@@ -94,8 +94,13 @@ public final class Campetti {
 
 	/** The nearest pitch to a property that can take two goals, and has no house standing on it; null when there is none within reach. Pure. */
 	public static Campo campo(CityData data, CityIndex index, int x, int z) {
+		return campo(data, index, x, z, WITHIN);
+	}
+
+	/** The same, as far as one says. */
+	public static Campo campo(CityData data, CityIndex index, int x, int z, double within) {
 		Campo best = null;
-		double nearest = WITHIN;
+		double nearest = within;
 		for (Area a : data.areas()) {
 			if (a.kind() != AreaKind.PITCH) {
 				continue;

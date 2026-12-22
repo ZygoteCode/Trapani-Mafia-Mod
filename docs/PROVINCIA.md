@@ -151,6 +151,11 @@ Pacchetto `provincia/fuoco`. Gli incendi sono eventi del mondo: nessuno nel gioc
 - **Le luminarie** (`FestaPaese`): fino a undici archi sul giro, accesi dalle 17 della vigilia; nei vicoli la fila va da muro a muro, nelle strade larghe ci sono i pali e il rosone. Vicino alla chiesa la cassa armonica e quattro banchi; la calia si compra toccando il banco.
 - Campane alle 8 e prima dell'uscita, fuochi un quarto d'ora dopo il rientro.
 
+### Il torneo dei paesi [PV-28]
+- **Il calendario** (`Torneo`, puro): quattro gironi da sei, cinque giornate, semifinali e finale tra ottobre e giugno; gli stessi risultati in ogni mondo. Le squadre sono tutte inventate. È derby quando i due paesi distano meno di 9,5 km.
+- **La partita** (`Partita`): alle 15:30 sul campo della mappa più vicino al centro di chi gioca in casa, con porte e righe; sei contro sei in maglia, il pallone, il pubblico del paese, le reti annunciate a chi è lì. Chi gioca abita sempre nel paese di casa: è un limite.
+- Nell'app la pagina «Torneo» con giornate e classifiche, e la squadra in ogni comune. Derby, semifinali e finale finiscono sui giornali.
+
 ### Le corriere e i pendolari [PV-6]
 - `core/provincia/Corriere` (`comuni/corriere.json`, da `tools/gen_orari_corriere.py`): dieci linee delle «Autolinee Poiana» (inventate, C1-C10) con tappe, minuti sulla rete vera, prezzi e partenze per inverno, estate e festivi, più la S1 che sostituisce il treno. Dentro la città sono linee di `Linee` come gli autobus (`city-data/atm/corriere.json` + `./gradlew importBus`): si vedono arrivare al Terminal, stanno sui tabelloni e nell'app Partenze, scioperano, fanno ritardo.
 - Il mezzo è `VehicleType.CORRIERA` (Blockbench, `tools/gen_veicoli.py`): quattro livree, compagnia dei paesi, navetta di Birgi, gite, sostitutivi.

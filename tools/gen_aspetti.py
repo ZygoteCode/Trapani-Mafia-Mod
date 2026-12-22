@@ -346,6 +346,21 @@ def uniforms():
     buttons(l, WHITE, first=4)
     add("scolaro", l, keeps="sotto scarpe", parts=("gonna",))
 
+    # the two teams of a match between towns: broad stripes at home, the dark shirt with a band for the visitors; the shorts, the long socks, the boots
+    for side_name, kit_a, kit_b, kit_c, kit_d in (("calciatore_casa", (196, 48, 44), (242, 238, 228), (242, 240, 232), (196, 48, 44)), ("calciatore_ospiti", (38, 74, 134), (240, 200, 72), (30, 46, 84), (240, 200, 72))):
+        l = Layer("divisa_" + side_name)
+        if side_name.endswith("casa"):
+            kit = lambda side, i, j, w, h, a=kit_a, b=kit_b: dyed(a if (i // 2) % 2 == 0 else b, 1)(side, i, j, w, h)  # noqa: E731
+        else:
+            kit = lambda side, i, j, w, h, a=kit_a, b=kit_b: dyed(b if side in WALLS and j in (4, 5) else a, 1)(side, i, j, w, h)  # noqa: E731
+        l.part("body", kit)
+        sleeves(l, kit, 5)
+        l.rows("body", "front", 3, 0, ["ss"], {"s": (SKIN, 0.96)})
+        l.both("right_leg", down_to(4, dyed(kit_c, 2)))
+        l.both("right_leg", where(lambda side, i, j, w, h: side in WALLS and 7 <= j < 10, dyed(kit_d, 1)))
+        l.both("right_leg", from_row(10, dyed((34, 32, 34), 2)))
+        add(side_name, l)
+
     l = Layer("divisa_turista")
     l.rows("head", "front", 2, 4, ["  c ", "c cc"[::-1]], {"c": (226, 126, 106)})
     l.rows("jacket", "front", 2, 0, ["k", "k", "k", "k", "k"], {"k": (46, 42, 42)})

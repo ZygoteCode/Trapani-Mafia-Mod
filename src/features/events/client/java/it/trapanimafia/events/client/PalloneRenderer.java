@@ -18,10 +18,10 @@ import net.minecraft.resources.Identifier;
 /** The ball in the air or on the floor, turning on itself; in a player's hands it is drawn by his model and not here. */
 public final class PalloneRenderer extends EntityRenderer<PalloneEntity, PalloneRenderer.State> {
 	static final ModelLayerLocation LAYER = new ModelLayerLocation(TrapaniIds.id("pallone"), "main");
-	private static final Identifier SKIN = TrapaniIds.id("textures/entity/basket/pallone.png");
+	private static final Identifier SKIN = TrapaniIds.id("textures/entity/basket/pallone.png"), CALCIO = TrapaniIds.id("textures/entity/basket/pallone_calcio.png");
 
 	public static final class State extends EntityRenderState {
-		boolean free;
+		boolean free, football;
 		float spin;
 	}
 
@@ -48,6 +48,7 @@ public final class PalloneRenderer extends EntityRenderer<PalloneEntity, Pallone
 	public void extractRenderState(PalloneEntity ball, State state, float partial) {
 		super.extractRenderState(ball, state, partial);
 		state.free = ball.free();
+		state.football = ball.calcio();
 		state.spin = (ball.tickCount + partial) * 24;
 	}
 
@@ -62,7 +63,7 @@ public final class PalloneRenderer extends EntityRenderer<PalloneEntity, Pallone
 		pose.translate(0, -0.16, 0);
 		pose.scale(-1, -1, 1);
 		pose.translate(0, -1.501, 0);
-		collector.submitModel(model, state, pose, SKIN, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
+		collector.submitModel(model, state, pose, state.football ? CALCIO : SKIN, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
 		pose.popPose();
 		super.submit(state, pose, collector, camera);
 	}

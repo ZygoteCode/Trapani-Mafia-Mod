@@ -16,6 +16,8 @@ import net.minecraft.world.level.storage.ValueOutput;
 /** The ball of the match when it is in the air or on the floor by itself; when a player holds it, it is in his hands (his model) and this one is not drawn. */
 public final class PalloneEntity extends Entity {
 	private static final EntityDataAccessor<Boolean> FREE = SynchedEntityData.defineId(PalloneEntity.class, EntityDataSerializers.BOOLEAN);
+	/** Whether it is a football, that rolls, and not the ball of the basket. */
+	private static final EntityDataAccessor<Boolean> CALCIO = SynchedEntityData.defineId(PalloneEntity.class, EntityDataSerializers.BOOLEAN);
 
 	private int kept;
 
@@ -28,11 +30,20 @@ public final class PalloneEntity extends Entity {
 	@Override
 	protected void defineSynchedData(SynchedEntityData.Builder builder) {
 		builder.define(FREE, false);
+		builder.define(CALCIO, false);
 	}
 
 	@Override
 	protected InterpolationHandler createInterpolationHandler() {
 		return LinearInterpolationHandler.create(this, 2);
+	}
+
+	public boolean calcio() {
+		return entityData.get(CALCIO);
+	}
+
+	public void calcio(boolean football) {
+		entityData.set(CALCIO, football);
 	}
 
 	public boolean free() {

@@ -266,6 +266,12 @@ class CityPreviewTest {
 				for (double w = 0; w < way.length(); w += 20) {
 					System.out.printf(java.util.Locale.ROOT, "giro %.0f: %.1f,%.1f verso %.0f%n", w, way.point(w, 0)[0], way.point(w, 0)[1], way.yaw(w));
 				}
+			} else if (v[0].equals("partita")) { // the goals and the lines of the pitch of a town
+				var pitch = it.trapanimafia.provincia.Partita.campo(v[1], city);
+				for (var s : it.trapanimafia.provincia.Partita.allestimenti(v[1], pitch)) {
+					up += town.raise(s) ? 1 : 0;
+				}
+				System.out.println("partita: " + pitch);
 			} else if (v[0].equals("asta")) { // the crates of the fish auction
 				var crates = it.trapanimafia.events.pesce.Banchine.cassette(v[1], now.day());
 				System.out.println("asta " + v[1] + ": " + (crates == null ? "oggi no" : town.raise(crates)));

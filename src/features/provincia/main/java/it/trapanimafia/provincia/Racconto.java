@@ -114,6 +114,7 @@ public final class Racconto<T> {
 			case "negozio_chiude", "negozio_apre" -> in.say(key, town, in.say("trapani_mafia.demografia.bottega." + d.get(0)));
 			case "medico_pensione", "scuola_pluriclasse", "scuola_classe", "scuola_deroga", "scuola_salva", "euro_bando", "turismo_pieno" -> in.say(key, town, d.get(0));
 			case "raccolto_comincia", "raccolto_finisce" -> in.say(key, town, in.say("trapani_mafia.opifici.cosa." + d.get(0)), in.say("trapani_mafia.opifici.anno." + d.get(1)));
+			case "sport_derby", "sport_semifinale", "sport_finale" -> in.say(key, d.get(0), d.get(2), d.get(3), d.get(1), d.get(4));
 			case "euro_tua" -> in.say(key, town, d.get(0));
 			case "euro_presa", "euro_finita" -> in.say(key, town, in.say("trapani_mafia.rinascita.chi." + d.get(0)));
 			case "bilancio" -> in.say(key + (d.get(3).equals("1") ? "_su" : ""), migliaia(d.get(0)), migliaia(d.get(1)), migliaia(d.get(2)));
