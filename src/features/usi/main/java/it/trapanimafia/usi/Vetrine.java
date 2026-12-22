@@ -10,7 +10,7 @@ import it.trapanimafia.economy.EconomyFeature;
 import it.trapanimafia.economy.shop.ShopCatalog;
 import it.trapanimafia.economy.shop.ShopStock;
 import it.trapanimafia.residents.sim.RoutinePlanner;
-import it.trapanimafia.world.CityRepository;
+import it.trapanimafia.world.guide.Luoghi;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.city.CityEnums.PoiKind;
 import it.trapanimafia.world.city.CityFeatures.Poi;
@@ -38,7 +38,6 @@ final class Vetrine {
 	private static final int SIGHT = 96, PATIENCE = 24;
 	/** How far the shop one writes for may be, in blocks. */
 	private static final double OWN = 24;
-	private static Map<Long, Poi> shops;
 	private static final Map<UUID, long[]> ASKED = new HashMap<>();
 
 	private Vetrine() {
@@ -60,7 +59,7 @@ final class Vetrine {
 			}
 		});
 		TrapaniEvents.PURCHASE_MADE.register((player, ref, cents) -> {
-			Poi shop = shop(ref);
+			Poi shop = shop(ref, player);
 			if (shop == null) {
 				return;
 			}
@@ -90,14 +89,11 @@ final class Vetrine {
 		MinecraftServer server = p.level().getServer();
 		Poi own = null;
 		double best = OWN;
-		shop(0);
-		if (shops != null) {
-			for (Poi poi : shops.values()) {
-				double far = Math.hypot(p.getX() - poi.blockX(), p.getZ() - poi.blockZ());
-				if (far < best && RealEstateService.ownsShop(server, p.getUUID(), poi.osmRef())) {
-					own = poi;
-					best = far;
-				}
+		for (Poi poi : Luoghi.vicini(p.getX(), p.getZ(), OWN, ShopCatalog::sells)) {
+			double far = Math.hypot(p.getX() - poi.blockX(), p.getZ() - poi.blockZ());
+			if (far < best && RealEstateService.ownsShop(server, p.getUUID(), poi.osmRef())) {
+				own = poi;
+				best = far;
 			}
 		}
 		if (own == null) {
@@ -124,26 +120,18 @@ final class Vetrine {
 	}
 
 	static void clear() {
-		shops = null;
 		ASKED.clear();
 	}
 
-	private static Poi shop(long ref) {
-		CityRepository.Loaded city = CityRepository.get();
-		if (shops == null && city != null) {
-			shops = new HashMap<>();
-			for (Poi poi : city.data().pois()) {
-				if (ShopCatalog.sells(poi.kind())) {
-					shops.put(poi.osmRef(), poi);
-				}
-			}
-		}
-		return shops == null ? null : shops.get(ref);
+	/** The shop with a number near a player, in the city or in a town of the province. */
+	private static Poi shop(long ref, ServerPlayer p) {
+		Poi poi = Luoghi.di(ref, p.getBlockX(), p.getBlockZ());
+		return poi != null && ShopCatalog.sells(poi.kind()) ? poi : null;
 	}
 
 	/** Tells somebody near enough what a shop has. */
 	private static void tell(ServerPlayer p, long ref) {
-		Poi shop = shop(ref);
+		Poi shop = shop(ref, p);
 		if (shop == null || p.level() != TrapaniWorld.level(p.level().getServer()) || Math.hypot(p.getX() - shop.blockX(), p.getZ() - shop.blockZ()) > SIGHT) {
 			return;
 		}

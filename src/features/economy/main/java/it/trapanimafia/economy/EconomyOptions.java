@@ -12,7 +12,7 @@ import it.trapanimafia.residents.entity.CittadinoEntity;
 import it.trapanimafia.residents.model.Activity;
 import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.residents.sim.RoutinePlanner;
-import it.trapanimafia.world.CityRepository;
+import it.trapanimafia.world.guide.Luoghi;
 import it.trapanimafia.world.city.CityFeatures.Poi;
 import it.trapanimafia.world.live.Fair;
 import it.trapanimafia.world.live.Marineria;
@@ -36,19 +36,10 @@ final class EconomyOptions implements DialogueOptions.Provider {
 	private static final Map<UUID, int[]> CONTEST = new HashMap<>();
 	/** player -> npc entity id of the shop counter they are browsing */
 	private final Map<UUID, Integer> browsing = new HashMap<>();
-	private Map<Long, Poi> poiByRef;
 
-	private Poi workplace(Resident r) {
-		if (poiByRef == null) {
-			poiByRef = new HashMap<>();
-			CityRepository.Loaded city = CityRepository.get();
-			if (city != null) {
-				for (Poi p : city.data().pois()) {
-					poiByRef.put(p.osmRef(), p);
-				}
-			}
-		}
-		return poiByRef.get(r.work().poiRef());
+	/** The place of the map somebody works in: of the city, or of a town of the province. */
+	private static Poi workplace(Resident r) {
+		return Luoghi.di(r.work().poiRef(), r.work().x(), r.work().z());
 	}
 
 	/** Where one buys from somebody: a shop of the map, or a stall; its own till and its own goods. */

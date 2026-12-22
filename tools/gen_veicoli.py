@@ -4,7 +4,8 @@ The vehicles of Trapani, made through the Blockbench MCP as tools/entita_bb.py s
 loudspeaker and the umbrella of the street vendor) and the city bus. Generic, without brands; the windows are of real glass, with the people, the seats and the
 dashboard behind them, so one can also sit inside and look out.
 
-    python -P -E tools/gen_veicoli.py [out.png]     projects (art/blockbench/veicoli), VeicoliMesh.java, the textures of the four colours and of the lights
+    python -P -E tools/gen_veicoli.py [out.png [name...]]     projects (art/blockbench/veicoli), VeicoliMesh.java, the textures of the four colours and of the lights; with some
+                                                              names only those are made again, the others keep the shape they were exported with
 
 Sixteen pixels to the block, the front towards -z, the right side at +x, the ground at 0. The seats are those of VehicleType: the eyes of who sits there are
 at 1.02 blocks over them, which is what decides how high the windows are.
@@ -36,7 +37,8 @@ COLOURS = {
     "autobus": ["#ECECE8", "#E88028", "#468C50", "#285096"],
     # the coach: «Autolinee Poiana» (invented) first, then the shuttle of Birgi, the trips, the coaches that stand in for the trains (phase 20 [PV-6, PV-8])
     "corriera": ["#2F6B4F", "#2F5C9A", "#A8342C", "#C08A2E"],
-    "minibus": ["#3E9A5A", "#2F7FB8", "#E3A63C", "#C8503C"],
+    # the small bus: the "pollicino" of the old town, then in the towns (phase 20 [PV-16, PV-18, PV-29]) the counter of the bank, the school bus, the shuttle of the car parks
+    "minibus": ["#3E9A5A", "#2F6FB0", "#F2B619", "#C8463A"],
     # the bike of the sharing «Bici di Mare» (phase 19 [UL-25]) first, then three bikes of the town
     "bici": ["#1E8C8C", "#B8342C", "#2E3A58", "#E8E0C8"],
     # the electric scooter for hire of «Monopattini Zefiro» (phase 19 [UL-25]) first, then three of the town
@@ -1289,8 +1291,10 @@ def fuoristrada(colour, k):
 # ---------------------------------------------------------------- the small electric bus of the old town
 
 def minibus(colour, k):
-    """The "pollicino": five metres and a quarter, one door in the middle of the right side, glass all round, a wave of colour along the flanks."""
+    """The "pollicino": five metres and a quarter, one door in the middle of the right side, glass all round, a wave of colour along the flanks. The other liveries have their
+    trade on a board along the edges of the roof; the school bus is yellow up to the windows, with a black stripe."""
     f = Figure(2205, 512, 512, 0.014)
+    trade = (None, "BANCA", "SCUOLABUS", "NAVETTA")[k]
     c = hexc(colour)
     white, light, black = (238, 239, 236), mix(c, (255, 255, 255), 0.42), (24, 24, 26)
     paint = metal(white)
@@ -1340,6 +1344,8 @@ def minibus(colour, k):
                 return black  # the number of the line: the game writes it
             if y < 5.2:
                 return (74, 78, 80)
+            if k == 2:
+                return (30, 30, 32) if 10.2 < y < 11.6 else shade(c, 0.94 if y < 7 else 1.02) if y < low - 1 else (52, 55, 60) if y < top + 1 and z < 40.4 else c
             edge_of = wave(z)
             if y < edge_of:
                 return shade(c, 0.94 if y < 7 else 1.0)
@@ -1360,6 +1366,16 @@ def minibus(colour, k):
     f.box("hull", "tetto", (-16, 38, -38), (32, 1, 80), lambda side, i, j, w, h: (218, 219, 214) if side == "down" else shade(white, 1.04 if side == "up" else 0.97))
     f.box("hull", "tetto_alto", (-14, 39, -35), (28, 1, 74), lambda side, i, j, w, h: shade(white, 1.07 if side == "up" and i % 9 else 0.95))
     f.box("hull", "batterie", (-10, 40, 4), (20, 3, 28), lambda side, i, j, w, h: shade((206, 210, 208), 0.82 if side == "up" and j % 5 == 0 else 1.0) if side in ("up", "down") or not 5 < i < 12 or j != 1 else c)
+    # the board of the trade along the two edges of the roof, clear on the "pollicino"
+    def board(side, i, j, w, h):
+        if not trade or side in ("up", "down", "front", "back"):
+            return shade(c, 1.05) if trade else None
+        ground, ink = (c, (26, 26, 28)) if k == 2 else (c, (250, 248, 240))
+        if j in (0, h - 1) or i in (0, w - 1):
+            return shade(ground, 0.8)
+        return lettering(trade, ink, (w - 4 * len(trade) + 1) // 2, 1, lambda *a: ground, mirrored=side == "left")(side, i, j, w, h)
+    for name, x in (("destra", 14.2), ("sinistra", -15.2)):
+        f.box("hull", "tabella_" + name, (x, 39.4, -25), (1, 7, 40), board)
     f.box("hull", "presa_aria", (-7, 40, -20), (14, 2, 12), lambda side, i, j, w, h: shade((196, 200, 198), 0.75 if side == "front" and i % 2 else 1.0))
 
     # the face: a low nose with round lamps, and over it the windscreen, that leans
@@ -1464,6 +1480,9 @@ if __name__ == "__main__":
     try:
         bodies = []
         for name, make in MADE.items():
+            if len(sys.argv) > 2 and name not in sys.argv[2:]:
+                bodies.append(entita_bb.geometry(name, entita_bb.exported(name.capitalize() + "Model")))
+                continue
             figures = [make(colour, k) for k, colour in enumerate(COLOURS[name])]
             for k, f in enumerate(figures):
                 f.skin.img.save(os.path.join(OUT, "%s_%d.png" % (name, k)))

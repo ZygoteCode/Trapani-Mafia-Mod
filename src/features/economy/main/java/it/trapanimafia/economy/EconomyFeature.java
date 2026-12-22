@@ -10,9 +10,7 @@ import it.trapanimafia.dialogue.Spoken;
 import it.trapanimafia.economy.shop.ShopStock;
 import it.trapanimafia.residents.entity.CittadinoEntity;
 import it.trapanimafia.residents.model.Resident;
-import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.city.CityEnums.PoiKind;
-import it.trapanimafia.world.city.CityFeatures.Poi;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
@@ -123,17 +121,7 @@ public final class EconomyFeature implements ModInitializer {
 	private static int atm(CommandContext<CommandSourceStack> c, boolean deposit) throws CommandSyntaxException {
 		ServerPlayer p = c.getSource().getPlayerOrException();
 		long cents = IntegerArgument.getInteger(c, "euro") * 100L;
-		CityRepository.Loaded city = CityRepository.get();
-		boolean near = false;
-		if (city != null) {
-			for (int idx : city.index().pois(p.getBlockX() - 12, p.getBlockZ() - 12, p.getBlockX() + 12, p.getBlockZ() + 12)) {
-				Poi poi = city.data().pois().get(idx);
-				if (poi.kind() == PoiKind.ATM || poi.kind() == PoiKind.BANK || poi.kind() == PoiKind.POST_OFFICE) {
-					near = true;
-					break;
-				}
-			}
-		}
+		boolean near = !it.trapanimafia.world.guide.Luoghi.vicini(p.getX(), p.getZ(), 17, k -> k == PoiKind.ATM || k == PoiKind.BANK || k == PoiKind.POST_OFFICE).isEmpty();
 		if (!near) {
 			c.getSource().sendFailure(Component.translatable("trapani_mafia.economy.no_atm"));
 			return 0;

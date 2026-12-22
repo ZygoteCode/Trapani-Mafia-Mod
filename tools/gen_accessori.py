@@ -655,6 +655,72 @@ def secchio_calcinacci():
     return t
 
 
+@thing
+def sacchetto_farmacia():
+    """The small paper bag of the chemist (phase 20 [PV-30]): white, a green cross on both faces, the top folded twice and stapled."""
+    t = Thing("sacchetto_farmacia", 2202, 64)
+    paper, green = hexc("#F4F2EA"), hexc("#2E9A5B")
+
+    def face(side, i, j, w, h):
+        if side in ("front", "back"):
+            x, y = i - (w - 1) / 2, j - 3.6
+            if abs(x) < 0.9 and abs(y) < 2.3 or abs(y) < 0.9 and abs(x) < 2.3:
+                return green
+        return shade(paper, 1.0 - 0.05 * ((i * 3 + j * 7) % 5 == 0) - (0.1 if side in ("left", "right") else 0) - (0.08 if j == h - 1 else 0))
+    t.box("sacchetto", (4.6, 0, 5.2), (6.8, 8, 3.6), face)
+    t.box("piega", (4.6, 8, 5.9), (6.8, 1.6, 1.4), lambda side, i, j, w, h: shade(paper, 0.9 if j == 1 else 1.04))
+    t.box("punto", (7.3, 8.5, 5.8), (1.4, 0.4, 0.2), plain("#A9AFB5"))
+    t.box("ricetta", (6, 5.2, 8.7), (4, 5, 0.3), lambda side, i, j, w, h: shade(hexc("#E8D9DC"), 0.72 if side in ("front", "back") and j % 2 and 0 < i < w - 1 else 1.0), turn=(6, 0, -8, (8, 6, 8.8)))
+    return t
+
+
+@thing
+def borsa_spesa():
+    """The shopping of an old lady (phase 20 [PV-30]): a string bag of green net with bread, tomatoes and a head of celery that sticks out."""
+    t = Thing("borsa_spesa", 2203, 64)
+    net, dark = hexc("#4E8A4A"), hexc("#3A6A38")
+
+    def mesh(side, i, j, w, h):
+        if side == "up":
+            return None
+        return dark if (i + j) % 3 == 0 else net if (i - j) % 3 == 0 else None
+    t.box("rete", (3.6, 0.4, 4.4), (8.8, 7.6, 6), mesh)
+    t.box("pane", (4.4, 1, 5), (7, 2.8, 4.4), lambda side, i, j, w, h: shade(hexc("#C98B4A"), 1.1 if side == "up" and i % 3 == 0 else 0.95))
+    for k, (x, z) in enumerate(((4.4, 5), (7, 6.4), (9.4, 5.2))):
+        t.box("pomodoro_%d" % k, (x, 3.8, z), (2.3, 2.2, 2.3), plain("#C8352B"))
+    t.box("sedano", (6.2, 4.6, 7), (1.8, 8.6, 1.8), lambda side, i, j, w, h: shade(hexc("#9CC46A" if j > 3 else "#4E8F3E"), 1.0 - 0.06 * (i % 2)), turn=(-6, 0, 10, (7, 5, 8)))
+    t.box("sedano_2", (8, 4.8, 6.6), (1.4, 7, 1.4), lambda side, i, j, w, h: shade(hexc("#A8CC78" if j > 2 else "#5A9A48"), 1.0), turn=(7, 0, -12, (8.6, 5, 7.2)))
+    for n, z in (("davanti", 4.4), ("dietro", 9.8)):
+        t.box("manico_%s_a" % n, (5, 8, z), (0.6, 4.4, 0.6), plain("#3A6A38"))
+        t.box("manico_%s_b" % n, (10.4, 8, z), (0.6, 4.4, 0.6), plain("#3A6A38"))
+        t.box("manico_%s" % n, (5, 12.2, z), (6, 0.7, 0.6), plain("#3A6A38"))
+        t.box("orlo_%s" % n, (3.5, 7.5, 4.3 if n == "davanti" else 9.9), (9, 0.6, 0.6), plain("#3A6A38"))
+    for n, x in (("destro", 3.5), ("sinistro", 11.9)):
+        t.box("orlo_%s" % n, (x, 7.5, 4.9), (0.6, 0.6, 5), plain("#3A6A38"))
+    return t
+
+
+@thing
+def cassetta_pane():
+    """The crate of bread that goes to the island with the boat (phase 20 [PV-36]): slats of poplar and eight loaves with sesame, carried with both hands."""
+    t = Thing("cassetta_pane", 2204, 64)
+    slat = grain("#C9A871", "#A98650", "i")
+    t.box("fondo", (1.6, 0, 2.6), (12.8, 0.8, 9.8), slat)
+    for k, y in enumerate((1.2, 3.6)):
+        t.box("davanti_%d" % k, (1.6, y, 2.4), (12.8, 1.8, 0.6), slat)
+        t.box("dietro_%d" % k, (1.6, y, 12), (12.8, 1.8, 0.6), slat)
+        t.box("destra_%d" % k, (1.2, y, 2.6), (0.6, 1.8, 9.8), slat)
+        t.box("sinistra_%d" % k, (14.2, y, 2.6), (0.6, 1.8, 9.8), slat)
+    crust, seed = hexc("#C07F3C"), hexc("#F0DDAE")
+
+    def loaf(side, i, j, w, h):
+        return seed if side == "up" and (i * 5 + j * 3) % 7 == 0 else shade(crust, 1.12 if side == "up" else 0.86 if side == "down" else 0.98)
+    for k in range(4):
+        for r in range(2):
+            t.box("pane_%d%d" % (k, r), (2.2 + k * 3, 3.4 + 0.25 * ((k + r) % 2), 3.2 + r * 4.5), (2.7, 3, 4.1), loaf, turn=(0, (-1) ** (k + r) * 4, 0, (3.5 + k * 3, 4, 5 + r * 4.5)))
+    return t
+
+
 def umbrella(name, seed, cloth, trim):
     """An umbrella open over the head: the crook of the handle in the hand, the shaft, the canopy in three steps with its ribs, darker underneath."""
     t = Thing(name, seed, 128)
@@ -1087,7 +1153,7 @@ DISPLAY = {
     "bacchetta": display(((0, 0, 0), (0, 3, 1), 0.6)),
     # held between both hands before the chest, as the tray of sweets is (Gesto.PORTA)
     "scatola_trasloco": display(((24, 0, 0), (-4.8, 3.0, 2.0), 0.66)),
-    "tanica": display(hanging(10.6, 0.62)), "secchio_calcinacci": display(hanging(12.7, 0.62)),
+    "tanica": display(hanging(10.6, 0.62)), "sacchetto_farmacia": display(hanging(8.6, 0.6)), "borsa_spesa": display(hanging(12.4, 0.66)), "cassetta_pane": display(((24, 0, 0), (-4.8, 3.0, 2.0), 0.66)), "secchio_calcinacci": display(hanging(12.7, 0.62)),
     "borsa_postino": display(hanging(13.0, 0.62)),
     "cannistru": display(hanging(11.2, 0.62)), "crisantemi": display(((24, 0, 0), (0, 3, 1), 0.7)), "ramo_alloro": display(((14, 0, 0), (0, 3, 1), 0.72)),
     "ciaramedda": display(((60, 0, 0), (-3.6, 4.4, 2.4), 0.78)),

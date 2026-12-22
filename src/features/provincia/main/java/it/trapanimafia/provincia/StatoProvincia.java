@@ -75,6 +75,8 @@ public final class StatoProvincia {
 	public Rinascita.Dati rinascita = new Rinascita.Dati();
 	/** For how many days the shops of the islands still have goods. */
 	public TreeMap<String, Integer> scorte = new TreeMap<>();
+	/** By island: the last day its shelves were without bread. */
+	public TreeMap<String, Long> pane = new TreeMap<>();
 	/** The latest first. */
 	public List<Fatto> fatti = new ArrayList<>();
 

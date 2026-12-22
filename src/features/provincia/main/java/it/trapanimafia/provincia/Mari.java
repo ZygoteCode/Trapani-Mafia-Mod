@@ -71,6 +71,9 @@ public final class Mari {
 			boolean came = oggi(of(ISOLE.get(island)), day) == Esito.PARTE;
 			int now = came ? PIENO : Math.max(0, had - 2);
 			s.scorte.put(island, now);
+			if (now <= PIENO - 4) {
+				s.pane.put(island, day);
+			}
 			if (came && had <= PIENO - 4) {
 				s.fatto(day, island, "isola_rifornita");
 			} else if (!came && now <= PIENO - 4 && had > PIENO - 4) {

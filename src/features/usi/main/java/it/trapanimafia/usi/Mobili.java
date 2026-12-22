@@ -215,11 +215,11 @@ final class Mobili {
 		return true;
 	}
 
-	/** The lot a place is in, "-" out of the houses of the city. */
+	/** The lot a place is in, "-" out of the houses; those of the towns by the number the building has on the map, that is one in the whole province. */
 	private static String house(BlockPos at) {
-		CityRepository.Loaded city = CityRepository.get();
+		CityRepository.Loaded city = CityRepository.ready(at.getX(), at.getZ());
 		int b = city == null ? -1 : CityLocator.buildingAt(city, at.getX(), at.getZ());
-		return b < 0 ? "-" : b + ":" + (city.data().buildings().get(b).lots().isEmpty() ? 0 : city.data().buildings().get(b).lotAt(at.getX(), at.getZ()));
+		return b < 0 ? "-" : (city.data().city() ? String.valueOf(b) : "p" + city.data().buildings().get(b).osmRef()) + ":" + (city.data().buildings().get(b).lots().isEmpty() ? 0 : city.data().buildings().get(b).lotAt(at.getX(), at.getZ()));
 	}
 
 	/** What whoever lived there before has left in the larder and in the refrigerator. */

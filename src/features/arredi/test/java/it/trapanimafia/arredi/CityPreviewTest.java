@@ -218,6 +218,24 @@ class CityPreviewTest {
 				}
 			}
 		}
+		// the sheet before a school, the crates on the quay of an island: TRAPANI_PAESE="scuola/santa_ninfa;molo/favignana"
+		String towns = System.getenv("TRAPANI_PAESE");
+		for (String one : towns == null || towns.isBlank() ? new String[0] : towns.split(";")) {
+			String[] v = one.split("/");
+			if (v[0].equals("scuola")) {
+				var round = it.trapanimafia.provincia.ScuolaPlan.trova(v[1]);
+				System.out.println("scuola di " + v[1] + ": bus " + round.scuola() + ", muri " + round.muri().stream().limit(3).toList() + ", fermate " + round.fermate());
+				var sheet = it.trapanimafia.provincia.ScuolaInStrada.cosa(round);
+				var where = sheet.fitting(town, m -> true);
+				up += town.raise(sheet) ? 1 : 0;
+				System.out.println("striscione a " + (where == null ? "nessun posto" : where.keySet()));
+			} else {
+				var quay = it.trapanimafia.core.provincia.Fermate.all().stream().filter(f -> f.comune().equals(v[1]) && f.mezzo() == it.trapanimafia.core.provincia.Fermate.Mezzo.NAVE).findFirst().orElseThrow();
+				for (var s : it.trapanimafia.provincia.Isole.casse(v[1], quay.x(), quay.z())) {
+					up += town.raise(s) ? 1 : 0;
+				}
+			}
+		}
 		String shut = System.getenv("TRAPANI_CHIUSURE");
 		for (String one : shut == null || shut.isBlank() ? new String[0] : shut.split(";")) {
 			String[] v = one.split("/");

@@ -41,6 +41,8 @@ public final class Demografia {
 		/** The children of the primary school, year by year of it, and the classes they make: whole, of several years together, by exception. */
 		public int[] alunni = new int[5];
 		public int classi, pluriclassi, deroghe;
+		/** How many have signed so that the classes stay whole next September. */
+		public int firme;
 		/** The family doctors there are, out of those there should be; until when one is waited for, or null. */
 		public int medici, medici_dovuti;
 		public Long attesa;
@@ -328,6 +330,16 @@ public final class Demografia {
 		}
 		v.alunni[0] = (int) Math.round(v.abitanti * 0.0067 * rng.nextDouble(0.8, 1.22));
 		forma(c, v);
+		if (v.firme > 0 && v.pluriclassi > 0) {
+			// the signatures of last year: every year keeps a classroom of its own, by exception
+			s.fatto(day, c.id(), "scuola_salva", String.valueOf(v.firme));
+			v.classi += 2 * v.pluriclassi;
+			v.deroghe += v.pluriclassi;
+			v.pluriclassi = 0;
+			v.firme = 0;
+			return;
+		}
+		v.firme = 0;
 		if (v.pluriclassi > together) {
 			s.fatto(day, c.id(), "scuola_pluriclasse", String.valueOf(alunni(v)));
 		} else if (v.pluriclassi < together) {

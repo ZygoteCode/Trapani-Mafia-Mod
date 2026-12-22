@@ -65,7 +65,7 @@ public final class Piazze {
 	}
 
 	/** The middle of a town: the stop of the coaches, the quay of an island, or else the point the map gives. */
-	static int[] centro(String comune) {
+	public static int[] centro(String comune) {
 		Fermate.Fermata boat = null;
 		for (Fermate.Fermata f : Fermate.all()) {
 			if (f.comune().equals(comune)) {

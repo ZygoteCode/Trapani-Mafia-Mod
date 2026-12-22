@@ -306,7 +306,7 @@ final class GuideApp implements PhoneApps.App {
 				y += 3;
 			}
 		}
-		CityRepository.Loaded city = CityRepository.get();
+		CityRepository.Loaded city = CityRepository.ready((int) Math.floor(f.x()), (int) Math.floor(f.z()));
 		String street = city == null ? "" : Guida.street(city, f.x(), f.z());
 		if (!street.isEmpty() && !street.equals(f.name())) {
 			g.text(font, font.plainSubstrByWidth(street, w), x, y, 0xFF4A5260, false);

@@ -7,7 +7,6 @@ import it.trapanimafia.economy.shop.ShopCatalog;
 import it.trapanimafia.residents.entity.CittadinoEntity;
 import it.trapanimafia.residents.model.Activity;
 import it.trapanimafia.residents.model.Resident;
-import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.city.CityFeatures.Poi;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -49,17 +48,7 @@ final class BusinessOptions implements DialogueOptions.Provider {
 
 	/** The shop where this resident works, if it sells something. */
 	static Poi shopOf(Resident r) {
-		CityRepository.Loaded city = CityRepository.get();
-		if (city == null || !r.work().hasPlace() || r.work().poiRef() == 0) {
-			return null;
-		}
-		int[] near = city.index().pois(r.work().x() - 2, r.work().z() - 2, r.work().x() + 2, r.work().z() + 2);
-		for (int i : near) {
-			Poi poi = city.data().pois().get(i);
-			if (poi.osmRef() == r.work().poiRef() && ShopCatalog.sells(poi.kind())) {
-				return poi;
-			}
-		}
-		return null;
+		Poi poi = !r.work().hasPlace() || r.work().poiRef() == 0 ? null : it.trapanimafia.world.guide.Luoghi.di(r.work().poiRef(), r.work().x(), r.work().z());
+		return poi != null && ShopCatalog.sells(poi.kind()) ? poi : null;
 	}
 }

@@ -1,6 +1,5 @@
 package it.trapanimafia.provincia;
 
-import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.ModLang;
 import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.dialogue.DialogueOptions;
@@ -13,7 +12,9 @@ import it.trapanimafia.residents.sim.Paesani;
 import it.trapanimafia.residents.sim.Programme;
 import it.trapanimafia.vehicles.Soste;
 import it.trapanimafia.vehicles.VehicleType;
+import it.trapanimafia.world.city.CityEnums.PoiKind;
 import it.trapanimafia.world.gen.CityHash;
+import it.trapanimafia.world.guide.Luoghi;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -45,7 +46,33 @@ final class Servizi implements DialogueOptions.Provider {
 			return out;
 		});
 		Paesani.register(Servizi::fila);
+		Paesani.register(Servizi::daldottore);
 	}
+
+	/** The mornings of the doctor who stands in: the old people of the town are at the surgery before it opens. */
+	private static Programme.Duty daldottore(Resident r, long day, double hour) {
+		if (r.identity().age() < 60 || hour < 8 || hour >= 11.8) {
+			return null;
+		}
+		String town = Paesani.town(r.id());
+		StatoProvincia s = ProvinciaServer.seen;
+		if (town == null || s == null || Demografia.di(s, town).medici > 0 || !Demografia.ambulatorio(s, Comuni.of(town), day)) {
+			return null;
+		}
+		int h = (int) Math.floorMod(CityHash.mix(r.id().getLeastSignificantBits() ^ day * 7919), 1000L);
+		double at = 8 + (h % 100) / 100.0 * 2.6;
+		if (h >= 380 || hour < at || hour >= at + 1.1) {
+			return null;
+		}
+		int[] door = AMBULATORI.computeIfAbsent(town, t -> {
+			int[] middle = Piazze.centro(t);
+			return Luoghi.vicini(middle[0], middle[1], 1_500, k -> k == PoiKind.DOCTORS || k == PoiKind.CLINIC || k == PoiKind.PHARMACY).stream()
+					.min(java.util.Comparator.comparingInt(p -> p.kind() == PoiKind.PHARMACY ? 1 : 0)).map(p -> Luoghi.davanti(p, middle[0], middle[1])).orElse(null);
+		});
+		return door == null ? null : new Programme.Duty(Activity.VISIT, door[0], door[1]);
+	}
+
+	private static final java.util.Map<String, int[]> AMBULATORI = new java.util.concurrent.ConcurrentHashMap<>();
 
 	/** On the day of the counter some of the old people of the town have something to pay or to draw: each in their half hour. */
 	private static Programme.Duty fila(Resident r, long day, double hour) {

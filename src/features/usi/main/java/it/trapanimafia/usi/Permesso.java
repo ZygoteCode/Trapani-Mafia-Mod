@@ -36,7 +36,7 @@ final class Permesso {
 		if (owner != null) {
 			return owner.ownedBy(p.getUUID()) ? Casa.MIA : Casa.ALTRUI;
 		}
-		CityRepository.Loaded city = CityRepository.get();
+		CityRepository.Loaded city = CityRepository.ready(pos.getX(), pos.getZ());
 		Census census = ResidentsFeature.census();
 		int b = city == null ? -1 : CityLocator.buildingAt(city, pos.getX(), pos.getZ());
 		if (b < 0 || census == null) {
@@ -49,7 +49,7 @@ final class Permesso {
 		}
 		Lot lot = bd.lots().get(li);
 		var family = FactionsFeature.profile(p).family();
-		for (Resident r : census.residents()) {
+		for (Resident r : city.data().city() ? census.residents() : it.trapanimafia.residents.sim.Paesani.neighbours(lot.doorX(), lot.doorZ(), 1, q -> true, 60)) {
 			if (r.home().doorX() == lot.doorX() && r.home().doorZ() == lot.doorZ()) {
 				Resident.Relation rel = r.relationOrNull(p.getUUID());
 				if (family.contains(r.id()) || rel != null && rel.affinity >= FRIEND) {

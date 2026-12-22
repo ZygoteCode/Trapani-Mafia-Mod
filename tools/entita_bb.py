@@ -206,6 +206,11 @@ def build(mcp, folder, name, figure, skins, model, extra=None):
     found = re.search(r'"errors": (\d+),\s*"warnings": (\d+)', text)
     print(name, "checks: errors %s, warnings %s" % found.groups())
     mcp.tool("bbmodel_export_modded_entity", file=file, model_name=model, output="export/entity/" + model + ".java", overwrite=True)
+    return exported(model)
+
+
+def exported(model):
+    """The geometry of a figure as the server exported it last: for who makes again only some of a family."""
     with open(os.path.join(ART, "export", "entity", model + ".java"), encoding="utf-8") as f:
         return re.search(r"createBodyLayer\(\) \{\n(.*?)\n\t\}", f.read(), re.S).group(1)
 

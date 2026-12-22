@@ -14,19 +14,19 @@ enum Luogo {
 
 	/** What is done where a block is; null in the open, or above the ground floor of a house. */
 	static Trade trade(BlockPos pos) {
-		CityRepository.Loaded city = CityRepository.get();
+		CityRepository.Loaded city = CityRepository.ready(pos.getX(), pos.getZ());
 		int b = city == null ? -1 : CityLocator.buildingAt(city, pos.getX(), pos.getZ());
 		if (b < 0) {
 			return null;
 		}
 		Building bd = city.data().buildings().get(b);
 		int lot = bd.lots().isEmpty() ? -1 : bd.lotAt(pos.getX(), pos.getZ());
-		Trade given = Restituiti.at(b, lot); // what was an organisation's and is the town's now
+		Trade given = city.data().city() ? Restituiti.at(b, lot) : null; // what was an organisation's and is the town's now
 		return given != null ? given : Houses.trade(city.data(), city.index(), b, lot);
 	}
 
 	static Luogo of(BlockPos pos) {
-		CityRepository.Loaded city = CityRepository.get();
+		CityRepository.Loaded city = CityRepository.ready(pos.getX(), pos.getZ());
 		if (city == null || CityLocator.buildingAt(city, pos.getX(), pos.getZ()) < 0) {
 			return STRADA;
 		}

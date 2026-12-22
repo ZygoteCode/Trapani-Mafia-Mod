@@ -17,6 +17,7 @@ import it.trapanimafia.provincia.Amministrazione;
 import it.trapanimafia.provincia.Bollettino;
 import it.trapanimafia.provincia.CantieriEuro;
 import it.trapanimafia.provincia.CaseAntiche;
+import it.trapanimafia.provincia.Commissioni;
 import it.trapanimafia.provincia.Consorzio;
 import it.trapanimafia.provincia.Demografia;
 import it.trapanimafia.provincia.Elezioni;
@@ -37,6 +38,8 @@ import it.trapanimafia.provincia.Mari;
 import it.trapanimafia.provincia.Milo;
 import it.trapanimafia.provincia.Opere;
 import it.trapanimafia.provincia.RadioFicodindia;
+import it.trapanimafia.provincia.ScuolaPlan;
+import it.trapanimafia.provincia.Scuolabus;
 import it.trapanimafia.provincia.Sedute;
 import it.trapanimafia.provincia.Testate;
 import it.trapanimafia.world.live.treno.Treni;
@@ -51,6 +54,7 @@ import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.util.FormattedCharSequence;
 
 import java.net.URI;
@@ -212,6 +216,7 @@ final class ProvinciaApp implements PhoneApps.App {
 		}
 		mapped = new int[] {x - left, oy - top, mw, mh};
 		y += mh + 3;
+		y = errands(g, font, x, y, w, s, null);
 		y = alert(g, font, x, y, w, s);
 		// what the colours say: the button goes round the problems
 		Component what = theme == null ? Component.translatable(KEY + "tema.zone") : Component.translatable(KEY + "problema." + theme.name().toLowerCase(Locale.ROOT));
@@ -417,6 +422,59 @@ final class ProvinciaApp implements PhoneApps.App {
 		return y + 15;
 	}
 
+	/** The bus of the school of a comune: how long its round is, when one may ask for it, and in the right half hour the offer to drive it. */
+	private int school(GuiGraphicsExtractor g, Font font, int x, int y, int w, Comuni.Profilo c) {
+		String key = "trapani_mafia.scuolabus.";
+		var level = Minecraft.getInstance().level;
+		ScuolaPlan.Giro round = c.id().equals("trapani") ? null : ScuolaPlan.di(c.id());
+		if (round == null || level == null) {
+			return y;
+		}
+		long clock = level.getOverworldClockTime();
+		y = wrap(g, font, Component.translatable(key + "giro", round.fermate().size(), String.format(Locale.ITALY, "%.1f", round.metri() / 1000.0)), x, y + 1, w, INK);
+		return Scuolabus.serve(c.id(), CityCalendar.day(clock), CityCalendar.hour(clock)) ? offer(g, font, x, y, w, key + "guida", key + "guida_come", new Scuolabus.Prendi(c.id())) : wrap(g, font, Component.translatable(key + "quando"), x, y, w, GREY) + 2;
+	}
+
+	/** Something one can offer to do: a touch sends it and puts the phone away. */
+	private int offer(GuiGraphicsExtractor g, Font font, int x, int y, int w, String what, String how, CustomPacketPayload send) {
+		int from = y + 1;
+		g.fill(x, from, x + 2, from + 20, HEAD);
+		y = wrap(g, font, Component.translatable(what).withStyle(ChatFormatting.UNDERLINE, ChatFormatting.BOLD), x + 6, from, w - 6, LINK);
+		y = wrap(g, font, Component.translatable(how), x + 6, y, w - 6, SOFT);
+		touch(x, from, x + w, y, () -> {
+			ClientPlayNetworking.send(send);
+			Minecraft.getInstance().gui.setScreen(null);
+		});
+		return y + 2;
+	}
+
+	/** The errand one is running for somebody, with the way there; on the page of an island that waits for bread, the offer to bring it. */
+	private int errands(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s, Comuni.Profilo c) {
+		String key = "trapani_mafia.commissioni.";
+		var me = Minecraft.getInstance().player;
+		Commissioni.Commissione now = me == null ? null : me.getAttached(Commissioni.IN_CORSO);
+		if (now == null) {
+			return c != null && c.isola() && Commissioni.pane(s, c.id(), s.giorno) ? offer(g, font, x, y, w, key + "pane", key + "pane_come", new Commissioni.Chiedi(Commissioni.PANE, c.id())) : y;
+		}
+		if (c != null && !c.id().equals(now.comune())) {
+			return y;
+		}
+		int from = y + 1;
+		y = wrap(g, font, Component.translatable(key + "titolo").withStyle(ChatFormatting.BOLD), x + 7, from + 1, w - 7, GOOD);
+		y = wrap(g, font, Component.translatable(key + "ora." + now.tipo(), now.chi()), x + 7, y, w - 7, INK);
+		y = wrap(g, font, Component.translatable(key + (now.presa() ? "ora.portare" : "ora.prendere"), now.dove()), x + 7, y, w - 7, INK);
+		y = wrap(g, font, Component.translatable(key + (now.scade() > s.giorno ? "ora.domani" : "ora.oggi")), x + 7, y, w - 7, GREY);
+		int at = bottone(g, font, x + 7, y + 1, Component.translatable(key + "portami"), LINK, () -> {
+			it.trapanimafia.world.route.GrandeVia.closed = () -> Strade.chiuse(s);
+			it.trapanimafia.world.client.Navigator.go(Component.literal(now.dove()), now.x(), now.z(), 0x2F6B4F);
+			Minecraft.getInstance().gui.setScreen(null);
+		});
+		bottone(g, font, at, y + 1, Component.translatable(key + "lascia"), 0xFF9A7B73, () -> ClientPlayNetworking.send(new Commissioni.Chiedi("basta", now.comune())));
+		y += 16;
+		g.fill(x, from, x + 3, y - 1, GOOD);
+		return y + 3;
+	}
+
 	/** How full the reservoir and the wells are, whether the plant works, who has the water by turns. */
 	private int sources(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s) {
 		String key = "trapani_mafia.acqua_paese.";
@@ -450,14 +508,7 @@ final class ProvinciaApp implements PhoneApps.App {
 		if (Acquedotto.autobotte(s, c.id(), s.giorno)) {
 			y = wrap(g, font, Component.translatable(key + "autobotte"), x, y, w, SOFT);
 		} else if (GiroAutobotte.serve(s, c.id(), s.giorno, hour)) {
-			int from = y + 1;
-			g.fill(x, from, x + 2, from + 20, HEAD);
-			y = wrap(g, font, Component.translatable(key + "porta").withStyle(ChatFormatting.UNDERLINE, ChatFormatting.BOLD), x + 6, from, w - 6, LINK);
-			y = wrap(g, font, Component.translatable(key + "porta_come"), x + 6, y, w - 6, SOFT);
-			touch(x, from, x + w, y, () -> {
-				ClientPlayNetworking.send(new GiroAutobotte.Prendi(c.id()));
-				Minecraft.getInstance().gui.setScreen(null);
-			});
+			y = offer(g, font, x, y, w, key + "porta", key + "porta_come", new GiroAutobotte.Prendi(c.id()));
 		}
 		return y + 2;
 	}
@@ -910,6 +961,8 @@ final class ProvinciaApp implements PhoneApps.App {
 		g.fill(x + w - 72, y + 2, x + w - 72 + (int) (72 * p.decoro / 100), y + 7, CartaProvincia.indice(p.decoro));
 		y += 11;
 		y = water(g, font, x, y, w, s, c);
+		y = school(g, font, x, y, w, c);
+		y = errands(g, font, x, y, w, s, c);
 		y = people(g, font, x, y, w, s, c);
 		y = euro(g, font, x, y, w, s, c);
 		Problema bad = s.guaio(c.id());

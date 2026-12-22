@@ -110,6 +110,30 @@ class GenteAnteprimaTest {
 				out.add(o);
 			}
 		}
+		// some people one wants to see standing somewhere, by age and by what they do: TRAPANI_GRUPPO="x,z,yaw,from,to,how many,SCHOOL;..."
+		String groups = System.getenv("TRAPANI_GRUPPO");
+		for (String one : groups == null || groups.isBlank() ? new String[0] : groups.split(";")) {
+			String[] v = one.split(",");
+			double gx = Double.parseDouble(v[0]), gz = Double.parseDouble(v[1]), yaw = Double.parseDouble(v[2]), side = Math.toRadians(yaw);
+			if (gx < x0 || gx >= x1 || gz < z0 || gz >= z1) {
+				continue;
+			}
+			int from = Integer.parseInt(v[3]), to = Integer.parseInt(v[4]), many = Integer.parseInt(v[5]);
+			Activity doing = Activity.valueOf(v[6]);
+			List<Resident> near = all.stream().flatMap(g -> g.census().residents().stream()).filter(r -> r.identity().age() >= from && r.identity().age() <= to)
+					.sorted(java.util.Comparator.comparingLong(r -> Math.floorMod(r.id().getLeastSignificantBits() ^ (long) gx, 1_000_003L))).limit(many).toList();
+			for (int n = 0; n < near.size(); n++) {
+				Resident r = near.get(n);
+				Resident.Identity who = r.identity();
+				Abitudini.Abitudine habit = Abitudini.of(new Abitudini.Momento(r.profession(), doing, who.female(), who.age(), who.index(), false, true, weather, false, CityCalendar.hour(clock), clock / 600, null, false));
+				Map<String, Object> o = person(r, doing.name(), new int[] {0, 0}, Aspetto.of(Vestire.look(r, Vestire.per(r.profession(), doing, who.female(), who.age(), who.index()), day)), habit.head(), habit.hand(), habit.other(), habit.habit() == null ? habit.act() : habit.habit());
+				double along = (n - (near.size() - 1) / 2.0) * 1.15, back = n % 2 * 0.8 + n % 3 * 0.25;
+				o.put("x", gx + Math.cos(side) * along + Math.sin(side) * back);
+				o.put("z", gz + Math.sin(side) * along - Math.cos(side) * back);
+				o.put("fisso", yaw + (n * 37 % 5 - 2) * 14);
+				out.add(o);
+			}
+		}
 		// the queue behind the tanker of the towns: TRAPANI_CODA, any value
 		for (var c : System.getenv("TRAPANI_CODA") == null ? List.<it.trapanimafia.core.provincia.Comuni.Profilo>of() : it.trapanimafia.core.provincia.Comuni.all()) {
 			var middle = it.trapanimafia.core.provincia.Mappa.get().confini(c.istat());

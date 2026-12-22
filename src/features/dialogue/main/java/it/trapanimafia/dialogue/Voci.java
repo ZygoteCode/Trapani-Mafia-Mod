@@ -63,7 +63,7 @@ public final class Voci implements DialogueOptions.Provider {
 
 	/** The street of a place, for the words of a voice ("" off the streets). */
 	public static String street(double x, double z) {
-		CityRepository.Loaded city = CityRepository.get();
+		CityRepository.Loaded city = CityRepository.ready((int) Math.floor(x), (int) Math.floor(z));
 		CityLocator.StreetHit hit = city == null ? null : CityLocator.nearestStreet(city, x + 0.5, z + 0.5, 40);
 		return hit == null ? "" : hit.name();
 	}

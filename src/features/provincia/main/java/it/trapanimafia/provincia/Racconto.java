@@ -112,7 +112,7 @@ public final class Racconto<T> {
 			case "nascita", "medico_arriva" -> in.say(key + (d.getLast().equals("1") ? "_f" : ""), town, d.getFirst());
 			case "famiglia_parte", "famiglia_torna" -> in.say(key, town, d.get(0), in.say("trapani_mafia.demografia.meta." + d.get(1)));
 			case "negozio_chiude", "negozio_apre" -> in.say(key, town, in.say("trapani_mafia.demografia.bottega." + d.get(0)));
-			case "medico_pensione", "scuola_pluriclasse", "scuola_classe", "scuola_deroga", "euro_bando" -> in.say(key, town, d.get(0));
+			case "medico_pensione", "scuola_pluriclasse", "scuola_classe", "scuola_deroga", "scuola_salva", "euro_bando" -> in.say(key, town, d.get(0));
 			case "euro_tua" -> in.say(key, town, d.get(0));
 			case "euro_presa", "euro_finita" -> in.say(key, town, in.say("trapani_mafia.rinascita.chi." + d.get(0)));
 			case "bilancio" -> in.say(key + (d.get(3).equals("1") ? "_su" : ""), migliaia(d.get(0)), migliaia(d.get(1)), migliaia(d.get(2)));

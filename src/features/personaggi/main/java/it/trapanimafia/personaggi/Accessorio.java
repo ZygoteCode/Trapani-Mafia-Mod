@@ -33,7 +33,9 @@ public enum Accessorio {
 	/** The beater of the volunteers who put out the fires of the grass (phase 20 [PV-15]): a player can use it too. */
 	FLABELLO(false),
 	/** The bucket of rubble of the masons (phase 20 [PV-17]): who mends an old house carries it to the skip. */
-	SECCHIO_CALCINACCI(false);
+	SECCHIO_CALCINACCI(false),
+	/** What one carries for others (phase 20 [PV-30, PV-36]): the bag of the chemist on duty, the shopping of an old lady, the bread for the island. */
+	SACCHETTO_FARMACIA(false), BORSA_SPESA(false), CASSETTA_PANE(false);
 
 	private final boolean worn;
 
