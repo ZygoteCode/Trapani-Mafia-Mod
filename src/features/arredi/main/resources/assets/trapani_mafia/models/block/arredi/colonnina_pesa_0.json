@@ -1,0 +1,216 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/filiere/colonnina_pesa.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/pesa",
+    "particle": "trapani_mafia:block/arredi/pesa"
+  },
+  "elements": [
+    {
+      "name": "piede",
+      "from": [
+        4.5,
+        0.0,
+        4.5
+      ],
+      "to": [
+        11.5,
+        1.0,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            10,
+            1.75,
+            10.25
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            10,
+            1.75,
+            10.25
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            10,
+            1.75,
+            10.25
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            10,
+            1.75,
+            10.25
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            10,
+            1.75,
+            11.75
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            10,
+            1.75,
+            11.75
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fusto",
+      "from": [
+        6.0,
+        1.0,
+        6.4
+      ],
+      "to": [
+        10.0,
+        17.0,
+        9.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            9,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            8.8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            9,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            8.8,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fessura",
+      "from": [
+        6.4,
+        13.0,
+        6.3
+      ],
+      "to": [
+        9.6,
+        13.8,
+        6.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            10,
+            0.8,
+            10.2
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            10,
+            0.8,
+            10.025
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            10,
+            0.8,
+            10.025
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "biglietto",
+      "from": [
+        6.8,
+        11.6,
+        6.1
+      ],
+      "to": [
+        9.2,
+        13.4,
+        6.2
+      ],
+      "rotation": {
+        "angle": 8,
+        "axis": "x",
+        "origin": [
+          8.0,
+          13.4,
+          6.2
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8.5,
+            0.5,
+            11,
+            2.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8.5,
+            0.5,
+            11,
+            2.5
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

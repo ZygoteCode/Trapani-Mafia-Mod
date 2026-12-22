@@ -250,6 +250,21 @@ class CityPreviewTest {
 						}
 					}
 				}
+			} else if (v[0].equals("raccolta")) { // the bin of a day in the fields: raccolta/vino/x/z
+				up += town.raise(it.trapanimafia.provincia.Raccolta.cassone(java.util.UUID.randomUUID(), v[1], Integer.parseInt(v[2]), Integer.parseInt(v[3]), now.hour())) ? 1 : 0;
+			} else if (v[0].equals("cantina") || v[0].equals("frantoio")) { // the yard of the winery or of the mill, and the tractors in the queue
+				var works = it.trapanimafia.provincia.Opificio.di(v[1], v[0]);
+				for (var s : it.trapanimafia.provincia.Opifici.cortile(works, now.day())) {
+					var where = s.fitting(town, m -> true);
+					boolean raised = town.raise(s);
+					up += raised ? 1 : 0;
+					System.out.println(v[0] + " " + s.id() + " " + raised + " a " + (where == null || where.isEmpty() ? "-" : where.keySet().iterator().next()));
+				}
+				for (var s : it.trapanimafia.provincia.Opifici.coda(now.day())) {
+					if (Math.hypot(s.x() - works.x(), s.z() - works.z()) < 90) {
+						System.out.println("sosta " + s);
+					}
+				}
 			} else if (v[0].equals("scuola")) {
 				var round = it.trapanimafia.provincia.ScuolaPlan.trova(v[1]);
 				System.out.println("scuola di " + v[1] + ": bus " + round.scuola() + ", muri " + round.muri().stream().limit(3).toList() + ", fermate " + round.fermate());

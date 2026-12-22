@@ -19,12 +19,16 @@ import it.trapanimafia.provincia.Bollettino;
 import it.trapanimafia.provincia.CantieriEuro;
 import it.trapanimafia.provincia.CaseAntiche;
 import it.trapanimafia.provincia.Commissioni;
+import it.trapanimafia.provincia.Conferimento;
 import it.trapanimafia.provincia.Consorzio;
 import it.trapanimafia.provincia.Demografia;
 import it.trapanimafia.provincia.Elezioni;
+import it.trapanimafia.provincia.Filiera;
 import it.trapanimafia.provincia.GiroAutobotte;
 import it.trapanimafia.provincia.Navetta;
 import it.trapanimafia.provincia.NavettaPlan;
+import it.trapanimafia.provincia.Opifici;
+import it.trapanimafia.provincia.Opificio;
 import it.trapanimafia.provincia.ProvinciaServer;
 import it.trapanimafia.provincia.Racconto;
 import it.trapanimafia.provincia.Rinascita;
@@ -76,7 +80,7 @@ final class ProvinciaApp implements PhoneApps.App {
 	private static final String KEY = "trapani_mafia.provincia.";
 
 	private enum Pagina {
-		MAPPA, STRADE, ORARI, AGENDA, GIORNALI, CONSORZIO, COMUNI
+		MAPPA, STRADE, ORARI, AGENDA, RACCOLTI, GIORNALI, CONSORZIO, COMUNI
 	}
 
 	/** Something one can touch: its box in the content, and what it does. */
@@ -198,6 +202,7 @@ final class ProvinciaApp implements PhoneApps.App {
 			case STRADE -> roads(g, font, x, y, w, s);
 			case ORARI -> hours(g, font, x, y, w, s);
 			case AGENDA -> agenda(g, font, x, y, w, s);
+			case RACCOLTI -> harvests(g, font, x, y, w, s);
 			case GIORNALI -> papers(g, font, x, y, w, s);
 			case CONSORZIO -> assembly(g, font, x, y, w, s);
 			case COMUNI -> list(g, font, x, y, w, s);
@@ -440,6 +445,80 @@ final class ProvinciaApp implements PhoneApps.App {
 		g.fill(x, y + 10, x + w, y + 12, 0xFFD6DCE2);
 		g.fill(x, y + 10, x + (int) (w * Math.min(1, much)), y + 12, 0xFFB98A5A);
 		return y + 15;
+	}
+
+	/** The calendar of what the province makes: a row of twelve months for each thing, how the year goes, what a kilo is worth; then the wineries and the mills. */
+	private int harvests(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s) {
+		String key = KEY + "raccolti.";
+		y = wrap(g, font, Component.translatable(key + "intro"), x, y, w, SOFT) + 2;
+		g.fill(x, y + 1, x + 7, y + 7, 0xFFB5533C);
+		g.text(font, Component.translatable(key + "legenda_raccolta"), x + 10, y, SOFT, false);
+		int second = x + 18 + font.width(Component.translatable(key + "legenda_raccolta"));
+		g.fill(second, y + 1, second + 7, y + 7, 0xFFE3B07A);
+		g.text(font, Component.translatable(key + "legenda_lavora"), second + 10, y, SOFT, false);
+		y += 13;
+		int cell = w / 12, now = it.trapanimafia.core.provincia.Tempo.mese(s.giorno);
+		List<String> today = new ArrayList<>();
+		for (Filiera f : Filiera.tutte()) {
+			Component name = Component.translatable("trapani_mafia.opifici.cosa." + f.id());
+			double year = f.annata(s.giorno);
+			g.text(font, name.copy().withStyle(ChatFormatting.BOLD), x, y, INK, false);
+			Component price = Component.translatable(key + "al_chilo", String.format(Locale.ITALY, "%.2f €", f.quota(s.giorno) / 100.0));
+			g.text(font, price, x + w - font.width(price), y, year < 0.92 ? BAD : year > 1.08 ? GOOD : SOFT, false);
+			y += 10;
+			for (int m = 1; m <= 12; m++) {
+				int state = f.nelMese(m), px = x + (m - 1) * cell;
+				if (m == now) {
+					g.fill(px - 1, y - 1, px + cell, y + 7, INK);
+				}
+				g.fill(px, y, px + cell - 1, y + 6, state == 2 ? 0xFFB5533C : state == 1 ? 0xFFE3B07A : 0xFFDDE2E6);
+			}
+			y += 11;
+			if (f.alLavoro(s.giorno)) {
+				today.add(name.getString());
+			}
+		}
+		y = wrap(g, font, today.isEmpty() ? Component.translatable(key + "fermo") : Component.translatable(key + "adesso", String.join(", ", today)), x, y + 2, w, INK);
+		y = wrap(g, font, Component.translatable(key + "come"), x, y, w, GREY) + 3;
+		var me = Minecraft.getInstance().player;
+		for (Opificio o : Opificio.tutti().stream().sorted(java.util.Comparator.comparingDouble(o -> me == null ? 0 : Math.hypot(o.x() - me.getX(), o.z() - me.getZ()))).limit(8).toList()) {
+			y = workshop(g, font, x, y, w, s, o);
+		}
+		return y;
+	}
+
+	/** A winery or a mill: where, whether it takes loads now, and the offer to bring one. */
+	private int workshop(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s, Opificio o) {
+		var level = Minecraft.getInstance().level;
+		double hour = level == null ? 0 : CityCalendar.hour(level.getOverworldClockTime());
+		boolean open = Opifici.aperto(o, s.giorno, hour);
+		int from = y;
+		y = wrap(g, font, Component.translatable(KEY + "raccolti." + o.cosa(), Comuni.of(o.comune()).nome()), x, y, w, INK);
+		y = wrap(g, font, open ? Component.translatable(KEY + "raccolti.aperta", CityCalendar.clock(Opifici.chiude(o))) : Component.translatable(KEY + "raccolti.chiusa"), x, y, w, open ? GOOD : GREY);
+		touch(x, from, x + w, y, () -> {
+			it.trapanimafia.world.route.GrandeVia.closed = () -> Strade.chiuse(s);
+			it.trapanimafia.world.client.Navigator.go(Component.translatable(KEY + "raccolti." + o.cosa(), Comuni.of(o.comune()).nome()), (int) o.arrivoX(), (int) o.arrivoZ(), 0x8A2F4A);
+			Minecraft.getInstance().gui.setScreen(null);
+		});
+		var me = Minecraft.getInstance().player;
+		double far = me == null ? 0 : Math.hypot(me.getX() - o.arrivoX(), me.getZ() - o.arrivoZ());
+		if (open && Opifici.raccoglie(o, s.giorno) && far >= 800 && far < 14_000) {
+			y = offer(g, font, x, y, w, "trapani_mafia.conferimento.offri." + o.cosa(), "trapani_mafia.conferimento.offri_come", new Conferimento.Prendi(o.comune(), o.cosa()));
+		}
+		return y + 3;
+	}
+
+	/** What a comune lives on, its winery and its mill. */
+	private int trades(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s, Comuni.Profilo c) {
+		List<Filiera> own = Filiera.del(c.id());
+		if (!own.isEmpty()) {
+			y = wrap(g, font, Component.translatable(KEY + "raccolti.vive_di", String.join(", ", own.stream().limit(5).map(f -> Component.translatable("trapani_mafia.opifici.cosa." + f.id()).getString()).toList())), x, y + 1, w, INK);
+		}
+		for (String what : List.of("cantina", "frantoio")) {
+			Opificio o = Opificio.di(c.id(), what);
+			y = o == null ? y : workshop(g, font, x, y, w, s, o);
+		}
+		return y + 2;
 	}
 
 	/** How full of visitors a comune is today: the bar with the mark of where it is full, the queue, what the mayor has set up, and the offer to drive the shuttle. */
@@ -1013,6 +1092,7 @@ final class ProvinciaApp implements PhoneApps.App {
 		g.fill(x + w - 72, y + 2, x + w - 72 + (int) (72 * p.decoro / 100), y + 7, CartaProvincia.indice(p.decoro));
 		y += 11;
 		y = water(g, font, x, y, w, s, c);
+		y = trades(g, font, x, y, w, s, c);
 		y = crowd(g, font, x, y, w, s, c);
 		y = school(g, font, x, y, w, c);
 		y = errands(g, font, x, y, w, s, c);

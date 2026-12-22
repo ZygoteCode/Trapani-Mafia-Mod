@@ -194,7 +194,7 @@ def textures_of(model):
 
 def project(name):
     """The Blockbench project a model comes from, under art/blockbench."""
-    for folder in ("architettura", "arredi", "interni", "botteghe", "mercato", "palasport", "soccorso", "fiocchi", "traslochi", "friggitoria", "cumuli", "operatore", "acqua", "pulizia", "potature", "cimitero", "ztl", "carburante", "bici", "corrieri", "posta", "industria", "quartieri", "cantiere", "lavori", "protezione", "paese", "estate", "strada", "spiaggia", "monumenti", "palazzi"):
+    for folder in ("architettura", "arredi", "interni", "botteghe", "mercato", "palasport", "soccorso", "fiocchi", "traslochi", "friggitoria", "cumuli", "operatore", "acqua", "pulizia", "potature", "cimitero", "ztl", "carburante", "bici", "corrieri", "posta", "industria", "quartieri", "cantiere", "lavori", "protezione", "paese", "estate", "filiere", "strada", "spiaggia", "monumenti", "palazzi"):
         if os.path.exists(os.path.join(ART, folder, name + ".bbmodel")):
             return folder + "/" + name + ".bbmodel"
     return "arredi/" + name + ".bbmodel"
@@ -471,6 +471,11 @@ def sync_multi(model_id, model, parts):
     scale = min(1.0, 48.0 / size)
     centre = [(lo[i] + hi[i]) / 2.0 for i in range(3)]
     inventory = finish(model, icon, [moved(e, 8 - centre[0], 8 - centre[1], 8 - centre[2], scale, centre) for e in elements], textures)
+    if facce.separa(inventory):  # made smaller, two faces a hundredth apart are one again
+        for e in inventory["elements"]:
+            for end in ("from", "to"):
+                e[end] = [min(32, max(-16, v)) for v in e[end]]
+        facce.rientra(inventory["elements"])
     gui = round(min(0.625, 0.625 * 16.0 / (size * scale)) * 1.25, 3)
     inventory["display"] = {"gui": {"rotation": [30, 225, 0], "translation": [0, 0, 0], "scale": [gui, gui, gui]}}
     hand = model_file(model_id + "_inventario", inventory)

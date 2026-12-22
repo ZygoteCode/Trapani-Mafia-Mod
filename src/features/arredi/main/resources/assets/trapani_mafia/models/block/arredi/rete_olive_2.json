@@ -1,0 +1,45 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/filiere/rete_olive.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/rete_olive",
+    "particle": "trapani_mafia:block/arredi/rete_olive"
+  },
+  "elements": [
+    {
+      "name": "telo_20",
+      "from": [
+        0.0,
+        0.55,
+        0.0
+      ],
+      "to": [
+        16.0,
+        0.57,
+        16.0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

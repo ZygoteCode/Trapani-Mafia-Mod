@@ -1,0 +1,72 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/filiere/macina_frantoio.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/pietra_macina",
+    "particle": "trapani_mafia:block/arredi/pietra_macina"
+  },
+  "elements": [
+    {
+      "name": "palo",
+      "from": [
+        -1.2,
+        -9.0,
+        -1.2
+      ],
+      "to": [
+        1.2,
+        12.0,
+        1.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            8,
+            8.6,
+            12
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            8,
+            8.6,
+            12
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            8,
+            8.6,
+            12
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            8,
+            8.6,
+            12
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            8,
+            8.6,
+            8.6
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

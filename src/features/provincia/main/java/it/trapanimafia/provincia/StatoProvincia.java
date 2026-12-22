@@ -145,6 +145,13 @@ public final class StatoProvincia {
 		Demografia.avanza(this, day);
 		Rinascita.avanza(this, day);
 		Turismo.avanza(this, day);
+		for (Filiera f : Filiera.tutte()) { // the harvests that begin and end, said by the comune that has the most of it
+			if (f.raccolta()[1] - f.raccolta()[0] < 11 && f.raccoglie(day) != f.raccoglie(day - 1)) {
+				String first = f.comuni().entrySet().stream().max(Map.Entry.comparingByValue()).orElseThrow().getKey();
+				double year = f.annata(day);
+				fatto(day, first, f.raccoglie(day) ? "raccolto_comincia" : "raccolto_finisce", f.id(), year > 1.08 ? "buona" : year < 0.92 ? "magra" : "giusta");
+			}
+		}
 		SplittableRandom rng = new SplittableRandom(day * 0xBF58476D1CE4E5B9L ^ 0x9A35EL);
 		Tempo.Stagione season = Tempo.stagione(day);
 		Tempo.Giorno w = Tempo.di(day);

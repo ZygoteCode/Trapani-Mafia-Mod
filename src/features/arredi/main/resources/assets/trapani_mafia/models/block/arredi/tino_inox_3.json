@@ -1,0 +1,195 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/filiere/tino_inox.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/inox",
+    "particle": "trapani_mafia:block/arredi/inox"
+  },
+  "elements": [
+    {
+      "name": "cerchio_0",
+      "from": [
+        -5.633,
+        3.0,
+        -13.9
+      ],
+      "to": [
+        5.633,
+        3.8,
+        13.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            4,
+            10.8167,
+            4.2
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            4,
+            10.8167,
+            4.2
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "anello_1_0",
+      "from": [
+        -13.6,
+        4.0,
+        -5.633
+      ],
+      "to": [
+        13.6,
+        20.0,
+        5.633
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "anello_1_1",
+      "from": [
+        -5.633,
+        4.0,
+        -13.6
+      ],
+      "to": [
+        5.633,
+        20.0,
+        13.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "anello_1_2",
+      "from": [
+        -13.6,
+        4.0,
+        -5.633
+      ],
+      "to": [
+        13.6,
+        19.99,
+        5.633
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          0.0,
+          4.0,
+          0.0
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "anello_1_3",
+      "from": [
+        -5.633,
+        4.0,
+        -13.6
+      ],
+      "to": [
+        5.633,
+        19.99,
+        13.6
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          0.0,
+          4.0,
+          0.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

@@ -400,7 +400,8 @@ Ogni comune della provincia come luogo da abitare: area generata, stile urbano, 
 ✅ **Il turismo sotto pressione** [PV-18] (v0.11.0: quanta gente c'è in ogni comune giorno per giorno, con il 38% dell'anno tra luglio e agosto; 247 lidi su tutte le spiagge della provincia, da San Vito a Triscina, con pedalò, canoe, beach volley e carretto delle granite; villeggianti e gite in giornata; parcheggi completi, code, posti contati; la navetta messa dal sindaco, che si può guidare; ombrelloni in affitto; le sedie al fresco la sera anche nei paesi).
 
 **Lavoro, cibo e stagioni**
-⏳ Filiere in dati (vino, olio, pesce, sale, marmo, aglio, melone, capperi, formaggio), cantina sociale, frantoio, asta del pesce, marmo, mercato settimanale, corrieri e merce tra paesi [PV-19, PV-20, PV-21, PV-22, PV-23, PV-24, PV-34].
+✅ **Vino, olio e raccolti** [PV-19, PV-20, PV-21] (v0.11.0: dodici filiere con mesi, annata e prezzo che va al contrario dell'annata; 25 cantine sociali e frantoi in cortili veri, accanto ai silos veri dove ci sono; pesa, cassoni, macine, la coda dei trattori; una giornata a raccogliere uva, olive o meloni con contratto regolare; il carico portato alla pesa col trattore, con bolletta, gradi e resa; la pagina «Raccolti» nell'app).
+⏳ Asta del pesce, marmo, mercato settimanale, corrieri e merce tra paesi [PV-22, PV-23, PV-24, PV-34].
 
 **Feste e comunità**
 ⏳ La festa patronale come modello per tutti i 25 comuni, associazioni (banda, pro loco, confraternita, squadra), sagre, derby dei paesi, figli lontani in provincia [PV-25, PV-26, PV-27, PV-28, PV-42].

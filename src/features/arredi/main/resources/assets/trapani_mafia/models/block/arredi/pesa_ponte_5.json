@@ -1,0 +1,45 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/filiere/pesa_ponte.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/pesa",
+    "particle": "trapani_mafia:block/arredi/pesa"
+  },
+  "elements": [
+    {
+      "name": "piano_21",
+      "from": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "to": [
+        15.0,
+        1.6,
+        16.0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            10,
+            4,
+            10.4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            3.75,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

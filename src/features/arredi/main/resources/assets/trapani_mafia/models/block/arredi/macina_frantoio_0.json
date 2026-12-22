@@ -1,0 +1,234 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/filiere/macina_frantoio.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/pietra_macina",
+    "particle": "trapani_mafia:block/arredi/pietra_macina"
+  },
+  "elements": [
+    {
+      "name": "mola_0_0",
+      "from": [
+        6.0,
+        7.4,
+        -3.065
+      ],
+      "to": [
+        10.8,
+        22.2,
+        3.065
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            9.2337,
+            0.15,
+            10.7663,
+            3.85
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            9.2337,
+            0.15,
+            10.7663,
+            3.85
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            1.2,
+            1.5326
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            1.2,
+            1.5326
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "mola_0_1",
+      "from": [
+        5.98,
+        11.735,
+        -7.4
+      ],
+      "to": [
+        10.82,
+        17.865,
+        7.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            1.2,
+            1.5326
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8.15,
+            1.2337,
+            11.85,
+            2.7663
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            1.2,
+            1.5326
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8.15,
+            1.2337,
+            11.85,
+            2.7663
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "mola_0_2",
+      "from": [
+        6.01,
+        7.4,
+        -3.065
+      ],
+      "to": [
+        10.79,
+        22.2,
+        3.065
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "x",
+        "origin": [
+          8.4,
+          14.8,
+          0.0
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            9.2337,
+            0.15,
+            10.7663,
+            3.85
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            9.2337,
+            0.15,
+            10.7663,
+            3.85
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            1.195,
+            1.5326
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            1.195,
+            1.5326
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "mola_0_3",
+      "from": [
+        5.99,
+        11.735,
+        -7.4
+      ],
+      "to": [
+        10.81,
+        17.865,
+        7.4
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "x",
+        "origin": [
+          8.4,
+          14.8,
+          0.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            1.195,
+            1.5326
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8.15,
+            1.2337,
+            11.85,
+            2.7663
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            1.195,
+            1.5326
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8.15,
+            1.2337,
+            11.85,
+            2.7663
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

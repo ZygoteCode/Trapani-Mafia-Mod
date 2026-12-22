@@ -29,6 +29,9 @@ public final class ProvinciaFeature implements ModInitializer {
 		Isole.register();
 		Navetta.register();
 		AlMare.register();
+		Opifici.register();
+		Conferimento.register();
+		Raccolta.register();
 		it.trapanimafia.provincia.fuoco.Fuochi.register();
 	}
 }

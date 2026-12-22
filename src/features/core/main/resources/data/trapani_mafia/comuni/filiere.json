@@ -1,0 +1,17 @@
+{
+  "nota": "Le filiere della provincia (PV-19): dove si fanno, in quali mesi, che cosa temono. I pesi dei comuni seguono i mestieri dei loro profili; i prezzi al chilo sono del gioco, in centesimi, e non sono quotazioni.",
+  "filiere": [
+    {"id": "vino", "prezzo": 48, "raccolta": [8.3, 10], "lavora": [8.3, 11.6], "teme": "pioggia", "comuni": {"marsala": 9, "salemi": 6, "mazara_del_vallo": 7, "alcamo": 8, "castelvetrano": 4, "calatafimi_segesta": 4, "santa_ninfa": 3, "salaparuta": 3, "gibellina": 3, "petrosino": 5, "paceco": 3, "misiliscemi": 3, "castellammare_del_golfo": 2, "buseto_palizzolo": 2, "valderice": 1, "vita": 2, "pantelleria": 3, "erice": 2, "trapani": 1, "favignana": 1}},
+    {"id": "olio", "prezzo": 95, "raccolta": [10, 12.2], "lavora": [10, 12.6], "teme": "secco", "comuni": {"castelvetrano": 9, "campobello_di_mazara": 7, "partanna": 7, "santa_ninfa": 4, "buseto_palizzolo": 4, "mazara_del_vallo": 3, "calatafimi_segesta": 3, "alcamo": 3, "salemi": 3, "vita": 2, "poggioreale": 2, "salaparuta": 2, "custonaci": 2, "valderice": 2, "san_vito_lo_capo": 1, "misiliscemi": 2, "paceco": 1}},
+    {"id": "grano", "prezzo": 32, "raccolta": [6, 7.2], "lavora": [6, 8], "teme": "secco", "comuni": {"gibellina": 5, "salemi": 6, "castelvetrano": 3, "poggioreale": 4, "salaparuta": 3, "alcamo": 2, "calatafimi_segesta": 3, "santa_ninfa": 3, "vita": 3}},
+    {"id": "melone", "prezzo": 55, "raccolta": [7, 9.8], "lavora": [7, 12.9], "teme": "pioggia", "comuni": {"paceco": 8, "alcamo": 4, "gibellina": 4, "poggioreale": 3, "misiliscemi": 3}},
+    {"id": "aglio", "prezzo": 420, "raccolta": [5.5, 6.6], "lavora": [6, 8], "teme": "pioggia", "comuni": {"paceco": 8, "misiliscemi": 3}},
+    {"id": "capperi", "prezzo": 900, "raccolta": [5, 8.6], "lavora": [5, 9.5], "teme": "secco", "comuni": {"pantelleria": 9, "favignana": 1}},
+    {"id": "sale", "prezzo": 9, "raccolta": [7, 9.8], "lavora": [7, 12], "teme": "pioggia", "comuni": {"misiliscemi": 6, "paceco": 5, "marsala": 6, "trapani": 7}},
+    {"id": "pesce", "prezzo": 780, "raccolta": [1, 13], "lavora": [1, 13], "teme": "vento", "comuni": {"mazara_del_vallo": 10, "trapani": 5, "favignana": 2, "castellammare_del_golfo": 2, "campobello_di_mazara": 1, "san_vito_lo_capo": 1, "valderice": 1, "marsala": 2, "pantelleria": 1}},
+    {"id": "formaggio", "prezzo": 1150, "raccolta": [11, 18], "lavora": [11, 18], "teme": "secco", "comuni": {"poggioreale": 6, "gibellina": 4, "partanna": 3, "buseto_palizzolo": 3, "petrosino": 2, "salemi": 2}},
+    {"id": "marmo", "prezzo": 14, "raccolta": [1, 13], "lavora": [1, 13], "teme": "pioggia", "comuni": {"custonaci": 10, "valderice": 3, "alcamo": 1}},
+    {"id": "ortaggi", "prezzo": 70, "raccolta": [1, 13], "lavora": [1, 13], "teme": "pioggia", "comuni": {"petrosino": 9, "marsala": 6, "partanna": 2, "misiliscemi": 3}},
+    {"id": "agrumi", "prezzo": 42, "raccolta": [11, 15.5], "lavora": [11, 15.5], "teme": "vento", "comuni": {"calatafimi_segesta": 4, "mazara_del_vallo": 3, "salemi": 2}}
+  ]
+}
