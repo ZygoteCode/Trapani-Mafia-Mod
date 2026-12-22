@@ -415,7 +415,7 @@ Ogni comune della provincia come luogo da abitare: area generata, stile urbano, 
 🟡 Simulazione aggregata dei cittadini della provincia [PV-43]: i comuni vivono come numeri (`StatoProvincia`), chi arriva in un paese ne incontra una parte come persone (`Paesani`). Restano nascite, partenze e ritorni che cambiano i paesi. Il rilievo di tutta la provincia c'è [PV-44].
 
 **Traffico**
-⏳ Chi trova la strada chiusa fa marcia indietro, riprova e solo dopo cambia strada [NC2-16].
+✅ **Chi trova la strada chiusa** si ferma a guardare, torna indietro qualche metro, si gira e per cinque minuti nessuno ripassa di lì; dietro a un ostacolo fermo prova due volte a passare dall'altra parte prima di girarsi [NC2-16].
 
 ## Fase 21 — Casa, condominio e immobili ⏳ (richiesta del 20 dicembre 2026; da [studi/CASA_E_IMMOBILI.md](studi/CASA_E_IMMOBILI.md) [CI])
 

@@ -65,6 +65,8 @@ public final class TrafficDirector {
 		long lookAt;
 		int stopTicks;
 		int stalled;
+		/** The same, but only behind what will not move by itself: not in a queue, not behind who waits at a light. */
+		int impuntata;
 		/** 1 on its own half of the street, -1 on the other where the road works take its own (phase 19 [UL-19]), and between while it goes over. */
 		double side = 1;
 		/** How long it has been giving way at a crossing (see {@link PathDriver#yields}). */
@@ -75,6 +77,8 @@ public final class TrafficDirector {
 		int behind, passing;
 		/** Whether it came from far, on a country road: it goes away farther too. */
 		boolean country;
+		/** What it does before a road that is closed, or behind what does not move. */
+		final Manovra manovra = new Manovra();
 		double lastStopX = Double.NaN, lastStopZ = Double.NaN;
 
 		Car(VehicleEntity entity, CityRepository.Loaded at, int road, int next, int dir) {
@@ -87,6 +91,14 @@ public final class TrafficDirector {
 	}
 
 	private final Map<UUID, Car> cars = new HashMap<>();
+	/** The streets somebody has just found closed, by their square and their number, and until when nobody turns into them. */
+	private final Map<Long, Long> closed = new HashMap<>();
+	private static final int MEMORIA = 6_000;
+
+	private static long strada(CityRepository.Loaded at, int road) {
+		return (long) System.identityHashCode(at.data()) << 32 | road;
+	}
+
 	/** Cars held where they are until a tick of the game: after a minor crash (phase 19 [UL-24]) they stand, then go on their way. */
 	private final Map<UUID, Long> held = new HashMap<>();
 	private List<Poi> busStops;
@@ -149,6 +161,7 @@ public final class TrafficDirector {
 			c.entity.discard();
 		}
 		cars.clear();
+		closed.clear();
 	}
 
 	public void tick(ServerLevel city) {
@@ -172,6 +185,9 @@ public final class TrafficDirector {
 				it.remove();
 				removed++;
 			}
+		}
+		if (ticks % 1_200 == 7) {
+			closed.values().removeIf(until -> until < city.getGameTime());
 		}
 		if (ticks % 20 == 3) {
 			manage(city);
@@ -404,15 +420,43 @@ public final class TrafficDirector {
 		double leg = Math.hypot(tx - sx, tz - sz);
 		boolean steering = false;
 		int ahead = leg > 1e-6 ? ostacoli.at(e.getX(), e.getZ(), (tx - sx) / leg, (tz - sz) / leg, city.getGameTime() / 20) : LIBERO;
-		if (ahead == CHIUSO) {
-			if (r.hasFlag(it.trapanimafia.world.city.CityEnums.FLAG_ONEWAY)) {
-				return false;
+		if (ahead == CHIUSO || c.impuntata >= Manovra.PAZIENZA || c.manovra.inCorso()) {
+			boolean oneway = r.hasFlag(it.trapanimafia.world.city.CityEnums.FLAG_ONEWAY);
+			double yaw = Math.toRadians(e.getYRot()), fx = -Math.sin(yaw), fz = Math.cos(yaw);
+			boolean clear = ahead(city, e, -fx, -fz, 1, 0) > 0;
+			switch (c.manovra.passo(ahead == CHIUSO, c.impuntata, clear, !oneway && free(city, e, fx, fz, lane))) {
+				case FERMO -> {
+					c.speed = Math.max(0, c.speed - 0.06f);
+					c.stalled = c.impuntata = 0;
+					return true;
+				}
+				case INDIETRO -> {
+					c.speed = 0;
+					c.stalled = c.impuntata = 0;
+					double bx = e.getX() - fx * 0.09, bz = e.getZ() - fz * 0.09;
+					if (!it.trapanimafia.world.CityTerrain.built(data, loaded.index(), (int) Math.floor(bx - fx * 2.4), (int) Math.floor(bz - fz * 2.4))) {
+						e.setPos(bx, it.trapanimafia.world.CityTerrain.surfaceY(e.level(), bx, bz), bz);
+					}
+					return true;
+				}
+				case GIRA -> {
+					closed.put(strada(loaded, c.road), city.getGameTime() + MEMORIA);
+					if (oneway) {
+						return false;
+					}
+					// back where it came from
+					c.dir = -c.dir;
+					c.next = Math.clamp(c.next + c.dir, 0, l.size() - 1);
+					c.speed = 0.1f;
+					c.stalled = c.impuntata = 0;
+					return true;
+				}
+				case SCAVALCA -> c.passing = 95;
+				default -> {
+				}
 			}
-			// back where it came from
-			c.dir = -c.dir;
-			c.next = Math.clamp(c.next + c.dir, 0, l.size() - 1);
-			c.speed = 0.1f;
-			return true;
+		} else {
+			c.manovra.passo(false, c.impuntata, true, false);
 		}
 		if (leg > 1e-6) {
 			double ux = (tx - sx) / leg, uz = (tz - sz) / leg, along = (e.getX() - sx) * ux + (e.getZ() - sz) * uz + 6;
@@ -511,8 +555,9 @@ public final class TrafficDirector {
 		if (desired > 0 && clear <= 0) {
 			desired = 0;
 			c.stalled++;
+			c.impuntata = coda(e, blocker) ? 0 : c.impuntata + 1;
 		} else if (desired > 0) {
-			c.stalled = 0;
+			c.stalled = c.impuntata = 0;
 			if (clear < Double.MAX_VALUE) { // there is somebody farther on: as fast as one can still stop
 				desired = (float) Math.min(desired, Math.max(slowest, Math.sqrt(0.1 * clear)));
 			}
@@ -601,7 +646,9 @@ public final class TrafficDirector {
 						continue;
 					}
 					options.add(new int[]{ri, n, d});
-					weights.add(0.4 + dot + (o.kind() == r.kind() ? 0.3 : 0));
+					// where somebody has just found it closed one goes only when there is no other way
+					boolean shut = closed.getOrDefault(strada(loaded, ri), Long.MIN_VALUE) > c.entity.level().getGameTime();
+					weights.add((0.4 + dot + (o.kind() == r.kind() ? 0.3 : 0)) * (shut ? 0.01 : 1));
 				}
 			}
 		}
@@ -633,6 +680,17 @@ public final class TrafficDirector {
 		return true;
 	}
 
+	/** Who was found just ahead by {@link #ahead}, or null. */
+	private Entity blocker;
+
+	/** Whether who is ahead is of the traffic too and goes the same way: they are waiting for something, and so does one behind them. */
+	private boolean coda(VehicleEntity e, Entity other) {
+		if (other == null || !(other.getVehicle() instanceof VehicleEntity v) || !cars.containsKey(v.getUUID())) {
+			return false;
+		}
+		return Math.cos(Math.toRadians(net.minecraft.util.Mth.wrapDegrees(v.getYRot() - e.getYRot()))) > -0.3;
+	}
+
 	/** How fast whoever is just ahead goes, after {@link #ahead}; 0 when nobody is. */
 	private double slowest;
 
@@ -642,6 +700,7 @@ public final class TrafficDirector {
 	 */
 	private double ahead(ServerLevel city, VehicleEntity e, double dx, double dz, double dist, float speed) {
 		slowest = 0;
+		blocker = null;
 		if (dist < 1e-6) {
 			return Double.MAX_VALUE;
 		}
@@ -652,6 +711,7 @@ public final class TrafficDirector {
 			Vec3 at = e.position().add(fx * (reach + more), 0, fz * (reach + more));
 			AABB box = new AABB(at.x - 1.1, at.y - (more > 4 ? 1.5 : 0), at.z - 1.1, at.x + 1.1, at.y + 2.5, at.z + 1.1);
 			for (Entity other : city.getEntities(e, box, x -> (x instanceof LivingEntity || x instanceof it.trapanimafia.personaggi.fauna.AnimaleEntity) && !e.hasPassenger(x) && !(x.getVehicle() == e))) {
+				blocker = other;
 				slowest = Math.max(0, (other.getX() - other.xo) * fx + (other.getZ() - other.zo) * fz);
 				return more;
 			}
