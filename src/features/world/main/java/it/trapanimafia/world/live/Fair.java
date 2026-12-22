@@ -57,12 +57,12 @@ public final class Fair {
 				case "scarpe" -> PoiKind.SHOES;
 				case "casalinghi" -> PoiKind.HARDWARE;
 				case "giocattoli", "souvenir" -> PoiKind.GIFT;
-				default -> PoiKind.CLOTHES;
+				default -> goods.startsWith("tipico") ? PoiKind.DELI : PoiKind.CLOTHES;
 			};
 		}
 
 		public String id() {
-			return fair.id + "/" + number;
+			return (fair.paese == null ? "" : SetUps.FAR) + fair.id + "/" + number;
 		}
 
 		/** Its till, among those of the shops of the map. */
@@ -98,6 +98,8 @@ public final class Fair {
 	private static final List<Fair> ALL = new java.util.concurrent.CopyOnWriteArrayList<>();
 
 	public final String id;
+	/** The town of the province it is in ({@link Mercati}); null for those of the city. */
+	public final String paese;
 	final int number;
 	private final LongPredicate days;
 	/** From when to when it sells; the stalls go up within the hour before, and come down within the one after. */
@@ -109,7 +111,12 @@ public final class Fair {
 	private volatile IntPredicate manned = n -> true;
 
 	Fair(String id, LongPredicate days, double opens, double closes, Plan plan, Make make) {
+		this(id, null, days, opens, closes, plan, make);
+	}
+
+	Fair(String id, String paese, LongPredicate days, double opens, double closes, Plan plan, Make make) {
 		this.id = id;
+		this.paese = paese;
 		this.days = days;
 		this.opens = opens;
 		this.closes = closes;
@@ -199,14 +206,20 @@ public final class Fair {
 	private static List<SetUps.SetUp> setUps(long day) {
 		List<SetUps.SetUp> out = new ArrayList<>();
 		for (Fair f : ALL) {
-			if (!f.on(day)) {
-				continue;
+			if (f.paese == null && f.on(day)) { // those of the towns are asked for where somebody is (Mercati)
+				out.addAll(f.allestimenti(day));
 			}
-			for (Stall s : f.stalls()) {
-				if (f.manned.test(s.number)) {
-					double own = s.own(day) / 100.0;
-					out.add(new SetUps.SetUp(s.id(), s.x, s.z, f.opens - 1 + own * 0.9, Math.min(24, f.closes + 0.1 + own * 0.6), () -> f.blocks(s)));
-				}
+		}
+		return out;
+	}
+
+	/** Its stalls on a day it is held. */
+	List<SetUps.SetUp> allestimenti(long day) {
+		List<SetUps.SetUp> out = new ArrayList<>();
+		for (Stall s : stalls()) {
+			if (manned.test(s.number)) {
+				double own = s.own(day) / 100.0;
+				out.add(new SetUps.SetUp(s.id(), s.x, s.z, opens - 1 + own * 0.9, Math.min(24, closes + 0.1 + own * 0.6), () -> blocks(s)));
 			}
 		}
 		return out;

@@ -125,6 +125,7 @@ public final class Fairs {
 	public static void register() {
 		Fair.register();
 		SetUps.register(Fairs::tree);
+		Mercati.register();
 	}
 
 	// ------------------------------------------------------------------ the weekly market
@@ -156,8 +157,8 @@ public final class Fairs {
 				Math.max(Math.max(z, z1) - Fair.dz(way) * behind, Math.max(z, z1) + Fair.dz(way) * before), where);
 	}
 
-	private static Pieces stall(Stall s) {
-		String goods = s.goods();
+	static Pieces stall(Stall s) {
+		String goods = s.goods().startsWith("tipico") ? "olive" : s.goods();
 		boolean hung = goods.equals("abiti") || goods.equals("borse") || goods.equals("stoffe");
 		return new Pieces().add(goods.equals("pesce") ? "bancarella_pesce" : (hung ? "bancarella_appesa_" : "bancarella_") + goods, s.x(), s.y() + 1, s.z(), s.way())
 				.add("ombrellone_mercato_" + CLOTH[s.own(13) % CLOTH.length], s.x() - Fair.dx(s.way()), s.y() + 1, s.z() - Fair.dz(s.way()), s.way());

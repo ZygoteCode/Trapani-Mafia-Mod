@@ -39,7 +39,7 @@ public final class Oggi {
 	public static List<Voce> of(long day, double hour) {
 		List<Voce> out = new ArrayList<>();
 		for (Fair f : Fair.all()) {
-			if (f.on(day) && !f.lanes().isEmpty()) {
+			if (f.paese == null && f.on(day) && !f.lanes().isEmpty()) {
 				Fair.Lane lane = f.lanes().getFirst();
 				String id = f.id.startsWith("calia") ? "calia" : f.id;
 				out.add(of(id, id.equals("calia") ? null : id, f.id.equals("natale") ? 0xB5392F : 0x3F7A55, new int[] {lane.x(), lane.z()}, f.opens, f.closes));

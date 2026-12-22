@@ -31,6 +31,10 @@ public final class Agenda {
 				if (work.fase == Opere.Fase.COLLAUDO && work.fino == day) {
 					out.add(new Voce(day, c.id(), "opera", List.of(work.tipo.name().toLowerCase(java.util.Locale.ROOT))));
 				}
+				it.trapanimafia.world.live.Mercati.Mercato market = day - from < 2 ? it.trapanimafia.world.live.Mercati.di(c.id()) : null;
+				if (market != null && market.oggi(day)) {
+					out.add(new Voce(day, c.id(), "mercato", List.of()));
+				}
 				if (day - from < 3 && Sedute.oggi(c, day)) { // six towns every Thursday: only those that are near
 					out.add(new Voce(day, c.id(), "seduta", List.of()));
 				}

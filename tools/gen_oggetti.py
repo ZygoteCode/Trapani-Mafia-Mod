@@ -18,6 +18,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from blockbench_mcp import ROOT, Mcp  # noqa: E402
+import facce  # noqa: E402
 from entita_bb import drawn, hexc, mix, plain, shade  # noqa: E402
 from oggetto_bb import Thing  # noqa: E402
 
@@ -700,6 +701,97 @@ def sale_trapani():
     return t
 
 
+@thing("dritto")
+def olio_nuovo():
+    """A tin of the new oil, a branch of olive on the label."""
+    t = Thing("olio_nuovo", 3161, 64)
+    tin = lambda side, i, j, w, h: shade(hexc("#4A703A") if side != "up" else hexc("#C9CED2"), SIDES.get(side, 1.0) * (1.12 if side == "front" and i == 0 else 1.0))  # noqa: E731
+    branch = ["........", ".....g..", "..g.b...", "...bg...", "..b..o..", ".g.g....", "...o....", "........"]
+
+    def label(side, i, j, w, h):
+        if side != "front" or not (2 <= j < 10 and 0 <= i < 8):
+            return tin(side, i, j, w, h)
+        return {"g": hexc("#5C7C34"), "b": hexc("#705C34"), "o": hexc("#3E3A54")}.get(branch[j - 2][i], hexc("#F0E4B8"))
+    t.box("latta", (4, 1.5, 5.4), (8, 11, 5.2), label)
+    t.box("bordo_sotto", (3.8, 1.3, 5.2), (8.4, 0.7, 5.6), plain("#B8BEC2"))
+    t.box("bordo_sopra", (3.8, 12.2, 5.2), (8.4, 0.7, 5.6), plain("#B8BEC2"))
+    t.box("tappo", (5, 12.9, 7), (2.2, 1.5, 2.2), plain("#CEAA3E"))
+    t.box("manico", (7.8, 13.6, 7.5), (3.4, 0.7, 1), plain("#8E9498"))
+    t.box("manico_a", (10.6, 12.9, 7.6), (0.7, 0.8, 0.8), plain("#8E9498"))
+    return t
+
+
+@thing("in_braccio")
+def melone_giallo():
+    """The yellow melon that keeps until Christmas, wrinkled lengthwise."""
+    t = Thing("melone_giallo", 3162, 64)
+    skin = lambda side, i, j, w, h: shade(hexc("#D09A1E") if (i + (j // 3)) % 3 == 0 and side not in ("front", "back") else hexc("#F0C42E"), SIDES.get(side, 1.0))  # noqa: E731
+    t.box("lungo", (5.4, 3.6, 2), (5.2, 6, 12), skin)
+    t.box("largo", (4.2, 4.6, 3.4), (7.6, 4, 9.2), skin)
+    t.box("alto", (5, 2.8, 3.8), (6, 7.6, 8.4), skin)
+    t.box("pieno", (4.6, 3.6, 3), (6.8, 6, 10), skin)
+    t.box("picciolo", (7.5, 6.4, 13.9), (1, 1, 1.6), plain("#7A8A3A"))
+    return t
+
+
+@thing("dritto")
+def capperi():
+    """A jar of capers under salt, a checked cloth tied over the lid."""
+    t = Thing("capperi", 3163, 64)
+    caper = lambda side, i, j, w, h: shade(hexc("#54683A") if dice(side, i, j) < 40 else hexc("#768A46") if dice(side, i, j, 2) < 60 else hexc("#F4F8F6"), SIDES.get(side, 1.0))  # noqa: E731
+    round_(t, "vetro", 8, 2.6, 8, 3.8, 7.4, caper)
+    round_(t, "sale", 8, 10, 8, 3.7, 0.8, plain("#F4F8F6"))
+    check = lambda side, i, j, w, h: shade(hexc("#C43E34") if (i + j) % 2 else hexc("#F4ECDE"), SIDES.get(side, 1.0))  # noqa: E731
+    round_(t, "stoffa", 8, 10.8, 8, 4.4, 1.6, check)
+    t.box("spago", (3.8, 10.5, 6.4), (8.4, 0.4, 3.2), plain("#B89A5C"))
+    return t
+
+
+@thing("dritto")
+def arance():
+    """Three oranges, one with its leaf."""
+    t = Thing("arance", 3164, 64)
+    peel = mottled("#F08E24", "#D6741A", "#F8AA4E", often=16)
+    ball(t, "prima", 5.2, 4.8, 8.4, 2.9, peel)
+    ball(t, "seconda", 10.9, 4.8, 7.6, 2.8, peel)
+    ball(t, "terza", 8, 9.4, 8, 2.8, peel)
+    t.box("picciolo", (7.7, 12, 7.7), (0.6, 0.9, 0.6), plain("#6E5A2C"))
+    t.box("foglia", (8.1, 12.5, 6.9), (3.4, 0.3, 1.8), plain("#4A7E32"))
+    return t
+
+
+@thing("piatto")
+def mostarda():
+    """The sweet of the grape harvest: must, flour and cinnamon dried in a mould like a fish, almonds on it, on a leaf of paper."""
+    t = Thing("mostarda", 3165, 64)
+    must = mottled("#7C3A2C", "#8E4A38", "#6A2E24", often=26)
+    t.box("carta", (1.4, 3.6, 3), (13.2, 0.3, 10), plain("#F4EBD6"))
+    t.box("corpo", (3.4, 3.9, 5), (7.4, 2, 6), must)
+    t.box("corpo_largo", (4.6, 3.89, 4.2), (5, 2.2, 7.6), must)
+    t.box("muso", (2.2, 3.9, 6.4), (1.4, 1.6, 3.2), must)
+    t.box("coda", (10.8, 3.9, 6.8), (1.4, 1.5, 2.4), must)
+    t.box("pinna_a", (12, 3.9, 4.8), (1.8, 1.4, 2.6), must)
+    t.box("pinna_b", (12, 3.9, 8.6), (1.8, 1.4, 2.6), must)
+    for k, (x, z) in enumerate(((5.2, 5.6), (7.2, 7.4), (5.4, 9), (8.2, 5), (8.4, 9.6))):
+        t.box("mandorla_%d" % k, (x, 6.05, z), (1.5, 0.5, 0.9), plain("#E0B274"))
+    t.box("occhio", (3.7, 5.9, 7.4), (0.7, 0.4, 0.7), plain("#FAECCE"))
+    return t
+
+
+@thing("in_braccio")
+def mortaio_marmo():
+    """A mortar of the marble of Custonaci and its pestle."""
+    t = Thing("mortaio_marmo", 3166, 64)
+    marble = lambda side, i, j, w, h: shade(hexc("#C4AC8A") if (i * 2 + j * 3) % 11 == 0 or (i + j * 2) % 13 == 0 else hexc("#ECE2CE"), SIDES.get(side, 1.0))  # noqa: E731
+    round_(t, "piede", 8, 2, 8, 3.4, 1.2, marble)
+    round_(t, "coppa", 8, 3.2, 8, 5, 5, marble)
+    round_(t, "fondo", 8, 8.2, 8, 3.7, 0.15, plain("#8E7E66"))
+    for k, (x, z) in enumerate(((2.4, 7.2), (12, 7.2), (7.2, 2.4), (7.2, 12))):
+        t.box("orecchio_%d" % k, (x, 6.2, z), (1.6, 1.8, 1.6), marble)
+    t.box("pestello", (7.4, 5.6, 7.4), (1.6, 9, 1.6), lambda side, i, j, w, h: shade(hexc("#B0743E"), SIDES.get(side, 1.0) * (0.9 if j % 4 == 3 else 1)), turn=(0, 0, -24, (8, 8, 8)))
+    return t
+
+
 def sack(name, seed, label, band=None, body="#D9C49A"):
     """A bag of paper folded on top, something drawn on it."""
     t = Thing(name, seed, 64)
@@ -997,6 +1089,7 @@ def into_the_mod(name, held):
     if "texture_size" in model:
         out["texture_size"] = model["texture_size"]
     out["textures"] = {**{key: texture for key in model.get("textures", {})}, "particle": texture}
+    facce.separa(model)  # no two drawings on the same plane
     out["elements"], out["display"] = model["elements"], HANDS[held]
     choice = {"model": {"type": "minecraft:select", "property": "minecraft:display_context",
                         "cases": [{"when": ["gui", "on_shelf"], "model": {"type": "minecraft:model", "model": "trapani_mafia:item/" + name}}],

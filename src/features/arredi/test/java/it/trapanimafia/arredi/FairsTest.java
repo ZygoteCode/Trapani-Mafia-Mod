@@ -71,7 +71,7 @@ class FairsTest {
 
 	@Test
 	void theStallsFindTheirRoom() throws Exception {
-		for (Fair f : Fair.all()) {
+		for (Fair f : Fair.all().stream().filter(q -> q.paese == null).toList()) { // those of the towns: MercatiTest
 			List<Fair.Stall> stalls = f.stalls();
 			int x0 = stalls.stream().mapToInt(Fair.Stall::x).min().orElseThrow(), x1 = stalls.stream().mapToInt(Fair.Stall::x).max().orElseThrow();
 			int z0 = stalls.stream().mapToInt(Fair.Stall::z).min().orElseThrow(), z1 = stalls.stream().mapToInt(Fair.Stall::z).max().orElseThrow();

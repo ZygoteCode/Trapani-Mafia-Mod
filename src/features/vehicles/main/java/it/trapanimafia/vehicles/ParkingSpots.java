@@ -150,7 +150,7 @@ public final class ParkingSpots {
 
 	/** Whether a spot has to be left free now: the car park where the market comes up on Thursday, from the evening before to the afternoon. */
 	public static boolean cleared(CityData data, long key, long day, double hour) {
-		return lot(key) && (DailyEvents.market(day) && hour < 15 || DailyEvents.market(day + 1) && hour >= 21)
+		return lot(key) && it.trapanimafia.world.live.Mercati.sgombera(data.areas().get((int) ((key & ~LOT) >>> 20)), day, hour) || lot(key) && (DailyEvents.market(day) && hour < 15 || DailyEvents.market(day + 1) && hour >= 21)
 				&& data.areas().get((int) ((key & ~LOT) >>> 20)).shape().containsBlock(Fairs.MARKET_X, Fairs.MARKET_Z);
 	}
 

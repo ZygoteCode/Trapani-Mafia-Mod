@@ -387,7 +387,7 @@ Ogni comune della provincia come luogo da abitare: area generata, stile urbano, 
 **Vita civica inventata**
 ✅ Sindaco, giunta e consiglio inventati per ogni comune, con otto modi di governare e nessun nome di amministratori veri; elezioni comunali nel ciclo con soglia al 40%, ballottaggio e riconferma; Libero Consorzio con l'assemblea dei 25 sindaci, il voto ponderato, le casse e le delibere [PV-10, PV-11, PV-12]. Restano il voto e la candidatura del giocatore, che arrivano con la casa nei paesi [PV-35] e la fase 24.
 ✅ Sei giornali di zona inventati, ognuno col suo tono e la rubrica «Rispondono i cittadini», e Radio Ficodindia col bollettino in auto e nell'app [PV-13]; le sedute dei consigli con la diretta sul telefono e i voti che contano [PV-32]; rifiuti e decoro [PV-33]; le opere pubbliche che vanno a rilento fino al nastro [PV-41]. Quello che si vede per strada (sacchi, ponteggi, sala consiliare) arriva con le aree generate.
-⏳ Sportello del Comune di paese [PV-31], con le case nei paesi e il mercato settimanale.
+⏳ Sportello del Comune di paese [PV-31].
 
 **I problemi veri**
 ✅ **Allerte meteo e Protezione civile** [PV-40] (v0.11.0: allerta gialla, arancione e rossa per pioggia, maestrale e caldo, sul telefono il pomeriggio prima, in radio, sui giornali, nell'app; scuole chiuse; la pioggia del giorno che cade davvero, la gente con l'ombrello o a casa; le strade sott'acqua con transenne e sacchi di sabbia, i volontari col giubbotto giallo e il giocatore che dà una mano).
@@ -401,7 +401,8 @@ Ogni comune della provincia come luogo da abitare: area generata, stile urbano, 
 
 **Lavoro, cibo e stagioni**
 ✅ **Vino, olio e raccolti** [PV-19, PV-20, PV-21] (v0.11.0: dodici filiere con mesi, annata e prezzo che va al contrario dell'annata; 25 cantine sociali e frantoi in cortili veri, accanto ai silos veri dove ci sono; pesa, cassoni, macine, la coda dei trattori; una giornata a raccogliere uva, olive o meloni con contratto regolare; il carico portato alla pesa col trattore, con bolletta, gradi e resa; la pagina «Raccolti» nell'app).
-⏳ Asta del pesce, marmo, mercato settimanale, corrieri e merce tra paesi [PV-22, PV-23, PV-24, PV-34].
+✅ **I mercati dei paesi** [PV-24] (v0.11.0: diciotto mercati settimanali nelle piazze vere, nove con il giorno vero; tre compagnie di ambulanti che girano di paese in paese e che si ritrovano altrove; il banco dei prodotti del posto; un posto in affitto dove il giocatore vende quello che ha comprato in un altro paese; sei prodotti tipici nuovi).
+⏳ Asta del pesce di Mazara, marmo, corrieri tra paesi [PV-22, PV-23, PV-34].
 
 **Feste e comunità**
 ⏳ La festa patronale come modello per tutti i 25 comuni, associazioni (banda, pro loco, confraternita, squadra), sagre, derby dei paesi, figli lontani in provincia [PV-25, PV-26, PV-27, PV-28, PV-42].

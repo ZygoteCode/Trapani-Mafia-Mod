@@ -502,6 +502,9 @@ PIECES = {
     "cartello_completo": dict(names=("Cartello «Parcheggio completo»", "Car Park Full Sign", "Cartellu «Parcheggiu chinu»"), parts=POST, sound="metal", hard=0.8),
     "cartello_navetta": dict(names=("Fermata della navetta", "Shuttle Stop", "Firmata dâ navetta"), parts=POST, sound="metal", hard=0.8),
     "lavagna_spiaggia": dict(names=("Lavagna «Oggi posti finiti»", "Beach Full Blackboard", "Lavagna «Oggi posti finuti»"), sound="wood", hard=0.4),
+    # the stall one rents at the market of a town (phase 20 [PV-24])
+    "banco_mio": dict(names=("Banco in affitto", "Rented Stall", "Bancu affittatu"), parts=LONG, sound="wood", hard=1.0),
+    "banco_mio_pieno": dict(names=("Banco in affitto con la merce", "Rented Stall with Goods", "Bancu affittatu câ robba"), parts=LONG, sound="wood", hard=1.0),
     # the winery and the oil mill (phase 20 [PV-20, PV-21])
     "pesa_ponte": dict(names=("Pesa a ponte", "Weighbridge", "Pisa a ponti"), parts=[(x, 0, z) for z in (0, 1, 2, 3) for x in (0, 1, 2)], sound="metal", hard=3.0),
     "colonnina_pesa": dict(names=("Colonnina della pesa", "Weighbridge Column", "Culunnina dâ pisa"), parts=TALL, sound="metal", hard=1.5, light=4),

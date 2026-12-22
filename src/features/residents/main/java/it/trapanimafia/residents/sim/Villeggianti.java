@@ -65,7 +65,7 @@ public final class Villeggianti {
 
 	public static Resident get(UUID id) {
 		Ospite o = BY_ID.get(id);
-		return o == null ? null : o.who;
+		return o == null ? Ambulanti.get(id) : o.who;
 	}
 
 	/** The town one of them is in, or null for whoever is not one of them. */
@@ -88,7 +88,7 @@ public final class Villeggianti {
 
 	static Programme.Duty plan(UUID id, long clock) {
 		Ospite o = BY_ID.get(id);
-		return o == null ? null : Visitors.at(o.stops, CityCalendar.hour(clock));
+		return o == null ? Ambulanti.plan(id, clock) : Visitors.at(o.stops, CityCalendar.hour(clock));
 	}
 
 	static boolean carrying(UUID id, double hour) {

@@ -119,7 +119,7 @@ public final class Visitors {
 
 	public static Kind kind(UUID id) {
 		Guest g = BY_ID.get(id);
-		return g == null ? Villeggianti.get(id) == null ? null : Kind.STAYING : g.kind;
+		return g == null ? Villeggianti.town(id) == null ? null : Kind.STAYING : g.kind;
 	}
 
 	/** What one of them does at a moment, and where; before they come and after they leave they are nowhere to be seen. */

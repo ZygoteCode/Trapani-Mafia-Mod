@@ -1,0 +1,478 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "melone_giallo_in_mano",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "65c834db-ce5b-4495-8faa-ebd285e25c8e",
+			"name": "lungo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				5.4,
+				3.6,
+				2
+			],
+			"to": [
+				10.6,
+				9.6,
+				14
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						5.2,
+						6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						12,
+						0,
+						24,
+						6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						6,
+						0,
+						11.2,
+						6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						24,
+						0,
+						36,
+						6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						6,
+						5.2,
+						18
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						6,
+						6,
+						11.2,
+						18
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "3a4e64f7-b2cc-4baf-835c-a76e00f8748f",
+			"name": "largo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				4.2,
+				4.6,
+				3.4
+			],
+			"to": [
+				11.8,
+				8.6,
+				12.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						36,
+						0,
+						43.6,
+						4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						52,
+						0,
+						61.2,
+						4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						44,
+						0,
+						51.6,
+						4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						18,
+						9.2,
+						22
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						12,
+						6,
+						19.6,
+						15.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						20,
+						6,
+						27.6,
+						15.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "99756476-a97e-4cfa-8c53-00f8e63419a1",
+			"name": "alto",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				5,
+				2.8,
+				3.8
+			],
+			"to": [
+				11,
+				10.4,
+				12.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						28,
+						6,
+						34,
+						13.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						40,
+						6,
+						48.4,
+						13.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						34,
+						6,
+						40,
+						13.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						49,
+						6,
+						57.4,
+						13.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						58,
+						6,
+						64,
+						14.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						22,
+						6,
+						30.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "a66403c2-eebd-4649-ae24-d522788e2d87",
+			"name": "pieno",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				4.6,
+				3.6,
+				3
+			],
+			"to": [
+				11.4,
+				9.6,
+				13
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						22,
+						12.8,
+						28
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						20,
+						22,
+						30,
+						28
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						13,
+						22,
+						19.8,
+						28
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						30,
+						22,
+						40,
+						28
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						31,
+						6.8,
+						41
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						7,
+						31,
+						13.8,
+						41
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "388b7de8-197c-4282-b32a-c3a997f1ca4b",
+			"name": "picciolo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 4,
+			"type": "cube",
+			"from": [
+				7.5,
+				6.4,
+				13.9
+			],
+			"to": [
+				8.5,
+				7.4,
+				15.5
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						41,
+						1,
+						42
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						2,
+						41,
+						3.6,
+						42
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						1,
+						41,
+						2,
+						42
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						4,
+						41,
+						5.6,
+						42
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						10,
+						18,
+						11,
+						19.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						11,
+						18,
+						12,
+						19.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"65c834db-ce5b-4495-8faa-ebd285e25c8e",
+		"3a4e64f7-b2cc-4baf-835c-a76e00f8748f",
+		"99756476-a97e-4cfa-8c53-00f8e63419a1",
+		"a66403c2-eebd-4649-ae24-d522788e2d87",
+		"388b7de8-197c-4282-b32a-c3a997f1ca4b"
+	],
+	"textures": [
+		{
+			"uuid": "c1177f95-c19e-43c0-819c-df26703aa5ff",
+			"name": "melone_giallo_in_mano.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAALrElEQVR4nO1aSW9cxxH+uufNwmU2SrJEifsmUrZkRacEiZIcjRyDXPMfEiBALr77lD+QW/5HHCQB7EOA2KZWbpoZUiRlSjI5C7fZXgdfVfdIAZyDETMOxlPCiG/ee91d69dV1WNe/+2263aBKAKihEGz5TCcsThvxThrxhhK89ohnTSIHfDksyPMv1dAu+3wZamOqeU8Oh2HytMapm7mkUkblJ9UMXurIPeNMWi2Y7yqNDC5lJc59zbrmFnJo9V22N2sYe5WAdYC5Sc1rPygKGs5R54Mul0nz/huHAOn5zGSSQMDwBig09X71gDWGqytHmHl/SI6XeD5Rg1XZrIi1/5WDVPLBbTaMV5s1XH/N7ucAhH/Gxm2cDEXiZFIcGbg+DSWBbgwBSFTZIaM8Xs3dmh1nCiize+OwgJUZrPtcHIWI5O2cE4ZpBL5nBQ7h0TCIG1U6RRQhLCQdfheigqPIXNnUhYjGYOug6wfBCcfnGcobdCNARc7JBNG1iJv/NCY5KXdhfDK8TRkIJuKDE7PVFgyk7D8KCP8TuIgsYQBkkmA47lwksoCxEssjCiPH1pC7nmFpFM6D72L6wynLVqtGMlIhafyuS6tRuIYChfWbrZiEZD3aKTAKwURgbyiyBM/VHCUUBnEYyIvU0qV+jZZDuAkZJxLkqHTc9fTMq3JgXRHanR6uSBa3tusyTXvrz88wty7edAx1x9UMXcrLwtvPKyK65G52ZU8djZq4rqXp7M4KDeEAbp/6WkNDg5LtwvCQxw7sSLDkJ7AQQwdIe+VfI98h/DIeOFuLObEYw5KDVxfyIkhKms1TCzlRZ69rbqEaqCIrs64PW9SgxBt8UVjqRidmJrvWLVssAyFopB0sYyP2VY3Fk23iBkpIxagEGSsaxzobdSsMU4E4hjOIeHUdjJ24icPfKB827T7tdd2eMj2hCZDwd3pdtRucDX+peUpOD8cQ+GpJLou7/Edumo6bcXdxXuSRpTIf3yXHxLxgWvy7xBDxHvh/5qMe3TPdVsOWw8OsXR3DCYyeP7oCKUTwUdsb9RxY16RdO9ZHb/65ThKD4+wfG9MlLW7VsXknSJapzG+3Khh6ySBykYdE3M5UdKLch3jszkJqb1SHb/44Kp4B79TafQqYhAVQ3QnYAVgpMI3HlRxdS4nYxhS0zfz8rz8tCq7CokexFDZ3VD35vfn6zXMvVsQQ+xt1fDD+5dReVzF1IruOPtrNUzdKcI6urQHFQrPa0H14JYJBSXRljHYflLF/J2ifN95UsW1xTzapzF2n1ZxfTkPawyGUlYWoYWJvsZ6dfuYpdsr7qjwBCxiSeNEwY7CKA8Q3AmeSdAVfmJ6nZMxDBvyTl7pcfwbdiKiPt8jwAawTA3R84BzPmvFsLzJSfiRfSbWCUkcrIDDkHCCrmF3kGcMhYztoW8U0fXjXoiQUQoXd1WhdH5FZCMYcOYRmtQKYCsCKrPMH/ic2xx3FAVIDVEKxPECzm1dLxkBqZQRTJMt2ekORX7eRn/KQHm7Xe4CKYPKoyNcWyrIw8rDQ4wv5vGi1BCG5pbz2C81JFEauzGq+3CkSjDBqpHGN7c23pyYz6K0VhNvuD6Xw/ZmXRZ7ZyorihzKGIxk1C14TYHJJJ+JZ1hghNiUMBifz+Gs6bD5qIqrszl5/uJZXXYPYhCTrtfbDbH2zHIB66tHYpyF9wrYWa8JCDNsdp5WMXe7gLjlxFvn72oIR61zIrcKQyY6HWrFiOvqvqxxSmGscZhYLqDbdthaVcxonsWCA1O3Cj3r0v34N7gy0Z/ew+8SGh1NhkgnpzGGMlY8RLwxod4gY30+QBCmknrAZTUpE6W1nXgI8YPCEnCpyOCl9ADOLR7dATJDup132jEyoxYRGWUWF5IEuiC9QpIcxp5fmFOkklaedZqxJDP0hLTfQRgK5yfq/mQ+gFxIjIJyJLaNe7Oz+HRXss2UMku3PvaKMfC7Rcqnx8xXnBqFPHLP53MqiB5BhdB7iDN09RBaEK8F2j6pokFB79344hBXFzS35/XkSlFw4MpUFi93GqLZ67NZVNZrmnQw7hhX3CrPGJBqOboW3/1q91iEvz6XxaudhixyeXIUX5YbwpQwHAOjw7aXGnMcFSKJD2Oac3mA467AOuPSVFYUUnpSw8SiJjW7GzWpKa7N5STvJ6Au3Slie60m89xYzMt90tTtooQngXv6VkEMsfaPr2DJiACIZ4hCwqM2gYeWYGYWgJHCPvv8EHN3x8RSnJBbIsftPa36WkGtyxCiRTieJHMYBSEBM7q906SIDHMs0VmUwhT9PP43RUlC5gGQnsVp+U5wUQLgeVP5lXwkqbkL5281Y0TeW9JDKqC1BhFdXIqKlm4/jC+6OEFPqsAU41ZdmpQZVlTl6oLMBEUK1HI481lfcH8KSLenhWWDiR2yP1r9FjK9vW+U7Yl+Ht9zIF6krBphyOoWOu7z4s0vjrDwfhFIAPuPa2i3rbjx7rOGoPrliVGU1+v42Q+zsuVRylAyU/u0BvOEycUsdjYbmFrMYmI+h71SA1enR3FtJouX25r/fxdk3v3sLcWXe1cR3VLS2Ejdn9YXt3UKMLJf0qqs2ljy9iaqvDX99tcsefAfrv+/KOJ/ggG0KmMiYSQeeY/xyTim4OmkFYX0G9m/fvwK2/stuMIwPvnLS+y/aAHFYYw0m1iZzeD+/UtInTbxaes6Pj5+B/1Gli4u+bJvhoScmVjc6oWCZnqhFO4nit4ucyXX9jJKy8l3gQh0H/7u7xdUp3+3ZCdv5qVLQmKysb1WFWUwB39d0USIeXe/kvnzHxccs8CDnWOMz2QlF3hRbuCDD97x25tvdPh0k9nY8WlX009fJnP3IEAya2PH9dK0zlNikvR+Ue6zg8yMjR7Gdhq3TLbOGGYH7BnM52Su/a03770s1fHT32r39qLISplo3tTavY4PO0HSdfRh4XsGbEpqp1hLTe0KaUaWHdEUmclTaHaEUjWUo6ND7ABZydKoRCqKxQt3Ga0LdFci7oRS+WIV4JxUgq2Ogl5oSzGb0ypNQTBUdywiyDwHERiJD1RCaGOHBgUFZa8wVG1UYjhbOGnG2sc3KiTX0hSWpYW+K/d8WnyhCni9cyyWml7Kobp/IhZgBkjr03VpVSmceu1pFUjOCWKt25kRhjYWCxASO7GXZ7KiqJflutTnvN54cIRbd4sYm8pKx5hCL90uCg5xjcnFvBQ5vD+znL94BRjfDaJFJMf3BQ9dWdpXZ7EohYLT0iQKzm2Tz4/P1HJyfapt7BBGmjhpf0CarEY7R5xP63RVagiTsOtI+8ufGVw0RYxlNghYzIRYp9uGoiYUNtqgUCWQYXZ/QvwzPPg+v4d2N5WqgihAMszCfWmPsXpjje67SxRcDk3YAzB6iBKaJheqgBvzWexuNXB1ZhTjs6M4qDRwZXIUV37+8FtAoN1veP+bvvPfU0Rrmh4gqTW5RX1fyEo3t9du1ptyHPU9IbP+pxm3dG9Mvmw/PML03SLQBcqrh/jk8ZnU8YzE3a06Jhdygg+vnh/j1x8d9IWWLE9K2AJb/+dX0vHlCU/5wSHGlwq9TI99/d4A30HuF7JS6fltKJzvJXyCQkwIBxqkt4+l+4Us9x/29EKj0aZ1u0tkjHSGDyrHsl0xFNjZ5d48tah5ez9Q1O04lFePsHBvDOc84Fw9kraxnAl4SxMcJU93b5KlfiHLgw7J7dn4SBuc8KSI7TH2+n1ezuKGzRBJVrxC+oUsm6BMZ9vs7vKkx58Q8fiLFRrrgtJaXXDgxnwOO1t1VVifUMTj7pv8XYABKp/zYFSLls0vDtGNkz43V7fnNan3c5U+IBt+C2TkaNogM6I/bgqnN5qnhx8f+SKlfxwAlkWHNENbDqdN/bGEFCMdJ2eDtDZRn0fk7BxdmhiVRKhfyHz4hx+7jjQetPvDozHSR7//tI/sPKABDWhAAxrQgAY0oAENaEADGtCABjSgAQ1oQAMaEDXwL31xDjHrRq2qAAAAAElFTkSuQmCC",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/melone_giallo_in_mano.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

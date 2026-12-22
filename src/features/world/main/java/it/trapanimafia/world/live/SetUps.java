@@ -475,6 +475,27 @@ public final class SetUps {
 	}
 
 	/** Takes away the blocks that are still as they were put. @return those that cannot be looked at now */
+	/** Changes the look of a block that something of today has put there, so that it still goes away with it. */
+	public static void cambia(ServerLevel city, BlockPos at, BlockState state) {
+		if (standing == null) {
+			return;
+		}
+		for (Map.Entry<String, Up> e : standing.entrySet()) {
+			List<Placed> blocks = e.getValue().blocks();
+			for (int k = 0; k < blocks.size(); k++) {
+				Placed p = blocks.get(k);
+				if (p.pos() == at.asLong()) {
+					List<Placed> now = new ArrayList<>(blocks);
+					now.set(k, new Placed(p.pos(), state, p.was()));
+					e.setValue(new Up(e.getValue().day(), e.getValue().from(), e.getValue().to(), List.copyOf(now)));
+					city.setBlock(at, state, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+					city.getServer().overworld().setAttached(Saved.STANDING, new HashMap<>(standing));
+					return;
+				}
+			}
+		}
+	}
+
 	private static List<Placed> takeDown(ServerLevel city, List<Placed> blocks) {
 		List<Placed> left = new ArrayList<>();
 		for (Placed p : blocks) {

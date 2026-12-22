@@ -74,6 +74,7 @@ public final class Paesani {
 			close = List.of();
 			looked = Long.MIN_VALUE;
 			Villeggianti.clear();
+			Ambulanti.clear();
 		});
 	}
 
@@ -222,6 +223,7 @@ public final class Paesani {
 				}
 			}
 			out.addAll(Villeggianti.near(p.getX(), p.getZ(), day));
+			out.addAll(Ambulanti.near(p.getX(), p.getZ(), day));
 		}
 		close = List.copyOf(out);
 		return close;
@@ -261,6 +263,14 @@ public final class Paesani {
 		}
 	}
 
+	/** Gives back to some people what the players have been to them. */
+	static void ricorda(List<Resident> who) {
+		Map<String, Map<String, Resident.Relation>> known = server == null ? null : server.overworld().getAttached(ResidentsFeature.LEGAMI);
+		for (Resident r : known == null ? List.<Resident>of() : who) {
+			known.getOrDefault(r.id().toString(), Map.of()).forEach((player, relation) -> r.know(UUID.fromString(player), relation));
+		}
+	}
+
 	/** Writes down whom the players know in the towns: at the end, when a square is let go, and with the world. */
 	static void save() {
 		if (server == null) {
@@ -279,6 +289,10 @@ public final class Paesani {
 					found++;
 				}
 			}
+		}
+		for (Resident r : Ambulanti.conosciuti()) {
+			all.put(r.id().toString(), r.relationsByString());
+			found++;
 		}
 		if (found > 0) {
 			server.overworld().setAttached(ResidentsFeature.LEGAMI, all);
@@ -307,6 +321,10 @@ public final class Paesani {
 		Gente g = WHERE.get(r.id());
 		long day = it.trapanimafia.core.CityCalendar.day(clock);
 		double hour = it.trapanimafia.core.CityCalendar.hour(clock);
+		Programme.Duty market = Ambulanti.compra(r, day, hour);
+		if (market != null) {
+			return market;
+		}
 		Programme.Duty sea = Bathers.paesano(g, r, day, hour);
 		return sea != null ? sea : FrescoPaesi.duty(g, r, day, hour);
 	}

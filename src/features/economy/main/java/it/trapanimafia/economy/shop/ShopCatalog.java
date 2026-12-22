@@ -215,9 +215,27 @@ public final class ShopCatalog {
 		return OFFERS.containsKey(kind);
 	}
 
-	/** What a stall of the market, or of a feast, sells. */
+	/** What a stall of the market, or of a feast, sells; {@code tipico_...} what a town of the province is known for. */
 	public static List<Offer> stall(String goods) {
-		return STALLS.getOrDefault(goods, List.of());
+		return goods.startsWith("tipico_") ? tipici(goods.substring(7)) : STALLS.getOrDefault(goods, List.of());
+	}
+
+	/** What the trades of a town make, bought there: less than anywhere else (phase 20 [PV-24]). */
+	private static final Map<String, List<Offer>> TIPICI = Map.ofEntries(Map.entry("vino", List.of(new Offer("trapani_mafia:mostarda", 320, 30))), Map.entry("olio", List.of(new Offer("trapani_mafia:olio_nuovo", 950, 20), new Offer("trapani_mafia:olive_condite", 210, 30))),
+			Map.entry("grano", List.of(new Offer("trapani_mafia:busiate", 170, 40), new Offer("trapani_mafia:semola", 130, 40))), Map.entry("melone", List.of(new Offer("trapani_mafia:melone_giallo", 260, 30))),
+			Map.entry("aglio", List.of(new Offer("trapani_mafia:aglio_nubia", 400, 24))), Map.entry("capperi", List.of(new Offer("trapani_mafia:capperi", 520, 30))), Map.entry("sale", List.of(new Offer("trapani_mafia:sale_trapani", 160, 40))),
+			Map.entry("pesce", List.of(new Offer("trapani_mafia:sgombro", 280, 30))), Map.entry("formaggio", List.of(new Offer("trapani_mafia:pecorino", 310, 24), new Offer("trapani_mafia:ricotta", 220, 24))),
+			Map.entry("marmo", List.of(new Offer("trapani_mafia:mortaio_marmo", 2400, 6))), Map.entry("ortaggi", List.of(new Offer("trapani_mafia:pomodori", 42, 60), new Offer("trapani_mafia:mandorle", 60, 40))),
+			Map.entry("agrumi", List.of(new Offer("trapani_mafia:arance", 38, 60))));
+
+	public static List<Offer> tipici(String comune) {
+		it.trapanimafia.core.provincia.Comuni.Profilo c = it.trapanimafia.core.provincia.Comuni.of(comune);
+		return c == null ? List.of() : c.filiere().stream().flatMap(f -> TIPICI.getOrDefault(f, List.of()).stream()).toList();
+	}
+
+	/** What something is worth, new, in cents: what the cheapest who sells it asks; 0 for what nobody sells. */
+	public static long valore(String itemId) {
+		return java.util.stream.Stream.of(OFFERS.values().stream(), STALLS.values().stream(), TIPICI.values().stream()).flatMap(s -> s).flatMap(List::stream).filter(o -> o.itemId().equals(itemId)).mapToLong(Offer::priceCents).min().orElse(0);
 	}
 
 	/** Everything that is for sale somewhere. */
@@ -225,6 +243,7 @@ public final class ShopCatalog {
 		java.util.Set<String> out = new java.util.TreeSet<>();
 		OFFERS.values().forEach(l -> l.forEach(o -> out.add(o.itemId())));
 		STALLS.values().forEach(l -> l.forEach(o -> out.add(o.itemId())));
+		TIPICI.values().forEach(l -> l.forEach(o -> out.add(o.itemId())));
 		return out;
 	}
 }

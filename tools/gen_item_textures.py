@@ -483,6 +483,99 @@ def pomodori():
     return s
 
 
+def olio_nuovo():
+    """A tin of new oil, green as it comes from the mill, with a branch of olive on it."""
+    s = Sprite(81)
+    s.rect(4, 4, 11, 14, (74, 112, 58))
+    for y in range(4, 15):
+        s.px(4, y, (104, 146, 82)); s.px(11, y, (52, 82, 42))
+    s.rect(5, 6, 10, 12, (240, 228, 184))
+    for x, y in ((6, 11), (7, 10), (8, 9), (9, 8)):
+        s.px(x, y, (112, 92, 52))
+    for x, y in ((6, 9), (7, 8), (9, 10), (8, 11), (10, 7)):
+        s.px(x, y, (92, 124, 52))
+    s.px(9, 9, (62, 58, 84)); s.px(7, 11, (62, 58, 84))
+    s.rect(6, 2, 8, 3, (206, 170, 62)); s.px(6, 2, (240, 212, 116))
+    s.outline((30, 44, 26))
+    return s
+
+
+def melone_giallo():
+    """The yellow melon of the dry fields, that keeps until Christmas: long, wrinkled, with its stalk."""
+    s = Sprite(82)
+    s.ellipse(8, 9, 6.6, 5.2, (240, 196, 46))
+    for k in range(4):
+        for x in range(3, 14):
+            y = 5 + k * 2 + (1 if (x + k) % 5 == 0 else 0)
+            if s.get(x, y)[3] and (x + k * 2) % 3:
+                s.px(x, y, (208, 154, 30))
+    for x, y in ((4, 7), (5, 6), (6, 6)):
+        s.px(x, y, (255, 236, 150))
+    s.px(13, 5, (112, 128, 54)); s.px(14, 4, (92, 106, 44)); s.px(14, 3, (92, 106, 44))
+    s.outline((94, 66, 14))
+    return s
+
+
+def capperi():
+    """A jar of capers under salt, a cloth over the lid."""
+    s = Sprite(83)
+    s.rect(3, 6, 12, 14, (214, 226, 222))
+    for y in range(7, 14):
+        for x in range(4, 12):
+            s.px(x, y, (84, 104, 50) if (x * 3 + y * 5) % 7 < 3 else (118, 138, 70) if (x + y) % 3 else (246, 248, 246))
+    for y in range(7, 13):
+        s.px(3, y, (240, 248, 246))
+    s.rect(3, 3, 12, 5, (196, 62, 52))
+    for x in range(3, 13, 2):
+        s.px(x, 3, (244, 236, 222)); s.px(x + 1, 4, (244, 236, 222)); s.px(x, 5, (244, 236, 222))
+    s.outline((48, 50, 44))
+    return s
+
+
+def arance():
+    """Two oranges and a leaf."""
+    s = Sprite(84)
+    s.ellipse(10.2, 7, 4.2, 4.2, (232, 126, 28))
+    s.ellipse(5.8, 10, 4.6, 4.6, (244, 142, 36))
+    s.px(4, 8, (255, 206, 134)); s.px(5, 7, (255, 194, 112)); s.px(9, 5, (252, 186, 104))
+    for x, y in ((5, 11), (8, 12), (12, 8), (3, 11)):
+        s.px(x, y, (214, 108, 20))
+    for x, y in ((11, 2), (12, 2), (13, 1), (12, 1), (13, 2)):
+        s.px(x, y, (74, 126, 50))
+    s.outline((96, 44, 10))
+    return s
+
+
+def mostarda():
+    """The sweet of the grape harvest: must boiled with flour and cinnamon, dried in its mould of a fish, almonds on it."""
+    s = Sprite(85)
+    s.ellipse(7, 8.6, 5.6, 4.2, (124, 58, 44))
+    for x, y in ((12, 5), (13, 4), (13, 5), (12, 6), (12, 10), (13, 11), (13, 12), (12, 11), (13, 6), (13, 10), (12, 7), (12, 9), (12, 8)):
+        s.px(x, y, (108, 48, 36))
+    for x, y in ((6, 7), (8, 6), (8, 9), (6, 10), (10, 8)):
+        s.px(x, y, (224, 178, 116)); s.px(x + 1, y, (190, 138, 82))
+    s.px(3, 8, (250, 236, 206)); s.px(4, 6, (164, 88, 66)); s.px(5, 5, (170, 96, 72))
+    s.outline((52, 22, 18))
+    return s
+
+
+def mortaio_marmo():
+    """A mortar of the marble of Custonaci with its pestle of wood: for the garlic of the pesto."""
+    s = Sprite(86)
+    for y in range(6, 14):
+        w = 5.8 - (0.5 if y > 10 else 0) - (1.2 if y > 12 else 0)
+        for x in range(16):
+            if abs(x + 0.5 - 7.5) <= w:
+                s.px(x, y, mul((236, 226, 206), 1.08 - 0.04 * (x - 2) - 0.02 * (y - 6)))
+    for x, y in ((3, 8), (4, 9), (5, 9), (8, 8), (9, 9), (10, 11), (6, 12), (11, 7)):
+        s.px(x, y, (196, 172, 138))
+    s.ellipse(7.5, 6, 5.2, 1.7, (150, 134, 112))
+    for x, y in ((8, 5), (9, 4), (10, 3), (11, 2), (12, 1), (9, 5), (10, 4), (11, 3), (12, 2), (13, 1)):
+        s.px(x, y, (176, 116, 62))
+    s.outline((78, 66, 52))
+    return s
+
+
 def mandorle():
     s = Sprite(64)
     for cx, cy in ((5, 6), (10.6, 7), (7.4, 11.2)):
@@ -1071,6 +1164,7 @@ ITEMS = {
         "cuscusu_crudo": cuscusu_crudo, "basilico": basilico,
         "brioche": brioche, "cornetto": cornetto, "scursunera": scursunera, "pupo_zucchero": pupo_zucchero, "frutta_martorana": frutta_martorana, "buccellato": buccellato,
         "muddica": muddica, "pasta_muddica": pasta_muddica, "cuoppu_panelle": cuoppu_panelle, "caldo_freddo": caldo_freddo,
+        "olio_nuovo": olio_nuovo, "melone_giallo": melone_giallo, "capperi": capperi, "arance": arance, "mostarda": mostarda, "mortaio_marmo": mortaio_marmo,
     },
     "economy": {"pupo": pupo, "strummula": strummula, "coffa": coffa, "pallone": pallone},
     "usi": {"corallo_grezzo": corallo_grezzo, "lamina_rame": lamina_rame, "ciondolo_corallo": ciondolo_corallo},

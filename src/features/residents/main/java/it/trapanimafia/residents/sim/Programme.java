@@ -82,6 +82,9 @@ public final class Programme {
 
 	public static void register() {
 		for (Fair f : Fair.all()) {
+			if (f.paese != null) {
+				continue; // the towns have their own traders (Ambulanti)
+			}
 			f.manned(n -> read() && MANNED.getOrDefault(f, Set.of()).contains(n));
 		}
 		Fresco.hosts(day -> {
@@ -110,7 +113,9 @@ public final class Programme {
 			SELLERS.clear();
 			MANNED.clear();
 			for (Fair f : Fair.all()) {
-				sellers(census, f);
+				if (f.paese == null) {
+					sellers(census, f);
+				}
 			}
 		}
 		return true;
@@ -358,7 +363,7 @@ public final class Programme {
 		long day = CityCalendar.day(clock);
 		double hour = CityCalendar.hour(clock);
 		for (Fair fair : Fair.all()) {
-			if (!fair.on(day) || hour < fair.opens - 0.6 || hour >= fair.closes + 0.2) {
+			if (fair.paese != null || !fair.on(day) || hour < fair.opens - 0.6 || hour >= fair.closes + 0.2) {
 				continue;
 			}
 			Fair.Stall stall = SELLERS.getOrDefault(fair, Map.of()).get(r.id());

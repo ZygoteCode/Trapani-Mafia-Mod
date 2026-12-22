@@ -108,7 +108,7 @@ public final class PopulationDirector {
 			Paesani.Gente home = Paesani.of(r.id());
 			if (home != null) {
 				plan(r, clock, home.places(), home.census(), !fresh);
-			} else if (Villeggianti.town(r.id()) != null) {
+			} else if (Villeggianti.town(r.id()) != null || Ambulanti.casa(r.id()) != null) {
 				plan(r, clock, places, census, !fresh); // the visitors of the towns have their day already
 			}
 			if (provinceCursor >= far.size()) {

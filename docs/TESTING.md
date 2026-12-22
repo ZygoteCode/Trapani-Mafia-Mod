@@ -86,6 +86,8 @@
 | `TurismoTest` | la folla mese per mese (il 38% tra luglio e agosto), che cosa decidono i sindaci, i lidi di ogni spiaggia, la marina di ogni comune, navetta e cartelli sulle strade vere |
 | `FiliereTest` | i mesi di ogni raccolto, il prezzo che va al contrario dell'annata, 25 cantine e frantoi con tutto quello che sta nel cortile sul terreno vero |
 | `ConferimentoTest` | la bolletta della pesa: tara, netto, gradi e resa, quello che cade non si paga; la paga di una giornata nei campi |
+| `MercatiTest` | i diciotto mercati settimanali: ogni banco in piedi sul terreno vero, nessuna compagnia in due paesi lo stesso giorno |
+| `BancoMercatoTest` | i prezzi al banco: meno dove una cosa si produce, di più da lontano; una mattina ripaga il posto |
 | `VilleggiantiTest` | chi viene nei paesi: quanti ad agosto e a febbraio, chi è al mare a mezzogiorno, sempre gli stessi |
 | `StatiDiPartitaTest` | l'elenco delle classi che tengono qualcosa di una partita è intero, e chiudere un mondo le rimette com'erano |
 | `FacceTest` | nessun modello della mod ha due facce diverse sullo stesso piano, che nel gioco sfarfallerebbero |

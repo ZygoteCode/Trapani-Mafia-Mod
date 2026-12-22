@@ -21,7 +21,8 @@ import java.util.List;
 public final class FoodFeature implements ModInitializer {
 	public static Item ARANCINA, PANE_CUNZATO, CANNOLO, CASSATELLA, GRANITA_MANDORLA, GRANITA_LIMONE, BUSIATE_PESTO,
 			BRIOCHE, CORNETTO, SCURSUNERA, PUPO_ZUCCHERO, FRUTTA_MARTORANA, BUCCELLATO,
-			CUSCUS_PESCE, RIANATA, CUOPPU_PANELLE, CALDO_FREDDO, CAFFE, CALIA_SIMENZA, OLIVE_CONDITE, PECORINO, TORRONE, FICODINDIA, AGLIO_NUBIA, SALE_TRAPANI, SEMOLA, BUSIATE, POMODORI, MANDORLE, RICOTTA, CAFFE_MACINATO, CUSCUSU_CRUDO, BASILICO, MUDDICA, PASTA_MUDDICA;
+			CUSCUS_PESCE, RIANATA, CUOPPU_PANELLE, CALDO_FREDDO, CAFFE, CALIA_SIMENZA, OLIVE_CONDITE, PECORINO, TORRONE, FICODINDIA, AGLIO_NUBIA, SALE_TRAPANI, SEMOLA, BUSIATE, POMODORI, MANDORLE, RICOTTA, CAFFE_MACINATO, CUSCUSU_CRUDO, BASILICO, MUDDICA, PASTA_MUDDICA,
+			OLIO_NUOVO, MELONE_GIALLO, CAPPERI, ARANCE, MOSTARDA, MORTAIO_MARMO;
 
 	@Override
 	public void onInitialize() {
@@ -52,6 +53,13 @@ public final class FoodFeature implements ModInitializer {
 		FICODINDIA = food("ficodindia", 3, 0.3f, 64, null);
 		AGLIO_NUBIA = ware("aglio_nubia", 16);
 		SALE_TRAPANI = ware("sale_trapani", 64);
+		// what each town of the province is known for (phase 20 [PV-19, PV-24])
+		OLIO_NUOVO = ware("olio_nuovo", 16);
+		MELONE_GIALLO = food("melone_giallo", 6, 0.4f, 16, null);
+		CAPPERI = ware("capperi", 16);
+		ARANCE = food("arance", 3, 0.4f, 64, null);
+		MOSTARDA = food("mostarda", 5, 0.5f, 16, null);
+		MORTAIO_MARMO = ware("mortaio_marmo", 1);
 		// what goes on the stove of who cooks at home
 		SEMOLA = ware("semola", 64);
 		BUSIATE = ware("busiate", 64);

@@ -139,6 +139,41 @@ class GenteAnteprimaTest {
 				out.add(o);
 			}
 		}
+		// the market of a town: the traders behind their stalls, and who buys before them: TRAPANI_MERCATO, any value
+		if (System.getenv("TRAPANI_MERCATO") != null) {
+			it.trapanimafia.world.live.Fairs.register();
+			List<Resident> buyers = new java.util.ArrayList<>(all.stream().flatMap(g -> g.census().residents().stream()).filter(r -> r.identity().age() >= 25).sorted(java.util.Comparator.comparingLong(r -> Math.floorMod(r.id().getLeastSignificantBits() * 31, 1_000_003L))).limit(80).toList());
+			for (var m : it.trapanimafia.world.live.Mercati.tutti()) {
+				int[] first = m.banchi().getFirst();
+				if (!m.oggi(day) || first[0] < x0 || first[0] >= x1 || first[2] < z0 || first[2] >= z1) {
+					continue;
+				}
+				Map<Resident, it.trapanimafia.world.signals.Premises.Spot> where = new java.util.LinkedHashMap<>();
+				for (Resident r : it.trapanimafia.residents.sim.Ambulanti.intorno(first[0], first[2], day, clock).keySet()) {
+					var duty = it.trapanimafia.residents.sim.Ambulanti.intorno(first[0], first[2], day, clock).get(r);
+					m.fiera().stalls().stream().filter(s -> s.seller().x() == duty.x() && s.seller().z() == duty.z()).findFirst().ifPresent(s -> where.put(r, s.seller()));
+				}
+				for (var s : m.fiera().stalls()) {
+					for (int k = 0; k < 2; k++) {
+						if ((s.number() * 7 + k * 5) % 9 < 6 && !buyers.isEmpty()) {
+							where.put(buyers.removeFirst(), s.customers().get(k));
+						}
+					}
+				}
+				for (var e : where.entrySet()) {
+					Resident r = e.getKey();
+					Activity doing = it.trapanimafia.residents.sim.Ambulanti.casa(r.id()) != null ? Activity.WORK : Activity.MARKET;
+					Resident.Identity who = r.identity();
+					Abitudini.Abitudine habit = Abitudini.of(new Abitudini.Momento(r.profession(), doing, who.female(), who.age(), who.index(), false, true, weather, false, CityCalendar.hour(clock), clock / 600, null, false));
+					Map<String, Object> o = person(r, doing.name(), new int[] {0, 0}, Aspetto.of(Vestire.look(r, Vestire.per(r.profession(), doing, who.female(), who.age(), who.index()), day)), habit.head(), habit.hand(), habit.other(), habit.habit() == null ? habit.act() : habit.habit());
+					o.put("x", e.getValue().x() + 0.5);
+					o.put("z", e.getValue().z() + 0.5);
+					o.put("y", e.getValue().y());
+					o.put("fisso", (e.getValue().way() * 90 + 180) % 360);
+					out.add(o);
+				}
+			}
+		}
 		// some people one wants to see standing somewhere, by age and by what they do: TRAPANI_GRUPPO="x,z,yaw,from,to,how many,SCHOOL;..."
 		String groups = System.getenv("TRAPANI_GRUPPO");
 		for (String one : groups == null || groups.isBlank() ? new String[0] : groups.split(";")) {

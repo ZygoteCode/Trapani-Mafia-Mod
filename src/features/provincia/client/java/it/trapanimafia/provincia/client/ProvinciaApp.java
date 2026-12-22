@@ -18,6 +18,7 @@ import it.trapanimafia.provincia.Amministrazione;
 import it.trapanimafia.provincia.Bollettino;
 import it.trapanimafia.provincia.CantieriEuro;
 import it.trapanimafia.provincia.CaseAntiche;
+import it.trapanimafia.provincia.BancoMercato;
 import it.trapanimafia.provincia.Commissioni;
 import it.trapanimafia.provincia.Conferimento;
 import it.trapanimafia.provincia.Consorzio;
@@ -52,6 +53,7 @@ import it.trapanimafia.provincia.Sedute;
 import it.trapanimafia.provincia.Testate;
 import it.trapanimafia.world.live.treno.Treni;
 import it.trapanimafia.world.signals.Linee;
+import it.trapanimafia.world.live.Mercati;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -506,6 +508,36 @@ final class ProvinciaApp implements PhoneApps.App {
 			y = offer(g, font, x, y, w, "trapani_mafia.conferimento.offri." + o.cosa(), "trapani_mafia.conferimento.offri_come", new Conferimento.Prendi(o.comune(), o.cosa()));
 		}
 		return y + 3;
+	}
+
+	/** The weekly market of a comune: its morning, what is worth taking there, and on the day the place one may rent. */
+	private int market(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s, Comuni.Profilo c) {
+		Mercati.Mercato m = Mercati.di(c.id());
+		if (m == null) {
+			return y;
+		}
+		String key = "trapani_mafia.banco_mercato.app.";
+		var level = Minecraft.getInstance().level;
+		double hour = level == null ? 0 : CityCalendar.hour(level.getOverworldClockTime());
+		boolean today = m.oggi(s.giorno) && hour < Mercati.CHIUDE;
+		int from = y;
+		Component when = Component.translatable(KEY + "giorno." + m.giorno());
+		y = wrap(g, font, Component.translatable(key + (today ? "oggi" : "quando"), when, CityCalendar.clock(Mercati.APRE), CityCalendar.clock(Mercati.CHIUDE)), x, y, w, today ? GOOD : INK);
+		int[] at = m.banchi().getFirst();
+		touch(x, from, x + w, y, () -> {
+			it.trapanimafia.world.route.GrandeVia.closed = () -> Strade.chiuse(s);
+			it.trapanimafia.world.client.Navigator.go(Component.translatable(key + "meta", c.nome()), at[0], at[2], 0x3F7A55);
+			Minecraft.getInstance().gui.setScreen(null);
+		});
+		y = wrap(g, font, Component.translatable(key + "conviene", String.join(", ", BancoMercato.conviene(c.id(), 3).stream().map(ProvinciaApp::merce).toList())), x, y, w, SOFT);
+		if (today && hour >= 6 && hour < Mercati.CHIUDE - 1) {
+			y = offer(g, font, x, y, w, key + "affitta", Component.translatable(key + "affitta_come", it.trapanimafia.economy.Money.format(BancoMercato.POSTO)), new BancoMercato.Affitta(c.id()));
+		}
+		return y + 2;
+	}
+
+	private static String merce(String item) {
+		return new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse(item))).getHoverName().getString();
 	}
 
 	/** What a comune lives on, its winery and its mill. */
@@ -1093,6 +1125,7 @@ final class ProvinciaApp implements PhoneApps.App {
 		y += 11;
 		y = water(g, font, x, y, w, s, c);
 		y = trades(g, font, x, y, w, s, c);
+		y = market(g, font, x, y, w, s, c);
 		y = crowd(g, font, x, y, w, s, c);
 		y = school(g, font, x, y, w, c);
 		y = errands(g, font, x, y, w, s, c);
