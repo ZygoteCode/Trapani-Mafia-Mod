@@ -61,6 +61,7 @@ public final class Paesani {
 	}
 
 	public static void register() {
+		FrescoPaesi.register();
 		ServerLifecycleEvents.SERVER_STARTED.register(s -> server = s);
 		ServerLifecycleEvents.SERVER_STOPPING.register(s -> save());
 		ServerLifecycleEvents.SERVER_STOPPED.register(s -> {
@@ -72,6 +73,7 @@ public final class Paesani {
 			READY.clear();
 			close = List.of();
 			looked = Long.MIN_VALUE;
+			Villeggianti.clear();
 		});
 	}
 
@@ -199,6 +201,7 @@ public final class Paesani {
 							try {
 								READY.add(make(key, seed));
 							} catch (RuntimeException e) {
+								ASKED.remove(key); // asked again the next time somebody comes near
 								TrapaniMafiaMod.LOGGER.error("Gente della provincia: riquadro {}", key, e);
 							}
 						});
@@ -218,6 +221,7 @@ public final class Paesani {
 					}
 				}
 			}
+			out.addAll(Villeggianti.near(p.getX(), p.getZ(), day));
 		}
 		close = List.copyOf(out);
 		return close;
@@ -237,6 +241,9 @@ public final class Paesani {
 
 	private static void keep(Gente g) {
 		ASKED.remove(g.key());
+		if (server != null && g.census().seed != server.overworld().getSeed()) {
+			return; // made for a world that has been closed meanwhile
+		}
 		MADE.put(g.key(), g);
 		Map<String, Map<String, Resident.Relation>> known = server == null ? null : server.overworld().getAttached(ResidentsFeature.LEGAMI);
 		for (Resident r : g.census().residents()) {
@@ -297,7 +304,11 @@ public final class Paesani {
 				return asked;
 			}
 		}
-		return null;
+		Gente g = WHERE.get(r.id());
+		long day = it.trapanimafia.core.CityCalendar.day(clock);
+		double hour = it.trapanimafia.core.CityCalendar.hour(clock);
+		Programme.Duty sea = Bathers.paesano(g, r, day, hour);
+		return sea != null ? sea : FrescoPaesi.duty(g, r, day, hour);
 	}
 
 	/** What the day asks of somebody of the towns: today the feast of the patron saint, when in the evening the whole town is in the square before the church. */
@@ -322,6 +333,12 @@ public final class Paesani {
 	public static Resident get(UUID id) {
 		Gente g = WHERE.get(id);
 		return g == null ? null : g.census().get(id);
+	}
+
+	/** The people of the square of a place, or null when they are not made yet. */
+	static Gente qui(int x, int z) {
+		CityRepository.Loaded city = CityRepository.get();
+		return MADE.get(city != null && city.data().inRegion(x, z) ? HINTERLAND : (long) Math.floorDiv(x, CityRepository.SIDE) << 32 | Math.floorDiv(z, CityRepository.SIDE) & 0xFFFFFFFFL);
 	}
 
 	/** The people and the places somebody of the towns belongs to, or null for whoever is not one of them. */

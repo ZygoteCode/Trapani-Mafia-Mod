@@ -83,6 +83,11 @@
 | `CaseVuoteTest` | sulle case vere di Vita e San Vito: chiuse quante devono, sempre le stesse, d'estate riaperte; cartelli, assi ed erbacce trovano posto a Vita, Salemi, Partanna |
 | `CaseEuroTest` | dodici case vecchie in ogni comune dei bandi; in rovina, in cantiere e finite sulle strade vere di quattro paesi senza perdere un blocco; posto per cartello, cassone, ponteggio e tavola dei vicini |
 | `ServiziDiPaeseTest` | il giro dello scuolabus in ogni comune che ha una scuola sulla mappa, il lenzuolo e i banchi sul muro vero, un punto all'aperto davanti a ognuna di 329 farmacie e botteghe, le cassette sui moli delle isole |
+| `TurismoTest` | la folla mese per mese (il 38% tra luglio e agosto), che cosa decidono i sindaci, i lidi di ogni spiaggia, la marina di ogni comune, navetta e cartelli sulle strade vere |
+| `VilleggiantiTest` | chi viene nei paesi: quanti ad agosto e a febbraio, chi è al mare a mezzogiorno, sempre gli stessi |
+| `StatiDiPartitaTest` | l'elenco delle classi che tengono qualcosa di una partita è intero, e chiudere un mondo le rimette com'erano |
+| `FacceTest` | nessun modello della mod ha due facce diverse sullo stesso piano, che nel gioco sfarfallerebbero |
+| `PassoTest` | nessuno chiede al server la velocità di un mezzo guidato da un giocatore con il metodo sbagliato, e ogni mezzo prestato per un turno torna indietro |
 | `GenteParlaTest` | ogni fatto e ogni risposta sulla gente dei paesi intera nelle tre lingue |
 | `IncendioTest` | il pericolo mese per mese; trentadue incendi su terreni veri di otto comuni: finiscono sempre, vanno col vento, non toccano case né mare, l'aiuto li riduce, lo stesso seme dà lo stesso incendio |
 | `VoloTest` | elicottero e aereo arrivano da lontano, passano sul punto col carico, se ne vanno senza scatti e mai sotto venti blocchi |

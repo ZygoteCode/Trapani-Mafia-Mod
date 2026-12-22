@@ -2,79 +2,49 @@
   "format_version": "26.3",
   "parent": "minecraft:block/block",
   "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/arredi/croce_farmacia.bbmodel)",
-  "texture_size": [
-    32,
-    32
-  ],
+  "ambientocclusion": false,
   "textures": {
-    "0": "trapani_mafia:block/arredi/croce_farmacia",
-    "particle": "trapani_mafia:block/arredi/croce_farmacia"
+    "0": "trapani_mafia:block/arredi/croce_led",
+    "particle": "trapani_mafia:block/arredi/croce_led"
   },
   "elements": [
     {
-      "name": "braccio_verticale",
+      "name": "cassa_verticale",
       "from": [
         7,
         2.5,
-        6.5
+        6
       ],
       "to": [
         9,
         13.5,
-        9.5
+        10
       ],
-      "rotation": {
-        "angle": 0,
-        "axis": "y",
-        "origin": [
-          8,
-          8,
-          8
-        ]
-      },
       "faces": {
         "north": {
           "uv": [
-            8,
+            11,
             0,
-            9,
-            1.5
-          ],
-          "texture": "#0"
-        },
-        "east": {
-          "uv": [
-            3.25,
-            1.25,
-            4.75,
-            6.75
+            11.5,
+            2.75
           ],
           "texture": "#0"
         },
         "south": {
           "uv": [
-            9,
+            11,
             0,
-            10,
-            1.5
-          ],
-          "texture": "#0"
-        },
-        "west": {
-          "uv": [
-            3.25,
-            1.25,
-            4.75,
-            6.75
+            11.5,
+            2.75
           ],
           "texture": "#0"
         },
         "up": {
           "uv": [
-            10,
-            0,
             11,
-            1.5
+            0,
+            11.5,
+            1
           ],
           "texture": "#0"
         },
@@ -82,8 +52,116 @@
           "uv": [
             11,
             0,
-            12,
-            1.5
+            11.5,
+            1
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "cassa_sinistra",
+      "from": [
+        7,
+        6,
+        2.5
+      ],
+      "to": [
+        9,
+        10,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            0,
+            11.5,
+            1
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            11,
+            0,
+            11.5,
+            0.875
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            11,
+            0,
+            11.5,
+            0.875
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "cassa_destra",
+      "from": [
+        7,
+        6,
+        10
+      ],
+      "to": [
+        9,
+        10,
+        13.5
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            11,
+            0,
+            11.5,
+            1
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            11,
+            0,
+            11.5,
+            0.875
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            11,
+            0,
+            11.5,
+            0.875
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "luci_ovest",
+      "from": [
+        6.98,
+        2.5,
+        2.5
+      ],
+      "to": [
+        6.98,
+        13.5,
+        13.5
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0.0375,
+            0.0375,
+            10.9625,
+            10.9625
           ],
           "texture": "#0"
         }
@@ -91,78 +169,24 @@
       "light_emission": 15
     },
     {
-      "name": "braccio_orizzontale",
+      "name": "luci_est",
       "from": [
-        7,
-        6.5,
+        9.02,
+        2.5,
         2.5
       ],
       "to": [
-        9,
-        9.5,
+        9.02,
+        13.5,
         13.5
       ],
-      "rotation": {
-        "angle": 0,
-        "axis": "y",
-        "origin": [
-          8,
-          8,
-          8
-        ]
-      },
       "faces": {
-        "north": {
-          "uv": [
-            12,
-            0,
-            13,
-            1.5
-          ],
-          "texture": "#0"
-        },
         "east": {
           "uv": [
-            1.25,
-            3.25,
-            6.75,
-            4.75
-          ],
-          "texture": "#0"
-        },
-        "south": {
-          "uv": [
-            13,
-            0,
-            14,
-            1.5
-          ],
-          "texture": "#0"
-        },
-        "west": {
-          "uv": [
-            1.25,
-            3.25,
-            6.75,
-            4.75
-          ],
-          "texture": "#0"
-        },
-        "up": {
-          "uv": [
-            8,
-            0,
-            13.5,
-            1
-          ],
-          "texture": "#0"
-        },
-        "down": {
-          "uv": [
-            8,
-            1,
-            13.5,
-            2
+            0.0375,
+            0.0375,
+            10.9625,
+            10.9625
           ],
           "texture": "#0"
         }
@@ -173,75 +197,48 @@
       "name": "braccetto",
       "from": [
         7.5,
-        7.3,
+        7.5,
         13.5
       ],
       "to": [
         8.5,
-        8.7,
-        15.5
+        8.5,
+        15.2
       ],
-      "rotation": {
-        "angle": 0,
-        "axis": "y",
-        "origin": [
-          8,
-          8,
-          14.5
-        ]
-      },
       "faces": {
-        "north": {
-          "uv": [
-            11,
-            2,
-            11.5,
-            2.7
-          ],
-          "texture": "#0"
-        },
         "east": {
           "uv": [
-            8,
-            2,
-            9,
-            2.7
-          ],
-          "texture": "#0"
-        },
-        "south": {
-          "uv": [
-            11.5,
-            2,
-            12,
-            2.7
+            11,
+            4,
+            11.425,
+            4.25
           ],
           "texture": "#0"
         },
         "west": {
           "uv": [
-            9,
-            2,
-            10,
-            2.7
+            11,
+            4,
+            11.425,
+            4.25
           ],
           "texture": "#0"
         },
         "up": {
           "uv": [
-            10,
-            2,
-            10.5,
-            3
+            11,
+            4,
+            11.25,
+            4.425
           ],
           "texture": "#0"
         },
         "down": {
           "uv": [
-            10.5,
-            2,
             11,
-            3
+            4,
+            11.25,
+            4.425
           ],
           "texture": "#0"
         }
@@ -251,75 +248,66 @@
       "name": "piastra",
       "from": [
         6.5,
-        6,
-        15.5
+        5.8,
+        15.2
       ],
       "to": [
         9.5,
-        10,
+        10.2,
         16
       ],
-      "rotation": {
-        "angle": 0,
-        "axis": "y",
-        "origin": [
-          8,
-          8,
-          15.75
-        ]
-      },
       "faces": {
         "north": {
           "uv": [
-            12,
-            2,
-            13.5,
-            4
+            11,
+            4,
+            11.75,
+            5.1
           ],
           "texture": "#0"
         },
         "east": {
           "uv": [
-            15,
-            2,
-            15.25,
-            4
+            11,
+            4,
+            11.2,
+            5.1
           ],
           "texture": "#0"
         },
         "south": {
           "uv": [
-            13.5,
-            2,
-            15,
-            4
+            11,
+            4,
+            11.75,
+            5.1
           ],
           "texture": "#0"
         },
         "west": {
           "uv": [
-            15.5,
-            2,
-            15.75,
-            4
+            11,
+            4,
+            11.2,
+            5.1
           ],
           "texture": "#0"
         },
         "up": {
           "uv": [
-            12,
+            11,
             4,
-            13.5,
-            4.25
+            11.75,
+            4.2
           ],
           "texture": "#0"
         },
         "down": {
           "uv": [
-            13.5,
+            11,
             4,
-            15,
-            4.25
+            11.75,
+            4.2
           ],
           "texture": "#0"
         }

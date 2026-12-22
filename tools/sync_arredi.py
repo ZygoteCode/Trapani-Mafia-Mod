@@ -38,6 +38,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import arredi_interni as interni  # noqa: E402
+import facce  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ART = os.path.join(ROOT, "art", "blockbench")
@@ -56,7 +57,7 @@ GLOW = {
     "casetta_natale": {"ghirlanda": 13},
     "faro_palco": {"vetro": 15},
     "transenna": {"lampada": 13},
-    "croce_farmacia": {"braccio_verticale": 15, "braccio_orizzontale": 15},
+    "croce_farmacia": {"luci_ovest": 15, "luci_est": 15},
     "lampara": {"vetro": 15},
     "lampione_storico": {"vetri": 15},
     "lanterna_braccio": {"vetri": 15},
@@ -193,7 +194,7 @@ def textures_of(model):
 
 def project(name):
     """The Blockbench project a model comes from, under art/blockbench."""
-    for folder in ("architettura", "arredi", "interni", "botteghe", "mercato", "palasport", "soccorso", "fiocchi", "traslochi", "friggitoria", "cumuli", "operatore", "acqua", "pulizia", "potature", "cimitero", "ztl", "carburante", "bici", "corrieri", "posta", "industria", "quartieri", "cantiere", "lavori", "protezione", "paese", "strada", "spiaggia", "monumenti", "palazzi"):
+    for folder in ("architettura", "arredi", "interni", "botteghe", "mercato", "palasport", "soccorso", "fiocchi", "traslochi", "friggitoria", "cumuli", "operatore", "acqua", "pulizia", "potature", "cimitero", "ztl", "carburante", "bici", "corrieri", "posta", "industria", "quartieri", "cantiere", "lavori", "protezione", "paese", "estate", "strada", "spiaggia", "monumenti", "palazzi"):
         if os.path.exists(os.path.join(ART, folder, name + ".bbmodel")):
             return folder + "/" + name + ".bbmodel"
     return "arredi/" + name + ".bbmodel"
@@ -251,9 +252,12 @@ def paints(model_id):
     return [(model_id + "_" + c, lambda ref, c=c: painted(ref, stem, colours[0], c)) for c in colours]
 
 
-def load(name):
+def load(name, apart=True):
     with open(os.path.join(ART, "export", "block", "arredi", name + ".json"), encoding="utf-8") as f:
-        return json.load(f)
+        model = json.load(f)
+    if apart:
+        facce.separa(model)  # not for the shapes one walks into: those are as they were drawn
+    return model
 
 
 def lighted(model):
@@ -415,8 +419,10 @@ def split(model_id, model, parts, name, source=None):
     for k, part_elements in by_part.items():
         for e in part_elements:
             for corner in ("from", "to"):
+                e[corner] = [-16 if -16.3 < v < -16 else 32 if 32 < v < 32.3 else v for v in e[corner]]  # the hundredths of facce.separa
                 if any(v < -16 or v > 32 for v in e[corner]):
                     raise SystemExit(name + ": element " + str(e.get("name")) + " goes past -16..32 in part " + str(k))
+        facce.rientra(part_elements)
         refs.append(model_file(name + "_" + str(k), finish(model, source or name, part_elements, textures)))
     return refs
 
@@ -644,7 +650,7 @@ def boxes(name, piece):
         return given
     solid = [given[:3] + given[3:]] if given else [
         [min(e["from"][i], e["to"][i]) for i in range(3)] + [max(e["from"][i], e["to"][i]) for i in range(3)]
-        for e in load(name)["elements"] if piece.get("soft") or min(abs(e["from"][i] - e["to"][i]) for i in range(3)) > 0.2]
+        for e in load(name, False)["elements"] if piece.get("soft") or min(abs(e["from"][i] - e["to"][i]) for i in range(3)) > 0.2]
     out = []
     tall = max(p[1] for p in parts)
     for dx, dy, dz in parts:

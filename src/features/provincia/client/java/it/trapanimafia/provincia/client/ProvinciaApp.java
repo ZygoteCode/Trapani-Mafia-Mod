@@ -6,6 +6,7 @@ import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.provincia.Allerte;
 import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.core.provincia.Comuni.Problema;
+import it.trapanimafia.core.provincia.Folla;
 import it.trapanimafia.core.provincia.Mappa;
 import it.trapanimafia.economy.Money;
 import it.trapanimafia.memoria.client.MemoriaClient;
@@ -22,12 +23,15 @@ import it.trapanimafia.provincia.Consorzio;
 import it.trapanimafia.provincia.Demografia;
 import it.trapanimafia.provincia.Elezioni;
 import it.trapanimafia.provincia.GiroAutobotte;
+import it.trapanimafia.provincia.Navetta;
+import it.trapanimafia.provincia.NavettaPlan;
 import it.trapanimafia.provincia.ProvinciaServer;
 import it.trapanimafia.provincia.Racconto;
 import it.trapanimafia.provincia.Rinascita;
 import it.trapanimafia.provincia.StatoProvincia;
 import it.trapanimafia.provincia.Strade;
 import it.trapanimafia.provincia.Tratte;
+import it.trapanimafia.provincia.Turismo;
 import it.trapanimafia.provincia.fuoco.Rischio;
 import it.trapanimafia.viaggi.Provincia;
 import it.trapanimafia.viaggi.Rotte;
@@ -245,10 +249,26 @@ final class ProvinciaApp implements PhoneApps.App {
 			y = wrap(g, font, Component.translatable("trapani_mafia.fuoco.consiglio." + level.name().toLowerCase(Locale.ROOT)), x, y, w, SOFT) + 3;
 		} else if (theme == Problema.SPOPOLAMENTO) {
 			y = leaving(g, font, x, y, w, s);
+		} else if (theme == Problema.TURISMO) {
+			y = fullest(g, font, x, y, w, s);
 		}
 		y = wrap(g, font, Component.translatable(KEY + "meteo", Racconto.SCHERMO.tempo(s.giorno)), x, y, w, SOFT) + 3;
 		y = wrap(g, font, Component.translatable(KEY + "ultime").withStyle(ChatFormatting.BOLD), x, y, w, HEAD);
 		return news(g, font, x, y, w, s, null, 6);
+	}
+
+	/** The towns with the most visitors today, and how long the queue is. */
+	private int fullest(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s) {
+		y = wrap(g, font, Component.translatable("trapani_mafia.al_mare.titolo").withStyle(ChatFormatting.BOLD), x, y, w, HEAD);
+		for (Comuni.Profilo c : Comuni.all().stream().sorted(java.util.Comparator.comparingInt((Comuni.Profilo c) -> -Folla.di(c, s.giorno))).limit(8).toList()) {
+			int from = y, much = Folla.di(c, s.giorno), bar = 52;
+			g.text(font, font.plainSubstrByWidth(c.nome(), w - bar - 4), x, y, INK, false);
+			g.fill(x + w - bar, y + 2, x + w, y + 7, 0xFFD6DCE2);
+			g.fill(x + w - bar, y + 2, x + w - bar + Math.max(1, bar * much / 135), y + 7, much >= Folla.PIENO ? 0xFFC9705E : much >= 55 ? 0xFFE0A93E : 0xFF6FAE86);
+			y += 11;
+			touch(x, from, x + w, y, () -> show(c.id()));
+		}
+		return y + 4;
 	}
 
 	/** The towns that have lost the most people in the last twelve years of the calendar, and those that have gained some. */
@@ -422,6 +442,34 @@ final class ProvinciaApp implements PhoneApps.App {
 		return y + 15;
 	}
 
+	/** How full of visitors a comune is today: the bar with the mark of where it is full, the queue, what the mayor has set up, and the offer to drive the shuttle. */
+	private int crowd(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s, Comuni.Profilo c) {
+		String key = "trapani_mafia.al_mare.";
+		int much = Folla.di(c, s.giorno), full = w * 100 / 135;
+		g.text(font, Component.translatable(key + "titolo"), x, y, INK, false);
+		y += 10;
+		g.fill(x, y, x + w, y + 5, 0xFFD6DCE2);
+		g.fill(x, y, x + Math.max(2, w * much / 135), y + 5, much >= Folla.PIENO ? 0xFFC9705E : much >= 55 ? 0xFFE0A93E : 0xFF6FAE86);
+		g.fill(x + full, y - 1, x + full + 1, y + 6, SOFT);
+		y = wrap(g, font, Component.translatable(key + "livello." + (much >= Folla.PIENO && Folla.meta(c) ? "pieno" : much >= 55 ? "vivo" : much >= 25 ? "mosso" : "vuoto")), x, y + 8, w, SOFT);
+		int queue = Folla.coda(c, s.giorno, 10.5);
+		if (queue > 0) {
+			y = wrap(g, font, Component.translatable(key + "coda", queue), x, y, w, BAD);
+		}
+		if (s.turismo.misure.getOrDefault(c.id(), "").contains(Turismo.CHIUSO)) {
+			y = wrap(g, font, Component.translatable(key + "posti_contati"), x, y, w, GOLD);
+		}
+		NavettaPlan.Linea line = Turismo.navetta(s, c.id()) ? NavettaPlan.di(c.id()) : null;
+		if (line != null) {
+			var level = Minecraft.getInstance().level;
+			y = wrap(g, font, Component.translatable(key + "navetta_c_e", line.parcheggio().via()), x, y, w, INK);
+			if (level != null && Navetta.serve(s, c.id(), s.giorno, CityCalendar.hour(level.getOverworldClockTime()))) {
+				y = offer(g, font, x, y, w, "trapani_mafia.navetta.guida", Component.translatable("trapani_mafia.navetta.guida_come", line.parcheggio().via()), new Navetta.Prendi(c.id()));
+			}
+		}
+		return y + 3;
+	}
+
 	/** The bus of the school of a comune: how long its round is, when one may ask for it, and in the right half hour the offer to drive it. */
 	private int school(GuiGraphicsExtractor g, Font font, int x, int y, int w, Comuni.Profilo c) {
 		String key = "trapani_mafia.scuolabus.";
@@ -437,10 +485,14 @@ final class ProvinciaApp implements PhoneApps.App {
 
 	/** Something one can offer to do: a touch sends it and puts the phone away. */
 	private int offer(GuiGraphicsExtractor g, Font font, int x, int y, int w, String what, String how, CustomPacketPayload send) {
+		return offer(g, font, x, y, w, what, Component.translatable(how), send);
+	}
+
+	private int offer(GuiGraphicsExtractor g, Font font, int x, int y, int w, String what, Component how, CustomPacketPayload send) {
 		int from = y + 1;
 		g.fill(x, from, x + 2, from + 20, HEAD);
 		y = wrap(g, font, Component.translatable(what).withStyle(ChatFormatting.UNDERLINE, ChatFormatting.BOLD), x + 6, from, w - 6, LINK);
-		y = wrap(g, font, Component.translatable(how), x + 6, y, w - 6, SOFT);
+		y = wrap(g, font, how, x + 6, y, w - 6, SOFT);
 		touch(x, from, x + w, y, () -> {
 			ClientPlayNetworking.send(send);
 			Minecraft.getInstance().gui.setScreen(null);
@@ -961,6 +1013,7 @@ final class ProvinciaApp implements PhoneApps.App {
 		g.fill(x + w - 72, y + 2, x + w - 72 + (int) (72 * p.decoro / 100), y + 7, CartaProvincia.indice(p.decoro));
 		y += 11;
 		y = water(g, font, x, y, w, s, c);
+		y = crowd(g, font, x, y, w, s, c);
 		y = school(g, font, x, y, w, c);
 		y = errands(g, font, x, y, w, s, c);
 		y = people(g, font, x, y, w, s, c);

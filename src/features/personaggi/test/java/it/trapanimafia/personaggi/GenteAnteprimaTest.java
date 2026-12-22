@@ -110,6 +110,35 @@ class GenteAnteprimaTest {
 				out.add(o);
 			}
 		}
+		// the visitors of the summer, each on a sunbed, on a towel or in the water of the beach they have chosen: TRAPANI_ESTATE, any value
+		if (System.getenv("TRAPANI_ESTATE") != null) {
+			Map<Long, java.util.ArrayDeque<it.trapanimafia.world.signals.Premises.Spot>> free = new java.util.HashMap<>();
+			var data = it.trapanimafia.world.CityRepository.at((x0 + x1) / 2, (z0 + z1) / 2);
+			for (var s : it.trapanimafia.world.live.Lidi.all(data.data(), data.index())) {
+				free.put((long) s.x << 32 | s.z & 0xFFFFFFFFL, new java.util.ArrayDeque<>(s.posti()));
+			}
+			for (var e : it.trapanimafia.residents.sim.Villeggianti.intorno((x0 + x1) / 2.0, (z0 + z1) / 2.0, day, CityCalendar.hour(clock)).entrySet()) {
+				Resident r = e.getKey();
+				Activity doing = e.getValue().activity();
+				var places = doing == Activity.MARE ? free.get((long) e.getValue().x() << 32 | e.getValue().z() & 0xFFFFFFFFL) : null;
+				var spot = places == null ? null : places.poll();
+				int px = spot == null ? e.getValue().x() : spot.x(), pz = spot == null ? e.getValue().z() : spot.z();
+				if (!doing.outdoors() || px < x0 || px >= x1 || pz < z0 || pz >= z1 || doing == Activity.MARE && spot == null) {
+					continue;
+				}
+				Resident.Identity who = r.identity();
+				Abitudini.Abitudine habit = Abitudini.of(new Abitudini.Momento(r.profession(), doing, who.female(), who.age(), who.index(), spot != null && spot.seat(), true, weather, false, CityCalendar.hour(clock), clock / 600, null, false));
+				Map<String, Object> o = person(r, doing.name(), new int[] {px, pz}, Aspetto.of(Vestire.look(r, Vestire.per(r.profession(), doing, who.female(), who.age(), who.index()), day)), habit.head(), habit.hand(), habit.other(), habit.habit() == null ? habit.act() : habit.habit());
+				if (spot != null) {
+					o.put("x", px + 0.5);
+					o.put("z", pz + 0.5);
+					o.put("y", spot.y());
+					o.put("fisso", (spot.way() * 90 + 180) % 360);
+					o.put("siede", spot.seat());
+				}
+				out.add(o);
+			}
+		}
 		// some people one wants to see standing somewhere, by age and by what they do: TRAPANI_GRUPPO="x,z,yaw,from,to,how many,SCHOOL;..."
 		String groups = System.getenv("TRAPANI_GRUPPO");
 		for (String one : groups == null || groups.isBlank() ? new String[0] : groups.split(";")) {

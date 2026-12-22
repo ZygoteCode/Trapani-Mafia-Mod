@@ -1,5 +1,8 @@
 package it.trapanimafia.vehicles;
 
+import it.trapanimafia.core.provincia.Comuni;
+import it.trapanimafia.core.provincia.Folla;
+import it.trapanimafia.core.provincia.Marine;
 import it.trapanimafia.world.CityIndex;
 import it.trapanimafia.world.city.CityData;
 import it.trapanimafia.world.city.CityEnums;
@@ -157,7 +160,18 @@ public final class ParkingSpots {
 
 	/** Whether a spot has a car today: decided by its key, so the same cars are there when you come back. */
 	public static boolean occupied(long key) {
-		return Math.floorMod(mix(key), 100L) < OCCUPANCY;
+		return occupied(key, OCCUPANCY);
+	}
+
+	/** The same when so many places in a hundred are taken: the fuller a town is of visitors the more cars there are, and those that were there stay (phase 20 [PV-18]). */
+	public static boolean occupied(long key, int share) {
+		return Math.floorMod(mix(key), 100L) < share;
+	}
+
+	/** Of a hundred places about a point, how many are taken at an hour: in the towns by the sea it follows their visitors. */
+	public static int share(double x, double z, long day, double hour) {
+		Comuni.Profilo c = Comuni.at(x, z);
+		return c == null || c.id().equals("trapani") || !Folla.meta(c) || !Marine.vicino(c.id(), x, z) ? OCCUPANCY : Folla.posti(c, day, hour);
 	}
 
 	/** Mostly city cars, some three-wheelers and scooters. */

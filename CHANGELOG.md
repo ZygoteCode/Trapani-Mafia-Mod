@@ -5,6 +5,16 @@
 ### Lo Stato contro le mafie (fase 13)
 - **Le sedi vere delle istituzioni**: Procura e Tribunale al Palazzo di Giustizia di via XXX Gennaio, Questura con la Squadra mobile, Comandi provinciali di Carabinieri e Guardia di Finanza, Prefettura al Palazzo del Governo, Casa circondariale «Pietro Cerulli»; chi ha un ruolo lavora alla sua sede negli orari giusti; le targhe di Tribunale, Procura, Prefettura e carcere; l'indirizzo nelle convocazioni. Chiusi con le fonti gli ultimi tre punti aperti dello studio: la sezione DIA di Trapani dipende dal Centro operativo di Palermo, la 1ª sezione della Squadra mobile è «Criminalità organizzata e catturandi», lo SCICO nasce nel 1993.
 
+### Corretto
+- **Al volante**: l'esame di guida conta davvero la velocità e gli stop, il vigile ferma chi guida senza patente, la gente si scansa, le fermate di autobus, scuolabus, navetta, autobotte e camion valgono solo da fermi. Prima il server credeva sempre fermi i mezzi guidati dai giocatori.
+- **Il carburante si consuma**: il livello si vede salendo, la riserva avvisa, la pompa fa pagare quello che manca.
+- **I mezzi dei turni tornano alla ditta**: chi usciva dal gioco durante un turno si teneva l'autobus.
+- **Un mondo nuovo è davvero nuovo**: turni, ordini, «già fatto oggi», segni sulla mappa e chiamate del mondo di prima non passano più in quello aperto dopo.
+- **Niente soldi persi**: i pasti ordinati, i prestiti agli amici e il tagliando della sosta restano anche dopo aver chiuso il gioco; chi non c'era quando la consegna è mancata riceve il rimborso al ritorno.
+- **Niente più superfici che sfarfallano** su dondolo, bitte, serbatoi, finestre e altri 170 modelli.
+- **Arredi di strada rifatti**: cestino di ghisa con il coperchio, croce della farmacia con le file di luci, paletto, bitta con la ruggine al piede, ancora, dissuasore, vaso di gerani, nassa con la rete, treccia d'aglio rosso. Quello che nella realtà è tondo adesso è tondo.
+- I lampioni si riaccendono tutti dopo un blackout e i mastelli non restano in strada, anche dove non c'era nessuno. Se il file della mod è rovinato il gioco si ferma con un messaggio chiaro invece di salvare mare al posto dei paesi.
+
 ### La provincia viva (fase 20)
 - **Tutta la provincia a scala 1:1**: da San Vito Lo Capo a Pantelleria si cammina davvero, senza cambiare dimensione. 352.285 edifici con le loro altezze, 51.000 tratti di strada, le coste, i laghi, il rilievo: Marsala, Mazara, Alcamo, Castelvetrano, Salemi e tutti gli altri comuni, con le case vere della carta tecnica della Regione.
 - **La campagna vera**: i vigneti, gli uliveti e i frutteti dove stanno davvero, a filari nel verso del campo, sulla terra rossa o bruna; grano, sulla, meloni gialli e pomodori; pascoli, macchia con lentisco, timo, euforbia, palme nane, fichi d'India e agavi; serre a tunnel, muri a secco, pozzi, vasche, piscine, ruderi, 286 pale eoliche e i tralicci. Le piante cambiano con i mesi. Tutto in Blockbench.
@@ -24,6 +34,7 @@
 - **Commissioni per chi non può**: gli anziani dei paesi a volte hanno bisogno delle medicine, e la farmacia di turno è due paesi più in là, o della spesa. La busta è vera, la strada la dice il telefono, il grazie arriva dalla dispensa.
 - **Le isole vivono con la nave**: se non parte, i negozi di Favignana e Pantelleria si svuotano giorno dopo giorno; quando torna mezzo paese è al molo tra le cassette. Il pane lo può portare il giocatore da Trapani.
 - **I negozi dei paesi vendono**: comprare, prelevare, leggere gli orari e lavorare a bottega ora si può in tutta la provincia, non solo in città.
+- **L'estate al mare**: tutte le spiagge della provincia hanno i loro lidi, da San Vito a Tre Fontane e Triscina, con ombrelloni, pedalò, canoe, la rete da beach volley e il carretto delle granite, nuovi e fatti in Blockbench. Ad agosto i paesi si riempiono: villeggianti, famiglie in giornata con la borsa frigo, parcheggi completi, code, spiagge a posti contati. Il sindaco può mettere la navetta e la può guidare il giocatore. L'ombrellone si affitta, la sera gli anziani portano le sedie davanti alle porte.
 - **Il navigatore da paese a paese**: «Portami lì» nella pagina di ogni comune, o cercando un paese o una frazione nella guida; segue autostrada, statali e provinciali vere e gira intorno ai tratti chiusi. `/trapani vai paese <nome>`.
 - **La mappa del telefono e la minimappa** coprono tutta la provincia, il pannello del luogo dice contrada e comune.
 - **I venticinque comuni, veri**: confini, abitanti, patroni, strade e ferrovia della provincia di Trapani in dati con le fonti; la mappa nell'app Provincia, a zone o colorata per problema, con il giocatore e i tratti chiusi.

@@ -103,6 +103,8 @@ def main(argv):
         if "fisso" in p:  # who stands exactly there, looking that way: the queue behind the tanker
             near = [h for dx in (-0.7, 0, 0.7) for dz in (-0.7, 0, 0.7) for h in [place.ground(p["x"] + dx, p["z"] + dz)] if h is not None]
             y = max(near) if near else None  # on the kerb one stands as high as on the pavement
+            if "y" in p:
+                y = p["y"]
             at, yaw, talks = (p["x"], y, p["z"]) if y is not None else None, p["fisso"], False
         elif couple:  # two who walk together, or stop to talk: the second beside the first
             ax, ay, az, yaw, talks = couple
@@ -127,6 +129,10 @@ def main(argv):
             figure["poses"] = [["chiacchiera", round(rng.random() * 4, 2)]]
         if strolls and not talks:
             figure["turn"] = STEP if n % 2 else {k: [-v for v in w] for k, w in STEP.items()}
+        if p.get("siede"):  # on a sunbed or on a towel: the hips down, the legs before
+            figure["at"][1] = round(figure["at"][1] + 0.3 - 0.62 * figure["scale"] / 0.94, 2)
+            figure.pop("poses", None)
+            figure["turn"] = {"right_leg": [-84, -7, 0], "left_leg": [-84, 7, 0], "right_arm": [22 if n % 2 else -30, 0, 8], "left_arm": [22 if n % 3 else -40, 0, -8]}
         figures.append(figure)
     out = os.path.join(OUT, who + "-figure.json")
     with open(out, "w", encoding="utf-8") as f:

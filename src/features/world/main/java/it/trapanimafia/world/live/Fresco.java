@@ -26,16 +26,16 @@ import java.util.function.LongFunction;
  * "Pigghiari u friscu" (NC-16): on the evenings of summer, when it does not blow, the old people of the lanes take a chair out before
  * the door and sit there with the neighbours until it is time to sleep. The chairs stand with their backs to the wall on the two
  * sides of the door, where the lane has room for them and no traffic. Who sits there is the business of the residents: the world
- * knows the doors and the chairs.
+ * knows the doors and the chairs. In the towns of the province it is the same (phase 20 [PV-18]), door by door as somebody comes near.
  */
 public final class Fresco {
 	public static final double FROM = 18.8, TO = 23.0;
 	private static final int MOST = 4;
 
 	/** The chairs before one door, known by the column in front of it. */
-	public record Doorstep(int doorX, int doorZ, int x, int z, List<Spot> chairs) {
+	public record Doorstep(int doorX, int doorZ, int x, int z, List<Spot> chairs, boolean paese) {
 		private String id(int chair) {
-			return "fresco/" + doorX + "/" + doorZ + "/" + chair;
+			return (paese ? SetUps.FAR : "") + "fresco/" + doorX + "/" + doorZ + "/" + chair;
 		}
 	}
 
@@ -44,12 +44,24 @@ public final class Fresco {
 	private static final Map<Long, Doorstep> STEPS = new HashMap<>();
 	private static final Map<Long, Doorstep> TONIGHT = new HashMap<>();
 	private static LongFunction<List<int[]>> hosts = day -> List.of();
+	/** The doors of the towns with their chairs, by square of the world, as far as they have been asked for tonight. */
+	private static final Map<Long, Doorstep> PAESI = new HashMap<>();
+	private static long sera = Long.MIN_VALUE;
+
+	/** Who sits out in the towns of the province: the doors of an evening in the square of a place; null while they are being looked for. */
+	@FunctionalInterface
+	public interface Paesi {
+		List<Doorstep> of(long day, int x, int z);
+	}
+
+	public static volatile Paesi paesi = (day, x, z) -> List.of();
 
 	private Fresco() {
 	}
 
 	public static void register() {
 		SetUps.register(Fresco::setUps);
+		SetUps.register(Fresco::intorno);
 		Premises.open(Fresco::at);
 	}
 
@@ -92,10 +104,51 @@ public final class Fresco {
 		if (lot == null) {
 			return null;
 		}
-		return STEPS.computeIfAbsent(key(doorX, doorZ), k -> plan(data, index, lot[0], lot[1], doorX, doorZ));
+		return STEPS.computeIfAbsent(key(doorX, doorZ), k -> plan(data, index, lot[0], lot[1], doorX, doorZ, false));
 	}
 
-	private static Doorstep plan(CityData data, CityIndex index, int b, int li, int doorX, int doorZ) {
+	/** The chairs before a door of a town of the province; null where there is no such door, or no room. Any thread. */
+	public static Doorstep paese(CityRepository.Loaded data, int doorX, int doorZ) {
+		int b = it.trapanimafia.world.CityLocator.buildingAt(data, doorX, doorZ);
+		List<Lot> all = b < 0 ? List.of() : data.data().buildings().get(b).lots();
+		for (int li = 0; li < all.size(); li++) {
+			if (all.get(li).doorX() == doorX && all.get(li).doorZ() == doorZ) {
+				Doorstep step = plan(data.data(), data.index(), b, li, doorX, doorZ, true);
+				return step.chairs.isEmpty() ? null : step;
+			}
+		}
+		return null;
+	}
+
+	private static List<SetUps.SetUp> intorno(long day, int x0, int z0, int side) {
+		if (sera != day) {
+			sera = day;
+			PAESI.clear();
+		}
+		List<Doorstep> doors = evening(day) ? paesi.of(day, x0 + side / 2, z0 + side / 2) : List.of();
+		if (doors == null) {
+			return null;
+		}
+		List<SetUps.SetUp> out = new ArrayList<>();
+		for (Doorstep step : doors) {
+			if (step.x >= x0 && step.x < x0 + side && step.z >= z0 && step.z < z0 + side) {
+				PAESI.put(key(step.x, step.z), step);
+				chairs(step, day, out);
+			}
+		}
+		return out;
+	}
+
+	private static void chairs(Doorstep step, long day, List<SetUps.SetUp> out) {
+		double own = Math.floorMod(CityHash.mix(step.doorX * 91L + step.doorZ + day), 100L) / 100.0 * 0.5;
+		for (int k = 0; k < step.chairs.size(); k++) {
+			Spot s = step.chairs.get(k);
+			out.add(new SetUps.SetUp(step.id(k), s.x(), s.z(), FROM - 0.4 + own, TO + 0.1 + own,
+					() -> new Pieces().add("sedia_impagliata", s.x(), s.y(), s.z(), s.way()).blocks()));
+		}
+	}
+
+	private static Doorstep plan(CityData data, CityIndex index, int b, int li, int doorX, int doorZ, boolean paese) {
 		Building bd = data.buildings().get(b);
 		int level = CityTerrain.lotY(data, index, b, li);
 		Fronts fronts = Fronts.of(bd, (x, z) -> !CityTerrain.built(data, index, x, z));
@@ -116,9 +169,9 @@ public final class Fresco {
 					}
 				}
 			}
-			return new Doorstep(doorX, doorZ, ox, oz, List.copyOf(chairs));
+			return new Doorstep(doorX, doorZ, ox, oz, List.copyOf(chairs), paese);
 		}
-		return new Doorstep(doorX, doorZ, doorX, doorZ, List.of());
+		return new Doorstep(doorX, doorZ, doorX, doorZ, List.of(), paese);
 	}
 
 	/** Free ground of a lane, of a small street or of a square: not of one where the traffic goes by. */
@@ -143,18 +196,13 @@ public final class Fresco {
 				continue;
 			}
 			TONIGHT.put(key(step.x, step.z), step);
-			double own = Math.floorMod(CityHash.mix(door[0] * 91L + door[1] + day), 100L) / 100.0 * 0.5;
-			for (int k = 0; k < step.chairs.size(); k++) {
-				Spot s = step.chairs.get(k);
-				out.add(new SetUps.SetUp(step.id(k), s.x(), s.z(), FROM - 0.4 + own, TO + 0.1 + own,
-						() -> new Pieces().add("sedia_impagliata", s.x(), s.y(), s.z(), s.way()).blocks()));
-			}
+			chairs(step, day, out);
 		}
 		return out;
 	}
 
 	private static Premises.Place at(int x, int z) {
-		Doorstep step = TONIGHT.get(key(x, z));
+		Doorstep step = TONIGHT.getOrDefault(key(x, z), PAESI.get(key(x, z)));
 		if (step == null) {
 			return null;
 		}

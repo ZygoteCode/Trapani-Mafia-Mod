@@ -1,0 +1,288 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/estate/canoa.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/canoa_arancio",
+    "particle": "trapani_mafia:block/arredi/canoa_arancio"
+  },
+  "elements": [
+    {
+      "name": "scafo_4",
+      "from": [
+        4.6,
+        1.0,
+        -1.0
+      ],
+      "to": [
+        11.4,
+        5.2,
+        6.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            1.7,
+            1.05
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            1.75,
+            1.05
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            1.7,
+            1.05
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1.75,
+            1.05
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            5,
+            1.7,
+            6.75
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            1.7,
+            1.75
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "scafo_5",
+      "from": [
+        5.9,
+        1.8,
+        6.0
+      ],
+      "to": [
+        10.1,
+        5.6,
+        10.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            1.05,
+            0.95
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            1.15,
+            0.95
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            1.05,
+            0.95
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1.15,
+            0.95
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            5,
+            1.05,
+            6.15
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            1.05,
+            1.15
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "scafo_6",
+      "from": [
+        7.1,
+        3.0,
+        10.6
+      ],
+      "to": [
+        8.9,
+        6.0,
+        13.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.45,
+            0.75
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.75,
+            0.75
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.45,
+            0.75
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.75,
+            0.75
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            5,
+            0.45,
+            5.75
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.45,
+            0.75
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "maniglia_poppa",
+      "from": [
+        7.3,
+        5.8,
+        11.8
+      ],
+      "to": [
+        8.7,
+        7.0,
+        12.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            13,
+            0.35,
+            13.3
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            13,
+            0.2,
+            13.3
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            13,
+            0.35,
+            13.3
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            13,
+            0.2,
+            13.3
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            13,
+            0.35,
+            13.2
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            13,
+            0.35,
+            13.2
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

@@ -48,6 +48,13 @@ Napulicraft analizzato (architettura, API 26.4), versioni verificate (MC 26.4, L
 ✅ linee reali degli autobus dai dati OSM, sorpasso dei veicoli lenti (v0.3.0).
 ⏳ precedenze agli incroci senza semaforo, carburante; i pedoni che aspettano il verde (la lanterna per loro c'è, dalla v0.11.0, sul palo di ogni semaforo).
 
+### Corretto dopo la seconda lettura di Napulicraft (22 dicembre 2026, [studi/NAPULICRAFT.md](studi/NAPULICRAFT.md), sezione 6)
+✅ Il server conosce la velocità vera dei mezzi guidati dai giocatori: l'esame di guida, il vigile che ferma chi non ha la patente, i pedoni che si scansano, le fermate di autobus, scuolabus, navetta, autobotte e camion [NC2-1].
+✅ Il carburante si consuma davvero, sul server, e il livello si vede salendo [NC2-2].
+✅ I mezzi prestati per un turno tornano alla ditta anche dopo un riavvio [NC2-3].
+✅ Lo stato di una partita finisce con la partita: 200 e più classi rimesse com'erano quando si chiude un mondo, con una prova che tiene aggiornato l'elenco [NC2-4]; lo stesso per ciò che ricorda lo schermo [NC2-9].
+✅ Ordini pagati, prestiti agli amici e tagliandi della sosta salvati con il mondo [NC2-5]; lampioni riaccesi dopo il blackout e mastelli ritirati anche dove non c'è nessuno [NC2-6, NC2-7]; la gente dei paesi non arriva più dal mondo di prima [NC2-8]; se la mappa non si legge ci si ferma invece di salvare mare [NC2-11].
+
 ## Orientarsi in città (richiesta del 14 dicembre 2026) ✅
 ✅ (v0.6.0) Comando per andare in un punto preciso di Trapani: una via (con il **numero civico**, o il più vicino se quel civico non c'è), una **piazza**, un **quartiere** o una borgata, con i suggerimenti dei nomi mentre si scrive e la ricerca tollerante (maiuscole, accenti, «via» sottinteso); se ci sono vie omonime in altri comuni vince quella di Trapani. Configurabile per i server.
 ✅ (v0.6.0) **HUD del luogo**: un riquadro discreto e attivabile con un tasto che mostra dove ti trovi: via e civico più vicino, quartiere e comune, l'edificio o il luogo in cui sei o davanti al quale ti trovi (monumento, chiesa, negozio con il nome reale, piazza, giardino, porto, saline, mare) con le sue caratteristiche (tipo, piani, altezza, aperto o chiuso).
@@ -278,6 +285,11 @@ Oggi la mod non ha blocchi propri: panchine, tavolini, balconi, lampioni e semaf
 
 **Regole**: ciò che sta fermo è un modello JSON; il renderer serve solo per ciò che si muove o cambia; personaggi, barche e pale dei mulini sono entità; un chunk resta sotto i 2 ms in media (oggi è così nei quartieri nuovi; nel centro fitto 4-5, vedi [PERFORMANCE.md](PERFORMANCE.md)); chiese, edicole e processioni chiedono rispetto e nessuna immagine sacra.
 
+**Dalla seconda lettura di Napulicraft** (22 dicembre 2026, [NC2](studi/NAPULICRAFT.md))
+✅ Le facce sullo stesso piano, che nel gioco sfarfallavano: 176 modelli corretti, `tools/facce.py` le stacca da solo a ogni esportazione e `FacceTest` controlla che non ne torni nessuna [NC2-10]. ⏳ I pezzi staccati.
+🟡 Forme tonde a ottagono e materiali senza puntini: `tools/gen_rifatti.py` (`tondo`, usura solo dove arriva l'acqua) [NC2-25]. Rifatti: cestino, croce della farmacia, paletto, bitta, ancora, dissuasore, vaso di gerani, nassa, treccia d'aglio [NC2-24]. ⏳ Statue, busti e fontane, cabina della spazzatrice, rete da pesca, mucchio di sale, melone appeso, macchina del caffè, lampara, serbatoio sul tetto, ombrelli.
+⏳ Scritte leggibili a quattro blocchi [NC2-26]; la galleria di una famiglia di pezzi in un foglio solo, con una persona accanto per la misura [NC2-27].
+
 ## Fase 16 — Idee da NapuliCraft ⏳ (richiesta del 14 dicembre 2026; da [studi/NAPULICRAFT_ANALISI.md](studi/NAPULICRAFT_ANALISI.md) [NC])
 NapuliCraft (licenza MIT per il codice) usa le nostre stesse versioni: ne prendiamo solo le idee e le soluzioni tecniche, con contenuti, nomi e grafica nostri. Le voci su città, arredi e lingua sono nelle fasi 14, 15 e 17; i contenuti incompatibili con le nostre tutele restano fuori (sezione 8 dello studio: persone reali come esattrici, mercati di droga e armi, colpi e pizzo ricompensati, marchi reali, stereotipi).
 
@@ -385,7 +397,7 @@ Ogni comune della provincia come luogo da abitare: area generata, stile urbano, 
 ✅ **Rinascere: case a 1 euro e nuovi abitanti** [PV-17] (v0.11.0: i bandi dei sette comuni che si svuotano, dodici case vecchie vere per paese con le macerie dentro e il cielo nel soffitto; la casa si prende davanti alla porta, si sgombera a mano un secchio alla volta o con la ditta, poi tetto, luce e acqua, intonaco del colore scelto; ponteggio, cassone e muratori in strada; chi non finisce la perde; chi finisce cena con i vicini; anche i nuovi arrivati restaurano le loro). La procedura vera di acquisto resta alla fase 21 [CI-45].
 ✅ **La casa in tutta la provincia** [PV-35, prima parte] (v0.11.0: l'app Immobiliare affitta e vende in ogni comune, con sei fasce di prezzo e gli affitti del mare che salgono d'estate; `/trapani casa` anche fuori città).
 ✅ **La scuola e il medico come lavoro del giocatore; le isole che dipendono dal mare** [PV-29, PV-30, PV-36] (v0.11.0: lo scuolabus giallo da guidare la mattina, quattro fermate vere e i bambini con la cartella; il lenzuolo «La scuola non si tocca!» e la firma che salva le classi; le medicine e la spesa per chi non può andarci; gli scaffali delle isole che si svuotano quando la nave non parte, il paese al molo quando torna, il pane portato da Trapani; negozi, bancomat e orari che ora funzionano in ogni paese).
-⏳ Turismo sotto pressione [PV-18].
+✅ **Il turismo sotto pressione** [PV-18] (v0.11.0: quanta gente c'è in ogni comune giorno per giorno, con il 38% dell'anno tra luglio e agosto; 247 lidi su tutte le spiagge della provincia, da San Vito a Triscina, con pedalò, canoe, beach volley e carretto delle granite; villeggianti e gite in giornata; parcheggi completi, code, posti contati; la navetta messa dal sindaco, che si può guidare; ombrelloni in affitto; le sedie al fresco la sera anche nei paesi).
 
 **Lavoro, cibo e stagioni**
 ⏳ Filiere in dati (vino, olio, pesce, sale, marmo, aglio, melone, capperi, formaggio), cantina sociale, frantoio, asta del pesce, marmo, mercato settimanale, corrieri e merce tra paesi [PV-19, PV-20, PV-21, PV-22, PV-23, PV-24, PV-34].
@@ -395,6 +407,9 @@ Ogni comune della provincia come luogo da abitare: area generata, stile urbano, 
 
 **Il mondo più grande**
 🟡 Simulazione aggregata dei cittadini della provincia [PV-43]: i comuni vivono come numeri (`StatoProvincia`), chi arriva in un paese ne incontra una parte come persone (`Paesani`). Restano nascite, partenze e ritorni che cambiano i paesi. Il rilievo di tutta la provincia c'è [PV-44].
+
+**Traffico**
+⏳ Chi trova la strada chiusa fa marcia indietro, riprova e solo dopo cambia strada [NC2-16].
 
 ## Fase 21 — Casa, condominio e immobili ⏳ (richiesta del 20 dicembre 2026; da [studi/CASA_E_IMMOBILI.md](studi/CASA_E_IMMOBILI.md) [CI])
 
@@ -544,6 +559,7 @@ La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala ope
 ⏳ Tempi di arrivo nei comuni, richiesta di una caserma, ordinanze di pulizia dei terreni, divieto di fuochi, ufficio di prevenzione, vigilanza agli eventi [VF-32, VF-33, VF-34, VF-35, VF-36, VF-37].
 ⏳ Carriera, vita in caserma, sala operativa giocabile, manutenzione, esercitazioni [VF-38, VF-39, VF-40, VF-41, VF-42].
 ⏳ Santa Barbara, porte aperte, ringraziamenti, rapporti, danni e assicurazioni, droni, ruoli per più giocatori, accessibilità [VF-43, VF-44, VF-45, VF-46, VF-47, VF-48, VF-49, VF-50].
+⏳ La città fa largo alla sirena: la fila si apre a metà, chi può accosta, poi si rientra uno alla volta [NC2-17]; la coda delle chiamate, uguale per meccanico, carro attrezzi, taxi e soccorsi [NC2-20].
 
 ## Fase 27 — Ospedali, 118 ed elisoccorso ⏳ (richiesta del 20 dicembre 2026; da [studi/OSPEDALI_118_ELISOCCORSO.md](studi/OSPEDALI_118_ELISOCCORSO.md) [OS])
 
@@ -584,6 +600,7 @@ La sanità trapanese come la vive chi ci abita: il 118, il pronto soccorso del S
 
 **Tutele e strumenti** [OS-49, OS-50]
 ⏳ Accessibilità e avvisi sulle scene sensibili [OS-49]; l'anteprima della sanità senza il gioco (mappe, simulatore del pronto soccorso, rotte dell'elicottero) [OS-50].
+⏳ Chi scende, da che porta e chi resta a bordo, scelto dal percorso a piedi, sempre con un ripiego [NC2-18]; il trasferimento lungo con lo stacco, che si può rifiutare [NC2-19]; le stesse persone agli stessi posti in caserma, in ospedale e in istituto (fasi 26, 27 e 28) [NC2-22].
 
 ## Fase 28 — Forze armate, servizio militare e servizio civile ⏳ (richiesta del 20 dicembre 2026; da [studi/FORZE_ARMATE_SERVIZIO.md](studi/FORZE_ARMATE_SERVIZIO.md) [FA])
 
@@ -733,8 +750,18 @@ Un modulo con interruttori (`armi.*`, spento nella build pubblica e nella modali
 
 **Notizie e satira**
 ⏳ Recensioni online, chat di quartiere, edicola, cronista della TV, lunario, cartoline, granita [AD-26, 27, 66, 67, 83, 84, 85].
+⏳ La visita in permanenza e il ritorno a casa: la sala colloqui, la famiglia, il lavoro all'uscita; nessun denaro e nessun messaggio di organizzazioni [NC2-21].
+
+## Fase 32-bis — Strade vere ⏳ (22 dicembre 2026; da [studi/NAPULICRAFT.md](studi/NAPULICRAFT.md) [NC2]; dopo la 32 e prima della 33)
+Tocca il disegno di tutto il mondo: si fa insieme e si guarda insieme nel gioco.
+⏳ Il muro sulla sua linea vera: le vie storte del centro, di Erice e di Mazara senza scalini, disegnate dal client lasciando i blocchi come sono; prima una prova su un isolato solo [NC2-12].
+⏳ La strada che sale davvero: la pendenza continua, prima solo nel disegno, poi anche sotto i piedi [NC2-13]; i mezzi inclinati in salita [NC2-14].
+⏳ Materiali larghi quattro metri: intonaco, tufo, asfalto e marciapiede senza il disegno che si ripete a ogni blocco [NC2-15].
+⏳ La prova di camminata: quanti palazzi si raggiungono fino all'ultimo piano, quante botteghe fino al banco [NC2-23].
+⏳ Il cambio d'era con la copia di riserva: l'elenco dei dati legati a un luogo, azzerati da soli quando il terreno cambia [NC2-29].
 
 ## Fase 33 — Qualità finale e collaudo 🟡 (era la fase 18: il controllo qualità con l'autotest si fa alla fine di tutto, dopo la fase 32)
 ✅ test unitari e d'integrazione, report.
 ✅ Migrazioni tra versioni (v0.11.0: `MigrazioniTest` controlla che i campi obbligatori dei dati salvati dei giocatori e del mondo siano solo quelli delle prime versioni, così i salvataggi vecchi si caricano). ✅ Accessibilità (fase 16: effetti ridotti, inglese o italiano accanto al siciliano). 🟡 Packaging per Modrinth/CurseForge: testi, categorie, file e controlli pronti in [PUBBLICAZIONE.md](PUBBLICAZIONE.md); il caricamento lo fa il proprietario con i suoi account. 🟡 Revisione del siciliano con parlanti trapanesi: il foglio da compilare c'è (fase 17). ⏳ Server dedicato e multiplayer reale, test di carico: servono l'EULA di Minecraft accettata dal proprietario.
 ⏳ Collaudo finale, quando tutte le altre fasi sono fatte: l'autotest nel gioco su ogni fase, la batteria completa dei test, le anteprime confrontate con le foto, il server dedicato con la prova di carico (serve l'EULA di Minecraft, che accetta il proprietario) e i report di rilascio.
+⏳ Facce che nessuno vede tolte alla fonte [NC2-30]; prove dentro il gioco con i GameTest di Fabric, che usano il server di Minecraft: si accendono solo con il sì del proprietario, come per l'EULA [NC2-28].

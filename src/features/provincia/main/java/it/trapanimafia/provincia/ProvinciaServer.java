@@ -82,6 +82,8 @@ public final class ProvinciaServer {
 			GiroAutobotte.clear();
 			CenaVicini.clear();
 			Scuolabus.clear();
+			Navetta.clear();
+			AlMare.clear();
 			AcquaInPaese.aggiorna(server, null);
 		});
 		ServerTickEvents.END_SERVER_TICK.register(server -> {

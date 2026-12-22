@@ -68,7 +68,7 @@ public final class ScuolaPlan {
 	}
 
 	/** Beside the road nearest to a place, where a small bus can stand; null where there is none so near. */
-	private static Fermata accosto(CityRepository.Loaded data, int x, int z, int within) {
+	static Fermata accosto(CityRepository.Loaded data, int x, int z, int within) {
 		CityLocator.StreetHit hit = CityLocator.nearestStreet(data, x + 0.5, z + 0.5, within);
 		if (hit == null || !RouteFinder.drivable(hit.road()) || hit.road().widthDm() < 34) {
 			return null;
@@ -151,7 +151,7 @@ public final class ScuolaPlan {
 	}
 
 	/** How long the way is by car between two places; 0 where there is none. */
-	private static double strada(CityRepository.Loaded data, Fermata a, Fermata b) {
+	static double strada(CityRepository.Loaded data, Fermata a, Fermata b) {
 		return RouteFinder.length(RouteFinder.drive(data.data(), data.index(), (int) a.x(), (int) a.z(), (int) b.x(), (int) b.z()));
 	}
 

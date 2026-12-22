@@ -3,11 +3,14 @@ package it.trapanimafia.world.live;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.CityWeather;
 import it.trapanimafia.core.DailyEvents;
+import it.trapanimafia.core.provincia.Comuni;
+import it.trapanimafia.core.provincia.Folla;
 import it.trapanimafia.world.Beaches;
 import it.trapanimafia.world.Beaches.Beach;
 import it.trapanimafia.world.CityIndex;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.CityTerrain;
+import it.trapanimafia.world.Derivato;
 import it.trapanimafia.world.city.CityData;
 import it.trapanimafia.world.city.CityEnums.PoiKind;
 import it.trapanimafia.world.city.CityFeatures.Building;
@@ -36,12 +39,15 @@ import java.util.function.Supplier;
  * When the maestrale blows the flag is red and the umbrellas stay shut. The rest of the year there is only the sand.
  * <p>
  * Where everything stands follows from the shape of the beach; the names and the colours of the lidi are not those of any real one.
+ * <p>
+ * In the towns of the province it is the same (phase 20 [PV-18]): each square has its own beaches, worked out aside the first time somebody comes near, and how many umbrellas are open follows
+ * the crowd of the day ({@link Folla}).
  */
 public final class Lidi {
 	public static final double OPENS = 8.4, CLOSES = 19.5;
 	/** From one umbrella to the next along the shore, and from one row to the other. */
 	private static final double ALONG = 3.6, ROWS = 3.8;
-	private static final String[] CANVAS = {"blu", "giallo", "verde", "rosso", "arancio"}, TOWELS = {"righe", "onde", "sole", "pesci"}, HUTS = {"azzurra", "gialla", "verde"};
+	private static final String[] CANVAS = {"blu", "giallo", "verde", "rosso", "arancio"}, TOWELS = {"righe", "onde", "sole", "pesci"}, HUTS = {"azzurra", "gialla", "verde"}, PEDALO = {"rosso", "giallo", "blu"};
 
 	/** One umbrella and what lies beside it: {x, z} of each thing. Ground level under all of them. */
 	private record Umbrella(int number, int x, int z, int y, int way, String canvas, List<int[]> beds) {
@@ -58,52 +64,65 @@ public final class Lidi {
 		public final boolean lido;
 		/** The side the sea is on: 0 north, 1 east, 2 south, 3 west. */
 		public final int way;
-		/** Where the lifeguard stands, null for the free beach. */
-		public final Spot post;
+		/** Where the lifeguard stands, null for the free beach; where who sells the granita stands behind the cart, null where there is none. */
+		public final Spot post, carretto;
 		private final List<Umbrella> umbrellas;
 		private final List<Fixed> fixed;
 		private final List<Spot> shore;
+		/** How its things are called: by its number in the city, by its square too in the province. */
+		private final String name;
+		/** The comune it is in, by whose crowd it fills; null in the city. */
+		private final Comuni.Profilo comune;
 
-		private Stretch(int number, int x, int z, boolean lido, int way, Spot post, List<Umbrella> umbrellas, List<Fixed> fixed, List<Spot> shore) {
+		private Stretch(String square, int number, int x, int z, boolean lido, int way, Spot post, Spot carretto, List<Umbrella> umbrellas, List<Fixed> fixed, List<Spot> shore) {
 			this.number = number;
 			this.x = x;
 			this.z = z;
 			this.lido = lido;
 			this.way = way;
 			this.post = post;
+			this.carretto = carretto;
 			this.umbrellas = umbrellas;
 			this.fixed = fixed;
 			this.shore = shore;
+			name = (square == null ? "spiaggia/" : SetUps.FAR + "spiaggia/" + square + "/") + number + "/";
+			comune = square == null ? null : Comuni.at(x, z);
 		}
 
 		private String id(String what) {
-			return "spiaggia/" + number + "/" + what;
+			return name + what;
+		}
+
+		/** Where the walkway ends, on the side of the town: where a board can stand. */
+		public int[] ingresso() {
+			return new int[] {x, z};
 		}
 
 		public int umbrellas() {
 			return umbrellas.size();
 		}
-	}
 
-	private record Known(CityData data, List<Stretch> stretches) {
-	}
-
-	private static volatile List<Lido> huts;
-	private static final java.util.function.Function<CityData, List<Lido>> HUTS_ON_SAND = data -> {
-		List<Lido> all = huts;
-		if (all == null) {
-			huts = all = it.trapanimafia.world.gen.monument.Monument.all(data).stream().filter(m -> m instanceof Lido).map(m -> (Lido) m).toList();
+		/** Every place there may be on a full day: the sunbeds and the towels, then who plays and the edge of the water. For the previews: in the game only what is up counts. */
+		public List<Spot> posti() {
+			List<Spot> out = new ArrayList<>();
+			umbrellas.forEach(u -> u.beds.forEach(b -> out.add(new Spot(b[0], u.y + 1, b[1], u.way, true))));
+			out.addAll(shore);
+			return out;
 		}
-		return all;
-	};
+	}
 
-	private static volatile Known known;
+	/** The bathing establishments drawn by hand: those of the city. */
+	private static final Derivato<List<Lido>> HUTS_ON_SAND = new Derivato<>((data, index) -> !data.city() ? List.of()
+			: it.trapanimafia.world.gen.monument.Monument.all(data).stream().filter(m -> m instanceof Lido).map(m -> (Lido) m).toList());
+	private static final Derivato<List<Stretch>> KNOWN = new Derivato<>((data, index) -> new Plan(data, index).make());
+	private static final Set<CityData> ASKED = java.util.Collections.synchronizedSet(java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>()));
 
 	private Lidi() {
 	}
 
 	public static void register() {
 		SetUps.register(Lidi::setUps);
+		SetUps.register(Lidi::intorno);
 		Premises.open(Lidi::at);
 	}
 
@@ -113,17 +132,46 @@ public final class Lidi {
 		return city == null ? List.of() : all(city.data(), city.index());
 	}
 
-	static List<Stretch> all(CityData data, CityIndex index) {
-		Known k = known;
-		if (k == null || k.data != data) {
-			synchronized (Lidi.class) {
-				k = known;
-				if (k == null || k.data != data) {
-					known = k = new Known(data, new Plan(data, index).make());
+	/** Those of a dataset: worked out here and now the first time. */
+	public static List<Stretch> all(CityData data, CityIndex index) {
+		return KNOWN.of(data, index);
+	}
+
+	/** Those of the square of a place, the city or one of the province; null while they are being worked out aside, or while the square is not in memory. Never waits. */
+	public static List<Stretch> note(int x, int z) {
+		CityRepository.Loaded loaded = CityRepository.ready(x, z);
+		if (loaded == null) {
+			return null;
+		}
+		List<Stretch> all = KNOWN.noto(loaded.data());
+		if (all == null && ASKED.add(loaded.data())) {
+			net.minecraft.util.Util.backgroundExecutor().execute(() -> {
+				try {
+					all(loaded.data(), loaded.index());
+				} catch (RuntimeException e) {
+					it.trapanimafia.TrapaniMafiaMod.LOGGER.warn("Spiagge: riquadro di {} {}", x, z, e);
+				}
+			});
+		}
+		return all;
+	}
+
+	/** The lido whose sunbed is on a column, of those that are known; null for one of a house, or a towel on the free beach. */
+	public static Stretch lettino(int x, int z) {
+		CityRepository.Loaded loaded = CityRepository.ready(x, z);
+		List<Stretch> all = loaded == null ? null : KNOWN.noto(loaded.data());
+		for (Stretch s : all == null ? List.<Stretch>of() : all) {
+			if (s.lido && Math.abs(s.x - x) < 90 && Math.abs(s.z - z) < 90) {
+				for (Umbrella u : s.umbrellas) {
+					for (int[] b : u.beds) {
+						if (b[0] == x && b[1] == z || b[0] + DX[u.way] == x && b[1] + DZ[u.way] == z) {
+							return s;
+						}
+					}
 				}
 			}
 		}
-		return k.stretches;
+		return null;
 	}
 
 	/** Whether people bathe on a day: the season, and no maestrale. */
@@ -140,11 +188,23 @@ public final class Lidi {
 		private final CityIndex index;
 		private final Set<Long> taken = new HashSet<>();
 		private final List<Stretch> out = new ArrayList<>();
+		/** The square of the province, "column_row"; null for the city. */
+		private final String square;
 		private Beach beach;
 
 		Plan(CityData data, CityIndex index) {
 			this.data = data;
 			this.index = index;
+			square = data.city() ? null : Math.floorDiv((data.regionMinX() + data.regionMaxX()) / 2, CityRepository.SIDE) + "_" + Math.floorDiv((data.regionMinZ() + data.regionMaxZ()) / 2, CityRepository.SIDE);
+		}
+
+		/** Whether a stretch is of this square: the next ones, and the city, have some of the same beaches. */
+		private boolean mine(int x, int z) {
+			if (square == null) {
+				return true;
+			}
+			CityRepository.Loaded city = CityRepository.get();
+			return (Math.floorDiv(x, CityRepository.SIDE) + "_" + Math.floorDiv(z, CityRepository.SIDE)).equals(square) && !(city != null && city.data().inRegion(x, z));
 		}
 
 		private static long key(int x, int z) {
@@ -154,7 +214,7 @@ public final class Lidi {
 		/** Dry sand with nothing on it. */
 		private boolean free(int x, int z) {
 			return beach.inland(x, z) > 2.5 && !taken.contains(key(x, z)) && OpenGround.free(data, index, x, z, OpenGround.Where.ANYWHERE)
-					&& HUTS_ON_SAND.apply(data).stream().noneMatch(h -> h.takes(x, z));
+					&& HUTS_ON_SAND.of(data).stream().noneMatch(h -> h.takes(x, z));
 		}
 
 		/** Takes some cells when they are all free and level; their level, or MIN_VALUE. */
@@ -217,6 +277,9 @@ public final class Lidi {
 						houses.add(new double[] {p.xDm() / 10.0, p.zDm() / 10.0});
 					}
 				}
+				if (square != null) {
+					altri(houses);
+				}
 				houses.sort(Comparator.comparingDouble(h -> h[0]));
 				for (int k = 0; k < houses.size(); k++) {
 					double room = 26;
@@ -229,7 +292,35 @@ public final class Lidi {
 				}
 				open();
 			}
+			out.removeIf(s -> !mine(s.x, s.z));
 			return List.copyOf(out);
+		}
+
+		/** On the long beaches of the towns full of people there are more lidi than the map has houses on the sand: one about every ninety steps, more of them the fuller the town. */
+		private void altri(List<double[]> houses) {
+			var p = beach.area.shape();
+			record Punto(int x, int z, long order) {
+			}
+			List<Punto> all = new ArrayList<>();
+			for (int z = Math.floorDiv(p.minZ, 10); z <= Math.floorDiv(p.maxZ, 10); z += 3) {
+				for (int x = Math.floorDiv(p.minX, 10); x <= Math.floorDiv(p.maxX, 10); x += 3) {
+					double in = beach.inland(x, z);
+					if (in >= 21 && in <= 27) {
+						all.add(new Punto(x, z, CityHash.mix(x * 91L + z * 7L)));
+					}
+				}
+			}
+			if (all.isEmpty()) {
+				return;
+			}
+			Comuni.Profilo c = Comuni.at(all.getFirst().x, all.getFirst().z);
+			double apart = c == null || !Folla.meta(c) ? 0 : Folla.culmine(c) >= 110 ? 62 : 128;
+			all.sort(Comparator.comparingLong(Punto::order));
+			for (Punto q : apart == 0 ? List.<Punto>of() : all) {
+				if (houses.stream().allMatch(h -> Math.hypot(h[0] - q.x, h[1] - q.z) > apart)) {
+					houses.add(new double[] {q.x + 0.5, q.z + 0.5});
+				}
+			}
 		}
 
 		/** @param room how far on each side it goes */
@@ -348,8 +439,68 @@ public final class Lidi {
 					umbrella(umbrellas, x, z, way, rx, rz, canvas);
 				}
 			}
-			out.add(new Stretch(n, boards.isEmpty() ? (int) Math.floor(hx) : boards.getFirst()[0], boards.isEmpty() ? (int) Math.floor(hz) : boards.getFirst()[1], true, way, post,
+			// what is for hire: the pedal boats and a canoe with the bow to the water; the cart of the granita by the house
+			for (int k = 0; k < 2; k++) {
+				String what = "pedalo_" + PEDALO[Math.floorMod(own / 7 + k, PEDALO.length)];
+				mezzo(fixed, "pedalo/" + k, what, 2, 3, wx - sx * 7, wz - sz * 7, ax, az, way, k == 0 ? new double[] {13, -13, 17, -17} : new double[] {16.5, -16.5, 20, -20, 23});
+			}
+			mezzo(fixed, "canoa", own % 2 == 0 ? "canoa_arancio" : "canoa_verde", 1, 3, wx - sx * 7, wz - sz * 7, ax, az, way, new double[] {22, -22, 25, -25, 11, -11});
+			Spot seller = null;
+			for (double side : new double[] {5, -5, 8, -8, 11, -11}) {
+				int x = (int) Math.floor(hx + ax * side + sx * 9), z = (int) Math.floor(hz + az * side + sz * 9);
+				int y = take(new int[][] {{x, z}, {x + rx, z + rz}, {x - DX[way], z - DZ[way]}});
+				if (y != Integer.MIN_VALUE) {
+					fixed.add(new Fixed("carretto", () -> new Pieces().add("carretto_granite", x, y + 1, z, way).blocks(), x, z));
+					seller = new Spot(x - DX[way], y + 1, z - DZ[way], way, false);
+					break;
+				}
+			}
+			out.add(new Stretch(square, n, boards.isEmpty() ? (int) Math.floor(hx) : boards.getFirst()[0], boards.isEmpty() ? (int) Math.floor(hz) : boards.getFirst()[1], true, way, post, seller,
 					List.copyOf(umbrellas), List.copyOf(fixed), shore(wx - sx * 1.5, wz - sz * 1.5, way, room)));
+		}
+
+		/** Something with its bow to the water, so many blocks wide and long, in the first place with room. */
+		private void mezzo(List<Fixed> fixed, String name, String piece, int wide, int deep, double wx, double wz, double ax, double az, int way, double[] sides) {
+			int rx = -DZ[way], rz = DX[way];
+			for (double side : sides) {
+				int x = (int) Math.floor(wx + ax * side), z = (int) Math.floor(wz + az * side);
+				int[][] cells = new int[wide * deep][];
+				for (int k = 0; k < cells.length; k++) {
+					cells[k] = new int[] {x + rx * (k % wide) + DX[way] * (k / wide), z + rz * (k % wide) + DZ[way] * (k / wide)};
+				}
+				int y = take(cells);
+				if (y != Integer.MIN_VALUE) {
+					fixed.add(new Fixed(name, () -> new Pieces().add(piece, x, y + 1, z, way).blocks(), x, z));
+					return;
+				}
+			}
+		}
+
+		/** The net of the beach volley with room to play on both sides, near a point of the free beach, and who plays: null when there is no such place. */
+		private List<Spot> volley(List<Fixed> fixed, int hx, int hz) {
+			for (int k = 0; k < 60; k++) {
+				int h = CityHash.at(hx + k * 13, hz - k * 7, 0x6B7), x = hx + h % 41 - 20, z = hz + (h >> 8) % 41 - 20, turned = h >> 16 & 1;
+				int ux = turned == 0 ? 1 : 0, uz = 1 - ux; // along the net
+				int[][] cells = new int[5 * 9][];
+				for (int c = 0; c < cells.length; c++) {
+					int along = c % 5, across = c / 5 - 4;
+					cells[c] = new int[] {x + ux * along + uz * across, z + uz * along + ux * across};
+				}
+				int y = take(cells);
+				if (y == Integer.MIN_VALUE) {
+					continue;
+				}
+				// a net runs to the right of who looks at it
+				int way = turned == 0 ? 0 : 1;
+				fixed.add(new Fixed("volley", () -> new Pieces().add("rete_volley", x, y + 1, z, way).blocks(), x, z));
+				List<Spot> out = new ArrayList<>();
+				for (int[] p : new int[][] {{1, -2}, {3, -3}, {1, 3}, {3, 2}}) {
+					int px = x + ux * p[0] + uz * p[1], pz = z + uz * p[0] + ux * p[1], look = turned == 0 ? p[1] < 0 ? 2 : 0 : p[1] < 0 ? 1 : 3;
+					out.add(new Spot(px, y + 1, pz, look, false));
+				}
+				return out;
+			}
+			return null;
 		}
 
 		/** An umbrella with a sunbed on each side, its foot towards the sea. */
@@ -404,6 +555,7 @@ public final class Lidi {
 					chosen.add(new int[] {c.x, c.z});
 				}
 			}
+			int nets = 0;
 			while (!chosen.isEmpty()) {
 				int[] head = chosen.getFirst();
 				List<int[]> near = new ArrayList<>(chosen.stream().filter(c -> Math.hypot(c[0] - head[0], c[1] - head[1]) < 32).sorted(Comparator.comparingDouble(c -> Math.hypot(c[0] - head[0], c[1] - head[1])))
@@ -424,8 +576,13 @@ public final class Lidi {
 					}
 				}
 				if (!umbrellas.isEmpty()) {
-					out.add(new Stretch(out.size(), head[0], head[1], false, way, null, List.copyOf(umbrellas), List.of(),
-							shore(head[0] + down[0] * (down[2] - 1), head[1] + down[1] * (down[2] - 1), way, 16)));
+					List<Fixed> fixed = new ArrayList<>();
+					List<Spot> about = new ArrayList<>(shore(head[0] + down[0] * (down[2] - 1), head[1] + down[1] * (down[2] - 1), way, 16)), game = nets < 3 ? volley(fixed, head[0], head[1]) : null;
+					if (game != null) {
+						nets++;
+						about.addAll(0, game);
+					}
+					out.add(new Stretch(square, out.size(), head[0], head[1], false, way, null, null, List.copyOf(umbrellas), List.copyOf(fixed), List.copyOf(about)));
 				}
 			}
 		}
@@ -435,7 +592,7 @@ public final class Lidi {
 
 	/** Whether the owners of a place of the free beach are there today: more of them on a Sunday. */
 	private static boolean came(Stretch s, Umbrella u, long day) {
-		int busy = CityCalendar.weekday(day) == 6 || CityCalendar.holiday(day) ? 96 : CityCalendar.weekday(day) == 5 ? 82 : 58;
+		int busy = s.comune != null ? Math.clamp(Folla.di(s.comune, day), 12, 97) : CityCalendar.weekday(day) == 6 || CityCalendar.holiday(day) ? 96 : CityCalendar.weekday(day) == 5 ? 82 : 58;
 		return bathing(day) && Math.floorMod(CityHash.mix(s.number * 977L + u.number * 31L + day * 7L), 100) < busy;
 	}
 
@@ -443,14 +600,37 @@ public final class Lidi {
 		if (!DailyEvents.bathing(day)) {
 			return List.of();
 		}
+		return cose(all(), day, s -> true);
+	}
+
+	/** Those of the towns, in one of the squares of the world. */
+	private static List<SetUps.SetUp> intorno(long day, int x0, int z0, int side) {
+		if (!DailyEvents.bathing(day)) {
+			return List.of();
+		}
+		CityRepository.Loaded loaded = CityRepository.ready(x0 + side / 2, z0 + side / 2);
+		if (loaded == null) {
+			return null;
+		}
+		List<Stretch> all = loaded.data().city() ? List.of() : note(x0 + side / 2, z0 + side / 2);
+		return all == null ? null : cose(all, day, at -> at[0] >= x0 && at[0] < x0 + side && at[1] >= z0 && at[1] < z0 + side);
+	}
+
+	private static List<SetUps.SetUp> cose(List<Stretch> all, long day, java.util.function.Predicate<int[]> here) {
 		boolean sea = bathing(day);
 		List<SetUps.SetUp> out = new ArrayList<>();
-		for (Stretch s : all()) {
+		for (Stretch s : all) {
 			for (Fixed f : s.fixed) {
+				if (!here.test(new int[] {f.x, f.z})) {
+					continue;
+				}
 				Supplier<Map<BlockPos, BlockState>> blocks = f.blocks != null ? f.blocks : () -> new Pieces().add(sea ? "bandiera_mare_bianca" : "bandiera_mare_rossa", f.x, CityTerrain.groundY(f.x, f.z) + 1, f.z, s.way).blocks();
 				out.add(new SetUps.SetUp(s.id(f.name), f.x, f.z, 0, 24, blocks));
 			}
 			for (Umbrella u : s.umbrellas) {
+				if (!here.test(new int[] {u.x, u.z})) {
+					continue;
+				}
 				double own = Math.floorMod(CityHash.mix(u.x * 31L + u.z + day), 100) / 100.0;
 				if (!s.lido) {
 					if (came(s, u, day)) {
@@ -489,6 +669,9 @@ public final class Lidi {
 		for (int[] b : u.beds) {
 			p.add(k++ == 1 && own % 4 == 0 ? "sdraio_" + u.canvas : "telo_mare_" + TOWELS[(own + k) % TOWELS.length], b[0], u.y + 1, b[1], u.way);
 		}
+		if (u.beds.size() == 1 && CityTerrain.groundY(u.x - DZ[u.way] * -1, u.z - DX[u.way]) == u.y) { // one towel only: on the other side the cool bag
+			p.add(own % 2 == 0 ? "frigo_blu" : "frigo_rosso", 2 * u.x - u.beds.getFirst()[0], u.y + 1, 2 * u.z - u.beds.getFirst()[1], u.way);
+		}
 		int cx = u.x + 3 * DX[u.way], cz = u.z + 3 * DZ[u.way];
 		if (own % 5 < 2 && CityTerrain.groundY(cx, cz) == u.y) {
 			p.add("castello_sabbia", cx, u.y + 1, cz, own % 4);
@@ -498,7 +681,12 @@ public final class Lidi {
 
 	/** The sunbeds and the towels that are out, and the edge of the water; the lifeguard at the chair. */
 	private static Premises.Place at(int x, int z) {
-		for (Stretch s : known == null ? List.<Stretch>of() : known.stretches) {
+		CityRepository.Loaded loaded = CityRepository.ready(x, z);
+		List<Stretch> all = loaded == null ? null : KNOWN.noto(loaded.data());
+		for (Stretch s : all == null ? List.<Stretch>of() : all) {
+			if (s.carretto != null && s.carretto.x() == x && s.carretto.z() == z) {
+				return SetUps.up(s.id("carretto")) ? new Premises.Place(0, List.of(s.carretto), List.of()) : Premises.NOWHERE;
+			}
 			if (s.x == x && s.z == z) {
 				List<Spot> guests = new ArrayList<>();
 				for (Umbrella u : s.umbrellas) {

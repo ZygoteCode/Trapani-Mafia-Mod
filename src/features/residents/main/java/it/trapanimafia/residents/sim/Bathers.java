@@ -2,7 +2,6 @@ package it.trapanimafia.residents.sim;
 
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.CityWeather;
-import it.trapanimafia.core.DailyEvents;
 import it.trapanimafia.residents.model.Activity;
 import it.trapanimafia.residents.model.Census;
 import it.trapanimafia.residents.model.Profession;
@@ -28,7 +27,8 @@ final class Bathers {
 	private static Census of;
 	private static int size = -1;
 	private static List<Lidi.Stretch> stretches = List.of();
-	private static final Map<UUID, Lidi.Stretch> GUARDS = new HashMap<>();
+	/** Who works on the sand of the city, and where: at the lifeguard's chair, behind the cart of the granita. */
+	private static final Map<UUID, int[]> GUARDS = new HashMap<>();
 
 	private Bathers() {
 	}
@@ -53,13 +53,64 @@ final class Bathers {
 		int n = 0;
 		for (Lidi.Stretch s : all) {
 			if (s.post != null && n < young.size()) {
-				GUARDS.put(young.get(n++).id(), s);
+				GUARDS.put(young.get(n++).id(), new int[] {s.x, s.z});
+			}
+			if (s.carretto != null && n < young.size()) {
+				GUARDS.put(young.get(n++).id(), new int[] {s.carretto.x(), s.carretto.z()});
 			}
 		}
 	}
 
+	/** Who watches over the lidi of the towns, for each square of the people of the province; made when its beaches are known. */
+	private static final Map<Paesani.Gente, Map<UUID, int[]>> GUARDIE = new java.util.WeakHashMap<>();
+
+	private static Map<UUID, int[]> guardie(Paesani.Gente g, List<Lidi.Stretch> all) {
+		return GUARDIE.computeIfAbsent(g, k -> {
+			Map<UUID, int[]> out = new HashMap<>();
+			for (Lidi.Stretch s : all) {
+				if (s.post != null) {
+					take(out, k.census(), s.x, s.z, 34);
+				}
+				if (s.carretto != null) {
+					take(out, k.census(), s.carretto.x(), s.carretto.z(), 62);
+				}
+			}
+			return out;
+		});
+	}
+
+	/** Gives a place to the one without a job who lives nearest and is not too old for it. */
+	private static void take(Map<UUID, int[]> out, Census census, int x, int z, int old) {
+		Resident best = null;
+		double least = REACH;
+		for (Resident r : census.residents()) {
+			int age = r.identity().age();
+			double far = Math.hypot(r.home().doorX() - x, r.home().doorZ() - z);
+			if (far < least && r.alive && age >= 18 && age < old && (r.profession() == Profession.STUDENTE && age < 34 || r.profession() == Profession.DISOCCUPATO) && !out.containsKey(r.id())) {
+				least = far;
+				best = r;
+			}
+		}
+		if (best != null) {
+			out.put(best.id(), new int[] {x, z});
+		}
+	}
+
+	/** What the beach asks of somebody of the towns of the province (phase 20 [PV-18]), or null: as in the city, on the sand of their own square. */
+	static Programme.Duty paesano(Paesani.Gente g, Resident r, long day, double hour) {
+		if (g == null || hour < 8.8 || hour >= 19.4 || !Lidi.bathing(day)) {
+			return null;
+		}
+		List<Lidi.Stretch> all = Lidi.note(r.home().doorX(), r.home().doorZ());
+		if (all == null || all.isEmpty()) {
+			return null;
+		}
+		int[] place = guardie(g, all).get(r.id());
+		return place != null ? hour >= 9 && hour < 19 ? new Programme.Duty(Activity.WORK, place[0], place[1]) : null : swim(all, r, day, hour);
+	}
+
 	/** The stretch a household likes: the nearer ones more often, the lidi with their many places more than a corner of the free beach. */
-	private static Lidi.Stretch likes(double x, double z, long h) {
+	static Lidi.Stretch likes(List<Lidi.Stretch> stretches, double x, double z, long h) {
 		double all = 0;
 		double[] worth = new double[stretches.size()];
 		for (int k = 0; k < worth.length; k++) {
@@ -84,10 +135,14 @@ final class Bathers {
 			return null;
 		}
 		read(census);
-		Lidi.Stretch guard = GUARDS.get(r.id());
+		int[] guard = GUARDS.get(r.id());
 		if (guard != null) {
-			return hour >= 9 && hour < 19 ? new Programme.Duty(Activity.WORK, guard.x, guard.z) : null;
+			return hour >= 9 && hour < 19 ? new Programme.Duty(Activity.WORK, guard[0], guard[1]) : null;
 		}
+		return swim(stretches, r, day, hour);
+	}
+
+	private static Programme.Duty swim(List<Lidi.Stretch> stretches, Resident r, long day, double hour) {
 		boolean free = CityCalendar.weekday(day) == 6 || CityCalendar.holiday(day);
 		int keen = switch (r.profession()) {
 			case STUDENTE -> free ? 62 : 46;
@@ -111,7 +166,7 @@ final class Bathers {
 		if (hour < from || hour >= to) {
 			return null;
 		}
-		Lidi.Stretch s = likes(r.home().doorX(), r.home().doorZ(), h >>> 40);
+		Lidi.Stretch s = likes(stretches, r.home().doorX(), r.home().doorZ(), h >>> 40);
 		return s == null ? null : new Programme.Duty(Activity.MARE, s.x, s.z);
 	}
 

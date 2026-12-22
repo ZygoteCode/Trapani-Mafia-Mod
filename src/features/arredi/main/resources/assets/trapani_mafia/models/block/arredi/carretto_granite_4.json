@@ -1,0 +1,45 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/estate/carretto_granite.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/carretto_granite",
+    "particle": "trapani_mafia:block/arredi/carretto_granite"
+  },
+  "elements": [
+    {
+      "name": "frangia_o",
+      "from": [
+        0.0,
+        6.6,
+        0.6
+      ],
+      "to": [
+        0.0,
+        9.6,
+        15.8
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            8,
+            8,
+            9.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            8,
+            9.5
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

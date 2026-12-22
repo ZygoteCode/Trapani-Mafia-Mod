@@ -1,0 +1,63 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/estate/rete_volley.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/rete_volley",
+    "particle": "trapani_mafia:block/arredi/rete_volley"
+  },
+  "elements": [
+    {
+      "name": "corda_alta_2",
+      "from": [
+        0.0,
+        6.0,
+        7.8
+      ],
+      "to": [
+        16.0,
+        6.8,
+        8.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            2,
+            12.2
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            12,
+            2,
+            12.2
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            12,
+            2,
+            12.1
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            12,
+            2,
+            12.1
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

@@ -4,7 +4,6 @@ import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.city.CityFeatures.Road;
 import it.trapanimafia.world.gen.Abitato;
-import it.trapanimafia.world.geo.TrapaniGrid;
 import it.trapanimafia.world.live.RoadWorks;
 import it.trapanimafia.world.signals.Parcheggi;
 import net.minecraft.core.BlockPos;
@@ -31,6 +30,8 @@ public final class ParkedCars {
 	private static final ParkedCars INSTANCE = new ParkedCars();
 	static final int RADIUS = 72;
 	private static final int DESPAWN = 104;
+	/** How far one has to be not to see a car that is no longer there. */
+	private static final double PARTITE = 52;
 	private static final int MAX_TOTAL = 160;
 	private static final int SPAWNS_PER_PASS = 12;
 
@@ -84,7 +85,8 @@ public final class ParkedCars {
 		while (it.hasNext()) {
 			Map.Entry<Key, Placed> entry = it.next();
 			VehicleEntity e = entry.getValue().entity;
-			if (e.isRemoved() || !cfg.parkedCars || entry.getValue().data.city() && ParkingSpots.cleared(entry.getValue().data, entry.getKey().spot(), day, hour) || RoadWorks.covers(day, e.getX(), e.getZ()) || nearestSq(players, e.getX(), e.getZ()) > (double) DESPAWN * DESPAWN) {
+			if (e.isRemoved() || !cfg.parkedCars || entry.getValue().data.city() && ParkingSpots.cleared(entry.getValue().data, entry.getKey().spot(), day, hour) || RoadWorks.covers(day, e.getX(), e.getZ()) || nearestSq(players, e.getX(), e.getZ()) > (double) DESPAWN * DESPAWN
+					|| nearestSq(players, e.getX(), e.getZ()) > PARTITE * PARTITE && !ParkingSpots.occupied(entry.getKey().spot() ^ ParkingSpots.salt(entry.getValue().data), ParkingSpots.share(e.getX(), e.getZ(), day, hour))) {
 				e.discard();
 				it.remove();
 			}
@@ -109,6 +111,7 @@ public final class ParkedCars {
 			int set = loaded.data().kept().number;
 			long salt = ParkingSpots.salt(loaded.data());
 			boolean town = loaded.data().city();
+			int share = ParkingSpots.share(px, pz, day, hour);
 			List<ParkingSpots.Spot> near = new ArrayList<>();
 			int x = p.getBlockX(), z = p.getBlockZ();
 			for (int ri : loaded.index().roads(x - RADIUS, z - RADIUS, x + RADIUS, z + RADIUS)) {
@@ -119,7 +122,7 @@ public final class ParkedCars {
 				List<ParkingSpots.Spot> spots = spotsByRoad.computeIfAbsent(new Key(set, ri), k -> ParkingSpots.of(loaded.data(), ri));
 				for (ParkingSpots.Spot s : spots) {
 					double dx = s.x() - px, dz = s.z() - pz;
-					if (dx * dx + dz * dz < (double) RADIUS * RADIUS && ParkingSpots.occupied(s.key() ^ salt) && !RoadWorks.covers(day, s.x(), s.z())) {
+					if (dx * dx + dz * dz < (double) RADIUS * RADIUS && ParkingSpots.occupied(s.key() ^ salt, share) && !RoadWorks.covers(day, s.x(), s.z())) {
 						near.add(s);
 					}
 				}
@@ -127,7 +130,7 @@ public final class ParkedCars {
 			for (Parcheggi.Lot lot : Parcheggi.in(loaded.data(), loaded.index(), x - RADIUS, z - RADIUS, x + RADIUS, z + RADIUS)) {
 				for (ParkingSpots.Spot s : spotsByLot.computeIfAbsent(new Key(set, lot.area()), k -> ParkingSpots.of(lot))) {
 					double dx = s.x() - px, dz = s.z() - pz;
-					if (dx * dx + dz * dz < (double) RADIUS * RADIUS && ParkingSpots.occupied(s.key() ^ salt) && !(town && ParkingSpots.cleared(loaded.data(), s.key(), day, hour))) {
+					if (dx * dx + dz * dz < (double) RADIUS * RADIUS && ParkingSpots.occupied(s.key() ^ salt, share) && !(town && ParkingSpots.cleared(loaded.data(), s.key(), day, hour))) {
 						near.add(s);
 					}
 				}

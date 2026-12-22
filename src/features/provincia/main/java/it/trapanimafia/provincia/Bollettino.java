@@ -39,6 +39,10 @@ public final class Bollettino {
 		if (n == 0) {
 			out.add(Component.translatable(KEY + "libere"));
 		}
+		// the queues of the summer, on the way to the sea: the two towns with the longest ones
+		it.trapanimafia.core.provincia.Comuni.all().stream().filter(c -> it.trapanimafia.core.provincia.Folla.coda(c, s.giorno, 10.5) > 0)
+				.sorted(java.util.Comparator.comparingInt(c -> -it.trapanimafia.core.provincia.Folla.coda(c, s.giorno, 10.5))).limit(2)
+				.forEach(c -> out.add(Component.translatable(KEY + "coda", c.nome(), it.trapanimafia.core.provincia.Folla.coda(c, s.giorno, 10.5))));
 		if (Mari.oggi(Mari.of("egadi"), s.giorno) != Mari.Esito.PARTE) {
 			out.add(Component.translatable(KEY + "mare"));
 		}

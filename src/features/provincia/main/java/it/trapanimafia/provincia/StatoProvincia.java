@@ -77,6 +77,8 @@ public final class StatoProvincia {
 	public TreeMap<String, Integer> scorte = new TreeMap<>();
 	/** By island: the last day its shelves were without bread. */
 	public TreeMap<String, Long> pane = new TreeMap<>();
+	/** What the towns by the sea do about the crowd of this summer. */
+	public Turismo.Dati turismo = new Turismo.Dati();
 	/** The latest first. */
 	public List<Fatto> fatti = new ArrayList<>();
 
@@ -142,6 +144,7 @@ public final class StatoProvincia {
 		Acquedotto.avanza(this, day);
 		Demografia.avanza(this, day);
 		Rinascita.avanza(this, day);
+		Turismo.avanza(this, day);
 		SplittableRandom rng = new SplittableRandom(day * 0xBF58476D1CE4E5B9L ^ 0x9A35EL);
 		Tempo.Stagione season = Tempo.stagione(day);
 		Tempo.Giorno w = Tempo.di(day);
@@ -156,6 +159,9 @@ public final class StatoProvincia {
 				}
 				if (q == Problema.SPOPOLAMENTO) {
 					goal += Demografia.spinta(this, c);
+				}
+				if (q == Problema.TURISMO) {
+					goal += Turismo.peso(this, c, day);
 				}
 				if (q == Problema.ACQUA) {
 					// what reaches the taps, and what who governs does about it
@@ -180,7 +186,7 @@ public final class StatoProvincia {
 		return switch (q) {
 			case ACQUA -> 0; // the reservoir says it (Acquedotto)
 			case INCENDI -> summer ? -7 * c.problema(q) : 9;
-			case TURISMO -> summer ? -7 * c.problema(q) : 8;
+			case TURISMO -> 0; // the crowd of the day says it (Turismo)
 			case STRADE -> s == Tempo.Stagione.INVERNO ? -4 : 0;
 			case SPOPOLAMENTO -> summer ? 8 : -2;
 		};

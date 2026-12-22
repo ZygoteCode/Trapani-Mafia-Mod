@@ -28,6 +28,13 @@ public final class Derivato<T> {
 		return of(data, null);
 	}
 
+	/** What has been worked out already; null when nobody has asked for it yet, or when there is nothing. Never works it out: for who cannot wait. */
+	@SuppressWarnings("unchecked")
+	public T noto(CityData data) {
+		Object v = data.kept().get(slot);
+		return v == null || v == NONE ? null : (T) v;
+	}
+
 	@SuppressWarnings("unchecked")
 	public T of(CityData data, CityIndex index) {
 		Object v = data.kept().get(slot);

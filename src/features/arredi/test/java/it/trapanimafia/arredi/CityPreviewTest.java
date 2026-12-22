@@ -6,7 +6,6 @@ import it.trapanimafia.world.live.LotLife;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.PalettedContainerFactory;
 import net.minecraft.world.level.chunk.ProtoChunk;
@@ -153,6 +152,9 @@ class CityPreviewTest {
 		// what is put up in the streets that day: the market, the stands, the chairs before the doors
 		Town town = new Town(chunks);
 		int up = 0;
+		if (!city.data().city()) { // the beaches of the towns are looked for aside: here one waits for them
+			it.trapanimafia.world.live.Lidi.all(city.data(), city.index());
+		}
 		for (var s : it.trapanimafia.world.live.SetUps.of(now.day())) {
 			if (s.x() >= x0 && s.x() < x1 && s.z() >= z0 && s.z() < z1 && now.hour() >= s.from() && now.hour() < s.to()) {
 				up += town.raise(s) ? 1 : 0;
@@ -222,7 +224,33 @@ class CityPreviewTest {
 		String towns = System.getenv("TRAPANI_PAESE");
 		for (String one : towns == null || towns.isBlank() ? new String[0] : towns.split(";")) {
 			String[] v = one.split("/");
-			if (v[0].equals("scuola")) {
+			if (v[0].equals("estate")) { // the shuttle, the full car parks, the beach with no places left
+				people.turismo.misure.put(v[1], "navetta chiuso");
+				it.trapanimafia.provincia.NavettaPlan.di(v[1]);
+				for (int wait = 0; wait < 200 && it.trapanimafia.provincia.NavettaPlan.di(v[1]) == null; wait++) {
+					try {
+						Thread.sleep(50);
+					} catch (InterruptedException e) {
+						Thread.currentThread().interrupt();
+					}
+				}
+				var line = it.trapanimafia.provincia.NavettaPlan.di(v[1]);
+				System.out.println("navetta di " + v[1] + ": " + (line == null ? "nessuna" : line.fermate()));
+				for (int x = Math.floorDiv(x0, 128) * 128; x < x1; x += 128) {
+					for (int z = Math.floorDiv(z0, 128) * 128; z < z1; z += 128) {
+						java.util.List<it.trapanimafia.world.live.SetUps.SetUp> boards = new java.util.ArrayList<>(it.trapanimafia.provincia.Navetta.cartelli(people, now.day(), x, z, 128));
+						var full = it.trapanimafia.provincia.AlMare.cartelli(people, now.day(), x, z, 128);
+						boards.addAll(full == null ? java.util.List.of() : full);
+						for (var s : boards) {
+							boolean raised = s.x() >= x0 && s.x() < x1 && s.z() >= z0 && s.z() < z1 && town.raise(s);
+							up += raised ? 1 : 0;
+							if (raised) {
+								System.out.println("cartello " + s.id() + " a " + s.x() + "," + s.z());
+							}
+						}
+					}
+				}
+			} else if (v[0].equals("scuola")) {
 				var round = it.trapanimafia.provincia.ScuolaPlan.trova(v[1]);
 				System.out.println("scuola di " + v[1] + ": bus " + round.scuola() + ", muri " + round.muri().stream().limit(3).toList() + ", fermate " + round.fermate());
 				var sheet = it.trapanimafia.provincia.ScuolaInStrada.cosa(round);

@@ -44,7 +44,7 @@ public final class Visitors {
 	}
 
 	/** Something somebody does from an hour on, and where. */
-	private record Stop(double from, Activity activity, int x, int z) {
+	record Stop(double from, Activity activity, int x, int z) {
 	}
 
 	/** @param town the comune a commuter comes from, and {@code run} the coach or the train they come with; empty for the others */
@@ -62,11 +62,16 @@ public final class Visitors {
 
 	private static final String[][] NAMES = {
 			// first names of men, first names of women, family names: common ones of the countries people come from, put together by chance
-			{"Luca", "Andrea", "Matteo", "Davide"}, {"Chiara", "Giulia", "Elena", "Marta"}, {"Brambilla", "Ferrari", "Galli", "Conti", "Moretti", "Rinaldi"},
-			{"Lukas", "Jonas", "Felix", "Paul"}, {"Anna", "Lena", "Katrin", "Sabine"}, {"Müller", "Schneider", "Weber", "Hofmann", "Becker"},
-			{"Thomas", "Julien", "Hugo", "Pierre"}, {"Camille", "Claire", "Sophie", "Léa"}, {"Martin", "Bernard", "Dubois", "Laurent", "Moreau"},
-			{"James", "Oliver", "Harry", "George"}, {"Emily", "Charlotte", "Lucy", "Grace"}, {"Smith", "Taylor", "Walker", "Hughes", "Wood"},
-			{"Pablo", "Javier", "Diego", "Sergio"}, {"Lucía", "Carmen", "Marta", "Elena"}, {"García", "Navarro", "Ortega", "Molina", "Vidal"}};
+			{"Luca", "Andrea", "Matteo", "Davide", "Marco", "Paolo", "Simone", "Giorgio", "Fabio", "Tommaso", "Enrico", "Stefano"}, {"Chiara", "Giulia", "Elena", "Marta", "Sara", "Francesca", "Silvia", "Laura", "Alice", "Paola", "Irene", "Federica"},
+			{"Brambilla", "Ferrari", "Galli", "Conti", "Moretti", "Rinaldi", "Fontana", "Marchetti", "Villa", "Colombo", "Bruni", "Sartori"},
+			{"Lukas", "Jonas", "Felix", "Paul", "Max", "Jan", "Matthias", "Stefan", "Klaus", "Moritz", "Uwe", "Tobias"}, {"Anna", "Lena", "Katrin", "Sabine", "Julia", "Hannah", "Petra", "Monika", "Greta", "Ute", "Clara", "Birgit"},
+			{"Müller", "Schneider", "Weber", "Hofmann", "Becker", "Wagner", "Schulz", "Koch", "Richter", "Klein", "Neumann"},
+			{"Thomas", "Julien", "Hugo", "Pierre", "Antoine", "Lucas", "Mathieu", "Olivier", "Étienne", "Nicolas", "Gabriel", "Louis"}, {"Camille", "Claire", "Sophie", "Léa", "Manon", "Élise", "Juliette", "Hélène", "Marion", "Anaïs", "Louise", "Agathe"},
+			{"Martin", "Bernard", "Dubois", "Laurent", "Moreau", "Girard", "Lefèvre", "Mercier", "Blanc", "Garnier", "Chevalier"},
+			{"James", "Oliver", "Harry", "George", "Jack", "Thomas", "Henry", "William", "Samuel", "Edward", "Daniel", "Peter"}, {"Emily", "Charlotte", "Lucy", "Grace", "Amelia", "Sophie", "Alice", "Hannah", "Rose", "Eleanor", "Megan", "Ruth"},
+			{"Smith", "Taylor", "Walker", "Hughes", "Wood", "Harris", "Bennett", "Cooper", "Ward", "Palmer", "Fletcher"},
+			{"Pablo", "Javier", "Diego", "Sergio", "Álvaro", "Miguel", "Andrés", "Jorge", "Iván", "Rafael", "Hugo", "Manuel"}, {"Lucía", "Carmen", "Marta", "Elena", "Paula", "Ana", "Sofía", "Irene", "Pilar", "Clara", "Alba", "Rocío"},
+			{"García", "Navarro", "Ortega", "Molina", "Vidal", "Serrano", "Castro", "Romero", "Iglesias", "Cano", "Prieto"}};
 
 	private static long made = Long.MIN_VALUE;
 	private static DailyEvents.Event madeFor;
@@ -109,23 +114,24 @@ public final class Visitors {
 	/** One of those of today, or null. */
 	public static Resident get(UUID id) {
 		Guest g = BY_ID.get(id);
-		return g == null ? null : g.who;
+		return g == null ? Villeggianti.get(id) : g.who;
 	}
 
 	public static Kind kind(UUID id) {
 		Guest g = BY_ID.get(id);
-		return g == null ? null : g.kind;
+		return g == null ? Villeggianti.get(id) == null ? null : Kind.STAYING : g.kind;
 	}
 
 	/** What one of them does at a moment, and where; before they come and after they leave they are nowhere to be seen. */
 	public static Programme.Duty plan(UUID id, long clock) {
 		Guest g = BY_ID.get(id);
-		if (g == null) {
-			return null;
-		}
-		double hour = CityCalendar.hour(clock);
-		Stop now = new Stop(0, Activity.SLEEP, g.stops.getFirst().x, g.stops.getFirst().z);
-		for (Stop s : g.stops) {
+		return g == null ? Villeggianti.plan(id, clock) : at(g.stops, CityCalendar.hour(clock));
+	}
+
+	/** The one of some stops that is on at an hour. */
+	static Programme.Duty at(List<Stop> stops, double hour) {
+		Stop now = new Stop(0, Activity.SLEEP, stops.getFirst().x, stops.getFirst().z);
+		for (Stop s : stops) {
 			if (hour >= s.from) {
 				now = s;
 			}
@@ -136,11 +142,12 @@ public final class Visitors {
 	/** Whether somebody has a suitcase in the hand: on the way to where they stay, or back to the train. */
 	public static boolean carrying(UUID id, double hour) {
 		Guest g = BY_ID.get(id);
-		if (g != null) {
-			for (double[] span : g.luggage) {
-				if (hour >= span[0] && hour < span[1]) {
-					return true;
-				}
+		if (g == null) {
+			return Villeggianti.carrying(id, hour);
+		}
+		for (double[] span : g.luggage) {
+			if (hour >= span[0] && hour < span[1]) {
+				return true;
 			}
 		}
 		return false;
@@ -160,7 +167,7 @@ public final class Visitors {
 		});
 	}
 
-	private static int[] near(CityData data, CityIndex index, int x, int z) {
+	static int[] near(CityData data, CityIndex index, int x, int z) {
 		for (int r = 0; r < 50; r++) {
 			for (int dz = -r; dz <= r; dz++) {
 				for (int dx = -r; dx <= r; dx++) {
@@ -189,7 +196,7 @@ public final class Visitors {
 	}
 
 	/** One of the nearest places of some kinds to a point. */
-	private static int[] about(List<int[]> places, int[] from, SplittableRandom rng, int among) {
+	static int[] about(List<int[]> places, int[] from, SplittableRandom rng, int among) {
 		if (places.isEmpty()) {
 			return from;
 		}
@@ -200,11 +207,11 @@ public final class Visitors {
 
 	// ------------------------------------------------------------------ who they are
 
-	private static SplittableRandom random(long day, int salt, int n) {
+	static SplittableRandom random(long day, int salt, int n) {
 		return new SplittableRandom(CityHash.mix(day * 1_000_003L + salt * 7919L + n));
 	}
 
-	private static Resident person(String tag, boolean female, int age, String first, String last, Profession job, int[] home, int[] work, String place, int household, SplittableRandom rng) {
+	static Resident person(String tag, boolean female, int age, String first, String last, Profession job, int[] home, int[] work, String place, int household, SplittableRandom rng) {
 		UUID id = UUID.nameUUIDFromBytes(("trapani_mafia:visitor:" + tag).getBytes(StandardCharsets.UTF_8));
 		int look = job == Profession.TURISTA && age >= 14 ? Appearance.TOURIST + (female ? 4 : 0) + rng.nextInt(4) : Appearance.pick(job, female, age, rng);
 		float scale = age < 12 ? 0.6f + age * 0.025f : (female ? 0.94f : 0.99f) + rng.nextInt(6) * 0.01f;
@@ -215,14 +222,21 @@ public final class Visitors {
 	}
 
 	/** A few people who travel together: the same family name, often the same country. */
-	private static List<Resident> party(String tag, int household, int size, int[] home, SplittableRandom rng) {
+	static List<Resident> party(String tag, int household, int size, int[] home, SplittableRandom rng) {
 		int country = rng.nextInt(NAMES.length / 3) * 3;
 		String last = NAMES[country + 2][rng.nextInt(NAMES[country + 2].length)];
 		List<Resident> out = new ArrayList<>();
+		List<String> taken = new ArrayList<>();
 		for (int k = 0; k < size; k++) {
 			boolean female = k == 0 ? rng.nextBoolean() : k % 2 == 1;
 			int age = k < 2 ? 26 + rng.nextInt(45) : 6 + rng.nextInt(14);
-			String first = NAMES[country + (female ? 1 : 0)][rng.nextInt(4)];
+			String[] names = NAMES[country + (female ? 1 : 0)];
+			int pick = rng.nextInt(names.length);
+			while (taken.contains(names[pick])) { // in a family everybody has a name of their own
+				pick = (pick + 1) % names.length;
+			}
+			String first = names[pick];
+			taken.add(first);
 			out.add(person(tag + ":" + k, female, age, first, last, Profession.TURISTA, home, null, "", household, rng));
 		}
 		return out;

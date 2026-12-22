@@ -7,29 +7,23 @@ import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.core.provincia.Comuni.Problema;
 import it.trapanimafia.economy.EconomyService;
 import it.trapanimafia.economy.Money;
-import it.trapanimafia.events.autisti.Autisti;
 import it.trapanimafia.factions.FactionsFeature;
 import it.trapanimafia.factions.Profile;
 import it.trapanimafia.phone.PhoneService;
 import it.trapanimafia.provincia.ScuolaPlan.Fermata;
 import it.trapanimafia.provincia.ScuolaPlan.Giro;
-import it.trapanimafia.residents.ResidentsFeature;
-import it.trapanimafia.residents.entity.CittadinoEntity;
 import it.trapanimafia.residents.model.Activity;
-import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.residents.sim.Paesani;
 import it.trapanimafia.vehicles.Autoscuola;
 import it.trapanimafia.vehicles.Soste;
 import it.trapanimafia.vehicles.VehicleEntity;
 import it.trapanimafia.vehicles.VehicleType;
 import it.trapanimafia.vehicles.VehiclesFeature;
-import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.TrapaniWorld;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -37,9 +31,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -57,9 +49,8 @@ import java.util.UUID;
  */
 public final class Scuolabus {
 	private static final String KEY = "trapani_mafia.scuolabus.";
-	/** From when to when one can take it, when the bell rings, how near a stop counts as there, how slow is standing still. */
+	/** From when to when one can take it, when the bell rings. */
 	public static final double DALLE = 6.3, ALLE = 7.6, CAMPANA = 8.25;
-	private static final double QUI = 8, STILL = 0.06, ASPETTANO = 95;
 	private static final long PAGA = 1_800, BIMBO = 150;
 
 	/** Client -> server: from the page of a comune, «I drive the school bus». */
@@ -141,20 +132,9 @@ public final class Scuolabus {
 		Giro g = ScuolaPlan.di(comune);
 		String why = g == null || !serve(comune, day, CityCalendar.hour(clock)) ? "non_ora" : FATTI.getOrDefault(comune, Long.MIN_VALUE) == day ? "gia_fatto" : CORSE.containsKey(p.getUUID()) ? "gia" : !Autoscuola.licensed(p, VehicleType.MINIBUS) ? "patente"
 				: Math.hypot(p.getX() - g.scuola().x(), p.getZ() - g.scuola().z()) > 120 ? "alla_scuola" : null;
-		VehicleEntity bus = why != null ? null : VehiclesFeature.type(VehicleType.MINIBUS).create(city, EntitySpawnReason.EVENT);
+		VehicleEntity bus = why != null ? null : Giri.parte(city, p, g.scuola(), 2, "Scuola");
 		if (bus == null) {
 			p.sendSystemMessage(Component.translatable(KEY + (why == null ? "non_ora" : why), Comuni.of(comune).nome()).withStyle(ChatFormatting.GRAY));
-			return;
-		}
-		Fermata f = g.scuola();
-		bus.snapTo(f.x(), CityTerrain.surfaceY(city, f.x(), f.z()), f.z(), f.yaw(), 0f);
-		bus.setYBodyRot(f.yaw());
-		bus.setYHeadRot(f.yaw());
-		bus.setColor(2);
-		bus.setSign("Scuola");
-		bus.setOwner(p.getUUID());
-		bus.setDuty(true);
-		if (!city.addFreshEntity(bus)) {
 			return;
 		}
 		FATTI.put(comune, day);
@@ -165,10 +145,8 @@ public final class Scuolabus {
 	}
 
 	private static void meta(ServerPlayer p, Corsa c) {
-		if (ServerPlayNetworking.canSend(p, Autisti.Meta.TYPE)) {
-			Fermata f = c == null ? null : c.next < c.giro.fermate().size() ? c.giro.fermate().get(c.next) : c.giro.scuola();
-			ServerPlayNetworking.send(p, f == null ? new Autisti.Meta(0, 0, "", 0) : new Autisti.Meta((int) Math.floor(f.x()), (int) Math.floor(f.z()), f == c.giro.scuola() ? "trapani_mafia.scuolabus.scuola" : f.via(), 0xFFE0A800));
-		}
+		Fermata f = c == null ? null : c.next < c.giro.fermate().size() ? c.giro.fermate().get(c.next) : c.giro.scuola();
+		Giri.meta(p, f, f == null ? "" : f == c.giro.scuola() ? KEY + "scuola" : f.via());
 	}
 
 	private static void tick(ServerLevel city) {
@@ -184,62 +162,36 @@ public final class Scuolabus {
 					meta(p, null);
 					p.sendSystemMessage(Component.translatable(KEY + "perso").withStyle(ChatFormatting.GRAY));
 				}
-				VehiclesFeature.RECALLED.add(c.bus);
+				VehiclesFeature.ritira(c.bus);
 				i.remove();
 				continue;
 			}
 			if (!(found instanceof VehicleEntity bus) || p.getVehicle() != bus) {
 				continue;
 			}
-			boolean still = bus.getDeltaMovement().horizontalDistance() < STILL;
+			boolean still = Giri.ferma(bus);
 			if (c.next < c.giro.fermate().size()) {
 				Fermata f = c.giro.fermate().get(c.next);
-				double far = Math.hypot(bus.getX() - f.x(), bus.getZ() - f.z());
-				if (far < ASPETTANO && c.ready != c.next) {
+				double far = Giri.lontano(bus, f);
+				if (far < Giri.ASPETTANO && c.ready != c.next) {
 					c.ready = c.next;
-					aspettano(city, c, f);
+					// the children of the corner come out with their bags
+					c.attesa.clear();
+					c.attesa.addAll(Giri.aspettano(city, f, Paesani.neighbours(f.x(), f.z(), 700, r -> r.identity().age() >= 5 && r.identity().age() <= 11 && !c.presi.contains(r.id()), 2 + (int) Math.floorMod((long) f.x(), 2L)), Activity.SCHOOL));
 				}
-				if (still && far <= QUI) {
+				if (still && far <= Giri.QUI) {
 					salgono(city, p, bus, c, f);
 				}
-			} else if (still && Math.hypot(bus.getX() - c.giro.scuola().x(), bus.getZ() - c.giro.scuola().z()) <= QUI + 3) {
+			} else if (still && Giri.lontano(bus, c.giro.scuola()) <= Giri.QUI + 3) {
 				arriva(city, p, bus, c, hour);
 				i.remove();
 			}
 		}
 	}
 
-	/** The children of the corner come out with their bags. */
-	private static void aspettano(ServerLevel city, Corsa c, Fermata f) {
-		c.attesa.clear();
-		List<Resident> near = Paesani.neighbours(f.x(), f.z(), 700, r -> r.identity().age() >= 5 && r.identity().age() <= 11 && !c.presi.contains(r.id()), 2 + (int) Math.floorMod((long) f.x(), 2L));
-		double side = Math.toRadians(f.yaw());
-		int k = 0;
-		for (Resident r : near) {
-			// on the pavement, on the right of the bus
-			int x = (int) Math.floor(f.x() - Math.cos(side) * 2.4 - Math.sin(side) * (k - 1)), z = (int) Math.floor(f.z() - Math.sin(side) * 2.4 + Math.cos(side) * (k - 1));
-			CittadinoEntity e = ResidentsFeature.director().materializeAt(city, r, new BlockPos(x, CityTerrain.standY(x, z), z), 2_400);
-			if (e != null) {
-				e.setTarget(x, z, Activity.SCHOOL, 1);
-				c.attesa.add(r.id());
-				k++;
-			}
-		}
-	}
-
 	private static void salgono(ServerLevel city, ServerPlayer p, VehicleEntity bus, Corsa c, Fermata f) {
-		city.playSound(null, bus.getX(), bus.getY() + 1, bus.getZ(), Autisti.PORTE, SoundSource.NEUTRAL, 1f, 1.05f);
-		List<String> names = new ArrayList<>();
-		for (UUID id : c.attesa) {
-			CittadinoEntity e = ResidentsFeature.director().entityOf(id);
-			Resident r = Paesani.get(id);
-			if (e != null && r != null) {
-				e.pinnedUntil = city.getGameTime() + 6_000;
-				e.startRiding(bus, true, true);
-				names.add(r.identity().firstName());
-				c.presi.add(id);
-			}
-		}
+		List<String> names = Giri.salgono(city, bus, c.attesa);
+		c.presi.addAll(c.attesa);
 		c.saliti += Math.max(names.size(), 1);
 		c.attesa.clear();
 		c.next++;
@@ -250,14 +202,7 @@ public final class Scuolabus {
 	}
 
 	private static void arriva(ServerLevel city, ServerPlayer p, VehicleEntity bus, Corsa c, double hour) {
-		city.playSound(null, bus.getX(), bus.getY() + 1, bus.getZ(), Autisti.PORTE, SoundSource.NEUTRAL, 1f, 1f);
-		for (Entity e : List.copyOf(bus.getPassengers())) {
-			if (e instanceof CittadinoEntity kid) {
-				kid.stopRiding();
-				kid.setTarget(c.giro.scuolaX(), c.giro.scuolaZ(), Activity.SCHOOL, 2);
-				kid.pinnedUntil = city.getGameTime() + 400;
-			}
-		}
+		Giri.scendono(city, bus, c.giro.scuolaX(), c.giro.scuolaZ(), Activity.SCHOOL);
 		meta(p, null);
 		boolean early = hour <= CAMPANA;
 		long pay = (PAGA + BIMBO * c.saliti) * (early ? 1 : 2) / (early ? 1 : 3);
@@ -267,6 +212,6 @@ public final class Scuolabus {
 		ProvinciaServer.today(city.getServer()).muovi(town.id(), Problema.SPOPOLAMENTO, early ? 0.5 : 0.2);
 		ProvinciaServer.save(city.getServer());
 		p.sendSystemMessage(Component.translatable(KEY + (early ? "puntuale" : "tardi"), c.saliti, Money.format(pay)).withStyle(early ? ChatFormatting.GREEN : ChatFormatting.GOLD));
-		VehiclesFeature.RECALLED.add(bus.getUUID());
+		VehiclesFeature.ritira(bus.getUUID());
 	}
 }

@@ -27,6 +27,8 @@ public final class ProvinciaFeature implements ModInitializer {
 		ScuolaInStrada.register();
 		Commissioni.register();
 		Isole.register();
+		Navetta.register();
+		AlMare.register();
 		it.trapanimafia.provincia.fuoco.Fuochi.register();
 	}
 }

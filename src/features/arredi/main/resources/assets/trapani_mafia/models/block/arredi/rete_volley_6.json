@@ -1,0 +1,45 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/estate/rete_volley.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/rete_volley",
+    "particle": "trapani_mafia:block/arredi/rete_volley"
+  },
+  "elements": [
+    {
+      "name": "rete_1",
+      "from": [
+        0.0,
+        5.0,
+        8.0
+      ],
+      "to": [
+        16.0,
+        22.4,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            0,
+            6.375,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            2.5,
+            0,
+            6.375,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}
