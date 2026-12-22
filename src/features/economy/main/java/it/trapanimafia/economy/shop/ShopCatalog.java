@@ -74,7 +74,7 @@ public final class ShopCatalog {
 				new Offer("minecraft:cornflower", 150, 30), new Offer("trapani_mafia:lumino_votivo", 250, 20)));
 		OFFERS.put(PoiKind.BOOKS, List.of(new Offer("minecraft:writable_book", 600, 20), new Offer("minecraft:book", 1400, 20), new Offer("minecraft:writable_book", 700, 12), new Offer("minecraft:paper", 20, 60)));
 		OFFERS.put(PoiKind.NEWSAGENT, List.of(new Offer("trapani_mafia:giornale", 150, 40)));
-		OFFERS.put(PoiKind.TOBACCO, List.of(new Offer("trapani_mafia:giornale", 150, 20), new Offer("trapani_mafia:calia_simenza", 250, 20), new Offer("minecraft:paper", 20, 40)));
+		OFFERS.put(PoiKind.TOBACCO, List.of(new Offer("trapani_mafia:giornale", 150, 20), new Offer("trapani_mafia:calia_simenza", 250, 20), new Offer("minecraft:paper", 20, 40), new Offer("trapani_mafia:marca_da_bollo", 1600, 20)));
 		OFFERS.put(PoiKind.BUTCHER, List.of(new Offer("minecraft:beef", 1200, 16), new Offer("minecraft:porkchop", 800, 16), new Offer("minecraft:chicken", 600, 20), new Offer("minecraft:mutton", 1000, 10)));
 		OFFERS.put(PoiKind.WINE, List.of(new Offer("trapani_mafia:olive_condite", 320, 16), new Offer("trapani_mafia:pecorino", 480, 12), new Offer("trapani_mafia:sale_trapani", 250, 24)));
 

@@ -57,7 +57,7 @@ import java.util.UUID;
 public final class Commissioni implements DialogueOptions.Provider {
 	private static final String KEY = "trapani_mafia.commissioni.";
 	/** What it may be, by its name in the texts. */
-	public static final String MEDICINE = "medicine", SPESA = "spesa", PANE = "pane", PACCO = "pacco";
+	public static final String MEDICINE = "medicine", SPESA = "spesa", PANE = "pane", PACCO = "pacco", GIU = "giu";
 	/** How near a door counts as there. */
 	private static final double PORTA = 6.5;
 
@@ -116,6 +116,13 @@ public final class Commissioni implements DialogueOptions.Provider {
 		}
 	}
 
+	/** When the last box of somebody left: not another one for a week. */
+	private static final java.util.Map<String, Long> FATTI_GIU = new java.util.HashMap<>();
+
+	static boolean spedito(UUID mother, long day) {
+		return day - FATTI_GIU.getOrDefault(mother.toString(), Long.MIN_VALUE / 2) < 7;
+	}
+
 	private Commissioni() {
 	}
 
@@ -139,6 +146,7 @@ public final class Commissioni implements DialogueOptions.Provider {
 		return kind.equals(PACCO) ? it.trapanimafia.events.corrieri.MestiereCorriere.PACCO : PersonaggiFeature.item(switch (kind) {
 			case MEDICINE -> Accessorio.SACCHETTO_FARMACIA;
 			case SPESA -> Accessorio.BORSA_SPESA;
+			case GIU -> Accessorio.SCATOLA_TRASLOCO;
 			default -> Accessorio.CASSETTA_PANE;
 		});
 	}
@@ -207,6 +215,22 @@ public final class Commissioni implements DialogueOptions.Provider {
 		p.setAttached(IN_CORSO, c);
 		meta(p, c);
 		p.sendSystemMessage(Component.translatable(KEY + "prendi." + c.tipo(), c.chi(), c.daDove()).withStyle(ChatFormatting.YELLOW));
+	}
+
+	/** The box of good things a mother sends to a child who lives far away (phase 20 [PV-42]): from her hands to the post office of the town. False when the hands are full or one is on an errand already. */
+	static boolean daGiu(ServerPlayer p, Resident mother, String town, String child) {
+		int hx = mother.home().doorX(), hz = mother.home().doorZ();
+		if (p.getAttached(IN_CORSO) != null || !p.getInventory().add(new ItemStack(roba(GIU)))) {
+			return false;
+		}
+		Poi post = Luoghi.vicini(hx, hz, 2_200, k -> k == PoiKind.POST_OFFICE || k == PoiKind.TOBACCO).stream().findFirst().orElse(null);
+		int[] to = post == null ? Piazze.centro(town) : Luoghi.davanti(post, hx, hz);
+		long day = CityCalendar.day(p.level().getOverworldClockTime());
+		Commissione c = new Commissione(GIU, town, mother.fullName(), mother.id().toString(), hx, hz, Comuni.of(town).nome(), to[0], to[1], Comuni.of(town).nome(), true, day + 1);
+		p.setAttached(IN_CORSO, c);
+		meta(p, c);
+		p.sendSystemMessage(Component.translatable(KEY + "presa.giu", child, c.aDove()).withStyle(ChatFormatting.YELLOW));
+		return true;
 	}
 
 	private static void meta(ServerPlayer p, Commissione c) {
@@ -352,6 +376,9 @@ public final class Commissioni implements DialogueOptions.Provider {
 		StatoProvincia s = ProvinciaServer.today(city.getServer());
 		Resident r = c.persona().isEmpty() || c.tipo().equals(PACCO) ? null : Paesani.get(UUID.fromString(c.persona()));
 		int k = r == null ? 0 : r.identity().index() % 3;
+		if (c.tipo().equals(GIU)) {
+			FATTI_GIU.put(c.persona(), day);
+		}
 		if (r != null) {
 			r.relation(p.getUUID()).changeAffinity(14);
 			r.relation(p.getUUID()).remember("commissione");

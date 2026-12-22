@@ -32,6 +32,7 @@ import it.trapanimafia.provincia.NavettaPlan;
 import it.trapanimafia.provincia.Opifici;
 import it.trapanimafia.provincia.PacchiPaesi;
 import it.trapanimafia.provincia.Opificio;
+import it.trapanimafia.provincia.Pratica;
 import it.trapanimafia.provincia.ProvinciaServer;
 import it.trapanimafia.provincia.Racconto;
 import it.trapanimafia.provincia.Rinascita;
@@ -49,6 +50,7 @@ import it.trapanimafia.core.provincia.Pendolari;
 import it.trapanimafia.provincia.Agenda;
 import it.trapanimafia.provincia.Mari;
 import it.trapanimafia.provincia.Milo;
+import it.trapanimafia.provincia.Municipio;
 import it.trapanimafia.provincia.Opere;
 import it.trapanimafia.provincia.RadioFicodindia;
 import it.trapanimafia.provincia.RitornoInPorto;
@@ -505,6 +507,62 @@ final class ProvinciaApp implements PhoneApps.App {
 				g.text(font, points, x + w - font.width(points), y, SOFT, false);
 				y += 10;
 				touch(x, from, x + w, y, () -> show(r.comune()));
+			}
+		}
+		return y + 2;
+	}
+
+	/** The town hall: its hours, what one is waiting for, what one may ask for when one is there; on the day of the vote, the ballot. */
+	private int counter(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s, Comuni.Profilo c) {
+		var me = Minecraft.getInstance().player;
+		if (me == null || c.id().equals("trapani")) {
+			return y;
+		}
+		String key = "trapani_mafia.municipio.app.";
+		Municipio.Fascicolo f = me.getAttachedOrElse(Municipio.FASCICOLO, Municipio.Fascicolo.VUOTO);
+		int[] at = Municipio.sede(c.id());
+		boolean here = at != null && Math.hypot(me.getX() - at[0], me.getZ() - at[1]) <= Municipio.VICINO, open = Pratica.aperto(s.giorno, hour()), resident = f.residenza().equals(c.id());
+		int from = y;
+		y = wrap(g, font, Component.translatable(key + "titolo").withStyle(ChatFormatting.BOLD), x, y + 2, w, HEAD);
+		y = wrap(g, font, Component.translatable(key + "orario"), x, y, w, open ? GOOD : GREY);
+		if (at != null && !here) {
+			touch(x, from, x + w, y, () -> {
+				it.trapanimafia.world.route.GrandeVia.closed = () -> Strade.chiuse(s);
+				it.trapanimafia.world.client.Navigator.go(Component.translatable(key + "meta", c.nome()), at[0], at[1], 0x2F6FA8);
+				Minecraft.getInstance().gui.setScreen(null);
+			});
+		}
+		if (resident) {
+			y = wrap(g, font, Component.translatable(key + "residente"), x, y, w, GOOD);
+		}
+		if (f.suolo().getOrDefault(c.id(), Long.MIN_VALUE) >= s.giorno) {
+			y = wrap(g, font, Component.translatable(key + "suolo", f.suolo().get(c.id()) - s.giorno), x, y, w, GOOD);
+		}
+		for (Pratica q : Pratica.values()) {
+			Municipio.Domanda d = f.di(c.id(), q);
+			if (d != null) {
+				boolean ready = s.giorno >= d.pronta() && !d.bollo();
+				y = wrap(g, font, Component.translatable(key + "attesa." + q.key()).append(" · ").append(Component.translatable(key + (d.bollo() ? "col_bollo" : ready ? "pronta" : "in_corso"))), x, y, w, ready ? GOOD : SOFT);
+			}
+			boolean asks = d != null || !(q == Pratica.RESIDENZA && resident) && !(q == Pratica.SUOLO && (Mercati.di(c.id()) == null || f.suolo().getOrDefault(c.id(), Long.MIN_VALUE) >= s.giorno));
+			if (here && open && asks) {
+				y = offer(g, font, x, y, w, key + (d != null ? "ritira" : "chiedi." + q.key()), key + (d != null ? "ritira_come" : "chiedi_come." + q.key()), new Municipio.Chiede(c.id(), q.key(), 0));
+			}
+		}
+		if (resident && Municipio.urne(s, c, s.giorno)) {
+			boolean voted = f.voti().getOrDefault(c.id(), Long.MIN_VALUE) == s.giorno;
+			y = wrap(g, font, Component.translatable(key + (voted ? "votato" : here ? "scheda" : "si_vota")).withStyle(ChatFormatting.BOLD), x, y + 2, w, GOLD);
+			if (here && !voted) {
+				boolean runoff = s.paesi.get(c.id()).attesa == s.giorno;
+				int[] first = s.paesi.get(c.id()).quote;
+				for (Elezioni.Candidato k : Elezioni.candidati(c, s.paesi.get(c.id()))) {
+					if (runoff && java.util.Arrays.stream(first).filter(n -> n > first[k.indice()]).count() > 1) {
+						continue; // only the two who are still in it
+					}
+					bottone(g, font, x, y, Component.literal(k.persona().intero()), LINK, () -> ClientPlayNetworking.send(new Municipio.Chiede(c.id(), "voto", k.indice())));
+					y += 16;
+				}
+				y = wrap(g, font, Component.translatable(key + "segreto"), x, y, w, GREY);
 			}
 		}
 		return y + 2;
@@ -1283,6 +1341,7 @@ final class ProvinciaApp implements PhoneApps.App {
 		y = trawlers(g, font, x, y, w, s, c);
 		y = team(g, font, x, y, w, s, c);
 		y = clubs(g, font, x, y, w, s, c);
+		y = counter(g, font, x, y, w, s, c);
 		y = crowd(g, font, x, y, w, s, c);
 		y = school(g, font, x, y, w, c);
 		y = errands(g, font, x, y, w, s, c);

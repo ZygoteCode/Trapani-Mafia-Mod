@@ -387,7 +387,7 @@ Ogni comune della provincia come luogo da abitare: area generata, stile urbano, 
 **Vita civica inventata**
 ✅ Sindaco, giunta e consiglio inventati per ogni comune, con otto modi di governare e nessun nome di amministratori veri; elezioni comunali nel ciclo con soglia al 40%, ballottaggio e riconferma; Libero Consorzio con l'assemblea dei 25 sindaci, il voto ponderato, le casse e le delibere [PV-10, PV-11, PV-12]. Restano il voto e la candidatura del giocatore, che arrivano con la casa nei paesi [PV-35] e la fase 24.
 ✅ Sei giornali di zona inventati, ognuno col suo tono e la rubrica «Rispondono i cittadini», e Radio Ficodindia col bollettino in auto e nell'app [PV-13]; le sedute dei consigli con la diretta sul telefono e i voti che contano [PV-32]; rifiuti e decoro [PV-33]; le opere pubbliche che vanno a rilento fino al nastro [PV-41]. Quello che si vede per strada (sacchi, ponteggi, sala consiliare) arriva con le aree generate.
-⏳ Sportello del Comune di paese [PV-31].
+✅ **Lo sportello del Comune e il voto** [PV-31] (v0.11.0: residenza, posto fisso al mercato, segnalazioni, con i giorni veri d'attesa, la marca da bollo e gli imprevisti; chi è residente vota il giorno delle elezioni, in segreto, e lo spoglio si sa la mattina dopo). La candidatura del giocatore è nella fase 24.
 
 **I problemi veri**
 ✅ **Allerte meteo e Protezione civile** [PV-40] (v0.11.0: allerta gialla, arancione e rossa per pioggia, maestrale e caldo, sul telefono il pomeriggio prima, in radio, sui giornali, nell'app; scuole chiuse; la pioggia del giorno che cade davvero, la gente con l'ombrello o a casa; le strade sott'acqua con transenne e sacchi di sabbia, i volontari col giubbotto giallo e il giocatore che dà una mano).
@@ -409,7 +409,7 @@ Ogni comune della provincia come luogo da abitare: area generata, stile urbano, 
 ✅ **La festa patronale in ogni paese** [PV-25] (v0.11.0: ventiquattro feste, ognuna nel suo giorno: luminarie accese dalla vigilia, cassa armonica, banchi di calia, campane, la vara portata a spalla con la banda su un giro vero del paese, la gente lungo i muri, i fuochi).
 ✅ **Il torneo dei paesi** [PV-28] (v0.11.0: ventiquattro squadre inventate, quattro gironi di vicini, semifinali e finale tra ottobre e giugno; le partite si vedono sul campo vero di chi gioca in casa; pagina nell'app, agenda e giornali).
 ✅ **Associazioni e sagre** [PV-26, PV-27] (v0.11.0: in ogni paese Pro Loco, banda, portatori del patrono e squadra, con nomi e presidenti inventati, tessera e impegni veri: servire alla sagra, battere il tempo alle prove, portare la vara, tifare; ventitré sagre con pentolone, tavolate e cassa armonica).
-⏳ Figli lontani in provincia [PV-42].
+✅ **I figli lontani in ogni paese** [PV-42] (chi vive fuori torna ad agosto e a Natale con la valigia; a chi resta si chiede dei figli e si porta alla posta il pacco da giù).
 
 **Il mondo più grande**
 🟡 Simulazione aggregata dei cittadini della provincia [PV-43]: i comuni vivono come numeri (`StatoProvincia`), chi arriva in un paese ne incontra una parte come persone (`Paesani`). Restano nascite, partenze e ritorni che cambiano i paesi. Il rilievo di tutta la provincia c'è [PV-44].

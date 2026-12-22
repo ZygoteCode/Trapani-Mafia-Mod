@@ -212,6 +212,23 @@ def telefono():
     return s
 
 
+def marca_da_bollo():
+    """A duty stamp: a small perforated label, pale green, a tower of rays and the bar code."""
+    s = Sprite(91)
+    s.rect(2, 3, 13, 12, (214, 232, 206))
+    for x in range(2, 14, 2):
+        s.px(x, 3, (0, 0, 0, 0)); s.px(x, 12, (0, 0, 0, 0))
+    for y in range(3, 13, 2):
+        s.px(2, y, (0, 0, 0, 0)); s.px(13, y, (0, 0, 0, 0))
+    s.rect(4, 5, 7, 8, (92, 138, 108)); s.px(5, 6, (214, 232, 206)); s.px(6, 7, (214, 232, 206))
+    for x in (9, 10, 12):
+        for y in range(5, 9):
+            s.px(x, y, (58, 74, 62))
+    s.rect(4, 10, 11, 10, (142, 176, 150))
+    s.outline((52, 70, 56))
+    return s
+
+
 def pizzino():
     s = Sprite(29)
     s.rect(3, 4, 12, 12, (236, 226, 196))
@@ -1164,7 +1181,7 @@ ITEMS = {
         "cuscusu_crudo": cuscusu_crudo, "basilico": basilico,
         "brioche": brioche, "cornetto": cornetto, "scursunera": scursunera, "pupo_zucchero": pupo_zucchero, "frutta_martorana": frutta_martorana, "buccellato": buccellato,
         "muddica": muddica, "pasta_muddica": pasta_muddica, "cuoppu_panelle": cuoppu_panelle, "caldo_freddo": caldo_freddo,
-        "olio_nuovo": olio_nuovo, "melone_giallo": melone_giallo, "capperi": capperi, "arance": arance, "mostarda": mostarda, "mortaio_marmo": mortaio_marmo,
+        "marca_da_bollo": marca_da_bollo, "olio_nuovo": olio_nuovo, "melone_giallo": melone_giallo, "capperi": capperi, "arance": arance, "mostarda": mostarda, "mortaio_marmo": mortaio_marmo,
     },
     "economy": {"pupo": pupo, "strummula": strummula, "coffa": coffa, "pallone": pallone},
     "usi": {"corallo_grezzo": corallo_grezzo, "lamina_rame": lamina_rame, "ciondolo_corallo": ciondolo_corallo},

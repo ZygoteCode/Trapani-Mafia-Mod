@@ -151,7 +151,8 @@ public final class BancoMercato implements DialogueOptions.Provider {
 		Map<UUID, Banco> all = banchi.di(city.getServer());
 		boolean taken = all.values().stream().anyMatch(b -> b.giorno == day && b.comune.equals(comune));
 		String why = m == null || !m.oggi(day) || hour < 6 || hour >= Mercati.CHIUDE - 1 ? "non_ora" : all.containsKey(p.getUUID()) ? "gia" : taken ? "preso" : null;
-		if (why == null && !EconomyService.pay(p, POSTO, "trapani_mafia.ledger.banco_posto", Comuni.of(comune).nome())) {
+		boolean own = why == null && Municipio.suolo(p, comune, day); // who has the permit of the town pays nothing in the morning
+		if (why == null && !own && !EconomyService.pay(p, POSTO, "trapani_mafia.ledger.banco_posto", Comuni.of(comune).nome())) {
 			why = "soldi";
 		}
 		if (why != null) {
@@ -161,7 +162,7 @@ public final class BancoMercato implements DialogueOptions.Provider {
 		Banco b = new Banco(comune, day, Map.of(), Map.of(), 0);
 		salva(city, p.getUUID(), b);
 		SetUps.add(cosa(p.getUUID(), b));
-		p.sendSystemMessage(Component.translatable(KEY + "affittato", Comuni.of(comune).nome(), Money.format(POSTO), CityCalendar.clock(Mercati.CHIUDE)).withStyle(ChatFormatting.YELLOW));
+		p.sendSystemMessage(Component.translatable(KEY + "affittato", Comuni.of(comune).nome(), Money.format(own ? 0 : POSTO), CityCalendar.clock(Mercati.CHIUDE)).withStyle(ChatFormatting.YELLOW));
 	}
 
 	private static void salva(ServerLevel city, UUID who, Banco b) {

@@ -213,23 +213,24 @@ public final class StatoProvincia {
 			p.corre = !p.secondo && p.consenso >= 35;
 			fatto(day, c.id(), "campagna", String.valueOf(Amministrazione.quanteListe(c)));
 		}
-		if (p.attesa == day) {
-			Elezioni.Turno t = Elezioni.secondo(c, p.quote, day);
+		long urne = day - 1; // one votes until the evening: they are counted in the night, and the town knows in the morning
+		if (p.attesa == urne) {
+			Elezioni.Turno t = Elezioni.secondo(c, p.quote, urne);
 			p.ballottaggio = t.quote();
 			p.affluenza = t.affluenza();
 			p.attesa = Long.MIN_VALUE;
 			insedia(c, p, Elezioni.primoArrivato(t.quote()), day, true, t.quote()[Elezioni.primoArrivato(t.quote())]);
-		} else if (Elezioni.prossima(c, day) == day) {
-			Elezioni.Turno t = Elezioni.primo(c, p, day);
+		} else if (Elezioni.prossima(c, urne) == urne && p.voto != urne) {
+			Elezioni.Turno t = Elezioni.primo(c, p, urne);
 			int first = Elezioni.primoArrivato(t.quote());
 			p.quote = t.quote();
 			p.ballottaggio = new int[0];
 			p.affluenza = t.affluenza();
-			p.voto = day;
+			p.voto = urne;
 			if (t.quote()[first] >= Elezioni.SOGLIA) {
 				insedia(c, p, first, day, false, t.quote()[first]);
 			} else {
-				p.attesa = Elezioni.ballottaggio(day);
+				p.attesa = Elezioni.ballottaggio(urne);
 				int second = first == 0 ? 1 : 0;
 				for (int i = 0; i < t.quote().length; i++) {
 					second = i != first && t.quote()[i] > t.quote()[second] ? i : second;

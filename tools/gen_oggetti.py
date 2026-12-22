@@ -702,6 +702,17 @@ def sale_trapani():
 
 
 @thing("dritto")
+def marca_da_bollo():
+    """A duty stamp on its backing paper."""
+    t = Thing("marca_da_bollo", 3171, 64)
+    face = ["g.g.g.g.g.", ".gggggggg.", "gggtttgbgb", ".gtgtggbgb", "gggttgtbgb", ".ggggggggg", "ggllllllg.", ".gggggggg.", "g.g.g.g.g."]
+    colour = {"g": hexc("#D6E8CE"), "t": hexc("#5C8A6C"), "b": hexc("#3A4A3E"), "l": hexc("#8EB096")}
+    t.box("carta", (2.6, 3.4, 7.9), (10.8, 9.8, 0.3), plain("#F4F1E6"))
+    t.box("marca", (3, 4, 7.5), (10, 9, 0.4), lambda side, i, j, w, h: colour.get(face[min(j, 8)][min(i, 9)]) if side == "front" else hexc("#D6E8CE") if side != "back" else None)
+    return t
+
+
+@thing("dritto")
 def olio_nuovo():
     """A tin of the new oil, a branch of olive on the label."""
     t = Thing("olio_nuovo", 3161, 64)

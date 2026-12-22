@@ -1,0 +1,226 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "marca_da_bollo_in_mano",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "d46917ba-a978-448e-9e61-e9e5aa7f991e",
+			"name": "carta",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				2.6,
+				3.4,
+				7.9
+			],
+			"to": [
+				13.4,
+				13.2,
+				8.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						10.8,
+						9.8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						22,
+						0,
+						22.3,
+						9.8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						11,
+						0,
+						21.8,
+						9.8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						23,
+						0,
+						23.3,
+						9.8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						10,
+						10.8,
+						10.3
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						11,
+						10,
+						21.8,
+						10.3
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "8983eda0-788c-4c23-baa6-6c3e624da5cc",
+			"name": "marca",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				3,
+				4,
+				7.5
+			],
+			"to": [
+				13,
+				13,
+				7.9
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						24,
+						0,
+						34,
+						9
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						34,
+						0,
+						34.4,
+						9
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"west": {
+					"uv": [
+						35,
+						0,
+						35.4,
+						9
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						22,
+						10,
+						32,
+						10.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						32,
+						10,
+						42,
+						10.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"d46917ba-a978-448e-9e61-e9e5aa7f991e",
+		"8983eda0-788c-4c23-baa6-6c3e624da5cc"
+	],
+	"textures": [
+		{
+			"uuid": "a62f9db4-1478-4df9-9339-249d3752651d",
+			"name": "marca_da_bollo_in_mano.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAD4UlEQVR4nO2WS4scVRiG33Pq2lXdszEhEjTgQsVLRpMJMQsXATdZ+BOCqKB/wE3AjSsh6A8QRIKJAf0NrkJWcaI4GRWSkE10YsA4hO6u++XI+1X3ZO2myOJ7oOhTVaeqz/t+l1Nm8XjPBUGAvu9hjAHhmDjn0DQtwjCQe/v7j+W6tRbO9UiSBHVdw/c9eJ6P5XKJNE2xXGaYzVJMJhPcm/+JV589af54+Ivj7+8PfnavHd0ydx7dci8d2jS/3r/h3jz2lrnzaMd1XY9XjpwYFjEStq4bGZRlia7r5KBYig/DEHEcicimaWCtkXP6xPtlWckcmpQXhYinOWmayH2OKfr2Pzti8u7eTdd2LXbu33B8328Pbjq+k1RlDbMaj2qAtQaeZ5EmySqyDlzsWnTfd4iiSCYzQpzDg9f4XJblMj8MApk/n88lgzinbVvc/XfX8bwoClz87hIuXv0WX3x/Re5//NEn8H0fb7971vmBf5CBoxqQpgm6tsMyy1fCQll4HMcScc96KMoSPTMiCpHnuQjlYtu2ExOYNUOGWMxmMzGRwvj8i88cN23T4ssfruLC+Q/geR4unH9ffvtVttGguqrRrLJxVAP63qGsKsxmU4lSVdWoqkoygCkOA1hjME1TeNaKMUkyWWWCkeivBVMMzeI7mBEsr7v7u46p/el7H+Lzy9+I2Zz72ddf8dViHImTWEwZG5MvHrohmq2IoiCe0wBGhjXOMaEgmsN57AVsdjSE8yhkOp0iyzJ5PoojMS2cHJIewOcoXHoMhh4zSWI4BymjeBKh73rpGWMa4HPhdJ4HF0UBHAeBT39EDOew4zOyPKdJRVFKJtAU9gMaxfLgmIYFvo/FYoFbf/3k+Ec/bm8Pf+j7qMpqaHgOOHfmDLgLMFPGFH5gAAARzKgyOowItz2KldqsB4NYHmsBPs+77sCQdfZw2+NWSJgZNGLzudOG3f6drVNSSkmayHt58Dn+J6H5dTlk2phYiUhViUDWPKPKlCTsD4woxXCL44KZDVmeS8+QVJfd4ImBxlgxidHf2NjA7t62e/3oKcPmuvn8adP1Hbj/0wBeZxOWhVgrTXZsTDb/W+qTAhkxRmKd5hTMa+zsNCjPCzGF9c/vBhrD+QcRrOvVd0EjBtGYyfTI+Hvb/8A4V7u6XiIMU/Q9Gxz381IMeFIlLI0e169dl28BFi/FcRsk648lsjbk2NYLyBbZ8EEVhatSsnJPIu0w7Bp5gSAM5GBvWDdKachhgGyZy/tfPvzGU22koiiKoiiKoiiKoiiKoiiKoiiKoiiKoiiKoiiKoiiKoiiKoiiKoigKngb+A00HLnHcmYg0AAAAAElFTkSuQmCC",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/marca_da_bollo_in_mano.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

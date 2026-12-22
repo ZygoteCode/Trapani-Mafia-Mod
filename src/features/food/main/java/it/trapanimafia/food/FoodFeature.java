@@ -60,6 +60,7 @@ public final class FoodFeature implements ModInitializer {
 		ARANCE = food("arance", 3, 0.4f, 64, null);
 		MOSTARDA = food("mostarda", 5, 0.5f, 16, null);
 		MORTAIO_MARMO = ware("mortaio_marmo", 1);
+		ware("marca_da_bollo", 16); // for the counters of the town halls (phase 20 [PV-31])
 		// what goes on the stove of who cooks at home
 		SEMOLA = ware("semola", 64);
 		BUSIATE = ware("busiate", 64);

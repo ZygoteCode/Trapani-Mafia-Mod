@@ -161,6 +161,11 @@ Pacchetto `provincia/fuoco`. Gli incendi sono eventi del mondo: nessuno nel gioc
 - **Gli impegni**: alla sagra si servono dieci piatti, tre alla volta, passando vicino alla gente; la domenica mattina si batte il tempo con la banda, chinandosi quando compare la nota (almeno 9 su 14); il giorno del patrono si cammina 75 secondi accanto alla vara; quando la squadra gioca in casa si sta a bordo campo. Chi non è socio può farli lo stesso.
 - **Le sagre** (`Sagre`): ventitré, una per paese in un fine settimana, dalle 18:30 alle 23:12, di quello che il posto coltiva o cucina. Giorni e nomi sono del gioco. San Vito Lo Capo non ne ha: ha già il suo festival. Pentolone, tavolate con le panche, un banco, cassa armonica, tre ai fornelli e le famiglie attorno. Un piatto costa 4 €.
 
+### Il municipio, il voto, i figli lontani [PV-31, PV-42]
+- **Lo sportello** (`Pratica` i tempi, `Municipio` il gioco): davanti al municipio di ogni paese, dal lunedì al venerdì 9-13 e il giovedì anche 15-17. Residenza (serve una casa lì), posto fisso al mercato per un anno (serve una marca da bollo da 16 €, dal tabaccaio), segnalazione all'ufficio tecnico. Una pratica su tre ritarda di un giorno, con la sua scusa. I giorni d'attesa sono del gioco. Nessuna scorciatoia.
+- **Il voto**: chi è residente vota al municipio dalle 7 alle 22, al primo turno e al ballottaggio. Si salva solo che ha votato, mai per chi. I voti si contano nella notte: il risultato si sa la mattina dopo (prima il gioco lo diceva la mattina stessa del voto).
+- **I figli lontani** (`Partiti`): a un genitore si chiede dei figli che vivono fuori e, quando non sono tornati, si porta alla posta il loro pacco; uno a settimana.
+
 ### Le corriere e i pendolari [PV-6]
 - `core/provincia/Corriere` (`comuni/corriere.json`, da `tools/gen_orari_corriere.py`): dieci linee delle «Autolinee Poiana» (inventate, C1-C10) con tappe, minuti sulla rete vera, prezzi e partenze per inverno, estate e festivi, più la S1 che sostituisce il treno. Dentro la città sono linee di `Linee` come gli autobus (`city-data/atm/corriere.json` + `./gradlew importBus`): si vedono arrivare al Terminal, stanno sui tabelloni e nell'app Partenze, scioperano, fanno ritardo.
 - Il mezzo è `VehicleType.CORRIERA` (Blockbench, `tools/gen_veicoli.py`): quattro livree, compagnia dei paesi, navetta di Birgi, gite, sostitutivi.

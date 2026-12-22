@@ -81,16 +81,52 @@ final class Partiti implements DialogueOptions.Provider {
 		return (!Demografia.tornati(day - 1) || !Demografia.tornati(day + 1)) && hour >= at && hour < at + 1.6;
 	}
 
+	/** The son or the daughter of somebody who lives elsewhere, or null: of the same house, a generation younger. */
+	private static Resident figlio(Resident r, String town) {
+		Paesani.Gente of = r.identity().age() < 44 ? null : Paesani.of(r.id());
+		if (of == null) {
+			return null;
+		}
+		for (Resident q : of.census().residents()) {
+			if (q.home().household() == r.home().household() && q.identity().age() <= r.identity().age() - 18 && fuori(q, town)) {
+				return q;
+			}
+		}
+		return null;
+	}
+
 	@Override
 	public void collect(ServerPlayer p, CittadinoEntity npc, Resident r, List<DialogueOptions.Option> out) {
 		String town = Paesani.town(r.id());
 		if (town != null && fuori(r, town) && npc.distanceTo(p) <= 8) {
 			out.add(new DialogueOptions.Option("paese_partiti", Component.translatable(KEY + "opzione"), 29));
 		}
+		if (town != null && npc.distanceTo(p) <= 8 && figlio(r, town) != null) {
+			out.add(new DialogueOptions.Option("paese_figlio", Component.translatable(KEY + "opzione.figlio"), 28));
+			long day = CityCalendar.day(npc.level().getOverworldClockTime());
+			if (!Demografia.tornati(day) && !Commissioni.spedito(r.id(), day) && p.getAttached(Commissioni.IN_CORSO) == null) {
+				out.add(new DialogueOptions.Option("paese_pacco", Component.translatable(KEY + "opzione.pacco"), 30));
+			}
+		}
 	}
 
 	@Override
 	public DialogueOptions.Reply handle(ServerPlayer p, CittadinoEntity npc, Resident r, String id) {
+		if (id.equals("paese_figlio") || id.equals("paese_pacco")) {
+			String here = Paesani.town(r.id());
+			Resident child = here == null ? null : figlio(r, here);
+			if (child == null) {
+				return null;
+			}
+			boolean box = id.equals("paese_pacco");
+			if (box && !Commissioni.daGiu(p, r, here, child.identity().firstName())) {
+				p.sendOverlayMessage(Component.translatable("trapani_mafia.commissioni.mani_piene"));
+				return null;
+			}
+			String line = KEY + (box ? "pacco." : Demografia.tornati(CityCalendar.day(npc.level().getOverworldClockTime())) ? "figlio_qui." : "figlio.") + r.identity().index() % 3, far = "trapani_mafia.demografia.meta." + dove(child), who = child.identity().firstName();
+			return DialogueOptions.Reply.of(Spoken.of(ModLang.text(ModLang.SICILIAN, line, who, ModLang.text(ModLang.SICILIAN, far)), ModLang.text(ModLang.ITALIAN, line, who, ModLang.text(ModLang.ITALIAN, far)),
+					ModLang.text(ModLang.ENGLISH, line, who, ModLang.text(ModLang.ENGLISH, far)), "comune"));
+		}
 		String town = id.equals("paese_partiti") ? Paesani.town(r.id()) : null;
 		if (town == null) {
 			return null;
