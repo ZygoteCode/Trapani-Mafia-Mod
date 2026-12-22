@@ -62,6 +62,11 @@ GROUPS = {
     "alberto": ("#4E3622", "#C9BCA0", (WHITE, YELLOW, WHITE), "centro ruote"),
     "madonna": ("#2C5C9C", "#86B4DC", (WHITE, PINK, WHITE), "centro baldacchino"),
     "paola": ("#3B2A1E", "#5B4330", (YELLOW, RED, YELLOW), "centro ruote"),
+    # those of the towns of the province, by who the patron is: a saint, a woman saint, the Madonna, the Crucifix
+    "santo": ("#7A1F26", "#D9CDB2", (RED, WHITE, YELLOW), "centro"),
+    "santa": ("#7E3A58", "#EBD8D2", (PINK, WHITE, PINK), "centro"),
+    "maria": ("#2B4F8A", "#C6D9EC", (WHITE, PINK, WHITE), "centro baldacchino"),
+    "crocifisso": ("#3A1626", "#8A2A34", (RED, WHITE, RED), "croce"),
 }
 
 

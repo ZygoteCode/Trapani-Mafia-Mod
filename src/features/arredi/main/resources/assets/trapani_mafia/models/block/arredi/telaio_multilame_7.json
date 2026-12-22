@@ -1,0 +1,63 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/marmo/telaio_multilame.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/marmo_macchine",
+    "particle": "trapani_mafia:block/arredi/marmo_macchine"
+  },
+  "elements": [
+    {
+      "name": "trave_0_1",
+      "from": [
+        0.0,
+        6.0,
+        12.9
+      ],
+      "to": [
+        16.0,
+        9.0,
+        15.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            4,
+            0.75
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            4,
+            0.75
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            4,
+            0.55
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4,
+            0.55
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

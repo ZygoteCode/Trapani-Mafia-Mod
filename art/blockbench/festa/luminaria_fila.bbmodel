@@ -1,0 +1,227 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "luminaria_fila",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 16,
+		"height": 16
+	},
+	"elements": [
+		{
+			"uuid": "8682ad95-a47c-4891-9c3a-bd172b9be665",
+			"name": "binario",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				0,
+				11,
+				7.6
+			],
+			"to": [
+				16,
+				12,
+				8.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						0,
+						8,
+						0.25
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"south": {
+					"uv": [
+						4,
+						0,
+						8,
+						0.25
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"up": {
+					"uv": [
+						4,
+						0,
+						8,
+						0.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						4,
+						0,
+						8,
+						0.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "0f3998bd-9a2f-41fa-b0c9-9d565fede70c",
+			"name": "lucine",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				0,
+				0.4,
+				7.99
+			],
+			"to": [
+				16,
+				11,
+				8.01
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						8.5,
+						4,
+						11.5
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"south": {
+					"uv": [
+						0,
+						8.5,
+						4,
+						11.5
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"8682ad95-a47c-4891-9c3a-bd172b9be665",
+		"0f3998bd-9a2f-41fa-b0c9-9d565fede70c"
+	],
+	"textures": [
+		{
+			"uuid": "a1f61e38-fd20-4c1c-83ef-266e4bef8a83",
+			"name": "luminaria.png",
+			"source": "data:image/png;base64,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",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/luminaria.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 16,
+			"uv_height": 16,
+			"folder": "block/arredi",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"ambientocclusion": false,
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

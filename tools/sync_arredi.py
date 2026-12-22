@@ -49,6 +49,9 @@ FACINGS = {"north": 0, "east": 90, "south": 180, "west": 270}
 # block id -> element name -> light_emission (0..15)
 GLOW = {
     "frigo_bibite": {"corpo": 4},
+    "luminaria_palo": {"luci_%d" % k: 15 for k in range(4)},
+    "luminaria_fila": {"lucine": 15},
+    "luminaria_rosone": {"ruota_%d%d" % (x, y): 15 for x in range(3) for y in range(3)},
     "vetrina_tavola_calda": {"merce": 10},
     "forno_pane": {"bocca": 10},
     "candeliere_votivo": {"fiamma_%d%d" % (k, j): 15 for k in range(3) for j in range(4) if (j * 2 + k) % 4 != 3},
@@ -194,7 +197,7 @@ def textures_of(model):
 
 def project(name):
     """The Blockbench project a model comes from, under art/blockbench."""
-    for folder in ("architettura", "arredi", "interni", "botteghe", "mercato", "palasport", "soccorso", "fiocchi", "traslochi", "friggitoria", "cumuli", "operatore", "acqua", "pulizia", "potature", "cimitero", "ztl", "carburante", "bici", "corrieri", "posta", "industria", "quartieri", "cantiere", "lavori", "protezione", "paese", "estate", "filiere", "banchi", "strada", "spiaggia", "monumenti", "palazzi"):
+    for folder in ("architettura", "arredi", "interni", "botteghe", "mercato", "palasport", "soccorso", "fiocchi", "traslochi", "friggitoria", "cumuli", "operatore", "acqua", "pulizia", "potature", "cimitero", "ztl", "carburante", "bici", "corrieri", "posta", "industria", "quartieri", "cantiere", "lavori", "protezione", "paese", "estate", "filiere", "banchi", "marmo", "festa", "strada", "spiaggia", "monumenti", "palazzi"):
         if os.path.exists(os.path.join(ART, folder, name + ".bbmodel")):
             return folder + "/" + name + ".bbmodel"
     return "arredi/" + name + ".bbmodel"

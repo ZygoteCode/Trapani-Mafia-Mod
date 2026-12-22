@@ -48,7 +48,7 @@ public final class Opifici implements DialogueOptions.Provider {
 	public static List<Soste.Sosta> coda(long day) {
 		List<Soste.Sosta> out = new ArrayList<>();
 		for (Opificio o : Opificio.tutti()) {
-			if (filiera(o).alLavoro(day)) {
+			if (raccoglie(o, day)) {
 				// three behind the stop, each in its own hours: the queue moves on
 				for (int k = 0; k < o.coda().size(); k++) {
 					Opificio.Posto at = o.coda().get(k);
@@ -63,22 +63,22 @@ public final class Opifici implements DialogueOptions.Provider {
 	}
 
 	static Filiera filiera(Opificio o) {
-		return Filiera.di(o.cosa().equals("cantina") ? "vino" : "olio");
+		return Filiera.di(o.cosa().equals("cantina") ? "vino" : o.cosa().equals("segheria") ? "marmo" : "olio");
 	}
 
 	/** From when to when it is open in its season. */
 	public static double chiude(Opificio o) {
-		return o.cosa().equals("cantina") ? 19 : 23.5;
+		return o.cosa().equals("cantina") ? 19 : o.cosa().equals("segheria") ? 16.5 : 23.5;
 	}
 
 	/** Whether what it works is being gathered on a day: only then there are loads to bring. Both sides. */
 	public static boolean raccoglie(Opificio o, long day) {
-		return filiera(o).alLavoro(day);
+		return !o.cosa().equals("segheria") && filiera(o).alLavoro(day);
 	}
 
 	/** Whether loads are taken now. Both sides. */
 	public static boolean aperto(Opificio o, long day, double hour) {
-		return filiera(o).lavora(day) && CityCalendar.weekday(day) != 6 && !CityCalendar.holiday(day) && hour >= 7.5 && hour < chiude(o);
+		return (o.cosa().equals("segheria") ? CityCalendar.weekday(day) < 5 : filiera(o).lavora(day)) && CityCalendar.weekday(day) != 6 && !CityCalendar.holiday(day) && hour >= 7.5 && hour < chiude(o);
 	}
 
 	// ------------------------------------------------------------------ the yard
@@ -97,6 +97,15 @@ public final class Opifici implements DialogueOptions.Provider {
 	/** What stands in one: the large things first, each where it finds room. */
 	public static List<SetUps.SetUp> cortile(Opificio o, long day) {
 		List<SetUps.SetUp> out = new ArrayList<>();
+		if (o.cosa().equals("segheria")) { // the same all the year round
+			// the saw and the blocks at one end, then the easel with room about it, the rack and the skip at the other: of the length of the yard, in hundredths
+			String[] pieces = {"telaio_multilame", "blocco_marmo", "blocco_marmo", "rastrelliera_lastre", Marmo.CAVALLETTO, "cassone_scarti", "insegna_segheria", "cartello_dpi"};
+			int[][] where = {{0, 20}, {24, 46}, {24, 46}, {82, 92}, {56, 64}, {82, 92}, {70, 100}, {40, 60}};
+			for (int n = 0; n < pieces.length; n++) {
+				out.add(uno(o, pieces[n], n, 0, 24, where[n][0], where[n][1]));
+			}
+			return out;
+		}
 		boolean wine = o.cosa().equals("cantina"), season = filiera(o).alLavoro(day);
 		String[] always = wine ? new String[] {"tino_inox", "tino_inox", "insegna_cantina"} : new String[] {"macina_frantoio", "insegna_frantoio", "pressa_frantoio", "fusto_olio"};
 		String[] now = wine ? new String[] {"pesa_ponte", "colonnina_pesa", "cassone_uva_bianca", "cassone_uva_nera", "cassone_uva_bianca", "cassetta_vendemmia_bianca", "cassetta_vendemmia_nera", "cassetta_vendemmia_bianca"}
@@ -112,12 +121,19 @@ public final class Opifici implements DialogueOptions.Provider {
 	}
 
 	private static SetUps.SetUp uno(Opificio o, String piece, int n, double from, double to) {
+		return uno(o, piece, n, from, to, 0, 100);
+	}
+
+	/** One piece, between two hundredths of the longer side of the yard; anywhere, when there it does not fit. */
+	private static SetUps.SetUp uno(Opificio o, String piece, int n, double from, double to, int first, int last) {
 		List<Supplier<Map<BlockPos, BlockState>>> places = new ArrayList<>();
 		// the board looks at the road; the rest where it fits, always tried in the same order
 		boolean board = piece.startsWith("insegna");
 		int toRoad = Math.abs(o.arrivoX() - o.x() - o.largo() / 2.0) > Math.abs(o.arrivoZ() - o.z() - o.lungo() / 2.0) ? o.arrivoX() > o.x() + o.largo() / 2.0 ? 1 : 3 : o.arrivoZ() > o.z() + o.lungo() / 2.0 ? 2 : 0;
 		for (int k = 0; k < 46; k++) {
-			int h = CityHash.at(o.x() + n * 13, o.z() + k, 0x0F1), x = o.x() + h % o.largo(), z = o.z() + (h >> 7) % o.lungo(), way = board ? toRoad : h >> 14 & 3;
+			boolean along = o.lungo() >= o.largo();
+			int a = k < 34 ? first : 0, b = k < 34 ? last : 100, side = along ? o.lungo() : o.largo(), low = side * a / 100, room = Math.max(1, side * b / 100 - low);
+			int h = CityHash.at(o.x() + n * 13, o.z() + k, 0x0F1), x = o.x() + (along ? h % o.largo() : low + h % room), z = o.z() + (along ? low + (h >> 7) % room : (h >> 7) % o.lungo()), way = board ? toRoad : h >> 14 & 3;
 			places.add(() -> new Pieces().add(piece, x, CityTerrain.streetY(x, z) + 1, z, way).blocks());
 		}
 		return new SetUps.SetUp(SetUps.FAR + "opificio/" + o.comune() + "/" + o.cosa() + "/" + n, o.x(), o.z(), from, to, places.getFirst(), places.subList(1, places.size()));
@@ -135,13 +151,13 @@ public final class Opifici implements DialogueOptions.Provider {
 		if (town == null) {
 			return null;
 		}
-		for (String what : new String[] {"cantina", "frantoio"}) {
+		for (String what : new String[] {"cantina", "frantoio", "segheria"}) {
 			Opificio o = Opificio.di(town, what);
-			if (o == null || !aperto(o, day, hour)) {
+			if (what.equals("segheria") && farmer || o == null || !aperto(o, day, hour)) {
 				continue;
 			}
 			long roll = Math.floorMod(CityHash.mix(r.id().getLeastSignificantBits() ^ o.x()), 1000L);
-			int cx = o.x() + o.largo() / 2, cz = o.z() + o.lungo() / 2;
+			int cx = o.lavoroX(), cz = o.lavoroZ();
 			if (hand && roll < 45 && Math.hypot(r.home().doorX() - cx, r.home().doorZ() - cz) < 4_000) {
 				return new Programme.Duty(Activity.WORK, cx, cz);
 			}

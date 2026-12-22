@@ -35,6 +35,9 @@ public final class Agenda {
 				if (market != null && market.oggi(day)) {
 					out.add(new Voce(day, c.id(), "mercato", List.of()));
 				}
+				if (c.id().equals("mazara_del_vallo") && day - from < 4 && it.trapanimafia.world.live.Flotta.rientro(day) >= 0) {
+					out.add(new Voce(day, c.id(), "rientro", List.of()));
+				}
 				if (day - from < 3 && Sedute.oggi(c, day)) { // six towns every Thursday: only those that are near
 					out.add(new Voce(day, c.id(), "seduta", List.of()));
 				}

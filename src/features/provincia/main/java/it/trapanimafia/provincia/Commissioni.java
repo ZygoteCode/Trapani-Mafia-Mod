@@ -57,7 +57,7 @@ import java.util.UUID;
 public final class Commissioni implements DialogueOptions.Provider {
 	private static final String KEY = "trapani_mafia.commissioni.";
 	/** What it may be, by its name in the texts. */
-	public static final String MEDICINE = "medicine", SPESA = "spesa", PANE = "pane";
+	public static final String MEDICINE = "medicine", SPESA = "spesa", PANE = "pane", PACCO = "pacco";
 	/** How near a door counts as there. */
 	private static final double PORTA = 6.5;
 
@@ -76,6 +76,11 @@ public final class Commissioni implements DialogueOptions.Provider {
 
 		Commissione in(int x, int z, String where) {
 			return new Commissione(tipo, comune, chi, persona, x, z, where, aX, aZ, aDove, presa, scade);
+		}
+
+		/** The door of who waits for it, once one is near enough to know it. */
+		Commissione aPorta(int x, int z, String where) {
+			return new Commissione(tipo, comune, chi, persona, daX, daZ, daDove, x, z, where, presa, scade);
 		}
 
 		Commissione conLaRoba() {
@@ -131,7 +136,7 @@ public final class Commissioni implements DialogueOptions.Provider {
 	}
 
 	static Item roba(String kind) {
-		return PersonaggiFeature.item(switch (kind) {
+		return kind.equals(PACCO) ? it.trapanimafia.events.corrieri.MestiereCorriere.PACCO : PersonaggiFeature.item(switch (kind) {
 			case MEDICINE -> Accessorio.SACCHETTO_FARMACIA;
 			case SPESA -> Accessorio.BORSA_SPESA;
 			default -> Accessorio.CASSETTA_PANE;
@@ -230,6 +235,10 @@ public final class Commissioni implements DialogueOptions.Provider {
 		}
 		StatoProvincia s = ProvinciaServer.today(p.level().getServer());
 		long day = CityCalendar.day(p.level().getOverworldClockTime());
+		if (now == null && q.che().equals(PACCO) && Comuni.IDS.contains(q.comune())) {
+			pacco(p, s, q.comune(), day, CityCalendar.hour(p.level().getOverworldClockTime()));
+			return;
+		}
 		if (now != null || !q.che().equals(PANE) || !Comuni.IDS.contains(q.comune()) || !pane(s, q.comune(), day)) {
 			p.sendSystemMessage(Component.translatable(KEY + (now != null ? "gia" : "non_serve")).withStyle(ChatFormatting.GRAY));
 			return;
@@ -244,6 +253,26 @@ public final class Commissioni implements DialogueOptions.Provider {
 
 	/** The quay of the hydrofoils in Trapani (viaggi/Rotte). */
 	static final int[] MOLO = {-110, 488};
+
+	// ------------------------------------------------------------------ the parcels from one town to another [PV-34]
+
+	private static void pacco(ServerPlayer p, StatoProvincia s, String da, long day, double hour) {
+		Comuni.Profilo to = PacchiPaesi.destinazione(da, day, hour);
+		int[] from = Piazze.centro(da);
+		if (to == null || Math.hypot(p.getX() - from[0], p.getZ() - from[1]) > 2_500) {
+			p.sendSystemMessage(Component.translatable(KEY + "pacco_non_ora", Comuni.of(da).nome()).withStyle(ChatFormatting.GRAY));
+			return;
+		}
+		Poi counter = Luoghi.vicini(from[0], from[1], 1_500, k -> k == PoiKind.POST_OFFICE || k == PoiKind.TOBACCO || k == PoiKind.NEWSAGENT).stream().findFirst().orElse(null);
+		int[] at = counter == null ? from : Luoghi.davanti(counter, from[0], from[1]), square = Piazze.centro(to.id());
+		comincia(p, new Commissione(PACCO, to.id(), to.nome(), da, at[0], at[1], Comuni.of(da).nome(), square[0], square[1], to.nome(), false, day));
+	}
+
+	/** Who waits for it: one of the shops of the town, always the same for the same day. */
+	private static Poi negozio(Commissione c) {
+		List<Poi> shops = Luoghi.vicini(c.aX(), c.aZ(), 1_300, k -> k == PoiKind.HARDWARE || k == PoiKind.CLOTHES || k == PoiKind.SHOES || k == PoiKind.PHARMACY || k == PoiKind.CONVENIENCE || k == PoiKind.GIFT || k == PoiKind.BAR || k == PoiKind.HAIRDRESSER);
+		return shops.isEmpty() ? null : shops.get((int) Math.floorMod(CityHash.mix(c.scade() * 31 + c.daX()), (long) Math.min(12, shops.size())));
+	}
 
 	// ------------------------------------------------------------------ on the way
 
@@ -262,6 +291,15 @@ public final class Commissioni implements DialogueOptions.Provider {
 			if (green != null) {
 				int[] door = Luoghi.davanti(green, c.daX(), c.daZ());
 				c = c.in(door[0], door[1], "Farmacia, " + c.daDove());
+				p.setAttached(IN_CORSO, c);
+				meta(p, c);
+			}
+		}
+		if (c.presa() && c.tipo().equals(PACCO) && c.aDove().equals(comune(c.aDove())) && Math.hypot(p.getX() - c.aX(), p.getZ() - c.aZ()) < 1_000) {
+			Poi shop = negozio(c);
+			if (shop != null) {
+				int[] door = Luoghi.davanti(shop, c.aX(), c.aZ());
+				c = c.aPorta(door[0], door[1], ModLang.text(ModLang.ITALIAN, KEY + "destinatario." + shop.kind().name().toLowerCase(java.util.Locale.ROOT)) + ", " + c.aDove());
 				p.setAttached(IN_CORSO, c);
 				meta(p, c);
 			}
@@ -312,7 +350,7 @@ public final class Commissioni implements DialogueOptions.Provider {
 		p.removeAttached(IN_CORSO);
 		meta(p, null);
 		StatoProvincia s = ProvinciaServer.today(city.getServer());
-		Resident r = c.persona().isEmpty() ? null : Paesani.get(UUID.fromString(c.persona()));
+		Resident r = c.persona().isEmpty() || c.tipo().equals(PACCO) ? null : Paesani.get(UUID.fromString(c.persona()));
 		int k = r == null ? 0 : r.identity().index() % 3;
 		if (r != null) {
 			r.relation(p.getUUID()).changeAffinity(14);
@@ -326,14 +364,17 @@ public final class Commissioni implements DialogueOptions.Provider {
 		long petrol = switch (c.tipo()) {
 			case MEDICINE -> 200 + (long) Math.min(1_800, Math.hypot(c.daX() - c.aX(), c.daZ() - c.aZ()) / 10);
 			case PANE -> 3_000;
+			case PACCO -> PacchiPaesi.compenso(s, c.persona(), c.comune()); // of a parcel one keeps the town it comes from
 			default -> 0;
 		};
 		if (petrol > 0) {
-			EconomyService.earn(p, petrol, false, "trapani_mafia.ledger.commissione", c.chi());
+			EconomyService.earn(p, petrol, c.tipo().equals(PACCO), c.tipo().equals(PACCO) ? "trapani_mafia.ledger.pacco_paesi" : "trapani_mafia.ledger.commissione", c.chi());
 		}
 		// and something from the larder, that cannot be refused
 		String[] gifts = {"trapani_mafia:olive_condite", "trapani_mafia:pecorino", "trapani_mafia:mandorle"};
-		if (!c.tipo().equals(PANE)) {
+		if (c.tipo().equals(PACCO)) {
+			city.playSound(null, p.blockPosition(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.NEUTRAL, 0.6f, 1.5f);
+		} else if (!c.tipo().equals(PANE)) {
 			p.getInventory().add(new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse(gifts[k])), 2));
 		} else {
 			s.scorte.put(c.comune(), Mari.PIENO);
@@ -341,9 +382,9 @@ public final class Commissioni implements DialogueOptions.Provider {
 			Isole.riempi(city.getServer(), c.comune());
 			s.nota(day, c.comune(), "isola_pane_volontario");
 		}
-		s.muovi(c.comune(), Problema.SPOPOLAMENTO, c.tipo().equals(PANE) ? 1.2 : 0.7);
+		s.muovi(c.comune(), Problema.SPOPOLAMENTO, c.tipo().equals(PANE) ? 1.2 : c.tipo().equals(PACCO) ? 0.2 : 0.7);
 		ProvinciaServer.save(city.getServer());
-		FactionsFeature.setProfile(p, FactionsFeature.profile(p).withReputation(Profile.CITY, 2));
+		FactionsFeature.setProfile(p, FactionsFeature.profile(p).withReputation(Profile.CITY, c.tipo().equals(PACCO) ? 1 : 2));
 		city.playSound(null, p.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.NEUTRAL, 0.7f, 0.9f);
 		p.sendSystemMessage(Component.translatable(KEY + "fatta." + c.tipo(), c.chi(), Money.format(petrol)).withStyle(ChatFormatting.GREEN));
 	}

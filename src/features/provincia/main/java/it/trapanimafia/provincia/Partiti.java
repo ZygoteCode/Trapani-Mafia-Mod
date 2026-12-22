@@ -28,11 +28,11 @@ final class Partiti implements DialogueOptions.Provider {
 	static final int VOCI = 4;
 
 	static void register() {
-		Paesani.lontani = (r, town, day) -> fuori(r, town) && !Demografia.tornati(day) || stagionale(r, town, day);
+		Paesani.lontani = (r, town, day) -> fuori(r, town) && !Demografia.tornati(day) || stagionale(r, town, day) || RitornoInPorto.fuori(r, town, day);
 		CitizenAccessories.valigia = (id, clock) -> {
 			String town = Paesani.town(id);
 			Resident r = town == null ? null : Paesani.get(id);
-			return r != null && fuori(r, town) && viaggia(id, CityCalendar.day(clock), CityCalendar.hour(clock));
+			return r != null && RitornoInPorto.sacca(id, clock) || r != null && fuori(r, town) && viaggia(id, CityCalendar.day(clock), CityCalendar.hour(clock));
 		};
 		DialogueOptions.register(new Partiti());
 	}

@@ -1,0 +1,54 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/marmo/blocco_marmo.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/marmo_blocco",
+    "particle": "trapani_mafia:block/arredi/marmo_blocco"
+  },
+  "elements": [
+    {
+      "name": "sasso_10_alto",
+      "from": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "to": [
+        15.2,
+        10.4,
+        15.4
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            4,
+            8,
+            8,
+            12
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,526 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/marmo/telaio_multilame.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/marmo_macchine",
+    "1": "trapani_mafia:block/arredi/marmo_blocco",
+    "particle": "trapani_mafia:block/arredi/marmo_macchine"
+  },
+  "elements": [
+    {
+      "name": "montante_1_1",
+      "from": [
+        12.5,
+        0.0,
+        12.5
+      ],
+      "to": [
+        15.5,
+        16.0,
+        15.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.75,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.75,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.75,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.75,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "lama_2_0",
+      "from": [
+        0.0,
+        5.0,
+        8.0
+      ],
+      "to": [
+        10.0,
+        10.0,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            6,
+            16,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            6,
+            16,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            6,
+            16,
+            8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            6,
+            16,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "lama_2_1",
+      "from": [
+        0.0,
+        5.0,
+        4.0
+      ],
+      "to": [
+        10.0,
+        10.0,
+        4.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            6,
+            16,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            6,
+            16,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            6,
+            16,
+            8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            6,
+            16,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "lama_2_2",
+      "from": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "to": [
+        10.0,
+        10.0,
+        0.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            6,
+            16,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            6,
+            16,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            6,
+            16,
+            8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            6,
+            16,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "telaio_1_b",
+      "from": [
+        9.0,
+        4.0,
+        -0.02
+      ],
+      "to": [
+        11.0,
+        11.0,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            2,
+            8.5,
+            3.75
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            2,
+            10.5,
+            3.75
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            2,
+            8.5,
+            3.75
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            2,
+            10.5,
+            3.75
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            2,
+            8.5,
+            4.5
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            2,
+            8.5,
+            4.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "lastra_2_0",
+      "from": [
+        0.0,
+        0.0,
+        6.0
+      ],
+      "to": [
+        7.0,
+        6.0,
+        8.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "lastra_2_1",
+      "from": [
+        0.0,
+        0.0,
+        2.0
+      ],
+      "to": [
+        7.0,
+        6.0,
+        4.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "quadro",
+      "from": [
+        13.0,
+        1.0,
+        15.5
+      ],
+      "to": [
+        15.6,
+        8.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            2,
+            12.65,
+            3.75
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            2,
+            12.125,
+            3.75
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            2,
+            12.65,
+            3.75
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            2,
+            12.125,
+            3.75
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12,
+            2,
+            12.65,
+            2.125
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            12,
+            2,
+            12.65,
+            2.125
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "pulsante",
+      "from": [
+        13.8,
+        3.0,
+        16.0
+      ],
+      "to": [
+        14.9,
+        4.2,
+        16.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            8,
+            8.275,
+            8.3
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            8,
+            8.1,
+            8.3
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            8,
+            8.275,
+            8.3
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            8,
+            8.1,
+            8.3
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            8,
+            8.275,
+            8.1
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            8,
+            8.275,
+            8.1
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

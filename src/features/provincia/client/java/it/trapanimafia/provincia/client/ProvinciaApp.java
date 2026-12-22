@@ -29,6 +29,7 @@ import it.trapanimafia.provincia.GiroAutobotte;
 import it.trapanimafia.provincia.Navetta;
 import it.trapanimafia.provincia.NavettaPlan;
 import it.trapanimafia.provincia.Opifici;
+import it.trapanimafia.provincia.PacchiPaesi;
 import it.trapanimafia.provincia.Opificio;
 import it.trapanimafia.provincia.ProvinciaServer;
 import it.trapanimafia.provincia.Racconto;
@@ -47,12 +48,14 @@ import it.trapanimafia.provincia.Mari;
 import it.trapanimafia.provincia.Milo;
 import it.trapanimafia.provincia.Opere;
 import it.trapanimafia.provincia.RadioFicodindia;
+import it.trapanimafia.provincia.RitornoInPorto;
 import it.trapanimafia.provincia.ScuolaPlan;
 import it.trapanimafia.provincia.Scuolabus;
 import it.trapanimafia.provincia.Sedute;
 import it.trapanimafia.provincia.Testate;
 import it.trapanimafia.world.live.treno.Treni;
 import it.trapanimafia.world.signals.Linee;
+import it.trapanimafia.world.live.Flotta;
 import it.trapanimafia.world.live.Mercati;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.ChatFormatting;
@@ -504,6 +507,9 @@ final class ProvinciaApp implements PhoneApps.App {
 		});
 		var me = Minecraft.getInstance().player;
 		double far = me == null ? 0 : Math.hypot(me.getX() - o.arrivoX(), me.getZ() - o.arrivoZ());
+		if (o.cosa().equals("segheria")) {
+			y = wrap(g, font, Component.translatable("trapani_mafia.marmo.app"), x, y, w, GREY);
+		}
 		if (open && Opifici.raccoglie(o, s.giorno) && far >= 800 && far < 14_000) {
 			y = offer(g, font, x, y, w, "trapani_mafia.conferimento.offri." + o.cosa(), "trapani_mafia.conferimento.offri_come", new Conferimento.Prendi(o.comune(), o.cosa()));
 		}
@@ -536,6 +542,24 @@ final class ProvinciaApp implements PhoneApps.App {
 		return y + 2;
 	}
 
+	/** The harbour of Mazara: when the boats come in, whether there is an auction this afternoon. */
+	private int trawlers(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s, Comuni.Profilo c) {
+		if (!c.id().equals("mazara_del_vallo")) {
+			return y;
+		}
+		String key = "trapani_mafia.flotta.app.";
+		int from = y;
+		long next = Flotta.prossimo(s.giorno) - s.giorno;
+		y = wrap(g, font, Flotta.fermo(s.giorno) ? Component.translatable(key + "fermo") : next == 0 ? Component.translatable(key + "oggi", CityCalendar.clock(Flotta.ATTRACCO)) : Component.translatable(key + "tra", next), x, y, w, next == 0 ? GOOD : INK);
+		y = wrap(g, font, Flotta.asta(s.giorno) ? Component.translatable(key + "asta", CityCalendar.clock(Flotta.ASTA)) : Component.translatable(key + "niente_asta"), x, y, w, SOFT);
+		touch(x, from, x + w, y, () -> {
+			it.trapanimafia.world.route.GrandeVia.closed = () -> Strade.chiuse(s);
+			it.trapanimafia.world.client.Navigator.go(Component.translatable(key + "meta"), RitornoInPorto.ATTESA_X, RitornoInPorto.ATTESA_Z, 0x2F6FA8);
+			Minecraft.getInstance().gui.setScreen(null);
+		});
+		return y + 2;
+	}
+
 	private static String merce(String item) {
 		return new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse(item))).getHoverName().getString();
 	}
@@ -546,7 +570,7 @@ final class ProvinciaApp implements PhoneApps.App {
 		if (!own.isEmpty()) {
 			y = wrap(g, font, Component.translatable(KEY + "raccolti.vive_di", String.join(", ", own.stream().limit(5).map(f -> Component.translatable("trapani_mafia.opifici.cosa." + f.id()).getString()).toList())), x, y + 1, w, INK);
 		}
-		for (String what : List.of("cantina", "frantoio")) {
+		for (String what : List.of("cantina", "frantoio", "segheria")) {
 			Opificio o = Opificio.di(c.id(), what);
 			y = o == null ? y : workshop(g, font, x, y, w, s, o);
 		}
@@ -611,12 +635,26 @@ final class ProvinciaApp implements PhoneApps.App {
 		return y + 2;
 	}
 
+	/** The parcel that waits in the town one is in, with where it goes and what it is paid. */
+	private int parcel(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s, Comuni.Profilo c) {
+		var me = Minecraft.getInstance().player;
+		var level = Minecraft.getInstance().level;
+		int[] at = it.trapanimafia.provincia.Piazze.centro(c.id());
+		if (me == null || level == null || Math.hypot(me.getX() - at[0], me.getZ() - at[1]) > 2_500) {
+			return y;
+		}
+		Comuni.Profilo to = PacchiPaesi.destinazione(c.id(), s.giorno, CityCalendar.hour(level.getOverworldClockTime()));
+		return to == null ? y : offer(g, font, x, y, w, "trapani_mafia.commissioni.pacco", Component.translatable("trapani_mafia.commissioni.pacco_come", to.nome(), it.trapanimafia.economy.Money.format(PacchiPaesi.compenso(s, c.id(), to.id()))),
+				new Commissioni.Chiedi(Commissioni.PACCO, c.id()));
+	}
+
 	/** The errand one is running for somebody, with the way there; on the page of an island that waits for bread, the offer to bring it. */
 	private int errands(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s, Comuni.Profilo c) {
 		String key = "trapani_mafia.commissioni.";
 		var me = Minecraft.getInstance().player;
 		Commissioni.Commissione now = me == null ? null : me.getAttached(Commissioni.IN_CORSO);
 		if (now == null) {
+			y = c == null ? y : parcel(g, font, x, y, w, s, c);
 			return c != null && c.isola() && Commissioni.pane(s, c.id(), s.giorno) ? offer(g, font, x, y, w, key + "pane", key + "pane_come", new Commissioni.Chiedi(Commissioni.PANE, c.id())) : y;
 		}
 		if (c != null && !c.id().equals(now.comune())) {
@@ -1126,6 +1164,7 @@ final class ProvinciaApp implements PhoneApps.App {
 		y = water(g, font, x, y, w, s, c);
 		y = trades(g, font, x, y, w, s, c);
 		y = market(g, font, x, y, w, s, c);
+		y = trawlers(g, font, x, y, w, s, c);
 		y = crowd(g, font, x, y, w, s, c);
 		y = school(g, font, x, y, w, c);
 		y = errands(g, font, x, y, w, s, c);

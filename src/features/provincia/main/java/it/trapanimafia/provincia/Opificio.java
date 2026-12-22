@@ -25,6 +25,15 @@ import java.util.List;
  * @param coda  the places behind it, along the same street with its bends, for those that wait
  */
 public record Opificio(String comune, String cosa, int x, int z, int largo, int lungo, double arrivoX, double arrivoZ, float arrivoVerso, String via, List<Posto> coda) {
+	/** Where one works in the yard: in the middle, at the marble works between the easel and the rack. */
+	public int lavoroX() {
+		return x + (cosa.equals("segheria") && largo > lungo ? largo * 72 / 100 : largo / 2);
+	}
+
+	public int lavoroZ() {
+		return z + (cosa.equals("segheria") && lungo >= largo ? lungo * 72 / 100 : lungo / 2);
+	}
+
 	/** A place in the queue: where, and the way one looks. */
 	public record Posto(double x, double z, float yaw) {
 	}

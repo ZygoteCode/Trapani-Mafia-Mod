@@ -145,6 +145,9 @@ public final class StatoProvincia {
 		Demografia.avanza(this, day);
 		Rinascita.avanza(this, day);
 		Turismo.avanza(this, day);
+		if (it.trapanimafia.world.live.Flotta.fermo(day) != it.trapanimafia.world.live.Flotta.fermo(day - 1)) {
+			fatto(day, "mazara_del_vallo", it.trapanimafia.world.live.Flotta.fermo(day) ? "raccolto_fermo" : "raccolto_fermo_fine");
+		}
 		for (Filiera f : Filiera.tutte()) { // the harvests that begin and end, said by the comune that has the most of it
 			if (f.raccolta()[1] - f.raccolta()[0] < 11 && f.raccoglie(day) != f.raccoglie(day - 1)) {
 				String first = f.comuni().entrySet().stream().max(Map.Entry.comparingByValue()).orElseThrow().getKey();

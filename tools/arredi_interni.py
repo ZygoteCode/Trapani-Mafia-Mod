@@ -26,6 +26,7 @@ Fields of a piece (PIECES):
            has the same words, ink, font)
 """
 COLOURS = {
+    "perfetta": ("perfetta", "Flawless", "pirfetta"), "venata": ("venata", "Veined", "vinata"), "crepata": ("crepata", "Cracked", "ciaccata"),
     "giallo": ("giallo", "Yellow", "giallu"), "marrone": ("marrone", "Brown", "marruni"), "rossa": ("rossa", "Red", "russa"), "blu": ("blu", "Blue", "blu"),
     "gialla": ("gialla", "Yellow", "gialla"), "nera": ("nera", "Black", "nìvura"), "azzurra": ("azzurra", "Light Blue", "cilesti"),
     "noce": ("di noce", "Walnut", "di nuci"), "castagno": ("di castagno", "Chestnut", "di castagna"), "bianco": ("bianco", "White", "jancu"),
@@ -502,6 +503,20 @@ PIECES = {
     "cartello_completo": dict(names=("Cartello «Parcheggio completo»", "Car Park Full Sign", "Cartellu «Parcheggiu chinu»"), parts=POST, sound="metal", hard=0.8),
     "cartello_navetta": dict(names=("Fermata della navetta", "Shuttle Stop", "Firmata dâ navetta"), parts=POST, sound="metal", hard=0.8),
     "lavagna_spiaggia": dict(names=("Lavagna «Oggi posti finiti»", "Beach Full Blackboard", "Lavagna «Oggi posti finuti»"), sound="wood", hard=0.4),
+    # the lights of the feasts and the bandstand (phase 20 [PV-25])
+    "luminaria_palo": dict(names=("Palo delle luminarie", "Festive Light Pole", "Palu dâ luminaria"), sound="wood", hard=1.0, light=9),
+    "luminaria_fila": dict(names=("Fila di luminarie", "String of Festive Lights", "Fila di luminaria"), sound="wood", hard=0.6, light=12, soft=True),
+    "luminaria_rosone": dict(names=("Rosone di luminarie", "Festive Light Wheel", "Rusuni di luminaria"), parts=[(x, y, 0) for y in (0, 1, 2) for x in (0, 1, 2)], sound="wood", hard=0.6, light=13, soft=True),
+    "cassa_armonica": dict(names=("Cassa armonica", "Bandstand", "Cassa armònica"), parts=[(x, y, z) for z in (0, 1, 2) for y in (0, 1, 2, 3) for x in (0, 1, 2)], sound="wood", hard=2.0, light=11),
+    # the marble works of Custonaci (phase 20 [PV-23])
+    "blocco_marmo": dict(names=("Blocco di marmo", "Marble Block", "Bloccu di màrmuru"), parts=[(x, y, z) for z in (0, 1) for y in (0, 1) for x in (0, 1)], sound="stone", hard=4.0),
+    "telaio_multilame": dict(names=("Telaio multilame", "Gang Saw", "Tilaru a cchiù lami"), parts=[(x, y, z) for z in (0, 1) for y in (0, 1, 2) for x in (0, 1, 2)], sound="metal", hard=4.0),
+    "cavalletto_vuoto": dict(names=("Cavalletto da lastre", "Slab Easel", "Cavallettu di lastri"), parts=BIG, sound="metal", hard=1.0),
+    "cavalletto_lastra": dict(names=("Lastra di marmo", "Marble Slab", "Lastra di màrmuru"), parts=BIG, paints=("lastra", ["perfetta", "venata", "crepata"]), sound="stone", hard=1.5),
+    "rastrelliera_lastre": dict(names=("Rastrelliera di lastre", "Slab Rack", "Rastiddera di lastri"), parts=BIG, sound="stone", hard=2.0),
+    "cassone_scarti": dict(names=("Cassone degli scarti", "Offcuts Skip", "Casciuni dî scarti"), parts=LONG, sound="metal", hard=2.0),
+    "insegna_segheria": dict(names=("Insegna della segheria", "Marble Works Sign", "Nzigna dâ sirraria"), parts=BIG, sound="wood", hard=1.0),
+    "cartello_dpi": dict(names=("Cartello delle protezioni", "Safety Gear Sign", "Cartellu dî prutizzioni"), parts=TALL, sound="metal", hard=1.0),
     # the stall one rents at the market of a town (phase 20 [PV-24])
     "banco_mio": dict(names=("Banco in affitto", "Rented Stall", "Bancu affittatu"), parts=LONG, sound="wood", hard=1.0),
     "banco_mio_pieno": dict(names=("Banco in affitto con la merce", "Rented Stall with Goods", "Bancu affittatu câ robba"), parts=LONG, sound="wood", hard=1.0),

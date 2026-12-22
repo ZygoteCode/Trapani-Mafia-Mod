@@ -14,15 +14,14 @@ import it.trapanimafia.residents.model.Activity;
 import it.trapanimafia.residents.model.Census;
 import it.trapanimafia.residents.model.Profession;
 import it.trapanimafia.residents.model.Resident;
+import it.trapanimafia.residents.sim.Paesani;
 import it.trapanimafia.residents.sim.Programme;
-import it.trapanimafia.world.CityRepository;
-import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.city.CityEnums.PoiKind;
 import it.trapanimafia.world.city.CityFeatures.Poi;
 import it.trapanimafia.world.gen.CityHash;
+import it.trapanimafia.world.live.Flotta;
 import it.trapanimafia.world.live.SetUps;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -33,9 +32,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.BlockState;
 
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
@@ -48,11 +45,11 @@ import java.util.UUID;
  * fishmongers and the restaurateurs of the town bid. The player bids too, talking to him: each offer five in a hundred over the last, the buyer of the town
  * answers until his limit; who passes it takes the crate, with the knock of the gavel. A crate sells to a fishmonger or a restaurant of the morning for more
  * than at the auction, the day after for less.
+ * <p>
+ * In Mazara del Vallo the same is done in the afternoon, when the trawlers of the deep sea come in (phase 20 [PV-22], {@link Flotta}).
  */
 public final class Asta implements DialogueOptions.Provider {
 	public static final SoundEvent MARTELLETTO = TrapaniSounds.register("martelletto_asta");
-	/** The row of crates along the quay of Via Carolina, the auctioneer before its middle, the buyers on the side of the street. */
-	static final int CRATES_X = -1231, CRATES_Z0 = 252, CRATES_Z1 = 288, CALLER_X = -1228, CALLER_Z = 270, BUYERS_X = -1226;
 	static final int BUYERS = 4;
 
 	/** What a player has offered for the lot under the hammer, and the last bid of the town. */
@@ -72,38 +69,23 @@ public final class Asta implements DialogueOptions.Provider {
 	public static void register() {
 		DialogueOptions.register(new Asta());
 		Programme.register(Asta::duty);
-		SetUps.register(Asta::setUps);
+		Paesani.register(Asta::paese);
+		SetUps.register(day -> {
+			SetUps.SetUp here = Banchine.crates(Banchine.TRAPANI, day);
+			return here == null ? List.of() : List.of(here);
+		});
+		SetUps.register((SetUps.Around) (day, x0, z0, side) -> {
+			SetUps.SetUp there = Banchine.crates(Banchine.MAZARA, day);
+			return there == null || there.x() < x0 || there.x() >= x0 + side || there.z() < z0 || there.z() >= z0 + side ? List.of() : List.of(there);
+		});
 	}
 
-	/** Whether there is an auction on a day: the boats went out (not Sunday, not a holiday, not the maestrale). */
-	static boolean on(long day) {
-		return CityCalendar.weekday(day) != 6 && !CityCalendar.holiday(day) && CityWeather.of(day) != CityWeather.Wind.MAESTRALE;
-	}
-
-	static List<AstaPesce.Lotto> lots(long day) {
-		boolean rough = CityWeather.of(day) != CityWeather.Wind.CALMO;
-		return AstaPesce.lots(day, CityCalendar.cycleDay(day), rough, Math.floorMod(CityHash.mix(day / 7), 100L) / 100.0);
+	static List<AstaPesce.Lotto> lots(Banchine.Sito at, long day) {
+		boolean rough = CityWeather.of(day) != CityWeather.Wind.CALMO && !(at == Banchine.MAZARA && Flotta.rientro(day) >= 0);
+		return AstaPesce.lots(day + at.numero() * 100_003L, CityCalendar.cycleDay(day), rough, Math.floorMod(CityHash.mix(day / 7), 100L) / 100.0);
 	}
 
 	// ------------------------------------------------------------------ the crates and the people
-
-	private static List<SetUps.SetUp> setUps(long day) {
-		Block crate = it.trapanimafia.arredi.ArrediFeature.CASSETTA_PESCE;
-		if (!on(day) || crate == null) {
-			return List.of();
-		}
-		return List.of(new SetUps.SetUp("asta_pesce", CRATES_X, (CRATES_Z0 + CRATES_Z1) / 2, AstaPesce.FROM - 0.25, AstaPesce.TO + 0.4, () -> {
-			Map<BlockPos, BlockState> blocks = new HashMap<>();
-			CityRepository.Loaded city = CityRepository.get();
-			for (int z = CRATES_Z0; z <= CRATES_Z1; z += 3) {
-				// on the free paving of the quay, not where a lamp post or a bollard stands
-				if (city == null || it.trapanimafia.world.live.OpenGround.free(city.data(), city.index(), CRATES_X, z, it.trapanimafia.world.live.OpenGround.Where.ANYWHERE)) {
-					blocks.put(new BlockPos(CRATES_X, CityTerrain.streetY(CRATES_X, z) + 1, z), crate.defaultBlockState());
-				}
-			}
-			return blocks;
-		}));
-	}
 
 	/** The auctioneer first, then the buyers: fishmongers and restaurateurs of the town, the same every time. */
 	static synchronized List<UUID> people() {
@@ -113,20 +95,52 @@ public final class Asta implements DialogueOptions.Provider {
 		}
 		if (peopleOf != census) {
 			peopleOf = census;
-			List<Resident> fish = census.residents().stream().filter(r -> r.alive && r.faction.isEmpty() && r.identity().age() >= 30 && r.identity().age() <= 72
-					&& (r.profession() == Profession.PESCIVENDOLO || r.profession() == Profession.RISTORATORE))
-					.sorted(Comparator.comparingLong(r -> CityHash.mix(r.id().getLeastSignificantBits() ^ 0xA57AL))).limit(BUYERS + 1).toList();
-			people = fish.stream().map(Resident::id).toList();
+			people = scelti(census.residents().stream().filter(r -> r.faction.isEmpty()).toList());
 		}
 		return people;
 	}
 
+	private static List<UUID> scelti(List<Resident> from) {
+		return from.stream().filter(r -> r.alive && r.identity().age() >= 30 && r.identity().age() <= 72 && (r.profession() == Profession.PESCIVENDOLO || r.profession() == Profession.RISTORATORE))
+				.sorted(Comparator.comparingLong(r -> CityHash.mix(r.id().getLeastSignificantBits() ^ 0xA57AL))).limit(BUYERS + 1).map(Resident::id).toList();
+	}
+
+	private static List<UUID> mazaresi = List.of();
+	private static Object mazaresiOf;
+
+	/** Those of an auction. */
+	private static List<UUID> people(Banchine.Sito at) {
+		return at == Banchine.TRAPANI ? people() : mazaresi;
+	}
+
 	private static Programme.Duty duty(Resident r, long day, double hour) {
-		int k = people().indexOf(r.id());
-		if (k < 0 || !on(day) || hour < AstaPesce.FROM - 0.2 || hour >= AstaPesce.TO + 0.1) {
+		return duty(Banchine.TRAPANI, r, day, hour);
+	}
+
+	/** Those of Mazara are known once the people of the town are. */
+	private static Programme.Duty paese(Resident r, long day, double hour) {
+		if (hour < Banchine.MAZARA.from() - 0.2 || hour >= Banchine.MAZARA.to() + 0.1 || !Banchine.MAZARA.comune().equals(Paesani.town(r.id()))) {
 			return null;
 		}
-		return k == 0 ? new Programme.Duty(Activity.WORK, CALLER_X, CALLER_Z) : new Programme.Duty(Activity.WORK, BUYERS_X, CALLER_Z - 6 + k * 3);
+		Paesani.Gente of = Paesani.of(r.id());
+		if (of != null && of != mazaresiOf && Math.hypot(r.home().doorX() - Banchine.MAZARA.caller()[0], r.home().doorZ() - Banchine.MAZARA.caller()[1]) < 3_000) {
+			mazaresiOf = of;
+			mazaresi = scelti(of.census().residents().stream().filter(q -> Banchine.MAZARA.comune().equals(Paesani.town(q.id()))).toList());
+		}
+		return duty(Banchine.MAZARA, r, day, hour);
+	}
+
+	private static Programme.Duty duty(Banchine.Sito at, Resident r, long day, double hour) {
+		int k = people(at).indexOf(r.id());
+		if (k < 0 || !at.on(day) || hour < at.from() - 0.2 || hour >= at.to() + 0.1) {
+			return null;
+		}
+		return k == 0 ? new Programme.Duty(Activity.WORK, at.caller()[0], at.caller()[1]) : new Programme.Duty(Activity.WORK, at.buyers()[0] + at.buyers()[2] * (k - 1), at.buyers()[1] + at.buyers()[3] * (k - 1));
+	}
+
+	/** The auction a player is at: the nearer of the two. */
+	private static Banchine.Sito sito(ServerPlayer p) {
+		return Math.hypot(p.getX() - Banchine.MAZARA.caller()[0], p.getZ() - Banchine.MAZARA.caller()[1]) < 2_000 ? Banchine.MAZARA : Banchine.TRAPANI;
 	}
 
 	// ------------------------------------------------------------------ the bidding
@@ -146,7 +160,7 @@ public final class Asta implements DialogueOptions.Provider {
 	}
 
 	private static boolean calling(CittadinoEntity npc, Resident r, ServerPlayer p) {
-		List<UUID> who = people();
+		List<UUID> who = people(sito(p));
 		return !who.isEmpty() && r.id().equals(who.getFirst()) && r.activity == Activity.WORK && npc.distanceTo(p) <= 8;
 	}
 
@@ -157,12 +171,13 @@ public final class Asta implements DialogueOptions.Provider {
 			SOLD.clear();
 			OFFERS.clear();
 		}
-		if (!on(day)) {
+		Banchine.Sito at = sito(p);
+		if (!at.on(day)) {
 			return null;
 		}
-		List<AstaPesce.Lotto> lots = lots(day);
-		int k = AstaPesce.current(lots.size(), CityCalendar.hour(clock));
-		return k < 0 || SOLD.containsKey(k) ? null : lots.get(k);
+		List<AstaPesce.Lotto> lots = lots(at, day);
+		int k = AstaPesce.current(lots.size(), CityCalendar.hour(clock) - at.shift());
+		return k < 0 || SOLD.containsKey(at.numero() * 100 + k) ? null : lots.get(k);
 	}
 
 	@Override
@@ -217,8 +232,8 @@ public final class Asta implements DialogueOptions.Provider {
 				p.sendOverlayMessage(Component.translatable("trapani_mafia.justice.no_money"));
 				return null;
 			}
-			List<AstaPesce.Lotto> lots = lots(CityCalendar.day(p.level().getOverworldClockTime()));
-			SOLD.put(lots.indexOf(l), p.getUUID());
+			List<AstaPesce.Lotto> lots = lots(sito(p), CityCalendar.day(p.level().getOverworldClockTime()));
+			SOLD.put(sito(p).numero() * 100 + lots.indexOf(l), p.getUUID());
 			OFFERS.remove(p.getUUID());
 			give(p, crateOf(p, l, bid));
 			p.level().playSound(null, npc.blockPosition(), MARTELLETTO, SoundSource.NEUTRAL, 1f, 1f);
@@ -227,7 +242,7 @@ public final class Asta implements DialogueOptions.Provider {
 		// the buyer of the town answers, up to his limit
 		long town = Math.min(l.limit(), AstaPesce.raise(bid));
 		OFFERS.put(p.getUUID(), new Offerta(l.number(), bid, town));
-		List<UUID> who = people();
+		List<UUID> who = people(sito(p));
 		Resident rival = who.size() > 1 ? ResidentsFeature.resident(who.get(1 + Math.floorMod(l.number(), who.size() - 1))) : null;
 		return DialogueOptions.Reply.of(say("trapani_mafia.asta.dice.rilancio", rival == null ? "" : rival.fullName(), Money.format(town)));
 	}
@@ -262,16 +277,11 @@ public final class Asta implements DialogueOptions.Provider {
 
 	/** Whether a resident works at a fishmonger or a restaurant, who buy the fish of the morning. */
 	private static boolean buyer(Resident r) {
-		CityRepository.Loaded city = CityRepository.get();
-		if (city == null || r.work() == null || r.work().poiRef() == 0) {
+		if (r.work() == null || r.work().poiRef() == 0) {
 			return false;
 		}
-		for (Poi poi : city.data().pois()) {
-			if (poi.osmRef() == r.work().poiRef()) {
-				return poi.kind() == PoiKind.FISHMONGER || poi.kind() == PoiKind.RESTAURANT;
-			}
-		}
-		return false;
+		Poi poi = it.trapanimafia.world.guide.Luoghi.di(r.work().poiRef(), r.work().x(), r.work().z());
+		return poi != null && (poi.kind() == PoiKind.FISHMONGER || poi.kind() == PoiKind.RESTAURANT);
 	}
 
 	private static void give(ServerPlayer p, ItemStack stack) {

@@ -133,6 +133,18 @@ Pacchetto `provincia/fuoco`. Gli incendi sono eventi del mondo: nessuno nel gioc
 - **Il banco del giocatore** (`BancoMercato`): dalla pagina del comune, 15 € per la mattina. Quattro tipi di merce, 64 pezzi l'uno. Si vende finché si resta vicini e c'è gente. Il prezzo: sotto il valore dove quella cosa si produce, dal 20 all'80% in più altrove, secondo la distanza; più se ne vende e meno la pagano. Merce e incasso sono salvati nel mondo e tornano sempre al proprietario.
 - Prodotti nuovi: olio nuovo, melone giallo, capperi sotto sale, arance, mostarda di mosto, mortaio di marmo.
 
+### Mazara del Vallo, la flotta e l'asta [PV-22]
+- **La flotta** (`world/live/Flotta`, pura): tre gruppi di pescherecci d'altura, sei giorni fuori e tre a casa; col maestrale il rientro slitta. Una volta l'anno il fermo biologico (tre giorni nel gioco). La durata delle uscite è del gioco. I pescatori di un gruppo che è fuori non si incontrano in paese.
+- **Il rientro** (`RitornoInPorto`): dalle 15:18 le famiglie aspettano sulla banchina, alle 15:54 gli equipaggi scendono con la borsa, alle 17:06 si va a casa insieme. A chi aspetta, a chi torna e a chi riparte si può parlare.
+- **L'asta** (`events/pesce/Asta`, `Banchine`): la stessa di Trapani, ma dalle 16:30 alle 18:00 e con la gente di Mazara; quando rientra un gruppo ci sono più lotti anche col mare mosso. La cassetta si rivende a pescherie e ristoranti di tutta la provincia.
+
+### Il marmo di Custonaci [PV-23]
+- La segheria (`Opificio` con cosa `segheria`, `Marmo`) è in un cortile vero accanto ai capannoni della provinciale. Telaio multilame, blocchi, rastrelliera, cassone degli scarti, cartello delle protezioni: otto pezzi in Blockbench (`tools/gen_marmo.py`).
+- **Il turno**: si chiede a chi ci lavora, da lunedì a venerdì. Dieci lastre, una alla volta sul cavalletto: le sane sulla rastrelliera, anche con le vene, le crepate nel cassone. 6,80 € per ognuna giusta. Senza casco in testa non si tocca niente; il casco lo dà il capo e resta al giocatore.
+
+### I pacchi tra i paesi [PV-34]
+- Dalla pagina del comune in cui ci si trova, dalle 8 alle 17 nei giorni di lavoro (`Commissioni`, tipo `pacco`): si ritira allo sportello e si consegna in giornata a un negozio di un altro paese, tra 4 e 26 km. Il compenso segue la distanza; con le strade chiuse un quarto in più. La destinazione cambia ogni due ore. Nessuna isola.
+
 ### Le corriere e i pendolari [PV-6]
 - `core/provincia/Corriere` (`comuni/corriere.json`, da `tools/gen_orari_corriere.py`): dieci linee delle «Autolinee Poiana» (inventate, C1-C10) con tappe, minuti sulla rete vera, prezzi e partenze per inverno, estate e festivi, più la S1 che sostituisce il treno. Dentro la città sono linee di `Linee` come gli autobus (`city-data/atm/corriere.json` + `./gradlew importBus`): si vedono arrivare al Terminal, stanno sui tabelloni e nell'app Partenze, scioperano, fanno ritardo.
 - Il mezzo è `VehicleType.CORRIERA` (Blockbench, `tools/gen_veicoli.py`): quattro livree, compagnia dei paesi, navetta di Birgi, gite, sostitutivi.

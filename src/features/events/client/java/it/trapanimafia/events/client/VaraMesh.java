@@ -285,6 +285,10 @@ public final class VaraMesh {
 			case "alberto" -> Set.of("velo_centro", "ruote");
 			case "madonna" -> Set.of("velo_centro", "baldacchino");
 			case "paola" -> Set.of("velo_centro", "ruote");
+			case "santo" -> Set.of("velo_centro");
+			case "santa" -> Set.of("velo_centro");
+			case "maria" -> Set.of("velo_centro", "baldacchino");
+			case "crocifisso" -> Set.of("velo_croce");
 			default -> Set.of("velo_centro");
 		};
 	}

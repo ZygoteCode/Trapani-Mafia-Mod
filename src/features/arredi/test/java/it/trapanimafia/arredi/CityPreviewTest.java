@@ -253,15 +253,22 @@ class CityPreviewTest {
 			} else if (v[0].equals("banco")) { // the stall one has rented at the market of a town, with goods on it
 				int[] my = it.trapanimafia.world.live.Mercati.di(v[1]).mio();
 				up += town.raise(new it.trapanimafia.world.live.SetUps.SetUp("banco", my[0], my[2], 0, 24, () -> new it.trapanimafia.world.live.Pieces().add("banco_mio_pieno", my[0], my[1] + 1, my[2], my[3]).blocks())) ? 1 : 0;
+			} else if (v[0].equals("asta")) { // the crates of the fish auction
+				var crates = it.trapanimafia.events.pesce.Banchine.cassette(v[1], now.day());
+				System.out.println("asta " + v[1] + ": " + (crates == null ? "oggi no" : town.raise(crates)));
 			} else if (v[0].equals("raccolta")) { // the bin of a day in the fields: raccolta/vino/x/z
 				up += town.raise(it.trapanimafia.provincia.Raccolta.cassone(java.util.UUID.randomUUID(), v[1], Integer.parseInt(v[2]), Integer.parseInt(v[3]), now.hour())) ? 1 : 0;
-			} else if (v[0].equals("cantina") || v[0].equals("frantoio")) { // the yard of the winery or of the mill, and the tractors in the queue
+			} else if (v[0].equals("cantina") || v[0].equals("frantoio") || v[0].equals("segheria")) { // the yard of the winery or of the mill, and the tractors in the queue
 				var works = it.trapanimafia.provincia.Opificio.di(v[1], v[0]);
 				for (var s : it.trapanimafia.provincia.Opifici.cortile(works, now.day())) {
 					var where = s.fitting(town, m -> true);
 					boolean raised = town.raise(s);
 					up += raised ? 1 : 0;
 					System.out.println(v[0] + " " + s.id() + " " + raised + " a " + (where == null || where.isEmpty() ? "-" : where.keySet().iterator().next()));
+					if (v.length > 2 && raised && s.id().endsWith("segheria/4")) { // a slab to look at: segheria/custonaci/venata
+						var slab = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("trapani_mafia", "cavalletto_lastra_" + v[2]));
+						where.forEach((at, state) -> chunks.get(((long) (at.getX() >> 4) << 32) | ((at.getZ() >> 4) & 0xFFFFFFFFL)).setBlockState(at, it.trapanimafia.world.live.SetUps.come(slab, state), 0));
+					}
 				}
 				for (var s : it.trapanimafia.provincia.Opifici.coda(now.day())) {
 					if (Math.hypot(s.x() - works.x(), s.z() - works.z()) < 90) {

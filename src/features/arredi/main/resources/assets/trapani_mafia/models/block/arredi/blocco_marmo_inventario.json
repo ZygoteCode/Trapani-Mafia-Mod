@@ -1,0 +1,536 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/marmo/blocco_marmo.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/marmo_blocco",
+    "1": "trapani_mafia:block/arredi/marmo_macchine",
+    "particle": "trapani_mafia:block/arredi/marmo_blocco"
+  },
+  "elements": [
+    {
+      "name": "sasso_00_basso",
+      "from": [
+        -7.4,
+        -3.6,
+        7.9
+      ],
+      "to": [
+        8.0,
+        10.8,
+        23.3
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            4,
+            4,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            4,
+            12,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "sasso_00_alto",
+      "from": [
+        -7.4,
+        10.8,
+        7.9
+      ],
+      "to": [
+        8.0,
+        21.2,
+        23.3
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "sasso_01_basso",
+      "from": [
+        -7.4,
+        -3.6,
+        -7.3
+      ],
+      "to": [
+        8.0,
+        10.8,
+        7.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            4,
+            4,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            4,
+            12,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "sasso_01_alto",
+      "from": [
+        -7.4,
+        10.8,
+        -7.3
+      ],
+      "to": [
+        8.0,
+        21.2,
+        7.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            12,
+            4,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "sasso_10_basso",
+      "from": [
+        8.0,
+        -3.6,
+        7.9
+      ],
+      "to": [
+        23.2,
+        10.8,
+        23.3
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "sasso_10_alto",
+      "from": [
+        8.0,
+        10.8,
+        7.9
+      ],
+      "to": [
+        23.2,
+        21.2,
+        23.3
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            4,
+            8,
+            8,
+            12
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "sasso_11_basso",
+      "from": [
+        8.0,
+        -3.6,
+        -7.3
+      ],
+      "to": [
+        23.2,
+        10.8,
+        7.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "sasso_11_alto",
+      "from": [
+        8.0,
+        10.8,
+        -7.3
+      ],
+      "to": [
+        23.2,
+        21.2,
+        7.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            4,
+            12,
+            8,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "trave_00",
+      "from": [
+        -8.4,
+        -5.2,
+        16.9
+      ],
+      "to": [
+        8.0,
+        -3.6,
+        19.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            4.1,
+            8.4
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            4.1,
+            8.4
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            0.75,
+            8.4
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            4.1,
+            8.75
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "trave_01",
+      "from": [
+        8.0,
+        -5.2,
+        16.9
+      ],
+      "to": [
+        24.4,
+        -3.6,
+        19.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            4.1,
+            8.4
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0,
+            8,
+            0.75,
+            8.4
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            4.1,
+            8.4
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            4.1,
+            8.75
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "trave_10",
+      "from": [
+        -8.4,
+        -5.2,
+        -1.1
+      ],
+      "to": [
+        8.0,
+        -3.6,
+        1.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            4.1,
+            8.4
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            4.1,
+            8.4
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            0.75,
+            8.4
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            4.1,
+            8.75
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "trave_11",
+      "from": [
+        8.0,
+        -5.2,
+        -1.1
+      ],
+      "to": [
+        24.4,
+        -3.6,
+        1.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            4.1,
+            8.4
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0,
+            8,
+            0.75,
+            8.4
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            4.1,
+            8.4
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            4.1,
+            8.75
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.381,
+        0.381,
+        0.381
+      ]
+    }
+  }
+}

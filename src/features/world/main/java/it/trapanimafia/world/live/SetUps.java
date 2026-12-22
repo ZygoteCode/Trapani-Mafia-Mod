@@ -475,6 +475,27 @@ public final class SetUps {
 	}
 
 	/** Takes away the blocks that are still as they were put. @return those that cannot be looked at now */
+	/** The same cell of another piece of the same size: turned the same way, the same part of it. The parts of two pieces are not the same property, only the same name. */
+	public static BlockState come(Block block, BlockState as) {
+		BlockState out = block.defaultBlockState();
+		for (net.minecraft.world.level.block.state.properties.Property<?> mine : out.getProperties()) {
+			for (net.minecraft.world.level.block.state.properties.Property<?> theirs : as.getProperties()) {
+				if (mine.getName().equals(theirs.getName())) {
+					out = copia(out, mine, valore(as, theirs));
+				}
+			}
+		}
+		return out;
+	}
+
+	private static <T extends Comparable<T>> String valore(BlockState s, net.minecraft.world.level.block.state.properties.Property<T> p) {
+		return p.getName(s.getValue(p));
+	}
+
+	private static <T extends Comparable<T>> BlockState copia(BlockState s, net.minecraft.world.level.block.state.properties.Property<T> p, String value) {
+		return p.getValue(value).map(v -> s.setValue(p, v)).orElse(s);
+	}
+
 	/** Changes the look of a block that something of today has put there, so that it still goes away with it. */
 	public static void cambia(ServerLevel city, BlockPos at, BlockState state) {
 		if (standing == null) {

@@ -1,0 +1,63 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/marmo/insegna_segheria.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/insegna_segheria",
+    "particle": "trapani_mafia:block/arredi/insegna_segheria"
+  },
+  "elements": [
+    {
+      "name": "palo_1_a",
+      "from": [
+        11.6,
+        0.0,
+        7.4
+      ],
+      "to": [
+        13.0,
+        16.0,
+        8.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            13.5,
+            0.175,
+            16
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            13.5,
+            0.175,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            13.5,
+            0.175,
+            16
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            13.5,
+            0.175,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

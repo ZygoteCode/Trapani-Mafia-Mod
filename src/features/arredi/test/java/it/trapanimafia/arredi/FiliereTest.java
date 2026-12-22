@@ -89,7 +89,7 @@ class FiliereTest {
 				boolean raised = town.raise(s);
 				of++;
 				here += raised ? 1 : 0;
-				boards += raised && s.id().endsWith(o.cosa().equals("cantina") ? "/2" : "/1") ? 1 : 0;
+				boards += raised && s.id().endsWith(o.cosa().equals("cantina") ? "/2" : o.cosa().equals("segheria") ? "/6" : "/1") ? 1 : 0;
 			}
 			all += of;
 			up += here;
@@ -100,12 +100,53 @@ class FiliereTest {
 		assertTrue(boards >= Opificio.tutti().size() * 0.8, "boards " + boards);
 	}
 
+	/** Whoever changes a slab on the easel must see the whole of the other one, not four times its first quarter. */
+	@Test
+	void aSlabInThePlaceOfAnother() {
+		var blocks = net.minecraft.core.registries.BuiltInRegistries.BLOCK;
+		var veined = blocks.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("trapani_mafia", "cavalletto_lastra_venata"));
+		var parts = new java.util.HashSet<net.minecraft.world.level.block.state.BlockState>();
+		var before = new it.trapanimafia.world.live.Pieces().add("cavalletto_vuoto", 0, 60, 0, 1).blocks();
+		var after = new it.trapanimafia.world.live.Pieces().add("cavalletto_lastra_venata", 0, 60, 0, 1).blocks();
+		before.forEach((at, state) -> {
+			parts.add(it.trapanimafia.world.live.SetUps.come(veined, state));
+			org.junit.jupiter.api.Assertions.assertEquals(after.get(at), it.trapanimafia.world.live.SetUps.come(veined, state));
+		});
+		org.junit.jupiter.api.Assertions.assertEquals(4, parts.size());
+	}
+
 	/** Looks for the wineries and the mills in all the squares, and compares them with the data; {@code TRAPANI_OPIFICI}, any value, writes them into build/opifici.json. */
 	@Test
 	void theWorkshops() throws Exception {
 		if (System.getenv("TRAPANI_OPIFICI") == null) {
 			assertTrue(Opificio.tutti().stream().filter(o -> o.cosa().equals("cantina")).count() >= 8, "the wineries: " + Opificio.tutti().size());
 			assertTrue(Opificio.tutti().stream().filter(o -> o.cosa().equals("frantoio")).count() >= 8, "the mills");
+			return;
+		}
+		if (System.getenv("TRAPANI_OPIFICI").equals("segheria")) { // the marble works [PV-23], beside the sheds of the industrial areas and of the quarries
+			JsonArray more = new JsonArray();
+			Opificio.tutti().stream().filter(o -> !o.cosa().equals("segheria")).forEach(o -> add(more, o, Piazze.centro(o.comune())));
+			for (String town : List.of("custonaci", "valderice")) {
+				int[] at = Piazze.centro(town);
+				CityRepository.Loaded data = CityRepository.at(at[0], at[1]);
+				List<int[]> stone = data.data().areas().stream().filter(a -> a.kind() == it.trapanimafia.world.city.CityEnums.AreaKind.QUARRY || a.kind() == it.trapanimafia.world.city.CityEnums.AreaKind.INDUSTRIAL)
+						.map(a -> new int[] {(a.shape().minX + a.shape().maxX) / 20, (a.shape().minZ + a.shape().maxZ) / 20}).toList();
+				List<Building> sheds = new ArrayList<>(data.data().buildings().stream().filter(b -> (b.kind() == BuildingKind.INDUSTRIAL || b.kind() == BuildingKind.WAREHOUSE) && b.shape().areaSquareMetres() > 400).toList());
+				java.util.function.ToDoubleFunction<Building> far = b -> stone.stream().mapToDouble(s -> Math.hypot((b.shape().minX + b.shape().maxX) / 20.0 - s[0], (b.shape().minZ + b.shape().maxZ) / 20.0 - s[1])).min().orElse(9_999)
+						+ Math.hypot((b.shape().minX + b.shape().maxX) / 20.0 - at[0], (b.shape().minZ + b.shape().maxZ) / 20.0 - at[1]) / 10;
+				sheds.sort(Comparator.comparingDouble(far));
+				System.out.println("  " + town + ": " + stone.size() + " aree, " + sheds.size() + " capannoni");
+				for (Building b : sheds.stream().limit(60).toList()) {
+					int x = (b.shape().minX + b.shape().maxX) / 20, z = (b.shape().minZ + b.shape().maxZ) / 20;
+					Comuni.Profilo here = Comuni.at(x, z);
+					Opificio found = here == null || !here.id().equals(town) ? null : Opificio.cortile(data, town, "segheria", x, z);
+					if (found != null && found.largo() * found.lungo() >= 104) {
+						add(more, found, at);
+						break;
+					}
+				}
+			}
+			scrive(more);
 			return;
 		}
 		if (System.getenv("TRAPANI_OPIFICI").equals("coda")) { // only the queues, for the places already known

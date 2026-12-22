@@ -402,7 +402,8 @@ Ogni comune della provincia come luogo da abitare: area generata, stile urbano, 
 **Lavoro, cibo e stagioni**
 ✅ **Vino, olio e raccolti** [PV-19, PV-20, PV-21] (v0.11.0: dodici filiere con mesi, annata e prezzo che va al contrario dell'annata; 25 cantine sociali e frantoi in cortili veri, accanto ai silos veri dove ci sono; pesa, cassoni, macine, la coda dei trattori; una giornata a raccogliere uva, olive o meloni con contratto regolare; il carico portato alla pesa col trattore, con bolletta, gradi e resa; la pagina «Raccolti» nell'app).
 ✅ **I mercati dei paesi** [PV-24] (v0.11.0: diciotto mercati settimanali nelle piazze vere, nove con il giorno vero; tre compagnie di ambulanti che girano di paese in paese e che si ritrovano altrove; il banco dei prodotti del posto; un posto in affitto dove il giocatore vende quello che ha comprato in un altro paese; sei prodotti tipici nuovi).
-⏳ Asta del pesce di Mazara, marmo, corrieri tra paesi [PV-22, PV-23, PV-34].
+✅ **Mazara, il marmo, i pacchi** [PV-22, PV-23, PV-34] (v0.11.0: l'asta del pomeriggio sul porto canale, la flotta d'altura che manca per giorni e rientra con le famiglie ad aspettare, il fermo biologico; la segheria di Custonaci con il turno al cavalletto e il casco obbligatorio; i pacchi da portare da un paese all'altro).
+⏳ La cava di Custonaci con l'escavatore e il filo; i camion di marmo verso il porto di Trapani; le barche che lasciano davvero l'ormeggio quando la flotta è fuori.
 
 **Feste e comunità**
 ⏳ La festa patronale come modello per tutti i 25 comuni, associazioni (banda, pro loco, confraternita, squadra), sagre, derby dei paesi, figli lontani in provincia [PV-25, PV-26, PV-27, PV-28, PV-42].
