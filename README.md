@@ -26,6 +26,7 @@ Trapani Mafia Mod è una mod **Fabric** per **Minecraft Java Edition 26.4** che 
 - Ogni chiesa ha i suoi orari, le campane e la bacheca; il sabato ci si sposa, con l'arco di fiori sul sagrato, e chi è amico viene invitato.
 - Le parrocchie hanno una dispensa vera: si può donare, fare il giro dell'invenduto, portare un pacco a chi non esce.
 - Oratorio con il calcio balilla, Grest, pranzo per tutti, scuola di italiano, tè caldo nelle notti fredde: la rete di ogni quartiere tiene quanto ci si dà una mano.
+- L'organo in Cattedrale, la benedizione delle barche, i presepi, la cena di fine digiuno in piazza: ognuna una volta l'anno.
 - 25 feste di rione con luminarie, banda, calia e fuochi: grandi quanto la colletta. E per un giorno si può fare il sacrestano.
 
 **Commercio e botteghe, in breve (fase 22)**

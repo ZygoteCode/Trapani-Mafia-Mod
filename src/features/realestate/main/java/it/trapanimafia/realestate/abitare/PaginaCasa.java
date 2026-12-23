@@ -33,7 +33,7 @@ public final class PaginaCasa {
 	}
 
 	/** The three offices that manage the buildings of the city: invented. */
-	static final String[] AMMINISTRATORI = {"Studio Millesimi e Pazienza", "Studio Scala C", "Amministrazioni Pianerottolo"};
+	static final String[] AMMINISTRATORI = {"Studio Millesimi e Pazienza", "Studio Scala C", "Amministrazioni Zerbino e Citofono"};
 
 	static String amministratore(String key) {
 		return AMMINISTRATORI[Math.floorMod(Condominio.palazzo(key).hashCode(), AMMINISTRATORI.length)];

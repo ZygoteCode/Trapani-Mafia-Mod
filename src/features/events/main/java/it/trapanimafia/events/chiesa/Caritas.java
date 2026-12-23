@@ -186,6 +186,7 @@ public final class Caritas {
 					salva(server, c.ref(), dispensa(server, c.ref(), day).entra(n * Dispensa.COSA));
 					vicini(p, 1);
 					Solidale.con(server, c.ref(), Rete.Filo.CIBO, n * 0.6, day);
+					Ricorrenze.servizio(p, day);
 					dice(p, ChatFormatting.GREEN, "msg.spesa", n);
 				}
 			}
@@ -285,6 +286,7 @@ public final class Caritas {
 					giro(server, p, null);
 					p.level().playSound(null, p.blockPosition(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.NEUTRAL, 0.6f, 1.4f);
 					dice(p, ChatFormatting.GREEN, "msg.pacco_dato", at.nome());
+					Ricorrenze.servizio(p, day);
 					Paesani.neighbours(at.x(), at.z(), 40, r -> r.id().getLeastSignificantBits() == g.chi(), 1).forEach(r -> {
 						r.relation(p.getUUID()).changeAffinity(8);
 						r.relation(p.getUUID()).changeTrust(3);
@@ -309,6 +311,7 @@ public final class Caritas {
 			vicini(p, 2);
 			dice(p, ChatFormatting.GREEN, "msg.invenduto_fatto", g.raccolte());
 			Solidale.con(server, g.parrocchia(), Rete.Filo.CIBO, 6, day);
+			Ricorrenze.servizio(p, day);
 		} else {
 			dice(p, ChatFormatting.YELLOW, next.tappe().size() > 1 ? "msg.cassetta" : "msg.ultima_cassetta", at.nome());
 		}

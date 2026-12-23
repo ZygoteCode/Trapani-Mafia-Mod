@@ -108,12 +108,12 @@ class SolidaleTest {
 			schools += ScuolaItaliano.ha(c) ? 1 : 0;
 			lunches += Oratorio.tavolata(c, 28 + Oratorio.TAVOLATA) ? 1 : 0;
 			for (long d = 28; d < 56; d++) {
-				for (Pagina.Voce v : PaginaRete.di(c, Rete.nuova(d).con(c.ref(), Rete.Filo.CIBO, d * 2), (int) d % 3, Notti.PERSONE.subList(0, (int) d % 4), false, d, d % 2 == 0 ? 19.2 : 13).voci()) {
+				for (Pagina.Voce v : PaginaRete.di(c, Rete.nuova(d).con(c.ref(), Rete.Filo.CIBO, d * 2), (int) d % 3, Notti.PERSONE.subList(0, (int) d % 4), false, d % 3 == 0 ? null : new Compagnia(d - 9, (int) d % 7, d - 1, d % 3 == 1 ? 1 : -1, -1), d, d % 2 == 0 ? 19.2 : 13).voci()) {
 					PagineScritte.testo(v.testo());
 				}
 			}
 			if (ScuolaItaliano.ha(c) && Oratorio.ha(c)) {
-				out.put("rete", PaginaRete.di(c, Rete.nuova(28).con(c.ref(), Rete.Filo.CIBO, 50).con(c.ref(), Rete.Filo.BAMBINI, 30), 2, List.of("nunzio", "saro"), false, 28, 19.6));
+				out.put("rete", PaginaRete.di(c, Rete.nuova(28).con(c.ref(), Rete.Filo.CIBO, 50).con(c.ref(), Rete.Filo.BAMBINI, 30), 2, List.of("nunzio", "saro"), false, new Compagnia(2, 9, 27, 1, 0), 28, 19.6));
 				out.put("scuola", new ScuolaItaliano(1, 0, 4, true).pagina());
 			}
 		}

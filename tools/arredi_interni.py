@@ -515,6 +515,10 @@ PIECES = {
     "tavolino_te": dict(names=("Tavolino del tè caldo", "Hot Tea Table", "Tavulinu dû tè càudu"), parts=TALL, sound="metal", hard=0.8, light=5),
     "giaciglio": dict(names=("Giaciglio di fortuna", "Makeshift Bed", "Jazzu di furtuna"), parts=LONG, sound="wool", hard=0.3, shape=[0, 0, 2, 16, 4, 14]),
     "corona_fiori": dict(names=("Corona di fiori", "Funeral Wreath", "Curuna di ciuri"), parts=TALL, sound="wool", hard=0.3, soft=True),
+    "presepe_paese": dict(names=("Presepe del paese", "Village Crib", "Prisepi dû paisi"), parts=LONG, sound="wood", hard=0.8, light=8),
+    "presepe_mare": dict(names=("Presepe del mare", "Crib of the Sea", "Prisepi dû mari"), parts=LONG, sound="wood", hard=0.8, light=8),
+    "presepe_pane": dict(names=("Presepe del pane", "Crib of the Bread", "Prisepi dû pani"), parts=LONG, sound="wood", hard=0.8, light=8),
+    "bandierine": dict(names=("Bandierine della festa", "Feast Bunting", "Bannereddi dâ festa"), sound="wool", hard=0.1, soft=True),
     # what the shops put outside and inside (phase 22)
     "lavagna_bottega": dict(paints=("lavagna_bottega", ["aperto", "offerta", "ferie", "lutto", "riposo", "turno"]), names={"aperto": ("Lavagnetta «Aperto»", "Open Blackboard", "Lavagnedda «Apertu»"), "offerta": ("Lavagnetta delle offerte", "Offers Blackboard", "Lavagnedda di l'offerti"),
                              "ferie": ("Lavagnetta «Chiuso per ferie»", "On Holiday Blackboard", "Lavagnedda «Chiusu pi ferii»"), "lutto": ("Lavagnetta «Chiuso per lutto»", "Mourning Blackboard", "Lavagnedda «Chiusu pi luttu»"),

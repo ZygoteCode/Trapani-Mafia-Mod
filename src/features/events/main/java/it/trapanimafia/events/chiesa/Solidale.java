@@ -67,7 +67,7 @@ public final class Solidale {
 				Chiesa c = Caritas.chiesa(p, about);
 				long clock = p.level().getServer().overworld().getOverworldClockTime(), day = CityCalendar.day(clock);
 				ScuolaItaliano desk = BANCHI.get(p.getUUID());
-				return c == null ? null : desk != null ? desk.pagina() : PaginaRete.di(c, rete(p.level().getServer(), c.ref(), day), vestiti(p).size(), Notti.fuori(sere), Caritas.giro(p) != null, day, CityCalendar.hour(clock));
+				return c == null ? null : desk != null ? desk.pagina() : PaginaRete.di(c, rete(p.level().getServer(), c.ref(), day), vestiti(p).size(), Notti.fuori(sere), Caritas.giro(p) != null, Ricorrenze.socio(p), day, CityCalendar.hour(clock));
 			}
 
 			@Override
@@ -144,6 +144,7 @@ public final class Solidale {
 				BANCHI.remove(p.getUUID());
 				Pagine.apri(p, "parrocchia:" + about);
 			}
+			case "compagnia" -> Ricorrenze.compagnia(p, c, w, day);
 			case "indietro" -> BANCHI.remove(p.getUUID());
 			case "vestito" -> {
 				List<ItemStack> have = vestiti(p);
@@ -151,6 +152,7 @@ public final class Solidale {
 					Component name = have.getFirst().getHoverName();
 					have.getFirst().shrink(1);
 					con(server, c.ref(), Rete.Filo.RIPARO, 3, day);
+					Ricorrenze.servizio(p, day);
 					p.sendSystemMessage(Component.translatable(K + "msg.vestito", name).withStyle(ChatFormatting.GREEN));
 				}
 			}
@@ -168,6 +170,7 @@ public final class Solidale {
 				BANCHI.put(p.getUUID(), desk);
 				if (desk.finita() && prima(p, "scuola", day)) {
 					con(server, c.ref(), Rete.Filo.PAROLE, 5 + desk.giuste(), day);
+					Ricorrenze.servizio(p, day);
 				}
 			}
 			case "servi" -> {
@@ -214,6 +217,9 @@ public final class Solidale {
 	/** A stop of the plates or of the tea. */
 	static void tappa(ServerPlayer p, Giro g, Giro.Tappa at, boolean last, long day) {
 		MinecraftServer server = p.level().getServer();
+		if (last) {
+			Ricorrenze.servizio(p, day);
+		}
 		if (g.tipo().equals("tavola")) {
 			p.level().playSound(null, p.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.6f, 0.8f);
 			Caritas.vicini(p, 1);

@@ -45,6 +45,9 @@ import java.util.UUID;
 final class Lutto implements DialogueOptions.Provider {
 	static final int DAY = 21, MOURNING = 3, OLDEST = 85;
 	static final double FUNERAL_FROM = 9.75, FUNERAL_TO = 11;
+	/** The wake at home the evening before, the goodbyes in the churchyard afterwards, and the mass a while later, that in the real year is of the thirtieth day (phase 23 [CC-7]). */
+	static final double WAKE_FROM = 19, WAKE_TO = 21.5, GOODBYE = 11.6;
+	static final int REMEMBERED = 7;
 
 	/** The register: who died and when, the notices on the walls, who brought the cunsolo. */
 	record Data(String deceased, long day, List<Long> notices, List<String> consoled) {
@@ -66,6 +69,7 @@ final class Lutto implements DialogueOptions.Provider {
 	static void register() {
 		DialogueOptions.register(new Lutto());
 		Programme.register(Lutto::duty);
+		it.trapanimafia.world.live.SetUps.register(Lutto::corone);
 		NewsDesk.addSpecial(day -> now.day() == day && !now.deceased().isEmpty() ? "trapani_mafia.news.special.lutto" : null);
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == it.trapanimafia.world.TrapaniWorld.LEVEL) {
@@ -120,7 +124,7 @@ final class Lutto implements DialogueOptions.Provider {
 		double far = Double.MAX_VALUE;
 		if (city != null) {
 			for (Poi p : city.data().pois()) {
-				if (p.kind() == PoiKind.PLACE_OF_WORSHIP) {
+				if (p.kind() == PoiKind.PLACE_OF_WORSHIP && it.trapanimafia.events.chiesa.Parrocchie.di(city, p).comunita() == it.trapanimafia.world.guide.Messe.Comunita.PARROCCHIA) {
 					double d = Math.hypot(p.blockX() - x, p.blockZ() - z);
 					if (d < far) {
 						far = d;
@@ -135,7 +139,7 @@ final class Lutto implements DialogueOptions.Provider {
 	/** The family at home in the days of mourning; at the funeral, the family and the neighbours in church. */
 	private static Programme.Duty duty(Resident r, long day, double hour) {
 		Data d = now;
-		if (!d.mourning(day)) {
+		if (!d.mourning(day) && !remembered(d, day)) {
 			return null;
 		}
 		Resident dead = dead();
@@ -143,10 +147,24 @@ final class Lutto implements DialogueOptions.Provider {
 			return null;
 		}
 		boolean ofFamily = family(dead, r);
+		if (remembered(d, day)) {
+			it.trapanimafia.events.chiesa.Parrocchie.Chiesa c = ofFamily ? chiesa(dead) : null;
+			double[] hours = c == null ? new double[0] : it.trapanimafia.world.guide.Messe.ore(c.comunita(), c.ref(), day);
+			double mass = hours.length == 0 ? 99 : hours[hours.length - 1];
+			return hour >= mass - 0.2 && hour < mass + it.trapanimafia.world.guide.Messe.dura(day) ? new Programme.Duty(Activity.CHURCH, c.x(), c.z()) : null;
+		}
+		if (day == d.day() && hour >= WAKE_FROM && hour < WAKE_TO && !ofFamily && vicino(dead, r)) { // some at a time, they go up and sit down
+			double mine = WAKE_FROM + Math.floorMod(r.id().getLeastSignificantBits() >>> 8, 14L) / 10.0;
+			return hour >= mine && hour < mine + 1 ? new Programme.Duty(Activity.VISIT, dead.home().doorX(), dead.home().doorZ()) : null;
+		}
+		if (day == d.day() + 1 && hour >= FUNERAL_TO && hour < GOODBYE && (ofFamily || vicino(dead, r))) {
+			it.trapanimafia.events.chiesa.Parrocchie.Chiesa c = chiesa(dead);
+			int[] at = c == null ? null : it.trapanimafia.events.chiesa.Rione.posto(c, r.id().getLeastSignificantBits() >>> 3);
+			return at == null ? null : new Programme.Duty(Activity.CHURCH, at[0], at[1]);
+		}
 		if (day == d.day() + 1 && hour >= FUNERAL_FROM && hour < FUNERAL_TO) {
 			Resident.Home h = dead.home();
-			boolean neighbour = !ofFamily && r.identity().age() >= 30 && Math.hypot(r.home().doorX() - h.doorX(), r.home().doorZ() - h.doorZ()) < 70
-					&& Math.floorMod(r.id().getLeastSignificantBits(), 3L) == 0;
+			boolean neighbour = !ofFamily && vicino(dead, r);
 			Poi church = (ofFamily || neighbour) ? church(h.doorX(), h.doorZ()) : null;
 			return church == null ? null : new Programme.Duty(Activity.CHURCH, church.blockX(), church.blockZ());
 		}
@@ -154,6 +172,34 @@ final class Lutto implements DialogueOptions.Provider {
 			return new Programme.Duty(Activity.HOME, r.home().doorX(), r.home().doorZ());
 		}
 		return null;
+	}
+
+	private static boolean remembered(Data d, long day) {
+		return !d.deceased().isEmpty() && day == d.day() + REMEMBERED;
+	}
+
+	private static boolean vicino(Resident dead, Resident r) {
+		return r.identity().age() >= 30 && Math.hypot(r.home().doorX() - dead.home().doorX(), r.home().doorZ() - dead.home().doorZ()) < 70 && Math.floorMod(r.id().getLeastSignificantBits(), 3L) == 0;
+	}
+
+	private static it.trapanimafia.events.chiesa.Parrocchie.Chiesa chiesa(Resident dead) {
+		Poi p = church(dead.home().doorX(), dead.home().doorZ());
+		return p == null ? null : it.trapanimafia.events.chiesa.Parrocchie.di(p.blockX(), p.blockZ());
+	}
+
+	/** The wreaths by the door of the church on the morning of the funeral. */
+	private static List<it.trapanimafia.world.live.SetUps.SetUp> corone(long day) {
+		Data d = now;
+		Resident dead = d.deceased().isEmpty() || day != d.day() + 1 ? null : dead();
+		return dead == null ? List.of() : corone(chiesa(dead));
+	}
+
+	static List<it.trapanimafia.world.live.SetUps.SetUp> corone(it.trapanimafia.events.chiesa.Parrocchie.Chiesa c) {
+		List<it.trapanimafia.world.live.SetUps.SetUp> out = new ArrayList<>();
+		for (int n = 0; c != null && n < 3; n++) {
+			out.add(it.trapanimafia.events.processioni.FestaPaese.vicino(it.trapanimafia.world.live.SetUps.FAR + "corona/" + n, "corona_fiori", new double[] {c.sagrato()[0] + 0.5, c.sagrato()[1] + 0.5}, 3 + n, 24, 8, 12.5));
+		}
+		return out;
 	}
 
 	private static Data data(ServerLevel city) {

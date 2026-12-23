@@ -247,7 +247,7 @@ public final class Parrocchie {
 	}
 
 	/** Something in the churchyard, at the first place where there is room, going round farther and farther. */
-	private static SetUps.SetUp nelSagrato(Chiesa c, String id, double from, double to, String piece, int least, int most, boolean aside) {
+	static SetUps.SetUp nelSagrato(Chiesa c, String id, double from, double to, String piece, int least, int most, boolean aside) {
 		int way = c.verso;
 		List<java.util.function.Supplier<Map<BlockPos, net.minecraft.world.level.block.state.BlockState>>> places = new ArrayList<>();
 		int dx = way == 1 ? 1 : way == 3 ? -1 : 0, dz = way == 2 ? 1 : way == 0 ? -1 : 0;

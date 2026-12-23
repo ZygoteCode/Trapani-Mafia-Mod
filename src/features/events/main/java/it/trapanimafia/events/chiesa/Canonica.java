@@ -266,6 +266,10 @@ public final class Canonica implements DialogueOptions.Provider {
 		if (!SUFFRAGI.di(p.level().getServer()).containsKey(chi(p))) {
 			out.add(new DialogueOptions.Option("parroco_suffragio", Component.translatable(K + "opzione.suffragio", Money.format(OFFERTA)), 21));
 		}
+		long day = CityCalendar.day(clock);
+		if (Clero.ufficio(day, CityCalendar.hour(clock)) && Ricorrenze.archivioLibero(p, day)) {
+			out.add(new DialogueOptions.Option("parroco_archivio", Component.translatable(K + "opzione.archivio"), 23));
+		}
 		out.add(new DialogueOptions.Option("parroco_conforto", Component.translatable(K + "opzione.conforto"), 22));
 	}
 
@@ -280,6 +284,10 @@ public final class Canonica implements DialogueOptions.Provider {
 		switch (id) {
 			case "parroco_parrocchia" -> {
 				Caritas.apri(p, own);
+				return new DialogueOptions.Reply(null, true);
+			}
+			case "parroco_archivio" -> {
+				Ricorrenze.apriArchivio(p, own, day);
 				return new DialogueOptions.Reply(null, true);
 			}
 			case "parroco_suffragio" -> {

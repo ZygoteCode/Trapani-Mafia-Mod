@@ -1064,6 +1064,46 @@ def lancio_acqua_1():
     return rush + blow + rain
 
 
+@sound("events", group="organo_concerto")
+def organo_concerto_1():
+    """An organ in a big church, a slow piece in four voices in a minor key, written for this: no music of anybody."""
+    return organ(((50, 62, 65, 69), (50, 62, 67, 70), (45, 61, 64, 69), (50, 62, 65, 69), (46, 62, 65, 74), (43, 62, 67, 70), (45, 61, 64, 73), (38, 62, 66, 69)), 831, (0, 2, 3, 5, 3, 2, -1, 0))
+
+
+@sound("events", group="organo_concerto")
+def organo_concerto_2():
+    """The same organ, for Advent: brighter, with the small pipes."""
+    return organ(((48, 60, 64, 67), (53, 60, 65, 69), (55, 59, 62, 67), (48, 60, 64, 72), (45, 60, 64, 69), (50, 62, 65, 69), (55, 59, 65, 71), (48, 60, 64, 72)), 832, (4, 5, 7, 4, 0, 2, -1, 0), True)
+
+
+def organ(chords, seed, tune, bright=False):
+    step = 2.6
+    t = time(step * len(chords) + 3)
+    out = np.zeros(len(t))
+    stops = ((1, 1.0), (2, 0.55), (3, 0.16), (4, 0.34), (6, 0.12), (8, 0.16)) if bright else ((0.5, 0.35), (1, 1.0), (2, 0.42), (3, 0.1), (4, 0.16))
+
+    def pipe(note, start, long, loud):
+        a, b = int(start * RATE), int(min(len(t), (start + long + 0.12) * RATE))
+        u = np.arange(b - a) / RATE
+        f = 440 * 2 ** ((note - 69) / 12)
+        body = np.minimum(1, u / 0.07) * np.minimum(1, np.maximum(0, long + 0.1 - u) / 0.1)
+        waver = 0.0016 * np.sin(2 * np.pi * 4.6 * u + note)
+        x = sum(g * np.sin(2 * np.pi * f * h * (u + waver / 5) + h) for h, g in stops if f * h < 7000)
+        breath = 0.05 * np.random.default_rng(seed + note + a).normal(0, 1, len(u)) * np.exp(-u * 22)
+        out[a:b] += loud * body * (x + breath)
+    for n, chord in enumerate(chords):
+        for k, note in enumerate(chord):
+            pipe(note, n * step, step, 0.5 if k == 0 else 0.26)
+        for j in range(4):  # above, a voice that walks
+            pipe(chord[3] + (12 if bright else 0) + (0, 2, tune[n] % 5, -1)[j] * (1 if j else 0), n * step + j * step / 4, step / 4, 0.3)
+    tail = np.random.default_rng(seed).normal(0, 1, int(RATE * 2.6)) * np.exp(-np.arange(int(RATE * 2.6)) / RATE * 2.3)  # the stone vaults
+    tail = band(tail, 90, 3600)
+    n = len(out) + len(tail)
+    wet = np.fft.irfft(np.fft.rfft(out, n) * np.fft.rfft(tail, n), n)[:len(out)]
+    x = out / np.max(np.abs(out)) + 0.75 * wet / np.max(np.abs(wet))
+    return x * np.minimum(1, (t[-1] - t) / 1.5)
+
+
 def bark(starts, low):
     t = time(starts[-1] + 0.4)
     out = np.zeros(len(t))
@@ -1089,7 +1129,7 @@ def cowbell(k):
 
 
 # from how far one hears it, in blocks, when it is more than sixteen
-REACH = {"campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
+REACH = {"organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
 
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(MADE)
