@@ -512,10 +512,14 @@ Ogni comune della provincia come luogo da abitare: area generata, stile urbano, 
 Il sindaco eletto dai giocatori e dai cittadini, i consigli, le campagne, il voto nelle scuole, la prima seduta, il bilancio, l'albo online, le petizioni e i comitati di quartiere, in tutti i 24 Comuni della provincia, con persone, liste e partiti sempre inventati e satirici. Le regole elettorali siciliane stanno in un file di configurazione, con i valori ancora da verificare segnati; nessuna persona vera; il voto di scambio c'è solo come reato con conseguenze.
 
 **Fondamenta**
-⏳ Registro politico di ogni Comune (sindaco, giunta, consiglio, regole per fascia di abitanti), liste e simboli inventati, temi del quartiere, comportamento dell'elettore e calendario elettorale con i giorni protetti [PE-1, 2, 3, 4, 5].
+✅ **Le regole in un file** [PE-1, PE-2, PE-5] (v0.11.0: `politica/regole.json`: soglia, giorni, firme, tetti di spesa, mandati, con i valori da verificare segnati; `Fase`: deposito, campagna, silenzio, voto; sindaci, giunte, consigli e liste inventate c'erano dalla fase 20). Trapani vota nel secondo ciclo di un mondo nuovo.
+✅ **Come decide chi vota** [PE-3, PE-4] (v0.11.0: per un giocatore conta quello che ha fatto: senza campagna prende circa l'11% e non vince mai, con mezza campagna vince una volta su due, ben fatta nove su dieci).
+⏳ I temi del quartiere ricavati dal censimento [PE-3].
 
 **Candidarsi e fare campagna**
-⏳ Requisiti, firme, programma in tre promesse, preferenze e percorso verso la carica di sindaco; manifesti negli spazi ufficiali, comizi, porta a porta, cene di quartiere con tetto di spesa, confronti alla radio e silenzio elettorale [PE-6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16].
+✅ **Candidarsi a sindaco in ogni comune dove si è residenti** [PE-6, PE-7, PE-8, PE-10, PE-32] (v0.11.0: `Corsa`, `PaginaPolitica`, `Politica`: nome della lista, sindaco o sindaca, tre promesse, le firme al banchetto o di persona; fuori chi ha una condanna o sta in un'organizzazione; due mandati di fila al massimo).
+✅ **La campagna** [PE-11, PE-12, PE-13, PE-15, PE-16] (v0.11.0: sei tabelloni per comune con lo stesso spazio per tutti, il palco in piazza con tre voci a cui rispondere (`Comizio`), dieci persone al giorno da ascoltare, il confronto in radio, il tetto di spesa, la multa a chi rompe il silenzio; le altre sere parlano gli altri candidati).
+⏳ Candidarsi al consiglio con le preferenze; la cena di quartiere; l'affissione abusiva; il giudizio della Gazzetta sulla campagna [PE-9, PE-14].
 
 **Il voto**
 ⏳ Seggio nella scuola, scrutatori e rappresentanti di lista, spoglio, ballottaggio e reati elettorali con le loro conseguenze [PE-17, 18, 19, 20, 21].

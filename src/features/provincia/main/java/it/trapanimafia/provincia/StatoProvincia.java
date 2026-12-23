@@ -29,9 +29,14 @@ public final class StatoProvincia {
 		public boolean corre;
 		/** The shares of the lists at the last first round, in thousandths; the ones of the runoff, empty without one; how many voted. */
 		public int[] quote = {}, ballottaggio = {};
+		/** The shares the seats of the council that sits now were given by: those of the vote it was born from, until another takes its place. */
+		public int[] seggi = {};
 		public int affluenza;
 		/** The day of the last first round, and the day a runoff is waited for. */
 		public long voto = Long.MIN_VALUE, attesa = Long.MIN_VALUE;
+		/** The players who run at the next election; those who stood at the last one, by the place of their list; the one who governs, or null (phase 24). */
+		public List<it.trapanimafia.provincia.politica.Corsa> corse = new ArrayList<>(), insediate = new ArrayList<>();
+		public it.trapanimafia.provincia.politica.Corsa giocatore;
 		/** What people think of the mayor, 0 to 100. */
 		public double consenso = 55;
 		/** The last session of the council, the public work of the town, how clean the streets are (0 to 100) and for how many days the rubbish lorries do not come. */
@@ -94,6 +99,7 @@ public final class StatoProvincia {
 			p.candidato = rng.nextInt(Amministrazione.quanteListe(c));
 			p.secondo = rng.nextInt(100) < 35;
 			p.quote = Elezioni.iniziali(c, p.candidato);
+			p.seggi = p.quote;
 			p.affluenza = 58 + rng.nextInt(9);
 			p.consenso = 42 + rng.nextInt(27);
 			for (Problema q : Problema.values()) {
@@ -166,7 +172,7 @@ public final class StatoProvincia {
 		Tempo.Giorno w = Tempo.di(day);
 		for (Comuni.Profilo c : Comuni.all()) {
 			Paese p = paesi.get(c.id());
-			Amministrazione.Stile way = Elezioni.candidato(c, p.nascita, p.candidato).stile();
+			Amministrazione.Stile way = Elezioni.sindaco(c, p).stile();
 			double mood = 0, weights = 0;
 			for (Problema q : Problema.values()) {
 				double goal = 76 - 12 * c.problema(q) + Amministrazione.spinta(way, q) * 1.5 + season(q, c, season);
@@ -210,12 +216,18 @@ public final class StatoProvincia {
 
 	private void vota(Comuni.Profilo c, Paese p, long day) {
 		if (Elezioni.prossima(c, day) - day == Elezioni.CAMPAGNA) {
-			p.corre = !p.secondo && p.consenso >= 35;
-			fatto(day, c.id(), "campagna", String.valueOf(Amministrazione.quanteListe(c)));
+			p.corre = p.giocatore == null && !p.secondo && p.consenso >= 35;
+			// the lists close: who has not enough signatures, or has not written down what they promise, is out
+			for (it.trapanimafia.provincia.politica.Corsa k : p.corse) {
+				k.ammessa = k.completa() && k.firme >= it.trapanimafia.provincia.politica.Regole.get().firme(c);
+				fatto(day, c.id(), k.ammessa ? "lista_ammessa" : "lista_esclusa", k.nome, k.lista().nome());
+			}
+			p.corse.removeIf(k -> !k.ammessa);
+			fatto(day, c.id(), "campagna", String.valueOf(Elezioni.candidati(c, p).size()));
 		}
 		long urne = day - 1; // one votes until the evening: they are counted in the night, and the town knows in the morning
 		if (p.attesa == urne) {
-			Elezioni.Turno t = Elezioni.secondo(c, p.quote, urne);
+			Elezioni.Turno t = Elezioni.secondo(c, p, p.quote, urne);
 			p.ballottaggio = t.quote();
 			p.affluenza = t.affluenza();
 			p.attesa = Long.MIN_VALUE;
@@ -243,8 +255,24 @@ public final class StatoProvincia {
 
 	private void insedia(Comuni.Profilo c, Paese p, int won, long day, boolean runoff, int share) {
 		Elezioni.Candidato k = Elezioni.candidati(c, p).get(won);
+		List<it.trapanimafia.provincia.politica.Corsa> stood = Elezioni.ammesse(p);
+		int own = won - Amministrazione.quanteListe(c);
 		p.mandato++;
-		if (k.uscente()) {
+		p.insediate = new ArrayList<>(stood);
+		p.seggi = p.quote;
+		p.corse.clear();
+		it.trapanimafia.provincia.politica.Corsa before = p.giocatore;
+		p.giocatore = own >= 0 ? stood.get(own) : null;
+		if (own >= 0) {
+			boolean again = before != null && before.chi.equals(p.giocatore.chi);
+			p.giocatore.mandati = again ? before.mandati + 1 : 1;
+			for (Problema q : Problema.values()) {
+				p.giocatore.partenza.put(q, p.indice(q));
+			}
+			p.candidato = won;
+			p.secondo = p.giocatore.mandati >= it.trapanimafia.provincia.politica.Regole.get().mandati();
+			p.consenso = again ? Math.min(80, p.consenso + 4) : 60;
+		} else if (k.uscente()) {
 			p.secondo = true;
 			p.consenso = Math.min(80, p.consenso + 4);
 		} else {
@@ -286,6 +314,13 @@ public final class StatoProvincia {
 	public static StatoProvincia leggi(String text) {
 		try {
 			StatoProvincia s = GSON.fromJson(text, StatoProvincia.class);
+			if (s != null && s.paesi != null) { // a world begun before the players could stand
+				s.paesi.values().forEach(p -> {
+					p.seggi = p.seggi == null || p.seggi.length == 0 ? p.quote : p.seggi;
+					p.corse = p.corse == null ? new ArrayList<>() : p.corse;
+					p.insediate = p.insediate == null ? new ArrayList<>() : p.insediate;
+				});
+			}
 			if (s == null || !s.paesi.keySet().equals(new java.util.LinkedHashSet<>(Comuni.IDS)) || s.giorno == Long.MIN_VALUE) {
 				return null;
 			}

@@ -299,6 +299,22 @@ class CityPreviewTest {
 					}
 					System.out.println("chiesa " + c.nome() + " sagrato " + c.sagrato()[0] + "," + c.sagrato()[1] + " bacheca " + board + " arco " + arch + " " + x);
 				}
+			} else if (v[0].equals("politica")) { // politica/comune/0: the table of the signatures; /1 the boards and the platform
+				var comune = it.trapanimafia.core.provincia.Comuni.of(v[1]);
+				var vote = it.trapanimafia.provincia.Elezioni.prossima(comune, 28);
+				long when2 = vote - (v[2].equals("0") ? 10 : 4);
+				var state = it.trapanimafia.provincia.StatoProvincia.nuovo(when2);
+				state.paesi.get(v[1]).attesa = Long.MIN_VALUE;
+				state.paesi.get(v[1]).corse.add(it.trapanimafia.provincia.politica.Corsa.nuova("x", "Peppe", 0.5));
+				int[] mid = it.trapanimafia.provincia.Piazze.centro(v[1]);
+				var hall = it.trapanimafia.world.guide.Luoghi.vicini(city, mid[0], mid[1], 2_500, k -> k == it.trapanimafia.world.city.CityEnums.PoiKind.TOWNHALL).stream().findFirst().orElse(null);
+				for (var u : it.trapanimafia.provincia.politica.Allestimenti.di(state, comune, when2, hall == null ? mid : it.trapanimafia.world.guide.Luoghi.davanti(hall, mid[0], mid[1]))) {
+					if (u.x() >= x0 && u.x() < x1 && u.z() >= z0 && u.z() < z1) {
+						System.out.println("politica " + u.id() + " a " + u.x() + "," + u.z() + " " + town.raise(u));
+					} else {
+						System.out.println("politica fuori " + u.id() + " a " + u.x() + "," + u.z());
+					}
+				}
 			} else if (v[0].equals("ricorrenze")) { // the supper in the square, the flags of the boats
 				for (var a : it.trapanimafia.events.chiesa.Appuntamenti.di(now.day())) {
 					for (var thing : it.trapanimafia.events.chiesa.Appuntamenti.allestimenti(a)) {

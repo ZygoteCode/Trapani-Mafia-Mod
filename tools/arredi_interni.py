@@ -519,6 +519,14 @@ PIECES = {
     "presepe_mare": dict(names=("Presepe del mare", "Crib of the Sea", "Prisepi dû mari"), parts=LONG, sound="wood", hard=0.8, light=8),
     "presepe_pane": dict(names=("Presepe del pane", "Crib of the Bread", "Prisepi dû pani"), parts=LONG, sound="wood", hard=0.8, light=8),
     "bandierine": dict(names=("Bandierine della festa", "Feast Bunting", "Bannereddi dâ festa"), sound="wool", hard=0.1, soft=True),
+    # what an election puts about the town (phase 24)
+    "tabellone_elettorale": dict(names=("Tabellone elettorale", "Election Poster Board", "Tabbilluni di l'alizzioni"), parts=[(x, y, 0) for y in (0, 1) for x in (0, 1, 2)], sound="wood", hard=1.0),
+    "banchetto_firme": dict(names=("Banchetto delle firme", "Signature Stall", "Banchettu dî firmi"), parts=LONG, sound="wood", hard=0.8),
+    "albo_pretorio": dict(names=("Albo pretorio", "Town Hall Notice Board", "Albu dû Cumuni"), parts=[(x, y, 0) for y in (0, 1) for x in (0, 1)], sound="metal", hard=1.5, light=4),
+    "cabina_elettorale": dict(names=("Cabina elettorale", "Polling Booth", "Cabbina pi vutari"), parts=TALL, sound="wool", hard=0.8),
+    "urna_elettorale": dict(names=("Tavolo del seggio con l'urna", "Polling Table with the Ballot Box", "Tavula dû seggiu cu l'urna"), parts=[(x, y, 0) for y in (0, 1) for x in (0, 1)], sound="wood", hard=1.0),
+    "tabellone_spoglio": dict(names=("Tabellone dello spoglio", "Vote Count Board", "Tabbilluni dû spogghiu"), parts=[(x, y, 0) for y in (0, 1) for x in (0, 1, 2)], sound="metal", hard=1.0, light=6),
+    "leggio_comizio": dict(names=("Leggio del comizio", "Rally Lectern", "Liggìu dû cumiziu"), parts=TALL, sound="wood", hard=0.8),
     # what the shops put outside and inside (phase 22)
     "lavagna_bottega": dict(paints=("lavagna_bottega", ["aperto", "offerta", "ferie", "lutto", "riposo", "turno"]), names={"aperto": ("Lavagnetta «Aperto»", "Open Blackboard", "Lavagnedda «Apertu»"), "offerta": ("Lavagnetta delle offerte", "Offers Blackboard", "Lavagnedda di l'offerti"),
                              "ferie": ("Lavagnetta «Chiuso per ferie»", "On Holiday Blackboard", "Lavagnedda «Chiusu pi ferii»"), "lutto": ("Lavagnetta «Chiuso per lutto»", "Mourning Blackboard", "Lavagnedda «Chiusu pi luttu»"),

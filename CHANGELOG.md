@@ -23,6 +23,10 @@
 - **Distributori automatici** accesi tutta la notte, **regali** da portare a chi si vuole bene, e la **copia delle chiavi** di casa per un amico.
 - **La propria bottega**: si decidono orario, domenica, prezzi e scaffali, si legge il registro, si sta in regola o si rischia la multa. I clienti tornano, oppure no.
 
+### Politica ed elezioni (fase 24)
+- **Ci si candida a sindaco** in ognuno dei 25 comuni dove si ha casa e residenza: lista, tre promesse, firme in piazza.
+- **La campagna**: manifesti sui tabelloni, comizi con le domande della piazza, porta a porta, confronto in radio, silenzio elettorale. I voti si chiedono, non si comprano.
+
 ### Chiese, clero, Caritas (fase 23)
 - **Le chiese vivono**: ognuna con i suoi orari, le campane prima della messa, la bacheca, la gente che entra e poi si ferma a parlare sul sagrato.
 - **Matrimoni, prime comunioni, cresime e battesimi** della gente del quartiere, con gli abiti della festa, l'arco di fiori e i petali. Gli amici vengono invitati.

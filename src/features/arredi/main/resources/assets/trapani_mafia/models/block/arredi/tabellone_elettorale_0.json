@@ -1,0 +1,131 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/politica/tabellone_elettorale.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/tabellone_elettorale",
+    "particle": "trapani_mafia:block/arredi/tabellone_elettorale"
+  },
+  "elements": [
+    {
+      "name": "palo_0",
+      "from": [
+        3.0,
+        0.0,
+        8.4
+      ],
+      "to": [
+        4.6,
+        31.0,
+        9.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            13.5,
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            13.5,
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            13.5,
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            13.5,
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            13.5,
+            16,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "puntello_0",
+      "from": [
+        3.3,
+        0.0,
+        10.6
+      ],
+      "to": [
+        4.3,
+        17.0,
+        11.6
+      ],
+      "rotation": {
+        "angle": -18,
+        "axis": "x",
+        "origin": [
+          3.0,
+          8.0,
+          11.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            13.5,
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            13.5,
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            13.5,
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            13.5,
+            16,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

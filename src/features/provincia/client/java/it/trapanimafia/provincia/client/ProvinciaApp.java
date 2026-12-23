@@ -515,9 +515,10 @@ final class ProvinciaApp implements PhoneApps.App {
 	/** The town hall: its hours, what one is waiting for, what one may ask for when one is there; on the day of the vote, the ballot. */
 	private int counter(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s, Comuni.Profilo c) {
 		var me = Minecraft.getInstance().player;
-		if (me == null || c.id().equals("trapani")) {
+		if (me == null) {
 			return y;
 		}
+		boolean capital = c.id().equals("trapani");
 		String key = "trapani_mafia.municipio.app.";
 		Municipio.Fascicolo f = me.getAttachedOrElse(Municipio.FASCICOLO, Municipio.Fascicolo.VUOTO);
 		int[] at = Municipio.sede(c.id());
@@ -545,7 +546,7 @@ final class ProvinciaApp implements PhoneApps.App {
 				y = wrap(g, font, Component.translatable(key + "attesa." + q.key()).append(" · ").append(Component.translatable(key + (d.bollo() ? "col_bollo" : ready ? "pronta" : "in_corso"))), x, y, w, ready ? GOOD : SOFT);
 			}
 			boolean asks = d != null || !(q == Pratica.RESIDENZA && resident) && !(q == Pratica.SUOLO && (Mercati.di(c.id()) == null || f.suolo().getOrDefault(c.id(), Long.MIN_VALUE) >= s.giorno));
-			if (here && open && asks) {
+			if (here && open && asks && (!capital || q == Pratica.RESIDENZA)) {
 				y = offer(g, font, x, y, w, key + (d != null ? "ritira" : "chiedi." + q.key()), key + (d != null ? "ritira_come" : "chiedi_come." + q.key()), new Municipio.Chiede(c.id(), q.key(), 0));
 			}
 		}
@@ -1374,12 +1375,15 @@ final class ProvinciaApp implements PhoneApps.App {
 		} else if (next - s.giorno <= Elezioni.CAMPAGNA) {
 			y = wrap(g, font, Component.translatable(KEY + "voto.campagna", Racconto.SCHERMO.giorni(next - s.giorno)).withStyle(ChatFormatting.BOLD), x, y, w, GOLD);
 			for (Elezioni.Candidato k : Elezioni.candidati(c, p)) {
-				g.fill(x, y + 1, x + 4, y + 8, a.liste().get(k.lista()).colore());
-				MutableComponent line = Component.translatable(k.uscente() ? KEY + "voto.uscente" : KEY + "voto.candidato", k.persona().intero(), a.liste().get(k.lista()).nome());
+				Amministrazione.Lista own = Elezioni.lista(c, p, k);
+				g.fill(x, y + 1, x + 4, y + 8, own.colore());
+				MutableComponent line = Component.translatable(k.uscente() ? KEY + "voto.uscente" : KEY + "voto.candidato", k.persona().intero(), own.nome());
 				y = wrap(g, font, line, x + 8, y, w - 8, INK);
 				y = wrap(g, font, Component.translatable("trapani_mafia.elezioni.slogan." + k.programma().getFirst().name().toLowerCase(Locale.ROOT) + "." + k.persona().eta() % 3).withStyle(ChatFormatting.ITALIC), x + 8, y, w - 8, SOFT);
 			}
 		}
+		bottone(g, font, x, y + 2, Component.translatable("trapani_mafia.politica.app"), LINK, () -> ClientPlayNetworking.send(new Municipio.Chiede(c.id(), "politica", 0)));
+		y += 20;
 		int from = y;
 		y = wrap(g, font, Component.translatable(council ? KEY + "consiglio.chiudi" : KEY + "consiglio.apri").withStyle(ChatFormatting.UNDERLINE), x, y, w, LINK);
 		touch(x, from, x + w, y, () -> council = !council);

@@ -131,8 +131,15 @@ public final class Municipio {
 	}
 
 	private static void chiede(ServerPlayer p, Chiede q) {
-		if (!(p.level() instanceof ServerLevel city) || city.dimension() != TrapaniWorld.LEVEL || !Comuni.IDS.contains(q.comune) || q.comune.equals("trapani")) {
+		if (!(p.level() instanceof ServerLevel city) || city.dimension() != TrapaniWorld.LEVEL || !Comuni.IDS.contains(q.comune)) {
 			return;
+		}
+		if (q.che.equals("politica")) { // it is read everywhere, as the notice board on the net is
+			it.trapanimafia.realestate.Pagine.mostra(p, "politica:" + q.comune);
+			return;
+		}
+		if (q.comune.equals("trapani") && !q.che.equals("voto") && !q.che.equals(Pratica.RESIDENZA.key())) {
+			return; // the capital has offices of its own (phase 18)
 		}
 		Comuni.Profilo c = Comuni.of(q.comune);
 		int[] at = sede(q.comune);

@@ -1,0 +1,119 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/politica/urna_elettorale.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/seggio",
+    "particle": "trapani_mafia:block/arredi/seggio"
+  },
+  "elements": [
+    {
+      "name": "urna",
+      "from": [
+        3.0,
+        -4.0,
+        4.0
+      ],
+      "to": [
+        12.0,
+        5.0,
+        12.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            12,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fessura",
+      "from": [
+        5.4,
+        5.0,
+        7.7
+      ],
+      "to": [
+        9.6,
+        5.05,
+        8.3
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "sigillo",
+      "from": [
+        7.0,
+        -2.0,
+        3.9
+      ],
+      "to": [
+        8.6,
+        4.0,
+        4.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

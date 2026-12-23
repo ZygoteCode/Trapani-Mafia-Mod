@@ -98,6 +98,7 @@ public final class Racconto<T> {
 			case "delibera_senza_soldi" -> in.say(key, opera(d.get(0), d.get(1), f.comune()), soldi(Integer.parseInt(d.get(2))));
 			case "consorzio_eletto" -> in.say(key, town, quota(Integer.parseInt(d.get(0))));
 			case "campagna" -> in.say(key, town, d.get(0));
+			case "lista_ammessa", "lista_esclusa" -> in.say(key, town, d.get(0), d.get(1));
 			case "ballottaggio" -> in.say(key, town, d.get(0), quota(Integer.parseInt(d.get(1))), d.get(2), quota(Integer.parseInt(d.get(3))));
 			case "eletto", "rieletto" -> in.say(key + (d.get(2).equals("1") ? "_ballottaggio" : "") + (d.get(4).equals("1") ? "_f" : ""), town, d.get(0), quota(Integer.parseInt(d.get(1))), d.get(3));
 			case "opera_gara", "opera_lavori", "opera_inaugurata" -> in.say(key, town, in.say("trapani_mafia.opera." + d.get(0)));

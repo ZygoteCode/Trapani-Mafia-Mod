@@ -1,0 +1,65 @@
+{
+  "nota": "Le regole delle elezioni comunali nel gioco. I valori veri della Sicilia cambiano spesso e le fonti non coincidono (docs/studi/POLITICA_ELEZIONI.md): qui si correggono senza toccare il codice. da_verificare: vero dice quali non sono confermati; scala_di_gioco dice quali sono ridotti di proposito.",
+  "soglia_primo_turno": {
+    "millesimi": 400,
+    "da_verificare": true
+  },
+  "giorni": {
+    "deposito": 14,
+    "campagna": 7,
+    "silenzio": 1,
+    "scala_di_gioco": true
+  },
+  "firme": {
+    "per_abitanti": [
+      [
+        3000,
+        8
+      ],
+      [
+        10000,
+        12
+      ],
+      [
+        30000,
+        16
+      ],
+      [
+        1000000,
+        20
+      ]
+    ],
+    "da_verificare": true,
+    "scala_di_gioco": true
+  },
+  "tetto_di_spesa_euro": {
+    "per_abitanti": [
+      [
+        3000,
+        250
+      ],
+      [
+        10000,
+        400
+      ],
+      [
+        30000,
+        600
+      ],
+      [
+        1000000,
+        900
+      ]
+    ],
+    "da_verificare": true,
+    "scala_di_gioco": true
+  },
+  "visite_al_giorno": 10,
+  "comizi_al_massimo": 3,
+  "promesse": 3,
+  "multa_silenzio_euro": 100,
+  "mandati_di_fila": {
+    "numero": 2,
+    "da_verificare": true
+  }
+}

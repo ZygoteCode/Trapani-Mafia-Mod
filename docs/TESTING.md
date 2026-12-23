@@ -105,6 +105,7 @@
 | `TrattareTest` | trattare: mai sotto il costo, meglio chiedere una volta con garbo; il quaderno non aggiunge mai un centesimo |
 | `GestioneTest` | gestire una bottega: non decidere nulla rende come prima, nessuna combinazione fa una fortuna, le stagioni in media fanno uno |
 | `RegaliTest` | ognuno ha un regalo che adora, il terzo della settimana vale poco |
+| `CorsaTest` | i giorni dell'elezione, quanto rende una campagna (mai sicura, mai regalata), liste escluse, mandato e promesse, comizio, tutti i testi del foglio |
 | `RicorrenzeTest` | ogni ricorrenza una volta a ciclo, la cena che gira per l'anno, i registri che tornano da padre in figlio, la Compagnia |
 | `SolidaleTest` | i fili si allentano da soli, il calcio balilla premia chi guarda la palla, le frasi della scuola, le notti fredde finiscono |
 | `CleroTest` | nessun prete ha più di sei chiese o è in due posti, i giorni dell'anno liturgico, le feste di rione una volta a ciclo e mai sopra le altre, il sacrestano |

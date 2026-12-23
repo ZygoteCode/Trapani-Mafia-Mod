@@ -1,0 +1,113 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/politica/urna_elettorale.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/seggio",
+    "particle": "trapani_mafia:block/arredi/seggio"
+  },
+  "elements": [
+    {
+      "name": "gamba_0",
+      "from": [
+        1.4,
+        0.0,
+        2.4
+      ],
+      "to": [
+        2.6,
+        11.0,
+        3.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8.5,
+            8,
+            14.5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            8.5,
+            8,
+            14.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            8.5,
+            8,
+            14.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            8.5,
+            8,
+            14.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "gamba_2",
+      "from": [
+        1.4,
+        0.0,
+        12.4
+      ],
+      "to": [
+        2.6,
+        11.0,
+        13.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8.5,
+            8,
+            14.5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            8.5,
+            8,
+            14.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            8.5,
+            8,
+            14.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            8.5,
+            8,
+            14.5
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

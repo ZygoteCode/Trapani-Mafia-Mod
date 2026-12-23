@@ -153,6 +153,16 @@ public final class FestaPaese {
 	}
 
 	public static SetUps.SetUp vicino(String id, String piece, double[] about, int near, int far, double from, double to) {
+		return vicino(id, (x, y, z, way) -> new Pieces().add(piece, x, y, z, way), about, near, far, from, to);
+	}
+
+	/** Some pieces that go together, from the corner they begin at and the way they look. */
+	@FunctionalInterface
+	public interface Insieme {
+		Pieces di(int x, int y, int z, int way);
+	}
+
+	public static SetUps.SetUp vicino(String id, Insieme what, double[] about, int near, int far, double from, double to) {
 		List<Supplier<Map<BlockPos, BlockState>>> places = new ArrayList<>();
 		for (int r = near; r < far; r += 3) {
 			for (int k = 0; k < 14; k++) {
@@ -162,7 +172,7 @@ public final class FestaPaese {
 				int way = Math.abs(Math.cos(a)) > Math.abs(Math.sin(a)) ? Math.cos(a) > 0 ? 3 : 1 : Math.sin(a) > 0 ? 0 : 2;
 				places.add(() -> {
 					CityRepository.Loaded data = CityRepository.at(x, z);
-					Map<BlockPos, BlockState> blocks = data != null && OpenGround.free(data.data(), data.index(), x, z, OpenGround.Where.PEOPLE) ? new Pieces().add(piece, x, CityTerrain.streetY(x, z) + 1, z, way).blocks() : Map.of();
+					Map<BlockPos, BlockState> blocks = data != null && OpenGround.free(data.data(), data.index(), x, z, OpenGround.Where.PEOPLE) ? what.di(x, CityTerrain.streetY(x, z) + 1, z, way).blocks() : Map.of();
 					return blocks.keySet().stream().allMatch(p -> OpenGround.free(data.data(), data.index(), p.getX(), p.getZ(), OpenGround.Where.PEOPLE)) ? blocks : Map.of();
 				});
 			}

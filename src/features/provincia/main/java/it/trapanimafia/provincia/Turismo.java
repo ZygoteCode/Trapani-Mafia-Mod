@@ -73,7 +73,7 @@ public final class Turismo {
 			} else if (crowd >= Folla.PIENO) {
 				if (now == null) {
 					StatoProvincia.Paese p = s.paesi.get(c.id());
-					String what = decide(c, Elezioni.candidato(c, p.nascita, p.candidato).stile(), p.indice(Problema.TURISMO));
+					String what = decide(c, Elezioni.sindaco(c, p).stile(), p.indice(Problema.TURISMO));
 					s.turismo.misure.put(c.id(), what);
 					s.fatto(day, c.id(), what.isEmpty() ? "turismo_attesa" : what.contains(" ") ? "turismo_misure" : "turismo_" + what);
 				} else if (crowd >= 100) {

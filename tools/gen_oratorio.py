@@ -101,7 +101,7 @@ def banner():
     board("striscione_grest", sheet, 8603, 0.03, "#8B6A44", (128, 64))
     t = "striscione_grest"
     p = Piece(t, t, ao=False)
-    pole = R(t, 0, 50, 128, 64)
+    pole = R(t, 0, 54, 128, 64)
     for k, x in enumerate((0.6, 46.2)):
         p.box("palo_%d" % k, (x, 0, 7.4), (x + 1.2, 31, 8.6), pole, SIDES + " up")
     p.box("telo", (1.8, 14, 8), (46.2, 30.6, 8.04), R(t, 0, 0, 128, 48), "north south")

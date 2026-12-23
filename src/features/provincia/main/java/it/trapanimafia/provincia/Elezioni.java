@@ -18,7 +18,7 @@ public final class Elezioni {
 	/** Every how many cycles a comune votes, and how many days the campaign lasts. */
 	public static final int OGNI = 5, CAMPAGNA = 7;
 	/** The share that makes a mayor at the first round, in thousandths. */
-	public static final int SOGLIA = 400;
+	public static final int SOGLIA = it.trapanimafia.provincia.politica.Regole.get().soglia();
 	/** The Sundays one votes on, first round and runoff: June, or the autumn where the patron is on one of the first. */
 	private static final int[][] DOMENICHE = {{13, 20}, {20, 27}};
 
@@ -62,17 +62,39 @@ public final class Elezioni {
 		return best;
 	}
 
+	/** Who governs a comune now: one of its lists, or a player who has won (phase 24). */
+	public static Candidato sindaco(Comuni.Profilo c, StatoProvincia.Paese p) {
+		if (p.giocatore != null) {
+			return new Candidato(p.candidato, p.giocatore.persona(), p.giocatore.stile(), p.candidato, List.copyOf(p.giocatore.promesse), true);
+		}
+		return candidato(c, p.nascita, p.candidato);
+	}
+
+	/** The players who are on the ballot of the next election, in the order they come after the lists of the comune. */
+	public static List<it.trapanimafia.provincia.politica.Corsa> ammesse(StatoProvincia.Paese p) {
+		return p.corse.stream().filter(k -> k.ammessa).toList();
+	}
+
 	/** Who runs at the next election: the lists of the comune, the mayor in office for theirs when they run again (known when the campaign begins). */
 	public static List<Candidato> candidati(Comuni.Profilo c, StatoProvincia.Paese p) {
 		List<Candidato> out = new ArrayList<>();
 		for (int i = 0; i < Amministrazione.quanteListe(c); i++) {
 			out.add(candidato(c, p.mandato + 1, i));
 		}
-		if (p.corre) {
+		if (p.corre && p.giocatore == null) {
 			Candidato now = candidato(c, p.nascita, p.candidato);
 			out.set(now.lista(), new Candidato(now.lista(), now.persona(), now.stile(), now.lista(), now.programma(), true));
 		}
+		for (it.trapanimafia.provincia.politica.Corsa k : ammesse(p)) {
+			out.add(new Candidato(out.size(), k.persona(), k.stile(), out.size(), List.copyOf(k.promesse), p.giocatore != null && p.giocatore.chi.equals(k.chi)));
+		}
 		return List.copyOf(out);
+	}
+
+	/** The list of a candidate of the next election: of the comune, or a player's own. */
+	public static Amministrazione.Lista lista(Comuni.Profilo c, StatoProvincia.Paese p, Candidato k) {
+		int own = Amministrazione.quanteListe(c);
+		return k.lista() < own ? Amministrazione.liste(c).get(k.lista()) : ammesse(p).get(k.lista() - own).lista();
 	}
 
 	private static int[] domeniche(Comuni.Profilo c) {
@@ -82,7 +104,7 @@ public final class Elezioni {
 
 	/** The cycle of the five a comune votes in: five comuni each. */
 	static int turno(Comuni.Profilo c) {
-		return Comuni.IDS.indexOf(c.id()) * 2 % OGNI;
+		return (Comuni.IDS.indexOf(c.id()) * 2 + 1) % OGNI; // the capital in the second cycle of a world: one has the time to know people
 	}
 
 	/** The day of the first round of the next election, from a day on (today included). */
@@ -115,11 +137,17 @@ public final class Elezioni {
 		double total = 0;
 		for (int i = 0; i < w.length; i++) {
 			Candidato k = run.get(i);
-			w[i] = 0.55 + rng.nextDouble() * 0.7;
+			int own = i - Amministrazione.quanteListe(c);
+			double luck = rng.nextDouble();
+			// of a player one knows what they have done; of the others, only how it went
+			w[i] = own >= 0 ? 0.32 + ammesse(p).get(own).forza(it.trapanimafia.provincia.politica.Regole.get().firme(c)) / 100 * 1.75 + luck * 0.12 : 0.55 + luck * 0.7;
 			for (int s = 0; s < k.programma().size(); s++) {
 				w[i] += c.problema(k.programma().get(s)) * (s == 0 ? 0.10 : 0.05);
+				if (own >= 0 && p.indice(k.programma().get(s)) < 45) {
+					w[i] += 0.04; // it hurts today
+				}
 			}
-			if (k.uscente()) {
+			if (k.uscente() && own < 0) {
 				w[i] *= 0.45 + p.consenso / 62;
 			}
 			w[i] *= w[i];
@@ -130,6 +158,11 @@ public final class Elezioni {
 
 	/** The runoff between the two ahead: the shares of the two, in thousandths, in the order of all the candidates (0 for who is out). */
 	public static Turno secondo(Comuni.Profilo c, int[] primo, long day) {
+		return secondo(c, null, primo, day);
+	}
+
+	/** The same with the players of the comune: what they have done since the first round, and who has sided with them. */
+	public static Turno secondo(Comuni.Profilo c, StatoProvincia.Paese p, int[] primo, long day) {
 		SplittableRandom rng = Amministrazione.rng(c, 19_000 + day);
 		int a = 0;
 		for (int i = 1; i < primo.length; i++) {
@@ -140,17 +173,35 @@ public final class Elezioni {
 			b = i != a && primo[i] > primo[b] ? i : b;
 		}
 		double[] w = new double[primo.length];
-		w[a] = primo[a];
-		w[b] = primo[b];
+		w[a] = primo[a] * spinta(c, p, a);
+		w[b] = primo[b] * spinta(c, p, b);
 		for (int i = 0; i < primo.length; i++) {
 			if (i != a && i != b) {
 				// who is out goes one way or the other, a third stay at home
 				double share = rng.nextDouble();
+				share = sta(c, p, a, i) ? 0.75 + share / 4 : sta(c, p, b, i) ? share / 4 : share;
 				w[a] += primo[i] * 0.66 * share;
 				w[b] += primo[i] * 0.66 * (1 - share);
 			}
 		}
 		return new Turno(shares(w, w[a] + w[b]), affluenza(c, rng, 9));
+	}
+
+	private static it.trapanimafia.provincia.politica.Corsa corsa(Comuni.Profilo c, StatoProvincia.Paese p, int who) {
+		int own = who - Amministrazione.quanteListe(c);
+		List<it.trapanimafia.provincia.politica.Corsa> all = p == null ? List.of() : ammesse(p);
+		return own < 0 || own >= all.size() ? null : all.get(own);
+	}
+
+	/** What the campaign of a player moves before a runoff. */
+	private static double spinta(Comuni.Profilo c, StatoProvincia.Paese p, int who) {
+		it.trapanimafia.provincia.politica.Corsa k = corsa(c, p, who);
+		return k == null ? 1 : 0.88 + k.forza(it.trapanimafia.provincia.politica.Regole.get().firme(c)) / 100 * 0.35;
+	}
+
+	private static boolean sta(Comuni.Profilo c, StatoProvincia.Paese p, int who, int other) {
+		it.trapanimafia.provincia.politica.Corsa k = corsa(c, p, who);
+		return k != null && k.alleati.contains(other);
 	}
 
 	/** Who is ahead. */

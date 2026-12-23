@@ -100,7 +100,7 @@ public final class Oratorio {
 	}
 
 	/** Where one is by a piece: round it, never on it. */
-	static int[] accanto(int x, int z, long h, int far) {
+	public static int[] accanto(int x, int z, long h, int far) {
 		double a = Math.floorMod(h, 12L) / 12.0 * Math.PI * 2;
 		return new int[] {x + (int) Math.round(Math.cos(a) * far + 0.5), z + (int) Math.round(Math.sin(a) * far)};
 	}

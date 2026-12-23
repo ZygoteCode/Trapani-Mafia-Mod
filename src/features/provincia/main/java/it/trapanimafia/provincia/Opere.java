@@ -64,7 +64,7 @@ public final class Opere {
 	private static void opera(StatoProvincia s, Comuni.Profilo c, long day, SplittableRandom rng) {
 		StatoProvincia.Paese p = s.paesi.get(c.id());
 		Opera o = p.opera;
-		boolean builder = Elezioni.candidato(c, p.nascita, p.candidato).stile() == Amministrazione.Stile.COSTRUTTORE;
+		boolean builder = Elezioni.sindaco(c, p).stile() == Amministrazione.Stile.COSTRUTTORE;
 		switch (o.fase) {
 			case FINITA -> {
 				if (o.fino == Long.MIN_VALUE) { // when the game begins the towns are not all at the same point

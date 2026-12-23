@@ -45,7 +45,7 @@ public record Amministrazione(Comuni.Profilo comune, Persona sindaco, Stile stil
 
 	public record Persona(String nome, String cognome, boolean donna, int eta) {
 		public String intero() {
-			return nome + " " + cognome;
+			return cognome.isEmpty() ? nome : nome + " " + cognome;
 		}
 	}
 
@@ -83,7 +83,7 @@ public record Amministrazione(Comuni.Profilo comune, Persona sindaco, Stile stil
 	}
 
 	/** How many civic lists run in a comune. */
-	static int quanteListe(Comuni.Profilo c) {
+	public static int quanteListe(Comuni.Profilo c) {
 		return c.abitanti() <= 3_000 ? 2 : c.abitanti() <= 10_000 ? 3 : c.abitanti() <= 30_000 ? 4 : 5;
 	}
 
@@ -99,6 +99,13 @@ public record Amministrazione(Comuni.Profilo comune, Persona sindaco, Stile stil
 		return List.copyOf(out);
 	}
 
+	/** The lists that sit in the council now: those of the comune and, after them, the ones the players stood with at the last vote (phase 24). */
+	public static List<Lista> liste(Comuni.Profilo c, StatoProvincia.Paese p) {
+		List<Lista> out = new ArrayList<>(liste(c));
+		p.insediate.forEach(k -> out.add(k.lista()));
+		return List.copyOf(out);
+	}
+
 	/** The way of a mayor: a sailor only where there is a port to come from. */
 	static Stile stile(Comuni.Profilo c, SplittableRandom rng) {
 		while (true) {
@@ -111,8 +118,8 @@ public record Amministrazione(Comuni.Profilo comune, Persona sindaco, Stile stil
 
 	/** Who runs a comune now, from what its last election left. */
 	public static Amministrazione di(Comuni.Profilo c, StatoProvincia.Paese p) {
-		List<Lista> lists = liste(c);
-		Elezioni.Candidato mayor = Elezioni.candidato(c, p.nascita, p.candidato);
+		List<Lista> lists = liste(c, p);
+		Elezioni.Candidato mayor = Elezioni.sindaco(c, p);
 		SplittableRandom rng = rng(c, 1_000 + p.mandato);
 		// the giunta: three to seven, neither women nor men under four in ten where they are more than three
 		int n = c.abitanti() <= 3_000 ? 3 : c.abitanti() <= 10_000 ? 4 : c.abitanti() <= 30_000 ? 5 : 7;
@@ -135,14 +142,17 @@ public record Amministrazione(Comuni.Profilo comune, Persona sindaco, Stile stil
 		for (int i = 0; i < n; i++) {
 			giunta.add(new Assessore(people.get(i), List.copyOf(looks.get(i))));
 		}
-		int[] seats = Elezioni.seggi(c.consiglieri(), mayor.lista(), p.quote);
+		int[] seats = Elezioni.seggi(c.consiglieri(), mayor.lista(), p.seggi);
 		List<Consigliere> council = new ArrayList<>();
 		boolean chair = false;
 		for (int l = 0; l < seats.length; l++) {
 			for (int s = 0; s < seats[l]; s++) {
 				boolean first = !chair && l == mayor.lista();
 				chair |= first;
-				council.add(new Consigliere(persona(rng, 21, 74), l, first));
+				int own = l - liste(c).size();
+				Persona who = persona(rng, 21, 74);
+				// who stood and lost sits in the council with the first seat of their list
+				council.add(new Consigliere(s == 0 && own >= 0 && l != mayor.lista() ? p.insediate.get(own).persona() : who, l, first));
 			}
 		}
 		return new Amministrazione(c, mayor.persona(), mayor.stile(), mayor.lista(), lists, List.copyOf(giunta), List.copyOf(council));
