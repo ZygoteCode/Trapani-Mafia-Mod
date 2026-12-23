@@ -67,7 +67,7 @@ public final class RealEstateFeature implements ModInitializer {
 	}
 
 	/** Server -> client: what the app shows. */
-	public record Listing(List<Entry> mine, List<Entry> offers, it.trapanimafia.realestate.compra.Pagina scheda, String trattativa) implements CustomPacketPayload {
+	public record Listing(List<Entry> mine, List<Entry> offers, it.trapanimafia.realestate.compra.Pagina scheda, String trattativa, boolean eredita) implements CustomPacketPayload {
 		public static final Type<Listing> TYPE = new Type<>(TrapaniIds.id("home_listing"));
 		public static final StreamCodec<RegistryFriendlyByteBuf, Listing> CODEC = StreamCodec.of(Listing::write, Listing::read);
 
@@ -97,10 +97,11 @@ public final class RealEstateFeature implements ModInitializer {
 			writeList(buf, l.offers);
 			it.trapanimafia.realestate.compra.Pagina.CODEC.encode(buf, l.scheda);
 			buf.writeUtf(l.trattativa, 128);
+			buf.writeBoolean(l.eredita);
 		}
 
 		private static Listing read(RegistryFriendlyByteBuf buf) {
-			return new Listing(readList(buf), readList(buf), it.trapanimafia.realestate.compra.Pagina.CODEC.decode(buf), buf.readUtf(128));
+			return new Listing(readList(buf), readList(buf), it.trapanimafia.realestate.compra.Pagina.CODEC.decode(buf), buf.readUtf(128), buf.readBoolean());
 		}
 
 		@Override
@@ -159,6 +160,9 @@ public final class RealEstateFeature implements ModInitializer {
 		it.trapanimafia.realestate.compra.Acquisti.register();
 		it.trapanimafia.realestate.abitare.Abitare.register();
 		it.trapanimafia.realestate.uso.UsoCase.register();
+		it.trapanimafia.realestate.agente.Agenti.register();
+		it.trapanimafia.realestate.vicini.Vicini.register();
+		it.trapanimafia.realestate.uso.Eredi.register();
 		// lots owned by a player are protected from everybody else
 		PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, blockEntity) -> {
 			if (!(player instanceof ServerPlayer sp) || level.dimension() != TrapaniWorld.LEVEL) {
@@ -248,6 +252,6 @@ public final class RealEstateFeature implements ModInitializer {
 			offers.add(new Entry(o.key(), o.historic() ? "storico" : "", o.label(), o.areaM2(), o.rentCents(), it.trapanimafia.realestate.compra.Immobile.di(o.key(), o.areaM2(), o.priceCents(), o.levels(), o.historic(),
 					it.trapanimafia.core.CityCalendar.day(p.level().getServer().overworld().getOverworldClockTime())).prezzo()));
 		}
-		ServerPlayNetworking.send(p, new Listing(List.copyOf(mine), List.copyOf(offers), Pagine.di(p), it.trapanimafia.realestate.compra.Acquisti.trattativa(p)));
+		ServerPlayNetworking.send(p, new Listing(List.copyOf(mine), List.copyOf(offers), Pagine.di(p), it.trapanimafia.realestate.compra.Acquisti.trattativa(p), it.trapanimafia.realestate.uso.Eredi.di(p) != null));
 	}
 }

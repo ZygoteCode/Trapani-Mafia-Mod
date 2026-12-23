@@ -47,6 +47,9 @@ public final class PaginaCasa {
 		p.testo(t(a.affitto() ? "riassunto_affitto" : "riassunto", a.metri(), String.valueOf(a.classeOra())));
 		bollette(p, a, today);
 		p.riga();
+		if (a.unita() > 1) {
+			p.tasto(t("tasto.vicini"), "casa:vicini");
+		}
 		guasti(p, a, now);
 		if (!a.affitto()) {
 			p.riga();

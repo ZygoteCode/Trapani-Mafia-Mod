@@ -23,7 +23,7 @@ import java.util.List;
 
 /** Client side of homes and businesses: the "Immobiliare" phone app (and its autotest). */
 public final class RealEstateClient implements ClientModInitializer {
-	static volatile RealEstateFeature.Listing listing = new RealEstateFeature.Listing(List.of(), List.of(), Pagina.VUOTA, "");
+	static volatile RealEstateFeature.Listing listing = new RealEstateFeature.Listing(List.of(), List.of(), Pagina.VUOTA, "", false);
 
 	@Override
 	public void onInitializeClient() {
@@ -92,6 +92,9 @@ public final class RealEstateClient implements ClientModInitializer {
 				y = wrap(g, font, Component.translatable("trapani_mafia.home.app.in_corso", l.trattativa()), x, y, w, 0xFF8C5A2B);
 				y = button(g, font, x, y, 90, Component.translatable("trapani_mafia.home.app.riapri"), "apri", "compra", start) + 4;
 			}
+			if (l.eredita()) {
+				y = button(g, font, x, y, w, Component.translatable("trapani_mafia.home.app.eredita"), "apri", "eredita", start) + 2;
+			}
 			it.trapanimafia.client.Talianu.text(g, font, Component.translatable("trapani_mafia.home.app.mine").withStyle(ChatFormatting.BOLD), x, y, 0xFF20242B, false);
 			y += 12;
 			if (l.mine().isEmpty()) {
@@ -135,6 +138,8 @@ public final class RealEstateClient implements ClientModInitializer {
 				g.fill(x, y + 2, x + w, y + 3, 0xFFDDD6C8);
 				y += 6;
 			}
+			y = button(g, font, x, y, w, Component.translatable("trapani_mafia.home.app.agente"), "apri", "agente", start);
+			y = button(g, font, x, y, w, Component.translatable("trapani_mafia.home.app.popolare"), "apri", "popolare", start);
 			return y - start;
 		}
 

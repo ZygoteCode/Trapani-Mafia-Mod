@@ -10,6 +10,9 @@
 - **Abitare**: arrivano le bollette e la tassa rifiuti, si rompono i tubi e la caldaia, si chiama l'idraulico, si rifà il bagno con la CILA o di nascosto. Chi non paga resta senza gas.
 - **Il condominio**: millesimi, quote, l'amministratore con la targa al portone, e l'assemblea davanti all'ingresso, dove i vicini discutono e si vota se rifare il tetto.
 - **Il proprietario**: fino a sei case, da affittare col contratto giusto, scegliendo l'inquilino; da aprire ai turisti col codice CIN, leggendo le recensioni; da vendere quando i prezzi salgono.
+- **I vicini**: si salutano, chiedono favori, si lamentano dei rumori nella controra; si litiga per un parcheggio e si fa pace, o si finisce dal giudice.
+- **Agente immobiliare**: corso, esame, incarichi, clienti da accontentare e la verità da dire sull'umidità.
+- **Case del Comune** per chi ha poco, e la casa della prozia, che arriva con una lettera.
 - **Occhio agli annunci**: ce ne sono di finti. Il prezzo troppo basso, il proprietario all'estero, la fretta: si riconoscono prima di pagare, e chi ci è cascato può denunciare.
 
 ### Corretto

@@ -39,7 +39,7 @@ public record Acquisto(Casa casa, Fase fase, double visita, boolean vista, Map<S
 
 	/** The home, as it was advertised on the day it was looked at. */
 	public record Casa(String key, String label, int metri, long base, int livelli, boolean storico, long giorno, int x, int z, int bancaX, int bancaZ) {
-		static final Codec<Casa> CODEC = RecordCodecBuilder.create(i -> i.group(Codec.STRING.fieldOf("key").forGetter(Casa::key), Codec.STRING.fieldOf("label").forGetter(Casa::label), Codec.INT.fieldOf("metri").forGetter(Casa::metri),
+		public static final Codec<Casa> CODEC = RecordCodecBuilder.create(i -> i.group(Codec.STRING.fieldOf("key").forGetter(Casa::key), Codec.STRING.fieldOf("label").forGetter(Casa::label), Codec.INT.fieldOf("metri").forGetter(Casa::metri),
 				Codec.LONG.fieldOf("base").forGetter(Casa::base), Codec.INT.fieldOf("livelli").forGetter(Casa::livelli), Codec.BOOL.fieldOf("storico").forGetter(Casa::storico), Codec.LONG.fieldOf("giorno").forGetter(Casa::giorno),
 				Codec.INT.fieldOf("x").forGetter(Casa::x), Codec.INT.fieldOf("z").forGetter(Casa::z), Codec.INT.fieldOf("banca_x").forGetter(Casa::bancaX), Codec.INT.fieldOf("banca_z").forGetter(Casa::bancaZ)).apply(i, Casa::new));
 

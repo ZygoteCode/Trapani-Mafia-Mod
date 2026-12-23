@@ -429,22 +429,24 @@ Ogni comune della provincia come luogo da abitare: area generata, stile urbano, 
 
 **Condominio e vicinato**
 ✅ **Il condominio** [CI-19, CI-20, CI-21] (v0.11.0: appartamenti e millesimi, l'amministratore oltre gli otto condomini con la targa accanto al portone, la quota ogni due settimane, l'assemblea una volta al ciclo alle 18:30 davanti al portone con i vicini in carne e ossa: si vota sì o no, o si dà la delega; servono la maggioranza dei presenti e un terzo, metà o due terzi dei millesimi secondo la spesa).
-⏳ Morosi, liti e mediazione, il portiere, il giocatore amministratore [CI-22, CI-23].
-⏳ Saluti, favori, rumori e feste, liti tra vicini, pettegolezzo e reputazione del palazzo [CI-24-CI-27].
+✅ **I vicini** [CI-22…CI-26] (v0.11.0: il buongiorno a chi abita nel palazzo, i favori davanti al portone e le chiavi di scorta, il silenzio dalle 23 alle 7 e nella controra con le tre lamentele, le liti per il parcheggio o i gerani con quattro vie d'uscita, dal parlarne al giudice di pace dopo la mediazione, il portiere col giornale nei palazzi grandi; quello che pensano di te conta quando voti in assemblea e quando litighi).
+⏳ Il giocatore amministratore o portiere, i condomini morosi, il pettegolezzo che gira nel palazzo [CI-20, CI-22, CI-27].
 
 **Affittare**
 ✅ **Il giocatore proprietario** [CI-28…CI-32] (v0.11.0: contratto libero 4+4, concordato 3+2, transitorio e per studenti, con il loro canone, la loro durata e la cedolare al 21 o al 10%; tre candidati con lavoro, famiglia, entrate e quello che dice il padrone di prima; deposito, registrazione e la multa per chi affitta in nero; chi resta indietro si può aiutare con un accordo o col fondo del Comune, oppure diffida, convalida in tribunale e sfratto, mai in pochi giorni; le bollette passano all'inquilino).
 ✅ **Affitti brevi e CIN** [CI-33] (v0.11.0: la casa vacanze con codice, rilevatore ed estintore, i prezzi per notte e la stagione, l'imposta di soggiorno, i voti e le recensioni degli ospiti, i turisti col trolley al portone; senza codice arriva la multa e si chiude). Resta il disagio di chi abita nel centro storico.
 
 **Fare l'agente e le agenzie**
-⏳ Il percorso per diventare agente, incarico, stima e provvigione, visite e reputazione [CI-34-CI-36]; il catalogo delle agenzie del territorio con nomi inventati [CI-37].
+✅ **Fare l'agente immobiliare** [CI-34, CI-35, CI-36] (v0.11.0: cinque lezioni e un esame di dieci domande, che insegnano le cose vere; poi gli incarichi: si va a vedere la casa, si dà il prezzo, si sceglie il cliente giusto tra tre, gli si dicono i difetti oppure no, si fa la visita davanti al portone; provvigione del 3%, e una reputazione che si perde a tacere l'umidità).
+⏳ Le agenzie del territorio con la vetrina e i voti dei clienti [CI-37]; oggi ce ne sono cinque, inventate, negli annunci.
 
 **Raggiri da riconoscere**
 ✅ **Raggiri da riconoscere** [CI-38…CI-42] (v0.11.0: l'annuncio fantasma, il finto proprietario, la casa già promessa a un altro; ognuno ha almeno due segnali già nell'annuncio e un controllo che lo scopre, il preliminare trascritto protegge dalla doppia vendita, chi ha perso la caparra denuncia alla Polizia Postale e a volte ne riavrà una parte; il giocatore non può mai ingannare nessuno). Resta la stanza affittata a più persone, con gli affitti.
 
 **Case pubbliche e borghi**
 ✅ **Vendere la propria casa** [CI-47] (v0.11.0: con l'agenzia o da soli, a tre prezzi; le offerte arrivano prima o dopo secondo il prezzo e valgono tre giorni). Le case a un euro [CI-45] ci sono dalla fase 20.
-⏳ Case popolari e IACP, beni confiscati abitativi (se il proprietario lo vuole), eredità [CI-43, CI-44, CI-46].
+✅ **Case del Comune ed eredità** [CI-43, CI-46] (v0.11.0: chi ha poco e non ha casa fa domanda, prende i punti, vede quante famiglie ha davanti e riceve l'alloggio a € 3 al giorno; una volta per giocatore arriva la lettera del notaio con la casa della prozia, la successione e i conti del condominio da pagare: si può dire di no).
+⏳ Beni confiscati abitativi [CI-44], solo se il proprietario del progetto lo vuole.
 
 **Mercato e convivenza**
 ✅ **Il mercato e più case** [CI-48, CI-50] (v0.11.0: i prezzi di ogni zona salgono e scendono piano, al massimo del 14%; fino a sei case per giocatore, la prima al 2% e le altre al 9%; chi compra e rivende subito ci perde, chi sistema una casa malmessa ci guadagna).

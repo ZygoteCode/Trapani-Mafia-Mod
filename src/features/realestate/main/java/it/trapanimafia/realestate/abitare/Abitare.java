@@ -172,6 +172,18 @@ public final class Abitare {
 			dice(p, ChatFormatting.GRAY, "saldate", Money.format(all));
 		}
 		salva(server, key, null);
+		it.trapanimafia.realestate.vicini.Vicini.lascia(server, key);
+	}
+
+	/** What the neighbours of a home think of who lives there, and how many homes the building has. */
+	public static int stimaDi(MinecraftServer server, String key) {
+		Abitazione a = CASE.di(server).get(key);
+		return a == null ? 50 : a.condominio().stima();
+	}
+
+	public static int unita(MinecraftServer server, String key) {
+		Abitazione a = CASE.di(server).get(key);
+		return a == null ? 1 : a.unita();
 	}
 
 	/** What the neighbours think goes up or down. */
@@ -279,6 +291,7 @@ public final class Abitare {
 			}
 			case "lavori" -> Pagine.apri(p, "lavori:" + key);
 			case "uso" -> Pagine.apri(p, "uso:" + key);
+			case "vicini" -> Pagine.apri(p, "vicini:" + key);
 			case "torna" -> Pagine.apri(p, "casa:" + key);
 			case "voto" -> {
 				int v = what.equals("1") ? 1 : what.equals("2") ? 2 : 3;

@@ -304,6 +304,18 @@ public final class RealEstateService {
 		return o != null && casa(o) ? o : null;
 	}
 
+	/** Gives a player a home of the town near where they are (phase 21 [CI-43]), at its small rent; false where there is none. */
+	public static boolean assegna(ServerPlayer p, long rent) {
+		MinecraftServer server = p.level().getServer();
+		Offer o = offers(p).stream().filter(q -> !q.historic()).findFirst().orElse(null);
+		if (o == null) {
+			return false;
+		}
+		save(server, registry(server).with(o.key(), new Ownership(p.getUUID().toString(), RENTED, RoutinePlanner.day(p.level().getOverworldClockTime()), 0, 0, rent, o.label(), o.x(), o.z(), 0)));
+		PhoneService.notify(p, Component.translatable("trapani_mafia.vicini.comune"), "comune", Component.translatable("trapani_mafia.vicini.sms.popolare", o.label(), Money.format(rent)));
+		return true;
+	}
+
 	/** Whether nobody has a home yet, of those that can be had. */
 	public static boolean libera(MinecraftServer server, String key) {
 		return registry(server).get(key) == null && !riservata.test(key);
