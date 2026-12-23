@@ -1266,6 +1266,39 @@ def carciofi():
     return s
 
 
+def barattolo(body, seed, tall=False, bits=None):
+    """A bottle or a jar with a cloth over the lid."""
+    s = Sprite(seed)
+    if tall:
+        s.rect(5, 6, 10, 14, body)
+        s.rect(6, 3, 9, 5, mul(body, 1.1)); s.rect(6, 1, 9, 2, (196, 160, 72))
+        for y in range(6, 15):
+            s.px(5, y, mul(body, 1.35)); s.px(10, y, mul(body, 0.72))
+    else:
+        s.rect(4, 5, 11, 14, body)
+        s.rect(4, 2, 11, 4, (232, 226, 208))
+        for x in range(4, 12, 2):
+            s.px(x, 3, (200, 70, 60)); s.px(x + 1, 2, (200, 70, 60)); s.px(x, 5, (200, 70, 60))
+        for y in range(6, 15):
+            s.px(4, y, mul(body, 1.35)); s.px(11, y, mul(body, 0.72))
+    for x, y, c in bits or ():
+        s.px(x, y, c)
+    s.rect(6, 9, 9, 11, (242, 236, 214))
+    s.px(7, 10, (120, 90, 70)); s.px(8, 10, (120, 90, 70))
+    s.outline((44, 24, 18))
+    return s
+
+
+def pomodori_secchi():
+    """Halves of tomato, dark and wrinkled, white with salt."""
+    s = Sprite(2511)
+    for k, (x, y) in enumerate(((4.6, 5), (10.6, 4.6), (7.4, 9), (3.8, 11.6), (11.4, 11))):
+        s.ellipse(x, y, 2.8, 2.1, (150, 38, 28) if k % 2 else (168, 48, 32))
+        s.px(int(x), int(y), (226, 150, 96)); s.px(int(x) - 1, int(y) - 1, (240, 232, 220)); s.px(int(x) + 1, int(y), (214, 128, 84))
+    s.outline((56, 16, 12))
+    return s
+
+
 def annaffiatoio():
     """A tin watering can with its rose."""
     s = Sprite(2506)
@@ -1300,6 +1333,8 @@ ITEMS = {
         "calia_simenza": calia, "olive_condite": olive, "pecorino": pecorino, "torrone": torrone, "ficodindia": ficodindia,
         "aglio_nubia": aglio, "sale_trapani": sale, "semola": semola, "busiate": busiate_secche, "pomodori": pomodori, "mandorle": mandorle, "ricotta": ricotta, "caffe_macinato": caffe_macinato,
         "cuscusu_crudo": cuscusu_crudo, "basilico": basilico, "melanzane": melanzane, "zucchine": zucchine, "fave": fave, "lattuga": lattuga, "carciofi": carciofi,
+        "salsa_pomodoro": lambda: barattolo((196, 44, 30), 2512, True), "strattu": lambda: barattolo((118, 26, 20), 2513), "pomodori_secchi": pomodori_secchi,
+        "melanzane_sottolio": lambda: barattolo((206, 176, 74), 2514, False, ((6, 7, (106, 60, 118)), (9, 8, (90, 50, 104)), (5, 12, (106, 60, 118)), (10, 12, (120, 74, 130)), (7, 13, (90, 50, 104)))),
         "brioche": brioche, "cornetto": cornetto, "scursunera": scursunera, "pupo_zucchero": pupo_zucchero, "frutta_martorana": frutta_martorana, "buccellato": buccellato,
         "muddica": muddica, "pasta_muddica": pasta_muddica, "cuoppu_panelle": cuoppu_panelle, "caldo_freddo": caldo_freddo,
         "marca_da_bollo": marca_da_bollo, "olio_nuovo": olio_nuovo, "melone_giallo": melone_giallo, "capperi": capperi, "arance": arance, "mostarda": mostarda, "mortaio_marmo": mortaio_marmo,

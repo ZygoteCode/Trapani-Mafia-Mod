@@ -54,6 +54,13 @@ public final class Orto {
 	public String scelta = "";
 	public List<Cella> celle = new ArrayList<>();
 	public int cisterna = 60, terriccio;
+	/** What dries in the sun on the board: strattu, secchi, or nothing; how much of it, and how many days of sun it has had. */
+	public String tavola = "";
+	public int tavolaQuanti, sole;
+	/** The families that come for a box on Saturdays; the last Saturday they got it; what a trattoria has asked for. */
+	public int abbonati;
+	public long cassetta = Long.MIN_VALUE;
+	public Ordine ordine;
 	/** What is in the box, in handfuls, and since when. */
 	public int scarti;
 	public long dal;
@@ -115,6 +122,12 @@ public final class Orto {
 				celle.set(k, new Cella());
 				celle.get(k).erbacce = true;
 			}
+		}
+		if (!tavola.isEmpty()) { // the sun does it, the rain undoes it
+			sole = weather.pioggia() == 0 ? sole + 1 : weather.pioggia() >= 10 ? Math.max(0, sole - 1) : sole;
+		}
+		if (abbonati > 0 && it.trapanimafia.core.CityCalendar.weekday(day) == 6 && cassetta < day - 1) { // Saturday has gone by with no box
+			abbonati = Math.max(0, abbonati - 2);
 		}
 		if (scarti > 0 && day - dal >= MATURA) {
 			terriccio += scarti / 2;
@@ -193,6 +206,21 @@ public final class Orto {
 		scarti = Math.min(COMPOSTO, scarti + much);
 		return true;
 	}
+
+	/** How many days of sun it takes; whether what is on the board is ready. */
+	public static final int SOLE = 3;
+
+	public boolean pronta() {
+		return !tavola.isEmpty() && sole >= SOLE;
+	}
+
+	public String pezzoTavola() {
+		return tavola.equals("secchi") ? "graticcio_pomodori" : tavola.equals("strattu") ? pronta() ? "scannaturu_scuro" : "scannaturu_fresco" : "";
+	}
+
+	/** What a box holds, how many kinds of things at least, and what a family pays for it. */
+	public static final int IN_CASSETTA = 4, GENERI = 3, FAMIGLIE = 8;
+	public static final long CASSETTA = 700;
 
 	/** The piece a bed looks like. */
 	public static String pezzo(Cella c) {

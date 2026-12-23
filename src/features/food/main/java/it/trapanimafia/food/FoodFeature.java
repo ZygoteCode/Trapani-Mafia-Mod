@@ -76,6 +76,10 @@ public final class FoodFeature implements ModInitializer {
 		ware("carciofi", 64);
 		food("fave", 2, 0.3f, 64, null);
 		food("lattuga", 2, 0.2f, 64, null);
+		ware("salsa_pomodoro", 16);
+		ware("strattu", 16);
+		food("pomodori_secchi", 3, 0.6f, 64, null);
+		food("melanzane_sottolio", 5, 0.8f, 16, null);
 		// the chain of the bread (phase 16): yesterday's bread, toasted, and the pasta it dresses
 		MUDDICA = ware("muddica", 64);
 		PASTA_MUDDICA = food("pasta_muddica", 11, 0.8f, 1, Items.BOWL);

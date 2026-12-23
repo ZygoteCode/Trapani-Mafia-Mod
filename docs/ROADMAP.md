@@ -553,10 +553,12 @@ Il sindaco eletto dai giocatori e dai cittadini, i consigli, le campagne, il vot
 ⏳ Alberi che crescono in cicli e la potatura [IT-16]; la raccolta delle olive di ottobre-novembre con i raccoglitori stagionali [IT-17]; il frantoio e l'olio nuovo [IT-18]; la vigna e la vendemmia [IT-19]; la cantina e il vino liquoroso [IT-20]; i capperi a scalare e le erbe [IT-21].
 
 **Trasformare** [IT-22-27]
-⏳ La salsa di pomodoro d'estate in famiglia come rito e minigioco di tempi [IT-22]; *u strattu* al sole con i giorni di sole del meteo [IT-23]; pomodori secchi, conserve e dispensa [IT-24]; mandorle, fico d'India, marmellate, torrone [IT-25]; il laboratorio a norma con l'ispezione [IT-27]. (La voce IT-26 è scartata.)
+✅ **Il cortile della salsa** [IT-22, IT-23, IT-24] (v0.11.0: `Salsa`, `Dispensa`: la quadara sui mattoni con quattro momenti da prendere al volo, lo *strattu* e i pomodori secchi che vogliono tre giorni di sole veri del meteo, le melanzane sott'olio; un rito, senza istruzioni; quello che si fa in casa è per casa e per i regali).
+⏳ Marmellate, mandorle sgusciate, torrone fatto da sé, dispensa con gli scaffali; il laboratorio a norma con l'ispezione [IT-25, IT-27]. (La voce IT-26 è scartata.)
 
 **Vendere** [IT-28-33]
-⏳ Il banco del produttore al mercato con prezzi e domanda [IT-28]; le regole della vendita diretta [IT-29]; la vendita in azienda e la cassetta settimanale [IT-30]; ristoranti e negozi che ordinano dal telefono [IT-31]; la cooperativa dei produttori [IT-32]; agriturismo, B&B e cena in campagna [IT-33].
+✅ **Gli ordini delle trattorie e la cassetta del sabato** [IT-30, IT-31] (v0.11.0: `Ordine`: ogni due giorni una trattoria del comune cerca qualcosa di stagione, si porta alla porta entro quattro giorni; le famiglie della cassetta crescono se la ricevono e se ne vanno se restano senza).
+⏳ Il banco del produttore al mercato con prezzi e domanda [IT-28]; le regole della vendita diretta [IT-29]; la vendita in azienda [IT-30]; la cooperativa dei produttori [IT-32]; agriturismo, B&B e cena in campagna [IT-33].
 
 **L'impresa** [IT-34-41]
 ⏳ La scelta della forma giuridica [IT-34]; la pratica di apertura con partita IVA, Comunicazione Unica e SCIA [IT-35]; il regime forfettario o ordinario con le scadenze [IT-36]; il commercialista, le fatture e la contabilità [IT-37]; l'ufficio in affitto con gli arredi e la targa [IT-38]; più dipendenti con contratti, turni e ferie [IT-39]; la banca, il fido e il prestito d'impresa [IT-40]; fallire e ripartire [IT-41].

@@ -10,3 +10,9 @@ Lo studio è in [studi/IMPRESA_TERRA_LAVORO.md](studi/IMPRESA_TERRA_LAVORO.md). 
 - **Quanto rende**: dodici aiuole curate danno in media 39 pezzi, lasciate a sé 12 (`OrtoTest`).
 - **Pezzi**: `tools/gen_orto.py` (38 modelli), attrezzi e ortaggi in mano in `tools/gen_oggetti.py`.
 - **Anteprima**: `TRAPANI_PAESE=orti/<comune>`.
+
+## Il cortile, gli ordini, la cassetta (`Salsa`, `Dispensa`, `Ordine`)
+- **Salsa**: da giugno a ottobre, con almeno 12 pomodori; quattro tocchi al momento giusto. Da 24 pomodori escono 6 bottiglie a chi guarda la mano, 4 a chi tocca a caso. Chi se ne va a metà riprende i pomodori.
+- **Sole**: `Orto.sole` cresce nei giorni senza pioggia e torna indietro con i temporali.
+- **Ordini**: prezzo del fruttivendolo per 1,6. **Cassette**: € 7 l'una, da due a otto famiglie; saltare un sabato ne fa perdere due.
+- Pezzi: `tools/gen_dispensa.py`.

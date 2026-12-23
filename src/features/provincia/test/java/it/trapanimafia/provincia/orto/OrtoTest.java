@@ -199,4 +199,81 @@ class OrtoTest {
 		}
 		PagineScritte.scrive("orto", out);
 	}
+
+	@Test
+	void theSauce() {
+		java.util.Random rng = new java.util.Random(3);
+		double[] bottles = new double[2];
+		for (int who = 0; who < 2; who++) {
+			for (int n = 0; n < 300; n++) {
+				long now = 50 + n;
+				Salsa s = Salsa.nuova(24, now);
+				while (!s.finita()) {
+					now += 6 + rng.nextInt(20);
+					if (who == 0) {
+						while (s.vale(now) < 3) {
+							now++;
+						}
+						now += rng.nextInt(4) - 1;
+					}
+					assertEquals(2 * Salsa.LARGO + 3, s.riga(now).length());
+					s = s.colpo(now);
+				}
+				assertTrue(s.punti() <= 12 && s.bottiglie() >= 3 && s.bottiglie() <= 6);
+				bottles[who] += s.bottiglie() / 300.0;
+			}
+		}
+		System.out.printf("  salsa da 24 pomodori: %.1f bottiglie chi guarda, %.1f chi tocca a caso%n", bottles[0], bottles[1]);
+		assertTrue(bottles[0] > bottles[1] + 0.7);
+	}
+
+	@Test
+	void theSunTheOrdersTheBoxes() throws java.io.IOException {
+		Orto g = Orto.nuovo("x", "Peppe", "trapani", 2, 28 + 13);
+		g.tavola = "strattu";
+		g.tavolaQuanti = 8;
+		int days = 0;
+		while (!g.pronta() && days < 20) {
+			g.fino(g.giorno + 1, 60);
+			days++;
+		}
+		assertTrue(g.pronta() && days >= Orto.SOLE);
+		assertEquals("scannaturu_scuro", g.pezzoTavola());
+		g.abbonati = 5;
+		g.cassetta = g.giorno;
+		long from = g.giorno;
+		g.fino(from + 15, 60);
+		assertTrue(g.abbonati <= 3, "who gets no box does not come back: " + g.abbonati);
+		Map<String, Pagina> out = new LinkedHashMap<>();
+		int orders = 0;
+		for (long d = 28; d < 56; d++) {
+			Ordine o = Ordine.di("trapani", d, List.of("Trattoria A", "Trattoria B"), List.of(new int[] {1, 2}, new int[] {3, 4}), it.trapanimafia.economy.shop.ShopCatalog::valore);
+			if (o != null) {
+				orders++;
+				assertTrue(o.prezzo > 0 && o.quanti >= 6 && Ortaggio.di(o.che).cresce().contains(Tempo.mese(d / 2 * 2)), o.che + " " + o.prezzo);
+				assertEquals(o.che, Ordine.di("trapani", d / 2 * 2, List.of("Trattoria A", "Trattoria B"), List.of(new int[] {1, 2}, new int[] {3, 4}), it.trapanimafia.economy.shop.ShopCatalog::valore).che, "the same for two days");
+			}
+			for (int k = 0; k < 6; k++) {
+				g.ordine = k % 2 == 0 ? null : o;
+				g.abbonati = k % 3;
+				g.cassetta = k == 5 ? d : 0;
+				g.tavola = k < 2 ? "" : k < 4 ? "strattu" : "secchi";
+				g.sole = k;
+				Pagina p = Dispensa.pagina(g, k == 4 ? null : o, new int[] {k * 4, k}, d);
+				p.voci().forEach(v -> {
+					PagineScritte.testo(v.testo());
+					PagineScritte.testo(v.valore());
+				});
+				if (d == 28 + 14 && k == 2) {
+					out.put("dispensa", p);
+				}
+			}
+		}
+		for (String key : List.of("passo.taglia", "passo.cuoce", "passo.passa", "passo.imbottiglia", "salsa.bene", "salsa.cosi", "salsa.male", "salsa.via", "salsa.pochi")) {
+			PagineScritte.testo(net.minecraft.network.chat.Component.translatable("trapani_mafia.dispensa." + key, 6));
+		}
+		PagineScritte.scrive("dispensa", out);
+		assertTrue(orders > 20);
+		assertNotNull(new Gson().fromJson(new Gson().toJson(g), Orto.class));
+	}
 }

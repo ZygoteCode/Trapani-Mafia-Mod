@@ -50,7 +50,8 @@ public final class ShopCatalog {
 		OFFERS.put(PoiKind.SUPERMARKET, grocery);
 		OFFERS.put(PoiKind.CONVENIENCE, grocery);
 		OFFERS.put(PoiKind.GREENGROCER, List.of(new Offer("minecraft:apple", 60, 40), new Offer("minecraft:carrot", 40, 40),
-				new Offer("minecraft:melon_slice", 50, 40), new Offer("trapani_mafia:pomodori", 70, 50), new Offer("trapani_mafia:mandorle", 90, 40), new Offer("trapani_mafia:aglio_nubia", 550, 10), new Offer("trapani_mafia:basilico", 60, 30)));
+				new Offer("minecraft:melon_slice", 50, 40), new Offer("trapani_mafia:pomodori", 70, 50), new Offer("trapani_mafia:mandorle", 90, 40), new Offer("trapani_mafia:aglio_nubia", 550, 10), new Offer("trapani_mafia:basilico", 60, 30),
+				new Offer("trapani_mafia:melanzane", 90, 40), new Offer("trapani_mafia:zucchine", 70, 40), new Offer("trapani_mafia:lattuga", 80, 30), new Offer("trapani_mafia:fave", 60, 40), new Offer("trapani_mafia:carciofi", 110, 30)));
 		OFFERS.put(PoiKind.CAR_DEALER, List.of(new Offer("trapani_mafia:chiavi_utilitaria", 350_000, 2),
 				new Offer("trapani_mafia:chiavi_motocarro", 180_000, 2), new Offer("trapani_mafia:chiavi_motorino", 90_000, 3)));
 		OFFERS.put(PoiKind.BICYCLE, List.of(new Offer("trapani_mafia:chiavi_motorino", 95_000, 2)));

@@ -566,6 +566,11 @@ PIECES = {
     "cisterna_orto": dict(names=("Cisterna dell'orto", "Garden Water Tank", "Gisterna di l'ortu"), parts=TALL, sound="metal", hard=1.5),
     "compostiera": dict(names=("Compostiera", "Compost Box", "Cascia dû cumpostu"), sound="wood", hard=0.8),
     "recinto_canne": dict(names=("Recinto di canne", "Cane Fence", "Ricintu di canni"), sound="wood", hard=0.5, shape=[0, 0, 7, 16, 13, 9]),
+    "quadara": dict(names=("Quadara della salsa", "Sauce Cauldron", "Quadara dâ sarsa"), sound="metal", hard=1.5, light=10),
+    "scannaturu_fresco": dict(names=("Scannaturu con lo strattu fresco", "Board with Fresh Strattu", "Scannaturu cû strattu friscu"), parts=LONG, sound="wood", hard=0.8),
+    "scannaturu_scuro": dict(names=("Scannaturu con lo strattu pronto", "Board with Dark Strattu", "Scannaturu cû strattu prontu"), parts=LONG, sound="wood", hard=0.8),
+    "graticcio_pomodori": dict(names=("Graticcio di pomodori al sole", "Rack of Tomatoes in the Sun", "Cannizzu di pumaroru ô suli"), parts=LONG, sound="wood", hard=0.6),
+    "cassetta_ortaggi": dict(names=("Cassetta di ortaggi", "Box of Vegetables", "Cascitedda di virdura"), sound="wood", hard=0.5, shape=[1, 0, 3, 15, 8, 13]),
     # what the shops put outside and inside (phase 22)
     "lavagna_bottega": dict(paints=("lavagna_bottega", ["aperto", "offerta", "ferie", "lutto", "riposo", "turno"]), names={"aperto": ("Lavagnetta «Aperto»", "Open Blackboard", "Lavagnedda «Apertu»"), "offerta": ("Lavagnetta delle offerte", "Offers Blackboard", "Lavagnedda di l'offerti"),
                              "ferie": ("Lavagnetta «Chiuso per ferie»", "On Holiday Blackboard", "Lavagnedda «Chiusu pi ferii»"), "lutto": ("Lavagnetta «Chiuso per lutto»", "Mourning Blackboard", "Lavagnedda «Chiusu pi luttu»"),

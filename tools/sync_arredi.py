@@ -51,7 +51,7 @@ GLOW = {
     "frigo_bibite": {"corpo": 4},
     "distributore_automatico": {"vetrina": 11, "insegna": 13, "pannello": 6},
     "bacheca_parrocchia": {"lume": 12, "quadro": 3},
-    "presepe_paese": {"lume": 14, "finestra_0": 12, "finestra_1": 12, "finestra_2": 12, "finestra_3": 12}, "presepe_mare": {"lume": 14}, "presepe_pane": {"lume": 14, "bocca": 14},
+    "quadara": {"fuoco_a": 14, "fuoco_b": 14}, "presepe_paese": {"lume": 14, "finestra_0": 12, "finestra_1": 12, "finestra_2": 12, "finestra_3": 12}, "presepe_mare": {"lume": 14}, "presepe_pane": {"lume": 14, "bocca": 14},
     "pentolone_sagra": {"fiamma_a": 13, "fiamma_b": 13},
     "luminaria_palo": {"luci_%d" % k: 15 for k in range(4)},
     "luminaria_fila": {"lucine": 15},
@@ -214,7 +214,7 @@ def doubles():
 
 def project(name):
     """The Blockbench project a model comes from, under art/blockbench."""
-    for folder in ("architettura", "arredi", "interni", "botteghe", "mercato", "palasport", "soccorso", "fiocchi", "traslochi", "friggitoria", "cumuli", "operatore", "acqua", "pulizia", "potature", "cimitero", "ztl", "carburante", "bici", "corrieri", "posta", "industria", "quartieri", "cantiere", "lavori", "protezione", "paese", "estate", "filiere", "banchi", "marmo", "festa", "sagra", "casa", "commercio", "parrocchia", "oratorio", "presepi", "politica", "orto", "strada", "spiaggia", "monumenti", "palazzi"):
+    for folder in ("architettura", "arredi", "interni", "botteghe", "mercato", "palasport", "soccorso", "fiocchi", "traslochi", "friggitoria", "cumuli", "operatore", "acqua", "pulizia", "potature", "cimitero", "ztl", "carburante", "bici", "corrieri", "posta", "industria", "quartieri", "cantiere", "lavori", "protezione", "paese", "estate", "filiere", "banchi", "marmo", "festa", "sagra", "casa", "commercio", "parrocchia", "oratorio", "presepi", "politica", "orto", "dispensa", "strada", "spiaggia", "monumenti", "palazzi"):
         if os.path.exists(os.path.join(ART, folder, name + ".bbmodel")):
             return folder + "/" + name + ".bbmodel"
     return "arredi/" + name + ".bbmodel"

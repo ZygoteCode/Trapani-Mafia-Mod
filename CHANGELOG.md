@@ -25,6 +25,7 @@
 
 ### Terra, orto e impresa (fase 25)
 - **Gli orti del Comune** nei 25 comuni: si affitta un lotto, si semina di stagione, si annaffia, si strappano le erbacce, si raccoglie. I pensionati del lotto accanto danno consigli.
+- **Il cortile**: la salsa nella quadara, lo *strattu* al sole, i pomodori secchi, le melanzane sott'olio. Le trattorie ordinano, le famiglie aspettano la cassetta del sabato.
 - Cinque prodotti nuovi: melanzane, zucchine, fave, lattuga, carciofi.
 
 ### Politica ed elezioni (fase 24)

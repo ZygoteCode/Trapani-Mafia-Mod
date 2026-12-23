@@ -1,0 +1,394 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "salsa_pomodoro_in_mano",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "0eb970ba-3ad8-47b6-a1a6-f614451cdb64",
+			"name": "vetro",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				5.4,
+				1,
+				5.4
+			],
+			"to": [
+				10.6,
+				9,
+				10.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						5.2,
+						8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						12,
+						0,
+						17.2,
+						8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						6,
+						0,
+						11.2,
+						8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						18,
+						0,
+						23.2,
+						8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						24,
+						0,
+						29.2,
+						5.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						30,
+						0,
+						35.2,
+						5.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "f9eaa7c3-84b9-4259-a7d2-69d62cab12b6",
+			"name": "spalla",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				6,
+				9,
+				6
+			],
+			"to": [
+				10,
+				10.4,
+				10
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						8,
+						4,
+						9.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						8,
+						8,
+						12,
+						9.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						4,
+						8,
+						8,
+						9.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						12,
+						8,
+						16,
+						9.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						10,
+						4,
+						14
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						4,
+						10,
+						8,
+						14
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "b68bd604-18f6-445d-947c-b1a795d5294e",
+			"name": "collo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				6.8,
+				10.4,
+				6.8
+			],
+			"to": [
+				9.2,
+				13.4,
+				9.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						10,
+						10.4,
+						13
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						14,
+						10,
+						16.4,
+						13
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						11,
+						10,
+						13.4,
+						13
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						17,
+						10,
+						19.4,
+						13
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						20,
+						10,
+						22.4,
+						12.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						23,
+						10,
+						25.4,
+						12.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "800cde89-2f71-4ed8-8d91-8d5a78ac7426",
+			"name": "tappo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				6.5,
+				13.4,
+				6.5
+			],
+			"to": [
+				9.5,
+				14.4,
+				9.5
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						16,
+						8,
+						19,
+						9
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						22,
+						8,
+						25,
+						9
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						19,
+						8,
+						22,
+						9
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						25,
+						8,
+						28,
+						9
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						26,
+						10,
+						29,
+						13
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						29,
+						10,
+						32,
+						13
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"0eb970ba-3ad8-47b6-a1a6-f614451cdb64",
+		"f9eaa7c3-84b9-4259-a7d2-69d62cab12b6",
+		"b68bd604-18f6-445d-947c-b1a795d5294e",
+		"800cde89-2f71-4ed8-8d91-8d5a78ac7426"
+	],
+	"textures": [
+		{
+			"uuid": "c943f553-7cdd-4490-bda4-a7a728b88f21",
+			"name": "salsa_pomodoro_in_mano.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADoUlEQVR4nO2WTascRRSG36r+mDu5ahaBIEpAJEQwkQRcmY3bbMWNycZfEQVx6UrwL7iKv8KNLlxG0UUIuAi4kYQYEsU7c/t2V4XnnO5EEMRAmJvFeYahZ6qrq8/He05VenD5bL2zOdJRrZqq1GdpKNKkqqFU5ZQEtVZd3F/pr6no1mZQm5Jq9XmrnHRYqk7krLH6M0el6vyJXn9ORUOt2stZh6XYc+f3V/r694fKSfZcso/01v5K7//8m79wR2ScKKpmeDc73z4xTPZtJa1woFb1OZnDfUoiNtxvlJSVbI3i4bJ5OM79deYuo7Ix1iYQXIF1miRNGLNjMln44tppfXn1tGWcYLgT7jRGYTQfHMFo5vmYB4BnAKfGWUnc5f+WoNSqg1IsSOs5gBZwgiipswAkm7/zAEjS9Rt31XRZX338qlYpWTYW55Auho7VJ2MkxvK74YvcK/PceILEs1vKZ16DIPCb8logyMxbSmxbijZlCf3uaKlbjP7sxl2hSGSea7J6pi+YoylpKMX+EwACgrFIHyeapWSSrDRYh0CSZXuJkvUKlMEajLJGnccIE/Hbff6ljMRxGjswbm+WKONlHsPZxTjkTLaAZ3gSZwCnGbMesjhv0n76Qu8dc2NdSojekpKpbde0ZNc6t7wGl6yWufmlTEdHvmSRru8wf2ls9AAaKLK3e8lLgbXfuXnnOBL7v8k0MzJIpm0rlF+XLHpgXOKjdW+vW1SC02Rt/IeMiYrL+ngk/aykP947W28fDPMWSMf2rJLpc+vOFHF7M9hkMrw0Mpy+sO51/9MzGo6KnQnGsaqUqqlIJ19ukZcOB/ThZ4O+y7rwwXcvVFzadUPtuZyneS9e6tIbmUucwLBdmeQZm/vGxQ+/f6EcelbSrXffqNbla9W5da9v7j0yB5Hz66tOb752SpupPOn0lMGqSXqpafzgkmRjfc4WqFdaOoe0nYp+evS3lQM95tLnZ0wlqOCHHx+o6/xw9NEnN481gBnn6eoY11nD8+6PeWTYj7bSuvFjLnO4dzAVKxO0g/OUz+HkJ8qy7CDzWYAOz2J7fWNr4TxH6y3HzmMmm+Tnw49f2Qk827ZXV9/KcNAcoVRq1X7rzYDzPcM4Zs8mqc1LWdEY5y2yb8xp3sF1nKqa3e96/6L1M3mxzI7lqdQB+97+9pfnI9Ervz6XZYIgCIIgCIIgCIIgCIIgCIIgCIIgCIIgCIIgCIIgCIIgCIIgCIJA/8ljNvXYqdnJr6cAAAAASUVORK5CYII=",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/salsa_pomodoro_in_mano.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

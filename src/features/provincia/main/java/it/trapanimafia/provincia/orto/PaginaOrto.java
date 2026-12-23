@@ -20,6 +20,10 @@ public final class PaginaOrto {
 		return Component.translatable(K + key, args);
 	}
 
+	static Component giorni(long n) {
+		return n == 1 ? t("giorno_uno") : Component.translatable(K + "giorni", n);
+	}
+
 	public static Component nome(String id) {
 		return t("ortaggio." + id);
 	}
@@ -45,7 +49,7 @@ public final class PaginaOrto {
 			stagione(w, month);
 			return w.pagina("orto");
 		}
-		w.dato(t("scade"), t("giorni", o.fino - day));
+		w.dato(t("scade"), giorni(o.fino - day));
 		w.dato(t("cisterna"), Component.literal(o.cisterna * 100 / Orto.CISTERNA + "%"));
 		if (o.cisterna < 25) {
 			w.avviso(t("cisterna_bassa"));
@@ -69,7 +73,7 @@ public final class PaginaOrto {
 			if (n[1] > 0) {
 				w.buono(t("maturi", nome(id), n[1], n[0]));
 			} else {
-				w.testo(t("crescono", nome(id), n[0], t("giorni", Math.max(1, n[2]))));
+				w.testo(t("crescono", nome(id), n[0], giorni(Math.max(1, n[2]))));
 			}
 		});
 		if (dry > 0) {
@@ -100,6 +104,7 @@ public final class PaginaOrto {
 			w.tasto(t("tasto.terriccio"), "orto:terriccio");
 		}
 		w.piccolo(o.scarti > 0 ? t("composto_si_fa", o.scarti, Orto.COMPOSTO) : t("composto"));
+		w.tasto(t("tasto.dispensa"), "orto:dispensa");
 		if (o.fino - day <= 7) {
 			w.tasto(t("tasto.rinnova", Money.format(Orto.CANONE)), "orto:rinnova");
 		}
@@ -114,7 +119,7 @@ public final class PaginaOrto {
 		}
 		w.piccolo(t("questo_mese"));
 		for (Ortaggio o : now) {
-			w.testo(t("calendario", nome(o.id()), t("giorni", o.giorni()), t(o.acqua() >= 28 ? "beve.molto" : o.acqua() >= 14 ? "beve.giusto" : "beve.poco")));
+			w.testo(t("calendario", nome(o.id()), giorni(o.giorni()), t(o.acqua() >= 28 ? "beve.molto" : o.acqua() >= 14 ? "beve.giusto" : "beve.poco")));
 		}
 	}
 }

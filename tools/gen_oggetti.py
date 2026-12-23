@@ -1220,6 +1220,60 @@ def into_the_mod(name, held):
     return os.path.join(assets, "textures", "item", name + "_in_mano.png")
 
 
+def jar(name, seed, inside, bits=None):
+    """A jar with a checked cloth tied over the lid, a label written by hand."""
+    t = Thing(name, seed, 64)
+
+    def glass(side, i, j, w, h):
+        if side == "front" and 1 < i < w - 2 and h // 2 - 1 <= j <= h // 2 + 1:
+            return hexc("#8A6A50") if j == h // 2 and i % 2 else hexc("#F2ECD6")
+        if bits and (i * 5 + j * 3) % 7 == 0:
+            return shade(hexc(bits), SIDES.get(side, 1.0))
+        return shade(hexc(inside), SIDES.get(side, 1.0) * (1.2 if i == 0 else 1.0))
+    cloth = lambda side, i, j, w, h: shade(hexc("#C8463C") if (i // 2 + j // 2) % 2 else hexc("#F4EFE2"), SIDES.get(side, 1.0))  # noqa: E731
+    t.box("vetro", (4.6, 1.4, 4.6), (6.8, 8, 6.8), glass)
+    t.box("collo", (5.2, 9.4, 5.2), (5.6, 1, 5.6), plain("#D8D2C0"))
+    t.box("stoffa", (4.4, 10.4, 4.4), (7.2, 1, 7.2), cloth)
+    t.box("spago", (4.9, 9.7, 4.9), (6.2, 0.6, 6.2), plain("#B08A54"))
+    return t
+
+
+@thing("dritto")
+def strattu():
+    return jar("strattu", 3612, "#7A1C14")
+
+
+@thing("dritto")
+def melanzane_sottolio():
+    return jar("melanzane_sottolio", 3614, "#D2B24A", "#6A3E78")
+
+
+@thing("dritto")
+def salsa_pomodoro():
+    """A bottle of the summer's sauce, with a leaf of basil against the glass."""
+    t = Thing("salsa_pomodoro", 3611, 64)
+
+    def glass(side, i, j, w, h):
+        if side == "front" and (i, j) in ((1, 2), (2, 2), (2, 3), (3, 3)):
+            return hexc("#4F8A34")
+        return shade(hexc("#C8301E"), SIDES.get(side, 1.0) * (1.22 if i == 0 else 1.0))
+    t.box("vetro", (5.4, 1, 5.4), (5.2, 8, 5.2), glass)
+    t.box("spalla", (6, 9, 6), (4, 1.4, 4), glass)
+    t.box("collo", (6.8, 10.4, 6.8), (2.4, 3, 2.4), plain("#D8462E"))
+    t.box("tappo", (6.5, 13.4, 6.5), (3, 1, 3), plain("#CEAA3E"))
+    return t
+
+
+@thing("piatto")
+def pomodori_secchi():
+    """Halves of tomato, dark, white with salt."""
+    t = Thing("pomodori_secchi", 3613, 64)
+    skin = lambda side, i, j, w, h: shade(hexc("#EFE6DA") if side == "up" and (i * 3 + j * 5) % 11 == 0 else hexc("#D88A54") if side == "up" and 0 < i < w - 1 and 0 < j < h - 1 and (i + j) % 2 else hexc("#A3281C"), SIDES.get(side, 1.0))  # noqa: E731
+    for k, (x, y, z, a) in enumerate(((3, 4, 4, 12), (8.4, 4, 3.8, -18), (5.6, 4.9, 6.6, 30), (3, 4, 9.4, -10), (9, 4, 9, 22), (6.4, 5.8, 8.4, -30))):
+        t.box("mezzo_%d" % k, (x, y, z), (4, 1, 3), skin, turn=(0, a, 0, (x + 2, y, z + 1.5)))
+    return t
+
+
 @thing("appeso")
 def annaffiatoio():
     """A tin watering can, green, with its long spout and the rose."""

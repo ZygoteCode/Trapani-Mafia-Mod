@@ -78,6 +78,7 @@ public final class Orti implements DialogueOptions.Provider {
 		Usi.on(Orti::cartello, "cartello_orto");
 		Usi.on(Orti::cisterna, "cisterna_orto");
 		Usi.on(Orti::compostiera, "compostiera");
+		Dispensa.register();
 		Pagine.register("orto", new Pagine.Libro() {
 			@Override
 			public Pagina pagina(ServerPlayer p, String about) {
@@ -109,15 +110,25 @@ public final class Orti implements DialogueOptions.Provider {
 		});
 	}
 
-	private static long giorno(ServerPlayer p) {
+	/** The plot of a name, or null when nobody has it. */
+	static Orto di(String key) {
+		return key == null ? null : ORTI.get(key);
+	}
+
+	/** The plot a player has, or null. */
+	static Orto del(ServerPlayer p) {
+		return ORTI.values().stream().filter(o -> mio(o, p)).findFirst().orElse(null);
+	}
+
+	static long giorno(ServerPlayer p) {
 		return CityCalendar.day(p.level().getServer().overworld().getOverworldClockTime());
 	}
 
-	private static boolean mio(Orto o, ServerPlayer p) {
+	static boolean mio(Orto o, ServerPlayer p) {
 		return o.chi.equals(p.getUUID().toString());
 	}
 
-	private static void salva(MinecraftServer server) {
+	static void salva(MinecraftServer server) {
 		Map<String, String> all = new HashMap<>();
 		ORTI.forEach((k, o) -> all.put(k, GSON.toJson(o)));
 		DATI.salva(server, Map.copyOf(all));
@@ -172,7 +183,7 @@ public final class Orti implements DialogueOptions.Provider {
 				if (o != null) {
 					o.fino(day, pressione(c.id()));
 				}
-				out.add(Lotti.lotto(c.id(), k, at, celle(c.id(), k, o, day)));
+				out.add(Lotti.lotto(c.id(), k, at, celle(c.id(), k, o, day), o == null ? "" : o.pezzoTavola(), o != null));
 			}
 		}
 		return out;
@@ -190,7 +201,7 @@ public final class Orti implements DialogueOptions.Provider {
 	}
 
 	/** Which plot a block is of: "town/plot", or null; {@code first} gets where its sign is. */
-	private static String dove(BlockPos pos, BlockPos[] first) {
+	static String dove(BlockPos pos, BlockPos[] first) {
 		Comuni.Profilo c = Comuni.at(pos.getX(), pos.getZ());
 		List<int[]> plots = c == null ? null : Lotti.di(c);
 		for (int k = 0; plots != null && k < plots.size(); k++) {
@@ -251,7 +262,7 @@ public final class Orti implements DialogueOptions.Provider {
 			semina(p, city, pos, o, k, key, day);
 		} else {
 			Ortaggio what = Ortaggio.di(c.che);
-			p.sendOverlayMessage(Component.translatable(K + "msg.stato", PaginaOrto.nome(c.che), Math.max(1, (int) Math.ceil(what.giorni() - c.fatto)), Component.translatable(K + (c.acqua < what.acqua() ? "msg.asciutta" : "msg.bagnata")), c.salute));
+			p.sendOverlayMessage(Component.translatable(K + "msg.stato", PaginaOrto.nome(c.che), PaginaOrto.giorni(Math.max(1, (int) Math.ceil(what.giorni() - c.fatto))), Component.translatable(K + (c.acqua < what.acqua() ? "msg.asciutta" : "msg.bagnata")), c.salute));
 		}
 		salva(server);
 		return true;
@@ -269,7 +280,7 @@ public final class Orti implements DialogueOptions.Provider {
 		}
 		o.semina(k, what, month);
 		city.playSound(null, pos, SoundEvents.CROP_PLANTED.value(), SoundSource.PLAYERS, 1, 1);
-		p.sendOverlayMessage(Component.translatable(K + "msg.seminato", PaginaOrto.nome(what.id()), Component.translatable(K + "giorni", what.giorni())));
+		p.sendOverlayMessage(Component.translatable(K + "msg.seminato", PaginaOrto.nome(what.id()), PaginaOrto.giorni(what.giorni())));
 		cambia(city, pos, o.celle.get(k));
 	}
 
@@ -389,6 +400,10 @@ public final class Orti implements DialogueOptions.Provider {
 					n += o.concima(k) ? 1 : 0;
 				}
 				p.sendOverlayMessage(Component.translatable(K + "msg.terriccio", n));
+			}
+			case "dispensa" -> {
+				Pagine.apri(p, "dispensa:" + key);
+				return;
 			}
 			case "rinnova" -> {
 				if (o.fino - day <= 7 && EconomyService.pay(p, Orto.CANONE, "trapani_mafia.ledger.orto", Comuni.of(at[0]).nome())) {
