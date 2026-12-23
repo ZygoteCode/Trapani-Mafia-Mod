@@ -1,0 +1,200 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/commercio/distributore_automatico.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/distributore_automatico",
+    "particle": "trapani_mafia:block/arredi/distributore_automatico"
+  },
+  "elements": [
+    {
+      "name": "corpo",
+      "from": [
+        0.6,
+        0.6,
+        3.0
+      ],
+      "to": [
+        15.4,
+        31.0,
+        15.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            0,
+            10,
+            10
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6,
+            0,
+            10,
+            10
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            6,
+            0,
+            10,
+            10
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6,
+            0,
+            10,
+            10
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6,
+            0,
+            10,
+            10
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            6,
+            0,
+            10,
+            10
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "base",
+      "from": [
+        1.4,
+        0.0,
+        4.0
+      ],
+      "to": [
+        14.6,
+        0.6,
+        15.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            4,
+            14,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            10,
+            4,
+            14,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            10,
+            4,
+            14,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            10,
+            4,
+            14,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "sportello",
+      "from": [
+        3.0,
+        2.4,
+        2.6
+      ],
+      "to": [
+        12.6,
+        6.6,
+        3.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            4,
+            14,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            10,
+            4,
+            14,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            10,
+            4,
+            14,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            10,
+            4,
+            14,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            10,
+            4,
+            14,
+            8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            10,
+            4,
+            14,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

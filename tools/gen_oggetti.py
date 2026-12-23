@@ -714,6 +714,46 @@ def marca_da_bollo():
 
 
 @thing("dritto")
+def mazzo_fiori():
+    """A bunch of flowers in its cone of paper."""
+    t = Thing("mazzo_fiori", 3181, 64)
+    paper = mottled("#EEE3CA", "#E2D3B2", often=14)
+    for k, (r, y, h) in enumerate(((1.2, 1, 3), (2.2, 4, 3), (3.2, 7, 2.6))):
+        t.box("carta_%d" % k, (8 - r, y, 8 - r), (2 * r, h, 2 * r), paper)
+    t.box("nastro", (6.4, 4.2, 6.4), (3.2, 0.9, 3.2), plain("#C43E4A"), swell=0.7)
+    t.box("foglie", (4.6, 9.2, 4.6), (6.8, 1.4, 6.8), mottled("#5C9250", "#76AC62", often=40))
+    for k, (x, y, z, c) in enumerate(((5, 10.4, 6, "#E24A5C"), (9.6, 10.8, 5.4, "#F6CE5C"), (7.4, 11.6, 8.4, "#EFEFE6"), (10, 10.2, 9.2, "#E278A8"), (5, 10.8, 9.6, "#F0964A"))):
+        t.box("fiore_%d" % k, (x - 1.2, y, z - 1.2), (2.4, 1.6, 2.4), plain(c))
+        t.box("cuore_%d" % k, (x - 0.5, y + 1.6, z - 0.5), (1, 0.4, 1), plain("#F7E27A" if c != "#F6CE5C" else "#8A5A2E"))
+    return t
+
+
+@thing("dritto")
+def profumo():
+    """A small bottle of perfume."""
+    t = Thing("profumo", 3182, 64)
+    glass = lambda side, i, j, w, h: shade(hexc("#F2DADD") if i == 1 or j == 0 else hexc("#FAF4EC") if side == "front" and 2 <= i <= w - 3 and 2 <= j <= h - 3 else hexc("#E2A8B0"), SIDES.get(side, 1.0))  # noqa: E731
+    t.box("boccetta", (5, 3, 6.4), (6, 6, 3.2), glass)
+    t.box("collo", (7.2, 9, 7.2), (1.6, 0.8, 1.6), plain("#96763C"))
+    t.box("tappo", (6.6, 9.8, 6.6), (2.8, 2.2, 2.8), banded("#E2BE6A", "#D4B05C", "#B08E44"))
+    return t
+
+
+@thing("dritto")
+def copia_chiavi():
+    """A key just cut, with its tag."""
+    t = Thing("copia_chiavi", 3183, 64)
+    steel = lambda side, i, j, w, h: shade(hexc("#DEE4E8") if j == 0 else hexc("#B2BAC0"), SIDES.get(side, 1.0))  # noqa: E731
+    t.box("testa", (6, 9, 7.6), (4, 4, 0.8), steel)
+    t.box("gambo", (7.4, 3, 7.7), (1.2, 6, 0.6), steel)
+    for k, (y, w) in enumerate(((3.4, 1.4), (4.8, 0.9), (6, 1.3))):
+        t.box("dente_%d" % k, (8.6, y, 7.7), (w, 0.8, 0.6), steel)
+    t.box("anello", (7.4, 13, 7.8), (1.2, 1.4, 0.4), plain("#C49E54"))
+    t.box("cartellino", (3.4, 9.6, 7.3), (2.6, 3.6, 0.3), plain("#EEE2BE"))
+    return t
+
+
+@thing("dritto")
 def olio_nuovo():
     """A tin of the new oil, a branch of olive on the label."""
     t = Thing("olio_nuovo", 3161, 64)

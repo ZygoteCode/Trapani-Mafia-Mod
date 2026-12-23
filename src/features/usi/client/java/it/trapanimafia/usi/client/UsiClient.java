@@ -66,6 +66,7 @@ public final class UsiClient implements ClientModInitializer {
 			}
 		});
 		ClientPlayNetworking.registerGlobalReceiver(Ricettario.TYPE, (view, context) -> show(context.client(), () -> new RicettarioScreen(view)));
+		ClientPlayNetworking.registerGlobalReceiver(it.trapanimafia.usi.Distributore.TYPE, (view, context) -> show(context.client(), () -> new DistributoreScreen(view)));
 		ClientPlayNetworking.registerGlobalReceiver(it.trapanimafia.usi.Prova.TYPE, (view, context) -> {
 			if (context.client().gui.screen() instanceof CamerinoScreen open) {
 				open.aggiorna(view);

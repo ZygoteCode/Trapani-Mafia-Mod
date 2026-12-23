@@ -1,0 +1,281 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/commercio/distributore_automatico.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/distributore_automatico",
+    "particle": "trapani_mafia:block/arredi/distributore_automatico"
+  },
+  "elements": [
+    {
+      "name": "vetrina",
+      "from": [
+        1.6,
+        -7.6,
+        2.5
+      ],
+      "to": [
+        10.8,
+        13.6,
+        3.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            6,
+            10
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            10,
+            4,
+            14,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            10,
+            4,
+            14,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            10,
+            4,
+            14,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            10,
+            4,
+            14,
+            8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            10,
+            4,
+            14,
+            8
+          ],
+          "texture": "#0"
+        }
+      },
+      "light_emission": 11
+    },
+    {
+      "name": "pannello",
+      "from": [
+        11.4,
+        -1.0,
+        2.6
+      ],
+      "to": [
+        14.6,
+        6.0,
+        3.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            0,
+            14,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            10,
+            4,
+            14,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            10,
+            4,
+            14,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            10,
+            4,
+            14,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            10,
+            4,
+            14,
+            8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            10,
+            4,
+            14,
+            8
+          ],
+          "texture": "#0"
+        }
+      },
+      "light_emission": 6
+    },
+    {
+      "name": "fessura",
+      "from": [
+        12.2,
+        7.4,
+        2.7
+      ],
+      "to": [
+        13.8,
+        8.0,
+        3.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            4,
+            14,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            10,
+            4,
+            14,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            10,
+            4,
+            14,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            10,
+            4,
+            14,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            10,
+            4,
+            14,
+            8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            10,
+            4,
+            14,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "insegna",
+      "from": [
+        1.6,
+        13.9,
+        2.7
+      ],
+      "to": [
+        14.4,
+        14.7,
+        3.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            6,
+            10
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            6,
+            10
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            6,
+            10
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            6,
+            10
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            6,
+            10
+          ],
+          "texture": "#0"
+        }
+      },
+      "light_emission": 13
+    }
+  ]
+}

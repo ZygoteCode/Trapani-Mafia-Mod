@@ -67,6 +67,7 @@ public final class EconomyFeature implements ModInitializer {
 		it.trapanimafia.phone.NewsDesk.addSpecial(day -> it.trapanimafia.core.CityCalendar.cycleDay(day) == 13 ? "trapani_mafia.news.special.scursunera" : null);
 		it.trapanimafia.economy.shop.Merci.register();
 		it.trapanimafia.economy.shop.Vestiti.register();
+		Regali.register();
 		DialogueOptions.register(OPTIONS);
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> EconomyService.wallet(handler.player));
 		Vendita.register();

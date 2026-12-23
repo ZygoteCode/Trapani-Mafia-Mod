@@ -104,6 +104,7 @@
 | `VestitiTest` | ogni capo è in vendita e ha le sue immagini, i saldi durano quanto devono, che cosa sta bene in quale giorno |
 | `TrattareTest` | trattare: mai sotto il costo, meglio chiedere una volta con garbo; il quaderno non aggiunge mai un centesimo |
 | `GestioneTest` | gestire una bottega: non decidere nulla rende come prima, nessuna combinazione fa una fortuna, le stagioni in media fanno uno |
+| `RegaliTest` | ognuno ha un regalo che adora, il terzo della settimana vale poco |
 | `VendesiTest` | i cartelli delle case in vendita: accanto alla porta, altri la settimana dopo |
 | `ManovraTest` | davanti a una strada chiusa o a un ostacolo: nessuno resta fermo per sempre, nessuno investe chi ha dietro |
 | `VilleggiantiTest` | chi viene nei paesi: quanti ad agosto e a febbraio, chi è al mare a mezzogiorno, sempre gli stessi |

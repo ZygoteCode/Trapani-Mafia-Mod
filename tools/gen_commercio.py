@@ -18,7 +18,7 @@ from gen_paese import BOLD, HAND, MARKER, NARROW, SIDES, board, middle, scribble
 from gen_rifatti import shade, smooth
 
 LAVAGNE = ("aperto", "offerta", "ferie", "lutto", "riposo", "turno")
-draft.SIZES.update({**{"lavagna_bottega_" + k: 64 for k in LAVAGNE}, "camerino": 64, "specchio_lungo": 64, "manifesto_saldi": 64})
+draft.SIZES.update({**{"lavagna_bottega_" + k: 64 for k in LAVAGNE}, "camerino": 64, "specchio_lungo": 64, "manifesto_saldi": 64, "distributore_automatico": 64})
 CHALK, YELLOW, PINK = "#F2F0E8", "#F1D25A", "#F0A6B4"
 
 
@@ -157,10 +157,53 @@ def fitting_room():
     p.write()
 
 
+def machine():
+    """The machine that sells at three in the morning: the glass with the rows of packets, the panel with the keys, the flap below. The packets are of nobody."""
+    s = Sheet(64, 64, 8330)
+    import random
+    rng = random.Random(5)
+    for y in range(40):  # the glass front, five shelves of packets, lit from inside
+        for x in range(24):
+            k = 1.1 - 0.005 * y
+            s.px(x, y, shade(hexc("#1C2A33"), k))
+    colours = ("#D8443C", "#F1B82E", "#3F8AC2", "#58A65C", "#E27FA6", "#F2EEE2", "#8A5AA8", "#E0782E")
+    for row in range(5):
+        for col in range(5):
+            c = colours[rng.randrange(len(colours))]
+            for y in range(5):
+                for x in range(4):
+                    s.px(2 + col * 4 + (x if x < 3 else 0), 2 + row * 8 + y, shade(hexc(c), 1.2 - 0.09 * y + (0.15 if x == 0 else 0)))
+        for x in range(24):
+            s.px(x, 7 + row * 8, hexc("#AEB9C0")), s.px(x, 8 + row * 8, hexc("#5F6A72"))
+    smooth(s, 24, 0, 40, 40, "#B7322C", 1.14, 0.86)
+    smooth(s, 40, 0, 56, 16, "#2A2F35")
+    for k in range(9):
+        x, y = 42 + k % 3 * 4, 3 + k // 3 * 4
+        for dy in range(2):
+            for dx in range(3):
+                s.px(x + dx, y + dy, shade(hexc("#D9DEE2"), 1 - 0.2 * dy))
+    for x in range(41, 55):
+        s.px(x, 0, hexc("#7DE08A" if x % 3 else "#3FA65C"))
+    smooth(s, 40, 16, 56, 32, "#15191D")
+    s.save("distributore_automatico")
+    t = "distributore_automatico"
+    p = Piece(t, t)
+    red, dark, glass, keys = R(t, 24, 0, 40, 40), R(t, 40, 16, 56, 32), R(t, 0, 0, 24, 40), R(t, 40, 0, 56, 16)
+    p.box("corpo", (0.6, 0.6, 3), (15.4, 31, 15.6), red, ALL)
+    p.box("base", (1.4, 0, 4), (14.6, 0.6, 15), dark, SIDES)
+    p.box("vetrina", (1.6, 8.4, 2.5), (10.8, 29.6, 3), dark, SIDES + " up down", {"north": glass})
+    p.box("pannello", (11.4, 15, 2.6), (14.6, 22, 3), dark, SIDES + " up down", {"north": keys})
+    p.box("fessura", (12.2, 23.4, 2.7), (13.8, 24, 3), dark, SIDES + " up down")
+    p.box("sportello", (3, 2.4, 2.6), (12.6, 6.6, 3), dark, SIDES + " up down")
+    p.box("insegna", (1.6, 29.9, 2.7), (14.4, 30.7, 3), glass, SIDES + " up")
+    p.write()
+
+
 if __name__ == "__main__":
     draft.OUT = os.path.join(PACK, "models", "block", "commercio")
     shutil.rmtree(draft.OUT, ignore_errors=True)
     blackboards()
     sales()
     fitting_room()
+    machine()
     print("drafts in", draft.OUT, len(os.listdir(draft.OUT)))

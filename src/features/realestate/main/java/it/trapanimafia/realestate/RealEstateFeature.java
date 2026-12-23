@@ -179,6 +179,24 @@ public final class RealEstateFeature implements ModInitializer {
 			return allowed(sp, hit.getBlockPos().relative(hit.getDirection())) ? InteractionResult.PASS : InteractionResult.FAIL;
 		});
 
+		// a copy of the keys, from the hardware shop, given to somebody (phase 22 [CO-28])
+		net.fabricmc.fabric.api.event.player.UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> {
+			if (!(player instanceof ServerPlayer sp) || !(entity instanceof ServerPlayer guest) || !net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(player.getItemInHand(hand).getItem()).equals(TrapaniIds.id("copia_chiavi"))) {
+				return InteractionResult.PASS;
+			}
+			if (RealEstateService.home(sp.level().getServer(), sp.getUUID()) == null) {
+				sp.sendSystemMessage(Component.translatable("trapani_mafia.home.none").withStyle(ChatFormatting.GRAY));
+				return InteractionResult.FAIL;
+			}
+			boolean done = Ospiti.set(sp.level().getServer(), sp.getUUID(), guest.getUUID(), true);
+			sp.sendSystemMessage(Component.translatable(done ? "trapani_mafia.casa.chiavi.date" : "trapani_mafia.casa.chiavi.gia", guest.getName()));
+			if (done) {
+				player.getItemInHand(hand).shrink(1);
+				guest.sendSystemMessage(Component.translatable("trapani_mafia.casa.chiavi.ricevute", sp.getName()).withStyle(ChatFormatting.GREEN));
+			}
+			return InteractionResult.SUCCESS_SERVER;
+		});
+
 		// the doorbell: who has no keys does not open the doors of a home or shop of another player, they ring
 		UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
 			if (!(player instanceof ServerPlayer sp) || level.dimension() != TrapaniWorld.LEVEL || hand != net.minecraft.world.InteractionHand.MAIN_HAND) {

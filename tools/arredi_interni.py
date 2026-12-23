@@ -507,6 +507,7 @@ PIECES = {
                              "ferie": ("Lavagnetta «Chiuso per ferie»", "On Holiday Blackboard", "Lavagnedda «Chiusu pi ferii»"), "lutto": ("Lavagnetta «Chiuso per lutto»", "Mourning Blackboard", "Lavagnedda «Chiusu pi luttu»"),
                              "riposo": ("Lavagnetta «Oggi riposo»", "Day Off Blackboard", "Lavagnedda «Oi riposu»"), "turno": ("Lavagnetta della farmacia di turno", "Pharmacy on Duty Blackboard", "Lavagnedda dâ farmacia di turnu")}, sound="wood", hard=0.3, soft=True, shape=[3, 0, 3, 13, 14, 12]),
     "manifesto_saldi": dict(names=("Manifesto dei saldi", "Sales Poster", "Manifestu dî saldi"), sound="wool", hard=0.1, soft=True, shape=[1.4, 2, 15.6, 14.6, 12.2, 16]),
+    "distributore_automatico": dict(names=("Distributore automatico", "Vending Machine", "Distribbuturi automàticu"), parts=TALL, sound="metal", hard=2.5, light=7),
     "camerino": dict(names=("Camerino di prova", "Fitting Room", "Cammarinu di prova"), parts=TALL, sound="wood", hard=1.0),
     "specchio_lungo": dict(names=("Specchio da terra", "Standing Mirror", "Specchiu di terra"), parts=TALL, sound="glass", hard=0.6),
     # what hangs and stands about a home (phase 21)

@@ -86,6 +86,9 @@ public final class Lavagnette {
 		List<SetUps.SetUp> out = new ArrayList<>();
 		for (Fronte f : fronts) {
 			Poi shop = f.luogo();
+			if (distributore(shop)) {
+				out.add(f.allestisce(SetUps.FAR + "distributore/" + shop.osmRef(), 3, (at, y) -> new Pieces().add("distributore_automatico", at.x(), y, at.z(), f.verso())));
+			}
 			boolean sales = saldi(day) && (shop.kind() == PoiKind.CLOTHES || shop.kind() == PoiKind.SHOES || shop.kind() == PoiKind.GIFT);
 			if (!with.contains(shop) && !sales) {
 				continue;
@@ -100,6 +103,12 @@ public final class Lavagnette {
 			}));
 		}
 		return out;
+	}
+
+	/** Whether there is a vending machine beside a shop (phase 22 [CO-9]): one tobacconist in two, one laundry or supermarket in three. */
+	static boolean distributore(Poi shop) {
+		int of = shop.kind() == PoiKind.TOBACCO ? 2 : shop.kind() == PoiKind.SUPERMARKET || shop.kind() == PoiKind.LAUNDRY || shop.kind() == PoiKind.NEWSAGENT ? 3 : 0;
+		return of > 0 && Math.floorMod(shop.osmRef() / 7, (long) of) == 0;
 	}
 
 	/** What a shop writes on it; null for a pharmacy that has nothing to say. */

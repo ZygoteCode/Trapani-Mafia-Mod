@@ -20,6 +20,7 @@
 - **Vestiti veri**: giacca di velluto, maglia a righe, camicia con le sarde, gonna a fiori, impermeabile, sandali e altri dieci capi da indossare, provandoli allo specchio del camerino.
 - **I saldi** d'inverno e d'estate, con il prezzo di prima barrato.
 - **Si tratta sul prezzo** ai banchi, e nelle botteghe dove si è di casa si fa segnare sul quaderno.
+- **Distributori automatici** accesi tutta la notte, **regali** da portare a chi si vuole bene, e la **copia delle chiavi** di casa per un amico.
 - **La propria bottega**: si decidono orario, domenica, prezzi e scaffali, si legge il registro, si sta in regola o si rischia la multa. I clienti tornano, oppure no.
 
 ### Corretto

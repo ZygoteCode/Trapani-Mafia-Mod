@@ -49,6 +49,7 @@ FACINGS = {"north": 0, "east": 90, "south": 180, "west": 270}
 # block id -> element name -> light_emission (0..15)
 GLOW = {
     "frigo_bibite": {"corpo": 4},
+    "distributore_automatico": {"vetrina": 11, "insegna": 13, "pannello": 6},
     "pentolone_sagra": {"fiamma_a": 13, "fiamma_b": 13},
     "luminaria_palo": {"luci_%d" % k: 15 for k in range(4)},
     "luminaria_fila": {"lucine": 15},

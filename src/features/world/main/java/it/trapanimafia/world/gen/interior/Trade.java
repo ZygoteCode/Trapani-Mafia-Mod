@@ -56,7 +56,7 @@ public enum Trade {
 	/** Whether one really buys there (the list of the economy, ShopCatalog, which comes after the world): its windows show what is for sale. */
 	public static boolean sells(PoiKind kind) {
 		return switch (kind) {
-			case BAR, CAFE, PUB, PASTRY, ICE_CREAM, BAKERY, RESTAURANT, FAST_FOOD, FISHMONGER, SUPERMARKET, CONVENIENCE, GREENGROCER, CAR_DEALER, BICYCLE, MARKETPLACE, DELI, CLOTHES, SHOES, HARDWARE, GIFT, FLORIST,
+			case BAR, CAFE, PUB, PASTRY, ICE_CREAM, BAKERY, RESTAURANT, FAST_FOOD, FISHMONGER, SUPERMARKET, CONVENIENCE, GREENGROCER, CAR_DEALER, BICYCLE, MARKETPLACE, DELI, CLOTHES, SHOES, HARDWARE, GIFT, FLORIST, BEAUTY,
 				 BOOKS, NEWSAGENT, TOBACCO, BUTCHER, WINE, ELECTRONICS -> true;
 			default -> false;
 		};

@@ -456,7 +456,8 @@ Ogni comune della provincia come luogo da abitare: area generata, stile urbano, 
 
 **Il tempo delle serrande** [CO-1-17]
 ✅ **Ogni bottega il suo orario** [CO-1…CO-8] (v0.11.0: `Bottega`: un quarto d'ora prima o dopo, una su sei fa orario continuato, il giorno di riposo, l'orario d'estate, le ferie di Ferragosto, i lutti e i «torno subito»; serrande, luci, mappa e commercianti seguono lo stesso orario; le farmacie della città fanno i turni per la notte e i festivi; davanti ai negozi le lavagnette dicono se è aperto e perché no, e con un clic si leggono gli orari). La controra, l'alba dei fornai e la domenica c'erano già.
-⏳ Lo sportello di notte del forno, il negozio automatico h24, le edicole che commentano le notizie, più folla la sera nelle vie del commercio [CO-5, CO-9, CO-10, CO-11].
+✅ **Aperto anche di notte** [CO-9] (v0.11.0: i distributori automatici accanto ad alcuni tabaccai e supermercati, illuminati, con la loro schermata: caffè, calia, mandorle, niente farmaci né alcol; ogni tanto un pacchetto si incastra e ne cadono due).
+⏳ Lo sportello di notte del forno, le edicole che commentano le notizie, più folla la sera nelle vie del commercio [CO-5, CO-10, CO-11].
 ⏳ La Marina di notte, il piano acustico con il comitato dei residenti, le gelaterie dopo cena, i locali serali, i lidi d'estate e la discoteca (solo 14+ nelle modalità previste) [CO-12, CO-13, CO-14, CO-15, CO-16, CO-17].
 
 **Vestiti e botteghe di stoffa** [CO-18-26]
@@ -464,7 +465,8 @@ Ogni comune della provincia come luogo da abitare: area generata, stile urbano, 
 ⏳ Guardaroba dei cittadini per stagione, abiti da cerimonia, bambini e intimo; il sarto, la merceria, il calzolaio, il centro commerciale di periferia [CO-20, CO-22…CO-26].
 
 **Le botteghe specializzate** [CO-27-43]
-⏳ Ferramenta, duplicato delle chiavi (solo le proprie), ottico, gioielliere e corallaro, orologiaio, profumeria ed erboristeria senza consigli medici [CO-27, CO-28, CO-29, CO-30, CO-31, CO-32].
+✅ **Chiavi, fiori e profumi** [CO-28, CO-32, CO-38] (v0.11.0: dal ferramenta la copia delle proprie chiavi di casa, da dare a un altro giocatore; dal fiorista il mazzo, in profumeria la boccetta: sono regali, e ognuno ha i suoi gusti). Il ferramenta, il gioielliere e il banco del corallo c'erano già.
+⏳ Ottico, orologiaio, erboristeria, i lavori in casa col materiale del ferramenta [CO-27, CO-29, CO-31].
 ⏳ Cartoleria e rientro a scuola, giocattoli, nautica e pesca, casalinghi, elettronica e riparazione del telefono, fotografo, fiorista, ceramiche e usato con origine dichiarata, barbiere, parrucchiere ed estetista, lavanderia, tappezziere e corniciaio, tabaccheria come sportello senza lotto né scommesse [CO-33, CO-34, CO-35, CO-36, CO-37, CO-38, CO-39, CO-40, CO-41, CO-42, CO-43].
 
 **Clienti, mercato e conto** [CO-44-46]

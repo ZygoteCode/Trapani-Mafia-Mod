@@ -229,6 +229,46 @@ def marca_da_bollo():
     return s
 
 
+def mazzo_fiori():
+    """A bunch of flowers in its cone of paper."""
+    s = Sprite(141)
+    for y in range(8, 15):
+        half = (15 - y) // 2 + 1
+        s.rect(8 - half, y, 7 + half, y, (236, 226, 202) if y % 3 else (222, 208, 178))
+    s.rect(6, 11, 9, 11, (196, 62, 74))
+    for x, y in ((4, 7), (11, 6), (7, 8), (9, 8), (3, 5), (12, 8)):
+        s.px(x, y, (92, 146, 78))
+    for x, y, c in ((5, 5, (226, 74, 92)), (9, 4, (246, 206, 92)), (7, 2, (238, 238, 232)), (11, 3, (226, 120, 168)), (3, 3, (240, 150, 74))):
+        s.rect(x - 1, y, x + 1, y, c); s.rect(x, y - 1, x, y + 1, c); s.px(x, y, (250, 232, 140) if c[2] > 100 else (120, 44, 40))
+    s.outline((62, 48, 36))
+    return s
+
+
+def profumo():
+    """A small bottle of perfume, its stopper and the light through it."""
+    s = Sprite(142)
+    s.rect(6, 2, 9, 4, (212, 176, 92)); s.rect(7, 5, 8, 5, (150, 118, 60))
+    s.rect(3, 6, 12, 13, (226, 168, 176))
+    s.rect(3, 6, 12, 7, (240, 208, 212)); s.rect(4, 8, 5, 12, (244, 214, 218)); s.rect(6, 9, 10, 11, (250, 244, 236)); s.rect(7, 10, 9, 10, (176, 120, 128))
+    s.outline((86, 50, 58))
+    return s
+
+
+def copia_chiavi():
+    """A key just cut, on a ring with a paper tag."""
+    s = Sprite(143)
+    steel, light = (178, 186, 192), (222, 228, 232)
+    for x, y in ((3, 2), (4, 1), (5, 1), (6, 2), (6, 3), (5, 4), (4, 4), (3, 3)):
+        s.px(x, y, (196, 158, 84))
+    s.rect(6, 4, 9, 7, steel); s.px(7, 5, (0, 0, 0, 0)); s.rect(6, 4, 7, 4, light)
+    for k in range(6):
+        s.px(9 + k // 1 if False else 8 + k, 8 + k, steel); s.px(9 + k, 8 + k, light)
+    s.px(11, 13, steel); s.px(9, 11, steel); s.px(13, 14, steel)
+    s.rect(1, 6, 4, 10, (238, 226, 190)); s.rect(2, 8, 3, 8, (120, 100, 80))
+    s.outline((54, 48, 44))
+    return s
+
+
 def pizzino():
     s = Sprite(29)
     s.rect(3, 4, 12, 12, (236, 226, 196))
@@ -1183,7 +1223,7 @@ ITEMS = {
         "muddica": muddica, "pasta_muddica": pasta_muddica, "cuoppu_panelle": cuoppu_panelle, "caldo_freddo": caldo_freddo,
         "marca_da_bollo": marca_da_bollo, "olio_nuovo": olio_nuovo, "melone_giallo": melone_giallo, "capperi": capperi, "arance": arance, "mostarda": mostarda, "mortaio_marmo": mortaio_marmo,
     },
-    "economy": {"pupo": pupo, "strummula": strummula, "coffa": coffa, "pallone": pallone},
+    "economy": {"mazzo_fiori": mazzo_fiori, "profumo": profumo, "copia_chiavi": copia_chiavi, "pupo": pupo, "strummula": strummula, "coffa": coffa, "pallone": pallone},
     "usi": {"corallo_grezzo": corallo_grezzo, "lamina_rame": lamina_rame, "ciondolo_corallo": ciondolo_corallo},
 }
 

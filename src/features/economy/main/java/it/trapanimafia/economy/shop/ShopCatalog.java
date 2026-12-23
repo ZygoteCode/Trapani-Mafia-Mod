@@ -63,7 +63,7 @@ public final class ShopCatalog {
 				new Offer("trapani_mafia:coppola", 3500, 6), new Offer("trapani_mafia:ventaglio", 900, 10)));
 		OFFERS.put(PoiKind.SHOES, List.of(new Offer("trapani_mafia:scarpe_cuoio", 7900, 8), new Offer("trapani_mafia:sandali", 2900, 8), new Offer("trapani_mafia:scarpe_ginnastica", 5900, 8), new Offer("trapani_mafia:stivali_gomma", 2600, 8)));
 		OFFERS.put(PoiKind.HARDWARE, List.of(new Offer("minecraft:bucket", 900, 12), new Offer("minecraft:lantern", 1800, 10), new Offer("minecraft:shears", 1200, 8),
-				new Offer("minecraft:flower_pot", 400, 20), new Offer("minecraft:ladder", 1500, 12),
+				new Offer("minecraft:flower_pot", 400, 20), new Offer("minecraft:ladder", 1500, 12), new Offer("trapani_mafia:copia_chiavi", 450, 20),
 				// the tanks and the autoclave of the water by turns (phase 19 [UL-6]): indicative prices
 				new Offer("trapani_mafia:serbatoio_piccolo", 9000, 3), new Offer("trapani_mafia:serbatoio_medio", 18000, 2), new Offer("trapani_mafia:serbatoio_grande", 32000, 1),
 				new Offer("trapani_mafia:autoclave", 26000, 1)));
@@ -71,7 +71,8 @@ public final class ShopCatalog {
 				new Offer("trapani_mafia:sale_trapani", 350, 24), new Offer("trapani_mafia:ciondolo_corallo", 4800, 6)));
 		// the camera of journalists, investigators and tourists (phase 16)
 		OFFERS.put(PoiKind.ELECTRONICS, List.of(new Offer("trapani_mafia:fotocamera", 12_000, 4)));
-		OFFERS.put(PoiKind.FLORIST, List.of(new Offer("minecraft:rose_bush", 500, 12), new Offer("minecraft:sunflower", 400, 12), new Offer("minecraft:poppy", 150, 30),
+		OFFERS.put(PoiKind.BEAUTY, List.of(new Offer("trapani_mafia:profumo", 3200, 10)));
+		OFFERS.put(PoiKind.FLORIST, List.of(new Offer("trapani_mafia:mazzo_fiori", 1200, 20), new Offer("minecraft:rose_bush", 500, 12), new Offer("minecraft:sunflower", 400, 12), new Offer("minecraft:poppy", 150, 30),
 				new Offer("minecraft:cornflower", 150, 30), new Offer("trapani_mafia:lumino_votivo", 250, 20)));
 		OFFERS.put(PoiKind.BOOKS, List.of(new Offer("minecraft:writable_book", 600, 20), new Offer("minecraft:book", 1400, 20), new Offer("minecraft:writable_book", 700, 12), new Offer("minecraft:paper", 20, 60)));
 		OFFERS.put(PoiKind.NEWSAGENT, List.of(new Offer("trapani_mafia:giornale", 150, 40)));
