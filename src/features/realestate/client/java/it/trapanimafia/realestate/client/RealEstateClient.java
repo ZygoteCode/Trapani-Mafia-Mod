@@ -23,7 +23,7 @@ import java.util.List;
 
 /** Client side of homes and businesses: the "Immobiliare" phone app (and its autotest). */
 public final class RealEstateClient implements ClientModInitializer {
-	static volatile RealEstateFeature.Listing listing = new RealEstateFeature.Listing(List.of(), List.of(), Pagina.VUOTA);
+	static volatile RealEstateFeature.Listing listing = new RealEstateFeature.Listing(List.of(), List.of(), Pagina.VUOTA, "");
 
 	@Override
 	public void onInitializeClient() {
@@ -67,9 +67,8 @@ public final class RealEstateClient implements ClientModInitializer {
 				if (x >= b.x0 && x < b.x1 && y >= b.y0 && y < b.y1) {
 					switch (b.action) {
 						case "indietro" -> scheda = false;
-						case "riapri" -> scheda = true;
 						default -> {
-							scheda = b.action.equals("scheda");
+							scheda = b.action.equals("scheda") || b.action.equals("apri");
 							request(b.action, b.key);
 						}
 					}
@@ -89,9 +88,9 @@ public final class RealEstateClient implements ClientModInitializer {
 				y = button(g, font, x, y, 60, Component.translatable("trapani_mafia.home.app.indietro"), "indietro", "", start);
 				return vista.disegna(g, font, l.scheda(), x, y + 2, w, left, start) - start;
 			}
-			if (!l.scheda().voci().isEmpty()) {
-				y = wrap(g, font, Component.translatable("trapani_mafia.home.app.in_corso", l.scheda().voci().getFirst().testo()), x, y, w, 0xFF8C5A2B);
-				y = button(g, font, x, y, 90, Component.translatable("trapani_mafia.home.app.riapri"), "riapri", "", start) + 4;
+			if (!l.trattativa().isEmpty()) {
+				y = wrap(g, font, Component.translatable("trapani_mafia.home.app.in_corso", l.trattativa()), x, y, w, 0xFF8C5A2B);
+				y = button(g, font, x, y, 90, Component.translatable("trapani_mafia.home.app.riapri"), "apri", "compra", start) + 4;
 			}
 			it.trapanimafia.client.Talianu.text(g, font, Component.translatable("trapani_mafia.home.app.mine").withStyle(ChatFormatting.BOLD), x, y, 0xFF20242B, false);
 			y += 12;
@@ -113,6 +112,9 @@ public final class RealEstateClient implements ClientModInitializer {
 					y += 10;
 					it.trapanimafia.client.Talianu.text(g, font, Component.translatable("trapani_mafia.home.app.income", Money.format(e.dailyCents())), x, y, 0xFF2E9E5B, false);
 					y += 10;
+				}
+				if (List.of("affitto", "proprieta", "mutuo").contains(e.kind())) {
+					y = button(g, font, x, y, w, Component.translatable("trapani_mafia.home.app.gestisci"), "apri", "casa:" + e.key(), start);
 				}
 				g.fill(x, y + 2, x + w, y + 3, 0xFFDDD6C8);
 				y += 6;

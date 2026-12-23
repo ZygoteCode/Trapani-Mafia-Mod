@@ -709,6 +709,7 @@ def marca_da_bollo():
     colour = {"g": hexc("#D6E8CE"), "t": hexc("#5C8A6C"), "b": hexc("#3A4A3E"), "l": hexc("#8EB096")}
     t.box("carta", (2.6, 3.4, 7.9), (10.8, 9.8, 0.3), plain("#F4F1E6"))
     t.box("marca", (3, 4, 7.5), (10, 9, 0.4), lambda side, i, j, w, h: colour.get(face[min(j, 8)][min(i, 9)]) if side == "front" else hexc("#D6E8CE") if side != "back" else None)
+    t.box("piega", (12.2, 3.6, 7.2), (1.2, 3, 0.7), plain("#E2DCC8"))  # a corner of the paper has come up
     return t
 
 

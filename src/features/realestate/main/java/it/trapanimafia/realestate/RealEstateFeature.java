@@ -46,7 +46,7 @@ public final class RealEstateFeature implements ModInitializer {
 	public static final AttachmentType<PropertyRegistry> PROPERTIES = AttachmentRegistry.create(TrapaniIds.id("properties"),
 			b -> b.persistent(PropertyRegistry.CODEC));
 
-	/** Client -> server: refresh the app, or act on a home ("affitta", "scheda", "pagina", "lascia"). */
+	/** Client -> server: refresh the app, or act on a home ("affitta", "scheda", "apri", "pagina", "lascia"). */
 	public record Action(String action, String key) implements CustomPacketPayload {
 		public static final Type<Action> TYPE = new Type<>(TrapaniIds.id("home_action"));
 		public static final StreamCodec<RegistryFriendlyByteBuf, Action> CODEC = StreamCodec.of(
@@ -67,7 +67,7 @@ public final class RealEstateFeature implements ModInitializer {
 	}
 
 	/** Server -> client: what the app shows. */
-	public record Listing(List<Entry> mine, List<Entry> offers, it.trapanimafia.realestate.compra.Pagina scheda) implements CustomPacketPayload {
+	public record Listing(List<Entry> mine, List<Entry> offers, it.trapanimafia.realestate.compra.Pagina scheda, String trattativa) implements CustomPacketPayload {
 		public static final Type<Listing> TYPE = new Type<>(TrapaniIds.id("home_listing"));
 		public static final StreamCodec<RegistryFriendlyByteBuf, Listing> CODEC = StreamCodec.of(Listing::write, Listing::read);
 
@@ -96,10 +96,11 @@ public final class RealEstateFeature implements ModInitializer {
 			writeList(buf, l.mine);
 			writeList(buf, l.offers);
 			it.trapanimafia.realestate.compra.Pagina.CODEC.encode(buf, l.scheda);
+			buf.writeUtf(l.trattativa, 128);
 		}
 
 		private static Listing read(RegistryFriendlyByteBuf buf) {
-			return new Listing(readList(buf), readList(buf), it.trapanimafia.realestate.compra.Pagina.CODEC.decode(buf));
+			return new Listing(readList(buf), readList(buf), it.trapanimafia.realestate.compra.Pagina.CODEC.decode(buf), buf.readUtf(128));
 		}
 
 		@Override
@@ -125,12 +126,12 @@ public final class RealEstateFeature implements ModInitializer {
 			ServerPlayer p = context.player();
 			switch (payload.action()) {
 				case "affitta" -> RealEstateService.take(p, payload.key());
-				case "scheda" -> it.trapanimafia.realestate.compra.Acquisti.scheda(p, payload.key());
-				case "pagina" -> {
-					if (payload.key().startsWith("compra:")) {
-						it.trapanimafia.realestate.compra.Acquisti.tasto(p, payload.key().substring(7));
-					}
+				case "scheda" -> {
+					it.trapanimafia.realestate.compra.Acquisti.scheda(p, payload.key());
+					Pagine.apri(p, "compra");
 				}
+				case "apri" -> Pagine.apri(p, payload.key());
+				case "pagina" -> Pagine.tasto(p, payload.key());
 				case "lascia" -> RealEstateService.leave(p, payload.key());
 				default -> {
 				}
@@ -153,7 +154,10 @@ public final class RealEstateFeature implements ModInitializer {
 		CityGuard.register();
 		Dipendenti.register();
 		CasaPiena.register();
+		Pagine.register();
+		InServizio.register();
 		it.trapanimafia.realestate.compra.Acquisti.register();
+		it.trapanimafia.realestate.abitare.Abitare.register();
 		// lots owned by a player are protected from everybody else
 		PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, blockEntity) -> {
 			if (!(player instanceof ServerPlayer sp) || level.dimension() != TrapaniWorld.LEVEL) {
@@ -243,6 +247,6 @@ public final class RealEstateFeature implements ModInitializer {
 			offers.add(new Entry(o.key(), o.historic() ? "storico" : "", o.label(), o.areaM2(), o.rentCents(), it.trapanimafia.realestate.compra.Immobile.di(o.key(), o.areaM2(), o.priceCents(), o.levels(), o.historic(),
 					it.trapanimafia.core.CityCalendar.day(p.level().getServer().overworld().getOverworldClockTime())).prezzo()));
 		}
-		ServerPlayNetworking.send(p, new Listing(List.copyOf(mine), List.copyOf(offers), it.trapanimafia.realestate.compra.Acquisti.pagina(p)));
+		ServerPlayNetworking.send(p, new Listing(List.copyOf(mine), List.copyOf(offers), Pagine.di(p), it.trapanimafia.realestate.compra.Acquisti.trattativa(p)));
 	}
 }

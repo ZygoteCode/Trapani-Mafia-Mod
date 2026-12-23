@@ -25,7 +25,7 @@ class VendesiTest {
 				assertTrue(doors.add(f.id()));
 				assertEquals(1, Math.abs(f.dx()) + Math.abs(f.dz()));
 				var board = Vendesi.cartello(city, f, 30);
-				assertTrue(Math.hypot(board.x() - f.ingresso().x(), board.z() - f.ingresso().z()) <= 4.5, "beside the door");
+				assertTrue(Math.hypot(board.x() - f.ingresso().x(), board.z() - f.ingresso().z()) <= 6.5, "beside the door");
 			}
 			System.out.println("  vendesi a " + at[0] + "," + at[1] + ": " + now.size() + (now.isEmpty() ? "" : " " + now.getFirst().via() + " " + now.getFirst().ingresso().x() + "," + now.getFirst().ingresso().z()));
 			all += now.size();

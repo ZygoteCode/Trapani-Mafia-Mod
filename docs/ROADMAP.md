@@ -423,11 +423,13 @@ Ogni comune della provincia come luogo da abitare: area generata, stile urbano, 
 ✅ **Dall'annuncio alle chiavi** [CI-1…CI-10] (v0.11.0: ogni casa in vendita ha una scheda con piano, anno, stato, classe energetica, agenzia o privato e prezzo; i cartelli «Vendesi» accanto ai portoni della città, che cambiano ogni settimana, e l'app che mostra prima quelle col cartello; la visita con chi ha le chiavi davanti al portone, che fa vedere umidità, impianti vecchi e rumore; visura, ispezione ipotecaria e conformità urbanistica da chiedere, che arrivano dopo uno o due giorni; la trattativa, in cui chi conosce i difetti ottiene di più; il preliminare con la caparra e la trascrizione; il mutuo con la perizia della banca; il rogito col notaio, in banca, con l'imposta del 2% per la prima casa; la veranda che si sana e il piano abusivo su cui nessun notaio firma). Restano: i prezzi per quartiere sulle quotazioni ufficiali, da verificare; la decadenza dalle agevolazioni, che ha senso con più di una casa [CI-50].
 
 **Abitare**
-⏳ Trasloco, arredo e utenze [CI-11, CI-12, CI-13]; l'acqua a turni di Trapani [CI-14]; rifiuti e TARI [CI-15].
-⏳ Guasti e manutenzione, ristrutturazioni con CILA e SCIA, detrazioni edilizie [CI-16, CI-17, CI-18].
+✅ **Bollette e tassa rifiuti** [CI-13, CI-15] (v0.11.0: luce, gas, acqua e internet ogni otto giorni, secondo metri, classe energetica, persone e stagione; la mora, poi il distacco, e senza gas non si cucina; la tassa rifiuti una volta l'anno, con lo sconto per chi ha poco). L'acqua a turni [CI-14] e la raccolta differenziata c'erano già dalla fase 19.
+✅ **Guasti e lavori** [CI-16, CI-17, CI-18] (v0.11.0: sei guasti, l'artigiano che si chiama dal telefono e arriva davanti al portone, di sabato costa di più; chi è in affitto non paga le cose grosse, il tetto è del condominio; otto lavori con il loro titolo, edilizia libera, CILA o SCIA; di nascosto si rischia il verbale; con le carte in regola torna il 50% o il 36% in dieci quote).
+⏳ Trasloco e negozi di arredamento che consegnano [CI-11, CI-12]; attivare e volturare i contratti.
 
 **Condominio e vicinato**
-⏳ Il palazzo come condominio con i millesimi, l'amministratore, l'assemblea, le liti e la mediazione, il portiere [CI-19-CI-23].
+✅ **Il condominio** [CI-19, CI-20, CI-21] (v0.11.0: appartamenti e millesimi, l'amministratore oltre gli otto condomini con la targa accanto al portone, la quota ogni due settimane, l'assemblea una volta al ciclo alle 18:30 davanti al portone con i vicini in carne e ossa: si vota sì o no, o si dà la delega; servono la maggioranza dei presenti e un terzo, metà o due terzi dei millesimi secondo la spesa).
+⏳ Morosi, liti e mediazione, il portiere, il giocatore amministratore [CI-22, CI-23].
 ⏳ Saluti, favori, rumori e feste, liti tra vicini, pettegolezzo e reputazione del palazzo [CI-24-CI-27].
 
 **Affittare**

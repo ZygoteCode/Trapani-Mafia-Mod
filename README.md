@@ -24,6 +24,7 @@ Trapani Mafia Mod è una mod **Fabric** per **Minecraft Java Edition 26.4** che 
 **Casa e immobili, in breve (fase 21, in corso)**
 
 - Le case in vendita hanno il cartello accanto al portone e una scheda sul telefono. Si visitano con chi ha le chiavi, si chiedono visura, ipoteche e conformità urbanistica, si tratta sul prezzo, si firma il preliminare con la caparra e poi il rogito col notaio, anche col mutuo.
+- In casa arrivano bollette e guasti, si fanno lavori con la CILA o di nascosto, si paga il condominio e si vota in assemblea davanti al portone.
 - Alcuni annunci sono raggiri: la mod insegna a riconoscerli prima di pagare. Il giocatore non può mai farne.
 
 **La provincia viva, in breve (fase 20, in corso)**

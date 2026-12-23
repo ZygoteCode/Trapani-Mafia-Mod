@@ -94,7 +94,7 @@ public final class Cucina {
 		PayloadTypeRegistry.serverboundPlay().register(Ricettario.Cucina.TYPE, Ricettario.Cucina.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(Madia.Mani.TYPE, (m, context) -> worked(context.player(), m.hands()));
 		ServerPlayNetworking.registerGlobalReceiver(Ricettario.Cucina.TYPE, (c, context) -> cook(context.player(), c.id()));
-		Usi.on((p, level, pos, state) -> book(p, level, pos, "fornelli"), "cucina_fornelli_*");
+		Usi.on((p, level, pos, state) -> it.trapanimafia.realestate.abitare.Abitare.manca(p, pos, it.trapanimafia.realestate.abitare.Utenze.GAS) || book(p, level, pos, "fornelli"), "cucina_fornelli_*");
 		Usi.on((p, level, pos, state) -> book(p, level, pos, "cuscusiera"), "cuscusiera");
 		Usi.on(Cucina::bowl, "mafaradda");
 		Usi.on(Cucina::plate, "coperto_*");

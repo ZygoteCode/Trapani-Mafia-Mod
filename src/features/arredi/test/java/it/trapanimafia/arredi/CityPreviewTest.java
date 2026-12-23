@@ -255,8 +255,14 @@ class CityPreviewTest {
 					var s = it.trapanimafia.realestate.compra.Vendesi.cartello(city, f, now.day());
 					boolean raised = town.raise(s);
 					up += raised ? 1 : 0;
-					System.out.println("vendesi " + f.via() + " a " + s.x() + "," + s.z() + " verso " + f.verso() + " " + raised);
+					System.out.println("vendesi " + f.id() + " " + f.via() + " a " + s.x() + "," + s.z() + " verso " + f.verso() + " " + raised);
 				}
+			} else if (v[0].equals("portone")) { // the cabinet of the meters beside a door: portone/lot-ref-n/x/z/over
+				String key = v[1].replace('-', '/');
+				var f = it.trapanimafia.realestate.abitare.AlPortone.fronte(city, key, Integer.parseInt(v[2]), Integer.parseInt(v[3]));
+				boolean raised = f != null && town.raise(it.trapanimafia.realestate.abitare.AlPortone.cose(f, v[4]));
+				up += raised ? 1 : 0;
+				System.out.println("portone " + key + " " + (f == null ? "niente" : f.via() + " verso " + f.verso()) + " " + raised);
 			} else if (v[0].equals("banco")) { // the stall one has rented at the market of a town, with goods on it
 				int[] my = it.trapanimafia.world.live.Mercati.di(v[1]).mio();
 				up += town.raise(new it.trapanimafia.world.live.SetUps.SetUp("banco", my[0], my[2], 0, 24, () -> new it.trapanimafia.world.live.Pieces().add("banco_mio_pieno", my[0], my[1] + 1, my[2], my[3]).blocks())) ? 1 : 0;

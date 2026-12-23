@@ -4,11 +4,9 @@ import it.trapanimafia.TrapaniMafiaMod;
 import it.trapanimafia.realestate.RealEstateService;
 import it.trapanimafia.realestate.compra.Immobile.Raggiro;
 import it.trapanimafia.world.CityRepository;
-import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.city.CityFeatures.Building;
 import it.trapanimafia.world.gen.CityHash;
 import it.trapanimafia.world.guide.Facciate;
-import it.trapanimafia.world.guide.Facciate.Colonna;
 import it.trapanimafia.world.guide.Facciate.Fronte;
 import it.trapanimafia.world.live.Pieces;
 import it.trapanimafia.world.live.SetUps;
@@ -100,7 +98,7 @@ public final class Vendesi {
 					continue;
 				}
 				Fronte f = Facciate.di(city, (px, pz) -> "trapani", b, li);
-				if (f != null && f.luogo() == null && f.accanto(1) >= 0) {
+				if (f != null && f.luogo() == null && !f.vicine(1).isEmpty()) {
 					out.add(f);
 				}
 			}
@@ -110,12 +108,8 @@ public final class Vendesi {
 
 	/** The board beside the door, over a pot of geraniums or basil. */
 	public static SetUps.SetUp cartello(CityRepository.Loaded city, Fronte f, long day) {
-		Colonna at = f.colonne().get(f.accanto(1));
 		Immobile home = Immobile.di(chiave(f), Math.max(30, f.metri()), 400_000, 1, false, day);
 		String piece = home.agenzia().isEmpty() && home.raggiro() != Raggiro.FANTASMA ? "cartello_casa_vendo" : "cartello_casa_vendesi";
-		return SetUps.SetUp.loose(SetUps.FAR + "vendesi/" + f.id(), at.x(), at.z(), 0, 24, () -> {
-			int y = CityTerrain.streetY(at.x(), at.z()) + 1;
-			return new Pieces().add(f.seme() % 3 == 0 ? "vaso_basilico" : "vaso_gerani", at.x(), y, at.z(), f.verso()).add(piece, at.x(), y + 1, at.z(), f.verso()).blocks();
-		});
+		return f.allestisce(SetUps.FAR + "vendesi/" + f.id(), 1, (at, y) -> new Pieces().add(f.seme() % 3 == 0 ? "vaso_basilico" : "vaso_gerani", at.x(), y, at.z(), f.verso()).add(piece, at.x(), y + 1, at.z(), f.verso()));
 	}
 }

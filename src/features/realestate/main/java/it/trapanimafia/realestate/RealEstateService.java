@@ -272,6 +272,28 @@ public final class RealEstateService {
 		return true;
 	}
 
+	/** All the homes of the players, by their keys. */
+	public static Map<String, Ownership> case_(MinecraftServer server) {
+		Map<String, Ownership> out = new java.util.TreeMap<>();
+		registry(server).owned().forEach((k, o) -> {
+			if (casa(o) && !o.kind().equals(EURO)) {
+				out.put(k, o);
+			}
+		});
+		return out;
+	}
+
+	/** What is written of a home, or null when nobody has it. */
+	public static Ownership proprieta(MinecraftServer server, String key) {
+		return registry(server).get(key);
+	}
+
+	/** The home of a player a place is in, or null. */
+	public static Ownership casaIn(MinecraftServer server, int x, int z) {
+		Ownership o = lotOwnerAt(server, x, z);
+		return o != null && casa(o) ? o : null;
+	}
+
 	/** Whether nobody has a home yet, of those that can be had. */
 	public static boolean libera(MinecraftServer server, String key) {
 		return registry(server).get(key) == null && !riservata.test(key);
@@ -346,13 +368,14 @@ public final class RealEstateService {
 		}
 		if (o.kind().equals(MORTGAGE)) {
 			// sold with the mortgage still open: the bank is paid first
-			long sale = value(key, o) * 7 / 10;
+			long sale = value(key, o) * 7 / 10 + it.trapanimafia.realestate.abitare.Abitare.valore(server, key);
 			long proceeds = Mortgage.saleProceeds(sale, o.debt());
 			if (proceeds < 0 && !EconomyService.pay(p, -proceeds, "trapani_mafia.ledger.mortgage_close", o.label())) {
 				p.sendSystemMessage(Component.translatable("trapani_mafia.home.mortgage_sale_short", Money.format(-proceeds)).withStyle(ChatFormatting.RED));
 				return false;
 			}
 			save(server, registry(server).with(key, null));
+			it.trapanimafia.realestate.abitare.Abitare.lascia(p, key, o.label());
 			if (proceeds > 0) {
 				EconomyService.earn(p, proceeds, true, "trapani_mafia.ledger.home_sale", o.label());
 			}
@@ -361,12 +384,13 @@ public final class RealEstateService {
 		}
 		save(server, registry(server).with(key, null));
 		if (o.kind().equals(OWNED)) {
-			long value = value(key, o) * 7 / 10;
+			long value = value(key, o) * 7 / 10 + it.trapanimafia.realestate.abitare.Abitare.valore(server, key);
 			EconomyService.earn(p, value, true, "trapani_mafia.ledger.home_sale", o.label());
 			p.sendSystemMessage(Component.translatable("trapani_mafia.home.sold", o.label(), Money.format(value)).withStyle(ChatFormatting.GOLD));
 		} else {
 			p.sendSystemMessage(Component.translatable("trapani_mafia.home.left", o.label()).withStyle(ChatFormatting.GOLD));
 		}
+		it.trapanimafia.realestate.abitare.Abitare.lascia(p, key, o.label());
 		return true;
 	}
 
@@ -385,7 +409,7 @@ public final class RealEstateService {
 		}
 		double dear = listino.applyAsDouble(o.x(), o.z());
 		long worth = dear == 1 ? rent * 150 : tondo(rent * 150 * dear);
-		return o.lastTill() > 0 ? Math.min(worth, o.lastTill()) : worth; // bought at a bargain it does not sell for more
+		return o.lastTill() > 0 ? Math.min(worth, o.lastTill()) : worth; // bought at a bargain it does not sell for more, but for what one has put into it
 	}
 
 	/** Takes the player to the door of their home. */

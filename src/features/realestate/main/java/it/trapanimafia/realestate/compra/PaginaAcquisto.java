@@ -31,7 +31,7 @@ public final class PaginaAcquisto {
 	/** "giovedì, 16:30". */
 	static Component quando(double hours) {
 		long day = (long) Math.floor(hours / 24);
-		return t("quando", Component.translatable("trapani_mafia.giorno." + CityCalendar.weekday(day)), Orari.clock(hours - day * 24));
+		return t("quando", Component.translatable("trapani_mafia.compra.giorno." + CityCalendar.weekday(day)), Orari.clock(hours - day * 24));
 	}
 
 	/** In how many days, as one says it. */

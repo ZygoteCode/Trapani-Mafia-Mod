@@ -1,0 +1,311 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "cassetta_chiavi",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 16,
+		"height": 16
+	},
+	"elements": [
+		{
+			"uuid": "bc608278-04cd-401d-b50c-0ed3dd347881",
+			"name": "corpo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				5.4,
+				4,
+				13.4
+			],
+			"to": [
+				10.6,
+				11.6,
+				15.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						4,
+						6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						4,
+						0,
+						8,
+						4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						4,
+						0,
+						8,
+						4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						4,
+						0,
+						8,
+						4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						4,
+						0,
+						8,
+						4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						4,
+						0,
+						8,
+						4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "02257e3e-54b1-47f8-af78-e8f909334b03",
+			"name": "staffa",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				6.4,
+				3.4,
+				15.4
+			],
+			"to": [
+				9.6,
+				13.2,
+				16
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0,
+						8.8,
+						2.45
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						8,
+						0,
+						8.15,
+						2.45
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						8,
+						0,
+						8.8,
+						2.45
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						8,
+						0,
+						8.15,
+						2.45
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						8.8,
+						0.15
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						8,
+						0,
+						8.8,
+						0.15
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "015618ff-ba60-4074-86ec-b7005891efb4",
+			"name": "chiusura",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				7.2,
+				11.6,
+				14
+			],
+			"to": [
+				8.8,
+				12.2,
+				15.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0,
+						8.4,
+						0.15
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						8,
+						0,
+						8.3,
+						0.15
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						8,
+						0,
+						8.4,
+						0.15
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						8,
+						0,
+						8.3,
+						0.15
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						8.4,
+						0.3
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"bc608278-04cd-401d-b50c-0ed3dd347881",
+		"02257e3e-54b1-47f8-af78-e8f909334b03",
+		"015618ff-ba60-4074-86ec-b7005891efb4"
+	],
+	"textures": [
+		{
+			"uuid": "8092d6aa-24a8-4627-b19f-146d94b56d46",
+			"name": "affitto_breve.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAFIUlEQVR4nO1YW2seRRh+Z3b/i1de9kIRFYXSQrwrWDGxOQnxRix445VI+xs80KYhNtL0TwiCiODv8JPa6PWX3Z0Zed7D7GwSKnYDko95wpfdOc/7zHuaddfXbiXniFJK5PBC+CUCrC4lorGPxwvhD23P/lhIHx3jyBXjbE4B90E3p/0o0Xf7j3jFpm0phsD9YozUNA2PDSGQ955CDDwW9ToFz3/t1VfGBV4CrQmm+6dEkRfGJiZIsk6KgZwHCdqHx+OJFxXShNU22bDtU9ZKui7PkRILyvvQsfaOYd2yk1fnaBgG8k3DYyLWnYnWBOXT4p3KyWW5i03JqRGlICTwKcc4fXJ39PUsPGsAq5A8RqZFO7rTJWsVxkMwrIdfn/rcj8nFZqElMTJZzmPNdDkEON0kbMHpgkYMr40qVUNTaRZYemSSYoRQMrHMa3VGTLaAXO77Qc2LqOETFTJ5Zi8khkHKIQzZRL0XsmYTQIVd7j/4Ojds7ezRwf63ubyz+wk9evhNLm/v7I3awjYtc4ybEm0RobHGWG/WwCfddVIF0oNntYadhyFMNE/m9uITnCfvYVrzCfBQI5wWTmqxWNDNm2v8xIbLMvqUZbNfVtn8HG1X/ArKcWznKnln0VKkIQwUQ6ShH6jrOxr6nvq+53ecOOpBCupOl6fct+s6Wi6X/JyL1l6wqcXid7p370t+YouT8rl2PZli/Nn3pI7T6mC3pnCmEdAAeHn84OAAM7OoGgYCjGiOAuY8i/VfFu7t62visLFo6ahNtc84RetrdSfPn+lM2ctdXC4XNT+SEn11/z4LA5vG5FBx62PhUMwJhItvAZqmZQ269d6NeWEw2WnFRN8fPswNdzZ36fCgKG99TIcHD3L5ozu7kwOwKGCClbs6mw9kx8tOsNf+AwUmQiKCUQetKHMKIwbjhJx58BLXxNlMbZxe7APIbL60aSmr2DmkCQnxwjJMAEJ2fa+CdeIXYuT6GAP7ApCCOtg9EiZoCkiYi1Y2Ihr7IpsXpzhtN+duodJifdZ+LcjpCSlFQsAkDpwACWlwcOiIvjAJCI4nBEaOYNlf0EzyMhIh98Y7N5Kf2HnhCLLtjU8L4qaSJ8//LFR0MvWY9BRl4STHQfr07l1We0t7Wc01yZmYji4tfqEVX+GI9rY25vkASsRMYqGjxwe54cP1TfrhaFo+KsrrG1v53Wy+zPTGvMB6idcWRRg1ACo+DL2c/OQAzBHKXQBh2pojooCSNRceC/D2LojzU5s/7xN4U2b/JpJWST4v5IzaJZeosg6xHbYMXwD7BhnwA/ihbPEf5sBkIUfgcricPMDpCZ6L8//iA1gcvegU/4pcH2aDi854vzBTsm5mx7B9nDIAgWGSOGWuUzJdnEaRy4J77c13JeBbRfYHcvUtc4DJlVgYoL//OsntOc/Xq/Io62jLNp8p/Ob2tqS/UHNNdrBQo3lBnluTH74JWigloi8+/8zNJyDJzo+fHOWG92+v09PjsXz7gw06fvJ40g4Cfv35x/mG+D/C811A2Z36gGn5Ih+xCmiz+/rPPkCIu+pw115/K+X4DhR2mzuZPRfXWHNov/3y05U2gXZ60bFYW3zPs89cmjLrbWh1TID4S5DkKdlx61Wz/NZXfpoyoq700U80IBVZG3/xLfL7koTiyw5naSugBa3IoAnLubx9/IAptfYJTJ8rQEBFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRQWtLP4Be8Xc+frFc0QAAAAASUVORK5CYII=",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/affitto_breve.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 16,
+			"uv_height": 16,
+			"folder": "block/arredi",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"ambientocclusion": false,
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

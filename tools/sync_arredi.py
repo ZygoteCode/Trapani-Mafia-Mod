@@ -196,9 +196,22 @@ def textures_of(model):
     return textures
 
 
+def doubles():
+    """A name used twice in arredi_interni.py: the second would quietly take the place of the first, and its texture too."""
+    import ast
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "arredi_interni.py"), encoding="utf-8") as f:
+        tree = ast.parse(f.read())
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Dict):
+            keys = [k.value for k in node.keys if isinstance(k, ast.Constant)]
+            twice = sorted({k for k in keys if keys.count(k) > 1}, key=str)
+            if twice:
+                raise SystemExit("arredi_interni.py: twice the same name: %s" % twice)
+
+
 def project(name):
     """The Blockbench project a model comes from, under art/blockbench."""
-    for folder in ("architettura", "arredi", "interni", "botteghe", "mercato", "palasport", "soccorso", "fiocchi", "traslochi", "friggitoria", "cumuli", "operatore", "acqua", "pulizia", "potature", "cimitero", "ztl", "carburante", "bici", "corrieri", "posta", "industria", "quartieri", "cantiere", "lavori", "protezione", "paese", "estate", "filiere", "banchi", "marmo", "festa", "sagra", "strada", "spiaggia", "monumenti", "palazzi"):
+    for folder in ("architettura", "arredi", "interni", "botteghe", "mercato", "palasport", "soccorso", "fiocchi", "traslochi", "friggitoria", "cumuli", "operatore", "acqua", "pulizia", "potature", "cimitero", "ztl", "carburante", "bici", "corrieri", "posta", "industria", "quartieri", "cantiere", "lavori", "protezione", "paese", "estate", "filiere", "banchi", "marmo", "festa", "sagra", "casa", "strada", "spiaggia", "monumenti", "palazzi"):
         if os.path.exists(os.path.join(ART, folder, name + ".bbmodel")):
             return folder + "/" + name + ".bbmodel"
     return "arredi/" + name + ".bbmodel"
@@ -727,6 +740,7 @@ def catalogue():
 
 
 if __name__ == "__main__":
+    doubles()
     folder = os.path.join(ART, "export", "block", "arredi")
     shutil.rmtree(os.path.join(ASSETS, "models", "block", "arredi"), ignore_errors=True)
     others = {name for looks in LOOKS.values() for state in looks for name, _ in state} - set(LOOKS)

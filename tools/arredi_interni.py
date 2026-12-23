@@ -164,7 +164,6 @@ PIECES = {
     "quadro_egadi": dict(names=("Stampa delle Egadi", "Print of the Egadi", "Stampa di l'Ègadi"), sound="wood", hard=0.3, soft=True),
     "foto_famiglia": dict(names=("Fotografia di famiglia", "Family Photograph", "Fotografìa dâ famigghia"), sound="wood", hard=0.3, soft=True),
     "calendario": dict(names=("Calendario", "Calendar", "Calannariu"), sound="wool", hard=0.2, soft=True),
-    "bacheca": dict(names=("Bacheca di sughero", "Cork Board", "Bacheca di sùvaru"), sound="wood", hard=0.3, soft=True),
     "cassette_postali": dict(names=("Cassette postali", "Letter Boxes", "Cascitti dâ posta"), sound="metal", hard=1, soft=True),
     "orologio_parete": dict(names=("Orologio da parete", "Wall Clock", "Roggiu di muru"), sound="wood", hard=0.3, soft=True),
     "specchio_parete": dict(names=("Specchio ovale", "Oval Mirror", "Specchiu a ovu"), sound="glass", hard=0.3, soft=True),
@@ -503,6 +502,13 @@ PIECES = {
     "cartello_completo": dict(names=("Cartello «Parcheggio completo»", "Car Park Full Sign", "Cartellu «Parcheggiu chinu»"), parts=POST, sound="metal", hard=0.8),
     "cartello_navetta": dict(names=("Fermata della navetta", "Shuttle Stop", "Firmata dâ navetta"), parts=POST, sound="metal", hard=0.8),
     "lavagna_spiaggia": dict(names=("Lavagna «Oggi posti finiti»", "Beach Full Blackboard", "Lavagna «Oggi posti finuti»"), sound="wood", hard=0.4),
+    # what hangs and stands about a home (phase 21)
+    "contatori": dict(names=("Armadietto dei contatori", "Meter Cabinet", "Armaditeddu dî cuntaturi"), sound="metal", hard=1.5, shape=[1, 0, 10.6, 15, 14.8, 16]),
+    "targa_amministratore": dict(names=("Targa dell'amministratore", "Building Manager's Plate", "Targa di l'amministraturi"), sound="metal", hard=0.5, soft=True, shape=[2.4, 5, 15, 13.6, 11.4, 16]),
+    "cartello_cantiere_casa": dict(names=("Cartello dei lavori in casa", "Home Works Board", "Cartellu dî travagghi nta casa"), sound="wood", hard=0.3, soft=True, shape=[1.4, 3, 15, 14.6, 13.6, 16]),
+    "cassetta_chiavi": dict(names=("Cassetta delle chiavi", "Key Safe", "Cascitedda dî chiavi"), sound="metal", hard=0.8, soft=True, shape=[5.4, 3.4, 13.4, 10.6, 13.2, 16]),
+    "targa_cin": dict(names=("Targhetta CIN", "Holiday Home Code Plate", "Targhetta CIN"), sound="metal", hard=0.3, soft=True, shape=[3.4, 5.6, 15.4, 12.6, 10.6, 16]),
+    "trolley_viaggio": dict(names={"rosso": ("Trolley rosso", "Red Trolley Case", "Trolley russu"), "blu": ("Trolley blu", "Blue Trolley Case", "Trolley blu"), "nero": ("Trolley nero", "Black Trolley Case", "Trolley nivuru")}, paints=("trolley_viaggio", ["rosso", "blu", "nero"]), sound="wool", hard=0.4, shape=[3.4, 0, 5.6, 12.6, 16, 10.4]),
     # the food feasts of the towns (phase 20 [PV-27])
     "pentolone_sagra": dict(names=("Pentolone della sagra", "Feast Cooking Pot", "Pignatuni dâ sagra"), sound="metal", hard=1.5, light=7),
     "tavolata_sagra": dict(names=("Tavolata della sagra", "Feast Table", "Tavulata dâ sagra"), parts=LONG, sound="wood", hard=1.0),

@@ -34,7 +34,7 @@ final class Casa {
 	}
 
 	static void register() {
-		Usi.on(Casa::water, "distributore_acqua", "lavabo", "cucina_lavello_*");
+		Usi.on((p, level, pos, state) -> it.trapanimafia.realestate.abitare.Abitare.manca(p, pos, it.trapanimafia.realestate.abitare.Utenze.ACQUA) || water(p, level, pos, state), "distributore_acqua", "lavabo", "cucina_lavello_*");
 		Usi.on(Casa::flush, "wc");
 		Usi.on(Casa::punch, "sacco_boxe");
 		Usi.on(Casa::train, "cyclette", "panca_pesi");

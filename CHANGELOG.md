@@ -7,6 +7,8 @@
 
 ### Casa, condominio e immobili (fase 21)
 - **Comprare casa sul serio**: cartelli «Vendesi» accanto ai portoni, la scheda sul telefono, la visita con chi ha le chiavi, le carte da chiedere prima di firmare, la trattativa, il preliminare con la caparra, il mutuo con la perizia della banca, il rogito davanti al notaio.
+- **Abitare**: arrivano le bollette e la tassa rifiuti, si rompono i tubi e la caldaia, si chiama l'idraulico, si rifà il bagno con la CILA o di nascosto. Chi non paga resta senza gas.
+- **Il condominio**: millesimi, quote, l'amministratore con la targa al portone, e l'assemblea davanti all'ingresso, dove i vicini discutono e si vota se rifare il tetto.
 - **Occhio agli annunci**: ce ne sono di finti. Il prezzo troppo basso, il proprietario all'estero, la fretta: si riconoscono prima di pagare, e chi ci è cascato può denunciare.
 
 ### Corretto

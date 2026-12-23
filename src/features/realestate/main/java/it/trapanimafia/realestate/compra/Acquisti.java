@@ -8,6 +8,8 @@ import it.trapanimafia.economy.Money;
 import it.trapanimafia.personaggi.Accessorio;
 import it.trapanimafia.personaggi.CitizenAccessories;
 import it.trapanimafia.phone.PhoneService;
+import it.trapanimafia.realestate.InServizio;
+import it.trapanimafia.realestate.Pagine;
 import it.trapanimafia.realestate.RealEstateService;
 import it.trapanimafia.realestate.compra.Acquisto.Casa;
 import it.trapanimafia.realestate.compra.Acquisto.Fase;
@@ -50,16 +52,24 @@ public final class Acquisti {
 	private static final String K = PaginaAcquisto.K;
 	private static final DelMondo<Map<String, Acquisto>> APERTI = new DelMondo<>("acquisti_casa", Codec.unboundedMap(Codec.STRING, Acquisto.CODEC), Map.of());
 	/** How near one has to be to who shows the home, and to the notary. */
-	private static final double VICINO = 9, VICINO_NOTAIO = 20, DA_LONTANO = 72;
-	/** Who stands before a door or at the bank: the key of the place, the resident. */
-	private static final Map<String, UUID> IN_SERVIZIO = new HashMap<>();
+	private static final double VICINO = 9, VICINO_NOTAIO = 20;
 
 	private Acquisti() {
 	}
 
 	public static void register() {
 		Vendesi.register();
-		ServerLifecycleEvents.SERVER_STOPPED.register(s -> IN_SERVIZIO.clear());
+		Pagine.register("compra", new Pagine.Libro() {
+			@Override
+			public Pagina pagina(ServerPlayer p, String about) {
+				return Acquisti.pagina(p);
+			}
+
+			@Override
+			public void tasto(ServerPlayer p, String about, String action) {
+				Acquisti.tasto(p, action);
+			}
+		});
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			if (server.getTickCount() % 40 == 17) {
 				passa(server);
@@ -99,6 +109,12 @@ public final class Acquisti {
 	public static Pagina pagina(ServerPlayer p) {
 		Acquisto a = di(p);
 		return a == null ? Pagina.VUOTA : PaginaAcquisto.di(a, ora(p.level().getServer()), prima(p));
+	}
+
+	/** The home a player is dealing for, or nothing. */
+	public static String trattativa(ServerPlayer p) {
+		Acquisto a = di(p);
+		return a == null ? "" : a.casa().label();
 	}
 
 	private static boolean prima(ServerPlayer p) {
@@ -280,7 +296,6 @@ public final class Acquisti {
 
 	private static void passa(MinecraftServer server) {
 		double now = ora(server);
-		Set<String> places = new HashSet<>();
 		ServerLevel city = TrapaniWorld.level(server);
 		for (Map.Entry<String, Acquisto> e : APERTI.di(server).entrySet()) {
 			ServerPlayer p = server.getPlayerList().getPlayer(UUID.fromString(e.getKey()));
@@ -296,28 +311,14 @@ public final class Acquisti {
 			}
 			Casa c = b.casa();
 			if (b.attende(now)) {
-				places.add("visita/" + e.getKey());
-				CittadinoEntity agent = tiene(city, "visita/" + e.getKey(), c.x(), c.z(), Abito.ABITO_SCURO, Accessorio.FASCICOLO);
+				CittadinoEntity agent = InServizio.tiene(city, "visita/" + e.getKey(), c.x(), c.z(), Abito.ABITO_SCURO, Accessorio.FASCICOLO);
 				if (agent != null && p.level() == city && p.distanceTo(agent) < VICINO) {
 					visita(p, b, agent);
 				}
 			}
 			long day = (long) Math.floor(now / 24);
 			if (b.fase() == Fase.PRELIMINARE && Acquisto.notaio(day, now - day * 24)) {
-				String key = "notaio/" + c.bancaX() + "/" + c.bancaZ();
-				places.add(key);
-				tiene(city, key, c.bancaX(), c.bancaZ(), Abito.AVVOCATO, Accessorio.BORSA_AVVOCATO);
-			}
-		}
-		for (Iterator<Map.Entry<String, UUID>> i = IN_SERVIZIO.entrySet().iterator(); i.hasNext(); ) {
-			Map.Entry<String, UUID> e = i.next();
-			if (!places.contains(e.getKey())) {
-				CittadinoEntity gone = ResidentsFeature.director().entityOf(e.getValue());
-				if (gone != null) {
-					gone.pinnedUntil = Long.MIN_VALUE;
-					CitizenAccessories.release(gone);
-				}
-				i.remove();
+				InServizio.tiene(city, "notaio/" + c.bancaX() + "/" + c.bancaZ(), c.bancaX(), c.bancaZ(), Abito.AVVOCATO, Accessorio.BORSA_AVVOCATO);
 			}
 		}
 	}
@@ -371,30 +372,5 @@ public final class Acquisti {
 			dice(p, ChatFormatting.GOLD, "difetto." + d.name().toLowerCase(java.util.Locale.ROOT));
 		}
 		dice(p, ChatFormatting.GRAY, seen.isEmpty() ? "vista.niente" : "msg.visita_sconto");
-	}
-
-	/** Keeps somebody of the neighbourhood at a place while a player is near, dressed for the job. */
-	private static CittadinoEntity tiene(ServerLevel city, String key, int x, int z, Abito dress, Accessorio hand) {
-		if (city.players().stream().noneMatch(p -> Math.hypot(p.getX() - x, p.getZ() - z) < DA_LONTANO) || city.getChunkSource().getChunkNow(x >> 4, z >> 4) == null) {
-			return null;
-		}
-		UUID who = IN_SERVIZIO.get(key);
-		CittadinoEntity e = who == null ? null : ResidentsFeature.director().entityOf(who);
-		if (e == null) {
-			for (Resident r : Paesani.neighbours(x, z, 1_500, r -> r.faction.isEmpty() && !r.profession().lawEnforcement() && r.identity().age() >= 28 && r.identity().age() <= 64
-					&& ResidentsFeature.director().entityOf(r.id()) == null, 6)) {
-				e = ResidentsFeature.director().materializeAt(city, r, new BlockPos(x, CityTerrain.standY(x, z), z), 400);
-				if (e != null) {
-					IN_SERVIZIO.put(key, r.id());
-					break;
-				}
-			}
-		}
-		if (e != null) {
-			e.pinnedUntil = Math.max(e.pinnedUntil, city.getGameTime() + 200);
-			e.setTarget(x, z, Activity.WORK, 2);
-			CitizenAccessories.part(e, dress, null, hand, null, null);
-		}
-		return e;
 	}
 }

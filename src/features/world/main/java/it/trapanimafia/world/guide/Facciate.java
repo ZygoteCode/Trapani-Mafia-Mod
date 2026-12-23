@@ -48,6 +48,30 @@ public final class Facciate {
 			return verso == 2 ? 1 : verso == 0 ? -1 : 0;
 		}
 
+		/** The columns beside the door where something can stand against the wall, from so many steps away, the nearest first. */
+		public List<Colonna> vicine(int from) {
+			List<Colonna> out = new ArrayList<>();
+			int first = seme % 2 == 0 ? 1 : -1;
+			for (int r = from; r <= from + 4; r++) {
+				for (int way : new int[] {first, -first}) {
+					int k = porta + r * way;
+					if (k >= 0 && k < colonne.size() && colonne.get(k).muro() && colonne.get(k).libera()) {
+						out.add(colonne.get(k));
+					}
+				}
+			}
+			return out;
+		}
+
+		/** Something against the wall beside the door, at the first place where there is room: {@code what} says its pieces for a column and the ground there. */
+		public it.trapanimafia.world.live.SetUps.SetUp allestisce(String id, int from, java.util.function.BiFunction<Colonna, Integer, it.trapanimafia.world.live.Pieces> what) {
+			List<Colonna> places = vicine(from);
+			List<java.util.function.Supplier<Map<net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState>>> all = new ArrayList<>();
+			places.forEach(c -> all.add(() -> what.apply(c, CityTerrain.streetY(c.x(), c.z()) + 1).blocks()));
+			Colonna at = places.isEmpty() ? ingresso() : places.getFirst();
+			return new it.trapanimafia.world.live.SetUps.SetUp(id, at.x(), at.z(), 0, 24, all.isEmpty() ? Map::of : all.getFirst(), all.size() < 2 ? List.of() : List.copyOf(all.subList(1, all.size())));
+		}
+
 		/** The column beside the door where a board can hang: on one side or on the other, the nearest; -1 where there is none. */
 		public int accanto(int from) {
 			int first = seme % 2 == 0 ? 1 : -1;
