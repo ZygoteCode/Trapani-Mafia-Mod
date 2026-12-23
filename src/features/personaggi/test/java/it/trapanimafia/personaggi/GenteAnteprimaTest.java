@@ -224,6 +224,41 @@ class GenteAnteprimaTest {
 				out.add(o);
 			}
 		}
+		// the weddings and the first communions of the day, when they come out: TRAPANI_CERIMONIE, any value (phase 23)
+		if (System.getenv("TRAPANI_CERIMONIE") != null) {
+			var people = it.trapanimafia.residents.gen.CensusGenerator.generate(it.trapanimafia.world.CityRepository.get().data(), it.trapanimafia.residents.sim.PlaceBook.get(), 42L, 2500);
+			for (var f : it.trapanimafia.events.chiesa.Cerimonie.di(people, it.trapanimafia.world.CityRepository.get(), day)) {
+				int[] s = f.chiesa().sagrato();
+				if (s[0] < x0 || s[0] >= x1 || s[1] < z0 || s[1] >= z1) {
+					continue;
+				}
+				System.out.println("cerimonia " + f.che() + " " + f.chiesa().nome() + " " + s[0] + "," + s[1]);
+				for (var id : java.util.stream.Stream.concat(f.festeggiati().stream(), f.invitati().stream()).toList()) {
+					Resident r = people.get(id);
+					if (r == null) {
+						continue;
+					}
+					var dress = it.trapanimafia.events.chiesa.Cerimonie.abito(f, r);
+					boolean bride = dress == it.trapanimafia.residents.model.Abito.SPOSA;
+					int[] at = it.trapanimafia.events.chiesa.Cerimonie.posto(f, id, true);
+					Map<String, Object> o = person(r, "CHURCH", new int[] {0, 0}, Aspetto.of(Vestire.look(r, dress == null ? it.trapanimafia.residents.model.Abito.CIVILE : dress, day)), bride ? Accessorio.VELO_SPOSA : null, bride ? Accessorio.BOUQUET : null, null,
+							dress == null ? it.trapanimafia.residents.model.Gesto.values()[Math.floorMod(id.hashCode(), 2) * 5] : null);
+					o.put("x", at[0] + 0.5);
+					o.put("z", at[1] + 0.5);
+					// the guests look at the middle, those of the feast look at the guests
+					double mx = 0, mz = 0;
+					for (var g : f.invitati()) {
+						int[] q = it.trapanimafia.events.chiesa.Cerimonie.posto(f, g, true);
+						mx += q[0] / (double) f.invitati().size();
+						mz += q[1] / (double) f.invitati().size();
+					}
+					boolean mine = f.festeggiati().contains(id);
+					double tx = mine ? mx + (mx - s[0]) * 3 : s[0], tz = mine ? mz + (mz - s[1]) * 3 : s[1];
+					o.put("fisso", Math.toDegrees(Math.atan2(-(tx - at[0]), tz - at[1])));
+					out.add(o);
+				}
+			}
+		}
 		// the queue behind the tanker of the towns: TRAPANI_CODA, any value
 		for (var c : System.getenv("TRAPANI_CODA") == null ? List.<it.trapanimafia.core.provincia.Comuni.Profilo>of() : it.trapanimafia.core.provincia.Comuni.all()) {
 			var middle = it.trapanimafia.core.provincia.Mappa.get().confini(c.istat());

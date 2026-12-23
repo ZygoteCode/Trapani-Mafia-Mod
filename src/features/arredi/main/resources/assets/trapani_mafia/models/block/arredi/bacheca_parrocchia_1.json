@@ -1,0 +1,299 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/parrocchia/bacheca_parrocchia.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/parrocchia_legno",
+    "1": "trapani_mafia:block/arredi/bacheca_parrocchia",
+    "particle": "trapani_mafia:block/arredi/parrocchia_legno"
+  },
+  "elements": [
+    {
+      "name": "quadro",
+      "from": [
+        0.6,
+        -3.0,
+        7.4
+      ],
+      "to": [
+        15.4,
+        10.4,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            12
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.3,
+            3.35
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            3.7,
+            3.35
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.3,
+            3.35
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            3.7,
+            0.3
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            3.7,
+            0.3
+          ],
+          "texture": "#0"
+        }
+      },
+      "light_emission": 3
+    },
+    {
+      "name": "tettuccio_a",
+      "from": [
+        -0.6,
+        11.6,
+        5.0
+      ],
+      "to": [
+        16.6,
+        12.4,
+        8.2
+      ],
+      "rotation": {
+        "angle": -18,
+        "axis": "x",
+        "origin": [
+          8.0,
+          12.0,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            4.3,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.8,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            4.3,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.8,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            4.3,
+            0.8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4.3,
+            0.8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "tettuccio_b",
+      "from": [
+        -0.6,
+        11.6,
+        7.8
+      ],
+      "to": [
+        16.6,
+        12.4,
+        11.0
+      ],
+      "rotation": {
+        "angle": 18,
+        "axis": "x",
+        "origin": [
+          8.0,
+          12.0,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            4.3,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.8,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            4.3,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.8,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            4.3,
+            0.8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4.3,
+            0.8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "lume",
+      "from": [
+        7.2,
+        10.4,
+        6.4
+      ],
+      "to": [
+        8.8,
+        11.2,
+        7.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            8.4,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            8.25,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            8.4,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            8.25,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            0,
+            8.4,
+            0.25
+          ],
+          "texture": "#0"
+        }
+      },
+      "light_emission": 12
+    }
+  ]
+}

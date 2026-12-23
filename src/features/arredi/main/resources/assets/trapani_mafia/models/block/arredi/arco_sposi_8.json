@@ -1,0 +1,140 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/parrocchia/arco_sposi.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/arco_sposi",
+    "particle": "trapani_mafia:block/arredi/arco_sposi"
+  },
+  "elements": [
+    {
+      "name": "spalla_1",
+      "from": [
+        2.0,
+        0.0,
+        5.8
+      ],
+      "to": [
+        15.0,
+        5.0,
+        10.2
+      ],
+      "rotation": {
+        "angle": -38,
+        "axis": "z",
+        "origin": [
+          8.5,
+          2.5,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            3.25,
+            1.25
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            1.1,
+            1.25
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            3.25,
+            1.25
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1.1,
+            1.25
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            3.25,
+            1.1
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            3.25,
+            1.1
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "nastro_2",
+      "from": [
+        1.0,
+        -3.0,
+        7.6
+      ],
+      "to": [
+        3.0,
+        6.6,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            12.5,
+            2.4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            12.1,
+            2.4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            12.5,
+            2.4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            12.1,
+            2.4
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

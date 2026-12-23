@@ -502,6 +502,11 @@ PIECES = {
     "cartello_completo": dict(names=("Cartello «Parcheggio completo»", "Car Park Full Sign", "Cartellu «Parcheggiu chinu»"), parts=POST, sound="metal", hard=0.8),
     "cartello_navetta": dict(names=("Fermata della navetta", "Shuttle Stop", "Firmata dâ navetta"), parts=POST, sound="metal", hard=0.8),
     "lavagna_spiaggia": dict(names=("Lavagna «Oggi posti finiti»", "Beach Full Blackboard", "Lavagna «Oggi posti finuti»"), sound="wood", hard=0.4),
+    # what stands about the churches (phase 23)
+    "bacheca_parrocchia": dict(names=("Bacheca della parrocchia", "Parish Notice Board", "Bacheca dâ parrocchia"), parts=TALL, sound="wood", hard=1.0, light=4),
+    "cassetta_offerte": dict(names=("Cassetta delle offerte", "Offerings Box", "Cascitedda di l'offerti"), sound="wood", hard=1.0, shape=[3.7, 0, 4.5, 12.3, 16, 11.5]),
+    "arco_sposi": dict(names=("Arco di fiori degli sposi", "Wedding Flower Arch", "Arcu di ciuri dî ziti"), parts=[(x, y, 0) for y in (0, 1, 2) for x in (0, 1, 2)], sound="wool", hard=0.4, soft=True),
+    "pacco_viveri": dict(names=("Pacco di viveri", "Food Parcel", "Paccu di manciari"), sound="wool", hard=0.4, shape=[1.6, 0, 3, 14.4, 11, 13]),
     # what the shops put outside and inside (phase 22)
     "lavagna_bottega": dict(paints=("lavagna_bottega", ["aperto", "offerta", "ferie", "lutto", "riposo", "turno"]), names={"aperto": ("Lavagnetta «Aperto»", "Open Blackboard", "Lavagnedda «Apertu»"), "offerta": ("Lavagnetta delle offerte", "Offers Blackboard", "Lavagnedda di l'offerti"),
                              "ferie": ("Lavagnetta «Chiuso per ferie»", "On Holiday Blackboard", "Lavagnedda «Chiusu pi ferii»"), "lutto": ("Lavagnetta «Chiuso per lutto»", "Mourning Blackboard", "Lavagnedda «Chiusu pi luttu»"),

@@ -354,3 +354,9 @@ Prove: `MezziPesantiTest`. Anteprime: `tools/mappa_pesanti.py`, `tools/preview_p
 
 Prove: `GiornataCittadinoTest` (sul censimento, le vie e le linee veri: nessun buco, tutti i mezzi usati, più lenti nell'ora di punta, l'autobus vero per chi è anziano, l'auto dov'era rimasta). Anteprime: `tools/grafico_giornata.py` (cinque trapanesi a confronto) e `tools/preview_diario.py` (la pagina sul telefono).
 
+## Le chiese e i giorni grandi (v0.11.0, fase 23)
+
+- `world/guide/Messe` (puro) dice per ogni chiesa le ore delle messe e la cerimonia del giorno. Gli orari sono verosimili, scelti dal numero della chiesa sulla mappa: non sono quelli veri. Venerdì santo nessuna messa; in Quaresima nessun matrimonio.
+- `events/chiesa/Parrocchie`: le campane, chi va a messa (`Messe.fedeli`), la bacheca, la presenza del giocatore. Il sagrato è quello del portone principale; una cappella dentro una chiesa non ha vita propria.
+- `events/chiesa/Cerimonie`: sposi non ancora sposati dello stesso quartiere, mai parenti; al massimo otto feste al giorno in città; inviti due giorni prima a chi ha confidenza o è lì vicino; busta da € 30, 60 o 120, oppure solo gli auguri.
+- Confini: del rito non si mostra nulla, nessun gesto liturgico è un'azione del giocatore, nessun vantaggio per chi partecipa oltre al saluto dei vicini.

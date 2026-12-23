@@ -1,0 +1,478 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "velo_sposa",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "0fd9a8e7-c825-4b40-b5c7-e1cc76e4bd9d",
+			"name": "corona",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				0.96,
+				11.84,
+				0.96
+			],
+			"to": [
+				15.04,
+				13.28,
+				15.04
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						8.8,
+						0.9
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						18,
+						0,
+						26.8,
+						0.9
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						9,
+						0,
+						17.8,
+						0.9
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						27,
+						0,
+						35.8,
+						0.9
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						1,
+						8.8,
+						9.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "54600be4-8732-45dc-b482-746f95a1de71",
+			"name": "sopra",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				1.28,
+				13.76,
+				3.84
+			],
+			"to": [
+				14.72,
+				14.88,
+				15.36
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						36,
+						0,
+						44.4,
+						0.7
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						54,
+						0,
+						61.2,
+						0.7
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						45,
+						0,
+						53.4,
+						0.7
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						10,
+						7.2,
+						10.7
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						9,
+						1,
+						17.4,
+						8.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						18,
+						1,
+						26.4,
+						8.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "e7739384-55b1-4288-9476-0e206d8f6cdb",
+			"name": "dietro",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				1.28,
+				-8,
+				14.88
+			],
+			"to": [
+				14.72,
+				14.4,
+				15.68
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						11,
+						8.4,
+						25
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						18,
+						11,
+						18.5,
+						25
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						9,
+						11,
+						17.4,
+						25
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						19,
+						11,
+						19.5,
+						25
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						8,
+						10,
+						16.4,
+						10.5
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						17,
+						10,
+						25.4,
+						10.5
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "94dcedf4-15e2-40a9-b75a-7e4c3cd945a7",
+			"name": "lato_0",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				0.48,
+				-1.6,
+				8.96
+			],
+			"to": [
+				1.12,
+				14.08,
+				15.36
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						20,
+						11,
+						20.4,
+						20.8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						22,
+						11,
+						26,
+						20.8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						21,
+						11,
+						21.4,
+						20.8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						26,
+						11,
+						30,
+						20.8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						25,
+						0.4,
+						29
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						1,
+						25,
+						1.4,
+						29
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "ea19d391-c944-4054-941f-bff4a5eed619",
+			"name": "lato_1",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 4,
+			"type": "cube",
+			"from": [
+				14.88,
+				-1.6,
+				8.96
+			],
+			"to": [
+				15.52,
+				14.08,
+				15.36
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						30,
+						11,
+						30.4,
+						20.8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						32,
+						11,
+						36,
+						20.8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						31,
+						11,
+						31.4,
+						20.8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						36,
+						11,
+						40,
+						20.8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						2,
+						25,
+						2.4,
+						29
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						3,
+						25,
+						3.4,
+						29
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"0fd9a8e7-c825-4b40-b5c7-e1cc76e4bd9d",
+		"54600be4-8732-45dc-b482-746f95a1de71",
+		"e7739384-55b1-4288-9476-0e206d8f6cdb",
+		"94dcedf4-15e2-40a9-b75a-7e4c3cd945a7",
+		"ea19d391-c944-4054-941f-bff4a5eed619"
+	],
+	"textures": [
+		{
+			"uuid": "7b263f5d-1965-4148-a040-cfd45b5d5293",
+			"name": "velo_sposa.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAFZ0lEQVR4nO1ZbVPbRhDek/VuaGmSfmg6NH2ZtJOZ/v9/QhMIMQSHkmBsjK2309t2dqUVskP50NaMae6ZESfpTud7dp/dWwnAFtfpGLPRGPM85+uP82Ocvz6WbszeneHlYtRdx0cneHb5GrXWTX+WcTuevEE9Gnf3J8sRzg4O+bwoCrw+OML3n/7o5lkejvDD1Rus67p9RiMAQLSYcFsVEbd1GXObRFPMs5vunNpCL7iNl1fdtU7nfI5Vwm0aX69cC1RVVahPPsDiWQHfBPtQ1zVkJ2PQzy2+dl0XdDoHx3GgqiqwLAsGjgNZkoBt2zye7uV5DqAUACKEOzuQRBGEYcj9BMu2QSlfwZbBosUHv/wAuxMbLhcj8H0f9l69hL2pB5PliQyCLNOglGrIZhn4LTlEhMFgwPeJnVIW/WWDkUHSNGXyhdawjbCINMF58RyeLYYwjd8zKfvFd/BkHsDH+TE4ngeu67AByrIE1w/4Gdf3eSwZwg8DCMKQRVDmmg1CauC2VcE2wiLPT+NT9qL/8z444xIurt+y3EUZdVmy3OleXhSQZylLPEtTNgqpA6uGJBvP9fg8imNWAoUHh8gWQlHyit6eQv59E/NEtDy7gMluBPvfvuKFu3YFRVFAWVYQDIcAVQlJmoHj2OC4LhuCjEPS932PFUEHGYcOyjqWUuB4X21fDlBKwdPff4PgAuBqedqFw97Mg8vFOybQkAMIwgCgrgAGNhNleSurI0vXRVHyuRc0OYLuVaQgyglbCOvTTZMDSO5710R6xAQoHIILBTf5OWd9x/Mhp0RmWZBEy25HoHOSOSJwnqjrilVU6Az8IICB47Iy+NkthPVk7sP59BA8z4OdX39iz1MiJFLDlz+CdZpDvFxy3FMC5Icsiw/yMOUOivswbMiGwyForZttsywBy4L7RUVbB0TE2cER/jk7QqoJyrLkoud82hQvVKDA/xhKqq2Bs6MQM6RihaoxpTxFlRbVBQJSAMd0VTVbIda812NVgaL6QGtWBE+sAKyBDXEUcTHl+l9vXQIkWESWyFP5SOSp5CTyZIxw5ylVis1Ae6gotm13V1GxwwaKY67uaAy2mX/g2GworXNQVqDIIEKe5uS2ShDrFJNohlLyShnbjGvK4TJfPoz68ra2TuPZSt0tNXZ/jCxUxmRJU2PfhTJvnieFSd0u8/QhhGluMdJ98/6nyNofEmsLaVkUtfJCImOEvLxw0DV5lK77bX8sQYzARKuEjSL3+oTl/MGNgO2b0l2LIrn2CYkn75NpX8oyt9xbGdcai35XQqKvvo0ibiUthMTbsihq12NSxsoiKXTI63TQ83RIn8zXH0/z0bxsmO719zYHiLKk3ThSeVdu42/9XbyvCmlFCYiNoe4zLs0rZPpz3v7+rJtbzqXdOLAlva4E8QgRFM9LSHR9razpWRpDi6b5aA4hvJrd210ANY8hFUh/vGwM2zdS/9nNGqFOVqwuC+17q4thCY01tdw9b3q77bXj+0lRIL/b7AKrX4Q2jqSV9K13VrM3LUo8Lx5Zl3PVer+J6YwTmRDpG7H7TFWnjQLK+LPPW03/qrE3DmzJ/1090CfS38r67V3o1xMSNn2i679PfUL6rlyxEaQt2W4rbBcg98mrSRcaeqUVg9GzsrfDY0S2VgeIt/p1gOwU62MfLFtvCvFaXMtefSv16We7gMiznzRJOY/WGHUbq0K0S4w9SYvcu2TZhsqDFSubQsUvKjMkIzxaD/4LWM0/LIC/4vjhEL402PxPjiDg9/ksieFLg0Xf7nSW8Veerf1uZ2BgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGAA/xB/ASb60ZwzjQG0AAAAAElFTkSuQmCC",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/velo_sposa.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

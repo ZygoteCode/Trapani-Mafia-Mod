@@ -101,6 +101,13 @@ public final class ChurchBells {
 		return n;
 	}
 
+	/** The bells of one church, so many strokes, a little quicker than those of the hours; not while they are ringing already. */
+	public static void suona(ServerLevel city, BlockPos at, int strokes) {
+		if (RINGING.stream().noneMatch(r -> r.at().equals(at))) {
+			RINGING.add(new Ringing(at, strokes, city.getGameTime()));
+		}
+	}
+
 	static int ringingNow() {
 		return RINGING.size();
 	}

@@ -1,0 +1,71 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/parrocchia/arco_sposi.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/arco_sposi",
+    "particle": "trapani_mafia:block/arredi/arco_sposi"
+  },
+  "elements": [
+    {
+      "name": "vaso_0",
+      "from": [
+        0.4,
+        0.0,
+        5.4
+      ],
+      "to": [
+        5.6,
+        5.0,
+        10.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            13.3,
+            1.25
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            13.3,
+            1.25
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            13.3,
+            1.25
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            13.3,
+            1.25
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            13.3,
+            1.3
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

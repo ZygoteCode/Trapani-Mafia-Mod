@@ -675,6 +675,45 @@ def sacchetto_farmacia():
 
 
 @thing
+def velo_sposa():
+    """The veil of a bride (phase 23): the circlet of small flowers, the tulle that falls behind."""
+    t = hat("velo_sposa", 2211)
+    tulle = lambda side, i, j, w, h: None if (i + j) % 2 and side in ("front", "back", "left", "right") else hexc("#FBF9F2")  # noqa: E731
+    t.box("corona", (-4.4, 6.4, -4.4), (8.8, 0.9, 8.8), lambda side, i, j, w, h: hexc(("#FFFFFF", "#F3D9DE", "#E8F0DC", "#FFFFFF")[(i * 3 + j) % 4]) if side != "down" else None)
+    t.box("sopra", (-4.2, 7.6, -2.6), (8.4, 0.7, 7.2), tulle)
+    t.box("dietro", (-4.2, -6, 4.3), (8.4, 14, 0.5), tulle)
+    for k, x in enumerate((-4.7, 4.3)):
+        t.box("lato_%d" % k, (x, -2, 0.6), (0.4, 9.8, 4), tulle)
+    return t
+
+
+@thing
+def bouquet():
+    """The bride's flowers: white, pale pink, some green, the ribbon that hangs."""
+    t = Thing("bouquet", 2212, 64)
+    t.box("gambi", (7, 1.4, 6), (2, 4, 2), plain("#6E9A5C"))
+    t.box("nastro", (6.7, 3, 5.7), (2.6, 1, 2.6), plain("#F4E6E4"))
+    t.box("coda", (7.4, -1.4, 5.5), (1.2, 4.4, 0.3), plain("#F4E6E4"))
+    t.box("foglie", (4.8, 5, 3.8), (6.4, 1.2, 6.4), plain("#7FA86A"))
+    for k, (x, y, z, c) in enumerate(((5, 6, 4, "#FFFFFF"), (8.2, 6.2, 4.2, "#F5D4DA"), (5.2, 6.1, 7.2, "#F5D4DA"), (8.4, 6, 7.4, "#FFFFFF"), (6.6, 7, 5.8, "#FFF8E6"))):
+        t.box("rosa_%d" % k, (x, y, z), (2.6, 2.2, 2.6), lambda side, i, j, w, h, c=c: shade(hexc(c), 0.9 if (i + j) % 3 == 0 else 1.0))
+    return t
+
+
+@thing
+def cestino_petali():
+    """A little basket of rose petals, for the children before the church."""
+    t = Thing("cestino_petali", 2213, 64)
+    wicker = lambda side, i, j, w, h: None if side == "up" else hexc("#C79A5E" if (i + j) % 2 else "#AD8048")  # noqa: E731
+    t.box("cesto", (4.6, 1, 4.6), (6.8, 4, 5), wicker)
+    t.box("petali", (5, 4.4, 5), (6, 0.9, 4.2), lambda side, i, j, w, h: hexc(("#E8798E", "#F6C6CF", "#FFFFFF", "#D9546E")[(i * 5 + j * 3) % 4]))
+    for k, x in enumerate((4.8, 10.6)):
+        t.box("manico_%d" % k, (x, 5, 6.8), (0.6, 4, 0.6), plain("#AD8048"))
+    t.box("manico_sopra", (4.8, 9, 6.8), (6.4, 0.6, 0.6), plain("#AD8048"))
+    return t
+
+
+@thing
 def borsa_spesa():
     """The shopping of an old lady (phase 20 [PV-30]): a string bag of green net with bread, tomatoes and a head of celery that sticks out."""
     t = Thing("borsa_spesa", 2203, 64)
@@ -1135,7 +1174,7 @@ def hanging(high, size, forward=0.0):
 
 
 ON_HEAD = display(gui={"rotation": [24, 214, 0], "translation": [0, -2.5, 0], "scale": [0.85, 0.85, 0.85]}, head={"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]})
-WORN = ("cappello_paglia", "berretto_vigile", "berretto_carabiniere", "berretto_polizia", "berretto_finanza", "berretto_marina", "berretto_banda", "cappello_capitano", "elmetto_cantiere", "berretto_lana", "cappello_viaggio", "cappellino_rosso",
+WORN = ("cappello_paglia", "velo_sposa", "berretto_vigile", "berretto_carabiniere", "berretto_polizia", "berretto_finanza", "berretto_marina", "berretto_banda", "cappello_capitano", "elmetto_cantiere", "berretto_lana", "cappello_viaggio", "cappellino_rosso",
         "cappellino_blu", "cuffie_antirumore", "cuffie_musica", "maschera", "sciarpa_granata")
 LYING = (90, 0, 0)  # what one carries flat: its top looks up while the arm hangs
 DISPLAY = {
@@ -1155,6 +1194,7 @@ DISPLAY = {
     "scatola_trasloco": display(((24, 0, 0), (-4.8, 3.0, 2.0), 0.66)),
     "tanica": display(hanging(10.6, 0.62)), "sacchetto_farmacia": display(hanging(8.6, 0.6)), "borsa_spesa": display(hanging(12.4, 0.66)), "cassetta_pane": display(((24, 0, 0), (-4.8, 3.0, 2.0), 0.66)), "secchio_calcinacci": display(hanging(12.7, 0.62)),
     "borsa_postino": display(hanging(13.0, 0.62)),
+    "bouquet": display(((24, 0, 0), (-3.4, 3.2, 1.6), 0.72)), "cestino_petali": display(hanging(9.4, 0.66)),
     "cannistru": display(hanging(11.2, 0.62)), "crisantemi": display(((24, 0, 0), (0, 3, 1), 0.7)), "ramo_alloro": display(((14, 0, 0), (0, 3, 1), 0.72)),
     "ciaramedda": display(((60, 0, 0), (-3.6, 4.4, 2.4), 0.78)),
 }

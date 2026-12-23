@@ -310,6 +310,9 @@ public final class Chiesa {
 				put("acquasantiera", at, 1, way, 1);
 			}
 			wall("candeliere_votivo", choir - 2, side, 1);
+			if (side > 0) {
+				wall("cassetta_offerte", 2, side, 1); // by the door (phase 23)
+			}
 		}
 		if (p.rooms >= 120) {
 			wall("confessionale", choir / 2, 1, 2);

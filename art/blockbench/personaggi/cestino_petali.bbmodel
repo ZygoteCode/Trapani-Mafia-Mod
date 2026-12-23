@@ -1,0 +1,478 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "cestino_petali",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "8af6c433-03e4-48c7-9bfe-b5b0c3bef152",
+			"name": "cesto",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				4.6,
+				1,
+				4.6
+			],
+			"to": [
+				11.4,
+				5,
+				9.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						6.8,
+						4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						14,
+						0,
+						19,
+						4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						7,
+						0,
+						13.8,
+						4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						19,
+						0,
+						24,
+						4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						4,
+						6.8,
+						9
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "a14648c0-05ea-4cfa-88fb-bf57eb4d0d15",
+			"name": "petali",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				5,
+				4.4,
+				5
+			],
+			"to": [
+				11,
+				5.3,
+				9.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						9,
+						6,
+						9.9
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						12,
+						9,
+						16.2,
+						9.9
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						6,
+						9,
+						12,
+						9.9
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						17,
+						9,
+						21.2,
+						9.9
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						7,
+						4,
+						13,
+						8.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						13,
+						4,
+						19,
+						8.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "f134a09d-3c71-42c2-a3c0-f7ba0a667de1",
+			"name": "manico_0",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				4.8,
+				5,
+				6.8
+			],
+			"to": [
+				5.4,
+				9,
+				7.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						24,
+						0,
+						24.6,
+						4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						26,
+						0,
+						26.6,
+						4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						25,
+						0,
+						25.6,
+						4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						27,
+						0,
+						27.6,
+						4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						22,
+						9,
+						22.6,
+						9.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						23,
+						9,
+						23.6,
+						9.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "128185cd-928d-4788-9754-03a62c8d84b1",
+			"name": "manico_1",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				10.6,
+				5,
+				6.8
+			],
+			"to": [
+				11.2,
+				9,
+				7.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						28,
+						0,
+						28.6,
+						4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						30,
+						0,
+						30.6,
+						4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						29,
+						0,
+						29.6,
+						4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						31,
+						0,
+						31.6,
+						4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						24,
+						9,
+						24.6,
+						9.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						25,
+						9,
+						25.6,
+						9.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "a678cca8-2120-4b79-8a4f-ac2418d3f23f",
+			"name": "manico_sopra",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 4,
+			"type": "cube",
+			"from": [
+				4.8,
+				9,
+				6.8
+			],
+			"to": [
+				11.2,
+				9.6,
+				7.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						26,
+						9,
+						32.4,
+						9.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						40,
+						9,
+						40.6,
+						9.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						33,
+						9,
+						39.4,
+						9.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						41,
+						9,
+						41.6,
+						9.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						42,
+						9,
+						48.4,
+						9.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						49,
+						9,
+						55.4,
+						9.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"8af6c433-03e4-48c7-9bfe-b5b0c3bef152",
+		"a14648c0-05ea-4cfa-88fb-bf57eb4d0d15",
+		"f134a09d-3c71-42c2-a3c0-f7ba0a667de1",
+		"128185cd-928d-4788-9754-03a62c8d84b1",
+		"a678cca8-2120-4b79-8a4f-ac2418d3f23f"
+	],
+	"textures": [
+		{
+			"uuid": "281ac4cf-463b-423e-a903-8d258d29f2ff",
+			"name": "cestino_petali.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADmklEQVR4nO3WzWscdRzH8ffMzmZJJVazu9nnZDdRWqQ+gFIUSj2otHgSpLaX/glGCIIX6cVeglZ8OngVn+oTSDHaQCmaGBHRSqmkNrAP3WRn9ilNtc1ms5kH+f021HsvIfB9XYaZ2fmxn+/v0fjq1JEgm02wvNIgl03gOC3iI1HWVm/g+QHRWJR2q00qNUK93iKdHtG/tUyD4ViUVrNNLpfErjXwg4BMut/W2GiS2vazjU2PwUgI30ffd3sueyJhfD/gpTdmDXaQlcn8H75R74dXQZPJOCHToNloE41H9Tv1bEWFyyV1iFqtqQtSd5q6CARQrNj6d47dRBW2WLYxTXC9gCAIGLBCGBELV1Uj2Mno2wWo2f3wKpj6w9Xlug7VqLd1b6l3dadFMhWnZjd1eNtu6o8nCmkq1x3yYyn9nQo4nk9TqthkM/02ByMWnU2XIADDMNjyfFzPJxIO6etOswpjKa5X67oHVa89UMigijKaSxAyTcpVh1QqfqdAOlw2gRq36lk6M0J5uwiu62PbDcbz/TYTybgeHb0tNQUsTMPQhVCFtUIm4ZC50/mx1DBW00AN8VwuQaXq6HsV7vkj08SuztK7UOOpLz7i3/nfGS3OEXv0OVa/vcDepTIPnXqf9YVL9M4vMHx6ckfn892wVO+qIa3mebni6OGvFi91jTz5CEkDbp67SOn4FIWzZwgIdPhuaYV9X75D55c/ufXdj2yUltmNTLUAqvBqsRsbS2E7TeIjMX1/7dgrBI/tY/iFZ9n7YJ7FY5Pcd/ggneIy2U+m6f56mbVzF7ldrJL5eJrdyFIrtpoGqXRcj4CJQopSxSE/mmR4o8DKydfIf36GIc/THyy++DITn72Ff+kq3R/mWS9WyX/6JsblJXYjq91aJZ2Os9q+oRe+6nKjv93VGuw/ekgvWMUTU0ycfZshYNPb0uE7M3O0/i6y/+v39EjozsyxG1kH159hz9OHGTr0OOUTU+QKD5N44ii3Ox16swu0rhU58M0H+H8ssj7zExErjOt5RE9Pcuv4FKuvvwsY3Fwq47pu0PvtCpvfz/Pz4Hn+Kq1xYPx+llb+YTx5r977DQxM08AKGXrXUEcBtU2qbVHpuZ4+gJkYDIRNvXWqlXXongH9Xm2dqlMGLJMt19dnlSvltTvtqZ3G9fsHjLBl8uqHC7tuYRZCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCMFd+g8WZLwVH+UZzgAAAABJRU5ErkJggg==",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/cestino_petali.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

@@ -28,8 +28,23 @@ public final class Sagrato {
 		return CityCalendar.weekday(day) == 6 && hour >= 11.9 && hour < 12.5 || hour >= 18.9 && hour < 19.3;
 	}
 
+	/** The same for the church of a priest, by its own hours (phase 23 [CC-1]). */
+	private static boolean after(Resident r, long day, double hour) {
+		it.trapanimafia.world.city.CityFeatures.Poi church = r.work().poiRef() == 0 ? null : it.trapanimafia.world.guide.Luoghi.di(r.work().poiRef(), r.work().x(), r.work().z());
+		if (church == null) {
+			return after(day, hour);
+		}
+		for (double h : it.trapanimafia.world.guide.Messe.ore(it.trapanimafia.world.guide.Messe.Comunita.PARROCCHIA, church.osmRef(), day)) {
+			double end = h + it.trapanimafia.world.guide.Messe.dura(day);
+			if (hour >= end && hour < end + 0.4) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	private static Programme.Duty duty(Resident r, long day, double hour) {
-		CityRepository.Loaded city = r.profession() == Profession.PRETE && after(day, hour) && r.work().hasPlace() ? CityRepository.get() : null;
+		CityRepository.Loaded city = r.profession() == Profession.PRETE && r.work().hasPlace() && after(r, day, hour) ? CityRepository.get() : null;
 		if (city == null) {
 			return null;
 		}

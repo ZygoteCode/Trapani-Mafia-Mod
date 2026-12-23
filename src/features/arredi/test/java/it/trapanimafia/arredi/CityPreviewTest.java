@@ -258,6 +258,18 @@ class CityPreviewTest {
 						System.out.println("lavagna " + f.luogo().kind() + " " + f.via() + " a " + s.x() + "," + s.z() + " verso " + f.verso() + " " + s.id().substring(s.id().indexOf('/')) + " " + raised);
 					}
 				}
+			} else if (v[0].equals("chiese")) { // the boards of the parishes, the arches of the weddings
+				for (var q : city.data().pois()) {
+					if (q.kind() != it.trapanimafia.world.city.CityEnums.PoiKind.PLACE_OF_WORSHIP || q.blockX() < x0 || q.blockX() >= x1 || q.blockZ() < z0 || q.blockZ() >= z1) {
+						continue;
+					}
+					var c = it.trapanimafia.events.chiesa.Parrocchie.di(city, q);
+					var x = it.trapanimafia.world.guide.Messe.cerimonia(c.comunita(), c.ref(), now.day());
+					boolean board = c.comunita() == it.trapanimafia.world.guide.Messe.Comunita.PARROCCHIA && town.raise(it.trapanimafia.events.chiesa.Parrocchie.bacheca(c));
+					boolean arch = x != null && x.tipo() == it.trapanimafia.world.guide.Messe.Tipo.MATRIMONIO && town.raise(it.trapanimafia.events.chiesa.Parrocchie.arco(c, x.ora()));
+					up += (board ? 1 : 0) + (arch ? 1 : 0);
+					System.out.println("chiesa " + c.nome() + " sagrato " + c.sagrato()[0] + "," + c.sagrato()[1] + " bacheca " + board + " arco " + arch + " " + x);
+				}
 			} else if (v[0].equals("vendesi")) { // the boards of the homes for sale in the city
 				for (var f : it.trapanimafia.realestate.compra.Vendesi.fronti(city, now.day(), x0, z0, Math.max(x1 - x0, z1 - z0))) {
 					var s = it.trapanimafia.realestate.compra.Vendesi.cartello(city, f, now.day());

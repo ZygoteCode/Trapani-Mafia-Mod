@@ -35,7 +35,9 @@ public enum Accessorio {
 	/** The bucket of rubble of the masons (phase 20 [PV-17]): who mends an old house carries it to the skip. */
 	SECCHIO_CALCINACCI(false),
 	/** What one carries for others (phase 20 [PV-30, PV-36]): the bag of the chemist on duty, the shopping of an old lady, the bread for the island. */
-	SACCHETTO_FARMACIA(false), BORSA_SPESA(false), CASSETTA_PANE(false);
+	SACCHETTO_FARMACIA(false), BORSA_SPESA(false), CASSETTA_PANE(false),
+	/** For the weddings (phase 23): the veil, the flowers, the basket of petals. */
+	VELO_SPOSA(true), BOUQUET(false), CESTINO_PETALI(false);
 
 	private final boolean worn;
 
