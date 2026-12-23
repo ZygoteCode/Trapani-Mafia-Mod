@@ -6,6 +6,7 @@ import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.city.CityEnums.PoiKind;
 import it.trapanimafia.world.client.Navigator;
+import it.trapanimafia.world.guide.Bottega;
 import it.trapanimafia.world.guide.Guida;
 import it.trapanimafia.world.guide.Orari;
 import net.minecraft.client.Minecraft;
@@ -49,22 +50,31 @@ final class Places {
 	}
 
 	/** "Aperto fino alle 13:00", "Chiuso, apre alle 16:30", or null for what has no hours. */
-	static Component hours(PoiKind kind) {
+	static Component hours(Guida.Found f) {
+		PoiKind kind = f.poi();
 		if (!Orari.kept(kind)) {
 			return null;
 		}
 		double[] now = now();
-		boolean open = Orari.open(kind, (long) now[0], now[1]);
-		double next = Orari.next(kind, (long) now[0], now[1]);
+		long day = (long) now[0];
+		Bottega.Motivo why = Bottega.di(kind, f.ref(), day).motivo();
+		if (why == Bottega.Motivo.TURNO) {
+			return Component.translatable("trapani_mafia.bottega.turno");
+		}
+		boolean open = Bottega.aperta(kind, f.ref(), day, now[1]);
+		double next = Bottega.prossima(kind, f.ref(), day, now[1]);
+		if (!open && (why == Bottega.Motivo.FERIE || why == Bottega.Motivo.LUTTO || why == Bottega.Motivo.RIPOSO)) {
+			return Component.translatable("trapani_mafia.bottega." + why.key());
+		}
 		if (next < 0) {
 			return Component.translatable(open ? "trapani_mafia.guida.aperto" : "trapani_mafia.guida.chiuso_oggi");
 		}
 		return Component.translatable(open ? "trapani_mafia.guida.aperto_fino" : "trapani_mafia.guida.apre", Orari.clock(next));
 	}
 
-	static boolean open(PoiKind kind) {
+	static boolean open(Guida.Found f) {
 		double[] now = now();
-		return Orari.open(kind, (long) now[0], now[1]);
+		return Bottega.aperta(f.poi(), f.ref(), (long) now[0], now[1]);
 	}
 
 	/** A point of the map that is no place: the street and the number nearest to it. */

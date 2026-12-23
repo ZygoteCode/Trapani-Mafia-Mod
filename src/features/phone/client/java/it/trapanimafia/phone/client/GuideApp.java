@@ -237,10 +237,10 @@ final class GuideApp implements PhoneApps.App {
 			int row = y;
 			PlaceIcon.of(f).draw(g, x, y + 2, f.colour());
 			g.text(font, font.plainSubstrByWidth(Places.name(f).getString(), w - 36), x + 20, y + 1, Places.INK, false);
-			Component state = f.poi() == null ? null : Places.hours(f.poi());
+			Component state = f.poi() == null ? null : Places.hours(f);
 			String what = Places.what(f).getString();
 			g.text(font, font.plainSubstrByWidth(what, w - 36), x + 20, y + 11, Places.GREY, false);
-			if (state != null && !Places.open(f.poi())) {
+			if (state != null && !Places.open(f)) {
 				// what is shut says so in a glance
 				g.fill(x + 11, y + 13, x + 17, y + 19, 0xFFF4F1EA);
 				g.fill(x + 12, y + 14, x + 16, y + 18, Places.RED);
@@ -291,11 +291,11 @@ final class GuideApp implements PhoneApps.App {
 		g.text(font, Places.what(f), x + 21, ty, Places.GREY, false);
 		y = Math.max(y + 20, ty + 14);
 		if (f.poi() != null) {
-			Component state = Places.hours(f.poi());
+			Component state = Places.hours(f);
 			if (state != null) {
-				Talianu.text(g, font, state, x, y, Places.open(f.poi()) ? Places.GREEN : Places.RED, false);
+				Talianu.text(g, font, state, x, y, Places.open(f) ? Places.GREEN : Places.RED, false);
 				y += 11;
-				double[] today = Orari.of(f.poi(), (long) Places.now()[0]);
+				double[] today = it.trapanimafia.world.guide.Bottega.di(f.poi(), f.ref(), (long) Places.now()[0]).ore();
 				StringBuilder hours = new StringBuilder();
 				for (int k = 0; today != null && k + 1 < today.length; k += 2) {
 					hours.append(hours.isEmpty() ? "" : ", ").append(Orari.clock(today[k])).append("-").append(Orari.clock(today[k + 1]));

@@ -35,6 +35,7 @@ final class Avvisi {
 	static void register() {
 		PayloadTypeRegistry.clientboundPlay().register(Bacheca.TYPE, Bacheca.CODEC);
 		Usi.on(Avvisi::board, "bacheca");
+		Usi.on(Avvisi::blackboard, "lavagna_bottega_*");
 		Usi.on((p, level, pos, state) -> {
 			level.playSound(null, pos, SoundEvents.BOOK_PAGE_TURN.value(), SoundSource.PLAYERS, 0.8f, 1);
 			Gazzetta.read(p);
@@ -42,6 +43,33 @@ final class Avvisi {
 		}, "pila_giornali", "set_tavolo_bar", "menabo");
 		Usi.on(Avvisi::calendar, "calendario");
 		Usi.on(Avvisi::clock, "orologio_parete");
+	}
+
+	/** The blackboard before a shop (phase 22 [CO-2]): its name, its hours of today, why it is shut; before a pharmacy, which one is on duty. */
+	private static boolean blackboard(ServerPlayer p, ServerLevel level, BlockPos pos, BlockState state) {
+		var near = it.trapanimafia.world.guide.Luoghi.vicini(pos.getX(), pos.getZ(), 22, k -> it.trapanimafia.world.guide.Orari.kept(k) && k != it.trapanimafia.world.city.CityEnums.PoiKind.ATM);
+		var data = it.trapanimafia.world.CityRepository.ready(pos.getX(), pos.getZ());
+		if (near.isEmpty() || data == null) {
+			return false;
+		}
+		var shop = near.getFirst();
+		long day = CityCalendar.day(level.getOverworldClockTime());
+		var g = it.trapanimafia.world.guide.Bottega.di(shop.kind(), shop.osmRef(), day);
+		String name = data.data().string(shop.name()), hours = g.scritto();
+		String k = "trapani_mafia.bottega.";
+		p.sendSystemMessage(Component.literal(name == null ? "" : name).withStyle(net.minecraft.ChatFormatting.GOLD));
+		if (g.motivo() != it.trapanimafia.world.guide.Bottega.Motivo.NESSUNO) {
+			p.sendSystemMessage(Component.translatable(k + g.motivo().key()));
+		}
+		if (g.motivo() != it.trapanimafia.world.guide.Bottega.Motivo.TURNO) {
+			p.sendSystemMessage(hours.isEmpty() ? Component.translatable(k + "chiuso") : Component.translatable(k + "orario", hours));
+		}
+		int off = it.trapanimafia.world.live.Lavagnette.sconto(shop.osmRef(), day);
+		if (off > 0 && (shop.kind() == it.trapanimafia.world.city.CityEnums.PoiKind.CLOTHES || shop.kind() == it.trapanimafia.world.city.CityEnums.PoiKind.SHOES || shop.kind() == it.trapanimafia.world.city.CityEnums.PoiKind.GIFT)) {
+			p.sendSystemMessage(Component.translatable(k + "saldi", off).withStyle(net.minecraft.ChatFormatting.RED));
+		}
+		level.playSound(null, pos, SoundEvents.BOOK_PAGE_TURN.value(), SoundSource.PLAYERS, 0.5f, 1.3f);
+		return true;
 	}
 
 	private static boolean board(ServerPlayer p, ServerLevel level, BlockPos pos, BlockState state) {

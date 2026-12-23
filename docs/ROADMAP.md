@@ -455,13 +455,13 @@ Ogni comune della provincia come luogo da abitare: area generata, stile urbano, 
 ## Fase 22 — Il commercio, gli orari e le botteghe ⏳ (richiesta del 20 dicembre 2026; da [studi/COMMERCIO_ORARI_NEGOZI.md](studi/COMMERCIO_ORARI_NEGOZI.md) [CO])
 
 **Il tempo delle serrande** [CO-1-17]
-⏳ Tabella degli orari per tipo di bottega con pausa, riposo, stagione e festivi (`OpeningPlan`, dati in `data/trapani_mafia/orari`), la saracinesca che si alza e si abbassa con l'orologio, il cartello sulla porta con ferie e lutti [CO-1, CO-2]. La controra delle botteghe, l'alba dei forni e dei bar, il forno con lo sportello di notte, domenica e festivi, estate e inverno [CO-3, CO-4, CO-5, CO-6, CO-7].
-⏳ Le farmacie di turno con il cartello e il campanello (app nel telefono), il negozio automatico h24 e i distributori senza farmaci, le edicole e i chioschi, la sera nelle vie del commercio [CO-8, CO-9, CO-10, CO-11].
+✅ **Ogni bottega il suo orario** [CO-1…CO-8] (v0.11.0: `Bottega`: un quarto d'ora prima o dopo, una su sei fa orario continuato, il giorno di riposo, l'orario d'estate, le ferie di Ferragosto, i lutti e i «torno subito»; serrande, luci, mappa e commercianti seguono lo stesso orario; le farmacie della città fanno i turni per la notte e i festivi; davanti ai negozi le lavagnette dicono se è aperto e perché no, e con un clic si leggono gli orari). La controra, l'alba dei fornai e la domenica c'erano già.
+⏳ Lo sportello di notte del forno, il negozio automatico h24, le edicole che commentano le notizie, più folla la sera nelle vie del commercio [CO-5, CO-9, CO-10, CO-11].
 ⏳ La Marina di notte, il piano acustico con il comitato dei residenti, le gelaterie dopo cena, i locali serali, i lidi d'estate e la discoteca (solo 14+ nelle modalità previste) [CO-12, CO-13, CO-14, CO-15, CO-16, CO-17].
 
 **Vestiti e botteghe di stoffa** [CO-18-26]
-⏳ Catalogo dell'abbigliamento per categorie (uomo, donna, bambini, intimo, sportivo, cerimonia, pelletteria, scarpe, merceria, outlet), camerino con specchio, vestiti che si indossano e guardaroba dei cittadini per stagione, mestiere e festa [CO-18, CO-19, CO-20].
-⏳ I saldi con le date ufficiali (inverno dal 5 gennaio al 15 marzo, estate dal 3 luglio al 15 settembre 2027) e la regola del prezzo più basso dei 30 giorni, l'atelier da cerimonia, il sarto, la merceria, il calzolaio, il centro commerciale di periferia [CO-21, CO-22, CO-23, CO-24, CO-25, CO-26].
+✅ **Vestiti che si indossano e saldi** [CO-18, CO-19, CO-21] (v0.11.0: sedici capi disegnati, dalla giacca di velluto alla camicia con le sarde, che gli altri vedono addosso; nei negozi di abiti il camerino e lo specchio, dove ci si guarda prima di comprare; chi è vestito per l'occasione fa buona impressione; i saldi d'inverno e d'estate con lo sconto che cresce e il prezzo di prima barrato).
+⏳ Guardaroba dei cittadini per stagione, abiti da cerimonia, bambini e intimo; il sarto, la merceria, il calzolaio, il centro commerciale di periferia [CO-20, CO-22…CO-26].
 
 **Le botteghe specializzate** [CO-27-43]
 ⏳ Ferramenta, duplicato delle chiavi (solo le proprie), ottico, gioielliere e corallaro, orologiaio, profumeria ed erboristeria senza consigli medici [CO-27, CO-28, CO-29, CO-30, CO-31, CO-32].

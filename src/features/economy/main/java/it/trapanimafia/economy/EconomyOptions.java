@@ -13,6 +13,7 @@ import it.trapanimafia.residents.model.Activity;
 import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.residents.sim.RoutinePlanner;
 import it.trapanimafia.world.guide.Luoghi;
+import it.trapanimafia.world.city.CityEnums.PoiKind;
 import it.trapanimafia.world.city.CityFeatures.Poi;
 import it.trapanimafia.world.live.Fair;
 import it.trapanimafia.world.live.Marineria;
@@ -97,7 +98,7 @@ final class EconomyOptions implements DialogueOptions.Provider {
 				Item item = BuiltInRegistries.ITEM.getValue(Identifier.parse(o.itemId()));
 				int left = ShopCatalog.available(shop.kind(), o.itemId(), state.stock.getOrDefault(o.itemId(), 0), o.dailyStock(), hour);
 				out.add(new Option("compra:" + o.itemId(), Component.translatable("trapani_mafia.economy.option.item",
-						new ItemStack(item).getHoverName(), Money.format(price(o, RoutinePlanner.day(npc.level().getOverworldClockTime()))), left), order++));
+						new ItemStack(item).getHoverName(), Money.format(price(shop, o, RoutinePlanner.day(npc.level().getOverworldClockTime()))), left), order++));
 			}
 			out.add(new Option("negozio_fine", Component.translatable("trapani_mafia.economy.option.done"), 900));
 			return;
@@ -119,8 +120,16 @@ final class EconomyOptions implements DialogueOptions.Provider {
 		}
 	}
 
-	private static long price(ShopCatalog.Offer o, long day) {
+	/** Whether a counter takes part in the sales: clothes, shoes, presents. */
+	static boolean saldi(Counter shop) {
+		return shop.kind() == PoiKind.CLOTHES || shop.kind() == PoiKind.SHOES || shop.kind() == PoiKind.GIFT;
+	}
+
+	static long price(Counter shop, ShopCatalog.Offer o, long day) {
 		long price = o.priceCents() * TrapaniConfig.get().economy.priceMultiplierPercent / 100;
+		if (saldi(shop)) { // the discount is counted on the lowest price of the last thirty days, which here is always the same (phase 22 [CO-21])
+			price = Math.round(price * (100 - it.trapanimafia.world.live.Lavagnette.sconto(shop.ref(), day)) / 1000.0) * 10;
+		}
 		// the fish follows the sea; to the ten cents, as it is written on the cards
 		return Marineria.fish(o.itemId()) ? Math.round(price * Marineria.price(day) / 1000.0) * 10 : price;
 	}
@@ -201,7 +210,7 @@ final class EconomyOptions implements DialogueOptions.Provider {
 		if (!fits(player.getInventory(), stack)) {
 			return line(npc, r, player, "shop_hands_full");
 		}
-		long price = price(offer, day);
+		long price = price(shop, offer, day);
 		if (!EconomyService.pay(player, price, "trapani_mafia.ledger.purchase", stack.getHoverName().getString() + " — " + shop.name())) {
 			return line(npc, r, player, "shop_broke");
 		}

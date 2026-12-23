@@ -28,6 +28,8 @@ Saldo iniziale configurabile (`economy.startingCashCents`, `startingBankCents`).
 - Dalla v0.11.0 vendono anche tabaccai, macellai ed enoteche; alimentari e fruttivendoli hanno gli ingredienti della cucina di casa (semola, busiate, pomodori, mandorle, basilico, caffè macinato). La **cooperativa** dei beni confiscati (`ShopCatalog.stall("cooperativa")`) vende allo stesso prezzo degli altri.
 - Ordine atomico di un acquisto: scorta > 0 → spazio nell'inventario → fondi → addebito → consegna → scorta − 1 → incasso + prezzo. Se un controllo fallisce non cambia nulla e il commerciante risponde («Finìu!», «Hai i manu chini!», «Ccà un si fa crèditu»).
 
+**Orari e saldi** (fase 22, `world/guide/Bottega`): l'orario di ogni negozio parte da quello del suo mestiere (`Orari`) e cambia con il numero che il negozio ha sulla mappa. Nei saldi (gennaio-febbraio, luglio-agosto) abiti, scarpe e regali scendono dal 20-30% fino al 50%, sul prezzo più basso di prima, che nel gioco è sempre lo stesso. I vestiti (`shop/Vestiti`, da € 22 a € 89) non proteggono: fanno solo figura.
+
 ## Altre spese e relazioni
 
 - «Offri un caffè» (€ 1,20) a qualunque cittadino, una volta al giorno: simpatia +4, fiducia +1.

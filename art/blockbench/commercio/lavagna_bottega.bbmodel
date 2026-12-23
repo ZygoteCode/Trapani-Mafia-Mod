@@ -1,0 +1,658 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "lavagna_bottega",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 16,
+		"height": 16
+	},
+	"elements": [
+		{
+			"uuid": "694d5422-5195-49c4-a88a-dc19786bc524",
+			"name": "tavola",
+			"origin": [
+				8,
+				13.4,
+				6
+			],
+			"rotation": [
+				9,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				3,
+				1.2,
+				5.2
+			],
+			"to": [
+				13,
+				13.4,
+				5.9
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						11,
+						11.5
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0,
+			"rotation_axis": "x"
+		},
+		{
+			"uuid": "e0375cda-ed15-466a-a620-516c9f5ffcc2",
+			"name": "dietro",
+			"origin": [
+				8,
+				13.4,
+				9
+			],
+			"rotation": [
+				-9,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				3,
+				1.2,
+				8.8
+			],
+			"to": [
+				13,
+				13.4,
+				9.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0,
+			"rotation_axis": "x"
+		},
+		{
+			"uuid": "a539ebd6-9085-4748-8e13-71f41b576f3c",
+			"name": "piede_0",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				3,
+				0,
+				3.2
+			],
+			"to": [
+				4,
+				1.2,
+				4.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "c9e1cfed-a343-4f8e-bfde-378a2ca4c375",
+			"name": "piede_dietro_0",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				3,
+				0,
+				10.6
+			],
+			"to": [
+				4,
+				1.2,
+				12
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "f4050b4d-cee8-4ee9-91a9-77a26ec7348b",
+			"name": "piede_1",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 4,
+			"type": "cube",
+			"from": [
+				12,
+				0,
+				3.2
+			],
+			"to": [
+				13,
+				1.2,
+				4.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "c39265c1-4e3e-4577-b5c2-bcb549a60632",
+			"name": "piede_dietro_1",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 5,
+			"type": "cube",
+			"from": [
+				12,
+				0,
+				10.6
+			],
+			"to": [
+				13,
+				1.2,
+				12
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "a2cda453-5c16-4c65-a0ae-5b81fd25cf7e",
+			"name": "cerniera",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 6,
+			"type": "cube",
+			"from": [
+				3.4,
+				13.2,
+				5.4
+			],
+			"to": [
+				12.6,
+				14,
+				9.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						13.5,
+						11,
+						16
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"694d5422-5195-49c4-a88a-dc19786bc524",
+		"e0375cda-ed15-466a-a620-516c9f5ffcc2",
+		"a539ebd6-9085-4748-8e13-71f41b576f3c",
+		"c9e1cfed-a343-4f8e-bfde-378a2ca4c375",
+		"f4050b4d-cee8-4ee9-91a9-77a26ec7348b",
+		"c39265c1-4e3e-4577-b5c2-bcb549a60632",
+		"a2cda453-5c16-4c65-a0ae-5b81fd25cf7e"
+	],
+	"textures": [
+		{
+			"uuid": "a3384e71-43ca-4c88-908e-eadd21e66f27",
+			"name": "lavagna_bottega_aperto.png",
+			"source": "data:image/png;base64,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",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/lavagna_bottega_aperto.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 16,
+			"uv_height": 16,
+			"folder": "block/arredi",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

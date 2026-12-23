@@ -58,9 +58,10 @@ public final class ShopCatalog {
 		OFFERS.put(PoiKind.DELI, List.of(new Offer("trapani_mafia:pecorino", 450, 20), new Offer("trapani_mafia:olive_condite", 300, 20),
 				new Offer("trapani_mafia:aglio_nubia", 600, 10), new Offer("trapani_mafia:sale_trapani", 250, 24), new Offer("trapani_mafia:ricotta", 320, 14), new Offer("trapani_mafia:busiate", 240, 20),
 				new Offer(Forno.MUDDICA, 180, 8)));
-		OFFERS.put(PoiKind.CLOTHES, List.of(new Offer("minecraft:leather_chestplate", 6900, 6), new Offer("minecraft:leather_leggings", 4900, 6),
+		OFFERS.put(PoiKind.CLOTHES, List.of(new Offer("trapani_mafia:camicia_lino", 4900, 4), new Offer("trapani_mafia:maglia_righe", 2200, 4), new Offer("trapani_mafia:camicia_sarde", 3500, 4), new Offer("trapani_mafia:giacca_velluto", 8900, 4), new Offer("trapani_mafia:maglione_lana", 5200, 4), new Offer("trapani_mafia:impermeabile", 5900, 4), new Offer("trapani_mafia:camicetta_fiori", 3400, 4),
+				new Offer("trapani_mafia:jeans", 4900, 4), new Offer("trapani_mafia:pantaloni_lino", 4500, 4), new Offer("trapani_mafia:pantaloni_velluto", 5500, 4), new Offer("trapani_mafia:gonna_fiori", 3900, 4), new Offer("trapani_mafia:bermuda", 2400, 4),
 				new Offer("trapani_mafia:coppola", 3500, 6), new Offer("trapani_mafia:ventaglio", 900, 10)));
-		OFFERS.put(PoiKind.SHOES, List.of(new Offer("minecraft:leather_boots", 5500, 12)));
+		OFFERS.put(PoiKind.SHOES, List.of(new Offer("trapani_mafia:scarpe_cuoio", 7900, 8), new Offer("trapani_mafia:sandali", 2900, 8), new Offer("trapani_mafia:scarpe_ginnastica", 5900, 8), new Offer("trapani_mafia:stivali_gomma", 2600, 8)));
 		OFFERS.put(PoiKind.HARDWARE, List.of(new Offer("minecraft:bucket", 900, 12), new Offer("minecraft:lantern", 1800, 10), new Offer("minecraft:shears", 1200, 8),
 				new Offer("minecraft:flower_pot", 400, 20), new Offer("minecraft:ladder", 1500, 12),
 				// the tanks and the autoclave of the water by turns (phase 19 [UL-6]): indicative prices
@@ -92,9 +93,9 @@ public final class ShopCatalog {
 		STALLS.put("pesce", List.of(new Offer("minecraft:cod", 600, 30), new Offer("minecraft:salmon", 800, 16), new Offer("trapani_mafia:sgombro", 400, 30)));
 		// straight from the boat: less than at the market
 		STALLS.put("pescato", List.of(new Offer("trapani_mafia:sgombro", 300, 40), new Offer("minecraft:cod", 480, 30), new Offer("minecraft:salmon", 680, 12)));
-		STALLS.put("abiti", List.of(new Offer("minecraft:leather_chestplate", 3900, 10), new Offer("minecraft:leather_leggings", 2500, 10), new Offer("trapani_mafia:coppola", 1500, 12),
+		STALLS.put("abiti", List.of(new Offer("trapani_mafia:maglia_righe", 1300, 10), new Offer("trapani_mafia:camicia_sarde", 2100, 10), new Offer("trapani_mafia:camicetta_fiori", 2000, 10), new Offer("trapani_mafia:jeans", 2900, 10), new Offer("trapani_mafia:bermuda", 1400, 10), new Offer("trapani_mafia:gonna_fiori", 2300, 10), new Offer("trapani_mafia:coppola", 1500, 12),
 				new Offer("trapani_mafia:ventaglio", 500, 20)));
-		STALLS.put("scarpe", List.of(new Offer("minecraft:leather_boots", 2500, 24)));
+		STALLS.put("scarpe", List.of(new Offer("trapani_mafia:sandali", 1700, 14), new Offer("trapani_mafia:scarpe_ginnastica", 3500, 14), new Offer("trapani_mafia:stivali_gomma", 1600, 14)));
 		STALLS.put("borse", List.of(new Offer("trapani_mafia:coffa", 1500, 12), new Offer("minecraft:bundle", 1200, 12)));
 		STALLS.put("stoffe", List.of(new Offer("minecraft:white_wool", 300, 32), new Offer("minecraft:red_wool", 300, 32), new Offer("minecraft:blue_wool", 300, 32),
 				new Offer("minecraft:white_carpet", 250, 32)));

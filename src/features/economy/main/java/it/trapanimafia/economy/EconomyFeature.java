@@ -66,6 +66,7 @@ public final class EconomyFeature implements ModInitializer {
 		// in the middle of summer the paper reminds the town of the scursunera, which few bars still make (phase 11 [5])
 		it.trapanimafia.phone.NewsDesk.addSpecial(day -> it.trapanimafia.core.CityCalendar.cycleDay(day) == 13 ? "trapani_mafia.news.special.scursunera" : null);
 		it.trapanimafia.economy.shop.Merci.register();
+		it.trapanimafia.economy.shop.Vestiti.register();
 		DialogueOptions.register(OPTIONS);
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> EconomyService.wallet(handler.player));
 		Vendita.register();
@@ -79,6 +80,21 @@ public final class EconomyFeature implements ModInitializer {
 				.then(Commands.literal("dai").requires(TrapaniCommands.ADMIN)
 						.then(Commands.argument("giocatore", EntityArgument.player())
 								.then(Commands.argument("euro", IntegerArgument.integer(1, 1_000_000)).executes(EconomyFeature::give))))));
+	}
+
+	/** One thing somebody sells now: its price of today, what it costs when there are no sales, how many are left. */
+	public record Merce(String item, long cents, long intero, int resto) {
+	}
+
+	/** What a shopkeeper sells now, for who looks at it all at once: the fitting room, the window. */
+	public static java.util.List<Merce> merce(ServerPlayer player, CittadinoEntity npc) {
+		EconomyOptions.Counter shop = npc.resident() == null ? null : OPTIONS.counter(npc, npc.resident());
+		if (shop == null) {
+			return java.util.List.of();
+		}
+		long day = it.trapanimafia.core.CityCalendar.day(npc.level().getOverworldClockTime());
+		ShopStock.Shop state = shops(player.level().getServer()).open(shop.ref(), shop.offers(), day);
+		return shop.offers().stream().map(o -> new Merce(o.itemId(), EconomyOptions.price(shop, o, day), o.priceCents(), state.stock.getOrDefault(o.itemId(), 0))).toList();
 	}
 
 	/** Who sells in the street now, and what: the goods of the stalls ({@link ShopCatalog#stall}). */

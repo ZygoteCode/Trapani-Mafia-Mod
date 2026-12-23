@@ -20,7 +20,7 @@ import it.trapanimafia.world.gen.interior.Interior;
 import it.trapanimafia.world.gen.interior.Space;
 import it.trapanimafia.world.gen.interior.Trade;
 import it.trapanimafia.world.gen.interior.Use;
-import it.trapanimafia.world.guide.Orari;
+import it.trapanimafia.world.guide.Bottega;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -306,7 +306,8 @@ public final class LotLife {
 			return false;
 		}
 		PoiKind k = kind != null ? kind : trade != null ? PoiKind.SHOP_OTHER : PoiKind.OFFICE;
-		return Orari.open(k, m.day, (h + 24) % 24) || late > 0 && Orari.open(k, m.day, (h - late + 24) % 24);
+		long ref = kind != null ? poiRef : 0;
+		return Bottega.aperta(k, ref, m.day, (h + 24) % 24) || late > 0 && Bottega.aperta(k, ref, m.day, (h - late + 24) % 24);
 	}
 
 	/**

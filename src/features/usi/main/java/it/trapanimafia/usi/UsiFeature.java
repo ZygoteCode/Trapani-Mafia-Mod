@@ -24,6 +24,7 @@ public final class UsiFeature implements ModInitializer {
 		Mestieri.register();
 		it.trapanimafia.usi.corallo.Bottega.register();
 		Avvisi.register();
+		Prova.register();
 		Palina.register();
 		Banchi.register();
 		Strada.register();

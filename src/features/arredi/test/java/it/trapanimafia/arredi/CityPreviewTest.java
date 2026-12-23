@@ -250,6 +250,14 @@ class CityPreviewTest {
 						}
 					}
 				}
+			} else if (v[0].equals("lavagne")) { // the blackboards before the shops
+				for (var f : it.trapanimafia.world.live.Lavagnette.botteghe(city, x0, z0, Math.max(x1 - x0, z1 - z0))) {
+					for (var s : it.trapanimafia.world.live.Lavagnette.cose(java.util.List.of(f), now.day())) {
+						boolean raised = town.raise(s);
+						up += raised ? 1 : 0;
+						System.out.println("lavagna " + f.luogo().kind() + " " + f.via() + " a " + s.x() + "," + s.z() + " verso " + f.verso() + " " + s.id().substring(s.id().indexOf('/')) + " " + raised);
+					}
+				}
 			} else if (v[0].equals("vendesi")) { // the boards of the homes for sale in the city
 				for (var f : it.trapanimafia.realestate.compra.Vendesi.fronti(city, now.day(), x0, z0, Math.max(x1 - x0, z1 - z0))) {
 					var s = it.trapanimafia.realestate.compra.Vendesi.cartello(city, f, now.day());

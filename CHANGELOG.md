@@ -15,6 +15,11 @@
 - **Case del Comune** per chi ha poco, e la casa della prozia, che arriva con una lettera.
 - **Occhio agli annunci**: ce ne sono di finti. Il prezzo troppo basso, il proprietario all'estero, la fretta: si riconoscono prima di pagare, e chi ci è cascato può denunciare.
 
+### Il commercio, gli orari e le botteghe (fase 22)
+- **Ogni negozio il suo orario**: chi fa la pausa e chi no, chi riposa il martedì, chi a Ferragosto è al mare. Lo dicono la serranda, la mappa e la lavagnetta davanti alla porta. Di notte e nei festivi c'è la farmacia di turno.
+- **Vestiti veri**: giacca di velluto, maglia a righe, camicia con le sarde, gonna a fiori, impermeabile, sandali e altri dieci capi da indossare, provandoli allo specchio del camerino.
+- **I saldi** d'inverno e d'estate, con il prezzo di prima barrato.
+
 ### Corretto
 - **Al volante**: l'esame di guida conta davvero la velocità e gli stop, il vigile ferma chi guida senza patente, la gente si scansa, le fermate di autobus, scuolabus, navetta, autobotte e camion valgono solo da fermi. Prima il server credeva sempre fermi i mezzi guidati dai giocatori.
 - **Il carburante si consuma**: il livello si vede salendo, la riserva avvisa, la pompa fa pagare quello che manca.

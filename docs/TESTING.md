@@ -100,6 +100,8 @@
 | `UsoTest` | affittare e vendere: quanto rende un anno, chi resta indietro e come se ne esce, le notti d'estate e d'inverno, i prezzi senza salti, nessun guadagno a comprare e rivendere; scrive `build/pagine/uso.json` |
 | `AgenteTest` | l'esame non si passa tirando a caso, quasi ogni casa ha il suo cliente, chi tace un difetto perde la reputazione |
 | `ViciniTest` | due cicli di scale: favori, liti sempre risolvibili, rumori, graduatoria, eredità |
+| `BottegaTest` | gli orari dei negozi uno per uno: nessuna fascia impossibile, la controra, Ferragosto, i turni delle farmacie |
+| `VestitiTest` | ogni capo è in vendita e ha le sue immagini, i saldi durano quanto devono, che cosa sta bene in quale giorno |
 | `VendesiTest` | i cartelli delle case in vendita: accanto alla porta, altri la settimana dopo |
 | `ManovraTest` | davanti a una strada chiusa o a un ostacolo: nessuno resta fermo per sempre, nessuno investe chi ha dietro |
 | `VilleggiantiTest` | chi viene nei paesi: quanti ad agosto e a febbraio, chi è al mare a mezzogiorno, sempre gli stessi |

@@ -45,6 +45,12 @@ public final class RoutinePlanner {
 	 */
 	public static Activity activity(Resident r, long clockTime) {
 		Activity a = plannedActivity(r, clockTime);
+		if (a == Activity.WORK && r.work().poiRef() != 0) { // the shop is shut for holidays, for rest, for a mourning (phase 22 [CO-2])
+			it.trapanimafia.world.city.CityFeatures.Poi shop = it.trapanimafia.world.guide.Luoghi.di(r.work().poiRef(), r.work().x(), r.work().z());
+			if (shop != null && it.trapanimafia.world.guide.Bottega.chiusa(shop.kind(), shop.osmRef(), day(clockTime))) {
+				a = hour(clockTime) >= 10 && hour(clockTime) < 12 || hour(clockTime) >= 17.5 ? Activity.PASSEGGIATA : Activity.HOME;
+			}
+		}
 		if ((a == Activity.PASSEGGIATA || a == Activity.MARKET || a == Activity.VISIT)
 				&& it.trapanimafia.core.CityWeather.sciroccoAfternoon(day(clockTime), hour(clockTime))) {
 			return Activity.HOME;

@@ -502,6 +502,13 @@ PIECES = {
     "cartello_completo": dict(names=("Cartello «Parcheggio completo»", "Car Park Full Sign", "Cartellu «Parcheggiu chinu»"), parts=POST, sound="metal", hard=0.8),
     "cartello_navetta": dict(names=("Fermata della navetta", "Shuttle Stop", "Firmata dâ navetta"), parts=POST, sound="metal", hard=0.8),
     "lavagna_spiaggia": dict(names=("Lavagna «Oggi posti finiti»", "Beach Full Blackboard", "Lavagna «Oggi posti finuti»"), sound="wood", hard=0.4),
+    # what the shops put outside and inside (phase 22)
+    "lavagna_bottega": dict(paints=("lavagna_bottega", ["aperto", "offerta", "ferie", "lutto", "riposo", "turno"]), names={"aperto": ("Lavagnetta «Aperto»", "Open Blackboard", "Lavagnedda «Apertu»"), "offerta": ("Lavagnetta delle offerte", "Offers Blackboard", "Lavagnedda di l'offerti"),
+                             "ferie": ("Lavagnetta «Chiuso per ferie»", "On Holiday Blackboard", "Lavagnedda «Chiusu pi ferii»"), "lutto": ("Lavagnetta «Chiuso per lutto»", "Mourning Blackboard", "Lavagnedda «Chiusu pi luttu»"),
+                             "riposo": ("Lavagnetta «Oggi riposo»", "Day Off Blackboard", "Lavagnedda «Oi riposu»"), "turno": ("Lavagnetta della farmacia di turno", "Pharmacy on Duty Blackboard", "Lavagnedda dâ farmacia di turnu")}, sound="wood", hard=0.3, soft=True, shape=[3, 0, 3, 13, 14, 12]),
+    "manifesto_saldi": dict(names=("Manifesto dei saldi", "Sales Poster", "Manifestu dî saldi"), sound="wool", hard=0.1, soft=True, shape=[1.4, 2, 15.6, 14.6, 12.2, 16]),
+    "camerino": dict(names=("Camerino di prova", "Fitting Room", "Cammarinu di prova"), parts=TALL, sound="wood", hard=1.0),
+    "specchio_lungo": dict(names=("Specchio da terra", "Standing Mirror", "Specchiu di terra"), parts=TALL, sound="glass", hard=0.6),
     # what hangs and stands about a home (phase 21)
     "contatori": dict(names=("Armadietto dei contatori", "Meter Cabinet", "Armaditeddu dî cuntaturi"), sound="metal", hard=1.5, shape=[1, 0, 10.6, 15, 14.8, 16]),
     "targa_amministratore": dict(names=("Targa dell'amministratore", "Building Manager's Plate", "Targa di l'amministraturi"), sound="metal", hard=0.5, soft=True, shape=[2.4, 5, 15, 13.6, 11.4, 16]),

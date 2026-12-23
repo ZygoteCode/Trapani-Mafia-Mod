@@ -21,7 +21,12 @@ Trapani Mafia Mod è una mod **Fabric** per **Minecraft Java Edition 26.4** che 
 - **I mestieri del giocatore**: operatore ecologico, manovale, corriere col motocarro, autista di autobus, pollicino e taxi, camionista delle isole, operaio della squadra stradale, moviere al cantiere, vigile urbano agli incroci.
 - **Il governo della città**: la giornata di chi conosci nel Diario, viaggi e code compresi; il **piano del traffico** da comporre e portare in consiglio, con la pista ciclabile di via Fardella che si dipinge davvero nella notte.
 
-**Casa e immobili, in breve (fase 21, in corso)**
+**Commercio e botteghe, in breve (fase 22, in corso)**
+
+- Ogni negozio ha il suo orario, il suo riposo e le sue ferie, scritti sulla lavagnetta; la farmacia di turno è aperta anche di notte.
+- Si comprano vestiti che si indossano davvero, provandoli in camerino; due volte l'anno ci sono i saldi.
+
+**Casa e immobili, in breve (fase 21)**
 
 - Le case in vendita hanno il cartello accanto al portone e una scheda sul telefono. Si visitano con chi ha le chiavi, si chiedono visura, ipoteche e conformità urbanistica, si tratta sul prezzo, si firma il preliminare con la caparra e poi il rogito col notaio, anche col mutuo.
 - In casa arrivano bollette e guasti, si fanno lavori con la CILA o di nascosto, si paga il condominio e si vota in assemblea davanti al portone.

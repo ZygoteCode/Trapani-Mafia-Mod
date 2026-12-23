@@ -287,6 +287,9 @@ final class Shops {
 				for (int k = 0; k < Math.min(30, size / 6); k++) {
 					f.place("stand_abiti", k % 2 == 0, (i, d) -> 2 + (f.beside(i, d) ? 1 : 0));
 				}
+				// the fitting room at the back, the long mirror near it (phase 22 [CO-19])
+				alone("camerino", 1);
+				alone("specchio_lungo", 1);
 				f.hang("specchio_parete", 2, (i, d) -> 1);
 				alone("poltrona_beige", room ? 1 : 0);
 			}

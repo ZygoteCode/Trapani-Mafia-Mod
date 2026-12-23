@@ -70,6 +70,11 @@ public final class Guida {
 			return Math.hypot(x + 0.5 - px, z + 0.5 - pz);
 		}
 
+		/** The number the place has on the map, or 0. */
+		public long ref() {
+			return id.startsWith("posto:") ? Long.parseLong(id.substring(6)) : 0;
+		}
+
 		/** The command that takes there who may be taken. */
 		public String command() {
 			int colon = id.indexOf(':');
@@ -202,7 +207,7 @@ public final class Guida {
 		for (int i : city.index().pois((int) x - radius, (int) z - radius, (int) x + radius, (int) z + radius)) {
 			Poi p = city.data().pois().get(i);
 			Category c = Category.of(p.kind());
-			if (c != null && c != Category.FERMATE && c != Category.DORMIRE && Orari.kept(p.kind()) && Orari.open(p.kind(), day, hour)
+			if (c != null && c != Category.FERMATE && c != Category.DORMIRE && Orari.kept(p.kind()) && Bottega.aperta(p.kind(), p.osmRef(), day, hour)
 					&& Math.hypot(p.blockX() - x, p.blockZ() - z) <= radius) {
 				pois.add(p);
 			}
