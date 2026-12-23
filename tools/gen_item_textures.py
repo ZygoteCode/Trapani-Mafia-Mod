@@ -1201,6 +1201,87 @@ def cartolina_liberty():
     return s
 
 
+def melanzane():
+    """Two aubergines with their green caps."""
+    s = Sprite(2501)
+    s.ellipse(5.4, 9.6, 3.2, 5, (92, 44, 112)); s.ellipse(10.6, 8.6, 3.1, 4.8, (108, 54, 128))
+    for x, y in ((5, 4), (4, 5), (5, 5), (6, 5), (10, 3), (9, 4), (10, 4), (11, 4), (5, 3), (10, 2)):
+        s.px(x, y, (86, 138, 66))
+    s.px(4, 8, (164, 118, 180)); s.px(4, 9, (150, 104, 168)); s.px(9, 7, (176, 130, 190)); s.px(9, 8, (160, 114, 178))
+    s.outline((34, 16, 44))
+    return s
+
+
+def zucchine():
+    """Two courgettes, one still with its flower."""
+    s = Sprite(2502)
+    for k in range(10):
+        x, y = 3 + k, 12 - k * 0.9
+        for d in range(3):
+            s.px(int(x), int(y) + d, (74, 134, 58) if (k + d) % 3 else (120, 170, 84))
+        s.px(int(x) + 1, int(y) + 3, (58, 108, 46))
+    for x, y in ((12, 2), (13, 2), (13, 3), (14, 3), (12, 3), (14, 2)):
+        s.px(x, y, (240, 186, 58))
+    s.px(3, 13, (150, 180, 110))
+    s.outline((28, 52, 24))
+    return s
+
+
+def fave():
+    """Pods of broad beans, one of them open."""
+    s = Sprite(2503)
+    for k in range(11):
+        for d in range(2):
+            s.px(2 + k, 5 + d + (k in (0, 10)), (124, 172, 82) if d else (152, 196, 106))
+            s.px(3 + k, 10 + d - (k in (0, 10)), (112, 160, 74) if d else (140, 186, 96))
+    for k in (4, 7, 10):
+        s.px(k, 6, (206, 224, 160)); s.px(k + 1, 6, (188, 210, 140))
+    s.outline((40, 66, 26))
+    return s
+
+
+def lattuga():
+    """A head of lettuce, open like a rose."""
+    s = Sprite(2504)
+    s.ellipse(8, 8.6, 6.2, 5.6, (124, 180, 72)); s.ellipse(8, 8.2, 4.4, 4, (158, 206, 96)); s.ellipse(8, 7.8, 2.4, 2.2, (206, 230, 150))
+    for x, y in ((3, 6), (13, 7), (5, 12), (11, 12), (8, 3), (4, 10), (12, 10)):
+        s.px(x, y, (96, 152, 56))
+    s.outline((36, 66, 24))
+    return s
+
+
+def carciofi():
+    """An artichoke of the thorny kind, violet between the leaves."""
+    s = Sprite(2505)
+    s.rect(7, 11, 8, 14, (104, 140, 78))
+    s.ellipse(8, 7.4, 4.8, 5, (112, 146, 92))
+    for y in range(3, 12):
+        for x in range(4, 13):
+            if (x + y * 2) % 4 == 0 and s.get(x, y)[3] > 0:
+                s.px(x, y, (138, 100, 150))
+            elif (x + y) % 3 == 0 and s.get(x, y)[3] > 0:
+                s.px(x, y, (140, 172, 114))
+    s.px(8, 2, (150, 110, 160)); s.px(7, 3, (138, 100, 150)); s.px(9, 3, (138, 100, 150))
+    s.outline((36, 52, 30))
+    return s
+
+
+def annaffiatoio():
+    """A tin watering can with its rose."""
+    s = Sprite(2506)
+    s.rect(5, 6, 11, 13, (92, 146, 120))
+    for y in range(6, 14):
+        s.px(5, y, (128, 180, 152)); s.px(11, y, (64, 108, 88))
+    for x in range(5, 12):
+        s.px(x, 6, (150, 196, 170)); s.px(x, 13, (60, 100, 82))
+    for k, (x, y) in enumerate(((4, 10), (3, 9), (2, 8), (1, 7), (1, 6), (0, 6), (2, 6))):
+        s.px(x, y, (110, 162, 134) if k < 4 else (190, 198, 200))
+    for x, y in ((12, 7), (13, 8), (13, 9), (13, 10), (12, 11), (6, 5), (7, 4), (8, 4), (9, 4), (10, 5)):
+        s.px(x, y, (74, 122, 100))
+    s.outline((24, 44, 36))
+    return s
+
+
 ITEMS = {
     "civic": {"guanti_lavoro": guanti_lavoro, "tanica_acqua": tanica_acqua, "secchio_bitume": secchio_bitume, "rullo_asfalto": rullo_asfalto, "lampadina": lampadina, "fischietto": fischietto,
               "blocchetto_verbali": blocchetto_verbali, "paletta_moviere": paletta_moviere},
@@ -1218,12 +1299,13 @@ ITEMS = {
         "busiate_pesto": busiate, "cuscus_pesce": cuscus, "rianata": rianata, "caffe": caffe,
         "calia_simenza": calia, "olive_condite": olive, "pecorino": pecorino, "torrone": torrone, "ficodindia": ficodindia,
         "aglio_nubia": aglio, "sale_trapani": sale, "semola": semola, "busiate": busiate_secche, "pomodori": pomodori, "mandorle": mandorle, "ricotta": ricotta, "caffe_macinato": caffe_macinato,
-        "cuscusu_crudo": cuscusu_crudo, "basilico": basilico,
+        "cuscusu_crudo": cuscusu_crudo, "basilico": basilico, "melanzane": melanzane, "zucchine": zucchine, "fave": fave, "lattuga": lattuga, "carciofi": carciofi,
         "brioche": brioche, "cornetto": cornetto, "scursunera": scursunera, "pupo_zucchero": pupo_zucchero, "frutta_martorana": frutta_martorana, "buccellato": buccellato,
         "muddica": muddica, "pasta_muddica": pasta_muddica, "cuoppu_panelle": cuoppu_panelle, "caldo_freddo": caldo_freddo,
         "marca_da_bollo": marca_da_bollo, "olio_nuovo": olio_nuovo, "melone_giallo": melone_giallo, "capperi": capperi, "arance": arance, "mostarda": mostarda, "mortaio_marmo": mortaio_marmo,
     },
     "economy": {"mazzo_fiori": mazzo_fiori, "profumo": profumo, "copia_chiavi": copia_chiavi, "pupo": pupo, "strummula": strummula, "coffa": coffa, "pallone": pallone},
+    "provincia": {"annaffiatoio": annaffiatoio},
     "usi": {"corallo_grezzo": corallo_grezzo, "lamina_rame": lamina_rame, "ciondolo_corallo": ciondolo_corallo},
 }
 

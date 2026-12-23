@@ -543,7 +543,8 @@ Il sindaco eletto dai giocatori e dai cittadini, i consigli, le campagne, il vot
 ## Fase 25 — Terra, orto e impresa ⏳ (richiesta del 20 dicembre 2026; da [studi/IMPRESA_TERRA_LAVORO.md](studi/IMPRESA_TERRA_LAVORO.md) [IT])
 
 **Orto, acqua e attrezzi** [IT-1-8]
-⏳ L'orto di casa con aiuole, semina, annaffiatura e raccolta, con il calendario delle colture dell'ovest siciliano in dati (`CropCalendar`) [IT-1, IT-2]; l'acqua come risorsa (rubinetto, cisterna, pozzo, autobotte, razionamento) e il ciclo di siccità [IT-3, IT-4]; gli attrezzi con usura e il capanno [IT-5]; parassiti, erbacce e rimedi semplici senza nomi di prodotti [IT-6]; compostiera [IT-7]; qualità dei raccolti che arrivano in cucina e sul banco [IT-8].
+✅ **Gli orti del Comune** [IT-1, IT-2, IT-3, IT-4, IT-6, IT-7, IT-8] (v0.11.0: `provincia/orto`: quattro lotti in quasi ogni comune, due curati dai pensionati e due da affittare; dodici aiuole, otto ortaggi in quattro stadi con i mesi di semina e di crescita in `orto/ortaggi.json`; la cisterna si riempie con la pioggia e con l'acqua che arriva davvero nei tubi di quel comune, quindi poco negli anni secchi; erbacce, insetti da togliere a mano, compostiera; chi cura raccoglie il triplo di chi lascia fare).
+⏳ Gli attrezzi con usura e il capanno, l'orto nel cortile di casa propria [IT-5, IT-1].
 
 **Comprare, affittare e coltivare la terra** [IT-9-15]
 ⏳ La scheda catastale dei terreni, i prezzi per coltura in file configurabile (scala di gioco, da verificare) [IT-9]; il confinante e la prelazione con i trenta giorni [IT-10]; il notaio e il rogito [IT-11]; l'affitto del fondo [IT-12]; il pozzo con l'autorizzazione e i tempi [IT-13]; il consorzio di irrigazione e i turni dell'acqua [IT-14]; la terra abbandonata e il bando comunale [IT-15].

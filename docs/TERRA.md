@@ -1,0 +1,12 @@
+# Terra, orto e impresa (fase 25)
+
+Lo studio è in [studi/IMPRESA_TERRA_LAVORO.md](studi/IMPRESA_TERRA_LAVORO.md). Mesi, rese e prezzi sono in scala di gioco e nei file di dati, con il segno di ciò che è da verificare.
+
+## Gli orti del Comune (`provincia/orto`)
+- **Dove**: `Lotti`, da `orto/lotti.json`: quattro lotti di 9×8 blocchi su erba o campo in piano, vicino al municipio quanto si può. Il file si riscrive con `TRAPANI_ORTI=1 ./gradlew test --tests "*OrtoTest.thePlots"` (la ricerca prende secondi: non si fa nel gioco).
+- **Chi**: i primi due sono di pensionati e cambiano con la stagione da soli; gli altri due si affittano dal cartello, € 12 per 28 giorni, uno a testa.
+- **Che cosa** (`Orto`, puro): ogni aiuola ha acqua, salute, giorni di crescita, erbacce, insetti, terriccio. Vive un giorno alla volta anche se nessuno è lì. Senz'acqua perde 24 punti di salute al giorno; matura e non raccolta, dopo cinque giorni marcisce.
+- **Acqua**: la cisterna prende il doppio dei millimetri di pioggia più il 55% della pressione dell'acquedotto di quel comune (`StatoProvincia.acqua`).
+- **Quanto rende**: dodici aiuole curate danno in media 39 pezzi, lasciate a sé 12 (`OrtoTest`).
+- **Pezzi**: `tools/gen_orto.py` (38 modelli), attrezzi e ortaggi in mano in `tools/gen_oggetti.py`.
+- **Anteprima**: `TRAPANI_PAESE=orti/<comune>`.

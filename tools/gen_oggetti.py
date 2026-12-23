@@ -921,6 +921,73 @@ def pomodori():
     return t
 
 
+@thing("appeso")
+def melanzane():
+    """Two long aubergines held by the stalk."""
+    t = Thing("melanzane", 3601, 64)
+    skin = lambda side, i, j, w, h: shade(hexc("#A97CC0") if side in ("front", "left") and i == 1 and 1 < j < 5 else hexc("#5E2C74"), SIDES.get(side, 1.0))  # noqa: E731
+    for k, (x, y, z, a) in enumerate(((5.4, 2.6, 7, 8), (8.8, 3.4, 8.4, -10))):
+        t.box("frutto_%d" % k, (x - 1.7, y, z - 1.7), (3.4, 6.4, 3.4), skin, turn=(0, 0, a, (x, y + 8, z)))
+        t.box("spalla_%d" % k, (x - 1.3, y + 6.4, z - 1.3), (2.6, 1.6, 2.6), skin, turn=(0, 0, a, (x, y + 8, z)))
+        t.box("cappello_%d" % k, (x - 1.5, y + 7.6, z - 1.5), (3, 0.9, 3), plain("#5E8E3C"), turn=(0, 0, a, (x, y + 8, z)))
+        t.box("picciolo_%d" % k, (x - 0.4, y + 8.5, z - 0.4), (0.8, 2, 0.8), plain("#4E7A34"), turn=(0, 0, a, (x, y + 8, z)))
+    return t
+
+
+@thing("piatto")
+def zucchine():
+    """Three courgettes, one with its flower."""
+    t = Thing("zucchine", 3602, 64)
+    skin = lambda side, i, j, w, h: shade(hexc("#86B45E") if (i + j) % 4 == 0 else hexc("#3F7A34"), SIDES.get(side, 1.0))  # noqa: E731
+    for k, (x, y, z, a) in enumerate(((3.4, 4, 5, 12), (3, 4, 9, -8), (3.6, 6, 7, 4))):
+        t.box("frutto_%d" % k, (x, y, z), (9, 2, 2), skin, turn=(0, a, 0, (8, y, z + 1)))
+        t.box("punta_%d" % k, (x + 9, y + 0.4, z + 0.4), (1, 1.2, 1.2), plain("#A9C88A"), turn=(0, a, 0, (8, y, z + 1)))
+    t.box("fiore", (1.4, 6, 6.8), (2.2, 2.2, 2.4), plain("#F0B93A"), turn=(0, 4, 0, (8, 6, 8)))
+    t.box("cuore", (0.6, 6.5, 7.4), (1, 1.2, 1.2), plain("#F6D77A"), turn=(0, 4, 0, (8, 6, 8)))
+    return t
+
+
+@thing("piatto")
+def fave():
+    """A handful of pods."""
+    t = Thing("fave", 3603, 64)
+    skin = lambda side, i, j, w, h: shade(hexc("#A8CC78") if i % 3 == 1 else hexc("#7FAE54"), SIDES.get(side, 1.0))  # noqa: E731
+    for k, (x, y, z, a) in enumerate(((3, 4, 4.4, 14), (3.4, 4, 7, -6), (2.8, 4, 9.6, 5), (3.6, 5.4, 6, -20), (3.2, 5.4, 8.6, 24))):
+        t.box("baccello_%d" % k, (x, y, z), (9, 1.4, 1.6), skin, turn=(0, a, 0, (8, y, z + 0.8)))
+        t.box("coda_%d" % k, (x - 1.2, y + 0.4, z + 0.5), (1.2, 0.6, 0.6), plain("#5E8E3C"), turn=(0, a, 0, (8, y, z + 0.8)))
+    return t
+
+
+@thing("piatto")
+def lattuga():
+    """A head of lettuce."""
+    t = Thing("lattuga", 3604, 64)
+    leaf = lambda side, i, j, w, h: shade(hexc("#D6E8A4") if i == w // 2 else hexc("#8CC152") if (i * 3 + j) % 4 else hexc("#74AC42"), SIDES.get(side, 1.0))  # noqa: E731
+    t.box("cuore", (5.4, 4, 5.4), (5.2, 4.4, 5.2), leaf)
+    t.box("cima", (6.2, 8.4, 6.2), (3.6, 1.2, 3.6), leaf)
+    for k in range(8):
+        a = k * 45
+        x, z = 8 + 2.6 * math.cos(math.radians(a)), 8 + 2.6 * math.sin(math.radians(a))
+        t.box("foglia_%d" % k, (x - 1.9, 3.6 + k % 2 * 0.5, z - 0.4), (3.8, 4.4, 0.7), leaf, turn=(18, round(90 - a, 1), 0, (x, 3.6, z)))
+    return t
+
+
+@thing("dritto")
+def carciofi():
+    """An artichoke on its stalk."""
+    t = Thing("carciofi", 3605, 64)
+    scale = lambda side, i, j, w, h: shade(hexc("#8A6496") if j == h - 1 or (i * 2 + j * 3) % 7 == 0 else hexc("#7E9A62") if (i + j) % 2 else hexc("#94AE78"), SIDES.get(side, 1.0))  # noqa: E731
+    t.box("gambo", (7.3, 1, 7.3), (1.4, 6, 1.4), plain("#86A268"))
+    t.box("base", (5.6, 6.4, 5.6), (4.8, 1.8, 4.8), scale)
+    t.box("testa", (5, 8, 5), (6, 3.4, 6), scale)
+    t.box("cima", (5.8, 11.4, 5.8), (4.4, 1.6, 4.4), scale)
+    t.box("punta", (6.9, 13, 6.9), (2.2, 1, 2.2), plain("#8A6496"))
+    for k, a in enumerate((20, 140, 260)):
+        x, z = 8 + 1.4 * math.cos(math.radians(a)), 8 + 1.4 * math.sin(math.radians(a))
+        t.box("foglia_%d" % k, (x - 0.9, 3.4, z - 0.3), (1.8, 5, 0.5), plain("#9DB58A"), turn=(38, round(90 - a, 1), 0, (x, 3.4, z)))
+    return t
+
+
 @thing("piatto")
 def mandorle():
     """Five almonds in their shell."""
@@ -1151,6 +1218,24 @@ def into_the_mod(name, held):
             json.dump(data, f, ensure_ascii=False, indent=2)
             f.write("\n")
     return os.path.join(assets, "textures", "item", name + "_in_mano.png")
+
+
+@thing("appeso")
+def annaffiatoio():
+    """A tin watering can, green, with its long spout and the rose."""
+    t = Thing("annaffiatoio", 3606, 64)
+    tin = lambda side, i, j, w, h: shade(hexc("#7FB49C") if j == h - 1 or j == 1 else hexc("#5C9278"), SIDES.get(side, 1.0))  # noqa: E731
+    t.box("corpo", (4.6, 1, 5), (6.4, 7, 6), tin)
+    t.box("bocca", (5, 8, 5.4), (3.2, 0.7, 5.2), tin)
+    t.box("collo", (10.6, 2.6, 7.4), (5, 1.2, 1.2), tin, turn=(0, 0, 36, (10.6, 3, 8)))
+    t.box("cipolla", (13.8, 6.4, 6.6), (1.4, 2.8, 2.8), plain("#B9C2C4"), turn=(0, 0, 36, (14.4, 7.6, 8)))
+    t.box("manico_a", (2.6, 3, 7.5), (0.8, 4.6, 1), tin)
+    t.box("manico_b", (2.6, 7.6, 7.5), (2.4, 0.8, 1), tin)
+    t.box("manico_c", (2.6, 2.4, 7.5), (2.2, 0.8, 1), tin)
+    t.box("arco", (5.4, 8.6, 7.5), (0.8, 3, 1), tin)
+    t.box("arco_b", (5.4, 11.4, 7.5), (4.4, 0.8, 1), tin)
+    t.box("arco_c", (9, 7.8, 7.5), (0.8, 3.8, 1), tin)
+    return t
 
 
 if __name__ == "__main__":

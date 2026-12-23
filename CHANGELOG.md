@@ -23,6 +23,10 @@
 - **Distributori automatici** accesi tutta la notte, **regali** da portare a chi si vuole bene, e la **copia delle chiavi** di casa per un amico.
 - **La propria bottega**: si decidono orario, domenica, prezzi e scaffali, si legge il registro, si sta in regola o si rischia la multa. I clienti tornano, oppure no.
 
+### Terra, orto e impresa (fase 25)
+- **Gli orti del Comune** nei 25 comuni: si affitta un lotto, si semina di stagione, si annaffia, si strappano le erbacce, si raccoglie. I pensionati del lotto accanto danno consigli.
+- Cinque prodotti nuovi: melanzane, zucchine, fave, lattuga, carciofi.
+
 ### Politica ed elezioni (fase 24)
 - **Ci si candida a sindaco** in ognuno dei 25 comuni dove si ha casa e residenza: lista, tre promesse, firme in piazza.
 - **La campagna**: manifesti sui tabelloni, comizi con le domande della piazza, porta a porta, confronto in radio, silenzio elettorale. I voti si chiedono, non si comprano.

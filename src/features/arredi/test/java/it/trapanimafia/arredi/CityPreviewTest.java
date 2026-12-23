@@ -315,6 +315,11 @@ class CityPreviewTest {
 						System.out.println("politica fuori " + u.id() + " a " + u.x() + "," + u.z());
 					}
 				}
+			} else if (v[0].equals("orti")) { // orti/comune: the garden plots of a town on the day
+				var comune = it.trapanimafia.core.provincia.Comuni.of(v[1]);
+				for (var thing : it.trapanimafia.provincia.orto.Lotti.diTutti(comune, now.day())) {
+					System.out.println("orto " + thing.id() + " a " + thing.x() + "," + thing.z() + " " + (thing.x() >= x0 && thing.x() < x1 && thing.z() >= z0 && thing.z() < z1 ? town.raise(thing) : "fuori"));
+				}
 			} else if (v[0].equals("ricorrenze")) { // the supper in the square, the flags of the boats
 				for (var a : it.trapanimafia.events.chiesa.Appuntamenti.di(now.day())) {
 					for (var thing : it.trapanimafia.events.chiesa.Appuntamenti.allestimenti(a)) {

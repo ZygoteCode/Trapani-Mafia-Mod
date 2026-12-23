@@ -70,6 +70,12 @@ public final class FoodFeature implements ModInitializer {
 		CAFFE_MACINATO = ware("caffe_macinato", 16);
 		CUSCUSU_CRUDO = ware("cuscusu_crudo", 16);
 		BASILICO = ware("basilico", 64);
+		// what comes from the garden (phase 25)
+		ware("melanzane", 64);
+		ware("zucchine", 64);
+		ware("carciofi", 64);
+		food("fave", 2, 0.3f, 64, null);
+		food("lattuga", 2, 0.2f, 64, null);
 		// the chain of the bread (phase 16): yesterday's bread, toasted, and the pasta it dresses
 		MUDDICA = ware("muddica", 64);
 		PASTA_MUDDICA = food("pasta_muddica", 11, 0.8f, 1, Items.BOWL);

@@ -1382,6 +1382,15 @@ final class ProvinciaApp implements PhoneApps.App {
 				y = wrap(g, font, Component.translatable("trapani_mafia.elezioni.slogan." + k.programma().getFirst().name().toLowerCase(Locale.ROOT) + "." + k.persona().eta() % 3).withStyle(ChatFormatting.ITALIC), x + 8, y, w - 8, SOFT);
 			}
 		}
+		var plots = it.trapanimafia.provincia.orto.Lotti.di(c);
+		if (plots != null && plots.size() > 2) {
+			int[] garden = plots.getLast();
+			bottone(g, font, x, y + 2, Component.translatable("trapani_mafia.orto.app"), LINK, () -> {
+				it.trapanimafia.world.client.Navigator.go(Component.translatable("trapani_mafia.orto.app"), garden[0], garden[1], 0x3F8A5A);
+				Minecraft.getInstance().gui.setScreen(null);
+			});
+			y += 18;
+		}
 		bottone(g, font, x, y + 2, Component.translatable("trapani_mafia.politica.app"), LINK, () -> ClientPlayNetworking.send(new Municipio.Chiede(c.id(), "politica", 0)));
 		y += 20;
 		int from = y;
