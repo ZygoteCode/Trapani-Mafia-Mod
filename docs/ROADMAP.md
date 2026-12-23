@@ -615,9 +615,12 @@ Il sindaco eletto dai giocatori e dai cittadini, i consigli, le campagne, il vot
 La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala operativa, gli incendi veri sopra una città che non brucia mai, il soccorso a persone e animali, le indagini, la carriera, la festa di Santa Barbara. Le persone sono inventate, le istituzioni hanno il nome vero, i mezzi non hanno marche.
 
 **Caserma, chiamata, uscite**
+✅ Nove caserme con bacheca, turno e autopompa: cinque dove le ha la mappa, Alcamo, Mazara, Pantelleria e Salemi in un piazzale da verificare; ognuna copre i suoi comuni, con i tempi [VF-32] (prima parte, 23 dicembre 2026, vedi [POMPIERI.md](POMPIERI.md)).
+✅ Le chiamate del giorno in ogni comune, il 112, l'autopompa che arriva per le strade vere dal lato della sua caserma con lampeggianti e sirena, il traffico che si ferma per lei, la squadra di tre [VF-2, VF-3, VF-4] (prima parte).
+✅ Autopompa a facce libere con la cabina riusabile [VF-5, NC3-229 in parte].
 ⏳ Sede centrale di contrada Milo completa (rimessa, aula magna, dormitorio, palestra, cucina, officina, monumento ai caduti) e una caserma per ogni sede della provincia [VF-1, VF-32].
-⏳ Il 112 con scheda e mappa, la sala operativa, il piano di partenza, le uscite sulle strade vere con la precedenza ai mezzi di soccorso e le radio [VF-2, VF-3, VF-4, VF-21].
-⏳ La flotta completa con modelli generici: autopompa serbatoio, autobotte, autoscala, autogru, mezzo soccorso, fuoristrada antincendio boschivo, nautici, cinofili, aerei ed elicotteri [VF-5, VF-14].
+⏳ Resta: la scheda del 112 con la mappa, la sala operativa, più mezzi per chiamata, le radio [VF-2, VF-3, VF-21].
+⏳ Il resto della flotta, con modelli generici: autobotte, autoscala, autogru, mezzo soccorso, fuoristrada antincendio boschivo, nautici, cinofili, aerei ed elicotteri [VF-5, VF-14].
 
 **Fuoco e acqua**
 ⏳ Livello del fuoco con celle, luoghi protetti, vento e siccità, bollettino del rischio, mai blocchi distrutti [VF-6, VF-7].
@@ -626,7 +629,8 @@ La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala ope
 ⏳ Le cause come reperti e l'indagine, senza istruzioni [VF-17].
 
 **Soccorso**
-⏳ Gattini, cani, cavalli, serpenti e uccelli, il veterinario e le adozioni [VF-18, VF-19].
+✅ Sei interventi: gatto sull'albero, ramo caduto, fumo da una cucina, auto che fuma, porta bloccata, cantina allagata; si dà una mano con il pezzo giusto, e chi sbaglia momento legge perché no [VF-18, VF-24, VF-25, VF-26 in parte, NC3-346].
+⏳ Gli altri animali: cani, cavalli, serpenti e uccelli, il veterinario e le adozioni [VF-18, VF-19].
 ⏳ Incidenti stradali con le lamiere, gas, auto in fiamme, persone bloccate, alberi caduti e allagamenti, dissesti, persone scomparse, mare e porto, aeroporto di Birgi, Pantelleria [VF-23, VF-24, VF-25, VF-26, VF-27, VF-28, VF-29, VF-30, VF-31].
 
 **Territorio, prevenzione e persone**
@@ -635,7 +639,7 @@ La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala ope
 ⏳ Santa Barbara, porte aperte, ringraziamenti, rapporti, danni e assicurazioni, droni, ruoli per più giocatori, accessibilità [VF-43, VF-44, VF-45, VF-46, VF-47, VF-48, VF-49, VF-50].
 ⏳ La città fa largo alla sirena: la fila si apre a metà, chi può accosta, poi si rientra uno alla volta [NC2-17]; la coda delle chiamate, uguale per meccanico, carro attrezzi, taxi e soccorsi [NC2-20].
 
-⏳ La flotta dei vigili del fuoco dalla cabina unica, attrezzi e caserma, elicottero e aereo da lancio rifatti [NC3-229, 230, 210]. Il lavoro come macchina di passi che sa dire di no [NC3-346].
+⏳ Il resto della flotta dalla cabina unica, la caserma, elicottero e aereo da lancio rifatti [NC3-229, 230, 210].
 
 ## Fase 27 — Ospedali, 118 ed elisoccorso ⏳ (richiesta del 20 dicembre 2026; da [studi/OSPEDALI_118_ELISOCCORSO.md](studi/OSPEDALI_118_ELISOCCORSO.md) [OS])
 

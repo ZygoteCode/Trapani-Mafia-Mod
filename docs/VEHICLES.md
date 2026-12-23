@@ -230,3 +230,4 @@ Prova: `MonopattinoNoleggioTest`. Anteprima: `tools/preview_monopattini.py`. Lim
 - **Nel gioco**: `MeshParts.carica` costruisce le ossa con gli stessi nomi del modello a scatole, quindi ruote, conducente, insegne, fari e frecce si muovono come prima. Se il file manca o non si legge si usa il modello a scatole: per tornare indietro basta togliere `meshes/<nome>.json`.
 - **Controlli** (`MezziMeshTest`): normali verso l'esterno nello stesso verso del gioco, coordinate dentro il foglio, ruote a terra, ossa presenti, meno di 2.400 facce.
 - **Costo**: un'utilitaria passa da 372 a 1.293 facce. Il tempo per fotogramma non è stato misurato; la versione semplice da lontano è in roadmap [NC3-205].
+- **Autopompa** (fase 26): solo a facce libere (`VehicleType.soloFacce`), 1.038 facce, 7,25 metri. Le ossa `lampo_destro` e `lampo_sinistro` sono i lampeggianti accesi: si vedono solo a turno. Sirena e precedenza: [POMPIERI.md](POMPIERI.md).

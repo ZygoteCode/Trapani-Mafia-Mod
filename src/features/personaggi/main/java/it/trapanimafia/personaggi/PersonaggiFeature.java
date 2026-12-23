@@ -74,6 +74,10 @@ public final class PersonaggiFeature implements ModInitializer {
 	public static final EntityType<it.trapanimafia.personaggi.fauna.AnimaleEntity> PECORA = register("pecora",
 			EntityType.Builder.<it.trapanimafia.personaggi.fauna.AnimaleEntity>of(it.trapanimafia.personaggi.fauna.AnimaleEntity::new, MobCategory.MISC)
 					.noLootTable().noSave().sized(0.8f, 1.0f).clientTrackingRange(9).updateInterval(2));
+	/** The cat of the streets (phase 26 [VF-18]). */
+	public static final EntityType<it.trapanimafia.personaggi.fauna.AnimaleEntity> GATTO = register("gatto",
+			EntityType.Builder.<it.trapanimafia.personaggi.fauna.AnimaleEntity>of(it.trapanimafia.personaggi.fauna.AnimaleEntity::new, MobCategory.MISC)
+					.noLootTable().noSave().sized(0.4f, 0.5f).clientTrackingRange(6).updateInterval(2));
 	public static final EntityType<it.trapanimafia.personaggi.fauna.AnimaleEntity> CANE_MANNARA = register("cane_mannara",
 			EntityType.Builder.<it.trapanimafia.personaggi.fauna.AnimaleEntity>of(it.trapanimafia.personaggi.fauna.AnimaleEntity::new, MobCategory.MISC)
 					.noLootTable().noSave().sized(0.7f, 1.1f).clientTrackingRange(9).updateInterval(2));

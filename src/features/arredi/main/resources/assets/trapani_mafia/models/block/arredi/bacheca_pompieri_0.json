@@ -1,0 +1,71 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/pompieri/bacheca_pompieri.bbmodel)",
+  "textures": {
+    "1": "trapani_mafia:block/arredi/pompieri",
+    "particle": "trapani_mafia:block/arredi/bacheca_pompieri"
+  },
+  "elements": [
+    {
+      "name": "palo_0",
+      "from": [
+        1.6,
+        0.0,
+        7.4
+      ],
+      "to": [
+        3.2,
+        27.0,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

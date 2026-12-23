@@ -226,6 +226,14 @@ public final class SetUps {
 		}
 	}
 
+	/** What was added is over before its hour: it comes down within the second. */
+	public static void toglie(String id) {
+		if (names.remove(id) && today instanceof HashMap<Long, List<SetUp>> some) {
+			some.values().forEach(l -> l.removeIf(s -> s.id().equals(id)));
+		}
+		refused.remove(id);
+	}
+
 	/** Everything of today is asked for again: an event has been forced. */
 	public static void again() {
 		day = Long.MIN_VALUE;
@@ -452,6 +460,8 @@ public final class SetUps {
 				BlockPos under = at.below();
 				if (world.getBlockState(under).isFaceSturdy(world, under, Direction.UP)) {
 					stands++;
+				} else if (blocks.size() == 1 && hangs(world, at, blocks.get(at))) {
+					stands++; // a branch out of a trunk, a sign on a wall
 				} else if (world.getBlockState(under).getFluidState().isEmpty() && world.getBlockState(under.below()).getFluidState().isEmpty()) {
 					return false;
 				} else {
@@ -460,6 +470,13 @@ public final class SetUps {
 			}
 		}
 		return hangs < stands;
+	}
+
+	/** Whether a piece of one block has something behind it to hang on. */
+	private static boolean hangs(BlockGetter world, BlockPos at, BlockState state) {
+		var facing = net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING;
+		BlockPos behind = state.hasProperty(facing) ? at.relative(state.getValue(facing).getOpposite()) : null;
+		return behind != null && !world.getBlockState(behind).getCollisionShape(world, behind).isEmpty();
 	}
 
 	/** Whether a player stands where it would be. */

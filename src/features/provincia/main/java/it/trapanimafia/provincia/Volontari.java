@@ -91,6 +91,20 @@ public final class Volontari {
 		}
 	}
 
+	/** The team of a place has got on its vehicle: nobody is left in the street. */
+	public static void sparisce(String key) {
+		Turno t = TURNI.remove(key);
+		if (t != null) {
+			for (UUID id : t.chi()) {
+				CittadinoEntity e = ResidentsFeature.director().entityOf(id);
+				if (e != null) {
+					CitizenAccessories.release(e);
+					e.discard();
+				}
+			}
+		}
+	}
+
 	/** Sends home the teams of a kind that are not among those given. */
 	public static void soltanto(String prefix, java.util.Set<String> keys) {
 		for (Iterator<String> i = new ArrayList<>(TURNI.keySet()).iterator(); i.hasNext(); ) {

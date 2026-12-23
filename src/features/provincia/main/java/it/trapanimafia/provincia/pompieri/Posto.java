@@ -1,0 +1,267 @@
+package it.trapanimafia.provincia.pompieri;
+
+import it.trapanimafia.world.CityLocator.StreetHit;
+import it.trapanimafia.world.CityRepository;
+import it.trapanimafia.world.CityTerrain;
+import it.trapanimafia.world.RoadWalk;
+import it.trapanimafia.world.city.CityFeatures.Building;
+import it.trapanimafia.world.city.CityFeatures.Lot;
+import it.trapanimafia.world.city.CityFeatures.Road;
+import it.trapanimafia.world.city.CityFeatures.Tree;
+import it.trapanimafia.world.city.Polyline2;
+import it.trapanimafia.world.route.RouteFinder;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.SplittableRandom;
+
+/**
+ * Where a call is (phase 26 [VF-3, VF-4]): a tree by a street, a door, a piece of kerb, near who may see it; where the pumper stops, along which streets it comes, along which it goes away. From the map alone, so
+ * that it can be looked for aside. Pure.
+ *
+ * @param x, z     the trunk of the tree, the door, or the place by the kerb
+ * @param wx, wz   the way out from it, towards the street (one of the four)
+ * @param stop     where the pumper stops: x, z, and the way it looks (hx, hz)
+ * @param corsia   how far from the middle of the last street it keeps, so as not to touch the walls
+ * @param alto     how high the branch of the cat is, in blocks over the ground: right under the leaves
+ * @param arrivo   the streets it comes by, along their middle; {@code via} the name of the street
+ */
+public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, double corsia, int alto, List<double[]> arrivo, List<double[]> partenza, String via) {
+	/** The narrowest street the pumper goes into, in decimetres; how near and how far from who looks; how far a street may be from the thing. */
+	static final int STRETTA = 42;
+	static final double VICINO = 20, LONTANO = 88, STRADA = 13;
+	/** How far away the pumper comes from, how far it goes. */
+	private static final double GIRO = 190, VIA = 130;
+
+	/** The unit step to the right of who looks out from it. */
+	int px() {
+		return -wz;
+	}
+
+	int pz() {
+		return wx;
+	}
+
+	/** The same with the branch as high as this tree has it. */
+	Posto alto(int up) {
+		return new Posto(caso, x, z, wx, wz, stop, corsia, up, arrivo, partenza, via);
+	}
+
+	/** Looks for one near a point; null where there is none. {@code from} where the station is. */
+	public static Posto cerca(CityRepository.Loaded data, Caso caso, double x, double z, int[] from, long seed) {
+		SplittableRandom rng = new SplittableRandom(seed);
+		List<int[]> some = switch (caso.dove) {
+			case ALBERO -> alberi(data, x, z);
+			case PORTA -> porte(data, x, z);
+			case STRADA -> bordi(data, x, z, rng);
+		};
+		for (int k = 0; k < 14 && !some.isEmpty(); k++) {
+			int[] t = some.remove(rng.nextInt(some.size()));
+			Posto p = presso(data, caso, t[0], t[1], t[2], t[3], from, rng);
+			if (p != null) {
+				return p;
+			}
+		}
+		return null;
+	}
+
+	/** The nearest street cars go along, with a name or without; the name is empty for these. Null when none is so near. */
+	static StreetHit via(CityRepository.Loaded data, double x, double z, double within) {
+		StreetHit best = null;
+		int r = (int) Math.ceil(within);
+		for (int k : data.index().roads((int) x - r, (int) z - r, (int) x + r, (int) z + r)) {
+			Road road = data.data().roads().get(k);
+			if (!RouteFinder.drivable(road)) {
+				continue;
+			}
+			Polyline2 l = road.line();
+			for (int s = 1; s < l.size(); s++) {
+				double ax = l.x(s - 1) / 10.0, az = l.z(s - 1) / 10.0, dx = l.x(s) / 10.0 - ax, dz = l.z(s) / 10.0 - az, len = dx * dx + dz * dz;
+				double t = len == 0 ? 0 : Math.clamp(((x - ax) * dx + (z - az) * dz) / len, 0, 1), qx = ax + t * dx, qz = az + t * dz, d = Math.hypot(qx - x, qz - z);
+				if (d <= within && (best == null || d < best.distance())) {
+					String name = data.data().string(road.name());
+					best = new StreetHit(name == null ? "" : name, d, (int) Math.floor(qx), (int) Math.floor(qz), road);
+				}
+			}
+		}
+		return best;
+	}
+
+	private static boolean giusto(double x, double z, double px, double pz) {
+		double far = Math.hypot(px - x, pz - z);
+		return far >= VICINO && far <= LONTANO;
+	}
+
+	private static List<int[]> alberi(CityRepository.Loaded data, double x, double z) {
+		List<int[]> out = new ArrayList<>();
+		int r = (int) LONTANO;
+		for (int t : data.index().trees((int) x - r, (int) z - r, (int) x + r, (int) z + r)) {
+			Tree tree = data.data().trees().get(t);
+			if (giusto(x, z, tree.blockX(), tree.blockZ())) {
+				out.add(new int[] {tree.blockX(), tree.blockZ(), 0, 0});
+			}
+		}
+		return out;
+	}
+
+	private static List<int[]> porte(CityRepository.Loaded data, double x, double z) {
+		List<int[]> out = new ArrayList<>();
+		int r = (int) LONTANO;
+		for (int b : data.index().buildings((int) x - r, (int) z - r, (int) x + r, (int) z + r)) {
+			Building house = data.data().buildings().get(b);
+			for (Lot lot : house.lots()) {
+				if (lot.doorX() != Integer.MIN_VALUE && giusto(x, z, lot.doorX(), lot.doorZ())) {
+					out.add(new int[] {lot.doorX(), lot.doorZ(), 0, 0});
+				}
+			}
+		}
+		return out;
+	}
+
+	private static List<int[]> bordi(CityRepository.Loaded data, double x, double z, SplittableRandom rng) {
+		List<int[]> out = new ArrayList<>();
+		for (int k = 0; k < 24; k++) {
+			double a = rng.nextDouble() * Math.PI * 2, far = VICINO + 6 + rng.nextDouble() * (LONTANO - VICINO - 12);
+			double px = x + Math.cos(a) * far, pz = z + Math.sin(a) * far;
+			StreetHit hit = via(data, px, pz, 24);
+			double[] at = hit == null ? null : RoadWalk.park(hit.road(), (int) Math.floor(px), (int) Math.floor(pz));
+			if (at != null && giusto(x, z, at[0], at[1])) {
+				out.add(new int[] {(int) Math.floor(at[0]), (int) Math.floor(at[1]), 0, 0});
+			}
+		}
+		return out;
+	}
+
+	/** One of the four ways, the nearest to a direction. */
+	static int[] quattro(double dx, double dz) {
+		return Math.abs(dx) > Math.abs(dz) ? new int[] {dx > 0 ? 1 : -1, 0} : new int[] {0, dz > 0 ? 1 : -1};
+	}
+
+	private static Posto presso(CityRepository.Loaded data, Caso caso, int x, int z, int wx, int wz, int[] from, SplittableRandom rng) {
+		int ox = x, oz = z;
+		if (caso.dove == Caso.Dove.PORTA) {
+			int[] out = CityTerrain.doorSide(data.data(), data.index(), x, z);
+			if (out == null) {
+				return null;
+			}
+			wx = out[0] - x;
+			wz = out[1] - z;
+			ox = out[0];
+			oz = out[1];
+		}
+		StreetHit hit = via(data, ox + 0.5, oz + 0.5, STRADA);
+		if (hit == null) {
+			return null;
+		}
+		Road road = hit.road();
+		if (road.widthDm() < STRETTA) {
+			return null;
+		}
+		double[] park = RoadWalk.park(road, ox, oz);
+		if (park == null || Math.abs(CityTerrain.streetY((int) Math.floor(park[0]), (int) Math.floor(park[1])) - CityTerrain.streetY(ox, oz)) > 1) {
+			return null;
+		}
+		if (caso.dove != Caso.Dove.PORTA) {
+			// from the tree out to the street; from the kerb back to the pavement
+			double sx = -park[4], sz = park[3];
+			int[] w = caso.dove == Caso.Dove.ALBERO ? quattro(park[0] - x, park[1] - z) : quattro(sx, sz);
+			wx = w[0];
+			wz = w[1];
+		}
+		if (caso == Caso.GATTO && (!libero(data, x + wx, z + wz) || !libero(data, x + 2 * wx, z + 2 * wz))) {
+			return null;
+		}
+		// it stops a little before the thing, so that who works has room; before a door it stops beside it
+		double before = caso.dove == Caso.Dove.PORTA && road.widthDm() > 90 ? 1.5 : 8.5;
+		double axisX = park[0] + park[4] * scarto(road), axisZ = park[1] - park[3] * scarto(road);
+		List<double[]> way = strada(data, axisX, axisZ, from, rng);
+		if (way.size() < 2) {
+			return null;
+		}
+		way = accorcia(way, before);
+		double[] a = way.get(way.size() - 2), b = way.getLast();
+		double hx = b[0] - a[0], hz = b[1] - a[1], n = Math.max(1e-6, Math.hypot(hx, hz));
+		hx /= n;
+		hz /= n;
+		List<double[]> away = new ArrayList<>();
+		for (int s = 0; s <= VIA; s += 6) {
+			double[] at = RoadWalk.along(road, b[0], b[1], hx, hz, s);
+			away.add(new double[] {at[0], at[1]});
+		}
+		Posto p = new Posto(caso, x, z, wx, wz, new double[] {b[0], b[1], hx, hz}, Math.clamp(road.widthDm() / 20.0 - 1.6, 0.3, 1.6), 2, way, away, hit.name());
+		for (int k = 0; k < 3; k++) { // the crew has room to stand
+			int[] at = Scena.squadra(p, k);
+			if (!libero(data, at[0], at[1])) {
+				return null;
+			}
+		}
+		return p;
+	}
+
+	/** How far from the middle of the street RoadWalk.park has put who parks. */
+	private static double scarto(Road road) {
+		return Math.max(0, Math.max(2.2, road.widthDm() / 20.0) - 1.4);
+	}
+
+	static boolean libero(CityRepository.Loaded data, int x, int z) {
+		return CityTerrain.land(data, x, z) && !CityTerrain.built(data.data(), data.index(), x, z);
+	}
+
+	/** The streets from some way off to a point on the middle of a street: from the side of the station if there is a way, else from another. */
+	static List<double[]> strada(CityRepository.Loaded data, double x, double z, int[] from, SplittableRandom rng) {
+		double side = Math.atan2(from[1] - z, from[0] - x), near = Math.hypot(from[0] - x, from[1] - z);
+		List<double[]> best = List.of();
+		for (int k = 0; k < 8; k++) {
+			double a = side + (k % 2 == 0 ? 1 : -1) * ((k + 1) / 2) * Math.PI / 4, far = Math.min(GIRO, Math.max(90, near));
+			int fx = (int) (x + Math.cos(a) * far), fz = (int) (z + Math.sin(a) * far);
+			List<double[]> way = new ArrayList<>(RouteFinder.drive(data.data(), data.index(), fx, fz, (int) Math.floor(x), (int) Math.floor(z)));
+			if (way.size() < 2) {
+				continue;
+			}
+			arriva(way, x, z);
+			double long_ = RouteFinder.length(way);
+			if (long_ >= 70 && long_ <= 620) {
+				return way;
+			}
+			if (long_ > 40 && (best.isEmpty() || long_ > RouteFinder.length(best)) && long_ <= 620) {
+				best = way;
+			}
+		}
+		return best;
+	}
+
+	/** Makes a way that ends at the nearest bend of the map end at the point itself. */
+	static void arriva(List<double[]> way, double x, double z) {
+		while (way.size() > 2) {
+			double[] a = way.get(way.size() - 2), b = way.getLast();
+			double sx = b[0] - a[0], sz = b[1] - a[1], len = sx * sx + sz * sz, t = len < 1e-9 ? 1 : ((x - a[0]) * sx + (z - a[1]) * sz) / len;
+			double off = Math.hypot(a[0] + sx * Math.clamp(t, 0, 1) - x, a[1] + sz * Math.clamp(t, 0, 1) - z);
+			if (off < 2.5 && t < 1) {
+				way.removeLast();
+				if (t > 0.02) {
+					break;
+				}
+			} else {
+				break;
+			}
+		}
+		way.add(new double[] {x, z});
+	}
+
+	/** A way cut so many blocks before its end. */
+	static List<double[]> accorcia(List<double[]> way, double by) {
+		List<double[]> out = new ArrayList<>(way);
+		double left = by;
+		while (out.size() > 2) {
+			double[] a = out.get(out.size() - 2), b = out.getLast();
+			double d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+			if (d > left + 0.5) {
+				out.set(out.size() - 1, new double[] {b[0] + (a[0] - b[0]) * left / d, b[1] + (a[1] - b[1]) * left / d});
+				return out;
+			}
+			left -= d;
+			out.removeLast();
+		}
+		return out;
+	}
+}

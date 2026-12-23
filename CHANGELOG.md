@@ -23,6 +23,11 @@
 - **Distributori automatici** accesi tutta la notte, **regali** da portare a chi si vuole bene, e la **copia delle chiavi** di casa per un amico.
 - **La propria bottega**: si decidono orario, domenica, prezzi e scaffali, si legge il registro, si sta in regola o si rischia la multa. I clienti tornano, oppure no.
 
+### I Vigili del fuoco (fase 26)
+- **Chiamate vere per strada**: un gatto che non scende dall'albero, un ramo buttato giù dal maestrale, il sugo dimenticato sul fuoco, un'auto che fuma, la signora che non sente il campanello, la cantina allagata. Si chiama il 112, arriva l'autopompa con la sirena e il traffico si ferma.
+- **Si dà una mano**: reggere la scala, stendere la manichetta, tenere aperta la gabbietta. Con il gatto non si corre.
+- **Nove caserme** con la bacheca: chi è di turno, dove sono andati oggi e ieri, chi li ha aiutati.
+
 ### Terra, orto e impresa (fase 25)
 - **Gli orti del Comune** nei 25 comuni: si affitta un lotto, si semina di stagione, si annaffia, si strappano le erbacce, si raccoglie. I pensionati del lotto accanto danno consigli.
 - **L'utilitaria nuova**: carrozzeria curva, fari incassati, passaruota, interni che si vedono dai vetri. È il primo mezzo fatto a facce libere e non a scatole.

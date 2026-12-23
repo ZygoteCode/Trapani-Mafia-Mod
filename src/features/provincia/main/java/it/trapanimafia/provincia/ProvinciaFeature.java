@@ -46,5 +46,6 @@ public final class ProvinciaFeature implements ModInitializer {
 		it.trapanimafia.provincia.impresa.Imprese.register();
 		Associazioni.register();
 		it.trapanimafia.provincia.fuoco.Fuochi.register();
+		it.trapanimafia.provincia.pompieri.Pompieri.register();
 	}
 }

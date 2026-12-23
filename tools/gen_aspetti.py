@@ -312,6 +312,14 @@ def uniforms():
     sleeves(l, lambda side, i, j, w, h: strip if side in WALLS and j == 8 else deep(side, i, j, w, h) if side in WALLS and j > 9 else high(side, i, j, w, h), 12, "right_sleeve")
     trousers(l, lambda side, i, j, w, h: strip if side in WALLS and j == 5 else deep(side, i, j, w, h), (44, 84, 58), boots=8)
     add("protezione_civile", l)
+    l = Layer("divisa_pompiere")  # the fire brigade at work: dark blue, two strips that shine with yellow edges, gloves and boots; no badge
+    navy, glow, edge = dyed((38, 44, 62), 3), (214, 218, 220), (222, 214, 60)
+    bands = lambda rows: lambda side, i, j, w, h: glow if side in WALLS and j in rows else edge if side in WALLS and (j - 1 in rows or j + 1 in rows) else navy(side, i, j, w, h)  # noqa: E731
+    l.part("body", dyed((52, 58, 74), 2))
+    l.part("jacket", lambda side, i, j, w, h: None if side == "down" else (150, 154, 160) if side == "front" and i in (3, 4) and j in (1, 4, 10) else bands((7,))(side, i, j, w, h))
+    sleeves(l, lambda side, i, j, w, h: (44, 44, 48) if side in WALLS and j > 9 or side == "down" else bands((6,))(side, i, j, w, h), 12, "right_sleeve")
+    trousers(l, bands((6,)), (34, 32, 32), boots=9)
+    add("pompiere", l)
     l = Layer("divisa_giornalista")
     vest = dyed((178, 160, 122), 4)
     l.part("jacket", lambda side, i, j, w, h: None if side == "down" or side == "front" and i in (3, 4) else (146, 128, 92) if side == "front" and (j in (3, 7) or j in (4, 5, 8, 9) and i in (0, 2, 5, 7)) else vest(side, i, j, w, h))

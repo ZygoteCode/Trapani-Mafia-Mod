@@ -1104,6 +1104,52 @@ def organ(chords, seed, tune, bright=False):
     return x * np.minimum(1, (t[-1] - t) / 1.5)
 
 
+@sound("vehicles", group="sirena_pompieri")
+def sirena_pompieri_1():
+    """The two notes of the fire brigade, one after the other, from a horn: it goes round without a seam."""
+    t = time(2.4)
+    note = np.where((t % 1.2) < 0.6, 392.0, 523.3)
+    note = np.convolve(note, np.ones(int(RATE * 0.02)) / int(RATE * 0.02), "same")
+    phase = 2 * np.pi * np.cumsum(note) / RATE
+    horn = sum(g * np.sin(h * phase + h * 0.3) for h, g in ((1, 1.0), (2, 0.72), (3, 0.6), (4, 0.34), (5, 0.26), (7, 0.12)))
+    breath = 0.05 * band(noise(len(t), 881), 600, 4000)
+    edge = np.minimum(1, np.minimum(t, t[-1] - t) / 0.012)
+    return (np.tanh(horn * 0.9) + breath) * edge
+
+
+@sound("provincia", group="miagolio")
+def miagolio_1():
+    return meow(0.75, 620, 0)
+
+
+@sound("provincia", group="miagolio")
+def miagolio_2():
+    return meow(1.05, 540, 1)
+
+
+def meow(long, low, k):
+    """A voice that opens and closes again: the pitch goes up and comes down, the mouth with it."""
+    t = time(long)
+    u = t / long
+    pitch = low * (1 + 0.5 * np.sin(np.pi * np.minimum(1, u * 1.15)) - 0.18 * u) * (1 + 0.012 * np.sin(2 * np.pi * 7 * t))
+    phase = 2 * np.pi * np.cumsum(pitch) / RATE
+    mouth = np.sin(np.pi * np.minimum(1, u * 1.05)) ** 0.7
+    voice = sum(g * np.sin(h * phase) * (mouth ** p) for h, g, p in ((1, 1.0, 0.2), (2, 0.8, 0.8), (3, 0.62, 1.4), (4, 0.3, 2.0), (5, 0.18, 2.6)))
+    breath = 0.05 * band(noise(len(t), 911 + k), 1200, 5200) * mouth
+    return (voice + breath) * np.minimum(1, t / 0.05) * np.minimum(1, (long - t) / 0.16)
+
+
+@sound("vehicles", group="gong_caserma")
+def gong_caserma_1():
+    """The three strokes that call the crew down."""
+    t = time(2.6)
+    out = np.zeros(len(t))
+    for n, (start, base) in enumerate(((0.0, 311), (0.42, 392), (0.84, 466))):
+        u = np.maximum(0, t - start)
+        out += (t >= start) * sum(g * np.sin(2 * np.pi * base * r * u) * np.exp(-u * d) for r, g, d in ((1, 1.0, 2.2), (2.0, 0.5, 3.6), (2.98, 0.32, 5.2), (4.2, 0.16, 8)))
+    return out
+
+
 def bark(starts, low):
     t = time(starts[-1] + 0.4)
     out = np.zeros(len(t))
@@ -1129,7 +1175,7 @@ def cowbell(k):
 
 
 # from how far one hears it, in blocks, when it is more than sixteen
-REACH = {"organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
+REACH = {"sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
 
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(MADE)

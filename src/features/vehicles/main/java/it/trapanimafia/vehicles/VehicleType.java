@@ -34,7 +34,9 @@ public enum VehicleType {
 	/** The tank lorry (phase 20 [PV-14, PV-20]): the water of the Protezione civile for the towns without any, and at harvest the must and the oil; the liveries say what. */
 	CISTERNA("cisterna", 2.5f, 3.4f, 0.18f, 0.005f, 2.4f, 0.04f, new float[][]{{0.56f, 1.42f, 3.35f}, {-0.56f, 1.42f, 3.35f}}),
 	/** The pick-up of the country (phase 20 [PV-15]): the volunteers of the fires and the foresters with their small tank on it, the farmers with a crate. */
-	FUORISTRADA("fuoristrada", 1.9f, 1.9f, 0.25f, 0.008f, 3.4f, 0.06f, new float[][]{{0.4f, 0.42f, 0.55f}, {-0.4f, 0.42f, 0.55f}});
+	FUORISTRADA("fuoristrada", 1.9f, 1.9f, 0.25f, 0.008f, 3.4f, 0.06f, new float[][]{{0.4f, 0.42f, 0.55f}, {-0.4f, 0.42f, 0.55f}}),
+	/** The pumper of the fire brigade (phase 26 [VF-5]): the cab with two rows, the lockers, the ladder; drawn with free faces only. It belongs to the brigade. */
+	AUTOPOMPA("autopompa", 2.5f, 3.1f, 0.24f, 0.006f, 2.6f, 0.05f, new float[][]{{0.62f, 0.9f, 2.45f}, {-0.62f, 0.9f, 2.45f}, {0.62f, 0.9f, 1.25f}, {-0.62f, 0.9f, 1.25f}});
 
 	public static final int COLORS = 4;
 
@@ -113,12 +115,17 @@ public enum VehicleType {
 
 	/** Players can own it (keys sold by dealers); the bus belongs to the city, the bikes of the sharing are rented. */
 	public boolean ownable() {
-		return !bus() && !pedals() && this != TRATTORE && this != CISTERNA && this != FUORISTRADA;
+		return !bus() && !pedals() && this != TRATTORE && this != CISTERNA && this != FUORISTRADA && this != AUTOPOMPA;
 	}
 
 	/** The bike and the electric scooter: no fuel, no licence, no crash report; a bell for a horn. */
 	public boolean pedals() {
 		return this == BICI || this == MONOPATTINO;
+	}
+
+	/** Whether it is made of free faces alone (tools/gen_mezzi.py): there is no older one of boxes. */
+	public boolean soloFacce() {
+		return this == AUTOPOMPA;
 	}
 
 	/** The buses, large and small, and the coach: people get on and off at the stops. */

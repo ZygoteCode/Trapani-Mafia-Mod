@@ -46,6 +46,9 @@ public final class PathDriver {
 	/** After this long giving way, the one with the lower number goes; at this point it sounds the horn. */
 	static final int PATIENCE = 80, HORN = 55;
 
+	/** Whether it runs to help with the siren on (phase 26 [VF-4]): it goes through the red lights, slowly, gives way to nobody and passes who has stopped for it without waiting. */
+	public boolean urgent;
+
 	/** Follows a new path (cleaned by {@link #simplify}) from its start. */
 	public void follow(List<double[]> newPath) {
 		path = simplify(newPath);
@@ -135,10 +138,13 @@ public final class PathDriver {
 			dz = a[1] + uz * ahead + ux * lane - e.getZ();
 		}
 		double reach = Math.max(1e-6, Math.hypot(dx, dz)), fx = dx / reach, fz = dz / reach;
-		boolean red = TrafficLights.mustStop(city, e.getX(), e.getZ(), fx, fz);
+		boolean light = TrafficLights.mustStop(city, e.getX(), e.getZ(), fx, fz), red = light && !urgent;
+		if (light && urgent) {
+			desired = Math.min(desired, 0.22f);
+		}
 		Entity blocker = red ? null : blocker(city, e, fx, fz, 0);
 		// right of way at a crossing without lights: who comes from the right goes first
-		boolean giveWay = !red && blocker == null && !last && overtaking == 0 && (Rotatorie.mustYield(city, e, fx, fz) || yields(city, e, fx, fz, yielding));
+		boolean giveWay = !urgent && !red && blocker == null && !last && overtaking == 0 && (Rotatorie.mustYield(city, e, fx, fz) || yields(city, e, fx, fz, yielding));
 		if (giveWay) {
 			desired = 0;
 			yielding++;
@@ -161,7 +167,7 @@ public final class PathDriver {
 			}
 			// behind a slower vehicle: overtake on the opposite lane when it is clear ahead and no corner is near
 			// (the next corner may be far: a sharp one a hundred blocks away does not forbid it)
-			boolean stuck = blocker instanceof VehicleEntity && (stalled > 8 || behind > 45);
+			boolean stuck = blocker instanceof VehicleEntity && (urgent || stalled > 8 || behind > 45);
 			boolean room = dist > 18 || (dist > 10 && turn <= 35);
 			boolean clear = stuck && room && !last && it.trapanimafia.world.live.SensiAlternati.inside(day, e.getX(), e.getZ()) == null && blocker(city, e, fx, fz, -2 * LANE) == null && blocker(city, e, fx, fz, -2 * LANE, 2.2) == null;
 			if (overtaking == 0 && clear) {
@@ -174,7 +180,7 @@ public final class PathDriver {
 			}
 			if (overtaking > 0) {
 				// already on the other lane
-			} else if (stalled < 40) {
+			} else if (stalled < (urgent && blocker instanceof VehicleEntity ? 14 : 40)) {
 				// a pedestrian crossing, a head-on meeting in a narrow street: wait, then squeeze past after two seconds
 				desired = 0;
 			}

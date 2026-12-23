@@ -62,8 +62,10 @@ public final class PersonaggiClient implements ClientModInitializer {
 		ModelLayerRegistry.registerModelLayer(UccelloModel.FENICOTTERO, FaunaModels::fenicottero);
 		ModelLayerRegistry.registerModelLayer(UccelloModel.GABBIANO, FaunaModels::gabbiano);
 		ModelLayerRegistry.registerModelLayer(AnimaleModel.PECORA, GreggeModels::pecora);
+		ModelLayerRegistry.registerModelLayer(AnimaleModel.GATTO, GattoModels::gatto);
 		ModelLayerRegistry.registerModelLayer(AnimaleModel.CANE, GreggeModels::cane);
-		EntityRendererProvider<it.trapanimafia.personaggi.fauna.AnimaleEntity> ewe = c -> new AnimaleRenderer(c, false), dog = c -> new AnimaleRenderer(c, true);
+		EntityRendererProvider<it.trapanimafia.personaggi.fauna.AnimaleEntity> ewe = c -> new AnimaleRenderer(c, AnimaleModel.Specie.PECORA), dog = c -> new AnimaleRenderer(c, AnimaleModel.Specie.CANE), cat = c -> new AnimaleRenderer(c, AnimaleModel.Specie.GATTO);
+		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(PersonaggiFeature.GATTO), cat);
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(PersonaggiFeature.PECORA), ewe);
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(PersonaggiFeature.CANE_MANNARA), dog);
 		EntityRendererProvider<UccelloEntity> flamingo = UccelloRenderer::fenicottero, gull = UccelloRenderer::gabbiano;

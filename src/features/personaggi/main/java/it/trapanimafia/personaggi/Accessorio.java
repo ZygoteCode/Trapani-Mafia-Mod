@@ -37,7 +37,9 @@ public enum Accessorio {
 	/** What one carries for others (phase 20 [PV-30, PV-36]): the bag of the chemist on duty, the shopping of an old lady, the bread for the island. */
 	SACCHETTO_FARMACIA(false), BORSA_SPESA(false), CASSETTA_PANE(false),
 	/** For the weddings (phase 23): the veil, the flowers, the basket of petals. */
-	VELO_SPOSA(true), BOUQUET(false), CESTINO_PETALI(false);
+	VELO_SPOSA(true), BOUQUET(false), CESTINO_PETALI(false),
+	/** The helmet of the fire brigade (phase 26 [VF-5]). */
+	ELMO_POMPIERE(true);
 
 	private final boolean worn;
 

@@ -1,0 +1,602 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/pompieri/ramo_caduto.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/pompieri",
+    "particle": "trapani_mafia:block/arredi/pompieri"
+  },
+  "elements": [
+    {
+      "name": "ramo_b",
+      "from": [
+        4.0,
+        2.0,
+        15.0
+      ],
+      "to": [
+        6.6,
+        4.4,
+        27.0
+      ],
+      "rotation": {
+        "angle": 26,
+        "axis": "y",
+        "origin": [
+          5.0,
+          3.0,
+          16.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fronda_20",
+      "from": [
+        0.5,
+        0.0,
+        25.0
+      ],
+      "to": [
+        13.5,
+        11.0,
+        25.02
+      ],
+      "rotation": {
+        "angle": 40,
+        "axis": "y",
+        "origin": [
+          7.0,
+          0.0,
+          25.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fronda_21",
+      "from": [
+        0.5,
+        0.0,
+        25.0
+      ],
+      "to": [
+        13.5,
+        11.0,
+        25.02
+      ],
+      "rotation": {
+        "x": 0,
+        "y": 100,
+        "z": 0,
+        "origin": [
+          7.0,
+          0.0,
+          25.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fronda_22",
+      "from": [
+        0.5,
+        0.0,
+        25.0
+      ],
+      "to": [
+        13.5,
+        11.0,
+        25.02
+      ],
+      "rotation": {
+        "x": 0,
+        "y": 160,
+        "z": 0,
+        "origin": [
+          7.0,
+          0.0,
+          25.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fronda_30",
+      "from": [
+        6.0,
+        0.0,
+        21.0
+      ],
+      "to": [
+        18.0,
+        10.0,
+        21.02
+      ],
+      "rotation": {
+        "angle": -20,
+        "axis": "y",
+        "origin": [
+          12.0,
+          0.0,
+          21.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fronda_31",
+      "from": [
+        6.0,
+        0.0,
+        21.0
+      ],
+      "to": [
+        18.0,
+        10.0,
+        21.02
+      ],
+      "rotation": {
+        "angle": 40,
+        "axis": "y",
+        "origin": [
+          12.0,
+          0.0,
+          21.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fronda_32",
+      "from": [
+        6.0,
+        0.0,
+        21.0
+      ],
+      "to": [
+        18.0,
+        10.0,
+        21.02
+      ],
+      "rotation": {
+        "x": 0,
+        "y": 100,
+        "z": 0,
+        "origin": [
+          12.0,
+          0.0,
+          21.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fronda_40",
+      "from": [
+        5.5,
+        0.0,
+        13.0
+      ],
+      "to": [
+        18.5,
+        11.0,
+        13.02
+      ],
+      "rotation": {
+        "x": 0,
+        "y": 70,
+        "z": 0,
+        "origin": [
+          12.0,
+          0.0,
+          13.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fronda_41",
+      "from": [
+        5.5,
+        0.0,
+        13.0
+      ],
+      "to": [
+        18.5,
+        11.0,
+        13.02
+      ],
+      "rotation": {
+        "x": 0,
+        "y": 130,
+        "z": 0,
+        "origin": [
+          12.0,
+          0.0,
+          13.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fronda_42",
+      "from": [
+        5.5,
+        0.0,
+        13.0
+      ],
+      "to": [
+        18.5,
+        11.0,
+        13.02
+      ],
+      "rotation": {
+        "x": 0,
+        "y": 190,
+        "z": 0,
+        "origin": [
+          12.0,
+          0.0,
+          13.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fronda_50",
+      "from": [
+        2.5,
+        0.0,
+        9.0
+      ],
+      "to": [
+        13.5,
+        8.0,
+        9.02
+      ],
+      "rotation": {
+        "angle": 5,
+        "axis": "y",
+        "origin": [
+          8.0,
+          0.0,
+          9.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fronda_51",
+      "from": [
+        2.5,
+        0.0,
+        9.0
+      ],
+      "to": [
+        13.5,
+        8.0,
+        9.02
+      ],
+      "rotation": {
+        "x": 0,
+        "y": 65,
+        "z": 0,
+        "origin": [
+          8.0,
+          0.0,
+          9.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fronda_52",
+      "from": [
+        2.5,
+        0.0,
+        9.0
+      ],
+      "to": [
+        13.5,
+        8.0,
+        9.02
+      ],
+      "rotation": {
+        "x": 0,
+        "y": 125,
+        "z": 0,
+        "origin": [
+          8.0,
+          0.0,
+          9.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

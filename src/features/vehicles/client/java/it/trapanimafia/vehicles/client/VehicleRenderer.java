@@ -57,6 +57,8 @@ public final class VehicleRenderer extends LivingEntityRenderer<VehicleEntity, V
 			double month = it.trapanimafia.world.Colture.month();
 			state.goods = month >= 8.6 && month < 10.2 ? 1 : month >= 10.4 && month < 12.4 ? 2 : month >= 5.4 && month < 7.6 ? 3 : 0;
 		}
+		state.siren = entity.siren() > 0;
+		state.beat = entity.tickCount + partialTick;
 		state.words = null;
 		if (entity.kind().bus() && !entity.sign().isEmpty() && state.distanceToCameraSq < READABLE * READABLE) {
 			if (!(entity.drawn instanceof InsegnaLinea.Words ready) || !ready.sign().equals(entity.sign())) {
@@ -81,7 +83,7 @@ public final class VehicleRenderer extends LivingEntityRenderer<VehicleEntity, V
 	/** Vehicles are longer than their (square) hitbox: cull with a box as long as the model. */
 	@Override
 	protected net.minecraft.world.phys.AABB getBoundingBoxForCulling(VehicleEntity entity, float partialTick) {
-		double reach = entity.kind() == VehicleType.AUTOBUS ? 5.0 : entity.kind() == VehicleType.CORRIERA ? 5.4 : entity.kind() == VehicleType.MINIBUS ? 3.0 : entity.kind() == VehicleType.TRATTORE ? 4.8 : 2.0;
+		double reach = entity.kind() == VehicleType.AUTOBUS ? 5.0 : entity.kind() == VehicleType.CORRIERA ? 5.4 : entity.kind() == VehicleType.MINIBUS ? 3.0 : entity.kind() == VehicleType.TRATTORE ? 4.8 : entity.kind() == VehicleType.AUTOPOMPA ? 3.2 : 2.0;
 		return super.getBoundingBoxForCulling(entity, partialTick).inflate(reach, 0.5, reach);
 	}
 }

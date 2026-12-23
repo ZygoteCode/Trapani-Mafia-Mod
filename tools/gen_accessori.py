@@ -133,6 +133,21 @@ def elmetto_cantiere():
 
 
 @thing
+def elmo_pompiere():
+    """The helmet of the fire brigade: red, the crest, the band that shines, the visor turned up, the cloth down the neck."""
+    t = hat("elmo_pompiere", 2170)
+    red, light, dark = hexc("#C22A22"), hexc("#E8564A"), hexc("#8E1C18")
+    shell = lambda side, i, j, w, h: light if side == "up" and (i, j) in ((2, h - 3), (3, h - 3), (2, h - 4)) else shade(red, {"down": 0.55, "right": 0.93, "left": 0.93, "back": 0.9}.get(side, 1.0))  # noqa: E731
+    t.box("calotta", (-4.6, 5.4, -4.6), (9.2, 3.4, 9.2), lambda side, i, j, w, h: None if side == "down" else (226, 230, 232) if side not in ("up", "down") and j == h - 2 else shell(side, i, j, w, h), swell=0.3)
+    t.box("cupola", (-3.8, 8.9, -3.8), (7.6, 1.6, 7.6), shell)
+    t.box("cresta", (-0.7, 8.6, -4.6), (1.4, 2.6, 9.4), lambda side, i, j, w, h: (214, 178, 70) if side == "up" else dark)
+    t.box("tesa", (-5.1, 5.0, -5.1), (10.2, 0.6, 10.4), lambda side, i, j, w, h: shade(dark, 0.7) if side == "down" else dark)
+    t.box("visiera", (-4.2, 8.0, -6.0), (8.4, 2.2, 0.5), lambda side, i, j, w, h: (70, 84, 92) if j else (108, 126, 134), turn=(-22, 0, 0, (0, 8, -5)))
+    t.box("telo", (-4.4, 2.6, 4.4), (8.8, 2.8, 0.6), lambda side, i, j, w, h: (206, 208, 206) if j == h - 1 else (52, 56, 66))
+    return t
+
+
+@thing
 def berretto_lana():
     t = hat("berretto_lana", 2111)
     wool, dark = hexc("#2E4A6E"), hexc("#22385A")
@@ -1174,7 +1189,7 @@ def hanging(high, size, forward=0.0):
 
 
 ON_HEAD = display(gui={"rotation": [24, 214, 0], "translation": [0, -2.5, 0], "scale": [0.85, 0.85, 0.85]}, head={"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]})
-WORN = ("cappello_paglia", "velo_sposa", "berretto_vigile", "berretto_carabiniere", "berretto_polizia", "berretto_finanza", "berretto_marina", "berretto_banda", "cappello_capitano", "elmetto_cantiere", "berretto_lana", "cappello_viaggio", "cappellino_rosso",
+WORN = ("cappello_paglia", "velo_sposa", "berretto_vigile", "berretto_carabiniere", "berretto_polizia", "berretto_finanza", "berretto_marina", "berretto_banda", "cappello_capitano", "elmetto_cantiere", "elmo_pompiere", "berretto_lana", "cappello_viaggio", "cappellino_rosso",
         "cappellino_blu", "cuffie_antirumore", "cuffie_musica", "maschera", "sciarpa_granata")
 LYING = (90, 0, 0)  # what one carries flat: its top looks up while the arm hangs
 DISPLAY = {

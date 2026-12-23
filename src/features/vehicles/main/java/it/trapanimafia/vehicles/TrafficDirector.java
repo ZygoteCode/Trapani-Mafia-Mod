@@ -480,7 +480,7 @@ public final class TrafficDirector {
 			case MOTORINO -> 0.32f;
 			case MOTOCARRO -> 0.24f;
 			case AUTOBUS, MINIBUS, CORRIERA -> 0.26f;
-			case CAMION, CISTERNA -> 0.24f;
+			case CAMION, CISTERNA, AUTOPOMPA -> 0.24f;
 			case BICI, MONOPATTINO -> 0.2f;
 			case TRATTORE -> 0.19f;
 			case FUORISTRADA -> 0.34f;
@@ -705,7 +705,7 @@ public final class TrafficDirector {
 			return Double.MAX_VALUE;
 		}
 		double fx = dx / dist, fz = dz / dist;
-		double reach = e.kind() == VehicleType.AUTOBUS ? 5.8 : e.kind() == VehicleType.CORRIERA ? 6.3 : e.kind() == VehicleType.MINIBUS ? 3.9 : e.kind() == VehicleType.CAMION ? 5.4 : 1.2 + e.kind().width();
+		double reach = e.kind() == VehicleType.AUTOBUS ? 5.8 : e.kind() == VehicleType.CORRIERA ? 6.3 : e.kind() == VehicleType.MINIBUS ? 3.9 : e.kind() == VehicleType.CAMION || e.kind() == VehicleType.AUTOPOMPA ? 5.4 : 1.2 + e.kind().width();
 		double far = speed < 0.4 ? 0 : Math.min(22, speed * speed / 0.1);
 		for (double more = 0; more <= far; more += 2) {
 			Vec3 at = e.position().add(fx * (reach + more), 0, fz * (reach + more));

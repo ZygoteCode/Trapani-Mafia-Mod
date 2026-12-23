@@ -46,6 +46,8 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 	/** A taxi or a bus that a player drives on a shift (phase 19 [UL-41]): the sign on the roof, the player at the wheel. */
 	private static final EntityDataAccessor<Boolean> DUTY = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.BOOLEAN);
 	/** A car stopped by a minor crash (phase 19 [UL-24]): the hazard lights, nobody gets in. */
+	/** The lights and the siren of who runs to help: 0 nothing, 1 the lights, 2 the siren too (see {@link Precedenza}). */
+	private static final EntityDataAccessor<Integer> SIREN = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Boolean> INCIDENT = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.BOOLEAN);
 	/** Where it was at the last tick and how far it went since: the pace of any vehicle, driven by a player or by the city. */
 	private double paceFromX = Double.NaN, paceFromZ, paceX, paceZ;
@@ -102,6 +104,7 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 		builder.define(SCHOOL, false);
 		builder.define(DUTY, false);
 		builder.define(INCIDENT, false);
+		builder.define(SIREN, 0);
 		builder.define(SELLER, false);
 		builder.define(SEATS, "");
 		builder.define(SIGN, "");
@@ -224,6 +227,14 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 	/** A car stopped by a minor crash: the hazard lights blink and it is nobody's to drive. */
 	public boolean isIncident() {
 		return entityData.get(INCIDENT);
+	}
+
+	public int siren() {
+		return entityData.get(SIREN);
+	}
+
+	void setSiren(int how) {
+		entityData.set(SIREN, how);
 	}
 
 	public void setIncident(boolean incident) {

@@ -101,7 +101,12 @@ class MezziMeshTest {
 				for (String sheet : new String[] {"0", "1", "2", "3", "luci", "frecce"}) {
 					assertTrue(Files.exists(RESOURCES.resolve("textures/entity/veicolo/" + name + "_mesh_" + sheet + ".png")), name + " " + sheet);
 				}
-				if (kind != null) {
+				if (kind != null && kind.soloFacce()) {
+					for (String bone : new String[] {"driver", "vetri", "lampo_destro", "lampo_sinistro"}) {
+						assertTrue(root.getChild("body").hasChild(bone), name + ": " + bone);
+					}
+					new it.trapanimafia.vehicles.client.VehicleModel(root, VehicleModels.wheels(kind));
+				} else if (kind != null) {
 					ModelPart body = root.getChild("body");
 					for (String wheel : VehicleModels.wheels(kind)) {
 						assertNotNull(body.getChild(wheel), wheel);

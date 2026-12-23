@@ -17,6 +17,9 @@ public final class VehicleRenderState extends LivingEntityRenderState {
 	public boolean lights;
 	/** Broken down: the hazard lights; and whether they are on in this moment of their blinking. */
 	public boolean hazard, blink;
+	/** The blue lights are on; where they are in their flashing, in ticks. */
+	public boolean siren;
+	public float beat;
 	/** What a bus has on its signs, or null. */
 	InsegnaLinea.Words words;
 	/** How far the trailer of a tractor is turned from it, in degrees; what is on it: 0 nothing, 1 grapes, 2 olives, 3 hay. */

@@ -19,7 +19,7 @@ import net.minecraft.world.level.storage.ValueOutput;
  * is only what everybody sees of it. It cannot be hurt, and it is never saved. The cars stop for it.
  */
 public final class AnimaleEntity extends Entity {
-	/** What it does. */
+	/** What it does; of a cat they are: it sits, it washes, it is frightened, it is curled up. */
 	public enum Atto {
 		RIPOSO, BRUCA, BELA, SDRAIATA
 	}
@@ -65,7 +65,7 @@ public final class AnimaleEntity extends Entity {
 		return entityData.get(LOOK);
 	}
 
-	void look(int look) {
+	public void look(int look) {
 		entityData.set(LOOK, look);
 	}
 
@@ -74,7 +74,7 @@ public final class AnimaleEntity extends Entity {
 	}
 
 	/** Puts it where it is in this tick, turned a little at a time towards where it looks. */
-	void keep(double x, double y, double z, float yaw, float turn) {
+	public void keep(double x, double y, double z, float yaw, float turn) {
 		kept = tickCount;
 		setPos(x, y, z);
 		setYRot(Mth.approachDegrees(getYRot(), yaw, turn));

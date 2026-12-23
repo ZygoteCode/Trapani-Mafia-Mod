@@ -48,6 +48,9 @@ class VeicoliMeshTest {
 	void theModelsHaveWhatTheGameMoves() throws IOException {
 		String mesh = Files.readString(CLIENT.resolve("java/it/trapanimafia/vehicles/client/VeicoliMesh.java"));
 		for (VehicleType kind : VehicleType.values()) {
+			if (kind.soloFacce()) {
+				continue;
+			}
 			int from = mesh.indexOf("LayerDefinition " + kind.id() + "()");
 			assertTrue(from > 0, kind.id());
 			int to = mesh.indexOf("public static LayerDefinition", from);

@@ -14,7 +14,7 @@ import java.util.List;
 public final class VehicleModel extends EntityModel<VehicleRenderState> {
 	private final ModelPart body;
 	private final List<ModelPart> wheels = new ArrayList<>();
-	private final ModelPart driver, glass, taxiSign, vendor, load, umbrella, school, instructor, trailer;
+	private final ModelPart driver, glass, taxiSign, vendor, load, umbrella, school, instructor, trailer, right, left;
 	private static final String[] GOODS = {"carico_uva", "carico_olive", "carico_fieno"};
 
 	public VehicleModel(ModelPart root, String[] wheelNames) {
@@ -32,6 +32,8 @@ public final class VehicleModel extends EntityModel<VehicleRenderState> {
 		school = part("scuola");
 		instructor = part("istruttore");
 		trailer = part("rimorchio");
+		right = part("lampo_destro");
+		left = part("lampo_sinistro");
 	}
 
 	private ModelPart part(String name) {
@@ -55,6 +57,10 @@ public final class VehicleModel extends EntityModel<VehicleRenderState> {
 		show(vendor, state.seller && state.cityDriver);
 		show(load, state.seller);
 		show(umbrella, state.seller && !state.cityDriver);
+		// the blue lights: two short flashes on one side, then two on the other
+		float beat = state.beat % 16;
+		show(right, state.siren && (beat < 2.4f || beat >= 4 && beat < 6.4f));
+		show(left, state.siren && (beat >= 8 && beat < 10.4f || beat >= 12 && beat < 14.4f));
 		float spin = state.walkAnimationPos * 1.8f;
 		if (trailer != null) {
 			trailer.yRot = (float) Math.toRadians(state.trailer);

@@ -11,26 +11,36 @@ import net.minecraft.client.model.geom.ModelPart;
 import java.util.EnumMap;
 import java.util.Map;
 
-/** A ewe or the dog of a flock, with the geometry and the clips of its Blockbench project ({@link GreggeModels}); the horns are the ram's alone. */
+/** A ewe, the dog of a flock or a cat, with the geometry and the clips of its Blockbench project ({@link GreggeModels}, {@link GattoModels}); the horns are the ram's alone. */
 public final class AnimaleModel extends EntityModel<AnimaleRenderState> {
 	public static final ModelLayerLocation PECORA = new ModelLayerLocation(TrapaniIds.id("pecora"), "main");
+	public static final ModelLayerLocation GATTO = new ModelLayerLocation(TrapaniIds.id("gatto"), "main");
 	public static final ModelLayerLocation CANE = new ModelLayerLocation(TrapaniIds.id("cane_mannara"), "main");
 
 	private final Map<Atto, KeyframeAnimation> clips = new EnumMap<>(Atto.class);
 	private final KeyframeAnimation walk;
 	private final float walkMillis, stride;
 	private final ModelPart right, left;
+	private final boolean upright;
 
-	AnimaleModel(ModelPart root, boolean dog) {
+	/** Which animal it is. */
+	enum Specie {
+		PECORA, CANE, GATTO
+	}
+
+	AnimaleModel(ModelPart root, Specie kind) {
 		super(root);
-		AnimationDefinition steps = dog ? GreggeModels.CANE_PASSI : GreggeModels.PECORA_PASSI;
+		boolean dog = kind == Specie.CANE, cat = kind == Specie.GATTO;
+		AnimationDefinition steps = cat ? GattoModels.GATTO_PASSI : dog ? GreggeModels.CANE_PASSI : GreggeModels.PECORA_PASSI;
+		upright = cat;
 		walk = steps.bake(root);
 		walkMillis = steps.lengthInSeconds() * 1000;
-		stride = dog ? 1.1f : 0.75f;
-		Map<Atto, AnimationDefinition> what = dog ? Map.of(Atto.RIPOSO, GreggeModels.CANE_RIPOSO, Atto.BRUCA, GreggeModels.CANE_RIPOSO, Atto.BELA, GreggeModels.CANE_ABBAIA, Atto.SDRAIATA, GreggeModels.CANE_SEDUTO)
+		stride = cat ? 0.42f : dog ? 1.1f : 0.75f;
+		Map<Atto, AnimationDefinition> what = cat ? Map.of(Atto.RIPOSO, GattoModels.GATTO_RIPOSO, Atto.BRUCA, GattoModels.GATTO_LECCA, Atto.BELA, GattoModels.GATTO_SPAVENTO, Atto.SDRAIATA, GattoModels.GATTO_CIAMBELLA)
+				: dog ? Map.of(Atto.RIPOSO, GreggeModels.CANE_RIPOSO, Atto.BRUCA, GreggeModels.CANE_RIPOSO, Atto.BELA, GreggeModels.CANE_ABBAIA, Atto.SDRAIATA, GreggeModels.CANE_SEDUTO)
 				: Map.of(Atto.RIPOSO, GreggeModels.PECORA_RIPOSO, Atto.BRUCA, GreggeModels.PECORA_BRUCA, Atto.BELA, GreggeModels.PECORA_BELA, Atto.SDRAIATA, GreggeModels.PECORA_SDRAIATA);
 		what.forEach((act, clip) -> clips.put(act, clip.bake(root)));
-		ModelPart head = dog ? null : root.getChild("body").getChild("collo").getChild("testa");
+		ModelPart head = dog || cat ? null : root.getChild("body").getChild("collo").getChild("testa");
 		right = head == null ? null : head.getChild("corno_destro");
 		left = head == null ? null : head.getChild("corno_sinistro");
 	}
@@ -38,8 +48,10 @@ public final class AnimaleModel extends EntityModel<AnimaleRenderState> {
 	@Override
 	public void setupAnim(AnimaleRenderState state) {
 		super.setupAnim(state);
-		clips.get(state.before).apply(state.clock, 1 - state.passage);
-		clips.get(state.act).apply(state.clock, state.passage);
+		// a cat that walks does not sit
+		float still = upright ? 1 - state.pace : 1;
+		clips.get(state.before).apply(state.clock, (1 - state.passage) * still);
+		clips.get(state.act).apply(state.clock, state.passage * still);
 		if (state.pace > 0.01f) {
 			walk.apply((long) (state.steps / stride * walkMillis), state.pace);
 		}

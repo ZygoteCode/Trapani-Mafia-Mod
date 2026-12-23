@@ -1,0 +1,92 @@
+package it.trapanimafia.provincia.pompieri;
+
+import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.provincia.Comuni;
+import it.trapanimafia.provincia.Piazze;
+import it.trapanimafia.provincia.pompieri.Uscite.Uscita;
+import it.trapanimafia.realestate.compra.Pagina;
+import net.minecraft.network.chat.Component;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+
+/** What the board of a station says (phase 26 [VF-32, VF-46]): which shift is on duty, where they have been today and yesterday, which towns they go to and how long it takes. Pure. */
+public final class PaginaSede {
+	/** A line of the register. */
+	record Riga(long day, Uscita uscita, Comuni.Profilo comune, int minuti) {
+	}
+
+	private static final int RIGHE = 6;
+
+	private PaginaSede() {
+	}
+
+	private static Component t(String key, Object... args) {
+		return Component.translatable(Pompieri.K + "sede." + key, args);
+	}
+
+	/** The calls of a station on a day up to an hour, the last first. */
+	static List<Riga> registro(Sedi.Sede s, long day, double hour) {
+		List<Riga> out = new ArrayList<>();
+		for (Comuni.Profilo c : Sedi.zona(s)) {
+			int[] at = Piazze.centro(c.id());
+			for (Uscita u : Uscite.del(day, c)) {
+				int minutes = u.minuti(s.km(at[0], at[1]));
+				if (u.ora() + minutes / 60.0 <= hour) {
+					out.add(new Riga(day, u, c, minutes));
+				}
+			}
+		}
+		out.sort(Comparator.comparingDouble((Riga r) -> -r.uscita().ora()));
+		return out;
+	}
+
+	/** @param names who has given a hand, by the name of the call */
+	public static Pagina di(Sedi.Sede s, long day, double hour, Map<String, String> names) {
+		Pagina.Penna w = new Pagina.Penna();
+		boolean night = hour < 8 || hour >= 20;
+		w.titolo(t("titolo." + s.id()));
+		w.dato(t("turno"), t(night ? "turno_notte" : "turno_giorno", String.valueOf(Uscite.turno(hour < 8 ? day - 1 : day, night))));
+		w.piccolo(t("numero"));
+		if (!s.territorio()) {
+			w.testo(t("compito." + s.id()));
+			return w.pagina("vvf");
+		}
+		w.riga();
+		righe(w, t("oggi"), registro(s, day, hour), names);
+		righe(w, t("ieri"), day > 0 ? registro(s, day - 1, 24.5) : List.of(), names);
+		w.riga();
+		w.testo(t("zona"));
+		List<Comuni.Profilo> towns = Sedi.zona(s);
+		towns.sort(Comparator.comparingDouble(c -> far(s, c)));
+		for (Comuni.Profilo c : towns) {
+			// a kilometre and a bit a minute with the siren on, and two to get off
+			w.dato(Component.literal(c.nome()), c.isola() && !c.id().equals(s.comune()) ? t("isola") : t("minuti", Math.max(3, (int) Math.round(2 + far(s, c) * 1.25))));
+		}
+		return w.pagina("vvf");
+	}
+
+	private static double far(Sedi.Sede s, Comuni.Profilo c) {
+		int[] at = Piazze.centro(c.id());
+		return s.km(at[0], at[1]);
+	}
+
+	private static void righe(Pagina.Penna w, Component title, List<Riga> all, Map<String, String> names) {
+		w.testo(title);
+		if (all.isEmpty()) {
+			w.piccolo(t("nessuna"));
+		}
+		for (Riga r : all.subList(0, Math.min(RIGHE, all.size()))) {
+			w.dato(t("riga", CityCalendar.clock(r.uscita().ora()), r.comune().nome()), t("dove", t("caso." + r.uscita().caso().id()), r.minuti()));
+			String who = names.get(Uscite.nome(r.day(), r.comune().id(), r.uscita().numero()));
+			if (who != null) {
+				w.buono(t("aiutato", who));
+			}
+		}
+		if (all.size() > RIGHE) {
+			w.piccolo(t("altre", all.size() - RIGHE));
+		}
+	}
+}

@@ -11,6 +11,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import caratteri  # noqa: E402
 import gen_veicoli as old  # noqa: E402
 from blockbench_mcp import Mcp  # noqa: E402
 from entita_bb import hexc, mix, plain, shade  # noqa: E402
@@ -351,7 +352,300 @@ def utilitaria(colour, k):
     return m
 
 
-MADE = {"utilitaria": utilitaria}
+# ---------------------------------------------------------------- the lorries
+
+BLUE, BLUE_SPARK = (44, 96, 226, 254), (150, 196, 255, 254)
+
+
+class Lorry:
+    """
+    A lorry with its cab over the engine: the shell of the cab, the windscreen that leans back, doors, steps, mirrors, seats; a straight body behind, with whatever is drawn on it. Everything is in units;
+    paint(side, z, y) and nose(x, y) and tail(x, y) give the colours, None for a window. The cab is the same for every lorry.
+    """
+
+    def __init__(self, m, colour, front, back, wall, half=20, floor=8, eaves=45, axles=(), radius=7.6, sheet=2):
+        """front, back: where it begins and ends; wall: the back of the cab; half: half its width; axles: the z of the front and of the others."""
+        self.m, self.c, self.front, self.back, self.wall, self.half, self.floor, self.eaves, self.axles, self.r, self.d = m, colour, front, back, wall, half, floor, eaves, axles, radius, sheet
+        self.reach = radius + 1.4
+        self.dark, self.rubber, self.chrome, self.paint = m.swatch(BLACK), m.swatch(PLASTIC), m.swatch(CHROME), m.swatch(colour)
+
+    def bottom(self, z):
+        for a in self.axles:
+            if abs(z - a) < self.reach - 1e-6:
+                return max(self.floor, self.r + math.sqrt(self.reach ** 2 - (z - a) ** 2))
+        return self.floor
+
+    def lean(self, y):
+        """How far back the front goes at a height: upright up to the windscreen, then leaning; a little under the bumper too."""
+        return 5.2 * ((y - 24) / 21) ** 1.15 if y > 24 else 0.7 * ((12 - y) / 4) ** 2 if y < 12 else 0
+
+    def cab(self, paint, nose):
+        m, h, w = self.m, self.half, self.front
+        corner = [(0, w), (h * 0.5, w + 0.15), (h - 4.2, w + 0.7), (h - 1.5, w + 2.2), (h - 0.25, w + 5)]
+        zs = sorted({z for a in self.axles if a < self.wall for z in [a - self.reach * math.cos(n * math.pi / 8) for n in range(9)]} | {w + 9, self.wall - 1.4, self.wall})
+        ring = corner + [(h, z) for z in zs if z > w + 5.5]
+        heights = (0, 0.12, 0.3, 0.42, 0.6, 0.8, 0.93, 1)
+        area = int((self.wall - w) * self.d), int((self.eaves + 3 - self.floor) * self.d)
+        # the sides are two drawings, so that what is written can be read on both; the second goes from the back to the front
+        side = [m.region(*area, lambda i, j, hand=hand: paint(hand, w + (i + 0.5) / self.d, self.eaves + 3 - (j + 0.5) / self.d)) for hand in (1, -1)]
+        fw = int(h * 2 * self.d)
+        face = m.region(fw, area[1], lambda i, j: nose(h - (i + 0.5) / self.d, self.eaves + 3 - (j + 0.5) / self.d))
+        high = self.eaves + 3 - self.floor
+        for n, hand in enumerate((1, -1)):
+            def point(x, z, t, hand=hand):
+                low = self.bottom(z)
+                y = low + (self.eaves - low) * t
+                back = self.lean(y) * min(1, max(0, (w + 16 - z) / 14))
+                tuck = 1.5 * max(0, (y - 24) / 21) ** 1.6  # narrower towards the roof
+                return hand * max(0, x - (tuck if x > h * 0.4 else 0)), y, z + back
+            rows = [[point(x, z, t) for x, z in ring] for t in heights]
+            within = lambda four: (0, sum(p[1] for p, _, _ in four) / 4, w + 18)  # noqa: E731
+            k = len(corner)
+            m.grid("body", "cabina_fronte", [r[:k] for r in rows], lambda p, *_: face.at((h - p[0]) / (2 * h), (self.eaves + 3 - p[1]) / high), within)
+            m.grid("body", "cabina_fianco", [r[k - 1:] for r in rows], lambda p, r, q, n=n: side[n].at((ring[k - 1 + q][1] - w) / (self.wall - w), (self.eaves + 3 - p[1]) / high), within)
+            # the roof: from the eaves up over a round edge
+            top = rows[-1]
+            m.grid("body", "cabina_tetto", [top, [(p[0] * 0.9, p[1] + 1.5, p[2] + (1.2 if q < k else 0)) for q, p in enumerate(top)], [(0, p[1] + 2.0, p[2] + (1.6 if q < k else 0)) for q, p in enumerate(top)]], lambda *_: self.paint.middle(), towards=(0, 400, 0))
+        self.ring, self.face = ring, face
+        m.quad("body", "cabina_dietro", [(-h, self.floor, self.wall), (h, self.floor, self.wall), (h - 1.5, self.eaves, self.wall), (1.5 - h, self.eaves, self.wall)], [self.paint.middle()] * 4, towards=(0, 20, 400))
+        for y, away in ((self.floor + 0.2, -200), (self.floor + 5, 200)):
+            m.quad("body", "pianale", [(-h + 1, y, w + 2), (h - 1, y, w + 2), (h - 1, y, self.wall - 0.5), (-h + 1, y, self.wall - 0.5)], [self.dark.middle()] * 4, towards=(0, away, 0))
+        inside = m.swatch(INSIDE)
+        for hand in (1, -1):
+            m.quad("body", "pannello", [(hand * (h - 1.3), 25, w + 8), (hand * (h - 1.3), 25, self.wall - 1), (hand * (h - 1.3), self.floor + 5, self.wall - 1), (hand * (h - 1.3), self.floor + 5, w + 8)], [inside.middle()] * 4, towards=(0, 20, w + 18))
+        m.quad("body", "parete_dentro", [(-h + 1, self.floor + 5, self.wall - 0.6), (h - 1, self.floor + 5, self.wall - 0.6), (h - 2.4, self.eaves, self.wall - 0.6), (2.4 - h, self.eaves, self.wall - 0.6)], [inside.middle()] * 4, towards=(0, 20, w))
+        m.quad("body", "cielo", [(-h + 3, self.eaves + 0.3, w + 8), (h - 3, self.eaves + 0.3, w + 8), (h - 3, self.eaves + 0.3, self.wall - 1), (3 - h, self.eaves + 0.3, self.wall - 1)], [m.swatch((198, 194, 184)).middle()] * 4, towards=(0, 0, w + 18))
+
+    def glass(self, windows):
+        """The panes: the windscreen and those of the doors (each the z from and to, the y from and to), a finger behind the sheet."""
+        m, h, w = self.m, self.half, self.front
+        m.bone("vetri", (0, 24, w), "body")
+        pane = m.region(48, 24, lambda i, j: SHINE if 40 < i * 1.2 + j < 47 else PANE, 0)
+        cols = (-1, -0.75, 0, 0.75, 1)
+        rows = [[(u * (h - 2.4 - 1.2 * (y > 30)), y, w + self.lean(y) + 0.5 + (0.6 if abs(u) == 0.75 else 2.2 if abs(u) == 1 else 0)) for u in cols] for y in (43.6, 34, 24.4)]
+        m.grid("vetri", "parabrezza", rows, lambda p, r, q: pane.at((cols[q] + 1) / 2, r / 2), towards=(0, 34, -400))
+        for z0, z1, y0, y1 in windows:
+            for hand in (1, -1):
+                tuck = lambda y: h - 0.35 - 1.5 * max(0, (y - 24) / 21) ** 1.6  # noqa: E731
+                ys = (y1, (y0 + y1) / 2, y0)
+                m.grid("vetri", "finestrino", [[(hand * tuck(y), y, z) for z in (z0, z1)] for y in ys], lambda p, r, q: pane.at(q, r / 2), inside=(0, 30, w + 18))
+
+    def wells(self):
+        """Inside the arches of the wheels, and the lip round them."""
+        m, h = self.m, self.half
+        for a in self.axles:
+            curve = [(a - self.reach * math.cos(n * math.pi / 8), max(self.floor, self.r + self.reach * math.sin(n * math.pi / 8))) for n in range(9)]
+            for hand in (1, -1):
+                m.grid("body", "passaruota", [[(hand * (h - 0.1), y, z) for z, y in curve], [(hand * (h - 9), y, z) for z, y in curve]], lambda *_: self.dark.middle(), towards=(0, self.r, a))
+                m.quad("body", "passaruota", [(hand * (h - 9), self.floor, a - self.reach), (hand * (h - 9), self.r + self.reach, a - self.reach), (hand * (h - 9), self.r + self.reach, a + self.reach), (hand * (h - 9), self.floor, a + self.reach)], [self.dark.middle()] * 4, inside=(0, self.r, a))
+                lip = [(a - (self.reach + 1) * math.cos(n * math.pi / 8), max(self.floor, self.r + (self.reach + 1) * math.sin(n * math.pi / 8))) for n in range(9)]
+                m.grid("body", "labbro", [[(hand * (h + 0.6), y, z) for z, y in curve], [(hand * (h + 0.1), y, z) for z, y in lip]], lambda *_: self.rubber.middle(), inside=(0, self.r, a))
+
+    def trailer(self, paint, tail, high, z0=None):
+        """The body behind the cab: straight walls with what is drawn on them, open over the wheels."""
+        m, h, z0 = self.m, self.half, self.wall + 1.6 if z0 is None else z0
+        zs = sorted({z0, self.back} | {z for a in self.axles if a > self.wall for z in [a - self.reach * math.cos(n * math.pi / 8) for n in range(9)]})
+        area = int((self.back - z0) * self.d), int((high - self.floor) * self.d)
+        for hand in (1, -1):
+            region = m.region(*area, lambda i, j, hand=hand: paint(hand, z0 + (i + 0.5) / self.d, high - (j + 0.5) / self.d))
+            m.grid("body", "cassa_fianco", [[(hand * h, high, z) for z in zs], [(hand * h, max(self.bottom(z), self.floor), z) for z in zs]], lambda p, *_, region=region: region.at((p[2] - z0) / (self.back - z0), (high - p[1]) / (high - self.floor)), inside=(0, 20, (z0 + self.back) / 2))
+        fw = int(h * 2 * self.d)
+        end = m.region(fw, area[1], lambda i, j: tail((i + 0.5) / self.d - h, high - (j + 0.5) / self.d))
+        m.flat("body", "cassa_dietro", [(-h, high, self.back), (h, high, self.back), (h, self.floor, self.back), (-h, self.floor, self.back)], end, towards=(0, 20, 400))
+        lid = m.region(fw // 2, 40, lambda i, j: (150, 154, 158) if (i + j) % 6 in (0, 1) else (166, 170, 174), 0.01)
+        m.flat("body", "cassa_sopra", [(-h, high, z0), (h, high, z0), (h, high, self.back), (-h, high, self.back)], lid, towards=(0, 400, 0))
+        m.quad("body", "cassa_davanti", [(-h, high, z0), (h, high, z0), (h, self.floor, z0), (-h, self.floor, z0)], [self.dark.middle()] * 4, towards=(0, 20, -400))
+        m.quad("body", "cassa_sotto", [(-h, self.floor, z0), (h, self.floor, z0), (h, self.floor, self.back), (-h, self.floor, self.back)], [self.dark.middle()] * 4, towards=(0, -400, 0))
+
+    def furniture(self, lamps=True):
+        """Bumper, lamps, steps, mirrors, wipers, seats, the wheel."""
+        m, h, w = self.m, self.half, self.front
+        bar = [(-h - 0.3, w + 4.6), (-h + 1.6, w + 0.6), (-h + 5, w - 0.9), (h - 5, w - 0.9), (h - 1.6, w + 0.6), (h + 0.3, w + 4.6)]
+        m.grid("body", "paraurti", [[(x, y, z + off) for x, z in bar] for y, off in ((14.4, 0.8), (13.8, -0.5), (8.4, -0.5), (6.6, 0.9))], lambda *_: self.rubber.middle(), inside=(0, 11, w + 10))
+        lamp = m.region(22, 11, lambda i, j: AMBER if i > 16 and 1 < j < 9 else shade(CHROME, 0.8) if i in (0, 16, 21) or j in (0, 10) else (SPARK if (i - 5) ** 2 + (j - 4) ** 2 < 3 else LAMP) if (i - 7.5) ** 2 + (j - 5) ** 2 < 22 else (120, 126, 132), 0)
+        for hand in (1, -1):
+            x0, x1 = hand * (h - 14.4), hand * (h - 5.2)
+            m.flat("body", "faro", [(x0, 13.4, w - 1.55), (x1, 13.4, w - 1.55), (x1, 9.0, w - 1.55), (x0, 9.0, w - 1.55)], lamp, towards=(0, 11, -400))
+            for n, (y, at, long_) in enumerate(((5.4, w + 5.4, 5), (5.4, self.wall - 13, 9))):  # before the wheel, and under the door behind
+                if n and self.wall - self.axles[0] < self.reach + 13:
+                    continue
+                m.box("body", "gradino_%d_%d" % (n, hand), (hand * (h - 1.6) - 2, y, at), (4, 1, long_), lambda side, i, j, a, b: (150, 154, 158) if side == "up" and i % 2 else PLASTIC)
+            arm = [((hand * (h - 1), 36.5, w + 6.5), (hand * (h + 3.4), 37.5, w + 3.8)), ((hand * (h - 1), 29.5, w + 6.0), (hand * (h + 3.4), 28.5, w + 3.8))]
+            for a, b in arm:
+                m.tube("body", "braccio_specchio", [(a, (0, 0.35, 0), (0, 0, 0.35)), (b, (0, 0.35, 0), (0, 0, 0.35))], 4, self.dark)
+            m.box("body", "specchio_%d" % hand, (hand * (h + 3.6) - 1.5, 27, w + 3), (3, 12, 2), lambda side, i, j, a, b: ((150, 172, 184) if j < b * 0.66 else (120, 142, 154)) if side == "back" and 0 < j < b - 1 else PLASTIC)
+        for x in (-12, 1.5):
+            z = w + self.lean(25.5) - 0.7
+            m.tube("body", "tergi", [((x, 24.6, z), (0.25, 0, 0), (0, 0, 0.25)), ((x + 10, 27.8, w + self.lean(27.8) - 0.6), (0.18, 0, 0), (0, 0, 0.18))], 4, self.dark)
+        dials = m.region(64, 10, lambda i, j: (214, 220, 206) if (i - 43) ** 2 + (j - 4.5) ** 2 < 9 or (i - 52) ** 2 + (j - 4.5) ** 2 < 9 else (200, 60, 50) if 20 < i < 30 and i % 3 == 0 and j == 3 else shade(PLASTIC, 1.1 if j == 0 else 0.86), 0)
+        dash = [[(x, y, z) for x in (-h + 2, 0, h - 2)] for y, z in ((23.4, w + 2), (24.6, w + 5.6), (20.4, w + 8), (14, w + 6))]
+        for r, region in enumerate((self.rubber, dials, self.rubber)):
+            m.grid("body", "cruscotto", dash[r:r + 2], lambda p, q, n, region=region: region.at(1 - n / 2, q), towards=(0, 40, w + 60))
+        m.bone("volante", (-10, 23, w + 10.5), "body", (-52, 0, 0))
+        rim = m.region(26, 26, lambda i, j: (28, 28, 31) if 10.4 < math.hypot(i - 12.5, j - 12.5) < 13 or abs(j - 13.5) < 1.6 and math.hypot(i - 12.5, j - 12.5) < 11 else shade(PLASTIC, 1.2) if math.hypot(i - 12.5, j - 13) < 3.6 else None, 0)
+        z = w + 10.5
+        for way in (1, -1):
+            m.flat("volante", "volante_corona", [(-10 - 4.6 * way, 27.6, z + way * 0.02), (-10 + 4.6 * way, 27.6, z + way * 0.02), (-10 + 4.6 * way, 18.4, z + way * 0.02), (-10 - 4.6 * way, 18.4, z + way * 0.02)], rim, towards=(-10, 23, 400 * way))
+        cloth = (58, 62, 74)
+        for n, (x, zz, wide) in enumerate(((-10, w + 15, 9), (10, w + 15, 9))):
+            m.box("body", "sedile_%d" % n, (x - wide // 2, 13, zz), (wide, 5, 8), plain(cloth))
+            m.box("body", "schienale_%d" % n, (x - wide // 2, 17, zz + 7), (wide, 14, 2), lambda side, i, j, a, b: shade(cloth, 0.84 if i in (0, a - 1) else 1.08 if i % 3 == 1 else 1.0))
+
+    def wheels(self, names, twin=()):
+        for name, a, hand in names:
+            road_wheel(self.m, name, (hand * (self.half - 2.6), self.r, a), self.r, 5.0, hub=(188, 190, 194), sides=16)
+
+
+def written(text, i, j, mirrored, width):
+    """Whether a pixel is ink of a line that begins at the left of a drawing width pixels wide; mirrored for the side one reads from its end."""
+    return caratteri.punto(text, width - 1 - i if mirrored else i, j)
+
+
+def autopompa(colour, k):
+    """The pumper of the fire brigade (phase 26 [VF-5]): the cab with two rows, the lockers with their shutters, the ladder on the roof, the pump behind. The institution has its name; the maker none."""
+    m = Mesh(2601, 512, 512, 0.01)
+    red, white, strip = hexc(colour), (238, 238, 234), (206, 226, 60)
+    m.bone("body", (0, 0, 0))
+    front, wall, back, axle, rear = -58, -12, 58, -38, 30
+    lorry = Lorry(m, red, front, back, wall, half=20, floor=8, eaves=45, axles=(axle, rear), radius=7.8)
+    seam = shade(red, 0.6)
+    doors = ((front + 9.5, front + 25.5), (front + 27.5, wall - 3.5))
+    label, big = "VIGILI DEL FUOCO", "115"
+
+    def base(z, y):
+        """The colours the whole truck has: grey below, a white band with a strip that shines, red above."""
+        if y < 10.4:
+            return shade(PLASTIC, 1.0 if y > 9 else 0.8)
+        if 20.2 < y < 21.4:
+            return strip if int(z * 1.4) % 7 else shade(strip, 0.86)
+        if 21.4 <= y < 26.2:
+            return white
+        return shade(red, 1.05 - 0.004 * (45 - y))
+
+    def cabside(hand, z, y):
+        for a, b in doors:
+            if a + 1.6 < z < b - 1.4 and 27.4 < y < 42:
+                return None
+            if a + 0.8 < z < b - 0.6 and 26.6 < y < 42.8:
+                return BLACK
+            if (abs(z - a) < 0.3 or abs(z - b) < 0.3) and 9 < y < 44:
+                return seam
+            if a < z < b and abs(y - 44) < 0.3:
+                return seam
+        # the number of the brigade on the door behind, in the white band
+        if 21.4 <= y < 26.2:
+            i, j = (z - (doors[1][0] + 2)) * 2, (25.7 - y) * 2
+            if written(big, int(i), int(j), hand > 0, caratteri.larga(big)):
+                return red
+        return base(z, y)
+
+    def nose(x, y):
+        ax = abs(x)
+        if y > 23.4:  # the windscreen in its rubber, the band over it
+            if y < 43.8 and ax < 17.4 - 0.05 * max(0, y - 30):
+                return None
+            if y < 44.6 and ax < 18.4:
+                return BLACK
+            i, j = (x + caratteri.larga(label) / 4) * 2, (48 - y) * 2 - 0.5
+            return shade(red, 1.03)
+        if 15.2 < y < 19.6 and ax < 14:
+            return shade(PLASTIC, 0.62) if int(y * 2) % 2 else shade(PLASTIC, 1.3)
+        if 20.2 < y <= 23.4:
+            i = int((caratteri.larga("POMPIERI") / 4 - x) * 2 + 0.5)
+            j = int((23.2 - y) * 2)
+            return white if y > 20.9 else strip
+        return base(x, y)
+    lorry.cab(cabside, nose)
+    lorry.glass([(a + 1, b - 1, 27, 42.4) for a, b in doors])
+    lockers = [(wall + 3.5, wall + 20), (wall + 21.6, rear - 10.6), (rear + 10.6, back - 2.4)]
+
+    def side(hand, z, y):
+        for a, b in lockers:
+            low = 12.2
+            if a < z < b and low < y < 41:
+                if z < a + 0.8 or z > b - 0.8 or y > 40.2 or y < low + 0.6:
+                    return (112, 116, 120)
+                if low + 0.6 <= y < low + 1.8:
+                    return (92, 96, 100) if abs(z - (a + b) / 2) < 2 else (188, 192, 196)
+                slat = (y * 2) % 4
+                return ((214, 217, 220), (196, 200, 204), (178, 182, 187), (142, 147, 153))[int(slat)]
+        if a_over(z) and 26.6 < y < 41:
+            i, j = (z - (rear - 9)) * 2, (35.4 - y) * 2
+            return shade(red, 1.0) if not written(big, int(i) - 8, int(j), hand > 0, caratteri.larga(big)) else white
+        if y > 41.4:
+            wide = caratteri.larga(label)
+            i, j = (z - (wall + back) / 2) * 2 + wide / 2, (45.2 - y) * 2
+            return white if written(label, int(i), int(j), hand > 0, wide) else shade(red, 1.02)
+        return base(z, y)
+    a_over = lambda z: abs(z - rear) < 10  # noqa: E731
+
+    def tail(x, y):
+        ax = abs(x)
+        if 16.6 < ax <= 17.4 and 12 < y < 26 or ax > 17.4 and (11.4 < y <= 12 or 26 <= y < 26.6):
+            return BLACK
+        if ax > 17.4 and 12 < y < 26:
+            return AMBER if y > 21.5 else (240, 238, 230) if y < 15 else RED
+        if ax < 13 and 13 < y < 39:  # the pump: gauges, valves, the two mouths of the water
+            if ax > 12.2 or y > 38.2 or y < 13.8:
+                return (112, 116, 120)
+            for gx, gy in ((-6, 33), (0, 34), (6, 33)):
+                far = math.hypot(x - gx, y - gy)
+                if far < 2.4:
+                    return (30, 30, 34) if far > 1.9 or abs((x - gx) - 0.6 * (y - gy)) < 0.3 and y > gy else (236, 236, 230)
+            for gx, gy in ((-7, 19), (7, 19)):
+                far = math.hypot(x - gx, y - gy)
+                if far < 3.4:
+                    return (60, 62, 66) if far > 2.8 else (188, 160, 70) if far > 1.6 else (30, 30, 34)
+            if 25 < y < 27.6 and ax < 9 and int((x + 9) * 0.8) % 3 == 0:
+                return (190, 40, 34)
+            return (170, 174, 178)
+        if y < 12:
+            return (200, 40, 34) if int((x - y) / 3) % 2 else white
+        return base(0, y)
+    lorry.trailer(side, tail, 46)
+    lorry.wells()
+    lorry.furniture()
+    # over the windscreen, in the drawing of the front: read by who comes the other way
+    tag = m.region(caratteri.larga(label) + 6, 11, lambda i, j: white if caratteri.punto(label, i - 3, j - 2) else shade(red, 0.9))
+    wide = (caratteri.larga(label) + 6) / 5.2
+    m.flat("body", "scritta_fronte", [(wide, 22.9, front - 0.35), (-wide, 22.9, front - 0.35), (-wide, 18.8, front - 0.35), (wide, 18.8, front - 0.35)], tag, towards=(0, 20, -400))
+    m.flat("body", "scritta_dietro", [(-wide, 45.2, back + 0.1), (wide, 45.2, back + 0.1), (wide, 41.0, back + 0.1), (-wide, 41.0, back + 0.1)], tag, towards=(0, 40, 400))
+    plate = m.region(22, 6, lambda i, j: (40, 40, 44) if 1 < j < 5 and i % 3 != 0 and 7 < i < 20 and i not in (12, 13) else (190, 30, 30) if i < 5 and 0 < j < 5 else WHITE, 0)
+    m.flat("body", "targa", [(4.5, 12.4, front - 1.65), (-4.5, 12.4, front - 1.65), (-4.5, 10, front - 1.65), (4.5, 10, front - 1.65)], plate, towards=(0, 11, -400))
+    m.flat("body", "targa", [(-4.5, 11.4, back + 0.1), (4.5, 11.4, back + 0.1), (4.5, 9, back + 0.1), (-4.5, 9, back + 0.1)], plate, towards=(0, 11, 400))
+    # the row behind in the cab
+    m.box("body", "panca", (-16, 13, wall - 13), (32, 5, 8), plain((58, 62, 74)))
+    m.box("body", "panca_schienale", (-16, 17, wall - 6), (32, 14, 2), lambda side_, i, j, a, b: shade((58, 62, 74), 0.84 if i % 11 == 0 else 1.0))
+    # -- the roof: the bar of lights, two lamps behind, the ladder on its cradle, a box
+    alight = lambda side_, i, j, a, b: (60, 62, 68) if side_ == "down" or j == b - 1 else BLUE_SPARK if side_ != "up" and i % 5 == 2 and j == 0 else BLUE  # noqa: E731
+    for name, x in (("lampo_destro", 5), ("lampo_sinistro", -16)):
+        m.bone(name, (0, 48, front + 14), "body")
+        m.box(name, name + "_acceso", (x, 47.4, front + 12), (11, 3, 4), alight)
+    for name, x, on in (("lampo_destro", 5, 0), ("lampo_sinistro", -16, 0)):  # the same when it is dark, always there
+        m.box("body", name + "_spento", (x, 47.4, front + 12), (11, 3, 4), lambda side_, i, j, a, b: (36, 58, 120), -0.15)
+    m.box("body", "barra", (-5, 47.4, front + 12), (10, 3, 4), lambda side_, i, j, a, b: (226, 228, 230))
+    for n, x in enumerate((-18, 15)):
+        name = "lampo_destro" if n else "lampo_sinistro"
+        m.box(name, "coda_%d_accesa" % n, (x, 46, back - 5), (3, 3, 3), alight)
+        m.box("body", "coda_%d_spenta" % n, (x, 46, back - 5), (3, 3, 3), lambda side_, i, j, a, b: (36, 58, 120), -0.15)
+    rail = m.region(60, 3, lambda i, j: (206, 210, 214) if j != 1 else (176, 180, 186), 0)
+    rung = m.region(64, 14, lambda i, j: (198, 202, 206) if i % 6 in (0, 1) else None, 0)
+    for x, high in ((-6, 49.4), (3, 50.2)):  # two lengths of ladder, one over the other
+        for s in (x, x + 7.4):
+            m.box("body", "scala_%d_%d" % (x, s), (int(s), int(high), wall + 6), (1, 2, 60), lambda side_, i, j, a, b: (206, 210, 214) if j == 0 else (170, 174, 180))
+        for way in (1, -1):
+            m.flat("body", "pioli", [(x + 0.8, high + 0.9 + way * 0.03, wall + 6), (x + 0.8, high + 0.9 + way * 0.03, wall + 66), (x + 7.6, high + 0.9 + way * 0.03, wall + 66), (x + 7.6, high + 0.9 + way * 0.03, wall + 6)], rung, towards=(0, 400 * way, 30))
+    for z in (wall + 14, wall + 54):
+        m.box("body", "culla_%d" % z, (-8, 46, z), (20, 3, 2), plain((112, 116, 120)))
+    hose = m.region(40, 6, lambda i, j: shade((186, 56, 44), 0.8 if j % 3 == 0 else 1.0))
+    m.tube("body", "naspo", [((-14, 49, back - 16), (0, 3, 0), (0, 0, 3)), ((-9, 49, back - 16), (0, 3, 0), (0, 0, 3))], 12, hose, (m.swatch((60, 62, 66)), m.swatch((60, 62, 66))))
+    old.person(m, "driver", (-10, 17.4, front + 18), "#CFA078", "#4A3A2E", "#24303E", reach=52)
+    lorry.wheels((("wheel_fl", axle, -1), ("wheel_fr", axle, 1), ("wheel_rl", rear, -1), ("wheel_rr", rear, 1)))
+    return m
+
+
+COLOURS = {**COLOURS, "autopompa": ["#C2201C", "#BA2420", "#C8281C", "#B41F1E"]}
+MADE = {"utilitaria": utilitaria, "autopompa": autopompa}
 
 
 def amber_only(image):

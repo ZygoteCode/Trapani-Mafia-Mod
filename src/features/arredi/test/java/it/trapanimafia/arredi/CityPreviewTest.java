@@ -250,6 +250,35 @@ class CityPreviewTest {
 						}
 					}
 				}
+			} else if (v[0].equals("vvf")) { // the fire brigade at work: vvf/<what>/<x>/<z>/<seed>
+				double px = Double.parseDouble(v[2]), pz = Double.parseDouble(v[3]);
+				var station = it.trapanimafia.provincia.pompieri.Sedi.vicina(px, pz);
+				var at = it.trapanimafia.provincia.pompieri.Posto.cerca(city, it.trapanimafia.provincia.pompieri.Caso.di(v[1]), px, pz, new int[] {station.x(), station.z()}, Long.parseLong(v[4]));
+				if (at == null) {
+					System.out.println("vvf " + v[1] + ": nessun posto");
+					continue;
+				}
+				System.out.printf(java.util.Locale.ROOT, "vvf %s %d,%d fuori %d,%d mezzo %.1f,%.1f yaw %.0f via %s", v[1], at.x(), at.z(), at.wx(), at.wz(), at.stop()[0] - at.stop()[3] * at.corsia(), at.stop()[1] + at.stop()[2] * at.corsia(),
+						Math.toDegrees(Math.atan2(-at.stop()[2], at.stop()[3])), at.via());
+				for (int k = 0; k < 3; k++) {
+					System.out.print(" uomo " + java.util.Arrays.toString(it.trapanimafia.provincia.pompieri.Scena.squadra(at, k)));
+				}
+				System.out.println(" vicino " + java.util.Arrays.toString(it.trapanimafia.provincia.pompieri.Scena.vicino(at)) + " y " + it.trapanimafia.world.CityTerrain.standY(at.x() + at.wx(), at.z() + at.wz()));
+				if (v[1].equals("gatto")) {
+					int branch = it.trapanimafia.provincia.pompieri.Scena.ramo(town, at);
+					System.out.println("  vvf ramo a " + branch);
+					if (branch < 0) {
+						continue;
+					}
+					at = new it.trapanimafia.provincia.pompieri.Posto(at.caso(), at.x(), at.z(), at.wx(), at.wz(), at.stop(), at.corsia(), branch, at.arrivo(), at.partenza(), at.via());
+				}
+				var all = new java.util.ArrayList<>(it.trapanimafia.provincia.pompieri.Scena.prima(at));
+				all.addAll(it.trapanimafia.provincia.pompieri.Scena.durante(at));
+				for (var s : it.trapanimafia.provincia.pompieri.Scena.cose("vvf", all)) {
+					boolean raised = town.raise(s);
+					up += raised ? 1 : 0;
+					System.out.println("  " + s.id() + " " + s.x() + "," + s.z() + " " + raised);
+				}
 			} else if (v[0].equals("lavagne")) { // the blackboards before the shops
 				for (var f : it.trapanimafia.world.live.Lavagnette.botteghe(city, x0, z0, Math.max(x1 - x0, z1 - z0))) {
 					for (var s : it.trapanimafia.world.live.Lavagnette.cose(java.util.List.of(f), now.day())) {

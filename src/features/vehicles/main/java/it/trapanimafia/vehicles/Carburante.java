@@ -25,7 +25,7 @@ public final class Carburante {
 			case MOTOCARRO -> 10f;
 			case UTILITARIA -> 40f;
 			case AUTOBUS, MINIBUS, CORRIERA -> 200f;
-			case CAMION, CISTERNA -> 300f;
+			case CAMION, CISTERNA, AUTOPOMPA -> 300f;
 			case TRATTORE, FUORISTRADA -> 60f;
 			case BICI, MONOPATTINO -> 0f;
 		};
@@ -39,7 +39,7 @@ public final class Carburante {
 			case UTILITARIA -> 6;
 			case FUORISTRADA -> 9;
 			case AUTOBUS, MINIBUS, CORRIERA -> 30;
-			case CAMION, CISTERNA -> 28;
+			case CAMION, CISTERNA, AUTOPOMPA -> 28;
 			case TRATTORE -> 25;
 			case BICI, MONOPATTINO -> 0;
 		};
