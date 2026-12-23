@@ -78,6 +78,7 @@ public final class Canonica implements DialogueOptions.Provider {
 		all.merge(Rione.chiave(c, on), cents, Long::sum);
 		FESTE.salva(server, Map.copyOf(all));
 		Rione.offerti(all);
+		Solidale.con(server, c.ref(), Rete.Filo.FESTA, 3, day);
 		p.sendOverlayMessage(Component.translatable(K + "msg.festa", Money.format(cents)).withStyle(ChatFormatting.YELLOW));
 		return true;
 	}

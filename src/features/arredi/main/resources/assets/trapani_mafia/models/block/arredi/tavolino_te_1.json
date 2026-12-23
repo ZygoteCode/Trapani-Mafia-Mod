@@ -1,0 +1,71 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/oratorio/tavolino_te.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/tavolino_te",
+    "particle": "trapani_mafia:block/arredi/tavolino_te"
+  },
+  "elements": [
+    {
+      "name": "coperchio",
+      "from": [
+        2.8,
+        3.4,
+        6.0
+      ],
+      "to": [
+        6.8,
+        4.2,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            6,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

@@ -46,6 +46,8 @@ final class Avvisi {
 			return true;
 		}, "cassetta_offerte");
 		Usi.on((p, level, pos, state) -> it.trapanimafia.events.chiesa.Canonica.spazza(p, level, pos), "foglie_sagrato");
+		Usi.on((p, level, pos, state) -> it.trapanimafia.events.chiesa.Solidale.balilla(p, level, pos), "calcio_balilla");
+		Usi.on((p, level, pos, state) -> it.trapanimafia.events.chiesa.Solidale.pentola(p, pos), "pentolone_sagra");
 		Usi.on((p, level, pos, state) -> {
 			level.playSound(null, pos, SoundEvents.BOOK_PAGE_TURN.value(), SoundSource.PLAYERS, 0.8f, 1);
 			Gazzetta.read(p);

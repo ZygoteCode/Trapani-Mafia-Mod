@@ -508,6 +508,13 @@ PIECES = {
     "arco_sposi": dict(names=("Arco di fiori degli sposi", "Wedding Flower Arch", "Arcu di ciuri dî ziti"), parts=[(x, y, 0) for y in (0, 1, 2) for x in (0, 1, 2)], sound="wool", hard=0.4, soft=True),
     "pacco_viveri": dict(names=("Pacco di viveri", "Food Parcel", "Paccu di manciari"), sound="wool", hard=0.4, shape=[1.6, 0, 3, 14.4, 11, 13]),
     "foglie_sagrato": dict(names=("Foglie secche sul sagrato", "Dry Leaves in the Churchyard", "Fogghi sicchi ntô sagratu"), sound="wool", hard=0.1, soft=True, shape=[1, 0, 1, 15, 3, 15]),
+    "calcio_balilla": dict(names=("Calcio balilla", "Table Football", "Carciu balilla"), parts=LONG, sound="wood", hard=1.5),
+    "tavolo_pingpong": dict(names=("Tavolo da ping-pong", "Ping-pong Table", "Tavula di ping-pong"), parts=LONG, sound="wood", hard=1.5),
+    "striscione_grest": dict(names=("Striscione del Grest", "Summer Weeks Banner", "Striscioni dû Grest"), parts=[(x, y, 0) for y in (0, 1) for x in (0, 1, 2)], sound="wool", hard=0.4, soft=True),
+    "appenderia": dict(names=("Appenderia del guardaroba", "Rail of Given Clothes", "Appenderìa di robbi"), parts=[(x, y, 0) for y in (0, 1) for x in (0, 1)], sound="wool", hard=0.6),
+    "tavolino_te": dict(names=("Tavolino del tè caldo", "Hot Tea Table", "Tavulinu dû tè càudu"), parts=TALL, sound="metal", hard=0.8, light=5),
+    "giaciglio": dict(names=("Giaciglio di fortuna", "Makeshift Bed", "Jazzu di furtuna"), parts=LONG, sound="wool", hard=0.3, shape=[0, 0, 2, 16, 4, 14]),
+    "corona_fiori": dict(names=("Corona di fiori", "Funeral Wreath", "Curuna di ciuri"), parts=TALL, sound="wool", hard=0.3, soft=True),
     # what the shops put outside and inside (phase 22)
     "lavagna_bottega": dict(paints=("lavagna_bottega", ["aperto", "offerta", "ferie", "lutto", "riposo", "turno"]), names={"aperto": ("Lavagnetta «Aperto»", "Open Blackboard", "Lavagnedda «Apertu»"), "offerta": ("Lavagnetta delle offerte", "Offers Blackboard", "Lavagnedda di l'offerti"),
                              "ferie": ("Lavagnetta «Chiuso per ferie»", "On Holiday Blackboard", "Lavagnedda «Chiusu pi ferii»"), "lutto": ("Lavagnetta «Chiuso per lutto»", "Mourning Blackboard", "Lavagnedda «Chiusu pi luttu»"),

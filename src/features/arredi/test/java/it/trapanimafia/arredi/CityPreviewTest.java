@@ -272,6 +272,14 @@ class CityPreviewTest {
 					for (int k = 0; k < it.trapanimafia.events.chiesa.Sacrestia.MUCCHI && c.comunita() == it.trapanimafia.world.guide.Messe.Comunita.PARROCCHIA; k++) {
 						up += town.raise(it.trapanimafia.events.chiesa.Banco.mucchio(c, k)) ? 1 : 0;
 					}
+					for (var game : it.trapanimafia.events.chiesa.Oratorio.allestimenti(c, now.day())) {
+						if (now.hour() < game.from() || now.hour() >= game.to()) {
+							continue;
+						}
+						boolean raised = town.raise(game);
+						up += raised ? 1 : 0;
+						System.out.println("oratorio di " + c.nome() + " " + game.id() + " " + raised);
+					}
 					for (var feast : it.trapanimafia.events.chiesa.Rione.allestimenti(city, c, now.day())) {
 						boolean raised = town.raise(feast);
 						up += raised ? 1 : 0;

@@ -1,0 +1,269 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/oratorio/giaciglio.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/giaciglio",
+    "particle": "trapani_mafia:block/arredi/giaciglio"
+  },
+  "elements": [
+    {
+      "name": "cartone_b",
+      "from": [
+        0.0,
+        0.3,
+        2.0
+      ],
+      "to": [
+        15.0,
+        0.8,
+        13.0
+      ],
+      "rotation": {
+        "angle": 3,
+        "axis": "y",
+        "origin": [
+          7.0,
+          0.0,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            6
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            6
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            6
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            6
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            6
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "coperta",
+      "from": [
+        -8.0,
+        0.8,
+        3.0
+      ],
+      "to": [
+        12.4,
+        2.4,
+        12.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            6,
+            16,
+            12
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            16,
+            12
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            6,
+            16,
+            12
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            16,
+            12
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            6,
+            16,
+            12
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "borsone",
+      "from": [
+        9.4,
+        0.6,
+        8.8
+      ],
+      "to": [
+        14.8,
+        5.2,
+        13.0
+      ],
+      "rotation": {
+        "angle": -8,
+        "axis": "y",
+        "origin": [
+          12.0,
+          0.0,
+          11.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            6,
+            16
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            12,
+            6,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            12,
+            6,
+            16
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            12,
+            6,
+            16
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            12,
+            6,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "thermos",
+      "from": [
+        5.0,
+        0.4,
+        13.0
+      ],
+      "to": [
+        6.6,
+        5.4,
+        14.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            12,
+            12,
+            16
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            10,
+            12,
+            12,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            10,
+            12,
+            12,
+            16
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            10,
+            12,
+            12,
+            16
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            10,
+            12,
+            12,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

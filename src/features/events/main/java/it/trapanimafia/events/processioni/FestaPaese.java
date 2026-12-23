@@ -149,6 +149,10 @@ public final class FestaPaese {
 
 	/** A piece at the nearest level place round a point, not nearer than so much, wherever it fits. */
 	public static SetUps.SetUp vicino(String id, String piece, double[] about, int near, int far, double from) {
+		return vicino(id, piece, about, near, far, from, 24);
+	}
+
+	public static SetUps.SetUp vicino(String id, String piece, double[] about, int near, int far, double from, double to) {
 		List<Supplier<Map<BlockPos, BlockState>>> places = new ArrayList<>();
 		for (int r = near; r < far; r += 3) {
 			for (int k = 0; k < 14; k++) {
@@ -163,7 +167,7 @@ public final class FestaPaese {
 				});
 			}
 		}
-		return new SetUps.SetUp(id, (int) about[0], (int) about[1], from, 24, places.getFirst(), places.subList(1, places.size()));
+		return new SetUps.SetUp(id, (int) about[0], (int) about[1], from, to, places.getFirst(), places.subList(1, places.size()));
 	}
 
 	/**

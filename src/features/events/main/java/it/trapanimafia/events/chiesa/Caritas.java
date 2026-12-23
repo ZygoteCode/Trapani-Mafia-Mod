@@ -88,7 +88,7 @@ public final class Caritas {
 		Pagine.mostra(p, "parrocchia:" + c.x() + "," + c.z());
 	}
 
-	private static Chiesa chiesa(ServerPlayer p, String about) {
+	static Chiesa chiesa(ServerPlayer p, String about) {
 		String[] at = about.split(",");
 		Chiesa c = at.length == 2 ? Parrocchie.di(Integer.parseInt(at[0]), Integer.parseInt(at[1])) : null;
 		return c == null || c.comunita() != Comunita.PARROCCHIA ? null : c;
@@ -138,7 +138,11 @@ public final class Caritas {
 		p.sendSystemMessage(Component.translatable(K + key, args).withStyle(colour));
 	}
 
-	private static void giro(MinecraftServer server, ServerPlayer p, Giro g) {
+	static Giro giro(ServerPlayer p) {
+		return GIRI.di(p.level().getServer()).get(p.getUUID().toString());
+	}
+
+	static void giro(MinecraftServer server, ServerPlayer p, Giro g) {
 		Map<String, Giro> all = new HashMap<>(GIRI.di(server));
 		if (g == null) {
 			all.remove(p.getUUID().toString());
@@ -157,6 +161,10 @@ public final class Caritas {
 		long clock = server.overworld().getOverworldClockTime(), day = CityCalendar.day(clock);
 		double hour = CityCalendar.hour(clock);
 		String[] w = action.split(":");
+		if (w[0].equals("rete")) {
+			Pagine.apri(p, "rete:" + about);
+			return;
+		}
 		if (Canonica.tasto(p, c, w, day, hour)) {
 			return;
 		}
@@ -177,6 +185,7 @@ public final class Caritas {
 				if (n > 0) {
 					salva(server, c.ref(), dispensa(server, c.ref(), day).entra(n * Dispensa.COSA));
 					vicini(p, 1);
+					Solidale.con(server, c.ref(), Rete.Filo.CIBO, n * 0.6, day);
 					dice(p, ChatFormatting.GREEN, "msg.spesa", n);
 				}
 			}
@@ -237,7 +246,7 @@ public final class Caritas {
 	}
 
 	/** Those about who see somebody help think a little better of them. */
-	private static void vicini(ServerPlayer p, int d) {
+	static void vicini(ServerPlayer p, int d) {
 		int n = 0;
 		for (CittadinoEntity e : p.level().getEntitiesOfClass(CittadinoEntity.class, p.getBoundingBox().inflate(16, 4, 16), e -> e.resident() != null)) {
 			if (n++ < 6) {
@@ -286,6 +295,12 @@ public final class Caritas {
 			}
 			return;
 		}
+		if (!g.tipo().equals("invenduto")) {
+			Giro left = g.senza(k);
+			giro(server, p, left);
+			Solidale.tappa(p, g, at, left == null, day);
+			return;
+		}
 		Giro next = g.senza(k);
 		giro(server, p, next);
 		p.level().playSound(null, p.blockPosition(), SoundEvents.BARREL_OPEN, SoundSource.PLAYERS, 0.7f, 1);
@@ -293,6 +308,7 @@ public final class Caritas {
 			salva(server, g.parrocchia(), dispensa(server, g.parrocchia(), day).entra(g.raccolte() * Dispensa.CASSETTA));
 			vicini(p, 2);
 			dice(p, ChatFormatting.GREEN, "msg.invenduto_fatto", g.raccolte());
+			Solidale.con(server, g.parrocchia(), Rete.Filo.CIBO, 6, day);
 		} else {
 			dice(p, ChatFormatting.YELLOW, next.tappe().size() > 1 ? "msg.cassetta" : "msg.ultima_cassetta", at.nome());
 		}

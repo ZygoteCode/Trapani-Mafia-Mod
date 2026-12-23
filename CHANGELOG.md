@@ -27,6 +27,8 @@
 - **Le chiese vivono**: ognuna con i suoi orari, le campane prima della messa, la bacheca, la gente che entra e poi si ferma a parlare sul sagrato.
 - **Matrimoni, prime comunioni, cresime e battesimi** della gente del quartiere, con gli abiti della festa, l'arco di fiori e i petali. Gli amici vengono invitati.
 - **La dispensa delle parrocchie**: offerte, spesa donata, il giro dell'invenduto delle botteghe prima della chiusura, i pacchi a chi non può uscire, il banco il martedì e il venerdì. Quando va male, anche il giocatore viene ascoltato e aiutato.
+- **L'oratorio e il Grest**, con il calcio balilla a cui si gioca davvero; il **pranzo per tutti** sul sagrato; il **guardaroba**; la **scuola di italiano** per adulti; il **tè caldo** nelle notti fredde.
+- **La rete del quartiere**: ogni parrocchia ha cinque fili che tengono quanto ci si dà una mano.
 - **I parroci** hanno una giornata vera, spesso divisa tra più chiese; ci si può parlare, far ricordare i propri cari, fare il sacrestano per un giorno.
 - **Le feste di rione**: 25 chiese di Trapani con le luminarie, la banda, la calia e, se la colletta basta, i fuochi.
 - **L'anno delle chiese**: le Ceneri, la veglia di Pasqua, la notte di Natale.

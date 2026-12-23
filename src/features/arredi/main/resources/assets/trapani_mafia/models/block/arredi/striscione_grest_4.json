@@ -1,0 +1,45 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/oratorio/striscione_grest.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/striscione_grest",
+    "particle": "trapani_mafia:block/arredi/striscione_grest"
+  },
+  "elements": [
+    {
+      "name": "telo",
+      "from": [
+        -14.2,
+        -2.0,
+        8.0
+      ],
+      "to": [
+        30.2,
+        14.6,
+        8.04
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            12
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            12
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

@@ -92,7 +92,7 @@ public final class PaginaParrocchia {
 		p.riga();
 		p.titolo(t("dare_una_mano"));
 		if (doing != null) {
-			p.testo(t(doing.tappe().size() > 1 ? "giro.tappe" : "giro.ultima", doing.tappe().size() - 1, doing.tappe().getLast().nome()));
+			p.testo(t(!doing.tipo().equals("invenduto") ? "giro." + doing.tipo() : doing.tappe().size() > 1 ? "giro.tappe" : "giro.ultima", doing.tappe().size() - 1, doing.tappe().getLast().nome()));
 			p.tasto(t("tasto.lascia"), "parrocchia:lascia");
 		} else {
 			if (hour >= Giro.DALLE - 1 && hour < Giro.ALLE) {
@@ -119,6 +119,7 @@ public final class PaginaParrocchia {
 				}
 			}
 		}
+		p.tasto(t("tasto.rete"), "parrocchia:rete");
 		if (hard) {
 			p.riga();
 			p.titolo(t("ascolto"));
