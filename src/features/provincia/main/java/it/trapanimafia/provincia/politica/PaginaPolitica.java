@@ -27,7 +27,10 @@ public final class PaginaPolitica {
 	}
 
 	/** Who reads it: their name in the game, whether they live there, whether a sentence keeps them out. */
-	public record Io(String chi, boolean residente, boolean condannato) {
+	public record Io(String chi, boolean residente, boolean condannato, boolean escluso) {
+		public Io(String chi, boolean residente, boolean condannato) {
+			this(chi, residente, condannato, false);
+		}
 	}
 
 	private static Component giorno(long day) {
@@ -69,9 +72,32 @@ public final class PaginaPolitica {
 		} else {
 			campagna(w, mine, c, p, f, day, hour);
 		}
+		w.riga();
 		if (p.giocatore != null && p.giocatore.chi.equals(me.chi)) {
-			w.riga();
 			w.tasto(t("tasto.mandato"), "politica:mandato");
+		} else if (p.giocatore != null) {
+			w.tasto(t("tasto.albo"), "politica:albo");
+		}
+		if (Scrivania.consigliere(p, me.chi)) {
+			w.testo(t("consigliere"));
+			if (day >= p.interrogazione + 7) {
+				w.tasto(t("tasto.interrogazione"), "politica:interrogazione");
+			} else {
+				w.piccolo(t("interrogazione_fatta"));
+			}
+		}
+		if (p.petizione != null) {
+			w.testo(t("petizione", p.petizione.nome, t("promessa." + key(p.petizione.per)), p.petizione.firme, Petizione.FIRME));
+			if (p.petizione.pronta()) {
+				w.buono(t("petizione_pronta", it.trapanimafia.provincia.Sedute.prossima(c, day) - day));
+			}
+		} else if (mine == null && f == Fase.NIENTE) {
+			w.piccolo(t("petizione_come", Petizione.FIRME));
+			for (Problema q : Problema.values()) {
+				if (p.indice(q) < 60) {
+					w.tasto(t("tasto.petizione", t("promessa." + key(q))), "politica:petizione:" + key(q));
+				}
+			}
 		}
 		return w.pagina("politica");
 	}
@@ -89,6 +115,8 @@ public final class PaginaPolitica {
 		boolean twice = p.giocatore != null && p.giocatore.chi.equals(me.chi) && p.giocatore.mandati >= Regole.get().mandati();
 		if (f != Fase.NIENTE && f != Fase.DEPOSITO) {
 			w.piccolo(t("liste_chiuse"));
+		} else if (me.escluso) {
+			w.male(t("escluso"));
 		} else if (me.condannato) {
 			w.male(t("condannato"));
 		} else if (twice) {

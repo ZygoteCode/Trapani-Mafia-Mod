@@ -121,7 +121,8 @@ public final class Politica implements DialogueOptions.Provider {
 	}
 
 	private static PaginaPolitica.Io io(ServerPlayer p, String comune) {
-		return new PaginaPolitica.Io(p.getUUID().toString(), p.getAttachedOrElse(Municipio.FASCICOLO, Municipio.Fascicolo.VUOTO).residenza().equals(comune), JusticeFeature.data(p).convictions() > 0 || !FactionsFeature.profile(p).faction().isEmpty());
+		return new PaginaPolitica.Io(p.getUUID().toString(), p.getAttachedOrElse(Municipio.FASCICOLO, Municipio.Fascicolo.VUOTO).residenza().equals(comune), JusticeFeature.data(p).convictions() > 0 || !FactionsFeature.profile(p).faction().isEmpty(),
+				ProvinciaServer.today(p.level().getServer()).paesi.get(comune).esclusi.getOrDefault(p.getUUID().toString(), Long.MIN_VALUE) >= CityCalendar.day(p.level().getServer().overworld().getOverworldClockTime()));
 	}
 
 	static Corsa mia(StatoProvincia s, Comuni.Profilo c, ServerPlayer p) {
@@ -140,6 +141,10 @@ public final class Politica implements DialogueOptions.Provider {
 		double hour = CityCalendar.hour(clock);
 		Fase f = Fase.di(town, c, day);
 		Corsa k = mia(s, c, p);
+		if (Scrivania.cittadino(p, s, c, w, day)) {
+			ProvinciaServer.save(server);
+			return;
+		}
 		if (w[0].equals("mandato")) {
 			Pagine.apri(p, "mandato:" + c.id());
 			return;
@@ -147,7 +152,7 @@ public final class Politica implements DialogueOptions.Provider {
 		if (k == null) {
 			PaginaPolitica.Io me = io(p, c.id());
 			boolean twice = town.giocatore != null && town.giocatore.chi.equals(me.chi()) && town.giocatore.mandati >= Regole.get().mandati();
-			if (w[0].equals("candidati") && (f == Fase.NIENTE || f == Fase.DEPOSITO) && me.residente() && !me.condannato() && !twice && town.corse.size() < Corsa.NOMI.size()) {
+			if (w[0].equals("candidati") && (f == Fase.NIENTE || f == Fase.DEPOSITO) && me.residente() && !me.condannato() && !me.escluso() && !twice && town.corse.size() < Corsa.NOMI.size()) {
 				k = Corsa.nuova(me.chi(), p.getGameProfile().name(), (FactionsFeature.profile(p).rep(Profile.CITY) + 20) / 120.0);
 				Corsa made = k;
 				while (town.corse.stream().anyMatch(o -> o.lista == made.lista)) {

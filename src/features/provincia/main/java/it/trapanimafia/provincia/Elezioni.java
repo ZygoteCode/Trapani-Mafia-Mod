@@ -64,6 +64,10 @@ public final class Elezioni {
 
 	/** Who governs a comune now: one of its lists, or a player who has won (phase 24). */
 	public static Candidato sindaco(Comuni.Profilo c, StatoProvincia.Paese p) {
+		if (p.commissariato) { // the council has been dissolved: three people sent by the State, until the next vote
+			Candidato before = candidato(c, p.nascita, Math.min(p.candidato, Amministrazione.quanteListe(c) - 1));
+			return new Candidato(before.indice(), new Amministrazione.Persona("Commissione straordinaria", "", false, 58), Amministrazione.Stile.IMPIEGATO, before.lista(), before.programma(), false);
+		}
 		if (p.giocatore != null) {
 			return new Candidato(p.candidato, p.giocatore.persona(), p.giocatore.stile(), p.candidato, List.copyOf(p.giocatore.promesse), true);
 		}

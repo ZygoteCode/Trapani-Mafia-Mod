@@ -70,6 +70,11 @@ public record Amministrazione(Comuni.Profilo comune, Persona sindaco, Stile stil
 		return new SplittableRandom(Long.parseLong(c.istat()) * 0x9E3779B97F4A7C15L ^ what * 0xBF58476D1CE4E5B9L ^ 0x51DACL);
 	}
 
+	/** Whether a name is that of somebody who really is in politics there. */
+	public static boolean vera(String name) {
+		return NomiVeri.vero(name);
+	}
+
 	/** A person who is nobody: drawn again until the name is neither the one of a boss nor of a real administrator. */
 	static Persona persona(SplittableRandom rng, int from, int to) {
 		boolean woman = rng.nextInt(100) < 45;

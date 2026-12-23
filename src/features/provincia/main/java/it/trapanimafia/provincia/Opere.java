@@ -61,6 +61,15 @@ public final class Opere {
 		}
 	}
 
+	/** How often a site stops, in hundredths a day: with a player as mayor it depends on the envelope that won. */
+	private static int intoppi(Comuni.Profilo c, StatoProvincia.Paese p) {
+		var g = p.giocatore == null ? null : p.giocatore.governo;
+		if (g == null || g.busta < 0) {
+			return 5;
+		}
+		return g.qualita >= 5 ? 2 : g.qualita >= 3 ? 5 : 12;
+	}
+
 	private static void opera(StatoProvincia s, Comuni.Profilo c, long day, SplittableRandom rng) {
 		StatoProvincia.Paese p = s.paesi.get(c.id());
 		Opera o = p.opera;
@@ -100,7 +109,7 @@ public final class Opere {
 				if (o.fatto >= 1000) {
 					o.fase = Fase.COLLAUDO;
 					o.fino = day + 4 + Math.floorMod(5 - CityCalendar.weekday(day + 4), 7);
-				} else if (o.fermate < 3 && o.fatto > 120 && rng.nextInt(100) < 5) {
+				} else if (o.fermate < 3 && o.fatto > 120 && rng.nextInt(100) < intoppi(c, p)) {
 					o.fase = Fase.FERMA;
 					o.fermate++;
 					o.perche = rng.nextInt(PERCHE);

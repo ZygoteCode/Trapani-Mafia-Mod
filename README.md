@@ -23,7 +23,7 @@ Trapani Mafia Mod è una mod **Fabric** per **Minecraft Java Edition 26.4** che 
 
 **Politica ed elezioni, in breve (fase 24, in corso)**
 
-- Ci si può candidare a sindaco in ognuno dei 25 comuni: firme, tre promesse, manifesti, comizi, porta a porta e silenzio elettorale; poi il seggio nella scuola, lo spoglio e il tabellone in piazza ([docs/POLITICA.md](docs/POLITICA.md)).
+- Ci si può candidare a sindaco in ognuno dei 25 comuni: firme, tre promesse, manifesti, comizi, porta a porta e silenzio elettorale; poi il seggio nella scuola, lo spoglio e il tabellone in piazza; chi vince governa davvero, con giunta, bilancio, ordinanze, lettere e gare ([docs/POLITICA.md](docs/POLITICA.md)).
 
 **Le chiese e la solidarietà, in breve (fase 23, in corso)**
 

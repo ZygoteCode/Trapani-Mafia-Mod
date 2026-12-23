@@ -526,13 +526,16 @@ Il sindaco eletto dai giocatori e dai cittadini, i consigli, le campagne, il vot
 ⏳ I rappresentanti di lista e la vigilanza davanti ai seggi [PE-18, PE-41].
 
 **Governare**
-⏳ Insediamento, giunta, bilancio, sedute con il numero legale, ordinanze, albo online, gare e cantieri, opposizione, bilancio di mandato [PE-22, 23, 24, 25, 26, 27, 28, 29, 30].
+✅ **La scrivania di chi governa** [PE-22, PE-23, PE-24, PE-25, PE-26, PE-28, PE-30, PE-45] (v0.11.0: `Governo`, `PaginaMandato`, `Scrivania`: cinque deleghe con chi è capace e chi è fedele, il bilancio in dodici parti che il consiglio può bocciare, otto ordinanze di cui due insieme, dodici lettere del mattino con risposte che costano soldi o consenso, le tre buste della gara senza nomi, le promesse misurate dal primo giorno; se il sindaco non risponde ci pensa il vice).
+✅ **L'albo pretorio e l'opposizione** [PE-27, PE-29] (v0.11.0: ogni atto ha un numero e resta affisso quindici giorni, lo legge chiunque; chi ha perso e siede in consiglio presenta un'interrogazione a settimana).
 
 **Antimafia e anticorruzione**
-⏳ Accesso civico, incandidabilità, Prefettura e scioglimento con il giocatore al centro, il segnalante in Comune [PE-31, 32, 33, 34].
+✅ **La Prefettura** [PE-32, PE-33] (v0.11.0: chi dà la gara alla busta «consigliata» o fa due favori vede arrivare gli ispettori; il consiglio viene sciolto, governa una commissione straordinaria fino al voto, e chi governava non si può ricandidare per due elezioni).
+⏳ L'accesso civico a un atto e il segnalante in Comune da proteggere [PE-31, PE-34].
 
 **Partecipazione**
-⏳ Petizioni, comitati di quartiere, consulta dei giovani, bilancio partecipato [PE-35, 36, 37, 38].
+✅ **Le petizioni** [PE-35] (v0.11.0: chiunque ne apre una sui problemi del comune, con dodici firme chieste di persona il consiglio risponde alla prima seduta).
+⏳ Comitati di quartiere, consulta dei giovani, bilancio partecipato, sala consiliare dove assistere alle sedute, il sindaco inventato in giro con la fascia [PE-36, PE-37, PE-38, PE-44].
 
 **Sopra il Comune e nella provincia**
 ⏳ Libero Consorzio con il voto di secondo livello, elezioni esterne e referendum come sfondo, ordine pubblico dei seggi, i Comuni della provincia con il loro carattere, satira, sindaci NPC con routine e vicesindaco [PE-39, 40, 41, 42, 43, 44, 45].

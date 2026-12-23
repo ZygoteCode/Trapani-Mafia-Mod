@@ -64,8 +64,9 @@ public final class PagineScritte {
 			}
 			out.append(s.replace("%%", "%"));
 		} else {
-			out.append(c.getString());
+			out.append(c.plainCopy().getString());
 		}
+		c.getSiblings().forEach(more -> out.append(testo(more))); // what has been put after it
 		return out.toString();
 	}
 

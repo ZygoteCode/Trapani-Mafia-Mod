@@ -41,6 +41,12 @@ public final class StatoProvincia {
 		/** The players who run at the next election; those who stood at the last one, by the place of their list; the one who governs, or null (phase 24). */
 		public List<it.trapanimafia.provincia.politica.Corsa> corse = new ArrayList<>(), insediate = new ArrayList<>();
 		public it.trapanimafia.provincia.politica.Corsa giocatore;
+		/** Whether three commissioners govern since the council was dissolved; until when who has governed badly cannot stand again; the petition people are signing, or null. */
+		public boolean commissariato;
+		public Map<String, Long> esclusi = new LinkedHashMap<>();
+		public it.trapanimafia.provincia.politica.Petizione petizione;
+		/** The last day the opposition of a player has asked something in the council. */
+		public long interrogazione = -100;
 		/** What people think of the mayor, 0 to 100. */
 		public double consenso = 55;
 		/** The last session of the council, the public work of the town, how clean the streets are (0 to 100) and for how many days the rubbish lorries do not come. */
@@ -193,6 +199,9 @@ public final class StatoProvincia {
 					// what reaches the taps, and what who governs does about it
 					goal = acqua.pressione.get(c.id()) + Amministrazione.spinta(way, q) * 0.8;
 				}
+				if (p.giocatore != null) {
+					goal += p.giocatore.governo.spinta(c, p.mandato, q);
+				}
 				p.sposta(q, (goal - p.indice(q)) * (q == Problema.ACQUA ? 0.3 : 0.05) + rng.nextDouble(-0.8, 0.8));
 				double heavy = 0.4 + c.problema(q);
 				mood += p.indice(q) * heavy;
@@ -202,6 +211,10 @@ public final class StatoProvincia {
 				p.sposta(Problema.INCENDI, 4);
 			}
 			p.consenso = Math.clamp(p.consenso + (mood / weights - 50) * 0.02 - 0.05 + rng.nextDouble(-0.9, 0.9), 8, 92);
+			if (p.giocatore != null) {
+				it.trapanimafia.provincia.politica.Mandati.avanza(this, c, p, day);
+			}
+			it.trapanimafia.provincia.politica.Mandati.petizione(this, c, p, day);
 			vota(c, p, day);
 		}
 	}
@@ -220,7 +233,7 @@ public final class StatoProvincia {
 
 	private void vota(Comuni.Profilo c, Paese p, long day) {
 		if (Elezioni.prossima(c, day) - day == Elezioni.CAMPAGNA) {
-			p.corre = p.giocatore == null && !p.secondo && p.consenso >= 35;
+			p.corre = p.giocatore == null && !p.commissariato && !p.secondo && p.consenso >= 35;
 			// the lists close: who has not enough signatures, or has not written down what they promise, is out
 			for (it.trapanimafia.provincia.politica.Corsa k : p.corse) {
 				k.ammessa = k.completa() && k.firme >= it.trapanimafia.provincia.politica.Regole.get().firme(c);
@@ -278,9 +291,13 @@ public final class StatoProvincia {
 		p.corse.clear();
 		it.trapanimafia.provincia.politica.Corsa before = p.giocatore;
 		p.giocatore = own >= 0 ? stood.get(own) : null;
+		p.commissariato = false;
+		p.petizione = null;
 		if (own >= 0) {
 			boolean again = before != null && before.chi.equals(p.giocatore.chi);
 			p.giocatore.mandati = again ? before.mandati + 1 : 1;
+			p.giocatore.governo = new it.trapanimafia.provincia.politica.Governo();
+			p.giocatore.governo.atto(day, "insediamento", p.giocatore.nome);
 			for (Problema q : Problema.values()) {
 				p.giocatore.partenza.put(q, p.indice(q));
 			}
@@ -331,6 +348,10 @@ public final class StatoProvincia {
 			StatoProvincia s = GSON.fromJson(text, StatoProvincia.class);
 			if (s != null && s.paesi != null) { // a world begun before the players could stand
 				s.paesi.values().forEach(p -> {
+					p.esclusi = p.esclusi == null ? new LinkedHashMap<>() : p.esclusi;
+					if (p.giocatore != null && p.giocatore.governo == null) {
+						p.giocatore.governo = new it.trapanimafia.provincia.politica.Governo();
+					}
 					p.seggi = p.seggi == null || p.seggi.length == 0 ? p.quote : p.seggi;
 					p.corse = p.corse == null ? new ArrayList<>() : p.corse;
 					p.insediate = p.insediate == null ? new ArrayList<>() : p.insediate;

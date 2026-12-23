@@ -42,6 +42,8 @@ public final class Corsa {
 	/** How many mandates in a row one has had already, and what the kept and the broken promises of the last one weigh, in points. */
 	public int mandati;
 	public double memoria;
+	/** What they have decided since they govern; null for who has never been chosen. */
+	public Governo governo;
 	/** How the problems stood on the first day of the mandate. */
 	public Map<Problema, Double> partenza = new EnumMap<>(Problema.class);
 
@@ -100,9 +102,9 @@ public final class Corsa {
 		return out;
 	}
 
-	/** Whether a problem one had promised to work on is better than on the first day, or no longer a problem. */
+	/** Whether a problem one had promised to work on is clearly better than on the first day, or no longer a problem. */
 	public boolean mantenuta(Problema p, Map<Problema, Double> now) {
 		double was = partenza.getOrDefault(p, 50.0), is = now.getOrDefault(p, 50.0);
-		return is >= was + 6 || is >= 78;
+		return is >= was + 6 || is >= 86;
 	}
 }

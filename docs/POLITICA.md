@@ -22,6 +22,14 @@ Firme 10, manifesti 12, porte 20, comizi 26, radio 12, stima 20, più le promess
 - Lo scrutatore riconosce sei schede; il compenso è uguale per tutti. Chi è candidato non conta i voti. Le regole sulle schede vengono dallo studio e sono da verificare.
 - Il voto di scambio è solo un reato: in una campagna su due arriva un'offerta; accettare porta sempre, il giorno dopo, a indagine e decadenza. Nessun testo spiega come si farebbe.
 
+## Governare (`Governo`, `Mandati`, `PaginaMandato`, `Scrivania`)
+- **Bilancio**: dodici parti tra i cinque problemi e le feste (due ciascuno all'inizio). Ogni parte in più o in meno sposta di 3,2 punti il livello a cui tende quell'indice. Va in consiglio alla prima seduta: i voti dipendono dal consenso e dalla fedeltà della giunta. Finché è bocciato vale il vecchio.
+- **Giunta**: per ogni problema tre persone inventate; chi è più capace vota meno volentieri con il sindaco.
+- **Ordinanze**: due insieme, sette giorni; alcune aiutano un problema e scontentano la gente, altre il contrario.
+- **Posta**: una lettera ogni due giorni; dopo tre senza risposta decide il vicesindaco.
+- **Gara**: tre buste. Quella «consigliata» da un tale è sempre la peggiore: assegnarla porta ispettori, scioglimento, commissione e due elezioni di esclusione.
+- **Equilibrio** (`GovernoTest`, 25 comuni, quattro cicli): chi non fa niente mantiene in media una promessa su tre, chi lavora 2,6; consenso 51 contro 72.
+
 ## Dove
 `Allestimenti`: albo pretorio accanto al municipio, sempre; banchetto e palco nella piazza più aperta a pochi minuti dal municipio; fino a sei tabelloni davanti a scuole, mercati, chiese, lontani tra loro. Il foglio si legge dall'albo, dal banchetto, dai tabelloni e dall'app della provincia.
 
