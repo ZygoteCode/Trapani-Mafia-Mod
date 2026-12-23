@@ -3,7 +3,6 @@ package it.trapanimafia.provincia.orto;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.provincia.Tempo;
-import it.trapanimafia.economy.EconomyService;
 import it.trapanimafia.economy.Money;
 import it.trapanimafia.economy.shop.ShopCatalog;
 import it.trapanimafia.realestate.Pagine;
@@ -337,7 +336,7 @@ public final class Dispensa {
 							}
 						}
 					}
-					EconomyService.earn(p, o.abbonati * Orto.CASSETTA, false, "trapani_mafia.ledger.cassette", "");
+					it.trapanimafia.provincia.impresa.Imprese.vende(p, o.abbonati * Orto.CASSETTA, "trapani_mafia.ledger.cassette", "");
 					o.cassetta = day;
 					o.abbonati = Math.min(Orto.FAMIGLIE, o.abbonati + 1);
 					p.sendSystemMessage(Component.translatable(K + "msg.cassette", o.abbonati).withStyle(ChatFormatting.GREEN));
@@ -363,7 +362,7 @@ public final class Dispensa {
 			p.sendSystemMessage(Component.translatable(K + "msg.tardi", q.locale).withStyle(ChatFormatting.GOLD));
 		} else if (Math.hypot(p.getX() - q.x, p.getZ() - q.z) < 6 && ha(p, Ortaggio.di(q.che).oggetto()) >= q.quanti) {
 			prende(p, Ortaggio.di(q.che).oggetto(), q.quanti);
-			EconomyService.earn(p, q.prezzo, false, "trapani_mafia.ledger.ordine_orto", q.locale);
+			it.trapanimafia.provincia.impresa.Imprese.vende(p, q.prezzo, "trapani_mafia.ledger.ordine_orto", q.locale);
 			o.ordine = null;
 			p.level().playSound(null, p.blockPosition(), SoundEvents.BARREL_CLOSE, SoundSource.PLAYERS, 0.8f, 1);
 			p.sendSystemMessage(Component.translatable(K + "msg.consegnato", q.locale, Money.format(q.prezzo)).withStyle(ChatFormatting.GREEN));

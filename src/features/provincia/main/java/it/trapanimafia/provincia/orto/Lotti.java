@@ -23,7 +23,8 @@ import java.util.function.Supplier;
 public final class Lotti {
 	public static final int QUANTI = 4;
 	/** A plot from fence to fence; the first bed from its corner; the beds are in rows with a step between them. */
-	static final int LARGO = 9, LUNGO = 8, FILE = 3, PER_FILA = 4;
+	public static final int LARGO = 9, LUNGO = 8;
+	static final int FILE = 3, PER_FILA = 4;
 	private static final Map<String, List<int[]>> TROVATI = read();
 
 	private Lotti() {

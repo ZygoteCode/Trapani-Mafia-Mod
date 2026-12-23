@@ -17,6 +17,7 @@ import it.trapanimafia.phone.PhoneService;
 import it.trapanimafia.provincia.Conferimento;
 import it.trapanimafia.provincia.Filiera;
 import it.trapanimafia.provincia.Piazze;
+import it.trapanimafia.provincia.impresa.Imprese;
 import it.trapanimafia.realestate.InServizio;
 import it.trapanimafia.realestate.Pagine;
 import it.trapanimafia.realestate.RealEstateService;
@@ -473,7 +474,7 @@ public final class Terreni implements DialogueOptions.Provider {
 					p.getInventory().placeItemBackInInventory(new ItemStack(BuiltInRegistries.ITEM.getValue(TrapaniIds.id("arance")), Math.max(1, home)), Prediction.SERVER_ONLY);
 					o.cassette = 0;
 					o.consegne++;
-					EconomyService.earn(p, pay, true, "trapani_mafia.ledger.podere_raccolto", "Ortofrutta all'ingrosso");
+					Imprese.vende(p, pay, "trapani_mafia.ledger.podere_raccolto", "Ortofrutta all'ingrosso");
 					dice(p, ChatFormatting.GREEN, "grossista", Money.format(pay));
 				}
 			}
@@ -555,11 +556,11 @@ public final class Terreni implements DialogueOptions.Provider {
 				long pay = Math.max(0, (litres - home) * PaginaTerre.cents("olio_euro_litro") - milling);
 				p.getInventory().placeItemBackInInventory(new ItemStack(BuiltInRegistries.ITEM.getValue(TrapaniIds.id("olio_nuovo")), home), Prediction.SERVER_ONLY);
 				if (pay > 0) {
-					EconomyService.earn(p, pay, true, "trapani_mafia.ledger.podere_raccolto", "");
+					Imprese.vende(p, pay, "trapani_mafia.ledger.podere_raccolto", "");
 				}
 				dice(p, ChatFormatting.GREEN, "olio", litres, home, Money.format(milling), Money.format(pay));
 			} else {
-				EconomyService.earn(p, b.valore(), true, "trapani_mafia.ledger.podere_raccolto", "");
+				Imprese.vende(p, b.valore(), "trapani_mafia.ledger.podere_raccolto", "");
 				dice(p, ChatFormatting.GREEN, "venduto", PaginaTerre.numero(b.netto()), Money.format(b.valore()));
 			}
 			cambiato(p.level().getServer());

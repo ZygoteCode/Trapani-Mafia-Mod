@@ -10,16 +10,18 @@ import os
 import random
 import shutil
 
+from PIL import Image, ImageDraw
+
 import gen_architettura as draft
 from gen_architettura import PACK, Piece
 from gen_arredi_textures import hexc
 from gen_interni import ALL, R
 from gen_interni_textures import Sheet
-from gen_paese import SIDES
+from gen_paese import BOLD, SIDES, middle
 from gen_rifatti import shade, smooth
 
 T = "dispensa"
-draft.SIZES.update({T: 64})
+draft.SIZES.update({T: 64, "laboratorio_conserve": 64})
 
 
 def texture():
@@ -116,6 +118,52 @@ def box():
     p.write()
 
 
+def workshop():
+    """A small workshop: washable walls, a steel door, the window full of jars, the hood of the pots on the roof."""
+    c = "laboratorio_conserve"
+    p = Piece(c, c, T)
+    white, steel, glass, sign, tile, roof = R(c, 0, 0, 32, 32), R(c, 32, 0, 48, 16), R(c, 0, 32, 32, 48), R(c, 0, 48, 64, 64), R(c, 48, 0, 64, 16), R(c, 32, 16, 64, 32)
+    p.box("muri", (1, 0, 2), (47, 42, 31), white, SIDES)
+    p.box("zoccolo", (0.7, 0, 1.7), (47.3, 12, 31.3), tile, SIDES + " up")
+    p.box("tetto", (0, 42, 1), (48, 44.4, 32), roof, ALL)
+    p.box("porta", (4, 0, 1.2), (16, 30, 1.8), steel, SIDES + " up")
+    p.box("oblo", (7, 17, 1), (13, 25, 1.3), glass, "north")
+    p.box("maniglione", (13.4, 12, 0.4), (14.4, 19, 1.2), steel, ALL)
+    p.box("vetrina", (20, 13, 1.3), (44, 30, 1.8), glass, "north")
+    p.box("davanzale", (19, 11.6, 0.2), (45, 13, 2), steel, ALL)
+    p.box("insegna", (3, 33, 0.8), (45, 41, 1.9), sign, SIDES + " up down", {"north": sign})
+    p.box("camino", (34, 44.4, 14), (41, 47.6, 21), steel, SIDES + " up")
+    p.box("gradino", (3, 0, 0), (17, 1.4, 1.2), roof, ALL)
+    p.write()
+
+
+def workshop_sheet():
+    c = "laboratorio_conserve"
+    s = Sheet(64, 64, 9002)
+    smooth(s, 0, 0, 32, 32, "#EFEBE0", 1.02, 0.94)
+    smooth(s, 32, 0, 48, 16, "#B9C0C6", 1.08, 0.86)
+    for y in range(16):
+        for x in range(16):
+            s.px(48 + x, y, shade(hexc("#9FC3C9" if x % 4 and y % 4 else "#E6EDEC"), 1.0))
+    smooth(s, 32, 16, 64, 32, "#A7A29A", 1.05, 0.9)
+    for y in range(16):  # three shelves of jars behind the glass
+        for x in range(32):
+            row, col = y // 5, x // 4
+            jar = x % 4 < 3 and 1 <= y % 5 <= 4 and y < 15
+            colour = ("#C8301E", "#7A1C14", "#D2B24A", "#6A3E78", "#5E8E3C")[(row * 3 + col) % 5]
+            s.px(x, 32 + y, shade(hexc("#F4EFE2" if y % 5 == 1 else colour), 1.15 if x % 4 == 0 else 0.95) if jar else hexc("#5C6E74") if y % 5 else hexc("#D8DDDF"))
+    smooth(s, 32, 32, 64, 48, "#EFEBE0", 1.0, 0.95)
+    text = Image.new("RGB", (512, 128), "#B3271E")
+    d = ImageDraw.Draw(text)
+    d.rectangle((6, 6, 505, 121), outline="#F4EFE2", width=6)
+    middle(d, (0, 10, 512, 118), "CONSERVE", BOLD, 84, "#F4EFE2")
+    small = text.resize((64, 16), Image.LANCZOS)
+    for y in range(16):
+        for x in range(64):
+            s.px(x, 48 + y, small.getpixel((x, y)))
+    s.save(c)
+
+
 if __name__ == "__main__":
     draft.OUT = os.path.join(PACK, "models", "block", "dispensa")
     shutil.rmtree(draft.OUT, ignore_errors=True)
@@ -125,4 +173,6 @@ if __name__ == "__main__":
     board("scannaturu_scuro", r(32, 32, 64, 48))
     rack()
     box()
+    workshop_sheet()
+    workshop()
     print("drafts in", draft.OUT, len(os.listdir(draft.OUT)))

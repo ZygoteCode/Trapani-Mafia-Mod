@@ -1,0 +1,62 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/dispensa/laboratorio_conserve.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/laboratorio_conserve",
+    "particle": "trapani_mafia:block/arredi/laboratorio_conserve"
+  },
+  "elements": [
+    {
+      "name": "muri",
+      "from": [
+        -15.0,
+        -16.0,
+        2.0
+      ],
+      "to": [
+        31.0,
+        26.0,
+        31.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

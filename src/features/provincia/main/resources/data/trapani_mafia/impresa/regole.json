@@ -1,0 +1,183 @@
+{
+  "nota": "Numeri di gioco. Soglie e aliquote del regime forfettario vengono dallo studio docs/studi/IMPRESA_TERRA_LAVORO.md [fatti 19 e 20] e vanno riconfermate sulla fonte ufficiale prima di dirle vere; il resto è inventato.",
+  "forme": {
+    "individuale": {
+      "capitale": {
+        "valore": 0,
+        "verificato": false
+      },
+      "apertura": {
+        "valore": 100,
+        "verificato": false
+      },
+      "limitata": false,
+      "al_giorno": {
+        "valore": 0,
+        "verificato": false
+      },
+      "credito": {
+        "valore": 1.0,
+        "verificato": false
+      }
+    },
+    "srls": {
+      "capitale": {
+        "valore": 1,
+        "verificato": false
+      },
+      "apertura": {
+        "valore": 250,
+        "verificato": false
+      },
+      "limitata": true,
+      "al_giorno": {
+        "valore": 2,
+        "verificato": false
+      },
+      "credito": {
+        "valore": 0.8,
+        "verificato": false
+      }
+    },
+    "srl": {
+      "capitale": {
+        "valore": 1000,
+        "verificato": false
+      },
+      "apertura": {
+        "valore": 450,
+        "verificato": false
+      },
+      "limitata": true,
+      "al_giorno": {
+        "valore": 3,
+        "verificato": false
+      },
+      "credito": {
+        "valore": 1.5,
+        "verificato": false
+      }
+    },
+    "cooperativa": {
+      "capitale": {
+        "valore": 75,
+        "verificato": false
+      },
+      "apertura": {
+        "valore": 300,
+        "verificato": false
+      },
+      "limitata": true,
+      "al_giorno": {
+        "valore": 2,
+        "verificato": false
+      },
+      "credito": {
+        "valore": 1.0,
+        "verificato": false
+      }
+    }
+  },
+  "conti": {
+    "forfettario_soglia": {
+      "valore": 85000,
+      "verificato": false
+    },
+    "forfettario_uscita": {
+      "valore": 100000,
+      "verificato": false
+    },
+    "forfettario_percento": {
+      "valore": 15,
+      "verificato": false
+    },
+    "forfettario_percento_nuove": {
+      "valore": 5,
+      "verificato": false
+    },
+    "forfettario_anni_nuove": {
+      "valore": 5,
+      "verificato": false
+    },
+    "redditivita_percento": {
+      "valore": 40,
+      "verificato": false
+    },
+    "previdenza_percento": {
+      "valore": 24,
+      "verificato": false
+    },
+    "ordinario_percento": {
+      "valore": 24,
+      "verificato": false
+    },
+    "studio_al_giorno": {
+      "valore": 3,
+      "verificato": false
+    },
+    "errore_percento": {
+      "valore": 30,
+      "verificato": false
+    },
+    "mora_percento": {
+      "valore": 10,
+      "verificato": false
+    },
+    "giornata": {
+      "valore": 78,
+      "verificato": false
+    },
+    "laboratorio_al_giorno": {
+      "valore": 8,
+      "verificato": false
+    },
+    "laboratorio_apertura": {
+      "valore": 350,
+      "verificato": false
+    },
+    "pulizia": {
+      "valore": 20,
+      "verificato": false
+    },
+    "multa_ispezione": {
+      "valore": 150,
+      "verificato": false
+    },
+    "ortaggi_a_persona": {
+      "valore": 90,
+      "verificato": false
+    },
+    "ortaggi_per_barattolo": {
+      "valore": 3,
+      "verificato": false
+    },
+    "ortaggio": {
+      "valore": 0.35,
+      "verificato": false
+    },
+    "barattolo": {
+      "valore": 4.8,
+      "verificato": false
+    },
+    "prestito_base": {
+      "valore": 3000,
+      "verificato": false
+    },
+    "prestito_sui_ricavi_percento": {
+      "valore": 30,
+      "verificato": false
+    },
+    "prestito_interesse_percento": {
+      "valore": 9,
+      "verificato": false
+    },
+    "prestito_giorni": {
+      "valore": 56,
+      "verificato": false
+    },
+    "vendite_occasionali": {
+      "valore": 2000,
+      "verificato": false
+    }
+  }
+}

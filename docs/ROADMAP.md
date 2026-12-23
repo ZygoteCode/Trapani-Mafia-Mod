@@ -556,14 +556,16 @@ Il sindaco eletto dai giocatori e dai cittadini, i consigli, le campagne, il vot
 
 **Trasformare** [IT-22-27]
 ✅ **Il cortile della salsa** [IT-22, IT-23, IT-24] (v0.11.0: `Salsa`, `Dispensa`: la quadara sui mattoni con quattro momenti da prendere al volo, lo *strattu* e i pomodori secchi che vogliono tre giorni di sole veri del meteo, le melanzane sott'olio; un rito, senza istruzioni; quello che si fa in casa è per casa e per i regali).
-⏳ Marmellate, mandorle sgusciate, torrone fatto da sé, dispensa con gli scaffali; il laboratorio a norma con l'ispezione [IT-25, IT-27]. (La voce IT-26 è scartata.)
+⏳ Marmellate, mandorle sgusciate, torrone fatto da sé, dispensa con gli scaffali [IT-25]. (La voce IT-26 è scartata.)
+✅ **Il laboratorio delle conserve** [IT-27] (v0.11.0: accanto agli orti del comune, con magazzino, pulizia, fama e ispettore dell'ASP: prima avvisa, poi multa)
 
 **Vendere** [IT-28-33]
 ✅ **Gli ordini delle trattorie e la cassetta del sabato** [IT-30, IT-31] (v0.11.0: `Ordine`: ogni due giorni una trattoria del comune cerca qualcosa di stagione, si porta alla porta entro quattro giorni; le famiglie della cassetta crescono se la ricevono e se ne vanno se restano senza).
-⏳ Il banco del produttore al mercato con prezzi e domanda [IT-28]; le regole della vendita diretta [IT-29]; la vendita in azienda [IT-30]; la cooperativa dei produttori [IT-32]; agriturismo, B&B e cena in campagna [IT-33].
+⏳ Il banco del produttore al mercato con prezzi e domanda [IT-28]; la quota minima di prodotto proprio nella vendita diretta [IT-29: il limite annuo senza partita IVA c'è già]; la vendita in azienda [IT-30]; la cooperativa dei produttori [IT-32]; agriturismo, B&B e cena in campagna [IT-33].
 
 **L'impresa** [IT-34-41]
-⏳ La scelta della forma giuridica [IT-34]; la pratica di apertura con partita IVA, Comunicazione Unica e SCIA [IT-35]; il regime forfettario o ordinario con le scadenze [IT-36]; il commercialista, le fatture e la contabilità [IT-37]; l'ufficio in affitto con gli arredi e la targa [IT-38]; più dipendenti con contratti, turni e ferie [IT-39]; la banca, il fido e il prestito d'impresa [IT-40]; fallire e ripartire [IT-41].
+✅ **L'impresa** [IT-34, IT-35, IT-36, IT-37, IT-39, IT-40, IT-41] (v0.11.0: `provincia/impresa`: quattro forme con rischi diversi, quattro carte in quattro giorni, cassa separata dal portafoglio, forfettario e ordinario con acconto e saldo, commercialista, fino a tre dipendenti con contratto, prestito, diffida, sospensione, liquidazione con l'ordine dei creditori e ripartenza. Le soglie sono quelle dello studio, ancora `verificato: false`).
+⏳ L'ufficio con gli arredi e la targa [IT-38]; ruoli diversi, ferie e malattia; le fatture una per una; lo sportello di persona.
 
 **I settori del territorio** [IT-42-47]
 ⏳ Il sale come azienda [IT-42]; l'azienda agricola completa con olio, vino e conserve [IT-43]; la pesca e il laboratorio del pesce [IT-44]; il laboratorio del corallo, con l'avvertenza sulle regole [IT-45]; il marmo di Custonaci [IT-46]; il cantiere e il noleggio di barche [IT-47].

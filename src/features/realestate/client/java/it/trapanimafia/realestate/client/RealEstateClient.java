@@ -152,6 +152,7 @@ public final class RealEstateClient implements ClientModInitializer {
 			y = button(g, font, x, y, w, Component.translatable("trapani_mafia.home.app.agente"), "apri", "agente", start);
 			y = button(g, font, x, y, w, Component.translatable("trapani_mafia.home.app.popolare"), "apri", "popolare", start);
 			y = button(g, font, x, y, w, Component.translatable("trapani_mafia.home.app.terreni"), "apri", "terre", start);
+			y = button(g, font, x, y, w, Component.translatable("trapani_mafia.home.app.impresa"), "apri", "impresa", start);
 			return y - start;
 		}
 

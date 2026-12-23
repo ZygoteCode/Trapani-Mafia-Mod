@@ -327,6 +327,9 @@ class CityPreviewTest {
 				}
 			} else if (v[0].equals("orti")) { // orti/comune: the garden plots of a town on the day
 				var comune = it.trapanimafia.core.provincia.Comuni.of(v[1]);
+				if (v.length > 2) { // orti/comune/laboratorio: with the workshop of the preserves beside them
+					System.out.println("laboratorio " + town.raise(it.trapanimafia.provincia.impresa.Laboratorio.di(v[1])));
+				}
 				for (var thing : it.trapanimafia.provincia.orto.Lotti.diTutti(comune, now.day())) {
 					System.out.println("orto " + thing.id() + " a " + thing.x() + "," + thing.z() + " " + (thing.x() >= x0 && thing.x() < x1 && thing.z() >= z0 && thing.z() < z1 ? town.raise(thing) : "fuori"));
 				}

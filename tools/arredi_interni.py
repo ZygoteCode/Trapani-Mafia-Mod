@@ -570,6 +570,7 @@ PIECES = {
     "scannaturu_fresco": dict(names=("Scannaturu con lo strattu fresco", "Board with Fresh Strattu", "Scannaturu cû strattu friscu"), parts=LONG, sound="wood", hard=0.8),
     "scannaturu_scuro": dict(names=("Scannaturu con lo strattu pronto", "Board with Dark Strattu", "Scannaturu cû strattu prontu"), parts=LONG, sound="wood", hard=0.8),
     "graticcio_pomodori": dict(names=("Graticcio di pomodori al sole", "Rack of Tomatoes in the Sun", "Cannizzu di pumaroru ô suli"), parts=LONG, sound="wood", hard=0.6),
+    "laboratorio_conserve": dict(names=("Laboratorio delle conserve", "Preserves Workshop", "Labburatoriu dî cunserbi"), parts=HOUSE, sound="stone", hard=3),
     "cassetta_ortaggi": dict(names=("Cassetta di ortaggi", "Box of Vegetables", "Cascitedda di virdura"), sound="wood", hard=0.5, shape=[1, 0, 3, 15, 8, 13]),
     "cartello_terra_vendesi": dict(names=("Cartello «Vendesi terreno»", "Land for Sale Board", "Cartellu «Si vinni tirrenu»"), parts=TALL, sound="wood", hard=0.8),
     "cartello_terra_affittasi": dict(names=("Cartello «Affittasi terreno»", "Land to Let Board", "Cartellu «S'affitta tirrenu»"), parts=TALL, sound="wood", hard=0.8),

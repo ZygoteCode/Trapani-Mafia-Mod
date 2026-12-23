@@ -26,3 +26,12 @@ Lo studio è in [studi/IMPRESA_TERRA_LAVORO.md](studi/IMPRESA_TERRA_LAVORO.md). 
 - **Consegna**: `Conferimento.Carico`; i chili escono dalle cassette solo quando sono pesati, quindi un viaggio interrotto non fa perdere nulla.
 - **Conti provati** (`PodereTest`, 40 poderi per quattro anni, senza affitto né prezzo della terra): circa 420 euro l'anno a chi raccoglie soltanto, 1.050 a chi passa ogni nove giorni, 1.230 a chi segue tutto.
 - **Anteprima**: `TRAPANI_PAESE="poderi/<comune>/<n>[/libero]"`. Pezzi: `tools/gen_podere.py`.
+
+## L'impresa (`provincia/impresa`)
+- **Cassa propria**: vive un giorno alla volta anche quando il giocatore non c'è (`Impresa.avanza`). Finché non incassa e non ha un laboratorio non costa nulla.
+- **Vendite**: `Imprese.vende` è il solo passaggio per ciò che si coltiva (poderi, ordini, cassette). Con l'impresa va in cassa e nei libri; senza, si può vendere fino a 2.000 euro l'anno, poi richiamo e trattenuta del 10%.
+- **Tasse**: chiusura ogni 28 giorni, metà dopo cinque giorni e metà dopo dodici.
+- **In rosso**: diffida al terzo giorno, stop all'ottavo, liquidazione al quindicesimo. Si pagano nell'ordine lavoratori, fisco, banca, altri; il resto ricade solo sulla ditta individuale.
+- **Conti provati** (`ImpresaTest`, 60 imprese per due anni): senza dipendenti si perdono circa 600-800 euro, con uno si guadagnano 200-500, con tre 1.850-2.550.
+- **Numeri**: `impresa/regole.json`, tutti `verificato: false`.
+- **Anteprima**: `TRAPANI_PAESE="orti/<comune>/laboratorio"`.
