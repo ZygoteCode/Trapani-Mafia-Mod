@@ -26,6 +26,16 @@ Nessuno si fa male, nessun blocco viene distrutto, gli animali non muoiono, e ni
 
 Turni: dodici ore di giorno, la notte del giorno dopo, poi riposo; quattro squadre, A-D.
 
+## Il giocatore volontario (`Volontario`, `TurnoVolontario`)
+Alla bacheca di una caserma che esce per i paesi: quattro lezioni, una al giorno, una domanda ciascuna su che cosa si fa davvero (112, olio che brucia, odore di gas, filo della luce). Chi sbaglia riprova il giorno dopo con la stessa domanda. Poi, con la patente B e fra le 8 e le 18, un turno al giorno:
+1. l'autopompa aspetta sulla strada davanti alla caserma, affidata al giocatore, che riceve anche l'elmo;
+2. suona il gong, il posto della chiamata compare sulla mappa, fra 220 e 780 blocchi; tre chiamate per turno;
+3. il tasto del clacson comanda la sirena: accesa, solo lampeggianti, spenta;
+4. ci si ferma entro 26 blocchi, la squadra scende; senza le mani del giocatore il lavoro dura il doppio;
+5. finito il giro si riporta il mezzo in caserma.
+
+Dopo dodici interventi si diventa capo squadra volontario. Paga, lezioni, orari e gradi stanno in `data/trapani_mafia/pompieri/volontari.json` con `verificato: false`: **il corso vero dura molto di più e la paga vera è a ore**. Chi esce dal gioco durante il turno perde il turno, non il grado.
+
 ## Precedenza (`vehicles/Precedenza`)
 Un mezzo con `Precedenza.accende(v, 2)` ha lampeggianti e sirena. Le auto del traffico che gli vanno davanti nello stesso verso, entro 42 blocchi, si fermano; quelle in senso opposto proseguono e liberano la corsia. Con `PathDriver.urgent` passa con il rosso, ma piano. Manca ancora che la fila si apra accostando [NC2-17].
 
@@ -33,4 +43,4 @@ Un mezzo con `Precedenza.accende(v, 2)` ha lampeggianti e sirena. Le auto del tr
 Autopompa: `tools/gen_mezzi.py autopompa`, a facce libere, con la classe `Lorry` (cabina riusabile per gli altri camion); scritte con `tools/caratteri.py`, lettere di 5×7 disegnate a mano. Gatto: `tools/gen_gatto.py`, quattro mantelli, cinque animazioni. Attrezzi: `tools/gen_pompieri.py`. Divisa: `gen_aspetti.py`. Elmo: `gen_accessori.py`. Sirena, gong e miagolii: `gen_suoni.py`. Nessuno stemma del Corpo.
 
 ## Provarla
-`/trapani pompieri <caso>` (operatori) la fa succedere vicino. Anteprima fuori dal gioco: `TRAPANI_PAESE="vvf/<caso>/<x>/<z>/<seme>"` con `CityPreviewTest`. **Non è mai stata vista nel gioco**: da controllare per primi la corsa dell'autopompa nel traffico e i tre vigili che raggiungono il loro posto.
+`/trapani pompieri <caso>` (operatori) la fa succedere vicino. Anteprima fuori dal gioco: `TRAPANI_PAESE="vvf/<caso>/<x>/<z>/<seme>"` con `CityPreviewTest`. Bacheca di una sede: `vvf/sede/<id>`. **Non è mai stata vista nel gioco**: da controllare per primi la corsa dell'autopompa nel traffico, i tre vigili che raggiungono il loro posto, la guida e l'altezza del sedile.

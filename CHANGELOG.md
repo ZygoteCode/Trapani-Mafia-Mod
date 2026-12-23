@@ -26,6 +26,7 @@
 ### I Vigili del fuoco (fase 26)
 - **Chiamate vere per strada**: un gatto che non scende dall'albero, un ramo buttato giù dal maestrale, il sugo dimenticato sul fuoco, un'auto che fuma, la signora che non sente il campanello, la cantina allagata. Si chiama il 112, arriva l'autopompa con la sirena e il traffico si ferma.
 - **Si dà una mano**: reggere la scala, stendere la manichetta, tenere aperta la gabbietta. Con il gatto non si corre.
+- **Vigile volontario**: quattro lezioni alla bacheca, poi il turno. Suona il gong, si guida l'autopompa con la sirena fino alla chiamata, si lavora con la squadra e si torna in caserma. Dopo dodici interventi si è capo squadra.
 - **Nove caserme** con la bacheca: chi è di turno, dove sono andati oggi e ieri, chi li ha aiutati.
 
 ### Terra, orto e impresa (fase 25)

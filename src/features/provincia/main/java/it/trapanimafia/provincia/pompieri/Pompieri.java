@@ -75,17 +75,17 @@ public final class Pompieri implements DialogueOptions.Provider {
 	private static final SoundEvent MIAGOLIO = TrapaniSounds.register("miagolio");
 
 	enum Stato {
-		/** Nobody has called yet; they are on their way, not in sight; the pumper drives up; they work; they go. */
-		VISTO, CHIAMATI, IN_ARRIVO, AL_LAVORO, VIA
+		/** Nobody has called yet; a player drives there with the pumper; they are on their way, not in sight; the pumper drives up; they work; they go. */
+		VISTO, GUIDATA, CHIAMATI, IN_ARRIVO, AL_LAVORO, VIA
 	}
 
 	/** A call with somebody to see it. */
-	private static final class Chiamata {
+	static final class Chiamata {
 		final int id;
-		final Posto posto;
+		Posto posto;
 		final String comune;
 		final Sedi.Sede sede;
-		final Lavoro lavoro;
+		Lavoro lavoro;
 		/** When it is one of those of the day, its name for the board. */
 		final String del;
 		Stato stato = Stato.VISTO;
@@ -95,6 +95,9 @@ public final class Pompieri implements DialogueOptions.Provider {
 		final PathDriver guida = new PathDriver();
 		AnimaleEntity gatto;
 		UUID vicino;
+		/** The player who drives the pumper, on a shift; whether they have left it. */
+		UUID guidatore;
+		boolean lasciata, guardato;
 
 		Chiamata(int id, Posto posto, String comune, String del, long now) {
 			this.id = id;
@@ -125,7 +128,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 	private static final double PERSO = 190, SENTE = 140;
 	private static final float CORSA = 0.62f, VIE = 0.42f, PASSO = 0.3f, PASSO_VIE = 0.24f;
 
-	private static final List<Chiamata> ATTIVE = new ArrayList<>();
+	static final List<Chiamata> ATTIVE = new ArrayList<>();
 	/** The calls of the day that have been looked at, by their name. */
 	/** The cars of who is still telephoning to the garage: they go when nobody looks. */
 	private static final List<VehicleEntity> RIMASTE = new ArrayList<>();
@@ -142,6 +145,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 
 	public static void register() {
 		aiutanti = new DelMondo<>("vvf_aiutanti", Codec.unboundedMap(Codec.STRING, Codec.STRING), Map.of());
+		TurnoVolontario.register();
 		DialogueOptions.register(new Pompieri());
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
@@ -150,6 +154,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 		});
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
 			ATTIVE.clear();
+			TurnoVolontario.clear();
 			VISTE.clear();
 			RIMASTE.clear();
 			giorno = Long.MIN_VALUE;
@@ -187,11 +192,17 @@ public final class Pompieri implements DialogueOptions.Provider {
 					return null;
 				}
 				long clock = city.getOverworldClockTime();
-				return PaginaSede.di(s, CityCalendar.day(clock), CityCalendar.hour(clock), aiutanti.di(city.getServer()));
+				long day = CityCalendar.day(clock);
+				double hour = CityCalendar.hour(clock);
+				return PaginaSede.di(s, day, hour, aiutanti.di(city.getServer()), new PaginaSede.Chi(TurnoVolontario.di(p), p.getUUID().toString(), TurnoVolontario.inTurno(p), TurnoVolontario.perche(p, s, day, hour)));
 			}
 
 			@Override
 			public void tasto(ServerPlayer p, String about, String action) {
+				Sedi.Sede s = Sedi.di(about);
+				if (s != null && p.level() instanceof ServerLevel city && city.dimension() == TrapaniWorld.LEVEL && Math.hypot(p.getX() - s.bx(), p.getZ() - s.bz()) < 12) {
+					TurnoVolontario.tasto(p, city, s, action);
+				}
 			}
 		});
 		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("pompieri").requires(TrapaniCommands.ADMIN).then(Commands.argument("caso", StringArgumentType.word())
@@ -213,6 +224,9 @@ public final class Pompieri implements DialogueOptions.Provider {
 
 	private static void tick(ServerLevel city) {
 		long now = city.getGameTime();
+		if (now % 20 == 12) {
+			TurnoVolontario.tick(city);
+		}
 		if (now % 40 == 19) {
 			guarda(city);
 			RIMASTE.removeIf(v -> {
@@ -305,11 +319,47 @@ public final class Pompieri implements DialogueOptions.Provider {
 		return p;
 	}
 
+	/** Once the place of a shift can be looked at: as it is, or else a car by the kerb near there. @return whether the scene goes on */
+	private static boolean guarda(ServerLevel city, Chiamata c) {
+		if (city.getChunkSource().getChunkNow(c.posto.x() >> 4, c.posto.z() >> 4) == null) {
+			return false;
+		}
+		c.guardato = true;
+		Posto here = ciSta(city, c.posto);
+		if (here == null) {
+			CityRepository.Loaded data = CityRepository.ready(c.posto.x(), c.posto.z());
+			here = data == null ? null : ciSta(city, Posto.cerca(data, Caso.AUTO, c.posto.x(), c.posto.z(), new int[] {c.sede.x(), c.sede.z()}, c.id * 31L));
+		}
+		if (here == null) {
+			c.lasciata = true;
+			return false;
+		}
+		c.posto = here;
+		c.lavoro = new Lavoro(here.caso());
+		return true;
+	}
+
+	/** A call for who is on a shift: they drive there. */
+	static Chiamata perTurno(ServerLevel city, Posto at, String town, UUID who) {
+		Chiamata c = new Chiamata(next++, at, town, "", city.getGameTime());
+		c.stato = Stato.GUIDATA;
+		c.guidatore = who;
+		ATTIVE.add(c);
+		return c;
+	}
+
+	/** The pumper of a shift has stopped there: the crew gets off. */
+	static void sulPosto(ServerLevel city, Chiamata c, VehicleEntity truck) {
+		c.mezzo = truck;
+		Precedenza.accende(truck, 1);
+		c.passa(Stato.AL_LAVORO, city.getGameTime());
+	}
+
 	// ------------------------------------------------------------------ the pumper
 
 	/** Every tick: it drives up, or away. */
 	private static void guida(ServerLevel city, Chiamata c, long now) {
-		if (c.mezzo == null || c.stato != Stato.IN_ARRIVO && c.stato != Stato.VIA) {
+		if (c.mezzo == null || c.guidatore != null || c.stato != Stato.IN_ARRIVO && c.stato != Stato.VIA) {
 			return;
 		}
 		if (c.mezzo.isRemoved()) {
@@ -381,8 +431,11 @@ public final class Pompieri implements DialogueOptions.Provider {
 	// ------------------------------------------------------------------ second by second
 
 	private static void secondo(ServerLevel city, Chiamata c, long now) {
-		if (city.players().stream().allMatch(p -> c.far(p) > PERSO)) {
+		if (c.lasciata || c.stato != Stato.GUIDATA && city.players().stream().allMatch(p -> c.far(p) > PERSO)) {
 			chiude(city, c, false);
+			return;
+		}
+		if (c.stato == Stato.GUIDATA && !c.guardato && !guarda(city, c)) {
 			return;
 		}
 		Posto p = c.posto;
@@ -398,6 +451,8 @@ public final class Pompieri implements DialogueOptions.Provider {
 		segni(city, c);
 		vicino(city, c, now);
 		switch (c.stato) {
+			case GUIDATA -> {
+			}
 			case VISTO -> {
 				if (now - c.da > VICINO_CHIAMA) {
 					c.passa(Stato.CHIAMATI, now);
@@ -416,7 +471,8 @@ public final class Pompieri implements DialogueOptions.Provider {
 			}
 			case AL_LAVORO -> {
 				squadra(city, c);
-				if (now - c.da > 100) {
+				// on a shift one is one of the crew: without one's hands it takes twice as long
+				if (now - c.da > 100 && (c.guidatore == null || now / 20 % 2 == 0)) {
 					c.lavoro.secondo();
 				}
 				if (c.lavoro.caso == Caso.GATTO) {
@@ -439,7 +495,9 @@ public final class Pompieri implements DialogueOptions.Provider {
 					sale(city, c);
 				} else if (since < 80) {
 					Volontari.sparisce(c.key());
-					if (c.mezzo != null) {
+					if (c.guidatore != null) {
+						c.mezzo = null; // the player drives it on
+					} else if (c.mezzo != null) {
 						Precedenza.accende(c.mezzo, 0);
 						c.guida.urgent = false;
 						c.guida.follow(p.partenza());
@@ -589,6 +647,9 @@ public final class Pompieri implements DialogueOptions.Provider {
 	private static void finito(ServerLevel city, Chiamata c) {
 		long day = CityCalendar.day(city.getOverworldClockTime());
 		String town = Comuni.of(c.comune).nome();
+		if (c.guidatore != null && city.getServer().getPlayerList().getPlayer(c.guidatore) instanceof ServerPlayer driver) {
+			TurnoVolontario.finito(driver, c);
+		}
 		for (ServerPlayer p : city.players()) {
 			boolean helped = c.lavoro.mani.getOrDefault(p.getUUID(), 0) > 0, called = p.getUUID().equals(c.chi);
 			if (c.far(p) < 40) {
@@ -615,7 +676,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 
 	/** Nothing is left of it. */
 	private static void chiude(ServerLevel city, Chiamata c, boolean seen) {
-		if (c.mezzo != null) {
+		if (c.mezzo != null && c.guidatore == null) {
 			c.mezzo.discard();
 		}
 		if (c.gatto != null) {

@@ -206,9 +206,64 @@ class PompieriTest {
 			assertTrue(after.get(k - 1).uscita().ora() >= after.get(k).uscita().ora(), "the last first");
 		}
 		PaginaSede.Riga one = after.getFirst();
-		var page = PaginaSede.di(s, day, 24.5, Map.of(Uscite.nome(day, one.comune().id(), one.uscita().numero()), "Alex"));
+		var page = PaginaSede.di(s, day, 24.5, Map.of(Uscite.nome(day, one.comune().id(), one.uscita().numero()), "Alex"), new PaginaSede.Chi(null, "a", false, "corso"));
 		assertTrue(page.voci().size() < it.trapanimafia.realestate.compra.Pagina.MASSIMO);
-		it.trapanimafia.realestate.compra.PagineScritte.scrive("vvf_sede", Map.of("comando", page, "marsala", PaginaSede.di(Sedi.di("marsala"), 40, 11, Map.of())));
+		it.trapanimafia.realestate.compra.PagineScritte.scrive("vvf_sede", Map.of("comando", page, "marsala", PaginaSede.di(Sedi.di("marsala"), 40, 11, Map.of(), new PaginaSede.Chi(new Volontario(2, 39, 0), "a", false, "corso")),
+				"castelvetrano", PaginaSede.di(Sedi.di("castelvetrano"), 41, 11, Map.of(), new PaginaSede.Chi(new Volontario(4, 39, 13), "a", false, null))));
+	}
+
+	@Test
+	void theCourseOfTheVolunteers() {
+		Volontario.Regole r = Volontario.regole();
+		assertTrue(Volontario.domande() >= r.lezioni() && r.paga() > 0 && r.dalle() < r.alle());
+		Volontario v = Volontario.ISCRITTO;
+		Set<Integer> asked = new HashSet<>();
+		long day = 3;
+		for (; !v.abilitato(); day++) {
+			assertTrue(v.lezione(day));
+			int q = v.domanda("somebody");
+			assertEquals(v, new Volontario(v.lezioni(), v.ultima(), v.interventi()));
+			// wrong the first time: the same question tomorrow, and the lesson does not count
+			Volontario wrong = v.risponde(false, day);
+			assertFalse(wrong.lezione(day));
+			assertEquals(q, wrong.domanda("somebody"));
+			assertEquals(v.lezioni(), wrong.lezioni());
+			int good = 0;
+			for (int k = 1; k <= Volontario.RISPOSTE; k++) {
+				good += Volontario.giusta(q, k) ? 1 : 0;
+			}
+			assertEquals(1, good);
+			assertTrue(asked.add(q), "never one that has gone well");
+			v = v.risponde(true, day);
+			assertFalse(v.lezione(day));
+		}
+		assertEquals(3 + r.lezioni(), day);
+		assertFalse(v.caposquadra());
+		for (int k = 0; k < r.caposquadra(); k++) {
+			v = v.intervenuto();
+		}
+		assertTrue(v.caposquadra());
+	}
+
+	/** From each station that goes to the towns there is where to go. */
+	@Test
+	void theShiftHasItsCalls() {
+		for (Sedi.Sede s : Sedi.all()) {
+			if (!s.territorio()) {
+				continue;
+			}
+			int found = 0;
+			double far = 0;
+			for (int n = 0; n < 6; n++) {
+				Posto p = TurnoRicerca.cerca(s, 30 + n, n * 991L + 5);
+				if (p != null) {
+					found++;
+					far += s.km(p.x(), p.z()) / 6;
+				}
+			}
+			System.out.println("  turno a " + s.id() + ": " + found + " chiamate su 6, in media a " + Math.round(far * 1000) + " blocchi");
+			assertTrue(found >= 5, s.id() + " " + found);
+		}
 	}
 
 	/** In the city and in some of the towns a place is found for each thing, and a way for the pumper that ends there. */

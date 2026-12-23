@@ -36,7 +36,7 @@ public enum VehicleType {
 	/** The pick-up of the country (phase 20 [PV-15]): the volunteers of the fires and the foresters with their small tank on it, the farmers with a crate. */
 	FUORISTRADA("fuoristrada", 1.9f, 1.9f, 0.25f, 0.008f, 3.4f, 0.06f, new float[][]{{0.4f, 0.42f, 0.55f}, {-0.4f, 0.42f, 0.55f}}),
 	/** The pumper of the fire brigade (phase 26 [VF-5]): the cab with two rows, the lockers, the ladder; drawn with free faces only. It belongs to the brigade. */
-	AUTOPOMPA("autopompa", 2.5f, 3.1f, 0.24f, 0.006f, 2.6f, 0.05f, new float[][]{{0.62f, 0.9f, 2.45f}, {-0.62f, 0.9f, 2.45f}, {0.62f, 0.9f, 1.25f}, {-0.62f, 0.9f, 1.25f}});
+	AUTOPOMPA("autopompa", 2.5f, 3.1f, 0.24f, 0.006f, 2.6f, 0.05f, new float[][]{{0.62f, 0.82f, 2.5f}, {-0.62f, 0.82f, 2.5f}, {0.62f, 0.82f, 1.28f}, {-0.62f, 0.82f, 1.28f}});
 
 	public static final int COLORS = 4;
 

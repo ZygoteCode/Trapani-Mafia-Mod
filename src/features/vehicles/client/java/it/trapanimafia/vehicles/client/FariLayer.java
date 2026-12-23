@@ -18,7 +18,7 @@ final class FariLayer extends EyesLayer<VehicleRenderState, VehicleModel> {
 
 	@Override
 	public void submit(PoseStack pose, SubmitNodeCollector nodes, int light, VehicleRenderState state, float yRot, float xRot) {
-		if (state.lights) {
+		if (state.lights || state.siren) {
 			super.submit(pose, nodes, light, state, yRot, xRot);
 		}
 	}

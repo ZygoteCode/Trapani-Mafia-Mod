@@ -250,6 +250,12 @@ class CityPreviewTest {
 						}
 					}
 				}
+			} else if (v[0].equals("vvf") && v[1].equals("sede")) { // the board of a station: vvf/sede/<id>
+				var s = it.trapanimafia.provincia.pompieri.Sedi.di(v[2]);
+				boolean raised = town.raise(new it.trapanimafia.world.live.SetUps.SetUp("vvf/bacheca", s.bx(), s.bz(), 0, 24,
+						() -> new it.trapanimafia.world.live.Pieces().add("bacheca_pompieri", s.bx(), it.trapanimafia.world.CityTerrain.standY(s.bx(), s.bz()), s.bz(), s.way()).blocks()));
+				up += raised ? 1 : 0;
+				System.out.println("vvf sede " + s + " y " + it.trapanimafia.world.CityTerrain.standY(s.mx(), s.mz()) + " bacheca " + raised);
 			} else if (v[0].equals("vvf")) { // the fire brigade at work: vvf/<what>/<x>/<z>/<seed>
 				double px = Double.parseDouble(v[2]), pz = Double.parseDouble(v[3]);
 				var station = it.trapanimafia.provincia.pompieri.Sedi.vicina(px, pz);

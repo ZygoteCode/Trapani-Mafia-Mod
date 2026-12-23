@@ -53,6 +53,12 @@ public final class Clacson {
 			p.level().playSound(null, v.blockPosition(), Bici.CAMPANELLO, SoundSource.NEUTRAL, 1f, 1f);
 			return;
 		}
+		if (v.kind() == VehicleType.AUTOPOMPA) {
+			// here the horn key works the siren: the lights and the two notes, the lights alone, nothing
+			Precedenza.accende(v, v.siren() == 0 ? 2 : v.siren() - 1);
+			p.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("trapani_mafia.vehicle.sirena." + v.siren()));
+			return;
+		}
 		float pitch = v.kind() == VehicleType.MOTORINO ? 1.35f : v.kind() == VehicleType.MOTOCARRO ? 1.15f : 1f;
 		p.level().playSound(null, v.blockPosition(), VehiclesFeature.CLACSON, SoundSource.NEUTRAL, 1.2f, pitch);
 	}

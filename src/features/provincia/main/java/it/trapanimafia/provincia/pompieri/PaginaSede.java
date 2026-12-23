@@ -18,6 +18,10 @@ public final class PaginaSede {
 	record Riga(long day, Uscita uscita, Comuni.Profilo comune, int minuti) {
 	}
 
+	/** Who reads: what they are among the volunteers (null for nothing), their name for the questions, whether they are on a shift, why they cannot begin one (null when they can). */
+	public record Chi(Volontario v, String who, boolean turno, String no) {
+	}
+
 	private static final int RIGHE = 6;
 
 	private PaginaSede() {
@@ -44,7 +48,7 @@ public final class PaginaSede {
 	}
 
 	/** @param names who has given a hand, by the name of the call */
-	public static Pagina di(Sedi.Sede s, long day, double hour, Map<String, String> names) {
+	public static Pagina di(Sedi.Sede s, long day, double hour, Map<String, String> names, Chi who) {
 		Pagina.Penna w = new Pagina.Penna();
 		boolean night = hour < 8 || hour >= 20;
 		w.titolo(t("titolo." + s.id()));
@@ -57,6 +61,10 @@ public final class PaginaSede {
 		w.riga();
 		righe(w, t("oggi"), registro(s, day, hour), names);
 		righe(w, t("ieri"), day > 0 ? registro(s, day - 1, 24.5) : List.of(), names);
+		if (who != null) {
+			w.riga();
+			volontari(w, who, day);
+		}
 		w.riga();
 		w.testo(t("zona"));
 		List<Comuni.Profilo> towns = Sedi.zona(s);
@@ -66,6 +74,46 @@ public final class PaginaSede {
 			w.dato(Component.literal(c.nome()), c.isola() && !c.id().equals(s.comune()) ? t("isola") : t("minuti", Math.max(3, (int) Math.round(2 + far(s, c) * 1.25))));
 		}
 		return w.pagina("vvf");
+	}
+
+	private static Component v(String key, Object... args) {
+		return Component.translatable(Pompieri.K + "turno." + key, args);
+	}
+
+	/** The volunteers: how to be one, the lesson of the day, the shift. */
+	private static void volontari(Pagina.Penna w, Chi who, long day) {
+		w.testo(v("titolo"));
+		Volontario me = who.v();
+		Volontario.Regole r = Volontario.regole();
+		if (me == null) {
+			w.piccolo(v("presenta", r.lezioni()));
+			w.tasto(v("tasto.iscrivi"), "vvf:iscrivi");
+			return;
+		}
+		if (!me.abilitato()) {
+			w.dato(v("lezioni"), v("lezioni_di", me.lezioni(), r.lezioni()));
+			if (!me.lezione(day)) {
+				w.piccolo(v("domani"));
+				return;
+			}
+			String q = "domanda." + me.domanda(who.who());
+			w.testo(v(q));
+			for (int k = 1; k <= Volontario.RISPOSTE; k++) {
+				w.tasto(v(q + "." + k), "vvf:r" + k);
+			}
+			return;
+		}
+		w.dato(v("grado"), v(me.caposquadra() ? "grado.caposquadra" : "grado.vigile"));
+		w.dato(v("interventi"), Component.literal(String.valueOf(me.interventi())));
+		if (who.turno()) {
+			w.buono(v("in_turno"));
+			w.tasto(v("tasto.basta"), "vvf:basta");
+		} else if (who.no() == null) {
+			w.piccolo(v("come", r.chiamate()));
+			w.tasto(v("tasto.inizia"), "vvf:inizia");
+		} else {
+			w.piccolo(v("no." + who.no()));
+		}
 	}
 
 	private static double far(Sedi.Sede s, Comuni.Profilo c) {
