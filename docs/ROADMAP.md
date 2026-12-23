@@ -298,8 +298,9 @@ Oggi la mod non ha blocchi propri: panchine, tavolini, balconi, lampioni e semaf
 
 **Modelli in mesh e mezzi nuovi** (23 dicembre 2026, da [studi/NAPULICRAFT_3_MODELLI.md](studi/NAPULICRAFT_3_MODELLI.md))
 ✅ L'emblema tondo del leggio [NC3-216]; i ripiani del candeliere votivo sulle loro gambe [NC3-224]. ✅ Chi è seduto si alza se la sedia non c'è più [NC3-325].
-⏳ **Il corredo**: superfici, sezioni, tubi e scafi in Python [NC3-201], caricati nei `ModelPart` di oggi [NC3-202], vetro trasparente a parte [NC3-203], mesh nei blocchi [NC3-204].
-⏳ **La prova**: l'utilitaria nuova, da far scegliere al proprietario prima di andare avanti [NC3-206]. Poi motorino, cabina dei camion, autobus, spazzatrice, testata del treno, scafi [NC3-207, 208, 211, 212, 214, 237]; ruote vere per tutti [NC3-213]; le mani sul volante e sul manubrio [NC3-209]; molte livree da un modello [NC3-239].
+✅ **Il corredo**: superfici, anelli, tubi, toppe che seguono la carrozzeria e disegni proiettati, in Python e attraverso il MCP di Blockbench (`tools/mesh_bb.py`) [NC3-201]; caricati nei `ModelPart` di sempre (`core` client, `MeshParts`), con il modello a scatole come riserva [NC3-202].
+🟡 **La prova**: l'utilitaria nuova (`tools/gen_mezzi.py`: 1.293 facce, passaruota, vetri con gli interni dietro, ruote con la spalla) [NC3-206]; il proprietario deve dire se gli piace prima di rifare gli altri mezzi.
+⏳ Vetro trasparente in una passata a parte [NC3-203], mesh nei blocchi [NC3-204]. Poi motorino, cabina dei camion, autobus, spazzatrice, testata del treno, scafi [NC3-207, 208, 211, 212, 214, 237]; ruote vere per tutti [NC3-213]; le mani sul volante e sul manubrio [NC3-209]; molte livree da un modello [NC3-239].
 ⏳ **Arredi**: caratteri che si leggono, reti a un pixel, palle rotonde, circolo e palestra, statue e fontane, verde che non è un cubo [NC3-215, 217, 218, 219, 221, 222]; un volto a chi lavora sullo sfondo [NC3-225]; movimenti senza sorpassi [NC3-226].
 ⏳ **Il collaudo**: il collaudatore dei modelli, il foglio di prova, i pezzi sospesi [NC3-227, 228, 224]. Il gesto con il suo momento di contatto [NC3-345].
 ⏳ La copia del giornale che resta quella del giorno in cui la si è comprata [NC3-129].

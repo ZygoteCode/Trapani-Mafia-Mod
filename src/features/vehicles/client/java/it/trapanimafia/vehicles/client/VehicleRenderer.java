@@ -16,12 +16,18 @@ public final class VehicleRenderer extends LivingEntityRenderer<VehicleEntity, V
 	private final net.minecraft.client.gui.Font font;
 
 	public VehicleRenderer(EntityRendererProvider.Context context, VehicleType kind) {
-		super(context, new VehicleModel(context.bakeLayer(VehicleModels.layer(kind)), VehicleModels.wheels(kind)), kind.width() * 0.55f);
+		this(context, kind, it.trapanimafia.client.mesh.MeshParts.carica(context.getResourceManager(), TrapaniIds.id(kind.id())));
+	}
+
+	/** @param mesh the body made of free faces (tools/gen_mezzi.py), with sheets of its own; null for the one made of boxes */
+	private VehicleRenderer(EntityRendererProvider.Context context, VehicleType kind, net.minecraft.client.model.geom.ModelPart mesh) {
+		super(context, new VehicleModel(mesh != null ? mesh : context.bakeLayer(VehicleModels.layer(kind)), VehicleModels.wheels(kind)), kind.width() * 0.55f);
+		String sheet = "textures/entity/veicolo/" + kind.id() + (mesh != null ? "_mesh_" : "_");
 		for (int i = 0; i < textures.length; i++) {
-			textures[i] = TrapaniIds.id("textures/entity/veicolo/" + kind.id() + "_" + i + ".png");
+			textures[i] = TrapaniIds.id(sheet + i + ".png");
 		}
-		addLayer(new FariLayer(this, kind));
-		addLayer(new FrecceLayer(this, kind));
+		addLayer(new FariLayer(this, TrapaniIds.id(sheet + "luci.png")));
+		addLayer(new FrecceLayer(this, TrapaniIds.id(sheet + "frecce.png")));
 		font = context.getFont();
 		if (kind.bus()) {
 			addLayer(new InsegnaLinea(this, font, kind));

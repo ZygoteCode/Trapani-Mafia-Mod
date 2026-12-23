@@ -224,3 +224,9 @@ Quando il soccorso stradale chiamato dal telefono (`Danni.call`) arriva dopo la 
 Chi guida sta in piedi: `VehicleEntity.standing` lo dice e due mixin del client (`AvatarRendererMixin`, `PlayerModelMixin`) tolgono la posa seduta e mettono le mani sul manubrio. Il ronzio è `motore_monopattino`. Sulla ciclabile di via Fardella un ciclista su quattro è in monopattino.
 
 Prova: `MonopattinoNoleggioTest`. Anteprima: `tools/preview_monopattini.py`. Limiti: la posa nel gioco non è stata ancora vista; targa e assicurazione non si simulano; cifre del gioco.
+
+## I mezzi a facce libere (v0.11.0, fase 15)
+- **Generatore**: `tools/gen_mezzi.py` con il corredo `tools/mesh_bb.py`. Unità di un sedicesimo di blocco, fronte verso −z, disegni a 32 pixel per metro. `python -X utf8 -P -E tools/gen_mezzi.py [nome]` scrive `meshes/<nome>.json`, le texture `<nome>_mesh_<k>.png`, luci e frecce, e il progetto in `art/blockbench/mezzi`.
+- **Nel gioco**: `MeshParts.carica` costruisce le ossa con gli stessi nomi del modello a scatole, quindi ruote, conducente, insegne, fari e frecce si muovono come prima. Se il file manca o non si legge si usa il modello a scatole: per tornare indietro basta togliere `meshes/<nome>.json`.
+- **Controlli** (`MezziMeshTest`): normali verso l'esterno nello stesso verso del gioco, coordinate dentro il foglio, ruote a terra, ossa presenti, meno di 2.400 facce.
+- **Costo**: un'utilitaria passa da 372 a 1.293 facce. Il tempo per fotogramma non è stato misurato; la versione semplice da lontano è in roadmap [NC3-205].

@@ -1,8 +1,6 @@
 package it.trapanimafia.vehicles.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import it.trapanimafia.core.TrapaniIds;
-import it.trapanimafia.vehicles.VehicleType;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.EyesLayer;
@@ -13,9 +11,9 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 final class FrecceLayer extends EyesLayer<VehicleRenderState, VehicleModel> {
 	private final RenderType lamps;
 
-	FrecceLayer(RenderLayerParent<VehicleRenderState, VehicleModel> parent, VehicleType kind) {
+	FrecceLayer(RenderLayerParent<VehicleRenderState, VehicleModel> parent, net.minecraft.resources.Identifier sheet) {
 		super(parent);
-		lamps = RenderTypes.eyes(TrapaniIds.id("textures/entity/veicolo/" + kind.id() + "_frecce.png"));
+		lamps = RenderTypes.eyes(sheet);
 	}
 
 	@Override

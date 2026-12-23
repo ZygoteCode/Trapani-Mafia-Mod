@@ -170,7 +170,7 @@ SIDES = {  # the corners of a face as whoever looks at it sees them, from the up
 
 
 def faces(spec):
-    """Every face of a figure: (its corners in the world, its uv in sixteenths of the picture, the picture)."""
+    """Every face of a figure: (its corners in the world, its uv in sixteenths of the picture, the picture). Three corners for a piece of a mesh, whose uv are three points."""
     model = project(spec["model"])
     texture = picture(model, spec.get("texture"))
     wide, high = model["resolution"]["width"], model["resolution"]["height"]
@@ -186,6 +186,15 @@ def faces(spec):
     def walk(node, matrix, move):
         if isinstance(node, str):
             e = elements[node]
+            if e.get("type") == "mesh" and e.get("visibility") is not False:
+                own, pivot = turn(e.get("rotation", (0, 0, 0))), np.array(e.get("origin", (0, 0, 0)), np.float64)
+                for face in e["faces"].values():
+                    ring = face["vertices"]
+                    for three in ((0, 1, 2), (0, 2, 3))[:len(ring) - 2]:  # a triangle at a time, each corner with its own place in the picture
+                        c = np.array([e["vertices"][ring[k]] for k in three], np.float64) @ own.T + pivot
+                        uv = tuple((face["uv"][ring[k]][0] * 16 / wide, face["uv"][ring[k]][1] * 16 / high) for k in three)
+                        yield ((c @ matrix.T + move) * scale) @ facing.T + at, uv, texture
+                return
             if e.get("type", "cube") != "cube" or e.get("visibility") is False:
                 return
             swell = e.get("inflate", 0)

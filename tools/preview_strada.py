@@ -338,9 +338,11 @@ class Scene:
             x, y, z = spec.get("lit", (x, y, z))  # a ship has the light of the deck, not of the water it lies in
             here = self.light(math.floor(y + 0.4) - self.origin[1], math.floor(z) - self.origin[2], math.floor(x) - self.origin[0])
             for c, uv, texture in figure_bb.faces(spec):
-                n = np.cross(c[3] - c[0], c[1] - c[0])
+                n = np.cross(c[1] - c[0], c[2] - c[0]) if len(c) == 3 else np.cross(c[3] - c[0], c[1] - c[0])
                 size_of = np.linalg.norm(n)
                 p = c - eye
+                if len(c) == 3 and np.dot(n, p[0]) > 0:
+                    n = -n  # the game draws both sides of what is made of free faces
                 if size_of < 1e-12 or np.dot(n, p[0]) >= 0:
                     continue
                 n = n / size_of
@@ -453,8 +455,8 @@ class Scene:
     def bounds(cam, f, width, height):
         """The rectangle of the picture a face may touch, its corners behind the eye cut away."""
         points = []
-        for i in range(4):
-            a, b = cam[i], cam[(i + 1) % 4]
+        for i in range(len(cam)):
+            a, b = cam[i], cam[(i + 1) % len(cam)]
             if a[2] > NEAR:
                 points.append(a)
             if (a[2] > NEAR) != (b[2] > NEAR):
@@ -479,17 +481,30 @@ class Scene:
             away = np.dot(p[0], n) / facing  # the depth along the axis of the eye, for the rays have length one on it
         ok = (facing < -1e-9) & (away > NEAR)
         hit = ray * np.where(ok, away, 1)[..., None] - p[0]
-        e1, e2 = p[1] - p[0], p[3] - p[0]
-        s, t = hit @ e1 / (e1 @ e1), hit @ e2 / (e2 @ e2)
-        ok &= (s >= -1e-4) & (s <= 1.0001) & (t >= -1e-4) & (t <= 1.0001) & (away < depth[a:b, c0:e0])
+        three = len(p) == 3
+        e1, e2 = p[1] - p[0], p[2 if three else 3] - p[0]
+        if three:  # how much of each corner there is in a point
+            aa, bb, ab = e1 @ e1, e2 @ e2, e1 @ e2
+            whole = aa * bb - ab * ab
+            if whole < 1e-14:
+                return 0
+            ha, hb = hit @ e1, hit @ e2
+            s, t = (bb * ha - ab * hb) / whole, (aa * hb - ab * ha) / whole
+            ok &= (s >= -1e-3) & (t >= -1e-3) & (s + t <= 1.001) & (away < depth[a:b, c0:e0])
+        else:
+            s, t = hit @ e1 / (e1 @ e1), hit @ e2 / (e2 @ e2)
+            ok &= (s >= -1e-4) & (s <= 1.0001) & (t >= -1e-4) & (t <= 1.0001) & (away < depth[a:b, c0:e0])
         if not ok.any():
             return 0
         s, t = np.clip(s, 0, 0.9999), np.clip(t, 0, 0.9999)
         for _ in range(int(spin) // 90 % 4):
             s, t = t, 1 - s
         th, tw = texture.shape[:2]
-        texel = texture[np.clip(((uv[1] + (uv[3] - uv[1]) * t) / 16 * th).astype(int), 0, th - 1),
-                        np.clip(((uv[0] + (uv[2] - uv[0]) * s) / 16 * tw).astype(int), 0, tw - 1)].astype(np.float32)
+        if three:
+            across, down = (uv[0][k] + (uv[1][k] - uv[0][k]) * s + (uv[2][k] - uv[0][k]) * t for k in (0, 1))
+        else:
+            across, down = uv[0] + (uv[2] - uv[0]) * s, uv[1] + (uv[3] - uv[1]) * t
+        texel = texture[np.clip((down / 16 * th).astype(int), 0, th - 1), np.clip((across / 16 * tw).astype(int), 0, tw - 1)].astype(np.float32)
         colour = texel[..., :3] * light.astype(np.float32)
         if tint:
             colour = colour * np.array(tint, np.float32) / 255

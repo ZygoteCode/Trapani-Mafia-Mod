@@ -626,23 +626,28 @@ def utilitaria(colour, k):
         f.box("cabin", "schienale_" + name, (s * 6 - 4, 12, 3.4), (8, 8, 2), lambda side, i, j, w, h: shade(cloth, 0.86 if i in (0, w - 1) else 1.08 if i % 3 == 1 else 1.0))
         f.box("cabin", "poggiatesta_" + name, (s * 6 - 2, 20.4, 3.8), (4, 3, 1), plain(cloth))
     f.box("cabin", "divano", (-11, 12, 13.6), (22, 7, 2), lambda side, i, j, w, h: shade(cloth, 0.8 if i in (0, 10, 11, w - 1) else 1.0))
+    return aboard(f, k)
+
+
+def aboard(f, k, roof=26, side=14.05):
+    """Who and what a small car carries: who drives, the sign of the taxi, the board, the stripe and the instructor of the driving school. roof is how high it is, side how wide the half of it."""
     person(f, "driver", (-6, 8, 0.6), reach=58, **DRIVERS[k % 4])
-    f.bone("taxi_sign", (0, 26, 0), "body")
-    f.box("taxi_sign", "insegna_taxi", (-8.5, 26.4, 1), (17, 7, 3), lambda side, i, j, w, h: lettering("TAXI", (28, 28, 30), 1, 1, WHITE)(side, i, j, w, h) if side in ("front", "back") else WHITE)
+    f.bone("taxi_sign", (0, roof, 0), "body")
+    f.box("taxi_sign", "insegna_taxi", (-8.5, roof + 0.4, 1), (17, 7, 3), lambda side, i, j, w, h: lettering("TAXI", (28, 28, 30), 1, 1, WHITE)(side, i, j, w, h) if side in ("front", "back") else WHITE)
     # the car of the driving school (phase 19 [UL-22]): «SCUOLA GUIDA» on the roof on its two magnetic feet, a blue stripe along the sides, and the
     # instructor in the other front seat, with the second pair of pedals that one does not see
-    f.bone("scuola", (0, 26, 0), "body")
+    f.bone("scuola", (0, roof, 0), "body")
 
-    def board(side, i, j, w, h):
-        if side not in ("front", "back"):
-            return shade(SCHOOL_BLUE, 1.12 if side == "up" else 0.86)
+    def board(face, i, j, w, h):
+        if face not in ("front", "back"):
+            return shade(SCHOOL_BLUE, 1.12 if face == "up" else 0.86)
         if i in (0, w - 1) or j in (0, h - 1):
             return WHITE
-        return lettering("SCUOLA", WHITE, 1, 1, lettering("GUIDA", WHITE, 3, 7, SCHOOL_BLUE))(side, i, j, w, h)
-    f.box("scuola", "insegna_scuola", (-12.5, 27, 2.5), (25, 13, 3), board)
+        return lettering("SCUOLA", WHITE, 1, 1, lettering("GUIDA", WHITE, 3, 7, SCHOOL_BLUE))(face, i, j, w, h)
+    f.box("scuola", "insegna_scuola", (-12.5, roof + 1, 2.5), (25, 13, 3), board)
     for n, x in enumerate((-8, 6)):
-        f.box("scuola", "piede_%d" % n, (x, 26, 3), (2, 1, 2), plain((40, 40, 44)))
-    f.pair("scuola", "striscia", (14.05, 10, -24), (0, 2, 48), lambda side, i, j, w, h: shade(SCHOOL_BLUE, 1.1 if j == 0 else 1.0) if side in ("right", "left") else None)
+        f.box("scuola", "piede_%d" % n, (x, roof, 3), (2, 1, 2), plain((40, 40, 44)))
+    f.pair("scuola", "striscia", (side, 10, -24), (0, 2, 48), lambda side, i, j, w, h: shade(SCHOOL_BLUE, 1.1 if j == 0 else 1.0) if side in ("right", "left") else None)
     person(f, "istruttore", (6, 8, 0.6), "#D9AE88", "#4A4A4E", "#2E4A7A", reach=18)
     return f
 
