@@ -50,6 +50,10 @@ public final class RealEstateService {
 	public static final String EURO = "euro";
 	/** What a house costs at a place, one being as in Trapani, and what one pays there for the rent today: the towns of the province say it (phase 20 [PV-35]). */
 	public static volatile java.util.function.ToDoubleBiFunction<Integer, Integer> listino = (x, z) -> 1, canoni = (x, z) -> 1;
+	/** How the prices of a place have moved, one being the price of the list (phase 21 [CI-48]). */
+	public static volatile java.util.function.ToDoubleBiFunction<Integer, Integer> mercato = (x, z) -> 1;
+	/** How many homes one may own at the most. */
+	public static final int CASE = 6;
 	/** The houses nobody rents or sells, by their key: those a town gives away. */
 	public static volatile java.util.function.Predicate<String> riservata = key -> false;
 	static final int EVICTION_DAYS = 3;
@@ -153,7 +157,7 @@ public final class RealEstateService {
 				String number = numberIndex >= 0 ? data.string(numberIndex) : null;
 				String label = (street == null ? "" : street) + (number == null || number.isEmpty() ? "" : " " + number);
 				long rent = rentCents(b, perLot);
-				double dear = listino.applyAsDouble(doorX, doorZ), season = canoni.applyAsDouble(doorX, doorZ);
+				double dear = listino.applyAsDouble(doorX, doorZ) * mercato.applyAsDouble(doorX, doorZ), season = canoni.applyAsDouble(doorX, doorZ);
 				out.add(new Offer(key, label.isBlank() ? "—" : label.trim(), perLot, season == 1 ? rent : tondo(rent * season), dear == 1 ? rent * 150 : tondo(rent * 150 * dear), doorX, doorZ,
 						b.hasFlag(CityEnums.FLAG_HISTORIC_CENTRE), Math.max(1, b.levels())));
 				break;
@@ -181,12 +185,18 @@ public final class RealEstateService {
 	}
 
 	static Map.Entry<String, Ownership> home(MinecraftServer server, UUID player) {
+		// where one lives: the home one rents, or the first one bought that is not let to others
+		Map.Entry<String, Ownership> best = null;
 		for (Map.Entry<String, Ownership> e : holdings(server, player)) {
-			if (casa(e.getValue())) {
-				return e;
+			Ownership o = e.getValue();
+			if (!casa(o) || !o.kind().equals(RENTED) && it.trapanimafia.realestate.uso.UsoCase.di(server, e.getKey()).data()) {
+				continue;
+			}
+			if (best == null || o.kind().equals(RENTED) || !best.getValue().kind().equals(RENTED) && o.since() < best.getValue().since()) {
+				best = e;
 			}
 		}
-		return null;
+		return best;
 	}
 
 	/** Whether a property is a home one can live in: no business, no warehouse, no house still to be mended. */
@@ -257,7 +267,7 @@ public final class RealEstateService {
 			p.sendSystemMessage(Component.translatable("trapani_mafia.home.unavailable").withStyle(ChatFormatting.RED));
 			return false;
 		}
-		if (home(server, p.getUUID()) != null) {
+		if (holdings(server, p.getUUID()).stream().anyMatch(e -> e.getValue().kind().equals(RENTED))) {
 			p.sendSystemMessage(Component.translatable("trapani_mafia.home.already").withStyle(ChatFormatting.RED));
 			return false;
 		}
@@ -299,9 +309,45 @@ public final class RealEstateService {
 		return registry(server).get(key) == null && !riservata.test(key);
 	}
 
-	/** Whether a player has a home already, rented or bought. */
-	public static boolean haCasa(MinecraftServer server, UUID player) {
-		return home(server, player) != null;
+	/** Whether a player owns as many homes as one may. */
+	public static boolean haTroppeCase(MinecraftServer server, UUID player) {
+		return holdings(server, player).stream().filter(e -> posseduta(e.getValue())).count() >= CASE;
+	}
+
+	/** What a home would be let for in its area, a day. */
+	public static long canone(String key, Ownership o) {
+		long rent = affitto(key, o);
+		double season = canoni.applyAsDouble(o.x(), o.z());
+		return season == 1 ? rent : tondo(rent * season);
+	}
+
+	/** What a home is worth on the market now, with what has been put into it. */
+	public static long valore(MinecraftServer server, String key, Ownership o) {
+		double dear = listino.applyAsDouble(o.x(), o.z()) * mercato.applyAsDouble(o.x(), o.z());
+		long day = RoutinePlanner.day(server.overworld().getOverworldClockTime());
+		return it.trapanimafia.realestate.uso.Mercato.valore(affitto(key, o) * 150 * dear, o.lastTill(), it.trapanimafia.realestate.uso.Mercato.indice(o.x(), o.z(), day) / it.trapanimafia.realestate.uso.Mercato.indice(o.x(), o.z(), o.since()),
+				it.trapanimafia.realestate.abitare.Abitare.valore(server, key));
+	}
+
+	/** Sells a home for so much: the bank is paid first, what was still to be paid for the home next. False when the money of the sale is not enough for the bank. */
+	public static boolean vende(ServerPlayer p, String key, long cents) {
+		MinecraftServer server = p.level().getServer();
+		Ownership o = registry(server).get(key);
+		if (o == null || !o.ownedBy(p.getUUID()) || !posseduta(o)) {
+			return false;
+		}
+		long left = Mortgage.saleProceeds(cents, o.debt());
+		if (left < 0 && !EconomyService.pay(p, -left, "trapani_mafia.ledger.mortgage_close", o.label())) {
+			p.sendSystemMessage(Component.translatable("trapani_mafia.home.mortgage_sale_short", Money.format(-left)).withStyle(ChatFormatting.RED));
+			return false;
+		}
+		save(server, registry(server).with(key, null));
+		if (left > 0) {
+			EconomyService.earn(p, left, true, "trapani_mafia.ledger.home_sale", o.label());
+		}
+		it.trapanimafia.realestate.abitare.Abitare.lascia(p, key, o.label());
+		p.sendSystemMessage(Component.translatable("trapani_mafia.home.sold", o.label(), Money.format(Math.max(0, left))).withStyle(ChatFormatting.GOLD));
+		return true;
 	}
 
 	/** Whether a home has been bought, with the bank or without. */
@@ -366,6 +412,11 @@ public final class RealEstateService {
 			p.sendSystemMessage(Component.translatable("trapani_mafia.home.euro_lascia", o.label()).withStyle(ChatFormatting.GRAY));
 			return false;
 		}
+		if (posseduta(o) && it.trapanimafia.realestate.uso.UsoCase.di(server, key).data()) {
+			p.sendSystemMessage(Component.translatable("trapani_mafia.uso.occupata").withStyle(ChatFormatting.GOLD));
+			return false;
+		}
+		it.trapanimafia.realestate.uso.UsoCase.lascia(server, key);
 		if (o.kind().equals(MORTGAGE)) {
 			// sold with the mortgage still open: the bank is paid first
 			long sale = value(key, o) * 7 / 10 + it.trapanimafia.realestate.abitare.Abitare.valore(server, key);
@@ -394,8 +445,8 @@ public final class RealEstateService {
 		return true;
 	}
 
-	/** What a home is worth where it stands. */
-	private static long value(String key, Ownership o) {
+	/** The rent of a home in Trapani, from the building it is in. */
+	private static long affitto(String key, Ownership o) {
 		long rent = 2000;
 		CityRepository.Loaded city = CityRepository.at(o.x(), o.z());
 		if (city != null) {
@@ -407,7 +458,13 @@ public final class RealEstateService {
 				}
 			}
 		}
-		double dear = listino.applyAsDouble(o.x(), o.z());
+		return rent;
+	}
+
+	/** What a home is worth where it stands. */
+	private static long value(String key, Ownership o) {
+		long rent = affitto(key, o);
+		double dear = listino.applyAsDouble(o.x(), o.z()) * mercato.applyAsDouble(o.x(), o.z());
 		long worth = dear == 1 ? rent * 150 : tondo(rent * 150 * dear);
 		return o.lastTill() > 0 ? Math.min(worth, o.lastTill()) : worth; // bought at a bargain it does not sell for more, but for what one has put into it
 	}

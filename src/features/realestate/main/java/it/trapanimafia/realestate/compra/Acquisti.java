@@ -272,8 +272,8 @@ public final class Acquisti {
 			sciolto(p, a, "msg.notaio_ferma");
 			return;
 		}
-		if (RealEstateService.haCasa(server, p.getUUID())) {
-			p.sendSystemMessage(Component.translatable("trapani_mafia.home.already").withStyle(ChatFormatting.RED));
+		if (RealEstateService.haTroppeCase(server, p.getUUID())) {
+			p.sendSystemMessage(Component.translatable("trapani_mafia.home.troppe").withStyle(ChatFormatting.RED));
 			return;
 		}
 		if (!paga(p, a.saldo(mortgage, prima(p)), "trapani_mafia.ledger.home_purchase", a)) {

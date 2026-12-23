@@ -50,6 +50,7 @@ public final class PaginaCasa {
 		guasti(p, a, now);
 		if (!a.affitto()) {
 			p.riga();
+			p.tasto(t("tasto.uso"), "casa:uso");
 			cantiere(p, a, today);
 			if (a.unita() > 1) {
 				p.riga();

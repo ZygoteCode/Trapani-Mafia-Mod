@@ -140,6 +140,17 @@ public final class Abitare {
 		return CASE.di(server).get(key);
 	}
 
+	/** The square metres of a home, and how many things are broken in it. */
+	public static int metri(MinecraftServer server, String key) {
+		Abitazione a = CASE.di(server).get(key);
+		return a == null ? 60 : a.metri();
+	}
+
+	public static int guasti(MinecraftServer server, String key) {
+		Abitazione a = CASE.di(server).get(key);
+		return a == null ? 0 : a.rotti().size();
+	}
+
 	/** What the works have added to the price of a home. */
 	public static long valore(MinecraftServer server, String key) {
 		Abitazione a = CASE.di(server).get(key);
@@ -267,6 +278,7 @@ public final class Abitare {
 				}
 			}
 			case "lavori" -> Pagine.apri(p, "lavori:" + key);
+			case "uso" -> Pagine.apri(p, "uso:" + key);
 			case "torna" -> Pagine.apri(p, "casa:" + key);
 			case "voto" -> {
 				int v = what.equals("1") ? 1 : what.equals("2") ? 2 : 3;
@@ -308,6 +320,10 @@ public final class Abitare {
 				if (hour >= 7 && a.pagatoFinoA() < day) {
 					Abitazione.Passo step = a.fino(key, day, prima(p, key), EconomyService.wallet(p).total() < POCO);
 					a = step.casa();
+					if (it.trapanimafia.realestate.uso.UsoCase.di(server, key).affitto() != null) { // the bills are in the name of who lives there
+						a = a.conBollette(a.bollette().stream().filter(b -> b.voce().equals("condominio") || b.voce().equals("straordinaria") || b.voce().equals("multa")).toList());
+						step = new Abitazione.Passo(a, step.fatti().stream().filter(f -> !f.che().equals("bollette") && !f.che().startsWith("tari")).toList());
+					}
 					racconta(p, key, o, step.fatti(), day);
 				}
 				a = artigiani(city, p, key, o, a, now);

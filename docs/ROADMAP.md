@@ -433,8 +433,8 @@ Ogni comune della provincia come luogo da abitare: area generata, stile urbano, 
 ⏳ Saluti, favori, rumori e feste, liti tra vicini, pettegolezzo e reputazione del palazzo [CI-24-CI-27].
 
 **Affittare**
-⏳ I tipi di contratto, la registrazione e il deposito, il giocatore proprietario, la morosità e lo sfratto con la procedura, gli studenti [CI-28-CI-32].
-⏳ Affitti brevi, CIN e centro storico turistico [CI-33].
+✅ **Il giocatore proprietario** [CI-28…CI-32] (v0.11.0: contratto libero 4+4, concordato 3+2, transitorio e per studenti, con il loro canone, la loro durata e la cedolare al 21 o al 10%; tre candidati con lavoro, famiglia, entrate e quello che dice il padrone di prima; deposito, registrazione e la multa per chi affitta in nero; chi resta indietro si può aiutare con un accordo o col fondo del Comune, oppure diffida, convalida in tribunale e sfratto, mai in pochi giorni; le bollette passano all'inquilino).
+✅ **Affitti brevi e CIN** [CI-33] (v0.11.0: la casa vacanze con codice, rilevatore ed estintore, i prezzi per notte e la stagione, l'imposta di soggiorno, i voti e le recensioni degli ospiti, i turisti col trolley al portone; senza codice arriva la multa e si chiude). Resta il disagio di chi abita nel centro storico.
 
 **Fare l'agente e le agenzie**
 ⏳ Il percorso per diventare agente, incarico, stima e provvigione, visite e reputazione [CI-34-CI-36]; il catalogo delle agenzie del territorio con nomi inventati [CI-37].
@@ -443,10 +443,12 @@ Ogni comune della provincia come luogo da abitare: area generata, stile urbano, 
 ✅ **Raggiri da riconoscere** [CI-38…CI-42] (v0.11.0: l'annuncio fantasma, il finto proprietario, la casa già promessa a un altro; ognuno ha almeno due segnali già nell'annuncio e un controllo che lo scopre, il preliminare trascritto protegge dalla doppia vendita, chi ha perso la caparra denuncia alla Polizia Postale e a volte ne riavrà una parte; il giocatore non può mai ingannare nessuno). Resta la stanza affittata a più persone, con gli affitti.
 
 **Case pubbliche e borghi**
-⏳ Case popolari e IACP, beni confiscati abitativi (se il proprietario lo vuole), case a un euro nel Belice, eredità, vendita della propria casa [CI-43-CI-47].
+✅ **Vendere la propria casa** [CI-47] (v0.11.0: con l'agenzia o da soli, a tre prezzi; le offerte arrivano prima o dopo secondo il prezzo e valgono tre giorni). Le case a un euro [CI-45] ci sono dalla fase 20.
+⏳ Case popolari e IACP, beni confiscati abitativi (se il proprietario lo vuole), eredità [CI-43, CI-44, CI-46].
 
 **Mercato e convivenza**
-⏳ Il mercato che si muove con la città, la convivenza tra giocatori, il portafoglio di più case [CI-48-CI-50].
+✅ **Il mercato e più case** [CI-48, CI-50] (v0.11.0: i prezzi di ogni zona salgono e scendono piano, al massimo del 14%; fino a sei case per giocatore, la prima al 2% e le altre al 9%; chi compra e rivende subito ci perde, chi sistema una casa malmessa ci guadagna).
+⏳ La convivenza tra giocatori [CI-49]; i prezzi che sentono i fatti della città.
 
 ## Fase 22 — Il commercio, gli orari e le botteghe ⏳ (richiesta del 20 dicembre 2026; da [studi/COMMERCIO_ORARI_NEGOZI.md](studi/COMMERCIO_ORARI_NEGOZI.md) [CO])
 

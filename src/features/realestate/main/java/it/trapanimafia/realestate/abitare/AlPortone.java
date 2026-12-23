@@ -2,6 +2,8 @@ package it.trapanimafia.realestate.abitare;
 
 import it.trapanimafia.realestate.PropertyRegistry.Ownership;
 import it.trapanimafia.realestate.RealEstateService;
+import it.trapanimafia.realestate.uso.CasaVacanze;
+import it.trapanimafia.realestate.uso.UsoCase;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.city.CityFeatures.Building;
 import it.trapanimafia.world.guide.Facciate;
@@ -34,7 +36,8 @@ public final class AlPortone {
 			Abitazione a = Abitare.nota(server, e.getKey());
 			if (f != null && a != null && !f.vicine(2).isEmpty()) {
 				boolean works = a.cantiere() != null && a.cantiere().comincia() <= day;
-				out.add(cose(f, works ? "cartello_cantiere_casa" : Condominio.amministrato(a.unita()) ? "targa_amministratore" : null));
+				CasaVacanze guests = UsoCase.di(server, e.getKey()).vacanze();
+				out.add(cose(f, works ? "cartello_cantiere_casa" : guests != null ? guests.cin(day) ? "targa_cin" : "cassetta_chiavi" : Condominio.amministrato(a.unita()) ? "targa_amministratore" : null));
 			}
 		}
 		return out;
