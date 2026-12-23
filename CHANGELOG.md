@@ -26,6 +26,7 @@
 ### Politica ed elezioni (fase 24)
 - **Ci si candida a sindaco** in ognuno dei 25 comuni dove si ha casa e residenza: lista, tre promesse, firme in piazza.
 - **La campagna**: manifesti sui tabelloni, comizi con le domande della piazza, porta a porta, confronto in radio, silenzio elettorale. I voti si chiedono, non si comprano.
+- **Il voto** nella scuola, lo **spoglio** con le schede da riconoscere, il **tabellone** in piazza fino a mezzanotte.
 
 ### Chiese, clero, Caritas (fase 23)
 - **Le chiese vivono**: ognuna con i suoi orari, le campane prima della messa, la bacheca, la gente che entra e poi si ferma a parlare sul sagrato.

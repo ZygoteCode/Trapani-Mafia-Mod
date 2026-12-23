@@ -302,7 +302,7 @@ class CityPreviewTest {
 			} else if (v[0].equals("politica")) { // politica/comune/0: the table of the signatures; /1 the boards and the platform
 				var comune = it.trapanimafia.core.provincia.Comuni.of(v[1]);
 				var vote = it.trapanimafia.provincia.Elezioni.prossima(comune, 28);
-				long when2 = vote - (v[2].equals("0") ? 10 : 4);
+				long when2 = vote - (v[2].equals("0") ? 10 : v[2].equals("1") ? 4 : 0); // politica/comune/2: the polling station and the board of the count
 				var state = it.trapanimafia.provincia.StatoProvincia.nuovo(when2);
 				state.paesi.get(v[1]).attesa = Long.MIN_VALUE;
 				state.paesi.get(v[1]).corse.add(it.trapanimafia.provincia.politica.Corsa.nuova("x", "Peppe", 0.5));

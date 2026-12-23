@@ -120,6 +120,8 @@ public final class Municipio {
 		return s.paesi.get(c.id()).attesa == day || Elezioni.prossima(c, day) == day;
 	}
 
+	/** A ballot with nothing on it is a vote too. */
+	public static final int BIANCA = -1;
 	public static final double SEGGI_DA = 7, SEGGI_A = 22;
 
 	private static Item marca() {
@@ -243,6 +245,17 @@ public final class Municipio {
 
 	// ------------------------------------------------------------------ the vote
 
+	/** The ballot in the box, at the school (phase 24): the same as at the counter. @return whether one has voted */
+	public static boolean vota(ServerLevel city, ServerPlayer p, Comuni.Profilo c, int who) {
+		long clock = city.getServer().overworld().getOverworldClockTime(), day = CityCalendar.day(clock);
+		vota(city, p, c, p.getAttachedOrElse(FASCICOLO, Fascicolo.VUOTO), who, day, CityCalendar.hour(clock));
+		return votato(p, c, day);
+	}
+
+	public static boolean votato(ServerPlayer p, Comuni.Profilo c, long day) {
+		return p.getAttachedOrElse(FASCICOLO, Fascicolo.VUOTO).voti.getOrDefault(c.id(), Long.MIN_VALUE) == day;
+	}
+
 	private static void vota(ServerLevel city, ServerPlayer p, Comuni.Profilo c, Fascicolo f, int who, long day, double hour) {
 		StatoProvincia s = ProvinciaServer.today(city.getServer());
 		if (!urne(s, c, day) || hour < SEGGI_DA || hour >= SEGGI_A) {
@@ -257,7 +270,7 @@ public final class Municipio {
 			dice(p, "ha_votato", ChatFormatting.GRAY);
 			return;
 		}
-		if (who < 0 || who >= Elezioni.candidati(c, s.paesi.get(c.id())).size()) {
+		if (who != BIANCA && who < 0 || who >= Elezioni.candidati(c, s.paesi.get(c.id())).size()) {
 			return;
 		}
 		Map<String, Long> votes = new HashMap<>(f.voti);

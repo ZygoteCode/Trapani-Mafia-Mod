@@ -31,6 +31,10 @@ public final class StatoProvincia {
 		public int[] quote = {}, ballottaggio = {};
 		/** The shares the seats of the council that sits now were given by: those of the vote it was born from, until another takes its place. */
 		public int[] seggi = {};
+		/** The outcome of the vote of today, worked out in the morning, so that the night of the count and the day after tell the same one: its shares, how many voted, the day. */
+		public int[] notte = {};
+		public int notteAffluenza;
+		public long notteDi = Long.MIN_VALUE;
 		public int affluenza;
 		/** The day of the last first round, and the day a runoff is waited for. */
 		public long voto = Long.MIN_VALUE, attesa = Long.MIN_VALUE;
@@ -225,15 +229,21 @@ public final class StatoProvincia {
 			p.corse.removeIf(k -> !k.ammessa);
 			fatto(day, c.id(), "campagna", String.valueOf(Elezioni.candidati(c, p).size()));
 		}
+		if (p.attesa == day || Elezioni.prossima(c, day) == day) {
+			Elezioni.Turno t = esito(c, p, day);
+			p.notte = t.quote();
+			p.notteAffluenza = t.affluenza();
+			p.notteDi = day;
+		}
 		long urne = day - 1; // one votes until the evening: they are counted in the night, and the town knows in the morning
 		if (p.attesa == urne) {
-			Elezioni.Turno t = Elezioni.secondo(c, p, p.quote, urne);
+			Elezioni.Turno t = esito(c, p, urne);
 			p.ballottaggio = t.quote();
 			p.affluenza = t.affluenza();
 			p.attesa = Long.MIN_VALUE;
 			insedia(c, p, Elezioni.primoArrivato(t.quote()), day, true, t.quote()[Elezioni.primoArrivato(t.quote())]);
 		} else if (Elezioni.prossima(c, urne) == urne && p.voto != urne) {
-			Elezioni.Turno t = Elezioni.primo(c, p, urne);
+			Elezioni.Turno t = esito(c, p, urne);
 			int first = Elezioni.primoArrivato(t.quote());
 			p.quote = t.quote();
 			p.ballottaggio = new int[0];
@@ -251,6 +261,11 @@ public final class StatoProvincia {
 				fatto(day, c.id(), "ballottaggio", run.get(first).persona().intero(), String.valueOf(t.quote()[first]), run.get(second).persona().intero(), String.valueOf(t.quote()[second]));
 			}
 		}
+	}
+
+	/** How the vote of a day goes: always the same, once it has been worked out. */
+	public static Elezioni.Turno esito(Comuni.Profilo c, Paese p, long day) {
+		return p.notteDi == day ? new Elezioni.Turno(p.notte, p.notteAffluenza) : p.attesa == day ? Elezioni.secondo(c, p, p.quote, day) : Elezioni.primo(c, p, day);
 	}
 
 	private void insedia(Comuni.Profilo c, Paese p, int won, long day, boolean runoff, int share) {

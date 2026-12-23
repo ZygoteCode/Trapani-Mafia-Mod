@@ -34,6 +34,9 @@ public final class Corsa {
 	public long spesa, giornoPorte = -1, comizio = -1;
 	/** Who has been left out and sides with them at the runoff, by the number of the candidate. */
 	public TreeSet<Integer> alleati = new TreeSet<>();
+	/** Whether somebody has offered them votes that are not theirs to give; and what they did: 0 nothing yet, 1 told the police, 2 said no, 3 said yes. */
+	public int offerta;
+	public boolean offerto;
 	/** Whether the signatures were enough on the day the lists closed. */
 	public boolean ammessa;
 	/** How many mandates in a row one has had already, and what the kept and the broken promises of the last one weigh, in points. */
@@ -81,7 +84,7 @@ public final class Corsa {
 		for (double d : parti(needed)) {
 			sum += d;
 		}
-		return Math.clamp(sum - multe * 7, 0, 100);
+		return Math.clamp(sum - multe * 7 + (offerta == 1 ? 5 : 0), 0, 100);
 	}
 
 	public boolean completa() {

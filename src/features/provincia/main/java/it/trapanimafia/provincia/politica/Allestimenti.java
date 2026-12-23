@@ -2,6 +2,8 @@ package it.trapanimafia.provincia.politica;
 
 import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.events.processioni.FestaPaese;
+import it.trapanimafia.provincia.Elezioni;
+import it.trapanimafia.provincia.Municipio;
 import it.trapanimafia.provincia.Piazze;
 import it.trapanimafia.provincia.StatoProvincia;
 import it.trapanimafia.world.CityRepository;
@@ -67,7 +69,7 @@ public final class Allestimenti {
 		return LUOGHI.get(c.id());
 	}
 
-	private static final Map<String, int[]> PIAZZE = new ConcurrentHashMap<>();
+	private static final Map<String, int[]> PIAZZE = new ConcurrentHashMap<>(), SEGGI = new ConcurrentHashMap<>();
 
 	/** The most open ground there is within some minutes of the town hall: where a town stops to listen. */
 	static int[] piazza(Comuni.Profilo c, int[] hall) {
@@ -126,7 +128,29 @@ public final class Allestimenti {
 		if (f == Fase.CAMPAGNA) {
 			out.add(palco(nome(c, "palco"), open));
 		}
+		seggio(out, c, p, day, hall, open);
 		return out;
+	}
+
+	/** The school where one votes: the nearest to the town hall; the town hall itself where the map has none. */
+	public static int[] scuola(Comuni.Profilo c, int[] hall) {
+		return SEGGI.computeIfAbsent(c.id(), k -> Luoghi.vicini(hall[0], hall[1], 2_600, q -> q == PoiKind.SCHOOL).stream().min(Comparator.comparingDouble(p -> Math.hypot(p.blockX() - hall[0], p.blockZ() - hall[1])))
+				.map(p -> Luoghi.davanti(p, hall[0], hall[1])).orElse(hall));
+	}
+
+	/** The day of the vote: two booths and the table with the box before the school; at night the board with the numbers in the square, and until noon of the day after. */
+	private static void seggio(List<SetUps.SetUp> out, Comuni.Profilo c, StatoProvincia.Paese p, long day, int[] hall, double[] open) {
+		if (Fase.di(p, c, day) == Fase.VOTO) {
+			int[] s = scuola(c, hall);
+			double[] at = {s[0] + 0.5, s[1] + 0.5};
+			out.add(FestaPaese.vicino(nome(c, "urna"), "urna_elettorale", at, 3, 40, Municipio.SEGGI_DA - 0.5, Municipio.SEGGI_A + 0.4));
+			for (int n = 0; n < 2; n++) {
+				out.add(FestaPaese.vicino(nome(c, "cabina/" + n), "cabina_elettorale", at, 5 + n, 40, Municipio.SEGGI_DA - 0.5, Municipio.SEGGI_A + 0.4));
+			}
+			out.add(FestaPaese.vicino(nome(c, "spoglio"), "tabellone_spoglio", open, 5, 60, Spoglio.DALLE - 0.5, 24));
+		} else if (p.voto == day - 1 || p.voto == day - 1 - Elezioni.BALLOTTAGGIO) {
+			out.add(FestaPaese.vicino(nome(c, "spoglio"), "tabellone_spoglio", open, 5, 60, 0, 12));
+		}
 	}
 
 	/** A small platform: nine boards, the lectern at the front, a lamp on each side. */

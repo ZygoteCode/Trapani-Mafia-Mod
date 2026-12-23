@@ -522,7 +522,8 @@ Il sindaco eletto dai giocatori e dai cittadini, i consigli, le campagne, il vot
 ⏳ Candidarsi al consiglio con le preferenze; la cena di quartiere; l'affissione abusiva; il giudizio della Gazzetta sulla campagna [PE-9, PE-14].
 
 **Il voto**
-⏳ Seggio nella scuola, scrutatori e rappresentanti di lista, spoglio, ballottaggio e reati elettorali con le loro conseguenze [PE-17, 18, 19, 20, 21].
+✅ **Il giorno del voto e la sua notte** [PE-17, PE-18, PE-19, PE-20, PE-21] (v0.11.0: `Urne`, `Scrutinio`, `Spoglio`: cabine e urna davanti alla scuola più vicina al municipio, la gente che ci va soprattutto prima di pranzo, la scheda segreta e la scheda bianca; dalle 22 ci si può sedere al tavolo a riconoscere schede valide, nulle e bianche; il tabellone in piazza che si riempie sezione dopo sezione fino a mezzanotte e dice lo stesso risultato della mattina dopo; il ballottaggio con gli accordi sul programma; il pacchetto di voti offerto da uno sconosciuto: chi lo denuncia guadagna stima, chi accetta decade e finisce indagato).
+⏳ I rappresentanti di lista e la vigilanza davanti ai seggi [PE-18, PE-41].
 
 **Governare**
 ⏳ Insediamento, giunta, bilancio, sedute con il numero legale, ordinanze, albo online, gare e cantieri, opposizione, bilancio di mandato [PE-22, 23, 24, 25, 26, 27, 28, 29, 30].

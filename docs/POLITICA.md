@@ -16,6 +16,12 @@ Lo studio è in [studi/POLITICA_ELEZIONI.md](studi/POLITICA_ELEZIONI.md). Person
 ## Quanto vale una campagna (`Corsa.parti`)
 Firme 10, manifesti 12, porte 20, comizi 26, radio 12, stima 20, più le promesse mantenute (+6) o tradite (−9) del mandato precedente e 7 punti in meno per multa. I punti entrano in `Elezioni.primo` accanto agli altri candidati, che hanno la loro parte di caso.
 
+## Il voto (`Urne`, `Scrutinio`, `Spoglio`)
+- Si vota dove si ha la residenza, dalle 7 alle 22, davanti alla scuola più vicina al municipio (o al municipio, dove la mappa non ha scuole). Che si è votato è scritto; per chi, no.
+- L'esito del giorno è calcolato la mattina (`StatoProvincia.esito`) e raccontato a poco a poco dalle 22 alle 24: tabellone, app e notizie del giorno dopo dicono la stessa cosa.
+- Lo scrutatore riconosce sei schede; il compenso è uguale per tutti. Chi è candidato non conta i voti. Le regole sulle schede vengono dallo studio e sono da verificare.
+- Il voto di scambio è solo un reato: in una campagna su due arriva un'offerta; accettare porta sempre, il giorno dopo, a indagine e decadenza. Nessun testo spiega come si farebbe.
+
 ## Dove
 `Allestimenti`: albo pretorio accanto al municipio, sempre; banchetto e palco nella piazza più aperta a pochi minuti dal municipio; fino a sei tabelloni davanti a scuole, mercati, chiese, lontani tra loro. Il foglio si legge dall'albo, dal banchetto, dai tabelloni e dall'app della provincia.
 

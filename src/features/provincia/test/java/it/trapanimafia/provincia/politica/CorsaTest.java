@@ -135,6 +135,83 @@ class CorsaTest {
 	}
 
 	@Test
+	void theCount() throws java.io.IOException {
+		Map<String, Pagina> out = new LinkedHashMap<>();
+		for (Comuni.Profilo c : Comuni.all()) {
+			long vote = Elezioni.prossima(c, 28);
+			StatoProvincia s = StatoProvincia.nuovo(vote - 9);
+			s.paesi.get(c.id()).corse.add(corsa(c, 1));
+			s.fino(vote);
+			StatoProvincia.Paese p = s.paesi.get(c.id());
+			assertNull(Spoglio.di(p, c, vote, 21));
+			Spoglio last = null;
+			for (double h = 22; h < 24; h += 0.1) {
+				Spoglio now = Spoglio.di(p, c, vote, h);
+				assertTrue(last == null || now.arrivate() >= last.arrivate());
+				for (Pagina.Voce v : now.pagina(c, p).voci()) {
+					PagineScritte.testo(v.testo());
+				}
+				if (c.id().equals("trapani") && h > 22.7 && !out.containsKey("spoglio")) {
+					out.put("spoglio", now.pagina(c, p));
+				}
+				last = now;
+			}
+			assertTrue(last.finito());
+			s.fino(vote + 1);
+			assertTrue(java.util.Arrays.equals(last.quote(), p.quote), "in the morning it is what the board said at midnight: " + c.nome());
+		}
+		Comuni.Profilo c = Comuni.of("trapani");
+		long vote = Elezioni.prossima(c, 28);
+		StatoProvincia s = StatoProvincia.nuovo(vote - 9);
+		s.paesi.get("trapani").corse.add(corsa(c, 1));
+		s.fino(vote);
+		for (int k = 0; k < 16; k++) {
+			Pagina one = Urne.scheda(c, s.paesi.get("trapani"), vote, k % 2 == 0 ? 11 : 22.5, k / 2 % 2 == 0, k / 4 % 2 == 1, k / 8 == 1);
+			one.voci().forEach(v -> PagineScritte.testo(v.testo()));
+			if (k == 0) {
+				out.put("scheda", one);
+			}
+		}
+		Urne.offerta().voci().forEach(v -> PagineScritte.testo(v.testo()));
+		int right = 0;
+		for (long seed = 0; seed < 40; seed++) {
+			Scrutinio q = Scrutinio.nuovo(seed);
+			java.util.Set<Integer> seen = new java.util.HashSet<>();
+			while (!q.finito()) {
+				assertTrue(seen.add(q.scheda()));
+				q.pagina().voci().forEach(v -> PagineScritte.testo(v.testo()));
+				if (seed == 3 && q.numero() == 2) {
+					out.put("scrutinio", q.pagina());
+				}
+				q = q.dice(seed % 2 == 0 ? q.esito().key() : "nulla");
+			}
+			q.pagina().voci().forEach(v -> PagineScritte.testo(v.testo()));
+			assertTrue(seed % 2 == 1 || q.giuste() == Scrutinio.QUANTE);
+			right += q.giuste();
+		}
+		assertTrue(right < 40 * Scrutinio.QUANTE);
+		double[] hours = new double[24];
+		for (long h = 0; h < 5_000; h++) {
+			double at = Urne.ora(it.trapanimafia.world.gen.CityHash.mix(h));
+			assertTrue(at >= 7 && at < 21.6);
+			hours[(int) at]++;
+		}
+		assertTrue(hours[11] > hours[7] * 2 && hours[11] > hours[15] * 2, "most go before lunch");
+		PagineScritte.scrive("urne", out);
+	}
+
+	@Test
+	void whoSellsVotes() {
+		Comuni.Profilo c = Comuni.of("trapani");
+		Corsa k = corsa(c, 1);
+		double before = k.forza(20);
+		k.offerta = 1;
+		assertTrue(k.forza(20) > before, "who reports it is thought better of");
+		k.offerta = 3;
+		assertEquals(before, k.forza(20), 1e-9, "who accepts has gained nothing");
+	}
+
+	@Test
 	void thePlaces() {
 		for (Comuni.Profilo c : Comuni.all()) {
 			List<int[]> at = Allestimenti.luoghi(c);
