@@ -39,7 +39,7 @@ final class WhiteList implements DialogueOptions.Provider {
 		}
 		boolean business = RealEstateService.holdings(p.level().getServer(), p.getUUID()).stream()
 				.anyMatch(e -> RealEstateService.BUSINESS.equals(e.getValue().kind()));
-		if (business) {
+		if (business || FactionsFeature.profile(p).flags().contains("impresa")) { // one opened by oneself (provincia/impresa), too
 			out.add(new DialogueOptions.Option("white_list", Component.translatable("trapani_mafia.white_list.chiedi"), 40));
 		}
 	}

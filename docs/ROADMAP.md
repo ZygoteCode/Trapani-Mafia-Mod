@@ -568,10 +568,12 @@ Il sindaco eletto dai giocatori e dai cittadini, i consigli, le campagne, il vot
 ⏳ L'ufficio con gli arredi e la targa [IT-38]; ruoli diversi, ferie e malattia; le fatture una per una; lo sportello di persona.
 
 **I settori del territorio** [IT-42-47]
-⏳ Il sale come azienda [IT-42]; l'azienda agricola completa con olio, vino e conserve [IT-43]; la pesca e il laboratorio del pesce [IT-44]; il laboratorio del corallo, con l'avvertenza sulle regole [IT-45]; il marmo di Custonaci [IT-46]; il cantiere e il noleggio di barche [IT-47].
+✅ **Sei mestieri** [IT-42, IT-44, IT-45, IT-46, IT-47] (v0.11.0: `Settore`: conserve ovunque; sale, corallo con le carte in regola, pesce sotto sale, marmo e gite in barca nei paesi in cui hanno senso; ognuno con materia, stagione, deperimento e il suo edificio).
+⏳ L'azienda agricola completa, che lega poderi, cantina e bottega [IT-43]; il gozzo costruito con il mastro d'ascia; l'asta del pesce giocata; gli ordini su misura del corallaro.
 
 **Legge, antimafia e città** [IT-48-55]
-⏳ Il racket sulle campagne e la via legale [IT-48]; l'usura e il Fondo di solidarietà [IT-49]; la white list e le gare del Comune [IT-50]; il lavoro dei giocatori nella cooperativa «Terra Ritrovata» [IT-51]; le società tra giocatori [IT-52]; il mercato locale che reagisce ai prezzi del giocatore [IT-53]; il Consorzio agrario e le fiere [IT-54]; le colture e i prezzi di ogni comune della provincia [IT-55].
+✅ **Chi denuncia non è solo** [IT-48, IT-50] (v0.11.0: qualcuno può chiedere soldi a un'impresa che va bene; pagare non è previsto: si denuncia con l'associazione, il Fondo di solidarietà rimborsa i danni e il paese compra di più. Chi è nella white list non viene avvicinato e può partecipare alle gare del Comune, con buste, ribasso anomalo, penali).
+⏳ Il racket sui poderi; l'usura e il mutuo del Fondo [IT-49]; il lavoro dei giocatori nella cooperativa «Terra Ritrovata» [IT-51]; le società tra giocatori [IT-52]; il mercato locale che reagisce ai prezzi del giocatore [IT-53]; il Consorzio agrario e le fiere [IT-54]; le colture e i prezzi di ogni comune della provincia [IT-55].
 
 **Regole**: ogni valore economico e fiscale è in un file di dati con il campo `verificato`; nessun marchio, nessuna persona o azienda reale; il caporalato non è un mestiere; le conserve sono un rito, senza istruzioni; le organizzazioni restano fittizie e mai in un comune vero.
 

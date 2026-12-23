@@ -127,36 +127,12 @@
       "valore": 78,
       "verificato": false
     },
-    "laboratorio_al_giorno": {
-      "valore": 8,
-      "verificato": false
-    },
-    "laboratorio_apertura": {
-      "valore": 350,
-      "verificato": false
-    },
     "pulizia": {
       "valore": 20,
       "verificato": false
     },
     "multa_ispezione": {
       "valore": 150,
-      "verificato": false
-    },
-    "ortaggi_a_persona": {
-      "valore": 90,
-      "verificato": false
-    },
-    "ortaggi_per_barattolo": {
-      "valore": 3,
-      "verificato": false
-    },
-    "ortaggio": {
-      "valore": 0.35,
-      "verificato": false
-    },
-    "barattolo": {
-      "valore": 4.8,
       "verificato": false
     },
     "prestito_base": {
@@ -178,6 +154,388 @@
     "vendite_occasionali": {
       "valore": 2000,
       "verificato": false
+    },
+    "gara_base_euro_a_persona": {
+      "valore": 130,
+      "verificato": false
+    },
+    "gara_giorni": {
+      "valore": 10,
+      "verificato": false
+    },
+    "gara_ribasso_anomalo": {
+      "valore": 25,
+      "verificato": false
+    },
+    "gara_penale_percento": {
+      "valore": 10,
+      "verificato": false
+    },
+    "danno_euro": {
+      "valore": 300,
+      "verificato": false
+    }
+  },
+  "settori": {
+    "conserve": {
+      "comuni": [],
+      "materia": {
+        "valore": 0.35,
+        "verificato": false
+      },
+      "a_persona": {
+        "valore": 90,
+        "verificato": false
+      },
+      "per_pezzo": {
+        "valore": 3,
+        "verificato": false
+      },
+      "prezzo": {
+        "valore": 4.8,
+        "verificato": false
+      },
+      "domanda": {
+        "valore": 1,
+        "verificato": false
+      },
+      "affitto": {
+        "valore": 8,
+        "verificato": false
+      },
+      "apertura": {
+        "valore": 350,
+        "verificato": false
+      },
+      "lotto": {
+        "valore": 300,
+        "verificato": false
+      },
+      "scarto_percento": {
+        "valore": 0,
+        "verificato": false
+      },
+      "stagione": {
+        "valore": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "verificato": false
+      }
+    },
+    "sale": {
+      "comuni": [
+        "trapani",
+        "paceco",
+        "misiliscemi",
+        "marsala"
+      ],
+      "materia": {
+        "valore": 0.2,
+        "verificato": false
+      },
+      "a_persona": {
+        "valore": 180,
+        "verificato": false
+      },
+      "per_pezzo": {
+        "valore": 3,
+        "verificato": false
+      },
+      "prezzo": {
+        "valore": 2.4,
+        "verificato": false
+      },
+      "domanda": {
+        "valore": 2,
+        "verificato": false
+      },
+      "affitto": {
+        "valore": 8,
+        "verificato": false
+      },
+      "apertura": {
+        "valore": 350,
+        "verificato": false
+      },
+      "lotto": {
+        "valore": 600,
+        "verificato": false
+      },
+      "scarto_percento": {
+        "valore": 0,
+        "verificato": false
+      },
+      "stagione": {
+        "valore": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "verificato": false
+      }
+    },
+    "corallo": {
+      "comuni": [
+        "trapani"
+      ],
+      "materia": {
+        "valore": 9,
+        "verificato": false
+      },
+      "a_persona": {
+        "valore": 4,
+        "verificato": false
+      },
+      "per_pezzo": {
+        "valore": 1,
+        "verificato": false
+      },
+      "prezzo": {
+        "valore": 40,
+        "verificato": false
+      },
+      "domanda": {
+        "valore": 0.135,
+        "verificato": false
+      },
+      "affitto": {
+        "valore": 10,
+        "verificato": false
+      },
+      "apertura": {
+        "valore": 600,
+        "verificato": false
+      },
+      "lotto": {
+        "valore": 12,
+        "verificato": false
+      },
+      "scarto_percento": {
+        "valore": 0,
+        "verificato": false
+      },
+      "stagione": {
+        "valore": [
+          0.8,
+          0.8,
+          0.9,
+          1,
+          1.1,
+          1.3,
+          1.5,
+          1.5,
+          1.2,
+          1,
+          0.8,
+          1.1
+        ],
+        "verificato": false
+      }
+    },
+    "pesce": {
+      "comuni": [
+        "mazara_del_vallo",
+        "trapani",
+        "marsala",
+        "castellammare_del_golfo",
+        "favignana"
+      ],
+      "materia": {
+        "valore": 1.6,
+        "verificato": false
+      },
+      "a_persona": {
+        "valore": 60,
+        "verificato": false
+      },
+      "per_pezzo": {
+        "valore": 2,
+        "verificato": false
+      },
+      "prezzo": {
+        "valore": 8,
+        "verificato": false
+      },
+      "domanda": {
+        "valore": 1,
+        "verificato": false
+      },
+      "affitto": {
+        "valore": 12,
+        "verificato": false
+      },
+      "apertura": {
+        "valore": 600,
+        "verificato": false
+      },
+      "lotto": {
+        "valore": 120,
+        "verificato": false
+      },
+      "scarto_percento": {
+        "valore": 15,
+        "verificato": false
+      },
+      "stagione": {
+        "valore": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "verificato": false
+      }
+    },
+    "marmo": {
+      "comuni": [
+        "custonaci",
+        "valderice",
+        "alcamo"
+      ],
+      "materia": {
+        "valore": 22,
+        "verificato": false
+      },
+      "a_persona": {
+        "valore": 3,
+        "verificato": false
+      },
+      "per_pezzo": {
+        "valore": 1,
+        "verificato": false
+      },
+      "prezzo": {
+        "valore": 64,
+        "verificato": false
+      },
+      "domanda": {
+        "valore": 0.105,
+        "verificato": false
+      },
+      "affitto": {
+        "valore": 14,
+        "verificato": false
+      },
+      "apertura": {
+        "valore": 900,
+        "verificato": false
+      },
+      "lotto": {
+        "valore": 9,
+        "verificato": false
+      },
+      "scarto_percento": {
+        "valore": 0,
+        "verificato": false
+      },
+      "stagione": {
+        "valore": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "verificato": false
+      }
+    },
+    "barche": {
+      "comuni": [
+        "trapani",
+        "marsala",
+        "castellammare_del_golfo",
+        "favignana",
+        "san_vito_lo_capo",
+        "pantelleria"
+      ],
+      "materia": {
+        "valore": 12,
+        "verificato": false
+      },
+      "a_persona": {
+        "valore": 3,
+        "verificato": false
+      },
+      "per_pezzo": {
+        "valore": 1,
+        "verificato": false
+      },
+      "prezzo": {
+        "valore": 72,
+        "verificato": false
+      },
+      "domanda": {
+        "valore": 0.1,
+        "verificato": false
+      },
+      "affitto": {
+        "valore": 10,
+        "verificato": false
+      },
+      "apertura": {
+        "valore": 900,
+        "verificato": false
+      },
+      "lotto": {
+        "valore": 9,
+        "verificato": false
+      },
+      "scarto_percento": {
+        "valore": 0,
+        "verificato": false
+      },
+      "stagione": {
+        "valore": [
+          0.1,
+          0.1,
+          0.4,
+          0.9,
+          1.2,
+          1.6,
+          2,
+          2,
+          1.4,
+          0.8,
+          0.2,
+          0.1
+        ],
+        "verificato": false
+      }
     }
   }
 }

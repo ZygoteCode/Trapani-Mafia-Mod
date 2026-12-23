@@ -13,7 +13,7 @@ import java.util.List;
 public final class Impresa {
 	/** The papers, in order; a day each. */
 	public static final String[] PASSI = {"firma", "comunica", "scia", "previdenza"};
-	public static final int ANNO = CityCalendar.CYCLE, DIPENDENTI = 3, MAGAZZINO = 1_200;
+	public static final int ANNO = CityCalendar.CYCLE, DIPENDENTI = 3;
 	/** After how many days in the red there is the warning, the stop, the end; how long before one can begin again. */
 	public static final int DIFFIDA = 3, SOSPESA = 8, FINE = 15, RIPARTE = 7;
 
@@ -31,7 +31,7 @@ public final class Impresa {
 		}
 	}
 
-	public String chi = "", nome = "", forma = "", comune = "";
+	public String chi = "", nome = "", forma = "", comune = "", settore = "conserve";
 	/** How many papers are done; the day the next was handed in, or -1; since when it is open, or -1. */
 	public int passi;
 	public long inCorso = -1, aperta = -1, giorno, annoDal;
@@ -41,10 +41,16 @@ public final class Impresa {
 	/** What it could not pay: wages, taxes, the bank, everything else. In this order they are paid when it ends. */
 	public long[] debiti = new long[4];
 	public int rosso;
-	/** The workshop: vegetables in store, jars on the shelf, how clean it is, how well known what it makes is; how many times an inspector has found it dirty. */
+	/** The workshop: what is to be worked in store, what is ready on the shelf, how clean it is, how well known what it makes is; how many times an inspector has found it dirty. */
 	public boolean laboratorio;
 	public int ortaggi, barattoli, pulizia = 100, fama = 30, richiami, dipendenti;
 	public long prestito, rata;
+	/** The tender it has an offer in, or is working on; null for none. */
+	public Gara gara;
+	/** Somebody has asked for money, since a day, or -1; until when it has the town and the police beside it, for having reported it; what it has lost, that the Fund gives back. */
+	public long richiesta = -1, protetta = -1, danno;
+	/** Entered in the white list of the Prefecture: nobody tries there. */
+	public boolean lista;
 	/** When it was closed, or -1. */
 	public long cessata = -1;
 	/** What has happened and has still to be told, as "key" or "key|number". */
@@ -63,6 +69,10 @@ public final class Impresa {
 
 	public Forma forma() {
 		return Forma.di(forma);
+	}
+
+	public Settore settore() {
+		return Settore.di(settore);
 	}
 
 	public boolean attiva() {
@@ -116,7 +126,7 @@ public final class Impresa {
 		}
 		boolean works = CityCalendar.weekday(day) < 5 && !CityCalendar.holiday(day);
 		boolean begun = laboratorio || ricavi > 0 || scorso > 0; // papers in a drawer cost nothing
-		paga(3, (begun ? forma().alGiorno() : 0) + (studio ? Forma.cents("studio_al_giorno") : 0) + (laboratorio ? Forma.cents("laboratorio_al_giorno") : 0));
+		paga(3, (begun ? forma().alGiorno() : 0) + (studio ? Forma.cents("studio_al_giorno") : 0) + (laboratorio ? settore().affitto() : 0));
 		if (works && dipendenti > 0) {
 			if (!paga(0, paga()) && debiti[0] > 3 * paga()) { // nobody works for nothing
 				dipendenti--;
@@ -124,6 +134,10 @@ public final class Impresa {
 				notizie.add("dimissioni");
 			}
 		}
+		if (gara != null) {
+			lavoraGara(day, works);
+		}
+		legge(day);
 		if (laboratorio && !sospesa()) {
 			produce(day, works);
 		}
@@ -183,14 +197,15 @@ public final class Impresa {
 
 	private void produce(long day, boolean works) {
 		if (works) {
-			int can = Math.min(ortaggi, dipendenti * (int) Forma.numero("ortaggi_a_persona")), each = (int) Forma.numero("ortaggi_per_barattolo");
+			int hands = dipendenti - (gara != null && gara.vinta ? Math.min(dipendenti, Gara.SERVONO) : 0), can = Math.min(ortaggi, hands * settore().aPersona()), each = settore().perPezzo();
 			barattoli += can / each;
 			ortaggi -= can / each * each;
 			pulizia = Math.max(0, pulizia - (can > 0 ? 7 : 1));
 		}
+		ortaggi -= ortaggi * settore().scarto() / 100;
 		int sold = Math.min(barattoli, domanda(day));
 		barattoli -= sold;
-		incassa(sold * Forma.cents("barattolo"));
+		incassa(sold * settore().prezzo());
 		if (works && tiro(day, 5) < 11) { // somebody of the health office at the door
 			if (pulizia >= 70) {
 				fama = Math.min(100, fama + 8);
@@ -205,14 +220,77 @@ public final class Impresa {
 				fama = Math.max(0, fama - 12);
 				notizie.add("ispezione_multa");
 			}
-		} else if (sold > 20 && pulizia > 50 && tiro(day, 6) < 35) {
+		} else if (sold > 0 && pulizia > 50 && tiro(day, 6) < 35) {
 			fama = Math.min(100, fama + 1);
 		}
 	}
 
-	/** How many jars are asked for on a day: more by who is known, more before the feasts. */
+	/** The envelopes are opened; then the days of work, each paid when there are hands enough, or a penalty. */
+	private void lavoraGara(long day, boolean works) {
+		if (!gara.vinta) {
+			if (day - gara.giorno >= Gara.BUSTE) {
+				String how = gara.esito(comune, fama);
+				notizie.add("gara_" + how);
+				if (!how.equals("vinta")) {
+					gara = null;
+				}
+			}
+			return;
+		}
+		if (!works) {
+			return;
+		}
+		if (dipendenti >= Gara.SERVONO && !sospesa()) {
+			incassa(gara.alGiorno());
+		} else {
+			gara.mancati++;
+			paga(3, Math.round(gara.alGiorno() * Forma.numero("gara_penale_percento") / 100));
+		}
+		if (--gara.restano <= 0) {
+			fama = Math.clamp(fama + (gara.mancati == 0 ? 10 : -4 * gara.mancati), 0, 100);
+			notizie.add(gara.mancati == 0 ? "gara_finita" : "gara_male");
+			gara = null;
+		}
+	}
+
+	/** How long one has to report it before something happens, how long the protection lasts. */
+	static final int ASPETTANO = 4, PROTEZIONE = 2 * ANNO;
+
+	/** Somebody asks for money of who does well (phase 25 [IT-48]). There is nothing to pay here: one reports it, or something breaks in the night, and then one can still report it. */
+	private void legge(long day) {
+		if (richiesta < 0) {
+			if (laboratorio && !lista && day >= protetta && fama >= 35 && tiro(day, 9) < 3) {
+				richiesta = day;
+				notizie.add("richiesta");
+			}
+			return;
+		}
+		if (danno == 0 && day - richiesta >= ASPETTANO) {
+			int lost = barattoli / 3;
+			barattoli -= lost;
+			danno = Forma.cents("danno_euro") + lost * settore().prezzo();
+			paga(3, Forma.cents("danno_euro"));
+			notizie.add("danno");
+		}
+	}
+
+	/** Reports it: the association goes along, the Fund gives back what has been lost, and one is no longer alone. @return what comes back, in cents; -1 when there is nothing to report */
+	public long denuncia(long day) {
+		if (richiesta < 0) {
+			return -1;
+		}
+		long back = danno;
+		cassa += back; // it is not income: it gives back what was there
+		danno = 0;
+		richiesta = -1;
+		protetta = day + PROTEZIONE;
+		fama = Math.min(100, fama + 12);
+		return back;
+	}
+
+	/** How many pieces are asked for on a day: more by who is known, more before the feasts. */
 	int domanda(long day) {
-		return (int) Math.round((24 + fama * 0.8) * (0.8 + tiro(day, 7) / 250.0) * (CityCalendar.weekday(day) >= 5 ? 1.25 : 1));
+		return (int) Math.round((24 + fama * 0.8) * settore().domanda(it.trapanimafia.core.provincia.Tempo.mese(day)) * (0.8 + tiro(day, 7) / 250.0) * (CityCalendar.weekday(day) >= 5 ? 1.25 : 1));
 	}
 
 	/** Money from outside: into the till and into the books. */
@@ -289,7 +367,7 @@ public final class Impresa {
 			debiti[1] += s.importo;
 		}
 		scadenze.clear();
-		cassa += barattoli * Forma.cents("barattolo") / 2;
+		cassa += barattoli * settore().prezzo() / 2;
 		barattoli = ortaggi = dipendenti = 0;
 		laboratorio = false;
 		for (int k = 0; k < debiti.length; k++) {
@@ -308,7 +386,7 @@ public final class Impresa {
 
 	/** Closes it with the books in order. @return what is left in the till, or -1 while something is owed */
 	public long chiude(long day) {
-		if (debito() > 0 || prestito > 0 || !scadenze.isEmpty() || dipendenti > 0) {
+		if (debito() > 0 || prestito > 0 || gara != null && gara.vinta || !scadenze.isEmpty() || dipendenti > 0) {
 			return -1;
 		}
 		long due = aperta < 0 ? 0 : tasse(ordinario || forma() != Forma.INDIVIDUALE, ricavi, costi, anni(day));

@@ -21,7 +21,12 @@ from gen_paese import BOLD, SIDES, middle
 from gen_rifatti import shade, smooth
 
 T = "dispensa"
-draft.SIZES.update({T: 64, "laboratorio_conserve": 64})
+# each trade: its sign, the colours of the sign, of the wall and of the tiles
+TRADES = {
+    "conserve": ("CONSERVE", "#B3271E", "#EFEBE0", "#9FC3C9"), "sale": ("SALE", "#2F6E9E", "#F4F3EE", "#C8D8DC"), "corallo": ("CORALLI", "#A8322E", "#EBD9C4", "#B98A6A"),
+    "pesce": ("PESCE AZZURRO", "#1F4E78", "#E6EEF0", "#6FA3BC"), "marmo": ("MARMI", "#6E6250", "#DDD6C6", "#B7AE9C"), "barche": ("GITE IN BARCA", "#1E7A74", "#F0EBDC", "#5FA9A2"),
+}
+draft.SIZES.update({T: 64, **{"laboratorio_" + k: 64 for k in TRADES}})
 
 
 def texture():
@@ -118,9 +123,9 @@ def box():
     p.write()
 
 
-def workshop():
-    """A small workshop: washable walls, a steel door, the window full of jars, the hood of the pots on the roof."""
-    c = "laboratorio_conserve"
+def workshop(trade):
+    """A small workshop: washable walls, a steel door, the window with what is made there, the hood on the roof; something of the trade beside the door."""
+    c = "laboratorio_" + trade
     p = Piece(c, c, T)
     white, steel, glass, sign, tile, roof = R(c, 0, 0, 32, 32), R(c, 32, 0, 48, 16), R(c, 0, 32, 32, 48), R(c, 0, 48, 64, 64), R(c, 48, 0, 64, 16), R(c, 32, 16, 64, 32)
     p.box("muri", (1, 0, 2), (47, 42, 31), white, SIDES)
@@ -134,29 +139,73 @@ def workshop():
     p.box("insegna", (3, 33, 0.8), (45, 41, 1.9), sign, SIDES + " up down", {"north": sign})
     p.box("camino", (34, 44.4, 14), (41, 47.6, 21), steel, SIDES + " up")
     p.box("gradino", (3, 0, 0), (17, 1.4, 1.2), roof, ALL)
+    goods = R(c, 0, 32, 32, 48)
+    if trade == "sale":
+        for k, x in enumerate((21, 28, 35)):
+            p.box("sacco_%d" % k, (x, 44.4, 6), (x + 6, 47.8, 12), white, SIDES + " up", turn=("y", k * 8 - 8, (x + 3, 44, 9)))
+    elif trade == "marmo":
+        for k in range(3):
+            p.box("lastra_%d" % k, (32 + k * 3.2, 0, 0.1), (34.4 + k * 3.2, 10 - k, 1.6), tile, ALL)
+    elif trade == "barche":
+        p.box("remo_a", (45, 0, 0.3), (46, 32, 1.2), roof, ALL, turn=("z", 6, (45.5, 0, 1)))
+        p.box("salvagente", (30, 1, 0.4), (38, 9, 1.6), sign, ALL)
+        p.box("salvagente_buco", (32.4, 3.4, 0.3), (35.6, 6.6, 1.7), white, ALL)
+    elif trade == "pesce":
+        for k, x in enumerate((21, 30)):
+            p.box("cassetta_%d" % k, (x, 0, 0), (x + 8, 4, 1.6), white, ALL)
+            p.box("pesci_%d" % k, (x + 0.5, 4, 0.2), (x + 7.5, 4.8, 1.5), goods, SIDES + " up")
+    elif trade == "corallo":
+        p.box("tenda", (19, 30, 0), (45, 31, 1.8), sign, ALL, turn=("x", -12, (32, 31, 1.8)))
     p.write()
 
 
-def workshop_sheet():
-    c = "laboratorio_conserve"
-    s = Sheet(64, 64, 9002)
-    smooth(s, 0, 0, 32, 32, "#EFEBE0", 1.02, 0.94)
+def goods(trade, x, y, rng):
+    """What is behind the glass, a pixel of a sheet of 32 by 16; on shelves for some, one large thing for others."""
+    shelf, glass = "#D8DDDF", "#5C6E74"
+    if trade in ("conserve", "pesce", "sale"):
+        if y % 5 == 0:
+            return hexc(shelf)
+        jar = x % 4 < 3 and y < 15
+        row, col = y // 5, x // 4
+        palette = {"conserve": ("#C8301E", "#7A1C14", "#D2B24A", "#6A3E78", "#5E8E3C"), "pesce": ("#8FA6B4", "#C9A24A", "#6E8898", "#B8683C"), "sale": ("#F4F3EE", "#DCE6EA", "#F0E3D8", "#E8EEF0")}[trade]
+        lid = {"conserve": "#F4EFE2", "pesce": "#D9B23A", "sale": "#2F6E9E"}[trade]
+        return shade(hexc(lid if y % 5 == 1 else palette[(row * 3 + col) % len(palette)]), 1.15 if x % 4 == 0 else 0.95) if jar else hexc(glass)
+    if trade == "corallo":  # necklaces on dark velvet
+        velvet = shade(hexc("#26303C"), 0.94 + rng.random() * 0.12)
+        k, i = x // 8, x % 8 - 3.5
+        curve = 3 + (12.2 - i * i) * 0.62
+        return hexc("#D8432E") if abs(y - curve) < 0.8 or (k % 2 and abs(i) < 1 and 11 <= y <= 13) else hexc("#E9C15A") if y == 14 and k % 2 == 0 and abs(i) < 1 else velvet
+    if trade == "marmo":  # samples of stone, each with its veins
+        k = x // 8
+        base = ("#E6D9BE", "#D9C39A", "#EDE7DA", "#C9B79A")[k]
+        return hexc("#4A4036") if x % 8 == 7 or y in (0, 15) else shade(hexc(base), 0.8 if (x * 3 + y * 2 + k * 5) % 13 == 0 else 0.96 + rng.random() * 0.08)
+    sea = y > 9  # the poster of a boat
+    if 14 <= x <= 15 and 1 <= y <= 8 or (x > 15 and y <= 8 and x - 15 < y):
+        return hexc("#F4EFE2" if x > 15 else "#7C5232")
+    if 8 <= y <= 10 and 8 + (y - 8) <= x <= 24 - (y - 8):
+        return hexc("#C43A2E" if y == 8 else "#F4EFE2")
+    return shade(hexc("#2E8AA6" if sea else "#A9D6E4"), 1.12 if sea and (x + y * 3) % 7 == 0 else 1.0)
+
+
+def workshop_sheet(trade):
+    c = "laboratorio_" + trade
+    words, colour, wall, tiles = TRADES[trade]
+    s = Sheet(64, 64, 9002 + list(TRADES).index(trade))
+    rng = random.Random(9002)
+    smooth(s, 0, 0, 32, 32, wall, 1.02, 0.94)
     smooth(s, 32, 0, 48, 16, "#B9C0C6", 1.08, 0.86)
     for y in range(16):
         for x in range(16):
-            s.px(48 + x, y, shade(hexc("#9FC3C9" if x % 4 and y % 4 else "#E6EDEC"), 1.0))
+            s.px(48 + x, y, shade(hexc(tiles if x % 4 and y % 4 else "#E6EDEC"), 1.0))
     smooth(s, 32, 16, 64, 32, "#A7A29A", 1.05, 0.9)
-    for y in range(16):  # three shelves of jars behind the glass
+    for y in range(16):
         for x in range(32):
-            row, col = y // 5, x // 4
-            jar = x % 4 < 3 and 1 <= y % 5 <= 4 and y < 15
-            colour = ("#C8301E", "#7A1C14", "#D2B24A", "#6A3E78", "#5E8E3C")[(row * 3 + col) % 5]
-            s.px(x, 32 + y, shade(hexc("#F4EFE2" if y % 5 == 1 else colour), 1.15 if x % 4 == 0 else 0.95) if jar else hexc("#5C6E74") if y % 5 else hexc("#D8DDDF"))
-    smooth(s, 32, 32, 64, 48, "#EFEBE0", 1.0, 0.95)
-    text = Image.new("RGB", (512, 128), "#B3271E")
+            s.px(x, 32 + y, goods(trade, x, y, rng))
+    smooth(s, 32, 32, 64, 48, wall, 1.0, 0.95)
+    text = Image.new("RGB", (512, 128), colour)
     d = ImageDraw.Draw(text)
     d.rectangle((6, 6, 505, 121), outline="#F4EFE2", width=6)
-    middle(d, (0, 10, 512, 118), "CONSERVE", BOLD, 84, "#F4EFE2")
+    middle(d, (0, 10, 512, 118), words, BOLD, 84 if len(words) < 9 else 58, "#F4EFE2")
     small = text.resize((64, 16), Image.LANCZOS)
     for y in range(16):
         for x in range(64):
@@ -173,6 +222,7 @@ if __name__ == "__main__":
     board("scannaturu_scuro", r(32, 32, 64, 48))
     rack()
     box()
-    workshop_sheet()
-    workshop()
+    for trade in TRADES:
+        workshop_sheet(trade)
+        workshop(trade)
     print("drafts in", draft.OUT, len(os.listdir(draft.OUT)))

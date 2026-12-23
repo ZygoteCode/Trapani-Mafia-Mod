@@ -20,30 +20,34 @@ class ImpresaTest {
 		return i;
 	}
 
-	/** Two years of a workshop, by shape and by how many work there: nobody idle gets rich, who works with care lives by it. */
+	/** Two years of every trade, by shape and by how many work there: nobody idle gets rich, who works with care lives by it, and no trade is worth ten times another. */
 	@Test
 	void whoWorksAndWhoDoesNot() {
-		for (Forma f : Forma.values()) {
+		for (Settore trade : Settore.values()) {
 			for (int hands = 0; hands <= Impresa.DIPENDENTI; hands++) {
 				double left = 0;
-				int closed = 0, runs = 60;
+				int closed = 0, runs = 48;
 				for (int who = 0; who < runs; who++) {
-					Impresa i = aperta(f, 28, who);
-					long own = 200_000;
+					Forma f = Forma.values()[who % 4];
+					Impresa i = aperta(f, 28 + who % 28, who);
+					long own = 250_000;
 					i.cassa += own;
+					i.settore = trade.id();
 					i.laboratorio = true;
 					i.dipendenti = hands;
 					i.studio = true;
-					long end = i.giorno + 2 * Impresa.ANNO;
+					long end = i.giorno + 2 * Impresa.ANNO, lot = trade.lotto() * trade.materia();
 					for (long d = i.giorno + 1; d <= end; d++) {
-						if (i.attiva() && hands > 0 && i.ortaggi < 300 && i.cassa > 300 * Forma.cents("ortaggio")) {
-							long cost = 300 * Forma.cents("ortaggio");
-							i.cassa -= cost;
-							i.costi += cost;
-							i.ortaggi += 300;
+						if (i.attiva() && hands > 0 && i.ortaggi < trade.aPersona() * hands && i.barattoli < 3 * trade.lotto() / trade.perPezzo() && i.cassa > lot) {
+							i.cassa -= lot;
+							i.costi += lot;
+							i.ortaggi += trade.lotto();
 						}
 						if (i.pulizia < 60) {
 							i.pulizia = 100;
+						}
+						if (i.richiesta >= 0) {
+							i.denuncia(d);
 						}
 						i.fino(d);
 						assertTrue(i.cassa >= 0 && i.ortaggi >= 0 && i.barattoli >= 0);
@@ -51,14 +55,90 @@ class ImpresaTest {
 					closed += i.attiva() ? 0 : 1;
 					left += (i.cassa - own - f.capitale()) / 100.0 / runs;
 				}
-				System.out.printf("  %s con %d: %.0f euro in due anni, %d chiuse su %d%n", f.id(), hands, left, closed, runs);
+				System.out.printf("  %s con %d: %.0f euro in due anni, %d chiuse su %d%n", trade.id(), hands, left, closed, runs);
 				if (hands >= 2) {
-					assertTrue(left > 0 && closed <= runs / 10, f + " " + hands);
+					assertTrue(left > 300 && left < 6_000 && closed <= runs / 10, trade + " " + hands + ": " + left);
 				} else if (hands == 0) {
 					assertTrue(left < 0);
 				}
 			}
 		}
+	}
+
+	@Test
+	void theTenders() {
+		int won = 0, lost = 0, strange = 0;
+		for (int who = 0; who < 300; who++) {
+			long day = 28 + who;
+			Gara g = Gara.aperta("marsala", day);
+			if (g == null) {
+				continue;
+			}
+			Impresa i = aperta(Forma.SRL, day - 5, who);
+			i.dipendenti = 2;
+			i.cassa = 1_000_000;
+			int off = who % 4 == 0 ? 5 : who % 4 == 1 ? 12 : who % 4 == 2 ? 20 : 35;
+			i.gara = g.offre(off, i.giorno);
+			assertEquals(off, i.gara.ribasso());
+			long offer = i.gara.offerta;
+			i.fino(i.giorno + Gara.BUSTE);
+			if (i.notizie.contains("gara_vinta")) {
+				won++;
+				long in = i.ricavi;
+				i.fino(i.giorno + 18);
+				assertTrue(i.gara == null && i.notizie.contains("gara_finita"));
+				assertEquals(offer, i.ricavi - in, 20);
+			} else if (i.notizie.contains("gara_anomala")) {
+				strange++;
+				assertTrue(off > 25);
+			} else {
+				lost++;
+			}
+		}
+		System.out.printf("  gare: %d vinte, %d perse, %d anomale%n", won, lost, strange);
+		assertTrue(won > 20 && lost > 20 && strange > 20);
+	}
+
+	/** Who reports it gets back what was broken, and is left alone; who waits pays for it; who is in the white list is never asked. */
+	@Test
+	void nobodyPays() {
+		int asked = 0;
+		for (int who = 0; who < 60; who++) {
+			Impresa i = aperta(Forma.SRL, 28, who), listed = aperta(Forma.SRL, 28, who);
+			for (Impresa one : new Impresa[] {i, listed}) {
+				one.cassa = 3_000_000;
+				one.laboratorio = true;
+				one.fama = 60;
+				one.barattoli = 9_000;
+			}
+			listed.lista = true;
+			for (int d = 0; d < 56; d++) {
+				i.fino(i.giorno + 1);
+				listed.fino(listed.giorno + 1);
+				if (i.danno > 0) {
+					asked++;
+					long till = i.cassa, back = i.denuncia(i.giorno);
+					assertTrue(back >= Forma.cents("danno_euro") && i.cassa == till + back);
+					assertEquals(-1, i.denuncia(i.giorno));
+					long day = i.giorno;
+					i.fino(day + 20);
+					assertTrue(i.richiesta < 0, "nobody comes back while it is protected");
+					break;
+				}
+			}
+			assertTrue(listed.richiesta < 0 && !listed.notizie.contains("richiesta"));
+		}
+		assertTrue(asked > 20 && asked < 60, asked + " of 60");
+	}
+
+	@Test
+	void everyTownHasATrade() {
+		var towns = it.trapanimafia.core.provincia.Comuni.IDS;
+		assertTrue(towns.stream().allMatch(t -> Settore.del(t).contains(Settore.CONSERVE)));
+		for (Settore s : Settore.values()) {
+			assertTrue(towns.stream().anyMatch(t -> Settore.del(t).contains(s)), s.id());
+		}
+		assertFalse(Settore.del("salemi").contains(Settore.PESCE));
 	}
 
 	@Test
@@ -147,10 +227,48 @@ class ImpresaTest {
 				}
 			}
 		}
-		for (String one : new String[] {"passo", "aperta", "dimissioni", "ispezione_bene", "ispezione_cosi", "ispezione_richiamo", "ispezione_multa", "diffida", "sospesa", "liquidata", "errore", "anno", "ordinario", "richiamo"}) {
+		for (String one : new String[] {"passo", "aperta", "dimissioni", "ispezione_bene", "ispezione_cosi", "ispezione_richiamo", "ispezione_multa", "diffida", "sospesa", "liquidata", "errore", "anno", "ordinario", "richiamo", "gara_vinta", "gara_persa", "gara_anomala", "gara_finita", "gara_male", "richiesta", "danno"}) {
 			it.trapanimafia.realestate.compra.PagineScritte.testo(PaginaImpresa.t("sms." + one, "x"));
 		}
 		it.trapanimafia.realestate.compra.PagineScritte.scrive("impresa", out);
+	}
+
+	@Test
+	void everyTradeHasItsWords() throws java.io.IOException {
+		java.util.Map<String, it.trapanimafia.realestate.compra.Pagina> out = new java.util.LinkedHashMap<>();
+		for (Settore trade : Settore.values()) {
+			String town = it.trapanimafia.core.provincia.Comuni.IDS.stream().filter(c -> Settore.del(c).contains(trade)).findFirst().orElseThrow();
+			Impresa i = aperta(Forma.SRL, 28, 7);
+			i.comune = town;
+			i.cassa = 900_000;
+			var empty = legge(PaginaImpresa.di(i, 0, 0, i.giorno));
+			i.settore = trade.id();
+			i.laboratorio = true;
+			i.dipendenti = 2;
+			i.barattoli = 12;
+			i.ortaggi = trade.lotto();
+			for (int k = 0; k < 28; k++) {
+				long day = 56 + k;
+				i.lista = k % 2 == 0;
+				i.richiesta = k % 5 == 0 ? day : -1;
+				i.danno = k % 10 == 0 ? 40_000 : 0;
+				i.protetta = k % 7 == 1 ? day + 9 : -1;
+				Gara g = Gara.aperta(town, day);
+				i.gara = g == null || k % 3 == 0 ? null : g.offre(12, day);
+				if (i.gara != null && k % 3 == 1) {
+					i.gara.vinta = true;
+					i.gara.restano = k % 9 + 1;
+				}
+				legge(PaginaImpresa.di(i, 0, 0, day));
+				if (trade == Settore.PESCE && k == 0) {
+					out.put("impresa_pesce", PaginaImpresa.di(i, 0, 0, day));
+				}
+			}
+			if (trade == Settore.CORALLO) {
+				out.put("impresa_settori", empty);
+			}
+		}
+		it.trapanimafia.realestate.compra.PagineScritte.scrive("settori", out);
 	}
 
 	private static it.trapanimafia.realestate.compra.Pagina legge(it.trapanimafia.realestate.compra.Pagina page) {
@@ -187,8 +305,17 @@ class ImpresaTest {
 			}
 			towns++;
 			it.trapanimafia.world.CityRepository.at(plots.getFirst()[0], plots.getFirst()[1]);
-			var lab = Laboratorio.di(c.id());
-			placed += lab.others().size() > 5 ? 1 : 0;
+			int[] at = plots.getFirst();
+			var spots = Laboratorio.posti(c.id());
+			placed += spots.size() >= Settore.del(c.id()).size() ? 1 : 0;
+			for (int k = 0; k < spots.size(); k++) {
+				int[] p = spots.get(k);
+				assertTrue(Math.hypot(p[0] - at[0], p[2] - at[1]) < 75);
+				for (int j = 0; j < k; j++) {
+					int[] q = spots.get(j);
+					assertTrue(Math.max(Math.abs(p[0] - q[0]), Math.abs(p[2] - q[2])) >= 5, c.id());
+				}
+			}
 			for (int[] plot : plots) {
 				assertFalse(Laboratorio.libero(c.id(), plot[0] + 4, plot[1] + 4), c.id());
 				assertFalse(Laboratorio.libero(c.id(), plot[0], plot[1]), c.id());

@@ -1,0 +1,35 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/dispensa/laboratorio_sale.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/laboratorio_sale",
+    "particle": "trapani_mafia:block/arredi/laboratorio_sale"
+  },
+  "elements": [
+    {
+      "name": "vetrina",
+      "from": [
+        -12.0,
+        -3.0,
+        1.3
+      ],
+      "to": [
+        12.0,
+        14.0,
+        1.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            8,
+            12
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

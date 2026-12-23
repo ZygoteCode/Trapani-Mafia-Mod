@@ -15,31 +15,53 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
-/** Where the workshop of the preserves of a town stands (phase 25 [IT-27]). Pure but for the map. */
+/** Where the workshops of a town stand (phase 25 [IT-27, IT-42 to IT-47]). Pure but for the map. */
 public final class Laboratorio {
 	private Laboratorio() {
 	}
 
-	static String nome(String town) {
-		return SetUps.FAR + "laboratorio/" + town;
+	static String nome(String town, Settore trade) {
+		return SetUps.FAR + "laboratorio/" + town + "/" + trade.id();
 	}
 
-	/** It stands beside the garden plots of the town, at the first place with room. */
-	public static SetUps.SetUp di(String town) {
+	/** The places round the gardens where a workshop can stand, level and free, the nearest first; each with its front open: none stands before or behind another. */
+	static List<int[]> posti(String town) {
 		int[] at = Lotti.di(Comuni.of(town)).getFirst();
-		List<Supplier<Map<BlockPos, BlockState>>> places = new ArrayList<>();
+		List<int[]> out = new ArrayList<>();
 		for (int r = 11; r <= 60; r += 2) {
-			for (int k = 0; k < 16; k++) {
-				int x = at[0] + 4 + (int) Math.round(r * Math.cos(k * Math.PI / 8)), z = at[1] + 4 + (int) Math.round(r * Math.sin(k * Math.PI / 8)), y = CityTerrain.groundY(x, z);
-				if (libero(town, x, z) && CityTerrain.groundY(x + 2, z) == y && CityTerrain.groundY(x, z + 2) == y && CityTerrain.groundY(x - 2, z - 2) == y && CityTerrain.groundY(x + 2, z + 2) == y) {
-					places.add(() -> new Pieces().add("laboratorio_conserve", x, y + 1, z, verso(town, x, z)).blocks());
+			for (int k = 0; k < 24; k++) {
+				int x = at[0] + 4 + (int) Math.round(r * Math.cos(k * Math.PI / 12)), z = at[1] + 4 + (int) Math.round(r * Math.sin(k * Math.PI / 12)), y = CityTerrain.groundY(x, z);
+				if (libero(town, x, z) && CityTerrain.groundY(x + 2, z) == y && CityTerrain.groundY(x, z + 2) == y && CityTerrain.groundY(x - 2, z - 2) == y && CityTerrain.groundY(x + 2, z + 2) == y && out.stream().allMatch(o -> accanto(town, o, x, z))) {
+					out.add(new int[] {x, y + 1, z});
 				}
+			}
+		}
+		return out;
+	}
+
+	/** Whether two places can both be taken: apart, and when they look the same way also side by side. */
+	private static boolean accanto(String town, int[] o, int x, int z) {
+		int dx = Math.abs(o[0] - x), dz = Math.abs(o[2] - z), way = verso(town, x, z);
+		return Math.max(dx, dz) >= 5 && (way != verso(town, o[0], o[2]) || (way % 2 == 0 ? dx : dz) >= 4);
+	}
+
+	/** The workshop of a trade: each trade of the town has a place of its own; when a tree is there, one of those nobody has. */
+	public static SetUps.SetUp di(String town, Settore trade) {
+		int[] at = Lotti.di(Comuni.of(town)).getFirst();
+		List<int[]> all = posti(town);
+		List<Settore> trades = Settore.del(town);
+		int mine = trades.indexOf(trade);
+		List<Supplier<Map<BlockPos, BlockState>>> places = new ArrayList<>();
+		for (int k = 0; k < all.size(); k++) {
+			if (k == mine || k >= trades.size() && (k - trades.size()) % trades.size() == mine) {
+				int[] p = all.get(k);
+				places.add(() -> new Pieces().add("laboratorio_" + trade.id(), p[0], p[1], p[2], verso(town, p[0], p[2])).blocks());
 			}
 		}
 		if (places.isEmpty()) {
 			places.add(Map::of);
 		}
-		return new SetUps.SetUp(nome(town), at[0], at[1], 0, 24, places.getFirst(), List.copyOf(places.subList(1, places.size())));
+		return new SetUps.SetUp(nome(town, trade), at[0], at[1], 0, 24, places.getFirst(), List.copyOf(places.subList(1, places.size())));
 	}
 
 	/** Its door looks at the gardens, where there is room: 0 north, 1 east, 2 south, 3 west. */

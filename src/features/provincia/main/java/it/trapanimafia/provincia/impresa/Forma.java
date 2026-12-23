@@ -16,7 +16,8 @@ import java.util.Locale;
 public enum Forma {
 	INDIVIDUALE, SRLS, SRL, COOPERATIVA;
 
-	private static final class Dati {
+	/** The file with all the numbers, read once. */
+	static final class Dati {
 		static final JsonObject TUTTI;
 
 		static {

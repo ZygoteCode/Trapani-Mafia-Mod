@@ -8,6 +8,8 @@ import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.economy.EconomyService;
 import it.trapanimafia.economy.Money;
+import it.trapanimafia.factions.FactionsFeature;
+import it.trapanimafia.factions.Profile;
 import it.trapanimafia.phone.PhoneService;
 import it.trapanimafia.provincia.orto.Lotti;
 import it.trapanimafia.provincia.orto.Ortaggio;
@@ -60,7 +62,7 @@ public final class Imprese {
 		SetUps.register(Imprese::intorno);
 		Programme.register(Imprese::duty);
 		Paesani.register(Imprese::duty);
-		Usi.on(Imprese::porta, "laboratorio_conserve");
+		Usi.on(Imprese::porta, "laboratorio_*");
 		Pagine.register("impresa", new Pagine.Libro() {
 			@Override
 			public Pagina pagina(ServerPlayer p, String about) {
@@ -151,13 +153,21 @@ public final class Imprese {
 			}
 			looks |= lab != i.laboratorio;
 			ServerPlayer p = server.getPlayerList().getPlayer(UUID.fromString(i.chi));
+			if (p != null) {
+				boolean listed = FactionsFeature.profile(p).flags().contains("white_list") && FactionsFeature.profile(p).faction().isEmpty();
+				changed |= listed != i.lista;
+				i.lista = listed;
+				if (i.attiva() && !FactionsFeature.profile(p).flags().contains("impresa")) { // the Prefecture can hear of it (civic/WhiteList)
+					FactionsFeature.setProfile(p, FactionsFeature.profile(p).withFlag("impresa"));
+				}
+			}
 			if (p == null || i.notizie.isEmpty()) {
 				continue;
 			}
 			// who has been away hears the last things, not a month of them
 			for (String one : i.notizie.subList(Math.max(0, i.notizie.size() - 5), i.notizie.size())) {
 				String[] w = one.split("\\|");
-				PhoneService.notify(p, Component.translatable(K + "mittente." + (w[0].startsWith("ispezione") ? "asp" : w[0].equals("aperta") || w[0].equals("passo") ? "sportello" : "studio")), "impresa",
+				PhoneService.notify(p, Component.translatable(K + "mittente." + (w[0].startsWith("ispezione") ? "asp" : w[0].startsWith("gara") ? "gare" : w[0].equals("richiesta") || w[0].equals("danno") ? "associazione" : w[0].equals("aperta") || w[0].equals("passo") ? "sportello" : "studio")), "impresa",
 						Component.translatable(K + "sms." + w[0], w.length > 1 ? Money.format(Long.parseLong(w[1])) : i.nome));
 			}
 			i.notizie.clear();
@@ -219,7 +229,7 @@ public final class Imprese {
 			Forma f = w.length > 1 ? Forma.di(w[1]) : null;
 			if (f != null && (i == null || i.cessata >= 0 && day >= i.cessata + Impresa.RIPARTE) && paga(p, f.capitale() + f.apertura(), null)) {
 				Comuni.Profilo c = Comuni.at(p.getX(), p.getZ());
-				IMPRESE.put(chi(p), Impresa.nuova(chi(p), "Conserve " + p.getGameProfile().name(), f, c == null || Lotti.di(c).isEmpty() ? "trapani" : c.id(), day));
+				IMPRESE.put(chi(p), Impresa.nuova(chi(p), "Ditta " + p.getGameProfile().name(), f, c == null || Lotti.di(c).isEmpty() ? "trapani" : c.id(), day));
 				salva(server);
 			}
 			return;
@@ -248,7 +258,9 @@ public final class Imprese {
 				}
 			}
 			case "laboratorio" -> {
-				if (!i.laboratorio && dallaCassa(p, i, Forma.cents("laboratorio_apertura"))) {
+				Settore s = w.length > 1 ? Settore.di(w[1]) : null;
+				if (s != null && !i.laboratorio && Settore.del(i.comune).contains(s) && dallaCassa(p, i, s.apertura())) {
+					i.settore = s.id();
 					i.laboratorio = true;
 					i.pulizia = 100;
 					SetUps.again();
@@ -261,8 +273,8 @@ public final class Imprese {
 			}
 			case "porta" -> porta(p, i);
 			case "compra" -> {
-				if (i.laboratorio && i.ortaggi + PaginaImpresa.COMPRA <= Impresa.MAGAZZINO && dallaCassa(p, i, PaginaImpresa.COMPRA * Forma.cents("ortaggio"))) {
-					i.ortaggi += PaginaImpresa.COMPRA;
+				if (i.laboratorio && i.ortaggi + i.settore().lotto() <= i.settore().magazzino() && dallaCassa(p, i, i.settore().lotto() * i.settore().materia())) {
+					i.ortaggi += i.settore().lotto();
 				}
 			}
 			case "assumi" -> {
@@ -273,6 +285,19 @@ public final class Imprese {
 			case "preavviso" -> { // a week of notice, paid
 				if (i.dipendenti > 0 && dallaCassa(p, i, 5 * Forma.cents("giornata"))) {
 					i.dipendenti--;
+				}
+			}
+			case "gara" -> {
+				Gara g = i.gara == null && i.lista && w.length > 1 && w[1].matches("[0-9]{1,2}") ? Gara.aperta(i.comune, day) : null;
+				if (g != null) {
+					i.gara = g.offre(Integer.parseInt(w[1]), day);
+				}
+			}
+			case "denuncia" -> {
+				long back = i.denuncia(day);
+				if (back >= 0) {
+					p.sendSystemMessage(Component.translatable(K + (back > 0 ? "msg.denuncia_fondo" : "msg.denuncia"), Money.format(back)).withStyle(ChatFormatting.GREEN));
+					FactionsFeature.setProfile(p, FactionsFeature.profile(p).withReputation(Profile.CITY, 4));
 				}
 			}
 			case "studio" -> i.studio = !i.studio;
@@ -297,7 +322,7 @@ public final class Imprese {
 	}
 
 	private static void porta(ServerPlayer p, Impresa i) {
-		int room = i.laboratorio ? Impresa.MAGAZZINO - i.ortaggi : 0;
+		int room = i.laboratorio && i.settore() == Settore.CONSERVE ? i.settore().magazzino() - i.ortaggi : 0;
 		for (Ortaggio o : Ortaggio.tutti()) {
 			Item item = cosa(o);
 			int n = Math.min(room, p.getInventory().countItem(item));
@@ -324,10 +349,11 @@ public final class Imprese {
 
 	private static List<SetUps.SetUp> intorno(long day, int x0, int z0, int side) {
 		List<SetUps.SetUp> out = new ArrayList<>();
-		for (String town : IMPRESE.values().stream().filter(i -> i.attiva() && i.laboratorio).map(i -> i.comune).distinct().toList()) {
+		for (String one : IMPRESE.values().stream().filter(i -> i.attiva() && i.laboratorio).map(i -> i.comune + "/" + i.settore).distinct().toList()) {
+			String town = one.substring(0, one.indexOf('/'));
 			int[] at = Lotti.di(Comuni.of(town)).getFirst();
 			if (at[0] >= x0 && at[0] < x0 + side && at[1] >= z0 && at[1] < z0 + side) {
-				out.add(Laboratorio.di(town));
+				out.add(Laboratorio.di(town, Settore.di(one.substring(town.length() + 1))));
 			}
 		}
 		return out;
@@ -340,7 +366,7 @@ public final class Imprese {
 		}
 		for (Impresa i : IMPRESE.values()) {
 			if (i.attiva() && i.laboratorio && i.dipendenti > 0 && !i.sospesa()) {
-				BlockPos door = SetUps.posto(Laboratorio.nome(i.comune));
+				BlockPos door = SetUps.posto(Laboratorio.nome(i.comune, i.settore()));
 				if (door != null && Math.hypot(r.home().doorX() - door.getX(), r.home().doorZ() - door.getZ()) < 1_500 && Math.floorMod(CityHash.mix(r.id().getLeastSignificantBits() * 7 + i.chi.hashCode()), 1_000L) < 6L * i.dipendenti) {
 					int way = Laboratorio.verso(i.comune, door.getX(), door.getZ());
 					return new Programme.Duty(Activity.WORK, door.getX() + (way == 1 ? 3 : way == 3 ? -3 : 0), door.getZ() + (way == 2 ? 3 : way == 0 ? -3 : 0));

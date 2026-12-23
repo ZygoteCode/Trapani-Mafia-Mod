@@ -59,12 +59,20 @@ public final class PaginaImpresa {
 				w.male(t("ferma"));
 			}
 		}
+		if (i.richiesta >= 0) {
+			w.male(t(i.danno > 0 ? "danno" : "richiesta"));
+			w.piccolo(t("nessuno_paga"));
+			w.tasto(t("tasto.denuncia"), "impresa:denuncia");
+		} else if (day < i.protetta) {
+			w.buono(t("protetta"));
+		}
 		w.tasto(t("tasto.versa", Money.format(VERSA)), "impresa:versa");
 		if (i.prelevabile() >= 1_000) {
 			w.tasto(t("tasto.preleva", Money.format(i.prelevabile())), "impresa:preleva");
 		}
 		laboratorio(w, i, bag);
 		libri(w, i, day);
+		comune(w, i, day);
 		w.riga();
 		w.titolo(t("banca"));
 		if (i.prestito > 0) {
@@ -83,8 +91,6 @@ public final class PaginaImpresa {
 
 	/** What one puts in the till at a time. */
 	static final long VERSA = 50_000;
-	/** How many vegetables are bought from the farmers at a time. */
-	static final int COMPRA = 300;
 
 	private static void pratica(Pagina.Penna w, Impresa i) {
 		w.testo(t("pratica"));
@@ -106,32 +112,68 @@ public final class PaginaImpresa {
 	private static void laboratorio(Pagina.Penna w, Impresa i, int bag) {
 		w.riga();
 		w.titolo(t("laboratorio"));
+		Settore s = i.settore();
 		if (!i.laboratorio) {
-			w.testo(t("laboratorio_come", Money.format(Forma.cents("laboratorio_al_giorno"))));
-			w.tasto(t("tasto.laboratorio", Money.format(Forma.cents("laboratorio_apertura"))), "impresa:laboratorio");
+			w.testo(t("laboratorio_come"));
+			for (Settore one : Settore.del(i.comune)) {
+				w.testo(t("settore." + one.id()));
+				w.piccolo(t("settore_spiega." + one.id()));
+				w.tasto(t("tasto.laboratorio", Money.format(one.apertura()), Money.format(one.affitto())), "impresa:laboratorio:" + one.id());
+			}
 			return;
 		}
-		w.dato(t("ortaggi"), Component.literal(i.ortaggi + " / " + Impresa.MAGAZZINO));
-		w.dato(t("barattoli"), Component.literal(String.valueOf(i.barattoli)));
+		w.piccolo(t("settore." + s.id()));
+		w.dato(t("materia." + s.id()), Component.literal(i.ortaggi + " / " + s.magazzino()));
+		w.dato(t("pezzi." + s.id()), Component.literal(String.valueOf(i.barattoli)));
 		w.dato(t("pulizia"), Component.literal(i.pulizia + "%"));
 		w.dato(t("fama"), Component.literal(i.fama + "%"));
 		if (i.pulizia < 70) {
 			w.avviso(t("sporco"));
 			w.tasto(t("tasto.pulisci", Money.format(Forma.cents("pulizia"))), "impresa:pulisci");
 		}
-		if (bag > 0 && i.ortaggi < Impresa.MAGAZZINO) {
-			w.tasto(t("tasto.porta", Math.min(bag, Impresa.MAGAZZINO - i.ortaggi)), "impresa:porta");
+		if (s.scarto() > 0) {
+			w.piccolo(t("deperisce"));
 		}
-		if (i.ortaggi + COMPRA <= Impresa.MAGAZZINO) {
-			w.tasto(t("tasto.compra", COMPRA, Money.format(COMPRA * Forma.cents("ortaggio"))), "impresa:compra");
+		if (s == Settore.CONSERVE && bag > 0 && i.ortaggi < s.magazzino()) {
+			w.tasto(t("tasto.porta", Math.min(bag, s.magazzino() - i.ortaggi)), "impresa:porta");
+		}
+		if (i.ortaggi + s.lotto() <= s.magazzino()) {
+			w.tasto(t("tasto.compra", s.lotto(), Money.format(s.lotto() * s.materia())), "impresa:compra");
 		}
 		w.dato(t("dipendenti"), Component.literal(i.dipendenti + " / " + Impresa.DIPENDENTI));
-		w.piccolo(t("dipendenti_come", (int) Forma.numero("ortaggi_a_persona"), Money.format(Forma.cents("giornata"))));
+		w.piccolo(t("dipendenti_come", s.aPersona(), Money.format(Forma.cents("giornata"))));
 		if (i.dipendenti < Impresa.DIPENDENTI) {
 			w.tasto(t("tasto.assumi"), "impresa:assumi");
 		}
 		if (i.dipendenti > 0) {
 			w.tasto(t("tasto.preavviso"), "impresa:preavviso");
+		}
+	}
+
+	/** What the Comune is looking for: only for who is in the white list. */
+	private static void comune(Pagina.Penna w, Impresa i, long day) {
+		w.riga();
+		w.titolo(t("gare", Comuni.of(i.comune).nome()));
+		if (i.gara != null) {
+			Component what = t("gara." + i.gara.oggetto);
+			w.testo(i.gara.vinta ? t("gara_lavora", what, giorni(i.gara.restano), Money.format(i.gara.alGiorno())) : t("gara_buste", what, i.gara.ribasso()));
+			if (i.gara.vinta && i.dipendenti < Gara.SERVONO) {
+				w.male(t("gara_mani", Gara.SERVONO));
+			}
+			return;
+		}
+		Gara g = Gara.aperta(i.comune, day);
+		if (g == null) {
+			w.testo(t("gara_niente"));
+			return;
+		}
+		w.testo(t("gara_c_e", t("gara." + g.oggetto), Money.format(g.base), Gara.SERVONO, giorni((long) Forma.numero("gara_giorni"))));
+		if (!i.lista) {
+			w.avviso(t("gara_lista"));
+			return;
+		}
+		for (int off : new int[] {5, 12, 20, 30}) {
+			w.tasto(t("tasto.gara", off, Money.format(g.offre(off, day).offerta)), "impresa:gara:" + off);
 		}
 	}
 

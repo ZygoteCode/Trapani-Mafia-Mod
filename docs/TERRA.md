@@ -32,6 +32,10 @@ Lo studio è in [studi/IMPRESA_TERRA_LAVORO.md](studi/IMPRESA_TERRA_LAVORO.md). 
 - **Vendite**: `Imprese.vende` è il solo passaggio per ciò che si coltiva (poderi, ordini, cassette). Con l'impresa va in cassa e nei libri; senza, si può vendere fino a 2.000 euro l'anno, poi richiamo e trattenuta del 10%.
 - **Tasse**: chiusura ogni 28 giorni, metà dopo cinque giorni e metà dopo dodici.
 - **In rosso**: diffida al terzo giorno, stop all'ottavo, liquidazione al quindicesimo. Si pagano nell'ordine lavoratori, fisco, banca, altri; il resto ricade solo sulla ditta individuale.
-- **Conti provati** (`ImpresaTest`, 60 imprese per due anni): senza dipendenti si perdono circa 600-800 euro, con uno si guadagnano 200-500, con tre 1.850-2.550.
+- **Mestieri** (`Settore`): un locale per mestiere e per paese (`Laboratorio`), mai sopra un orto né su una strada.
+- **Gare** (`Gara`): una ogni due settimane, aperta per sette giorni; servono la white list e due persone per dieci giorni. Oltre il 25% di ribasso serve una buona fama.
+- **Racket** (`Impresa.legge`): non esiste un modo di pagare. Dopo quattro giorni c'è un danno, che il Fondo restituisce a chi denuncia; la protezione dura due anni.
+- **Prelievi**: `prelevabile` esclude debiti, prestito e tasse maturate, altrimenti con una società si poteva svuotare la cassa e fallire.
+- **Conti provati** (`ImpresaTest`, 48 imprese per mestiere, due anni): senza dipendenti si perdono 700-1.050 euro; con uno se ne guadagnano 170-2.100, con due 1.000-3.800, con tre 1.700-3.900. Le gite in barca sono in cima, e d'inverno non rendono.
 - **Numeri**: `impresa/regole.json`, tutti `verificato: false`.
-- **Anteprima**: `TRAPANI_PAESE="orti/<comune>/laboratorio"`.
+- **Anteprima**: `TRAPANI_PAESE="orti/<comune>/<mestiere>/..."`.
