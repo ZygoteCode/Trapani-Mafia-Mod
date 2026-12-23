@@ -8,6 +8,17 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /** Way for the siren (phase 26 [VF-4]). */
 class PrecedenzaTest {
 	@Test
+	void theyDrawAsideAsFarAsTheStreetAllows() {
+		assertTrue(TrafficDirector.spazio(5, 2.4, 1.8) > 0.9, "a wide street");
+		assertTrue(TrafficDirector.spazio(2.6, 1.4, 1.8) < 0.2, "a narrow one: no room, it only stops");
+		for (double half = 1.5; half < 9; half += 0.25) {
+			double d = TrafficDirector.spazio(half, Math.min(1.6, half / 2), 1.8);
+			assertTrue(d >= 0 && d <= 1);
+			assertTrue(d == 0 || Math.min(1.6, half / 2) + d + 0.9 <= half, "never on the pavement");
+		}
+	}
+
+	@Test
 	void whoIsBeforeItAndGoesTheSameWay() {
 		// yaw 0 looks at +z
 		assertTrue(Precedenza.davanti(0, 0, 20, 5));

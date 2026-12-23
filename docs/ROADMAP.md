@@ -638,7 +638,8 @@ La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala ope
 ✅ Il giocatore volontario: quattro lezioni alla bacheca, il turno, l'autopompa da guidare con la sirena, tre chiamate, la paga, capo squadra dopo dodici interventi [VF-38] (prima parte: il concorso da vigile di carriera resta da fare).
 ⏳ Carriera con il concorso, vita in caserma, sala operativa giocabile, manutenzione, esercitazioni [VF-38, VF-39, VF-40, VF-41, VF-42].
 ⏳ Santa Barbara, porte aperte, ringraziamenti, rapporti, danni e assicurazioni, droni, ruoli per più giocatori, accessibilità [VF-43, VF-44, VF-45, VF-46, VF-47, VF-48, VF-49, VF-50].
-⏳ La città fa largo alla sirena: la fila si apre a metà, chi può accosta, poi si rientra uno alla volta [NC2-17]; la coda delle chiamate, uguale per meccanico, carro attrezzi, taxi e soccorsi [NC2-20].
+✅ La città fa largo alla sirena: chi può accosta, poi si riparte uno alla volta [NC2-17].
+⏳ La coda delle chiamate, uguale per meccanico, carro attrezzi, taxi e soccorsi [NC2-20].
 
 ⏳ Il resto della flotta dalla cabina unica, la caserma, elicottero e aereo da lancio rifatti [NC3-229, 230, 210].
 

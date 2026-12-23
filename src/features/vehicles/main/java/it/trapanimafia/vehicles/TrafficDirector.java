@@ -69,6 +69,9 @@ public final class TrafficDirector {
 		int impuntata;
 		/** 1 on its own half of the street, -1 on the other where the road works take its own (phase 19 [UL-19]), and between while it goes over. */
 		double side = 1;
+		/** How much farther to the right it still goes to let a siren pass, in blocks; whether it has already drawn aside for this one. */
+		double accosto;
+		boolean accostata;
 		/** How long it has been giving way at a crossing (see {@link PathDriver#yields}). */
 		int yielding;
 		/** The streets it goes along: the city, or a square of the province. */
@@ -150,6 +153,38 @@ public final class TrafficDirector {
 		return true;
 	}
 
+	/** A siren comes from behind (phase 26 [VF-4, NC2-17]): a car of the traffic slows down, draws to the side as far as the street allows, and stands until a tick of the game. */
+	void fallaPassare(VehicleEntity e, long until) {
+		Car c = cars.get(e.getUUID());
+		if (c == null) {
+			return;
+		}
+		held.put(e.getUUID(), until);
+		if (!c.accostata) {
+			c.accostata = true;
+			c.accosto = spazio(c.at.data().roads().get(c.road).widthDm() / 20.0, it.trapanimafia.world.signals.Righe.lane(c.at.data(), c.road), e.kind().width());
+		}
+	}
+
+	/** How far a vehicle that wide can draw to the right of its lane, before the kerb: at most a block. Pure. */
+	static double spazio(double half, double lane, double wide) {
+		return Math.clamp(half - lane - wide / 2 - 0.15, 0, 1);
+	}
+
+	/** A step aside, still rolling: seven parts forward, three to the right. */
+	private static void accosta(Car c) {
+		VehicleEntity e = c.entity;
+		double step = Math.min(0.05, c.accosto), yaw = Math.toRadians(e.getYRot()), fx = -Math.sin(yaw), fz = Math.cos(yaw);
+		c.accosto = c.accosto - step < 1e-3 ? 0 : c.accosto - step;
+		c.speed = 0;
+		double x = e.getX() - fz * step + fx * step * 2.4, z = e.getZ() + fx * step + fz * step * 2.4;
+		if (it.trapanimafia.world.CityTerrain.built(c.at.data(), c.at.index(), (int) Math.floor(x - fz), (int) Math.floor(z + fx))) {
+			c.accosto = 0;
+			return;
+		}
+		e.setPos(x, it.trapanimafia.world.CityTerrain.surfaceY(e.level(), x, z), z);
+	}
+
 	/** Lets a held car go on its way. */
 	public void release(VehicleEntity e) {
 		held.remove(e.getUUID());
@@ -175,9 +210,14 @@ public final class TrafficDirector {
 			Long until = held.get(c.entity.getUUID());
 			if (until != null && !c.entity.isRemoved()) {
 				if (city.getGameTime() < until) {
+					if (c.accosto > 0) {
+						accosta(c);
+					}
 					continue;
 				}
 				held.remove(c.entity.getUUID());
+				c.accosto = 0;
+				c.accostata = false;
 			}
 			if (c.entity.isRemoved() || !drive(city, c.at, c)) {
 				c.entity.ejectPassengers();

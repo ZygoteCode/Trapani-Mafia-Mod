@@ -47,7 +47,8 @@ public final class Precedenza {
 			if (v.siren() == 2 && now % 8 == 3 && v.passo() > 0.05) {
 				for (VehicleEntity o : city.getEntitiesOfClass(VehicleEntity.class, v.getBoundingBox().inflate(AVANTI, 6, AVANTI), o -> o != v && o.isTraffic() && !o.isParked() && o.siren() == 0)) {
 					if (davanti(v.getYRot(), o.getX() - v.getX(), o.getZ() - v.getZ(), o.getYRot())) {
-						TrafficDirector.get().hold(o, now + ATTESA);
+						// they set off again one after the other, not all together
+						TrafficDirector.get().fallaPassare(o, now + ATTESA + Math.floorMod(o.getId(), 4) * 9L);
 					}
 				}
 			}

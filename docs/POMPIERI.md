@@ -37,7 +37,7 @@ Alla bacheca di una caserma che esce per i paesi: quattro lezioni, una al giorno
 Dopo dodici interventi si diventa capo squadra volontario. Paga, lezioni, orari e gradi stanno in `data/trapani_mafia/pompieri/volontari.json` con `verificato: false`: **il corso vero dura molto di più e la paga vera è a ore**. Chi esce dal gioco durante il turno perde il turno, non il grado.
 
 ## Precedenza (`vehicles/Precedenza`)
-Un mezzo con `Precedenza.accende(v, 2)` ha lampeggianti e sirena. Le auto del traffico che gli vanno davanti nello stesso verso, entro 42 blocchi, si fermano; quelle in senso opposto proseguono e liberano la corsia. Con `PathDriver.urgent` passa con il rosso, ma piano. Manca ancora che la fila si apra accostando [NC2-17].
+Un mezzo con `Precedenza.accende(v, 2)` ha lampeggianti e sirena. Le auto del traffico che gli vanno davanti nello stesso verso, entro 42 blocchi, accostano a destra fin dove la strada lo permette e si fermano, poi ripartono una alla volta; quelle in senso opposto proseguono e liberano la corsia. Con `PathDriver.urgent` passa con il rosso, ma piano.
 
 ## Modelli
 Autopompa: `tools/gen_mezzi.py autopompa`, a facce libere, con la classe `Lorry` (cabina riusabile per gli altri camion); scritte con `tools/caratteri.py`, lettere di 5×7 disegnate a mano. Gatto: `tools/gen_gatto.py`, quattro mantelli, cinque animazioni. Attrezzi: `tools/gen_pompieri.py`. Divisa: `gen_aspetti.py`. Elmo: `gen_accessori.py`. Sirena, gong e miagolii: `gen_suoni.py`. Nessuno stemma del Corpo.
