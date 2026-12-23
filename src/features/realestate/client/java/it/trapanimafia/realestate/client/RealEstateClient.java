@@ -29,6 +29,13 @@ public final class RealEstateClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		ClientPlayNetworking.registerGlobalReceiver(RealEstateFeature.Listing.TYPE, (payload, context) -> listing = payload);
 		ClientPlayNetworking.registerGlobalReceiver(it.trapanimafia.realestate.bottega.Botteghe.OrariPropri.TYPE, (payload, context) -> it.trapanimafia.realestate.bottega.Botteghe.applica(payload.ore()));
+		ClientPlayNetworking.registerGlobalReceiver(it.trapanimafia.realestate.Pagine.Foglio.TYPE, (payload, context) -> {
+			if (context.client().gui.screen() instanceof FoglioScreen open) {
+				open.aggiorna(payload.pagina());
+			} else if (!payload.pagina().voci().isEmpty()) {
+				context.client().gui.setScreen(new FoglioScreen(payload.pagina()));
+			}
+		});
 		PhoneApps.register(new HomesApp());
 		registerAutotest();
 	}

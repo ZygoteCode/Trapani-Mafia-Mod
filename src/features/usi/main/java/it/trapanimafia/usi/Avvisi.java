@@ -36,6 +36,15 @@ final class Avvisi {
 		PayloadTypeRegistry.clientboundPlay().register(Bacheca.TYPE, Bacheca.CODEC);
 		Usi.on(Avvisi::board, "bacheca");
 		Usi.on(Avvisi::blackboard, "lavagna_bottega_*");
+		// the board of the parish and the box by the door of the church (phase 23)
+		Usi.on((p, level, pos, state) -> {
+			level.playSound(null, pos, SoundEvents.BOOK_PAGE_TURN.value(), SoundSource.PLAYERS, 0.5f, 0.9f);
+			return it.trapanimafia.events.chiesa.Caritas.bacheca(p, pos.getX(), pos.getZ());
+		}, "bacheca_parrocchia");
+		Usi.on((p, level, pos, state) -> {
+			it.trapanimafia.events.chiesa.Caritas.offerta(p, pos.getX(), pos.getZ(), 200);
+			return true;
+		}, "cassetta_offerte");
 		Usi.on((p, level, pos, state) -> {
 			level.playSound(null, pos, SoundEvents.BOOK_PAGE_TURN.value(), SoundSource.PLAYERS, 0.8f, 1);
 			Gazzetta.read(p);

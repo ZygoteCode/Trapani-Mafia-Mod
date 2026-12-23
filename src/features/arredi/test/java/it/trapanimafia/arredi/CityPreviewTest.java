@@ -267,7 +267,16 @@ class CityPreviewTest {
 					var x = it.trapanimafia.world.guide.Messe.cerimonia(c.comunita(), c.ref(), now.day());
 					boolean board = c.comunita() == it.trapanimafia.world.guide.Messe.Comunita.PARROCCHIA && town.raise(it.trapanimafia.events.chiesa.Parrocchie.bacheca(c));
 					boolean arch = x != null && x.tipo() == it.trapanimafia.world.guide.Messe.Tipo.MATRIMONIO && town.raise(it.trapanimafia.events.chiesa.Parrocchie.arco(c, x.ora()));
-					up += (board ? 1 : 0) + (arch ? 1 : 0);
+					boolean table = it.trapanimafia.events.chiesa.Dispensa.distribuisce(now.day()) && it.trapanimafia.events.chiesa.Banco.tavolo(c) && town.raise(it.trapanimafia.events.chiesa.Banco.banco(c));
+					up += (board ? 1 : 0) + (arch ? 1 : 0) + (table ? 1 : 0);
+					if (table) {
+						StringBuilder at = new StringBuilder();
+						for (int k = 0; k < 7; k++) {
+							int[] spot = it.trapanimafia.events.chiesa.Banco.posto(c, k);
+							at.append(' ').append(spot[0]).append(',').append(spot[1]);
+						}
+						System.out.println("banco di " + c.nome() + " verso " + c.verso() + at);
+					}
 					System.out.println("chiesa " + c.nome() + " sagrato " + c.sagrato()[0] + "," + c.sagrato()[1] + " bacheca " + board + " arco " + arch + " " + x);
 				}
 			} else if (v[0].equals("vendesi")) { // the boards of the homes for sale in the city

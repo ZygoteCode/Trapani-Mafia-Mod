@@ -122,10 +122,10 @@ public final class Messe {
 			return null;
 		}
 		if (month == 5 || month == 6) {
-			return tiro(church, 0, 5, 100) < 70 ? new Cerimonia(Tipo.COMUNIONE, 15.8) : null;
+			return tiro(church, 0, 5, 100) < 70 ? new Cerimonia(Tipo.COMUNIONE, 16) : null;
 		}
 		if (month == 10 && tiro(church, 0, 6, 100) < 45) {
-			return new Cerimonia(Tipo.CRESIMA, 15.8);
+			return new Cerimonia(Tipo.CRESIMA, 16);
 		}
 		return tiro(church, day, 7, 100) < 38 ? new Cerimonia(Tipo.BATTESIMO, 13) : null;
 	}

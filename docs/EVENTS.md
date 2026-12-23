@@ -360,3 +360,6 @@ Prove: `GiornataCittadinoTest` (sul censimento, le vie e le linee veri: nessun b
 - `events/chiesa/Parrocchie`: le campane, chi va a messa (`Messe.fedeli`), la bacheca, la presenza del giocatore. Il sagrato è quello del portone principale; una cappella dentro una chiesa non ha vita propria.
 - `events/chiesa/Cerimonie`: sposi non ancora sposati dello stesso quartiere, mai parenti; al massimo otto feste al giorno in città; inviti due giorni prima a chi ha confidenza o è lì vicino; busta da € 30, 60 o 120, oppure solo gli auguri.
 - Confini: del rito non si mostra nulla, nessun gesto liturgico è un'azione del giocatore, nessun vantaggio per chi partecipa oltre al saluto dei vicini.
+- `events/chiesa/Dispensa`, `Giro`, `Banco`, `PaginaParrocchia` (puri) e `Caritas` (server): la dispensa di ogni parrocchia, i giri dei volontari, il banco dei pacchi. Una parrocchia su due distribuisce davanti alla chiesa, le altre portano a casa. Da sole coprono in media l'87% del bisogno; con l'aiuto di un giocatore si arriva quasi al 100%.
+- Chi riceve non viene mai nominato né indicato al giocatore; nessun compenso in denaro per chi aiuta, solo un quartiere che lo conosce meglio.
+- `realestate/Pagine.mostra` apre una pagina scritta dal server su un foglio (`FoglioScreen`), per bacheche e sportelli.

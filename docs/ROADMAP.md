@@ -495,7 +495,8 @@ Ogni comune della provincia come luogo da abitare: area generata, stile urbano, 
 ⏳ L'archivio diocesano e le radici (ricerca genealogica sintetica per i figli lontani), il restauro di una chiesa con la raccolta di fondi, le parrocchie che si accorpano e il calo dei sacerdoti [CC-30, CC-45, CC-46].
 
 **Caritas, povertà e volontariato**
-⏳ La Caritas diocesana a Erice Casa Santa (centro di ascolto, sportello psicologico, percorsi), il pacco viveri delle parrocchie, l'invenduto di forni e ristoranti, il pranzo della Giornata mondiale dei poveri, il guardaroba, l'oratorio con catechismo e Grest, gli scout [CC-14, CC-15, CC-16, CC-17, CC-18, CC-20, CC-21].
+✅ **La dispensa delle parrocchie** [CC-15, CC-16, in parte CC-14 e CC-48] (v0.11.0: `Dispensa`: non esce mai più di quanto è entrato; offerte, spesa portata a mano, colletta della domenica; il martedì e il venerdì il banco dei pacchi con i volontari; il giro dell'invenduto di forni, pasticcerie e trattorie verso le 18:30; il pacco portato a casa di un anziano; il centro di ascolto per il giocatore in difficoltà, una volta la settimana; la cassetta delle offerte e la bacheca si usano, su un foglio di carta).
+⏳ La Caritas diocesana a Erice Casa Santa (sportello psicologico, percorsi), il pranzo della Giornata mondiale dei poveri, il guardaroba, l'oratorio con catechismo e Grest, gli scout [CC-14, CC-17, CC-18, CC-20, CC-21].
 ⏳ La povertà come la vive la città (indice di fragilità per famiglia, aiuti discreti, notti di freddo e senza fissa dimora) e la «rete della speranza» di un quartiere come dinamica di lungo periodo [CC-19, CC-37, CC-50].
 
 **Migranti, altre fedi e dialogo**

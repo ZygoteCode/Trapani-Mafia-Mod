@@ -128,6 +128,7 @@ public final class EventsFeature implements ModInitializer {
 		Lutto.register();
 		it.trapanimafia.events.chiesa.Cerimonie.register();
 		it.trapanimafia.events.chiesa.Parrocchie.register();
+		it.trapanimafia.events.chiesa.Caritas.register();
 		Nascite.register();
 		Traslochi.register();
 		Comitiva.register();

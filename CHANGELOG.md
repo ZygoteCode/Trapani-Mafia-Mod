@@ -26,6 +26,7 @@
 ### Chiese, clero, Caritas (fase 23)
 - **Le chiese vivono**: ognuna con i suoi orari, le campane prima della messa, la bacheca, la gente che entra e poi si ferma a parlare sul sagrato.
 - **Matrimoni, prime comunioni, cresime e battesimi** della gente del quartiere, con gli abiti della festa, l'arco di fiori e i petali. Gli amici vengono invitati.
+- **La dispensa delle parrocchie**: offerte, spesa donata, il giro dell'invenduto delle botteghe prima della chiusura, i pacchi a chi non può uscire, il banco il martedì e il venerdì. Quando va male, anche il giocatore viene ascoltato e aiutato.
 
 ### Corretto
 - **Al volante**: l'esame di guida conta davvero la velocità e gli stop, il vigile ferma chi guida senza patente, la gente si scansa, le fermate di autobus, scuolabus, navetta, autobotte e camion valgono solo da fermi. Prima il server credeva sempre fermi i mezzi guidati dai giocatori.

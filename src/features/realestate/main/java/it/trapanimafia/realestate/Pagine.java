@@ -22,7 +22,45 @@ public final class Pagine {
 	private Pagine() {
 	}
 
+	/** Server -> client: a page read on a sheet of its own, not on the phone: a notice board, a counter (phase 23). */
+	public record Foglio(Pagina pagina) implements net.minecraft.network.protocol.common.custom.CustomPacketPayload {
+		public static final Type<Foglio> TYPE = new Type<>(it.trapanimafia.core.TrapaniIds.id("foglio"));
+		public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, Foglio> CODEC = net.minecraft.network.codec.StreamCodec.composite(Pagina.CODEC, Foglio::pagina, Foglio::new);
+
+		@Override
+		public Type<Foglio> type() {
+			return TYPE;
+		}
+	}
+
+	/** Client -> server: a button of the sheet. */
+	public record Preme(String azione) implements net.minecraft.network.protocol.common.custom.CustomPacketPayload {
+		public static final Type<Preme> TYPE = new Type<>(it.trapanimafia.core.TrapaniIds.id("foglio_preme"));
+		public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, Preme> CODEC = net.minecraft.network.codec.StreamCodec.composite(net.minecraft.network.codec.ByteBufCodecs.stringUtf8(64), Preme::azione, Preme::new);
+
+		@Override
+		public Type<Preme> type() {
+			return TYPE;
+		}
+	}
+
+	/** Shows a page on a sheet: from a board, from a counter. */
+	public static void mostra(ServerPlayer p, String name) {
+		apri(p, name);
+		Pagina page = di(p);
+		if (!page.voci().isEmpty()) {
+			net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(p, new Foglio(page));
+		}
+	}
+
 	static void register() {
+		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay().register(Foglio.TYPE, Foglio.CODEC);
+		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.serverboundPlay().register(Preme.TYPE, Preme.CODEC);
+		net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(Preme.TYPE, (q, context) -> {
+			tasto(context.player(), q.azione());
+			Pagina page = di(context.player());
+			net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(context.player(), new Foglio(page));
+		});
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(s -> APERTE.clear());
 	}
 

@@ -105,6 +105,7 @@
 | `TrattareTest` | trattare: mai sotto il costo, meglio chiedere una volta con garbo; il quaderno non aggiunge mai un centesimo |
 | `GestioneTest` | gestire una bottega: non decidere nulla rende come prima, nessuna combinazione fa una fortuna, le stagioni in media fanno uno |
 | `RegaliTest` | ognuno ha un regalo che adora, il terzo della settimana vale poco |
+| `CaritasTest` | dalla dispensa non esce più di quanto entra, il giro finisce in parrocchia, ogni testo della bacheca esiste |
 | `MesseTest`, `CerimonieTest` | orari che non si accavallano, Venerdì santo e Quaresima, nessuno in due chiese nello stesso giorno, sposi che non sono parenti |
 | `VendesiTest` | i cartelli delle case in vendita: accanto alla porta, altri la settimana dopo |
 | `ManovraTest` | davanti a una strada chiusa o a un ostacolo: nessuno resta fermo per sempre, nessuno investe chi ha dietro |
