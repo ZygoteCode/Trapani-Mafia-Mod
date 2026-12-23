@@ -547,10 +547,12 @@ Il sindaco eletto dai giocatori e dai cittadini, i consigli, le campagne, il vot
 ⏳ Gli attrezzi con usura e il capanno, l'orto nel cortile di casa propria [IT-5, IT-1].
 
 **Comprare, affittare e coltivare la terra** [IT-9-15]
-⏳ La scheda catastale dei terreni, i prezzi per coltura in file configurabile (scala di gioco, da verificare) [IT-9]; il confinante e la prelazione con i trenta giorni [IT-10]; il notaio e il rogito [IT-11]; l'affitto del fondo [IT-12]; il pozzo con l'autorizzazione e i tempi [IT-13]; il consorzio di irrigazione e i turni dell'acqua [IT-14]; la terra abbandonata e il bando comunale [IT-15].
+✅ **I poderi** [IT-9, IT-10, IT-11, IT-12, IT-13, IT-14, IT-15] (v0.11.0: `provincia/podere`: vigne e uliveti della mappa, interi e con i loro bordi, in 23 comuni; in vendita con la prelazione del confinante e il rogito dal notaio, in affitto da un anziano, a bando quelli abbandonati; pozzo con il permesso del Genio Civile, consorzio con il turno della paratoia, richiamo e multa. Prezzi e rese in `podere/terre.json`, tutti ancora con `verificato: false`).
+⏳ La mappa catastale nel telefono; il ricorso contro la graduatoria; un prezzo che cambia con gli anni; terra a Favignana e Pantelleria, dove la mappa non ha vigne né uliveti disegnati; agrumeti, che la mappa non segna alla misura giusta (le regole ci sono già).
 
 **Frutteto, uliveto, vigna** [IT-16-21]
-⏳ Alberi che crescono in cicli e la potatura [IT-16]; la raccolta delle olive di ottobre-novembre con i raccoglitori stagionali [IT-17]; il frantoio e l'olio nuovo [IT-18]; la vigna e la vendemmia [IT-19]; la cantina e il vino liquoroso [IT-20]; i capperi a scalare e le erbe [IT-21].
+✅ **Potare, zappare, raccogliere, portare** [IT-17, IT-18, IT-19] (v0.11.0: potatura con le cesoie nei mesi giusti, erbacce, sete, un malanno per coltura; raccolta a mano o con una squadra in regola; il trattore va alla cantina o al frantoio, si vendono le olive o si torna con il proprio olio).
+⏳ Alberi piantati da sé che crescono in cicli [IT-16]; varietà d'uva e di oliva; la cantina e il vino liquoroso [IT-20]; i capperi a scalare e le erbe [IT-21].
 
 **Trasformare** [IT-22-27]
 ✅ **Il cortile della salsa** [IT-22, IT-23, IT-24] (v0.11.0: `Salsa`, `Dispensa`: la quadara sui mattoni con quattro momenti da prendere al volo, lo *strattu* e i pomodori secchi che vogliono tre giorni di sole veri del meteo, le melanzane sott'olio; un rito, senza istruzioni; quello che si fa in casa è per casa e per i regali).

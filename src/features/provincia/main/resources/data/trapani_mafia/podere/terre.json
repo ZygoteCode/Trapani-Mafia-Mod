@@ -1,0 +1,45 @@
+{
+  "nota": "Numeri di gioco. La fonte di partenza è docs/studi/IMPRESA_TERRA_LAVORO.md [IT-9, IT-17, IT-19]; quelli con verificato=false non sono stati confrontati con una fonte ufficiale.",
+  "colture": {
+    "vite": {
+      "ettaro_euro": {"valore": 18000, "verificato": false},
+      "resa_kg_ettaro": {"valore": 9000, "verificato": false},
+      "potatura_mesi": {"valore": [1, 3], "verificato": false},
+      "sete": {"valore": 5, "verificato": false},
+      "kg_a_persona": {"valore": 800, "verificato": false}
+    },
+    "olivo": {
+      "ettaro_euro": {"valore": 11000, "verificato": false},
+      "resa_kg_ettaro": {"valore": 5000, "verificato": false},
+      "potatura_mesi": {"valore": [2, 4], "verificato": false},
+      "sete": {"valore": 4, "verificato": false},
+      "kg_a_persona": {"valore": 250, "verificato": false}
+    },
+    "agrumi": {
+      "ettaro_euro": {"valore": 20000, "verificato": false},
+      "resa_kg_ettaro": {"valore": 16000, "verificato": false},
+      "potatura_mesi": {"valore": [3, 5], "verificato": false},
+      "sete": {"valore": 12, "verificato": false},
+      "kg_a_persona": {"valore": 600, "verificato": false}
+    }
+  },
+  "conti": {
+    "canone_centesimi_del_valore": {"valore": 4, "verificato": false},
+    "registro_terreni_percento": {"valore": 15, "verificato": false},
+    "registro_coltivatori_percento": {"valore": 1, "verificato": false},
+    "notaio_percento": {"valore": 3, "verificato": false},
+    "caparra_percento": {"valore": 10, "verificato": false},
+    "prelazione_giorni": {"valore": 3, "verificato": false},
+    "giornata_euro": {"valore": 92, "verificato": false},
+    "potatore_euro": {"valore": 70, "verificato": false},
+    "fresatura_euro": {"valore": 45, "verificato": false},
+    "trattamento_euro": {"valore": 35, "verificato": false},
+    "pozzo_euro": {"valore": 900, "verificato": false},
+    "corrente_pozzo_euro": {"valore": 6, "verificato": false},
+    "consorzio_euro": {"valore": 40, "verificato": false},
+    "multa_acqua_euro": {"valore": 50, "verificato": false},
+    "resa_olio_percento": {"valore": 17, "verificato": false},
+    "molitura_euro_quintale": {"valore": 16, "verificato": false},
+    "olio_euro_litro": {"valore": 9, "verificato": false}
+  }
+}

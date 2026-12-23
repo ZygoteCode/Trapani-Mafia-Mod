@@ -1,0 +1,749 @@
+package it.trapanimafia.provincia.podere;
+
+import com.google.gson.Gson;
+import com.mojang.serialization.Codec;
+import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.DelMondo;
+import it.trapanimafia.core.TrapaniIds;
+import it.trapanimafia.core.provincia.Comuni;
+import it.trapanimafia.core.provincia.Tempo;
+import it.trapanimafia.dialogue.Dialogue;
+import it.trapanimafia.dialogue.DialogueOptions;
+import it.trapanimafia.economy.EconomyService;
+import it.trapanimafia.economy.Money;
+import it.trapanimafia.events.autisti.Autisti;
+import it.trapanimafia.personaggi.Accessorio;
+import it.trapanimafia.phone.PhoneService;
+import it.trapanimafia.provincia.Conferimento;
+import it.trapanimafia.provincia.Filiera;
+import it.trapanimafia.provincia.Piazze;
+import it.trapanimafia.realestate.InServizio;
+import it.trapanimafia.realestate.Pagine;
+import it.trapanimafia.realestate.RealEstateService;
+import it.trapanimafia.realestate.compra.Acquisto;
+import it.trapanimafia.realestate.compra.Pagina;
+import it.trapanimafia.residents.entity.CittadinoEntity;
+import it.trapanimafia.residents.model.Abito;
+import it.trapanimafia.residents.model.Activity;
+import it.trapanimafia.residents.model.Profession;
+import it.trapanimafia.residents.model.Resident;
+import it.trapanimafia.residents.sim.Paesani;
+import it.trapanimafia.residents.sim.Programme;
+import it.trapanimafia.usi.Usi;
+import it.trapanimafia.world.ColturaBlock;
+import it.trapanimafia.world.Colture;
+import it.trapanimafia.world.TrapaniWorld;
+import it.trapanimafia.world.Verde;
+import it.trapanimafia.world.city.CityEnums.PoiKind;
+import it.trapanimafia.world.city.Polygon2;
+import it.trapanimafia.world.gen.CityHash;
+import it.trapanimafia.world.guide.Luoghi;
+import it.trapanimafia.world.live.SetUps;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.util.Prediction;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * The land of the province in the hands of who plays (phase 25 [IT-9 to IT-18]): bought before a notary once the neighbour has had his say, let by who has grown too old, given by the Comune because nobody went
+ * there any more. One prunes, hoes, opens the water, picks by hand or takes on people for the day, always with their papers in order, and takes the load to the winery or to the mill. Server thread.
+ */
+public final class Terreni implements DialogueOptions.Provider {
+	private static final String K = PaginaTerre.K;
+	/** How many farms one can have. */
+	public static final int MASSIMO = 3;
+	private static final int ANNO = CityCalendar.CYCLE;
+	private static final DelMondo<Map<String, String>> DATI = new DelMondo<>("poderi", Codec.unboundedMap(Codec.STRING, Codec.STRING), Map.of());
+	private static final DelMondo<Map<String, String>> AFFARI = new DelMondo<>("poderi_affari", Codec.unboundedMap(Codec.STRING, Codec.STRING), Map.of());
+	private static final Gson GSON = new Gson();
+	private static final Map<String, Podere> PODERI = new HashMap<>();
+	/** What each is after, by player. */
+	private static final Map<String, Affare> TRATTATIVE = new HashMap<>();
+	/** The plants already pruned this year, already picked today: "farm/day" or "farm/year" and where. */
+	private static final Set<String> FATTE = new HashSet<>();
+
+	private Terreni() {
+	}
+
+	public static void register() {
+		DialogueOptions.register(new Terreni());
+		SetUps.register(Terreni::intorno);
+		Programme.register(Terreni::duty);
+		Paesani.register(Terreni::duty);
+		Usi.on(Terreni::cartello, "cartello_terra_*", "cassette_podere_*", "casotto_attrezzi", "cancello_podere");
+		Usi.on(Terreni::pompa, "pozzo_podere");
+		Usi.on(Terreni::paratoia, "paratoia_consorzio");
+		UseBlockCallback.EVENT.register((player, level, hand, hit) -> hand == InteractionHand.MAIN_HAND && player instanceof ServerPlayer p && level instanceof ServerLevel city && city.dimension() == TrapaniWorld.LEVEL && !PODERI.isEmpty()
+				? lavora(p, city, hit.getBlockPos()) : InteractionResult.PASS);
+		Pagine.register("terre", new Pagine.Libro() {
+			@Override
+			public Pagina pagina(ServerPlayer p, String about) {
+				String town = Comuni.IDS.contains(about) ? about : comune(p);
+				return PaginaTerre.lista(town, PODERI, chi(p), TRATTATIVE.get(chi(p)));
+			}
+
+			@Override
+			public void tasto(ServerPlayer p, String about, String action) {
+				if (action.startsWith("apri:") && Particella.di(action.substring(5)) != null) {
+					Pagine.apri(p, "podere:" + action.substring(5));
+				}
+			}
+		});
+		registraVendita();
+		Pagine.register("podere", new Pagine.Libro() {
+			@Override
+			public Pagina pagina(ServerPlayer p, String about) {
+				Particella q = Particella.di(about);
+				if (q == null) {
+					return null;
+				}
+				Podere o = PODERI.get(about);
+				return PaginaTerre.scheda(q, o, TRATTATIVE.get(chi(p)), o != null && o.chi.equals(chi(p)), quanti(p) >= MASSIMO, coltivatore(p), notaio(q), giorno(p), ora(p));
+			}
+
+			@Override
+			public void tasto(ServerPlayer p, String about, String action) {
+				Particella q = Particella.di(about);
+				if (q != null) {
+					Terreni.tasto(p, q, action.split(":"));
+				}
+			}
+		});
+		ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+			pulisce();
+			DATI.di(server).forEach((k, v) -> {
+				if (Particella.di(k) != null) {
+					PODERI.put(k, GSON.fromJson(v, Podere.class));
+				}
+			});
+			AFFARI.di(server).forEach((k, v) -> TRATTATIVE.put(k, GSON.fromJson(v, Affare.class)));
+		});
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> pulisce());
+		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			if (server.getTickCount() % 100 == 61 && !(PODERI.isEmpty() && TRATTATIVE.isEmpty())) {
+				vive(server);
+			}
+		});
+	}
+
+	private static void pulisce() {
+		PODERI.clear();
+		TRATTATIVE.clear();
+		FATTE.clear();
+	}
+
+	private static String chi(ServerPlayer p) {
+		return p.getUUID().toString();
+	}
+
+	private static long giorno(ServerPlayer p) {
+		return CityCalendar.day(p.level().getServer().overworld().getOverworldClockTime());
+	}
+
+	private static double ora(ServerPlayer p) {
+		return CityCalendar.hour(p.level().getServer().overworld().getOverworldClockTime());
+	}
+
+	private static String comune(ServerPlayer p) {
+		Comuni.Profilo c = Comuni.at(p.getX(), p.getZ());
+		return c == null ? "trapani" : c.id();
+	}
+
+	private static long quanti(ServerPlayer p) {
+		return PODERI.values().stream().filter(o -> o.chi.equals(chi(p))).count();
+	}
+
+	/** Who has already taken a harvest somewhere works the land: the tax on more of it is another. */
+	private static boolean coltivatore(ServerPlayer p) {
+		return PODERI.values().stream().anyMatch(o -> o.chi.equals(chi(p)) && o.consegne > 0);
+	}
+
+	/** Where the notary of a town signs: at its bank, or at the town hall. */
+	private static int[] notaio(Particella q) {
+		int[] mid = Piazze.centro(q.comune());
+		return Luoghi.vicini(mid[0], mid[1], 6_000, k -> k == PoiKind.BANK).stream().findFirst().or(() -> Luoghi.vicini(mid[0], mid[1], 6_000, k -> k == PoiKind.TOWNHALL).stream().findFirst()).map(b -> Luoghi.davanti(b, mid[0], mid[1])).orElse(mid);
+	}
+
+	private static void salva(MinecraftServer server) {
+		Map<String, String> all = new HashMap<>(), deals = new HashMap<>();
+		PODERI.forEach((k, o) -> all.put(k, GSON.toJson(o)));
+		TRATTATIVE.forEach((k, a) -> deals.put(k, GSON.toJson(a)));
+		DATI.salva(server, Map.copyOf(all));
+		AFFARI.salva(server, Map.copyOf(deals));
+	}
+
+	/** Something at the edge of a farm is another now: it is put up again. */
+	private static void cambiato(MinecraftServer server) {
+		salva(server);
+		SetUps.again();
+	}
+
+	private static void sms(MinecraftServer server, String who, String from, String key, Object... args) {
+		ServerPlayer p = server.getPlayerList().getPlayer(UUID.fromString(who));
+		if (p != null) {
+			PhoneService.notify(p, Component.translatable(K + "mittente." + from), "terreni", Component.translatable(K + "sms." + key, args));
+		}
+	}
+
+	// ------------------------------------------------------------------ the days go by
+
+	private static void vive(MinecraftServer server) {
+		long clock = server.overworld().getOverworldClockTime(), day = CityCalendar.day(clock);
+		double hour = CityCalendar.hour(clock);
+		boolean changed = false, looks = false;
+		for (Map.Entry<String, Podere> e : new HashMap<>(PODERI).entrySet()) {
+			Podere o = e.getValue();
+			if (o.titolo.equals(Podere.VICINO)) {
+				if (day >= o.fino) {
+					PODERI.remove(e.getKey());
+					looks = true;
+				}
+				continue;
+			}
+			String ill = o.malanno;
+			int crates = o.cassette, still = o.attesi;
+			boolean well = o.pozzo;
+			if (o.giorno < day) {
+				o.fino(day);
+				changed = true;
+			}
+			int got = o.sera(day, hour);
+			if (got > 0) {
+				sms(server, o.chi, "caposquadra", "squadra_fatto", PaginaTerre.numero(got), PaginaTerre.numero(o.attesi));
+			} else if (got < 0) { // the season is over before a good day: the wages go back
+				ServerPlayer p = server.getPlayerList().getPlayer(UUID.fromString(o.chi));
+				if (p != null) {
+					EconomyService.earn(p, PaginaTerre.giornata(), true, "trapani_mafia.ledger.podere_squadra", "");
+				}
+				sms(server, o.chi, "caposquadra", "squadra_niente");
+			}
+			if (still == 0 && o.attesi > 0) {
+				sms(server, o.chi, "vicino", "raccolta." + o.coltura().id(), PaginaTerre.numero(o.attesi));
+			}
+			if (ill.isEmpty() && !o.malanno.isEmpty()) {
+				sms(server, o.chi, "vicino", "malanno." + o.malanno);
+			}
+			if (o.pozzo != well) {
+				sms(server, o.chi, "genio", "pozzo_fatto");
+			}
+			looks |= got != 0 || (crates > 0) != (o.cassette > 0) || o.pozzo != well || (still > 0) != (o.attesi > 0);
+			if (day >= o.fino) {
+				PODERI.remove(e.getKey());
+				looks = true;
+				sms(server, o.chi, o.titolo.equals(Podere.BANDO) ? "comune" : "vicino", "scaduto");
+			}
+		}
+		for (Map.Entry<String, Affare> e : new HashMap<>(TRATTATIVE).entrySet()) {
+			looks |= passo(server, e.getKey(), e.getValue(), day, hour);
+		}
+		if (looks) {
+			cambiato(server);
+		} else if (changed) {
+			salva(server);
+		}
+	}
+
+	/** A deal goes on by itself: the neighbour answers, the list comes out, the days to sign go by. */
+	private static boolean passo(MinecraftServer server, String who, Affare a, long day, double hour) {
+		Particella q = Particella.di(a.id);
+		ServerPlayer p = server.getPlayerList().getPlayer(UUID.fromString(who));
+		if (q == null || p == null) {
+			return false;
+		}
+		if (a.tipo.equals(Affare.COMPRA) && PODERI.containsKey(a.id)) { // somebody else has signed first
+			TRATTATIVE.remove(who);
+			EconomyService.earn(p, a.caparra, true, "trapani_mafia.ledger.podere_caparra", "");
+			sms(server, who, "notaio", "gia_venduto", Money.format(a.caparra));
+			return true;
+		}
+		if (a.libero) {
+			if (day > a.da + Affare.ROGITO) {
+				TRATTATIVE.remove(who);
+				sms(server, who, "notaio", "rogito_scaduto", Money.format(a.caparra));
+				return true;
+			}
+			ServerLevel city = TrapaniWorld.level(server);
+			int[] at = notaio(q);
+			if (city != null && Acquisto.notaio(day, hour) && Math.hypot(p.getX() - at[0], p.getZ() - at[1]) < 90) {
+				InServizio.tiene(city, "notaio/" + at[0] + "/" + at[1], at[0], at[1], Abito.AVVOCATO, Accessorio.BORSA_AVVOCATO);
+			}
+			return false;
+		}
+		if (!a.scade(day) || hour < 9) {
+			return false;
+		}
+		if (a.tipo.equals(Affare.BANDO)) {
+			int points = punti(p, a.piano, q.comune()), place = a.posto(points);
+			TRATTATIVE.remove(who);
+			if (place == 1 && !PODERI.containsKey(a.id) && quanti(p) < MASSIMO) {
+				Podere o = Podere.nuovo(who, p.getGameProfile().name(), q, Podere.BANDO, day);
+				o.fino = day + 3L * ANNO;
+				PODERI.put(a.id, o);
+				sms(server, who, "comune", "bando_vinto", points, PaginaTerre.nome(q));
+			} else {
+				sms(server, who, "comune", "bando_perso", place, points, a.rivali()[0]);
+			}
+			return true;
+		}
+		if (a.prelazione()) {
+			TRATTATIVE.remove(who);
+			EconomyService.earn(p, a.caparra, true, "trapani_mafia.ledger.podere_caparra", "");
+			Podere o = Podere.nuovo("", "", q, Podere.VICINO, day);
+			o.fino = day + ANNO;
+			PODERI.put(a.id, o);
+			sms(server, who, "notaio", "prelazione_si", Money.format(a.caparra));
+			return true;
+		}
+		a.libero = true;
+		a.da = day;
+		sms(server, who, "notaio", "prelazione_no", PaginaTerre.nome(q));
+		return true;
+	}
+
+	private static int punti(ServerPlayer p, String plan, String town) {
+		boolean here = RealEstateService.holdings(p.level().getServer(), p.getUUID()).stream().anyMatch(e -> {
+			Comuni.Profilo c = Comuni.at(e.getValue().x(), e.getValue().z());
+			return c != null && c.id().equals(town);
+		});
+		return Affare.punti(plan, quanti(p) == 0, here);
+	}
+
+	// ------------------------------------------------------------------ the buttons
+
+	private static boolean paga(ServerPlayer p, long cents, String ledger, Particella q) {
+		if (EconomyService.pay(p, cents, ledger, Comuni.of(q.comune()).nome())) {
+			return true;
+		}
+		p.sendSystemMessage(Component.translatable("trapani_mafia.home.no_money", Money.format(cents)).withStyle(ChatFormatting.RED));
+		return false;
+	}
+
+	private static void dice(ServerPlayer p, ChatFormatting colour, String key, Object... args) {
+		p.sendSystemMessage(Component.translatable(K + "msg." + key, args).withStyle(colour));
+	}
+
+	private static void tasto(ServerPlayer p, Particella q, String[] w) {
+		MinecraftServer server = p.level().getServer();
+		long day = giorno(p);
+		String who = chi(p);
+		Podere o = PODERI.get(q.id());
+		Affare deal = TRATTATIVE.get(who);
+		switch (w[0]) {
+			case "lista" -> {
+				Pagine.apri(p, "terre:" + q.comune());
+				return;
+			}
+			case "portami" -> {
+				if (ServerPlayNetworking.canSend(p, Autisti.Meta.TYPE)) {
+					ServerPlayNetworking.send(p, new Autisti.Meta(q.cx(), q.cz(), K + "meta", 0xFF6E8E3C));
+				}
+				return;
+			}
+			default -> {
+			}
+		}
+		if (o != null && o.chi.equals(who)) {
+			o.fino(day);
+			gestisce(p, q, o, w, day);
+			cambiato(server);
+			return;
+		}
+		if (o != null) {
+			return;
+		}
+		if (w[0].equals("rogito")) {
+			rogito(p, q, deal, day);
+			return;
+		}
+		if (deal != null || quanti(p) >= MASSIMO) {
+			return;
+		}
+		switch (w[0]) {
+			case "proponi" -> {
+				Affare a = Affare.compra(q, who, day);
+				if (q.come() == Particella.Come.VENDITA && paga(p, a.caparra, "trapani_mafia.ledger.podere_caparra", q)) {
+					TRATTATIVE.put(who, a);
+				}
+			}
+			case "affitta" -> {
+				if (q.come() == Particella.Come.AFFITTO && paga(p, q.canone(), "trapani_mafia.ledger.podere_affitto", q)) {
+					Podere n = Podere.nuovo(who, p.getGameProfile().name(), q, Podere.AFFITTO, day);
+					n.fino = day + ANNO;
+					PODERI.put(q.id(), n);
+					dice(p, ChatFormatting.GREEN, "affittato");
+				}
+			}
+			case "bando" -> {
+				if (q.come() == Particella.Come.BANDO && w.length > 1 && List.of(Affare.PIANI).contains(w[1])) {
+					TRATTATIVE.put(who, Affare.bando(q, who, w[1], day));
+				}
+			}
+			default -> {
+				return;
+			}
+		}
+		cambiato(server);
+	}
+
+	private static void rogito(ServerPlayer p, Particella q, Affare a, long day) {
+		if (a == null || !a.id.equals(q.id()) || !a.libero) {
+			return;
+		}
+		int[] at = notaio(q);
+		if (p.level().dimension() != TrapaniWorld.LEVEL || Math.hypot(p.getX() - at[0], p.getZ() - at[1]) > 20) {
+			dice(p, ChatFormatting.GRAY, "dal_notaio", at[0], at[1]);
+			return;
+		}
+		if (!Acquisto.notaio(day, ora(p))) {
+			dice(p, ChatFormatting.GRAY, "notaio_chiuso");
+			return;
+		}
+		if (!paga(p, a.conto(coltivatore(p)).totale(), "trapani_mafia.ledger.podere_rogito", q)) {
+			return;
+		}
+		TRATTATIVE.remove(chi(p));
+		PODERI.put(q.id(), Podere.nuovo(chi(p), p.getGameProfile().name(), q, Podere.PROPRIETA, day));
+		p.level().playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN.value(), SoundSource.PLAYERS, 1, 0.9f);
+		dice(p, ChatFormatting.GREEN, "rogito", PaginaTerre.nome(q));
+		cambiato(p.level().getServer());
+	}
+
+	private static void gestisce(ServerPlayer p, Particella q, Podere o, String[] w, long day) {
+		int month = Tempo.mese(day);
+		switch (w[0]) {
+			case "tratta" -> {
+				if (!o.malanno.isEmpty() && paga(p, PaginaTerre.cents("trattamento_euro"), "trapani_mafia.ledger.podere_lavori", q)) {
+					o.malanno = "";
+				}
+			}
+			case "fresa" -> {
+				if (o.erba >= 20 && paga(p, PaginaTerre.cents("fresatura_euro"), "trapani_mafia.ledger.podere_lavori", q)) {
+					o.erba = 0;
+				}
+			}
+			case "potatore" -> {
+				if (o.siPota(month) && paga(p, PaginaTerre.cents("potatore_euro"), "trapani_mafia.ledger.podere_lavori", q)) {
+					o.potate = Podere.POTATE;
+				}
+			}
+			case "squadra" -> {
+				if (o.attesi > 0 && o.squadra < 0 && paga(p, PaginaTerre.giornata(), "trapani_mafia.ledger.podere_squadra", q)) {
+					o.squadra = ora(p) < 8 ? day : day + 1;
+					dice(p, ChatFormatting.GREEN, "squadra");
+				}
+			}
+			case "porta" -> {
+				if (o.cassette <= 0 || q.coltura().opificio.isEmpty()) {
+					return;
+				}
+				if (Math.hypot(p.getX() - q.cx(), p.getZ() - q.cz()) > 90) {
+					dice(p, ChatFormatting.GRAY, "al_podere");
+					return;
+				}
+				Conferimento.parte(p, q.coltura().opificio, new Mio(o, Math.min(CARICO, o.cassette), o.qualita(day), w.length > 1 && w[1].equals("olio")));
+			}
+			case "grossista" -> {
+				if (q.coltura() == Coltura.AGRUMI && o.cassette > 0) {
+					long pay = PaginaTerre.grossista(o, day);
+					int home = Math.min(32, o.cassette / 20);
+					p.getInventory().placeItemBackInInventory(new ItemStack(BuiltInRegistries.ITEM.getValue(TrapaniIds.id("arance")), Math.max(1, home)), Prediction.SERVER_ONLY);
+					o.cassette = 0;
+					o.consegne++;
+					EconomyService.earn(p, pay, true, "trapani_mafia.ledger.podere_raccolto", "Ortofrutta all'ingrosso");
+					dice(p, ChatFormatting.GREEN, "grossista", Money.format(pay));
+				}
+			}
+			case "pozzo" -> {
+				if (!o.pozzo && o.pozzoScavo < 0 && o.pozzoChiesto < 0) {
+					o.pozzoChiesto = day;
+				} else if (!o.pozzo && o.pozzoScavo < 0 && o.autorizzato(day) && paga(p, PaginaTerre.cents("pozzo_euro"), "trapani_mafia.ledger.podere_lavori", q)) {
+					o.pozzoScavo = day;
+				}
+			}
+			case "consorzio" -> {
+				if (!o.consorzio && paga(p, PaginaTerre.cents("consorzio_euro"), "trapani_mafia.ledger.podere_acqua", q)) {
+					o.consorzio = true;
+				}
+			}
+			case "rinnova" -> {
+				if (!o.titolo.equals(Podere.AFFITTO) || o.fino - day > 7) {
+					return;
+				}
+				if (o.salute < 25) { // who has let it does not want to see it die
+					dice(p, ChatFormatting.RED, "non_rinnova");
+				} else if (paga(p, q.canone(), "trapani_mafia.ledger.podere_affitto", q)) {
+					o.fino += ANNO;
+				}
+			}
+			case "vendi" -> {
+				if (o.titolo.equals(Podere.PROPRIETA)) {
+					Pagine.apri(p, "podere_vendi:" + q.id());
+				}
+			}
+			case "lascia" -> {
+				if (!o.titolo.equals(Podere.PROPRIETA)) {
+					Pagine.apri(p, "podere_vendi:" + q.id());
+				}
+			}
+			default -> {
+			}
+		}
+	}
+
+	/** Are you sure: it cannot be taken back. */
+	static void registraVendita() {
+		Pagine.register("podere_vendi", new Pagine.Libro() {
+			@Override
+			public Pagina pagina(ServerPlayer p, String about) {
+				Podere o = PODERI.get(about);
+				return o == null || !o.chi.equals(chi(p)) ? null : new Pagina.Penna().titolo(PaginaTerre.nome(o.dove())).testo(PaginaTerre.t(o.titolo.equals(Podere.PROPRIETA) ? "sicuro_vendi" : "sicuro_lascia", Money.format(o.dove().valore() * 9 / 10)))
+						.tasto(PaginaTerre.t("tasto.si"), "podere_vendi:si").tasto(PaginaTerre.t("tasto.no"), "podere_vendi:no").pagina("podere_vendi");
+			}
+
+			@Override
+			public void tasto(ServerPlayer p, String about, String action) {
+				Podere o = PODERI.get(about);
+				if (o != null && o.chi.equals(chi(p)) && action.equals("si")) {
+					PODERI.remove(about);
+					if (o.titolo.equals(Podere.PROPRIETA)) {
+						EconomyService.earn(p, o.dove().valore() * 9 / 10, true, "trapani_mafia.ledger.podere_venduto", Comuni.of(o.dove().comune()).nome());
+					}
+					cambiato(p.level().getServer());
+				}
+				Pagine.apri(p, "podere:" + about);
+			}
+		});
+	}
+
+	/** The most a trailer takes. */
+	private static final int CARICO = 4_000;
+
+	/** A load of one's own on its way: it leaves the crates only when it has been weighed. */
+	private record Mio(Podere o, int chili, double qualita, boolean olio) implements Conferimento.Carico {
+		@Override
+		public void arriva(ServerPlayer p, Conferimento.Bolletta b) {
+			o.cassette = Math.max(0, o.cassette - chili);
+			o.consegne++;
+			if (olio) {
+				int litres = (int) Math.round(b.netto() * Coltura.numero("resa_olio_percento") / 100 * (0.7 + 0.3 * Math.clamp(b.qualita() / 15.4, 0, 1.2)));
+				long milling = Math.round(b.netto() / 100.0 * Coltura.numero("molitura_euro_quintale") * 100);
+				int home = Math.clamp(litres, 1, 12);
+				long pay = Math.max(0, (litres - home) * PaginaTerre.cents("olio_euro_litro") - milling);
+				p.getInventory().placeItemBackInInventory(new ItemStack(BuiltInRegistries.ITEM.getValue(TrapaniIds.id("olio_nuovo")), home), Prediction.SERVER_ONLY);
+				if (pay > 0) {
+					EconomyService.earn(p, pay, true, "trapani_mafia.ledger.podere_raccolto", "");
+				}
+				dice(p, ChatFormatting.GREEN, "olio", litres, home, Money.format(milling), Money.format(pay));
+			} else {
+				EconomyService.earn(p, b.valore(), true, "trapani_mafia.ledger.podere_raccolto", "");
+				dice(p, ChatFormatting.GREEN, "venduto", PaginaTerre.numero(b.netto()), Money.format(b.valore()));
+			}
+			cambiato(p.level().getServer());
+		}
+	}
+
+	// ------------------------------------------------------------------ with one's own hands
+
+	/** The farm of a player a place is in, or null. */
+	private static Podere mio(ServerPlayer p, int x, int z) {
+		for (Podere o : PODERI.values()) {
+			Particella q = o.dove();
+			if (o.chi.equals(chi(p)) && Math.abs(q.x() - x) < 220 && Math.abs(q.z() - z) < 220) {
+				Polygon2 edge = q.bordi();
+				if (edge != null && edge.containsBlock(x, z)) {
+					return o;
+				}
+			}
+		}
+		return null;
+	}
+
+	private static boolean pianta(BlockState s, Coltura c) {
+		return switch (c) {
+			case VITE -> s.is(Colture.VITE);
+			case OLIVO -> s.is(Verde.FOGLIE_OLIVO);
+			case AGRUMI -> s.is(Verde.FOGLIE_AGRUMI);
+		};
+	}
+
+	private static InteractionResult lavora(ServerPlayer p, ServerLevel city, BlockPos at) {
+		ItemStack hand = p.getMainHandItem();
+		boolean hoe = hand.is(ItemTags.HOES), shears = hand.is(Items.SHEARS);
+		BlockState s = city.getBlockState(at);
+		if (!hoe && !shears && !(hand.isEmpty() && (s.getBlock() instanceof ColturaBlock || s.is(Verde.FOGLIE_OLIVO) || s.is(Verde.FOGLIE_AGRUMI)))) {
+			return InteractionResult.PASS;
+		}
+		Podere o = mio(p, at.getX(), at.getZ());
+		if (o == null) {
+			return InteractionResult.PASS;
+		}
+		long day = CityCalendar.day(city.getOverworldClockTime());
+		o.fino(day);
+		Coltura c = o.coltura();
+		if (hoe) {
+			if (o.zappa(5)) {
+				hand.hurtAndBreak(1, p, InteractionHand.MAIN_HAND);
+				city.playSound(null, at, SoundEvents.HOE_TILL, SoundSource.PLAYERS, 1, 1);
+			}
+			p.sendOverlayMessage(Component.translatable(K + "msg.erba", Math.round(o.erba)));
+			salva(city.getServer());
+			return InteractionResult.SUCCESS;
+		}
+		if (!pianta(s, c)) {
+			return InteractionResult.PASS;
+		}
+		// one plant once: a stretch of the row, a branch of the tree
+		String plant = o.id + "/" + (shears ? "p" + day / ANNO : "r" + day) + "/" + (at.getX() >> 1) + "," + (c == Coltura.VITE ? 0 : at.getY() >> 1) + "," + (at.getZ() >> 1);
+		if (shears) {
+			if (!o.siPota(Tempo.mese(day))) {
+				p.sendOverlayMessage(Component.translatable(K + (o.potate >= Podere.POTATE ? "msg.potato" : "msg.non_si_pota")));
+			} else if (!FATTE.add(plant)) {
+				p.sendOverlayMessage(Component.translatable(K + "msg.gia"));
+			} else {
+				o.potate++;
+				hand.hurtAndBreak(1, p, InteractionHand.MAIN_HAND);
+				city.playSound(null, at, SoundEvents.CROP_BREAK.value(), SoundSource.PLAYERS, 1, 1.3f);
+				p.sendOverlayMessage(Component.translatable(K + "msg.poti", o.potate, Podere.POTATE));
+				salva(city.getServer());
+			}
+			return InteractionResult.SUCCESS;
+		}
+		if (o.attesi <= 0 || !Filiera.di(c.filiera).raccoglie(day)) {
+			return InteractionResult.PASS;
+		}
+		if (!FATTE.add(plant)) {
+			p.sendOverlayMessage(Component.translatable(K + "msg.gia"));
+			return InteractionResult.SUCCESS;
+		}
+		boolean first = o.cassette == 0;
+		int got = o.coglie(c == Coltura.OLIVO ? 12 : 20, day);
+		city.playSound(null, at, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.PLAYERS, 0.9f, 1);
+		p.sendOverlayMessage(Component.translatable(K + "msg.cogli", got, PaginaTerre.numero(o.cassette)));
+		if (first) {
+			cambiato(city.getServer());
+		} else {
+			salva(city.getServer());
+		}
+		return InteractionResult.SUCCESS;
+	}
+
+	/** The land whose gate is near a block. */
+	private static Particella vicina(BlockPos at) {
+		return Particella.tutte().stream().filter(q -> Math.hypot(q.cx() - at.getX(), q.cz() - at.getZ()) < 24).min(java.util.Comparator.comparingDouble(q -> Math.hypot(q.cx() - at.getX(), q.cz() - at.getZ()))).orElse(null);
+	}
+
+	public static boolean cartello(ServerPlayer p, ServerLevel city, BlockPos pos, BlockState state) {
+		Particella q = vicina(pos);
+		if (q == null) {
+			return false;
+		}
+		Pagine.mostra(p, "podere:" + q.id());
+		return true;
+	}
+
+	public static boolean pompa(ServerPlayer p, ServerLevel city, BlockPos pos, BlockState state) {
+		Particella q = vicina(pos);
+		Podere o = q == null ? null : PODERI.get(q.id());
+		if (o == null || !o.chi.equals(chi(p))) {
+			return false;
+		}
+		if (o.acqua > 90) {
+			p.sendOverlayMessage(Component.translatable(K + "msg.bagnato"));
+		} else if (paga(p, PaginaTerre.cents("corrente_pozzo_euro"), "trapani_mafia.ledger.podere_acqua", q)) {
+			o.acqua = 100;
+			city.playSound(null, pos, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 1, 0.7f);
+			p.sendOverlayMessage(Component.translatable(K + "msg.irrigato"));
+			salva(city.getServer());
+		}
+		return true;
+	}
+
+	public static boolean paratoia(ServerPlayer p, ServerLevel city, BlockPos pos, BlockState state) {
+		Particella q = vicina(pos);
+		Podere o = q == null ? null : PODERI.get(q.id());
+		if (o == null || !o.chi.equals(chi(p))) {
+			return false;
+		}
+		long clock = city.getOverworldClockTime(), day = CityCalendar.day(clock);
+		String how = o.apre(day, CityCalendar.weekday(day), CityCalendar.hour(clock));
+		if (how.equals("multa")) {
+			long fine = Math.min(PaginaTerre.cents("multa_acqua_euro"), EconomyService.wallet(p).cash());
+			if (fine > 0) {
+				EconomyService.pay(p, fine, "trapani_mafia.ledger.podere_acqua", "");
+			}
+		}
+		city.playSound(null, pos, how.equals("si") ? SoundEvents.BUCKET_EMPTY : SoundEvents.IRON_TRAPDOOR_CLOSE, SoundSource.BLOCKS, 1, 0.8f);
+		p.sendSystemMessage(Component.translatable(K + "msg.paratoia." + how, Component.translatable("trapani_mafia.giorno." + o.turno()), CityCalendar.clock(o.turnoDalle())).withStyle(how.equals("si") ? ChatFormatting.GREEN : ChatFormatting.GOLD));
+		salva(city.getServer());
+		return true;
+	}
+
+	@Override
+	public void collect(ServerPlayer p, CittadinoEntity npc, Resident r, List<DialogueOptions.Option> out) {
+		if (r.profession() == Profession.CONTADINO && quanti(p) > 0) {
+			out.add(new DialogueOptions.Option("podere_consiglio", Component.translatable(K + "opzione.consiglio"), 27));
+		}
+	}
+
+	@Override
+	public DialogueOptions.Reply handle(ServerPlayer p, CittadinoEntity npc, Resident r, String id) {
+		return id.equals("podere_consiglio") ? DialogueOptions.Reply.of(Dialogue.say(npc, r, p, "podere_consiglio", null).orElse(null)) : null;
+	}
+
+	// ------------------------------------------------------------------ what stands there, who works there
+
+	private static List<SetUps.SetUp> intorno(long day, int x0, int z0, int side) {
+		List<SetUps.SetUp> out = new ArrayList<>();
+		for (Particella q : Particella.tutte()) {
+			if (q.cx() >= x0 && q.cx() < x0 + side && q.cz() >= z0 && q.cz() < z0 + side) {
+				List<SetUps.SetUp> here = Fondo.cose(q, PODERI.get(q.id()), day);
+				if (here == null) {
+					return null;
+				}
+				out.addAll(here);
+			}
+		}
+		return out;
+	}
+
+	/** On the day of the team some of the town that work the land, or look for work, are in the field; grown up, all of them. */
+	private static Programme.Duty duty(Resident r, long day, double hour) {
+		if (hour < 7 || hour >= 15 || PODERI.isEmpty() || r.identity().age() < 18 || r.profession() != Profession.CONTADINO && r.profession() != Profession.DISOCCUPATO && r.profession() != Profession.OPERAIO) {
+			return null;
+		}
+		for (Podere o : PODERI.values()) {
+			Particella q = o.squadra == day ? o.dove() : null;
+			if (q != null && Math.hypot(r.home().doorX() - q.x(), r.home().doorZ() - q.z()) < 5_000 && q.comune().equals(Paesani.town(r.id()))) {
+				long h = CityHash.mix(r.id().getLeastSignificantBits() ^ day * 71);
+				if (Math.floorMod(h, 100L) < 5) {
+					return new Programme.Duty(Activity.CAMPI, q.x() + (int) Math.floorMod(h >>> 8, 11L) - 5, q.z() + (int) Math.floorMod(h >>> 16, 11L) - 5);
+				}
+			}
+		}
+		return null;
+	}
+}

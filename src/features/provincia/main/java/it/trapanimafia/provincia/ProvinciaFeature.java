@@ -42,6 +42,7 @@ public final class ProvinciaFeature implements ModInitializer {
 		it.trapanimafia.provincia.politica.Urne.register();
 		it.trapanimafia.provincia.politica.Scrivania.register();
 		it.trapanimafia.provincia.orto.Orti.register();
+		it.trapanimafia.provincia.podere.Terreni.register();
 		Associazioni.register();
 		it.trapanimafia.provincia.fuoco.Fuochi.register();
 	}

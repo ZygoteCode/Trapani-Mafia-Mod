@@ -1,0 +1,210 @@
+package it.trapanimafia.provincia.podere;
+
+import it.trapanimafia.core.provincia.Tempo;
+import it.trapanimafia.provincia.Filiera;
+import it.trapanimafia.world.gen.CityHash;
+
+/**
+ * A farm somebody works (phase 25 [IT-12 to IT-19]): how its plants are, the weeds, the water, what has been pruned; what will be picked, what stands in the crates; the well, the turn of the irrigation. It
+ * lives a day at a time, also when nobody is there. Saved as its fields. Pure.
+ */
+public final class Podere {
+	/** How it is held; a neighbour that has bought it is nobody's player. */
+	public static final String PROPRIETA = "proprieta", AFFITTO = "affitto", BANDO = "bando", VICINO = "vicino";
+	/** How many plants make a pruning, how many people a team. */
+	public static final int POTATE = 16, SQUADRA = 3;
+	/** How long the office takes for a well, and the rig to drill it. */
+	public static final int ISTRUTTORIA = 5, SCAVO = 3;
+
+	public String chi = "", nome = "", id = "", titolo = "";
+	/** Since when, until when it is let (never, for who owns it), the last day lived. */
+	public long dal, fino = Long.MAX_VALUE, giorno;
+	public double salute = 70, erba = 30, acqua = 60;
+	public int potate;
+	/** What troubles the plants, and since when; empty for nothing. */
+	public String malanno = "";
+	public long malannoDal;
+	/** Kilos: still on the plants, once the season has begun; picked and in the crates; the day of the last picking; how many loads have been delivered in all. */
+	public int attesi, cassette, consegne;
+	public long colte;
+	/** The day a team comes, or none. */
+	public long squadra = -1;
+	/** The well: asked for on a day, being drilled since a day, done. The turn of the irrigation: whether one is a member, the last day one has opened, how many times out of turn. */
+	public long pozzoChiesto = -1, pozzoScavo = -1, aperta = -1;
+	public boolean pozzo, consorzio;
+	public int abusi;
+
+	public static Podere nuovo(String who, String name, Particella p, String title, long day) {
+		Podere o = new Podere();
+		o.chi = who;
+		o.nome = name;
+		o.id = p.id();
+		o.titolo = title;
+		o.dal = day;
+		o.giorno = day;
+		if (title.equals(BANDO)) { // nobody has been there for years
+			o.salute = 34;
+			o.erba = 100;
+			o.acqua = 40;
+		}
+		o.stagione(day);
+		return o;
+	}
+
+	public Particella dove() {
+		return Particella.di(id);
+	}
+
+	Coltura coltura() {
+		return dove().coltura();
+	}
+
+	private Filiera filiera() {
+		return Filiera.di(coltura().filiera);
+	}
+
+	private long tiro(long day, int salt) {
+		return Math.floorMod(CityHash.mix(id.hashCode() * 31L + salt * 7_919L ^ day * 0x9E3779B97F4A7C15L), 100L);
+	}
+
+	/** Lives until a day. */
+	public void fino(long day) {
+		for (long d = Math.max(giorno + 1, day - 56); d <= day; d++) {
+			avanza(d, Tempo.di(d), Tempo.mese(d));
+		}
+		giorno = Math.max(giorno, day);
+	}
+
+	void avanza(long day, Tempo.Giorno weather, int month) {
+		sera(day - 1, 24);
+		boolean green = month >= 10 || month <= 5;
+		erba = Math.min(100, erba + (green ? weather.pioggia() > 0 ? 9 : 5 : 1.5));
+		double hot = weather.massima() >= 30 ? 1.7 : weather.massima() >= 23 ? 1 : 0.3;
+		acqua = Math.clamp(acqua - coltura().sete * hot + weather.pioggia() * 4, 0, 100);
+		if (malanno.isEmpty()) {
+			String may = switch (coltura()) {
+				case VITE -> month >= 4 && month <= 6 && weather.pioggia() >= 4 ? "peronospora" : "";
+				case OLIVO -> month >= 8 && month <= 10 && weather.massima() < 31 ? "mosca" : "";
+				case AGRUMI -> month >= 5 && month <= 9 ? "cocciniglia" : "";
+			};
+			if (!may.isEmpty() && tiro(day, 3) < (coltura() == Coltura.VITE ? 45 : 14)) {
+				malanno = may;
+				malannoDal = day;
+			}
+		} else if (day - malannoDal > 9) { // it has done what it could
+			malanno = "";
+		}
+		double thirst = acqua <= 0 ? coltura() == Coltura.AGRUMI ? 5 : 2.5 : 0;
+		salute = Math.clamp(salute + (thirst > 0 ? -thirst : 1.6) - (erba > 60 ? 2.4 : 0) - (!malanno.isEmpty() && day - malannoDal >= 2 ? 5 : 0), 12, 100);
+		stagione(day);
+		if (cassette > 0 && day - colte > 3) { // nobody has taken them away
+			cassette = cassette * 7 / 10;
+		}
+		if (pozzoScavo >= 0 && day - pozzoScavo >= SCAVO) {
+			pozzo = true;
+			pozzoScavo = -1;
+		}
+	}
+
+	/** The season begins: so many kilos hang from the plants. It ends: what is left is for the birds, and one starts again. */
+	private void stagione(long day) {
+		boolean now = filiera().raccoglie(day), before = filiera().raccoglie(day - 1);
+		if (now && (!before || day == dal)) {
+			attesi = resa(day);
+		} else if (!now && before) {
+			attesi = 0;
+			potate = 0;
+		}
+	}
+
+	/** How many kilos it gives this year. */
+	int resa(long day) {
+		double year = filiera().annata(day), cared = 0.22 + 0.55 * salute / 100 + 0.23 * Math.min(1, potate / (double) POTATE);
+		return (int) Math.round(dove().mq() / 10_000.0 * coltura().resa * year * cared / 10) * 10;
+	}
+
+	/** Whether the pruning, that gives a quarter of the harvest, can be done now. */
+	public boolean siPota(int month) {
+		return coltura().pota(month) && potate < POTATE;
+	}
+
+	/** In the afternoon who has been hired for the day has done it. @return the kilos picked, 0 for none, -1 when the season is over and the money goes back */
+	public int sera(long day, double hour) {
+		if (squadra < 0 || squadra > day || squadra == day && hour < 15) {
+			return 0;
+		}
+		if (!filiera().alLavoro(squadra)) { // rain, or Sunday: the first good day
+			for (long d = squadra + 1; d <= squadra + 9; d++) {
+				if (filiera().alLavoro(d)) {
+					squadra = d;
+					return squadra <= day ? sera(day, hour) : 0;
+				}
+			}
+			squadra = -1;
+			return -1;
+		}
+		int got = coglie(SQUADRA * coltura().aPersona, squadra);
+		squadra = -1;
+		return got;
+	}
+
+	/** Picks so many kilos, as many as there are. */
+	public int coglie(int kilos, long day) {
+		int got = Math.min(kilos, attesi);
+		attesi -= got;
+		cassette += got;
+		if (got > 0) {
+			colte = day;
+		}
+		return got;
+	}
+
+	/** How good what is in the crates is: the sugar of the grapes, the yield of the olives. It falls when it waits. */
+	public double qualita(long day) {
+		double base = coltura() == Coltura.VITE ? 19.4 : 14.4, late = 0;
+		if (coltura() == Coltura.VITE) { // picked at the end of the season it is sweeter
+			for (long d = day; filiera().raccoglie(d - 1) && late < 5; d--) {
+				late++;
+			}
+		}
+		return Math.round((base + salute / 100 * 2.2 + late * 0.25 - Math.max(0, day - colte - 1) * 1.1) * 10) / 10.0;
+	}
+
+	/** Cuts the weeds. */
+	public boolean zappa(double much) {
+		if (erba < 4) {
+			return false;
+		}
+		erba = Math.max(0, erba - much);
+		return true;
+	}
+
+	// ------------------------------------------------------------------ the water
+
+	/** The day of the week the irrigation passes here, and from which hour: four hours at dawn, or before the evening. */
+	public int turno() {
+		return Math.floorMod(id.hashCode() * 31, 6);
+	}
+
+	public double turnoDalle() {
+		return (id.hashCode() & 8) == 0 ? 6 : 16;
+	}
+
+	/** Opens the sluice: "si" in one's turn, "gia" twice in a day, "richiamo" the first time out of turn, "multa" after that. */
+	public String apre(long day, int weekday, double hour) {
+		if (aperta == day) {
+			return "gia";
+		}
+		if (weekday == turno() && hour >= turnoDalle() && hour < turnoDalle() + 4) {
+			aperta = day;
+			acqua = 100;
+			return "si";
+		}
+		return ++abusi == 1 ? "richiamo" : "multa";
+	}
+
+	/** Whether the paper for the well has come. */
+	public boolean autorizzato(long day) {
+		return pozzoChiesto >= 0 && day - pozzoChiesto >= ISTRUTTORIA;
+	}
+}

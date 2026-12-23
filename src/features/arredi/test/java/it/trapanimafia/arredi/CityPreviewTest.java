@@ -315,6 +315,16 @@ class CityPreviewTest {
 						System.out.println("politica fuori " + u.id() + " a " + u.x() + "," + u.z());
 					}
 				}
+			} else if (v[0].equals("poderi")) { // poderi/comune/n[/libero]: the edge of a farm, at work or as it is offered
+				var land = it.trapanimafia.provincia.podere.Particella.di(v[1] + "/" + v[2]);
+				var farm = v.length > 3 ? null : it.trapanimafia.provincia.podere.Podere.nuovo("x", "Pina", land, "proprieta", now.day());
+				if (farm != null) {
+					farm.cassette = 2_600;
+					farm.pozzo = farm.consorzio = true;
+				}
+				for (var thing : it.trapanimafia.provincia.podere.Fondo.cose(land, farm, now.day())) {
+					System.out.println("podere " + thing.id() + " " + town.raise(thing));
+				}
 			} else if (v[0].equals("orti")) { // orti/comune: the garden plots of a town on the day
 				var comune = it.trapanimafia.core.provincia.Comuni.of(v[1]);
 				for (var thing : it.trapanimafia.provincia.orto.Lotti.diTutti(comune, now.day())) {

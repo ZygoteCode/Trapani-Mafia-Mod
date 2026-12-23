@@ -67,6 +67,22 @@ public final class Conferimento {
 			long price = Math.max(1, Math.round(f.quota(day) * (1 + (quality - usual) * 0.055)));
 			return new Bolletta(tare + net, tare, Math.round(quality * 10) / 10.0, price, price * net);
 		}
+
+		/** The ticket of a load of one's own: so many kilos, that good. */
+		public static Bolletta mia(Filiera f, long day, int kilos, double quality, int damage) {
+			int net = kilos * (100 - Math.clamp(damage, 0, 60)) / 100;
+			long price = Math.max(1, Math.round(f.quota(day) * (1 + Math.clamp((quality - (f.id().equals("vino") ? 20.6 : 15.4)) * 0.055, -0.4, 0.3))));
+			return new Bolletta(3_200 + net, 3_200, quality, price, price * net);
+		}
+	}
+
+	/** A load of one's own land: how much, how good, and what happens to the money when it has been weighed (phase 25 [IT-17, IT-18]). */
+	public interface Carico {
+		int chili();
+
+		double qualita();
+
+		void arriva(ServerPlayer p, Bolletta b);
 	}
 
 	/** Client -> server: from the page of the harvests, «I take a load there». */
@@ -85,16 +101,18 @@ public final class Conferimento {
 		final Opificio to;
 		final long day;
 		final double way;
+		final Carico own;
 		/** How many times it was too fast in a bend, and when the last. */
 		int persi;
 		long last;
 		float yaw = Float.NaN;
 
-		Viaggio(UUID tractor, Opificio to, long day, double way) {
+		Viaggio(UUID tractor, Opificio to, long day, double way, Carico own) {
 			this.tractor = tractor;
 			this.to = to;
 			this.day = day;
 			this.way = way;
+			this.own = own;
 		}
 	}
 
@@ -113,7 +131,19 @@ public final class Conferimento {
 		});
 	}
 
+	/** Sets off with a load of one's own from a field to the nearest winery or mill. */
+	public static void parte(ServerPlayer p, String works, Carico own) {
+		Opificio o = Opificio.vicino(works, p.getX(), p.getZ());
+		if (o != null) {
+			prendi(p, new Prendi(o.comune(), o.cosa()), own);
+		}
+	}
+
 	private static void prendi(ServerPlayer p, Prendi q) {
+		prendi(p, q, null);
+	}
+
+	private static void prendi(ServerPlayer p, Prendi q, Carico own) {
 		if (!(p.level() instanceof ServerLevel city) || city.dimension() != TrapaniWorld.LEVEL) {
 			return;
 		}
@@ -121,7 +151,7 @@ public final class Conferimento {
 		Opificio o = Opificio.di(q.comune(), q.cosa());
 		double way = o == null ? 0 : Math.hypot(p.getX() - o.arrivoX(), p.getZ() - o.arrivoZ());
 		String why = o == null || !Opifici.aperto(o, day, CityCalendar.hour(clock)) || !Opifici.filiera(o).alLavoro(day) ? "non_ora" : VIAGGI.containsKey(p.getUUID()) ? "gia" : !Autoscuola.licensed(p, VehicleType.TRATTORE) ? "patente"
-				: way < FUORI ? "in_campagna" : way > 14_000 ? "lontano" : null;
+				: own != null ? null : way < FUORI ? "in_campagna" : way > 14_000 ? "lontano" : null;
 		CityRepository.Loaded data = why != null ? null : CityRepository.at(p.getBlockX(), p.getBlockZ());
 		CityLocator.StreetHit hit = data == null ? null : CityLocator.nearestStreet(data, p.getX(), p.getZ(), 70);
 		double[] park = hit == null ? null : RoadWalk.park(hit.road(), p.getBlockX(), p.getBlockZ());
@@ -139,7 +169,7 @@ public final class Conferimento {
 		if (!city.addFreshEntity(tractor)) {
 			return;
 		}
-		VIAGGI.put(p.getUUID(), new Viaggio(tractor.getUUID(), o, day, way));
+		VIAGGI.put(p.getUUID(), new Viaggio(tractor.getUUID(), o, day, way, own));
 		meta(p, o);
 		PhoneService.notify(p, Component.translatable(KEY + "mittente"), "comune", Component.translatable(KEY + "partenza." + o.cosa(), name, o.via(), CityCalendar.clock(Opifici.chiude(o))));
 	}
@@ -187,13 +217,17 @@ public final class Conferimento {
 
 	private static void pesa(ServerLevel city, ServerPlayer p, Viaggio v, long day) {
 		Filiera f = Opifici.filiera(v.to);
-		Bolletta b = Bolletta.pesa(f, day, CityHash.mix(day * 977 + p.getUUID().getLeastSignificantBits()), v.persi * 4);
+		Bolletta b = v.own != null ? Bolletta.mia(f, day, v.own.chili(), v.own.qualita(), v.persi * 4) : Bolletta.pesa(f, day, CityHash.mix(day * 977 + p.getUUID().getLeastSignificantBits()), v.persi * 4);
 		String town = Comuni.of(v.to.comune()).nome();
 		meta(p, null);
 		VehiclesFeature.ritira(v.tractor);
 		city.playSound(null, p.blockPosition(), SoundEvents.NOTE_BLOCK_BIT.value(), SoundSource.BLOCKS, 0.8f, 1.4f);
 		p.sendSystemMessage(Component.translatable(KEY + "bolletta", town, chili(b.lordo()), chili(b.tara()), chili(b.netto())).withStyle(ChatFormatting.YELLOW));
 		p.sendSystemMessage(Component.translatable(KEY + "qualita." + v.to.cosa(), String.format(java.util.Locale.ITALY, "%.1f", b.qualita()), Money.format(b.alChilo()), Money.format(b.valore())).withStyle(ChatFormatting.YELLOW));
+		if (v.own != null) { // it is one's own: the money is of who has grown it
+			v.own.arriva(p, b);
+			return;
+		}
 		long pay = 1_500 + Math.min(4_500, (long) (v.way * 0.45)) - Math.min(1_200, v.persi * 200L);
 		EconomyService.earn(p, pay, true, "trapani_mafia.ledger.conferimento", town);
 		StatoProvincia s = ProvinciaServer.today(city.getServer());

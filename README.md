@@ -23,7 +23,7 @@ Trapani Mafia Mod è una mod **Fabric** per **Minecraft Java Edition 26.4** che 
 
 **Terra, orto e impresa, in breve (fase 25, in corso)**
 
-- In ogni comune si affitta un orto: si semina di stagione, si annaffia con l'acqua che c'è, si raccoglie; d'estate salsa e *strattu* in cortile, ordini delle trattorie e cassetta del sabato ([docs/TERRA.md](docs/TERRA.md)).
+- In ogni comune si affitta un orto: si semina di stagione, si annaffia con l'acqua che c'è, si raccoglie; d'estate salsa e *strattu* in cortile, ordini delle trattorie e cassetta del sabato; vigne e uliveti da comprare, affittare o avere a bando ([docs/TERRA.md](docs/TERRA.md)).
 
 **Politica ed elezioni, in breve (fase 24, in corso)**
 

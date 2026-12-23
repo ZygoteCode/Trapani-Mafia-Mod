@@ -25,6 +25,7 @@
 
 ### Terra, orto e impresa (fase 25)
 - **Gli orti del Comune** nei 25 comuni: si affitta un lotto, si semina di stagione, si annaffia, si strappano le erbacce, si raccoglie. I pensionati del lotto accanto danno consigli.
+- **I poderi**: vigne e uliveti veri della mappa da comprare dal notaio (se il confinante non esercita la prelazione), prendere in affitto o ottenere a bando. Si pota, si zappa, si irriga, si raccoglie da soli o con una squadra in regola, si porta tutto alla cantina o al frantoio.
 - **Il cortile**: la salsa nella quadara, lo *strattu* al sole, i pomodori secchi, le melanzane sott'olio. Le trattorie ordinano, le famiglie aspettano la cassetta del sabato.
 - Cinque prodotti nuovi: melanzane, zucchine, fave, lattuga, carciofi.
 

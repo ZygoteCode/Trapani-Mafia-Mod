@@ -16,3 +16,13 @@ Lo studio è in [studi/IMPRESA_TERRA_LAVORO.md](studi/IMPRESA_TERRA_LAVORO.md). 
 - **Sole**: `Orto.sole` cresce nei giorni senza pioggia e torna indietro con i temporali.
 - **Ordini**: prezzo del fruttivendolo per 1,6. **Cassette**: € 7 l'una, da due a otto famiglie; saltare un sabato ne fa perdere due.
 - Pezzi: `tools/gen_dispensa.py`.
+
+## I poderi (`provincia/podere`)
+- **Dove**: `podere/particelle.json`, scritto da `PodereTest.theLandRegister` con `TRAPANI_PODERI=1` (circa un minuto). Fino a quattro campi per comune: i primi due in vendita, il terzo in affitto, il quarto a bando. Fogli, particelle, prezzi e proprietari sono inventati.
+- **Numeri**: `podere/terre.json`; nessuno è ancora stato confrontato con una fonte ufficiale (`verificato: false`).
+- **Comprare**: caparra del 10%, tre giorni al confinante (esercita circa una volta su cinque), poi quattordici per firmare in banca o in municipio. Chi ha già consegnato un raccolto paga il registro da coltivatore.
+- **Bando**: punti per il piano, per chi non ha altra terra, per chi ha casa nel comune, contro due altri candidati.
+- **L'anno**: `Podere.avanza` un giorno alla volta; la resa nasce il primo giorno della stagione da salute, potatura e annata della `Filiera`.
+- **Consegna**: `Conferimento.Carico`; i chili escono dalle cassette solo quando sono pesati, quindi un viaggio interrotto non fa perdere nulla.
+- **Conti provati** (`PodereTest`, 40 poderi per quattro anni, senza affitto né prezzo della terra): circa 420 euro l'anno a chi raccoglie soltanto, 1.050 a chi passa ogni nove giorni, 1.230 a chi segue tutto.
+- **Anteprima**: `TRAPANI_PAESE="poderi/<comune>/<n>[/libero]"`. Pezzi: `tools/gen_podere.py`.

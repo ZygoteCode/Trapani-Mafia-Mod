@@ -1,0 +1,325 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "trapani_mafia:block/arredi/podere",
+		"particle": "trapani_mafia:block/arredi/podere"
+	},
+	"elements": [
+		{
+			"name": "ramo_0",
+			"from": [
+				-1,
+				0,
+				5
+			],
+			"to": [
+				11,
+				11,
+				5.02
+			],
+			"rotation": {
+				"angle": 45,
+				"axis": "y",
+				"origin": [
+					5,
+					0,
+					5
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						12,
+						12
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						12,
+						12
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "ramo_1",
+			"from": [
+				-1,
+				0,
+				5
+			],
+			"to": [
+				11,
+				11,
+				5.02
+			],
+			"rotation": {
+				"angle": -45,
+				"axis": "y",
+				"origin": [
+					5,
+					0,
+					5
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						12,
+						12
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						12,
+						12
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "ramo_2",
+			"from": [
+				5,
+				0,
+				10
+			],
+			"to": [
+				17,
+				13,
+				10.02
+			],
+			"rotation": {
+				"angle": 20,
+				"axis": "y",
+				"origin": [
+					11,
+					0,
+					10
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						12,
+						12
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						12,
+						12
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "ramo_3",
+			"from": [
+				5,
+				0,
+				10
+			],
+			"to": [
+				17,
+				13,
+				10.02
+			],
+			"rotation": {
+				"x": 0,
+				"y": -70,
+				"z": 0,
+				"origin": [
+					11,
+					0,
+					10
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						12,
+						12
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						12,
+						12
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "ramo_4",
+			"from": [
+				2,
+				0,
+				13
+			],
+			"to": [
+				14,
+				8,
+				13.02
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						12,
+						12
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						12,
+						12
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "ramo_5",
+			"from": [
+				-3,
+				0,
+				12
+			],
+			"to": [
+				9,
+				7,
+				12.02
+			],
+			"rotation": {
+				"x": 0,
+				"y": 90,
+				"z": 0,
+				"origin": [
+					3,
+					0,
+					12
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						12,
+						12
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						12,
+						12
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "groviglio",
+			"from": [
+				3,
+				0.4,
+				4
+			],
+			"to": [
+				13,
+				7,
+				13
+			],
+			"rotation": {
+				"angle": 15,
+				"axis": "y",
+				"origin": [
+					8,
+					0,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						12,
+						12
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						8,
+						8,
+						12,
+						12
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						12,
+						12
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						8,
+						8,
+						12,
+						12
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						8,
+						8,
+						12,
+						12
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}
