@@ -363,3 +363,7 @@ Prove: `GiornataCittadinoTest` (sul censimento, le vie e le linee veri: nessun b
 - `events/chiesa/Dispensa`, `Giro`, `Banco`, `PaginaParrocchia` (puri) e `Caritas` (server): la dispensa di ogni parrocchia, i giri dei volontari, il banco dei pacchi. Una parrocchia su due distribuisce davanti alla chiesa, le altre portano a casa. Da sole coprono in media l'87% del bisogno; con l'aiuto di un giocatore si arriva quasi al 100%.
 - Chi riceve non viene mai nominato né indicato al giocatore; nessun compenso in denaro per chi aiuta, solo un quartiere che lo conosce meglio.
 - `realestate/Pagine.mostra` apre una pagina scritta dal server su un foglio (`FoglioScreen`), per bacheche e sportelli.
+- `world/guide/Anno` (puro): i giorni con un nome e le stagioni dell'anno liturgico nel ciclo di 28 giorni; `Messe` ne tiene conto.
+- `events/chiesa/Clero`: chi segue quale chiesa e che cosa fa ogni prete a ogni ora. Dove la messa non la può dire lui, viene un prete da fuori: non si vede, la gente ci va lo stesso.
+- `events/chiesa/Rione` e `Patroni` (puri), `Canonica` (server): le feste di rione, la colletta, il sacrestano, le messe per i propri cari, il foglio della domenica. I banchi usano gli stessi pezzi delle feste dei paesi (`FestaPaese.arco`, `FestaPaese.vicino`).
+- Anteprime: `TRAPANI_PAESE=chiese/x` mette bacheche, foglie, archi, banchi e luminarie del giorno; `TRAPANI_RIONE=1` mette la banda e chi ascolta; `tools/preview_foglio.py` disegna i fogli.

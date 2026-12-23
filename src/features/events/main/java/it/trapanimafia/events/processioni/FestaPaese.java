@@ -42,7 +42,7 @@ public final class FestaPaese {
 		Paesani.register(FestaPaese::venditori);
 		net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
 			if (hand != net.minecraft.world.InteractionHand.MAIN_HAND || !(player instanceof ServerPlayer p) || !(level instanceof ServerLevel city) || city.dimension() != it.trapanimafia.world.TrapaniWorld.LEVEL
-					|| !net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(city.getBlockState(hit.getBlockPos()).getBlock()).getPath().equals("banchetto_calia") || festa(p.getX(), p.getZ(), CityCalendar.day(city.getOverworldClockTime())) == null) {
+					|| !net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(city.getBlockState(hit.getBlockPos()).getBlock()).getPath().equals("banchetto_calia") || festa(p.getX(), p.getZ(), CityCalendar.day(city.getOverworldClockTime())) == null && !it.trapanimafia.events.chiesa.Rione.festa(p.getX(), p.getZ(), CityCalendar.day(city.getOverworldClockTime()))) {
 				return net.minecraft.world.InteractionResult.PASS;
 			}
 			return calia(p);
@@ -148,7 +148,7 @@ public final class FestaPaese {
 	}
 
 	/** A piece at the nearest level place round a point, not nearer than so much, wherever it fits. */
-	private static SetUps.SetUp vicino(String id, String piece, double[] about, int near, int far, double from) {
+	public static SetUps.SetUp vicino(String id, String piece, double[] about, int near, int far, double from) {
 		List<Supplier<Map<BlockPos, BlockState>>> places = new ArrayList<>();
 		for (int r = near; r < far; r += 3) {
 			for (int k = 0; k < 14; k++) {
@@ -173,8 +173,25 @@ public final class FestaPaese {
 	 * @param narrower how many steps the poles stand off the walls
 	 */
 	private static Map<BlockPos, BlockState> arco(CityRepository.Loaded data, Percorso way, double w, int narrower) {
-		double[] p = way.point(w, 0);
-		double rad = Math.toRadians(way.yaw(w));
+		return arco(data, way.point(w, 0), way.yaw(w), narrower);
+	}
+
+	/** An arch over the street at a place, for the feast of a quarter (phase 23): where it fits, a little along the street or with its poles nearer. */
+	public static SetUps.SetUp arco(String id, CityRepository.Loaded data, double[] at, double yaw, double from) {
+		List<Supplier<Map<BlockPos, BlockState>>> places = new ArrayList<>();
+		boolean alongX = Math.abs(Math.sin(Math.toRadians(yaw))) > 0.7;
+		for (int shift : new int[] {0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5}) {
+			for (int in = 0; in < 4; in++) {
+				double[] p = {at[0] + (alongX ? shift : 0), at[1] + (alongX ? 0 : shift)};
+				int narrower = in;
+				places.add(() -> arco(data, p, yaw, narrower));
+			}
+		}
+		return new SetUps.SetUp(id, (int) Math.floor(at[0]), (int) Math.floor(at[1]), from, 24, places.getFirst(), places.subList(1, places.size()));
+	}
+
+	private static Map<BlockPos, BlockState> arco(CityRepository.Loaded data, double[] p, double yaw, int narrower) {
+		double rad = Math.toRadians(yaw);
 		boolean alongX = Math.abs(Math.sin(rad)) > Math.abs(Math.cos(rad)); // the street goes east and west: the arch north and south
 		int x = (int) Math.floor(p[0]), z = (int) Math.floor(p[1]), dx = alongX ? 0 : 1, dz = alongX ? 1 : 0, y = CityTerrain.streetY(x, z);
 		int[] end = new int[2];

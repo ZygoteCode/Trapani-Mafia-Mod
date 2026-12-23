@@ -57,7 +57,8 @@ public final class Messe {
 	}
 
 	public static boolean festivo(long day) {
-		return CityCalendar.weekday(day) == 6 || CityCalendar.holiday(day);
+		Anno.Momento m = Anno.momento(day);
+		return CityCalendar.weekday(day) == 6 || CityCalendar.holiday(day) || m != null && m.festa;
 	}
 
 	/** The hours of a church on a day; none where nobody says mass, none on Good Friday, when there is none anywhere. */
@@ -67,6 +68,13 @@ public final class Messe {
 		}
 		if (whose != Comunita.PARROCCHIA) {
 			return CityCalendar.weekday(day) == 6 ? new double[] {whose == Comunita.ORTODOSSA ? 10 : 10.5} : new double[0];
+		}
+		double night = Anno.notte(day);
+		if (night > 0) { // the vigil has the whole evening to itself; on the eve of Christmas there are the masses of the morning too
+			double[] before = Anno.momento(day) == Anno.Momento.VEGLIA ? new double[0] : FESTIVI[(int) tiro(church, 0, 1, FERIALI.length)];
+			double[] out = java.util.Arrays.copyOf(before, before.length + 1);
+			out[before.length] = night;
+			return out;
 		}
 		int own = (int) tiro(church, 0, 1, FERIALI.length);
 		if (festivo(day)) {
@@ -128,6 +136,13 @@ public final class Messe {
 			return new Cerimonia(Tipo.CRESIMA, 16);
 		}
 		return tiro(church, day, 7, 100) < 38 ? new Cerimonia(Tipo.BATTESIMO, 13) : null;
+	}
+
+	/** The same on a day: Ash Wednesday, the Dead, Christmas bring to church those who do not go every Sunday. */
+	public static int fedeli(int age, long day) {
+		Anno.Momento m = Anno.momento(day);
+		int share = fedeli(age, festivo(day));
+		return m == null ? share : Math.min(80, m == Anno.Momento.VEGLIA || m == Anno.Momento.CENERI || m == Anno.Momento.DEFUNTI ? Math.max(share * m.affluenza / 100, age >= 40 ? 14 : age >= 14 ? 4 : 0) : share * m.affluenza / 100);
 	}
 
 	/** The share of those of an age who go, in hundredths. */

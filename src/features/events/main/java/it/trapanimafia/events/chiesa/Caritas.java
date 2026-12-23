@@ -59,7 +59,7 @@ public final class Caritas {
 			public Pagina pagina(ServerPlayer p, String about) {
 				Chiesa c = chiesa(p, about);
 				long clock = p.level().getServer().overworld().getOverworldClockTime(), day = CityCalendar.day(clock);
-				return c == null ? null : PaginaParrocchia.di(c, dispensa(p.level().getServer(), c.ref(), day), GIRI.di(p.level().getServer()).get(p.getUUID().toString()), difficolta(p, day), cibo(p).size(), day, CityCalendar.hour(clock));
+				return c == null ? null : PaginaParrocchia.di(c, dispensa(p.level().getServer(), c.ref(), day), GIRI.di(p.level().getServer()).get(p.getUUID().toString()), difficolta(p, day), cibo(p).size(), Canonica.turno(p, day), day, CityCalendar.hour(clock));
 			}
 
 			@Override
@@ -80,8 +80,12 @@ public final class Caritas {
 		if (c == null) {
 			return false;
 		}
-		Pagine.mostra(p, "parrocchia:" + c.x() + "," + c.z());
+		apri(p, c);
 		return true;
+	}
+
+	static void apri(ServerPlayer p, Chiesa c) {
+		Pagine.mostra(p, "parrocchia:" + c.x() + "," + c.z());
 	}
 
 	private static Chiesa chiesa(ServerPlayer p, String about) {
@@ -153,6 +157,9 @@ public final class Caritas {
 		long clock = server.overworld().getOverworldClockTime(), day = CityCalendar.day(clock);
 		double hour = CityCalendar.hour(clock);
 		String[] w = action.split(":");
+		if (Canonica.tasto(p, c, w, day, hour)) {
+			return;
+		}
 		switch (w[0]) {
 			case "offri" -> {
 				for (long cents : PaginaParrocchia.OFFERTE) {

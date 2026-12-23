@@ -259,6 +259,32 @@ class GenteAnteprimaTest {
 				}
 			}
 		}
+		// the feast of a quarter in the evening: the band and those who listen: TRAPANI_RIONE, any value (phase 23)
+		for (var q : System.getenv("TRAPANI_RIONE") == null ? List.<it.trapanimafia.world.city.CityFeatures.Poi>of() : it.trapanimafia.world.CityRepository.get().data().pois()) {
+			var c = q.kind() != it.trapanimafia.world.city.CityEnums.PoiKind.PLACE_OF_WORSHIP ? null : it.trapanimafia.events.chiesa.Parrocchie.di(it.trapanimafia.world.CityRepository.get(), q);
+			if (c == null || it.trapanimafia.events.chiesa.Rione.prossima(c, day) != day || c.sagrato()[0] < x0 || c.sagrato()[0] >= x1 || c.sagrato()[1] < z0 || c.sagrato()[1] >= z1) {
+				continue;
+			}
+			List<Resident> near = all.stream().flatMap(g -> g.census().residents().stream()).filter(r -> r.identity().age() >= 8).sorted(java.util.Comparator.comparingDouble(r -> Math.hypot(r.home().doorX() - c.x(), r.home().doorZ() - c.z()))).limit(42).toList();
+			int players = it.trapanimafia.events.chiesa.Rione.BANDISTI, k = 0;
+			for (Resident r : near) {
+				boolean plays = k < players && r.identity().age() >= 18;
+				if (!plays && k < players) {
+					continue;
+				}
+				long h = it.trapanimafia.world.gen.CityHash.mix(r.id().getLeastSignificantBits() ^ c.ref());
+				int[] at = plays ? it.trapanimafia.events.chiesa.Rione.banda(c, k) : it.trapanimafia.events.chiesa.Rione.posto(c, h);
+				boolean trumpet = k % 3 == 1, drum = k == 3, big = k == 5;
+				Map<String, Object> o = person(r, "CHURCH", new int[] {0, 0}, Aspetto.of(Vestire.look(r, plays ? it.trapanimafia.residents.model.Abito.BANDISTA : it.trapanimafia.residents.model.Abito.CIVILE, day)), plays ? Accessorio.BERRETTO_BANDA : null,
+						!plays ? null : big ? Accessorio.MAZZA : drum ? Accessorio.BACCHETTA : trumpet ? Accessorio.TROMBA : Accessorio.CLARINETTO, !plays ? null : big ? Accessorio.GRANCASSA : drum ? Accessorio.TAMBURO : null,
+						!plays ? h % 3 == 0 ? it.trapanimafia.residents.model.Gesto.APPLAUDE : null : big ? it.trapanimafia.residents.model.Gesto.GRANCASSA : drum ? it.trapanimafia.residents.model.Gesto.TAMBURO : trumpet ? it.trapanimafia.residents.model.Gesto.TROMBA : it.trapanimafia.residents.model.Gesto.CLARINETTO);
+				o.put("x", at[0] + 0.5);
+				o.put("z", at[1] + 0.5);
+				o.put("fisso", plays ? new double[] {180, -90, 0, 90}[c.verso()] : Math.toDegrees(Math.atan2(-(c.sagrato()[0] - at[0]), c.sagrato()[1] - at[1])));
+				out.add(o);
+				k++;
+			}
+		}
 		// the queue behind the tanker of the towns: TRAPANI_CODA, any value
 		for (var c : System.getenv("TRAPANI_CODA") == null ? List.<it.trapanimafia.core.provincia.Comuni.Profilo>of() : it.trapanimafia.core.provincia.Comuni.all()) {
 			var middle = it.trapanimafia.core.provincia.Mappa.get().confini(c.istat());

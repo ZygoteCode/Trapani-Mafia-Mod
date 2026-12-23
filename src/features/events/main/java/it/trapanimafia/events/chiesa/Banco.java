@@ -13,9 +13,11 @@ import it.trapanimafia.world.guide.Luoghi;
 import it.trapanimafia.world.guide.Messe.Comunita;
 import it.trapanimafia.world.live.Pieces;
 import it.trapanimafia.world.live.SetUps;
+import net.minecraft.core.BlockPos;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /** What one sees of the work of a parish (phase 23 [CC-15, CC-16]): the table with the parcels on Tuesdays and Fridays, who stands there, and the shops that give what is left. Pure. */
 public final class Banco {
@@ -109,5 +111,35 @@ public final class Banco {
 			p.add("pacco_viveri", x, CityTerrain.streetY(x, z) + 1, z, way);
 			return p.blocks();
 		});
+	}
+
+	/** The leaves the night has left before each church. */
+	static List<SetUps.SetUp> foglie(long day, int x0, int z0, int side) {
+		var data = it.trapanimafia.world.CityRepository.ready(x0 + side / 2, z0 + side / 2);
+		if (data == null) {
+			return null;
+		}
+		List<SetUps.SetUp> out = new ArrayList<>();
+		for (int k : data.index().pois(x0, z0, x0 + side - 1, z0 + side - 1)) {
+			var poi = data.data().pois().get(k);
+			Chiesa c = poi.kind() == it.trapanimafia.world.city.CityEnums.PoiKind.PLACE_OF_WORSHIP ? Parrocchie.di(data, poi) : null;
+			for (int n = 0; c != null && c.comunita() == Comunita.PARROCCHIA && n < Sacrestia.MUCCHI; n++) {
+				out.add(mucchio(c, n));
+			}
+		}
+		return out;
+	}
+
+	/** One of the heaps: each on its own side of the door. */
+	public static SetUps.SetUp mucchio(Chiesa c, int n) {
+		int dx = c.verso() == 1 ? 1 : c.verso() == 3 ? -1 : 0, dz = c.verso() == 2 ? 1 : c.verso() == 0 ? -1 : 0;
+		List<java.util.function.Supplier<Map<BlockPos, net.minecraft.world.level.block.state.BlockState>>> places = new ArrayList<>();
+		for (int more = 0; more < 5; more++) {
+			for (int out = 1; out >= -1; out--) {
+				int along = n == 0 ? -3 - more : n == 1 ? 3 + more : 2 + more, far = n == 2 ? out + 3 : out, x = c.sagrato()[0] + dx * far + dz * along, z = c.sagrato()[1] + dz * far + dx * along;
+				places.add(() -> new Pieces().add("foglie_sagrato", x, CityTerrain.streetY(x, z) + 1, z, n).blocks());
+			}
+		}
+		return new SetUps.SetUp(SetUps.FAR + "foglie/" + c.ref() + "/" + n, c.sagrato()[0], c.sagrato()[1], 6, 20, places.getFirst(), List.copyOf(places.subList(1, places.size())));
 	}
 }

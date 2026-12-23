@@ -15,6 +15,7 @@ import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.city.CityEnums.PoiKind;
 import it.trapanimafia.world.city.CityFeatures.Poi;
 import it.trapanimafia.world.gen.CityHash;
+import it.trapanimafia.world.guide.Anno;
 import it.trapanimafia.world.guide.Luoghi;
 import it.trapanimafia.world.guide.Messe;
 import it.trapanimafia.world.guide.Messe.Comunita;
@@ -62,7 +63,11 @@ public final class Parrocchie {
 			SUONATE.clear();
 			DENTRO.clear();
 			CONTATA.clear();
+			Clero.dimentica();
+			Rione.dimentica();
 		});
+		Programme.register(Clero::duty);
+		Rione.register();
 		Programme.register(Parrocchie::duty);
 		Paesani.register(Parrocchie::duty);
 		SetUps.register(Parrocchie::intorno);
@@ -126,9 +131,10 @@ public final class Parrocchie {
 	/** Who goes to mass: to their own church, to the one of the hours they like; and then a little in the churchyard. Pure but for the map. */
 	static Programme.Duty duty(Resident r, long day, double hour) {
 		boolean feast = Messe.festivo(day);
-		int age = r.identity().age(), share = Messe.fedeli(age, feast);
+		int age = r.identity().age(), share = Messe.fedeli(age, day);
+		double night = Anno.notte(day);
 		Profession.Schedule job = r.profession().schedule();
-		if (hour < 7.2 || hour > 20.4 || share == 0 || !feast && job != Profession.Schedule.RETIRED && job != Profession.Schedule.HOME || job == Profession.Schedule.SHIFT || job == Profession.Schedule.CHURCH) {
+		if (hour < 7.2 || hour > (night > 0 ? 24 : 20.4) || share == 0 || !feast && job != Profession.Schedule.RETIRED && job != Profession.Schedule.HOME || job == Profession.Schedule.SHIFT || job == Profession.Schedule.CHURCH) {
 			return null;
 		}
 		long own = r.id().getLeastSignificantBits();
@@ -172,6 +178,7 @@ public final class Parrocchie {
 				}
 			}
 			assiste(city, p, day, hour);
+			Rione.tick(city, p, day, hour);
 		}
 	}
 
@@ -197,6 +204,7 @@ public final class Parrocchie {
 		double which = day * 24 + mass;
 		if (stayed == 9 && CONTATA.getOrDefault(p.getUUID(), -1.0) != which) { // most of it
 			CONTATA.put(p.getUUID(), which);
+			Canonica.presente(p, c);
 			int seen = 0;
 			for (CittadinoEntity e : city.getEntitiesOfClass(CittadinoEntity.class, p.getBoundingBox().inflate(18, 4, 18), e -> e.resident() != null)) {
 				if (seen++ < 8) {

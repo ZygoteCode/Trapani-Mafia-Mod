@@ -45,6 +45,7 @@ final class Avvisi {
 			it.trapanimafia.events.chiesa.Caritas.offerta(p, pos.getX(), pos.getZ(), 200);
 			return true;
 		}, "cassetta_offerte");
+		Usi.on((p, level, pos, state) -> it.trapanimafia.events.chiesa.Canonica.spazza(p, level, pos), "foglie_sagrato");
 		Usi.on((p, level, pos, state) -> {
 			level.playSound(null, pos, SoundEvents.BOOK_PAGE_TURN.value(), SoundSource.PLAYERS, 0.8f, 1);
 			Gazzetta.read(p);

@@ -269,6 +269,14 @@ class CityPreviewTest {
 					boolean arch = x != null && x.tipo() == it.trapanimafia.world.guide.Messe.Tipo.MATRIMONIO && town.raise(it.trapanimafia.events.chiesa.Parrocchie.arco(c, x.ora()));
 					boolean table = it.trapanimafia.events.chiesa.Dispensa.distribuisce(now.day()) && it.trapanimafia.events.chiesa.Banco.tavolo(c) && town.raise(it.trapanimafia.events.chiesa.Banco.banco(c));
 					up += (board ? 1 : 0) + (arch ? 1 : 0) + (table ? 1 : 0);
+					for (int k = 0; k < it.trapanimafia.events.chiesa.Sacrestia.MUCCHI && c.comunita() == it.trapanimafia.world.guide.Messe.Comunita.PARROCCHIA; k++) {
+						up += town.raise(it.trapanimafia.events.chiesa.Banco.mucchio(c, k)) ? 1 : 0;
+					}
+					for (var feast : it.trapanimafia.events.chiesa.Rione.allestimenti(city, c, now.day())) {
+						boolean raised = town.raise(feast);
+						up += raised ? 1 : 0;
+						System.out.println("festa di " + c.nome() + " " + feast.id() + " " + raised);
+					}
 					if (table) {
 						StringBuilder at = new StringBuilder();
 						for (int k = 0; k < 7; k++) {

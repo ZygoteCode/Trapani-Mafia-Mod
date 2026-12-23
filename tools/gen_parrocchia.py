@@ -18,7 +18,7 @@ from gen_interni_textures import Sheet
 from gen_paese import BOLD, HAND, NARROW, SIDES, board, middle, scribble
 from gen_rifatti import shade, smooth
 
-draft.SIZES.update({"bacheca_parrocchia": 64, "parrocchia_legno": 64, "arco_sposi": 64, "pacco_viveri": 64})
+draft.SIZES.update({"bacheca_parrocchia": 64, "parrocchia_legno": 64, "arco_sposi": 64, "pacco_viveri": 64, "foglie_sagrato": 64})
 
 
 def notices():
@@ -129,10 +129,37 @@ def parcel():
     p.write()
 
 
+def leaves():
+    """What the night leaves before a church: dry leaves, a flyer, some petals."""
+    s = Sheet(64, 64, 8505)
+    rng = random.Random(2305)
+    for y in range(64):
+        for x in range(64):
+            far = ((x - 31.5) ** 2 + (y - 31.5) ** 2) ** 0.5 / (24 + 5 * ((x * 7 + y * 3) % 5) / 4)
+            if far < 1 and rng.random() < 1.2 - far * 0.75:
+                s.px(x, y, shade(hexc(rng.choice(("#A8743A", "#8C5A2C", "#C08A44", "#7A5A34", "#B5602E", "#8E7A3E"))), 0.85 + rng.random() * 0.3))
+    for _ in range(16):
+        x, y, c = rng.randrange(14, 48), rng.randrange(14, 48), hexc(rng.choice(("#F3E9D6", "#EFA9B8", "#D9C27A", "#6E8A44")))
+        for dx, dy in ((0, 0), (1, 0), (0, 1), (1, 1)):
+            s.px(x + dx, y + dy, c)
+    s.save("foglie_sagrato")
+    t = "foglie_sagrato"
+    p = Piece(t, t)
+    sheet, small = R(t, 0, 0, 64, 64), R(t, 14, 14, 50, 50)
+    p.box("strato", (0.5, 0.1, 0.5), (15.5, 0.12, 15.5), sheet, "up down")
+    p.box("mucchio_a", (3, 0.12, 3.4), (12.6, 1.4, 12), small, SIDES + " up", turn=("y", 22.5, (8, 0, 8)))
+    p.box("mucchio_b", (4.8, 1.4, 5), (10.8, 2.6, 10.4), small, SIDES + " up", turn=("y", -22.5, (8, 0, 8)))
+    p.box("mucchio_c", (6.4, 2.6, 6.4), (9.4, 3.4, 9), small, SIDES + " up", turn=("y", 45, (8, 0, 8)))
+    for k, (x, z, a) in enumerate(((2.2, 11.6, 30), (12.6, 4.2, -20), (11.6, 12.4, 45))):  # some that stand on edge
+        p.box("foglia_%d" % k, (x, 0.1, z), (x + 2.2, 1.7, z + 0.1), R(t, 24, 24, 34, 32), "north south", turn=("y", a, (x + 1, 0, z)))
+    p.write()
+
+
 if __name__ == "__main__":
     draft.OUT = os.path.join(PACK, "models", "block", "parrocchia")
     shutil.rmtree(draft.OUT, ignore_errors=True)
     notices()
     arch()
     parcel()
+    leaves()
     print("drafts in", draft.OUT, len(os.listdir(draft.OUT)))

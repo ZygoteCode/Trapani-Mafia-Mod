@@ -27,6 +27,9 @@
 - **Le chiese vivono**: ognuna con i suoi orari, le campane prima della messa, la bacheca, la gente che entra e poi si ferma a parlare sul sagrato.
 - **Matrimoni, prime comunioni, cresime e battesimi** della gente del quartiere, con gli abiti della festa, l'arco di fiori e i petali. Gli amici vengono invitati.
 - **La dispensa delle parrocchie**: offerte, spesa donata, il giro dell'invenduto delle botteghe prima della chiusura, i pacchi a chi non può uscire, il banco il martedì e il venerdì. Quando va male, anche il giocatore viene ascoltato e aiutato.
+- **I parroci** hanno una giornata vera, spesso divisa tra più chiese; ci si può parlare, far ricordare i propri cari, fare il sacrestano per un giorno.
+- **Le feste di rione**: 25 chiese di Trapani con le luminarie, la banda, la calia e, se la colletta basta, i fuochi.
+- **L'anno delle chiese**: le Ceneri, la veglia di Pasqua, la notte di Natale.
 
 ### Corretto
 - **Al volante**: l'esame di guida conta davvero la velocità e gli stop, il vigile ferma chi guida senza patente, la gente si scansa, le fermate di autobus, scuolabus, navetta, autobotte e camion valgono solo da fermi. Prima il server credeva sempre fermi i mezzi guidati dai giocatori.
