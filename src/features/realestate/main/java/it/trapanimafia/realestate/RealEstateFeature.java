@@ -162,6 +162,7 @@ public final class RealEstateFeature implements ModInitializer {
 		it.trapanimafia.realestate.uso.UsoCase.register();
 		it.trapanimafia.realestate.agente.Agenti.register();
 		it.trapanimafia.realestate.vicini.Vicini.register();
+		it.trapanimafia.realestate.bottega.Botteghe.register();
 		it.trapanimafia.realestate.uso.Eredi.register();
 		// lots owned by a player are protected from everybody else
 		PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, blockEntity) -> {

@@ -468,11 +468,13 @@ Ogni comune della provincia come luogo da abitare: area generata, stile urbano, 
 ⏳ Cartoleria e rientro a scuola, giocattoli, nautica e pesca, casalinghi, elettronica e riparazione del telefono, fotografo, fiorista, ceramiche e usato con origine dichiarata, barbiere, parrucchiere ed estetista, lavanderia, tappezziere e corniciaio, tabaccheria come sportello senza lotto né scommesse [CO-33, CO-34, CO-35, CO-36, CO-37, CO-38, CO-39, CO-40, CO-41, CO-42, CO-43].
 
 **Clienti, mercato e conto** [CO-44-46]
-⏳ Il cliente abituale con lista della spesa, budget e fedeltà, il mercato con la contrattazione (piazzale Ilio e il trasferimento a Fontanelle Sud), il conto segnato sul quaderno senza interessi [CO-44, CO-45, CO-46].
+✅ **Trattare e farsi segnare** [CO-45, CO-46] (v0.11.0: ai banchi si chiede lo sconto in tre modi, con un margine diverso per ogni banco e ogni giorno, e chi insiste troppo paga di più; nelle botteghe di tutti i giorni chi è di casa fa segnare sul quaderno fino a € 50-150, senza interessi, e salda entro due settimane).
+⏳ Il cliente abituale con lista della spesa e botteghe di fiducia [CO-44]; il trasferimento del mercato a Fontanelle Sud.
 
 **Il mestiere del bottegaio e gli anni** [CO-47-55]
-⏳ La vita del bottegaio NPC, la gestione attiva della propria attività (orari, prezzi, assortimento, personale, saldi), il ciclo dei negozi che chiudono e aprono negli anni, gli affitti commerciali con contratto di 6 anni [CO-47, CO-48, CO-49, CO-50].
-⏳ I controlli su scontrino, prezzi e igiene, i fornitori all'alba, il Natale e i mesi del commercio, il commesso che ti guarda (furto con ripresa e testimoni), la giornata del commercio libero [CO-51, CO-52, CO-53, CO-54, CO-55].
+✅ **La propria bottega si gestisce** [CO-48, CO-51, CO-53] (v0.11.0: quattro orari, la domenica, quattro livelli di prezzo, quattro assortimenti; i clienti si affezionano o spariscono poco a poco; il registro dei sette giorni; le stagioni di ogni mestiere, dal Natale ai fiori per i Morti; stare in regola costa poco, non starci costa le multe della Polizia Municipale e dell'ASP; l'orario scelto vale per la serranda e per la mappa di tutti).
+⏳ La vita del bottegaio NPC, il ciclo dei negozi che chiudono e aprono negli anni, gli affitti commerciali con contratto di 6 anni [CO-47, CO-49, CO-50].
+⏳ I fornitori all'alba, il commesso che ti guarda (furto con ripresa e testimoni), la giornata del commercio libero [CO-52, CO-54, CO-55].
 
 ## Fase 23 — Chiese, clero, Caritas e la vita intorno a loro ⏳ (richiesta del 20 dicembre 2026; da [studi/CHIESA_CLERO_CARITAS.md](studi/CHIESA_CLERO_CARITAS.md) [CC])
 

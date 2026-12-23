@@ -19,6 +19,8 @@
 - **Ogni negozio il suo orario**: chi fa la pausa e chi no, chi riposa il martedì, chi a Ferragosto è al mare. Lo dicono la serranda, la mappa e la lavagnetta davanti alla porta. Di notte e nei festivi c'è la farmacia di turno.
 - **Vestiti veri**: giacca di velluto, maglia a righe, camicia con le sarde, gonna a fiori, impermeabile, sandali e altri dieci capi da indossare, provandoli allo specchio del camerino.
 - **I saldi** d'inverno e d'estate, con il prezzo di prima barrato.
+- **Si tratta sul prezzo** ai banchi, e nelle botteghe dove si è di casa si fa segnare sul quaderno.
+- **La propria bottega**: si decidono orario, domenica, prezzi e scaffali, si legge il registro, si sta in regola o si rischia la multa. I clienti tornano, oppure no.
 
 ### Corretto
 - **Al volante**: l'esame di guida conta davvero la velocità e gli stop, il vigile ferma chi guida senza patente, la gente si scansa, le fermate di autobus, scuolabus, navetta, autobotte e camion valgono solo da fermi. Prima il server credeva sempre fermi i mezzi guidati dai giocatori.

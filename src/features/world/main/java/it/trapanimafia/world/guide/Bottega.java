@@ -38,6 +38,16 @@ public final class Bottega {
 		}
 	}
 
+	/** The hours the owner of a shop has decided, when the owner is a player; and whether it is open on Sundays (phase 22 [CO-48]). The same on both sides. */
+	public record Propria(double[] ore, boolean domenica) {
+	}
+
+	private static volatile java.util.Map<Long, Propria> proprie = java.util.Map.of();
+
+	public static void proprie(java.util.Map<Long, Propria> all) {
+		proprie = all;
+	}
+
 	private static final double[] CHIUSO = {};
 	private static final Derivato<List<Long>> FARMACIE = new Derivato<>((data, index) -> data.pois().stream().filter(p -> p.kind() == PoiKind.PHARMACY).map(Poi::osmRef).sorted().toList());
 
@@ -149,6 +159,10 @@ public final class Bottega {
 	}
 
 	public static Giorno di(PoiKind kind, long ref, long day) {
+		Propria own = proprie.isEmpty() ? null : proprie.get(ref);
+		if (own != null) {
+			return !own.domenica && (CityCalendar.weekday(day) == 6 || CityCalendar.holiday(day)) ? new Giorno(CHIUSO, Motivo.NESSUNO) : new Giorno(own.ore, Motivo.NESSUNO);
+		}
 		return di(kind, ref, day, kind == PoiKind.PHARMACY && diTurno(ref, day));
 	}
 

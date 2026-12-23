@@ -282,6 +282,11 @@ public final class RealEstateService {
 		return true;
 	}
 
+	/** Whether somebody is employed in a shop of a player. */
+	public static boolean conDipendente(MinecraftServer server, String key) {
+		return Dipendenti.all(server).containsKey(key);
+	}
+
 	/** All the homes of the players, by their keys. */
 	public static Map<String, Ownership> case_(MinecraftServer server) {
 		Map<String, Ownership> out = new java.util.TreeMap<>();
@@ -638,11 +643,16 @@ public final class RealEstateService {
 					long till = tillOf(shops, e.getKey());
 					long fromPlayers = Math.max(0, till - o.lastTill()) * 3 / 10;
 					// with the traffic plan of the town in force the shops of a quarter take more or less (phase 19 [UL-46])
-					long income = Math.round(o.dailyCents() * plan.applyAsDouble(o.x(), o.z())) + fromPlayers;
+					long income = it.trapanimafia.realestate.bottega.Botteghe.giornata(owner, e.getKey(), o, Math.round(o.dailyCents() * plan.applyAsDouble(o.x(), o.z())), day - 1) + fromPlayers;
 					// a member of an organisation under the anti-mafia interdiction: no more public work, four tenths less until they change partners
 					it.trapanimafia.factions.Profile profile = it.trapanimafia.factions.FactionsFeature.profile(owner);
 					String faction = profile.faction();
-					if (!faction.isEmpty() && it.trapanimafia.core.Prefettura.interdicted.test(faction)) {
+					if (income <= 0) {
+						// a bad day: what is missing is taken from the account, as far as it goes
+						if (income < 0) {
+							EconomyService.pay(owner, -income, "trapani_mafia.ledger.business_loss", o.label());
+						}
+					} else if (!faction.isEmpty() && it.trapanimafia.core.Prefettura.interdicted.test(faction)) {
 						income = income * 6 / 10;
 						owner.sendSystemMessage(Component.translatable("trapani_mafia.business.interdittiva", o.label()).withStyle(ChatFormatting.RED));
 					} else if (faction.isEmpty() && profile.flags().contains("white_list")) {
@@ -650,8 +660,11 @@ public final class RealEstateService {
 						income += income / 10;
 					}
 					// an employee at the counter: a quarter more, the wage paid (phase 16)
+					income = Math.max(0, income);
 					income += Dipendenti.payday(owner, e.getKey(), income);
-					EconomyService.earn(owner, income, true, "trapani_mafia.ledger.business_income", o.label());
+					if (income > 0) {
+						EconomyService.earn(owner, income, true, "trapani_mafia.ledger.business_income", o.label());
+					}
 					reg = reg.with(e.getKey(), o.withTill(till));
 					owner.sendSystemMessage(Component.translatable("trapani_mafia.business.income", o.label(), Money.format(income))
 							.withStyle(ChatFormatting.GOLD));

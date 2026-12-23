@@ -71,6 +71,7 @@ public final class EconomyFeature implements ModInitializer {
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> EconomyService.wallet(handler.player));
 		Vendita.register();
 		Garzoni.register();
+		Conti.register();
 		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("economia")
 				.executes(EconomyFeature::balance)
 				.then(Commands.literal("preleva").then(Commands.argument("euro", IntegerArgument.integer(1, 5000))

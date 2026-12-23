@@ -28,6 +28,7 @@ public final class RealEstateClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		ClientPlayNetworking.registerGlobalReceiver(RealEstateFeature.Listing.TYPE, (payload, context) -> listing = payload);
+		ClientPlayNetworking.registerGlobalReceiver(it.trapanimafia.realestate.bottega.Botteghe.OrariPropri.TYPE, (payload, context) -> it.trapanimafia.realestate.bottega.Botteghe.applica(payload.ore()));
 		PhoneApps.register(new HomesApp());
 		registerAutotest();
 	}
@@ -115,6 +116,9 @@ public final class RealEstateClient implements ClientModInitializer {
 					y += 10;
 					it.trapanimafia.client.Talianu.text(g, font, Component.translatable("trapani_mafia.home.app.income", Money.format(e.dailyCents())), x, y, 0xFF2E9E5B, false);
 					y += 10;
+				}
+				if (e.kind().equals("attivita")) {
+					y = button(g, font, x, y, w, Component.translatable("trapani_mafia.home.app.bottega"), "apri", "bottega:" + e.key(), start);
 				}
 				if (List.of("affitto", "proprieta", "mutuo").contains(e.kind())) {
 					y = button(g, font, x, y, w, Component.translatable("trapani_mafia.home.app.gestisci"), "apri", "casa:" + e.key(), start);

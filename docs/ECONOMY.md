@@ -66,13 +66,15 @@ App **Immobiliare** del telefono: le case libere vicino a te sono **lotti reside
 
 ## Attività commerciali
 
-Parlando con il commerciante in servizio di un negozio reale che vende qualcosa compare «Mi venderebbe l'attività?». Prezzi da € 9.000 (negozi) a € 25.000 (supermercati). Il commerciante resta a lavorare per te; ogni mattina ricevi un **incasso di base** (da € 50 a € 140 al giorno secondo il tipo) più il **30% di quanto vi hanno speso i giocatori** dall'ultimo incasso.
+Parlando con il commerciante in servizio di un negozio reale che vende qualcosa compare «Mi venderebbe l'attività?». Prezzi da € 9.000 (negozi) a € 25.000 (supermercati). Dalla fase 22 la bottega si gestisce dalla sua pagina (`realestate/bottega/Gestione`): lasciando tutto com'è rende circa quanto prima, gestita bene fino a una volta e mezza, male anche in perdita; prezzi al 125% la svuotano; stare in regola costa € 3,50 al giorno, le multe sono di € 51,60 e € 100.
+
+Il commerciante resta a lavorare per te; ogni mattina ricevi un **incasso di base** (da € 50 a € 140 al giorno secondo il tipo) più il **30% di quanto vi hanno speso i giocatori** dall'ultimo incasso.
 
 Le rendite e gli affitti si regolano solo per i proprietari collegati: chi è assente non paga e non incassa.
 
 ## Non ancora implementato
 
-Gestione attiva delle attività (prezzi, personale, scorte), più case per giocatore, mercato clandestino astratto (il "Sistema della Busta" è in FACTIONS.md).
+Mercato clandestino astratto (il "Sistema della Busta" è in FACTIONS.md).
 
 ## Il bar delle stagioni e il cibo a orario (v0.11.0, fase 11)
 

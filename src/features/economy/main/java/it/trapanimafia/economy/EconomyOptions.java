@@ -6,7 +6,9 @@ import it.trapanimafia.dialogue.DialogueOptions.Option;
 import it.trapanimafia.dialogue.DialogueOptions.Reply;
 import it.trapanimafia.dialogue.Spoken;
 import it.trapanimafia.economy.shop.ShopCatalog;
+import it.trapanimafia.economy.shop.Conto;
 import it.trapanimafia.economy.shop.ShopStock;
+import it.trapanimafia.economy.shop.Trattare;
 import it.trapanimafia.residents.ResidentsFeature;
 import it.trapanimafia.residents.entity.CittadinoEntity;
 import it.trapanimafia.residents.model.Activity;
@@ -37,6 +39,50 @@ final class EconomyOptions implements DialogueOptions.Provider {
 	private static final Map<UUID, int[]> CONTEST = new HashMap<>();
 	/** player -> npc entity id of the shop counter they are browsing */
 	private final Map<UUID, Integer> browsing = new HashMap<>();
+	/** How the bargaining of a player stands at a stall, on a day (phase 22 [CO-45]); who has asked to have things written down (phase 22 [CO-46]). */
+	private record Trattativa(long ref, long day, Trattare.Stato stato) {
+	}
+
+	private final Map<UUID, Trattativa> trattative = new HashMap<>();
+	private final java.util.Set<UUID> segna = new java.util.HashSet<>();
+
+	private Trattare.Stato tratta(ServerPlayer p, Counter shop, long day) {
+		Trattativa t = trattative.get(p.getUUID());
+		return shop.kind() == null && t != null && t.ref == shop.ref() && t.day == day ? t.stato : Trattare.Stato.NUOVO;
+	}
+
+	/** What a player pays: the price of the shop, less what they have obtained by haggling. */
+	private long prezzo(ServerPlayer p, Counter shop, ShopCatalog.Offer o, long day) {
+		long price = price(shop, o, day);
+		int off = tratta(p, shop, day).sconto();
+		return off == 0 ? price : Math.max(5, Math.round(price * (100 - off) / 500.0) * 5);
+	}
+
+	/** What one says besides «this one, please»: a little less, write it down, here is what I owe. */
+	private void altro(ServerPlayer player, CittadinoEntity npc, Resident r, Counter shop, long day, List<Option> out) {
+		if (shop.kind() == null) {
+			Trattare.Stato now = tratta(player, shop, day);
+			if (now.sconto() != 0) {
+				out.add(new Option("tratta_detto", Component.translatable(now.sconto() > 0 ? "trapani_mafia.tratta.ottenuto" : "trapani_mafia.tratta.offeso", Math.abs(now.sconto())), 880));
+			}
+			if (!now.chiuso()) {
+				for (Trattare.Modo m : Trattare.Modo.values()) {
+					out.add(new Option("tratta:" + m.name(), Component.translatable("trapani_mafia.tratta." + m.key()), 881 + m.ordinal()));
+				}
+			}
+			return;
+		}
+		if (!Conto.segna(shop.kind())) {
+			return;
+		}
+		Conto owed = Conti.di(player, shop.ref());
+		if (owed != null) {
+			out.add(new Option("conto_salda", Component.translatable("trapani_mafia.conto.salda", Money.format(owed.cents())), 890));
+		}
+		if (Conto.limite(r.relation(player.getUUID()).affinity) > 0) {
+			out.add(new Option("conto_segna", Component.translatable(segna.contains(player.getUUID()) ? "trapani_mafia.conto.pago" : "trapani_mafia.conto.segna"), 891));
+		}
+	}
 
 	/** The place of the map somebody works in: of the city, or of a town of the province. */
 	private static Poi workplace(Resident r) {
@@ -98,8 +144,9 @@ final class EconomyOptions implements DialogueOptions.Provider {
 				Item item = BuiltInRegistries.ITEM.getValue(Identifier.parse(o.itemId()));
 				int left = ShopCatalog.available(shop.kind(), o.itemId(), state.stock.getOrDefault(o.itemId(), 0), o.dailyStock(), hour);
 				out.add(new Option("compra:" + o.itemId(), Component.translatable("trapani_mafia.economy.option.item",
-						new ItemStack(item).getHoverName(), Money.format(price(shop, o, RoutinePlanner.day(npc.level().getOverworldClockTime()))), left), order++));
+						new ItemStack(item).getHoverName(), Money.format(prezzo(player, shop, o, day)), left), order++));
 			}
+			altro(player, npc, r, shop, day, out);
 			out.add(new Option("negozio_fine", Component.translatable("trapani_mafia.economy.option.done"), 900));
 			return;
 		}
@@ -136,6 +183,9 @@ final class EconomyOptions implements DialogueOptions.Provider {
 
 	@Override
 	public Reply handle(ServerPlayer player, CittadinoEntity npc, Resident r, String id) {
+		if (id.startsWith("tratta") || id.startsWith("conto_")) {
+			return patti(player, npc, r, id);
+		}
 		if (id.equals("negozio")) {
 			browsing.put(player.getUUID(), npc.getId());
 			return Reply.of(line(npc, r, player, "shop_offer"));
@@ -184,6 +234,48 @@ final class EconomyOptions implements DialogueOptions.Provider {
 		return null;
 	}
 
+	/** The bargaining and the exercise book. */
+	private Reply patti(ServerPlayer player, CittadinoEntity npc, Resident r, String id) {
+		Counter shop = counter(npc, r);
+		if (shop == null) {
+			return Reply.of(line(npc, r, player, "shop_closed"));
+		}
+		long clock = npc.level().getOverworldClockTime(), day = RoutinePlanner.day(clock);
+		Resident.Relation rel = r.relation(player.getUUID());
+		if (id.startsWith("tratta:")) {
+			for (Trattare.Modo m : Trattare.Modo.values()) {
+				if (id.equals("tratta:" + m.name())) {
+					Trattare.Stato was = tratta(player, shop, day), now = Trattare.chiede(was, m, shop.ref(), day, RoutinePlanner.hour(clock), rel.affinity);
+					trattative.put(player.getUUID(), new Trattativa(shop.ref(), day, now));
+					npc.gesture(now.sconto() > was.sconto() ? it.trapanimafia.residents.model.Gesto.STRETTA_DI_MANO : it.trapanimafia.residents.model.Gesto.NZU);
+					if (now.sconto() < 0 && was.sconto() >= 0) {
+						rel.changeAffinity(-2);
+					}
+					return Reply.of(line(npc, r, player, now.sconto() > was.sconto() ? "tratta_si" : now.sconto() < 0 ? "tratta_offeso" : "tratta_no"));
+				}
+			}
+		}
+		if (id.equals("conto_segna")) {
+			if (!segna.remove(player.getUUID())) {
+				segna.add(player.getUUID());
+				return Reply.of(line(npc, r, player, "conto_quaderno"));
+			}
+			return Reply.of(line(npc, r, player, "shop_offer"));
+		}
+		Conto owed = id.equals("conto_salda") ? Conti.di(player, shop.ref()) : null;
+		if (owed != null) {
+			if (!EconomyService.pay(player, owed.cents(), "trapani_mafia.ledger.conto", shop.name())) {
+				return Reply.of(line(npc, r, player, "shop_broke"));
+			}
+			Conti.salva(player, shop.ref(), null);
+			rel.changeTrust(1);
+			rel.changeAffinity(1);
+			ResidentsFeature.markDirty();
+			return Reply.of(line(npc, r, player, "conto_saldato"));
+		}
+		return Reply.of(line(npc, r, player, "shop_offer"));
+	}
+
 	Spoken buy(ServerPlayer player, CittadinoEntity npc, Resident r, String itemId, java.util.function.Consumer<ItemStack> handover) {
 		Counter shop = counter(npc, r);
 		if (shop == null) {
@@ -210,8 +302,15 @@ final class EconomyOptions implements DialogueOptions.Provider {
 		if (!fits(player.getInventory(), stack)) {
 			return line(npc, r, player, "shop_hands_full");
 		}
-		long price = price(shop, offer, day);
-		if (!EconomyService.pay(player, price, "trapani_mafia.ledger.purchase", stack.getHoverName().getString() + " — " + shop.name())) {
+		long price = prezzo(player, shop, offer, day);
+		boolean written = shop.kind() != null && Conto.segna(shop.kind()) && segna.contains(player.getUUID());
+		if (written) { // on the exercise book, for who is known: no interest, and one day it is to be paid
+			Conto owed = Conti.di(player, shop.ref());
+			if (!Conto.puo(owed, price, r.relation(player.getUUID()).affinity, day)) {
+				return line(npc, r, player, "conto_basta");
+			}
+			Conti.salva(player, shop.ref(), Conto.aggiunge(owed, shop.ref(), shop.name(), price, day));
+		} else if (!EconomyService.pay(player, price, "trapani_mafia.ledger.purchase", stack.getHoverName().getString() + " — " + shop.name())) {
 			return line(npc, r, player, "shop_broke");
 		}
 		handover.accept(stack);

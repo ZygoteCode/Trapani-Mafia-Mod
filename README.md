@@ -25,6 +25,7 @@ Trapani Mafia Mod è una mod **Fabric** per **Minecraft Java Edition 26.4** che 
 
 - Ogni negozio ha il suo orario, il suo riposo e le sue ferie, scritti sulla lavagnetta; la farmacia di turno è aperta anche di notte.
 - Si comprano vestiti che si indossano davvero, provandoli in camerino; due volte l'anno ci sono i saldi.
+- Ai banchi si tratta, dal bottegaio di fiducia si fa segnare; la propria bottega si gestisce con orari, prezzi e scaffali.
 
 **Casa e immobili, in breve (fase 21)**
 
