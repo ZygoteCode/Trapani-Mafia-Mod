@@ -103,7 +103,9 @@ public final class Governo {
 	public int cassa = CASSA;
 	/** The letter on the table and the day it came; -1 for none; those already read this year. */
 	public int lettera = -1;
-	public long posta = Long.MIN_VALUE;
+	public long posta = NIENTE;
+	/** Long ago: not the least number there is, that a subtraction turns into the greatest [NC3-302]. */
+	public static final long NIENTE = -1_000;
 	public TreeSet<Integer> lette = new TreeSet<>();
 	/** Which envelope won the tender of this work (-1 not yet); the shadow of favours done; the day the inspectors come, or come back with their report. */
 	public int busta = -1, qualita, ombre;

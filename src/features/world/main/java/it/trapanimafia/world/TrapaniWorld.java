@@ -110,7 +110,18 @@ public final class TrapaniWorld implements ModInitializer {
 		if (!isInCity(player)) {
 			player.setAttached(RETURN_POSITION, GlobalPos.of(player.level().dimension(), player.blockPosition()));
 		}
-		boolean entered = player.teleportTo(city, x + 0.5, it.trapanimafia.world.CityTerrain.standY(x, z), z + 0.5, Set.of(), yaw, 0f, true);
+		double y = it.trapanimafia.world.CityTerrain.standY(x, z), px = x + 0.5, pz = z + 0.5;
+		city.getChunk(x >> 4, z >> 4);
+		BlockPos feet = BlockPos.containing(px, y + 0.01, pz);
+		if (!Approdo.libero(city, feet)) { // the map does not know what has been put there since
+			BlockPos near = Approdo.vicino(city, feet, 6);
+			if (near != null) {
+				px = near.getX() + 0.5;
+				y = near.getY();
+				pz = near.getZ() + 0.5;
+			}
+		}
+		boolean entered = player.teleportTo(city, px, y, pz, Set.of(), yaw, 0f, true);
 		if (entered) {
 			TerrainEra.warn(player);
 		}
@@ -130,6 +141,15 @@ public final class TrapaniWorld implements ModInitializer {
 			pos = back.pos();
 		}
 		player.removeAttached(RETURN_POSITION);
+		target.getChunk(pos.getX() >> 4, pos.getZ() >> 4);
+		BlockPos dry = Approdo.vicino(target, pos, 6);
+		if (dry == null) { // a lake, a wall, nothing under the feet: from the beginning
+			target = server.overworld();
+			pos = target.getRespawnData().pos();
+			target.getChunk(pos.getX() >> 4, pos.getZ() >> 4);
+			dry = Approdo.vicino(target, pos, 8);
+		}
+		pos = dry == null ? pos : dry;
 		return player.teleportTo(target, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, Set.of(), player.getYRot(), 0f, true);
 	}
 }

@@ -20,6 +20,8 @@ import net.minecraft.world.phys.Vec3;
 public final class SeatEntity extends Entity {
 	/** Where the sitter stands up: the pavement in front of the bench. */
 	private Vec3 standUpAt;
+	/** The chair it is on, once found: when that is gone, one gets up [NC3-325]. */
+	private net.minecraft.core.BlockPos chair;
 
 	public SeatEntity(EntityType<? extends SeatEntity> type, Level level) {
 		super(type, level);
@@ -58,6 +60,14 @@ public final class SeatEntity extends Entity {
 	public void tick() {
 		super.tick();
 		if (!level().isClientSide() && (!isVehicle() || tickCount > 20 * 60 * 10 && !(getFirstPassenger() instanceof net.minecraft.world.entity.player.Player))) {
+			ejectPassengers();
+			discard();
+		} else if (!level().isClientSide() && tickCount == 1) {
+			net.minecraft.core.BlockPos at = blockPosition();
+			for (net.minecraft.core.BlockPos one : new net.minecraft.core.BlockPos[] {at, at.below()}) {
+				chair = chair == null && it.trapanimafia.residents.sim.Seating.height(level().getBlockState(one)) > 0 ? one : chair;
+			}
+		} else if (!level().isClientSide() && chair != null && tickCount % 10 == 0 && it.trapanimafia.residents.sim.Seating.height(level().getBlockState(chair)) <= 0) {
 			ejectPassengers();
 			discard();
 		}

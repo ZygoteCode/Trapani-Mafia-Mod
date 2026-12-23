@@ -122,6 +122,10 @@ public final class Danni implements DialogueOptions.Provider {
 		DRIVEN.put(p.getUUID(), g);
 	}
 
+	/** What a can brought to the side of the road costs besides the petrol, in cents; how many litres. */
+	private static final long CHIAMATA = 1_500;
+	private static final int LITRI = 5;
+
 	static void clear() {
 		Soccorso.clear();
 		DRIVEN.clear();
@@ -151,7 +155,10 @@ public final class Danni implements DialogueOptions.Provider {
 
 	/** The nearest garage to a place, or null. */
 	private static Poi garage(double x, double z) {
-		CityRepository.Loaded city = CityRepository.get();
+		CityRepository.Loaded city = CityRepository.at((int) x, (int) z);
+		if (city == null || city.data().pois().stream().noneMatch(q -> q.kind() == PoiKind.CAR_REPAIR)) {
+			city = CityRepository.get();
+		}
 		Poi best = null;
 		if (city != null) {
 			for (Poi poi : city.data().pois()) {
@@ -169,7 +176,7 @@ public final class Danni implements DialogueOptions.Provider {
 		if (city == null) {
 			return null;
 		}
-		List<VehicleEntity> mine = city.getEntitiesOfClass(VehicleEntity.class, p.getBoundingBox().inflate(48), v -> p.getUUID().equals(v.owner()) && v.condition() <= 0);
+		List<VehicleEntity> mine = city.getEntitiesOfClass(VehicleEntity.class, p.getBoundingBox().inflate(48), v -> p.getUUID().equals(v.owner()) && (v.condition() <= 0 || v.fuel() <= 0));
 		return mine.isEmpty() ? null : mine.getFirst();
 	}
 
@@ -180,6 +187,23 @@ public final class Danni implements DialogueOptions.Provider {
 			return "trapani_mafia.danni.soccorso.nessuno";
 		}
 		UUID who = p.getUUID(), which = v.getUUID();
+		if (v.condition() > 0) { // it is only thirsty: somebody comes with a can
+			TrapaniScheduler.later(COMING, server -> {
+				ServerPlayer owner = server.getPlayerList().getPlayer(who);
+				ServerLevel city = TrapaniWorld.level(server);
+				if (owner == null || city == null || !(city.getEntity(which) instanceof VehicleEntity car) || car.fuel() > 0) {
+					return;
+				}
+				long cost = CHIAMATA + Carburante.cost(LITRI, it.trapanimafia.core.CityCalendar.day(city.getOverworldClockTime()));
+				if (!EconomyService.pay(owner, cost, "trapani_mafia.ledger.soccorso_benzina", "trapani_mafia.controparte.officina")) {
+					owner.sendSystemMessage(Component.translatable("trapani_mafia.danni.soccorso.soldi_benzina", Money.format(cost)).withStyle(ChatFormatting.RED));
+					return;
+				}
+				car.refuel(LITRI);
+				PhoneService.notify(owner, Component.translatable("trapani_mafia.danni.soccorso.mittente"), "soccorso", Component.translatable("trapani_mafia.danni.soccorso.benzina", LITRI, Money.format(cost)));
+			});
+			return "trapani_mafia.danni.soccorso.arriva_benzina";
+		}
 		TrapaniScheduler.later(COMING, server -> {
 			ServerPlayer owner = server.getPlayerList().getPlayer(who);
 			ServerLevel city = TrapaniWorld.level(server);
@@ -195,7 +219,7 @@ public final class Danni implements DialogueOptions.Provider {
 				owner.sendSystemMessage(Component.translatable("trapani_mafia.danni.soccorso.soldi", Money.format(cost)).withStyle(ChatFormatting.RED));
 				return;
 			}
-			CityLocator.StreetHit door = CityLocator.nearestStreet(CityRepository.get(), g.blockX(), g.blockZ(), 60);
+			CityLocator.StreetHit door = CityLocator.nearestStreet(CityRepository.at(g.blockX(), g.blockZ()), g.blockX(), g.blockZ(), 60);
 			double x = door == null ? g.blockX() : door.x(), z = door == null ? g.blockZ() : door.z();
 			String street = door == null ? "" : door.name();
 			Runnable toTheGarage = () -> {

@@ -113,7 +113,7 @@ final class ProvinciaApp implements PhoneApps.App {
 	static void register() {
 		ClientPlayNetworking.registerGlobalReceiver(ProvinciaServer.Vista.TYPE, (v, context) -> {
 			state = StatoProvincia.leggi(v.stato());
-			ProvinciaServer.known(state);
+			ProvinciaServer.ricevuta(state);
 		});
 		ClientPlayNetworking.registerGlobalReceiver(ProvinciaServer.Giornale.TYPE, (v, context) -> {
 			for (Testate t : Testate.values()) {

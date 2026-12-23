@@ -227,6 +227,9 @@ public final class Dispensa {
 
 	/** What a trattoria of the town asks for today; null when nobody calls, or while the map is not there. */
 	private static Ordine proposta(Orto o, long day) {
+		if (o.chiuso == day / 2) {
+			return null;
+		}
 		int[] sign = Lotti.di(it.trapanimafia.core.provincia.Comuni.of(o.comune)).get(o.lotto);
 		CityRepository.Loaded data = CityRepository.ready(sign[0], sign[1]);
 		if (data == null) {
@@ -317,7 +320,10 @@ public final class Dispensa {
 					o.ordine = offer;
 				}
 			}
-			case "lascia" -> o.ordine = null;
+			case "lascia" -> {
+				o.ordine = null;
+				o.chiuso = day / 2;
+			}
 			case "apri" -> {
 				if (o.abbonati == 0) {
 					o.abbonati = 2;
@@ -364,6 +370,7 @@ public final class Dispensa {
 			prende(p, Ortaggio.di(q.che).oggetto(), q.quanti);
 			it.trapanimafia.provincia.impresa.Imprese.vende(p, q.prezzo, "trapani_mafia.ledger.ordine_orto", q.locale);
 			o.ordine = null;
+			o.chiuso = Orti.giorno(p) / 2;
 			p.level().playSound(null, p.blockPosition(), SoundEvents.BARREL_CLOSE, SoundSource.PLAYERS, 0.8f, 1);
 			p.sendSystemMessage(Component.translatable(K + "msg.consegnato", q.locale, Money.format(q.prezzo)).withStyle(ChatFormatting.GREEN));
 		} else {

@@ -97,7 +97,7 @@ public final class CantieriAperti implements DialogueOptions.Provider {
 	}
 
 	private static final Map<UUID, Turno> SHIFTS = new ConcurrentHashMap<>();
-	private static final Map<UUID, Long> WORKED = new HashMap<>();
+	private static final it.trapanimafia.core.Oggi WORKED = new it.trapanimafia.core.Oggi("cantiere");
 	private static final Map<Integer, MezzoLavoriEntity> MACHINES = new HashMap<>();
 	/** Which man is at which site, and his place there: 0 the foreman. */
 	private static Map<UUID, int[]> men = Map.of();
@@ -120,7 +120,6 @@ public final class CantieriAperti implements DialogueOptions.Provider {
 		};
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
 			SHIFTS.clear();
-			WORKED.clear();
 			MACHINES.clear();
 			TrafficDirector.favoured = -1;
 		});

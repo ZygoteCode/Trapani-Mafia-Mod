@@ -55,7 +55,7 @@ final class OperatoreEcologico {
 	}
 
 	private static final Map<UUID, Turno> SHIFTS = new ConcurrentHashMap<>();
-	private static final Map<UUID, Long> WORKED = new ConcurrentHashMap<>();
+	private static final it.trapanimafia.core.Oggi WORKED = new it.trapanimafia.core.Oggi("ecologico");
 	private static final Map<UUID, Long> LAST_GESTURE = new ConcurrentHashMap<>();
 
 	private OperatoreEcologico() {

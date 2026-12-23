@@ -36,9 +36,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -50,8 +48,8 @@ public final class Urne {
 	/** How many days before the vote the offer comes, in one campaign out of two. */
 	private static final int OFFERTA = 4;
 	private static final Map<UUID, Scrutinio> AL_TAVOLO = new HashMap<>();
-	/** Who has already been paid for a count: "player/comune/day". */
-	private static final Set<String> PAGATI = new HashSet<>();
+	/** Who has already been paid for a count, "player/comune", and on which day. */
+	private static final it.trapanimafia.core.Oggi PAGATI = new it.trapanimafia.core.Oggi("scrutinio");
 
 	private Urne() {
 	}
@@ -125,7 +123,6 @@ public final class Urne {
 		});
 		ServerLifecycleEvents.SERVER_STOPPED.register(s -> {
 			AL_TAVOLO.clear();
-			PAGATI.clear();
 		});
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 100 == 61) {
@@ -140,7 +137,7 @@ public final class Urne {
 		StatoProvincia.Paese town = ProvinciaServer.today(p.level().getServer()).paesi.get(c.id());
 		long clock = p.level().getServer().overworld().getOverworldClockTime(), day = CityCalendar.day(clock);
 		double hour = CityCalendar.hour(clock);
-		return scheda(c, town, day, hour, p.getAttachedOrElse(Municipio.FASCICOLO, Municipio.Fascicolo.VUOTO).residenza().equals(c.id()), Municipio.votato(p, c, day), PAGATI.contains(p.getUUID() + "/" + c.id() + "/" + day));
+		return scheda(c, town, day, hour, p.getAttachedOrElse(Municipio.FASCICOLO, Municipio.Fascicolo.VUOTO).residenza().equals(c.id()), Municipio.votato(p, c, day), PAGATI.getOrDefault(p.getUUID() + "/" + c.id(), -1) == day);
 	}
 
 	/** The sheet at the polling station. Pure. */
@@ -196,7 +193,7 @@ public final class Urne {
 	private static void comincia(ServerPlayer p, Comuni.Profilo c) {
 		long clock = p.level().getServer().overworld().getOverworldClockTime(), day = CityCalendar.day(clock);
 		StatoProvincia.Paese town = ProvinciaServer.today(p.level().getServer()).paesi.get(c.id());
-		if (Fase.di(town, c, day) != Fase.VOTO || CityCalendar.hour(clock) < Municipio.SEGGI_A || PAGATI.contains(p.getUUID() + "/" + c.id() + "/" + day)) {
+		if (Fase.di(town, c, day) != Fase.VOTO || CityCalendar.hour(clock) < Municipio.SEGGI_A || PAGATI.getOrDefault(p.getUUID() + "/" + c.id(), -1) == day) {
 			return;
 		}
 		if (Politica.mia(ProvinciaServer.today(p.level().getServer()), c, p) != null) {
@@ -216,7 +213,8 @@ public final class Urne {
 			if (s.finito()) {
 				AL_TAVOLO.remove(p.getUUID());
 				long day = CityCalendar.day(p.level().getServer().overworld().getOverworldClockTime());
-				if (PAGATI.add(p.getUUID() + "/" + about + "/" + day)) {
+				Long paid = PAGATI.put(p.getUUID() + "/" + about, day);
+				if (paid == null || paid != day) {
 					EconomyService.earn(p, Scrutinio.COMPENSO, false, "trapani_mafia.ledger.scrutatore", "");
 					FactionsFeature.setProfile(p, FactionsFeature.profile(p).withReputation(Profile.CITY, 1));
 				}
@@ -270,14 +268,14 @@ public final class Urne {
 		MinecraftServer server = city.getServer();
 		long clock = server.overworld().getOverworldClockTime(), day = CityCalendar.day(clock);
 		double hour = CityCalendar.hour(clock);
-		StatoProvincia s = ProvinciaServer.seen;
+		StatoProvincia s = ProvinciaServer.seen == null ? null : ProvinciaServer.today(server); // something is written in it: never in a copy
 		if (s == null || hour < 9) {
 			return;
 		}
 		for (ServerPlayer p : server.getPlayerList().getPlayers()) {
 			for (Map.Entry<String, StatoProvincia.Paese> e : s.paesi.entrySet()) {
 				Corsa k = e.getValue().corse.isEmpty() ? null : Politica.mia(s, Comuni.of(e.getKey()), p);
-				if (k == null || !k.ammessa) {
+				if (k == null || !k.ammessa || k.decaduta) {
 					continue;
 				}
 				Comuni.Profilo c = Comuni.of(e.getKey());
@@ -286,9 +284,9 @@ public final class Urne {
 					k.offerto = true;
 					ProvinciaServer.save(server);
 					PhoneService.notify(p, Component.translatable(K + "sconosciuto"), "sconosciuto", Component.translatable(K + "sms"));
-					Pagine.mostra(p, "offerta:" + c.id());
 				} else if (k.offerta == 3 && left <= OFFERTA - 1) { // it comes out the day after: it always does
-					e.getValue().corse.remove(k);
+					k.decaduta = true;
+					e.getValue().notteDi = Long.MIN_VALUE; // the votes of today are counted without them
 					ProvinciaServer.save(server);
 					JusticeService.report(p, CrimeKind.CORRUZIONE.id(), 3, 2, false);
 					FactionsFeature.setProfile(p, FactionsFeature.profile(p).withReputation(Profile.CITY, -20));

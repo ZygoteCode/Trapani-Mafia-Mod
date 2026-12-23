@@ -282,12 +282,19 @@ public final class StatoProvincia {
 	}
 
 	private void insedia(Comuni.Profilo c, Paese p, int won, long day, boolean runoff, int share) {
-		Elezioni.Candidato k = Elezioni.candidati(c, p).get(won);
+		List<Elezioni.Candidato> run = Elezioni.candidati(c, p);
+		if (won >= run.size()) { // a world where somebody had been taken off the list: the first of those who are there
+			won = 0;
+			for (int i = 1; i < run.size() && i < p.quote.length; i++) {
+				won = p.quote[i] > p.quote[won] ? i : won;
+			}
+		}
+		Elezioni.Candidato k = run.get(won);
 		List<it.trapanimafia.provincia.politica.Corsa> stood = Elezioni.ammesse(p);
 		int own = won - Amministrazione.quanteListe(c);
 		p.mandato++;
 		p.insediate = new ArrayList<>(stood);
-		p.seggi = p.quote;
+		p.seggi = p.quote.length > run.size() ? java.util.Arrays.copyOf(p.quote, run.size()) : p.quote;
 		p.corse.clear();
 		it.trapanimafia.provincia.politica.Corsa before = p.giocatore;
 		p.giocatore = own >= 0 ? stood.get(own) : null;
@@ -342,6 +349,32 @@ public final class StatoProvincia {
 		return GSON.toJson(this);
 	}
 
+	/** The same for the screens of the players: without what nobody may know yet, how the vote of tonight goes and what a candidate has answered to whom [NC3-319]. */
+	public String scriviPerTutti() {
+		com.google.gson.JsonObject all = GSON.toJsonTree(this).getAsJsonObject();
+		all.getAsJsonObject("paesi").entrySet().forEach(e -> {
+			com.google.gson.JsonObject p = e.getValue().getAsJsonObject();
+			p.remove("notte");
+			p.remove("notteDi");
+			p.remove("notteAffluenza");
+			for (String list : new String[] {"corse", "insediate"}) {
+				if (p.has(list) && p.get(list).isJsonArray()) {
+					p.getAsJsonArray(list).forEach(k -> riserva(k.getAsJsonObject()));
+				}
+			}
+			if (p.has("giocatore") && p.get("giocatore").isJsonObject()) {
+				riserva(p.getAsJsonObject("giocatore"));
+			}
+		});
+		return GSON.toJson(all);
+	}
+
+	private static void riserva(com.google.gson.JsonObject corsa) {
+		corsa.remove("offerta");
+		corsa.remove("offerto");
+		corsa.remove("chiesti"); // who has been asked, by name: nobody else's business, and long
+	}
+
 	/** Reads what {@link #scrivi} wrote; null when it cannot be read or is not of these comuni: then one begins again. */
 	public static StatoProvincia leggi(String text) {
 		try {
@@ -352,13 +385,27 @@ public final class StatoProvincia {
 					if (p.giocatore != null && p.giocatore.governo == null) {
 						p.giocatore.governo = new it.trapanimafia.provincia.politica.Governo();
 					}
+					if (p.giocatore != null && p.giocatore.governo.posta == Long.MIN_VALUE) {
+						p.giocatore.governo.posta = it.trapanimafia.provincia.politica.Governo.NIENTE;
+					}
 					p.seggi = p.seggi == null || p.seggi.length == 0 ? p.quote : p.seggi;
 					p.corse = p.corse == null ? new ArrayList<>() : p.corse;
 					p.insediate = p.insediate == null ? new ArrayList<>() : p.insediate;
 				});
 			}
-			if (s == null || !s.paesi.keySet().equals(new java.util.LinkedHashSet<>(Comuni.IDS)) || s.giorno == Long.MIN_VALUE) {
+			if (s == null || s.paesi == null || s.giorno == Long.MIN_VALUE) {
 				return null;
+			}
+			if (!s.paesi.keySet().equals(new java.util.LinkedHashSet<>(Comuni.IDS))) { // a town more, or one less, than when it was written: the others stay as they are
+				if (s.paesi.keySet().stream().noneMatch(Comuni.IDS::contains)) {
+					return null;
+				}
+				Map<String, Paese> fresh = nuovo(s.giorno).paesi, all = new LinkedHashMap<>();
+				for (String id : Comuni.IDS) {
+					all.put(id, s.paesi.getOrDefault(id, fresh.get(id)));
+				}
+				s.paesi.clear();
+				s.paesi.putAll(all);
 			}
 			s.chiusure.removeIf(c -> Tratte.of(c.tratta) == null);
 			s.fondo.keySet().removeIf(id -> Tratte.of(id) == null);
@@ -368,6 +415,7 @@ public final class StatoProvincia {
 			}
 			return s;
 		} catch (RuntimeException e) {
+			it.trapanimafia.TrapaniMafiaMod.LOGGER.error("Lo stato della provincia non si legge", e);
 			return null;
 		}
 	}

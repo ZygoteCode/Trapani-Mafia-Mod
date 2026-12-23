@@ -150,7 +150,7 @@ public final class Conferimento {
 		long clock = city.getOverworldClockTime(), day = CityCalendar.day(clock);
 		Opificio o = Opificio.di(q.comune(), q.cosa());
 		double way = o == null ? 0 : Math.hypot(p.getX() - o.arrivoX(), p.getZ() - o.arrivoZ());
-		String why = o == null || !Opifici.aperto(o, day, CityCalendar.hour(clock)) || !Opifici.filiera(o).alLavoro(day) ? "non_ora" : VIAGGI.containsKey(p.getUUID()) ? "gia" : !Autoscuola.licensed(p, VehicleType.TRATTORE) ? "patente"
+		String why = o == null || !Opifici.aperto(o, day, CityCalendar.hour(clock)) || own == null && !Opifici.filiera(o).alLavoro(day) ? "non_ora" : VIAGGI.containsKey(p.getUUID()) ? "gia" : !Autoscuola.licensed(p, VehicleType.TRATTORE) ? "patente"
 				: own != null ? null : way < FUORI ? "in_campagna" : way > 14_000 ? "lontano" : null;
 		CityRepository.Loaded data = why != null ? null : CityRepository.at(p.getBlockX(), p.getBlockZ());
 		CityLocator.StreetHit hit = data == null ? null : CityLocator.nearestStreet(data, p.getX(), p.getZ(), 70);

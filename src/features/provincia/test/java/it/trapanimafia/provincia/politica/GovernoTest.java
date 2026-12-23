@@ -14,7 +14,9 @@ import org.junit.jupiter.api.Test;
 import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.LinkedHashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -253,5 +255,28 @@ class GovernoTest {
 		for (String fact : List.of("bilancio_passa", "bilancio_bocciato", "accesso_atti", "comune_sciolto", "dimissioni", "petizione_accolta", "interrogazione", "voto_di_scambio", "voto_denunciato", "lista_ammessa", "lista_esclusa")) {
 			PagineScritte.testo(net.minecraft.network.chat.Component.translatable("trapani_mafia.provincia.fatto." + fact, "a", "b", "c"));
 		}
+	}
+
+	/** The letters come: one every two or three days, all twelve before any comes back [NC3-302]. */
+	@Test
+	void theLettersCome() {
+		Comuni.Profilo c = Comuni.of("trapani");
+		StatoProvincia s = StatoProvincia.nuovo(28);
+		StatoProvincia.Paese p = s.paesi.get(c.id());
+		p.giocatore = Corsa.nuova(IO, "Peppe", 0.5);
+		p.giocatore.promesse.addAll(List.of(Problema.ACQUA, Problema.STRADE, Problema.SPOPOLAMENTO));
+		p.giocatore.governo = new Governo();
+		Set<Integer> come = new HashSet<>();
+		for (int d = 0; d < 24; d++) {
+			Mandati.avanza(s, c, p, 29 + d);
+			if (p.giocatore.governo.lettera >= 0) {
+				come.add(p.giocatore.governo.lettera);
+				p.giocatore.governo.lettera = -1;
+			}
+			if (d == 9) {
+				assertTrue(come.size() >= 4, "ten days, " + come.size() + " letters");
+			}
+		}
+		assertEquals(12, come.size());
 	}
 }

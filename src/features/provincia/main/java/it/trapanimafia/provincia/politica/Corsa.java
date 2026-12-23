@@ -29,6 +29,10 @@ public final class Corsa {
 	public List<Problema> promesse = new ArrayList<>();
 	public int firme, porte, porteOggi, comiziFatti, multe;
 	/** Which boards have the poster; the points of the rallies and of the debate; what was thought of them when they began, 0 to 1. */
+	/** Who has already been asked, for the signature and then for the vote; the signatures of a day: with the world, not with the evening one plays [NC3-308]. */
+	public TreeSet<String> chiesti = new TreeSet<>();
+	public int firmeOggi;
+	public long giornoFirme = -1;
 	public TreeSet<Integer> tabelloni = new TreeSet<>();
 	public double comizi, confronto, stima;
 	public long spesa, giornoPorte = -1, comizio = -1;
@@ -39,6 +43,10 @@ public final class Corsa {
 	public boolean offerto;
 	/** Whether the signatures were enough on the day the lists closed. */
 	public boolean ammessa;
+	/** Found out selling or buying votes: nobody can choose them any more, but the name stays on the sheet, because everything counts the candidates by their place [NC3-301]. */
+	public boolean decaduta;
+	/** The last day they were fined for not being quiet: once a day is enough. */
+	public long multata = -1;
 	/** How many mandates in a row one has had already, and what the kept and the broken promises of the last one weigh, in points. */
 	public int mandati;
 	public double memoria;
@@ -82,6 +90,9 @@ public final class Corsa {
 
 	/** How strong it is, from 0 to 100. */
 	public double forza(int needed) {
+		if (decaduta) {
+			return 0;
+		}
 		double sum = 0;
 		for (double d : parti(needed)) {
 			sum += d;

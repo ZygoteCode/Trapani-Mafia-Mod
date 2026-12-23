@@ -226,4 +226,26 @@ class PodereTest {
 			assertTrue(v.azione().length() <= 64);
 		});
 	}
+
+	/** A hand kept on the wheel is one gesture [NC3-307]; a farm given up and taken again has not grown its harvest back [NC3-313]. */
+	@Test
+	void onceAndNotTenTimes() {
+		Particella p = Particella.tutte().getFirst();
+		Podere o = Podere.nuovo("x", "Pina", p, Podere.PROPRIETA, 28);
+		int fines = 0, wrong = (o.turno() + 1) % 7;
+		for (int click = 0; click < 50; click++) {
+			fines += o.apre(30, wrong, 10).equals("multa") ? 1 : 0;
+		}
+		assertEquals(0, fines);
+		for (int click = 0; click < 50; click++) {
+			fines += o.apre(31, wrong, 10).equals("multa") ? 1 : 0;
+		}
+		assertEquals(1, fines);
+		for (Coltura c : Coltura.values()) {
+			var f = it.trapanimafia.provincia.Filiera.di(c.filiera);
+			long first = java.util.stream.LongStream.range(28, 90).filter(d -> f.raccoglie(d) && !f.raccoglie(d - 1)).findFirst().orElseThrow();
+			assertTrue(Podere.spoglio(c, first, first) && Podere.spoglio(c, first, first + 1), c.id());
+			assertTrue(!Podere.spoglio(c, first - 2, first) && !Podere.spoglio(c, first, first + 28) && !Podere.spoglio(c, Long.MIN_VALUE / 2, first), c.id());
+		}
+	}
 }

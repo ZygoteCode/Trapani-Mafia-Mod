@@ -14,7 +14,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 public final class VehiclesClient implements ClientModInitializer {
 	/** The horn of whoever drives (phase 16). */
 	public static final net.minecraft.client.KeyMapping HORN = net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.registerKeyMapping(
-			new net.minecraft.client.KeyMapping("key.trapani_mafia.clacson", com.mojang.blaze3d.platform.InputConstants.KEY_H, it.trapanimafia.phone.client.PhoneClient.CATEGORY));
+			new net.minecraft.client.KeyMapping("key.trapani_mafia.clacson", com.mojang.blaze3d.platform.InputConstants.KEY_N, it.trapanimafia.phone.client.PhoneClient.CATEGORY));
 
 	@Override
 	public void onInitializeClient() {

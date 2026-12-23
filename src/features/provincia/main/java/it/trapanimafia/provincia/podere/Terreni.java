@@ -31,6 +31,7 @@ import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.residents.sim.Paesani;
 import it.trapanimafia.residents.sim.Programme;
 import it.trapanimafia.usi.Usi;
+import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.ColturaBlock;
 import it.trapanimafia.world.Colture;
 import it.trapanimafia.world.TrapaniWorld;
@@ -183,10 +184,19 @@ public final class Terreni implements DialogueOptions.Provider {
 		return PODERI.values().stream().anyMatch(o -> o.chi.equals(chi(p)) && o.consegne > 0);
 	}
 
-	/** Where the notary of a town signs: at its bank, or at the town hall. */
+	/** Where the notaries sign, by town, once found. */
+	private static final Map<String, int[]> NOTAI = new HashMap<>();
+
+	/** Where the notary of a town signs: at its bank, or at the town hall; null while the map of the town is not there [NC3-324]. */
 	private static int[] notaio(Particella q) {
+		int[] known = NOTAI.get(q.comune());
 		int[] mid = Piazze.centro(q.comune());
-		return Luoghi.vicini(mid[0], mid[1], 6_000, k -> k == PoiKind.BANK).stream().findFirst().or(() -> Luoghi.vicini(mid[0], mid[1], 6_000, k -> k == PoiKind.TOWNHALL).stream().findFirst()).map(b -> Luoghi.davanti(b, mid[0], mid[1])).orElse(mid);
+		if (known != null || CityRepository.ready(mid[0], mid[1]) == null) {
+			return known;
+		}
+		int[] at = Luoghi.vicini(mid[0], mid[1], 6_000, k -> k == PoiKind.BANK).stream().findFirst().or(() -> Luoghi.vicini(mid[0], mid[1], 6_000, k -> k == PoiKind.TOWNHALL).stream().findFirst()).map(b -> Luoghi.davanti(b, mid[0], mid[1])).orElse(mid);
+		NOTAI.put(q.comune(), at);
+		return at;
 	}
 
 	private static void salva(MinecraftServer server) {
@@ -195,6 +205,24 @@ public final class Terreni implements DialogueOptions.Provider {
 		TRATTATIVE.forEach((k, a) -> deals.put(k, GSON.toJson(a)));
 		DATI.salva(server, Map.copyOf(all));
 		AFFARI.salva(server, Map.copyOf(deals));
+	}
+
+	/** On which day each piece of land was given up. */
+	private static final DelMondo<Map<String, Long>> LASCIATI = new DelMondo<>("poderi_lasciati", Codec.unboundedMap(Codec.STRING, Codec.LONG), Map.of());
+
+	private static void lascia(MinecraftServer server, String id, long day) {
+		Map<String, Long> all = new HashMap<>(LASCIATI.di(server));
+		all.put(id, day);
+		LASCIATI.salva(server, Map.copyOf(all));
+	}
+
+	/** Somebody takes a piece of land, as it is: what was already picked this season does not grow again. */
+	private static Podere prende(MinecraftServer server, String who, String name, Particella q, String title, long day) {
+		Podere o = Podere.nuovo(who, name, q, title, day);
+		if (Podere.spoglio(q.coltura(), LASCIATI.di(server).getOrDefault(q.id(), Long.MIN_VALUE / 2), day)) {
+			o.attesi = 0;
+		}
+		return o;
 	}
 
 	/** Something at the edge of a farm is another now: it is put up again. */
@@ -254,6 +282,7 @@ public final class Terreni implements DialogueOptions.Provider {
 			looks |= got != 0 || (crates > 0) != (o.cassette > 0) || o.pozzo != well || (still > 0) != (o.attesi > 0);
 			if (day >= o.fino) {
 				PODERI.remove(e.getKey());
+				lascia(server, e.getKey(), day);
 				looks = true;
 				sms(server, o.chi, o.titolo.equals(Podere.BANDO) ? "comune" : "vicino", "scaduto");
 			}
@@ -289,7 +318,7 @@ public final class Terreni implements DialogueOptions.Provider {
 			}
 			ServerLevel city = TrapaniWorld.level(server);
 			int[] at = notaio(q);
-			if (city != null && Acquisto.notaio(day, hour) && Math.hypot(p.getX() - at[0], p.getZ() - at[1]) < 90) {
+			if (city != null && at != null && Acquisto.notaio(day, hour) && Math.hypot(p.getX() - at[0], p.getZ() - at[1]) < 90) {
 				InServizio.tiene(city, "notaio/" + at[0] + "/" + at[1], at[0], at[1], Abito.AVVOCATO, Accessorio.BORSA_AVVOCATO);
 			}
 			return false;
@@ -301,7 +330,7 @@ public final class Terreni implements DialogueOptions.Provider {
 			int points = punti(p, a.piano, q.comune()), place = a.posto(points);
 			TRATTATIVE.remove(who);
 			if (place == 1 && !PODERI.containsKey(a.id) && quanti(p) < MASSIMO) {
-				Podere o = Podere.nuovo(who, p.getGameProfile().name(), q, Podere.BANDO, day);
+				Podere o = prende(server, who, p.getGameProfile().name(), q, Podere.BANDO, day);
 				o.fino = day + 3L * ANNO;
 				PODERI.put(a.id, o);
 				sms(server, who, "comune", "bando_vinto", points, PaginaTerre.nome(q));
@@ -369,8 +398,13 @@ public final class Terreni implements DialogueOptions.Provider {
 		}
 		if (o != null && o.chi.equals(who)) {
 			o.fino(day);
+			String before = aspetto(o);
 			gestisce(p, q, o, w, day);
-			cambiato(server);
+			if (before.equals(aspetto(o))) {
+				salva(server);
+			} else {
+				cambiato(server);
+			}
 			return;
 		}
 		if (o != null) {
@@ -392,7 +426,7 @@ public final class Terreni implements DialogueOptions.Provider {
 			}
 			case "affitta" -> {
 				if (q.come() == Particella.Come.AFFITTO && paga(p, q.canone(), "trapani_mafia.ledger.podere_affitto", q)) {
-					Podere n = Podere.nuovo(who, p.getGameProfile().name(), q, Podere.AFFITTO, day);
+					Podere n = prende(server, who, p.getGameProfile().name(), q, Podere.AFFITTO, day);
 					n.fino = day + ANNO;
 					PODERI.put(q.id(), n);
 					dice(p, ChatFormatting.GREEN, "affittato");
@@ -410,11 +444,19 @@ public final class Terreni implements DialogueOptions.Provider {
 		cambiato(server);
 	}
 
+	/** What one sees of a farm from the road: when it is the same, nothing has to be put up again. */
+	private static String aspetto(Podere o) {
+		return o.cassette / 800 + "/" + (o.cassette > 0) + "/" + (o.attesi > 0) + "/" + (o.potate > 4) + "/" + o.pozzo + "/" + (o.pozzoScavo >= 0) + "/" + o.consorzio + "/" + (o.erba > 85);
+	}
+
 	private static void rogito(ServerPlayer p, Particella q, Affare a, long day) {
 		if (a == null || !a.id.equals(q.id()) || !a.libero) {
 			return;
 		}
 		int[] at = notaio(q);
+		if (at == null) {
+			return;
+		}
 		if (p.level().dimension() != TrapaniWorld.LEVEL || Math.hypot(p.getX() - at[0], p.getZ() - at[1]) > 20) {
 			dice(p, ChatFormatting.GRAY, "dal_notaio", at[0], at[1]);
 			return;
@@ -427,7 +469,7 @@ public final class Terreni implements DialogueOptions.Provider {
 			return;
 		}
 		TRATTATIVE.remove(chi(p));
-		PODERI.put(q.id(), Podere.nuovo(chi(p), p.getGameProfile().name(), q, Podere.PROPRIETA, day));
+		PODERI.put(q.id(), prende(p.level().getServer(), chi(p), p.getGameProfile().name(), q, Podere.PROPRIETA, day));
 		p.level().playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN.value(), SoundSource.PLAYERS, 1, 0.9f);
 		dice(p, ChatFormatting.GREEN, "rogito", PaginaTerre.nome(q));
 		cambiato(p.level().getServer());
@@ -530,6 +572,7 @@ public final class Terreni implements DialogueOptions.Provider {
 				Podere o = PODERI.get(about);
 				if (o != null && o.chi.equals(chi(p)) && action.equals("si")) {
 					PODERI.remove(about);
+					lascia(p.level().getServer(), about, giorno(p));
 					if (o.titolo.equals(Podere.PROPRIETA)) {
 						EconomyService.earn(p, o.dove().valore() * 9 / 10, true, "trapani_mafia.ledger.podere_venduto", Comuni.of(o.dove().comune()).nome());
 					}

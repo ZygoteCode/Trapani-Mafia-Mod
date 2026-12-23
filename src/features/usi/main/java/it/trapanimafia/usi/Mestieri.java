@@ -84,7 +84,7 @@ final class Mestieri implements DialogueOptions.Provider {
 
 	static final List<Mestiere> CATALOGUE = load();
 	private static final Map<UUID, Turno> SHIFTS = new ConcurrentHashMap<>();
-	private static final Map<UUID, Long> WORKED = new ConcurrentHashMap<>();
+	private static final it.trapanimafia.core.Oggi WORKED = new it.trapanimafia.core.Oggi("mestiere");
 
 	/** How much of a shift a gesture of the trade is worth: six minutes of the game. */
 	static final int GESTURE_TICKS = 100;

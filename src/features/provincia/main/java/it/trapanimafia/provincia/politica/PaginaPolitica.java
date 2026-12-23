@@ -69,6 +69,8 @@ public final class PaginaPolitica {
 			fuori(w, p, c, me, f);
 		} else if (!mine.ammessa) {
 			lista(w, mine, c);
+		} else if (mine.decaduta) {
+			w.male(t("decaduta"));
 		} else {
 			campagna(w, mine, c, p, f, day, hour);
 		}
@@ -108,7 +110,14 @@ public final class PaginaPolitica {
 		if (p.attesa < day) {
 			return all;
 		}
-		return all.stream().filter(k -> k.indice() < p.quote.length && java.util.Arrays.stream(p.quote).filter(n -> n > p.quote[k.indice()]).count() < 2).toList();
+		int[] two = Elezioni.ballottano(c, p, p.quote);
+		return all.stream().filter(k -> k.indice() == two[0] || k.indice() == two[1]).toList();
+	}
+
+	/** For which evening the platform can be booked now: tonight, or tomorrow when it is late; -1 when that is already a day of silence [NC3-311]. */
+	static long serata(StatoProvincia.Paese p, Comuni.Profilo c, long day, double hour) {
+		long when = hour < Allestimenti.PALCO_DA + 1 ? day : day + 1;
+		return Fase.di(p, c, when) == Fase.CAMPAGNA ? when : -1;
 	}
 
 	private static void fuori(Pagina.Penna w, StatoProvincia.Paese p, Comuni.Profilo c, Io me, Fase f) {
@@ -153,6 +162,10 @@ public final class PaginaPolitica {
 	private static void campagna(Pagina.Penna w, Corsa k, Comuni.Profilo c, StatoProvincia.Paese p, Fase f, long day, double hour) {
 		int need = Regole.get().firme(c);
 		w.titolo(t("tua_lista", k.lista().nome()));
+		if (k.offerto && k.offerta == 0) { // as long as one has not answered, there is a way to report it
+			w.avviso(t("offerta_aperta"));
+			w.tasto(t("tasto.offerta"), "politica:offerta");
+		}
 		double[] parts = k.parti(need);
 		for (int i = 0; i < parts.length; i++) {
 			if (i == 6 && parts[i] == 0) {
@@ -178,7 +191,7 @@ public final class PaginaPolitica {
 			w.buono(t("palco_oggi"));
 		} else if (k.comizio > day) {
 			w.buono(t("palco_domani"));
-		} else if (k.comiziFatti < Regole.get().comizi()) {
+		} else if (k.comiziFatti < Regole.get().comizi() && serata(p, c, day, hour) >= 0) {
 			w.tasto(t("tasto.palco", Money.format(Politica.PALCO)), "politica:palco");
 		}
 		if (k.confronto == 0 && Fase.voto(p, c, day) - day <= 3 && hour >= 18 && hour < 21.5) {

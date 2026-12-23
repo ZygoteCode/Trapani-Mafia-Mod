@@ -96,8 +96,19 @@ public final class Cucina {
 		ServerPlayNetworking.registerGlobalReceiver(Ricettario.Cucina.TYPE, (c, context) -> cook(context.player(), c.id()));
 		Usi.on((p, level, pos, state) -> it.trapanimafia.realestate.abitare.Abitare.manca(p, pos, it.trapanimafia.realestate.abitare.Utenze.GAS) || book(p, level, pos, "fornelli"), "cucina_fornelli_*");
 		Usi.on((p, level, pos, state) -> book(p, level, pos, "cuscusiera"), "cuscusiera");
+		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> esce(handler.getPlayer()));
 		Usi.on(Cucina::bowl, "mafaradda");
 		Usi.on(Cucina::plate, "coperto_*");
+	}
+
+	/** Who leaves takes along what they had on the fire: afterwards nobody would know whose it is [NC3-323]. */
+	static void esce(ServerPlayer p) {
+		for (Pentola f : List.copyOf(FIRES.values())) {
+			if (f.cook.equals(p.getUUID())) {
+				serve(p, f);
+				FIRES.remove(f.pos);
+			}
+		}
 	}
 
 	/** When the server closes, what is on the fire goes to who was cooking it. */

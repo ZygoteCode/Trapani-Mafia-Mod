@@ -148,6 +148,10 @@ public final class PaginaTerre {
 		w.dato(t("fisse"), Component.literal(Money.format(c.fisse())));
 		w.dato(t("notaio"), Component.literal(Money.format(c.notaio())));
 		w.dato(t("totale"), Component.literal(Money.format(c.totale())));
+		if (notary == null) {
+			w.testo(t("notaio_attesa"));
+			return;
+		}
 		w.testo(t("dal_notaio", notary[0], notary[1], giorni(Math.max(0, deal.da + Affare.ROGITO - day))));
 		w.tasto(t("tasto.rogito", Money.format(c.totale())), "podere:rogito");
 	}

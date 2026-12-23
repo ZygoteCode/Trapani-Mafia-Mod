@@ -33,6 +33,8 @@ public final class Podere {
 	public long pozzoChiesto = -1, pozzoScavo = -1, aperta = -1;
 	public boolean pozzo, consorzio;
 	public int abusi;
+	/** The last day one was told off for the water: once a day. */
+	public long ripreso = -1;
 
 	public static Podere nuovo(String who, String name, Particella p, String title, long day) {
 		Podere o = new Podere();
@@ -117,6 +119,17 @@ public final class Podere {
 		}
 	}
 
+	/** Whether who takes a farm finds the plants already picked: somebody left it, on a day, in this same season [NC3-313]. */
+	static boolean spoglio(Coltura c, long left, long day) {
+		Filiera f = Filiera.di(c.filiera);
+		for (long d = left; d <= day; d++) {
+			if (d < 0 || day - left > 28 || !f.raccoglie(d)) {
+				return false;
+			}
+		}
+		return true;
+	}
+
 	/** How many kilos it gives this year. */
 	int resa(long day) {
 		double year = filiera().annata(day), cared = 0.22 + 0.55 * salute / 100 + 0.23 * Math.min(1, potate / (double) POTATE);
@@ -190,7 +203,7 @@ public final class Podere {
 		return (id.hashCode() & 8) == 0 ? 6 : 16;
 	}
 
-	/** Opens the sluice: "si" in one's turn, "gia" twice in a day, "richiamo" the first time out of turn, "multa" after that. */
+	/** Opens the sluice: "si" in one's turn, "gia" twice in a day, "richiamo" the first time out of turn, "multa" after that, "aspetta" for the rest of that day. */
 	public String apre(long day, int weekday, double hour) {
 		if (aperta == day) {
 			return "gia";
@@ -200,6 +213,10 @@ public final class Podere {
 			acqua = 100;
 			return "si";
 		}
+		if (ripreso == day) { // a hand kept on the wheel is one gesture [NC3-307]
+			return "aspetta";
+		}
+		ripreso = day;
 		return ++abusi == 1 ? "richiamo" : "multa";
 	}
 

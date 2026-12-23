@@ -154,7 +154,7 @@ public final class Elezioni {
 			if (k.uscente() && own < 0) {
 				w[i] *= 0.45 + p.consenso / 62;
 			}
-			w[i] *= w[i];
+			w[i] *= own >= 0 && ammesse(p).get(own).decaduta ? 0 : w[i];
 			total += w[i];
 		}
 		return new Turno(shares(w, total), affluenza(c, rng, 0));
@@ -168,14 +168,8 @@ public final class Elezioni {
 	/** The same with the players of the comune: what they have done since the first round, and who has sided with them. */
 	public static Turno secondo(Comuni.Profilo c, StatoProvincia.Paese p, int[] primo, long day) {
 		SplittableRandom rng = Amministrazione.rng(c, 19_000 + day);
-		int a = 0;
-		for (int i = 1; i < primo.length; i++) {
-			a = primo[i] > primo[a] ? i : a;
-		}
-		int b = a == 0 ? 1 : 0;
-		for (int i = 0; i < primo.length; i++) {
-			b = i != a && primo[i] > primo[b] ? i : b;
-		}
+		int[] two = ballottano(c, p, primo);
+		int a = two[0], b = two[1];
 		double[] w = new double[primo.length];
 		w[a] = primo[a] * spinta(c, p, a);
 		w[b] = primo[b] * spinta(c, p, b);
@@ -189,6 +183,24 @@ public final class Elezioni {
 			}
 		}
 		return new Turno(shares(w, w[a] + w[b]), affluenza(c, rng, 9));
+	}
+
+	/** The two of a runoff, the first ahead: who has been found out in between is out, and the next one takes the place. The lists of the town are always at least two. */
+	public static int[] ballottano(Comuni.Profilo c, StatoProvincia.Paese p, int[] primo) {
+		int a = -1, b = -1;
+		for (int i = 0; i < primo.length; i++) {
+			it.trapanimafia.provincia.politica.Corsa k = corsa(c, p, i);
+			if (k != null && k.decaduta) {
+				continue;
+			}
+			if (a < 0 || primo[i] > primo[a]) {
+				b = a;
+				a = i;
+			} else if (b < 0 || primo[i] > primo[b]) {
+				b = i;
+			}
+		}
+		return new int[] {a, b};
 	}
 
 	private static it.trapanimafia.provincia.politica.Corsa corsa(Comuni.Profilo c, StatoProvincia.Paese p, int who) {

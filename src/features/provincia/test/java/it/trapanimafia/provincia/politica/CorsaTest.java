@@ -290,4 +290,117 @@ class CorsaTest {
 		assertNull(Elezioni.sindaco(Comuni.of("trapani"), StatoProvincia.nuovo(28).paesi.get("trapani")).persona().cognome().isEmpty() ? "x" : null);
 		assertEquals(0, CityCalendar.weekday(28));
 	}
+
+	/** A list that disappears after the first round, as it did when who had sold votes was found out: the world must go on, and open again [NC3-301]. */
+	@Test
+	void aListThatIsGoneDoesNotStopTheWorld() {
+		int runoffs = 0;
+		for (Comuni.Profilo c : Comuni.all()) {
+			for (int place = 0; place < 2; place++) {
+				StatoProvincia s = StatoProvincia.nuovo(28);
+				long vote = Elezioni.prossima(c, 40);
+				s.fino(vote - 10);
+				StatoProvincia.Paese p = s.paesi.get(c.id());
+				Corsa k = Corsa.nuova("x", "Peppe", 0.5);
+				k.ammessa = true;
+				k.promesse.addAll(List.of(Problema.values()).subList(0, Regole.get().promesse()));
+				p.corse.add(k);
+				int n = Elezioni.candidati(c, p).size(), mine = n - 1;
+				p.quote = new int[n];
+				p.quote[mine] = place == 0 ? 450 : 350;
+				p.quote[0] = place == 0 ? 350 : 450;
+				p.quote[1] = 200;
+				p.attesa = s.giorno + 3;
+				p.corse.remove(k); // a world saved by an older version
+				s.fino(s.giorno + 40);
+				assertNotNull(Amministrazione.di(c, p));
+				assertNotNull(StatoProvincia.leggi(s.scrivi()));
+				runoffs++;
+			}
+		}
+		assertEquals(50, runoffs);
+	}
+
+	/** Found out before the runoff, ahead or behind, or on the day of the vote: somebody else is chosen, and two sessions later the council still sits [NC3-301]. */
+	@Test
+	void whoIsFoundOutIsNotChosen() {
+		for (Comuni.Profilo c : Comuni.all()) {
+			for (int place = 0; place < 2; place++) {
+				for (int when = 0; when < 2; when++) {
+					StatoProvincia s = StatoProvincia.nuovo(28);
+					s.fino(Elezioni.prossima(c, 40) - 10);
+					StatoProvincia.Paese p = s.paesi.get(c.id());
+					Corsa k = corsa(c, 2);
+					k.ammessa = true;
+					p.corse.add(k);
+					int n = Elezioni.candidati(c, p).size(), mine = n - 1;
+					p.quote = new int[n];
+					p.quote[mine] = place == 0 ? 450 : 350;
+					p.quote[0] = place == 0 ? 350 : 450;
+					p.quote[1] = 200;
+					p.attesa = s.giorno + 3;
+					if (when == 1) {
+						s.fino(p.attesa); // the votes have been worked out in the morning
+						p.notteDi = Long.MIN_VALUE;
+					}
+					k.decaduta = true;
+					assertTrue(PaginaPolitica.inCorsa(c, p, s.giorno).stream().noneMatch(o -> o.indice() == mine));
+					assertEquals(2, PaginaPolitica.inCorsa(c, p, s.giorno).size(), "the next one takes the place");
+					s.fino(p.attesa + 60);
+					assertTrue(p.giocatore == null || !p.giocatore.chi.equals(IO), c.id());
+					assertTrue(Amministrazione.di(c, p).consiglio().stream().noneMatch(q -> q.persona().intero().equals("Peppe")), "nor do they sit in the council");
+				}
+			}
+		}
+		Corsa k = corsa(Comuni.of("trapani"), 2);
+		k.decaduta = true;
+		assertEquals(0, k.forza(20));
+	}
+
+	/** If the button of the platform is there, on the evening it books the platform is there too [NC3-311]. */
+	@Test
+	void thePlatformOneBooksIsThere() {
+		StatoProvincia s = StatoProvincia.nuovo(28);
+		int evenings = 0, refused = 0;
+		for (Comuni.Profilo c : Comuni.all()) {
+			StatoProvincia.Paese p = s.paesi.get(c.id());
+			for (long day = 28; day < 28 * 5; day++) {
+				for (double hour : new double[] {9, 18.5, 19.5, 23}) {
+					long when = PaginaPolitica.serata(p, c, day, hour);
+					if (when >= 0) {
+						assertEquals(Fase.CAMPAGNA, Fase.di(p, c, when));
+						evenings++;
+					} else if (Fase.di(p, c, day) == Fase.CAMPAGNA) {
+						refused++;
+					}
+				}
+			}
+		}
+		assertTrue(evenings > 100 && refused > 10);
+	}
+
+	/** What goes to the screens does not say how the vote will end nor who has accepted what [NC3-319]; a world with a town less is not thrown away [NC3-303]. */
+	@Test
+	void whatIsKeptAndWhatIsTold() {
+		StatoProvincia s = StatoProvincia.nuovo(28);
+		Corsa k = corsa(Comuni.of("trapani"), 1);
+		k.offerto = true;
+		k.offerta = 3;
+		s.paesi.get("trapani").corse.add(k);
+		s.paesi.get("trapani").notte = new int[] {600, 400};
+		s.paesi.get("erice").consenso = 71.5;
+		String shown = s.scriviPerTutti();
+		assertTrue(!shown.contains("\"offert") && !shown.contains("\"notte"), "a changed screen could read it");
+		StatoProvincia seen = StatoProvincia.leggi(shown);
+		assertNotNull(seen);
+		assertEquals(71.5, seen.paesi.get("erice").consenso);
+		assertEquals(3, StatoProvincia.leggi(s.scrivi()).paesi.get("trapani").corse.getFirst().offerta);
+		com.google.gson.JsonObject old = com.google.gson.JsonParser.parseString(s.scrivi()).getAsJsonObject();
+		old.getAsJsonObject("paesi").remove("marsala");
+		StatoProvincia mended = StatoProvincia.leggi(old.toString());
+		assertNotNull(mended);
+		assertEquals(Comuni.IDS, List.copyOf(mended.paesi.keySet()));
+		assertEquals(71.5, mended.paesi.get("erice").consenso);
+		assertEquals(null, StatoProvincia.leggi("{\"paesi\": 3}"));
+	}
 }

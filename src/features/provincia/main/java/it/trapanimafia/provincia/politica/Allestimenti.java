@@ -105,11 +105,11 @@ public final class Allestimenti {
 		return SetUps.FAR + "politica/" + c.id() + "/" + what;
 	}
 
-	/** @param hall before the door of the town hall, or null while the map is not there */
+	/** @param hall before the door of the town hall, or null while the map is not there: then the answer is null too, «not known yet» */
 	public static List<SetUps.SetUp> di(StatoProvincia s, Comuni.Profilo c, long day, int[] hall) {
 		List<int[]> places = hall == null ? null : luoghi(c);
 		if (places == null) {
-			return List.of();
+			return null;
 		}
 		List<SetUps.SetUp> out = new ArrayList<>();
 		int[] square = piazza(c, hall);

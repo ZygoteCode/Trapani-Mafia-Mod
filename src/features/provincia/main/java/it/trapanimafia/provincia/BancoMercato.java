@@ -97,6 +97,7 @@ public final class BancoMercato implements DialogueOptions.Provider {
 		PayloadTypeRegistry.serverboundPlay().register(Affitta.TYPE, Affitta.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(Affitta.TYPE, (c, context) -> affitta(context.player(), c.comune()));
 		DialogueOptions.register(new BancoMercato());
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(banchi::di);
 		SetUps.register((SetUps.Around) (day, x0, z0, side) -> {
 			Map<UUID, Banco> all = banchi.noto();
 			return all.entrySet().stream().filter(e -> e.getValue().giorno == day).map(e -> cosa(e.getKey(), e.getValue())).filter(s -> s != null && s.x() >= x0 && s.x() < x0 + side && s.z() >= z0 && s.z() < z0 + side).toList();

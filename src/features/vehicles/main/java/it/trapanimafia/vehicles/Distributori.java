@@ -59,13 +59,20 @@ final class Distributori {
 
 	/** Two pumps at each station near a player, once. */
 	private static void place(ServerLevel city) {
-		CityRepository.Loaded data = CityRepository.get();
+		java.util.Set<CityRepository.Loaded> maps = new java.util.LinkedHashSet<>();
+		for (ServerPlayer near : city.players()) { // of the city, and of the town where somebody is [NC3-122]
+			CityRepository.Loaded there = CityRepository.ready(near.getBlockX(), near.getBlockZ());
+			if (there != null) {
+				maps.add(there);
+			}
+		}
 		Block block = ArrediInterni.all().get("colonnina_carburante");
-		if (data == null || !(block instanceof MultiArredoBlock pump) || !TrapaniConfig.get().vehicles.fuel) {
+		if (maps.isEmpty() || !(block instanceof MultiArredoBlock pump) || !TrapaniConfig.get().vehicles.fuel) {
 			return;
 		}
 		List<Long> placed = new ArrayList<>(city.getServer().overworld().getAttachedOrElse(VehiclesFeature.DISTRIBUTORI, List.of()));
 		boolean changed = false;
+		for (CityRepository.Loaded data : maps) {
 		for (Poi poi : data.data().pois()) {
 			if (poi.kind() != PoiKind.FUEL || placed.contains(poi.osmRef()) || city.getChunkSource().getChunkNow(poi.blockX() >> 4, poi.blockZ() >> 4) == null
 					|| city.getNearestPlayer(poi.blockX(), CityTerrain.standY(poi.blockX(), poi.blockZ()), poi.blockZ(), NEAR, false) == null) {
@@ -99,6 +106,7 @@ final class Distributori {
 					}
 				}
 			}
+		}
 		}
 		if (changed) {
 			city.getServer().overworld().setAttached(VehiclesFeature.DISTRIBUTORI, List.copyOf(placed));

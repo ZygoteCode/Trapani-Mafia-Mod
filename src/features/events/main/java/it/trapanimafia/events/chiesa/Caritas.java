@@ -184,7 +184,9 @@ public final class Caritas {
 				}
 				if (n > 0) {
 					salva(server, c.ref(), dispensa(server, c.ref(), day).entra(n * Dispensa.COSA));
-					vicini(p, 1);
+					if (Solidale.prima(p, "spesa", day)) { // the neighbours notice it once a day [NC3-320]
+						vicini(p, 1);
+					}
 					Solidale.con(server, c.ref(), Rete.Filo.CIBO, n * 0.6, day);
 					Ricorrenze.servizio(p, day);
 					dice(p, ChatFormatting.GREEN, "msg.spesa", n);

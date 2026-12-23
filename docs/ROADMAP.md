@@ -55,6 +55,10 @@ Napulicraft analizzato (architettura, API 26.4), versioni verificate (MC 26.4, L
 ✅ Lo stato di una partita finisce con la partita: 200 e più classi rimesse com'erano quando si chiude un mondo, con una prova che tiene aggiornato l'elenco [NC2-4]; lo stesso per ciò che ricorda lo schermo [NC2-9].
 ✅ Ordini pagati, prestiti agli amici e tagliandi della sosta salvati con il mondo [NC2-5]; lampioni riaccesi dopo il blackout e mastelli ritirati anche dove non c'è nessuno [NC2-6, NC2-7]; la gente dei paesi non arriva più dal mondo di prima [NC2-8]; se la mappa non si legge ci si ferma invece di salvare mare [NC2-11].
 
+**Correzioni dopo la terza lettura di Napulicraft** (23 dicembre 2026, da [studi/NAPULICRAFT_3_TECNICA_DIFETTI.md](studi/NAPULICRAFT_3_TECNICA_DIFETTI.md))
+✅ La velocità di chi guida contata per pacchetto e non per tick: niente più errori ingiusti all'esame, investimenti a velocità doppia e schianti mai avvenuti quando la linea singhiozza [NC3-310, NC3-341]. ✅ «Già fatto oggi» salvato nel mondo per tutti i mestieri a giornata [NC3-308]. ✅ La benzina in ogni paese, e il soccorso che porta una tanica a chi è a secco [NC3-122]. ✅ Clacson sul tasto N: H era già del pannello del luogo.
+⏳ L'officina dei paesi con il suo meccanico; dove ho lasciato il mezzo, anche lontano [NC3-126, NC3-347].
+
 ## Orientarsi in città (richiesta del 14 dicembre 2026) ✅
 ✅ (v0.6.0) Comando per andare in un punto preciso di Trapani: una via (con il **numero civico**, o il più vicino se quel civico non c'è), una **piazza**, un **quartiere** o una borgata, con i suggerimenti dei nomi mentre si scrive e la ricerca tollerante (maiuscole, accenti, «via» sottinteso); se ci sono vie omonime in altri comuni vince quella di Trapani. Configurabile per i server.
 ✅ (v0.6.0) **HUD del luogo**: un riquadro discreto e attivabile con un tasto che mostra dove ti trovi: via e civico più vicino, quartiere e comune, l'edificio o il luogo in cui sei o davanti al quale ti trovi (monumento, chiesa, negozio con il nome reale, piazza, giardino, porto, saline, mare) con le sue caratteristiche (tipo, piani, altezza, aperto o chiuso).
@@ -250,6 +254,8 @@ Codice completo (v0.11.0), provato senza il gioco; da guardare nel gioco alla pr
 🟡 Trapani come mondo principale del server dedicato, con il primo accesso davanti a casa [NC-14]: scritto, da avviare quando il proprietario del progetto accetterà l'EULA.
    Nuove voci nate dal lavoro: la nave da crociera vera in porto (fase 9; oggi ci sono i suoi passeggeri); gli strumenti in mano ai musicisti; la Villa Pepoli davanti all'Annunziata con i suoi viali; i banchi del mercato spostati a Fontanelle Sud quando il Comune finirà il trasloco; un parlante che riveda le nuove abbanniate e le domande.
 
+⏳ Aggiornare un edificio già in piedi solo se nessuno l'ha toccato [NC3-349]; migrare con segno, copia e scrittura atomica [NC3-342].
+
 ## Fase 15 — Arredi, oggetti e personaggi su misura ⏳ (richiesta del 14 dicembre 2026; da [studi/BLOCCHI_ARREDI_PERSONAGGI.md](studi/BLOCCHI_ARREDI_PERSONAGGI.md) [BA] e [NC])
 Oggi la mod non ha blocchi propri: panchine, tavolini, balconi, lampioni e semafori sono blocchi di Minecraft usati come segnaposto. Ogni nuovo modello nasce in Blockbench, con il Blockbench MCP, da misure e foto di riferimento reali, nella cartella `art/blockbench`; niente segnaposto primitivi. Il catalogo dello studio ha 228 voci con misure, riferimenti, forma tecnica, interazioni, colori, priorità e complessità.
 
@@ -290,6 +296,14 @@ Oggi la mod non ha blocchi propri: panchine, tavolini, balconi, lampioni e semaf
 🟡 Forme tonde a ottagono e materiali senza puntini: `tools/gen_rifatti.py` (`tondo`, usura solo dove arriva l'acqua) [NC2-25]. Rifatti: cestino, croce della farmacia, paletto, bitta, ancora, dissuasore, vaso di gerani, nassa, treccia d'aglio [NC2-24]. ⏳ Statue, busti e fontane, cabina della spazzatrice, rete da pesca, mucchio di sale, melone appeso, macchina del caffè, lampara, serbatoio sul tetto, ombrelli.
 ⏳ Scritte leggibili a quattro blocchi [NC2-26]; la galleria di una famiglia di pezzi in un foglio solo, con una persona accanto per la misura [NC2-27].
 
+**Modelli in mesh e mezzi nuovi** (23 dicembre 2026, da [studi/NAPULICRAFT_3_MODELLI.md](studi/NAPULICRAFT_3_MODELLI.md))
+✅ L'emblema tondo del leggio [NC3-216]; i ripiani del candeliere votivo sulle loro gambe [NC3-224]. ✅ Chi è seduto si alza se la sedia non c'è più [NC3-325].
+⏳ **Il corredo**: superfici, sezioni, tubi e scafi in Python [NC3-201], caricati nei `ModelPart` di oggi [NC3-202], vetro trasparente a parte [NC3-203], mesh nei blocchi [NC3-204].
+⏳ **La prova**: l'utilitaria nuova, da far scegliere al proprietario prima di andare avanti [NC3-206]. Poi motorino, cabina dei camion, autobus, spazzatrice, testata del treno, scafi [NC3-207, 208, 211, 212, 214, 237]; ruote vere per tutti [NC3-213]; le mani sul volante e sul manubrio [NC3-209]; molte livree da un modello [NC3-239].
+⏳ **Arredi**: caratteri che si leggono, reti a un pixel, palle rotonde, circolo e palestra, statue e fontane, verde che non è un cubo [NC3-215, 217, 218, 219, 221, 222]; un volto a chi lavora sullo sfondo [NC3-225]; movimenti senza sorpassi [NC3-226].
+⏳ **Il collaudo**: il collaudatore dei modelli, il foglio di prova, i pezzi sospesi [NC3-227, 228, 224]. Il gesto con il suo momento di contatto [NC3-345].
+⏳ La copia del giornale che resta quella del giorno in cui la si è comprata [NC3-129].
+
 ## Fase 16 — Idee da NapuliCraft ⏳ (richiesta del 14 dicembre 2026; da [studi/NAPULICRAFT_ANALISI.md](studi/NAPULICRAFT_ANALISI.md) [NC])
 NapuliCraft (licenza MIT per il codice) usa le nostre stesse versioni: ne prendiamo solo le idee e le soluzioni tecniche, con contenuti, nomi e grafica nostri. Le voci su città, arredi e lingua sono nelle fasi 14, 15 e 17; i contenuti incompatibili con le nostre tutele restano fuori (sezione 8 dello studio: persone reali come esattrici, mercati di droga e armi, colpi e pizzo ricompensati, marchi reali, stereotipi).
 
@@ -321,6 +335,8 @@ Pedoni che si scansano ✅ (v0.11.0: davanti a chi guida la gente si sposta di l
 **Interfaccia e qualità** [NC-94-104]
 🟡 Primi passi legati ad azioni vere (v0.11.0): l'app «Primi passi» con sei cose che si spuntano facendole davvero (il caffè al bar, presentarsi a qualcuno, la passeggiata sul Corso, l'arancina, l'autobus, il mare dalle Mura di Tramontana) e una cassatella di benvenuto alla fine. Da fare: opzioni di accessibilità ✅ (v0.11.0: `accessibility.reduceEffects` toglie i coriandoli di Carnevale e alleggerisce la foschia di scirocco; l'italiano accanto al siciliano sempre visibile c'era già, `sicilian.italianBeside`, e il tasto I); diario come proiezione dello stato del gioco ✅ (v0.11.0: l'app Diario racconta chi sei in città e con quale famiglia, la stima della città e della giustizia, le cose fatte e andate storte, la parola mantenuta e mancata, condanne, sorveglianza, debiti col Fondo, white list, primi passi e gli ultimi movimenti del portafoglio, leggendo solo quello che il gioco sa già); scelte rapide con i dialoghi vanilla e token monouso ✅ (v0.11.0: `core/Scelte` apre la finestra dei dialoghi di Minecraft con i suoi pulsanti; ogni pulsante porta un gettone casuale che vale per quel giocatore, una volta sola, per cinque minuti; la usano la vendita tra giocatori, lo scambio dei numeri e il prestito del Fondo antiusura); souvenir onesti ✅ (v0.11.0: il negozio di souvenir vende pupi, strummula, coffa, sale delle saline e il ciondolo di corallo; `SouvenirTest` controlla che nessun souvenir venda la mafia).
 🟡 Provenienza di ogni asset e controllo automatico delle licenze (v0.11.0: `docs/PROVENIENZA.json` con una regola per ogni sorgente, la licenza tra quelle ammesse; `ProvenienzaTest` fallisce se un file distribuito non ha la sua regola). La batteria di verifica c'è (gli autotest del gioco, `docs/TESTING.md`). Telemetria locale ✅ (`performance.telemetry`: popolazione e vita della città scrivono i loro tempi nel log, niente esce dal computer).
+
+⏳ L'autoradio che esce dal finestrino [NC3-127]; la televisione accesa [NC3-130]; il giro senza ripetizioni della radio [NC3-348]. ✅ Chi esce dal gioco porta con sé quello che aveva sul fuoco [NC3-323].
 
 ## Fase 17 — Il siciliano dappertutto 🟡 (richiesta del 14 dicembre 2026; da [studi/SICILIANIZZAZIONE.md](studi/SICILIANIZZAZIONE.md))
 Le persone parlano siciliano; i documenti ufficiali restano in italiano.
@@ -363,6 +379,8 @@ Le cose di tutti i giorni che fanno una città vera: il camion dei rifiuti, l'ac
 ✅ Il vigile urbano [UL-44] (v0.11.0: nelle ore di punta il vigile di uno dei quattro incroci senza semaforo cede il posto a chi non sta con le organizzazioni e non è ricercato; in mezzo all'incrocio, paletta in mano, dirige il corpo come fa il vigile vero, chi vede la fronte o la schiena aspetta e chi vede il fianco passa, il fischio prima di ogni cambio, il clacson di chi aspetta troppo; con la paletta si ferma un'auto, col blocchetto se ne guardano i documenti, il permesso nella ZTL, il tagliando sul cruscotto e la sosta dei mezzi degli altri giocatori; nei giorni di processione il servizio accanto alla vara; paga a ore del Comune, mai a verbale; ausiliario, agente col berretto, istruttore). Resta da fare il servizio ai funerali.
 ✅ La giornata di un cittadino nel Diario [UL-45] (v0.11.0: a chi è in buoni rapporti si può chiedere com'è la sua giornata; la racconta, e nel Diario del telefono resta la sua pagina: la striscia da mezzanotte a mezzanotte coi colori di quello che fa, i viaggi a piedi, in motorino, in auto o con l'autobus di una linea vera, i minuti in coda col traffico dell'ora, le fermate; auto e motorino restano dove li si lascia).
 ✅ Il piano urbano del traffico come gioco di governo [UL-46] (v0.11.0: l'app «Piano traffico» con sei misure da mettere insieme, ZTL la sera tutto l'anno, strisce blu a 1,50 € l'ora, parcheggio di scambio col pollicino gratis, pista ciclabile in via Fardella, strade scolastiche, zona 30; per ognuna delle quattro zone auto, minuti, negozi e stima contro oggi, i conti del Comune, i voti attesi; nessun pacchetto è il migliore su tutto; chi ha almeno 20 di stima in città e non sta con un'organizzazione porta il piano in consiglio, uno a ciclo, si vota il giorno dopo alle 18; il piano approvato vale davvero: gli orari della ZTL, il parcometro, il pollicino, le auto che si incontrano per quartiere e all'uscita delle scuole, la velocità nelle vie strette, gli incassi dei negozi, il bilancio, le chiacchiere; la notte dopo il voto la squadra dipinge la pista, un metro e mezzo di rosso col simbolo della bici, le auto restano su una corsia e arrivano i ciclisti; un piano che non la vuole la toglie). Il voto è di un consiglio senza volti finché non ci sono le elezioni: nella fase 24 passa agli eletti. Resta da fare il cambio dei sensi unici.
+
+⏳ Prima il pannello, poi l'autovelox: dove metterlo e che cosa farne dei soldi è anche una scelta politica [NC3-125].
 
 ## Fase 20 — La provincia viva 🟡 (richiesta del 20 dicembre 2026; da [studi/PROVINCIA_VIVA.md](studi/PROVINCIA_VIVA.md) [PV])
 Ogni comune della provincia come luogo da abitare: area generata, stile urbano, strade, collegamenti, vita civica inventata, problemi veri, lavori di stagione. Un paese non è mai «il paese della mafia»: prima vengono la sua gente, il lavoro e le feste. Il sistema è descritto in [PROVINCIA.md](PROVINCIA.md).
@@ -417,6 +435,9 @@ Ogni comune della provincia come luogo da abitare: area generata, stile urbano, 
 **Traffico**
 ✅ **Chi trova la strada chiusa** si ferma a guardare, torna indietro qualche metro, si gira e per cinque minuti nessuno ripassa di lì; dietro a un ostacolo fermo prova due volte a passare dall'altra parte prima di girarsi [NC2-16].
 
+✅ La provincia che non si legge non viene più buttata: il testo resta da parte e chi entra lo sa; un comune in più non cancella gli altri [NC3-303]. ✅ Il biglietto pagato si ritrova dopo aver chiuso il gioco [NC3-309]. ✅ Il banco del mercato resta al suo posto al rientro [NC3-316]. ✅ Si arriva e si torna dove si può stare in piedi [NC3-318, NC3-343]. ✅ In singolo lo schermo non copre più ciò che sa il server.
+⏳ Massi, sale e reti ammucchiate [NC3-223]; alle Egadi si pesca con il permesso [NC3-120]; la cartografia che si corregge da sola [NC3-351].
+
 ## Fase 21 — Casa, condominio e immobili ⏳ (richiesta del 20 dicembre 2026; da [studi/CASA_E_IMMOBILI.md](studi/CASA_E_IMMOBILI.md) [CI])
 
 **Comprare casa**
@@ -452,6 +473,8 @@ Ogni comune della provincia come luogo da abitare: area generata, stile urbano, 
 ✅ **Il mercato e più case** [CI-48, CI-50] (v0.11.0: i prezzi di ogni zona salgono e scendono piano, al massimo del 14%; fino a sei case per giocatore, la prima al 2% e le altre al 9%; chi compra e rivende subito ci perde, chi sistema una casa malmessa ci guadagna).
 ⏳ La convivenza tra giocatori [CI-49]; i prezzi che sentono i fatti della città.
 
+⏳ Il tondo in casa e in cucina: pentole, lampadari, lavabi [NC3-238].
+
 ## Fase 22 — Il commercio, gli orari e le botteghe ⏳ (richiesta del 20 dicembre 2026; da [studi/COMMERCIO_ORARI_NEGOZI.md](studi/COMMERCIO_ORARI_NEGOZI.md) [CO])
 
 **Il tempo delle serrande** [CO-1-17]
@@ -477,6 +500,8 @@ Ogni comune della provincia come luogo da abitare: area generata, stile urbano, 
 ✅ **La propria bottega si gestisce** [CO-48, CO-51, CO-53] (v0.11.0: quattro orari, la domenica, quattro livelli di prezzo, quattro assortimenti; i clienti si affezionano o spariscono poco a poco; il registro dei sette giorni; le stagioni di ogni mestiere, dal Natale ai fiori per i Morti; stare in regola costa poco, non starci costa le multe della Polizia Municipale e dell'ASP; l'orario scelto vale per la serranda e per la mappa di tutti).
 ⏳ La vita del bottegaio NPC, il ciclo dei negozi che chiudono e aprono negli anni, gli affitti commerciali con contratto di 6 anni [CO-47, CO-49, CO-50].
 ⏳ I fornitori all'alba, il commesso che ti guarda (furto con ripresa e testimoni), la giornata del commercio libero [CO-52, CO-54, CO-55].
+
+⏳ Al banco o al tavolo [NC3-131]; le freccette del pub [NC3-116]; i ferri del mestiere [NC3-220].
 
 ## Fase 23 — Chiese, clero, Caritas e la vita intorno a loro ⏳ (richiesta del 20 dicembre 2026; da [studi/CHIESA_CLERO_CARITAS.md](studi/CHIESA_CLERO_CARITAS.md) [CC])
 
@@ -507,6 +532,8 @@ Ogni comune della provincia come luogo da abitare: area generata, stile urbano, 
 **Migranti, altre fedi e dialogo**
 ✅ **La scuola di italiano per adulti** [CC-39] (v0.11.0: `ScuolaItaliano`: il lunedì e il giovedì sera in 17 parrocchie ci si siede accanto a qualcuno con tre frasi di ogni giorno; chi è arrivato da lontano e chi ha lasciato la scuola da bambino).
 ⏳ L'accoglienza e l'integrazione con rispetto (tappe, doposcuola, casa e lavoro), la comunità ortodossa romena e le altre chiese cristiane, il dialogo interreligioso fra Trapani e La Goulette, i cappellani di ospedale, carcere e caserme, il parroco di frontiera e il bene confiscato [CC-38, CC-41, CC-42, CC-43, CC-44, CC-49].
+
+✅ La spesa portata e i tavoli serviti si notano una volta al giorno [NC3-320]. ⏳ Il calcio balilla vero, con la palla che rimbalza [NC3-116].
 
 ## Fase 24 — Politica locale ed elezioni ⏳ (richiesta del 20 dicembre 2026; da [studi/POLITICA_ELEZIONI.md](studi/POLITICA_ELEZIONI.md) [PE])
 Il sindaco eletto dai giocatori e dai cittadini, i consigli, le campagne, il voto nelle scuole, la prima seduta, il bilancio, l'albo online, le petizioni e i comitati di quartiere, in tutti i 24 Comuni della provincia, con persone, liste e partiti sempre inventati e satirici. Le regole elettorali siciliane stanno in un file di configurazione, con i valori ancora da verificare segnati; nessuna persona vera; il voto di scambio c'è solo come reato con conseguenze.
@@ -539,6 +566,9 @@ Il sindaco eletto dai giocatori e dai cittadini, i consigli, le campagne, il vot
 
 **Sopra il Comune e nella provincia**
 ⏳ Libero Consorzio con il voto di secondo livello, elezioni esterne e referendum come sfondo, ordine pubblico dei seggi, i Comuni della provincia con il loro carattere, satira, sindaci NPC con routine e vicesindaco [PE-39, 40, 41, 42, 43, 44, 45].
+
+**Correzioni** (23 dicembre 2026)
+✅ Il voto di scambio scoperto durante il ballottaggio non rompe più il mondo: la candidatura decade e passa chi viene dopo; un mondo già rovinato si riapre [NC3-301]. ✅ Le lettere del mattino al sindaco arrivano [NC3-302]. ✅ Tabelloni, palco e banchetto ci sono dal primo giorno [NC3-304]. ✅ Una multa al giorno e non una ogni quinto di secondo; nei giorni di silenzio il tabellone si legge soltanto [NC3-307]. ✅ Il palco non si prenota per una sera di silenzio [NC3-311]; comizio e confronto non si ricominciano da capo [NC3-315]; all'offerta si può sempre rispondere, o denunciare [NC3-317]; agli schermi non arriva il risultato prima dello spoglio [NC3-319].
 
 ## Fase 25 — Terra, orto e impresa ⏳ (richiesta del 20 dicembre 2026; da [studi/IMPRESA_TERRA_LAVORO.md](studi/IMPRESA_TERRA_LAVORO.md) [IT])
 
@@ -577,6 +607,9 @@ Il sindaco eletto dai giocatori e dai cittadini, i consigli, le campagne, il vot
 
 **Regole**: ogni valore economico e fiscale è in un file di dati con il campo `verificato`; nessun marchio, nessuna persona o azienda reale; il caporalato non è un mestiere; le conserve sono un rito, senza istruzioni; le organizzazioni restano fittizie e mai in un comune vero.
 
+**Correzioni** (23 dicembre 2026)
+✅ Un ordine per trattoria e non all'infinito [NC3-305]; il raccolto dell'ultimo giorno si consegna finché la cantina è aperta [NC3-306]; un richiamo o una multa al giorno per l'acqua [NC3-307]; ciò che avanza dalla liquidazione torna al proprietario [NC3-312]; un podere lasciato e ripreso non ricresce [NC3-313]; una busta per gara, e solo con le persone che servono [NC3-314]; ogni cartello apre il suo orto [NC3-321]; il notaio ha un indirizzo o dice che manca [NC3-324].
+
 ## Fase 26 — I Vigili del fuoco di Trapani e il soccorso tecnico urgente ⏳ (richiesta del 20 dicembre 2026; da [studi/VIGILI_DEL_FUOCO.md](studi/VIGILI_DEL_FUOCO.md) [VF])
 La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala operativa, gli incendi veri sopra una città che non brucia mai, il soccorso a persone e animali, le indagini, la carriera, la festa di Santa Barbara. Le persone sono inventate, le istituzioni hanno il nome vero, i mezzi non hanno marche.
 
@@ -600,6 +633,8 @@ La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala ope
 ⏳ Carriera, vita in caserma, sala operativa giocabile, manutenzione, esercitazioni [VF-38, VF-39, VF-40, VF-41, VF-42].
 ⏳ Santa Barbara, porte aperte, ringraziamenti, rapporti, danni e assicurazioni, droni, ruoli per più giocatori, accessibilità [VF-43, VF-44, VF-45, VF-46, VF-47, VF-48, VF-49, VF-50].
 ⏳ La città fa largo alla sirena: la fila si apre a metà, chi può accosta, poi si rientra uno alla volta [NC2-17]; la coda delle chiamate, uguale per meccanico, carro attrezzi, taxi e soccorsi [NC2-20].
+
+⏳ La flotta dei vigili del fuoco dalla cabina unica, attrezzi e caserma, elicottero e aereo da lancio rifatti [NC3-229, 230, 210]. Il lavoro come macchina di passi che sa dire di no [NC3-346].
 
 ## Fase 27 — Ospedali, 118 ed elisoccorso ⏳ (richiesta del 20 dicembre 2026; da [studi/OSPEDALI_118_ELISOCCORSO.md](studi/OSPEDALI_118_ELISOCCORSO.md) [OS])
 
@@ -642,6 +677,8 @@ La sanità trapanese come la vive chi ci abita: il 118, il pronto soccorso del S
 ⏳ Accessibilità e avvisi sulle scene sensibili [OS-49]; l'anteprima della sanità senza il gioco (mappe, simulatore del pronto soccorso, rotte dell'elicottero) [OS-50].
 ⏳ Chi scende, da che porta e chi resta a bordo, scelto dal percorso a piedi, sempre con un ripiego [NC2-18]; il trasferimento lungo con lo stacco, che si può rifiutare [NC2-19]; le stesse persone agli stessi posti in caserma, in ospedale e in istituto (fasi 26, 27 e 28) [NC2-22].
 
+⏳ Ambulanza e barella, arredi dell'ospedale, elisoccorso ed elisuperficie [NC3-231, 232, 233].
+
 ## Fase 28 — Forze armate, servizio militare e servizio civile ⏳ (richiesta del 20 dicembre 2026; da [studi/FORZE_ARMATE_SERVIZIO.md](studi/FORZE_ARMATE_SERVIZIO.md) [FA])
 
 **Fondamenta e zone militari**
@@ -673,6 +710,8 @@ La sanità trapanese come la vive chi ci abita: il 118, il pronto soccorso del S
 **Mezzi militari di gioco (solo dentro una carriera, un'esercitazione o una zona riservata)**
 ⏳ Parco mezzi e blindato a ruote generico con motore sintetizzato, convoglio settimanale in strada con vigili che fermano il traffico, mezzo cingolato con torretta su area di manovra senza rovinare il terreno [FA-41, FA-42, FA-43, FA-44].
 ⏳ Caccia di addestramento in spazio aereo riservato sul mare con carriera di volo e di bordo, antiaerea generica su bersagli radiocomandati, tiro dei mezzi ai soli bersagli del poligono, e una grande esercitazione interforze autunnale di tre giorni con ordinanze, strade chiuse, proteste dei contadini e risarcimenti [FA-45, FA-46, FA-47, FA-48, FA-49, FA-50].
+
+⏳ I mezzi e le tende delle forze armate che aiutano: solo servizio civile e cerimonie [NC3-234].
 
 ## Fase 29 — Armi civili, licenze e caccia regolata ⏳ (richiesta del 20 dicembre 2026; da [studi/ARMI_E_LICENZE.md](studi/ARMI_E_LICENZE.md) [AR])
 Un modulo con interruttori (`armi.*`, spento nella build pubblica e nella modalità scuola) per la parte civile e regolata delle armi: licenze, poligono, caccia, vigilanza e conseguenze. Gli oggetti sono inventati, senza modelli né dati reali; nessun colpo contro le persone; le organizzazioni non hanno armi; nessun esplosivo (i simulacri inerti dell'addestramento militare a parte).
@@ -762,6 +801,8 @@ Un modulo con interruttori (`armi.*`, spento nella build pubblica e nella modali
 
 ⏳ Il cordone di sicurezza dello spettacolo, la grammatica dei fuochi professionali, i fuochi nei comuni della provincia, la nottata sicura con l'etilometro, la «Notte tranquilla» di quartiere [CB-40, CB-41, CB-42, CB-43, CB-44].
 
+⏳ Gli oggetti di San Silvestro: tavola del cenone, palco, luci senza scoppio, resti per terra [NC3-235].
+
 ## Fase 32 — La vita di tutti i giorni ⏳ (richiesta del 20 dicembre 2026; da [studi/ALTRE_DINAMICHE.md](studi/ALTRE_DINAMICHE.md) [AD])
 
 **Emergenze e servizi**
@@ -792,6 +833,13 @@ Un modulo con interruttori (`armi.*`, spento nella build pubblica e nella modali
 ⏳ Recensioni online, chat di quartiere, edicola, cronista della TV, lunario, cartoline, granita [AD-26, 27, 66, 67, 83, 84, 85].
 ⏳ La visita in permanenza e il ritorno a casa: la sala colloqui, la famiglia, il lavoro all'uscita; nessun denaro e nessun messaggio di organizzazioni [NC2-21].
 
+**Si gioca davvero** (23 dicembre 2026, da [studi/NAPULICRAFT_3_CITTA_DINAMICHE.md](studi/NAPULICRAFT_3_CITTA_DINAMICHE.md); il server decide e il client rifà la stessa fisica [NC3-344])
+⏳ **Le fondamenta**: i campi veri uno per uno [NC3-101], la palla che dà appuntamento [NC3-102], si prende il posto di un abitante [NC3-103], aiuti e tasti uguali per tutti [NC3-104], il giocatore automatico che misura il divertimento [NC3-105].
+⏳ **Sport**: basket uno contro uno, per primo [NC3-106]; beach volley al lido [NC3-107]; calcetto e torneo dei rioni [NC3-108]; tennis e padel [NC3-109]; judo [NC3-110]; un remo nella regata dei quartieri [NC3-111]; il primato del quartiere [NC3-117].
+⏳ **Circoli**: il tavolo che vedono tutti [NC3-113], i vecchi che giocano davvero [NC3-114], le bocce [NC3-115].
+⏳ **Il mare**: la cialoma, memoria della tonnara senza mattanza [NC3-112]; la pesca dal molo, per luogo e ora, con misure minime e senza vendita [NC3-118, 119].
+⏳ **Ogni giorno**: il bollettino a cinque giorni [NC3-121], il benzinaio un gesto alla volta e una mattina alla pompa [NC3-123, 124], i pensionati al cantiere [NC3-128], il giornale scritto dalla città [NC3-129]; i modelli che servono [NC3-236].
+
 ## Fase 32-bis — Strade vere ⏳ (22 dicembre 2026; da [studi/NAPULICRAFT.md](studi/NAPULICRAFT.md) [NC2]; dopo la 32 e prima della 33)
 Tocca il disegno di tutto il mondo: si fa insieme e si guarda insieme nel gioco.
 ⏳ Il muro sulla sua linea vera: le vie storte del centro, di Erice e di Mazara senza scalini, disegnate dal client lasciando i blocchi come sono; prima una prova su un isolato solo [NC2-12].
@@ -805,3 +853,5 @@ Tocca il disegno di tutto il mondo: si fa insieme e si guarda insieme nel gioco.
 ✅ Migrazioni tra versioni (v0.11.0: `MigrazioniTest` controlla che i campi obbligatori dei dati salvati dei giocatori e del mondo siano solo quelli delle prime versioni, così i salvataggi vecchi si caricano). ✅ Accessibilità (fase 16: effetti ridotti, inglese o italiano accanto al siciliano). 🟡 Packaging per Modrinth/CurseForge: testi, categorie, file e controlli pronti in [PUBBLICAZIONE.md](PUBBLICAZIONE.md); il caricamento lo fa il proprietario con i suoi account. 🟡 Revisione del siciliano con parlanti trapanesi: il foglio da compilare c'è (fase 17). ⏳ Server dedicato e multiplayer reale, test di carico: servono l'EULA di Minecraft accettata dal proprietario.
 ⏳ Collaudo finale, quando tutte le altre fasi sono fatte: l'autotest nel gioco su ogni fase, la batteria completa dei test, le anteprime confrontate con le foto, il server dedicato con la prova di carico (serve l'EULA di Minecraft, che accetta il proprietario) e i report di rilascio.
 ⏳ Facce che nessuno vede tolte alla fonte [NC2-30]; prove dentro il gioco con i GameTest di Fabric, che usano il server di Minecraft: si accendono solo con il sì del proprietario, come per l'EULA [NC2-28].
+
+⏳ Da lontano il modello semplice [NC3-205]; prove «una volta sola» su ogni funzione di denaro [NC3-350]; il tempo delle cose che si montano, misurato nei 25 comuni [NC3-322].

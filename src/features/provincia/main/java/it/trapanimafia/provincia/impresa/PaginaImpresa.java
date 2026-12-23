@@ -172,6 +172,14 @@ public final class PaginaImpresa {
 			w.avviso(t("gara_lista"));
 			return;
 		}
+		if (i.gareTurno == Math.floorDiv(day, (long) Gara.OGNI)) {
+			w.testo(t("gara_fatta"));
+			return;
+		}
+		if (i.dipendenti < Gara.SERVONO) {
+			w.avviso(t("gara_servono", Gara.SERVONO));
+			return;
+		}
 		for (int off : new int[] {5, 12, 20, 30}) {
 			w.tasto(t("tasto.gara", off, Money.format(g.offre(off, day).offerta)), "impresa:gara:" + off);
 		}

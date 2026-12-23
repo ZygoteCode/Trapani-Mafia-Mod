@@ -36,7 +36,7 @@ public final class AsfaltoConsumato {
 		SetUps.register((SetUps.Around) (day, x0, z0, side) -> {
 			StatoProvincia s = ProvinciaServer.seen;
 			if (s == null) {
-				return List.of();
+				return null;
 			}
 			CityRepository.Loaded data = CityRepository.ready(x0 + side / 2, z0 + side / 2);
 			return data == null ? null : buche(s, data, x0, z0, side);

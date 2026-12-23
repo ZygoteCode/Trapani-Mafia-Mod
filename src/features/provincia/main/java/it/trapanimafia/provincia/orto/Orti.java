@@ -204,6 +204,13 @@ public final class Orti implements DialogueOptions.Provider {
 	static String dove(BlockPos pos, BlockPos[] first) {
 		Comuni.Profilo c = Comuni.at(pos.getX(), pos.getZ());
 		List<int[]> plots = c == null ? null : Lotti.di(c);
+		for (int k = 0; plots != null && k < plots.size(); k++) { // a sign is of its own plot, also when the one beside reaches as far [NC3-321]
+			BlockPos sign = SetUps.posto(Lotti.nome(c.id(), k));
+			if (sign != null && pos.getX() == sign.getX() && pos.getZ() == sign.getZ()) {
+				first[0] = sign;
+				return c.id() + "/" + k;
+			}
+		}
 		for (int k = 0; plots != null && k < plots.size(); k++) {
 			BlockPos sign = SetUps.posto(Lotti.nome(c.id(), k));
 			if (sign != null && pos.getX() >= sign.getX() - 1 && pos.getX() <= sign.getX() + Lotti.LARGO + 1 && pos.getZ() >= sign.getZ() - 1 && pos.getZ() <= sign.getZ() + Lotti.LUNGO) {

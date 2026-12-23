@@ -25,6 +25,8 @@
 
 ### Terra, orto e impresa (fase 25)
 - **Gli orti del Comune** nei 25 comuni: si affitta un lotto, si semina di stagione, si annaffia, si strappano le erbacce, si raccoglie. I pensionati del lotto accanto danno consigli.
+- **Corretto: un mondo che non si riapriva più.** Succedeva a chi accettava il voto di scambio durante il ballottaggio. I mondi già colpiti si riaprono.
+- **Corretto**: schianti e investimenti inesistenti quando la linea è lenta; lettere al sindaco mai arrivate; biglietti pagati e turni già fatti dimenticati chiudendo il gioco; multe a raffica; ordini ripetuti all'infinito; raccolto dell'ultimo giorno impossibile da consegnare; benzina solo in città. Il clacson passa al tasto N.
 - **Sei mestieri**: conserve, sale, corallo, pesce sotto sale, marmo, gite in barca, secondo il paese. Con la white list si partecipa alle gare del Comune. Se qualcuno chiede soldi non si paga: si denuncia, e non da soli.
 - **L'impresa**: ditta individuale, SRL semplificata, SRL o cooperativa; pratica di apertura, tasse, commercialista, laboratorio delle conserve con l'ispettore, dipendenti in regola, prestito. Si può anche fallire e ricominciare.
 - **I poderi**: vigne e uliveti veri della mappa da comprare dal notaio (se il confinante non esercita la prelazione), prendere in affitto o ottenere a bando. Si pota, si zappa, si irriga, si raccoglie da soli o con una squadra in regola, si porta tutto alla cantina o al frantoio.

@@ -479,9 +479,10 @@ def church():
         p.box("fianco_%d" % k, (x, 0, 5.4), (x + 1.4, 11, 15), DARK, ALL)
     p.write()
     p = Piece("candeliere_votivo", c, ao=False)
-    p.box("base", (3, 0, 5), (13, 1, 11), iron, SIDES + " up")
-    for k, x in enumerate((4, 11)):
-        p.box("gamba_%d" % k, (x, 1, 7.4), (x + 1, 10, 8.6), iron, SIDES)
+    p.box("base", (3, 0, 3.6), (13, 1, 14.4), iron, SIDES + " up")
+    for k, x in enumerate((4, 11)):  # every shelf on its own two legs
+        for j, (z, high) in enumerate(((4.4, 10), (8.4, 12.6), (12.4, 15.2))):
+            p.box("gamba_%d%d" % (k, j), (x, 1, z), (x + 1, high, z + 1.2), iron, SIDES)
     for k, (y, z) in enumerate(((10, 3), (12.6, 7), (15.2, 11))):
         p.box("ripiano_%d" % k, (1, y, z), (15, y + 0.6, z + 4), iron, ALL)
     for k in range(3):

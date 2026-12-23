@@ -61,6 +61,8 @@ public final class Orto {
 	public int abbonati;
 	public long cassetta = Long.MIN_VALUE;
 	public Ordine ordine;
+	/** The turn of two days of the last order that is over, delivered or not: the same trattoria does not call twice for it [NC3-305]. */
+	public long chiuso = -1;
 	/** What is in the box, in handfuls, and since when. */
 	public int scarti;
 	public long dal;

@@ -19,6 +19,11 @@ public final class DelMondo<T> {
 	public DelMondo(String id, Codec<T> codec, T empty) {
 		type = AttachmentRegistry.create(TrapaniIds.id(id), b -> b.persistent(codec));
 		this.empty = empty;
+		// with the world goes what was known of it: the next one starts from its own [NC3-316]
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+			now = null;
+			of = null;
+		});
 	}
 
 	public T di(MinecraftServer server) {

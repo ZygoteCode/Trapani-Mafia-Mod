@@ -157,7 +157,7 @@ public record Amministrazione(Comuni.Profilo comune, Persona sindaco, Stile stil
 				int own = l - liste(c).size();
 				Persona who = persona(rng, 21, 74);
 				// who stood and lost sits in the council with the first seat of their list
-				council.add(new Consigliere(s == 0 && own >= 0 && l != mayor.lista() ? p.insediate.get(own).persona() : who, l, first));
+				council.add(new Consigliere(s == 0 && own >= 0 && own < p.insediate.size() && l != mayor.lista() && !p.insediate.get(own).decaduta ? p.insediate.get(own).persona() : who, l, first));
 			}
 		}
 		return new Amministrazione(c, mayor.persona(), mayor.stile(), mayor.lista(), lists, List.copyOf(giunta), List.copyOf(council));

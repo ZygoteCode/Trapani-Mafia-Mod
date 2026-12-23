@@ -69,7 +69,7 @@ public final class Ponteggi implements DialogueOptions.Provider {
 	private static long menDay = Long.MIN_VALUE;
 	/** The shifts going on: the player, the building of the site, the ticks spent there; the day each player last worked. */
 	private static final Map<UUID, int[]> SHIFTS = new HashMap<>();
-	private static final Map<UUID, Long> WORKED = new HashMap<>();
+	private static final it.trapanimafia.core.Oggi WORKED = new it.trapanimafia.core.Oggi("ponteggi");
 	private static final Set<String> ANNOUNCED = new HashSet<>();
 	/** The cranes standing, by the building of their restoration. */
 	private static final Map<Integer, GruEntity> CRANES = new HashMap<>();

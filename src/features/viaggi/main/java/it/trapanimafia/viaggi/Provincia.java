@@ -1,6 +1,9 @@
 package it.trapanimafia.viaggi;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.DelMondo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.economy.EconomyService;
 import it.trapanimafia.economy.Money;
@@ -99,6 +102,11 @@ public final class Provincia {
 				tick(level);
 			}
 		});
+		pagati = new DelMondo<>("biglietti", Codec.unboundedMap(Codec.STRING, Biglietto.CODEC), Map.of());
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+			TICKETS.clear();
+			pagati.di(server).forEach((who, b) -> TICKETS.put(UUID.fromString(who), b));
+		});
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(server -> TICKETS.clear());
 		// who leaves the game on the way gets off where the run was going
 		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> Gite.lost(handler.getPlayer()));
@@ -141,7 +149,7 @@ public final class Provincia {
 			p.sendOverlayMessage(Component.translatable("trapani_mafia.justice.no_money"));
 			return;
 		}
-		TICKETS.put(p.getUUID(), new Biglietto(next.day(), c, false));
+		mette(p.level().getServer(), p.getUUID(), new Biglietto(next.day(), c, false));
 		p.sendSystemMessage(Component.translatable("trapani_mafia.provincia.biglietto." + (next.day() == day ? "oggi" : "poi"), Rotte.nome(id), Money.format(c.prezzo()), mezzo(c), Corriere.ora(c.parte()))
 				.withStyle(ChatFormatting.AQUA));
 		if (alone(p)) {
@@ -183,12 +191,31 @@ public final class Provincia {
 
 	/** A ticket not used yet: with which run, of which day, and whether one has been told that it is about to leave. */
 	record Biglietto(long day, Rotte.Corsa corsa, boolean told) {
+		private static final Codec<Rotte.Corsa> CORSA = RecordCodecBuilder.create(i -> i.group(Codec.STRING.fieldOf("da").forGetter(Rotte.Corsa::da), Codec.STRING.fieldOf("a").forGetter(Rotte.Corsa::a),
+				Codec.STRING.xmap(Fermate.Mezzo::valueOf, Fermate.Mezzo::name).fieldOf("mezzo").forGetter(Rotte.Corsa::mezzo), Codec.STRING.fieldOf("codice").forGetter(Rotte.Corsa::codice), Codec.INT.fieldOf("parte").forGetter(Rotte.Corsa::parte),
+				Codec.INT.fieldOf("arriva").forGetter(Rotte.Corsa::arriva), Codec.LONG.fieldOf("prezzo").forGetter(Rotte.Corsa::prezzo)).apply(i, Rotte.Corsa::new));
+		static final Codec<Biglietto> CODEC = RecordCodecBuilder.create(i -> i.group(Codec.LONG.fieldOf("giorno").forGetter(Biglietto::day), CORSA.fieldOf("corsa").forGetter(Biglietto::corsa), Codec.BOOL.fieldOf("detto").forGetter(Biglietto::told))
+				.apply(i, Biglietto::new));
+
 		Rotte.Luogo da() {
 			return new Rotte.Luogo(corsa.da(), corsa.mezzo());
 		}
 	}
 
 	private static final Map<UUID, Biglietto> TICKETS = new HashMap<>();
+	/** The same, saved: what has been paid for is still there tomorrow [NC3-309]. */
+	private static DelMondo<Map<String, Biglietto>> pagati;
+
+	private static void mette(net.minecraft.server.MinecraftServer server, UUID who, Biglietto ticket) {
+		if (ticket == null) {
+			TICKETS.remove(who);
+		} else {
+			TICKETS.put(who, ticket);
+		}
+		Map<String, Biglietto> all = new HashMap<>();
+		TICKETS.forEach((k, b) -> all.put(k.toString(), b));
+		pagati.salva(server, Map.copyOf(all));
+	}
 
 	/** Which run a player has a ticket for, or null. */
 	static Biglietto ticketOf(UUID player) {
@@ -197,7 +224,7 @@ public final class Provincia {
 
 	/** A ticket sold aboard: the run leaves with who has it. */
 	static void sell(ServerPlayer p, long day, Rotte.Corsa c) {
-		TICKETS.put(p.getUUID(), new Biglietto(day, c, true));
+		mette(p.level().getServer(), p.getUUID(), new Biglietto(day, c, true));
 	}
 
 	/** How many minutes more a coach takes today, by the roads of the town at the other end; the trains and the boats keep their time. */
@@ -223,7 +250,7 @@ public final class Provincia {
 			boolean time = day > b.day() || day == b.day() && now >= c.parte();
 			if (!time) {
 				if (!b.told() && day == b.day() && c.parte() - now <= 8) {
-					TICKETS.put(e.getKey(), new Biglietto(b.day(), c, true));
+					mette(city.getServer(), e.getKey(), new Biglietto(b.day(), c, true));
 					p.sendSystemMessage(Component.translatable("trapani_mafia.provincia.tra_poco", mezzo(c), Rotte.nome(c.a())).withStyle(ChatFormatting.AQUA));
 				}
 				continue;
@@ -231,7 +258,7 @@ public final class Provincia {
 			// a run missed by hours is not the one that is leaving now
 			boolean leaving = day == b.day() && now - c.parte() <= 12;
 			if (leaving && p.level() == city && Rotte.qui(p.getX(), p.getZ()).contains(b.da())) {
-				TICKETS.remove(e.getKey());
+				mette(city.getServer(), e.getKey(), null);
 				int late = late(c);
 				p.sendSystemMessage(Component.translatable("trapani_mafia.provincia.si_parte", mezzo(c), Rotte.nome(c.a()), Corriere.ora(c.arriva() + late)).withStyle(ChatFormatting.AQUA));
 				if (late > 0) {
@@ -242,10 +269,10 @@ public final class Provincia {
 			}
 			Rotte.Prossima again = Rotte.prossima(List.of(b.da()), c.a(), day, hour);
 			if (again == null) {
-				TICKETS.remove(e.getKey());
+				mette(city.getServer(), e.getKey(), null);
 				continue;
 			}
-			TICKETS.put(e.getKey(), new Biglietto(again.day(), again.corsa(), false));
+			mette(city.getServer(), e.getKey(), new Biglietto(again.day(), again.corsa(), false));
 			p.sendSystemMessage(Component.translatable(again.day() == day ? "trapani_mafia.provincia.persa" : "trapani_mafia.provincia.persa_domani", mezzo(c), Rotte.nome(c.a()), Corriere.ora(again.corsa().parte())).withStyle(ChatFormatting.YELLOW));
 		}
 	}

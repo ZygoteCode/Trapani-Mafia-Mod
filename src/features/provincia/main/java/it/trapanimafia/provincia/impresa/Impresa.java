@@ -47,6 +47,8 @@ public final class Impresa {
 	public long prestito, rata;
 	/** The tender it has an offer in, or is working on; null for none. */
 	public Gara gara;
+	/** The turn of the last tender one has put an offer in: one envelope each [NC3-314]. */
+	public long gareTurno = -1;
 	/** Somebody has asked for money, since a day, or -1; until when it has the town and the police beside it, for having reported it; what it has lost, that the Fund gives back. */
 	public long richiesta = -1, protetta = -1, danno;
 	/** Entered in the white list of the Prefecture: nobody tries there. */

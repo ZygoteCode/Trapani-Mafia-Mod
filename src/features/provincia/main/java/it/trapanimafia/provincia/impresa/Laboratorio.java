@@ -26,7 +26,22 @@ public final class Laboratorio {
 
 	/** The places round the gardens where a workshop can stand, level and free, the nearest first; each with its front open: none stands before or behind another. */
 	static List<int[]> posti(String town) {
+		List<int[]> known = POSTI.get(town);
+		if (known != null) {
+			return known;
+		}
 		int[] at = Lotti.di(Comuni.of(town)).getFirst();
+		List<int[]> found = cerca(town, at);
+		if (CityRepository.ready(at[0], at[1]) != null) { // only when the map was there to look at
+			POSTI.put(town, found);
+		}
+		return found;
+	}
+
+	/** The places by town, once looked for: they depend only on the map. */
+	private static final Map<String, List<int[]>> POSTI = new java.util.concurrent.ConcurrentHashMap<>();
+
+	private static List<int[]> cerca(String town, int[] at) {
 		List<int[]> out = new ArrayList<>();
 		for (int r = 11; r <= 60; r += 2) {
 			for (int k = 0; k < 24; k++) {

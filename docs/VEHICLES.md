@@ -151,7 +151,7 @@ Ogni mattina alle 6 (`Rimozione`) si guarda dove sono i mezzi dei giocatori: que
 
 ## Il clacson (v0.11.0, fase 16)
 
-Chi guida un mezzo suona il clacson con il tasto H (modificabile nei comandi, categoria della mod): il colpetto trapanese, più acuto sul motorino e sul motocarro, sentito da tutti intorno; al massimo uno al secondo (`Clacson`, pacchetto `Clacson.Suona`).
+Chi guida un mezzo suona il clacson con il tasto N (prima H, già usato dal pannello del luogo) (modificabile nei comandi, categoria della mod): il colpetto trapanese, più acuto sul motorino e sul motocarro, sentito da tutti intorno; al massimo uno al secondo (`Clacson`, pacchetto `Clacson.Suona`).
 
 ## Danni, guasti e guida prudente (v0.11.0, fase 16)
 

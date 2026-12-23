@@ -84,7 +84,7 @@ public final class Scuolabus {
 
 	private static final Map<UUID, Corsa> CORSE = new HashMap<>();
 	/** The towns whose bus a player has taken today. */
-	private static final Map<String, Long> FATTI = new HashMap<>();
+	private static final it.trapanimafia.core.Oggi FATTI = new it.trapanimafia.core.Oggi("scuolabus");
 
 	private Scuolabus() {
 	}
@@ -116,7 +116,6 @@ public final class Scuolabus {
 
 	static void clear() {
 		CORSE.clear();
-		FATTI.clear();
 	}
 
 	/** Whether there is a round to do in a town at an hour of a day. Both sides. */

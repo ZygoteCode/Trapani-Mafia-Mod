@@ -28,6 +28,8 @@ import java.util.concurrent.ConcurrentHashMap;
 /** The province in a world (phase 20 [PV-1, PV-43]): kept with the overworld, a day more every day, sent to who opens the app. */
 public final class ProvinciaServer {
 	static final AttachmentType<String> STATO = AttachmentRegistry.create(TrapaniIds.id("provincia"), b -> b.persistent(Codec.STRING));
+	/** A province that could not be read, as it was written. */
+	private static final AttachmentType<String> ILLEGGIBILE = AttachmentRegistry.create(TrapaniIds.id("provincia_non_letta"), b -> b.persistent(Codec.STRING));
 
 	/** Client -> server: the app has been opened. */
 	public record Chiedi() implements CustomPacketPayload {
@@ -87,11 +89,16 @@ public final class ProvinciaServer {
 			AcquaInPaese.aggiorna(server, null);
 		});
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
-			if (server.getTickCount() % 200 == 73) {
+			if (server.getTickCount() % 20 == 13) { // soon after midnight: others are waiting to know the new day
 				today(server);
 			}
 		});
-		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> send(handler.player));
+		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+			send(handler.player);
+			if (server.overworld().hasAttached(ILLEGGIBILE)) {
+				handler.player.sendSystemMessage(net.minecraft.network.chat.Component.translatable("trapani_mafia.provincia.non_letta").withStyle(net.minecraft.ChatFormatting.GOLD));
+			}
+		});
 		// what the others ask of the province: how late the coaches are, whether the railway is open, whether the ferry sails
 		Pendolari.ritardo = comune -> LATE.getOrDefault(comune, 0);
 		Linee.suspended = (line, day) -> line.instead() && seen != null && seen.milo.stato == Milo.Stato.APERTA;
@@ -101,6 +108,13 @@ public final class ProvinciaServer {
 	/** The province as this side knows it: that of the server, or the last one it sent. */
 	public static volatile StatoProvincia seen;
 	private static final Map<String, Integer> LATE = new ConcurrentHashMap<>();
+
+	/** What the server has sent. In single player the server is in the same program, and what it knows is not to be covered by the copy it sent to the screen. */
+	public static void ricevuta(StatoProvincia s) {
+		if (state == null) {
+			known(s);
+		}
+	}
 
 	/** Something has changed: how late the coaches are is worked out again. Both sides. */
 	public static void known(StatoProvincia s) {
@@ -124,6 +138,10 @@ public final class ProvinciaServer {
 			String saved = server.overworld().getAttached(STATO);
 			state = saved == null ? null : StatoProvincia.leggi(saved);
 			of = server;
+			if (saved != null && state == null) { // never thrown away: it stays beside the new one, for who can mend it [NC3-303]
+				server.overworld().setAttached(ILLEGGIBILE, saved);
+				it.trapanimafia.TrapaniMafiaMod.LOGGER.error("Provincia non letta: il testo salvato ({} caratteri) è stato messo da parte e se ne comincia una nuova", saved.length());
+			}
 			if (state != null) {
 				known(state);
 				ChiusureInStrada.aggiorna(server, state);
@@ -142,17 +160,17 @@ public final class ProvinciaServer {
 
 	/** Whoever changes something of the province says so: it is written down, and everybody knows. */
 	public static void save(MinecraftServer server) {
-		String text = state.scrivi();
-		server.overworld().setAttached(STATO, text);
+		String shown = state.scriviPerTutti();
+		server.overworld().setAttached(STATO, state.scrivi());
 		known(state);
 		ChiusureInStrada.aggiorna(server, state);
 		AcquaInPaese.aggiorna(server, state);
 		for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-			ServerPlayNetworking.send(p, new Vista(text));
+			ServerPlayNetworking.send(p, new Vista(shown));
 		}
 	}
 
 	static void send(ServerPlayer p) {
-		ServerPlayNetworking.send(p, new Vista(today(p.level().getServer()).scrivi()));
+		ServerPlayNetworking.send(p, new Vista(today(p.level().getServer()).scriviPerTutti()));
 	}
 }

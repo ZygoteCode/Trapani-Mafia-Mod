@@ -49,7 +49,7 @@ public final class Solidale {
 	private static final Map<UUID, Tavolo> PARTITE = new HashMap<>();
 	private static final Map<UUID, ScuolaItaliano> BANCHI = new HashMap<>();
 	/** What each has already done today, not to count it twice: "player/what" and the day. */
-	private static final Map<String, Long> FATTO = new HashMap<>();
+	private static final it.trapanimafia.core.Oggi FATTO = new it.trapanimafia.core.Oggi("chiesa");
 
 	private Solidale() {
 	}
@@ -80,7 +80,6 @@ public final class Solidale {
 			sere = Map.of();
 			PARTITE.clear();
 			BANCHI.clear();
-			FATTO.clear();
 		});
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			for (Iterator<Map.Entry<UUID, Tavolo>> i = PARTITE.entrySet().iterator(); i.hasNext(); ) {
@@ -109,7 +108,7 @@ public final class Solidale {
 	}
 
 	/** Whether this is the first time today that a player does something. */
-	private static boolean prima(ServerPlayer p, String what, long day) {
+	static boolean prima(ServerPlayer p, String what, long day) {
 		Long last = FATTO.put(p.getUUID() + "/" + what, day);
 		return last == null || last != day;
 	}
@@ -184,7 +183,9 @@ public final class Solidale {
 						tables.add(new Giro.Tappa(String.valueOf(n + 1), at.getX(), at.getZ()));
 					}
 				}
-				if (!tables.isEmpty()) {
+				if (!tables.isEmpty() && !prima(p, "servi", day)) { // one lunch a day: the others want their turn
+					dice(p, ChatFormatting.GRAY, "msg.servi_gia");
+				} else if (!tables.isEmpty()) {
 					Caritas.giro(server, p, new Giro("tavola", c.ref(), List.copyOf(tables), 0, day * 24 + Oratorio.PRANZO_A, 0));
 					dice(p, ChatFormatting.GREEN, "msg.servi", tables.size());
 				}

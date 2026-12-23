@@ -70,7 +70,7 @@ public final class Raccolta implements DialogueOptions.Provider {
 	}
 
 	private static final Map<UUID, Turno> TURNI = new HashMap<>();
-	private static final Map<UUID, Long> FATTO = new HashMap<>();
+	private static final it.trapanimafia.core.Oggi FATTO = new it.trapanimafia.core.Oggi("raccolta");
 
 	private Raccolta() {
 	}

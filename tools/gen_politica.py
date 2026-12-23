@@ -184,7 +184,8 @@ def lectern():
     t = "leggio_comizio"
     p = Piece(t, t)
     dark = R(t, 0, 54, 64, 64)
-    p.box("corpo", (3, 0, 5), (13, 15, 11), dark, SIDES + " up", {"north": R(t, 0, 0, 64, 40)})
+    p.box("corpo", (3, 0, 5), (13, 15, 11), dark, SIDES + " up")
+    p.box("emblema", (3.6, 5.6, 4.6), (12.4, 11.1, 5), dark, ALL, {"north": R(t, 0, 0, 64, 40)})  # as wide and as high as its sheet: a round sign stays round
     p.box("piano", (2, 15, 4), (14, 16, 12), dark, ALL, turn=("x", -14, (8, 15, 8)))
     p.box("asta", (7.7, 16, 7), (8.3, 21, 7.6), dark, SIDES, turn=("x", 12, (8, 16, 7)))
     p.box("microfono", (7.3, 20.4, 4.8), (8.7, 22, 7), dark, ALL)

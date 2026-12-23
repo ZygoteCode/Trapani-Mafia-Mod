@@ -161,6 +161,12 @@ public final class Imprese {
 					FactionsFeature.setProfile(p, FactionsFeature.profile(p).withFlag("impresa"));
 				}
 			}
+			if (p != null && i.cessata >= 0 && i.cassa > 0) { // what is left when everybody has been paid belongs to who owned it [NC3-312]
+				EconomyService.earn(p, i.cassa, true, "trapani_mafia.ledger.impresa_utile", i.nome);
+				p.sendSystemMessage(Component.translatable(K + "msg.avanzo", Money.format(i.cassa)).withStyle(ChatFormatting.GREEN));
+				i.cassa = 0;
+				changed = true;
+			}
 			if (p == null || i.notizie.isEmpty()) {
 				continue;
 			}
@@ -288,9 +294,10 @@ public final class Imprese {
 				}
 			}
 			case "gara" -> {
-				Gara g = i.gara == null && i.lista && w.length > 1 && w[1].matches("[0-9]{1,2}") ? Gara.aperta(i.comune, day) : null;
+				Gara g = i.gara == null && i.lista && i.dipendenti >= Gara.SERVONO && i.gareTurno != Math.floorDiv(day, (long) Gara.OGNI) && w.length > 1 && w[1].matches("[0-9]{1,2}") ? Gara.aperta(i.comune, day) : null;
 				if (g != null) {
 					i.gara = g.offre(Integer.parseInt(w[1]), day);
+					i.gareTurno = Math.floorDiv(day, (long) Gara.OGNI);
 				}
 			}
 			case "denuncia" -> {

@@ -91,7 +91,7 @@ final class VigileUrbano implements DialogueOptions.Provider {
 
 	private static final Map<UUID, Turno> SHIFTS = new ConcurrentHashMap<>();
 	/** The last busy hours each player has done: day and hour of the start, so as not to begin again the same. */
-	private static final Map<UUID, Long> WORKED = new ConcurrentHashMap<>();
+	private static final it.trapanimafia.core.Oggi WORKED = new it.trapanimafia.core.Oggi("vigile");
 	private static final Set<String> CHECKED = new HashSet<>();
 
 	private VigileUrbano() {

@@ -49,8 +49,8 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 	private static final EntityDataAccessor<Boolean> INCIDENT = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.BOOLEAN);
 	/** Where it was at the last tick and how far it went since: the pace of any vehicle, driven by a player or by the city. */
 	private double paceFromX = Double.NaN, paceFromZ, paceX, paceZ;
-	/** The pace of the last ticks: what a player drives comes to the server in packets, now and then two in a tick and then none. */
-	private final double[] passi = new double[4];
+	/** The pace of what a player drives, on the server, by what the player says. */
+	private final Andatura andatura = new Andatura();
 	/** Whether it belongs to a firm or to a comune that has lent it for a shift: it goes back when the shift is no more, also after a restart. */
 	private boolean ditta;
 	private static final EntityDataAccessor<Boolean> SELLER = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.BOOLEAN);
@@ -241,7 +241,7 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 
 	/** How fast it really goes, in blocks a tick. On the server the movement of what a player drives is always nothing (it is the client that moves it): this is what counts there. */
 	public double passo() {
-		return Math.max(Math.max(passi[0], passi[1]), Math.max(passi[2], passi[3]));
+		return andatura.viva(level().getGameTime()) ? andatura.blocchi(level().getGameTime()) : Math.hypot(paceX, paceZ);
 	}
 
 	/** Whether it is lent for a shift (see {@link VehiclesFeature#affida}). */
@@ -720,6 +720,15 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 	}
 
 	@Override
+	public void move(net.minecraft.world.entity.MoverType type, net.minecraft.world.phys.Vec3 way) {
+		double x = getX(), z = getZ();
+		super.move(type, way);
+		if (type == net.minecraft.world.entity.MoverType.PLAYER && !level().isClientSide()) {
+			andatura.segna(Math.hypot(getX() - x, getZ() - z), level().getGameTime());
+		}
+	}
+
+	@Override
 	public void tick() {
 		if (kind == VehicleType.TRATTORE && level().isClientSide()) {
 			tow();
@@ -731,7 +740,11 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 		if (!Double.isNaN(paceFromX)) {
 			paceX = getX() - paceFromX;
 			paceZ = getZ() - paceFromZ;
-			passi[tickCount & 3] = Math.hypot(paceX, paceZ);
+			double real = passo(), seen = Math.hypot(paceX, paceZ);
+			if (seen > real && real > 0) { // two words in one tick: the way is right, the length is not
+				paceX *= real / seen;
+				paceZ *= real / seen;
+			}
 		}
 		paceFromX = getX();
 		paceFromZ = getZ();
@@ -770,22 +783,24 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 			double moved = lastServerPos == null ? 0 : pos.distanceTo(lastServerPos);
 			lastServerPos = pos;
 			consuma(driver, moved);
-			if (moved > 0.2) {
-				hitPedestrians(driver, moved);
+			double pace = passo(); // by what the player says: a word late is not a sudden stop, two together are not twice as fast
+			boolean told = andatura.viva(level().getGameTime());
+			if (pace > 0.2 && moved > 0) {
+				hitPedestrians(driver, pace);
 			}
 			// a knock with another vehicle: the minor crash (phase 19 [UL-24])
 			if (moved > 0.05 && driver.getUUID().equals(owner) && !isSchool()) {
 				Incidenti.check(driver, this);
 			}
 			// a run into something: going fast, stopped all at once
-			int knock = isTraffic() || owner == null || kind.pedals() ? 0 : Danni.knock(lastMoved, moved, kind.maxSpeed());
+			int knock = isTraffic() || owner == null || kind.pedals() || !told ? 0 : Danni.knock(lastMoved, pace, kind.maxSpeed());
 			if (knock > 0) {
 				damage(knock, driver);
 				Danni.knocked(driver, Danni.day(server));
 			} else if (moved < 2) {
 				Danni.drove(driver, Danni.day(server), moved);
 			}
-			lastMoved = moved;
+			lastMoved = told ? pace : 0;
 		} else {
 			lastServerPos = null;
 			lastMoved = 0;
