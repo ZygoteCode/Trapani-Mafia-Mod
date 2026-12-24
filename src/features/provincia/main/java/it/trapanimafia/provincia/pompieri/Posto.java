@@ -28,8 +28,9 @@ import java.util.SplittableRandom;
  * @param alto     how high the branch of the cat is, in blocks over the ground: right under the leaves
  * @param cima     how high the house is, from the street to its eaves; 0 where there is none
  * @param arrivo   the streets it comes by, along their middle; {@code via} the name of the street
+ * @param casa     the flat that burns behind that door, null for all the other calls
  */
-public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, double corsia, int alto, int cima, List<double[]> arrivo, List<double[]> partenza, String via) {
+public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, double corsia, int alto, int cima, List<double[]> arrivo, List<double[]> partenza, String via, Appartamento casa) {
 	/** The narrowest street the pumper goes into, in decimetres; how near and how far from who looks; how far a street may be from the thing. */
 	static final int STRETTA = 42;
 	static final double VICINO = 20, LONTANO = 88, STRADA = 13;
@@ -47,7 +48,7 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 
 	/** The same with the branch as high as this tree has it. */
 	public Posto alto(int up) {
-		return new Posto(caso, x, z, wx, wz, stop, corsia, up, cima, arrivo, partenza, via);
+		return new Posto(caso, x, z, wx, wz, stop, corsia, up, cima, arrivo, partenza, via, casa);
 	}
 
 	/** Looks for one near a point; null where there is none. {@code from} where the station is. */
@@ -55,10 +56,10 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 		SplittableRandom rng = new SplittableRandom(seed);
 		List<int[]> some = switch (caso.dove) {
 			case ALBERO -> alberi(data, x, z);
-			case PORTA -> porte(data, x, z, caso == Caso.ASCENSORE ? 13 : caso == Caso.CORNICIONE ? 7 : 0);
+			case PORTA -> porte(data, x, z, caso == Caso.ASCENSORE ? 13 : caso == Caso.CORNICIONE || caso == Caso.APPARTAMENTO ? 7 : 0);
 			case STRADA -> bordi(data, x, z, rng);
 		};
-		for (int k = 0; k < 14 && !some.isEmpty(); k++) {
+		for (int k = 0; k < (caso == Caso.APPARTAMENTO ? 40 : 14) && !some.isEmpty(); k++) {
 			int[] t = some.remove(rng.nextInt(some.size()));
 			Posto p = presso(data, caso, t[0], t[1], t[2], from, rng);
 			if (p != null) {
@@ -198,12 +199,19 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 			double[] at = RoadWalk.along(road, b[0], b[1], hx, hz, s);
 			away.add(new double[] {at[0], at[1]});
 		}
-		Posto p = new Posto(caso, x, z, wx, wz, new double[] {b[0], b[1], hx, hz}, Math.clamp(road.widthDm() / 20.0 - 1.6, 0.3, 1.6), 2, high, way, away, hit.name());
+		Posto p = new Posto(caso, x, z, wx, wz, new double[] {b[0], b[1], hx, hz}, Math.clamp(road.widthDm() / 20.0 - 1.6, 0.3, 1.6), 2, high, way, away, hit.name(), null);
 		for (int k = 0; k < caso.squadra(); k++) { // the crew has room to stand
 			int[] at = Scena.squadra(p, k);
 			if (!libero(data, at[0], at[1])) {
 				return null;
 			}
+		}
+		if (caso == Caso.APPARTAMENTO) { // last, for the house has to be worked out
+			Appartamento flat = Appartamento.di(data, x, z, wx, wz, rng);
+			if (flat == null) {
+				return null;
+			}
+			p = new Posto(caso, x, z, wx, wz, p.stop, p.corsia, 2, high, way, away, p.via, flat);
 		}
 		return reaches && !arriva(p) ? null : p;
 	}

@@ -20,7 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** What the screens of the operations room draw (phase 26 [VF-40]), written down for tools/preview_sala.py; and that whatever one may click is inside them. */
 class SalaScreenTest {
-	private static final class Scritta implements SalaScreen.Tela {
+	static final class Scritta implements Tela {
 		final JsonArray all = new JsonArray();
 
 		private JsonObject add(String what, int... v) {
@@ -53,8 +53,8 @@ class SalaScreenTest {
 		}
 
 		@Override
-		public void map(int x, int y, int w, int h) {
-			add("mappa", x, y, w, h);
+		public void figura(String name, int x, int y, int w, int h) {
+			add(name, x, y, w, h);
 		}
 	}
 

@@ -74,6 +74,8 @@ public final class Scena {
 			case CASSONETTO -> List.of(a("cassonetto_bruciato", p, 0, 0, 0, back, -1, RESTA), a("manichetta_stesa", p, 2, 1, back, 0), a("nastro_vvf", p, 2, -3, out, 0));
 			case ASCENSORE -> List.of(a("valigetta_vvf", p, 1, 1, out, 0));
 			case CHIUSA -> List.of(a("valigetta_vvf", p, 1, 1, back, 0));
+			case APPARTAMENTO -> List.of(a("autorespiratori_vvf", p, 3, 1, back, 0), a("manichetta_stesa", p, 2, -2, out, 0), a("nastro_vvf", p, 5, 0, back, 0), a("nastro_vvf", p, 2, 6, right, 0), a("ventilatore_vvf", p, 2, 0, back, 2),
+					a("cassa_coperte", p, 3, -4, back, 1));
 		};
 	}
 
@@ -96,6 +98,7 @@ public final class Scena {
 		double x = p.x() + 0.5, z = p.z() + 0.5, y = CityTerrain.standY(p.x() + p.wx(), p.z() + p.wz());
 		return switch (p.caso()) {
 			case CORNICIONE -> new double[] {x + p.wx() * 2.1 + p.px() * 2, y + Math.min(p.cima(), 15) - 1.4, z + p.wz() * 2.1 + p.pz() * 2};
+			case APPARTAMENTO -> new double[] {p.casa().finestra()[0] + 0.5 + p.wx() * 1.3, p.casa().finestra()[1] - 0.4, p.casa().finestra()[2] + 0.5 + p.wz() * 1.3};
 			case ALBERO -> new double[] {x - p.wx() * 0.6 + p.px() * 0.5, y + 6.2, z - p.wz() * 0.6 + p.pz() * 0.5};
 			default -> null;
 		};
@@ -166,7 +169,7 @@ public final class Scena {
 
 	/** Where whoever has called waits: away from the tape. */
 	public static int[] vicino(Posto p) {
-		boolean tree = p.caso().dove == Caso.Dove.ALBERO, wide = p.caso() == Caso.GAS || p.caso() == Caso.CORNICIONE;
+		boolean tree = p.caso().dove == Caso.Dove.ALBERO, wide = p.caso() == Caso.GAS || p.caso() == Caso.CORNICIONE || p.caso() == Caso.APPARTAMENTO;
 		int out = wide ? 6 : 2, side = tree ? 4 : wide ? -3 : -4;
 		return new int[] {p.x() + p.wx() * out + p.px() * side, p.z() + p.wz() * out + p.pz() * side};
 	}

@@ -39,7 +39,10 @@ public enum Caso {
 	/** Somebody in a lift between two floors. */
 	ASCENSORE(Dove.PORTA, false, List.of(VehicleType.FURGONE_VVF), new Passo("valigetta_vvf", 44, Gesto.TIRA_CORDA)),
 	/** A child in a car, with the keys. */
-	CHIUSA(Dove.STRADA, true, List.of(VehicleType.FURGONE_VVF), new Passo("valigetta_vvf", 28, Gesto.REGGE));
+	CHIUSA(Dove.STRADA, true, List.of(VehicleType.FURGONE_VVF), new Passo("valigetta_vvf", 28, Gesto.REGGE)),
+	/** A flat on fire, two or three floors up: the bottles of air, the hose, then the fan, the blankets for who is in the street ({@link InCasa}). */
+	APPARTAMENTO(Dove.PORTA, true, List.of(VehicleType.AUTOSCALA, VehicleType.AUTOPOMPA, VehicleType.AUTOBOTTEPOMPA), new Passo("autorespiratori_vvf", 14, Gesto.REGGE), new Passo("manichetta_stesa", 60, Gesto.TIRA_CORDA),
+			new Passo("ventilatore_vvf", 20, Gesto.INDICA), new Passo("cassa_coperte", 12, Gesto.PORGE));
 
 	/** By what one looks for a place for it. */
 	public enum Dove {
@@ -77,6 +80,11 @@ public enum Caso {
 	/** How many of the crew are about: three get off the first truck, two each of the others. */
 	int squadra() {
 		return Math.min(5, 1 + 2 * mezzi.size());
+	}
+
+	/** Whether something burns, and there must be water. */
+	public boolean fuoco() {
+		return this == PENTOLA || this == AUTO || this == CASSONETTO || this == APPARTAMENTO;
 	}
 
 	/** Every piece one may help with, in all of them. */

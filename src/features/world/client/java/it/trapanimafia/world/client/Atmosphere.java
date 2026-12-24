@@ -36,6 +36,27 @@ public final class Atmosphere {
 		hazy(level, builder, EnvironmentAttributes.CLOUD_FOG_END_DISTANCE, HAZE * 2);
 		builder.addPositionalLayer(EnvironmentAttributes.FOG_COLOR, (colour, at, interpolator) -> sand(colour, haze(level)));
 		builder.addPositionalLayer(EnvironmentAttributes.SKY_COLOR, (colour, at, interpolator) -> sand(colour, haze(level) * 0.75));
+		// indoors, where something burns: last, over everything else
+		smoky(builder, EnvironmentAttributes.FOG_START_DISTANCE, 0.08);
+		smoky(builder, EnvironmentAttributes.FOG_END_DISTANCE, 1);
+		smoky(builder, EnvironmentAttributes.SKY_FOG_END_DISTANCE, 1);
+		smoky(builder, EnvironmentAttributes.CLOUD_FOG_END_DISTANCE, 1);
+		builder.addPositionalLayer(EnvironmentAttributes.FOG_COLOR, (colour, at, interpolator) -> soot(colour, fumo.applyAsDouble(at)));
+	}
+
+	/** How thick the smoke of a fire is at a point, from 0 to 1 (phase 26 [VF-20]): who draws the fires says it. */
+	public static volatile java.util.function.ToDoubleFunction<Vec3> fumo = at -> 0;
+
+	private static void smoky(EnvironmentAttributeSystem.Builder builder, EnvironmentAttribute<Float> distance, double part) {
+		builder.addPositionalLayer(distance, (value, at, interpolator) -> {
+			double smoke = fumo.applyAsDouble(at);
+			return smoke <= 0 ? value : Float.valueOf((float) Math.min(value, Nebbia.nelFumo(smoke) * part));
+		});
+	}
+
+	/** The colour of the air turns to the grey of soot. */
+	private static Vector3fc soot(Vector3fc colour, double smoke) {
+		return smoke <= 0 ? colour : new Vector3f(colour).lerp(new Vector3f(0.115f, 0.108f, 0.1f), (float) Math.min(1, smoke * 1.6));
 	}
 
 	/** How far one sees at the thickest of the scirocco, in blocks: the Egadi and Erice are gone. */

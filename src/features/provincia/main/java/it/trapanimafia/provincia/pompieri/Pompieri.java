@@ -95,6 +95,11 @@ public final class Pompieri implements DialogueOptions.Provider {
 		Convoglio mezzi;
 		Comparse comparse = new Comparse();
 		AnimaleEntity gatto;
+		/** The flat that burns, null for the other calls. */
+		InCasa casa;
+		/** The water of the trucks, in litres; whether the hose of a hydrant is on, whether it has been asked for. */
+		double acqua = Idranti.AUTOPOMPA;
+		boolean idrante, chiesto;
 		UUID vicino;
 		/** The player who drives the pumper, on a shift; whether they have left it. */
 		UUID guidatore;
@@ -110,6 +115,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 			sede = Sedi.vicina(posto.x(), posto.z());
 			lavoro = new Lavoro(posto.caso());
 			mezzi = new Convoglio(posto, sede);
+			casa = InCasa.di(posto);
 			da = now;
 		}
 
@@ -151,6 +157,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 		aiutanti = new DelMondo<>("vvf_aiutanti", Codec.unboundedMap(Codec.STRING, Codec.STRING), Map.of());
 		TurnoVolontario.register();
 		SalaOperativa.register();
+		InCasa.register();
 		DialogueOptions.register(new Pompieri());
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
@@ -174,6 +181,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 			return said != null ? said : before == null ? "trapani_mafia.numeri.112.risposta" : before.apply(p);
 		});
 		Usi.on(Pompieri::mano, Caso.pezzi().toArray(String[]::new));
+		Usi.on(Pompieri::idrante, "idrante_colonna");
 		// the stations: the board, a pumper that waits
 		SetUps.register((long day) -> Sedi.all().stream().map(s -> new SetUps.SetUp("vvf/bacheca/" + s.id(), s.bx(), s.bz(), 0, 24,
 				() -> new Pieces().add("bacheca_pompieri", s.bx(), CityTerrain.standY(s.bx(), s.bz()), s.bz(), s.way()).blocks())).toList());
@@ -384,6 +392,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 		c.posto = here;
 		c.lavoro = new Lavoro(here.caso());
 		c.mezzi = new Convoglio(here, c.sede);
+		c.casa = InCasa.di(here);
 		return true;
 	}
 
@@ -425,6 +434,9 @@ public final class Pompieri implements DialogueOptions.Provider {
 		}
 		Posto p = c.posto;
 		scena(c);
+		if (c.casa != null) {
+			c.casa.secondo(city, c, now);
+		}
 		c.comparse.secondo(city, c);
 		vicino(city, c, now);
 		switch (c.stato) {
@@ -447,7 +459,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 				squadra(city, c);
 				passo(city, c, now);
 				// on a shift one is one of the crew: without one's hands it takes twice as long
-				if (now - c.da > 100 && (c.guidatore == null || now / 20 % 2 == 0)) {
+				if (now - c.da > 100 && acqua(city, c) && (c.casa != null ? !c.casa.piano(now) : c.guidatore == null || now / 20 % 2 == 0)) {
 					c.lavoro.secondo();
 				}
 				if (c.lavoro.caso == Caso.GATTO) {
@@ -495,6 +507,49 @@ public final class Pompieri implements DialogueOptions.Provider {
 		}
 	}
 
+	/** The water goes, while something burns. @return whether there is any left: from the tanker, or from a hydrant if somebody has opened it */
+	private static boolean acqua(ServerLevel city, Chiamata c) {
+		if (!c.posto.caso().fuoco() || c.idrante) {
+			return true;
+		}
+		int step = c.lavoro.passo();
+		if (c.casa != null && step == 0 && !c.chiesto) {
+			c.chiesto = true;
+			CityRepository.Loaded data = CityRepository.ready(c.posto.x(), c.posto.z());
+			int[] at = data == null ? null : Idranti.vicino(data, c.posto.x(), c.posto.z());
+			Component say = at == null ? Component.translatable(K + "idrante.manca")
+					: Component.translatable(K + "idrante.vicino", (int) Math.round(Math.hypot(at[0] - c.posto.x(), at[1] - c.posto.z())), Component.translatable(K + "verso." + Idranti.verso(at[0] - c.posto.x(), at[1] - c.posto.z())));
+			for (ServerPlayer q : city.players()) {
+				if (c.far(q) < 26) {
+					q.sendSystemMessage(say.copy().withStyle(ChatFormatting.AQUA));
+				}
+			}
+		}
+		if (c.casa == null || step != 1) {
+			return true; // the small ones are out before the tank is empty
+		}
+		c.acqua -= Idranti.GETTO;
+		return c.acqua > 0 || c.mezzi.fermi() > 2 && c.acqua > -Idranti.AUTOBOTTE || c.acqua < -Idranti.GETTO * 25; // at the worst somebody brings it from the next street
+	}
+
+	/** A click on a hydrant: with the crew at work near by, their hose goes on it. */
+	private static boolean idrante(ServerPlayer p, ServerLevel city, BlockPos pos, net.minecraft.world.level.block.state.BlockState state) {
+		Chiamata c = vicina(p, Idranti.LONTANO);
+		if (c == null || c.stato != Stato.AL_LAVORO || !c.posto.caso().fuoco()) {
+			p.sendOverlayMessage(Component.translatable(K + "idrante"));
+			return true;
+		}
+		p.sendOverlayMessage(Component.translatable(K + (c.idrante ? "idrante.gia" : "idrante.attacca")).withStyle(ChatFormatting.GREEN));
+		if (!c.idrante) {
+			c.idrante = true;
+			c.lavoro.avanza(5);
+			c.lavoro.mani.merge(p.getUUID(), 1, Integer::sum);
+			city.playSound(null, pos, SoundEvents.IRON_TRAPDOOR_OPEN, SoundSource.BLOCKS, 0.9f, 0.7f);
+			city.sendParticles(net.minecraft.core.particles.ParticleTypes.SPLASH, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 30, 0.3, 0.2, 0.3, 0.1);
+		}
+		return true;
+	}
+
 	/** The one in charge says what is done now, when there is more than one thing to do. */
 	private static void passo(ServerLevel city, Chiamata c, long now) {
 		int step = c.lavoro.passo();
@@ -534,7 +589,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 			if (e.distanceToSqr(at[0] + 0.5, e.getY(), at[1] + 0.5) > 1.6) {
 				e.setTarget(at[0], at[1], e.activity(), 0);
 			}
-			CitizenAccessories.part(e, Abito.POMPIERE, Accessorio.ELMO_POMPIERE, null, null, k == 0 ? Gesto.CHIACCHIERA : k == 3 && c.posto.caso().dove == Caso.Dove.STRADA ? Gesto.INDICA : c.lavoro.ora().gesto());
+			CitizenAccessories.part(e, Abito.POMPIERE, c.casa != null && (k == 1 || k == 2) ? Accessorio.ELMO_MASCHERA : Accessorio.ELMO_POMPIERE, null, null, k == 0 ? Gesto.CHIACCHIERA : k == 3 && c.posto.caso().dove == Caso.Dove.STRADA ? Gesto.INDICA : c.lavoro.ora().gesto());
 			e.getLookControl().setLookAt(c.posto.x() + 0.5, e.getEyeY(), c.posto.z() + 0.5);
 		});
 	}
@@ -599,6 +654,9 @@ public final class Pompieri implements DialogueOptions.Provider {
 		if (c.guidatore != null && city.getServer().getPlayerList().getPlayer(c.guidatore) instanceof ServerPlayer driver) {
 			TurnoVolontario.finito(driver, c);
 		}
+		if (c.casa != null) {
+			c.casa.finito(city);
+		}
 		for (ServerPlayer p : city.players()) {
 			boolean helped = c.lavoro.mani.getOrDefault(p.getUUID(), 0) > 0, called = p.getUUID().equals(c.chi);
 			if (c.far(p) < 40) {
@@ -628,6 +686,9 @@ public final class Pompieri implements DialogueOptions.Provider {
 		c.mezzi.togli();
 		if (c.gatto != null) {
 			c.gatto.discard();
+		}
+		if (c.casa != null) {
+			c.casa.chiude(city);
 		}
 		RIMASTE.addAll(c.comparse.lascia(seen));
 		Volontari.sparisce(c.key());
@@ -675,6 +736,11 @@ public final class Pompieri implements DialogueOptions.Provider {
 	private static Esito aiuta(ServerPlayer p, ServerLevel city, Chiamata c, BlockPos at, String piece) {
 		long now = city.getGameTime();
 		int step = c.lavoro.passo();
+		// the bottles of air: who has done the course goes in
+		if (piece.equals("autorespiratori_vvf") && c.stato == Stato.AL_LAVORO && now - c.da > 60 && step <= 1 && TurnoVolontario.di(p) != null && TurnoVolontario.di(p).abilitato()) {
+			Pagine.mostra(p, "vvf_dentro:" + c.id);
+			return Esito.BENE;
+		}
 		Esito e = c.lavoro.aiuta(p.getUUID(), now, c.stato == Stato.AL_LAVORO && now - c.da > 60, p.isSprinting(), piece);
 		if (e == Esito.ALTRO) {
 			// the name of the piece that is needed is that of its block
@@ -695,11 +761,11 @@ public final class Pompieri implements DialogueOptions.Provider {
 		return switch (piece) {
 			case "ramo_caduto", "albero_caduto" -> SoundEvents.AXE_STRIP.value();
 			case "estintore" -> SoundEvents.FIRE_EXTINGUISH;
-			case "manichetta_stesa" -> SoundEvents.GENERIC_SPLASH;
+			case "manichetta_stesa", "idrante_colonna" -> SoundEvents.GENERIC_SPLASH;
 			case "cunei_legno", "puntelli_vvf", "calcinacci" -> SoundEvents.WOODEN_TRAPDOOR_CLOSE;
 			case "cesoia_idraulica" -> CESOIA;
 			case "contatore_gas", "valigetta_vvf", "cassonetto_bruciato" -> SoundEvents.IRON_TRAPDOOR_OPEN;
-			case "barella_vvf", "brache_gru", "nastro_vvf", "cono_stradale" -> SoundEvents.ARMOR_EQUIP_LEATHER.value();
+			case "barella_vvf", "brache_gru", "nastro_vvf", "cono_stradale", "autorespiratori_vvf", "cassa_coperte" -> SoundEvents.ARMOR_EQUIP_LEATHER.value();
 			default -> SoundEvents.BAMBOO_WOOD_BUTTON_CLICK_ON;
 		};
 	}

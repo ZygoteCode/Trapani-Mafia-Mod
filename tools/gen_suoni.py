@@ -1185,6 +1185,46 @@ def cesoia_morsa_2():
     return shear(941, 268)
 
 
+@sound("provincia")
+def allarme_aria():
+    """The whistle of a bottle that is running out (phase 26 [VF-21]): a small bell struck without a pause, thin and high."""
+    t = time(1.5)
+    strokes = np.floor(t * 17)
+    u = t - strokes / 17
+    bell = ring(u, [2350, 3820, 5240, 7010], [0.10, 0.06, 0.05, 0.03], [1.0, 0.7, 0.5, 0.3])
+    return soft(bell * (0.85 + 0.15 * np.sin(strokes * 2.4)), 0.01, 0.12)
+
+
+@sound("provincia", group="getto_acqua")
+def getto_acqua_1():
+    """The jet of a hose: the hiss at the nozzle, the drops farther off, the pump under it."""
+    t = time(1.1)
+    hiss = band(noise(len(t), 961), 1400, 9000) * 0.7 + band(noise(len(t), 962), 300, 1500) * 0.55
+    drops = band(noise(len(t), 963), 2500, 8000) * np.clip(band(noise(len(t), 964), 6, 40) * 1.4, 0, 1)
+    return soft(hiss + drops + 0.12 * np.sin(2 * np.pi * 96 * t), 0.05, 0.18)
+
+
+@sound("provincia", group="getto_acqua")
+def getto_acqua_2():
+    t = time(1.1)
+    hiss = band(noise(len(t), 971), 1200, 8200) * 0.72 + band(noise(len(t), 972), 280, 1400) * 0.6
+    drops = band(noise(len(t), 973), 2200, 7600) * np.clip(band(noise(len(t), 974), 6, 40) * 1.4, 0, 1)
+    return soft(hiss + drops + 0.12 * np.sin(2 * np.pi * 92 * t), 0.05, 0.18)
+
+
+@sound("provincia")
+def respiro_maschera():
+    """A breath behind a mask: the valve that opens, the air drawn in, dry and near; a pause; the air let out through the flap."""
+    t = time(3.0)
+    inn = np.where(t < 1.25, np.sin(np.pi * np.clip(t / 1.25, 0, 1)) ** 0.7, 0)
+    out = np.where((t > 1.55) & (t < 2.8), np.sin(np.pi * np.clip((t - 1.55) / 1.25, 0, 1)) ** 0.8, 0)
+    draw = band(noise(len(t), 981), 700, 4200) * inn * 0.8 + band(noise(len(t), 982), 1800, 2600) * inn * 0.5
+    let = band(noise(len(t), 983), 160, 1500) * out
+    flap = 0.25 * np.sign(np.sin(2 * np.pi * 47 * t)) * np.where((t > 1.55) & (t < 1.8), np.exp(-(t - 1.55) * 14), 0)
+    click = band(noise(len(t), 984), 1500, 7000) * np.where(t < 0.06, 1, 0) * 0.6
+    return soft(draw + let + flap + click, 0.01, 0.1)
+
+
 def bark(starts, low):
     t = time(starts[-1] + 0.4)
     out = np.zeros(len(t))

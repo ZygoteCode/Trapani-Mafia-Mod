@@ -52,6 +52,23 @@ final class Lavoro {
 		return k;
 	}
 
+	/** The seconds of the steps before the one they are at. */
+	private double prima() {
+		int k = passo();
+		return caso.passi.stream().limit(k).mapToInt(Caso.Passo::secondi).sum();
+	}
+
+	/** How far the step they are at is, 0 to 1. */
+	double delPasso() {
+		return Math.clamp((fatto - prima()) / ora().secondi(), 0, 1);
+	}
+
+	/** Some seconds more, or less, without leaving the step they are at but for the next. */
+	void avanza(double by) {
+		double first = prima();
+		fatto = Math.clamp(fatto + by, first, Math.min(caso.secondi, first + ora().secondi()));
+	}
+
 	Caso.Passo ora() {
 		return caso.passi.get(passo());
 	}

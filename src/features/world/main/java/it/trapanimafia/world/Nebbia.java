@@ -41,6 +41,11 @@ public final class Nebbia {
 		return thick * Math.min(smooth((t - GATHERS) / (THICK - GATHERS)), smooth((GONE - t) / (GONE - LIFTS)));
 	}
 
+	/** How far one sees in the smoke of a room, in blocks, by how thick it is, 0 to 1 (phase 26 [VF-20]): from one wall to the other, down to one's own hand. */
+	public static double nelFumo(double thick) {
+		return 18 * Math.pow(1.7 / 18, Math.clamp(thick, 0, 1));
+	}
+
 	private static double smooth(double t) {
 		double k = Math.clamp(t, 0, 1);
 		return k * k * (3 - 2 * k);

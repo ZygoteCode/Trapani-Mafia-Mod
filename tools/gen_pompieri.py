@@ -470,6 +470,64 @@ def floodlight():
     p.write()
 
 
+def bottles():
+    """Two bottles of air on their harness, laid on a sheet with the masks beside them (phase 26 [VF-21])."""
+    p = Piece("autorespiratori_vvf", S, T)
+    steel, rubber, strap = R(S, 0, 48, 16, 64), R(S, 16, 16, 32, 32), R(S, 48, 32, 64, 48)
+    p.box("telo", (0.5, 0, 0.8), (31.5, 0.5, 15.2), R(S, 0, 0, 16, 16), ALL)
+    for k, x in enumerate((2.6, 18)):
+        p.box("schienale_%d" % k, (x, 0.5, 2), (x + 7, 1.5, 13), DARK, SIDES + " up")
+        for n, turn in enumerate((0, 45)):  # the round of the bottle
+            p.box("bombola_%d%d" % (k, n), (x + 1.6, 2.0, 2.6 + n * 0.02), (x + 5.4, 5.8, 11.8 - n * 0.02), steel, ALL, turn=("z", turn, (x + 3.5, 3.9, 7)) if turn else None)
+        p.box("collo_%d" % k, (x + 2.7, 3.1, 11.8), (x + 4.3, 4.7, 13.6), BRASS, ALL)
+        for n, dx in enumerate((0, 6.1)):
+            p.box("spallaccio_%d%d" % (k, n), (x + dx, 1.5, 3), (x + dx + 0.9, 2.3, 12), strap, ALL)
+        p.box("cinghia_%d" % k, (x + 0.7, 6.0, 6.4), (x + 6.3, 6.7, 7.6), DARK, ALL)
+        p.box("maschera_%d" % k, (x + 7.6, 0.5, 4.4), (x + 11.6, 3.8, 8.2), rubber, ALL)
+        p.box("vetro_%d" % k, (x + 8.1, 1.3, 4.1), (x + 11.1, 3.4, 4.4), R(S, 32, 16, 48, 32), ALL)
+        p.box("filtro_%d" % k, (x + 9, 0.6, 3.2), (x + 10.2, 1.8, 4.2), RED, ALL)
+        p.box("tubo_%d" % k, (x + 5.6, 0.6, 10), (x + 11, 1.4, 10.8), DARK, ALL, turn=("y", 24, (x + 8, 1, 10.4)))
+    p.write()
+
+
+def fan():
+    """The fan that takes the smoke out of a house: the round cage on its frame, the motor behind, the wheels."""
+    p = Piece("ventilatore_vvf", S, T, ao=False)
+    rubber = R(S, 16, 16, 32, 32)
+    for k, x in enumerate((1.4, 13.4)):
+        p.box("telaio_%d" % k, (x, 0.8, 5), (x + 1.2, 14.6, 6.2), DARK, ALL)
+        p.box("ruota_%d" % k, (x - 0.4, 0, 9.2), (x + 1.6, 3.4, 12.6), rubber, ALL)
+        p.box("ruota_g%d" % k, (x - 0.38, 0, 9.2), (x + 1.58, 3.4, 12.6), rubber, ALL, turn=("x", 45, (x, 1.7, 10.9)))
+        p.box("piede_%d" % k, (x, 0, 3), (x + 1.2, 0.9, 10), DARK, ALL)
+    p.box("traversa", (1.4, 14, 5), (14.6, 15.2, 6.2), RED, ALL)
+    for n in range(8):  # the ring, eight pieces round: each lies across its own ray
+        turn, up = divmod(45 * n, 90)[1], n % 4 == 0
+        cx, cy = 8 + 5.6 * math.cos(math.radians(45 * n)), 7.7 + 5.6 * math.sin(math.radians(45 * n))
+        w, h = (0.7, 2.4) if up or turn else (2.4, 0.7)
+        p.box("anello_%d" % n, (cx - w, cy - h, 4), (cx + w, cy + h, 8), RED, ALL, turn=("z", 45 if n % 4 == 1 else -45, (cx, cy, 6)) if turn else None)
+    for n in range(3):
+        p.box("pala_%d" % n, (7.1, 3, 5.4), (8.9, 12.4, 5.9 + n * 0.1), ALU, ALL, turn=("z", 60 * n, (8, 7.7, 6)) if n else None)
+    p.box("mozzo", (6.8, 6.5, 4.9), (9.2, 8.9, 6.8), DARK, ALL)
+    for n, y in enumerate((3.4, 5.4, 7.5, 9.6, 11.6)):
+        p.box("griglia_%d" % n, (3.2, y, 3.7), (12.8, y + 0.4, 4), ALU, ALL)
+    p.box("motore", (5.4, 4.6, 8), (10.6, 10, 12.6), R(S, 0, 16, 16, 32), ALL)
+    p.box("serbatoio", (5.8, 10, 8.4), (10.2, 12, 12.2), RED, ALL)
+    p.write()
+
+
+def blankets():
+    """An open box with folded blankets."""
+    p = Piece("cassa_coperte", S, T)
+    crate = R(S, 32, 16, 48, 32)
+    p.box("fondo", (1, 0, 2.4), (15, 1, 13.6), crate, ALL)
+    for k, (a, b) in enumerate((((1, 1, 2.4), (15, 7, 3.4)), ((1, 1, 12.6), (15, 7, 13.6)), ((1, 1, 3.4), (2, 7, 12.6)), ((14, 1, 3.4), (15, 7, 12.6)))):
+        p.box("lato_%d" % k, a, b, crate, ALL)
+    for n, (y, tint) in enumerate(((1, R(S, 48, 32, 64, 48)), (3.2, R(S, 32, 32, 48, 48)), (5.4, R(S, 16, 48, 32, 64)), (7.6, R(S, 48, 32, 64, 48)))):
+        p.box("coperta_%d" % n, (2.4 + n * 0.2, y, 3.8), (13.6 - n * 0.2, y + 2, 12.2), tint, ALL)
+    p.box("piega", (2.8, 9.6, 3.8), (13, 10.4, 8.6), R(S, 48, 32, 64, 48), ALL, turn=("x", 8, (8, 9.6, 8.6)))
+    p.write()
+
+
 def notice():
     c = "bacheca_pompieri"
     p = Piece(c, c, T)
@@ -484,7 +542,7 @@ if __name__ == "__main__":
     draft.OUT = os.path.join(PACK, "models", "block", T)
     shutil.rmtree(draft.OUT, ignore_errors=True)
     textures()
-    for what in (ladder, tape, hose, hydrant, small, branch, perch, notice, wedges, shears, stretcher, meters, toolbox, rubble, props, burnt, tree, slings, mud, bees, net, basket, floodlight):
+    for what in (ladder, tape, hose, hydrant, small, branch, perch, notice, wedges, shears, stretcher, meters, toolbox, rubble, props, burnt, tree, slings, mud, bees, net, basket, floodlight, bottles, fan, blankets):
         what()
     for tripod in (False, True):
         well(tripod)

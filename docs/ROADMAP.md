@@ -624,17 +624,20 @@ La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala ope
 ✅ Sede centrale di contrada Milo: rimessa con otto porte e i mezzi che escono davvero, sala operativa, dormitorio col palo, palestra, cucina, officina, torre di addestramento, stele per i caduti [VF-1] (24 dicembre 2026; la disposizione delle stanze è inventata).
 ⏳ Gli interni delle altre sedi della provincia [VF-32].
 ✅ La scheda del 112 con le domande dell'operatore, più mezzi per chiamata in fila, il lavoro a passi con il pezzo giusto [VF-2, VF-3].
-✅ La sala operativa, con la radio che dice partenza, arrivo e rientro [VF-40, VF-21 in parte].
+✅ La sala operativa, con la radio che dice partenza, arrivo e rientro [VF-40, VF-21].
 ✅ Il resto della flotta, senza marchi: autoscala e autogrù con il braccio che arriva dove serve, autobotte, carro soccorso con le serrande e la torre faro, mezzo dell'aeroporto, furgone (squadra, cinofili, sommozzatori, comando), fuoristrada dei boschi, gommone; aerei ed elicottero già fatti [VF-5, VF-14, NC3-229].
 
 **Fuoco e acqua**
-⏳ Livello del fuoco con celle, luoghi protetti, vento e siccità, bollettino del rischio, mai blocchi distrutti [VF-6, VF-7].
-⏳ Acqua (idranti, cisterne, autobotti, mare), manichette, lance, schiuma, estintori, controlli alle botteghe [VF-8, VF-9, VF-10].
-⏳ Incendi di sterpaglie, incendio di appartamento con autorespiratore e termocamera, incendio boschivo di Erice, Cofano e Zingaro con Corpo forestale, volontari e mezzi aerei, evacuazioni, il giorno dopo con i vincoli di legge [VF-11, VF-12, VF-13, VF-15, VF-16, VF-20, VF-22].
+✅ Livello del fuoco con celle, luoghi protetti, vento e siccità, bollettino del rischio, mai blocchi distrutti [VF-6, VF-7] (già dalla fase 20, `provincia/fuoco`).
+✅ Gli idranti in tutte le strade con case, l'acqua dell'autopompa che finisce, l'autobotte; che cosa spegne che cosa: acqua, polvere, coperta antifiamma [VF-8, VF-9] (24 dicembre 2026).
+⏳ Estintori e controlli nelle botteghe [VF-10].
+✅ Incendi di sterpaglie, con le squadre, l'elicottero e l'anfibio [VF-11, VF-14] (dalla fase 20).
+✅ L'incendio in appartamento, nelle case vere: il fumo stanza per stanza, l'autorespiratore, la termocamera, le persone da portare fuori [VF-20, VF-21, VF-22] (24 dicembre 2026, vedi [POMPIERI.md](POMPIERI.md)).
+⏳ Incendio boschivo di Erice, Cofano e Zingaro con Corpo forestale e volontari, evacuazioni, il giorno dopo con i vincoli di legge [VF-12, VF-13, VF-15, VF-16].
 ⏳ Le cause come reperti e l'indagine, senza istruzioni [VF-17].
 
 **Soccorso**
-✅ Tredici interventi: gatto sull'albero, ramo caduto, fumo da una cucina, auto che fuma, porta bloccata, cantina allagata; incidente con le lamiere, odore di gas, cornicione pericolante, albero sulla strada, cassonetto in fiamme, ascensore fermo, bambino chiuso in auto. Si dà una mano con il pezzo giusto, e chi sbaglia momento legge perché no [VF-18 in parte, VF-23, VF-24, VF-25, VF-26, VF-27 in parte, NC3-346].
+✅ Quattordici interventi: gatto sull'albero, ramo caduto, fumo da una cucina, auto che fuma, porta bloccata, cantina allagata; incidente con le lamiere, odore di gas, cornicione pericolante, albero sulla strada, cassonetto in fiamme, ascensore fermo, bambino chiuso in auto, appartamento in fiamme. Si dà una mano con il pezzo giusto, e chi sbaglia momento legge perché no [VF-18 in parte, VF-23, VF-24, VF-25, VF-26, VF-27 in parte, NC3-346].
 ⏳ Gli altri animali: cani, cavalli, serpenti e uccelli, il veterinario e le adozioni [VF-18, VF-19].
 ⏳ Persone scomparse, mare e porto, aeroporto di Birgi, Pantelleria [VF-28, VF-29, VF-30, VF-31].
 

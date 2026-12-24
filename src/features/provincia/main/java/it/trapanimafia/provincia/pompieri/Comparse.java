@@ -89,7 +89,29 @@ final class Comparse {
 				}
 			}
 			case CHIUSA -> mette(city, c, over);
+			case APPARTAMENTO -> casa(city, c, there, over);
 			default -> {
+			}
+		}
+	}
+
+	/** A window with the smoke rolling out of it, the flames behind; the water of who stands in the basket of the ladder; the steam at the end. */
+	private static void casa(ServerLevel city, Pompieri.Chiamata c, boolean there, boolean over) {
+		Posto p = c.posto;
+		int[] w = p.casa().finestra();
+		double fire = c.casa.fuoco(c), thick = c.casa.fumo.massimo(), x = w[0] + 0.5 - p.wx() * 0.35, y = w[1] + 0.7, z = w[2] + 0.5 - p.wz() * 0.35, along = 0.3;
+		if (thick > 0.06) {
+			fumo(city, fire > 0.25 ? ParticleTypes.CAMPFIRE_SIGNAL_SMOKE : ParticleTypes.CLOUD, x, y, z, 1 + 4 * thick, along * Math.abs(p.wz()), 0.2, along * Math.abs(p.wx()), 0.018);
+			fumo(city, ParticleTypes.LARGE_SMOKE, x, y, z, 16 * thick, along * Math.abs(p.wz()), 0.25, along * Math.abs(p.wx()), 0.03);
+		}
+		if (fire > 0.35) {
+			fumo(city, ParticleTypes.FLAME, x, y - 0.3, z, 8 * fire, along * Math.abs(p.wz()), 0.15, along * Math.abs(p.wx()), 0.012);
+		}
+		double[] basket = Scena.mira(p);
+		if (there && c.lavoro.passo() == 1 && fire > 0.02 && c.mezzi.scala()) {
+			for (int k = 0; k < 6; k++) {
+				double t = k / 6.0;
+				fumo(city, ParticleTypes.SPLASH, basket[0] + (x - basket[0]) * t, basket[1] + 0.9 + (y - basket[1] - 0.9) * t, basket[2] + (z - basket[2]) * t, 6, 0.08, 0.06, 0.08, 0.04);
 			}
 		}
 	}

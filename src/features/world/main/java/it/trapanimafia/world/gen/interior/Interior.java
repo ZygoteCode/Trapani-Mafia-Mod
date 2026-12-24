@@ -921,6 +921,18 @@ public final class Interior {
 		return id > 0 ? spaces.get(id - 1) : null;
 	}
 
+	/** The doors inside a storey: the column of each in its wall, the one before it and the one behind, as one goes in from the stairs: {x, z, x, z, x, z}. */
+	public List<int[]> doorways(int storey) {
+		List<int[]> out = new ArrayList<>();
+		for (int[] d : doors) {
+			if (d[0] == storey) {
+				int from = d[1] - p.step[d[2]], to = d[1] + p.step[d[2]];
+				out.add(new int[] {p.x(d[1]), p.z(d[1]), p.x(from), p.z(from), p.x(to), p.z(to)});
+			}
+		}
+		return out;
+	}
+
 	/** The storey a row belongs to, its ceiling included; -1 over the last one and in the street. */
 	public int storeyAt(int rel) {
 		for (int k = 0; k < p.levels; k++) {

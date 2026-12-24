@@ -99,6 +99,35 @@ class StreetThingsTest {
 		}
 	}
 
+	/** Along every street with houses there is a hydrant (phase 26 [VF-8]): from almost every door one gets to it in a minute, and no two stand together. */
+	@Test
+	void theHydrants() {
+		List<Thing> red = all.stream().filter(t -> t.piece().equals("idrante_colonna")).toList();
+		Map<Long, List<Thing>> near = new java.util.HashMap<>();
+		red.forEach(t -> near.computeIfAbsent((long) Math.floorDiv(t.x(), 150) << 32 | Math.floorDiv(t.z(), 150) & 0xFFFFFFFFL, k -> new java.util.ArrayList<>()).add(t));
+		int doors = 0, served = 0;
+		for (var b : data.buildings()) {
+			for (var l : b.lots()) {
+				if (l.doorX() == Integer.MIN_VALUE || Math.floorMod(l.doorX() * 31 + l.doorZ(), 7) != 0) {
+					continue;
+				}
+				doors++;
+				boolean one = false;
+				for (int i = -1; i <= 1 && !one; i++) {
+					for (int j = -1; j <= 1 && !one; j++) {
+						one = near.getOrDefault((long) (Math.floorDiv(l.doorX(), 150) + i) << 32 | (Math.floorDiv(l.doorZ(), 150) + j) & 0xFFFFFFFFL, List.of()).stream().anyMatch(t -> Math.hypot(t.x() - l.doorX(), t.z() - l.doorZ()) < 150);
+					}
+				}
+				served += one ? 1 : 0;
+			}
+		}
+		System.out.println("idranti: " + red.size() + "; porte entro 150 blocchi: " + served + " su " + doors);
+		assertTrue(red.size() > 800 && served > doors * 0.9, served + " of " + doors);
+		for (Thing t : red) {
+			assertTrue(near.getOrDefault((long) Math.floorDiv(t.x(), 150) << 32 | Math.floorDiv(t.z(), 150) & 0xFFFFFFFFL, List.of()).stream().allMatch(o -> o == t || Math.hypot(o.x() - t.x(), o.z() - t.z()) > 60), "two together at " + t);
+		}
+	}
+
 	/** A planter leaves the way free: one never finds two of them, or a bench, at less than two steps. */
 	@Test
 	void onePassesBesideThePlanters() {

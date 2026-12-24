@@ -31,17 +31,6 @@ import java.util.List;
  * {@link Tela}, so that the preview without the game is the same.
  */
 final class SalaScreen extends Screen {
-	/** Where one draws: the screen, or a list for the preview. */
-	interface Tela {
-		void fill(int x0, int y0, int x1, int y1, int colour);
-
-		void text(Component text, int x, int y, int colour);
-
-		int width(Component text);
-
-		void map(int x, int y, int w, int h);
-	}
-
 	static final int W = 416, H = 228, MAP_X = 6, MAP_Y = 20, MAP_W = 240, MAP_H = 184, LIST_X = 252, LIST_W = W - LIST_X - 6;
 	private static final int BACK = 0xF2101820, PANEL = 0xFF1A2632, LINE = 0xFF2F4456, INK = 0xFFE7EEF4, GREY = 0xFF8FA2B2, GREEN = 0xFF58C47C, YELLOW = 0xFFF2C744, RED = 0xFFE8503F, BLUE = 0xFF5AA9E0;
 	private static final String K = "trapani_mafia.vvf.sala.";
@@ -102,7 +91,7 @@ final class SalaScreen extends Screen {
 		g.text(clock, MAP_X + MAP_W - g.width(clock), 4, 0xFFFFFFFF);
 		g.text(mean, W - 6 - g.width(mean), 4, 0xFFFFE9B8);
 		g.fill(MAP_X - 1, MAP_Y - 1, MAP_X + MAP_W + 1, MAP_Y + MAP_H + 1, LINE);
-		g.map(MAP_X, MAP_Y, MAP_W, MAP_H);
+		g.figura("mappa", MAP_X, MAP_Y, MAP_W, MAP_H);
 		List<Sedi.Sede> stations = Centrale.sedi();
 		// who is on the way: a line of dots from the station, the truck on it
 		for (Voce v : game.voci()) {
@@ -332,33 +321,13 @@ final class SalaScreen extends Screen {
 
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor g) {
-		int ox = left(), oy = top();
-		disegna(new Tela() {
-			@Override
-			public void fill(int x0, int y0, int x1, int y1, int colour) {
-				g.fill(ox + x0, oy + y0, ox + x1, oy + y1, colour);
+		disegna(Tela.gioco(g, font, left(), top(), true, (name, x, y, w, h) -> {
+			if (night == null) {
+				night = new Picture("sala_operativa", CartaProvincia.W, CartaProvincia.H, true);
+				night.upload(mappa());
 			}
-
-			@Override
-			public void text(Component text, int x, int y, int colour) {
-				g.text(font, text, ox + x, oy + y, colour, false);
-				Talianu.hover(g, font, text, ox + x, oy + y, width(text), 9);
-			}
-
-			@Override
-			public int width(Component text) {
-				return font.width(text);
-			}
-
-			@Override
-			public void map(int x, int y, int w, int h) {
-				if (night == null) {
-					night = new Picture("sala_operativa", CartaProvincia.W, CartaProvincia.H, true);
-					night.upload(mappa());
-				}
-				night.draw(g, ox + x, oy + y, w, h);
-			}
-		}, game, chosen, Util.getMillis() / 500.0);
+			night.draw(g, x, y, w, h);
+		}), game, chosen, Util.getMillis() / 500.0);
 		super.extractRenderState(g);
 	}
 
@@ -370,7 +339,7 @@ final class SalaScreen extends Screen {
 		}
 		double x = event.x() - left(), y = event.y() - top();
 		// what is on top was drawn last
-		List<Tocco> places = disegna(new Muta(), game, chosen, 0);
+		List<Tocco> places = disegna(Tela.MUTA, game, chosen, 0);
 		for (int k = places.size() - 1; k >= 0; k--) {
 			Tocco t = places.get(k);
 			if (t.in(x, y)) {
@@ -384,26 +353,6 @@ final class SalaScreen extends Screen {
 			}
 		}
 		return super.mouseClicked(event, twice);
-	}
-
-	/** Draws nothing: to know where things are. */
-	private static final class Muta implements Tela {
-		@Override
-		public void fill(int x0, int y0, int x1, int y1, int colour) {
-		}
-
-		@Override
-		public void text(Component text, int x, int y, int colour) {
-		}
-
-		@Override
-		public int width(Component text) {
-			return 0;
-		}
-
-		@Override
-		public void map(int x, int y, int w, int h) {
-		}
 	}
 
 	@Override

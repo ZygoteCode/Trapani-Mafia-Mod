@@ -37,6 +37,9 @@
 - **La scheda del 112**: dove, che cosa, quali mezzi e da quale caserma. Chi risponde bene all'operatore fa arrivare prima la squadra.
 - **Si dà una mano**: reggere la scala, stendere la manichetta, tenere aperta la gabbietta. Con il gatto non si corre.
 - **Vigile volontario**: quattro lezioni alla bacheca, poi il turno. Suona il gong, si guida l'autopompa con la sirena fino alla chiamata, si lavora con la squadra e si torna in caserma. Dopo dodici interventi si è capo squadra.
+- **L'incendio in appartamento**: il fumo esce dalla finestra, l'autoscala sale. Chi ha fatto il corso indossa la maschera e entra davvero, in una casa vera della città: non si vede a un metro, l'aria finisce, qualcuno tossisce in fondo al corridoio. La termocamera lo trova, e lui ti segue con la mano sulla spalla.
+- **Che cosa spegne che cosa**: acqua, polvere o coperta. Sull'olio l'acqua fa una fiammata, e la lezione resta.
+- **Gli idranti rossi** in tutte le strade abitate: quando brucia, qualcuno deve correre ad attaccare la manichetta.
 - **Il comando di contrada Milo**: si entra. Otto porte rosse con i mezzi dietro, le camerate col palo per scendere, la palestra, la mensa, la torre di addestramento, la stele per i caduti. Alle otto c'è il cambio turno in cortile; se una squadra è fuori, il suo posto in rimessa è vuoto.
 - **La sala operativa si gioca**: sei minuti, tutta la provincia sulla mappa, le chiamate che arrivano. Quale caserma mandare? L'unica autoscala serve adesso, o serve fra un minuto da un'altra parte?
 - **Nove caserme** con la bacheca: i mezzi con la targa, chi è di turno, dove sono andati oggi e ieri, chi li ha aiutati.

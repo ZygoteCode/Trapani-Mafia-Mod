@@ -26,8 +26,25 @@ Codice in `src/features/provincia/main/java/it/trapanimafia/provincia/pompieri`.
 | `cassonetto` | un cassonetto che brucia | autopompa | manichetta, cassonetto |
 | `ascensore` | persone ferme fra due piani (case di almeno tredici blocchi) | furgone | cassetta degli attrezzi |
 | `chiusa` | un bambino chiuso in auto con le chiavi | furgone | cassetta degli attrezzi |
+| `appartamento` | un appartamento che brucia, dal primo al terzo piano | autoscala, autopompa, autobotte | autorespiratori, manichetta, ventilatore, coperte |
 
 Nessuno muore, nessun blocco viene distrutto, gli animali non muoiono, e niente spiega come nasce un incendio.
+
+## L'incendio in appartamento (`Appartamento`, `Fumo`, `InCasa`, `client/FumoClient`, `client/Termocamera`)
+**La casa è quella vera.** `Appartamento.di` prende la pianta dell'edificio dietro un portone (`world/gen/interior`), sceglie un appartamento fra il primo e il terzo piano con almeno tre stanze raggiungibili a piedi, decide quale stanza brucia (di solito la cucina), chi è ancora dentro e da quale finestra sulla strada esce il fumo. Provato in 9 luoghi di Trapani, Marsala, Mazara, Alcamo e Castelvetrano: 19 appartamenti diversi; la persona più lontana è a 22 passi dalla porta. Nei centri di Erice, Salemi e Gibellina non se ne trovano, perché le strade sono strette o le case basse.
+
+**Nessun blocco cambia.** Il fumo è un livello sopra le stanze: `Fumo` lo fa passare da una stanza all'altra per le porte, il client lo rende come nebbia (`Atmosphere.fumo`), e chi si abbassa vede quasi il doppio.
+
+**Chi entra**: solo chi ha fatto il corso da volontario. Un clic sugli autorespiratori apre un foglio: che cosa brucia, quante persone mancano, che cosa si porta.
+- *Lancia, estintore a polvere o coperta antifiamma* (`Estinguente`): l'acqua sull'olio o su un apparecchio in tensione fa una fiammata; dopo tre errori un collega passa l'oggetto giusto.
+- *Aria*: 210 secondi, meno se si corre; a 50 la bombola fischia; quando finisce un collega accompagna fuori. Senza autorespiratore, dopo cinque secondi nel fumo si viene riportati in strada.
+- *Termocamera*: tenuta in mano mostra un'immagine calcolata raggio per raggio, 80 × 60 punti: chi è nel fumo, il muro caldo con il fuoco dall'altra parte. Un'immagine intera costa circa 1,5 millesimi di secondo, divisi in tre tick.
+- *Persone*: un clic, mettono la mano sulla spalla e seguono il giocatore fuori. Quelle che il giocatore non trova le porta fuori la squadra: **nessuno resta dentro, mai**, e il lavoro finisce anche se non entra nessuno.
+
+Quello che dice il gioco è cultura della sicurezza per tutti (non acqua sull'olio, porte accostate, bassi nel fumo, niente ascensore); non dice mai come nasce un incendio.
+
+## Acqua e idranti (`Idranti`, `world/signals/StreetThings.hydrants`)
+La mappa non segna idranti: il generatore ne mette uno circa ogni cento metri sulle strade con case, sul marciapiede. Nel riquadro della città sono 3.173, e il 98% delle porte provate ne ha uno entro 150 blocchi. **La posizione è inventata.** Durante un incendio il capo squadra dice a quanti metri e verso dove è il più vicino: un clic lo attacca alla manichetta. Senza idrante l'autopompa finisce l'acqua e la squadra aspetta l'autobotte. Litri e portate sono numeri di gioco.
 
 ## Le caserme
 `data/trapani_mafia/pompieri/sedi.json`, scritto da `PompieriTest.theStations` con `TRAPANI_SEDI=1`. Cinque sono nella mappa: comando di contrada Milo, nucleo nautico del porto, aeroporto di Birgi, Marsala, Castelvetrano. **Alcamo, Mazara, Pantelleria e i volontari di Salemi esistono ma la mappa non li segna: stanno in un piazzale libero del comune, il posto vero è da verificare.** Porto e Birgi non coprono i paesi. Davanti a ciascuna: un'autopompa che aspetta e la bacheca con turno, uscite di oggi e di ieri, chi ha dato una mano, tempi per ogni comune.
@@ -69,7 +86,7 @@ Quello che si muove (`vehicles/Opera`, `vehicles/client/Attrezzi`):
 - **Carro soccorso**: le serrande si arrotolano sugli attrezzi, la torre faro sale.
 - Il server manda solo il punto e l'istante in cui comincia; il movimento lo calcola il client.
 
-Altri modelli: gatto `tools/gen_gatto.py`; attrezzi in strada `tools/gen_pompieri.py` (28 pezzi); divisa `gen_aspetti.py`; elmo `gen_accessori.py`; sirena, gong, miagolii, cesoia e braccio idraulico `gen_suoni.py`.
+Altri modelli: gatto `tools/gen_gatto.py`; attrezzi in strada `tools/gen_pompieri.py` (31 pezzi); divisa `gen_aspetti.py`; elmo `gen_accessori.py`; sirena, gong, miagolii, cesoia e braccio idraulico `gen_suoni.py`.
 
 ## Provarla
-`/trapani pompieri <caso>` (operatori) la fa succedere vicino. Anteprima fuori dal gioco: `TRAPANI_PAESE="vvf/<caso>/<x>/<z>/<seme>[/<passo>]"` con `CityPreviewTest`, che scrive anche dove si fermano i mezzi e gli angoli del braccio. Bacheca di una sede: `vvf/sede/<id>`. Il comando: `TRAPANI_ANTEPRIMA="caserma:5636,772,5764,900"`. La sala operativa: `SalaScreenTest`, poi `tools/preview_sala.py`, che disegna quello che disegna il gioco. **Non è mai stata vista nel gioco**: da controllare per primi la corsa dei mezzi nel traffico e la loro fila, i vigili che raggiungono il loro posto, la scala che sale, la guida e l'altezza del sedile.
+`/trapani pompieri <caso>` (operatori) la fa succedere vicino. Nell'incendio in appartamento lo schermo della maschera si disegna con `TermocameraTest` e `tools/preview_sala.py ... maschera su=immagine.png`. Anteprima fuori dal gioco: `TRAPANI_PAESE="vvf/<caso>/<x>/<z>/<seme>[/<passo>]"` con `CityPreviewTest`, che scrive anche dove si fermano i mezzi e gli angoli del braccio. Bacheca di una sede: `vvf/sede/<id>`. Il comando: `TRAPANI_ANTEPRIMA="caserma:5636,772,5764,900"`. La sala operativa: `SalaScreenTest`, poi `tools/preview_sala.py`, che disegna quello che disegna il gioco. **Non è mai stata vista nel gioco**: da controllare per primi la corsa dei mezzi nel traffico e la loro fila, i vigili che raggiungono il loro posto, la scala che sale, la guida e l'altezza del sedile.

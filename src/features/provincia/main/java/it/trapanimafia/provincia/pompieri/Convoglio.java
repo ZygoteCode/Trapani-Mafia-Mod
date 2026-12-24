@@ -76,10 +76,13 @@ public final class Convoglio {
 	/** On a shift the player has brought the pumper: the others, if the call needs them, come by themselves. */
 	void guidato(VehicleEntity truck, long now) {
 		guidato = truck;
+		double[] first = sosta(posto, 0);
+		// where the pumper has not stopped in it, the first place is of the ladder
+		int k = Math.hypot(truck.getX() - first[0], truck.getZ() - first[1]) < 9 ? 1 : 0;
 		for (VehicleType kind : posto.caso().mezzi) {
-			if (kind == VehicleType.CARRO_SOCCORSO) {
-				Mezzo m = new Mezzo(kind, FILA);
-				m.parte = now + DISTACCO;
+			if (kind != VehicleType.AUTOPOMPA && kind != VehicleType.FURGONE_VVF) {
+				Mezzo m = new Mezzo(kind, FILA * k++);
+				m.parte = now + (long) DISTACCO * tutti.size() + 40;
 				tutti.add(m);
 			}
 		}
@@ -88,6 +91,11 @@ public final class Convoglio {
 	/** Whether the first has stopped by the place. */
 	boolean arrivato() {
 		return guidato != null || tutti.isEmpty() || tutti.getFirst().fermo;
+	}
+
+	/** Whether a ladder is up, and still. */
+	boolean scala() {
+		return tutti.stream().anyMatch(m -> m.fermo && m.v != null && m.tipo == VehicleType.AUTOSCALA && !m.v.opera().chiude() && m.v.opera().allunga() > 0);
 	}
 
 	/** How many of them have stopped. */
@@ -198,7 +206,7 @@ public final class Convoglio {
 			return;
 		}
 		double[] to = Opera.braccio(v.kind()) == null ? null : Scena.mira(posto);
-		if (to != null) {
+		if (to != null && Opera.verso(v.kind(), v.getX(), v.getY(), v.getZ(), v.getYRot(), to[0], to[1], to[2], now).allunga() < 1) { // from too far off it stays where it is
 			v.opera(Opera.verso(v.kind(), v.getX(), v.getY(), v.getZ(), v.getYRot(), to[0], to[1], to[2], now));
 		}
 	}

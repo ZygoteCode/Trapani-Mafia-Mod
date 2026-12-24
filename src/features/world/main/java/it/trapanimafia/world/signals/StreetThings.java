@@ -122,6 +122,7 @@ public final class StreetThings {
 		s.schools();
 		s.hairpins();
 		s.litterBins();
+		s.hydrants();
 		return List.copyOf(s.out);
 	}
 
@@ -985,6 +986,60 @@ public final class StreetThings {
 				simple("cestino_rifiuti", p[0], p[1]);
 			}
 		}
+	}
+
+	/** How far one hydrant is from the next along a street, and how near two of them may be; how near a house must be for a street to have them. */
+	private static final double EACH = 105, NEAREST = 72, LIVED = 22;
+
+	/**
+	 * The red hydrants (phase 26 [VF-8]): the map has none, so they are put as they are in every town, one every hundred metres of the streets that have houses along them, on the pavement, looking at the carriageway. Last of all: they
+	 * take the room that the others leave.
+	 */
+	private void hydrants() {
+		Map<Long, List<int[]>> known = new HashMap<>();
+		int cell = (int) NEAREST;
+		for (Road r : data.roads()) {
+			if (!r.kind().carriesCars() || r.kind() == RoadKind.TRACK || r.kind() == RoadKind.MOTORWAY || r.kind() == RoadKind.TRUNK || r.layer() != 0 || length(r.line()) < 30) {
+				continue;
+			}
+			Polyline2 l = r.line();
+			double whole = length(l), first = 12 + Math.floorMod(CityHash.mix(r.osmRef()), 30);
+			for (double far = first; far < whole - 6; far += EACH) {
+				for (double more = 0; more <= 30; more += 5) { // a door, a tree, a car park: a few steps farther on
+					double[] p = along(r, l.x(0) / 10.0, l.z(0) / 10.0, true, far + more);
+					int[] at = p == null ? null : hydrant(p, half(r), known, cell);
+					if (at != null) {
+						known.computeIfAbsent(key(Math.floorDiv(at[0], cell), Math.floorDiv(at[1], cell)), k -> new ArrayList<>()).add(at);
+						add("idrante_colonna", at, at[2]);
+						break;
+					}
+				}
+			}
+		}
+	}
+
+	private int[] hydrant(double[] p, double half, Map<Long, List<int[]>> known, int cell) {
+		int cx = Math.floorDiv((int) p[0], cell), cz = Math.floorDiv((int) p[1], cell);
+		for (int dx = -1; dx <= 1; dx++) {
+			for (int dz = -1; dz <= 1; dz++) {
+				for (int[] o : known.getOrDefault(key(cx + dx, cz + dz), List.of())) {
+					if (Math.hypot(o[0] - p[0], o[1] - p[1]) < NEAREST) {
+						return null;
+					}
+				}
+			}
+		}
+		int w = (int) LIVED, x = (int) p[0], z = (int) p[1];
+		if (index.buildings(x - w, z - w, x + w, z + w).length == 0) {
+			return null;
+		}
+		for (int side = 1; side >= -1; side -= 2) {
+			int[] at = right(p[0], p[1], p[2] * side, p[3] * side, half);
+			if (at != null) {
+				return new int[] {at[0], at[1], way(p[3] * side, -p[2] * side)};
+			}
+		}
+		return null;
 	}
 
 	// ------------------------------------------------------------------ the playgrounds

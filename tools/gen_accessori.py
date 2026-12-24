@@ -148,6 +148,19 @@ def elmo_pompiere():
 
 
 @thing
+def elmo_maschera():
+    """The same helmet with the mask of the bottle on (phase 26 [VF-21]): the hood, the wide glass, the valve before the mouth with its hose that goes down over the shoulder."""
+    t = elmo_pompiere.__wrapped__() if hasattr(elmo_pompiere, "__wrapped__") else elmo_pompiere()
+    t.name = "elmo_maschera"
+    hood, rubber, glass, shine = hexc("#D9CDB0"), hexc("#25272C"), hexc("#3E5663"), hexc("#A9C4D0")
+    t.box("cappuccio", (-4.3, -0.4, -4.1), (8.6, 5.6, 8.5), lambda side, i, j, w, h: None if side in ("up", "down", "front") else shade(hood, 0.94 if (i + j) % 3 else 1.0))
+    t.box("maschera", (-4.2, -0.2, -5.0), (8.4, 5.6, 1.1), lambda side, i, j, w, h: rubber if side != "front" or j in (0, h - 1) or i in (0, w - 1) else shine if i + j in (4, 5) else glass)
+    t.box("valvola", (-1.5, -0.6, -6.2), (3, 2.4, 1.4), lambda side, i, j, w, h: (196, 160, 60) if side == "front" and i == 1 and j == 1 else rubber)
+    t.box("tubo", (1.2, -4.4, -5.8), (1.1, 4.6, 1.1), lambda side, i, j, w, h: shade(rubber, 0.8 if j % 2 else 1.3), turn=(0, 0, 24, (1.7, 0, -5.2)))
+    return t
+
+
+@thing
 def berretto_lana():
     t = hat("berretto_lana", 2111)
     wool, dark = hexc("#2E4A6E"), hexc("#22385A")
@@ -931,6 +944,94 @@ def scatola_trasloco():
 
 
 @thing
+def lancia_vvf():
+    """The nozzle of the hose (phase 26 [VF-9]): the ring that opens the jet, the pistol grip, the lever, and behind the end of the hose with its coupling."""
+    t = Thing("lancia_vvf", 2420, 64)
+    black, red, brass, cloth = hexc("#2A2C31"), hexc("#C22A22"), hexc("#C9A53E"), hexc("#D8D2BE")
+    t.box("impugnatura", (7.1, 0, 6.3), (1.8, 4.4, 2), lambda side, i, j, w, h: shade(black, 0.8 if j % 2 else 1.1))
+    t.box("corpo", (6.4, 4.2, 4.2), (3.2, 3.2, 6), lambda side, i, j, w, h: shade(red, 1.12 if side == "up" else 0.9 if side == "down" else 1.0))
+    t.box("collo", (6.9, 4.7, 2.4), (2.2, 2.2, 1.9), plain("#B9C0C6"))
+    t.box("ghiera", (5.7, 3.5, -0.2), (4.6, 4.6, 2.7), lambda side, i, j, w, h: shade(black, 1.3 if i % 2 else 0.9) if side != "front" else shade(black, 0.5) if 1 <= i <= w - 2 and 1 <= j <= h - 2 else black)
+    t.box("leva", (6.0, 7.4, 5.4), (4, 0.8, 1), plain("#E9BE28"))
+    t.box("raccordo", (6.2, 4.0, 10.2), (3.6, 3.6, 1.8), lambda side, i, j, w, h: shade(brass, 0.85 if i % 2 else 1.05))
+    t.box("manichetta", (6.5, 4.3, 12), (3, 3, 4), lambda side, i, j, w, h: hexc("#B33A30") if side in ("up", "down") and i == 1 else shade(cloth, 0.9 if j % 2 else 1.0), turn=(-14, 0, 0, (8, 5.8, 12)))
+    return t
+
+
+@thing
+def estintore_mano():
+    """The red extinguisher with its powder: the gauge, the lever, the short hose with its horn."""
+    t = Thing("estintore_mano", 2421, 64)
+    red, black = hexc("#C22A22"), hexc("#26272B")
+
+    def bottle(side, i, j, w, h):
+        if side == "front" and 1 <= i <= w - 2 and 3 <= j <= 6:
+            return hexc("#F4F1E6") if j != 5 or i % 2 else hexc("#8A8F96")
+        return shade(red, 1.15 if side == "up" else 0.7 if side == "down" else 0.92 if i in (0, w - 1) else 1.0)
+    t.box("bombola", (5.4, 0, 5.4), (5.2, 11, 5.2), bottle)
+    t.box("fascia", (5.2, 0.6, 5.2), (5.6, 1, 5.6), plain("#26272B"))
+    t.box("spalla", (6.4, 11, 6.4), (3.2, 1.2, 3.2), lambda side, i, j, w, h: shade(red, 0.9))
+    t.box("valvola", (7, 12.2, 6.6), (2, 1.6, 2.6), plain("#C9A53E"))
+    t.box("manometro", (6.9, 12.4, 5.8), (2.2, 1.6, 0.8), lambda side, i, j, w, h: hexc("#58C47C") if side == "front" and i == 1 else hexc("#F2F1EC") if side == "front" else black)
+    t.box("maniglia", (7.2, 13.9, 6), (1.6, 0.7, 5), lambda side, i, j, w, h: shade(black, 1.2))
+    t.box("leva", (7.2, 15, 5.6), (1.6, 0.6, 5.4), lambda side, i, j, w, h: shade(red, 1.0), turn=(7, 0, 0, (8, 15, 10)))
+    t.box("tubo", (10.7, 3.6, 7.4), (0.9, 9, 0.9), lambda side, i, j, w, h: shade(black, 0.8 if j % 2 else 1.3))
+    t.box("cono", (10.4, 0.8, 7.1), (1.5, 3, 1.5), plain("#33363C"))
+    return t
+
+
+@thing
+def coperta_ignifuga():
+    """The fire blanket, open, held by its two tapes: grey glass cloth with the seams."""
+    t = Thing("coperta_ignifuga", 2422, 64)
+    cloth = hexc("#C9CCC6")
+    t.box("telo", (0.5, 0.4, 7), (15, 13, 0.7), lambda side, i, j, w, h: shade(cloth, 0.72) if i in (0, w - 1) or j in (0, h - 1) else shade(cloth, (0.94, 1.0, 1.05, 1.0)[(i + (j // 4)) % 4]))
+    for n, x in enumerate((2, 12)):
+        t.box("nastro_%d" % n, (x, 12.6, 6.7), (2, 3, 1.2), plain("#C22A22"))
+    return t
+
+
+@thing
+def termocamera():
+    """The thermal camera of the brigade: a yellow box with its screen towards who holds it, the lens before, the handle over it. No name on it."""
+    t = Thing("termocamera", 2423, 64)
+    yellow, black = hexc("#E9BE28"), hexc("#26272B")
+    heat = ["#1B1440", "#5A1A78", "#B8304A", "#F07A24", "#FFD75A", "#FFF6C8"]
+
+    def body(side, i, j, w, h):
+        if side == "back":  # the screen
+            if 1 <= i <= w - 2 and 1 <= j <= h - 3:
+                far = abs(i - w / 2 + 0.5) * 0.8 + abs(j - h / 2) * 0.55
+                return hexc(heat[max(0, min(5, int(5.4 - far)))])
+            return shade(black, 0.8)
+        return shade(yellow, 1.1 if side == "up" else 0.75 if side == "down" else 0.95) if (i + j) % 7 else shade(yellow, 0.86)
+    t.box("corpo", (3, 3, 5), (10, 8, 5), body)
+    t.box("bordo", (2.6, 2.6, 6.4), (10.8, 8.8, 2.2), lambda side, i, j, w, h: None if side in ("front", "back") else black)
+    t.box("obiettivo", (5.6, 5, 3.2), (4.8, 4.4, 1.9), lambda side, i, j, w, h: hexc("#5B7F8C") if side == "front" and 1 <= i <= w - 2 and 1 <= j <= h - 2 else black)
+    t.box("manico", (3.6, 13, 6.6), (8.8, 1.2, 1.8), lambda side, i, j, w, h: shade(black, 1.1 if i % 2 else 0.85))
+    for n, x in enumerate((3.6, 11.2)):
+        t.box("montante_%d" % n, (x, 11, 6.8), (1.2, 2.1, 1.4), lambda side, i, j, w, h: black)
+    for n, x in enumerate((4.4, 7.2, 10)):
+        t.box("tasto_%d" % n, (x, 3.4, 10), (1.6, 0.9, 0.4), plain(("#58C47C", "#D8D2BE", "#C22A22")[n]))
+    return t
+
+
+@thing
+def coperta_spalle():
+    """The blanket on the shoulders of who has come out: wool with a stripe, round the neck, closed before with a hand, down the back."""
+    t = hat("coperta_spalle", 2424)
+    wool, stripe = hexc("#8C4A3E"), hexc("#E7DCC4")
+    weave = lambda side, i, j, w, h: shade(stripe if j in (h - 3, h - 5) else wool, 0.93 if (i + j) % 2 else 1.03)  # noqa: E731
+    t.box("spalle", (-6.6, -1.6, -3.4), (13.2, 1.5, 7), lambda side, i, j, w, h: shade(wool, 1.06 if (i + j) % 2 else 0.98))
+    t.box("dietro", (-6.4, -11, 2.4), (12.8, 9.6, 1), weave)
+    t.box("fianco_1", (-7.0, -9.6, -3), (0.9, 8.6, 6), weave)
+    t.box("fianco_2", (6.1, -9.6, -3), (0.9, 8.6, 6), weave)
+    t.box("davanti_1", (-6.4, -8.6, -4.0), (5.6, 7.4, 0.9), weave, turn=(0, 0, 7, (-1, -1.5, -3.6)))
+    t.box("davanti_2", (0.8, -8.2, -4.0), (5.6, 7.0, 0.9), weave, turn=(0, 0, -7, (1, -1.5, -3.6)))
+    return t
+
+
+@thing
 def tanica():
     """The jerrycan of the water by turns (phase 19 [UL-7]): twenty litres of white plastic gone a little yellow, the moulded handle on top, the blue
     cap at a corner, carried at the side by the handle."""
@@ -1189,7 +1290,7 @@ def hanging(high, size, forward=0.0):
 
 
 ON_HEAD = display(gui={"rotation": [24, 214, 0], "translation": [0, -2.5, 0], "scale": [0.85, 0.85, 0.85]}, head={"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]})
-WORN = ("cappello_paglia", "velo_sposa", "berretto_vigile", "berretto_carabiniere", "berretto_polizia", "berretto_finanza", "berretto_marina", "berretto_banda", "cappello_capitano", "elmetto_cantiere", "elmo_pompiere", "berretto_lana", "cappello_viaggio", "cappellino_rosso",
+WORN = ("cappello_paglia", "velo_sposa", "berretto_vigile", "berretto_carabiniere", "berretto_polizia", "berretto_finanza", "berretto_marina", "berretto_banda", "cappello_capitano", "elmetto_cantiere", "elmo_pompiere", "elmo_maschera", "coperta_spalle", "berretto_lana", "cappello_viaggio", "cappellino_rosso",
         "cappellino_blu", "cuffie_antirumore", "cuffie_musica", "maschera", "sciarpa_granata")
 LYING = (90, 0, 0)  # what one carries flat: its top looks up while the arm hangs
 DISPLAY = {
@@ -1207,7 +1308,7 @@ DISPLAY = {
     "bacchetta": display(((0, 0, 0), (0, 3, 1), 0.6)),
     # held between both hands before the chest, as the tray of sweets is (Gesto.PORTA)
     "scatola_trasloco": display(((24, 0, 0), (-4.8, 3.0, 2.0), 0.66)),
-    "tanica": display(hanging(10.6, 0.62)), "sacchetto_farmacia": display(hanging(8.6, 0.6)), "borsa_spesa": display(hanging(12.4, 0.66)), "cassetta_pane": display(((24, 0, 0), (-4.8, 3.0, 2.0), 0.66)), "secchio_calcinacci": display(hanging(12.7, 0.62)),
+    "tanica": display(hanging(10.6, 0.62)), "estintore_mano": display(hanging(14.6, 0.62)), "termocamera": display(hanging(13.6, 0.6)), "lancia_vvf": display(((0, 0, 0), (0, 2.6, 0.5), 0.8)), "coperta_ignifuga": display(((0, 0, 0), (-4.4, 1.5, 0.5), 0.85)), "sacchetto_farmacia": display(hanging(8.6, 0.6)), "borsa_spesa": display(hanging(12.4, 0.66)), "cassetta_pane": display(((24, 0, 0), (-4.8, 3.0, 2.0), 0.66)), "secchio_calcinacci": display(hanging(12.7, 0.62)),
     "borsa_postino": display(hanging(13.0, 0.62)),
     "bouquet": display(((24, 0, 0), (-3.4, 3.2, 1.6), 0.72)), "cestino_petali": display(hanging(9.4, 0.66)),
     "cannistru": display(hanging(11.2, 0.62)), "crisantemi": display(((24, 0, 0), (0, 3, 1), 0.7)), "ramo_alloro": display(((14, 0, 0), (0, 3, 1), 0.72)),

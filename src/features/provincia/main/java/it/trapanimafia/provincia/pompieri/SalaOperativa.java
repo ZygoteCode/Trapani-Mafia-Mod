@@ -101,7 +101,9 @@ public final class SalaOperativa {
 		Pagine.register("vvf_sala", new Pagine.Libro() {
 			@Override
 			public Pagina pagina(ServerPlayer p, String about) {
-				return SalaOperativa.pagina(perche(p));
+				// just sat down: the sheet is put away, or it would cover the screens
+				Turno t = SEDUTI.get(p.getUUID());
+				return t != null && p.level().getGameTime() - t.da() < 40 ? Pagina.VUOTA : SalaOperativa.pagina(perche(p));
 			}
 
 			@Override

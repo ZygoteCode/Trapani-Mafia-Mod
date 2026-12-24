@@ -81,7 +81,7 @@ class Scene:
         self.name = name
         self.dusk = dusk and not night
         self.rain = False
-        self.fire = None
+        self.fire, self.smoke, self.puffs = None, None, []
         self.palette, self.blocks, self.origin = city.load(name)
         self.assets = city.Assets()
         self.view = city.View(self.assets, 0, 16)
@@ -317,6 +317,12 @@ class Scene:
                 box = self.bounds(cam, f, width, height)
                 if box is not None:
                     drawn += self.fill(canvas, depth, veils, box, p, n, uv, 0, texture, None, light, right, up, ahead, f, width, height, fog, 4000)
+        for spec in self.puffs:
+            for p, n, uv, texture, light in self.puff(eye, *spec):
+                cam = np.stack([p @ right, p @ up, p @ ahead], 1)
+                box = self.bounds(cam, f, width, height)
+                if box is not None:
+                    drawn += self.fill(canvas, depth, veils, box, p, n, uv, 0, texture, None, light, right, up, ahead, f, width, height, fog, 4000)
         for c, n, texture, light, uv, spin in self.goods(eye):
             p = c - eye
             if np.dot(n, p[0]) < -1e-6:
@@ -355,6 +361,10 @@ class Scene:
             part = canvas[a:b, c0:e0]
             seen = alpha * (where < depth[a:b, c0:e0] + 1e-3)
             part += (colour - part) * seen[..., None]
+        if self.smoke:  # a room full of it (phase 26 [VF-20]): the fog of the game, which begins at once and is full at that distance
+            away, *grey = self.smoke
+            thick = np.clip((depth - 0.08 * away) / (0.92 * away), 0, 1)[..., None]
+            canvas += (np.array(grey, np.float32) - canvas) * thick
         if self.rain:
             self.drops(canvas, depth, f, width, height)
         print("%d blocks, %d faces" % (len(order), drawn))
@@ -434,6 +444,49 @@ class Scene:
             tile[..., :3] = np.clip(tile[..., :3] * grey * np.array([1.0, 0.96, 0.9]) * 1.25, 0, 255)
             tile[..., 3] = np.minimum(240, tile[..., 3] * much).astype(np.uint8)
             yield p, -to, (0, 0, 16, 16), tile, sky
+
+    def puff(self, eye, kind, x, y, z, dx, dz, strong):
+        """What comes out of a window that burns: the smoke that rolls out and up along (dx, dz), the flames in the middle of it; or, with kind "fiamma", a fire on the floor of a room; "getto", the water of a hose from (x, y, z) on."""
+        base = os.path.join(city.ROOT, "src", "features", "provincia", "client", "resources", "assets", "trapani_mafia", "textures", "entity", "fuoco")
+        flames, smoke = (np.asarray(Image.open(os.path.join(base, n + ".png")).convert("RGBA")) for n in ("fiamme", "fumo"))
+        r = np.random.default_rng(int(abs(x) * 7 + abs(z) * 13) % 9973)
+
+        def card(c, size, high):
+            to = c / np.linalg.norm(c)
+            across = np.cross(to, (0, 1, 0))
+            across = across / np.linalg.norm(across) * size / 2
+            up = np.cross(across, to)
+            up = up / np.linalg.norm(up) * high / 2
+            return np.array([c - across + up, c + across + up, c + across - up, c - across - up]), -to
+        if kind == "getto":
+            for k in range(160):
+                t = (k + 0.5) / 160
+                c = np.array([x + dx * t, y + strong * t - 0.6 * t * t, z + dz * t]) + r.normal(0, 0.03 + 0.12 * t, 3) - eye
+                tile = smoke[:, 32 * (k % 4):32 * (k % 4) + 32].copy()
+                tile[..., :3] = (214, 232, 244)
+                tile[..., 3] = np.minimum(235, tile[..., 3] * 0.8).astype(np.uint8)
+                p, n = card(c, 0.16 + 0.4 * t, 0.16 + 0.4 * t)
+                yield p, n, (0, 0, 16, 16), tile, np.array([1.0, 1.0, 1.0])
+            return
+        for k in range(int(26 * strong) if kind == "fiamma" or strong > 0.5 else 0):
+            wide = 0.5 if kind == "fiamma" else 0.35
+            high = r.uniform(0.5, 1.3) * strong * (1.0 if kind == "fiamma" else 0.8)
+            c = np.array([x + r.uniform(-wide, wide), y + high / 2 + (r.uniform(0, 0.4) if kind == "fiamma" else r.uniform(-0.5, 0.3)), z + r.uniform(-wide, wide)]) - eye
+            p, n = card(c, high * 0.7, high)
+            frame = int(r.integers(8))
+            yield p, n, (frame * 2, 0, frame * 2 + 2, 16), flames, np.array([1.2, 1.1, 1.0])
+        if kind == "fiamma":
+            return
+        for k in range(230):
+            age = (k + 0.5) / 230
+            out, up = 0.25 + 2.2 * age ** 0.7, age ** 1.15 * (8 + 16 * strong)
+            c = np.array([x + dx * out + r.normal(0, 0.18 + 1.5 * age), y + 0.4 + up + r.normal(0, 0.2), z + dz * out + r.normal(0, 0.18 + 1.5 * age)]) - eye
+            size = (0.8 + 5.4 * age) * r.uniform(0.8, 1.25)
+            p, n = card(c, size, size)
+            tile = smoke[:, 32 * (k % 4):32 * (k % 4) + 32].copy()
+            tile[..., :3] = np.clip(tile[..., :3] * (0.2 + 0.42 * age + r.uniform(0, 0.05)) * np.array([1.0, 0.97, 0.93]), 0, 255)
+            tile[..., 3] = np.minimum(240, tile[..., 3] * (1 - age) ** 0.8 * (0.5 + 0.4 * strong)).astype(np.uint8)
+            yield p, n, (0, 0, 16, 16), tile, np.array([0.42, 0.36, 0.3]) if self.dusk else np.array([0.3, 0.3, 0.33]) if self.night else np.array([1.0, 1.0, 1.0])
 
     @staticmethod
     def drops(canvas, depth, f, width, height):
@@ -524,7 +577,7 @@ def main(argv):
     if len(argv) < 6:
         print(__doc__)
         return
-    name, numbers, rest = argv[0], [float(v) for v in argv[1:6]], [a for a in argv[6:] if not a.startswith(("figure=", "acqua=", "fuoco="))]
+    name, numbers, rest = argv[0], [float(v) for v in argv[1:6]], [a for a in argv[6:] if not a.startswith(("figure=", "acqua=", "fuoco=", "sbuffo=", "fiamma=", "getto=", "dentro="))]
     figures = [a[7:] for a in argv[6:] if a.startswith("figure=")]
     for a in argv[6:]:
         if a.startswith("acqua="):  # the colour of the water in the biome, #rrggbb
@@ -542,6 +595,10 @@ def main(argv):
         if a.startswith("fuoco="):
             with open(a[6:], encoding="utf-8") as f:
                 scene.fire = json.load(f)
+        elif a.startswith(("sbuffo=", "fiamma=", "getto=")):  # x,y,z,dx,dz,strong
+            scene.puffs.append((a[:a.index("=")], *(float(v) for v in a[a.index("=") + 1:].split(","))))
+        elif a.startswith("dentro="):  # how far one sees, and the colour of the smoke
+            scene.smoke = [float(v) for v in a[7:].split(",")]
     for path in figures:
         with open(path, encoding="utf-8") as f:
             scene.figures += json.load(f)

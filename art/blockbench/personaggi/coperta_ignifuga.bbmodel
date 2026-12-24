@@ -1,0 +1,310 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "coperta_ignifuga",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "f8f47280-6666-46a4-9919-fd56a8c749e6",
+			"name": "telo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				0.5,
+				0.4,
+				7
+			],
+			"to": [
+				15.5,
+				13.4,
+				7.7
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						15,
+						13
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						30,
+						0,
+						30.7,
+						13
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						15,
+						0,
+						30,
+						13
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						31,
+						0,
+						31.7,
+						13
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						13,
+						15,
+						13.7
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						15,
+						13,
+						30,
+						13.7
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "284ceaf7-d040-408b-b6e0-6640cd5bd4c9",
+			"name": "nastro_0",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				2,
+				12.6,
+				6.7
+			],
+			"to": [
+				4,
+				15.6,
+				7.9
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						14,
+						2,
+						17
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						4,
+						14,
+						5.2,
+						17
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						2,
+						14,
+						4,
+						17
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						6,
+						14,
+						7.2,
+						17
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						8,
+						14,
+						10,
+						15.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						10,
+						14,
+						12,
+						15.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "9c147b8d-b613-4c74-ace2-5627edbf363b",
+			"name": "nastro_1",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				12,
+				12.6,
+				6.7
+			],
+			"to": [
+				14,
+				15.6,
+				7.9
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						14,
+						14,
+						17
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						16,
+						14,
+						17.2,
+						17
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						14,
+						14,
+						16,
+						17
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						18,
+						14,
+						19.2,
+						17
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						20,
+						14,
+						22,
+						15.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						22,
+						14,
+						24,
+						15.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"f8f47280-6666-46a4-9919-fd56a8c749e6",
+		"284ceaf7-d040-408b-b6e0-6640cd5bd4c9",
+		"9c147b8d-b613-4c74-ace2-5627edbf363b"
+	],
+	"textures": [
+		{
+			"uuid": "98744551-8218-487e-bd6e-c787fdd88439",
+			"name": "coperta_ignifuga.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAEAklEQVR4nO2YyY4jRRCGI9NVXsrthVFP950bPAFIMIKnQQhxQKN5jhHihTjQAwxIHBBHuHGZGXW73fJWrmX0RTqsMRLiRvkQf6uclasj/vgzMt3h2++et1VVSZ7nEkLQp2kaAXVda9nr9STGqH20Md7aee/3+9rHO+OArWPzyrKUthXJsp7Oo2+/38vTb54F6RAZH58++USdwMjb21u5vr6W4XAoi8VCdrudZFkm4/FY1uu1EsDYX17+qg5/9vkTWSzuZT6fiUiU/b7UOaPRSOfw/urVa3n8+FLnUf/5p5cnZHWJSCQwCoeJCEZR0ta2rdZRB4+RZEqgr6qSSij7/Vyju91udS5jec/zTNdM4yrZbncyGAx0za4Rzbn1eqMk4CSOWXQwGGdwWoIctwqgRB2QwQOZrbTaVpaJzNFoeBJtSrYBBJ8DMj5wHAfevH4jk+lE60SOZzBIpNzd3anRs9lM+4l0XdVKQlEUslwu9X06ncpui3oaJaQoxjKf73UtwHwIRQHngIg0iaomq5giioE4iEO9Xjy+q+x78aiIvJ9rYoMQUw2y1yTXNpoz9EsO7ZSbzUaJMcV0jYgzGEPEIMIIwTgcIVI4CTRqbXIIMBeJowzL7MxlXLWvlBjakDyEsbblDkrLC10i8oHxq9VaHTESiBT1FDEIavWhjgM4Vu5KHYtqqJus7Wi0bQR/5jxjmM93sl7XiBhyf3+vEr28vJTpbHo8AYpRoXsW2HH46NF7slqtkuN5JsvlQzomi7HmCXLBZDKRi4sLXRNi6Lu6upI1JJe7IwGQ1DWi7XkkqtKs0t5k/w6GKaK8YzCS3my26rxFMMZ0IkDGu1G1S5UehZutkkbOaOp0AeLhpOgaEblCArB9yTbQLF/XemaT5XHclEHkUt5oj3cEYAnQHLQ93h/0j4k25YRM2gaizmALVIdz3vYxJftcHdOLTUpYJDI7/kwxVjKHB2IsF9hJgvP2HZR2h7D7QtfIMOLFzY/He71J910pmzP0U1o7Eb354cVRFSQ8a7ffAbaOJVFIZB1IOodTIMNQS0bmoN7oDsb+88w2Muz2Zz96kD+qSWrJThIn4+0eAEnUv/ry605/BBnC9x++3w5CkLuqlhw5q1lBJdoLQeZZlCBBbh5W2v/BaKgCfqhaqaWVedbTs7QiIYYgoxhk37by2wo1iHzx199n4ei/ISOiCDE5nwgoD7KFmLIRGUaRweHyg3M1/fw04FIkImgDsvCUeoH0+es+x/0nMgzXi8ohgkStCFE2TaNR/eiPP08iiGIolY4QZHfY2xDIfwk+/v10vMPhcDgcDofD4XA4HA6Hw+FwOBwOh8PhcDgcDofD4XA4HA6Hw+FwOBwO+b/xFtEdsYdTkJIOAAAAAElFTkSuQmCC",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/coperta_ignifuga.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}
