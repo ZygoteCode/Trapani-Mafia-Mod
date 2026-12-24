@@ -124,7 +124,7 @@ public final class Terreni implements DialogueOptions.Provider {
 					return null;
 				}
 				Podere o = PODERI.get(about);
-				return PaginaTerre.scheda(q, o, TRATTATIVE.get(chi(p)), o != null && o.chi.equals(chi(p)), quanti(p) >= MASSIMO, coltivatore(p), notaio(q), giorno(p), ora(p));
+				return PaginaTerre.scheda(q, o, TRATTATIVE.get(chi(p)), o != null && o.chi.equals(chi(p)), quanti(p) >= MASSIMO, coltivatore(p), notaio(q), giorno(p), ora(p), it.trapanimafia.provincia.fuoco.DopoIncendio.vincolo(q.cx(), q.cz(), Math.sqrt(q.mq()) / 2, giorno(p)));
 			}
 
 			@Override

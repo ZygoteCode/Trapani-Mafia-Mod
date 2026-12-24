@@ -633,8 +633,8 @@ La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala ope
 ⏳ Estintori e controlli nelle botteghe [VF-10].
 ✅ Incendi di sterpaglie, con le squadre, l'elicottero e l'anfibio [VF-11, VF-14] (dalla fase 20).
 ✅ L'incendio in appartamento, nelle case vere: il fumo stanza per stanza, l'autorespiratore, la termocamera, le persone da portare fuori [VF-20, VF-21, VF-22] (24 dicembre 2026, vedi [POMPIERI.md](POMPIERI.md)).
-⏳ Incendio boschivo di Erice, Cofano e Zingaro con Corpo forestale e volontari, evacuazioni, il giorno dopo con i vincoli di legge [VF-12, VF-13, VF-15, VF-16].
-⏳ Le cause come reperti e l'indagine, senza istruzioni [VF-17].
+✅ Il grande incendio boschivo in sette boschi della provincia, con il posto di comando, i forestali e i volontari, gli elicotteri da mandare, le case da avvisare una per una; il giorno dopo con il catasto, i vincoli di legge e gli alberi da ripiantare [VF-12, VF-13, VF-15, VF-16] (24 dicembre 2026, vedi [PROVINCIA.md](PROVINCIA.md)).
+✅ Le cause come reperti e l'indagine, senza istruzioni: cinque cartellini, tre ipotesi [VF-17] (per gli incendi di campagna e di bosco).
 
 **Soccorso**
 ✅ Quattordici interventi: gatto sull'albero, ramo caduto, fumo da una cucina, auto che fuma, porta bloccata, cantina allagata; incidente con le lamiere, odore di gas, cornicione pericolante, albero sulla strada, cassonetto in fiamme, ascensore fermo, bambino chiuso in auto, appartamento in fiamme. Si dà una mano con il pezzo giusto, e chi sbaglia momento legge perché no [VF-18 in parte, VF-23, VF-24, VF-25, VF-26, VF-27 in parte, NC3-346].

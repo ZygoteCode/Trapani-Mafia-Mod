@@ -107,6 +107,8 @@ public final class Fuochi {
 		final Map<UUID, Integer> spente = new HashMap<>();
 		Volo elicottero, aereo;
 		boolean cadutaE, cadutaA;
+		/** The great fire it is a front of, or null. */
+		GrandeEvento.Evento evento;
 		final long seed;
 
 		Rogo(Incendio fuoco, long day, long seed) {
@@ -156,6 +158,8 @@ public final class Fuochi {
 		});
 		Squadre.register();
 		Margini.register();
+		GrandeEvento.register();
+		DopoIncendio.register();
 		it.trapanimafia.core.TrapaniCommands.contribute((root, context) -> root.then(net.minecraft.commands.Commands.literal("incendio").requires(it.trapanimafia.core.TrapaniCommands.ADMIN).executes(c -> {
 			ServerPlayer p = c.getSource().getPlayerOrException();
 			boolean begun = p.level() instanceof ServerLevel city && city.dimension() == TrapaniWorld.LEVEL && prova(city, p.getX(), p.getZ());
@@ -227,11 +231,14 @@ public final class Fuochi {
 				var e = i.next();
 				if (hour >= e.getValue()) {
 					i.remove();
-					if (hour < e.getValue() + 2 && ATTIVI.size() + preparing < INSIEME) {
+					if (hour < e.getValue() + 2 && ATTIVI.size() + preparing < INSIEME && GrandeEvento.ora == null) {
 						comincia(city, Comuni.of(e.getKey()), day, 0, 0, false);
 					}
 				}
 			}
+		}
+		if (city.getGameTime() % 20 == 3) {
+			GrandeEvento.tick(city, day, hour);
 		}
 		for (Rogo r : List.copyOf(ATTIVI)) {
 			voli(city, r, clock, hour);
@@ -307,14 +314,14 @@ public final class Fuochi {
 		Incendio f = r.fuoco;
 		f.passo(hour >= 20.5 || hour < 6);
 		double[] head = f.cuore();
-		if (r.allarme < 0 && f.passi >= 9 + Math.floorMod(r.seed, 9L)) {
+		if (r.allarme < 0 && f.passi >= (r.evento != null ? 3 : 9 + Math.floorMod(r.seed, 9L))) {
 			allarme(city, r, null, day);
 		}
 		if (r.allarme >= 0) {
 			Squadre.lavorano(city, r);
 		}
 		if (f.finito()) {
-			fine(city, r, day);
+			fine(city, r, day, hour);
 			return;
 		}
 		avvisa(city, r, head);
@@ -360,7 +367,7 @@ public final class Fuochi {
 
 	/** The smoke is seen: who is within a few kilometres reads it on the phone, once. */
 	private static void avvisa(ServerLevel city, Rogo r, double[] at) {
-		if (r.allarme < 0 || r.fuoco.passi < r.allarme + 2) {
+		if (r.allarme < 0 || r.fuoco.passi < r.allarme + 2 || r.evento != null) { // of a great fire everybody has been told
 			return;
 		}
 		for (ServerPlayer p : city.players()) {
@@ -407,10 +414,11 @@ public final class Fuochi {
 	}
 
 	/** It is out: the ground stays, the comune counts, who helped is thanked. */
-	private static void fine(ServerLevel city, Rogo r, long day) {
+	private static void fine(ServerLevel city, Rogo r, long day, double hour) {
 		ATTIVI.remove(r);
 		Squadre.via(r);
 		Cicatrice c = terra(r);
+		DopoIncendio.spento(city, r.fuoco, r.seed, r.evento != null, day, hour);
 		MinecraftServer server = city.getServer();
 		if (r.fuoco.bruciate() > 3) {
 			TERRE.add(c);
@@ -442,7 +450,7 @@ public final class Fuochi {
 	/** The helicopter from some steps after the call, the plane when the fire is a large one; by daylight only. */
 	private static void voli(ServerLevel city, Rogo r, long clock, double hour) {
 		Incendio f = r.fuoco;
-		boolean light = hour >= 6.5 && hour < 19.6;
+		boolean light = hour >= 6.5 && hour < 19.6 && (r.evento == null || r.evento.aria == r); // at a great fire they go where they are sent
 		int since = r.allarme < 0 ? -1 : f.passi - r.allarme, size = f.accese() + f.bruciate();
 		if (r.elicottero != null && !r.cadutaE && clock >= r.elicottero.start() + r.elicottero.alLancio()) {
 			r.cadutaE = true;
@@ -497,6 +505,13 @@ public final class Fuochi {
 			}
 		}
 		return new double[] {0, -1};
+	}
+
+	/** So many new numbers for fires: the first of them. */
+	static int numeri(int many) {
+		int first = next;
+		next += many;
+		return first;
 	}
 
 	/** Whether a fire burns within so many blocks of a point. */

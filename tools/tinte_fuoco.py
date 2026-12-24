@@ -12,10 +12,10 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELS = os.path.join(ROOT, "src", "features", "world", "main", "resources", "assets", "trapani_mafia", "models", "block")
-PLANTS = ("colture/lentisco", "colture/timo_", "colture/euforbia_", "colture/agave", "colture/ficodindia_", "colture/grano_", "colture/sulla_", "colture/canna", "verde/palma_nana")
+PLANTS = ("materiali/tronco_sottile", "colture/lentisco", "colture/timo_", "colture/euforbia_", "colture/agave", "colture/ficodindia_", "colture/grano_", "colture/sulla_", "colture/canna", "verde/palma_nana")
 # the plants of the game itself that have no such mark: the same pictures on the models of it that have one (the mod's own copy, in assets/minecraft)
 GAME = {"short_dry_grass": "tinted_cross", "tall_dry_grass": "tinted_cross", "poppy": "tinted_cross", "dandelion": "tinted_cross", "oxeye_daisy": "tinted_cross", "allium": "tinted_cross", "coarse_dirt": "leaves"}
-CUBES = ("verde/foglie_olivo", "verde/foglie_pino", "verde/foglie_agrumi", "verde/foglie_oleandro", "colture/terra_rossa", "colture/terra_bruna")
+CUBES = ("verde/foglie_olivo", "verde/foglie_pino", "verde/foglie_ficus", "verde/foglie_agrumi", "verde/foglie_oleandro", "colture/terra_rossa", "colture/terra_bruna")
 
 
 def main():
@@ -36,11 +36,22 @@ def main():
         with open(path, "w", encoding="utf-8", newline="\n") as f:
             json.dump(model, f, ensure_ascii=False, separators=(",", ":"))
         done += 1
+    # the cubes of the game with more than one picture, the floor of a wood and its trunks: as the game has them, with the mark on every face (phase 26 [VF-16])
+    cubes = {}
+    for name, side, up, down in (("podzol", "podzol_side", "podzol_top", "dirt"), ("spruce_log", "spruce_log", "spruce_log_top", "spruce_log_top"), ("spruce_log_horizontal", "spruce_log", "spruce_log_top", "spruce_log_top")):
+        cube = {f: {"texture": "#" + (f if f in ("up", "down") else "side"), "cullface": f, "tintindex": 0} for f in ("down", "up", "north", "south", "west", "east")}
+        if name.endswith("horizontal"):
+            cube["up"]["rotation"] = 180
+        cubes[name] = {"parent": "minecraft:block/block", "textures": {k: "minecraft:block/" + v for k, v in (("particle", side), ("side", side), ("up", up), ("down", down))}, "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "faces": cube}]}
     own = os.path.join(ROOT, "src", "features", "world", "main", "resources", "assets", "minecraft", "models", "block")
     os.makedirs(own, exist_ok=True)
     for name, parent in GAME.items():
         with open(os.path.join(own, name + ".json"), "w", encoding="utf-8", newline="\n") as f:
             json.dump({"parent": "minecraft:block/" + parent, "textures": {"cross" if parent == "tinted_cross" else "all": "minecraft:block/" + name}}, f)
+        done += 1
+    for name, model in cubes.items():
+        with open(os.path.join(own, name + ".json"), "w", encoding="utf-8", newline="\n") as f:
+            json.dump(model, f)
         done += 1
     print(done, "models take the colour of the ground they stand on")
 

@@ -26,14 +26,22 @@ public final class Incendio {
 	/** For how many steps a burning cell still burns, a wet one stays wet. */
 	private final byte[] left = new byte[SIDE * SIDE];
 	private final double wx, wz, dry;
+	/** How much longer it lasts than an ordinary one: 1, or more for a great fire in the woods. */
+	private final double forte;
 	private final SplittableRandom rng;
 	public int passi;
+	/** Where it has begun, in blocks: the first cell that was lit. */
+	public int ox, oz;
 	private int burning, burnt;
 
 	/**
 	 * @param dry how dry it is: 0.5 on a day after the rain, 1 in the summer, more with the scirocco
 	 */
 	public Incendio(int id, String comune, int x0, int z0, byte[] fuel, short[] high, double wx, double wz, double dry, long seed) {
+		this(id, comune, x0, z0, fuel, high, wx, wz, dry, seed, 1);
+	}
+
+	public Incendio(int id, String comune, int x0, int z0, byte[] fuel, short[] high, double wx, double wz, double dry, long seed, double forte) {
 		this.id = id;
 		this.comune = comune;
 		this.x0 = x0;
@@ -43,6 +51,7 @@ public final class Incendio {
 		this.wx = wx;
 		this.wz = wz;
 		this.dry = dry;
+		this.forte = forte;
 		this.rng = new SplittableRandom(seed);
 	}
 
@@ -66,6 +75,10 @@ public final class Incendio {
 		if (cell < 0 || state[cell] != SANA || fuel[cell] <= 0) {
 			return false;
 		}
+		if (passi == 0 && burning == 0) {
+			ox = (int) middle(cell)[0];
+			oz = (int) middle(cell)[1];
+		}
 		state[cell] = ACCESA;
 		burning++;
 		// grass is gone in a moment, a wood takes its time
@@ -76,7 +89,7 @@ public final class Incendio {
 	/** A step: what burns catches what is beside it, and burns out. */
 	public void passo(boolean night) {
 		passi++;
-		double tired = passi < TIRED ? 1 : Math.pow(0.972, passi - TIRED), hour = night ? 0.5 : 1;
+		double tired = passi < TIRED * forte ? 1 : Math.pow(0.972, passi - TIRED * forte), hour = night ? 0.5 : 1;
 		int[] now = new int[burning];
 		int n = 0;
 		for (int i = 0; i < state.length && n < now.length; i++) {
@@ -109,7 +122,7 @@ public final class Incendio {
 				int far = rng.nextInt(3, 8);
 				accendi(cell(x0 + (c + 0.5 + wx / strength * far + rng.nextDouble(-1.5, 1.5)) * CELL, z0 + (r + 0.5 + wz / strength * far + rng.nextDouble(-1.5, 1.5)) * CELL));
 			}
-			if (--left[i] <= 0 || passi >= MOST) {
+			if (--left[i] <= 0 || passi >= MOST * Math.min(1.6, forte)) {
 				state[i] = BRUCIATA;
 				burning--;
 				burnt++;

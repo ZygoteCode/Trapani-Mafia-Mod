@@ -48,9 +48,9 @@ public final class Bruciato {
 		tinge(BlockTintSources.foliage(), Blocks.OAK_LEAVES, Blocks.JUNGLE_LEAVES, Blocks.ACACIA_LEAVES, Blocks.DARK_OAK_LEAVES, Blocks.VINE, Blocks.MANGROVE_LEAVES);
 		tinge(BlockTintSources.dryFoliage(), Blocks.LEAF_LITTER);
 		// what the mod grows is painted as it is: white where nothing has burnt
-		tinge(BlockTintSources.constant(0xFFFFFFFF), Blocks.SHORT_DRY_GRASS, Blocks.TALL_DRY_GRASS, Blocks.POPPY, Blocks.DANDELION, Blocks.OXEYE_DAISY, Blocks.ALLIUM, Blocks.COARSE_DIRT);
+		tinge(BlockTintSources.constant(0xFFFFFFFF), Blocks.SHORT_DRY_GRASS, Blocks.TALL_DRY_GRASS, Blocks.POPPY, Blocks.DANDELION, Blocks.OXEYE_DAISY, Blocks.ALLIUM, Blocks.COARSE_DIRT, Blocks.PODZOL, Blocks.SPRUCE_LOG);
 		tinge(BlockTintSources.constant(0xFFFFFFFF), Colture.LENTISCO, Colture.TIMO, Colture.EUFORBIA, Colture.AGAVE, Colture.FICODINDIA, Colture.GRANO, Colture.SULLA, Colture.CANNA, Colture.TERRA_ROSSA, Colture.TERRA_BRUNA,
-				Verde.PALMA_NANA, Verde.FOGLIE_OLIVO, Verde.FOGLIE_PINO, Verde.FOGLIE_AGRUMI, Verde.FOGLIE_OLEANDRO);
+				Verde.PALMA_NANA, it.trapanimafia.world.Materiali.TRONCO_SOTTILE, Verde.FOGLIE_FICUS, Verde.FOGLIE_OLIVO, Verde.FOGLIE_PINO, Verde.FOGLIE_AGRUMI, Verde.FOGLIE_OLEANDRO);
 	}
 
 	private static void tinge(BlockTintSource as, Block... blocks) {

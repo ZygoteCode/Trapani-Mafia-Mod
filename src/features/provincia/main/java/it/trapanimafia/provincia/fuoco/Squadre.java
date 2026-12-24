@@ -49,7 +49,7 @@ final class Squadre implements DialogueOptions.Provider {
 	static final SoundEvent COLPO = it.trapanimafia.core.TrapaniSounds.register("flabello_colpo");
 	/** How many steps after the call each team is there; how many patches a team puts out in a step; how many blows a patch takes from a player. */
 	private static final int[] ARRIVO = {6, 15, 28};
-	static final int CHIAZZE = 2, COLPI = 3;
+	static final int CHIAZZE = GrandeIncendio.CHIAZZE, COLPI = 3;
 	private static final double REACH = 5.5;
 
 	/** A team at work: where it is now. */
@@ -80,7 +80,7 @@ final class Squadre implements DialogueOptions.Provider {
 	private static int quante(Rogo r) {
 		int since = r.fuoco.passi - r.allarme, n = 0;
 		for (int k = 0; k < ARRIVO.length; k++) {
-			n += since >= ARRIVO[k] && (k < 2 || r.fuoco.accese() + r.fuoco.bruciate() > 150) ? 1 : 0;
+			n += since >= (r.evento != null ? GrandeIncendio.SQUADRE : ARRIVO)[k] && (k < 2 || r.fuoco.accese() + r.fuoco.bruciate() > 150) ? 1 : 0;
 		}
 		return n;
 	}
@@ -98,7 +98,7 @@ final class Squadre implements DialogueOptions.Provider {
 				t.x = heart[0] + Math.cos(a) * 200;
 				t.z = heart[1] + Math.sin(a) * 200;
 			}
-			for (int j = 0; j < CHIAZZE && !r.fuoco.finito(); j++) {
+			for (int j = 0; j < CHIAZZE + (r.evento != null && r.evento.visto(city.getGameTime()) ? 1 : 0) && !r.fuoco.finito(); j++) { // who is told from a height where it goes loses no time
 				double[] m = r.fuoco.middle(r.fuoco.vicina(t.x, t.z));
 				r.fuoco.bagna(m[0], m[1], 4, 16);
 				// they stand on the side away from the flames

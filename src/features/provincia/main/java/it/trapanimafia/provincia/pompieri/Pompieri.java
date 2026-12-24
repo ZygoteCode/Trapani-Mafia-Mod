@@ -258,6 +258,12 @@ public final class Pompieri implements DialogueOptions.Provider {
 		return ATTIVE.stream().filter(c -> String.valueOf(c.id).equals(about) && p.getUUID().equals(c.chi)).findFirst().orElse(null);
 	}
 
+	/** Whether somebody has done the course of the volunteers. */
+	public static boolean volontario(ServerPlayer p) {
+		Volontario v = TurnoVolontario.di(p);
+		return v != null && v.abilitato();
+	}
+
 	/** The trucks of a station that are out now. */
 	private static List<VehicleType> inStrada(Sedi.Sede s) {
 		return ATTIVE.stream().filter(c -> c.sede == s && c.stato != Stato.VISTO).flatMap(c -> c.posto.caso().mezzi.stream()).toList();

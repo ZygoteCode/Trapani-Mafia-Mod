@@ -453,7 +453,7 @@ public final class SetUps {
 				stands++;
 				continue;
 			}
-			if (!there.canBeReplaced() || !there.getFluidState().isEmpty()) {
+			if (!there.canBeReplaced() && !(there.getBlock() instanceof it.trapanimafia.world.ColturaBlock crop && crop.bassa()) || !there.getFluidState().isEmpty()) {
 				return false;
 			}
 			if (at.getY() == low) {

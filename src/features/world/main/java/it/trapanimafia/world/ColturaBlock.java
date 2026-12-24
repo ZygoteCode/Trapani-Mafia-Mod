@@ -51,6 +51,12 @@ public class ColturaBlock extends Block {
 	}
 
 	private final Pianta plant;
+
+	/** Whether it is as low as grass: what stands there for some hours presses it down, and it comes up again. */
+	public boolean bassa() {
+		return plant == Pianta.GRANO || plant == Pianta.SULLA || plant == Pianta.TIMO || plant == Pianta.EUFORBIA;
+	}
+
 	private final VoxelShape shape;
 
 	public ColturaBlock(Properties properties, Pianta plant, double wide, double high) {

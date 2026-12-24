@@ -23,6 +23,11 @@ public final class Terreno {
 
 	/** A fire that begins at a point on a day. Null when there is nothing to burn there, or no map. */
 	public static Incendio prepara(int id, String comune, int x, int z, long day, long seed) {
+		return prepara(id, comune, x, z, day, seed, 1);
+	}
+
+	/** The same; {@code forte} how much longer than an ordinary one it lasts. */
+	public static Incendio prepara(int id, String comune, int x, int z, long day, long seed, double forte) {
 		int x0 = Math.floorDiv(x - Incendio.EXTENT / 2, Incendio.CELL) * Incendio.CELL, z0 = Math.floorDiv(z - Incendio.EXTENT / 2, Incendio.CELL) * Incendio.CELL;
 		CityRepository.Loaded data = CityRepository.at(x, z);
 		if (data == null) {
@@ -39,7 +44,7 @@ public final class Terreno {
 		}
 		double[] wind = Rischio.vento(day);
 		double dry = 0.62 + Rischio.di(day) / 160.0 + (CityWeather.of(day) == CityWeather.Wind.SCIROCCO ? 0.12 : 0);
-		return new Incendio(id, comune, x0, z0, fuel, high, wind[0], wind[1], dry, seed);
+		return new Incendio(id, comune, x0, z0, fuel, high, wind[0], wind[1], dry, seed, forte);
 	}
 
 	/** Where in a comune a fire can begin: open country with enough to burn round it, two hundred metres from any house. {x, z}, or null. */

@@ -250,6 +250,32 @@ class CityPreviewTest {
 						}
 					}
 				}
+			} else if (v[0].equals("bosco")) { // the command post of a great fire, or what stands by the road days later: bosco/posto/<x>/<z>/<way>, bosco/dopo/<days>
+				java.util.List<Object[]> things = new java.util.ArrayList<>(); // piece, x, z, way
+				if (v[1].equals("posto")) {
+					int x = Integer.parseInt(v[2]), z = Integer.parseInt(v[3]), way = Integer.parseInt(v[4]);
+					int dx = way == 1 ? 1 : way == 3 ? -1 : 0, dz = way == 0 ? -1 : way == 2 ? 1 : 0;
+					things.add(new Object[] {"gazebo_comando", x, z, way});
+					things.add(new Object[] {"vasca_elicottero", x - 4 * dx - 5 * dz, z - 4 * dz + 5 * dx, way});
+				} else if (burnt != null) {
+					int days = Integer.parseInt(v[2]);
+					things.add(new Object[] {"cartello_bosco", burnt.px(), burnt.pz(), burnt.way()});
+					for (int k = 0; k < 5 && days < 3; k++) {
+						int[] c = it.trapanimafia.provincia.fuoco.DopoIncendio.cartellino(burnt, k);
+						things.add(new Object[] {"reperto_" + (k + 1), c[0], c[1], k % 4});
+					}
+					int n = 0;
+					for (int[] s : it.trapanimafia.provincia.fuoco.DopoIncendio.paletti(burnt)) {
+						things.add(new Object[] {n % 4 == 3 ? "paletto_bosco" : it.trapanimafia.provincia.fuoco.DopoIncendio.albero(Math.max(0, days - 3 - n % 5)), s[0], s[1], n % 4});
+						n++;
+					}
+				}
+				for (Object[] t : things) {
+					int x = (int) t[1], z = (int) t[2];
+					boolean raised = town.raise(new it.trapanimafia.world.live.SetUps.SetUp("bosco/" + up, x, z, 0, 24, () -> new it.trapanimafia.world.live.Pieces().add((String) t[0], x, it.trapanimafia.world.CityTerrain.standY(x, z), z, (int) t[3]).blocks()));
+					up += raised ? 1 : 0;
+					System.out.println("  " + t[0] + " " + x + "," + it.trapanimafia.world.CityTerrain.standY(x, z) + "," + z + " " + raised);
+				}
 			} else if (v[0].equals("vvf") && v[1].equals("sede")) { // the board of a station: vvf/sede/<id>
 				var s = it.trapanimafia.provincia.pompieri.Sedi.di(v[2]);
 				boolean raised = town.raise(new it.trapanimafia.world.live.SetUps.SetUp("vvf/bacheca", s.bx(), s.bz(), 0, 24,
@@ -633,6 +659,37 @@ class CityPreviewTest {
 		return all;
 	}
 
+	/** The ground a great fire has left, for the pictures of the days after. */
+	private static it.trapanimafia.provincia.fuoco.Catasto.Area burnt;
+
+	private static it.trapanimafia.provincia.fuoco.Catasto.Area area(it.trapanimafia.provincia.fuoco.Incendio f, long day) {
+		double[] heart = f.cuore();
+		double most = 0;
+		for (int i = 0; i < f.state.length; i++) {
+			if (f.state[i] == it.trapanimafia.provincia.fuoco.Incendio.BRUCIATA) {
+				double[] m = f.middle(i);
+				most = Math.max(most, Math.hypot(m[0] - heart[0], m[1] - heart[1]));
+			}
+		}
+		int[] by = it.trapanimafia.provincia.fuoco.DopoIncendio.strada((int) heart[0], (int) heart[1], (int) most);
+		return new it.trapanimafia.provincia.fuoco.Catasto.Area(1, f.comune, "", (int) heart[0], (int) heart[1], (int) most, by[0], by[1], by[2], f.ox, f.oz, day, 15, f.ettari(), 4, true);
+	}
+
+	/** The cells of a fire, for tools/preview_strada.py. */
+	private static String celle(it.trapanimafia.provincia.fuoco.Incendio fire) {
+		com.google.gson.JsonObject o = new com.google.gson.JsonObject();
+		o.addProperty("x0", fire.x0);
+		o.addProperty("z0", fire.z0);
+		o.addProperty("wx", fire.wx());
+		o.addProperty("wz", fire.wz());
+		com.google.gson.JsonArray cells = new com.google.gson.JsonArray();
+		for (byte b : fire.state) {
+			cells.add(b);
+		}
+		o.add("cells", cells);
+		return o.toString();
+	}
+
 	@Test
 	void buildsTheStreets() throws Exception {
 		it.trapanimafia.provincia.Allagamenti.attesa = true;
@@ -653,6 +710,35 @@ class CityPreviewTest {
 		for (String place : (asked == null || asked.isBlank() ? PLACES : asked).split(";")) {
 			String[] named = place.split(":"), at = named[1].split(",");
 			it.trapanimafia.provincia.fuoco.Incendio fire = null;
+			boolean great = named[1].startsWith("grande"); // "name:grande,wood,steps,half the side,posto|fronte|dopo": a great fire seen from its command post, from its first front, or some days later from the road
+			if (great) {
+				var wood = it.trapanimafia.provincia.fuoco.Bosco.di(at[1]);
+				long day = Long.parseLong(hour.split(":")[0]);
+				double[] wind = it.trapanimafia.provincia.fuoco.Rischio.vento(day);
+				var camp = it.trapanimafia.provincia.fuoco.GrandeIncendio.campo(CityRepository.at(wood.x(), wood.z()), wood, 3, wind[0], wind[1], 7);
+				int half = Integer.parseInt(at[3]);
+				int[] from = camp.inneschi().getFirst();
+				fire = it.trapanimafia.provincia.fuoco.Terreno.prepara(1, wood.comune(), from[0], from[1], day, 50, it.trapanimafia.provincia.fuoco.GrandeIncendio.FORTE);
+				fire.accendi(fire.cell(from[0], from[1]));
+				for (int k = 0; k < Integer.parseInt(at[2]) && !fire.finito(); k++) {
+					fire.passo(false);
+				}
+				double[] mid = at[4].equals("posto") ? new double[] {camp.x(), camp.z()} : fire.testa();
+				if (at[4].equals("dopo") || at[4].equals("paletti") || at[4].equals("indagine")) {
+					while (!fire.finito()) {
+						fire.passo(false);
+					}
+					burnt = area(fire, day);
+					int[] stake = it.trapanimafia.provincia.fuoco.DopoIncendio.paletti(burnt).get(5);
+					mid = at[4].equals("paletti") ? new double[] {stake[0], stake[1]} : at[4].equals("indagine") ? new double[] {burnt.ox(), burnt.oz()} : new double[] {burnt.px(), burnt.pz()};
+				}
+				System.out.printf("bosco %s: posto %d,%d verso %d, mezzi %s, vedetta %d,%d, testa %.0f,%.0f%n", wood.id(), camp.x(), camp.z(), camp.way(), camp.mezzi().stream().map(java.util.Arrays::toString).toList(), camp.vedetta()[0], camp.vedetta()[1], fire.testa()[0], fire.testa()[1]);
+				if (burnt != null) {
+					System.out.println("bosco dopo: cartello " + burnt.px() + "," + burnt.pz() + " verso " + burnt.way() + " inizio " + burnt.ox() + "," + burnt.oz() + " raggio " + burnt.raggio() + " paletti " + it.trapanimafia.provincia.fuoco.DopoIncendio.paletti(burnt).stream().map(java.util.Arrays::toString).toList());
+				}
+				at = new String[] {String.valueOf((int) mid[0] - half), String.valueOf((int) mid[1] - half), String.valueOf((int) mid[0] + half), String.valueOf((int) mid[1] + half)};
+				Files.writeString(dir.resolve(named[0] + "-fuoco.json"), celle(fire));
+			}
 			if (named[1].startsWith("fuoco")) { // "name:fuoco,town,seed,steps,half the side": a fire of the country after so many steps, on the day of TRAPANI_ORA
 				int seed = Integer.parseInt(at[2]), half = Integer.parseInt(at[4]);
 				long day = Long.parseLong(hour.split(":")[0]);
@@ -664,17 +750,7 @@ class CityPreviewTest {
 				}
 				double[] head = fire.testa();
 				at = new String[] {String.valueOf((int) head[0] - half), String.valueOf((int) head[1] - half), String.valueOf((int) head[0] + half), String.valueOf((int) head[1] + half)};
-				com.google.gson.JsonObject o = new com.google.gson.JsonObject();
-				o.addProperty("x0", fire.x0);
-				o.addProperty("z0", fire.z0);
-				o.addProperty("wx", fire.wx());
-				o.addProperty("wz", fire.wz());
-				com.google.gson.JsonArray cells = new com.google.gson.JsonArray();
-				for (byte b : fire.state) {
-					cells.add(b);
-				}
-				o.add("cells", cells);
-				Files.writeString(dir.resolve(named[0] + "-fuoco.json"), o.toString());
+				Files.writeString(dir.resolve(named[0] + "-fuoco.json"), celle(fire));
 				System.out.printf("fuoco %s: comincia a %d,%d, testa a %.0f,%.0f, vento %.2f,%.2f, accese %d, bruciate %d%n", named[0], where[0], where[1], head[0], head[1], fire.wx(), fire.wz(), fire.accese(), fire.bruciate());
 			}
 			int x0 = Integer.parseInt(at[0]), z0 = Integer.parseInt(at[1]), x1 = Integer.parseInt(at[2]), z1 = Integer.parseInt(at[3]);

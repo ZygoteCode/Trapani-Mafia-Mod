@@ -112,6 +112,8 @@ public final class Racconto<T> {
 			case "acqua_invaso" -> in.say(key, d.get(0));
 			case "incendio" -> in.say(key, town, d.get(0));
 			case "incendio_spento" -> in.say(key, town, d.get(0).replace('.', ','));
+			case "grande_incendio", "rimboschimento" -> in.say(key, town, d.get(0));
+			case "grande_incendio_spento" -> in.say(key, town, d.get(0), d.get(1), d.get(2));
 			case "nascita", "medico_arriva" -> in.say(key + (d.getLast().equals("1") ? "_f" : ""), town, d.getFirst());
 			case "famiglia_parte", "famiglia_torna" -> in.say(key, town, d.get(0), in.say("trapani_mafia.demografia.meta." + d.get(1)));
 			case "negozio_chiude", "negozio_apre" -> in.say(key, town, in.say("trapani_mafia.demografia.bottega." + d.get(0)));

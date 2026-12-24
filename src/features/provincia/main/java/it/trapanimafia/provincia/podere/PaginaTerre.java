@@ -77,9 +77,17 @@ public final class PaginaTerre {
 
 	/** @param o the farm, or null when it is free; {@code deal} what one is after, or null; {@code notary} where one signs */
 	static Pagina scheda(Particella p, Podere o, Affare deal, boolean mine, boolean full, boolean farmer, int[] notary, long day, double hour) {
+		return scheda(p, o, deal, mine, full, farmer, notary, day, hour, null);
+	}
+
+	/** @param burnt the fire that has been over it, as the register of the comune has it, or null */
+	static Pagina scheda(Particella p, Podere o, Affare deal, boolean mine, boolean full, boolean farmer, int[] notary, long day, double hour, it.trapanimafia.provincia.fuoco.Catasto.Area burnt) {
 		Pagina.Penna w = new Pagina.Penna();
 		w.titolo(nome(p));
 		w.piccolo(t("dati", p.foglio(), p.mappale(), p.strada()));
+		if (burnt != null) { // whoever sells it must say so, or the deed is void
+			w.avviso(t("bruciata", burnt.restano(it.trapanimafia.provincia.fuoco.Catasto.USO, day), Math.max(1, burnt.restano(it.trapanimafia.provincia.fuoco.Catasto.COSTRUIRE, day))));
+		}
 		if (mine) {
 			gestione(w, p, o, day, hour);
 		} else if (o != null) {

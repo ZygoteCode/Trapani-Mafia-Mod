@@ -372,7 +372,7 @@ class Scene:
 
     # what takes the colour of the ashes: as Bruciato has it in the game
     BURNS = ("grass_block", "short_grass", "short_dry_grass", "tall_dry_grass", "poppy", "dandelion", "oxeye_daisy", "allium", "coarse_dirt", "fern", "bush", "tall_grass", "large_fern", "_leaves", "leaf_litter", "lentisco", "timo", "euforbia", "agave", "ficodindia", "grano", "sulla", "canna", "terra_rossa", "terra_bruna", "palma_nana",
-             "foglie_olivo", "foglie_pino", "foglie_agrumi", "foglie_oleandro")
+             "podzol", "spruce_log", "tronco_sottile", "foglie_ficus", "foglie_olivo", "foglie_pino", "foglie_agrumi", "foglie_oleandro")
 
     def burnt(self, x, z, state):
         """The colour of the ashes for a block a fire has gone over, or None."""
