@@ -42,11 +42,30 @@ public enum Caso {
 	CHIUSA(Dove.STRADA, true, List.of(VehicleType.FURGONE_VVF), new Passo("valigetta_vvf", 28, Gesto.REGGE)),
 	/** A flat on fire, two or three floors up: the bottles of air, the hose, then the fan, the blankets for who is in the street ({@link InCasa}). */
 	APPARTAMENTO(Dove.PORTA, true, List.of(VehicleType.AUTOSCALA, VehicleType.AUTOPOMPA, VehicleType.AUTOBOTTEPOMPA), new Passo("autorespiratori_vvf", 14, Gesto.REGGE), new Passo("manichetta_stesa", 60, Gesto.TIRA_CORDA),
-			new Passo("ventilatore_vvf", 20, Gesto.INDICA), new Passo("cassa_coperte", 12, Gesto.PORGE));
+			new Passo("ventilatore_vvf", 20, Gesto.INDICA), new Passo("cassa_coperte", 12, Gesto.PORGE)),
+	/** A dog at the bottom of a dry well: the tape, the tripod and the rope, the basket. */
+	POZZO(Dove.CAMPO, true, List.of(VehicleType.AUTOPOMPA), new Passo("nastro_vvf", 8, Gesto.INDICA), new Passo("pozzo_treppiede", 34, Gesto.TIRA_CORDA), new Passo("cesta_animali", 8, Gesto.PORGE)),
+	/** A horse in the mud up to its belly: nobody shouts, the slings, the crane, then the water. */
+	CAVALLO(Dove.CAMPO, false, List.of(VehicleType.AUTOGRU, VehicleType.AUTOPOMPA), new Passo("nastro_vvf", 8, Gesto.INDICA), new Passo("brache_gru", 34, Gesto.REGGE), new Passo("manichetta_stesa", 14, Gesto.TIRA_CORDA)),
+	/** A hedgehog in the net of a garden. */
+	RICCIO(Dove.CAMPO, false, List.of(VehicleType.FURGONE_VVF), new Passo("rete_orto", 26, Gesto.REGGE), new Passo("cesta_animali", 8, Gesto.PORGE)),
+	/** A grass snake at the door of a garage: it does no harm, but nobody comes out. */
+	BISCIA(Dove.PORTA, false, List.of(VehicleType.FURGONE_VVF), new Passo("cesta_animali", 32, Gesto.REGGE)),
+	/** A gull on the quay with a fishing line round its leg. */
+	GABBIANO(Dove.MOLO, false, List.of(VehicleType.FURGONE_VVF), new Passo("cesta_animali", 30, Gesto.REGGE)),
+	/** A swarm of bees on a branch over the pavement: they go into a hive, and to a beekeeper. */
+	SCIAME(Dove.ALBERO, false, List.of(VehicleType.FURGONE_VVF), new Passo("arnia", 42, Gesto.REGGE));
 
 	/** By what one looks for a place for it. */
 	public enum Dove {
-		ALBERO, STRADA, PORTA
+		ALBERO, STRADA, PORTA,
+		/** Open ground by a road; the kerb of a street by the sea. */
+		CAMPO, MOLO;
+
+		/** Whether the thing is by the kerb, in the street. */
+		public boolean bordo() {
+			return this == STRADA || this == MOLO;
+		}
 	}
 
 	/** One thing after the other: the piece one helps with, the seconds of the crew alone, what their hands do. */
@@ -80,6 +99,15 @@ public enum Caso {
 	/** How many of the crew are about: three get off the first truck, two each of the others. */
 	int squadra() {
 		return Math.min(5, 1 + 2 * mezzi.size());
+	}
+
+	/** Whether it is about an animal; whether one must go slowly, for who runs frightens it. */
+	public boolean animale() {
+		return this == GATTO || this == POZZO || this == CAVALLO || this == RICCIO || this == BISCIA || this == GABBIANO || this == SCIAME;
+	}
+
+	public boolean piano() {
+		return animale() && this != POZZO;
 	}
 
 	/** Whether something burns, and there must be water. */

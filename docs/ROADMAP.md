@@ -637,8 +637,8 @@ La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala ope
 ✅ Le cause come reperti e l'indagine, senza istruzioni: cinque cartellini, tre ipotesi [VF-17] (per gli incendi di campagna e di bosco).
 
 **Soccorso**
-✅ Quattordici interventi: gatto sull'albero, ramo caduto, fumo da una cucina, auto che fuma, porta bloccata, cantina allagata; incidente con le lamiere, odore di gas, cornicione pericolante, albero sulla strada, cassonetto in fiamme, ascensore fermo, bambino chiuso in auto, appartamento in fiamme. Si dà una mano con il pezzo giusto, e chi sbaglia momento legge perché no [VF-18 in parte, VF-23, VF-24, VF-25, VF-26, VF-27 in parte, NC3-346].
-⏳ Gli altri animali: cani, cavalli, serpenti e uccelli, il veterinario e le adozioni [VF-18, VF-19].
+✅ Venti interventi, sei dei quali con altri animali: gatto sull'albero, ramo caduto, fumo da una cucina, auto che fuma, porta bloccata, cantina allagata; incidente con le lamiere, odore di gas, cornicione pericolante, albero sulla strada, cassonetto in fiamme, ascensore fermo, bambino chiuso in auto, appartamento in fiamme. Si dà una mano con il pezzo giusto, e chi sbaglia momento legge perché no [VF-18 in parte, VF-23, VF-24, VF-25, VF-26, VF-27 in parte, NC3-346].
+✅ Gli altri animali: il cane nel pozzo, il cavallo nel fango, il riccio nella rete, la biscia, il gabbiano con la lenza, lo sciame; il veterinario, il rifugio, le adozioni [VF-18, VF-19] (24 dicembre 2026).
 ⏳ Persone scomparse, mare e porto, aeroporto di Birgi, Pantelleria [VF-28, VF-29, VF-30, VF-31].
 
 **Territorio, prevenzione e persone**

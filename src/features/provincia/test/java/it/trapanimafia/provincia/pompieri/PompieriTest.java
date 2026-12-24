@@ -425,6 +425,9 @@ class PompieriTest {
 			CityRepository.Loaded data = CityRepository.over(at[0] - 100, at[1] - 100, at[0] + 100, at[1] + 100);
 			Sedi.Sede s = Sedi.vicina(at[0], at[1]);
 			for (Caso c : Caso.values()) {
+				if (c.dove == Caso.Dove.CAMPO || c.dove == Caso.Dove.MOLO) {
+					continue; // not in the middle of a town: theAnimalsHaveTheirPlaces
+				}
 				int here = 0;
 				for (int n = 0; n < 3; n++) {
 					asked++;
@@ -473,7 +476,84 @@ class PompieriTest {
 		}
 		System.out.println("  posti " + found + " su " + asked + "; nessuno:" + said);
 		assertTrue(found > asked * 0.75, found + " of " + asked);
-		assertTrue(few <= 9, "" + said); // no lifts in Erice, no high houses in Gibellina
+		assertTrue(few <= 11, "" + said); // no lifts in Erice, no high houses in Gibellina
+	}
+
+	/** The well, the horse and the hedgehog are at the edges of the towns, the gull by the sea: there is room for each, for the crew, and a way for the trucks. */
+	@Test
+	void theAnimalsHaveTheirPlaces() {
+		Map<Caso, Integer> found = new EnumMap<>(Caso.class), towns = new EnumMap<>(Caso.class);
+		for (String town : new String[] {"trapani", "marsala", "salemi", "partanna", "castellammare_del_golfo", "valderice", "mazara_del_vallo", "favignana"}) {
+			int[] mid = town.equals("favignana") ? new int[] {-16630, 9328} : Piazze.centro(town);
+			Sedi.Sede s = Sedi.vicina(mid[0], mid[1]);
+			for (Caso c : Caso.values()) {
+				if (c.dove != Caso.Dove.CAMPO && c.dove != Caso.Dove.MOLO) {
+					continue;
+				}
+				int here = 0;
+				for (int k = 0; k < 14; k++) {
+					double a = k * 0.9, far = c.dove == Caso.Dove.MOLO ? 60 + k * 45 : 260 + k * 70;
+					int x = (int) (mid[0] + Math.cos(a) * far), z = (int) (mid[1] + Math.sin(a) * far);
+					CityRepository.Loaded data = CityRepository.over(x - 100, z - 100, x + 100, z + 100);
+					Posto p = data == null ? null : Posto.cerca(data, c, x, z, new int[] {s.x(), s.z()}, k * 31L);
+					if (p == null) {
+						continue;
+					}
+					here++;
+					String who = town + " " + c + " " + p.x() + "," + p.z();
+					if (System.getenv("TRAPANI_CASA") != null) {
+						System.out.println("ANIMALE vvf/" + c.id() + "/" + x + "/" + z + "/" + k * 31 + " a " + p.x() + "," + p.z());
+					}
+					for (int m = 0; m < c.squadra(); m++) {
+						int[] man = Scena.squadra(p, m);
+						assertTrue(Posto.libero(data, man[0], man[1]), who);
+					}
+					List<Scena.Cosa> things = Scena.tutte(p);
+					for (int n = 0; n < c.passi.size(); n++) {
+						int step = n;
+						double part = c.passi.subList(0, n).stream().mapToInt(Caso.Passo::secondi).sum() / (double) c.secondi;
+						assertTrue(things.stream().anyMatch(o -> o.pezzo().equals(c.passi.get(step).pezzo()) && o.ci(true, false, step, part)), who + " " + step);
+					}
+					double[] stop = Convoglio.sosta(p, 0);
+					assertTrue(Math.hypot(stop[0] - p.x(), stop[1] - p.z()) < 34, who + " stops at " + Math.hypot(stop[0] - p.x(), stop[1] - p.z()));
+				}
+				found.merge(c, here, Integer::sum);
+				towns.merge(c, here > 0 ? 1 : 0, Integer::sum);
+			}
+		}
+		System.out.println("  animali: posti " + found + ", in quanti paesi su 8 " + towns);
+		towns.forEach((c, n) -> assertTrue(n >= (c == Caso.GABBIANO || c == Caso.CAVALLO ? 4 : 6), c + " in " + n));
+	}
+
+	/** Whoever has been saved has a place: the vet, the shelter, a home, or where it lives. */
+	@Test
+	void whereTheAnimalsGo() throws IOException {
+		var words = com.google.gson.JsonParser.parseString(Files.readString(Path.of("src/features/provincia/main/lang/it_it.json"))).getAsJsonObject();
+		List<Ospiti.Ospite> all = List.of();
+		Caso[] kinds = java.util.Arrays.stream(Caso.values()).filter(c -> c.animale() && c != Caso.SCIAME).toArray(Caso[]::new);
+		for (int k = 1; k <= 40; k++) {
+			Caso c = kinds[k % kinds.length];
+			all = Ospiti.aggiungi(all, new Ospiti.Ospite(k, c.id(), 0, String.valueOf(Ospiti.nome(k)), "salemi", 10 + k, k % 3 == 0 ? "Alex" : "", k % 11 == 0 ? "io" : "", k % 11 == 0 ? "Io" : ""));
+			assertTrue(all.size() <= Ospiti.TANTI);
+		}
+		assertEquals(3, all.stream().filter(o -> o.padrone().equals("io")).count(), "who has a home is never forgotten");
+		for (Ospiti.Ospite o : all) {
+			for (long day = o.giorno(); day < o.giorno() + 3; day++) {
+				String where = o.dove(day);
+				assertTrue(where.equals("casa") || words.has(Pompieri.K + "ospiti.dove." + where), where);
+				assertTrue(!o.cercaCasa() || !o.padrone().isEmpty() || where.equals(day == o.giorno() ? "veterinario" : "rifugio"));
+			}
+			assertTrue(words.has(Pompieri.K + (o.cercaCasa() ? "ospiti.nome." + o.nome() : "ospiti.specie." + o.specie())), o.toString());
+		}
+		for (int k = 0; k < Ospiti.NOMI; k++) {
+			assertTrue(words.has(Pompieri.K + "ospiti.nome." + k));
+		}
+		for (Caso c : Caso.values()) {
+			assertTrue(!c.piano() || c == Caso.GATTO || words.has(Pompieri.K + "scappa." + c.id()), c.id());
+		}
+		List<Ospiti.Ospite> some = List.of(new Ospiti.Ospite(5, "pozzo", 0, "2", "salemi", 41, "Alex", "", ""), new Ospiti.Ospite(4, "gatto", 1, "0", "trapani", 40, "", "", ""), new Ospiti.Ospite(3, "cavallo", 0, "3", "partanna", 38, "Alex", "", ""),
+				new Ospiti.Ospite(2, "gatto", 2, "6", "marsala", 30, "", "io", "Alex"), new Ospiti.Ospite(1, "gabbiano", 0, "7", "trapani", 28, "", "", ""));
+		it.trapanimafia.realestate.compra.PagineScritte.scrive("vvf_ospiti", Map.of("con", PaginaOspiti.di(some, 41, "io", true), "senza", PaginaOspiti.di(some, 41, "altri", false)));
 	}
 
 	@Test

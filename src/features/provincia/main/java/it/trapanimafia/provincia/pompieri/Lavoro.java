@@ -6,7 +6,7 @@ import java.util.UUID;
 
 /**
  * The work of a crew, and the hand somebody gives them (phase 26 [VF-18], [NC3-346]): one step after the other, it goes on by itself; each time one helps with the thing the step asks for it goes on faster, up to a point, and who does it
- * at the wrong moment, or with the wrong thing, is told why not. With the cat the rule is another: slowly, for who runs sends it up again. Pure.
+ * at the wrong moment, or with the wrong thing, is told why not. With the animals the rule is another: slowly, for who runs frightens them, and the cat goes up again. Pure.
  */
 final class Lavoro {
 	enum Esito {
@@ -80,7 +80,7 @@ final class Lavoro {
 		if (finito()) {
 			return Esito.FINITO;
 		}
-		if (caso == Caso.GATTO && running) {
+		if (caso.piano() && running) {
 			corre();
 			return Esito.SCAPPA;
 		}
@@ -99,9 +99,9 @@ final class Lavoro {
 		return Esito.BENE;
 	}
 
-	/** Somebody runs under the tree. */
+	/** Somebody runs, under the tree or near the horse. */
 	void corre() {
-		if (caso == Caso.GATTO && !finito()) {
+		if (caso.piano() && !finito()) {
 			fatto = Math.max(0, fatto - PERDE);
 		}
 	}

@@ -27,8 +27,19 @@ Codice in `src/features/provincia/main/java/it/trapanimafia/provincia/pompieri`.
 | `ascensore` | persone ferme fra due piani (case di almeno tredici blocchi) | furgone | cassetta degli attrezzi |
 | `chiusa` | un bambino chiuso in auto con le chiavi | furgone | cassetta degli attrezzi |
 | `appartamento` | un appartamento che brucia, dal primo al terzo piano | autoscala, autopompa, autobotte | autorespiratori, manichetta, ventilatore, coperte |
+| `pozzo` | un cane in fondo a un pozzo asciutto, in campagna | autopompa | nastro, treppiede, cesta |
+| `cavallo` | un cavallo nel fango fino alla pancia | autogrù, autopompa | nastro, brache, manichetta |
+| `riccio` | un riccio nella rete di un orto | furgone | rete, cesta |
+| `biscia` | una biscia davanti a una porta | furgone | cesta |
+| `gabbiano` | un gabbiano con la lenza alla zampa, solo nei comuni di mare | furgone | cesta |
+| `sciame` | uno sciame d'api su un ramo | furgone | arnia |
 
 Nessuno muore, nessun blocco viene distrutto, gli animali non muoiono, e niente spiega come nasce un incendio.
+
+## Gli animali (`Bestie`, `Ospiti`)
+Pozzo, cavallo e riccio stanno solo su terra o erba ai margini dei paesi (`Posto.terra`), il gabbiano sul bordo di una strada accanto al mare. L'animale fa quello che succede: il cane sale con la corda, il cavallo si alza con le brache della gru e poi si scrolla, la biscia entra nella cesta, il gabbiano vola via, le api vanno nell'arnia una dopo l'altra. Con tutti, tranne il cane nel pozzo, **chi corre rallenta il lavoro**.
+
+**Dopo** (pulsante «Animali salvati» alla bacheca di ogni sede): un giorno dal veterinario, poi gatto e cane vanno al rifugio e cercano casa; cavallo, riccio, biscia e gabbiano tornano dove vivono. Chi ha una casa, anche in affitto, può adottarne al massimo due pagando visita e microchip (45 €, valore di gioco): l'animale aspetta davanti alla porta. L'elenco tiene gli ultimi ventiquattro, ma chi ha trovato casa non si dimentica mai. Modelli in `tools/gen_soccorsi.py`.
 
 ## L'incendio in appartamento (`Appartamento`, `Fumo`, `InCasa`, `client/FumoClient`, `client/Termocamera`)
 **La casa è quella vera.** `Appartamento.di` prende la pianta dell'edificio dietro un portone (`world/gen/interior`), sceglie un appartamento fra il primo e il terzo piano con almeno tre stanze raggiungibili a piedi, decide quale stanza brucia (di solito la cucina), chi è ancora dentro e da quale finestra sulla strada esce il fumo. Provato in 9 luoghi di Trapani, Marsala, Mazara, Alcamo e Castelvetrano: 19 appartamenti diversi; la persona più lontana è a 22 passi dalla porta. Nei centri di Erice, Salemi e Gibellina non se ne trovano, perché le strade sono strette o le case basse.

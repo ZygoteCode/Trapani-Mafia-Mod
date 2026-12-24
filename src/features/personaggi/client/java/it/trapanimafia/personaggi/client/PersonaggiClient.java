@@ -61,13 +61,15 @@ public final class PersonaggiClient implements ClientModInitializer {
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(PersonaggiFeature.PANARU), basket);
 		ModelLayerRegistry.registerModelLayer(UccelloModel.FENICOTTERO, FaunaModels::fenicottero);
 		ModelLayerRegistry.registerModelLayer(UccelloModel.GABBIANO, FaunaModels::gabbiano);
-		ModelLayerRegistry.registerModelLayer(AnimaleModel.PECORA, GreggeModels::pecora);
-		ModelLayerRegistry.registerModelLayer(AnimaleModel.GATTO, GattoModels::gatto);
-		ModelLayerRegistry.registerModelLayer(AnimaleModel.CANE, GreggeModels::cane);
-		EntityRendererProvider<it.trapanimafia.personaggi.fauna.AnimaleEntity> ewe = c -> new AnimaleRenderer(c, AnimaleModel.Specie.PECORA), dog = c -> new AnimaleRenderer(c, AnimaleModel.Specie.CANE), cat = c -> new AnimaleRenderer(c, AnimaleModel.Specie.GATTO);
-		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(PersonaggiFeature.GATTO), cat);
-		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(PersonaggiFeature.PECORA), ewe);
-		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(PersonaggiFeature.CANE_MANNARA), dog);
+		for (AnimaleModel.Specie kind : AnimaleModel.Specie.values()) {
+			ModelLayerRegistry.registerModelLayer(kind.layer(), kind.shape::get);
+		}
+		java.util.Map.of(PersonaggiFeature.PECORA, AnimaleModel.Specie.PECORA, PersonaggiFeature.CANE_MANNARA, AnimaleModel.Specie.CANE, PersonaggiFeature.GATTO, AnimaleModel.Specie.GATTO, PersonaggiFeature.CAVALLO, AnimaleModel.Specie.CAVALLO,
+				PersonaggiFeature.CANE, AnimaleModel.Specie.CANE_STRADA, PersonaggiFeature.RICCIO, AnimaleModel.Specie.RICCIO, PersonaggiFeature.BISCIA, AnimaleModel.Specie.BISCIA, PersonaggiFeature.GABBIANO_FERITO, AnimaleModel.Specie.GABBIANO)
+				.forEach((type, kind) -> {
+					EntityRendererProvider<it.trapanimafia.personaggi.fauna.AnimaleEntity> drawn = c -> new AnimaleRenderer(c, kind);
+					Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(type), drawn);
+				});
 		EntityRendererProvider<UccelloEntity> flamingo = UccelloRenderer::fenicottero, gull = UccelloRenderer::gabbiano;
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(PersonaggiFeature.FENICOTTERO), flamingo);
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(PersonaggiFeature.GABBIANO), gull);

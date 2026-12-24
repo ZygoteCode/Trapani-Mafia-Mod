@@ -18,6 +18,7 @@ final class TurnoRicerca {
 	static Posto cerca(Sedi.Sede s, long day, long seed) {
 		SplittableRandom rng = new SplittableRandom(seed);
 		double[] weights = Uscite.pesi(Tempo.di(day), 30_000);
+		weights[Caso.GABBIANO.ordinal()] *= it.trapanimafia.core.provincia.Comuni.of(s.comune()).costa() ? 1 : 0;
 		for (Caso c : Caso.values()) { // the ladder and the crane have their own drivers; to a flat on fire the ladder comes by itself, behind the pumper
 			weights[c.ordinal()] *= c == Caso.APPARTAMENTO ? 1.6 : Opera.braccio(c.mezzi.getFirst()) == null ? 1 : 0;
 		}

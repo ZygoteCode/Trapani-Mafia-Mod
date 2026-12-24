@@ -33,7 +33,7 @@ import java.util.SplittableRandom;
 public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, double corsia, int alto, int cima, List<double[]> arrivo, List<double[]> partenza, String via, Appartamento casa) {
 	/** The narrowest street the pumper goes into, in decimetres; how near and how far from who looks; how far a street may be from the thing. */
 	static final int STRETTA = 42;
-	static final double VICINO = 20, LONTANO = 88, STRADA = 13;
+	static final double VICINO = 20, LONTANO = 88, STRADA = 13, CAMPO = 21;
 	/** How far away the pumper comes from, how far it goes. */
 	private static final double GIRO = 190, VIA = 130;
 
@@ -58,8 +58,10 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 			case ALBERO -> alberi(data, x, z);
 			case PORTA -> porte(data, x, z, caso == Caso.ASCENSORE ? 13 : caso == Caso.CORNICIONE || caso == Caso.APPARTAMENTO ? 7 : 0);
 			case STRADA -> bordi(data, x, z, rng);
+			case MOLO -> bordi(data, x, z, rng).stream().filter(t -> mare(data, t[0], t[1])).collect(java.util.stream.Collectors.toCollection(ArrayList::new));
+			case CAMPO -> campi(data, x, z, 1, rng);
 		};
-		for (int k = 0; k < (caso == Caso.APPARTAMENTO ? 40 : 14) && !some.isEmpty(); k++) {
+		for (int k = 0; k < (caso == Caso.APPARTAMENTO ? 40 : caso.dove == Caso.Dove.CAMPO ? 30 : 14) && !some.isEmpty(); k++) {
 			int[] t = some.remove(rng.nextInt(some.size()));
 			Posto p = presso(data, caso, t[0], t[1], t[2], from, rng);
 			if (p != null) {
@@ -142,6 +144,48 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 		return out;
 	}
 
+	/** Whether the sea is within a hundred steps. */
+	private static boolean mare(CityRepository.Loaded data, int x, int z) {
+		for (int far = 24; far <= 104; far += 20) {
+			for (int k = 0; k < 12; k++) {
+				int px = (int) (x + Math.cos(k * Math.PI / 6) * far), pz = (int) (z + Math.sin(k * Math.PI / 6) * far);
+				if (data.data().inRegion(px, pz) && !data.data().landMask().isLand(px, pz)) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	/** Whether the ground is earth or grass: a field, a meadow, a garden, or the open country round a town. */
+	static boolean terra(CityRepository.Loaded data, int x, int z) {
+		it.trapanimafia.world.city.CityEnums.AreaKind kind = null;
+		for (int a : data.index().areas(x, z, x, z)) {
+			var area = data.data().areas().get(a);
+			if (area.shape().containsBlock(x, z) && (kind == null || area.kind().ordinal() > kind.ordinal())) {
+				kind = area.kind();
+			}
+		}
+		return kind == null ? !data.data().city() && !it.trapanimafia.world.gen.Abitato.of(data.data()).town(x, z) : switch (kind) {
+			case FARMLAND, MEADOW, GRASS, SCRUB, PARK, GARDEN -> true;
+			default -> kind.grove();
+		};
+	}
+
+	/** Level open ground, not a street, near enough to one: {@code wide} steps free all round. */
+	private static List<int[]> campi(CityRepository.Loaded data, double x, double z, int wide, SplittableRandom rng) {
+		List<int[]> out = new ArrayList<>();
+		for (int k = 0; k < 260 && out.size() < 30; k++) {
+			double a = rng.nextDouble() * Math.PI * 2, far = VICINO + 4 + rng.nextDouble() * (LONTANO - VICINO - 6);
+			int px = (int) (x + Math.cos(a) * far), pz = (int) (z + Math.sin(a) * far);
+			StreetHit hit = via(data, px, pz, CAMPO);
+			if (hit != null && terra(data, px, pz) && hit.distance() > hit.road().widthDm() / 20.0 + 3 + wide && it.trapanimafia.world.live.OpenGround.level(data.data(), data.index(), px - wide, pz - wide, px + wide + 1, pz + wide + 1, it.trapanimafia.world.live.OpenGround.Where.ANYWHERE) != Integer.MIN_VALUE) {
+				out.add(new int[] {px, pz, 0, 0});
+			}
+		}
+		return out;
+	}
+
 	/** One of the four ways, the nearest to a direction. */
 	static int[] quattro(double dx, double dz) {
 		return Math.abs(dx) > Math.abs(dz) ? new int[] {dx > 0 ? 1 : -1, 0} : new int[] {0, dz > 0 ? 1 : -1};
@@ -159,7 +203,7 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 			ox = out[0];
 			oz = out[1];
 		}
-		StreetHit hit = via(data, ox + 0.5, oz + 0.5, STRADA);
+		StreetHit hit = via(data, ox + 0.5, oz + 0.5, caso.dove == Caso.Dove.CAMPO ? CAMPO : STRADA);
 		if (hit == null) {
 			return null;
 		}
@@ -168,17 +212,17 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 			return null;
 		}
 		double[] park = RoadWalk.park(road, ox, oz);
-		if (park == null || Math.abs(CityTerrain.streetY((int) Math.floor(park[0]), (int) Math.floor(park[1])) - CityTerrain.streetY(ox, oz)) > 1) {
+		if (park == null || Math.abs(CityTerrain.streetY((int) Math.floor(park[0]), (int) Math.floor(park[1])) - CityTerrain.streetY(ox, oz)) > (caso.dove == Caso.Dove.CAMPO ? 3 : 1)) {
 			return null;
 		}
 		if (caso.dove != Caso.Dove.PORTA) {
 			// from the tree out to the street; from the kerb back to the pavement
 			double sx = -park[4], sz = park[3];
-			int[] w = caso.dove == Caso.Dove.ALBERO ? quattro(park[0] - x, park[1] - z) : quattro(sx, sz);
+			int[] w = caso.dove.bordo() ? quattro(sx, sz) : quattro(park[0] - x, park[1] - z);
 			wx = w[0];
 			wz = w[1];
 		}
-		if (caso == Caso.GATTO && (!libero(data, x + wx, z + wz) || !libero(data, x + 2 * wx, z + 2 * wz))) {
+		if ((caso == Caso.GATTO || caso == Caso.SCIAME) && (!libero(data, x + wx, z + wz) || !libero(data, x + 2 * wx, z + 2 * wz))) {
 			return null;
 		}
 		// it stops a little before the thing, so that who works has room; before a door it stops beside it

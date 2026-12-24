@@ -97,6 +97,8 @@ public final class Pompieri implements DialogueOptions.Provider {
 		AnimaleEntity gatto;
 		/** The flat that burns, null for the other calls. */
 		InCasa casa;
+		/** The middle of the thing the animal is in: {x, z}. */
+		double[] centro;
 		/** The water of the trucks, in litres; whether the hose of a hydrant is on, whether it has been asked for. */
 		double acqua = Idranti.AUTOPOMPA;
 		boolean idrante, chiesto;
@@ -158,6 +160,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 		TurnoVolontario.register();
 		SalaOperativa.register();
 		InCasa.register();
+		Ospiti.register();
 		DialogueOptions.register(new Pompieri());
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
@@ -217,6 +220,10 @@ public final class Pompieri implements DialogueOptions.Provider {
 			@Override
 			public void tasto(ServerPlayer p, String about, String action) {
 				Sedi.Sede s = Sedi.di(about);
+				if (action.equals("ospiti")) {
+					Pagine.apri(p, "vvf_ospiti:" + about);
+					return;
+				}
 				if (s != null && p.level() instanceof ServerLevel city && city.dimension() == TrapaniWorld.LEVEL && Math.hypot(p.getX() - s.bx(), p.getZ() - s.bz()) < 12) {
 					TurnoVolontario.tasto(p, city, s, action);
 				}
@@ -301,6 +308,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 		for (Chiamata c : List.copyOf(ATTIVE)) {
 			guida(city, c, now);
 			gatto(city, c, now);
+			Bestie.tick(city, c, now);
 			if (now % 20 == Math.floorMod(c.id * 7, 20)) {
 				secondo(city, c, now);
 			}
@@ -368,7 +376,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 		if (p == null || city.getChunkSource().getChunkNow(p.x() >> 4, p.z() >> 4) == null) {
 			return null;
 		}
-		if (p.caso() == Caso.GATTO) {
+		if (p.caso() == Caso.GATTO || p.caso() == Caso.SCIAME) {
 			int up = Scena.ramo(city, p);
 			return up < 0 ? null : p.alto(up);
 		}
@@ -399,6 +407,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 		c.lavoro = new Lavoro(here.caso());
 		c.mezzi = new Convoglio(here, c.sede);
 		c.casa = InCasa.di(here);
+		c.centro = null;
 		return true;
 	}
 
@@ -468,11 +477,11 @@ public final class Pompieri implements DialogueOptions.Provider {
 				if (now - c.da > 100 && acqua(city, c) && (c.casa != null ? !c.casa.piano(now) : c.guidatore == null || now / 20 % 2 == 0)) {
 					c.lavoro.secondo();
 				}
-				if (c.lavoro.caso == Caso.GATTO) {
+				if (c.lavoro.caso.piano()) {
 					for (ServerPlayer q : city.players()) {
 						if (q.isSprinting() && c.far(q) < 7 && !c.lavoro.finito()) {
 							c.lavoro.corre();
-							q.sendOverlayMessage(Component.translatable(K + "gatto_scappa").withStyle(ChatFormatting.YELLOW));
+							q.sendOverlayMessage(Component.translatable(K + (c.lavoro.caso == Caso.GATTO ? "gatto_scappa" : "scappa." + c.lavoro.caso.id())).withStyle(ChatFormatting.YELLOW));
 						}
 					}
 				}
@@ -595,7 +604,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 			if (e.distanceToSqr(at[0] + 0.5, e.getY(), at[1] + 0.5) > 1.6) {
 				e.setTarget(at[0], at[1], e.activity(), 0);
 			}
-			CitizenAccessories.part(e, Abito.POMPIERE, c.casa != null && (k == 1 || k == 2) ? Accessorio.ELMO_MASCHERA : Accessorio.ELMO_POMPIERE, null, null, k == 0 ? Gesto.CHIACCHIERA : k == 3 && c.posto.caso().dove == Caso.Dove.STRADA ? Gesto.INDICA : c.lavoro.ora().gesto());
+			CitizenAccessories.part(e, Abito.POMPIERE, c.casa != null && (k == 1 || k == 2) ? Accessorio.ELMO_MASCHERA : Accessorio.ELMO_POMPIERE, null, null, k == 0 ? Gesto.CHIACCHIERA : k == 3 && c.posto.caso().dove.bordo() ? Gesto.INDICA : c.lavoro.ora().gesto());
 			e.getLookControl().setLookAt(c.posto.x() + 0.5, e.getEyeY(), c.posto.z() + 0.5);
 		});
 	}
@@ -662,6 +671,9 @@ public final class Pompieri implements DialogueOptions.Provider {
 		}
 		if (c.casa != null) {
 			c.casa.finito(city);
+		}
+		if (c.posto.caso().animale()) {
+			Ospiti.arriva(city, c, day);
 		}
 		for (ServerPlayer p : city.players()) {
 			boolean helped = c.lavoro.mani.getOrDefault(p.getUUID(), 0) > 0, called = p.getUUID().equals(c.chi);
@@ -753,7 +765,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 			p.sendOverlayMessage(Component.translatable(K + "no.altro", Pieces.block(c.lavoro.ora().pezzo()).getName()).withStyle(ChatFormatting.YELLOW));
 			return e;
 		}
-		String key = e == Esito.BENE ? "mano." + c.posto.caso().chiave(step) : c.stato == Stato.VIA ? "no.finito" : "no." + e.name().toLowerCase(java.util.Locale.ROOT);
+		String key = e == Esito.BENE ? "mano." + c.posto.caso().chiave(step) : c.stato == Stato.VIA ? "no.finito" : e == Esito.SCAPPA && c.posto.caso() != Caso.GATTO ? "scappa." + c.posto.caso().id() : "no." + e.name().toLowerCase(java.util.Locale.ROOT);
 		p.sendOverlayMessage(Component.translatable(K + key).withStyle(e == Esito.BENE ? ChatFormatting.GREEN : ChatFormatting.YELLOW));
 		if (e == Esito.BENE) {
 			p.swing(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);

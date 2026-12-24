@@ -12,27 +12,21 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 
-/** Draws the ewes, the ram, the lambs and the dog of the flocks (phase 20 [PV-38]). */
+/** Draws the animals: the ewes, the ram, the lambs and the dog of the flocks (phase 20 [PV-38]), the cat, those the fire brigade is called for (phase 26 [VF-18]). */
 public final class AnimaleRenderer extends EntityRenderer<AnimaleEntity, AnimaleRenderState> {
-	private static final Identifier[] COATS = new Identifier[4];
-	private static final Identifier[] CATS = new Identifier[4];
-	private static final Identifier DOG = TrapaniIds.id("textures/entity/fauna/cane_mannara.png");
-
-	static {
-		for (int k = 0; k < COATS.length; k++) {
-			CATS[k] = TrapaniIds.id("textures/entity/fauna/gatto_" + k + ".png");
-			COATS[k] = TrapaniIds.id("textures/entity/fauna/pecora_" + k + ".png");
-		}
-	}
-
 	private final AnimaleModel model;
 	private final Specie kind;
+	private final Identifier[] coats;
 
 	AnimaleRenderer(EntityRendererProvider.Context context, Specie kind) {
 		super(context);
 		this.kind = kind;
-		model = new AnimaleModel(context.bakeLayer(kind == Specie.GATTO ? AnimaleModel.GATTO : kind == Specie.CANE ? AnimaleModel.CANE : AnimaleModel.PECORA), kind);
-		shadowRadius = kind == Specie.GATTO ? 0.2f : 0.42f;
+		model = new AnimaleModel(context.bakeLayer(kind.layer()), kind);
+		coats = new Identifier[kind.coats];
+		for (int k = 0; k < coats.length; k++) {
+			coats[k] = TrapaniIds.id("textures/entity/fauna/" + kind.id + (coats.length > 1 ? "_" + k : "") + ".png");
+		}
+		shadowRadius = kind.shadow;
 	}
 
 	@Override
@@ -59,10 +53,10 @@ public final class AnimaleRenderer extends EntityRenderer<AnimaleEntity, Animale
 	public void submit(AnimaleRenderState state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
 		pose.pushPose();
 		pose.rotateDegrees(Axis.YP, 180 - state.yRot);
-		float size = kind == Specie.GATTO ? 0.55f : state.lamb ? 0.58f : state.ram ? 1.08f : 0.94f;
+		float size = kind == Specie.PECORA && state.lamb ? 0.58f : kind == Specie.PECORA && state.ram ? 1.08f : kind.size;
 		pose.scale(-size, -size, size);
 		pose.translate(0, -1.501, 0);
-		collector.submitModel(model, state, pose, kind == Specie.GATTO ? CATS[state.coat] : kind == Specie.CANE ? DOG : COATS[state.coat], state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
+		collector.submitModel(model, state, pose, coats[state.coat % coats.length], state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
 		pose.popPose();
 		super.submit(state, pose, collector, camera);
 	}

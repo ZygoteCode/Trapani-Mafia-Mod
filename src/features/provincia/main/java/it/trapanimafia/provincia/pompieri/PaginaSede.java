@@ -68,6 +68,8 @@ public final class PaginaSede {
 			volontari(w, who, day);
 		}
 		w.riga();
+		w.tasto(Component.translatable(Pompieri.K + "ospiti.tasto"), "vvf:ospiti");
+		w.riga();
 		w.testo(t("zona"));
 		List<Comuni.Profilo> towns = Sedi.zona(s);
 		towns.sort(Comparator.comparingDouble(c -> far(s, c)));
