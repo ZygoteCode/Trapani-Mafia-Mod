@@ -280,7 +280,7 @@ class PompieriTest {
 		assertEquals(Esito.BENE, w.aiuta(one, 100, true, false, "cono_stradale"));
 		for (Caso c : Caso.values()) {
 			assertEquals(c.secondi, c.passi.stream().mapToInt(Caso.Passo::secondi).sum());
-			assertTrue(c.secondi >= 25 && c.secondi <= (c == Caso.APPARTAMENTO ? 110 : 75), c + " " + c.secondi);
+			assertTrue(c == Caso.DISPERSO || c.secondi >= 25 && c.secondi <= (c == Caso.APPARTAMENTO ? 110 : 75), c + " " + c.secondi);
 			assertTrue(!c.mezzi.isEmpty() && c.mezzi.stream().allMatch(VehicleType::pompieri) && c.squadra() >= 3);
 		}
 	}

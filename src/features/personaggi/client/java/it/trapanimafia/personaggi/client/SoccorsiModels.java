@@ -141,6 +141,35 @@ public final class SoccorsiModels {
 		return LayerDefinition.create(mesh, 128, 64);
 	}
 
+	public static LayerDefinition drone() {
+		MeshDefinition mesh = new MeshDefinition();
+		PartDefinition root = mesh.getRoot();
+		PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-4f, -2f, -6f, 8f, 4f, 12f)
+				.texOffs(0, 16).addBox(-3f, -3f, -4f, 6f, 1f, 8f)
+				.texOffs(0, 28).addBox(-9f, -2.6f, -9f, 2f, 3f, 2f)
+				.texOffs(52, 25).addBox(-8.5f, 0.2f, -8.5f, 1f, 1f, 1f)
+				.texOffs(0, 28).addBox(7f, -2.6f, -9f, 2f, 3f, 2f)
+				.texOffs(56, 25).addBox(7.5f, 0.2f, -8.5f, 1f, 1f, 1f)
+				.texOffs(0, 28).addBox(-9f, -2.6f, 7f, 2f, 3f, 2f)
+				.texOffs(60, 25).addBox(-8.5f, 0.2f, 7.5f, 1f, 1f, 1f)
+				.texOffs(0, 28).addBox(7f, -2.6f, 7f, 2f, 3f, 2f)
+				.texOffs(26, 33).addBox(7.5f, 0.2f, 7.5f, 1f, 1f, 1f)
+				.texOffs(40, 0).addBox(-4f, 6f, -5f, 1f, 1f, 10f)
+				.texOffs(8, 28).addBox(-4f, 2f, -3f, 1f, 4f, 1f)
+				.texOffs(8, 28).addBox(-4f, 2f, 3f, 1f, 4f, 1f)
+				.texOffs(40, 0).addBox(3f, 6f, -5f, 1f, 1f, 10f)
+				.texOffs(8, 28).addBox(3f, 2f, -3f, 1f, 4f, 1f)
+				.texOffs(8, 28).addBox(3f, 2f, 3f, 1f, 4f, 1f), PartPose.offset(0f, 17f, 0f));
+		body.addOrReplaceChild("braccio_0", CubeListBuilder.create().texOffs(0, 25).addBox(-12f, -0.4f, -1f, 24f, 1f, 2f), PartPose.offsetAndRotation(0f, 0f, 0f, 0f, -0.7854f, 0f));
+		body.addOrReplaceChild("braccio_1", CubeListBuilder.create().texOffs(0, 25).addBox(-12f, -0.4f, -1f, 24f, 1f, 2f), PartPose.offsetAndRotation(0f, 0f, 0f, 0f, 0.7854f, 0f));
+		body.addOrReplaceChild("rotore_0", CubeListBuilder.create().texOffs(0, 33).addBox(-6f, -0.8f, -0.5f, 12f, 1f, 1f), PartPose.offset(-8f, -2.8f, -8f));
+		body.addOrReplaceChild("rotore_1", CubeListBuilder.create().texOffs(0, 33).addBox(-6f, -0.8f, -0.5f, 12f, 1f, 1f), PartPose.offset(8f, -2.8f, -8f));
+		body.addOrReplaceChild("rotore_2", CubeListBuilder.create().texOffs(0, 33).addBox(-6f, -0.8f, -0.5f, 12f, 1f, 1f), PartPose.offset(-8f, -2.8f, 8f));
+		body.addOrReplaceChild("rotore_3", CubeListBuilder.create().texOffs(0, 33).addBox(-6f, -0.8f, -0.5f, 12f, 1f, 1f), PartPose.offset(8f, -2.8f, 8f));
+		body.addOrReplaceChild("camera", CubeListBuilder.create().texOffs(28, 16).addBox(-1.5f, -0.6f, -1.5f, 3f, 3f, 3f), PartPose.offset(0f, 2f, -4f));
+		return LayerDefinition.create(mesh, 64, 64);
+	}
+
 	public static final AnimationDefinition CAVALLO_RIPOSO = AnimationDefinition.Builder.withLength(6f).looping()
 			.addAnimation("testa", turn(true, key(0f, 0f, 0f, 0f), key(1.6f, 6f, -14f, 0f), key(3.4f, -3f, 12f, 0f), key(6f, 0f, 0f, 0f)))
 			.addAnimation("coda", turn(true, key(0f, 0f, 0f, -8f), key(0.75f, 0f, 0f, 10f), key(1.5f, 0f, 0f, -8f), key(2.25f, 0f, 0f, 10f), key(3f, 0f, 0f, -8f), key(3.75f, 0f, 0f, 10f), key(4.5f, 0f, 0f, -8f), key(5.25f, 0f, 0f, 10f), key(6f, 0f, 0f, -8f)))
@@ -299,4 +328,30 @@ public final class SoccorsiModels {
 			.addAnimation("right_zampa", turn(true, key(0f, 30f, 0f, 0f), key(0.3f, -30f, 0f, 0f), key(0.6f, 30f, 0f, 0f)))
 			.addAnimation("left_zampa", turn(true, key(0f, -30f, 0f, 0f), key(0.3f, 30f, 0f, 0f), key(0.6f, -30f, 0f, 0f)))
 			.addAnimation("body", turn(true, key(0f, 0f, 0f, -4f), key(0.3f, 0f, 0f, 4f), key(0.6f, 0f, 0f, -4f))).build();
+
+	public static final AnimationDefinition DRONE_RIPOSO = AnimationDefinition.Builder.withLength(2f).looping()
+			.addAnimation("rotore_0", turn(true, key(0f, 0f, 0f, 0f), key(0.25f, 0f, -360f, 0f), key(0.5f, 0f, -720f, 0f), key(0.75f, 0f, -1080f, 0f), key(1f, 0f, -1440f, 0f), key(1.25f, 0f, -1800f, 0f), key(1.5f, 0f, -2160f, 0f), key(1.75f, 0f, -2520f, 0f), key(2f, 0f, -2880f, 0f)))
+			.addAnimation("rotore_1", turn(true, key(0f, 0f, 0f, 0f), key(0.25f, 0f, 360f, 0f), key(0.5f, 0f, 720f, 0f), key(0.75f, 0f, 1080f, 0f), key(1f, 0f, 1440f, 0f), key(1.25f, 0f, 1800f, 0f), key(1.5f, 0f, 2160f, 0f), key(1.75f, 0f, 2520f, 0f), key(2f, 0f, 2880f, 0f)))
+			.addAnimation("rotore_2", turn(true, key(0f, 0f, 0f, 0f), key(0.25f, 0f, 360f, 0f), key(0.5f, 0f, 720f, 0f), key(0.75f, 0f, 1080f, 0f), key(1f, 0f, 1440f, 0f), key(1.25f, 0f, 1800f, 0f), key(1.5f, 0f, 2160f, 0f), key(1.75f, 0f, 2520f, 0f), key(2f, 0f, 2880f, 0f)))
+			.addAnimation("rotore_3", turn(true, key(0f, 0f, 0f, 0f), key(0.25f, 0f, -360f, 0f), key(0.5f, 0f, -720f, 0f), key(0.75f, 0f, -1080f, 0f), key(1f, 0f, -1440f, 0f), key(1.25f, 0f, -1800f, 0f), key(1.5f, 0f, -2160f, 0f), key(1.75f, 0f, -2520f, 0f), key(2f, 0f, -2880f, 0f)))
+			.addAnimation("body", shift(new float[] {0f, 0f, -0.6f, 0f}, new float[] {1f, 0f, 0.6f, 0f}, new float[] {2f, 0f, -0.6f, 0f}))
+			.addAnimation("body", turn(true, key(0f, -1f, 0f, -1.5f), key(0.5f, 1f, 0f, 1.5f), key(1f, -1f, 0f, -1.5f), key(1.5f, 1f, 0f, 1.5f), key(2f, -1f, 0f, -1.5f))).build();
+	public static final AnimationDefinition DRONE_GUARDA = AnimationDefinition.Builder.withLength(3f).looping()
+			.addAnimation("rotore_0", turn(true, key(0f, 0f, 0f, 0f), key(0.25f, 0f, -360f, 0f), key(0.5f, 0f, -720f, 0f), key(0.75f, 0f, -1080f, 0f), key(1f, 0f, -1440f, 0f), key(1.25f, 0f, -1800f, 0f), key(1.5f, 0f, -2160f, 0f), key(1.75f, 0f, -2520f, 0f), key(2f, 0f, -2880f, 0f), key(2.25f, 0f, -3240f, 0f), key(2.5f, 0f, -3600f, 0f), key(2.75f, 0f, -3960f, 0f), key(3f, 0f, -4320f, 0f)))
+			.addAnimation("rotore_1", turn(true, key(0f, 0f, 0f, 0f), key(0.25f, 0f, 360f, 0f), key(0.5f, 0f, 720f, 0f), key(0.75f, 0f, 1080f, 0f), key(1f, 0f, 1440f, 0f), key(1.25f, 0f, 1800f, 0f), key(1.5f, 0f, 2160f, 0f), key(1.75f, 0f, 2520f, 0f), key(2f, 0f, 2880f, 0f), key(2.25f, 0f, 3240f, 0f), key(2.5f, 0f, 3600f, 0f), key(2.75f, 0f, 3960f, 0f), key(3f, 0f, 4320f, 0f)))
+			.addAnimation("rotore_2", turn(true, key(0f, 0f, 0f, 0f), key(0.25f, 0f, 360f, 0f), key(0.5f, 0f, 720f, 0f), key(0.75f, 0f, 1080f, 0f), key(1f, 0f, 1440f, 0f), key(1.25f, 0f, 1800f, 0f), key(1.5f, 0f, 2160f, 0f), key(1.75f, 0f, 2520f, 0f), key(2f, 0f, 2880f, 0f), key(2.25f, 0f, 3240f, 0f), key(2.5f, 0f, 3600f, 0f), key(2.75f, 0f, 3960f, 0f), key(3f, 0f, 4320f, 0f)))
+			.addAnimation("rotore_3", turn(true, key(0f, 0f, 0f, 0f), key(0.25f, 0f, -360f, 0f), key(0.5f, 0f, -720f, 0f), key(0.75f, 0f, -1080f, 0f), key(1f, 0f, -1440f, 0f), key(1.25f, 0f, -1800f, 0f), key(1.5f, 0f, -2160f, 0f), key(1.75f, 0f, -2520f, 0f), key(2f, 0f, -2880f, 0f), key(2.25f, 0f, -3240f, 0f), key(2.5f, 0f, -3600f, 0f), key(2.75f, 0f, -3960f, 0f), key(3f, 0f, -4320f, 0f)))
+			.addAnimation("camera", turn(true, key(0f, -50f, 34f, 0f), key(1.5f, -50f, -34f, 0f), key(3f, -50f, 34f, 0f)))
+			.addAnimation("body", shift(new float[] {0f, 0f, -0.5f, 0f}, new float[] {1.5f, 0f, 0.5f, 0f}, new float[] {3f, 0f, -0.5f, 0f})).build();
+	public static final AnimationDefinition DRONE_SEGNALA = AnimationDefinition.Builder.withLength(1f).looping()
+			.addAnimation("rotore_0", turn(true, key(0f, 0f, 0f, 0f), key(0.25f, 0f, -360f, 0f), key(0.5f, 0f, -720f, 0f), key(0.75f, 0f, -1080f, 0f), key(1f, 0f, -1440f, 0f)))
+			.addAnimation("rotore_1", turn(true, key(0f, 0f, 0f, 0f), key(0.25f, 0f, 360f, 0f), key(0.5f, 0f, 720f, 0f), key(0.75f, 0f, 1080f, 0f), key(1f, 0f, 1440f, 0f)))
+			.addAnimation("rotore_2", turn(true, key(0f, 0f, 0f, 0f), key(0.25f, 0f, 360f, 0f), key(0.5f, 0f, 720f, 0f), key(0.75f, 0f, 1080f, 0f), key(1f, 0f, 1440f, 0f)))
+			.addAnimation("rotore_3", turn(true, key(0f, 0f, 0f, 0f), key(0.25f, 0f, -360f, 0f), key(0.5f, 0f, -720f, 0f), key(0.75f, 0f, -1080f, 0f), key(1f, 0f, -1440f, 0f)))
+			.addAnimation("body", turn(true, key(0f, 0f, 14f, 0f), key(0.25f, 0f, -14f, 0f), key(0.5f, 0f, 14f, 0f), key(0.75f, 0f, -14f, 0f), key(1f, 0f, 14f, 0f)))
+			.addAnimation("camera", turn(false, key(0f, -60f, 0f, 0f))).build();
+	public static final AnimationDefinition DRONE_FERMO = AnimationDefinition.Builder.withLength(1f).looping()
+			.addAnimation("camera", turn(false, key(0f, 0f, 0f, 0f))).build();
+	public static final AnimationDefinition DRONE_PASSI = AnimationDefinition.Builder.withLength(0.6f).looping()
+			.addAnimation("body", turn(false, key(0f, 14f, 0f, 0f))).build();
 }

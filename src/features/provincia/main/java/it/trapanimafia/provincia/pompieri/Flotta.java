@@ -92,7 +92,7 @@ public final class Flotta {
 	/** Which livery a truck has: that of its station; the van says what it is for. */
 	public static int livrea(VehicleType kind, Sedi.Sede s, Caso what) {
 		if (kind == VehicleType.FURGONE_VVF) {
-			return 0;
+			return what == Caso.DISPERSO ? 1 : 0; // the van of who leads the dogs
 		}
 		return Math.floorMod(Sedi.all().indexOf(s), VehicleType.COLORS);
 	}

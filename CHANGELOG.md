@@ -33,6 +33,7 @@
 - **Chiamate vere per strada**: un gatto che non scende dall'albero, un ramo buttato giù dal maestrale, il sugo dimenticato sul fuoco, un'auto che fuma, la signora che non sente il campanello, la cantina allagata. Si chiama il 112, arriva l'autopompa con la sirena e il traffico si ferma.
 - **Sette interventi nuovi**: l'incidente con la persona bloccata in auto, l'odore di gas, il cornicione che cade, l'albero intero sulla strada, il cassonetto che brucia, l'ascensore fermo, il bambino chiuso in macchina con le chiavi.
 - **Sei animali da salvare**: il cane in fondo al pozzo che sale con la corda, il cavallo nel fango sollevato dalla gru, il riccio nella rete, la biscia davanti al garage, il gabbiano con la lenza alla zampa, lo sciame d'api. Dopo il veterinario, gatti e cani cercano casa: se ne possono adottare due.
+- **Qualcuno non è tornato dalla campagna**: si ragiona sulla mappa, si fa alzare il drone, poi si va dietro al cane con la pettorina arancione. Un cappello, un cesto di asparagi, e in fondo una voce che chiama.
 - **La flotta**: autoscala, autobotte, autogrù, carro soccorso, mezzo dell'aeroporto, furgone, fuoristrada e gommone. La scala si alza davvero fino al cornicione, la gru solleva l'albero, il carro soccorso apre le serrande sugli attrezzi.
 - **Un passo alla volta**: il capo squadra dice che cosa serve adesso. Prima i coni, poi i cunei, poi la cesoia, poi la barella.
 - **La scheda del 112**: dove, che cosa, quali mezzi e da quale caserma. Chi risponde bene all'operatore fa arrivare prima la squadra.

@@ -54,7 +54,9 @@ public enum Caso {
 	/** A gull on the quay with a fishing line round its leg. */
 	GABBIANO(Dove.MOLO, false, List.of(VehicleType.FURGONE_VVF), new Passo("cesta_animali", 30, Gesto.REGGE)),
 	/** A swarm of bees on a branch over the pavement: they go into a hive, and to a beekeeper. */
-	SCIAME(Dove.ALBERO, false, List.of(VehicleType.FURGONE_VVF), new Passo("arnia", 42, Gesto.REGGE));
+	SCIAME(Dove.ALBERO, false, List.of(VehicleType.FURGONE_VVF), new Passo("arnia", 42, Gesto.REGGE)),
+	/** Somebody who has not come back from the country: the map, the dog, the blankets ({@link Dispersi}). */
+	DISPERSO(Dove.CAMPO, false, List.of(VehicleType.FURGONE_VVF, VehicleType.AUTOPOMPA), new Passo("mappa_ricerca", 26, Gesto.INDICA), new Passo("zaino_ricerca", 150, Gesto.CHIACCHIERA), new Passo("cassa_coperte", 14, Gesto.PORGE));
 
 	/** By what one looks for a place for it. */
 	public enum Dove {

@@ -253,6 +253,9 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 		if (caso.dove == Caso.Dove.CAMPO && !piatto(data, p)) {
 			return null;
 		}
+		if (caso == Caso.DISPERSO && Ricerca.di(suolo(data), x + 2 * wx, z + 2 * wz, wx, wz, seme(x, z)) == null) {
+			return null; // nowhere to get lost
+		}
 		if (caso == Caso.APPARTAMENTO) { // last, for the house has to be worked out
 			Appartamento flat = Appartamento.di(data, x, z, wx, wz, rng);
 			if (flat == null) {
@@ -263,9 +266,34 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 		return reaches && !arriva(p) ? null : p;
 	}
 
+	/** The ground as the map has it, for who looks for a trail. */
+	static Ricerca.Suolo suolo(CityRepository.Loaded data) {
+		return new Ricerca.Suolo() {
+			@Override
+			public int y(int x, int z) {
+				return libero(data, x, z) ? CityTerrain.standY(x, z) : Ricerca.NO;
+			}
+
+			@Override
+			public boolean fuorimano(int x, int z) {
+				return Posto.fuorimano(data, x, z);
+			}
+		};
+	}
+
+	/** On earth, and with no street cars go along within some steps. */
+	static boolean fuorimano(CityRepository.Loaded data, int x, int z) {
+		return data.data().inRegion(x, z) && terra(data, x, z) && via(data, x, z, 10) == null;
+	}
+
+	/** The same trail from the same place. */
+	static long seme(int x, int z) {
+		return x * 0x9E3779B97F4A7C15L ^ z * 0x5DEECE66DL;
+	}
+
 	/** Whether the ground is level under the well, the mud or the net: from its point they go to the right and towards the street, three by three the mud. */
 	private static boolean piatto(CityRepository.Loaded data, Posto p) {
-		int wide = p.caso == Caso.CAVALLO ? 3 : 2, deep = p.caso == Caso.RICCIO ? 1 : wide, y = CityTerrain.standY(p.x, p.z);
+		int wide = p.caso == Caso.CAVALLO ? 3 : 2, deep = p.caso == Caso.RICCIO || p.caso == Caso.DISPERSO ? 1 : wide, y = CityTerrain.standY(p.x, p.z);
 		for (int i = 0; i < wide; i++) {
 			for (int j = 0; j < deep; j++) {
 				int cx = p.x + i * p.px() + j * p.wx, cz = p.z + i * p.pz() + j * p.wz;

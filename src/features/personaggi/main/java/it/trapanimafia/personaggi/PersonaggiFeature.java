@@ -81,9 +81,9 @@ public final class PersonaggiFeature implements ModInitializer {
 	public static final EntityType<it.trapanimafia.personaggi.fauna.AnimaleEntity> CANE_MANNARA = register("cane_mannara",
 			EntityType.Builder.<it.trapanimafia.personaggi.fauna.AnimaleEntity>of(it.trapanimafia.personaggi.fauna.AnimaleEntity::new, MobCategory.MISC)
 					.noLootTable().noSave().sized(0.7f, 1.1f).clientTrackingRange(9).updateInterval(2));
-	/** Those the fire brigade is called for (phase 26 [VF-18, VF-28]): the horse, the dog of the street and the one of the searches, the hedgehog, the grass snake, the gull that cannot fly. */
+	/** Those the fire brigade is called for (phase 26 [VF-18, VF-28]): the horse, the dog of the street and the one of the searches, the hedgehog, the grass snake, the gull that cannot fly; the drone of the searches [VF-47], that moves as they do. */
 	public static final EntityType<it.trapanimafia.personaggi.fauna.AnimaleEntity> CAVALLO = animale("cavallo", 1.3f, 1.7f), CANE = animale("cane", 0.6f, 0.8f), RICCIO = animale("riccio", 0.35f, 0.3f),
-			BISCIA = animale("biscia", 0.6f, 0.15f), GABBIANO_FERITO = animale("gabbiano_ferito", 0.4f, 0.5f);
+			BISCIA = animale("biscia", 0.6f, 0.15f), GABBIANO_FERITO = animale("gabbiano_ferito", 0.4f, 0.5f), DRONE = animale("drone_vvf", 0.7f, 0.35f);
 
 	private static EntityType<it.trapanimafia.personaggi.fauna.AnimaleEntity> animale(String id, float wide, float high) {
 		return register(id, EntityType.Builder.<it.trapanimafia.personaggi.fauna.AnimaleEntity>of(it.trapanimafia.personaggi.fauna.AnimaleEntity::new, MobCategory.MISC).noLootTable().noSave().sized(wide, high).clientTrackingRange(7).updateInterval(2));

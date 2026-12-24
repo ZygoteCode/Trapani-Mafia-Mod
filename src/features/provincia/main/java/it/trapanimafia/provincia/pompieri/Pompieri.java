@@ -97,6 +97,8 @@ public final class Pompieri implements DialogueOptions.Provider {
 		AnimaleEntity gatto;
 		/** The flat that burns, null for the other calls. */
 		InCasa casa;
+		/** Who is lost in the country, null for the other calls. */
+		Dispersi ricerca;
 		/** The middle of the thing the animal is in: {x, z}. */
 		double[] centro;
 		/** The water of the trucks, in litres; whether the hose of a hydrant is on, whether it has been asked for. */
@@ -109,7 +111,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 		/** The step the crew has last told of; how many questions of the 112 have been answered, how many well; how many ticks the ladder takes to fold. */
 		int detto = -1, risposte, buone, piega;
 
-		Chiamata(int id, Posto posto, String comune, String del, long now) {
+		Chiamata(int id, Posto posto, String comune, String del, long now, long clock) {
 			this.id = id;
 			this.posto = posto;
 			this.comune = comune;
@@ -118,6 +120,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 			lavoro = new Lavoro(posto.caso());
 			mezzi = new Convoglio(posto, sede);
 			casa = InCasa.di(posto);
+			ricerca = Dispersi.di(posto, clock);
 			da = now;
 		}
 
@@ -161,6 +164,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 		SalaOperativa.register();
 		InCasa.register();
 		Ospiti.register();
+		Dispersi.register();
 		DialogueOptions.register(new Pompieri());
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
@@ -309,6 +313,9 @@ public final class Pompieri implements DialogueOptions.Provider {
 			guida(city, c, now);
 			gatto(city, c, now);
 			Bestie.tick(city, c, now);
+			if (c.ricerca != null) {
+				c.ricerca.tick(city, c, now);
+			}
 			if (now % 20 == Math.floorMod(c.id * 7, 20)) {
 				secondo(city, c, now);
 			}
@@ -373,7 +380,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 				}
 				cercando--;
 				if (here != null) {
-					ATTIVE.add(new Chiamata(next++, here, town.id(), name, city.getGameTime()));
+					ATTIVE.add(new Chiamata(next++, here, town.id(), name, city.getGameTime(), city.getOverworldClockTime()));
 				}
 			});
 		});
@@ -415,13 +422,14 @@ public final class Pompieri implements DialogueOptions.Provider {
 		c.lavoro = new Lavoro(here.caso());
 		c.mezzi = new Convoglio(here, c.sede);
 		c.casa = InCasa.di(here);
+		c.ricerca = Dispersi.di(here, city.getOverworldClockTime());
 		c.centro = null;
 		return true;
 	}
 
 	/** A call for who is on a shift: they drive there. */
 	static Chiamata perTurno(ServerLevel city, Posto at, String town, UUID who) {
-		Chiamata c = new Chiamata(next++, at, town, "", city.getGameTime());
+		Chiamata c = new Chiamata(next++, at, town, "", city.getGameTime(), city.getOverworldClockTime());
 		c.stato = Stato.GUIDATA;
 		c.guidatore = who;
 		ATTIVE.add(c);
@@ -456,9 +464,12 @@ public final class Pompieri implements DialogueOptions.Provider {
 			return;
 		}
 		Posto p = c.posto;
-		scena(c);
+		scena(c, now);
 		if (c.casa != null) {
 			c.casa.secondo(city, c, now);
+		}
+		if (c.ricerca != null) {
+			c.ricerca.secondo(city, c, now);
 		}
 		c.comparse.secondo(city, c);
 		vicino(city, c, now);
@@ -482,7 +493,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 				squadra(city, c);
 				passo(city, c, now);
 				// on a shift one is one of the crew: without one's hands it takes twice as long
-				if (now - c.da > 100 && acqua(city, c) && (c.casa != null ? !c.casa.piano(now) : c.guidatore == null || now / 20 % 2 == 0)) {
+				if (now - c.da > 100 && acqua(city, c) && (c.casa != null ? !c.casa.piano(now) : c.ricerca != null ? !c.ricerca.piano(city, c, now) : c.guidatore == null || now / 20 % 2 == 0)) {
 					c.lavoro.secondo();
 				}
 				if (c.lavoro.caso.piano()) {
@@ -497,7 +508,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 					finito(city, c);
 					c.piega = c.mezzi.ripiega(now);
 					c.passa(Stato.VIA, now);
-					scena(c);
+					scena(c, now);
 				}
 			}
 			case VIA -> {
@@ -517,12 +528,13 @@ public final class Pompieri implements DialogueOptions.Provider {
 	}
 
 	/** Puts up and takes away what stands in the street at this point of the work. */
-	private static void scena(Chiamata c) {
+	private static void scena(Chiamata c, long now) {
 		boolean there = c.stato == Stato.AL_LAVORO, over = c.stato == Stato.VIA;
 		List<Scena.Cosa> all = Scena.tutte(c.posto);
 		List<SetUps.SetUp> up = Scena.cose(c.key(), all);
 		for (int k = 0; k < all.size(); k++) {
-			if (all.get(k).ci(there, over, c.lavoro.passo(), c.lavoro.parte())) {
+			boolean flies = c.ricerca != null && all.get(k).pezzo().equals("drone_vvf") && c.ricerca.vola(now);
+			if (!flies && all.get(k).ci(there, over, c.lavoro.passo(), c.lavoro.parte())) {
 				SetUps.add(up.get(k));
 			} else {
 				SetUps.toglie(up.get(k).id());
@@ -607,8 +619,9 @@ public final class Pompieri implements DialogueOptions.Provider {
 		double[] stop = first != null ? new double[] {first.getX(), first.getZ()} : new double[] {c.posto.x() + c.posto.wx() * 3, c.posto.z() + c.posto.wz() * 3};
 		// two more get off each of the trucks that come after the first
 		int many = Math.min(c.posto.caso().squadra(), 1 + 2 * Math.max(1, c.mezzi.fermi()));
-		Volontari.tiene(city, c.key(), Mth.floor(stop[0]), Mth.floor(stop[1]), many, true, (e, k) -> {
-			int[] at = Scena.squadra(c.posto, k);
+		int[] away = c.ricerca == null ? null : c.ricerca.conduttore(), by = away != null && city.players().stream().noneMatch(p -> Math.hypot(p.getX() - stop[0], p.getZ() - stop[1]) < 56) ? away : new int[] {Mth.floor(stop[0]), Mth.floor(stop[1])};
+		Volontari.tiene(city, c.key(), by[0], by[1], many, true, (e, k) -> {
+			int[] with = k == 1 && c.ricerca != null ? c.ricerca.conduttore() : null, at = with != null ? with : Scena.squadra(c.posto, k); // who leads the dog goes with it
 			if (e.distanceToSqr(at[0] + 0.5, e.getY(), at[1] + 0.5) > 1.6) {
 				e.setTarget(at[0], at[1], e.activity(), 0);
 			}
@@ -716,6 +729,9 @@ public final class Pompieri implements DialogueOptions.Provider {
 		if (c.casa != null) {
 			c.casa.chiude(city);
 		}
+		if (c.ricerca != null) {
+			c.ricerca.chiude(city, c);
+		}
 		RIMASTE.addAll(c.comparse.lascia(seen));
 		Volontari.sparisce(c.key());
 		Scena.cose(c.key(), Scena.tutte(c.posto)).forEach(s -> SetUps.toglie(s.id()));
@@ -767,6 +783,10 @@ public final class Pompieri implements DialogueOptions.Provider {
 			Pagine.mostra(p, "vvf_dentro:" + c.id);
 			return Esito.BENE;
 		}
+		// somebody lost: the map is a sheet to read, and with the rucksack one goes along with the dog
+		if (c.ricerca != null && c.stato == Stato.AL_LAVORO && now - c.da > 60 && (piece.equals("mappa_ricerca") && c.ricerca.mappa(p, c) || piece.equals("zaino_ricerca") && c.ricerca.parte(p, c))) {
+			return Esito.BENE;
+		}
 		Esito e = c.lavoro.aiuta(p.getUUID(), now, c.stato == Stato.AL_LAVORO && now - c.da > 60, p.isSprinting(), piece);
 		if (e == Esito.ALTRO) {
 			// the name of the piece that is needed is that of its block
@@ -791,7 +811,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 			case "cunei_legno", "puntelli_vvf", "calcinacci" -> SoundEvents.WOODEN_TRAPDOOR_CLOSE;
 			case "cesoia_idraulica" -> CESOIA;
 			case "contatore_gas", "valigetta_vvf", "cassonetto_bruciato" -> SoundEvents.IRON_TRAPDOOR_OPEN;
-			case "barella_vvf", "brache_gru", "nastro_vvf", "cono_stradale", "autorespiratori_vvf", "cassa_coperte" -> SoundEvents.ARMOR_EQUIP_LEATHER.value();
+			case "barella_vvf", "zaino_ricerca", "brache_gru", "nastro_vvf", "cono_stradale", "autorespiratori_vvf", "cassa_coperte" -> SoundEvents.ARMOR_EQUIP_LEATHER.value();
 			default -> SoundEvents.BAMBOO_WOOD_BUTTON_CLICK_ON;
 		};
 	}

@@ -1,0 +1,36 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/ricerca/pedana_drone.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/ricerca",
+    "particle": "trapani_mafia:block/arredi/ricerca"
+  },
+  "elements": [
+    {
+      "name": "pedana",
+      "from": [
+        0.6,
+        0.02,
+        0.6
+      ],
+      "to": [
+        15.4,
+        0.14,
+        15.4
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            4,
+            8,
+            8,
+            12
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

@@ -31,7 +31,9 @@ public final class AnimaleModel extends EntityModel<AnimaleRenderState> {
 		CANE_STRADA("cane", 3, 0.7f, 0.3f, 0.9f, true, SoccorsiModels::cane, SoccorsiModels.CANE_RIPOSO, SoccorsiModels.CANE_ANNUSA, SoccorsiModels.CANE_ABBAIA, SoccorsiModels.CANE_SEDUTO, SoccorsiModels.CANE_PASSI),
 		RICCIO("riccio", 1, 0.4f, 0.16f, 0.2f, true, SoccorsiModels::riccio, SoccorsiModels.RICCIO_RIPOSO, SoccorsiModels.RICCIO_ANNUSA, SoccorsiModels.RICCIO_PALLA, SoccorsiModels.RICCIO_DORME, SoccorsiModels.RICCIO_PASSI),
 		BISCIA("biscia", 1, 0.5f, 0.2f, 0.5f, true, SoccorsiModels::biscia, SoccorsiModels.BISCIA_RIPOSO, SoccorsiModels.BISCIA_ANNUSA, SoccorsiModels.BISCIA_FUGGE, SoccorsiModels.BISCIA_ARROTOLATA, SoccorsiModels.BISCIA_PASSI),
-		GABBIANO("gabbiano_ferito", 1, 0.4f, 0.2f, 0.3f, true, SoccorsiModels::gabbiano, SoccorsiModels.GABBIANO_RIPOSO, SoccorsiModels.GABBIANO_BECCA, SoccorsiModels.GABBIANO_AGITATO, SoccorsiModels.GABBIANO_ACCOVACCIATO, SoccorsiModels.GABBIANO_PASSI);
+		GABBIANO("gabbiano_ferito", 1, 0.4f, 0.2f, 0.3f, true, SoccorsiModels::gabbiano, SoccorsiModels.GABBIANO_RIPOSO, SoccorsiModels.GABBIANO_BECCA, SoccorsiModels.GABBIANO_AGITATO, SoccorsiModels.GABBIANO_ACCOVACCIATO, SoccorsiModels.GABBIANO_PASSI),
+		/** Not an animal: the drone of the searches. */
+		DRONE("drone_vvf", 1, 0.5f, 0.25f, 1f, false, SoccorsiModels::drone, SoccorsiModels.DRONE_RIPOSO, SoccorsiModels.DRONE_GUARDA, SoccorsiModels.DRONE_SEGNALA, SoccorsiModels.DRONE_FERMO, SoccorsiModels.DRONE_PASSI);
 
 		final String id;
 		final int coats;

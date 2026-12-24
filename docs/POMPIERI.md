@@ -33,6 +33,7 @@ Codice in `src/features/provincia/main/java/it/trapanimafia/provincia/pompieri`.
 | `biscia` | una biscia davanti a una porta | furgone | cesta |
 | `gabbiano` | un gabbiano con la lenza alla zampa, solo nei comuni di mare | furgone | cesta |
 | `sciame` | uno sciame d'api su un ramo | furgone | arnia |
+| `disperso` | una persona che non è tornata dalla campagna | furgone cinofili, autopompa | mappa, zaino, coperte |
 
 Nessuno muore, nessun blocco viene distrutto, gli animali non muoiono, e niente spiega come nasce un incendio.
 
@@ -40,6 +41,14 @@ Nessuno muore, nessun blocco viene distrutto, gli animali non muoiono, e niente 
 Pozzo, cavallo e riccio stanno solo su terra o erba ai margini dei paesi (`Posto.terra`), il gabbiano sul bordo di una strada accanto al mare. L'animale fa quello che succede: il cane sale con la corda, il cavallo si alza con le brache della gru e poi si scrolla, la biscia entra nella cesta, il gabbiano vola via, le api vanno nell'arnia una dopo l'altra. Con tutti, tranne il cane nel pozzo, **chi corre rallenta il lavoro**.
 
 **Dopo** (pulsante «Animali salvati» alla bacheca di ogni sede): un giorno dal veterinario, poi gatto e cane vanno al rifugio e cercano casa; cavallo, riccio, biscia e gabbiano tornano dove vivono. Chi ha una casa, anche in affitto, può adottarne al massimo due pagando visita e microchip (45 €, valore di gioco): l'animale aspetta davanti alla porta. L'elenco tiene gli ultimi ventiquattro, ma chi ha trovato casa non si dimentica mai. Modelli in `tools/gen_soccorsi.py`.
+
+## Le persone disperse (`Ricerca`, `Dispersi`, `PaginaRicerca`)
+Ai margini di un paese qualcuno non è tornato: d'inverno e primavera cercava asparagi, d'estate origano, in autunno un sentiero. È un residente vero della simulazione, con nome ed età.
+1. **La mappa.** Un clic sul tavolo apre il piano: due testimoni escludono due lati, il terzo lo guarda il **drone** (un clic sulla pedana, 22 secondi di volo; con il maestrale resta a terra e parla un pastore). Il lato che resta è quello giusto. Chi sbaglia aspetta otto secondi.
+2. **Il cane.** Un clic sullo zaino e si parte dietro al cane, che corre se lo si segue, si siede ad aspettare oltre 13 blocchi, annusa ogni tanto. La traccia ha tre tratti, 70-120 passi in linea d'aria: `Ricerca.di` la cerca a piedi sul terreno vero, un gradino al massimo, mai su un marciapiede. Alla fine dei primi due c'è una cosa di chi si è perso.
+3. **Il ritorno.** Chi è perso saluta da lontano; un clic, una coperta, e si torna insieme fino ai mezzi.
+
+Chi non va con il cane non perde niente: la squadra va da sola, e **trova sempre tutti**. Provato in dieci paesi: posti in otto, venti tracce percorribili. Pezzi in `tools/gen_ricerca.py`, cane e drone in `tools/gen_soccorsi.py`.
 
 ## L'incendio in appartamento (`Appartamento`, `Fumo`, `InCasa`, `client/FumoClient`, `client/Termocamera`)
 **La casa è quella vera.** `Appartamento.di` prende la pianta dell'edificio dietro un portone (`world/gen/interior`), sceglie un appartamento fra il primo e il terzo piano con almeno tre stanze raggiungibili a piedi, decide quale stanza brucia (di solito la cucina), chi è ancora dentro e da quale finestra sulla strada esce il fumo. Provato in 9 luoghi di Trapani, Marsala, Mazara, Alcamo e Castelvetrano: 19 appartamenti diversi; la persona più lontana è a 22 passi dalla porta. Nei centri di Erice, Salemi e Gibellina non se ne trovano, perché le strade sono strette o le case basse.

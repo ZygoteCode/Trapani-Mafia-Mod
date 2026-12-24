@@ -80,6 +80,7 @@ public final class Scena {
 			case BISCIA -> List.of(a("cesta_animali", p, 2, 1, 0, out, 0, RESTA), a("nastro_vvf", p, 4, 0, back, 0));
 			case GABBIANO -> List.of(a("cesta_animali", p, 1, 1, 0, back, 0, RESTA));
 			case SCIAME -> List.of(a("sciame", p, 1, 0, p.alto(), out, -1, 0.82), a("scala_italiana", p, 1, 1, out, 0), a("arnia", p, 2, 0, 0, out, 0, RESTA), a("nastro_vvf", p, 4, -2, back, 0));
+			case DISPERSO -> List.of(a("mappa_ricerca", p, 0, 0, 0, out, 0, RESTA), a("zaino_ricerca", p, 2, -2, 0, out, 0, RESTA), a("drone_vvf", p, 1, 3, 0, out, 0, RESTA), a("cassa_coperte", p, 3, 4, back, 2));
 			case APPARTAMENTO -> List.of(a("autorespiratori_vvf", p, 3, 1, back, 0), a("manichetta_stesa", p, 2, -2, out, 0), a("nastro_vvf", p, 5, 0, back, 0), a("nastro_vvf", p, 2, 6, right, 0), a("ventilatore_vvf", p, 2, 0, back, 2),
 					a("cassa_coperte", p, 3, -4, back, 1));
 		};

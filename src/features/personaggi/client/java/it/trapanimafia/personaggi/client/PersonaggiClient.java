@@ -65,7 +65,7 @@ public final class PersonaggiClient implements ClientModInitializer {
 			ModelLayerRegistry.registerModelLayer(kind.layer(), kind.shape::get);
 		}
 		java.util.Map.of(PersonaggiFeature.PECORA, AnimaleModel.Specie.PECORA, PersonaggiFeature.CANE_MANNARA, AnimaleModel.Specie.CANE, PersonaggiFeature.GATTO, AnimaleModel.Specie.GATTO, PersonaggiFeature.CAVALLO, AnimaleModel.Specie.CAVALLO,
-				PersonaggiFeature.CANE, AnimaleModel.Specie.CANE_STRADA, PersonaggiFeature.RICCIO, AnimaleModel.Specie.RICCIO, PersonaggiFeature.BISCIA, AnimaleModel.Specie.BISCIA, PersonaggiFeature.GABBIANO_FERITO, AnimaleModel.Specie.GABBIANO)
+				PersonaggiFeature.CANE, AnimaleModel.Specie.CANE_STRADA, PersonaggiFeature.RICCIO, AnimaleModel.Specie.RICCIO, PersonaggiFeature.BISCIA, AnimaleModel.Specie.BISCIA, PersonaggiFeature.GABBIANO_FERITO, AnimaleModel.Specie.GABBIANO, PersonaggiFeature.DRONE, AnimaleModel.Specie.DRONE)
 				.forEach((type, kind) -> {
 					EntityRendererProvider<it.trapanimafia.personaggi.fauna.AnimaleEntity> drawn = c -> new AnimaleRenderer(c, kind);
 					Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(type), drawn);

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-The animals the fire brigade is called for (phase 26 [VF-18, VF-28]): the horse, the dog (two of the street, and the one of the searches with its harness), the hedgehog, the grass snake, the gull with a line round its leg. Made through the
+The animals the fire brigade is called for (phase 26 [VF-18, VF-28]): the horse, the dog (two of the street, and the one of the searches with its harness), the hedgehog, the grass snake, the gull with a line round its leg; and the drone of the searches, that moves as they do. Made through the
 Blockbench MCP as tools/entita_bb.py says, with their clips: calm, busy with something, frightened, lying down, walking.
 
     python -P -E tools/gen_soccorsi.py [out.png]     projects (art/blockbench/fauna), SoccorsiModels.java, the textures of the coats
@@ -226,7 +226,43 @@ def gabbiano():
     return chini(f)
 
 
-FIGURES = (("cavallo", cavallo, 2, "CavalloModel"), ("cane", cane, 3, "CaneSoccorsoModel"), ("riccio", riccio, 1, "RiccioModel"), ("biscia", biscia, 1, "BisciaModel"), ("gabbiano_ferito", gabbiano, 1, "GabbianoFeritoModel"))
+def drone():
+    """The drone of the searches (phase 26 [VF-47]): it hovers, it looks down, it blinks, it stands on its pad with the rotors still."""
+    f = Figure(4550, 64, 64, 0.015)
+    shell, dark, orange, steel = hexc("#D9DCDD"), hexc("#2E3137"), hexc("#E8752A"), hexc("#8E979E")
+    f.bone("body", (0, 7, 0))
+    f.box("body", "scocca", (-4, 5, -6), (8, 4, 12), lambda side, i, j, w, h: orange if side in ("right", "left") and 3 <= i <= 4 or side == "up" and 3 <= j <= 4 else shade(shell, 0.8 if side == "down" else 1.0))
+    f.box("body", "dorso", (-3, 9, -4), (6, 1, 8), lambda side, i, j, w, h: (90, 220, 120) if side == "up" and (i, j) == (2, 1) else dark)
+    for k, turn in enumerate((45, -45)):
+        f.bone("braccio_%d" % k, (0, 7, 0), "body", (0, turn, 0))
+        f.box("braccio_%d" % k, "braccio_%d" % k, (-12, 6.4, -1), (24, 1, 2), dark, like=None if k == 0 else "braccio_0")
+    for k, (x, z) in enumerate(((8, -8), (-8, -8), (8, 8), (-8, 8))):
+        f.box("body", "motore_%d" % k, (x - 1, 6.6, z - 1), (2, 3, 2), lambda side, i, j, w, h: steel, like=None if k == 0 else "motore_0")
+        f.box("body", "luce_%d" % k, (x - 0.5, 5.8, z - 0.5), (1, 1, 1), lambda side, i, j, w, h: (240, 60, 50) if k < 2 else (80, 220, 110))
+        f.bone("rotore_%d" % k, (x, 9.8, z), "body")
+        f.box("rotore_%d" % k, "pala_%d" % k, (x - 6, 9.6, z - 0.5), (12, 1, 1), lambda side, i, j, w, h: shade(dark, 1.4 if i in (0, w - 1) else 1.0), like=None if k == 0 else "pala_0")
+    f.bone("camera", (0, 5, -4), "body")
+    f.box("camera", "camera", (-1.5, 2.6, -5.5), (3, 3, 3), lambda side, i, j, w, h: (70, 130, 160) if side == "front" and (i, j) == (1, 1) else dark)
+    for name, s in (("destro", 1), ("sinistro", -1)):
+        f.box("body", "pattino_" + name, (3 if s > 0 else -4, 0, -5), (1, 1, 10), dark, like=None if s > 0 else "pattino_destro")
+        for n, z in enumerate((-3, 3)):
+            f.box("body", "gambo_%s_%d" % (name, n), (3 if s > 0 else -4, 1, z), (1, 4, 1), dark, like=None if s > 0 and n == 0 else "gambo_destro_0")
+
+    def spin(length, every):
+        out = {}
+        for k in range(4):
+            s, n = 1 if k in (0, 3) else -1, int(round(length / every))
+            out["rotore_%d" % k] = [(every * m, (0, s * 360 * m, 0)) for m in range(n + 1)]
+        return out
+    f.clip("riposo", 2, {**spin(2, 0.25), "body/position": wave(2, 1, (0, -0.6, 0), (0, 0.6, 0)), "body": wave(2, 0.5, (1, 0, -1.5), (-1, 0, 1.5))})
+    f.clip("guarda", 3, {**spin(3, 0.25), "camera": wave(3, 1.5, (50, -34, 0), (50, 34, 0)), "body/position": wave(3, 1.5, (0, -0.5, 0), (0, 0.5, 0))})
+    f.clip("segnala", 1, {**spin(1, 0.25), "body": wave(1, 0.25, (0, -14, 0), (0, 14, 0)), "camera": [(0, (60, 0, 0))]})
+    f.clip("fermo", 1, {"camera": [(0, REST)]})
+    f.clip("passi", 0.6, {"body": [(0, (-14, 0, 0))]}, adds=True)
+    return f
+
+
+FIGURES = (("cavallo", cavallo, 2, "CavalloModel"), ("cane", cane, 3, "CaneSoccorsoModel"), ("riccio", riccio, 1, "RiccioModel"), ("biscia", biscia, 1, "BisciaModel"), ("gabbiano_ferito", gabbiano, 1, "GabbianoFeritoModel"), ("drone_vvf", drone, 1, "DroneModel"))
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
@@ -248,6 +284,6 @@ if __name__ == "__main__":
         if len(sys.argv) > 1:
             entita_bb.sheet(mcp, sys.argv[1], [("fauna/cavallo", "riposo", 0, "three-quarter"), ("fauna/cavallo", "bruca", 0, "right"), ("fauna/cavallo", "paura", 0.4, "three-quarter"), ("fauna/cavallo", "sdraiato", 0, "three-quarter"),
                                                ("fauna/cane", "riposo", 0, "three-quarter"), ("fauna/cane", "annusa", 0.5, "right"), ("fauna/cane", "seduto", 0, "three-quarter"), ("fauna/riccio", "riposo", 0, "three-quarter"),
-                                               ("fauna/riccio", "palla", 0, "three-quarter"), ("fauna/biscia", "riposo", 0, "three-quarter"), ("fauna/biscia", "arrotolata", 0, "top"), ("fauna/gabbiano_ferito", "riposo", 0, "three-quarter")], cols=4, size=420)
+                                               ("fauna/riccio", "palla", 0, "three-quarter"), ("fauna/biscia", "riposo", 0, "three-quarter"), ("fauna/biscia", "arrotolata", 0, "top"), ("fauna/gabbiano_ferito", "riposo", 0, "three-quarter"), ("fauna/drone_vvf", "riposo", 0, "three-quarter"), ("fauna/drone_vvf", "guarda", 0.7, "right"), ("fauna/drone_vvf", "fermo", 0, "top"), ("fauna/cane", "abbaia", 0.3, "three-quarter")], cols=4, size=420)
     finally:
         mcp.close()
