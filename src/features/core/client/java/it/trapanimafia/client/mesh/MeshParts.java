@@ -20,6 +20,7 @@ import java.util.EnumSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
 
 /**
  * The models made of free faces (phase 15 [NC3-202]), written by tools/mesh_bb.py in {@code assets/trapani_mafia/meshes/<name>.json}, as the parts the game already knows: the bones have their names, their
@@ -34,12 +35,21 @@ public final class MeshParts {
 
 	/** The root of a model, or null when there is none of that name or it cannot be read: then one uses the model of boxes. */
 	public static ModelPart carica(ResourceManager resources, Identifier id) {
+		return dal(resources, id, MeshParts::legge);
+	}
+
+	/** What the hands of who drives hold, as tools/gen_mezzi.py wrote it: where the right one and the left one are, in pixels, x to the right, y up, z behind; null when the model does not say. */
+	public static float[] prese(ResourceManager resources, Identifier id) {
+		return dal(resources, id, model -> model.has("prese") ? numeri(model.getAsJsonArray("prese")) : null);
+	}
+
+	private static <T> T dal(ResourceManager resources, Identifier id, Function<JsonObject, T> read) {
 		Resource file = resources.getResource(id.withPath("meshes/" + id.getPath() + ".json")).orElse(null);
 		if (file == null) {
 			return null;
 		}
 		try (Reader r = file.openAsReader()) {
-			return legge(JsonParser.parseReader(r).getAsJsonObject());
+			return read.apply(JsonParser.parseReader(r).getAsJsonObject());
 		} catch (IOException | RuntimeException e) {
 			TrapaniMafiaMod.LOGGER.error("Mesh {} non letta: si usa il modello semplice", id, e);
 			return null;

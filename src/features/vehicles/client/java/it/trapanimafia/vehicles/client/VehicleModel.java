@@ -1,43 +1,57 @@
 package it.trapanimafia.vehicles.client;
 
+import it.trapanimafia.client.mesh.Passata;
+import it.trapanimafia.client.mesh.Ruote;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.function.Function;
 
 /**
- * A vehicle whose wheels turn with the distance travelled. Its windows are of glass that lets one see who and what is inside; from a seat, in first person, one sees the dashboard
- * and the pillars, and looks out without the reflections.
+ * A vehicle whose wheels roll as much as it goes and turn where it steers. Its windows are of glass that lets one see who and what is inside; from a seat, in first person, one sees the dashboard and the pillars, and looks out
+ * without the reflections. The one made of free faces is drawn in two goes, the body and then the glass; that of boxes, from afar, all at once.
  */
 public final class VehicleModel extends EntityModel<VehicleRenderState> {
 	private final ModelPart body;
-	private final List<ModelPart> wheels = new ArrayList<>();
-	private final ModelPart driver, glass, taxiSign, vendor, load, umbrella, school, instructor, trailer, right, left;
+	private final ModelPart driver, glass, taxiSign, vendor, load, umbrella, school, instructor, trailer, right, left, fork;
 	private static final String[] GOODS = {"carico_uva", "carico_olive", "carico_fieno"};
+	private final ModelPart[] goods = new ModelPart[GOODS.length];
+	private final Ruote wheels;
+	private final Passata pass;
+	private final Passata.Ossa bones;
 
-	public VehicleModel(ModelPart root, String[] wheelNames) {
-		super(root, RenderTypes::entityTranslucent);
+	public VehicleModel(ModelPart root, Passata pass) {
+		super(root, RenderTypes::entityCutout);
+		this.pass = pass;
 		body = root.getChild("body");
-		for (String name : wheelNames) {
-			wheels.add(body.getChild(name));
+		Function<String, ModelPart> parts = root.createPartLookup();
+		driver = parts.apply("driver");
+		glass = parts.apply("vetri");
+		taxiSign = parts.apply("taxi_sign");
+		vendor = parts.apply("venditore");
+		load = parts.apply("load");
+		umbrella = parts.apply("ombrellone");
+		school = parts.apply("scuola");
+		instructor = parts.apply("istruttore");
+		trailer = parts.apply("rimorchio");
+		right = parts.apply("lampo_destro");
+		left = parts.apply("lampo_sinistro");
+		fork = parts.apply("gira");
+		for (int k = 0; k < GOODS.length; k++) {
+			goods[k] = parts.apply(GOODS[k]);
 		}
-		driver = part("driver");
-		glass = part("vetri");
-		taxiSign = part("taxi_sign");
-		vendor = part("venditore");
-		load = part("load");
-		umbrella = part("ombrellone");
-		school = part("scuola");
-		instructor = part("istruttore");
-		trailer = part("rimorchio");
-		right = part("lampo_destro");
-		left = part("lampo_sinistro");
+		wheels = new Ruote(root);
+		bones = new Passata.Ossa(root);
 	}
 
-	private ModelPart part(String name) {
-		return body.hasChild(name) ? body.getChild(name) : null;
+	public Ruote ruote() {
+		return wheels;
+	}
+
+	/** Whether some of it is of glass. */
+	boolean vetri() {
+		return bones.vetri();
 	}
 
 	private static void show(ModelPart part, boolean shown) {
@@ -49,8 +63,11 @@ public final class VehicleModel extends EntityModel<VehicleRenderState> {
 	@Override
 	public void setupAnim(VehicleRenderState state) {
 		super.setupAnim(state);
+		pass.apply(bones);
 		show(driver, state.cityDriver && !state.seller);
-		show(glass, !state.occupantView);
+		if (pass != Passata.CORPO) {
+			show(glass, !state.occupantView);
+		}
 		show(taxiSign, state.taxi && !state.school);
 		show(school, state.school);
 		show(instructor, state.school);
@@ -61,18 +78,15 @@ public final class VehicleModel extends EntityModel<VehicleRenderState> {
 		float beat = state.beat % 16;
 		show(right, state.siren && (beat < 2.4f || beat >= 4 && beat < 6.4f));
 		show(left, state.siren && (beat >= 8 && beat < 10.4f || beat >= 12 && beat < 14.4f));
-		float spin = state.walkAnimationPos * 1.8f;
+		wheels.gira(state.road, state.steer);
+		if (fork != null && glass == null) {
+			body.zRot = -state.lean; // on two wheels
+		}
 		if (trailer != null) {
 			trailer.yRot = (float) Math.toRadians(state.trailer);
-			for (int k = 0; k < GOODS.length; k++) {
-				trailer.getChild(GOODS[k]).visible = state.goods == k + 1;
+			for (int k = 0; k < goods.length; k++) {
+				show(goods[k], state.goods == k + 1);
 			}
-			trailer.getChild("rimorchio_ruota_s").xRot = spin;
-			trailer.getChild("rimorchio_ruota_d").xRot = spin;
-			spin *= 0.8f; // its wheels are bigger
-		}
-		for (ModelPart w : wheels) {
-			w.xRot = spin;
 		}
 	}
 }

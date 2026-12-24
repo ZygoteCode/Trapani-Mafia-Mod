@@ -34,8 +34,9 @@ final class InsegnaLinea extends RenderLayer<VehicleRenderState, VehicleModel> {
 	private record Where(float y, float z, float lean, float wide, float tall, float sideZ, float sideX, float sideY, float backY, float backZ) {
 	}
 
-	private static final Where LARGE = new Where(39, -73.15f, 0, 35, 3.7f, -43, 20.1f, 40.1f, 39.3f, 73.15f), SMALL = new Where(35.3f, -43.65f, 9, 27, 2.9f, -16.5f, 17.1f, 36.1f, 35.8f, 43.15f),
-			COACH = new Where(47, -81.15f, 0, 35, 3.7f, -52, 20.1f, 46.3f, 47, 81.15f);
+	/** On the models of free faces (tools/mezzi_persone.py), whose fronts are a little round: the words keep to the flat of them. */
+	private static final Where LARGE = new Where(39.1f, -72.6f, 4.9f, 30, 3.6f, -49, 19.45f, 40.1f, 39.3f, 72.65f), SMALL = new Where(35.6f, -40.25f, 14.1f, 25.4f, 2.8f, -16.8f, 16.4f, 36.6f, 35.9f, 42.6f),
+			COACH = new Where(46.8f, -79.05f, 8.8f, 30.4f, 3.7f, -52, 19.45f, 46.5f, 46.7f, 80.45f);
 
 	private static Where where(VehicleType kind) {
 		return kind == VehicleType.MINIBUS ? SMALL : kind == VehicleType.CORRIERA ? COACH : LARGE;

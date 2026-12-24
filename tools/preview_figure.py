@@ -40,15 +40,23 @@ def picture(figures, eye, yaw=0.0, pitch=0.0, size=(1280, 720), fov=45, sky=(150
     shade = np.ones((height, width))
     for spec in figures:
         x, _, z = spec["at"]
-        far = np.hypot(ground[..., 0] - x, ground[..., 1] - z)
+        if "shadow" in spec:  # of something long: half its width and half its length
+            turn, (wide, long_) = math.radians(spec.get("yaw", 0)), spec["shadow"]
+            dx, dz = ground[..., 0] - x, ground[..., 1] - z
+            across, along = dx * math.cos(turn) + dz * math.sin(turn), dz * math.cos(turn) - dx * math.sin(turn)
+            far = np.hypot(np.maximum(np.abs(across) - wide, 0), np.maximum(np.abs(along) - long_, 0))
+        else:
+            far = np.hypot(ground[..., 0] - x, ground[..., 1] - z)
         shade = np.minimum(shade, np.clip(0.62 + far * 0.9, 0, 1))
     mist = np.clip(away / 30, 0, 1)[..., None]
     canvas = np.where(down[..., None], np.array(floor) * shade[..., None] * (1 - mist) + np.array(sky) * mist, canvas).astype(np.float32)
     for spec in figures:
         for c, uv, texture in figure_bb.faces(spec):
-            n = np.cross(c[3] - c[0], c[1] - c[0])
+            n = np.cross(c[1] - c[0], c[2] - c[0]) if len(c) == 3 else np.cross(c[3] - c[0], c[1] - c[0])
             size_of = np.linalg.norm(n)
             p = c - eye
+            if len(c) == 3 and np.dot(n, p[0]) > 0:
+                n = -n  # the game draws both sides of what is made of free faces
             if size_of < 1e-12 or np.dot(n, p[0]) >= 0:
                 continue
             n = n / size_of
@@ -56,6 +64,9 @@ def picture(figures, eye, yaw=0.0, pitch=0.0, size=(1280, 720), fov=45, sky=(150
             if box is not None:
                 light = np.full(3, 0.6 + 0.45 * max(0.0, float(n @ SUN)) + 0.06 * abs(n[0]))
                 Scene.fill(canvas, depth, veils, box, p, n, uv, 0, texture, None, light, right, up, ahead, f, width, height, np.array(sky, np.float32), 200)
+    for near, (a, b, c0, e0), colour, alpha, where in sorted(veils, key=lambda v: -v[0]):  # the glass, from the farthest
+        part = canvas[a:b, c0:e0]
+        part += (colour - part) * (alpha * (where < depth[a:b, c0:e0] + 1e-3))[..., None]
     return Image.fromarray(np.clip(canvas, 0, 255).astype(np.uint8))
 
 

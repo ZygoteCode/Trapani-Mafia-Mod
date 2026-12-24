@@ -27,4 +27,9 @@ public final class VehicleRenderState extends LivingEntityRenderState {
 	public int goods;
 	/** The local player sits inside and looks in first person. */
 	public boolean occupantView;
+	/** How far it has gone, in blocks; which way the front wheels are turned and how much it leans, in radians, more than nothing to the right. */
+	public double road;
+	public float steer, lean;
+	/** Too far for more than the model of boxes. */
+	public boolean far;
 }

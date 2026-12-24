@@ -23,6 +23,11 @@
 - **Distributori automatici** accesi tutta la notte, **regali** da portare a chi si vuole bene, e la **copia delle chiavi** di casa per un amico.
 - **La propria bottega**: si decidono orario, domenica, prezzi e scaffali, si legge il registro, si sta in regola o si rischia la multa. I clienti tornano, oppure no.
 
+### Tutti i mezzi nuovi (fase 15)
+- **Ventitré mezzi ridisegnati** come l'utilitaria: motorino, bici, monopattino, motocarro del fruttivendolo, fuoristrada, trattore, camion, cisterne, autobotte, carro attrezzi, cestello, compattatore, furgoni, autobus, minibus, corriera, spazzatrice, escavatore, rullo. Forme curve, interni che si vedono, scritte che si leggono.
+- **Si muovono meglio**: le ruote girano quanto il mezzo va, anche in retromarcia, e sterzano; chi va su due ruote si piega in curva; le mani di chi guida sono sul volante.
+- **Corretto**: corriere, fuoristrada dei contadini, bici e monopattini avevano i colori fuori posto in quasi tutte le livree.
+
 ### I Vigili del fuoco (fase 26)
 - **Chiamate vere per strada**: un gatto che non scende dall'albero, un ramo buttato giù dal maestrale, il sugo dimenticato sul fuoco, un'auto che fuma, la signora che non sente il campanello, la cantina allagata. Si chiama il 112, arriva l'autopompa con la sirena e il traffico si ferma.
 - **Si dà una mano**: reggere la scala, stendere la manichetta, tenere aperta la gabbietta. Con il gatto non si corre.

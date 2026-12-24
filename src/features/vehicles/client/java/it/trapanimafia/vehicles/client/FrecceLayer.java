@@ -2,29 +2,23 @@ package it.trapanimafia.vehicles.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.entity.RenderLayerParent;
-import net.minecraft.client.renderer.entity.layers.EyesLayer;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 
 /** The hazard lights of a vehicle broken down (phase 16 [NC-71]): the amber of the indicators, blinking once a second, by day and by night (tools/gen_frecce.py). */
-final class FrecceLayer extends EyesLayer<VehicleRenderState, VehicleModel> {
-	private final RenderType lamps;
+final class FrecceLayer extends RenderLayer<VehicleRenderState, VehicleModel> {
+	private final VehicleRenderer vehicle;
 
-	FrecceLayer(RenderLayerParent<VehicleRenderState, VehicleModel> parent, net.minecraft.resources.Identifier sheet) {
-		super(parent);
-		lamps = RenderTypes.eyes(sheet);
+	FrecceLayer(VehicleRenderer vehicle) {
+		super(vehicle);
+		this.vehicle = vehicle;
 	}
 
 	@Override
 	public void submit(PoseStack pose, SubmitNodeCollector nodes, int light, VehicleRenderState state, float yRot, float xRot) {
 		if (state.hazard && state.blink) {
-			super.submit(pose, nodes, light, state, yRot, xRot);
+			nodes.order(1).submitModel(getParentModel(), state, pose, RenderTypes.eyes(vehicle.aspetto(state).indicators()), light, OverlayTexture.NO_OVERLAY, state.outlineColor);
 		}
-	}
-
-	@Override
-	public RenderType renderType() {
-		return lamps;
 	}
 }

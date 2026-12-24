@@ -1,83 +1,53 @@
 package it.trapanimafia.vehicles.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
+import it.trapanimafia.client.mesh.Mezzo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.vehicles.AutobotteEntity;
 import net.minecraft.client.animation.KeyframeAnimation;
-import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.AABB;
 
 /**
- * Draws the water tanker of the Protezione civile ({@link AutobotteModels}, made in Blockbench): the amber beacon always turning, the hose swinging and the
- * water running from it while the valve is open (the clip «eroga»).
+ * Draws the water tanker of the Protezione civile ({@link AutobotteModels}, tools/gen_mezzi.py): the amber beacon always turning, the hose swinging and the water running from it while the valve is open (the clip «eroga»).
  */
-public final class AutobotteRenderer extends EntityRenderer<AutobotteEntity, AutobotteRenderer.State> {
+public final class AutobotteRenderer extends EntityRenderer<AutobotteEntity, Mezzo.Stato> {
 	static final ModelLayerLocation LAYER = new ModelLayerLocation(TrapaniIds.id("autobotte"), "main");
-	private static final Identifier SKIN = TrapaniIds.id("textures/entity/acqua/autobotte.png");
-
-	public static final class State extends EntityRenderState {
-		boolean down;
-		float since, age;
-		float yRot;
+	private static Mezzo.Moto<Mezzo.Stato> moto(ModelPart root) {
+		KeyframeAnimation still = AutobotteModels.AUTOBOTTE_FERMO.bake(root), running = AutobotteModels.AUTOBOTTE_EROGA.bake(root);
+		return state -> (state.open ? running : still).apply((long) (state.age * 1000), 1f);
 	}
 
-	static final class Model extends EntityModel<State> {
-		private final KeyframeAnimation still, running;
-
-		Model(ModelPart root) {
-			super(root);
-			still = AutobotteModels.AUTOBOTTE_FERMO.bake(root);
-			running = AutobotteModels.AUTOBOTTE_EROGA.bake(root);
-		}
-
-		@Override
-		public void setupAnim(State state) {
-			super.setupAnim(state);
-			(state.down ? running : still).apply((long) (state.age * 1000), 1f);
-		}
-	}
-
-	private final Model model;
+	private final Mezzo<Mezzo.Stato> model;
 
 	public AutobotteRenderer(EntityRendererProvider.Context context) {
 		super(context);
-		model = new Model(context.bakeLayer(LAYER));
+		model = new Mezzo<>(context, LAYER, "autobotte", AutobotteRenderer::moto, TrapaniIds.id("textures/entity/acqua/autobotte.png"));
 		shadowRadius = 1.4f;
 	}
 
 	@Override
-	public State createRenderState() {
-		return new State();
+	public Mezzo.Stato createRenderState() {
+		return new Mezzo.Stato();
 	}
 
 	@Override
-	public void extractRenderState(AutobotteEntity truck, State state, float partial) {
+	public void extractRenderState(AutobotteEntity truck, Mezzo.Stato state, float partial) {
 		super.extractRenderState(truck, state, partial);
-		state.down = truck.open();
+		state.leggi(truck, partial, model);
+		state.open = truck.open();
 		state.since = truck.sinceChange(partial);
-		state.age = (truck.tickCount + partial) / 20f;
-		state.yRot = truck.getYRot(partial);
 	}
 
 	@Override
-	public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
-		pose.pushPose();
-		pose.rotateDegrees(Axis.YP, 180 - state.yRot);
-		pose.scale(-1, -1, 1);
-		pose.translate(0, -1.501, 0);
-		collector.submitModel(model, state, pose, SKIN, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
-		pose.popPose();
-		super.submit(state, pose, collector, camera);
+	public void submit(Mezzo.Stato state, PoseStack pose, SubmitNodeCollector nodes, CameraRenderState camera) {
+		model.disegna(state, pose, nodes);
+		super.submit(state, pose, nodes, camera);
 	}
 
 	@Override

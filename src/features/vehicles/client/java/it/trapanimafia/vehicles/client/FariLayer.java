@@ -2,29 +2,23 @@ package it.trapanimafia.vehicles.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.entity.RenderLayerParent;
-import net.minecraft.client.renderer.entity.layers.EyesLayer;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 
-/** The lamps of a vehicle that is driven in the evening, at night or in the rain: they shine by themselves. */
-final class FariLayer extends EyesLayer<VehicleRenderState, VehicleModel> {
-	private final RenderType lamps;
+/** The lamps of a vehicle that is driven in the evening, at night or in the rain: they shine by themselves; the blue ones by day too. */
+final class FariLayer extends RenderLayer<VehicleRenderState, VehicleModel> {
+	private final VehicleRenderer vehicle;
 
-	FariLayer(RenderLayerParent<VehicleRenderState, VehicleModel> parent, net.minecraft.resources.Identifier sheet) {
-		super(parent);
-		lamps = RenderTypes.eyes(sheet);
+	FariLayer(VehicleRenderer vehicle) {
+		super(vehicle);
+		this.vehicle = vehicle;
 	}
 
 	@Override
 	public void submit(PoseStack pose, SubmitNodeCollector nodes, int light, VehicleRenderState state, float yRot, float xRot) {
 		if (state.lights || state.siren) {
-			super.submit(pose, nodes, light, state, yRot, xRot);
+			nodes.order(1).submitModel(getParentModel(), state, pose, RenderTypes.eyes(vehicle.aspetto(state).lamps()), light, OverlayTexture.NO_OVERLAY, state.outlineColor);
 		}
-	}
-
-	@Override
-	public RenderType renderType() {
-		return lamps;
 	}
 }

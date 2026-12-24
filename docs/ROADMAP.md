@@ -299,9 +299,11 @@ Oggi la mod non ha blocchi propri: panchine, tavolini, balconi, lampioni e semaf
 **Modelli in mesh e mezzi nuovi** (23 dicembre 2026, da [studi/NAPULICRAFT_3_MODELLI.md](studi/NAPULICRAFT_3_MODELLI.md))
 ✅ L'emblema tondo del leggio [NC3-216]; i ripiani del candeliere votivo sulle loro gambe [NC3-224]. ✅ Chi è seduto si alza se la sedia non c'è più [NC3-325].
 ✅ **Il corredo**: superfici, anelli, tubi, toppe che seguono la carrozzeria e disegni proiettati, in Python e attraverso il MCP di Blockbench (`tools/mesh_bb.py`) [NC3-201]; caricati nei `ModelPart` di sempre (`core` client, `MeshParts`), con il modello a scatole come riserva [NC3-202].
-🟡 **La prova**: l'utilitaria nuova (`tools/gen_mezzi.py`: 1.293 facce, passaruota, vetri con gli interni dietro, ruote con la spalla) [NC3-206]; il proprietario deve dire se gli piace prima di rifare gli altri mezzi.
-⏳ Vetro trasparente in una passata a parte [NC3-203], mesh nei blocchi [NC3-204]. Poi motorino, cabina dei camion, autobus, spazzatrice, testata del treno, scafi [NC3-207, 208, 211, 212, 214, 237]; ruote vere per tutti [NC3-213]; le mani sul volante e sul manubrio [NC3-209]; molte livree da un modello [NC3-239].
-⏳ **Arredi**: caratteri che si leggono, reti a un pixel, palle rotonde, circolo e palestra, statue e fontane, verde che non è un cubo [NC3-215, 217, 218, 219, 221, 222]; un volto a chi lavora sullo sfondo [NC3-225]; movimenti senza sorpassi [NC3-226].
+✅ **La prova**: l'utilitaria nuova (`tools/gen_mezzi.py`: passaruota, vetri con gli interni dietro, ruote con la spalla) [NC3-206]. Il 24 dicembre 2026 il proprietario ha detto di rifare così tutti i mezzi.
+✅ **La flotta su strada, 23 mezzi**: motorino, bici, monopattino, motocarro del fruttivendolo, fuoristrada, trattore [NC3-208]; una cabina sola per autocarro, cisterna, autoarticolato del porto, autobotte, carro attrezzi, cestello, compattatore e autopompa [NC3-207]; furgoni dei traslochi e dei corrieri; autobus, minibus e corriera [NC3-212]; spazzatrice, escavatore e rullo [NC3-214]. Ruote vere per tutti [NC3-213], scritte cinque per sette [NC3-215 in parte], molte livree da un modello [NC3-239].
+✅ **Nel gioco**: i vetri in una passata a parte [NC3-203]; oltre 48 blocchi il modello a scatole [NC3-205]; le ruote girano quanto il mezzo si muove, anche indietro, e sterzano; bici, motorino e monopattino si piegano in curva; le mani di chi guida sul volante e sul manubrio [NC3-209]. Da vedere nel gioco.
+⏳ Mesh nei blocchi [NC3-204]. Scafi, testata del treno, elicottero e aereo da lancio [NC3-211, 237, 210].
+⏳ **Arredi**: caratteri che si leggono anche sulle insegne, reti a un pixel, palle rotonde, circolo e palestra, statue e fontane, verde che non è un cubo [NC3-215, 217, 218, 219, 221, 222]; un volto a chi lavora sullo sfondo [NC3-225]; movimenti senza sorpassi [NC3-226].
 ⏳ **Il collaudo**: il collaudatore dei modelli, il foglio di prova, i pezzi sospesi [NC3-227, 228, 224]. Il gesto con il suo momento di contatto [NC3-345].
 ⏳ La copia del giornale che resta quella del giorno in cui la si è comprata [NC3-129].
 
@@ -861,4 +863,4 @@ Tocca il disegno di tutto il mondo: si fa insieme e si guarda insieme nel gioco.
 ⏳ Collaudo finale, quando tutte le altre fasi sono fatte: l'autotest nel gioco su ogni fase, la batteria completa dei test, le anteprime confrontate con le foto, il server dedicato con la prova di carico (serve l'EULA di Minecraft, che accetta il proprietario) e i report di rilascio.
 ⏳ Facce che nessuno vede tolte alla fonte [NC2-30]; prove dentro il gioco con i GameTest di Fabric, che usano il server di Minecraft: si accendono solo con il sì del proprietario, come per l'EULA [NC2-28].
 
-⏳ Da lontano il modello semplice [NC3-205]; prove «una volta sola» su ogni funzione di denaro [NC3-350]; il tempo delle cose che si montano, misurato nei 25 comuni [NC3-322].
+✅ Da lontano il modello semplice [NC3-205]. ⏳ Prove «una volta sola» su ogni funzione di denaro [NC3-350]; il tempo delle cose che si montano, misurato nei 25 comuni [NC3-322].

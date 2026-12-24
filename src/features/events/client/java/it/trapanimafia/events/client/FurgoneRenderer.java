@@ -1,50 +1,42 @@
 package it.trapanimafia.events.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
+import it.trapanimafia.client.mesh.Mezzo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.events.traslochi.FurgoneEntity;
 import net.minecraft.client.animation.KeyframeAnimation;
-import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.AABB;
 
+import java.util.function.Function;
+
 /**
- * Draws the removal van ({@link TraslochiModels}, made in Blockbench): the back doors swing open in a second when it has parked and close again before it
- * leaves; the clip «aperto» is played up to the moment the doors rest against the corners, and backwards to close them.
+ * Draws the removal van ({@link TraslochiModels}, tools/gen_mezzi.py): the back doors swing open in a second when it has parked and close again before it leaves; the clip «aperto» is played up to the moment the doors rest
+ * against the corners, and backwards to close them.
  */
-public final class FurgoneRenderer extends EntityRenderer<FurgoneEntity, FurgoneRenderer.State> {
+public final class FurgoneRenderer extends EntityRenderer<FurgoneEntity, Mezzo.Stato> {
 	static final ModelLayerLocation LAYER = new ModelLayerLocation(TrapaniIds.id("furgone_traslochi"), "main");
-	private static final Identifier SKIN = TrapaniIds.id("textures/entity/traslochi/furgone_traslochi.png");
 	/** Where the clip «aperto» has the doors open and still, in seconds; it loops after 1.5. */
 	private static final float OPEN = 1.4f, SWING = 0.9f;
 
-	public static final class State extends EntityRenderState {
-		boolean open;
-		float since;
-		float yRot;
+	private final Mezzo<Mezzo.Stato> model;
+
+	public FurgoneRenderer(EntityRendererProvider.Context context) {
+		super(context);
+		model = new Mezzo<>(context, LAYER, "furgone_traslochi", FurgoneRenderer::moto, TrapaniIds.id("textures/entity/traslochi/furgone_traslochi.png"));
+		shadowRadius = 1.4f;
 	}
 
-	static final class Model extends EntityModel<State> {
-		private final KeyframeAnimation shut, opening;
-
-		Model(ModelPart root) {
-			super(root);
-			shut = TraslochiModels.FURGONE_CHIUSO.bake(root);
-			opening = TraslochiModels.FURGONE_APERTO.bake(root);
-		}
-
-		@Override
-		public void setupAnim(State state) {
-			super.setupAnim(state);
+	private static Mezzo.Moto<Mezzo.Stato> moto(ModelPart root) {
+		KeyframeAnimation shut = TraslochiModels.FURGONE_CHIUSO.bake(root), opening = TraslochiModels.FURGONE_APERTO.bake(root);
+		Function<String, ModelPart> parts = root.createPartLookup();
+		ModelPart driver = parts.apply("driver"), mate = parts.apply("compagno");
+		return state -> {
 			if (state.open) {
 				opening.apply((long) (Math.min(OPEN, state.since) * 1000), 1f);
 			} else if (state.since < 1f) {
@@ -52,39 +44,32 @@ public final class FurgoneRenderer extends EntityRenderer<FurgoneEntity, Furgone
 			} else {
 				shut.apply(0L, 1f);
 			}
-		}
-	}
-
-	private final Model model;
-
-	public FurgoneRenderer(EntityRendererProvider.Context context) {
-		super(context);
-		model = new Model(context.bakeLayer(LAYER));
-		shadowRadius = 1.4f;
-	}
-
-	@Override
-	public State createRenderState() {
-		return new State();
+			// while the door is open who came with the van is about, not in the cab
+			for (ModelPart who : new ModelPart[] {driver, mate}) {
+				if (who != null) {
+					who.visible = !state.open;
+				}
+			}
+		};
 	}
 
 	@Override
-	public void extractRenderState(FurgoneEntity van, State state, float partial) {
+	public Mezzo.Stato createRenderState() {
+		return new Mezzo.Stato();
+	}
+
+	@Override
+	public void extractRenderState(FurgoneEntity van, Mezzo.Stato state, float partial) {
 		super.extractRenderState(van, state, partial);
+		state.leggi(van, partial, model);
 		state.open = van.open();
 		state.since = van.sinceChange(partial);
-		state.yRot = van.getYRot(partial);
 	}
 
 	@Override
-	public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
-		pose.pushPose();
-		pose.rotateDegrees(Axis.YP, 180 - state.yRot);
-		pose.scale(-1, -1, 1);
-		pose.translate(0, -1.501, 0);
-		collector.submitModel(model, state, pose, SKIN, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
-		pose.popPose();
-		super.submit(state, pose, collector, camera);
+	public void submit(Mezzo.Stato state, PoseStack pose, SubmitNodeCollector nodes, CameraRenderState camera) {
+		model.disegna(state, pose, nodes);
+		super.submit(state, pose, nodes, camera);
 	}
 
 	/** Six metres of van go well beyond the box of the entity. */

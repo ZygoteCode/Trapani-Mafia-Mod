@@ -40,9 +40,9 @@ class Region:
     def __init__(self, u, v, w, h):
         self.u, self.v, self.w, self.h = u, v, w, h
 
-    def at(self, a, b):
-        """The place in the sheet of a point from 0 to 1 across and down."""
-        return self.u + min(1, max(0, a)) * self.w, self.v + min(1, max(0, b)) * self.h
+    def at(self, a, b, edge=0.02):
+        """The place in the sheet of a point from 0 to 1 across and down; never quite on its border, where a pixel of what is beside it could be taken."""
+        return self.u + edge + min(1, max(0, a)) * (self.w - 2 * edge), self.v + edge + min(1, max(0, b)) * (self.h - 2 * edge)
 
     def middle(self):
         return self.at(0.5, 0.5)
@@ -53,6 +53,7 @@ class Mesh:
         self.img, self.size, self.grain = Image.new("RGBA", (w, h), (0, 0, 0, 0)), (w, h), grain
         self.rng = random.Random(seed)
         self.bones, self.quads, self.shelves, self.where = {}, [], [], {}
+        self.prese = None  # what the hands of who drives hold: the right one and the left one
 
     def bone(self, name, pivot, parent=None, turn=None):
         self.bones[name] = (parent, pivot, turn or (0, 0, 0))
@@ -81,6 +82,12 @@ class Mesh:
                 if c is not None:
                     self.img.putpixel((u + i, v + j), tuple(shade(c, 1 + self.rng.uniform(-grain, grain))) + (c[3] if len(c) > 3 else 255,))
         return Region(u, v, w, h)
+
+    def trim(self, step=32):
+        """The sheet no taller than it needs."""
+        w, h = self.size[0], min(self.size[1], -(-sum(s[1] for s in self.shelves) // step) * step)
+        self.img, self.size = self.img.crop((0, 0, w, h)), (w, h)
+        return self
 
     def swatch(self, colour, size=4):
         """A little of one colour, for what has no drawing: one takes its middle."""
@@ -184,7 +191,7 @@ class Mesh:
                     for (x, y, z), (u, v) in zip(points, uvs):
                         faces += [round(-(x - pivot[0]), 3), round(-(y - pivot[1]), 3), round(z - pivot[2], 3), round(u / w, 5), round(v / h, 5)]
             out.append({"nome": name, **({"sopra": parent} if parent else {}), "posto": [round(v + 0.0, 4) for v in at], "giro": [-turn[0], -turn[1], turn[2]], "facce": faces})
-        return {"ossa": out}
+        return {**({"prese": [round(v, 2) for p in self.prese for v in p]} if self.prese else {}), "ossa": out}
 
     def write(self, feature, name):
         folder = os.path.join(ROOT, "src", "features", feature, "client", "resources", "assets", "trapani_mafia", "meshes")

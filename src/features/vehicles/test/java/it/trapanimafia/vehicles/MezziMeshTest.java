@@ -3,6 +3,9 @@ package it.trapanimafia.vehicles;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import it.trapanimafia.client.mesh.MeshParts;
+import it.trapanimafia.client.mesh.Passata;
+import it.trapanimafia.client.mesh.Ruote;
+import it.trapanimafia.vehicles.client.VehicleModel;
 import it.trapanimafia.vehicles.client.VehicleModels;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.core.Direction;
@@ -12,17 +15,21 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.function.Function;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** The vehicles made of free faces (phase 15 [NC3-202, NC3-206]): read as the game reads them. */
+/** The models made of free faces of every feature (phase 15 [NC3-201...NC3-214]): read as the game reads them. */
 class MezziMeshTest {
-	private static final Path RESOURCES = Path.of("src/features/vehicles/client/resources/assets/trapani_mafia");
+	private static final Path FEATURES = Path.of("src/features");
+	/** More than this would weigh in a street full of traffic. */
+	private static final int MOST = 2_400;
 
 	private static Vector3f way(ModelPart.Polygon p) {
 		ModelPart.Vertex[] v = p.vertices();
@@ -31,7 +38,7 @@ class MezziMeshTest {
 	}
 
 	private static List<ModelPart.Polygon> faces(ModelPart part) {
-		List<ModelPart.Polygon> out = new java.util.ArrayList<>();
+		List<ModelPart.Polygon> out = new ArrayList<>();
 		part.visit(new com.mojang.blaze3d.vertex.PoseStack(), (pose, path, k, cube) -> out.addAll(List.of(cube.polygons)));
 		return out;
 	}
@@ -46,6 +53,34 @@ class MezziMeshTest {
 			sign = here;
 		}
 		return sign;
+	}
+
+	/** Every mesh of the mod. */
+	private static List<Path> meshes() throws IOException {
+		List<Path> out = new ArrayList<>();
+		try (Stream<Path> features = Files.list(FEATURES)) {
+			for (Path feature : features.sorted().toList()) {
+				Path folder = feature.resolve("client/resources/assets/trapani_mafia/meshes");
+				if (Files.isDirectory(folder)) {
+					try (Stream<Path> files = Files.list(folder)) {
+						files.sorted().forEach(out::add);
+					}
+				}
+			}
+		}
+		return out;
+	}
+
+	private static String name(Path file) {
+		return file.getFileName().toString().replace(".json", "");
+	}
+
+	private static JsonObject text(Path file) throws IOException {
+		return JsonParser.parseString(Files.readString(file)).getAsJsonObject();
+	}
+
+	private static VehicleType kind(String name) {
+		return Stream.of(VehicleType.values()).filter(k -> k.id().equals(name)).findFirst().orElse(null);
 	}
 
 	@Test
@@ -70,56 +105,103 @@ class MezziMeshTest {
 	}
 
 	@Test
-	void theVehiclesAreWhole() throws IOException {
+	void everyModelIsWhole() throws IOException {
 		float sign = game();
-		int read = 0;
-		try (Stream<Path> files = Files.list(RESOURCES.resolve("meshes"))) {
-			for (Path file : files.toList()) {
-				String name = file.getFileName().toString().replace(".json", "");
-				VehicleType kind = Stream.of(VehicleType.values()).filter(k -> k.id().equals(name)).findFirst().orElse(null);
-				JsonObject text = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
-				ModelPart root = MeshParts.legge(text);
-				List<ModelPart.Polygon> all = faces(root);
-				System.out.println("  " + name + ": " + all.size() + " facce");
-				assertTrue(all.size() < 2_400, name + " has too many faces: " + all.size());
-				for (ModelPart.Polygon p : all) {
-					assertEquals(1, new Vector3f(p.normal()).length(), 1e-3);
-					assertEquals(sign, Math.signum(way(p).dot(new Vector3f(p.normal()))), name);
-					for (ModelPart.Vertex v : p.vertices()) {
-						assertTrue(v.u() >= 0 && v.u() <= 1 && v.v() >= 0 && v.v() <= 1, name + ": off the sheet");
-					}
+		List<Path> all = meshes();
+		assertTrue(all.size() >= 23, "only " + all.size());
+		for (Path file : all) {
+			String name = name(file);
+			ModelPart root = MeshParts.legge(text(file));
+			List<ModelPart.Polygon> faces = faces(root);
+			System.out.println("  " + name + ": " + faces.size() + " facce");
+			assertTrue(faces.size() < MOST, name + " has too many faces: " + faces.size());
+			for (ModelPart.Polygon p : faces) {
+				assertEquals(1, new Vector3f(p.normal()).length(), 1e-3);
+				assertEquals(sign, Math.signum(way(p).dot(new Vector3f(p.normal()))), name);
+				for (ModelPart.Vertex v : p.vertices()) {
+					assertTrue(v.u() >= 0 && v.u() <= 1 && v.v() >= 0 && v.v() <= 1, name + ": off the sheet");
 				}
-				float[] low = {-99};
-				root.visit(new com.mojang.blaze3d.vertex.PoseStack(), (pose, path, k, cube) -> {
+			}
+			Path textures = file.getParent().resolveSibling("textures/entity");
+			if (kind(name) != null) {
+				for (String sheet : new String[] {"0", "1", "2", "3", "luci", "frecce"}) {
+					assertTrue(Files.exists(textures.resolve("veicolo/" + name + "_mesh_" + sheet + ".png")), name + " " + sheet);
+				}
+			} else {
+				assertTrue(Files.exists(textures.resolve("mezzi/" + name + "_0.png")), name);
+				assertTrue(Files.exists(textures.resolve("mezzi/" + name + "_luci.png")), name + " luci");
+			}
+		}
+	}
+
+	/** What rolls on the road stands on it, and its wheels are as high as they are round. */
+	@Test
+	void theyStandOnTheRoad() throws IOException {
+		for (Path file : meshes()) {
+			ModelPart root = MeshParts.legge(text(file));
+			Ruote wheels = new Ruote(root);
+			if (wheels.nomi().isEmpty()) {
+				continue;
+			}
+			float[] low = {-99};
+			root.visit(new com.mojang.blaze3d.vertex.PoseStack(), (pose, path, k, cube) -> {
+				if (path.contains("wheel")) {
 					for (ModelPart.Polygon p : cube.polygons) {
 						for (ModelPart.Vertex v : p.vertices()) {
 							low[0] = Math.max(low[0], pose.pose().transformPosition(new Vector3f(v.worldX(), v.worldY(), v.worldZ())).y * 16);
 						}
 					}
-				});
-				assertEquals(24, low[0], 0.35, name + " stands on the road");
-				for (String sheet : new String[] {"0", "1", "2", "3", "luci", "frecce"}) {
-					assertTrue(Files.exists(RESOURCES.resolve("textures/entity/veicolo/" + name + "_mesh_" + sheet + ".png")), name + " " + sheet);
 				}
-				if (kind != null && kind.soloFacce()) {
-					for (String bone : new String[] {"driver", "vetri", "lampo_destro", "lampo_sinistro"}) {
-						assertTrue(root.getChild("body").hasChild(bone), name + ": " + bone);
-					}
-					new it.trapanimafia.vehicles.client.VehicleModel(root, VehicleModels.wheels(kind));
-				} else if (kind != null) {
-					ModelPart body = root.getChild("body");
-					for (String wheel : VehicleModels.wheels(kind)) {
-						assertNotNull(body.getChild(wheel), wheel);
-					}
-					ModelPart before = VehicleModels.create(kind).bakeRoot().getChild("body"); // what was moved, shown or hidden has kept its name
-					for (String bone : new String[] {"driver", "vetri", "taxi_sign", "venditore", "load", "ombrellone", "scuola", "istruttore", "rimorchio"}) {
-						assertEquals(before.hasChild(bone), body.hasChild(bone), name + ": " + bone);
-					}
-					new it.trapanimafia.vehicles.client.VehicleModel(root, VehicleModels.wheels(kind));
-				}
-				read++;
-			}
+			});
+			assertEquals(24, low[0], 0.35, name(file) + " stands on the road");
+			assertTrue(wheels.passo() > 0.8 && wheels.passo() < 7, name(file) + ": " + wheels.passo());
 		}
-		assertTrue(read > 0);
+	}
+
+	/** The vehicles of the players and of the traffic: what was moved, shown or hidden in the model of boxes has kept its name, and both can be posed. */
+	@Test
+	void theVehiclesKeepTheirParts() throws IOException {
+		int read = 0;
+		for (Path file : meshes()) {
+			VehicleType kind = kind(name(file));
+			if (kind == null) {
+				continue;
+			}
+			ModelPart root = MeshParts.legge(text(file));
+			Function<String, ModelPart> parts = root.createPartLookup();
+			assertTrue(text(file).has("prese"), name(file) + ": where are the hands?");
+			assertNotNull(parts.apply("driver"), name(file));
+			for (Passata pass : Passata.values()) {
+				new VehicleModel(root, pass);
+			}
+			if (kind.soloFacce()) {
+				for (String bone : new String[] {"vetri", "lampo_destro", "lampo_sinistro"}) {
+					assertNotNull(parts.apply(bone), name(file) + ": " + bone);
+				}
+			} else {
+				ModelPart before = VehicleModels.create(kind).bakeRoot();
+				assertEquals(new Ruote(before).nomi(), new Ruote(root).nomi(), name(file));
+				for (String bone : new String[] {"driver", "taxi_sign", "venditore", "load", "ombrellone", "scuola", "istruttore", "rimorchio", "carico_uva", "carico_olive", "carico_fieno"}) {
+					assertEquals(before.createPartLookup().apply(bone) != null, parts.apply(bone) != null, name(file) + ": " + bone);
+				}
+				new VehicleModel(before, Passata.TUTTO);
+			}
+			read++;
+		}
+		assertEquals(VehicleType.values().length, read, "every kind has a model of free faces");
+	}
+
+	/** In the pass of the body the glass is out of sight, in that of the glass nothing else is drawn. */
+	@Test
+	void theGlassGoesByItself() throws IOException {
+		Path file = meshes().stream().filter(f -> name(f).equals("utilitaria")).findFirst().orElseThrow();
+		ModelPart root = MeshParts.legge(text(file));
+		Passata.Ossa bones = new Passata.Ossa(root);
+		ModelPart glass = root.createPartLookup().apply("vetri"), body = root.getChild("body");
+		Passata.CORPO.apply(bones);
+		assertTrue(!glass.visible && !body.skipDraw);
+		Passata.VETRI.apply(bones);
+		assertTrue(glass.visible && !glass.skipDraw && body.skipDraw);
+		assertTrue(root.getAllParts().stream().filter(p -> !p.skipDraw).toList().equals(glass.getAllParts()));
 	}
 }
