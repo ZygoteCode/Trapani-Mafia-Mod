@@ -276,6 +276,11 @@ class CityPreviewTest {
 					up += raised ? 1 : 0;
 					System.out.println("  " + t[0] + " " + x + "," + it.trapanimafia.world.CityTerrain.standY(x, z) + "," + z + " " + raised);
 				}
+			} else if (v[0].equals("vvf") && v[1].equals("pezzo")) { // a piece of theirs by itself: vvf/pezzo/<name>/<x>/<z>/<way>
+				int x = Integer.parseInt(v[3]), z = Integer.parseInt(v[4]), way = Integer.parseInt(v[5]);
+				boolean raised = town.raise(new it.trapanimafia.world.live.SetUps.SetUp("vvf/pezzo/" + up, x, z, 0, 24, () -> new it.trapanimafia.world.live.Pieces().add(v[2], x, it.trapanimafia.world.CityTerrain.standY(x, z), z, way).blocks()));
+				up += raised ? 1 : 0;
+				System.out.println("vvf pezzo " + v[2] + " " + x + "," + it.trapanimafia.world.CityTerrain.standY(x, z) + "," + z + " " + raised);
 			} else if (v[0].equals("vvf") && v[1].equals("sede")) { // the board of a station: vvf/sede/<id>
 				var s = it.trapanimafia.provincia.pompieri.Sedi.di(v[2]);
 				boolean raised = town.raise(new it.trapanimafia.world.live.SetUps.SetUp("vvf/bacheca", s.bx(), s.bz(), 0, 24,

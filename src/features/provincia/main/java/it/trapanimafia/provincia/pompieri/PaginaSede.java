@@ -23,6 +23,10 @@ public final class PaginaSede {
 	public record Chi(Volontario v, String who, boolean turno, String no) {
 	}
 
+	/** What the board of the airport tells of the drill: the best times, in tenths of a second, and why one cannot begin (null when one can). */
+	public record Pista(List<Map.Entry<String, Integer>> migliori, String no) {
+	}
+
 	private static final int RIGHE = 6;
 
 	private PaginaSede() {
@@ -49,7 +53,7 @@ public final class PaginaSede {
 	}
 
 	/** @param names who has given a hand, by the name of the call; {@code out} the trucks that are in the streets now */
-	public static Pagina di(Sedi.Sede s, long day, double hour, Map<String, String> names, Chi who, List<VehicleType> out) {
+	public static Pagina di(Sedi.Sede s, long day, double hour, Map<String, String> names, Chi who, List<VehicleType> out, Pista drill) {
 		Pagina.Penna w = new Pagina.Penna();
 		boolean night = hour < 8 || hour >= 20;
 		w.titolo(t("titolo." + s.id()));
@@ -58,7 +62,20 @@ public final class PaginaSede {
 		mezzi(w, s, out);
 		if (!s.territorio()) {
 			w.testo(t("compito." + s.id()));
+			if (drill != null) {
+				pista(w, drill, day);
+			}
 			return w.pagina("vvf");
+		}
+		if (s.id().equals("pantelleria")) { // who comes with the ferry
+			long landed = Rinforzi.arrivati(day);
+			if (landed >= 0) {
+				w.buono(t("rinforzi.ci_sono", Rinforzi.QUANTI, day - landed + 1));
+			} else if (Rinforzi.aspettano(day)) {
+				w.avviso(t("rinforzi.aspettano"));
+			} else {
+				w.piccolo(t("rinforzi.estate"));
+			}
 		}
 		w.riga();
 		righe(w, t("oggi"), registro(s, day, hour), names);
@@ -78,6 +95,29 @@ public final class PaginaSede {
 			w.dato(Component.literal(c.nome()), c.isola() && !c.id().equals(s.comune()) ? t("isola") : t("minuti", Math.max(3, (int) Math.round(2 + far(s, c) * 1.25))));
 		}
 		return w.pagina("vvf");
+	}
+
+	private static Component d(String key, Object... args) {
+		return Component.translatable(Pompieri.K + "pista." + key, args);
+	}
+
+	/** The drill on the mock plane: how it is done, the best, the button. */
+	private static void pista(Pagina.Penna w, Pista drill, long day) {
+		w.riga();
+		w.testo(d("titolo"));
+		w.piccolo(d("come"));
+		if (ProvaPista.giorno(day)) {
+			w.avviso(d("oggi", CityCalendar.clock(ProvaPista.ORA)));
+		}
+		int n = 1;
+		for (Map.Entry<String, Integer> e : drill.migliori()) {
+			w.dato(Component.literal(n++ + ". " + e.getKey()), d("tempo", e.getValue() / 10, e.getValue() % 10));
+		}
+		if (drill.no() == null) {
+			w.tasto(d("tasto"), "vvf:pista");
+		} else {
+			w.piccolo(d("no." + drill.no()));
+		}
 	}
 
 	/** The trucks: how many of each kind, how many are out, the plates. */

@@ -64,6 +64,11 @@ public record Opera(float giro, float alza, float allunga, long da, boolean chiu
 		return chiude ? this : new Opera(giro, alza, allunga, Math.max(now, da + TUTTO), true);
 	}
 
+	/** The monitor on the roof of the truck of the airport, turned and raised at once. */
+	public static Opera cannone(float giro, float alza, long now) {
+		return new Opera(giro, alza, 0, now - TUTTO, false);
+	}
+
 	/** The shutters and the mast. */
 	public static Opera aperta(long now) {
 		return new Opera(0, 0, 1, now, false);

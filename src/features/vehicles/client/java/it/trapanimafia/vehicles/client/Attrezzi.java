@@ -14,7 +14,7 @@ final class Attrezzi {
 	/** How far the beams of the legs come out, how far their feet go down; how far the mast rises; how far each length of a ladder and of a boom slides out, how long the rope of the hook is: units of the model. */
 	private static final float FUORI = 14, GIU = 2.4f, PALO = 30, SCALA = 86, GRU = 74, FUNE = 28, CALATA = 62;
 
-	private final ModelPart turret, first, second, third, basket, tip, rope, hook, right, left, rightFoot, leftFoot, shutters, mast, fireman;
+	private final ModelPart turret, first, second, third, basket, tip, rope, hook, right, left, rightFoot, leftFoot, shutters, mast, fireman, cannon;
 	private final boolean some;
 
 	Attrezzi(Function<String, ModelPart> parts) {
@@ -33,7 +33,8 @@ final class Attrezzi {
 		shutters = parts.apply("serrande");
 		mast = parts.apply("torre_faro");
 		fireman = parts.apply("pompiere_cesta");
-		some = turret != null || shutters != null;
+		cannon = parts.apply("cannone");
+		some = turret != null || shutters != null || cannon != null;
 	}
 
 	void muove(Opera.Posa p) {
@@ -45,6 +46,10 @@ final class Attrezzi {
 		}
 		if (p.ferma()) {
 			return;
+		}
+		if (cannon != null) { // the monitor on the roof, that follows who aims it
+			cannon.yRot += (float) Math.toRadians(p.giro());
+			cannon.xRot -= (float) Math.toRadians(p.alza());
 		}
 		if (right != null && left != null) {
 			// in the frame of a ModelPart the right side is where x is less than nothing

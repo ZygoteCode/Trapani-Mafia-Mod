@@ -178,7 +178,7 @@ class PompieriTest {
 			}
 		}
 		for (Sedi.Sede s : Sedi.all()) {
-			for (VitaCaserma.Chi o : VitaCaserma.altre(s, 8)) {
+			for (VitaCaserma.Chi o : VitaCaserma.altre(s, 40, 8)) {
 				CityRepository.Loaded there = CityRepository.over(o.x() - 20, o.z() - 20, o.x() + 20, o.z() + 20);
 				assertTrue(s.id().equals("comando") || Posto.libero(there, o.x(), o.z()), s.id() + " " + o);
 			}
@@ -352,10 +352,10 @@ class PompieriTest {
 			assertTrue(after.get(k - 1).uscita().ora() >= after.get(k).uscita().ora(), "the last first");
 		}
 		PaginaSede.Riga one = after.getFirst();
-		var page = PaginaSede.di(s, day, 24.5, Map.of(Uscite.nome(day, one.comune().id(), one.uscita().numero()), "Alex"), new PaginaSede.Chi(null, "a", false, "corso"), List.of(VehicleType.AUTOPOMPA, VehicleType.AUTOSCALA));
+		var page = PaginaSede.di(s, day, 24.5, Map.of(Uscite.nome(day, one.comune().id(), one.uscita().numero()), "Alex"), new PaginaSede.Chi(null, "a", false, "corso"), List.of(VehicleType.AUTOPOMPA, VehicleType.AUTOSCALA), null);
 		assertTrue(page.voci().size() < it.trapanimafia.realestate.compra.Pagina.MASSIMO);
-		it.trapanimafia.realestate.compra.PagineScritte.scrive("vvf_sede", Map.of("comando", page, "marsala", PaginaSede.di(Sedi.di("marsala"), 40, 11, Map.of(), new PaginaSede.Chi(new Volontario(2, 39, 0), "a", false, "corso"), List.of()),
-				"castelvetrano", PaginaSede.di(Sedi.di("castelvetrano"), 41, 11, Map.of(), new PaginaSede.Chi(new Volontario(4, 39, 13), "a", false, null), List.of())));
+		it.trapanimafia.realestate.compra.PagineScritte.scrive("vvf_sede", Map.of("comando", page, "marsala", PaginaSede.di(Sedi.di("marsala"), 40, 11, Map.of(), new PaginaSede.Chi(new Volontario(2, 39, 0), "a", false, "corso"), List.of(), null),
+				"castelvetrano", PaginaSede.di(Sedi.di("castelvetrano"), 41, 11, Map.of(), new PaginaSede.Chi(new Volontario(4, 39, 13), "a", false, null), List.of(), null)));
 	}
 
 	@Test

@@ -59,6 +59,12 @@ D'estate un fenicottero gonfiabile o un materassino, negli altri mesi una canoa 
 
 `SoccorsoMare` calcola la rotta sull'acqua: non attraversa mai la terra e resta a due blocchi da moli e scogli. Provato su tutti i comuni di costa: c'è una riva da cui partire in undici su dodici (manca Misiliscemi). Un gommone è ormeggiato davanti al nucleo nautico del porto. Gonfiabili e canoa in `tools/gen_soccorsi.py`, pezzi sulla riva in `tools/gen_mare.py`.
 
+## La prova sulla pista di Birgi (`ProvaPista`, `PistaBirgi`)
+Accanto alla sede dell'aeroporto c'è una sagoma d'aereo di ferro. Alla bacheca un volontario chiede la prova: al gong sale sul mezzo aeroportuale, percorre una sessantina di metri, si ferma entro 30 blocchi e **l'acqua del cannone sul tetto va dove guarda**. Tre fuochi, 4,5 secondi ciascuno, 45 secondi di serbatoio; quello lasciato a metà riprende piano. I tempi migliori vanno sulla bacheca. Ogni due settimane, alle 10:30 e mai con il maestrale, la fa la squadra e si guarda dalla recinzione. Solo particelle: nessun blocco brucia. **La sagoma e il prato sono inventati**, il percorso è verificato sul terreno vero.
+
+## I rinforzi di Pantelleria (`Rinforzi`)
+Da giugno a settembre quattro vigili in più, con il fuoristrada dei boschi. Arrivano con il traghetto da Trapani (`Mari`): se il mare lo tiene in porto aspettano, e la bacheca dell'isola lo dice.
+
 ## L'incendio in appartamento (`Appartamento`, `Fumo`, `InCasa`, `client/FumoClient`, `client/Termocamera`)
 **La casa è quella vera.** `Appartamento.di` prende la pianta dell'edificio dietro un portone (`world/gen/interior`), sceglie un appartamento fra il primo e il terzo piano con almeno tre stanze raggiungibili a piedi, decide quale stanza brucia (di solito la cucina), chi è ancora dentro e da quale finestra sulla strada esce il fumo. Provato in 9 luoghi di Trapani, Marsala, Mazara, Alcamo e Castelvetrano: 19 appartamenti diversi; la persona più lontana è a 22 passi dalla porta. Nei centri di Erice, Salemi e Gibellina non se ne trovano, perché le strade sono strette o le case basse.
 

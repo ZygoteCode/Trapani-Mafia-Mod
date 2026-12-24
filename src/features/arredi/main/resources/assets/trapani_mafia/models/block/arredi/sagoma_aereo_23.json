@@ -1,0 +1,161 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/esercitazioni/sagoma_aereo.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/esercitazioni",
+    "particle": "trapani_mafia:block/arredi/esercitazioni"
+  },
+  "elements": [
+    {
+      "name": "fusoliera_b_0",
+      "from": [
+        -8.0,
+        -7.0,
+        7.787
+      ],
+      "to": [
+        16.0,
+        23.0,
+        20.213
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            4,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            4,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fusoliera_b_1",
+      "from": [
+        -8.0,
+        1.787,
+        -1.0
+      ],
+      "to": [
+        16.0,
+        14.213,
+        29.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fusoliera_b_2",
+      "from": [
+        -7.98,
+        -7.0,
+        7.787
+      ],
+      "to": [
+        15.98,
+        23.0,
+        20.213
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "x",
+        "origin": [
+          4.0,
+          8.0,
+          14.0
+        ]
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            4,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            4,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fusoliera_b_3",
+      "from": [
+        -7.98,
+        1.787,
+        -1.0
+      ],
+      "to": [
+        15.98,
+        14.213,
+        29.0
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "x",
+        "origin": [
+          4.0,
+          8.0,
+          14.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            8,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

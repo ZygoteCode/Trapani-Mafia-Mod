@@ -96,7 +96,7 @@ final class VitaCaserma {
 	}
 
 	/** At the other stations: one before the board by day, two at the change of the shifts. */
-	static List<Chi> altre(Sedi.Sede s, double hour) {
+	static List<Chi> altre(Sedi.Sede s, long day, double hour) {
 		if (hour < 7.6 || hour > 20.6) {
 			return List.of();
 		}
@@ -107,17 +107,24 @@ final class VitaCaserma {
 		if (change) {
 			out.add(new Chi("bacheca/1", s.bx() + dx * 2 - dz * 2, s.bz() + dz * 2 + dx * 2, s.bx() + dx * 2, s.bz() + dz * 2, Gesto.SCRIVE, false));
 		}
+		if (s.id().equals("pantelleria") && Rinforzi.presenti(day)) { // two of the summer crew by their pick-up
+			double a = Math.toRadians(s.yaw());
+			int x = (int) Math.floor(s.mx() + Math.sin(a) * 9), z = (int) Math.floor(s.mz() - Math.cos(a) * 9);
+			out.add(new Chi("rinforzi/0", x + 3 * dx, z + 3 * dz, x, z, Gesto.SCRIVE, false));
+			out.add(new Chi("rinforzi/1", x + 3 * dx - dz * 2, z + 3 * dz + dx * 2, x, z, Gesto.TIRA_CORDA, true));
+		}
 		return out;
 	}
 
 	/** Every two seconds. */
 	static void tick(ServerLevel city) {
+		long day = CityCalendar.day(city.getOverworldClockTime());
 		double hour = CityCalendar.hour(city.getOverworldClockTime());
 		for (Sedi.Sede s : Sedi.all()) {
 			if (city.players().stream().noneMatch(p -> Math.hypot(p.getX() - s.bx(), p.getZ() - s.bz()) < 130)) {
 				continue;
 			}
-			for (Chi c : s.id().equals("comando") ? comando(hour) : altre(s, hour)) {
+			for (Chi c : s.id().equals("comando") ? comando(hour) : altre(s, day, hour)) {
 				CittadinoEntity e = InServizio.tiene(city, "caserma/" + s.id() + "/" + c.posto(), c.x(), c.z(), null, null);
 				if (e != null) {
 					CitizenAccessories.part(e, Abito.POMPIERE, c.elmo() ? Accessorio.ELMO_POMPIERE : null, null, null, c.gesto());

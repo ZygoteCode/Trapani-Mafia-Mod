@@ -1,0 +1,83 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/esercitazioni/sagoma_aereo.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/esercitazioni",
+    "particle": "trapani_mafia:block/arredi/esercitazioni"
+  },
+  "elements": [
+    {
+      "name": "porta",
+      "from": [
+        2.0,
+        -3.0,
+        14.97
+      ],
+      "to": [
+        10.0,
+        15.0,
+        15.07
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "finestrino_north_0",
+      "from": [
+        14.0,
+        8.0,
+        14.97
+      ],
+      "to": [
+        17.4,
+        13.0,
+        15.07
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fumo_north_0",
+      "from": [
+        13.2,
+        13.0,
+        14.96
+      ],
+      "to": [
+        18.4,
+        14.3,
+        15.07
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

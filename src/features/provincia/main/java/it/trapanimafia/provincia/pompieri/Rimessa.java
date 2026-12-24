@@ -111,6 +111,10 @@ final class Rimessa {
 		List<Flotta.Sosta> places = posti(s);
 		List<Assenza> away = assenze(s, day);
 		List<Presenza> out = new ArrayList<>();
+		if (s.id().equals("pantelleria") && Rinforzi.presenti(day)) { // the pick-up of the summer crew, behind the pumper
+			double a = Math.toRadians(s.yaw());
+			out.add(new Presenza(VehicleType.FUORISTRADA_VVF, s.mx() + Math.sin(a) * 9, s.mz() - Math.cos(a) * 9, s.yaw(), 0, 24));
+		}
 		for (int k = 0; k < places.size(); k++) {
 			Flotta.Sosta p = places.get(k);
 			double from = 0;

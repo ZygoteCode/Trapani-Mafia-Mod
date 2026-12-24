@@ -641,7 +641,7 @@ La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala ope
 ✅ Gli altri animali: il cane nel pozzo, il cavallo nel fango, il riccio nella rete, la biscia, il gabbiano con la lenza, lo sciame; il veterinario, il rifugio, le adozioni [VF-18, VF-19] (24 dicembre 2026).
 ✅ Le persone disperse: il piano di ricerca sulla mappa, il drone con la termocamera, il cane che segue la traccia, chi si era perso e il ritorno insieme [VF-28, VF-47 in parte] (24 dicembre 2026).
 ✅ Il soccorso in mare: il gommone del nucleo nautico da guidare, chi il vento ha portato al largo su un fenicottero gonfiabile, il salvagente, il ritorno con il rimorchio [VF-29] (24 dicembre 2026; resta fuori la ricerca di oggetti sul fondo).
-⏳ Aeroporto di Birgi, Pantelleria [VF-30, VF-31].
+✅ L'aeroporto di Birgi: la sagoma d'aereo, il cannone sul tetto da puntare con lo sguardo, i tempi sulla bacheca, la prova della squadra ogni due settimane [VF-30]; i rinforzi estivi di Pantelleria, che arrivano solo con il traghetto [VF-31] (24 dicembre 2026).
 
 **Territorio, prevenzione e persone**
 ⏳ Tempi di arrivo nei comuni, richiesta di una caserma, ordinanze di pulizia dei terreni, divieto di fuochi, ufficio di prevenzione, vigilanza agli eventi [VF-32, VF-33, VF-34, VF-35, VF-36, VF-37].
