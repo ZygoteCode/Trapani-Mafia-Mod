@@ -19,8 +19,11 @@ public final class PaginaSede {
 	record Riga(long day, Uscita uscita, Comuni.Profilo comune, int minuti) {
 	}
 
-	/** Who reads: what they are among the volunteers (null for nothing), their name for the questions, whether they are on a shift, why they cannot begin one (null when they can). */
-	public record Chi(Volontario v, String who, boolean turno, String no) {
+	/** Who reads: what they are among the volunteers (null for nothing), their name for the questions, whether they are on a shift, why they cannot begin one (null when they can), whether they may look the pumper over now. */
+	public record Chi(Volontario v, String who, boolean turno, String no, boolean controlli) {
+		public Chi(Volontario v, String who, boolean turno, String no) {
+			this(v, who, turno, no, false);
+		}
 	}
 
 	/** What the board of the airport tells of the drill: the best times, in tenths of a second, and why one cannot begin (null when one can). */
@@ -60,6 +63,13 @@ public final class PaginaSede {
 		w.dato(t("turno"), t(night ? "turno_notte" : "turno_giorno", String.valueOf(Uscite.turno(hour < 8 ? day - 1 : day, night))));
 		w.piccolo(t("numero"));
 		mezzi(w, s, out);
+		Flotta.Mezzo mended = Manutenzione.fermo(s, day);
+		if (mended != null) {
+			w.avviso(t("officina", Component.translatable(mended.tipo().nameKey()), mended.targa()));
+		}
+		if (who != null && who.controlli()) {
+			w.tasto(Component.translatable(Pompieri.K + "controlli.tasto"), "vvf:controlli");
+		}
 		if (!s.territorio()) {
 			w.testo(t("compito." + s.id()));
 			if (drill != null) {

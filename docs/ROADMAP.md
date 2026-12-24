@@ -650,7 +650,7 @@ La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala ope
 ✅ La vita in caserma ora per ora e la sala operativa giocabile: un turno di sei minuti, la mappa della provincia, le sedi con i mezzi che restano [VF-39, VF-40].
 ✅ Il vigile di mestiere: il bando, la prova scritta in aula magna, il colloquio, la graduatoria che scorre, il corso con i tre fuochi e il giuramento, le quattro squadre con i turni di giorno e di notte, cinque gradi con gli esami, i rapporti e le pratiche dell'ispettore [VF-38, VF-46] (24 dicembre 2026).
 ✅ Il percorso della torre a tempo, nel cortile interno di Milo [VF-42] (24 dicembre 2026; il salvataggio con la corda resta fuori).
-⏳ Manutenzione [VF-41].
+✅ La manutenzione: il foglio del mattino con gli strumenti da leggere, il mezzo in officina e il sostituto, il guasto che salta fuori per strada se nessuno l'ha visto [VF-41] (24 dicembre 2026; usura per chilometro e lavaggio restano fuori).
 ⏳ Santa Barbara, porte aperte, ringraziamenti, droni, ruoli per più giocatori, accessibilità [VF-43, VF-44, VF-45, VF-48, VF-49, VF-50].
 ✅ La città fa largo alla sirena: chi può accosta, poi si riparte uno alla volta [NC2-17].
 ⏳ La coda delle chiamate, uguale per meccanico, carro attrezzi, taxi e soccorsi [NC2-20].

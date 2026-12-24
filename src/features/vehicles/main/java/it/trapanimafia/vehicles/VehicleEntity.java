@@ -144,6 +144,14 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 		}
 	}
 
+	/** It stops here for something that was wrong with it: the hazard lights, the triangle behind it. Server side. */
+	public void siFerma() {
+		if (!brokenDown()) {
+			entityData.set(CONDITION, 0);
+			putTriangle();
+		}
+	}
+
 	/** Put back as new by the garage: the triangle is taken away. */
 	public void mend() {
 		entityData.set(CONDITION, 100);

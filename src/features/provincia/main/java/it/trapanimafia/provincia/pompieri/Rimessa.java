@@ -88,6 +88,10 @@ final class Rimessa {
 		calls.sort(Comparator.comparingDouble(Chiama::ora));
 		List<Flotta.Sosta> places = posti(s);
 		double[] back = new double[places.size()];
+		int mended = Manutenzione.posto(s, places, day);
+		if (mended >= 0) { // the one in the workshop goes nowhere today
+			back[mended] = 99;
+		}
 		List<Assenza> out = new ArrayList<>();
 		for (Chiama c : calls) {
 			for (VehicleType asked : c.caso.mezzi) {
@@ -115,8 +119,15 @@ final class Rimessa {
 			double a = Math.toRadians(s.yaw());
 			out.add(new Presenza(VehicleType.FUORISTRADA_VVF, s.mx() + Math.sin(a) * 9, s.mz() - Math.cos(a) * 9, s.yaw(), 0, 24));
 		}
+		int mended = Manutenzione.posto(s, places, day);
 		for (int k = 0; k < places.size(); k++) {
 			Flotta.Sosta p = places.get(k);
+			if (k == mended) {
+				if (s.id().equals("comando")) { // one sees it, with its nose to the doors
+					out.add(new Presenza(p.tipo(), Manutenzione.PONTE[0], Manutenzione.PONTE[1], (float) Manutenzione.PONTE[2], 0, 24));
+				}
+				continue;
+			}
 			double from = 0;
 			for (Assenza a : away) {
 				if (a.posto() == k) {

@@ -171,6 +171,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 		InMare.register();
 		PistaBirgi.register();
 		Carriere.register();
+		Officina.register();
 		DialogueOptions.register(new Pompieri());
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
@@ -188,6 +189,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 			PistaBirgi.clear();
 			CampoProve.clear();
 			Carriere.clear();
+			Officina.clear();
 			VitaCaserma.clear();
 			SalaOperativa.clear();
 			giorno = Long.MIN_VALUE;
@@ -229,7 +231,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 				long clock = city.getOverworldClockTime();
 				long day = CityCalendar.day(clock);
 				double hour = CityCalendar.hour(clock);
-				return PaginaSede.di(s, day, hour, aiutanti.di(city.getServer()), new PaginaSede.Chi(TurnoVolontario.di(p), p.getUUID().toString(), TurnoVolontario.inTurno(p), TurnoVolontario.perche(p, s, day, hour)), inStrada(s),
+				return PaginaSede.di(s, day, hour, aiutanti.di(city.getServer()), new PaginaSede.Chi(TurnoVolontario.di(p), p.getUUID().toString(), TurnoVolontario.inTurno(p), TurnoVolontario.perche(p, s, day, hour), Officina.puo(p, day, hour)), inStrada(s),
 						s.id().equals("birgi") ? new PaginaSede.Pista(PistaBirgi.migliori(city), PistaBirgi.perche(p, hour)) : null);
 			}
 
@@ -245,6 +247,10 @@ public final class Pompieri implements DialogueOptions.Provider {
 					return;
 				}
 				if (s != null && p.level() instanceof ServerLevel city && city.dimension() == TrapaniWorld.LEVEL && Math.hypot(p.getX() - s.bx(), p.getZ() - s.bz()) < 12) {
+					if (action.equals("controlli")) {
+						Officina.apre(p, s);
+						return;
+					}
 					if (action.equals("pista") && s.id().equals("birgi")) {
 						PistaBirgi.inizia(p, city);
 						return;

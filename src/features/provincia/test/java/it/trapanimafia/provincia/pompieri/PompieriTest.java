@@ -167,7 +167,8 @@ class PompieriTest {
 		it.trapanimafia.world.gen.monument.Column c = new it.trapanimafia.world.gen.monument.Column();
 		for (double h = 0; h < 24; h += 0.25) {
 			Set<String> places = new HashSet<>(), columns = new HashSet<>();
-			List<VitaCaserma.Chi> all = VitaCaserma.comando(h);
+			List<VitaCaserma.Chi> all = new ArrayList<>(VitaCaserma.comando(h));
+			all.addAll(VitaCaserma.ponte(h));
 			assertTrue(all.stream().filter(o -> o.posto().startsWith("sala/")).count() == 2);
 			for (VitaCaserma.Chi o : all) {
 				assertTrue(places.add(o.posto()) && columns.add(o.x() + "," + o.z()), h + " " + o);

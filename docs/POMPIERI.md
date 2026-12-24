@@ -141,6 +141,12 @@ Provato: chi sa il 95% delle risposte e corre in 30 secondi vince quasi sempre; 
 ## Il percorso della torre (`Percorso`, `CampoProve`)
 Nel cortile interno di Milo, dalle 8 alle 19, da chi tiene il cronometro: due sacchi di sabbia fino al segno, il muro da scavalcare, la trave senza toccare terra, il manichino in spalla fin dentro la torre, sedici blocchi di scala e la campana. Il tempo parte al fischio. Chi salta qualcosa viene richiamato e torna indietro; volare ferma il cronometro. I tempi migliori vanno alla bacheca insieme a quelli di tre colleghi inventati. Una corsa perfetta calcolata sul terreno vero dura 20 secondi. Pezzi in `tools/gen_esercitazioni.py`; anteprima con `TRAPANI_PAESE="vvf/percorso"`.
 
+## La manutenzione (`Manutenzione`, `Officina`, `PaginaOfficina`)
+- **Il controllo del mattino**: dalle 7 alle 12, alla bacheca di ogni sede, per chi ha fatto il corso o è di mestiere, una volta al giorno. Sette strumenti da leggere sull'autopompa, ognuno con il suo intervallo: si segna che cosa è fuori e si firma. **Gli intervalli sono numeri di gioco.** Tre mattine su cinque c'è qualcosa che non va.
+- **Trovato**: il mezzo va in officina per quel giorno e il suo posto davanti alla caserma resta vuoto. Un controllo giusto vale 9 €.
+- **Sfuggito**: salta fuori nel turno dello stesso giorno. Dopo il primo intervento il mezzo si ferma, e il turno finisce lì.
+- **Gli altri mezzi**: da soli finiscono in officina circa 13 giorni su cento, 21 a Pantelleria, dove sono più vecchi. La bacheca dice quale; a Milo lo si vede in officina con due vigili che ci lavorano, e alle chiamate va il sostituto. Una sede con un solo mezzo non lo perde mai.
+
 ## La prevenzione (`provincia/prevenzione`)
 Costi, multe e scadenze stanno in `data/trapani_mafia/pompieri/prevenzione.json` con `verificato: false`: **sono numeri di gioco**, quelli veri dipendono dall'attività e dal Comune.
 

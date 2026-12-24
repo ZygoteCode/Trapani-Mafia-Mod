@@ -53,6 +53,8 @@ final class TurnoVolontario {
 		/** Whether it is one's trade, and not a volunteer's shift; until when it lasts at most, in hours since the first day. */
 		final boolean mestiere;
 		final double fino;
+		/** What was wrong with the pumper this morning and nobody has seen, null for nothing. */
+		Manutenzione.Voce guasto;
 		int fatti;
 		boolean cerca, rientro;
 		long prossima, partiti;
@@ -161,7 +163,9 @@ final class TurnoVolontario {
 		(trade ? FATTO_CARRIERA : FATTO).put(p.getUUID(), of);
 		// a volunteer goes home in the evening; the others at eight, in the evening or in the morning
 		double until = !trade ? day * 24 + Volontario.regole().alle() + 2.5 : of * 24 + (Carriere.di(p).turno(of) == 1 ? 20.5 : 32.5);
-		TURNI.put(p.getUUID(), new Turno(truck.getUUID(), s, of, city.getGameTime(), trade, until));
+		Turno t = new Turno(truck.getUUID(), s, of, city.getGameTime(), trade, until);
+		t.guasto = Officina.sfuggito(p, s, day);
+		TURNI.put(p.getUUID(), t);
 		ItemStack helmet = new ItemStack(PersonaggiFeature.item(Accessorio.ELMO_POMPIERE));
 		if (!p.getInventory().contains(o -> o.is(helmet.getItem()))) {
 			p.getInventory().add(helmet);
@@ -288,6 +292,11 @@ final class TurnoVolontario {
 			}
 		}
 		t.prossima = p.level().getGameTime() + 260;
+		if (t.guasto != null && p.level() instanceof ServerLevel city && city.getEntity(t.mezzo) instanceof VehicleEntity v) { // what nobody has seen this morning: within the minute the shift is over
+			Officina.siFerma(p, t.guasto);
+			v.siFerma();
+			return;
+		}
 		if (t.fatti >= Volontario.regole().chiamate()) {
 			t.rientro = true;
 			meta(p, t.sede.bx(), t.sede.bz(), K + "meta_sede");

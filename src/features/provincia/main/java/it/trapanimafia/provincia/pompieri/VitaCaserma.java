@@ -155,6 +155,11 @@ final class VitaCaserma {
 		return out;
 	}
 
+	/** Who works at the truck that is in the workshop, by day. */
+	static List<Chi> ponte(double hour) {
+		return hour < 8.4 || hour > 18.4 || ora(hour) == Ora.PRANZO ? List.of() : List.of(new Chi("ponte/0", 5705, 793, 5708, 793, Gesto.TIRA_CORDA, false), new Chi("ponte/1", 5704, 797, 5708, 796, Gesto.SCRIVE, false));
+	}
+
 	/** The class in the hall, for a written test: eight more who bite their pens. */
 	static List<Chi> aula() {
 		List<Chi> out = new ArrayList<>();
@@ -181,13 +186,17 @@ final class VitaCaserma {
 			if (city.players().stream().noneMatch(p -> Math.hypot(p.getX() - s.bx(), p.getZ() - s.bz()) < 130)) {
 				continue;
 			}
-			for (Chi c : s.id().equals("comando") ? comando(hour) : altre(s, day, hour)) {
+			List<Chi> who = new ArrayList<>(s.id().equals("comando") ? comando(hour) : altre(s, day, hour));
+			if (s.id().equals("comando") && Manutenzione.officina(s, day) >= 0) {
+				who.addAll(ponte(hour));
+			}
+			for (Chi c : who) {
 				CittadinoEntity e = InServizio.tiene(city, "caserma/" + s.id() + "/" + c.posto(), c.x(), c.z(), null, null);
 				if (e != null) {
-					for (PaginaCarriera.Davanti who : PaginaCarriera.Davanti.values()) {
-						if (c.posto().equals(who.name())) {
-							RUOLI.values().remove(who);
-							RUOLI.put(e.residentId(), who);
+					for (PaginaCarriera.Davanti role : PaginaCarriera.Davanti.values()) {
+						if (c.posto().equals(role.name())) {
+							RUOLI.values().remove(role);
+							RUOLI.put(e.residentId(), role);
 						}
 					}
 					CitizenAccessories.part(e, Abito.POMPIERE, c.elmo() ? Accessorio.ELMO_POMPIERE : null, null, null, c.gesto());
