@@ -33,7 +33,10 @@ public final class AnimaleModel extends EntityModel<AnimaleRenderState> {
 		BISCIA("biscia", 1, 0.5f, 0.2f, 0.5f, true, SoccorsiModels::biscia, SoccorsiModels.BISCIA_RIPOSO, SoccorsiModels.BISCIA_ANNUSA, SoccorsiModels.BISCIA_FUGGE, SoccorsiModels.BISCIA_ARROTOLATA, SoccorsiModels.BISCIA_PASSI),
 		GABBIANO("gabbiano_ferito", 1, 0.4f, 0.2f, 0.3f, true, SoccorsiModels::gabbiano, SoccorsiModels.GABBIANO_RIPOSO, SoccorsiModels.GABBIANO_BECCA, SoccorsiModels.GABBIANO_AGITATO, SoccorsiModels.GABBIANO_ACCOVACCIATO, SoccorsiModels.GABBIANO_PASSI),
 		/** Not an animal: the drone of the searches. */
-		DRONE("drone_vvf", 1, 0.5f, 0.25f, 1f, false, SoccorsiModels::drone, SoccorsiModels.DRONE_RIPOSO, SoccorsiModels.DRONE_GUARDA, SoccorsiModels.DRONE_SEGNALA, SoccorsiModels.DRONE_FERMO, SoccorsiModels.DRONE_PASSI);
+		DRONE("drone_vvf", 1, 0.5f, 0.25f, 1f, false, SoccorsiModels::drone, SoccorsiModels.DRONE_RIPOSO, SoccorsiModels.DRONE_GUARDA, SoccorsiModels.DRONE_SEGNALA, SoccorsiModels.DRONE_FERMO, SoccorsiModels.DRONE_PASSI),
+		FENICOTTERO_GONFIABILE("fenicottero_gonfiabile", 1, 1f, 0f, 1f, false, SoccorsiModels::fenicottero, SoccorsiModels.FENICOTTERO_RIPOSO, SoccorsiModels.FENICOTTERO_RIPOSO, SoccorsiModels.FENICOTTERO_AGITA, SoccorsiModels.FENICOTTERO_RIPOSO, SoccorsiModels.FENICOTTERO_SCIA),
+		MATERASSINO("materassino", 2, 1f, 0f, 1f, false, SoccorsiModels::materassino, SoccorsiModels.MATERASSINO_RIPOSO, SoccorsiModels.MATERASSINO_RIPOSO, SoccorsiModels.MATERASSINO_AGITA, SoccorsiModels.MATERASSINO_RIPOSO, SoccorsiModels.MATERASSINO_SCIA),
+		CANOA("canoa", 2, 1f, 0f, 1f, false, SoccorsiModels::canoa, SoccorsiModels.CANOA_RIPOSO, SoccorsiModels.CANOA_RIPOSO, SoccorsiModels.CANOA_AGITA, SoccorsiModels.CANOA_RIPOSO, SoccorsiModels.CANOA_SCIA);
 
 		final String id;
 		final int coats;

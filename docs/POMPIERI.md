@@ -34,6 +34,7 @@ Codice in `src/features/provincia/main/java/it/trapanimafia/provincia/pompieri`.
 | `gabbiano` | un gabbiano con la lenza alla zampa, solo nei comuni di mare | furgone | cesta |
 | `sciame` | uno sciame d'api su un ramo | furgone | arnia |
 | `disperso` | una persona che non è tornata dalla campagna | furgone cinofili, autopompa | mappa, zaino, coperte |
+| `mare` | una persona portata al largo dal vento, solo nei comuni di mare e mai con il maestrale | furgone sommozzatori, gommone | cima, salvagente, coperte |
 
 Nessuno muore, nessun blocco viene distrutto, gli animali non muoiono, e niente spiega come nasce un incendio.
 
@@ -49,6 +50,14 @@ Ai margini di un paese qualcuno non è tornato: d'inverno e primavera cercava as
 3. **Il ritorno.** Chi è perso saluta da lontano; un clic, una coperta, e si torna insieme fino ai mezzi.
 
 Chi non va con il cane non perde niente: la squadra va da sola, e **trova sempre tutti**. Provato in dieci paesi: posti in otto, venti tracce percorribili. Pezzi in `tools/gen_ricerca.py`, cane e drone in `tools/gen_soccorsi.py`.
+
+## Il soccorso in mare (`SoccorsoMare`, `InMare`, `GommoneEntity`, `client/GommoneRenderer`)
+D'estate un fenicottero gonfiabile o un materassino, negli altri mesi una canoa senza pagaia: il vento di terra ci ha portato qualcuno 60-110 blocchi al largo. Il furgone si ferma dietro la spiaggia, la squadra vara il gommone.
+- **Chi ha fatto il corso** clicca sul salvagente e sta al timone: è una barca vera del gioco. Ci si avvicina, si rallenta (oltre 3 blocchi al secondo l'onda ribalterebbe tutto), un clic e parte il salvagente con la sua cima. Poi si torna, con il fenicottero a rimorchio.
+- **Chi non l'ha fatto** sale come passeggero e guidano loro.
+- **Senza nessuno** fa tutto la squadra. Se chi guida scende o sparisce, dopo sei secondi il timone torna a loro. Nessuno resta in mare.
+
+`SoccorsoMare` calcola la rotta sull'acqua: non attraversa mai la terra e resta a due blocchi da moli e scogli. Provato su tutti i comuni di costa: c'è una riva da cui partire in undici su dodici (manca Misiliscemi). Un gommone è ormeggiato davanti al nucleo nautico del porto. Gonfiabili e canoa in `tools/gen_soccorsi.py`, pezzi sulla riva in `tools/gen_mare.py`.
 
 ## L'incendio in appartamento (`Appartamento`, `Fumo`, `InCasa`, `client/FumoClient`, `client/Termocamera`)
 **La casa è quella vera.** `Appartamento.di` prende la pianta dell'edificio dietro un portone (`world/gen/interior`), sceglie un appartamento fra il primo e il terzo piano con almeno tre stanze raggiungibili a piedi, decide quale stanza brucia (di solito la cucina), chi è ancora dentro e da quale finestra sulla strada esce il fumo. Provato in 9 luoghi di Trapani, Marsala, Mazara, Alcamo e Castelvetrano: 19 appartamenti diversi; la persona più lontana è a 22 passi dalla porta. Nei centri di Erice, Salemi e Gibellina non se ne trovano, perché le strade sono strette o le case basse.

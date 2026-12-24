@@ -170,6 +170,59 @@ public final class SoccorsiModels {
 		return LayerDefinition.create(mesh, 64, 64);
 	}
 
+	public static LayerDefinition fenicottero() {
+		MeshDefinition mesh = new MeshDefinition();
+		PartDefinition root = mesh.getRoot();
+		PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 12).addBox(-6f, 0.4f, -6f, 12f, 1f, 12f), PartPose.offset(0f, 22f, 0f));
+		body.addOrReplaceChild("ciambella_0", CubeListBuilder.create().texOffs(0, 0).addBox(-5f, -3f, 7f, 10f, 6f, 6f), PartPose.offset(0f, -1f, 0f));
+		body.addOrReplaceChild("ciambella_1", CubeListBuilder.create().texOffs(0, 0).addBox(-5f, -3f, 7f, 10f, 6f, 6f, new CubeDeformation(0.05f)), PartPose.offsetAndRotation(0f, -1f, 0f, 0f, -0.7854f, 0f));
+		body.addOrReplaceChild("ciambella_2", CubeListBuilder.create().texOffs(0, 0).addBox(-5f, -3f, 7f, 10f, 6f, 6f), PartPose.offsetAndRotation(0f, -1f, 0f, 0f, -1.5708f, 0f));
+		body.addOrReplaceChild("ciambella_3", CubeListBuilder.create().texOffs(0, 0).addBox(-5f, -3f, 7f, 10f, 6f, 6f, new CubeDeformation(0.05f)), PartPose.offsetAndRotation(0f, -1f, 0f, 0f, -2.3562f, 0f));
+		body.addOrReplaceChild("ciambella_4", CubeListBuilder.create().texOffs(0, 0).addBox(-5f, -3f, 7f, 10f, 6f, 6f), PartPose.offsetAndRotation(0f, -1f, 0f, 0f, -3.1416f, 0f));
+		body.addOrReplaceChild("ciambella_5", CubeListBuilder.create().texOffs(0, 0).addBox(-5f, -3f, 7f, 10f, 6f, 6f, new CubeDeformation(0.05f)), PartPose.offsetAndRotation(0f, -1f, 0f, 0f, -3.927f, 0f));
+		body.addOrReplaceChild("ciambella_6", CubeListBuilder.create().texOffs(0, 0).addBox(-5f, -3f, 7f, 10f, 6f, 6f), PartPose.offsetAndRotation(0f, -1f, 0f, 0f, -4.7124f, 0f));
+		body.addOrReplaceChild("ciambella_7", CubeListBuilder.create().texOffs(0, 0).addBox(-5f, -3f, 7f, 10f, 6f, 6f, new CubeDeformation(0.05f)), PartPose.offsetAndRotation(0f, -1f, 0f, 0f, -5.4978f, 0f));
+		PartDefinition collo0 = body.addOrReplaceChild("collo_0", CubeListBuilder.create().texOffs(0, 25).addBox(-2.5f, -8f, -2.5f, 5f, 9f, 5f), PartPose.offsetAndRotation(0f, -3f, -10f, -0.3142f, 0f, 0f));
+		PartDefinition collo1 = collo0.addOrReplaceChild("collo_1", CubeListBuilder.create().texOffs(32, 0).addBox(-2f, -7f, -2f, 4f, 8f, 4f), PartPose.offsetAndRotation(0f, -7.4f, 0f, 0.5236f, 0f, 0f));
+		PartDefinition collo2 = collo1.addOrReplaceChild("collo_2", CubeListBuilder.create().texOffs(48, 0).addBox(-2f, -5f, -1.6f, 4f, 6f, 4f), PartPose.offsetAndRotation(0f, -6.6f, 0f, 0.9076f, 0f, 0f));
+		collo2.addOrReplaceChild("testa", CubeListBuilder.create().texOffs(64, 0).addBox(-2.5f, -2.4f, -4.4f, 5f, 5f, 6f)
+				.texOffs(0, 39).addBox(-1.5f, -0.4f, -7.4f, 3f, 3f, 3f)
+				.texOffs(12, 39).addBox(-1.5f, 1f, -8.8f, 3f, 4f, 2f), PartPose.offsetAndRotation(0f, -4.6f, 0.4f, -1.1519f, 0f, 0f));
+		body.addOrReplaceChild("coda", CubeListBuilder.create().texOffs(86, 0).addBox(-3f, -5f, -1f, 6f, 6f, 3f), PartPose.offsetAndRotation(0f, -4f, 12f, 0.4887f, 0f, 0f));
+		body.addOrReplaceChild("ala_destra", CubeListBuilder.create().texOffs(48, 12).addBox(-2f, -2f, -5f, 4f, 2f, 10f), PartPose.offsetAndRotation(-10f, -4f, 2f, 0f, 0f, -0.2443f));
+		body.addOrReplaceChild("ala_sinistra", CubeListBuilder.create().texOffs(48, 12).addBox(-2f, -2f, -5f, 4f, 2f, 10f), PartPose.offsetAndRotation(10f, -4f, 2f, 0f, 0f, 0.2443f));
+		return LayerDefinition.create(mesh, 128, 128);
+	}
+
+	public static LayerDefinition materassino() {
+		MeshDefinition mesh = new MeshDefinition();
+		PartDefinition root = mesh.getRoot();
+		root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(4.5f, -1.5f, -14f, 3f, 3f, 28f)
+				.texOffs(62, 0).addBox(1.5f, -1.6f, -14f, 3f, 3f, 28f)
+				.texOffs(0, 0).addBox(-1.5f, -1.5f, -14f, 3f, 3f, 28f)
+				.texOffs(62, 0).addBox(-4.5f, -1.6f, -14f, 3f, 3f, 28f)
+				.texOffs(0, 0).addBox(-7.5f, -1.5f, -14f, 3f, 3f, 28f)
+				.texOffs(0, 31).addBox(-7.5f, -3.5f, 14f, 15f, 4f, 5f)
+				.texOffs(0, 40).addBox(-7f, -2.5f, 12f, 1f, 1f, 1f), PartPose.offset(0f, 22.5f, 0f));
+		return LayerDefinition.create(mesh, 128, 64);
+	}
+
+	public static LayerDefinition canoa() {
+		MeshDefinition mesh = new MeshDefinition();
+		PartDefinition root = mesh.getRoot();
+		root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-5f, -4f, -10f, 10f, 6f, 20f)
+				.texOffs(0, 26).addBox(-4f, -3.6f, -17f, 8f, 5f, 7f)
+				.texOffs(30, 26).addBox(-3f, -3.2f, -23f, 6f, 4f, 6f)
+				.texOffs(54, 26).addBox(-1.5f, -3f, -28f, 3f, 3f, 5f)
+				.texOffs(70, 26).addBox(-4f, -3.6f, 10f, 8f, 5f, 7f)
+				.texOffs(100, 26).addBox(-3f, -3.2f, 17f, 6f, 4f, 6f)
+				.texOffs(0, 38).addBox(-1.5f, -3f, 23f, 3f, 3f, 5f)
+				.texOffs(0, 46).addBox(-3f, -4.7f, -5f, 6f, 1f, 11f)
+				.texOffs(0, 58).addBox(-2.5f, -8f, 4f, 5f, 4f, 1f)
+				.texOffs(0, 63).addBox(-1f, -4.2f, -25f, 2f, 1f, 1f), PartPose.offset(0f, 22f, 0f));
+		return LayerDefinition.create(mesh, 128, 128);
+	}
+
 	public static final AnimationDefinition CAVALLO_RIPOSO = AnimationDefinition.Builder.withLength(6f).looping()
 			.addAnimation("testa", turn(true, key(0f, 0f, 0f, 0f), key(1.6f, 6f, -14f, 0f), key(3.4f, -3f, 12f, 0f), key(6f, 0f, 0f, 0f)))
 			.addAnimation("coda", turn(true, key(0f, 0f, 0f, -8f), key(0.75f, 0f, 0f, 10f), key(1.5f, 0f, 0f, -8f), key(2.25f, 0f, 0f, 10f), key(3f, 0f, 0f, -8f), key(3.75f, 0f, 0f, 10f), key(4.5f, 0f, 0f, -8f), key(5.25f, 0f, 0f, 10f), key(6f, 0f, 0f, -8f)))
@@ -354,4 +407,31 @@ public final class SoccorsiModels {
 			.addAnimation("camera", turn(false, key(0f, 0f, 0f, 0f))).build();
 	public static final AnimationDefinition DRONE_PASSI = AnimationDefinition.Builder.withLength(0.6f).looping()
 			.addAnimation("body", turn(false, key(0f, 14f, 0f, 0f))).build();
+
+	public static final AnimationDefinition FENICOTTERO_RIPOSO = AnimationDefinition.Builder.withLength(4f).looping()
+			.addAnimation("body", turn(true, key(0f, -1.5f, 0f, -3f), key(1f, 1.5f, 0f, 3f), key(2f, -1.5f, 0f, -3f), key(3f, 1.5f, 0f, 3f), key(4f, -1.5f, 0f, -3f)))
+			.addAnimation("body", shift(new float[] {0f, 0f, -0.6f, 0f}, new float[] {0.5f, 0f, 0.6f, 0f}, new float[] {1f, 0f, -0.6f, 0f}, new float[] {1.5f, 0f, 0.6f, 0f}, new float[] {2f, 0f, -0.6f, 0f}, new float[] {2.5f, 0f, 0.6f, 0f}, new float[] {3f, 0f, -0.6f, 0f}, new float[] {3.5f, 0f, 0.6f, 0f}, new float[] {4f, 0f, -0.6f, 0f})).build();
+	public static final AnimationDefinition FENICOTTERO_AGITA = AnimationDefinition.Builder.withLength(1.6f).looping()
+			.addAnimation("body", turn(true, key(0f, -3f, 0f, -6f), key(0.4f, 3f, 0f, 6f), key(0.8f, -3f, 0f, -6f), key(1.2f, 3f, 0f, 6f), key(1.6f, -3f, 0f, -6f)))
+			.addAnimation("body", shift(new float[] {0f, 0f, -0.96f, 0f}, new float[] {0.4f, 0f, 0.96f, 0f}, new float[] {0.8f, 0f, -0.96f, 0f}, new float[] {1.2f, 0f, 0.96f, 0f}, new float[] {1.6f, 0f, -0.96f, 0f})).build();
+	public static final AnimationDefinition FENICOTTERO_SCIA = AnimationDefinition.Builder.withLength(0.6f).looping()
+			.addAnimation("body", turn(false, key(0f, 3f, 0f, 0f))).build();
+
+	public static final AnimationDefinition MATERASSINO_RIPOSO = AnimationDefinition.Builder.withLength(4f).looping()
+			.addAnimation("body", turn(true, key(0f, -2f, 0f, -4f), key(1f, 2f, 0f, 4f), key(2f, -2f, 0f, -4f), key(3f, 2f, 0f, 4f), key(4f, -2f, 0f, -4f)))
+			.addAnimation("body", shift(new float[] {0f, 0f, -0.5f, 0f}, new float[] {0.5f, 0f, 0.5f, 0f}, new float[] {1f, 0f, -0.5f, 0f}, new float[] {1.5f, 0f, 0.5f, 0f}, new float[] {2f, 0f, -0.5f, 0f}, new float[] {2.5f, 0f, 0.5f, 0f}, new float[] {3f, 0f, -0.5f, 0f}, new float[] {3.5f, 0f, 0.5f, 0f}, new float[] {4f, 0f, -0.5f, 0f})).build();
+	public static final AnimationDefinition MATERASSINO_AGITA = AnimationDefinition.Builder.withLength(1.6f).looping()
+			.addAnimation("body", turn(true, key(0f, -4f, 0f, -8f), key(0.4f, 4f, 0f, 8f), key(0.8f, -4f, 0f, -8f), key(1.2f, 4f, 0f, 8f), key(1.6f, -4f, 0f, -8f)))
+			.addAnimation("body", shift(new float[] {0f, 0f, -0.8f, 0f}, new float[] {0.4f, 0f, 0.8f, 0f}, new float[] {0.8f, 0f, -0.8f, 0f}, new float[] {1.2f, 0f, 0.8f, 0f}, new float[] {1.6f, 0f, -0.8f, 0f})).build();
+	public static final AnimationDefinition MATERASSINO_SCIA = AnimationDefinition.Builder.withLength(0.6f).looping()
+			.addAnimation("body", turn(false, key(0f, 3f, 0f, 0f))).build();
+
+	public static final AnimationDefinition CANOA_RIPOSO = AnimationDefinition.Builder.withLength(4f).looping()
+			.addAnimation("body", turn(true, key(0f, -2.5f, 0f, -5f), key(1f, 2.5f, 0f, 5f), key(2f, -2.5f, 0f, -5f), key(3f, 2.5f, 0f, 5f), key(4f, -2.5f, 0f, -5f)))
+			.addAnimation("body", shift(new float[] {0f, 0f, -0.5f, 0f}, new float[] {0.5f, 0f, 0.5f, 0f}, new float[] {1f, 0f, -0.5f, 0f}, new float[] {1.5f, 0f, 0.5f, 0f}, new float[] {2f, 0f, -0.5f, 0f}, new float[] {2.5f, 0f, 0.5f, 0f}, new float[] {3f, 0f, -0.5f, 0f}, new float[] {3.5f, 0f, 0.5f, 0f}, new float[] {4f, 0f, -0.5f, 0f})).build();
+	public static final AnimationDefinition CANOA_AGITA = AnimationDefinition.Builder.withLength(1.6f).looping()
+			.addAnimation("body", turn(true, key(0f, -5f, 0f, -10f), key(0.4f, 5f, 0f, 10f), key(0.8f, -5f, 0f, -10f), key(1.2f, 5f, 0f, 10f), key(1.6f, -5f, 0f, -10f)))
+			.addAnimation("body", shift(new float[] {0f, 0f, -0.8f, 0f}, new float[] {0.4f, 0f, 0.8f, 0f}, new float[] {0.8f, 0f, -0.8f, 0f}, new float[] {1.2f, 0f, 0.8f, 0f}, new float[] {1.6f, 0f, -0.8f, 0f})).build();
+	public static final AnimationDefinition CANOA_SCIA = AnimationDefinition.Builder.withLength(0.6f).looping()
+			.addAnimation("body", turn(false, key(0f, 3f, 0f, 0f))).build();
 }

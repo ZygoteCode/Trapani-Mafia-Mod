@@ -43,7 +43,7 @@ public final class Uscite {
 	private static double[] pesi(boolean wind, boolean flood, int people) {
 		double town = Math.min(1, people / 30_000.0);
 		return new double[] {3, wind ? 6 : 0, 3, 2, 2.5, flood ? 8 : 0, 1 + town, 0.8 + 0.8 * town, wind ? 2 : 0.7, wind ? 2.5 : 0, 0.6 + town, people < 12_000 ? 0 : 0.4 + 1.6 * town, 0.7, 0.5 + 0.7 * town,
-				1.1 - 0.7 * town, 0.7 - 0.4 * town, 1.0 - 0.5 * town, 0.8, 0.6, 0.9, 0.6 - 0.35 * town};
+				1.1 - 0.7 * town, 0.7 - 0.4 * town, 1.0 - 0.5 * town, 0.8, 0.6, 0.9, 0.6 - 0.35 * town, wind ? 0 : 0.8};
 	}
 
 	public static List<Uscita> del(long day, Comuni.Profilo town) {
@@ -54,6 +54,7 @@ public final class Uscite {
 		SplittableRandom rng = new SplittableRandom(day * 0x9E3779B97F4A7C15L ^ town.hashCode() * 0x5DEECE66DL ^ 0x115L);
 		double[] weights = pesi(w, people);
 		weights[Caso.GABBIANO.ordinal()] *= coast ? 1 : 0; // where there is no quay
+		weights[Caso.MARE.ordinal()] *= mare(coast, Tempo.mese(day));
 		double sum = DoubleStream.of(weights).sum();
 		// the bad weather does not take the place of the rest, it comes on top of it
 		double expected = attese(people) * sum / DoubleStream.of(pesi(false, false, people)).sum();
@@ -70,6 +71,11 @@ public final class Uscite {
 			out.add(new Uscita(k, DALLE + part * (k + 0.1 + rng.nextDouble() * 0.7), Caso.values()[c]));
 		}
 		return out;
+	}
+
+	/** How often the sea takes somebody out, by the month: in summer three times as often. */
+	static double mare(boolean coast, int month) {
+		return !coast ? 0 : month >= 6 && month <= 9 ? 1.8 : month >= 4 && month <= 10 ? 0.6 : 0.15;
 	}
 
 	/** The name of a call of a day, for who has helped in it. */

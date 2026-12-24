@@ -280,7 +280,7 @@ class PompieriTest {
 		assertEquals(Esito.BENE, w.aiuta(one, 100, true, false, "cono_stradale"));
 		for (Caso c : Caso.values()) {
 			assertEquals(c.secondi, c.passi.stream().mapToInt(Caso.Passo::secondi).sum());
-			assertTrue(c == Caso.DISPERSO || c.secondi >= 25 && c.secondi <= (c == Caso.APPARTAMENTO ? 110 : 75), c + " " + c.secondi);
+			assertTrue(c == Caso.DISPERSO || c.secondi >= 25 && c.secondi <= (c == Caso.APPARTAMENTO ? 110 : c == Caso.MARE ? 90 : 75), c + " " + c.secondi);
 			assertTrue(!c.mezzi.isEmpty() && c.mezzi.stream().allMatch(VehicleType::pompieri) && c.squadra() >= 3);
 		}
 	}
@@ -425,7 +425,7 @@ class PompieriTest {
 			CityRepository.Loaded data = CityRepository.over(at[0] - 100, at[1] - 100, at[0] + 100, at[1] + 100);
 			Sedi.Sede s = Sedi.vicina(at[0], at[1]);
 			for (Caso c : Caso.values()) {
-				if (c.dove == Caso.Dove.CAMPO || c.dove == Caso.Dove.MOLO) {
+				if (c.dove == Caso.Dove.CAMPO || c.dove == Caso.Dove.MOLO || c.dove == Caso.Dove.RIVA) {
 					continue; // not in the middle of a town: theAnimalsHaveTheirPlaces
 				}
 				int here = 0;

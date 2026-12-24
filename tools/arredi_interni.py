@@ -629,6 +629,8 @@ PIECES = {
     "indizio_cappello": dict(names=("Cappello di paglia", "Straw Hat", "Cappeddu di pagghia"), sound="wool", hard=0.2, soft=True, shape=[2, 0, 2, 14, 5, 14]),
     "indizio_bastone": dict(names=("Bastone da passeggio", "Walking Stick", "Vastuni"), sound="wood", hard=0.3, soft=True, shape=[3, 0, 2, 13, 15, 14]),
     "indizio_cesto": dict(names=("Cesto di asparagi", "Basket of Asparagus", "Panaru di spàraci"), sound="wood", hard=0.3, soft=True, shape=[1, 0, 3, 15, 9, 13]),
+    "salvagente_vvf": dict(names=("Salvagente del nucleo nautico", "Rescue Life Ring", "Sarvaggenti"), parts=TALL, sound="metal", hard=0.8, soft=True),
+    "cima_gommone": dict(names=("Cima del gommone", "Dinghy Rope", "Cima dû gummuni"), sound="wool", hard=0.4, soft=True, shape=[3, 0, 3, 13, 11, 13]),
     "gazebo_comando": dict(names=("Gazebo del posto di comando", "Command Post Gazebo", "Tenna dû postu di cumannu"), parts=HOUSE, sound="wool", hard=1.5, soft=True),
     "vasca_elicottero": dict(names=("Vasca per l'elicottero", "Helicopter Dip Tank", "Gebbia pi l'elicòttiru"), parts=[(x, 0, z) for z in (0, 1, 2) for x in (0, 1, 2)], sound="wool", hard=1),
     "cartello_bosco": dict(names=("Cartello dell'area bruciata", "Burnt Area Sign", "Cartellu dû voscu abbruciatu"), parts=TALL, sound="wood", hard=1),

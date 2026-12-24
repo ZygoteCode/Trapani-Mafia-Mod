@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-The animals the fire brigade is called for (phase 26 [VF-18, VF-28]): the horse, the dog (two of the street, and the one of the searches with its harness), the hedgehog, the grass snake, the gull with a line round its leg; and the drone of the searches, that moves as they do. Made through the
+The animals the fire brigade is called for (phase 26 [VF-18, VF-28]): the horse, the dog (two of the street, and the one of the searches with its harness), the hedgehog, the grass snake, the gull with a line round its leg; the drone of the searches, that moves as they do; and what the sea takes away with somebody on it: the pink flamingo one blows up, the air bed, the canoe. Made through the
 Blockbench MCP as tools/entita_bb.py says, with their clips: calm, busy with something, frightened, lying down, walking.
 
     python -P -E tools/gen_soccorsi.py [out.png]     projects (art/blockbench/fauna), SoccorsiModels.java, the textures of the coats
@@ -262,7 +262,78 @@ def drone():
     return f
 
 
-FIGURES = (("cavallo", cavallo, 2, "CavalloModel"), ("cane", cane, 3, "CaneSoccorsoModel"), ("riccio", riccio, 1, "RiccioModel"), ("biscia", biscia, 1, "BisciaModel"), ("gabbiano_ferito", gabbiano, 1, "GabbianoFeritoModel"), ("drone_vvf", drone, 1, "DroneModel"))
+def rocking(f, wide=3.0, high=0.6):
+    """What floats: it rocks, a little or a lot; the same for all it may be told to do."""
+    f.clip("riposo", 4, {"body": wave(4, 1, (wide * 0.5, 0, -wide), (-wide * 0.5, 0, wide)), "body/position": wave(4, 0.5, (0, -high, 0), (0, high, 0))})
+    f.clip("agita", 1.6, {"body": wave(1.6, 0.4, (wide, 0, -wide * 2), (-wide, 0, wide * 2)), "body/position": wave(1.6, 0.4, (0, -high * 1.6, 0), (0, high * 1.6, 0))})
+    f.clip("scia", 0.6, {"body": [(0, (-3, 0, 0))]}, adds=True)
+    return f
+
+
+def fenicottero_gonfiabile():
+    """The pink flamingo one blows up at the beach and that the wind takes out to sea (phase 26 [VF-29])."""
+    f = Figure(4560, 128, 128, 0.012)
+    pink, pale, black = hexc("#F083A8"), hexc("#FBC3D3"), hexc("#26262A")
+
+    def tube(side, i, j, w, h):
+        c = shade(pink, {"up": 1.08, "down": 0.78}.get(side, 1.04 - 0.05 * j))
+        return shade(pale, 1.0) if side == "up" and j == h // 2 and i % 5 != 0 else shade(c, 0.86) if i in (0, w - 1) and side != "down" else c
+    f.bone("body", (0, 2, 0))
+    for k in range(8):
+        name = "ciambella_%d" % k
+        f.bone(name, (0, 3, 0), "body", (0, 45 * k, 0))
+        f.box(name, name, (-5, 0, 7), (10, 6, 6), tube, 0.05 if k % 2 else 0, like=None if k == 0 else "ciambella_0")
+    f.box("body", "fondo", (-6, 0.6, -6), (12, 1, 12), lambda side, i, j, w, h: shade(pale, 0.9))
+    f.bone("collo_0", (0, 5, -10), "body", (18, 0, 0))
+    f.box("collo_0", "collo_0", (-2.5, 4, -12.5), (5, 9, 5), tube)
+    f.bone("collo_1", (0, 12.4, -10), "collo_0", (-30, 0, 0))
+    f.box("collo_1", "collo_1", (-2, 11.4, -12), (4, 8, 4), tube)
+    f.bone("collo_2", (0, 19, -10), "collo_1", (-52, 0, 0))
+    f.box("collo_2", "collo_2", (-2, 18, -11.6), (4, 6, 4), tube)
+    f.bone("testa", (0, 23.6, -9.6), "collo_2", (66, 0, 0))
+    f.box("testa", "testa", (-2.5, 21, -14), (5, 5, 6), lambda side, i, j, w, h: black if side in ("right", "left") and j == 1 and i == w - 3 else shade(pink, 1.04 if side == "up" else 0.98))
+    f.box("testa", "becco", (-1.5, 21, -17), (3, 3, 3), lambda side, i, j, w, h: hexc("#F7E3C6"))
+    f.box("testa", "punta", (-1.5, 18.6, -18.4), (3, 4, 2), lambda side, i, j, w, h: black)
+    f.bone("coda", (0, 6, 12), "body", (-28, 0, 0))
+    f.box("coda", "coda", (-3, 5, 11), (6, 6, 3), tube)
+    for name, s in (("destra", 1), ("sinistra", -1)):
+        f.bone("ala_" + name, (s * 10, 6, 2), "body", (0, 0, s * -14))
+        f.box("ala_" + name, "ala_" + name, (8 if s > 0 else -12, 6, -3), (4, 2, 10), lambda side, i, j, w, h: shade(pale, 0.94 if (i + j) % 3 == 0 else 1.0), like=None if s > 0 else "ala_destra")
+    return rocking(f)
+
+
+def materassino(coat=0):
+    """An air bed with its stripes and its pillow."""
+    a, b = ((hexc("#2F7FC0"), hexc("#F2F2EC")), (hexc("#E8752A"), hexc("#F5CF4A")))[coat]
+    f = Figure(4570 + coat, 128, 64, 0.012)
+    f.bone("body", (0, 1.5, 0))
+    for k in range(5):
+        c = a if k % 2 == 0 else b
+        f.box("body", "tubo_%d" % k, (-7.5 + 3 * k, 0.1 * (k % 2), -14), (3, 3, 28), lambda side, i, j, w, h, c=c: shade(c, {"up": 1.06 if i == 1 else 0.98, "down": 0.74}.get(side, 0.9)), like="tubo_%d" % (k % 2) if k > 1 else None)
+    f.box("body", "cuscino", (-7.5, 1, 14), (15, 4, 5), lambda side, i, j, w, h: shade(a, 1.0 if i // 3 % 2 == 0 else 1.14))
+    f.box("body", "valvola", (6, 3, 12), (1, 1, 1), lambda side, i, j, w, h: (240, 240, 236))
+    return rocking(f, 4.0, 0.5)
+
+
+def canoa(coat=0):
+    """A canoe that has lost its paddle."""
+    hull = (hexc("#E9B62E"), hexc("#D8432E"))[coat]
+    f = Figure(4580 + coat, 128, 128, 0.012)
+
+    def skin(side, i, j, w, h):
+        return shade(hull, {"up": 1.1, "down": 0.7}.get(side, 1.02 - 0.04 * j)) if not (side in ("right", "left") and j == 1) else (244, 244, 240)
+    f.bone("body", (0, 2, 0))
+    for name, a, b in (("centro", (-5, 0, -10), (10, 6, 20)), ("prua_0", (-4, 0.6, -17), (8, 5, 7)), ("prua_1", (-3, 1.2, -23), (6, 4, 6)), ("prua_2", (-1.5, 2, -28), (3, 3, 5)),
+                       ("poppa_0", (-4, 0.6, 10), (8, 5, 7)), ("poppa_1", (-3, 1.2, 17), (6, 4, 6)), ("poppa_2", (-1.5, 2, 23), (3, 3, 5))):
+        f.box("body", name, a, b, skin)
+    f.box("body", "pozzetto", (-3, 5.7, -5), (6, 1, 11), lambda side, i, j, w, h: (34, 34, 38) if side != "up" or 0 < i < w - 1 and 0 < j < h - 1 else (70, 72, 78))
+    f.box("body", "schienale", (-2.5, 6, 4), (5, 4, 1), lambda side, i, j, w, h: (52, 54, 60))
+    f.box("body", "maniglia_prua", (-1, 5.2, -25), (2, 1, 1), lambda side, i, j, w, h: (40, 42, 48))
+    return rocking(f, 5.0, 0.5)
+
+
+FIGURES = (("cavallo", cavallo, 2, "CavalloModel"), ("cane", cane, 3, "CaneSoccorsoModel"), ("riccio", riccio, 1, "RiccioModel"), ("biscia", biscia, 1, "BisciaModel"), ("gabbiano_ferito", gabbiano, 1, "GabbianoFeritoModel"), ("drone_vvf", drone, 1, "DroneModel"),
+           ("fenicottero_gonfiabile", fenicottero_gonfiabile, 1, "FenicotteroGonfiabileModel"), ("materassino", materassino, 2, "MaterassinoModel"), ("canoa", canoa, 2, "CanoaModel"))
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
@@ -284,6 +355,6 @@ if __name__ == "__main__":
         if len(sys.argv) > 1:
             entita_bb.sheet(mcp, sys.argv[1], [("fauna/cavallo", "riposo", 0, "three-quarter"), ("fauna/cavallo", "bruca", 0, "right"), ("fauna/cavallo", "paura", 0.4, "three-quarter"), ("fauna/cavallo", "sdraiato", 0, "three-quarter"),
                                                ("fauna/cane", "riposo", 0, "three-quarter"), ("fauna/cane", "annusa", 0.5, "right"), ("fauna/cane", "seduto", 0, "three-quarter"), ("fauna/riccio", "riposo", 0, "three-quarter"),
-                                               ("fauna/riccio", "palla", 0, "three-quarter"), ("fauna/biscia", "riposo", 0, "three-quarter"), ("fauna/biscia", "arrotolata", 0, "top"), ("fauna/gabbiano_ferito", "riposo", 0, "three-quarter"), ("fauna/drone_vvf", "riposo", 0, "three-quarter"), ("fauna/drone_vvf", "guarda", 0.7, "right"), ("fauna/drone_vvf", "fermo", 0, "top"), ("fauna/cane", "abbaia", 0.3, "three-quarter")], cols=4, size=420)
+                                               ("fauna/riccio", "palla", 0, "three-quarter"), ("fauna/biscia", "riposo", 0, "three-quarter"), ("fauna/biscia", "arrotolata", 0, "top"), ("fauna/gabbiano_ferito", "riposo", 0, "three-quarter"), ("fauna/drone_vvf", "riposo", 0, "three-quarter"), ("fauna/fenicottero_gonfiabile", "riposo", 0, "three-quarter"), ("fauna/materassino", "riposo", 0, "three-quarter"), ("fauna/canoa", "riposo", 0, "three-quarter")], cols=4, size=420)
     finally:
         mcp.close()

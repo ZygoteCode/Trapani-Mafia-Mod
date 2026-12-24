@@ -73,7 +73,7 @@ public final class Centrale {
 			Caso what = null;
 			while (what == null) {
 				Caso c = Caso.values()[rng.nextInt(Caso.values().length)];
-				boolean fits = c != Caso.CANTINA && (wind || c != Caso.RAMO && c != Caso.ALBERO) && (c != Caso.ASCENSORE || p.abitanti() > 12_000) && (c != Caso.GABBIANO || p.costa());
+				boolean fits = c != Caso.CANTINA && (wind || c != Caso.RAMO && c != Caso.ALBERO) && (c != Caso.ASCENSORE || p.abitanti() > 12_000) && (c != Caso.GABBIANO && c != Caso.MARE || p.costa()) && (c != Caso.MARE || !wind);
 				what = fits ? c : null;
 			}
 			double a = rng.nextDouble() * Math.PI * 2, far = rng.nextDouble() * (p.abitanti() > 25_000 ? 2_400 : 1_100);

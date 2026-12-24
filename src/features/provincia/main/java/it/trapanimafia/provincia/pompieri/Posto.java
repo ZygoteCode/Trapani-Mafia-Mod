@@ -31,9 +31,9 @@ import java.util.SplittableRandom;
  * @param casa     the flat that burns behind that door, null for all the other calls
  */
 public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, double corsia, int alto, int cima, List<double[]> arrivo, List<double[]> partenza, String via, Appartamento casa) {
-	/** The narrowest street the pumper goes into, in decimetres; how near and how far from who looks; how far a street may be from the thing. */
+	/** The narrowest street the pumper goes into, in decimetres; how near and how far from who looks; how far a street may be from the thing: from a door, from a field, across a beach. */
 	static final int STRETTA = 42;
-	static final double VICINO = 20, LONTANO = 88, STRADA = 13, CAMPO = 21;
+	static final double VICINO = 20, LONTANO = 88, STRADA = 13, CAMPO = 21, SPIAGGIA = 48;
 	/** How far away the pumper comes from, how far it goes. */
 	private static final double GIRO = 190, VIA = 130;
 
@@ -60,8 +60,9 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 			case STRADA -> bordi(data, x, z, rng);
 			case MOLO -> bordi(data, x, z, rng).stream().filter(t -> mare(data, t[0], t[1])).collect(java.util.stream.Collectors.toCollection(ArrayList::new));
 			case CAMPO -> campi(data, x, z, 1, rng);
+			case RIVA -> rive(data, x, z, rng);
 		};
-		for (int k = 0; k < (caso == Caso.APPARTAMENTO ? 40 : caso.dove == Caso.Dove.CAMPO ? 30 : 14) && !some.isEmpty(); k++) {
+		for (int k = 0; k < (caso == Caso.APPARTAMENTO ? 40 : caso.dove == Caso.Dove.CAMPO || caso.dove == Caso.Dove.RIVA ? 30 : 14) && !some.isEmpty(); k++) {
 			int[] t = some.remove(rng.nextInt(some.size()));
 			Posto p = presso(data, caso, t[0], t[1], t[2], from, rng);
 			if (p != null) {
@@ -186,6 +187,34 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 		return out;
 	}
 
+	/** Whether there is sea at a column, as the map has it. */
+	static boolean mareQui(CityRepository.Loaded data, int x, int z) {
+		return data.data().inRegion(x, z) && !data.data().landMask().isLand(x, z);
+	}
+
+	/** The shore: ground low over the water, with the water within some steps, and a street behind it. */
+	private static List<int[]> rive(CityRepository.Loaded data, double x, double z, SplittableRandom rng) {
+		List<int[]> out = new ArrayList<>();
+		for (int k = 0; k < 500 && out.size() < 30; k++) {
+			double a = rng.nextDouble() * Math.PI * 2, far = VICINO + rng.nextDouble() * (LONTANO - VICINO);
+			int px = (int) (x + Math.cos(a) * far), pz = (int) (z + Math.sin(a) * far);
+			if (!libero(data, px, pz) || CityTerrain.standY(px, pz) > it.trapanimafia.world.geo.TrapaniGrid.SEA_SURFACE_Y + 4) {
+				continue;
+			}
+			boolean wet = false, near = false;
+			for (int n = 0; n < 16; n++) {
+				double b = n * Math.PI / 8;
+				wet |= mareQui(data, (int) (px + Math.cos(b) * 6), (int) (pz + Math.sin(b) * 6));
+				near |= mareQui(data, (int) (px + Math.cos(b) * 2), (int) (pz + Math.sin(b) * 2));
+			}
+			StreetHit hit = !wet || near ? null : via(data, px, pz, SPIAGGIA);
+			if (hit != null && hit.distance() > hit.road().widthDm() / 20.0 + 1.5) {
+				out.add(new int[] {px, pz, 0, 0});
+			}
+		}
+		return out;
+	}
+
 	/** One of the four ways, the nearest to a direction. */
 	static int[] quattro(double dx, double dz) {
 		return Math.abs(dx) > Math.abs(dz) ? new int[] {dx > 0 ? 1 : -1, 0} : new int[] {0, dz > 0 ? 1 : -1};
@@ -203,7 +232,7 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 			ox = out[0];
 			oz = out[1];
 		}
-		StreetHit hit = via(data, ox + 0.5, oz + 0.5, caso.dove == Caso.Dove.CAMPO ? CAMPO : STRADA);
+		StreetHit hit = via(data, ox + 0.5, oz + 0.5, caso.dove == Caso.Dove.CAMPO ? CAMPO : caso.dove == Caso.Dove.RIVA ? SPIAGGIA : STRADA);
 		if (hit == null) {
 			return null;
 		}
@@ -212,7 +241,7 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 			return null;
 		}
 		double[] park = RoadWalk.park(road, ox, oz);
-		if (park == null || Math.abs(CityTerrain.streetY((int) Math.floor(park[0]), (int) Math.floor(park[1])) - CityTerrain.streetY(ox, oz)) > (caso.dove == Caso.Dove.CAMPO ? 3 : 1)) {
+		if (park == null || Math.abs(CityTerrain.streetY((int) Math.floor(park[0]), (int) Math.floor(park[1])) - CityTerrain.streetY(ox, oz)) > (caso.dove == Caso.Dove.CAMPO ? 3 : caso.dove == Caso.Dove.RIVA ? 4 : 1)) {
 			return null;
 		}
 		if (caso.dove != Caso.Dove.PORTA) {
@@ -252,6 +281,9 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 		}
 		if (caso.dove == Caso.Dove.CAMPO && !piatto(data, p)) {
 			return null;
+		}
+		if (caso == Caso.MARE && SoccorsoMare.di((qx, qz) -> mareQui(data, qx, qz), x, z, seme(x, z)) == null) {
+			return null; // no way out to sea
 		}
 		if (caso == Caso.DISPERSO && Ricerca.di(suolo(data), x + 2 * wx, z + 2 * wz, wx, wz, seme(x, z)) == null) {
 			return null; // nowhere to get lost

@@ -1195,6 +1195,27 @@ def allarme_aria():
     return soft(bell * (0.85 + 0.15 * np.sin(strokes * 2.4)), 0.01, 0.12)
 
 
+def outboard(seed, pitch):
+    """An outboard motor: the beats of the engine, the hum of the screw under water, the wash."""
+    t = time(1.5)
+    beat = np.zeros(len(t))
+    for k, (n, g) in enumerate(((1, 1.0), (2, 0.62), (3, 0.42), (4, 0.3), (6, 0.16), (9, 0.08))):
+        beat += g * np.sin(2 * np.pi * pitch * n * t + 0.7 * k + 0.35 * np.sin(2 * np.pi * 5.2 * t))
+    beat = np.tanh(beat * 1.3) * (0.82 + 0.18 * np.sin(2 * np.pi * pitch / 4 * t))
+    wash = band(noise(len(t), seed), 250, 2600) * (0.7 + 0.3 * band(noise(len(t), seed + 1), 2, 9))
+    return soft(band(beat, 50, 2200) * 0.8 + wash * 0.5, 0.12, 0.25)
+
+
+@sound("provincia", group="fuoribordo")
+def fuoribordo_1():
+    return outboard(981, 88)
+
+
+@sound("provincia", group="fuoribordo")
+def fuoribordo_2():
+    return outboard(991, 91)
+
+
 @sound("provincia", group="getto_acqua")
 def getto_acqua_1():
     """The jet of a hose: the hiss at the nozzle, the drops farther off, the pump under it."""

@@ -637,10 +637,11 @@ La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala ope
 ✅ Le cause come reperti e l'indagine, senza istruzioni: cinque cartellini, tre ipotesi [VF-17] (per gli incendi di campagna e di bosco).
 
 **Soccorso**
-✅ Ventuno interventi, sei dei quali con altri animali: gatto sull'albero, ramo caduto, fumo da una cucina, auto che fuma, porta bloccata, cantina allagata; incidente con le lamiere, odore di gas, cornicione pericolante, albero sulla strada, cassonetto in fiamme, ascensore fermo, bambino chiuso in auto, appartamento in fiamme. Si dà una mano con il pezzo giusto, e chi sbaglia momento legge perché no [VF-18 in parte, VF-23, VF-24, VF-25, VF-26, VF-27 in parte, NC3-346].
+✅ Ventidue interventi, sei dei quali con altri animali: gatto sull'albero, ramo caduto, fumo da una cucina, auto che fuma, porta bloccata, cantina allagata; incidente con le lamiere, odore di gas, cornicione pericolante, albero sulla strada, cassonetto in fiamme, ascensore fermo, bambino chiuso in auto, appartamento in fiamme. Si dà una mano con il pezzo giusto, e chi sbaglia momento legge perché no [VF-18 in parte, VF-23, VF-24, VF-25, VF-26, VF-27 in parte, NC3-346].
 ✅ Gli altri animali: il cane nel pozzo, il cavallo nel fango, il riccio nella rete, la biscia, il gabbiano con la lenza, lo sciame; il veterinario, il rifugio, le adozioni [VF-18, VF-19] (24 dicembre 2026).
 ✅ Le persone disperse: il piano di ricerca sulla mappa, il drone con la termocamera, il cane che segue la traccia, chi si era perso e il ritorno insieme [VF-28, VF-47 in parte] (24 dicembre 2026).
-⏳ Mare e porto, aeroporto di Birgi, Pantelleria [VF-29, VF-30, VF-31].
+✅ Il soccorso in mare: il gommone del nucleo nautico da guidare, chi il vento ha portato al largo su un fenicottero gonfiabile, il salvagente, il ritorno con il rimorchio [VF-29] (24 dicembre 2026; resta fuori la ricerca di oggetti sul fondo).
+⏳ Aeroporto di Birgi, Pantelleria [VF-30, VF-31].
 
 **Territorio, prevenzione e persone**
 ⏳ Tempi di arrivo nei comuni, richiesta di una caserma, ordinanze di pulizia dei terreni, divieto di fuochi, ufficio di prevenzione, vigilanza agli eventi [VF-32, VF-33, VF-34, VF-35, VF-36, VF-37].

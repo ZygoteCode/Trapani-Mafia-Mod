@@ -56,13 +56,17 @@ public enum Caso {
 	/** A swarm of bees on a branch over the pavement: they go into a hive, and to a beekeeper. */
 	SCIAME(Dove.ALBERO, false, List.of(VehicleType.FURGONE_VVF), new Passo("arnia", 42, Gesto.REGGE)),
 	/** Somebody who has not come back from the country: the map, the dog, the blankets ({@link Dispersi}). */
-	DISPERSO(Dove.CAMPO, false, List.of(VehicleType.FURGONE_VVF, VehicleType.AUTOPOMPA), new Passo("mappa_ricerca", 26, Gesto.INDICA), new Passo("zaino_ricerca", 150, Gesto.CHIACCHIERA), new Passo("cassa_coperte", 14, Gesto.PORGE));
+	DISPERSO(Dove.CAMPO, false, List.of(VehicleType.FURGONE_VVF, VehicleType.AUTOPOMPA), new Passo("mappa_ricerca", 26, Gesto.INDICA), new Passo("zaino_ricerca", 150, Gesto.CHIACCHIERA), new Passo("cassa_coperte", 14, Gesto.PORGE)),
+	/** Somebody the wind has taken out to sea: the rope of the dinghy, the ring, the blankets ({@link InMare}). */
+	MARE(Dove.RIVA, true, List.of(VehicleType.FURGONE_VVF), new Passo("cima_gommone", 14, Gesto.TIRA_CORDA), new Passo("salvagente_vvf", 60, Gesto.INDICA), new Passo("cassa_coperte", 12, Gesto.PORGE));
 
 	/** By what one looks for a place for it. */
 	public enum Dove {
 		ALBERO, STRADA, PORTA,
 		/** Open ground by a road; the kerb of a street by the sea. */
-		CAMPO, MOLO;
+		CAMPO, MOLO,
+		/** By the water, where a dinghy can be put out. */
+		RIVA;
 
 		/** Whether the thing is by the kerb, in the street. */
 		public boolean bordo() {
