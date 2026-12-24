@@ -24,6 +24,9 @@ public final class CityCalendar {
 	/** The days of the rest of the year in the cycle (phase 11): Carnival in February, a Friday of Lent with its «scinnuta», San Giuseppe on the 19th of March, the Dead on the 2nd of November. */
 	public static final int CARNEVALE_DAY = 1, SCINNUTA_DAY = 2, SAN_GIUSEPPE_DAY = 3, MORTI_DAY = 23;
 
+	/** Santa Barbara, the 4th of December, patron of the fire brigade and of who goes to sea (phase 26 [VF-43]); the Saturday of June on which the fire brigade opens its doors [VF-44]. */
+	public static final int SANTA_BARBARA_DAY = 25, PORTE_APERTE_DAY = 12;
+
 	/** The feast of a day as the people live it, by its name: carnevale, scinnuta, san_giuseppe, morti, natale, or empty. */
 	public static String festa(long day) {
 		int cycle = cycleDay(day);

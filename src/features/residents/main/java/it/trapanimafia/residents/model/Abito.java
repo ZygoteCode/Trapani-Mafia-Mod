@@ -45,6 +45,7 @@ public enum Abito {
 	VOLONTARIO_COOPERATIVA("divisa_cooperativa", "", ""),
 	PROTEZIONE_CIVILE("divisa_protezione", "", ""),
 	POMPIERE("divisa_pompiere", "", ""),
+	POMPIERE_FESTA("divisa_pompiere_festa", "", ""),
 	FORESTALE("divisa_forestale", "", ""),
 	GIORNALISTA("divisa_giornalista", "", "sopra sotto scarpe"),
 	AVVOCATO("divisa_avvocato", "", ""),

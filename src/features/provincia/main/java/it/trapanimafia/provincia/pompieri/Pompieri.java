@@ -172,6 +172,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 		PistaBirgi.register();
 		Carriere.register();
 		Officina.register();
+		InFesta.register();
 		DialogueOptions.register(new Pompieri());
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
@@ -190,6 +191,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 			CampoProve.clear();
 			Carriere.clear();
 			Officina.clear();
+			InFesta.clear();
 			VitaCaserma.clear();
 			SalaOperativa.clear();
 			giorno = Long.MIN_VALUE;
@@ -242,6 +244,10 @@ public final class Pompieri implements DialogueOptions.Provider {
 					Pagine.apri(p, "vvf_ospiti:" + about);
 					return;
 				}
+				if (action.equals("bilancio")) {
+					Pagine.apri(p, "vvf_bilancio:" + about);
+					return;
+				}
 				if (action.equals("carriera")) {
 					Pagine.apri(p, "vvf_carriera:bacheca");
 					return;
@@ -257,6 +263,17 @@ public final class Pompieri implements DialogueOptions.Provider {
 					}
 					TurnoVolontario.tasto(p, city, s, action);
 				}
+			}
+		});
+		Pagine.register("vvf_bilancio", new Pagine.Libro() {
+			@Override
+			public Pagina pagina(ServerPlayer p, String about) {
+				long day = CityCalendar.day(p.level().getServer().overworld().getOverworldClockTime());
+				return PaginaFesta.pagina(SantaBarbara.bilancio(day - CityCalendar.cycleDay(day) + CityCalendar.SANTA_BARBARA_DAY));
+			}
+
+			@Override
+			public void tasto(ServerPlayer p, String about, String action) {
 			}
 		});
 		Pagine.register("vvf112", new Pagine.Libro() {
@@ -320,6 +337,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 			Carriere.tick(city);
 		}
 		CampoProve.tick(city, now);
+		InFesta.tick(city, now);
 		Rimessa.tick(city, now);
 		InMare.porto(city, now);
 		PistaBirgi.tick(city, now);

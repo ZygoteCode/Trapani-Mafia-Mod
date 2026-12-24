@@ -97,6 +97,9 @@ public final class PaginaSede {
 		w.riga();
 		w.tasto(Component.translatable(PaginaCarriera.K + "tasto.bacheca"), "vvf:carriera");
 		w.tasto(Component.translatable(Pompieri.K + "ospiti.tasto"), "vvf:ospiti");
+		if (CityCalendar.cycleDay(day) >= CityCalendar.SANTA_BARBARA_DAY && (!SantaBarbara.giorno(day) || hour >= SantaBarbara.BILANCIO)) {
+			w.tasto(Component.translatable(Pompieri.K + "bilancio.tasto"), "vvf:bilancio");
+		}
 		w.riga();
 		w.testo(t("zona"));
 		List<Comuni.Profilo> towns = Sedi.zona(s);

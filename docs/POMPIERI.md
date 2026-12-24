@@ -141,6 +141,19 @@ Provato: chi sa il 95% delle risposte e corre in 30 secondi vince quasi sempre; 
 ## Il percorso della torre (`Percorso`, `CampoProve`)
 Nel cortile interno di Milo, dalle 8 alle 19, da chi tiene il cronometro: due sacchi di sabbia fino al segno, il muro da scavalcare, la trave senza toccare terra, il manichino in spalla fin dentro la torre, sedici blocchi di scala e la campana. Il tempo parte al fischio. Chi salta qualcosa viene richiamato e torna indietro; volare ferma il cronometro. I tempi migliori vanno alla bacheca insieme a quelli di tre colleghi inventati. Una corsa perfetta calcolata sul terreno vero dura 20 secondi. Pezzi in `tools/gen_esercitazioni.py`; anteprima con `TRAPANI_PAESE="vvf/percorso"`.
 
+## Santa Barbara, 4 dicembre (`SantaBarbara`, `InFesta`, `PaginaFesta`)
+Giorno 25 del ciclo, sul programma vero pubblicato dal Comando: messa in Cattedrale, corona alla stele dei caduti alle 11:30, bilancio dell'anno in aula magna, pranzo con famiglie e pensionati. Un'ora di gioco dura cinquanta secondi, quindi le parti della mattina sono allungate.
+
+- **In Cattedrale** dieci vigili in divisa da cerimonia e quattro marinai della Capitaneria si schierano sul sagrato, entrano, escono. Si sente l'organo; del rito non si mostra niente.
+- **La corona** aspetta nel cortile di Milo. Chi ha fatto il corso la può portare fino alla stele; se nessuno lo fa la posano in due.
+- **Il silenzio**: mezzo minuto e tre rintocchi. Chi resta fermo ha fatto la sua parte. Si ricordano i caduti in servizio e i quattro vigili del fuoco uccisi da una replica a Gibellina il 25 gennaio 1968 (fonti nello [studio](studi/PROVINCIA_EST_BELICE.md)). Nessuna battuta. La corona resta tre giorni.
+- **Il bilancio** conta tutte le chiamate dell'anno di gioco nei venticinque comuni, circa 650, e si può rileggere alla bacheca fino a fine ciclo. Il numero vero del 2024 è 7.707.
+
+La divisa e il berretto da cerimonia sono inventati, senza stemma.
+
+## Porte aperte (`PorteAperte`, `InFesta`)
+Un sabato di giugno, giorno 12 del ciclo, dalle 9 alle 13 nel piazzale di Milo: otto bambini con l'elmo troppo grande si mettono in fila per buttare giù le fiamme dipinte della casetta di Pompieropoli, i genitori fotografano, un vigile mostra come si spegne una catasta di legna, dietro i coni. Il giocatore prova la lancia (sei getti, un cappellino) e, se è della squadra, distribuisce gli elmetti. La prova di evacuazione di una scuola resta da fare.
+
 ## La manutenzione (`Manutenzione`, `Officina`, `PaginaOfficina`)
 - **Il controllo del mattino**: dalle 7 alle 12, alla bacheca di ogni sede, per chi ha fatto il corso o è di mestiere, una volta al giorno. Sette strumenti da leggere sull'autopompa, ognuno con il suo intervallo: si segna che cosa è fuori e si firma. **Gli intervalli sono numeri di gioco.** Tre mattine su cinque c'è qualcosa che non va.
 - **Trovato**: il mezzo va in officina per quel giorno e il suo posto davanti alla caserma resta vuoto. Un controllo giusto vale 9 €.

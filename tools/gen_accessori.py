@@ -103,6 +103,12 @@ def berretto_marina():
 
 
 @thing
+def berretto_vvf():
+    """The dress cap of the fire brigade (phase 26 [VF-43]): dark blue, a dark red band with a gold line; no badge."""
+    return cap("berretto_vvf", 2171, "#1F2740", "#7E1E24", button=GOLD, piping="#C9A646")
+
+
+@thing
 def berretto_banda():
     return cap("berretto_banda", 2108, "#26427E", "#D4AC48", button="#F0D890", piping="#D4AC48")
 
@@ -1290,7 +1296,7 @@ def hanging(high, size, forward=0.0):
 
 
 ON_HEAD = display(gui={"rotation": [24, 214, 0], "translation": [0, -2.5, 0], "scale": [0.85, 0.85, 0.85]}, head={"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]})
-WORN = ("cappello_paglia", "velo_sposa", "berretto_vigile", "berretto_carabiniere", "berretto_polizia", "berretto_finanza", "berretto_marina", "berretto_banda", "cappello_capitano", "elmetto_cantiere", "elmo_pompiere", "elmo_maschera", "coperta_spalle", "berretto_lana", "cappello_viaggio", "cappellino_rosso",
+WORN = ("cappello_paglia", "velo_sposa", "berretto_vigile", "berretto_carabiniere", "berretto_polizia", "berretto_finanza", "berretto_marina", "berretto_banda", "cappello_capitano", "elmetto_cantiere", "elmo_pompiere", "elmo_maschera", "berretto_vvf", "coperta_spalle", "berretto_lana", "cappello_viaggio", "cappellino_rosso",
         "cappellino_blu", "cuffie_antirumore", "cuffie_musica", "maschera", "sciarpa_granata")
 LYING = (90, 0, 0)  # what one carries flat: its top looks up while the arm hangs
 DISPLAY = {

@@ -40,8 +40,15 @@ public final class Volontari {
 	private Volontari() {
 	}
 
+	private static final java.util.function.Predicate<Resident> ADULTI = r -> r.identity().age() >= 19 && r.identity().age() <= 66;
+
 	/** Keeps a team at a place, or sends it home. To be called every couple of seconds. */
 	public static void tiene(ServerLevel city, String key, int x, int z, int many, boolean active, Compito job) {
+		tiene(city, key, x, z, many, active, key.startsWith("fuoco/") ? 6_000 : 900, ADULTI, job);
+	}
+
+	/** The same with people of another kind, from as far as one says: the children of an open day, the old men of a ceremony. */
+	public static void tiene(ServerLevel city, String key, int x, int z, int many, boolean active, int from, java.util.function.Predicate<Resident> fit, Compito job) {
 		boolean near = active && city.players().stream().anyMatch(p -> Math.hypot(p.getX() - x, p.getZ() - z) < NEAR) && city.getChunkSource().getChunkNow(x >> 4, z >> 4) != null;
 		if (!near) {
 			congeda(key);
@@ -54,7 +61,7 @@ public final class Volontari {
 		}
 		t.chi().removeIf(id -> ResidentsFeature.director().entityOf(id) == null);
 		if (t.chi().size() < many) {
-			List<Resident> near20 = Paesani.neighbours(x, z, key.startsWith("fuoco/") ? 6_000 : 900, r -> r.faction.isEmpty() && !r.profession().lawEnforcement() && r.identity().age() >= 19 && r.identity().age() <= 66
+			List<Resident> near20 = Paesani.neighbours(x, z, from, r -> r.faction.isEmpty() && !r.profession().lawEnforcement() && fit.test(r)
 					&& ResidentsFeature.director().entityOf(r.id()) == null && !inTurno(r.id()), 24);
 			near20.sort(Comparator.comparingLong(r -> CityHash.mix(r.id().getLeastSignificantBits() ^ key.hashCode())));
 			for (Resident r : near20) {
@@ -78,7 +85,7 @@ public final class Volontari {
 	}
 
 	/** The team of a place goes home. */
-	static void congeda(String key) {
+	public static void congeda(String key) {
 		Turno t = TURNI.remove(key);
 		if (t != null) {
 			for (UUID id : t.chi()) {

@@ -95,7 +95,9 @@ public final class SalaOperativa {
 			return true;
 		}, "vetrina_storica");
 		Usi.on((p, city, pos, state) -> {
-			p.sendOverlayMessage(Component.translatable(Pompieri.K + "stele"));
+			if (!InFesta.stele(p, city)) { // the wreath of Santa Barbara, for who carries it
+				p.sendOverlayMessage(Component.translatable(Pompieri.K + "stele"));
+			}
 			return true;
 		}, "stele_caduti");
 		Pagine.register("vvf_sala", new Pagine.Libro() {

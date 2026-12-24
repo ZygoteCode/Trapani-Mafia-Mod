@@ -281,6 +281,12 @@ class CityPreviewTest {
 				boolean raised = town.raise(new it.trapanimafia.world.live.SetUps.SetUp("vvf/pezzo/" + up, x, z, 0, 24, () -> new it.trapanimafia.world.live.Pieces().add(v[2], x, it.trapanimafia.world.CityTerrain.standY(x, z), z, way).blocks()));
 				up += raised ? 1 : 0;
 				System.out.println("vvf pezzo " + v[2] + " " + x + "," + it.trapanimafia.world.CityTerrain.standY(x, z) + "," + z + " " + raised);
+			} else if (v[0].equals("vvf") && v[1].equals("festa")) { // what is up on a day of theirs: vvf/festa/<day>
+				for (var s : it.trapanimafia.provincia.pompieri.InFesta.cose(Long.parseLong(v[2]))) {
+					boolean raised = town.raise(s);
+					up += raised ? 1 : 0;
+					System.out.println("vvf " + s.id() + " " + s.x() + "," + s.z() + " " + raised);
+				}
 			} else if (v[0].equals("vvf") && v[1].equals("percorso")) { // the course at the tower of Milo
 				for (var s : it.trapanimafia.provincia.pompieri.CampoProve.cose()) {
 					boolean raised = town.raise(s);
