@@ -793,7 +793,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 	private static boolean mano(ServerPlayer p, ServerLevel city, BlockPos pos, net.minecraft.world.level.block.state.BlockState state) {
 		Chiamata c = vicina(p, 14);
 		if (c == null) {
-			return false;
+			return state.getBlock() == Pieces.block("estintore") && it.trapanimafia.provincia.prevenzione.Presidio.clic(p, city, pos);
 		}
 		aiuta(p, city, c, pos, BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath());
 		return true;

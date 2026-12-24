@@ -24,6 +24,7 @@ Lo studio è in [studi/IMPRESA_TERRA_LAVORO.md](studi/IMPRESA_TERRA_LAVORO.md). 
 - **Bando**: punti per il piano, per chi non ha altra terra, per chi ha casa nel comune, contro due altri candidati.
 - **L'anno**: `Podere.avanza` un giorno alla volta; la resa nasce il primo giorno della stagione da salute, potatura e annata della `Filiera`.
 - **Consegna**: `Conferimento.Carico`; i chili escono dalle cassette solo quando sono pesati, quindi un viaggio interrotto non fa perdere nulla.
+- **Le fasce pulite**: quattro giorni prima del divieto di accendere fuochi il Comune ordina di falciare. L'erba sotto il 35% basta; chi non provvede paga 103 € e il conto della pulizia. Un campo pulito non può bruciare fino alla fine del divieto (`provincia/prevenzione/Pulizia`, vedi [POMPIERI.md](POMPIERI.md)).
 - **Conti provati** (`PodereTest`, 40 poderi per quattro anni, senza affitto né prezzo della terra): circa 420 euro l'anno a chi raccoglie soltanto, 1.050 a chi passa ogni nove giorni, 1.230 a chi segue tutto.
 - **Anteprima**: `TRAPANI_PAESE="poderi/<comune>/<n>[/libero]"`. Pezzi: `tools/gen_podere.py`.
 

@@ -45,6 +45,17 @@ public final class Botteghe {
 		}
 	}
 
+	/** Other papers of a shop, kept by later features: what the button says, the kind of the page; the page is about the shop. */
+	private record Altro(String testo, String pagina) {
+	}
+
+	private static final java.util.List<Altro> ALTRI = new java.util.ArrayList<>();
+
+	/** Adds a button to the register of every shop. */
+	public static void altro(String textKey, String page) {
+		ALTRI.add(new Altro(textKey, page));
+	}
+
 	private Botteghe() {
 	}
 
@@ -57,11 +68,21 @@ public final class Botteghe {
 			@Override
 			public Pagina pagina(ServerPlayer p, String about) {
 				Ownership o = mia(p, about);
-				return o == null ? null : PaginaBottega.di(di(p.level().getServer(), about), o.label(), RealEstateService.conDipendente(p.level().getServer(), about));
+				if (o == null) {
+					return null;
+				}
+				Pagina own = PaginaBottega.di(di(p.level().getServer(), about), o.label(), RealEstateService.conDipendente(p.level().getServer(), about));
+				java.util.List<Pagina.Voce> all = new java.util.ArrayList<>(own.voci());
+				ALTRI.forEach(a -> all.add(new Pagina.Voce(Pagina.Tipo.TASTO, Component.translatable(a.testo), Component.empty(), "bottega:altro:" + a.pagina)));
+				return new Pagina(own.id(), java.util.List.copyOf(all));
 			}
 
 			@Override
 			public void tasto(ServerPlayer p, String about, String action) {
+				if (action.startsWith("altro:") && ALTRI.stream().anyMatch(a -> a.pagina.equals(action.substring(6)))) {
+					Pagine.apri(p, action.substring(6) + ":" + about);
+					return;
+				}
 				Botteghe.tasto(p, about, action);
 			}
 		});

@@ -18,6 +18,8 @@ import it.trapanimafia.provincia.Conferimento;
 import it.trapanimafia.provincia.Filiera;
 import it.trapanimafia.provincia.Piazze;
 import it.trapanimafia.provincia.impresa.Imprese;
+import it.trapanimafia.provincia.prevenzione.Divieto;
+import it.trapanimafia.provincia.prevenzione.Pulizia;
 import it.trapanimafia.realestate.InServizio;
 import it.trapanimafia.realestate.Pagine;
 import it.trapanimafia.realestate.RealEstateService;
@@ -258,6 +260,7 @@ public final class Terreni implements DialogueOptions.Provider {
 			boolean well = o.pozzo;
 			if (o.giorno < day) {
 				o.fino(day);
+				ordinanza(server, o, day);
 				changed = true;
 			}
 			int got = o.sera(day, hour);
@@ -295,6 +298,48 @@ public final class Terreni implements DialogueOptions.Provider {
 		} else if (changed) {
 			salva(server);
 		}
+	}
+
+	/** The order of the Comune before the summer (phase 26 [VF-34]): whoever has a field mows it, or pays for it. */
+	private static void ordinanza(MinecraftServer server, Podere o, long day) {
+		switch (Pulizia.giorno(o.erba, o.pulito, day)) {
+			case AVVISO -> sms(server, o.chi, "comune", "pulizia.avviso", Pulizia.PRIMA, Pulizia.ERBA);
+			case PULITO -> {
+				o.pulito = true;
+				sms(server, o.chi, "comune", "pulizia.bene");
+			}
+			case DIFFIDA -> sms(server, o.chi, "comune", "pulizia.diffida", Pulizia.DOPO, Pulizia.ERBA);
+			case MULTA -> {
+				o.pulito = true;
+				o.erba = 12;
+				long fine = Divieto.costo("multa_terreno"), work = Divieto.costo("pulizia_del_comune");
+				ServerPlayer p = server.getPlayerList().getPlayer(UUID.fromString(o.chi));
+				if (p != null) {
+					EconomyService.pay(p, fine + work, "trapani_mafia.ledger.pulizia_terreno", "");
+				}
+				sms(server, o.chi, "comune", "pulizia.multa", Money.format(fine), Money.format(work));
+			}
+			case FINITA -> o.pulito = false;
+			case NIENTE -> {
+			}
+		}
+		spenti();
+	}
+
+	/** Tells the fires of the country which fields have nothing left to burn. */
+	private static void spenti() {
+		it.trapanimafia.provincia.fuoco.Terreno.puliti(PODERI.values().stream().filter(o -> o.pulito && !o.titolo.equals(Podere.VICINO)).map(o -> o.dove().bordi()).filter(java.util.Objects::nonNull).toList());
+	}
+
+	/** How the fields of a player are for the summer, by their name: "bene", "male", or "presto" when it is not the season. */
+	public static Map<String, String> puliti(ServerPlayer p, long day) {
+		Map<String, String> out = new java.util.LinkedHashMap<>();
+		for (Podere o : PODERI.values()) {
+			if (o.chi.equals(chi(p)) && !o.titolo.equals(Podere.VICINO)) {
+				out.put(PaginaTerre.nome(o.dove()).getString(), o.pulito || o.erba <= Pulizia.ERBA ? "bene" : Divieto.mancano(day) > Pulizia.PRIMA ? "presto" : "male");
+			}
+		}
+		return out;
 	}
 
 	/** A deal goes on by itself: the neighbour answers, the list comes out, the days to sign go by. */

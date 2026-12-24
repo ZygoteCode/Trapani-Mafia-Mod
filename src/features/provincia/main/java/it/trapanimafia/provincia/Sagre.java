@@ -122,7 +122,7 @@ public final class Sagre implements DialogueOptions.Provider {
 	// ------------------------------------------------------------------ what is put up
 
 	/** About where: in the middle of the market place, where there is room; else the middle of the town. */
-	static int[] centro(String comune) {
+	public static int[] centro(String comune) {
 		Mercati.Mercato m = Mercati.di(comune);
 		if (m == null) {
 			return Piazze.centro(comune);

@@ -37,6 +37,8 @@
 - **Il gommone rosso**: il vento ha portato al largo qualcuno su un fenicottero gonfiabile. Chi ha fatto il corso sta al timone, si avvicina piano, vola il salvagente, e si torna a riva con il fenicottero a rimorchio.
 - **La prova di Birgi**: un aereo di ferro che fuma, il mezzo grande dell'aeroporto, il cannone d'acqua che va dove guardi. Tre fuochi, il cronometro, i nomi dei migliori sulla bacheca.
 - **Pantelleria d'estate**: arrivano i rinforzi, ma con il traghetto. Se il mare è grosso, aspettano loro e aspetta l'isola.
+- **Prevenire**: l'estintore accanto alla porta del proprio negozio, l'ispettore che passa, il cestino che prende fuoco proprio quando sei alla cassa. L'ufficio al comando di Milo, il rapporto per l'assicurazione, il campo da falciare prima dell'estate, i cartelli ai margini dei boschi.
+- **Alle feste ci sono anche loro**: un mezzo e due vigili di guardia ai Misteri, alle feste patronali e alle sagre. Un volontario può fare il giro degli estintori della piazza.
 - **La flotta**: autoscala, autobotte, autogrù, carro soccorso, mezzo dell'aeroporto, furgone, fuoristrada e gommone. La scala si alza davvero fino al cornicione, la gru solleva l'albero, il carro soccorso apre le serrande sugli attrezzi.
 - **Un passo alla volta**: il capo squadra dice che cosa serve adesso. Prima i coni, poi i cunei, poi la cesoia, poi la barella.
 - **La scheda del 112**: dove, che cosa, quali mezzi e da quale caserma. Chi risponde bene all'operatore fa arrivare prima la squadra.

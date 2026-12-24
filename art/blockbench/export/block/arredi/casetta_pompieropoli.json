@@ -1,0 +1,425 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "trapani_mafia:block/arredi/casetta_pompieropoli",
+		"1": "trapani_mafia:block/arredi/prevenzione",
+		"particle": "trapani_mafia:block/arredi/casetta_pompieropoli"
+	},
+	"elements": [
+		{
+			"name": "facciata",
+			"from": [
+				0.6,
+				0,
+				9
+			],
+			"to": [
+				31.4,
+				15.6,
+				10.2
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						8
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						0,
+						4,
+						4,
+						8
+					],
+					"texture": "#1"
+				},
+				"south": {
+					"uv": [
+						0,
+						4,
+						4,
+						8
+					],
+					"texture": "#1"
+				},
+				"west": {
+					"uv": [
+						0,
+						4,
+						4,
+						8
+					],
+					"texture": "#1"
+				},
+				"up": {
+					"uv": [
+						0,
+						4,
+						4,
+						8
+					],
+					"texture": "#1"
+				},
+				"down": {
+					"uv": [
+						0,
+						4,
+						4,
+						8
+					],
+					"texture": "#1"
+				}
+			}
+		},
+		{
+			"name": "insegna",
+			"from": [
+				2,
+				15.6,
+				8.4
+			],
+			"to": [
+				30,
+				21,
+				10
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						8,
+						16,
+						11
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#1"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#1"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#1"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#1"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#1"
+				}
+			}
+		},
+		{
+			"name": "falda_0",
+			"from": [
+				0,
+				21,
+				8.2
+			],
+			"to": [
+				16.4,
+				22.2,
+				12
+			],
+			"rotation": {
+				"angle": 13,
+				"axis": "z",
+				"origin": [
+					16,
+					25,
+					10
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#1"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#1"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#1"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#1"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#1"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#1"
+				}
+			}
+		},
+		{
+			"name": "falda_1",
+			"from": [
+				15.6,
+				21,
+				8.2
+			],
+			"to": [
+				32,
+				22.2,
+				12
+			],
+			"rotation": {
+				"angle": -13,
+				"axis": "z",
+				"origin": [
+					16,
+					25,
+					10
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#1"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#1"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#1"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#1"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#1"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#1"
+				}
+			}
+		},
+		{
+			"name": "puntello_0",
+			"from": [
+				3,
+				0,
+				10.2
+			],
+			"to": [
+				4.6,
+				11,
+				11.8
+			],
+			"rotation": {
+				"angle": -18,
+				"axis": "x",
+				"origin": [
+					3,
+					11,
+					10.4
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						4,
+						4,
+						8
+					],
+					"texture": "#1"
+				},
+				"east": {
+					"uv": [
+						0,
+						4,
+						4,
+						8
+					],
+					"texture": "#1"
+				},
+				"south": {
+					"uv": [
+						0,
+						4,
+						4,
+						8
+					],
+					"texture": "#1"
+				},
+				"west": {
+					"uv": [
+						0,
+						4,
+						4,
+						8
+					],
+					"texture": "#1"
+				}
+			}
+		},
+		{
+			"name": "puntello_1",
+			"from": [
+				27.4,
+				0,
+				10.2
+			],
+			"to": [
+				29,
+				11,
+				11.8
+			],
+			"rotation": {
+				"angle": -18,
+				"axis": "x",
+				"origin": [
+					27.4,
+					11,
+					10.4
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						4,
+						4,
+						8
+					],
+					"texture": "#1"
+				},
+				"east": {
+					"uv": [
+						0,
+						4,
+						4,
+						8
+					],
+					"texture": "#1"
+				},
+				"south": {
+					"uv": [
+						0,
+						4,
+						4,
+						8
+					],
+					"texture": "#1"
+				},
+				"west": {
+					"uv": [
+						0,
+						4,
+						4,
+						8
+					],
+					"texture": "#1"
+				}
+			}
+		}
+	]
+}

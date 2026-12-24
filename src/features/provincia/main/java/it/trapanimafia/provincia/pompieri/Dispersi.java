@@ -47,7 +47,7 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * Somebody who has not come home from the country (phase 26 [VF-28, VF-47]). The table with the map: what people know, and the side to begin from. Then the dog, that has smelt the scarf: it goes ahead, waits for who follows, sits down by what
+ * Somebody who has not come home from the country (phase 26 [VF-28, VF-48]). The table with the map: what people know, and the side to begin from. Then the dog, that has smelt the scarf: it goes ahead, waits for who follows, sits down by what
  * has been left on the way, and at the end there is somebody who waves. One walks back together, a blanket on the shoulders. Who does not go loses nothing: the crew goes by itself, and always finds them. Server thread.
  */
 final class Dispersi {

@@ -1,0 +1,89 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/prevenzione/casetta_pompieropoli.bbmodel)",
+  "textures": {
+    "1": "trapani_mafia:block/arredi/prevenzione",
+    "particle": "trapani_mafia:block/arredi/casetta_pompieropoli"
+  },
+  "elements": [
+    {
+      "name": "falda_0",
+      "from": [
+        0.0,
+        5.0,
+        8.2
+      ],
+      "to": [
+        16.4,
+        6.2,
+        12.0
+      ],
+      "rotation": {
+        "angle": 13,
+        "axis": "z",
+        "origin": [
+          16.0,
+          9.0,
+          10.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

@@ -110,6 +110,19 @@ Alla bacheca di una caserma che esce per i paesi: quattro lezioni, una al giorno
 
 Dopo dodici interventi si diventa capo squadra volontario. Paga, lezioni, orari e gradi stanno in `data/trapani_mafia/pompieri/volontari.json` con `verificato: false`: **il corso vero dura molto di più e la paga vera è a ore**. Chi esce dal gioco durante il turno perde il turno, non il grado.
 
+## La prevenzione (`provincia/prevenzione`)
+Costi, multe e scadenze stanno in `data/trapani_mafia/pompieri/prevenzione.json` con `verificato: false`: **sono numeri di gioco**, quelli veri dipendono dall'attività e dal Comune.
+
+- **La bottega del giocatore** (`Antincendio`, pulsante «Antincendio» nel registro del negozio): estintori (45 €) da far revisionare ogni quattordici giorni, che nel calendario del gioco sono sei mesi, cartelli delle uscite, pratica da presentare all'ufficio prevenzione, polizza facoltativa. Estintore e cartello verde compaiono davvero accanto alla porta. Ogni tanto passa l'ispettore: chi non è in regola ha sette giorni, poi 150 € di multa.
+- **Il cestino che prende fuoco**: di rado, davanti alla porta. Tre sbuffi con l'estintore in regola e il danno è piccolo; senza, si aspetta il secchio di un vicino e si paga di più. Chi è lontano lo viene a sapere dal messaggio.
+- **Rapporto e assicurazione**: il danno si paga subito; con il rapporto chiesto alla scrivania entro dieci giorni la polizza ne restituisce il 90%.
+- **L'ufficio** è la stanza della prevenzione al comando di Milo: un clic sulla scrivania, dalle 8 alle 13:30 nei giorni feriali. Dice anche se vale il divieto di fuochi e dove c'è vigilanza oggi.
+- **Il divieto di accendere fuochi** (`Divieto`): dal giorno 12 al 20 del ciclo, cioè da giugno a ottobre. **Il periodo vero cambia ogni anno con il decreto regionale.** Un cartello sta sulla strada più vicina a ognuno dei sette boschi.
+- **I campi puliti** (`Pulizia`): quattro giorni prima del divieto arriva l'ordinanza del Comune. Chi falcia ha il campo che non brucia più (`Terreno.pulito`); chi non lo fa riceve la diffida, dopo tre giorni la multa, e il Comune pulisce a sue spese. Vedi [TERRA.md](TERRA.md).
+- **La vigilanza alle feste** (`Vigilanza`, `Presidio`): ai Misteri, alla Madonna, a Carnevale, alle feste patronali e alle sagre c'è un mezzo con due vigili, da due ore prima. Un volontario può chiedere loro di fare il giro dei quattro estintori della piazza: 26 €.
+
+Provato: quaranta botteghe per 280 giorni, 89 piccoli fuochi; chi è in regola spende circa 251 € e non prende multe, chi non fa niente circa 5.497 €. In un ciclo ci sono cinquanta servizi di vigilanza in venticinque comuni, tutti con il mezzo e 41 con quattro estintori.
+
 ## Precedenza (`vehicles/Precedenza`)
 Un mezzo con `Precedenza.accende(v, 2)` ha lampeggianti e sirena. Le auto del traffico che gli vanno davanti nello stesso verso, entro 42 blocchi, accostano a destra fin dove la strada lo permette e si fermano, poi ripartono una alla volta; quelle in senso opposto proseguono e liberano la corsia. Con `PathDriver.urgent` passa con il rosso, ma piano.
 

@@ -227,7 +227,7 @@ def gabbiano():
 
 
 def drone():
-    """The drone of the searches (phase 26 [VF-47]): it hovers, it looks down, it blinks, it stands on its pad with the rotors still."""
+    """The drone of the searches (phase 26 [VF-48]): it hovers, it looks down, it blinks, it stands on its pad with the rotors still."""
     f = Figure(4550, 64, 64, 0.015)
     shell, dark, orange, steel = hexc("#D9DCDD"), hexc("#2E3137"), hexc("#E8752A"), hexc("#8E979E")
     f.bone("body", (0, 7, 0))

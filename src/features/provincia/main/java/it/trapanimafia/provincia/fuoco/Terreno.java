@@ -12,7 +12,23 @@ import java.util.SplittableRandom;
 
 /** The ground a fire runs on (phase 20 [PV-15]): what grows in each of its cells, how high it is, and where in a comune one can begin. Reads the maps: aside, never in a tick. */
 public final class Terreno {
+	/** The fields that have been mown for the summer (phase 26 [VF-34]): a fire goes round them. */
+	private static volatile java.util.List<it.trapanimafia.world.city.Polygon2> puliti = java.util.List.of();
+
 	private Terreno() {
+	}
+
+	public static void puliti(java.util.List<it.trapanimafia.world.city.Polygon2> fields) {
+		puliti = java.util.List.copyOf(fields);
+	}
+
+	static boolean pulito(int x, int z) {
+		for (it.trapanimafia.world.city.Polygon2 f : puliti) {
+			if (f.containsBlock(x, z)) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/** Whether the wheat of a day stands ripe, or has just been cut: June and July. */
@@ -38,7 +54,7 @@ public final class Terreno {
 		short[] high = new short[fuel.length];
 		for (int i = 0; i < fuel.length; i++) {
 			int cx = x0 + i % Incendio.SIDE * Incendio.CELL, cz = z0 + i / Incendio.SIDE * Incendio.CELL;
-			int a = Campagna.fuel(data.data(), data.index(), cx + 1, cz + 1, ripe), b = a == 0 ? 0 : Campagna.fuel(data.data(), data.index(), cx + 3, cz + 3, ripe);
+			int a = pulito(cx + 2, cz + 2) ? 0 : Campagna.fuel(data.data(), data.index(), cx + 1, cz + 1, ripe), b = a == 0 ? 0 : Campagna.fuel(data.data(), data.index(), cx + 3, cz + 3, ripe);
 			fuel[i] = (byte) (a == 0 || b == 0 ? 0 : (a + b) / 2);
 			high[i] = (short) CityTerrain.terrainY(cx + 2, cz + 2);
 		}

@@ -630,7 +630,7 @@ La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala ope
 **Fuoco e acqua**
 ✅ Livello del fuoco con celle, luoghi protetti, vento e siccità, bollettino del rischio, mai blocchi distrutti [VF-6, VF-7] (già dalla fase 20, `provincia/fuoco`).
 ✅ Gli idranti in tutte le strade con case, l'acqua dell'autopompa che finisce, l'autobotte; che cosa spegne che cosa: acqua, polvere, coperta antifiamma [VF-8, VF-9] (24 dicembre 2026).
-⏳ Estintori e controlli nelle botteghe [VF-10].
+✅ Estintori e controlli nelle botteghe: revisione, cartelli, pratica, ispettore, il cestino che prende fuoco davanti alla porta [VF-10] (24 dicembre 2026).
 ✅ Incendi di sterpaglie, con le squadre, l'elicottero e l'anfibio [VF-11, VF-14] (dalla fase 20).
 ✅ L'incendio in appartamento, nelle case vere: il fumo stanza per stanza, l'autorespiratore, la termocamera, le persone da portare fuori [VF-20, VF-21, VF-22] (24 dicembre 2026, vedi [POMPIERI.md](POMPIERI.md)).
 ✅ Il grande incendio boschivo in sette boschi della provincia, con il posto di comando, i forestali e i volontari, gli elicotteri da mandare, le case da avvisare una per una; il giorno dopo con il catasto, i vincoli di legge e gli alberi da ripiantare [VF-12, VF-13, VF-15, VF-16] (24 dicembre 2026, vedi [PROVINCIA.md](PROVINCIA.md)).
@@ -639,16 +639,17 @@ La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala ope
 **Soccorso**
 ✅ Ventidue interventi, sei dei quali con altri animali: gatto sull'albero, ramo caduto, fumo da una cucina, auto che fuma, porta bloccata, cantina allagata; incidente con le lamiere, odore di gas, cornicione pericolante, albero sulla strada, cassonetto in fiamme, ascensore fermo, bambino chiuso in auto, appartamento in fiamme. Si dà una mano con il pezzo giusto, e chi sbaglia momento legge perché no [VF-18 in parte, VF-23, VF-24, VF-25, VF-26, VF-27 in parte, NC3-346].
 ✅ Gli altri animali: il cane nel pozzo, il cavallo nel fango, il riccio nella rete, la biscia, il gabbiano con la lenza, lo sciame; il veterinario, il rifugio, le adozioni [VF-18, VF-19] (24 dicembre 2026).
-✅ Le persone disperse: il piano di ricerca sulla mappa, il drone con la termocamera, il cane che segue la traccia, chi si era perso e il ritorno insieme [VF-28, VF-47 in parte] (24 dicembre 2026).
+✅ Le persone disperse: il piano di ricerca sulla mappa, il drone con la termocamera, il cane che segue la traccia, chi si era perso e il ritorno insieme [VF-28, VF-48 in parte] (24 dicembre 2026).
 ✅ Il soccorso in mare: il gommone del nucleo nautico da guidare, chi il vento ha portato al largo su un fenicottero gonfiabile, il salvagente, il ritorno con il rimorchio [VF-29] (24 dicembre 2026; resta fuori la ricerca di oggetti sul fondo).
 ✅ L'aeroporto di Birgi: la sagoma d'aereo, il cannone sul tetto da puntare con lo sguardo, i tempi sulla bacheca, la prova della squadra ogni due settimane [VF-30]; i rinforzi estivi di Pantelleria, che arrivano solo con il traghetto [VF-31] (24 dicembre 2026).
 
 **Territorio, prevenzione e persone**
-⏳ Tempi di arrivo nei comuni, richiesta di una caserma, ordinanze di pulizia dei terreni, divieto di fuochi, ufficio di prevenzione, vigilanza agli eventi [VF-32, VF-33, VF-34, VF-35, VF-36, VF-37].
+✅ La prevenzione: l'ordinanza per i terreni, il divieto di fuochi con i cartelli ai boschi, l'ufficio al comando di Milo, il mezzo di guardia alle feste con il giro degli estintori, il rapporto e l'assicurazione [VF-34, VF-35, VF-36, VF-37, VF-46, VF-47] (24 dicembre 2026; la ricostruzione di un capannone resta fuori).
+⏳ Tempi di arrivo nei comuni, richiesta di una caserma [VF-32, VF-33].
 ✅ Il giocatore volontario: quattro lezioni alla bacheca, il turno, l'autopompa da guidare con la sirena, tre chiamate, la paga, capo squadra dopo dodici interventi [VF-38] (prima parte: il concorso da vigile di carriera resta da fare).
 ✅ La vita in caserma ora per ora e la sala operativa giocabile: un turno di sei minuti, la mappa della provincia, le sedi con i mezzi che restano [VF-39, VF-40].
 ⏳ Carriera con il concorso, manutenzione, esercitazioni [VF-38, VF-41, VF-42].
-⏳ Santa Barbara, porte aperte, ringraziamenti, rapporti, danni e assicurazioni, droni, ruoli per più giocatori, accessibilità [VF-43, VF-44, VF-45, VF-46, VF-47, VF-48, VF-49, VF-50].
+⏳ Santa Barbara, porte aperte, ringraziamenti, droni, ruoli per più giocatori, accessibilità [VF-43, VF-44, VF-45, VF-48, VF-49, VF-50].
 ✅ La città fa largo alla sirena: chi può accosta, poi si riparte uno alla volta [NC2-17].
 ⏳ La coda delle chiamate, uguale per meccanico, carro attrezzi, taxi e soccorsi [NC2-20].
 

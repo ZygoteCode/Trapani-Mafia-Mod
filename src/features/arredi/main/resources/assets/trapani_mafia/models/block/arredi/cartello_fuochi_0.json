@@ -1,0 +1,131 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/prevenzione/cartello_fuochi.bbmodel)",
+  "textures": {
+    "1": "trapani_mafia:block/arredi/prevenzione",
+    "particle": "trapani_mafia:block/arredi/cartello_fuochi"
+  },
+  "elements": [
+    {
+      "name": "palo_a",
+      "from": [
+        1.6,
+        0.0,
+        8.0
+      ],
+      "to": [
+        3.0,
+        26.0,
+        9.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            4,
+            4,
+            8
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0,
+            4,
+            4,
+            8
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            4,
+            4,
+            8
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            4,
+            4,
+            8
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            4,
+            4,
+            8
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "palo_b",
+      "from": [
+        13.0,
+        0.0,
+        8.0
+      ],
+      "to": [
+        14.4,
+        26.0,
+        9.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            4,
+            4,
+            8
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0,
+            4,
+            4,
+            8
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            4,
+            4,
+            8
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            4,
+            4,
+            8
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            4,
+            4,
+            8
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

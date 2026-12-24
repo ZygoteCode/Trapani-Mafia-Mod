@@ -5,6 +5,8 @@ import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.core.provincia.Tempo;
 import it.trapanimafia.economy.Money;
 import it.trapanimafia.provincia.Filiera;
+import it.trapanimafia.provincia.prevenzione.Divieto;
+import it.trapanimafia.provincia.prevenzione.Pulizia;
 import it.trapanimafia.realestate.compra.Pagina;
 import net.minecraft.network.chat.Component;
 
@@ -182,6 +184,9 @@ public final class PaginaTerre {
 		}
 		if (o.erba > 60) {
 			w.avviso(t("erba_alta"));
+		}
+		if (Divieto.vale(day) || Divieto.mancano(day) <= Pulizia.PRIMA) { // the summer: what the Comune asks of who has a field
+			w.dato(t("fasce"), t(o.pulito || o.erba <= Pulizia.ERBA ? "fasce.si" : "fasce.no"));
 		}
 		if (o.erba >= 20) {
 			w.tasto(t("tasto.fresa", euro("fresatura_euro")), "podere:fresa");

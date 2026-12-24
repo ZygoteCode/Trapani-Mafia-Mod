@@ -33,6 +33,8 @@ public final class Podere {
 	public long pozzoChiesto = -1, pozzoScavo = -1, aperta = -1;
 	public boolean pozzo, consorzio;
 	public int abusi;
+	/** Whether it has been mown for the summer, as the Comune asks (phase 26 [VF-34]): then no fire of the country goes over it. */
+	public boolean pulito;
 	/** The last day one was told off for the water: once a day. */
 	public long ripreso = -1;
 

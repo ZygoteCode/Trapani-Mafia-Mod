@@ -37,6 +37,37 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 	/** How far away the pumper comes from, how far it goes. */
 	private static final double GIRO = 190, VIA = 130;
 
+	/** Whether somebody can stand on a column, for who looks for a place in a square. */
+	public static boolean siSta(CityRepository.Loaded data, int x, int z) {
+		return libero(data, x, z) && it.trapanimafia.world.live.OpenGround.free(data.data(), data.index(), x, z, it.trapanimafia.world.live.OpenGround.Where.PEOPLE);
+	}
+
+	/** Where a truck draws up near a place: x, z, yaw, by the kerb of the nearest street, if it is so many decimetres wide; or null. */
+	public static double[] accosto(CityRepository.Loaded data, int x, int z, double within, int wide) {
+		var hit = via(data, x, z, within);
+		double[] park = hit == null || hit.road().widthDm() < wide ? null : RoadWalk.park(hit.road(), hit.x(), hit.z());
+		return park == null ? null : new double[] {park[0], park[1], park[2]};
+	}
+
+	/** Beside the road nearest to a place, where a board can stand: x, z and the way it looks, towards the road; or null. */
+	public static int[] accantoAllaStrada(CityRepository.Loaded data, int x, int z, double within) {
+		var hit = via(data, x, z, within);
+		if (hit == null) {
+			return null;
+		}
+		double dx = x - hit.x(), dz = z - hit.z(), far = Math.max(1e-6, Math.hypot(dx, dz)), wide = hit.road().widthDm() / 20.0;
+		for (double out = wide + 2.2; out < wide + 8; out += 1) {
+			for (int side = 1; side >= -1; side -= 2) { // towards the place, or else across the road
+				int bx = (int) Math.floor(hit.x() + 0.5 + dx / far * out * side), bz = (int) Math.floor(hit.z() + 0.5 + dz / far * out * side);
+				if (libero(data, bx, bz) && via(data, bx, bz, wide + 1.2) == null) {
+					int[] w = quattro(-dx * side, -dz * side);
+					return new int[] {bx, bz, w[0] > 0 ? 1 : w[0] < 0 ? 3 : w[1] > 0 ? 2 : 0};
+				}
+			}
+		}
+		return null;
+	}
+
 	/** The unit step to the right of who looks out from it. */
 	int px() {
 		return -wz;

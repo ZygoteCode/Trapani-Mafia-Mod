@@ -43,6 +43,9 @@ final class VitaCaserma {
 		Ora now = ora(hour);
 		if (now != Ora.NOTTE) {
 			out.add(new Chi("ingresso", 5698, 811, 5698, 808, Gesto.SCRIVE, false));
+			if (hour >= 8 && hour < 13.5) { // the desk of the prevention
+				out.add(new Chi("prevenzione", 5670, 822, 5670, 820, Gesto.TIMBRA, false));
+			}
 		}
 		switch (now) {
 			case NOTTE -> out.add(new Chi("guardia", 5712, 818, 5726, 818, Gesto.MANI_DIETRO, false));

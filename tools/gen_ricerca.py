@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-What a search for somebody lost in the country brings with it (phase 26 [VF-28, VF-47]): the folding table with the map, the rucksack of who leads the dog, the drone on its pad; and what who is lost has left behind: a straw hat, a
+What a search for somebody lost in the country brings with it (phase 26 [VF-28, VF-48]): the folding table with the map, the rucksack of who leads the dog, the drone on its pad; and what who is lost has left behind: a straw hat, a
 walking stick, a basket of wild asparagus.
 
     python tools/gen_ricerca.py                    draws the textures and writes the drafts (.../block/ricerca)
