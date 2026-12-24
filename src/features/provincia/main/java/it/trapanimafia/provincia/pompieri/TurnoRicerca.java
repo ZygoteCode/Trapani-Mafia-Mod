@@ -1,6 +1,7 @@
 package it.trapanimafia.provincia.pompieri;
 
 import it.trapanimafia.core.provincia.Tempo;
+import it.trapanimafia.vehicles.Opera;
 import it.trapanimafia.world.CityRepository;
 
 import java.util.SplittableRandom;
@@ -16,7 +17,10 @@ final class TurnoRicerca {
 	/** A place for a call some way from a station: one of what may happen on a day of that weather. Pure. */
 	static Posto cerca(Sedi.Sede s, long day, long seed) {
 		SplittableRandom rng = new SplittableRandom(seed);
-		double[] weights = Uscite.pesi(Tempo.di(day));
+		double[] weights = Uscite.pesi(Tempo.di(day), 30_000);
+		for (Caso c : Caso.values()) { // the ladder and the crane have their own drivers
+			weights[c.ordinal()] *= Opera.braccio(c.mezzi.getFirst()) == null ? 1 : 0;
+		}
 		for (int n = 0; n < 16; n++) {
 			double a = rng.nextDouble() * Math.PI * 2, far = DA + rng.nextDouble() * (A - DA);
 			int x = (int) (s.x() + Math.cos(a) * far), z = (int) (s.z() + Math.sin(a) * far);

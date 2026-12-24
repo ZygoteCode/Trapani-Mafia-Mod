@@ -32,7 +32,7 @@ public enum Passata {
 			Set<String> names = new LinkedHashSet<>(List.of(CLEAR));
 			root.visit(new PoseStack(), (pose, path, k, cube) -> {
 				String name = path.substring(path.lastIndexOf('/') + 1);
-				if (name.endsWith("_disco")) {
+				if (name.endsWith("_disco") || name.startsWith("vetri_")) {
 					names.add(name);
 				}
 			});

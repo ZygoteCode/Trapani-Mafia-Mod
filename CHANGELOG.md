@@ -31,9 +31,13 @@
 
 ### I Vigili del fuoco (fase 26)
 - **Chiamate vere per strada**: un gatto che non scende dall'albero, un ramo buttato giù dal maestrale, il sugo dimenticato sul fuoco, un'auto che fuma, la signora che non sente il campanello, la cantina allagata. Si chiama il 112, arriva l'autopompa con la sirena e il traffico si ferma.
+- **Sette interventi nuovi**: l'incidente con la persona bloccata in auto, l'odore di gas, il cornicione che cade, l'albero intero sulla strada, il cassonetto che brucia, l'ascensore fermo, il bambino chiuso in macchina con le chiavi.
+- **La flotta**: autoscala, autobotte, autogrù, carro soccorso, mezzo dell'aeroporto, furgone, fuoristrada e gommone. La scala si alza davvero fino al cornicione, la gru solleva l'albero, il carro soccorso apre le serrande sugli attrezzi.
+- **Un passo alla volta**: il capo squadra dice che cosa serve adesso. Prima i coni, poi i cunei, poi la cesoia, poi la barella.
+- **La scheda del 112**: dove, che cosa, quali mezzi e da quale caserma. Chi risponde bene all'operatore fa arrivare prima la squadra.
 - **Si dà una mano**: reggere la scala, stendere la manichetta, tenere aperta la gabbietta. Con il gatto non si corre.
 - **Vigile volontario**: quattro lezioni alla bacheca, poi il turno. Suona il gong, si guida l'autopompa con la sirena fino alla chiamata, si lavora con la squadra e si torna in caserma. Dopo dodici interventi si è capo squadra.
-- **Nove caserme** con la bacheca: chi è di turno, dove sono andati oggi e ieri, chi li ha aiutati.
+- **Nove caserme** con la bacheca: i mezzi con la targa, chi è di turno, dove sono andati oggi e ieri, chi li ha aiutati.
 
 ### Terra, orto e impresa (fase 25)
 - **Gli orti del Comune** nei 25 comuni: si affitta un lotto, si semina di stagione, si annaffia, si strappano le erbacce, si raccoglie. I pensionati del lotto accanto danno consigli.

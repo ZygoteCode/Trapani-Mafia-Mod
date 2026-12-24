@@ -6,6 +6,8 @@ import it.trapanimafia.core.provincia.Tempo;
 import it.trapanimafia.provincia.Piazze;
 import it.trapanimafia.provincia.pompieri.Lavoro.Esito;
 import it.trapanimafia.provincia.pompieri.Uscite.Uscita;
+import it.trapanimafia.vehicles.Opera;
+import it.trapanimafia.vehicles.VehicleType;
 import it.trapanimafia.world.CityLocator;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.CityTerrain;
@@ -167,14 +169,16 @@ class PompieriTest {
 	void aHandAndTheReasonsWhyNot() {
 		UUID one = new UUID(1, 1);
 		Lavoro w = new Lavoro(Caso.RAMO);
-		assertEquals(Esito.NON_ANCORA, w.aiuta(one, 0, false, false));
-		assertEquals(Esito.BENE, w.aiuta(one, 100, true, true), "one may run to carry branches");
-		assertEquals(Esito.PIANO, w.aiuta(one, 101, true, false));
+		String branch = "ramo_caduto";
+		assertEquals(Esito.NON_ANCORA, w.aiuta(one, 0, false, false, branch));
+		assertEquals(Esito.ALTRO, w.aiuta(one, 90, true, false, "estintore"));
+		assertEquals(Esito.BENE, w.aiuta(one, 100, true, true, branch), "one may run to carry branches");
+		assertEquals(Esito.PIANO, w.aiuta(one, 101, true, false, branch));
 		long now = 200;
 		for (int k = 1; k < Lavoro.MANI; k++, now += 40) {
-			assertEquals(Esito.BENE, w.aiuta(one, now, true, false));
+			assertEquals(Esito.BENE, w.aiuta(one, now, true, false, branch));
 		}
-		assertEquals(Esito.BASTA, w.aiuta(one, now, true, false));
+		assertEquals(Esito.BASTA, w.aiuta(one, now, true, false, branch));
 		assertEquals(Lavoro.MANI * Lavoro.VALE, w.fatto, 1e-9);
 		int alone = w.caso.secondi, left = 0;
 		while (!w.finito()) {
@@ -182,17 +186,97 @@ class PompieriTest {
 			left++;
 		}
 		assertTrue(left < alone && left > alone / 4, "it helps, and does not do it all: " + left + " of " + alone);
-		assertEquals(Esito.FINITO, w.aiuta(new UUID(2, 2), now + 99, true, false));
+		assertEquals(Esito.FINITO, w.aiuta(new UUID(2, 2), now + 99, true, false, branch));
 		// the cat: who runs loses what was gained, but it always ends
 		Lavoro cat = new Lavoro(Caso.GATTO);
 		for (int k = 0; k < 20; k++) {
 			cat.secondo();
 		}
-		assertEquals(Esito.SCAPPA, cat.aiuta(one, 5_000, true, true));
+		assertEquals(Esito.SCAPPA, cat.aiuta(one, 5_000, true, true, "gabbietta_gatto"));
 		assertEquals(20 - Lavoro.PERDE, cat.fatto, 1e-9);
 		cat.fatto = 2;
 		cat.corre();
 		assertEquals(0, cat.fatto);
+	}
+
+	@Test
+	void oneStepAfterTheOther() {
+		Lavoro w = new Lavoro(Caso.INCIDENTE);
+		int last = 0;
+		Set<Integer> steps = new HashSet<>();
+		while (!w.finito()) {
+			assertTrue(w.passo() >= last && w.passo() <= last + 1);
+			last = w.passo();
+			steps.add(last);
+			w.secondo();
+		}
+		assertEquals(Caso.INCIDENTE.passi.size(), steps.size());
+		assertEquals(3, w.passo(), "the last step until the end");
+		UUID one = new UUID(3, 3);
+		w = new Lavoro(Caso.INCIDENTE);
+		assertEquals(Esito.ALTRO, w.aiuta(one, 100, true, false, "barella_vvf"), "the stretcher comes last");
+		assertEquals(Esito.BENE, w.aiuta(one, 100, true, false, "cono_stradale"));
+		for (Caso c : Caso.values()) {
+			assertEquals(c.secondi, c.passi.stream().mapToInt(Caso.Passo::secondi).sum());
+			assertTrue(c.secondi >= 25 && c.secondi <= 75, c + " " + c.secondi);
+			assertTrue(!c.mezzi.isEmpty() && c.mezzi.stream().allMatch(VehicleType::pompieri) && c.squadra() >= 3);
+		}
+	}
+
+	/** Every word that may be said is there, in the three languages, whatever the step. */
+	@Test
+	void everyThingHasItsWords() throws IOException {
+		for (String l : new String[] {"it_it", "en_us", "scn_it"}) {
+			var words = com.google.gson.JsonParser.parseString(Files.readString(Path.of("src/features/provincia/main/lang/" + l + ".json"))).getAsJsonObject();
+			for (Caso c : Caso.values()) {
+				List<String> keys = new ArrayList<>();
+				for (String k : new String[] {"caso.", "sede.caso.", "112.", "vicino.", "vicino_attesa.", "vigile.", "fine.", "scheda.consiglio."}) {
+					keys.add(k + c.id());
+				}
+				for (int s = 0; s < c.passi.size(); s++) {
+					keys.add("come." + c.chiave(s));
+					keys.add("mano." + c.chiave(s));
+					if (c.passi.size() > 1) {
+						keys.add("passo." + c.chiave(s));
+					}
+				}
+				for (String k : keys) {
+					assertTrue(words.has(Pompieri.K + k), l + " " + k);
+				}
+			}
+			for (Pompieri.Stato s : Pompieri.Stato.values()) {
+				assertTrue(words.has(Pompieri.K + "scheda.stato." + s.name().toLowerCase(java.util.Locale.ROOT)), l + " " + s);
+			}
+			for (Sedi.Sede s : Sedi.all()) {
+				assertTrue(words.has(Pompieri.K + "sede.breve." + s.id()));
+				assertFalse(Flotta.di(s).isEmpty(), s.id());
+			}
+		}
+	}
+
+	@Test
+	void theFormOfTheCall() throws IOException {
+		CityRepository.Loaded data = CityRepository.get();
+		int[] at = data.streetMidpoint("Via Trenta Gennaio");
+		Posto p = Posto.cerca(data, Caso.INCIDENTE, at[0], at[1], new int[] {5738, 825}, 5);
+		assertNotNull(p);
+		for (int id = 1; id < 30; id++) {
+			for (int q = 0; q < Scheda112.DOMANDE.size(); q++) {
+				int good = 0;
+				Set<Integer> shown = new HashSet<>();
+				for (int k = 0; k < Scheda112.RISPOSTE; k++) {
+					good += Scheda112.utile(id, q, k) ? 1 : 0;
+					shown.add(Scheda112.posto(id, q, k));
+				}
+				assertEquals(1, good);
+				assertEquals(Scheda112.RISPOSTE, shown.size());
+			}
+		}
+		assertTrue(Uscite.attesa(0) - Scheda112.DOMANDE.size() * Scheda112.VALE > 0);
+		Sedi.Sede s = Sedi.di("comando");
+		it.trapanimafia.realestate.compra.PagineScritte.scrive("vvf_scheda", Map.of("domanda", Scheda112.di(4, p, "trapani", s, Pompieri.Stato.CHIAMATI, 0, 0), "dopo", Scheda112.di(4, p, "trapani", s, Pompieri.Stato.IN_ARRIVO, 3, 2)));
+		Set<String> plates = new HashSet<>();
+		Sedi.all().forEach(o -> Flotta.di(o).forEach(m -> assertTrue(plates.add(m.targa()), m.targa())));
 	}
 
 	@Test
@@ -206,10 +290,10 @@ class PompieriTest {
 			assertTrue(after.get(k - 1).uscita().ora() >= after.get(k).uscita().ora(), "the last first");
 		}
 		PaginaSede.Riga one = after.getFirst();
-		var page = PaginaSede.di(s, day, 24.5, Map.of(Uscite.nome(day, one.comune().id(), one.uscita().numero()), "Alex"), new PaginaSede.Chi(null, "a", false, "corso"));
+		var page = PaginaSede.di(s, day, 24.5, Map.of(Uscite.nome(day, one.comune().id(), one.uscita().numero()), "Alex"), new PaginaSede.Chi(null, "a", false, "corso"), List.of(VehicleType.AUTOPOMPA, VehicleType.AUTOSCALA));
 		assertTrue(page.voci().size() < it.trapanimafia.realestate.compra.Pagina.MASSIMO);
-		it.trapanimafia.realestate.compra.PagineScritte.scrive("vvf_sede", Map.of("comando", page, "marsala", PaginaSede.di(Sedi.di("marsala"), 40, 11, Map.of(), new PaginaSede.Chi(new Volontario(2, 39, 0), "a", false, "corso")),
-				"castelvetrano", PaginaSede.di(Sedi.di("castelvetrano"), 41, 11, Map.of(), new PaginaSede.Chi(new Volontario(4, 39, 13), "a", false, null))));
+		it.trapanimafia.realestate.compra.PagineScritte.scrive("vvf_sede", Map.of("comando", page, "marsala", PaginaSede.di(Sedi.di("marsala"), 40, 11, Map.of(), new PaginaSede.Chi(new Volontario(2, 39, 0), "a", false, "corso"), List.of()),
+				"castelvetrano", PaginaSede.di(Sedi.di("castelvetrano"), 41, 11, Map.of(), new PaginaSede.Chi(new Volontario(4, 39, 13), "a", false, null), List.of())));
 	}
 
 	@Test
@@ -273,7 +357,8 @@ class PompieriTest {
 		int asked = 0, found = 0, few = 0;
 		StringBuilder said = new StringBuilder();
 		for (String town : towns) {
-			int[] at = town.equals("trapani") ? CityRepository.get().streetMidpoint("Via Trenta Gennaio") : Piazze.centro(town);
+			// the middle of Favignana is its pier: the village is behind it
+			int[] at = town.equals("trapani") ? CityRepository.get().streetMidpoint("Via Trenta Gennaio") : town.equals("favignana") ? new int[] {-16630, 9328} : Piazze.centro(town);
 			long begun = System.nanoTime();
 			CityRepository.Loaded data = CityRepository.over(at[0] - 100, at[1] - 100, at[0] + 100, at[1] + 100);
 			Sedi.Sede s = Sedi.vicina(at[0], at[1]);
@@ -301,16 +386,32 @@ class PompieriTest {
 						assertFalse(CityTerrain.built(data.data(), data.index(), p.x() + p.wx(), p.z() + p.wz()), who);
 					}
 					Set<String> names = new HashSet<>();
-					Scena.cose("a", Scena.durante(p)).forEach(o -> assertTrue(names.add(o.id()), who));
+					List<Scena.Cosa> things = Scena.tutte(p);
+					Scena.cose("a", things).forEach(o -> assertTrue(names.add(o.id()), who));
+					for (int n1 = 0; n1 < c.passi.size(); n1++) { // what a step asks for is there while it lasts
+						int step = n1;
+						double part = c.passi.subList(0, n1).stream().mapToInt(Caso.Passo::secondi).sum() / (double) c.secondi;
+						assertTrue(things.stream().anyMatch(o -> o.pezzo().equals(c.passi.get(step).pezzo()) && o.ci(true, false, step, part)), who + " " + step);
+					}
+					assertTrue(things.stream().noneMatch(o -> o.dal() >= 0 && o.ci(false, false, 0, 0)), "nothing of the crew before the crew");
+					for (int k = 0; k < c.squadra(); k++) {
+						int[] man = Scena.squadra(p, k);
+						assertTrue(Posto.libero(data, man[0], man[1]), who + " " + k);
+					}
+					if (c == Caso.CORNICIONE || c == Caso.ALBERO) { // the ladder gets there
+						double[] stop = Convoglio.sosta(p, 0), to = Scena.mira(p);
+						Opera o = Opera.verso(c.mezzi.getFirst(), stop[0], CityTerrain.streetStandY(stop[0], stop[1]), stop[1], (float) stop[2], to[0], to[1], to[2], 0);
+						assertTrue(o.allunga() < 1 && o.alza() < 75.9, who + " " + o);
+					}
 				}
 				few += here == 0 ? 1 : 0;
 				said.append(here == 0 ? " " + town + "/" + c.id() : "");
 			}
-			System.out.println("    " + town + " " + at[0] + "," + at[1] + ": " + (System.nanoTime() - begun) / 1_000_000 / 18 + " ms a ricerca");
+			System.out.println("    " + town + " " + at[0] + "," + at[1] + ": " + (System.nanoTime() - begun) / 1_000_000 / (3 * Caso.values().length) + " ms a ricerca");
 		}
 		System.out.println("  posti " + found + " su " + asked + "; nessuno:" + said);
 		assertTrue(found > asked * 0.75, found + " of " + asked);
-		assertTrue(few <= 8, "" + said);
+		assertTrue(few <= 7, "" + said);
 	}
 
 	@Test

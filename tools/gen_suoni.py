@@ -1150,6 +1150,41 @@ def gong_caserma_1():
     return out
 
 
+@sound("vehicles", group="braccio_idraulico")
+def braccio_idraulico_1():
+    """The oil that moves a ladder or a crane (phase 26 [VF-5]): the pump that takes the load, its whine, the valve that lets go at the end."""
+    t = time(3.0)
+    load = np.interp(t, [0, 0.35, 2.4, 2.7, 3.0], [0.2, 1.0, 0.95, 0.3, 0.1])
+    pump = 2 * np.pi * np.cumsum(118 + 46 * load) / RATE
+    motor = (np.sin(pump) * 0.5 + np.sin(2.02 * pump) * 0.35 + np.sin(5 * pump) * 0.14) * (0.4 + 0.6 * load)
+    whine = np.sin(2 * np.pi * np.cumsum(620 + 210 * load + 8 * np.sin(2 * np.pi * 5.5 * t)) / RATE) * 0.16 * load
+    oil = band(noise(len(t), 921), 900, 4200) * 0.10 * load
+    valve = band(noise(len(t), 922), 1800, 7000) * np.where(t > 2.45, np.exp(-(t - 2.45) * 9), 0) * 0.5
+    return soft(motor + whine + oil + valve, 0.08, 0.12)
+
+
+def shear(seed, base):
+    """The shears on the sheet of a car: the pump on the ground that strains, the steel that groans, and lets go."""
+    t = time(2.4)
+    strain = np.interp(t, [0, 0.3, 1.7, 1.75, 2.4], [0.3, 0.7, 1.0, 0.25, 0.2])
+    pump = 2 * np.pi * np.cumsum(86 - 22 * strain) / RATE
+    unit = (np.sign(np.sin(pump)) * 0.22 + np.sin(3 * pump) * 0.14) * 0.8
+    creak = sum(g * np.sin(2 * np.pi * np.cumsum(base * r * (1 + 0.05 * np.sin(2 * np.pi * (3.1 + r) * t) - 0.12 * strain)) / RATE) for r, g in ((1, 0.5), (1.62, 0.34), (2.71, 0.24), (4.13, 0.12)))
+    groan = creak * np.where(t < 1.7, np.clip((t - 0.3) * 1.3, 0, 1), 0) * (0.55 + 0.45 * np.sign(np.sin(2 * np.pi * 27 * t * (1 + 0.2 * t))))
+    snap = ring(np.maximum(0, t - 1.7), [base * 2.2, base * 3.9, base * 6.1], [0.05, 0.03, 0.02], [0.9, 0.6, 0.4]) * (t >= 1.7) + band(noise(len(t), seed), 900, 8000) * np.where(t >= 1.7, np.exp(-(t - 1.7) * 60), 0) * 0.8
+    return room(soft(band(unit, 40, 1800) + groan * 0.5 + snap, 0.03, 0.2), 0.8, 0.12, seed + 1)
+
+
+@sound("provincia", group="cesoia_morsa")
+def cesoia_morsa_1():
+    return shear(931, 310)
+
+
+@sound("provincia", group="cesoia_morsa")
+def cesoia_morsa_2():
+    return shear(941, 268)
+
+
 def bark(starts, low):
     t = time(starts[-1] + 0.4)
     out = np.zeros(len(t))
@@ -1175,7 +1210,7 @@ def cowbell(k):
 
 
 # from how far one hears it, in blocks, when it is more than sixteen
-REACH = {"sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
+REACH = {"braccio_idraulico": 40, "cesoia_morsa": 32, "sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
 
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(MADE)

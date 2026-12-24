@@ -7,6 +7,7 @@ import it.trapanimafia.core.provincia.Tempo;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.SplittableRandom;
+import java.util.stream.DoubleStream;
 
 /**
  * The calls of a day in a town (phase 26 [VF-2, VF-3]): how many, for what, at what hour, and after how long the crew is there. The same for everybody, so that the board of the station tells of the past days
@@ -34,9 +35,14 @@ public final class Uscite {
 		return 0.35 + people / 26_000.0;
 	}
 
-	/** How often each thing happens on a day of that weather, by the order of {@link Caso}. */
-	static double[] pesi(Tempo.Giorno w) {
-		return new double[] {3, w.vento() == CityWeather.Wind.MAESTRALE ? 7 : 0, 3, 2, 2.5, w.pioggia() >= CANTINE ? 8 : 0};
+	/** How often each thing happens on a day of that weather, by the order of {@link Caso}: lifts are where the houses are high, a child is shut in a car all the year round. */
+	static double[] pesi(Tempo.Giorno w, int people) {
+		return pesi(w.vento() == CityWeather.Wind.MAESTRALE, w.pioggia() >= CANTINE, people);
+	}
+
+	private static double[] pesi(boolean wind, boolean flood, int people) {
+		double town = Math.min(1, people / 30_000.0);
+		return new double[] {3, wind ? 6 : 0, 3, 2, 2.5, flood ? 8 : 0, 1 + town, 0.8 + 0.8 * town, wind ? 2 : 0.7, wind ? 2.5 : 0, 0.6 + town, people < 12_000 ? 0 : 0.4 + 1.6 * town, 0.7};
 	}
 
 	public static List<Uscita> del(long day, Comuni.Profilo town) {
@@ -45,13 +51,10 @@ public final class Uscite {
 
 	static List<Uscita> del(long day, String town, int people, Tempo.Giorno w) {
 		SplittableRandom rng = new SplittableRandom(day * 0x9E3779B97F4A7C15L ^ town.hashCode() * 0x5DEECE66DL ^ 0x115L);
-		double[] weights = pesi(w);
-		double sum = 0;
-		for (double d : weights) {
-			sum += d;
-		}
+		double[] weights = pesi(w, people);
+		double sum = DoubleStream.of(weights).sum();
 		// the bad weather does not take the place of the rest, it comes on top of it
-		double expected = attese(people) * sum / 10.5;
+		double expected = attese(people) * sum / DoubleStream.of(pesi(false, false, people)).sum();
 		int n = Math.min(MASSIMO, (int) expected + (rng.nextDouble() < expected - Math.floor(expected) ? 1 : 0));
 		List<Uscita> out = new ArrayList<>();
 		for (int k = 0; k < n; k++) {

@@ -77,7 +77,7 @@ public final class CivicFeature implements ModInitializer {
 	/** The leaves taken by the pruning and the heaps of branches (see Giardinieri). */
 	static final AttachmentType<Giardinieri.Data> POTATURE = AttachmentRegistry.create(TrapaniIds.id("potature"), b -> b.persistent(Giardinieri.Data.CODEC));
 	/** The chainsaw of the crew of the public gardens. */
-	static final net.minecraft.sounds.SoundEvent MOTOSEGA = it.trapanimafia.core.TrapaniSounds.register("motosega");
+	public static final net.minecraft.sounds.SoundEvent MOTOSEGA = it.trapanimafia.core.TrapaniSounds.register("motosega");
 	/** The lamp posts gone out (see Luci). */
 	static final AttachmentType<Luci.Data> LUCI = AttachmentRegistry.create(TrapaniIds.id("luci"), b -> b.persistent(Luci.Data.CODEC));
 	/** The buzz of a street lamp gone out. */

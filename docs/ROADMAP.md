@@ -622,8 +622,9 @@ La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala ope
 ✅ Le chiamate del giorno in ogni comune, il 112, l'autopompa che arriva per le strade vere dal lato della sua caserma con lampeggianti e sirena, il traffico che si ferma per lei, la squadra di tre [VF-2, VF-3, VF-4] (prima parte).
 ✅ Autopompa a facce libere con la cabina riusabile [VF-5, NC3-229 in parte].
 ⏳ Sede centrale di contrada Milo completa (rimessa, aula magna, dormitorio, palestra, cucina, officina, monumento ai caduti) e una caserma per ogni sede della provincia [VF-1, VF-32].
-⏳ Resta: la scheda del 112 con la mappa, la sala operativa, più mezzi per chiamata, le radio [VF-2, VF-3, VF-21].
-⏳ Il resto della flotta, con modelli generici: autobotte, autoscala, autogru, mezzo soccorso, fuoristrada antincendio boschivo, nautici, cinofili, aerei ed elicotteri [VF-5, VF-14].
+✅ La scheda del 112 con le domande dell'operatore, più mezzi per chiamata in fila, il lavoro a passi con il pezzo giusto [VF-2, VF-3].
+⏳ Resta: la sala operativa e le radio [VF-21, VF-40].
+✅ Il resto della flotta, senza marchi: autoscala e autogrù con il braccio che arriva dove serve, autobotte, carro soccorso con le serrande e la torre faro, mezzo dell'aeroporto, furgone (squadra, cinofili, sommozzatori, comando), fuoristrada dei boschi, gommone; aerei ed elicottero già fatti [VF-5, VF-14, NC3-229].
 
 **Fuoco e acqua**
 ⏳ Livello del fuoco con celle, luoghi protetti, vento e siccità, bollettino del rischio, mai blocchi distrutti [VF-6, VF-7].
@@ -632,9 +633,9 @@ La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala ope
 ⏳ Le cause come reperti e l'indagine, senza istruzioni [VF-17].
 
 **Soccorso**
-✅ Sei interventi: gatto sull'albero, ramo caduto, fumo da una cucina, auto che fuma, porta bloccata, cantina allagata; si dà una mano con il pezzo giusto, e chi sbaglia momento legge perché no [VF-18, VF-24, VF-25, VF-26 in parte, NC3-346].
+✅ Tredici interventi: gatto sull'albero, ramo caduto, fumo da una cucina, auto che fuma, porta bloccata, cantina allagata; incidente con le lamiere, odore di gas, cornicione pericolante, albero sulla strada, cassonetto in fiamme, ascensore fermo, bambino chiuso in auto. Si dà una mano con il pezzo giusto, e chi sbaglia momento legge perché no [VF-18 in parte, VF-23, VF-24, VF-25, VF-26, VF-27 in parte, NC3-346].
 ⏳ Gli altri animali: cani, cavalli, serpenti e uccelli, il veterinario e le adozioni [VF-18, VF-19].
-⏳ Incidenti stradali con le lamiere, gas, auto in fiamme, persone bloccate, alberi caduti e allagamenti, dissesti, persone scomparse, mare e porto, aeroporto di Birgi, Pantelleria [VF-23, VF-24, VF-25, VF-26, VF-27, VF-28, VF-29, VF-30, VF-31].
+⏳ Persone scomparse, mare e porto, aeroporto di Birgi, Pantelleria [VF-28, VF-29, VF-30, VF-31].
 
 **Territorio, prevenzione e persone**
 ⏳ Tempi di arrivo nei comuni, richiesta di una caserma, ordinanze di pulizia dei terreni, divieto di fuochi, ufficio di prevenzione, vigilanza agli eventi [VF-32, VF-33, VF-34, VF-35, VF-36, VF-37].
@@ -644,7 +645,7 @@ La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala ope
 ✅ La città fa largo alla sirena: chi può accosta, poi si riparte uno alla volta [NC2-17].
 ⏳ La coda delle chiamate, uguale per meccanico, carro attrezzi, taxi e soccorsi [NC2-20].
 
-✅ Elicottero e aereo da lancio rifatti [NC3-210]. ⏳ Il resto della flotta dalla cabina unica, la caserma [NC3-229, 230].
+✅ Elicottero e aereo da lancio rifatti [NC3-210]. ✅ Il resto della flotta dalla cabina unica [NC3-229]. ⏳ La caserma [NC3-230].
 
 ## Fase 27 — Ospedali, 118 ed elisoccorso ⏳ (richiesta del 20 dicembre 2026; da [studi/OSPEDALI_118_ELISOCCORSO.md](studi/OSPEDALI_118_ELISOCCORSO.md) [OS])
 

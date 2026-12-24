@@ -270,7 +270,6 @@ final class TurnoVolontario {
 		if (t.chiamata != null) {
 			t.chiamata.guidatore = null;
 			t.chiamata.lasciata = true;
-			t.chiamata.mezzo = null;
 		}
 		VehiclesFeature.ritira(t.mezzo);
 	}

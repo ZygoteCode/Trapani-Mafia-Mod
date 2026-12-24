@@ -1,6 +1,7 @@
 package it.trapanimafia.provincia.pompieri;
 
 import it.trapanimafia.world.CityLocator.StreetHit;
+import it.trapanimafia.vehicles.Opera;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.RoadWalk;
@@ -24,9 +25,10 @@ import java.util.SplittableRandom;
  * @param stop     where the pumper stops: x, z, and the way it looks (hx, hz)
  * @param corsia   how far from the middle of the last street it keeps, so as not to touch the walls
  * @param alto     how high the branch of the cat is, in blocks over the ground: right under the leaves
+ * @param cima     how high the house is, from the street to its eaves; 0 where there is none
  * @param arrivo   the streets it comes by, along their middle; {@code via} the name of the street
  */
-public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, double corsia, int alto, List<double[]> arrivo, List<double[]> partenza, String via) {
+public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, double corsia, int alto, int cima, List<double[]> arrivo, List<double[]> partenza, String via) {
 	/** The narrowest street the pumper goes into, in decimetres; how near and how far from who looks; how far a street may be from the thing. */
 	static final int STRETTA = 42;
 	static final double VICINO = 20, LONTANO = 88, STRADA = 13;
@@ -43,8 +45,8 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 	}
 
 	/** The same with the branch as high as this tree has it. */
-	Posto alto(int up) {
-		return new Posto(caso, x, z, wx, wz, stop, corsia, up, arrivo, partenza, via);
+	public Posto alto(int up) {
+		return new Posto(caso, x, z, wx, wz, stop, corsia, up, cima, arrivo, partenza, via);
 	}
 
 	/** Looks for one near a point; null where there is none. {@code from} where the station is. */
@@ -52,12 +54,12 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 		SplittableRandom rng = new SplittableRandom(seed);
 		List<int[]> some = switch (caso.dove) {
 			case ALBERO -> alberi(data, x, z);
-			case PORTA -> porte(data, x, z);
+			case PORTA -> porte(data, x, z, caso == Caso.ASCENSORE ? 13 : caso == Caso.CORNICIONE ? 7 : 0);
 			case STRADA -> bordi(data, x, z, rng);
 		};
 		for (int k = 0; k < 14 && !some.isEmpty(); k++) {
 			int[] t = some.remove(rng.nextInt(some.size()));
-			Posto p = presso(data, caso, t[0], t[1], t[2], t[3], from, rng);
+			Posto p = presso(data, caso, t[0], t[1], t[2], from, rng);
 			if (p != null) {
 				return p;
 			}
@@ -104,14 +106,17 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 		return out;
 	}
 
-	private static List<int[]> porte(CityRepository.Loaded data, double x, double z) {
+	/** The doors about of the houses at least so high, with how high they are. */
+	private static List<int[]> porte(CityRepository.Loaded data, double x, double z, int atLeast) {
 		List<int[]> out = new ArrayList<>();
 		int r = (int) LONTANO;
 		for (int b : data.index().buildings((int) x - r, (int) z - r, (int) x + r, (int) z + r)) {
 			Building house = data.data().buildings().get(b);
-			for (Lot lot : house.lots()) {
-				if (lot.doorX() != Integer.MIN_VALUE && giusto(x, z, lot.doorX(), lot.doorZ())) {
-					out.add(new int[] {lot.doorX(), lot.doorZ(), 0, 0});
+			for (int k = 0; k < house.lots().size(); k++) {
+				Lot lot = house.lots().get(k);
+				int high = house.lotHeight(k);
+				if (lot.doorX() != Integer.MIN_VALUE && high >= atLeast && giusto(x, z, lot.doorX(), lot.doorZ())) {
+					out.add(new int[] {lot.doorX(), lot.doorZ(), high, 0});
 				}
 			}
 		}
@@ -137,8 +142,8 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 		return Math.abs(dx) > Math.abs(dz) ? new int[] {dx > 0 ? 1 : -1, 0} : new int[] {0, dz > 0 ? 1 : -1};
 	}
 
-	private static Posto presso(CityRepository.Loaded data, Caso caso, int x, int z, int wx, int wz, int[] from, SplittableRandom rng) {
-		int ox = x, oz = z;
+	private static Posto presso(CityRepository.Loaded data, Caso caso, int x, int z, int high, int[] from, SplittableRandom rng) {
+		int ox = x, oz = z, wx = 0, wz = 0;
 		if (caso.dove == Caso.Dove.PORTA) {
 			int[] out = CityTerrain.doorSide(data.data(), data.index(), x, z);
 			if (out == null) {
@@ -172,7 +177,8 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 			return null;
 		}
 		// it stops a little before the thing, so that who works has room; before a door it stops beside it
-		double before = caso.dove == Caso.Dove.PORTA && road.widthDm() > 90 ? 1.5 : 8.5;
+		boolean reaches = Opera.braccio(caso.mezzi.getFirst()) != null;
+		double before = reaches ? 5.5 : caso.dove == Caso.Dove.PORTA && road.widthDm() > 90 ? 1.5 : 8.5;
 		double axisX = park[0] + park[4] * scarto(road), axisZ = park[1] - park[3] * scarto(road);
 		List<double[]> way = strada(data, axisX, axisZ, from, rng);
 		if (way.size() < 2) {
@@ -188,14 +194,21 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 			double[] at = RoadWalk.along(road, b[0], b[1], hx, hz, s);
 			away.add(new double[] {at[0], at[1]});
 		}
-		Posto p = new Posto(caso, x, z, wx, wz, new double[] {b[0], b[1], hx, hz}, Math.clamp(road.widthDm() / 20.0 - 1.6, 0.3, 1.6), 2, way, away, hit.name());
-		for (int k = 0; k < 3; k++) { // the crew has room to stand
+		Posto p = new Posto(caso, x, z, wx, wz, new double[] {b[0], b[1], hx, hz}, Math.clamp(road.widthDm() / 20.0 - 1.6, 0.3, 1.6), 2, high, way, away, hit.name());
+		for (int k = 0; k < caso.squadra(); k++) { // the crew has room to stand
 			int[] at = Scena.squadra(p, k);
 			if (!libero(data, at[0], at[1])) {
 				return null;
 			}
 		}
-		return p;
+		return reaches && !arriva(p) ? null : p;
+	}
+
+	/** Whether the ladder or the crane of the first truck gets up there from where it stops. */
+	private static boolean arriva(Posto p) {
+		double[] stop = Convoglio.sosta(p, 0), to = Scena.mira(p);
+		Opera o = Opera.verso(p.caso().mezzi.getFirst(), stop[0], CityTerrain.streetStandY(stop[0], stop[1]), stop[1], (float) stop[2], to[0], to[1], to[2], 0);
+		return o.allunga() < 1 && o.alza() < 75.9;
 	}
 
 	/** How far from the middle of the street RoadWalk.park has put who parks. */

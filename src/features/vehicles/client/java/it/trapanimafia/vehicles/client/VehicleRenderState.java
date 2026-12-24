@@ -19,6 +19,8 @@ public final class VehicleRenderState extends LivingEntityRenderState {
 	public boolean hazard, blink;
 	/** The blue lights are on; where they are in their flashing, in ticks. */
 	public boolean siren;
+	/** What a truck of the fire brigade does with its ladder, its crane, its shutters. */
+	public it.trapanimafia.vehicles.Opera.Posa opera = it.trapanimafia.vehicles.Opera.Posa.FERMA;
 	public float beat;
 	/** What a bus has on its signs, or null. */
 	InsegnaLinea.Words words;

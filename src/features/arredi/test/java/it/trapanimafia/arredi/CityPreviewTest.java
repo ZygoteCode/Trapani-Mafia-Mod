@@ -256,7 +256,7 @@ class CityPreviewTest {
 						() -> new it.trapanimafia.world.live.Pieces().add("bacheca_pompieri", s.bx(), it.trapanimafia.world.CityTerrain.standY(s.bx(), s.bz()), s.bz(), s.way()).blocks()));
 				up += raised ? 1 : 0;
 				System.out.println("vvf sede " + s + " y " + it.trapanimafia.world.CityTerrain.standY(s.mx(), s.mz()) + " bacheca " + raised);
-			} else if (v[0].equals("vvf")) { // the fire brigade at work: vvf/<what>/<x>/<z>/<seed>
+			} else if (v[0].equals("vvf")) { // the fire brigade at work: vvf/<what>/<x>/<z>/<seed>[/<step>]
 				double px = Double.parseDouble(v[2]), pz = Double.parseDouble(v[3]);
 				var station = it.trapanimafia.provincia.pompieri.Sedi.vicina(px, pz);
 				var at = it.trapanimafia.provincia.pompieri.Posto.cerca(city, it.trapanimafia.provincia.pompieri.Caso.di(v[1]), px, pz, new int[] {station.x(), station.z()}, Long.parseLong(v[4]));
@@ -266,7 +266,7 @@ class CityPreviewTest {
 				}
 				System.out.printf(java.util.Locale.ROOT, "vvf %s %d,%d fuori %d,%d mezzo %.1f,%.1f yaw %.0f via %s", v[1], at.x(), at.z(), at.wx(), at.wz(), at.stop()[0] - at.stop()[3] * at.corsia(), at.stop()[1] + at.stop()[2] * at.corsia(),
 						Math.toDegrees(Math.atan2(-at.stop()[2], at.stop()[3])), at.via());
-				for (int k = 0; k < 3; k++) {
+				for (int k = 0; k < Math.min(5, 1 + 2 * at.caso().mezzi.size()); k++) {
 					System.out.print(" uomo " + java.util.Arrays.toString(it.trapanimafia.provincia.pompieri.Scena.squadra(at, k)));
 				}
 				System.out.println(" vicino " + java.util.Arrays.toString(it.trapanimafia.provincia.pompieri.Scena.vicino(at)) + " y " + it.trapanimafia.world.CityTerrain.standY(at.x() + at.wx(), at.z() + at.wz()));
@@ -276,11 +276,26 @@ class CityPreviewTest {
 					if (branch < 0) {
 						continue;
 					}
-					at = new it.trapanimafia.provincia.pompieri.Posto(at.caso(), at.x(), at.z(), at.wx(), at.wz(), at.stop(), at.corsia(), branch, at.arrivo(), at.partenza(), at.via());
+					at = at.alto(branch);
 				}
-				var all = new java.util.ArrayList<>(it.trapanimafia.provincia.pompieri.Scena.prima(at));
-				all.addAll(it.trapanimafia.provincia.pompieri.Scena.durante(at));
+				for (int k = 0; k < at.caso().mezzi.size(); k++) { // the trucks, and where the ladder or the crane points
+					var kind = at.caso().mezzi.get(k);
+					double[] stop = it.trapanimafia.provincia.pompieri.Convoglio.sosta(at, k), to = it.trapanimafia.provincia.pompieri.Scena.mira(at);
+					double road = it.trapanimafia.world.CityTerrain.streetY((int) Math.floor(stop[0]), (int) Math.floor(stop[1]));
+					var o = to == null || it.trapanimafia.vehicles.Opera.braccio(kind) == null ? null : it.trapanimafia.vehicles.Opera.verso(kind, stop[0], road, stop[1], (float) stop[2], to[0], to[1], to[2], 0);
+					System.out.printf(java.util.Locale.ROOT, "  mezzo %s %.2f,%.2f y %.2f yaw %.1f %s%n", kind.id(), stop[0], stop[1], road, stop[2], o == null ? "" : o);
+				}
+				int step = v.length > 5 ? Integer.parseInt(v[5]) : at.caso().passi.size() - 1;
+				double before = 0;
+				for (int k = 0; k < step; k++) {
+					before += at.caso().passi.get(k).secondi();
+				}
+				double part = (before + at.caso().passi.get(step).secondi() * 0.3) / at.caso().secondi;
+				var all = it.trapanimafia.provincia.pompieri.Scena.tutte(at);
 				for (var s : it.trapanimafia.provincia.pompieri.Scena.cose("vvf", all)) {
+					if (!all.get(Integer.parseInt(s.id().substring(s.id().lastIndexOf('/') + 1))).ci(true, false, step, part)) {
+						continue;
+					}
 					boolean raised = town.raise(s);
 					up += raised ? 1 : 0;
 					System.out.println("  " + s.id() + " " + s.x() + "," + s.z() + " " + raised);

@@ -48,6 +48,9 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 	/** A car stopped by a minor crash (phase 19 [UL-24]): the hazard lights, nobody gets in. */
 	/** The lights and the siren of who runs to help: 0 nothing, 1 the lights, 2 the siren too (see {@link Precedenza}). */
 	private static final EntityDataAccessor<Integer> SIREN = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.INT);
+	/** What a truck of the fire brigade does with its ladder, its crane or its shutters: turn, pitch, how far out; and since when, less than nothing when it folds (see {@link Opera}). */
+	private static final EntityDataAccessor<org.joml.Vector3fc> OPERA = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.VECTOR3);
+	private static final EntityDataAccessor<Long> OPERA_DA = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.LONG);
 	private static final EntityDataAccessor<Boolean> INCIDENT = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.BOOLEAN);
 	/** Where it was at the last tick and how far it went since: the pace of any vehicle, driven by a player or by the city. */
 	private double paceFromX = Double.NaN, paceFromZ, paceX, paceZ;
@@ -105,6 +108,8 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 		builder.define(DUTY, false);
 		builder.define(INCIDENT, false);
 		builder.define(SIREN, 0);
+		builder.define(OPERA, new org.joml.Vector3f());
+		builder.define(OPERA_DA, 0L);
 		builder.define(SELLER, false);
 		builder.define(SEATS, "");
 		builder.define(SIGN, "");
@@ -235,6 +240,21 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 
 	void setSiren(int how) {
 		entityData.set(SIREN, how);
+	}
+
+	/** What it does with its ladder, its crane, its shutters. */
+	public Opera opera() {
+		long since = entityData.get(OPERA_DA);
+		if (since == 0) {
+			return Opera.FERMA;
+		}
+		org.joml.Vector3fc o = entityData.get(OPERA);
+		return new Opera(o.x(), o.y(), o.z(), Math.abs(since), since < 0);
+	}
+
+	public void opera(Opera o) {
+		entityData.set(OPERA, new org.joml.Vector3f(o.giro(), o.alza(), o.allunga()));
+		entityData.set(OPERA_DA, o == Opera.FERMA ? 0L : o.chiude() ? -Math.max(1, o.da()) : Math.max(1, o.da()));
 	}
 
 	public void setIncident(boolean incident) {

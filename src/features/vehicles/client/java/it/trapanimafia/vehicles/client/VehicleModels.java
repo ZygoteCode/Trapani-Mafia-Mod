@@ -23,12 +23,12 @@ public final class VehicleModels {
 			case MINIBUS -> VeicoliMesh.minibus();
 			case BICI -> VeicoliMesh.bici();
 			case MONOPATTINO -> VeicoliMesh.monopattino();
-			// the fire engine has no body of boxes: should its own not be there, that of the lorry
-			case CAMION, AUTOPOMPA -> VeicoliMesh.autocarro();
+			// the trucks of the fire brigade have no body of boxes: should their own not be there, that of the lorry
+			case CAMION, AUTOPOMPA, AUTOSCALA, AUTOBOTTEPOMPA, AUTOGRU, CARRO_SOCCORSO, MEZZO_AEROPORTUALE, FURGONE_VVF -> VeicoliMesh.autocarro();
 			case CORRIERA -> VeicoliMesh.corriera();
 			case TRATTORE -> VeicoliMesh.trattore();
 			case CISTERNA -> VeicoliMesh.cisterna();
-			case FUORISTRADA -> VeicoliMesh.fuoristrada();
+			case FUORISTRADA, FUORISTRADA_VVF -> VeicoliMesh.fuoristrada();
 		};
 	}
 }

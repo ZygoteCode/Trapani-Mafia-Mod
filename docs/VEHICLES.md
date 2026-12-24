@@ -226,9 +226,9 @@ Chi guida sta in piedi: `VehicleEntity.standing` lo dice e due mixin del client 
 Prova: `MonopattinoNoleggioTest`. Anteprima: `tools/preview_monopattini.py`. Limiti: la posa nel gioco non è stata ancora vista; targa e assicurazione non si simulano; cifre del gioco.
 
 ## I mezzi a facce libere (v0.11.0, fase 15)
-Ventitré mezzi: `utilitaria`, `motorino`, `bici`, `monopattino`, `motocarro`, `fuoristrada`, `trattore`, `autopompa`, `autocarro`, `cisterna`, `autobus`, `minibus`, `corriera` (tipi di `VehicleType`); `autobotte`, `carro_attrezzi`, `cestello`, `compattatore`, `spazzatrice` (`vehicles`); `camion_porto`, `furgone_traslochi`, `furgone_corriere` (`events`); `escavatore`, `rullo` (`civic`).
+Trentuno mezzi: `utilitaria`, `motorino`, `bici`, `monopattino`, `motocarro`, `fuoristrada`, `trattore`, `autopompa`, `autoscala`, `autobottepompa`, `autogru`, `carro_soccorso`, `mezzo_aeroportuale`, `furgone_vvf`, `fuoristrada_vvf`, `autocarro`, `cisterna`, `autobus`, `minibus`, `corriera` (tipi di `VehicleType`); `autobotte`, `carro_attrezzi`, `cestello`, `compattatore`, `spazzatrice` (`vehicles`); `camion_porto`, `furgone_traslochi`, `furgone_corriere` (`events`); `escavatore`, `rullo` (`civic`).
 
-Più undici tra barche, treno e aerei: `crociera`, `traghetto`, `aliscafo`, `peschereccio`, `carrozza`, `aereo`, `caccia` (`world`); `gozzo_regata` (`events`); `gozzo` (`arredi`); `elicottero`, `anfibio` (`provincia`).
+Più dodici tra barche, treno e aerei: `crociera`, `traghetto`, `aliscafo`, `peschereccio`, `carrozza`, `aereo`, `caccia` (`world`); `gozzo_regata` (`events`); `gozzo` (`arredi`); `elicottero`, `anfibio`, `gommone` (`provincia`).
 
 ### Come si disegnano
 - `python -X utf8 -P -E tools/gen_mezzi.py [nome...]` scrive `meshes/<nome>.json`, le texture, le luci (e le frecce per i tipi di `VehicleType`) e il progetto in `art/blockbench/mezzi`. Tutti insieme: circa mezzo minuto.
@@ -247,7 +247,7 @@ Più undici tra barche, treno e aerei: `crociera`, `traghetto`, `aliscafo`, `pes
 - `Mezzo`: i mezzi che muove la città, con le clip di prima, le luci accese la sera e chi guida che sparisce mentre scarica. Oltre 48 blocchi (`Mezzo.LONTANO`) si disegna il modello a scatole [NC3-205].
 - `Corpo`: ciò che si disegna senza un'entità (navi, treni, aerei, elicottero) o con un renderer suo (i gozzi). Se manca il modello nuovo usa quello a scatole.
 - **Le mani** [NC3-209]: il modello scrive dove sono (`prese`), `SulManubrio.braccia` calcola i due bracci del giocatore che guida.
-- **Autopompa**: solo a facce libere (`VehicleType.soloFacce`). Le ossa `lampo_destro` e `lampo_sinistro` sono i lampeggianti accesi. Sirena e precedenza: [POMPIERI.md](POMPIERI.md).
+- **Mezzi dei Vigili del fuoco**: solo a facce libere (`VehicleType.soloFacce`, `pompieri()`), moduli in `tools/mezzi_vvf.py`. Scala, gru, serrande e torre faro: `Opera` e `Attrezzi`. Le ossa `lampo_destro` e `lampo_sinistro` sono i lampeggianti accesi. Sirena e precedenza: [POMPIERI.md](POMPIERI.md).
 
 ### Prove e limiti
 - `MezziMeshTest` (facce rivolte bene, coordinate dentro il foglio, meno di 2.400 facce, ruote a terra, ossa e ruote con gli stessi nomi, vetri da soli), `MezziAnimatiTest` (le clip dei camion trovano le ossa nello stesso punto; le braccia), `RullataTest`.

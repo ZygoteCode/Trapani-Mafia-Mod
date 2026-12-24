@@ -6,23 +6,33 @@ Codice in `src/features/provincia/main/java/it/trapanimafia/provincia/pompieri`.
 1. **Il giorno** (`Uscite`). Ogni comune ha le sue chiamate, uguali per tutti e calcolate dal giorno: circa 0,35 più una ogni 26.000 abitanti. Su 280 giorni: Trapani 2,8 al giorno, Marsala 3,7, Poggioreale 0,4. Con il maestrale cadono i rami, oltre 18 mm di pioggia si allagano le cantine.
 2. **Il posto** (`Posto`). Quando l'ora arriva e qualcuno è in quel comune, si cerca un posto vero fra 20 e 88 blocchi: un albero vicino a una strada, un portone, un pezzo di marciapiede. Mai in vie più strette di 4,2 metri. La ricerca gira fuori dal tick: circa 270 ms in città, meno di 25 nei paesi provati.
 3. **La telefonata**. Il giocatore chiama il 112 entro 140 blocchi; se non lo fa, dopo un minuto telefona un vicino.
-4. **L'arrivo**. L'autopompa compare lungo le strade, dal lato della sua caserma, dopo 16-60 secondi secondo i chilometri: è un parametro di gioco, non un tempo reale. Va con i lampeggianti; la sirena suona solo quando c'è pericolo (con il gatto no).
-5. **Il lavoro** (`Lavoro`, `Scena`). Tre vigili, gli attrezzi a terra, 40-60 secondi. Cliccando sul pezzo giusto si dà una mano: ogni mano vale 2,5 secondi, al massimo otto a testa. Chi clicca al momento sbagliato legge perché no. Con il gatto chi corre lo fa risalire.
-6. **La fine**. La strada torna com'era, chi ha aiutato o chiamato viene ringraziato (reputazione in città, una volta al giorno), e il nome va sul registro.
+4. **La scheda** (`Scheda112`). Poco dopo la telefonata si apre un foglio: dove, che cosa, quali mezzi, da quale sede. L'operatore fa tre domande; ogni risposta utile fa guadagnare quattro secondi alla squadra, le altre non tolgono niente.
+5. **L'arrivo** (`Convoglio`). I mezzi compaiono lungo le strade, dal lato della loro caserma, dopo 16-60 secondi secondo i chilometri: è un parametro di gioco, non un tempo reale. Uno dietro l'altro, con i lampeggianti; la sirena suona solo quando c'è pericolo (con il gatto no). Il primo si ferma accanto al posto, gli altri in fila a dieci blocchi e mezzo.
+6. **Il lavoro** (`Lavoro`, `Scena`). Tre vigili dal primo mezzo, due da ognuno degli altri, 28-74 secondi in tutto. Molti interventi hanno più passi: il capo squadra dice che cosa si fa adesso, e serve il pezzo di quel passo. Ogni mano vale 2,5 secondi, al massimo otto a testa. Chi clicca al momento sbagliato, o sul pezzo sbagliato, legge perché no. Con il gatto chi corre lo fa risalire.
+7. **La fine**. La scala si ripiega, i mezzi ripartono, la strada torna com'era. Chi ha aiutato o chiamato viene ringraziato (reputazione in città, una volta al giorno), e il nome va sul registro.
 
-| Caso | Cosa succede | Con che cosa si aiuta |
-|---|---|---|
-| `gatto` | un gatto sotto la chioma di un albero | gabbietta |
-| `ramo` | un ramo in strada, solo con il maestrale | il ramo |
-| `pentola` | fumo da una cucina | manichetta |
-| `auto` | un'auto ferma che fuma | estintore |
-| `porta` | una persona anziana che non apre | scala |
-| `cantina` | una cantina allagata, solo dopo un nubifragio | manichetta |
+| Caso | Cosa succede | Mezzi | Passi, e pezzo con cui si aiuta |
+|---|---|---|---|
+| `gatto` | un gatto sotto la chioma di un albero | furgone | gabbietta |
+| `ramo` | un ramo in strada, solo con il maestrale | autopompa | il ramo |
+| `pentola` | fumo da una cucina | autopompa | manichetta |
+| `auto` | un'auto ferma che fuma | autopompa | estintore |
+| `porta` | una persona anziana che non apre | autopompa | scala |
+| `cantina` | una cantina allagata, solo dopo un nubifragio | autopompa | manichetta |
+| `incidente` | due auto, una persona che non riesce a uscire | autopompa, carro soccorso | coni, cunei, cesoia, barella |
+| `gas` | odore di gas nel portone | autopompa | nastro, rilevatore, contatore |
+| `cornicione` | un cornicione che cade a pezzi (case di almeno sette blocchi) | autoscala, autopompa | nastro, calcinacci, puntelli |
+| `albero` | un albero intero sulla strada, solo con il maestrale | autogrù, autopompa | nastro, albero, brache |
+| `cassonetto` | un cassonetto che brucia | autopompa | manichetta, cassonetto |
+| `ascensore` | persone ferme fra due piani (case di almeno tredici blocchi) | furgone | cassetta degli attrezzi |
+| `chiusa` | un bambino chiuso in auto con le chiavi | furgone | cassetta degli attrezzi |
 
-Nessuno si fa male, nessun blocco viene distrutto, gli animali non muoiono, e niente spiega come nasce un incendio.
+Nessuno muore, nessun blocco viene distrutto, gli animali non muoiono, e niente spiega come nasce un incendio.
 
 ## Le caserme
 `data/trapani_mafia/pompieri/sedi.json`, scritto da `PompieriTest.theStations` con `TRAPANI_SEDI=1`. Cinque sono nella mappa: comando di contrada Milo, nucleo nautico del porto, aeroporto di Birgi, Marsala, Castelvetrano. **Alcamo, Mazara, Pantelleria e i volontari di Salemi esistono ma la mappa non li segna: stanno in un piazzale libero del comune, il posto vero è da verificare.** Porto e Birgi non coprono i paesi. Davanti a ciascuna: un'autopompa che aspetta e la bacheca con turno, uscite di oggi e di ieri, chi ha dato una mano, tempi per ogni comune.
+
+**I mezzi di ogni sede** stanno in `data/trapani_mafia/pompieri/flotta.json`, con targhe inventate: la bacheca li elenca e dice quali sono in strada. Quali e quanti ne abbia davvero ogni sede non è stato trovato (`verificato: false`).
 
 Turni: dodici ore di giorno, la notte del giorno dopo, poi riposo; quattro squadre, A-D.
 
@@ -39,8 +49,15 @@ Dopo dodici interventi si diventa capo squadra volontario. Paga, lezioni, orari 
 ## Precedenza (`vehicles/Precedenza`)
 Un mezzo con `Precedenza.accende(v, 2)` ha lampeggianti e sirena. Le auto del traffico che gli vanno davanti nello stesso verso, entro 42 blocchi, accostano a destra fin dove la strada lo permette e si fermano, poi ripartono una alla volta; quelle in senso opposto proseguono e liberano la corsia. Con `PathDriver.urgent` passa con il rosso, ma piano.
 
-## Modelli
-Autopompa: `tools/gen_mezzi.py autopompa`, a facce libere, con la classe `Lorry` (cabina riusabile per gli altri camion); scritte con `tools/caratteri.py`, lettere di 5×7 disegnate a mano. Gatto: `tools/gen_gatto.py`, quattro mantelli, cinque animazioni. Attrezzi: `tools/gen_pompieri.py`. Divisa: `gen_aspetti.py`. Elmo: `gen_accessori.py`. Sirena, gong e miagolii: `gen_suoni.py`. Nessuno stemma del Corpo.
+## I mezzi (`tools/mezzi_vvf.py`)
+Una cabina rossa sola, la classe `Rossa`, e dietro quello che serve: `autopompa`, `autoscala`, `autobottepompa`, `autogru`, `carro_soccorso`, `mezzo_aeroportuale`; più `furgone_vvf` (squadra, cinofili, sommozzatori, comando), `fuoristrada_vvf` e `gommone`. Nessuno stemma del Corpo, nessun marchio.
+
+Quello che si muove (`vehicles/Opera`, `vehicles/client/Attrezzi`):
+- **Autoscala e autogrù**: prima i piedi stabilizzatori, poi il braccio sale, gira e si allunga; dieci secondi in tutto, e altrettanti per ripiegarsi. `Opera.verso` calcola angoli e lunghezza per arrivare a un punto: la cesta arriva dove serve, mai oltre il muro. Portata: circa 17 blocchi la scala, 15 la gru. `Posto` sceglie solo posti dove il braccio arriva.
+- **Carro soccorso**: le serrande si arrotolano sugli attrezzi, la torre faro sale.
+- Il server manda solo il punto e l'istante in cui comincia; il movimento lo calcola il client.
+
+Altri modelli: gatto `tools/gen_gatto.py`; attrezzi in strada `tools/gen_pompieri.py` (28 pezzi); divisa `gen_aspetti.py`; elmo `gen_accessori.py`; sirena, gong, miagolii, cesoia e braccio idraulico `gen_suoni.py`.
 
 ## Provarla
-`/trapani pompieri <caso>` (operatori) la fa succedere vicino. Anteprima fuori dal gioco: `TRAPANI_PAESE="vvf/<caso>/<x>/<z>/<seme>"` con `CityPreviewTest`. Bacheca di una sede: `vvf/sede/<id>`. **Non è mai stata vista nel gioco**: da controllare per primi la corsa dell'autopompa nel traffico, i tre vigili che raggiungono il loro posto, la guida e l'altezza del sedile.
+`/trapani pompieri <caso>` (operatori) la fa succedere vicino. Anteprima fuori dal gioco: `TRAPANI_PAESE="vvf/<caso>/<x>/<z>/<seme>[/<passo>]"` con `CityPreviewTest`, che scrive anche dove si fermano i mezzi e gli angoli del braccio. Bacheca di una sede: `vvf/sede/<id>`. **Non è mai stata vista nel gioco**: da controllare per primi la corsa dei mezzi nel traffico e la loro fila, i vigili che raggiungono il loro posto, la scala che sale, la guida e l'altezza del sedile.

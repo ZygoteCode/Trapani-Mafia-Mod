@@ -5,6 +5,7 @@ import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.provincia.Piazze;
 import it.trapanimafia.provincia.pompieri.Uscite.Uscita;
 import it.trapanimafia.realestate.compra.Pagina;
+import it.trapanimafia.vehicles.VehicleType;
 import net.minecraft.network.chat.Component;
 
 import java.util.ArrayList;
@@ -47,13 +48,14 @@ public final class PaginaSede {
 		return out;
 	}
 
-	/** @param names who has given a hand, by the name of the call */
-	public static Pagina di(Sedi.Sede s, long day, double hour, Map<String, String> names, Chi who) {
+	/** @param names who has given a hand, by the name of the call; {@code out} the trucks that are in the streets now */
+	public static Pagina di(Sedi.Sede s, long day, double hour, Map<String, String> names, Chi who, List<VehicleType> out) {
 		Pagina.Penna w = new Pagina.Penna();
 		boolean night = hour < 8 || hour >= 20;
 		w.titolo(t("titolo." + s.id()));
 		w.dato(t("turno"), t(night ? "turno_notte" : "turno_giorno", String.valueOf(Uscite.turno(hour < 8 ? day - 1 : day, night))));
 		w.piccolo(t("numero"));
+		mezzi(w, s, out);
 		if (!s.territorio()) {
 			w.testo(t("compito." + s.id()));
 			return w.pagina("vvf");
@@ -74,6 +76,20 @@ public final class PaginaSede {
 			w.dato(Component.literal(c.nome()), c.isola() && !c.id().equals(s.comune()) ? t("isola") : t("minuti", Math.max(3, (int) Math.round(2 + far(s, c) * 1.25))));
 		}
 		return w.pagina("vvf");
+	}
+
+	/** The trucks: how many of each kind, how many are out, the plates. */
+	private static void mezzi(Pagina.Penna w, Sedi.Sede s, List<VehicleType> out) {
+		w.riga();
+		w.testo(t("mezzi"));
+		Map<VehicleType, List<String>> all = new java.util.EnumMap<>(VehicleType.class);
+		for (Flotta.Mezzo m : Flotta.di(s)) {
+			all.computeIfAbsent(m.tipo(), k -> new ArrayList<>()).add(m.targa());
+		}
+		all.forEach((kind, plates) -> {
+			long away = Math.min(plates.size(), out.stream().filter(o -> o == kind).count());
+			w.dato(Component.translatable(kind.nameKey()), away == 0 ? Component.literal(String.join(", ", plates)) : t(away == plates.size() ? "mezzi_fuori" : "mezzi_uno_fuori", plates.getFirst()));
+		});
 	}
 
 	private static Component v(String key, Object... args) {

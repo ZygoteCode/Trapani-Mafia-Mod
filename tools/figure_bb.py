@@ -198,6 +198,7 @@ def faces(spec):
     groups = {g["uuid"]: g for g in model.get("groups", [])}
     elements = {e["uuid"]: e for e in model["elements"]}
     hidden, scale, byhand = set(spec.get("hide", ())), spec.get("scale", 1) / 16, spec.get("turn", {})
+    moved, sized = spec.get("move", {}), spec.get("size", {})  # by how much a bone is moved, and made longer, by hand
     things = {"right_arm": ("hand", lambda n: held(n, False)), "left_arm": ("other", lambda n: held(n, True)), "head": ("worn", worn)}
     yaw = math.radians(180 - spec.get("yaw", 0))
     facing = turn((0, math.degrees(yaw), 0))
@@ -232,7 +233,7 @@ def faces(spec):
         g = groups.get(node["uuid"], node)
         if g["name"] in hidden:
             return
-        turns, size, way = np.array(g.get("rotation", (0, 0, 0)), np.float64) + byhand.get(g["name"], (0, 0, 0)), np.ones(3), np.zeros(3)
+        turns, size, way = np.array(g.get("rotation", (0, 0, 0)), np.float64) + byhand.get(g["name"], (0, 0, 0)), np.array(sized.get(g["name"], (1, 1, 1)), np.float64), np.array(moved.get(g["name"], (0, 0, 0)), np.float64)
         for name, time in spec.get("poses", ()):
             bone = clips[name]["animators"].get(bones.get(g["name"], g["uuid"]))
             for channel in ("rotation", "scale", "position"):

@@ -106,6 +106,7 @@ public final class VehicleRenderer extends LivingEntityRenderer<VehicleEntity, V
 		state.lean = going.piega(partialTick);
 		state.siren = entity.siren() > 0;
 		state.beat = entity.tickCount + partialTick;
+		state.opera = entity.kind().pompieri() ? entity.opera().posa(entity.level().getGameTime() + partialTick) : it.trapanimafia.vehicles.Opera.Posa.FERMA;
 		state.words = null;
 		if (entity.kind().bus() && !entity.sign().isEmpty() && state.distanceToCameraSq < READABLE * READABLE) {
 			if (!(entity.drawn instanceof InsegnaLinea.Words ready) || !ready.sign().equals(entity.sign())) {
@@ -130,7 +131,9 @@ public final class VehicleRenderer extends LivingEntityRenderer<VehicleEntity, V
 	/** Vehicles are longer than their (square) hitbox: cull with a box as long as the model. */
 	@Override
 	protected net.minecraft.world.phys.AABB getBoundingBoxForCulling(VehicleEntity entity, float partialTick) {
-		double reach = entity.kind() == VehicleType.AUTOBUS ? 5.0 : entity.kind() == VehicleType.CORRIERA ? 5.4 : entity.kind() == VehicleType.MINIBUS ? 3.0 : entity.kind() == VehicleType.TRATTORE ? 4.8 : entity.kind() == VehicleType.AUTOPOMPA ? 3.2 : 2.0;
-		return super.getBoundingBoxForCulling(entity, partialTick).inflate(reach, 0.5, reach);
+		// a ladder that is up is seen from farther than the truck it is on
+		boolean up = Attrezzi.lontano(entity.kind()) && entity.opera() != it.trapanimafia.vehicles.Opera.FERMA;
+		double reach = up ? 17 : entity.kind().lungo();
+		return super.getBoundingBoxForCulling(entity, partialTick).inflate(reach, up ? 18 : 0.5, reach);
 	}
 }

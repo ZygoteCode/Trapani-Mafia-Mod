@@ -277,10 +277,9 @@ def sagoma(m, bone, group, profile, h, side, edges, x=0.0):
             m.flat(bone, group, [(x + h, a[1], a[0]), (x - h, a[1], a[0]), (x - h, b[1], b[0]), (x + h, b[1], b[0])], region, inside=(x, mid[1], mid[0]))
 
 
-def botte(m, z0, z1, cy, rx, ry, paint, end, bone="body", group="cisterna", sides=7):
+def botte(m, z0, z1, cy, rx, ry, paint, end, bone="body", group="cisterna", sides=7, d=2):
     """A tank that lies along the lorry: paint(hand, z, t) is its drawing, t how far up or down along the skin one is from its middle; its ends are round."""
     reach = math.pi * (rx + ry) / 4
-    d = 2
     for hand in (1, -1):
         region = m.region(math.ceil((z1 - z0) * d), math.ceil(reach * 2 * d), lambda i, j, hand=hand: paint(hand, z0 + (i + 0.5) / d, reach - (j + 0.5) / d))
         angles = [math.pi / 2 - math.pi * q / (2 * sides) * 2 for q in range(sides + 1)]
@@ -292,149 +291,6 @@ def botte(m, z0, z1, cy, rx, ry, paint, end, bone="body", group="cisterna", side
             for a, b in zip(rings[-1], rings[-1][1:]):
                 four = [a, b, (0, b[1], b[2]), (0, a[1], a[2])]
                 m.quad(bone, group + "_fondo", four, [end.at(0.5 + p[0] / (2 * rx), 0.5 - (p[1] - cy) / (2 * ry)) for p in four], towards=(0, cy, z + way * 999))
-
-
-def autopompa(colour, k):
-    """The pumper of the fire brigade (phase 26 [VF-5]): the cab with two rows, the lockers with their shutters, the ladder on the roof, the pump behind. The institution has its name; the maker none."""
-    m = Mesh(2601, 512, 512, 0.01)
-    red, white, strip = hexc(colour), (238, 238, 234), (206, 226, 60)
-    m.bone("body", (0, 0, 0))
-    front, wall, back, axle, rear = -58, -12, 58, -38, 30
-    lorry = Lorry(m, red, front, back, wall, half=20, floor=8, eaves=45, axles=(axle, rear), radius=7.8)
-    seam = shade(red, 0.6)
-    doors = ((front + 9.5, front + 25.5), (front + 27.5, wall - 3.5))
-    label, big = "VIGILI DEL FUOCO", "115"
-
-    def base(z, y):
-        """The colours the whole truck has: grey below, a white band with a strip that shines, red above."""
-        if y < 10.4:
-            return shade(PLASTIC, 1.0 if y > 9 else 0.8)
-        if 20.2 < y < 21.4:
-            return strip if int(z * 1.4) % 7 else shade(strip, 0.86)
-        if 21.4 <= y < 26.2:
-            return white
-        return shade(red, 1.05 - 0.004 * (45 - y))
-
-    def cabside(hand, z, y):
-        for a, b in doors:
-            if a + 1.6 < z < b - 1.4 and 27.4 < y < 42:
-                return None
-            if a + 0.8 < z < b - 0.6 and 26.6 < y < 42.8:
-                return BLACK
-            if (abs(z - a) < 0.3 or abs(z - b) < 0.3) and 9 < y < 44:
-                return seam
-            if a < z < b and abs(y - 44) < 0.3:
-                return seam
-        # the number of the brigade on the door behind, in the white band
-        if 21.4 <= y < 26.2:
-            i, j = (z - (doors[1][0] + 2)) * 2, (25.7 - y) * 2
-            if written(big, int(i), int(j), hand > 0, caratteri.larga(big)):
-                return red
-        return base(z, y)
-
-    def nose(x, y):
-        ax = abs(x)
-        if y > 23.4:  # the windscreen in its rubber, the band over it
-            if y < 43.8 and ax < 17.4 - 0.05 * max(0, y - 30):
-                return None
-            if y < 44.6 and ax < 18.4:
-                return BLACK
-            i, j = (x + caratteri.larga(label) / 4) * 2, (48 - y) * 2 - 0.5
-            return shade(red, 1.03)
-        if 15.2 < y < 19.6 and ax < 14:
-            return shade(PLASTIC, 0.62) if int(y * 2) % 2 else shade(PLASTIC, 1.3)
-        if 20.2 < y <= 23.4:
-            i = int((caratteri.larga("POMPIERI") / 4 - x) * 2 + 0.5)
-            j = int((23.2 - y) * 2)
-            return white if y > 20.9 else strip
-        return base(x, y)
-    lorry.cab(cabside, nose)
-    lorry.glass([(a + 1, b - 1, 27, 42.4) for a, b in doors])
-    lockers = [(wall + 3.5, wall + 20), (wall + 21.6, rear - 10.6), (rear + 10.6, back - 2.4)]
-
-    def side(hand, z, y):
-        for a, b in lockers:
-            low = 12.2
-            if a < z < b and low < y < 41:
-                if z < a + 0.8 or z > b - 0.8 or y > 40.2 or y < low + 0.6:
-                    return (112, 116, 120)
-                if low + 0.6 <= y < low + 1.8:
-                    return (92, 96, 100) if abs(z - (a + b) / 2) < 2 else (188, 192, 196)
-                slat = (y * 2) % 4
-                return ((214, 217, 220), (196, 200, 204), (178, 182, 187), (142, 147, 153))[int(slat)]
-        if a_over(z) and 26.6 < y < 41:
-            i, j = (z - (rear - 9)) * 2, (35.4 - y) * 2
-            return shade(red, 1.0) if not written(big, int(i) - 8, int(j), hand > 0, caratteri.larga(big)) else white
-        if y > 41.4:
-            wide = caratteri.larga(label)
-            i, j = (z - (wall + back) / 2) * 2 + wide / 2, (45.2 - y) * 2
-            return white if written(label, int(i), int(j), hand > 0, wide) else shade(red, 1.02)
-        return base(z, y)
-    a_over = lambda z: abs(z - rear) < 10  # noqa: E731
-
-    def tail(x, y):
-        ax = abs(x)
-        if 16.6 < ax <= 17.4 and 12 < y < 26 or ax > 17.4 and (11.4 < y <= 12 or 26 <= y < 26.6):
-            return BLACK
-        if ax > 17.4 and 12 < y < 26:
-            return AMBER if y > 21.5 else (240, 238, 230) if y < 15 else RED
-        if ax < 13 and 13 < y < 39:  # the pump: gauges, valves, the two mouths of the water
-            if ax > 12.2 or y > 38.2 or y < 13.8:
-                return (112, 116, 120)
-            for gx, gy in ((-6, 33), (0, 34), (6, 33)):
-                far = math.hypot(x - gx, y - gy)
-                if far < 2.4:
-                    return (30, 30, 34) if far > 1.9 or abs((x - gx) - 0.6 * (y - gy)) < 0.3 and y > gy else (236, 236, 230)
-            for gx, gy in ((-7, 19), (7, 19)):
-                far = math.hypot(x - gx, y - gy)
-                if far < 3.4:
-                    return (60, 62, 66) if far > 2.8 else (188, 160, 70) if far > 1.6 else (30, 30, 34)
-            if 25 < y < 27.6 and ax < 9 and int((x + 9) * 0.8) % 3 == 0:
-                return (190, 40, 34)
-            return (170, 174, 178)
-        if y < 12:
-            return (200, 40, 34) if int((x - y) / 3) % 2 else white
-        return base(0, y)
-    lorry.trailer(side, tail, 46)
-    lorry.wells()
-    lorry.furniture()
-    # over the windscreen, in the drawing of the front: read by who comes the other way
-    tag = m.region(caratteri.larga(label) + 6, 11, lambda i, j: white if caratteri.punto(label, i - 3, j - 2) else shade(red, 0.9))
-    wide = (caratteri.larga(label) + 6) / 5.2
-    m.flat("body", "scritta_fronte", [(wide, 22.9, front - 0.35), (-wide, 22.9, front - 0.35), (-wide, 18.8, front - 0.35), (wide, 18.8, front - 0.35)], tag, towards=(0, 20, -400))
-    m.flat("body", "scritta_dietro", [(-wide, 45.2, back + 0.1), (wide, 45.2, back + 0.1), (wide, 41.0, back + 0.1), (-wide, 41.0, back + 0.1)], tag, towards=(0, 40, 400))
-    plate = m.region(22, 6, lambda i, j: (40, 40, 44) if 1 < j < 5 and i % 3 != 0 and 7 < i < 20 and i not in (12, 13) else (190, 30, 30) if i < 5 and 0 < j < 5 else WHITE, 0)
-    m.flat("body", "targa", [(4.5, 12.4, front - 1.65), (-4.5, 12.4, front - 1.65), (-4.5, 10, front - 1.65), (4.5, 10, front - 1.65)], plate, towards=(0, 11, -400))
-    m.flat("body", "targa", [(-4.5, 11.4, back + 0.1), (4.5, 11.4, back + 0.1), (4.5, 9, back + 0.1), (-4.5, 9, back + 0.1)], plate, towards=(0, 11, 400))
-    # the row behind in the cab
-    m.box("body", "panca", (-16, 13, wall - 13), (32, 5, 8), plain((58, 62, 74)))
-    m.box("body", "panca_schienale", (-16, 17, wall - 6), (32, 14, 2), lambda side_, i, j, a, b: shade((58, 62, 74), 0.84 if i % 11 == 0 else 1.0))
-    # -- the roof: the bar of lights, two lamps behind, the ladder on its cradle, a box
-    alight = lambda side_, i, j, a, b: (60, 62, 68) if side_ == "down" or j == b - 1 else BLUE_SPARK if side_ != "up" and i % 5 == 2 and j == 0 else BLUE  # noqa: E731
-    for name, x in (("lampo_destro", 5), ("lampo_sinistro", -16)):
-        m.bone(name, (0, 48, front + 14), "body")
-        m.box(name, name + "_acceso", (x, 47.4, front + 12), (11, 3, 4), alight)
-    for name, x, on in (("lampo_destro", 5, 0), ("lampo_sinistro", -16, 0)):  # the same when it is dark, always there
-        m.box("body", name + "_spento", (x, 47.4, front + 12), (11, 3, 4), lambda side_, i, j, a, b: (36, 58, 120), -0.15)
-    m.box("body", "barra", (-5, 47.4, front + 12), (10, 3, 4), lambda side_, i, j, a, b: (226, 228, 230))
-    for n, x in enumerate((-18, 15)):
-        name = "lampo_destro" if n else "lampo_sinistro"
-        m.box(name, "coda_%d_accesa" % n, (x, 46, back - 5), (3, 3, 3), alight)
-        m.box("body", "coda_%d_spenta" % n, (x, 46, back - 5), (3, 3, 3), lambda side_, i, j, a, b: (36, 58, 120), -0.15)
-    rail = m.region(60, 3, lambda i, j: (206, 210, 214) if j != 1 else (176, 180, 186), 0)
-    rung = m.region(64, 14, lambda i, j: (198, 202, 206) if i % 6 in (0, 1) else None, 0)
-    for x, high in ((-6, 49.4), (3, 50.2)):  # two lengths of ladder, one over the other
-        for s in (x, x + 7.4):
-            m.box("body", "scala_%d_%d" % (x, s), (int(s), int(high), wall + 6), (1, 2, 60), lambda side_, i, j, a, b: (206, 210, 214) if j == 0 else (170, 174, 180))
-        for way in (1, -1):
-            m.flat("body", "pioli", [(x + 0.8, high + 0.9 + way * 0.03, wall + 6), (x + 0.8, high + 0.9 + way * 0.03, wall + 66), (x + 7.6, high + 0.9 + way * 0.03, wall + 66), (x + 7.6, high + 0.9 + way * 0.03, wall + 6)], rung, towards=(0, 400 * way, 30))
-    for z in (wall + 14, wall + 54):
-        m.box("body", "culla_%d" % z, (-8, 46, z), (20, 3, 2), plain((112, 116, 120)))
-    hose = m.region(40, 6, lambda i, j: shade((186, 56, 44), 0.8 if j % 3 == 0 else 1.0))
-    m.tube("body", "naspo", [((-14, 49, back - 16), (0, 3, 0), (0, 0, 3)), ((-9, 49, back - 16), (0, 3, 0), (0, 0, 3))], 12, hose, (m.swatch((60, 62, 66)), m.swatch((60, 62, 66))))
-    lorry.crew("#24303E")
-    lorry.wheels((("wheel_fl", axle, -1), ("wheel_fr", axle, 1), ("wheel_rl", rear, -1), ("wheel_rr", rear, 1)))
-    return m
 
 
 # ---------------------------------------------------------------- the big ones: the lorry with the curtains, the tank, the articulated lorry of the port

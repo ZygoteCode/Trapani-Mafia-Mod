@@ -18,6 +18,7 @@ public final class VehicleModel extends EntityModel<VehicleRenderState> {
 	private static final String[] GOODS = {"carico_uva", "carico_olive", "carico_fieno"};
 	private final ModelPart[] goods = new ModelPart[GOODS.length];
 	private final Ruote wheels;
+	private final Attrezzi tools;
 	private final Passata pass;
 	private final Passata.Ossa bones;
 
@@ -42,6 +43,7 @@ public final class VehicleModel extends EntityModel<VehicleRenderState> {
 			goods[k] = parts.apply(GOODS[k]);
 		}
 		wheels = new Ruote(root);
+		tools = new Attrezzi(parts);
 		bones = new Passata.Ossa(root);
 	}
 
@@ -79,6 +81,7 @@ public final class VehicleModel extends EntityModel<VehicleRenderState> {
 		show(right, state.siren && (beat < 2.4f || beat >= 4 && beat < 6.4f));
 		show(left, state.siren && (beat >= 8 && beat < 10.4f || beat >= 12 && beat < 14.4f));
 		wheels.gira(state.road, state.steer);
+		tools.muove(state.opera);
 		if (fork != null && glass == null) {
 			body.zRot = -state.lean; // on two wheels
 		}

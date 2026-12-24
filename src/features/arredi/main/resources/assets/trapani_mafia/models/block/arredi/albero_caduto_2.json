@@ -1,0 +1,139 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/pompieri/albero_caduto.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/pompieri",
+    "particle": "trapani_mafia:block/arredi/pompieri"
+  },
+  "elements": [
+    {
+      "name": "fronda_40",
+      "from": [
+        4.5,
+        0.0,
+        10.0
+      ],
+      "to": [
+        19.5,
+        13.0,
+        10.02
+      ],
+      "rotation": {
+        "angle": -40,
+        "axis": "y",
+        "origin": [
+          12.0,
+          0.0,
+          10.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fronda_41",
+      "from": [
+        4.5,
+        0.0,
+        10.0
+      ],
+      "to": [
+        19.5,
+        13.0,
+        10.02
+      ],
+      "rotation": {
+        "angle": 20,
+        "axis": "y",
+        "origin": [
+          12.0,
+          0.0,
+          10.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fronda_42",
+      "from": [
+        4.5,
+        0.0,
+        10.0
+      ],
+      "to": [
+        19.5,
+        13.0,
+        10.02
+      ],
+      "rotation": {
+        "x": 0,
+        "y": 80,
+        "z": 0,
+        "origin": [
+          12.0,
+          0.0,
+          10.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

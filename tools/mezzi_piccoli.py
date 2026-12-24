@@ -7,7 +7,7 @@ import caratteri
 import gen_veicoli as old
 from entita_bb import hexc, mix, plain, shade
 from mesh_bb import Mesh
-from mezzi_comuni import (AMBER, BLACK, CHROME, CREAM, D, INSIDE, LAMP, NIENTE, PANE, PLASTIC, RED, SHINE, SPARK, STEEL, TREAD, TYRE, WHITE, Abitacolo, Guscio, Outline, arco, asta, carena, casco, cerchio, cuscino, fanale, grips, left, lettera,
+from mezzi_comuni import (BLUE, BLUE_SPARK, AMBER, BLACK, CHROME, CREAM, D, INSIDE, LAMP, NIENTE, PANE, PLASTIC, RED, SHINE, SPARK, STEEL, TREAD, TYRE, WHITE, Abitacolo, Guscio, Outline, arco, asta, carena, casco, cerchio, cuscino, fanale, grips, left, lettera,
                           moto_wheel, ogiva, parafango, lastra, palla, persona, plancia, posteriore, right, road_wheel, ruota_raggi, sbarra, smooth, specchio, targa, tornio, volante, written)
 
 
@@ -678,16 +678,16 @@ def motocarro(colour, k):
 
 # ---------------------------------------------------------------- the pick-up of the country
 
-def fuoristrada(colour, k):
+def fuoristrada(colour, k, vvf=False):
     """The pick-up that climbs the tracks: a square bonnet, a cab for two, the open bed. The volunteers of the fires and the foresters carry the small tank with its reel and the light on the roof; the farmers a crate, a can
-    and a rope: what one livery has not is drawn with nothing."""
+    and a rope: what one livery has not is drawn with nothing. vvf is that of the fire brigade, with the blue lamps."""
     m = Mesh(2350, 512, 512, 0.012)
     c = hexc(colour)
-    aib = k < 2
+    aib = k < 2 or vvf
     m.bone("body", (0, 0, 0))
     paint, black, chrome, steel, rubber, card, cream, under = m.swatch(c), m.swatch(BLACK), m.swatch(CHROME), m.swatch(STEEL), m.swatch(PLASTIC), m.swatch(INSIDE), m.swatch(CREAM), m.swatch((34, 34, 37))
     r, front, rear, low = 6.0, -25.0, 25.0, 7.6
-    band = hexc("#F0C62A") if k == 0 else (240, 240, 236)
+    band = hexc("#F0C62A") if k == 0 and not vvf else (240, 240, 236)
     white, seam = (238, 238, 234), shade(c, 0.62)
     top = lambda z: 18.4 + 1.8 * smooth((z + 43) / 16) if z < -22 else 20.6  # noqa: E731
     body = Guscio(m, [(0, -43.6), (6.0, -43.4), (10.6, -42.6), (13.0, -41.0), (14.3, -38.4)], [(14.3, 38.6), (13.7, 39.8), (12.4, 40.4), (0, 40.6)], lambda z: 14.6, low, top,
@@ -704,7 +704,9 @@ def fuoristrada(colour, k):
                 return seam
         if -22.6 < z < -0.6 and abs(y - 9.8) < 0.28 or abs(z - 2.0) < 0.28:
             return seam
-        words = "AIB" if k == 0 else "FORESTALE" if k == 1 else None
+        words = "VV.F. 115" if vvf else "AIB" if k == 0 else "FORESTALE" if k == 1 else None
+        if vvf and (lettera(words, z, y, 7.0, 18.8, hand) or lettera("AIB", z, y, -15.4, 17.6, hand)):
+            return white
         if words == "AIB" and lettera(words, z, y, -15.4, 17.6, hand):
             return white
         if words == "FORESTALE" and lettera(words, z, y, 4.4, 18.6, hand, 2.3):
@@ -796,7 +798,7 @@ def fuoristrada(colour, k):
     asta(m, "body", "arco", [(12.2, 20.6, 5.0), (11.8, 30.6, 4.6), (9.6, 32.0, 4.6), (-9.6, 32.0, 4.6), (-11.8, 30.6, 4.6), (-12.2, 20.6, 5.0)], 0.62, black, 6)
     # -- what they carry: the module of the fires, or the things of the fields
     with_, without = (lambda colour_: colour_ if aib else NIENTE), (lambda colour_: NIENTE if aib else colour_)  # noqa: E731
-    tank = (240, 206, 60) if k == 0 else (224, 226, 222)
+    tank = (240, 206, 60) if k == 0 or vvf else (224, 226, 222)
     side_ = m.region(36, 24, lambda i, j: with_(shade(tank, 0.86 if j % 8 == 0 else 1.0 + 0.05 * (j < 4))))
     dark_tank, ends = m.region(4, 4, with_(shade(tank, 0.9))), m.region(20, 24, lambda i, j: with_(shade(tank, 0.86 if j % 8 == 0 else 0.96)))
     ring = lambda z, w: [(z, [(w, 12.0), (w + 0.5, 13.0), (w + 0.5, 22.4), (w - 1.6, 24.4), (0, 24.6)])]  # noqa: E731
@@ -806,7 +808,14 @@ def fuoristrada(colour, k):
     reel = m.region(20, 20, lambda i, j: with_((196, 44, 38) if math.hypot(i - 9.5, j - 9.5) < 3 else (58, 60, 64) if 7.6 < math.hypot(i - 9.5, j - 9.5) or abs(i - 9.5) < 1 or abs(j - 9.5) < 1 else (90, 92, 98)) if math.hypot(i - 9.5, j - 9.5) < 10 else NIENTE)
     tornio(m, "body", "naspo", (-7.6, 18.6, 30.4), (1, 0, 0), [(0, 5.6), (0.5, 5.6), (0.5, 4.2), (13.0, 4.2), (13.0, 5.6), (13.5, 5.6)], 12, hose, (reel, reel))
     m.box("body", "pompa", (6.6, 12, 26), (5, 6, 9), lambda side, i, j, w, h: with_(shade((150, 40, 34), 1.1 if side == "up" else 0.8 if j % 2 and 1 < i < w - 2 else 1.0)))
-    tornio(m, "body", "lampeggiante", (0, 32.2, -9.4), (0, 1, 0), [(0, 1.6), (0.4, 2.2), (2.4, 1.9), (3.0, 0.8)], 10, m.region(20, 5, lambda i, j: with_((255, 206, 120, 254) if i % 5 == 1 and j < 3 else AMBER), 0), (None, m.region(4, 4, with_(AMBER), 0)))
+    if vvf:
+        for name, x in (("lampo_destro", 1), ("lampo_sinistro", -9)):
+            m.bone(name, (x + 4, 33, -9), "body")
+            m.box(name, name + "_acceso", (x, 32, -11), (8, 3, 4), lambda side, i, j, w, h: (60, 62, 68) if side == "down" or j == h - 1 else BLUE_SPARK if side != "up" and i % 5 == 2 and j == 0 else BLUE)
+            m.box("body", name + "_spento", (x, 32, -11), (8, 3, 4), lambda *_: (36, 58, 120), -0.15)
+        m.box("body", "barra", (-1, 32, -11), (2, 3, 4), lambda *_: (226, 228, 230))
+    else:
+        tornio(m, "body", "lampeggiante", (0, 32.2, -9.4), (0, 1, 0), [(0, 1.6), (0.4, 2.2), (2.4, 1.9), (3.0, 0.8)], 10, m.region(20, 5, lambda i, j: with_((255, 206, 120, 254) if i % 5 == 1 and j < 3 else AMBER), 0), (None, m.region(4, 4, with_(AMBER), 0)))
     crate = lambda side, i, j, w, h: without(shade((96, 132, 60), 0.8 + 0.4 * ((i * 5 + j * 3) % 7) / 7) if side == "up" else old.WOOD if j % 3 != 2 else old.PLANK)  # noqa: E731
     m.box("body", "cassetta", (-11, 11.5, 5), (12, 7, 10), crate)
     m.box("body", "tanica", (4, 11.5, 7), (5, 9, 7), lambda side, i, j, w, h: without(shade((60, 104, 150), 1.1 if side == "up" else 0.8 if side in ("right", "left") and (i == j or i == w - 1 - j) else 0.98)))
@@ -814,7 +823,7 @@ def fuoristrada(colour, k):
     rope = m.region(16, 6, lambda i, j: without(shade((198, 168, 112), 1.0 if (i + j) % 3 else 0.74)))
     for n in range(2):
         tornio(m, "body", "corda", (-4.0, 11.5 + 1.2 * n, 29.0), (0, 1, 0), [(0.6, 2.2), (0, 3.2), (0.6, 4.2), (1.2, 3.2), (0.6, 2.2)], 10, rope)
-    persona(m, "driver", (-6.3, 14.2, -9.6), grips(wheel_at, 3.5, -30), **{**RIDERS[k % 4], "shirt": ("#E2CE3A", "#5E7A4A", "#B84A3A", "#7A8FB0")[k]})
+    persona(m, "driver", (-6.3, 14.2, -9.6), grips(wheel_at, 3.5, -30), **{**RIDERS[k % 4], "shirt": "#24303E" if vvf else ("#E2CE3A", "#5E7A4A", "#B84A3A", "#7A8FB0")[k]})
     rim = lambda a, b: BLACK if math.hypot(a, b) < 0.9 and abs(math.remainder(math.atan2(b, a), math.pi / 3)) > 0.27 and 0.4 < math.hypot(a, b) < 0.74 else shade((168, 172, 176), 0.6 if math.hypot(a, b) > 0.92 else 1.0 - 0.1 * b if math.hypot(a, b) > 0.2 else 0.7)  # noqa: E731
     knobs = lambda i, j: shade(TREAD, 0.55) if (i % 4 == 0) != (j in (2, 3) and i % 4 == 2) else TYRE  # noqa: E731
     for name, x, z in (("wheel_fl", -12.4, front), ("wheel_fr", 12.4, front), ("wheel_rl", -12.4, rear), ("wheel_rr", 12.4, rear)):

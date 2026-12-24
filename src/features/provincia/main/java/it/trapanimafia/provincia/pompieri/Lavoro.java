@@ -5,13 +5,13 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * The work of a crew, and the hand somebody gives them (phase 26 [VF-18], [NC3-346]): it goes on by itself; each time one helps it goes on faster, up to a point, and who does it at the wrong moment is told why not.
- * With the cat the rule is another: slowly, for who runs sends it up again. Pure.
+ * The work of a crew, and the hand somebody gives them (phase 26 [VF-18], [NC3-346]): one step after the other, it goes on by itself; each time one helps with the thing the step asks for it goes on faster, up to a point, and who does it
+ * at the wrong moment, or with the wrong thing, is told why not. With the cat the rule is another: slowly, for who runs sends it up again. Pure.
  */
 final class Lavoro {
 	enum Esito {
-		/** The crew is not there yet; it is over; one moment, not so often; one has done enough; it helped; one was running and the cat has gone up again. */
-		NON_ANCORA, FINITO, PIANO, BASTA, BENE, SCAPPA
+		/** The crew is not there yet; it is over; one moment, not so often; one has done enough; it helped; one was running and the cat has gone up again; now something else is needed. */
+		NON_ANCORA, FINITO, PIANO, BASTA, BENE, SCAPPA, ALTRO
 	}
 
 	/** How many ticks between a hand and the next; how many each may give; how many seconds each is worth, how many the cat loses. */
@@ -42,7 +42,21 @@ final class Lavoro {
 		return Math.min(1, fatto / caso.secondi);
 	}
 
-	Esito aiuta(UUID who, long now, boolean there, boolean running) {
+	/** Which step they are at; the last one when it is over. */
+	int passo() {
+		double left = fatto;
+		int k = 0;
+		while (k < caso.passi.size() - 1 && left >= caso.passi.get(k).secondi()) {
+			left -= caso.passi.get(k++).secondi();
+		}
+		return k;
+	}
+
+	Caso.Passo ora() {
+		return caso.passi.get(passo());
+	}
+
+	Esito aiuta(UUID who, long now, boolean there, boolean running, String piece) {
 		if (!there) {
 			return Esito.NON_ANCORA;
 		}
@@ -52,6 +66,9 @@ final class Lavoro {
 		if (caso == Caso.GATTO && running) {
 			corre();
 			return Esito.SCAPPA;
+		}
+		if (!ora().pezzo().equals(piece)) {
+			return Esito.ALTRO;
 		}
 		if (now - ultima.getOrDefault(who, Long.MIN_VALUE / 2) < RESPIRO) {
 			return Esito.PIANO;

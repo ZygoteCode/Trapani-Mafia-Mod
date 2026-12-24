@@ -36,7 +36,21 @@ public enum VehicleType {
 	/** The pick-up of the country (phase 20 [PV-15]): the volunteers of the fires and the foresters with their small tank on it, the farmers with a crate. */
 	FUORISTRADA("fuoristrada", 1.9f, 1.9f, 0.25f, 0.008f, 3.4f, 0.06f, new float[][]{{0.4f, 0.42f, 0.55f}, {-0.4f, 0.42f, 0.55f}}),
 	/** The pumper of the fire brigade (phase 26 [VF-5]): the cab with two rows, the lockers, the ladder; drawn with free faces only. It belongs to the brigade. */
-	AUTOPOMPA("autopompa", 2.5f, 3.1f, 0.24f, 0.006f, 2.6f, 0.05f, new float[][]{{0.62f, 0.82f, 2.5f}, {-0.62f, 0.82f, 2.5f}, {0.62f, 0.82f, 1.28f}, {-0.62f, 0.82f, 1.28f}});
+	AUTOPOMPA("autopompa", 2.5f, 3.1f, 0.24f, 0.006f, 2.6f, 0.05f, new float[][]{{0.62f, 0.82f, 2.5f}, {-0.62f, 0.82f, 2.5f}, {0.62f, 0.82f, 1.28f}, {-0.62f, 0.82f, 1.28f}}),
+	/** The ladder truck: on its four legs the ladder goes up in three lengths, up to seventeen blocks, with the basket at its end (see {@link Opera}). */
+	AUTOSCALA("autoscala", 2.5f, 3.6f, 0.22f, 0.005f, 2.4f, 0.05f, new float[][]{{0.62f, 0.82f, 2.5f}, {-0.62f, 0.82f, 2.5f}}),
+	/** The one that brings the water, on three axles. */
+	AUTOBOTTEPOMPA("autobottepompa", 2.5f, 3.3f, 0.21f, 0.005f, 2.3f, 0.05f, new float[][]{{0.62f, 0.82f, 2.5f}, {-0.62f, 0.82f, 2.5f}}),
+	/** The crane truck. */
+	AUTOGRU("autogru", 2.5f, 3.4f, 0.19f, 0.005f, 2.3f, 0.05f, new float[][]{{0.62f, 0.82f, 2.5f}, {-0.62f, 0.82f, 2.5f}}),
+	/** The truck of the rescues, with its tools behind the shutters and the lamps on a mast. */
+	CARRO_SOCCORSO("carro_soccorso", 2.5f, 3.5f, 0.23f, 0.006f, 2.5f, 0.05f, new float[][]{{0.62f, 0.82f, 2.5f}, {-0.62f, 0.82f, 2.5f}}),
+	/** The big one of the airport. */
+	MEZZO_AEROPORTUALE("mezzo_aeroportuale", 2.7f, 3.8f, 0.26f, 0.007f, 2.2f, 0.05f, new float[][]{{0.69f, 1.13f, 2.96f}, {-0.69f, 1.13f, 2.96f}}),
+	/** The van of the brigade: a crew of two, the dogs, the divers, the headquarters, by its livery. */
+	FURGONE_VVF("furgone_vvf", 2.0f, 2.7f, 0.27f, 0.008f, 3.2f, 0.06f, new float[][]{{0.47f, 0.52f, 2.12f}, {-0.47f, 0.52f, 2.12f}}),
+	/** The pick-up of the brigade for the woods. */
+	FUORISTRADA_VVF("fuoristrada_vvf", 1.9f, 2.1f, 0.26f, 0.008f, 3.4f, 0.06f, new float[][]{{0.4f, 0.42f, 0.55f}, {-0.4f, 0.42f, 0.55f}});
 
 	public static final int COLORS = 4;
 
@@ -115,7 +129,7 @@ public enum VehicleType {
 
 	/** Players can own it (keys sold by dealers); the bus belongs to the city, the bikes of the sharing are rented. */
 	public boolean ownable() {
-		return !bus() && !pedals() && this != TRATTORE && this != CISTERNA && this != FUORISTRADA && this != AUTOPOMPA;
+		return !bus() && !pedals() && this != TRATTORE && this != CISTERNA && this != FUORISTRADA && !pompieri();
 	}
 
 	/** The bike and the electric scooter: no fuel, no licence, no crash report; a bell for a horn. */
@@ -123,9 +137,44 @@ public enum VehicleType {
 		return this == BICI || this == MONOPATTINO;
 	}
 
+	/** The trucks of the fire brigade: they belong to it, the horn key works their siren. */
+	public boolean pompieri() {
+		return switch (this) {
+			case AUTOPOMPA, AUTOSCALA, AUTOBOTTEPOMPA, AUTOGRU, CARRO_SOCCORSO, MEZZO_AEROPORTUALE, FURGONE_VVF, FUORISTRADA_VVF -> true;
+			default -> false;
+		};
+	}
+
 	/** Whether it is made of free faces alone (tools/gen_mezzi.py): there is no older one of boxes. */
 	public boolean soloFacce() {
-		return this == AUTOPOMPA;
+		return pompieri();
+	}
+
+	/** How far before the middle of it the road must be clear for it not to touch, in blocks. */
+	double muso() {
+		return switch (this) {
+			case AUTOBUS -> 5.8;
+			case CORRIERA -> 6.3;
+			case MINIBUS -> 3.9;
+			case CAMION, CISTERNA, AUTOPOMPA, AUTOSCALA, AUTOBOTTEPOMPA, AUTOGRU, CARRO_SOCCORSO, FURGONE_VVF -> 5.4;
+			case MEZZO_AEROPORTUALE -> 6.0;
+			case FUORISTRADA, FUORISTRADA_VVF -> 4.4;
+			default -> 1.2 + width;
+		};
+	}
+
+	/** Half the length of it over its hitbox, to know whether some of it is in sight. */
+	public double lungo() {
+		return switch (this) {
+			case AUTOBUS -> 5.0;
+			case CORRIERA -> 5.4;
+			case TRATTORE -> 4.8;
+			case MINIBUS -> 3.0;
+			case CAMION, CISTERNA, MEZZO_AEROPORTUALE -> 3.8;
+			case AUTOPOMPA, AUTOSCALA, AUTOBOTTEPOMPA, AUTOGRU, CARRO_SOCCORSO -> 3.4;
+			case FURGONE_VVF -> 2.8;
+			default -> 2.0;
+		};
 	}
 
 	/** The buses, large and small, and the coach: people get on and off at the stops. */

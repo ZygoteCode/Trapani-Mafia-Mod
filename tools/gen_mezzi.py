@@ -18,15 +18,19 @@ import mezzi_lavoro as lavoro  # noqa: E402
 import mezzi_pesanti as pesanti  # noqa: E402
 import mezzi_persone as persone  # noqa: E402
 import mezzi_piccoli as piccoli  # noqa: E402
+import mezzi_vvf as vvf  # noqa: E402
 from blockbench_mcp import ROOT, Mcp  # noqa: E402
 import gen_navi as navi  # noqa: E402
 import gen_treno as treno  # noqa: E402
 from gen_veicoli import COLOURS, OUT, lit  # noqa: E402
 
-COLOURS = {**COLOURS, "autopompa": ["#C2201C", "#BA2420", "#C8281C", "#B41F1E"]}
+REDS = ["#C2201C", "#BA2420", "#C8281C", "#B41F1E"]
+COLOURS = {**COLOURS, **{name: REDS for name in ("autopompa", "autoscala", "autobottepompa", "autogru", "carro_soccorso", "mezzo_aeroportuale", "furgone_vvf", "fuoristrada_vvf")}}
 # the kinds of VehicleType: their sheets are beside those of the models of boxes, <name>_mesh_<k>.png, with those of the lamps and of the indicators
 VEICOLI = {"utilitaria": piccoli.utilitaria, "motorino": piccoli.motorino, "bici": piccoli.bici, "monopattino": piccoli.monopattino, "motocarro": piccoli.motocarro, "fuoristrada": piccoli.fuoristrada,
-           "trattore": piccoli.trattore, "autopompa": pesanti.autopompa, "autocarro": pesanti.autocarro, "cisterna": pesanti.cisterna, "autobus": persone.autobus, "minibus": persone.minibus, "corriera": persone.corriera}
+           "trattore": piccoli.trattore, "autopompa": vvf.autopompa, "autoscala": vvf.autoscala, "autobottepompa": vvf.autobottepompa, "autogru": vvf.autogru,
+           "carro_soccorso": vvf.carro_soccorso, "mezzo_aeroportuale": vvf.mezzo_aeroportuale, "furgone_vvf": vvf.furgone_vvf,
+           "fuoristrada_vvf": vvf.fuoristrada_vvf, "autocarro": pesanti.autocarro, "cisterna": pesanti.cisterna, "autobus": persone.autobus, "minibus": persone.minibus, "corriera": persone.corriera}
 # the others: the feature they belong to, who makes them, the colours of their liveries; their sheets are textures/entity/mezzi/<name>_<k>.png
 ALTRI = {"autobotte": ("vehicles", pesanti.autobotte, [None]), "carro_attrezzi": ("vehicles", pesanti.carro_attrezzi, [None]), "cestello": ("vehicles", pesanti.cestello, [None] * 2),
          "compattatore": ("vehicles", pesanti.compattatore, [None]), "camion_porto": ("events", pesanti.camion_porto, ["#2F5C9A", "#8C9196", "#A8342C"]),
@@ -35,7 +39,7 @@ ALTRI = {"autobotte": ("vehicles", pesanti.autobotte, [None]), "carro_attrezzi":
          "traghetto": ("world", acqua.traghetto, [None]), "crociera": ("world", acqua.crociera, [None]), "aliscafo": ("world", acqua.aliscafo, [None]),
          "peschereccio": ("world", acqua.peschereccio, [None] * 4), "gozzo_regata": ("events", acqua.gozzo_regata, [None] * 4), "gozzo": ("arredi", acqua.gozzo, [None] * 4),
          "elicottero": ("provincia", aria.elicottero, [None]), "anfibio": ("provincia", aria.anfibio, [None]), "aereo": ("world", aria.aereo, [None]), "caccia": ("world", aria.caccia, [None]),
-         "carrozza": ("world", aria.carrozza, [None])}
+         "carrozza": ("world", aria.carrozza, [None]), "gommone": ("provincia", vvf.gommone, ["#C2201C"])}
 # those whose lit windows are glass like the others by day, and whose lamps are dark: what makes the picture of the lamps, and that of the day
 GIORNO = {**{n: navi for n in ("traghetto", "crociera", "aliscafo", "peschereccio", "aereo", "caccia")}, "carrozza": treno}
 

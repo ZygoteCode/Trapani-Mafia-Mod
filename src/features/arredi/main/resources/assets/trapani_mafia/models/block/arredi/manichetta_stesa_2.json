@@ -4,6 +4,165 @@
   "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/pompieri/manichetta_stesa.bbmodel)",
   "ambientocclusion": false,
   "textures": {
+    "0": "trapani_mafia:block/arredi/pompieri",
     "particle": "trapani_mafia:block/arredi/pompieri"
-  }
+  },
+  "elements": [
+    {
+      "name": "tratto_0",
+      "from": [
+        1.0,
+        0.05,
+        1.9
+      ],
+      "to": [
+        9.662,
+        0.9,
+        4.1
+      ],
+      "rotation": {
+        "angle": -7.13,
+        "axis": "y",
+        "origin": [
+          1.0,
+          0.0,
+          3.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            4,
+            16,
+            6
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            4,
+            16,
+            6
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            4,
+            16,
+            6
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            4,
+            16,
+            6
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            4,
+            16,
+            6
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            4,
+            16,
+            6
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "tratto_1",
+      "from": [
+        9.0,
+        0.1,
+        2.9
+      ],
+      "to": [
+        18.544,
+        0.95,
+        5.1
+      ],
+      "rotation": {
+        "angle": -26.57,
+        "axis": "y",
+        "origin": [
+          9.0,
+          0.0,
+          4.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            4,
+            16,
+            6
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            4,
+            16,
+            6
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            4,
+            16,
+            6
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            4,
+            16,
+            6
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            4,
+            16,
+            6
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            4,
+            16,
+            6
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
 }
