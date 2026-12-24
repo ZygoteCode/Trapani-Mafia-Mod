@@ -2,6 +2,7 @@ package it.trapanimafia.world.client.mare;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import it.trapanimafia.client.mesh.Corpo;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.world.CityRepository;
@@ -13,17 +14,14 @@ import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.ModelLayerLocation;
-import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
+import net.minecraft.util.Unit;
 import net.minecraft.world.phys.AABB;
 
 import java.util.HashMap;
@@ -45,13 +43,7 @@ public final class PescherecciRenderer {
 	/** How many times larger than life the model is: a pixel is an eighth of a block. */
 	private static final float SCALE = 2;
 
-	private static final class Hull extends Model<Integer> {
-		Hull(ModelPart root) {
-			super(root, RenderTypes::entityCutout);
-		}
-	}
-
-	private static Hull hull;
+	private static Corpo<Unit> hull;
 	private static EntityModelSet baked;
 	/** The boats of the datasets seen so far: worked out aside, for the first time takes a while. */
 	private static final Map<CityData, CompletableFuture<List<Porti.Ormeggio>>> KNOWN = new java.util.WeakHashMap<>();
@@ -101,7 +93,7 @@ public final class PescherecciRenderer {
 		EntityModelSet models = mc.getEntityModels();
 		if (models != baked) {
 			baked = models;
-			hull = new Hull(models.bakeLayer(LAYER));
+			hull = new Corpo<>(mc, LAYER, "peschereccio", Corpo.fermo(), LAMPS, HULLS);
 		}
 		long now = level.getOverworldClockTime();
 		float t = (float) ((now + mc.getDeltaTracker().getGameTimeDeltaPartialTick(false)) % 100_000);
@@ -125,9 +117,9 @@ public final class PescherecciRenderer {
 				pose.scale(-SCALE, -SCALE, SCALE);
 				pose.translate(0, -1.5, 0);
 				var nodes = context.submitNodeCollector();
-				nodes.submitModel(hull, 0, pose, RenderTypes.entityCutout(HULLS[Math.floorMod(o.livrea(), HULLS.length)]), LightCoordsUtil.pack(0, 15), OverlayTexture.NO_OVERLAY, 0);
+				hull.disegna(Unit.INSTANCE, o.livrea(), pose, nodes, LightCoordsUtil.pack(0, 15), 1);
 				if (lamps) {
-					nodes.submitModel(hull, 0, pose, RenderTypes.eyes(LAMPS), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
+					hull.luci(Unit.INSTANCE, pose, nodes, 1);
 				}
 				pose.popPose();
 			}

@@ -302,7 +302,8 @@ Oggi la mod non ha blocchi propri: panchine, tavolini, balconi, lampioni e semaf
 ✅ **La prova**: l'utilitaria nuova (`tools/gen_mezzi.py`: passaruota, vetri con gli interni dietro, ruote con la spalla) [NC3-206]. Il 24 dicembre 2026 il proprietario ha detto di rifare così tutti i mezzi.
 ✅ **La flotta su strada, 23 mezzi**: motorino, bici, monopattino, motocarro del fruttivendolo, fuoristrada, trattore [NC3-208]; una cabina sola per autocarro, cisterna, autoarticolato del porto, autobotte, carro attrezzi, cestello, compattatore e autopompa [NC3-207]; furgoni dei traslochi e dei corrieri; autobus, minibus e corriera [NC3-212]; spazzatrice, escavatore e rullo [NC3-214]. Ruote vere per tutti [NC3-213], scritte cinque per sette [NC3-215 in parte], molte livree da un modello [NC3-239].
 ✅ **Nel gioco**: i vetri in una passata a parte [NC3-203]; oltre 48 blocchi il modello a scatole [NC3-205]; le ruote girano quanto il mezzo si muove, anche indietro, e sterzano; bici, motorino e monopattino si piegano in curva; le mani di chi guida sul volante e sul manubrio [NC3-209]. Da vedere nel gioco.
-⏳ Mesh nei blocchi [NC3-204]. Scafi, testata del treno, elicottero e aereo da lancio [NC3-211, 237, 210].
+✅ **Mare, rotaia e cielo, altri undici modelli**: uno scafo solo per crociera, traghetto, aliscafo, peschereccio (quattro barche con il nome a prua), gozzo della regata e gozzo da remare [NC3-211]; la carrozza del regionale con la cabina curva e i vetri veri [NC3-237]; elicottero e aereo antincendio con le eliche che diventano un disco [NC3-210]; l'aereo di linea e il caccia di Birgi. Da vedere nel gioco.
+⏳ Mesh nei blocchi [NC3-204].
 ⏳ **Arredi**: caratteri che si leggono anche sulle insegne, reti a un pixel, palle rotonde, circolo e palestra, statue e fontane, verde che non è un cubo [NC3-215, 217, 218, 219, 221, 222]; un volto a chi lavora sullo sfondo [NC3-225]; movimenti senza sorpassi [NC3-226].
 ⏳ **Il collaudo**: il collaudatore dei modelli, il foglio di prova, i pezzi sospesi [NC3-227, 228, 224]. Il gesto con il suo momento di contatto [NC3-345].
 ⏳ La copia del giornale che resta quella del giorno in cui la si è comprata [NC3-129].
@@ -643,7 +644,7 @@ La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala ope
 ✅ La città fa largo alla sirena: chi può accosta, poi si riparte uno alla volta [NC2-17].
 ⏳ La coda delle chiamate, uguale per meccanico, carro attrezzi, taxi e soccorsi [NC2-20].
 
-⏳ Il resto della flotta dalla cabina unica, la caserma, elicottero e aereo da lancio rifatti [NC3-229, 230, 210].
+✅ Elicottero e aereo da lancio rifatti [NC3-210]. ⏳ Il resto della flotta dalla cabina unica, la caserma [NC3-229, 230].
 
 ## Fase 27 — Ospedali, 118 ed elisoccorso ⏳ (richiesta del 20 dicembre 2026; da [studi/OSPEDALI_118_ELISOCCORSO.md](studi/OSPEDALI_118_ELISOCCORSO.md) [OS])
 

@@ -2,6 +2,7 @@ package it.trapanimafia.world.client.cielo;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import it.trapanimafia.client.mesh.Corpo;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.world.Nebbia;
@@ -15,17 +16,12 @@ import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.ModelLayerLocation;
-import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.ARGB;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Unit;
 import net.minecraft.world.phys.Vec3;
@@ -38,13 +34,7 @@ public final class AereiRenderer {
 	private static final double HAZE = 5000, GONE = 14000, HEARD = 7000;
 	private static final SoundEvent LINER = SoundEvent.createVariableRangeEvent(TrapaniIds.id("aereo_lontano")), FIGHTER = SoundEvent.createVariableRangeEvent(TrapaniIds.id("caccia_lontano"));
 
-	private static final class Body extends Model<Unit> {
-		Body(ModelPart root) {
-			super(root, RenderTypes::entityTranslucent);
-		}
-	}
-
-	private static final Map<Aereo, Body> BODIES = new EnumMap<>(Aereo.class);
+	private static final Map<Aereo, Corpo<Unit>> BODIES = new EnumMap<>(Aereo.class);
 	private static EntityModelSet baked;
 	private static double lastClock = Double.NaN;
 	private static int drawn;
@@ -77,7 +67,7 @@ public final class AereiRenderer {
 		if (mc.getEntityModels() != baked) {
 			baked = mc.getEntityModels();
 			for (Aereo a : Aereo.values()) {
-				BODIES.put(a, new Body(baked.bakeLayer(layer(a))));
+				BODIES.put(a, new Corpo<>(mc, layer(a), a.id, Corpo.fermo(), TrapaniIds.id("textures/entity/nave/" + a.id + "_luci.png"), TrapaniIds.id("textures/entity/nave/" + a.id + ".png")));
 			}
 		}
 		long now = level.getOverworldClockTime();
@@ -103,13 +93,10 @@ public final class AereiRenderer {
 			float scale = (float) (4 * small * large);
 			pose.scale(-scale, -scale, scale);
 			pose.translate(0, -1.5, 0);
-			Body body = BODIES.get(v.kind);
-			context.submitNodeCollector().submitModel(body, Unit.INSTANCE, pose, body.renderType(TrapaniIds.id("textures/entity/nave/" + v.kind.id + ".png")), LightCoordsUtil.pack(0, 15),
-					OverlayTexture.NO_OVERLAY, ARGB.color((int) (255 * seen), 0xFFFFFF), null, 0);
+			Corpo<Unit> body = BODIES.get(v.kind);
+			body.disegna(Unit.INSTANCE, 0, pose, context.submitNodeCollector(), LightCoordsUtil.pack(0, 15), (float) seen);
 			if (hour < 6.8 || hour > 18.2 || v.kind == Aereo.CACCIA) {
-				int dim = (int) (255 * Math.min(1, seen * 1.4));
-				context.submitNodeCollector().submitModel(body, Unit.INSTANCE, pose, RenderTypes.eyes(TrapaniIds.id("textures/entity/nave/" + v.kind.id + "_luci.png")), LightCoordsUtil.FULL_BRIGHT,
-						OverlayTexture.NO_OVERLAY, ARGB.color(255, dim, dim, dim), null, 0);
+				body.luci(Unit.INSTANCE, pose, context.submitNodeCollector(), (float) Math.min(1, seen * 1.4));
 			}
 			pose.popPose();
 		}

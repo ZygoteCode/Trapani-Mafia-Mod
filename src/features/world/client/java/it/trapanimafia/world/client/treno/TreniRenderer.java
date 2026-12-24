@@ -2,6 +2,7 @@ package it.trapanimafia.world.client.treno;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import it.trapanimafia.client.mesh.Corpo;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.world.TrapaniWorld;
@@ -12,20 +13,16 @@ import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.ModelLayerLocation;
-import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.ARGB;
 import net.minecraft.util.LightCoordsUtil;
+import net.minecraft.util.Unit;
 import net.minecraft.world.phys.AABB;
 
 import java.util.HashMap;
@@ -40,17 +37,7 @@ public final class TreniRenderer {
 	private static final double SEEN = 1800;
 	private static final SoundEvent HORN = SoundEvent.createVariableRangeEvent(TrapaniIds.id("treno_tromba")), PASSING = SoundEvent.createVariableRangeEvent(TrapaniIds.id("treno_passa"));
 
-	private static final class Look {
-	}
-
-	private static final class Part extends Model<Look> {
-		Part(ModelPart root) {
-			super(root, RenderTypes::entityTranslucent);
-		}
-	}
-
-	private static final Look LOOK = new Look();
-	private static Part car;
+	private static Corpo<Unit> car;
 	private static EntityModelSet baked;
 	/** Each train as it was at the last tick: still or running, and how far from the player. */
 	private static final Map<Long, double[]> LAST = new HashMap<>();
@@ -80,7 +67,7 @@ public final class TreniRenderer {
 		EntityModelSet models = mc.getEntityModels();
 		if (models != baked) {
 			baked = models;
-			car = new Part(models.bakeLayer(CAR));
+			car = new Corpo<>(mc, CAR, "carrozza", Corpo.fermo(), TrapaniIds.id("textures/entity/treno/carrozza_luci.png"), TrapaniIds.id("textures/entity/treno/carrozza.png"));
 		}
 		clock += mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
 		CameraRenderState camera = context.levelState().cameraRenderState;
@@ -103,10 +90,9 @@ public final class TreniRenderer {
 				pose.rotateDegrees(Axis.XP, (float) (k == 1 ? -c[4] : c[4]));
 				pose.scale(-2, -2, 2);
 				pose.translate(0, -1.5, 0);
-				int light = LightCoordsUtil.pack(0, 15), colour = ARGB.color((int) (255 * t.fade()), 0xFFFFFF);
-				nodes.submitModel(car, LOOK, pose, car.renderType(TrapaniIds.id("textures/entity/treno/carrozza.png")), light, OverlayTexture.NO_OVERLAY, colour, null, 0);
+				car.disegna(Unit.INSTANCE, 0, pose, nodes, LightCoordsUtil.pack(0, 15), (float) t.fade());
 				if (lamps) {
-					nodes.submitModel(car, LOOK, pose, RenderTypes.eyes(TrapaniIds.id("textures/entity/treno/carrozza_luci.png")), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF, null, 0);
+					car.luci(Unit.INSTANCE, pose, nodes, 1);
 				}
 				pose.popPose();
 			}

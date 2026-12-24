@@ -98,9 +98,9 @@ def head(skin, hair, face):
     return paint
 
 
-def boat(name, crew):
+def boat(name, crew, f=None):
     colour, trim, shirt = CREWS[crew]
-    f = Figure(9100 + list(CREWS).index(crew), 256, 256, grain=0.025)
+    f = f or Figure(9100 + list(CREWS).index(crew), 256, 256, grain=0.025)
     f.bone("scafo", (0, 0, 0))
     for side, k in (("dx", 1), ("sx", -1)):
         f.bone("prua_" + side, (13.5 * k, 0, -30), "scafo", (0, TAPER * k, 0))

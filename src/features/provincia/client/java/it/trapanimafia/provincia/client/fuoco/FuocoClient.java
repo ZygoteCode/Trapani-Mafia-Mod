@@ -3,6 +3,7 @@ package it.trapanimafia.provincia.client.fuoco;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import it.trapanimafia.client.mesh.Corpo;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.provincia.fuoco.Fuochi;
@@ -17,7 +18,6 @@ import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -30,7 +30,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.RandomSource;
-import net.minecraft.util.Unit;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 
@@ -60,19 +59,14 @@ public final class FuocoClient {
 		int[] vive = {};
 	}
 
-	private static final class Body extends Model<Unit> {
-		final ModelPart body;
-
-		Body(ModelPart root) {
-			super(root, RenderTypes::entityTranslucent);
-			body = root.getChild("body");
-		}
+	/** What a frame knows of an aircraft: the time its blades turn by, whether the bucket is full. */
+	private record Giro(double time, boolean full) {
 	}
 
 	private static final Map<Integer, Fuoco> FUOCHI = new HashMap<>();
 	private static final List<Volo> VOLI = new ArrayList<>();
 	private static EntityModelSet baked;
-	private static Body helicopter, plane;
+	private static Corpo<Giro> helicopter, plane;
 	private static int drawn;
 
 	private FuocoClient() {
@@ -265,20 +259,26 @@ public final class FuocoClient {
 	private static void aircraft(LevelSubmitContext context, Minecraft mc, Volo v, Volo.Punto p, Vec3 eye, double near, double time, int light) {
 		if (mc.getEntityModels() != baked) {
 			baked = mc.getEntityModels();
-			helicopter = new Body(baked.bakeLayer(layer("elicottero")));
-			plane = new Body(baked.bakeLayer(layer("anfibio")));
+			helicopter = new Corpo<>(mc, layer("elicottero"), "elicottero", root -> {
+				ModelPart body = root.getChild("body"), rotor = body.getChild("rotore"), tail = body.getChild("rotore_coda"), rope = body.getChild("cavo");
+				return g -> {
+					rotor.yRot = (float) (g.time * 1.7);
+					tail.xRot = (float) (g.time * 2.6);
+					// the bucket lags behind, and swings when it is empty
+					rope.xRot = (float) Math.toRadians(g.full ? 9 : 14 + 6 * Math.sin(g.time * 0.16));
+				};
+			}, null, TrapaniIds.id("textures/entity/fuoco/elicottero.png"));
+			plane = new Corpo<>(mc, layer("anfibio"), "anfibio", root -> {
+				ModelPart body = root.getChild("body"), right = body.getChild("elica_destro"), left = body.getChild("elica_sinistro");
+				return g -> {
+					right.zRot = (float) (g.time * 2.1);
+					left.zRot = (float) (g.time * 2.1 + 0.6);
+				};
+			}, null, TrapaniIds.id("textures/entity/fuoco/anfibio.png"));
 		}
 		double dx = p.x() - eye.x, dy = p.y() - eye.y, dz = p.z() - eye.z, far = Math.sqrt(dx * dx + dy * dy + dz * dz), small = Math.min(1, near / far);
-		Body body = v.plane() ? plane : helicopter;
-		if (v.plane()) {
-			body.body.getChild("elica_destro").zRot = (float) (time * 2.1);
-			body.body.getChild("elica_sinistro").zRot = (float) (time * 2.1 + 0.6);
-		} else {
-			body.body.getChild("rotore").yRot = (float) (time * 1.7);
-			body.body.getChild("rotore_coda").xRot = (float) (time * 2.6);
-			// the bucket lags behind, and swings when it is empty
-			body.body.getChild("cavo").xRot = (float) Math.toRadians(p.carico() ? 9 : 14 + 6 * Math.sin(time * 0.16));
-		}
+		Corpo<Giro> body = v.plane() ? plane : helicopter;
+		Giro turn = new Giro(time, p.carico());
 		PoseStack pose = context.poseStack();
 		pose.pushPose();
 		pose.translate(dx * small, dy * small, dz * small);
@@ -288,7 +288,8 @@ public final class FuocoClient {
 		float scale = (float) (2 * small * (1 + Math.min(0.5, far / 5_000)));
 		pose.scale(-scale, -scale, scale);
 		pose.translate(0, -1.5, 0);
-		context.submitNodeCollector().submitModel(body, Unit.INSTANCE, pose, body.renderType(TrapaniIds.id("textures/entity/fuoco/" + (v.plane() ? "anfibio" : "elicottero") + ".png")), light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF, null, 0);
+		body.disegna(turn, 0, pose, context.submitNodeCollector(), light, 1);
+		body.luci(turn, pose, context.submitNodeCollector(), 1);
 		pose.popPose();
 	}
 

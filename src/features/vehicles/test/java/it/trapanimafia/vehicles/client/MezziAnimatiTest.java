@@ -1,7 +1,12 @@
 package it.trapanimafia.vehicles.client;
 
 import com.google.gson.JsonParser;
+import it.trapanimafia.civic.client.MezziLavoriModels;
 import it.trapanimafia.client.mesh.MeshParts;
+import it.trapanimafia.client.mesh.Passata;
+import it.trapanimafia.events.client.CorriereModels;
+import it.trapanimafia.events.client.RegataModels;
+import it.trapanimafia.events.client.TraslochiModels;
 import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
@@ -13,12 +18,17 @@ import java.nio.file.Path;
 import java.util.function.Function;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-/** The lorries of the city made of free faces (phase 15 [NC3-207, NC3-214]) are moved by the clips made for those of boxes: the same bones, hinged at the same places. */
+/** The lorries, the vans, the machines and the boats made of free faces (phase 15 [NC3-207, NC3-211, NC3-214]) are moved by the clips made for those of boxes: the same bones, hinged at the same places. */
 class MezziAnimatiTest {
-	private static void same(String mesh, LayerDefinition boxes, AnimationDefinition... clips) throws IOException {
-		ModelPart root = MeshParts.legge(JsonParser.parseString(Files.readString(Path.of("src/features/vehicles/client/resources/assets/trapani_mafia/meshes/" + mesh + ".json"))).getAsJsonObject());
+	private static ModelPart mesh(String feature, String name) throws IOException {
+		return MeshParts.legge(JsonParser.parseString(Files.readString(Path.of("src/features/" + feature + "/client/resources/assets/trapani_mafia/meshes/" + name + ".json"))).getAsJsonObject());
+	}
+
+	private static void same(String feature, String mesh, LayerDefinition boxes, AnimationDefinition... clips) throws IOException {
+		ModelPart root = mesh(feature, mesh);
 		Function<String, ModelPart> now = root.createPartLookup(), before = boxes.bakeRoot().createPartLookup();
 		for (AnimationDefinition clip : clips) {
 			clip.bake(root).apply(300, 1f); // it stops here when a bone is not there
@@ -38,11 +48,36 @@ class MezziAnimatiTest {
 
 	@Test
 	void theClipsStillFit() throws IOException {
-		same("autobotte", AutobotteModels.autobotte(), AutobotteModels.AUTOBOTTE_FERMO, AutobotteModels.AUTOBOTTE_EROGA);
-		same("carro_attrezzi", SoccorsoModels.carroAttrezzi(), SoccorsoModels.CARRO_VIAGGIO, SoccorsoModels.CARRO_INCLINA);
-		same("cestello", CestelloModels.cestello(), CestelloModels.CESTELLO_FERMO, CestelloModels.CESTELLO_SALE);
-		same("compattatore", RifiutiModels.compattatore(), RifiutiModels.COMPATTATORE_VIAGGIO, RifiutiModels.COMPATTATORE_SVUOTA);
-		same("spazzatrice", SpazzatriceModels.spazzatrice(), SpazzatriceModels.SPAZZATRICE_SPAZZA);
+		same("vehicles", "autobotte", AutobotteModels.autobotte(), AutobotteModels.AUTOBOTTE_FERMO, AutobotteModels.AUTOBOTTE_EROGA);
+		same("vehicles", "carro_attrezzi", SoccorsoModels.carroAttrezzi(), SoccorsoModels.CARRO_VIAGGIO, SoccorsoModels.CARRO_INCLINA);
+		same("vehicles", "cestello", CestelloModels.cestello(), CestelloModels.CESTELLO_FERMO, CestelloModels.CESTELLO_SALE);
+		same("vehicles", "compattatore", RifiutiModels.compattatore(), RifiutiModels.COMPATTATORE_VIAGGIO, RifiutiModels.COMPATTATORE_SVUOTA);
+		same("vehicles", "spazzatrice", SpazzatriceModels.spazzatrice(), SpazzatriceModels.SPAZZATRICE_SPAZZA);
+		same("events", "furgone_corriere", CorriereModels.corriere(), CorriereModels.CORRIERE_CHIUSO, CorriereModels.CORRIERE_APERTO);
+		same("events", "furgone_traslochi", TraslochiModels.furgone(), TraslochiModels.FURGONE_CHIUSO, TraslochiModels.FURGONE_APERTO);
+		same("events", "gozzo_regata", RegataModels.gozzoRegata(), RegataModels.GOZZO_REGATA_FERMO, RegataModels.GOZZO_REGATA_VOGA, RegataModels.GOZZO_REGATA_FESTA);
+		same("civic", "escavatore", MezziLavoriModels.escavatore(), MezziLavoriModels.ESCAVATORE_SCAVA);
+		same("civic", "rullo", MezziLavoriModels.rullo(), MezziLavoriModels.RULLO_RULLA);
+	}
+
+	/** What the code turns by name: the blades, the bucket on its rope, the oars. */
+	@Test
+	void whatSpinsIsThere() throws IOException {
+		Function<String, ModelPart> helicopter = mesh("provincia", "elicottero").createPartLookup(), plane = mesh("provincia", "anfibio").createPartLookup();
+		for (String bone : new String[] {"rotore", "rotore_coda", "cavo", "rotore_disco", "rotore_coda_disco"}) {
+			assertNotNull(helicopter.apply(bone), bone);
+		}
+		for (String bone : new String[] {"elica_destro", "elica_sinistro", "elica_destro_disco", "elica_sinistro_disco"}) {
+			assertNotNull(plane.apply(bone), bone);
+		}
+		// the discs one sees through are not in the pass of the body
+		ModelPart root = mesh("provincia", "elicottero"), disc = root.createPartLookup().apply("rotore_disco");
+		Passata.CORPO.apply(new Passata.Ossa(root));
+		assertFalse(disc.visible);
+		ModelPart boat = mesh("arredi", "gozzo");
+		assertNotNull(boat.getChild("scafo"));
+		assertNotNull(boat.getChild("left_paddle"));
+		assertNotNull(boat.getChild("right_paddle"));
 	}
 
 	/** The hands of a player reach what they hold: the arm, as long as those of the game, points there. */

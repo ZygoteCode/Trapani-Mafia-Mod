@@ -20,8 +20,8 @@ from preview_strada import Scene  # noqa: E402
 SUN = np.array((0.35, 0.85, -0.4)) / np.linalg.norm((0.35, 0.85, -0.4))
 
 
-def picture(figures, eye, yaw=0.0, pitch=0.0, size=(1280, 720), fov=45, sky=(150, 170, 190), floor=(118, 112, 104)):
-    """The figures seen from a point: yaw 0 looks south (towards +z), as in the game."""
+def picture(figures, eye, yaw=0.0, pitch=0.0, size=(1280, 720), fov=45, sky=(150, 170, 190), floor=(118, 112, 104), water=False, haze=30.0):
+    """The figures seen from a point: yaw 0 looks south (towards +z), as in the game. With water the floor is the sea: it hides what is under it, and ripples; haze is how far it goes."""
     width, height = size
     f = height / 2 / math.tan(math.radians(fov) / 2)
     yaw, pitch = math.radians(yaw), math.radians(pitch)
@@ -48,7 +48,11 @@ def picture(figures, eye, yaw=0.0, pitch=0.0, size=(1280, 720), fov=45, sky=(150
         else:
             far = np.hypot(ground[..., 0] - x, ground[..., 1] - z)
         shade = np.minimum(shade, np.clip(0.62 + far * 0.9, 0, 1))
-    mist = np.clip(away / 30, 0, 1)[..., None]
+    mist = np.clip(away / haze, 0, 1)[..., None]
+    if water:
+        depth = np.where(down, away, np.inf).astype(np.float32)
+        wave = np.sin(ground[..., 0] * 0.9 + np.sin(ground[..., 1] * 0.35) * 2) * np.sin(ground[..., 1] * 1.7 + np.sin(ground[..., 0] * 0.21) * 3)
+        shade = shade * (1 + 0.09 * np.round(wave * 2) / 2 * np.clip(1 - away / (haze * 0.7), 0, 1))
     canvas = np.where(down[..., None], np.array(floor) * shade[..., None] * (1 - mist) + np.array(sky) * mist, canvas).astype(np.float32)
     for spec in figures:
         for c, uv, texture in figure_bb.faces(spec):
@@ -63,7 +67,7 @@ def picture(figures, eye, yaw=0.0, pitch=0.0, size=(1280, 720), fov=45, sky=(150
             box = Scene.bounds(np.stack([p @ right, p @ up, p @ ahead], 1), f, width, height)
             if box is not None:
                 light = np.full(3, 0.6 + 0.45 * max(0.0, float(n @ SUN)) + 0.06 * abs(n[0]))
-                Scene.fill(canvas, depth, veils, box, p, n, uv, 0, texture, None, light, right, up, ahead, f, width, height, np.array(sky, np.float32), 200)
+                Scene.fill(canvas, depth, veils, box, p, n, uv, 0, texture, None, light, right, up, ahead, f, width, height, np.array(sky, np.float32), max(200, haze * 2.2))
     for near, (a, b, c0, e0), colour, alpha, where in sorted(veils, key=lambda v: -v[0]):  # the glass, from the farthest
         part = canvas[a:b, c0:e0]
         part += (colour - part) * (alpha * (where < depth[a:b, c0:e0] + 1e-3))[..., None]

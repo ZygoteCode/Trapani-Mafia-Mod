@@ -25,6 +25,7 @@
 
 ### Tutti i mezzi nuovi (fase 15)
 - **Ventitré mezzi ridisegnati** come l'utilitaria: motorino, bici, monopattino, motocarro del fruttivendolo, fuoristrada, trattore, camion, cisterne, autobotte, carro attrezzi, cestello, compattatore, furgoni, autobus, minibus, corriera, spazzatrice, escavatore, rullo. Forme curve, interni che si vedono, scritte che si leggono.
+- **Anche in mare, sui binari e in cielo**: crociera, traghetto, aliscafo, pescherecci con il nome a prua, gozzi, treno regionale, elicottero e aereo antincendio, aerei di Birgi.
 - **Si muovono meglio**: le ruote girano quanto il mezzo va, anche in retromarcia, e sterzano; chi va su due ruote si piega in curva; le mani di chi guida sono sul volante.
 - **Corretto**: corriere, fuoristrada dei contadini, bici e monopattini avevano i colori fuori posto in quasi tutte le livree.
 

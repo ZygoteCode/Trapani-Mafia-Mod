@@ -5,6 +5,8 @@ an airliner and a fighter. All of them are invented: no name of a company, no li
 
     python -P -E tools/gen_navi.py [sheet.png] [name...]
 
+What is near is drawn with the hulls of free faces of tools/mezzi_acqua.py, that take from here the decks and what stands on them (the f of these functions).
+
 They look north (-z), the water is at y = 0; a pixel is a quarter of a block for the two large ones and an eighth for the hydrofoil (SCALES, the same as in
 world/live/mare/Nave). What shines in the evening is painted with 254 in the fourth number, as for the vehicles.
 """
@@ -112,9 +114,9 @@ def person(f, bone, name, x, y, z, shirt, hair=(60, 44, 34), trousers=(64, 70, 9
 
 # ---------------------------------------------------------------- the cruise ship
 
-def crociera():
+def crociera(f=None):
     """A small ship for cruises, 148 metres: white, a blue line along the hull, balconies on three decks, the boats under them, a pool behind the funnel."""
-    f = Figure(3001, 1024, 1024, 0.01)
+    f = f or Figure(3001, 1024, 1024, 0.01)
     navy, sky = hexc("#1F4E79"), hexc("#3C8DBC")
     f.bone("body", (0, 0, 0))
     f.bone("hull", (0, 0, 0), "body")
@@ -256,9 +258,9 @@ def crociera():
 
 # ---------------------------------------------------------------- the ferry
 
-def traghetto():
+def traghetto(f=None):
     """The ferry for the islands, 92 metres: the cars go in by the ramp behind, the people sit in front, two funnels side by side."""
-    f = Figure(3002, 1024, 512, 0.012)
+    f = f or Figure(3002, 1024, 512, 0.012)
     blue, light = hexc("#24588C"), hexc("#E0B040")
     f.bone("body", (0, 0, 0))
     f.bone("hull", (0, 0, 0), "body")
@@ -330,9 +332,9 @@ def traghetto():
 
 # ---------------------------------------------------------------- the hydrofoil
 
-def aliscafo():
+def aliscafo(f=None):
     """The hydrofoil for the islands, thirty-one metres: the long cabin, the wheelhouse on it, the wings that lift it out of the water."""
-    f = Figure(3003, 1024, 512, 0.012)
+    f = f or Figure(3003, 1024, 512, 0.012)
     blue, yellow = hexc("#1E6AA8"), hexc("#F0B83A")
     f.bone("body", (0, 0, 0))
     f.bone("hull", (0, 0, 0), "body")
@@ -414,10 +416,10 @@ def aliscafo():
 LIVREE = [("#2F6FA8", "#F2F0E8", "#7A2E2A"), ("#EDEBE2", "#B23A32", "#2E3E56"), ("#2F7D62", "#F0E6C8", "#7A2E2A"), ("#8E2F2C", "#EFE9DA", "#26323E")]
 
 
-def peschereccio(livrea=0):
+def peschereccio(livrea=0, f=None):
     """A trawler for the high sea, twenty-four metres: the high bow, the wheelhouse on it, the long deck behind with the winch, the gallows with the net and its doors."""
     side_, band, bottom = (hexc(c) for c in LIVREE[livrea])
-    f = Figure(3010, 512, 512, 0.03)
+    f = f or Figure(3010, 512, 512, 0.03)
     f.bone("body", (0, 0, 0))
     f.bone("hull", (0, 0, 0), "body")
     A, B = -34, 92

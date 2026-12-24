@@ -2,6 +2,7 @@ package it.trapanimafia.world.client.mare;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import it.trapanimafia.client.mesh.Corpo;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.world.Nebbia;
@@ -22,16 +23,15 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.ARGB;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
+import net.minecraft.util.Unit;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -56,20 +56,13 @@ public final class NaviRenderer {
 	private static final double HEARD = 1100;
 	private static final SoundEvent SIREN = SoundEvent.createVariableRangeEvent(TrapaniIds.id("sirena_nave"));
 
-	/** What a frame knows of a ship. */
-	private static final class Look {
-		/** How much of it is out of the water on its wings, from 0 to 1. */
-		float run;
-	}
-
-	private static final class Hull extends Model<Look> {
+	private static final class Hull extends Model<Unit> {
 		Hull(ModelPart root) {
 			super(root, RenderTypes::entityTranslucent);
 		}
 	}
 
-	private static final Map<Nave, Hull> HULLS = new EnumMap<>(Nave.class);
-	private static final Look LOOK = new Look();
+	private static final Map<Nave, Corpo<Unit>> HULLS = new EnumMap<>(Nave.class);
 	private static Hull wake;
 	private static EntityModelSet baked;
 	private static double lastClock = Double.NaN;
@@ -102,7 +95,7 @@ public final class NaviRenderer {
 		if (models != baked) {
 			baked = models;
 			for (Nave n : Nave.values()) {
-				HULLS.put(n, new Hull(models.bakeLayer(layer(n.id))));
+				HULLS.put(n, new Corpo<>(mc, layer(n.id), n.id, Corpo.fermo(), TrapaniIds.id("textures/entity/nave/" + n.id + "_luci.png"), TrapaniIds.id("textures/entity/nave/" + n.id + ".png")));
 			}
 			wake = new Hull(models.bakeLayer(WAKE));
 		}
@@ -147,7 +140,7 @@ public final class NaviRenderer {
 		pose.translate(dx * small, dy * small, dz * small);
 		pose.scale((float) small, (float) small, (float) small);
 		pose.rotateDegrees(Axis.YP, 180 - s.yaw());
-		int light = LightCoordsUtil.pack(0, 15), colour = ARGB.color((int) (255 * seen), 0xFFFFFF);
+		int light = LightCoordsUtil.pack(0, 15);
 		if (s.speed() > 0.09 && far < 1600) {
 			float wide = (float) (n.beam * (1.5 + 0.8 * Math.min(1, s.speed() * 2))), long_ = (float) (n.length * 0.55 + 40 + s.speed() * 190);
 			pose.pushPose();
@@ -155,7 +148,7 @@ public final class NaviRenderer {
 			pose.scale(wide / 3, 1, long_ / 5);
 			pose.scale(-1, -1, 1);
 			pose.translate(0, -1.5, 0);
-			nodes.submitModel(wake, LOOK, pose, RenderTypes.entityCutout(FOAM), light, OverlayTexture.NO_OVERLAY, 0);
+			nodes.submitModel(wake, Unit.INSTANCE, pose, RenderTypes.entityCutout(FOAM), light, OverlayTexture.NO_OVERLAY, 0);
 			pose.popPose();
 		}
 		pose.translate(0, (Mth.sin(t * 0.041f) * rest) + run * 1.7, 0);
@@ -163,14 +156,10 @@ public final class NaviRenderer {
 		pose.rotateDegrees(Axis.XP, pitch);
 		pose.scale(-n.scale, -n.scale, n.scale);
 		pose.translate(0, -1.5, 0);
-		Hull hull = HULLS.get(n);
-		LOOK.run = run;
-		Identifier texture = TrapaniIds.id("textures/entity/nave/" + n.id + ".png");
-		nodes.submitModel(hull, LOOK, pose, hull.renderType(texture), light, OverlayTexture.NO_OVERLAY, colour, null, 0);
+		Corpo<Unit> hull = HULLS.get(n);
+		hull.disegna(Unit.INSTANCE, 0, pose, nodes, light, (float) seen);
 		if (lamps) {
-			RenderType lit = RenderTypes.eyes(TrapaniIds.id("textures/entity/nave/" + n.id + "_luci.png"));
-			int dim = (int) (255 * seen);
-			nodes.submitModel(hull, LOOK, pose, lit, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, ARGB.color(255, dim, dim, dim), null, 0);
+			hull.luci(Unit.INSTANCE, pose, nodes, (float) seen);
 		}
 		pose.popPose();
 	}

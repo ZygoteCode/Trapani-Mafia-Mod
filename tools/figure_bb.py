@@ -23,6 +23,22 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ART = os.path.join(ROOT, "art", "blockbench")
 PROJECTS, PICTURES = {}, {}
+# what the game draws near with the models of free faces of tools/gen_mezzi.py: here too, with the clips of those of boxes, whose bones have the same names
+NUOVI = {**{"veicoli/" + n: n for n in ("utilitaria", "motorino", "bici", "monopattino", "motocarro", "fuoristrada", "trattore", "autocarro", "cisterna", "autobus", "minibus", "corriera")},
+         **{"navi/" + n: n for n in ("traghetto", "crociera", "aliscafo", "peschereccio", "aereo", "caccia")}, "corrieri/furgone_corriere": "furgone_corriere", "traslochi/furgone_traslochi": "furgone_traslochi",
+         "rifiuti/compattatore": "compattatore", "soccorso/carro_attrezzi": "carro_attrezzi", "luci/cestello": "cestello", "acqua/autobotte": "autobotte", "pulizia/spazzatrice": "spazzatrice", "lavori/escavatore": "escavatore",
+         "lavori/rullo": "rullo", "porto/camion": "camion_porto", "treni/carrozza": "carrozza", "aib/elicottero": "elicottero", "aib/anfibio": "anfibio", "regata/gozzo_regata": "gozzo_regata", "arredi/gozzo": "gozzo"}
+LIVREE = {"azzurro": 0, "rosso": 1, "verde": 2, "giallo": 3}
+
+
+def nuovo(model, texture):
+    """The model that has taken the place of an old one, and which of its liveries: (name, texture), or None when there is none."""
+    name = NUOVI.get(model)
+    if not name or not os.path.exists(os.path.join(ART, "mezzi", name + ".bbmodel")):
+        return None
+    last = os.path.splitext(os.path.basename(texture or ""))[0].rsplit("_", 1)[-1]
+    k = int(last) if last.isdigit() else 1 if name == "cestello" and last == "verde" else LIVREE.get(last, 0)
+    return "mezzi/" + name, "%s_%d" % (name, k)
 
 
 def project(name):
@@ -171,12 +187,16 @@ SIDES = {  # the corners of a face as whoever looks at it sees them, from the up
 
 def faces(spec):
     """Every face of a figure: (its corners in the world, its uv in sixteenths of the picture, the picture). Three corners for a piece of a mesh, whose uv are three points."""
-    model = project(spec["model"])
-    texture = picture(model, spec.get("texture"))
+    model, bones = project(spec["model"]), {}
+    clips = {a["name"]: a for a in model.get("animations", [])}
+    new = nuovo(spec["model"], spec.get("texture"))
+    if new:
+        bones = {g["name"]: g["uuid"] for g in model.get("groups", [])}
+        model = project(new[0])
+    texture = picture(model, new[1] if new else spec.get("texture"))
     wide, high = model["resolution"]["width"], model["resolution"]["height"]
     groups = {g["uuid"]: g for g in model.get("groups", [])}
     elements = {e["uuid"]: e for e in model["elements"]}
-    clips = {a["name"]: a for a in model.get("animations", [])}
     hidden, scale, byhand = set(spec.get("hide", ())), spec.get("scale", 1) / 16, spec.get("turn", {})
     things = {"right_arm": ("hand", lambda n: held(n, False)), "left_arm": ("other", lambda n: held(n, True)), "head": ("worn", worn)}
     yaw = math.radians(180 - spec.get("yaw", 0))
@@ -214,7 +234,7 @@ def faces(spec):
             return
         turns, size, way = np.array(g.get("rotation", (0, 0, 0)), np.float64) + byhand.get(g["name"], (0, 0, 0)), np.ones(3), np.zeros(3)
         for name, time in spec.get("poses", ()):
-            bone = clips[name]["animators"].get(g["uuid"])
+            bone = clips[name]["animators"].get(bones.get(g["name"], g["uuid"]))
             for channel in ("rotation", "scale", "position"):
                 keys = [k for k in (bone or {}).get("keyframes", ()) if k["channel"] == channel]
                 if keys:

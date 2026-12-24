@@ -2,11 +2,13 @@ package it.trapanimafia.events.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import it.trapanimafia.client.mesh.Corpo;
+import it.trapanimafia.client.mesh.MeshParts;
+import it.trapanimafia.client.mesh.Mezzo;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.events.regata.Corsa;
 import it.trapanimafia.events.regata.GozzoRegataEntity;
 import net.minecraft.client.animation.KeyframeAnimation;
-import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -14,7 +16,6 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
@@ -40,34 +41,22 @@ public final class GozzoRegataRenderer extends EntityRenderer<GozzoRegataEntity,
 		float yRot;
 	}
 
-	/** The boat and its crew, one clip for each thing the crew does. */
-	static final class Model extends EntityModel<State> {
-		private final KeyframeAnimation still, stroke, party;
-
-		Model(ModelPart root) {
-			super(root);
-			still = RegataModels.GOZZO_REGATA_FERMO.bake(root);
-			stroke = RegataModels.GOZZO_REGATA_VOGA.bake(root);
-			party = RegataModels.GOZZO_REGATA_FESTA.bake(root);
-		}
-
-		@Override
-		public void setupAnim(State state) {
-			super.setupAnim(state);
-			(switch (state.act) {
-				case VOGA -> stroke;
-				case FESTA -> party;
-				case FERMO -> still;
-			}).apply(state.clock, 1f);
-		}
-	}
-
-	private final Model model;
+	private final Corpo<State> model;
 
 	public GozzoRegataRenderer(EntityRendererProvider.Context context) {
 		super(context);
-		model = new Model(context.bakeLayer(LAYER));
+		model = new Corpo<>(MeshParts.carica(context.getResourceManager(), TrapaniIds.id("gozzo_regata")), () -> context.bakeLayer(LAYER), "gozzo_regata", GozzoRegataRenderer::moto, null, SKINS);
 		shadowRadius = 0;
+	}
+
+	/** The boat and its crew, one clip for each thing the crew does. */
+	private static Mezzo.Moto<State> moto(ModelPart root) {
+		KeyframeAnimation still = RegataModels.GOZZO_REGATA_FERMO.bake(root), stroke = RegataModels.GOZZO_REGATA_VOGA.bake(root), party = RegataModels.GOZZO_REGATA_FESTA.bake(root);
+		return state -> (switch (state.act) {
+			case VOGA -> stroke;
+			case FESTA -> party;
+			case FERMO -> still;
+		}).apply(state.clock, 1f);
 	}
 
 	@Override
@@ -93,7 +82,7 @@ public final class GozzoRegataRenderer extends EntityRenderer<GozzoRegataEntity,
 		pose.rotateDegrees(Axis.ZP, 1.2f * Mth.sin(state.clock / 910f));
 		pose.scale(-1, -1, 1);
 		pose.translate(0, -1.501, 0);
-		collector.submitModel(model, state, pose, SKINS[state.lane], state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
+		model.disegna(state, state.lane, pose, collector, state.lightCoords, 1);
 		pose.popPose();
 		super.submit(state, pose, collector, camera);
 	}

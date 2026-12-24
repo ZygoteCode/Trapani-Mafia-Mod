@@ -51,8 +51,8 @@ def side(z, y):
     return WHITE if y > FLOOR_Y + 1 else shade(WHITE, 0.92)
 
 
-def carrozza():
-    f = Figure(5101, 1024, 512, 0.012)
+def carrozza(f=None):
+    f = f or Figure(5101, 1024, 512, 0.012)
     f.bone("body", (0, 0, 0))
     f.bone("cassa", (0, 0, 0), "body")
     # the two sides, in four lengths each that share nothing (the doors are where they are)

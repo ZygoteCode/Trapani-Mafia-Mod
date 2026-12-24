@@ -11,12 +11,16 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mezzi_acqua as acqua  # noqa: E402
+import mezzi_aria as aria  # noqa: E402
 import mezzi_furgoni as furgoni  # noqa: E402
 import mezzi_lavoro as lavoro  # noqa: E402
 import mezzi_pesanti as pesanti  # noqa: E402
 import mezzi_persone as persone  # noqa: E402
 import mezzi_piccoli as piccoli  # noqa: E402
 from blockbench_mcp import ROOT, Mcp  # noqa: E402
+import gen_navi as navi  # noqa: E402
+import gen_treno as treno  # noqa: E402
 from gen_veicoli import COLOURS, OUT, lit  # noqa: E402
 
 COLOURS = {**COLOURS, "autopompa": ["#C2201C", "#BA2420", "#C8281C", "#B41F1E"]}
@@ -27,7 +31,13 @@ VEICOLI = {"utilitaria": piccoli.utilitaria, "motorino": piccoli.motorino, "bici
 ALTRI = {"autobotte": ("vehicles", pesanti.autobotte, [None]), "carro_attrezzi": ("vehicles", pesanti.carro_attrezzi, [None]), "cestello": ("vehicles", pesanti.cestello, [None] * 2),
          "compattatore": ("vehicles", pesanti.compattatore, [None]), "camion_porto": ("events", pesanti.camion_porto, ["#2F5C9A", "#8C9196", "#A8342C"]),
          "furgone_traslochi": ("events", furgoni.furgone_traslochi, [None]), "furgone_corriere": ("events", furgoni.furgone_corriere, [None] * 4),
-         "spazzatrice": ("vehicles", lavoro.spazzatrice, [None]), "escavatore": ("civic", lavoro.escavatore, [None]), "rullo": ("civic", lavoro.rullo, [None])}
+         "spazzatrice": ("vehicles", lavoro.spazzatrice, [None]), "escavatore": ("civic", lavoro.escavatore, [None]), "rullo": ("civic", lavoro.rullo, [None]),
+         "traghetto": ("world", acqua.traghetto, [None]), "crociera": ("world", acqua.crociera, [None]), "aliscafo": ("world", acqua.aliscafo, [None]),
+         "peschereccio": ("world", acqua.peschereccio, [None] * 4), "gozzo_regata": ("events", acqua.gozzo_regata, [None] * 4), "gozzo": ("arredi", acqua.gozzo, [None] * 4),
+         "elicottero": ("provincia", aria.elicottero, [None]), "anfibio": ("provincia", aria.anfibio, [None]), "aereo": ("world", aria.aereo, [None]), "caccia": ("world", aria.caccia, [None]),
+         "carrozza": ("world", aria.carrozza, [None])}
+# those whose lit windows are glass like the others by day, and whose lamps are dark: what makes the picture of the lamps, and that of the day
+GIORNO = {**{n: navi for n in ("traghetto", "crociera", "aliscafo", "peschereccio", "aereo", "caccia")}, "carrozza": treno}
 
 
 def amber_only(image):
@@ -59,11 +69,14 @@ if __name__ == "__main__":
                 where = os.path.join(sheets(feature), name + "_%s.png")
                 os.makedirs(os.path.dirname(where), exist_ok=True)
             all_ = [make(colour, k).trim() for k, colour in enumerate(colours)]
+            lights = (GIORNO[name].lit if name in GIORNO else lit)(all_[0].img)
+            if name in GIORNO:
+                for one in all_:
+                    one.img = GIORNO[name].day(one.img)
             for k, one in enumerate(all_):
                 if one.shelves != all_[0].shelves or len(one.quads) != len(all_[0].quads):
                     raise ValueError("%s: the livery %d is not laid out as the first: what it has not must be drawn with NIENTE" % (name, k))
                 one.img.save(where % k)
-            lights = lit(all_[0].img)
             lights.save(where % "luci")
             if name in VEICOLI:
                 amber_only(lights).save(where % "frecce")

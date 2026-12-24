@@ -1,0 +1,344 @@
+"""
+What flies and what runs on rails, made of free faces (phase 15 [NC3-237], phase 26 [NC3-210]): the helicopter and the amphibian of the fires, the airliner and the fighter that go over the town, the regional train. See gen_mezzi.
+The front towards -z; the scales are those of gen_aib, gen_navi and gen_treno.
+"""
+import math
+
+import caratteri
+import gen_navi as navi
+import gen_treno as treno
+from entita_bb import hexc, plain, shade
+from gen_navi import GLASS, LAMP, LIT, STEEL, WHITE, noise
+from mesh_bb import Mesh
+from mezzi_comuni import BLACK, Guscio, asta, between, casco, cerchio, left, right, sbarra, tornio
+
+
+def fusoliera(m, bone, stations, paint, sides=12, d=2, group="fusoliera", caps=(None, None)):
+    """A body through ovals: stations are (z, middle height, half width, half height above, half height below); paint(hand, z, y) is its drawing from the side."""
+    z0, z1 = stations[0][0], stations[-1][0]
+    y0, y1 = min(c - low for _, c, _, _, low in stations), max(c + up for _, c, _, up, _ in stations)
+    half = sides // 2
+    for hand in (1, -1):
+        turn = right if hand > 0 else left
+        region = m.region(math.ceil((z1 - z0) * d), math.ceil((y1 - y0) * d), lambda i, j, hand=hand: paint(hand, z0 + (i + 0.5) / d, y1 - (j + 0.5) / d))
+        rows = []
+        for z, c, w, up, low in stations:
+            rows.append([turn((w * math.sin(t), c + (up if math.cos(t) > 0 else low) * math.cos(t), z)) for t in (math.pi * q / half for q in range(half + 1))])
+        for q in range(len(rows) - 1):
+            mid = (0, (stations[q][1] + stations[q + 1][1]) / 2, (stations[q][0] + stations[q + 1][0]) / 2)
+            m.grid(bone, group, rows[q:q + 2], lambda p, r, c: region.at((p[2] - z0) / (z1 - z0), (y1 - p[1]) / (y1 - y0)), inside=mid)
+        for end, cap, way in ((0, caps[0], -1), (-1, caps[1], 1)):
+            if cap:
+                z, c = stations[end][:2]
+                for a, b in zip(rows[end], rows[end][1:]):
+                    m.quad(bone, group, [a, b, (0, c, z)], [cap.middle()] * 3, towards=(0, c, z + 99 * way))
+
+
+def piano(m, bone, group, root, tip, chord, thick, region, sweep=0.0, edge=None):
+    """A wing, a fin: from its root to its tip (points at a third of its chord), how long it is at both, how thick; region a picture of it from above, its front at the top."""
+    span = tuple(q - p for p, q in zip(root, tip))
+    up = (0, 1, 0) if abs(span[1]) < abs(span[0]) + 1e-6 else (1, 0, 0)
+    rows = {}
+    for side in (1, -1):
+        rows[side] = []
+        for t, (x, y, z), c, h in ((0, root, chord[0], thick[0]), (1, tip, chord[1], thick[1])):
+            line = [(-0.33, 0.0), (-0.18, 0.62), (0.05, 0.86), (0.35, 0.55), (0.67, 0.0)]
+            rows[side].append([(x + up[0] * side * h / 2 * f, y + up[1] * side * h / 2 * f, z + c * a) for a, f in line])
+        mid = between(root, tip, 0.5)
+        m.grid(bone, group, rows[side], lambda p, r, c: region.at(r, c / 4) if region.w > 4 else region.middle(), inside=(mid[0], mid[1], mid[2] + 0.1))
+    m.quad(bone, group, [rows[1][1][0], rows[1][1][2], rows[1][1][4], rows[-1][1][2]], [(edge or region).middle()] * 4, inside=between(root, tip, 0.5))
+
+
+def elica(m, bone, at, r, axis, blades, colour, tips, wide=0.12, twist=0.35, disc=None):
+    """A propeller or a rotor: blades with their tips painted and, when there is one, the disc one sees when it turns fast, in the bone <bone>_disco."""
+    x, y, z = at
+    flat, end = m.swatch(colour), m.swatch(tips)
+    a = (1, 0, 0) if abs(axis[0]) < 0.5 else (0, 0, 1)
+    b = (axis[1] * a[2] - axis[2] * a[1], axis[2] * a[0] - axis[0] * a[2], axis[0] * a[1] - axis[1] * a[0])
+    for q in range(blades):
+        t = q * 2 * math.pi / blades
+        out = tuple(a[k] * math.cos(t) + b[k] * math.sin(t) for k in range(3))
+        side = tuple(-a[k] * math.sin(t) + b[k] * math.cos(t) for k in range(3))
+        spot = lambda f, s, up: tuple(c + r * f * o + r * wide * s * (e + twist * up * ax) for c, o, e, ax in zip((x, y, z), out, side, axis))  # noqa: E731
+        for f0, f1, paint in ((0.08, 0.88, flat), (0.88, 1.0, end)):
+            four = [spot(f0, -0.5, -1), spot(f1, -0.4, -0.4), spot(f1, 0.4, 0.4), spot(f0, 0.5, 1)]
+            for way in (1, -1):
+                m.quad(bone, bone + "_pala", [tuple(p + 0.03 * r / 40 * way * ax for p, ax in zip(c, axis)) for c in four], [paint.middle()] * 4, towards=tuple(c + 999 * way * ax for c, ax in zip((x, y, z), axis)))
+    if disc:
+        spin = m.region(48, 48, lambda i, j: (*(tips if 21.4 < math.hypot(i - 23.5, j - 23.5) else colour), 96 if 21.4 < math.hypot(i - 23.5, j - 23.5) else disc) if 3 < math.hypot(i - 23.5, j - 23.5) < 23.8 else None, 0)
+        m.bone(bone + "_disco", at, bone)
+        for way in (1, -1):
+            m.disc(bone + "_disco", bone + "_disco", cerchio(tuple(c + 0.05 * way * ax for c, ax in zip(at, axis)), axis, r), 16, spin, tuple(c - 99 * way * ax for c, ax in zip(at, axis)))
+
+
+# ---------------------------------------------------------------- against the fires
+
+RED, YELLOW, ORANGE = hexc("#C2352B"), hexc("#F0B92A"), hexc("#E8722A")
+ROSSA, VERDE = (240, 60, 50, 254), (70, 220, 110, 254)
+
+
+def elicottero(colour, k):
+    """The helicopter of the fires, ten metres: a round cabin almost all of glass, the engine behind the mast, the thin tail with its fin and its small rotor, the skids, the orange bucket on its rope. Invented livery."""
+    m = Mesh(2671, 512, 512, 0.012)
+    white, dark, steel = (238, 238, 234), (52, 55, 60), (158, 164, 170)
+    m.bone("body", (0, 0, 0))
+
+    def paint(hand, z, y):
+        """White over, a red band that goes to the tail, the doors with their glass."""
+        front = z + 24
+        for a, b in ((-17.4, -7.4), (-5.8, 3.4)):
+            if a < z < b and -3.2 < y < 4.6 and front > 3:
+                return (34, 46, 52) if z - a < 0.6 or b - z < 0.6 or y > 4 or y < -2.6 else shade(GLASS, 1.35 if (z + y) % 8 < 1.6 else 1.0)
+            if a - 0.5 < z < b + 0.5 and -8.6 < y < 5.2 and (abs(z - a + 0.3) < 0.3 or abs(z - b - 0.3) < 0.3):
+                return shade(white, 0.72)
+        if z < -17.6 and y > -5.6 - (z + 24) * 0.1:
+            return (34, 46, 52) if abs(z + 17.9) < 0.4 or y < -4.8 - (z + 24) * 0.1 else shade(GLASS, 1.3 if (z - y) % 7 < 1.5 else 1.0)
+        band = -5.4 + max(0, z + 8) * 0.12
+        if band - 1.7 < y < band + 1.7:
+            return RED
+        if y < -8.4:
+            return shade(white, 0.74)
+        return shade(white, 1.0 + 0.006 * y)
+    fusoliera(m, "body", [(-26.2, -4.6, 0.6, 0.6, 0.6), (-25.4, -4.4, 3.2, 3.4, 3.2), (-23, -3.6, 5.6, 6.0, 5.4), (-18.6, -2.6, 7.0, 8.4, 7.4), (-10, -1.8, 7.7, 9.6, 8.8), (0, -1.6, 7.6, 9.8, 9.0), (7, -1.0, 6.8, 9.0, 8.0), (13, 0.4, 4.8, 6.6, 5.6),
+                             (20, 2.0, 2.7, 3.2, 3.0), (36, 2.8, 2.0, 2.3, 2.2), (55, 3.6, 1.4, 1.7, 1.6)], paint, 12, caps=(None, m.swatch(white)))
+    # the engine over the cabin, its intakes and its exhausts
+    top = [(-10, 6.4, 3.2, 1.8, 1), (-7, 8.6, 4.8, 3.4, 2), (4, 9.2, 5.0, 4.0, 3), (12, 7.8, 3.8, 3.2, 3), (18, 5.2, 2.0, 1.6, 2)]
+    fusoliera(m, "body", top, lambda hand, z, y: BLACK if z < -7.2 else RED if 8.0 < y < 9.6 else shade(white, 0.84 if (z + 10) % 8 < 0.5 else 1.0), 10, group="motore", caps=(m.swatch(BLACK), None))
+    for s in (1, -1):
+        tornio(m, "body", "scarico", (s * 3.0, 9.4, 11), (s * 0.35, 0.15, 1), [(0, 1.3), (4.4, 1.5)], 8, m.where.setdefault("scarico", m.swatch((96, 92, 90))), (None, m.where.setdefault("nero", m.swatch((26, 28, 30)))))
+        # the skids: a tube turned up in front, on two bows
+        tube = m.where.setdefault("tubo", m.swatch(dark))
+        asta(m, "body", "pattino", [(s * 9.2, -15.6, -23.4), (s * 9.2, -17.4, -20), (s * 9.2, -17.6, 13)], 0.62, tube, 6)
+        for z in (-12, 5):
+            asta(m, "body", "traversa", [(s * 9.2, -17.4, z), (s * 8.0, -12.6, z), (s * 4.6, -9.8, z), (0, -9.4, z)], 0.55, tube, 5, False)
+        piano(m, "body", "piano_coda", (s * 1.4, 3.6, 43), (s * 9.4, 3.8, 44.4), (6.0, 4.4), (0.9, 0.5), m.where.setdefault("piano", m.region(16, 8, lambda i, j: RED if i > 10 else white)))
+    piano(m, "body", "deriva", (0, 3.4, 52), (0, 16.6, 57.6), (9.6, 5.6), (1.2, 0.7), m.region(20, 12, lambda i, j: RED if 7 < i < 14 else white))
+    piano(m, "body", "deriva", (0, 2.6, 52.6), (0, -5.6, 55), (7.2, 4.0), (1.1, 0.6), m.swatch(white))
+    asta(m, "body", "albero", [(0, 12.4, -0.6), (0, 18, -0.6)], 0.95, m.swatch(steel), 8)
+    m.box("body", "luce", (-1, 13.0, 5), (2, 1, 2), lambda *_: ROSSA)
+    m.box("body", "faro", (-1.5, -11.6, -16), (3, 1, 2), lambda *_: LAMP)
+    for s, c in ((1, VERDE), (-1, ROSSA)):
+        m.box("body", "luce_%d" % s, (s * 9.6 - 0.5, 3.4, 43.6), (1, 1, 1), lambda *_, c=c: c)
+    # who flies it
+    for x, name in ((-3.4, "pilota"), (3.6, "secondo")):
+        m.bone(name, (x, -8, -11), "body")
+        m.box(name, name + "_busto", (x - 2.4, -8, -12), (5, 6, 3), plain((44, 62, 92)))
+        m.box(name, name + "_testa", (x - 2.4, -2, -13), (5, 5, 5), lambda side, i, j, w, h: (206, 160, 122))
+        casco(m, name, (x, -2, -10.5), WHITE, True, 2.5, peak=False)
+    # -- the rotors, that spin; the bucket
+    m.bone("rotore", (0, 18, -0.6), "body")
+    elica(m, "rotore", (0, 18.4, -0.6), 44, (0, 1, 0), 4, (62, 64, 68), YELLOW, 0.075, 0.12, 34)
+    tornio(m, "rotore", "mozzo", (0, 17, -0.6), (0, 1, 0), [(0, 1.6), (0.8, 2.6), (2.0, 2.4), (2.8, 1.2)], 8, m.swatch(steel), (None, m.swatch(steel)))
+    m.bone("rotore_coda", (1.8, 10, 57), "body")
+    elica(m, "rotore_coda", (2.0, 10, 57), 7, (1, 0, 0), 4, (62, 64, 68), YELLOW, 0.24, 0.1, 40)
+    asta(m, "rotore_coda", "mozzo_coda", [(0, 10, 57), (2.2, 10, 57)], 0.7, m.where["tubo"], 6)
+    m.bone("cavo", (0, -10, 0), "body")
+    asta(m, "cavo", "fune", [(0, -9.6, 0), (0, -74, 0)], 0.28, m.where["tubo"], 4, False)
+    skin = m.region(40, 24, lambda i, j: shade(ORANGE, 1.12 if j < 3 else 0.82 if i % 10 == 0 or j % 8 == 7 else 1.0))
+    tornio(m, "cavo", "benna", (0, -89, 0), (0, 1, 0), [(0, 3.2), (1.4, 5.0), (9.8, 6.0), (11.2, 6.3)], 12, skin, (m.swatch(shade(ORANGE, 0.7)), None))
+    tornio(m, "cavo", "benna_dentro", (0, -89, 0), (0, 1, 0), [(9.0, 5.7), (11.1, 6.1)], 12, m.swatch(shade(ORANGE, 0.66)), hollow=True)
+    m.disc("cavo", "acqua", ((0, -80, 0), (5.7, 0, 0), (0, 0, 5.7)), 12, m.region(16, 16, lambda i, j: shade((96, 150, 190), 1.16 if (i * 3 + j * 5) % 11 == 0 else 1.0)), (0, -99, 0))
+    for q in range(4):
+        t = (q + 0.5) * math.pi / 2
+        asta(m, "cavo", "fune", [(0, -73.6, 0), (6.0 * math.cos(t), -78, 6.0 * math.sin(t))], 0.2, m.where["tubo"], 4, False)
+    return m
+
+
+def anfibio(colour, k):
+    """The plane that drinks from the sea, twenty metres long: a hull like a boat with its step, the straight wing on top of it with two engines, the floats at its ends, the high tail; yellow, with red ends seen from far off."""
+    m = Mesh(2672, 1024, 512, 0.012)
+    m.bone("body", (0, 0, 0))
+
+    def paint(hand, z, y):
+        if y < -5.4 + max(0, (z - 10)) * 0.16 and z < 40:
+            return shade(RED, 0.94 if y < -12 else 1.0)
+        if y < -4.6 + max(0, (z - 10)) * 0.16 and z < 40:
+            return (238, 238, 232)
+        if -46 < z < -33.6 and 8.4 < y < 14.6 and z > -46 + (y - 8.4) * 0.5:
+            return (40, 48, 56) if (z + 46) % 4.2 < 0.6 or y < 9 or y > 14 else shade(GLASS, 1.3 if (z + y) % 7 < 1.6 else 1.0)
+        if -24 < z < 26 and 2.6 < y < 5.4 and z % 10 < 3.4:
+            return shade(GLASS, 0.9)
+        if 4 < z < 13 and abs(y - 3) < 6 and (abs(z - 4.3) < 0.3 or abs(z - 12.7) < 0.3 or abs(abs(y - 3) - 5.7) < 0.3):
+            return shade(YELLOW, 0.72)  # the door
+        return shade(YELLOW, 1.0 + 0.005 * y - (0.08 if z % 17 < 0.5 else 0))
+    # a hull: the stations are ovals pinched below into a keel
+    stations = [(-70.4, -1, 0.8, 1.0, 1.0), (-69, -1, 3.4, 3.6, 4.4), (-64, 0, 6.6, 7.0, 9.0), (-55, 1.0, 8.8, 9.8, 13.2), (-46, 1.6, 9.8, 11.2, 16.0), (-38, 1.8, 10.2, 13.8, 17.2), (-26, 1.8, 10.3, 13.6, 17.6), (0, 1.8, 10.2, 13.2, 17.4), (12, 2.2, 9.8, 12.4, 16.4),
+                (13, 3.0, 9.6, 11.6, 12.6), (32, 4.4, 7.6, 9.6, 9.0), (52, 6.4, 5.0, 7.6, 5.6), (72, 8.6, 2.6, 5.4, 3.0), (83, 10.0, 1.0, 2.2, 1.2)]
+    z0, z1, y0, y1 = -70.4, 83, -16, 16
+    for hand in (1, -1):
+        turn, region = right if hand > 0 else left, m.region(308, 66, lambda i, j, hand=hand: paint(hand, z0 + (i + 0.5) / 2.008, y1 - (j + 0.5) / 2.06))
+        rows = []
+        for z, c, w, up, low in stations:
+            # over the knee an oval, under it straight planes to the keel
+            line = [(w * math.sin(t), c + up * math.cos(t)) for t in (math.pi / 2 * q / 4 for q in range(5))] + [(w * 0.99, c - low * 0.34), (w * 0.86, c - low * 0.62), (0, c - low)]
+            rows.append([turn((x, y, z)) for x, y in line])
+        for q in range(len(rows) - 1):
+            mid = (0, (stations[q][1] + stations[q + 1][1]) / 2, (stations[q][0] + stations[q + 1][0]) / 2)
+            m.grid("body", "scafo", rows[q:q + 2], lambda p, r, c: region.at((p[2] - z0) / (z1 - z0), (y1 - p[1]) / (y1 - y0)), inside=mid)
+        for end, way in ((0, -99), (-1, 99)):
+            for a, b in zip(rows[end], rows[end][1:]):
+                z, c = stations[end][:2]
+                m.quad("body", "scafo", [a, b, (0, c, z)], [m.where.setdefault("giallo", m.swatch(YELLOW)).middle()] * 3, towards=(0, c, z + way))
+    # the wing, one straight piece on its back, the tail
+    top = m.region(112, 26, lambda i, j: RED if i > 86 else shade(YELLOW, 0.86 if j in (18, 19) and 8 < i < 84 or i % 28 == 0 else 1.0))
+    skin = m.region(40, 14, lambda i, j: RED if i > 28 else shade(YELLOW, 0.9 if j == 9 else 1.0))
+    for s in (1, -1):
+        piano(m, "body", "ala", (0, 18.4, -12), (s * 112, 20.4, -12), (26, 21), (4.4, 2.4), top)
+        piano(m, "body", "piano_coda", (0, 33, 68), (s * 38, 33.6, 69), (15, 10), (2.0, 1.2), skin)
+        x = s * 34
+
+        def nacelle(hand, z, y):
+            return (52, 55, 60) if z < -35.4 else (26, 28, 30) if -9 < z < -4 and y < 17 else RED if -31 < z < -28.6 else shade(YELLOW, 1.0)
+        for hand in (1,):
+            stat = [(-38, 20, 3.0, 3.0, 3.0), (-36.6, 20, 4.8, 4.8, 5.0), (-28, 20, 5.4, 5.4, 6.0), (-10, 20.4, 5.0, 4.8, 5.6), (0, 21, 3.4, 3.0, 4.0), (6, 21, 1.0, 1.0, 1.2)]
+            ring = lambda st: ((x, st[1] + (st[3] - st[4]) / 2, st[0]), (st[2], 0, 0), (0, (st[3] + st[4]) / 2, 0))  # noqa: E731
+            coat = m.where.setdefault("gondola", m.region(24, 44, lambda i, j: nacelle(1, -38 + j, 20)))
+            m.tube("body", "motore", [ring(q) for q in stat], 12, coat, (m.where.setdefault("bocca", m.swatch((40, 42, 46))), None))
+        for z in (-20,):
+            tornio(m, "body", "scarico", (x + s * 4.6, 18.6, -14), (s * 0.3, -0.2, 1), [(0, 1.0), (5, 1.2)], 8, m.where.setdefault("scarico", m.swatch((80, 74, 70))), (None, m.where["bocca"]))
+        float_ = [(-24, 8.6, 0.6), (-21, 8.6, 2.6), (-12, 8.8, 3.4), (-2, 9.4, 2.4), (4, 10.4, 0.6)]
+        m.tube("body", "galleggiante", [((s * 92, y, z), (r_, 0, 0), (0, r_ * 1.1, 0)) for z, y, r_ in float_], 8, m.where.setdefault("rosso", m.swatch(RED)))
+        for z in (-17, -8):
+            asta(m, "body", "montante", [(s * 92, 11, z), (s * 91, 19, z + 1)], 0.8, m.where.setdefault("acciaio", m.swatch(STEEL)), 5, False)
+        asta(m, "body", "montante", [(s * 9.4, 6, -12), (s * 28, 18, -12)], 0.9, m.where["acciaio"], 5, False)
+        m.box("body", "luce_%d" % s, (112 if s > 0 else -113, 20, -14), (1, 1, 2), lambda *_, s=s: VERDE if s > 0 else ROSSA)
+        m.bone("elica_" + ("destro" if s > 0 else "sinistro"), (x, 20, -39), "body")
+        e = "elica_" + ("destro" if s > 0 else "sinistro")
+        elica(m, e, (x, 20, -39.4), 13, (0, 0, 1), 4, (58, 60, 64), YELLOW, 0.17, 0.3, 40)
+        tornio(m, e, "ogiva_%d" % s, (x, 20, -38.4), (0, 0, -1), [(0, 2.4), (2.4, 2.0), (4.6, 0.3)], 8, m.where["rosso"])
+    piano(m, "body", "deriva", (0, 12, 64), (0, 46, 74), (26, 14), (3.6, 1.6), m.region(40, 26, lambda i, j: RED if i > 26 else shade(YELLOW, 0.9 if j == 17 else 1.0)))
+    m.box("body", "faro", (-1.5, 3, -70.6), (3, 2, 1), lambda *_: LAMP)
+    m.box("body", "lampeggiante", (-1, 46, 73), (2, 1, 2), lambda *_: ROSSA)
+    return m
+
+
+# ---------------------------------------------------------------- over the town
+
+def aereo(colour, k):
+    """A small airliner with two engines under its wings, thirty-seven metres: white, the tail blue with a yellow sun. Nobody's."""
+    m = Mesh(2673, 512, 512, 0.01)
+    blue, sun = hexc("#1F5E9C"), hexc("#F2C14A")
+    m.bone("body", (0, 0, 0))
+
+    def paint(hand, z, y):
+        if 1.0 < y < 2.4 and -58 < z < 46 and z % 3 > 1.1:
+            return LIT if noise(z // 3, 2) < 0.85 else GLASS
+        if z < -66 and 1.4 < y < 4.2 and z > -73 + (y - 1.4):
+            return shade(GLASS, 0.7)
+        if -61.4 < z < -58.8 and -3 < y < 5 and (z < -61 or z > -59.2):
+            return shade(WHITE, 0.8)
+        if z > 40 and y > 9 - (z - 40) * 0.3:
+            return blue
+        return shade(WHITE, 0.86 if y < -5 else 1.0 + 0.005 * y)
+    fusoliera(m, "body", [(-75, -2, 0.5, 0.5, 0.5), (-74, -1.6, 2.6, 2.8, 2.6), (-71, -0.8, 5.0, 5.4, 4.8), (-66, -0.2, 7.2, 7.8, 7.0), (-58, 0, 8, 8.2, 8), (0, 0, 8, 8.2, 8), (44, 0, 8, 8.2, 8), (58, 1.4, 6.4, 6.8, 6.4), (70, 3.2, 3.6, 4.4, 3.6), (79, 4.6, 1.0, 1.6, 1.0)], paint, 12, caps=(m.swatch(WHITE), m.swatch(blue)))
+    wing = m.region(66, 20, lambda i, j: shade(STEEL, 0.86 if j in (14, 15) or i % 22 == 0 else 1.0))
+    tail = m.region(26, 12, lambda i, j: shade(STEEL, 0.88 if j == 8 else 1.0))
+    for s in (1, -1):
+        piano(m, "body", "ala", (s * 6, -5, -6), (s * 66, 0.6, 26), (26, 8), (2.8, 0.9), wing)
+        piano(m, "body", "aletta", (s * 65.8, 0.4, 26.4), (s * 67.4, 8.6, 31), (7, 3.6), (0.8, 0.5), m.where.setdefault("blu", m.swatch(blue)))
+        piano(m, "body", "piano", (s * 2, 5, 66), (s * 25, 7, 77), (13, 6), (1.4, 0.6), tail)
+        engine = m.where.setdefault("motore", m.region(16, 24, lambda i, j: blue if j > 15 else shade(WHITE, 0.9 if j < 2 else 1.0)))
+        tornio(m, "body", "motore", (s * 23, -8.6, -18), (0, 0, 1), [(0, 3.5), (1.4, 4.2), (10, 4.2), (17, 2.8), (20, 1.8)], 12, engine, (None, m.where.setdefault("nero", m.swatch((40, 44, 50)))))
+        m.disc("body", "motore_ventola", cerchio((s * 23, -8.6, -17.2), (0, 0, -1), 3.4), 12, m.where.setdefault("ventola", m.region(16, 16, lambda i, j: (190, 194, 198) if math.hypot(i - 7.5, j - 7.5) < 2 else (40, 44, 50) if int(math.atan2(j - 7.5, i - 7.5) * 4) % 2 else (70, 76, 82))), (s * 23, -8.6, 0))
+        sbarra(m, "body", "pilone", (s * 23, -4.4, -11), (s * 23, -3.0, 2), 1.0, 3.0, m.where.setdefault("bianco", m.swatch(WHITE)))
+        m.box("body", "luce_%d" % s, (s * 66.6 - 0.5, 0.4, 23), (1, 1, 2), lambda *_, s=s: navi.GREEN if s > 0 else navi.RED)
+    piano(m, "body", "deriva", (0, 6, 60), (0, 33, 77), (22, 9), (1.8, 0.8), m.region(30, 24, lambda i, j: sun if math.hypot(i - 17, (j - 11)) < 5.4 else blue))
+    m.box("body", "faro", (-1, -8.6, -40), (2, 1, 2), lambda *_: LAMP)
+    m.box("body", "lampeggiante", (-1, 8, -8), (2, 1, 2), lambda *_: navi.RED)
+    return m
+
+
+def caccia(colour, k):
+    """A fighter of the base of Birgi, sixteen metres, grey on grey: a wing in a triangle, the small ones before it, the canopy. No sign on it."""
+    m = Mesh(2674, 256, 256, 0.01)
+    grey, dark = (146, 154, 162), (112, 120, 128)
+    m.bone("body", (0, 0, 0))
+    fusoliera(m, "body", [(-34, 0, 0.2, 0.2, 0.2), (-29, 0, 1.4, 1.4, 1.2), (-20, 0.2, 2.6, 2.4, 2.4), (-10, 0.2, 3.6, 3.0, 3.4), (8, 0, 4.4, 3.0, 3.4), (24, 0, 4.0, 2.6, 2.8), (31, 0, 3.2, 2.2, 2.2)], lambda hand, z, y: dark if z < -28 else shade(grey, 0.82 if y < -2 else 1.0 + 0.01 * y), 10, caps=(None, m.swatch(dark)))
+    carena_ = [(-21, 1.0, 0.4, 0.4, 0.2), (-17, 2.2, 1.7, 1.9, 0.6), (-12, 2.6, 1.8, 2.0, 0.6), (-4, 2.4, 1.0, 1.0, 0.4)]
+    fusoliera(m, "body", carena_, lambda hand, z, y: shade(GLASS, 1.4 if (z + y) % 5 < 1.2 else 0.9) if z < -7 else grey, 8, group="tettuccio")
+    skin, small = m.region(24, 20, lambda i, j: shade(grey, 0.86 if j == 15 or i % 9 == 0 else 1.0)), m.swatch(dark)
+    for s in (1, -1):
+        piano(m, "body", "ala", (s * 3, -0.6, 2), (s * 25, -0.6, 22), (28, 5), (1.1, 0.4), skin)
+        piano(m, "body", "canard", (s * 2.4, 1.2, -15), (s * 9.4, 1.4, -11), (6, 2.4), (0.6, 0.3), small)
+        tornio(m, "body", "scarico", (s * 1.8, 0, 30), (0, 0, 1), [(0, 2.0), (3.4, 1.6)], 10, small, (None, m.where.setdefault("fuoco", m.swatch((255, 150, 60, 254)))))
+        m.box("body", "presa_%d" % s, (s * 2.6 - 1.5, -4.4, -9), (3, 3, 8), lambda side, i, j, w, h: (40, 44, 50) if side == "front" else shade(grey, 0.88))
+    piano(m, "body", "deriva", (0, 2, 18), (0, 14, 29), (17, 6), (1.0, 0.4), small)
+    return m
+
+
+# ---------------------------------------------------------------- the regional train
+
+def carrozza(colour, k):
+    """A car of the regional train between Trapani and Marsala, twenty-six metres: the sides, the doors and the seats are those of gen_treno; the cab is one curve that leans back, with a single glass, two lamps a side and the board
+    with where it goes."""
+    from mezzi_acqua import Senza
+    m = Mesh(2675, 1024, 512, 0.012)
+    treno.carrozza(Senza(m, "fianco_", "tetto_", "muso_", "cartello", "carrello_", "ruota_", "clima_", "testata"))
+    HW, FLOOR, WAIST, TOP, ROOF, LONG = treno.HALF_W, treno.FLOOR_Y, treno.WAIST, treno.TOP, treno.ROOF, treno.LONG
+    blue, yellow, white, grey, dark = treno.BLUE, treno.YELLOW, treno.WHITE, treno.GREY, treno.DARK
+    end, low = LONG / 2, FLOOR - 3
+    # the sides: glass where the windows and the doors are, a rounded edge to the roof
+
+    def side(hand, z, y):
+        c = treno.side(z, y)
+        if len(c) == 4 and c[3] < 200:
+            return None
+        return shade(c, 0.9) if any(abs(abs(z - d) - 6.9) < 0.25 for d in treno.DOORS) and y > FLOOR else c
+    nose = [(0, -end - 13), (4, -end - 12.6), (8, -end - 11), (10.6, -end - 7.6), (HW, -end - 1)]
+    tail = [(HW, end - 0.6), (HW - 0.4, end), (0, end)]
+    stops = (-90, -70, -30, 0, 30, 70, 90)
+
+    def front(a, y):
+        x = abs(a)
+        if 16.4 < y < 27 and x < 11.4:
+            return None
+        if 15.6 < y < 27.8 and x < 12.4:
+            return dark
+        if 11.4 < y < 14 and 6.6 < x < 13.4:
+            return treno.LAMP if (x - 6.6) % 3.4 < 2.6 and 11.8 < y < 13.6 else (60, 64, 70)
+        if 10 < y < 11 and 6.6 < x < 13.4:
+            return treno.RED if y > 10.3 and (x - 6.6) % 3.4 < 2.6 else (60, 64, 70)
+        if y < FLOOR - 1.4:
+            return grey
+        return yellow if y < FLOOR + 0.6 else blue if 14.4 < y < 28.4 or x > 13.8 and y > 14 else white
+    shell = Guscio(m, nose, tail, lambda z: HW, low, ROOF, lambda y: 1.4 * max(0, (y - 24) / 6) ** 2 + 0.8 * max(0, (8 - y) / 2) ** 2, lambda y: 7.6 * max(0, (y - 14.4) / 15.6) ** 1.1, stops=stops, over=20, bone="cassa", d=2)
+    shell.walls(side, front, lambda a, y: dark if abs(a) < 5 and y < 26 else white, (0, 0.12, 0.35, 0.55, 0.8, 0.93, 1), "fianco")
+    shell.roof(m.region(24, 100, lambda i, j: shade(white, 0.88 if j % 12 == 0 else 0.97)), ((0.88, 0.9, 0.8), (0.6, 1.5, 2.0), (0, 1.8, 3.0)))
+    m.bone("vetri", (0, WAIST, 0), "cassa")
+    pane = m.region(64, 16, lambda i, j: (206, 222, 232, 150) if (i + j) % 21 in (3, 4) else (70, 92, 112, 130), 0)
+    shell.panes("vetri", -end + 1, end - 2, WAIST - 0.4, TOP + 0.4, pane, 6, tall=1)
+    for d in treno.DOORS:
+        shell.panes("vetri", d - 6.6, d + 6.6, WAIST - 0.4, TOP, pane, 1, tall=1, off=-0.2, group="vetro_porta")
+    shell.screen("vetri", 11.8, 16.0, 27.4, m.region(48, 20, lambda i, j: (206, 222, 232, 130) if 30 < i * 1.2 + j < 36 else (34, 46, 56, 170), 0), cuts=4)
+    shell.lining(lambda z, y: None if WAIST <= y < TOP and side(1, z, y) is None else shade((214, 216, 212), 0.86 if y < WAIST else 1.0), FLOOR, ROOF, -0.7, -end + 1, end - 1, bone="cassa", levels=(0, 0.4, 0.8, 1))
+    # the board over the glass, the desk, the wiper, the coupling, the pipes
+    text = (255, 184, 64, 254)
+    board = m.region(56, 9, lambda i, j: text if caratteri.punto("REGIONALE", i - 3, j - 1) else (30, 30, 34), 0)
+    z = lambda y: shell.skin(0, y, 0.25)[2]  # noqa: E731
+    m.flat("cassa", "cartello", [(6, 29.0, z(29.0)), (-6, 29.0, z(29.0)), (-6, 26.8, z(26.8)), (6, 26.8, z(26.8))], board, towards=(0, 28, -999))
+    black, iron, steel = m.swatch((34, 36, 40)), m.swatch((58, 60, 64)), m.swatch((150, 156, 162))
+    m.grid("cassa", "banco", [[(-10, 15.6, -end - 5), (10, 15.6, -end - 5)], [(-10, 16.4, -end - 1), (10, 16.4, -end - 1)], [(-10, 10, -end + 1), (10, 10, -end + 1)]], lambda *_: black.middle(), towards=(0, 40, 0))
+    asta(m, "cassa", "tergi", [(1, 16.4, z(16.4) - 0.1), (6, 22.4, shell.skin(6, 22.4, 0.3)[2])], [0.25, 0.15], black, 4)
+    for s in (1, -1):
+        tornio(m, "cassa", "respingente", (s * 7, 7.6, -end - 10.4), (0, 0, -1), [(0, 0.8), (2.4, 0.8), (2.6, 1.7), (3.2, 1.7)], 8, iron, (None, steel))
+        tornio(m, "cassa", "respingente", (s * 7, 7.6, end - 0.6), (0, 0, 1), [(0, 0.8), (1.6, 0.8), (1.8, 1.7), (2.4, 1.7)], 8, iron, (None, steel))
+    asta(m, "cassa", "gancio", [(0, 7.4, -end - 11), (0, 7.0, -end - 14)], 0.9, iron, 6)
+    prof = lambda a: [(a, 31.2), (a + 2, 34), (a + 20, 34), (a + 22, 31.2)]  # noqa: E731
+    vent, lid = m.region(14, 20, lambda i, j: shade((196, 200, 204), 0.74 if j % 4 == 0 and 1 < i < 12 else 1.0)), m.swatch((186, 190, 194))
+    for a in (-50, 30):
+        p = prof(a)
+        for (za, ya), (zb, yb) in zip(p, p[1:]):
+            m.flat("cassa", "clima", [(7, ya, za), (-7, ya, za), (-7, yb, zb), (7, yb, zb)], vent if ya == yb else lid, towards=(0, 999, (za + zb) / 2 + (za + zb - 2 * a - 22) * 30))
+        for s in (1, -1):
+            m.quad("cassa", "clima", [(s * 7, y, z_) for z_, y in p], [lid.middle()] * 4, towards=(s * 99, 30, a + 11))
+    # the bogies: a frame, the springs, four wheels with their flange
+    rim = m.region(14, 14, lambda i, j: shade((120, 124, 130), 1.2 if math.hypot(i - 6.5, j - 6.5) > 6 else 0.7 if math.hypot(i - 6.5, j - 6.5) > 5 else 0.5 if math.hypot(i - 6.5, j - 6.5) < 1.6 else 0.9))
+    for c in (-72, 72):
+        for s in (1, -1):
+            sbarra(m, "body", "carrello", (s * 9.4, 4.4, c - 13), (s * 9.4, 4.4, c + 13), 1.4, 2.2, black)
+            for dz in (-9, 9):
+                tornio(m, "body", "ruota", (s * 6.6, 3.5, c + dz), (s, 0, 0), [(0, 3.8), (0.5, 3.8), (0.5, 3.5), (1.9, 3.4)], 14, iron, (None, rim))
+                tornio(m, "body", "boccola", (s * 9.6, 3.5, c + dz), (s, 0, 0), [(0, 1.5), (1.4, 1.2)], 8, iron, (None, steel))
+            tornio(m, "body", "molla", (s * 9.4, 4.8, c), (0, 1, 0), [(0, 1.8), (2.6, 1.8)], 8, m.where.setdefault("molla", m.region(4, 6, lambda i, j: shade(STEEL, 0.6 if j % 2 else 1.0))))
+        sbarra(m, "body", "carrello", (-9.4, 4.0, c), (9.4, 4.0, c), 6, 2.4, black)
+    return m

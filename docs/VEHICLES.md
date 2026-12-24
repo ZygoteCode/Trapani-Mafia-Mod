@@ -228,11 +228,15 @@ Prova: `MonopattinoNoleggioTest`. Anteprima: `tools/preview_monopattini.py`. Lim
 ## I mezzi a facce libere (v0.11.0, fase 15)
 Ventitré mezzi: `utilitaria`, `motorino`, `bici`, `monopattino`, `motocarro`, `fuoristrada`, `trattore`, `autopompa`, `autocarro`, `cisterna`, `autobus`, `minibus`, `corriera` (tipi di `VehicleType`); `autobotte`, `carro_attrezzi`, `cestello`, `compattatore`, `spazzatrice` (`vehicles`); `camion_porto`, `furgone_traslochi`, `furgone_corriere` (`events`); `escavatore`, `rullo` (`civic`).
 
+Più undici tra barche, treno e aerei: `crociera`, `traghetto`, `aliscafo`, `peschereccio`, `carrozza`, `aereo`, `caccia` (`world`); `gozzo_regata` (`events`); `gozzo` (`arredi`); `elicottero`, `anfibio` (`provincia`).
+
 ### Come si disegnano
 - `python -X utf8 -P -E tools/gen_mezzi.py [nome...]` scrive `meshes/<nome>.json`, le texture, le luci (e le frecce per i tipi di `VehicleType`) e il progetto in `art/blockbench/mezzi`. Tutti insieme: circa mezzo minuto.
-- Unità di un sedicesimo di blocco, fronte verso −z, disegni a 32 pixel per metro. Le forme stanno in `mezzi_piccoli`, `mezzi_pesanti`, `mezzi_furgoni`, `mezzi_persone` e `mezzi_lavoro`; il corredo comune è `mezzi_comuni` sopra `mesh_bb`:
+- Unità di un sedicesimo di blocco, fronte verso −z, disegni a 32 pixel per metro. Le forme stanno in `mezzi_piccoli`, `mezzi_pesanti`, `mezzi_furgoni`, `mezzi_persone`, `mezzi_lavoro`, `mezzi_acqua` e `mezzi_aria`; il corredo comune è `mezzi_comuni` sopra `mesh_bb`:
   - `Guscio`, un corpo uguale sui due lati (pianta, altezza, quanto rientra, quanto è inclinato il parabrezza, passaruota); `Abitacolo`, la cabina di un'auto con montanti e vetri; `Lorry`, la cabina di tutti i camion; `Furgone`; `Autobus`;
   - `asta`, `tornio`, `carena`, `sagoma`, `lastra`, `parafango`, `cuscino` per i pezzi; `persona` con le braccia in due segmenti che arrivano a ciò che tengono; `casco`.
+  - `scafo` (`mezzi_acqua`): larghezza, chiglia e bordo lungo la nave, senza fessure tra fianco e prua; i ponti e le finestre delle navi restano quelli di `gen_navi`, presi con `Senza`, che salta i pezzi rifatti. Le finestre accese sono scure di giorno (`GIORNO` in `gen_mezzi`).
+  - `fusoliera`, `piano`, `elica` (`mezzi_aria`): l'osso `<nome>_disco` è il disco trasparente di ciò che gira in fretta.
 - **Scritte**: `lettera` usa l'alfabeto cinque per sette di `caratteri.py`. I pixel per unità della scritta devono dividere quelli del disegno, altrimenti le lettere si rompono.
 - **Livree**: il modello è uno, quello della prima. Ciò che una livrea non ha va disegnato con `NIENTE` (trasparente) e non saltato: il generatore si ferma se due livree non occupano gli stessi posti nel foglio. Nei modelli a scatole questo errore c'era, ed è corretto: corriera, fuoristrada, bici e monopattino avevano i pixel sbagliati nelle livree dopo la prima.
 
@@ -241,9 +245,11 @@ Ventitré mezzi: `utilitaria`, `motorino`, `bici`, `monopattino`, `motocarro`, `
 - `Passata`: prima il corpo, poi i soli vetri (e l'acqua). A ogni fotogramma si riordinano per distanza solo quelle poche facce [NC3-203].
 - `Rullata` e `Ruote`: quanta strada ha fatto il mezzo e come curva, lette sullo schermo dalle posizioni. Ogni ruota gira secondo il suo raggio, anche in retromarcia; sterzano le ruote davanti, oppure il manubrio con la forcella (osso `gira`), insieme al volante (osso `corona`). Bici, motorino e monopattino si piegano in curva, e il giocatore con loro.
 - `Mezzo`: i mezzi che muove la città, con le clip di prima, le luci accese la sera e chi guida che sparisce mentre scarica. Oltre 48 blocchi (`Mezzo.LONTANO`) si disegna il modello a scatole [NC3-205].
+- `Corpo`: ciò che si disegna senza un'entità (navi, treni, aerei, elicottero) o con un renderer suo (i gozzi). Se manca il modello nuovo usa quello a scatole.
 - **Le mani** [NC3-209]: il modello scrive dove sono (`prese`), `SulManubrio.braccia` calcola i due bracci del giocatore che guida.
 - **Autopompa**: solo a facce libere (`VehicleType.soloFacce`). Le ossa `lampo_destro` e `lampo_sinistro` sono i lampeggianti accesi. Sirena e precedenza: [POMPIERI.md](POMPIERI.md).
 
 ### Prove e limiti
 - `MezziMeshTest` (facce rivolte bene, coordinate dentro il foglio, meno di 2.400 facce, ruote a terra, ossa e ruote con gli stessi nomi, vetri da soli), `MezziAnimatiTest` (le clip dei camion trovano le ossa nello stesso punto; le braccia), `RullataTest`.
-- Da 505 facce (rullo) a 2.160 (autoarticolato). Il tempo per fotogramma non è stato misurato e niente è stato visto nel gioco: da guardare per primi la piega in curva, le mani sul volante, i vetri di notte e il cambio di modello a 48 blocchi.
+- Le anteprime (`tools/figure_bb.py`) mostrano da sole i modelli nuovi al posto dei vecchi, con le stesse clip; `preview_figure.picture(water=True)` disegna il mare.
+- Da 181 facce (caccia) a 2.222 (crociera). Il tempo per fotogramma non è stato misurato e niente è stato visto nel gioco: da guardare per primi la piega in curva, le mani sul volante, i vetri di notte e il cambio di modello a 48 blocchi.

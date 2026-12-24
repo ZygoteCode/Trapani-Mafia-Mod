@@ -1,15 +1,17 @@
 package it.trapanimafia.client.mesh;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.geom.ModelPart;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Function;
 
 /**
- * A model made of free faces is drawn twice (phase 15 [NC3-203]): what is solid first, and then what one sees through, the bone of the glass and that of the water, alone. Only those few faces are then put in order of distance at
+ * A model made of free faces is drawn twice (phase 15 [NC3-203]): what is solid first, and then what one sees through, the bone of the glass, that of the water and the discs of what spins (..._disco), alone. Only those few faces are then put in order of distance at
  * every frame. The two go over the same bones: before each is drawn the game poses them again, and there one calls {@link #apply}.
  */
 public enum Passata {
@@ -27,9 +29,16 @@ public enum Passata {
 		public Ossa(ModelPart root) {
 			Function<String, ModelPart> parts = root.createPartLookup();
 			Set<ModelPart> seen = new HashSet<>();
-			for (String name : CLEAR) {
+			Set<String> names = new LinkedHashSet<>(List.of(CLEAR));
+			root.visit(new PoseStack(), (pose, path, k, cube) -> {
+				String name = path.substring(path.lastIndexOf('/') + 1);
+				if (name.endsWith("_disco")) {
+					names.add(name);
+				}
+			});
+			for (String name : names) {
 				ModelPart p = parts.apply(name);
-				if (p != null) {
+				if (p != null && !seen.contains(p)) {
 					clear.add(p);
 					seen.addAll(p.getAllParts());
 				}
