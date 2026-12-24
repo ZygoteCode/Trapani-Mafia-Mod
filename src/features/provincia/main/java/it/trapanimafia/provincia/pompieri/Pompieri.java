@@ -135,8 +135,8 @@ public final class Pompieri implements DialogueOptions.Provider {
 		}
 	}
 
-	/** How many at once; after how many ticks a neighbour calls, and the form of the 112 is on the screen of who has called; how far one is when it is given up. */
-	private static final int INSIEME = 2, VICINO_CHIAMA = 60 * 20, SCHEDA = 45;
+	/** How many at once; how many more searches when the first place does not do; after how many ticks a neighbour calls, and the form of the 112 is on the screen of who has called; how far one is when it is given up. */
+	private static final int INSIEME = 2, PROVE = 4, VICINO_CHIAMA = 60 * 20, SCHEDA = 45;
 	private static final double PERSO = 190, SENTE = 140;
 
 	static final List<Chiamata> ATTIVE = new ArrayList<>();
@@ -350,7 +350,12 @@ public final class Pompieri implements DialogueOptions.Provider {
 			return false;
 		}
 		cercando++;
-		long seed = city.getRandom().nextLong();
+		cerca(city, data, what, x, z, town, name, city.getRandom().nextLong(), PROVE);
+		return true;
+	}
+
+	/** One search; where the world has something in the way, a tree nobody has mapped or a cactus, another one. */
+	private static void cerca(ServerLevel city, CityRepository.Loaded data, Caso what, double x, double z, Comuni.Profilo town, String name, long seed, int left) {
 		Sedi.Sede s = Sedi.vicina(x, z);
 		Util.backgroundExecutor().execute(() -> {
 			Posto found = null;
@@ -361,14 +366,17 @@ public final class Pompieri implements DialogueOptions.Provider {
 			}
 			Posto at = found;
 			city.getServer().execute(() -> {
-				cercando--;
 				Posto here = ciSta(city, at);
+				if (here == null && at != null && left > 0) {
+					cerca(city, data, what, x, z, town, name, seed + 1, left - 1);
+					return;
+				}
+				cercando--;
 				if (here != null) {
 					ATTIVE.add(new Chiamata(next++, here, town.id(), name, city.getGameTime()));
 				}
 			});
 		});
-		return true;
 	}
 
 	/** The place as the world has it now: the trunk is there, the branch of the cat finds air; null when it does not do. */

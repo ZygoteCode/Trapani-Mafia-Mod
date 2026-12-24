@@ -105,7 +105,7 @@ public final class Scena {
 		return switch (p.caso()) {
 			case CORNICIONE -> new double[] {x + p.wx() * 2.1 + p.px() * 2, y + Math.min(p.cima(), 15) - 1.4, z + p.wz() * 2.1 + p.pz() * 2};
 			case APPARTAMENTO -> new double[] {p.casa().finestra()[0] + 0.5 + p.wx() * 1.3, p.casa().finestra()[1] - 0.4, p.casa().finestra()[2] + 0.5 + p.wz() * 1.3};
-			case CAVALLO -> new double[] {x, y + 5.4, z};
+			case CAVALLO -> new double[] {x + p.wx() + p.px(), y + 5.4, z + p.wz() + p.pz()}; // over the middle of the mud
 			case ALBERO -> new double[] {x - p.wx() * 0.6 + p.px() * 0.5, y + 6.2, z - p.wz() * 0.6 + p.pz() * 0.5};
 			default -> null;
 		};
@@ -169,7 +169,8 @@ public final class Scena {
 	public static int[] squadra(Posto p, int k) {
 		int[][] by = p.caso().dove.bordo()
 				// the thing is in the street: they stand by the pavement; the fourth stops who comes
-				? new int[][] {{3, 0}, {1, 2}, {1, -2}, {-3, 5}, {2, -4}} : new int[][] {{4, 2}, {2, 1}, {2, -1}, {4, -2}, {3, 4}};
+				? new int[][] {{3, 0}, {1, 2}, {1, -2}, {-3, 5}, {2, -4}} : p.caso() == Caso.CAVALLO // round the mud, not in it
+						? new int[][] {{5, 2}, {3, 1}, {1, -1}, {4, -2}, {1, 3}} : new int[][] {{4, 2}, {2, 1}, {2, -1}, {4, -2}, {3, 4}};
 		int[] at = by[Math.min(k, by.length - 1)];
 		return new int[] {p.x() + p.wx() * at[0] + p.px() * at[1], p.z() + p.wz() * at[0] + p.pz() * at[1]};
 	}

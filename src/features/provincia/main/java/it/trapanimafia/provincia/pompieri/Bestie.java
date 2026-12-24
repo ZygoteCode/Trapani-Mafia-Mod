@@ -75,7 +75,7 @@ final class Bestie {
 		boolean at = c.stato == Stato.AL_LAVORO, over = c.stato == Stato.VIA;
 		int step = at ? c.lavoro.passo() : over ? 9 : 0;
 		double k = at ? c.lavoro.delPasso() : over ? 1 : 0, since = now - c.da;
-		if (what == Caso.POZZO && step < 1 | step == 1 && k < 0.62) { // at the bottom: one only hears it
+		if (what == Caso.POZZO && (step < 1 || step == 1 && k < 0.62)) { // at the bottom: one only hears it
 			verso(city, c, now, PersonaggiFeature.ABBAIO, step == 1 ? 60 : 110, 0.9f, 0.62f);
 			return;
 		}

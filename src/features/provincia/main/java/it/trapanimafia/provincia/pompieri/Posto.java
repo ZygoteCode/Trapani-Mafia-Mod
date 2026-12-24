@@ -250,6 +250,9 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 				return null;
 			}
 		}
+		if (caso.dove == Caso.Dove.CAMPO && !piatto(data, p)) {
+			return null;
+		}
 		if (caso == Caso.APPARTAMENTO) { // last, for the house has to be worked out
 			Appartamento flat = Appartamento.di(data, x, z, wx, wz, rng);
 			if (flat == null) {
@@ -258,6 +261,20 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 			p = new Posto(caso, x, z, wx, wz, p.stop, p.corsia, 2, high, way, away, p.via, flat);
 		}
 		return reaches && !arriva(p) ? null : p;
+	}
+
+	/** Whether the ground is level under the well, the mud or the net: from its point they go to the right and towards the street, three by three the mud. */
+	private static boolean piatto(CityRepository.Loaded data, Posto p) {
+		int wide = p.caso == Caso.CAVALLO ? 3 : 2, deep = p.caso == Caso.RICCIO ? 1 : wide, y = CityTerrain.standY(p.x, p.z);
+		for (int i = 0; i < wide; i++) {
+			for (int j = 0; j < deep; j++) {
+				int cx = p.x + i * p.px() + j * p.wx, cz = p.z + i * p.pz() + j * p.wz;
+				if (CityTerrain.standY(cx, cz) != y || !libero(data, cx, cz)) {
+					return false;
+				}
+			}
+		}
+		return true;
 	}
 
 	/** Whether the ladder or the crane of the first truck gets up there from where it stops. */
