@@ -7,6 +7,7 @@ import it.trapanimafia.economy.EconomyService;
 import it.trapanimafia.economy.Money;
 import it.trapanimafia.phone.PhoneService;
 import it.trapanimafia.provincia.fuoco.Bosco;
+import it.trapanimafia.provincia.pompieri.Pompieri;
 import it.trapanimafia.realestate.Pagine;
 import it.trapanimafia.realestate.PropertyRegistry.Ownership;
 import it.trapanimafia.realestate.RealEstateService;
@@ -129,7 +130,9 @@ public final class Prevenzione {
 			if (here) {
 				double hour = CityCalendar.hour(city.getOverworldClockTime());
 				if (aperto(CityCalendar.day(city.getOverworldClockTime()), hour)) {
-					Pagine.mostra(p, "vvf_ufficio:milo");
+					if (!Pompieri.pratica(p)) { // an inspector has first the paper of the day
+						Pagine.mostra(p, "vvf_ufficio:milo");
+					}
 				} else {
 					p.sendOverlayMessage(Component.translatable(K + "ufficio.chiuso"));
 				}

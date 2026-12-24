@@ -44,6 +44,8 @@
 - **La scheda del 112**: dove, che cosa, quali mezzi e da quale caserma. Chi risponde bene all'operatore fa arrivare prima la squadra.
 - **Si dà una mano**: reggere la scala, stendere la manichetta, tenere aperta la gabbietta. Con il gatto non si corre.
 - **Vigile volontario**: quattro lezioni alla bacheca, poi il turno. Suona il gong, si guida l'autopompa con la sirena fino alla chiamata, si lavora con la squadra e si torna in caserma. Dopo dodici interventi si è capo squadra.
+- **Vigile di mestiere**: esce il bando, si studia, si sale di corsa sulla torre, si parla con chi comanda. Poi la graduatoria: dentro, o in attesa che qualcuno rinunci. Dopo il corso e il giuramento, i turni della propria squadra, anche di notte, e cinque gradi da salire. I capi scrivono i rapporti, gli ispettori firmano le pratiche.
+- **Il percorso della torre**: sacchi, muro, trave, manichino in spalla, sedici blocchi di scala e una campana in cima. Il cronometro non fa sconti.
 - **Il grande incendio**: una volta all'estate brucia uno dei boschi veri della provincia. Al posto di comando si sceglie: con la squadra, di vedetta, o casa per casa a convincere chi non vuole lasciare le galline. Chi ha il corso decide dove volano elicottero e aereo.
 - **Il giorno dopo**: il bosco nero, i cartellini numerati di chi indaga, il cartello con quello che la legge vieta per quindici anni. E dodici paletti col nastro: si ripianta, e gli alberi restano.
 - **L'incendio in appartamento**: il fumo esce dalla finestra, l'autoscala sale. Chi ha fatto il corso indossa la maschera e entra davvero, in una casa vera della città: non si vede a un metro, l'aria finisce, qualcuno tossisce in fondo al corridoio. La termocamera lo trova, e lui ti segue con la mano sulla spalla.

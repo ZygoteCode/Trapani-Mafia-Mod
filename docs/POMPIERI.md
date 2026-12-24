@@ -110,6 +110,37 @@ Alla bacheca di una caserma che esce per i paesi: quattro lezioni, una al giorno
 
 Dopo dodici interventi si diventa capo squadra volontario. Paga, lezioni, orari e gradi stanno in `data/trapani_mafia/pompieri/volontari.json` con `verificato: false`: **il corso vero dura molto di più e la paga vera è a ore**. Chi esce dal gioco durante il turno perde il turno, non il grado.
 
+## Vigile di mestiere (`Carriera`, `Concorso`, `Carriere`, `PaginaCarriera`)
+Pulsante «Vigile di mestiere» alla bacheca di ogni sede. I numeri stanno in `data/trapani_mafia/pompieri/carriera.json` con `verificato: false`.
+
+1. **Il bando** esce due volte per ciclo (giorni 5 e 19) e resta aperto cinque giorni. Serve la fedina penale pulita.
+2. **La prova scritta** in aula magna, dalle 9 alle 13: dieci domande su ventidue, sette giuste. In sala ci sono altri otto candidati.
+3. **Il percorso** della torre entro 60 secondi, quante volte si vuole.
+4. **Il colloquio** con chi comanda, nel suo ufficio: tre domande, nessuna risposta sbagliata ma alcune valgono di più.
+5. **La graduatoria** esce il giorno dopo: 58 concorrenti inventati, sei posti. Chi è idoneo aspetta che scorra, otto nomi a settimana. Chi è già volontario ha qualche punto in più.
+6. **Il corso**: quattro giornate. Lezione in aula, tre fuochi da spegnere nel piazzale (olio, quadro elettrico, legna: ognuno con la cosa giusta), il percorso, il giuramento. Il testo del giuramento è inventato.
+7. **Il servizio**: una delle quattro squadre, A-D, con il turno di giorno, la notte dopo e due giorni di riposo. Tre chiamate per turno, la paga alla fine. Il turno di notte passa la mezzanotte.
+
+Chi lascia passare più di sei giorni senza presentarsi perde il posto e aspetta il bando dopo.
+
+| Grado | Turni | Interventi | Rapporti | Altro | Paga per turno |
+|---|---|---|---|---|---|
+| vigile | - | - | - | il corso | 100 € |
+| vigile esperto | 4 | 10 | - | - | 106 € |
+| capo squadra | 8 | 22 | - | percorso entro 45 s, esame | 133 € |
+| capo reparto | 14 | 38 | 10 | percorso entro 45 s, esame | 145 € |
+| ispettore | 20 | 52 | 20 | esame | 156 € |
+
+**Quello che è vero e quello che no.** Il concorso vero ha quiz, prove motorie e titoli, chiede il diploma e ha un'età massima (nel bando del 2026 ventisei anni, trentasette per i volontari, secondo la stampa di settore); i turni 12/24 e 12/48 e le fasce 8-20 e 20-8 sono quelli veri. Il colloquio con il comandante, i tempi e le soglie sono del gioco. I gradi veri sono di più (vigile esperto e coordinatore, capo squadra esperto e così via) e i passaggi durano anni.
+
+- **Da capo squadra in su** dopo ogni intervento si compila il rapporto (`Rapporto`): che cosa è stato, a chi va la copia, che cosa si raccomanda. Conta per il grado solo se è tutto giusto.
+- **L'ispettore** trova ogni giorno una pratica sulla scrivania della prevenzione (`Istruttoria`): metri, persone, uscite, estintori, due foto. Segna che cosa non va e firma. Le regole sono del gioco e la pagina lo dice.
+
+Provato: chi sa il 95% delle risposte e corre in 30 secondi vince quasi sempre; con l'80% e 42 secondi vince una volta su cinque e nelle altre aspetta in media una settimana e mezza; dal giuramento all'ispettore servono circa 37 giorni di gioco senza saltare un turno.
+
+## Il percorso della torre (`Percorso`, `CampoProve`)
+Nel cortile interno di Milo, dalle 8 alle 19, da chi tiene il cronometro: due sacchi di sabbia fino al segno, il muro da scavalcare, la trave senza toccare terra, il manichino in spalla fin dentro la torre, sedici blocchi di scala e la campana. Il tempo parte al fischio. Chi salta qualcosa viene richiamato e torna indietro; volare ferma il cronometro. I tempi migliori vanno alla bacheca insieme a quelli di tre colleghi inventati. Una corsa perfetta calcolata sul terreno vero dura 20 secondi. Pezzi in `tools/gen_esercitazioni.py`; anteprima con `TRAPANI_PAESE="vvf/percorso"`.
+
 ## La prevenzione (`provincia/prevenzione`)
 Costi, multe e scadenze stanno in `data/trapani_mafia/pompieri/prevenzione.json` con `verificato: false`: **sono numeri di gioco**, quelli veri dipendono dall'attività e dal Comune.
 

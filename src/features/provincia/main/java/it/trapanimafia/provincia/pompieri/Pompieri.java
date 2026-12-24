@@ -170,6 +170,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 		Dispersi.register();
 		InMare.register();
 		PistaBirgi.register();
+		Carriere.register();
 		DialogueOptions.register(new Pompieri());
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
@@ -185,6 +186,9 @@ public final class Pompieri implements DialogueOptions.Provider {
 			Rimessa.clear();
 			InMare.clear();
 			PistaBirgi.clear();
+			CampoProve.clear();
+			Carriere.clear();
+			VitaCaserma.clear();
 			SalaOperativa.clear();
 			giorno = Long.MIN_VALUE;
 			cercando = 0;
@@ -234,6 +238,10 @@ public final class Pompieri implements DialogueOptions.Provider {
 				Sedi.Sede s = Sedi.di(about);
 				if (action.equals("ospiti")) {
 					Pagine.apri(p, "vvf_ospiti:" + about);
+					return;
+				}
+				if (action.equals("carriera")) {
+					Pagine.apri(p, "vvf_carriera:bacheca");
 					return;
 				}
 				if (s != null && p.level() instanceof ServerLevel city && city.dimension() == TrapaniWorld.LEVEL && Math.hypot(p.getX() - s.bx(), p.getZ() - s.bz()) < 12) {
@@ -287,6 +295,11 @@ public final class Pompieri implements DialogueOptions.Provider {
 		return v != null && v.abilitato();
 	}
 
+	/** The desk of the prevention, for an inspector: the paper of the day. @return whether there is one for them */
+	public static boolean pratica(ServerPlayer p) {
+		return Carriere.scrivania(p);
+	}
+
 	/** The trucks of a station that are out now. */
 	private static List<VehicleType> inStrada(Sedi.Sede s) {
 		return ATTIVE.stream().filter(c -> c.sede == s && c.stato != Stato.VISTO).flatMap(c -> c.posto.caso().mezzi.stream()).toList();
@@ -298,7 +311,9 @@ public final class Pompieri implements DialogueOptions.Provider {
 		long now = city.getGameTime();
 		if (now % 20 == 12) {
 			TurnoVolontario.tick(city);
+			Carriere.tick(city);
 		}
+		CampoProve.tick(city, now);
 		Rimessa.tick(city, now);
 		InMare.porto(city, now);
 		PistaBirgi.tick(city, now);

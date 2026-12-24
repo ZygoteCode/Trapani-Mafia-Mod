@@ -184,10 +184,48 @@ def bell():
     p.write()
 
 
+def fires():
+    """What burns in the yard for who learns to put it out: a pan of oil on its stove, a box with the current on, a pile of pallets. The flames are of the game."""
+    p = Piece("padella_prova", E)
+    for k, (x, z) in enumerate(((2, 2), (12.6, 2), (2, 12.6), (12.6, 12.6))):
+        p.box("gamba_%d" % k, (x, 0, z), (x + 1.4, 8.4, z + 1.4), DARK, SIDES)
+    p.box("piano", (1.2, 8.4, 1.2), (14.8, 9.6, 14.8), STEEL, ALL)
+    p.box("traversa", (2.6, 3, 2.4), (13.4, 3.8, 3.2), DARK, ALL)
+    p.box("bombola", (5, 0, 7), (10, 6.4, 12), RED, ALL)
+    p.box("bombola_collo", (6.6, 6.4, 8.6), (8.4, 7.6, 10.4), STEEL, SIDES)
+    tondo(p, "fornello", 8, 8, 3.4, 9.6, 10.6, DARK, (E, 48, 0))
+    tondo(p, "padella", 8, 8, 5.2, 10.6, 12.4, STEEL, (E, 32, 0))
+    p.box("olio", (4.4, 12.2, 4.4), (11.6, 12.42, 11.6), SOOT, "up")
+    p.box("manico", (7.2, 11.4, -3.6), (8.8, 12.4, 3), DARK, ALL)
+    p.write()
+    p = Piece("quadro_prova", E)
+    p.box("base", (2, 0, 5), (14, 1.4, 13), DARK, ALL)
+    for k, x in enumerate((3.4, 11.4)):
+        p.box("palo_%d" % k, (x, 1.4, 9), (x + 1.2, 12, 10.2), STEEL, SIDES)
+    p.box("cassa", (2, 9, 7), (14, 27, 12), STEEL, ALL)
+    p.box("fondo", (2.8, 9.8, 6.9), (13.2, 26.2, 7), DARK, "north")
+    for row in range(3):
+        for col in range(4):
+            x, y = 3.8 + 2.3 * col, 21.6 - 5 * row
+            p.box("interruttore_%d%d" % (row, col), (x, y, 6.2), (x + 1.5, y + 3, 7), WHITE if (row + col) % 3 else RED, "north up down west east")
+    p.box("sportello", (13.6, 9, 0.4), (14.4, 27, 7), YELLOW, ALL, turn=("y", -22.5, (14, 18, 7)))
+    p.box("cavi", (6, 1.4, 9.2), (10, 9, 10), RUBBER, SIDES)
+    p.write()
+    p = Piece("catasta_prova", E)
+    p.box("vasca", (0.6, 0, 0.6), (15.4, 1.6, 15.4), DARK, ALL)
+    for layer in range(5):
+        y = 1.6 + 2.2 * layer
+        for k in range(4):
+            a = 1.6 + 3.7 * k
+            lo, hi = ((a, y, 1.4), (a + 1.9, y + 2.2, 14.6)) if layer % 2 else ((1.4, y, a), (14.6, y + 2.2, a + 1.9))
+            p.box("legno_%d%d" % (layer, k), lo, hi, WOOD if (layer + k) % 3 else SOOT, ALL)
+    p.write()
+
+
 if __name__ == "__main__":
     draft.OUT = os.path.join(PACK, "models", "block", E)
     shutil.rmtree(draft.OUT, ignore_errors=True)
     textures()
-    for what in (plane, hurdle, beam, dummy, bell):
+    for what in (plane, hurdle, beam, dummy, bell, fires):
         what()
     print("drafts in", draft.OUT, len(os.listdir(draft.OUT)))

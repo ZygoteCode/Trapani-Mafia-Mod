@@ -646,9 +646,11 @@ La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala ope
 **Territorio, prevenzione e persone**
 ✅ La prevenzione: l'ordinanza per i terreni, il divieto di fuochi con i cartelli ai boschi, l'ufficio al comando di Milo, il mezzo di guardia alle feste con il giro degli estintori, il rapporto e l'assicurazione [VF-34, VF-35, VF-36, VF-37, VF-46, VF-47] (24 dicembre 2026; la ricostruzione di un capannone resta fuori).
 ⏳ Tempi di arrivo nei comuni, richiesta di una caserma [VF-32, VF-33].
-✅ Il giocatore volontario: quattro lezioni alla bacheca, il turno, l'autopompa da guidare con la sirena, tre chiamate, la paga, capo squadra dopo dodici interventi [VF-38] (prima parte: il concorso da vigile di carriera resta da fare).
+✅ Il giocatore volontario: quattro lezioni alla bacheca, il turno, l'autopompa da guidare con la sirena, tre chiamate, la paga, capo squadra dopo dodici interventi [VF-38].
 ✅ La vita in caserma ora per ora e la sala operativa giocabile: un turno di sei minuti, la mappa della provincia, le sedi con i mezzi che restano [VF-39, VF-40].
-⏳ Carriera con il concorso, manutenzione, esercitazioni [VF-38, VF-41, VF-42].
+✅ Il vigile di mestiere: il bando, la prova scritta in aula magna, il colloquio, la graduatoria che scorre, il corso con i tre fuochi e il giuramento, le quattro squadre con i turni di giorno e di notte, cinque gradi con gli esami, i rapporti e le pratiche dell'ispettore [VF-38, VF-46] (24 dicembre 2026).
+✅ Il percorso della torre a tempo, nel cortile interno di Milo [VF-42] (24 dicembre 2026; il salvataggio con la corda resta fuori).
+⏳ Manutenzione [VF-41].
 ⏳ Santa Barbara, porte aperte, ringraziamenti, droni, ruoli per più giocatori, accessibilità [VF-43, VF-44, VF-45, VF-48, VF-49, VF-50].
 ✅ La città fa largo alla sirena: chi può accosta, poi si riparte uno alla volta [NC2-17].
 ⏳ La coda delle chiamate, uguale per meccanico, carro attrezzi, taxi e soccorsi [NC2-20].

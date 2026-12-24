@@ -10,7 +10,10 @@ import it.trapanimafia.residents.model.Gesto;
 import net.minecraft.server.level.ServerLevel;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 
 /**
  * Who is at the station, and what they do there (phase 26 [VF-39, VF-41, VF-42]): the change of the shifts in the yard at eight and at twenty, the trucks looked over, lunch, the gymnasium, the workshop; two are always in the operations room.
@@ -26,7 +29,29 @@ final class VitaCaserma {
 		NOTTE, CAFFE, CAMBIO, CONTROLLI, ADDESTRAMENTO, PRANZO, OFFICINA, PALESTRA, SERA, CENA
 	}
 
+	/** Who holds one of the places where somebody is spoken to about the career, by the citizen. */
+	private static final Map<UUID, PaginaCarriera.Davanti> RUOLI = new HashMap<>();
+
 	private VitaCaserma() {
+	}
+
+	static void clear() {
+		RUOLI.clear();
+	}
+
+	/** Whether a citizen examines, holds the watch or commands now; null for anybody else. */
+	static PaginaCarriera.Davanti ruolo(UUID who) {
+		return RUOLI.get(who);
+	}
+
+	/** Where one of them is: {x, z}. */
+	static int[] dove(PaginaCarriera.Davanti who) {
+		return switch (who) {
+			case BACHECA -> new int[] {Sedi.di("comando").bx(), Sedi.di("comando").bz()};
+			case ESAMINATORE -> new int[] {5722, 797};
+			case ISTRUTTORE -> Percorso.ISTRUTTORE;
+			case COMANDANTE -> new int[] {5661, 822};
+		};
 	}
 
 	static Ora ora(double hour) {
@@ -45,6 +70,16 @@ final class VitaCaserma {
 			out.add(new Chi("ingresso", 5698, 811, 5698, 808, Gesto.SCRIVE, false));
 			if (hour >= 8 && hour < 13.5) { // the desk of the prevention
 				out.add(new Chi("prevenzione", 5670, 822, 5670, 820, Gesto.TIMBRA, false));
+			}
+		}
+		for (PaginaCarriera.Davanti who : PaginaCarriera.Davanti.values()) { // who examines, who holds the watch, who commands
+			if (who != PaginaCarriera.Davanti.BACHECA && PaginaCarriera.riceve(who, hour)) {
+				int[] at = dove(who);
+				out.add(switch (who) {
+					case ESAMINATORE -> new Chi(who.name(), at[0], at[1], 5728, 797, Gesto.LEGGE, false);
+					case ISTRUTTORE -> new Chi(who.name(), at[0], at[1], Percorso.VIA[0], 858, Gesto.SCRIVE, true);
+					default -> new Chi(who.name(), at[0], at[1], 5661, 819, Gesto.SCRIVE, false);
+				});
 			}
 		}
 		switch (now) {
@@ -67,9 +102,10 @@ final class VitaCaserma {
 				out.add(new Chi("mezzi/3", 5702, 846, 5706, 846, Gesto.ASCIUGA, false));
 			}
 			case ADDESTRAMENTO -> {
-				out.add(new Chi("torre/0", 5692, 844, 5692, 839, Gesto.REGGE, true));
-				out.add(new Chi("torre/1", 5690, 845, 5692, 839, Gesto.TIRA_CORDA, true));
-				out.add(new Chi("torre/2", 5692, 848, 5692, 839, Gesto.INDICA, true));
+				// by the sides of the course: nobody stands in the way of who runs it
+				out.add(new Chi("torre/0", 5694, 850, 5692, 850, Gesto.REGGE, true));
+				out.add(new Chi("torre/1", 5690, 862, 5692, 862, Gesto.IN_SPALLA, true));
+				out.add(new Chi("torre/2", 5694, 843, 5692, 839, Gesto.INDICA, true));
 			}
 			case PRANZO, CENA -> {
 				for (int k = 0; k < 6; k++) {
@@ -119,10 +155,28 @@ final class VitaCaserma {
 		return out;
 	}
 
+	/** The class in the hall, for a written test: eight more who bite their pens. */
+	static List<Chi> aula() {
+		List<Chi> out = new ArrayList<>();
+		for (int k = 0; k < 8; k++) {
+			out.add(new Chi("aula/" + k, 5724 + 2 * (k * 5 % 6), k % 2 == 0 ? 791 + k / 2 : 799 + k / 2, 5720, 797, Gesto.GINOCCHIA, false));
+		}
+		return out;
+	}
+
 	/** Every two seconds. */
 	static void tick(ServerLevel city) {
 		long day = CityCalendar.day(city.getOverworldClockTime());
 		double hour = CityCalendar.hour(city.getOverworldClockTime());
+		if (PaginaCarriera.riceve(PaginaCarriera.Davanti.ESAMINATORE, hour) && city.players().stream().anyMatch(p -> Math.hypot(p.getX() - 5722, p.getZ() - 797) < 60 && PaginaCarriera.chi(Carriere.di(p), day) == PaginaCarriera.Davanti.ESAMINATORE)) {
+			for (Chi c : aula()) {
+				CittadinoEntity e = InServizio.tiene(city, "caserma/comando/" + c.posto(), c.x(), c.z(), null, null);
+				if (e != null) {
+					CitizenAccessories.part(e, null, null, null, null, c.gesto());
+					e.getLookControl().setLookAt(c.gx() + 0.5, e.getEyeY() - 0.8, c.gz() + 0.5);
+				}
+			}
+		}
 		for (Sedi.Sede s : Sedi.all()) {
 			if (city.players().stream().noneMatch(p -> Math.hypot(p.getX() - s.bx(), p.getZ() - s.bz()) < 130)) {
 				continue;
@@ -130,6 +184,12 @@ final class VitaCaserma {
 			for (Chi c : s.id().equals("comando") ? comando(hour) : altre(s, day, hour)) {
 				CittadinoEntity e = InServizio.tiene(city, "caserma/" + s.id() + "/" + c.posto(), c.x(), c.z(), null, null);
 				if (e != null) {
+					for (PaginaCarriera.Davanti who : PaginaCarriera.Davanti.values()) {
+						if (c.posto().equals(who.name())) {
+							RUOLI.values().remove(who);
+							RUOLI.put(e.residentId(), who);
+						}
+					}
 					CitizenAccessories.part(e, Abito.POMPIERE, c.elmo() ? Accessorio.ELMO_POMPIERE : null, null, null, c.gesto());
 					e.getLookControl().setLookAt(c.gx() + 0.5, e.getEyeY() - 0.4, c.gz() + 0.5);
 				}

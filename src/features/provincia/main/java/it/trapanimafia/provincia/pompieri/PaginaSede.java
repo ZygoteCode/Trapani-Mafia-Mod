@@ -85,6 +85,7 @@ public final class PaginaSede {
 			volontari(w, who, day);
 		}
 		w.riga();
+		w.tasto(Component.translatable(PaginaCarriera.K + "tasto.bacheca"), "vvf:carriera");
 		w.tasto(Component.translatable(Pompieri.K + "ospiti.tasto"), "vvf:ospiti");
 		w.riga();
 		w.testo(t("zona"));
