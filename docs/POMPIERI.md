@@ -32,6 +32,18 @@ Nessuno muore, nessun blocco viene distrutto, gli animali non muoiono, e niente 
 ## Le caserme
 `data/trapani_mafia/pompieri/sedi.json`, scritto da `PompieriTest.theStations` con `TRAPANI_SEDI=1`. Cinque sono nella mappa: comando di contrada Milo, nucleo nautico del porto, aeroporto di Birgi, Marsala, Castelvetrano. **Alcamo, Mazara, Pantelleria e i volontari di Salemi esistono ma la mappa non li segna: stanno in un piazzale libero del comune, il posto vero è da verificare.** Porto e Birgi non coprono i paesi. Davanti a ciascuna: un'autopompa che aspetta e la bacheca con turno, uscite di oggi e di ieri, chi ha dato una mano, tempi per ogni comune.
 
+### Il comando di contrada Milo (`world/gen/monument/CasermaMilo`)
+Costruito sulla pianta vera dell'edificio, più la torre di addestramento, su un piazzale spianato (`world/Spianate`, quota 99). Dentro: rimessa con otto porte, sala operativa con la vetrata sui mezzi, atrio, prevenzione incendi, ufficio del comandante, mensa e cucina, spogliatoi, palestra, magazzino, autorespiratori, officina; al primo piano camerate, sala ricreativa e il palo per scendere. In cortile la stele per i caduti, con la lampada sempre accesa. **La forma è vera, la disposizione delle stanze è inventata**: nessuna fonte la descrive. I 15 pezzi d'arredo sono in `tools/gen_caserma.py`.
+
+- **I mezzi escono davvero** (`Rimessa`): se una squadra è fuori per una delle chiamate del giorno, il suo posto in rimessa è vuoto; se qualcuno è nel cortile quando suona il gong, li vede partire. Se il mezzo giusto manca va il sostituto (`Flotta.vale`): autopompa al posto del furgone o del carro soccorso; per la scala e la gru non c'è sostituto.
+- **La giornata** (`VitaCaserma`): cambio turno in cortile alle 8 e alle 20, controlli ai mezzi, addestramento alla torre, pranzo, officina, palestra; due sempre in sala operativa, uno di guardia la notte. Nelle altre sedi uno davanti alla bacheca, due al cambio.
+- **Si toccano**: il gong (una volta al minuto), la vetrina con l'elmo antico, la stele.
+
+### La sala operativa si gioca (`Centrale`, `SalaOperativa`, `client/SalaScreen`)
+Un clic sulla consolle o sulla mappa, dopo il corso da volontario, una volta al giorno. Un turno va dalle 8 alle 20 a due minuti al secondo: sei minuti veri, da 15 a 19 chiamate in tutta la terraferma. Si sceglie la chiamata, poi la sede: accanto a ognuna i minuti di strada, in verde se parte il mezzo giusto, in giallo il sostituto. Chi è fuori non c'è, e ogni tanto un mezzo è in officina. Punti: 100 se parte subito la sede migliore, tre in meno per ogni minuto in più; dopo 45 minuti ci va un altro comando.
+
+Il client gioca, il server rigioca tutto dalle scelte (`Centrale.rigioca`) e solo allora paga: una media falsa non passa. Provato su 40 turni: chi risponde subito fa in media 99, chi aspetta un quarto d'ora 62, chi non fa niente 0. **I minuti di strada sono un parametro di gioco** (2 più 1,25 per chilometro), non tempi reali di soccorso.
+
 **I mezzi di ogni sede** stanno in `data/trapani_mafia/pompieri/flotta.json`, con targhe inventate: la bacheca li elenca e dice quali sono in strada. Quali e quanti ne abbia davvero ogni sede non è stato trovato (`verificato: false`).
 
 Turni: dodici ore di giorno, la notte del giorno dopo, poi riposo; quattro squadre, A-D.
@@ -60,4 +72,4 @@ Quello che si muove (`vehicles/Opera`, `vehicles/client/Attrezzi`):
 Altri modelli: gatto `tools/gen_gatto.py`; attrezzi in strada `tools/gen_pompieri.py` (28 pezzi); divisa `gen_aspetti.py`; elmo `gen_accessori.py`; sirena, gong, miagolii, cesoia e braccio idraulico `gen_suoni.py`.
 
 ## Provarla
-`/trapani pompieri <caso>` (operatori) la fa succedere vicino. Anteprima fuori dal gioco: `TRAPANI_PAESE="vvf/<caso>/<x>/<z>/<seme>[/<passo>]"` con `CityPreviewTest`, che scrive anche dove si fermano i mezzi e gli angoli del braccio. Bacheca di una sede: `vvf/sede/<id>`. **Non è mai stata vista nel gioco**: da controllare per primi la corsa dei mezzi nel traffico e la loro fila, i vigili che raggiungono il loro posto, la scala che sale, la guida e l'altezza del sedile.
+`/trapani pompieri <caso>` (operatori) la fa succedere vicino. Anteprima fuori dal gioco: `TRAPANI_PAESE="vvf/<caso>/<x>/<z>/<seme>[/<passo>]"` con `CityPreviewTest`, che scrive anche dove si fermano i mezzi e gli angoli del braccio. Bacheca di una sede: `vvf/sede/<id>`. Il comando: `TRAPANI_ANTEPRIMA="caserma:5636,772,5764,900"`. La sala operativa: `SalaScreenTest`, poi `tools/preview_sala.py`, che disegna quello che disegna il gioco. **Non è mai stata vista nel gioco**: da controllare per primi la corsa dei mezzi nel traffico e la loro fila, i vigili che raggiungono il loro posto, la scala che sale, la guida e l'altezza del sedile.

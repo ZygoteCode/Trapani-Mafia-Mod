@@ -114,13 +114,75 @@ class PompieriTest {
 			CityRepository.Loaded data = CityRepository.over(s.x() - 90, s.z() - 90, s.x() + 90, s.z() + 90);
 			assertTrue(!s.mappa() || poi(data, s.x(), s.z()) != null, s.id());
 			assertTrue(Math.hypot(s.mx() - s.x(), s.mz() - s.z()) < 80 && Math.hypot(s.bx() - s.x(), s.bz() - s.z()) < 95, s.id());
-			assertFalse(CityTerrain.built(data.data(), data.index(), (int) s.mx(), (int) s.mz()));
+			assertEquals(s.id().equals("comando"), CityTerrain.built(data.data(), data.index(), (int) s.mx(), (int) s.mz()), "at Milo there is a garage");
 			assertEquals(s.comune(), Comuni.at(s.x(), s.z()).id());
 			assertTrue(Math.hypot(s.bx() - s.mx(), s.bz() - s.mz()) > 3.4);
 			towns += Sedi.zona(s).size();
 			assertTrue(s.territorio() || Sedi.zona(s).isEmpty(), s.id());
 		}
 		assertEquals(Comuni.all().size(), towns, "every town has one station that goes there");
+	}
+
+	/** The trucks go out with the calls and come back; at Milo each has its bay, and its way through the gate. */
+	@Test
+	void theGarageEmptiesAndFills() {
+		for (Sedi.Sede s : Sedi.all()) {
+			int out = 0;
+			for (long day = 10; day < 40; day++) {
+				List<Rimessa.Presenza> in = Rimessa.presenze(s, day);
+				for (Rimessa.Presenza p : in) {
+					assertTrue(p.dalle() < p.alle() && p.dalle() >= 0 && p.alle() <= 24, s.id() + " " + p);
+				}
+				for (double h = 0.05; h < 24; h += 0.7) { // never two trucks in one bay
+					Set<String> bays = new HashSet<>();
+					for (Rimessa.Presenza p : in) {
+						assertTrue(h < p.dalle() || h >= p.alle() || bays.add(p.x() + "," + p.z()), s.id());
+					}
+				}
+				List<Rimessa.Assenza> away = Rimessa.assenze(s, day);
+				out += away.size();
+				assertTrue(s.territorio() || away.isEmpty());
+			}
+			System.out.println("  uscite dalla rimessa di " + s.id() + " in 30 giorni: " + out);
+		}
+		Sedi.Sede milo = Sedi.di("comando");
+		CityRepository.Loaded data = CityRepository.over(milo.x() - 260, milo.z() - 260, milo.x() + 260, milo.z() + 260);
+		List<Flotta.Sosta> bays = new ArrayList<>(Flotta.fuori(milo));
+		bays.add(new Flotta.Sosta(VehicleType.AUTOPOMPA, milo.mx(), milo.mz(), milo.yaw()));
+		for (Flotta.Sosta b : bays) {
+			List<double[]> way = Rimessa.via(data, milo, b);
+			assertTrue(way.size() > 4 && RouteFinder.length(way) > 150, b + " " + way.size());
+			assertEquals(b.x(), way.getFirst()[0]);
+			for (Flotta.Sosta o : bays) {
+				assertTrue(o == b || Math.abs(o.z() - b.z()) >= 5, "room to walk between one and the other");
+			}
+		}
+	}
+
+	/** Who is at the headquarters stands on its floor, not in a wall nor on a table; and there is always somebody to answer. */
+	@Test
+	void lifeAtTheStation() {
+		CityRepository.Loaded data = CityRepository.over(5640, 780, 5760, 890);
+		it.trapanimafia.world.gen.monument.Monument house = it.trapanimafia.world.gen.monument.Monument.all(data.data()).stream().filter(m -> m.name().equals("caserma_milo")).findFirst().orElseThrow();
+		it.trapanimafia.world.gen.monument.Column c = new it.trapanimafia.world.gen.monument.Column();
+		for (double h = 0; h < 24; h += 0.25) {
+			Set<String> places = new HashSet<>(), columns = new HashSet<>();
+			List<VitaCaserma.Chi> all = VitaCaserma.comando(h);
+			assertTrue(all.stream().filter(o -> o.posto().startsWith("sala/")).count() == 2);
+			for (VitaCaserma.Chi o : all) {
+				assertTrue(places.add(o.posto()) && columns.add(o.x() + "," + o.z()), h + " " + o);
+				house.plan(o.x(), o.z(), c);
+				String feet = c.get(1);
+				assertTrue(feet == null || feet.equals(it.trapanimafia.world.gen.monument.Column.AIR) || feet.contains("sedia"), h + " " + o + ": " + feet);
+				assertFalse(c.solid(2), h + " " + o + ": " + c.get(2));
+			}
+		}
+		for (Sedi.Sede s : Sedi.all()) {
+			for (VitaCaserma.Chi o : VitaCaserma.altre(s, 8)) {
+				CityRepository.Loaded there = CityRepository.over(o.x() - 20, o.z() - 20, o.x() + 20, o.z() + 20);
+				assertTrue(s.id().equals("comando") || Posto.libero(there, o.x(), o.z()), s.id() + " " + o);
+			}
+		}
 	}
 
 	@Test

@@ -1,0 +1,89 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/caserma/consolle_operativa.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/caserma",
+    "particle": "trapani_mafia:block/arredi/caserma"
+  },
+  "elements": [
+    {
+      "name": "schermo_0",
+      "from": [
+        2.4,
+        -1.8,
+        9.0
+      ],
+      "to": [
+        15.2,
+        7.4,
+        10.0
+      ],
+      "rotation": {
+        "angle": 14,
+        "axis": "y",
+        "origin": [
+          8.8,
+          -2.0,
+          9.5
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            5.3333,
+            2.6667,
+            7.3333
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            5.3333,
+            0,
+            8,
+            2.6667
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            5.3333,
+            0,
+            8,
+            2.6667
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            5.3333,
+            0,
+            8,
+            2.6667
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            5.3333,
+            0,
+            8,
+            2.6667
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            5.3333,
+            0,
+            8,
+            2.6667
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

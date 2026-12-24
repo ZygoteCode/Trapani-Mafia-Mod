@@ -1,0 +1,358 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/caserma/stele_caduti.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/stele_caduti",
+    "1": "trapani_mafia:block/arredi/caserma",
+    "particle": "trapani_mafia:block/arredi/stele_caduti"
+  },
+  "elements": [
+    {
+      "name": "gradino",
+      "from": [
+        -16.0,
+        0.0,
+        1.0
+      ],
+      "to": [
+        16.0,
+        3.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "base",
+      "from": [
+        -12.0,
+        3.0,
+        5.0
+      ],
+      "to": [
+        12.0,
+        7.0,
+        15.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "lampada_base",
+      "from": [
+        5.0,
+        7.0,
+        5.4
+      ],
+      "to": [
+        8.0,
+        7.8,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.3333,
+            0,
+            8,
+            2.6667
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            5.3333,
+            0,
+            8,
+            2.6667
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            5.3333,
+            0,
+            8,
+            2.6667
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            5.3333,
+            0,
+            8,
+            2.6667
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            5.3333,
+            0,
+            8,
+            2.6667
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            5.3333,
+            0,
+            8,
+            2.6667
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "lampada",
+      "from": [
+        5.4,
+        7.8,
+        5.6
+      ],
+      "to": [
+        7.6,
+        11.6,
+        7.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.3333,
+            0,
+            16,
+            2.6667
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            13.3333,
+            0,
+            16,
+            2.6667
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            13.3333,
+            0,
+            16,
+            2.6667
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            13.3333,
+            0,
+            16,
+            2.6667
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            13.3333,
+            0,
+            16,
+            2.6667
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            13.3333,
+            0,
+            16,
+            2.6667
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "lampada_tappo",
+      "from": [
+        5.0,
+        11.6,
+        5.4
+      ],
+      "to": [
+        8.0,
+        12.4,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.3333,
+            0,
+            8,
+            2.6667
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            5.3333,
+            0,
+            8,
+            2.6667
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            5.3333,
+            0,
+            8,
+            2.6667
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            5.3333,
+            0,
+            8,
+            2.6667
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            5.3333,
+            0,
+            8,
+            2.6667
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            5.3333,
+            0,
+            8,
+            2.6667
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

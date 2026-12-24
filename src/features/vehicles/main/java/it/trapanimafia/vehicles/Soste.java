@@ -105,6 +105,18 @@ public final class Soste {
 		return out;
 	}
 
+	/** Takes one that stands at a place, to drive it away: whoever takes it looks after it from now on. Null when it is not about. */
+	public static VehicleEntity prendi(VehicleType kind, double x, double z) {
+		for (Iterator<Map.Entry<Sosta, VehicleEntity>> it = STANDING.entrySet().iterator(); it.hasNext(); ) {
+			Map.Entry<Sosta, VehicleEntity> e = it.next();
+			if (e.getKey().kind == kind && Math.hypot(e.getKey().x - x, e.getKey().z - z) < 0.6 && !e.getValue().isRemoved()) {
+				it.remove();
+				return e.getValue();
+			}
+		}
+		return null;
+	}
+
 	/** Every two seconds. */
 	static void tick(ServerLevel city) {
 		long clock = city.getOverworldClockTime(), day = CityCalendar.day(clock);

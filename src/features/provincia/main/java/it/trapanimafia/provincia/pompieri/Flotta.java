@@ -79,6 +79,16 @@ public final class Flotta {
 		return outside.getOrDefault(s.id(), List.of());
 	}
 
+	/** What may go in the place of a truck, itself first: instead of the van, or of the truck of the rescues, a pumper with its crew; there is nothing like a ladder or a crane. */
+	public static List<VehicleType> vale(VehicleType kind) {
+		return switch (kind) {
+			case FURGONE_VVF -> List.of(kind, VehicleType.AUTOPOMPA, VehicleType.FUORISTRADA_VVF);
+			case CARRO_SOCCORSO -> List.of(kind, VehicleType.AUTOPOMPA);
+			case AUTOPOMPA -> List.of(kind, VehicleType.AUTOBOTTEPOMPA);
+			default -> List.of(kind);
+		};
+	}
+
 	/** Which livery a truck has: that of its station; the van says what it is for. */
 	public static int livrea(VehicleType kind, Sedi.Sede s, Caso what) {
 		if (kind == VehicleType.FURGONE_VVF) {

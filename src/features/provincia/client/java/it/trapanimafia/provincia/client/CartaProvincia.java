@@ -185,7 +185,7 @@ final class CartaProvincia {
 	}
 
 	/** Fills a ring row by row. */
-	private static void fill(int[] px, int[] ring, boolean far, int colour) {
+	static void fill(int[] px, int[] ring, boolean far, int colour) {
 		int n = ring.length / 2;
 		double[][] p = new double[n][];
 		double top = H, bottom = 0;
@@ -213,7 +213,7 @@ final class CartaProvincia {
 		}
 	}
 
-	private static void dot(int[] px, double[] p, double r, int colour) {
+	static void dot(int[] px, double[] p, double r, int colour) {
 		for (int y = (int) (p[1] - r - 1); y <= p[1] + r + 1; y++) {
 			for (int x = (int) (p[0] - r - 1); x <= p[0] + r + 1; x++) {
 				blend(px, x, y, colour, Math.clamp(r + 0.5 - Math.hypot(x + 0.5 - p[0], y + 0.5 - p[1]), 0, 1));
@@ -222,7 +222,7 @@ final class CartaProvincia {
 	}
 
 	/** A line with soft edges, {@code half} its half width. */
-	private static void line(int[] px, double[] a, double[] b, int colour, double half) {
+	static void line(int[] px, double[] a, double[] b, int colour, double half) {
 		double dx = b[0] - a[0], dy = b[1] - a[1], len = dx * dx + dy * dy;
 		int x0 = (int) Math.max(0, Math.min(a[0], b[0]) - half - 1), x1 = (int) Math.min(W - 1, Math.max(a[0], b[0]) + half + 1);
 		int y0 = (int) Math.max(0, Math.min(a[1], b[1]) - half - 1), y1 = (int) Math.min(H - 1, Math.max(a[1], b[1]) + half + 1);

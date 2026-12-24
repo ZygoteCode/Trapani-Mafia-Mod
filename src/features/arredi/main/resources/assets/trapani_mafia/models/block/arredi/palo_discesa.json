@@ -1,0 +1,161 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/caserma/palo_discesa.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/caserma",
+    "particle": "trapani_mafia:block/arredi/caserma"
+  },
+  "elements": [
+    {
+      "name": "palo_0",
+      "from": [
+        6.7,
+        0,
+        7.462
+      ],
+      "to": [
+        9.3,
+        16,
+        8.538
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            8,
+            0,
+            10.6667,
+            2.6667
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            10.6667,
+            2.6667
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "palo_1",
+      "from": [
+        7.462,
+        0,
+        6.7
+      ],
+      "to": [
+        8.538,
+        16,
+        9.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            10.6667,
+            2.6667
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            10.6667,
+            2.6667
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "palo_2",
+      "from": [
+        6.7,
+        0.01,
+        7.462
+      ],
+      "to": [
+        9.3,
+        15.99,
+        8.538
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8,
+          0,
+          8
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            8,
+            0,
+            10.6667,
+            2.6667
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            10.6667,
+            2.6667
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "palo_3",
+      "from": [
+        7.462,
+        0.01,
+        6.7
+      ],
+      "to": [
+        8.538,
+        15.99,
+        9.3
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8,
+          0,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            10.6667,
+            2.6667
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            10.6667,
+            2.6667
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

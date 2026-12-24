@@ -1,0 +1,467 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/caserma/stele_caduti.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/stele_caduti",
+    "2": "trapani_mafia:block/arredi/pompieri",
+    "particle": "trapani_mafia:block/arredi/stele_caduti"
+  },
+  "elements": [
+    {
+      "name": "stele_b",
+      "from": [
+        -9.0,
+        -6.0,
+        8.0
+      ],
+      "to": [
+        9.0,
+        9.0,
+        13.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "cimasa",
+      "from": [
+        -10.0,
+        9.0,
+        7.2
+      ],
+      "to": [
+        10.0,
+        11.0,
+        13.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "alloro_0",
+      "from": [
+        3.7,
+        -0.8,
+        7.1
+      ],
+      "to": [
+        7.1,
+        1.6,
+        8.0
+      ],
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 90,
+        "origin": [
+          5.4,
+          0.4,
+          7.5
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#2"
+        },
+        "east": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#2"
+        },
+        "south": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#2"
+        },
+        "west": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#2"
+        },
+        "up": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#2"
+        },
+        "down": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#2"
+        }
+      }
+    },
+    {
+      "name": "alloro_1",
+      "from": [
+        2.977,
+        1.9,
+        7.1
+      ],
+      "to": [
+        6.377,
+        4.3,
+        8.0
+      ],
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 120,
+        "origin": [
+          4.677,
+          3.1,
+          7.5
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#2"
+        },
+        "east": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#2"
+        },
+        "south": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#2"
+        },
+        "west": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#2"
+        },
+        "up": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#2"
+        },
+        "down": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#2"
+        }
+      }
+    },
+    {
+      "name": "alloro_2",
+      "from": [
+        1.0,
+        3.877,
+        7.1
+      ],
+      "to": [
+        4.4,
+        6.277,
+        8.0
+      ],
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 150,
+        "origin": [
+          2.7,
+          5.077,
+          7.5
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#2"
+        },
+        "east": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#2"
+        },
+        "south": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#2"
+        },
+        "west": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#2"
+        },
+        "up": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#2"
+        },
+        "down": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#2"
+        }
+      }
+    },
+    {
+      "name": "alloro_3",
+      "from": [
+        -1.7,
+        4.6,
+        7.1
+      ],
+      "to": [
+        1.7,
+        7.0,
+        8.0
+      ],
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 180,
+        "origin": [
+          0.0,
+          5.8,
+          7.5
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#2"
+        },
+        "east": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#2"
+        },
+        "south": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#2"
+        },
+        "west": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#2"
+        },
+        "up": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#2"
+        },
+        "down": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#2"
+        }
+      }
+    }
+  ]
+}

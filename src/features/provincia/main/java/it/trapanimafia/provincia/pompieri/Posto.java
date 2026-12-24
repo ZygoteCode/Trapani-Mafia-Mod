@@ -4,6 +4,7 @@ import it.trapanimafia.world.CityLocator.StreetHit;
 import it.trapanimafia.vehicles.Opera;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.CityTerrain;
+import it.trapanimafia.world.Spianate;
 import it.trapanimafia.world.RoadWalk;
 import it.trapanimafia.world.city.CityFeatures.Building;
 import it.trapanimafia.world.city.CityFeatures.Lot;
@@ -112,6 +113,9 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 		int r = (int) LONTANO;
 		for (int b : data.index().buildings((int) x - r, (int) z - r, (int) x + r, (int) z + r)) {
 			Building house = data.data().buildings().get(b);
+			if (house.osmRef() == Spianate.CASERMA_MILO) {
+				continue; // they are there already
+			}
 			for (int k = 0; k < house.lots().size(); k++) {
 				Lot lot = house.lots().get(k);
 				int high = house.lotHeight(k);

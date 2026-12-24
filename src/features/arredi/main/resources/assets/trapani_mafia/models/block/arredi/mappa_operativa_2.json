@@ -1,0 +1,82 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/caserma/mappa_operativa.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/mappa_operativa",
+    "1": "trapani_mafia:block/arredi/caserma",
+    "particle": "trapani_mafia:block/arredi/mappa_operativa"
+  },
+  "elements": [
+    {
+      "name": "mappa_20",
+      "from": [
+        0.0,
+        0.0,
+        15.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        15.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            10.6667,
+            8,
+            16
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            2.6667,
+            0,
+            5.3333,
+            2.6667
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            2.6667,
+            0,
+            5.3333,
+            2.6667
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            2.6667,
+            0,
+            5.3333,
+            2.6667
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            2.6667,
+            0,
+            5.3333,
+            2.6667
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            2.6667,
+            0,
+            5.3333,
+            2.6667
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

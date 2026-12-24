@@ -30,7 +30,7 @@ public record Volontario(int lezioni, long ultima, int interventi) {
 	public static final int RISPOSTE = 3;
 
 	/** What the volunteers get and what is asked of them: numbers of the game, in data/trapani_mafia/pompieri/volontari.json. */
-	public record Regole(int lezioni, long paga, int chiamate, int caposquadra, double dalle, double alle, boolean verificato) {
+	public record Regole(int lezioni, long paga, long sala, int chiamate, int caposquadra, double dalle, double alle, boolean verificato) {
 	}
 
 	private static Regole rules;
@@ -39,7 +39,7 @@ public record Volontario(int lezioni, long ultima, int interventi) {
 		if (rules == null) {
 			try (InputStream in = Volontario.class.getResourceAsStream("/data/trapani_mafia/pompieri/volontari.json")) {
 				JsonObject o = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
-				rules = new Regole(o.get("lezioni").getAsInt(), o.get("paga_intervento").getAsLong(), o.get("chiamate_per_turno").getAsInt(), o.get("interventi_caposquadra").getAsInt(), o.get("turno_dalle").getAsDouble(),
+				rules = new Regole(o.get("lezioni").getAsInt(), o.get("paga_intervento").getAsLong(), o.get("paga_sala").getAsLong(), o.get("chiamate_per_turno").getAsInt(), o.get("interventi_caposquadra").getAsInt(), o.get("turno_dalle").getAsDouble(),
 						o.get("turno_fino").getAsDouble(), o.get("verificato").getAsBoolean());
 			} catch (IOException e) {
 				throw new UncheckedIOException(e);

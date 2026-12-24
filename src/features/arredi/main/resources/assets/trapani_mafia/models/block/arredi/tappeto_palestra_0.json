@@ -1,0 +1,80 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/caserma/tappeto_palestra.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/caserma",
+    "particle": "trapani_mafia:block/arredi/caserma"
+  },
+  "elements": [
+    {
+      "name": "tappeto_a",
+      "from": [
+        0.6,
+        0.0,
+        1.0
+      ],
+      "to": [
+        16.0,
+        1.6,
+        15.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            5.3333,
+            10.6667
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            8,
+            5.3333,
+            10.6667
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            5.3333,
+            10.6667
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            5.3333,
+            10.6667
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            2.6667,
+            10.6667
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            8,
+            5.3333,
+            10.6667
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

@@ -97,6 +97,10 @@ Nelle posizioni reali dei semafori di OpenStreetMap il generatore pianta il `sem
 
 OpenStreetMap dà un uso ai luoghi che qualcuno ha disegnato; tra l'uno e l'altro resta terra di nessuno, che usciva come prato. `Piazzali` (pura) decide: nel porto lastre fino a dieci blocchi dall'acqua e asfalto dietro (cemento nei cantieri); nel centro storico, da mare a mare, il lastricato; accanto alle case di tre piani o più e a quelle antiche il cortile di cemento; nei giardini di Viale Regina Elena gli autobloccanti; altrove resta terra. `PiazzaliTest`: nessun prato sulle banchine né in centro.
 
+### I piazzali spianati (`Spianate`, v0.11.0)
+
+Il modello del terreno misura il suolo, non le ruspe: un grande edificio basso in collina usciva con un gradino ogni pochi metri. `Spianate` (pura) dà una quota sola a un cortile e alla casa che ci sta dentro, con la strada che ci arriva in salita. Per ora ce n'è una, il comando dei Vigili del fuoco a contrada Milo (quota 99).
+
 ### Piante, luci e case viste nelle foto (v0.11.0)
 
 - `Giardini`: le piante che le foto mostrano e OSM non ha, una per una, con la loro aiuola tagliata nel lastricato. Dove nessuna foto ne mostra non se ne aggiungono: Viale Duca d'Aosta e il lungomare restano come li ha la mappa.

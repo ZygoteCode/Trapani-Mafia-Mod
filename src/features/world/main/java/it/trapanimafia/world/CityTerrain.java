@@ -64,6 +64,10 @@ public final class CityTerrain {
 
 	private static int computeLotY(CityData data, CityIndex index, int b, int lot) {
 		Building building = data.buildings().get(b);
+		int levelled = Spianate.casa(building.osmRef());
+		if (levelled != Integer.MIN_VALUE) {
+			return levelled;
+		}
 		double x, z;
 		if (!building.lots().isEmpty()) {
 			Lot l = building.lots().get(Math.max(0, Math.min(lot, building.lots().size() - 1)));

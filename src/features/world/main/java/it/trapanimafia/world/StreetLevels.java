@@ -171,6 +171,10 @@ public final class StreetLevels {
 		if (pick.road >= 0) {
 			return axis(data, pick.road, pick.segment, pick.px, pick.pz);
 		}
+		int yard = Spianate.y(x, z);
+		if (yard != Integer.MIN_VALUE) {
+			return yard;
+		}
 		if (pick.side >= 0) {
 			return axis(data, pick.side, pick.sideSegment, pick.spx, pick.spz);
 		}

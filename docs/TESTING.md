@@ -158,6 +158,8 @@
 | `TreniTest` | la ferrovia della mappa, Paceco al suo posto, i binari senza gradini; mai due treni sullo stesso binario se non sui due di Paceco; nessun treno che salta; il primo treno fermo al binario di Trapani |
 | `BiglietteriaTest` | le macchinette: la funivia aperta o chiusa per vento, l'orario del giorno, le prossime cabine, i prezzi; gli aliscafi con la prima partenza alle 7:15 e fermi con il maestrale; quale linea vende una macchinetta secondo dove sta |
 | `HolyWeekTest` | la Pasqua di Meeus dal 1900 al 2299, il ciclo com'era senza l'opzione, il Venerdì Santo vero, il client che segue il server (NC-20) |
+| `PompieriTest`, `OperaTest` | i Vigili del fuoco (fase 26): le chiamate del giorno in ogni comune, un posto vero per ognuno dei casi, i passi del lavoro, il braccio che arriva al punto, la rimessa che si svuota e si riempie, chi c'è in caserma a ogni ora |
+| `CentraleTest`, `SalaScreenTest` | la sala operativa: nessun mezzo in due posti, nessuna chiamata senza fine, il server che ritrova il punteggio del client, tutto ciò che si clicca dentro lo schermo; scrive i disegni per `tools/preview_sala.py` |
 | `FeatureDependenciesTest` | la regola di ARCHITECTURE.md: il codice comune di ogni feature nomina solo il core e le feature che la precedono negli entrypoint di `fabric.mod.json` |
 | `TerrainModelTest` | rilievo (tools/build_terrain.py): il centro a pochi metri sul mare, Piazza Vittorio Veneto entro 15 m, la vetta di Erice tra 700 e 790 m, il mare a ovest della penisola sotto zero, nulla fuori dalla regione, quote continue tra blocchi vicini |
 

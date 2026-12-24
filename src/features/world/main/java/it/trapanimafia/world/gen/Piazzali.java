@@ -54,6 +54,9 @@ public final class Piazzali {
 		if (x >= WEST && x <= HALL_X + ROUND && z >= NORTH && z <= SOUTH && (x < HALL_X || Math.hypot(x - HALL_X, z - HALL_Z) <= ROUND)) {
 			return Ground.ASPHALT;
 		}
+		if (it.trapanimafia.world.Spianate.y(x, z) != Integer.MIN_VALUE) {
+			return Ground.ASPHALT;
+		}
 		for (int[] g : GARDENS) {
 			if (x >= g[0] && x <= g[2] && z >= g[1] && z <= g[3]) {
 				return Ground.PAVERS;

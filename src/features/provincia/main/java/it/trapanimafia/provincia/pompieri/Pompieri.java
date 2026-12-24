@@ -150,6 +150,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 	public static void register() {
 		aiutanti = new DelMondo<>("vvf_aiutanti", Codec.unboundedMap(Codec.STRING, Codec.STRING), Map.of());
 		TurnoVolontario.register();
+		SalaOperativa.register();
 		DialogueOptions.register(new Pompieri());
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
@@ -162,6 +163,8 @@ public final class Pompieri implements DialogueOptions.Provider {
 			VISTE.clear();
 			RIMASTE.clear();
 			SCHEDE.clear();
+			Rimessa.clear();
+			SalaOperativa.clear();
 			giorno = Long.MIN_VALUE;
 			cercando = 0;
 		});
@@ -176,11 +179,9 @@ public final class Pompieri implements DialogueOptions.Provider {
 				() -> new Pieces().add("bacheca_pompieri", s.bx(), CityTerrain.standY(s.bx(), s.bz()), s.bz(), s.way()).blocks())).toList());
 		Soste.register(day -> {
 			List<Soste.Sosta> out = new ArrayList<>();
-			for (int k = 0; k < Sedi.all().size(); k++) {
-				Sedi.Sede s = Sedi.all().get(k);
-				out.add(new Soste.Sosta(VehicleType.AUTOPOMPA, k % VehicleType.COLORS, s.mx(), s.mz(), s.yaw(), false, "", 0, 24));
-				for (Flotta.Sosta w : Flotta.fuori(s)) {
-					out.add(new Soste.Sosta(w.tipo(), Flotta.livrea(w.tipo(), s, null), w.x(), w.z(), w.yaw(), false, "", 0, 24));
+			for (Sedi.Sede s : Sedi.all()) {
+				for (Rimessa.Presenza w : Rimessa.presenze(s, day)) {
+					out.add(new Soste.Sosta(w.tipo(), Flotta.livrea(w.tipo(), s, null), w.x(), w.z(), w.yaw(), false, "", w.dalle(), w.alle()));
 				}
 			}
 			return out;
@@ -260,6 +261,10 @@ public final class Pompieri implements DialogueOptions.Provider {
 		long now = city.getGameTime();
 		if (now % 20 == 12) {
 			TurnoVolontario.tick(city);
+		}
+		Rimessa.tick(city, now);
+		if (now % 40 == 29) {
+			VitaCaserma.tick(city);
 		}
 		if (now % 40 == 19) {
 			guarda(city);

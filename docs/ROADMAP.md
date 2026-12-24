@@ -621,9 +621,10 @@ La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala ope
 ✅ Nove caserme con bacheca, turno e autopompa: cinque dove le ha la mappa, Alcamo, Mazara, Pantelleria e Salemi in un piazzale da verificare; ognuna copre i suoi comuni, con i tempi [VF-32] (prima parte, 23 dicembre 2026, vedi [POMPIERI.md](POMPIERI.md)).
 ✅ Le chiamate del giorno in ogni comune, il 112, l'autopompa che arriva per le strade vere dal lato della sua caserma con lampeggianti e sirena, il traffico che si ferma per lei, la squadra di tre [VF-2, VF-3, VF-4] (prima parte).
 ✅ Autopompa a facce libere con la cabina riusabile [VF-5, NC3-229 in parte].
-⏳ Sede centrale di contrada Milo completa (rimessa, aula magna, dormitorio, palestra, cucina, officina, monumento ai caduti) e una caserma per ogni sede della provincia [VF-1, VF-32].
+✅ Sede centrale di contrada Milo: rimessa con otto porte e i mezzi che escono davvero, sala operativa, dormitorio col palo, palestra, cucina, officina, torre di addestramento, stele per i caduti [VF-1] (24 dicembre 2026; la disposizione delle stanze è inventata).
+⏳ Gli interni delle altre sedi della provincia [VF-32].
 ✅ La scheda del 112 con le domande dell'operatore, più mezzi per chiamata in fila, il lavoro a passi con il pezzo giusto [VF-2, VF-3].
-⏳ Resta: la sala operativa e le radio [VF-21, VF-40].
+✅ La sala operativa, con la radio che dice partenza, arrivo e rientro [VF-40, VF-21 in parte].
 ✅ Il resto della flotta, senza marchi: autoscala e autogrù con il braccio che arriva dove serve, autobotte, carro soccorso con le serrande e la torre faro, mezzo dell'aeroporto, furgone (squadra, cinofili, sommozzatori, comando), fuoristrada dei boschi, gommone; aerei ed elicottero già fatti [VF-5, VF-14, NC3-229].
 
 **Fuoco e acqua**
@@ -640,12 +641,13 @@ La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala ope
 **Territorio, prevenzione e persone**
 ⏳ Tempi di arrivo nei comuni, richiesta di una caserma, ordinanze di pulizia dei terreni, divieto di fuochi, ufficio di prevenzione, vigilanza agli eventi [VF-32, VF-33, VF-34, VF-35, VF-36, VF-37].
 ✅ Il giocatore volontario: quattro lezioni alla bacheca, il turno, l'autopompa da guidare con la sirena, tre chiamate, la paga, capo squadra dopo dodici interventi [VF-38] (prima parte: il concorso da vigile di carriera resta da fare).
-⏳ Carriera con il concorso, vita in caserma, sala operativa giocabile, manutenzione, esercitazioni [VF-38, VF-39, VF-40, VF-41, VF-42].
+✅ La vita in caserma ora per ora e la sala operativa giocabile: un turno di sei minuti, la mappa della provincia, le sedi con i mezzi che restano [VF-39, VF-40].
+⏳ Carriera con il concorso, manutenzione, esercitazioni [VF-38, VF-41, VF-42].
 ⏳ Santa Barbara, porte aperte, ringraziamenti, rapporti, danni e assicurazioni, droni, ruoli per più giocatori, accessibilità [VF-43, VF-44, VF-45, VF-46, VF-47, VF-48, VF-49, VF-50].
 ✅ La città fa largo alla sirena: chi può accosta, poi si riparte uno alla volta [NC2-17].
 ⏳ La coda delle chiamate, uguale per meccanico, carro attrezzi, taxi e soccorsi [NC2-20].
 
-✅ Elicottero e aereo da lancio rifatti [NC3-210]. ✅ Il resto della flotta dalla cabina unica [NC3-229]. ⏳ La caserma [NC3-230].
+✅ Elicottero e aereo da lancio rifatti [NC3-210]. ✅ Il resto della flotta dalla cabina unica [NC3-229]. ✅ La caserma [NC3-230].
 
 ## Fase 27 — Ospedali, 118 ed elisoccorso ⏳ (richiesta del 20 dicembre 2026; da [studi/OSPEDALI_118_ELISOCCORSO.md](studi/OSPEDALI_118_ELISOCCORSO.md) [OS])
 

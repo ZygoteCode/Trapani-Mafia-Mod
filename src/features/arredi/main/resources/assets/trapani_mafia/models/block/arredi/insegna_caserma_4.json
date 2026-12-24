@@ -1,0 +1,82 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/caserma/insegna_caserma.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/insegna_caserma",
+    "1": "trapani_mafia:block/arredi/caserma",
+    "particle": "trapani_mafia:block/arredi/insegna_caserma"
+  },
+  "elements": [
+    {
+      "name": "lettere_4",
+      "from": [
+        0.0,
+        1.0,
+        14.6
+      ],
+      "to": [
+        16.0,
+        15.0,
+        15.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            3.2,
+            16
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2.6667,
+            2.6667
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            2.6667,
+            2.6667
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2.6667,
+            2.6667
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2.6667,
+            2.6667
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2.6667,
+            2.6667
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

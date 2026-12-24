@@ -599,6 +599,7 @@ public abstract class Monument {
 				: ref == Casina.OSM ? new Casina(buildings, b)
 				: PalazzoVisto.of(buildings, b) != null ? PalazzoVisto.of(buildings, b)
 				: ref == Questura.OSM ? new Questura(buildings, b)
+				: ref == CasermaMilo.OSM ? new CasermaMilo(buildings, b)
 				: ref == StazioneMarittima.OSM ? new StazioneMarittima(buildings, b)
 				: ref == PalazzoLucatelli.OSM ? new PalazzoLucatelli(buildings, b)
 				: ref == PalazzoTrifore.OSM ? new PalazzoTrifore(buildings, b)
