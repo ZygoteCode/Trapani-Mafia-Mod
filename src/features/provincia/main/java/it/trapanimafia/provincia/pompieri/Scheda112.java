@@ -47,7 +47,7 @@ final class Scheda112 {
 		String name = Comuni.of(town).nome();
 		w.dato(t("luogo"), Component.literal(p.via().isEmpty() ? name : p.via() + ", " + name));
 		w.dato(t("cosa"), Component.translatable(Pompieri.K + "caso." + p.caso().id()));
-		w.dato(t("sede"), Component.translatable(Pompieri.K + "sede.breve." + from.id()));
+		w.dato(t("sede"), Presidi.presidio(from) ? Component.translatable(Pompieri.K + "sede.breve.presidio", Comuni.of(from.comune()).nome()) : Component.translatable(Pompieri.K + "sede.breve." + from.id()));
 		boolean first = true;
 		for (VehicleType kind : p.caso().mezzi) {
 			w.dato(first ? t("mezzi") : Component.empty(), Component.translatable(kind.nameKey()));

@@ -126,7 +126,66 @@ public final class Danni implements DialogueOptions.Provider {
 	private static final long CHIAMATA = 1_500;
 	private static final int LITRI = 5;
 
+	/** The tow truck, one for the town, and who waits for it [NC2-20]; what it does for each when their turn comes; the others who have called. */
+	private static final it.trapanimafia.core.Coda<UUID> CODA = new it.trapanimafia.core.Coda<>(1);
+	private static final Map<UUID, java.util.function.Consumer<net.minecraft.server.MinecraftServer>> ATTESE = new HashMap<>();
+	private static final Altri ALTRI = new Altri(1, 700);
+	/** How long it is away for a car, after it has come. */
+	private static final int LAVORO = 900;
+
+	/** One waits for one's turn, or it comes at once. @return what is said on the phone */
+	private static String aspetta(ServerPlayer p, java.util.function.Consumer<net.minecraft.server.MinecraftServer> job, String coming) {
+		ServerLevel city = TrapaniWorld.level(p.level().getServer());
+		long now = city.getGameTime(), clock = city.getOverworldClockTime();
+		if (ATTESE.containsKey(p.getUUID()) || CODA.servito(p.getUUID())) {
+			return "trapani_mafia.danni.soccorso.gia";
+		}
+		ALTRI.vivono(CODA, now, CityCalendar.day(clock), CityCalendar.hour(clock), false);
+		ATTESE.put(p.getUUID(), job);
+		if (CODA.chiama(p.getUUID(), 0, 700, now)) {
+			parte(p.getUUID());
+			return coming;
+		}
+		return "trapani_mafia.danni.soccorso.coda";
+	}
+
+	private static void parte(UUID who) {
+		java.util.function.Consumer<net.minecraft.server.MinecraftServer> job = ATTESE.remove(who);
+		if (job == null) {
+			return;
+		}
+		TrapaniScheduler.later(COMING, job::accept);
+		TrapaniScheduler.later(COMING + LAVORO, s -> CODA.libera(who));
+	}
+
+	/** Every second: the truck is free, and goes to the next one. */
+	static void tick(ServerLevel city) {
+		long now = city.getGameTime();
+		if (now % 20 != 17 || ATTESE.isEmpty()) {
+			return;
+		}
+		long clock = city.getOverworldClockTime();
+		ATTESE.keySet().removeIf(u -> {
+			boolean gone = city.getServer().getPlayerList().getPlayer(u) == null;
+			if (gone) {
+				CODA.libera(u);
+			}
+			return gone;
+		});
+		ALTRI.vivono(CODA, now, CityCalendar.day(clock), CityCalendar.hour(clock), false);
+		CODA.avanza(now);
+		for (UUID u : List.copyOf(ATTESE.keySet())) {
+			if (CODA.servito(u)) {
+				parte(u);
+				PhoneService.notify(city.getServer().getPlayerList().getPlayer(u), Component.translatable("trapani_mafia.danni.soccorso.mittente"), "soccorso", Component.translatable("trapani_mafia.danni.soccorso.tocca"));
+			}
+		}
+	}
+
 	static void clear() {
+		CODA.svuota();
+		ATTESE.clear();
+		ALTRI.dimentica();
 		Soccorso.clear();
 		DRIVEN.clear();
 		garages = null;
@@ -188,7 +247,7 @@ public final class Danni implements DialogueOptions.Provider {
 		}
 		UUID who = p.getUUID(), which = v.getUUID();
 		if (v.condition() > 0) { // it is only thirsty: somebody comes with a can
-			TrapaniScheduler.later(COMING, server -> {
+			return aspetta(p, server -> {
 				ServerPlayer owner = server.getPlayerList().getPlayer(who);
 				ServerLevel city = TrapaniWorld.level(server);
 				if (owner == null || city == null || !(city.getEntity(which) instanceof VehicleEntity car) || car.fuel() > 0) {
@@ -201,10 +260,9 @@ public final class Danni implements DialogueOptions.Provider {
 				}
 				car.refuel(LITRI);
 				PhoneService.notify(owner, Component.translatable("trapani_mafia.danni.soccorso.mittente"), "soccorso", Component.translatable("trapani_mafia.danni.soccorso.benzina", LITRI, Money.format(cost)));
-			});
-			return "trapani_mafia.danni.soccorso.arriva_benzina";
+			}, "trapani_mafia.danni.soccorso.arriva_benzina");
 		}
-		TrapaniScheduler.later(COMING, server -> {
+		return aspetta(p, server -> {
 			ServerPlayer owner = server.getPlayerList().getPlayer(who);
 			ServerLevel city = TrapaniWorld.level(server);
 			if (owner == null || city == null || !(city.getEntity(which) instanceof VehicleEntity car) || car.condition() > 0) {
@@ -236,8 +294,7 @@ public final class Danni implements DialogueOptions.Provider {
 			if (!Soccorso.start(city, car, who, toTheGarage)) {
 				toTheGarage.run();
 			}
-		});
-		return "trapani_mafia.danni.soccorso.arriva";
+		}, "trapani_mafia.danni.soccorso.arriva");
 	}
 
 	/** Whether a citizen works at a garage. */

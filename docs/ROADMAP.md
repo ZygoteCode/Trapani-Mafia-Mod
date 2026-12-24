@@ -655,7 +655,7 @@ La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala ope
 ✅ I ringraziamenti: il biglietto, la torta, la lettera alla Gazzetta, il disegno, la targa, mai soldi [VF-45]; fino a quattro giocatori sull'autopompa, con i ruoli e chi prende il volante se l'altro esce [VF-49]; il tetto alle fiamme, i lampi mai più di tre al secondo, gli effetti ridotti [VF-50] (25 dicembre 2026; la sala operativa non manda ancora le squadre degli altri giocatori).
 ⏳ Il drone pilotato sopra un incendio [VF-48].
 ✅ La città fa largo alla sirena: chi può accosta, poi si riparte uno alla volta [NC2-17].
-⏳ La coda delle chiamate, uguale per meccanico, carro attrezzi, taxi e soccorsi [NC2-20].
+✅ La coda delle chiamate, uguale per taxi, carro attrezzi, benzina e squadre dei Vigili del fuoco: prima i gravi, poi i vicini, e nessuno aspetta all'infinito [NC2-20] (25 dicembre 2026; il 118 la userà dalla fase 27).
 
 ✅ Elicottero e aereo da lancio rifatti [NC3-210]. ✅ Il resto della flotta dalla cabina unica [NC3-229]. ✅ La caserma [NC3-230].
 

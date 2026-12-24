@@ -13,8 +13,11 @@ final class PaginaDos {
 	record Fronte(int accese, double ettari, int verso, boolean aria) {
 	}
 
-	/** @param attesa how many more are expected; {@code vento} where the wind blows to; {@code volontario} whether who reads may say where the aircraft go; {@code visto} whether somebody is on watch */
-	record Stato(String bosco, String comune, List<Fronte> fronti, int attesa, int vento, int fuori, int porte, String ruolo, boolean volontario, boolean visto) {
+	/** @param attesa how many more are expected; {@code vento} where the wind blows to; {@code volontario} whether who reads may say where the aircraft go; {@code visto} whether somebody is on watch; {@code drone} how the drone is, empty when there is none, {@code letture} what it has seen */
+	record Stato(String bosco, String comune, List<Fronte> fronti, int attesa, int vento, int fuori, int porte, String ruolo, boolean volontario, boolean visto, String drone, List<DroneBosco.Lettura> letture) {
+		Stato(String bosco, String comune, List<Fronte> fronti, int attesa, int vento, int fuori, int porte, String ruolo, boolean volontario, boolean visto) {
+			this(bosco, comune, fronti, attesa, vento, fuori, porte, ruolo, volontario, visto, "", List.of());
+		}
 	}
 
 	private PaginaDos() {
@@ -45,6 +48,26 @@ final class PaginaDos {
 		}
 		w.dato(t("case"), t("su", s.fuori, s.porte));
 		w.dato(t("vedetta"), t(s.visto ? "vedetta_si" : "vedetta_no"));
+		if (!s.drone.isEmpty()) {
+			w.riga();
+			w.testo(t("drone." + s.drone));
+			for (int k = 0; k < s.letture.size(); k++) {
+				DroneBosco.Lettura l = s.letture.get(k);
+				if (l.calore() > 0) {
+					w.dato(t("fronte", k + 1), Component.literal("■".repeat(l.calore()) + "□".repeat(5 - l.calore())));
+					if (l.casa() >= 0) {
+						w.piccolo(t("drone.casa", l.casa()));
+					}
+				}
+			}
+			int worst = DroneBosco.peggiore(s.letture);
+			if (worst >= 0 && burning > 1) {
+				w.avviso(t("drone.consiglio", worst + 1));
+			}
+			if (s.volontario && s.drone.equals("pronto")) {
+				w.tasto(t("tasto.drone"), "dos:drone");
+			}
+		}
 		w.riga();
 		if (s.volontario && burning > 1) {
 			w.testo(t("aria_dove"));

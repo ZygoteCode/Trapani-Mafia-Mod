@@ -60,6 +60,7 @@
 - **Il comando di contrada Milo**: si entra. Otto porte rosse con i mezzi dietro, le camerate col palo per scendere, la palestra, la mensa, la torre di addestramento, la stele per i caduti. Alle otto c'è il cambio turno in cortile; se una squadra è fuori, il suo posto in rimessa è vuoto.
 - **La sala operativa si gioca**: sei minuti, tutta la provincia sulla mappa, le chiamate che arrivano. Quale caserma mandare? L'unica autoscala serve adesso, o serve fra un minuto da un'altra parte?
 - **Il presidio di Custonaci** apre d'estate, e San Vito non aspetta più mezz'ora. Se sei sindaco di un paese lontano puoi chiederne uno: lettera, attesa, a volte un «per ora no», e poi il nastro tricolore da tagliare.
+- **Tutti in coda**: i taxi sono tre, il carro attrezzi uno, le squadre dei pompieri quelle che sono. Se sono fuori si aspetta, e si sa quanti ne ha uno davanti. Il venerdì notte e quando piove aspettano tutti.
 - **Nove caserme** con la bacheca: i mezzi con la targa, chi è di turno, dove sono andati oggi e ieri, chi li ha aiutati.
 
 ### Terra, orto e impresa (fase 25)

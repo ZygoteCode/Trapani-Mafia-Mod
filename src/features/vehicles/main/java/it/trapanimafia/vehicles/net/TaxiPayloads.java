@@ -33,7 +33,7 @@ public final class TaxiPayloads {
 	public record Option(String id, String label, long estimateCents) {
 	}
 
-	/** Server -> client: the state of the ride (none, dispatch, coming, waiting, riding, leaving) and where one can go. */
+	/** Server -> client: the state of the ride (none, coda with the place in the queue as the distance, dispatch, coming, waiting, riding, leaving) and where one can go. */
 	public record View(String phase, String destination, long meterCents, int distance, List<Option> options) implements CustomPacketPayload {
 		public static final Type<View> TYPE = new Type<>(TrapaniIds.id("taxi_view"));
 		public static final StreamCodec<RegistryFriendlyByteBuf, View> CODEC = StreamCodec.of(View::write, View::read);

@@ -167,6 +167,7 @@
 | `ManutenzioneTest` | la manutenzione: ogni guasto si legge sullo strumento, nessuna sede resta senza mezzi, a Milo il mezzo in officina non è anche al suo posto e ci sta |
 | `SantaBarbaraTest` | Santa Barbara e le porte aperte: il giorno giusto, le parti della mattina una dopo l'altra, i numeri del bilancio che tornano, ognuno al suo posto e nessuno sulla strada dei mezzi |
 | `GrazieTest`, `EquipaggioTest` | i ringraziamenti che arrivano il giorno dopo e non sono mai soldi; più giocatori sull'autopompa, ogni ruolo coperto, uno solo che comanda |
+| `CodaTest`, `AltriTest` | la coda delle chiamate: prima i gravi, poi i vicini, dopo mezzo minuto chi aspetta da più tempo, nessuno resta indietro all'infinito, un mezzo partito non si toglie; i taxi presi dagli altri secondo l'ora, il giorno, la pioggia e lo sciopero, e quanto aspetta chi chiama |
 | `EffettiTest` | il tetto a fiamme e fumo per tick, un terzo con gli effetti ridotti, mai più di tre lampi in un secondo da qualunque istante si cominci a contare |
 | `PresidiTest` | i presidi: un piazzale libero in ogni comune senza caserma, ogni comune in una sola zona con qualsiasi presidio aperto, Custonaci solo d'estate, nessun sì senza chiamate né soldi, i mondi salvati prima |
 | `PrevenzioneTest` | la prevenzione: chi è in regola non prende multe e spende poco, chi non fa niente paga, l'assicurazione restituisce solo a chi chiede il rapporto; i cartelli del divieto accanto a sette boschi; un mezzo per ogni festa; i campi puliti non bruciano |

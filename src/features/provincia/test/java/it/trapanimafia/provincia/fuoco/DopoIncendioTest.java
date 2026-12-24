@@ -115,6 +115,13 @@ class DopoIncendioTest {
 		var fronts = List.of(new PaginaDos.Fronte(64, 5.3, 1, true), new PaginaDos.Fronte(38, 2.1, 7, false), new PaginaDos.Fronte(0, 1.4, 4, false));
 		PagineScritte.scrive("dos", Map.of("prima", PaginaDos.di(new PaginaDos.Stato("Bosco di Scorace", "Buseto Palizzolo", fronts, 0, 1, 2, 6, "", true, false)),
 				"dopo", PaginaDos.di(new PaginaDos.Stato("Bosco di Scorace", "Buseto Palizzolo", fronts.subList(0, 1), 1, 1, 6, 6, "vedetta", false, true))));
+		List<DroneBosco.Lettura> seen = List.of(new DroneBosco.Lettura(5, 210), new DroneBosco.Lettura(3, 46), new DroneBosco.Lettura(0, -1));
+		Map<String, Pagina> drone = new TreeMap<>();
+		for (String s : new String[] {"pronto", "vola", "visto", "carica", "vento"}) {
+			boolean told = s.equals("visto") || s.equals("vola");
+			drone.put(s, PaginaDos.di(new PaginaDos.Stato("Bosco di Scorace", "Buseto Palizzolo", fronts, 0, 1, 2, 6, "", true, told, s, told ? seen : List.of())));
+		}
+		PagineScritte.scrive("dos_drone", drone);
 		for (String l : new String[] {"it_it", "en_us", "scn_it"}) {
 			JsonObject w = JsonParser.parseString(Files.readString(Path.of("src/features/provincia/main/lang/" + l + ".json"))).getAsJsonObject();
 			for (Evacuazione.Perche p : Evacuazione.Perche.values()) {

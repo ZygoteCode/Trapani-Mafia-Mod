@@ -83,6 +83,7 @@ public final class TaxiClient {
 			int start = y;
 			TaxiPayloads.View v = view;
 			Component status = switch (v.phase()) {
+				case "coda" -> Component.translatable("trapani_mafia.taxi.app.coda", v.distance());
 				case "dispatch" -> Component.translatable("trapani_mafia.taxi.app.dispatch");
 				case "coming" -> Component.translatable("trapani_mafia.taxi.app.coming", v.distance());
 				case "waiting" -> Component.translatable("trapani_mafia.taxi.app.waiting", v.distance());
@@ -96,7 +97,7 @@ public final class TaxiClient {
 						x, y, 0xFF2E7D32, false);
 				y += 12;
 			}
-			if (v.phase().equals("dispatch") || v.phase().equals("coming") || v.phase().equals("waiting")) {
+			if (v.phase().equals("coda") || v.phase().equals("dispatch") || v.phase().equals("coming") || v.phase().equals("waiting")) {
 				y = button(g, font, x, y + 2, w, Component.translatable("trapani_mafia.taxi.app.cancel"), "annulla", "", start, 0xFF9C3B33);
 			}
 			if (!v.phase().equals("none") && !v.phase().equals("leaving")) {

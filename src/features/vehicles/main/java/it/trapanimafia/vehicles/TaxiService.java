@@ -49,7 +49,9 @@ public final class TaxiService {
 	}
 
 	public enum Phase {
-		DISPATCH, COMING, WAITING, RIDING, LEAVING
+		DISPATCH, COMING, WAITING, RIDING, LEAVING,
+		/** Nobody is free: one waits one's turn. */
+		CODA
 	}
 
 	static final class Ride {
@@ -70,6 +72,10 @@ public final class TaxiService {
 	}
 
 	private static final Map<UUID, Ride> RIDES = new HashMap<>();
+	/** How many taxis there are, and who waits for one [NC2-20]; the others who take them. */
+	private static final int TAXI = 3;
+	private static final it.trapanimafia.core.Coda<UUID> CODA = new it.trapanimafia.core.Coda<>(TAXI);
+	private static final Altri ALTRI = new Altri(TAXI, 1_100);
 	private static final List<Function<ServerPlayer, List<Destination>>> PROVIDERS = new ArrayList<>();
 	private static List<Destination> places;
 
@@ -84,6 +90,11 @@ public final class TaxiService {
 	public static Phase phase(UUID player) {
 		Ride r = RIDES.get(player);
 		return r == null ? null : r.phase;
+	}
+
+	/** How many go before a player who waits, 0 when they are the next one. */
+	public static int inCoda(UUID player, long now) {
+		return Math.max(0, CODA.davanti(player, now));
 	}
 
 	public static VehicleEntity taxiOf(UUID player) {
@@ -187,12 +198,36 @@ public final class TaxiService {
 			p.sendSystemMessage(Component.translatable("trapani_mafia.taxi.money", Money.format(estimate)).withStyle(ChatFormatting.RED));
 			return "trapani_mafia.taxi.money";
 		}
-		List<double[]> starts = startPoints(city, level, p, 4);
-		if (starts.isEmpty()) {
+		if (startPoints(city, level, p, 1).isEmpty()) {
 			p.sendSystemMessage(Component.translatable("trapani_mafia.taxi.none").withStyle(ChatFormatting.GRAY));
 			return "trapani_mafia.taxi.none";
 		}
 		Ride ride = new Ride(p.getUUID(), d);
+		long now = level.getGameTime(), clock = level.getOverworldClockTime();
+		ride.since = now;
+		ALTRI.vivono(CODA, now, it.trapanimafia.core.CityCalendar.day(clock), it.trapanimafia.core.CityCalendar.hour(clock), rate > 100);
+		RIDES.put(p.getUUID(), ride);
+		if (!CODA.chiama(p.getUUID(), 0, 600, now)) {
+			ride.phase = Phase.CODA;
+			p.sendSystemMessage(Component.translatable("trapani_mafia.taxi.coda", inCoda(p.getUUID(), now) + 1).withStyle(ChatFormatting.YELLOW));
+			return null;
+		}
+		if (!parte(level, city, p, ride)) {
+			RIDES.remove(p.getUUID());
+			CODA.libera(p.getUUID());
+			p.sendSystemMessage(Component.translatable("trapani_mafia.taxi.none").withStyle(ChatFormatting.GRAY));
+			return "trapani_mafia.taxi.none";
+		}
+		return null;
+	}
+
+	/** A taxi is free: it sets off for where the customer is now. @return false where none can come from */
+	private static boolean parte(ServerLevel level, CityRepository.Loaded city, ServerPlayer p, Ride ride) {
+		Destination d = ride.destination;
+		List<double[]> starts = startPoints(city, level, p, 4);
+		if (starts.isEmpty()) {
+			return false;
+		}
 		int px = p.getBlockX(), pz = p.getBlockZ();
 		// the free taxi with the shortest drive (one-way streets can turn a short distance into a long tour)
 		ride.approach = CompletableFuture.supplyAsync(() -> {
@@ -210,15 +245,16 @@ public final class TaxiService {
 		}, Util.backgroundExecutor());
 		ride.trip = CompletableFuture.supplyAsync(() -> RouteFinder.drive(city.data(), city.index(), px, pz, d.x(), d.z()), Util.backgroundExecutor());
 		ride.since = level.getGameTime();
-		RIDES.put(p.getUUID(), ride);
+		ride.phase = Phase.DISPATCH;
 		p.sendSystemMessage(Component.translatable("trapani_mafia.taxi.coming", label(d)).withStyle(ChatFormatting.YELLOW));
 		if (rate > 100) {
 			p.sendSystemMessage(Component.translatable("trapani_mafia.taxi.strike").withStyle(ChatFormatting.GRAY));
 		}
-		return null;
+		return true;
 	}
 
 	public static void cancel(ServerPlayer p) {
+		CODA.libera(p.getUUID());
 		Ride r = RIDES.remove(p.getUUID());
 		if (r != null) {
 			if (r.taxi != null) {
@@ -271,6 +307,10 @@ public final class TaxiService {
 		if (city.getGameTime() % 20 == 7) {
 			long clock = city.getOverworldClockTime();
 			rate = LineBuses.onStrike(it.trapanimafia.core.CityCalendar.day(clock), it.trapanimafia.core.CityCalendar.hour(clock)) ? STRIKE_RATE : 100;
+			if (!RIDES.isEmpty()) {
+				ALTRI.vivono(CODA, city.getGameTime(), it.trapanimafia.core.CityCalendar.day(clock), it.trapanimafia.core.CityCalendar.hour(clock), rate > 100);
+			}
+			CODA.avanza(city.getGameTime());
 		}
 		Iterator<Map.Entry<UUID, Ride>> it = RIDES.entrySet().iterator();
 		while (it.hasNext()) {
@@ -282,6 +322,7 @@ public final class TaxiService {
 					r.taxi.ejectPassengers();
 					r.taxi.discard();
 				}
+				CODA.libera(e.getKey());
 				it.remove();
 			}
 		}
@@ -294,6 +335,15 @@ public final class TaxiService {
 			return false;
 		}
 		switch (r.phase) {
+			case CODA -> {
+				if (CODA.servito(p.getUUID())) {
+					CityRepository.Loaded data = CityRepository.get();
+					if (data == null || !parte(city, data, p, r)) {
+						p.sendSystemMessage(Component.translatable("trapani_mafia.taxi.none").withStyle(ChatFormatting.GRAY));
+						return false;
+					}
+				}
+			}
 			case DISPATCH -> {
 				if (!r.approach.isDone()) {
 					return now - r.since < 400;
@@ -442,6 +492,7 @@ public final class TaxiService {
 	}
 
 	public static void forget(UUID player) {
+		CODA.libera(player);
 		Ride r = RIDES.remove(player);
 		if (r != null && r.taxi != null) {
 			r.taxi.ejectPassengers();
@@ -457,6 +508,8 @@ public final class TaxiService {
 			}
 		}
 		RIDES.clear();
+		CODA.svuota();
+		ALTRI.dimentica();
 		places = null;
 	}
 }

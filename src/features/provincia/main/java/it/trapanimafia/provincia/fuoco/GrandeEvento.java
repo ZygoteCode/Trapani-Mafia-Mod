@@ -88,6 +88,7 @@ public final class GrandeEvento implements DialogueOptions.Provider {
 		final Map<UUID, String> ruoli = new HashMap<>();
 		final Map<UUID, Integer> convinti = new HashMap<>(), avvisi = new HashMap<>();
 		final List<VehicleEntity> mezzi = new ArrayList<>();
+		final DroneBosco drone = new DroneBosco();
 
 		Evento(Bosco bosco, GrandeIncendio.Campo campo, List<Casa> porte, List<Incendio> attesa, long now, long day, long seed) {
 			this.bosco = bosco;
@@ -104,7 +105,7 @@ public final class GrandeEvento implements DialogueOptions.Provider {
 		}
 
 		boolean visto(long now) {
-			return now - avvistato < AVVISTATO;
+			return now - avvistato < AVVISTATO || drone.utile(now);
 		}
 
 		int fuori() {
@@ -125,6 +126,11 @@ public final class GrandeEvento implements DialogueOptions.Provider {
 
 	static void register() {
 		ultimo = new DelMondo<>("grande_incendio", Codec.LONG, -1L);
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_LEVEL_TICK.register(level -> {
+			if (ora != null && level.dimension() == TrapaniWorld.LEVEL && ora.drone.inVolo(level.getGameTime() - 2)) {
+				drone(level, ora);
+			}
+		});
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
 			ora = null;
 			cerca = false;
@@ -164,6 +170,25 @@ public final class GrandeEvento implements DialogueOptions.Provider {
 		}))));
 	}
 
+	private static boolean maestrale(Evento e) {
+		return it.trapanimafia.core.CityWeather.of(e.giorno) == it.trapanimafia.core.CityWeather.Wind.MAESTRALE;
+	}
+
+	/** Every tick while the drone is up: over the front the aircraft go to; when it has looked, everybody at the post is told. */
+	private static void drone(ServerLevel city, Evento e) {
+		int[] pad = davanti(e.campo, 1, -3);
+		double[] to = e.aria == null ? new double[] {e.bosco.x(), e.bosco.z()} : e.aria.fuoco.testa();
+		if (!e.drone.vola(city, pad, to[0], to[1], city.getGameTime(), e)) {
+			return;
+		}
+		int worst = DroneBosco.peggiore(e.drone.letture(city.getGameTime()));
+		for (ServerPlayer p : city.players()) {
+			if (worst >= 0 && Math.hypot(p.getX() - e.campo.x(), p.getZ() - e.campo.z()) < 60) {
+				p.sendSystemMessage(Component.translatable(K + "drone.dice", worst + 1).withStyle(ChatFormatting.AQUA));
+			}
+		}
+	}
+
 	/** Which way something is, in a word. */
 	private static Component verso(double dx, double dz) {
 		return Component.translatable("trapani_mafia.vvf.verso." + Idranti.verso(dx, dz));
@@ -177,7 +202,8 @@ public final class GrandeEvento implements DialogueOptions.Provider {
 			fronts.add(new PaginaDos.Fronte(r.fuoco.finito() ? 0 : r.fuoco.accese(), r.fuoco.ettari(), Idranti.verso(h[0] - e.campo.x(), h[1] - e.campo.z()), r == e.aria));
 		}
 		String role = e.ruoli.getOrDefault(p.getUUID(), "");
-		return new PaginaDos.Stato(e.bosco.nome(), Comuni.of(e.bosco.comune()).nome(), fronts, e.attesa.size(), Idranti.verso(Rischio.vento(e.giorno)[0], Rischio.vento(e.giorno)[1]), e.fuori(), e.porte.size(), role, Pompieri.volontario(p), e.visto(p.level().getGameTime()));
+		return new PaginaDos.Stato(e.bosco.nome(), Comuni.of(e.bosco.comune()).nome(), fronts, e.attesa.size(), Idranti.verso(Rischio.vento(e.giorno)[0], Rischio.vento(e.giorno)[1]), e.fuori(), e.porte.size(), role, Pompieri.volontario(p), e.visto(p.level().getGameTime()),
+				e.drone.stato(p.level().getGameTime(), maestrale(e)), e.drone.letture(p.level().getGameTime()));
 	}
 
 	// ------------------------------------------------------------------ it begins
@@ -274,6 +300,10 @@ public final class GrandeEvento implements DialogueOptions.Provider {
 		pezzo("grande/gazebo", "gazebo_comando", c.x(), c.z(), c.way());
 		int[] pool = davanti(c, -4, 5);
 		pezzo("grande/vasca", "vasca_elicottero", pool[0], pool[1], c.way());
+		int[] pad = davanti(c, 1, -3);
+		boolean up = e.drone.inVolo(city.getGameTime());
+		SetUps.toglie(up ? "grande/drone" : "grande/pedana");
+		pezzo(up ? "grande/pedana" : "grande/drone", up ? "pedana_drone" : "drone_vvf", pad[0], pad[1], c.way());
 		int[] mid = davanti(c, 2, 1);
 		Volontari.tiene(city, "grande/posto", mid[0], mid[1], 4, true, (p, k) -> {
 			int[] at = davanti(c, k == 0 ? 2 : k == 1 ? 1 : 3, k == 0 ? 1 : k == 1 ? 4 : k == 2 ? -2 : 5);
@@ -329,6 +359,11 @@ public final class GrandeEvento implements DialogueOptions.Provider {
 			return;
 		}
 		switch (action) {
+			case "drone" -> {
+				if (Pompieri.volontario(p) && e.drone.parte(p.level().getGameTime(), maestrale(e))) {
+					p.sendOverlayMessage(Component.translatable(K + "drone.parte").withStyle(ChatFormatting.GREEN));
+				}
+			}
 			case "terra" -> {
 				e.ruoli.put(p.getUUID(), action);
 				ItemStack beater = new ItemStack(PersonaggiFeature.item(Accessorio.FLABELLO));
@@ -482,8 +517,10 @@ public final class GrandeEvento implements DialogueOptions.Provider {
 
 	private static void fine(ServerLevel city, Evento e, long day) {
 		ora = null;
-		SetUps.toglie("grande/gazebo");
-		SetUps.toglie("grande/vasca");
+		e.drone.via();
+		for (String piece : new String[] {"gazebo", "vasca", "drone", "pedana"}) {
+			SetUps.toglie("grande/" + piece);
+		}
 		Volontari.tiene(city, "grande/posto", e.campo.x(), e.campo.z(), 0, false, (p, k) -> {
 		});
 		e.mezzi.forEach(v -> VehiclesFeature.RECALLED.add(v.getUUID()));

@@ -140,6 +140,7 @@ public final class VehiclesFeature implements ModInitializer {
 				TaxiService.tick(level);
 				LineBuses.get().tick(level);
 				Soccorso.tick(level);
+				Danni.tick(level);
 				Precedenza.tick(level);
 				if (level.getGameTime() % 20 == 13) {
 					TrafficLights.tick(level);
@@ -218,6 +219,6 @@ public final class VehiclesFeature implements ModInitializer {
 		}
 		net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(p, new TaxiPayloads.View(
 				phase == null ? "none" : phase.name().toLowerCase(java.util.Locale.ROOT), d == null ? "" : d.label(),
-				TaxiService.meter(id), taxi == null ? 0 : (int) Math.round(taxi.distanceTo(p)), options));
+				TaxiService.meter(id), phase == TaxiService.Phase.CODA ? TaxiService.inCoda(id, p.level().getGameTime()) + 1 : taxi == null ? 0 : (int) Math.round(taxi.distanceTo(p)), options));
 	}
 }

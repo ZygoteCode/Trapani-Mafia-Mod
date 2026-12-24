@@ -3,6 +3,7 @@ package it.trapanimafia.provincia.pompieri;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.serialization.Codec;
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.Coda;
 import it.trapanimafia.core.DelMondo;
 import it.trapanimafia.core.ModLang;
 import it.trapanimafia.core.Numeri;
@@ -111,6 +112,8 @@ public final class Pompieri implements DialogueOptions.Provider {
 		/** The player who drives the pumper, on a shift; whether they have left it. */
 		UUID guidatore;
 		boolean lasciata, guardato;
+		/** Whether the crew is still at another call, and one waits for it. */
+		boolean attende;
 		/** The step the crew has last told of; how many questions of the 112 have been answered, how many well; how many ticks the ladder takes to fold. */
 		int detto = -1, risposte, buone, piega;
 
@@ -184,6 +187,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 		});
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
 			ATTIVE.clear();
+			SQUADRE.clear();
 			TurnoVolontario.clear();
 			VISTE.clear();
 			RIMASTE.clear();
@@ -563,7 +567,9 @@ public final class Pompieri implements DialogueOptions.Provider {
 				}
 			}
 			case CHIAMATI -> {
-				if (now - c.da > (Uscite.attesa(c.sede.km(p.x(), p.z())) - c.buone * Scheda112.VALE) * 20L) {
+				if (!squadraLibera(city, c, now)) {
+					c.da = now; // the minutes of the road begin when the crew is free
+				} else if (now - c.da > (Uscite.attesa(c.sede.km(p.x(), p.z())) - c.buone * Scheda112.VALE) * 20L) {
 					// where no street can be driven from, they are there on foot from the corner
 					c.passa(c.mezzi.parte(city, now) ? Stato.IN_ARRIVO : Stato.AL_LAVORO, now);
 				}
@@ -589,6 +595,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 					finito(city, c);
 					c.piega = c.mezzi.ripiega(now);
 					c.passa(Stato.VIA, now);
+					squadraRientra(c);
 					scena(c, now);
 				}
 			}
@@ -605,6 +612,35 @@ public final class Pompieri implements DialogueOptions.Provider {
 					chiude(city, c, true);
 				}
 			}
+		}
+	}
+
+	/** The crews of each station, and which call each is at [NC2-20]. */
+	private static final Map<String, Coda<Integer>> SQUADRE = new HashMap<>();
+
+	/** How grave a call is, for who has to choose: whoever is in danger first, the animals after them. */
+	static int gravita(Caso what) {
+		return what.sirena ? 2 : what.animale() ? 0 : 1;
+	}
+
+	/** Whether there is a crew for a call: the headquarters has two, the others one. Whoever has called is told that they wait. */
+	private static boolean squadraLibera(ServerLevel city, Chiamata c, long now) {
+		Coda<Integer> q = SQUADRE.computeIfAbsent(c.sede.id(), k -> new Coda<>(k.equals("comando") ? 2 : 1));
+		boolean free = q.chiama(c.id, gravita(c.posto.caso()), c.sede.km(c.posto.x(), c.posto.z()), now);
+		if (free == c.attende) {
+			c.attende = !free;
+			ServerPlayer p = c.chi == null ? null : city.getServer().getPlayerList().getPlayer(c.chi);
+			if (p != null) {
+				p.sendSystemMessage((free ? Component.translatable(K + "coda.tocca") : Component.translatable(K + "coda.aspetta", q.davanti(c.id, now) + 1)).withStyle(ChatFormatting.AQUA));
+			}
+		}
+		return free;
+	}
+
+	private static void squadraRientra(Chiamata c) {
+		Coda<Integer> q = SQUADRE.get(c.sede.id());
+		if (q != null) {
+			q.libera(c.id);
 		}
 	}
 
@@ -806,6 +842,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 
 	/** Nothing is left of it. */
 	private static void chiude(ServerLevel city, Chiamata c, boolean seen) {
+		squadraRientra(c);
 		c.mezzi.togli();
 		if (c.gatto != null) {
 			c.gatto.discard();
