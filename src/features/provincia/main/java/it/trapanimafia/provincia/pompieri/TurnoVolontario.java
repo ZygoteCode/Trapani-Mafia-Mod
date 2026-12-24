@@ -31,9 +31,13 @@ import net.minecraft.util.Util;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -55,7 +59,10 @@ final class TurnoVolontario {
 		final double fino;
 		/** What was wrong with the pumper this morning and nobody has seen, null for nothing. */
 		Manutenzione.Voce guasto;
-		int fatti;
+		/** The players who have got on besides the driver: whether it is their trade, how many calls they have been to. */
+		final Map<UUID, int[]> altri = new java.util.LinkedHashMap<>();
+		/** How many calls the pumper has been to; how many of them who drives now. */
+		int fatti, propri;
 		boolean cerca, rientro;
 		long prossima, partiti;
 		Pompieri.Chiamata chiamata;
@@ -71,6 +78,8 @@ final class TurnoVolontario {
 	}
 
 	private static final Map<UUID, Turno> TURNI = new HashMap<>();
+	/** Who rides along without being of the crew: told once. */
+	private static final Set<UUID> OSPITI = new HashSet<>();
 	/** How near the pumper must stop; how slow is standing still. */
 	private static final double ACCANTO = 26, FERMO = 0.05;
 
@@ -84,6 +93,7 @@ final class TurnoVolontario {
 
 	static void clear() {
 		TURNI.clear();
+		OSPITI.clear();
 	}
 
 	static Volontario di(ServerPlayer p) {
@@ -91,7 +101,7 @@ final class TurnoVolontario {
 	}
 
 	static boolean inTurno(ServerPlayer p) {
-		return TURNI.containsKey(p.getUUID());
+		return TURNI.containsKey(p.getUUID()) || TURNI.values().stream().anyMatch(t -> t.altri.containsKey(p.getUUID()));
 	}
 
 	// ------------------------------------------------------------------ at the board
@@ -210,11 +220,16 @@ final class TurnoVolontario {
 			Map.Entry<UUID, Turno> e = i.next();
 			Turno t = e.getValue();
 			ServerPlayer p = city.getServer().getPlayerList().getPlayer(e.getKey());
+			VehicleEntity truck = city.getEntity(t.mezzo) instanceof VehicleEntity v ? v : null;
 			if (p == null || p.level() != city) {
-				lascia(e.getKey(), t);
+				if (truck == null || !passaMano(city, e.getKey(), t, truck)) {
+					lascia(e.getKey(), t);
+				}
 				continue;
 			}
-			VehicleEntity truck = city.getEntity(t.mezzo) instanceof VehicleEntity v ? v : null;
+			if (truck != null) {
+				sale(city, p, t, truck, day, hour);
+			}
 			double now24 = day * 24 + hour;
 			if (now24 > t.fino + 3 || now24 >= t.fino && t.chiamata == null || truck != null && truck.brokenDown()) {
 				finisce(p, city, truck != null && truck.brokenDown() ? "guasto" : "tardi");
@@ -237,6 +252,81 @@ final class TurnoVolontario {
 				chiama(city, p, t, hour);
 			}
 		}
+	}
+
+	private static Equipaggio.Membro membro(ServerPlayer p) {
+		return new Equipaggio.Membro(p.getUUID(), p.getGameProfile().name(), Equipaggio.grado(di(p), Carriere.di(p)));
+	}
+
+	/** Those aboard who are there, the driver first. */
+	private static List<Equipaggio.Membro> equipaggio(ServerLevel city, ServerPlayer driver, Turno t) {
+		List<Equipaggio.Membro> out = new ArrayList<>();
+		out.add(membro(driver));
+		for (UUID u : t.altri.keySet()) {
+			ServerPlayer q = city.getServer().getPlayerList().getPlayer(u);
+			if (q != null && q.level() == city) {
+				out.add(membro(q));
+			}
+		}
+		return out;
+	}
+
+	/** Whoever gets on the pumper with the course done, and has not done a shift yet, is one of the crew. */
+	private static void sale(ServerLevel city, ServerPlayer driver, Turno t, VehicleEntity truck, long day, double hour) {
+		for (net.minecraft.world.entity.Entity e : truck.getPassengers()) {
+			if (!(e instanceof ServerPlayer q) || q == driver || t.altri.containsKey(q.getUUID()) || inTurno(q) || OSPITI.contains(q.getUUID())) {
+				continue;
+			}
+			boolean trade = percheCarriera(q, day, hour) == null;
+			if (!trade && perche(q, t.sede, day, hour) != null) {
+				OSPITI.add(q.getUUID());
+				q.sendSystemMessage(Component.translatable(K + "ospite").withStyle(ChatFormatting.GRAY));
+				continue;
+			}
+			(trade ? FATTO_CARRIERA : FATTO).put(q.getUUID(), trade ? mio(Carriere.di(q), day, hour) : day);
+			t.altri.put(q.getUUID(), new int[] {trade ? 1 : 0, 0});
+			List<Equipaggio.Membro> aboard = equipaggio(city, driver, t);
+			for (Equipaggio.Membro m : aboard) {
+				ServerPlayer one = city.getServer().getPlayerList().getPlayer(m.chi());
+				one.sendSystemMessage(Component.translatable(K + "equipaggio").withStyle(ChatFormatting.AQUA));
+				for (String[] line : Equipaggio.appello(aboard)) {
+					one.sendSystemMessage(Component.translatable(K + "ruolo." + line[0], line[1]).withStyle(ChatFormatting.AQUA));
+				}
+				if (Equipaggio.capo(aboard) == null) {
+					one.sendSystemMessage(Component.translatable(K + "ruolo.capo_sede").withStyle(ChatFormatting.AQUA));
+				}
+				one.sendSystemMessage(Component.translatable(K + "ruolo.colleghi", Equipaggio.colleghi(aboard.size())).withStyle(ChatFormatting.AQUA));
+			}
+		}
+	}
+
+	/** The driver is gone: the first of the others takes the wheel, and the shift goes on. @return whether there is one */
+	private static boolean passaMano(ServerLevel city, UUID gone, Turno t, VehicleEntity truck) {
+		for (UUID u : List.copyOf(t.altri.keySet())) {
+			ServerPlayer q = city.getServer().getPlayerList().getPlayer(u);
+			if (q != null && q.level() == city) {
+				int[] mine = t.altri.remove(u);
+				Turno next = new Turno(t.mezzo, t.sede, t.day, city.getGameTime(), mine[0] == 1, t.fino);
+				next.altri.putAll(t.altri);
+				next.fatti = t.fatti;
+				next.propri = mine[1];
+				next.rientro = t.rientro;
+				next.chiamata = t.chiamata;
+				next.partiti = t.partiti;
+				if (next.chiamata != null) {
+					next.chiamata.guidatore = u;
+				}
+				TURNI.remove(gone);
+				TURNI.put(u, next);
+				VehiclesFeature.affida(truck, u);
+				q.sendSystemMessage(Component.translatable(K + "guida_tu").withStyle(ChatFormatting.GOLD));
+				if (next.chiamata != null && next.chiamata.stato == Pompieri.Stato.GUIDATA) {
+					meta(q, next.chiamata.posto.x(), next.chiamata.posto.z(), Pompieri.K + "caso." + next.chiamata.posto.caso().id());
+				}
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/** Looks for the next call, aside, in the streets round the station. */
@@ -278,17 +368,14 @@ final class TurnoVolontario {
 		}
 		t.chiamata = null;
 		t.fatti++;
-		if (t.mestiere) {
-			p.sendSystemMessage(Component.translatable(K + "fatto_mestiere", t.fatti, Volontario.regole().chiamate()).withStyle(ChatFormatting.GREEN));
-			Carriere.intervento(p, c.posto.caso(), t.day * 31 + t.fatti);
-		} else {
-			Volontario before = di(p), after = (before == null ? Volontario.ISCRITTO : before).intervenuto();
-			p.setAttached(VOLONTARIO, after);
-			long pay = Volontario.regole().paga();
-			EconomyService.earn(p, pay, true, "trapani_mafia.ledger.vigile_volontario", "Vigili del fuoco");
-			p.sendSystemMessage(Component.translatable(K + "fatto", Money.format(pay), after.interventi()).withStyle(ChatFormatting.GREEN));
-			if (after.caposquadra() && !before.caposquadra()) {
-				p.sendSystemMessage(Component.translatable(K + "caposquadra").withStyle(ChatFormatting.GOLD));
+		t.propri++;
+		conta(p, t, t.mestiere, t.propri, c);
+		if (p.level() instanceof ServerLevel there) { // the others of the crew who were there, and have done something
+			for (Map.Entry<UUID, int[]> e : t.altri.entrySet()) {
+				ServerPlayer q = there.getServer().getPlayerList().getPlayer(e.getKey());
+				if (q != null && q.level() == there && c.far(q) < 60 && c.lavoro.mani.getOrDefault(q.getUUID(), 0) > 0) {
+					conta(q, t, e.getValue()[0] == 1, ++e.getValue()[1], c);
+				}
 			}
 		}
 		t.prossima = p.level().getGameTime() + 260;
@@ -304,9 +391,35 @@ final class TurnoVolontario {
 		}
 	}
 
+	/** A call to somebody's name: for a volunteer the pay, for who does it by trade one of those of the shift. */
+	private static void conta(ServerPlayer p, Turno t, boolean trade, int done, Pompieri.Chiamata c) {
+		if (trade) {
+			p.sendSystemMessage(Component.translatable(K + "fatto_mestiere", done, Volontario.regole().chiamate()).withStyle(ChatFormatting.GREEN));
+			Carriere.intervento(p, c.posto.caso(), t.day * 31 + t.fatti);
+			return;
+		}
+		Volontario before = di(p), after = (before == null ? Volontario.ISCRITTO : before).intervenuto();
+		p.setAttached(VOLONTARIO, after);
+		long pay = Volontario.regole().paga();
+		EconomyService.earn(p, pay, true, "trapani_mafia.ledger.vigile_volontario", "Vigili del fuoco");
+		p.sendSystemMessage(Component.translatable(K + "fatto", Money.format(pay), after.interventi()).withStyle(ChatFormatting.GREEN));
+		if (after.caposquadra() && (before == null || !before.caposquadra())) {
+			p.sendSystemMessage(Component.translatable(K + "caposquadra").withStyle(ChatFormatting.GOLD));
+		}
+	}
+
 	private static void finisce(ServerPlayer p, ServerLevel city, String how) {
 		Turno t = TURNI.get(p.getUUID());
-		if (t == null) {
+		if (t == null) { // one of the crew goes home before the others
+			for (Turno o : TURNI.values()) {
+				int[] mine = o.altri.remove(p.getUUID());
+				if (mine != null) {
+					p.sendSystemMessage(Component.translatable(K + how, mine[1]).withStyle(ChatFormatting.GRAY));
+					if (mine[0] == 1) {
+						Carriere.smonta(p, mine[1], Volontario.regole().chiamate());
+					}
+				}
+			}
 			return;
 		}
 		if (p.getVehicle() != null && p.getVehicle().getUUID().equals(t.mezzo)) {
@@ -316,13 +429,27 @@ final class TurnoVolontario {
 		meta(p, 0, 0, "");
 		p.sendSystemMessage(Component.translatable(K + how, t.fatti).withStyle(ChatFormatting.GRAY));
 		if (t.mestiere) {
-			Carriere.smonta(p, t.fatti, Volontario.regole().chiamate());
+			Carriere.smonta(p, t.propri, Volontario.regole().chiamate());
+		}
+		for (Map.Entry<UUID, int[]> e : t.altri.entrySet()) {
+			ServerPlayer q = city.getServer().getPlayerList().getPlayer(e.getKey());
+			if (q == null) {
+				continue;
+			}
+			if (q.getVehicle() != null && q.getVehicle().getUUID().equals(t.mezzo)) {
+				q.stopRiding();
+			}
+			q.sendSystemMessage(Component.translatable(K + how, e.getValue()[1]).withStyle(ChatFormatting.GRAY));
+			if (e.getValue()[0] == 1) {
+				Carriere.smonta(q, e.getValue()[1], Volontario.regole().chiamate());
+			}
 		}
 	}
 
 	/** The pumper goes back; what was being done is done by others. */
 	private static void lascia(UUID who, Turno t) {
 		TURNI.remove(who);
+		OSPITI.clear();
 		if (t.chiamata != null) {
 			t.chiamata.guidatore = null;
 			t.chiamata.lasciata = true;

@@ -647,6 +647,8 @@ PIECES = {
     "corona_vvf": dict(names=("Corona d'alloro", "Laurel Wreath", "Curuna d'addauru"), parts=TALL, sound="grass", hard=0.5, soft=True),
     "casetta_pompieropoli": dict(names=("Casetta di Pompieropoli", "Firefighter Town House", "Casuzza di Pompieròpuli"), parts=BIG, sound="wood", hard=0.8),
     "tavolo_cappellini": dict(names=("Tavolo delle porte aperte", "Open Day Table", "Tàvula dî porti graputi"), parts=BIG, sound="wood", hard=0.8, soft=True),
+    "disegno_vvf": dict(names=("Disegno di un bambino", "Child's Drawing", "Disegnu di un picciriddu"), sound="wood", hard=0.3, soft=True),
+    "targa_vvf": dict(names=("Targa del Comune", "Plaque from the Town", "Targa dû Cumuni"), sound="metal", hard=0.5, soft=True),
     "torta_vvf": dict(names=("Torta per la squadra", "Cake for the Crew", "Torta pâ squatra"), sound="wool", hard=0.3, soft=True, shape=[2, 0, 1, 14, 9, 14]),
     "gazebo_comando": dict(names=("Gazebo del posto di comando", "Command Post Gazebo", "Tenna dû postu di cumannu"), parts=HOUSE, sound="wool", hard=1.5, soft=True),
     "vasca_elicottero": dict(names=("Vasca per l'elicottero", "Helicopter Dip Tank", "Gebbia pi l'elicòttiru"), parts=[(x, 0, z) for z in (0, 1, 2) for x in (0, 1, 2)], sound="wool", hard=1),

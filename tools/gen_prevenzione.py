@@ -16,11 +16,11 @@ from gen_architettura import PACK, Piece
 from gen_arredi_textures import hexc
 from gen_interni import ALL, R
 from gen_interni_textures import Sheet
-from gen_paese import BOLD, SIDES, board, middle
+from gen_paese import BOLD, SIDES, board, font, middle
 from gen_rifatti import shade, smooth, tondo
 
-P, SEGNI, DIVIETO, CASETTA = "prevenzione", "segni_sicurezza", "cartello_fuochi", "casetta_pompieropoli"
-draft.SIZES.update({P: 64, SEGNI: 64, DIVIETO: 64, CASETTA: 64})
+P, SEGNI, DIVIETO, CASETTA, THANKS = "prevenzione", "segni_sicurezza", "cartello_fuochi", "casetta_pompieropoli", "grazie_vvf"
+draft.SIZES.update({P: 64, SEGNI: 64, DIVIETO: 64, CASETTA: 64, THANKS: 64})
 
 
 def q(col, row):
@@ -106,6 +106,38 @@ def textures():
         middle(d, (0, 128, 256, 176), "POMPIEROPOLI", BOLD, 30, "#F4F3EE")
         d.rectangle((0, 176, 255, 255), fill="#F6E3A8")
     board(CASETTA, house, 9903, 0.015, "#A9794A")
+
+    def thanks(d):
+        d.rectangle((0, 0, 159, 111), fill="#F8F5EA")  # a child's drawing: the truck, the ladder, somebody with a big helmet, a cat up a tree, the sun
+        d.pieslice((-26, -26, 30, 30), 0, 90, fill="#F5C93A")
+        for a in range(5):
+            d.line((14, 14, 14 + 34 * math.cos(math.radians(8 + 18 * a)), 14 + 34 * math.sin(math.radians(8 + 18 * a))), fill="#F5C93A", width=3)
+        d.line((4, 100, 156, 97), fill="#4E9A4A", width=7)
+        d.polygon([(30, 62), (94, 60), (95, 88), (30, 90)], fill="#D8342C")
+        d.polygon([(94, 68), (108, 70), (110, 88), (94, 88)], fill="#D8342C")
+        d.rectangle((97, 72, 105, 79), fill="#9CC8E8")
+        for x in (44, 80, 100):
+            d.ellipse((x - 8, 83, x + 8, 99), fill="#2C2F34")
+        d.line((34, 58, 88, 36), fill="#6E767C", width=4)
+        d.line((38, 64, 92, 42), fill="#6E767C", width=4)
+        for k in range(5):
+            d.line((44 + 10 * k, 54 - 4 * k, 48 + 10 * k, 60 - 4 * k), fill="#6E767C", width=3)
+        d.line((132, 98, 131, 58), fill="#8A5A2E", width=8)
+        d.ellipse((112, 26, 154, 66), fill="#4E9A4A")
+        d.ellipse((124, 36, 140, 50), fill="#F08A2C")  # the cat
+        d.polygon([(125, 40), (127, 30), (131, 38)], fill="#F08A2C")
+        d.polygon([(133, 38), (138, 30), (140, 40)], fill="#F08A2C")
+        d.line((18, 94, 20, 74), fill="#2F5C9A", width=6)
+        d.ellipse((12, 60, 28, 76), fill="#F2C7A0")
+        d.pieslice((6, 50, 34, 78), 180, 360, fill="#D8342C")
+        for k, (c, colour) in enumerate(zip("GRAZIE", ("#D8342C", "#2F5C9A", "#4E9A4A", "#F08A2C", "#8A3E9A", "#D8342C"))):
+            d.text((52 + 14 * k, 16 + 3 * (k % 2)), c, fill=colour, font=font(BOLD, 21), anchor="mm")
+        d.rectangle((160, 0, 255, 111), fill="#C9A53E")  # the plaque of a town: brass, a line round it
+        d.rectangle((166, 6, 249, 105), outline="#8A6A1E", width=2)
+        for k, (text, size) in enumerate((("AI VIGILI", 15), ("DEL FUOCO", 15), ("CON", 11), ("GRATITUDINE", 12))):
+            middle(d, (160, 18 + 20 * k, 256, 38 + 20 * k), text, BOLD, size, "#4A3812")
+        d.rectangle((0, 112, 255, 255), fill="#A9794A")
+    board(THANKS, thanks, 9904, 0.012, "#A9794A")
 
 
 def bracket():
@@ -226,10 +258,26 @@ def cake():
     p.write()
 
 
+def on_the_wall():
+    """What one hangs at home: a child's drawing in its frame, the plaque a town sends."""
+    p = Piece("disegno_vvf", THANKS, P)
+    p.box("cornice", (0.6, 3, 15), (15.4, 14, 16), WOOD, ALL)
+    p.box("passepartout", (1.4, 3.8, 14.8), (14.6, 13.2, 15), WHITE, "north")
+    p.box("disegno", (1.8, 4.1, 14.7), (14.2, 12.9, 14.8), R(THANKS, 0, 0, 40, 28), "north")
+    p.box("puntina", (7.6, 13.3, 14.4), (8.4, 14.1, 15), RED, ALL)
+    p.write()
+    p = Piece("targa_vvf", THANKS, P)
+    p.box("legno", (2.4, 2.4, 14.9), (13.6, 14.4, 16), WOOD, ALL)
+    p.box("lastra", (3.4, 3.2, 14.6), (12.6, 13.4, 14.9), BRASS, ALL, {"north": R(THANKS, 40, 0, 64, 28)})
+    for k, (x, y) in enumerate(((3, 2.8), (12.4, 2.8), (3, 13.2), (12.4, 13.2))):
+        p.box("borchia_%d" % k, (x, y, 14.4), (x + 0.8, y + 0.8, 14.9), BRASS, ALL)
+    p.write()
+
+
 if __name__ == "__main__":
     draft.OUT = os.path.join(PACK, "models", "block", P)
     shutil.rmtree(draft.OUT, ignore_errors=True)
     textures()
-    for what in (bracket, way_out, bin_, ban_board, wreath, little_house, caps, cake):
+    for what in (bracket, way_out, bin_, ban_board, wreath, little_house, caps, cake, on_the_wall):
         what()
     print("drafts in", draft.OUT, len(os.listdir(draft.OUT)))

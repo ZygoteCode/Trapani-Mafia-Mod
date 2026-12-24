@@ -19,10 +19,10 @@ public final class PaginaSede {
 	record Riga(long day, Uscita uscita, Comuni.Profilo comune, int minuti) {
 	}
 
-	/** Who reads: what they are among the volunteers (null for nothing), their name for the questions, whether they are on a shift, why they cannot begin one (null when they can), whether they may look the pumper over now. */
-	public record Chi(Volontario v, String who, boolean turno, String no, boolean controlli) {
+	/** Who reads: what they are among the volunteers (null for nothing), their name for the questions, whether they are on a shift, why they cannot begin one (null when they can), whether they may look the pumper over now, how many things have come for them. */
+	public record Chi(Volontario v, String who, boolean turno, String no, boolean controlli, int doni) {
 		public Chi(Volontario v, String who, boolean turno, String no) {
-			this(v, who, turno, no, false);
+			this(v, who, turno, no, false, 0);
 		}
 	}
 
@@ -66,6 +66,10 @@ public final class PaginaSede {
 		Flotta.Mezzo mended = Manutenzione.fermo(s, day);
 		if (mended != null) {
 			w.avviso(t("officina", Component.translatable(mended.tipo().nameKey()), mended.targa()));
+		}
+		if (who != null && who.doni() > 0) {
+			w.buono(Component.translatable(PaginaGrazie.K + (who.doni() == 1 ? "bacheca_uno" : "bacheca"), who.doni()));
+			w.tasto(Component.translatable(PaginaGrazie.K + "tasto"), "vvf:grazie");
 		}
 		if (who != null && who.controlli()) {
 			w.tasto(Component.translatable(Pompieri.K + "controlli.tasto"), "vvf:controlli");

@@ -43,7 +43,7 @@ public final class TrapaniConfig {
 
 	/** Accessibility (phase 16 [NC-95]): read by each client from its own configuration. */
 	public static final class Accessibility {
-		/** Fewer moving effects on the screen: no confetti at Carnival, the scirocco haze much lighter. */
+		/** Fewer moving effects on the screen: no confetti at Carnival, the scirocco haze much lighter, one flame in three, blue lamps that glow instead of flashing. The «hide lightning flashes» of the game does the same for flames and lamps. */
 		public boolean reduceEffects = false;
 	}
 

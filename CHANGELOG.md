@@ -45,6 +45,9 @@
 - **Si dà una mano**: reggere la scala, stendere la manichetta, tenere aperta la gabbietta. Con il gatto non si corre.
 - **Vigile volontario**: quattro lezioni alla bacheca, poi il turno. Suona il gong, si guida l'autopompa con la sirena fino alla chiamata, si lavora con la squadra e si torna in caserma. Dopo dodici interventi si è capo squadra.
 - **Vigile di mestiere**: esce il bando, si studia, si sale di corsa sulla torre, si parla con chi comanda. Poi la graduatoria: dentro, o in attesa che qualcuno rinunci. Dopo il corso e il giuramento, i turni della propria squadra, anche di notte, e cinque gradi da salire. I capi scrivono i rapporti, gli ispettori firmano le pratiche.
+- **Qualcuno ringrazia**: un biglietto di Sofia, sei anni, una torta con un'impronta nella panna, una lettera al giornale, un disegno da appendere in cucina. Mai soldi.
+- **In quattro sull'autopompa**: chi ha il corso sale e fa squadra. Uno guida, il più alto in grado comanda, e se chi guida se ne va il volante passa a un altro.
+- **Meno lampi**: i lampeggianti di tutti i mezzi non superano tre lampi al secondo, e con gli effetti ridotti fanno solo luce. Le fiamme hanno un tetto.
 - **Santa Barbara**: il 4 dicembre la corona d'alloro alla stele dei caduti. Chi è della squadra può portarla. Poi silenzio.
 - **Porte aperte**: una mattina di giugno i bambini in fila con l'elmo che copre gli occhi, le fiamme dipinte da buttare giù con l'acqua, i genitori che fotografano.
 - **Il controllo del mattino**: gomme, freni, bombole, pompa. Quello che si trova va in officina; quello che sfugge si ferma in mezzo alla strada, durante il turno, davanti a tutti.

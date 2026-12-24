@@ -652,7 +652,8 @@ La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala ope
 ✅ Il percorso della torre a tempo, nel cortile interno di Milo [VF-42] (24 dicembre 2026; il salvataggio con la corda resta fuori).
 ✅ La manutenzione: il foglio del mattino con gli strumenti da leggere, il mezzo in officina e il sostituto, il guasto che salta fuori per strada se nessuno l'ha visto [VF-41] (24 dicembre 2026; usura per chilometro e lavaggio restano fuori).
 ✅ Santa Barbara: la messa in Cattedrale, la corona alla stele, il silenzio, il bilancio dell'anno; le porte aperte di giugno con la casetta e gli elmetti [VF-43, VF-44] (24 dicembre 2026; la prova di evacuazione di una scuola resta fuori).
-⏳ Ringraziamenti, droni, ruoli per più giocatori, accessibilità [VF-45, VF-48, VF-49, VF-50].
+✅ I ringraziamenti: il biglietto, la torta, la lettera alla Gazzetta, il disegno, la targa, mai soldi [VF-45]; fino a quattro giocatori sull'autopompa, con i ruoli e chi prende il volante se l'altro esce [VF-49]; il tetto alle fiamme, i lampi mai più di tre al secondo, gli effetti ridotti [VF-50] (25 dicembre 2026; la sala operativa non manda ancora le squadre degli altri giocatori).
+⏳ Il drone pilotato sopra un incendio [VF-48].
 ✅ La città fa largo alla sirena: chi può accosta, poi si riparte uno alla volta [NC2-17].
 ⏳ La coda delle chiamate, uguale per meccanico, carro attrezzi, taxi e soccorsi [NC2-20].
 

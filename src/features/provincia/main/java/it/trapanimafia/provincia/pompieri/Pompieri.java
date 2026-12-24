@@ -173,6 +173,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 		Carriere.register();
 		Officina.register();
 		InFesta.register();
+		Ringraziamenti.register();
 		DialogueOptions.register(new Pompieri());
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
@@ -192,6 +193,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 			Carriere.clear();
 			Officina.clear();
 			InFesta.clear();
+			Ringraziamenti.clear();
 			VitaCaserma.clear();
 			SalaOperativa.clear();
 			giorno = Long.MIN_VALUE;
@@ -233,7 +235,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 				long clock = city.getOverworldClockTime();
 				long day = CityCalendar.day(clock);
 				double hour = CityCalendar.hour(clock);
-				return PaginaSede.di(s, day, hour, aiutanti.di(city.getServer()), new PaginaSede.Chi(TurnoVolontario.di(p), p.getUUID().toString(), TurnoVolontario.inTurno(p), TurnoVolontario.perche(p, s, day, hour), Officina.puo(p, day, hour)), inStrada(s),
+				return PaginaSede.di(s, day, hour, aiutanti.di(city.getServer()), new PaginaSede.Chi(TurnoVolontario.di(p), p.getUUID().toString(), TurnoVolontario.inTurno(p), TurnoVolontario.perche(p, s, day, hour), Officina.puo(p, day, hour), Ringraziamenti.di(p).pronti(day).size()), inStrada(s),
 						s.id().equals("birgi") ? new PaginaSede.Pista(PistaBirgi.migliori(city), PistaBirgi.perche(p, hour)) : null);
 			}
 
@@ -242,6 +244,10 @@ public final class Pompieri implements DialogueOptions.Provider {
 				Sedi.Sede s = Sedi.di(about);
 				if (action.equals("ospiti")) {
 					Pagine.apri(p, "vvf_ospiti:" + about);
+					return;
+				}
+				if (action.equals("grazie")) {
+					Pagine.apri(p, "vvf_grazie:" + about);
 					return;
 				}
 				if (action.equals("bilancio")) {
@@ -335,7 +341,9 @@ public final class Pompieri implements DialogueOptions.Provider {
 		if (now % 20 == 12) {
 			TurnoVolontario.tick(city);
 			Carriere.tick(city);
+			Ringraziamenti.tick(city);
 		}
+		Ringraziamenti.mangiano(city, now);
 		CampoProve.tick(city, now);
 		InFesta.tick(city, now);
 		Rimessa.tick(city, now);
@@ -769,6 +777,9 @@ public final class Pompieri implements DialogueOptions.Provider {
 				FactionsFeature.setProfile(p, FactionsFeature.profile(p).withReputation(Profile.CITY, helped ? 2 : 1));
 			}
 			PhoneService.notify(p, Component.translatable(K + "mittente"), "comune", Component.translatable(K + (helped ? "grazie_mano" : "grazie_chiamata"), town));
+			if (helped) {
+				Ringraziamenti.aiutato(p, c.posto.caso(), c.comune, day);
+			}
 			if (helped && !c.del.isEmpty()) {
 				Map<String, String> all = new HashMap<>(aiutanti.di(city.getServer()));
 				all.merge(c.del, p.getGameProfile().name(), (a, b) -> a.contains(b) ? a : a + ", " + b);

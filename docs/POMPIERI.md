@@ -141,6 +141,15 @@ Provato: chi sa il 95% delle risposte e corre in 30 secondi vince quasi sempre; 
 ## Il percorso della torre (`Percorso`, `CampoProve`)
 Nel cortile interno di Milo, dalle 8 alle 19, da chi tiene il cronometro: due sacchi di sabbia fino al segno, il muro da scavalcare, la trave senza toccare terra, il manichino in spalla fin dentro la torre, sedici blocchi di scala e la campana. Il tempo parte al fischio. Chi salta qualcosa viene richiamato e torna indietro; volare ferma il cronometro. I tempi migliori vanno alla bacheca insieme a quelli di tre colleghi inventati. Una corsa perfetta calcolata sul terreno vero dura 20 secondi. Pezzi in `tools/gen_esercitazioni.py`; anteprima con `TRAPANI_PAESE="vvf/percorso"`.
 
+## I ringraziamenti (`Grazie`, `Ringraziamenti`, `PaginaGrazie`)
+Chi dà una mano in un intervento, anche da passante, trova qualcosa alla bacheca di una sede dal giorno dopo: il biglietto di un bambino la prima volta, una torta alla quarta, una lettera alla Gazzetta all'ottava, un disegno in cornice alla tredicesima, la targa del Comune alla venticinquesima; poi una cosa piccola ogni dieci interventi. Le parole dipendono da che cosa è successo e da dove. La torta si taglia per tutti: otto fette, una a testa, e anche la squadra mangia. Disegno e targa si appendono in casa. **Mai soldi**: un test controlla che il codice dei ringraziamenti non tocchi l'economia.
+
+## In quattro sull'autopompa (`Equipaggio`, `TurnoVolontario`)
+Chi ha fatto il corso e sale sull'autopompa di un altro giocatore entra nell'equipaggio, da volontario o di mestiere. Chi guida guida; capo squadra è il grado più alto a bordo e, a pari grado, non chi è al volante; i posti vuoti sono di colleghi della sede. Ogni intervento conta per chi era sul posto e ha dato almeno una mano. Se chi guida esce dal gioco il volante passa al primo degli altri e il turno continua. Chi non ha il corso resta ospite.
+
+## Effetti e luci (`core/Effetti`, `world/client/EffettiClient`)
+Fiamme e fumo hanno un tetto per tutti: 64 particelle per tick, da qualunque parte arrivino. Con `accessibility.reduceEffects` della mod, o con «Nascondi lampi dei fulmini» nelle opzioni di accessibilità del gioco, se ne disegna una su tre e i lampeggianti fanno luce a turno senza lampeggiare. Per tutti gli altri i lampi non sono mai più di tre al secondo; prima erano cinque.
+
 ## Santa Barbara, 4 dicembre (`SantaBarbara`, `InFesta`, `PaginaFesta`)
 Giorno 25 del ciclo, sul programma vero pubblicato dal Comando: messa in Cattedrale, corona alla stele dei caduti alle 11:30, bilancio dell'anno in aula magna, pranzo con famiglie e pensionati. Un'ora di gioco dura cinquanta secondi, quindi le parti della mattina sono allungate.
 

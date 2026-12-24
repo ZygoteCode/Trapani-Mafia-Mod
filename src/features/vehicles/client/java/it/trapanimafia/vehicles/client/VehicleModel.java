@@ -77,9 +77,9 @@ public final class VehicleModel extends EntityModel<VehicleRenderState> {
 		show(load, state.seller);
 		show(umbrella, state.seller && !state.cityDriver);
 		// the blue lights: two short flashes on one side, then two on the other
-		float beat = state.beat % 16;
-		show(right, state.siren && (beat < 2.4f || beat >= 4 && beat < 6.4f));
-		show(left, state.siren && (beat >= 8 && beat < 10.4f || beat >= 12 && beat < 14.4f));
+		boolean few = it.trapanimafia.world.client.EffettiClient.pochi();
+		show(right, state.siren && it.trapanimafia.core.Effetti.lampo(state.beat, false, few));
+		show(left, state.siren && it.trapanimafia.core.Effetti.lampo(state.beat, true, few));
 		wheels.gira(state.road, state.steer);
 		tools.muove(state.opera);
 		if (fork != null && glass == null) {

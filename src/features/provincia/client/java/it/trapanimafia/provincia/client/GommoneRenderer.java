@@ -45,9 +45,9 @@ public final class GommoneRenderer extends EntityRenderer<GommoneEntity, Gommone
 			wheel.zRot = state.sterzo * 1.4f;
 			screw.zRot = state.giri * 3;
 			pilot.visible = !state.guidato;
-			int beat = (int) (state.age * 8) % 8;
-			right.visible = state.lampi && (beat == 0 || beat == 2);
-			left.visible = state.lampi && (beat == 4 || beat == 6);
+			boolean few = it.trapanimafia.world.client.EffettiClient.pochi();
+			right.visible = state.lampi && it.trapanimafia.core.Effetti.lampo(state.age * 20, false, few);
+			left.visible = state.lampi && it.trapanimafia.core.Effetti.lampo(state.age * 20, true, few);
 		};
 	}
 

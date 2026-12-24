@@ -166,6 +166,8 @@
 | `CarrieraTest` | vigile di mestiere: il percorso corso sul terreno vero di Milo, chi salta una prova torna indietro, il concorso con chi sa molto e chi sa poco, i gradi, le quattro squadre senza buchi, una sola risposta giusta in ogni rapporto, tutte le parole nelle tre lingue |
 | `ManutenzioneTest` | la manutenzione: ogni guasto si legge sullo strumento, nessuna sede resta senza mezzi, a Milo il mezzo in officina non è anche al suo posto e ci sta |
 | `SantaBarbaraTest` | Santa Barbara e le porte aperte: il giorno giusto, le parti della mattina una dopo l'altra, i numeri del bilancio che tornano, ognuno al suo posto e nessuno sulla strada dei mezzi |
+| `GrazieTest`, `EquipaggioTest` | i ringraziamenti che arrivano il giorno dopo e non sono mai soldi; più giocatori sull'autopompa, ogni ruolo coperto, uno solo che comanda |
+| `EffettiTest` | il tetto a fiamme e fumo per tick, un terzo con gli effetti ridotti, mai più di tre lampi in un secondo da qualunque istante si cominci a contare |
 | `PrevenzioneTest` | la prevenzione: chi è in regola non prende multe e spende poco, chi non fa niente paga, l'assicurazione restituisce solo a chi chiede il rapporto; i cartelli del divieto accanto a sette boschi; un mezzo per ogni festa; i campi puliti non bruciano |
 | `ProvaPistaTest` | la prova di Birgi: chi mira spegne, chi non mira finisce l'acqua, il percorso del mezzo libero sul terreno vero; i rinforzi di Pantelleria sbarcano solo con il traghetto |
 | `CentraleTest`, `SalaScreenTest` | la sala operativa: nessun mezzo in due posti, nessuna chiamata senza fine, il server che ritrova il punteggio del client, tutto ciò che si clicca dentro lo schermo; scrive i disegni per `tools/preview_sala.py` |

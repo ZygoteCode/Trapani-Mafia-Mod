@@ -132,7 +132,7 @@ class ManutenzioneTest {
 			broken++;
 		}
 		assertNotNull(Manutenzione.fermo(milo, broken));
-		all.put("bacheca", PaginaSede.di(milo, broken, 9, Map.of(), new PaginaSede.Chi(new Volontario(4, 1, 13), "a", false, null, true), List.of(), null));
+		all.put("bacheca", PaginaSede.di(milo, broken, 9, Map.of(), new PaginaSede.Chi(new Volontario(4, 1, 13), "a", false, null, true, 2), List.of(), null));
 		PagineScritte.scrive("vvf_officina", all);
 		for (Voce v : Voce.values()) {
 			PagineScritte.testo(net.minecraft.network.chat.Component.translatable(Pompieri.K + "controlli.era", net.minecraft.network.chat.Component.translatable(Pompieri.K + "controlli.voce." + v.id())));
