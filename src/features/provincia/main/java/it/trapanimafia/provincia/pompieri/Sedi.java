@@ -30,39 +30,75 @@ public final class Sedi {
 		}
 	}
 
-	private static List<Sede> all;
+	private static List<Sede> fixed;
+	/** The posts that are on duty in these days, besides the stations of always; and all of them together. Told by the server, day by day. */
+	private static volatile List<Sede> all;
 
 	private Sedi() {
 	}
 
-	public static synchronized List<Sede> all() {
-		if (all == null) {
-			List<Sede> out = new ArrayList<>();
-			try (InputStream in = Sedi.class.getResourceAsStream("/data/trapani_mafia/pompieri/sedi.json")) {
-				for (JsonElement e : JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonArray()) {
-					JsonArray v = e.getAsJsonArray();
-					out.add(new Sede(v.get(0).getAsString(), v.get(1).getAsString(), v.get(2).getAsInt(), v.get(3).getAsInt(), v.get(4).getAsDouble(), v.get(5).getAsDouble(), v.get(6).getAsFloat(), v.get(7).getAsInt(),
-							v.get(8).getAsInt(), v.get(9).getAsInt(), v.get(10).getAsBoolean(), v.get(11).getAsBoolean()));
-				}
-			} catch (IOException e) {
-				throw new UncheckedIOException(e);
+	/** Those of a file: the stations, or the yards where a post may be. */
+	static List<Sede> leggi(String file) {
+		List<Sede> out = new ArrayList<>();
+		try (InputStream in = Sedi.class.getResourceAsStream("/data/trapani_mafia/pompieri/" + file)) {
+			for (JsonElement e : JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonArray()) {
+				JsonArray v = e.getAsJsonArray();
+				out.add(new Sede(v.get(0).getAsString(), v.get(1).getAsString(), v.get(2).getAsInt(), v.get(3).getAsInt(), v.get(4).getAsDouble(), v.get(5).getAsDouble(), v.get(6).getAsFloat(), v.get(7).getAsInt(),
+						v.get(8).getAsInt(), v.get(9).getAsInt(), v.get(10).getAsBoolean(), v.get(11).getAsBoolean()));
 			}
-			all = List.copyOf(out);
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
 		}
-		return all;
+		return List.copyOf(out);
+	}
+
+	/** The nine of always. */
+	public static synchronized List<Sede> fisse() {
+		if (fixed == null) {
+			fixed = leggi("sedi.json");
+		}
+		return fixed;
+	}
+
+	/** Those that are on duty now: the stations, and the posts of the summer or of all the year ({@link Presidi}). */
+	public static List<Sede> all() {
+		List<Sede> now = all;
+		return now == null ? fisse() : now;
+	}
+
+	/** With some posts besides. */
+	static List<Sede> con(List<Sede> posts) {
+		List<Sede> out = new ArrayList<>(fisse());
+		out.addAll(posts);
+		return List.copyOf(out);
+	}
+
+	/** Which posts are on duty from now on. */
+	static void presidi(List<Sede> posts) {
+		all = posts.isEmpty() ? null : con(posts);
 	}
 
 	public static Sede di(String id) {
-		return all().stream().filter(s -> s.id().equals(id)).findFirst().orElse(null);
+		return fisse().stream().filter(s -> s.id().equals(id)).findFirst().orElseGet(() -> Presidi.tutti().stream().filter(s -> s.id().equals(id)).findFirst().orElse(null));
 	}
 
 	/** The one that comes to a place: the nearest of those that go to the towns. Favignana waits for a boat, but in the game nobody waits that long. */
 	public static Sede vicina(double x, double z) {
-		Sede best = all().getFirst();
-		for (Sede s : all()) {
+		return vicina(all(), x, z);
+	}
+
+	/** The one among some. */
+	static Sede vicina(List<Sede> some, double x, double z) {
+		Sede best = some.getFirst();
+		for (Sede s : some) {
 			best = s.territorio() && s.km(x, z) < best.km(x, z) ? s : best;
 		}
 		return best;
+	}
+
+	/** After how many minutes of the board they are there: a kilometre and a bit a minute with the siren on, and two to get off. */
+	public static int minuti(double km) {
+		return Math.max(3, (int) Math.round(2 + km * 1.25));
 	}
 
 	/** The towns a station goes to: those it is the nearest one to. */

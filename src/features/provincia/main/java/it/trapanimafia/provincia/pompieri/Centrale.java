@@ -102,7 +102,7 @@ public final class Centrale {
 
 	/** The stations one may send. */
 	public static List<Sedi.Sede> sedi() {
-		return Sedi.all().stream().filter(s -> s.territorio() && !Comuni.of(s.comune()).isola()).toList();
+		return Sedi.fisse().stream().filter(s -> s.territorio() && !Comuni.of(s.comune()).isola()).toList();
 	}
 
 	public List<Voce> voci() {

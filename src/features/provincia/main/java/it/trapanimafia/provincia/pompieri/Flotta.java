@@ -70,6 +70,10 @@ public final class Flotta {
 
 	public static List<Mezzo> di(Sedi.Sede s) {
 		read();
+		if (Presidi.presidio(s)) { // a pumper and a pick-up for the fields
+			int k = Presidi.tutti().indexOf(s);
+			return List.of(new Mezzo(VehicleType.AUTOPOMPA, String.format(Locale.ROOT, "VF %05d", 30_011 + 53 * k)), new Mezzo(VehicleType.FUORISTRADA_VVF, String.format(Locale.ROOT, "VF %05d", 32_017 + 59 * k)));
+		}
 		return all.getOrDefault(s.id(), List.of());
 	}
 

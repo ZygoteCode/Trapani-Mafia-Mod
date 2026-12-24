@@ -11,6 +11,7 @@ import it.trapanimafia.phone.PhoneService;
 import it.trapanimafia.provincia.Opere;
 import it.trapanimafia.provincia.ProvinciaServer;
 import it.trapanimafia.provincia.StatoProvincia;
+import it.trapanimafia.provincia.pompieri.Presidi;
 import it.trapanimafia.realestate.Pagine;
 import it.trapanimafia.realestate.compra.Pagina;
 import it.trapanimafia.residents.entity.CittadinoEntity;
@@ -184,6 +185,16 @@ public final class Scrivania implements DialogueOptions.Provider {
 					}
 					FOGLIO.put(p.getUUID(), "scrivania");
 				}
+			}
+			case "presidio" -> {
+				if (Presidi.perche(s, c.id(), g.cassa, day) != null) {
+					return;
+				}
+				Presidi.Stato what = Presidi.chiede(s, c.id());
+				g.cassa -= Presidi.costo(what);
+				Presidi.domanda(s, c.id(), day);
+				g.atto(day, "presidio_chiesto", what.id());
+				dice(p, ChatFormatting.GREEN, "soccorso.partita", Presidi.RISPOSTA);
 			}
 			case "dimissioni" -> {
 				s.nota(day, c.id(), "dimissioni", town.giocatore.nome);

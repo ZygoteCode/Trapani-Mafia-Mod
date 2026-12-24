@@ -258,6 +258,19 @@ def cake():
     p.write()
 
 
+def ribbon():
+    """The ribbon of an inauguration, between two posts, before somebody cuts it."""
+    p = Piece("nastro_tricolore", P)
+    for k, x in enumerate((1.4, 28.6)):
+        p.box("base_%d" % k, (x - 1.2, 0, 6.8), (x + 3.2, 0.8, 11.2), DARK, ALL)
+        p.box("paletto_%d" % k, (x, 0.8, 8), (x + 2, 14, 10), BRASS, SIDES + " up")
+    for k, paint in enumerate((R(P, 42, 16, 47, 32), R(P, 37, 16, 42, 32), R(P, 32, 16, 37, 32))):  # who looks at it has the green on the left
+        p.box("nastro_%d" % k, (3.4 + 8.4 * k, 10.2 - 0.5 * (k == 1), 8.8), (11.8 + 8.4 * k, 12.6 - 0.5 * (k == 1), 9.2), paint, ALL)
+    p.box("fiocco_a", (13.2, 9.4, 8.2), (15.8, 12.6, 8.8), R(P, 32, 16, 37, 32), ALL, turn=("z", 24, (16, 11, 8.5)))
+    p.box("fiocco_b", (16.2, 9.4, 8.2), (18.8, 12.6, 8.8), R(P, 42, 16, 47, 32), ALL, turn=("z", -24, (16, 11, 8.5)))
+    p.write()
+
+
 def on_the_wall():
     """What one hangs at home: a child's drawing in its frame, the plaque a town sends."""
     p = Piece("disegno_vvf", THANKS, P)
@@ -278,6 +291,6 @@ if __name__ == "__main__":
     draft.OUT = os.path.join(PACK, "models", "block", P)
     shutil.rmtree(draft.OUT, ignore_errors=True)
     textures()
-    for what in (bracket, way_out, bin_, ban_board, wreath, little_house, caps, cake, on_the_wall):
+    for what in (bracket, way_out, bin_, ban_board, wreath, little_house, caps, cake, ribbon, on_the_wall):
         what()
     print("drafts in", draft.OUT, len(os.listdir(draft.OUT)))

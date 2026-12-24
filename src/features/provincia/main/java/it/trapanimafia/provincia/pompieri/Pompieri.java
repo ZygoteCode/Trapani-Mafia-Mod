@@ -19,6 +19,7 @@ import it.trapanimafia.personaggi.CitizenAccessories;
 import it.trapanimafia.personaggi.PersonaggiFeature;
 import it.trapanimafia.personaggi.fauna.AnimaleEntity;
 import it.trapanimafia.phone.PhoneService;
+import it.trapanimafia.provincia.ProvinciaServer;
 import it.trapanimafia.provincia.Volontari;
 import it.trapanimafia.provincia.pompieri.Lavoro.Esito;
 import it.trapanimafia.provincia.pompieri.Uscite.Uscita;
@@ -174,6 +175,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 		Officina.register();
 		InFesta.register();
 		Ringraziamenti.register();
+		NastroPresidio.register();
 		DialogueOptions.register(new Pompieri());
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
@@ -192,8 +194,10 @@ public final class Pompieri implements DialogueOptions.Provider {
 			CampoProve.clear();
 			Carriere.clear();
 			Officina.clear();
+			Sedi.presidi(List.of());
 			InFesta.clear();
 			Ringraziamenti.clear();
+			NastroPresidio.clear();
 			VitaCaserma.clear();
 			SalaOperativa.clear();
 			giorno = Long.MIN_VALUE;
@@ -207,11 +211,11 @@ public final class Pompieri implements DialogueOptions.Provider {
 		Usi.on(Pompieri::mano, Caso.pezzi().toArray(String[]::new));
 		Usi.on(Pompieri::idrante, "idrante_colonna");
 		// the stations: the board, a pumper that waits
-		SetUps.register((long day) -> Sedi.all().stream().map(s -> new SetUps.SetUp("vvf/bacheca/" + s.id(), s.bx(), s.bz(), 0, 24,
+		SetUps.register((long day) -> inServizio(day).stream().map(s -> new SetUps.SetUp("vvf/bacheca/" + s.id(), s.bx(), s.bz(), 0, 24,
 				() -> new Pieces().add("bacheca_pompieri", s.bx(), CityTerrain.standY(s.bx(), s.bz()), s.bz(), s.way()).blocks())).toList());
 		Soste.register(day -> {
 			List<Soste.Sosta> out = new ArrayList<>();
-			for (Sedi.Sede s : Sedi.all()) {
+			for (Sedi.Sede s : inServizio(day)) {
 				for (Rimessa.Presenza w : Rimessa.presenze(s, day)) {
 					out.add(new Soste.Sosta(w.tipo(), Flotta.livrea(w.tipo(), s, null), w.x(), w.z(), w.yaw(), false, "", w.dalle(), w.alle()));
 				}
@@ -313,6 +317,11 @@ public final class Pompieri implements DialogueOptions.Provider {
 				}))));
 	}
 
+	/** The stations of a day, with the posts that are on duty: for who asks before the day has been looked at. */
+	private static List<Sedi.Sede> inServizio(long day) {
+		return Sedi.con(Presidi.attivi(ProvinciaServer.seen, day));
+	}
+
 	/** The call a form is of: only who has made it reads it. */
 	private static Chiamata scheda(ServerPlayer p, String about) {
 		return ATTIVE.stream().filter(c -> String.valueOf(c.id).equals(about) && p.getUUID().equals(c.chi)).findFirst().orElse(null);
@@ -338,10 +347,14 @@ public final class Pompieri implements DialogueOptions.Provider {
 
 	private static void tick(ServerLevel city) {
 		long now = city.getGameTime();
+		if (now % 40 == 1) {
+			Sedi.presidi(Presidi.attivi(ProvinciaServer.seen, CityCalendar.day(city.getOverworldClockTime())));
+		}
 		if (now % 20 == 12) {
 			TurnoVolontario.tick(city);
 			Carriere.tick(city);
 			Ringraziamenti.tick(city);
+			NastroPresidio.tick(city);
 		}
 		Ringraziamenti.mangiano(city, now);
 		CampoProve.tick(city, now);

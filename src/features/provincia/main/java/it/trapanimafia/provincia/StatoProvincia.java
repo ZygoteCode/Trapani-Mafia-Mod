@@ -45,6 +45,8 @@ public final class StatoProvincia {
 		public boolean commissariato;
 		public Map<String, Long> esclusi = new LinkedHashMap<>();
 		public it.trapanimafia.provincia.politica.Petizione petizione;
+		/** The post of the fire brigade: what the town has, what it has asked for (phase 26 [VF-33]). */
+		public it.trapanimafia.provincia.pompieri.Presidi.Dati presidio = new it.trapanimafia.provincia.pompieri.Presidi.Dati();
 		/** The last day the opposition of a player has asked something in the council. */
 		public long interrogazione = -100;
 		/** What people think of the mayor, 0 to 100. */
@@ -161,6 +163,7 @@ public final class StatoProvincia {
 		Demografia.avanza(this, day);
 		Rinascita.avanza(this, day);
 		Turismo.avanza(this, day);
+		it.trapanimafia.provincia.pompieri.Presidi.avanza(this, day);
 		if (it.trapanimafia.world.live.Flotta.fermo(day) != it.trapanimafia.world.live.Flotta.fermo(day - 1)) {
 			fatto(day, "mazara_del_vallo", it.trapanimafia.world.live.Flotta.fermo(day) ? "raccolto_fermo" : "raccolto_fermo_fine");
 		}

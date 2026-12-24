@@ -5,6 +5,7 @@ import it.trapanimafia.core.provincia.Comuni.Problema;
 import it.trapanimafia.provincia.Opere;
 import it.trapanimafia.provincia.Sedute;
 import it.trapanimafia.provincia.StatoProvincia;
+import it.trapanimafia.provincia.pompieri.Presidi;
 import it.trapanimafia.realestate.compra.Pagina;
 import net.minecraft.network.chat.Component;
 
@@ -15,7 +16,7 @@ import java.util.Map;
 /** The desk of a mayor who is a player (phase 24): the promises, and then, sheet by sheet, the letter of the morning, the giunta, the budget, the ordinances, the tender, the notices. Pure. */
 public final class PaginaMandato {
 	private static final String K = "trapani_mafia.mandato.";
-	public static final List<String> FOGLI = List.of("scrivania", "posta", "giunta", "bilancio", "ordinanze", "gara", "albo");
+	public static final List<String> FOGLI = List.of("scrivania", "posta", "giunta", "bilancio", "ordinanze", "gara", "soccorso", "albo");
 
 	private PaginaMandato() {
 	}
@@ -43,6 +44,7 @@ public final class PaginaMandato {
 			case "bilancio" -> bilancio(w, c, p, g, from, day);
 			case "ordinanze" -> ordinanze(w, g, day);
 			case "gara" -> gara(w, c, p, g);
+			case "soccorso" -> soccorso(w, s, c, g, day);
 			case "albo" -> albo(w, c, g, day);
 			default -> {
 				scrivania(w, c, p, g, day);
@@ -85,7 +87,7 @@ public final class PaginaMandato {
 		if (p.opera.fase == Opere.Fase.GARA && g.busta < 0) {
 			w.tasto(t("tasto.gara"), "mandato:foglio:gara");
 		}
-		for (String sheet : List.of("giunta", "bilancio", "ordinanze", "albo")) {
+		for (String sheet : c.isola() ? List.of("giunta", "bilancio", "ordinanze", "albo") : List.of("giunta", "bilancio", "ordinanze", "soccorso", "albo")) {
 			w.tasto(t("tasto." + sheet), "mandato:foglio:" + sheet);
 		}
 		w.piccolo(t("consiglio", Sedute.prossima(c, day) - day));
@@ -170,6 +172,30 @@ public final class PaginaMandato {
 		}
 	}
 
+	/** Who comes when somebody calls the fire brigade, after how long, and the post one may ask for (phase 26 [VF-33]). */
+	private static void soccorso(Pagina.Penna w, StatoProvincia s, Comuni.Profilo c, Governo g, long day) {
+		w.titolo(t("soccorso"));
+		var posts = Presidi.attivi(s, day);
+		w.dato(t("soccorso.viene"), Component.literal(Comuni.of(Presidi.viene(c, posts).comune()).nome()));
+		w.dato(t("soccorso.minuti"), Component.literal(String.valueOf(Presidi.minuti(c, posts))));
+		w.dato(t("soccorso.presidio"), t("soccorso.stato." + Presidi.stato(s, c.id()).id()));
+		w.dato(t("soccorso.chiamate"), Component.literal(String.valueOf(Presidi.chiamate(c.id(), day))));
+		w.riga();
+		Presidi.Stato next = Presidi.chiede(s, c.id());
+		String why = Presidi.perche(s, c.id(), g.cassa, day);
+		if (next != null) {
+			w.testo(t("soccorso.spiega." + next.id(), euro(Presidi.costo(next))));
+		}
+		if (why == null) {
+			w.dato(t("cassa"), Component.literal(euro(g.cassa)));
+			w.tasto(t("soccorso.chiedo." + next.id()), "mandato:presidio");
+		} else if (why.equals("chiesto")) {
+			w.avviso(t("soccorso.no.chiesto", Presidi.RISPOSTA - (day - s.paesi.get(c.id()).presidio.chiesto)));
+		} else {
+			w.piccolo(t("soccorso.no." + why, Presidi.LONTANO));
+		}
+	}
+
 	private static void gara(Pagina.Penna w, Comuni.Profilo c, StatoProvincia.Paese p, Governo g) {
 		w.titolo(t("gara"));
 		if (p.opera.fase != Opere.Fase.GARA || g.busta >= 0) {
@@ -192,7 +218,7 @@ public final class PaginaMandato {
 		w.titolo(t("albo", c.nome()));
 		w.piccolo(t("albo.quanto", Governo.AFFISSO));
 		for (Governo.Atto a : g.albo.subList(0, Math.min(24, g.albo.size()))) {
-			Component word = a.tipo().startsWith("ordinanza") ? t("ordinanza." + a.dato()) : a.tipo().equals("lettera") ? t("lettera.oggetto." + a.dato()) : Component.literal(a.dato());
+			Component word = a.tipo().startsWith("presidio") ? t("soccorso.stato." + a.dato()) : a.tipo().startsWith("ordinanza") ? t("ordinanza." + a.dato()) : a.tipo().equals("lettera") ? t("lettera.oggetto." + a.dato()) : Component.literal(a.dato());
 			w.testo(t("atto", a.numero(), day - a.giorno(), t("atto." + a.tipo(), word)));
 		}
 		if (g.albo.isEmpty()) {

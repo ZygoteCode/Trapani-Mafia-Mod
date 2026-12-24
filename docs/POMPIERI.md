@@ -84,6 +84,15 @@ La mappa non segna idranti: il generatore ne mette uno circa ogni cento metri su
 ## Le caserme
 `data/trapani_mafia/pompieri/sedi.json`, scritto da `PompieriTest.theStations` con `TRAPANI_SEDI=1`. Cinque sono nella mappa: comando di contrada Milo, nucleo nautico del porto, aeroporto di Birgi, Marsala, Castelvetrano. **Alcamo, Mazara, Pantelleria e i volontari di Salemi esistono ma la mappa non li segna: stanno in un piazzale libero del comune, il posto vero è da verificare.** Porto e Birgi non coprono i paesi. Davanti a ciascuna: un'autopompa che aspetta e la bacheca con turno, uscite di oggi e di ieri, chi ha dato una mano, tempi per ogni comune.
 
+### I presidi nei paesi lontani (`Presidi`, `NastroPresidio`)
+Sulla carta della provincia nove sedi sono poche: da quella più vicina ci vogliono circa 30 minuti fino a San Vito, 29 fino a Poggioreale, 27 fino a Salaparuta (minuti di gioco, 2 più 1,25 per chilometro). Perciò esistono i presidi: un mezzo, cinque persone, la bacheca.
+
+- **Custonaci d'estate**, da giugno a settembre, come il presidio rurale vero aperto nel 2024. Quando è in servizio copre anche San Vito, che scende da 30 a 16 minuti, e le chiamate di quella zona passano sulla sua bacheca.
+- **Il sindaco giocatore** trova nel suo ufficio il foglio «Vigili del fuoco»: chi viene, in quanto, quante chiamate all'anno. Se la caserma è a 13 minuti o più può chiedere il presidio estivo (20.000 €) e poi quello di tutto l'anno (45.000 €). La risposta arriva dopo nove giorni; una volta su quattro è «non ci sono uomini», i soldi tornano in cassa e la seconda volta è sì.
+- **L'inaugurazione**: nastro tricolore, vigili in divisa da cerimonia, gente che applaude. Se governa un giocatore il nastro lo taglia lui, con un clic; se no, a mezzogiorno, chi governa.
+- I piazzali (`presidi.json`, uno per ognuno dei diciassette comuni senza caserma) sono posti liberi trovati sulla mappa da `PresidiTest` con `TRAPANI_PRESIDI=1`: **dove sarebbe davvero un presidio non lo sappiamo**. La sala operativa si gioca sempre con le sedi di sempre.
+- Nell'app Provincia la pagina di ogni comune dice da dove vengono i vigili e in quanto, e la carta degli incendi elenca chi aspetta di più.
+
 ### Il comando di contrada Milo (`world/gen/monument/CasermaMilo`)
 Costruito sulla pianta vera dell'edificio, più la torre di addestramento, su un piazzale spianato (`world/Spianate`, quota 99). Dentro: rimessa con otto porte, sala operativa con la vetrata sui mezzi, atrio, prevenzione incendi, ufficio del comandante, mensa e cucina, spogliatoi, palestra, magazzino, autorespiratori, officina; al primo piano camerate, sala ricreativa e il palo per scendere. In cortile la stele per i caduti, con la lampada sempre accesa. **La forma è vera, la disposizione delle stanze è inventata**: nessuna fonte la descrive. I 15 pezzi d'arredo sono in `tools/gen_caserma.py`.
 

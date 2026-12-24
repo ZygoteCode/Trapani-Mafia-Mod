@@ -38,6 +38,7 @@ import it.trapanimafia.provincia.Racconto;
 import it.trapanimafia.provincia.Rinascita;
 import it.trapanimafia.provincia.Soci;
 import it.trapanimafia.provincia.StatoProvincia;
+import it.trapanimafia.provincia.pompieri.Presidi;
 import it.trapanimafia.provincia.Torneo;
 import it.trapanimafia.provincia.Strade;
 import it.trapanimafia.provincia.Tratte;
@@ -263,6 +264,7 @@ final class ProvinciaApp implements PhoneApps.App {
 			g.fill(x, y, x + w * danger / 100, y + 7, new int[] {0xFF5E9E4A, 0xFFE8C22A, 0xFFE8842A, 0xFFC02B22}[level.ordinal()]);
 			y = wrap(g, font, Component.translatable("trapani_mafia.fuoco.rischio", Component.translatable("trapani_mafia.fuoco.livello." + level.name().toLowerCase(Locale.ROOT))).withStyle(ChatFormatting.BOLD), x, y + 10, w, INK);
 			y = wrap(g, font, Component.translatable("trapani_mafia.fuoco.consiglio." + level.name().toLowerCase(Locale.ROOT)), x, y, w, SOFT) + 3;
+			y = farthest(g, font, x, y, w, s);
 		} else if (theme == Problema.SPOPOLAMENTO) {
 			y = leaving(g, font, x, y, w, s);
 		} else if (theme == Problema.TURISMO) {
@@ -271,6 +273,23 @@ final class ProvinciaApp implements PhoneApps.App {
 		y = wrap(g, font, Component.translatable(KEY + "meteo", Racconto.SCHERMO.tempo(s.giorno)), x, y, w, SOFT) + 3;
 		y = wrap(g, font, Component.translatable(KEY + "ultime").withStyle(ChatFormatting.BOLD), x, y, w, HEAD);
 		return news(g, font, x, y, w, s, null, 6);
+	}
+
+	/** The towns that wait longest for the fire brigade, with the posts that are on duty now. */
+	private int farthest(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s) {
+		var posts = Presidi.attivi(s, s.giorno);
+		y = wrap(g, font, Component.translatable(KEY + "soccorso.titolo").withStyle(ChatFormatting.BOLD), x, y, w, HEAD);
+		for (Comuni.Profilo c : Comuni.all().stream().filter(o -> !o.isola()).sorted(java.util.Comparator.comparingInt((Comuni.Profilo o) -> -Presidi.minuti(o, posts))).limit(8).toList()) {
+			int from = y, minutes = Presidi.minuti(c, posts), bar = 52;
+			Component much = Component.literal(minutes + "'");
+			g.text(font, font.plainSubstrByWidth(c.nome(), w - bar - 24), x, y, INK, false);
+			g.text(font, much, x + w - bar - 4 - font.width(much), y, SOFT, false);
+			g.fill(x + w - bar, y + 2, x + w, y + 7, 0xFFD6DCE2);
+			g.fill(x + w - bar, y + 2, x + w - bar + Math.min(bar, Math.max(1, bar * minutes / 32)), y + 7, minutes >= 20 ? 0xFFC9705E : minutes >= Presidi.LONTANO ? 0xFFE0A93E : 0xFF6FAE86);
+			y += 11;
+			touch(x, from, x + w, y, () -> show(c.id()));
+		}
+		return y + 4;
 	}
 
 	/** The towns with the most visitors today, and how long the queue is. */
@@ -1346,6 +1365,10 @@ final class ProvinciaApp implements PhoneApps.App {
 		y = crowd(g, font, x, y, w, s, c);
 		y = school(g, font, x, y, w, c);
 		y = errands(g, font, x, y, w, s, c);
+		if (!c.isola() || c.id().equals("pantelleria")) { // who comes when one calls the fire brigade, and after how long (phase 26 [VF-32])
+			var posts = Presidi.attivi(s, s.giorno);
+			y = wrap(g, font, Component.translatable(KEY + "soccorso", Comuni.of(Presidi.viene(c, posts).comune()).nome(), Presidi.minuti(c, posts)), x, y, w, SOFT);
+		}
 		y = people(g, font, x, y, w, s, c);
 		y = euro(g, font, x, y, w, s, c);
 		Problema bad = s.guaio(c.id());

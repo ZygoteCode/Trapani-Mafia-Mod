@@ -645,7 +645,7 @@ La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala ope
 
 **Territorio, prevenzione e persone**
 ✅ La prevenzione: l'ordinanza per i terreni, il divieto di fuochi con i cartelli ai boschi, l'ufficio al comando di Milo, il mezzo di guardia alle feste con il giro degli estintori, il rapporto e l'assicurazione [VF-34, VF-35, VF-36, VF-37, VF-46, VF-47] (24 dicembre 2026; la ricostruzione di un capannone resta fuori).
-⏳ Tempi di arrivo nei comuni, richiesta di una caserma [VF-32, VF-33].
+✅ I tempi di arrivo in ogni comune, nell'app Provincia; il presidio estivo di Custonaci; il sindaco che chiede un presidio per il suo paese, la risposta, il nastro da tagliare [VF-32, VF-33] (25 dicembre 2026; la benedizione e il coro dei bambini restano fuori).
 ✅ Il giocatore volontario: quattro lezioni alla bacheca, il turno, l'autopompa da guidare con la sirena, tre chiamate, la paga, capo squadra dopo dodici interventi [VF-38].
 ✅ La vita in caserma ora per ora e la sala operativa giocabile: un turno di sei minuti, la mappa della provincia, le sedi con i mezzi che restano [VF-39, VF-40].
 ✅ Il vigile di mestiere: il bando, la prova scritta in aula magna, il colloquio, la graduatoria che scorre, il corso con i tre fuochi e il giuramento, le quattro squadre con i turni di giorno e di notte, cinque gradi con gli esami, i rapporti e le pratiche dell'ispettore [VF-38, VF-46] (24 dicembre 2026).

@@ -1,0 +1,356 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/prevenzione/nastro_tricolore.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/prevenzione",
+    "particle": "trapani_mafia:block/arredi/prevenzione"
+  },
+  "elements": [
+    {
+      "name": "base_1",
+      "from": [
+        11.4,
+        0.0,
+        6.8
+      ],
+      "to": [
+        15.8,
+        0.8,
+        11.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "paletto_1",
+      "from": [
+        12.6,
+        0.8,
+        8.0
+      ],
+      "to": [
+        14.6,
+        14.0,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "nastro_1",
+      "from": [
+        -4.2,
+        9.7,
+        8.8
+      ],
+      "to": [
+        4.2,
+        12.1,
+        9.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.25,
+            4,
+            10.5,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            9.25,
+            4,
+            10.5,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            9.25,
+            4,
+            10.5,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            9.25,
+            4,
+            10.5,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            9.25,
+            4,
+            10.5,
+            8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            9.25,
+            4,
+            10.5,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "nastro_2",
+      "from": [
+        4.2,
+        10.2,
+        8.8
+      ],
+      "to": [
+        12.6,
+        12.6,
+        9.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            4,
+            9.25,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            4,
+            9.25,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            4,
+            9.25,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            4,
+            9.25,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            4,
+            9.25,
+            8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            4,
+            9.25,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fiocco_b",
+      "from": [
+        0.2,
+        9.4,
+        8.2
+      ],
+      "to": [
+        2.8,
+        12.6,
+        8.8
+      ],
+      "rotation": {
+        "angle": -24,
+        "axis": "z",
+        "origin": [
+          0.0,
+          11.0,
+          8.5
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            4,
+            11.75,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            4,
+            11.75,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            4,
+            11.75,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            4,
+            11.75,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            4,
+            11.75,
+            8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            4,
+            11.75,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

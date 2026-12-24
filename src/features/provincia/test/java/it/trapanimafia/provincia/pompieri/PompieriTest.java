@@ -63,7 +63,14 @@ class PompieriTest {
 		}
 		List<String> out = new ArrayList<>();
 		for (String[] s : SEDI) {
-			boolean map = s.length > 2;
+			out.add(cercaSede(s, s.length > 2));
+		}
+		Files.writeString(Path.of("src/features/provincia/main/resources/data/trapani_mafia/pompieri/sedi.json"), "[\n" + String.join(",\n", out) + "\n]\n");
+	}
+
+	/** The line of a station in its file: its name and where the map has it, or its name and its town. */
+	static String cercaSede(String[] s, boolean map) {
+		{
 			int[] mid = map ? null : Piazze.centro(s[s.length - 1]);
 			int x = map ? Integer.parseInt(s[1]) : mid[0], z = map ? Integer.parseInt(s[2]) : mid[1], reach = map ? 70 : 340;
 			CityRepository.Loaded data = CityRepository.over(x - reach - 20, z - reach - 20, x + reach + 20, z + reach + 20);
@@ -100,10 +107,10 @@ class PompieriTest {
 				}
 			}
 			assertNotNull(board, s[0]);
-			out.add(String.format(java.util.Locale.ROOT, "\t[\"%s\", \"%s\", %d, %d, %.1f, %.1f, %.0f, %d, %d, %d, %s, %s]", s[0], Comuni.at(x, z).id(), map ? x : at[0], map ? z : at[1], at[0] + 0.5, at[1] + 0.5, yaw, board[0], board[1], way, map, !s[0].equals("porto") && !s[0].equals("birgi")));
-			System.out.println("SEDE " + out.getLast() + " a " + Math.round(best) + " blocchi");
+			String line = String.format(java.util.Locale.ROOT, "\t[\"%s\", \"%s\", %d, %d, %.1f, %.1f, %.0f, %d, %d, %d, %s, %s]", s[0], Comuni.at(x, z).id(), map ? x : at[0], map ? z : at[1], at[0] + 0.5, at[1] + 0.5, yaw, board[0], board[1], way, map, !s[0].equals("porto") && !s[0].equals("birgi"));
+			System.out.println("SEDE " + line + " a " + Math.round(best) + " blocchi");
+			return line;
 		}
-		Files.writeString(Path.of("src/features/provincia/main/resources/data/trapani_mafia/pompieri/sedi.json"), "[\n" + String.join(",\n", out) + "\n]\n");
 	}
 
 	@Test

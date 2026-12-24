@@ -168,6 +168,7 @@
 | `SantaBarbaraTest` | Santa Barbara e le porte aperte: il giorno giusto, le parti della mattina una dopo l'altra, i numeri del bilancio che tornano, ognuno al suo posto e nessuno sulla strada dei mezzi |
 | `GrazieTest`, `EquipaggioTest` | i ringraziamenti che arrivano il giorno dopo e non sono mai soldi; più giocatori sull'autopompa, ogni ruolo coperto, uno solo che comanda |
 | `EffettiTest` | il tetto a fiamme e fumo per tick, un terzo con gli effetti ridotti, mai più di tre lampi in un secondo da qualunque istante si cominci a contare |
+| `PresidiTest` | i presidi: un piazzale libero in ogni comune senza caserma, ogni comune in una sola zona con qualsiasi presidio aperto, Custonaci solo d'estate, nessun sì senza chiamate né soldi, i mondi salvati prima |
 | `PrevenzioneTest` | la prevenzione: chi è in regola non prende multe e spende poco, chi non fa niente paga, l'assicurazione restituisce solo a chi chiede il rapporto; i cartelli del divieto accanto a sette boschi; un mezzo per ogni festa; i campi puliti non bruciano |
 | `ProvaPistaTest` | la prova di Birgi: chi mira spegne, chi non mira finisce l'acqua, il percorso del mezzo libero sul terreno vero; i rinforzi di Pantelleria sbarcano solo con il traghetto |
 | `CentraleTest`, `SalaScreenTest` | la sala operativa: nessun mezzo in due posti, nessuna chiamata senza fine, il server che ritrova il punteggio del client, tutto ciò che si clicca dentro lo schermo; scrive i disegni per `tools/preview_sala.py` |

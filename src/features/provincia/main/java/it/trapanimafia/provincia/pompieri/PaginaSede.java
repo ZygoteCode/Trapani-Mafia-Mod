@@ -59,7 +59,11 @@ public final class PaginaSede {
 	public static Pagina di(Sedi.Sede s, long day, double hour, Map<String, String> names, Chi who, List<VehicleType> out, Pista drill) {
 		Pagina.Penna w = new Pagina.Penna();
 		boolean night = hour < 8 || hour >= 20;
-		w.titolo(t("titolo." + s.id()));
+		boolean post = Presidi.presidio(s);
+		w.titolo(post ? t("titolo.presidio", Comuni.of(s.comune()).nome()) : t("titolo." + s.id()));
+		if (post) {
+			w.piccolo(t("presidio"));
+		}
 		w.dato(t("turno"), t(night ? "turno_notte" : "turno_giorno", String.valueOf(Uscite.turno(hour < 8 ? day - 1 : day, night))));
 		w.piccolo(t("numero"));
 		mezzi(w, s, out);
@@ -110,7 +114,7 @@ public final class PaginaSede {
 		towns.sort(Comparator.comparingDouble(c -> far(s, c)));
 		for (Comuni.Profilo c : towns) {
 			// a kilometre and a bit a minute with the siren on, and two to get off
-			w.dato(Component.literal(c.nome()), c.isola() && !c.id().equals(s.comune()) ? t("isola") : t("minuti", Math.max(3, (int) Math.round(2 + far(s, c) * 1.25))));
+			w.dato(Component.literal(c.nome()), c.isola() && !c.id().equals(s.comune()) ? t("isola") : t("minuti", Sedi.minuti(far(s, c))));
 		}
 		return w.pagina("vvf");
 	}
