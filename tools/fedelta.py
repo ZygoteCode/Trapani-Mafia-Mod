@@ -70,6 +70,8 @@ def monuments(ground):
     x0, z0, laser = build_altezze.read()
     rows = []
     for name, ref, rings in outlines():
+        if str(ref) not in ground:
+            continue  # the San Domenico of Erice, that has the name of the one of Trapani and is not built by hand
         bx, bz, w, h = build_altezze.window(rings)
         cut = build_altezze.mask(rings, bx, bz, w, h).astype(bool)
         here = laser[bz - z0:bz - z0 + h, bx - x0:bx - x0 + w][cut]
