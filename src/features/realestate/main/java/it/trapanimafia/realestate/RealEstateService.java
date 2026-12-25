@@ -122,8 +122,22 @@ public final class RealEstateService {
 		return offersAround(data, index, reg, px, pz, key -> false);
 	}
 
+	/** As many free homes round a player as one wants, the nearest first: the window of an agency has more than the phone shows. */
+	public static List<Offer> offerte(ServerPlayer p, int most) {
+		CityRepository.Loaded city = CityRepository.ready(p.getBlockX(), p.getBlockZ());
+		if (city == null) {
+			return List.of();
+		}
+		long day = it.trapanimafia.core.CityCalendar.day(p.level().getServer().overworld().getOverworldClockTime());
+		return offersAround(city.data(), city.index(), registry(p.level().getServer()), p.getBlockX(), p.getBlockZ(), key -> it.trapanimafia.realestate.compra.Vendesi.cartello(key, day), most);
+	}
+
 	/** The same, with the homes that have a board beside the door before the others. */
 	public static List<Offer> offersAround(it.trapanimafia.world.city.CityData data, it.trapanimafia.world.CityIndex index, PropertyRegistry reg, int px, int pz, java.util.function.Predicate<String> board) {
+		return offersAround(data, index, reg, px, pz, board, 6);
+	}
+
+	public static List<Offer> offersAround(it.trapanimafia.world.city.CityData data, it.trapanimafia.world.CityIndex index, PropertyRegistry reg, int px, int pz, java.util.function.Predicate<String> board, int most) {
 		List<Offer> out = new ArrayList<>();
 		for (int bi : index.buildings(px - 250, pz - 250, px + 250, pz + 250)) {
 			Building b = data.buildings().get(bi);
@@ -167,12 +181,22 @@ public final class RealEstateService {
 			}
 		}
 		out.sort(Comparator.comparingDouble(o -> Math.hypot(o.x() - px, o.z() - pz) - (board.test(o.key()) ? 1_000 : 0)));
-		return out.size() > 6 ? List.copyOf(out.subList(0, 6)) : List.copyOf(out);
+		return out.size() > most ? List.copyOf(out.subList(0, most)) : List.copyOf(out);
 	}
 
 	/** An amount in cents without the odd ones. */
 	private static long tondo(double cents) {
 		return Math.max(300, Math.round(cents / 10) * 10);
+	}
+
+	/** The home a player lives in, with its key; null when they have none. */
+	public static Map.Entry<String, Ownership> dove(MinecraftServer server, UUID player) {
+		return home(server, player);
+	}
+
+	/** Gives somebody the keys of the homes of a player, or takes them back. */
+	public static void chiavi(MinecraftServer server, UUID owner, UUID guest, boolean give) {
+		Ospiti.set(server, owner, guest, give);
 	}
 
 	/** The registry entries of a player (homes first). */
@@ -365,6 +389,7 @@ public final class RealEstateService {
 		if (left > 0) {
 			EconomyService.earn(p, left, true, "trapani_mafia.ledger.home_sale", o.label());
 		}
+		it.trapanimafia.realestate.compra.Decadenza.venduta(p, key, o.since());
 		it.trapanimafia.realestate.abitare.Abitare.lascia(p, key, o.label());
 		p.sendSystemMessage(Component.translatable("trapani_mafia.home.sold", o.label(), Money.format(Math.max(0, left))).withStyle(ChatFormatting.GOLD));
 		return true;
@@ -437,6 +462,9 @@ public final class RealEstateService {
 			return false;
 		}
 		it.trapanimafia.realestate.uso.UsoCase.lascia(server, key);
+		if (posseduta(o)) {
+			it.trapanimafia.realestate.compra.Decadenza.venduta(p, key, o.since());
+		}
 		if (o.kind().equals(MORTGAGE)) {
 			// sold with the mortgage still open: the bank is paid first
 			long sale = value(key, o) * 7 / 10 + it.trapanimafia.realestate.abitare.Abitare.valore(server, key);
@@ -593,6 +621,7 @@ public final class RealEstateService {
 			switch (o.kind()) {
 				case RENTED -> {
 					if (EconomyService.pay(owner, o.dailyCents(), "trapani_mafia.ledger.rent", o.label())) {
+						it.trapanimafia.realestate.vicini.Convivenza.spesa(server, e.getKey(), o.dailyCents());
 						reg = reg.with(e.getKey(), o.withUnpaid(0));
 					} else if (o.unpaid() + 1 >= EVICTION_DAYS) {
 						reg = reg.with(e.getKey(), null);

@@ -117,6 +117,20 @@ FLAGS = {
     "ferramenta": ("Insegna a bandiera della ferramenta", "Hardware Flag Sign", "Nzigna dâ firramenta"),
     "fiori": ("Insegna a bandiera del fioraio", "Florist Flag Sign", "Nzigna dî ciuri"),
     "tabacchi": ("Insegna dei tabacchi", "Tobacconist Sign", "Nzigna dû tabbaccaru"),
+    "sarta": ("Insegna a bandiera della sarta", "Dressmaker Flag Sign", "Nzigna dâ sarta"),
+    "merceria": ("Insegna a bandiera della merceria", "Haberdasher Flag Sign", "Nzigna dâ mircirìa"),
+    "calzolaio": ("Insegna a bandiera del calzolaio", "Cobbler Flag Sign", "Nzigna dû scarparu"),
+    "orologiaio": ("Insegna a bandiera dell'orologiaio", "Watchmaker Flag Sign", "Nzigna di l'ariluggiaru"),
+    "erboristeria": ("Insegna a bandiera dell'erboristeria", "Herbalist Flag Sign", "Nzigna di l'erbi"),
+    "cartoleria": ("Insegna a bandiera della cartoleria", "Stationer Flag Sign", "Nzigna dâ cartulirìa"),
+    "giocattoli": ("Insegna a bandiera dei giocattoli", "Toy Shop Flag Sign", "Nzigna dî jucàttuli"),
+    "nautica": ("Insegna a bandiera della nautica", "Chandlery Flag Sign", "Nzigna dî cosi di varca"),
+    "telefoni": ("Insegna a bandiera delle riparazioni", "Repair Shop Flag Sign", "Nzigna di cu' cunza i tilèfuni"),
+    "fotografo": ("Insegna a bandiera del fotografo", "Photographer Flag Sign", "Nzigna dû futògrafu"),
+    "usato": ("Insegna a bandiera del rigattiere", "Second-hand Flag Sign", "Nzigna dû robbivecchi"),
+    "lavanderia": ("Insegna a bandiera della lavanderia", "Laundry Flag Sign", "Nzigna dâ lavannarìa"),
+    "corniciaio": ("Insegna a bandiera del corniciaio", "Framer Flag Sign", "Nzigna dû curniciaru"),
+    "atelier": ("Insegna a bandiera dell'atelier", "Bridal Atelier Flag Sign", "Nzigna di l'àbbiti di zita"),
 }
 
 PIECES = {
@@ -345,6 +359,16 @@ PIECES = {
     "insegna_bandiera": dict(names=FLAGS, paints=("insegna_bandiera", list(FLAGS)), sound="metal", soft=True, light=6, made="bandiera"),
     "targa_via": dict(names=("Targa della via", "Street Name Plaque", "Targa dâ strata"), sound="stone", soft=True, made="scritta",
                       text=dict(at=(8, 8, 15.24), size=(10.2, 4.2), ink="#2B2A28", font="lapide")),
+    # before the shops of the quarter (phase 22 [CO-22...CO-42], tools/gen_quartiere.py)
+    "macchina_cucire": dict(names=("Macchina da cucire a pedale", "Treadle Sewing Machine", "Màchina di cùsiri a pidali"), sound="metal", hard=1.2),
+    "tabella_ottica": dict(names=("Tabella dell'ottico", "Optician's Chart", "Tabbella di l'òtticu"), parts=TALL, sound="metal", hard=0.8),
+    "cavallo_dondolo": dict(names=("Cavallo a dondolo", "Rocking Horse", "Cavaddu a dònnulu"), sound="wood", hard=0.8, seat=10.4),
+    "banco_scarpe": dict(names=("Deschetto del calzolaio", "Cobbler's Bench", "Bancuneddu dû scarparu"), sound="wood", hard=1.0),
+    "barattoli_erbe": dict(names=("Barattoli delle erbe", "Herb Jars", "Burnìi di l'erbi"), sound="glass", hard=0.8),
+    "fondale_foto": dict(names=("Fondale del fotografo", "Photographer's Backdrop", "Funnali dû futògrafu"), parts=TALL, sound="wool", hard=0.8),
+    "banco_orologi": dict(names=("Banco dell'orologiaio", "Watchmaker's Table", "Bancu di l'ariluggiaru"), sound="wood", hard=1.0),
+    # the window of an agency (phase 21 [CI-37], tools/gen_agenzia.py)
+    "vetrina_annunci": dict(names=("Vetrina di annunci", "Estate Agent’s Window", "Vitrina d’annunzi"), parts=TALL, sound="glass", hard=1.0, light=7),
     # the sea of the Egadi with its zones, on the quay of Favignana (phase 20 [NC3-120], tools/gen_egadi.py)
     "cartello_egadi": dict(names=("Cartello del mare delle Egadi", "Egadi Sea Notice", "Cartellu dû mari di l'Ègadi"), parts=BIG, sound="metal", hard=1.0),
     # the painted tiles of the old quarter of Mazara (phase 20 [PV-4], tools/gen_maiolica.py)

@@ -489,6 +489,7 @@ public final class CivicFeature implements ModInitializer {
 		Comune.register();
 		DialogueOptions.register(new Patrimonio());
 		Targhe.register();
+		CasaAccoglienza.register();
 		Scorta.register();
 		Sportello.register();
 		WhiteList.register();

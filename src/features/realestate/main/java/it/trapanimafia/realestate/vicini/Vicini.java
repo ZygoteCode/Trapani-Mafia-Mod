@@ -126,6 +126,11 @@ public final class Vicini {
 			Abitare.stima(server, key, step.stima());
 		}
 		for (String what : step.fatti()) {
+			it.trapanimafia.realestate.palazzo.Voci.Fatto said = what.startsWith("rumore.") ? it.trapanimafia.realestate.palazzo.Voci.Fatto.RUMORE : what.equals("favore.grazie") ? it.trapanimafia.realestate.palazzo.Voci.Fatto.FAVORE
+					: what.startsWith("lite.pace.") ? it.trapanimafia.realestate.palazzo.Voci.Fatto.PACE : what.startsWith("lite.") && !what.startsWith("lite.niente.") ? it.trapanimafia.realestate.palazzo.Voci.Fatto.LITE : null;
+			if (said != null) {
+				it.trapanimafia.realestate.palazzo.Palazzi.voce(server, key, said);
+			}
 			PhoneService.notify(p, Component.translatable(K + "mittente"), "vicini", Component.translatable(K + "sms." + what, pieces));
 		}
 	}
@@ -149,7 +154,8 @@ public final class Vicini {
 	private static Pagina pagina(ServerPlayer p, String key) {
 		Ownership o = mia(p, key);
 		MinecraftServer server = p.level().getServer();
-		return o == null ? null : PaginaVicini.di(di(server, key), o.label(), Abitare.stimaDi(server, key), alPortone(p, o), Abitare.unita(server, key) >= PORTIERE, giorno(server));
+		return o == null ? null : PaginaVicini.di(di(server, key), o.label(), Abitare.stimaDi(server, key), alPortone(p, o), Abitare.unita(server, key) >= PORTIERE,
+				Abitare.unita(server, key) >= PORTIERE && alPortone(p, o) && it.trapanimafia.realestate.palazzo.Palazzi.puoStareInPortineria(server, p.getUUID(), key, ora(server)), giorno(server));
 	}
 
 	private static void tasto(ServerPlayer p, String key, String action) {
@@ -161,6 +167,8 @@ public final class Vicini {
 		Vicinato v = di(server, key);
 		if (action.equals("torna")) {
 			Pagine.apri(p, "casa:" + key);
+		} else if (action.equals("portineria") && Abitare.unita(server, key) >= PORTIERE && alPortone(p, o)) {
+			it.trapanimafia.realestate.palazzo.Palazzi.portineria(p, key);
 		} else if (action.equals("favore") && v.favore() >= 0 && alPortone(p, o)) {
 			salva(p, key, v.favoreFatto());
 			p.level().playSound(null, p.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.6f, 1);

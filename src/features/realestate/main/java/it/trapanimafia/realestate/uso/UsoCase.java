@@ -209,6 +209,7 @@ public final class UsoCase {
 				boolean code = w[0].equals("vacanze");
 				if (!u.data() && (!code || paga(p, CasaVacanze.COSTO_SICUREZZA, o.label()))) {
 					u = u.con(CasaVacanze.nuova(code, day));
+					it.trapanimafia.realestate.palazzo.Palazzi.voce(server, key, it.trapanimafia.realestate.palazzo.Voci.Fatto.VACANZE);
 				}
 			}
 			case "in_regola" -> {

@@ -20,12 +20,20 @@ public final class PaginaVicini {
 
 	/** @param door whether one is before the front door; {@code keeper} whether the building has a doorman */
 	public static Pagina di(Vicinato v, String label, int esteem, boolean door, boolean keeper, long day) {
+		return di(v, label, esteem, door, keeper, false, day);
+	}
+
+	/** @param lodge whether one may take the doorman's place now */
+	public static Pagina di(Vicinato v, String label, int esteem, boolean door, boolean keeper, boolean lodge, long day) {
 		Pagina.Penna p = new Pagina.Penna();
 		p.titolo(Component.literal(label));
 		p.dato(Component.translatable("trapani_mafia.abitare.stima"), Component.translatable("trapani_mafia.abitare." + (esteem >= 75 ? "stima.ottima" : esteem >= 55 ? "stima.buona" : esteem >= 35 ? "stima.cosi" : "stima.pessima")));
 		p.piccolo(t(v.saluto() >= day ? "salutato" : "saluta"));
 		if (keeper) {
 			p.piccolo(t("portiere"));
+		}
+		if (lodge) {
+			p.tasto(t("tasto.portineria"), "vicini:portineria");
 		}
 		if (v.chiavi()) {
 			p.buono(t("chiavi"));

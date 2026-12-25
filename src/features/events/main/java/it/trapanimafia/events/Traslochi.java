@@ -163,7 +163,8 @@ final class Traslochi implements DialogueOptions.Provider {
 		DialogueOptions.register(new Traslochi());
 		NewsDesk.addSpecial(day -> CityCalendar.cycleDay(day) == 26 ? "trapani_mafia.news.special.citta_cambia" : null);
 		Programme.register(Traslochi::duty);
-		FurgoneEntity.use = Traslochi::useVan;
+		FurgoneEntity.use = (p, van) -> it.trapanimafia.events.traslochi.TraslocoMio.usa(p, van) || useVan(p, van);
+		it.trapanimafia.events.traslochi.TraslocoMio.register();
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() != it.trapanimafia.world.TrapaniWorld.LEVEL) {
 				return;

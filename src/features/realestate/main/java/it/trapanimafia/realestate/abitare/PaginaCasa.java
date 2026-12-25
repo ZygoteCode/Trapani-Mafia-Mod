@@ -41,11 +41,34 @@ public final class PaginaCasa {
 
 	/** @param door whether one stands before the front door of the building */
 	public static Pagina di(Abitazione a, String key, String label, double now, boolean first, boolean door) {
+		return di(a, key, label, now, first, door, null, "", null, false, null);
+	}
+
+	/** @param managed how the building is managed, when it is one of the players who does; {@code me} who reads */
+	public static Pagina di(Abitazione a, String key, String label, double now, boolean first, boolean door, it.trapanimafia.realestate.palazzo.Gestione managed, String me, Contratti contracts, boolean move,
+			it.trapanimafia.realestate.vicini.Convivenza.Patto together) {
 		long today = (long) Math.floor(now / 24);
 		Pagina.Penna p = new Pagina.Penna();
 		p.titolo(Component.literal(label));
 		p.testo(t(a.affitto() ? "riassunto_affitto" : "riassunto", a.metri(), String.valueOf(a.classeOra())));
-		bollette(p, a, today);
+		if (move) {
+			p.tasto(t("tasto.trasloco"), "casa:trasloco");
+		}
+		p.tasto(t("tasto.arreda"), "casa:arreda");
+		if (contracts != null) {
+			contratti(p, contracts, today);
+		}
+		if (together != null) {
+			p.titolo(t("insieme"));
+			int k = 0;
+			for (String who : together.parti().keySet().stream().sorted().toList()) {
+				long due = together.debiti().getOrDefault(who, 0L);
+				p.testo(t(due > 0 ? "insieme_deve" : "insieme_chi", together.nomi().get(who), together.parti().get(who), Money.format(due)));
+				p.tasto(t("tasto.esce", together.nomi().get(who)), "casa:esce:" + k++);
+			}
+			p.riga();
+		}
+		bollette(p, a, today, contracts);
 		p.riga();
 		if (a.unita() > 1) {
 			p.tasto(t("tasto.vicini"), "casa:vicini");
@@ -57,13 +80,33 @@ public final class PaginaCasa {
 			cantiere(p, a, today);
 			if (a.unita() > 1) {
 				p.riga();
-				condominio(p, a, key, today, now - today * 24, door);
+				condominio(p, a, key, today, now - today * 24, door, managed, me);
 			}
 		}
 		return p.pagina("casa");
 	}
 
-	private static void bollette(Pagina.Penna p, Abitazione a, long today) {
+	/** The supplies that are not in one's name yet. */
+	private static void contratti(Pagina.Penna p, Contratti c, long today) {
+		p.titolo(t("contratti"));
+		for (Utenze u : Utenze.values()) {
+			Component what = t("voce." + u.key());
+			if (c.di(u) == Contratti.Come.FATTO) {
+				p.buono(t("contratto_fatto", what));
+			} else if (c.quando(u) > 0) {
+				p.testo(t(c.di(u) == Contratti.Come.VOLTURA ? "voltura_attesa" : "tecnico_atteso", what, tra(c.quando(u), today)));
+			} else if (c.di(u) == Contratti.Come.VOLTURA) {
+				p.avviso(t("contratto_altrui", what, Math.max(0, c.dal() + Contratti.ENTRO - today)));
+				p.tasto(t("tasto.voltura", what, Money.format(c.costo(u))), "casa:contratto:" + u.name());
+			} else {
+				p.male(t("contratto_chiuso", what));
+				p.tasto(t("tasto.attiva", what, Money.format(c.costo(u))), "casa:contratto:" + u.name());
+			}
+		}
+		p.riga();
+	}
+
+	private static void bollette(Pagina.Penna p, Abitazione a, long today, Contratti contracts) {
 		p.titolo(t("da_pagare"));
 		if (a.bollette().isEmpty()) {
 			p.buono(t("tutto_pagato"));
@@ -87,7 +130,7 @@ public final class PaginaCasa {
 			p.tasto(t("tasto.paga_tutto", Money.format(all)), "casa:paga_tutto");
 		}
 		for (Utenze u : Utenze.values()) {
-			if (!a.attiva(u)) {
+			if (!a.attiva(u) && (contracts == null || contracts.di(u) != Contratti.Come.CHIUSO)) {
 				p.male(t("staccata." + u.key()));
 			}
 		}
@@ -171,10 +214,15 @@ public final class PaginaCasa {
 		return p.pagina("lavori");
 	}
 
-	private static void condominio(Pagina.Penna p, Abitazione a, String key, long today, double hour, boolean door) {
+	private static void condominio(Pagina.Penna p, Abitazione a, String key, long today, double hour, boolean door, it.trapanimafia.realestate.palazzo.Gestione managed, String me) {
 		p.titolo(t("condominio"));
 		p.testo(t("palazzo", a.unita(), a.millesimi()));
-		p.piccolo(Condominio.amministrato(a.unita()) ? t("amministratore", amministratore(key)) : t("senza_amministratore"));
+		p.piccolo(managed != null ? t("amministratore", managed.nome()) : Condominio.amministrato(a.unita()) ? t("amministratore", amministratore(key)) : t("senza_amministratore"));
+		if (managed != null && managed.chi().equals(me)) {
+			p.tasto(t("tasto.palazzo"), "casa:palazzo");
+		} else if (managed == null && door && a.unita() >= it.trapanimafia.realestate.palazzo.Gestione.DA && Condominio.assemblea(key, today) && hour >= Condominio.DALLE && hour < Condominio.ALLE) {
+			p.tasto(t("tasto.candido"), "casa:candido");
+		}
 		int s = a.condominio().stima();
 		p.dato(t("stima"), t(s >= 75 ? "stima.ottima" : s >= 55 ? "stima.buona" : s >= 35 ? "stima.cosi" : "stima.pessima"));
 		long when = Condominio.prossima(key, today);

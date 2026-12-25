@@ -14,9 +14,9 @@ import java.util.Map;
  */
 public final class Listino {
 	private static final double[] FASCE = {0.62, 0.78, 1, 1.45, 2.1, 3.1};
-	private static final Map<String, Integer> COMUNI = Map.ofEntries(Map.entry("partanna", 0), Map.entry("calatafimi_segesta", 0), Map.entry("castelvetrano", 0), Map.entry("salemi", 0), Map.entry("vita", 0), Map.entry("gibellina", 0),
-			Map.entry("santa_ninfa", 0), Map.entry("poggioreale", 0), Map.entry("salaparuta", 0), Map.entry("misiliscemi", 1), Map.entry("paceco", 1), Map.entry("mazara_del_vallo", 1), Map.entry("valderice", 1), Map.entry("petrosino", 2),
-			Map.entry("campobello_di_mazara", 2), Map.entry("erice", 2), Map.entry("alcamo", 2), Map.entry("trapani", 2), Map.entry("marsala", 2), Map.entry("custonaci", 2), Map.entry("buseto_palizzolo", 2), Map.entry("castellammare_del_golfo", 3),
+	private static final Map<String, Integer> COMUNI = Map.ofEntries(Map.entry("partanna", 0), Map.entry("calatafimi_segesta", 0), Map.entry("castelvetrano", 1), Map.entry("salemi", 0), Map.entry("vita", 0), Map.entry("gibellina", 0),
+			Map.entry("santa_ninfa", 0), Map.entry("poggioreale", 0), Map.entry("salaparuta", 0), Map.entry("misiliscemi", 1), Map.entry("paceco", 1), Map.entry("mazara_del_vallo", 2), Map.entry("valderice", 1), Map.entry("petrosino", 2),
+			Map.entry("campobello_di_mazara", 2), Map.entry("erice", 2), Map.entry("alcamo", 3), Map.entry("trapani", 2), Map.entry("marsala", 2), Map.entry("custonaci", 2), Map.entry("buseto_palizzolo", 2), Map.entry("castellammare_del_golfo", 3),
 			Map.entry("pantelleria", 4), Map.entry("san_vito_lo_capo", 5), Map.entry("favignana", 5));
 
 	private Listino() {
@@ -37,7 +37,11 @@ public final class Listino {
 	static void register() {
 		RealEstateService.listino = (x, z) -> {
 			String town = AcquaInPaese.paese(x, z);
-			return town == null ? 1 : prezzo(town);
+			return town == null || town.equals("trapani") ? it.trapanimafia.realestate.compra.Quotazioni.prezzo(x, z) : prezzo(town);
+		};
+		it.trapanimafia.realestate.compra.PaginaAcquisto.dove = (x, z) -> {
+			Comuni.Profilo c = Comuni.at(x, z);
+			return c == null ? null : c.id();
 		};
 		RealEstateService.canoni = (x, z) -> {
 			String town = AcquaInPaese.paese(x, z);

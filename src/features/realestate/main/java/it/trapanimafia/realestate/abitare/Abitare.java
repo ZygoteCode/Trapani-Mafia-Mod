@@ -42,6 +42,7 @@ import java.util.UUID;
 /** The homes of the players as they live in them (phase 21): the bills in the morning, the plumber before the door, the meeting of the building. The rules are in {@link Abitazione}. Server thread. */
 public final class Abitare {
 	private static final String K = PaginaCasa.K;
+	private static final DelMondo<Map<String, Contratti>> CONTRATTI = new DelMondo<>("contratti_casa", Codec.unboundedMap(Codec.STRING, Contratti.CODEC), Map.of());
 	private static final DelMondo<Map<String, Abitazione>> CASE = new DelMondo<>("abitazioni", Codec.unboundedMap(Codec.STRING, Abitazione.CODEC), Map.of());
 	/** How near the front door the meeting is, and how long a tradesman stays, in hours. */
 	private static final double PORTONE = 14, RESTA = 1.5;
@@ -117,9 +118,58 @@ public final class Abitare {
 			ServerPlayer p = server.getPlayerList().getPlayer(UUID.fromString(o.owner()));
 			int people = 1 + (p == null ? 0 : Math.min(3, FactionsFeature.profile(p).family().size()));
 			Immobile sheet = Immobile.di(key, metres, 400_000, Math.max(1, b.levels()), historic, o.since());
-			return Abitazione.nuova(metres, sheet.classe(), people, rented, units, Condominio.millesimi(metres, units, key), day - 1);
+			Abitazione made = Abitazione.nuova(metres, sheet.classe(), people, rented, units, Condominio.millesimi(metres, units, key), day - 1);
+			if (known == null && !rented && day - o.since() <= 2) { // just bought: the contracts are of who was there before, or nobody's
+				Contratti found = Contratti.trovati(key, day);
+				contratti(server, key, found);
+				for (Utenze u : Utenze.values()) {
+					made = found.di(u) == Contratti.Come.CHIUSO ? made.stacca(u, true) : made;
+				}
+			}
+			return made;
 		}
 		return null;
+	}
+
+	private static void contratti(MinecraftServer server, String key, Contratti c) {
+		Map<String, Contratti> all = new HashMap<>(CONTRATTI.di(server));
+		if (c == null || c.finiti()) {
+			all.remove(key);
+		} else {
+			all.put(key, c);
+		}
+		CONTRATTI.salva(server, Map.copyOf(all));
+	}
+
+	/** The names on the contracts change, the technicians come. */
+	private static Abitazione contratti(ServerLevel city, ServerPlayer p, String key, Ownership o, Abitazione a, long day, double hour) {
+		MinecraftServer server = p.level().getServer();
+		Contratti c = CONTRATTI.di(server).get(key);
+		if (c == null) {
+			return a;
+		}
+		if (city != null && c.tecnico(day, hour)) {
+			InServizio.tiene(city, "tecnico/" + key, o.x() + 1, o.z(), Abito.MECCANICO, null);
+		}
+		Contratti.Passo step = c.passa(day, hour, alPortone(p, o));
+		for (Utenze u : step.aperti()) {
+			a = a.stacca(u, false);
+			PhoneService.notify(p, Component.translatable(K + "tecnico"), "casa", Component.translatable(K + "sms.attivata." + u.key()));
+		}
+		for (Utenze u : step.chiusi()) {
+			a = a.stacca(u, true);
+			PhoneService.notify(p, Component.translatable(K + "mittente"), "casa", Component.translatable(K + "sms.contratto_chiuso", Component.translatable(K + "voce." + u.key())));
+		}
+		for (Utenze u : step.mancati()) {
+			PhoneService.notify(p, Component.translatable(K + "tecnico"), "casa", Component.translatable(K + "sms.tecnico_a_vuoto", Component.translatable(K + "voce." + u.key())));
+		}
+		for (Utenze u : step.volturati()) {
+			PhoneService.notify(p, Component.translatable(K + "mittente"), "casa", Component.translatable(K + "sms.volturata", Component.translatable(K + "voce." + u.key())));
+		}
+		if (!step.contratti().equals(c)) {
+			contratti(server, key, step.contratti());
+		}
+		return a;
 	}
 
 	/** Whether something is missing at home because it has been cut off: the gas for the stove, the light for the fridge. Says so. */
@@ -172,7 +222,10 @@ public final class Abitare {
 			dice(p, ChatFormatting.GRAY, "saldate", Money.format(all));
 		}
 		salva(server, key, null);
+		contratti(server, key, null);
+		it.trapanimafia.realestate.arredo.Mobiliere.lascia(server, key);
 		it.trapanimafia.realestate.vicini.Vicini.lascia(server, key);
+		it.trapanimafia.realestate.palazzo.Palazzi.lascia(server, key);
 	}
 
 	/** What the neighbours of a home think of who lives there, and how many homes the building has. */
@@ -207,7 +260,22 @@ public final class Abitare {
 		Ownership o = RealEstateService.proprieta(server, key);
 		double now = ora(server);
 		Abitazione a = di(server, key, o, (long) Math.floor(now / 24));
-		return a == null ? null : works && a.cantiere() == null && !a.affitto() ? PaginaCasa.lavori(a, o.label(), prima(p, key)) : PaginaCasa.di(a, key, o.label(), now, prima(p, key), alPortone(p, o));
+		return a == null ? null : works && a.cantiere() == null && !a.affitto() ? PaginaCasa.lavori(a, o.label(), prima(p, key))
+				: PaginaCasa.di(a, key, o.label(), now, prima(p, key), alPortone(p, o), it.trapanimafia.realestate.palazzo.Palazzi.gestione(server, key), p.getUUID().toString(),
+						CONTRATTI.di(server).get(key), trasloco.test(p, key), it.trapanimafia.realestate.vicini.Convivenza.di(server, key));
+	}
+
+	/** Whether a removal can still be arranged for a home; who does the removals comes later and says so. */
+	public static volatile java.util.function.BiPredicate<ServerPlayer, String> trasloco = (p, key) -> false;
+
+	/** What has gone into the furniture gives something back with the taxes, when there are works that give something back ([CI-12]). */
+	public static boolean bonus(MinecraftServer server, String key, long cents, long day) {
+		Abitazione a = CASE.di(server).get(key);
+		if (a == null || a.quote().isEmpty()) {
+			return false;
+		}
+		salva(server, key, a.conQuota(cents / 2 / Lavoro.QUOTE, Lavoro.QUOTE, day + Lavoro.OGNI));
+		return true;
 	}
 
 	private static boolean alPortone(ServerPlayer p, Ownership o) {
@@ -259,12 +327,14 @@ public final class Abitare {
 			case "paga" -> {
 				int n = what.matches("\\d{1,2}") ? Integer.parseInt(what) : -1;
 				if (n >= 0 && n < a.bollette().size() && paga(p, a.dovuto(n), "trapani_mafia.ledger.casa_bollette", o.label())) {
+					it.trapanimafia.realestate.vicini.Convivenza.spesa(server, key, a.dovuto(n));
 					a = a.pagata(n);
 					suona(p, SoundEvents.BOOK_PAGE_TURN.value());
 				}
 			}
 			case "paga_tutto" -> {
 				while (!a.bollette().isEmpty() && paga(p, a.dovuto(0), "trapani_mafia.ledger.casa_bollette", o.label())) {
+					it.trapanimafia.realestate.vicini.Convivenza.spesa(server, key, a.dovuto(0));
 					a = a.pagata(0);
 				}
 				suona(p, SoundEvents.BOOK_PAGE_TURN.value());
@@ -292,6 +362,28 @@ public final class Abitare {
 			case "lavori" -> Pagine.apri(p, "lavori:" + key);
 			case "uso" -> Pagine.apri(p, "uso:" + key);
 			case "vicini" -> Pagine.apri(p, "vicini:" + key);
+			case "palazzo" -> Pagine.apri(p, "palazzo:" + key);
+			case "trasloco" -> Pagine.apri(p, "trasloco:" + key);
+			case "esce" -> {
+				var together = it.trapanimafia.realestate.vicini.Convivenza.di(server, key);
+				if (together != null) {
+					together.parti().keySet().stream().sorted().skip(what.matches("[0-2]") ? Integer.parseInt(what) : 9).findFirst().ifPresent(who -> it.trapanimafia.realestate.vicini.Convivenza.esce(server, key, UUID.fromString(who)));
+				}
+			}
+			case "arreda" -> Pagine.apri(p, "arredo:" + key);
+			case "contratto" -> {
+				Contratti c = CONTRATTI.di(server).get(key);
+				Utenze u = uno(Utenze.class, what);
+				if (c != null && u != null && c.puo(u) && paga(p, c.costo(u), "trapani_mafia.ledger.casa_contratti", o.label())) {
+					contratti(server, key, c.chiede(u, day));
+					dice(p, ChatFormatting.GREEN, c.di(u) == Contratti.Come.VOLTURA ? "voltura_chiesta" : "attivazione_chiesta", Component.translatable(K + "voce." + u.key()));
+				}
+			}
+			case "candido" -> {
+				if (Condominio.assemblea(key, day) && now - day * 24 >= Condominio.DALLE && now - day * 24 < Condominio.ALLE && alPortone(p, o) && !a.affitto()) {
+					it.trapanimafia.realestate.palazzo.Palazzi.candida(p, key, a.unita(), a.millesimi(), a.condominio().stima());
+				}
+			}
 			case "torna" -> Pagine.apri(p, "casa:" + key);
 			case "voto" -> {
 				int v = what.equals("1") ? 1 : what.equals("2") ? 2 : 3;
@@ -339,6 +431,7 @@ public final class Abitare {
 					}
 					racconta(p, key, o, step.fatti(), day);
 				}
+				a = contratti(city, p, key, o, a, day, hour);
 				a = artigiani(city, p, key, o, a, now);
 				if (city != null && !a.affitto() && a.unita() > 1 && Condominio.assemblea(key, day) && hour >= Condominio.DALLE - 0.3 && hour < Condominio.ALLE) {
 					riuniti(city, p, key, o, a, day);
@@ -353,6 +446,9 @@ public final class Abitare {
 	private static void racconta(ServerPlayer p, String key, Ownership o, List<Fatto> facts, long day) {
 		int told = 0;
 		for (Fatto f : facts) {
+			if (f.che().equals("diffida") || f.che().equals("cantiere_aperto")) {
+				it.trapanimafia.realestate.palazzo.Palazzi.voce(p.level().getServer(), key, f.che().equals("diffida") ? it.trapanimafia.realestate.palazzo.Voci.Fatto.MOROSO : it.trapanimafia.realestate.palazzo.Voci.Fatto.LAVORI);
+			}
 			if (f.entrano() > 0) {
 				EconomyService.earn(p, f.entrano(), true, "trapani_mafia.ledger.casa_detrazione", o.label());
 			}
@@ -362,7 +458,7 @@ public final class Abitare {
 			List<Object> pieces = new ArrayList<>();
 			for (Object q : f.pezzi()) {
 				pieces.add(switch (f.che()) {
-					case "bollette", "tari", "tari_bonus", "quota_condominio" -> Money.format((Long) q);
+					case "bollette", "tari", "tari_bonus", "quota_condominio", "decreto" -> Money.format((Long) q);
 					case "sollecito" -> Component.translatable(K + "voce." + q);
 					case "cantiere_aperto", "cantiere_chiuso" -> Component.translatable(K + "lavoro." + q);
 					case "multa_lavori" -> q instanceof Long c ? Money.format(c) : Component.translatable(K + "lavoro." + q);
@@ -372,7 +468,7 @@ public final class Abitare {
 					default -> q;
 				});
 			}
-			boolean building = f.che().equals("quota_condominio") || f.che().equals("convocazione") || f.che().startsWith("verbale");
+			boolean building = List.of("quota_condominio", "convocazione", "fondo_corto", "diffida", "decreto").contains(f.che()) || f.che().startsWith("verbale");
 			PhoneService.notify(p, building ? Component.literal(PaginaCasa.amministratore(key)) : Component.translatable(K + "mittente"), building ? "amministratore" : "casa",
 					Component.translatable(K + "sms." + f.che(), pieces.toArray()));
 		}

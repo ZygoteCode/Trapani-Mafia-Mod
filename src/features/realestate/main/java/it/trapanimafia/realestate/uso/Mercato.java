@@ -15,6 +15,16 @@ public final class Mercato {
 	private Mercato() {
 	}
 
+	/** What happens in the city and in the towns, and by how much it moves the prices of a place today, in a fraction: the taps that are dry, a square put in order. */
+	@FunctionalInterface
+	public interface Fatti {
+		double di(int x, int z, long day);
+	}
+
+	/** Said by who knows it, later: nothing until then; never more than so much. */
+	public static volatile Fatti fatti = (x, z, day) -> 0;
+	public static final double FATTI = 0.04;
+
 	private static double nodo(long cell, long cycle) {
 		return Math.floorMod(CityHash.mix(cell * 0x9E3779B97F4A7C15L ^ cycle * 7_919L), 2_001L) / 1_000.0 - 1;
 	}
@@ -29,7 +39,7 @@ public final class Mercato {
 	/** What a home costs at a place on a day, one being the price of the list. */
 	public static double indice(int x, int z, long day) {
 		long cell = (long) Math.floorDiv(x, LATO) << 32 | Math.floorDiv(z, LATO) & 0xFFFFFFFFL;
-		return 1 + PIU * (0.55 * onda(cell, day) + 0.45 * onda(0x7A9L, day));
+		return 1 + PIU * (0.55 * onda(cell, day) + 0.45 * onda(0x7A9L, day)) + Math.clamp(fatti.di(x, z, day), -FATTI, FATTI);
 	}
 
 	/**

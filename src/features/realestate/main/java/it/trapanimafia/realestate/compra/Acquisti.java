@@ -68,6 +68,8 @@ public final class Acquisti {
 			}
 		});
 		Vendesi.register();
+		Agenzie.register();
+		Decadenza.register();
 		Pagine.register("compra", new Pagine.Libro() {
 			@Override
 			public Pagina pagina(ServerPlayer p, String about) {
@@ -117,7 +119,7 @@ public final class Acquisti {
 	/** What the phone shows: the sheet of the home one is thinking of, or nothing. */
 	public static Pagina pagina(ServerPlayer p) {
 		Acquisto a = di(p);
-		return a == null ? Pagina.VUOTA : PaginaAcquisto.di(a, ora(p.level().getServer()), prima(p));
+		return a == null ? Pagina.VUOTA : PaginaAcquisto.di(a, ora(p.level().getServer()), prima(p), Agenzie.stelle(p.level().getServer(), a.immobile().agenzia()));
 	}
 
 	/** The home a player is dealing for, or nothing. */
@@ -137,7 +139,7 @@ public final class Acquisti {
 		if (now != null && (now.caparra() > 0 || now.casa().key().equals(key))) {
 			return;
 		}
-		RealEstateService.Offer o = RealEstateService.offers(p).stream().filter(q -> q.key().equals(key)).findFirst().orElse(null);
+		RealEstateService.Offer o = RealEstateService.offerte(p, 60).stream().filter(q -> q.key().equals(key)).findFirst().orElse(null);
 		if (o == null) {
 			dice(p, ChatFormatting.RED, "sparita");
 			return;
@@ -288,7 +290,11 @@ public final class Acquisti {
 		if (!paga(p, a.saldo(mortgage, prima(p)), "trapani_mafia.ledger.home_purchase", a)) {
 			return;
 		}
+		if (prima(p)) {
+			Decadenza.agevolata(server, c.key(), a.prezzo());
+		}
 		RealEstateService.compra(p, c.key(), c.label(), c.x(), c.z(), a.prezzo(), mortgage ? a.mutuo() : null);
+		Agenzie.comprata(p, h.agenzia());
 		salva(server, p.getUUID().toString(), null);
 		suona(p, SoundEvents.NOTE_BLOCK_CHIME.value());
 		if (h.difetti().contains(Difetto.IPOTECA)) {

@@ -20,6 +20,8 @@ public final class Condominio {
 	/** Every how many days the fee, and what it is for a thousandth, in cents. */
 	static final int QUOTA_OGNI = 14;
 	static final double AL_MILLESIMO = 21;
+	/** What the order of the court costs who does not pay, in cents: of the game. */
+	static final long DECRETO = 8_000;
 	/** From what hour to what hour one meets, and how many days before the letter comes. */
 	public static final double DALLE = 18.5, ALLE = 20.5;
 	public static final int AVVISO = 4;
@@ -78,7 +80,7 @@ public final class Condominio {
 	}
 
 	/** The building of a home: its key without the number of the lot. */
-	static String palazzo(String key) {
+	public static String palazzo(String key) {
 		return key.substring(0, key.lastIndexOf('/'));
 	}
 
@@ -175,12 +177,21 @@ public final class Condominio {
 		return Math.round(whole * thousandths / 1000.0 / 10) * 10;
 	}
 
+	/** Whether somebody of the building is behind with the fees in a cycle: then the others pay a little more, until it is settled (phase 21 [CI-22]). */
+	static boolean moroso(String key, int units, long day) {
+		return units >= 6 && tiro(palazzo(key), Math.floorDiv(day, (long) CityCalendar.CYCLE), 12, 100) < 24;
+	}
+
 	static Passo giorno(Abitazione a, String key, long day) {
 		Conto c = a.condominio();
 		List<Bolletta> bills = new ArrayList<>();
 		List<Fatto> out = new ArrayList<>();
 		if (Math.floorMod(day, (long) QUOTA_OGNI) == tiro(palazzo(key), 0, 1, QUOTA_OGNI)) {
-			long fee = Math.round(AL_MILLESIMO * Math.min(a.millesimi(), 250) / 10) * 10;
+			boolean short_ = moroso(key, a.unita(), day);
+			long fee = Math.round(AL_MILLESIMO * (short_ ? 1.15 : 1) * Math.min(a.millesimi(), 250) / 10) * 10;
+			if (short_ && !moroso(key, a.unita(), day - QUOTA_OGNI)) {
+				out.add(Fatto.di("fondo_corto"));
+			}
 			bills.add(new Bolletta("condominio", Math.max(600, fee), day + 7, false));
 			out.add(Fatto.di("quota_condominio", Math.max(600, fee)));
 		}
@@ -197,6 +208,16 @@ public final class Condominio {
 				bills.add(new Bolletta("straordinaria", part, day + 14, false));
 			}
 			c = new Conto(0, Math.clamp(c.stima + (c.voto == 0 ? -3 : 2), 0, 100), e.passa ? c.fatti | 1 << what.ordinal() : c.fatti, day - 1);
+		}
+		// who does not pay gets a letter, then an order of the court, with its costs
+		for (Bolletta b : a.bollette()) {
+			if (b.voce().equals("condominio") && day == b.scade() + 15) {
+				out.add(Fatto.di("diffida"));
+			} else if (b.voce().equals("condominio") && day == b.scade() + 30) {
+				bills.add(new Bolletta("decreto", DECRETO, day + 7, false));
+				out.add(Fatto.di("decreto", DECRETO));
+				c = c.stimaPiu(-8);
+			}
 		}
 		// who does not pay the fees is talked about on the stairs
 		if (a.bollette().stream().anyMatch(b -> b.voce().equals("condominio") && day > b.scade() + 5)) {

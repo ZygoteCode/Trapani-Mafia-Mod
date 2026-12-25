@@ -23,6 +23,7 @@ public final class ProvinciaFeature implements ModInitializer {
 		it.trapanimafia.residents.sim.Paesani.riservate = CaseAntiche::riservate;
 		CantieriEuro.register();
 		Listino.register();
+		PrezziEFatti.register();
 		Partiti.register();
 		Servizi.register();
 		Scuolabus.register();

@@ -99,6 +99,19 @@ public record Abitazione(int metri, char classe, int persone, boolean affitto, i
 		return new Abitazione(metri, classe, persone, affitto, unita, millesimi, pagatoFinoA, List.copyOf(all), staccate, rotti, cantiere, fatti, irregolari, speso, quote, condominio);
 	}
 
+	/** Cuts off a supply, or gives it back. */
+	Abitazione stacca(Utenze u, boolean off) {
+		int cut = off ? staccate | 1 << u.ordinal() : staccate & ~(1 << u.ordinal());
+		return new Abitazione(metri, classe, persone, affitto, unita, millesimi, pagatoFinoA, bollette, cut, rotti, cantiere, fatti, irregolari, speso, quote, condominio);
+	}
+
+	/** One thing more that comes back with the taxes, a part at a time. */
+	Abitazione conQuota(long cents, int times, long from) {
+		List<Quota> all = new ArrayList<>(quote);
+		all.add(new Quota(cents, times, from));
+		return new Abitazione(metri, classe, persone, affitto, unita, millesimi, pagatoFinoA, bollette, staccate, rotti, cantiere, fatti, irregolari, speso, List.copyOf(all), condominio);
+	}
+
 	Abitazione conRotti(List<Rotto> all) {
 		return new Abitazione(metri, classe, persone, affitto, unita, millesimi, pagatoFinoA, bollette, staccate, List.copyOf(all), cantiere, fatti, irregolari, speso, quote, condominio);
 	}

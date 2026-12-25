@@ -284,6 +284,8 @@ Passi principali:
 
 **Prove senza il gioco della fase 20, avanzi (25 dicembre 2026)**: `UsciteTest` e `PortiTest` (rotte dei pescherecci, mai uno nell'altro), `PareteTest`, `PareteScreenTest`, `CavaTest`, `LineaMiloTest` (pendenze, opere, stazioni), `RotteTest`, `InPaeseTest` (aule e opere per strada), `EgadiTest` (zone del decreto e regola della canna), `ServiziDiPaeseTest` (il cartello sui tre moli), `CollocazioniTest` (niente di nostro su strade, acqua o campi nei 25 comuni). Niente di questo è stato visto nel gioco.
 
+**Prove senza il gioco della fase 21, avanzi (25 dicembre 2026)**: l'elenco è in [CASA.md](CASA.md#prove).
+
 **Anteprime senza il gioco.** `tools/preview_figure.py` fotografa figure vestite su un piano; `tools/gen_foto_gazzetta.py` le mette nei pezzi di città scritti da `CityPreviewTest` (le foto a colori in `reports/gazzetta`, tre scene in `reports/figure`).
 
 ## Non coperto

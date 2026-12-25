@@ -34,6 +34,9 @@ public final class PaginaAcquisto {
 		return t("quando", Component.translatable("trapani_mafia.compra.giorno." + CityCalendar.weekday(day)), Orari.clock(hours - day * 24));
 	}
 
+	/** Which comune a place is in: said by who knows the province; until then nobody does. */
+	public static volatile java.util.function.BiFunction<Integer, Integer, String> dove = (x, z) -> null;
+
 	/** In how many days, as one says it. */
 	private static Component entro(double when, double now) {
 		int days = (int) Math.ceil((when - now) / 24);
@@ -42,11 +45,23 @@ public final class PaginaAcquisto {
 
 	/** @param first whether it would be the first home of who buys */
 	public static Pagina di(Acquisto a, double now, boolean first) {
+		return di(a, now, first, null);
+	}
+
+	/** @param votes what is said of the agency that sells it, in stars, or null */
+	public static Pagina di(Acquisto a, double now, boolean first, String votes) {
 		Immobile h = a.immobile();
 		Pagina.Penna p = new Pagina.Penna();
 		p.titolo(Component.literal(a.casa().label()));
 		p.testo(t("riassunto", h.metri(), h.piano() == 0 ? t("terra") : t("piano", h.piano()), h.anno(), t("stato." + low(h.stato()))));
 		p.piccolo(h.agenzia().isEmpty() ? t("da_privato", h.giorni()) : t("da_agenzia", h.agenzia(), h.giorni()));
+		if (votes != null) {
+			p.dato(t("voti_agenzia"), Component.literal(votes));
+		}
+		if ("trapani".equals(dove.apply(a.casa().x(), a.casa().z()))) {
+			Quotazioni.Zona q = Quotazioni.zona(a.casa().x(), a.casa().z());
+			p.piccolo(t("quotazione", t("zona." + q.id().toLowerCase(java.util.Locale.ROOT)), q.euro(), Quotazioni.CITTA, Quotazioni.ANNO));
+		}
 		p.dato(t("chiede"), Component.literal(Money.format(h.prezzo())));
 		p.dato(t("al_metro"), Component.literal(Money.format(h.prezzo() / Math.max(1, h.metri()))));
 		p.dato(t("classe"), Component.literal(String.valueOf(h.classe())));

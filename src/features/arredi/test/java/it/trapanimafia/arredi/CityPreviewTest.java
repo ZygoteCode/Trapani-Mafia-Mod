@@ -166,6 +166,21 @@ class CityPreviewTest {
 				up += town.raise(s) ? 1 : 0;
 			}
 		}
+		if (city.data().city()) {
+			var windows = it.trapanimafia.realestate.compra.Agenzie.Elenco.cerca(city);
+			for (int n = 0; n < windows.size(); n++) {
+				var at = windows.get(n).ingresso();
+				up += at.x() >= x0 && at.x() < x1 && at.z() >= z0 && at.z() < z1 && town.raise(it.trapanimafia.realestate.compra.Agenzie.Elenco.vetrina(n, windows.get(n))) ? 1 : 0;
+			}
+			for (int x = Math.floorDiv(x0, 128) * 128; x < x1; x += 128) {
+				for (int z = Math.floorDiv(z0, 128) * 128; z < z1; z += 128) {
+					for (var f : it.trapanimafia.realestate.uso.CentroStorico.Quartiere.fronti(city, x, z, 128)) {
+						up += f.ingresso().x() >= x0 && f.ingresso().x() < x1 && f.ingresso().z() >= z0 && f.ingresso().z() < z1
+								&& town.raise(f.allestisce("centro/chiavi/" + f.id(), 1, (at, y) -> new it.trapanimafia.world.live.Pieces().add("cassetta_chiavi", at.x(), y + 1, at.z(), f.verso()))) ? 1 : 0;
+					}
+				}
+			}
+		}
 		for (var s : it.trapanimafia.provincia.PescaEgadi.cartelli()) {
 			up += s.x() >= x0 && s.x() < x1 && s.z() >= z0 && s.z() < z1 && town.raise(s) ? 1 : 0;
 		}

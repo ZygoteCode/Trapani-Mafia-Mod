@@ -24,6 +24,11 @@ public final class Imposte {
 		return new Conto(Math.max(MINIMA, price * (first ? PRIMA : ALTRA) / 100), 2 * FISSA, price * NOTAIO / 100, agency ? price * AGENZIA / 100 : 0);
 	}
 
+	/** What there is to give back when the first home is sold too early (Decadenza): the tax of the other homes less that of the first, and three tenths more. */
+	public static long decadenza(long price) {
+		return Math.max(0, (di(price, false, false).registro() - di(price, true, false).registro()) * 13 / 10);
+	}
+
 	/** The deposit that goes with the preliminary: a tenth of the price. */
 	public static long caparra(long price) {
 		return price / 10;

@@ -162,6 +162,11 @@ public final class RealEstateFeature implements ModInitializer {
 		it.trapanimafia.realestate.uso.UsoCase.register();
 		it.trapanimafia.realestate.agente.Agenti.register();
 		it.trapanimafia.realestate.vicini.Vicini.register();
+		it.trapanimafia.realestate.palazzo.Palazzi.register();
+		it.trapanimafia.realestate.arredo.Mobiliere.register();
+		it.trapanimafia.realestate.vicini.Convivenza.register();
+		it.trapanimafia.realestate.uso.StanzaTripla.register();
+		it.trapanimafia.realestate.uso.CentroStorico.register();
 		it.trapanimafia.realestate.bottega.Botteghe.register();
 		it.trapanimafia.realestate.uso.Eredi.register();
 		// lots owned by a player are protected from everybody else
@@ -238,6 +243,22 @@ public final class RealEstateFeature implements ModInitializer {
 					p.sendSystemMessage(Component.translatable(done ? "trapani_mafia.casa.chiavi.riprese" : "trapani_mafia.casa.chiavi.nessuna", guest.getName()));
 					return done ? 1 : 0;
 				})))
+				.then(Commands.literal("insieme").then(Commands.argument("giocatore", net.minecraft.commands.arguments.EntityArgument.player())
+						.then(Commands.argument("parte", com.mojang.brigadier.arguments.IntegerArgumentType.integer(25, 50)).suggests((c, b) -> b.suggest(25).suggest(33).suggest(50).buildFuture()).executes(c -> {
+					ServerPlayer p = c.getSource().getPlayerOrException();
+					String wrong = it.trapanimafia.realestate.vicini.Convivenza.propone(p, net.minecraft.commands.arguments.EntityArgument.getPlayer(c, "giocatore"), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "parte"));
+					p.sendSystemMessage(Component.translatable("trapani_mafia.convivenza." + (wrong == null ? "proposto" : wrong)).withStyle(wrong == null ? ChatFormatting.GREEN : ChatFormatting.GOLD));
+					return wrong == null ? 1 : 0;
+				}))))
+				.then(Commands.literal("esco").executes(c -> {
+					ServerPlayer p = c.getSource().getPlayerOrException();
+					String key = it.trapanimafia.realestate.vicini.Convivenza.dove(p.level().getServer(), p.getUUID());
+					if (key == null || !it.trapanimafia.realestate.vicini.Convivenza.esce(p.level().getServer(), key, p.getUUID())) {
+						p.sendSystemMessage(Component.translatable("trapani_mafia.convivenza.con_nessuno").withStyle(ChatFormatting.GRAY));
+						return 0;
+					}
+					return 1;
+				}))
 				.executes(c -> {
 			ServerPlayer p = c.getSource().getPlayerOrException();
 			if (!RealEstateService.goHome(p)) {

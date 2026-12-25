@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,lit=false": {
+      "model": "trapani_mafia:block/arredi/insegna_bandiera_spento_telefoni"
+    },
+    "facing=north,lit=true": {
+      "model": "trapani_mafia:block/arredi/insegna_bandiera_telefoni"
+    },
+    "facing=east,lit=false": {
+      "model": "trapani_mafia:block/arredi/insegna_bandiera_spento_telefoni",
+      "y": 90
+    },
+    "facing=east,lit=true": {
+      "model": "trapani_mafia:block/arredi/insegna_bandiera_telefoni",
+      "y": 90
+    },
+    "facing=south,lit=false": {
+      "model": "trapani_mafia:block/arredi/insegna_bandiera_spento_telefoni",
+      "y": 180
+    },
+    "facing=south,lit=true": {
+      "model": "trapani_mafia:block/arredi/insegna_bandiera_telefoni",
+      "y": 180
+    },
+    "facing=west,lit=false": {
+      "model": "trapani_mafia:block/arredi/insegna_bandiera_spento_telefoni",
+      "y": 270
+    },
+    "facing=west,lit=true": {
+      "model": "trapani_mafia:block/arredi/insegna_bandiera_telefoni",
+      "y": 270
+    }
+  }
+}

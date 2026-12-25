@@ -582,6 +582,54 @@ def tazza():
     return s
 
 
+def anello(s, group, at, y, out, inn, n, lit=0.8, turn=0.5):
+    """A flat rim between two ovals: {rx, rz} each, {x, z} their middles."""
+    for k in range(n):
+        a, b = TAU * (k + turn) / n, TAU * (k + 1 + turn) / n
+        o = [(at[0] + out[0] * math.cos(v), y, at[1] + out[1] * math.sin(v)) for v in (a, b)]
+        i = [(at[2] + inn[0] * math.cos(v), y, at[3] + inn[1] * math.sin(v)) for v in (a, b)]
+        s.quad("statua", group, [o[0], o[1], i[1], i[0]], [s.tone(lit, q) for q in range(4)], towards=(at[0], 40, at[1]))
+
+
+def bide():
+    """Lower than its brother, with the tap at the back and the little hollow for the soap."""
+    s = Cosa(8515).mat("ceramica", *CERAMIC, 0.01).mat("cromo", "#59636A", "#F6F9FA").mat("scarico", *STEEL).mat("sapone", "#6FA58C", "#D9F2E2")
+    s.di("ceramica").giro("piede", (8, 10.4), [(0, 2.8, 4.4), (0.5, 2.8, 4.4), (1.2, 2.3, 3.8), (3.2, 2.5, 3.9), (4.8, 3.6, 5.0, 0, -0.7), (6.4, 4.2, 5.7, 0, -1.2), (6.9, 4.3, 5.8, 0, -1.3)], 14)
+    s.conca("vaschetta", (8, 8.3), [(6.9, 3.0, 3.9), (5.2, 2.5, 3.2), (4.2, 0.6, 0.7)], 14, 0.6)
+    anello(s, "bordo", (8, 9.1, 8, 8.3), 6.9, (4.3, 5.8), (3.0, 3.9), 14)
+    s.di("scarico").disco("scarico", (8, 8.3), 4.25, 0.6, sides=8)
+    s.di("cromo").giro("rubinetto", (8, 13.6), [(6.9, 0.8), (7.2, 0.7), (7.4, 0.45), (8.2, 0.45)], 8)
+    s.tubo("cannella", [(8, 8.0, 13.6), (8, 8.9, 12.9), (8, 8.7, 11.6), (8, 8.2, 11.2)], 0.32, 5)
+    for x in (6.6, 9.4):
+        s.giro("manopola", (x, 13.4), [(6.9, 0.35), (7.4, 0.62), (7.9, 0.58)], 5, caps=(False, True))
+    s.di("sapone").palla("sapone", (10.8, 7.15, 11.9), 0.62, 6, 3, (1.2, 0.5, 0.8))
+    return s
+
+
+def tinozza():
+    """An oval bath on its four feet, the rim rolled outwards, the tap that stands on the floor behind it and the hand shower on its hook."""
+    s = Cosa(8517, 128, 128).mat("ceramica", *CERAMIC, 0.01).mat("cromo", "#59636A", "#F6F9FA").mat("piedi", "#8A6A2C", "#F0D48A").mat("scarico", *STEEL).mat("spugna", "#C98B2E", "#FFE08A")
+    c = (16, 8.2)
+    s.di("ceramica").giro("vasca", c, [(1.4, 9.4, 3.8), (2.4, 12.2, 5.2), (5.0, 14.0, 6.3), (8.6, 14.9, 6.9), (9.4, 15.5, 7.4), (10.0, 15.5, 7.4), (10.3, 15.1, 7.1)], 20, caps=(True, False))
+    s.conca("vasca", c, [(10.3, 14.2, 6.3), (6.4, 13.2, 5.6), (3.2, 11.0, 4.3), (2.6, 1.2, 0.8)], 20, 0.62)
+    anello(s, "bordo", (*c, *c), 10.3, (15.1, 7.1), (14.2, 6.3), 20)
+    s.di("scarico").disco("scarico", (17.4, 8.2), 2.7, 0.55, sides=8)
+    s.di("piedi")
+    for x in (6.4, 25.6):
+        for z in (4.6, 11.8):
+            s.giro("piede", (x, z), [(0, 1.0, 1.0), (0.7, 1.1, 1.1), (1.5, 0.7, 0.7), (3.0, 1.0, 1.0)], 7)
+    s.di("cromo")
+    for x in (22.2, 24.6):
+        s.tubo("colonna", [(x, 0, 15.5), (x, 12.6, 15.5)], 0.3, 6)
+        s.giro("manopola", (x, 15.4), [(12.6, 0.45), (13.1, 0.8), (13.6, 0.7)], 6, caps=(False, True))
+    s.tubo("traversa", [(22.2, 11.8, 15.5), (24.6, 11.8, 15.5)], 0.34, 6)
+    s.tubo("cannella", [(23.4, 11.8, 15.5), (23.4, 12.6, 14.4), (23.4, 12.3, 13.0), (23.4, 11.5, 12.6)], 0.38, 6)
+    s.tubo("doccetta", [(23.4, 11.8, 15.6), (23.4, 15.2, 15.6), (23.4, 15.8, 14.8)], 0.26, 5)
+    s.giro("soffione", (23.4, 14.2), [(15.2, 0.9), (15.6, 0.8), (15.9, 0.35)], 8)
+    s.di("spugna").palla("spugna", (7.4, 10.9, 2.7), 1.0, 7, 4, (1.25, 0.6, 0.8))
+    return s
+
+
 def lavabo():
     s = Cosa(8520).mat("ceramica", *CERAMIC, 0.01).mat("cromo", "#59636A", "#F6F9FA").mat("sapone", "#B98A5A", "#F6DDB0").mat("scarico", *STEEL)
     s.di("ceramica").giro("colonna", (8, 12.2), [(0, 2.6, 2.3), (1.2, 2.0, 1.8), (6, 1.7, 1.6), (10.2, 2.4, 2.2)], 8)
@@ -1252,7 +1300,7 @@ TUTTI = {
     "ombrellone_lido": {k: (lambda c=c: lido(c)) for k, c in LIDO.items()}, "ombrellone_lido_chiuso": {k: (lambda c=c: lido_chiuso(c)) for k, c in LIDO.items()},
     "ombrellone_mercato": {k: (lambda c=c: mercato(c)) for k, c in MERCATO.items()},
     "sacco_boxe": sacco, "cyclette": cyclette, "biliardo": biliardo, "calcio_balilla": balilla,
-    "quadara": quadara, "lampadario": lampadario, "wc": tazza, "lavabo": lavabo, "damigiana": damigiana, "vaso_basilico": basilico, "pianta_salotto": pianta,
+    "quadara": quadara, "lampadario": lampadario, "wc": tazza, "bidet": bide, "vasca": tinozza, "lavabo": lavabo, "damigiana": damigiana, "vaso_basilico": basilico, "pianta_salotto": pianta,
     "affettatrice": affettatrice, "bilancia_bottega": bilancia, "coperto": {k: (lambda c=c: coperto(*c)) for k, c in PASTI.items()}, "lettino_medico": lettino,
     "anfora_fondale": anfora, "vetrina_anfora": teca, "pentolone_panelle": pentolone_panelle, "pentolone_sagra": pentolone_sagra, "palloncini_festa": palloncini, "sacco_nero": sacco_nero,
     "tenda_perline": perline(False), "tenda_perline_aperta": perline(True), "canna_riposo": canna,

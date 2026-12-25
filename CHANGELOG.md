@@ -20,6 +20,20 @@
 - **Mimma**: ha tenuto due libri per dodici anni, e ora ha una tortiera che pesa troppo. Una storia da decidere.
 - **Agenda, gruppi e foto dei pizzini** sul telefono. I pizzini, però, andavano stracciati: se ti arrestano, il giudice li legge.
 
+### La casa, gli ultimi pezzi (fase 21)
+- **Il trasloco**: furgone davanti al portone, scatoloni in braccio. Dentro ci sono il letto, il tavolo, due sedie e una foto.
+- **Il catalogo dei mobili**: scegli per stanza, guarda se ci sta, aspetta chi monta. Avanza sempre una vite.
+- **Contratti**: la luce è ancora a nome di chi c'era prima. Voltura, oppure il tecnico «tra le nove e le tredici».
+- **Amministratore**: candidati in assemblea, tieni il fondo, insegui i morosi. Se le scale restano al buio, si ricordano di te.
+- **Una mattina in portineria**, e le **voci del palazzo**: al terzo piano giurano che avevi un'orchestra.
+- **Le agenzie hanno la vetrina**, qualcuno alla porta e i voti dei clienti. Alcune scrivono anche che cosa non va.
+- **I prezzi dei quartieri** seguono le medie ufficiali dell'Agenzia delle Entrate.
+- **Il centro storico si svuota**: cassette delle chiavi accanto ai portoni, e chi ci vive ancora che ha qualcosa da dire. Si può firmare.
+- **Tre persone, una stanza**: ascoltale tutte, poi andate insieme a denunciare.
+- **Una casa restituita**: la città decide per chi, tu porti su la caffettiera.
+- **Vivere insieme ad altri giocatori**, con la parte di ognuno e il biglietto sul frigo.
+- Il bidè e la vasca sono tondi.
+
 ### La provincia, gli ultimi pezzi (fase 20)
 - **La cava di Custonaci**: gradoni alti sei metri, il filo diamantato che taglia, la pala che sposta. Leggi la parete, scegli i tagli, e porta il blocco alla segheria o al porto.
 - **I pescherecci salpano**: quando la flotta esce, le barche lasciano la banchina una per una, con la scia. E quando tornano, tornano al loro posto.
