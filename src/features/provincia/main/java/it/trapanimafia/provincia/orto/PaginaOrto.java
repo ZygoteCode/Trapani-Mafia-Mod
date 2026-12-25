@@ -2,6 +2,7 @@ package it.trapanimafia.provincia.orto;
 
 import it.trapanimafia.core.provincia.Tempo;
 import it.trapanimafia.economy.Money;
+import it.trapanimafia.provincia.Tabella;
 import it.trapanimafia.realestate.compra.Pagina;
 import net.minecraft.network.chat.Component;
 
@@ -54,6 +55,45 @@ public final class PaginaOrto {
 		if (o.cisterna < 25) {
 			w.avviso(t("cisterna_bassa"));
 		}
+		aiuole(w, o, month, "orto");
+		w.tasto(t("tasto.dispensa"), "orto:dispensa");
+		if (!o.capanno) {
+			w.tasto(t("tasto.capanno", Money.format(Tabella.cents("orto_casa.capanno_orto"))), "orto:capanno");
+		}
+		if (o.fino - day <= 7) {
+			w.tasto(t("tasto.rinnova", Money.format(Orto.CANONE)), "orto:rinnova");
+		}
+		return w.pagina("orto");
+	}
+
+	/** The garden at home: how many planters there are, what they need, what one can have brought to the door. @param tap whether there is water in the taps of the house */
+	static Pagina casa(OrtoCasa o, long day, boolean tap) {
+		Pagina.Penna w = new Pagina.Penna().titolo(t("casa.titolo"));
+		int have = o == null ? 0 : o.dove.size();
+		if (have == 0) {
+			w.testo(t("casa.come", OrtoCasa.massimo()));
+		} else {
+			w.dato(t("casa.cassoni"), Component.literal(have + " / " + OrtoCasa.massimo()));
+			if (o.cisterna) {
+				w.dato(t("cisterna"), Component.literal(o.orto.cisterna * 100 / Orto.CISTERNA + "%"));
+			}
+			aiuole(w, o.orto, Tempo.mese(day), "orto_casa");
+		}
+		if (tap) {
+			w.tasto(t("casa.tasto.rubinetto", Money.format(Tabella.cents("orto_casa.rubinetto"))), "orto_casa:rubinetto");
+		} else {
+			w.avviso(t("casa.secco"));
+		}
+		w.riga().titolo(t("casa.compra"));
+		for (String piece : List.of("cassone_terra", "cisterna_orto", "compostiera", "capanno_orto")) {
+			w.tasto(Component.translatable("trapani_mafia.attrezzi.tasto.compra", Component.translatable("block.trapani_mafia." + piece),
+					Money.format(Tabella.cents("orto_casa." + (piece.equals("cassone_terra") ? "cassone" : piece)))), "orto_casa:compra:" + piece);
+		}
+		return w.pagina("orto_casa");
+	}
+
+	/** How the beds are and what can be sown in them, for a plot and for a courtyard alike. */
+	private static void aiuole(Pagina.Penna w, Orto o, int month, String book) {
 		Map<String, int[]> beds = new LinkedHashMap<>();
 		int dry = 0, weeds = 0, insects = 0, free = 0;
 		for (Orto.Cella c : o.celle) {
@@ -92,7 +132,7 @@ public final class PaginaOrto {
 				if (one.id().equals(o.scelta)) {
 					w.buono(t("in_mano", nome(one.id())));
 				} else {
-					w.tasto(t("tasto.semi", nome(one.id()), Money.format(one.seme())), "orto:semi:" + one.id());
+					w.tasto(t("tasto.semi", nome(one.id()), Money.format(one.seme())), book + ":semi:" + one.id());
 				}
 			}
 		} else {
@@ -101,14 +141,9 @@ public final class PaginaOrto {
 		w.riga();
 		w.dato(t("terriccio"), Component.literal(String.valueOf(o.terriccio)));
 		if (o.terriccio > 0) {
-			w.tasto(t("tasto.terriccio"), "orto:terriccio");
+			w.tasto(t("tasto.terriccio"), book + ":terriccio");
 		}
 		w.piccolo(o.scarti > 0 ? t("composto_si_fa", o.scarti, Orto.COMPOSTO) : t("composto"));
-		w.tasto(t("tasto.dispensa"), "orto:dispensa");
-		if (o.fino - day <= 7) {
-			w.tasto(t("tasto.rinnova", Money.format(Orto.CANONE)), "orto:rinnova");
-		}
-		return w.pagina("orto");
 	}
 
 	private static void stagione(Pagina.Penna w, int month) {

@@ -51,6 +51,17 @@ public final class Abitare {
 
 	private static MinecraftServer server;
 
+	/** Other things of a home, kept by later features: what the button says, the kind of the page; the page is about the home. */
+	private record Altro(String testo, String pagina) {
+	}
+
+	private static final List<Altro> ALTRI = new ArrayList<>();
+
+	/** Adds a button to the page of every home. */
+	public static void altro(String textKey, String page) {
+		ALTRI.add(new Altro(textKey, page));
+	}
+
 	private Abitare() {
 	}
 
@@ -59,11 +70,21 @@ public final class Abitare {
 			Pagine.register(kind, new Pagine.Libro() {
 				@Override
 				public Pagina pagina(ServerPlayer p, String about) {
-					return Abitare.pagina(p, about, kind.equals("lavori"));
+					Pagina own = Abitare.pagina(p, about, kind.equals("lavori"));
+					if (own == null || !own.id().equals("casa")) {
+						return own;
+					}
+					List<Pagina.Voce> all = new ArrayList<>(own.voci());
+					ALTRI.forEach(a -> all.add(new Pagina.Voce(Pagina.Tipo.TASTO, Component.translatable(a.testo), Component.empty(), "casa:altro:" + a.pagina)));
+					return new Pagina(own.id(), List.copyOf(all.subList(0, Math.min(all.size(), Pagina.MASSIMO))));
 				}
 
 				@Override
 				public void tasto(ServerPlayer p, String about, String action) {
+					if (action.startsWith("altro:") && mia(p, about) && ALTRI.stream().anyMatch(a -> a.pagina.equals(action.substring(6)))) {
+						Pagine.apri(p, action.substring(6) + ":" + about);
+						return;
+					}
 					Abitare.tasto(p, about, action);
 				}
 			});

@@ -1,0 +1,88 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/terra/consorzio_agrario.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/consorzio_agrario",
+    "1": "trapani_mafia:block/arredi/terra_attrezzi",
+    "particle": "trapani_mafia:block/arredi/consorzio_agrario"
+  },
+  "elements": [
+    {
+      "name": "fianco_b",
+      "from": [
+        13.0,
+        -16.0,
+        -12.0
+      ],
+      "to": [
+        15.0,
+        22.0,
+        13.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "attrezzi",
+      "from": [
+        -7.0,
+        -2.0,
+        11.6
+      ],
+      "to": [
+        12.0,
+        14.0,
+        13.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            8,
+            16,
+            12
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            8,
+            8,
+            16,
+            12
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

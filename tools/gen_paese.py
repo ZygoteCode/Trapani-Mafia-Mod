@@ -454,7 +454,7 @@ def skip():
         p.box("pietra_%d" % k, (x, y, z), (x + w, y + h, z + d), (tufa, plaster)[k % 2], ALL, turn=(axis, turn, (x + w / 2, y + h / 2, z + d / 2)))
     for k, (x, z, turn) in enumerate(((14, 7, 33), (25, 19, -21), (39, 9, 48), (10, 14, 12))):
         p.box("coppo_%d" % k, (x, 12.4, z), (x + 3.4, 13.3, z + 6.4), tile, ALL, turn=("y", turn, (x + 1.7, 12.6, z + 3.2)))
-    p.write()
+    p.sposta(dz=-16).write()
 
 
 def works():

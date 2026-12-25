@@ -1,0 +1,933 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "rastrello_buono_in_mano",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "8f89e2bf-9714-4153-84df-a1ebbfae2d10",
+			"name": "manico",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				7.4,
+				-8,
+				7.4
+			],
+			"to": [
+				8.6,
+				15,
+				8.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						1.2,
+						23
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						4,
+						0,
+						5.2,
+						23
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						2,
+						0,
+						3.2,
+						23
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						6,
+						0,
+						7.2,
+						23
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						23,
+						1.2,
+						24.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						2,
+						23,
+						3.2,
+						24.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "b4e24cfc-6595-4cf8-956d-916013c17104",
+			"name": "ghiera",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				7.1,
+				13.4,
+				7.1
+			],
+			"to": [
+				8.9,
+				14.6,
+				8.9
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						23,
+						5.8,
+						24.2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						8,
+						23,
+						9.8,
+						24.2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						6,
+						23,
+						7.8,
+						24.2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						10,
+						23,
+						11.8,
+						24.2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						12,
+						23,
+						13.8,
+						24.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						14,
+						23,
+						15.8,
+						24.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "0f630ea2-1a42-49e8-9122-0fcd52cc4f27",
+			"name": "traversa",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				2.6,
+				14.4,
+				7.2
+			],
+			"to": [
+				13.4,
+				15.6,
+				8.8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						16,
+						23,
+						26.8,
+						24.2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						38,
+						23,
+						39.6,
+						24.2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						27,
+						23,
+						37.8,
+						24.2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						40,
+						23,
+						41.6,
+						24.2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						42,
+						23,
+						52.8,
+						24.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						53,
+						23,
+						63.8,
+						24.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "d3895411-948e-4661-8ac5-23ad39515f54",
+			"name": "dente_0",
+			"origin": [
+				8,
+				14.6,
+				7.4
+			],
+			"rotation": [
+				-16,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				2.5,
+				14.2,
+				3.6
+			],
+			"to": [
+				3.3,
+				15,
+				7.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						25,
+						0.8,
+						25.8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						2,
+						25,
+						5.8,
+						25.8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						1,
+						25,
+						1.8,
+						25.8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						6,
+						25,
+						9.8,
+						25.8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						26,
+						0.8,
+						29.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						1,
+						26,
+						1.8,
+						29.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "1f91c487-65fa-4743-8f5e-7fd0e3f33554",
+			"name": "dente_1",
+			"origin": [
+				8,
+				14.6,
+				7.4
+			],
+			"rotation": [
+				-16,
+				0,
+				0
+			],
+			"color": 4,
+			"type": "cube",
+			"from": [
+				4.1667,
+				14.2,
+				3.6
+			],
+			"to": [
+				4.9667,
+				15,
+				7.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						25,
+						10.8,
+						25.8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						12,
+						25,
+						15.8,
+						25.8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						11,
+						25,
+						11.8,
+						25.8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						16,
+						25,
+						19.8,
+						25.8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						2,
+						26,
+						2.8,
+						29.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						3,
+						26,
+						3.8,
+						29.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "40ddb54a-7723-4e05-a669-6c79e50cc6f3",
+			"name": "dente_2",
+			"origin": [
+				8,
+				14.6,
+				7.4
+			],
+			"rotation": [
+				-16,
+				0,
+				0
+			],
+			"color": 5,
+			"type": "cube",
+			"from": [
+				5.8333,
+				14.2,
+				3.6
+			],
+			"to": [
+				6.6333,
+				15,
+				7.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						20,
+						25,
+						20.8,
+						25.8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						22,
+						25,
+						25.8,
+						25.8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						21,
+						25,
+						21.8,
+						25.8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						26,
+						25,
+						29.8,
+						25.8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						4,
+						26,
+						4.8,
+						29.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						5,
+						26,
+						5.8,
+						29.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "f16405fe-b4b0-44f7-9877-35faa6ea2ab6",
+			"name": "dente_3",
+			"origin": [
+				8,
+				14.6,
+				7.4
+			],
+			"rotation": [
+				-16,
+				0,
+				0
+			],
+			"color": 6,
+			"type": "cube",
+			"from": [
+				7.5,
+				14.2,
+				3.6
+			],
+			"to": [
+				8.3,
+				15,
+				7.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						30,
+						25,
+						30.8,
+						25.8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						32,
+						25,
+						35.8,
+						25.8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						31,
+						25,
+						31.8,
+						25.8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						36,
+						25,
+						39.8,
+						25.8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						6,
+						26,
+						6.8,
+						29.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						7,
+						26,
+						7.8,
+						29.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "7cd8d1c5-d189-4529-a2ab-be22dd69985c",
+			"name": "dente_4",
+			"origin": [
+				8,
+				14.6,
+				7.4
+			],
+			"rotation": [
+				-16,
+				0,
+				0
+			],
+			"color": 7,
+			"type": "cube",
+			"from": [
+				9.1667,
+				14.2,
+				3.6
+			],
+			"to": [
+				9.9667,
+				15,
+				7.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						40,
+						25,
+						40.8,
+						25.8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						42,
+						25,
+						45.8,
+						25.8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						41,
+						25,
+						41.8,
+						25.8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						46,
+						25,
+						49.8,
+						25.8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						8,
+						26,
+						8.8,
+						29.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						9,
+						26,
+						9.8,
+						29.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "09ea329d-f901-4a76-ae5c-59171b76acb9",
+			"name": "dente_5",
+			"origin": [
+				8,
+				14.6,
+				7.4
+			],
+			"rotation": [
+				-16,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				10.8333,
+				14.2,
+				3.6
+			],
+			"to": [
+				11.6333,
+				15,
+				7.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						50,
+						25,
+						50.8,
+						25.8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						52,
+						25,
+						55.8,
+						25.8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						51,
+						25,
+						51.8,
+						25.8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						56,
+						25,
+						59.8,
+						25.8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						10,
+						26,
+						10.8,
+						29.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						11,
+						26,
+						11.8,
+						29.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "6d043e11-2447-43ef-9ea3-46e9c7d69381",
+			"name": "dente_6",
+			"origin": [
+				8,
+				14.6,
+				7.4
+			],
+			"rotation": [
+				-16,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				12.5,
+				14.2,
+				3.6
+			],
+			"to": [
+				13.3,
+				15,
+				7.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						60,
+						25,
+						60.8,
+						25.8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						30,
+						3.8,
+						30.8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						61,
+						25,
+						61.8,
+						25.8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						4,
+						30,
+						7.8,
+						30.8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						12,
+						26,
+						12.8,
+						29.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						13,
+						26,
+						13.8,
+						29.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"8f89e2bf-9714-4153-84df-a1ebbfae2d10",
+		"b4e24cfc-6595-4cf8-956d-916013c17104",
+		"0f630ea2-1a42-49e8-9122-0fcd52cc4f27",
+		"d3895411-948e-4661-8ac5-23ad39515f54",
+		"1f91c487-65fa-4743-8f5e-7fd0e3f33554",
+		"40ddb54a-7723-4e05-a669-6c79e50cc6f3",
+		"f16405fe-b4b0-44f7-9877-35faa6ea2ab6",
+		"7cd8d1c5-d189-4529-a2ab-be22dd69985c",
+		"09ea329d-f901-4a76-ae5c-59171b76acb9",
+		"6d043e11-2447-43ef-9ea3-46e9c7d69381"
+	],
+	"textures": [
+		{
+			"uuid": "dcc3f326-fecc-4b6c-9794-85a798a97e59",
+			"name": "rastrello_buono_in_mano.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAEgUlEQVR4nO2Yy24cRRSG/7r0THvGESgsYhssZGzHdhzbLJB4BpQ9azbsEIpYIBCsIrFEWROxReIRkPIOBDu24xnbISGxxwlGoPjWt6pC/2lP4Bl66pNaqq6p6ao6tzqn1O1bS2FpdgJl5bC1d4TCeazOT4Js7R/h3v1dhQZjV69PAQqovMfawhQq56EUkJcea/zt/i6ajNYa2OgdYrM/gNYKSils9Aei/VHAOh9wY3YChXPIigohADfnJ6GVgudLw9HUuDUahnY/JADOeYRREABQ+/9QEERkoUQ6aDra+yAbZfD7v74VFPLSoeno9d7ha3/f3h3g4d4AlQsikEePX6Dp6JX5SeSVEyGsLExJDkDfN0ZJcGw6mn6/vXeE3u//abv/9OXoHINaK6wuTCEvKxT0+QAsz06AxyPdoOlonv0MhLQECqPydSikS7QTg6ZjefwlVou2KQTvIclQQMAIGACs0Uq0PTzytIKYP/tZIDUdvdE/lM0z8m/u1jUALYB9vScv0XQs836mwaVWWLk+CeeCZIIBCksz1wA0vBo0SuHBzgF29l/UCZEP2Nw7kmcUsMZofLA8jdOsqH3faNycm4DRWt5Hohx2vj4BWPpc5FW9cQsRQtPRjPqJ0a8DX2KNVIasB0aiHPaXe2T9z3xAhMD7AbkdQuPR670DaXDzD/sD9C+PPiZGv+4couno9xffllKY1s720nvXxC+YBjMYNh07niaS/+8fHmP32THufPmhaD/PPc9IPPro48CgyFhRVB5Xr7RxkTs86B2L0G59/gvyPEM6NoYiz1FVFTqdDrIsgzFGbl35sH16egrvPcqylHHWWvnf+dkZ0jRFUeRI0zEZ55yDqyokrZYsdGaaBVspcandasnlDb/D7yVJguQyYFch4Iuv7yAwp1dK5iUS16oKxlr5jd+31sJeFBXWdw6QdjuYfectXGSVbJy1wEXGewK6Qx0oxjtW2owNFIo1CuvbfRhjZWHOVfU1M/MJV6fR3EDwtDCPk5MTtNttWQgfGQvIJvh0ul3kWSYbolCV1vJOIb07PYU0SVB6j6IspV2EgE67LX2cjVu1SkFrA2WMrEkEnSQyj6yxLEUInLssS6i7P/4cijxDuz0mGvCekklEQhxUt6mtBK9e/YNud1w0QwG1WqkslFKmhJk/MpHid5KkJZuVwiqw38m4sizkwo19bHfHr8A7aqQWCMfVF3I1XOz5+ZmMo+YoFApXc06oyzXXVpBlF7LOVqstd5r8nXO4oeaDh7UtnJ+f4tvbn8oUViuNwcEzzMwt4vnTx1hYXsPO1m+YX1zBfn8bCzdW0dvewNzCMv7+60+88eZVPP/jCe5+900jzgjdSlPRhvhDkog5D+UvGisK0a5oXa7KDJwr0RR0dRlIajP1YlI0F5oU/Uf82TMgMpjVfmVs7VNNQFPrEtQYdV31OvlhgCDtNBXroG/TP2kNw+DVBNT3P/wU6gBlZdPDo6sOUiW++uyTRvh6JBKJRCKRSCQSiUQikUgkEolEIpFIJBKJRCKRCEaVfwFjfXuT7y8DUAAAAABJRU5ErkJggg==",
+			"path": "",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

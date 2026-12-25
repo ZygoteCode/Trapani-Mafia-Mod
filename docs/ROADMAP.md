@@ -588,7 +588,7 @@ Il sindaco eletto dai giocatori e dai cittadini, i consigli, le campagne, il vot
 
 **Orto, acqua e attrezzi** [IT-1-8]
 ✅ **Gli orti del Comune** [IT-1, IT-2, IT-3, IT-4, IT-6, IT-7, IT-8] (v0.11.0: `provincia/orto`: quattro lotti in quasi ogni comune, due curati dai pensionati e due da affittare; dodici aiuole, otto ortaggi in quattro stadi con i mesi di semina e di crescita in `orto/ortaggi.json`; la cisterna si riempie con la pioggia e con l'acqua che arriva davvero nei tubi di quel comune, quindi poco negli anni secchi; erbacce, insetti da togliere a mano, compostiera; chi cura raccoglie il triplo di chi lascia fare).
-⏳ Gli attrezzi con usura e il capanno, l'orto nel cortile di casa propria [IT-5, IT-1].
+✅ **Attrezzi, capanno, orto di casa** [IT-1, IT-5] (25 dicembre 2026, [docs/TERRA.md](TERRA.md): `provincia/attrezzi`: undici attrezzi, quattro anche nella versione buona, che si consumano e non si perdono: in ferramenta o al Consorzio li aggiustano da due a otto euro; il capanno di un lotto, di un podere o di casa li tiene; fino a sedici cassoni da mettere dove si vuole nel cortile di casa, con cisterna, compostiera e rubinetto; la domenica i vicini scambiano le primizie). Il trattorino non è un attrezzo da portare: c'è già il trattore dei conferimenti.
 
 **Comprare, affittare e coltivare la terra** [IT-9-15]
 ✅ **I poderi** [IT-9, IT-10, IT-11, IT-12, IT-13, IT-14, IT-15] (v0.11.0: `provincia/podere`: vigne e uliveti della mappa, interi e con i loro bordi, in 23 comuni; in vendita con la prelazione del confinante e il rogito dal notaio, in affitto da un anziano, a bando quelli abbandonati; pozzo con il permesso del Genio Civile, consorzio con il turno della paratoia, richiamo e multa. Prezzi e rese in `podere/terre.json`, tutti ancora con `verificato: false`).
@@ -617,7 +617,7 @@ Il sindaco eletto dai giocatori e dai cittadini, i consigli, le campagne, il vot
 
 **Legge, antimafia e città** [IT-48-55]
 ✅ **Chi denuncia non è solo** [IT-48, IT-50] (v0.11.0: qualcuno può chiedere soldi a un'impresa che va bene; pagare non è previsto: si denuncia con l'associazione, il Fondo di solidarietà rimborsa i danni e il paese compra di più. Chi è nella white list non viene avvicinato e può partecipare alle gare del Comune, con buste, ribasso anomalo, penali).
-⏳ Il racket sui poderi; l'usura e il mutuo del Fondo [IT-49]; il lavoro dei giocatori nella cooperativa «Terra Ritrovata» [IT-51]; le società tra giocatori [IT-52]; il mercato locale che reagisce ai prezzi del giocatore [IT-53]; il Consorzio agrario e le fiere [IT-54]; le colture e i prezzi di ogni comune della provincia [IT-55].
+⏳ Il racket sui poderi; l'usura e il mutuo del Fondo [IT-49]; il lavoro dei giocatori nella cooperativa «Terra Ritrovata» [IT-51]; le società tra giocatori [IT-52]; il mercato locale che reagisce ai prezzi del giocatore [IT-53]; le fiere e la Camera di Commercio [IT-54: lo spaccio del Consorzio agrario c'è, uno per paese]; le colture e i prezzi di ogni comune della provincia [IT-55].
 
 **Regole**: ogni valore economico e fiscale è in un file di dati con il campo `verificato`; nessun marchio, nessuna persona o azienda reale; il caporalato non è un mestiere; le conserve sono un rito, senza istruzioni; le organizzazioni restano fittizie e mai in un comune vero.
 

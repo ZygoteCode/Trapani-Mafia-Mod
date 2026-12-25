@@ -24,6 +24,9 @@ public final class Orto {
 		public double acqua, fatto;
 		public int salute = 100, matura;
 		public boolean erbacce, insetti, terriccio;
+		/** Whether the earth has been turned with the spade before sowing; for how many days it is still as the rake has left it. */
+		public boolean vangata;
+		public int rastrellata;
 
 		public boolean libera() {
 			return che.isEmpty();
@@ -48,6 +51,8 @@ public final class Orto {
 	}
 
 	public String chi = "", nome = "", comune = "";
+	/** Whether a shed for the tools stands in it. */
+	public boolean capanno;
 	public int lotto;
 	/** Until which day it is let; the last day lived; what one is about to sow. */
 	public long fino, giorno;
@@ -98,15 +103,16 @@ public final class Orto {
 		for (int k = 0; k < celle.size(); k++) {
 			Cella c = celle.get(k);
 			c.acqua = Math.min(PIENA, c.acqua + weather.pioggia() * 4);
-			if (tiro(day, k, 1) < (c.libera() ? 9 : 12)) {
+			if (tiro(day, k, 1) < (c.libera() ? 9 : 12) / (c.rastrellata > 0 ? 3 : 1)) {
 				c.erbacce = true;
 			}
+			c.rastrellata = Math.max(0, c.rastrellata - 1);
 			Ortaggio o = Ortaggio.di(c.che);
 			if (o == null) {
 				c.acqua = Math.max(0, c.acqua - 15);
 				continue;
 			}
-			c.acqua -= o.acqua() * (weather.massima() >= 28 ? 1.35 : 1) * (c.erbacce ? 1.3 : 1);
+			c.acqua -= o.acqua() * (weather.massima() >= 28 ? 1.35 : 1) * (c.erbacce ? 1.3 : 1) * (c.vangata ? 0.9 : 1);
 			boolean dry = c.acqua < 0;
 			c.acqua = Math.max(0, c.acqua);
 			if (month >= 3 && month <= 10 && tiro(day, k, 2) < 9) {
@@ -118,7 +124,7 @@ public final class Orto {
 					c.salute -= 18;
 				}
 			} else if (!dry && o.cresce().contains(month)) {
-				c.fatto += c.terriccio ? 1.2 : 1;
+				c.fatto += (c.terriccio ? 1.2 : 1) * (c.vangata ? 1.1 : 1);
 			}
 			if (c.salute <= 0) {
 				celle.set(k, new Cella());
@@ -149,8 +155,65 @@ public final class Orto {
 		n.che = what.id();
 		n.acqua = Math.max(c.acqua, 20);
 		n.terriccio = c.terriccio;
+		n.vangata = c.vangata;
+		n.rastrellata = c.rastrellata;
 		celle.set(cell, n);
 		return true;
+	}
+
+	/** How many beds there are in a row. */
+	static final int FILA = 4;
+
+	/** A bed and those beside it in its row, as many as one gesture reaches, the nearest first. */
+	List<Integer> accanto(int cell, int reach) {
+		int row = cell / FILA;
+		List<Integer> out = new ArrayList<>();
+		for (int k = row * FILA; k < Math.min(celle.size(), (row + 1) * FILA); k++) {
+			out.add(k);
+		}
+		out.sort(java.util.Comparator.comparingInt(k -> Math.abs(k - cell) * 2 + (k < cell ? 1 : 0)));
+		return out.subList(0, Math.min(reach, out.size()));
+	}
+
+	/** The hoe: the weeds of a bed and of those beside it. @return the beds that have been cleaned */
+	public List<Integer> zappa(int cell, int reach) {
+		List<Integer> done = new ArrayList<>();
+		for (int k : accanto(cell, reach)) {
+			if (celle.get(k).erbacce) {
+				celle.get(k).erbacce = false;
+				done.add(k);
+			}
+		}
+		return done;
+	}
+
+	/** The spade: it turns the earth of the beds that are free and clean; what is sown there comes up sooner and drinks less. @return how many */
+	public int vanga(int cell, int reach) {
+		int done = 0;
+		for (int k : accanto(cell, reach)) {
+			Cella c = celle.get(k);
+			if (c.libera() && !c.erbacce && !c.vangata) {
+				c.vangata = true;
+				done++;
+			}
+		}
+		return done;
+	}
+
+	/** The rake: for some days few weeds come up. */
+	public boolean rastrella(int cell, int days) {
+		Cella c = celle.get(cell);
+		if (c.erbacce || c.rastrellata >= days) {
+			return false;
+		}
+		c.rastrellata = days;
+		return true;
+	}
+
+	/** The beds one can pick with one gesture: ripe, and of the same thing. */
+	public List<Integer> insieme(int cell, int reach) {
+		String what = celle.get(cell).che;
+		return accanto(cell, reach).stream().filter(k -> celle.get(k).stadio() == 4 && celle.get(k).che.equals(what)).toList();
 	}
 
 	/** Waters a bed from the can. */

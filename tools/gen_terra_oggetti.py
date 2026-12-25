@@ -1,0 +1,264 @@
+#!/usr/bin/env python3
+"""
+The things of the land one carries (phase 25): the tools, plain and good, the picking basket, the wheelbarrow, the gloves for the prickly pears; and, further on, what the land gives. The icon of each, and
+the thing in the hand through the Blockbench MCP, as tools/gen_articoli.py does for the shops.
+
+    python -P -E tools/gen_terra_oggetti.py [name...]
+"""
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gen_oggetti as ogg  # noqa: E402
+from blockbench_mcp import Mcp  # noqa: E402
+from entita_bb import hexc, plain, shade  # noqa: E402
+from gen_item_textures import Sprite, out_dir  # noqa: E402
+from gen_oggetti import MADE, SIDES, Thing, banded, into_the_mod, thing  # noqa: E402
+
+FEATURE = "provincia"
+ICONE = {}
+WOOD, WOOD_DARK = (190, 146, 92), (140, 100, 58)
+OLIVE, OLIVE_DARK = (156, 112, 66), (104, 70, 38)
+IRON, IRON_LIGHT, IRON_DARK = (164, 172, 178), (206, 214, 218), (112, 120, 128)
+STEEL, STEEL_LIGHT, STEEL_DARK = (190, 200, 208), (236, 242, 246), (128, 140, 152)
+
+
+def icona(name):
+    def keep(function):
+        ICONE[name] = function
+        return function
+    return keep
+
+
+# ---------------------------------------------------------------- the icons
+
+def handle(s, good, a=(1, 14), n=11):
+    light, dark = (OLIVE, OLIVE_DARK) if good else (WOOD, WOOD_DARK)
+    for k in range(n):
+        s.px(a[0] + k, a[1] - k, light), s.px(a[0] + k + 1, a[1] - k, dark)
+    if good:
+        s.px(a[0] + n - 2, a[1] - n + 2, (214, 176, 86)), s.px(a[0] + n - 1, a[1] - n + 2, (170, 130, 56))
+
+
+def irons(good):
+    return (STEEL, STEEL_LIGHT, STEEL_DARK) if good else (IRON, IRON_LIGHT, IRON_DARK)
+
+
+def zappa(good):
+    def draw():
+        s = Sprite(2560)
+        handle(s, good)
+        c, light, dark = irons(good)
+        for x, y, k in ((11, 2, light), (12, 3, c), (13, 4, c), (14, 5, dark), (10, 3, light), (11, 4, c), (12, 5, c), (13, 6, dark), (9, 4, light), (10, 5, c), (11, 6, dark), (8, 5, light), (9, 6, dark), (13, 3, light), (14, 4, dark)):
+            s.px(x, y, k)
+        s.outline((44, 34, 26))
+        return s
+    return draw
+
+
+def vanga(good):
+    def draw():
+        s = Sprite(2561)
+        handle(s, good, (2, 13), 8)
+        c, light, dark = irons(good)
+        for x, y in ((9, 6), (10, 6), (10, 5), (11, 5), (11, 6), (9, 5), (10, 7), (12, 4), (11, 4), (12, 5), (13, 3), (12, 3), (13, 4), (11, 3), (10, 4), (12, 6), (13, 5), (14, 2), (13, 2), (14, 3)):
+            s.px(x, y, c)
+        for x, y in ((9, 5), (10, 4), (11, 3), (12, 3), (13, 2)):
+            s.px(x, y, light)
+        for x, y in ((10, 7), (11, 6), (12, 6), (13, 5), (14, 3)):
+            s.px(x, y, dark)
+        for x, y in ((1, 13), (2, 14), (1, 14), (3, 14), (0, 13)):
+            s.px(x, y, OLIVE if good else WOOD)
+        s.outline((44, 34, 26))
+        return s
+    return draw
+
+
+def rastrello(good):
+    def draw():
+        s = Sprite(2562)
+        handle(s, good)
+        c, light, dark = irons(good)
+        for k in range(7):
+            s.px(8 + k, 1 + k, light if k < 3 else c)
+            if k % 2 == 0:
+                s.px(7 + k, 2 + k, dark), s.px(6 + k, 3 + k, dark)
+        s.outline((44, 34, 26))
+        return s
+    return draw
+
+
+def forbici(good):
+    def draw():
+        s = Sprite(2563)
+        c, light, dark = irons(good)
+        for k in range(6):
+            s.px(7 + k, 7 - k, light), s.px(8 + k, 7 - k, c)
+        for k in range(4):
+            s.px(8 + k, 8 - k // 2, c), s.px(9 + k, 9 - k // 2 - (k > 1), dark)
+        grip = (196, 58, 44) if not good else (58, 110, 72)
+        low = (142, 38, 30) if not good else (36, 76, 48)
+        for x, y in ((6, 8), (5, 9), (4, 10), (3, 11), (2, 12), (2, 13), (7, 9), (7, 10), (6, 11), (6, 12), (5, 13), (4, 14)):
+            s.px(x, y, grip), s.px(x + 1, y, low)
+        s.px(7, 8, (226, 196, 110)), s.px(8, 8, (190, 156, 74))
+        s.outline((40, 28, 26))
+        return s
+    return draw
+
+
+for tool, make in (("zappa", zappa), ("vanga", vanga), ("rastrello", rastrello), ("forbici", forbici)):
+    ICONE[{"zappa": "zappa_orto", "forbici": "forbici_pota"}.get(tool, tool)] = make(False)
+    ICONE[{"zappa": "zappa_buona", "vanga": "vanga_buona", "rastrello": "rastrello_buono", "forbici": "forbici_buone"}[tool]] = make(True)
+
+
+@icona("cesto_raccolta")
+def _():
+    s = Sprite(2564)
+    for y in range(8, 15):
+        for x in range(2 + (y > 12), 14 - (y > 12)):
+            s.px(x, y, (206, 164, 98) if (x + y) % 2 else (164, 120, 64))
+    s.rect(1, 7, 14, 8, (222, 184, 118)), s.rect(2, 14, 13, 14, (128, 90, 46))
+    for x, y in ((2, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 2), (7, 1), (8, 1), (9, 2), (10, 2), (11, 3), (12, 4), (13, 5), (13, 6)):
+        s.px(x, y, (186, 142, 80))
+    s.rect(4, 6, 6, 7, (96, 140, 66)), s.rect(8, 6, 10, 7, (206, 62, 44)), s.px(7, 6, (232, 172, 60))
+    s.outline((62, 42, 22))
+    return s
+
+
+@icona("carriola_orto")
+def _():
+    s = Sprite(2565)
+    for y in range(5, 10):
+        s.rect(3 + (y - 5) // 2, y, 12 - (y - 5) // 2, y, (74, 136, 88) if y > 5 else (112, 176, 124))
+    s.rect(4, 4, 11, 4, (120, 82, 54)), s.rect(6, 3, 9, 3, (138, 98, 66))
+    for k in range(5):
+        s.px(11 + k, 9 - k // 2, WOOD), s.px(11 + k, 10 - k // 2, WOOD_DARK)
+    s.rect(10, 10, 10, 13, (92, 98, 106)), s.ellipse(4, 12, 2.6, 2.6, (42, 44, 50), False), s.ellipse(4, 12, 1, 1, (176, 182, 188), False)
+    s.outline((30, 40, 32))
+    return s
+
+
+@icona("guanti_spine")
+def _():
+    s = Sprite(2566)
+    for dx, dy, c, low in ((6, 1, (206, 158, 86), (164, 118, 56)), (0, 3, (224, 178, 104), (182, 134, 68))):
+        s.rect(dx + 2, dy + 4, dx + 7, dy + 9, c), s.rect(dx + 2, dy + 10, dx + 7, dy + 11, (92, 118, 82))
+        for k in range(3):
+            s.rect(dx + 3 + k * 2 - (k == 0), dy + 1 + (k == 0), dx + 3 + k * 2 - (k == 0), dy + 4, c)
+        s.rect(dx + 1, dy + 6, dx + 1, dy + 7, c), s.rect(dx + 7, dy + 4, dx + 7, dy + 9, low)
+    s.outline((66, 46, 24))
+    return s
+
+
+# ---------------------------------------------------------------- in the hand
+
+def staff(t, good, low=-8, high=15):
+    a, b = ("#9C7042", "#6E4A28") if good else ("#C89C64", "#A2784A")
+    grain = lambda side, i, j, w, h: shade(hexc(b) if (i + j * 3) % 7 == 0 else hexc(a), SIDES.get(side, 1.0))  # noqa: E731
+    t.box("manico", (7.4, low, 7.4), (1.2, high - low, 1.2), grain)
+    if good:
+        t.box("ghiera", (7.1, high - 1.6, 7.1), (1.8, 1.2, 1.8), plain("#D2AC54"))
+
+
+def metal(good):
+    a, b, c = ("#EEF3F6", "#C2CCD4", "#8C98A4") if good else ("#C8D0D4", "#A2AAB0", "#727A82")
+    return banded(a, b, b, c)
+
+
+def in_mano(tool, name, good, seed):
+    def make():
+        t = Thing(name, seed, 64)
+        iron = metal(good)
+        if tool == "zappa":
+            staff(t, good, high=16)
+            t.box("occhio", (6.6, 14.6, 6.4), (2.8, 1.8, 3.2), iron)
+            t.box("lama", (5.4, 13.8, 1.4), (5.2, 0.7, 5.2), iron, turn=(-24, 0, 0, (8, 14.4, 6.6)))
+            t.box("filo", (5.2, 13.7, 0.8), (5.6, 0.6, 0.9), plain("#F2F6F8" if good else "#D6DCE0"), turn=(-24, 0, 0, (8, 14.4, 6.6)))
+        elif tool == "vanga":
+            staff(t, good, high=9)
+            t.box("collo", (7, 7.6, 7), (2, 3, 2), iron), t.box("pala", (4.6, 10, 7.5), (6.8, 6.4, 0.9), iron), t.box("punta", (5.6, 16.4, 7.6), (4.8, 1.2, 0.7), plain("#F2F6F8" if good else "#D6DCE0"))
+            t.box("costola", (7.4, 10, 7.1), (1.2, 4.6, 0.5), plain("#8C98A4")), t.box("impugnatura", (5.6, -9, 7.3), (4.8, 1.3, 1.4), plain("#6E4A28" if good else "#A2784A"))
+        elif tool == "rastrello":
+            staff(t, good, high=15)
+            t.box("traversa", (2.6, 14.4, 7.2), (10.8, 1.2, 1.6), iron)
+            for k in range(6 if not good else 7):
+                step = 10 / (5 if not good else 6)
+                t.box("dente_%d" % k, (2.7 + k * step - 0.2, 14.2, 3.6), (0.8, 0.8, 3.8), plain("#8C98A4" if good else "#727A82"), turn=(-16, 0, 0, (8, 14.6, 7.4)))
+        else:
+            grip = "#3E7A50" if good else "#C23C2C"
+            t.box("lama_a", (6.6, 8, 7.6), (1.8, 6.6, 0.7), iron, turn=(0, 0, 9, (8, 8, 8))), t.box("lama_b", (7.7, 8, 7.2), (1.4, 5.6, 0.6), iron, turn=(0, 0, -10, (8, 8, 8)))
+            t.box("perno", (7.3, 7.3, 6.9), (1.4, 1.4, 1.8), plain("#E0C070"))
+            t.box("impugnatura_a", (8, 0.4, 7.4), (1.4, 7.4, 1.2), plain(grip), turn=(0, 0, 13, (8, 8, 8))), t.box("impugnatura_b", (6.6, 0.4, 7.4), (1.4, 7.4, 1.2), plain(grip), turn=(0, 0, -13, (8, 8, 8)))
+            t.box("molla", (7, 5.2, 7.6), (2, 0.9, 0.8), plain("#C8D0D4"))
+        return t
+    return make
+
+
+for k, (tool, good, name) in enumerate((("zappa", False, "zappa_orto"), ("vanga", False, "vanga"), ("rastrello", False, "rastrello"), ("forbici", False, "forbici_pota"),
+                                        ("zappa", True, "zappa_buona"), ("vanga", True, "vanga_buona"), ("rastrello", True, "rastrello_buono"), ("forbici", True, "forbici_buone"))):
+    MADE[name] = (in_mano(tool, name, good, 3720 + k), "dritto")
+
+
+@thing("appeso")
+def cesto_raccolta():
+    t = Thing("cesto_raccolta", 3730, 64)
+    weave = ogg.woven("#D4AC6A", "#A47C42")
+    t.box("fondo", (3, 0.6, 4), (10, 0.8, 8), weave)
+    t.box("lato_a", (2.4, 1, 3.4), (11.2, 5.6, 0.8), weave), t.box("lato_b", (2.4, 1, 11.8), (11.2, 5.6, 0.8), weave)
+    t.box("lato_c", (2.4, 1, 4.2), (0.8, 5.6, 7.6), weave), t.box("lato_d", (12.8, 1, 4.2), (0.8, 5.6, 7.6), weave)
+    t.box("orlo_a", (2, 6.4, 3), (12, 0.9, 1.2), plain("#E0BC80")), t.box("orlo_b", (2, 6.4, 11.8), (12, 0.9, 1.2), plain("#E0BC80")), t.box("orlo_c", (2, 6.4, 4.2), (1.2, 0.9, 7.6), plain("#E0BC80"))
+    t.box("orlo_d", (12.8, 6.4, 4.2), (1.2, 0.9, 7.6), plain("#E0BC80"))
+    t.box("manico_a", (2.2, 7, 7.4), (0.8, 5, 1.2), weave), t.box("manico_b", (13, 7, 7.4), (0.8, 5, 1.2), weave), t.box("manico_c", (2.2, 12, 7.4), (11.6, 0.9, 1.2), weave)
+    t.box("verdura", (3.4, 4.8, 4.4), (4.4, 2.2, 7.2), ogg.mottled("#6E9A4A", "#8CC152", "#4E7A34", often=36)), t.box("pomodori", (8, 4.6, 4.4), (4.6, 2.2, 7.2), ogg.mottled("#CC4030", "#E8604A", "#A83022", often=36))
+    return t
+
+
+@thing("piatto")
+def carriola_orto():
+    t = Thing("carriola_orto", 3731, 64)
+    green = banded("#6FAE80", "#4C8A5C", "#4C8A5C", "#38684A")
+    t.box("vasca", (4.4, 4.6, 3), (7.2, 0.8, 8), green), t.box("sponda_a", (3.6, 5, 2.6), (0.8, 3.4, 8.8), green, turn=(0, 0, 12, (4, 5, 7))), t.box("sponda_b", (11.6, 5, 2.6), (0.8, 3.4, 8.8), green, turn=(0, 0, -12, (12, 5, 7)))
+    t.box("sponda_c", (4.2, 5, 11), (7.6, 3.4, 0.8), green), t.box("sponda_d", (4.2, 5, 2.4), (7.6, 3, 0.8), green), t.box("terra", (4.4, 5.4, 3.2), (7.2, 2, 7.8), ogg.mottled("#7A5238", "#5A3A28", often=30))
+    for k, x in enumerate((4.6, 10.6)):
+        t.box("stanga_%d" % k, (x, 4, 0.6), (0.8, 0.8, 15), plain("#C89C64")), t.box("gamba_%d" % k, (x, 1.2, 9), (0.8, 3, 0.8), plain("#5A6068"))
+        t.box("presa_%d" % k, (x - 0.1, 3.9, 14), (1, 1, 2), plain("#2A2C32"))
+    t.box("ruota", (7.2, 1, -0.6), (1.6, 4, 1.8), plain("#2A2C32")), t.box("ruota_b", (7.21, 2.1, -1.7), (1.58, 1.8, 4), plain("#2A2C32")), t.box("mozzo", (6.4, 2.6, -0.1), (3.2, 0.8, 0.8), plain("#B0B8BE"))
+    return t
+
+
+@thing("dritto")
+def guanti_spine():
+    t = Thing("guanti_spine", 3732, 64)
+    leather = ogg.mottled("#D8AA66", "#C29250", often=16)
+    for k, (x, z, a) in enumerate(((2.4, 7, 5), (8.2, 8.2, -7))):
+        turn = (0, 0, a, (x + 2.6, 6, z + 1))
+        t.box("palmo_%d" % k, (x, 4, z), (5, 5, 1.8), leather, turn=turn), t.box("polso_%d" % k, (x - 0.2, 1, z - 0.2), (5.4, 3, 2.2), plain("#5E7A54"), turn=turn)
+        for n in range(4):
+            t.box("dito_%d%d" % (k, n), (x + 0.1 + n * 1.24, 9, z + 0.1), (1.1, (2.4, 3.2, 3, 2.2)[n], 1.6), leather, turn=turn)
+        t.box("pollice_%d" % k, (x - 1.1, 5.4, z + 0.1), (1.2, 2.8, 1.5), leather, turn=turn)
+    return t
+
+
+def make(names):
+    folder = out_dir(FEATURE)
+    os.makedirs(os.path.join(os.path.dirname(os.path.dirname(folder)), "models", "item"), exist_ok=True)
+    for name in names:
+        ICONE[name]().img.save(os.path.join(folder, name + ".png"))
+        with open(os.path.join(os.path.dirname(os.path.dirname(folder)), "models", "item", name + ".json"), "w", encoding="utf-8", newline="\n") as f:
+            json.dump({"parent": "minecraft:item/generated", "textures": {"layer0": "trapani_mafia:item/" + name}}, f), f.write("\n")
+    mcp = Mcp()
+    try:
+        for name in names:
+            build, held = MADE[name]
+            t = build()
+            t.name = name + "_in_mano"
+            t.carry(mcp, "oggetti")
+            t.img.save(into_the_mod(name, held))
+        print(len(names), "things through the MCP")
+    finally:
+        mcp.close()
+
+
+if __name__ == "__main__":
+    make(sys.argv[1:] or list(ICONE))

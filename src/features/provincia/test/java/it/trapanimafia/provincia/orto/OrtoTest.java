@@ -166,6 +166,117 @@ class OrtoTest {
 		}
 	}
 
+	/** What the tools do to a bed (phase 25 [IT-5]). */
+	@Test
+	void theTools() {
+		Orto g = Orto.nuovo("x", "x", "alcamo", 2, 40);
+		for (Orto.Cella c : g.celle) {
+			c.erbacce = true;
+		}
+		assertEquals(List.of(5, 6), g.zappa(5, 2), "the bed and the one beside it");
+		assertEquals(List.of(4, 7), g.zappa(5, Orto.FILA).stream().sorted().toList(), "the rest of the row, and no other");
+		assertTrue(g.celle.get(8).erbacce && g.celle.get(3).erbacce);
+		assertEquals(0, g.vanga(0, 1), "not among the weeds");
+		assertEquals(1, g.vanga(4, 1));
+		assertEquals(0, g.vanga(4, 1), "once is enough");
+		assertTrue(g.rastrella(5, 8));
+		assertFalse(g.rastrella(5, 8));
+		assertFalse(g.rastrella(0, 8), "the weeds first");
+		// the same vegetable in the earth that has been turned is ripe before
+		Ortaggio o = Ortaggio.di("pomodori");
+		long day = 28;
+		while (!o.semina().contains(Tempo.mese(day))) {
+			day++;
+		}
+		Orto a = Orto.nuovo("x", "x", "alcamo", 2, day);
+		a.vanga(0, 1);
+		assertTrue(a.semina(0, o, Tempo.mese(day)) && a.semina(1, o, Tempo.mese(day)));
+		int first = 0, second = 0;
+		for (long d = day + 1; d < day + 20; d++) {
+			for (int k = 0; k < 2; k++) {
+				while (a.innaffia(k)) {
+				}
+				while (a.cura(k) != null) {
+				}
+			}
+			a.fino(d, 60);
+			first = first == 0 && a.celle.get(0).stadio() == 4 ? (int) (d - day) : first;
+			second = second == 0 && a.celle.get(1).stadio() == 4 ? (int) (d - day) : second;
+		}
+		assertTrue(first > 0 && first <= second, first + " days against " + second);
+		// what is ripe beside it, of the same thing, comes off with one gesture
+		for (int k = 0; k < 3; k++) {
+			Orto.Cella c = new Orto.Cella();
+			c.che = k == 2 ? "fave" : "pomodori";
+			c.fatto = 99;
+			a.celle.set(k, c);
+		}
+		assertEquals(List.of(0, 1), a.insieme(0, Orto.FILA));
+		assertEquals(List.of(0), a.insieme(0, 1));
+	}
+
+	/** Fewer weeds where the rake has been. */
+	@Test
+	void theRakeKeepsTheWeedsDown() {
+		int raked = 0, left = 0;
+		for (int plot = 0; plot < 30; plot++) {
+			Orto g = Orto.nuovo("x", "x", "alcamo", plot, 40);
+			for (int k = 0; k < 6; k++) {
+				g.rastrella(k, 8);
+			}
+			g.fino(47, 60);
+			for (int k = 0; k < Orto.CELLE; k++) {
+				raked += k < 6 && g.celle.get(k).erbacce ? 1 : 0;
+				left += k >= 6 && g.celle.get(k).erbacce ? 1 : 0;
+			}
+		}
+		System.out.println("erbacce: " + raked + " dove e' passato il rastrello, " + left + " altrove");
+		assertTrue(raked * 2 < left, raked + " against " + left);
+	}
+
+	/** The garden at home (phase 25 [IT-1]): from none to sixteen planters, each where it has been put. */
+	@Test
+	void theCourtyard() throws java.io.IOException {
+		OrtoCasa h = OrtoCasa.nuovo("x", "Peppe", "trapani", 40);
+		assertTrue(h.dove.isEmpty() && h.orto.celle.isEmpty());
+		for (int k = 0; k < 20; k++) {
+			assertEquals(k < OrtoCasa.massimo(), h.mette(1_000L + k), "planter " + k);
+		}
+		assertFalse(h.mette(1_003L), "there is one there already");
+		assertEquals(OrtoCasa.massimo(), h.orto.celle.size());
+		h.fino(44, 100);
+		assertEquals(0, h.orto.cisterna, "no tank, no water put by");
+		h.cisterna = true;
+		h.fino(46, 100);
+		assertTrue(h.orto.cisterna > 0);
+		h.orto.celle.get(5).che = "fave";
+		h.toglie(4);
+		assertEquals("fave", h.orto.celle.get(4).che, "the others stay as they are");
+		assertEquals(4, h.quale(1_005L));
+		assertEquals(-1, h.quale(1_004L));
+		OrtoCasa back = new Gson().fromJson(new Gson().toJson(h), OrtoCasa.class);
+		assertEquals(h.dove, back.dove);
+		assertEquals(h.orto.celle.size(), back.orto.celle.size());
+		assertTrue(OrtoCasa.cassone("cassone_terra") && OrtoCasa.cassone("cassone_pomodori_3") && OrtoCasa.cassone("cassone_erbacce"));
+		assertFalse(OrtoCasa.cassone("cassone_macerie") || OrtoCasa.cassone("cassone_scarti") || OrtoCasa.cassone("cassone_uva_bianca"));
+		for (Ortaggio o : Ortaggio.tutti()) {
+			for (int k = 1; k <= 4; k++) {
+				String piece = "cassone_" + o.id() + "_" + k;
+				assertNotNull(OrtoTest.class.getResource("/assets/trapani_mafia/blockstates/" + piece + ".json"), piece);
+			}
+		}
+		Map<String, Pagina> out = new LinkedHashMap<>();
+		out.put("niente", PaginaOrto.casa(null, 40, true));
+		out.put("casa", PaginaOrto.casa(h, 46, true));
+		out.put("secco", PaginaOrto.casa(h, 46, false));
+		PagineScritte.scrive("orto_casa", out);
+		Set<String> given = new HashSet<>();
+		for (long who = 0; who < 200; who++) {
+			given.add(Primizie.di(who));
+		}
+		assertEquals(Primizie.LORO.size(), given.size(), "each neighbour has something of their own");
+	}
+
 	@Test
 	void theSign() throws java.io.IOException {
 		Map<String, Pagina> out = new LinkedHashMap<>();

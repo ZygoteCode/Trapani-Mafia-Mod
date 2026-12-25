@@ -6,6 +6,7 @@ tank for the water with its tap, the box of the compost, the low fence of canes.
     python tools/gen_orto.py                    draws the textures and writes the drafts (.../block/orto)
     python tools/blockbench_mcp.py porta orto   takes them through the MCP: project, checks, exports
 """
+import copy
 import os
 import random
 import shutil
@@ -87,6 +88,35 @@ def bed(name):
     return p
 
 
+RIALZO = 4.8
+
+
+def planter(p):
+    """The same bed in a box of boards, for a courtyard or a terrace: what grows stands as much higher as the box does."""
+    soil, wood = R("orto", 0, 0, 16, 16), R("orto", 48, 0, 64, 16)
+    q = Piece(p.name.replace("orto_", "cassone_", 1), *p.textures, ao=False)
+    q.box("terra", (1, 1, 1), (15, 2.4 + RIALZO, 15), soil, "up")
+    q.box("solco_a", (1.4, 2.4 + RIALZO, 2.4), (14.6, 3.4 + RIALZO, 6), soil, SIDES + " up")
+    q.box("solco_b", (1.4, 2.4 + RIALZO, 10), (14.6, 3.4 + RIALZO, 13.6), soil, SIDES + " up")
+    for k in range(2):  # two boards a side, a little air between them
+        y = 0.6 + k * 3.7
+        q.box("asse_n%d" % k, (0.4, y, 0), (15.6, y + 3.4, 1), wood, ALL)
+        q.box("asse_s%d" % k, (0.4, y, 15), (15.6, y + 3.4, 16), wood, ALL)
+        q.box("asse_e%d" % k, (15, y, 1), (16, y + 3.4, 15), wood, "east west up down")
+        q.box("asse_w%d" % k, (0, y, 1), (1, y + 3.4, 15), wood, "east west up down")
+    for k, (x, z) in enumerate(((0.9, 0.9), (13.7, 0.9), (0.9, 13.7), (13.7, 13.7))):
+        q.box("piantone_%d" % k, (x, 0, z), (x + 1.4, 8.4, z + 1.4), wood, SIDES + " up")
+    for e in p.elements:
+        if e["name"] in ("terra", "solco_a", "solco_b"):
+            continue
+        e = copy.deepcopy(e)
+        e["from"][1], e["to"][1] = round(e["from"][1] + RIALZO, 3), round(e["to"][1] + RIALZO, 3)
+        if "rotation" in e:
+            e["rotation"]["origin"][1] = round(e["rotation"]["origin"][1] + RIALZO, 3)
+        q.elements.append(e)
+    q.write()
+
+
 def clump(p, k, x, z, high, wide, what, core=0.62):
     """A plant: two sheets of leaves that cross, and a softer middle."""
     a = wide / 2
@@ -149,14 +179,16 @@ def plant(one, stage):
             elif one == "basilico":
                 clump(p, "%d_cima" % k, x, z, tall + 1, wide * 0.6, what)
     p.write()
+    planter(p)
 
 
 def around():
-    bed("orto_terra").write()
+    p = bed("orto_terra")
+    p.write(), planter(p)
     p = bed("orto_erbacce")
     for k, (x, z, h) in enumerate(((3, 5, 4), (9, 3, 6), (13, 9, 5), (6, 12, 5), (12, 14, 3.6))):
         clump(p, k, x, z, h, 4.4, leaf("erbacce"), 0.3)
-    p.write()
+    p.write(), planter(p)
 
     def sheet(d):
         d.rounded_rectangle((0, 0, 255, 159), 10, fill="#EADFC2")

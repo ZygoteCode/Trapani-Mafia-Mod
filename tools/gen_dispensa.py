@@ -156,7 +156,7 @@ def workshop(trade):
             p.box("pesci_%d" % k, (x + 0.5, 4, 0.2), (x + 7.5, 4.8, 1.5), goods, SIDES + " up")
     elif trade == "corallo":
         p.box("tenda", (19, 30, 0), (45, 31, 1.8), sign, ALL, turn=("x", -12, (32, 31, 1.8)))
-    p.write()
+    p.sposta(dz=-16).write()
 
 
 def goods(trade, x, y, rng):

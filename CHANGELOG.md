@@ -20,6 +20,14 @@
 - **Mimma**: ha tenuto due libri per dodici anni, e ora ha una tortiera che pesa troppo. Una storia da decidere.
 - **Agenda, gruppi e foto dei pizzini** sul telefono. I pizzini, però, andavano stracciati: se ti arrestano, il giudice li legge.
 
+### La terra, da vicino (fase 25)
+- **Attrezzi veri**: zappa, vanga, rastrello, forbici, panaro, carriola. Si consumano, e quando salta il manico in ferramenta lo rimettono.
+- **Il Consorzio agrario «Zappa e Cielu»**: uno spaccio in ogni paese, vicino agli orti. Vende attrezzi e un consiglio al mese.
+- **L'orto nel cortile di casa**: fino a sedici cassoni, dove vuoi tu, purché vedano il cielo.
+- **Il capanno**: gli attrezzi restano lì. Il lucchetto lo hai tu.
+- **La domenica dei vicini**: tre pomodori contro una ricotta, e si diventa amici.
+- Il laboratorio delle conserve adesso si vede anche a Trapani: prima nasceva dentro una casa.
+
 ### La vita del Comune (fase 24)
 - **Si può entrare in consiglio** senza fare il sindaco: scegli una lista e chiedi alla gente di scrivere il tuo nome.
 - **Ogni quartiere ha i suoi discorsi**: buche, panchine, il rumore la notte. Ascoltali prima di promettere.

@@ -61,7 +61,7 @@ public final class Lotti {
 		List<int[]> plots = di(c);
 		List<SetUps.SetUp> out = new ArrayList<>();
 		for (int k = 0; plots != null && k < plots.size(); k++) {
-			out.add(lotto(c.id(), k, plots.get(k), k == 3 ? Orto.incolto(c.id(), k) : Orto.vicino(c.id(), k, day), k == 0 ? "scannaturu_fresco" : k == 1 ? "graticcio_pomodori" : "", k < 2));
+			out.add(lotto(c.id(), k, plots.get(k), k == 3 ? Orto.incolto(c.id(), k) : Orto.vicino(c.id(), k, day), k == 0 ? "scannaturu_fresco" : k == 1 ? "graticcio_pomodori" : "", k < 2, k == 1));
 		}
 		return out;
 	}
@@ -147,14 +147,19 @@ public final class Lotti {
 
 	/** A plot with its beds as they are. A little further on where a tree is in the way. */
 	public static SetUps.SetUp lotto(String town, int plot, int[] at, List<Orto.Cella> beds, String board, boolean let) {
+		return lotto(town, plot, at, beds, board, let, false);
+	}
+
+	/** @param shed whether who has it has put a shed for the tools there */
+	public static SetUps.SetUp lotto(String town, int plot, int[] at, List<Orto.Cella> beds, String board, boolean let, boolean shed) {
 		List<Supplier<Map<BlockPos, BlockState>>> places = new ArrayList<>();
 		for (int[] shift : new int[][] {{0, 0}, {1, 0}, {0, 1}, {-1, 0}, {0, -1}, {2, 1}, {-2, -1}, {3, 0}, {0, 3}, {-4, 0}, {0, -4}, {6, 0}, {0, 7}, {-7, 0}, {0, -8}, {8, 8}, {-8, -8}}) {
-			places.add(() -> pezzi(at[0] + shift[0], at[1] + shift[1], beds, board, let).blocks());
+			places.add(() -> pezzi(at[0] + shift[0], at[1] + shift[1], beds, board, let, shed).blocks());
 		}
 		return new SetUps.SetUp(nome(town, plot), at[0], at[1], 0, 24, places.getFirst(), List.copyOf(places.subList(1, places.size())));
 	}
 
-	private static Pieces pezzi(int x, int z, List<Orto.Cella> beds, String board, boolean let) {
+	private static Pieces pezzi(int x, int z, List<Orto.Cella> beds, String board, boolean let, boolean shed) {
 		Pieces p = new Pieces();
 		int y = CityTerrain.groundY(x, z) + 1;
 		p.add("cartello_orto", x, y, z, 0); // the first block of the plot is always the sign: from it one knows the rest
@@ -166,6 +171,9 @@ public final class Lotti {
 		if (let) { // who has a plot has a corner for the summer: the pot on its bricks, the board for what dries
 			p.add("quadara", x + 9, y, z + 5, 1);
 			p.add(board.isEmpty() ? "tavolo_lungo" : board, x + 9, y, z + 2, 1);
+		}
+		if (shed) { // against the fence at the end, its doors on the beds
+			p.add("capanno_orto", x + 8, y, z + 6, 0);
 		}
 		for (int k = 1; k <= LARGO; k++) {
 			if (k != 1) {

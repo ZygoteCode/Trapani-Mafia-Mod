@@ -1,0 +1,150 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/terra/consorzio_agrario.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "1": "trapani_mafia:block/arredi/terra_attrezzi",
+    "particle": "trapani_mafia:block/arredi/consorzio_agrario"
+  },
+  "elements": [
+    {
+      "name": "zappa_fuori_manico",
+      "from": [
+        9.5,
+        0.0,
+        1.7
+      ],
+      "to": [
+        10.5,
+        19.0,
+        2.7
+      ],
+      "rotation": {
+        "angle": 5,
+        "axis": "z",
+        "origin": [
+          10.0,
+          0.0,
+          2.2
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "rastrello_fuori_manico",
+      "from": [
+        12.9,
+        0.0,
+        1.7
+      ],
+      "to": [
+        13.9,
+        19.0,
+        2.7
+      ],
+      "rotation": {
+        "angle": 8,
+        "axis": "z",
+        "origin": [
+          13.4,
+          0.0,
+          2.2
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

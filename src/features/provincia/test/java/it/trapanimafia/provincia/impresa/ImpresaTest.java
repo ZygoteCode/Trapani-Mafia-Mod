@@ -309,12 +309,11 @@ class ImpresaTest {
 			}
 			towns++;
 			it.trapanimafia.world.CityRepository.at(plots.getFirst()[0], plots.getFirst()[1]);
-			int[] at = plots.getFirst();
 			var spots = Laboratorio.posti(c.id());
 			placed += spots.size() >= Settore.del(c.id()).size() ? 1 : 0;
 			for (int k = 0; k < spots.size(); k++) {
 				int[] p = spots.get(k);
-				assertTrue(Math.hypot(p[0] - at[0], p[2] - at[1]) < 75);
+				assertTrue(plots.stream().anyMatch(q -> Math.hypot(p[0] - q[0], p[2] - q[1]) < 165));
 				for (int j = 0; j < k; j++) {
 					int[] q = spots.get(j);
 					assertTrue(Math.max(Math.abs(p[0] - q[0]), Math.abs(p[2] - q[2])) >= 5, c.id());

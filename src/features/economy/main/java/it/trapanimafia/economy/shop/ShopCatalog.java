@@ -69,7 +69,10 @@ public final class ShopCatalog {
 				new Offer("trapani_mafia:kit_serratura", 1800, 6), new Offer("trapani_mafia:guarnizioni", 600, 12),
 				// the tanks and the autoclave of the water by turns (phase 19 [UL-6]): indicative prices
 				new Offer("trapani_mafia:serbatoio_piccolo", 9000, 3), new Offer("trapani_mafia:serbatoio_medio", 18000, 2), new Offer("trapani_mafia:serbatoio_grande", 32000, 1),
-				new Offer("trapani_mafia:autoclave", 26000, 1)));
+				new Offer("trapani_mafia:autoclave", 26000, 1),
+				// for the garden and the fields (phase 25 [IT-5]): the prices are those of terra/regole.json
+				new Offer("trapani_mafia:zappa_orto", 1600, 6), new Offer("trapani_mafia:vanga", 1900, 5), new Offer("trapani_mafia:rastrello", 1300, 6), new Offer("trapani_mafia:forbici_pota", 1500, 6),
+				new Offer("trapani_mafia:cesto_raccolta", 900, 8), new Offer("trapani_mafia:guanti_spine", 700, 8), new Offer("trapani_mafia:cassone_terra", 1400, 8)));
 		OFFERS.put(PoiKind.GIFT, List.of(new Offer("trapani_mafia:pupo", 2500, 8), new Offer("trapani_mafia:strummula", 600, 12), new Offer("trapani_mafia:coffa", 2200, 6),
 				new Offer("trapani_mafia:sale_trapani", 350, 24), new Offer("trapani_mafia:ciondolo_corallo", 4800, 6)));
 		// the camera of journalists, investigators and tourists (phase 16)

@@ -11,6 +11,17 @@ Lo studio è in [studi/IMPRESA_TERRA_LAVORO.md](studi/IMPRESA_TERRA_LAVORO.md). 
 - **Pezzi**: `tools/gen_orto.py` (38 modelli), attrezzi e ortaggi in mano in `tools/gen_oggetti.py`.
 - **Anteprima**: `TRAPANI_PAESE=orti/<comune>`.
 
+## Attrezzi, capanno, orto di casa (`provincia/attrezzi`, `OrtoCasa`, 25 dicembre 2026)
+- **Numeri**: `terra/regole.json`, letti da `Tabella` per nome (`attrezzi.vanga.prezzo`), ognuno con il suo `verificato`. I prezzi in ferramenta stanno in `ShopCatalog` e `AttrezziTest` controlla che siano gli stessi.
+- **Usura** (`Attrezzo`, puro): 30 colpi, 60 per quelli buoni, dove uno su sei vale doppio. All'ultimo colpo salta il manico: l'attrezzo resta in mano e non lavora finché non lo si aggiusta (da € 2 a € 8, secondo il consumo).
+- **Che cosa fanno**: la zappa toglie le erbacce a due aiuole (la buona a tutta la fila) e cinque punti d'erba in un podere; la vanga rivolta un'aiuola libera (cresce il 10% più in fretta, beve il 10% in meno); dopo il rastrello, per otto giorni, le erbacce sono un terzo; le forbici potano vigna e ulivi; col panaro si raccoglie da due aiuole insieme, e un quinto in più nei poderi; con la carriola una fila intera. Zappa e cesoie del gioco valgono ancora.
+- **Capanno** (`Capanno`): dieci posti, per nome del luogo (`orto/<comune>/<n>`, `podere/<id>`, `casa/<giocatore>`); si apre solo a chi è suo.
+- **Orto di casa** (`OrtiCasa`): il pulsante è nella pagina della casa. I cassoni sono pezzi che si posano: valgono entro 40 blocchi dalla porta e se vedono il cielo. La cisterna raccoglie l'acqua solo se c'è; dal rubinetto l'annaffiatoio costa 20 centesimi, se quel giorno l'acqua arriva.
+- **Primizie**: la domenica, tre ortaggi con un vicino entro 170 blocchi, una volta a testa.
+- **Consorzio agrario**: uno spaccio in ogni comune, vicino agli orti (`Laboratorio.consorzio`), dal lunedì al sabato 8-13 e 15:30-18:30. Il nome è inventato.
+- **Correzioni trovate per strada**: a Trapani il laboratorio finiva dentro le case e non compariva mai: ora si cercano solo posti liberi, anche intorno agli altri lotti; `CampagnaInPaeseTest` prova sul terreno generato che spaccio e laboratori ci stiano in tutti e venticinque i comuni. Laboratori, casotto dei poderi, telo delle olive e cassone delle macerie erano disegnati un blocco più indietro delle loro celle: davanti c'era un muro invisibile e dietro ci si passava attraverso.
+- **Pezzi**: `tools/gen_terra.py`, `tools/gen_orto.py` (i cassoni), `tools/gen_terra_oggetti.py` (gli attrezzi in mano). Anteprima: `TRAPANI_PAESE="orti/<comune>/consorzio;cortile/<x>/<z>"`.
+
 ## Il cortile, gli ordini, la cassetta (`Salsa`, `Dispensa`, `Ordine`)
 - **Salsa**: da giugno a ottobre, con almeno 12 pomodori; quattro tocchi al momento giusto. Da 24 pomodori escono 6 bottiglie a chi guarda la mano, 4 a chi tocca a caso. Chi se ne va a metà riprende i pomodori.
 - **Sole**: `Orto.sole` cresce nei giorni senza pioggia e torna indietro con i temporali.

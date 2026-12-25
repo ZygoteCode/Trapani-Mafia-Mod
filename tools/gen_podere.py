@@ -120,7 +120,7 @@ def shed():
     p.box("tetto_b", (0, 26.8, 15), (32, 28.2, 31.6), TILES, ALL, turn=("x", 12, (16, 27, 16)))
     p.box("zappa_manico", (28.6, 0, 1), (29.4, 17, 1.8), WOOD, SIDES + " up", turn=("z", 8, (29, 0, 1.4)))
     p.box("zappa_ferro", (26, 16.4, 0.6), (29.4, 17.4, 2.2), STEEL, ALL, turn=("z", 8, (29, 0, 1.4)))
-    p.write()
+    p.sposta(dz=-16).write()
 
 
 def crates():
@@ -186,7 +186,7 @@ def work():
         x, z = 2 + rng.random() * 27, 2 + rng.random() * 27
         p.box("oliva_%d" % k, (x, 0.5, z), (x + 1.1, 1.5, z + 1.1), R(T, 16, 16, 32, 32), SIDES + " up")
     p.box("mucchio", (12, 0.5, 11), (20, 2.4, 19), R(T, 16, 16, 32, 32), SIDES + " up", turn=("y", 20, (16, 0, 15)))
-    p.write()
+    p.sposta(dz=-16).write()
 
     p = Piece("scala_raccolta", T, ao=False)
     for n, x in enumerate((3, 11.6)):

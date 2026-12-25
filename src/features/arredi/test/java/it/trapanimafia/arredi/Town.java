@@ -36,6 +36,17 @@ final class Town implements BlockGetter {
 		chunks.putAll(built);
 	}
 
+	/** Builds what is still missing under some blocks: for who looks at one thing in each of many towns. */
+	void prepara(CityRepository.Loaded city, java.util.Set<BlockPos> blocks) throws Exception {
+		for (BlockPos p : blocks) {
+			if (!has(p.getX(), p.getZ())) {
+				ProtoChunk chunk = new ProtoChunk(new ChunkPos(p.getX() >> 4, p.getZ() >> 4), UpgradeData.EMPTY, LevelHeightAccessor.create(-64, 960), GameBlocks.containers(), null);
+				CityChunkBuilder.build(chunk, city);
+				chunks.put(key(p.getX() >> 4, p.getZ() >> 4), chunk);
+			}
+		}
+	}
+
 	static long key(int cx, int cz) {
 		return (long) cx << 32 | cz & 0xFFFFFFFFL;
 	}

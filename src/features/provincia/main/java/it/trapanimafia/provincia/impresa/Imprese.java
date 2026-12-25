@@ -390,7 +390,7 @@ public final class Imprese {
 		List<SetUps.SetUp> out = new ArrayList<>();
 		for (String one : IMPRESE.values().stream().filter(i -> i.attiva() && i.laboratorio).map(i -> i.comune + "/" + i.settore).distinct().toList()) {
 			String town = one.substring(0, one.indexOf('/'));
-			int[] at = Lotti.di(Comuni.of(town)).getFirst();
+			int[] at = Laboratorio.centro(town, Settore.di(one.substring(town.length() + 1)));
 			if (at[0] >= x0 && at[0] < x0 + side && at[1] >= z0 && at[1] < z0 + side) {
 				out.add(Laboratorio.di(town, Settore.di(one.substring(town.length() + 1))));
 			}

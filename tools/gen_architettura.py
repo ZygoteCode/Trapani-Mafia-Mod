@@ -77,6 +77,15 @@ class Piece:
             e["rotation"] = {"origin": [round(v, 3) for v in origin], "axis": axis, "angle": round(angle, 2)}
         self.elements.append(e)
 
+    def sposta(self, dx=0, dy=0, dz=0):
+        """Moves all of it: a piece two cells deep goes from -16, towards whoever uses it, to 16, where its cells are."""
+        for e in self.elements:
+            for k, d in enumerate((dx, dy, dz)):
+                e["from"][k], e["to"][k] = round(e["from"][k] + d, 3), round(e["to"][k] + d, 3)
+                if "rotation" in e:
+                    e["rotation"]["origin"][k] = round(e["rotation"]["origin"][k] + d, 3)
+        return self
+
     def write(self):
         paint = os.path.join(PACK, "textures", "block", "arredi")
         os.makedirs(OUT, exist_ok=True)

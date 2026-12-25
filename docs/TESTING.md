@@ -292,6 +292,8 @@ Passi principali:
 
 **Prove senza il gioco della fase 24, avanzi (25 dicembre 2026)**: `VicinatoTest` (temi dei quartieri veri, seggi e preferenze in tutte le liste dei venticinque comuni, seconda colonna, episodi del seggio, atti, comitati, urna in piazza, centoventi anni di voti da fuori, satira senza nomi, ogni foglio in ogni fase, il peso nell'assemblea).
 
+**Prove senza il gioco della fase 25, attrezzi e orto di casa (25 dicembre 2026)**: `AttrezziTest` (usura, riparazioni, capanno, prezzi uguali in ferramenta e nei dati, uno spaccio per paese), `OrtoTest` (zappa, vanga, rastrello, cassoni), `CampagnaInPaeseTest` (spaccio e quarantaquattro laboratori sul terreno generato di venticinque comuni).
+
 **Anteprime senza il gioco.** `tools/preview_figure.py` fotografa figure vestite su un piano; `tools/gen_foto_gazzetta.py` le mette nei pezzi di città scritti da `CityPreviewTest` (le foto a colori in `reports/gazzetta`, tre scene in `reports/figure`).
 
 ## Non coperto

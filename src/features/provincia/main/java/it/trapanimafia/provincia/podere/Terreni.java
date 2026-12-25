@@ -37,6 +37,8 @@ import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.ColturaBlock;
 import it.trapanimafia.world.Colture;
 import it.trapanimafia.world.TrapaniWorld;
+import it.trapanimafia.provincia.attrezzi.Attrezzi;
+import it.trapanimafia.provincia.attrezzi.Attrezzo;
 import it.trapanimafia.world.Verde;
 import it.trapanimafia.world.city.CityEnums.PoiKind;
 import it.trapanimafia.world.city.Polygon2;
@@ -98,7 +100,9 @@ public final class Terreni implements DialogueOptions.Provider {
 		SetUps.register(Terreni::intorno);
 		Programme.register(Terreni::duty);
 		Paesani.register(Terreni::duty);
-		Usi.on(Terreni::cartello, "cartello_terra_*", "cassette_podere_*", "casotto_attrezzi", "cancello_podere");
+		Usi.on(Terreni::cartello, "cartello_terra_*", "cassette_podere_*", "cancello_podere");
+		Usi.on(Terreni::casotto, "casotto_attrezzi");
+		Attrezzi.diChi("podere", (p, id) -> PODERI.containsKey(id) && PODERI.get(id).chi.equals(chi(p)));
 		Usi.on(Terreni::pompa, "pozzo_podere");
 		Usi.on(Terreni::paratoia, "paratoia_consorzio");
 		UseBlockCallback.EVENT.register((player, level, hand, hit) -> hand == InteractionHand.MAIN_HAND && player instanceof ServerPlayer p && level instanceof ServerLevel city && city.dimension() == TrapaniWorld.LEVEL && !PODERI.isEmpty()
@@ -681,7 +685,7 @@ public final class Terreni implements DialogueOptions.Provider {
 
 	private static InteractionResult lavora(ServerPlayer p, ServerLevel city, BlockPos at) {
 		ItemStack hand = p.getMainHandItem();
-		boolean hoe = hand.is(ItemTags.HOES), shears = hand.is(Items.SHEARS);
+		boolean own = Attrezzi.di(hand) != null, hoe = hand.is(ItemTags.HOES) || Attrezzi.in(hand, Attrezzo.ZAPPA), shears = hand.is(Items.SHEARS) || Attrezzi.in(hand, Attrezzo.FORBICI);
 		BlockState s = city.getBlockState(at);
 		if (!hoe && !shears && !(hand.isEmpty() && (s.getBlock() instanceof ColturaBlock || s.is(Verde.FOGLIE_OLIVO) || s.is(Verde.FOGLIE_AGRUMI)))) {
 			return InteractionResult.PASS;
@@ -694,8 +698,14 @@ public final class Terreni implements DialogueOptions.Provider {
 		o.fino(day);
 		Coltura c = o.coltura();
 		if (hoe) {
-			if (o.zappa(5)) {
-				hand.hurtAndBreak(1, p, InteractionHand.MAIN_HAND);
+			int worth = own ? o.erba < 4 ? 0 : Attrezzi.usa(p, hand) : 1;
+			if (own && worth == 0 && o.erba >= 4) {
+				return InteractionResult.SUCCESS;
+			}
+			if (o.zappa(5 * worth)) {
+				if (!own) {
+					hand.hurtAndBreak(1, p, InteractionHand.MAIN_HAND);
+				}
 				city.playSound(null, at, SoundEvents.HOE_TILL, SoundSource.PLAYERS, 1, 1);
 			}
 			p.sendOverlayMessage(Component.translatable(K + "msg.erba", Math.round(o.erba)));
@@ -710,11 +720,18 @@ public final class Terreni implements DialogueOptions.Provider {
 		if (shears) {
 			if (!o.siPota(Tempo.mese(day))) {
 				p.sendOverlayMessage(Component.translatable(K + (o.potate >= Podere.POTATE ? "msg.potato" : "msg.non_si_pota")));
-			} else if (!FATTE.add(plant)) {
+			} else if (FATTE.contains(plant)) {
 				p.sendOverlayMessage(Component.translatable(K + "msg.gia"));
 			} else {
-				o.potate++;
-				hand.hurtAndBreak(1, p, InteractionHand.MAIN_HAND);
+				int worth = own ? Attrezzi.usa(p, hand) : 1;
+				if (worth == 0) {
+					return InteractionResult.SUCCESS;
+				}
+				FATTE.add(plant);
+				o.potate = Math.min(Podere.POTATE, o.potate + worth);
+				if (!own) {
+					hand.hurtAndBreak(1, p, InteractionHand.MAIN_HAND);
+				}
 				city.playSound(null, at, SoundEvents.CROP_BREAK.value(), SoundSource.PLAYERS, 1, 1.3f);
 				p.sendOverlayMessage(Component.translatable(K + "msg.poti", o.potate, Podere.POTATE));
 				salva(city.getServer());
@@ -729,7 +746,11 @@ public final class Terreni implements DialogueOptions.Provider {
 			return InteractionResult.SUCCESS;
 		}
 		boolean first = o.cassette == 0;
-		int got = o.coglie(c == Coltura.OLIVO ? 12 : 20, day);
+		ItemStack basket = Attrezzi.ha(p, Attrezzo.CESTO); // with a basket on the arm one picks a fifth more
+		int got = o.coglie((c == Coltura.OLIVO ? 12 : 20) * (basket.isEmpty() ? 10 : 12) / 10, day);
+		if (!basket.isEmpty()) {
+			Attrezzi.usa(p, basket);
+		}
 		city.playSound(null, at, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.PLAYERS, 0.9f, 1);
 		p.sendOverlayMessage(Component.translatable(K + "msg.cogli", got, PaginaTerre.numero(o.cassette)));
 		if (first) {
@@ -752,6 +773,12 @@ public final class Terreni implements DialogueOptions.Provider {
 		}
 		Pagine.mostra(p, "podere:" + q.id());
 		return true;
+	}
+
+	/** The door of the shed: the tools for whom the farm is of, its sheet for everybody else. */
+	public static boolean casotto(ServerPlayer p, ServerLevel city, BlockPos pos, BlockState state) {
+		Particella q = vicina(pos);
+		return q != null && Attrezzi.apre(p, "podere/" + q.id()) || cartello(p, city, pos, state);
 	}
 
 	public static boolean pompa(ServerPlayer p, ServerLevel city, BlockPos pos, BlockState state) {

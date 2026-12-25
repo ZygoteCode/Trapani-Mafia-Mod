@@ -13,6 +13,9 @@ import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.economy.EconomyService;
 import it.trapanimafia.phone.PhoneService;
 import it.trapanimafia.provincia.ProvinciaServer;
+import it.trapanimafia.provincia.Tabella;
+import it.trapanimafia.provincia.attrezzi.Attrezzi;
+import it.trapanimafia.provincia.attrezzi.Attrezzo;
 import it.trapanimafia.realestate.Pagine;
 import it.trapanimafia.realestate.compra.Pagina;
 import it.trapanimafia.residents.entity.CittadinoEntity;
@@ -79,6 +82,12 @@ public final class Orti implements DialogueOptions.Provider {
 		Usi.on(Orti::cisterna, "cisterna_orto");
 		Usi.on(Orti::compostiera, "compostiera");
 		Dispensa.register();
+		OrtiCasa.register();
+		Attrezzi.diChi("orto", (p, key) -> {
+			Orto o = ORTI.get(key);
+			return o != null && o.capanno && mio(o, p);
+		});
+		Usi.on(Orti::capanno, "capanno_orto");
 		Pagine.register("orto", new Pagine.Libro() {
 			@Override
 			public Pagina pagina(ServerPlayer p, String about) {
@@ -135,7 +144,7 @@ public final class Orti implements DialogueOptions.Provider {
 	}
 
 	/** How much water there is in the pipes of a town. */
-	private static double pressione(String town) {
+	static double pressione(String town) {
 		return ProvinciaServer.seen == null ? 60 : ProvinciaServer.seen.acqua.pressione.getOrDefault(town, 60.0);
 	}
 
@@ -183,7 +192,7 @@ public final class Orti implements DialogueOptions.Provider {
 				if (o != null) {
 					o.fino(day, pressione(c.id()));
 				}
-				out.add(Lotti.lotto(c.id(), k, at, celle(c.id(), k, o, day), o == null ? "" : o.pezzoTavola(), o != null));
+				out.add(Lotti.lotto(c.id(), k, at, celle(c.id(), k, o, day), o == null ? "" : o.pezzoTavola(), o != null, o != null && o.capanno));
 			}
 		}
 		return out;
@@ -227,6 +236,15 @@ public final class Orti implements DialogueOptions.Provider {
 		SetUps.cambia(city, pos, SetUps.come(block, city.getBlockState(pos)));
 	}
 
+	/** The beds of somebody as they stand in the world: in a plot of the Comune, or in the planters of a courtyard. */
+	interface Letti {
+		/** The piece of a bed changes with it. */
+		void cambia(int k);
+
+		/** The sheet where one chooses what to sow. */
+		void semi();
+	}
+
 	// ------------------------------------------------------------------ what one does
 
 	public static boolean aiuola(ServerPlayer p, ServerLevel city, BlockPos pos, BlockState state) {
@@ -244,42 +262,114 @@ public final class Orti implements DialogueOptions.Provider {
 		MinecraftServer server = city.getServer();
 		long day = CityCalendar.day(server.overworld().getOverworldClockTime());
 		o.fino(day, pressione(o.comune));
+		lavora(p, city, pos, o, k, mio(o, p), day, new Letti() {
+			@Override
+			public void cambia(int bed) {
+				int[] at = Lotti.cella(bed);
+				Orti.cambia(city, sign[0].offset(at[0], 0, at[1]), o.celle.get(bed));
+			}
+
+			@Override
+			public void semi() {
+				Pagine.mostra(p, "orto:" + key);
+			}
+		});
+		salva(server);
+		return true;
+	}
+
+	/** One gesture on a bed, wherever it is: with the can, with a tool, or with the hands. */
+	static void lavora(ServerPlayer p, ServerLevel city, BlockPos pos, Orto o, int k, boolean mine, long day, Letti beds) {
 		Orto.Cella c = o.celle.get(k);
 		ItemStack hand = p.getMainHandItem();
+		Attrezzo tool = Attrezzi.di(hand);
 		if (hand.is(ANNAFFIATOIO)) {
 			innaffia(p, city, pos, o, k, hand);
+		} else if (mine && tool != null && tool.tipo() != Attrezzo.CESTO && tool.tipo() != Attrezzo.CARRIOLA) {
+			attrezzo(p, city, pos, o, k, hand, tool, beds);
 		} else if (c.erbacce || c.insetti) { // anybody may lend a hand with these
 			String done = o.cura(k);
 			city.playSound(null, pos, SoundEvents.CROP_BREAK.value(), SoundSource.PLAYERS, 0.8f, 0.9f);
 			p.sendOverlayMessage(Component.translatable(K + "msg." + done));
 			if (o.celle.get(k).libera()) {
-				cambia(city, pos, o.celle.get(k));
+				beds.cambia(k);
 			}
-		} else if (!mio(o, p)) {
+		} else if (!mine) {
 			p.sendOverlayMessage(Component.translatable(K + "msg.di", o.nome));
-			return true;
 		} else if (c.stadio() == 4) {
-			Orto.Cella picked = o.raccoglie(k);
-			ItemStack out = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(Ortaggio.di(picked.che).oggetto())), picked.resa());
-			p.sendOverlayMessage(Component.translatable(K + "msg.raccolto", PaginaOrto.nome(picked.che), out.getCount(), "★".repeat(picked.qualita())));
-			p.getInventory().placeItemBackInInventory(out, Prediction.SERVER_ONLY);
-			city.playSound(null, pos, SoundEvents.CROP_BREAK.value(), SoundSource.PLAYERS, 1, 1.1f);
-			cambia(city, pos, o.celle.get(k));
+			raccoglie(p, city, pos, o, k, beds);
 		} else if (c.libera()) {
-			semina(p, city, pos, o, k, key, day);
+			semina(p, city, pos, o, k, day, beds);
 		} else {
 			Ortaggio what = Ortaggio.di(c.che);
 			p.sendOverlayMessage(Component.translatable(K + "msg.stato", PaginaOrto.nome(c.che), PaginaOrto.giorni(Math.max(1, (int) Math.ceil(what.giorni() - c.fatto))), Component.translatable(K + (c.acqua < what.acqua() ? "msg.asciutta" : "msg.bagnata")), c.salute));
 		}
-		salva(server);
-		return true;
 	}
 
-	private static void semina(ServerPlayer p, ServerLevel city, BlockPos pos, Orto o, int k, String key, long day) {
+	/** What is ripe comes off: a bed at a time by hand; with a basket the one beside it as well, with the wheelbarrow the whole row. */
+	private static void raccoglie(ServerPlayer p, ServerLevel city, BlockPos pos, Orto o, int k, Letti beds) {
+		ItemStack barrow = Attrezzi.ha(p, Attrezzo.CARRIOLA), basket = barrow.isEmpty() ? Attrezzi.ha(p, Attrezzo.CESTO) : barrow;
+		List<Integer> all = o.insieme(k, !barrow.isEmpty() ? Orto.FILA : !basket.isEmpty() ? 2 : 1);
+		String what = o.celle.get(k).che;
+		int many = 0, stars = 3;
+		for (int one : all) {
+			Orto.Cella picked = o.raccoglie(one);
+			many += picked.resa();
+			stars = Math.min(stars, picked.qualita());
+			beds.cambia(one);
+		}
+		if (all.size() > 1) {
+			Attrezzi.usa(p, basket);
+		}
+		p.sendOverlayMessage(Component.translatable(K + "msg.raccolto", PaginaOrto.nome(what), many, "★".repeat(stars)));
+		for (int left = many; left > 0; left -= 16) {
+			p.getInventory().placeItemBackInInventory(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(Ortaggio.di(what).oggetto())), Math.min(16, left)), Prediction.SERVER_ONLY);
+		}
+		city.playSound(null, pos, SoundEvents.CROP_BREAK.value(), SoundSource.PLAYERS, 1, 1.1f);
+	}
+
+	/** The hoe, the spade, the rake: a good one reaches farther, and lasts longer. */
+	private static void attrezzo(ServerPlayer p, ServerLevel city, BlockPos pos, Orto o, int k, ItemStack hand, Attrezzo tool, Letti beds) {
+		if (tool.rotto(hand.getDamageValue())) {
+			Attrezzi.usa(p, hand); // it says so
+			return;
+		}
+		String done = null;
+		Object many = 0;
+		switch (tool.tipo()) {
+			case ZAPPA -> {
+				List<Integer> clean = o.zappa(k, tool.buono ? Orto.FILA : 2);
+				clean.stream().filter(b -> o.celle.get(b).libera()).forEach(beds::cambia);
+				done = clean.isEmpty() ? null : "zappato";
+				many = clean.size();
+			}
+			case VANGA -> {
+				int turned = o.vanga(k, tool.buono ? 2 : 1);
+				done = turned == 0 ? null : "vangato";
+				many = turned;
+			}
+			case RASTRELLO -> {
+				int days = tool.buono ? 12 : 8;
+				done = o.rastrella(k, days) ? "rastrellato" : null;
+				many = PaginaOrto.giorni(days);
+			}
+			default -> {
+			}
+		}
+		if (done == null) {
+			p.sendOverlayMessage(Component.translatable(K + "msg.niente." + tool.tipo().key()));
+			return;
+		}
+		Attrezzi.usa(p, hand);
+		city.playSound(null, pos, tool.tipo() == Attrezzo.VANGA ? SoundEvents.SHOVEL_FLATTEN : SoundEvents.HOE_TILL, SoundSource.PLAYERS, 0.9f, 1);
+		p.sendOverlayMessage(Component.translatable(K + "msg." + done, many));
+	}
+
+	private static void semina(ServerPlayer p, ServerLevel city, BlockPos pos, Orto o, int k, long day, Letti beds) {
 		Ortaggio what = Ortaggio.di(o.scelta);
 		int month = Tempo.mese(day);
 		if (what == null || !what.semina().contains(month)) {
-			Pagine.mostra(p, "orto:" + key);
+			beds.semi();
 			return;
 		}
 		if (!EconomyService.pay(p, what.seme(), "trapani_mafia.ledger.semi", "")) {
@@ -288,7 +378,7 @@ public final class Orti implements DialogueOptions.Provider {
 		o.semina(k, what, month);
 		city.playSound(null, pos, SoundEvents.CROP_PLANTED.value(), SoundSource.PLAYERS, 1, 1);
 		p.sendOverlayMessage(Component.translatable(K + "msg.seminato", PaginaOrto.nome(what.id()), PaginaOrto.giorni(what.giorni())));
-		cambia(city, pos, o.celle.get(k));
+		beds.cambia(k);
 	}
 
 	private static void innaffia(ServerPlayer p, ServerLevel city, BlockPos pos, Orto o, int k, ItemStack can) {
@@ -308,7 +398,7 @@ public final class Orti implements DialogueOptions.Provider {
 	/** The tap of the tank: it fills the can; without one, there is one hanging there for who has the plot. */
 	public static boolean cisterna(ServerPlayer p, ServerLevel city, BlockPos pos, BlockState state) {
 		String key = dove(pos, new BlockPos[1]);
-		Orto o = key == null ? null : ORTI.get(key);
+		Orto o = key == null ? OrtiCasa.con(p, pos, c -> c.cisterna) : ORTI.get(key);
 		if (o == null || !mio(o, p)) {
 			p.sendOverlayMessage(Component.translatable(K + "msg.non_tua"));
 			return true;
@@ -335,13 +425,14 @@ public final class Orti implements DialogueOptions.Provider {
 		city.playSound(null, pos, SoundEvents.BUCKET_FILL, SoundSource.PLAYERS, 0.8f, 1);
 		p.sendOverlayMessage(Component.translatable(K + "msg.riempito", o.cisterna * 100 / Orto.CISTERNA));
 		salva(city.getServer());
+		OrtiCasa.salva(city.getServer());
 		return true;
 	}
 
 	/** The box of the compost takes what comes from the ground: peel, stale bread, leaves. */
 	public static boolean compostiera(ServerPlayer p, ServerLevel city, BlockPos pos, BlockState state) {
 		String key = dove(pos, new BlockPos[1]);
-		Orto o = key == null ? null : ORTI.get(key);
+		Orto o = key == null ? OrtiCasa.con(p, pos, c -> c.compostiera) : ORTI.get(key);
 		ItemStack hand = p.getMainHandItem();
 		if (o == null || !hand.has(DataComponents.FOOD) && !BuiltInRegistries.ITEM.getKey(hand.getItem()).getPath().contains("leaves")) {
 			p.sendOverlayMessage(Component.translatable(K + "msg.composto_cosa"));
@@ -356,6 +447,16 @@ public final class Orti implements DialogueOptions.Provider {
 		city.playSound(null, pos, SoundEvents.COMPOSTER_FILL, SoundSource.BLOCKS, 1, 1);
 		p.sendOverlayMessage(Component.translatable(K + "msg.composto", o.scarti, Orto.COMPOSTO));
 		salva(city.getServer());
+		OrtiCasa.salva(city.getServer());
+		return true;
+	}
+
+	/** The shed of a plot, or the one of a courtyard: its door opens for whom it is of. */
+	public static boolean capanno(ServerPlayer p, ServerLevel city, BlockPos pos, BlockState state) {
+		String key = dove(pos, new BlockPos[1]);
+		if (!Attrezzi.apre(p, key == null ? "casa/" + p.getUUID() : "orto/" + key)) {
+			p.sendOverlayMessage(Component.translatable("trapani_mafia.attrezzi.msg.chiuso"));
+		}
 		return true;
 	}
 
@@ -412,6 +513,12 @@ public final class Orti implements DialogueOptions.Provider {
 				Pagine.apri(p, "dispensa:" + key);
 				return;
 			}
+			case "capanno" -> {
+				if (!o.capanno && EconomyService.pay(p, Tabella.cents("orto_casa.capanno_orto"), "trapani_mafia.ledger.attrezzi", Comuni.of(at[0]).nome())) {
+					o.capanno = true;
+					SetUps.again();
+				}
+			}
 			case "rinnova" -> {
 				if (o.fino - day <= 7 && EconomyService.pay(p, Orto.CANONE, "trapani_mafia.ledger.orto", Comuni.of(at[0]).nome())) {
 					o.fino += Orto.AFFITTO;
@@ -460,13 +567,19 @@ public final class Orti implements DialogueOptions.Provider {
 
 	@Override
 	public void collect(ServerPlayer p, CittadinoEntity npc, Resident r, List<DialogueOptions.Option> out) {
-		if (r.identity().age() >= 66 && ORTI.values().stream().anyMatch(o -> mio(o, p))) {
+		if (r.identity().age() >= 66 && (del(p) != null || OrtiCasa.di(p) != null)) {
 			out.add(new DialogueOptions.Option("orto_consiglio", Component.translatable(K + "opzione.consiglio"), 27));
+		}
+		if (Primizie.puo(p, r)) {
+			out.add(new DialogueOptions.Option("orto_primizie", Component.translatable(K + "opzione.primizie"), 28));
 		}
 	}
 
 	@Override
 	public DialogueOptions.Reply handle(ServerPlayer p, CittadinoEntity npc, Resident r, String id) {
+		if (id.equals("orto_primizie")) {
+			return Primizie.scambia(p, npc, r);
+		}
 		return id.equals("orto_consiglio") ? DialogueOptions.Reply.of(Dialogue.say(npc, r, p, "orto_consiglio", null).orElse(null)) : null;
 	}
 }

@@ -508,12 +508,24 @@ class CityPreviewTest {
 				}
 			} else if (v[0].equals("orti")) { // orti/comune: the garden plots of a town on the day
 				var comune = it.trapanimafia.core.provincia.Comuni.of(v[1]);
-				for (int n = 2; n < v.length; n++) { // orti/comune/conserve/pesce...: with the workshops beside them
-					System.out.println("laboratorio " + town.raise(it.trapanimafia.provincia.impresa.Laboratorio.di(v[1], it.trapanimafia.provincia.impresa.Settore.di(v[n]))));
+				for (int n = 2; n < v.length; n++) { // orti/comune/conserve/pesce...: with the workshops beside them; or with the shop of the consortium
+					var shop = v[n].equals("consorzio") ? it.trapanimafia.provincia.attrezzi.ConsorzioAgrario.di(v[1]) : it.trapanimafia.provincia.impresa.Laboratorio.di(v[1], it.trapanimafia.provincia.impresa.Settore.di(v[n]));
+					var stands = shop.fitting(town, m -> m.keySet().stream().allMatch(p -> town.has(p.getX(), p.getZ())));
+					System.out.println("laboratorio " + v[n] + " a " + (stands == null || stands.isEmpty() ? "niente" : stands.keySet().iterator().next().toShortString()) + " " + town.raise(shop));
 				}
 				for (var thing : it.trapanimafia.provincia.orto.Lotti.diTutti(comune, now.day())) {
 					System.out.println("orto " + thing.id() + " a " + thing.x() + "," + thing.z() + " " + (thing.x() >= x0 && thing.x() < x1 && thing.z() >= z0 && thing.z() < z1 ? town.raise(thing) : "fuori"));
 				}
+			} else if (v[0].equals("cortile")) { // cortile/x/z: the garden of who has a home, in its planters
+				int px = Integer.parseInt(v[1]), pz = Integer.parseInt(v[2]), py = it.trapanimafia.world.CityTerrain.groundY(px, pz) + 1;
+				String[] beds = {"cassone_pomodori_4", "cassone_pomodori_3", "cassone_basilico_4", "cassone_terra", "cassone_zucchine_4", "cassone_melanzane_4", "cassone_lattuga_4", "cassone_erbacce"};
+				up += town.raise(new it.trapanimafia.world.live.SetUps.SetUp("cortile", px, pz, 0, 24, () -> {
+					var all = new it.trapanimafia.world.live.Pieces();
+					for (int k = 0; k < beds.length; k++) {
+						all.add(beds[k], px + k % 4, py, pz + k / 4 * 2, 0);
+					}
+					return all.add("cisterna_orto", px + 5, py, pz, 3).add("compostiera", px + 5, py, pz + 1, 3).add("capanno_orto", px + 5, py, pz + 2, 3).blocks();
+				})) ? 1 : 0;
 			} else if (v[0].equals("ricorrenze")) { // the supper in the square, the flags of the boats
 				for (var a : it.trapanimafia.events.chiesa.Appuntamenti.di(now.day())) {
 					for (var thing : it.trapanimafia.events.chiesa.Appuntamenti.allestimenti(a)) {
@@ -912,6 +924,7 @@ class CityPreviewTest {
 			low = Math.max(low, 55);
 			Map<BlockState, Integer> palette = new LinkedHashMap<>();
 			palette.put(net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 0);
+			Files.createDirectories(dir.resolve(named[0] + ".bin.gz").getParent());
 			try (DataOutputStream out = new DataOutputStream(new java.io.BufferedOutputStream(new java.util.zip.GZIPOutputStream(
 					Files.newOutputStream(dir.resolve(named[0] + ".bin.gz")))))) {
 				for (int v : new int[] {x0, low, z0, x1 - x0, high - low + 1, z1 - z0}) {
