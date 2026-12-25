@@ -61,6 +61,12 @@ public final class Raccolti {
 		}
 	}
 
+	/** The same for what one has picked or made with one's own hands: the notebook knows it (phase 25 [IT-29]). */
+	public static void miei(ServerPlayer p, String id, int many) {
+		da(p, id, many);
+		it.trapanimafia.provincia.vendita.Quaderni.produce(p, id, many);
+	}
+
 	public static void prende(ServerPlayer p, String id, int many) {
 		Item item = cosa(id);
 		p.getInventory().clearOrCountMatchingItems(s -> s.is(item), false, many, p.inventoryMenu.getCraftSlots());

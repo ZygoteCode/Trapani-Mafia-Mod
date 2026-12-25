@@ -298,6 +298,8 @@ Passi principali:
 
 **Prove senza il gioco della fase 25, cantina e dispensa (25 dicembre 2026)**: `CantinaTest` (vino curato e trascurato, aceto, anni e nomi, conti di una botte, sette lavorazioni, durata dei vasi), `CampagnaInPaeseTest` (centodue poderi con cartello, cancello, casotto, cassette, pozzo; cinquantacinque cantine su cinquantasei).
 
+**Prove senza il gioco della fase 25, vendere (25 dicembre 2026)**: `VendereTest` (domanda e prezzo, quaderno e sanzioni, un anno di banchetto, quota di mercato e negozi), `CooperativaTest` (un voto a testa qualunque cosa si porti, saldo in proporzione, anni buoni e cattivi), `AgriturismoTest` (due anni curati o trascurati, stagioni, codice, cena del sabato), `CampagnaInPaeseTest` (banchetti, assemblee, case coloniche sul terreno; la stessa casa a mezzanotte). Con `TRAPANI_CASE=1` riscrive `podere/case.json`. Nel gioco non è stato visto niente.
+
 **Anteprime senza il gioco.** `tools/preview_figure.py` fotografa figure vestite su un piano; `tools/gen_foto_gazzetta.py` le mette nei pezzi di città scritti da `CityPreviewTest` (le foto a colori in `reports/gazzetta`, tre scene in `reports/figure`).
 
 ## Non coperto

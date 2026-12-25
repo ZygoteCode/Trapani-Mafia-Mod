@@ -1,0 +1,114 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/vendere/palo_pergola.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/vendere_banchetto",
+    "particle": "trapani_mafia:block/arredi/vendere_banchetto"
+  },
+  "elements": [
+    {
+      "name": "sasso",
+      "from": [
+        5.0,
+        0.0,
+        5.0
+      ],
+      "to": [
+        11.0,
+        2.0,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            8,
+            4,
+            10
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            2,
+            8,
+            4,
+            10
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            2,
+            8,
+            4,
+            10
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            2,
+            8,
+            4,
+            10
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            2,
+            8,
+            4,
+            10
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "tralcio_0",
+      "from": [
+        3.4,
+        3.0,
+        6.2
+      ],
+      "to": [
+        12.6,
+        14.0,
+        6.22
+      ],
+      "rotation": {
+        "angle": 30,
+        "axis": "y",
+        "origin": [
+          8.0,
+          3.0,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            13.5,
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            13.5,
+            16,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

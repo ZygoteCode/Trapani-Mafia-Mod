@@ -148,6 +148,11 @@ public final class SetUps {
 		boolean due(long today, double hour) {
 			return today != day || hour >= to || hour < from - 0.02;
 		}
+
+		/** Whether it is there from midnight to midnight. */
+		boolean sempre() {
+			return from <= 0 && to >= 24;
+		}
 	}
 
 	/** What is saved with the world; apart, because it can be registered only inside the game. */
@@ -298,6 +303,16 @@ public final class SetUps {
 		if (ticks % 20 == 0) {
 			for (Iterator<Map.Entry<String, Up>> it = standing.entrySet().iterator(); it.hasNext(); ) {
 				Map.Entry<String, Up> e = it.next();
+				if (e.getValue().day() != now && e.getValue().sempre()) { // midnight: what is there day and night stays, if today it is the same
+					if (asking && e.getKey().startsWith(FAR) && !names.contains(e.getKey())) {
+						continue; // nobody has said yet what is there today
+					}
+					if (ancora(city, e.getKey(), e.getValue())) {
+						e.setValue(new Up(now, e.getValue().from(), e.getValue().to(), e.getValue().blocks()));
+						changed = true;
+						continue;
+					}
+				}
 				if (e.getValue().due(now, hour) || !names.contains(e.getKey()) && !(asking && e.getKey().startsWith(FAR))) {
 					List<Placed> left = takeDown(city, e.getValue().blocks());
 					if (left.isEmpty()) {
@@ -336,6 +351,9 @@ public final class SetUps {
 			List<Placed> placed = new ArrayList<>();
 			blocks.forEach((at, state) -> {
 				BlockState there = city.getBlockState(at);
+				if (state.isAir() && !libera(there)) {
+					return; // somebody has put something of their own in the room: it stays
+				}
 				if (digs(there, state) || StradaBlock.slope(there)) {
 					city.setBlock(at, state, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
 					placed.add(new Placed(at.asLong(), state, java.util.Optional.of(there)));
@@ -440,6 +458,43 @@ public final class SetUps {
 		return out;
 	}
 
+	/** Whether something that stands since yesterday is, block by block, what is to stand there today; and nobody has broken it. */
+	private static boolean ancora(ServerLevel city, String id, Up up) {
+		if (!names.contains(id)) {
+			return false;
+		}
+		SetUp s = java.util.stream.Stream.concat(today.values().stream(), found.values().stream()).flatMap(List::stream).filter(t -> t.id().equals(id)).findFirst().orElse(null);
+		if (s == null || s.loose() || s.from() != up.from() || s.to() != up.to()) {
+			return false;
+		}
+		for (Placed p : up.blocks()) {
+			BlockPos at = BlockPos.of(p.pos());
+			if (city.getChunkSource().getChunkNow(at.getX() >> 4, at.getZ() >> 4) == null) {
+				return false;
+			}
+			if (!(p.state().getBlock() instanceof StradaBlock) && !p.state().isAir() && !city.getBlockState(at).is(p.state().getBlock())) { // a door may have been left open
+				return false;
+			}
+		}
+		Map<Long, BlockState> put = new HashMap<>();
+		up.blocks().forEach(p -> put.put(p.pos(), p.state()));
+		return stesso(put, s.blocks().get()) || s.others().stream().anyMatch(other -> stesso(put, other.get()));
+	}
+
+	/** Whether what was put is what is to be put; the ground of a street that came up under it does not count, nor the empty cells where somebody has put something of their own. */
+	public static boolean stesso(Map<Long, BlockState> there, Map<BlockPos, BlockState> blocks) {
+		int found = 0;
+		for (Map.Entry<BlockPos, BlockState> e : blocks.entrySet()) {
+			BlockState s = there.get(e.getKey().asLong());
+			if (s == null ? !e.getValue().isAir() : s != e.getValue()) {
+				return false;
+			}
+			found += s == null ? 0 : 1;
+		}
+		int streets = (int) there.entrySet().stream().filter(e -> e.getValue().getBlock() instanceof StradaBlock && !blocks.containsKey(BlockPos.of(e.getKey()))).count();
+		return found > 0 && found + streets == there.size();
+	}
+
 	private static boolean near(ServerLevel city, SetUp s) {
 		for (ServerPlayer p : city.players()) {
 			double dx = p.getX() - s.x(), dz = p.getZ() - s.z();
@@ -462,13 +517,17 @@ public final class SetUps {
 	/** Whether a thing has its room: nothing in its cells but air, grass or a piece of the slope a pavement climbs by, which comes back after it, and ground under what stands on the ground; a gangway may reach out over the water. */
 	public static boolean fits(BlockGetter world, Map<BlockPos, BlockState> blocks) {
 		int low = blocks.keySet().stream().mapToInt(BlockPos::getY).min().orElse(0), stands = 0, hangs = 0;
+		boolean rooms = blocks.values().stream().anyMatch(BlockState::isAir); // a house has empty cells of its own: the vines that grew there go, and the branches that hung over it (phase 25)
 		for (BlockPos at : blocks.keySet()) {
 			BlockState there = world.getBlockState(at);
 			if (digs(there, blocks.get(at))) {
 				stands++;
 				continue;
 			}
-			if (!there.canBeReplaced() && !StradaBlock.slope(there) && !(there.getBlock() instanceof it.trapanimafia.world.ColturaBlock crop && crop.bassa()) || !there.getFluidState().isEmpty() && !sommerso(there, blocks.get(at))) {
+			if (rooms && blocks.get(at).isAir() && !(there.getBlock() instanceof net.minecraft.world.level.block.RotatedPillarBlock)) {
+				continue; // an empty cell takes what it finds, but no trunk may stand in a room
+			}
+			if (!there.canBeReplaced() && !StradaBlock.slope(there) && !(rooms ? libera(there) : there.getBlock() instanceof it.trapanimafia.world.ColturaBlock crop && crop.bassa()) || !there.getFluidState().isEmpty() && !sommerso(there, blocks.get(at))) {
 				return false;
 			}
 			if (at.getY() == low) {
@@ -487,6 +546,11 @@ public final class SetUps {
 		return hangs < stands;
 	}
 
+	/** Whether a house may take the place of what is there: air, grass, a crop however high, the branches that hang over it. */
+	private static boolean libera(BlockState there) {
+		return there.canBeReplaced() || there.getBlock() instanceof it.trapanimafia.world.ColturaBlock || there.getBlock() instanceof net.minecraft.world.level.block.LeavesBlock;
+	}
+
 	/** Whether a piece may stand in the water that is there: those made for the bottom of the sea, that keep it round them. */
 	private static boolean sommerso(BlockState there, BlockState state) {
 		return there.getFluidState().is(net.minecraft.world.level.material.Fluids.WATER) && state.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED)
@@ -503,6 +567,9 @@ public final class SetUps {
 	/** Whether a player stands where it would be. */
 	private static boolean inTheWay(ServerLevel city, Map<BlockPos, BlockState> blocks) {
 		for (BlockPos at : blocks.keySet()) {
+			if (blocks.get(at).isAir()) {
+				continue; // one can well be in a room
+			}
 			for (ServerPlayer p : city.players()) {
 				if (p.getBoundingBox().intersects(at.getX(), at.getY(), at.getZ(), at.getX() + 1, at.getY() + 1, at.getZ() + 1)) {
 					return true;
@@ -517,6 +584,12 @@ public final class SetUps {
 	public static BlockPos posto(String id) {
 		Up up = standing == null ? null : standing.get(id);
 		return up == null || up.blocks().isEmpty() ? null : BlockPos.of(up.blocks().getFirst().pos());
+	}
+
+	/** The first block of something of today as it was put, by its name; null when it is not up: it says which way the thing looks. Server thread. */
+	public static BlockState primo(String id) {
+		Up up = standing == null ? null : standing.get(id);
+		return up == null || up.blocks().isEmpty() ? null : up.blocks().getFirst().state();
 	}
 
 	/** The same cell of another piece of the same size: turned the same way, the same part of it. The parts of two pieces are not the same property, only the same name. */

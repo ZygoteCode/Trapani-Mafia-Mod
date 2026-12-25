@@ -13,7 +13,17 @@ import it.trapanimafia.dialogue.Spoken;
 import it.trapanimafia.economy.EconomyService;
 import it.trapanimafia.economy.Money;
 import it.trapanimafia.economy.shop.ShopCatalog;
+import it.trapanimafia.provincia.impresa.Imprese;
+import it.trapanimafia.provincia.vendita.Domanda;
+import it.trapanimafia.provincia.vendita.PaginaVendita;
+import it.trapanimafia.provincia.vendita.Quaderni;
+import it.trapanimafia.provincia.vendita.Quote;
+import it.trapanimafia.provincia.vendita.Registro;
+import it.trapanimafia.realestate.InServizio;
+import it.trapanimafia.realestate.Pagine;
+import it.trapanimafia.realestate.compra.Pagina;
 import it.trapanimafia.residents.entity.CittadinoEntity;
+import it.trapanimafia.residents.model.Abito;
 import it.trapanimafia.residents.model.Activity;
 import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.residents.sim.Ambulanti;
@@ -46,7 +56,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -57,6 +66,9 @@ import java.util.stream.Collectors;
  * A stall of one's own at the weekly market of a town (phase 20 [PV-24, PV-34]): the place is let for a morning with its receipt; one puts on it what one has bought elsewhere, and whoever
  * passes buys it, a piece or two at a time, as long as one stands there. What a town makes is worth little in that town and more the farther one has brought it: the capers of Pantelleria
  * at Salemi, the oil of Partanna at San Vito. The more of a thing is sold in a morning the less people give for it. What is left comes back to its owner, always.
+ * <p>
+ * The price is one's own, within a band about the usual one, and who passes decides (phase 25 [IT-28]): by the thing, the month, the rain, the price. The market police comes round now and then: who has no
+ * enterprise and no permit sells what they grow, and only a little of others' (phase 25 [IT-29]).
  */
 public final class BancoMercato implements DialogueOptions.Provider {
 	private static final String KEY = "trapani_mafia.banco_mercato.";
@@ -66,13 +78,33 @@ public final class BancoMercato implements DialogueOptions.Provider {
 	private static final double RESTA = 16;
 
 	/** The stall of somebody: the town, the day, what is on it, what has been sold of each thing, the money in the tin. */
-	record Banco(String comune, long giorno, Map<String, Integer> merce, Map<String, Integer> venduti, long incasso) {
+	record Banco(String comune, long giorno, Map<String, Integer> merce, Map<String, Integer> venduti, long incasso, Map<String, Integer> prezzi, boolean visto) {
 		static final Codec<Banco> CODEC = RecordCodecBuilder.create(i -> i.group(Codec.STRING.fieldOf("comune").forGetter(Banco::comune), Codec.LONG.fieldOf("giorno").forGetter(Banco::giorno),
 				Codec.unboundedMap(Codec.STRING, Codec.INT).fieldOf("merce").forGetter(Banco::merce), Codec.unboundedMap(Codec.STRING, Codec.INT).fieldOf("venduti").forGetter(Banco::venduti),
-				Codec.LONG.fieldOf("incasso").forGetter(Banco::incasso)).apply(i, Banco::new));
+				Codec.LONG.fieldOf("incasso").forGetter(Banco::incasso), Codec.unboundedMap(Codec.STRING, Codec.INT).optionalFieldOf("prezzi", Map.of()).forGetter(Banco::prezzi),
+				Codec.BOOL.optionalFieldOf("visto", false).forGetter(Banco::visto)).apply(i, Banco::new));
 
 		Banco con(Map<String, Integer> goods, Map<String, Integer> sold, long money) {
-			return new Banco(comune, giorno, Map.copyOf(goods), Map.copyOf(sold), money);
+			return new Banco(comune, giorno, Map.copyOf(goods), Map.copyOf(sold), money, prezzi, visto);
+		}
+
+		Banco costa(String item, int pct) {
+			Map<String, Integer> now = new HashMap<>(prezzi);
+			now.put(item, pct);
+			return new Banco(comune, giorno, merce, venduti, incasso, Map.copyOf(now), visto);
+		}
+
+		Banco controllato() {
+			return new Banco(comune, giorno, merce, venduti, incasso, prezzi, true);
+		}
+
+		int pct(String item) {
+			return prezzi.getOrDefault(item, 100);
+		}
+
+		/** The things on it, always in the same order. */
+		List<String> cose() {
+			return merce.keySet().stream().sorted().toList();
 		}
 	}
 
@@ -88,6 +120,9 @@ public final class BancoMercato implements DialogueOptions.Provider {
 	}
 
 	private static DelMondo<Map<UUID, Banco>> banchi;
+	/** Until when one's voice brings people, and when one can cry again; since when the market police stands before a stall. Game time. */
+	private static final Map<UUID, Long> VOCE = new HashMap<>(), VIGILE = new HashMap<>();
+	private static final int VALE = 600, FIATO = 1_500;
 
 	private BancoMercato() {
 	}
@@ -97,6 +132,27 @@ public final class BancoMercato implements DialogueOptions.Provider {
 		PayloadTypeRegistry.serverboundPlay().register(Affitta.TYPE, Affitta.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(Affitta.TYPE, (c, context) -> affitta(context.player(), c.comune()));
 		DialogueOptions.register(new BancoMercato());
+		it.trapanimafia.provincia.vendita.Quaderni.register();
+		it.trapanimafia.provincia.vendita.Quote.register();
+		it.trapanimafia.provincia.vendita.Banchetti.register();
+		it.trapanimafia.provincia.vendita.Cooperative.register();
+		it.trapanimafia.provincia.vendita.Agriturismi.register();
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(s -> {
+			VOCE.clear();
+			VIGILE.clear();
+		});
+		Pagine.register("banco_mio", new Pagine.Libro() {
+			@Override
+			public Pagina pagina(ServerPlayer p, String about) {
+				Banco b = banchi.di(p.level().getServer()).get(p.getUUID());
+				return b == null ? null : foglio(p, b);
+			}
+
+			@Override
+			public void tasto(ServerPlayer p, String about, String action) {
+				BancoMercato.tasto(p, action.split(":"));
+			}
+		});
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(banchi::di);
 		SetUps.register((SetUps.Around) (day, x0, z0, side) -> {
 			Map<UUID, Banco> all = banchi.noto();
@@ -140,6 +196,76 @@ public final class BancoMercato implements DialogueOptions.Provider {
 		return Math.max(1, Math.round(worth * k * Math.max(0.55, 1 - 0.008 * sold)));
 	}
 
+	/** What one asks for a thing now: the usual price there, less when the town has a lot of it from who plays, and one's own hundredths of it. */
+	private static long chiede(Banco b, String item) {
+		return Math.max(1, Math.round(prezzo(item, b.comune, b.venduti.getOrDefault(item, 0)) * Quote.mercato().riferimento(b.comune, Domanda.di(item)) * b.pct(item) / 100.0));
+	}
+
+	/** How many kinds of things there is room for: fewer where the Comune has asked to leave some to the others [IT-53]. */
+	private static int generi(String comune, long day) {
+		return Quote.mercato().invito(comune, day) > day ? GENERI / 2 : GENERI;
+	}
+
+	/** Whether one may sell anything: an enterprise, or the permit of that town. */
+	private static boolean commerciante(ServerPlayer p, String comune, long day) {
+		return Imprese.aperta(p) || Municipio.suolo(p, comune, day);
+	}
+
+	// ------------------------------------------------------------------ the sheet
+
+	private static Pagina foglio(ServerPlayer p, Banco b) {
+		long day = CityCalendar.day(p.level().getServer().overworld().getOverworldClockTime()), until = Quote.mercato().invito(b.comune, day);
+		Registro book = Quaderni.di(p);
+		book.giorno(day);
+		List<PaginaVendita.Riga> goods = b.cose().stream().map(i -> new PaginaVendita.Riga(i, b.merce.get(i), b.venduti.getOrDefault(i, 0), Math.min(book.ho(i), b.merce.get(i)), chiede(b, i), b.pct(i),
+				PaginaVendita.voglia(i, b.pct(i), day))).toList();
+		return PaginaVendita.banco(b.comune, goods, b.incasso, b.venduti.values().stream().mapToInt(Integer::intValue).sum(), book, commerciante(p, b.comune, day),
+				p.level().getGameTime() >= VOCE.getOrDefault(p.getUUID(), Long.MIN_VALUE / 2) + FIATO, generi(b.comune, day), until > day ? until - day : -1);
+	}
+
+	private static void tasto(ServerPlayer p, String[] w) {
+		Mercati.Mercato m;
+		if (!(p.level() instanceof ServerLevel city) || city.dimension() != TrapaniWorld.LEVEL) {
+			return;
+		}
+		Banco b = banchi.di(city.getServer()).get(p.getUUID());
+		if (b == null || (m = Mercati.di(b.comune)) == null || Math.hypot(p.getX() - m.mio()[0], p.getZ() - m.mio()[2]) > RESTA) {
+			return;
+		}
+		int k = w.length > 1 && w[1].matches("\\d") ? Integer.parseInt(w[1]) : -1;
+		switch (w[0]) {
+			case "meno", "piu" -> {
+				if (k >= 0 && k < b.merce.size()) {
+					String item = b.cose().get(k);
+					salva(city, p.getUUID(), b.costa(item, Domanda.passo(b.pct(item), w[0].equals("piu"))));
+				}
+			}
+			case "voce" -> {
+				long now = city.getGameTime();
+				if (!b.merce.isEmpty() && now >= VOCE.getOrDefault(p.getUUID(), Long.MIN_VALUE / 2) + FIATO) {
+					VOCE.put(p.getUUID(), now);
+					String item = b.cose().get(city.getRandom().nextInt(b.merce.size()));
+					Component cry = Component.translatable(PaginaVendita.K + "voce." + Domanda.di(item).id() + "." + city.getRandom().nextInt(2)).withStyle(ChatFormatting.GOLD);
+					for (ServerPlayer near : city.players()) {
+						if (near.distanceTo(p) < 30) {
+							near.sendSystemMessage(Component.translatable(PaginaVendita.K + "grida", p.getDisplayName(), cry));
+						}
+					}
+				}
+			}
+			case "riprendi" -> riprende(city, p, m, b);
+			default -> {
+			}
+		}
+	}
+
+	private static void riprende(ServerLevel city, ServerPlayer p, Mercati.Mercato m, Banco b) {
+		rende(p, b);
+		salva(city, p.getUUID(), b.con(Map.of(), b.venduti, b.incasso));
+		mostra(city, m, false);
+		p.sendOverlayMessage(Component.translatable(KEY + "ripreso").withStyle(ChatFormatting.WHITE));
+	}
+
 	// ------------------------------------------------------------------ the place
 
 	private static void affitta(ServerPlayer p, String comune) {
@@ -151,7 +277,7 @@ public final class BancoMercato implements DialogueOptions.Provider {
 		Mercati.Mercato m = Mercati.di(comune);
 		Map<UUID, Banco> all = banchi.di(city.getServer());
 		boolean taken = all.values().stream().anyMatch(b -> b.giorno == day && b.comune.equals(comune));
-		String why = m == null || !m.oggi(day) || hour < 6 || hour >= Mercati.CHIUDE - 1 ? "non_ora" : all.containsKey(p.getUUID()) ? "gia" : taken ? "preso" : null;
+		String why = Quaderni.di(p).fermo(day) ? "fermo" : m == null || !m.oggi(day) || hour < 6 || hour >= Mercati.CHIUDE - 1 ? "non_ora" : all.containsKey(p.getUUID()) ? "gia" : taken ? "preso" : null;
 		boolean own = why == null && Municipio.suolo(p, comune, day); // who has the permit of the town pays nothing in the morning
 		if (why == null && !own && !EconomyService.pay(p, POSTO, "trapani_mafia.ledger.banco_posto", Comuni.of(comune).nome())) {
 			why = "soldi";
@@ -160,7 +286,7 @@ public final class BancoMercato implements DialogueOptions.Provider {
 			p.sendSystemMessage(Component.translatable(KEY + why).withStyle(ChatFormatting.GRAY));
 			return;
 		}
-		Banco b = new Banco(comune, day, Map.of(), Map.of(), 0);
+		Banco b = new Banco(comune, day, Map.of(), Map.of(), 0, Map.of(), false);
 		salva(city, p.getUUID(), b);
 		SetUps.add(cosa(p.getUUID(), b));
 		p.sendSystemMessage(Component.translatable(KEY + "affittato", Comuni.of(comune).nome(), Money.format(own ? 0 : POSTO), CityCalendar.clock(Mercati.CHIUDE)).withStyle(ChatFormatting.YELLOW));
@@ -182,7 +308,23 @@ public final class BancoMercato implements DialogueOptions.Provider {
 			return null;
 		}
 		int[] at = m.mio();
-		return new SetUps.SetUp(SetUps.FAR + "banco_mio/" + b.comune + "/" + who, at[0], at[2], 6, Mercati.CHIUDE + 0.6, () -> pezzo(at, false).add("ombrellone_mercato_verde", at[0] - dx(at[3]), at[1] + 1, at[2] - dz(at[3]), at[3]).blocks());
+		return new SetUps.SetUp(SetUps.FAR + "banco_mio/" + b.comune + "/" + who, at[0], at[2], 6, Mercati.CHIUDE + 0.6, () -> {
+			Pieces all = pezzo(at, false);
+			String card = tessera(who, b.comune, b.giorno);
+			// the card stands on the table, in the cell over its second half
+			BlockPos second = all.blocks().keySet().stream().filter(q -> q.getX() != at[0] || q.getZ() != at[2]).findFirst().orElse(null);
+			if (!card.isEmpty() && second != null) {
+				all.add(card, second.getX(), at[1] + 2, second.getZ(), at[3]);
+			}
+			return all.add("ombrellone_mercato_verde", at[0] - dx(at[3]), at[1] + 1, at[2] - dz(at[3]), at[3]).blocks();
+		});
+	}
+
+	/** The card on somebody's stall [IT-29]: of who grows, of who trades; none for who is neither. */
+	private static String tessera(UUID who, String comune, long day) {
+		Registro book = Quaderni.di(who.toString());
+		book.giorno(day);
+		return Imprese.aperta(who.toString()) ? "tesserino_commercio" : book.prevale() && !book.miei.isEmpty() ? "tesserino_produttore" : "";
 	}
 
 	private static Pieces pezzo(int[] at, boolean full) {
@@ -212,13 +354,9 @@ public final class BancoMercato implements DialogueOptions.Provider {
 		ItemStack held = p.getMainHandItem();
 		if (held.isEmpty()) {
 			if (p.isShiftKeyDown()) {
-				rende(p, b);
-				b = b.con(Map.of(), b.venduti, b.incasso);
-				salva(city, p.getUUID(), b);
-				mostra(city, m, false);
-				p.sendOverlayMessage(Component.translatable(KEY + "ripreso").withStyle(ChatFormatting.WHITE));
+				riprende(city, p, m, b);
 			} else {
-				stato(p, b);
+				Pagine.mostra(p, "banco_mio:");
 			}
 			return InteractionResult.SUCCESS;
 		}
@@ -228,7 +366,7 @@ public final class BancoMercato implements DialogueOptions.Provider {
 			p.sendOverlayMessage(Component.translatable(KEY + "non_si_vende").withStyle(ChatFormatting.GRAY));
 			return InteractionResult.SUCCESS;
 		}
-		if (there == 0 && b.merce.size() >= GENERI || there >= PEZZI) {
+		if (there == 0 && b.merce.size() >= generi(b.comune, CityCalendar.day(city.getOverworldClockTime())) || there >= PEZZI) {
 			p.sendOverlayMessage(Component.translatable(KEY + "pieno").withStyle(ChatFormatting.GRAY));
 			return InteractionResult.SUCCESS;
 		}
@@ -241,7 +379,7 @@ public final class BancoMercato implements DialogueOptions.Provider {
 		salva(city, p.getUUID(), b);
 		mostra(city, m, true);
 		city.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.7f, 1.1f);
-		p.sendOverlayMessage(Component.translatable(KEY + "messo", there + put, name, Money.format(prezzo(item, b.comune, b.venduti.getOrDefault(item, 0)))).withStyle(ChatFormatting.WHITE));
+		p.sendOverlayMessage(Component.translatable(KEY + "messo", there + put, name, Money.format(chiede(b, item))).withStyle(ChatFormatting.WHITE));
 		return InteractionResult.SUCCESS;
 	}
 
@@ -252,11 +390,6 @@ public final class BancoMercato implements DialogueOptions.Provider {
 				SetUps.cambia(city, at, state);
 			}
 		});
-	}
-
-	private static void stato(ServerPlayer p, Banco b) {
-		p.sendSystemMessage(Component.translatable(KEY + "stato", Money.format(b.incasso), b.venduti.values().stream().mapToInt(Integer::intValue).sum()).withStyle(ChatFormatting.YELLOW));
-		new LinkedHashMap<>(b.merce).forEach((item, n) -> p.sendSystemMessage(Component.translatable(KEY + "riga", n, new ItemStack(item(item)).getHoverName(), Money.format(prezzo(item, b.comune, b.venduti.getOrDefault(item, 0)))).withStyle(ChatFormatting.GRAY)));
 	}
 
 	private static Item item(String id) {
@@ -294,18 +427,29 @@ public final class BancoMercato implements DialogueOptions.Provider {
 				chiude(city, p, b);
 				continue;
 			}
+			if (!b.visto && hour >= 8.8 && hour < 12 && p.level() == city && Math.hypot(p.getX() - m.mio()[0], p.getZ() - m.mio()[2]) <= RESTA && vigile(city, p, b, m, day)) {
+				continue; // while they look at the papers nobody buys
+			}
 			if (b.merce.isEmpty() || hour < Mercati.APRE || hour >= Mercati.CHIUDE || p.level() != city || Math.hypot(p.getX() - m.mio()[0], p.getZ() - m.mio()[2]) > RESTA) {
 				continue;
 			}
 			// who is at the market and near the stall, each once in a while
 			List<CittadinoEntity> about = city.getEntitiesOfClass(CittadinoEntity.class, new net.minecraft.world.phys.AABB(new BlockPos(m.mio()[0], m.mio()[1], m.mio()[2])).inflate(18), n -> n.resident() != null && n.resident().activity == Activity.MARKET);
-			if (about.isEmpty() || city.getRandom().nextDouble() > 0.22 + 0.07 * about.size()) {
+			boolean heard = city.getGameTime() < VOCE.getOrDefault(p.getUUID(), Long.MIN_VALUE / 2) + VALE;
+			if (about.isEmpty() || city.getRandom().nextDouble() > (0.22 + 0.07 * about.size()) * (heard ? 1.6 : 1)) {
 				continue;
 			}
-			List<String> goods = b.merce.keySet().stream().sorted().toList();
+			vicino(p, b, about);
+			List<String> goods = b.cose();
 			String item = goods.get(city.getRandom().nextInt(goods.size()));
-			int sold = b.venduti.getOrDefault(item, 0), n = Math.min(b.merce.get(item), 1 + city.getRandom().nextInt(3));
-			long each = prezzo(item, b.comune, sold);
+			int pct = b.pct(item);
+			if (city.getRandom().nextDouble() > PaginaVendita.voglia(item, pct, day)) {
+				continue; // looked at it, felt it, put it down
+			}
+			int n = Math.min(b.merce.get(item), 1 + city.getRandom().nextInt(pct <= 80 ? 4 : 3));
+			long each = chiede(b, item);
+			Quaderni.vende(p, item, n, each);
+			Quote.vende(city.getServer(), b.comune, p.getUUID(), item, each * n, pct);
 			Map<String, Integer> left = new HashMap<>(b.merce), gone = new HashMap<>(b.venduti);
 			if (left.merge(item, -n, Integer::sum) <= 0) {
 				left.remove(item);
@@ -329,12 +473,59 @@ public final class BancoMercato implements DialogueOptions.Provider {
 		int sold = b.venduti.values().stream().mapToInt(Integer::intValue).sum();
 		String town = Comuni.of(b.comune) == null ? "" : Comuni.of(b.comune).nome();
 		if (b.incasso > 0) {
-			EconomyService.earn(p, b.incasso, false, "trapani_mafia.ledger.banco_mercato", town);
+			Imprese.vende(p, b.incasso - b.incasso * Tabella.intero("vendita.commissione") / 100, "trapani_mafia.ledger.banco_mercato", town);
 			StatoProvincia s = ProvinciaServer.today(city.getServer());
 			s.muovi(b.comune, Problema.SPOPOLAMENTO, Math.min(0.4, sold * 0.01));
 			ProvinciaServer.save(city.getServer());
 		}
 		p.sendSystemMessage(Component.translatable(KEY + (sold == 0 ? "fine_niente" : "fine"), town, sold, Money.format(b.incasso)).withStyle(sold == 0 ? ChatFormatting.GRAY : ChatFormatting.GREEN));
+	}
+
+	// ------------------------------------------------------------------ the market police, the stall beside
+
+	/** Now and then a neighbour of the market has something to say about one's prices. */
+	private static void vicino(ServerPlayer p, Banco b, List<CittadinoEntity> about) {
+		if (p.getRandom().nextInt(26) != 0) {
+			return;
+		}
+		int low = b.merce.keySet().stream().mapToInt(b::pct).min().orElse(100), high = b.merce.keySet().stream().mapToInt(b::pct).max().orElse(100);
+		about.stream().filter(e -> !e.speaking() && e.resident().onDuty && it.trapanimafia.world.live.Fair.stall(e.resident().targetX, e.resident().targetZ) != null).findFirst()
+				.ifPresent(e -> it.trapanimafia.dialogue.Dialogue.say(e, e.resident(), p, low <= 80 ? "banco.vicino_basso" : high >= 120 ? "banco.vicino_alto" : "banco.vicino", null));
+	}
+
+	/** The market police comes round some mornings: stands before the stall, looks, says. @return whether they are there now */
+	private static boolean vigile(ServerLevel city, ServerPlayer p, Banco b, Mercati.Mercato m, long day) {
+		if (Math.floorMod(it.trapanimafia.world.gen.CityHash.mix(p.getUUID().getLeastSignificantBits() * 31 + day), 100L) >= Tabella.intero("vendita.controllo") || b.merce.isEmpty() && b.venduti.isEmpty()) {
+			salva(city, p.getUUID(), b.controllato());
+			return false;
+		}
+		int[] at = m.mio();
+		CittadinoEntity e = InServizio.tiene(city, "vigile_mercato/" + p.getUUID(), at[0] + 2 * dx(at[3]), at[2] + 2 * dz(at[3]), Abito.VIGILE, null);
+		long now = city.getGameTime(), since = VIGILE.computeIfAbsent(p.getUUID(), k -> now);
+		if (now - since < 160 || e != null && !e.inPlace() && now - since < 700) {
+			return true;
+		}
+		VIGILE.remove(p.getUUID());
+		String how = Quaderni.di(p).controlla(day, commerciante(p, b.comune, day));
+		Quaderni.salva(city.getServer());
+		if (e != null) {
+			it.trapanimafia.dialogue.Dialogue.say(e, e.resident(), p, "banco.vigile_" + how, null);
+		}
+		b = b.controllato();
+		p.sendSystemMessage(Component.translatable(PaginaVendita.K + "vigile." + how, Quaderni.di(p).quota(), Tabella.intero("vendita.prevalenza"), Money.format(Tabella.cents("vendita.multa")), Tabella.intero("vendita.fermo_giorni"))
+				.withStyle(how.equals("bene") || how.equals("commerciante") ? ChatFormatting.GREEN : how.equals("richiamo") ? ChatFormatting.GOLD : ChatFormatting.RED));
+		if (how.equals("multa")) { // from the pocket, or from the tin
+			long fine = Tabella.cents("vendita.multa");
+			if (!EconomyService.pay(p, fine, "trapani_mafia.ledger.banco_multa", Comuni.of(b.comune).nome())) {
+				b = b.con(b.merce, b.venduti, Math.max(0, b.incasso - fine));
+			}
+		}
+		salva(city, p.getUUID(), b);
+		if (how.equals("fermo")) {
+			mostra(city, m, false);
+			chiude(city, p, b);
+		}
+		return true;
 	}
 
 	// ------------------------------------------------------------------ the traders tell where they are tomorrow

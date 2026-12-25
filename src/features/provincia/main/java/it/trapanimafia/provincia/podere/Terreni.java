@@ -137,6 +137,9 @@ public final class Terreni implements DialogueOptions.Provider {
 					return null;
 				}
 				Podere o = PODERI.get(about);
+				if (o != null) {
+					o.acconto = it.trapanimafia.provincia.vendita.Cooperative.acconto(p);
+				}
 				return PaginaTerre.scheda(q, o, TRATTATIVE.get(chi(p)), o != null && o.chi.equals(chi(p)), quanti(p) >= MASSIMO, coltivatore(p), notaio(q), giorno(p), ora(p), it.trapanimafia.provincia.fuoco.DopoIncendio.vincolo(q.cx(), q.cz(), Math.sqrt(q.mq()) / 2, giorno(p)), estratto(q, o != null && o.chi.equals(chi(p))));
 			}
 
@@ -227,6 +230,22 @@ public final class Terreni implements DialogueOptions.Provider {
 	static Podere mio(ServerPlayer p, String id) {
 		Podere o = PODERI.get(id);
 		return o != null && o.chi.equals(chi(p)) ? o : null;
+	}
+
+	/** Whether a player has any. */
+	public static boolean ne(ServerPlayer p) {
+		return !di(p).isEmpty();
+	}
+
+	/** Whether somebody has a farm: theirs, or let to them. */
+	public static boolean tiene(String who, String id) {
+		Podere o = PODERI.get(id);
+		return o != null && o.chi.equals(who);
+	}
+
+	/** Whether a farm is somebody's own, and not only let to them. */
+	public static boolean proprio(String who, String id) {
+		return tiene(who, id) && PODERI.get(id).titolo.equals(Podere.PROPRIETA);
 	}
 
 	static void salva(MinecraftServer server) {
@@ -624,7 +643,7 @@ public final class Terreni implements DialogueOptions.Provider {
 					long pay = PaginaTerre.grossista(o, day);
 					if (q.coltura() == Coltura.AGRUMI) { // some for the house
 						int home = Math.min(32, o.cassette / 20);
-						p.getInventory().placeItemBackInInventory(new ItemStack(BuiltInRegistries.ITEM.getValue(TrapaniIds.id("arance")), Math.max(1, home)), Prediction.SERVER_ONLY);
+						Raccolti.miei(p, "arance", Math.max(1, home));
 					}
 					o.cassette = 0;
 					o.consegne++;
@@ -652,6 +671,16 @@ public final class Terreni implements DialogueOptions.Provider {
 					dice(p, ChatFormatting.RED, "non_rinnova");
 				} else if (paga(p, q.canone(day), "trapani_mafia.ledger.podere_affitto", q)) {
 					o.fino += ANNO;
+				}
+			}
+			case "banchetto" -> Pagine.apri(p, "banchetto:podere/" + q.id());
+			case "agriturismo" -> Pagine.apri(p, "agriturismo:" + q.id());
+			case "cooperativa" -> { // their lorry comes to the gate [IT-32]
+				long worth = PaginaTerre.alla(o, day), now = o.cassette > 0 ? it.trapanimafia.provincia.vendita.Cooperative.raccolto(p, worth) : 0;
+				if (now > 0) {
+					o.cassette = 0;
+					o.consegne++;
+					dice(p, ChatFormatting.GREEN, "cooperativa", Money.format(worth), Money.format(now));
 				}
 			}
 			case "cantina" -> {
@@ -719,7 +748,7 @@ public final class Terreni implements DialogueOptions.Provider {
 				long milling = Math.round(b.netto() / 100.0 * Coltura.numero("molitura_euro_quintale") * 100);
 				int home = Math.clamp(litres, 1, 12);
 				long pay = Math.max(0, (litres - home) * PaginaTerre.cents("olio_euro_litro") - milling);
-				p.getInventory().placeItemBackInInventory(new ItemStack(BuiltInRegistries.ITEM.getValue(TrapaniIds.id("olio_nuovo")), home), Prediction.SERVER_ONLY);
+				Raccolti.miei(p, "olio_nuovo", home);
 				if (pay > 0) {
 					Imprese.vende(p, pay, "trapani_mafia.ledger.podere_raccolto", "");
 				}

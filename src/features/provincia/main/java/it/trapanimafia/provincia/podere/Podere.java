@@ -37,6 +37,8 @@ public final class Podere {
 	public boolean pulito;
 	/** The cellar beside the vines, or null. */
 	public Cantina cantina;
+	/** What the cooperative pays at once of a harvest, in hundredths, when who has the farm is a member; worked out each time, not saved. */
+	public transient int acconto;
 	/** The last day one was told off for the water: once a day. */
 	public long ripreso = -1;
 

@@ -1,0 +1,504 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/vendere/stand_fiera_terra.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/vendere_fiera",
+    "particle": "trapani_mafia:block/arredi/vendere_fiera"
+  },
+  "elements": [
+    {
+      "name": "montante_1",
+      "from": [
+        14.0,
+        0.0,
+        1.6
+      ],
+      "to": [
+        15.4,
+        30.0,
+        3.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14,
+            7,
+            16,
+            9
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            14,
+            7,
+            16,
+            9
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            14,
+            7,
+            16,
+            9
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            14,
+            7,
+            16,
+            9
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "montante_3",
+      "from": [
+        14.0,
+        0.0,
+        13.0
+      ],
+      "to": [
+        15.4,
+        30.0,
+        14.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14,
+            7,
+            16,
+            9
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            14,
+            7,
+            16,
+            9
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            14,
+            7,
+            16,
+            9
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            14,
+            7,
+            16,
+            9
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "banco",
+      "from": [
+        -14.6,
+        12.4,
+        2.0
+      ],
+      "to": [
+        14.6,
+        13.4,
+        13.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14,
+            7,
+            16,
+            9
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            14,
+            7,
+            16,
+            9
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            14,
+            7,
+            16,
+            9
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            14,
+            7,
+            16,
+            9
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            14,
+            7,
+            16,
+            9
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            14,
+            7,
+            16,
+            9
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "telo",
+      "from": [
+        -14.8,
+        1.4,
+        1.8
+      ],
+      "to": [
+        14.8,
+        13.2,
+        2.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "telo_b",
+      "from": [
+        14.5,
+        1.4,
+        2.2
+      ],
+      "to": [
+        14.8,
+        13.2,
+        13.4
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "cesto_2",
+      "from": [
+        1.4,
+        13.4,
+        4.0
+      ],
+      "to": [
+        7.2,
+        16.0,
+        9.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            7,
+            14,
+            9
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            7,
+            14,
+            9
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            7,
+            14,
+            9
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            7,
+            14,
+            9
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "vaso_0",
+      "from": [
+        8.4,
+        13.4,
+        4.4
+      ],
+      "to": [
+        10.6,
+        16.2,
+        6.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14,
+            0,
+            16,
+            2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            14,
+            0,
+            16,
+            2
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            14,
+            0,
+            16,
+            2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            14,
+            0,
+            16,
+            2
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "vaso_1",
+      "from": [
+        11.2,
+        13.4,
+        4.4
+      ],
+      "to": [
+        13.4,
+        16.2,
+        6.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            2,
+            14,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            2,
+            14,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            2,
+            14,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            2,
+            14,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "vaso_2",
+      "from": [
+        8.4,
+        13.4,
+        7.4
+      ],
+      "to": [
+        10.6,
+        16.2,
+        9.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            2,
+            14,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            2,
+            14,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            2,
+            14,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            2,
+            14,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "vaso_3",
+      "from": [
+        11.2,
+        13.4,
+        7.4
+      ],
+      "to": [
+        13.4,
+        16.2,
+        9.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14,
+            0,
+            16,
+            2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            14,
+            0,
+            16,
+            2
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            14,
+            0,
+            16,
+            2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            14,
+            0,
+            16,
+            2
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

@@ -115,7 +115,8 @@ final class PaginaFrutteto {
 				}
 			}
 		}
-		w.riga().tasto(t("tasto.vendi", Money.format(vale(a, f, day))), "frutteto:vendi");
+		w.riga().tasto(Component.translatable("trapani_mafia.campagna.tasto.banchetto"), "frutteto:banchetto");
+		w.tasto(t("tasto.vendi", Money.format(vale(a, f, day))), "frutteto:vendi");
 	}
 
 	/** What somebody gives for the land with its trees: a little less than it cost, ten euro a tree. */

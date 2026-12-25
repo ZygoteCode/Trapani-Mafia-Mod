@@ -61,6 +61,10 @@ public final class ConsorzioAgrario {
 
 			@Override
 			public void tasto(ServerPlayer p, String about, String action) {
+				if (action.equals("cooperativa") && Comuni.IDS.contains(about)) {
+					Pagine.apri(p, "cooperativa:" + about);
+					return;
+				}
 				ConsorzioAgrario.tasto(p, action.split(":"));
 			}
 		});

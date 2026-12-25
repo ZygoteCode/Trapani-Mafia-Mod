@@ -136,6 +136,7 @@ final class Dispense {
 			Catena c = Catena.di(w[0]);
 			if (c != null) {
 				c.a().forEach((item, n) -> {
+					it.trapanimafia.provincia.vendita.Quaderni.produce(p, item, n * Integer.parseInt(w[1]));
 					for (int k = 0; k < n * Integer.parseInt(w[1]); k++) {
 						if (!s.mette(item, day)) {
 							Raccolti.da(p, item, 1);
@@ -227,7 +228,7 @@ final class Dispense {
 				s.comincia(c, 1, day);
 				p.sendOverlayMessage(Component.translatable(K + "msg.aspetta", PaginaTerre.giorni(c.giorni())));
 			} else {
-				c.a().forEach((item, n) -> Raccolti.da(p, item, n));
+				c.a().forEach((item, n) -> Raccolti.miei(p, item, n));
 				p.sendOverlayMessage(Component.translatable(K + "msg.fatto." + c.id()));
 			}
 			p.level().playSound(null, at, c.giorni() > 0 ? SoundEvents.COMPOSTER_FILL : SoundEvents.BARREL_CLOSE, SoundSource.BLOCKS, 0.8f, 1.1f);

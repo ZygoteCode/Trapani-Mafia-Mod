@@ -1211,5 +1211,451 @@
         "verificato": false
       }
     }
+  },
+  "vendita": {
+    "commissione": {
+      "valore": 5,
+      "verificato": false,
+      "nota": "Percento dell'incasso che va a chi organizza il mercato: inventato."
+    },
+    "banda": {
+      "valore": 40,
+      "verificato": false,
+      "nota": "Di quanto si puo' stare sotto o sopra il prezzo di riferimento."
+    },
+    "passo": {
+      "valore": 10,
+      "verificato": false
+    },
+    "prevalenza": {
+      "valore": 50,
+      "verificato": false,
+      "nota": "Quota minima di prodotto proprio nella vendita diretta: il principio della prevalenza (D.Lgs. 228/2001, art. 4) e' dello studio, la soglia e le sanzioni sono di gioco."
+    },
+    "multa": {
+      "valore": 150,
+      "verificato": false
+    },
+    "fermo_giorni": {
+      "valore": 28,
+      "verificato": false
+    },
+    "controllo": {
+      "valore": 45,
+      "verificato": false,
+      "nota": "Quante mattine su cento passa il vigile."
+    },
+    "onesta": {
+      "valore": 4,
+      "verificato": false,
+      "nota": "Quanti pezzi su cento, a un banchetto senza nessuno, non vengono pagati."
+    },
+    "banchetto": {
+      "valore": 45,
+      "verificato": false
+    },
+    "banchetto_generi": {
+      "valore": 6,
+      "verificato": false
+    },
+    "banchetto_pezzi": {
+      "valore": 48,
+      "verificato": false
+    },
+    "avvizzisce": {
+      "valore": 18,
+      "verificato": false,
+      "nota": "Percento della verdura e della frutta che non si vende piu' il giorno dopo."
+    },
+    "cassetta": {
+      "valore": 7,
+      "verificato": false,
+      "nota": "Quanto paga una famiglia per la cassetta del sabato: quattro pezzi, tre cose diverse."
+    },
+    "famiglie": {
+      "valore": 8,
+      "verificato": false
+    }
+  },
+  "domanda": {
+    "verdura": {
+      "elastica": {
+        "valore": 1.4,
+        "verificato": false
+      },
+      "mesi": {
+        "valore": [
+          90,
+          90,
+          95,
+          100,
+          110,
+          115,
+          120,
+          115,
+          110,
+          100,
+          90,
+          95
+        ],
+        "verificato": false
+      },
+      "fresca": {
+        "valore": 1,
+        "verificato": true
+      },
+      "cose": {
+        "valore": "pomodori melanzane zucchine lattuga fave carciofi basilico aglio_nubia minecraft:carrot minecraft:potato minecraft:beetroot",
+        "verificato": true
+      }
+    },
+    "frutta": {
+      "elastica": {
+        "valore": 1.5,
+        "verificato": false
+      },
+      "mesi": {
+        "valore": [
+          85,
+          85,
+          90,
+          95,
+          110,
+          130,
+          140,
+          140,
+          120,
+          105,
+          90,
+          100
+        ],
+        "verificato": false
+      },
+      "fresca": {
+        "valore": 1,
+        "verificato": true
+      },
+      "cose": {
+        "valore": "arance limoni fichi melograni nespole gelsi ficodindia ficodindia_spine melone_giallo mandorle mandorle_guscio minecraft:apple minecraft:melon_slice",
+        "verificato": true
+      }
+    },
+    "dispensa": {
+      "elastica": {
+        "valore": 1.1,
+        "verificato": false
+      },
+      "mesi": {
+        "valore": [
+          100,
+          95,
+          95,
+          95,
+          100,
+          105,
+          115,
+          120,
+          105,
+          105,
+          110,
+          130
+        ],
+        "verificato": false
+      },
+      "fresca": {
+        "valore": 0,
+        "verificato": true
+      },
+      "cose": {
+        "valore": "olive_condite capperi capperi_freschi sale_trapani marmellata_arance marmellata_limoni fichi_secchi mostarda origano finocchietto semola busiate caffe_macinato minecraft:honey_bottle minecraft:sugar minecraft:bread muddica",
+        "verificato": true
+      }
+    },
+    "olio_vino": {
+      "elastica": {
+        "valore": 0.9,
+        "verificato": false
+      },
+      "mesi": {
+        "valore": [
+          100,
+          95,
+          95,
+          95,
+          95,
+          95,
+          100,
+          105,
+          100,
+          120,
+          135,
+          140
+        ],
+        "verificato": false
+      },
+      "fresca": {
+        "valore": 0,
+        "verificato": true
+      },
+      "cose": {
+        "valore": "olio_nuovo vino_bianco vino_rosso vino_liquoroso",
+        "verificato": true
+      }
+    },
+    "fresco": {
+      "elastica": {
+        "valore": 1.2,
+        "verificato": false
+      },
+      "mesi": {
+        "valore": [
+          100,
+          100,
+          110,
+          115,
+          100,
+          95,
+          85,
+          80,
+          95,
+          100,
+          105,
+          125
+        ],
+        "verificato": false
+      },
+      "fresca": {
+        "valore": 1,
+        "verificato": true
+      },
+      "cose": {
+        "valore": "pecorino ricotta sgombro minecraft:egg minecraft:cod minecraft:salmon minecraft:beef minecraft:porkchop minecraft:chicken minecraft:mutton",
+        "verificato": true
+      }
+    },
+    "dolci": {
+      "elastica": {
+        "valore": 1.3,
+        "verificato": false
+      },
+      "mesi": {
+        "valore": [
+          95,
+          115,
+          130,
+          125,
+          95,
+          90,
+          85,
+          90,
+          95,
+          105,
+          115,
+          160
+        ],
+        "verificato": false
+      },
+      "fresca": {
+        "valore": 0,
+        "verificato": true
+      },
+      "cose": {
+        "valore": "cannolo cassatella torrone calia_simenza guantiera",
+        "verificato": true
+      }
+    },
+    "altro": {
+      "elastica": {
+        "valore": 1.7,
+        "verificato": false
+      },
+      "mesi": {
+        "valore": [
+          90,
+          90,
+          95,
+          100,
+          105,
+          115,
+          130,
+          135,
+          105,
+          95,
+          95,
+          125
+        ],
+        "verificato": false
+      },
+      "fresca": {
+        "valore": 0,
+        "verificato": true
+      },
+      "cose": {
+        "valore": "",
+        "verificato": true
+      }
+    }
+  },
+  "mercato_locale": {
+    "giro": {
+      "valore": 55,
+      "verificato": false,
+      "nota": "Centesimi spesi in una settimana di gioco per un genere, per ogni abitante alla 0,75: inventato."
+    },
+    "pesi": {
+      "verdura": {
+        "valore": 1.0,
+        "verificato": false
+      },
+      "frutta": {
+        "valore": 1.0,
+        "verificato": false
+      },
+      "dispensa": {
+        "valore": 0.7,
+        "verificato": false
+      },
+      "olio_vino": {
+        "valore": 0.6,
+        "verificato": false
+      },
+      "fresco": {
+        "valore": 1.2,
+        "verificato": false
+      },
+      "dolci": {
+        "valore": 0.5,
+        "verificato": false
+      },
+      "altro": {
+        "valore": 0.8,
+        "verificato": false
+      }
+    },
+    "reazione": {
+      "valore": 0.35,
+      "verificato": false,
+      "nota": "Quanto i negozi seguono il prezzo di chi vende molto."
+    },
+    "protesta": {
+      "valore": 35,
+      "verificato": false,
+      "nota": "Quota percento da cui i negozianti si lamentano, se si vende sotto prezzo."
+    },
+    "soglia": {
+      "valore": 60,
+      "verificato": false,
+      "nota": "Quota percento oltre la quale, dopo qualche giorno, il Comune chiede di lasciare spazio agli altri."
+    },
+    "giorni": {
+      "valore": 8,
+      "verificato": false
+    },
+    "invito": {
+      "valore": 14,
+      "verificato": false
+    }
+  },
+  "cooperativa": {
+    "quota": {
+      "valore": 50,
+      "verificato": false
+    },
+    "ritiro": {
+      "valore": 74,
+      "verificato": false,
+      "nota": "A quante parti su cento del prezzo di bottega la cooperativa segna la roba che si porta."
+    },
+    "acconto": {
+      "valore": 60,
+      "verificato": false,
+      "nota": "Percento pagato alla consegna; il resto a fine anno."
+    },
+    "riserva": {
+      "valore": 30,
+      "verificato": false,
+      "nota": "Quanto dell'utile va nella riserva: il 30% e' il minimo di legge ricordato dallo studio, da verificare."
+    },
+    "opera": {
+      "valore": 1500,
+      "verificato": false
+    },
+    "vantaggio": {
+      "valore": 3,
+      "verificato": false,
+      "nota": "Punti di prezzo in piu' per ogni opera fatta."
+    },
+    "altri": {
+      "valore": 7200,
+      "verificato": false,
+      "nota": "Quanto valgono in un anno i conferimenti di tutti gli altri soci."
+    }
+  },
+  "agriturismo": {
+    "casa": {
+      "valore": 2800,
+      "verificato": false,
+      "nota": "Quanto costa rimettere in piedi la casa colonica: inventato."
+    },
+    "lavori": {
+      "valore": 6,
+      "verificato": false
+    },
+    "camera": {
+      "valore": 650,
+      "verificato": false
+    },
+    "codice_giorni": {
+      "valore": 3,
+      "verificato": false
+    },
+    "notte": {
+      "valore": 58,
+      "verificato": false,
+      "nota": "Una camera per notte, in un mese qualunque."
+    },
+    "pulizia_giorno": {
+      "valore": 9,
+      "verificato": false
+    },
+    "cena": {
+      "valore": 24,
+      "verificato": false,
+      "nota": "Una cena in campagna, a testa."
+    },
+    "posti_cena": {
+      "valore": 9,
+      "verificato": false
+    },
+    "proprio": {
+      "valore": 51,
+      "verificato": false,
+      "nota": "Quota di prodotti propri che gli ospiti si aspettano: la prevalenza vera cambia da regione a regione."
+    },
+    "mesi": {
+      "valore": [
+        6,
+        8,
+        18,
+        36,
+        44,
+        52,
+        68,
+        76,
+        52,
+        26,
+        8,
+        13
+      ],
+      "verificato": false
+    },
+    "colazione": {
+      "valore": "marmellata_arance:8 marmellata_limoni:8 fichi_secchi:4 torrone:3 ricotta:4 arance:1 fichi:1 nespole:1 melograni:1 gelsi:1 ficodindia:1 mostarda:4 minecraft:honey_bottle:8 minecraft:egg:1 minecraft:bread:2 minecraft:apple:1",
+      "verificato": true
+    },
+    "tavola": {
+      "valore": "olio_nuovo:14 vino_bianco:5 vino_rosso:5 vino_liquoroso:6 pecorino:5 ricotta:3 olive_condite:5 capperi:6 capperi_freschi:1 busiate:3 aglio_nubia:4 origano:3 finocchietto:2 basilico:2 pomodori:1 melanzane:1 zucchine:1 lattuga:1 fave:1 carciofi:1 minecraft:bread:2",
+      "verificato": true
+    }
   }
 }

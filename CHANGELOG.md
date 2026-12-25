@@ -30,6 +30,11 @@
 - **I capperi all'alba**: dopo le nove si sono già aperti. **I fichi d'India** con i guanti.
 - **La tua cantina**: una botte, il mosto da guardare ogni giorno, il travaso al momento giusto. Chi si distrae fa l'aceto. Chi ha pazienza, dopo cinque anni, ha il vergine.
 - **La dispensa con le mensole**: si riempie davvero di vasi. Marmellate, fichi secchi, capperi sotto sale, e il torrone, ma solo a Natale.
+- **Al mercato il prezzo lo fai tu**, e puoi abbanniare. Il vigile però controlla che la roba sia tua.
+- **Il banchetto davanti al cancello**: «ortaggi del giorno» e una cassetta con la fessura. La gente paga quasi sempre.
+- **La cooperativa Sei Zappe**: porti la roba, prendi subito una parte, il resto a fine anno. In assemblea una testa, un voto. Vale anche per la proposta della cena.
+- **Camere e tavola in campagna**: una casa di tufo tra i filari, la pergola, la colazione con le tue marmellate, la cena del sabato e il libro degli ospiti, che non perdona.
+- **I negozi ti guardano**: se vendi tanto e a poco, abbassano anche loro.
 - **Origano e finocchietto** intorno ai paesi: un mazzetto, e la radice resta.
 - **La mappa catastale nel telefono**: tocca un quadratino e vedi il campo, i vicini, la strada.
 - **La terra cambia prezzo** ogni anno. Se il bando va male, chiedi di rifare i conti: qualche volta erano sbagliati.

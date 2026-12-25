@@ -247,6 +247,10 @@ class GenteAnteprimaTest {
 				o.put("x", gx + Math.cos(side) * along + Math.sin(side) * back);
 				o.put("z", gz + Math.sin(side) * along - Math.cos(side) * back);
 				o.put("fisso", yaw + (n * 37 % 5 - 2) * 14);
+				if (doing == Activity.FRESCO) { // on a chair, turned as it is
+					o.put("siede", true);
+					o.put("fisso", yaw);
+				}
 				out.add(o);
 			}
 		}

@@ -507,6 +507,16 @@ class CityPreviewTest {
 				for (var thing : it.trapanimafia.provincia.podere.Fondo.cose(land, farm, now.day())) {
 					System.out.println("podere " + thing.id() + " " + town.raise(thing));
 				}
+			} else if (v[0].equals("casa")) { // casa/comune/n/rooms[/lavori]: the farmhouse with the rooms to let
+				var house = it.trapanimafia.provincia.vendita.CasaColonica.cosa(v[1] + "/" + v[2], new it.trapanimafia.provincia.vendita.CasaColonica.Aspetto(Integer.parseInt(v[3]), v.length < 5, v.length < 5));
+				var stands = house.fitting(town, m -> m.keySet().stream().allMatch(p -> town.has(p.getX(), p.getZ())));
+				System.out.println("casa colonica a " + (stands == null ? "niente" : stands.keySet().iterator().next().toShortString()) + " " + town.raise(house));
+			} else if (v[0].equals("banchetto")) { // banchetto/podere/comune/n/level: the stand at the gate
+				System.out.println("banchetto " + town.raise(it.trapanimafia.provincia.vendita.Posa.banchetto(v[1] + "/" + v[2] + "/" + v[3], "banchetto_podere_" + v[4])));
+			} else if (v[0].equals("assemblea")) { // assemblea/comune: the chairs of the cooperative near the shop of the consortium
+				var chairs = it.trapanimafia.provincia.vendita.Posa.assemblea(v[1]);
+				var stands = chairs.fitting(town, m -> m.keySet().stream().allMatch(p -> town.has(p.getX(), p.getZ())));
+				System.out.println("assemblea a " + (stands == null ? "niente" : stands.keySet().iterator().next().toShortString()) + " " + town.raise(chairs));
 			} else if (v[0].equals("orti")) { // orti/comune: the garden plots of a town on the day
 				var comune = it.trapanimafia.core.provincia.Comuni.of(v[1]);
 				for (int n = 2; n < v.length; n++) { // orti/comune/conserve/pesce...: with the workshops beside them; or with the shop of the consortium

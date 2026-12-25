@@ -52,6 +52,14 @@ public final class ShopStock {
 	 */
 	public static volatile java.util.function.ToDoubleBiFunction<Long, Long> refill = (shop, day) -> 1.0;
 
+	/** What a thing costs in a place, one being the usual: the shops of a town follow who sells there a lot and cheap (phase 25 [IT-53]). */
+	@FunctionalInterface
+	public interface Zona {
+		double prezzo(String itemId, int x, int z, long day);
+	}
+
+	public static volatile Zona zona = (item, x, z, day) -> 1;
+
 	/** The shop with stock refilled for {@code day} if a new day started since the last visit. */
 	public Shop open(long poiRef, List<ShopCatalog.Offer> offers, long day) {
 		Shop shop = shops.computeIfAbsent(Long.toString(poiRef), k -> new Shop(Long.MIN_VALUE, Map.of(), 0, 0));

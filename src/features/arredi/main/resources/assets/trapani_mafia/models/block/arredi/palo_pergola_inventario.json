@@ -1,0 +1,227 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/vendere/palo_pergola.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/vendere_banchetto",
+    "particle": "trapani_mafia:block/arredi/vendere_banchetto"
+  },
+  "elements": [
+    {
+      "name": "palo",
+      "from": [
+        6.6,
+        -8.0,
+        6.6
+      ],
+      "to": [
+        9.4,
+        24.0,
+        9.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            14,
+            4,
+            16
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            14,
+            4,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            14,
+            4,
+            16
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            14,
+            4,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "sasso",
+      "from": [
+        5.0,
+        -8.0,
+        5.0
+      ],
+      "to": [
+        11.0,
+        -6.0,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            8,
+            4,
+            10
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            2,
+            8,
+            4,
+            10
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            2,
+            8,
+            4,
+            10
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            2,
+            8,
+            4,
+            10
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            2,
+            8,
+            4,
+            10
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "tralcio_0",
+      "from": [
+        3.4,
+        -5.0,
+        6.2
+      ],
+      "to": [
+        12.6,
+        6.0,
+        6.22
+      ],
+      "rotation": {
+        "angle": 30,
+        "axis": "y",
+        "origin": [
+          8.0,
+          -5.0,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            13.5,
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            13.5,
+            16,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "tralcio_1",
+      "from": [
+        3.4,
+        6.0,
+        6.2
+      ],
+      "to": [
+        12.6,
+        17.0,
+        6.22
+      ],
+      "rotation": {
+        "x": 0,
+        "y": 80,
+        "z": 0,
+        "origin": [
+          8.0,
+          6.0,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            13.5,
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            13.5,
+            16,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.391,
+        0.391,
+        0.391
+      ]
+    }
+  }
+}

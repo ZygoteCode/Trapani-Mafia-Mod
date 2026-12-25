@@ -90,7 +90,7 @@ final class EconomyOptions implements DialogueOptions.Provider {
 	}
 
 	/** Where one buys from somebody: a shop of the map, or a stall; its own till and its own goods. */
-	record Counter(long ref, List<ShopCatalog.Offer> offers, String name, it.trapanimafia.world.city.CityEnums.PoiKind kind) {
+	record Counter(long ref, List<ShopCatalog.Offer> offers, String name, it.trapanimafia.world.city.CityEnums.PoiKind kind, int x, int z) {
 	}
 
 	List<ShopCatalog.Offer> offers(CittadinoEntity npc, Resident r) {
@@ -101,7 +101,7 @@ final class EconomyOptions implements DialogueOptions.Provider {
 	Counter counter(CittadinoEntity npc, Resident r) {
 		String load = EconomyFeature.PEDDLERS.get(r.id());
 		if (load != null) {
-			return new Counter(Long.MIN_VALUE / 2 + r.identity().index(), ShopCatalog.stall(load), Component.translatable("trapani_mafia.economy.peddler").getString(), null);
+			return new Counter(Long.MIN_VALUE / 2 + r.identity().index(), ShopCatalog.stall(load), Component.translatable("trapani_mafia.economy.peddler").getString(), null, npc.getBlockX(), npc.getBlockZ());
 		}
 		if (r.activity != Activity.WORK) {
 			return null;
@@ -109,11 +109,11 @@ final class EconomyOptions implements DialogueOptions.Provider {
 		Fair.Stall stall = r.onDuty ? Fair.stall(r.targetX, r.targetZ) : null;
 		if (stall != null) {
 			double dx = npc.getX() - r.targetX - 0.5, dz = npc.getZ() - r.targetZ - 0.5;
-			return dx * dx + dz * dz <= 16 ? new Counter(stall.ref(), ShopCatalog.stall(stall.goods()), Component.translatable("trapani_mafia.economy.stall").getString(), null) : null;
+			return dx * dx + dz * dz <= 16 ? new Counter(stall.ref(), ShopCatalog.stall(stall.goods()), Component.translatable("trapani_mafia.economy.stall").getString(), null, npc.getBlockX(), npc.getBlockZ()) : null;
 		}
 		Poi shop = r.onDuty ? null : openShop(npc, r);
 		return shop == null ? null : new Counter(shop.osmRef(), ShopCatalog.offers(shop.kind(), shop.osmRef(), RoutinePlanner.day(npc.level().getOverworldClockTime())),
-				r.work().placeName().isEmpty() ? Component.translatable(r.profession().key()).getString() : r.work().placeName(), shop.kind());
+				r.work().placeName().isEmpty() ? Component.translatable(r.profession().key()).getString() : r.work().placeName(), shop.kind(), npc.getBlockX(), npc.getBlockZ());
 	}
 
 	private Poi openShop(CittadinoEntity npc, Resident r) {
@@ -176,6 +176,10 @@ final class EconomyOptions implements DialogueOptions.Provider {
 		long price = o.priceCents() * TrapaniConfig.get().economy.priceMultiplierPercent / 100;
 		if (saldi(shop)) { // the discount is counted on the lowest price of the last thirty days, which here is always the same (phase 22 [CO-21])
 			price = Math.round(price * (100 - it.trapanimafia.world.live.Lavagnette.sconto(shop.ref(), day)) / 1000.0) * 10;
+		}
+		double here = ShopStock.zona.prezzo(o.itemId(), shop.x(), shop.z(), day);
+		if (here != 1) {
+			price = Math.max(5, Math.round(price * here / 5) * 5);
 		}
 		// the fish follows the sea; to the ten cents, as it is written on the cards
 		return Marineria.fish(o.itemId()) ? Math.round(price * Marineria.price(day) / 1000.0) * 10 : price;

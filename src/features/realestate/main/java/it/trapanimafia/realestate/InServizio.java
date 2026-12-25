@@ -89,4 +89,37 @@ public final class InServizio {
 		}
 		return e;
 	}
+
+	/** Keeps somebody sitting on a chair in the open (phase 25): the assembly of a cooperative, the guests at the long table. To be asked again every couple of seconds. */
+	public static CittadinoEntity siede(ServerLevel city, String key, it.trapanimafia.world.signals.Premises.Spot chair, Abito dress, java.util.function.Predicate<Resident> who) {
+		if (city.players().stream().noneMatch(p -> Math.hypot(p.getX() - chair.x(), p.getZ() - chair.z()) < DA_LONTANO) || city.getChunkSource().getChunkNow(chair.x() >> 4, chair.z() >> 4) == null) {
+			return null;
+		}
+		long now = city.getServer().overworld().getGameTime();
+		Posto known = POSTI.get(key);
+		CittadinoEntity e = known == null ? null : ResidentsFeature.director().entityOf(known.chi);
+		if (e == null) {
+			for (Resident r : Paesani.neighbours(chair.x(), chair.z(), 2_500, r -> r.faction.isEmpty() && !r.profession().lawEnforcement() && who.test(r) && POSTI.values().stream().noneMatch(q -> q.chi.equals(r.id())), 6)) {
+				e = ResidentsFeature.director().entityOf(r.id());
+				if (e == null || e.distanceToSqr(chair.x(), chair.y(), chair.z()) > 400) {
+					e = ResidentsFeature.director().materializeAt(city, r, new BlockPos(chair.x(), chair.y(), chair.z()), 400);
+				}
+				if (e != null) {
+					break;
+				}
+			}
+		}
+		if (e == null) {
+			return null;
+		}
+		POSTI.put(key, new Posto(e.residentId(), now));
+		e.pinnedUntil = Math.max(e.pinnedUntil, city.getGameTime() + 200);
+		if (!chair.equals(e.place())) {
+			e.settle(chair);
+		}
+		if (dress != null) {
+			CitizenAccessories.part(e, dress, null, null, null, null);
+		}
+		return e;
+	}
 }

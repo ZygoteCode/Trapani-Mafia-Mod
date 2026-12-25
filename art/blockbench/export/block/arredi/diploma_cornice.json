@@ -1,0 +1,104 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "trapani_mafia:block/arredi/vendere_fiera",
+		"particle": "trapani_mafia:block/arredi/vendere_fiera"
+	},
+	"elements": [
+		{
+			"name": "cornice",
+			"from": [
+				1,
+				3,
+				15
+			],
+			"to": [
+				15,
+				13.6,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						7,
+						14,
+						9
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						12,
+						7,
+						14,
+						9
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						12,
+						7,
+						14,
+						9
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						12,
+						7,
+						14,
+						9
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						12,
+						7,
+						14,
+						9
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						12,
+						7,
+						14,
+						9
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "foglio",
+			"from": [
+				1.8,
+				3.8,
+				14.9
+			],
+			"to": [
+				14.2,
+				12.8,
+				15
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						7,
+						12,
+						10
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

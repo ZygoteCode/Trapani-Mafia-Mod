@@ -58,6 +58,12 @@ public final class Frutteti {
 	private Frutteti() {
 	}
 
+	/** Whether somebody has an orchard. */
+	public static boolean tiene(String who, String id) {
+		Frutteto f = FRUTTETI.get(id);
+		return f != null && f.chi.equals(who);
+	}
+
 	static void register() {
 		SetUps.register(Frutteti::intorno);
 		Usi.on(Frutteti::tocca, "buca_albero", "piantina_*", "alberello_*", "ficodindia_*", "cappero_*", "tronco_frutto");
@@ -283,7 +289,7 @@ public final class Frutteti {
 			Attrezzi.usa(p, basket);
 		}
 		int got = t.coglie(pricks ? 2 : most, hour);
-		Raccolti.da(p, t.specie().oggetto, got);
+		Raccolti.miei(p, t.specie().oggetto, got);
 		city.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.PLAYERS, 0.9f, 1);
 		p.sendOverlayMessage(Component.translatable(K + (pricks ? "msg.spine" : t.specie() == Specie.CAPPERO && hour >= 9 ? "msg.capperi_tardi" : "msg.colti"), got, PaginaFrutteto.frutto(t.specie()), t.attesi));
 	}
@@ -347,6 +353,10 @@ public final class Frutteti {
 				if (f.acqua < 90 && EconomyService.pay(p, Tabella.cents("frutteto.irriga"), "trapani_mafia.ledger.podere_acqua", "")) {
 					f.acqua = 100;
 				}
+			}
+			case "banchetto" -> {
+				Pagine.apri(p, "banchetto:frutteto/" + a.id());
+				return;
 			}
 			case "vendi" -> {
 				Pagine.apri(p, "frutteto_vendi:" + a.id());

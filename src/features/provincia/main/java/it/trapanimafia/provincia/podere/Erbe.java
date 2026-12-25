@@ -55,7 +55,7 @@ public final class Erbe {
 						all.values().removeIf(d -> day - d > Campo.TORNA);
 						all.put(id, day);
 						COLTE.salva(city.getServer(), Map.copyOf(all));
-						Raccolti.da(p, herb, Campo.MANCIATA);
+						Raccolti.miei(p, herb, Campo.MANCIATA);
 						city.playSound(null, pos, SoundEvents.CROP_BREAK.value(), SoundSource.PLAYERS, 0.9f, 1.2f);
 						p.sendOverlayMessage(Component.translatable("trapani_mafia.erbe." + herb));
 						SetUps.again();

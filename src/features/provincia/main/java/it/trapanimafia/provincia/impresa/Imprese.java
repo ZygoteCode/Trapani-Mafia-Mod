@@ -102,6 +102,16 @@ public final class Imprese {
 		return p.getUUID().toString();
 	}
 
+	/** Whether somebody has an enterprise that is open. */
+	public static boolean aperta(ServerPlayer p) {
+		return aperta(chi(p));
+	}
+
+	public static boolean aperta(String who) {
+		Impresa i = IMPRESE.get(who);
+		return i != null && i.attiva();
+	}
+
 	private static long giorno(ServerPlayer p) {
 		return CityCalendar.day(p.level().getServer().overworld().getOverworldClockTime());
 	}
@@ -150,6 +160,17 @@ public final class Imprese {
 		if (before + cents > line) {
 			PhoneService.notify(p, Component.translatable(K + "mittente.vigili"), "impresa", Component.translatable(K + "sms.richiamo", Money.format(line)));
 		}
+	}
+
+	/** Money that comes in by itself, also when who owns the enterprise is not there: straight into its till and its books. @return whether there is one that is open */
+	public static boolean incassa(MinecraftServer server, String who, long cents) {
+		Impresa i = IMPRESE.get(who);
+		if (i == null || !i.attiva()) {
+			return false;
+		}
+		i.incassa(cents);
+		salva(server);
+		return true;
 	}
 
 	// ------------------------------------------------------------------ the days

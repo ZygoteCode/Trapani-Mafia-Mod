@@ -334,6 +334,7 @@ public final class Orti implements DialogueOptions.Provider {
 			Attrezzi.usa(p, basket);
 		}
 		p.sendOverlayMessage(Component.translatable(K + "msg.raccolto", PaginaOrto.nome(what), many, "★".repeat(stars)));
+		it.trapanimafia.provincia.vendita.Quaderni.produce(p, Ortaggio.di(what).oggetto(), many);
 		for (int left = many; left > 0; left -= 16) {
 			p.getInventory().placeItemBackInInventory(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(Ortaggio.di(what).oggetto())), Math.min(16, left)), Prediction.SERVER_ONLY);
 		}

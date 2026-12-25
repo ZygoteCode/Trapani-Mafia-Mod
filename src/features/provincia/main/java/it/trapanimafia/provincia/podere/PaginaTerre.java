@@ -27,7 +27,7 @@ public final class PaginaTerre {
 		return Component.translatable(K + key, args);
 	}
 
-	static Component nome(Particella p) {
+	public static Component nome(Particella p) {
 		return t("nome." + p.coltura().id(), numero(p.mq()), Comuni.of(p.comune()).nome());
 	}
 
@@ -196,7 +196,7 @@ public final class PaginaTerre {
 		w.tasto(t("tasto.rogito", Money.format(c.totale())), "podere:rogito");
 	}
 
-	static Component giorni(long n) {
+	public static Component giorni(long n) {
 		return n == 1 ? t("giorno") : t("giorni", n);
 	}
 
@@ -262,8 +262,15 @@ public final class PaginaTerre {
 				w.tasto(t("tasto.frantoio_olio"), "podere:porta:olio");
 			}
 		}
+		if (o.cassette > 0 && o.acconto > 0) {
+			w.tasto(t("tasto.cooperativa", Money.format(alla(o, day)), Money.format(alla(o, day) * o.acconto / 100)), "podere:cooperativa");
+		}
 		if (c == Coltura.VITE) {
 			w.tasto(t(o.cantina == null ? "tasto.cantina_apri" : "tasto.cantina_vedi"), "podere:cantina");
+		}
+		w.tasto(Component.translatable("trapani_mafia.campagna.tasto.banchetto"), "podere:banchetto");
+		if (o.titolo.equals(Podere.PROPRIETA)) {
+			w.tasto(Component.translatable("trapani_mafia.campagna.tasto.agriturismo"), "podere:agriturismo");
 		}
 		w.riga();
 		w.titolo(t("acqua_titolo"));
@@ -309,6 +316,11 @@ public final class PaginaTerre {
 	}
 
 	/** What a wholesaler gives for the crates at the gate: a little under the market, but he comes for them. */
+	/** What the cooperative writes down for what stands in the crates (phase 25 [IT-32]): as the winery or the mill would pay it, or the wholesaler where one takes nothing anywhere. */
+	static long alla(Podere o, long day) {
+		return o.dove().alCancello() ? grossista(o, day) : it.trapanimafia.provincia.Conferimento.Bolletta.mia(Filiera.di(o.coltura().filiera), day, o.cassette, o.qualita(day), o.dove().varieta().prezzo, 0).valore();
+	}
+
 	static long grossista(Podere o, long day) {
 		return Math.round(o.cassette * Filiera.di(o.coltura().filiera).quota(day) * o.dove().varieta().prezzo * 0.88 * (0.7 + o.salute / 330));
 	}

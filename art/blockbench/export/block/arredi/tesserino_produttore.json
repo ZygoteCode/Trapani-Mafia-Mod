@@ -1,0 +1,266 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "trapani_mafia:block/arredi/vendere_banchetto",
+		"particle": "trapani_mafia:block/arredi/vendere_banchetto"
+	},
+	"elements": [
+		{
+			"name": "piede",
+			"from": [
+				0.6,
+				-2.8,
+				9.2
+			],
+			"to": [
+				5.4,
+				-2.1,
+				11.6
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "schiena",
+			"from": [
+				1,
+				-2.1,
+				10.4
+			],
+			"to": [
+				5,
+				3.6,
+				10.8
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "tessera",
+			"from": [
+				1,
+				-2.1,
+				10.1
+			],
+			"to": [
+				5,
+				3.5,
+				10.4
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						12,
+						13.5
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "bordo",
+			"from": [
+				0.8,
+				-2.1,
+				10.2
+			],
+			"to": [
+				5.2,
+				3.7,
+				10.5
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "molletta",
+			"from": [
+				2.4,
+				3.1,
+				9.7
+			],
+			"to": [
+				3.6,
+				4.1,
+				11
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						2,
+						8,
+						4,
+						10
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						2,
+						8,
+						4,
+						10
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						2,
+						8,
+						4,
+						10
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						2,
+						8,
+						4,
+						10
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						2,
+						8,
+						4,
+						10
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						2,
+						8,
+						4,
+						10
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

@@ -72,9 +72,10 @@ public final class PaginaAttrezzi {
 		Pagina.Penna w = new Pagina.Penna().titolo(t("consorzio"));
 		w.piccolo(t("consorzio_orari"));
 		if (!open) {
-			return w.testo(t("consorzio_chiuso")).pagina("consorzio");
+			return w.testo(t("consorzio_chiuso")).tasto(t("tasto.cooperativa"), "consorzio:cooperativa").pagina("consorzio");
 		}
 		w.testo(t("consiglio." + Tempo.mese(day)));
+		w.tasto(t("tasto.cooperativa"), "consorzio:cooperativa");
 		w.riga().titolo(t("si_vende"));
 		for (Attrezzo a : Attrezzo.values()) {
 			w.tasto(t("tasto.compra", nome(a), Money.format(a.prezzo())), "consorzio:attrezzo:" + a.id);

@@ -119,7 +119,7 @@ final class Cantine {
 				long year = Math.floorDiv(day, (long) CityCalendar.CYCLE);
 				if (c.mosto != year && c.botti.stream().anyMatch(x -> x.fase.equals(Botte.FERMENTA) && day - x.dal <= 1)) {
 					c.mosto = year;
-					Raccolti.da(p, "mostarda", 4);
+					Raccolti.miei(p, "mostarda", 4);
 					p.sendOverlayMessage(Component.translatable(K + "msg.mosto"));
 				}
 			}
@@ -148,7 +148,7 @@ final class Cantine {
 				if (b.fase.equals(Botte.ACETO)) {
 					Imprese.vende(p, PaginaCantina.ACETO, "trapani_mafia.ledger.cantina", "");
 				} else {
-					Raccolti.da(p, b.oggetto(), CASA);
+					Raccolti.miei(p, b.oggetto(), CASA);
 					Imprese.vende(p, PaginaCantina.ricavo(b, day), "trapani_mafia.ledger.cantina", "");
 					p.sendSystemMessage(Component.translatable(K + "msg.venduto", PaginaCantina.nome(b, day), CASA).withStyle(ChatFormatting.GREEN));
 				}

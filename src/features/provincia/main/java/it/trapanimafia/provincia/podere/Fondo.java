@@ -115,6 +115,38 @@ public final class Fondo {
 		return new SetUps.SetUp(nome(p, piece + "/" + n), p.cx(), p.cz(), 0, 24, places.getFirst(), List.copyOf(places.subList(1, places.size())));
 	}
 
+	/** A piece at the first good place round a point, looking at the road: what is put at the gate of a farm or of an orchard. Null while the map is not there. */
+	public static SetUps.SetUp vicino(String id, String piece, int cx, int cz, double want, int far) {
+		CityRepository.Loaded data = CityRepository.ready(cx, cz);
+		if (data == null) {
+			return null;
+		}
+		CityLocator.StreetHit hit = CityLocator.nearestStreet(data, cx, cz, 70);
+		double dx = hit == null ? 0 : hit.x() - cx, dz = hit == null ? 1 : hit.z() - cz;
+		int way = Math.abs(dx) > Math.abs(dz) ? dx > 0 ? 1 : 3 : dz > 0 ? 2 : 0;
+		List<int[]> spots = new ArrayList<>();
+		for (int x = -far; x <= far; x++) {
+			for (int z = -far; z <= far; z++) {
+				double d = Math.hypot(x, z);
+				if (d <= far && d >= 3 && libero(data, cx + x, cz + z)) {
+					spots.add(new int[] {x, z});
+				}
+			}
+		}
+		// as far from the gate as it should be, and rather towards the road, where people pass
+		double road = Math.max(1, Math.hypot(dx, dz));
+		spots.sort(java.util.Comparator.comparingDouble(s -> Math.abs(Math.hypot(s[0], s[1]) - want) - 0.35 * (s[0] * dx + s[1] * dz) / road + s[0] * 0.001 + s[1] * 0.0001));
+		List<Supplier<Map<BlockPos, BlockState>>> places = new ArrayList<>();
+		for (int[] s : spots.subList(0, Math.min(90, spots.size()))) {
+			int x = cx + s[0], z = cz + s[1];
+			places.add(() -> new Pieces().add(piece, x, CityTerrain.groundY(x, z) + 1, z, way).blocks());
+		}
+		if (places.isEmpty()) {
+			return far < 40 ? vicino(id, piece, cx, cz, want, far * 2) : null;
+		}
+		return new SetUps.SetUp(id, cx, cz, 0, 24, places.getFirst(), List.copyOf(places.subList(1, places.size())));
+	}
+
 	private static boolean libero(CityRepository.Loaded data, int x, int z) {
 		int y = CityTerrain.groundY(x, z);
 		for (int a = -1; a <= 1; a++) {

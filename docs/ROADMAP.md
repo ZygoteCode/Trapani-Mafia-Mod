@@ -606,7 +606,7 @@ Il sindaco eletto dai giocatori e dai cittadini, i consigli, le campagne, il vot
 
 **Vendere** [IT-28-33]
 ✅ **Gli ordini delle trattorie e la cassetta del sabato** [IT-30, IT-31] (v0.11.0: `Ordine`: ogni due giorni una trattoria del comune cerca qualcosa di stagione, si porta alla porta entro quattro giorni; le famiglie della cassetta crescono se la ricevono e se ne vanno se restano senza).
-⏳ Il banco del produttore al mercato con prezzi e domanda [IT-28]; la quota minima di prodotto proprio nella vendita diretta [IT-29: il limite annuo senza partita IVA c'è già]; la vendita in azienda [IT-30]; la cooperativa dei produttori [IT-32]; agriturismo, B&B e cena in campagna [IT-33].
+✅ **Vendere la roba propria** [IT-28, IT-29, IT-30, IT-32, IT-33] (25 dicembre 2026, `provincia/vendita`, [docs/TERRA.md](TERRA.md): al mercato il prezzo lo decide chi vende, fino al 40% sopra o sotto, e si abbannìa; il quaderno segna da solo quello che si è raccolto e fatto, e chi non ha un'impresa deve vendere almeno per metà roba sua: il vigile passa, richiama, multa, chiude il banco; il banchetto «ortaggi del giorno» al cancello con la cassetta dell'onestà, e le cassette del sabato per le famiglie; la cooperativa Sei Zappe, con l'acconto alla consegna, il saldo a fine anno e un'assemblea in cui ogni testa vale un voto; la casa colonica con tre camere, la pergola, la colazione e la cena del sabato).
 
 **L'impresa** [IT-34-41]
 ✅ **L'impresa** [IT-34, IT-35, IT-36, IT-37, IT-39, IT-40, IT-41] (v0.11.0: `provincia/impresa`: quattro forme con rischi diversi, quattro carte in quattro giorni, cassa separata dal portafoglio, forfettario e ordinario con acconto e saldo, commercialista, fino a tre dipendenti con contratto, prestito, diffida, sospensione, liquidazione con l'ordine dei creditori e ripartenza. Le soglie sono quelle dello studio, ancora `verificato: false`).
@@ -618,7 +618,8 @@ Il sindaco eletto dai giocatori e dai cittadini, i consigli, le campagne, il vot
 
 **Legge, antimafia e città** [IT-48-55]
 ✅ **Chi denuncia non è solo** [IT-48, IT-50] (v0.11.0: qualcuno può chiedere soldi a un'impresa che va bene; pagare non è previsto: si denuncia con l'associazione, il Fondo di solidarietà rimborsa i danni e il paese compra di più. Chi è nella white list non viene avvicinato e può partecipare alle gare del Comune, con buste, ribasso anomalo, penali).
-⏳ Il racket sui poderi; l'usura e il mutuo del Fondo [IT-49]; il lavoro dei giocatori nella cooperativa «Terra Ritrovata» [IT-51]; le società tra giocatori [IT-52]; il mercato locale che reagisce ai prezzi del giocatore [IT-53]; le fiere e la Camera di Commercio [IT-54: lo spaccio del Consorzio agrario c'è, uno per paese].
+⏳ Il racket sui poderi; l'usura e il mutuo del Fondo [IT-49]; il lavoro dei giocatori nella cooperativa «Terra Ritrovata» [IT-51]; le società tra giocatori [IT-52]; le fiere e la Camera di Commercio [IT-54: lo spaccio del Consorzio agrario c'è, uno per paese].
+✅ **Il mercato di ogni paese** [IT-53] (25 dicembre 2026: quanto di quello che un comune compra viene da chi gioca, genere per genere, con il grafico nel telefono; chi vende tanto e a poco fa scendere i prezzi dei negozi e se lo sente dire; oltre il 60% per otto giorni il Comune chiede di lasciare spazio).
 ✅ **Le colture di ogni comune** [IT-55] (25 dicembre 2026: la mappa della provincia nel telefono, ogni comune nel colore di ciò di cui vive di più, con parte, prezzo di oggi, annata e prezzo della terra).
 
 **Regole**: ogni valore economico e fiscale è in un file di dati con il campo `verificato`; nessun marchio, nessuna persona o azienda reale; il caporalato non è un mestiere; le conserve sono un rito, senza istruzioni; le organizzazioni restano fittizie e mai in un comune vero.
