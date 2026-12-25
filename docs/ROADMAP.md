@@ -614,7 +614,7 @@ Il sindaco eletto dai giocatori e dai cittadini, i consigli, le campagne, il vot
 **Correzioni** (23 dicembre 2026)
 ✅ Un ordine per trattoria e non all'infinito [NC3-305]; il raccolto dell'ultimo giorno si consegna finché la cantina è aperta [NC3-306]; un richiamo o una multa al giorno per l'acqua [NC3-307]; ciò che avanza dalla liquidazione torna al proprietario [NC3-312]; un podere lasciato e ripreso non ricresce [NC3-313]; una busta per gara, e solo con le persone che servono [NC3-314]; ogni cartello apre il suo orto [NC3-321]; il notaio ha un indirizzo o dice che manca [NC3-324].
 
-## Fase 26 — I Vigili del fuoco di Trapani e il soccorso tecnico urgente ⏳ (richiesta del 20 dicembre 2026; da [studi/VIGILI_DEL_FUOCO.md](studi/VIGILI_DEL_FUOCO.md) [VF])
+## Fase 26 — I Vigili del fuoco di Trapani e il soccorso tecnico urgente 🟡 primo giro finito il 25 dicembre 2026 (richiesta del 20 dicembre 2026; da [studi/VIGILI_DEL_FUOCO.md](studi/VIGILI_DEL_FUOCO.md) [VF])
 La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala operativa, gli incendi veri sopra una città che non brucia mai, il soccorso a persone e animali, le indagini, la carriera, la festa di Santa Barbara. Le persone sono inventate, le istituzioni hanno il nome vero, i mezzi non hanno marche.
 
 **Caserma, chiamata, uscite**
@@ -656,6 +656,11 @@ La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala ope
 ✅ Il drone pilotato, sopra un grande incendio e nelle ricerche: telecomando, termocamera, batteria che basta sempre a tornare [VF-48] (25 dicembre 2026).
 ✅ La città fa largo alla sirena: chi può accosta, poi si riparte uno alla volta [NC2-17].
 ✅ La coda delle chiamate, uguale per taxi, carro attrezzi, benzina e squadre dei Vigili del fuoco: prima i gravi, poi i vicini, e nessuno aspetta all'infinito [NC2-20] (25 dicembre 2026; il 118 la userà dalla fase 27).
+
+**Rimasto fuori dal primo giro**
+⏳ Lo sgombero di un palazzo pericolante, con un alloggio per chi ci abita [VF-27]; gli oggetti da cercare sul fondo del mare [VF-29]; il salvataggio con la corda alla torre [VF-42]; l'usura per chilometro e il lavaggio dei mezzi [VF-41].
+⏳ La prova di evacuazione di una scuola [VF-44]; la ricostruzione di un capannone bruciato [VF-47]; la benedizione e il coro dei bambini quando si apre un presidio [VF-33]; mandare dalla sala operativa le squadre degli altri giocatori [VF-49]; un posto per il modulo a Salemi e a Partanna [VF-32].
+⏳ Tutto da vedere nel gioco: per ora ci sono solo prove senza il gioco e anteprime (collaudo nella fase 33).
 
 ✅ Elicottero e aereo da lancio rifatti [NC3-210]. ✅ Il resto della flotta dalla cabina unica [NC3-229]. ✅ La caserma [NC3-230].
 
