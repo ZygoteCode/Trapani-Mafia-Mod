@@ -58,6 +58,20 @@ class NavigazioneTest {
 		assertEquals(v.berth.x(), v.at(v.leaves).x(), 1e-6);
 	}
 
+	/** The barge of the restoration of the Colombaia goes twice a day, only while there is work, and touches no shore. */
+	@Test
+	void theBargeOfTheColombaia() {
+		var before = Navigazione.CANTIERE;
+		try {
+			Navigazione.CANTIERE = d -> d == 33;
+			assertEquals(2, Navigazione.chiatta(33).size());
+			assertTrue(Navigazione.chiatta(34).isEmpty());
+			Navigazione.chiatta(33).forEach(NavigazioneTest::sails);
+		} finally {
+			Navigazione.CANTIERE = before;
+		}
+	}
+
 	@Test
 	void theCruiseShipComesAndGoes() {
 		long day = 0;

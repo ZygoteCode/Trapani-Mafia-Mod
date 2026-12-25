@@ -1,0 +1,205 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/giornate/gozzo_festa.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/giornate_mare",
+    "1": "trapani_mafia:block/arredi/giornate_legno",
+    "2": "trapani_mafia:block/arredi/giornate_carta",
+    "particle": "trapani_mafia:block/arredi/giornate_mare"
+  },
+  "elements": [
+    {
+      "name": "albero",
+      "from": [
+        7.2,
+        -7.0,
+        7.2
+      ],
+      "to": [
+        8.8,
+        15.6,
+        8.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            8,
+            4
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            8,
+            4
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            8,
+            4
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            8,
+            4
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            4,
+            0,
+            8,
+            4
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "bandierina_3",
+      "from": [
+        2.4,
+        6.6,
+        7.9
+      ],
+      "to": [
+        5.0,
+        9.6,
+        8.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#2"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#2"
+        }
+      }
+    },
+    {
+      "name": "bandierina_4",
+      "from": [
+        7.2,
+        11.0,
+        7.88
+      ],
+      "to": [
+        9.8,
+        14.0,
+        8.12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#2"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#2"
+        }
+      }
+    },
+    {
+      "name": "bandierina_5",
+      "from": [
+        12.0,
+        6.6,
+        7.9
+      ],
+      "to": [
+        14.6,
+        9.6,
+        8.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            8,
+            4
+          ],
+          "texture": "#2"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            8,
+            4
+          ],
+          "texture": "#2"
+        }
+      }
+    },
+    {
+      "name": "bandiera",
+      "from": [
+        8.8,
+        10.0,
+        7.9
+      ],
+      "to": [
+        15.0,
+        14.0,
+        8.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

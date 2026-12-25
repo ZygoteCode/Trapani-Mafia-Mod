@@ -93,6 +93,7 @@ public final class ArrediInterni {
 					case "ombrellone" -> MultiArredoBlock.openable(properties.pushReaction(PushReaction.IMMOVEABLE), parts, SoundEvents.BUNDLE_REMOVE_ONE, SoundEvents.BUNDLE_INSERT, shapes, shapes);
 					case "aiuola" -> new AiuolaBlock(properties, shapes[0]);
 					case "balaustra" -> new BalaustraBlock(properties, shapes[0]);
+					case "fondale" -> parts.length > 1 ? FondaleBlock.Grande.relitto(properties.pushReaction(PushReaction.IMMOVEABLE), parts, shapes) : new FondaleBlock(properties, shapes[0]);
 					case "doccia" -> DocciaBlock.shower(properties.pushReaction(PushReaction.IMMOVEABLE), parts, shapes);
 					default -> null;
 				};

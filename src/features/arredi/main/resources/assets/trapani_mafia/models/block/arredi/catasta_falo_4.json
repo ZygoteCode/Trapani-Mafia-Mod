@@ -1,0 +1,89 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/giornate/catasta_falo.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/giornate_legno",
+    "particle": "trapani_mafia:block/arredi/giornate_legno"
+  },
+  "elements": [
+    {
+      "name": "palo_5",
+      "from": [
+        9.06,
+        2.0,
+        9.06
+      ],
+      "to": [
+        11.06,
+        27.0,
+        11.06
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "z",
+        "origin": [
+          10.06,
+          2.0,
+          10.06
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

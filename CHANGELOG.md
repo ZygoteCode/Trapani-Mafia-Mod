@@ -16,6 +16,12 @@
 - **Mimma**: ha tenuto due libri per dodici anni, e ora ha una tortiera che pesa troppo. Una storia da decidere.
 - **Agenda, gruppi e foto dei pizzini** sul telefono. I pizzini, però, andavano stracciati: se ti arrestano, il giudice li legge.
 
+### Le giornate della provincia
+- **Sessantacinque cose da vedere e da fare nei paesi veri**: gli altari di pane di Salemi, l'aglio rosso raccolto di sera, la duminiara di Marettimo, i capperi prima dell'alba, il cannolo di Dattilo da tenere con due mani, il polpo cuoco del carnevale di Valderice.
+- **Posti da visitare**: il museo della Colombaia a restauro finito, Mozia (ci si va in barca), il Cretto, Poggioreale vecchia, la via del sale, Favignana in bici, e una nave romana sul fondo del mare di Marausa.
+- **L'app «Giornate»** dice che cosa c'è oggi e domani, ti ci porta e tiene il conto di quello che hai visto.
+- **La memoria**, senza premi: Pizzolungo, la notte del Belice, una rosa per Rita Atria, i nomi letti il 21 marzo.
+
 ### Per strada
 - **«Dove l'ho lasciata?»**: l'app «I miei mezzi» dice dove hai lasciato ogni mezzo, con quanta benzina e in che stato, e il navigatore ti ci porta. Vicino al mezzo le chiavi fanno bip.
 - **Un'officina in quasi ogni paese**, con il ponte, il banco e il meccanico del posto. E un cartello: «Gommi usati, comu novi (quasi)».

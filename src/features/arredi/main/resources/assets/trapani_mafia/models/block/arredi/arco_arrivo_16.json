@@ -1,0 +1,129 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/giornate/arco_arrivo.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/giornate_segni",
+    "1": "trapani_mafia:block/arredi/giornate",
+    "particle": "trapani_mafia:block/arredi/giornate_segni"
+  },
+  "elements": [
+    {
+      "name": "trave_0",
+      "from": [
+        -16.0,
+        4.0,
+        5.4
+      ],
+      "to": [
+        24.0,
+        15.0,
+        11.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            4,
+            16
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0,
+            12,
+            4,
+            16
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            12,
+            4,
+            16
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            12,
+            4,
+            16
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            12,
+            4,
+            16
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            0,
+            12,
+            4,
+            16
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "scritta_1",
+      "from": [
+        -8.0,
+        4.6,
+        5.0
+      ],
+      "to": [
+        24.0,
+        14.4,
+        5.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            8,
+            8,
+            10
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "retro_1",
+      "from": [
+        -8.0,
+        4.6,
+        11.6
+      ],
+      "to": [
+        24.0,
+        14.4,
+        12.0
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            8,
+            4,
+            10
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

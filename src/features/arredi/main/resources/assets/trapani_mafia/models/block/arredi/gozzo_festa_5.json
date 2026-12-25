@@ -1,0 +1,44 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/giornate/gozzo_festa.bbmodel)",
+  "textures": {
+    "2": "trapani_mafia:block/arredi/giornate_carta",
+    "particle": "trapani_mafia:block/arredi/giornate_mare"
+  },
+  "elements": [
+    {
+      "name": "bandierina_6",
+      "from": [
+        0.8,
+        2.2,
+        7.9
+      ],
+      "to": [
+        3.4,
+        5.2,
+        8.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#2"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#2"
+        }
+      }
+    }
+  ]
+}

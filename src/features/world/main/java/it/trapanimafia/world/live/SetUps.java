@@ -453,7 +453,7 @@ public final class SetUps {
 				stands++;
 				continue;
 			}
-			if (!there.canBeReplaced() && !(there.getBlock() instanceof it.trapanimafia.world.ColturaBlock crop && crop.bassa()) || !there.getFluidState().isEmpty()) {
+			if (!there.canBeReplaced() && !(there.getBlock() instanceof it.trapanimafia.world.ColturaBlock crop && crop.bassa()) || !there.getFluidState().isEmpty() && !sommerso(there, blocks.get(at))) {
 				return false;
 			}
 			if (at.getY() == low) {
@@ -470,6 +470,12 @@ public final class SetUps {
 			}
 		}
 		return hangs < stands;
+	}
+
+	/** Whether a piece may stand in the water that is there: those made for the bottom of the sea, that keep it round them. */
+	private static boolean sommerso(BlockState there, BlockState state) {
+		return there.getFluidState().is(net.minecraft.world.level.material.Fluids.WATER) && state.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED)
+				&& state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED);
 	}
 
 	/** Whether a piece of one block has something behind it to hang on. */

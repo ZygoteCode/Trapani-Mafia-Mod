@@ -78,6 +78,17 @@ public final class CantiereEdile {
 	private CantiereEdile() {
 	}
 
+	/** The monument of a cycle, or null: the Colombaia only once, for then it is a museum; in its turn, afterwards, the one of the old clock. */
+	public static Landmark restauro(long cycle) {
+		Landmark m = RESTAURI[(int) Math.floorMod(cycle, (long) RESTAURI.length)];
+		return m == Landmark.COLOMBAIA && cycle > 1 ? Landmark.PALAZZO_SENATORIO : m;
+	}
+
+	/** Whether the barge goes to the Colombaia on a day: while its restoration lasts, on working days. */
+	public static boolean chiatta(long day) {
+		return day >= CityCalendar.CYCLE + 2 && day < CityCalendar.CYCLE + 2 + RESTAURO_DAYS && CityCalendar.weekday(day) != 6 && !CityCalendar.holiday(day);
+	}
+
 	/** Whether the men are at work at an hour of a day. */
 	public static boolean working(long day, double hour) {
 		return CityCalendar.weekday(day) != 6 && !CityCalendar.holiday(day) && hour >= FROM && hour < TO && (hour < LUNCH_FROM || hour >= LUNCH_TO);
@@ -86,7 +97,7 @@ public final class CantiereEdile {
 	/** The sites of a cycle: the restoration of its monument, if it has one, and three fronts of the town. */
 	public static List<Sito> of(CityData data, CityIndex index, long cycle) {
 		List<Sito> out = new ArrayList<>();
-		Landmark monument = RESTAURI[(int) Math.floorMod(cycle, (long) RESTAURI.length)];
+		Landmark monument = restauro(cycle);
 		long first = cycle * CityCalendar.CYCLE;
 		if (monument != null) {
 			for (int b = 0; b < data.buildings().size(); b++) {

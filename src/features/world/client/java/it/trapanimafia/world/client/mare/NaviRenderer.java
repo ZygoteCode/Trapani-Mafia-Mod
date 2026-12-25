@@ -84,6 +84,7 @@ public final class NaviRenderer {
 		ModelLayerRegistry.registerModelLayer(layer(Nave.CROCIERA.id), NaviMesh::crociera);
 		ModelLayerRegistry.registerModelLayer(layer(Nave.TRAGHETTO.id), NaviMesh::traghetto);
 		ModelLayerRegistry.registerModelLayer(layer(Nave.ALISCAFO.id), NaviMesh::aliscafo);
+		ModelLayerRegistry.registerModelLayer(layer(Nave.CHIATTA.id), NaviMesh::chiatta);
 		ModelLayerRegistry.registerModelLayer(WAKE, NaviMesh::scia);
 		LevelRenderEvents.COLLECT_SUBMITS.register(NaviRenderer::submit);
 		ClientTickEvents.END_CLIENT_TICK.register(NaviRenderer::tick);

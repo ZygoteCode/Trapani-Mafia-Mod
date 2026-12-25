@@ -1,0 +1,105 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/giornate/carro_impiegato.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/giornate_carta",
+    "2": "trapani_mafia:block/arredi/giornate_legno",
+    "particle": "trapani_mafia:block/arredi/giornate_carta"
+  },
+  "elements": [
+    {
+      "name": "pianale_1",
+      "from": [
+        0.0,
+        5.0,
+        -15.0
+      ],
+      "to": [
+        16.0,
+        7.0,
+        15.0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            4,
+            0,
+            8,
+            4
+          ],
+          "texture": "#2"
+        },
+        "down": {
+          "uv": [
+            4,
+            0,
+            8,
+            4
+          ],
+          "texture": "#2"
+        }
+      }
+    },
+    {
+      "name": "gonna_s",
+      "from": [
+        -16.0,
+        1.0,
+        15.0
+      ],
+      "to": [
+        32.0,
+        5.6,
+        15.6
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            8,
+            12,
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            12,
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            12,
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            12,
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            12,
+            16,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

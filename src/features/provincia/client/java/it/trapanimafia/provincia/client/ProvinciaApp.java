@@ -124,6 +124,7 @@ final class ProvinciaApp implements PhoneApps.App {
 			}
 		});
 		PhoneApps.register(new ProvinciaApp());
+		PhoneApps.register(new it.trapanimafia.realestate.client.PaginaApp("giornate", Component.translatable("trapani_mafia.phone.app.giornate"), 0xFFD9822B, "Gio", 8, null, 48));
 	}
 
 	public String id() { return "provincia"; }

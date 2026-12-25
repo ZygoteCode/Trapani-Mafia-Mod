@@ -121,7 +121,7 @@ public final class Associazioni implements DialogueOptions.Provider {
 	}
 
 	/** Somebody has been of help to one: the town is glad of it in any case, and who is a member of it gets on. */
-	static void fatto(ServerPlayer p, String comune, Tipo what) {
+	public static void fatto(ServerPlayer p, String comune, Tipo what) {
 		StatoProvincia s = ProvinciaServer.today(p.level().getServer());
 		s.muovi(comune, Problema.SPOPOLAMENTO, 0.5);
 		ProvinciaServer.save(p.level().getServer());

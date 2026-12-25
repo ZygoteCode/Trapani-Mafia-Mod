@@ -24,7 +24,7 @@ WORLD = os.path.join(ROOT, "src", "features", "world", "client")
 OUT = os.path.join(WORLD, "resources", "assets", "trapani_mafia", "textures", "entity", "nave")
 MESH = os.path.join(WORLD, "java", "it", "trapanimafia", "world", "client", "mare", "NaviMesh.java")
 DOC = "The geometry of the ships, as the Blockbench MCP exports it from art/blockbench/navi. Written by tools/gen_navi.py: do not change it by hand."
-SCALES = {"crociera": 4, "traghetto": 4, "aliscafo": 2, "aereo": 4, "caccia": 4, "peschereccio": 2}
+SCALES = {"crociera": 4, "traghetto": 4, "aliscafo": 2, "aereo": 4, "caccia": 4, "peschereccio": 2, "chiatta": 2}
 DOOR = 18  # where along the cruise ship its door is, in its pixels (Nave.CROCIERA.door)
 
 WHITE, SNOW, GREY, DARK, GLASS = (236, 238, 238), (246, 247, 246), (168, 174, 180), (52, 57, 64), (58, 78, 96)
@@ -526,6 +526,52 @@ def peschereccio(livrea=0, f=None):
     return f
 
 
+def chiatta(f=None):
+    """The work barge of the restoration of the Colombaia, eighteen metres (leftover of the ninth phase [14]): a flat pontoon with tyres along its sides, a small wheelhouse behind, a crane before,
+    pallets of tufa, bags, a mixer, two masons who look at the third."""
+    f = f or Figure(3055, 512, 512, 0.03)
+    f.bone("body", (0, 0, 0))
+    f.bone("hull", (0, 0, 0), "body")
+    rust, blue, yellow, tufa, wood = (142, 78, 48), (52, 92, 132), (226, 178, 58), (226, 206, 158), (150, 112, 74)
+
+    def side(face, i, j, w, h):
+        if face in ("up", "down"):
+            return shade((120, 116, 108), (0.8 if i % 9 == 0 or j % 9 == 0 else 1.0) * (0.95 + 0.1 * noise(i // 3, j // 3)))
+        base = blue if j < 5 else (40, 44, 48) if j < 7 else rust
+        return mix(shade(base, 0.92 if i % 16 == 0 else 1.0), rust, 0.5 if noise(i // 3, j // 2, 5) > 0.82 else 0)
+    f.box("hull", "scafo", (-28, -8, -72), (56, 14, 72), side)
+    f.box("hull", "scafo_2", (-28, -8, 0), (56, 14, 72), side)
+    f.box("hull", "prua", (-24, -4, -76), (48, 9, 4), side)
+    for n, z in enumerate((-60, -34, -8, 18, 44)):
+        both(f, "hull", "gomma_%d" % n, (28, -2, z), (2, 8, 8), lambda s, i, j, w, h: None if s in ("right", "left") and ((i in (0, 7) and j in (0, 7)) or (2 < i < 5 and 2 < j < 5)) else (38, 40, 44), like="gomma_0" if n else None)
+    # the wheelhouse, with its lamp and its lifebuoy
+    f.box("hull", "cabina", (-11, 6, 44), (22, 22, 20), lambda s, i, j, w, h: shade(WHITE, 0.95) if s in ("up", "down") else LIT if 4 < j < 11 and 2 < i < w - 3 and i % 7 else (70, 54, 42) if s == "back" and 8 < i < 14 and j > 6 else WHITE if j < 18 else blue)
+    f.box("hull", "tetto", (-13, 28, 41), (26, 2, 25), plain(yellow))
+    f.box("hull", "albero", (-1, 30, 52), (2, 16, 2), plain((176, 180, 184)))
+    f.box("hull", "lampada", (-1.5, 46, 51.5), (3, 3, 3), lambda *_: LAMP)
+    f.box("hull", "salvagente", (11, 12, 50), (1, 7, 7), lambda s, i, j, w, h: None if s not in ("right", "left") or (i in (2, 3, 4) and j in (2, 3, 4)) or (i in (0, 6) and j in (0, 6)) else ORANGE if (i + j) % 6 < 3 else SNOW)
+    # the crane: a turret, the jib up, the rope with its hook
+    f.box("hull", "ralla", (-8, 6, -58), (16, 4, 16), plain((92, 98, 104)))
+    f.box("hull", "torretta", (-7, 10, -57), (14, 14, 14), lambda s, i, j, w, h: GLASS if s == "front" and 2 < j < 8 and 2 < i < 11 else yellow)
+    f.bone("braccio", (0, 22, -50), "hull", (40, 0, 0))
+    f.box("braccio", "braccio_trave", (-2, 20, -106), (4, 4, 56), lambda s, i, j, w, h: shade(yellow, 0.72 if (i + j) % 6 == 0 else 1.0))
+    f.box("hull", "fune", (-0.5, 24, -93.5), (1, 34, 1), plain((60, 62, 66)))
+    f.box("hull", "gancio", (-2, 19, -95), (4, 5, 4), plain((200, 60, 44)))
+    # what it carries: tufa on its pallets, bags of lime, boards
+    for n, (x, z, high) in enumerate(((-22, -34, 12), (2, -36, 9), (-20, -10, 9), (4, -12, 12), (-22, 14, 6))):
+        f.box("hull", "pallet_%d" % n, (x, 6, z), (18, 2, 18), lambda s, i, j, w, h: shade(wood, 0.72 if i % 4 == 0 else 1.0), like="pallet_0" if n else None)
+        f.box("hull", "tufo_%d" % n, (x + 1, 8, z + 1), (16, high, 16), lambda s, i, j, w, h: shade(tufa, 0.76 if j % 4 == 3 or (i + (j // 4 % 2) * 4) % 8 == 7 else 0.96 + 0.08 * noise(i // 2, j // 2, 7)))
+    for n in range(3):
+        f.box("hull", "sacco_%d" % n, (4 + 1.5 * (n % 2), 6 + 3 * n, 12), (14, 3, 9), lambda s, i, j, w, h: shade((214, 206, 188), 0.86 if j == 2 else 1.0), like="sacco_0" if n else None)
+    f.box("hull", "betoniera", (6, 9, 25), (10, 10, 10), lambda s, i, j, w, h: None if (i in (0, w - 1) and j in (0, h - 1)) else (60, 62, 66) if s == "front" and 2 < i < 7 and 2 < j < 7 else (224, 130, 52))
+    f.box("hull", "betoniera_piede", (8, 6, 27), (6, 3, 6), plain((60, 64, 70)))
+    for n, (x, z, shirt) in enumerate(((-6, 20, "#D97B2E"), (-14, 34, "#D97B2E"), (20, -48, "#3E6FA0"))):
+        person(f, "hull", "muratore_%d" % n, x, 6, z, shirt, hair=(236, 196, 60))
+    f.box("hull", "asta", (-13, 30, 64), (1, 12, 1), plain(wood))
+    f.box("hull", "bandiera", (-13, 35, 65), (0, 7, 10), lambda s, i, j, w, h: None if s not in ("right", "left") else (hexc("#2E8B57"), SNOW, hexc("#C8302C"))[min(2, (i if s == "right" else w - 1 - i) * 3 // w)])
+    return f
+
+
 # ---------------------------------------------------------------- what flies
 
 def aereo():
@@ -612,7 +658,7 @@ def scia():
     return f
 
 
-MADE = {"crociera": crociera, "traghetto": traghetto, "aliscafo": aliscafo, "scia": scia, "aereo": aereo, "caccia": caccia, "peschereccio": peschereccio}
+MADE = {"crociera": crociera, "traghetto": traghetto, "aliscafo": aliscafo, "scia": scia, "aereo": aereo, "caccia": caccia, "peschereccio": peschereccio, "chiatta": chiatta}
 
 
 def lit(image):

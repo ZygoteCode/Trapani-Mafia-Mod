@@ -191,6 +191,18 @@ public final class CityTerrain {
 		return at.getBlock() instanceof SlabBlock && at.getValue(SlabBlock.TYPE) == SlabType.BOTTOM ? y + 0.5 : StradaBlock.slope(at) ? y + StradaBlock.high(at) : StradaBlock.low(level.getBlockState(pos.below())) ? y - 0.125 : y;
 	}
 
+	/**
+	 * The block the bottom of the sea is made of at a column of water: the depth of the real sea (EMODnet, through the terrain), at least two metres; twelve beyond the terrain; before a beach
+	 * one wades in. The generator builds it with this.
+	 */
+	public static int fondale(CityData data, int x, int z, int minY) {
+		TerrainModel t = TerrainModel.get();
+		double h = t == null ? Double.NaN : t.heightAt(x + 0.5, z + 0.5);
+		int sea = TrapaniGrid.SEA_SURFACE_Y, bed = Double.isNaN(h) ? TrapaniGrid.SEA_BED_Y : Math.max(minY + 2, Math.min(sea - 2, sea + (int) Math.round(h)));
+		int wade = data == null ? 0 : Beaches.depth(data, x, z);
+		return wade > 0 ? Math.max(bed, sea - wade) : bed;
+	}
+
 	/** Where the feet of someone standing at column (x, z) are: one block above the ground. */
 	public static int standY(int x, int z) {
 		return groundY(x, z) + 1;

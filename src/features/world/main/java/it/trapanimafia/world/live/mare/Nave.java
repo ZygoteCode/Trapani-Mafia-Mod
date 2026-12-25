@@ -9,7 +9,9 @@ public enum Nave {
 	/** The ferry for the islands: the cars behind, the people in front. */
 	TRAGHETTO("traghetto", 92, 16, 4.5, 4, 0.45, 0.2, 0),
 	/** The hydrofoil for the islands, that runs out of the water on its wings. */
-	ALISCAFO("aliscafo", 31, 6.2, 1, 2, 0.95, 0.26, 0);
+	ALISCAFO("aliscafo", 31, 6.2, 1, 2, 0.95, 0.26, 0),
+	/** The work barge of the restoration of the Colombaia: slow, flat, loaded with tufa. */
+	CHIATTA("chiatta", 18, 7, 1, 2, 0.16, 0.13, 0);
 
 	/** The name of its model and of its textures. */
 	public final String id;

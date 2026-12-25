@@ -421,6 +421,7 @@ public final class CivicFeature implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		it.trapanimafia.world.live.mare.Navigazione.CANTIERE = it.trapanimafia.civic.edilizia.CantiereEdile::chiatta;
 		Rifiuti.register();
 		Cumuli.register();
 		OperatoreEcologico.register();

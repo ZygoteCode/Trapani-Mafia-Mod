@@ -1,0 +1,62 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/giornate/arco_partenza.bbmodel)",
+  "textures": {
+    "1": "trapani_mafia:block/arredi/giornate",
+    "particle": "trapani_mafia:block/arredi/giornate_segni"
+  },
+  "elements": [
+    {
+      "name": "gamba_1_0",
+      "from": [
+        9.0,
+        0.0,
+        5.0
+      ],
+      "to": [
+        16.0,
+        18.0,
+        12.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

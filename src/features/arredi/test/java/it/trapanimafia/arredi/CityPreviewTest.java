@@ -276,6 +276,13 @@ class CityPreviewTest {
 					up += raised ? 1 : 0;
 					System.out.println("  " + t[0] + " " + x + "," + it.trapanimafia.world.CityTerrain.standY(x, z) + "," + z + " " + raised);
 				}
+			} else if (v[0].equals("giornata")) { // one of the days of the province: giornata/<id>
+				var day2 = it.trapanimafia.provincia.giornate.Momento.di(v[1]);
+				for (var s : it.trapanimafia.provincia.giornate.Giornate.allestimento(day2)) {
+					if (s.x() >= x0 && s.x() < x1 && s.z() >= z0 && s.z() < z1) {
+						System.out.println("  cosa " + s.id() + " " + s.x() + "," + s.z() + ": " + town.raise(s));
+					}
+				}
 			} else if (v[0].equals("officina")) { // the garage of a town that has none on the map: officina/<comune>
 				var shed = it.trapanimafia.provincia.Officine.di(v[1]);
 				if (shed != null && shed.x() >= x0 && shed.x() < x1 && shed.z() >= z0 && shed.z() < z1) {

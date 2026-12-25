@@ -52,6 +52,13 @@ public final class Pieces {
 		return this;
 	}
 
+	/** What lies on the bottom, with the water round it. */
+	public Pieces sommersi() {
+		blocks.replaceAll((at, s) -> s.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED)
+				? s.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED, true) : s);
+		return this;
+	}
+
 	/** A block of the game. */
 	public Pieces add(BlockState state, int x, int y, int z) {
 		blocks.put(new BlockPos(x, y, z), state);

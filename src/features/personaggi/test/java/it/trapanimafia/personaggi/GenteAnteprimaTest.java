@@ -204,6 +204,32 @@ class GenteAnteprimaTest {
 		String groups = System.getenv("TRAPANI_GRUPPO");
 		for (String one : groups == null || groups.isBlank() ? new String[0] : groups.split(";")) {
 			String[] v = one.split(",");
+			if (v[0].equals("giornata")) { // those of one of the days of the province, each at their place: giornata,<id>
+				var m = it.trapanimafia.provincia.giornate.Momento.di(v[1]);
+				var p = m.posto();
+				if (p.x() < x0 || p.x() >= x1 || p.z() < z0 || p.z() >= z1) {
+					continue;
+				}
+				java.util.Set<java.util.UUID> taken = new java.util.HashSet<>();
+				for (var g : m.gente()) {
+					int low = g.chi().equals("bimbo") ? 6 : g.chi().equals("anziano") ? 66 : 20, high = g.chi().equals("bimbo") ? 13 : g.chi().equals("anziano") ? 92 : 64;
+					Resident r = all.stream().flatMap(q -> q.census().residents().stream()).filter(q -> q.identity().age() >= low && q.identity().age() <= high && !taken.contains(q.id())
+							&& (!g.chi().equals("donna") || q.identity().female()) && (!g.chi().equals("uomo") || !q.identity().female())).min(java.util.Comparator.comparingLong(q -> Math.floorMod(q.id().getLeastSignificantBits() ^ m.id().hashCode(), 1_000_003L))).orElse(null);
+					if (r == null) {
+						continue;
+					}
+					taken.add(r.id());
+					Resident.Identity who = r.identity();
+					Map<String, Object> o = person(r, "WORK", new int[] {0, 0}, Aspetto.of(Vestire.look(r, g.abito() != null ? g.abito() : Vestire.per(r.profession(), Activity.PASSEGGIATA, who.female(), who.age(), who.index()), day)), g.testa(), g.mano(), g.altra(), g.gesto());
+					boolean walks = m.fare().tipo().equals("cammina");
+					double[] at = walks ? new double[] {p.linea().get(1)[0] + g.u(), p.linea().get(1)[1] + g.v()} : p.punto(g.u(), g.v()), to = walks ? p.linea().get(2) : p.punto(g.gu(), g.gv());
+					o.put("x", at[0]);
+					o.put("z", at[1]);
+					o.put("fisso", Math.toDegrees(Math.atan2(at[0] - to[0], to[1] - at[1])));
+					out.add(o);
+				}
+				continue;
+			}
 			double gx = Double.parseDouble(v[0]), gz = Double.parseDouble(v[1]), yaw = Double.parseDouble(v[2]), side = Math.toRadians(yaw);
 			if (gx < x0 || gx >= x1 || gz < z0 || gz >= z1) {
 				continue;

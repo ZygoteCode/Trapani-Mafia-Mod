@@ -103,6 +103,27 @@ public final class Navigazione {
 		return out;
 	}
 
+	/** Whether the barge of the restoration of the Colombaia works on a day: told by who knows of the building sites. */
+	public static volatile java.util.function.LongPredicate CANTIERE = day -> false;
+	/** Along the breakwater of the islet, on the side of the harbour. */
+	public static final Ormeggio COLOMBAIA = new Ormeggio("colombaia", -1476.5, 702.4, -18.4f, 0.949, -0.316);
+	private static final double[][] CHIATTA_WAY = {{-430, 640}, {-620, 602}, {-820, 622}, {-1000, 690}, {-1250, 690}};
+	/** Out in the morning and again after lunch: {arrives, leaves}. */
+	private static final double[][] CHIATTA = {{8.2, 12.2}, {14, 16.8}};
+	private static final Rotta CHIATTA_IN = new Rotta(join(CHIATTA_WAY, new double[][] {Viaggio.off(COLOMBAIA)}), Nave.CHIATTA, true, COLOMBAIA.yaw()),
+			CHIATTA_OUT = new Rotta(join(new double[][] {Viaggio.off(COLOMBAIA)}, back(CHIATTA_WAY)), Nave.CHIATTA, false, COLOMBAIA.yaw());
+
+	/** The barge that takes stone to the Colombaia, on the days its restoration is at work (leftover of the ninth phase [14]). */
+	public static List<Viaggio> chiatta(long day) {
+		List<Viaggio> out = new ArrayList<>();
+		if (CANTIERE.test(day)) {
+			for (double[] h : CHIATTA) {
+				out.add(new Viaggio(Nave.CHIATTA, COLOMBAIA, CHIATTA_IN, CHIATTA_OUT, clock(day, h[0]), clock(day, h[1])));
+			}
+		}
+		return out;
+	}
+
 	/** Every voyage that is going on at a moment: those of the day, those that come for the next one, those that left the day before. */
 	public static List<Viaggio> voyages(double clock) {
 		long day = (long) Math.floor((clock + 6000) / 24000);
@@ -113,6 +134,11 @@ public final class Navigazione {
 				out.add(cruise);
 			}
 			for (Viaggio v : hydrofoils(d)) {
+				if (clock >= v.from() && clock <= v.to()) {
+					out.add(v);
+				}
+			}
+			for (Viaggio v : chiatta(d)) {
 				if (clock >= v.from() && clock <= v.to()) {
 					out.add(v);
 				}

@@ -771,11 +771,7 @@ public final class CityChunkBuilder {
 	 * of water; the old level of 12 m beyond the terrain.
 	 */
 	private int seaBed(int x, int z) {
-		it.trapanimafia.world.TerrainModel t = it.trapanimafia.world.TerrainModel.get();
-		double h = t == null ? Double.NaN : t.heightAt(x + 0.5, z + 0.5);
-		int bed = Double.isNaN(h) ? BED : Math.max(minY + 2, Math.min(SEA - 2, SEA + (int) Math.round(h)));
-		int wade = data == null ? 0 : it.trapanimafia.world.Beaches.depth(data, x, z);
-		return wade > 0 ? Math.max(bed, SEA - wade) : bed; // one wades in from a beach
+		return it.trapanimafia.world.CityTerrain.fondale(data, x, z, minY);
 	}
 
 	/** Whether there is land in a column of which no dataset says anything: the hills of the next province, by their height alone. */

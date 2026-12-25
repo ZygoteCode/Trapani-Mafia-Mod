@@ -630,4 +630,54 @@ public final class NaviMesh {
 		hull.addOrReplaceChild("left_prua_2", CubeListBuilder.create().texOffs(274, 203).mirror().addBox(-1f, -26f, -19f, 1f, 26f, 19f).mirror(false), PartPose.offsetAndRotation(10f, -2f, -84f, 0f, 0.5586f, 0f));
 		return LayerDefinition.create(mesh, 512, 512);
 	}
+
+	public static LayerDefinition chiatta() {
+		MeshDefinition mesh = new MeshDefinition();
+		PartDefinition root = mesh.getRoot();
+		PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create(), PartPose.offset(0f, 24f, 0f));
+		PartDefinition hull = body.addOrReplaceChild("hull", CubeListBuilder.create().texOffs(0, 0).addBox(-28f, -6f, -72f, 56f, 14f, 72f)
+				.texOffs(256, 0).addBox(-28f, -6f, 0f, 56f, 14f, 72f)
+				.texOffs(0, 86).addBox(-24f, -5f, -76f, 48f, 9f, 4f)
+				.texOffs(0, 99).addBox(-30f, -6f, -60f, 2f, 8f, 8f)
+				.texOffs(0, 99).mirror().addBox(28f, -6f, -60f, 2f, 8f, 8f).mirror(false)
+				.texOffs(0, 99).addBox(-30f, -6f, -34f, 2f, 8f, 8f)
+				.texOffs(0, 99).mirror().addBox(28f, -6f, -34f, 2f, 8f, 8f).mirror(false)
+				.texOffs(0, 99).addBox(-30f, -6f, -8f, 2f, 8f, 8f)
+				.texOffs(0, 99).mirror().addBox(28f, -6f, -8f, 2f, 8f, 8f).mirror(false)
+				.texOffs(0, 99).addBox(-30f, -6f, 18f, 2f, 8f, 8f)
+				.texOffs(0, 99).mirror().addBox(28f, -6f, 18f, 2f, 8f, 8f).mirror(false)
+				.texOffs(0, 99).addBox(-30f, -6f, 44f, 2f, 8f, 8f)
+				.texOffs(0, 99).mirror().addBox(28f, -6f, 44f, 2f, 8f, 8f).mirror(false)
+				.texOffs(0, 115).addBox(-11f, -28f, 44f, 22f, 22f, 20f)
+				.texOffs(0, 157).addBox(-13f, -30f, 41f, 26f, 2f, 25f)
+				.texOffs(102, 157).addBox(-1f, -46f, 52f, 2f, 16f, 2f)
+				.texOffs(0, 184).addBox(-1.5f, -49f, 51.5f, 3f, 3f, 3f)
+				.texOffs(20, 99).addBox(-12f, -19f, 50f, 1f, 7f, 7f)
+				.texOffs(110, 157).addBox(-8f, -10f, -58f, 16f, 4f, 16f)
+				.texOffs(84, 115).addBox(-7f, -24f, -57f, 14f, 14f, 14f)
+				.texOffs(140, 115).addBox(-0.5f, -58f, -93.5f, 1f, 34f, 1f)
+				.texOffs(104, 86).addBox(-2f, -24f, -95f, 4f, 5f, 4f)
+				.texOffs(174, 157).addBox(4f, -8f, -34f, 18f, 2f, 18f)
+				.texOffs(144, 115).addBox(5f, -20f, -33f, 16f, 12f, 16f)
+				.texOffs(174, 157).addBox(-20f, -8f, -36f, 18f, 2f, 18f)
+				.texOffs(246, 157).addBox(-19f, -17f, -35f, 16f, 9f, 16f)
+				.texOffs(174, 157).addBox(2f, -8f, -10f, 18f, 2f, 18f)
+				.texOffs(310, 157).addBox(3f, -17f, -9f, 16f, 9f, 16f)
+				.texOffs(174, 157).addBox(-22f, -8f, -12f, 18f, 2f, 18f)
+				.texOffs(208, 115).addBox(-21f, -20f, -11f, 16f, 12f, 16f)
+				.texOffs(174, 157).addBox(4f, -8f, 14f, 18f, 2f, 18f)
+				.texOffs(374, 157).addBox(5f, -14f, 15f, 16f, 6f, 16f)
+				.texOffs(120, 86).addBox(-18f, -9f, 12f, 14f, 3f, 9f)
+				.texOffs(120, 86).addBox(-19.5f, -12f, 12f, 14f, 3f, 9f)
+				.texOffs(120, 86).addBox(-18f, -15f, 12f, 14f, 3f, 9f)
+				.texOffs(438, 157).addBox(-16f, -19f, 25f, 10f, 10f, 10f)
+				.texOffs(166, 86).addBox(-14f, -9f, 27f, 6f, 3f, 6f)
+				.texOffs(0, 250).addBox(5f, -13f, 19.5f, 2f, 7f, 1f)
+				.texOffs(6, 250).addBox(13f, -13f, 33.5f, 2f, 7f, 1f)
+				.texOffs(12, 250).addBox(-21f, -13f, -48.5f, 2f, 7f, 1f)
+				.texOffs(190, 86).addBox(12f, -42f, 64f, 1f, 12f, 1f)
+				.texOffs(0, 258).addBox(13f, -42f, 65f, 0f, 7f, 10f), PartPose.offset(0f, 0f, 0f));
+		hull.addOrReplaceChild("braccio", CubeListBuilder.create().texOffs(0, 190).addBox(-2f, -2f, -56f, 4f, 4f, 56f), PartPose.offsetAndRotation(0f, -22f, -50f, -0.6981f, 0f, 0f));
+		return LayerDefinition.create(mesh, 512, 512);
+	}
 }

@@ -122,6 +122,12 @@ public final class Volontari {
 		}
 	}
 
+	/** Who is at a place now. */
+	public static List<UUID> chi(String key) {
+		Turno t = TURNI.get(key);
+		return t == null ? List.of() : List.copyOf(t.chi());
+	}
+
 	static boolean inTurno(UUID who) {
 		return TURNI.values().stream().anyMatch(t -> t.chi().contains(who));
 	}
