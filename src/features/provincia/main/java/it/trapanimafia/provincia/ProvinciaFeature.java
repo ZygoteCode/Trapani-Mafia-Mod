@@ -18,6 +18,8 @@ public final class ProvinciaFeature implements ModInitializer {
 		AcquaInPaese.register();
 		GiroAutobotte.register();
 		CaseVuote.register();
+		OpereInStrada.register();
+		AulaConsiliare.register();
 		it.trapanimafia.residents.sim.Paesani.riservate = CaseAntiche::riservate;
 		CantieriEuro.register();
 		Listino.register();
@@ -27,6 +29,7 @@ public final class ProvinciaFeature implements ModInitializer {
 		ScuolaInStrada.register();
 		Commissioni.register();
 		Isole.register();
+		PescaEgadi.register();
 		Navetta.register();
 		AlMare.register();
 		Opifici.register();
@@ -39,6 +42,7 @@ public final class ProvinciaFeature implements ModInitializer {
 		Raccolta.register();
 		BancoMercato.register();
 		Marmo.register();
+		it.trapanimafia.provincia.cava.Cava.register();
 		RitornoInPorto.register();
 		Partita.register();
 		Sagre.register();

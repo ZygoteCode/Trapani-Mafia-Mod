@@ -86,6 +86,7 @@ public final class ProvinciaServer {
 			Scuolabus.clear();
 			Navetta.clear();
 			AlMare.clear();
+			PescaEgadi.clear();
 			AcquaInPaese.aggiorna(server, null);
 		});
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
@@ -101,6 +102,8 @@ public final class ProvinciaServer {
 		});
 		// what the others ask of the province: how late the coaches are, whether the railway is open, whether the ferry sails
 		Pendolari.ritardo = comune -> LATE.getOrDefault(comune, 0);
+		it.trapanimafia.world.live.CalendarSync.milo = day -> seen != null && seen.milo.stato == Milo.Stato.APERTA && day >= seen.milo.apertura;
+		it.trapanimafia.world.live.treno.TreniMilo.aperta = it.trapanimafia.world.live.CalendarSync.milo;
 		Linee.suspended = (line, day) -> line.instead() && seen != null && seen.milo.stato == Milo.Stato.APERTA;
 		Provincia.sails = (comune, day) -> !comune.equals("pantelleria") || Mari.oggi(Mari.of("pantelleria"), day) == Mari.Esito.PARTE;
 	}

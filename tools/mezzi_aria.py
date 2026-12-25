@@ -342,3 +342,51 @@ def carrozza(colour, k):
             tornio(m, "body", "molla", (s * 9.4, 4.8, c), (0, 1, 0), [(0, 1.8), (2.6, 1.8)], 8, m.where.setdefault("molla", m.region(4, 6, lambda i, j: shade(STEEL, 0.6 if j % 2 else 1.0))))
         sbarra(m, "body", "carrello", (-9.4, 4.0, c), (9.4, 4.0, c), 6, 2.4, black)
     return m
+
+
+def binario(colour, k):
+    """Three metres of track: five sleepers of oak gone grey, two rails with their foot, their web and their bright head, the plates and the screws. It lies along z, its top 4.8 pixels up."""
+    m = Mesh(2691, 128, 64, 0.03)
+    m.bone("body", (0, 0, 0))
+    wood = m.region(41, 5, lambda i, j: shade((104, 88, 70), 0.8 if (i * 7 + j * 3) % 13 == 0 else 1.1 if (i * 3 + j * 11) % 17 == 0 else 0.95))
+    end = m.swatch((92, 77, 60))
+    foot, web, head, side = m.swatch((108, 74, 52)), m.swatch((86, 60, 44)), m.region(4, 48, lambda i, j: shade((196, 198, 200), 0.9 if i in (0, 3) else 1.1)), m.swatch((122, 86, 62))
+    plate = m.swatch((74, 62, 54))
+    for n in range(5):
+        z = -24 + 4.8 + 9.6 * n
+        four = lambda y: [(20.5, y, z - 2), (-20.5, y, z - 2), (-20.5, y, z + 2), (20.5, y, z + 2)]  # noqa: E731
+        m.flat("body", "traversa", four(2.0), wood, towards=(0, 999, z))
+        for zz, way in ((z - 2, -1), (z + 2, 1)):
+            m.quad("body", "traversa", [(20.5, 2, zz), (-20.5, 2, zz), (-20.5, -1, zz), (20.5, -1, zz)], [end.middle()] * 4, towards=(0, 0, way * 999))
+        for s in (1, -1):
+            m.quad("body", "traversa", [(s * 20.5, 2, z - 2), (s * 20.5, 2, z + 2), (s * 20.5, -1, z + 2), (s * 20.5, -1, z - 2)], [end.middle()] * 4, towards=(s * 999, 0, z))
+            m.quad("body", "piastra", [(s * 11.9 + 2.2, 2.12, z - 1.4), (s * 11.9 - 2.2, 2.12, z - 1.4), (s * 11.9 - 2.2, 2.12, z + 1.4), (s * 11.9 + 2.2, 2.12, z + 1.4)], [plate.middle()] * 4, towards=(s * 11.9, 999, z))
+    for s in (1, -1):
+        x = s * 11.9
+        profile = [(1.1, 2.2, foot), (0.35, 2.7, foot), (0.35, 3.9, web), (0.62, 4.1, side), (0.62, 4.7, side)]
+        for hand in (1, -1):
+            for (xa, ya, _), (xb, yb, c) in zip(profile, profile[1:]):
+                m.quad("body", "rotaia", [(x + hand * xa, ya, -24), (x + hand * xa, ya, 24), (x + hand * xb, yb, 24), (x + hand * xb, yb, -24)], [c.middle()] * 4, towards=(x + hand * 99, ya + 30 * (yb - ya < 0.6), 0))
+        m.flat("body", "rotaia", [(x + 0.62, 4.8, -24), (x - 0.62, 4.8, -24), (x - 0.62, 4.8, 24), (x + 0.62, 4.8, 24)], head, towards=(x, 999, 0))
+    return m
+
+
+def sbarra_ferrovia(colour, k):
+    """The bar of a level crossing: five metres of a pole striped red and white that gets thinner, its counterweight, two small lamps; it lies along x, to the right of its pivot, and hangs from it."""
+    m = Mesh(2692, 128, 32, 0.012)
+    m.bone("body", (0, 0, 0))
+    paint = m.region(80, 4, lambda i, j: shade((206, 40, 34) if i // 8 % 2 == 0 else (240, 240, 236), 1.05 if j < 2 else 0.86))
+    long_ = 76
+    for y, z, way in ((0.9, 0, (0, 99, 0)), (-0.9, 0, (0, -99, 0)), (0, 0.9, (0, 0, 99)), (0, -0.9, (0, 0, -99))):
+        if y:
+            four = [(0, y, -0.9), (0, y, 0.9), (long_, y * 0.6, 0.55), (long_, y * 0.6, -0.55)]
+        else:
+            four = [(0, 0.9, z), (long_, 0.55, z * 0.6), (long_, -0.55, z * 0.6), (0, -0.9, z)]
+        m.quad("body", "sbarra", four, [paint.at(p[0] / long_, 0.25 if y > 0 or not y and p[1] > 0 else 0.9) for p in four], towards=tuple(v + (long_ / 2 if n == 0 else 0) for n, v in enumerate(way)))
+    m.quad("body", "sbarra", [(long_, 0.55, 0.55), (long_, 0.55, -0.55), (long_, -0.55, -0.55), (long_, -0.55, 0.55)], [paint.at(0.99, 0.5)] * 4, towards=(long_ + 99, 0, 0))
+    m.box("body", "contrappeso", (-12, -3, -2), (10, 5, 4), plain((52, 54, 58)))
+    lamp = m.region(3, 3, lambda i, j: (255, 70, 50, 254), 0)
+    for x in (38, 74):
+        for way in (1, -1):
+            m.flat("body", "lumino", [(x + 1.4, 2.6, way * 0.95), (x - 1.4, 2.6, way * 0.95), (x - 1.4, 0.4, way * 0.95), (x + 1.4, 0.4, way * 0.95)], lamp, towards=(x, 1.5, way * 99))
+    return m

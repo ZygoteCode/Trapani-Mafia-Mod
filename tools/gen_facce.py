@@ -58,9 +58,9 @@ def sale(seed):
     return make
 
 
-def masso(seed):
+def masso(seed, dark="#6E604A", light="#D8C9A8"):
     def make():
-        s = Cosa(8320 + seed).mat("pietra", "#6E604A", "#D8C9A8", 0.06)
+        s = Cosa(8320 + seed).mat("pietra", dark, light, 0.06)
         r = random.Random(40 + seed)
         cuts = []
         for _ in range(7):
@@ -1247,7 +1247,7 @@ PASTI = {"pomodoro": (("#B98A3E", "#FFE0A0"), ("#8E1F14", "#F0604A")), "busiate"
 
 # what is drawn: the export of the boxes it goes beside -> how to make it; a list for the pieces that come in several shapes, a dictionary for those that come in several paints
 TUTTI = {
-    "mucchio_sale": [sale(k) for k in range(3)], "masso_frana": [masso(k) for k in range(3)], "rete_pesca": [rete(k) for k in range(3)],
+    "mucchio_sale": [sale(k) for k in range(3)], "masso_frana": [masso(k) for k in range(3)], "masso_marmo": [masso(k, "#9C8F76", "#FFF8E8") for k in (3, 5, 6)], "rete_pesca": [rete(k) for k in range(3)],
     "serbatoio_tetto": serbatoio, "macchina_caffe_leva": caffettiera, "lampara": lampara, "melone_appeso": meloni, "alloro_porta": alloro, "fascine_potatura": fascine, "rovi": rovi,
     "ombrellone_lido": {k: (lambda c=c: lido(c)) for k, c in LIDO.items()}, "ombrellone_lido_chiuso": {k: (lambda c=c: lido_chiuso(c)) for k, c in LIDO.items()},
     "ombrellone_mercato": {k: (lambda c=c: mercato(c)) for k, c in MERCATO.items()},

@@ -55,6 +55,14 @@ class OfficineTest {
 				return false;
 			}
 		}
+		for (int x = r[0]; x <= r[2]; x++) { // nor on a street, not even one without a name
+			for (int z = r[1]; z <= r[3]; z++) {
+				int road = it.trapanimafia.world.StreetLevels.pick(data.data(), data.index(), x, z, true).road();
+				if (road >= 0 && it.trapanimafia.world.StreetLevels.carriageway(data.data().roads().get(road))) {
+					return false;
+				}
+			}
+		}
 		for (int x = r[0]; x <= r[2]; x += 3) {
 			for (int z = r[1]; z <= r[3]; z += 3) {
 				CityLocator.StreetHit near = CityLocator.nearestStreet(data, x, z, 24);

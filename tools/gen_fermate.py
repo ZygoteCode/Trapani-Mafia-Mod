@@ -257,6 +257,9 @@ def coach(name, towns, centre, lines):
     return stop
 
 
+MILO = {"calatafimi_segesta": ("Calatafimi", 29910, 9500), "alcamo": ("Alcamo Diramazione", 35256, 5157)}
+
+
 def main():
     province, go = network()
     centre = {c["istat"]: tuple(c["centro"]) for c in province["comuni"]}
@@ -274,6 +277,9 @@ def main():
     for name, station in TRENI.items():
         s = next(s for s in province["stazioni"] if s[0] == station)
         stops.append({"comune": name, "mezzo": "treno", "nome": "Stazione di " + station, "x": s[1], "z": s[2], "yaw": 0})
+    # by Milo, when the line is open again: the platforms of LineaMilo, on the right of who goes to Alcamo
+    for name, (station, x, z) in MILO.items():
+        stops.append({"comune": name, "mezzo": "treno", "nome": "Stazione di " + station, "x": x, "z": z, "yaw": 0})
     for name, (quay, x, z) in NAVI.items():
         stops.append({"comune": name, "mezzo": "nave", "nome": quay, "x": math.floor(x), "z": math.floor(z), "yaw": 0})
     with open(os.path.join(DATA, "fermate.json"), "w", encoding="utf-8", newline="\n") as f:

@@ -117,13 +117,13 @@ public final class Porti {
 			}
 			List<double[]> quay = quay(data, index, p);
 			List<Poi> ferries = data.pois().stream().filter(q -> q.kind() == PoiKind.FERRY_TERMINAL && Math.hypot(q.blockX() - p.x, q.blockZ() - p.z) < p.raggio + 60).toList();
-			int left = p.pescherecci;
+			int left = own(data, p.x, p.z) ? p.pescherecci : 0; // a port on the edge of two maps has them all on that of its middle
 			for (double[] q : quay) {
 				if (left <= 0) {
 					break;
 				}
 				Ormeggio o = lie(data, q, HALF_LONG, HALF_WIDE, FENDERS, LIVREE);
-				if (o != null && ferries.stream().noneMatch(f -> Math.hypot(f.blockX() - o.x, f.blockZ() - o.z) < FERRY) && free(o, HALF_LONG, HALF_WIDE, trawlers, HALF_LONG, HALF_WIDE)) {
+				if (o != null && own(data, o.x, o.z) && ferries.stream().noneMatch(f -> Math.hypot(f.blockX() - o.x, f.blockZ() - o.z) < FERRY) && free(o, HALF_LONG, HALF_WIDE, trawlers, HALF_LONG, HALF_WIDE)) {
 					trawlers.add(o);
 					left--;
 				}
@@ -259,6 +259,21 @@ public final class Porti {
 		int h = CityHash.at((int) Math.floor(cx), (int) Math.floor(cz), 0x6023);
 		double way = h % 2 == 0 ? 1 : -1;
 		return new Ormeggio(cx, cz, (float) Math.toDegrees(Math.atan2(-tx * way, tz * way)), (h >> 3) % colours);
+	}
+
+	/** Whether all that is around a trawler is built from this dataset, and not from the one beside it, which reaches as far as here too: a boat lies there once, and its deck is whole. */
+	private static boolean own(CityData data, double x, double z) {
+		it.trapanimafia.world.CityRepository.Loaded city = it.trapanimafia.world.CityRepository.get();
+		boolean town = city != null && city.data() == data;
+		int side = it.trapanimafia.world.CityRepository.SIDE, c = Math.floorDiv((data.regionMinX() + data.regionMaxX()) / 2, side), r = Math.floorDiv((data.regionMinZ() + data.regionMaxZ()) / 2, side);
+		for (int k = 0; k < 4; k++) {
+			int bx = (int) Math.floor(x) + (k % 2 == 0 ? -13 : 13), bz = (int) Math.floor(z) + (k < 2 ? -13 : 13);
+			boolean in = city != null && city.data().inRegion(bx, bz);
+			if (town ? !in : in || Math.floorDiv(bx, side) != c || Math.floorDiv(bz, side) != r) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	/** Whether a boat does not touch any of the others. */

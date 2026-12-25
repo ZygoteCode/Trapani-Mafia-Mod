@@ -52,6 +52,7 @@ public final class TrapaniWorld implements ModInitializer {
 		CityServer.register();
 		it.trapanimafia.world.live.TownLife.register();
 		it.trapanimafia.world.live.CalendarSync.register();
+		it.trapanimafia.world.live.mare.Sbarco.register();
 		it.trapanimafia.world.guide.Portami.register();
 		it.trapanimafia.world.live.SetUps.init();
 		it.trapanimafia.world.live.Lavagnette.register();

@@ -16,10 +16,13 @@ public enum Pratica {
 	/** A place of one's own at the market for a cycle: the permit to stand on public ground. */
 	SUOLO(3, true),
 	/** Something that does not work in the town: the technical office looks at what is worst. */
-	SEGNALAZIONE(1, false);
+	SEGNALAZIONE(1, false),
+	/** The permit to fish with a rod in the protected sea of the Egadi, only at Favignana (Egadi, [NC3-120]); how many days it takes and how long it lasts are of the game. */
+	PESCA(3, false);
 
 	/** How many days the permit for the market lasts. */
 	public static final int DURATA_SUOLO = CityCalendar.CYCLE;
+	public static final int DURATA_PESCA = CityCalendar.CYCLE;
 	/** What a duty stamp costs, in cents. */
 	public static final long BOLLO = 1_600;
 	static final int SCUSE = 5;

@@ -203,6 +203,9 @@ public final class CityChunkBuilder {
 					for (int lx = 0; lx < 16; lx++) {
 						column(x0 + lx, z0 + lz, (lz + M) * W + lx + M);
 						foundation(x0 + lx, z0 + lz, (lz + M) * W + lx + M);
+						if (rotaie != null) {
+							opere(x0 + lx, z0 + lz, (lz + M) * W + lx + M);
+						}
 					}
 				}
 				monuments();
@@ -223,6 +226,8 @@ public final class CityChunkBuilder {
 				seenPlants();
 				flowerBeds();
 				villaPalms();
+				coseDiCava();
+				stazioni();
 				geraniums();
 				sbarre();
 				stepSlabs();
@@ -364,6 +369,11 @@ public final class CityChunkBuilder {
 		}
 		villa = VillaMargherita.near(data, gx, gz, x1, z1);
 		campi = Camposanto.near(data, index, gx, gz, x1, z1);
+		cave = Cave.near(data, gx, gz, x1, z1);
+		rotaie = it.trapanimafia.world.live.treno.LineaMilo.vicina(gx, gz, x1, z1) ? new it.trapanimafia.world.live.treno.LineaMilo.Posto[W * W] : null;
+		for (int i = 0; rotaie != null && i < W * W; i++) {
+			rotaie[i] = it.trapanimafia.world.live.treno.LineaMilo.proietta(gx + i % W + 0.5, gz + i / W + 0.5);
+		}
 		// a monument built by hand stands all at the level of the street in front of its main door, courtyards included
 		monuments = Monument.near(data, gx, gz, x1, z1);
 		for (Monument m : monuments) {
@@ -413,6 +423,15 @@ public final class CityChunkBuilder {
 					}
 				}
 				nearBuilding[dz * W + dx] = near;
+			}
+		}
+		for (int i = 0; rotaie != null && i < W * W; i++) {
+			if (ferrovia(i)) {
+				carEdge[i] = 0;
+				stream[i] = Float.MAX_VALUE;
+				if (barrier[i] >= 0 && data.barriers().get(barrier[i]).kind() != BarrierKind.CITY_WALL) {
+					barrier[i] = -1;
+				}
 			}
 		}
 		for (int i = 0; i < W * W && promenade.near(gx, gz, x1, z1); i++) {
@@ -935,6 +954,12 @@ public final class CityChunkBuilder {
 			}
 		}
 		if (rd == null && !campi.isEmpty() && camposanto(x, z, i)) {
+			return;
+		}
+		if (rd == null && !cave.isEmpty() && cava(x, z, i)) {
+			return;
+		}
+		if (rd == null && rotaie != null && massicciata(x, z, i)) {
 			return;
 		}
 		// where the houses stand on the street itself a strip of stone along their walls is the pavement, as in the old town
@@ -1534,7 +1559,7 @@ public final class CityChunkBuilder {
 
 	private void roadDetails(int x, int z, int i, Road rd) {
 		if (rd.kind() == RoadKind.RAIL) {
-			if (roadDist[i] <= 0.75f) {
+			if (roadDist[i] <= 0.75f && !it.trapanimafia.world.live.treno.Ferrovia.binario(x + 0.5, z + 0.5)) {
 				set(x, GROUND + 1, z, RAIL);
 			}
 			return;
@@ -2014,6 +2039,214 @@ public final class CityChunkBuilder {
 			}
 		}
 		return null;
+	}
+
+	/** Where each column is along the railway by Milo (LineaMilo), when it goes by here. */
+	private it.trapanimafia.world.live.treno.LineaMilo.Posto[] rotaie;
+
+	/** Whether the railway needs a column for itself, on the ground or over it: nothing grows there, no wall crosses it. */
+	private boolean ferrovia(int i) {
+		if (rotaie == null || rotaie[i] == null || rotaie[i].d() < -4.5 || rotaie[i].d() > (it.trapanimafia.world.live.treno.LineaMilo.marciapiede(rotaie[i]) != null ? 7.5 : 4.5)) {
+			return false;
+		}
+		var what = it.trapanimafia.world.live.treno.LineaMilo.sezione(rotaie[i].s());
+		return what == it.trapanimafia.world.live.treno.LineaMilo.Sezione.TERRA || what == it.trapanimafia.world.live.treno.LineaMilo.Sezione.VIADOTTO;
+	}
+
+	/** A column of the bed of the railway by Milo, or of the platform of one of its stations: the rails themselves are drawn by the screen (BinariRenderer). */
+	private boolean massicciata(int x, int z, int i) {
+		var p = rotaie[i];
+		if (p == null || it.trapanimafia.world.live.treno.LineaMilo.sezione(p.s()) != it.trapanimafia.world.live.treno.LineaMilo.Sezione.TERRA) {
+			return false;
+		}
+		if (it.trapanimafia.world.live.treno.LineaMilo.marciapiede(p) != null) {
+			boolean edge = p.d() < it.trapanimafia.world.live.treno.LineaMilo.BANCHINA_DA + 1.1;
+			set(x, GROUND, z, edge ? it.trapanimafia.world.Materiali.PIETRA_DA_TAGLIO.defaultBlockState() : it.trapanimafia.world.Materiali.LASTRE_GRIGIE.defaultBlockState());
+			fill(x, z, GROUND - Math.max(2, drop(i)), GROUND - 1, it.trapanimafia.world.Materiali.PIETRA_DA_TAGLIO.defaultBlockState());
+			return true;
+		}
+		if (p.lontano() > it.trapanimafia.world.live.treno.LineaMilo.LETTO) {
+			return false;
+		}
+		BlockState ballast = it.trapanimafia.world.Materiali.PIETRISCO.defaultBlockState();
+		set(x, GROUND, z, ballast);
+		if (drop(i) > 0) {
+			fill(x, z, GROUND - drop(i), GROUND - 1, COARSE);
+		}
+		int quarters = p.lontano() <= 2.4 ? it.trapanimafia.world.live.treno.LineaMilo.quarti(p.s()) : 0;
+		if (quarters > 0) {
+			set(x, GROUND + 1, z, it.trapanimafia.world.StradaBlock.at(ballast, quarters - 1));
+		} else if (p.lontano() > 1.7 && CityHash.at(x, z, 0x3170) % 100 < 14) {
+			set(x, GROUND + 1, z, Blocks.SHORT_DRY_GRASS.defaultBlockState()); // ten years without a train
+		}
+		return true;
+	}
+
+	/** What the railway builds where it does not lie on the ground: a viaduct on its piers, the bore of a tunnel with its mouth; and the bridge where a road goes over it or under it. */
+	private void opere(int x, int z, int i) {
+		var p = rotaie[i];
+		if (p == null || p.lontano() > 7.5) {
+			return;
+		}
+		var what = it.trapanimafia.world.live.treno.LineaMilo.sezione(p.s());
+		int bed = it.trapanimafia.world.live.treno.LineaMilo.letto(p.s()), ground = GROUND + lift[i];
+		double d = p.lontano();
+		BlockState stone = it.trapanimafia.world.Materiali.PIETRA_DA_TAGLIO.defaultBlockState(), brick = it.trapanimafia.world.Materiali.TUFO.defaultBlockState(), ballast = it.trapanimafia.world.Materiali.PIETRISCO.defaultBlockState();
+		int quarters = d <= 2.4 ? it.trapanimafia.world.live.treno.LineaMilo.quarti(p.s()) : 0;
+		boolean road_ = road[i] >= 0 && data.roads().get(road[i]).kind() != RoadKind.RAIL;
+		if (what == it.trapanimafia.world.live.treno.LineaMilo.Sezione.GALLERIA) {
+			boolean mouth = it.trapanimafia.world.live.treno.LineaMilo.sezione(p.s() - 1.6) != what || it.trapanimafia.world.live.treno.LineaMilo.sezione(p.s() + 1.6) != what;
+			int crown = bed + (d < 1.6 ? 7 : 6);
+			if (mouth && d > 2.7 && d <= 6.5) { // the wall round the mouth
+				for (int y = bed - 1; y <= Math.min(ground, bed + 10); y++) {
+					setRaw(x, y, z, stone);
+				}
+				if (ground <= bed + 10) {
+					setRaw(x, ground + 1, z, stone);
+				}
+			} else if (d <= 2.7) {
+				setRaw(x, bed - 1, z, STONE);
+				setRaw(x, bed, z, ballast);
+				for (int y = bed + 1; y < crown; y++) {
+					if (y <= maxY) {
+						setRaw(x, y, z, y == bed + 1 && quarters > 0 ? it.trapanimafia.world.StradaBlock.at(ballast, quarters - 1) : AIR);
+					}
+				}
+				setRaw(x, crown, z, stone);
+				if (mouth) {
+					for (int y = crown + 1; y <= Math.min(ground, bed + 10); y++) {
+						setRaw(x, y, z, stone);
+					}
+				}
+			} else if (d <= 3.7) {
+				for (int y = bed - 1; y <= bed + 7; y++) {
+					if (y <= ground) {
+						setRaw(x, y, z, stone);
+					}
+				}
+			}
+			return;
+		}
+		boolean bridge = what == it.trapanimafia.world.live.treno.LineaMilo.Sezione.VIADOTTO || what == it.trapanimafia.world.live.treno.LineaMilo.Sezione.TERRA && road_ && ground <= bed - it.trapanimafia.world.live.treno.LineaMilo.SCAVALCA;
+		if (bridge && d <= 3.4 && bed > ground) {
+			boolean parapet = d > 2.6;
+			setRaw(x, bed - 1, z, brick);
+			setRaw(x, bed, z, parapet ? stone : ballast);
+			if (parapet) {
+				setRaw(x, bed + 1, z, stone);
+			} else {
+				for (int y = bed + 1; y <= bed + 5; y++) {
+					setRaw(x, y, z, y == bed + 1 && quarters > 0 ? it.trapanimafia.world.StradaBlock.at(ballast, quarters - 1) : AIR);
+				}
+			}
+			// piers every sixteen metres, the arches from one to the other
+			double at = Math.abs(p.s() - 16 * Math.round(p.s() / 16));
+			if (!road_) {
+				int arch = at < 1.6 ? ground + 1 : bed - 1 - (int) Math.round(Math.max(0, 6 - 1.15 * (at - 1.6)) * Math.max(0, 1 - (at - 1.6) / 6.4));
+				for (int y = Math.max(ground + 1, arch); y < bed - 1; y++) {
+					setRaw(x, y, z, brick);
+				}
+			}
+		} else if (what == it.trapanimafia.world.live.treno.LineaMilo.Sezione.TERRA && road_ && ground >= bed + it.trapanimafia.world.live.treno.LineaMilo.SCAVALCA && d <= 3.6) {
+			// the road goes over on a bridge of its own: under it the trains have their room
+			if (d <= 2.7) {
+				setRaw(x, bed, z, ballast);
+				for (int y = bed + 1; y <= Math.min(ground - 2, bed + 6); y++) {
+					setRaw(x, y, z, y == bed + 1 && quarters > 0 ? it.trapanimafia.world.StradaBlock.at(ballast, quarters - 1) : AIR);
+				}
+				setRaw(x, ground - 1, z, stone);
+			} else {
+				for (int y = bed - 1; y < ground; y++) {
+					setRaw(x, y, z, stone);
+				}
+			}
+		}
+	}
+
+	/** The things of a station of the railway by Milo: the board with its name, a bench, a lamp, along the wall side of the platform. */
+	private void stazioni() {
+		if (rotaie == null) {
+			return;
+		}
+		for (var q : it.trapanimafia.world.live.treno.LineaMilo.stazioni()) {
+			double[] at = it.trapanimafia.world.live.treno.LineaMilo.at(q.s());
+			if (Math.abs(at[0] - x0) > 80 || Math.abs(at[1] - z0) > 80 || it.trapanimafia.world.live.treno.LineaMilo.sezione(q.s()) != it.trapanimafia.world.live.treno.LineaMilo.Sezione.TERRA) {
+				continue;
+			}
+			Direction rails = Direction.getApproximateNearest(at[3], 0, -at[2]);
+			for (int k = -2; k <= 2; k++) {
+				double[] p = it.trapanimafia.world.live.treno.LineaMilo.at(q.s() + k * 12);
+				int x = (int) Math.floor(p[0] - p[3] * 5.4), z = (int) Math.floor(p[1] + p[2] * 5.4);
+				if (!inChunk(x, z)) {
+					continue;
+				}
+				if (k % 2 == 0 && k != 0) {
+					if (post("palina_fermata", rails.getClockWise(), "", x, z, 3)) {
+						words(x, GROUND + 3, z, List.of(q.nome()), 0, "");
+					}
+				} else if (k == 0) {
+					lamp(x, z);
+				} else {
+					new it.trapanimafia.world.live.Pieces().add("panca_attesa", x, GROUND + liftOf(x, z) + 1, z, rails.get2DDataValue() == 2 ? 0 : rails.get2DDataValue() == 3 ? 1 : rails.get2DDataValue() == 0 ? 2 : 3).blocks()
+							.forEach((c, state) -> {
+								if (inChunk(c.getX(), c.getZ()) && getRaw(c.getX(), c.getY(), c.getZ()).isAir()) {
+									setRaw(c.getX(), c.getY(), c.getZ(), state);
+								}
+							});
+				}
+			}
+		}
+	}
+
+	private List<Cave.Cava> cave = List.of();
+
+	private Cave.Cava cava(int x, int z) {
+		for (Cave.Cava c : cave) {
+			if (c.near(x, z, x, z) && c.shape().containsBlock(x, z)) {
+				return c;
+			}
+		}
+		return null;
+	}
+
+	/** A column of a quarry (Cave): the cut stone as far down as its side is seen, on it the dust, the gravel, what has grown where nobody works any more; false when it is none. */
+	private boolean cava(int x, int z, int i) {
+		Cave.Cava c = cava(x, z);
+		if (c == null || barrier[i] >= 0) {
+			return false;
+		}
+		BlockState stone = c.marmo() ? it.trapanimafia.world.Colture.PERLATO.defaultBlockState() : rock(i);
+		boolean slope = Cave.pendio(c, x, z);
+		int h = CityHash.at(x, z, 0xCA7C) % 100, patch = CityHash.at(Math.floorDiv(x + CityHash.at(z, 3, 0xCA7D) % 3, 5), Math.floorDiv(z + CityHash.at(x, 5, 0xCA7D) % 3, 4), 0xCA7E) % 100;
+		fill(x, z, GROUND - Math.max(4, drop(i) + 1), GROUND - 1, stone);
+		boolean green = slope ? h < (c.viva() ? 22 : 60) : !c.viva() && patch < 55 && h < 80;
+		BlockState dust = c.marmo() ? Blocks.CALCITE.defaultBlockState() : GRAVEL; // what the wire leaves, and the lorries spread
+		set(x, GROUND, z, green ? GRASS : slope ? h < 42 ? GRAVEL : h < 78 ? COARSE : dust : patch < 56 ? stone : patch < 80 ? dust : patch < 94 || h < 30 ? GRAVEL : COARSE);
+		if (green && h % 5 == 0) {
+			set(x, GROUND + 1, z, (h % 2 == 0 ? Blocks.SHORT_DRY_GRASS : Blocks.SHORT_GRASS).defaultBlockState());
+		}
+		int heap = slope ? 0 : Cave.mucchio(c, x, z);
+		for (int y = 1; y <= heap; y++) {
+			set(x, GROUND + y, z, CityHash.at(x, z, 0xCA80 + y) % 10 < 3 ? GRAVEL : stone);
+		}
+		return true;
+	}
+
+	/** What stands on the floors of the quarries, whole, also across the edge of the chunk. */
+	private void coseDiCava() {
+		for (Cave.Cava c : cave) {
+			for (int cz = Math.floorDiv(z0 - 2, Cave.LATO); cz <= Math.floorDiv(z0 + 17, Cave.LATO); cz++) {
+				for (int cx = Math.floorDiv(x0 - 2, Cave.LATO); cx <= Math.floorDiv(x0 + 17, Cave.LATO); cx++) {
+					for (Cave.Cosa o : Cave.cose(c, cx, cz)) {
+						new it.trapanimafia.world.live.Pieces().add(o.pezzo(), o.x(), o.y(), o.z(), o.verso()).blocks().forEach((at, state) -> {
+							if (inChunk(at.getX(), at.getZ())) {
+								setRaw(at.getX(), at.getY(), at.getZ(), state);
+							}
+						});
+					}
+				}
+			}
+		}
 	}
 
 	private static final String[] LOCULI = {"loculo_a", "loculo_b", "loculo_a", "loculo_c", "loculo_b", "loculo_d", "loculo_a"};
@@ -4696,6 +4929,10 @@ public final class CityChunkBuilder {
 			if (data.buildings().get(b).shape().containsBlock(x, z)) {
 				return Integer.MIN_VALUE;
 			}
+		}
+		var rails = rotaie == null ? null : it.trapanimafia.world.live.treno.LineaMilo.proietta(x + 0.5, z + 0.5);
+		if (rails != null && rails.lontano() < 5 && it.trapanimafia.world.live.treno.LineaMilo.sezione(rails.s()) != it.trapanimafia.world.live.treno.LineaMilo.Sezione.GALLERIA) {
+			return Integer.MIN_VALUE;
 		}
 		StreetLevels.Pick pick = StreetLevels.pick(data, index, x, z, true);
 		if (pick.road() >= 0 && StreetLevels.carriageway(data.roads().get(pick.road()))) {

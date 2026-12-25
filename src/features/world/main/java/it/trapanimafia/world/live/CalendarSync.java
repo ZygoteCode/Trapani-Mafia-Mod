@@ -21,17 +21,20 @@ import net.minecraft.server.level.ServerPlayer;
  * an administrator has made today a day of another kind, nor with the real calendar of Holy Week, which is the server's choice.
  */
 public final class CalendarSync {
-	/** @param day the day the rest is about; {@code event} and {@code wind} what it is like; {@code real} whether Holy Week follows the real year; {@code phase} where we are in it */
-	public record Today(long day, int event, int wind, boolean real, int phase) implements CustomPacketPayload {
+	/** @param day the day the rest is about; {@code event} and {@code wind} what it is like; {@code real} whether Holy Week follows the real year; {@code phase} where we are in it; {@code milo} whether the railway by Milo is open */
+	public record Today(long day, int event, int wind, boolean real, int phase, boolean milo) implements CustomPacketPayload {
 		public static final Type<Today> TYPE = new Type<>(TrapaniIds.id("today"));
 		public static final StreamCodec<RegistryFriendlyByteBuf, Today> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_LONG, Today::day, ByteBufCodecs.VAR_INT, Today::event, ByteBufCodecs.VAR_INT, Today::wind,
-				ByteBufCodecs.BOOL, Today::real, ByteBufCodecs.VAR_INT, Today::phase, Today::new);
+				ByteBufCodecs.BOOL, Today::real, ByteBufCodecs.VAR_INT, Today::phase, ByteBufCodecs.BOOL, Today::milo, Today::new);
 
 		@Override
 		public Type<Today> type() {
 			return TYPE;
 		}
 	}
+
+	/** Whether the railway by Milo is open: the province that lives says so, here on the server. */
+	public static volatile java.util.function.LongPredicate milo = day -> false;
 
 	private static Today last;
 
@@ -63,11 +66,12 @@ public final class CalendarSync {
 
 	private static Today now(MinecraftServer server) {
 		long day = CityCalendar.day(server.overworld().getOverworldClockTime());
-		return new Today(day, DailyEvents.of(day).ordinal(), CityWeather.of(day).ordinal(), HolyWeek.real(), HolyWeek.now().ordinal());
+		return new Today(day, DailyEvents.of(day).ordinal(), CityWeather.of(day).ordinal(), HolyWeek.real(), HolyWeek.now().ordinal(), milo.test(day));
 	}
 
 	/** On a client of a server that is not its own: the day is as the server says. */
 	public static void follow(Today t) {
+		it.trapanimafia.world.live.treno.TreniMilo.aperta = day -> t.milo();
 		HolyWeek.follow(t.real, HolyWeek.Phase.values()[Math.floorMod(t.phase, HolyWeek.Phase.values().length)]);
 		DailyEvents.Event event = DailyEvents.Event.values()[Math.floorMod(t.event, DailyEvents.Event.values().length)];
 		if (DailyEvents.of(t.day) != event) {

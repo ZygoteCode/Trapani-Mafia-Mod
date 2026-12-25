@@ -165,6 +165,7 @@ public final class Insegne {
 			bells(w, -1, 0, 0, false);
 		}
 		corners(w);
+		maiolica(w);
 	}
 
 	/** The first of some columns where a piece can hang at one of some heights. */
@@ -426,8 +427,29 @@ public final class Insegne {
 				at = new int[] {c, 4}; // on the very corner, where the wall ends
 			}
 			if (at != null) {
-				hang(w, Kind.STREET, at[0], at[1], "targa_via", "", SignWords.street(name, 10.2, 4.2, WIDE), 0, "");
+				boolean tiles = kasbah(f.x(c), f.z(c));
+				hang(w, Kind.STREET, at[0], at[1], tiles ? "targa_maiolica" : "targa_via", "", SignWords.street(name, tiles ? 8.6 : 10.2, tiles ? 4.0 : 4.2, WIDE), 0, "");
 			}
+		}
+	}
+
+	private static final String[] MAIOLICHE = {"pesce", "barca", "palma", "sole", "melograno"};
+
+	/** The alleys between the harbour canal of Mazara and Porta Palermo, the old Arab quarter: their names, and pictures too, are on painted tiles. About where it is, not its true border. */
+	private static boolean kasbah(int x, int z) {
+		return x >= 5090 && x <= 5392 && z >= 40_360 && z <= 40_740;
+	}
+
+	/** A picture of painted tiles on a wall of the old quarter of Mazara, one front in five, like a painting nobody has taken in. */
+	private void maiolica(Wall w) {
+		int n = w.front.length();
+		if (n < 4 || !kasbah(w.front.x(0), w.front.z(0)) || pick(0x3A10 + w.front.side.ordinal(), 5) != 0) {
+			return;
+		}
+		int first = 1 + pick(0x3A11, n - 2);
+		int[] at = place(w, new int[] {first, (first + 2) % n, (first + 4) % n}, 3, 2);
+		if (at != null) {
+			hang(w, Kind.PLAQUE, at[0], at[1], "quadro_maiolica_" + MAIOLICHE[pick(0x3A12 + w.front.side.ordinal(), MAIOLICHE.length)], "", null, 0, "");
 		}
 	}
 

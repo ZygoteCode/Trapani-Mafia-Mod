@@ -23,7 +23,8 @@ public final class Treni {
 	private static final double FIRST = 6, LAST = 21.6;
 
 	/** A train at a moment: the middle of it, which way it looks along the line (+1 towards Marsala), how fast; and its run. */
-	public record Treno(long run, boolean out, double middle, double speed, float fade) {
+	public record Treno(long run, boolean out, double middle, double speed, float fade) implements Convoglio {
+		@Override
 		/** The middle of a car, 0 the front one, {x, y, z, yaw, pitch}: on the rails, beside them at Paceco for who comes back. */
 		public double[] car(int k) {
 			double sign = out ? 1 : -1, s = middle + sign * (CAR / 2 - k * CAR);

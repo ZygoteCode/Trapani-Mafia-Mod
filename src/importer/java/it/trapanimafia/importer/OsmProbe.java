@@ -100,7 +100,9 @@ public final class OsmProbe {
 				if (points) {
 					StringBuilder all = new StringBuilder("   ");
 					for (long ref : way.refs) {
-						all.append(' ').append(where(c, ref));
+						int at = c.slot(ref);
+						double[] q = at < 0 ? null : TrapaniGrid.toBlock(c.lat[at] / 1e7, c.lon[at] / 1e7);
+						all.append(q == null ? " missing" : String.format(Locale.ROOT, " (%.1f,%.1f)", q[0], q[1]));
 					}
 					System.out.println(all);
 				}

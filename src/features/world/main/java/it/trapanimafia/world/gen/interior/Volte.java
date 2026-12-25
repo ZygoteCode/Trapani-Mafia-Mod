@@ -26,7 +26,7 @@ final class Volte {
 	private static boolean vaulted(Plot p, Space s) {
 		return switch (s.use) {
 			case HALL -> true;
-			case LIVING, DINING, LIVING_KITCHEN, BEDROOM, STUDY, MEETING, WAITING, OFFICE, CORRIDOR -> s.storey > 0 || p.epoch == Epoch.BAROQUE;
+			case LIVING, DINING, LIVING_KITCHEN, BEDROOM, STUDY, MEETING, COUNCIL, WAITING, OFFICE, CORRIDOR -> s.storey > 0 || p.epoch == Epoch.BAROQUE;
 			case SHOP -> p.pick(333, 2) == 0;
 			default -> false;
 		};

@@ -65,6 +65,38 @@ public final class Ferrovia {
 		return new double[] {a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, (b[0] - a[0]) / Math.max(leg, 1e-6), (b[1] - a[1]) / Math.max(leg, 1e-6)};
 	}
 
+	/** How far along the line a place beside it is; not a number when it is farther than so much. */
+	public static double lungo(double x, double z, double far) {
+		double best = far, at = Double.NaN;
+		for (int k = 1; k < POINTS.length; k++) {
+			double[] a = POINTS[k - 1], b = POINTS[k];
+			if (x < Math.min(a[0], b[0]) - far || x > Math.max(a[0], b[0]) + far || z < Math.min(a[1], b[1]) - far || z > Math.max(a[1], b[1]) + far) {
+				continue;
+			}
+			double dx = b[0] - a[0], dz = b[1] - a[1], t = Math.clamp(((x - a[0]) * dx + (z - a[1]) * dz) / Math.max(1e-6, dx * dx + dz * dz), 0, 1), d = Math.hypot(x - a[0] - dx * t, z - a[1] - dz * t);
+			if (d < best) {
+				best = d;
+				at = ALONG[k - 1] + (ALONG[k] - ALONG[k - 1]) * t;
+			}
+		}
+		return at;
+	}
+
+	/** Whether a place is on this track, whose rails are drawn by the screen (BinariRenderer) and not laid as blocks. */
+	public static boolean binario(double x, double z) {
+		for (int k = 1; k < POINTS.length; k++) {
+			double[] a = POINTS[k - 1], b = POINTS[k];
+			if (x < Math.min(a[0], b[0]) - 2 || x > Math.max(a[0], b[0]) + 2 || z < Math.min(a[1], b[1]) - 2 || z > Math.max(a[1], b[1]) + 2) {
+				continue;
+			}
+			double dx = b[0] - a[0], dz = b[1] - a[1], t = Math.clamp(((x - a[0]) * dx + (z - a[1]) * dz) / Math.max(1e-6, dx * dx + dz * dz), 0, 1);
+			if (Math.hypot(x - a[0] - dx * t, z - a[1] - dz * t) < 1.6) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	/** The top of the rails so far along the line: the street level the generator gave them, without its steps. */
 	public static double railY(double s) {
 		double[] r = rails;
@@ -84,7 +116,7 @@ public final class Ferrovia {
 		double[] raw = new double[n], out = new double[n];
 		for (int k = 0; k < n; k++) {
 			double[] p = at(k * 2);
-			raw[k] = CityTerrain.streetY((int) Math.floor(p[0]), (int) Math.floor(p[1])) + 1.0625;
+			raw[k] = CityTerrain.streetY((int) Math.floor(p[0]), (int) Math.floor(p[1])) + TreniMilo.ROTAIA;
 		}
 		for (int k = 0; k < n; k++) {
 			double sum = 0;

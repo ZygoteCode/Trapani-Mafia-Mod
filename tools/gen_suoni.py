@@ -1170,6 +1170,29 @@ def braccio_idraulico_1():
     return soft(motor + whine + oil + valve, 0.08, 0.12)
 
 
+@sound("provincia")
+def filo_diamantato_1():
+    """A wire set with diamonds that saws rock (phase 20 [PV-23]): the motor low, the whine that goes up and down with the load, the hiss of the beads, the water that runs down."""
+    t = time(5.0)
+    load = 0.75 + 0.12 * np.sin(2 * np.pi * 0.6 * t) + 0.08 * np.sin(2 * np.pi * 1.7 * t + 1)
+    turn = 2 * np.pi * np.cumsum(74 + 5 * load) / RATE
+    motor = np.sin(turn) * 0.34 + np.sin(2 * turn) * 0.24 + np.sin(4.02 * turn) * 0.12
+    whine = sum(g * np.sin(2 * np.pi * np.cumsum(880 * r * (0.94 + 0.08 * load) + 6 * np.sin(2 * np.pi * 7 * t)) / RATE) for r, g in ((1, 0.12), (1.51, 0.07), (2.03, 0.05)))
+    hiss = band(noise(len(t), 951), 2200, 8200) * (0.16 + 0.12 * np.maximum(0, np.sin(2 * np.pi * 23 * t))) * load
+    water = band(noise(len(t), 952), 500, 1700) * 0.10
+    return soft(motor + whine + hiss + water, 0.35, 0.35)
+
+
+@sound("provincia")
+def spruzzo_parete_1():
+    """A short jet of a hose on a wall of stone: the hiss, the blow on the rock, the drops that run down."""
+    t = time(0.9)
+    jet = band(noise(len(t), 955), 1500, 7500) * np.interp(t, [0, 0.05, 0.3, 0.42, 0.9], [0, 1, 0.9, 0.12, 0])
+    blow = band(noise(len(t), 956), 240, 1200) * np.interp(t, [0, 0.08, 0.34, 0.5, 0.9], [0, 0.8, 0.7, 0.2, 0])
+    drops = band(noise(len(t), 957), 2600, 9000) * (np.sin(2 * np.pi * 31 * t * (1 + 0.4 * t)) > 0.86) * np.interp(t, [0, 0.3, 0.5, 0.9], [0, 0.2, 0.7, 0])
+    return soft(jet * 0.6 + blow * 0.7 + drops, 0.02, 0.12)
+
+
 def shear(seed, base):
     """The shears on the sheet of a car: the pump on the ground that strains, the steel that groans, and lets go."""
     t = time(2.4)

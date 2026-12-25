@@ -144,13 +144,7 @@ public final class NaviRenderer {
 		int light = LightCoordsUtil.pack(0, 15);
 		if (s.speed() > 0.09 && far < 1600) {
 			float wide = (float) (n.beam * (1.5 + 0.8 * Math.min(1, s.speed() * 2))), long_ = (float) (n.length * 0.55 + 40 + s.speed() * 190);
-			pose.pushPose();
-			pose.translate(0, 0.05, -n.length * (run > 0.5 ? 0.2 : 0.47));
-			pose.scale(wide / 3, 1, long_ / 5);
-			pose.scale(-1, -1, 1);
-			pose.translate(0, -1.5, 0);
-			nodes.submitModel(wake, Unit.INSTANCE, pose, RenderTypes.entityCutout(FOAM), light, OverlayTexture.NO_OVERLAY, 0);
-			pose.popPose();
+			scia(pose, nodes, light, wide, long_, n.length * (run > 0.5 ? 0.2 : 0.47));
 		}
 		pose.translate(0, (Mth.sin(t * 0.041f) * rest) + run * 1.7, 0);
 		pose.rotateDegrees(Axis.ZP, roll);
@@ -162,6 +156,18 @@ public final class NaviRenderer {
 		if (lamps) {
 			hull.luci(Unit.INSTANCE, pose, nodes, (float) seen);
 		}
+		pose.popPose();
+	}
+
+	/** The foam a hull leaves behind, so wide and so long, from so far behind its middle: the pose looks where the ship goes. */
+	static void scia(PoseStack pose, SubmitNodeCollector nodes, int light, float wide, float long_, double astern) {
+		bake(Minecraft.getInstance());
+		pose.pushPose();
+		pose.translate(0, 0.05, -astern);
+		pose.scale(wide / 3, 1, long_ / 5);
+		pose.scale(-1, -1, 1);
+		pose.translate(0, -1.5, 0);
+		nodes.submitModel(wake, Unit.INSTANCE, pose, RenderTypes.entityCutout(FOAM), light, OverlayTexture.NO_OVERLAY, 0);
 		pose.popPose();
 	}
 
@@ -195,21 +201,22 @@ public final class NaviRenderer {
 	}
 
 	/** A siren as loud as it is near, from where the ship is. */
-	private static void siren(Minecraft mc, LocalPlayer p, Viaggio.Stato s) {
+	static void siren(Minecraft mc, LocalPlayer p, Viaggio.Stato s) {
 		if (s == null) {
 			return;
 		}
 		Vec3 to = new Vec3(s.x() - p.getX(), 8, s.z() - p.getZ());
-		double far = to.length();
-		if (far < HEARD) {
+		boolean boat = s.ship() == Nave.PESCHERECCIO;
+		double far = to.length(), heard = boat ? HEARD * 0.35 : HEARD;
+		if (far < heard) {
 			Vec3 from = p.position().add(to.scale(Math.min(1, 40 / far)));
-			float loud = (float) Math.pow(1 - far / HEARD, 1.5);
-			mc.level.playLocalSound(from.x, from.y, from.z, SIREN, SoundSource.AMBIENT, Math.max(0.05f, loud) * 1.2f, s.ship() == Nave.CROCIERA ? 0.8f : s.ship() == Nave.TRAGHETTO ? 1f : 1.5f, false);
+			float loud = (float) Math.pow(1 - far / heard, 1.5) * (boat ? 0.6f : 1);
+			mc.level.playLocalSound(from.x, from.y, from.z, SIREN, SoundSource.AMBIENT, Math.max(0.05f, loud) * 1.2f, s.ship() == Nave.CROCIERA ? 0.8f : s.ship() == Nave.TRAGHETTO ? 1f : boat ? 1.85f : 1.5f, false);
 		}
 	}
 
 	/** The side of a ship is hard: who swims or rows against it stays outside. */
-	private static void keepOut(Entity who, Viaggio.Stato s) {
+	static void keepOut(Entity who, Viaggio.Stato s) {
 		Nave n = s.ship();
 		double dx = who.getX() - s.x(), dz = who.getZ() - s.z(), room = who.getBbWidth() / 2 + 0.05;
 		if (Math.abs(dx) > n.length || Math.abs(dz) > n.length || who.getY() > WATER + n.beam || who.getY() < WATER - n.draft - 2) {

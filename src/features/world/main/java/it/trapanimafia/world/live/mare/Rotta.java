@@ -66,8 +66,8 @@ public final class Rotta {
 
 	/** How fast it goes so far from its berth: a hydrofoil, short and quick, runs as soon as it is out of the basin. */
 	static double pace(Nave ship, double left) {
-		boolean small = ship == Nave.ALISCAFO;
-		double open = small ? 520 : OPEN, near = small ? 240 : NEAR, last = small ? 45 : LAST;
+		boolean small = ship == Nave.ALISCAFO, boat = ship == Nave.PESCHERECCIO;
+		double open = small ? 520 : OPEN, near = small ? 240 : NEAR, last = small ? 45 : boat ? 36 : LAST;
 		double f = Math.clamp((left - near) / (open - near), 0, 1), far = ship.harbour + (ship.cruise - ship.harbour) * f * f * (3 - 2 * f);
 		return left < last ? Math.max(0.03, ship.harbour * Math.sqrt(left / last)) : far;
 	}

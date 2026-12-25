@@ -249,7 +249,7 @@ Chi guida sta in piedi: `VehicleEntity.standing` lo dice e due mixin del client 
 Prova: `MonopattinoNoleggioTest`. Anteprima: `tools/preview_monopattini.py`. Limiti: la posa nel gioco non è stata ancora vista; targa e assicurazione non si simulano; cifre del gioco.
 
 ## I mezzi a facce libere (v0.11.0, fase 15)
-Trentuno mezzi: `utilitaria`, `motorino`, `bici`, `monopattino`, `motocarro`, `fuoristrada`, `trattore`, `autopompa`, `autoscala`, `autobottepompa`, `autogru`, `carro_soccorso`, `mezzo_aeroportuale`, `furgone_vvf`, `fuoristrada_vvf`, `autocarro`, `cisterna`, `autobus`, `minibus`, `corriera` (tipi di `VehicleType`); `autobotte`, `carro_attrezzi`, `cestello`, `compattatore`, `spazzatrice` (`vehicles`); `camion_porto`, `furgone_traslochi`, `furgone_corriere` (`events`); `escavatore`, `rullo` (`civic`).
+Trentadue mezzi, con il `pianale` del marmo (25 dicembre 2026: carico di un blocco o vuoto, due colori): `utilitaria`, `motorino`, `bici`, `monopattino`, `motocarro`, `fuoristrada`, `trattore`, `autopompa`, `autoscala`, `autobottepompa`, `autogru`, `carro_soccorso`, `mezzo_aeroportuale`, `furgone_vvf`, `fuoristrada_vvf`, `autocarro`, `cisterna`, `autobus`, `minibus`, `corriera` (tipi di `VehicleType`); `autobotte`, `carro_attrezzi`, `cestello`, `compattatore`, `spazzatrice` (`vehicles`); `camion_porto`, `furgone_traslochi`, `furgone_corriere` (`events`); `escavatore`, `rullo` (`civic`).
 
 Più dodici tra barche, treno e aerei: `crociera`, `traghetto`, `aliscafo`, `peschereccio`, `carrozza`, `aereo`, `caccia` (`world`); `gozzo_regata` (`events`); `gozzo` (`arredi`); `elicottero`, `anfibio`, `gommone` (`provincia`).
 

@@ -120,6 +120,7 @@ class DemografiaTest {
 		long day = s.giorno;
 		Rinascita.prende(h, "somebody", "Somebody", day);
 		assertFalse(Rinascita.scaduta(h, day + Rinascita.PROGETTO_ENTRO));
+		assertTrue(Rinascita.mancaAtto(h) == !h.nuovi(), "a player signs before the notary first");
 		assertTrue(Rinascita.scaduta(h, day + Rinascita.PROGETTO_ENTRO + 1), "no project within the year");
 		int people = Demografia.di(s, "salemi").abitanti;
 		for (Rinascita.Fase f = Rinascita.Fase.PROGETTO; f != Rinascita.Fase.FINITA; f = h.fase) {

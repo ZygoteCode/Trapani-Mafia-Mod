@@ -13,5 +13,9 @@ public final class ProvinciaClient implements ClientModInitializer {
 		net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(it.trapanimafia.provincia.pompieri.GommoneEntity.TIPO), boat);
 		net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(it.trapanimafia.provincia.pompieri.SalaOperativa.Comincia.TYPE,
 				(q, context) -> context.client().gui.setScreen(new SalaScreen(q.seme())));
+		net.minecraft.client.renderer.entity.EntityRendererProvider<it.trapanimafia.provincia.cava.MacchinaCavaEntity> quarry = it.trapanimafia.provincia.client.cava.MacchinaCavaRenderer::new;
+		net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(it.trapanimafia.provincia.cava.MacchinaCavaEntity.TIPO), quarry);
+		net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(it.trapanimafia.provincia.cava.Cava.Leggi.TYPE,
+				(q, context) -> context.client().gui.setScreen(new it.trapanimafia.provincia.client.cava.PareteScreen(q.seme())));
 	}
 }

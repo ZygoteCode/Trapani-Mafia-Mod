@@ -20,6 +20,17 @@
 - **Mimma**: ha tenuto due libri per dodici anni, e ora ha una tortiera che pesa troppo. Una storia da decidere.
 - **Agenda, gruppi e foto dei pizzini** sul telefono. I pizzini, però, andavano stracciati: se ti arrestano, il giudice li legge.
 
+### La provincia, gli ultimi pezzi (fase 20)
+- **La cava di Custonaci**: gradoni alti sei metri, il filo diamantato che taglia, la pala che sposta. Leggi la parete, scegli i tagli, e porta il blocco alla segheria o al porto.
+- **I pescherecci salpano**: quando la flotta esce, le barche lasciano la banchina una per una, con la scia. E quando tornano, tornano al loro posto.
+- **Il treno via Milo**: cinquantatré chilometri di binario sul tracciato vero, viadotti ad archi, gallerie, sei stazioni. Finché è chiusa ci cresce l'erba; quando riapre, si sale.
+- **I passaggi a livello** abbassano le sbarre, e le auto aspettano.
+- **Le opere del sindaco si vedono**: ponteggi, muratori, il cantiere fermo con le erbacce, il nastro tagliato. E i sacchi davanti alle porte, quando il decoro scende.
+- **L'aula consiliare**: in quattordici municipi ci si siede tra il pubblico e si sente che cosa votano.
+- **Alle Egadi si pesca con il permesso**: zone vere, cartello sul molo, tre chili al giorno. In zona A la canna resta chiusa.
+- **Le case a un euro hanno l'atto**: dal notaio, con un euro sul tavolo che per un momento guardano tutti.
+- **Le maioliche di Mazara**: nel quartiere arabo le vie hanno la targa di ceramica, e qualche muro un pesce, una barca, una palma.
+
 ### Le giornate della provincia
 - **Novantuno cose da vedere e da fare nei paesi veri**: gli altari di pane di Salemi, l'aglio rosso raccolto di sera, la duminiara di Marettimo, i capperi prima dell'alba, il cannolo di Dattilo da tenere con due mani, il polpo cuoco del carnevale di Valderice.
 - **Posti da visitare**: il museo della Colombaia a restauro finito, Mozia (ci si va in barca), il Cretto, Poggioreale vecchia, la via del sale, Favignana in bici, e una nave romana sul fondo del mare di Marausa.

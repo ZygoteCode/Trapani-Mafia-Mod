@@ -421,7 +421,7 @@ def machines():
 
 
 def level_crossing():
-    """The gate of the railway, raised; the cross of Sant'Andrea and the lamp of who must stop."""
+    """The gate of the railway: the case its bar turns on, the cross of Sant'Andrea and the lamp of who must stop. The bar is drawn by the screen, that lowers it (SbarreRenderer)."""
     t = "livello"
     p = Piece("passaggio_livello", t, S, ao=False)
     p.box("piede", (4, 0, 5.4), (9.2, 1, 10.6), CONCRETE, SIDES + " up")
@@ -430,9 +430,6 @@ def level_crossing():
         p.box("croce_%d" % k, (-2.4, 32.4, 6.6 - 0.2 * k), (15.6, 35.8, 6.8 - 0.2 * k), R(t, 0, 0, 32, 8), "north south", turn=("z", angle, (6.6, 34.1, 6.8)))
     p.box("lampada", (2.6, 21, 6.4), (10.6, 29, 7.2), BLACK, "north south east west up down", {"north": R(t, 8, 24, 24, 40)})
     p.box("cassa", (11, 0, 5.2), (15.6, 13, 10.8), YELLOW, SIDES + " up")
-    p.box("contrappeso", (12, 9, 3.4), (14.6, 12.6, 5.2), DARK, ALL)
-    for k in range(4):
-        p.box("sbarra_%d" % k, (12.8, 13 + 15 * k, 4), (13.8, 28 + 15 * k, 5), R(t, 0, 8, 8, 56), SIDES + (" up" if k == 3 else ""))
     p.write()
 
 

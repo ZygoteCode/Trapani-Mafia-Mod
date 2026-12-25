@@ -109,12 +109,8 @@ public final class CaseVuote implements LotLife.Vuoti {
 
 	// ------------------------------------------------------------------ what hangs on them
 
-	private static List<SetUps.SetUp> intorno(long day, int x0, int z0, int side) {
-		StatoProvincia s = ProvinciaServer.seen;
-		CityRepository.Loaded data = CityRepository.ready(x0 + side / 2, z0 + side / 2);
-		if (data == null || s == null) {
-			return null;
-		}
+	/** The fronts of the houses of a square, looked for aside: null until they are known. */
+	static List<Fronte> fronti(CityRepository.Loaded data, int x0, int z0, int side) {
 		long key = (long) x0 << 32 | z0 & 0xFFFFFFFFL;
 		List<Fronte> fronts = FRONTI.get(key);
 		if (fronts == null) {
@@ -130,6 +126,19 @@ public final class CaseVuote implements LotLife.Vuoti {
 					ASKED.remove(key);
 				});
 			}
+			return null;
+		}
+		return fronts;
+	}
+
+	private static List<SetUps.SetUp> intorno(long day, int x0, int z0, int side) {
+		StatoProvincia s = ProvinciaServer.seen;
+		CityRepository.Loaded data = CityRepository.ready(x0 + side / 2, z0 + side / 2);
+		if (data == null || s == null) {
+			return null;
+		}
+		List<Fronte> fronts = fronti(data, x0, z0, side);
+		if (fronts == null) {
 			return null;
 		}
 		// the houses for one euro have boards of their own: first one has to know which they are

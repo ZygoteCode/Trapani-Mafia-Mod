@@ -726,6 +726,22 @@ def marciapiede_rosso():
     save(img, "marciapiede_rosso")
 
 
+def pietrisco():
+    """The ballast of a railway: broken grey stones as large as a fist, some of them brown with the rust of the rails, black between one and the other."""
+    rng = random.Random(1987)
+    img = Image.new("RGBA", (16, 16))
+    seeds = [(rng.uniform(0, 16), rng.uniform(0, 16), rng.uniform(0.82, 1.16), rng.random() < 0.3) for _ in range(34)]
+    for y in range(16):
+        for x in range(16):
+            near = sorted((min((x + 0.5 - sx + 16 * a) ** 2 + (y + 0.5 - sy + 16 * b) ** 2 for a in (-1, 0, 1) for b in (-1, 0, 1)), k) for k, (sx, sy, _, _) in enumerate(seeds))
+            (d1, k), (d2, _) = near[0], near[1]
+            _, sy, f, rusty = seeds[k]
+            edge = d2 ** 0.5 - d1 ** 0.5
+            light = f * (0.62 if edge < 0.42 else 1.1 if y + 0.5 < sy else 0.94) * (1 + rng.uniform(-0.03, 0.03))
+            img.putpixel((x, y), shade(hexc("#8A7762" if rusty else "#8C8983"), light))
+    save(img, "pietrisco")
+
+
 def autobloccanti():
     """Interlocking pavers, twenty centimetres by ten, laid in a herringbone, grey turned to sand by the sun."""
     rng = random.Random(1984)
@@ -1034,6 +1050,7 @@ if __name__ == "__main__":
     fondo_vasca("fango_salina", "#939B90", "#7C8878", 0.0, 1977)
     fondo_vasca("fango_rosa", "#D09C90", "#B97C79", 0.1, 1978)
     marciapiede_rosso()
+    pietrisco()
     autobloccanti()
     lastre_banchina()
     battuto()

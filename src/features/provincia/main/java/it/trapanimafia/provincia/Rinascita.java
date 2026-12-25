@@ -55,6 +55,8 @@ public final class Rinascita {
 		/** Whether the neighbours have been to dinner, and of which stage who has it has been told last. */
 		public boolean cena;
 		public int detto;
+		/** Whether the deed has been signed before the notary: until then the house is only promised, and no work can be ordered ([CI-45]). */
+		public boolean atto;
 
 		public boolean nuovi() {
 			return chi.equals(NUOVI);
@@ -89,6 +91,8 @@ public final class Rinascita {
 	static final int[] CHI = {2, 4, 1, 2, 2, 3, 1, 5, 2, 3};
 	/** What it costs to take one, in cents, and the deposit, that comes back at the end. */
 	public static final int PREZZO = 100, CAUZIONE = 50_000;
+	/** What the notary and the taxes on the deed cost, in cents: whoever buys pays them, as in the real calls; the figure is the game's. */
+	public static final int ATTO = 30_000;
 	/** Within how many days the project, and within how many the end of the works. */
 	public static final int PROGETTO_ENTRO = CityCalendar.CYCLE, LAVORI_ENTRO = 3 * CityCalendar.CYCLE;
 	/** How many heaps of rubble there are at most in a house. */
@@ -195,7 +199,13 @@ public final class Rinascita {
 		h.carriole = 0;
 		h.colore = -1;
 		h.cena = false;
+		h.atto = false;
 		h.detto = Fase.PROGETTO.ordinal();
+	}
+
+	/** Whether the deed is still to be signed: only then nothing can be ordered; who comes from elsewhere sees to it alone. */
+	public static boolean mancaAtto(Casa h) {
+		return h.fase == Fase.PROGETTO && !h.atto && h.fino == null && !h.nuovi();
 	}
 
 	private static void libera(Casa h, long day) {

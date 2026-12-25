@@ -7,6 +7,7 @@ import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.client.funivia.FuniviaRenderer;
+import it.trapanimafia.world.live.treno.Convoglio;
 import it.trapanimafia.world.live.treno.Treni;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
@@ -75,7 +76,7 @@ public final class TreniRenderer {
 		SubmitNodeCollector nodes = context.submitNodeCollector();
 		double hour = CityCalendar.hour((long) clock);
 		boolean lamps = hour < 6.8 || hour > 18.2 || level.isRaining();
-		for (Treni.Treno t : Treni.at(clock)) {
+		for (Convoglio t : convogli(clock)) {
 			for (int k = 0; k < 2; k++) {
 				double[] c = t.car(k);
 				double dx = c[0] - camera.pos.x, dy = c[1] - camera.pos.y, dz = c[2] - camera.pos.z;
@@ -99,6 +100,13 @@ public final class TreniRenderer {
 		}
 	}
 
+	/** Those of the line of Marsala and those of the line by Milo. */
+	private static java.util.List<Convoglio> convogli(double clock) {
+		java.util.List<Convoglio> all = new java.util.ArrayList<>(Treni.at(clock));
+		all.addAll(it.trapanimafia.world.live.treno.TreniMilo.at(clock));
+		return all;
+	}
+
 	private static void listen(Minecraft mc) {
 		LocalPlayer me = mc.player;
 		ClientLevel level = mc.level;
@@ -108,7 +116,7 @@ public final class TreniRenderer {
 			return;
 		}
 		Map<Long, double[]> now = new HashMap<>();
-		for (Treni.Treno t : Treni.at(clock)) {
+		for (Convoglio t : convogli(clock)) {
 			double[] c = t.car(0);
 			double far = Math.hypot(c[0] - me.getX(), c[2] - me.getZ());
 			if (far > 400) {

@@ -68,6 +68,32 @@ class RotteTest {
 		assertTrue(Rotte.mete(List.of(new Rotte.Luogo("favignana", Mezzo.NAVE)), DAY).containsAll(List.of("levanzo", "marettimo", "trapani")));
 	}
 
+	/** By Milo (phase 20 [PV-8]): no train while the line is shut, three a day when it is open; one gets off on the platform. */
+	@Test
+	void theTrainsByMilo() {
+		Rotte.Luogo station = new Rotte.Luogo(Rotte.TRAPANI, Mezzo.TRENO), alcamo = new Rotte.Luogo("alcamo", Mezzo.TRENO);
+		assertTrue(Rotte.corse(station, "alcamo", DAY).isEmpty(), "shut");
+		it.trapanimafia.world.live.treno.TreniMilo.aperta = day -> true;
+		try {
+			assertEquals(3, Rotte.corse(station, "alcamo", DAY).size());
+			assertEquals(52, Rotte.corse(station, "alcamo", DAY).getFirst().minuti());
+			assertEquals(15, Rotte.corse(alcamo, "calatafimi_segesta", DAY).getFirst().minuti());
+			assertEquals(3, Rotte.corse(alcamo, Rotte.TRAPANI, DAY).size());
+			assertTrue(Rotte.corse(alcamo, "marsala", DAY).isEmpty(), "one changes at Trapani");
+		} finally {
+			it.trapanimafia.world.live.treno.TreniMilo.aperta = day -> false;
+		}
+		for (Fermate.Fermata f : Fermate.all()) {
+			if (f.mezzo() == Mezzo.TRENO) {
+				CityRepository.Loaded city = CityRepository.at(f.x(), f.z());
+				assertTrue(CityTerrain.land(city, f.x(), f.z()), f.nome());
+				if (f.comune().equals("calatafimi_segesta") || f.comune().equals("alcamo")) {
+					assertFalse(CityTerrain.built(city.data(), city.index(), f.x(), f.z()), f.nome());
+				}
+			}
+		}
+	}
+
 	@Test
 	void theStopsStandOnTheStreets() {
 		for (Fermate.Fermata f : Fermate.all()) {

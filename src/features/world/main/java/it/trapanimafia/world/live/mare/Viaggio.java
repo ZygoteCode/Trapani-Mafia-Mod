@@ -48,16 +48,16 @@ public final class Viaggio {
 
 	/** When it is first seen, far off, and when it is last. */
 	public double from() {
-		return arrives - SLIDE - (in == null ? 0 : in.duration());
+		return arrives - ship.slide() - (in == null ? 0 : in.duration());
 	}
 
 	public double to() {
-		return leaves + SLIDE + (out == null ? 0 : out.duration());
+		return leaves + ship.slide() + (out == null ? 0 : out.duration());
 	}
 
 	/** When one hears its siren: once when it is about to come alongside, three times when it leaves. */
 	public double[] sirens() {
-		return new double[] {arrives - SLIDE - 200, leaves - 400, leaves - 60, leaves, leaves + 60};
+		return new double[] {arrives - ship.slide() - 200, leaves - 400, leaves - 60, leaves, leaves + 60};
 	}
 
 	/** Where it is at a moment, or null. */
@@ -66,21 +66,26 @@ public final class Viaggio {
 			return null;
 		}
 		float fade = (float) Math.clamp(Math.min(clock - from(), to() - clock) / FADE, 0, 1);
-		if (clock < arrives - SLIDE) {
+		double slide = ship.slide();
+		if (clock < arrives - slide) {
 			Rotta.Punto p = in.at(clock - from());
 			return new Stato(ship, p.x(), p.z(), p.yaw(), p.speed(), Fase.ARRIVA, fade);
 		}
-		if (clock > leaves + SLIDE) {
-			Rotta.Punto p = out.at(clock - leaves - SLIDE);
+		if (clock > leaves + slide) {
+			Rotta.Punto p = out.at(clock - leaves - slide);
 			return new Stato(ship, p.x(), p.z(), p.yaw(), p.speed(), Fase.PARTE, fade);
 		}
 		boolean coming = clock < arrives, going = clock > leaves;
-		double f = coming ? (arrives - clock) / SLIDE : going ? (clock - leaves) / SLIDE : 0, off = OFF * f * f * (3 - 2 * f);
+		double f = coming ? (arrives - clock) / slide : going ? (clock - leaves) / slide : 0, off = ship.off() * f * f * (3 - 2 * f);
 		return new Stato(ship, berth.x + berth.nx * off, berth.z + berth.nz * off, berth.yaw, 0, coming ? Fase.ACCOSTA : going ? Fase.SI_STACCA : Fase.FERMA);
 	}
 
 	/** The place off the quay where the way in ends and the way out begins. */
 	static double[] off(Ormeggio b) {
-		return new double[] {b.x + b.nx * OFF, b.z + b.nz * OFF};
+		return off(b, OFF);
+	}
+
+	static double[] off(Ormeggio b, double off) {
+		return new double[] {b.x + b.nx * off, b.z + b.nz * off};
 	}
 }

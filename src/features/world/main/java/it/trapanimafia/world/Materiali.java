@@ -84,7 +84,7 @@ public final class Materiali {
 	public static Block PILONE_ZINCATO;
 	public static Block TRONCO_GRIGIO, TRONCO_SOTTILE, ASFALTO_TOMBINO, ASFALTO_CADITOIA, ASFALTO_RATTOPPO, ASFALTO_BUCA, PAVIMENTO_TATTILE;
 	/** The ground of the road works that take half a street (phase 19 [UL-19]): the hole, the milled asphalt, the fresh one. */
-	public static Block SCAVO, ASFALTO_FRESATO, ASFALTO_FRESCO;
+	public static Block SCAVO, PIETRISCO, ASFALTO_FRESATO, ASFALTO_FRESCO;
 	/** The paint of the streets (ST-06), a layer on the asphalt: lines white and blue, the stripes of the crossings. */
 	public static RigaBlock RIGA_BIANCA, RIGA_BLU, RIGA_GIALLA, STRISCIA_BIANCA, STRISCIA_BIANCA_ROSSA;
 	/** The cycle lane of the avenue, a metre and a half of red between two white lines, and the bicycle painted on it (phase 19 [UL-46]). */
@@ -138,6 +138,8 @@ public final class Materiali {
 		ASFALTO_BUCA = block("asfalto_buca", 1.4f, StradaBlock::new);
 		// the road works that take half a street (phase 19 [UL-19])
 		SCAVO = block("scavo", 0.8f, BlockSoundSets.GRAVEL, StradaBlock::new);
+		// the ballast of a railway, that goes up a quarter of a block at a time
+		PIETRISCO = block("pietrisco", 0.9f, BlockSoundSets.GRAVEL, StradaBlock::new);
 		ASFALTO_FRESATO = block("asfalto_fresato", 1.2f, StradaBlock::new);
 		ASFALTO_FRESCO = block("asfalto_fresco", 1.4f, StradaBlock::new);
 		// the kerb ramps of the crossings (phase 19 [UL-39]): low on the kerb, as the carriageway; whole on the pavement behind

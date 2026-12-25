@@ -11,6 +11,8 @@ public enum Use {
 	SHOP, BACKROOM, CELLAR, GARAGE, WORKS,
 	/** Where one works and is served. */
 	OFFICE, WAITING, MEETING, ARCHIVE, CLASSROOM, GUEST,
+	/** Where the council of a town sits: the bench of who presides, the seats of the councillors, the benches of the public. */
+	COUNCIL,
 	/** Shut in on every side: nobody gets there. */
 	SEALED;
 

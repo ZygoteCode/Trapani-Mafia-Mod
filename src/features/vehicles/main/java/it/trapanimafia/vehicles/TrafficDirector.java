@@ -367,6 +367,9 @@ public final class TrafficDirector {
 				continue; // the road works
 			}
 			VehicleType kind = bus ? VehicleType.AUTOBUS : tractor ? VehicleType.TRATTORE : pickKind(rng, r.kind(), country, !data.city());
+			if (!bus && !tractor && country && Marmisti.passa(rng, kind, x, z, city.getOverworldClockTime())) {
+				kind = VehicleType.PIANALE;
+			}
 			VehicleEntity e = VehiclesFeature.type(kind).create(city, EntitySpawnReason.EVENT);
 			if (e == null) {
 				return;
@@ -382,6 +385,9 @@ public final class TrafficDirector {
 			}
 			double nx = l.x(v + dir) / 10.0, nz = l.z(v + dir) / 10.0;
 			float yaw = yaw(nx - x, nz - z);
+			if (kind == VehicleType.PIANALE) {
+				e.setColor(Marmisti.livrea(rng, x, z, nx - x, nz - z));
+			}
 			Vec3 lane = lane(loaded.data(), ri, nx - x, nz - z);
 			e.snapTo(x + lane.x, it.trapanimafia.world.CityTerrain.surfaceY(e.level(), x + lane.x, z + lane.z), z + lane.z, yaw, 0f);
 			e.setYBodyRot(yaw);
@@ -521,7 +527,7 @@ public final class TrafficDirector {
 			case MOTORINO -> 0.32f;
 			case MOTOCARRO -> 0.24f;
 			case AUTOBUS, MINIBUS, CORRIERA -> 0.26f;
-			case CAMION, CISTERNA, AUTOPOMPA, AUTOSCALA, AUTOBOTTEPOMPA, AUTOGRU, CARRO_SOCCORSO, MEZZO_AEROPORTUALE -> 0.24f;
+			case CAMION, CISTERNA, PIANALE, AUTOPOMPA, AUTOSCALA, AUTOBOTTEPOMPA, AUTOGRU, CARRO_SOCCORSO, MEZZO_AEROPORTUALE -> 0.24f;
 			case BICI, MONOPATTINO -> 0.2f;
 			case TRATTORE -> 0.19f;
 			case FUORISTRADA, FUORISTRADA_VVF, FURGONE_VVF -> 0.34f;
@@ -537,7 +543,7 @@ public final class TrafficDirector {
 				case TERTIARY -> 0.5f;
 				default -> 0.36f;
 			};
-			cruise = Math.max(cruise, Math.min(road, kind == VehicleType.UTILITARIA ? 1.05f : kind == VehicleType.CAMION || kind == VehicleType.CISTERNA ? 0.72f : kind == VehicleType.MOTORINO ? 0.44f : 0.32f));
+			cruise = Math.max(cruise, Math.min(road, kind == VehicleType.UTILITARIA ? 1.05f : kind == VehicleType.CAMION || kind == VehicleType.CISTERNA || kind == VehicleType.PIANALE ? 0.72f : kind == VehicleType.MOTORINO ? 0.44f : 0.32f));
 		}
 		if (!open && (r.kind() == RoadKind.RESIDENTIAL || r.kind() == RoadKind.LIVING_STREET || r.kind() == RoadKind.UNCLASSIFIED)) {
 			cruise *= streets;

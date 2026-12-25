@@ -395,7 +395,7 @@ public final class GrandeEvento implements DialogueOptions.Provider {
 		}
 	}
 
-	static void meta(ServerPlayer p, int x, int z, String label) {
+	public static void meta(ServerPlayer p, int x, int z, String label) {
 		if (ServerPlayNetworking.canSend(p, Autisti.Meta.TYPE)) {
 			ServerPlayNetworking.send(p, new Autisti.Meta(x, z, label, 0xFFE07A24));
 		}

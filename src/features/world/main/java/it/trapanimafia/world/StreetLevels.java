@@ -149,6 +149,13 @@ public final class StreetLevels {
 	 * ({@link Lungomare}), its road's axis, its carriageway's, or the terrain.
 	 */
 	public static int level(CityData data, Pick pick, int x, int z, boolean land) {
+		int level = alone(data, pick, x, z, land);
+		// the railway by Milo has a level of its own, and the ground beside it makes way
+		return land && it.trapanimafia.world.live.treno.LineaMilo.vicina(x, z, x, z)
+				? it.trapanimafia.world.live.treno.LineaMilo.livello(x, z, level, pick.road >= 0 && data.roads().get(pick.road).kind() != RoadKind.RAIL) : level;
+	}
+
+	private static int alone(CityData data, Pick pick, int x, int z, boolean land) {
 		WallWalk walls = WallWalk.of(data);
 		int raised = walls == null ? Integer.MIN_VALUE : walls.block(x, z);
 		if (raised != Integer.MIN_VALUE) {
@@ -174,6 +181,10 @@ public final class StreetLevels {
 		int yard = Spianate.y(x, z);
 		if (yard != Integer.MIN_VALUE) {
 			return yard;
+		}
+		int quarry = it.trapanimafia.world.gen.Cave.y(data, x, z);
+		if (quarry != Integer.MIN_VALUE) {
+			return quarry;
 		}
 		if (pick.side >= 0) {
 			return axis(data, pick.side, pick.sideSegment, pick.spx, pick.spz);

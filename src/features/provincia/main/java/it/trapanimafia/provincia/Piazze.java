@@ -6,8 +6,10 @@ import it.trapanimafia.core.provincia.Mappa;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.city.CityEnums;
+import it.trapanimafia.world.city.CityFeatures.Poi;
 import it.trapanimafia.world.city.CityFeatures.Road;
 import it.trapanimafia.world.city.Polyline2;
+import it.trapanimafia.world.guide.Luoghi;
 import net.minecraft.util.Util;
 
 import java.util.Map;
@@ -37,6 +39,7 @@ public final class Piazze {
 	private static final int LEVEL = 9;
 	private static final Map<String, Optional<Largo>> KNOWN = new ConcurrentHashMap<>();
 	private static final Set<String> ASKED = ConcurrentHashMap.newKeySet();
+	private static final Map<String, int[]> SEDI = new ConcurrentHashMap<>();
 
 	private Piazze() {
 	}
@@ -135,5 +138,19 @@ public final class Piazze {
 			}
 		}
 		return best;
+	}
+
+	/** Where the town hall of a comune is: before its door, or the middle of the town where the map has none; null while the map is not there. Both sides. */
+	public static int[] municipio(String comune) {
+		int[] known = SEDI.get(comune);
+		if (known == null) {
+			int[] at = centro(comune);
+			if (CityRepository.ready(at[0], at[1]) == null) {
+				return null;
+			}
+			Poi hall = Luoghi.vicini(at[0], at[1], 2_500, k -> k == CityEnums.PoiKind.TOWNHALL).stream().findFirst().orElse(null);
+			SEDI.put(comune, known = hall == null ? at : Luoghi.davanti(hall, at[0], at[1]));
+		}
+		return known;
 	}
 }

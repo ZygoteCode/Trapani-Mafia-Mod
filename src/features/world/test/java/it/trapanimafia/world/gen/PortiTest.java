@@ -65,7 +65,18 @@ class PortiTest {
 		assertTrue(trawlers >= 40 && all > 150, trawlers + " trawlers, " + all + " gozzi");
 	}
 
-	/** {@code TRAPANI_PORTI="name:x0,z0,x1,z1;..."}: the boats there, for the previews (figure= of tools/preview_strada.py), into build/anteprime-citta/name-barche.json. */
+	private static List<Porti.Ormeggio> afloat(String town, long day, double hour) {
+		List<Porti.Ormeggio> out = new ArrayList<>();
+		for (var b : it.trapanimafia.world.live.mare.Uscite.barche(town)) {
+			var s = it.trapanimafia.world.live.mare.Uscite.dove(b, it.trapanimafia.world.live.mare.Navigazione.clock(day, hour));
+			if (s != null) {
+				out.add(new Porti.Ormeggio(s.x(), s.z(), s.yaw(), b.posto().livrea()));
+			}
+		}
+		return out;
+	}
+
+	/** {@code TRAPANI_PORTI="name:x0,z0,x1,z1[,day,hour];..."}: the boats there, the trawlers where they are at that moment or else all at their moorings, for the previews (figure= of tools/preview_strada.py), into build/anteprime-citta/name-barche.json. */
 	@Test
 	void writesTheBoatsForThePreviews() throws Exception {
 		String asked = System.getenv("TRAPANI_PORTI");
@@ -78,7 +89,7 @@ class PortiTest {
 			int x0 = Integer.parseInt(n[1]), z0 = Integer.parseInt(n[2]), x1 = Integer.parseInt(n[3]), z1 = Integer.parseInt(n[4]);
 			CityRepository.Loaded l = CityRepository.over(x0, z0, x1, z1);
 			List<Map<String, Object>> out = new ArrayList<>();
-			for (Porti.Ormeggio o : Porti.barche(l.data(), l.index()).pescherecci()) {
+			for (Porti.Ormeggio o : n.length > 6 ? afloat(Porti.at((x0 + x1) / 2, (z0 + z1) / 2).comune(), Long.parseLong(n[5]), Double.parseDouble(n[6])) : Porti.barche(l.data(), l.index()).pescherecci()) {
 				if (o.x() > x0 && o.x() < x1 && o.z() > z0 && o.z() < z1) {
 					Map<String, Object> f = new LinkedHashMap<>();
 					f.put("model", "navi/peschereccio");

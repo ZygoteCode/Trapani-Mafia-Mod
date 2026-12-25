@@ -102,6 +102,9 @@ public final class Fondo {
 			}
 		}
 		if (places.isEmpty()) {
+			if (far < 40) { // a slope, a wall, the road all round: farther on, rather than a field without its board
+				return uno(data, p, piece, n, far * 2);
+			}
 			places.add(Map::of);
 		}
 		return new SetUps.SetUp(nome(p, piece + "/" + n), p.cx(), p.cz(), 0, 24, places.getFirst(), List.copyOf(places.subList(1, places.size())));

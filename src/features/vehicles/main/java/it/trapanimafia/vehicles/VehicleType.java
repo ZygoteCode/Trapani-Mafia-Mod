@@ -33,6 +33,8 @@ public enum VehicleType {
 	TRATTORE("trattore", 1.9f, 2.6f, 0.12f, 0.005f, 4.6f, 0.05f, new float[][]{{0f, 1.02f, -0.35f}}),
 	/** The tank lorry (phase 20 [PV-14, PV-20]): the water of the Protezione civile for the towns without any, and at harvest the must and the oil; the liveries say what. */
 	CISTERNA("cisterna", 2.5f, 3.4f, 0.18f, 0.005f, 2.4f, 0.04f, new float[][]{{0.56f, 1.42f, 3.35f}, {-0.56f, 1.42f, 3.35f}}),
+	/** The lorry of the marble with its flat bed (phase 20 [PV-23], tools/mezzi_cava.py): its liveries 0 and 1 are two lorries with their blocks chained on, 2 and 3 the same two going back empty. */
+	PIANALE("pianale", 2.5f, 3.6f, 0.18f, 0.005f, 2.4f, 0.04f, new float[][]{{0.56f, 1.6f, 3.35f}, {-0.56f, 1.6f, 3.35f}}),
 	/** The pick-up of the country (phase 20 [PV-15]): the volunteers of the fires and the foresters with their small tank on it, the farmers with a crate. */
 	FUORISTRADA("fuoristrada", 1.9f, 1.9f, 0.25f, 0.008f, 3.4f, 0.06f, new float[][]{{0.4f, 0.42f, 0.55f}, {-0.4f, 0.42f, 0.55f}}),
 	/** The pumper of the fire brigade (phase 26 [VF-5]): the cab with two rows, the lockers, the ladder; drawn with free faces only. It belongs to the brigade. */
@@ -129,7 +131,7 @@ public enum VehicleType {
 
 	/** Players can own it (keys sold by dealers); the bus belongs to the city, the bikes of the sharing are rented. */
 	public boolean ownable() {
-		return !bus() && !pedals() && this != TRATTORE && this != CISTERNA && this != FUORISTRADA && !pompieri();
+		return !bus() && !pedals() && this != TRATTORE && this != CISTERNA && this != PIANALE && this != FUORISTRADA && !pompieri();
 	}
 
 	/** The bike and the electric scooter: no fuel, no licence, no crash report; a bell for a horn. */
@@ -147,7 +149,7 @@ public enum VehicleType {
 
 	/** Whether it is made of free faces alone (tools/gen_mezzi.py): there is no older one of boxes. */
 	public boolean soloFacce() {
-		return pompieri();
+		return pompieri() || this == PIANALE;
 	}
 
 	/** How far before the middle of it the road must be clear for it not to touch, in blocks. */
@@ -156,7 +158,7 @@ public enum VehicleType {
 			case AUTOBUS -> 5.8;
 			case CORRIERA -> 6.3;
 			case MINIBUS -> 3.9;
-			case CAMION, CISTERNA, AUTOPOMPA, AUTOSCALA, AUTOBOTTEPOMPA, AUTOGRU, CARRO_SOCCORSO, FURGONE_VVF -> 5.4;
+			case CAMION, CISTERNA, PIANALE, AUTOPOMPA, AUTOSCALA, AUTOBOTTEPOMPA, AUTOGRU, CARRO_SOCCORSO, FURGONE_VVF -> 5.4;
 			case MEZZO_AEROPORTUALE -> 6.0;
 			case FUORISTRADA, FUORISTRADA_VVF -> 4.4;
 			default -> 1.2 + width;
@@ -170,7 +172,7 @@ public enum VehicleType {
 			case CORRIERA -> 5.4;
 			case TRATTORE -> 4.8;
 			case MINIBUS -> 3.0;
-			case CAMION, CISTERNA, MEZZO_AEROPORTUALE -> 3.8;
+			case CAMION, CISTERNA, PIANALE, MEZZO_AEROPORTUALE -> 3.8;
 			case AUTOPOMPA, AUTOSCALA, AUTOBOTTEPOMPA, AUTOGRU, CARRO_SOCCORSO -> 3.4;
 			case FURGONE_VVF -> 2.8;
 			default -> 2.0;

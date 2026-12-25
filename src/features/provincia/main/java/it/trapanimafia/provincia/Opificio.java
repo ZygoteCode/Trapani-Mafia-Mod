@@ -119,6 +119,22 @@ public record Opificio(String comune, String cosa, int x, int z, int largo, int 
 	/** Whether a rectangle is land without houses nor streets, nearly level: the bare ground of a yard, that is not a place for people of the map. */
 	private static boolean piano(CityRepository.Loaded data, int x0, int z0, int wide, int deep) {
 		int y = CityTerrain.streetY(x0, z0);
+		for (int a : data.index().areas(x0, z0, x0 + wide - 1, z0 + deep - 1)) { // a playing field is level and free, and is not a yard
+			var area = data.data().areas().get(a);
+			switch (area.kind()) {
+				case PITCH, PLAYGROUND, CEMETERY, WATER, SALT_POND -> {
+					for (int x = x0; x < x0 + wide; x++) {
+						for (int z = z0; z < z0 + deep; z++) {
+							if (area.shape().containsBlock(x, z)) {
+								return false;
+							}
+						}
+					}
+				}
+				default -> {
+				}
+			}
+		}
 		for (int x = x0; x < x0 + wide; x++) {
 			for (int z = z0; z < z0 + deep; z++) {
 				if (!CityTerrain.land(data, x, z) || CityTerrain.built(data.data(), data.index(), x, z) || CityTerrain.streetY(x, z) != y || it.trapanimafia.world.StreetLevels.pick(data.data(), data.index(), x, z, true).road() >= 0) {

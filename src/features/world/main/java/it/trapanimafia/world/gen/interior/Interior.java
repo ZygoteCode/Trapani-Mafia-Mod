@@ -661,7 +661,7 @@ public final class Interior {
 			layout.cut(piece, null, entry, new Layout.Program(8, 26, 0, 0.3, size > 60, false));
 			settle(k, layout, r -> r.corridor ? Use.CORRIDOR : shutter(k, r) ? Use.GARAGE : Use.CELLAR);
 		} else if (purpose == Purpose.OFFICES) {
-			layout.cut(piece, null, entry, this.trade == Trade.CASERMA ? new Layout.Program(12, 44, size > 50 ? 1 : 0, 4, true, false) : new Layout.Program(9, 26, size > 50 ? 1 : 0, 4, true, false));
+			layout.cut(piece, null, entry, council(k) ? new Layout.Program(9, 110, size > 50 ? 1 : 0, 4, true, false) : this.trade == Trade.CASERMA ? new Layout.Program(12, 44, size > 50 ? 1 : 0, 4, true, false) : new Layout.Program(9, 26, size > 50 ? 1 : 0, 4, true, false));
 			offices(k, layout);
 		} else if (purpose == Purpose.SCHOOL) {
 			layout.cut(piece, null, entry, new Layout.Program(26, 52, 1, 6, true, false));
@@ -855,9 +855,10 @@ public final class Interior {
 				}
 			}
 		}
+		Layout.Room hall = council(k) ? aula(layout, main) : null;
 		for (Layout.Room r : layout.rooms) {
 			boolean first = contains(r, entry);
-			Use use = !r.reached ? Use.SEALED : r == main ? Use.SHOP : r.bath ? Use.BATH : r.corridor ? Use.CORRIDOR : first ? Use.WAITING : switch (trade) {
+			Use use = !r.reached ? Use.SEALED : r == main ? Use.SHOP : r == hall ? Use.COUNCIL : r.bath ? Use.BATH : r.corridor ? Use.CORRIDOR : first ? Use.WAITING : switch (trade) {
 				case CASERMA -> r.size() >= 24 ? Use.BACKROOM : desks(r, n++);
 				case OFFICE, COUNTERS, TOWNHALL, POLICE, COURT, CLINIC, NEWSROOM, ANTIRACKET -> desks(r, n++);
 				case SCHOOL, DOPOSCUOLA -> r.size() >= 20 ? Use.CLASSROOM : r.light > 0 ? Use.OFFICE : Use.ARCHIVE;
@@ -873,10 +874,27 @@ public final class Interior {
 
 	private void offices(int k, Layout layout) {
 		int unit = ++units, n = 0;
+		Layout.Room hall = council(k) ? aula(layout, null) : null;
 		for (Layout.Room r : layout.rooms) {
-			space(k, unit, !r.reached ? Use.SEALED : r.corridor ? Use.CORRIDOR : r.bath ? Use.BATH : desks(r, n++), r.cells, -1);
+			space(k, unit, !r.reached ? Use.SEALED : r == hall ? Use.COUNCIL : r.corridor ? Use.CORRIDOR : r.bath ? Use.BATH : desks(r, n++), r.cells, -1);
 		}
 		join(k, layout);
+	}
+
+	/** Whether the council of the town sits on a storey: on the first floor of the town hall, or on its only one. */
+	private boolean council(int k) {
+		return trade == Trade.TOWNHALL && k == (p.levels > 1 ? 1 : 0);
+	}
+
+	/** The room of the council: the largest one, when it has room for them; not the one the public comes into. */
+	private static Layout.Room aula(Layout layout, Layout.Room not) {
+		Layout.Room best = null;
+		for (Layout.Room r : layout.rooms) {
+			if (r != not && r.reached && !r.corridor && !r.bath && r.size() >= 40 && (best == null || r.size() > best.size())) {
+				best = r;
+			}
+		}
+		return best;
 	}
 
 	/** What a room of an office is for: the dark ones keep the papers, in those one walks through one waits. */
@@ -1049,6 +1067,7 @@ public final class Interior {
 			case OFFICE -> 'F';
 			case WAITING -> 'W';
 			case MEETING -> 'E';
+			case COUNCIL -> '$';
 			case ARCHIVE -> 'a';
 			case CLASSROOM -> 'Q';
 			case GUEST -> 'H';

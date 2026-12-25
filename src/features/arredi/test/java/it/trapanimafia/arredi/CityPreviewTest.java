@@ -166,6 +166,9 @@ class CityPreviewTest {
 				up += town.raise(s) ? 1 : 0;
 			}
 		}
+		for (var s : it.trapanimafia.provincia.PescaEgadi.cartelli()) {
+			up += s.x() >= x0 && s.x() < x1 && s.z() >= z0 && s.z() < z1 && town.raise(s) ? 1 : 0;
+		}
 		for (int x = Math.floorDiv(x0, 128) * 128; x < x1; x += 128) {
 			for (int z = Math.floorDiv(z0, 128) * 128; z < z1; z += 128) {
 				for (var s : it.trapanimafia.provincia.CaseVuote.cose(people, city, now.day(), x, z, 128)) {

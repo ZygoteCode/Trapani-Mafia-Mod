@@ -29,7 +29,7 @@ import java.util.UUID;
 public final class RitornoInPorto implements DialogueOptions.Provider {
 	private static final String KEY = "trapani_mafia.flotta.", MAZARA = "mazara_del_vallo";
 	/** Where one waits and where one comes ashore, on the quay beside the boats. */
-	public static final int ATTESA_X = 5137, ATTESA_Z = 40846, SBARCO_X = 5140, SBARCO_Z = 40849;
+	public static final int ATTESA_X = 5137, ATTESA_Z = 40846, SBARCO_X = Flotta.SBARCO_X, SBARCO_Z = Flotta.SBARCO_Z;
 	private static final double ARRIVANO = 15.3, A_CASA = 17.1;
 
 	/** The houses of the crews, by the people they are of. */

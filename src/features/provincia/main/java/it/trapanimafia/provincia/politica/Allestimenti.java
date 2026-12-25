@@ -72,7 +72,7 @@ public final class Allestimenti {
 	private static final Map<String, int[]> PIAZZE = new ConcurrentHashMap<>(), SEGGI = new ConcurrentHashMap<>();
 
 	/** The most open ground there is within some minutes of the town hall: where a town stops to listen. */
-	static int[] piazza(Comuni.Profilo c, int[] hall) {
+	public static int[] piazza(Comuni.Profilo c, int[] hall) {
 		return PIAZZE.computeIfAbsent(c.id(), k -> {
 			CityRepository.Loaded data = CityRepository.at(hall[0], hall[1]);
 			int[] best = hall;
@@ -143,9 +143,9 @@ public final class Allestimenti {
 		if (Fase.di(p, c, day) == Fase.VOTO) {
 			int[] s = scuola(c, hall);
 			double[] at = {s[0] + 0.5, s[1] + 0.5};
-			out.add(FestaPaese.vicino(nome(c, "urna"), "urna_elettorale", at, 3, 40, Municipio.SEGGI_DA - 0.5, Municipio.SEGGI_A + 0.4));
+			out.add(FestaPaese.vicino(nome(c, "urna"), "urna_elettorale", at, 3, 120, Municipio.SEGGI_DA - 0.5, Municipio.SEGGI_A + 0.4));
 			for (int n = 0; n < 2; n++) {
-				out.add(FestaPaese.vicino(nome(c, "cabina/" + n), "cabina_elettorale", at, 5 + n, 40, Municipio.SEGGI_DA - 0.5, Municipio.SEGGI_A + 0.4));
+				out.add(FestaPaese.vicino(nome(c, "cabina/" + n), "cabina_elettorale", at, 5 + n, 120, Municipio.SEGGI_DA - 0.5, Municipio.SEGGI_A + 0.4));
 			}
 			out.add(FestaPaese.vicino(nome(c, "spoglio"), "tabellone_spoglio", open, 5, 60, Spoglio.DALLE - 0.5, 24));
 		} else if (p.voto == day - 1 || p.voto == day - 1 - Elezioni.BALLOTTAGGIO) {
@@ -154,7 +154,7 @@ public final class Allestimenti {
 	}
 
 	/** A small platform: nine boards, the lectern at the front, a lamp on each side. */
-	static SetUps.SetUp palco(String id, double[] at) {
+	public static SetUps.SetUp palco(String id, double[] at) {
 		return FestaPaese.vicino(id, (x, y, z, way) -> {
 			int rx = way == 0 ? -1 : way == 2 ? 1 : 0, rz = way == 1 ? -1 : way == 3 ? 1 : 0, bx = way == 1 ? -1 : way == 3 ? 1 : 0, bz = way == 0 ? 1 : way == 2 ? -1 : 0;
 			Pieces p = new Pieces();

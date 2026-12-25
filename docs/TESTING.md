@@ -282,6 +282,8 @@ Passi principali:
 
 **Prove senza il gioco della fase 19, avanzi (25 dicembre 2026)**: `VelocitaTest` (postazioni, cartelli, tolleranza, importi, una multa ogni venti secondi), `VotoTrafficoTest` (il voto degli eletti), `NavettaBirgiTest`, `ConsegnaIsolaTest`, `CarrozzineTest`, `AppaltoTest`, `CamposantoTest` (32 cimiteri: il cancello, le tombe raggiungibili, niente sopra un edificio della mappa), `FacadesTest` (anche i capannoni in tre modi). Il 25 dicembre 2026 sono state eseguite insieme le prove di dieci funzioni (world, arredi, provincia, events, civic, residents, realestate, usi, personaggi, vehicles): 1.010 prove; sette rosse sono state corrette e rieseguite, l'ottava (`DroneScreenTest`) manca di un file solo nella copia di lavoro.
 
+**Prove senza il gioco della fase 20, avanzi (25 dicembre 2026)**: `UsciteTest` e `PortiTest` (rotte dei pescherecci, mai uno nell'altro), `PareteTest`, `PareteScreenTest`, `CavaTest`, `LineaMiloTest` (pendenze, opere, stazioni), `RotteTest`, `InPaeseTest` (aule e opere per strada), `EgadiTest` (zone del decreto e regola della canna), `ServiziDiPaeseTest` (il cartello sui tre moli), `CollocazioniTest` (niente di nostro su strade, acqua o campi nei 25 comuni). Niente di questo è stato visto nel gioco.
+
 **Anteprime senza il gioco.** `tools/preview_figure.py` fotografa figure vestite su un piano; `tools/gen_foto_gazzetta.py` le mette nei pezzi di città scritti da `CityPreviewTest` (le foto a colori in `reports/gazzetta`, tre scene in `reports/figure`).
 
 ## Non coperto

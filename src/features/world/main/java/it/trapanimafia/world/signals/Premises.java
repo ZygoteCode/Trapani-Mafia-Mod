@@ -145,6 +145,43 @@ public final class Premises {
 		return place.isDone() ? place.join() : null;
 	}
 
+	/** The room of the council of a town hall: the bench of who presides, the seats of the councillors and of the public, the nearest to the bench first; {@link #NOWHERE} where it has none. */
+	public static Place consiglio(CityData data, CityIndex index, Poi hall) {
+		int b = hall.building();
+		Building bd = b < 0 ? null : data.buildings().get(b);
+		Lot door = bd == null || Monument.ofBuilding(data, b) != null || !Facades.grammar(bd.kind()) ? null : Houses.nearestDoor(bd, hall.blockX(), hall.blockZ());
+		if (door == null) {
+			return NOWHERE;
+		}
+		int li = bd.lots().indexOf(door), y = CityTerrain.lotY(data, index, b, li) + 1;
+		for (Interior in : Houses.of(data, index, b).lot(li).inside()) {
+			for (var room : in.spaces) {
+				if (room.use != it.trapanimafia.world.gen.interior.Use.COUNCIL) {
+					continue;
+				}
+				List<Spot> bench = new ArrayList<>(), seats = new ArrayList<>();
+				// the storeys above may have the same plan: the lowest floor is that of the room
+				int floor = room.storey == 0 ? 0 : in.posts.stream().filter(p -> p[3] > 0 && in.at(p[0], p[1], room.storey) == room).mapToInt(p -> p[3]).min().orElse(0);
+				for (int[] p : in.posts) {
+					if (in.at(p[0], p[1], room.storey) == room && p[3] == floor) {
+						bench.add(new Spot(p[0], y + p[3], p[1], p[2], true));
+					}
+				}
+				for (int[] p : in.customers) {
+					if (in.at(p[0], p[1], room.storey) == room && p[4] == floor) {
+						seats.add(new Spot(p[0], y + p[4], p[1], p[2], p[3] == 1));
+					}
+				}
+				if (!bench.isEmpty() && seats.size() >= 4) {
+					Spot first = bench.get(bench.size() / 2);
+					seats.sort(java.util.Comparator.comparingInt(q -> Math.abs(q.x() - first.x()) + Math.abs(q.z() - first.z())));
+					return new Place(hall.osmRef(), List.copyOf(bench), List.copyOf(seats));
+				}
+			}
+		}
+		return NOWHERE;
+	}
+
 	/** Reads the plans: pure, whatever the thread. */
 	public static Place plan(CityData data, CityIndex index, Poi poi) {
 		return plan(data, index, where(poi));

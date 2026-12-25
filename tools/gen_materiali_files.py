@@ -170,6 +170,7 @@ FAMILIES = {
     "asfalto_rattoppo": ("full", {"full": ("Asfalto rattoppato", "Mended Asphalt", "Asfaltu arripizzatu")}),
     "asfalto_buca": ("full", {"full": ("Asfalto con una buca", "Asphalt with a Pothole", "Asfaltu cu na buca")}),
     "scavo": ("full", {"full": ("Scavo stradale", "Road Trench", "Scavu dâ strata")}),
+    "pietrisco": ("full", {"full": ("Pietrisco della ferrovia", "Track Ballast", "Brìcciu dâ firruvìa")}),
     "asfalto_fresato": ("full", {"full": ("Asfalto fresato", "Milled Asphalt", "Asfaltu frisatu")}),
     "asfalto_fresco": ("full", {"full": ("Asfalto fresco", "Fresh Asphalt", "Asfaltu friscu")}),
     "pavimento_tattile": ("full", {"full": ("Pavimentazione tattile", "Tactile Paving", "Pavimentu tattili")}),
@@ -725,7 +726,7 @@ def main():
 
 
 # the pavings of the streets (StradaBlock): whole, two pixels lower where cars go, and the three pieces of a slope
-STREETS = ["lastre_grigie", "basole", "basole_diagonale", "asfalto", "asfalto_tombino", "asfalto_caditoia", "asfalto_rattoppo", "asfalto_buca", "scavo", "asfalto_fresato", "asfalto_fresco", "pavimento_tattile",
+STREETS = ["lastre_grigie", "basole", "basole_diagonale", "asfalto", "asfalto_tombino", "asfalto_caditoia", "asfalto_rattoppo", "asfalto_buca", "scavo", "pietrisco", "asfalto_fresato", "asfalto_fresco", "pavimento_tattile",
            "marciapiede", "marciapiede_rosso", "cordolo", "riquadri_erice", "ciottoli", "autobloccanti", "lastre_banchina"]
 
 

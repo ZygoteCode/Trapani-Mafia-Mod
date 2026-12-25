@@ -18,6 +18,8 @@ public final class Flotta {
 	private static final int GIRO = 9, FUORI = 6;
 	public static final double ATTRACCO = 15.9, ASTA = 16.5;
 	private static final int FERMO_DA = 18, FERMO_A = 20;
+	/** Where the crews come ashore on the harbour canal: each group has one of the moorings nearest to it. */
+	public static final int SBARCO_X = 5140, SBARCO_Z = 40849;
 
 	private Flotta() {
 	}

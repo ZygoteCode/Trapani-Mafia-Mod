@@ -1,0 +1,773 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "free",
+		"box_uv": false
+	},
+	"name": "sbarra_ferrovia",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 128,
+		"height": 32
+	},
+	"elements": [
+		{
+			"name": "sbarra",
+			"color": 2,
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"shading": "flat",
+			"export": true,
+			"visibility": true,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"vertices": {
+				"W94k": [
+					0,
+					0.9,
+					-0.9
+				],
+				"4QHC": [
+					0,
+					0.9,
+					0.9
+				],
+				"t52D": [
+					76,
+					0.54,
+					0.55
+				],
+				"2q2d": [
+					76,
+					0.54,
+					-0.55
+				],
+				"1Cgi": [
+					76,
+					-0.54,
+					-0.55
+				],
+				"2uB5": [
+					76,
+					-0.54,
+					0.55
+				],
+				"isax": [
+					0,
+					-0.9,
+					0.9
+				],
+				"a1fj": [
+					0,
+					-0.9,
+					-0.9
+				],
+				"Kft3": [
+					76,
+					-0.55,
+					0.54
+				],
+				"S6tV": [
+					76,
+					0.55,
+					0.54
+				],
+				"Tv5A": [
+					76,
+					0.55,
+					-0.54
+				],
+				"t9Th": [
+					76,
+					-0.55,
+					-0.54
+				],
+				"ZojK": [
+					76,
+					-0.55,
+					0.55
+				],
+				"I5j6": [
+					76,
+					-0.55,
+					-0.55
+				],
+				"zfQz": [
+					76,
+					0.55,
+					-0.55
+				],
+				"9mId": [
+					76,
+					0.55,
+					0.55
+				]
+			},
+			"faces": {
+				"D4K0Nf7z": {
+					"uv": {
+						"W94k": [
+							0.02,
+							1.01
+						],
+						"4QHC": [
+							0.02,
+							1.01
+						],
+						"t52D": [
+							79.98,
+							1.01
+						],
+						"2q2d": [
+							79.98,
+							1.01
+						]
+					},
+					"texture": 0,
+					"vertices": [
+						"W94k",
+						"4QHC",
+						"t52D",
+						"2q2d"
+					]
+				},
+				"JzxqpPL0": {
+					"uv": {
+						"1Cgi": [
+							79.98,
+							3.584
+						],
+						"2uB5": [
+							79.98,
+							3.584
+						],
+						"isax": [
+							0.02,
+							3.584
+						],
+						"a1fj": [
+							0.02,
+							3.584
+						]
+					},
+					"texture": 0,
+					"vertices": [
+						"1Cgi",
+						"2uB5",
+						"isax",
+						"a1fj"
+					]
+				},
+				"Z1kiya5n": {
+					"uv": {
+						"isax": [
+							0.02,
+							3.584
+						],
+						"Kft3": [
+							79.98,
+							3.584
+						],
+						"S6tV": [
+							79.98,
+							1.01
+						],
+						"4QHC": [
+							0.02,
+							1.01
+						]
+					},
+					"texture": 0,
+					"vertices": [
+						"isax",
+						"Kft3",
+						"S6tV",
+						"4QHC"
+					]
+				},
+				"b5LECNS3": {
+					"uv": {
+						"W94k": [
+							0.02,
+							1.01
+						],
+						"Tv5A": [
+							79.98,
+							1.01
+						],
+						"t9Th": [
+							79.98,
+							3.584
+						],
+						"a1fj": [
+							0.02,
+							3.584
+						]
+					},
+					"texture": 0,
+					"vertices": [
+						"W94k",
+						"Tv5A",
+						"t9Th",
+						"a1fj"
+					]
+				},
+				"p2h24FzC": {
+					"uv": {
+						"ZojK": [
+							79.18,
+							2
+						],
+						"I5j6": [
+							79.18,
+							2
+						],
+						"zfQz": [
+							79.18,
+							2
+						],
+						"9mId": [
+							79.18,
+							2
+						]
+					},
+					"texture": 0,
+					"vertices": [
+						"ZojK",
+						"I5j6",
+						"zfQz",
+						"9mId"
+					]
+				}
+			},
+			"type": "mesh",
+			"uuid": "c87f6f63-a492-4258-ad86-491b3b6d9929"
+		},
+		{
+			"name": "contrappeso",
+			"color": 2,
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"shading": "flat",
+			"export": true,
+			"visibility": true,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"vertices": {
+				"92ae": [
+					-2,
+					-3,
+					2
+				],
+				"JSvF": [
+					-2,
+					-3,
+					-2
+				],
+				"9Zhx": [
+					-2,
+					2,
+					-2
+				],
+				"ETBH": [
+					-2,
+					2,
+					2
+				],
+				"IuGL": [
+					-12,
+					2,
+					2
+				],
+				"jZBz": [
+					-12,
+					2,
+					-2
+				],
+				"uqP9": [
+					-12,
+					-3,
+					-2
+				],
+				"DhiF": [
+					-12,
+					-3,
+					2
+				]
+			},
+			"faces": {
+				"3m1ymKh0": {
+					"uv": {
+						"92ae": [
+							0.02,
+							8.98
+						],
+						"JSvF": [
+							3.98,
+							8.98
+						],
+						"9Zhx": [
+							3.98,
+							4.02
+						],
+						"ETBH": [
+							0.02,
+							4.02
+						]
+					},
+					"texture": 0,
+					"vertices": [
+						"92ae",
+						"JSvF",
+						"9Zhx",
+						"ETBH"
+					]
+				},
+				"YKj1PDNN": {
+					"uv": {
+						"IuGL": [
+							4.02,
+							4.02
+						],
+						"jZBz": [
+							7.98,
+							4.02
+						],
+						"uqP9": [
+							7.98,
+							8.98
+						],
+						"DhiF": [
+							4.02,
+							8.98
+						]
+					},
+					"texture": 0,
+					"vertices": [
+						"IuGL",
+						"jZBz",
+						"uqP9",
+						"DhiF"
+					]
+				},
+				"bN5SV9CX": {
+					"uv": {
+						"JSvF": [
+							8.02,
+							8.98
+						],
+						"uqP9": [
+							17.98,
+							8.98
+						],
+						"jZBz": [
+							17.98,
+							4.02
+						],
+						"9Zhx": [
+							8.02,
+							4.02
+						]
+					},
+					"texture": 0,
+					"vertices": [
+						"JSvF",
+						"uqP9",
+						"jZBz",
+						"9Zhx"
+					]
+				},
+				"QtXMSRwE": {
+					"uv": {
+						"DhiF": [
+							18.02,
+							8.98
+						],
+						"92ae": [
+							27.98,
+							8.98
+						],
+						"ETBH": [
+							27.98,
+							4.02
+						],
+						"IuGL": [
+							18.02,
+							4.02
+						]
+					},
+					"texture": 0,
+					"vertices": [
+						"DhiF",
+						"92ae",
+						"ETBH",
+						"IuGL"
+					]
+				},
+				"SV6cLSwz": {
+					"uv": {
+						"9Zhx": [
+							80.02,
+							3.98
+						],
+						"jZBz": [
+							89.98,
+							3.98
+						],
+						"IuGL": [
+							89.98,
+							0.02
+						],
+						"ETBH": [
+							80.02,
+							0.02
+						]
+					},
+					"texture": 0,
+					"vertices": [
+						"9Zhx",
+						"jZBz",
+						"IuGL",
+						"ETBH"
+					]
+				},
+				"It6jCylE": {
+					"uv": {
+						"92ae": [
+							90.02,
+							0.02
+						],
+						"DhiF": [
+							99.98,
+							0.02
+						],
+						"uqP9": [
+							99.98,
+							3.98
+						],
+						"JSvF": [
+							90.02,
+							3.98
+						]
+					},
+					"texture": 0,
+					"vertices": [
+						"92ae",
+						"DhiF",
+						"uqP9",
+						"JSvF"
+					]
+				}
+			},
+			"type": "mesh",
+			"uuid": "f0862904-62c8-48c8-ab68-912b16244eb9"
+		},
+		{
+			"name": "lumino",
+			"color": 4,
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"shading": "flat",
+			"export": true,
+			"visibility": true,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"vertices": {
+				"CWyB": [
+					39.4,
+					2.6,
+					0.95
+				],
+				"UU5X": [
+					36.6,
+					2.6,
+					0.95
+				],
+				"vhN5": [
+					36.6,
+					0.4,
+					0.95
+				],
+				"mPlv": [
+					39.4,
+					0.4,
+					0.95
+				],
+				"IXl3": [
+					39.4,
+					0.4,
+					-0.95
+				],
+				"VKY7": [
+					36.6,
+					0.4,
+					-0.95
+				],
+				"Quv1": [
+					36.6,
+					2.6,
+					-0.95
+				],
+				"Uldc": [
+					39.4,
+					2.6,
+					-0.95
+				],
+				"6rFZ": [
+					75.4,
+					2.6,
+					0.95
+				],
+				"FaTf": [
+					72.6,
+					2.6,
+					0.95
+				],
+				"4oBQ": [
+					72.6,
+					0.4,
+					0.95
+				],
+				"8og8": [
+					75.4,
+					0.4,
+					0.95
+				],
+				"59tq": [
+					75.4,
+					0.4,
+					-0.95
+				],
+				"MAzs": [
+					72.6,
+					0.4,
+					-0.95
+				],
+				"7qjs": [
+					72.6,
+					2.6,
+					-0.95
+				],
+				"soyD": [
+					75.4,
+					2.6,
+					-0.95
+				]
+			},
+			"faces": {
+				"lzWMdfX2": {
+					"uv": {
+						"CWyB": [
+							100.02,
+							0.02
+						],
+						"UU5X": [
+							102.98,
+							0.02
+						],
+						"vhN5": [
+							102.98,
+							2.98
+						],
+						"mPlv": [
+							100.02,
+							2.98
+						]
+					},
+					"texture": 0,
+					"vertices": [
+						"CWyB",
+						"UU5X",
+						"vhN5",
+						"mPlv"
+					]
+				},
+				"QccFl16I": {
+					"uv": {
+						"IXl3": [
+							100.02,
+							2.98
+						],
+						"VKY7": [
+							102.98,
+							2.98
+						],
+						"Quv1": [
+							102.98,
+							0.02
+						],
+						"Uldc": [
+							100.02,
+							0.02
+						]
+					},
+					"texture": 0,
+					"vertices": [
+						"IXl3",
+						"VKY7",
+						"Quv1",
+						"Uldc"
+					]
+				},
+				"R3W4rHEN": {
+					"uv": {
+						"6rFZ": [
+							100.02,
+							0.02
+						],
+						"FaTf": [
+							102.98,
+							0.02
+						],
+						"4oBQ": [
+							102.98,
+							2.98
+						],
+						"8og8": [
+							100.02,
+							2.98
+						]
+					},
+					"texture": 0,
+					"vertices": [
+						"6rFZ",
+						"FaTf",
+						"4oBQ",
+						"8og8"
+					]
+				},
+				"sxdt85AS": {
+					"uv": {
+						"59tq": [
+							100.02,
+							2.98
+						],
+						"MAzs": [
+							102.98,
+							2.98
+						],
+						"7qjs": [
+							102.98,
+							0.02
+						],
+						"soyD": [
+							100.02,
+							0.02
+						]
+					},
+					"texture": 0,
+					"vertices": [
+						"59tq",
+						"MAzs",
+						"7qjs",
+						"soyD"
+					]
+				}
+			},
+			"type": "mesh",
+			"uuid": "d4c589a3-0389-418a-887d-bb36ab1ddc29"
+		}
+	],
+	"groups": [
+		{
+			"name": "body",
+			"uuid": "c920c181-5740-4c74-b97a-3ec344595ea3",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"export": true,
+			"visibility": true,
+			"mirror_uv": false,
+			"reset": false,
+			"color": 0,
+			"autouv": 0,
+			"shade": true,
+			"locked": false
+		}
+	],
+	"outliner": [
+		{
+			"uuid": "c920c181-5740-4c74-b97a-3ec344595ea3",
+			"isOpen": false,
+			"children": [
+				"c87f6f63-a492-4258-ad86-491b3b6d9929",
+				"f0862904-62c8-48c8-ab68-912b16244eb9",
+				"d4c589a3-0389-418a-887d-bb36ab1ddc29"
+			]
+		}
+	],
+	"textures": [
+		{
+			"path": "",
+			"name": "sbarra_ferrovia_0.png",
+			"folder": "",
+			"namespace": "",
+			"id": "0",
+			"width": 128,
+			"height": 32,
+			"uv_width": 128,
+			"uv_height": 32,
+			"particle": false,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": false,
+			"uuid": "ed4c53e9-e196-49e4-831a-16bc520c2eee",
+			"relative_path": "",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAAAgCAYAAADaInAlAAACs0lEQVR4nO2Xy4oTQRSGT3V1nsJlBhdh8IK4EHHpS/sELiQMSQYXIzgI8wA6oyQk3SXnVP2V0z0JutAx4P9B0dWdqnOpc+lO+Dg7S0FEdIBORJoypstLe5ZSkhCCjb7v7T7GKJ/OZ7ZeiSLS69oyVOb0YiFt29p6yNBr06h0kavzma1tyl5cda/KfbxYSdd1pkv1wgbdv9vt5POzJ3Uf9GbJmeliZXu32221GbaklOT6+dOqK8D+JNKWAzlbXto61a1+qE69qg1q1+s3b6uu7Jud1uhZkttvX+V3uHzU1s3h3dy78ldo1GEpB+AD1yEQxQFFD0GHbWwae46Dw+HZb+U+QnbXVRk6hyxzsqzZlvnOJUBbfkPQJpOJ9H1OHpVj906Pp/rVdaZLZeh6BF5lxBirfvhu+sLef9iuQdc5Eg/JCCBXpcBXPD9l2qv1ph6gDyAS4m5+IU2zTwJUH6r5y3pjz33lYa9yt8odxOS7KkJF36w3g8r1CaV8X+YOAL1IIL1XGddFv+9gfn67XNUOpPpgO8ZN0R9cF/H+/FiubA8SVnXa7+48cLVn2qFGhXMQWzu29uGxIsMB6PDBUJfbNlefgkqq1atOutaNeSqCO7cHrVuDj0OzoDjdnXuNCGQW3T74sMEq0nUM6I6+mxWd3gYQSzCj73ijK+zE6yN3gWwxgoxisLWlM/gE2SdCOWFng81dojxE2/eEFy9fpRBy+Lyx3qkhCSc7cABJgfZ6LPvnH97/25QnA5oc5H3Qwb3g1+QIEmqAk2W833O49THmp4q1m6MfLS45tMp9yysL6tf8of37+Wl/CP3PtONqH1R+qXjPrwLu/yqOu8jhVwo5gVeAC+agfQ8rF1/Swy5wf+3x7wdCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhMif4ye5d8msVeLwgAAAAABJRU5ErkJggg=="
+		}
+	],
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

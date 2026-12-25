@@ -26,6 +26,8 @@ Fields of a piece (PIECES):
            has the same words, ink, font)
 """
 COLOURS = {
+    "pesce": ("il pesce", "The Fish", "u pisci"), "barca": ("la barca", "The Boat", "a varca"), "palma": ("la palma", "The Palm", "a parma"), "sole": ("il sole", "The Sun", "u suli"),
+    "melograno": ("il melograno", "The Pomegranate", "u granatu"),
     "perfetta": ("perfetta", "Flawless", "pirfetta"), "venata": ("venata", "Veined", "vinata"), "crepata": ("crepata", "Cracked", "ciaccata"),
     "giallo": ("giallo", "Yellow", "giallu"), "marrone": ("marrone", "Brown", "marruni"), "rossa": ("rossa", "Red", "russa"), "blu": ("blu", "Blue", "blu"),
     "gialla": ("gialla", "Yellow", "gialla"), "nera": ("nera", "Black", "nìvura"), "azzurra": ("azzurra", "Light Blue", "cilesti"),
@@ -343,6 +345,12 @@ PIECES = {
     "insegna_bandiera": dict(names=FLAGS, paints=("insegna_bandiera", list(FLAGS)), sound="metal", soft=True, light=6, made="bandiera"),
     "targa_via": dict(names=("Targa della via", "Street Name Plaque", "Targa dâ strata"), sound="stone", soft=True, made="scritta",
                       text=dict(at=(8, 8, 15.24), size=(10.2, 4.2), ink="#2B2A28", font="lapide")),
+    # the sea of the Egadi with its zones, on the quay of Favignana (phase 20 [NC3-120], tools/gen_egadi.py)
+    "cartello_egadi": dict(names=("Cartello del mare delle Egadi", "Egadi Sea Notice", "Cartellu dû mari di l'Ègadi"), parts=BIG, sound="metal", hard=1.0),
+    # the painted tiles of the old quarter of Mazara (phase 20 [PV-4], tools/gen_maiolica.py)
+    "targa_maiolica": dict(names=("Targa di maiolica", "Painted Tile Plaque", "Targa di majòlica"), sound="stone", soft=True, made="scritta",
+                           text=dict(at=(8, 8, 15.24), size=(8.6, 4.0), ink="#173E78", font="lapide")),
+    "quadro_maiolica": dict(names=("Quadro di maiolica", "Painted Tile Picture", "Quatru di majòlica"), sound="stone", soft=True, paints=("maiolica", ["pesce", "barca", "palma", "sole", "melograno"])),
     "targa_monumento": dict(names=("Targa di marmo", "Marble Plaque", "Targa di màrmaru"), sound="stone", soft=True, made="scritta",
                             text=dict(at=(8, 7.4, 15.04), size=(12, 6.4), ink="#2B2A28", font="lapide")),
     "targa_restituita": dict(names=("Targa del bene restituito", "Plaque of the Property Given Back", "Targa dû beni turnatu"), sound="stone", soft=True, made="scritta",
@@ -369,7 +377,7 @@ PIECES = {
     "pietra_miliare": dict(names=("Pietra miliare", "Milestone", "Petra miliari"), sound="stone", hard=2, made="scritta", text=dict(at=(8, 7.6, 5.74), size=(5.4, 6.4), back=10.26, ink="#2B2A28", font="lapide")),
     "meridiana": dict(names=("Meridiana", "Sundial", "Miridiana"), form="f", sound="stone"),
     "dissuasore": dict(names=("Dissuasore di cemento", "Concrete Bollard", "Piruni di cimentu"), sound="stone", hard=2),
-    "passaggio_livello": dict(names=("Passaggio a livello", "Level Crossing Gate", "Passaggiu a liveddu"), parts=[(0, k, 0) for k in range(5)], sound="metal", hard=2, shape=[5, 0, 5, 15.6, 73, 11]),
+    "passaggio_livello": dict(names=("Passaggio a livello", "Level Crossing Gate", "Passaggiu a liveddu"), parts=[(0, k, 0) for k in range(3)], sound="metal", hard=2, shape=[5, 0, 5, 15.6, 73, 11]),
     "panchina_pietra": dict(names=("Panca di arenaria", "Sandstone Bench", "Assittaturi di petra"), parts=LONG, sound="stone", hard=2, seat=8),
     "semaforo_sbraccio": dict(names=("Semaforo a sbraccio", "Overhead Traffic Light", "Simàfuru a vrazzu"), parts=[(0, k, 0) for k in range(5)] + [(1, 4, 0), (2, 4, 0), (3, 4, 0)], sound="metal", hard=2, light=6, made="semaforo"),
     "lanterna_braccio": dict(names=("Lanterna col braccio di ferro", "Wrought Iron Bracket Lantern", "Lanterna cû vrazzu di ferru"), sound="metal", hard=1.5, light=15, soft=True),
@@ -751,6 +759,11 @@ PIECES = {
     "cassone_scarti": dict(names=("Cassone degli scarti", "Offcuts Skip", "Casciuni dî scarti"), parts=LONG, sound="metal", hard=2.0),
     "insegna_segheria": dict(names=("Insegna della segheria", "Marble Works Sign", "Nzigna dâ sirraria"), parts=BIG, sound="wood", hard=1.0),
     "cartello_dpi": dict(names=("Cartello delle protezioni", "Safety Gear Sign", "Cartellu dî prutizzioni"), parts=TALL, sound="metal", hard=1.0),
+    # the quarries of the province (phase 20 [PV-23], tools/gen_cava.py)
+    "masso_marmo": dict(names=("Marmo informe", "Rough Marble", "Màrmuru senza forma"), sound="stone", hard=2.0, shape=[1, 0, 1, 15, 12, 15]),
+    "cartello_cava": dict(names=("Cartello della cava", "Quarry Sign", "Cartellu dâ pirrera"), parts=TALL, sound="metal", hard=1.0),
+    "serbatoio_cava": dict(names=("Cisternetta dell'acqua", "Water Tank on a Pallet", "Cisternedda di l'acqua"), sound="metal", hard=1.5),
+    "gruppo_elettrogeno": dict(names=("Gruppo elettrogeno", "Generator", "Gruppu elettrògginu"), parts=LONG, sound="metal", hard=2.0),
     # the stall one rents at the market of a town (phase 20 [PV-24])
     "banco_mio": dict(names=("Banco in affitto", "Rented Stall", "Bancu affittatu"), parts=LONG, sound="wood", hard=1.0),
     "banco_mio_pieno": dict(names=("Banco in affitto con la merce", "Rented Stall with Goods", "Bancu affittatu câ robba"), parts=LONG, sound="wood", hard=1.0),

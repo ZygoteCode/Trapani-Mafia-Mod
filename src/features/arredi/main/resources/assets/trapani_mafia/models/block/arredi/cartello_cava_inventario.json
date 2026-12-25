@@ -1,0 +1,212 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/cava/cartello_cava.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/cartello_cava",
+    "1": "trapani_mafia:block/arredi/cava",
+    "particle": "trapani_mafia:block/arredi/cartello_cava"
+  },
+  "elements": [
+    {
+      "name": "palo_a",
+      "from": [
+        7.3,
+        -7.0,
+        7.65
+      ],
+      "to": [
+        8.7,
+        9.0,
+        9.05
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            8,
+            2.175,
+            10
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            2,
+            8,
+            2.175,
+            10
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            2,
+            8,
+            2.175,
+            10
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            2,
+            8,
+            2.175,
+            10
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "palo_b",
+      "from": [
+        7.3,
+        9.0,
+        7.65
+      ],
+      "to": [
+        8.7,
+        23.0,
+        9.05
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            8,
+            2.175,
+            9.75
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            2,
+            8,
+            2.175,
+            9.75
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            2,
+            8,
+            2.175,
+            9.75
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            2,
+            8,
+            2.175,
+            9.75
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            2,
+            8,
+            2.175,
+            8.175
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "tavola",
+      "from": [
+        1.0,
+        9.4,
+        6.95
+      ],
+      "to": [
+        15.0,
+        23.0,
+        7.65
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            15.5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            2,
+            8,
+            2.0875,
+            9.7
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            2,
+            8,
+            3.75,
+            9.7
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            2,
+            8,
+            2.0875,
+            9.7
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            2,
+            8,
+            3.75,
+            8.0875
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            2,
+            8,
+            3.75,
+            8.0875
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.417,
+        0.417,
+        0.417
+      ]
+    }
+  }
+}

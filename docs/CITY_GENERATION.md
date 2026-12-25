@@ -350,3 +350,11 @@ Prove: `QuartieriArchitetturaTest` (profili letti e plausibili, ogni quartiere c
 Il rilievo è giusto al centimetro, ma un blocco è un metro: dove una via piana sta a mezza altezza tra due blocchi, pochi centimetri di rumore la facevano salire e riscendere in qualche passo. `Livellamento` legge la quota di ogni via metro per metro lungo l'asse, unisce le vie dove si incontrano e riporta al livello dei vicini i tratti corti (fino a 34 metri di rete) più alti, o più bassi, di tutto quello che hanno intorno. Chi continua a salire è una salita vera e resta com'è; così i rialzi di più di un metro e un terzo. Di due carreggiate affiancate che si toccano la seconda prende il livello della prima, se il terreno non dice che c'è davvero un gradino. Vale nella città, non sulla montagna né nelle frazioni.
 
 Misura (`DossiTest`): i dossi e le cunette entro 25 metri passano da 806 a 48, i cambi di livello da 3.468 a 2.347; le due carreggiate di via Ammiraglio Staiti sono in piano in 228 sezioni su 228; nessuna via si allontana di due metri dal suo terreno. Un secondo di calcolo, una volta.
+
+## Cave e ferrovia (25 dicembre 2026, fase 20 [PV-23, PV-8])
+
+**Le cave** (`world/gen/Cave`, `provincia/cave.json`). Ventisette aree `landuse=quarry` di OpenStreetMap, con il loro nome quando c'è. Dentro il perimetro il terreno scende a gradoni alti sei blocchi, su quadri di dodici, con le rampe che portano dal piazzale al fondo; le pareti sono di calcare chiaro o di marmo, secondo la cava. Sul fondo massi, un cartello, un serbatoio, il generatore. Il gancio è in `StreetLevels`, così strade e case intorno restano dov'erano. Quali siano di marmo e quali lavorino ancora, dove la mappa non lo dice, è una scelta del gioco.
+
+**La ferrovia via Milo** (`LineaMilo`, `provincia/ferrovia_milo.json`, `tools/gen_ferrovia_milo.py`). I tratti `railway=construction` non entrano nei riquadri di dati, quindi stanno in un file a parte. Il generatore mette la massicciata di pietrisco (`pietrisco`), le opere (`opere`: archi dove il binario è alto, portale e canna dove è basso, muri di sostegno in mezzo) e le stazioni. Il binario si disegna con facce libere (`BinariRenderer`), perché corre di traverso ai blocchi.
+
+**La versione della città** (`Rifinitura.VERSIONE`) è salita a 3: in un mondo già fatto le cose nuove arrivano solo rigenerando.

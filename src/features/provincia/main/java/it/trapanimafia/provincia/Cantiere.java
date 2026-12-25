@@ -90,7 +90,7 @@ public final class Cantiere {
 	}
 
 	/** The skip along the kerb: three blocks by two, on level ground, never before the door. */
-	private static List<Supplier<Map<BlockPos, BlockState>>> cassone(Fronte f) {
+	static List<Supplier<Map<BlockPos, BlockState>>> cassone(Fronte f) {
 		List<Supplier<Map<BlockPos, BlockState>>> out = new ArrayList<>();
 		for (int far : new int[] {2, 1, 3, 4, 5}) {
 			for (int k : new int[] {2, -4, 3, -5, 4, -6, 5, -7, 6, -8}) {
@@ -121,7 +121,7 @@ public final class Cantiere {
 	}
 
 	/** The scaffolding, two steps from the wall where the street has room, each upright as high as it finds the sky free. */
-	private static void ponteggio(List<SetUps.SetUp> out, String id, Fronte f) {
+	static void ponteggio(List<SetUps.SetUp> out, String id, Fronte f) {
 		int up = Math.clamp(f.alto() + 1, 4, 14);
 		for (int c = 0; c < f.colonne().size(); c++) {
 			int k = c;
@@ -141,7 +141,7 @@ public final class Cantiere {
 	}
 
 	/** A thing of the works some steps from the door, on one side or on the other. */
-	private static void accanto(List<SetUps.SetUp> out, String id, Fronte f, String piece, int from) {
+	static void accanto(List<SetUps.SetUp> out, String id, Fronte f, String piece, int from) {
 		List<Supplier<Map<BlockPos, BlockState>>> places = new ArrayList<>();
 		int way = from > 0 ? 1 : -1;
 		for (int far : new int[] {3, 1, 4}) {

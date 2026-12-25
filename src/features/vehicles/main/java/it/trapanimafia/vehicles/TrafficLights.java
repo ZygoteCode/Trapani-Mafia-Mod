@@ -72,6 +72,10 @@ public final class TrafficLights {
 		if (it.trapanimafia.personaggi.vita.Vigili.stops(level, x, z, fx, fz) || alternate(level, x, z, fx, fz)) {
 			return true;
 		}
+		it.trapanimafia.world.CityRepository.Loaded here = it.trapanimafia.world.CityRepository.ready((int) Math.floor(x), (int) Math.floor(z));
+		if (here != null && it.trapanimafia.world.live.treno.PassaggiALivello.ferma(here.data(), x, z, fx, fz, level.getOverworldClockTime())) {
+			return true; // the bars of the railway are coming down
+		}
 		List<Signal> near = near(x, z);
 		return !near.isEmpty() && SignalPlan.mustStop(near, x, z, fx, fz, level.getGameTime() / 20);
 	}

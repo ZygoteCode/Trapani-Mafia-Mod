@@ -31,7 +31,7 @@ final class Shops {
 	/** Furnishes a room that is no home's; false for the others. */
 	boolean furnish(Space s) {
 		switch (s.use) {
-			case SHOP, BACKROOM, OFFICE, WAITING, MEETING, ARCHIVE, CLASSROOM -> f.enter(s);
+			case SHOP, BACKROOM, OFFICE, WAITING, MEETING, COUNCIL, ARCHIVE, CLASSROOM -> f.enter(s);
 			default -> {
 				return false;
 			}
@@ -42,6 +42,7 @@ final class Shops {
 			case OFFICE -> office(1);
 			case WAITING -> waiting();
 			case MEETING -> meeting();
+			case COUNCIL -> council();
 			case ARCHIVE -> archive();
 			default -> classroom();
 		}
@@ -737,11 +738,8 @@ final class Shops {
 		f.hang("bacheca", 2, (i, d) -> 1);
 	}
 
-	/**
-	 * The hall of a court: the judges on their bench under the words of the law, the witness before them, the two parties at their
-	 * tables, the public on benches in rows with a way through the middle.
-	 */
-	private void court() {
+	/** Where a bench for three stands best against a wall, and which way it looks, with the whole room before it: {cell, way}; null where there is no room. */
+	private int[] cattedra() {
 		int best = -1, way = 0;
 		double most = 0;
 		for (int d = 0; d < 4; d++) {
@@ -773,10 +771,62 @@ final class Shops {
 				}
 			}
 		}
-		if (best < 0) {
+		return best < 0 ? null : new int[] {best, way};
+	}
+
+	/**
+	 * The room where the council of a town sits (phase 20 [PV-32]): who presides between two others on the bench, the flags beside it, the councillors at their desks in two wings, the public on its
+	 * benches behind them.
+	 */
+	private void council() {
+		int[] at = cattedra();
+		if (at == null) {
+			meeting();
+			return;
+		}
+		int best = at[0], way = at[1], right = p.step[way + 1 & 3], ahead = p.step[way], facing = way + 2 & 3;
+		for (int k = -1; k <= 1; k++) {
+			Piece bench = f.put("banco_corte", best + k * right, way, false);
+			if (bench != null && f.chair("sedia_ufficio", best + k * right - ahead, way)) {
+				post(best + k * right - ahead, way);
+			}
+		}
+		if (f.free(best + 3 * right - ahead)) {
+			f.put("bandiere_ufficio", best + 3 * right - ahead, way, false);
+		}
+		int last = 1;
+		for (int row = 3; row <= 7; row += 2) {
+			for (int wide = 0; wide < 2; wide++) {
+				for (int side : new int[] {-1, 1}) {
+					// a desk is two wide, to its right as it looks
+					int cell = best + side * (1 + 2 * wide + (side > 0 ? 1 : 0)) * right + row * ahead;
+					if (cell < 0 || cell >= p.kind.length) {
+						continue;
+					}
+					Piece desk = f.put("scrivania_noce", cell, facing, false);
+					if (desk != null && f.chair("sedia_ufficio", desk.cell() + ahead, facing)) {
+						customer(desk.cell() + ahead, facing, true);
+						last = row;
+					}
+				}
+			}
+		}
+		pews(best, ahead, right, facing, last + 3, 20);
+		picture();
+		f.hang("carta_geografica", 1, (i, d) -> 1);
+	}
+
+	/**
+	 * The hall of a court: the judges on their bench under the words of the law, the witness before them, the two parties at their
+	 * tables, the public on benches in rows with a way through the middle.
+	 */
+	private void court() {
+		int[] at = cattedra();
+		if (at == null) {
 			office(1);
 			return;
 		}
+		int best = at[0], way = at[1];
 		int right = p.step[way + 1 & 3], ahead = p.step[way], facing = way + 2 & 3;
 		f.board("scritta_legge", best - right - ahead, way, f.rows >= 4 ? 3 : 2);
 		for (int k = -1; k <= 1; k++) {

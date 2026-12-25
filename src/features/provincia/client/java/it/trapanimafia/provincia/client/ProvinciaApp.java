@@ -24,6 +24,7 @@ import it.trapanimafia.provincia.Commissioni;
 import it.trapanimafia.provincia.Conferimento;
 import it.trapanimafia.provincia.Consorzio;
 import it.trapanimafia.provincia.Demografia;
+import it.trapanimafia.provincia.Egadi;
 import it.trapanimafia.provincia.Elezioni;
 import it.trapanimafia.provincia.Filiera;
 import it.trapanimafia.provincia.GiroAutobotte;
@@ -412,6 +413,9 @@ final class ProvinciaApp implements PhoneApps.App {
 					y = wrap(g, font, stage, in, y, wide, GOOD);
 				} else {
 					y = wrap(g, font, h.fino != null ? Component.translatable(key + "in_corso", stage, Racconto.SCHERMO.giorni(Math.max(1, h.fino - s.giorno))) : Component.translatable(key + "da_pagare", stage, Money.format(Rinascita.costo(h.fase, v.metri()))), in, y, wide, SOFT);
+					if (Rinascita.mancaAtto(h)) {
+						y = wrap(g, font, Component.translatable(key + "atto_manca", c.nome(), Money.format(Rinascita.ATTO)), in, y, wide, GOLD);
+					}
 					// how far the works are: six pieces
 					for (int k = 1; k < Rinascita.Fase.FINITA.ordinal(); k++) {
 						int px = in + (k - 1) * (wide / 5);
@@ -446,7 +450,16 @@ final class ProvinciaApp implements PhoneApps.App {
 				at = bottone(g, font, at, y, Component.translatable(key + "prendi"), GOOD, () -> ClientPlayNetworking.send(new CantieriEuro.Mossa(c.id(), h.quale, "prendi", 0)));
 			}
 			if (mine && h.fase != Rinascita.Fase.FINITA) {
-				if (h.fino == null) {
+				int[] hall = Rinascita.mancaAtto(h) ? Municipio.sede(c.id()) : null;
+				if (hall != null && me != null && Math.hypot(me.getX() - hall[0], me.getZ() - hall[1]) <= Municipio.VICINO) {
+					at = bottone(g, font, at, y, Component.translatable(key + "firma"), GOOD, () -> ClientPlayNetworking.send(new CantieriEuro.Mossa(c.id(), h.quale, "atto", 0)));
+				} else if (hall != null) {
+					at = bottone(g, font, at, y, Component.translatable(key + "al_municipio"), LINK, () -> {
+						it.trapanimafia.world.route.GrandeVia.closed = () -> Strade.chiuse(s);
+						it.trapanimafia.world.client.Navigator.go(Component.translatable("trapani_mafia.municipio.app.meta", c.nome()), hall[0], hall[1], 0x2F6FA8);
+						Minecraft.getInstance().gui.setScreen(null);
+					});
+				} else if (h.fino == null) {
 					at = bottone(g, font, at, y, Component.translatable(key + "ordina"), GOOD, () -> ClientPlayNetworking.send(new CantieriEuro.Mossa(c.id(), h.quale, "paga", 0)));
 				}
 				if (at + font.width(Component.translatable(key + "rinuncia")) + 8 > x + w) {
@@ -567,7 +580,7 @@ final class ProvinciaApp implements PhoneApps.App {
 				boolean ready = s.giorno >= d.pronta() && !d.bollo();
 				y = wrap(g, font, Component.translatable(key + "attesa." + q.key()).append(" · ").append(Component.translatable(key + (d.bollo() ? "col_bollo" : ready ? "pronta" : "in_corso"))), x, y, w, ready ? GOOD : SOFT);
 			}
-			boolean asks = d != null || !(q == Pratica.RESIDENZA && resident) && !(q == Pratica.SUOLO && (Mercati.di(c.id()) == null || f.suolo().getOrDefault(c.id(), Long.MIN_VALUE) >= s.giorno));
+			boolean asks = d != null || !(q == Pratica.PESCA && (!c.id().equals("favignana") || Municipio.pescaFino(me) >= s.giorno)) && !(q == Pratica.RESIDENZA && resident) && !(q == Pratica.SUOLO && (Mercati.di(c.id()) == null || f.suolo().getOrDefault(c.id(), Long.MIN_VALUE) >= s.giorno));
 			if (here && open && asks && (!capital || q == Pratica.RESIDENZA)) {
 				y = offer(g, font, x, y, w, key + (d != null ? "ritira" : "chiedi." + q.key()), key + (d != null ? "ritira_come" : "chiedi_come." + q.key()), new Municipio.Chiede(c.id(), q.key(), 0));
 			}
@@ -1271,6 +1284,7 @@ final class ProvinciaApp implements PhoneApps.App {
 		y = trip(g, font, x, y + 2, w, c.id());
 		if (c.id().equals("favignana")) {
 			y = trip(g, font, x, trip(g, font, x, y, w, "levanzo"), w, "marettimo");
+			y = egadi(g, font, x, y, w, s);
 		}
 		if (c.id().equals("marsala")) { // the two halts of the train by the Stagnone (phase 12 [SO 2])
 			y = trip(g, font, x, trip(g, font, x, y, w, "mozia"), w, "spagnuola");
@@ -1317,6 +1331,31 @@ final class ProvinciaApp implements PhoneApps.App {
 			}
 		}
 		return y;
+	}
+
+	/** The sea of the Egadi with its zones, where one is, and the permit of the rod (phase 20 [NC3-120]). */
+	private int egadi(GuiGraphicsExtractor g, Font font, int x, int y, int w, StatoProvincia s) {
+		String key = "trapani_mafia.pesca_egadi.";
+		var me = Minecraft.getInstance().player;
+		y = wrap(g, font, Component.translatable(key + "titolo").withStyle(ChatFormatting.BOLD), x, y + 2, w, HEAD) + 1;
+		int mh = w * CartaEgadi.H / CartaEgadi.W;
+		CartaEgadi.get().draw(g, x, y, w, mh);
+		if (me != null) {
+			double[] at = CartaEgadi.at(me.getX(), me.getZ());
+			int px = x + (int) (at[0] * w / CartaEgadi.W), py = y + (int) (at[1] * mh / CartaEgadi.H);
+			if (px > x && px < x + w && py > y && py < y + mh) {
+				g.fill(px - 2, py - 2, px + 3, py + 3, 0xFFFFFFFF);
+				g.fill(px - 1, py - 1, px + 2, py + 2, 0xFF1E6FD0);
+			}
+		}
+		y += mh + 3;
+		for (Egadi.Zona z : List.of(Egadi.Zona.A, Egadi.Zona.B, Egadi.Zona.RESTO)) {
+			g.fill(x, y + 1, x + 7, y + 8, CartaEgadi.colore(z));
+			y = wrap(g, font, Component.translatable(key + "regola." + z.key()), x + 11, y, w - 11, SOFT);
+		}
+		long until = me == null ? Long.MIN_VALUE : Municipio.pescaFino(me);
+		boolean good = s != null && until >= s.giorno;
+		return wrap(g, font, good ? Component.translatable(key + "permesso_si", until - s.giorno) : Component.translatable(key + "permesso_no"), x, y + 1, w, good ? GOOD : GREY) + 2;
 	}
 
 	/** At a stop, a station or a quay, wherever it is in the province: the next run to a place, with its ticket. */

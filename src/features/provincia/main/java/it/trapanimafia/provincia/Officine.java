@@ -96,7 +96,7 @@ public final class Officine {
 	}
 
 	/** The rectangle between two of its columns, whichever way it looks: {x0, z0, x1, z1}. */
-	static int[] tra(Officina o, int u0, int v0, int u1, int v1) {
+	public static int[] tra(Officina o, int u0, int v0, int u1, int v1) {
 		int[] a = punto(o, u0, v0), b = punto(o, u1, v1);
 		return new int[] {Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1])};
 	}

@@ -95,6 +95,19 @@ class ServiziDiPaeseTest {
 		assertEquals(0, far, "with no way out, of " + all);
 	}
 
+	/** The notice of the protected sea stands on the quay of each of the three islands (phase 20 [NC3-120]). */
+	@Test
+	void theNoticeOfTheEgadi() {
+		var all = it.trapanimafia.provincia.PescaEgadi.cartelli();
+		assertEquals(3, all.size());
+		for (SetUps.SetUp s : all) {
+			CaseEuroTest.Quartiere q = new CaseEuroTest.Quartiere(s.x(), s.z(), 26);
+			var where = s.fitting(q.town, m -> true);
+			System.out.println(s.id() + ": " + (where == null ? null : where.keySet().iterator().next()));
+			assertTrue(where != null, s.id());
+		}
+	}
+
 	@Test
 	void theCratesOnTheQuay() {
 		for (String island : List.of("favignana", "pantelleria")) {

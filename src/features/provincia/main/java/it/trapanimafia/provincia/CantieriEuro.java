@@ -306,8 +306,25 @@ public final class CantieriEuro implements DialogueOptions.Provider {
 					p.level().playSound(null, p.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.PLAYERS, 0.6f, 1f);
 				}
 			}
+			case "atto" -> { // before the notary, who comes to the town hall on the mornings the counter is open
+				int[] hall = Piazze.municipio(c.id());
+				if (!h.di(me) || !Rinascita.mancaAtto(h) || hall == null) {
+					return;
+				}
+				if (Math.hypot(p.getX() - hall[0], p.getZ() - hall[1]) > Municipio.VICINO || !Pratica.aperto(day, CityCalendar.hour(p.level().getOverworldClockTime()))) {
+					dice(p, "atto_dove", ChatFormatting.YELLOW, c.nome());
+				} else if (paga(p, Rinascita.ATTO, "trapani_mafia.ledger.euro_atto", v)) {
+					h.atto = true;
+					dice(p, "atto_legge", ChatFormatting.GRAY);
+					dice(p, "atto_firma", ChatFormatting.GREEN, label(v), it.trapanimafia.economy.Money.format(Rinascita.ATTO));
+					p.level().playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1f, 0.8f);
+					it.trapanimafia.core.TrapaniScheduler.later(14, later -> p.level().playSound(null, p.blockPosition(), SoundEvents.NOTE_BLOCK_SNARE.value(), SoundSource.PLAYERS, 0.9f, 0.7f));
+				}
+			}
 			case "paga" -> {
-				if (h.di(me) && h.fino == null && h.fase != Fase.FINITA && paga(p, Rinascita.costo(h.fase, v.metri()), "trapani_mafia.ledger.euro_lavori", v)) {
+				if (h.di(me) && Rinascita.mancaAtto(h)) {
+					dice(p, "atto_prima", ChatFormatting.YELLOW, c.nome());
+				} else if (h.di(me) && h.fino == null && h.fase != Fase.FINITA && paga(p, Rinascita.costo(h.fase, v.metri()), "trapani_mafia.ledger.euro_lavori", v)) {
 					Fase was = h.fase;
 					Rinascita.paga(h, day);
 					sms(p, c, "sms.pagato." + was.name().toLowerCase(Locale.ROOT), v.via(), String.valueOf(was.giorni));

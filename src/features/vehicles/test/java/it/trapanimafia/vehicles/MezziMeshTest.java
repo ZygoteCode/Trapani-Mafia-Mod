@@ -179,7 +179,7 @@ class MezziMeshTest {
 			for (Passata pass : Passata.values()) {
 				new VehicleModel(root, pass);
 			}
-			if (kind.soloFacce()) {
+			if (kind.pompieri()) {
 				for (String bone : new String[] {"vetri", "lampo_destro", "lampo_sinistro"}) {
 					assertNotNull(parts.apply(bone), name(file) + ": " + bone);
 				}

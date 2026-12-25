@@ -7,11 +7,7 @@ import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.core.provincia.Comuni.Problema;
 import it.trapanimafia.realestate.RealEstateService;
-import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.TrapaniWorld;
-import it.trapanimafia.world.city.CityEnums.PoiKind;
-import it.trapanimafia.world.city.CityFeatures.Poi;
-import it.trapanimafia.world.guide.Luoghi;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
@@ -34,7 +30,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * The counter of the town hall of each town (phase 20 [PV-31]): the residence, the permit for the market, what does not work. One asks, waits, comes back, signs. Who has the residence votes
@@ -51,7 +46,10 @@ public final class Municipio {
 				Codec.LONG.fieldOf("pronta").forGetter(Domanda::pronta), Codec.BOOL.fieldOf("bollo").forGetter(Domanda::bollo)).apply(i, Domanda::new));
 	}
 
-	/** All that the towns know of a player: where they live, until when they have a place at which market, what they are waiting for, where they voted last and on which day. */
+	/** What the permit of the rod is called among the permits, that are otherwise named after the town of their market. */
+	private static final String PESCA = "pesca_egadi";
+
+	/** All that the towns know of a player: where they live, until when they have a place at which market (and the permit of the rod), what they are waiting for, where they voted last and on which day. */
 	public record Fascicolo(String residenza, Map<String, Long> suolo, List<Domanda> domande, Map<String, Long> voti) {
 		static final Codec<Fascicolo> CODEC = RecordCodecBuilder.create(i -> i.group(Codec.STRING.optionalFieldOf("residenza", "").forGetter(Fascicolo::residenza), Codec.unboundedMap(Codec.STRING, Codec.LONG).optionalFieldOf("suolo", Map.of()).forGetter(Fascicolo::suolo),
 				Domanda.CODEC.listOf().optionalFieldOf("domande", List.of()).forGetter(Fascicolo::domande), Codec.unboundedMap(Codec.STRING, Codec.LONG).optionalFieldOf("voti", Map.of()).forGetter(Fascicolo::voti)).apply(i, Fascicolo::new));
@@ -86,8 +84,6 @@ public final class Municipio {
 		}
 	}
 
-	private static final Map<String, int[]> SEDI = new ConcurrentHashMap<>();
-
 	private Municipio() {
 	}
 
@@ -98,16 +94,7 @@ public final class Municipio {
 
 	/** Where the town hall of a comune is: before its door, or the middle of the town where the map has none; null while the map is not there. Both sides. */
 	public static int[] sede(String comune) {
-		int[] known = SEDI.get(comune);
-		if (known == null) {
-			int[] at = Piazze.centro(comune);
-			if (CityRepository.ready(at[0], at[1]) == null) {
-				return null;
-			}
-			Poi hall = Luoghi.vicini(at[0], at[1], 2_500, k -> k == PoiKind.TOWNHALL).stream().findFirst().orElse(null);
-			SEDI.put(comune, known = hall == null ? at : Luoghi.davanti(hall, at[0], at[1]));
-		}
-		return known;
+		return Piazze.municipio(comune);
 	}
 
 	/** Whether a player has a place of their own at the market of a town on a day. */
@@ -177,6 +164,10 @@ public final class Municipio {
 			dice(p, "senza_casa", ChatFormatting.GRAY, c.nome());
 			return;
 		}
+		if (what == Pratica.PESCA && (!q.comune.equals("favignana") || pesca(p, day))) {
+			dice(p, "pesca_no", ChatFormatting.GRAY);
+			return;
+		}
 		if (what == Pratica.SUOLO && (it.trapanimafia.world.live.Mercati.di(q.comune) == null || suolo(p, q.comune, day))) {
 			dice(p, "suolo_no", ChatFormatting.GRAY, c.nome());
 			return;
@@ -188,6 +179,20 @@ public final class Municipio {
 		if (what.bollo) {
 			dice(p, "serve_bollo", ChatFormatting.YELLOW, it.trapanimafia.economy.Money.format(Pratica.BOLLO));
 		}
+	}
+
+	/** Until which day a player may fish with a rod in the protected sea of the Egadi; long ago for who has never asked. */
+	public static long pescaFino(net.minecraft.world.entity.player.Player p) {
+		return p.getAttachedOrElse(FASCICOLO, Fascicolo.VUOTO).suolo.getOrDefault(PESCA, Long.MIN_VALUE);
+	}
+
+	static boolean pesca(ServerPlayer p, long day) {
+		return pescaFino(p) >= day;
+	}
+
+	/** Whether a player is of the islands: resident, or with a house there. The five years that the regulation asks for are not counted. */
+	static boolean isolano(ServerPlayer p) {
+		return p.getAttachedOrElse(FASCICOLO, Fascicolo.VUOTO).residenza.equals("favignana") || abita(p, "favignana");
 	}
 
 	/** Whether a player has a home in a town, bought or let. */
@@ -228,6 +233,11 @@ public final class Municipio {
 				Map<String, Long> places = new HashMap<>(f.suolo);
 				places.put(c.id(), day + Pratica.DURATA_SUOLO);
 				f = new Fascicolo(f.residenza, Map.copyOf(places), f.domande, f.voti);
+			}
+			case PESCA -> {
+				Map<String, Long> permits = new HashMap<>(f.suolo);
+				permits.put(PESCA, day + Pratica.DURATA_PESCA);
+				f = new Fascicolo(f.residenza, Map.copyOf(permits), f.domande, f.voti);
 			}
 			case SEGNALAZIONE -> {
 				Problema worst = Elezioni.pesante(c);

@@ -73,7 +73,7 @@ public final class Colture {
 		PANNELLO_SOLARE = block("pannello_solare", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(2).sound(BlockSoundSets.METAL).noOcclusion());
 		// what one walks on aboard a trawler of the small ports: the boat itself is drawn by the screen (PescherecciRenderer)
 		ResourceKey<Block> deck = ResourceKey.create(Registries.BLOCK, TrapaniIds.id("ponte_nave"));
-		PONTE_NAVE = Registry.register(BuiltInRegistries.BLOCK, deck, new Ponte(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(-1, 3_600_000).sound(BlockSoundSets.WOOD).noOcclusion().noLootTable()
+		PONTE_NAVE = Registry.register(BuiltInRegistries.BLOCK, deck, new Ponte(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(-1, 3_600_000).sound(BlockSoundSets.WOOD).noOcclusion().dynamicShape().noLootTable()
 				.isSuffocating((s, l, p) -> false).isValidSpawn((s, l, p, t) -> false).setId(deck)));
 		TELO_SERRA = block("telo_serra", Telo::new, BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(0.4f).sound(BlockSoundSets.WOOL).noOcclusion().isSuffocating((s, l, p) -> false)
 				.isRedstoneConductor((s, l, p) -> false));
@@ -129,10 +129,21 @@ public final class Colture {
 		}
 	}
 
-	/** The deck of a boat that is drawn by the screen: hard, and not to be seen. */
+	/** The deck of a boat that is drawn by the screen: hard while the boat is there, and not to be seen; when it has gone out to sea ({@link it.trapanimafia.world.live.mare.Uscite}) it is air. */
 	private static final class Ponte extends Block {
 		private Ponte(Properties properties) {
 			super(properties);
+		}
+
+		@Override
+		protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+			if (level instanceof net.minecraft.world.level.Level world && world.dimension() == TrapaniWorld.LEVEL) {
+				it.trapanimafia.world.live.mare.Uscite.Barca boat = it.trapanimafia.world.live.mare.Uscite.sopra(pos.getX(), pos.getZ());
+				if (boat != null && !it.trapanimafia.world.live.mare.Uscite.ferma(boat, world.getOverworldClockTime())) {
+					return net.minecraft.world.phys.shapes.Shapes.empty();
+				}
+			}
+			return net.minecraft.world.phys.shapes.Shapes.block();
 		}
 
 		@Override

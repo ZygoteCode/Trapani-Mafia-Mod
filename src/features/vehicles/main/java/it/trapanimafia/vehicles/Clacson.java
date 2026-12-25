@@ -41,7 +41,7 @@ public final class Clacson {
 
 	/** Whether its horn is the one with the air of the brakes: the lorries, the coaches, the big bus. */
 	static boolean pesante(VehicleType kind) {
-		return kind == VehicleType.CAMION || kind == VehicleType.CISTERNA || kind == VehicleType.CORRIERA || kind == VehicleType.AUTOBUS;
+		return kind == VehicleType.CAMION || kind == VehicleType.CISTERNA || kind == VehicleType.PIANALE || kind == VehicleType.CORRIERA || kind == VehicleType.AUTOBUS;
 	}
 
 	static void toot(ServerPlayer p) {

@@ -227,6 +227,9 @@ final class Fabric {
 					default -> lot < 60 ? "pavimento_marmo" : "pavimento_graniglia";
 				};
 			}
+			case COUNCIL -> {
+				return "pavimento_marmo";
+			}
 			case OFFICE, WAITING, MEETING, ARCHIVE, CLASSROOM -> {
 				return lot < 40 ? "pavimento_graniglia" : lot < 70 ? "pavimento_gres" : "pavimento_marmo";
 			}
@@ -412,7 +415,7 @@ final class Fabric {
 			return;
 		}
 		String lamp = in.trade == Trade.CASERMA && !s.use.tiled() ? "plafoniera_neon" : switch (s.use) {
-			case LIVING, DINING, LIVING_KITCHEN, STUDIO, BEDROOM, MEETING -> next - base >= 4 ? "lampadario" : "plafoniera";
+			case LIVING, DINING, LIVING_KITCHEN, STUDIO, BEDROOM, MEETING, COUNCIL -> next - base >= 4 ? "lampadario" : "plafoniera";
 			case WORKS, GARAGE, OFFICE, WAITING, CLASSROOM, ARCHIVE, BACKROOM, SHOP -> "plafoniera_neon";
 			default -> "plafoniera";
 		};
