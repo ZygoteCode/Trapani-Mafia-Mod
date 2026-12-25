@@ -47,7 +47,7 @@ public final class Rotte {
 	/** How far from the stop one may be when the run leaves. */
 	public static final double HERE = 48;
 	/** Minutes from Trapani: the stations of the line by Marsala; the islands. */
-	private static final Map<String, Integer> TRENO = Map.of("paceco", 7, "misiliscemi", 14, "marsala", 37, "petrosino", 49, "mazara_del_vallo", 60, "campobello_di_mazara", 74, "castelvetrano", 90);
+	private static final Map<String, Integer> TRENO = Map.of("paceco", 7, "misiliscemi", 14, "mozia", 21, "spagnuola", 30, "marsala", 37, "petrosino", 49, "mazara_del_vallo", 60, "campobello_di_mazara", 74, "castelvetrano", 90);
 	private static final Map<String, Integer> NAVE = Map.of("levanzo", 25, "favignana", 35, "marettimo", 75, "pantelleria", 450);
 	/** The night ferry: leaves Trapani at eleven, and Pantelleria at half past ten in the morning. */
 	private static final int SERA = 23 * 60, MATTINA = 10 * 60 + 30;
@@ -158,16 +158,23 @@ public final class Rotte {
 	public static List<String> mete(List<Luogo> qui, long day) {
 		List<String> all = new ArrayList<>();
 		Comuni.all().forEach(c -> all.add(c.id()));
-		all.addAll(List.of("levanzo", "marettimo"));
+		all.addAll(List.of("levanzo", "marettimo", "mozia", "spagnuola"));
 		all.removeIf(a -> qui.stream().noneMatch(l -> !corse(l, a, day).isEmpty() || !corse(l, a, day + 1).isEmpty()));
 		return all;
 	}
 
-	/** The name of a place: of a comune, or of an island that is not one. */
+	/** The comune whose page one reads on the way to a halt that is not one: the two of the Stagnone are in Marsala (phase 12 [SO 2]). */
+	static String pagina(String id) {
+		return id.equals("mozia") || id.equals("spagnuola") ? "marsala" : id;
+	}
+
+	/** The name of a place: of a comune, or of an island or a halt that is not one. */
 	public static String nome(String id) {
 		return switch (id) {
 			case "levanzo" -> "Levanzo";
 			case "marettimo" -> "Marettimo";
+			case "mozia" -> "Mozia-Birgi";
+			case "spagnuola" -> "Spagnuola";
 			default -> Comuni.of(id).nome();
 		};
 	}

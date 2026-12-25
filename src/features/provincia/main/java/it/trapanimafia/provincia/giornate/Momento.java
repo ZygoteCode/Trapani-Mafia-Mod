@@ -44,7 +44,7 @@ public record Momento(String id, String comune, List<Integer> cicli, List<Intege
 	/**
 	 * What one can do there.
 	 *
-	 * @param tipo   nothing, or: porta (from the pieces of kind a to those of kind b), lavora (every piece of kind l once), assaggia, ascolta, cammina, scegli, barca (to where {@code dato} is)
+	 * @param tipo   nothing, or: porta (from the pieces of kind a to those of kind b), lavora (every piece of kind l once), assaggia, ascolta, cammina, scegli, barca (to where {@code dato} is), gara and classifica (the hill climb)
 	 * @param volte  how many times; for ascolta how many lines, for cammina how many stops
 	 * @param prezzo what it costs, in cents
 	 * @param dato   what one is given: an item of the mod

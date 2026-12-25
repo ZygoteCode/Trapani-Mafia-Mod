@@ -21,6 +21,14 @@ public record CivicData(List<CivicData.Confiscation> confiscations, int nextId) 
 
 		/** Days the call stays open with no project before the building is left to decay. */
 		public static final int DECAY_AFTER = 3;
+		/** How many times the Comune publishes its call, how many days apart after the first; then the building goes to a post of the municipal police. */
+		public static final int BANDI = 5, OGNI = 4;
+
+		/** Which call is open on a day for a building nobody has asked for: from 1 on; more than {@link #BANDI} when they are over. Pure. */
+		public static int bando(Confiscation c, long day) {
+			long d = day - c.seizedDay() - 2 - DECAY_AFTER;
+			return d < 0 ? 1 : 2 + (int) (d / OGNI);
+		}
 
 		/**
 		 * The phase on {@code day}. Without a single project when the call should close, the call stays open and the

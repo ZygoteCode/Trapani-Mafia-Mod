@@ -60,6 +60,8 @@ public final class Impresa {
 	public long gareTurno = -1;
 	/** Somebody has asked for money, since a day, or -1; until when it has the town and the police beside it, for having reported it; what it has lost, that the Fund gives back. */
 	public long richiesta = -1, protetta = -1, danno;
+	/** Until when the firm is helped and watched by the Prefecture (the «prevenzione collaborativa»); -1 when it is not. */
+	public long tutoraggio = -1;
 	/** Entered in the white list of the Prefecture: nobody tries there. */
 	public boolean lista;
 	/** When it was closed, or -1. */
@@ -245,6 +247,11 @@ public final class Impresa {
 	 * Prefecture has the tender without them.
 	 */
 	private void cartello(long day) {
+		if (tutoraggio >= 0 && day >= tutoraggio) {
+			tutoraggio = -1;
+			fama = Math.min(100, fama + 6);
+			notizie.add("tutoraggio_fine");
+		}
 		if (subappalto >= 0 && day - subappalto >= RISPOSTA) {
 			subappalto = -1;
 		}
@@ -323,15 +330,34 @@ public final class Impresa {
 				}
 				if (!how.equals("vinta")) {
 					gara = null;
+				} else {
+					gara.verifica = day + 1; // before the work, the check of the Prefecture
 				}
 			}
 			return;
+		}
+		if (gara.verifica >= 0) {
+			if (day < gara.verifica) {
+				return;
+			}
+			gara.verifica = -1;
+			String word = antimafia(day);
+			notizie.add("antimafia_" + word);
+			if (word.equals("interdittiva")) { // the contract goes to who came after
+				gara = null;
+				lista = false;
+				fama = Math.max(0, fama - 20);
+				return;
+			}
+			if (word.equals("collabora")) {
+				tutoraggio = day + TUTORAGGIO;
+			}
 		}
 		if (!works) {
 			return;
 		}
 		if (dipendenti >= Gara.SERVONO && !sospesa()) {
-			incassa(gara.alGiorno());
+			incassa(tutoraggio >= 0 ? gara.alGiorno() * 96 / 100 : gara.alGiorno()); // the account set aside, whose every movement is seen, has its cost
 		} else {
 			gara.mancati++;
 			paga(3, Math.round(gara.alGiorno() * Forma.numero("gara_penale_percento") / 100));
@@ -341,6 +367,20 @@ public final class Impresa {
 			notizie.add(gara.mancati == 0 ? "gara_finita" : "gara_male");
 			gara = null;
 		}
+	}
+
+	/** How long the Prefecture stays beside a firm that somebody has got near to, in days. */
+	static final int TUTORAGGIO = 14;
+
+	/**
+	 * What the check says of who has won: «interdittiva» when they have made a pact with the others and it is about to come out, for a firm that shares out tenders cannot have public work;
+	 * «collabora» when somebody has got near them and they have not said so, or now and then by a supplier's fault: it works on, but watched and helped; «libera» for everybody else.
+	 */
+	public String antimafia(long day) {
+		if (scoperto >= 0) {
+			return "interdittiva";
+		}
+		return richiesta >= 0 && danno > 0 || tiro(day, 17) < 9 ? "collabora" : "libera";
 	}
 
 	/** How long one has to report it before something happens, how long the protection lasts. */

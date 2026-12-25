@@ -40,6 +40,8 @@ Anche senza ricercati, due agenti in servizio (Polizia o Carabinieri del censime
 - Al fermo il livello di ricerca si azzera, le denunce diventano "contestate", gli oggetti delle missioni illegali (il pizzino) vengono **sequestrati** e vieni portato davanti alla **centrale reale più vicina** (14 caserme e commissariati dai dati OSM).
 
 ## In centrale
+**Nei paesi** (`Places`, 25 dicembre 2026): la centrale è la stazione più vicina, anche in provincia; il tribunale è quello del circondario, Marsala per Marsala, Mazara, Castelvetrano, Campobello, Petrosino, Salemi, Vita e Pantelleria, Trapani per gli altri. Dove c'è, le cause piccole vanno dal giudice di pace.
+
 
 Schermata "Stato di fermo": luogo, agente, capi d'imputazione con gravità e testimoni, precedenti, difesa. Opzioni:
 - **Nomina un avvocato di fiducia** (`justice.lawyerFeeCents`, € 150): un avvocato vero del censimento (se ne conosci uno, lui), che ti scrive sul telefono e finisce nei contatti. Migliora le probabilità di assoluzione e allarga la sospensione condizionale.
@@ -136,6 +138,8 @@ Finiti i due cicli, la Procura chiude il programma e si torna a usare il proprio
 casi in più fasi con intercettazioni e pedinamenti, udienze rinviate con convocazione via telefono, avvocati giocatori che difendono altri giocatori.
 
 ## Il processo lungo dei reati delle organizzazioni (v0.11.0, fase 13)
+**Su tre anni** (25 dicembre 2026): la sentenza di primo grado arriva al diciassettesimo giorno, l'appello al trentatreesimo, la Cassazione al cinquantesimo: un ciclo di 28 giorni è un anno, e tre gradi non stanno in uno solo.
+
 
 Chi viene fermato per **estorsione** o **corruzione** e sceglie il processo non va per direttissima: comincia il processo lungo (`Processo`), in diciotto giorni di gioco **dichiarati** (nella realtà sono anni). Le accuse passano allo stato «a processo» (non si viene fermati di nuovo per le stesse) e i passi arrivano sul telefono dal Tribunale di Trapani:
 
@@ -153,6 +157,8 @@ Chi viene fermato per **estorsione** o **corruzione** e sceglie il processo non 
 Nessun passo cade nei giorni di tutta la città né il giorno dei Misteri: slitta al giorno dopo. La sentenza definitiva si sconta come quelle per direttissima (multa, lavori di pubblica utilità, pena sospesa, detenzione con cauzione), con la lettura del collegio.
 
 ## Il latitante immaginario e il 41-bis (v0.11.0, fase 13)
+**Le schede dei favoreggiatori** (25 dicembre 2026): tre persone lo aiutano, e ciascuna è una scheda. Chi si scopre chiedendo ai vicini ha un filo da tagliare (`/trapani taglia`, o il tasto nel messaggio): la spesa per due, la macchina della zia, le schede del telefono. Tagliati tutti e tre, dal casolare esce qualcuno.
+
 
 Ogni due cicli (al giorno 22) il capo dell'organizzazione con meno affiliati, tra quelli ancora liberi, **sfugge al mandato di cattura**: sparisce dalle strade e la Gazzetta lo mette nell'elenco immaginario dei latitanti più ricercati (`Latitanza`). I giocatori delle forze dell'ordine ricevono la notizia dalla sezione «catturandi» della Squadra Mobile. Lo aiutano **tre favoreggiatori**, mai tra medici, sacerdoti, insegnanti, infermieri, forze dell'ordine e magistrati: chiedendo ai residenti «Ha notato qualcosa di strano nel vicinato?», chi abita entro 45 blocchi da uno di loro e ha un po' di simpatia o di fiducia racconta quello che non torna. Con tutti e tre si trova il **casolare**, inventato, nel campo più grande della mappa: arrivandoci, i Cacciatori lo prendono, con l'elicottero sopra le campagne, senza conflitto a fuoco e senza trionfo (giustizia +20, € 500). Poi il **41-bis**: il capo sparisce dal mondo di gioco per sempre e la sua organizzazione perde coesione (due affiliati se ne vanno); il giornale racconta anche il protocollo «Liberi di scegliere» per i ragazzi delle famiglie coinvolte.
 

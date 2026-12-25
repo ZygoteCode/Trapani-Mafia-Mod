@@ -63,6 +63,9 @@ public final class VehicleRenderer extends LivingEntityRenderer<VehicleEntity, V
 		if (kind.bus()) {
 			addLayer(new InsegnaLinea(this, font, kind));
 		}
+		if (kind == VehicleType.UTILITARIA) {
+			addLayer(new NumeroDiGara(this, font));
+		}
 		SulManubrio.prese(kind, mesh == null ? null : MeshParts.prese(context.getResourceManager(), TrapaniIds.id(kind.id())));
 	}
 
@@ -108,6 +111,7 @@ public final class VehicleRenderer extends LivingEntityRenderer<VehicleEntity, V
 		state.beat = entity.tickCount + partialTick;
 		state.opera = entity.kind().pompieri() ? entity.opera().posa(entity.level().getGameTime() + partialTick) : it.trapanimafia.vehicles.Opera.Posa.FERMA;
 		state.words = null;
+		state.number = entity.kind() == VehicleType.UTILITARIA && !entity.sign().isEmpty() ? net.minecraft.network.chat.Component.literal(" " + entity.sign() + " ").getVisualOrderText() : null;
 		if (entity.kind().bus() && !entity.sign().isEmpty() && state.distanceToCameraSq < READABLE * READABLE) {
 			if (!(entity.drawn instanceof InsegnaLinea.Words ready) || !ready.sign().equals(entity.sign())) {
 				entity.drawn = InsegnaLinea.words(font, entity.sign(), entity.kind());

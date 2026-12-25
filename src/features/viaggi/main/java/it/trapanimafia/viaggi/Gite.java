@@ -97,7 +97,7 @@ public final class Gite {
 	static void parte(ServerPlayer p, Rotte.Corsa c, int late) {
 		p.stopRiding();
 		ON_THE_WAY.put(p.getUUID(), new InViaggio(c, late));
-		ServerPlayNetworking.send(p, new Gita(c.a().equals(Rotte.TRAPANI) ? c.da() : c.a(), c.a()));
+		ServerPlayNetworking.send(p, new Gita(Rotte.pagina(c.a().equals(Rotte.TRAPANI) ? c.da() : c.a()), c.a()));
 	}
 
 	/** The end of the way: the clock where the run gets there, for who plays alone; the player at the stop, on the quay, before the station. */

@@ -65,6 +65,19 @@ public final class Rito {
 		this.number = number;
 	}
 
+	/** Those of a town that are not of its patron: today the Misteri of Erice. */
+	private Rito(Comuni.Profilo town, String name, HolyWeek.Phase phase, Orario orario, int crowd, Gruppo... gruppi) {
+		this.name = name;
+		this.phase = phase;
+		cycle = -1;
+		this.orario = orario;
+		fromTheChurch = false;
+		this.crowd = crowd;
+		this.gruppi = List.of(gruppi);
+		paese = town;
+		number = 99;
+	}
+
 	/** What stands on the vara of a patron, by its name. */
 	static Gruppo vara(String patron) {
 		return patron.startsWith("Madonna") || patron.startsWith("Maria") ? Gruppo.MARIA : patron.contains("Crocifisso") ? Gruppo.CROCIFISSO : patron.startsWith("Santa ") ? Gruppo.SANTA : Gruppo.SANTO;
@@ -85,6 +98,30 @@ public final class Rito {
 			paesi = known = List.copyOf(out);
 		}
 		return known;
+	}
+
+	private static volatile List<Rito> tutti;
+
+	/**
+	 * Every one of the towns: those of the patrons and, on Good Friday, the Misteri of Erice, that go out of San Giuliano at two and are back in the evening:
+	 * six groups on the shoulders, up and down the cobbles, in silence (phase 12 [AE 5]).
+	 */
+	public static List<Rito> deiPaesi() {
+		List<Rito> known = tutti;
+		if (known == null) {
+			List<Rito> out = new ArrayList<>(paesi());
+			if (Percorso.haPaese("misteri_erice")) {
+				out.add(new Rito(Comuni.of("erice"), "MISTERI_ERICE", HolyWeek.Phase.GOOD_FRIDAY, Orario.straight(14, 22.3), 58,
+						Gruppo.ORTO, Gruppo.FLAGELLAZIONE, Gruppo.SPINE, Gruppo.CALVARIO, Gruppo.URNA, Gruppo.ADDOLORATA));
+			}
+			tutti = known = List.copyOf(out);
+		}
+		return known;
+	}
+
+	/** Whether it is the one of the patron of a town. */
+	public boolean patronale() {
+		return paese != null && phase == null;
 	}
 
 	/** That of a town, or null. */
@@ -112,7 +149,7 @@ public final class Rito {
 
 	/** How its texts begin: the patrons of the towns share theirs. */
 	public String key() {
-		return paese != null ? "patrono" : name.toLowerCase(Locale.ROOT);
+		return patronale() ? "patrono" : name.toLowerCase(Locale.ROOT);
 	}
 
 	/** Whether it leaves on a day. */
@@ -127,7 +164,7 @@ public final class Rito {
 
 	/** The name of its itinerary. */
 	public String itinerary() {
-		return paese != null ? Percorso.PAESE + paese.id() : !fromTheChurch ? key() : key() + (collegio() ? "_collegio" : "_purgatorio");
+		return paese != null ? Percorso.PAESE + (patronale() ? paese.id() : key()) : !fromTheChurch ? key() : key() + (collegio() ? "_collegio" : "_purgatorio");
 	}
 
 	public boolean mourning() {

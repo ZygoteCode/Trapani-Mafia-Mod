@@ -109,6 +109,9 @@ public final class Paesani {
 	/** The houses of a square nobody may live in, by their numbers: asked where the people are made, aside. */
 	public static volatile java.util.function.Function<CityRepository.Loaded, Set<Long>> riservate = square -> Set.of();
 
+	/** The group somebody of the towns belongs to, or nothing: from who they are and from nothing else, never from where they live. */
+	public static volatile java.util.function.Function<Resident, String> affiliato = r -> "";
+
 	/** The part of the province a key stands for: a square without what the city's own dataset covers, or that dataset without the comune of Trapani. */
 	private static Luogo place(long key, CityRepository.Loaded data) {
 		CityRepository.Loaded city = CityRepository.get();
@@ -150,6 +153,12 @@ public final class Paesani {
 		Luogo where = place(key, data);
 		PlaceBook places = new PlaceBook(data.data(), where);
 		Census census = CensusGenerator.generate(data.data(), places, seed, where, "paese:" + key + ":", FLATS, MOST);
+		for (Resident r : census.residents()) {
+			String group = affiliato.apply(r);
+			if (!group.isEmpty()) {
+				r.faction = group;
+			}
+		}
 		TrapaniMafiaMod.LOGGER.info("Gente della provincia, riquadro {}: {} persone in {} ms", key == HINTERLAND ? "attorno a Trapani" : (int) (key >> 32) + " " + (int) key, census.size(), (System.nanoTime() - t0) / 1_000_000);
 		return new Gente(key, census, places);
 	}

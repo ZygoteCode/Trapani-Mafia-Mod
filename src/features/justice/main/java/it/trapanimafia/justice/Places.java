@@ -16,14 +16,29 @@ final class Places {
 	private Places() {
 	}
 
+	/** The towns whose court is that of Marsala; the others go to Trapani. */
+	private static final java.util.Set<String> MARSALA = java.util.Set.of("marsala", "mazara_del_vallo", "castelvetrano", "campobello_di_mazara", "petrosino", "salemi", "vita", "pantelleria");
+	private static final int COURT_X = -6994, COURT_Z = 23283;
+	/** The maps the places found out of the city come from: their names are written there. */
+	private static final java.util.Map<Poi, CityRepository.Loaded> ALTROVE = java.util.Collections.synchronizedMap(new java.util.HashMap<>());
+
+	/** The nearest place of a kind: about there in the towns of the province, where there is one, or else in the city. For a court, that of the district one is in. */
 	static Poi nearest(PoiKind kind, double x, double z) {
-		CityRepository.Loaded city = CityRepository.get();
-		if (city == null) {
+		it.trapanimafia.core.provincia.Comuni.Profilo town = it.trapanimafia.core.provincia.Comuni.at(x, z);
+		if (kind == PoiKind.COURTHOUSE) {
+			return town != null && MARSALA.contains(town.id()) ? in(CityRepository.at(COURT_X, COURT_Z), kind, COURT_X, COURT_Z) : in(CityRepository.get(), kind, 0, 0);
+		}
+		Poi near = kind == PoiKind.PRISON || town == null ? null : in(CityRepository.at((int) x, (int) z), kind, x, z), city = in(CityRepository.get(), kind, x, z);
+		return near != null && (city == null || Math.hypot(near.blockX() - x, near.blockZ() - z) < Math.hypot(city.blockX() - x, city.blockZ() - z)) ? near : city;
+	}
+
+	private static Poi in(CityRepository.Loaded data, PoiKind kind, double x, double z) {
+		if (data == null) {
 			return null;
 		}
 		Poi best = null;
 		double bestD = Double.MAX_VALUE;
-		for (Poi poi : city.data().pois()) {
+		for (Poi poi : data.data().pois()) {
 			if (poi.kind() == kind) {
 				double d = Math.hypot(poi.blockX() - x, poi.blockZ() - z);
 				if (d < bestD) {
@@ -32,12 +47,26 @@ final class Places {
 				}
 			}
 		}
+		if (best != null && data != CityRepository.get()) {
+			ALTROVE.put(best, data);
+		}
 		return best;
 	}
 
+	/** Where the justice of the peace one goes to for the small things sits: in Marsala, Castelvetrano, Pantelleria, or in Trapani. */
+	static String pace(double x, double z) {
+		it.trapanimafia.core.provincia.Comuni.Profilo town = it.trapanimafia.core.provincia.Comuni.at(x, z);
+		return town == null ? "Trapani" : switch (town.id()) {
+			case "pantelleria" -> "Pantelleria";
+			case "castelvetrano", "campobello_di_mazara" -> "Castelvetrano";
+			case "marsala", "mazara_del_vallo", "petrosino", "salemi", "vita" -> "Marsala";
+			default -> "Trapani";
+		};
+	}
+
 	static String name(Poi poi) {
-		CityRepository.Loaded city = CityRepository.get();
-		if (poi == null || city == null) {
+		CityRepository.Loaded city = poi == null ? null : ALTROVE.getOrDefault(poi, CityRepository.get());
+		if (city == null) {
 			return "";
 		}
 		String n = city.data().string(poi.name());
@@ -54,7 +83,7 @@ final class Places {
 				level.getChunk((x >> 4) + dx, (z >> 4) + dz);
 			}
 		}
-		CityRepository.Loaded city = CityRepository.get();
+		CityRepository.Loaded here = CityRepository.get(), city = here != null && here.data().inRegion(x, z) ? here : CityRepository.at(x, z);
 		int sx = x, sz = z;
 		if (city != null) {
 			int b = CityLocator.buildingAt(city, x, z);

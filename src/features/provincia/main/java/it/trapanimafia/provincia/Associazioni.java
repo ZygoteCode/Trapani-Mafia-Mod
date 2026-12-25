@@ -227,10 +227,14 @@ public final class Associazioni implements DialogueOptions.Provider {
 
 	/** Beside the vara while it moves: a shoulder under the pole. */
 	private static void vara(ServerLevel city, ServerPlayer p, long day) {
-		for (Rito r : Rito.paesi()) {
-			VaraEntity v = r.on(day) ? Processioni.vara(r, 0) : null;
+		for (Rito r : Rito.deiPaesi()) {
+			VaraEntity v = null;
+			for (int k = 0; k < r.gruppi.size() && r.on(day); k++) { // the one of the six one walks beside
+				VaraEntity one = Processioni.vara(r, k);
+				v = one != null && (v == null || p.distanceToSqr(one) < p.distanceToSqr(v)) ? one : v;
+			}
 			if (v != null && v.going() && !p.isPassenger() && Math.hypot(p.getX() - v.getX(), p.getZ() - v.getZ()) < 3.6 && secondi(p, chiave(r.paese.id(), Tipo.PORTATORI), SOTTO, "sotto_la_vara")) {
-				p.sendSystemMessage(Component.translatable(KEY + "portata", r.paese.patrono().nome()).withStyle(ChatFormatting.GREEN));
+				p.sendSystemMessage(Component.translatable(KEY + "portata", r.patronale() ? r.paese.patrono().nome() : Component.translatable("trapani_mafia.vara.di_erice")).withStyle(ChatFormatting.GREEN));
 				fatto(p, r.paese.id(), Tipo.PORTATORI);
 			}
 		}

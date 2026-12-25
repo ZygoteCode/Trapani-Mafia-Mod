@@ -4,6 +4,8 @@ import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 
 /** Render state of a vehicle: the paint colour on top of the living-entity state. */
 public final class VehicleRenderState extends LivingEntityRenderState {
+	/** The number of who runs the hill climb, or null. */
+	net.minecraft.util.FormattedCharSequence number;
 	public int color;
 	/** Driven by the city with no player at the wheel: show the driver. */
 	public boolean cityDriver;

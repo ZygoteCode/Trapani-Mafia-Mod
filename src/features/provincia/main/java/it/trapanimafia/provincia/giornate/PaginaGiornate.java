@@ -165,7 +165,15 @@ public final class PaginaGiornate implements Pagine.Libro {
 				long next = m.prossimo(day + 1);
 				return daPrenotare(m, next, next >= 0 && Giornate.prenotato(p, m, next));
 			}
-			return foglio(m, m.aperto(day, CityCalendar.hour(clock)), t != null && t.m == m ? t.fatti : -1, Giornate.risposta(p, m, day), Giornate.racconta(m));
+			double hour = CityCalendar.hour(clock);
+			return foglio(m, m.aperto(day, hour), t != null && t.m == m ? t.fatti : -1, Giornate.risposta(p, m, day), Giornate.racconta(m),
+					w -> {
+						if (m.fare().tipo().equals("gara")) {
+							it.trapanimafia.provincia.Cronoscalata.foglio(w, p, day);
+						} else if (m.fare().tipo().equals("classifica")) {
+							it.trapanimafia.provincia.Cronoscalata.classifica(w, day, hour);
+						}
+					});
 		}
 
 		@Override
@@ -197,6 +205,11 @@ public final class PaginaGiornate implements Pagine.Libro {
 
 	/** The sheet: what it is, when, and what one can do now. {@code done} is how much one has done, -1 when one has not begun. Pure. */
 	static Pagina foglio(Momento m, boolean open, int done, int answer, boolean telling) {
+		return foglio(m, open, done, answer, telling, w -> {
+		});
+	}
+
+	static Pagina foglio(Momento m, boolean open, int done, int answer, boolean telling, java.util.function.Consumer<Pagina.Penna> more) {
 		Pagina.Penna w = new Pagina.Penna().titolo(Component.translatable(m.chiave("nome"))).piccolo(Component.literal(Comuni.of(m.comune()).nome() + ", ").append(ore(m))).testo(Component.translatable(m.chiave("che")));
 		Momento.Fare f = m.fare();
 		if (f.tipo().equals("scegli")) {
@@ -232,6 +245,7 @@ public final class PaginaGiornate implements Pagine.Libro {
 			}
 			case "barca" -> w.riga().tasto(f.prezzo() > 0 ? Component.translatable(m.chiave("tasto"), Money.format(f.prezzo())) : Component.translatable(m.chiave("tasto")), "giornata:barca");
 			case "assaggia" -> w.riga().tasto(f.prezzo() > 0 ? Component.translatable(m.chiave("tasto"), Money.format(f.prezzo())) : Component.translatable(m.chiave("tasto")), "giornata:assaggio");
+			case "gara", "classifica" -> more.accept(w);
 			default -> {
 			}
 		}

@@ -276,6 +276,10 @@ class CityPreviewTest {
 					up += raised ? 1 : 0;
 					System.out.println("  " + t[0] + " " + x + "," + it.trapanimafia.world.CityTerrain.standY(x, z) + "," + z + " " + raised);
 				}
+			} else if (v[0].equals("salita")) { // the straw at the bends of the hill climb
+				for (var straw : it.trapanimafia.provincia.Cronoscalata.balle()) {
+					up += town.raise(straw) ? 1 : 0;
+				}
 			} else if (v[0].equals("giornata")) { // one of the days of the province: giornata/<id>
 				var day2 = it.trapanimafia.provincia.giornate.Momento.di(v[1]);
 				for (var s : it.trapanimafia.provincia.giornate.Giornate.allestimento(day2)) {

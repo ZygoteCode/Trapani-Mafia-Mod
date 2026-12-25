@@ -140,8 +140,13 @@ public final class Giornate implements DialogueOptions.Provider {
 		it.trapanimafia.TrapaniMafiaMod.LOGGER.debug("Giornate salvate in {}", Salvati.VISTI.identifier());
 		dopo = new DelMondo<>("giornate_dopo", Dopo.CODEC.listOf(), List.of());
 		// when the first restoration of the Colombaia is over; the great feast of Calatafimi, when there is the money for it: one year in five
+		quando("maestrale", day -> it.trapanimafia.core.CityWeather.of(day) == it.trapanimafia.core.CityWeather.Wind.MAESTRALE);
 		quando("colombaia_finita", day -> day >= CityCalendar.CYCLE + 2L + it.trapanimafia.civic.edilizia.CantiereEdile.RESTAURO_DAYS);
 		quando("crocifisso", day -> Math.floorMod(Math.floorDiv(day, CityCalendar.CYCLE), 5) == 2);
+		// the evening after the great operation of the year, one year in three; the funeral of an invented boss, one in four; a prefect who is moved, one in five
+		quando("grande_arresto", day -> Math.floorMod(Math.floorDiv(day, CityCalendar.CYCLE), 3) == 1);
+		quando("funerale", day -> Math.floorMod(Math.floorDiv(day, CityCalendar.CYCLE), 4) == 3);
+		quando("prefetto", day -> Math.floorMod(Math.floorDiv(day, CityCalendar.CYCLE), 5) == 4);
 		SetUps.register((SetUps.Around) Giornate::cose);
 		Identifier first = TrapaniIds.id("giornate");
 		UseBlockCallback.EVENT.addPhaseOrdering(first, TrapaniIds.id("usi"));
@@ -586,6 +591,9 @@ public final class Giornate implements DialogueOptions.Provider {
 			prof = prof.withReputation(Profile.JUSTICE, w.giustizia());
 		}
 		FactionsFeature.setProfile(p, prof);
+		if (w.giustizia() > 0) {
+			it.trapanimafia.provincia.Anticorpi.aderisce(p.level().getServer(), m.comune());
+		}
 		if (w.soldi() > 0) {
 			EconomyService.earn(p, w.soldi(), false, "trapani_mafia.ledger.giornate", Comuni.of(m.comune()).nome());
 		}
@@ -602,7 +610,25 @@ public final class Giornate implements DialogueOptions.Provider {
 		}
 	}
 
-	static void da(ServerPlayer p, String item) {
+	/** What somebody has under a key (a time, a cup), or null. */
+	public static String ricordo(ServerPlayer p, String key) {
+		return visti(p).scelte().stream().filter(s -> s.startsWith(key)).map(s -> s.substring(key.length())).findFirst().orElse(null);
+	}
+
+	public static void ricorda(ServerPlayer p, String key, String value) {
+		Visti v = visti(p);
+		p.setAttached(Salvati.VISTI, new Visti(v.visti(), v.schede(), con(v.scelte().stream().filter(s -> !s.startsWith(key)).toList(), key + value)));
+	}
+
+	/** Somebody has done what a day asks for, as another part of the game has seen. */
+	public static void compiuta(ServerPlayer p, String id, long day) {
+		Momento m = Momento.di(id);
+		if (m != null) {
+			finito(p, m, day);
+		}
+	}
+
+	public static void da(ServerPlayer p, String item) {
 		p.getInventory().placeItemBackInInventory(new ItemStack(BuiltInRegistries.ITEM.getValue(TrapaniIds.id(item))), Prediction.SERVER_ONLY);
 	}
 
@@ -661,6 +687,12 @@ public final class Giornate implements DialogueOptions.Provider {
 				p.teleportTo(at[0], CityTerrain.standY(at[0], at[1]) + 0.1, at[1]);
 				city.playSound(null, p.blockPosition(), SoundEvents.BOAT_PADDLE_WATER, SoundSource.PLAYERS, 1f, 0.9f);
 				p.sendSystemMessage(Component.translatable(m.chiave("fatto")).withStyle(ChatFormatting.AQUA));
+			}
+			case "gara" -> {
+				if (m.fare().tipo().equals("gara")) {
+					Pagine.chiudi(p);
+					it.trapanimafia.provincia.Cronoscalata.parte(p);
+				}
 			}
 			case "assaggio" -> {
 				if (m.fare().prezzo() > 0 && !EconomyService.pay(p, m.fare().prezzo(), "trapani_mafia.ledger.giornate", Comuni.of(m.comune()).nome())) {

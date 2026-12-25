@@ -253,4 +253,27 @@ class ProcessioniTest {
 			assertTrue(best > 2.1 && best < 6, "beside the street, not in it: " + best);
 		}
 	}
+
+	/** The six groups of Erice go out on Good Friday, along the real streets and back, and there are shoulders enough up there for all of them [AE 5]. */
+	@Test
+	void theMisteriOfErice() {
+		Rito erice = Rito.deiPaesi().stream().filter(r -> !r.patronale()).findFirst().orElseThrow();
+		assertEquals(6, erice.gruppi.size());
+		assertTrue(erice.on(28 + it.trapanimafia.core.CityCalendar.MISTERI_DAY) && !erice.on(28 + 9));
+		assertEquals("misteri_erice", erice.key());
+		assertTrue(Rito.paesi().stream().allMatch(Rito::patronale), "the feasts are those of the patrons");
+		Percorso way = Percorso.of(null, erice.itinerary());
+		assertTrue(way.length() > 1_500 && way.length() < 2_600, "" + way.length());
+		double[] door = way.point(0, 0), end = way.point(way.length(), 0);
+		assertEquals(0, Math.hypot(door[0] - end[0], door[1] - end[1]), 3, "back into San Giuliano");
+		List<it.trapanimafia.residents.model.Resident> near = new java.util.ArrayList<>();
+		for (var g : it.trapanimafia.residents.sim.Paesani.around(door[0], door[1], 42)) {
+			g.census().residents().stream().filter(r -> r.home() != null && Math.hypot(r.home().doorX() - door[0], r.home().doorZ() - door[1]) < 6_500
+					&& "erice".equals(java.util.Optional.ofNullable(it.trapanimafia.core.provincia.Comuni.at(r.home().doorX(), r.home().doorZ())).map(it.trapanimafia.core.provincia.Comuni.Profilo::id).orElse(""))).forEach(near::add);
+		}
+		near.sort(java.util.Comparator.comparingDouble(r -> Math.hypot(r.home().doorX() - door[0], r.home().doorZ() - door[1])));
+		var teams = Squadre.of(near.subList(0, Math.min(900, near.size())), erice);
+		System.out.println("  Erice: " + near.size() + " persone, portatori " + teams.stream().map(t -> t.bearers().size()).toList() + ", ceri " + teams.stream().map(t -> t.before().size()).toList() + ", percorso " + Math.round(way.length()));
+		assertTrue(teams.stream().allMatch(t -> t.bearers().size() >= 6), "shoulders for all six");
+	}
 }

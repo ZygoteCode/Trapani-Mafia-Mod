@@ -172,7 +172,12 @@ public final class CivicFeature implements ModInitializer {
 	}
 
 	/** The social uses a call for projects can choose among. */
-	public static final List<String> CALL_USES = List.of("doposcuola", "biblioteca", "centro_giovanile", "centro_anziani", "antiracket", "cooperativa", "presidio", "palestra", "campetto");
+	public static final List<String> CALL_USES = List.of("doposcuola", "biblioteca", "centro_giovanile", "centro_anziani", "antiracket", "cooperativa", "presidio", "palestra", "campetto", "rifugio");
+
+	/** Whether a use is one nobody is told the address of: a home for women and children who have had to leave theirs. No plaque, no place on the map, no volunteers at the door. */
+	public static boolean riservato(String use) {
+		return "rifugio".equals(use);
+	}
 
 	/** Client -> server: refresh the "Comune" app ("aggiorna") or propose a use for a building ("proponi"). */
 	public record CallAction(String action, int id, String use) implements net.minecraft.network.protocol.common.custom.CustomPacketPayload {
@@ -284,8 +289,9 @@ public final class CivicFeature implements ModInitializer {
 			}
 			// an abandoned building is still an open call: a project can bring it back
 			boolean call = phase == CivicData.Phase.CONFISCATED || phase == CivicData.Phase.ABANDONED;
-			Call entry = new Call(c.id(), c.label(), call ? "bando" : phase.name().toLowerCase(java.util.Locale.ROOT),
-					t.toString(), mine, phase == CivicData.Phase.ABANDONED ? "abbandono" : call ? "" : c.use(), c.x(), c.z());
+			boolean hidden = !call && riservato(c.use());
+			Call entry = new Call(c.id(), hidden ? "trapani_mafia.civic.riservato" : c.label(), call ? "bando" : phase.name().toLowerCase(java.util.Locale.ROOT),
+					t.toString(), mine, phase == CivicData.Phase.ABANDONED ? "abbandono" : call ? "" : c.use(), hidden ? 0 : c.x(), hidden ? 0 : c.z());
 			(call ? open : done).add(entry);
 		}
 		java.util.Collections.reverse(done);
@@ -505,6 +511,7 @@ public final class CivicFeature implements ModInitializer {
 		};
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(server -> running = server);
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(server -> running = null);
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(server -> BANDI_DETTI.clear());
 		// a confiscated building that is now a post of the municipal police: the patrols come round sooner (docs/studi/MAFIA_E_ANTIMAFIA.md, 6.3)
 		it.trapanimafia.core.Presidi.near = (x, z) -> presidio(x, z);
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(server -> {
@@ -515,6 +522,7 @@ public final class CivicFeature implements ModInitializer {
 		CasaComune.register();
 		// "commercio libero": the committee of the shops that never pay the envelope
 		it.trapanimafia.core.ShopCommittee.setRegister(Committee::member);
+		it.trapanimafia.core.ShopCommittee.quanti = () -> running == null ? 0 : Committee.shops(running).size();
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(Committee::seed);
 		TrapaniEvents.CRIME_COMMITTED.register((player, kind, severity, where, victim) -> {
 			if ("estorsione".equals(kind)) {
@@ -753,7 +761,16 @@ public final class CivicFeature implements ModInitializer {
 		lastAssignedDay = day;
 		Component use = Component.translatable("trapani_mafia.civic.use." + c.use());
 		for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-			p.sendSystemMessage(Component.translatable("trapani_mafia.civic.assigned", c.label(), use, c.association()).withStyle(ChatFormatting.GOLD));
+			p.sendSystemMessage((riservato(c.use()) ? Component.translatable("trapani_mafia.civic.assigned_riservato") : Component.translatable("trapani_mafia.civic.assigned", c.label(), use, c.association())).withStyle(ChatFormatting.GOLD));
+		}
+	}
+
+	/** The calls that have been told of, by building and number. */
+	private static final java.util.Set<String> BANDI_DETTI = new java.util.HashSet<>();
+
+	private static void tellAll(MinecraftServer server, Component words) {
+		for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+			p.sendSystemMessage(words.copy().withStyle(ChatFormatting.GOLD));
 		}
 	}
 
@@ -782,6 +799,16 @@ public final class CivicFeature implements ModInitializer {
 			if (phase == CivicData.Phase.ABANDONED && ABANDONMENT_TOLD.add(now.id())) {
 				lastAbandonedDay = day; // nobody brought a project: the building stays shut
 			}
+			if (phase == CivicData.Phase.ABANDONED && now.proposals().isEmpty()) {
+				int call = CivicData.Phase.bando(now, day);
+				if (call > CivicData.Phase.BANDI) { // five calls for nothing: it goes to who watches over the quarter
+					now = now.decidedAs("presidio").restartedOn(day);
+					tellAll(server, Component.translatable("trapani_mafia.civic.bandi_finiti", now.label()));
+				} else if (BANDI_DETTI.add(now.id() + "/" + call)) {
+					lastCallDay = day;
+					tellAll(server, Component.translatable("trapani_mafia.civic.nuovo_bando", now.label(), call, CivicData.Phase.BANDI));
+				}
+			}
 			// the call closes when the works begin: the most proposed use wins
 			if (!now.decided() && !now.assigned() && (phase == CivicData.Phase.WORKS || phase == CivicData.Phase.OPEN)) {
 				String winner = now.winner();
@@ -804,7 +831,7 @@ public final class CivicFeature implements ModInitializer {
 				}
 			}
 			// the plaque is looked at once more in each session: older worlds have a wooden sign there
-			boolean plaque = phase == CivicData.Phase.OPEN && !PLAQUED.contains(now.id());
+			boolean plaque = phase == CivicData.Phase.OPEN && !PLAQUED.contains(now.id()) && !riservato(now.use());
 			if ((now.sign() != phase.ordinal() || plaque) && playerNear && city.getChunkSource().getChunkNow(now.x() >> 4, now.z() >> 4) != null) {
 				if (placeSign(city, now, phase)) {
 					now = now.withSign(phase);
@@ -814,7 +841,7 @@ public final class CivicFeature implements ModInitializer {
 				}
 			}
 			if (now.assigned()) {
-				keepVolunteers(city, now, playerNear && hour >= 9 && hour < 19);
+				keepVolunteers(city, now, playerNear && hour >= 9 && hour < 19 && !riservato(now.use()));
 			}
 			if (now != c) {
 				next = next.with(now);
@@ -831,7 +858,7 @@ public final class CivicFeature implements ModInitializer {
 			case SEIZED -> new String[]{"SOTTO SEQUESTRO", "Autorità", "giudiziaria", ""};
 			case CONFISCATED -> new String[]{"BENE CONFISCATO", "Bando del Comune", "per il riuso", "sociale"};
 			case WORKS -> new String[]{"LAVORI IN CORSO", "riuso sociale:", PLAQUE_USE.getOrDefault(c.use(), ""), ""};
-			case OPEN -> new String[]{"BENE CONFISCATO", "restituito alla", "collettività", PLAQUE_USE.getOrDefault(c.use(), "")};
+			case OPEN -> riservato(c.use()) ? new String[]{"", "", "", ""} : new String[]{"BENE CONFISCATO", "restituito alla", "collettività", PLAQUE_USE.getOrDefault(c.use(), "")};
 			case ABANDONED -> new String[]{"BENE CONFISCATO", "in abbandono:", "nessun progetto", "al bando"};
 		};
 		List<Component> out = new ArrayList<>(4);
@@ -937,7 +964,7 @@ public final class CivicFeature implements ModInitializer {
 					placed++;
 				}
 			}
-			if (phase == CivicData.Phase.OPEN && placePlaque(city, c, front, d)) {
+			if (phase == CivicData.Phase.OPEN && !riservato(c.use()) && placePlaque(city, c, front, d)) {
 				for (Direction side : new Direction[]{d.getClockWise(), d.getCounterClockWise()}) {
 					if (city.getBlockState(front.relative(side)).is(Blocks.PALE_OAK_SIGN)) {
 						city.setBlock(front.relative(side), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);

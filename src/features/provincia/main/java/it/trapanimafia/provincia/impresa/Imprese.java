@@ -332,6 +332,9 @@ public final class Imprese {
 			case "denuncia" -> {
 				long back = i.denuncia(day);
 				if (back >= 0) {
+					it.trapanimafia.provincia.Anticorpi.denuncia(server, i.comune);
+				}
+				if (back >= 0) {
 					p.sendSystemMessage(Component.translatable(K + (back > 0 ? "msg.denuncia_fondo" : "msg.denuncia"), Money.format(back)).withStyle(ChatFormatting.GREEN));
 					FactionsFeature.setProfile(p, FactionsFeature.profile(p).withReputation(Profile.CITY, 4));
 				}

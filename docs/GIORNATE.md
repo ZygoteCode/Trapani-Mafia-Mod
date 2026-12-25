@@ -1,6 +1,6 @@
 # Le giornate della provincia
 
-Feste, visite, lavori di un giorno, racconti e passeggiate nei paesi veri (25 dicembre 2026; avanzi delle fasi 9 e 12). Un motore solo, `provincia/giornate`, e un elenco in due file.
+Feste, visite, lavori di un giorno, racconti e passeggiate nei paesi veri (25 dicembre 2026; avanzi delle fasi 9 e 12: novantuno giornate). Un motore solo, `provincia/giornate`, e un elenco in due file.
 
 ## Che cosa si vede
 
@@ -15,8 +15,13 @@ Ogni giornata è una scena in un punto vero della provincia: i suoi pezzi, la su
 | scegliere | una domanda con due o tre risposte, e ciascuna ha un seguito, anche giorni dopo | il processo dei ragazzi, il gambero «freschissimo» |
 | visitare | schede da leggere davanti a leggii e vetrine, sempre lì | la Colombaia, Mozia, il Cretto |
 | imbarcarsi | si paga e si è dall'altra parte | la barca per Mozia |
+| correre | al volante, contro il tempo di chi ha un mezzo come il tuo | la cronoscalata dei dilettanti |
 
 Si arriva toccando un pezzo, o chiedendo a uno dei presenti «Che si fa qui?». L'app **«Giornate»** dice che cosa c'è oggi, domani e nei giorni dopo, quanto è lontano, ci porta con il navigatore, lo segna in agenda, e tiene il conto di ciò che si è visto comune per comune. Il giornale ne parla la mattina.
+
+**La cronoscalata del Monte Erice** (`provincia/Cronoscalata`). Il giorno 19 del ciclo, nella prima metà di settembre, la strada regionale 1 è chiusa dalla pianura alle mura: 5.733 metri presi dalla mappa, tanti quanti quelli veri. Diciotto macchine salgono una alla volta: dove si trova ognuna dipende solo dall'orologio, e c'è una macchina nel mondo solo vicino a qualcuno. Frenano ai tornanti (dodici, con le balle di paglia sul lato di fuori) e si fermano se c'è qualcuno sulla strada. Il giorno dopo tocca ai dilettanti, sugli ultimi 1.600 metri: si corre contro chi ha lo stesso mezzo, e i primi tre portano a casa una coppa. Non si scommette.
+
+**Le vele dello Stagnone** (`provincia/Kite`). Con il maestrale, da aprile a novembre, nove kitesurf vanno avanti e indietro davanti alle scuole vere della riva: li disegna il computer di chi guarda, dal solo orologio, senza mandare niente in rete.
 
 **La memoria.** Le giornate marcate `memoria` (Pizzolungo, la notte del Belìce, la rosa per Rita, il 21 marzo, i pannelli su Paolo Borsellino) non danno premi, non contano tra le cose viste e non hanno battute.
 

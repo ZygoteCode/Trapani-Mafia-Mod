@@ -55,6 +55,9 @@ public final class StatoProvincia {
 		public Sedute.Seduta seduta;
 		public Opere.Opera opera = new Opere.Opera();
 		public double decoro = 72;
+		/** The shops that have joined the committee of the free shops, -1 before they have been counted; the days of what has been reported in the last year [MP 5, 6]. */
+		public int liberi = -1;
+		public List<Long> denunce = new ArrayList<>();
 		public int rifiuti;
 		/** How each problem stands, in the order of {@link Problema}: 100 no problem at all, 0 the worst. */
 		public double[] indici = {60, 60, 60, 60, 60};
@@ -161,6 +164,7 @@ public final class StatoProvincia {
 		Sedute.avanza(this, day);
 		Acquedotto.avanza(this, day);
 		Demografia.avanza(this, day);
+		Anticorpi.avanza(this, day);
 		Rinascita.avanza(this, day);
 		Turismo.avanza(this, day);
 		it.trapanimafia.provincia.pompieri.Presidi.avanza(this, day);

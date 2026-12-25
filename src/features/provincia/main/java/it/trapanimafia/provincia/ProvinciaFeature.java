@@ -31,6 +31,9 @@ public final class ProvinciaFeature implements ModInitializer {
 		AlMare.register();
 		Opifici.register();
 		Officine.register();
+		Anticorpi.register();
+		Affiliati.register();
+		Cronoscalata.register();
 		it.trapanimafia.provincia.giornate.Giornate.register();
 		Conferimento.register();
 		Raccolta.register();

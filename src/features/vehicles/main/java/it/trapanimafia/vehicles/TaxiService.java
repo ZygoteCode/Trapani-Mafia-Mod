@@ -62,6 +62,8 @@ public final class TaxiService {
 		CompletableFuture<List<double[]>> approach;
 		CompletableFuture<List<double[]>> trip;
 		final PathDriver driver = new PathDriver();
+		/** The map it drives on: the city's, or that about a town. */
+		CityRepository.Loaded carta;
 		long since;
 		long fare;
 
@@ -116,13 +118,80 @@ public final class TaxiService {
 		return fare(Math.hypot(d.x() - fromX, d.z() - fromZ) * 1.35);
 	}
 
-	/** The places of the city a taxi knows, then the player's own. */
+	/** How the names of the places too far to be driven to in earnest begin: another town, or Trapani from a town (phase 20 [PV-10]). */
+	public static final String LONTANO = "lontano/";
+	/** Takes somebody to a town by a jump in time, as the coaches do: {player, comune, minutes, cents}. Set by the feature of the journeys, that comes later. */
+	@FunctionalInterface
+	public interface Viaggio {
+		void parte(ServerPlayer p, String comune, int minutes, long cents);
+	}
+
+	public static volatile Viaggio viaggio;
+
+	/** The map one is on: the city's, or that of the square of the province a town is in. */
+	private static CityRepository.Loaded carta(ServerPlayer p) {
+		CityRepository.Loaded city = CityRepository.get();
+		return city != null && city.data().inRegion(p.getBlockX(), p.getBlockZ()) ? city : CityRepository.at(p.getBlockX(), p.getBlockZ());
+	}
+
+	private static final Map<String, List<Destination>> PAESI = new HashMap<>();
+
+	/** What a taxi of a town knows: its station, its town hall, its hospital, its church, the sea; and the way to Trapani. */
+	private static synchronized List<Destination> paese(ServerPlayer p) {
+		it.trapanimafia.core.provincia.Comuni.Profilo town = it.trapanimafia.core.provincia.Comuni.at(p.getX(), p.getZ());
+		CityRepository.Loaded data = carta(p);
+		if (town == null || data == null) {
+			return List.of();
+		}
+		return PAESI.computeIfAbsent(town.id(), id -> {
+			it.trapanimafia.core.provincia.Fermate.Fermata stop = it.trapanimafia.core.provincia.Fermate.all().stream().filter(f -> f.comune().equals(id)).findFirst().orElse(null);
+			int[] centre = stop == null ? new int[] {p.getBlockX(), p.getBlockZ()} : new int[] {stop.x(), stop.z()};
+			List<Destination> list = new ArrayList<>();
+			list.add(new Destination("fermata", "trapani_mafia.taxi.dest.fermata", centre[0], centre[1]));
+			addPoi(list, data, centre, "stazione", "trapani_mafia.taxi.dest.stazione", PoiKind.TRAIN_STATION);
+			addPoi(list, data, centre, "porto", "trapani_mafia.taxi.dest.porto", PoiKind.FERRY_TERMINAL);
+			addPoi(list, data, centre, "municipio", "trapani_mafia.taxi.dest.municipio", PoiKind.TOWNHALL);
+			addPoi(list, data, centre, "ospedale", "trapani_mafia.taxi.dest.ospedale", PoiKind.HOSPITAL);
+			addPoi(list, data, centre, "chiesa", "trapani_mafia.taxi.dest.chiesa", PoiKind.PLACE_OF_WORSHIP);
+			addPoi(list, data, centre, "mare", "trapani_mafia.taxi.dest.mare", PoiKind.BEACH_RESORT);
+			if (!town.zona().equals("isole")) {
+				list.add(new Destination(LONTANO + "trapani", "Trapani", -300, 300));
+			}
+			return List.copyOf(list);
+		});
+	}
+
+	/** The other towns one can be taken to from the city: those one gets to by road. */
+	private static List<Destination> paesi() {
+		List<Destination> out = new ArrayList<>();
+		for (it.trapanimafia.core.provincia.Fermate.Fermata f : it.trapanimafia.core.provincia.Fermate.all()) {
+			it.trapanimafia.core.provincia.Comuni.Profilo c = it.trapanimafia.core.provincia.Comuni.of(f.comune());
+			if (c != null && f.mezzo() == it.trapanimafia.core.provincia.Fermate.Mezzo.CORRIERA && !c.zona().equals("isole") && !c.id().equals("trapani") && out.stream().noneMatch(d -> d.label().equals(c.nome()))) {
+				out.add(new Destination(LONTANO + c.id(), c.nome(), f.x(), f.z()));
+			}
+		}
+		return out;
+	}
+
+	/** How long a taxi takes to somewhere far, in minutes: sixty kilometres an hour on roads a third longer than the crow's way. */
+	static int minuti(double blocks) {
+		return (int) Math.max(8, Math.round(blocks * 1.35 / 1000));
+	}
+
+	/** The places of the city a taxi knows, then the player's own; in a town those of the town. */
 	public static List<Destination> destinations(ServerPlayer p) {
 		List<Destination> out = new ArrayList<>();
+		CityRepository.Loaded city = CityRepository.get();
+		if (city != null && !city.data().inRegion(p.getBlockX(), p.getBlockZ())) {
+			return paese(p);
+		}
 		for (Function<ServerPlayer, List<Destination>> f : PROVIDERS) {
 			out.addAll(f.apply(p));
 		}
 		out.addAll(places());
+		if (viaggio != null) {
+			out.addAll(paesi());
+		}
 		return out;
 	}
 
@@ -189,7 +258,7 @@ public final class TaxiService {
 			return "trapani_mafia.taxi.busy";
 		}
 		Destination d = destinations(p).stream().filter(x -> x.id().equals(destinationId)).findFirst().orElse(null);
-		CityRepository.Loaded city = CityRepository.get();
+		CityRepository.Loaded city = carta(p);
 		if (d == null || city == null || !(p.level() instanceof ServerLevel level) || level.dimension() != it.trapanimafia.world.TrapaniWorld.LEVEL) {
 			return "trapani_mafia.taxi.none";
 		}
@@ -203,6 +272,7 @@ public final class TaxiService {
 			return "trapani_mafia.taxi.none";
 		}
 		Ride ride = new Ride(p.getUUID(), d);
+		ride.carta = city;
 		long now = level.getGameTime(), clock = level.getOverworldClockTime();
 		ride.since = now;
 		ALTRI.vivono(CODA, now, it.trapanimafia.core.CityCalendar.day(clock), it.trapanimafia.core.CityCalendar.hour(clock), rate > 100);
@@ -243,7 +313,7 @@ public final class TaxiService {
 			}
 			return best;
 		}, Util.backgroundExecutor());
-		ride.trip = CompletableFuture.supplyAsync(() -> RouteFinder.drive(city.data(), city.index(), px, pz, d.x(), d.z()), Util.backgroundExecutor());
+		ride.trip = d.id().startsWith(LONTANO) ? CompletableFuture.completedFuture(List.of()) : CompletableFuture.supplyAsync(() -> RouteFinder.drive(city.data(), city.index(), px, pz, d.x(), d.z()), Util.backgroundExecutor());
 		ride.since = level.getGameTime();
 		ride.phase = Phase.DISPATCH;
 		p.sendSystemMessage(Component.translatable("trapani_mafia.taxi.coming", label(d)).withStyle(ChatFormatting.YELLOW));
@@ -337,7 +407,7 @@ public final class TaxiService {
 		switch (r.phase) {
 			case CODA -> {
 				if (CODA.servito(p.getUUID())) {
-					CityRepository.Loaded data = CityRepository.get();
+					CityRepository.Loaded data = r.carta;
 					if (data == null || !parte(city, data, p, r)) {
 						p.sendSystemMessage(Component.translatable("trapani_mafia.taxi.none").withStyle(ChatFormatting.GRAY));
 						return false;
@@ -371,6 +441,17 @@ public final class TaxiService {
 			}
 			case WAITING -> {
 				if (r.taxi.isRemoved()) {
+					return false;
+				}
+				if (r.taxi.hasPassenger(p) && r.destination.id().startsWith(LONTANO)) { // the rest of the way is told, not driven
+					if (viaggio == null) {
+						return false;
+					}
+					double far = Math.hypot(r.destination.x() - p.getX(), r.destination.z() - p.getZ());
+					long cents = Math.min(fare(far * 1.35), EconomyService.wallet(p).total());
+					EconomyService.pay(p, cents, "trapani_mafia.ledger.taxi", "Taxi");
+					p.stopRiding();
+					viaggio.parte(p, r.destination.id().substring(LONTANO.length()), minuti(far), cents);
 					return false;
 				}
 				if (r.taxi.hasPassenger(p)) {

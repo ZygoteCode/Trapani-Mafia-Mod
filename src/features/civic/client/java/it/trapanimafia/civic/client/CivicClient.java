@@ -157,7 +157,7 @@ public final class CivicClient implements ClientModInitializer {
 							? net.minecraft.network.chat.Component.translatable(c.label()) : net.minecraft.network.chat.Component.literal(c.label())), x, y, w, 0xFF20242B);
 					continue;
 				}
-				y = wrap(g, font, net.minecraft.network.chat.Component.literal(c.label()).withStyle(net.minecraft.ChatFormatting.BOLD), x, y, w, 0xFF20242B);
+				y = wrap(g, font, (c.label().startsWith("trapani_mafia.") ? net.minecraft.network.chat.Component.translatable(c.label()) : net.minecraft.network.chat.Component.literal(c.label())).withStyle(net.minecraft.ChatFormatting.BOLD), x, y, w, 0xFF20242B);
 				if (c.phase().equals("bando")) {
 					y = wrap(g, font, net.minecraft.network.chat.Component.translatable("trapani_mafia.civic.app.open_call"), x, y, w, 0xFF2E7D4F);
 					if (c.use().equals("abbandono")) {

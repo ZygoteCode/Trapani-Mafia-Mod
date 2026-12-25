@@ -89,6 +89,43 @@ class FestaPaeseTest {
 		Files.writeString(Path.of("build/paesi.json"), new GsonBuilder().disableHtmlEscaping().create().toJson(all).replace("\"},\"", "\"},\n\"").replace("},\"", "},\n\"") + "\n");
 	}
 
+	/** {@code TRAPANI_FESTE=erice}: the way of the Misteri of Erice, by the streets of the real one, added to the file without touching the others. */
+	@Test
+	void theMisteriOfErice() throws Exception {
+		if (!"erice".equals(System.getenv("TRAPANI_FESTE"))) {
+			return;
+		}
+		CityRepository.Loaded data = CityRepository.at(6690, -1943);
+		int[] door = {6702, -1945}, church = {6720, -1949};
+		List<it.trapanimafia.world.route.StreetRoute.Step> steps = new java.util.ArrayList<>();
+		steps.add(it.trapanimafia.world.route.StreetRoute.Step.at(door[0], door[1]));
+		for (String s : List.of("Via San Francesco", "Via Vittorio Emanuele", "@6245,-1935", "Via Vito Carvini", "Via Tommaso Guarrasi", "@6540,-2106", "Via Vittorio Emanuele", "Via Generale Giuseppe Salerno", "@6499,-1999", "Via Giuseppe Fontana",
+				"Via Antonio Cordici", "Via Gian Filippo Guarnotti")) {
+			steps.add(s.startsWith("@") ? it.trapanimafia.world.route.StreetRoute.Step.at(Integer.parseInt(s.substring(1, s.indexOf(','))), Integer.parseInt(s.substring(s.indexOf(',') + 1))) : it.trapanimafia.world.route.StreetRoute.Step.street(s));
+		}
+		steps.add(it.trapanimafia.world.route.StreetRoute.Step.at(door[0], door[1]));
+		var way = it.trapanimafia.world.route.StreetRoute.follow(data.data(), data.index(), steps);
+		JsonArray points = new JsonArray();
+		List<double[]> line = new java.util.ArrayList<>();
+		line.add(new double[] {church[0], church[1]});
+		line.addAll(way.line());
+		line.add(new double[] {church[0], church[1]});
+		for (double[] p : Percorso.pulita(line)) {
+			JsonArray one = new JsonArray();
+			one.add(Math.round(p[0] * 10) / 10.0);
+			one.add(Math.round(p[1] * 10) / 10.0);
+			points.add(one);
+		}
+		JsonObject o = new JsonObject();
+		o.addProperty("chiesa", "Chiesa di San Giuliano");
+		o.add("linea", points);
+		Path file = Path.of("src/features/events/main/resources/data/trapani_mafia/processioni/paesi.json");
+		JsonObject all = com.google.gson.JsonParser.parseString(Files.readString(file)).getAsJsonObject();
+		all.add("misteri_erice", o);
+		Files.writeString(file, new GsonBuilder().disableHtmlEscaping().create().toJson(all).replace("},\"", "},\n\"") + "\n");
+		System.out.println("  Misteri di Erice: " + Math.round(way.length()) + " metri, " + points.size() + " punti, passi " + java.util.Arrays.toString(way.steps()));
+	}
+
 	private static int mx(Building b) {
 		return (b.shape().minX + b.shape().maxX) / 20;
 	}

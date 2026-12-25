@@ -26,9 +26,9 @@ import java.util.SplittableRandom;
  * the Cassation in Rome, off the map, told by the phone. The sentence that becomes final is served as the quick ones are.
  */
 final class Processo {
-	/** The steps, and the day of each from the arrest. */
+	/** The steps, and the day of each from the arrest: the first degree within the year, the appeal the year after, Rome towards the end of that one [MP 17]. */
 	enum Fase {
-		CONVALIDA(0), RIESAME(2), AVVISO(5), GUP(8), DIBATTIMENTO_1(11), DIBATTIMENTO_2(14), SENTENZA(17), APPELLO(19), CASSAZIONE(21), DEFINITIVA(22);
+		CONVALIDA(0), RIESAME(2), AVVISO(5), GUP(8), DIBATTIMENTO_1(11), DIBATTIMENTO_2(14), SENTENZA(17), APPELLO(33), CASSAZIONE(50), DEFINITIVA(51);
 
 		final int day;
 

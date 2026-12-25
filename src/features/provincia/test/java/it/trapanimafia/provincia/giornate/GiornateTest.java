@@ -386,6 +386,8 @@ class GiornateTest {
 					words.add("tasto");
 					assertNotNull(Momento.di(m.fare().dato()), m.id() + ": " + m.fare().dato());
 				}
+				case "gara" -> assertEquals("cronoscalata", m.fare().dato());
+				case "classifica" -> assertTrue(m.frasi() > 0);
 				case "" -> assertTrue(m.schede() > 0 || m.frasi() > 0, m.id() + ": nothing to do");
 				default -> throw new AssertionError(m.id() + ": " + m.fare().tipo());
 			}

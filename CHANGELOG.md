@@ -17,9 +17,15 @@
 - **Agenda, gruppi e foto dei pizzini** sul telefono. I pizzini, però, andavano stracciati: se ti arrestano, il giudice li legge.
 
 ### Le giornate della provincia
-- **Sessantacinque cose da vedere e da fare nei paesi veri**: gli altari di pane di Salemi, l'aglio rosso raccolto di sera, la duminiara di Marettimo, i capperi prima dell'alba, il cannolo di Dattilo da tenere con due mani, il polpo cuoco del carnevale di Valderice.
+- **Novantuno cose da vedere e da fare nei paesi veri**: gli altari di pane di Salemi, l'aglio rosso raccolto di sera, la duminiara di Marettimo, i capperi prima dell'alba, il cannolo di Dattilo da tenere con due mani, il polpo cuoco del carnevale di Valderice.
 - **Posti da visitare**: il museo della Colombaia a restauro finito, Mozia (ci si va in barca), il Cretto, Poggioreale vecchia, la via del sale, Favignana in bici, e una nave romana sul fondo del mare di Marausa.
 - **L'app «Giornate»** dice che cosa c'è oggi e domani, ti ci porta e tiene il conto di quello che hai visto.
+- **I Misteri di Erice**: sei vare a spalla sui ciottoli, per le vie vere, senza banda. Puoi dare la spalla anche tu.
+- **La cronoscalata del Monte Erice**: strada chiusa, diciotto macchine una alla volta, e il giorno dopo tocca a te. Coppe per i primi tre, niente scommesse.
+- **Con il maestrale lo Stagnone si riempie di vele**: c'è chi salta, e una scuola che cerca braccia per gonfiare.
+- **Anticorpi**: i negozi che non pagano, chi denuncia, i posti dove si ricorda, paese per paese. Se vedi qualcuno entrare in bottega «per salutare», puoi andarlo a raccontare.
+- **Il latitante si prende tagliando i fili**: la spesa per due, la macchina della zia, il telefono.
+- **Scelte difficili**: il circolo che chiede una quota, il fornitore imposto, il voto promesso, l'albergo confiscato sul mare. Ogni risposta ha un seguito.
 - **La memoria**, senza premi: Pizzolungo, la notte del Belice, una rosa per Rita Atria, i nomi letti il 21 marzo.
 
 ### Per strada

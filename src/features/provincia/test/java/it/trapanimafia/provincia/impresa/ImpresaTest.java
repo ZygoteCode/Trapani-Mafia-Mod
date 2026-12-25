@@ -87,7 +87,11 @@ class ImpresaTest {
 				long in = i.ricavi;
 				i.fino(i.giorno + 18);
 				assertTrue(i.gara == null && i.notizie.contains("gara_finita"));
-				assertEquals(offer, i.ricavi - in, 20);
+				if (i.notizie.contains("antimafia_collabora")) { // the account set aside has its cost, as long as it lasts
+					assertTrue(i.ricavi - in >= offer * 0.96 - 40 && i.ricavi - in < offer);
+				} else {
+					assertEquals(offer, i.ricavi - in, 20);
+				}
 			} else if (i.notizie.contains("gara_anomala")) {
 				strange++;
 				assertTrue(off > 25);

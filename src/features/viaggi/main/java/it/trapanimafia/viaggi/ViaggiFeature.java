@@ -49,6 +49,12 @@ public final class ViaggiFeature implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		// the taxi that takes one to another town, or home from one: the way is told as for the coaches (phase 20 [PV-10])
+		it.trapanimafia.vehicles.TaxiService.viaggio = (p, town, minutes, cents) -> {
+			int now = (int) Math.round(it.trapanimafia.core.CityCalendar.hour(p.level().getOverworldClockTime()) * 60);
+			it.trapanimafia.core.provincia.Comuni.Profilo here = it.trapanimafia.core.provincia.Comuni.at(p.getX(), p.getZ());
+			Gite.parte(p, new Rotte.Corsa(here == null ? Rotte.TRAPANI : here.id(), town, it.trapanimafia.core.provincia.Fermate.Mezzo.CORRIERA, "", now, now + minutes, cents), 0);
+		};
 		for (Biglietteria.Linea line : Biglietteria.Linea.values()) {
 			Biglietteria.TICKETS.put(line, TrapaniItems.register(line.item, Item::new, new Item.Properties().stacksTo(16)));
 		}

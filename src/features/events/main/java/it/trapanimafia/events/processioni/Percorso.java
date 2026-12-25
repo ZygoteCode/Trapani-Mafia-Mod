@@ -254,6 +254,11 @@ public final class Percorso {
 		return List.copyOf(out);
 	}
 
+	/** The same, for who writes the ways down. */
+	public static List<double[]> pulita(List<double[]> line) {
+		return clean(line, null);
+	}
+
 	private static double far(double[] a, double[] b) {
 		return Math.hypot(a[0] - b[0], a[1] - b[1]);
 	}

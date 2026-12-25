@@ -39,6 +39,7 @@ RINGS, LID = (W, 0, 48), (W, 16, 48)
 BREAD, CRUST, ORANGE, LEMON = (q(B, k, 0) for k in range(4))
 PASTA, SHELL, RICOTTA, FRUIT = (q(B, k, 1) for k in range(4))
 PINK, SKY, SUNNY, MINT = (q(C, k, 0) for k in range(4))
+CORAL_C = PINK
 SKIN, INK, SILVER, GRASS = (q(C, k, 1) for k in range(4))
 FACE = q(C, 0, 2, 2, 2)
 STARS, CHECK = q(C, 2, 2), q(C, 3, 2)
@@ -670,10 +671,122 @@ def kites():
     p.write()
 
 
+def lantern():
+    """A white paper lantern on the ground, with its little flame."""
+    p = Piece("lanterna_bianca", G, W)
+    p.box("base", (4.4, 0, 4.4), (11.6, 1, 11.6), OAK, ALL)
+    p.box("carta", (4.8, 1, 4.8), (11.2, 11, 11.2), WHITE, SIDES)
+    for k, (x, z) in enumerate(((4.4, 4.4), (10.8, 4.4), (4.4, 10.8), (10.8, 10.8))):
+        p.box("asta_%d" % k, (x, 1, z), (x + 0.8, 11.6, z + 0.8), OAK, SIDES + " up")
+    p.box("cera", (7, 1, 7), (9, 3.4, 9), YELLOW, SIDES + " up")
+    p.box("fiamma", (7.5, 3.4, 7.5), (8.5, 5.6, 8.5), CORAL, ALL)
+    p.box("filo", (7.7, 12.8, 5), (8.3, 13.4, 11), OAK, ALL)
+    for k, z in enumerate((5, 10.4)):
+        p.box("filo_%d" % k, (7.7, 11, z), (8.3, 12.8, z + 0.6), OAK, SIDES)
+    p.write()
+
+
+def bust():
+    """The statue found in the garden of a villa: plaster, a toga, laurels, a gold watch, sunglasses, a pigeon who has said what it thinks. Two blocks wide, three high."""
+    p = Piece("statua_boss", G, W, C)
+    p.box("plinto_1", (2, 0, -1), (30, 3, 15), STONE, SIDES + " up")
+    p.box("plinto_2", (4, 3, 1), (28, 12, 13), STONE, SIDES + " up")
+    p.box("targa", (9, 5, 0.6), (23, 10, 1), BRASS, "north up down east west")
+    p.box("veste", (8, 12, 3), (24, 31, 12), PAPER, SIDES + " up")
+    p.box("piega_1", (7.4, 13, 2.4), (13, 30, 3.4), WHITE, "north east west", turn=("z", 12, (10, 20, 3)))
+    p.box("piega_2", (12, 12.6, 2.2), (18, 29, 3.2), WHITE, "north east west", turn=("z", 22.5, (15, 20, 3)))
+    p.box("toga", (14, 24, 2), (25, 32, 12.6), WHITE, ALL, turn=("z", 22.5, (20, 28, 7)))
+    p.box("petto", (9, 26, 3.4), (23, 32, 11.6), PAPER, SIDES + " up")
+    p.box("braccio_giu", (4.6, 17, 5), (8.4, 31, 9.6), PAPER, ALL)
+    p.box("mano_giu", (4.8, 14, 5.2), (8.2, 17, 9.4), PAPER, ALL)
+    p.box("orologio", (4.3, 17, 4.7), (8.7, 18.8, 9.9), BRASS, SIDES)
+    p.box("braccio_su", (23.6, 28, 5), (27.4, 41, 9.6), PAPER, ALL, turn=("z", -22.5, (25, 30, 7)))
+    p.box("mano_su", (28.4, 38.6, 5.2), (32, 42.6, 9.4), PAPER, ALL)
+    p.box("collo", (13.4, 32, 5), (18.6, 34, 10), PAPER, SIDES)
+    p.box("testa", (11.6, 34, 3.4), (20.4, 43.4, 12), PAPER, ALL)
+    p.box("mento", (12.6, 33, 3), (19.4, 35, 4), PAPER, ALL)
+    p.box("naso", (15.2, 37, 2), (16.8, 40, 3.4), PAPER, ALL)
+    for k, x in enumerate((12, 16.6)):
+        p.box("occhiale_%d" % k, (x, 39, 2.9), (x + 3.4, 41.2, 3.4), DARK, "north up down east west")
+    p.box("ponte_occhiali", (15.4, 40, 2.8), (16.6, 40.6, 3.4), BRASS, "north up down")
+    p.box("alloro_1", (11.2, 42, 3), (20.8, 44, 12.4), BRASS, SIDES + " up")
+    for k in range(5):
+        p.box("foglia_%d" % k, (11.4 + 1.9 * k, 43.4, 2.8), (12.8 + 1.9 * k, 45.6, 3.4), BRASS, ALL, turn=("z", -20 + 10 * k, (12 + 1.9 * k, 43.4, 3)))
+    p.box("piccione", (14.6, 44, 6), (17.4, 46.4, 10), STEEL, ALL)
+    p.box("piccione_testa", (15.2, 45.6, 4.8), (16.8, 47.4, 6.4), DARK, ALL)
+    p.box("becco", (15.7, 46.2, 4.2), (16.3, 46.7, 4.8), YELLOW, ALL)
+    p.box("opinione", (14.9, 38, 3.2), (16, 44, 3.39), WHITE, "north")
+    p.write()
+
+
+def kite():
+    """A kite parked on the sand, standing on its two tips: the tube filled with air in front, the sail behind it, the bridles, a handful of sand that keeps it down. Three blocks wide."""
+    p = Piece("aquilone_kite", C, G, K)
+    n, points = 9, []
+    for k in range(n + 1):
+        a = math.pi * k / n
+        points.append((24 - 22 * math.cos(a), 1.6 + 21 * math.sin(a) ** 0.8))
+    paint = (CORAL_C, SUNNY, SKY, SUNNY, CORAL_C, SUNNY, SKY, SUNNY, CORAL_C)
+    for k in range(n):
+        (x0, y0), (x1, y1) = points[k], points[k + 1]
+        cx, cy, long, turn = (x0 + x1) / 2, (y0 + y1) / 2, math.hypot(x1 - x0, y1 - y0) + 0.7, math.degrees(math.atan2(y1 - y0, x1 - x0))
+        while turn > 45: turn -= 90  # noqa: E701
+        while turn < -45: turn += 90  # noqa: E701
+        flat = abs(y1 - y0) < abs(x1 - x0)
+        w, h = (long / 2, 1.5) if flat else (1.5, long / 2)
+        p.box("tubo_%d" % k, (cx - w, cy - h, 1), (cx + w, cy + h, 4), WHITE, ALL, turn=("z", turn, (cx, cy, 2)))
+        w, h = (long / 2, 0.25) if flat else (0.25, long / 2)
+        p.box("vela_%d" % k, (cx - w, cy - h, 4), (cx + w, cy + h, 14.6), paint[k], ALL, turn=("z", turn, (cx, cy, 9)))
+        if k in (2, 6):  # the ribs filled with air along the sail
+            p.box("costa_%d" % k, (cx - 0.7, cy - 0.7, 3), (cx + 0.7, cy + 0.7, 13.4), WHITE, ALL, turn=("z", turn, (cx, cy, 9)))
+    p.box("sabbia", (0.4, 0, 3), (7, 2.2, 12), SAND, SIDES + " up")
+    p.box("barra", (14, 0, 13.2), (34, 0.9, 14.1), INK, ALL)
+    p.box("chicken", (23.2, 0, 12.4), (24.8, 1.6, 15), CORAL_C, SIDES + " up")
+    p.write()
+
+
+def kite_board():
+    """The board of who rides the kite, stuck upright in the sand, with its straps, and the harness hung on it."""
+    p = Piece("tavola_kite", C, G)
+    lean = ("x", -10, (8, 0, 8))
+    p.box("tavola", (4.6, 0, 7.4), (11.4, 27, 8.2), SKY, ALL, turn=lean)
+    p.box("punta", (5.6, 27, 7.4), (10.4, 28.4, 8.2), SKY, ALL, turn=lean)
+    for k, y in enumerate((8, 18)):
+        p.box("pedana_%d" % k, (5.2, y, 7), (10.8, y + 4, 7.4), INK, ALL, turn=lean)
+        p.box("fascia_%d" % k, (5, y + 1, 5.8), (11, y + 3, 6.3), SUNNY, ALL, turn=lean)
+        for j, x in enumerate((5, 10.5)):
+            p.box("lato_%d_%d" % (k, j), (x, y + 1, 6.3), (x + 0.5, y + 3, 7.2), SUNNY, ALL, turn=lean)
+    p.box("maniglia", (7.2, 13.4, 6.4), (8.8, 16.6, 7), WHITE, ALL, turn=lean)
+    p.box("trapezio", (3.8, 19.4, 8.3), (12.2, 24, 9.5), INK, ALL, turn=lean)
+    p.box("gancio", (7, 20.6, 9.5), (9, 22.6, 10.3), SILVER, ALL, turn=lean)
+    p.write()
+
+
+def cups():
+    """The cup of who comes first, second, third: a foot of marble, a stem, a bowl with two handles."""
+    for name, metal in (("coppa_oro", BRASS), ("coppa_argento", STEEL), ("coppa_bronzo", TERRA)):
+        p = Piece(name, G, W)
+        p.box("marmo", (4.6, 0, 4.6), (11.4, 3, 11.4), DARK, ALL)
+        p.box("targa", (5.6, 0.8, 4.4), (10.4, 2.2, 4.6), metal, "north up down east west")
+        p.box("piede", (6, 3, 6), (10, 4, 10), metal, ALL)
+        p.box("gambo", (7.3, 4, 7.3), (8.7, 6.6, 8.7), metal, SIDES)
+        p.box("nodo", (6.8, 5, 6.8), (9.2, 5.9, 9.2), metal, ALL)
+        p.box("coppa_giu", (6.2, 6.6, 6.2), (9.8, 8, 9.8), metal, ALL)
+        p.box("coppa", (5.2, 8, 5.2), (10.8, 13, 10.8), metal, SIDES + " down")
+        p.box("fondo", (5.6, 9.4, 5.6), (10.4, 9.8, 10.4), metal, "up")
+        for k, (a, b) in enumerate((((4.7, 13, 4.7), (11.3, 13.8, 5.7)), ((4.7, 13, 10.3), (11.3, 13.8, 11.3)), ((4.7, 13, 5.7), (5.7, 13.8, 10.3)), ((10.3, 13, 5.7), (11.3, 13.8, 10.3)))):
+            p.box("orlo_%d" % k, a, b, metal, ALL)
+        for k, x in enumerate((2.6, 11.4)):
+            p.box("ansa_su_%d" % k, (x, 12, 7.5), (x + 2, 12.8, 8.5), metal, ALL)
+            p.box("ansa_%d" % k, (2.6 if k == 0 else 12.6, 9, 7.5), (3.4 if k == 0 else 13.4, 12, 8.5), metal, ALL)
+            p.box("ansa_giu_%d" % k, (x, 8.4, 7.5), (x + 2.8 - 0.8 * k, 9.2, 8.5), metal, ALL)
+        p.write()
+
+
 if __name__ == "__main__":
     draft.OUT = os.path.join(PACK, "models", "block", "giornate")
     shutil.rmtree(draft.OUT, ignore_errors=True)
     textures()
-    for what in (lectern, cases, panels, rope, cell_door, seabed, bonfire, bales, altar, garlic, pasta, floats, arch, boat, singer, kites):
+    for what in (lectern, cases, panels, rope, cell_door, seabed, bonfire, bales, altar, garlic, pasta, floats, arch, boat, singer, kites, lantern, bust, kite, kite_board, cups):
         what()
     print("drafts in", draft.OUT, len(os.listdir(draft.OUT)))

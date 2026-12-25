@@ -38,10 +38,14 @@ Admin e autotest: `/trapani confisca` sequestra e assegna subito un immobile vic
 Il bene confiscato è un magazzino, un negozio o un ufficio con almeno 75 metri quadrati a piano terra (v0.11.0: deve poterci stare della gente), vicino alla casa dell'affiliato immaginario, con una porta su strada, mai un monumento, una chiesa, una scuola o una casa, e (dalla v0.8.0) **mai un edificio che contiene un'attività o un ufficio con un nome reale**: le insegne e il riquadro del luogo mostrerebbero un'attività vera come bene di un'organizzazione.
 
 ## Senza progetti, l'abbandono (v0.8.0)
+**Fino a cinque bandi** (25 dicembre 2026): un bene che nessuno chiede ha un altro bando ogni quattro giorni, fino al quinto; poi diventa un presidio della Polizia Municipale. Tra gli usi c'è la **casa rifugio**, per chi ha dovuto lasciare la sua: niente targa, niente segno sulla mappa, nessun volontario alla porta, e nell'app solo «Indirizzo riservato».
+
 
 Il bando per il riuso si chiude quando arriva almeno una proposta. Se il giorno dei lavori non c'è nessun progetto, il bando resta aperto; dopo tre giorni il bene è **in abbandono**: cartello «BENE CONFISCATO / in abbandono: / nessun progetto / al bando», ragnatele ai lati della porta, una notizia sulla Gazzetta della Falce. Nell'app «Comune» resta tra i bandi aperti, con l'avviso. Una proposta tardiva fa ripartire tutto: i lavori cominciano il giorno dopo e il bene apre quello successivo. Nella realtà molti beni destinati restano inutilizzati per anni (studio [MAFIA_E_ANTIMAFIA.md](studi/MAFIA_E_ANTIMAFIA.md), idea 2).
 
 ## Commercio libero: il comitato dei negozi che non pagano (v0.5.0)
+**In tutta la provincia** (`provincia/Anticorpi`, 25 dicembre 2026): ogni comune ha il suo conto dei negozi liberi e delle denunce dell'ultimo anno, che crescono quando qualcuno denuncia o dà una mano nei posti giusti. L'app «Anticorpi» li somma, ha un termometro e porta in quei posti. Nel tardo pomeriggio qualcuno di uno dei quattro gruppi immaginari (`Affiliati`: chi, dipende dalla persona e mai dal paese) passa in una bottega «per salutare»: si vede che cosa gli rispondono, e lo si può raccontare alla stazione più vicina.
+
 
 Ispirato al consumo critico delle campagne antiracket (studio [studi/MAFIA_E_ANTIMAFIA.md](studi/MAFIA_E_ANTIMAFIA.md), idee 6-8; il comitato e lo slogan del gioco sono di fantasia):
 

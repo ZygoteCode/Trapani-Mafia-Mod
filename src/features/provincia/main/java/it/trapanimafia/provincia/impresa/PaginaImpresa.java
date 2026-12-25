@@ -167,12 +167,15 @@ public final class PaginaImpresa {
 		if (!i.vincitrice.isEmpty()) {
 			w.piccolo(t("ultima_gara", i.vincitrice, i.vincitriceRibasso));
 		}
+		if (i.tutoraggio >= 0) {
+			w.avviso(t("tutoraggio", giorni(Math.max(0, i.tutoraggio - day))));
+		}
 		if (!Ditte.tutte().isEmpty()) {
 			w.tasto(t("tasto.ditte"), "impresa:ditte");
 		}
 		if (i.gara != null) {
 			Component what = t("gara." + i.gara.oggetto);
-			w.testo(i.gara.vinta ? t("gara_lavora", what, giorni(i.gara.restano), Money.format(i.gara.alGiorno())) : t("gara_buste", what, i.gara.ribasso()));
+			w.testo(i.gara.vinta && i.gara.verifica >= 0 ? t("gara_verifica", what) : i.gara.vinta ? t("gara_lavora", what, giorni(i.gara.restano), Money.format(i.gara.alGiorno())) : t("gara_buste", what, i.gara.ribasso()));
 			if (i.gara.vinta && i.dipendenti < Gara.SERVONO) {
 				w.male(t("gara_mani", Gara.SERVONO));
 			}

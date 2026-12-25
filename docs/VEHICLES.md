@@ -96,6 +96,8 @@ I semafori stanno dove li segna OpenStreetMap (`highway=traffic_signals`, 29 nel
 - i chunk generati prima di questa versione non hanno i pali: lì le lanterne non vengono toccate.
 
 ## Taxi
+**Fuori città** (25 dicembre 2026): i taxi si chiamano anche nei paesi, e per un paese lontano la corsa è un viaggio con il salto di tempo dichiarato, come la corriera. A Marettimo le chiavi della macchina non servono: si gira a piedi. **La cronoscalata** (`provincia/Cronoscalata`, [GIORNATE.md](GIORNATE.md)) mette un numero sulle porte e sul cofano (`NumeroDiGara`).
+
 
 App **Taxi** del telefono (`TaxiService`, percorsi di `RouteFinder.drive`, coperto da `DriveRouteTest`):
 - si sceglie una destinazione: **casa** (se ne hai una), stazione ferroviaria, stazione marittima, Cattedrale, Torre di Ligny, Santuario dell'Annunziata, Mercato del Pesce, Palazzo di Giustizia, ospedale, municipio, Via Fardella; accanto a ognuna la tariffa stimata;

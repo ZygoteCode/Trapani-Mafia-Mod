@@ -49,4 +49,23 @@ class ProvinceMessageTest {
 			System.out.println(zone + " -> " + at[0] + "," + at[1] + " yaw " + at[2] + " · " + here.street() + " · " + here.quarter());
 		}
 	}
+
+	/** Every other week the car waits on a provincial road, on the side of the zone, far from every town: nobody can say whose it is. */
+	@Test
+	void outOnTheProvincialRoad() {
+		var map = it.trapanimafia.core.provincia.Mappa.get();
+		int found = 0;
+		for (ProvincialGroup.Zone zone : ProvincialGroup.Zone.values()) {
+			int[] at = ProvinceMessage.sullaProvinciale(zone, 8);
+			if (at == null) {
+				continue;
+			}
+			found++;
+			double far = Math.hypot(at[0] - ProvinceMessage.CENTRE_X, at[1] - ProvinceMessage.CENTRE_Z);
+			assertTrue(far > ProvinceMessage.VICINO - 100 && far < ProvinceMessage.LONTANO + 100, zone + " " + far);
+			assertTrue(map.localita.stream().noneMatch(q -> Math.hypot(q.x() - at[0], q.z() - at[1]) < ProvinceMessage.DAI_PAESI - 60), zone + ": a town is near");
+		}
+		System.out.println("  lettere sulla provinciale: " + found + " zone su " + ProvincialGroup.Zone.values().length);
+		assertTrue(found >= 5, "" + found);
+	}
 }

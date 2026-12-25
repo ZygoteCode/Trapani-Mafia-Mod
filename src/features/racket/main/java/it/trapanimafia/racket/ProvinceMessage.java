@@ -126,11 +126,12 @@ public final class ProvinceMessage {
 		if (to == null || to.group() == null) {
 			return null;
 		}
-		int[] at = meetingPoint(to.group().zone());
+		long day = day(p);
+		// one week at the edge of the comune, the next out on a provincial road, far from every town: a group is never paired with one
+		int[] far = Math.floorMod(Math.floorDiv(day, (long) EVERY_DAYS), 2) == 1 ? sullaProvinciale(to.group().zone(), day) : null, at = far != null ? far : meetingPoint(to.group().zone());
 		if (at == null) {
 			return null;
 		}
-		long day = day(p);
 		String id = MissionsFeature.newId(p);
 		Mission m = new Mission(id, TEMPLATE, List.of(to.group().nameKey(), to.group().zone().key(),
 				"trapani_mafia.mission.messaggio_provincia.purpose." + to.purpose(), to.group().id(), Integer.toString(at[2])),
@@ -146,8 +147,8 @@ public final class ProvinceMessage {
 		};
 		p.getInventory().add(PizzinoItem.sealed(MissionsFeature.PIZZINO, letter[0], letter[1], id));
 		PhoneService.message(p, f.leader(), f.id(),
-				"C'è na littra sigillata pi l'amici dâ pruvincia. A machina aspetta ô cunfini dû comuni. Un l'apriri.",
-				"C'è una lettera sigillata per gli amici della provincia. La macchina aspetta al confine del comune. Non aprirla.");
+				far != null ? "C'è na littra sigillata pi l'amici dâ pruvincia. A machina aspetta supra a pruvinciali, luntanu dî paisi. Un l'apriri." : "C'è na littra sigillata pi l'amici dâ pruvincia. A machina aspetta ô cunfini dû comuni. Un l'apriri.",
+				far != null ? "C'è una lettera sigillata per gli amici della provincia. La macchina aspetta sulla provinciale, lontano dai paesi. Non aprirla." : "C'è una lettera sigillata per gli amici della provincia. La macchina aspetta al confine del comune. Non aprirla.");
 		return m;
 	}
 
@@ -169,6 +170,44 @@ public final class ProvinceMessage {
 			int[] at = walkIn(city, e);
 			if (at != null) {
 				return at;
+			}
+		}
+		return null;
+	}
+
+	/** How far from the city the meeting on a provincial road is, and how far from any town or hamlet, in blocks. */
+	static final double VICINO = 5_000, LONTANO = 15_000, DAI_PAESI = 1_300;
+
+	/**
+	 * A place on a provincial road on the side of a zone, in the open country: so far from every town that nobody can say whose it is, on a road where a car can stop, with no name about to be avoided.
+	 * Returns {x, z, yaw along the road}, or null when there is none.
+	 */
+	static int[] sullaProvinciale(ProvincialGroup.Zone zone, long seed) {
+		it.trapanimafia.core.provincia.Mappa map = it.trapanimafia.core.provincia.Mappa.get();
+		double[] dir = direction(zone);
+		double len = Math.hypot(dir[0], dir[1]);
+		List<int[]> all = new ArrayList<>();
+		for (it.trapanimafia.core.provincia.Mappa.Strada s : map.strade) {
+			if (s.tipo().equals("motorway") || s.tipo().equals("trunk")) {
+				continue;
+			}
+			int[] l = map.linea(s);
+			for (int k = 2; k + 1 < l.length; k += 6) {
+				double x = l[k] - CENTRE_X, z = l[k + 1] - CENTRE_Z, far = Math.hypot(x, z);
+				if (far > VICINO && far < LONTANO && (x * dir[0] + z * dir[1]) / far / len > 0.55) {
+					int px = l[k], pz = l[k + 1];
+					if (map.localita.stream().noneMatch(q -> Math.hypot(q.x() - px, q.z() - pz) < DAI_PAESI)) {
+						all.add(new int[] {px, pz, (int) Math.round(Math.toDegrees(Math.atan2(-(px - l[k - 2]), pz - l[k - 1])))});
+					}
+				}
+			}
+		}
+		all.sort(java.util.Comparator.comparingLong(a -> it.trapanimafia.world.gen.CityHash.mix(a[0] * 31L + a[1] + seed * 7919L)));
+		for (int[] a : all.subList(0, Math.min(16, all.size()))) {
+			CityRepository.Loaded data = CityRepository.at(a[0], a[1]);
+			CityLocator.StreetHit hit = data == null ? null : CityLocator.nearestStreet(data, a[0], a[1], 30);
+			if (hit != null && roadside(hit) && !avoided(hit.name()) && Riguardo.near(data, hit.x(), hit.z(), Riguardo.QUIET) == null) {
+				return new int[] {hit.x(), hit.z(), a[2]};
 			}
 		}
 		return null;

@@ -15,6 +15,8 @@ public final class Gara {
 	public long base, offerta, giorno;
 	public int restano, mancati;
 	public boolean vinta;
+	/** Until when the Prefecture looks into who has won, a day; -1 when it is done, or when there is nothing to look into. */
+	public long verifica = -1;
 	/** Who has won when one has not, and how much under the price. */
 	public String altri = "";
 	public int altriRibasso;

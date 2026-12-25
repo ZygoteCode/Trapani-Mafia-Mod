@@ -49,7 +49,11 @@ final class Latitanza implements DialogueOptions.Provider {
 	static final long REWARD_CENTS = 50_000;
 
 	/** The register: who is on the run and since when, his helpers and who of them is known, the farmhouse, the bosses under the 41-bis. */
-	record Data(String capo, long since, List<String> helpers, List<String> known, List<String> detained, long caught) {
+	record Data(String capo, long since, List<String> helpers, List<String> known, List<String> detained, long caught, List<String> cut) {
+		Data(String capo, long since, List<String> helpers, List<String> known, List<String> detained, long caught) {
+			this(capo, since, helpers, known, detained, caught, List.of());
+		}
+
 		static final Data NONE = new Data("", Long.MIN_VALUE, List.of(), List.of(), List.of(), Long.MIN_VALUE);
 		static final Codec<Data> CODEC = RecordCodecBuilder.create(i -> i.group(
 				Codec.STRING.optionalFieldOf("capo", "").forGetter(Data::capo),
@@ -57,7 +61,8 @@ final class Latitanza implements DialogueOptions.Provider {
 				Codec.STRING.listOf().optionalFieldOf("helpers", List.of()).forGetter(Data::helpers),
 				Codec.STRING.listOf().optionalFieldOf("known", List.of()).forGetter(Data::known),
 				Codec.STRING.listOf().optionalFieldOf("detained", List.of()).forGetter(Data::detained),
-				Codec.LONG.optionalFieldOf("caught", Long.MIN_VALUE).forGetter(Data::caught)
+				Codec.LONG.optionalFieldOf("caught", Long.MIN_VALUE).forGetter(Data::caught),
+				Codec.STRING.listOf().optionalFieldOf("cut", List.of()).forGetter(Data::cut)
 		).apply(i, Data::new));
 
 		boolean onTheRun() {
@@ -65,7 +70,7 @@ final class Latitanza implements DialogueOptions.Provider {
 		}
 
 		boolean found() {
-			return onTheRun() && known.size() >= helpers.size() && !helpers.isEmpty();
+			return onTheRun() && cut.size() >= helpers.size() && !helpers.isEmpty();
 		}
 
 		Data knows(String helper) {
@@ -74,7 +79,17 @@ final class Latitanza implements DialogueOptions.Provider {
 			}
 			List<String> k = new ArrayList<>(known);
 			k.add(helper);
-			return new Data(capo, since, helpers, List.copyOf(k), detained, caught);
+			return new Data(capo, since, helpers, List.copyOf(k), detained, caught, cut);
+		}
+
+		/** The thread of a helper who is known is cut: what they did for him nobody does any more [MP 16]. */
+		Data cuts(String helper) {
+			if (cut.contains(helper) || !known.contains(helper)) {
+				return this;
+			}
+			List<String> k = new ArrayList<>(cut);
+			k.add(helper);
+			return new Data(capo, since, helpers, known, detained, caught, List.copyOf(k));
 		}
 
 		Data caughtOn(long day) {
@@ -89,6 +104,17 @@ final class Latitanza implements DialogueOptions.Provider {
 
 	static void register() {
 		DialogueOptions.register(new Latitanza());
+		it.trapanimafia.core.TrapaniCommands.contribute((root, context) -> root.then(net.minecraft.commands.Commands.literal("taglia")
+				.executes(c -> {
+					Data d = data(c.getSource().getServer());
+					if (d.onTheRun() && "forze_ordine".equals(FactionsFeature.profile(c.getSource().getPlayerOrException()).role())) {
+						schede(c.getSource().getPlayerOrException(), d);
+						return 1;
+					}
+					return taglia(c.getSource().getPlayerOrException(), 0);
+				})
+				.then(net.minecraft.commands.Commands.argument("scheda", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, HELPERS))
+						.executes(c -> taglia(c.getSource().getPlayerOrException(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "scheda"))))));
 		Capi.gone = who -> now.capo().equals(who.name()) || now.detained().contains(who.name());
 		NewsDesk.addSpecial(day -> day == escapedDay ? "trapani_mafia.news.special.latitante"
 				: now.caught() != Long.MIN_VALUE && day == now.caught() ? "trapani_mafia.news.special.catturato"
@@ -304,10 +330,55 @@ final class Latitanza implements DialogueOptions.Provider {
 		Resident who = ResidentsFeature.resident(UUID.fromString(helper));
 		p.sendSystemMessage(Component.translatable("trapani_mafia.latitanza.indizio", who == null ? "" : who.fullName(), d.known().size(), d.helpers().size())
 				.withStyle(ChatFormatting.AQUA));
-		if (d.found()) {
+		schede(p, d);
+		return DialogueOptions.Reply.of(Dialogue.say(npc, r, p, "latitante_visto", null).orElse(null));
+	}
+
+	/** The cards of the helpers: who is known and what each does for him, with the thread to cut; who is not known yet. */
+	private static void schede(ServerPlayer p, Data d) {
+		p.sendSystemMessage(Component.translatable("trapani_mafia.latitanza.schede", d.cut().size(), d.helpers().size()).withStyle(ChatFormatting.GOLD));
+		for (int k = 0; k < d.helpers().size(); k++) {
+			String h = d.helpers().get(k);
+			if (!d.known().contains(h)) {
+				p.sendSystemMessage(Component.translatable("trapani_mafia.latitanza.scheda_ignota", k + 1).withStyle(ChatFormatting.DARK_GRAY));
+				continue;
+			}
+			Resident who = ResidentsFeature.resident(UUID.fromString(h));
+			Component thread = Component.translatable("trapani_mafia.latitanza.filo." + k % 3);
+			net.minecraft.network.chat.MutableComponent line = Component.translatable("trapani_mafia.latitanza.scheda", who == null ? "?" : who.fullName(), thread);
+			if (d.cut().contains(h)) {
+				line = line.withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.STRIKETHROUGH);
+			} else {
+				int n = k + 1;
+				line.append(" ").append(Component.translatable("trapani_mafia.latitanza.taglia").withStyle(s -> s.withColor(ChatFormatting.AQUA).withUnderlined(true)
+						.withClickEvent(new net.minecraft.network.chat.ClickEvent.RunCommand("/trapani taglia " + n))));
+			}
+			p.sendSystemMessage(line);
+		}
+	}
+
+	/** One of the threads is cut: without shopping, without a car, without a telephone nobody stays hidden for long. */
+	private static int taglia(ServerPlayer p, int n) {
+		MinecraftServer server = p.level().getServer();
+		Data d = data(server);
+		if (!d.onTheRun() || !"forze_ordine".equals(FactionsFeature.profile(p).role()) || n < 1 || n > d.helpers().size()) {
+			p.sendSystemMessage(Component.translatable("trapani_mafia.latitanza.niente").withStyle(ChatFormatting.GRAY));
+			return 0;
+		}
+		Data next = d.cuts(d.helpers().get(n - 1));
+		if (next == d) {
+			schede(p, d);
+			return 0;
+		}
+		save(server, next);
+		p.level().playSound(null, p.blockPosition(), SoundEvents.SHEARS_SNIP, SoundSource.PLAYERS, 1f, 0.9f);
+		p.sendSystemMessage(Component.translatable("trapani_mafia.latitanza.tagliato." + (n - 1) % 3).withStyle(ChatFormatting.AQUA));
+		if (next.found()) {
 			Vec3 at = farmhouse();
 			p.sendSystemMessage(Component.translatable("trapani_mafia.latitanza.casolare", at == null ? 0 : (int) at.x, at == null ? 0 : (int) at.z).withStyle(ChatFormatting.GOLD));
+		} else {
+			schede(p, next);
 		}
-		return DialogueOptions.Reply.of(Dialogue.say(npc, r, p, "latitante_visto", null).orElse(null));
+		return 1;
 	}
 }

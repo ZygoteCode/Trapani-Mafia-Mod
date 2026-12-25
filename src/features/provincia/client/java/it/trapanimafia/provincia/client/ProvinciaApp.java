@@ -124,6 +124,8 @@ final class ProvinciaApp implements PhoneApps.App {
 			}
 		});
 		PhoneApps.register(new ProvinciaApp());
+		KiteRenderer.register();
+		PhoneApps.register(new it.trapanimafia.realestate.client.PaginaApp("anticorpi", Component.translatable("trapani_mafia.phone.app.anticorpi"), 0xFF3B7A57, "Ant", 27, null, 48));
 		PhoneApps.register(new it.trapanimafia.realestate.client.PaginaApp("giornate", Component.translatable("trapani_mafia.phone.app.giornate"), 0xFFD9822B, "Gio", 8, null, 48));
 	}
 
@@ -1269,6 +1271,9 @@ final class ProvinciaApp implements PhoneApps.App {
 		y = trip(g, font, x, y + 2, w, c.id());
 		if (c.id().equals("favignana")) {
 			y = trip(g, font, x, trip(g, font, x, y, w, "levanzo"), w, "marettimo");
+		}
+		if (c.id().equals("marsala")) { // the two halts of the train by the Stagnone (phase 12 [SO 2])
+			y = trip(g, font, x, trip(g, font, x, y, w, "mozia"), w, "spagnuola");
 		}
 		// there by oneself: on foot, by scooter, by car (phase 20 [PV-38])
 		var place = it.trapanimafia.core.provincia.Mappa.get().confini(c.istat());

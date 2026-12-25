@@ -65,6 +65,10 @@ public final class Vigilanza {
 			int[] at = Piazze.centro("trapani");
 			out.add(new Servizio(city, "trapani", at[0], at[1], (city.equals("misteri") ? 14 : 17) - PRIMA, 24));
 		}
+		if (c == CityCalendar.MISTERI_DAY) {
+			int[] up = Piazze.centro("erice");
+			out.add(new Servizio("misteri", "erice", up[0], up[1], 14.5 - PRIMA, 21));
+		}
 		for (Rito r : Rito.paesi()) {
 			if (r.on(day)) {
 				int[] at = Piazze.centro(r.paese.id());

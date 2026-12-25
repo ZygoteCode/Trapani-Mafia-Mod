@@ -12,6 +12,9 @@ public final class ShopCommittee {
 	private ShopCommittee() {
 	}
 
+	/** How many shops the committee of the city has; set by the civic feature. */
+	public static volatile java.util.function.IntSupplier quanti = () -> 0;
+
 	/** Set by the civic feature. */
 	public static void setRegister(LongPredicate register) {
 		member = register;

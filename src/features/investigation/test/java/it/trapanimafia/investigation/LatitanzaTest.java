@@ -22,6 +22,11 @@ class LatitanzaTest {
 		assertEquals(List.of("a", "b"), d.known(), "the same helper once, and only the true ones");
 		assertFalse(d.found());
 		d = d.knows("c");
+		assertFalse(d.found(), "known is not enough: the threads have to be cut");
+		assertEquals(d, d.cuts("x"), "nobody we know");
+		d = d.cuts("a").cuts("a").cuts("b");
+		assertFalse(d.found());
+		d = d.cuts("c");
 		assertTrue(d.found());
 		Latitanza.Data caught = d.caughtOn(61);
 		assertFalse(caught.onTheRun());

@@ -339,7 +339,7 @@ public final class JusticeService {
 			return;
 		}
 		JusticeFeature.save(p, d.resolvePending(Offence.SETTLED, "oblazione:" + amount));
-		p.sendSystemMessage(Component.translatable("trapani_mafia.justice.settled", Money.format(amount)).withStyle(ChatFormatting.GREEN));
+		p.sendSystemMessage(Component.translatable("trapani_mafia.justice.settled_pace", Money.format(amount), Places.pace(p.getX(), p.getZ())).withStyle(ChatFormatting.GREEN));
 		close(p);
 	}
 

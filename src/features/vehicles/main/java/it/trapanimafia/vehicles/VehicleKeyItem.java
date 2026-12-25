@@ -81,6 +81,10 @@ public final class VehicleKeyItem extends Item {
 			p.sendOverlayMessage(Component.translatable("trapani_mafia.vehicle.no_space").withStyle(ChatFormatting.RED));
 			return null;
 		}
+		if (Math.hypot(p.getX() + 38_750, p.getZ() - 4_350) < 5_500) { // the island without cars (phase 12 [AE 25])
+			p.sendSystemMessage(Component.translatable("trapani_mafia.vehicle.marettimo").withStyle(ChatFormatting.AQUA));
+			return null;
+		}
 		String old = tag.getStringOr("vehicle", "");
 		Registro.Mezzo before = null;
 		if (!old.isEmpty()) {
