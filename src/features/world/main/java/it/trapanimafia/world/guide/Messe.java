@@ -84,6 +84,62 @@ public final class Messe {
 		return CityCalendar.weekday(day) == 5 ? new double[] {18.5} : hours; // on Saturday only in the evening, and it counts for Sunday
 	}
 
+	/**
+	 * When the great door of a church is open (phase 23 [CC-2]): in the mornings and the late afternoons, a little less where there is hardly ever a mass; half an hour before every mass and every feast
+	 * of a family, until everybody has come out; the whole of Good Friday and the nights of the vigils. Pairs from-to, in order.
+	 */
+	public static double[] portone(Comunita whose, long church, long day) {
+		java.util.List<double[]> open = new java.util.ArrayList<>();
+		boolean parish = whose == Comunita.PARROCCHIA;
+		if (HolyWeek.of(day) == HolyWeek.Phase.GOOD_FRIDAY && parish) {
+			return new double[] {7, 24};
+		}
+		open.add(parish ? new double[] {7.5, 12.5} : new double[] {9, 12});
+		open.add(parish ? new double[] {16.5, 20} : new double[] {17, 18.5});
+		for (double h : ore(whose, church, day)) {
+			open.add(new double[] {h - 0.5, Math.min(24, h + dura(day) + 0.4)});
+		}
+		Cerimonia c = cerimonia(whose, church, day);
+		if (c != null) {
+			open.add(new double[] {c.ora() - 0.75, c.fine() + 0.6});
+		}
+		open.sort(java.util.Comparator.comparingDouble(o -> o[0]));
+		java.util.List<Double> out = new java.util.ArrayList<>();
+		for (double[] o : open) { // those that touch are one
+			int n = out.size();
+			if (n > 0 && o[0] <= out.get(n - 1)) {
+				out.set(n - 1, Math.max(out.get(n - 1), o[1]));
+			} else {
+				out.add(o[0]);
+				out.add(o[1]);
+			}
+		}
+		return out.stream().mapToDouble(Double::doubleValue).toArray();
+	}
+
+	public static boolean aperta(Comunita whose, long church, long day, double hour) {
+		double[] open = portone(whose, church, day);
+		for (int k = 0; k + 1 < open.length; k += 2) {
+			if (hour >= open[k] && hour < open[k + 1]) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** At what hour a door that is shut opens again: today, or tomorrow plus twenty-four. */
+	public static double riapre(Comunita whose, long church, long day, double hour) {
+		for (int later = 0; later < 3; later++) {
+			double[] open = portone(whose, church, day + later);
+			for (int k = 0; k < open.length; k += 2) {
+				if (open[k] + 24 * later > hour) {
+					return open[k] + 24 * later;
+				}
+			}
+		}
+		return -1;
+	}
+
 	public static double dura(long day) {
 		return festivo(day) ? FESTIVA : FERIALE;
 	}

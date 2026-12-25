@@ -110,6 +110,20 @@ public final class Cerimonie implements DialogueOptions.Provider {
 		return best;
 	}
 
+	private static volatile long nozzeDi = Long.MIN_VALUE;
+	private static volatile boolean nozze;
+
+	/** Whether somebody marries in the city on a day: worked out once for the day. */
+	public static boolean nozze(long day) {
+		CityRepository.Loaded city = CityRepository.get();
+		Census people = it.trapanimafia.residents.ResidentsFeature.census();
+		if (nozzeDi != day && city != null && people != null) {
+			nozze = di(people, city, day).stream().anyMatch(f -> f.che().tipo() == Messe.Tipo.MATRIMONIO);
+			nozzeDi = day;
+		}
+		return nozzeDi == day && nozze;
+	}
+
 	/** The feasts of a day in the city: always the same for the same people and the same day. */
 	public static List<Festa> di(Census people, CityRepository.Loaded city, long day) {
 		List<Festa> out = new ArrayList<>();
@@ -284,6 +298,9 @@ public final class Cerimonie implements DialogueOptions.Provider {
 				String name = first == null ? "" : first.identity().firstName(), other = second == null ? "" : second.identity().firstName();
 				PhoneService.notify(p, Component.literal(name), "invito", Component.translatable("trapani_mafia.cerimonia.invito." + f.che.tipo().key(), name, other,
 						f.chiesa.nome().isEmpty() ? Component.translatable("trapani_mafia.messa.chiesa") : Component.literal(f.chiesa.nome()), Orari.clock(f.che.ora()), f.chiesa.sagrato()[0], f.chiesa.sagrato()[1]));
+				if (friend) {
+					Segreteria.chiede(p, f, first);
+				}
 				it.trapanimafia.phone.Agenda.segna(p, d + 2, f.che.ora(), "trapani_mafia.agenda.cerimonia." + f.che.tipo().key(), name, other, f.chiesa.nome().isEmpty() ? "trapani_mafia.messa.chiesa" : f.chiesa.nome());
 			}
 		}
@@ -302,6 +319,9 @@ public final class Cerimonie implements DialogueOptions.Provider {
 		if (sua(npc, r, CityCalendar.hour(clock)) == null || r.relation(p.getUUID()).memories.contains("auguri:" + CityCalendar.day(clock))) {
 			return;
 		}
+		if (Segreteria.puo(p, sua(npc, r, CityCalendar.hour(clock)), r)) {
+			out.add(new DialogueOptions.Option("auguri:padrino", Component.translatable("trapani_mafia.cerimonia.padrino"), 0));
+		}
 		out.add(new DialogueOptions.Option("auguri:-1", Component.translatable("trapani_mafia.cerimonia.auguri"), 1));
 		for (int k = 0; k < BUSTE.length; k++) {
 			out.add(new DialogueOptions.Option("auguri:" + k, Component.translatable("trapani_mafia.cerimonia.busta", Money.format(BUSTE[k])), 2 + k));
@@ -314,6 +334,15 @@ public final class Cerimonie implements DialogueOptions.Provider {
 			return null;
 		}
 		long clock = npc.level().getOverworldClockTime();
+		if (id.equals("auguri:padrino")) {
+			Festa own = sua(npc, r, CityCalendar.hour(clock));
+			if (own == null || !Segreteria.puo(p, own, r)) {
+				return null;
+			}
+			Segreteria.sta(p, own);
+			npc.gesture(Gesto.STRETTA_DI_MANO);
+			return DialogueOptions.Reply.of(Dialogue.say(npc, r, p, "compare_grazie", null).orElse(null));
+		}
 		int k = id.equals("auguri:-1") ? -1 : id.charAt(7) - '0';
 		Resident.Relation rel = r.relation(p.getUUID());
 		Festa f = sua(npc, r, CityCalendar.hour(clock));

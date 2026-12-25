@@ -138,9 +138,22 @@ def foto_tessera():
     return s
 
 
+def certificato():
+    """A sheet with its lines, a violet stamp a little crooked and a ribbon: no coat of arms, no symbol."""
+    s = Sprite(162)
+    s.rect(2, 1, 12, 14, (246, 240, 222)), s.rect(3, 2, 11, 2, (112, 92, 70)), s.rect(5, 4, 9, 4, (112, 92, 70))
+    for y in (6, 8, 10):
+        s.rect(3, y, 11 if y != 10 else 8, y, (188, 176, 150))
+    s.ellipse(10, 11.5, 2.6, 2.6, (124, 92, 158)), s.ellipse(10, 11.5, 1.4, 1.4, (246, 240, 222), False), s.px(10, 11, (124, 92, 158))
+    s.rect(3, 12, 6, 12, (52, 62, 112)), s.px(4, 11, (52, 62, 112)), s.px(6, 11, (52, 62, 112))
+    s.rect(12, 2, 13, 13, (222, 212, 186))
+    s.outline((92, 80, 60))
+    return s
+
+
 ICONE = {"occhiali_vista": occhiali((206, 230, 238), (246, 252, 255), (70, 48, 34)), "occhiali_sole": occhiali((40, 44, 54), (104, 116, 134), (24, 24, 28)), "orologio_polso": orologio,
          "kit_serratura": kit_serratura, "guarnizioni": guarnizioni, "tisana": tisana, "sapone_sale": sapone, "bambola_pezza": bambola, "trenino_legno": trenino, "gioco_oca": gioco_oca,
-         "ago_filo": ago_filo, "foto_tessera": foto_tessera}
+         "ago_filo": ago_filo, "foto_tessera": foto_tessera, "certificato_parrocchiale": certificato}
 
 
 # ---------------------------------------------------------------- the things
@@ -274,6 +287,22 @@ def foto_tessera():  # noqa: F811
     t.box("foglio", (2, 2, 7.8), (12, 12, 0.3), four)
     t.box("busta", (3, 1, 8.2), (12, 10, 0.4), plain("#E9DDBE"), turn=(0, 0, -6, (8, 6, 8)))
     t.box("graffetta_a", (6, 12.4, 7.5), (0.6, 2.4, 1.2), plain("#AEB6BC")), t.box("graffetta_b", (7.4, 12, 7.5), (0.6, 2.8, 0.3), plain("#AEB6BC"))
+    return t
+
+
+@thing("dritto")
+def certificato_parrocchiale():
+    t = Thing("certificato_parrocchiale", 3713, 64)
+
+    def sheet(side, i, j, w, h):
+        if side != "front":
+            return shade(hexc("#EFE6CC"), SIDES.get(side, 1.0))
+        if (i - w * 0.72) ** 2 + (j - h * 0.8) ** 2 < 4.4:
+            return hexc("#7C5C9E")
+        return hexc("#705C46") if j == 1 and 2 <= i <= w - 3 else hexc("#BCB096") if j in (4, 6, 8) and 2 <= i <= w - 3 else hexc("#343E70") if j == h - 3 and 2 <= i <= 5 else hexc("#F6F0DE")
+    t.box("foglio", (3, 1.4, 7.8), (10, 13, 0.3), sheet)
+    t.box("cartellina", (2.4, 0.8, 8.2), (11.2, 12.4, 0.4), plain("#7A9A8A"), turn=(0, 0, 4, (8, 7, 8)))
+    t.box("graffetta", (4, 12.8, 7.5), (0.6, 2.4, 1.2), plain("#AEB6BC"))
     return t
 
 

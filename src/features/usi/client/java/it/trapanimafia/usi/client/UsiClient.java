@@ -78,6 +78,18 @@ public final class UsiClient implements ClientModInitializer {
 				show(context.client(), () -> new FreccetteScreen(view));
 			}
 		});
+		ClientPlayNetworking.registerGlobalReceiver(it.trapanimafia.usi.calcetto.CalcettoGioco.Apre.TYPE, (view, context) -> {
+			if (context.client().gui.screen() instanceof CalcettoScreen open) {
+				open.aggiorna(view);
+			} else {
+				show(context.client(), () -> new CalcettoScreen(view));
+			}
+		});
+		ClientPlayNetworking.registerGlobalReceiver(it.trapanimafia.usi.calcetto.CalcettoGioco.Campo.TYPE, (view, context) -> {
+			if (context.client().gui.screen() instanceof CalcettoScreen open) {
+				open.campo(view.numero());
+			}
+		});
 		ClientPlayNetworking.registerGlobalReceiver(it.trapanimafia.usi.Distributore.TYPE, (view, context) -> show(context.client(), () -> new DistributoreScreen(view)));
 		ClientPlayNetworking.registerGlobalReceiver(it.trapanimafia.usi.Prova.TYPE, (view, context) -> {
 			if (context.client().gui.screen() instanceof CamerinoScreen open) {

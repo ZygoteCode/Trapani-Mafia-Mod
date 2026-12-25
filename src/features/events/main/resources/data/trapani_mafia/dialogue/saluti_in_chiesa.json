@@ -1,0 +1,103 @@
+{
+  "topic": "greeting",
+  "lines": [
+    {
+      "id": "ev.saluto_chiesa.1",
+      "topic": "greeting",
+      "scn": "Adàciu, ca si senti tuttu.",
+      "it": "Piano, che si sente tutto.",
+      "en": "Softly, everything carries in here.",
+      "when": {
+        "activities": [
+          "church"
+        ]
+      },
+      "weight": 12,
+      "certainty": "da_verificare"
+    },
+    {
+      "id": "ev.saluto_chiesa.2",
+      "topic": "greeting",
+      "scn": "(fa nzinga câ testa, senza parrari)",
+      "it": "(fa un cenno con la testa, senza parlare)",
+      "en": "(nods, without a word)",
+      "when": {
+        "activities": [
+          "church"
+        ]
+      },
+      "weight": 12,
+      "certainty": "da_verificare"
+    },
+    {
+      "id": "ev.saluto_chiesa.3",
+      "topic": "greeting",
+      "scn": "Doppu, nnô sacratu.",
+      "it": "Dopo, sul sagrato.",
+      "en": "Later, outside.",
+      "when": {
+        "activities": [
+          "church"
+        ]
+      },
+      "weight": 12,
+      "certainty": "da_verificare"
+    },
+    {
+      "id": "ev.saluto_chiesa_amico.1",
+      "topic": "greeting_friend",
+      "scn": "Ti sarvai u postu. Mutu, però.",
+      "it": "Ti ho tenuto il posto. Zitto, però.",
+      "en": "I kept you a seat. But hush.",
+      "when": {
+        "activities": [
+          "church"
+        ]
+      },
+      "weight": 12,
+      "certainty": "da_verificare"
+    },
+    {
+      "id": "ev.saluto_chiesa_amico.2",
+      "topic": "greeting_friend",
+      "scn": "Shh. Doppu ti cuntu.",
+      "it": "Shh. Dopo ti racconto.",
+      "en": "Shh. I’ll tell you afterwards.",
+      "when": {
+        "activities": [
+          "church"
+        ]
+      },
+      "weight": 12,
+      "certainty": "da_verificare"
+    },
+    {
+      "id": "ev.saluto_chiesa_amico.3",
+      "topic": "greeting_friend",
+      "scn": "L’hai astutatu u tilèfunu? ... Chiddu ca sona sempri è di me cugnatu.",
+      "it": "Hai il telefono spento? ... Quello che suona sempre è mio cognato.",
+      "en": "Is your phone off? … The one that always rings is my brother-in-law’s.",
+      "when": {
+        "activities": [
+          "church"
+        ]
+      },
+      "weight": 12,
+      "certainty": "da_verificare"
+    },
+    {
+      "id": "ev.saluto_chiesa_freddo.1",
+      "topic": "greeting_cold",
+      "scn": "Ccà dintra paci. Fora nni riparramu.",
+      "it": "Qui dentro la pace. Fuori ne riparliamo.",
+      "en": "Peace, in here. We’ll talk about it outside.",
+      "when": {
+        "activities": [
+          "church"
+        ]
+      },
+      "weight": 12,
+      "certainty": "da_verificare"
+    }
+  ]
+}

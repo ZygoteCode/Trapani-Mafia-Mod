@@ -101,8 +101,8 @@ def main(argv):
             break
         strolls = p["fa"] in ("PASSEGGIATA", "MARKET", "VISIT", "BAR")
         if "fisso" in p:  # who stands exactly there, looking that way: the queue behind the tanker
-            near = [h for dx in (-0.7, 0, 0.7) for dz in (-0.7, 0, 0.7) for h in [place.ground(p["x"] + dx, p["z"] + dz)] if h is not None]
-            y = max(near) if near else None  # on the kerb one stands as high as on the pavement
+            near = [h for dx in (-0.3, 0, 0.3) for dz in (-0.3, 0, 0.3) for h in [place.ground(p["x"] + dx, p["z"] + dz)] if h is not None]
+            y = max(near) if near else None  # on the kerb one stands as high as on the pavement; no farther than the body is wide, not to climb on the table one stands behind
             if "y" in p:
                 y = p["y"]
             at, yaw, talks = (p["x"], y, p["z"]) if y is not None else None, p["fisso"], False

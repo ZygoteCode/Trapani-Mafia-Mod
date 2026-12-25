@@ -73,6 +73,23 @@ public record Momento(String id, String comune, List<Integer> cicli, List<Intege
 		}
 	}
 
+	/** Which moments somebody has brought to an end in this world, and on which day: a story that goes on from one to the other. */
+	static volatile Map<String, Long> fatti = Map.of();
+
+	/**
+	 * Whether what has to be true is true on a day: names joined by a "+"; "dopo:x" when x has been brought to an end before that day, "non:x" while nobody has; the others are given by who knows.
+	 */
+	static boolean vale(String conditions, long day) {
+		for (String c : conditions.split("\\+")) {
+			boolean ok = c.startsWith("dopo:") ? fatti.getOrDefault(c.substring(5), Long.MAX_VALUE) < day : c.startsWith("non:") ? fatti.getOrDefault(c.substring(4), Long.MAX_VALUE) >= day
+					: CONDIZIONI.getOrDefault(c, d -> false).test(day);
+			if (!ok) {
+				return false;
+			}
+		}
+		return true;
+	}
+
 	/** When something else has to be true: by a name, given by who knows. */
 	static final Map<String, LongPredicate> CONDIZIONI = new ConcurrentHashMap<>();
 	private static volatile Map<String, Momento> all;
@@ -80,7 +97,7 @@ public record Momento(String id, String comune, List<Integer> cicli, List<Intege
 
 	/** Whether it is there on a day. */
 	public boolean on(long day) {
-		if (!se.isEmpty() && !CONDIZIONI.getOrDefault(se, d -> false).test(day)) {
+		if (!se.isEmpty() && !vale(se, day)) {
 			return false;
 		}
 		if (sempre) {

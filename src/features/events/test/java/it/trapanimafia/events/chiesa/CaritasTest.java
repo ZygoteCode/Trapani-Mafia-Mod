@@ -69,17 +69,19 @@ class CaritasTest {
 			rounds += Banco.tappe(c, 40).size() >= 2 ? 1 : 0;
 			for (long d = 28; d < 56; d += 3) {
 				for (double h : new double[] {11, 18.7}) {
-					for (Pagina.Voce v : PaginaParrocchia.di(c, Dispensa.nuova(c.ref(), d), null, d % 2 == 0, (int) d % 3, d % 2 == 0 ? null : new Sacrestia(c.ref(), d, List.of("aprire"), 1), d, h).voci()) {
+					for (Pagina.Voce v : PaginaParrocchia.di(c, Dispensa.nuova(c.ref(), d), null, d % 2 == 0, (int) d % 3, d % 2 == 0 ? null : new Sacrestia(c.ref(), d, List.of("aprire"), 1), FoglioSettimana.di(c, d), d, h).voci()) {
 						PagineScritte.testo(v.testo());
 						PagineScritte.testo(v.valore());
 					}
 				}
 			}
 			if (c.nome().equals("San Pietro")) {
-				out.put("festa", PaginaParrocchia.di(c, new Dispensa(40, 39, 0, 0, 1), null, false, 0, null, 28 + Math.max(12, Patroni.giorno(c.nome())) - 3, 10));
-				out.put("bacheca", PaginaParrocchia.di(c, new Dispensa(9, 39, 0, 0, 1), null, false, 3, null, 39, 18.7));
-				out.put("ascolto", PaginaParrocchia.di(c, new Dispensa(2, 39, 0, 0, 1), new Giro("invenduto", c.ref(), List.of(new Giro.Tappa("A", 0, 0), new Giro.Tappa("B", 0, 0), new Giro.Tappa(c.nome(), 0, 0)), 1, 0, 0), true, 0, null, 39, 18.7));
-				out.put("sacrestia", PaginaParrocchia.di(c, new Dispensa(40, 39, 0, 0, 1), null, false, 0, new Sacrestia(c.ref(), 38, List.of("aprire", "spazzare"), 3), 38, 8.8));
+				out.put("festa", PaginaParrocchia.di(c, new Dispensa(40, 39, 0, 0, 1), null, false, 0, null, List.of(), 28 + Math.max(12, Patroni.giorno(c.nome())) - 3, 10));
+				out.put("bacheca", PaginaParrocchia.di(c, new Dispensa(9, 39, 0, 0, 1), null, false, 3, null, FoglioSettimana.di(c, 39), 39, 18.7));
+				out.put("ascolto", PaginaParrocchia.di(c, new Dispensa(2, 39, 0, 0, 1), new Giro("invenduto", c.ref(), List.of(new Giro.Tappa("A", 0, 0), new Giro.Tappa("B", 0, 0), new Giro.Tappa(c.nome(), 0, 0)), 1, 0, 0), true, 0, null, List.of(), 39, 18.7));
+				out.put("ascolto_vie", PaginaAscolto.di(null, true, true, 39));
+				out.put("ascolto_passo", PaginaAscolto.di(new Ascolto(Ascolto.Via.PAROLE, 37, 1), false, false, 42));
+				out.put("sacrestia", PaginaParrocchia.di(c, new Dispensa(40, 39, 0, 0, 1), null, false, 0, new Sacrestia(c.ref(), 38, List.of("aprire", "spazzare"), 3), List.of(), 38, 8.8));
 			}
 		}
 		System.out.println("  parrocchie " + found + ", col giro dell'invenduto " + rounds);

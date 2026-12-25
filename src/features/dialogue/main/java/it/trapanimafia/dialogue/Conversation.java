@@ -159,6 +159,14 @@ public final class Conversation {
 		TALKING.add(more);
 	}
 
+	/** What a citizen has just talked of with a player, for who has something to do with it (phase 23 [CC-19]). */
+	public interface Detto {
+		void parla(ServerPlayer player, Resident who, String topic);
+	}
+
+	public static volatile Detto detto = (player, who, topic) -> {
+	};
+
 	/** Topic chosen for small talk, weighted by the speaker's life. */
 	static String smalltalkTopic(Resident r, RandomSource random) {
 		Map<String, Integer> w = new LinkedHashMap<>();

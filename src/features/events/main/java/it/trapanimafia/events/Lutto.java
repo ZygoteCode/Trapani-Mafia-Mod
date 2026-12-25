@@ -127,6 +127,18 @@ public final class Lutto implements DialogueOptions.Provider {
 		}
 	}
 
+	/** What the sheet of the church of a funeral says (phase 23 [CC-48]): a name and an hour, and nothing on the others; null when nobody is mourned there. */
+	public static Component annuncio(long church, long day) {
+		Data d = now;
+		boolean after = remembered(d, day);
+		Resident dead = after || d.mourning(day) ? dead() : null;
+		it.trapanimafia.events.chiesa.Parrocchie.Chiesa c = dead == null ? null : chiesa(dead);
+		if (c == null || c.ref() != church) {
+			return null;
+		}
+		return Component.translatable("trapani_mafia.parrocchia.foglio.lutto." + (after ? "messa" : day == d.day() ? "domani" : day == d.day() + 1 ? "oggi" : "famiglia"), dead.fullName());
+	}
+
 	/** The church of the funeral: the nearest to the home of the dead. */
 	static Poi church(int x, int z) {
 		CityRepository.Loaded city = CityRepository.get();

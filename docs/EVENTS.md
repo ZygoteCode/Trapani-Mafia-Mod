@@ -370,6 +370,8 @@ Prove: `GiornataCittadinoTest` (sul censimento, le vie e le linee veri: nessun b
 
 ## Le chiese e i giorni grandi (v0.11.0, fase 23)
 
+Portoni, galateo, certificati, compari, centro di ascolto, spesa sospesa, cimitero e calcio balilla vero sono in [PARROCCHIE.md](PARROCCHIE.md).
+
 - `world/guide/Messe` (puro) dice per ogni chiesa le ore delle messe e la cerimonia del giorno. Gli orari sono verosimili, scelti dal numero della chiesa sulla mappa: non sono quelli veri. Venerdì santo nessuna messa; in Quaresima nessun matrimonio.
 - `events/chiesa/Parrocchie`: le campane, chi va a messa (`Messe.fedeli`), la bacheca, la presenza del giocatore. Il sagrato è quello del portone principale; una cappella dentro una chiesa non ha vita propria.
 - `events/chiesa/Cerimonie`: sposi non ancora sposati dello stesso quartiere, mai parenti; al massimo otto feste al giorno in città; inviti due giorni prima a chi ha confidenza o è lì vicino; busta da € 30, 60 o 120, oppure solo gli auguri.

@@ -247,7 +247,23 @@ public final class Solidale {
 		}
 	}
 
-	/** The table football: a click begins a game, the next ones shoot. */
+	/** Whether a player is at the simple game of a table: a click there shoots. */
+	public static boolean gioca(ServerPlayer p, BlockPos pos) {
+		Tavolo t = PARTITE.get(p.getUUID());
+		return t != null && t.dove.distManhattan(pos) <= 2;
+	}
+
+	/** A match has been played to its end at a table: where the children of a parish play, it counts for them, once a day. */
+	public static void giocato(ServerPlayer p, ServerLevel city, BlockPos pos) {
+		long day = CityCalendar.day(city.getServer().overworld().getOverworldClockTime());
+		Chiesa c = Parrocchie.vicine(pos.getX(), pos.getZ(), 70).stream().filter(Oratorio::ha).findFirst().orElse(null);
+		if (c != null && prima(p, "balilla", day)) {
+			con(city.getServer(), c.ref(), Rete.Filo.BAMBINI, 5, day);
+			Caritas.vicini(p, 1);
+		}
+	}
+
+	/** The table football made simple: a click begins a game, the next ones shoot. The real one is in the feature of the things one uses. */
 	public static boolean balilla(ServerPlayer p, ServerLevel city, BlockPos pos) {
 		long now = city.getServer().getTickCount();
 		Tavolo t = PARTITE.get(p.getUUID());
@@ -267,12 +283,7 @@ public final class Solidale {
 		}
 		PARTITE.remove(p.getUUID());
 		dice(p, ChatFormatting.GREEN, next.mie() > next.sue() ? "msg.balilla_vinta" : "msg.balilla_persa", next.mie(), next.sue());
-		long day = CityCalendar.day(city.getServer().overworld().getOverworldClockTime());
-		Chiesa c = Parrocchie.vicine(pos.getX(), pos.getZ(), 70).stream().filter(Oratorio::ha).findFirst().orElse(null);
-		if (c != null && prima(p, "balilla", day)) {
-			con(city.getServer(), c.ref(), Rete.Filo.BAMBINI, 5, day);
-			Caritas.vicini(p, 1);
-		}
+		giocato(p, city, pos);
 		return true;
 	}
 

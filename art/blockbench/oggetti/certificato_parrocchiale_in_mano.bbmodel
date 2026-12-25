@@ -1,0 +1,315 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "certificato_parrocchiale_in_mano",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "d8b643c7-c904-472c-ad94-90ff57365f3c",
+			"name": "foglio",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				3,
+				1.4,
+				7.8
+			],
+			"to": [
+				13,
+				14.4,
+				8.1
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						10,
+						13
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						20,
+						0,
+						20.3,
+						13
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						10,
+						0,
+						20,
+						13
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						21,
+						0,
+						21.3,
+						13
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						13,
+						10,
+						13.3
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						10,
+						13,
+						20,
+						13.3
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "b4379627-748b-4aa9-b7da-b77e0a16807c",
+			"name": "cartellina",
+			"origin": [
+				8,
+				7,
+				8
+			],
+			"rotation": [
+				0,
+				0,
+				4
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				2.4,
+				0.8,
+				8.2
+			],
+			"to": [
+				13.6,
+				13.2,
+				8.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						22,
+						0,
+						33.2,
+						12.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						46,
+						0,
+						46.4,
+						12.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						34,
+						0,
+						45.2,
+						12.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						47,
+						0,
+						47.4,
+						12.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						20,
+						13,
+						31.2,
+						13.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						32,
+						13,
+						43.2,
+						13.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "6e9d9a74-6dfb-4cab-9370-886895eae195",
+			"name": "graffetta",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				4,
+				12.8,
+				7.5
+			],
+			"to": [
+				4.6,
+				15.2,
+				8.7
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						14,
+						0.6,
+						16.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						2,
+						14,
+						3.2,
+						16.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						1,
+						14,
+						1.6,
+						16.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						4,
+						14,
+						5.2,
+						16.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						6,
+						14,
+						6.6,
+						15.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						7,
+						14,
+						7.6,
+						15.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"d8b643c7-c904-472c-ad94-90ff57365f3c",
+		"b4379627-748b-4aa9-b7da-b77e0a16807c",
+		"6e9d9a74-6dfb-4cab-9370-886895eae195"
+	],
+	"textures": [
+		{
+			"uuid": "500a93a7-166b-4386-b0be-3449a5ed5396",
+			"name": "certificato_parrocchiale_in_mano.png",
+			"source": "data:image/png;base64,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",
+			"path": "",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

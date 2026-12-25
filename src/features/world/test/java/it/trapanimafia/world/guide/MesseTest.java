@@ -38,6 +38,36 @@ class MesseTest {
 		assertTrue(seen.size() == 4 && seen.get(Tipo.MATRIMONIO) > 60 && seen.get(Tipo.COMUNIONE) > 100);
 	}
 
+	/** The great door is open at every mass and feast and shut at night, and it always opens again (phase 23 [CC-2]). */
+	@Test
+	void theGreatDoor() {
+		double least = 99, most = 0;
+		for (Comunita whose : Comunita.values()) {
+			for (long church = 1; church < 120; church++) {
+				for (long d = 28; d < 56; d++) {
+					long ref = church * 7_919L;
+					double[] open = Messe.portone(whose, ref, d);
+					double hours = 0;
+					for (int k = 0; k + 1 < open.length; k += 2) {
+						assertTrue(open[k] < open[k + 1] && (k == 0 || open[k - 1] < open[k]) && open[k] >= 0 && open[k + 1] <= 24, "in order");
+						hours += open[k + 1] - open[k];
+					}
+					least = Math.min(least, hours);
+					most = Math.max(most, hours);
+					for (double h : Messe.ore(whose, ref, d)) {
+						assertTrue(Messe.aperta(whose, ref, d, h - 0.3) && Messe.aperta(whose, ref, d, h + Messe.dura(d) * 0.99), "open for the mass of " + h);
+					}
+					Cerimonia c = Messe.cerimonia(whose, ref, d);
+					assertTrue(c == null || Messe.aperta(whose, ref, d, c.ora()) && Messe.aperta(whose, ref, d, c.fine() + 0.3));
+					assertTrue(!Messe.aperta(whose, ref, d, 3), "shut at three in the night");
+					double again = Messe.riapre(whose, ref, d, 22);
+					assertTrue(again > 22 && again <= 24 + 10, "it opens again: " + again);
+				}
+			}
+		}
+		System.out.println("  il portone è aperto da " + Math.round(least * 10) / 10.0 + " a " + Math.round(most * 10) / 10.0 + " ore al giorno");
+	}
+
 	@Test
 	void theDays() {
 		int good = 28 + CityCalendar.MISTERI_DAY;

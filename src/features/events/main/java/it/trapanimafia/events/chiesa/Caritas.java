@@ -6,7 +6,6 @@ import it.trapanimafia.core.DelMondo;
 import it.trapanimafia.economy.EconomyService;
 import it.trapanimafia.economy.Money;
 import it.trapanimafia.events.chiesa.Parrocchie.Chiesa;
-import it.trapanimafia.phone.PhoneService;
 import it.trapanimafia.realestate.Pagine;
 import it.trapanimafia.realestate.compra.Pagina;
 import it.trapanimafia.residents.ResidentsFeature;
@@ -59,7 +58,7 @@ public final class Caritas {
 			public Pagina pagina(ServerPlayer p, String about) {
 				Chiesa c = chiesa(p, about);
 				long clock = p.level().getServer().overworld().getOverworldClockTime(), day = CityCalendar.day(clock);
-				return c == null ? null : PaginaParrocchia.di(c, dispensa(p.level().getServer(), c.ref(), day), GIRI.di(p.level().getServer()).get(p.getUUID().toString()), difficolta(p, day), cibo(p).size(), Canonica.turno(p, day), day, CityCalendar.hour(clock));
+				return c == null ? null : PaginaParrocchia.di(c, dispensa(p.level().getServer(), c.ref(), day), GIRI.di(p.level().getServer()).get(p.getUUID().toString()), difficolta(p, day) || CentroAscolto.di(p) != null, cibo(p).size(), Canonica.turno(p, day), FoglioSettimana.di(c, day), day, CityCalendar.hour(clock));
 			}
 
 			@Override
@@ -118,8 +117,32 @@ public final class Caritas {
 		p.level().playSound(null, p.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.35f, 0.7f);
 	}
 
-	private static boolean difficolta(ServerPlayer p, long day) {
-		return EconomyService.wallet(p).total() < POCO && ASCOLTATI.di(p.level().getServer()).getOrDefault(p.getUUID().toString(), Long.MIN_VALUE / 2) + OGNI <= day;
+	/** Whether somebody could do with being listened to: little money, or bills they cannot pay; once a week. */
+	static boolean difficolta(ServerPlayer p, long day) {
+		long have = EconomyService.wallet(p).total(), owed = it.trapanimafia.realestate.abitare.Abitare.daPagare(p).stream().mapToLong(it.trapanimafia.realestate.abitare.Abitare.DaPagare::cents).sum();
+		return (have < POCO || owed > have) && ASCOLTATI.di(p.level().getServer()).getOrDefault(p.getUUID().toString(), Long.MIN_VALUE / 2) + OGNI <= day;
+	}
+
+	/** Somebody has been listened to today. */
+	static void ascoltato(ServerPlayer p, long day) {
+		Map<String, Long> all = new HashMap<>(ASCOLTATI.di(p.level().getServer()));
+		all.put(p.getUUID().toString(), day);
+		ASCOLTATI.salva(p.level().getServer(), Map.copyOf(all));
+	}
+
+	/** A parcel out of a larder, for a home. @return whether there was one */
+	static boolean pacco(MinecraftServer server, long parish, long day) {
+		Dispensa d = dispensa(server, parish, day);
+		if (d.scorte() < 1) {
+			return false;
+		}
+		salva(server, parish, new Dispensa(d.scorte() - 1, d.giorno(), d.entrati(), d.dati() + 1, d.ultima()));
+		return true;
+	}
+
+	/** Something that comes into a larder, in parcels. */
+	static void entra(MinecraftServer server, long parish, double parcels) {
+		salva(server, parish, dispensa(server, parish, CityCalendar.day(server.overworld().getOverworldClockTime())).entra(parcels));
 	}
 
 	/** The things to eat a player has in the bag: one of each pile would be asked for, not all. */
@@ -225,20 +248,7 @@ public final class Caritas {
 				dice(p, ChatFormatting.GREEN, "msg.pacco", old.fullName(), old.home().doorX(), old.home().doorZ());
 			}
 			case "lascia" -> giro(server, p, null);
-			case "ascolto" -> {
-				if (!difficolta(p, day)) {
-					return;
-				}
-				Map<String, Long> all = new HashMap<>(ASCOLTATI.di(server));
-				all.put(p.getUUID().toString(), day);
-				ASCOLTATI.salva(server, Map.copyOf(all));
-				Dispensa d = dispensa(server, c.ref(), day);
-				salva(server, c.ref(), new Dispensa(Math.max(0, d.scorte() - 1), d.giorno(), d.entrati(), d.dati() + Math.min(1, d.scorte()), d.ultima()));
-				for (String food : List.of("minecraft:bread", "minecraft:bread", "trapani_mafia:busiate", "trapani_mafia:pomodori", "minecraft:apple", "minecraft:apple")) {
-					p.getInventory().placeItemBackInInventory(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(food))), net.minecraft.util.Prediction.SERVER_ONLY);
-				}
-				PhoneService.notify(p, Component.translatable(K + "ascolto"), "caritas", Component.translatable(K + "sms.ascolto"));
-			}
+			case "ascolto" -> Pagine.apri(p, "ascolto:" + about);
 			default -> {
 			}
 		}

@@ -54,14 +54,24 @@ public final class Canonica implements DialogueOptions.Provider {
 
 	public static void register() {
 		DialogueOptions.register(new Canonica());
+		Segreteria.register();
+		CentroAscolto.register();
+		Discreto.register();
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(s -> {
+			CentroAscolto.dimentica();
+			Discreto.dimentica();
+		});
 		SetUps.register(Banco::foglie);
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(s -> Rione.offerti(FESTE.di(s)));
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			if (server.getTickCount() % 100 == 43) {
 				long clock = server.overworld().getOverworldClockTime(), day = CityCalendar.day(clock);
 				double hour = CityCalendar.hour(clock);
+				Discreto.oggi = day;
 				for (ServerPlayer p : server.getPlayerList().getPlayers()) {
 					avvisi(server, p, day, hour);
+					Segreteria.avvisi(server, p, day, hour);
+					CentroAscolto.avvisi(server, p, day, hour);
 				}
 			}
 		});
@@ -247,6 +257,8 @@ public final class Canonica implements DialogueOptions.Provider {
 		if (Caritas.dispensa(server, c.ref(), day).stato(c.ref(), day) < 2) {
 			text.append(" ").append(Component.translatable(K + "sms.dispensa"));
 		}
+		List<Component> sheet = FoglioSettimana.di(c, day);
+		text.append(" ").append(sheet.getFirst()); // the first thing on it: a mourning, when there is one
 		PhoneService.notify(p, Component.translatable(K + "mittente"), "parrocchia", text);
 	}
 

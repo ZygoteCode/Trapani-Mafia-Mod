@@ -76,11 +76,13 @@ final class FondoAntiusura {
 		if (owed(FactionsFeature.profile(p)) > 0) {
 			return;
 		}
-		p.sendSystemMessage(Component.translatable("trapani_mafia.fondo.offerta", label, Money.format(LOAN)).withStyle(ChatFormatting.GOLD)
+		// from the listening centre of a parish there is no debt to name (phase 23 [CC-14])
+		var words = label.isEmpty() ? Component.translatable("trapani_mafia.fondo.offerta_ascolto", Money.format(LOAN)) : Component.translatable("trapani_mafia.fondo.offerta", label, Money.format(LOAN));
+		p.sendSystemMessage(words.copy().withStyle(ChatFormatting.GOLD)
 				.append(" ")
 				.append(Component.translatable("trapani_mafia.fondo.chiedi").withStyle(s -> s.withColor(ChatFormatting.GREEN).withUnderlined(true)
 						.withClickEvent(new ClickEvent.RunCommand("/trapani fondo")))));
-		it.trapanimafia.core.Scelte.chiedi(p, Component.translatable("trapani_mafia.fondo.finestra"), Component.translatable("trapani_mafia.fondo.offerta", label, Money.format(LOAN)),
+		it.trapanimafia.core.Scelte.chiedi(p, Component.translatable("trapani_mafia.fondo.finestra"), words,
 				java.util.List.of(new it.trapanimafia.core.Scelte.Opzione(Component.translatable("trapani_mafia.fondo.chiedi"), FondoAntiusura::lend),
 						new it.trapanimafia.core.Scelte.Opzione(Component.translatable("trapani_mafia.scelta.no"), x -> { })));
 	}

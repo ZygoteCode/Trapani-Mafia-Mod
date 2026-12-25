@@ -37,6 +37,9 @@ public final class PhoneService {
 		return d;
 	}
 
+	/** Where a phone does not ring: it only shakes in the pocket (phase 23 [CC-2]: in church). A later feature fills it. */
+	public static volatile java.util.function.Predicate<ServerPlayer> SILENZIO = p -> false;
+
 	/**
 	 * Delivers a message: {@code text} in the speaker's language (often Sicilian), {@code subtitle} in Italian.
 	 * The player hears a notification and sees who wrote.
@@ -47,6 +50,10 @@ public final class PhoneService {
 		PhoneData.Message m = new PhoneData.Message(d.nextId(), sender, senderKey, text, subtitle == null ? "" : subtitle,
 				RoutinePlanner.day(clock), (int) RoutinePlanner.hour(clock), false);
 		player.setAttached(PhoneFeature.PHONE, d.withMessage(m));
+		if (SILENZIO.test(player)) {
+			player.sendOverlayMessage(Component.translatable("trapani_mafia.phone.silenzioso", sender).withStyle(ChatFormatting.DARK_AQUA));
+			return;
+		}
 		player.connection.send(new ClientboundSoundPacket(SoundEvents.NOTE_BLOCK_CHIME, SoundSource.PLAYERS,
 				player.getX(), player.getY(), player.getZ(), 0.7f, 1.7f, player.getRandom().nextLong()));
 		player.sendOverlayMessage(Component.translatable("trapani_mafia.phone.new_message", sender).withStyle(ChatFormatting.AQUA));

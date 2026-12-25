@@ -66,6 +66,7 @@ public final class Parrocchie {
 			Clero.dimentica();
 			Rione.dimentica();
 		});
+		Galateo.register();
 		Programme.register(Clero::duty);
 		Rione.register();
 		Programme.register(Parrocchie::duty);

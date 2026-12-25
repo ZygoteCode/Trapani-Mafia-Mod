@@ -9,6 +9,8 @@ import it.trapanimafia.world.guide.Messe;
 import it.trapanimafia.world.guide.Orari;
 import net.minecraft.network.chat.Component;
 
+import java.util.List;
+
 /** The board of a parish, close up (phase 23 [CC-48]): the masses, what there is this week, the larder and how one can help. Pure. */
 public final class PaginaParrocchia {
 	static final String K = "trapani_mafia.parrocchia.";
@@ -33,8 +35,8 @@ public final class PaginaParrocchia {
 		return Component.translatable("trapani_mafia.compra.giorno." + CityCalendar.weekday(day));
 	}
 
-	/** @param doing what the player is doing for the parish now, or null; {@code hard} whether they are in difficulty themselves; {@code food} how many things to eat they have in the bag */
-	public static Pagina di(Chiesa c, Dispensa d, Giro doing, boolean hard, int food, Sacrestia turno, long day, double hour) {
+	/** @param doing what the player is doing for the parish now, or null; {@code hard} whether they are in difficulty themselves; {@code food} how many things to eat they have in the bag; {@code sheet} what is written for this week */
+	public static Pagina di(Chiesa c, Dispensa d, Giro doing, boolean hard, int food, Sacrestia turno, List<Component> sheet, long day, double hour) {
 		Pagina.Penna p = new Pagina.Penna();
 		p.titolo(c.nome().isEmpty() ? Component.translatable("trapani_mafia.messa.chiesa") : Component.literal(c.nome()));
 		Anno.Momento moment = Anno.momento(day);
@@ -62,6 +64,11 @@ public final class PaginaParrocchia {
 		}
 		if (told == 0) {
 			p.piccolo(t("cerimonia.nessuna"));
+		}
+		if (!sheet.isEmpty()) {
+			p.riga();
+			p.titolo(t("foglio"));
+			sheet.forEach(p::testo);
 		}
 		long feast = Rione.prossima(c, day);
 		if (feast >= 0) {

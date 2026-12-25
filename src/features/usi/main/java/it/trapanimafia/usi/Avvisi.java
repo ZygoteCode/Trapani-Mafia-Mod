@@ -46,7 +46,7 @@ final class Avvisi {
 			return true;
 		}, "cassetta_offerte");
 		Usi.on((p, level, pos, state) -> it.trapanimafia.events.chiesa.Canonica.spazza(p, level, pos), "foglie_sagrato");
-		Usi.on((p, level, pos, state) -> it.trapanimafia.events.chiesa.Solidale.balilla(p, level, pos), "calcio_balilla");
+		Usi.on((p, level, pos, state) -> it.trapanimafia.events.chiesa.Solidale.gioca(p, pos) ? it.trapanimafia.events.chiesa.Solidale.balilla(p, level, pos) : it.trapanimafia.usi.calcetto.CalcettoGioco.comincia(p, level, pos), "calcio_balilla");
 		for (String crib : new String[] {"presepe_paese", "presepe_mare", "presepe_pane"}) {
 			Usi.on((p, level, pos, state) -> it.trapanimafia.events.chiesa.Ricorrenze.presepe(p, level, pos, crib), crib);
 		}

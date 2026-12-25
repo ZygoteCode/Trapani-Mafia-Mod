@@ -43,7 +43,7 @@ public final class Articoli {
 			TrapaniItems.register(name, Item::new, props(name, 1).component(DataComponents.EQUIPPABLE,
 					Equippable.builder(EquipmentSlot.HEAD).setEquipSound(SoundEvents.ARMOR_EQUIP_LEATHER).setAsset(ResourceKey.create(EquipmentAssets.ROOT_ID, TrapaniIds.id(name))).build()));
 		}
-		for (String name : List.of("orologio_polso", "kit_serratura", "guarnizioni", "sapone_sale", "bambola_pezza", "trenino_legno", "gioco_oca", "ago_filo", "foto_tessera")) {
+		for (String name : List.of("orologio_polso", "kit_serratura", "guarnizioni", "sapone_sale", "bambola_pezza", "trenino_legno", "gioco_oca", "ago_filo", "foto_tessera", "certificato_parrocchiale")) {
 			TrapaniItems.register(name, Item::new, props(name, name.equals("orologio_polso") ? 1 : 16));
 		}
 		TrapaniItems.register("tisana", Item::new, props("tisana", 16).food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.2f).alwaysEdible().build()));

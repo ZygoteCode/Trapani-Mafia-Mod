@@ -20,6 +20,17 @@
 - **Mimma**: ha tenuto due libri per dodici anni, e ora ha una tortiera che pesa troppo. Una storia da decidere.
 - **Agenda, gruppi e foto dei pizzini** sul telefono. I pizzini, però, andavano stracciati: se ti arrestano, il giudice li legge.
 
+### Le parrocchie e chi ci vive intorno (fase 23)
+- **Il portone si chiude davvero**, e dentro si cammina piano: il telefono vibra, nessuno alza le mani, i vicini sussurrano.
+- **Compari**: chiedi il certificato, fai da padrino o madrina, e a Pasqua c'è un vassoio per te.
+- **Calcio balilla vero**: otto aste, palla che rimbalza, sei gol. Anche in due.
+- **La spesa sospesa**: cinque euro nel barattolo del fornaio. Chi la prende non si sa.
+- **Chi non arriva a fine mese** lo lascia capire. I soldi in mano offendono; un caffè no.
+- **Il centro di ascolto**: due sedie e cinque strade, un passo alla volta.
+- **Quarantuno giornate nuove**: l'oratorio nel bene confiscato col murale dei ragazzi, la storia di Lamin il sarto, il tetto di una chiesetta, le sere dell'argento, i canti sulla spiaggia, il pranzo di nozze con quattordici portate, la via crucis, la novena con la ciaramedda, l'altra Pasqua, una lettera da La Goulette.
+- **Al cimitero** si lasciano fiori freschi, e si pulisce il marmo. In silenzio.
+- **Il foglio della settimana**: messe, nascite, e undici ombrelli neri smarriti.
+
 ### Le botteghe, la sera e la notte (fase 22)
 - **Le serrande si alzano**: centinaia di botteghe senza nome aprono e chiudono a orario, ognuna con la sua vetrina. Dodici mestieri, tutti da toccare e comprare.
 - **Quindici botteghe di quartiere**: atelier, sarta, merceria, calzolaio, ottico, orologiaio, erboristeria, cartoleria, giocattoli, nautica, telefoni, fotografo, usato, lavanderia, corniciaio. Dodici oggetti nuovi.

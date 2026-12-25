@@ -326,6 +326,41 @@ class GiornateTest {
 		assertTrue(tight.isEmpty(), "no room any more (TRAPANI_GIORNATE=" + String.join(",", tight) + " looks for it again)");
 	}
 
+	/** Nobody stands on a table or inside a stall: a piece may be wider than its first block. */
+	@Test
+	void nobodyStandsOnTheTables() {
+		List<String> wrong = new ArrayList<>();
+		for (Momento m : Momento.tutti().values()) {
+			if (m.fare().tipo().equals("cammina")) {
+				continue;
+			}
+			Posto p = m.posto() == null ? new Posto(0, 0, 0, List.of(), List.of()) : m.posto();
+			Map<Long, String> taken = new LinkedHashMap<>();
+			for (Pezzo q : m.pezzi()) {
+				if (q.y() > 1 || q.ruolo().equals("fondo") || q.nome().contains(":")) {
+					continue;
+				}
+				int[] at = p.cella(q.u(), q.v());
+				new Pieces().add(q.nome(), at[0], q.y(), at[1], p.way() + q.giro() & 3).blocks().forEach((b, state) -> {
+					var shape = state.getCollisionShape(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, b);
+					if (b.getY() < 2 && !shape.isEmpty() && b.getY() + shape.max(net.minecraft.core.Direction.Axis.Y) > 0.3) {
+						taken.putIfAbsent((long) b.getX() << 32 | b.getZ() & 0xFFFFFFFFL, q.nome());
+					}
+				});
+			}
+			for (int k = 0; k < m.gente().size(); k++) {
+				Persona g = m.gente().get(k);
+				double[] at = p.punto(g.u(), g.v());
+				String on = taken.get((long) (int) Math.floor(at[0]) << 32 | (int) Math.floor(at[1]) & 0xFFFFFFFFL);
+				if (on != null) {
+					wrong.add(m.id() + " " + k + " " + g.u() + "," + g.v() + " " + on);
+				}
+			}
+		}
+		wrong.forEach(w -> System.out.println("  SOPRA " + w));
+		assertTrue(wrong.isEmpty(), wrong.size() + " stand on something: " + wrong);
+	}
+
 	/** Its days, its hours, its words in the three languages, and what one does there holds together. */
 	@Test
 	void everythingIsTold() {
@@ -335,6 +370,11 @@ class GiornateTest {
 			assertTrue(m.dalle() >= 0 && m.dalle() < m.alle() && m.alle() <= 24, m.id());
 			if (m.se().isEmpty()) {
 				assertTrue(m.prossimo(CityCalendar.CYCLE) >= 0, m.id() + " never comes");
+			}
+			for (String c : m.se().split("\\+")) { // a story goes on from something that is there
+				if (c.contains(":")) {
+					assertNotNull(Momento.di(c.substring(c.indexOf(':') + 1)), m.id() + ": " + c);
+				}
 			}
 			days += m.sempre() ? 0 : 1;
 			List<String> words = new ArrayList<>(List.of("nome", "che", "fatto"));

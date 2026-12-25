@@ -6,6 +6,7 @@ hot tea, a bed for the night made of cardboard and a blanket, the wreath of a fu
     python tools/gen_oratorio.py                    draws the textures and writes the drafts (.../block/oratorio)
     python tools/blockbench_mcp.py porta oratorio   takes them through the MCP: project, checks, exports
 """
+import math
 import os
 import random
 import shutil
@@ -217,6 +218,53 @@ def wreath():
     p.write()
 
 
+def mural():
+    """What the children of the youth centre have painted (phase 23 [CC-44]): the sea, the salt pans, a mill with five sails, themselves; on a board three metres wide, with the pots at its foot."""
+    from gen_paese import HAND, board, middle
+    t = "murale_ragazzi"
+
+    def draw(d):
+        for y in range(256):  # the sky, brushed by more than one hand
+            k = y / 255
+            d.line((0, y, 383, y), fill=tuple(int(a * (1 - k) + b * k) for a, b in zip((104, 178, 224), (196, 226, 236))))
+        d.ellipse((300, 14, 356, 70), fill="#F6C93A")
+        for k in range(10):
+            a = math.pi * k / 5
+            d.line((328 + 34 * math.cos(a), 42 + 34 * math.sin(a), 328 + 48 * math.cos(a), 42 + 48 * math.sin(a)), fill="#F6C93A", width=7)
+        d.polygon([(0, 150), (60, 118), (130, 142), (190, 104), (250, 146), (383, 128), (383, 170), (0, 170)], fill="#7FA66A")  # Erice, more or less
+        d.rectangle((0, 164, 383, 255), fill="#2F8FB8")
+        for k in range(16):
+            d.arc((k * 26 - 10, 170 + (k % 3) * 20, k * 26 + 18, 186 + (k % 3) * 20), 180, 360, fill="#DFF2F6", width=5)
+        for k, c in enumerate(("#F2D6DA", "#F7F4EC", "#E9B8C4")):  # the pans, each of its colour
+            d.polygon([(20 + k * 50, 196), (62 + k * 50, 196), (54 + k * 50, 232), (8 + k * 50, 232)], fill=c)
+        d.polygon([(36, 168), (74, 168), (68, 96), (44, 96)], fill="#F4EDDC"), d.polygon([(40, 98), (72, 98), (56, 76)], fill="#B5482E")
+        for k in range(5):  # five sails: it looks better like that
+            a = math.pi * 2 * k / 5 + 0.3
+            d.line((56, 104, 56 + 46 * math.cos(a), 104 + 46 * math.sin(a)), fill="#5A3B22", width=6)
+        for k, (skin, cloth, hair) in enumerate((("#E0AC84", "#D8413A", "#2B2320"), ("#8A5A3C", "#F2C230", "#1E1814"), ("#F0C8A4", "#3F8552", "#C98A3A"), ("#C98F68", "#7A4FA0", "#3A261A"), ("#E8B890", "#E5872B", "#5A3420"))):
+            x = 186 + k * 38
+            d.rectangle((x, 176, x + 20, 214), fill=cloth), d.ellipse((x - 1, 150, x + 21, 178), fill=skin), d.pieslice((x - 3, 144, x + 23, 174), 180, 360, fill=hair)
+            d.line((x + 20, 184, x + 38, 184), fill=skin, width=6), d.rectangle((x + 2, 214, x + 8, 234), fill="#3A4668"), d.rectangle((x + 12, 214, x + 18, 234), fill="#3A4668")
+            d.ellipse((x + 5, 160, x + 8, 164), fill="#1B1C20"), d.ellipse((x + 12, 160, x + 15, 164), fill="#1B1C20"), d.arc((x + 5, 162, x + 15, 172), 20, 160, fill="#8A2A2A", width=3)
+        middle(d, (180, 236, 380, 256), "siamo noi", HAND, 19, "#F7F4EC")
+        d.rectangle((0, 260, 95, 323), fill="#9A7A4E")
+        for k, c in enumerate(("#D8413A", "#F2C230", "#2F8FB8", "#3F8552")):
+            d.rectangle((100 + k * 30, 260, 128 + k * 30, 288), fill=c)
+        d.rectangle((224, 260, 252, 288), fill="#C9CED2")
+    board(t, draw, 8608, 0.02, "#8A6A42", (96, 96))
+    draft.SIZES[t] = 96
+    p = Piece(t, t, ao=False)
+    wood, tin = R(t, 0, 65, 24, 80), R(t, 56, 65, 63, 72)
+    p.box("tavola", (0.6, 3, 9), (47.4, 30.6, 10), wood, "south east west up down", {"south": wood})
+    p.elements[-1]["faces"]["north"] = {"uv": [0, 0, 16, 16 * 64 / 96], "texture": "#0"}
+    for k, x in enumerate((3, 23, 43)):
+        p.box("montante_%d" % k, (x, 0, 10), (x + 2, 31, 11.6), wood, "north south east west up"), p.box("puntone_%d" % k, (x + 0.4, 0, 12.6), (x + 1.6, 20, 13.8), wood, "north south east west", turn=("x", 12, (x + 1, 0, 13)))
+    for k, x in enumerate((8, 13, 33, 38)):
+        p.box("latta_%d" % k, (x, 0, 4 + k % 2), (x + 3, 3.2, 7 + k % 2), tin, "north south east west"), p.box("vernice_%d" % k, (x + 0.2, 2.9, 4.2 + k % 2), (x + 2.8, 3.1, 6.8 + k % 2), R(t, 25 + (k * 7.5), 65, 31 + (k * 7.5), 71), "up")
+    p.box("pennello", (12.2, 3, 5.2), (12.8, 3.6, 9), wood, SIDES + " up", turn=("y", 20, (12.5, 3, 7)))
+    p.write()
+
+
 if __name__ == "__main__":
     draft.OUT = os.path.join(PACK, "models", "block", "oratorio")
     shutil.rmtree(draft.OUT, ignore_errors=True)
@@ -227,4 +275,5 @@ if __name__ == "__main__":
     tea()
     bedding()
     wreath()
+    mural()
     print("drafts in", draft.OUT, len(os.listdir(draft.OUT)))

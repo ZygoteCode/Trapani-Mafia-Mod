@@ -441,6 +441,17 @@ public final class Abitare {
 		return true;
 	}
 
+	/** A bill that somebody else has paid for a player (phase 23 [CC-14]): the money does not go through their hands. */
+	public static boolean saldata(ServerPlayer p, DaPagare bill) {
+		MinecraftServer server = p.level().getServer();
+		Abitazione a = CASE.di(server).get(bill.casa);
+		if (a == null || bill.n >= a.bollette().size() || a.dovuto(bill.n) != bill.cents) {
+			return false;
+		}
+		salva(server, bill.casa, a.pagata(bill.n));
+		return true;
+	}
+
 	private static void suona(ServerPlayer p, net.minecraft.sounds.SoundEvent sound) {
 		p.level().playSound(null, p.blockPosition(), sound, SoundSource.PLAYERS, 0.8f, 1);
 	}

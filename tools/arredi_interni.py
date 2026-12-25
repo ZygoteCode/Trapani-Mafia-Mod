@@ -365,6 +365,7 @@ PIECES = {
     "cavallo_dondolo": dict(names=("Cavallo a dondolo", "Rocking Horse", "Cavaddu a dònnulu"), sound="wood", hard=0.8, seat=10.4),
     "banco_scarpe": dict(names=("Deschetto del calzolaio", "Cobbler's Bench", "Bancuneddu dû scarparu"), sound="wood", hard=1.0),
     "barattoli_erbe": dict(names=("Barattoli delle erbe", "Herb Jars", "Burnìi di l'erbi"), sound="glass", hard=0.8),
+    "murale_ragazzi": dict(names=("Murale dei ragazzi", "The Children’s Mural", "Murali dî picciotti"), parts=[(x, y, 0) for y in (0, 1) for x in (0, 1, 2)], sound="wood", hard=1.0),
     # the evening and the night (phase 22 [CO-5, CO-12, CO-13, CO-15, CO-17, CO-26], [NC3-116, NC3-131])
     "sportello_forno": dict(names=('Sportello notturno del forno', 'Baker’s Night Hatch', 'Spurteddu di notti dû furnu'), parts=TALL, sound="wood", hard=1.0, light=9),
     "bersaglio_freccette": dict(names=('Bersaglio per le freccette', 'Dartboard', 'Birsagghiu dî friccetti'), sound="wool", hard=0.5, soft=True, shape=[0, 0, 13, 16, 16, 16]),
@@ -873,6 +874,7 @@ PIECES = {
     "lucernario": dict(names=("Lucernario", "Skylight", "Lucirnaru"), sound="glass", hard=1, shape=[1, 0, 1, 15, 6.4, 15]),
     "cancello_scorrevole": dict(names=("Cancello scorrevole", "Sliding Gate", "Canceddu a scurriri"), parts=TALL, sound="metal", hard=3, soft=True),
     "binario_cancello": dict(names=("Binario del cancello", "Gate Rail", "Binariu dû canceddu"), sound="metal", hard=2, soft=True, shape=[0, 0, 7, 16, 0.6, 9]),
+    "fiori_tomba": dict(names=("Fiori freschi", "Fresh Flowers", "Ciura frischi"), sound="stone", hard=0.4, soft=True, shape=[5, 0, 5, 11, 12, 11]),
     "lumino_votivo": dict(names=("Lumino votivo", "Votive Lamp", "Luminu"), sound="glass", hard=0.3, light=6, shape=[6, 0, 6, 10, 6, 10]),
     "rami_potati": dict(names=("Rami potati", "Pruned Branches", "Rami putati"), sound="wood", hard=0.4, soft=True, shape=[0, 0, 0, 16, 8, 16]),
     "divieto_pulizia": dict(names=("Divieto di sosta per la pulizia delle strade", "Street Cleaning No-Parking Sign", "Divietu di posteggiu pâ pulizzìa dî strati"), parts=TALL,

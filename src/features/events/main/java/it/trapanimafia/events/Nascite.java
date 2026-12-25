@@ -32,7 +32,7 @@ import java.util.UUID;
  * size, a couple of the town has a child: it is written in the census with its parents and its home, the pink or the light blue bow goes beside the front
  * door for a week, the Gazzetta tells it, and whoever speaks to the parents in those days can wish them well. The deaths of old age are those of {@link Lutto}.
  */
-final class Nascite implements DialogueOptions.Provider {
+public final class Nascite implements DialogueOptions.Provider {
 	/** The days of the cycle a child is born, and how long the bow stays on the door. */
 	static final int[] DAYS = {6, 20};
 	static final int BOW_DAYS = 7;
@@ -60,6 +60,16 @@ final class Nascite implements DialogueOptions.Provider {
 				tick(level);
 			}
 		});
+	}
+
+	/** What the sheet of a parish says of a child born near it in the last days (phase 23 [CC-48]), or null. */
+	public static Component annuncio(int x, int z, long day) {
+		Data d = now;
+		Resident child = d.child().isEmpty() || day < d.day() || day - d.day() >= BOW_DAYS ? null : ResidentsFeature.resident(UUID.fromString(d.child()));
+		if (child == null || Math.hypot(child.home().doorX() - x, child.home().doorZ() - z) > 420) {
+			return null;
+		}
+		return Component.translatable("trapani_mafia.parrocchia.foglio.nascita", child.identity().firstName(), child.home().street());
 	}
 
 	static boolean birthDay(long day) {

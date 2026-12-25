@@ -288,6 +288,8 @@ Passi principali:
 
 **Prove senza il gioco della fase 22, avanzi (25 dicembre 2026)**: l'elenco è in [COMMERCIO.md](COMMERCIO.md#prove).
 
+**Prove senza il gioco della fase 23, avanzi (25 dicembre 2026)**: l'elenco è in [PARROCCHIE.md](PARROCCHIE.md#prove).
+
 **Anteprime senza il gioco.** `tools/preview_figure.py` fotografa figure vestite su un piano; `tools/gen_foto_gazzetta.py` le mette nei pezzi di città scritti da `CityPreviewTest` (le foto a colori in `reports/gazzetta`, tre scene in `reports/figure`).
 
 ## Non coperto

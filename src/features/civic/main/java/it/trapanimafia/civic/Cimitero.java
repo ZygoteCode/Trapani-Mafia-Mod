@@ -51,6 +51,8 @@ final class Cimitero implements DialogueOptions.Provider {
 	private static final Map<UUID, Long> TOLD = new HashMap<>(), CLOSING = new HashMap<>();
 	private static final Map<UUID, Long> HELPED = new HashMap<>();
 	private static UUID custodian;
+	/** Where one walks in it: a column in every seven of its avenues. */
+	private static List<int[]> viali = List.of();
 	private static Object custodianOf;
 
 	private Cimitero() {
@@ -59,6 +61,8 @@ final class Cimitero implements DialogueOptions.Provider {
 	static void register() {
 		DialogueOptions.register(new Cimitero());
 		Programme.register(Cimitero::duty);
+		Programme.register(Cimitero::visita);
+		CuraTombe.register();
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == it.trapanimafia.world.TrapaniWorld.LEVEL && level.getGameTime() % 100 == 37) {
 				tick(level);
@@ -94,6 +98,16 @@ final class Cimitero implements DialogueOptions.Provider {
 				plan = c;
 			}
 		}
+		List<int[]> paths = new java.util.ArrayList<>();
+		for (int z = plan == null ? 0 : plan.minZ(); plan != null && z <= plan.maxZ(); z++) {
+			for (int x = plan.minX(); x <= plan.maxX(); x++) {
+				var what = plan.cosa(x, z);
+				if ((what == it.trapanimafia.world.gen.Camposanto.Cosa.VIALE || what == it.trapanimafia.world.gen.Camposanto.Cosa.GHIAIA) && Math.floorMod(x * 3 + z * 5, 7) == 0) {
+					paths.add(new int[] {x, z});
+				}
+			}
+		}
+		viali = List.copyOf(paths);
 		if (plan == null || plan.cancello() == null) {
 			shape = null;
 			return false;
@@ -127,6 +141,21 @@ final class Cimitero implements DialogueOptions.Provider {
 			return null;
 		}
 		return new Programme.Duty(Activity.WORK, inside[0], inside[1]);
+	}
+
+	/** On Sunday afternoons some go to their dead with the flowers, each a while of their own, along the avenues (phase 23 [CC-32]). */
+	private static Programme.Duty visita(Resident r, long day, double hour) {
+		if (CityCalendar.weekday(day) != 6 || hour < 15 || hour >= 16.8 || r.identity().age() < 35 || Math.floorMod(r.id().getLeastSignificantBits() >>> 5 ^ day, 34L) != 0 || !find()) {
+			return null;
+		}
+		long own = CityHash.mix(r.id().getLeastSignificantBits() ^ day);
+		double from = 15 + Math.floorMod(own, 10L) / 10.0;
+		if (hour < from || hour >= from + 0.8) {
+			return null;
+		}
+		List<int[]> paths = viali;
+		int[] at = paths.isEmpty() ? inside : paths.get((int) Math.floorMod(own >>> 9, (long) paths.size()));
+		return new Programme.Duty(Activity.VISIT, at[0], at[1]);
 	}
 
 	private static void tick(ServerLevel city) {

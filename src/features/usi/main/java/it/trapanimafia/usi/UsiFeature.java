@@ -20,6 +20,7 @@ public final class UsiFeature implements ModInitializer {
 		Banconi.register();
 		it.trapanimafia.usi.quartiere.Quartiere.register();
 		it.trapanimafia.usi.sera.Serate.register();
+		it.trapanimafia.usi.calcetto.CalcettoGioco.register();
 		it.trapanimafia.usi.quartiere.Banco.register();
 		it.trapanimafia.usi.quartiere.GiroFornitore.register();
 		it.trapanimafia.usi.quartiere.Centro.register();

@@ -86,6 +86,7 @@ final class CoreOptions implements DialogueOptions.Provider {
 					rel.changeAffinity(r.has(Trait.SOCIEVOLE) || r.has(Trait.PETTEGOLO) ? 2 : 1);
 					ResidentsFeature.markDirty();
 				}
+				Conversation.detto.parla(player, r, topic);
 				return DialogueOptions.Reply.of(Conversation.say(npc, r, player, topic, null).orElse(null));
 			}
 			case "notizie" -> {

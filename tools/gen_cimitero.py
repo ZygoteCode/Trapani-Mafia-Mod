@@ -9,6 +9,7 @@ name, nothing written. Textures and first drafts as tools/gen_cumuli.py does; th
 """
 import math
 import os
+import random
 import shutil
 
 import gen_architettura as draft
@@ -21,6 +22,7 @@ draft.OUT = os.path.join(PACK, "models", "block", "cimitero")
 TEXTURES = ("alluminio_scala", "gomma_ruote", "innaffiatoio_verde", "lumino_rosso", "ottone_lumino")
 for texture in TEXTURES:
     draft.SIZES[texture] = 16
+draft.SIZES["fiori_tomba"] = 32
 
 
 def textures():
@@ -87,10 +89,38 @@ def lamp():
     p.write()
 
 
+def flowers():
+    """A stone vase with fresh flowers, for the foot of a grave (phase 23 [CC-32]); nothing written on it."""
+    rng = random.Random(4715)
+    s = Sheet(32, 32, 4715)
+    for y in range(32):
+        for x in range(32):
+            if y < 12:  # the marble of the vase
+                s.px(x, y, shade(hexc("#D9D5CC"), 1.0 + 0.05 * math.sin(x * 0.8 + y * 0.5) + rng.uniform(-0.03, 0.03)))
+            elif y < 20:
+                s.px(x, y, shade(hexc("#4E7A45"), 1.0 + rng.uniform(-0.12, 0.12)))
+            else:
+                u, v = x % 8 - 3.5, (y - 20) % 8 - 3.5  # a head of petals, each of its colour, with its middle
+                far = math.hypot(u, v)
+                petal = hexc(("#F4F0E4", "#F3DC7A", "#E4D3EE", "#F6E3E0")[x // 8 % 4])
+                s.px(x, y, hexc("#D9A02E") if far < 1.3 else shade(petal, 0.8 + 0.22 * abs(math.sin(math.atan2(v, u) * 4)) - 0.02 * far))
+    s.save("fiori_tomba")
+    t = "fiori_tomba"
+    p = Piece(t, t, ao=False)
+    stone, green = R(t, 0, 0, 24, 12), R(t, 0, 12, 24, 20)
+    p.box("piede", (5.4, 0, 5.4), (10.6, 1, 10.6), stone, ALL), p.box("vaso", (6, 1, 6), (10, 5.6, 10), stone, ALL), p.box("orlo", (5.6, 5.6, 5.6), (10.4, 6.4, 10.4), stone, ALL)
+    for k, (x, z, h, a) in enumerate(((6.4, 6.6, 5.6, -14), (8.9, 6.2, 6.6, 9), (7.4, 8.8, 7.2, -5), (9.3, 8.9, 5.2, 15), (5.9, 8.3, 4.6, -20))):
+        p.box("gambo_%d" % k, (x, 6.4, z), (x + 0.7, 6.4 + h, z + 0.7), green, ALL, turn=("z", a, (x + 0.3, 6.4, z)))
+        p.box("fiore_%d" % k, (x - 0.9, 5.6 + h, z - 0.9), (x + 1.6, 7.8 + h, z + 1.6), R(t, k % 4 * 8, 20, k % 4 * 8 + 8, 28), ALL, turn=("z", a, (x + 0.3, 6.4, z)))
+    p.box("foglie", (5.6, 6.4, 5.6), (10.4, 8.6, 10.4), green, ALL)
+    p.write()
+
+
 if __name__ == "__main__":
     textures()
     shutil.rmtree(draft.OUT, ignore_errors=True)
     ladder()
     can()
     lamp()
+    flowers()
     print("drafts in", draft.OUT, len(os.listdir(draft.OUT)))

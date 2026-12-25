@@ -124,6 +124,7 @@ public final class Giornate implements DialogueOptions.Provider {
 	}
 
 	private static DelMondo<List<Dopo>> dopo;
+	private static DelMondo<Map<String, Long>> finiti;
 	private static final Map<UUID, Turno> TURNI = new HashMap<>();
 	private static final Map<String, Racconto> RACCONTI = new HashMap<>();
 	private static final Map<String, Integer> PARLATO = new HashMap<>();
@@ -139,6 +140,9 @@ public final class Giornate implements DialogueOptions.Provider {
 	public static void register() {
 		it.trapanimafia.TrapaniMafiaMod.LOGGER.debug("Giornate salvate in {}", Salvati.VISTI.identifier());
 		dopo = new DelMondo<>("giornate_dopo", Dopo.CODEC.listOf(), List.of());
+		finiti = new DelMondo<>("giornate_finite", Codec.unboundedMap(Codec.STRING, Codec.LONG), Map.of());
+		ServerLifecycleEvents.SERVER_STARTED.register(s -> Momento.fatti = finiti.di(s));
+		ServerLifecycleEvents.SERVER_STOPPED.register(s -> Momento.fatti = Map.of());
 		// when the first restoration of the Colombaia is over; the great feast of Calatafimi, when there is the money for it: one year in five
 		quando("maestrale", day -> it.trapanimafia.core.CityWeather.of(day) == it.trapanimafia.core.CityWeather.Wind.MAESTRALE);
 		quando("colombaia_finita", day -> day >= CityCalendar.CYCLE + 2L + it.trapanimafia.civic.edilizia.CantiereEdile.RESTAURO_DAYS);
@@ -147,6 +151,9 @@ public final class Giornate implements DialogueOptions.Provider {
 		quando("grande_arresto", day -> Math.floorMod(Math.floorDiv(day, CityCalendar.CYCLE), 3) == 1);
 		quando("funerale", day -> Math.floorMod(Math.floorDiv(day, CityCalendar.CYCLE), 4) == 3);
 		quando("prefetto", day -> Math.floorMod(Math.floorDiv(day, CityCalendar.CYCLE), 5) == 4);
+		// somebody of the town is taken to the cemetery that day; a wedding is held that Saturday (phase 23 [CC-7, CC-8])
+		quando("lutto", day -> it.trapanimafia.events.Lutto.funerale(day, 10) != null);
+		quando("nozze", day -> it.trapanimafia.events.chiesa.Cerimonie.nozze(day));
 		SetUps.register((SetUps.Around) Giornate::cose);
 		Identifier first = TrapaniIds.id("giornate");
 		UseBlockCallback.EVENT.addPhaseOrdering(first, TrapaniIds.id("usi"));
@@ -570,6 +577,12 @@ public final class Giornate implements DialogueOptions.Provider {
 
 	/** It is done: the first time in a year it counts for the town, and one has something to take home. */
 	private static void finito(ServerPlayer p, Momento m, long day) {
+		if (!Momento.fatti.containsKey(m.id()) && Momento.tutti().values().stream().anyMatch(o -> o.se().contains(":" + m.id()))) { // the story goes on, for everybody
+			Map<String, Long> all = new HashMap<>(Momento.fatti);
+			all.put(m.id(), day);
+			finiti.salva(p.level().getServer(), Map.copyOf(all));
+			Momento.fatti = Map.copyOf(all);
+		}
 		if (m.memoria()) { // nothing to earn, nothing to count
 			p.sendSystemMessage(Component.translatable(m.chiave("fatto")));
 			return;
