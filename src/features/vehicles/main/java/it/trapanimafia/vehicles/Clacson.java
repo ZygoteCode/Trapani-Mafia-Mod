@@ -39,6 +39,11 @@ public final class Clacson {
 		ServerPlayNetworking.registerGlobalReceiver(Suona.TYPE, (payload, context) -> toot(context.player()));
 	}
 
+	/** Whether its horn is the one with the air of the brakes: the lorries, the coaches, the big bus. */
+	static boolean pesante(VehicleType kind) {
+		return kind == VehicleType.CAMION || kind == VehicleType.CISTERNA || kind == VehicleType.CORRIERA || kind == VehicleType.AUTOBUS;
+	}
+
 	static void toot(ServerPlayer p) {
 		if (!(p.getVehicle() instanceof VehicleEntity v) || v.isTaxi()) {
 			return;
@@ -57,6 +62,10 @@ public final class Clacson {
 			// here the horn key works the siren: the lights and the two notes, the lights alone, nothing
 			Precedenza.accende(v, v.siren() == 0 ? 2 : v.siren() - 1);
 			p.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("trapani_mafia.vehicle.sirena." + v.siren()));
+			return;
+		}
+		if (pesante(v.kind())) {
+			p.level().playSound(null, v.blockPosition(), VehiclesFeature.CLACSON_PESANTE, SoundSource.NEUTRAL, 1.6f, v.kind().bus() ? 1.18f : v.kind() == VehicleType.CISTERNA ? 0.94f : 1f);
 			return;
 		}
 		float pitch = v.kind() == VehicleType.MOTORINO ? 1.35f : v.kind() == VehicleType.MOTOCARRO ? 1.15f : 1f;

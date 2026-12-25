@@ -444,10 +444,13 @@ public final class CivicFeature implements ModInitializer {
 		ControlliPatente.register();
 		Cantieri.register();
 		it.trapanimafia.civic.edilizia.Ponteggi.register();
+		it.trapanimafia.civic.edilizia.ImpresaEdile.register();
 		it.trapanimafia.civic.lavori.CantieriAperti.register();
 		SquadraStrade.register();
 		VigileUrbano.register();
 		PianoComune.register();
+		Velocita.register();
+		Pannelli.register();
 		TrapaniEvents.CULPRIT_ARRESTED.register((officer, resident, faction, homeX, homeZ) -> {
 			if (faction != null && !faction.isEmpty()) {
 				seize(officer, faction, homeX, homeZ, false);

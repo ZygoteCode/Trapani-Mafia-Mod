@@ -574,6 +574,10 @@ public final class StreetThings {
 			if (limit != null) {
 				add("cartello_limite_50", limit, way(-p.hx, -p.hz));
 			}
+			// the panel that says how fast one is going (phase 19 [NC3-125]): farther in, on the main roads
+			double[] in = it.trapanimafia.world.RoadWalk.along(r, p.x, p.z, p.hx, p.hz, 46);
+			double yaw = Math.toRadians(in[2]), hx = -Math.sin(yaw), hz = Math.cos(yaw);
+			add("pannello_velocita", right(in[0], in[1], hx, hz, half(r)), way(-hx, -hz));
 		}
 	}
 

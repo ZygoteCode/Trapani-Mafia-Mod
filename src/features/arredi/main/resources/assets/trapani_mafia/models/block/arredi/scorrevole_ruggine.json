@@ -1,0 +1,71 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/capannoni/scorrevole_ruggine.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/capannoni",
+    "particle": "trapani_mafia:block/arredi/capannoni"
+  },
+  "elements": [
+    {
+      "name": "pannello",
+      "from": [
+        0,
+        0,
+        13.6
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            8,
+            8,
+            12
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            12.3,
+            2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            12.3,
+            2
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            14,
+            0.3
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            12,
+            2,
+            14,
+            2.3
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

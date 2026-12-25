@@ -43,6 +43,13 @@ public final class CittadinoModel extends HumanoidModel<CittadinoRenderState> {
 		float arm = state.slim ? 0.75f : 1f;
 		rightArm.xScale = arm;
 		leftArm.xScale = arm;
+		if (state.sedia >= 0 && state.libere) {
+			// the hands on the rims: they reach back and push forward with the road
+			float stroke = Mth.sin(state.strada * 3.4f) * 0.34f * state.remata;
+			rightArm.xRot = leftArm.xRot = -0.34f + stroke;
+			rightArm.zRot = 0.2f;
+			leftArm.zRot = -0.2f;
+		}
 		gestures.apply(state.hands);
 		parts.forEach((part, bones) -> bones.forEach(b -> b.visible = state.parts.contains(part)));
 		// the cloth before goes with the leg that is further on, the one behind with the other; both are in the lap of who sits

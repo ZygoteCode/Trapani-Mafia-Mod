@@ -1,0 +1,474 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/velocita/autovelox.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/velocita",
+    "particle": "trapani_mafia:block/arredi/velocita"
+  },
+  "elements": [
+    {
+      "name": "piede",
+      "from": [
+        4.6,
+        -7.6,
+        4.7
+      ],
+      "to": [
+        11.4,
+        -6.8,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            5.7,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            5.7,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            5.7,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            5.7,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            4,
+            0,
+            5.7,
+            1.7
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "palo",
+      "from": [
+        6.6,
+        -6.8,
+        6.7
+      ],
+      "to": [
+        9.4,
+        10.4,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            8.7,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            8.7,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            8.7,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            8.7,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fascia",
+      "from": [
+        6.4,
+        3.4,
+        6.5
+      ],
+      "to": [
+        9.6,
+        7.4,
+        9.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            4,
+            0.8,
+            5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            4,
+            0.8,
+            5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            4,
+            0.8,
+            5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            4,
+            0.8,
+            5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "cassa",
+      "from": [
+        3.4,
+        10.4,
+        4.3
+      ],
+      "to": [
+        12.6,
+        22.8,
+        11.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            10.3,
+            3.1
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            9.9,
+            3.1
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            10.3,
+            3.1
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            9.9,
+            3.1
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2.3,
+            1.9
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            0,
+            10.3,
+            1.9
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "tettuccio",
+      "from": [
+        2.8,
+        22.8,
+        3.3
+      ],
+      "to": [
+        13.2,
+        23.6,
+        12.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2.6,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2.35,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            2.6,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2.35,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2.6,
+            2.35
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2.6,
+            2.35
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "obiettivo_davanti",
+      "from": [
+        4.4,
+        16.8,
+        4.26
+      ],
+      "to": [
+        8.6,
+        21.0,
+        4.26
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            4,
+            13.05,
+            5.05
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "flash_davanti",
+      "from": [
+        9.2,
+        17.0,
+        4.26
+      ],
+      "to": [
+        11.8,
+        20.8,
+        4.26
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            12.65,
+            0.95
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "riga_davanti",
+      "from": [
+        3.8,
+        12.4,
+        4.26
+      ],
+      "to": [
+        12.2,
+        14.4,
+        4.26
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            4,
+            2.1,
+            4.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "obiettivo_dietro",
+      "from": [
+        4.4,
+        16.8,
+        11.94
+      ],
+      "to": [
+        8.6,
+        21.0,
+        11.94
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            12,
+            4,
+            13.05,
+            5.05
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "flash_dietro",
+      "from": [
+        9.2,
+        17.0,
+        11.94
+      ],
+      "to": [
+        11.8,
+        20.8,
+        11.94
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            12,
+            0,
+            12.65,
+            0.95
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "riga_dietro",
+      "from": [
+        3.8,
+        12.4,
+        11.94
+      ],
+      "to": [
+        12.2,
+        14.4,
+        11.94
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            4,
+            2.1,
+            4.5
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.401,
+        0.401,
+        0.401
+      ]
+    }
+  }
+}

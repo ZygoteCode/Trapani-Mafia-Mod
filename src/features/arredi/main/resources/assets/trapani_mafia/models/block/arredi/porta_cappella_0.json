@@ -1,0 +1,71 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/camposanto/porta_cappella.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/camposanto",
+    "particle": "trapani_mafia:block/arredi/camposanto"
+  },
+  "elements": [
+    {
+      "name": "maniglia",
+      "from": [
+        8.4,
+        14.0,
+        7.0
+      ],
+      "to": [
+        9.0,
+        17.0,
+        7.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            0,
+            6.075,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6,
+            0,
+            6.075,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6,
+            0,
+            6.075,
+            0.375
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6,
+            0,
+            6.075,
+            0.075
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            6,
+            0,
+            6.075,
+            0.075
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

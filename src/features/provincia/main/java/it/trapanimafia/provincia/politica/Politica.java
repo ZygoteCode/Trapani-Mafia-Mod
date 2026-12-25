@@ -69,6 +69,7 @@ public final class Politica implements DialogueOptions.Provider {
 
 	public static void register() {
 		DialogueOptions.register(new Politica());
+		VotoTraffico.register();
 		it.trapanimafia.usi.Usi.on(Politica::tabellone, "tabellone_elettorale");
 		it.trapanimafia.usi.Usi.on(Politica::leggio, "leggio_comizio");
 		it.trapanimafia.usi.Usi.on(Politica::albo, "albo_pretorio", "banchetto_firme");

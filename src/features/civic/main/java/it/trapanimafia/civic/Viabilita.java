@@ -48,6 +48,27 @@ final class Viabilita {
 		});
 	}
 
+	private static it.trapanimafia.world.city.CityData data() {
+		CityRepository.Loaded city = CityRepository.get();
+		return city == null ? null : city.data();
+	}
+
+	private static final Map<UUID, Long> CONTROMANO = new HashMap<>();
+
+	/** Who drives against the way a street has now: told, once in a while; the others blow their horns. */
+	private static void contromano(ServerLevel city, ServerPlayer p, VehicleEntity v, CityLocator.StreetHit hit) {
+		if (hit == null || hit.name() == null || it.trapanimafia.world.signals.Sensi.nuovi.isEmpty() || v.passo() < 0.08) {
+			return;
+		}
+		double yaw = Math.toRadians(v.getYRot());
+		for (it.trapanimafia.world.signals.Sensi.Nuovo n : it.trapanimafia.world.signals.Sensi.nuovi) {
+			if (n.via().equals(hit.name()) && -Math.sin(yaw) * n.hx() + Math.cos(yaw) * n.hz() < -0.6 && city.getGameTime() - CONTROMANO.getOrDefault(p.getUUID(), Long.MIN_VALUE / 2) > 400) {
+				CONTROMANO.put(p.getUUID(), city.getGameTime());
+				p.sendOverlayMessage(Component.translatable("trapani_mafia.viabilita.contromano", n.via()).withStyle(ChatFormatting.RED));
+			}
+		}
+	}
+
 	private static boolean uniform(Resident r) {
 		Profession p = r.profession();
 		return p == Profession.POLIZIOTTO || p == Profession.CARABINIERE || p == Profession.VIGILE;
@@ -66,6 +87,7 @@ final class Viabilita {
 				continue;
 			}
 			CityLocator.StreetHit hit = CityLocator.nearestStreet(data, p.getX(), p.getZ(), 6);
+			contromano(city, p, v, hit);
 			Ordinanze.Ordinanza o = hit == null || hit.name() == null ? null : Ordinanze.against(hit.name(), v.kind().name(), day, hour);
 			if (o == null) {
 				NOTICED.remove(p.getUUID());
@@ -134,6 +156,13 @@ final class Viabilita {
 			String why = "trapani_mafia.lavori." + s.lavoro().name().toLowerCase(java.util.Locale.ROOT);
 			out.add(Math.min(1, out.size()), left == 0 ? new CivicFeature.Riga("trapani_mafia.viabilita.alternato_oggi", java.util.List.of(s.tratto().name(), why))
 					: new CivicFeature.Riga("trapani_mafia.viabilita.alternato", java.util.List.of(s.tratto().name(), why, Long.toString(left + 1))));
+		}
+		// the speed cameras, where they are and that they are on: nobody hides them (phase 19 [NC3-125]); the streets made for one way
+		if (Velocita.accesi(day) && data() != null) {
+			out.add(new CivicFeature.Riga("trapani_mafia.viabilita.autovelox", java.util.List.of(String.join(", ", Velocita.postazioni(data()).stream().map(Velocita.Postazione::via).toList()))));
+		}
+		if (!it.trapanimafia.world.signals.Sensi.nuovi.isEmpty()) {
+			out.add(new CivicFeature.Riga("trapani_mafia.viabilita.sensi_unici", java.util.List.of(String.join(", ", it.trapanimafia.world.signals.Sensi.nuovi.stream().map(it.trapanimafia.world.signals.Sensi.Nuovo::via).toList()))));
 		}
 		// the road crew at a pothole or a lamp (phase 19 [UL-43])
 		if (SquadraStrade.street() != null) {

@@ -4,8 +4,6 @@ import it.trapanimafia.residents.sim.PopulationDirector;
 import it.trapanimafia.world.CityLocator;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.city.CityEnums.PoiKind;
-import it.trapanimafia.world.city.CityFeatures.Building;
-import it.trapanimafia.world.city.CityFeatures.Lot;
 import it.trapanimafia.world.city.CityFeatures.Poi;
 import it.trapanimafia.world.geo.TrapaniGrid;
 import net.minecraft.core.BlockPos;
@@ -94,21 +92,7 @@ final class Places {
 
 	/** The door of the building of a place, when it is known, or the place itself: {x, z}. */
 	static int[] door(int x, int z) {
-		CityRepository.Loaded here = CityRepository.get(), city = here != null && here.data().inRegion(x, z) ? here : CityRepository.at(x, z);
-		int sx = x, sz = z;
-		if (city != null) {
-			int b = CityLocator.buildingAt(city, x, z);
-			if (b >= 0) {
-				Building building = city.data().buildings().get(b);
-				int lot = building.lotAt(x, z);
-				Lot l = lot >= 0 && lot < building.lots().size() ? building.lots().get(lot) : null;
-				l = l == null || l.conPorta() ? l : building.ingresso();
-				if (l != null) {
-					sx = l.doorX();
-					sz = l.doorZ();
-				}
-			}
-		}
-		return new int[] {sx, sz};
+		CityRepository.Loaded here = CityRepository.get();
+		return CityLocator.porta(here != null && here.data().inRegion(x, z) ? here : CityRepository.at(x, z), x, z);
 	}
 }

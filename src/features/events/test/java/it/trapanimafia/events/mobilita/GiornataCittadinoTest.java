@@ -74,7 +74,7 @@ class GiornataCittadinoTest {
 			}
 			GiornataCittadino.Conto c = GiornataCittadino.count(day);
 			travellers += c.travel() > 0 ? 1 : 0;
-			assertTrue(c.travel() < 8 * 60, "nobody spends the day on the way: " + c);
+			assertTrue(c.travel() < 8 * 60, "nobody spends the day on the way: " + c + " " + census.residents().get(k).profession() + " " + day);
 		}
 		assertTrue(travellers > people / 2, "most people go somewhere on a working day: " + travellers + " of " + people);
 		assertTrue(means.getOrDefault(Mezzo.A_PIEDI, 0) > 0 && means.getOrDefault(Mezzo.AUTO, 0) > 0 && means.getOrDefault(Mezzo.AUTOBUS, 0) > 0 && means.getOrDefault(Mezzo.MOTORINO, 0) > 0,
@@ -89,6 +89,7 @@ class GiornataCittadinoTest {
 		GiornataCittadino.Viaggio rush = GiornataCittadino.trip(45, false, true, false, DAY, 480, 0, 0, 3000, 0, 3600, List.of(), h -> 1),
 				night = GiornataCittadino.trip(45, false, true, false, DAY, 180, 0, 0, 3000, 0, 3600, List.of(), h -> 0);
 		assertEquals(Mezzo.AUTO, rush.mezzo());
+		assertEquals(Mezzo.PASSAGGIO, GiornataCittadino.trip(45, false, false, false, DAY, 480, 0, 0, 9000, 0, 12_000, List.of(), h -> 0.5).mezzo(), "twelve kilometres are not walked: somebody picks one up");
 		assertTrue(rush.minutes() > night.minutes() && rush.queue() > 0 && night.queue() == 0, "at eight one stands in a queue, at three one does not");
 	}
 

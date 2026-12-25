@@ -90,7 +90,8 @@ public final class ChiusureInStrada {
 	static void register() {
 		SetUps.register(day -> posti.stream().flatMap(p -> cose(p).stream()).toList());
 		TrafficDirector.ostacoli = (x, z, fx, fz, second) -> obstacle(posti, x, z, fx, fz, second);
-		TrafficDirector.passo = AsfaltoConsumato::passo;
+		TrafficDirector.Passo before = TrafficDirector.passo; // what slows it in the city: the speed cameras
+		TrafficDirector.passo = (x, z, day, hour) -> before.at(x, z, day, hour) * AsfaltoConsumato.passo(x, z, day, hour);
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 20 == 5) {
 				lights(level);

@@ -1,0 +1,82 @@
+{
+ "nota": "Postazioni e limiti di fantasia: nessun autovelox vero sta qui. Gli importi sono quelli dell'art. 142 del Codice della strada come li conosciamo, da ricontrollare.",
+ "verificato": false,
+ "tolleranza": 5,
+ "pausa_secondi": 20,
+ "preavviso": 75,
+ "dal_giorno": 28,
+ "multe": [
+  {
+   "oltre": 0,
+   "cent": 4200
+  },
+  {
+   "oltre": 10,
+   "cent": 17300
+  },
+  {
+   "oltre": 40,
+   "cent": 54300
+  },
+  {
+   "oltre": 60,
+   "cent": 84500
+  }
+ ],
+ "postazioni": [
+  {
+   "id": "marsala",
+   "osm": 24699193,
+   "a": 0.5,
+   "limite": 30
+  },
+  {
+   "id": "pepoli",
+   "osm": 105694158,
+   "a": 0.42,
+   "limite": 30
+  },
+  {
+   "id": "sammartano",
+   "osm": 105506957,
+   "a": 0.5,
+   "limite": 30
+  },
+  {
+   "id": "marconi",
+   "osm": 102808329,
+   "a": 0.55,
+   "limite": 30
+  }
+ ],
+ "sensi_unici": [
+  {
+   "via": "Via Nicolò Riccio",
+   "verso": [
+    1,
+    0
+   ]
+  },
+  {
+   "via": "Via Riccardo Passaneto",
+   "verso": [
+    -1,
+    0
+   ]
+  },
+  {
+   "via": "Via Erice",
+   "verso": [
+    1,
+    0
+   ]
+  },
+  {
+   "via": "Via Benedetto Valenza",
+   "verso": [
+    -1,
+    0
+   ]
+  }
+ ]
+}

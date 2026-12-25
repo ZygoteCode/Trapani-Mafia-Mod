@@ -130,6 +130,8 @@ class MezziMeshTest {
 			} else if (Files.exists(textures.resolve("statue/" + name + ".png")) || Files.exists(textures.resolve("fauna/nuovi/" + name + ".png"))
 					|| Files.exists(textures.resolve("basket/" + name + "_mesh.png")) || Files.exists(textures.resolve("basket/" + name + "_casa_4_mesh.png"))) {
 				System.out.println("    di pietra, con le piume o da basket"); // the statues and the portals, the birds of the salt pans, the balls and who plays with them: no lamps
+			} else if (Files.exists(textures.resolve(name + "/" + name + "_0.png"))) {
+				System.out.println("    con i suoi colori, senza luci"); // the wheelchairs
 			} else {
 				assertTrue(Files.exists(textures.resolve("mezzi/" + name + "_0.png")), name);
 				assertTrue(Files.exists(textures.resolve("mezzi/" + name + "_luci.png")), name + " luci");

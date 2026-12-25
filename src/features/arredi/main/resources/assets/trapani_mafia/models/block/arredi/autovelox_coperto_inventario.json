@@ -1,0 +1,372 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/velocita/autovelox_coperto.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/velocita",
+    "particle": "trapani_mafia:block/arredi/velocita"
+  },
+  "elements": [
+    {
+      "name": "piede",
+      "from": [
+        4.6,
+        -7.7,
+        4.6
+      ],
+      "to": [
+        11.4,
+        -6.9,
+        11.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            5.7,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            5.7,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            5.7,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            5.7,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            4,
+            0,
+            5.7,
+            1.7
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "palo",
+      "from": [
+        6.6,
+        -6.9,
+        6.6
+      ],
+      "to": [
+        9.4,
+        10.3,
+        9.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            8.7,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            8.7,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            8.7,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            8.7,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fascia",
+      "from": [
+        6.4,
+        3.3,
+        6.4
+      ],
+      "to": [
+        9.6,
+        7.3,
+        9.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            4,
+            0.8,
+            5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            4,
+            0.8,
+            5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            4,
+            0.8,
+            5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            4,
+            0.8,
+            5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "sacco",
+      "from": [
+        2.6,
+        8.7,
+        3.4
+      ],
+      "to": [
+        13.4,
+        23.7,
+        12.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            4,
+            10.7,
+            7.75
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            4,
+            10.3,
+            7.75
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            4,
+            10.7,
+            7.75
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            4,
+            10.3,
+            7.75
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            4,
+            10.7,
+            6.3
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            4,
+            10.7,
+            6.3
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "sacco_nodo",
+      "from": [
+        5.4,
+        7.5,
+        5.4
+      ],
+      "to": [
+        10.6,
+        8.9,
+        10.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            4,
+            9.3,
+            4.35
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            4,
+            9.3,
+            4.35
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            4,
+            9.3,
+            4.35
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            4,
+            9.3,
+            4.35
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            4,
+            9.3,
+            5.3
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "spago",
+      "from": [
+        5.2,
+        8.3,
+        5.2
+      ],
+      "to": [
+        10.8,
+        8.8,
+        10.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            4,
+            1.4,
+            4.125
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            4,
+            1.4,
+            4.125
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            4,
+            1.4,
+            4.125
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            4,
+            1.4,
+            4.125
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.398,
+        0.398,
+        0.398
+      ]
+    }
+  }
+}

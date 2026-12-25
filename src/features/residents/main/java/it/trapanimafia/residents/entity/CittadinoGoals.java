@@ -179,6 +179,10 @@ final class CittadinoGoals {
 				return;
 			}
 			double dx = npc.getX() - (place.x() + 0.5), dz = npc.getZ() - (place.z() + 0.5), d = dx * dx + dz * dz;
+			if (npc.carrozzina() && d < 1.7 * 1.7) {
+				npc.giveUpPlace(); // beside the chair or the counter: who has their own seat needs no other
+				return;
+			}
 			if (place.seat() && d < 1.7 * 1.7) {
 				if (!npc.sitInPlace() && ++tries > 3) {
 					npc.giveUpPlace(); // the chair is gone, or somebody has it
@@ -247,7 +251,7 @@ final class CittadinoGoals {
 
 		@Override
 		public boolean canUse() {
-			if (npc.panicTicks > 0 || npc.following() != null || npc.isPassenger() || npc.place() != null || npc.activity() != Activity.PASSEGGIATA) {
+			if (npc.panicTicks > 0 || npc.following() != null || npc.isPassenger() || npc.place() != null || npc.carrozzina() || npc.activity() != Activity.PASSEGGIATA) {
 				return false;
 			}
 			if (--cooldown > 0) {

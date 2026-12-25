@@ -132,6 +132,11 @@ public final class Autisti implements DialogueOptions.Provider {
 		return dispatcher;
 	}
 
+	/** Whether somebody has a shift at the wheel already. */
+	static boolean busy(UUID player) {
+		return SHIFTS.containsKey(player);
+	}
+
 	private static Programme.Duty duty(Resident r, long day, double hour) {
 		return r.id().equals(dispatcher()) && hour >= 6 && hour < 21 ? new Programme.Duty(Activity.WORK, Linee.TERMINAL_X + 6, Linee.TERMINAL_Z - 2) : null;
 	}

@@ -417,9 +417,29 @@ public final class CityDataIO {
 					fixtures.add(new CityFeatures.Fixture(in.readLong(), readZig(in), readZig(in), readZig(in), readZig(in), readVar(in)));
 				}
 			}
+			sepolture(buildings, areas);
 			return new CityData(timestamp, sourceText, originE, originN, zone, minX, minZ, maxX, maxZ, strings, mask,
 					comune, List.copyOf(buildings), List.copyOf(roads), List.copyOf(areas), List.copyOf(pois), List.copyOf(barriers),
 					List.copyOf(lines), List.copyOf(trees), List.copyOf(fixtures));
+		}
+	}
+
+	/** The buildings of the cemeteries are neither houses nor sheds (phase 19 [UL-32]): nobody lives there, and there is no bell to ring. */
+	private static void sepolture(List<Building> buildings, List<Area> areas) {
+		if (areas.stream().noneMatch(a -> a.kind() == AreaKind.CEMETERY)) {
+			return;
+		}
+		for (int b = 0; b < buildings.size(); b++) {
+			Building bd = buildings.get(b);
+			if (!it.trapanimafia.world.gen.Camposanto.funebre(bd, areas)) {
+				continue;
+			}
+			List<CityFeatures.Lot> lots = new ArrayList<>();
+			for (CityFeatures.Lot l : bd.lots()) {
+				lots.add(new CityFeatures.Lot(l.seedXDm(), l.seedZDm(), Integer.MIN_VALUE, Integer.MIN_VALUE, -1, -1, 0, l.style(), true, 0));
+			}
+			int high = it.trapanimafia.world.gen.Camposanto.sepoltura(bd.shape()) == it.trapanimafia.world.gen.Camposanto.Sepoltura.CAPPELLA ? 5 : 4;
+			buildings.set(b, new Building(bd.osmRef(), BuildingKind.SEPOLTURA, bd.shape(), high, 1, RoofShape.FLAT, bd.heightSource(), -1, -1, -1, bd.landmark(), bd.flags(), List.copyOf(lots), bd.epoch()));
 		}
 	}
 

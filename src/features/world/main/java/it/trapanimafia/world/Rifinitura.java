@@ -64,7 +64,7 @@ import java.util.zip.GZIPOutputStream;
  */
 public final class Rifinitura {
 	/** The version of the city: raised whenever what the generator builds changes. */
-	public static final int VERSIONE = 1;
+	public static final int VERSIONE = 2;
 	/** How near a chunk being made again may be to a player, how often one is taken, how long one may take before the next: in chunks, ticks, milliseconds. */
 	private static final int LONTANO = 3, OGNI = 4;
 	/** What changes by itself in a block and says nothing of who built it. */

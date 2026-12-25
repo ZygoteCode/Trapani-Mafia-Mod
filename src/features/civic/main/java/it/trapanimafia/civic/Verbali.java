@@ -97,6 +97,9 @@ final class Verbali {
 			open.remove(v);
 			paid++;
 			total += due;
+			if (v.kind().equals("velocita")) {
+				Velocita.incassa(city.getServer(), day, due);
+			}
 		}
 		city.getServer().overworld().setAttached(CivicFeature.VERBALI, new Data(List.copyOf(open)));
 		if (paid > 0) {

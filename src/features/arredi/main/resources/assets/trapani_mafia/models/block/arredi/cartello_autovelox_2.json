@@ -1,0 +1,197 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/velocita/cartello_autovelox.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/velocita",
+    "particle": "trapani_mafia:block/arredi/velocita"
+  },
+  "elements": [
+    {
+      "name": "tabella",
+      "from": [
+        -0.5,
+        0.0,
+        7.2
+      ],
+      "to": [
+        16.5,
+        12.6,
+        7.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            12,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "retro",
+      "from": [
+        -0.5,
+        0.0,
+        7.5
+      ],
+      "to": [
+        16.5,
+        12.6,
+        7.5
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            4,
+            3.15
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "staffa_0",
+      "from": [
+        6.4,
+        2.4,
+        7.5
+      ],
+      "to": [
+        9.6,
+        3.2,
+        9.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.8,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.45,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.8,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.45,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.8,
+            0.45
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.8,
+            0.45
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "staffa_1",
+      "from": [
+        6.4,
+        9.6,
+        7.5
+      ],
+      "to": [
+        9.6,
+        10.4,
+        9.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.8,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.45,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.8,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.45,
+            0.2
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.8,
+            0.45
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.8,
+            0.45
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

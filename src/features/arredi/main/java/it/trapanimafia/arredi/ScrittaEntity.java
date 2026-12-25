@@ -32,6 +32,18 @@ public final class ScrittaEntity extends BlockEntity {
 	/** What the client has made of the words; thrown away when they change. */
 	public Object drawn;
 
+	/** Told of every piece with words that comes into a world, on the server: for who keeps some of them up to date (the speed displays, phase 19). */
+	public static volatile java.util.function.Consumer<ScrittaEntity> nata = e -> {
+	};
+
+	@Override
+	public void setLevel(Level level) {
+		super.setLevel(level);
+		if (!level.isClientSide()) {
+			nata.accept(this);
+		}
+	}
+
 	public ScrittaEntity(BlockPos pos, BlockState state) {
 		super(ArrediFeature.SCRITTA, pos, state);
 	}

@@ -184,6 +184,14 @@ public final class Lutto implements DialogueOptions.Provider {
 		return null;
 	}
 
+	/** The church of a funeral that is on now, from a quarter of an hour before to the goodbyes: {x, z}; null when there is none. For the Polizia Municipale (phase 19 [UL-44]). */
+	public static int[] funerale(long day, double hour) {
+		Data d = now;
+		Resident dead = d.deceased().isEmpty() || day != d.day() + 1 || hour < FUNERAL_FROM - 0.25 || hour >= GOODBYE ? null : dead();
+		Poi church = dead == null ? null : church(dead.home().doorX(), dead.home().doorZ());
+		return church == null ? null : new int[] {church.blockX(), church.blockZ()};
+	}
+
 	private static boolean remembered(Data d, long day) {
 		return !d.deceased().isEmpty() && day == d.day() + REMEMBERED;
 	}

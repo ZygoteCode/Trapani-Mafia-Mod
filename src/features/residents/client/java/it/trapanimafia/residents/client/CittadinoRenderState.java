@@ -18,6 +18,12 @@ public class CittadinoRenderState extends HumanoidRenderState {
 	/** Current speech line (dialogue language) and subtitle; null when silent. */
 	public String speech;
 	public String subtitle;
+	/** The colour of the wheelchair, -1 for none; how far its wheels have gone, in blocks. */
+	public int sedia = -1;
+	public float strada;
+	/** In the wheelchair: how fast it goes by its own hands, 0 when somebody pushes; whether the hands have nothing else to do. */
+	public float remata;
+	public boolean libere;
 	/** What the hands are doing. */
 	public final GestiState hands = new GestiState();
 }

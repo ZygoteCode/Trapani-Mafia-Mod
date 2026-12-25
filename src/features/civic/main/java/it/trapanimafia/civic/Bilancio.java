@@ -70,6 +70,10 @@ final class Bilancio {
 		if (PianoComune.current() != 0) {
 			all.add(new Voce("piano", PianoTraffico.of(PianoTraffico.decode(PianoComune.current())).cents()));
 		}
+		Velocita.Conto c = Velocita.conto(server, day);
+		if (c.incasso() > 0) {
+			all.add(new Voce("multe_" + Velocita.destinazione(PianoTraffico.decode(PianoComune.current())), c.incasso()));
+		}
 		for (Voce v : all) {
 			s.append(s.isEmpty() ? "" : ";").append(v.key()).append('=').append(v.cents());
 		}

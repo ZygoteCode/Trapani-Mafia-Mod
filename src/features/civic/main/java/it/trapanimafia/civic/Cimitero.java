@@ -87,30 +87,19 @@ final class Cimitero implements DialogueOptions.Provider {
 		if (shape == null) {
 			return false;
 		}
-		double[] mid = shape.centroid();
-		CityLocator.StreetHit street = CityLocator.nearestStreet(city, mid[0] / 10, mid[1] / 10, 600);
-		if (street == null) {
+		// its gate, as the generator has built it (Camposanto); inside: beside the avenue
+		it.trapanimafia.world.gen.Camposanto plan = null;
+		for (it.trapanimafia.world.gen.Camposanto c : it.trapanimafia.world.gen.Camposanto.of(city.data(), city.index())) {
+			if (Math.abs(c.minX() + 1 - Math.floorDiv(shape.minX, 10)) < 2 && Math.abs(c.minZ() + 1 - Math.floorDiv(shape.minZ, 10)) < 2) {
+				plan = c;
+			}
+		}
+		if (plan == null || plan.cancello() == null) {
 			shape = null;
 			return false;
 		}
-		// the gate: the point of the walls nearest to the street; inside: three blocks from it towards the middle
-		double bx = 0, bz = 0, bd = Double.MAX_VALUE;
-		for (int k = 0; k < 400; k++) {
-			double t = k / 400.0 * Math.PI * 2, r = 0;
-			double px = mid[0] / 10, pz = mid[1] / 10;
-			while (r < 900 && shape.contains((px + Math.cos(t) * r) * 10, (pz + Math.sin(t) * r) * 10)) {
-				r += 1;
-			}
-			double ex = px + Math.cos(t) * (r - 1), ez = pz + Math.sin(t) * (r - 1), d = Math.hypot(ex - street.x(), ez - street.z());
-			if (d < bd) {
-				bd = d;
-				bx = ex;
-				bz = ez;
-			}
-		}
-		double len = Math.max(1, Math.hypot(mid[0] / 10 - bx, mid[1] / 10 - bz));
-		gate = new int[] {(int) Math.floor(bx), (int) Math.floor(bz)};
-		inside = new int[] {(int) Math.floor(bx + (mid[0] / 10 - bx) / len * 3), (int) Math.floor(bz + (mid[1] / 10 - bz) / len * 3)};
+		gate = plan.cancello();
+		inside = plan.custode();
 		return true;
 	}
 

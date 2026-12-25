@@ -44,6 +44,7 @@ final class DiarioApp implements PhoneApps.App {
 			case AUTOBUS -> 0xFF1E88E5;
 			case MOTORINO -> 0xFFE08A1E;
 			case AUTO -> 0xFFD0392B;
+			case PASSAGGIO -> 0xFF8E5BB5;
 		};
 	}
 

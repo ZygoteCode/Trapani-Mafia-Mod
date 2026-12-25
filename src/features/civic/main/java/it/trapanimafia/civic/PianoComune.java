@@ -75,6 +75,19 @@ public final class PianoComune {
 		}
 	}
 
+	/** Who sits in the council, since there are elections (phase 24): how those who are with the mayor and those who are not vote on a plan that so many would want, and who the mayor is. */
+	@FunctionalInterface
+	public interface Consiglio {
+		Voto vota(MinecraftServer server, int plan, int wanted, String by);
+	}
+
+	/** A vote: how many said yes, among how many, on the side of the mayor and on the other. */
+	public record Voto(int si, int con, int siCon, int contro, int siContro, String sindaco) {
+	}
+
+	/** Null while nobody has been elected, or knows of it. */
+	public static volatile Consiglio consiglio;
+
 	private static volatile int current;
 	private static volatile Set<PianoTraffico.Misura> measures = Set.of();
 
@@ -125,6 +138,7 @@ public final class PianoComune {
 		boolean none = plan.isEmpty();
 		ProfiloTraffico.plan = none ? quarter -> 1 : quarter -> PianoTraffico.traffic(plan, quarter);
 		ProfiloTraffico.bells = plan.contains(PianoTraffico.Misura.SCUOLE) ? 0.55 : 1;
+		it.trapanimafia.world.signals.Sensi.nuovi = plan.contains(PianoTraffico.Misura.SENSI_UNICI) ? Velocita.dati().sensi() : java.util.List.of();
 		TrafficDirector.streets = plan.contains(PianoTraffico.Misura.ZONA_30) ? 0.6f : 0.75f;
 		Linee.free = plan.contains(PianoTraffico.Misura.NAVETTA) ? (line, day) -> line.small : (line, day) -> false;
 		RealEstateService.plan = none ? (x, z) -> 1 : (x, z) -> PianoTraffico.shops(plan, Quartiere.at(x, z).name());
@@ -212,16 +226,23 @@ public final class PianoComune {
 		if (day < d.voteDay() || day == d.voteDay() && CityCalendar.hour(clock) < VOTE_AT) {
 			return;
 		}
-		int yes = PianoTraffico.votes(PianoTraffico.decode(d.proposed()), d.esteem());
+		Set<PianoTraffico.Misura> asked = PianoTraffico.decode(d.proposed());
+		int yes = Math.clamp(PianoTraffico.votes(asked, d.esteem()) + (asked.contains(PianoTraffico.Misura.AUTOVELOX) ? Velocita.umore(server, day) : 0), 0, PianoTraffico.SEATS);
+		Voto voto = consiglio == null ? null : consiglio.vota(server, d.proposed(), yes, d.by());
+		yes = voto == null ? yes : voto.si();
 		boolean passed = yes >= PianoTraffico.MAJORITY && !Comune.data(server).dissolved(day);
 		Data after = new Data(passed ? d.proposed() : d.active(), passed ? day : d.since(), 0, "", 0, Long.MIN_VALUE, d.cycle(), d.lane());
 		server.overworld().setAttached(CivicFeature.PIANO, after);
 		if (passed) {
 			apply(after.active());
+			it.trapanimafia.world.live.SetUps.again(); // the signs of the streets for one way, the bags on the cameras
 		}
 		for (ServerPlayer p : server.getPlayerList().getPlayers()) {
 			PhoneService.notify(p, Component.translatable("trapani_mafia.piano.consiglio"), "comune", Component.translatable(passed ? "trapani_mafia.piano.approvato" : "trapani_mafia.piano.respinto",
 					yes, PianoTraffico.SEATS, list(d.proposed()), d.by()));
+			if (voto != null) {
+				p.sendSystemMessage(Component.translatable("trapani_mafia.piano.voto_dettaglio", voto.sindaco(), voto.siCon(), voto.con(), voto.siContro(), voto.contro()).withStyle(net.minecraft.ChatFormatting.GRAY));
+			}
 			if (passed && p.getName().getString().equals(d.by())) {
 				FactionsFeature.setProfile(p, FactionsFeature.profile(p).withReputation(Profile.CITY, 3));
 			}

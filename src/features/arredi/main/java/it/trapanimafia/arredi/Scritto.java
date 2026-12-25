@@ -18,8 +18,10 @@ public interface Scritto extends EntityBlock {
 	 * @param back the plane before the other face, which has the same words; NaN where there is none
 	 * @param ink  their colour, when the words do not bring their own
 	 * @param font the typeface, under assets/trapani_mafia/font, when the words do not bring their own
+	 * @param bright whether they are lamps, that shine in the dark
+	 * @param words what is written on it when nobody has written anything
 	 */
-	record Strip(int part, double x, double y, double z, double wide, double high, double back, int ink, String font) {
+	record Strip(int part, double x, double y, double z, double wide, double high, double back, int ink, String font, boolean bright, java.util.List<String> words) {
 	}
 
 	Strip strip();

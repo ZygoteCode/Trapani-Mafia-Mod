@@ -280,6 +280,8 @@ Passi principali:
 
 **Prove senza il gioco degli usi**: `UsiTest` (ogni pezzo esiste e ha un uso solo, ogni frase è scritta, i bidoni, gli orari promessi, le bacheche piene), `CucinaTest` (chi gira bene fa tre porzioni, chi corre o non bagna nessuna; le ricette si fanno con ciò che si vende in città), `CarteTest`, `BiliardoTest`, `RestituitiTest` (29 immobili veri per sei usi).
 
+**Prove senza il gioco della fase 19, avanzi (25 dicembre 2026)**: `VelocitaTest` (postazioni, cartelli, tolleranza, importi, una multa ogni venti secondi), `VotoTrafficoTest` (il voto degli eletti), `NavettaBirgiTest`, `ConsegnaIsolaTest`, `CarrozzineTest`, `AppaltoTest`, `CamposantoTest` (32 cimiteri: il cancello, le tombe raggiungibili, niente sopra un edificio della mappa), `FacadesTest` (anche i capannoni in tre modi). Il 25 dicembre 2026 sono state eseguite insieme le prove di dieci funzioni (world, arredi, provincia, events, civic, residents, realestate, usi, personaggi, vehicles): 1.010 prove; sette rosse sono state corrette e rieseguite, l'ottava (`DroneScreenTest`) manca di un file solo nella copia di lavoro.
+
 **Anteprime senza il gioco.** `tools/preview_figure.py` fotografa figure vestite su un piano; `tools/gen_foto_gazzetta.py` le mette nei pezzi di città scritti da `CityPreviewTest` (le foto a colori in `reports/gazzetta`, tre scene in `reports/figure`).
 
 ## Non coperto

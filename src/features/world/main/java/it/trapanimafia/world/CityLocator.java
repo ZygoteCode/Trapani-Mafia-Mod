@@ -16,6 +16,21 @@ public final class CityLocator {
 	public record StreetHit(String name, double distance, int x, int z, Road road) {
 	}
 
+	/** The door of the building a place is in, when it is known, or the place itself: {x, z}. */
+	public static int[] porta(CityRepository.Loaded city, int x, int z) {
+		int b = city == null ? -1 : buildingAt(city, x, z);
+		if (b >= 0) {
+			it.trapanimafia.world.city.CityFeatures.Building building = city.data().buildings().get(b);
+			int lot = building.lotAt(x, z);
+			it.trapanimafia.world.city.CityFeatures.Lot l = lot >= 0 && lot < building.lots().size() ? building.lots().get(lot) : null;
+			l = l == null || l.conPorta() ? l : building.ingresso();
+			if (l != null) {
+				return new int[] {l.doorX(), l.doorZ()};
+			}
+		}
+		return new int[] {x, z};
+	}
+
 	public static StreetHit nearestStreet(CityRepository.Loaded city, double x, double z, int searchRadius) {
 		CityData data = city.data();
 		double px = x * 10.0, pz = z * 10.0;

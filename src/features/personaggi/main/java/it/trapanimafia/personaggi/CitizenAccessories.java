@@ -125,9 +125,17 @@ public final class CitizenAccessories {
 			e.dress();
 		}
 		ItemStack[] things = things(e, habits);
+		if (e.carrozzina()) { // the hands are for the wheels
+			things[1] = things[2] = ItemStack.EMPTY;
+			habits = null;
+		}
 		put(e, EquipmentSlot.HEAD, things[0]);
 		put(e, EquipmentSlot.MAINHAND, things[1]);
 		put(e, EquipmentSlot.OFFHAND, things[2]);
+		if (habits == null) {
+			e.habit(null);
+			return;
+		}
 		e.habit(habits.habit());
 		if (habits.act() != null && !e.speaking() && e.getNavigation().isDone() && e.getRandom().nextInt(6) == 0) {
 			e.gesture(habits.act());

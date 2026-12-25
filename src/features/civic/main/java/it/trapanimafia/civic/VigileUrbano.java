@@ -6,6 +6,7 @@ import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.dialogue.Spoken;
 import it.trapanimafia.economy.EconomyService;
 import it.trapanimafia.economy.Money;
+import it.trapanimafia.events.Lutto;
 import it.trapanimafia.events.processioni.Processioni;
 import it.trapanimafia.events.processioni.Rito;
 import it.trapanimafia.events.processioni.VaraEntity;
@@ -64,6 +65,8 @@ final class VigileUrbano implements DialogueOptions.Provider {
 	/** How near the middle one directs; how far from it the shift is lost; how near the vara one is on duty; ticks of work a check is worth. */
 	static final double MIDDLE = 2.4, LEFT = 90, ALONG = 18;
 	static final int CHECK = 120, WHISTLE = 100;
+	/** How far from the church one is still on duty at a funeral. */
+	static final double CHURCH = 40;
 
 	/** A shift under way. */
 	private static final class Turno {
@@ -71,6 +74,8 @@ final class VigileUrbano implements DialogueOptions.Provider {
 		/** The crossing, or null along a procession. */
 		final Incrocio at;
 		final Rito rito;
+		/** The church, at a funeral; null otherwise. */
+		final int[] funerale;
 		final String main, other;
 		int ticks, points, checks, irregular;
 		/** Who goes now: null before the first hand is given. */
@@ -80,7 +85,8 @@ final class VigileUrbano implements DialogueOptions.Provider {
 		final Set<UUID> passed = new HashSet<>();
 		UUID stopped;
 
-		Turno(long day, Incrocio at, Rito rito, String main, String other) {
+		Turno(long day, Incrocio at, Rito rito, int[] funerale, String main, String other) {
+			this.funerale = funerale;
 			this.day = day;
 			this.at = at;
 			this.rito = rito;
@@ -166,12 +172,16 @@ final class VigileUrbano implements DialogueOptions.Provider {
 		if (procession() != null) {
 			out.add(new DialogueOptions.Option("vigile_processione", Component.translatable("trapani_mafia.vigile.opzione.processione"), 9));
 		}
+		if (Lutto.funerale(day, hour) != null) {
+			out.add(new DialogueOptions.Option("vigile_funerale", Component.translatable("trapani_mafia.vigile.opzione.funerale"), 7));
+		}
 	}
 
 	@Override
 	public DialogueOptions.Reply handle(ServerPlayer p, CittadinoEntity npc, Resident r, String id) {
 		boolean crossing = id.equals("vigile_cambio");
-		if (!crossing && !id.equals("vigile_processione") || r.profession() != Profession.VIGILE || SHIFTS.containsKey(p.getUUID())) {
+		boolean funeral = id.equals("vigile_funerale");
+		if (!crossing && !funeral && !id.equals("vigile_processione") || r.profession() != Profession.VIGILE || SHIFTS.containsKey(p.getUUID())) {
 			return null;
 		}
 		Profile profile = FactionsFeature.profile(p);
@@ -180,8 +190,9 @@ final class VigileUrbano implements DialogueOptions.Provider {
 		}
 		long clock = p.level().getOverworldClockTime(), day = CityCalendar.day(clock);
 		Incrocio at = crossing ? Vigili.crossing(r.id()) : null;
-		Rito rito = crossing ? null : procession();
-		if (at == null && rito == null) {
+		Rito rito = crossing || funeral ? null : procession();
+		int[] church = funeral ? Lutto.funerale(day, CityCalendar.hour(clock)) : null;
+		if (at == null && rito == null && church == null) {
 			return null;
 		}
 		boolean first = shifts(profile) < 0;
@@ -190,7 +201,7 @@ final class VigileUrbano implements DialogueOptions.Provider {
 			p.sendSystemMessage(Component.translatable("trapani_mafia.vigile.giuramento").withStyle(ChatFormatting.GOLD));
 		}
 		String[] names = at == null ? new String[] {"", ""} : names(at);
-		SHIFTS.put(p.getUUID(), new Turno(day, at, rito, names[0], names[1]));
+		SHIFTS.put(p.getUUID(), new Turno(day, at, rito, church, names[0], names[1]));
 		for (ItemStack tool : tools()) {
 			if (!p.getInventory().add(tool)) {
 				p.drop(tool, false, net.minecraft.util.Prediction.SERVER_ONLY);
@@ -200,6 +211,10 @@ final class VigileUrbano implements DialogueOptions.Provider {
 			Vigili.relieve(at);
 			p.sendSystemMessage(Component.translatable("trapani_mafia.vigile.come", names[0], names[1]).withStyle(ChatFormatting.AQUA));
 			return DialogueOptions.Reply.of(say("trapani_mafia.vigile.dice.incrocio"));
+		}
+		if (church != null) {
+			p.sendSystemMessage(Component.translatable("trapani_mafia.vigile.come_funerale").withStyle(ChatFormatting.AQUA));
+			return DialogueOptions.Reply.of(say("trapani_mafia.vigile.dice.funerale"));
 		}
 		p.sendSystemMessage(Component.translatable("trapani_mafia.vigile.come_processione").withStyle(ChatFormatting.AQUA));
 		return DialogueOptions.Reply.of(say("trapani_mafia.vigile.dice.processione"));
@@ -280,7 +295,7 @@ final class VigileUrbano implements DialogueOptions.Provider {
 				continue;
 			}
 			boolean over = t.ticks >= TurnoVigile.SHIFT || day != t.day || (t.at != null ? !Vigili.hours(day, hour) || Math.hypot(p.getX() - t.at.x(), p.getZ() - t.at.z()) > LEFT
-					: !Processioni.running(t.rito));
+					: t.funerale != null ? Lutto.funerale(day, hour) == null : !Processioni.running(t.rito));
 			if (over) {
 				it.remove();
 				finish(p, t, part(day, hour));
@@ -288,12 +303,27 @@ final class VigileUrbano implements DialogueOptions.Provider {
 			}
 			if (t.at != null) {
 				crossing(city, p, t);
+			} else if (t.funerale != null) {
+				funerale(city, p, t);
 			} else if (beside(p, t.rito)) {
 				t.ticks += 5;
 				if (t.ticks % 100 == 0) {
 					t.points++;
 					p.sendOverlayMessage(Component.translatable("trapani_mafia.vigile.lungo", t.ticks * 100 / TurnoVigile.SHIFT));
 				}
+			}
+		}
+	}
+
+	/** Before the church of a funeral: whoever stands there with the paddle keeps the street quiet, and the cars wait while the people go in and come out. Nothing is counted, nothing is said. */
+	private static void funerale(ServerLevel city, ServerPlayer p, Turno t) {
+		if (Math.hypot(p.getX() - t.funerale[0], p.getZ() - t.funerale[1]) > CHURCH) {
+			return;
+		}
+		t.ticks += 5;
+		if (t.ticks % 20 == 0 && (p.getMainHandItem().is(PersonaggiFeature.item(Accessorio.PALETTA_VIGILE)) || p.getOffhandItem().is(PersonaggiFeature.item(Accessorio.PALETTA_VIGILE)))) {
+			for (VehicleEntity v : city.getEntitiesOfClass(VehicleEntity.class, p.getBoundingBox().inflate(14, 4, 14), VehicleEntity::isTraffic)) {
+				TrafficDirector.get().hold(v, city.getGameTime() + 60);
 			}
 		}
 	}
@@ -430,11 +460,11 @@ final class VigileUrbano implements DialogueOptions.Provider {
 		int before = Math.max(0, shifts(profile)), grade = TurnoVigile.grade(before);
 		long pay = TurnoVigile.pay(grade, t.ticks);
 		EconomyService.earn(p, pay, true, "trapani_mafia.ledger.turno_vigile", "trapani_mafia.controparte.polizia_municipale");
-		boolean counts = TurnoVigile.counts(t.ticks, t.points, t.checks);
+		boolean counts = TurnoVigile.counts(t.ticks, t.funerale != null ? TurnoVigile.COUNTS : t.points, t.checks);
 		Profile after = withShifts(FactionsFeature.profile(p), counts ? before + 1 : before);
 		FactionsFeature.setProfile(p, counts ? after.withReputation(Profile.CITY, 1).withReputation(Profile.JUSTICE, 1) : after);
 		p.sendSystemMessage((t.at != null ? Component.translatable("trapani_mafia.vigile.finito", Money.format(pay), t.passed.size(), t.points, t.checks, t.irregular)
-				: Component.translatable("trapani_mafia.vigile.finito_processione", Money.format(pay))).withStyle(ChatFormatting.GREEN));
+				: Component.translatable(t.funerale != null ? "trapani_mafia.vigile.finito_funerale" : "trapani_mafia.vigile.finito_processione", Money.format(pay))).withStyle(t.funerale != null ? ChatFormatting.GRAY : ChatFormatting.GREEN));
 		int next = TurnoVigile.grade(counts ? before + 1 : before);
 		if (next > grade) {
 			if (next == 1) {

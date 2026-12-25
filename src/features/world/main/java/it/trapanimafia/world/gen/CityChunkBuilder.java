@@ -143,6 +143,8 @@ public final class CityChunkBuilder {
 	private List<Monument> monuments = List.of();
 	/** The Villa Margherita, when its garden reaches the window, or null. */
 	private VillaMargherita villa;
+	/** The cemeteries that reach the window (phase 19 [UL-32]). */
+	private List<Camposanto> campi = List.of();
 	/** While not NO_LIFT, the lift of whatever is being written (the balconies and signs of a facade take its lot's). */
 	private int liftOverride = NO_LIFT;
 	private static final int NO_LIFT = Integer.MIN_VALUE;
@@ -361,6 +363,7 @@ public final class CityChunkBuilder {
 			}
 		}
 		villa = VillaMargherita.near(data, gx, gz, x1, z1);
+		campi = Camposanto.near(data, index, gx, gz, x1, z1);
 		// a monument built by hand stands all at the level of the street in front of its main door, courtyards included
 		monuments = Monument.near(data, gx, gz, x1, z1);
 		for (Monument m : monuments) {
@@ -931,6 +934,9 @@ public final class CityChunkBuilder {
 				return;
 			}
 		}
+		if (rd == null && !campi.isEmpty() && camposanto(x, z, i)) {
+			return;
+		}
 		// where the houses stand on the street itself a strip of stone along their walls is the pavement, as in the old town
 		boolean cars = rd != null && carriageway(rd) && onFoot[i] < 0 && !erice(i), strip = cars && besideBuilding(i % W, i / W) && town(x, z);
 		BlockState paving = bed[i] ? DIRT : rocky(i, rd, ak) ? rockTop(x, z, i) : strip ? historicChunk ? basole : marciapiede : surface(x, z, i, rd, ak);
@@ -1429,7 +1435,10 @@ public final class CityChunkBuilder {
 				case BREAKWATER -> {
 					return SIDEWALK;
 				}
-				case HARBOUR, INDUSTRIAL, RAILWAY, COMMERCIAL, RETAIL, MILITARY -> {
+				case INDUSTRIAL, COMMERCIAL, RETAIL -> {
+					return piazzale(x, z, i);
+				}
+				case HARBOUR, RAILWAY, MILITARY -> {
 					return nearBuilding[i] || carEdge[i] < 6 ? it.trapanimafia.world.Materiali.BATTUTO.defaultBlockState() : COARSE;
 				}
 				case CONSTRUCTION, BROWNFIELD -> {
@@ -1470,6 +1479,47 @@ public final class CityChunkBuilder {
 			case YARD -> it.trapanimafia.world.Materiali.BATTUTO.defaultBlockState();
 			case PAVERS -> it.trapanimafia.world.Materiali.AUTOBLOCCANTI.defaultBlockState();
 		};
+	}
+
+	/** The yard of the works (phase 19 [UL-30]): asphalt or concrete round the sheds and along the streets, with its old patches; beyond, gravel, and the weeds that nobody pulls up. */
+	private BlockState piazzale(int x, int z, int i) {
+		double far = nearBuilding[i] ? 0 : Math.min(carEdge[i] * 1.5, 99);
+		if (sheds == null) {
+			sheds = index.buildings(x0 - 20, z0 - 20, x0 + 35, z0 + 35);
+		}
+		int own = 0;
+		for (int b : sheds) {
+			Building bd = data.buildings().get(b);
+			double px = x * 10.0 + 5, pz = z * 10.0 + 5;
+			if (far > 0 && px > bd.shape().minX - 160 && px < bd.shape().maxX + 160 && pz > bd.shape().minZ - 160 && pz < bd.shape().maxZ + 160) {
+				double d = bd.shape().distanceToEdge(px, pz) / 10;
+				if (d < far) {
+					far = d;
+					own = (int) Math.floorMod(bd.osmRef(), 3L); // each has its own paving
+				}
+			}
+		}
+		double worn = macchia(x, z, 7, 0x5B), edge = 13 + 5 * macchia(x, z, 9, 0x5C);
+		if (far < edge) {
+			if (own == 0) {
+				return worn > 0.86 ? it.trapanimafia.world.Materiali.ASFALTO_RATTOPPO.defaultBlockState() : asfalto;
+			}
+			return own == 1 && worn > 0.88 ? it.trapanimafia.world.Materiali.CEMENTO_VISTA.defaultBlockState() : it.trapanimafia.world.Materiali.BATTUTO.defaultBlockState();
+		}
+		double wild = macchia(x, z, 13, 0x5D) + 0.02 * Math.min(12, far - edge);
+		return wild < 0.42 ? GRAVEL : wild < 0.54 ? COARSE : GRASS;
+	}
+
+	private int[] sheds;
+
+	/** A stain as large as a scale, smooth, from 0 to 1. Pure. */
+	private static double macchia(int x, int z, int scale, int salt) {
+		int cx = Math.floorDiv(x, scale), cz = Math.floorDiv(z, scale);
+		double u = Math.floorMod(x, scale) / (double) scale, v = Math.floorMod(z, scale) / (double) scale;
+		u = u * u * (3 - 2 * u);
+		v = v * v * (3 - 2 * v);
+		double a = CityHash.at(cx, cz, salt) % 1000 / 1000.0, b = CityHash.at(cx + 1, cz, salt) % 1000 / 1000.0, c = CityHash.at(cx, cz + 1, salt) % 1000 / 1000.0, d = CityHash.at(cx + 1, cz + 1, salt) % 1000 / 1000.0;
+		return (a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + d * u) * v;
 	}
 
 	private int[] houses;
@@ -1546,6 +1596,18 @@ public final class CityChunkBuilder {
 		boolean alongX = dx > 0 && barrier[i - 1] >= 0 || dx < W - 1 && barrier[i + 1] >= 0, alongZ = dz > 0 && barrier[i - W] >= 0 || dz < W - 1 && barrier[i + W] >= 0;
 		boolean ways = alongX == alongZ ? Math.abs(p.x() - x - 0.5) >= Math.abs(p.z() - z - 0.5) : alongX;
 		double along = ways ? x + 0.5 - p.x() : z + 0.5 - p.z();
+		if (Math.abs(along) <= Cancelli.VARCO && works(i)) {
+			// the gate of a yard slides: open, one sees its end behind a pillar and the rail across the way
+			Direction look = ways ? Direction.NORTH : Direction.EAST;
+			boolean end = along > 0.5;
+			for (int part = 0; part < 2; part++) {
+				BlockState gate = end ? pezzo("cancello_scorrevole", ways ? Direction.NORTH : Direction.EAST, part) : part == 0 ? furniture("binario_cancello", look) : null;
+				if (gate != null && get(x, GROUND + 1 + part, z).isAir()) {
+					set(x, GROUND + 1 + part, z, gate);
+				}
+			}
+			return true;
+		}
 		if (Math.abs(along) <= Cancelli.VARCO) {
 			if (Math.abs(along) > 0.5) {
 				Direction hangs = ways ? along < 0 ? Direction.NORTH : Direction.SOUTH : along < 0 ? Direction.EAST : Direction.WEST;
@@ -1566,6 +1628,16 @@ public final class CityChunkBuilder {
 			set(x, GROUND + 1 + part, z, pillar);
 		}
 		return true;
+	}
+
+	/** Whether a column is in a place of works, or beside one. */
+	private boolean works(int i) {
+		for (int j : new int[] {i, i - 1, i + 1, i - W, i + W}) {
+			if (j >= 0 && j < W * W && area[j] >= 0 && data.areas().get(area[j]).kind() == AreaKind.INDUSTRIAL) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/** A part of a piece of the furniture that is taller than a block. */
@@ -1932,6 +2004,180 @@ public final class CityChunkBuilder {
 	 *
 	 * @return whether it was one of them
 	 */
+	// ------------------------------------------------------------------ the cemeteries
+
+	/** The cemetery a column is of, or null. */
+	private Camposanto camposanto(int x, int z) {
+		for (Camposanto c : campi) {
+			if (c.cosa(x, z) != Camposanto.Cosa.FUORI) {
+				return c;
+			}
+		}
+		return null;
+	}
+
+	private static final String[] LOCULI = {"loculo_a", "loculo_b", "loculo_a", "loculo_c", "loculo_b", "loculo_d", "loculo_a"};
+	private static final String[] TOMBE = {"tomba_marmo", "tomba_granito", "tomba_marmo", "tomba_edera", "tomba_marmo", "tomba_granito"};
+
+	private BlockState loculo(int x, int y, int z, Direction facing) {
+		return furniture(LOCULI[CityHash.at(x, z, 0x10C + y) % LOCULI.length], facing);
+	}
+
+	/** The stone of its walls: the tufa of the city, the rubble of Erice, the plaster of some chapels. */
+	private BlockState pietra(int i) {
+		return (erice(i) ? it.trapanimafia.world.Materiali.PIETRA_ERICE : it.trapanimafia.world.Materiali.TUFO).defaultBlockState();
+	}
+
+	private BlockState lastra(int i) {
+		return (erice(i) ? it.trapanimafia.world.Materiali.PIETRA_ERICE_LASTRA : it.trapanimafia.world.Materiali.CALCARENITE_LASTRA).defaultBlockState();
+	}
+
+	/** A column of the ground of a cemetery (Camposanto); false when it is none, or the wall there is that of the map. */
+	private boolean camposanto(int x, int z, int i) {
+		Camposanto c = camposanto(x, z);
+		if (c == null) {
+			return false;
+		}
+		Camposanto.Cosa what = c.cosa(x, z);
+		if (barrier[i] >= 0 && what != Camposanto.Cosa.VARCO && what != Camposanto.Cosa.PILASTRO) {
+			return false; // the map has its wall here
+		}
+		Direction look = it.trapanimafia.world.live.Pieces.way(c.verso(x, z));
+		BlockState paving = erice(i) ? ciottoli : it.trapanimafia.world.Materiali.LASTRE_GRIGIE.defaultBlockState();
+		set(x, GROUND, z, switch (what) {
+			case VIALE, VARCO, DENTRO, ALTARE, PORTA -> paving;
+			case GHIAIA -> GRAVEL;
+			case MURO, PILASTRO, LOCULO, CAPPELLA -> pietra(i);
+			default -> GRASS;
+		});
+		if (drop(i) > 0 && (what == Camposanto.Cosa.VIALE || what == Camposanto.Cosa.MURO || what == Camposanto.Cosa.LOCULO)) {
+			fill(x, z, GROUND - drop(i), GROUND - 1, what == Camposanto.Cosa.VIALE ? paving : pietra(i));
+		}
+		switch (what) {
+			case MURO -> {
+				fill(x, z, GROUND + 1, GROUND + 3, pietra(i));
+				set(x, GROUND + 4, z, lastra(i));
+			}
+			case PILASTRO -> {
+				for (int part = 0; part < 3; part++) {
+					BlockState pillar = pezzo("pilastro_cancello", Direction.NORTH, part);
+					if (pillar != null) {
+						set(x, GROUND + 1 + part, z, pillar);
+					}
+				}
+			}
+			case VARCO -> {
+				int[] g = c.cancello();
+				int along = g[2] == 0 ? x - g[0] : z - g[1];
+				if (along != 0 && c.cosa(x - g[2], z - g[3]) == Camposanto.Cosa.FUORI) {
+					Direction hangs = g[2] == 0 ? along < 0 ? Direction.NORTH : Direction.SOUTH : along < 0 ? Direction.EAST : Direction.WEST;
+					for (int part = 0; part < 2; part++) {
+						BlockState leaf = pezzo("anta_cancello", hangs, part);
+						if (leaf != null) {
+							set(x, GROUND + 1 + part, z, leaf);
+						}
+					}
+				}
+			}
+			case LOCULO -> {
+				for (int y = 1; y <= 3; y++) {
+					BlockState niche = loculo(x, y, z, look);
+					set(x, GROUND + y, z, niche == null ? pietra(i) : niche);
+				}
+				set(x, GROUND + 4, z, lastra(i));
+			}
+			case TESTA, PIEDE -> {
+				boolean head = what == Camposanto.Cosa.TESTA;
+				int ox = x + (head ? -look.getStepX() : look.getStepX()), oz = z + (head ? -look.getStepZ() : look.getStepZ()), sx = head ? x : ox, sz = head ? z : oz;
+				if (liftIn(ox, oz) == lift[i]) { // on a slope a tomb stands where both its ends are level
+					BlockState tomb = pezzo(TOMBE[CityHash.at(sx, sz, 0x70C) % TOMBE.length], look, head ? 0 : 1);
+					if (tomb != null) {
+						set(x, GROUND + 1, z, tomb);
+					}
+				}
+			}
+			case CAPPELLA, PORTA, DENTRO, ALTARE -> cappella(c, x, z, i, what, look);
+			default -> {
+			}
+		}
+		return true;
+	}
+
+	/** A family chapel of ours: four walls of cut stone, the door of bronze on the avenue with a gable over it, three niches at the end. */
+	private void cappella(Camposanto c, int x, int z, int i, Camposanto.Cosa what, Direction look) {
+		BlockState stone = it.trapanimafia.world.Materiali.CALCARENITE.defaultBlockState();
+		if (what == Camposanto.Cosa.DENTRO) {
+			set(x, GROUND + 5, z, stone);
+			return;
+		}
+		if (what == Camposanto.Cosa.ALTARE) {
+			for (int y = 1; y <= 3; y++) {
+				BlockState niche = loculo(x, y, z, look);
+				set(x, GROUND + y, z, niche == null ? stone : niche);
+			}
+			fill(x, z, GROUND + 4, GROUND + 5, stone);
+			return;
+		}
+		boolean front = c.cosa(x + look.getStepX(), z + look.getStepZ()) != Camposanto.Cosa.CAPPELLA && c.cosa(x + look.getStepX(), z + look.getStepZ()) != Camposanto.Cosa.DENTRO;
+		int from = GROUND + 1;
+		if (what == Camposanto.Cosa.PORTA) {
+			for (int part = 0; part < 2; part++) {
+				BlockState leaf = pezzo("porta_cappella", look, part);
+				if (leaf != null) {
+					set(x, GROUND + 1 + part, z, leaf);
+				}
+			}
+			from = GROUND + 3;
+		}
+		fill(x, z, from, GROUND + 5, stone);
+		// the gable: the door's column is the highest
+		boolean beside = front && (c.cosa(x + look.getStepZ(), z + look.getStepX()) == Camposanto.Cosa.PORTA || c.cosa(x - look.getStepZ(), z - look.getStepX()) == Camposanto.Cosa.PORTA);
+		if (what == Camposanto.Cosa.PORTA) {
+			set(x, GROUND + 6, z, stone);
+			set(x, GROUND + 7, z, it.trapanimafia.world.Materiali.CALCARENITE_LASTRA.defaultBlockState());
+		} else {
+			set(x, GROUND + 6, z, beside ? it.trapanimafia.world.Materiali.CALCARENITE_LASTRA.defaultBlockState() : AIR);
+		}
+	}
+
+	/** What the map has in a cemetery: rows of niches read from both sides, chapels, larger houses of niches. */
+	private void sepoltura(int x, int z, int b, Facade f) {
+		int i = (z - gz) * W + x - gx;
+		Camposanto.Sepoltura kind = Camposanto.sepoltura(f.building().shape());
+		int top = GROUND + (kind == Camposanto.Sepoltura.CAPPELLA ? 5 : 4);
+		BlockState stone = kind == Camposanto.Sepoltura.CAPPELLA ? switch ((int) Math.floorMod(f.building().osmRef(), 4L)) {
+			case 0 -> it.trapanimafia.world.Materiali.CALCARENITE.defaultBlockState();
+			case 1 -> it.trapanimafia.world.Materiali.INTONACO_BIANCO.defaultBlockState();
+			case 2 -> it.trapanimafia.world.Materiali.PIETRA_DA_TAGLIO.defaultBlockState();
+			default -> pietra(i);
+		} : pietra(i);
+		set(x, GROUND, z, stone);
+		fill(x, z, GROUND + 1, top - 1, stone);
+		if (f.wall() && f.exterior() != null && !f.corner()) {
+			if (kind == Camposanto.Sepoltura.CAPPELLA) {
+				if (Camposanto.porta(f.building().shape(), x, z, f.exterior())) {
+					for (int part = 0; part < 2; part++) {
+						BlockState leaf = pezzo("porta_cappella", f.exterior(), part);
+						if (leaf != null) {
+							set(x, GROUND + 1 + part, z, leaf);
+						}
+					}
+				}
+			} else {
+				for (int y = 1; y <= 3; y++) {
+					BlockState niche = loculo(x, y, z, f.exterior());
+					if (niche != null) {
+						set(x, GROUND + y, z, niche);
+					}
+				}
+			}
+		}
+		set(x, top, z, kind == Camposanto.Sepoltura.CAPPELLA ? stone : lastra(i));
+		if (kind == Camposanto.Sepoltura.CAPPELLA) {
+			set(x, top + 1, z, f.wall() ? AIR : it.trapanimafia.world.Materiali.CALCARENITE_LASTRA.defaultBlockState());
+		}
+	}
+
 	private boolean rural(int x, int z, int i, int b, Facade f) {
 		int h = CityHash.at(x, z, 0x550);
 		switch (f.building().kind()) {
@@ -2061,6 +2307,10 @@ public final class CityChunkBuilder {
 				fill(x, z, GROUND + 1, top - 1, POST);
 			}
 			set(x, top, z, Blocks.SMOOTH_STONE_SLAB.defaultBlockState());
+			return;
+		}
+		if (kind == BuildingKind.SEPOLTURA) {
+			sepoltura(x, z, b, f);
 			return;
 		}
 		if (country != null && rural(x, z, i, b, f)) {
@@ -2215,6 +2465,11 @@ public final class CityChunkBuilder {
 			set(x, top, z, flat ? p.roof() : p.floor());
 			if (!flat) {
 				roofOf(x, z, i, f, p, top);
+			} else if (f.building().lotEpoch(f.lotIndex()) == CityEnums.Epoch.WORKS && f.building().shape().areaSquareMetres() > 300 && Math.floorMod(x, 5) == 2 && Math.floorMod(z, 9) < 5 && f.building().shape().distanceToEdge(x * 10.0 + 5, z * 10.0 + 5) > 25) {
+				BlockState dome = furniture("lucernario", Direction.NORTH); // rows of skylights over the works
+				if (dome != null) {
+					set(x, top + 1, z, dome);
+				}
 			}
 			BlockState[] blocks = blocks(in.blocks, p);
 			int column = in.column(x, z);
@@ -3473,6 +3728,22 @@ public final class CityChunkBuilder {
 					lamp(x, z);
 				} else if (villa != null && ak == AreaKind.PARK) {
 					villaBed(x, z, i, h);
+				} else if (ak == AreaKind.INDUSTRIAL && inChunk(x, z)) {
+					// the yard of the works: the weeds where there is earth, a pallet left along a wall
+					BlockState ground = get(x, GROUND, z);
+					if (ground == GRASS && h % 5 == 0) {
+						set(x, GROUND + 1, z, h % 35 == 0 ? Blocks.TALL_GRASS.defaultBlockState() : Blocks.SHORT_GRASS.defaultBlockState());
+						if (h % 35 == 0) {
+							set(x, GROUND + 2, z, Blocks.TALL_GRASS.defaultBlockState().setValue(net.minecraft.world.level.block.DoublePlantBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER));
+						}
+					} else if (ground != GRASS && besideBuilding(dx, dz) && h % 41 == 0 && !nearDoor(dx, dz)) {
+						BlockState pallet = furniture("pallet", SIDES[h % 4]);
+						if (pallet != null) {
+							set(x, GROUND + 1, z, pallet);
+						}
+					}
+				} else if (!campi.isEmpty() && camposanto(x, z) != null && camposanto(x, z).cosa(x, z) == Camposanto.Cosa.CIPRESSO) {
+					Trees.build(TreeKind.CIPRESSO, x, GROUND + lift[i], z, Trees.height(TreeKind.CIPRESSO, 0, h), M, treePlacer);
 				} else if (ak != null && use[i] == 0) {
 					if (villa != null && ak == AreaKind.GARDEN) {
 						villaBed(x, z, i, h); // the Villa Pepoli: the hedges and the flowers here, the trees below, for the map has none
@@ -3485,7 +3756,7 @@ public final class CityChunkBuilder {
 						case FOREST -> 9;
 						case PARK, GARDEN -> up ? 25 : 37;
 						case ORCHARD -> 19;
-						case SCRUB, MEADOW, CEMETERY -> 61;
+						case SCRUB, MEADOW -> 61;
 						default -> 0;
 					};
 					if (chance > 0 && h % chance == 0 && clearAround(dx, dz) && !nearMappedTree(x, z) && !it.trapanimafia.world.live.funivia.Linea.under(x, z, 9)) {

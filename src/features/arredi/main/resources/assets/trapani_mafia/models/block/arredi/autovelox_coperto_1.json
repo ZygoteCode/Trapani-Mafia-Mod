@@ -1,0 +1,131 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/velocita/autovelox_coperto.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/velocita",
+    "particle": "trapani_mafia:block/arredi/velocita"
+  },
+  "elements": [
+    {
+      "name": "sacco",
+      "from": [
+        2.6,
+        0.4,
+        3.4
+      ],
+      "to": [
+        13.4,
+        15.4,
+        12.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            4,
+            10.7,
+            7.75
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            4,
+            10.3,
+            7.75
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            4,
+            10.7,
+            7.75
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            4,
+            10.3,
+            7.75
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            4,
+            10.7,
+            6.3
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            4,
+            10.7,
+            6.3
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "spago",
+      "from": [
+        5.2,
+        0.0,
+        5.2
+      ],
+      "to": [
+        10.8,
+        0.5,
+        10.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            4,
+            1.4,
+            4.125
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            4,
+            1.4,
+            4.125
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            4,
+            1.4,
+            4.125
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            4,
+            1.4,
+            4.125
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

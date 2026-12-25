@@ -45,6 +45,13 @@
 - **I mondi già cominciati** si possono rifinire senza toccare niente di quello che hai costruito (`/trapani rifinisci`).
 
 ### Per strada
+- **I camposanti**: trentadue, ognuno sul suo perimetro vero, con il cancello, il viale di cipressi, i loculi e le tombe in fila. Senza un nome.
+- **Capannoni veri**: cemento, lamiera o mattoni, con portelloni, lucernari e cancelli che scorrono.
+- **Il pannello che ti dice quanto corri**, con la faccia contenta o triste. E, più avanti, l'autovelox: annunciato, e con il sacco in testa quando il consiglio non lo vuole.
+- **Sensi unici da votare**, e a votare sono gli eletti: il telefono dice chi ha detto sì di qua e di là.
+- **In carrozzina per la città**: c'è chi se la cava da solo, chi ha il nipote dietro, e chi accetta una spinta. Con le sue battute.
+- **La navetta di Birgi la guidi tu**, e il carico delle isole lo puoi consegnare di persona, la mattina dopo, sulla banchina.
+- **Un cantiere in proprio**: un palazzo, una squadra e il marciapiede da chiedere al Comune. La pioggia non è compresa.
 - **«Dove l'ho lasciata?»**: l'app «I miei mezzi» dice dove hai lasciato ogni mezzo, con quanta benzina e in che stato, e il navigatore ti ci porta. Vicino al mezzo le chiavi fanno bip.
 - **Un'officina in quasi ogni paese**, con il ponte, il banco e il meccanico del posto. E un cartello: «Gommi usati, comu novi (quasi)».
 - **Agli stop ci si ferma**, e i pedoni aspettano il verde sul marciapiede.

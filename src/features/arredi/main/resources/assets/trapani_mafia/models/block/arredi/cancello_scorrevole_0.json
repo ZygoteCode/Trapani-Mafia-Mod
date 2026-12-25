@@ -1,0 +1,233 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/capannoni/cancello_scorrevole.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/capannoni",
+    "particle": "trapani_mafia:block/arredi/capannoni"
+  },
+  "elements": [
+    {
+      "name": "binario",
+      "from": [
+        0.0,
+        0.0,
+        7.4
+      ],
+      "to": [
+        16.0,
+        0.4,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            14,
+            0.05
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            14,
+            0.05
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            14,
+            0.15
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "traversa_giu",
+      "from": [
+        7.0,
+        1.6,
+        7.0
+      ],
+      "to": [
+        16.0,
+        3.4,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14,
+            0,
+            15.125,
+            0.225
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            14,
+            0,
+            14.25,
+            0.225
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            14,
+            0,
+            15.125,
+            0.225
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            14,
+            0,
+            14.25,
+            0.225
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            14,
+            0,
+            15.125,
+            0.25
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            14,
+            0,
+            15.125,
+            0.25
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "montante",
+      "from": [
+        7.0,
+        3.4,
+        7.0
+      ],
+      "to": [
+        8.6,
+        26.0,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14,
+            0,
+            14.2,
+            2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            14,
+            0,
+            14.25,
+            2
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            14,
+            0,
+            14.2,
+            2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            14,
+            0,
+            14.25,
+            2
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "ruota",
+      "from": [
+        11.0,
+        0.3,
+        7.3
+      ],
+      "to": [
+        13.0,
+        2.2,
+        8.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            12.25,
+            0.2375
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            12.175,
+            0.2375
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            12.25,
+            0.2375
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            12.175,
+            0.2375
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            12.25,
+            0.175
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

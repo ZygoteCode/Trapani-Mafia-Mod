@@ -128,9 +128,16 @@ public final class Ponteggi implements DialogueOptions.Provider {
 					}
 				}
 			}
+			out.addAll(ImpresaEdile.siti(day));
 			cached = List.copyOf(out);
 		}
 		return cached;
+	}
+
+	/** A site has begun or ended that was not there this morning. */
+	static synchronized void forget() {
+		cachedDay = Long.MIN_VALUE;
+		menDay = Long.MIN_VALUE;
 	}
 
 	/** The street of a site, for the phone and the words. */
@@ -301,25 +308,31 @@ public final class Ponteggi implements DialogueOptions.Provider {
 			crane.keep();
 		}
 		// the shifts of those who give a hand
-		for (var it = SHIFTS.entrySet().iterator(); it.hasNext(); ) {
-			var e = it.next();
+		for (var i = SHIFTS.entrySet().iterator(); i.hasNext(); ) {
+			var e = i.next();
 			ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
 			CantiereEdile.Sito s = site(day, e.getValue()[0]);
 			if (p == null || s == null || !working) {
 				if (p != null) {
 					p.sendOverlayMessage(Component.translatable("trapani_mafia.cantiere.turno_sospeso"));
 				}
-				it.remove();
+				i.remove();
 				continue;
 			}
 			int[] m = s.middle();
 			double d = Math.hypot(p.getX() - m[0], p.getZ() - m[1]);
 			if (d > LEAVE) {
 				p.sendOverlayMessage(Component.translatable("trapani_mafia.cantiere.turno_perso"));
-				it.remove();
+				i.remove();
 			} else if (d <= STAY && (e.getValue()[1] += 40) >= SHIFT_TICKS) {
-				it.remove();
+				i.remove();
 				WORKED.put(p.getUUID(), day);
+				if (!it.trapanimafia.factions.FactionsFeature.profile(p).flags().contains("ponteggio")) {
+					it.trapanimafia.factions.FactionsFeature.setProfile(p, it.trapanimafia.factions.FactionsFeature.profile(p).withFlag("ponteggio"));
+				}
+				if (ImpresaEdile.manoPropria(p, s.building())) {
+					continue;
+				}
 				EconomyService.earn(p, PAY, false, "trapani_mafia.ledger.giornata_cantiere", "trapani_mafia.cantiere.impresa");
 				PhoneService.notify(p, Component.translatable("trapani_mafia.cantiere.titolo"), "comune", Component.translatable("trapani_mafia.cantiere.pagato", Money.format(PAY)));
 			}

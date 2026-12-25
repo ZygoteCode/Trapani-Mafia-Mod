@@ -85,7 +85,7 @@ class PianoTrafficoTest {
 			assertTrue(PianoTraffico.votes(plan, 60) >= PianoTraffico.votes(plan, 0), "who is esteemed is heard more");
 			passed += PianoTraffico.votes(plan, 20) >= PianoTraffico.MAJORITY ? 1 : 0;
 		}
-		assertTrue(passed >= 10 && passed <= 45, "some packages pass and some do not: " + passed + " of " + (ALL - 1));
+		assertTrue(passed >= ALL / 7 && passed <= ALL * 7 / 10, "some packages pass and some do not: " + passed + " of " + (ALL - 1));
 	}
 
 	/** For tools/mappa_piano.py, when TRAPANI_PIANO says where: the town as it is and three packages. */

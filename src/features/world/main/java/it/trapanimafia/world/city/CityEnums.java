@@ -14,7 +14,9 @@ public final class CityEnums {
 		HOTEL, GARAGE, SHED, ROOF, RUINS, CONSTRUCTION, TOWER, FORTIFICATION, TRAIN_STATION, TRANSPORTATION,
 		SPORTS, KIOSK, FARM, GREENHOUSE, SERVICE, CASTLE, STADIUM,
 		/** A round tank of steel or of concrete: the wine of a winery, the grain of a farm. */
-		SILO;
+		SILO,
+		/** What the map has in a cemetery: a chapel, a row of niches ({@code Camposanto}). Not in the data: it is said when they are read. */
+		SEPOLTURA;
 
 		public boolean isReligious() {
 			return this == CHURCH || this == CHAPEL || this == CATHEDRAL || this == MONASTERY;

@@ -213,6 +213,7 @@ public final class Camionisti implements DialogueOptions.Provider {
 						Money.format(pay)).withStyle(ChatFormatting.GREEN));
 				VehiclesFeature.ritira(v.lorry());
 				it.remove();
+				ConsegnaIsola.offri(p, v.isola(), v.carico());
 			}
 		}
 	}

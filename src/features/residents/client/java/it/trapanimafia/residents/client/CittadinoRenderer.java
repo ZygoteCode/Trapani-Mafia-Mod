@@ -18,6 +18,7 @@ import net.minecraft.world.phys.Vec3;
 public final class CittadinoRenderer extends HumanoidMobRenderer<CittadinoEntity, CittadinoRenderState, CittadinoModel> {
 	public CittadinoRenderer(EntityRendererProvider.Context context) {
 		super(context, new CittadinoModel(context.bakeLayer(CittadinoModel.LAYER)), 0.42f);
+		addLayer(new CarrozzinaLayer(this, context));
 	}
 
 	@Override
@@ -44,6 +45,15 @@ public final class CittadinoRenderer extends HumanoidMobRenderer<CittadinoEntity
 			// on foot in the aisle of a full bus: the legs straight, still
 			state.isPassenger = false;
 			state.walkAnimationSpeed = 0;
+		}
+		// in their own seat, unless they have got on to something that has one
+		state.sedia = entity.isPassenger() ? -1 : entity.sedia();
+		if (state.sedia >= 0) {
+			state.isPassenger = true;
+			state.remata = Math.min(1, state.walkAnimationSpeed);
+			state.libere = entity.hands().habit() == null && entity.hands().act(entity.tickCount) == null;
+			state.walkAnimationSpeed = 0;
+			state.strada = entity.strada(partialTick);
 		}
 		state.hands.extract(entity.hands(), entity.tickCount, partialTick, entity.getId(), state.walkAnimationSpeed);
 		if (entity.speaking()) {
@@ -73,6 +83,9 @@ public final class CittadinoRenderer extends HumanoidMobRenderer<CittadinoEntity
 	protected void scale(CittadinoRenderState state, PoseStack pose) {
 		float s = 0.9375f * state.scale;
 		pose.scale(s * state.breadth, s, s * state.breadth);
+		if (state.sedia >= 0) {
+			pose.translate(0, CarrozzinaLayer.GIU, 0); // down, on the seat
+		}
 	}
 
 	@Override

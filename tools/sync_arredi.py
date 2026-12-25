@@ -220,7 +220,7 @@ def doubles():
 
 def project(name):
     """The Blockbench project a model comes from, under art/blockbench."""
-    for folder in ("architettura", "cancelli", "nave", "usci", "canali", "scalo", "compleanno", "quartiere", "officina", "giornate", "arredi", "interni", "botteghe", "mercato", "palasport", "soccorso", "fiocchi", "traslochi", "friggitoria", "cumuli", "operatore", "acqua", "pulizia", "potature", "cimitero", "ztl", "carburante", "bici", "corrieri", "posta", "industria", "quartieri", "cantiere", "lavori", "protezione", "paese", "estate", "filiere", "banchi", "marmo", "festa", "sagra", "casa", "commercio", "parrocchia", "oratorio", "presepi", "politica", "orto", "dispensa", "podere", "pompieri", "caserma", "bosco", "ricerca", "mare", "esercitazioni", "prevenzione", "strada", "spiaggia", "monumenti", "palazzi"):
+    for folder in ("architettura", "cancelli", "nave", "usci", "canali", "scalo", "velocita", "camposanto", "capannoni", "compleanno", "quartiere", "officina", "giornate", "arredi", "interni", "botteghe", "mercato", "palasport", "soccorso", "fiocchi", "traslochi", "friggitoria", "cumuli", "operatore", "acqua", "pulizia", "potature", "cimitero", "ztl", "carburante", "bici", "corrieri", "posta", "industria", "quartieri", "cantiere", "lavori", "protezione", "paese", "estate", "filiere", "banchi", "marmo", "festa", "sagra", "casa", "commercio", "parrocchia", "oratorio", "presepi", "politica", "orto", "dispensa", "podere", "pompieri", "caserma", "bosco", "ricerca", "mare", "esercitazioni", "prevenzione", "strada", "spiaggia", "monumenti", "palazzi"):
         if os.path.exists(os.path.join(ART, folder, name + ".bbmodel")):
             return folder + "/" + name + ".bbmodel"
     return "arredi/" + name + ".bbmodel"
@@ -774,6 +774,10 @@ def catalogue():
             if "text" in piece:
                 strip = piece["text"]
                 entry["text"] = {"part": strip.get("part", 0), "at": list(strip["at"]), "size": list(strip["size"]), "ink": strip["ink"], "font": strip["font"]}
+                if strip.get("bright"):
+                    entry["text"]["bright"] = True
+                if strip.get("words"):
+                    entry["text"]["words"] = list(strip["words"])
                 if "back" in strip:
                     entry["text"]["back"] = strip["back"]
             pieces.append(entry)

@@ -135,7 +135,8 @@ public final class ArrediInterni {
 	private static Scritto.Strip strip(JsonObject text) {
 		JsonArray at = text.getAsJsonArray("at"), size = text.getAsJsonArray("size");
 		return new Scritto.Strip(text.get("part").getAsInt(), at.get(0).getAsDouble(), at.get(1).getAsDouble(), at.get(2).getAsDouble(), size.get(0).getAsDouble(), size.get(1).getAsDouble(),
-				text.has("back") ? text.get("back").getAsDouble() : Double.NaN, 0xFF000000 | Integer.parseInt(text.get("ink").getAsString().substring(1), 16), text.get("font").getAsString());
+				text.has("back") ? text.get("back").getAsDouble() : Double.NaN, 0xFF000000 | Integer.parseInt(text.get("ink").getAsString().substring(1), 16), text.get("font").getAsString(),
+				text.has("bright"), text.has("words") ? text.getAsJsonArray("words").asList().stream().map(com.google.gson.JsonElement::getAsString).toList() : java.util.List.of());
 	}
 
 	private static ResourceKey<BlockSoundSet> sound(String name) {

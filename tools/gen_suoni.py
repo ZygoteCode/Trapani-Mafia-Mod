@@ -324,6 +324,13 @@ def clacson_saluto_2():
     return room(at(0.6, (0, a)), 0.6, 0.12, 205)
 
 
+@sound("vehicles", group="clacson_pesante")
+def clacson_pesante_1():
+    """The air horn of a lorry (phase 19 [UL-42]): two brass trumpets of the roof, a minor third apart and low, that the compressor makes swell; the street answers."""
+    a = band(horn(196, 0.55, 206, (1.0, 1.189, 1.5), breath=0.05, rise=0.05), 130, 3600)
+    return room(at(1.5, (0, a)), 1.5, 0.22, 207)
+
+
 @sound("vehicles", group="retromarcia")
 def retromarcia_1():
     """The reversing beeper of the collection truck at its stops (phase 19 [UL-3]): three short beeps of a small electronic buzzer, near-square, a
@@ -1271,7 +1278,7 @@ def cowbell(k):
 
 
 # from how far one hears it, in blocks, when it is more than sixteen
-REACH = {"braccio_idraulico": 40, "cesoia_morsa": 32, "sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
+REACH = {"clacson_pesante": 48, "braccio_idraulico": 40, "cesoia_morsa": 32, "sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
 
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(MADE)

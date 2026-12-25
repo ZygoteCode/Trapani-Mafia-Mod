@@ -306,6 +306,22 @@ Le vie che passano sotto le case hanno la volta di tufo o di pietra d'Erice, e i
 
 La fridda, il vasu cultivu, la ruffiana, la càura, la casedda: chi apre una paratoia legge tra quali vasche sta e quanto è salata l'acqua, in gradi Baumé. I nomi e il loro ordine sono quelli delle saline trapanesi; quale vasca sia quale segue dalla grandezza, e solo un salinaro può dirlo per certo.
 
+## I camposanti (25 dicembre 2026, fase 19 [UL-32])
+
+`Camposanto` fa il piano di ogni area `CEMETERY` dei dati (32 nella provincia), una volta sola, su una griglia: che cosa è ogni colonna e da che parte guarda.
+
+1. **Il cancello**: dove una strada della mappa attraversa il perimetro, o vicino a un cancello della mappa, o nel tratto dritto più vicino a una strada per le auto. Tre blocchi di apertura, due pilastri, due ante.
+2. **Le mura** sul perimetro, tre blocchi e la copertina; non dove la mappa ha già un muro o una fila di loculi.
+3. **I viali**: dal cancello in dentro, largo tre, con i cipressi ai lati, e un altro che lo taglia a metà.
+4. **I muri di loculi** lungo l'interno delle mura, dodici blocchi e un varco di due; **le cappelle** lungo il viale, dove la mappa ne ha meno di quattordici.
+5. **Le tombe** in file, campi di quattordici con il sentiero, la lapide in fondo e la lastra rivolta a chi arriva dal cancello; un campo su sei è solo prato, un posto su dodici è libero.
+
+Gli edifici che la mappa disegna lì dentro (più di mille) diventano `SEPOLTURA` quando i dati si leggono (`CityDataIO.sepolture`): file di loculi quelli lunghi e stretti, cappelle i piccoli, colombari i grandi. Non hanno porte di casa, stanze, abitanti né citofoni; la chiesa del cimitero, se ha un nome, resta chiesa. Pezzi: `tools/gen_camposanto.py`. Prove: `CamposantoTest` (ognuno ha il cancello, da lì si cammina quasi dappertutto, niente sta su un edificio della mappa).
+
+## I capannoni (25 dicembre 2026, fase 19 [UL-30])
+
+Un capannone di più di 180 metri quadri è fatto in uno di tre modi (`Facades.capannone`): **prefabbricato** (lastre di cemento tra pilastri ogni sei blocchi, fascia colorata, finestre a nastro, portellone a sezioni con gli oblò), **lamiera** (zoccolo di cemento, finestre di ferro in alto, portone che scorre sulla rotaia), **officina** (pilastri di mattoni, intonaco che cade, finestre di ferro alte due blocchi, serranda): quest'ultima per i bassi e piccoli. Il portone prende la larghezza che il muro gli lascia, da quattro blocchi in giù. Sui tetti piani grandi le file di lucernari; al posto delle ante, nelle aree industriali, i cancelli scorrono (`cancello_scorrevole`, `binario_cancello`). I piazzali (`piazzale`): asfalto o cemento attorno agli edifici, ognuno il suo, con le pezze; più lontano ghiaia, terra ed erbacce a macchie. Pezzi: `tools/gen_capannoni.py`.
+
 ## Limiti attuali
 
 Un edificio su quattro ha l'altezza dedotta dai vicini; exclave rurale del comune non generata. Sono nostre ipotesi, da verificare sul posto: i confini delle zone e delle epoche, quale facciata ha quale casa (la grammatica dice com'è fatto un quartiere, non com'è quel civico), la pianta e gli arredi di ogni interno (nessun dato dice com'è dentro una casa), dove sono i circoli, la redazione e lo sportello antiracket, la fase di ogni vasca delle saline, le chiuse e i cumuli, le navi in porto, i cartelli stradali che la mappa non ha, le fioriere, la forma e i colori dei lidi. Le altezze di San Giovanni e della Torretta Pepoli a Erice vengono da fotografie e non tornano con la carta: da misurare.

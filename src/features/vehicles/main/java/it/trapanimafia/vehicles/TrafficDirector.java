@@ -354,8 +354,9 @@ public final class TrafficDirector {
 			if (city.getChunkSource().getChunkNow((int) Math.floor(x) >> 4, (int) Math.floor(z) >> 4) == null || crowded(x, z)) {
 				continue;
 			}
-			boolean oneway = r.hasFlag(it.trapanimafia.world.city.CityEnums.FLAG_ONEWAY);
-			int dir = oneway || rng.nextBoolean() ? 1 : -1;
+			int only = it.trapanimafia.world.signals.Sensi.di(data, r);
+			boolean oneway = only != 0;
+			int dir = oneway ? only : rng.nextBoolean() ? 1 : -1;
 			if (v + dir < 0 || v + dir >= l.size()) {
 				if (oneway) {
 					continue;
@@ -461,7 +462,7 @@ public final class TrafficDirector {
 		boolean steering = false;
 		int ahead = leg > 1e-6 ? ostacoli.at(e.getX(), e.getZ(), (tx - sx) / leg, (tz - sz) / leg, city.getGameTime() / 20) : LIBERO;
 		if (ahead == CHIUSO || c.impuntata >= Manovra.PAZIENZA || c.manovra.inCorso()) {
-			boolean oneway = r.hasFlag(it.trapanimafia.world.city.CityEnums.FLAG_ONEWAY);
+			boolean oneway = it.trapanimafia.world.signals.Sensi.di(data, r) != 0;
 			double yaw = Math.toRadians(e.getYRot()), fx = -Math.sin(yaw), fz = Math.cos(yaw);
 			boolean clear = ahead(city, e, -fx, -fz, 1, 0) > 0;
 			switch (c.manovra.passo(ahead == CHIUSO, c.impuntata, clear, !oneway && free(city, e, fx, fz, lane))) {
@@ -664,7 +665,7 @@ public final class TrafficDirector {
 			if (!drivable(o, bus) && !(c.entity.kind() == VehicleType.TRATTORE && o.kind() == RoadKind.TRACK) || o.line().size() < 2) {
 				continue;
 			}
-			boolean oneway = o.hasFlag(it.trapanimafia.world.city.CityEnums.FLAG_ONEWAY);
+			int only = it.trapanimafia.world.signals.Sensi.di(data, o);
 			Polyline2 ol = o.line();
 			for (int v = 0; v < ol.size(); v++) {
 				double vx = ol.x(v) / 10.0, vz = ol.z(v) / 10.0;
@@ -672,7 +673,7 @@ public final class TrafficDirector {
 					continue;
 				}
 				for (int d : new int[]{1, -1}) {
-					if (oneway && d < 0) {
+					if (only != 0 && d != only) {
 						continue;
 					}
 					int n = v + d;
@@ -693,7 +694,7 @@ public final class TrafficDirector {
 			}
 		}
 		if (options.isEmpty()) {
-			if (r.hasFlag(it.trapanimafia.world.city.CityEnums.FLAG_ONEWAY)) {
+			if (it.trapanimafia.world.signals.Sensi.di(data, r) != 0) {
 				return false;
 			}
 			c.dir = -c.dir;
@@ -799,12 +800,13 @@ public final class TrafficDirector {
 			if (!drivable(r, e.kind().bus()) && !(e.kind() == VehicleType.TRATTORE && r.kind() == RoadKind.TRACK)) {
 				continue;
 			}
+			int only = it.trapanimafia.world.signals.Sensi.di(other.data(), r);
 			Polyline2 l = r.line();
 			for (int i = 1; i < l.size(); i++) {
 				double ax = l.x(i - 1) / 10.0, az = l.z(i - 1) / 10.0, dx = l.x(i) / 10.0 - ax, dz = l.z(i) / 10.0 - az, len = Math.max(1e-6, Math.hypot(dx, dz));
 				double along = Math.clamp(((e.getX() - ax) * dx + (e.getZ() - az) * dz) / len, 0, len), d = Math.hypot(ax + dx / len * along - e.getX(), az + dz / len * along - e.getZ());
 				double same = (dx * fx + dz * fz) / len;
-				if (d < best && Math.abs(same) > 0.7 && (same > 0 || !r.hasFlag(it.trapanimafia.world.city.CityEnums.FLAG_ONEWAY))) {
+				if (d < best && Math.abs(same) > 0.7 && (only == 0 || only == (same > 0 ? 1 : -1))) {
 					best = d;
 					road = ri;
 					dir = same > 0 ? 1 : -1;

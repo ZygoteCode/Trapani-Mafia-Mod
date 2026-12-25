@@ -500,7 +500,7 @@ class InteriorsTest {
 		}
 		System.out.println(n[0] + " churches and chapels, " + n[1] + " with an altar, " + n[2] + " where one walks up to it " + examples);
 		assertTrue(UNKNOWN.isEmpty(), "unknown: " + UNKNOWN.stream().limit(12).toList());
-		assertTrue(n[0] > 250 && n[1] > 80, n[0] + " churches, " + n[1] + " altars");
+		assertTrue(n[0] > 80 && n[1] >= 75, n[0] + " churches, " + n[1] + " altars");
 		assertTrue(n[2] * 100 >= n[1] * 98, n[2] + " of " + n[1] + ": " + examples);
 	}
 

@@ -64,7 +64,7 @@ public final class ScrittaRenderer implements BlockEntityRenderer<ScrittaEntity,
 		if (entity.drawn instanceof Drawn ready) {
 			return ready;
 		}
-		List<String> lines = entity.lines();
+		List<String> lines = entity.lines().isEmpty() ? strip.words() : entity.lines();
 		Style style = Style.EMPTY.withFont(new FontDescription.Resource(TrapaniIds.id(entity.font().isEmpty() ? strip.font() : entity.font())));
 		Drawn drawn = new Drawn(new FormattedCharSequence[lines.size()], new int[lines.size()], 1);
 		int widest = 1;
@@ -83,7 +83,7 @@ public final class ScrittaRenderer implements BlockEntityRenderer<ScrittaEntity,
 		BlockEntityRenderer.super.extractRenderState(entity, state, partial, camera, crumbling);
 		BlockState block = entity.getBlockState();
 		state.words = null;
-		if (!(block.getBlock() instanceof Scritto piece) || !piece.written(block) || entity.lines().isEmpty()) {
+		if (!(block.getBlock() instanceof Scritto piece) || !piece.written(block) || entity.lines().isEmpty() && piece.strip().words().isEmpty()) {
 			return;
 		}
 		state.strip = piece.strip();
@@ -92,7 +92,7 @@ public final class ScrittaRenderer implements BlockEntityRenderer<ScrittaEntity,
 		state.ink = entity.ink() != 0 ? entity.ink() : state.strip.ink();
 		boolean board = block.getBlock() instanceof InsegnaBlock;
 		state.length = board && entity.getLevel() != null ? InsegnaBlock.length(entity.getLevel(), entity.getBlockPos(), block) : 1;
-		state.bright = board && block.getValue(InsegnaBlock.LIT);
+		state.bright = board && block.getValue(InsegnaBlock.LIT) || state.strip.bright();
 	}
 
 	@Override

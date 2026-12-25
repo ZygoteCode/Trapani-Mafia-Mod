@@ -151,7 +151,7 @@ public final class Facades {
 	/** Whether the fronts of a kind of building follow the grammar of its epoch; churches, towers, ruins and canopies have their own ways. */
 	public static boolean grammar(BuildingKind kind) {
 		return switch (kind) {
-			case CHURCH, CHAPEL, CATHEDRAL, TOWER, FORTIFICATION, CASTLE, RUINS, ROOF, GREENHOUSE, STADIUM, CONSTRUCTION, SILO -> false;
+			case CHURCH, CHAPEL, CATHEDRAL, TOWER, FORTIFICATION, CASTLE, RUINS, ROOF, GREENHOUSE, STADIUM, CONSTRUCTION, SILO, SEPOLTURA -> false;
 			default -> true;
 		};
 	}
@@ -992,6 +992,14 @@ public final class Facades {
 
 	/** A shed: a great rolling door, a strip of windows under the eaves. */
 	private void shed() {
+		if (building.shape().areaSquareMetres() > 180 && sheet.top >= 5) {
+			switch (capannone(building)) {
+				case PREFABBRICATO -> prefab();
+				case LAMIERA -> sheeted();
+				case OFFICINA -> workshop();
+			}
+			return;
+		}
 		door("porta_alluminio");
 		int top = sheet.top;
 		int[] bays = bays(6);
@@ -1012,6 +1020,147 @@ public final class Facades {
 					sheet.wall(c, top - 2, piece("finestra_moderna_" + frame, "open=true", "part=" + (clockwise ? 0 : 1)));
 					sheet.wall(next, top - 2, piece("finestra_moderna_" + frame, "open=true", "part=" + (clockwise ? 1 : 0)));
 				}
+			}
+		}
+		pipe(0);
+	}
+
+	/** The three ways a shed of the industrial zones is made (phase 19 [UL-30]): slabs of concrete put up in a week, a frame dressed in sheet iron, the old workshop of brick and plaster. */
+	public enum Capannone {
+		PREFABBRICATO, LAMIERA, OFFICINA
+	}
+
+	/** Which of them a building is: the small and low ones are the oldest. */
+	public static Capannone capannone(Building b) {
+		int h = (int) Math.floorMod(CityHash.mix(b.osmRef() * 31 + 0xCA9), 10L);
+		boolean low = b.height() <= 6 && b.shape().areaSquareMetres() < 900;
+		return low && h < 6 ? Capannone.OFFICINA : h % 5 < 3 ? Capannone.PREFABBRICATO : Capannone.LAMIERA;
+	}
+
+	/** The big doors of a side: where there are four clear columns at one level, away from the door of the house; on the front one, or two on a long one, elsewhere at most one. The first column of each. */
+	private List<Integer> largePorts(int wide) {
+		List<Integer> out = new ArrayList<>();
+		// a wall that climbs the grid in steps has few straight stretches of four
+		int most = main ? n >= 34 ? 2 : 1 : n >= 26 && pick(95 + side.ordinal(), 2) == 0 ? 1 : 0;
+		int from = main && front.door >= 0 && front.door < n / 2 ? front.door + 4 : 3;
+		for (int c = from; c + wide + 2 <= n && out.size() < most; c++) {
+			boolean fits = true;
+			for (int d = 0; d < wide && fits; d++) {
+				fits = !byDoor(c + d) && front.room(c + d) && front.level(c, c + d);
+			}
+			if (fits) {
+				out.add(c);
+				c += n / 2;
+			}
+		}
+		return out;
+	}
+
+	/** As wide as the wall lets them: the first column of each and how many. */
+	private int portWidth(int wide) {
+		while (wide > 2 && largePorts(wide).isEmpty()) {
+			wide--;
+		}
+		return wide;
+	}
+
+	/** Slabs of concrete between pillars, a strip of windows under the roof, a band of colour along the top, doors that go up in sections. */
+	private void prefab() {
+		int top = sheet.top;
+		String[] bands = {"acciaio_blu", "lamiera_verde", "lamiera_rossa"};
+		int colour = pick(96, 3);
+		door("porta_alluminio");
+		for (int c = 0; c < n; c++) {
+			boolean pillar = c % 6 == 0 || c == n - 1;
+			for (int y = 1; y <= top; y++) {
+				if (sheet.wall[c][y] == null) {
+					sheet.wall(c, y, MOD + (pillar ? "cemento_vista" : y == top ? bands[colour] : "cemento_facciata"));
+				}
+			}
+		}
+		if (top >= 6) {
+			for (int c = 1; c < n - 2; c++) {
+				if (c % 6 != 1 && c % 6 != 3) {
+					continue;
+				}
+				boolean clockwise = side == Side.NORTH || side == Side.EAST;
+				if (front.level(c, c + 1) && c + 1 < n - 1) {
+					sheet.wall(c, top - 1, piece("finestra_moderna_grigia", "open=true", "part=" + (clockwise ? 0 : 1)));
+					sheet.wall(c + 1, top - 1, piece("finestra_moderna_grigia", "open=true", "part=" + (clockwise ? 1 : 0)));
+				}
+			}
+		}
+		String paint = new String[] {"blu", "verde", "grigio"}[colour];
+		int wide = portWidth(4);
+		for (int c : largePorts(wide)) {
+			int high = Math.min(4, top - 2);
+			for (int d = 0; d < wide; d++) {
+				for (int y = 1; y <= high; y++) {
+					sheet.out(c + d, y, piece((y == 2 && high > 2 ? "portellone_oblo_" : "portellone_") + paint));
+				}
+			}
+		}
+		pipe(0);
+	}
+
+	/** A frame of steel dressed in sheet iron over a foot of concrete; a door of the same that slides along its rail. */
+	private void sheeted() {
+		int top = sheet.top;
+		String skin = MOD + new String[] {"acciaio_bianco", "lamiera_verde", "acciaio_blu", "acciaio_bianco"}[pick(97, 4)];
+		door("porta_alluminio");
+		for (int c = 0; c < n; c++) {
+			for (int y = 1; y <= top; y++) {
+				if (sheet.wall[c][y] == null) {
+					sheet.wall(c, y, y == 1 ? MOD + "cemento_vista" : skin);
+				}
+			}
+		}
+		for (int c = 3; c < n - 2 && top >= 5; c += 5) {
+			sheet.wall(c, top - 1, piece("finestra_ferro"));
+		}
+		String leaf = pick(98, 2) == 0 ? "scorrevole_verde" : "scorrevole_ruggine";
+		int wide = portWidth(4);
+		for (int c : largePorts(wide)) {
+			int high = Math.min(4, top - 2);
+			for (int d = 0; d < wide; d++) {
+				sheet.out(c + d, high + 1, piece("rotaia_portone"));
+				for (int y = 1; y <= high; y++) {
+					sheet.out(c + d, y, piece(leaf));
+				}
+			}
+		}
+		pipe(0);
+		pipe(n - 1);
+	}
+
+	/** The workshop of the fifties and sixties: brick piers, plaster that comes off, tall iron windows of small panes. */
+	private void workshop() {
+		int top = sheet.top;
+		door("porta_verde");
+		String field = MOD + new String[] {"intonaco_scrostato", "intonaco_grigio", "tufo"}[pick(99, 3)];
+		for (int c = 0; c < n; c++) {
+			boolean pier = c % 5 == 0 || c == n - 1;
+			for (int y = 1; y <= top; y++) {
+				if (sheet.wall[c][y] == null) {
+					sheet.wall(c, y, pier || y == top ? MOD + "mattoni_rossi" : field);
+				}
+			}
+			if (!pier && c % 5 >= 2 && c % 5 <= 3 && !byDoor(c) && top >= 5) {
+				for (int k = 0; k < levels; k++) { // one after the other up to the roof where it is one room, a pane under every floor where there are offices
+					int y = floors[k], high = floors[k + 1] - y;
+					for (int w = levels == 1 ? 3 : y + 2; w <= (levels == 1 ? 4 : y + Math.min(3, high - 1)); w++) {
+						sheet.wall(c, w, piece("finestra_ferro"));
+					}
+				}
+			}
+		}
+		for (int c : largePorts(3)) {
+			for (int d = 0; d < 3; d++) {
+				for (int k = 0; k < 3; k++) {
+					sheet.wall(c + d, 1 + k, MOD + "cemento_facciata");
+					sheet.out(c + d, 1 + k, piece("serranda", "open=false", "part=" + k));
+				}
+				sheet.wall(c + d, 4, MOD + "mattoni_rossi");
 			}
 		}
 		pipe(0);

@@ -6,7 +6,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * The traffic plan of the town as a game of government (phase 19 [UL-46]): six measures to put together, four zones, and what comes of a package, against the
+ * The traffic plan of the town as a game of government (phase 19 [UL-46]): eight measures to put together, four zones, and what comes of a package, against the
  * town as it is: the cars of the busy hour, the minutes of a usual trip, the noise, the takings of the shops, the esteem of who lives there, the money of the
  * Comune, the votes of the council. A part of the cars kept out of a zone goes round by another; less traffic makes a street pleasant and its shops too, but
  * who is asked to pay or to leave the car grumbles. No package is the best on everything: that is the point. A simple model with figures of the game, declared;
@@ -14,9 +14,10 @@ import java.util.Set;
  */
 public final class PianoTraffico {
 	/** The measures: the evening ZTL all the year round, the blue stripes dearer, the free pollicino from the interchange car park, the cycle lane, the streets
-	 * of the schools closed at the bells, thirty an hour in the narrow streets. The cents they bring or cost the Comune in a month of the game. */
+	 * of the schools closed at the bells, thirty an hour in the narrow streets, the speed cameras kept on [NC3-125], two pairs of streets made one way. The cents they bring or cost the Comune in a month of the
+	 * game. */
 	public enum Misura {
-		ZTL_SERA(90_000), SOSTA_CARA(220_000), NAVETTA(-240_000), CICLABILE(-180_000), SCUOLE(-40_000), ZONA_30(-70_000);
+		ZTL_SERA(90_000), SOSTA_CARA(220_000), NAVETTA(-240_000), CICLABILE(-180_000), SCUOLE(-40_000), ZONA_30(-70_000), AUTOVELOX(160_000), SENSI_UNICI(-60_000);
 
 		public final long cents;
 
@@ -86,6 +87,14 @@ public final class PianoTraffico {
 			out[c] *= 0.97;
 			out[p] *= 0.97;
 		}
+		if (plan.contains(Misura.AUTOVELOX)) {
+			out[n] *= 0.985;
+			out[l] *= 0.985;
+		}
+		if (plan.contains(Misura.SENSI_UNICI)) {
+			out[n] *= 0.98; // who only cut through goes elsewhere, and a little of that is no longer driven at all
+			out[p] += Zona.NUOVA.cars * 0.008;
+		}
 		if (plan.contains(Misura.NAVETTA)) {
 			out[c] *= 0.88;
 			out[n] *= 0.94;
@@ -114,11 +123,15 @@ public final class PianoTraffico {
 		boolean slow = plan.contains(Misura.ZONA_30) && (z == Zona.CENTRO || z == Zona.PERIFERIA);
 		// the cycle lane takes some of the room of the avenue
 		double room = z.room * (z == Zona.NUOVA && plan.contains(Misura.CICLABILE) ? 0.94 : 1);
-		return z.free * (slow ? 1.08 : 1) * (1 + 0.6 * Math.pow(cars / room, 4));
+		// one way only: nobody has to wait for who comes against, but one goes round the block
+		boolean round = z == Zona.NUOVA && plan.contains(Misura.SENSI_UNICI);
+		room *= round ? 1.14 : 1;
+		return z.free * (slow ? 1.08 : 1) * (round ? 1.05 : 1) * (1 + 0.6 * Math.pow(cars / room, 4));
 	}
 
 	private static double noise(Zona z, double cars, Set<Misura> plan) {
-		return 66 + 10 * Math.log10(cars / 600) - (plan.contains(Misura.ZONA_30) && (z == Zona.CENTRO || z == Zona.PERIFERIA) ? 2.5 : 0);
+		return 66 + 10 * Math.log10(cars / 600) - (plan.contains(Misura.ZONA_30) && (z == Zona.CENTRO || z == Zona.PERIFERIA) ? 2.5 : 0)
+				- (plan.contains(Misura.AUTOVELOX) && (z == Zona.NUOVA || z == Zona.LUNGOMARE) ? 0.9 : 0);
 	}
 
 	/** What a measure takes from the shops of a zone, or gives them, whatever the traffic: who no longer comes by car, who comes by the shuttle. */
@@ -130,6 +143,8 @@ public final class PianoTraffico {
 			case CICLABILE -> z == Zona.NUOVA ? -3 : z == Zona.LUNGOMARE ? 2 : 0;
 			case SCUOLE -> 0;
 			case ZONA_30 -> z == Zona.CENTRO ? 1 : 0;
+			case AUTOVELOX -> 0;
+			case SENSI_UNICI -> z == Zona.NUOVA ? -2 : 0;
 		};
 	}
 
@@ -142,6 +157,8 @@ public final class PianoTraffico {
 			case CICLABILE -> z == Zona.NUOVA ? -3 : z == Zona.LUNGOMARE ? 4 : 0;
 			case SCUOLE -> 4;
 			case ZONA_30 -> z == Zona.CENTRO || z == Zona.PERIFERIA ? 2 : -2;
+			case AUTOVELOX -> z == Zona.CENTRO ? 0 : -4;
+			case SENSI_UNICI -> z == Zona.NUOVA ? -3 : 0;
 		};
 	}
 

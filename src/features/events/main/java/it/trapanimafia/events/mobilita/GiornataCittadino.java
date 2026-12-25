@@ -15,7 +15,7 @@ import java.util.function.IntFunction;
  */
 public final class GiornataCittadino {
 	public enum Mezzo {
-		A_PIEDI, AUTOBUS, MOTORINO, AUTO
+		A_PIEDI, AUTOBUS, MOTORINO, AUTO, PASSAGGIO
 	}
 
 	/** What one does from a minute of the day, and where. */
@@ -42,6 +42,8 @@ public final class GiornataCittadino {
 	public static final int DAY = 1440;
 	/** Metres in a minute: on foot, by moped, by car in the town. Under this many metres one always walks; over these one walks no more by choice. */
 	static final double PIEDI = 75, MOTORINO = 420, AUTO = 330, VICINO = 700, LONTANO = 1_800;
+	/** Beyond an hour on foot nobody walks: who has nothing to drive and no bus gets a lift, from a colleague or from home, and waits a little for it. */
+	static final double TROPPO = 4_500, PASSA_A_PRENDERTI = 6;
 	/** How far from the line one still takes the bus, how long one waits at most, in metres and minutes. */
 	static final double ALLA_LINEA = 380;
 	static final int ATTESA = 25;
@@ -150,6 +152,10 @@ public final class GiornataCittadino {
 		// the bus, when it is worth it: always for the old, for the others when it beats their legs
 		if (bus != null && (age >= 70 || bus.minutes() < foot.minutes())) {
 			return bus;
+		}
+		if (metres > TROPPO) {
+			double free = metres * 1.1 / AUTO, queue = free * 1.2 * jam;
+			return Viaggio.of(Mezzo.PASSAGGIO, PASSA_A_PRENDERTI + free + queue, queue);
 		}
 		return foot;
 	}

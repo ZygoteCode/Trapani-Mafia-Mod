@@ -17,7 +17,7 @@ REPORT = os.path.join(ROOT, "reports", "mobilita")
 WHAT = {"SLEEP": ("dorme", "#2B3A5C"), "HOME": ("a casa", "#8FA3C4"), "LUNCH": ("a pranzo", "#C9A15A"), "WORK": ("lavoro", "#3E7F6B"), "SCHOOL": ("scuola", "#3E7F6B"),
         "FISHING": ("a pesca", "#2F6F9E"), "BAR": ("bar", "#B8683C"), "PASSEGGIATA": ("a passeggio", "#D98FA0"), "CHURCH": ("chiesa", "#7D6BA8"), "MARKET": ("spesa", "#A8B04E"),
         "VISIT": ("in visita", "#C27BB0"), "RESTAURANT": ("trattoria", "#B8683C")}
-MEANS = {"A_PIEDI": ("a piedi", "#4A4A4A"), "AUTOBUS": ("autobus", "#1E88E5"), "MOTORINO": ("motorino", "#F2A33A"), "AUTO": ("auto", "#D0392B")}
+MEANS = {"A_PIEDI": ("a piedi", "#4A4A4A"), "AUTOBUS": ("autobus", "#1E88E5"), "MOTORINO": ("motorino", "#F2A33A"), "AUTO": ("auto", "#D0392B"), "PASSAGGIO": ("un passaggio", "#8E5BB5")}
 JOBS = {"PANETTIERE": "panettiere", "STUDENTE": "studente", "IMPIEGATO": "impiegato", "PESCATORE": "pescatore", "PENSIONATO": "in pensione"}
 INK, GREY, PAPER = "#20242B", "#6B7380", "#F7F4EC"
 

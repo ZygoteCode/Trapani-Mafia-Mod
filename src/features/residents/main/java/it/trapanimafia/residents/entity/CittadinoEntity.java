@@ -43,6 +43,8 @@ import java.util.UUID;
 public final class CittadinoEntity extends PathfinderMob {
 	/** Who it is and how it is dressed ({@link it.trapanimafia.residents.model.Aspetto#number}). */
 	private static final EntityDataAccessor<Long> LOOK = SynchedEntityData.defineId(CittadinoEntity.class, EntityDataSerializers.LONG);
+	/** The colour of the frame of the wheelchair, -1 for who has none (phase 19 [UL-39]). */
+	private static final EntityDataAccessor<Integer> SEDIA = SynchedEntityData.defineId(CittadinoEntity.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Integer> SCALE = SynchedEntityData.defineId(CittadinoEntity.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<String> SPEECH = SynchedEntityData.defineId(CittadinoEntity.class, EntityDataSerializers.STRING);
 	private static final EntityDataAccessor<Integer> SPEECH_UNTIL = SynchedEntityData.defineId(CittadinoEntity.class, EntityDataSerializers.INT);
@@ -123,6 +125,7 @@ public final class CittadinoEntity extends PathfinderMob {
 	protected void defineSynchedData(SynchedEntityData.Builder builder) {
 		super.defineSynchedData(builder);
 		builder.define(LOOK, 0L);
+		builder.define(SEDIA, -1);
 		builder.define(SCALE, 1000);
 		builder.define(SPEECH, "");
 		builder.define(SPEECH_UNTIL, 0);
@@ -146,11 +149,79 @@ public final class CittadinoEntity extends PathfinderMob {
 		super.tick();
 		if (level().isClientSide()) {
 			contatto();
+		} else if (pusher != null) {
+			spinto();
 		}
+	}
+
+	// ------------------------------------------------------------------ the wheelchair
+
+	private net.minecraft.world.entity.Entity pusher;
+	private long pushedUntil;
+	/** On the client: how far its wheels have gone, for their turning. */
+	private float strada, stradaPrima;
+
+	/** The colour of the frame of its wheelchair; -1 when it has none. */
+	public int sedia() {
+		return entityData.get(SEDIA);
+	}
+
+	public boolean carrozzina() {
+		return sedia() >= 0;
+	}
+
+	/** Somebody has the handles of the chair in their hands, for so many ticks from now: it goes where they go, a step before them. */
+	public void spinge(net.minecraft.world.entity.Entity who, int ticks) {
+		if (carrozzina()) {
+			pusher = who;
+			pushedUntil = level().getGameTime() + ticks;
+			setNoAi(true);
+			getNavigation().stop();
+		}
+	}
+
+	/** Who pushes it now, or null. */
+	public net.minecraft.world.entity.Entity spinta() {
+		return pusher;
+	}
+
+	/** Lets go of the handles. */
+	public void lascia() {
+		pusher = null;
+		setNoAi(false);
+	}
+
+	private void spinto() {
+		if (pusher.isRemoved() || pusher.level() != level() || level().getGameTime() > pushedUntil) {
+			lascia();
+			return;
+		}
+		double yaw = Math.toRadians(pusher.getYRot()), x = pusher.getX() - Math.sin(yaw) * 1.15, z = pusher.getZ() + Math.cos(yaw) * 1.15;
+		// on the ground there, a step up or down at most: a wall stops the chair, not the hands
+		for (double y : new double[] {pusher.getY(), pusher.getY() + 0.5, pusher.getY() + 1, pusher.getY() - 0.5, pusher.getY() - 1}) {
+			net.minecraft.world.phys.AABB box = getBoundingBox().move(x - getX(), y - getY(), z - getZ());
+			if (level().noCollision(this, box.deflate(0.02)) && !level().noCollision(this, box.move(0, -0.55, 0))) {
+				setPos(x, y, z);
+				break;
+			}
+		}
+		setYRot(pusher.getYRot());
+		setYBodyRot(pusher.getYRot());
+		setYHeadRot(pusher.getYRot());
+	}
+
+	/** On the client: how far the wheels have gone, in blocks. */
+	public float strada(float partial) {
+		return stradaPrima + (strada - stradaPrima) * partial;
 	}
 
 	/** On each one's screen: the noise of what the hands touch, when they touch it (Contatto). */
 	private void contatto() {
+		if (carrozzina()) {
+			double yaw = Math.toRadians(yBodyRot), dx = getX() - xOld, dz = getZ() - zOld;
+			stradaPrima = strada;
+			strada += (float) (-Math.sin(yaw) * dx + Math.cos(yaw) * dz);
+		}
 		float now = tickCount, before = now - 1;
 		Gesto once = hands.act(now), kept = hands.habit();
 		Contatto c = Contatto.di(once);
@@ -199,6 +270,7 @@ public final class CittadinoEntity extends PathfinderMob {
 	public void bind(Resident r) {
 		this.residentId = r.id();
 		entityData.set(SCALE, Math.round(r.identity().scale() * 1000));
+		entityData.set(SEDIA, it.trapanimafia.residents.model.Carrozzine.usa(r) ? it.trapanimafia.residents.model.Carrozzine.colore(r) : -1);
 		setCustomName(Component.literal(r.displayName()));
 		setTarget(r.targetX, r.targetZ, r.activity, roamFor(r.activity));
 		dress();

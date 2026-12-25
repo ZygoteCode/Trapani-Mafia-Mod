@@ -48,6 +48,7 @@ it.trapanimafia.civic.Impresa
 it.trapanimafia.civic.Luci
 it.trapanimafia.civic.OperatoreEcologico
 it.trapanimafia.civic.Ordinanze
+it.trapanimafia.civic.Pannelli
 it.trapanimafia.civic.Patrimonio
 it.trapanimafia.civic.Paura
 it.trapanimafia.civic.PianoComune
@@ -74,6 +75,7 @@ it.trapanimafia.civic.TurniIdrici
 it.trapanimafia.civic.TurnoCantiere
 it.trapanimafia.civic.TurnoVigile
 it.trapanimafia.civic.VarchiZtl
+it.trapanimafia.civic.Velocita
 it.trapanimafia.civic.Verbali
 it.trapanimafia.civic.Viabilita
 it.trapanimafia.civic.ViabilitaStato
@@ -81,7 +83,9 @@ it.trapanimafia.civic.VigileUrbano
 it.trapanimafia.civic.VolunteerOptions
 it.trapanimafia.civic.WhiteList
 it.trapanimafia.civic.ZTL
+it.trapanimafia.civic.edilizia.Appalto
 it.trapanimafia.civic.edilizia.CantiereEdile
+it.trapanimafia.civic.edilizia.ImpresaEdile
 it.trapanimafia.civic.edilizia.Ponteggi
 it.trapanimafia.civic.lavori.CantieriAperti
 it.trapanimafia.civic.lavori.TurnoMoviere
@@ -201,6 +205,7 @@ it.trapanimafia.events.TraslocoMercato
 it.trapanimafia.events.TrombaMarina
 it.trapanimafia.events.WindWeather
 it.trapanimafia.events.autisti.Autisti
+it.trapanimafia.events.autisti.NavettaBirgi
 it.trapanimafia.events.autisti.TurnoAutista
 it.trapanimafia.events.basket.Partita
 it.trapanimafia.events.birgi.Birgi
@@ -246,6 +251,7 @@ it.trapanimafia.events.pesce.AstaPesce
 it.trapanimafia.events.pesce.Banchine
 it.trapanimafia.events.porto.CamionEntity
 it.trapanimafia.events.porto.Camionisti
+it.trapanimafia.events.porto.ConsegnaIsola
 it.trapanimafia.events.porto.MezziPesanti
 it.trapanimafia.events.porto.PortoMerci
 it.trapanimafia.events.porto.TrafficoPorto
@@ -263,6 +269,7 @@ it.trapanimafia.events.processioni.Processioni
 it.trapanimafia.events.processioni.Rito
 it.trapanimafia.events.processioni.Squadre
 it.trapanimafia.events.quartiere.Bagagliaio
+it.trapanimafia.events.quartiere.InCarrozzina
 it.trapanimafia.events.quartiere.Mimma
 it.trapanimafia.events.quartiere.Tensione
 it.trapanimafia.events.regata.Corsa
@@ -481,6 +488,7 @@ it.trapanimafia.provincia.politica.Scrivania
 it.trapanimafia.provincia.politica.Scrutinio
 it.trapanimafia.provincia.politica.Spoglio
 it.trapanimafia.provincia.politica.Urne
+it.trapanimafia.provincia.politica.VotoTraffico
 it.trapanimafia.provincia.pompieri.Appartamento
 it.trapanimafia.provincia.pompieri.Bestie
 it.trapanimafia.provincia.pompieri.CampoProve
@@ -607,6 +615,7 @@ it.trapanimafia.residents.gen.Ruoli
 it.trapanimafia.residents.model.Abito
 it.trapanimafia.residents.model.Appearance
 it.trapanimafia.residents.model.Aspetto
+it.trapanimafia.residents.model.Carrozzine
 it.trapanimafia.residents.model.Contatto
 it.trapanimafia.residents.model.Eta
 it.trapanimafia.residents.model.Gesti
@@ -811,5 +820,6 @@ it.trapanimafia.world.signals.Linee
 it.trapanimafia.world.signals.Parcheggi
 it.trapanimafia.world.signals.Premises
 it.trapanimafia.world.signals.Righe
+it.trapanimafia.world.signals.Sensi
 it.trapanimafia.world.signals.SignalPlan
 it.trapanimafia.world.signals.StreetThings
