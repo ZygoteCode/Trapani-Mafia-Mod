@@ -1399,6 +1399,94 @@ def cappellino_festa():
     return t
 
 
+# ---------------------------------------------------------------- without a receipt, and a cake tin (leftover of the fifth phase)
+
+
+@thing
+def orologio_tarocco():
+    """A gold watch with thirteen hours on the dial."""
+    t = Thing("orologio_tarocco", 2440, 64)
+    gold = lambda side, i, j, w, h: shade(hexc("#D9A93C"), {"up": 1.12, "down": 0.8}.get(side, 0.96 + 0.1 * ((i + j) % 2)))  # noqa: E731
+
+    def dial(side, i, j, w, h):
+        if side not in ("front", "back"):
+            return gold(side, i, j, w, h)
+        x, y = i + 0.5 - w / 2, j + 0.5 - h / 2
+        far = math.hypot(x, y)
+        if far > 2.9:
+            return gold(side, i, j, w, h)
+        return hexc("#24262B") if abs(x) < 0.6 and y <= 0.5 or abs(y) < 0.6 and 0 <= x < 2 else hexc("#F6F3E6")
+    t.box("cassa", (5, 3, 6.2), (6, 6, 1.4), dial)
+    t.box("corona", (11, 5.4, 6.5), (0.7, 1.2, 0.8), gold)
+    for n, y in enumerate((8.8, -2.2)):
+        t.box("cinturino_%d" % n, (6.2, y, 6.5), (3.6, 5.4, 0.8), lambda side, i, j, w, h: shade(hexc("#B98A2C"), 0.8 if j % 2 else 1.06))
+    return t
+
+
+@thing
+def occhiali_tarocchi():
+    """Sunglasses that come from afar: the left lens is darker than the right one."""
+    t = hat("occhiali_tarocchi", 2441)
+    frame = plain("#24262B")
+    for n, x in enumerate((-3.6, 0.7)):
+        t.box("lente_%d" % n, (x, 3.2, -4.5), (2.9, 1.9, 0.3), plain(("#152633", "#3A6A86")[n]))
+        t.box("sopra_%d" % n, (x - 0.2, 5.0, -4.6), (3.3, 0.5, 0.5), frame)
+    t.box("ponte", (-0.7, 4.6, -4.6), (1.4, 0.4, 0.4), plain("#D9A93C"))
+    for n, x in enumerate((-4.35, 4.0)):
+        t.box("stanghetta_%d" % n, (x, 4.7, -4.4), (0.35, 0.5, 5.4), frame)
+    return t
+
+
+@thing
+def borsa_tarocca():
+    """A handbag with somebody's initials, though nobody knows whose."""
+    t = Thing("borsa_tarocca", 2442, 64)
+    skin = lambda side, i, j, w, h: hexc("#D9A93C") if side in ("front", "back") and (i * 3 + j * 2) % 7 == 0 and 0 < j < h - 1 else shade(hexc("#8A5A34"), {"up": 1.12, "down": 0.75}.get(side, 1.0 if (i + j) % 2 else 0.95))  # noqa: E731
+    t.box("corpo", (3, 0, 5), (10, 7, 4), skin)
+    t.box("patta", (2.8, 4, 4.7), (10.4, 3.2, 0.5), lambda side, i, j, w, h: shade(hexc("#6E4526"), 1.05 if (i + j) % 2 else 0.95))
+    t.box("fibbia", (7, 3.6, 4.4), (2, 1.6, 0.5), plain("#D9A93C"))
+    for n, x in enumerate((4.2, 11)):
+        t.box("manico_%d" % n, (x, 7, 6.6), (0.8, 4.4, 0.8), plain("#6E4526"))
+    t.box("manico", (4.2, 11.4, 6.6), (7.6, 0.8, 0.8), plain("#6E4526"))
+    return t
+
+
+@thing
+def cuffie_tarocche():
+    """Headphones of which only the right one works."""
+    t = hat("cuffie_tarocche", 2443)
+    red = lambda side, i, j, w, h: shade(hexc("#B5322A"), 1.0 if (i + j) % 3 else 1.12)  # noqa: E731
+    t.box("arco", (-4.9, 8.1, -0.8), (9.8, 0.9, 1.6), red)
+    for n, x in enumerate((-5.4, 4.4)):
+        t.box("lato_%d" % n, (x, 4.6, -0.7), (1, 4.2, 1.4), red)
+        t.box("cuscino_%d" % n, (x + (0.2, -0.2)[n], 2.2, -1.7), (1, 3.2, 3.4), plain("#24262B"))
+    t.box("filo", (4.7, -2.4, -0.1), (0.3, 4.6, 0.3), plain("#24262B"))
+    return t
+
+
+@thing
+def profumo_tarocco():
+    """A bottle of perfume: the name is that of a famous house, with one letter too many."""
+    t = Thing("profumo_tarocco", 2444, 32)
+    t.box("vetro", (5, 0, 5.4), (6, 6, 3.2), lambda side, i, j, w, h: hexc("#F6F3E6") if side == "front" and 1 <= i <= 4 and 2 <= j <= 3 else shade(hexc("#E7A8C4"), 1.3 if i == 1 and side == "front" else {"up": 1.15, "down": 0.8}.get(side, 1.0)))
+    t.box("collo", (7, 6, 6.2), (2, 0.8, 1.6), plain("#D9A93C"))
+    t.box("tappo", (6.2, 6.8, 5.6), (3.6, 2.4, 2.8), lambda side, i, j, w, h: shade(hexc("#D9A93C"), 1.15 if (i + j) % 2 else 0.95))
+    return t
+
+
+@thing
+def tortiera():
+    """A round cake tin with its lid: it is heavier than a cake."""
+    t = Thing("tortiera", 2445, 64)
+    tin = lambda side, i, j, w, h: shade(hexc("#B9C0C6"), {"up": 1.12, "down": 0.78}.get(side, 0.94 + 0.1 * (i % 3 == 1)))  # noqa: E731
+    lid = lambda side, i, j, w, h: hexc("#B5322A") if side not in ("up", "down") and j == 0 else shade(hexc("#F2F0E8"), 0.96 if (i + j) % 4 == 0 else 1.03)  # noqa: E731
+    ring(t, "fondo", 8, 1, 6, 5.8, 3.6, tin)
+    ring(t, "coperchio", 8, 4.6, 6, 6.0, 1.4, lid)
+    t.box("pomello", (7.2, 6, 5.2), (1.6, 1, 1.6), plain("#B5322A"))
+    t.box("spago_1", (1.9, 1.6, 5.8), (12.2, 4.6, 0.4), lambda side, i, j, w, h: hexc("#D8B27A") if side in ("up", "down") or i in (0, w - 1) else None)
+    return t
+
+
 UPRIGHT = ((0, 0, 0), (0, 3, 1), 0.55)  # stands on from the hand, as a flat thing does
 
 
@@ -1409,7 +1497,7 @@ def hanging(high, size, forward=0.0):
 
 ON_HEAD = display(gui={"rotation": [24, 214, 0], "translation": [0, -2.5, 0], "scale": [0.85, 0.85, 0.85]}, head={"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]})
 WORN = ("cappello_paglia", "velo_sposa", "berretto_vigile", "berretto_carabiniere", "berretto_polizia", "berretto_finanza", "berretto_marina", "berretto_banda", "cappello_capitano", "elmetto_cantiere", "elmo_pompiere", "elmo_maschera", "berretto_vvf", "coperta_spalle", "berretto_lana", "cappello_viaggio", "cappellino_rosso",
-        "cappellino_blu", "cuffie_antirumore", "cuffie_musica", "maschera", "sciarpa_granata", "cappellino_festa")
+        "cappellino_blu", "cuffie_antirumore", "cuffie_musica", "maschera", "sciarpa_granata", "cappellino_festa", "occhiali_tarocchi", "cuffie_tarocche")
 LYING = (90, 0, 0)  # what one carries flat: its top looks up while the arm hangs
 DISPLAY = {
     **{name: ON_HEAD for name in WORN},
@@ -1431,6 +1519,7 @@ DISPLAY = {
     "bouquet": display(((24, 0, 0), (-3.4, 3.2, 1.6), 0.72)), "cestino_petali": display(hanging(9.4, 0.66)),
     "cannistru": display(hanging(11.2, 0.62)), "crisantemi": display(((24, 0, 0), (0, 3, 1), 0.7)), "ramo_alloro": display(((14, 0, 0), (0, 3, 1), 0.72)),
     "ciaramedda": display(((60, 0, 0), (-3.6, 4.4, 2.4), 0.78)),
+    "orologio_tarocco": display(UPRIGHT), "borsa_tarocca": display(hanging(11.8, 0.62)), "profumo_tarocco": display(((20, 0, 0), (0, 3, 1), 0.6)), "tortiera": display(((24, 0, 0), (-4.8, 3.6, 1.6), 0.66)),
     # at the mouth when the arm goes up (Gesto.MANGIA)
     "cono_gelato": display(((-18, 0, 0), (0, 3, 1), 0.62)), "fetta_torta": display(((24, 0, 0), (0, 3, 2), 0.6)),
     **{"palloncino_" + c: display(hanging(2, 0.72)) for c in ("rosso", "giallo", "azzurro")},

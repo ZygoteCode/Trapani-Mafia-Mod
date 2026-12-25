@@ -1,0 +1,221 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"texture_size": [
+		32,
+		32
+	],
+	"textures": {
+		"0": "trapani_mafia:item/profumo_tarocco",
+		"particle": "trapani_mafia:item/profumo_tarocco"
+	},
+	"elements": [
+		{
+			"name": "vetro",
+			"from": [
+				5,
+				0,
+				5.4
+			],
+			"to": [
+				11,
+				6,
+				8.6
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						3,
+						3
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						6,
+						0,
+						7.6,
+						3
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						3,
+						0,
+						6,
+						3
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						8,
+						0,
+						9.6,
+						3
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						10,
+						0,
+						13,
+						1.6
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						13,
+						0,
+						16,
+						1.6
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "collo",
+			"from": [
+				7,
+				6,
+				6.2
+			],
+			"to": [
+				9,
+				6.8,
+				7.8
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						3,
+						1,
+						3.4
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						2,
+						3,
+						2.8,
+						3.4
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						1,
+						3,
+						2,
+						3.4
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						3,
+						3,
+						3.8,
+						3.4
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						0,
+						3.5,
+						1,
+						4.3
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						1,
+						3.5,
+						2,
+						4.3
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "tappo",
+			"from": [
+				6.2,
+				6.8,
+				5.6
+			],
+			"to": [
+				9.8,
+				9.2,
+				8.4
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						4.5,
+						1.8,
+						5.7
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						4,
+						4.5,
+						5.4,
+						5.7
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						2,
+						4.5,
+						3.8,
+						5.7
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						5.5,
+						4.5,
+						6.9,
+						5.7
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						7,
+						4.5,
+						8.8,
+						5.9
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						9,
+						4.5,
+						10.8,
+						5.9
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

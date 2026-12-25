@@ -70,6 +70,7 @@ public final class EventsClient implements ClientModInitializer {
 			}
 			return out;
 		});
+		net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(it.trapanimafia.events.quartiere.Tensione.Presto.TYPE, (payload, context) -> it.trapanimafia.world.guide.Bottega.presto(new java.util.HashSet<>(payload.botteghe())));
 		it.trapanimafia.phone.client.PhoneApps.register(new it.trapanimafia.realestate.client.PaginaApp("gruppi", net.minecraft.network.chat.Component.translatable("trapani_mafia.phone.app.gruppi"), 0xFF1F8A70, "Gru", 11, net.minecraft.network.chat.Component.translatable("trapani_mafia.gruppi.cerca"), 240));
 		it.trapanimafia.phone.client.PhoneApps.register(new it.trapanimafia.realestate.client.PaginaApp("agenda", net.minecraft.network.chat.Component.translatable("trapani_mafia.phone.app.agenda"), 0xFF7A4FB0, "Ag", 12, net.minecraft.network.chat.Component.translatable("trapani_mafia.agenda.cerca"), 90));
 		it.trapanimafia.phone.client.PhoneApps.register(new it.trapanimafia.realestate.client.PaginaApp("pizzini", net.minecraft.network.chat.Component.translatable("trapani_mafia.phone.app.pizzini"), 0xFF6B5B45, "Piz", 47, null, 48));

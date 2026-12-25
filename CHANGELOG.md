@@ -10,6 +10,10 @@
 - **Feste di compleanno** dei bambini in strada, con torta, candeline e canzone: una fetta c'è anche per chi passa. E la tua festa, nel giorno che scegli.
 - **Vicini che non si parlano** per una scala mai restituita o quattro sarde mangiate dal gatto: ascolta l'uno, ascolta l'altro, e portali a fare pace al bar.
 - **Si mangia e si beve**: il caffè al banco, l'arancina a pranzo, il gelato la sera d'estate.
+- **Le ditte degli altri**: nelle gare dei Comuni ci sono concorrenti veri, con nome, gente e reputazione. Qualcuno ti offre un subappalto, qualcuno un accordo che è meglio raccontare in Prefettura.
+- **Un quartiere che trattiene il fiato**: quando due organizzazioni litigano le serrande scendono presto. Finché una sera escono tutti, con un lume in mano.
+- **Roba senza scontrino**: un furgone, un banco di velluto, un orologio con tredici ore. Costa poco e dura meno.
+- **Mimma**: ha tenuto due libri per dodici anni, e ora ha una tortiera che pesa troppo. Una storia da decidere.
 - **Agenda, gruppi e foto dei pizzini** sul telefono. I pizzini, però, andavano stracciati: se ti arrestano, il giudice li legge.
 
 ### Casa, condominio e immobili (fase 21)

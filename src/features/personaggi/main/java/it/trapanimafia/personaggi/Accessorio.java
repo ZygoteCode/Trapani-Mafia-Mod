@@ -47,7 +47,9 @@ public enum Accessorio {
 	/** The remote control of the drone, in both hands (phase 26 [VF-48]). */
 	RADIOCOMANDO(false),
 	/** What one eats walking, and what one takes to a party (leftover of the second phase [NC-28]). */
-	CONO_GELATO(false), FETTA_TORTA(false), PALLONCINO_ROSSO(false), PALLONCINO_GIALLO(false), PALLONCINO_AZZURRO(false), CAPPELLINO_FESTA(true);
+	CONO_GELATO(false), FETTA_TORTA(false), PALLONCINO_ROSSO(false), PALLONCINO_GIALLO(false), PALLONCINO_AZZURRO(false), CAPPELLINO_FESTA(true),
+	/** What is sold without a receipt from the back of a van, and the cake tin of Mimma (leftover of the fifth phase). */
+	OROLOGIO_TAROCCO(false), OCCHIALI_TAROCCHI(true), BORSA_TAROCCA(false), CUFFIE_TAROCCHE(true), PROFUMO_TAROCCO(false), TORTIERA(false);
 
 	private final boolean worn;
 

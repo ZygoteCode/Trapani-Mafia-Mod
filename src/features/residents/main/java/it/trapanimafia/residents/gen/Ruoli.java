@@ -23,6 +23,8 @@ import java.util.UUID;
 public final class Ruoli {
 	/** Maresciallo Lo Cascio, who commands the Carabinieri of the Compagnia: the one who writes to the phone of who works for the State. */
 	public static final String MARESCIALLO = "maresciallo";
+	/** Mimma, who has kept somebody's books for twelve years and has had enough (leftover of the fifth phase): a mother on her own, between thirty and forty-six. */
+	public static final String MIMMA = "mimma";
 	private static final String FIRST = "Calogero", LAST = "Lo Cascio";
 	/** One officer of the Polizia Municipale for each crossing without lights, and one at the office. */
 	private static final int OFFICERS = 5;
@@ -32,6 +34,41 @@ public final class Ruoli {
 
 	/** The same census when nothing is missing, else another one put right. */
 	public static Census settle(Census c, CityData data) {
+		return ragioniera(maresciallo(c, data));
+	}
+
+	/** Gives the town its Mimma: somebody no player knows, without a husband, with a child of school age at home. She keeps her surname, that is her child's too, and her home. */
+	private static Census ragioniera(Census c) {
+		if (c.role(MIMMA) != null) {
+			return c;
+		}
+		Resident who = c.residents().stream().filter(r -> r.alive && r.identity().female() && r.identity().age() >= 28 && r.identity().age() <= 48 && r.faction.isEmpty() && r.family().spouse() == null && !c.roles().containsValue(r.id()))
+				.min(Comparator.comparingInt((Resident r) -> (r.relationCount() > 0 ? 8 : 0) + (figlio(c, r) == null ? 16 : 0) + (r.identity().age() < 32 || r.identity().age() > 44 ? 2 : 0) + (r.home().doorX() > 3_000 ? 1 : 0))
+						.thenComparing(Resident::id)).orElse(null);
+		if (who == null || figlio(c, who) == null) {
+			return c;
+		}
+		Resident.Identity i = who.identity();
+		Resident.Work work = who.profession().works() ? who.work() : new Resident.Work(Profession.IMPIEGATO.name(), Resident.Work.NONE, Resident.Work.NONE, 0, "");
+		List<Resident> all = new ArrayList<>(c.residents());
+		all.set(all.indexOf(who), who.as(new Resident.Identity(i.id(), i.index(), "Mimma", i.lastName(), "", true, i.age(), i.appearance(), i.scale(), List.of("TESTARDO", "IRONICO", "RISERVATO")), work));
+		Map<String, UUID> roles = new HashMap<>(c.roles());
+		roles.put(MIMMA, who.id());
+		return new Census(c.version(), c.seed, c.cityDataStamp, all, roles);
+	}
+
+	/** Her child: of school age, at home with her. */
+	public static Resident figlio(Census c, Resident mother) {
+		for (UUID id : mother.family().children()) {
+			Resident k = c.get(id);
+			if (k != null && k.alive && k.identity().age() >= 5 && k.identity().age() <= 13 && k.home().household() == mother.home().household()) {
+				return k;
+			}
+		}
+		return null;
+	}
+
+	private static Census maresciallo(Census c, CityData data) {
 		boolean forces = c.version() < 2;
 		if (forces) {
 			for (Resident r : c.residents()) {

@@ -48,6 +48,28 @@ public final class Bottega {
 		proprie = all;
 	}
 
+	/** The shops that pull their shutters down before their hour these days, because the air of the quarter is heavy (leftover of the fifth phase): their numbers on the map. The same on both sides. */
+	private static volatile java.util.Set<Long> presto = java.util.Set.of();
+	/** At what hour, those days, the shutters come down. */
+	public static final double PRESTO = 19.5;
+
+	public static void presto(java.util.Set<Long> shops) {
+		presto = shops;
+	}
+
+	/** Hours cut at an hour of the evening. Pure. */
+	static double[] taglia(double[] hours, double at) {
+		int n = 0;
+		while (n + 1 < hours.length && hours[n] < at) {
+			n += 2;
+		}
+		double[] out = java.util.Arrays.copyOf(hours, n);
+		if (n > 0 && out[n - 1] > at) {
+			out[n - 1] = at;
+		}
+		return out;
+	}
+
 	private static final double[] CHIUSO = {};
 	private static final Derivato<List<Long>> FARMACIE = new Derivato<>((data, index) -> data.pois().stream().filter(p -> p.kind() == PoiKind.PHARMACY).map(Poi::osmRef).sorted().toList());
 
@@ -163,7 +185,8 @@ public final class Bottega {
 		if (own != null) {
 			return !own.domenica && (CityCalendar.weekday(day) == 6 || CityCalendar.holiday(day)) ? new Giorno(CHIUSO, Motivo.NESSUNO) : new Giorno(own.ore, Motivo.NESSUNO);
 		}
-		return di(kind, ref, day, kind == PoiKind.PHARMACY && diTurno(ref, day));
+		Giorno g = di(kind, ref, day, kind == PoiKind.PHARMACY && diTurno(ref, day));
+		return g.ore != null && libera(kind) && !presto.isEmpty() && presto.contains(ref) ? new Giorno(taglia(g.ore, PRESTO), g.motivo) : g;
 	}
 
 	public static boolean aperta(PoiKind kind, long ref, long day, double hour) {

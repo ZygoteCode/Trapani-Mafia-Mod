@@ -81,9 +81,26 @@ final class Processo {
 			return new Data(start, step, severity, witnesses, priors, lawyer, rite, defence, p, appeal);
 		}
 
+		/** The hearing is put off: everything that comes after it too. */
+		Data rinvia(int days) {
+			return new Data(start + days, step, severity, witnesses, priors, lawyer, rite, defence, points, appeal);
+		}
+
 		Data appealed() {
 			return new Data(start, step, severity, witnesses, priors, lawyer, rite, defence, points, true);
 		}
+	}
+
+	/** How many days a hearing is put off, and the reasons there are for it (trapani_mafia.processo.rinvio.*). */
+	static final int GIORNI_RINVIO = 2, MOTIVI_RINVIO = 5;
+
+	/** Why a hearing of the trial is put off, one time in five: a number of the reasons, or -1 when it is held. Always the same for the same trial. Pure. */
+	static int rinviata(long start, Fase f) {
+		if (f != Fase.DIBATTIMENTO_1 && f != Fase.DIBATTIMENTO_2) {
+			return -1;
+		}
+		long h = it.trapanimafia.world.gen.CityHash.mix(start * 0x9E3779B97F4A7C15L ^ f.ordinal() * 7_919L);
+		return Math.floorMod(h, 5L) == 0 ? (int) Math.floorMod(h >>> 9, (long) MOTIVI_RINVIO) : -1;
 	}
 
 	/** The day a step falls on: its day from the arrest, moved on past the days of the whole town and the afternoon of the Misteri. */
@@ -250,6 +267,12 @@ final class Processo {
 		}
 		Poi court = court(p);
 		if (court == null) {
+			return;
+		}
+		int why = hour >= 7 && hour < HEARING_FROM ? rinviata(d.start(), f) : -1;
+		if (why >= 0) {
+			tell(p, "rinvio_udienza", Component.translatable("trapani_mafia.processo.rinvio." + why), GIORNI_RINVIO);
+			save(p, d.rinvia(GIORNI_RINVIO));
 			return;
 		}
 		if (hour < HEARING_FROM) {

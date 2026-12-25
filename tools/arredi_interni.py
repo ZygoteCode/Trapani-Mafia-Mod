@@ -757,6 +757,8 @@ PIECES = {
     "palloncini_festa": dict(names=("Palloncini", "Balloons", "Palluncina"), parts=TALL, sound="wool", hard=0.2, soft=True),
     "regali_festa": dict(names=("Regali di compleanno", "Birthday Presents", "Rigala di cumpliannu"), sound="wool", hard=0.3, soft=True),
     "festone_compleanno": dict(names=("Festone di bandierine", "Bunting", "Filera di bannerini"), parts=BIG, sound="wool", hard=0.3, soft=True),
+    # what appears in a street now and then (leftover of the fifth phase)
+    "banco_robba": dict(names=("Banco della roba senza scontrino", "Table of Things without a Receipt", "Bancu dâ robba senza scontrinu"), parts=BIG, sound="wood", hard=0.8),
     "pila_scatoloni": dict(names=("Pila di scatoloni del trasloco", "Stack of Moving Boxes", "Pila di scatuluna dô traslocu"), sound="wool", hard=0.4, shape=[1, 0, 1, 15, 15, 15]),
     "scatolone_aperto": dict(names=("Scatolone aperto con i libri", "Open Box of Books", "Scatuluni rapertu chî libbra"), sound="wool", hard=0.4, shape=[2, 0, 2, 14, 9, 14]),
 }

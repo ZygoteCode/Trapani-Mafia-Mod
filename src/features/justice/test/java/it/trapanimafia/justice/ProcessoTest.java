@@ -61,4 +61,27 @@ class ProcessoTest {
 		var json = Processo.Data.CODEC.encodeStart(JsonOps.INSTANCE, d).getOrThrow();
 		assertEquals(d, Processo.Data.CODEC.parse(JsonOps.INSTANCE, json).getOrThrow());
 	}
+
+	/** One hearing of the trial in five is put off by two days, with everything that comes after it; the preliminary hearing never is, and it does not go on for ever. */
+	@Test
+	void someHearingsArePutOff() {
+		int off = 0, longest = 0;
+		for (long start = 0; start < 1_000; start++) {
+			assertEquals(-1, Processo.rinviata(start, Processo.Fase.GUP));
+			long now = start;
+			int times = 0;
+			while (Processo.rinviata(now, Processo.Fase.DIBATTIMENTO_1) >= 0) {
+				assertTrue(Processo.rinviata(now, Processo.Fase.DIBATTIMENTO_1) < Processo.MOTIVI_RINVIO);
+				now += Processo.GIORNI_RINVIO;
+				times++;
+			}
+			off += times > 0 ? 1 : 0;
+			longest = Math.max(longest, times);
+		}
+		assertTrue(off > 150 && off < 250 && longest <= 6, off + " of a thousand, " + longest + " times at the most");
+		Processo.Data d = new Processo.Data(10, 4, 9, 6, 0, true, "ordinario", 1, -2, false), later = d.rinvia(2);
+		assertEquals(12, later.start());
+		assertEquals(d.step(), later.step());
+		assertTrue(Processo.when(later.start(), Processo.Fase.SENTENZA) >= Processo.when(d.start(), Processo.Fase.SENTENZA));
+	}
 }

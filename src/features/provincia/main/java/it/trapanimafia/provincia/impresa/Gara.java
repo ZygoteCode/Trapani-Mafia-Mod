@@ -15,6 +15,9 @@ public final class Gara {
 	public long base, offerta, giorno;
 	public int restano, mancati;
 	public boolean vinta;
+	/** Who has won when one has not, and how much under the price. */
+	public String altri = "";
+	public int altriRibasso;
 
 	/** The tender that is open in a town on a day; null in the second of the two weeks. */
 	public static Gara aperta(String town, long day) {
@@ -42,17 +45,33 @@ public final class Gara {
 		return (int) (100 - offerta * 100 / base);
 	}
 
-	/** What the best of the others takes off, of a hundred: from 4 to 21. */
+	/** What the best of the others takes off, of a hundred: one of the firms of the province ({@link Ditte}); before there are any, from 4 to 21. */
 	int rivale(String town) {
-		return 4 + (int) Math.floorMod(CityHash.mix(town.hashCode() * 67L + Math.floorDiv(giorno, (long) OGNI)), 18L);
+		Ditte.Offerta best = Ditte.vince(town, oggetto, giorno);
+		if (best != null) {
+			altri = best.ditta().nome;
+			altriRibasso = best.ribasso();
+			return best.ribasso();
+		}
+		return Ditte.tutte().isEmpty() ? 4 + (int) Math.floorMod(CityHash.mix(town.hashCode() * 67L + Math.floorDiv(giorno, (long) OGNI)), 18L) : 0;
 	}
 
-	/** Opens the envelopes: "vinta", "persa", or "anomala" when it is too low to be believed. */
-	public String esito(String town, int fame) {
+	/** Some days of the work of who has won, given to somebody else: so much a day. */
+	static Gara subappalto(String what, long daily, int days) {
+		Gara g = new Gara();
+		g.oggetto = what;
+		g.base = g.offerta = daily * (long) Forma.numero("gara_giorni");
+		g.vinta = true;
+		g.restano = days;
+		return g;
+	}
+
+	/** Opens the envelopes; {@code alone} when the others have stayed out: "vinta", "persa", or "anomala" when it is too low to be believed. */
+	public String esito(String town, int fame, boolean alone) {
 		if (ribasso() > Forma.numero("gara_ribasso_anomalo") && fame < 65) {
 			return "anomala";
 		}
-		if (ribasso() <= rivale(town)) {
+		if (!alone && ribasso() <= rivale(town)) {
 			return "persa";
 		}
 		vinta = true;

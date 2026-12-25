@@ -98,7 +98,7 @@ public final class Cerimonie implements DialogueOptions.Provider {
 		Resident best = null;
 		long least = Long.MAX_VALUE;
 		for (Resident r : people.residents()) {
-			if (!r.alive || Math.hypot(r.home().doorX() - c.x(), r.home().doorZ() - c.z()) > RAGGIO || !fit.test(r)) {
+			if (!r.alive || Math.hypot(r.home().doorX() - c.x(), r.home().doorZ() - c.z()) > RAGGIO || !fit.test(r) || people.roles().containsValue(r.id())) {
 				continue;
 			}
 			long roll = CityHash.mix(r.id().getLeastSignificantBits() ^ day * 7_919L ^ salt * 104_729L) >>> 1;

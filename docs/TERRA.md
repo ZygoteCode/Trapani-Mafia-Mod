@@ -40,3 +40,8 @@ Lo studio è in [studi/IMPRESA_TERRA_LAVORO.md](studi/IMPRESA_TERRA_LAVORO.md). 
 - **Conti provati** (`ImpresaTest`, 48 imprese per mestiere, due anni): senza dipendenti si perdono 700-1.050 euro; con uno se ne guadagnano 170-2.100, con due 1.000-3.800, con tre 1.700-3.900. Le gite in barca sono in cima, e d'inverno non rendono.
 - **Numeri**: `impresa/regole.json`, tutti `verificato: false`.
 - **Anteprima**: `TRAPANI_PAESE="orti/<comune>/<mestiere>/..."`.
+
+### Le ditte degli altri (`Ditte`, v0.11.0)
+Quaranta imprese, dieci per ciascun lavoro messo a gara (mensa, verde, marciapiedi, arredi), sparse nei comuni: nome inventato, titolare, persone, reputazione, ribasso abituale. Ogni quindici giorni ogni comune ha la sua gara: partecipano le tre o quattro più vicine, vince il ribasso più alto che si possa credere. Chi vince assume e si fa conoscere; chi in un anno non vince niente perde una o due persone e offre di più, finché chiude; al suo posto ne apre un'altra. Una per mestiere è intestata a un prestanome: offre fra il 34 e il 42 per cento, tre volte su quattro viene esclusa, e quando vince la Prefettura la ferma.
+
+Il giocatore: il suo ribasso si confronta con il migliore degli altri (a 5 per cento non vince quasi mai, a 12 circa una volta su due, a 20 quasi sempre) e legge chi ha vinto. Se perde, quattro volte su dieci il vincitore gli offre tre giorni di lavoro. Ogni tanto, quando si apre una gara, un concorrente gli propone di vincere una volta per uno: accettare è turbativa d'asta, e due volte su tre viene fuori (3.000 euro, fuori dalla white list, reputazione); riferirlo ferma quella ditta e lascia la gara libera. Muratori e operai dicono per chi lavorano. Prova: `DitteTest`.

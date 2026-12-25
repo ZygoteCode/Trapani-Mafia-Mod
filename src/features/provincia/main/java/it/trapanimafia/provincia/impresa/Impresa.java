@@ -47,6 +47,15 @@ public final class Impresa {
 	public long prestito, rata;
 	/** The tender it has an offer in, or is working on; null for none. */
 	public Gara gara;
+	/** The last tender one has lost: who has it, how much under the price. */
+	public String vincitrice = "";
+	public int vincitriceRibasso;
+	/** Three days of work offered by who has won and has too few hands: since when, what, how much a day. */
+	public long subappalto = -1, subCents;
+	public String subOggetto = "";
+	/** A rival who proposes to win a turn each: since when and who; the fortnight the others stay out because of it, or because they have been stopped; the day it comes out, or -1. */
+	public long proposta = -1, soli = -1, scoperto = -1;
+	public String cartello = "";
 	/** The turn of the last tender one has put an offer in: one envelope each [NC3-314]. */
 	public long gareTurno = -1;
 	/** Somebody has asked for money, since a day, or -1; until when it has the town and the police beside it, for having reported it; what it has lost, that the Fund gives back. */
@@ -139,6 +148,7 @@ public final class Impresa {
 		if (gara != null) {
 			lavoraGara(day, works);
 		}
+		cartello(day);
 		legge(day);
 		if (laboratorio && !sospesa()) {
 			produce(day, works);
@@ -227,12 +237,90 @@ public final class Impresa {
 		}
 	}
 
+	/** How many days the work given by others lasts, how many days an offer or a proposal waits for an answer. */
+	static final int SUBAPPALTO = 3, RISPOSTA = 4;
+
+	/**
+	 * Now and then, when a tender opens, one of the others proposes to win a turn each. It is a crime, and it is found out two times in three: the fine, the white list, the good name. Who tells the
+	 * Prefecture has the tender without them.
+	 */
+	private void cartello(long day) {
+		if (subappalto >= 0 && day - subappalto >= RISPOSTA) {
+			subappalto = -1;
+		}
+		if (proposta >= 0 && day - proposta >= RISPOSTA) {
+			proposta = -1;
+		}
+		if (scoperto >= 0 && day >= scoperto) {
+			scoperto = -1;
+			paga(3, Forma.cents("turbativa_euro"));
+			fama = Math.max(0, fama - 25);
+			lista = false;
+			notizie.add("turbativa");
+		}
+		if (proposta < 0 && scoperto < 0 && lista && gara == null && dipendenti >= Gara.SERVONO && Math.floorMod(day, (long) Gara.OGNI) == 0 && tiro(day, 12) < 22) {
+			Gara g = Gara.aperta(comune, day);
+			Ditte.Offerta best = g == null ? null : Ditte.vince(comune, g.oggetto, day);
+			if (best != null) {
+				proposta = day;
+				cartello = best.ditta().nome;
+				notizie.add("cartello|" + cartello + "|1");
+			}
+		}
+	}
+
+	/** One accepts a turn each: this one is theirs, the next one's own; two times in three it comes out. */
+	public void patto(long day) {
+		if (proposta < 0) {
+			return;
+		}
+		proposta = -1;
+		gareTurno = Math.floorDiv(day, (long) Gara.OGNI);
+		soli = gareTurno + 1;
+		if (tiro(day, 13) < 67) {
+			scoperto = day + 10 + tiro(day, 14) % 18;
+		}
+	}
+
+	/** One tells the Prefecture: who had proposed it is stopped, and this time the others stay out. @return who it was, or null */
+	public String riferisce(long day) {
+		if (proposta < 0) {
+			return null;
+		}
+		proposta = -1;
+		soli = Math.floorDiv(day, (long) Gara.OGNI);
+		fama = Math.min(100, fama + 8);
+		return cartello;
+	}
+
+	/** One takes the three days of work that are offered. */
+	public boolean accettaSubappalto(long day) {
+		if (subappalto < 0 || gara != null || dipendenti < Gara.SERVONO) {
+			return false;
+		}
+		subappalto = -1;
+		gara = Gara.subappalto(subOggetto, subCents, SUBAPPALTO);
+		return true;
+	}
+
 	/** The envelopes are opened; then the days of work, each paid when there are hands enough, or a penalty. */
 	private void lavoraGara(long day, boolean works) {
 		if (!gara.vinta) {
 			if (day - gara.giorno >= Gara.BUSTE) {
-				String how = gara.esito(comune, fama);
-				notizie.add("gara_" + how);
+				String how = gara.esito(comune, fama, soli == Math.floorDiv(gara.giorno, (long) Gara.OGNI));
+				if (how.equals("persa") && !gara.altri.isEmpty()) {
+					vincitrice = gara.altri;
+					vincitriceRibasso = gara.altriRibasso;
+					notizie.add("gara_persa_da|" + vincitrice + "|" + vincitriceRibasso);
+					if (dipendenti >= Gara.SERVONO && fama >= 30 && tiro(day, 11) < 40) {
+						subappalto = day;
+						subOggetto = gara.oggetto;
+						subCents = Math.round(gara.base * 0.62 / Forma.numero("gara_giorni") / 1_000) * 1_000;
+						notizie.add("subappalto|" + vincitrice + "|" + SUBAPPALTO);
+					}
+				} else {
+					notizie.add("gara_" + how);
+				}
 				if (!how.equals("vinta")) {
 					gara = null;
 				}

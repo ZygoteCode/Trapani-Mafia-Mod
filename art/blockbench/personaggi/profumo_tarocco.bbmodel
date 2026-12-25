@@ -1,0 +1,310 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "profumo_tarocco",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 32,
+		"height": 32
+	},
+	"elements": [
+		{
+			"uuid": "cce37783-bcb0-4185-bfbb-11b7ba485f79",
+			"name": "vetro",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				5,
+				0,
+				5.4
+			],
+			"to": [
+				11,
+				6,
+				8.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						6,
+						6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						12,
+						0,
+						15.2,
+						6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						6,
+						0,
+						12,
+						6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						16,
+						0,
+						19.2,
+						6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						20,
+						0,
+						26,
+						3.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						26,
+						0,
+						32,
+						3.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "e490e001-129b-4d33-9d37-bba21a3cb46d",
+			"name": "collo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				7,
+				6,
+				6.2
+			],
+			"to": [
+				9,
+				6.8,
+				7.8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						6,
+						2,
+						6.8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						4,
+						6,
+						5.6,
+						6.8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						2,
+						6,
+						4,
+						6.8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						6,
+						6,
+						7.6,
+						6.8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						7,
+						2,
+						8.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						2,
+						7,
+						4,
+						8.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "795cb2b0-78c6-435f-b118-7da928189ac6",
+			"name": "tappo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				6.2,
+				6.8,
+				5.6
+			],
+			"to": [
+				9.8,
+				9.2,
+				8.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						9,
+						3.6,
+						11.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						8,
+						9,
+						10.8,
+						11.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						4,
+						9,
+						7.6,
+						11.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						11,
+						9,
+						13.8,
+						11.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						14,
+						9,
+						17.6,
+						11.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						18,
+						9,
+						21.6,
+						11.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"cce37783-bcb0-4185-bfbb-11b7ba485f79",
+		"e490e001-129b-4d33-9d37-bba21a3cb46d",
+		"795cb2b0-78c6-435f-b118-7da928189ac6"
+	],
+	"textures": [
+		{
+			"uuid": "d439bd85-17de-4a90-9395-2e016d058e87",
+			"name": "profumo_tarocco.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACyElEQVR4nO2TzW4cRRSFv+6q6p6eH1tCCGEiC8YTsEISRwiCWLBBLFmw4RF4B3gkXoAdsIlQBCixguOYEOzEiQggpCgZzzDT3fWD7h2RDRt7Aas+UktddW/dc+6pW9njL66ljavv8+eN66SUCDHSBo/JDf2yp+sMSCSyLCelyF/1EpsbQorEGBn0KhIQQuDljU188FjrQL4YSN7z1fVvsMZojo+RPMv0szFECJBlmQqQpJgiVVkiaNqGPM81HkIrifSKkoyM5BsG1UDPLeqFimh8S1GUYCz4Vs8XZaVCPZBnOXmWcMbiQ8BGEk9fOGbtoy2895pYf3lEiomUJcqiYNnUKkZcscbS+lZFSoG6bTTmrMNZS+EKXQu51FP3fKtbrRcJaEOLZkmv6GEHZUVROCVuGul2Zb0UFjeEtCp62lmIK8KqKGmalsI5nHGYPF/FmkYtFmtFnHPuuRNSS8RJXGqIo8tmiZXCa7++xG83v1V1hXXaZSnJMaysj2F1Dci95RqHWnMX9VKvoN+rMMZgPxhL06eGlc6ttTpUolzsNrnHycCkRExJh2o1IzwX0y8rzZUhlbV0JjlnhX2SPmdxyzCtZXJzsjzRKwxPm0C/NEw+uXb2qmcR8OJ6gQ+JR38sdePjz3b/U8J/CTC53Gwmr4sQ5SH9v7C/P6m5vDVkfK7i/Lk+s68/TIePF+ycH7H78xRnM7Y2+tx9NNcZ2N7ss/9gzluvj/jp4ZzLkxE37k55+40Re0cztjcH7N6b8t6n353KSSsF9g5PlPzgeK6Ek1cqfjh4xtUL6yyWQYl2JiNCSBw8nPPum+vs35/xz9krkyE/Hs249NqQm/emXBoPT+/A3uEJF8dDVS9dSZd3judceHXA7aMTFnXkne01bt+f6f/F8YBbv6xIv7/zjJ2t1Vlxcf/BjCuTkbrVoUOHDh06dOjQoQOnxN91L2uSOCjeZgAAAABJRU5ErkJggg==",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/profumo_tarocco.png",
+			"width": 32,
+			"height": 32,
+			"uv_width": 32,
+			"uv_height": 32,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

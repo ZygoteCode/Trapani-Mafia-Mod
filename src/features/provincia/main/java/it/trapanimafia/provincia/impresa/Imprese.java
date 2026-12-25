@@ -63,6 +63,18 @@ public final class Imprese {
 		Programme.register(Imprese::duty);
 		Paesani.register(Imprese::duty);
 		Usi.on(Imprese::porta, "laboratorio_*");
+		Ditte.register();
+		Pagine.register("ditte", new Pagine.Libro() {
+			@Override
+			public Pagina pagina(ServerPlayer p, String about) {
+				return PaginaImpresa.ditte(Ditte.tutte(), about, giorno(p));
+			}
+
+			@Override
+			public void tasto(ServerPlayer p, String about, String action) {
+				Pagine.apri(p, "impresa");
+			}
+		});
 		Pagine.register("impresa", new Pagine.Libro() {
 			@Override
 			public Pagina pagina(ServerPlayer p, String about) {
@@ -174,7 +186,10 @@ public final class Imprese {
 			for (String one : i.notizie.subList(Math.max(0, i.notizie.size() - 5), i.notizie.size())) {
 				String[] w = one.split("\\|");
 				PhoneService.notify(p, Component.translatable(K + "mittente." + (w[0].startsWith("ispezione") ? "asp" : w[0].startsWith("gara") ? "gare" : w[0].equals("richiesta") || w[0].equals("danno") ? "associazione" : w[0].equals("aperta") || w[0].equals("passo") ? "sportello" : "studio")), "impresa",
-						Component.translatable(K + "sms." + w[0], w.length > 1 ? Money.format(Long.parseLong(w[1])) : i.nome));
+						w.length > 2 ? Component.translatable(K + "sms." + w[0], i.nome, w[1], w[2]) : Component.translatable(K + "sms." + w[0], w.length > 1 ? Money.format(Long.parseLong(w[1])) : i.nome));
+				if (w[0].equals("turbativa")) { // out of the white list, until the Prefecture believes one again
+					FactionsFeature.setProfile(p, FactionsFeature.profile(p).withoutFlag("white_list").withReputation(Profile.CITY, -6));
+				}
 			}
 			i.notizie.clear();
 			long owed = i.residuo();
@@ -299,6 +314,20 @@ public final class Imprese {
 					i.gara = g.offre(Integer.parseInt(w[1]), day);
 					i.gareTurno = Math.floorDiv(day, (long) Gara.OGNI);
 				}
+			}
+			case "patto" -> i.patto(day);
+			case "riferisce" -> {
+				String who = i.riferisce(day);
+				if (who != null) {
+					Ditte.ferma(who, day);
+					p.sendSystemMessage(Component.translatable(K + "msg.riferito", who).withStyle(ChatFormatting.GREEN));
+					FactionsFeature.setProfile(p, FactionsFeature.profile(p).withReputation(Profile.CITY, 4));
+				}
+			}
+			case "subappalto" -> i.accettaSubappalto(day);
+			case "ditte" -> {
+				Pagine.apri(p, "ditte:" + i.comune);
+				return;
 			}
 			case "denuncia" -> {
 				long back = i.denuncia(day);

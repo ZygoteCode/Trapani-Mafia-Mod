@@ -22,7 +22,8 @@ Napulicraft analizzato (architettura, API 26.4), versioni verificate (MC 26.4, L
 ## Fase 3 — Vita economica ✅🟡
 ✅ portafoglio, registro, negozi con scorte e incassi, cibo, bancomat, lavori di consegna; stipendi per ruolo, case in affitto o acquisto su lotti reali con protezione, attività commerciali rilevabili con incasso (v0.2.0).
 ✅ mutui per le case (v0.2.0).
-⏳ gestione attiva delle attività, appalti per imprenditori, NPC imprenditori.
+✅ la gestione delle attività e gli appalti per il giocatore (fasi 22 e 25).
+✅ **Le ditte degli altri** (25 dicembre 2026): quaranta imprese della provincia, con nomi inventati, vivono delle gare dei Comuni: chi vince assume, chi non vince da un anno licenzia e poi chiude, e ne apre un'altra. Il giocatore le trova nelle sue gare e legge chi ha vinto; può avere un subappalto di tre giorni; può sentirsi proporre di vincere «una volta per uno», che è un reato e di solito si scopre, oppure raccontarlo in Prefettura. Le ditte intestate a un prestanome di novantuno anni vengono fermate. Mai visto nel gioco.
 
 ## Fase 4 — Telefono e vita sociale ✅🟡
 ✅ smartphone, messaggi, contatti, portafoglio, mappa, notizie, missioni, inviti della famiglia.
@@ -34,13 +35,16 @@ Napulicraft analizzato (architettura, API 26.4), versioni verificate (MC 26.4, L
 ✅ scelta iniziale, 4 organizzazioni fittizie, gradi, reputazioni, relazioni dinamiche, prima missione con alternativa morale; "Sistema della Busta" con comitati di strada e possibilità di pagare al posto dei commercianti, carriera per gradi (appalto, riunione delle famiglie, voci, bivio) e tre finali (v0.2.0).
 ✅ sezione documentaria Memoria con fonti (v0.2.0).
 ✅ beni confiscati restituiti alla città con volontariato (v0.3.0; vedi CIVIC.md).
-⏳ mercato clandestino astratto, rivalità con conseguenze sul quartiere, personaggio femminile originale ispirato alle fiction (non Rosy Abate).
+✅ **La roba senza scontrino** (25 dicembre 2026): certe sere, in una strada secondaria, un furgone e un banco col velluto: orologi con tredici ore, occhiali quasi firmati. Costa poco, dura tre giorni, chi compra rischia la multa e i negozi intorno se ne accorgono; con una chiamata al 117 sparisce per un mese. Mai niente di pericoloso.
+✅ **Il quartiere che trattiene il fiato** (25 dicembre 2026): quando due organizzazioni sono ai ferri corti le serrande scendono alle 19:30 e la sera non c'è nessuno; dopo tre giorni il quartiere esce tutto insieme a passeggio con un lume in mano, e chi cammina con loro aiuta a chiudere la storia.
+✅ **Mimma** (25 dicembre 2026): una contabile che ha tenuto due libri per dodici anni, una tortiera che pesa troppo, un figlio che le chiede che lavoro fa. Una storia in sette passi con tre strade: il magistrato, il giornale, o la spiata a Donna Concetta. Mai visti nel gioco.
 
 ## Fase 6 — Forze dell'ordine e giustizia ✅🟡
 ✅ professioni, turni, ruolo con primo turno, reputazione con la giustizia, denuncia; reati con testimoni (omertà dei membri delle organizzazioni), livello di ricerca, inseguimento e fermo non violento, consegna spontanea, centrale reale, avvocato del censimento, oblazione, processo per direttissima con dichiarazioni, multe, lavori di pubblica utilità, pena sospesa, cella con modalità Avventura, cauzione con obbligo di firma, casellario nel telefono; indagini procedurali con bacheca per forze dell'ordine e giornalisti (v0.2.0).
 ✅ pattuglie senza ricercati (v0.2.0).
 ✅ truffe online della Polizia Postale tra i casi d'indagine (v0.2.0).
-⏳ casi in più fasi, udienze rinviate.
+✅ casi in più fasi, con il processo lungo delle organizzazioni (fase 13).
+✅ **Udienze rinviate** (25 dicembre 2026): una su cinque slitta di due giorni, con il motivo (sciopero degli avvocati, testimone con la febbre, registratore che non registra); l'agenda si aggiorna da sola.
 
 ## Fase 7 — Veicoli e mobilità ✅🟡
 ✅ motorino, motocarro e utilitaria guidabili con chiavi vendute dai concessionari reali; traffico di auto, motorini e motocarri sulla rete stradale reale (corsia di destra, sensi unici, incroci); autobus che si fermano alle fermate reali e accettano passeggeri; reato di investimento (v0.2.0).

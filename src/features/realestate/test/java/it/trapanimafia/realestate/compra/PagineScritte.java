@@ -20,7 +20,7 @@ public final class PagineScritte {
 	private static final Map<String, String> IT = new LinkedHashMap<>();
 
 	static {
-		for (String feature : List.of("realestate", "world", "core", "residents", "phone", "events", "usi", "civic", "provincia", "vehicles")) {
+		for (String feature : List.of("realestate", "world", "core", "residents", "phone", "events", "usi", "civic", "provincia", "vehicles", "personaggi", "food", "economy", "factions", "justice", "missions", "viaggi")) {
 			Path file = radice().resolve("src/features/" + feature + "/main/lang/it_it.json");
 			if (Files.exists(file)) {
 				try {

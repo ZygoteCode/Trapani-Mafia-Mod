@@ -280,12 +280,13 @@ class CityPreviewTest {
 				int x = Integer.parseInt(v[2]), z = Integer.parseInt(v[3]);
 				var s = switch (v[1]) {
 					case "compleanno" -> it.trapanimafia.events.vita.Festicciola.tavolo("compleanno", x, z);
+					case "robba" -> it.trapanimafia.events.quartiere.Bagagliaio.sera(city, x);
 					default -> throw new IllegalArgumentException(one);
 				};
 				var there = s.fitting(town, m -> m.keySet().stream().allMatch(p -> town.has(p.getX(), p.getZ())));
 				boolean raised = there != null && town.raise(new it.trapanimafia.world.live.SetUps.SetUp("cosa", x, z, 0, 24, () -> there));
 				up += raised ? 1 : 0;
-				System.out.println("cosa " + v[1] + " " + raised + (there == null ? "" : " " + there.size() + " pezzi da " + there.entrySet().iterator().next()));
+				System.out.println("cosa " + v[1] + " " + s.id() + " " + raised + (there == null ? "" : " " + there.size() + " pezzi da " + there.entrySet().iterator().next()));
 			} else if (v[0].equals("vvf") && v[1].equals("pezzo")) { // a piece of theirs by itself: vvf/pezzo/<name>/<x>/<z>/<way>
 				int x = Integer.parseInt(v[3]), z = Integer.parseInt(v[4]), way = Integer.parseInt(v[5]);
 				boolean raised = town.raise(new it.trapanimafia.world.live.SetUps.SetUp("vvf/pezzo/" + up, x, z, 0, 24, () -> new it.trapanimafia.world.live.Pieces().add(v[2], x, it.trapanimafia.world.CityTerrain.standY(x, z), z, way).blocks()));

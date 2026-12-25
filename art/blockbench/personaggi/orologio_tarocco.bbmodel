@@ -1,0 +1,394 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "orologio_tarocco",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "d10ca185-f549-44b6-9ea9-cd8057f5255a",
+			"name": "cassa",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				5,
+				3,
+				6.2
+			],
+			"to": [
+				11,
+				9,
+				7.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						6,
+						6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						12,
+						0,
+						13.4,
+						6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						6,
+						0,
+						12,
+						6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						14,
+						0,
+						15.4,
+						6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						6,
+						6,
+						7.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						6,
+						6,
+						12,
+						7.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "eb0f956d-d65a-4e5a-9b55-ae3bc22ff6eb",
+			"name": "corona",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				11,
+				5.4,
+				6.5
+			],
+			"to": [
+				11.7,
+				6.6,
+				7.3
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						6,
+						12.7,
+						7.2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						14,
+						6,
+						14.8,
+						7.2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						13,
+						6,
+						13.7,
+						7.2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						15,
+						6,
+						15.8,
+						7.2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						16,
+						6,
+						16.7,
+						6.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						17,
+						6,
+						17.7,
+						6.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "6ae47465-01b1-4ec1-8ac1-b72c4550f430",
+			"name": "cinturino_0",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				6.2,
+				8.8,
+				6.5
+			],
+			"to": [
+				9.8,
+				14.2,
+				7.3
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						16,
+						0,
+						19.6,
+						5.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						24,
+						0,
+						24.8,
+						5.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						20,
+						0,
+						23.6,
+						5.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						25,
+						0,
+						25.8,
+						5.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						18,
+						6,
+						21.6,
+						6.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						22,
+						6,
+						25.6,
+						6.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "93abfeaf-8de2-4f18-98f7-4ed150c29d71",
+			"name": "cinturino_1",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				6.2,
+				-2.2,
+				6.5
+			],
+			"to": [
+				9.8,
+				3.2,
+				7.3
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						26,
+						0,
+						29.6,
+						5.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						34,
+						0,
+						34.8,
+						5.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						30,
+						0,
+						33.6,
+						5.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						35,
+						0,
+						35.8,
+						5.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						26,
+						6,
+						29.6,
+						6.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						30,
+						6,
+						33.6,
+						6.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"d10ca185-f549-44b6-9ea9-cd8057f5255a",
+		"eb0f956d-d65a-4e5a-9b55-ae3bc22ff6eb",
+		"6ae47465-01b1-4ec1-8ac1-b72c4550f430",
+		"93abfeaf-8de2-4f18-98f7-4ed150c29d71"
+	],
+	"textures": [
+		{
+			"uuid": "7426b3bd-b550-4be8-8843-39eafddf5903",
+			"name": "orologio_tarocco.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAC6UlEQVR4nO3VTUtUURgH8P85921mTMfMlzKTNlESuAnEXITZJlokYZC26ANE0RfoA7joU9TCxAwkqEWFYUFtKsuEFFoEYWlqDTZ6576cE89zHQf6ANPm+W3unOMd5v6f8zxXNX93wHa15dB/axVk+nYRzY0ejLXYKMUYG9+CNQazd9qw9itC4Gnsb/RgrcXqZoSt32VYAI5WgLUwli/QGsj7GjuRQY6uFYNCoLFdMXyPUkBDoJGkFo6jECcWvqvQd31eoY7cztYAzUOTAAZ54+SVGXycuIic76B3dAYYH4LSGsUz9+C8usZhN0sxKrHBgaKHN/Nl/h4XAOBAFI5WWiu+j3iuhjEWrqP4nmqR6MoPsluEelN/St9skiQ41X9hb3P50xx3QE/vWQ5jjMES7RmDhfvD6D6YQxRbrKyHSLZDpLvBqgErFMTWikEnTvWhE6bKKCjEaRY28LLgdC/9feDmh/p2gNYa+Xy+VhFFJ5QiiiJQiuoJhWEIz/PQ3uLj64+QT7erPYfJJ2s8FnTS1AWeWzt1WlNBwshwOArpUhEskBrqiiwr/QaNFBWq3tzFqREcG57A8uIcdnZC3iy9GEWUWCy8e8aFaCgUeAyWHgwjTg26O3J838p6BX09TZzA7gahwGlqkZiseDT/FJza3ZjaqNB6OzTwPbU3LtQtdS/A4bYAXx6N4filKe6E9aeX8X2jAt/VCF5eRXFwEnGS4PP0CFqaXAS+x8F9T+NQa4CH79c4QFW1EyigVlk3UCGoS2isqBj0mdA+rWnfcxQXsd7U1vNzllqRWr+8k/Ks5gMHj1//5CD89s5lLW4NcOLoPkSxgdLZLB/pCDD7dhOdTdgLRTNNs01dRKhY3P70HVU7aRoN+kzFPn2jvm//Kpd+vBym3Lr8MB7960o5hOPX3ux0mrRuLDjIBX42swZoPT/7Xx5cCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEAL/+As0t1GswgHVXQAAAABJRU5ErkJggg==",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/orologio_tarocco.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

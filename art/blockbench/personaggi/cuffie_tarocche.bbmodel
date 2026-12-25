@@ -1,0 +1,562 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "cuffie_tarocche",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "afb32ad8-2fdc-43a0-ba61-6d59ae417321",
+			"name": "arco",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				0.16,
+				14.56,
+				6.72
+			],
+			"to": [
+				15.84,
+				16,
+				9.28
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						9.8,
+						0.9
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						20,
+						0,
+						21.6,
+						0.9
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						10,
+						0,
+						19.8,
+						0.9
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						22,
+						0,
+						23.6,
+						0.9
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						1,
+						9.8,
+						2.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						10,
+						1,
+						19.8,
+						2.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "62229288-2a1f-4619-ac34-4b3141e65afd",
+			"name": "lato_0",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				-0.64,
+				8.96,
+				6.88
+			],
+			"to": [
+				0.96,
+				15.68,
+				9.12
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						3,
+						1,
+						7.2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						2,
+						3,
+						3.4,
+						7.2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						1,
+						3,
+						2,
+						7.2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						4,
+						3,
+						5.4,
+						7.2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						20,
+						1,
+						21,
+						2.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						21,
+						1,
+						22,
+						2.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "2762b87a-0fb8-4361-b91b-36eb5d126bf6",
+			"name": "cuscino_0",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				-0.32,
+				5.12,
+				5.28
+			],
+			"to": [
+				1.28,
+				10.24,
+				10.72
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						3,
+						7,
+						6.2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						8,
+						3,
+						11.4,
+						6.2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						7,
+						3,
+						8,
+						6.2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						12,
+						3,
+						15.4,
+						6.2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						16,
+						3,
+						17,
+						6.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						17,
+						3,
+						18,
+						6.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "602ea5e4-a697-4de7-8f54-27e638ba99a9",
+			"name": "lato_1",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				15.04,
+				8.96,
+				6.88
+			],
+			"to": [
+				16.64,
+				15.68,
+				9.12
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						18,
+						3,
+						19,
+						7.2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						20,
+						3,
+						21.4,
+						7.2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						19,
+						3,
+						20,
+						7.2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						22,
+						3,
+						23.4,
+						7.2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						22,
+						1,
+						23,
+						2.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						23,
+						1,
+						24,
+						2.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "10c6ce20-79de-4619-81e3-aa439f5d8514",
+			"name": "cuscino_1",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 4,
+			"type": "cube",
+			"from": [
+				14.72,
+				5.12,
+				5.28
+			],
+			"to": [
+				16.32,
+				10.24,
+				10.72
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						24,
+						3,
+						25,
+						6.2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						26,
+						3,
+						29.4,
+						6.2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						25,
+						3,
+						26,
+						6.2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						30,
+						3,
+						33.4,
+						6.2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						34,
+						3,
+						35,
+						6.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						35,
+						3,
+						36,
+						6.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "a19b8256-92f0-4967-a226-f4f3cdbf7117",
+			"name": "filo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 5,
+			"type": "cube",
+			"from": [
+				15.52,
+				-2.24,
+				7.84
+			],
+			"to": [
+				16,
+				5.12,
+				8.32
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						36,
+						3,
+						36.3,
+						7.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						38,
+						3,
+						38.3,
+						7.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						37,
+						3,
+						37.3,
+						7.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						39,
+						3,
+						39.3,
+						7.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						24,
+						0,
+						24.3,
+						0.3
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						25,
+						0,
+						25.3,
+						0.3
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"afb32ad8-2fdc-43a0-ba61-6d59ae417321",
+		"62229288-2a1f-4619-ac34-4b3141e65afd",
+		"2762b87a-0fb8-4361-b91b-36eb5d126bf6",
+		"602ea5e4-a697-4de7-8f54-27e638ba99a9",
+		"10c6ce20-79de-4619-81e3-aa439f5d8514",
+		"a19b8256-92f0-4967-a226-f4f3cdbf7117"
+	],
+	"textures": [
+		{
+			"uuid": "9c337b91-f20c-4e37-a054-7e0ef879a630",
+			"name": "cuffie_tarocche.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACVElEQVR4nO2VS2/TQBSFzx3b44BAoiI8CkUseCzKgi0/hD1/kF/CFoQURSAor5Y+VJW0iWccD7rXdjHssogUifNJo8xcT67uOb4zljcvnqfTWGPeNNgZeRxUEZkI7vgCnxeVzR+MPJoE7IeAlICxL/C9CnAAbvkCv+ollK0it31HMUIA3ChyvDpNWMzP8WXvo4Y2DncSayvUieDrIuBu6c0MFT8uChOp8appIBDUKVksM4mw/+l+HbmImXSv9GZcKYLp5K1sqnjFbeUZDkM0UfdLj6MQMXIO26XHYYxIgM3P6iWuZxkKJ/gZYtsVALR79Lnu27d4aflu+wLfqoBNJ/fOWbGFdkAV7M1t+wIvjyOQBOIc0ix225cQcWi0G2YRKQnyPMf8YobX29cQm4RF01i37C0q7JQej57sJjs30jaBdL89KSWLOZfj4vwMoytX0e/X+HTybq3dk/dvKdN2ANCkhE+LylYqVFtci3SuXQ9F9DF9rp0QVAwANVX5EXrj9D/OPLCcaqqK/CtHY3l16LN+rBunpVq5AuuEm0VuZ3cotC9quFbSYK53g90PIpZDh65VeCvkj6ChuDavMyN6/jV6neRaqKovnVyeWTVCZGndoIKs5a2WTnhXvAzm+gXQmR4lzaPzh6MSaRYu33j/hntxrbHt6dAO6NH9dvQ6I9ZqwHGsTaSJ6YIHIWI6eb+S/Sfj3aRfAb0DvBO7D/RS/DBdLc/jp8+SGp6pAStJIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgj+c34Dwa8tlaozDP8AAAAASUVORK5CYII=",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/cuffie_tarocche.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

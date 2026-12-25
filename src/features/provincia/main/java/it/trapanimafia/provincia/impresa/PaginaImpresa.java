@@ -154,6 +154,22 @@ public final class PaginaImpresa {
 	private static void comune(Pagina.Penna w, Impresa i, long day) {
 		w.riga();
 		w.titolo(t("gare", Comuni.of(i.comune).nome()));
+		if (i.proposta >= 0) {
+			w.male(t("cartello", i.cartello));
+			w.piccolo(t("cartello_nota"));
+			w.tasto(t("tasto.riferisce"), "impresa:riferisce");
+			w.tasto(t("tasto.patto"), "impresa:patto");
+		}
+		if (i.subappalto >= 0 && i.gara == null) {
+			w.avviso(t("subappalto", i.vincitrice, t("gara." + i.subOggetto), Impresa.SUBAPPALTO, Money.format(i.subCents)));
+			w.tasto(t("tasto.subappalto"), "impresa:subappalto");
+		}
+		if (!i.vincitrice.isEmpty()) {
+			w.piccolo(t("ultima_gara", i.vincitrice, i.vincitriceRibasso));
+		}
+		if (!Ditte.tutte().isEmpty()) {
+			w.tasto(t("tasto.ditte"), "impresa:ditte");
+		}
 		if (i.gara != null) {
 			Component what = t("gara." + i.gara.oggetto);
 			w.testo(i.gara.vinta ? t("gara_lavora", what, giorni(i.gara.restano), Money.format(i.gara.alGiorno())) : t("gara_buste", what, i.gara.ribasso()));
@@ -183,6 +199,25 @@ public final class PaginaImpresa {
 		for (int off : new int[] {5, 12, 20, 30}) {
 			w.tasto(t("tasto.gara", off, Money.format(g.offre(off, day).offerta)), "impresa:gara:" + off);
 		}
+	}
+
+	/** The others: who usually puts in an envelope in a town, trade by trade. Pure. */
+	static Pagina ditte(java.util.List<Ditte.Ditta> all, String town, long day) {
+		Pagina.Penna w = new Pagina.Penna().titolo(t("ditte", Comuni.of(town).nome())).piccolo(t("ditte_nota"));
+		long turn = Math.floorDiv(day, (long) Gara.OGNI);
+		for (String trade : Gara.OGGETTI) {
+			w.riga().testo(t("gara." + trade));
+			for (Ditte.Offerta o : Ditte.offerte(all, town, trade, turn)) {
+				Ditte.Ditta d = o.ditta();
+				w.dato(Component.literal(d.nome), t(d.mani == 1 ? "una_persona" : "persone", d.mani));
+				w.piccolo(d.ombra ? t("ditta_ombra") : t("ditta_di", d.titolare, Comuni.of(d.comune).nome(), t("ditta." + Ditte.come(d))));
+			}
+		}
+		java.util.List<String> stopped = all.stream().filter(d -> d.fermata >= 0).map(d -> d.nome).toList();
+		if (!stopped.isEmpty()) {
+			w.riga().male(t("ditte_ferme", String.join(", ", stopped)));
+		}
+		return w.riga().tasto(t("tasto.torna"), "ditte:torna").pagina("ditte");
 	}
 
 	private static void libri(Pagina.Penna w, Impresa i, long day) {

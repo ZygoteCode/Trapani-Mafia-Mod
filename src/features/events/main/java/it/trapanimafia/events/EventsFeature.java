@@ -125,6 +125,9 @@ public final class EventsFeature implements ModInitializer {
 		Agosto.register();
 		Opera.register();
 		Controra.register();
+		it.trapanimafia.events.quartiere.Tensione.register();
+		it.trapanimafia.events.quartiere.Bagagliaio.register();
+		it.trapanimafia.events.quartiere.Mimma.register();
 		Calendario.register();
 		Lutto.register();
 		it.trapanimafia.events.chiesa.Cerimonie.register();

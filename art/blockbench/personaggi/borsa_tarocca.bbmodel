@@ -1,0 +1,562 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "borsa_tarocca",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "66e98c23-4b52-4e4e-b96c-477a09681e7d",
+			"name": "corpo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				3,
+				0,
+				5
+			],
+			"to": [
+				13,
+				7,
+				9
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						10,
+						7
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						20,
+						0,
+						24,
+						7
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						10,
+						0,
+						20,
+						7
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						24,
+						0,
+						28,
+						7
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						7,
+						10,
+						11
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						10,
+						7,
+						20,
+						11
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "0bcf7885-5d6f-4f1f-ac18-19a627c7f65e",
+			"name": "patta",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				2.8,
+				4,
+				4.7
+			],
+			"to": [
+				13.2,
+				7.2,
+				5.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						20,
+						7,
+						30.4,
+						10.2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						42,
+						7,
+						42.5,
+						10.2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						31,
+						7,
+						41.4,
+						10.2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						43,
+						7,
+						43.5,
+						10.2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						11,
+						10.4,
+						11.5
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						11,
+						11,
+						21.4,
+						11.5
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "a91c4f85-d4fa-4d55-a48b-e715d289426e",
+			"name": "fibbia",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				7,
+				3.6,
+				4.4
+			],
+			"to": [
+				9,
+				5.2,
+				4.9
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						44,
+						7,
+						46,
+						8.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						48,
+						7,
+						48.5,
+						8.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						46,
+						7,
+						48,
+						8.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						49,
+						7,
+						49.5,
+						8.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						22,
+						11,
+						24,
+						11.5
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						24,
+						11,
+						26,
+						11.5
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "b5fe393a-e5b1-46b4-9b22-728783e79677",
+			"name": "manico_0",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				4.2,
+				7,
+				6.6
+			],
+			"to": [
+				5,
+				11.4,
+				7.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						28,
+						0,
+						28.8,
+						4.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						30,
+						0,
+						30.8,
+						4.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						29,
+						0,
+						29.8,
+						4.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						31,
+						0,
+						31.8,
+						4.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						26,
+						11,
+						26.8,
+						11.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						27,
+						11,
+						27.8,
+						11.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "76e58c0e-c69b-4a69-a2a8-b44b5edca67d",
+			"name": "manico_1",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 4,
+			"type": "cube",
+			"from": [
+				11,
+				7,
+				6.6
+			],
+			"to": [
+				11.8,
+				11.4,
+				7.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						32,
+						0,
+						32.8,
+						4.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						34,
+						0,
+						34.8,
+						4.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						33,
+						0,
+						33.8,
+						4.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						35,
+						0,
+						35.8,
+						4.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						28,
+						11,
+						28.8,
+						11.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						29,
+						11,
+						29.8,
+						11.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "714591e1-9061-42f6-877e-b4698c15880e",
+			"name": "manico",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 5,
+			"type": "cube",
+			"from": [
+				4.2,
+				11.4,
+				6.6
+			],
+			"to": [
+				11.8,
+				12.2,
+				7.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						30,
+						11,
+						37.6,
+						11.8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						46,
+						11,
+						46.8,
+						11.8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						38,
+						11,
+						45.6,
+						11.8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						47,
+						11,
+						47.8,
+						11.8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						48,
+						11,
+						55.6,
+						11.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						56,
+						11,
+						63.6,
+						11.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"66e98c23-4b52-4e4e-b96c-477a09681e7d",
+		"0bcf7885-5d6f-4f1f-ac18-19a627c7f65e",
+		"a91c4f85-d4fa-4d55-a48b-e715d289426e",
+		"b5fe393a-e5b1-46b4-9b22-728783e79677",
+		"76e58c0e-c69b-4a69-a2a8-b44b5edca67d",
+		"714591e1-9061-42f6-877e-b4698c15880e"
+	],
+	"textures": [
+		{
+			"uuid": "b7087c17-eade-496c-868e-09991bfca2a3",
+			"name": "borsa_tarocca.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAEhklEQVR4nO1Wy4pdRRRd9Trn3Hu7k04mIjhR8APEqTNniTak81DzBUEEJ06cOnHoJzhRiEQ7iYLoVEEUzFzFiSMFo6af595TL1m7uhtnQogdB3vRt8+rdlWtvVetKvPO1edqcBalVlhjUFHBv1gK1oeAg1XCovOIuWLKGUNwmHJB7xxWKaNzFiu+9x5jTDAAOu+QSoG3FgTb9d5Jn7/e30MuFc4aeGdlrFXMsNag8xbvffkjuzg1WCGPKsQ46a1Lc1QDLLqAnTEKif1VEvLzzgv5WXBYxoTXri2ElDNsEyVRs85jmTLYby5FksJ7SZ53bdQKGGMkWTEX1FqF/OOA5WSvX1vD7jIiWIuPPt6X6+HUKn9laybE+dvc7OGMwThlqfIHN/dAGiT3yuUFxpSln3nwkswKI5VnxakQJulYbd4alFJhDKT6kpf6GBKw1nl8eHMPvHLKnXO4cLGTiR5MCZ99upIqLmPGre1RyFAVl7dmkoTjym7fHeGNlX4OY4K3DlPKUmGqiwkdgm/knUXKBblWIc0+eWXSTj0BUy4IzuGlzUEqzwl+8XmUdbvWe5n4lUtzbL48iFQp8VILPtkeZcKs8IWLvXgB27I/KqDFB0nSPlXR00cKyJFLg8Vmkr1ra5/jPg6Yd199vnKyrBKrPDuS7+bmgNt3xvY+ZakSE0I/uH51Ddu3Dxl+QpTyZiyrynj6BL+RF5Nz7BVv37x3qib3b7DMPCVM8mtDQCwtGXfujlJdcXDncGYIIlteb20fwFkr30h6mZL0waUSc3N8qiFYJ1VmAil/2WH+ZzDv33ih0owISpRbYVunBinXI4d2+O7n30/MilvYlEozMLbnGgYkJqeEs0PAYcyYB4e9VXt+sIw4S6VMCTPvsLuK0hc9g+bZvCOL8e6tIs70AXv0DXpRTG2LrsBbrz+J1VQQU9tKnQNmvcUzl79+KGV57sGsEmXLQSh17lMGFrIzGSPE+eOAVEEqLQlsL+B2XgGGLoIXkusdSU/y/Nc4YWPohEjvrJA/P+8kZmcZsTELeDBGSRS/HSdhvQ8Su957MV56B5M8GY5VkVPF+bnHFB9eWZ4GJKQrYB2raKW6Ig85GKE5dqlNAXzH7Uvu0bYyQNY+TXQqGWvBC3km4TAlqS6JkgirvTEEeWbconNyT/L7sbWVJIR2Zcwy0TSzGOjTW189Ug+x/JdKO4hwTz9WhJwMrTk5qJBvzlUCmBQqIHJiLXft4FMreh6cYhIJL3l48o0ACXI5DM7JdxJcSKVb2x2aqHOyDM7NOonl+zFym7XSnkvqUcN/+9Nv0jkH5NqkfDnZg6mtYU6IsjW1LRESHEvBYOnsGRvzTuTbh0bMzQJKBN688YQsiXs/7IhKvv9mwu444dw84P6fKzx13iGlKmPIVkxf4RHb89RYRGU0Usby4EWXYdLfePFZ0TvvKaHun8f4euRDR55Gqfzyx6F4FdtIDNV6dBQvp3/sUCgUCoVCoVAoFAqFQqFQKBQKhUKhUCgUCoVCoVAoFAqFQqFQKBQKhUKhUCgU+G/xN9G7tXnMw3TOAAAAAElFTkSuQmCC",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/borsa_tarocca.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}
