@@ -56,7 +56,7 @@ public final class PhoneScreen extends Screen {
 		search.setBordered(false);
 		search.setTextColor(0xFF20242B);
 		search.setTextShadow(false);
-		search.setMaxLength(48);
+		search.setMaxLength(current.searchLength());
 		search.setHint(hint.copy().withStyle(net.minecraft.ChatFormatting.GRAY));
 		search.setValue(typed);
 		search.setResponder(text -> {
@@ -92,6 +92,9 @@ public final class PhoneScreen extends Screen {
 
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor g) {
+		if (current != null && search != null && current.cleared()) {
+			search.setValue("");
+		}
 		// body with rounded corners
 		g.fill(left + 3, top, left + W - 3, top + H, BODY);
 		g.fill(left, top + 3, left + W, top + H - 3, BODY);

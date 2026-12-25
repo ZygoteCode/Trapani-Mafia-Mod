@@ -90,7 +90,7 @@ class AbitudiniTest {
 					assertTrue(a.habit() == null || !a.habit().once(), "a habit is kept up: " + a);
 					assertTrue(a.act() == null || a.act().once(), "what is done once ends: " + a);
 					if (age < 12 && doing != Activity.WORK && doing != Activity.FISHING) {
-						assertTrue(a.hand() == null && a.other() == null, "children carry nothing: " + a);
+						assertTrue((a.hand() == null || a.hand() == Accessorio.CONO_GELATO || a.hand() == Accessorio.CONO_CALIA) && a.other() == null, "children carry nothing, but an ice cream: " + a);
 					}
 					for (Accessorio thing : new Accessorio[] {a.head(), a.hand(), a.other()}) {
 						if (thing != null) {

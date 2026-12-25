@@ -30,12 +30,15 @@ public final class Households {
 		Map<Key, TreeMap<Integer, List<Resident>>> found = new HashMap<>();
 		for (Resident r : census.residents()) {
 			Resident.Home h = r.home();
-			found.computeIfAbsent(new Key(h.doorX(), h.doorZ(), h.floor()), k -> new TreeMap<>()).computeIfAbsent(h.household(), k -> new ArrayList<>()).add(r);
+			List<Resident> family = found.computeIfAbsent(new Key(h.doorX(), h.doorZ(), h.floor()), k -> new TreeMap<>()).computeIfAbsent(h.household(), k -> new ArrayList<>());
+			if (r.alive) { // a flat nobody lives in any more keeps its place: the others do not move
+				family.add(r);
+			}
 		}
 		HOMES.clear();
 		found.forEach((k, v) -> HOMES.put(k, new ArrayList<>(v.values())));
 		of = census;
-		size = census.size();
+		size = census.changes();
 	}
 
 	/** The family in the {@code nth} dwelling of a storey, or null when nobody of the census lives there. */
@@ -44,7 +47,7 @@ public final class Households {
 		if (census == null) {
 			return null;
 		}
-		if (census != of || census.size() != size) {
+		if (census != of || census.changes() != size) {
 			read(census);
 		}
 		List<List<Resident>> there = HOMES.get(new Key(doorX, doorZ, storey));

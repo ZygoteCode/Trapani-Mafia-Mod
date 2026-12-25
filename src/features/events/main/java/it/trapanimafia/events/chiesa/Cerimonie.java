@@ -284,6 +284,7 @@ public final class Cerimonie implements DialogueOptions.Provider {
 				String name = first == null ? "" : first.identity().firstName(), other = second == null ? "" : second.identity().firstName();
 				PhoneService.notify(p, Component.literal(name), "invito", Component.translatable("trapani_mafia.cerimonia.invito." + f.che.tipo().key(), name, other,
 						f.chiesa.nome().isEmpty() ? Component.translatable("trapani_mafia.messa.chiesa") : Component.literal(f.chiesa.nome()), Orari.clock(f.che.ora()), f.chiesa.sagrato()[0], f.chiesa.sagrato()[1]));
+				it.trapanimafia.phone.Agenda.segna(p, d + 2, f.che.ora(), "trapani_mafia.agenda.cerimonia." + f.che.tipo().key(), name, other, f.chiesa.nome().isEmpty() ? "trapani_mafia.messa.chiesa" : f.chiesa.nome());
 			}
 		}
 	}

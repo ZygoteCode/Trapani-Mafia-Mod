@@ -11,12 +11,13 @@ Napulicraft analizzato (architettura, API 26.4), versioni verificate (MC 26.4, L
 ✅ dimensione e generatore, importer OSM riproducibile, 5.306 edifici in 11.038 lotti, 4.914 tratti di strada, aree, mura, POI, porto, saline, monumenti riconoscibili, accesso alla città, report e mappe di controllo.
 ✅ insegne dei negozi con i nomi reali, targhe di vie e monumenti (v0.2.0).
 ✅ paline alle fermate reali con i numeri delle linee, campane delle chiese del centro a mezzogiorno e alle 19, mulini a vento delle saline, barche ormeggiate lungo i moli reali (v0.3.0).
-⏳ DEM e Monte Erice, cartelli stradali, stanze negli interni (scale e arredi fatti nella v0.2.0), modelli fatti a mano dei monumenti principali (Blockbench/strutture NBT), riempimento procedurale dichiarato per le zone periferiche senza edifici in OSM, exclave rurale del comune.
+✅ rilievo vero e Monte Erice, cartelli stradali, stanze arredate in tutta la città, monumenti costruiti uno per uno, edifici della carta 1:2000 dove OSM non ne aveva, campagna e borgate del comune (arrivati nelle fasi 8, 9, 14, 15 e 20; riga verificata il 25 dicembre 2026).
 
 ## Fase 2 — Popolazione ✅🟡
 ✅ censimento, identità, famiglie, professioni, routine, dialetto con sottotitoli, relazioni, persistenza, NPC autonomi che conversano.
 ✅ eventi cittadini: Processione dei Misteri e festa della Madonna (v0.2.0).
-⏳ eventi familiari (pranzi della domenica, compleanni, matrimoni), invecchiamento, nascite e morti, amicizie e rivalità che evolvono tra NPC, turisti con comportamenti propri, animazioni (mangiare, telefono; sedersi sulle panchine c'è dalla v0.3.0), varianti di corporatura.
+✅ pranzi della domenica, matrimoni, nascite e lutti, turisti, telefono in mano, corporature (fasi 11, 15, 16 e 23).
+✅ **La vita che passa** (25 dicembre 2026): ognuno ha il suo compleanno e ogni anno del gioco (28 giorni) ha un anno di più; si comincia la scuola, si cerca lavoro, si va in pensione e il posto lasciato aspetta qualcun altro; chi si sposa mette su casa; chi è molto vecchio se ne va e altrettanti nascono, così la città resta com'è (25 anni simulati: da 3.603 a 3.591 persone). Le festicciole dei bambini in strada, con la torta e una fetta per chi passa, e il compleanno del giocatore. Amicizie che nascono e si perdono; vicini che non si parlano per dieci motivi diversi, e la pace da combinare al bar. Si mangia e si beve davvero, con i gesti e le cose in mano. Mai visto nel gioco.
 
 ## Fase 3 — Vita economica ✅🟡
 ✅ portafoglio, registro, negozi con scorte e incassi, cibo, bancomat, lavori di consegna; stipendi per ruolo, case in affitto o acquisto su lotti reali con protezione, attività commerciali rilevabili con incasso (v0.2.0).
@@ -26,7 +27,8 @@ Napulicraft analizzato (architettura, API 26.4), versioni verificate (MC 26.4, L
 ## Fase 4 — Telefono e vita sociale ✅🟡
 ✅ smartphone, messaggi, contatti, portafoglio, mappa, notizie, missioni, inviti della famiglia.
 ✅ messaggi tra giocatori e telefonate ai contatti (v0.2.0).
-⏳ chiamate dei cittadini al giocatore, agenda, gruppi, fotocamera, pizzini archiviati in un'app.
+✅ i cittadini scrivono e chiamano il giocatore, e la fotocamera (fasi 9 e 16).
+✅ **Agenda, gruppi e pizzini** (25 dicembre 2026): l'agenda mette insieme feste, compleanni e onomastici dei contatti, inviti, udienze, visite alle case, incarichi e promemoria scritti a mano, con l'avviso la mattina e un'ora prima; i gruppi della famiglia e del condominio, che scrivono da soli e aspettano risposta, e quelli fra giocatori; le foto dei pizzini, che però pesano al processo se si viene arrestati.
 
 ## Fase 5 — Organizzazioni e narrativa ✅🟡
 ✅ scelta iniziale, 4 organizzazioni fittizie, gradi, reputazioni, relazioni dinamiche, prima missione con alternativa morale; "Sistema della Busta" con comitati di strada e possibilità di pagare al posto dei commercianti, carriera per gradi (appalto, riunione delle famiglie, voci, bivio) e tre finali (v0.2.0).

@@ -29,9 +29,9 @@ public final class Cetu implements DialogueOptions.Provider {
 	/** The group somebody goes with on Good Friday, or null. */
 	public static Gruppo with(UUID who) {
 		Census census = ResidentsFeature.census();
-		if (census != of || census != null && census.size() != size) {
+		if (census != of || census != null && census.changes() != size) {
 			of = census;
-			size = census == null ? 0 : census.size();
+			size = census == null ? 0 : census.changes();
 			WITH.clear();
 			for (Squadre.Squadra s : Squadre.of(census, Rito.MISTERI)) {
 				s.bearers().forEach(id -> WITH.put(id, s.gruppo()));

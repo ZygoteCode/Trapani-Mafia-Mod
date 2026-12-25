@@ -103,6 +103,19 @@ public record JusticeData(List<Offence> record, int nextId, int detentionLeft, S
 		return new JusticeData(List.copyOf(l), nextId, detentionLeft, savedMode, cell, convictions);
 	}
 
+	/** So many more pieces of evidence, on the last of the offences still to be judged. */
+	public JusticeData withEvidence(int more) {
+		List<Offence> l = new ArrayList<>(record);
+		for (int k = l.size() - 1; k >= 0; k--) {
+			Offence o = l.get(k);
+			if (o.pending()) {
+				l.set(k, new Offence(o.id(), o.day(), o.kind(), o.severity(), o.witnesses() + more, o.status(), o.outcome()));
+				break;
+			}
+		}
+		return new JusticeData(List.copyOf(l), nextId, detentionLeft, savedMode, cell, convictions);
+	}
+
 	public JusticeData withConviction() {
 		return new JusticeData(record, nextId, detentionLeft, savedMode, cell, convictions + 1);
 	}

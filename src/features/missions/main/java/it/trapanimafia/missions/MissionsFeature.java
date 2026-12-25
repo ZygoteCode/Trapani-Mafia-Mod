@@ -70,6 +70,13 @@ public final class MissionsFeature implements ModInitializer {
 		PACCO = TrapaniItems.register("pacco", Item::new, new Item.Properties().stacksTo(1));
 		PIZZINO = TrapaniItems.register("pizzino", PizzinoItem::new, new Item.Properties().stacksTo(1));
 		DialogueOptions.register(new MissionOptions());
+		it.trapanimafia.phone.Agenda.register((p, from, to, out) -> {
+			for (Mission m : p.getAttachedOrElse(MISSIONS, Mission.Log.EMPTY).active()) {
+				if (m.deadlineDay() >= from) {
+					out.accept(new it.trapanimafia.phone.Agenda.Impegno(m.deadlineDay(), -1, it.trapanimafia.phone.Agenda.Tipo.SCADENZA, net.minecraft.network.chat.Component.translatable("trapani_mafia.agenda.incarico", m.title())));
+				}
+			}
+		});
 		TrapaniEvents.ROLE_CHOSEN.register(MissionsFeature::onRoleChosen);
 		TrapaniEvents.PLAYER_ARRESTED.register(MissionsFeature::onArrested);
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {

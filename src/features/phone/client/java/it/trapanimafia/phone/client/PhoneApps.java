@@ -65,6 +65,16 @@ public final class PhoneApps {
 			return null;
 		}
 
+		/** How much one can write in the field. */
+		default int searchLength() {
+			return 48;
+		}
+
+		/** Asked at every picture: whether what was written in the field has been used, and it is to be emptied. */
+		default boolean cleared() {
+			return false;
+		}
+
 		/** Something was typed in the search field. */
 		default void typed(String text) {
 		}

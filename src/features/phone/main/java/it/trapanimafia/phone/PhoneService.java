@@ -122,19 +122,14 @@ public final class PhoneService {
 		if (it.trapanimafia.core.NomiBloccati.contains(text)) {
 			return "trapani_mafia.nomi_bloccati";
 		}
-		long now = from.level().getGameTime();
-		java.util.ArrayDeque<Long> recent = SENT.computeIfAbsent(from.getUUID(), k -> new java.util.ArrayDeque<>());
-		while (!recent.isEmpty() && now - recent.peekFirst() > 1200) {
-			recent.pollFirst();
-		}
-		if (recent.size() >= 12 || (!recent.isEmpty() && now - recent.peekLast() < 30)) {
+		if (!puo(from)) {
 			return "trapani_mafia.phone.sms.slow_down";
 		}
 		ServerPlayer target = from.level().getServer().getPlayerList().getPlayer(to);
 		if (target == null) {
 			return "trapani_mafia.phone.sms.unreachable";
 		}
-		recent.addLast(now);
+		scritto(from);
 		String fromName = from.getName().getString();
 		String toName = target.getName().getString();
 		message(target, fromName, playerKey(from.getUUID()), text, "");
@@ -147,6 +142,21 @@ public final class PhoneService {
 		}
 		it.trapanimafia.TrapaniMafiaMod.LOGGER.info("[SMS] {} -> {}: {}", fromName, toName, text);
 		return null;
+	}
+
+	/** Whether somebody may write now: at most one message every second and a half, and twelve a minute. */
+	public static boolean puo(ServerPlayer from) {
+		long now = from.level().getGameTime();
+		java.util.ArrayDeque<Long> recent = SENT.computeIfAbsent(from.getUUID(), k -> new java.util.ArrayDeque<>());
+		while (!recent.isEmpty() && now - recent.peekFirst() > 1200) {
+			recent.pollFirst();
+		}
+		return recent.size() < 12 && (recent.isEmpty() || now - recent.peekLast() >= 30);
+	}
+
+	/** Somebody has written a message now. */
+	public static void scritto(ServerPlayer from) {
+		SENT.computeIfAbsent(from.getUUID(), k -> new java.util.ArrayDeque<>()).addLast(from.level().getGameTime());
 	}
 
 	public static void forget(java.util.UUID player) {

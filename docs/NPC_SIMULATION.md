@@ -92,6 +92,7 @@ Misure (autotest): media ~0,9–1,0 ms per esecuzione, massimo 4,8–6,4 ms, una
 Goal: raggiungere il luogo dell'attività (a tappe di ~24 blocchi per i tragitti lunghi), gironzolare sul posto (lungo i punti della passeggiata sul Corso), guardare i giocatori, aprire porte, fuggire se aggrediti. Con `gameplay.npcsInvulnerable` (default) i cittadini non subiscono danni ma ricordano l'aggressione (simpatia −15, fiducia −10) e reagiscono.
 
 ### Aspetto, oggetti e gesti (v0.11.0, NC-31, NC-32)
+Si mangia e si beve (gesti `MANGIA`, `BEVE`, `BRINDA`): caffè e cornetto al banco la mattina, arancina o pane cunzato a pranzo, granita e gelato nei pomeriggi caldi, calia nei giorni di festa, il cannolo della domenica.
 
 - **Aspetto** (`Aspetto`, `Vestire`, `Guardaroba`, `Abito`): un numero di 64 bit dice sesso, fascia d'età, abito, stagione, cambio e seme; server e client ne ricavano gli stessi strati (corpo, viso, rughe, barba, capelli, vestiti, accessori) con i loro colori. Il client li compone in un'immagine sola per persona (`Ritratti`, al massimo 320 alla volta). Duemila cittadini, nessuno uguale a un altro (`AspettoTest`). Ci si cambia ogni due giorni, secondo la stagione, e al lavoro si porta la divisa del mestiere.
 - **Oggetti in testa e in mano** (`Abitudini`, regole pure; `CitizenAccessories` le applica ogni due secondi vicino ai giocatori): secondo mestiere, attività, età, ora, stagione e numero del cittadino.
@@ -117,6 +118,23 @@ Durante la passeggiata un cittadino che si trova vicino al luogo della sua attiv
 - `Fauna` fa esistere solo quelli entro 104 blocchi da un giocatore (al massimo `fauna.maxFlamingos`, 90, e `fauna.maxGulls`, 26) e li muove a ogni tick. Chi si avvicina a meno di 14 blocchi li fa allontanare, a meno di 8 li fa alzare in volo; accovacciati le distanze si dimezzano, correndo o in auto crescono.
 - `Rotta` è la strada di uno stormo in aria: una curva liscia percorsa a dodici metri al secondo, più piano alla partenza e all'arrivo.
 - `UccelloEntity` non ha intelligenza propria, non si salva e non si può ferire. Il modello e le animazioni sono quelli del progetto Blockbench, scritti in Java da `tools/gen_fauna.py`.
+
+## La vita che passa (`events/vita`, v0.11.0)
+A mezzanotte `Vita` aggiorna l'anagrafe, prima di ogni altra feature che guarda il censimento. Il lavoro è in `Anagrafe`, pura: riceve il censimento, il giorno, le nozze del giorno prima, i posti di lavoro liberi, le famiglie dei giocatori, e restituisce che cosa è successo.
+
+- **Compleanni** (`residents/model/Eta`): il giorno di nascita è un giorno del ciclo, sempre lo stesso, ricavato dal numero della persona; chi nasce nel gioco ha un numero scelto perché il compleanno cada quel giorno. Un ciclo è un anno. Chi cresce diventa più alto; a 6, 11 e 14 anni cambia scuola; a 19 o a 25 cerca lavoro; a 67 va in pensione (le divise a 62, i magistrati a 70, i preti a 75).
+- **Posti di lavoro**: chi smette lascia il posto in un elenco; chi cerca prende il più vicino adatto. Nessuna bottega resta senza gente.
+- **Nozze**: gli sposi della festa del giorno prima diventano marito e moglie nel censimento e prendono casa: da chi viveva solo, o in un alloggio rimasto vuoto nello stesso palazzo, o in uno in più.
+- **Lutti e nascite**: dai cinquant'anni in su, una volta l'anno, con le probabilità vere per età; nascono tanti bambini quanti ne servono perché la città resti grande com'era. Nessuna scena: chi conosceva la persona riceve un messaggio dalla famiglia, e se le voleva bene la città la ricorda come fa con il più anziano (`Lutto`).
+- Chi ha una parte nella storia non invecchia; le famiglie dei giocatori e gli affiliati invecchiano ma non muoiono.
+
+Prova: `AnagrafeTest` fa passare 25 anni e controlla che età, famiglie e lavori restino in ordine.
+
+### I compleanni e le festicciole (`Compleanni`, `Festicciola`)
+La mattina il telefono ricorda i compleanni di oggi e di domani fra i contatti; gli auguri di persona valgono 4 punti, un regalo di più. Ogni pomeriggio otto bambini al massimo, lontani fra loro, festeggiano in strada: tavolo, torta, palloncini, regali e festone dove c'è posto (sempre con il marciapiede libero davanti), gli amici del vicinato con cappellino e palloncino, genitori e nonni. Alle 17:30 la canzone, le candeline, gli applausi; poi una fetta a testa. Il compleanno del giocatore si sceglie nell'agenda: messaggi la mattina, festa davanti a casa sua o della madre, le candeline aspettano che arrivi.
+
+### Amicizie e litigi (`Legami`)
+Chi va allo stesso bar, lavora nello stesso posto o abita vicino fa amicizia; chi abita lontano si perde. Due vicini per volta, quattordici coppie al massimo in tutta la città, smettono di parlarsi per uno di dieci motivi (il posto della macchina, i panni che sgocciolano, la scala prestata…); quando si incrociano si voltano. Passa da solo in 4-12 giorni. Oppure il giocatore ascolta l'uno e l'altro (ognuno ha la sua versione), chiede a tutti e due di fare pace (i testardi e i permalosi vogliono più confidenza) e li porta al bar alle 18:30: stretta di mano, e due persone che se ne ricorderanno.
 
 ## Relazioni e memoria
 

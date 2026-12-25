@@ -5,6 +5,13 @@
 ### Lo Stato contro le mafie (fase 13)
 - **Le sedi vere delle istituzioni**: Procura e Tribunale al Palazzo di Giustizia di via XXX Gennaio, Questura con la Squadra mobile, Comandi provinciali di Carabinieri e Guardia di Finanza, Prefettura al Palazzo del Governo, Casa circondariale «Pietro Cerulli»; chi ha un ruolo lavora alla sua sede negli orari giusti; le targhe di Tribunale, Procura, Prefettura e carcere; l'indirizzo nelle convocazioni. Chiusi con le fonti gli ultimi tre punti aperti dello studio: la sezione DIA di Trapani dipende dal Centro operativo di Palermo, la 1ª sezione della Squadra mobile è «Criminalità organizzata e catturandi», lo SCICO nasce nel 1993.
 
+### La vita che passa
+- **Il tempo passa per tutti**: ognuno compie gli anni, va a scuola, trova lavoro, va in pensione; chi si sposa mette su casa; si nasce e si muore, e la città resta viva.
+- **Feste di compleanno** dei bambini in strada, con torta, candeline e canzone: una fetta c'è anche per chi passa. E la tua festa, nel giorno che scegli.
+- **Vicini che non si parlano** per una scala mai restituita o quattro sarde mangiate dal gatto: ascolta l'uno, ascolta l'altro, e portali a fare pace al bar.
+- **Si mangia e si beve**: il caffè al banco, l'arancina a pranzo, il gelato la sera d'estate.
+- **Agenda, gruppi e foto dei pizzini** sul telefono. I pizzini, però, andavano stracciati: se ti arrestano, il giudice li legge.
+
 ### Casa, condominio e immobili (fase 21)
 - **Comprare casa sul serio**: cartelli «Vendesi» accanto ai portoni, la scheda sul telefono, la visita con chi ha le chiavi, le carte da chiedere prima di firmare, la trattativa, il preliminare con la caparra, il mutuo con la perizia della banca, il rogito davanti al notaio.
 - **Abitare**: arrivano le bollette e la tassa rifiuti, si rompono i tubi e la caldaia, si chiama l'idraulico, si rifà il bagno con la CILA o di nascosto. Chi non paga resta senza gas.

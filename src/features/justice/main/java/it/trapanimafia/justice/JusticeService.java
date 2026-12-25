@@ -173,6 +173,11 @@ public final class JusticeService {
 		return rng.nextDouble() < chance;
 	}
 
+	/** More evidence against who has been arrested: what was found on them. */
+	public static void prove(ServerPlayer p, int more) {
+		JusticeFeature.save(p, JusticeFeature.data(p).withEvidence(more));
+	}
+
 	/** Records the offence and raises the wanted level. */
 	public static void report(ServerPlayer p, String kind, int severity, int witnesses, boolean byOfficer) {
 		long day = RoutinePlanner.day(p.level().getOverworldClockTime());

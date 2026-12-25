@@ -176,8 +176,18 @@ GESTI = {
 }
 
 
+# ---- to eat, to drink (leftover of the second phase [NC-28])
+GESTI.update({
+    "mangia": ("eats what is in the hand: a bite, and one looks about while chewing", 4.4, False, {"right_arm": [(0, (52, 14, 0)), (0.5, (112, 30, 0)), (0.95, (114, 30, 0)), (1.45, (54, 14, 0)), (2.6, (50, 12, 0)), (3.7, (52, 14, 0)), (4.4, (52, 14, 0))],
+                                                                                                        "head": [(0, REST), (0.5, (-12, 0, 0)), (0.95, (-4, 0, 0)), (1.3, (2, 0, 0)), (1.6, (-3, 6, 0)), (1.9, (2, 8, 0)), (2.2, (-3, 6, 0)), (2.5, (2, -4, 0)), (3.2, (-2, -8, 0)), (4.4, REST)]}),
+    "beve": ("a sip, the head back, and the glass comes down again", 4.8, False, {"right_arm": [(0, (48, 12, 0)), (0.6, (116, 26, 0)), (1.0, (124, 26, 0)), (1.6, (126, 26, 0)), (2.1, (50, 12, 0)), (3.6, (46, 10, 0)), (4.8, (48, 12, 0))],
+                                                                                  "head": [(0, REST), (0.6, (4, 0, 0)), (1.0, (16, 0, 0)), (1.6, (18, 0, 0)), (2.1, (0, 0, 0)), (3.2, (-3, 10, 0)), (4.8, REST)]}),
+    "brinda": ("raises the glass to somebody, and drinks", 3, True, {"right_arm": [(0, REST), (0.45, (108, -14, 0)), (1.0, (112, -14, 0)), (1.5, (118, 26, 0)), (2.1, (124, 26, 0)), (2.6, (50, 12, 0)), (3, REST)],
+                                                                    "head": [(0, REST), (0.45, (6, -8, 0)), (1.0, (6, -8, 0)), (1.6, (14, 0, 0)), (2.1, (16, 0, 0)), (3, REST)]}),
+})
+
 # the habits one keeps also when walking; the others wait until one stands still
-WALKING = ("chiacchiera", "mani_dietro", "applaude", "in_spalla", "sventola", "telefono", "tromba", "clarinetto", "grancassa", "porta", "asta_destra", "asta_sinistra", "cero", "stendardo", "tamburo")
+WALKING = ("mangia", "chiacchiera", "mani_dietro", "applaude", "in_spalla", "sventola", "telefono", "tromba", "clarinetto", "grancassa", "porta", "asta_destra", "asta_sinistra", "cero", "stendardo", "tamburo")
 # the habits that leave the hands free to talk
 FREE = ("mani_dietro", "braccia_conserte", "ginocchia")
 

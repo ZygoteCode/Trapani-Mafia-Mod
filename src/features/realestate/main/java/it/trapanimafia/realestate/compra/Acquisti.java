@@ -58,6 +58,15 @@ public final class Acquisti {
 	}
 
 	public static void register() {
+		it.trapanimafia.phone.Agenda.register((p, from, to, out) -> { // the visit and the last day to sign are in the diary
+			Acquisto a = di(p);
+			if (a != null && a.visita() > 0 && !a.vista()) {
+				out.accept(new it.trapanimafia.phone.Agenda.Impegno((long) Math.floor(a.visita() / 24), a.visita() % 24, it.trapanimafia.phone.Agenda.Tipo.IMPEGNO, Component.translatable("trapani_mafia.agenda.visita", a.casa().label())));
+			}
+			if (a != null && (a.fase() == Fase.ACCORDO || a.fase() == Fase.PRELIMINARE)) {
+				out.accept(new it.trapanimafia.phone.Agenda.Impegno((long) Math.floor(a.limite() / 24), -1, it.trapanimafia.phone.Agenda.Tipo.SCADENZA, Component.translatable("trapani_mafia.agenda.rogito", a.casa().label())));
+			}
+		});
 		Vendesi.register();
 		Pagine.register("compra", new Pagine.Libro() {
 			@Override

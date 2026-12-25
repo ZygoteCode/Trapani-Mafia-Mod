@@ -1,0 +1,562 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "fetta_torta",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "1f395222-3342-46e1-ac28-4ab29dd61ec4",
+			"name": "piatto_a",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				3.4,
+				2,
+				3.148
+			],
+			"to": [
+				12.6,
+				2.5,
+				8.852
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						9.2,
+						0.5
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						20,
+						0,
+						25.704,
+						0.5
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						10,
+						0,
+						19.2,
+						0.5
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						26,
+						0,
+						31.704,
+						0.5
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						1,
+						9.2,
+						6.704
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						10,
+						1,
+						19.2,
+						6.704
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "7afb102d-51d9-4990-9815-9893d216b156",
+			"name": "piatto_b",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				5.148,
+				2.02,
+				1.4
+			],
+			"to": [
+				10.852,
+				2.48,
+				10.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						32,
+						0,
+						37.704,
+						0.46
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						44,
+						0,
+						53.2,
+						0.46
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						38,
+						0,
+						43.704,
+						0.46
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						54,
+						0,
+						63.2,
+						0.46
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						7,
+						5.704,
+						16.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						6,
+						7,
+						11.704,
+						16.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "5a41e078-faf3-4900-87ab-122b37e28c05",
+			"name": "fetta",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				6.2,
+				2.5,
+				2.8
+			],
+			"to": [
+				9.8,
+				6.1,
+				9.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						20,
+						1,
+						23.6,
+						4.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						28,
+						1,
+						34.4,
+						4.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						24,
+						1,
+						27.6,
+						4.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						35,
+						1,
+						41.4,
+						4.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						12,
+						7,
+						15.6,
+						13.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						16,
+						7,
+						19.6,
+						13.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "c1ea7bd5-cd69-469d-8210-dab2e7a6a3b6",
+			"name": "punta",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				7,
+				2.5,
+				9.2
+			],
+			"to": [
+				9,
+				6.08,
+				10.8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						42,
+						1,
+						44,
+						4.58
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						46,
+						1,
+						47.6,
+						4.58
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						44,
+						1,
+						46,
+						4.58
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						48,
+						1,
+						49.6,
+						4.58
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						17,
+						2,
+						18.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						2,
+						17,
+						4,
+						18.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "b3eb3bb6-1fed-4b18-bdc5-f9caeed8354d",
+			"name": "ciuffo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 4,
+			"type": "cube",
+			"from": [
+				7.2,
+				6.1,
+				3.4
+			],
+			"to": [
+				8.8,
+				7.3,
+				5
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						17,
+						5.6,
+						18.2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						8,
+						17,
+						9.6,
+						18.2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						6,
+						17,
+						7.6,
+						18.2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						10,
+						17,
+						11.6,
+						18.2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						12,
+						17,
+						13.6,
+						18.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						14,
+						17,
+						15.6,
+						18.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "86087e71-79eb-46f8-8a82-60c848fb4878",
+			"name": "ciliegia",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 5,
+			"type": "cube",
+			"from": [
+				7.5,
+				7.3,
+				3.7
+			],
+			"to": [
+				8.5,
+				8.3,
+				4.7
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						16,
+						17,
+						17,
+						18
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						18,
+						17,
+						19,
+						18
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						17,
+						17,
+						18,
+						18
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						19,
+						17,
+						20,
+						18
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						20,
+						17,
+						21,
+						18
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						21,
+						17,
+						22,
+						18
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"1f395222-3342-46e1-ac28-4ab29dd61ec4",
+		"7afb102d-51d9-4990-9815-9893d216b156",
+		"5a41e078-faf3-4900-87ab-122b37e28c05",
+		"c1ea7bd5-cd69-469d-8210-dab2e7a6a3b6",
+		"b3eb3bb6-1fed-4b18-bdc5-f9caeed8354d",
+		"86087e71-79eb-46f8-8a82-60c848fb4878"
+	],
+	"textures": [
+		{
+			"uuid": "ab758fa5-dee6-4727-b2ff-bad1b63efed8",
+			"name": "fetta_torta.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAE40lEQVR4nO2YOY8cRRiG366unp6e7tm1vfZelr22CEBICCSI+ANERGSOnEGKiBAJAYT8BEcIIZGQEiFtZDkAyUCwnAaWvdlz+j7R+9X0ECI2QWPqGY2qp7uu76yvxymy866ua/A7Go2Q5zmI7/vouk6uq6qS567rQmst99ny3mAwQFmW0jZNA8dx5Dmvy7ICYPq2bYsgCJBlmczJewPPg1kBMobzd10r49hfKSUt1x+PI+R5IeP4XClnNif3zP2maYrhcIgsy6U/9xLHMcIwlL5cg9+iKGS/RPMHO7ZtJy03wQV6Yfg7CIZ4/PhbuebCgIM0yzD0fdkkv1ycm3l2YwXaVRg4Cq5TwvM8lGUC6lI3HXSTIRgFyJJzuDpCFscIuMG6hmqUEb6qoLUrCnK0iwYt3CqGrks4jQMfgOoU9MADuhxunWCweIMb+9fo3qJh6ItFeU3Bq7oGZ+w1RyFpid7yfGasbKxP5fD53pfvY+84xtpShJ2jiShj5VqI3w8ucGdtEU3TYucoxjM3r+DrP07l2dkkx62VBToLftk9k3v7Jwk2VhdwcJJg9VqIompwdJbC0y4WQ6oA2P0zRocOt5cXcFmcuoy7v122FEF7d+Rvug+tu7X1A0ajQBTCvnzOtg+BftxLz92RifOiEA+hsgrOM46QxomEWRInCMOR9CuKEr4/ELfk3G3XwZsqmd7DeV2tkaWZeAWVzDWNYQDXVXDpheP1y3lAlmWykMQT4yfPZXOcnIslSSoLcyEKyljrvaH3Do6nMtj++sV7OJ3kYrXf9i8kB9C63x1OcGt5jImr8GT3XK7pFbdXFrB9NMHaUggHjnjP+vVIxtID2Gd1KRKPo8X9gStj07wW7/C0wtXx8NIeoOnSxpJUQidWZhKhMAwFz9Pi9hScCug9gFARVCAVVhQmfO6+8eBSlviv0LRkn/AIXY/0mZW/mZgoXD0VnPRhQneM40SyLxU0b2gKwOOF1qQSKATbH3/6Gf70mTn2XEqNj966B+U4aFqmnw6fbD6EYszOofBEm7Pcm53djP22bSQezbnZiqXZT85znhIyFKKorz57Z5bxV5dCzBualmcG7nMBXZn3mLwY77zPfNAXS5rZnh9RhIPnX/8QjJ7rypUxwAPME7qv0kzBMnXjaXzLEeS600QXijJI3XTwXCoJePz5u7h5I8LecYINnuVzhqJV+2RHAaUynOYDKYiqaqqT1hRKYFHkoOYRiE6Or8PTFMtXRhIG84YyR5qp/qTCc5ScAL0C+rq/qkwItC1A29P9mQj3jxOsXA1xFueSC+YNxcqsrhuJf9YAbOkRbJM0nVVjDBPmBzktqRi+5CiFu+uLUrwsLQbYPpw/D3DS+KQzL0OmwKGQtPrW1vezdwB6BBVBT3jhxVfmqtD5J5SpA3KJdVqeyqDQfWnbh0NZVcb6Txl6MpkgiiJJbGmaibB9qUtcl8djLe8JSWLe5Z8mnHsv3+lo2I83H07/DHEQhCNcnJ2LMqJoJO8GpjYAhtfW+BcJHm1uGmXdfxOTtkXE/wk6IFAK3xQF7u8czIW/aFZ+tP6jT9+WN7iN1z5Anqaz19uqMkmRJTFfaYviAr4/nhVOrz7ZngtBLRaLxWKxWCwWi8VisVgsFovFYrFYLBaLxWKxWCwWi8VisVgsFosF/yf+AtSc6OFOjYPCAAAAAElFTkSuQmCC",
+			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/item/fetta_torta.png",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

@@ -41,8 +41,21 @@ public final class Abitudini {
 		}
 	}
 
-	/** On the head, in the right hand, in the left one; what the hands keep doing, and what they do now and then. Each may be null. */
-	public record Abitudine(Accessorio head, Accessorio hand, Accessorio other, Gesto habit, Gesto act, boolean telephone) {
+	/**
+	 * On the head, in the right hand, in the left one; what the hands keep doing, and what they do now and then. Each may be null.
+	 *
+	 * @param food something to eat in the right hand, by its name among the foods, or null (leftover of the second phase [NC-28])
+	 */
+	public record Abitudine(Accessorio head, Accessorio hand, Accessorio other, Gesto habit, Gesto act, boolean telephone, String food) {
+		public Abitudine(Accessorio head, Accessorio hand, Accessorio other, Gesto habit, Gesto act, boolean telephone) {
+			this(head, hand, other, habit, act, telephone, null);
+		}
+
+		/** Eats or drinks something, and does something else now and then. */
+		private static Abitudine eats(String food, Gesto habit, Gesto act) {
+			return new Abitudine(null, null, null, habit, act, false, food);
+		}
+
 		private static Abitudine hands(Accessorio hand, Accessorio other, Gesto habit, Gesto act) {
 			return new Abitudine(null, hand, other, habit, act, false);
 		}
@@ -56,7 +69,7 @@ public final class Abitudini {
 		}
 
 		private Abitudine with(Accessorio onTheHead) {
-			return new Abitudine(onTheHead, hand, other, habit, act, telephone);
+			return new Abitudine(onTheHead, hand, other, habit, act, telephone, food);
 		}
 	}
 
@@ -272,6 +285,10 @@ public final class Abitudini {
 	private static Abitudine leisure(Momento m) {
 		boolean old = m.age() >= 60, hot = m.weather() == 'h', cold = m.weather() == 'c';
 		boolean strolling = m.doing() == Activity.PASSEGGIATA;
+		Abitudine bite = bite(m, hot);
+		if (bite != null) {
+			return bite;
+		}
 		if (m.age() < 12 || m.doing() == Activity.MARE) {
 			return m.age() < 12 && strolling && m.now(4) == 0 ? Abitudine.does(null, Gesto.SALUTA) : NOTHING;
 		}
@@ -324,6 +341,33 @@ public final class Abitudini {
 				return NOTHING;
 			}
 		}
+	}
+
+	/** At the table one eats, at the counter one drinks one's coffee, and on the Corso of a summer evening somebody always has an ice cream; null for who is doing none of that now. */
+	private static Abitudine bite(Momento m, boolean hot) {
+		boolean strolling = m.doing() == Activity.PASSEGGIATA, bar = m.doing() == Activity.BAR && m.there(), child = m.age() < 12;
+		if (m.age() < 3) {
+			return null;
+		}
+		if ((m.doing() == Activity.RESTAURANT || m.doing() == Activity.LUNCH) && m.seated()) {
+			return m.now(4) == 0 && !child ? Abitudine.keeps(BICCHIERE, Gesto.BEVE) : m.now(4) == 1 ? null : Abitudine.keeps(null, Gesto.MANGIA);
+		}
+		if (bar && m.hour() >= 6 && m.hour() < 11 && m.now(3) != 0) {
+			return m.one(3) == 0 ? Abitudine.eats("cornetto", Gesto.MANGIA, null) : child ? null : Abitudine.keeps(TAZZINA, Gesto.BEVE);
+		}
+		if (bar && m.hour() >= 12 && m.hour() < 15 && m.one(3) != 2) {
+			return m.now(3) == 0 ? null : m.one(3) == 0 ? Abitudine.eats("arancina", Gesto.MANGIA, null) : Abitudine.eats("pane_cunzato", Gesto.MANGIA, null);
+		}
+		if (bar && hot && m.hour() >= 15 && m.one(2) == 0) {
+			return m.now(3) == 0 ? null : m.one(4) < 2 ? Abitudine.keeps(CONO_GELATO, Gesto.MANGIA) : Abitudine.eats("granita_limone", Gesto.BEVE, null);
+		}
+		if (strolling && hot && m.hour() >= 16.5 && m.hour() < 24 && (child ? m.now(3) == 0 : m.now(9) == 0)) {
+			return Abitudine.keeps(CONO_GELATO, Gesto.MANGIA);
+		}
+		if (strolling && !hot && m.feast() != null && !m.feast().isEmpty() && m.hour() >= 16 && m.now(9) == 0) {
+			return Abitudine.keeps(CONO_CALIA, Gesto.MANGIA); // calia e simenza: there is no feast without
+		}
+		return strolling && m.sunday() && m.hour() >= 11 && m.hour() < 13.5 && m.now(12) == 0 ? Abitudine.eats("cannolo", Gesto.MANGIA, null) : null;
 	}
 
 	private static Abitudine fan(Momento m, boolean cold, Abitudine otherwise) {

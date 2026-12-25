@@ -264,6 +264,15 @@ public final class GestiClips {
 			.addAnimation("right_arm", turn(true, key(0f, -44f, -10f, 0f), key(0.2f, -70f, -10f, 0f), key(0.3f, -42f, -10f, 0f), key(1f, -44f, -10f, 0f)))
 			.addAnimation("left_arm", turn(true, key(0f, -44f, 10f, 0f), key(0.5f, -44f, 10f, 0f), key(0.7f, -70f, 10f, 0f), key(0.8f, -42f, 10f, 0f), key(1f, -44f, 10f, 0f)))
 			.addAnimation("head", turn(false, key(0f, 4f, 0f, 0f))).build();
+	public static final AnimationDefinition GESTO_MANGIA = AnimationDefinition.Builder.withLength(4.4f).looping()
+			.addAnimation("right_arm", turn(true, key(0f, -52f, -14f, 0f), key(0.5f, -112f, -30f, 0f), key(0.95f, -114f, -30f, 0f), key(1.45f, -54f, -14f, 0f), key(2.6f, -50f, -12f, 0f), key(3.7f, -52f, -14f, 0f), key(4.4f, -52f, -14f, 0f)))
+			.addAnimation("head", turn(true, key(0f, 0f, 0f, 0f), key(0.5f, 12f, 0f, 0f), key(0.95f, 4f, 0f, 0f), key(1.3f, -2f, 0f, 0f), key(1.6f, 3f, -6f, 0f), key(1.9f, -2f, -8f, 0f), key(2.2f, 3f, -6f, 0f), key(2.5f, -2f, 4f, 0f), key(3.2f, 2f, 8f, 0f), key(4.4f, 0f, 0f, 0f))).build();
+	public static final AnimationDefinition GESTO_BEVE = AnimationDefinition.Builder.withLength(4.8f).looping()
+			.addAnimation("right_arm", turn(true, key(0f, -48f, -12f, 0f), key(0.6f, -116f, -26f, 0f), key(1f, -124f, -26f, 0f), key(1.6f, -126f, -26f, 0f), key(2.1f, -50f, -12f, 0f), key(3.6f, -46f, -10f, 0f), key(4.8f, -48f, -12f, 0f)))
+			.addAnimation("head", turn(true, key(0f, 0f, 0f, 0f), key(0.6f, -4f, 0f, 0f), key(1f, -16f, 0f, 0f), key(1.6f, -18f, 0f, 0f), key(2.1f, 0f, 0f, 0f), key(3.2f, 3f, -10f, 0f), key(4.8f, 0f, 0f, 0f))).build();
+	public static final AnimationDefinition GESTO_BRINDA = AnimationDefinition.Builder.withLength(3f)
+			.addAnimation("right_arm", turn(true, key(0f, 0f, 0f, 0f), key(0.45f, -108f, 14f, 0f), key(1f, -112f, 14f, 0f), key(1.5f, -118f, -26f, 0f), key(2.1f, -124f, -26f, 0f), key(2.6f, -50f, -12f, 0f), key(3f, 0f, 0f, 0f)))
+			.addAnimation("head", turn(true, key(0f, 0f, 0f, 0f), key(0.45f, -6f, 8f, 0f), key(1f, -6f, 8f, 0f), key(1.6f, -14f, 0f, 0f), key(2.1f, -16f, 0f, 0f), key(3f, 0f, 0f, 0f))).build();
 
 	/** The clip of a gesture. */
 	public static AnimationDefinition of(Gesto gesture) {
@@ -326,6 +335,9 @@ public final class GestiClips {
 			case CERO -> GESTO_CERO;
 			case STENDARDO -> GESTO_STENDARDO;
 			case TAMBURO -> GESTO_TAMBURO;
+			case MANGIA -> GESTO_MANGIA;
+			case BEVE -> GESTO_BEVE;
+			case BRINDA -> GESTO_BRINDA;
 		};
 	}
 }

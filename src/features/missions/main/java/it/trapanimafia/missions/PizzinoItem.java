@@ -28,6 +28,18 @@ public final class PizzinoItem extends Item {
 
 	private static final java.util.List<Opened> OPENED = new java.util.concurrent.CopyOnWriteArrayList<>();
 
+	/** Somebody has read a note: (player, the words, the Italian under them). */
+	@FunctionalInterface
+	public interface Letto {
+		void onRead(ServerPlayer player, String text, String subtitle);
+	}
+
+	private static final java.util.List<Letto> LETTI = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+	public static void onRead(Letto listener) {
+		LETTI.add(listener);
+	}
+
 	public PizzinoItem(Properties properties) {
 		super(properties);
 	}
@@ -87,6 +99,7 @@ public final class PizzinoItem extends Item {
 			} else {
 				sp.sendSystemMessage(Component.literal("✉ «" + text + "»").withStyle(ChatFormatting.GOLD));
 				String sub = tag.getStringOr("subtitle", "");
+				LETTI.forEach(l -> l.onRead(sp, text, sub));
 				if (!sub.isEmpty() && !sub.equals(text)) {
 					sp.sendSystemMessage(Component.literal("   " + sub).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
 				}

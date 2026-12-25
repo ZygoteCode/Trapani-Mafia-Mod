@@ -88,13 +88,18 @@ public final class CitizenAccessories {
 		if (given != null) {
 			return new ItemStack[] {given[0] != null ? stack(given[0]) : stack(habits.head()), given[1] != null ? stack(given[1]) : stack(habits.hand()), ItemStack.EMPTY};
 		}
-		ItemStack hand = habits.telephone() ? new ItemStack(PhoneFeature.TELEFONO) : stack(habits.hand());
+		ItemStack hand = habits.telephone() ? new ItemStack(PhoneFeature.TELEFONO) : habits.food() != null ? cibo(habits.food()) : stack(habits.hand());
 		// a traveller between the train and the hotel has the suitcase
 		if (Visitors.carrying(e.residentId(), CityCalendar.hour(e.level().getOverworldClockTime())) || e.residentId() != null && e.resident() != null && valigia.test(e.residentId(), e.level().getOverworldClockTime())) {
 			int which = Math.floorMod(e.resident().identity().index(), 4);
 			hand = which == 3 ? stack(Accessorio.TROLLEY) : new ItemStack(it.trapanimafia.arredi.ArrediInterni.all().get("valigia_" + new String[] {"rosso", "azzurro", "grigio"}[which]));
 		}
 		return new ItemStack[] {stack(habits.head()), hand, stack(habits.other())};
+	}
+
+	/** Something to eat, by its name. */
+	public static ItemStack cibo(String food) {
+		return new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(it.trapanimafia.core.TrapaniIds.id(food)));
 	}
 
 	private static ItemStack stack(Accessorio thing) {

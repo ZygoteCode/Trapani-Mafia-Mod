@@ -1,7 +1,9 @@
 package it.trapanimafia.dialogue;
 
+import it.trapanimafia.core.ModLang;
 import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.residents.ResidentsFeature;
+import it.trapanimafia.residents.entity.CittadinoEntity;
 import it.trapanimafia.residents.model.Resident;
 
 import java.util.Map;
@@ -20,6 +22,24 @@ public record Spoken(String main, String it, String en, String certainty) {
 			case "en" -> en;
 			default -> scn;
 		}, it, en, certainty);
+	}
+
+	/** The words of a key of the lang files in the three languages; an argument that is a key itself is said in each of them. */
+	public static Spoken key(String key, Object... args) {
+		return of(in("scn_it", key, args), in("it_it", key, args), in("en_us", key, args), "comune");
+	}
+
+	private static String in(String code, String key, Object... args) {
+		Object[] said = new Object[args.length];
+		for (int k = 0; k < args.length; k++) {
+			said[k] = args[k] instanceof String s && s.startsWith("trapani_mafia.") ? ModLang.text(code, s) : args[k];
+		}
+		return ModLang.text(code, key, said);
+	}
+
+	/** Said aloud, with the bubble over the head. */
+	public void aloud(CittadinoEntity npc, int ticks) {
+		npc.say(main, it, en, ticks);
 	}
 
 	public static Spoken of(DialogueLine line, Map<String, String> vars) {

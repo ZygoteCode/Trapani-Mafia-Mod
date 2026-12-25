@@ -1,0 +1,992 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/compleanno/regali_festa.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/compleanno",
+    "particle": "trapani_mafia:block/arredi/compleanno"
+  },
+  "elements": [
+    {
+      "name": "grande",
+      "from": [
+        1.4,
+        0,
+        4.4
+      ],
+      "to": [
+        10.4,
+        6.4,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            6,
+            8,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6,
+            6,
+            8,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            6,
+            6,
+            8,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6,
+            6,
+            8,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6,
+            6,
+            8,
+            8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            6,
+            6,
+            8,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "grande_nastro_a",
+      "from": [
+        5.3,
+        -0.02,
+        4.32
+      ],
+      "to": [
+        6.5,
+        6.48,
+        13.08
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "grande_nastro_b",
+      "from": [
+        1.32,
+        -0.02,
+        8.1
+      ],
+      "to": [
+        10.48,
+        6.5,
+        9.3
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "grande_fiocco_0",
+      "from": [
+        3.7,
+        6.5,
+        8.2
+      ],
+      "to": [
+        5.5,
+        7.7,
+        9.2
+      ],
+      "rotation": {
+        "angle": 22,
+        "axis": "z",
+        "origin": [
+          5.9,
+          6.4,
+          8.7
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "grande_fiocco_1",
+      "from": [
+        5.9,
+        6.5,
+        8.2
+      ],
+      "to": [
+        7.7,
+        7.7,
+        9.2
+      ],
+      "rotation": {
+        "angle": -22,
+        "axis": "z",
+        "origin": [
+          5.9,
+          6.4,
+          8.7
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "medio",
+      "from": [
+        9.8,
+        0,
+        1.6
+      ],
+      "to": [
+        15,
+        4.4,
+        6.6
+      ],
+      "rotation": {
+        "angle": 16,
+        "axis": "y",
+        "origin": [
+          12.4,
+          0,
+          4.1
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            6,
+            10,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            6,
+            10,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            6,
+            10,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            6,
+            10,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            6,
+            10,
+            8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            6,
+            10,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "medio_nastro_a",
+      "from": [
+        11.8,
+        -0.02,
+        1.52
+      ],
+      "to": [
+        13,
+        4.48,
+        6.68
+      ],
+      "rotation": {
+        "angle": 16,
+        "axis": "y",
+        "origin": [
+          12.4,
+          0,
+          4.1
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "medio_nastro_b",
+      "from": [
+        9.72,
+        -0.02,
+        3.5
+      ],
+      "to": [
+        15.08,
+        4.5,
+        4.7
+      ],
+      "rotation": {
+        "angle": 16,
+        "axis": "y",
+        "origin": [
+          12.4,
+          0,
+          4.1
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "medio_fiocco_0",
+      "from": [
+        10.2,
+        4.5,
+        3.6
+      ],
+      "to": [
+        12,
+        5.7,
+        4.6
+      ],
+      "rotation": {
+        "angle": 22,
+        "axis": "z",
+        "origin": [
+          12.4,
+          4.4,
+          4.1
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "medio_fiocco_1",
+      "from": [
+        12.4,
+        4.5,
+        3.6
+      ],
+      "to": [
+        14.2,
+        5.7,
+        4.6
+      ],
+      "rotation": {
+        "angle": -22,
+        "axis": "z",
+        "origin": [
+          12.4,
+          4.4,
+          4.1
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "piccolo",
+      "from": [
+        3,
+        6.4,
+        6
+      ],
+      "to": [
+        8.2,
+        9.6,
+        11
+      ],
+      "rotation": {
+        "angle": -22,
+        "axis": "y",
+        "origin": [
+          5.6,
+          6.4,
+          8.5
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            0,
+            8,
+            2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6,
+            0,
+            8,
+            2
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            6,
+            0,
+            8,
+            2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6,
+            0,
+            8,
+            2
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6,
+            0,
+            8,
+            2
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            6,
+            0,
+            8,
+            2
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "piccolo_nastro_a",
+      "from": [
+        5,
+        6.38,
+        5.92
+      ],
+      "to": [
+        6.2,
+        9.68,
+        11.08
+      ],
+      "rotation": {
+        "angle": -22,
+        "axis": "y",
+        "origin": [
+          5.6,
+          6.4,
+          8.5
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "piccolo_nastro_b",
+      "from": [
+        2.92,
+        6.38,
+        7.9
+      ],
+      "to": [
+        8.28,
+        9.7,
+        9.1
+      ],
+      "rotation": {
+        "angle": -22,
+        "axis": "y",
+        "origin": [
+          5.6,
+          6.4,
+          8.5
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "piccolo_fiocco_0",
+      "from": [
+        3.4,
+        9.7,
+        8
+      ],
+      "to": [
+        5.2,
+        10.9,
+        9
+      ],
+      "rotation": {
+        "angle": 22,
+        "axis": "z",
+        "origin": [
+          5.6,
+          9.6,
+          8.5
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "piccolo_fiocco_1",
+      "from": [
+        5.6,
+        9.7,
+        8
+      ],
+      "to": [
+        7.4,
+        10.9,
+        9
+      ],
+      "rotation": {
+        "angle": -22,
+        "axis": "z",
+        "origin": [
+          5.6,
+          9.6,
+          8.5
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            10,
+            6,
+            12,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

@@ -95,9 +95,9 @@ public final class Regali implements DialogueOptions.Provider {
 		for (long d = day - 7; d < day; d++) {
 			lately += rel.memories.contains("regalo:" + d) ? 1 : 0;
 		}
-		boolean feast = CityCalendar.weekday(day) == 6 || CityCalendar.holiday(day) || !CityCalendar.festa(day).isEmpty();
+		boolean feast = CityCalendar.weekday(day) == 6 || CityCalendar.holiday(day) || !CityCalendar.festa(day).isEmpty(), birthday = it.trapanimafia.residents.model.Eta.compie(r.id(), day);
 		rel.remember("regalo:" + day);
-		rel.changeAffinity(vale(DONI.get(gift), who, gift, feast, lately));
+		rel.changeAffinity(vale(DONI.get(gift), who, gift, feast || birthday, lately) + (birthday ? 4 : 0)); // on a birthday it is the thought that counts, and the present too
 		ResidentsFeature.markDirty();
 		boolean loved = adora(who, gift);
 		npc.gesture(loved ? Gesto.STRETTA_DI_MANO : Gesto.SALUTA);

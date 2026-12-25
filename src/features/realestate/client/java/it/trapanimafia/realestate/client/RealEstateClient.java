@@ -36,6 +36,7 @@ public final class RealEstateClient implements ClientModInitializer {
 				context.client().gui.setScreen(new FoglioScreen(payload.pagina()));
 			}
 		});
+		PaginaApp.register();
 		PhoneApps.register(new HomesApp());
 		registerAutotest();
 	}

@@ -52,6 +52,7 @@ public final class Programme {
 
 	private static java.util.function.Supplier<Census> source = ResidentsFeature::census;
 	private static Census of;
+	/** How the census was when the day was worked out ({@link Census#changes}). */
 	private static int size = -1;
 
 	/** The people of the town, or null before there are any. */
@@ -106,9 +107,9 @@ public final class Programme {
 		if (census == null) {
 			return false;
 		}
-		if (census != of || census.size() != size) {
+		if (census != of || census.changes() != size) {
 			of = census;
-			size = census.size();
+			size = census.changes();
 			evening = Long.MIN_VALUE;
 			SELLERS.clear();
 			MANNED.clear();

@@ -157,7 +157,7 @@ public final class Resident {
 			Codec.BOOL.optionalFieldOf("alive", true).forGetter(r -> r.alive)
 	).apply(i, Resident::new));
 
-	private final Identity identity;
+	private Identity identity;
 	private Home home;
 	private Work work;
 	private Habits habits;
@@ -236,6 +236,14 @@ public final class Resident {
 
 	public UUID id() {
 		return identity.id();
+	}
+
+	/** The same person, a year older ({@link Eta}). */
+	public void setIdentity(Identity identity) {
+		if (!identity.id().equals(this.identity.id())) {
+			throw new IllegalArgumentException("somebody else: " + identity.id());
+		}
+		this.identity = identity;
 	}
 
 	public Home home() {

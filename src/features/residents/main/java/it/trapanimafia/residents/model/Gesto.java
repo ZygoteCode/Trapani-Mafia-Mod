@@ -120,7 +120,13 @@ public enum Gesto {
 	/** Carries the pole of a banner upright, with both hands. */
 	STENDARDO(60, Come.WALKING),
 	/** Beats the drum at the waist, a stroke with each hand. */
-	TAMBURO(20, Come.WALKING);
+	TAMBURO(20, Come.WALKING),
+	/** Eats what is in the hand: a bite, and one looks about while chewing. */
+	MANGIA(88, Come.WALKING),
+	/** A sip, the head back, and the glass comes down again. */
+	BEVE(96, Come.STILL),
+	/** Raises the glass to somebody, and drinks. */
+	BRINDA(60, Come.ONCE);
 
 	/** How a gesture is done. */
 	private enum Come {

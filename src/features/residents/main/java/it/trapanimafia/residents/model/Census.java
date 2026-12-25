@@ -33,6 +33,8 @@ public final class Census {
 	private final List<Resident> residents;
 	private final Map<UUID, Resident> byId = new HashMap<>();
 	private final Map<String, UUID> roles;
+	/** Goes up when somebody comes, goes or changes trade: what has been worked out from the census is worked out again. */
+	private int changes;
 
 	public Census(int version, long seed, String cityDataStamp, List<Resident> residents) {
 		this(version, seed, cityDataStamp, residents, Map.of());
@@ -54,7 +56,17 @@ public final class Census {
 		if (!byId.containsKey(r.id())) {
 			residents.add(r);
 			byId.put(r.id(), r);
+			changes++;
 		}
+	}
+
+	/** Somebody has gone, or does something else for a living. */
+	public synchronized void changed() {
+		changes++;
+	}
+
+	public int changes() {
+		return changes;
 	}
 
 	public int version() {

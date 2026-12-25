@@ -751,6 +751,12 @@ PIECES = {
     "friggitrice_panelle": dict(names=("Friggitrice delle panelle", "Panelle Fryer", "Friggitrici dî panelli"), sound="metal", hard=2.5, shape=[1, 0, 2, 15, 12, 14]),
     "pentolone_panelle": dict(names=("Pentolone dell’impasto di ceci", "Pot of Chickpea Batter", "Pignatuni di l’mpastu di ciciri"), sound="metal", hard=2, shape=[2, 0, 2, 14, 13, 14]),
     "tavola_panelle": dict(names=("Tavola di marmo delle panelle", "Marble Table of Panelle", "Tàvula di màrmuru dî panelli"), sound="stone", hard=2.5, shape=[0, 0, 0, 16, 14, 16]),
+    # a birthday party in the street (leftover of the second phase [NC-28])
+    "torta_compleanno": dict(names=("Torta di compleanno", "Birthday Cake", "Torta di cumpliannu"), sound="wool", hard=0.3, soft=True, light=8, shape=[2, 0, 2, 14, 11, 14]),
+    "tavolo_festa": dict(names=("Tavolo della festa", "Party Table", "Tàvula dâ festa"), parts=LONG, sound="wood", hard=0.6),
+    "palloncini_festa": dict(names=("Palloncini", "Balloons", "Palluncina"), parts=TALL, sound="wool", hard=0.2, soft=True),
+    "regali_festa": dict(names=("Regali di compleanno", "Birthday Presents", "Rigala di cumpliannu"), sound="wool", hard=0.3, soft=True),
+    "festone_compleanno": dict(names=("Festone di bandierine", "Bunting", "Filera di bannerini"), parts=BIG, sound="wool", hard=0.3, soft=True),
     "pila_scatoloni": dict(names=("Pila di scatoloni del trasloco", "Stack of Moving Boxes", "Pila di scatuluna dô traslocu"), sound="wool", hard=0.4, shape=[1, 0, 1, 15, 15, 15]),
     "scatolone_aperto": dict(names=("Scatolone aperto con i libri", "Open Box of Books", "Scatuluni rapertu chî libbra"), sound="wool", hard=0.4, shape=[2, 0, 2, 14, 9, 14]),
 }

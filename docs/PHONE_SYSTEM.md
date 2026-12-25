@@ -25,6 +25,13 @@
 
 Le altre feature aggiungono app con `PhoneApps.register` e marcatori con `PhoneApps.registerMarkers` (lato client).
 
+### Le app fatte di pagine (`Pagine.app`, `PaginaApp`)
+Un'app può essere scritta tutta dal server: un libro di `Pagine` registrato con `app(nome, libro)` e, nel client, una `PaginaApp` con nome, colore e sigla. Il client manda `Tocca` quando l'app si apre o si preme un tasto; il server risponde con `Schermo` (la pagina) e `Numero` (il numeretto sull'icona). Un'azione che finisce con `*` porta con sé quello che è scritto nel campo in alto; una pagina con la barra nel nome (`agenda/compleanno`) sta dentro un'altra e la freccia torna indietro.
+
+- **Agenda** (`phone/Agenda`, `events/vita/PaginaAgenda`): le feature che conoscono un giorno e un'ora si registrano come `Fonte` (missioni, processo, acquisto della casa, feste, contatti) o scrivono una nota con `Agenda.segna` (gli inviti a nozze). Il giocatore scrive promemoria («18:30 dal barbiere») per oggi, domani o fra una settimana. Avviso la mattina e un'ora prima.
+- **Gruppi** (`events/vita/Gruppi`, `Copione`): la famiglia scrive una piccola conversazione al giorno, il condominio una ogni due (per chi ha casa in città), 22 in tutto, sempre in tre lingue; si risponde scegliendo fra due frasi e qualcuno replica. I gruppi fra giocatori tengono le ultime 30 righe, 12 persone, 8 gruppi a testa, con gli stessi limiti dei messaggi.
+- **Pizzini** (`events/vita/Cassetto`): ogni pizzino letto resta come foto. Chi viene arrestato con le foto nel telefono porta fino a tre prove in più al processo.
+
 ## Messaggi tra giocatori
 
 - Il pulsante «Scrivi a un giocatore» apre una schermata con i **giocatori collegati** (nome e numero) e un campo di testo di 240 caratteri; toccando un messaggio di un giocatore si risponde nella stessa conversazione.

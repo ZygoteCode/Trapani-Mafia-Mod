@@ -44,6 +44,70 @@ public final class Pagine {
 		}
 	}
 
+	/** Client -> server: an app of the phone made of pages has been opened (no action), or one of its buttons touched; the words written in its field may be at the end of the action. */
+	public record Tocca(String libro, String azione) implements net.minecraft.network.protocol.common.custom.CustomPacketPayload {
+		public static final Type<Tocca> TYPE = new Type<>(it.trapanimafia.core.TrapaniIds.id("app_tocca"));
+		public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, Tocca> CODEC = net.minecraft.network.codec.StreamCodec.composite(
+				net.minecraft.network.codec.ByteBufCodecs.stringUtf8(32), Tocca::libro, net.minecraft.network.codec.ByteBufCodecs.stringUtf8(400), Tocca::azione, Tocca::new);
+
+		@Override
+		public Type<Tocca> type() {
+			return TYPE;
+		}
+	}
+
+	/** Server -> client: what an app of the phone shows now. */
+	public record Schermo(String libro, Pagina pagina) implements net.minecraft.network.protocol.common.custom.CustomPacketPayload {
+		public static final Type<Schermo> TYPE = new Type<>(it.trapanimafia.core.TrapaniIds.id("app_schermo"));
+		public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, Schermo> CODEC = net.minecraft.network.codec.StreamCodec.composite(
+				net.minecraft.network.codec.ByteBufCodecs.stringUtf8(32), Schermo::libro, Pagina.CODEC, Schermo::pagina, Schermo::new);
+
+		@Override
+		public Type<Schermo> type() {
+			return TYPE;
+		}
+	}
+
+	/** Server -> client: the number on the square of an app of the phone. */
+	public record Numero(String libro, int quanti) implements net.minecraft.network.protocol.common.custom.CustomPacketPayload {
+		public static final Type<Numero> TYPE = new Type<>(it.trapanimafia.core.TrapaniIds.id("app_numero"));
+		public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, Numero> CODEC = net.minecraft.network.codec.StreamCodec.composite(
+				net.minecraft.network.codec.ByteBufCodecs.stringUtf8(32), Numero::libro, net.minecraft.network.codec.ByteBufCodecs.VAR_INT, Numero::quanti, Numero::new);
+
+		@Override
+		public Type<Numero> type() {
+			return TYPE;
+		}
+	}
+
+	private static final java.util.Set<String> APP = new java.util.HashSet<>();
+
+	/** A book that is an app of the phone: its first page is that about nothing. */
+	public static void app(String kind, Libro book) {
+		register(kind, book);
+		APP.add(kind);
+	}
+
+	/** The app is open and something has changed: it shows it. */
+	public static void rinfresca(ServerPlayer p, String kind) {
+		String open = APERTE.get(p.getUUID());
+		if (open != null && kind(open).equals(kind) && APP.contains(kind)) {
+			net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(p, new Schermo(kind, di(p)));
+		}
+	}
+
+	private static void tocca(ServerPlayer p, Tocca q) {
+		if (!APP.contains(q.libro())) {
+			return;
+		}
+		if (q.azione().isEmpty()) {
+			apri(p, q.libro() + ":");
+		} else {
+			tasto(p, q.azione());
+		}
+		rinfresca(p, q.libro());
+	}
+
 	/** Shows a page on a sheet: from a board, from a counter. */
 	public static void mostra(ServerPlayer p, String name) {
 		apri(p, name);
@@ -56,6 +120,10 @@ public final class Pagine {
 	static void register() {
 		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay().register(Foglio.TYPE, Foglio.CODEC);
 		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.serverboundPlay().register(Preme.TYPE, Preme.CODEC);
+		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.serverboundPlay().register(Tocca.TYPE, Tocca.CODEC);
+		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay().register(Schermo.TYPE, Schermo.CODEC);
+		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay().register(Numero.TYPE, Numero.CODEC);
+		net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(Tocca.TYPE, (q, context) -> tocca(context.player(), q));
 		net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(Preme.TYPE, (q, context) -> {
 			tasto(context.player(), q.azione());
 			if (APERTE.containsKey(context.player().getUUID())) { // else the button has led to a screen of its own

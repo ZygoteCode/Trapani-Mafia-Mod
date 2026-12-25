@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.function.Consumer;
 
 /** Draws a page the server has written ({@link Pagina}) and knows where its buttons are. */
-final class PaginaVista {
+public final class PaginaVista {
 	private record Tasto(int x0, int y0, int x1, int y1, String action) {
 	}
 
@@ -21,7 +21,7 @@ final class PaginaVista {
 	private final List<Tasto> tasti = new ArrayList<>();
 
 	/** @return the next y; the places of the buttons are counted from the origin, as the clicks are */
-	int disegna(GuiGraphicsExtractor g, Font font, Pagina page, int x, int y, int w, int left, int origin) {
+	public int disegna(GuiGraphicsExtractor g, Font font, Pagina page, int x, int y, int w, int left, int origin) {
 		tasti.clear();
 		for (Voce v : page.voci()) {
 			switch (v.tipo()) {
@@ -68,7 +68,7 @@ final class PaginaVista {
 		return next + 2;
 	}
 
-	boolean clicca(double x, double y, Consumer<String> ask) {
+	public boolean clicca(double x, double y, Consumer<String> ask) {
 		for (Tasto t : List.copyOf(tasti)) {
 			if (x >= t.x0 && x < t.x1 && y >= t.y0 && y < t.y1) {
 				ask.accept(t.action);

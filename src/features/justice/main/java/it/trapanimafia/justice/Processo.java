@@ -124,6 +124,7 @@ final class Processo {
 	}
 
 	static void register() {
+		it.trapanimafia.phone.Agenda.register(Processo::agenda);
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			if (server.getTickCount() % 100 == 59) {
 				tick(server);
@@ -151,6 +152,18 @@ final class Processo {
 		save(p, d);
 		JusticeService.setHeat(p, 0);
 		tell(p, "convalida", when(day, Fase.RIESAME) - day);
+	}
+
+	/** For the diary of the phone: the next step of the trial, at nine at the Palace of Justice when one has to be there. */
+	static void agenda(ServerPlayer p, long from, long to, java.util.function.Consumer<it.trapanimafia.phone.Agenda.Impegno> out) {
+		Data d = data(p);
+		if (d == null) {
+			return;
+		}
+		Fase f = d.fase();
+		boolean there = f == Fase.GUP || f == Fase.DIBATTIMENTO_1 || f == Fase.DIBATTIMENTO_2 || f == Fase.SENTENZA;
+		out.accept(new it.trapanimafia.phone.Agenda.Impegno(when(d.start(), f), there ? HEARING_FROM : -1, there ? it.trapanimafia.phone.Agenda.Tipo.IMPEGNO : it.trapanimafia.phone.Agenda.Tipo.SCADENZA,
+				Component.translatable("trapani_mafia.agenda.udienza", Component.translatable("trapani_mafia.processo.fase." + f.name().toLowerCase(java.util.Locale.ROOT)))));
 	}
 
 	private static void tell(ServerPlayer p, String what, Object... args) {

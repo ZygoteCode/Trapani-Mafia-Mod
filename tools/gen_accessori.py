@@ -1313,6 +1313,92 @@ def sciarpa_granata():
     return t
 
 
+# ---------------------------------------------------------------- what one eats walking, and what one takes to a party (leftover of the second phase [NC-28])
+
+
+def ring(t, name, x, y, z, r, h, paint):
+    """Something round: two boxes crossed."""
+    small = r * 0.62
+    t.box(name + "_a", (x - r, y, z - small), (2 * r, h, 2 * small), paint)
+    t.box(name + "_b", (x - small, y + 0.02, z - r), (2 * small, h - 0.04, 2 * r), paint)
+
+
+@thing
+def cono_gelato():
+    """A cone with two flavours, pistachio and lemon, and the little plastic spoon."""
+    t = Thing("cono_gelato", 2431, 64)
+    wafer = lambda side, i, j, w, h: shade(hexc("#D9A55A"), 0.78 if (i + j) % 3 == 0 else 1.04)  # noqa: E731
+    for k, (y, r) in enumerate(((-0.6, 0.5), (0.8, 0.9), (2.2, 1.4), (3.6, 1.9))):
+        t.box("cialda_%d" % k, (8 - r, y, 7 - r), (2 * r, 1.5, 2 * r), wafer)
+    cream = lambda c: lambda side, i, j, w, h: shade(hexc(c), {"up": 1.08, "down": 0.86}.get(side, 0.94 + 0.1 * ((i * 5 + j * 3) % 4 == 0)))  # noqa: E731
+    ring(t, "pistacchio_1", 8, 5, 7, 2.4, 1.5, cream("#A9C46A"))
+    ring(t, "pistacchio_2", 7.6, 6.5, 6.8, 1.9, 1.1, cream("#A9C46A"))
+    ring(t, "limone_1", 8.7, 6.7, 7.4, 1.8, 1.6, cream("#F6EDA6"))
+    ring(t, "limone_2", 8.8, 8.3, 7.4, 1.1, 0.8, cream("#F6EDA6"))
+    t.box("cucchiaino", (6.2, 7.2, 8), (0.5, 3.4, 0.9), plain("#E077A8"), turn=(0, 0, 14, (6.4, 7.2, 8.4)))
+    return t
+
+
+@thing
+def fetta_torta():
+    """A slice of cake on a paper plate."""
+    t = Thing("fetta_torta", 2433, 64)
+    plate = lambda side, i, j, w, h: shade(hexc("#F6F4EE"), {"down": 0.84}.get(side, 1.0))  # noqa: E731
+    ring(t, "piatto", 8, 2, 6, 4.6, 0.5, plate)
+    sponge = lambda side, i, j, w, h: hexc("#5A3320") if side == "up" else hexc("#FBF1E4") if j in (0, 2) else shade(hexc("#D9A860"), 0.92 + 0.12 * ((i + j) % 2))  # noqa: E731
+    t.box("fetta", (6.2, 2.5, 2.8), (3.6, 3.6, 6.4), sponge)
+    t.box("punta", (7, 2.5, 9.2), (2, 3.58, 1.6), sponge)
+    t.box("ciuffo", (7.2, 6.1, 3.4), (1.6, 1.2, 1.6), plain("#FBF1E4"))
+    t.box("ciliegia", (7.5, 7.3, 3.7), (1, 1, 1), plain("#C2201C"))
+    return t
+
+
+def balloon(name, seed, colour):
+    """A balloon on its string: it stands over the hand."""
+    t = Thing(name, seed, 64)
+    c = hexc(colour)
+
+    def rubber(side, i, j, w, h):
+        light = side in ("front", "left", "back", "right") and 1 <= i <= 2 and 1 <= j <= 2 and h > 4
+        return shade(c, 1.5 if light else {"up": 1.18, "down": 0.72}.get(side, 1.08 - 0.05 * j))
+    t.box("filo", (7.9, 2, 6.9), (0.2, 15.4, 0.2), plain("#E9E4D6"))
+    t.box("nodo", (7.5, 17.2, 6.5), (1, 0.8, 1), rubber)
+    ring(t, "sotto", 8, 18, 7, 2.2, 1.4, rubber)
+    ring(t, "mezzo", 8, 19.4, 7, 3.6, 5.4, rubber)
+    ring(t, "sopra", 8, 24.8, 7, 2.5, 1.4, rubber)
+    ring(t, "cima", 8, 26.2, 7, 1.2, 0.6, rubber)
+    return t
+
+
+@thing
+def palloncino_rosso():
+    return balloon("palloncino_rosso", 2434, "#D8342C")
+
+
+@thing
+def palloncino_giallo():
+    return balloon("palloncino_giallo", 2435, "#F2B92E")
+
+
+@thing
+def palloncino_azzurro():
+    return balloon("palloncino_azzurro", 2436, "#2F86C8")
+
+
+@thing
+def cappellino_festa():
+    """The paper cone of the birthdays, striped, with its pompon."""
+    t = hat("cappellino_festa", 2437)
+    colours = [hexc(x) for x in ("#D8342C", "#F2B92E", "#2F86C8", "#F7F1E2")]
+    paper = lambda side, i, j, w, h: shade(colours[(i + j + (2 if side in ("left", "right") else 0)) % 8 // 2], {"up": 1.0, "down": 0.8}.get(side, 1.0))  # noqa: E731
+    for k, (y, r) in enumerate(((7.7, 2.7), (9.3, 2.1), (10.9, 1.5), (12.5, 0.9))):
+        t.box("cono_%d" % k, (-r, y, -r), (2 * r, 1.7, 2 * r), paper, swell=0.01)
+    t.box("pompon", (-0.9, 14, -0.9), (1.8, 1.6, 1.8), lambda side, i, j, w, h: hexc("#F7F1E2") if (i + j) % 2 else hexc("#E077A8"))
+    for n, x in enumerate((-4.3, 4.1)):
+        t.box("elastico_%d" % n, (x, 0.2, -0.3), (0.2, 7.6, 0.4), plain("#F7F1E2"))
+    return t
+
+
 UPRIGHT = ((0, 0, 0), (0, 3, 1), 0.55)  # stands on from the hand, as a flat thing does
 
 
@@ -1323,7 +1409,7 @@ def hanging(high, size, forward=0.0):
 
 ON_HEAD = display(gui={"rotation": [24, 214, 0], "translation": [0, -2.5, 0], "scale": [0.85, 0.85, 0.85]}, head={"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]})
 WORN = ("cappello_paglia", "velo_sposa", "berretto_vigile", "berretto_carabiniere", "berretto_polizia", "berretto_finanza", "berretto_marina", "berretto_banda", "cappello_capitano", "elmetto_cantiere", "elmo_pompiere", "elmo_maschera", "berretto_vvf", "coperta_spalle", "berretto_lana", "cappello_viaggio", "cappellino_rosso",
-        "cappellino_blu", "cuffie_antirumore", "cuffie_musica", "maschera", "sciarpa_granata")
+        "cappellino_blu", "cuffie_antirumore", "cuffie_musica", "maschera", "sciarpa_granata", "cappellino_festa")
 LYING = (90, 0, 0)  # what one carries flat: its top looks up while the arm hangs
 DISPLAY = {
     **{name: ON_HEAD for name in WORN},
@@ -1345,6 +1431,9 @@ DISPLAY = {
     "bouquet": display(((24, 0, 0), (-3.4, 3.2, 1.6), 0.72)), "cestino_petali": display(hanging(9.4, 0.66)),
     "cannistru": display(hanging(11.2, 0.62)), "crisantemi": display(((24, 0, 0), (0, 3, 1), 0.7)), "ramo_alloro": display(((14, 0, 0), (0, 3, 1), 0.72)),
     "ciaramedda": display(((60, 0, 0), (-3.6, 4.4, 2.4), 0.78)),
+    # at the mouth when the arm goes up (Gesto.MANGIA)
+    "cono_gelato": display(((-18, 0, 0), (0, 3, 1), 0.62)), "fetta_torta": display(((24, 0, 0), (0, 3, 2), 0.6)),
+    **{"palloncino_" + c: display(hanging(2, 0.72)) for c in ("rosso", "giallo", "azzurro")},
 }
 
 if __name__ == "__main__":

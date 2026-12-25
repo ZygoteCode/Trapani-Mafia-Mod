@@ -172,6 +172,7 @@ public final class PhoneFeature implements ModInitializer {
 			}
 		});
 		Scambio.register();
+		Agenda.register();
 		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("telefono").executes(c -> {
 			ServerPlayer p = c.getSource().getPlayerOrException();
 			givePhone(p);

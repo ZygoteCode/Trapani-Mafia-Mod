@@ -42,7 +42,7 @@ import java.util.UUID;
  * the bell tolling, the family and the neighbours; for three days the family stays at home and receives the <i>cunsolo</i>, the food the neighbours bring so
  * that the house of the dead does not have to cook. The player may bring it too, any food in the hand. No joke, no music, nothing to win.
  */
-final class Lutto implements DialogueOptions.Provider {
+public final class Lutto implements DialogueOptions.Provider {
 	static final int DAY = 21, MOURNING = 3, OLDEST = 85;
 	static final double FUNERAL_FROM = 9.75, FUNERAL_TO = 11;
 	/** The wake at home the evening before, the goodbyes in the churchyard afterwards, and the mass a while later, that in the real year is of the thirtieth day (phase 23 [CC-7]). */
@@ -76,6 +76,16 @@ final class Lutto implements DialogueOptions.Provider {
 				tick(level);
 			}
 		});
+	}
+
+	/** Somebody dear to a player has died in the night (the register of the town, {@link it.trapanimafia.events.vita.Vita}): they are mourned as the oldest is, when nobody else is. */
+	public static boolean piange(ServerLevel city, Resident r, long day) {
+		Data d = data(city);
+		if (!d.deceased().isEmpty() && day <= d.day() + REMEMBERED || !d.notices().isEmpty() || CityCalendar.cycleDay(day) == DAY) {
+			return false;
+		}
+		save(city, new Data(r.id().toString(), day, List.of(), List.of()));
+		return true;
 	}
 
 	/** Who dies on the day: the oldest of the town past the age who has a family to mourn them; the same every time for the same census. */

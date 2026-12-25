@@ -45,7 +45,9 @@ public enum Accessorio {
 	/** The dress cap of the fire brigade, for Santa Barbara (phase 26 [VF-43]). */
 	BERRETTO_VVF(true),
 	/** The remote control of the drone, in both hands (phase 26 [VF-48]). */
-	RADIOCOMANDO(false);
+	RADIOCOMANDO(false),
+	/** What one eats walking, and what one takes to a party (leftover of the second phase [NC-28]). */
+	CONO_GELATO(false), FETTA_TORTA(false), PALLONCINO_ROSSO(false), PALLONCINO_GIALLO(false), PALLONCINO_AZZURRO(false), CAPPELLINO_FESTA(true);
 
 	private final boolean worn;
 

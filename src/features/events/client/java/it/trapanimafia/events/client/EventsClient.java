@@ -70,6 +70,9 @@ public final class EventsClient implements ClientModInitializer {
 			}
 			return out;
 		});
+		it.trapanimafia.phone.client.PhoneApps.register(new it.trapanimafia.realestate.client.PaginaApp("gruppi", net.minecraft.network.chat.Component.translatable("trapani_mafia.phone.app.gruppi"), 0xFF1F8A70, "Gru", 11, net.minecraft.network.chat.Component.translatable("trapani_mafia.gruppi.cerca"), 240));
+		it.trapanimafia.phone.client.PhoneApps.register(new it.trapanimafia.realestate.client.PaginaApp("agenda", net.minecraft.network.chat.Component.translatable("trapani_mafia.phone.app.agenda"), 0xFF7A4FB0, "Ag", 12, net.minecraft.network.chat.Component.translatable("trapani_mafia.agenda.cerca"), 90));
+		it.trapanimafia.phone.client.PhoneApps.register(new it.trapanimafia.realestate.client.PaginaApp("pizzini", net.minecraft.network.chat.Component.translatable("trapani_mafia.phone.app.pizzini"), 0xFF6B5B45, "Piz", 47, null, 48));
 		it.trapanimafia.phone.client.PhoneApps.register(new PrimiPassiApp());
 		it.trapanimafia.phone.client.PhoneApps.register(new DiarioApp());
 		it.trapanimafia.phone.client.PhoneApps.register(new TeleDrepanoApp());
