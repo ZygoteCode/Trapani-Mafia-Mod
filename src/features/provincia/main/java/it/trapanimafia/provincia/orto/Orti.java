@@ -88,6 +88,18 @@ public final class Orti implements DialogueOptions.Provider {
 			return o != null && o.capanno && mio(o, p);
 		});
 		Usi.on(Orti::capanno, "capanno_orto");
+		it.trapanimafia.provincia.podere.Campagna.voci(p -> {
+			List<it.trapanimafia.provincia.podere.Campagna.Voce> out = new java.util.ArrayList<>();
+			ORTI.forEach((k, o) -> {
+				if (mio(o, p)) {
+					out.add(new it.trapanimafia.provincia.podere.Campagna.Voce(Component.translatable(K + "campagna.lotto", Comuni.of(o.comune).nome()), "orto:" + k));
+				}
+			});
+			if (OrtiCasa.di(p) != null) {
+				out.add(new it.trapanimafia.provincia.podere.Campagna.Voce(Component.translatable(K + "casa.titolo"), "orto_casa:"));
+			}
+			return out;
+		});
 		Pagine.register("orto", new Pagine.Libro() {
 			@Override
 			public Pagina pagina(ServerPlayer p, String about) {

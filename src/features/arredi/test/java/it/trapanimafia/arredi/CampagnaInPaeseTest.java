@@ -40,6 +40,38 @@ class CampagnaInPaeseTest {
 		return null;
 	}
 
+	/** On the bare land of every town, islands too, the trees one plants find their place, whatever their age; and so do the board and the wild herbs. */
+	@Test
+	void theOrchards() throws Exception {
+		int holes = 0, trees = 0, big = 0, boards = 0, herbs = 0, tufts = 0;
+		List<String> poor = new ArrayList<>();
+		for (it.trapanimafia.provincia.podere.Appezzamento a : it.trapanimafia.provincia.podere.Appezzamento.tutti()) {
+			if (a.numero() > 0) {
+				continue; // one a town is enough to look at
+			}
+			CityRepository.Loaded city = CityRepository.at(a.x(), a.z());
+			Town town = new Town(Map.of());
+			int here = 0;
+			for (int k = 0; k < it.trapanimafia.provincia.podere.Frutteto.POSTI; k++) {
+				holes++;
+				here += posto(city, town, it.trapanimafia.provincia.podere.Chioma.albero(a, k, k % 2 == 0 ? "limone/1/verde" : "fico/2/verde")) != null ? 1 : 0;
+				big += posto(city, town, it.trapanimafia.provincia.podere.Chioma.albero(a, k, new String[] {"gelso/4/frutti", "mandorlo/4/fiori", "ficodindia/4/frutti", "arancio/3/verde"}[k % 4])) != null ? 1 : 0;
+			}
+			trees += here;
+			boards += posto(city, town, it.trapanimafia.provincia.podere.Chioma.cose(a, null, 40).getFirst()) != null ? 1 : 0;
+			for (SetUps.SetUp s : it.trapanimafia.provincia.podere.Campo.erbe(a, 39)) {
+				tufts++;
+				herbs += posto(city, town, s) != null ? 1 : 0;
+			}
+			if (here < 9) {
+				poor.add(a.id() + " " + here);
+			}
+		}
+		System.out.println("frutteti: " + trees + " piantine e " + big + " alberi grandi su " + holes + " posti, " + boards + " cartelli, erbe " + herbs + " su " + tufts + "; stretti: " + poor);
+		assertTrue(poor.size() <= 3, poor.toString());
+		assertTrue(big > holes * 0.8 && boards >= 23 && herbs > tufts * 0.6);
+	}
+
 	@Test
 	void theWorkshopsAndTheConsortium() throws Exception {
 		List<String> none = new ArrayList<>();

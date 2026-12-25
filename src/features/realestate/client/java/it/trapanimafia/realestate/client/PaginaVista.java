@@ -1,6 +1,7 @@
 package it.trapanimafia.realestate.client;
 
 import it.trapanimafia.client.Talianu;
+import it.trapanimafia.realestate.compra.Disegno;
 import it.trapanimafia.realestate.compra.Pagina;
 import it.trapanimafia.realestate.compra.Pagina.Voce;
 import net.minecraft.ChatFormatting;
@@ -32,8 +33,12 @@ public final class PaginaVista {
 				case MALE -> y = segno(g, font, v.testo(), x, y, w, BAD);
 				case AVVISO -> y = segno(g, font, v.testo(), x, y, w, GOLD);
 				case DATO -> {
-					int wide = font.width(v.valore());
-					int next = testo(g, font, v.testo(), x, y, w - wide - 6, GREY);
+					int wide = font.width(v.valore()), mark = v.azione().startsWith("#") ? 11 : 0;
+					if (mark > 0) {
+						g.fill(x, y, x + 8, y + 8, SOFT);
+						g.fill(x + 1, y + 1, x + 7, y + 7, 0xFF000000 | Integer.parseInt(v.azione().substring(1), 16));
+					}
+					int next = testo(g, font, v.testo(), x + mark, y, w - wide - 6 - mark, GREY);
 					Talianu.text(g, font, v.valore(), x + w - wide, y, INK, false);
 					y = next + 1;
 				}
@@ -52,9 +57,63 @@ public final class PaginaVista {
 					g.fill(x, y + 2, x + w, y + 3, LINE);
 					y += 7;
 				}
+				case DISEGNO -> y = figura(g, font, v.testo().getString(), x, y, w, left, origin);
 			}
 		}
 		return y;
+	}
+
+	/** A drawing once it has been read and cut into rows, for a width: the page is drawn many times a second. */
+	private record Figura(String testo, int largo, List<int[]> pezzi, List<Disegno.Forma> parole, List<Disegno.Forma> luoghi) {
+	}
+
+	private final java.util.Map<String, Figura> figure = new java.util.HashMap<>();
+
+	private Figura tagliata(String text, int w) {
+		Figura known = figure.get(text);
+		if (known != null && known.largo == w) {
+			return known;
+		}
+		double scale = w / (double) Disegno.LARGO;
+		List<int[]> pieces = new ArrayList<>(); // x0, y0, x1, y1, colour
+		List<Disegno.Forma> words = new ArrayList<>(), places = new ArrayList<>();
+		for (Disegno.Forma f : Disegno.legge(text)) {
+			int colour = 0xFF000000 | f.colore();
+			switch (f.tipo()) {
+				case 'F' -> pieces.add(new int[] {(int) Math.round(f.punti()[0] * scale), (int) Math.round(f.punti()[1] * scale), (int) Math.round(f.punti()[2] * scale), (int) Math.round(f.punti()[3] * scale), colour});
+				case 'P' -> Disegno.righe(f.punti(), scale).forEach(r -> pieces.add(new int[] {r[1], r[0], r[2], r[0] + 1, colour}));
+				case 'L' -> Disegno.tratti(f.punti(), scale).forEach(r -> pieces.add(new int[] {r[0], r[1], r[2], r[3], colour}));
+				case 'T', 'S' -> words.add(f);
+				default -> places.add(f);
+			}
+		}
+		if (figure.size() > 6) {
+			figure.clear();
+		}
+		Figura cut = new Figura(text, w, List.copyOf(pieces), List.copyOf(words), List.copyOf(places));
+		figure.put(text, cut);
+		return cut;
+	}
+
+	private int figura(GuiGraphicsExtractor g, Font font, String text, int x, int y, int w, int left, int origin) {
+		Figura f = tagliata(text, w);
+		double scale = w / (double) Disegno.LARGO;
+		int high = (int) Math.round(Disegno.alto(text) * scale);
+		for (int[] p : f.pezzi) {
+			int x0 = Math.max(0, p[0]), y0 = Math.max(0, p[1]), x1 = Math.min(w, p[2]), y1 = Math.min(high, p[3]);
+			if (x1 > x0 && y1 > y0) {
+				g.fill(x + x0, y + y0, x + x1, y + y1, p[4]);
+			}
+		}
+		for (Disegno.Forma t : f.parole) {
+			int wide = font.width(t.parola()), at = Math.clamp((int) Math.round(t.punti()[0] * scale) - (t.tipo() == 'T' ? wide / 2 : 0), 0, Math.max(0, w - wide));
+			Talianu.text(g, font, Component.literal(t.parola()), x + at, y + (int) Math.round(t.punti()[1] * scale) - 4, 0xFF000000 | t.colore(), false);
+		}
+		for (Disegno.Forma z : f.luoghi) {
+			tasti.add(new Tasto(x - left + (int) Math.round(z.punti()[0] * scale), y - origin + (int) Math.round(z.punti()[1] * scale), x - left + (int) Math.round(z.punti()[2] * scale),
+					y - origin + (int) Math.round(z.punti()[3] * scale), z.parola()));
+		}
+		return y + high + 4;
 	}
 
 	private static int testo(GuiGraphicsExtractor g, Font font, Component text, int x, int y, int w, int colour) {

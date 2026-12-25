@@ -21,13 +21,36 @@ public final class Affare {
 	/** The neighbour has let his days go by: one can sign. */
 	public boolean libero;
 
+	/** How the call of the Comune has gone for who has lost it: the place in the list, the points; the day one has asked to have it looked at again, or -1. */
+	public int posto, punti;
+	public long riesame = -1;
+	/** How long one has to ask, and how long the answer takes. */
+	public static final int RICORSO = 3;
+
+	/** The list has come out and somebody else is first. */
+	public void perso(int place, int points, long day) {
+		posto = place;
+		punti = points;
+		da = day;
+	}
+
+	/** Whether the office finds that the points of the first had been counted wrong: it happens only when one had come near, and one time in three. */
+	public boolean sbagliata() {
+		return posto > 1 && rivali()[0] - punti <= 3 && Math.floorMod(CityHash.mix(id.hashCode() * 61L + da / 3), 100L) < 34;
+	}
+
+	/** Whether what was still to be known about a lost call is known: nobody has asked in time, or the answer has come. */
+	public boolean finito(long day) {
+		return posto > 1 && (riesame < 0 ? day > da + RICORSO : day >= riesame + RICORSO);
+	}
+
 	public static Affare compra(Particella p, String who, long day) {
 		Affare a = new Affare();
 		a.id = p.id();
 		a.chi = who;
 		a.tipo = COMPRA;
 		a.da = day;
-		a.prezzo = p.valore();
+		a.prezzo = p.valore(day);
 		a.caparra = Math.round(a.prezzo * Coltura.numero("caparra_percento") / 100);
 		return a;
 	}
@@ -48,6 +71,9 @@ public final class Affare {
 	}
 
 	public boolean scade(long day) {
+		if (posto > 1) {
+			return finito(day);
+		}
 		return day >= da + (tipo.equals(BANDO) ? GRADUATORIA : (long) Coltura.numero("prelazione_giorni"));
 	}
 

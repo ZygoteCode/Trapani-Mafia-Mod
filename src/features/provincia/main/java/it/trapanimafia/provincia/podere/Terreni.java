@@ -16,6 +16,7 @@ import it.trapanimafia.personaggi.Accessorio;
 import it.trapanimafia.phone.PhoneService;
 import it.trapanimafia.provincia.Conferimento;
 import it.trapanimafia.provincia.Filiera;
+import it.trapanimafia.provincia.Tabella;
 import it.trapanimafia.provincia.Piazze;
 import it.trapanimafia.provincia.impresa.Imprese;
 import it.trapanimafia.provincia.prevenzione.Divieto;
@@ -111,7 +112,7 @@ public final class Terreni implements DialogueOptions.Provider {
 			@Override
 			public Pagina pagina(ServerPlayer p, String about) {
 				String town = Comuni.IDS.contains(about) ? about : comune(p);
-				return PaginaTerre.lista(town, PODERI, chi(p), TRATTATIVE.get(chi(p)));
+				return PaginaTerre.lista(town, PODERI, chi(p), TRATTATIVE.get(chi(p)), giorno(p));
 			}
 
 			@Override
@@ -122,6 +123,10 @@ public final class Terreni implements DialogueOptions.Provider {
 			}
 		});
 		registraVendita();
+		Campagna.register();
+		Raccolti.register();
+		Frutteti.register();
+		Erbe.register();
 		Pagine.register("podere", new Pagine.Libro() {
 			@Override
 			public Pagina pagina(ServerPlayer p, String about) {
@@ -130,7 +135,7 @@ public final class Terreni implements DialogueOptions.Provider {
 					return null;
 				}
 				Podere o = PODERI.get(about);
-				return PaginaTerre.scheda(q, o, TRATTATIVE.get(chi(p)), o != null && o.chi.equals(chi(p)), quanti(p) >= MASSIMO, coltivatore(p), notaio(q), giorno(p), ora(p), it.trapanimafia.provincia.fuoco.DopoIncendio.vincolo(q.cx(), q.cz(), Math.sqrt(q.mq()) / 2, giorno(p)));
+				return PaginaTerre.scheda(q, o, TRATTATIVE.get(chi(p)), o != null && o.chi.equals(chi(p)), quanti(p) >= MASSIMO, coltivatore(p), notaio(q), giorno(p), ora(p), it.trapanimafia.provincia.fuoco.DopoIncendio.vincolo(q.cx(), q.cz(), Math.sqrt(q.mq()) / 2, giorno(p)), estratto(q, o != null && o.chi.equals(chi(p))));
 			}
 
 			@Override
@@ -188,6 +193,17 @@ public final class Terreni implements DialogueOptions.Provider {
 	/** Who has already taken a harvest somewhere works the land: the tax on more of it is another. */
 	private static boolean coltivatore(ServerPlayer p) {
 		return PODERI.values().stream().anyMatch(o -> o.chi.equals(chi(p)) && o.consegne > 0);
+	}
+
+	/** The extract of the land register, as soon as the map of the place is there. */
+	private static it.trapanimafia.realestate.compra.Disegno estratto(Particella q, boolean mine) {
+		CityRepository.Loaded data = CityRepository.ready(q.x(), q.z());
+		return data == null ? null : Mappale.estratto(data, q, mine);
+	}
+
+	/** The farms of a player, for the pages of the country. */
+	static List<Podere> di(ServerPlayer p) {
+		return PODERI.values().stream().filter(o -> o.chi.equals(chi(p)) && !o.titolo.equals(Podere.VICINO)).sorted(java.util.Comparator.comparing(o -> o.id)).toList();
 	}
 
 	/** Where the notaries sign, by town, once found. */
@@ -376,14 +392,21 @@ public final class Terreni implements DialogueOptions.Provider {
 			return false;
 		}
 		if (a.tipo.equals(Affare.BANDO)) {
+			if (a.posto > 1) { // the list has come out already: one is waiting to have it looked at again
+				return riesame(server, p, who, a, q, day);
+			}
 			int points = punti(p, a.piano, q.comune()), place = a.posto(points);
-			TRATTATIVE.remove(who);
 			if (place == 1 && !PODERI.containsKey(a.id) && quanti(p) < MASSIMO) {
 				Podere o = prende(server, who, p.getGameProfile().name(), q, Podere.BANDO, day);
 				o.fino = day + 3L * ANNO;
 				PODERI.put(a.id, o);
+				TRATTATIVE.remove(who);
 				sms(server, who, "comune", "bando_vinto", points, PaginaTerre.nome(q));
+			} else if (place == 1) {
+				TRATTATIVE.remove(who);
+				sms(server, who, "comune", "bando_perso", place, points, a.rivali()[0]);
 			} else {
+				a.perso(place, points, day);
 				sms(server, who, "comune", "bando_perso", place, points, a.rivali()[0]);
 			}
 			return true;
@@ -400,6 +423,26 @@ public final class Terreni implements DialogueOptions.Provider {
 		a.libero = true;
 		a.da = day;
 		sms(server, who, "notaio", "prelazione_no", PaginaTerre.nome(q));
+		return true;
+	}
+
+	/** What becomes of a lost call: nothing, when nobody asks; or the office counts again, and now and then it had been wrong. @return whether something has changed */
+	private static boolean riesame(MinecraftServer server, ServerPlayer p, String who, Affare a, Particella q, long day) {
+		if (!a.finito(day)) {
+			return false;
+		}
+		TRATTATIVE.remove(who);
+		if (a.riesame < 0) {
+			return true;
+		}
+		if (a.sbagliata() && !PODERI.containsKey(a.id) && quanti(p) < MASSIMO) {
+			Podere o = prende(server, who, p.getGameProfile().name(), q, Podere.BANDO, day);
+			o.fino = day + 3L * ANNO;
+			PODERI.put(a.id, o);
+			sms(server, who, "comune", "riesame_si", PaginaTerre.nome(q));
+		} else {
+			sms(server, who, "comune", "riesame_no", a.posto, a.punti);
+		}
 		return true;
 	}
 
@@ -459,6 +502,16 @@ public final class Terreni implements DialogueOptions.Provider {
 		if (o != null) {
 			return;
 		}
+		if (deal != null && deal.id.equals(q.id()) && deal.posto > 1) {
+			if (w[0].equals("riesame") && deal.riesame < 0 && paga(p, Tabella.cents("terra.riesame"), "trapani_mafia.ledger.podere_riesame", q)) {
+				deal.riesame = day;
+				dice(p, ChatFormatting.GREEN, "riesame");
+			} else if (w[0].equals("rinuncia")) {
+				TRATTATIVE.remove(who);
+			}
+			salva(server);
+			return;
+		}
 		if (w[0].equals("rogito")) {
 			rogito(p, q, deal, day);
 			return;
@@ -474,7 +527,7 @@ public final class Terreni implements DialogueOptions.Provider {
 				}
 			}
 			case "affitta" -> {
-				if (q.come() == Particella.Come.AFFITTO && paga(p, q.canone(), "trapani_mafia.ledger.podere_affitto", q)) {
+				if (q.come() == Particella.Come.AFFITTO && paga(p, q.canone(day), "trapani_mafia.ledger.podere_affitto", q)) {
 					Podere n = prende(server, who, p.getGameProfile().name(), q, Podere.AFFITTO, day);
 					n.fino = day + ANNO;
 					PODERI.put(q.id(), n);
@@ -549,7 +602,7 @@ public final class Terreni implements DialogueOptions.Provider {
 				}
 			}
 			case "porta" -> {
-				if (o.cassette <= 0 || q.coltura().opificio.isEmpty()) {
+				if (o.cassette <= 0 || q.alCancello()) {
 					return;
 				}
 				if (Math.hypot(p.getX() - q.cx(), p.getZ() - q.cz()) > 90) {
@@ -559,10 +612,12 @@ public final class Terreni implements DialogueOptions.Provider {
 				Conferimento.parte(p, q.coltura().opificio, new Mio(o, Math.min(CARICO, o.cassette), o.qualita(day), w.length > 1 && w[1].equals("olio")));
 			}
 			case "grossista" -> {
-				if (q.coltura() == Coltura.AGRUMI && o.cassette > 0) {
+				if (q.alCancello() && o.cassette > 0) {
 					long pay = PaginaTerre.grossista(o, day);
-					int home = Math.min(32, o.cassette / 20);
-					p.getInventory().placeItemBackInInventory(new ItemStack(BuiltInRegistries.ITEM.getValue(TrapaniIds.id("arance")), Math.max(1, home)), Prediction.SERVER_ONLY);
+					if (q.coltura() == Coltura.AGRUMI) { // some for the house
+						int home = Math.min(32, o.cassette / 20);
+						p.getInventory().placeItemBackInInventory(new ItemStack(BuiltInRegistries.ITEM.getValue(TrapaniIds.id("arance")), Math.max(1, home)), Prediction.SERVER_ONLY);
+					}
 					o.cassette = 0;
 					o.consegne++;
 					Imprese.vende(p, pay, "trapani_mafia.ledger.podere_raccolto", "Ortofrutta all'ingrosso");
@@ -587,7 +642,7 @@ public final class Terreni implements DialogueOptions.Provider {
 				}
 				if (o.salute < 25) { // who has let it does not want to see it die
 					dice(p, ChatFormatting.RED, "non_rinnova");
-				} else if (paga(p, q.canone(), "trapani_mafia.ledger.podere_affitto", q)) {
+				} else if (paga(p, q.canone(day), "trapani_mafia.ledger.podere_affitto", q)) {
 					o.fino += ANNO;
 				}
 			}
@@ -612,7 +667,7 @@ public final class Terreni implements DialogueOptions.Provider {
 			@Override
 			public Pagina pagina(ServerPlayer p, String about) {
 				Podere o = PODERI.get(about);
-				return o == null || !o.chi.equals(chi(p)) ? null : new Pagina.Penna().titolo(PaginaTerre.nome(o.dove())).testo(PaginaTerre.t(o.titolo.equals(Podere.PROPRIETA) ? "sicuro_vendi" : "sicuro_lascia", Money.format(o.dove().valore() * 9 / 10)))
+				return o == null || !o.chi.equals(chi(p)) ? null : new Pagina.Penna().titolo(PaginaTerre.nome(o.dove())).testo(PaginaTerre.t(o.titolo.equals(Podere.PROPRIETA) ? "sicuro_vendi" : "sicuro_lascia", Money.format(o.dove().valore(giorno(p)) * 9 / 10)))
 						.tasto(PaginaTerre.t("tasto.si"), "podere_vendi:si").tasto(PaginaTerre.t("tasto.no"), "podere_vendi:no").pagina("podere_vendi");
 			}
 
@@ -623,7 +678,7 @@ public final class Terreni implements DialogueOptions.Provider {
 					PODERI.remove(about);
 					lascia(p.level().getServer(), about, giorno(p));
 					if (o.titolo.equals(Podere.PROPRIETA)) {
-						EconomyService.earn(p, o.dove().valore() * 9 / 10, true, "trapani_mafia.ledger.podere_venduto", Comuni.of(o.dove().comune()).nome());
+						EconomyService.earn(p, o.dove().valore(giorno(p)) * 9 / 10, true, "trapani_mafia.ledger.podere_venduto", Comuni.of(o.dove().comune()).nome());
 					}
 					cambiato(p.level().getServer());
 				}
@@ -637,6 +692,11 @@ public final class Terreni implements DialogueOptions.Provider {
 
 	/** A load of one's own on its way: it leaves the crates only when it has been weighed. */
 	private record Mio(Podere o, int chili, double qualita, boolean olio) implements Conferimento.Carico {
+		@Override
+		public double pregio() {
+			return o.dove().varieta().prezzo;
+		}
+
 		@Override
 		public void arriva(ServerPlayer p, Conferimento.Bolletta b) {
 			o.cassette = Math.max(0, o.cassette - chili);
@@ -665,7 +725,7 @@ public final class Terreni implements DialogueOptions.Provider {
 	private static Podere mio(ServerPlayer p, int x, int z) {
 		for (Podere o : PODERI.values()) {
 			Particella q = o.dove();
-			if (o.chi.equals(chi(p)) && Math.abs(q.x() - x) < 220 && Math.abs(q.z() - z) < 220) {
+			if (o.chi.equals(chi(p)) && Math.abs(q.x() - x) < 700 && Math.abs(q.z() - z) < 700) { // a citrus garden is that large
 				Polygon2 edge = q.bordi();
 				if (edge != null && edge.containsBlock(x, z)) {
 					return o;
@@ -677,7 +737,7 @@ public final class Terreni implements DialogueOptions.Provider {
 
 	private static boolean pianta(BlockState s, Coltura c) {
 		return switch (c) {
-			case VITE -> s.is(Colture.VITE);
+			case VITE -> s.is(Colture.VITE) || s.is(Colture.ALBERELLO); // on the islands it grows low, as a bush
 			case OLIVO -> s.is(Verde.FOGLIE_OLIVO);
 			case AGRUMI -> s.is(Verde.FOGLIE_AGRUMI);
 		};
@@ -767,6 +827,9 @@ public final class Terreni implements DialogueOptions.Provider {
 	}
 
 	public static boolean cartello(ServerPlayer p, ServerLevel city, BlockPos pos, BlockState state) {
+		if (Frutteti.cartello(p, pos)) {
+			return true;
+		}
 		Particella q = vicina(pos);
 		if (q == null) {
 			return false;

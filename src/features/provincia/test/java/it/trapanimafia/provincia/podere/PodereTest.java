@@ -25,8 +25,8 @@ class PodereTest {
 		}
 		Map<String, List<Particella>> found = new TreeMap<>();
 		List<int[]> squares = new ArrayList<>();
-		for (int c = -8; c < 8; c++) {
-			for (int r = -4; r < 16; r++) {
+		for (int c = -10; c < 10; c++) {
+			for (int r = -6; r < 24; r++) {
 				if (PodereTest.class.getResource("/data/trapani_mafia/provincia/r_%d_%d.tpcd".formatted(c, r)) != null) {
 					squares.add(new int[] {c, r});
 				}
@@ -47,18 +47,23 @@ class PodereTest {
 			Comparator<Particella> near = Comparator.comparingDouble(p -> Math.hypot(p.x() - mid[0], p.z() - mid[1]) + Math.abs(p.mq() - 4_000) / 4.0 + p.strada() * 12);
 			for (int n = 0; n < 4; n++) { // a different crop each time as long as there is one
 				int round = n;
-				all.stream().filter(p -> taken.stream().allMatch(q -> Math.hypot(q.x() - p.x(), q.z() - p.z()) > 220))
+				all.stream().filter(p -> p.coltura() != Coltura.AGRUMI).filter(p -> taken.stream().allMatch(q -> Math.hypot(q.x() - p.x(), q.z() - p.z()) > 220))
 						.min(Comparator.comparingInt((Particella p) -> (int) taken.stream().filter(q -> q.coltura() == p.coltura()).count()).thenComparing(near)).ifPresent(taken::add);
 				if (taken.size() <= round) {
 					break;
 				}
 			}
+			all.stream().filter(p -> p.coltura() == Coltura.AGRUMI).min(near).ifPresent(p -> { // the citrus groves are few: always the fifth, to let
+				if (taken.size() == 4) {
+					taken.add(p);
+				}
+			});
 			System.out.printf("  %s: %d campi, presi %s%n", c.nome(), all.size(), taken.stream().map(p -> p.coltura().id() + " " + p.mq() + " mq a " + Math.round(Math.hypot(p.x() - mid[0], p.z() - mid[1]))).toList());
 			if (!taken.isEmpty()) {
 				out.append(out.length() > 1 ? ",\n" : "\n").append("  \"").append(c.id()).append("\": [");
 				for (int k = 0; k < taken.size(); k++) {
 					Particella p = taken.get(k);
-					out.append(k == 0 ? "" : ", ").append("[\"%s\", %d, %d, %d, %d, %d, %d]".formatted(p.coltura().id(), p.x(), p.z(), p.cx(), p.cz(), p.mq(), p.strada()));
+					out.append(k == 0 ? "" : ", ").append("[\"%s\", %d, %d, %d, %d, %d, %d, \"%s\"]".formatted(p.coltura().id(), p.x(), p.z(), p.cx(), p.cz(), p.mq(), p.strada(), p.varieta().id()));
 				}
 				out.append("]");
 			}
@@ -72,8 +77,8 @@ class PodereTest {
 		for (Particella p : Particella.tutte()) {
 			assertNotNull(Comuni.of(p.comune()));
 			assertEquals(p, Particella.di(p.id()));
-			assertTrue(p.mq() >= 1_800 && p.mq() <= 11_000 && p.valore() > 100_000 && p.canone() < p.valore() / 10, p.id());
-			assertTrue(Math.hypot(p.x() - p.cx(), p.z() - p.cz()) < 180, p.id());
+			assertTrue(p.mq() >= 1_800 && p.mq() <= 11_000 && p.valore() > 100_000 && p.canone(28) < p.valore(28) / 10, p.id());
+			assertTrue(Math.hypot(p.x() - p.cx(), p.z() - p.cz()) < (p.coltura() == Coltura.AGRUMI ? 700 : 180), p.id());
 			for (Particella q : Particella.tutte()) {
 				assertTrue(p == q || Math.hypot(p.x() - q.x(), p.z() - q.z()) > 100, "two on the same field: " + p.id() + " " + q.id());
 			}
@@ -120,7 +125,7 @@ class PodereTest {
 						cash -= PaginaTerre.giornata();
 					}
 					if (o.cassette > 0) {
-						cash += it.trapanimafia.provincia.Conferimento.Bolletta.mia(f, day, o.cassette, o.qualita(day), 0).valore();
+						cash += it.trapanimafia.provincia.Conferimento.Bolletta.mia(f, day, o.cassette, o.qualita(day), 1, 0).valore();
 						o.cassette = 0;
 					}
 					assertTrue(o.salute >= 12 && o.salute <= 100 && o.attesi >= 0);
@@ -178,9 +183,9 @@ class PodereTest {
 		java.util.Map<String, it.trapanimafia.realestate.compra.Pagina> out = new java.util.LinkedHashMap<>();
 		Map<String, Podere> taken = new java.util.HashMap<>();
 		for (Comuni.Profilo c : Comuni.all()) {
-			legge(PaginaTerre.lista(c.id(), taken, "x", null));
+			legge(PaginaTerre.lista(c.id(), taken, "x", null, 40));
 		}
-		out.put("terre_lista", PaginaTerre.lista("alcamo", taken, "x", null));
+		out.put("terre_lista", PaginaTerre.lista("alcamo", taken, "x", null, 40));
 		for (Particella p : Particella.tutte()) {
 			int[] at = {10, 20};
 			var free = PaginaTerre.scheda(p, null, null, false, false, false, at, 30, 10);

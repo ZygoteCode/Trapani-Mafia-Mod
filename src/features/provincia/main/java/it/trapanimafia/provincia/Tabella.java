@@ -56,6 +56,10 @@ public final class Tabella {
 		return Math.round(numero(path) * 100);
 	}
 
+	public static String testo(String path) {
+		return valore(path).getAsString();
+	}
+
 	public static int[] interi(String path) {
 		var all = valore(path).getAsJsonArray();
 		int[] out = new int[all.size()];

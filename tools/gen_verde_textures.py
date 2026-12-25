@@ -185,6 +185,61 @@ def agrumi_zagara():
     save(img, "agrumi_zagara")
 
 
+# the fruit trees one plants (phase 25): their greens, how thick they are, how large a leaf is, and what hangs among them: (name of the file, greens, cover, size, light, dots, how many, in pairs)
+FRUTTETO = (
+    ("limone", ("#3F7030", "#4C8038", "#356028"), 0.82, (1, 2), "#6B9E4A", ("#F6DC3E", "#E9C62A"), 8, True),
+    ("mandorlo", ("#7FA05A", "#8DB066", "#6E9150"), 0.72, (1, 2), "#A9C67E", (), 0, False),
+    ("mandorlo_fiore", ("#F7E4EA", "#FFF6F6", "#EFC4D2"), 0.66, (1, 1), "#FFFFFF", ("#C97A92", "#7A5A48"), 9, False),
+    ("mandorlo_frutto", ("#7FA05A", "#8DB066", "#6E9150"), 0.72, (1, 2), "#A9C67E", ("#A89A6A", "#8E7B52"), 7, True),
+    ("fico", ("#4E7E3A", "#5C8C45", "#447033"), 0.8, (2, 3), "#7CA85C", (), 0, False),
+    ("fico_frutto", ("#4E7E3A", "#5C8C45", "#447033"), 0.8, (2, 3), "#7CA85C", ("#5A3A62", "#46304E"), 6, True),
+    ("melograno", ("#4C8238", "#5B9245", "#3F7030"), 0.76, (1, 2), "#7CB05E", (), 0, False),
+    ("melograno_fiore", ("#4C8238", "#5B9245", "#3F7030"), 0.76, (1, 2), "#7CB05E", ("#E4522E", "#F0703C"), 8, False),
+    ("melograno_frutto", ("#4C8238", "#5B9245", "#3F7030"), 0.76, (1, 2), "#7CB05E", ("#C8402E", "#DE6A3A"), 5, True),
+    ("nespolo", ("#3E6A36", "#4B7A41", "#335C2D"), 0.82, (2, 3), "#7FA06A", (), 0, False),
+    ("nespolo_frutto", ("#3E6A36", "#4B7A41", "#335C2D"), 0.82, (2, 3), "#7FA06A", ("#F0A93A", "#F6C25A"), 8, True),
+    ("gelso", ("#5E9A3E", "#6CAB48", "#528A36"), 0.84, (2, 3), "#8CC46A", (), 0, False),
+    ("gelso_frutto", ("#5E9A3E", "#6CAB48", "#528A36"), 0.84, (2, 3), "#8CC46A", ("#3A1E33", "#6E2A44"), 9, False),
+    ("rami", ("#8A7458", "#77634A", "#9A866A"), 0.26, (0, 1), None, (), 0, False),
+)
+NOMI = {
+    "limone": ("Foglie di limone", "Lemon Leaves", "Fogghi di lumìa"), "mandorlo": ("Foglie di mandorlo", "Almond Leaves", "Fogghi di mènnula"), "mandorlo_fiore": ("Mandorlo in fiore", "Almond Blossom", "Mènnula n ciuri"),
+    "mandorlo_frutto": ("Mandorlo con le mandorle", "Almond Leaves with Almonds", "Mènnula chî mènnuli"), "fico": ("Foglie di fico", "Fig Leaves", "Fogghi di ficu"), "fico_frutto": ("Fico con i fichi", "Fig Leaves with Figs", "Ficu chî ficu"),
+    "melograno": ("Foglie di melograno", "Pomegranate Leaves", "Fogghi di granatu"), "melograno_fiore": ("Melograno in fiore", "Pomegranate Blossom", "Granatu n ciuri"),
+    "melograno_frutto": ("Melograno con i frutti", "Pomegranate Leaves with Fruit", "Granatu chî granati"), "nespolo": ("Foglie di nespolo", "Loquat Leaves", "Fogghi di nèspula"),
+    "nespolo_frutto": ("Nespolo con le nespole", "Loquat Leaves with Fruit", "Nèspulu chî nèspuli"), "gelso": ("Foglie di gelso", "Mulberry Leaves", "Fogghi di cèusu"),
+    "gelso_frutto": ("Gelso con le more", "Mulberry Leaves with Fruit", "Cèusu chî ceusi"), "rami": ("Rami spogli", "Bare Branches", "Rami nudi"),
+}
+
+
+def frutteto():
+    for k, (name, greens, cover, size, light, fruit, many, pair) in enumerate(FRUTTETO):
+        # a tree is the same tree in flower, with its fruit and without
+        seed = 2740 + [n for n, *_ in FRUTTETO].index(name.split("_")[0] if name.split("_")[0] in ("mandorlo", "fico", "melograno", "nespolo", "gelso") else name)
+        img, rng = blobs(seed, cover, [hexc(c) for c in greens], size, light=hexc(light) if light else None)
+        if fruit:
+            dots(img, rng, many, [hexc(c) for c in fruit], pair=pair)
+        save(img, name)
+    assets = os.path.dirname(os.path.dirname(os.path.dirname(OUT)))
+    for name, *_ in FRUTTETO:
+        tex = "trapani_mafia:block/verde/foglie_" + name
+        for path, data in (("models/block/verde/", {"parent": "minecraft:block/cube_all", "textures": {"all": tex}}), ("blockstates/", {"variants": {"": {"model": tex}}}),
+                           ("items/", {"model": {"type": "minecraft:model", "model": tex}})):
+            with open(os.path.join(assets, path + "foglie_" + name + ".json"), "w", encoding="utf-8", newline="\n") as f:
+                json.dump(data, f, indent=2)
+                f.write("\n")
+    for k, lang in enumerate(("it_it", "en_us", "scn_it")):
+        path = os.path.join(ROOT, "src", "features", "world", "main", "lang", lang + ".json")
+        with open(path, encoding="utf-8") as f:
+            text = f.read().rstrip()
+        known, text = json.loads(text), text[:-1].rstrip()
+        for name, said in NOMI.items():
+            if "block.trapani_mafia.foglie_" + name not in known:
+                text += ',\n\t"block.trapani_mafia.foglie_%s": "%s"' % (name, said[k])
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(text + "\n}\n")
+
+
 def siepe():
     img, _ = blobs(2709, 0.9, [hexc("#4A6E2F"), hexc("#567C38"), hexc("#3D5E27")], (0, 1), light=hexc("#7C9E50"))
     save(img, "siepe")
@@ -235,6 +290,6 @@ def di_stagione():
 
 
 if __name__ == "__main__":
-    for draw in (eritrina, eritrina_verde, eritrina_potata, ficus, olivo, palma, palma_secca, oleandro, oleandro_verde, pino, agrumi, agrumi_verdi, agrumi_zagara, siepe, di_stagione):
+    for draw in (eritrina, eritrina_verde, eritrina_potata, ficus, olivo, palma, palma_secca, oleandro, oleandro_verde, pino, agrumi, agrumi_verdi, agrumi_zagara, siepe, di_stagione, frutteto):
         draw()
     print("leaves written to", OUT)

@@ -15,7 +15,7 @@ import java.util.List;
  */
 public record Pagina(String id, List<Voce> voci) {
 	public enum Tipo {
-		TITOLO, TESTO, PICCOLO, BUONO, MALE, AVVISO, DATO, TASTO, RIGA
+		TITOLO, TESTO, PICCOLO, BUONO, MALE, AVVISO, DATO, TASTO, RIGA, DISEGNO
 	}
 
 	/** One thing on it. For {@code DATO} the text is the name and {@code valore} the figure; for {@code TASTO} {@code azione} is what it asks for. */
@@ -67,8 +67,18 @@ public record Pagina(String id, List<Voce> voci) {
 			return add(Tipo.DATO, name, value, "");
 		}
 
+		/** The same with a square of a colour before the name: the legend of a map. */
+		public Penna dato(Component name, Component value, int rgb) {
+			return add(Tipo.DATO, name, value, "#" + Integer.toHexString(rgb & 0xFFFFFF));
+		}
+
 		public Penna tasto(Component t, String action) {
 			return add(Tipo.TASTO, t, Component.empty(), action);
+		}
+
+		/** A map, a chart: its places to touch ask for their own actions. */
+		public Penna disegno(Disegno d) {
+			return add(Tipo.DISEGNO, Component.literal(d.testo()), Component.empty(), "");
 		}
 
 		public Penna riga() {

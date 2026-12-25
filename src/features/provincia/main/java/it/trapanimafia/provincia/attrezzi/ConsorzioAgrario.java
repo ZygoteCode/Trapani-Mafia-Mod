@@ -88,6 +88,13 @@ public final class ConsorzioAgrario {
 		return SetUps.FAR + "consorzio_agrario/" + town;
 	}
 
+	/** Where the shop of a town is, as far as one knows: where it stands, or the first of its places. */
+	public static int[] dove(String town) {
+		BlockPos up = SetUps.posto(nome(town));
+		SetUps.SetUp s = up != null || Lotti.di(Comuni.of(town)).isEmpty() ? null : di(town);
+		return up != null ? new int[] {up.getX(), up.getZ()} : s == null ? null : new int[] {s.x(), s.z()};
+	}
+
 	/** The shop of a town, or null where there is no room for it. */
 	public static SetUps.SetUp di(String town) {
 		List<int[]> spots = Laboratorio.consorzio(town);

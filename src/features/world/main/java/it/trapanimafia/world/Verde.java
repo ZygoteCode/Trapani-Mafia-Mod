@@ -37,6 +37,8 @@ public final class Verde {
 	/** The palms (VE-04 to VE-06), from tools/gen_palme.py: their crowns of fronds in many blocks, their trunks, the dwarf palm of the beds. */
 	public static ChiomaBlock CHIOMA_DATTERO, CHIOMA_CANARIE, CHIOMA_WASHINGTONIA, PALMA_NANA;
 	public static Block TRONCO_DATTERO, TRONCO_CANARIE, TRONCO_WASHINGTONIA;
+	/** The crowns of the fruit trees one plants (phase 25), by name: the tree, or the tree and "_fiore", "_frutto"; "rami" for those that are bare. The generator never lays these. */
+	public static final java.util.Map<String, Block> FRUTTETO = new java.util.LinkedHashMap<>();
 	/** The hedges of pittosporum: as high as a man, in blocks of leaves, and clipped at the knee round the beds. */
 	public static Block FOGLIE_SIEPE, SIEPE;
 
@@ -57,6 +59,10 @@ public final class Verde {
 		FOGLIE_OLEANDRO_VERDE = leaves("foglie_oleandro_verde", MapColor.PLANT);
 		FOGLIE_AGRUMI_VERDI = leaves("foglie_agrumi_verdi", MapColor.PLANT);
 		FOGLIE_AGRUMI_ZAGARA = leaves("foglie_agrumi_zagara", MapColor.PLANT);
+		for (String name : java.util.List.of("limone", "mandorlo", "mandorlo_fiore", "mandorlo_frutto", "fico", "fico_frutto", "melograno", "melograno_fiore", "melograno_frutto", "nespolo", "nespolo_frutto", "gelso",
+				"gelso_frutto", "rami")) {
+			FRUTTETO.put(name, leaves("foglie_" + name, name.equals("rami") ? MapColor.WOOD : MapColor.PLANT));
+		}
 		CHIOMA_DATTERO = crown("chioma_dattero", Chiome.DATTERO.length);
 		CHIOMA_CANARIE = crown("chioma_canarie", Chiome.CANARIE.length);
 		CHIOMA_WASHINGTONIA = crown("chioma_washingtonia", Chiome.WASHINGTONIA.length);

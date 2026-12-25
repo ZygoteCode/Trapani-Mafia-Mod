@@ -135,7 +135,7 @@ public final class Podere {
 	/** How many kilos it gives this year. */
 	int resa(long day) {
 		double year = filiera().annata(day), cared = 0.22 + 0.55 * salute / 100 + 0.23 * Math.min(1, potate / (double) POTATE);
-		return (int) Math.round(dove().mq() / 10_000.0 * coltura().resa * year * cared / 10) * 10;
+		return (int) Math.round(dove().mq() / 10_000.0 * coltura().resa * dove().varieta().resa * year * cared / 10) * 10;
 	}
 
 	/** Whether the pruning, that gives a quarter of the harvest, can be done now. */
@@ -176,13 +176,17 @@ public final class Podere {
 
 	/** How good what is in the crates is: the sugar of the grapes, the yield of the olives. It falls when it waits. */
 	public double qualita(long day) {
-		double base = coltura() == Coltura.VITE ? 19.4 : 14.4, late = 0;
-		if (coltura() == Coltura.VITE) { // picked at the end of the season it is sweeter
-			for (long d = day; filiera().raccoglie(d - 1) && late < 5; d--) {
-				late++;
-			}
+		double base = coltura() == Coltura.VITE ? 19.4 : 14.4;
+		return Math.round((base + salute / 100 * 2.2 + tardi(colte > 0 && cassette > 0 ? colte : day) * dove().varieta().dolce - Math.max(0, day - colte - 1) * 1.1) * 10) / 10.0;
+	}
+
+	/** How many days of the season have gone by: what is picked at its end is sweeter, or gives more oil; at its beginning it is fresher. */
+	public int tardi(long day) {
+		int late = 0;
+		for (long d = day; filiera().raccoglie(d - 1) && late < 5; d--) {
+			late++;
 		}
-		return Math.round((base + salute / 100 * 2.2 + late * 0.25 - Math.max(0, day - colte - 1) * 1.1) * 10) / 10.0;
+		return late;
 	}
 
 	/** Cuts the weeds. */

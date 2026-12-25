@@ -39,6 +39,25 @@ Lo studio è in [studi/IMPRESA_TERRA_LAVORO.md](studi/IMPRESA_TERRA_LAVORO.md). 
 - **Conti provati** (`PodereTest`, 40 poderi per quattro anni, senza affitto né prezzo della terra): circa 420 euro l'anno a chi raccoglie soltanto, 1.050 a chi passa ogni nove giorni, 1.230 a chi segue tutto.
 - **Anteprima**: `TRAPANI_PAESE="poderi/<comune>/<n>[/libero]"`. Pezzi: `tools/gen_podere.py`.
 
+## Il catasto, i prezzi, le varietà (25 dicembre 2026)
+- **App «Campagna»** (`Campagna`): la tua terra, i terreni del comune dove sei, gli orti, il Consorzio agrario, le colture della provincia. Altre classi ci aggiungono le loro righe con `Campagna.voci`.
+- **I disegni** (`realestate/compra/Disegno`): rettangoli, forme piene, linee, parole e punti da toccare, scritti come testo in una riga della pagina; il server disegna, lo schermo non sa di che si tratta. Al massimo 24.000 caratteri: `CatastoTest` lo controlla su tutte le mappe.
+- **`Mappale`**: l'estratto (bordi veri della mappa, strade, case, numeri inventati, scala) e la mappa del comune con i terreni colorati per come si prendono.
+- **Il prezzo** (`PrezzoTerra`): 1 è quello di `terre.json`; ogni anno si muove per coltura in tutta la provincia e per comune, e un'annata magra lo abbassa. In ottant'anni di prova va da 0,79 a 1,19 e non salta mai più del 17%.
+- **Il riesame** (`Affare`): tre giorni per chiederlo, 16 euro di marca (da verificare), tre per la risposta; accolto circa una volta su quattro, e solo se mancavano al più tre punti.
+- **Isole**: a Favignana e Pantelleria l'uva e le olive le ritira un camioncino al cancello, come le arance: niente trattore. A Pantelleria c'è lo zibibbo ad alberello.
+- **Agrumeti**: sulla mappa sono pochi e grandissimi; se ne affitta una parte (fino a 8.000 metri quadri), quinta particella di Trapani e di Marsala.
+- **Varietà** (`Varieta`, `terra/regole.json`): grillo, catarratto, inzolia, Nero d'Avola (dove la mappa ha l'uva nera), zibibbo; nocellara, cerasuola, biancolilla; arancio biondo. Prezzo, resa e quanto addolciscono per ogni giorno di stagione: numeri nostri, da verificare.
+
+## Il frutteto (`Frutteto`, `Albero`, `Specie`, 25 dicembre 2026)
+- **Dove**: `podere/appezzamenti.json`, tre pezzi di 24×18 metri per comune, scritti da `FruttetoTest.theBareLand` con `TRAPANI_FRUTTETI=1`. `CampagnaInPaeseTest` prova che sul terreno vero ci stiano tutti e dodici gli alberi.
+- **Crescere**: un anno è di 28 giorni. Piantina (1), alberello (2), albero con i primi frutti (3), albero intero (4). Chi compra una pianta di due anni la paga più del triplo.
+- **Frutti**: mandorle con il guscio, fichi, fichi d'India con le spine (senza guanti se ne colgono due alla volta), limoni, arance, melograni, nespole, gelsi neri, capperi freschi. Resa piena da 18 a 56 pezzi l'anno; metà nel primo anno di frutto, il 10% in più se potato, meno se soffre la sete.
+- **Capperi**: dopo le nove metà sono già aperti.
+- **Aspetto** (`Chioma`): i giovani sono pezzi di Blockbench (`tools/gen_terra.py`), i grandi un tronco sottile con blocchi di foglie (`Verde.FRUTTETO`, `tools/gen_verde_textures.py`): verdi, in fiore, con i frutti, spogli. Il mandorlo fiorisce nei primi tre giorni dell'anno.
+- **Erbe** (`Erbe`, `Campo`): tre ciuffi di finocchietto (marzo-maggio) e tre di origano (maggio-luglio) intorno a ogni terreno; una settimana per ricrescere.
+- **Anteprima**: `TRAPANI_PAESE="frutteto/<comune>/<n>/<anni>"`.
+
 ## L'impresa (`provincia/impresa`)
 - **Cassa propria**: vive un giorno alla volta anche quando il giocatore non c'è (`Impresa.avanza`). Finché non incassa e non ha un laboratorio non costa nulla.
 - **Vendite**: `Imprese.vende` è il solo passaggio per ciò che si coltiva (poderi, ordini, cassette). Con l'impresa va in cassa e nei libri; senza, si può vendere fino a 2.000 euro l'anno, poi richiamo e trattenuta del 10%.

@@ -516,6 +516,19 @@ class CityPreviewTest {
 				for (var thing : it.trapanimafia.provincia.orto.Lotti.diTutti(comune, now.day())) {
 					System.out.println("orto " + thing.id() + " a " + thing.x() + "," + thing.z() + " " + (thing.x() >= x0 && thing.x() < x1 && thing.z() >= z0 && thing.z() < z1 ? town.raise(thing) : "fuori"));
 				}
+			} else if (v[0].equals("frutteto")) { // frutteto/comune/n/years: an orchard with all the trees there are, on the day
+				var land = it.trapanimafia.provincia.podere.Appezzamento.di(v[1] + "/" + v[2]);
+				System.out.println("frutteto a " + land.x() + "," + land.z());
+				for (var thing : it.trapanimafia.provincia.podere.Campo.frutteto(land, now.day(), Integer.parseInt(v[3]))) {
+					boolean raised = town.raise(thing);
+					up += raised ? 1 : 0;
+					if (!raised) {
+						System.out.println("  non sta: " + thing.id());
+					}
+				}
+				for (var thing : it.trapanimafia.provincia.podere.Campo.erbe(land, now.day())) {
+					up += thing.x() >= x0 && thing.x() < x1 && thing.z() >= z0 && thing.z() < z1 && town.raise(thing) ? 1 : 0;
+				}
 			} else if (v[0].equals("cortile")) { // cortile/x/z: the garden of who has a home, in its planters
 				int px = Integer.parseInt(v[1]), pz = Integer.parseInt(v[2]), py = it.trapanimafia.world.CityTerrain.groundY(px, pz) + 1;
 				String[] beds = {"cassone_pomodori_4", "cassone_pomodori_3", "cassone_basilico_4", "cassone_terra", "cassone_zucchine_4", "cassone_melanzane_4", "cassone_lattuga_4", "cassone_erbacce"};

@@ -26,6 +26,13 @@
 - **L'orto nel cortile di casa**: fino a sedici cassoni, dove vuoi tu, purché vedano il cielo.
 - **Il capanno**: gli attrezzi restano lì. Il lucchetto lo hai tu.
 - **La domenica dei vicini**: tre pomodori contro una ricotta, e si diventa amici.
+- **Il tuo frutteto**: compri un pezzo di terra nuda, scavi dodici buche, scegli fra nove alberi. Poi aspetti: il mandorlo fiorisce a gennaio, le mandorle arrivano al quarto anno.
+- **I capperi all'alba**: dopo le nove si sono già aperti. **I fichi d'India** con i guanti.
+- **Origano e finocchietto** intorno ai paesi: un mazzetto, e la radice resta.
+- **La mappa catastale nel telefono**: tocca un quadratino e vedi il campo, i vicini, la strada.
+- **La terra cambia prezzo** ogni anno. Se il bando va male, chiedi di rifare i conti: qualche volta erano sbagliati.
+- **Vigne a Pantelleria e a Favignana**, agrumeti a Trapani e a Marsala.
+- **Che cosa coltiva ogni paese**, con i colori e i prezzi del giorno.
 - Il laboratorio delle conserve adesso si vede anche a Trapani: prima nasceva dentro una casa.
 
 ### La vita del Comune (fase 24)

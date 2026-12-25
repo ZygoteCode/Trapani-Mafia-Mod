@@ -149,5 +149,705 @@
       "valore": 60,
       "verificato": false
     }
+  },
+  "varieta": {
+    "grillo": {
+      "coltura": {
+        "valore": "vite",
+        "verificato": true
+      },
+      "prezzo": {
+        "valore": 1.08,
+        "verificato": false
+      },
+      "resa": {
+        "valore": 1.0,
+        "verificato": false
+      },
+      "dolce": {
+        "valore": 0.34,
+        "verificato": false
+      },
+      "nera": {
+        "valore": false,
+        "verificato": true
+      },
+      "comuni": {
+        "valore": [],
+        "verificato": false
+      }
+    },
+    "catarratto": {
+      "coltura": {
+        "valore": "vite",
+        "verificato": true
+      },
+      "prezzo": {
+        "valore": 0.95,
+        "verificato": false
+      },
+      "resa": {
+        "valore": 1.08,
+        "verificato": false
+      },
+      "dolce": {
+        "valore": 0.22,
+        "verificato": false
+      },
+      "nera": {
+        "valore": false,
+        "verificato": true
+      },
+      "comuni": {
+        "valore": [],
+        "verificato": false
+      }
+    },
+    "inzolia": {
+      "coltura": {
+        "valore": "vite",
+        "verificato": true
+      },
+      "prezzo": {
+        "valore": 1.0,
+        "verificato": false
+      },
+      "resa": {
+        "valore": 1.0,
+        "verificato": false
+      },
+      "dolce": {
+        "valore": 0.16,
+        "verificato": false
+      },
+      "nera": {
+        "valore": false,
+        "verificato": true
+      },
+      "comuni": {
+        "valore": [],
+        "verificato": false
+      }
+    },
+    "nero_davola": {
+      "coltura": {
+        "valore": "vite",
+        "verificato": true
+      },
+      "prezzo": {
+        "valore": 1.12,
+        "verificato": false
+      },
+      "resa": {
+        "valore": 0.96,
+        "verificato": false
+      },
+      "dolce": {
+        "valore": 0.28,
+        "verificato": false
+      },
+      "nera": {
+        "valore": true,
+        "verificato": true
+      },
+      "comuni": {
+        "valore": [],
+        "verificato": false
+      }
+    },
+    "zibibbo": {
+      "coltura": {
+        "valore": "vite",
+        "verificato": true
+      },
+      "prezzo": {
+        "valore": 1.6,
+        "verificato": false
+      },
+      "resa": {
+        "valore": 0.7,
+        "verificato": false
+      },
+      "dolce": {
+        "valore": 0.42,
+        "verificato": false
+      },
+      "nera": {
+        "valore": false,
+        "verificato": true
+      },
+      "comuni": {
+        "valore": [
+          "pantelleria"
+        ],
+        "verificato": false
+      }
+    },
+    "nocellara": {
+      "coltura": {
+        "valore": "olivo",
+        "verificato": true
+      },
+      "prezzo": {
+        "valore": 1.1,
+        "verificato": false
+      },
+      "resa": {
+        "valore": 1.0,
+        "verificato": false
+      },
+      "dolce": {
+        "valore": 0.1,
+        "verificato": false
+      },
+      "nera": {
+        "valore": false,
+        "verificato": true
+      },
+      "comuni": {
+        "valore": [],
+        "verificato": false
+      }
+    },
+    "cerasuola": {
+      "coltura": {
+        "valore": "olivo",
+        "verificato": true
+      },
+      "prezzo": {
+        "valore": 1.0,
+        "verificato": false
+      },
+      "resa": {
+        "valore": 1.04,
+        "verificato": false
+      },
+      "dolce": {
+        "valore": 0.16,
+        "verificato": false
+      },
+      "nera": {
+        "valore": false,
+        "verificato": true
+      },
+      "comuni": {
+        "valore": [],
+        "verificato": false
+      }
+    },
+    "biancolilla": {
+      "coltura": {
+        "valore": "olivo",
+        "verificato": true
+      },
+      "prezzo": {
+        "valore": 0.95,
+        "verificato": false
+      },
+      "resa": {
+        "valore": 1.06,
+        "verificato": false
+      },
+      "dolce": {
+        "valore": 0.12,
+        "verificato": false
+      },
+      "nera": {
+        "valore": false,
+        "verificato": true
+      },
+      "comuni": {
+        "valore": [],
+        "verificato": false
+      }
+    },
+    "arancio_biondo": {
+      "coltura": {
+        "valore": "agrumi",
+        "verificato": true
+      },
+      "prezzo": {
+        "valore": 1.0,
+        "verificato": false
+      },
+      "resa": {
+        "valore": 1.0,
+        "verificato": false
+      },
+      "dolce": {
+        "valore": 0.0,
+        "verificato": false
+      },
+      "nera": {
+        "valore": false,
+        "verificato": true
+      },
+      "comuni": {
+        "valore": [],
+        "verificato": false
+      }
+    }
+  },
+  "terra": {
+    "minimo": {
+      "valore": 0.78,
+      "verificato": false
+    },
+    "massimo": {
+      "valore": 1.3,
+      "verificato": false
+    },
+    "riesame": {
+      "valore": 16,
+      "verificato": false,
+      "nota": "La marca da bollo sull'istanza"
+    },
+    "riesame_giorni": {
+      "valore": 3,
+      "verificato": false
+    }
+  },
+  "frutti": {
+    "mandorlo": {
+      "prezzo": {
+        "valore": 16,
+        "verificato": false
+      },
+      "primo": {
+        "valore": 3,
+        "verificato": false,
+        "nota": "anni di gioco prima dei primi frutti"
+      },
+      "pieno": {
+        "valore": 5,
+        "verificato": false
+      },
+      "resa": {
+        "valore": 26,
+        "verificato": false
+      },
+      "raccolta": {
+        "valore": [
+          8,
+          9
+        ],
+        "verificato": false
+      },
+      "potatura": {
+        "valore": [
+          10,
+          12
+        ],
+        "verificato": false
+      },
+      "sete": {
+        "valore": 2,
+        "verificato": false
+      },
+      "ogni": {
+        "valore": 0,
+        "verificato": false
+      },
+      "oggetto": {
+        "valore": "trapani_mafia:mandorle_guscio",
+        "verificato": true
+      }
+    },
+    "fico": {
+      "prezzo": {
+        "valore": 14,
+        "verificato": false
+      },
+      "primo": {
+        "valore": 2,
+        "verificato": false,
+        "nota": "anni di gioco prima dei primi frutti"
+      },
+      "pieno": {
+        "valore": 4,
+        "verificato": false
+      },
+      "resa": {
+        "valore": 27,
+        "verificato": false
+      },
+      "raccolta": {
+        "valore": [
+          7,
+          9
+        ],
+        "verificato": false
+      },
+      "potatura": {
+        "valore": [
+          1,
+          2
+        ],
+        "verificato": false
+      },
+      "sete": {
+        "valore": 3,
+        "verificato": false
+      },
+      "ogni": {
+        "valore": 2,
+        "verificato": false,
+        "nota": "un giorno di gioco vale circa due settimane dell'anno: gli otto o dieci giorni veri tra una raccolta e l'altra diventano uno o due"
+      },
+      "oggetto": {
+        "valore": "trapani_mafia:fichi",
+        "verificato": true
+      }
+    },
+    "ficodindia": {
+      "prezzo": {
+        "valore": 6,
+        "verificato": false
+      },
+      "primo": {
+        "valore": 2,
+        "verificato": false,
+        "nota": "anni di gioco prima dei primi frutti"
+      },
+      "pieno": {
+        "valore": 3,
+        "verificato": false
+      },
+      "resa": {
+        "valore": 28,
+        "verificato": false
+      },
+      "raccolta": {
+        "valore": [
+          8,
+          11
+        ],
+        "verificato": false
+      },
+      "potatura": {
+        "valore": [
+          6,
+          6
+        ],
+        "verificato": false
+      },
+      "sete": {
+        "valore": 1,
+        "verificato": false
+      },
+      "ogni": {
+        "valore": 0,
+        "verificato": false
+      },
+      "oggetto": {
+        "valore": "trapani_mafia:ficodindia_spine",
+        "verificato": true
+      }
+    },
+    "limone": {
+      "prezzo": {
+        "valore": 18,
+        "verificato": false
+      },
+      "primo": {
+        "valore": 3,
+        "verificato": false,
+        "nota": "anni di gioco prima dei primi frutti"
+      },
+      "pieno": {
+        "valore": 5,
+        "verificato": false
+      },
+      "resa": {
+        "valore": 45,
+        "verificato": false
+      },
+      "raccolta": {
+        "valore": [
+          11,
+          5
+        ],
+        "verificato": false
+      },
+      "potatura": {
+        "valore": [
+          3,
+          4
+        ],
+        "verificato": false
+      },
+      "sete": {
+        "valore": 9,
+        "verificato": false
+      },
+      "ogni": {
+        "valore": 4,
+        "verificato": false,
+        "nota": "un giorno di gioco vale circa due settimane dell'anno: gli otto o dieci giorni veri tra una raccolta e l'altra diventano uno o due"
+      },
+      "oggetto": {
+        "valore": "trapani_mafia:limoni",
+        "verificato": true
+      }
+    },
+    "arancio": {
+      "prezzo": {
+        "valore": 18,
+        "verificato": false
+      },
+      "primo": {
+        "valore": 3,
+        "verificato": false,
+        "nota": "anni di gioco prima dei primi frutti"
+      },
+      "pieno": {
+        "valore": 5,
+        "verificato": false
+      },
+      "resa": {
+        "valore": 36,
+        "verificato": false
+      },
+      "raccolta": {
+        "valore": [
+          11,
+          3
+        ],
+        "verificato": false
+      },
+      "potatura": {
+        "valore": [
+          3,
+          5
+        ],
+        "verificato": false
+      },
+      "sete": {
+        "valore": 9,
+        "verificato": false
+      },
+      "ogni": {
+        "valore": 0,
+        "verificato": false
+      },
+      "oggetto": {
+        "valore": "trapani_mafia:arance",
+        "verificato": true
+      }
+    },
+    "melograno": {
+      "prezzo": {
+        "valore": 17,
+        "verificato": false
+      },
+      "primo": {
+        "valore": 2,
+        "verificato": false,
+        "nota": "anni di gioco prima dei primi frutti"
+      },
+      "pieno": {
+        "valore": 4,
+        "verificato": false
+      },
+      "resa": {
+        "valore": 18,
+        "verificato": false
+      },
+      "raccolta": {
+        "valore": [
+          9,
+          11
+        ],
+        "verificato": false
+      },
+      "potatura": {
+        "valore": [
+          1,
+          2
+        ],
+        "verificato": false
+      },
+      "sete": {
+        "valore": 3,
+        "verificato": false
+      },
+      "ogni": {
+        "valore": 0,
+        "verificato": false
+      },
+      "oggetto": {
+        "valore": "trapani_mafia:melograni",
+        "verificato": true
+      }
+    },
+    "nespolo": {
+      "prezzo": {
+        "valore": 17,
+        "verificato": false
+      },
+      "primo": {
+        "valore": 3,
+        "verificato": false,
+        "nota": "anni di gioco prima dei primi frutti"
+      },
+      "pieno": {
+        "valore": 4,
+        "verificato": false
+      },
+      "resa": {
+        "valore": 24,
+        "verificato": false
+      },
+      "raccolta": {
+        "valore": [
+          4,
+          5
+        ],
+        "verificato": false
+      },
+      "potatura": {
+        "valore": [
+          6,
+          7
+        ],
+        "verificato": false
+      },
+      "sete": {
+        "valore": 5,
+        "verificato": false
+      },
+      "ogni": {
+        "valore": 0,
+        "verificato": false
+      },
+      "oggetto": {
+        "valore": "trapani_mafia:nespole",
+        "verificato": true
+      }
+    },
+    "gelso": {
+      "prezzo": {
+        "valore": 15,
+        "verificato": false
+      },
+      "primo": {
+        "valore": 4,
+        "verificato": false,
+        "nota": "anni di gioco prima dei primi frutti"
+      },
+      "pieno": {
+        "valore": 6,
+        "verificato": false
+      },
+      "resa": {
+        "valore": 30,
+        "verificato": false
+      },
+      "raccolta": {
+        "valore": [
+          5,
+          7
+        ],
+        "verificato": false
+      },
+      "potatura": {
+        "valore": [
+          12,
+          2
+        ],
+        "verificato": false
+      },
+      "sete": {
+        "valore": 3,
+        "verificato": false
+      },
+      "ogni": {
+        "valore": 2,
+        "verificato": false,
+        "nota": "un giorno di gioco vale circa due settimane dell'anno: gli otto o dieci giorni veri tra una raccolta e l'altra diventano uno o due"
+      },
+      "oggetto": {
+        "valore": "trapani_mafia:gelsi",
+        "verificato": true
+      }
+    },
+    "cappero": {
+      "prezzo": {
+        "valore": 8,
+        "verificato": false
+      },
+      "primo": {
+        "valore": 1,
+        "verificato": false,
+        "nota": "anni di gioco prima dei primi frutti"
+      },
+      "pieno": {
+        "valore": 3,
+        "verificato": false
+      },
+      "resa": {
+        "valore": 56,
+        "verificato": false
+      },
+      "raccolta": {
+        "valore": [
+          5,
+          10
+        ],
+        "verificato": false
+      },
+      "potatura": {
+        "valore": [
+          11,
+          1
+        ],
+        "verificato": false
+      },
+      "sete": {
+        "valore": 1,
+        "verificato": false
+      },
+      "ogni": {
+        "valore": 2,
+        "verificato": false,
+        "nota": "un giorno di gioco vale circa due settimane dell'anno: gli otto o dieci giorni veri tra una raccolta e l'altra diventano uno o due"
+      },
+      "oggetto": {
+        "valore": "trapani_mafia:capperi_freschi",
+        "verificato": true
+      }
+    }
+  },
+  "frutteto": {
+    "prezzo": {
+      "valore": 1100,
+      "verificato": false,
+      "nota": "un pezzo di 24 per 18 metri, per dodici alberi"
+    },
+    "spese": {
+      "valore": 150,
+      "verificato": false
+    },
+    "irriga": {
+      "valore": 6,
+      "verificato": false
+    },
+    "adulto": {
+      "valore": 3.2,
+      "verificato": false,
+      "nota": "quante volte costa un albero che ha gia' due anni"
+    },
+    "potatura_percento": {
+      "valore": 10,
+      "verificato": false
+    },
+    "mano": {
+      "valore": 6,
+      "verificato": false
+    },
+    "mano_panaro": {
+      "valore": 8,
+      "verificato": false
+    }
   }
 }

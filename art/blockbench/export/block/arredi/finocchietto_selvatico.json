@@ -1,0 +1,470 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "trapani_mafia:block/arredi/frutteto_foglie",
+		"particle": "trapani_mafia:block/arredi/frutteto_foglie"
+	},
+	"elements": [
+		{
+			"name": "ciuffo_0_a",
+			"from": [
+				2,
+				0,
+				6
+			],
+			"to": [
+				8,
+				13,
+				6.02
+			],
+			"rotation": {
+				"angle": 45,
+				"axis": "y",
+				"origin": [
+					5,
+					0,
+					6
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "ciuffo_0_b",
+			"from": [
+				2,
+				0,
+				6
+			],
+			"to": [
+				8,
+				13,
+				6.02
+			],
+			"rotation": {
+				"angle": -45,
+				"axis": "y",
+				"origin": [
+					5,
+					0,
+					6
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "ciuffo_0_c",
+			"from": [
+				4.1,
+				1.82,
+				5.1
+			],
+			"to": [
+				5.9,
+				11.7,
+				6.9
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "ciuffo_1_a",
+			"from": [
+				8.2,
+				0,
+				6
+			],
+			"to": [
+				13.8,
+				11.4,
+				6.02
+			],
+			"rotation": {
+				"angle": 45,
+				"axis": "y",
+				"origin": [
+					11,
+					0,
+					6
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "ciuffo_1_b",
+			"from": [
+				8.2,
+				0,
+				6
+			],
+			"to": [
+				13.8,
+				11.4,
+				6.02
+			],
+			"rotation": {
+				"angle": -45,
+				"axis": "y",
+				"origin": [
+					11,
+					0,
+					6
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "ciuffo_1_c",
+			"from": [
+				10.16,
+				1.596,
+				5.16
+			],
+			"to": [
+				11.84,
+				10.26,
+				6.84
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "ciuffo_2_a",
+			"from": [
+				4.8,
+				0,
+				11
+			],
+			"to": [
+				11.2,
+				14.6,
+				11.02
+			],
+			"rotation": {
+				"angle": 45,
+				"axis": "y",
+				"origin": [
+					8,
+					0,
+					11
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "ciuffo_2_b",
+			"from": [
+				4.8,
+				0,
+				11
+			],
+			"to": [
+				11.2,
+				14.6,
+				11.02
+			],
+			"rotation": {
+				"angle": -45,
+				"axis": "y",
+				"origin": [
+					8,
+					0,
+					11
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "ciuffo_2_c",
+			"from": [
+				7.04,
+				2.044,
+				10.04
+			],
+			"to": [
+				8.96,
+				13.14,
+				11.96
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						4,
+						8,
+						8,
+						12
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

@@ -592,11 +592,12 @@ Il sindaco eletto dai giocatori e dai cittadini, i consigli, le campagne, il vot
 
 **Comprare, affittare e coltivare la terra** [IT-9-15]
 ✅ **I poderi** [IT-9, IT-10, IT-11, IT-12, IT-13, IT-14, IT-15] (v0.11.0: `provincia/podere`: vigne e uliveti della mappa, interi e con i loro bordi, in 23 comuni; in vendita con la prelazione del confinante e il rogito dal notaio, in affitto da un anziano, a bando quelli abbandonati; pozzo con il permesso del Genio Civile, consorzio con il turno della paratoia, richiamo e multa. Prezzi e rese in `podere/terre.json`, tutti ancora con `verificato: false`).
-⏳ La mappa catastale nel telefono; il ricorso contro la graduatoria; un prezzo che cambia con gli anni; terra a Favignana e Pantelleria, dove la mappa non ha vigne né uliveti disegnati; agrumeti, che la mappa non segna alla misura giusta (le regole ci sono già).
+✅ **Il catasto nel telefono, il riesame, il prezzo che cambia, le isole, gli agrumeti** [IT-9, IT-15] (25 dicembre 2026, [docs/TERRA.md](TERRA.md): app «Campagna» con la mappa dei terreni di ogni comune e l'estratto di ogni particella disegnato dai bordi veri; il prezzo della terra sale e scende di anno in anno, con il grafico degli ultimi otto; chi perde il bando chiede il riesame entro tre giorni, e una volta su tre i conti erano sbagliati; quattro vigne a Pantelleria, quattro campi a Favignana, un agrumeto in affitto a Trapani e uno a Marsala).
 
 **Frutteto, uliveto, vigna** [IT-16-21]
 ✅ **Potare, zappare, raccogliere, portare** [IT-17, IT-18, IT-19] (v0.11.0: potatura con le cesoie nei mesi giusti, erbacce, sete, un malanno per coltura; raccolta a mano o con una squadra in regola; il trattore va alla cantina o al frantoio, si vendono le olive o si torna con il proprio olio).
-⏳ Alberi piantati da sé che crescono in cicli [IT-16]; varietà d'uva e di oliva; la cantina e il vino liquoroso [IT-20]; i capperi a scalare e le erbe [IT-21].
+✅ **Alberi piantati da sé, varietà, capperi, erbe** [IT-16, IT-19, IT-21] (25 dicembre 2026: `Frutteto`: settantacinque terreni nudi, tre per comune, isole comprese; dodici buche e nove specie in quattro età, con fiori, frutti e rami spogli secondo il mese; i primi frutti dopo uno, due, tre o quattro anni di gioco; potare vale il 10%; i capperi si colgono all'alba, ogni due giorni, da maggio a ottobre; origano e finocchietto intorno ai terreni nudi. Nove varietà di uva, olive e agrumi con prezzo, resa e dolcezza propri).
+⏳ La cantina e il vino liquoroso [IT-20].
 
 **Trasformare** [IT-22-27]
 ✅ **Il cortile della salsa** [IT-22, IT-23, IT-24] (v0.11.0: `Salsa`, `Dispensa`: la quadara sui mattoni con quattro momenti da prendere al volo, lo *strattu* e i pomodori secchi che vogliono tre giorni di sole veri del meteo, le melanzane sott'olio; un rito, senza istruzioni; quello che si fa in casa è per casa e per i regali).
@@ -617,7 +618,8 @@ Il sindaco eletto dai giocatori e dai cittadini, i consigli, le campagne, il vot
 
 **Legge, antimafia e città** [IT-48-55]
 ✅ **Chi denuncia non è solo** [IT-48, IT-50] (v0.11.0: qualcuno può chiedere soldi a un'impresa che va bene; pagare non è previsto: si denuncia con l'associazione, il Fondo di solidarietà rimborsa i danni e il paese compra di più. Chi è nella white list non viene avvicinato e può partecipare alle gare del Comune, con buste, ribasso anomalo, penali).
-⏳ Il racket sui poderi; l'usura e il mutuo del Fondo [IT-49]; il lavoro dei giocatori nella cooperativa «Terra Ritrovata» [IT-51]; le società tra giocatori [IT-52]; il mercato locale che reagisce ai prezzi del giocatore [IT-53]; le fiere e la Camera di Commercio [IT-54: lo spaccio del Consorzio agrario c'è, uno per paese]; le colture e i prezzi di ogni comune della provincia [IT-55].
+⏳ Il racket sui poderi; l'usura e il mutuo del Fondo [IT-49]; il lavoro dei giocatori nella cooperativa «Terra Ritrovata» [IT-51]; le società tra giocatori [IT-52]; il mercato locale che reagisce ai prezzi del giocatore [IT-53]; le fiere e la Camera di Commercio [IT-54: lo spaccio del Consorzio agrario c'è, uno per paese].
+✅ **Le colture di ogni comune** [IT-55] (25 dicembre 2026: la mappa della provincia nel telefono, ogni comune nel colore di ciò di cui vive di più, con parte, prezzo di oggi, annata e prezzo della terra).
 
 **Regole**: ogni valore economico e fiscale è in un file di dati con il campo `verificato`; nessun marchio, nessuna persona o azienda reale; il caporalato non è un mestiere; le conserve sono un rito, senza istruzioni; le organizzazioni restano fittizie e mai in un comune vero.
 

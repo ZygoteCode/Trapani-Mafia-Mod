@@ -151,6 +151,96 @@ def _():
     return s
 
 
+def frutti(seed, colour, spots, leaf=(86, 140, 62), stalk=(110, 78, 46), outline=(56, 34, 22), radius=2.9):
+    """Three pieces of fruit, a leaf."""
+    def draw():
+        s = Sprite(seed)
+        for x, y in ((5, 10.4), (10.6, 10.8), (8, 6.2)):
+            s.ellipse(x, y, radius, radius, colour)
+            s.px(int(x) - 1, int(y) - 1, tuple(min(255, c + 46) for c in colour))
+        s.speckle(spots, 12)
+        s.px(8, 3, stalk), s.px(8, 2, stalk), s.px(9, 2, leaf), s.px(10, 2, leaf), s.px(10, 1, leaf), s.px(11, 2, leaf), s.px(11, 1, leaf)
+        s.outline(outline)
+        return s
+    return draw
+
+
+ICONE["fichi"] = frutti(2570, (96, 62, 104), (132, 92, 134))
+ICONE["melograni"] = frutti(2572, (196, 62, 48), (228, 116, 72), radius=3.1)
+ICONE["nespole"] = frutti(2573, (238, 170, 66), (210, 132, 44), radius=2.7)
+
+
+@icona("limoni")
+def _():
+    s = Sprite(2571)
+    for x, y in ((5, 10.6), (10.8, 9.4), (7.4, 5.6)):
+        s.ellipse(x, y, 3.3, 2.5, (244, 214, 58)), s.px(int(x) - 3, int(y), (222, 184, 40)), s.px(int(x) + 3, int(y), (222, 184, 40)), s.px(int(x) - 1, int(y) - 1, (255, 242, 150))
+    s.px(11, 5, (86, 140, 62)), s.px(12, 4, (86, 140, 62)), s.px(12, 5, (64, 112, 48)), s.px(11, 6, (110, 78, 46))
+    s.outline((92, 70, 18))
+    return s
+
+
+@icona("gelsi")
+def _():
+    s = Sprite(2574)
+    for x, y in ((5, 9), (10.6, 10), (8, 5.4)):
+        s.ellipse(x, y, 2.3, 3.2, (74, 30, 62))
+        for dx, dy in ((-1, -1), (1, 0), (0, 1), (-1, 2), (1, -2)):
+            s.px(int(x) + dx, int(y) + dy, (128, 52, 92))
+        s.px(int(x), int(y) - 4, (96, 140, 66))
+    s.outline((34, 14, 30))
+    return s
+
+
+@icona("mandorle_guscio")
+def _():
+    s = Sprite(2575)
+    for x, y in ((5, 10), (10.8, 10.6), (8, 5.6)):
+        s.ellipse(x, y, 2.6, 3.4, (188, 140, 86))
+        for dy in (-2, 0, 2):
+            s.px(int(x) - 1, int(y) + dy, (148, 104, 58)), s.px(int(x) + 1, int(y) + dy - 1, (150, 106, 60))
+    s.outline((76, 48, 26))
+    return s
+
+
+@icona("ficodindia_spine")
+def _():
+    s = Sprite(2576)
+    for x, y, c in ((5, 10, (206, 70, 46)), (11, 10, (232, 150, 52)), (8, 5, (190, 66, 92))):
+        s.ellipse(x, y, 2.6, 3.4, c)
+        for dx, dy in ((-1, -2), (1, -1), (-1, 1), (1, 2), (0, 0)):
+            s.px(int(x) + dx, int(y) + dy, (250, 240, 196))
+        s.rect(int(x) - 1, int(y) - 4, int(x) + 1, int(y) - 4, (120, 150, 80))
+    s.outline((70, 30, 24))
+    return s
+
+
+@icona("capperi_freschi")
+def _():
+    s = Sprite(2577)
+    for x, y in ((4, 11), (8, 12), (12, 10.6), (6, 8), (10, 7.6), (8, 4.6)):
+        s.ellipse(x, y, 1.9, 2.1, (104, 140, 72)), s.px(int(x) - 1, int(y) - 1, (160, 190, 118)), s.px(int(x), int(y) - 2, (132, 98, 58))
+    s.outline((38, 54, 26))
+    return s
+
+
+def mazzetto(seed, green, top, band):
+    def draw():
+        s = Sprite(seed)
+        for k in range(7):
+            for y in range(3 + abs(k - 3), 11):
+                s.px(5 + k - (1 if y < 7 and k < 3 else 0) + (1 if y < 7 and k > 3 else 0), y, green if (k + y) % 3 else tuple(int(c * 0.8) for c in green))
+            s.px(5 + k - (1 if k < 3 else -1 if k > 3 else 0), 2 + abs(k - 3), top), s.px(4 + k + (k > 3), 3 + abs(k - 3), top)
+        s.rect(6, 10, 10, 11, band), s.rect(7, 12, 9, 15, tuple(int(c * 0.7) for c in green))
+        s.outline((40, 52, 26))
+        return s
+    return draw
+
+
+ICONE["origano"] = mazzetto(2578, (116, 146, 86), (160, 134, 178), (206, 172, 110))
+ICONE["finocchietto"] = mazzetto(2579, (132, 176, 82), (226, 206, 66), (206, 172, 110))
+
+
 # ---------------------------------------------------------------- in the hand
 
 def staff(t, good, low=-8, high=15):
@@ -238,6 +328,45 @@ def guanti_spine():
             t.box("dito_%d%d" % (k, n), (x + 0.1 + n * 1.24, 9, z + 0.1), (1.1, (2.4, 3.2, 3, 2.2)[n], 1.6), leather, turn=turn)
         t.box("pollice_%d" % k, (x - 1.1, 5.4, z + 0.1), (1.2, 2.8, 1.5), leather, turn=turn)
     return t
+
+
+def mucchio(name, seed, colours, r=2.7, flat=1.0, spots=None, tall=False):
+    """A handful of fruit in the palm: four, one on the others, each with its light."""
+    def build():
+        t = Thing(name, seed, 64)
+        for k, (x, y, z) in enumerate(((5.2, 4.4, 6), (10.8, 4.6, 6.6), (8, 4.4, 11), (8, 4.4 + r * 1.5 * flat, 7.8))):
+            c = colours[k % len(colours)]
+            paint = ogg.mottled(c, *(spots or [c]), often=18)
+            if tall:
+                t.box("frutto_%d" % k, (x - r * 0.62, y - r, z - r * 0.62), (r * 1.24, r * 2, r * 1.24), paint), t.box("cima_%d" % k, (x - r * 0.4, y - r * 1.2, z - r * 0.4), (r * 0.8, r * 2.4, r * 0.8), paint)
+            else:
+                ogg.ball(t, "frutto_%d" % k, x, y, z, r, paint, flat)
+        t.box("picciolo", (7.7, 4.4 + r * 2.4 * flat, 7.5), (0.6, 1.6, 0.6), plain("#6E4E2E")), t.box("foglia", (8.2, 4.4 + r * 2.4 * flat + 0.8, 7.2), (2.8, 0.4, 1.4), plain("#568C3E"), turn=(0, 0, 18, (8.2, 10, 8)))
+        return t
+    return build
+
+
+for name, seed, build in (("fichi", 3740, dict(colours=("#5E3E68", "#6E4A74", "#54365E"), spots=("#84608A",))), ("limoni", 3741, dict(colours=("#F4D63A",), flat=0.8, spots=("#E2BE2C", "#FBE97E"))),
+                          ("melograni", 3742, dict(colours=("#C43E30", "#D4583A"), r=3, spots=("#E07A4A",))), ("nespole", 3743, dict(colours=("#EEAA42",), r=2.4, spots=("#D2842C", "#F8C870"))),
+                          ("gelsi", 3744, dict(colours=("#4A1E3E", "#5E2648"), r=2.1, spots=("#80345C", "#2E1228"), tall=True)), ("mandorle_guscio", 3745, dict(colours=("#BC8C56", "#C89A64"), r=2.3, spots=("#94683A",), tall=True)),
+                          ("ficodindia_spine", 3746, dict(colours=("#CE462E", "#E89634", "#BE425C"), r=2.6, spots=("#FAF0C4", "#FAF0C4"), tall=True)), ("capperi_freschi", 3747, dict(colours=("#688C48", "#76995A"), r=1.6, spots=("#A0BE76",)))):
+    MADE[name] = (mucchio(name, seed, **build), "piatto")
+
+
+def mazzo(name, seed, green, top):
+    def build():
+        t = Thing(name, seed, 64)
+        for k, (x, z, a, b) in enumerate(((8, 8, 0, 0), (6.4, 7.4, 12, 0), (9.8, 8.4, -13, 0), (8, 6.4, 0, 12), (8.4, 9.8, 0, -12))):
+            t.box("stelo_%d" % k, (x - 0.3, 1, z - 0.3), (0.6, 10, 0.6), plain("#7A8A4A"), turn=(b, 0, a, (8, 2, 8)))
+            t.box("ciuffo_%d" % k, (x - 1.2, 7 + k % 2, z - 1.2), (2.4, 6, 2.4), ogg.mottled(green, top, often=26), turn=(b, 0, a, (8, 2, 8)))
+            t.box("fiore_%d" % k, (x - 1.5, 12.6 + k % 2, z - 1.5), (3, 1.4, 3), ogg.mottled(top, green, often=30), turn=(b, 0, a, (8, 2, 8)))
+        t.box("legaccio", (6.4, 4.2, 6.4), (3.2, 1.2, 3.2), plain("#CEAC6E"))
+        return t
+    return build
+
+
+MADE["origano"] = (mazzo("origano", 3748, "#74925A", "#A086B2"), "dritto")
+MADE["finocchietto"] = (mazzo("finocchietto", 3749, "#84B052", "#E2CE42"), "dritto")
 
 
 def make(names):

@@ -1,0 +1,225 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "trapani_mafia:block/arredi/frutteto",
+		"1": "trapani_mafia:block/arredi/frutteto_foglie",
+		"particle": "trapani_mafia:block/arredi/frutteto"
+	},
+	"elements": [
+		{
+			"name": "terra",
+			"from": [
+				3,
+				0,
+				3
+			],
+			"to": [
+				13,
+				0.8,
+				13
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						0,
+						8,
+						4
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						4,
+						0,
+						8,
+						4
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						4,
+						0,
+						8,
+						4
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						4,
+						0,
+						8,
+						4
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						4,
+						0,
+						8,
+						4
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "ciuffo_0_a",
+			"from": [
+				5.5,
+				0.6,
+				8
+			],
+			"to": [
+				10.5,
+				5,
+				8.02
+			],
+			"rotation": {
+				"angle": 45,
+				"axis": "y",
+				"origin": [
+					8,
+					0.6,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						4,
+						16,
+						8
+					],
+					"texture": "#1"
+				},
+				"south": {
+					"uv": [
+						12,
+						4,
+						16,
+						8
+					],
+					"texture": "#1"
+				}
+			}
+		},
+		{
+			"name": "ciuffo_0_b",
+			"from": [
+				5.5,
+				0.6,
+				8
+			],
+			"to": [
+				10.5,
+				5,
+				8.02
+			],
+			"rotation": {
+				"angle": -45,
+				"axis": "y",
+				"origin": [
+					8,
+					0.6,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						4,
+						16,
+						8
+					],
+					"texture": "#1"
+				},
+				"south": {
+					"uv": [
+						12,
+						4,
+						16,
+						8
+					],
+					"texture": "#1"
+				}
+			}
+		},
+		{
+			"name": "ciuffo_0_c",
+			"from": [
+				6.35,
+				1.216,
+				6.35
+			],
+			"to": [
+				9.65,
+				4.56,
+				9.65
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						4,
+						16,
+						8
+					],
+					"texture": "#1"
+				},
+				"east": {
+					"uv": [
+						12,
+						4,
+						16,
+						8
+					],
+					"texture": "#1"
+				},
+				"south": {
+					"uv": [
+						12,
+						4,
+						16,
+						8
+					],
+					"texture": "#1"
+				},
+				"west": {
+					"uv": [
+						12,
+						4,
+						16,
+						8
+					],
+					"texture": "#1"
+				},
+				"up": {
+					"uv": [
+						12,
+						4,
+						16,
+						8
+					],
+					"texture": "#1"
+				},
+				"down": {
+					"uv": [
+						12,
+						4,
+						16,
+						8
+					],
+					"texture": "#1"
+				}
+			}
+		}
+	]
+}

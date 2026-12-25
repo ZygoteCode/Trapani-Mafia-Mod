@@ -127,6 +127,7 @@ final class ProvinciaApp implements PhoneApps.App {
 		PhoneApps.register(new ProvinciaApp());
 		KiteRenderer.register();
 		PhoneApps.register(new it.trapanimafia.realestate.client.PaginaApp("anticorpi", Component.translatable("trapani_mafia.phone.app.anticorpi"), 0xFF3B7A57, "Ant", 27, null, 48));
+		PhoneApps.register(new it.trapanimafia.realestate.client.PaginaApp("campagna", Component.translatable("trapani_mafia.phone.app.campagna"), 0xFF6E8E3C, "Cam", 26, null, 48));
 		PhoneApps.register(new it.trapanimafia.realestate.client.PaginaApp("giornate", Component.translatable("trapani_mafia.phone.app.giornate"), 0xFFD9822B, "Gio", 8, null, 48));
 	}
 

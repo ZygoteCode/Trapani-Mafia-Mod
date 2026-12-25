@@ -69,9 +69,9 @@ public final class Conferimento {
 		}
 
 		/** The ticket of a load of one's own: so many kilos, that good. */
-		public static Bolletta mia(Filiera f, long day, int kilos, double quality, int damage) {
+		public static Bolletta mia(Filiera f, long day, int kilos, double quality, double kind, int damage) {
 			int net = kilos * (100 - Math.clamp(damage, 0, 60)) / 100;
-			long price = Math.max(1, Math.round(f.quota(day) * (1 + Math.clamp((quality - (f.id().equals("vino") ? 20.6 : 15.4)) * 0.055, -0.4, 0.3))));
+			long price = Math.max(1, Math.round(f.quota(day) * kind * (1 + Math.clamp((quality - (f.id().equals("vino") ? 20.6 : 15.4)) * 0.055, -0.4, 0.3))));
 			return new Bolletta(3_200 + net, 3_200, quality, price, price * net);
 		}
 	}
@@ -81,6 +81,11 @@ public final class Conferimento {
 		int chili();
 
 		double qualita();
+
+		/** How dear what it carries is, one being the usual kind. */
+		default double pregio() {
+			return 1;
+		}
 
 		void arriva(ServerPlayer p, Bolletta b);
 	}
@@ -217,7 +222,7 @@ public final class Conferimento {
 
 	private static void pesa(ServerLevel city, ServerPlayer p, Viaggio v, long day) {
 		Filiera f = Opifici.filiera(v.to);
-		Bolletta b = v.own != null ? Bolletta.mia(f, day, v.own.chili(), v.own.qualita(), v.persi * 4) : Bolletta.pesa(f, day, CityHash.mix(day * 977 + p.getUUID().getLeastSignificantBits()), v.persi * 4);
+		Bolletta b = v.own != null ? Bolletta.mia(f, day, v.own.chili(), v.own.qualita(), v.own.pregio(), v.persi * 4) : Bolletta.pesa(f, day, CityHash.mix(day * 977 + p.getUUID().getLeastSignificantBits()), v.persi * 4);
 		String town = Comuni.of(v.to.comune()).nome();
 		meta(p, null);
 		VehiclesFeature.ritira(v.tractor);
