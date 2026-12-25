@@ -114,7 +114,7 @@ class MezziMeshTest {
 			ModelPart root = MeshParts.legge(text(file));
 			List<ModelPart.Polygon> faces = faces(root);
 			System.out.println("  " + name + ": " + faces.size() + " facce");
-			assertTrue(faces.size() < MOST, name + " has too many faces: " + faces.size());
+			assertTrue(faces.size() < (name.startsWith("portale_") ? 3_200 : MOST), name + " has too many faces: " + faces.size()); // there is one of each portal in the whole city
 			for (ModelPart.Polygon p : faces) {
 				assertEquals(1, new Vector3f(p.normal()).length(), 1e-3);
 				assertEquals(sign, Math.signum(way(p).dot(new Vector3f(p.normal()))), name);
@@ -127,6 +127,9 @@ class MezziMeshTest {
 				for (String sheet : new String[] {"0", "1", "2", "3", "luci", "frecce"}) {
 					assertTrue(Files.exists(textures.resolve("veicolo/" + name + "_mesh_" + sheet + ".png")), name + " " + sheet);
 				}
+			} else if (Files.exists(textures.resolve("statue/" + name + ".png")) || Files.exists(textures.resolve("fauna/nuovi/" + name + ".png"))
+					|| Files.exists(textures.resolve("basket/" + name + "_mesh.png")) || Files.exists(textures.resolve("basket/" + name + "_casa_4_mesh.png"))) {
+				System.out.println("    di pietra, con le piume o da basket"); // the statues and the portals, the birds of the salt pans, the balls and who plays with them: no lamps
 			} else {
 				assertTrue(Files.exists(textures.resolve("mezzi/" + name + "_0.png")), name);
 				assertTrue(Files.exists(textures.resolve("mezzi/" + name + "_luci.png")), name + " luci");
@@ -202,6 +205,11 @@ class MezziMeshTest {
 		assertTrue(!glass.visible && !body.skipDraw);
 		Passata.VETRI.apply(bones);
 		assertTrue(glass.visible && !glass.skipDraw && body.skipDraw);
-		assertTrue(root.getAllParts().stream().filter(p -> !p.skipDraw).toList().equals(glass.getAllParts()));
+		// the panes of the doors are glass too, and turn with their door
+		java.util.Set<ModelPart> clear = new java.util.HashSet<>(glass.getAllParts());
+		for (String side : new String[] {"sx", "dx"}) {
+			clear.addAll(root.createPartLookup().apply("vetri_sportello_" + side).getAllParts());
+		}
+		assertEquals(clear, new java.util.HashSet<>(root.getAllParts().stream().filter(p -> !p.skipDraw).toList()));
 	}
 }

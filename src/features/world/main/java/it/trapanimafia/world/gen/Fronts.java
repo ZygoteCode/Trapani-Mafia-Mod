@@ -114,6 +114,57 @@ public final class Fronts {
 			return level(c, c - 1) && level(c, c + 1);
 		}
 
+		/** How a wedge closes the notch before a column of an askew wall: how long its step is, which of its blocks it is from the inner end, whether it is the mirror of the model (CuneoBlock). */
+		public record Cuneo(int lungo, int quale, boolean specchio) {
+		}
+
+		/** The wedge that belongs before a column, or null: where the wall runs straight, ends, or turns back on itself. */
+		public Cuneo cuneo(int c) {
+			int a = c, b = c;
+			while (a > 0 && across[a - 1] == across[c]) {
+				a--;
+			}
+			while (b < across.length - 1 && across[b + 1] == across[c]) {
+				b++;
+			}
+			if (a == 0 || b == across.length - 1 || b - a >= it.trapanimafia.world.CuneoBlock.LUNGO) {
+				return null;
+			}
+			int out = side.dx + side.dz, before = (across[a - 1] - across[c]) * out, after = (across[b + 1] - across[c]) * out;
+			if (before + after != 0 || Math.abs(after) != 1) {
+				return null;
+			}
+			// the models grow deeper towards the east for a wall that looks north; the other walls are the same turned
+			boolean up = after == 1;
+			return new Cuneo(b - a + 1, up ? c - a : b - c, up != (side == Side.NORTH || side == Side.EAST));
+		}
+
+		/**
+		 * The plane of the front about a point of it, as the wedges make it: {how far out it is there, by the coordinate across; how much it goes out from one column to the next}. It touches the
+		 * wall where the wall comes out most within {@code half} columns, so that what is laid on it is never buried.
+		 *
+		 * @param at a point along the front, in blocks from {@link #from}
+		 */
+		public double[] piano(double at, double half) {
+			int n = across.length, out = side.dx + side.dz;
+			double slope = n < 3 ? 0 : (across[n - 1] - across[0]) / (double) (n - 1), most = -Double.MAX_VALUE;
+			for (double p = Math.max(0, at - half); p <= Math.min(n - 1e-3, at + half); p += 0.25) {
+				int c = (int) Math.floor(p), a = c, b = c;
+				while (a > 0 && across[a - 1] == across[c]) {
+					a--;
+				}
+				while (b < n - 1 && across[b + 1] == across[c]) {
+					b++;
+				}
+				double face = across[c] + (out > 0 ? 1 : 0), more = 0;
+				if (cuneo(c) != null) {
+					more = (across[b + 1] - across[c]) * out == 1 ? (p - a) / (b - a + 1) : (b + 1 - p) / (b - a + 1);
+				}
+				most = Math.max(most, (face + out * more - slope * (p - at)) * out);
+			}
+			return new double[] {most * out, slope};
+		}
+
 		/** The column of a wall cell of this front. */
 		public int column(int x, int z) {
 			return (side.alongX() ? x : z) - from;

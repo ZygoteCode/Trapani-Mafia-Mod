@@ -32,6 +32,9 @@ public final class OpenGround {
 		if (!CityTerrain.land(data, x, z) || CityTerrain.built(data, index, x, z)) {
 			return false;
 		}
+		if (it.trapanimafia.world.gen.Cunei.qui(data, index, x, z)) {
+			return false;
+		}
 		StreetLevels.Pick pick = StreetLevels.pick(data, index, x, z, true);
 		Road road = pick.road() >= 0 ? data.roads().get(pick.road()) : null;
 		if (road != null && (road.kind() == RoadKind.RAIL || road.kind() == RoadKind.STEPS || where == Where.PEOPLE && StreetLevels.carriageway(road))) {

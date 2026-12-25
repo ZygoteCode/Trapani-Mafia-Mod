@@ -1,0 +1,274 @@
+{
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/architettura/volta_tufo.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/materiali/volta_tufo",
+    "particle": "trapani_mafia:block/materiali/volta_tufo"
+  },
+  "elements": [
+    {
+      "name": "fascia_0",
+      "from": [
+        14.2,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        2,
+        16
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            8,
+            0,
+            16,
+            2
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.9,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fascia_1",
+      "from": [
+        15.6,
+        2,
+        0
+      ],
+      "to": [
+        16,
+        4,
+        16
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            8,
+            2
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.2,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fascia_2",
+      "from": [
+        15.6,
+        4,
+        0
+      ],
+      "to": [
+        16,
+        6,
+        16
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            8,
+            2
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.2,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fascia_3",
+      "from": [
+        14.94,
+        6,
+        0
+      ],
+      "to": [
+        16,
+        8,
+        16
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            8,
+            2
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.53,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fascia_4",
+      "from": [
+        13.86,
+        8,
+        0
+      ],
+      "to": [
+        16,
+        10,
+        16
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            8,
+            2
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            1.07,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fascia_5",
+      "from": [
+        12.26,
+        10,
+        0
+      ],
+      "to": [
+        16,
+        12,
+        16
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            8,
+            2
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            1.87,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fascia_6",
+      "from": [
+        9.9,
+        12,
+        0
+      ],
+      "to": [
+        16,
+        14,
+        16
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            8,
+            2
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            3.05,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "fascia_7",
+      "from": [
+        5.94,
+        14,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            8,
+            2
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            5.03,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

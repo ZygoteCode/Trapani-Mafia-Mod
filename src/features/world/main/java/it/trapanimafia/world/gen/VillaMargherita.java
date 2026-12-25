@@ -16,10 +16,12 @@ import java.util.List;
  * The Villa Margherita (TF-19), the public garden of Trapani, as OSM maps it bed by bed: everything that is not a bed is
  * avenue. Here are the ground of every column, the four gates in the fence where the avenues cross it, the palms of the
  * Viale delle Palme, and where the lamps, the benches and the busts on their pillars stand along the avenues. The theatre, the
- * little lake and the aviaries have plans of their own (gen/monument). Pure, from the city data alone.
+ * little lake and the aviaries have plans of their own (gen/monument). The Villa Pepoli before the Annunziata is made the same way
+ * (phase 14): eight beds on the map, hedges round them, and between them the avenues with their lamps and their benches. Pure, from
+ * the city data alone.
  */
 public final class VillaMargherita {
-	private static final long PARK = 58288977L, VIALE_DELLE_PALME = 58288980L, OVAL = 105144476L;
+	private static final long PARK = 58288977L, PEPOLI = 105490997L, VIALE_DELLE_PALME = 58288980L, OVAL = 105144476L;
 	/** The avenues with busts along them. */
 	private static final long[] BUSTS = {105144470L, 105518001L, 58288978L};
 	/** Half the width of a gate and how far from its middle its pillars stand. */
@@ -33,9 +35,11 @@ public final class VillaMargherita {
 	public record Piece(String id, int x, int z, String facing) {
 	}
 
-	private static final Derivato<VillaMargherita> KEPT = new Derivato<>((data, index) -> find(data));
+	private static final Derivato<VillaMargherita> KEPT = new Derivato<>((data, index) -> find(data, PARK)), OTHER = new Derivato<>((data, index) -> find(data, PEPOLI));
 
 	private final Polygon2 park;
+	/** Whether it is the Villa Pepoli: no fence and no gates, hedges of its own round the beds. */
+	private final boolean pepoli;
 	private final List<Polygon2> beds = new ArrayList<>();
 	private final List<double[]> gates = new ArrayList<>();
 	private final List<Piece> pieces = new ArrayList<>();
@@ -47,16 +51,38 @@ public final class VillaMargherita {
 		return KEPT.of(data);
 	}
 
-	private static VillaMargherita find(CityData data) {
-		Polygon2 park = null;
-		for (Area a : data.areas()) {
-			park = a.osmRef() == PARK ? a.shape() : park;
-		}
-		return park == null ? null : new VillaMargherita(data, park);
+	/** The garden of the convent, where the museum is, or null when the data has none. */
+	public static VillaMargherita pepoli(CityData data) {
+		return OTHER.of(data);
 	}
 
-	private VillaMargherita(CityData data, Polygon2 park) {
+	/** The one of the two that touches a rectangle of blocks, or null: they are far from each other. */
+	static VillaMargherita near(CityData data, int x0, int z0, int x1, int z1) {
+		VillaMargherita first = of(data), second = pepoli(data);
+		return first != null && first.near(x0, z0, x1, z1) ? first : second != null && second.near(x0, z0, x1, z1) ? second : null;
+	}
+
+	private static VillaMargherita find(CityData data, long ref) {
+		Polygon2 park = null;
+		for (Area a : data.areas()) {
+			park = a.osmRef() == ref ? a.shape() : park;
+		}
+		return park == null ? null : new VillaMargherita(data, park, ref == PEPOLI);
+	}
+
+	private VillaMargherita(CityData data, Polygon2 park, boolean pepoli) {
 		this.park = park;
+		this.pepoli = pepoli;
+		if (pepoli) {
+			for (Area a : data.areas()) {
+				double[] middle = a.shape().centroid();
+				if (a.kind() == AreaKind.GARDEN && park.contains(middle[0], middle[1])) {
+					beds.add(a.shape());
+				}
+			}
+			beds.forEach(this::round);
+			return;
+		}
 		for (Area a : data.areas()) {
 			double[] middle = a.shape().centroid();
 			if ((a.kind() == AreaKind.GRASS || a.kind() == AreaKind.ORCHARD) && park.contains(middle[0], middle[1])) {
@@ -103,6 +129,38 @@ public final class VillaMargherita {
 
 	public int maxZ() {
 		return Math.floorDiv(park.maxZ, 10);
+	}
+
+	/** Whether a column of a bed is its edge, where the hedge goes: only where the map has no hedges of its own. */
+	public boolean rim(int x, int z) {
+		return pepoli && ground(x, z) == Ground.BED && (ground(x - 1, z) == Ground.AVENUE || ground(x + 1, z) == Ground.AVENUE || ground(x, z - 1) == Ground.AVENUE || ground(x, z + 1) == Ground.AVENUE);
+	}
+
+	/** Lamps and benches in turn round a bed, two steps from its hedge, turned to the avenue; none where the next bed is too near to walk by. */
+	private void round(Polygon2 bed) {
+		int[] xs = bed.ringX(0), zs = bed.ringZ(0);
+		double carry = 5, turn = 0;
+		for (int k = 0; k < xs.length; k++) {
+			int n = (k + 1) % xs.length;
+			double ax = xs[k] / 10.0, az = zs[k] / 10.0, dx = xs[n] / 10.0 - ax, dz = zs[n] / 10.0 - az, len = Math.hypot(dx, dz);
+			for (; carry < len; carry += 9) {
+				double px = ax + dx * carry / len, pz = az + dz * carry / len, ox = dz / len, oz = -dx / len;
+				if (bed.contains((px + ox) * 10, (pz + oz) * 10)) {
+					ox = -ox;
+					oz = -oz;
+				}
+				int x = (int) Math.floor(px + ox * 1.2), z = (int) Math.floor(pz + oz * 1.2);
+				boolean room = true;
+				for (double far = 0; far <= 3; far += 0.5) {
+					room &= ground((int) Math.floor(px + ox * (1.2 + far)), (int) Math.floor(pz + oz * (1.2 + far))) == Ground.AVENUE;
+				}
+				if (room && pieces.stream().noneMatch(p -> Math.hypot(p.x() - x, p.z() - z) < 5)) {
+					String facing = Math.abs(ox) >= Math.abs(oz) ? ox > 0 ? "east" : "west" : oz > 0 ? "south" : "north";
+					pieces.add(new Piece(turn++ % 2 == 0 ? "panchina_villa" : "lampione_storico", x, z, facing));
+				}
+			}
+			carry -= len;
+		}
 	}
 
 	/** Whether a rectangle of blocks touches the garden. */

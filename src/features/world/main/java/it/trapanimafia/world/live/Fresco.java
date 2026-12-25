@@ -164,6 +164,10 @@ public final class Fresco {
 			for (int c : new int[] {2 * first, 3 * first, -2 * first, 4 * first}) {
 				if (chairs.size() < MOST && f.level(f.door, f.door + c)) {
 					int x = f.x(f.door + c) + dx, z = f.z(f.door + c) + dz;
+					if (it.trapanimafia.world.gen.Cunei.qui(data, index, x, z)) { // against the wall as it really runs
+						x += dx;
+						z += dz;
+					}
 					if (quiet(data, index, x, z) && CityTerrain.streetY(x, z) == level) {
 						chairs.add(new Spot(x, level + 1, z, way, true));
 					}

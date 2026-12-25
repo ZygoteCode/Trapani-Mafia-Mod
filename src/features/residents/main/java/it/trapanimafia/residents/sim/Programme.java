@@ -131,7 +131,7 @@ public final class Programme {
 		SELLERS.put(fair, selling);
 		MANNED.put(fair, manned);
 		// the same shopkeepers do not do every fair
-		int half = fair == Fairs.MARKET ? 1 : 0;
+		int half = fair == Fairs.MARKET || fair == Fairs.MARKET_SOUTH ? 1 : 0;
 		List<Resident> fruit = new ArrayList<>(), fish = new ArrayList<>(), others = new ArrayList<>(), sea = new ArrayList<>();
 		for (Resident r : census.residents()) {
 			if (!r.alive || r.identity().age() < 18) {
@@ -200,7 +200,8 @@ public final class Programme {
 
 	/** Who does the shopping at the market this morning: whoever does not work, for an hour or two. */
 	private static Duty buys(Resident r, long day, double hour) {
-		if (r.identity().age() < 18 || Math.hypot(r.home().doorX() - Fairs.MARKET_X, r.home().doorZ() - Fairs.MARKET_Z) > MARKET_REACH) {
+		int[] place = Fairs.marketPlace(day);
+		if (r.identity().age() < 18 || Math.hypot(r.home().doorX() - place[0], r.home().doorZ() - place[1]) > MARKET_REACH) {
 			return null;
 		}
 		boolean free = switch (r.profession()) {
@@ -212,7 +213,7 @@ public final class Programme {
 		if (!free || hour < from || hour >= from + 1.2 + roll(r, day, 3) / 100.0) {
 			return null;
 		}
-		return lane(Fairs.MARKET, roll(r, day, 4));
+		return lane(Fairs.market(day), roll(r, day, 4));
 	}
 
 	/** Who goes down to the quay for the fish that has just come ashore: who has the time, and who cooks for others. */
@@ -371,7 +372,7 @@ public final class Programme {
 			if (stall != null) {
 				return new Duty(Activity.WORK, stall.seller().x(), stall.seller().z());
 			}
-			Duty there = !fair.open(day, hour) ? null : fair == Fairs.MARKET ? buys(r, day, hour) : fair == Fairs.LANDING ? fresh(r, day, hour) : strolls(fair, r, day, hour);
+			Duty there = !fair.open(day, hour) ? null : fair == Fairs.MARKET || fair == Fairs.MARKET_SOUTH ? buys(r, day, hour) : fair == Fairs.LANDING ? fresh(r, day, hour) : strolls(fair, r, day, hour);
 			if (there != null) {
 				return there;
 			}

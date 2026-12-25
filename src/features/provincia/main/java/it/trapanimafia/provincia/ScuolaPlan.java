@@ -94,12 +94,12 @@ public final class ScuolaPlan {
 			List<Fermata> maybe = new ArrayList<>();
 			for (int b : data.index().buildings(sx - LONTANO, sz - LONTANO, sx + LONTANO, sz + LONTANO)) {
 				Building bd = data.data().buildings().get(b);
-				if (bd.lots().isEmpty() || CityHash.at(b, sx, 0x5C0) % 9 != 0 || !it.trapanimafia.world.guide.Facciate.abitata(data, b)) {
+				if (bd.ingresso() == null || CityHash.at(b, sx, 0x5C0) % 9 != 0 || !it.trapanimafia.world.guide.Facciate.abitata(data, b)) {
 					continue;
 				}
-				Lot l = bd.lots().getFirst();
+				Lot l = bd.ingresso();
 				double far = Math.hypot(l.doorX() - sx, l.doorZ() - sz);
-				Fermata f = l.doorX() == Integer.MIN_VALUE || far < VICINO || far > LONTANO ? null : accosto(data, l.doorX(), l.doorZ(), 12);
+				Fermata f = far < VICINO || far > LONTANO ? null : accosto(data, l.doorX(), l.doorZ(), 12);
 				if (f != null) {
 					maybe.add(f);
 				}
@@ -193,7 +193,7 @@ public final class ScuolaPlan {
 			// a big piece runs to the right of who looks at it from behind: the first cell is the one at that end
 			boolean up = way == 0 || way == 3 ? false : true;
 			for (int c = 1; c + 3 < f.length(); c += 2) {
-				if (!f.level(c, c + 1) || !f.level(c, c + 2)) {
+				if (!f.level(c, c + 1) || !f.level(c, c + 2) || f.cuneo(c) != null || f.cuneo(c + 1) != null || f.cuneo(c + 2) != null) { // not where the wall is made of wedges
 					continue;
 				}
 				int[] ground = new int[3];

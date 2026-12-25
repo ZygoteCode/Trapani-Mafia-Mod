@@ -103,6 +103,10 @@ final class Tavolino {
 		PLAYING.put(p.getUUID(), n);
 		hold(n);
 		Dialogue.say(rival, n.who, p, "carte_saluto", null);
+		net.minecraft.network.chat.Component stake = TorneoCircolo.posta(p, pos);
+		if (stake != null) {
+			p.sendSystemMessage(stake);
+		}
 		show(n);
 		return true;
 	}
@@ -150,7 +154,7 @@ final class Tavolino {
 		n.idle = 0;
 		n.wait = 24 + RANDOM.nextInt(26) + (m.to() >= 0 ? 12 : 0);
 		// some cards one puts down, some one slams
-		boolean loud = m.event().equals("scopa") || m.event().equals("carico");
+		boolean loud = m.who() == 0 && (m.event().equals("scopa") || m.event().equals("carico")); // the hand of the other one is heard when it comes down (Contatto)
 		n.player.level().playSound(null, n.table, loud ? SoundEvents.WOODEN_BUTTON_CLICK_ON : SoundEvents.BOOK_PAGE_TURN.value(), SoundSource.PLAYERS, loud ? 0.9f : 0.6f, loud ? 0.8f : 1.4f);
 		if (m.who() == 1) {
 			n.rival.gesture(Gesto.GIOCA_CARTA);
@@ -168,6 +172,7 @@ final class Tavolino {
 	private static void finished(Partita n) {
 		int winner = n.game.winner();
 		Classifica.played(n.player, n.game.id(), winner == 0);
+		TorneoCircolo.giocata(n.player, n.table, n.game.id(), winner == 0, winner < 0, n.who);
 		speak(n, winner < 0 ? "carte_pari" : winner == 0 ? "carte_perde" : "carte_vince");
 		n.rival.gesture(winner == 1 ? Gesto.RIDE : Gesto.STRETTA_DI_MANO);
 		Resident.Relation rel = n.who.relation(n.player.getUUID());

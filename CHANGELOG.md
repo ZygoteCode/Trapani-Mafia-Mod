@@ -28,6 +28,18 @@
 - **Scelte difficili**: il circolo che chiede una quota, il fornitore imposto, il voto promesso, l'albergo confiscato sul mare. Ogni risposta ha un seguito.
 - **La memoria**, senza premi: Pizzolungo, la notte del Belice, una rosa per Rita Atria, i nomi letti il 21 marzo.
 
+### Trapani com'è davvero (fase 14)
+- **I muri di traverso sono dritti**: le facciate oblique non salgono più a scalini, sono un piano solo, con lo stesso intonaco.
+- **Tre portali veri** su via Garibaldi e via Turretta: colonne e mascherone, conci a ventaglio, archi classici, appoggiati al muro storto com'è.
+- **Le stagioni**: erba verde a febbraio e paglia ad agosto, eritrine potate e poi rosse, la zagara ad aprile, le arance d'inverno.
+- **Ogni porta si raggiunge a piedi**: le abbiamo provate tutte. Quelle che davano su un cortile chiuso sono passate sulla via.
+- **La Villa Pepoli** ha i viali, le siepi e le panchine. **L'aliscafo** ha le poltroncine.
+- **Il mercato del giovedì trasloca** a Fontanelle Sud nel secondo anno: il giornale spiega perché, e chi non è d'accordo.
+- **Le vasche delle saline hanno il loro nome**: apri una paratoia e lo leggi, con i gradi del sale.
+- **Il vento muove** fronde, canne, panni stesi e bandierine.
+- **Ogni paese, porta per porta**: le stesse prove per le 330.000 case della provincia. Duemilaseicento porte spostate, quattrocentosessanta cancelli nuovi.
+- **I mondi già cominciati** si possono rifinire senza toccare niente di quello che hai costruito (`/trapani rifinisci`).
+
 ### Per strada
 - **«Dove l'ho lasciata?»**: l'app «I miei mezzi» dice dove hai lasciato ogni mezzo, con quanta benzina e in che stato, e il navigatore ti ci porta. Vicino al mezzo le chiavi fanno bip.
 - **Un'officina in quasi ogni paese**, con il ponte, il banco e il meccanico del posto. E un cartello: «Gommi usati, comu novi (quasi)».
@@ -50,6 +62,23 @@
 - **Si tratta sul prezzo** ai banchi, e nelle botteghe dove si è di casa si fa segnare sul quaderno.
 - **Distributori automatici** accesi tutta la notte, **regali** da portare a chi si vuole bene, e la **copia delle chiavi** di casa per un amico.
 - **La propria bottega**: si decidono orario, domenica, prezzi e scaffali, si legge il registro, si sta in regola o si rischia la multa. I clienti tornano, oppure no.
+
+### Le cose della città (fase 15)
+- **Gli sportelli si aprono**: chi sale o scende da un'auto, da un camion, da un'autopompa apre la porta e se la chiude dietro. Gli autobus aprono le loro porte a libro.
+- **Cinque uccelli nelle saline**: garzette, spatole, avocette e cavalieri d'Italia, ognuno nei mesi giusti, accanto ai fenicotteri. Ogni specie mangia a modo suo.
+- **Ti chiamano a testimoniare**: chi ha risolto un'indagine riceve la citazione. Si legge la formula, si risponde alle domande sul caso vero. «Non ricordo» si può dire, ma non sempre. Indennità: 36 centesimi, come da legge.
+- **La lavagna di scuola** si scrive col gesso, e la leggono tutti.
+- **Il torneo di briscola** del sabato al circolo: tre vittorie di fila e la coppa è tua.
+- **Statue vere** in piazza, con i mantelli e i volti; fontane con le vasche tonde.
+- **Quaranta oggetti rotondi** che erano fatti a scatole: angurie, caffettiere, meloni, ombrelloni, biliardo, calcio balilla, reti, mucchi di sale, il canestro con la rete vera.
+- **Le tende di perline** davanti alle porte, d'estate. Passandoci in mezzo suonano.
+- **I pensionati con la lenza** sul molo: due saraghi nel secchio, gli stessi di ieri.
+- **Il turista con la cartina al contrario.**
+- **Il presepe** si accende l'8 dicembre, con i bambini intorno.
+- **Il giornale** comprato martedì resta quello di martedì. E se in prima pagina ci sei tu, te ne tengono da parte una copia.
+- **Palloni rotondi**, e i giocatori di basket hanno finalmente una faccia.
+- **I rumori cadono al momento giusto**: il filtro del caffè, il timbro, la pala, la carta sbattuta sul tavolo.
+- **L'estintore al muro** serve a qualcosa: se il cestino brucia, lo spegne.
 
 ### Tutti i mezzi nuovi (fase 15)
 - **Ventitré mezzi ridisegnati** come l'utilitaria: motorino, bici, monopattino, motocarro del fruttivendolo, fuoristrada, trattore, camion, cisterne, autobotte, carro attrezzi, cestello, compattatore, furgoni, autobus, minibus, corriera, spazzatrice, escavatore, rullo. Forme curve, interni che si vedono, scritte che si leggono.

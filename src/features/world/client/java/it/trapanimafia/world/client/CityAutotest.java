@@ -66,6 +66,21 @@ final class CityAutotest {
 			ctx.screenshot("01-corso-vittorio-emanuele");
 			return true;
 		});
+		// from where the photographs were taken (TF-1): to be put beside them, and beside those of the version before
+		for (it.trapanimafia.world.guide.Viste.Vista v : it.trapanimafia.world.guide.Viste.tutte()) {
+			steps.add(ctx -> {
+				ctx.onServer(server -> {
+					ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+					player.teleportTo(TrapaniWorld.level(server), v.x(), v.y() - 1.6, v.z(), Set.of(), v.yaw(), v.pitch(), true);
+				});
+				return true;
+			});
+			steps.add(ClientAutotest.waitTicks(140));
+			steps.add(ctx -> {
+				ctx.screenshot("vista-" + v.id());
+				return true;
+			});
+		}
 		addViewpoint(steps, "02-centro-storico-dall-alto", Landmark.CATTEDRALE_SAN_LORENZO, 60, 55, 70, 135f, 30f);
 		addViewpoint(steps, "03-torre-di-ligny", Landmark.TORRE_DI_LIGNY, 40, 20, 35, 130f, 15f);
 		addViewpoint(steps, "04-colombaia-e-porto", Landmark.COLOMBAIA, 70, 30, 60, 130f, 15f);

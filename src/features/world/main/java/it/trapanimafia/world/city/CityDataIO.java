@@ -36,6 +36,8 @@ import java.util.zip.GZIPOutputStream;
  * Coordinates are delta + zigzag varint encoded.
  */
 public final class CityDataIO {
+	/** The former church of San Domenico at Erice, on OpenStreetMap. */
+	private static final long SAN_DOMENICO_ERICE = 721771359L;
 	private static final int MAGIC = 0x54504344; // "TPCD"
 
 	private CityDataIO() {
@@ -324,12 +326,17 @@ public final class CityDataIO {
 				int street = readZig(in);
 				int house = readZig(in);
 				Landmark landmark = landmarks[in.readUnsignedByte()];
+				if (ref == SAN_DOMENICO_ERICE) { // the data took it for the church of the same name in the city, and as tall (seen beside the laser, TF-15)
+					landmark = Landmark.NONE;
+					height = 10;
+					hs = HeightSource.MAP;
+				}
 				int flags = readVar(in);
 				int lotCount = readVar(in);
 				List<CityFeatures.Lot> lots = new ArrayList<>(lotCount);
 				for (int l = 0; l < lotCount; l++) {
-					lots.add(new CityFeatures.Lot(in.readInt(), in.readInt(), in.readInt(), in.readInt(), readZig(in), readZig(in),
-							readZig(in), readVar(in), in.readBoolean(), version >= 5 ? readVar(in) : 0));
+					lots.add(Porte.oggi(ref, l, new CityFeatures.Lot(in.readInt(), in.readInt(), in.readInt(), in.readInt(), readZig(in), readZig(in),
+							readZig(in), readVar(in), in.readBoolean(), version >= 5 ? readVar(in) : 0)));
 				}
 				buildings.add(epochs == null ? new Building(ref, kind, shape, height, levels, roof, hs, name, street, house, landmark, flags, List.copyOf(lots))
 						: new Building(ref, kind, shape, height, levels, roof, hs, name, street, house, landmark, flags, List.copyOf(lots), epochs[in.readUnsignedByte()]));

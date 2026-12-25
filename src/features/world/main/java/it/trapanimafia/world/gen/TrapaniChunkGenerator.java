@@ -28,7 +28,8 @@ import java.util.function.BiConsumer;
 /**
  * Chunk generator of the {@code trapani_mafia:trapani} dimension: the real city of Trapani, and the rest of its province around it, rebuilt at
  * 1 m = 1 block from OpenStreetMap data. Generation is progressive by nature (chunks are generated on
- * demand around players, saved once, and never regenerated), so player builds are never overwritten.
+ * demand around players and saved once), so player builds are never overwritten; an old chunk is brought up to
+ * date only by {@link it.trapanimafia.world.Rifinitura}, where nobody has touched it.
  */
 public final class TrapaniChunkGenerator extends ChunkGenerator {
 	public static final MapCodec<TrapaniChunkGenerator> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
@@ -53,6 +54,7 @@ public final class TrapaniChunkGenerator extends ChunkGenerator {
 		CityRepository.Loaded city = CityRepository.over(x - CityChunkBuilder.MARGIN, z - CityChunkBuilder.MARGIN, x + 15 + CityChunkBuilder.MARGIN, z + 15 + CityChunkBuilder.MARGIN);
 		CityRepository.intera();
 		CityChunkBuilder.build(chunk, city);
+		it.trapanimafia.world.Rifinitura.nuovo(chunk);
 		GenerationStats.record(System.nanoTime() - t0);
 		return CompletableFuture.completedFuture(chunk);
 	}

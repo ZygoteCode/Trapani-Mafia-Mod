@@ -24,7 +24,7 @@ class VerdeAssetsTest {
 			"foglie_palma_secca", "foglie_oleandro", "foglie_pino", "foglie_agrumi", "foglie_siepe");
 
 	/** Those the fires of the summer can go over (tools/tinte_fuoco.py). */
-	private static final List<String> BURN = List.of("foglie_olivo", "foglie_pino", "foglie_agrumi", "foglie_oleandro");
+	private static final List<String> BURN = List.of("foglie_ficus", "foglie_olivo", "foglie_pino", "foglie_agrumi", "foglie_oleandro");
 
 	private static JsonObject json(Path p) throws IOException {
 		return JsonParser.parseString(Files.readString(p)).getAsJsonObject();

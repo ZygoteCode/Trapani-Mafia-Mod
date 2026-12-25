@@ -18,7 +18,6 @@ import it.trapanimafia.residents.model.Eta;
 import it.trapanimafia.residents.model.Gesto;
 import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.residents.sim.Programme;
-import it.trapanimafia.usi.Usi;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.TrapaniWorld;
@@ -95,7 +94,7 @@ public final class Festicciola {
 	static void register() {
 		SetUps.register(Festicciola::tavoli);
 		Programme.register(Festicciola::duty);
-		Usi.on((p, city, pos, state) -> fetta(p, city, pos), "torta_compleanno");
+		it.trapanimafia.arredi.Tocco.on((p, city, pos, state) -> fetta(p, city, pos), "torta_compleanno");
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
 			giorno = Long.MIN_VALUE;
 			feste = List.of();

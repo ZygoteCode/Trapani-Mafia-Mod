@@ -7,6 +7,7 @@ the crowns cut out, as it draws its own leaves; the colours are fixed (no biome 
     python tools/gen_verde_textures.py
 
 Writes src/features/world/main/resources/assets/trapani_mafia/textures/block/verde/foglie_<name>.png:
+  eritrina_verde, eritrina_potata, oleandro_verde, agrumi_verdi, agrumi_zagara: the same trees in the months without flowers, pruned, without fruit, in flower
   eritrina        the coral tree of the avenues (265 trees in OSM): light, sparse leaves and clusters of red flowers
   ficus           the great ficus of the Villa Margherita: dense, glossy, dark
   olivo           the olive: small leaves, green above and silver below
@@ -82,6 +83,27 @@ def eritrina():
     save(img, "eritrina")
 
 
+def eritrina_verde():
+    """After the flowers: the leaves alone, a little tired."""
+    img, _ = blobs(2701, 0.55, [hexc("#5E8E34"), hexc("#6FA03E"), hexc("#4F7C2C")], (1, 2), light=hexc("#8DBA55"))
+    save(img, "eritrina_verde")
+
+
+def eritrina_potata():
+    """In the winter: the crown cut back, the grey twigs with their knots and the first few buds."""
+    rng = random.Random(2711)
+    img = Image.new("RGBA", (16, 16), CLEAR)
+    bark = [hexc("#7C6E5C"), hexc("#8E7F6B"), hexc("#695C4B")]
+    for x0, y0, dx, dy, n in ((2, 15, 0.45, -1, 13), (9, 15, -0.3, -1, 15), (14, 13, -0.6, -1, 11), (5, 8, 0.9, -0.6, 7), (10, 6, 0.8, -0.8, 5)):
+        for k in range(n):
+            x, y = int(x0 + dx * k) % 16, int(y0 + dy * k) % 16
+            img.putpixel((x, y), shade(rng.choice(bark), 1 + rng.uniform(-0.08, 0.08)))
+            if k == n - 1:  # the knot where it was cut
+                img.putpixel(((x + 1) % 16, y), hexc("#C9B798"))
+    dots(img, rng, 6, [hexc("#7FA647"), hexc("#94B65C")], pair=False)
+    save(img, "eritrina_potata")
+
+
 def ficus():
     img, _ = blobs(2702, 0.86, [hexc("#2D5A22"), hexc("#356628"), hexc("#25491C")], (1, 2), light=hexc("#5C8C3C"))
     save(img, "ficus")
@@ -126,6 +148,11 @@ def oleandro():
     save(img, "oleandro")
 
 
+def oleandro_verde():
+    img, _ = blobs(2706, 0.62, [hexc("#4E7A3A"), hexc("#5C8A44"), hexc("#41682F")], (0, 1), light=hexc("#79A65A"))
+    save(img, "oleandro_verde")
+
+
 def pino():
     rng = random.Random(2707)
     img = Image.new("RGBA", (16, 16), CLEAR)
@@ -142,6 +169,20 @@ def agrumi():
     img, rng = blobs(2708, 0.8, [hexc("#2F5E26"), hexc("#386C2C"), hexc("#295220")], (1, 2), light=hexc("#55893A"))
     dots(img, rng, 5, [hexc("#F08A1C"), hexc("#F2C230")])
     save(img, "agrumi")
+
+
+def agrumi_verdi():
+    """From June to October: the leaves, and the fruit still green among them."""
+    img, rng = blobs(2708, 0.8, [hexc("#2F5E26"), hexc("#386C2C"), hexc("#295220")], (1, 2), light=hexc("#55893A"))
+    dots(img, rng, 4, [hexc("#6E9A32")], pair=False)
+    save(img, "agrumi_verdi")
+
+
+def agrumi_zagara():
+    """In April and May: the white flowers that one smells three streets away."""
+    img, rng = blobs(2708, 0.8, [hexc("#37682B"), hexc("#427834"), hexc("#2F5E26")], (1, 2), light=hexc("#6B9E4A"))
+    dots(img, rng, 13, [hexc("#F6F3E6"), hexc("#FFFDF4"), hexc("#EDE6CF")], pair=False)
+    save(img, "agrumi_zagara")
 
 
 def siepe():
@@ -181,7 +222,19 @@ def siepe():
             f.write(text + "\n}\n")
 
 
+def di_stagione():
+    """The files of the leaves that a season shows in the place of others (world/Stagioni): never in the ground, always in the hand of who builds."""
+    assets = os.path.dirname(os.path.dirname(os.path.dirname(OUT)))
+    for name in ("foglie_eritrina_verde", "foglie_eritrina_potata", "foglie_oleandro_verde", "foglie_agrumi_verdi", "foglie_agrumi_zagara"):
+        tex = "trapani_mafia:block/verde/" + name
+        for path, data in (("models/block/verde/", {"parent": "minecraft:block/cube_all", "textures": {"all": tex}}), ("blockstates/", {"variants": {"": {"model": tex}}}),
+                           ("items/", {"model": {"type": "minecraft:model", "model": tex}})):
+            with open(os.path.join(assets, path + name + ".json"), "w", encoding="utf-8", newline="\n") as f:
+                json.dump(data, f, indent=2)
+                f.write("\n")
+
+
 if __name__ == "__main__":
-    for draw in (eritrina, ficus, olivo, palma, palma_secca, oleandro, pino, agrumi, siepe):
+    for draw in (eritrina, eritrina_verde, eritrina_potata, ficus, olivo, palma, palma_secca, oleandro, oleandro_verde, pino, agrumi, agrumi_verdi, agrumi_zagara, siepe, di_stagione):
         draw()
     print("leaves written to", OUT)

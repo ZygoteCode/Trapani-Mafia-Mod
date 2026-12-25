@@ -1511,6 +1511,17 @@ def volta():
             band = hexc("#C9A35C") if y % 4 == 1 else hexc("#EDE4D0")  # the moulding is two pixels high: cream over ochre
             a.px(16 + x, y, shade(band, 1 + a.rng.uniform(-0.02, 0.02)))
     a.save("volta")
+    # the same of stone, for the ways that go under the houses: the blocks of the wall, the edge of the arch a shade darker
+    from PIL import Image
+    base = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "features", "world", "main", "resources", "assets", "trapani_mafia", "textures", "block", "materiali")
+    for name, stone in (("volta_tufo", "tufo"), ("volta_erice", "pietra_erice")):
+        a, wall = Atlas(32, 16, 1742), Image.open(os.path.join(base, stone + ".png")).convert("RGB").resize((16, 16), Image.BOX)
+        for y in range(16):
+            for x in range(16):
+                c = (*wall.getpixel((x, y)), 255)
+                a.px(x, y, c)
+                a.px(16 + x, y, shade(c, 0.82 if y % 4 == 3 else 0.94))
+        a.save(name)
 
 
 if __name__ == "__main__":

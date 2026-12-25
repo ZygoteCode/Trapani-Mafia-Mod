@@ -114,6 +114,10 @@ public final class Mastelli {
 		int dx = out[0] - door[0], dz = out[1] - door[1], level = CityTerrain.streetY(out[0], out[1]);
 		for (int side = own(door, 0) < 0.5 ? 1 : -1, n = 0; n < 2; n++, side = -side) {
 			int x = out[0] + side * dz, z = out[1] + side * dx;
+			if (it.trapanimafia.world.gen.Cunei.qui(city.data(), city.index(), x, z)) { // against the wall as it really runs
+				x += dx;
+				z += dz;
+			}
 			int road = StreetLevels.pick(city.data(), city.index(), x, z, true).road();
 			if (OpenGround.free(city.data(), city.index(), x, z, OpenGround.Where.ANYWHERE) && CityTerrain.streetY(x, z) == level
 					&& (road < 0 || !StreetLevels.carriageway(city.data().roads().get(road)) || StreetLevels.rank(city.data().roads().get(road).kind()) <= 5)) {

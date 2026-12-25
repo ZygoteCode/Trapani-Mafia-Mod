@@ -656,6 +656,27 @@ class CityPreviewTest {
 		return all;
 	}
 
+	/** The portals of the palaces, for the tool that draws them: which, where their foot is, how they are turned. */
+	private static com.google.gson.JsonArray portals(Map<Long, ProtoChunk> chunks) {
+		com.google.gson.JsonArray all = new com.google.gson.JsonArray();
+		for (ProtoChunk chunk : chunks.values()) {
+			for (Map.Entry<net.minecraft.core.BlockPos, net.minecraft.nbt.CompoundTag> e : chunk.getBlockEntityNbts().entrySet()) {
+				net.minecraft.nbt.CompoundTag tag = e.getValue();
+				if (!tag.contains("gradi")) {
+					continue;
+				}
+				com.google.gson.JsonObject o = new com.google.gson.JsonObject();
+				o.addProperty("what", net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(chunk.getBlockState(e.getKey()).getBlock()).getPath());
+				o.addProperty("x", e.getKey().getX() + tag.getFloatOr("dx", 0));
+				o.addProperty("y", e.getKey().getY() + tag.getFloatOr("dy", 0));
+				o.addProperty("z", e.getKey().getZ() + tag.getFloatOr("dz", 0));
+				o.addProperty("degrees", tag.getFloatOr("gradi", 0));
+				all.add(o);
+			}
+		}
+		return all;
+	}
+
 	/** The words on the boards, the plaques and the poles, for the tool that draws them: where, on what, how. */
 	private static com.google.gson.JsonArray words(Map<Long, ProtoChunk> chunks) {
 		com.google.gson.JsonArray all = new com.google.gson.JsonArray();
@@ -858,6 +879,7 @@ class CityPreviewTest {
 			Files.writeString(dir.resolve(named[0] + ".blocchi.txt"), names);
 			Files.writeString(dir.resolve(named[0] + ".scritte.json"), words(chunks).toString());
 			Files.writeString(dir.resolve(named[0] + ".vetrine.json"), goods(chunks).toString());
+			Files.writeString(dir.resolve(named[0] + ".portali.json"), portals(chunks).toString());
 			System.out.printf("anteprima %s: %d chunks, %.1f ms each, %d kinds of block, from %d to %d%n", named[0], chunks.size(), ms, palette.size(), low, high);
 			assertEquals(0, palette.keySet().stream().filter(s -> s.is(net.minecraft.world.level.block.Blocks.STRUCTURE_VOID)).count());
 		}

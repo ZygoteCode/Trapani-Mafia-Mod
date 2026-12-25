@@ -10,6 +10,7 @@ The classes of the blocks are registered in Materiali.java; the textures come fr
 """
 import facce
 import json
+import math
 import os
 import shutil
 
@@ -126,6 +127,9 @@ FAMILIES = {
     "rivestimento": ("lining", {"full": ("Rivestimento di muro", "Wall Lining", "Fòdira di muru")}),
     "cornicione": ("cornice", {"full": ("Cornicione", "Stone Cornice", "Curniciuni")}),
     "volta": ("cornice", {"full": ("Imposta di volta", "Springing of a Vault", "Nchianata di dammusu")}),
+    "volta_tufo": ("cornice", {"full": ("Imposta di volta di tufo", "Tufa Vault Springing", "Nchianata di dammusu di tufu")}),
+    "volta_erice": ("cornice", {"full": ("Imposta di volta di pietra", "Stone Vault Springing", "Nchianata di dammusu di petra")}),
+    "cuneo": ("wedge", {"full": ("Cuneo di muro", "Wall Wedge", "Cugnu di muru")}),
     "porta_noce": ("door", {"full": ("Porta di noce", "Walnut Door", "Porta di nuci")}),
     "porta_verde": ("door", {"full": ("Porta di tavole verdi", "Green Plank Door", "Porta di tàvuli virdi")}),
     "porta_alluminio": ("door", {"full": ("Porta di alluminio e vetro", "Aluminium and Glass Door", "Porta di alluminiu e vitru")}),
@@ -578,6 +582,46 @@ def lining(base, labels):
     finish(base, labels["full"])
 
 
+# how a wall that runs askew closes the notch of its steps (CuneoBlock.FORMA): the length of the step in blocks and which of them it is, from the inner end
+WEDGES = [(n, i) for n in range(1, 6) for i in range(n)]
+
+
+def wedge(base, labels):
+    """The notch between two steps of an askew wall, filled up to the line of the house: fifteen shapes and their mirrors, in the stuff of twenty walls. Drawn for a wall that looks north, with the house to the
+    south of it; the depth grows towards the east."""
+    variants = {}
+    for k, (n, i) in enumerate(WEDGES):
+        for mirror in (False, True):
+            a, b = 16 * i / n, 16 * (i + 1) / n
+            west, east = (b, a) if mirror else (a, b)
+            long, turn, middle = 16 * math.sqrt(1 + 1 / n ** 2), math.degrees(math.atan(1 / n)) * (-1 if mirror else 1), 16 - (a + b) / 2
+            r = lambda v: round(v, 4)  # noqa: E731
+            elements = [{"from": [r(8 - long / 2), 0, r(middle)], "to": [r(8 + long / 2), 16, r(middle)], "rotation": {"origin": [8, 8, r(middle)], "axis": "y", "angle": r(turn)},
+                         "faces": {"north": {"uv": [0, 0, 16, 16], "texture": "#wall"}}}]
+            if west > 0.01:
+                elements.append({"from": [0, 0, r(16 - west)], "to": [0, 16, 16], "faces": {"west": {"uv": [r(16 - west), 0, 16, 16], "texture": "#wall", "cullface": "west"}}})
+            if east > 0.01:
+                elements.append({"from": [16, 0, r(16 - east)], "to": [16, 16, 16], "faces": {"east": {"uv": [0, 0, r(east), 16], "texture": "#wall", "cullface": "east"}}})
+            for s in range(4):
+                deep = min(west + (east - west) * s / 4, west + (east - west) * (s + 1) / 4)  # never beyond the face
+                if deep < 0.01:
+                    continue
+                elements.append({"from": [4 * s, 0, r(16 - deep)], "to": [4 * s + 4, 16, 16], "faces": {
+                    "up": {"uv": [4 * s, r(16 - deep), 4 * s + 4, 16], "texture": "#wall", "cullface": "up"}, "down": {"uv": [4 * s, 0, 4 * s + 4, r(deep)], "texture": "#wall", "cullface": "down"}}})
+            shape = "%s_%d%s" % (base, k, "s" if mirror else "")
+            model(shape, {"parent": "minecraft:block/block", "textures": {"particle": "#wall"}, "elements": elements})
+            for wall in LINED:
+                model(shape + "_" + wall, {"parent": TEX + shape, "textures": {"wall": TEX + wall}})
+                for facing, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
+                    variants["facing=%s,forma=%d,muro=%s,specchio=%s" % (facing, k, wall, "true" if mirror else "false")] = {"model": TEX + shape + "_" + wall, **({"y": y} if y else {})}
+    path = os.path.join(ASSETS, "blockstates", base + ".json")
+    with open(path, "w", encoding="utf-8", newline="\n") as f:  # two thousand four hundred of them: one to a line
+        f.write('{"variants": {\n' + ",\n".join("%s: %s" % (json.dumps(k), json.dumps(v)) for k, v in variants.items()) + "\n}}\n")
+    item(base, base + "_0_" + LINED[0])
+    loot(base)
+    finish(base, labels["full"])
+
+
 def door(base, labels):
     """Thirty-two variants, with the models of the doors of the game."""
     textures = {"bottom": TEX + base + "_sotto", "top": TEX + base + "_sopra"}
@@ -654,7 +698,7 @@ def main():
     for base, (pieces, labels) in FAMILIES.items():
         if pieces == "tiles":
             tiles(base, labels)
-        elif pieces in ("floor", "coping", "door", "cornice", "lining", "partition", "pavement", "terrace"):
+        elif pieces in ("floor", "coping", "door", "cornice", "lining", "wedge", "partition", "pavement", "terrace"):
             globals()[pieces](base, labels)
         else:
             masonry(base, pieces.split(), labels)
@@ -681,7 +725,8 @@ def main():
 
 
 # the pavings of the streets (StradaBlock): whole, two pixels lower where cars go, and the three pieces of a slope
-STREETS = ["lastre_grigie", "basole", "basole_diagonale", "asfalto", "asfalto_tombino", "asfalto_caditoia", "asfalto_rattoppo", "asfalto_buca", "scavo", "asfalto_fresato", "asfalto_fresco", "pavimento_tattile"]
+STREETS = ["lastre_grigie", "basole", "basole_diagonale", "asfalto", "asfalto_tombino", "asfalto_caditoia", "asfalto_rattoppo", "asfalto_buca", "scavo", "asfalto_fresato", "asfalto_fresco", "pavimento_tattile",
+           "marciapiede", "marciapiede_rosso", "cordolo", "riquadri_erice", "ciottoli", "autobloccanti", "lastre_banchina"]
 
 
 def streets():

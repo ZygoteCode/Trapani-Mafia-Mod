@@ -51,6 +51,16 @@ public final class CityFeatures {
 			return osmRef >= MAP_REF;
 		}
 
+		/** The first of its lots one can walk into, or null: some are walled up ({@link Porte}). */
+		public Lot ingresso() {
+			for (Lot l : lots) {
+				if (l.conPorta()) {
+					return l;
+				}
+			}
+			return null;
+		}
+
 		/** How high the lot is, in blocks from the street to its terrace or its eaves: measured, or the building's with its difference. */
 		public int lotHeight(int lot) {
 			Lot l = lot >= 0 && lot < lots.size() ? lots.get(lot) : null;
@@ -124,6 +134,11 @@ public final class CityFeatures {
 	 */
 	public record Lot(int seedXDm, int seedZDm, int doorX, int doorZ, int street, int houseNumber, int levelsDelta,
 					  int style, boolean synthetic, int heightDm) {
+		/** Whether it gives on a street, a square or a yard one can come into: what does not has no door and nobody at home. */
+		public boolean conPorta() {
+			return doorX != Integer.MIN_VALUE;
+		}
+
 		/** A lot nobody has measured. */
 		public Lot(int seedXDm, int seedZDm, int doorX, int doorZ, int street, int houseNumber, int levelsDelta, int style, boolean synthetic) {
 			this(seedXDm, seedZDm, doorX, doorZ, street, houseNumber, levelsDelta, style, synthetic, 0);

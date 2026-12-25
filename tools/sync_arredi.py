@@ -127,6 +127,8 @@ LOOKS = {
     "stenditoio_terrazza": ([("stenditoio_terrazza", 1)], [("stenditoio_terrazza_vuoto", 1)]),
     # the umbrella of a lido: rolled at night, open by day
     "ombrellone_lido": ([("ombrellone_lido_chiuso", 1)], [("ombrellone_lido", 1)]),
+    # the curtain of beads before a door: hanging, and tied to a side
+    "tenda_perline": ([("tenda_perline", 1)], [("tenda_perline_aperta", 1)]),
 }
 
 # the cell that takes every element within its reach, for the models with more than one look: the game chooses the look of
@@ -179,9 +181,12 @@ BOARD_LIGHTS = {"fronte_pannello": 15, "fronte_vetro": 15, "faccia": 14}
 
 def write(path, data):
     os.makedirs(os.path.dirname(path), exist_ok=True)
+    free = data.get("facce") if isinstance(data, dict) else None
+    text = json.dumps(data if free is None else {k: v for k, v in data.items() if k != "facce"}, ensure_ascii=False, indent=2)
+    if free is not None:  # a face a line, or the file would have a line for every number
+        text = text[:-2] + ',\n  "facce": [' + ",".join("\n    " + json.dumps(f, separators=(",", ":")) for f in free) + "\n  ]\n}"
     with open(path, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-        f.write("\n")
+        f.write(text + "\n")
 
 
 def textures_of(model):
@@ -214,15 +219,22 @@ def doubles():
 
 def project(name):
     """The Blockbench project a model comes from, under art/blockbench."""
-    for folder in ("architettura", "compleanno", "quartiere", "officina", "giornate", "arredi", "interni", "botteghe", "mercato", "palasport", "soccorso", "fiocchi", "traslochi", "friggitoria", "cumuli", "operatore", "acqua", "pulizia", "potature", "cimitero", "ztl", "carburante", "bici", "corrieri", "posta", "industria", "quartieri", "cantiere", "lavori", "protezione", "paese", "estate", "filiere", "banchi", "marmo", "festa", "sagra", "casa", "commercio", "parrocchia", "oratorio", "presepi", "politica", "orto", "dispensa", "podere", "pompieri", "caserma", "bosco", "ricerca", "mare", "esercitazioni", "prevenzione", "strada", "spiaggia", "monumenti", "palazzi"):
+    for folder in ("architettura", "cancelli", "nave", "usci", "compleanno", "quartiere", "officina", "giornate", "arredi", "interni", "botteghe", "mercato", "palasport", "soccorso", "fiocchi", "traslochi", "friggitoria", "cumuli", "operatore", "acqua", "pulizia", "potature", "cimitero", "ztl", "carburante", "bici", "corrieri", "posta", "industria", "quartieri", "cantiere", "lavori", "protezione", "paese", "estate", "filiere", "banchi", "marmo", "festa", "sagra", "casa", "commercio", "parrocchia", "oratorio", "presepi", "politica", "orto", "dispensa", "podere", "pompieri", "caserma", "bosco", "ricerca", "mare", "esercitazioni", "prevenzione", "strada", "spiaggia", "monumenti", "palazzi"):
         if os.path.exists(os.path.join(ART, folder, name + ".bbmodel")):
             return folder + "/" + name + ".bbmodel"
     return "arredi/" + name + ".bbmodel"
 
 
-def finish(model, name, elements, textures):
-    """The model of the game: without "elements" where a part of a big piece has nothing of its own to show."""
+def finish(model, name, elements, textures, faces=None):
+    """The model of the game: without "elements" where a part of a big piece has nothing of its own to show. Where the piece has been made of free faces as well (tools/gen_facce.py) the game draws
+    those, by the type written in it (FacceModel), and the boxes are for whoever cannot."""
     out = {}
+    free = model.get("facce")
+    if free is not None:
+        out["fabric:type"] = "trapani_mafia:facce"
+        textures = dict(textures, facce=PREFIX + free["foglio"])
+        png = free["foglio"] + ".png"
+        shutil.copyfile(os.path.join(ART, "textures", png), os.path.join(ASSETS, "textures", "block", "arredi", png))
     if "format_version" in model:
         out["format_version"] = model["format_version"]
     out["parent"] = "minecraft:block/block"
@@ -231,10 +243,12 @@ def finish(model, name, elements, textures):
         out["texture_size"] = model["texture_size"]
     if model.get("ambientocclusion") is False:
         out["ambientocclusion"] = False
-    shown = {"#particle"} | {face["texture"] for e in elements for face in e["faces"].values()}
+    shown = {"#particle", "#facce"} | {face["texture"] for e in elements for face in e["faces"].values()}
     out["textures"] = {k: v for k, v in textures.items() if "#" + k in shown}
     if elements:
         out["elements"] = elements
+    if free is not None:
+        out["facce"] = [f[:21] for f in (free["facce"] if faces is None else faces)]
     return out
 
 
@@ -259,6 +273,13 @@ def painted(ref, stem, first, paint):
     with open(os.path.join(ASSETS, "models", "block", "arredi", name + ".json"), encoding="utf-8") as f:
         textures = json.load(f)["textures"]
     other = {k: PREFIX + stem + "_" + paint for k, v in textures.items() if v == PREFIX + stem + "_" + first}
+    if "facce" in textures:  # the sheet of the faces is named after its paint too: telo_lido_chiuso_blu_facce
+        sheet = textures["facce"][len(PREFIX):-len("_facce")]
+        if not sheet.endswith("_" + first):
+            raise SystemExit(name + ": the sheet " + sheet + " is not of the first paint, " + first)
+        sheet = sheet[:-len(first)] + paint + "_facce"
+        shutil.copyfile(os.path.join(ART, "textures", sheet + ".png"), os.path.join(ASSETS, "textures", "block", "arredi", sheet + ".png"))
+        other["facce"] = PREFIX + sheet
     dst = os.path.join(ASSETS, "textures", "block", "arredi", stem + "_" + paint + ".png")
     shutil.copyfile(os.path.join(ART, "textures", stem + "_" + paint + ".png"), dst)
     return model_file(name + "_" + paint, {"parent": ref, "textures": other}) if other else ref
@@ -277,7 +298,19 @@ def load(name, apart=True):
         model = json.load(f)
     if apart:
         facce.separa(model)  # not for the shapes one walks into: those are as they were drawn
+        free = os.path.join(ART, "facce", name + ".facce.json")
+        if os.path.exists(free):
+            with open(free, encoding="utf-8") as f:
+                model["facce"] = json.load(f)
     return model
+
+
+def shapes(name):
+    """The other shapes a piece comes in, <name>_1 and so on: heaps, boulders. The game chooses by the place."""
+    found = [name]
+    while os.path.exists(os.path.join(ART, "facce", "%s_%d.facce.json" % (name, len(found)))):
+        found.append("%s_%d" % (name, len(found)))
+    return found
 
 
 def lighted(model):
@@ -358,13 +391,25 @@ def variant(ref, y):
     return {"model": ref, "y": y} if y else {"model": ref}
 
 
-def whole(model_id, name, lights=None, ending="", lit=False):
-    """The model of a piece of one block."""
+def whole(model_id, name, lights=None, ending="", lit=False, every=False):
+    """The model of a piece of one block; with every, the models of all the shapes it comes in."""
     model = lighted(load(name)) if lit else load(name)
     ending += "_acceso" if lit else ""
     elements = model.get("elements", [])
     glow(model_id, elements, lights)
-    return model_file(name + ending, finish(model, name, elements, textures_of(model)))
+    bright(model_id, model, lights)
+    refs = [model_file(name + ending, finish(model, name, elements, textures_of(model)))]
+    for other in shapes(name)[1:]:
+        with open(os.path.join(ART, "facce", other + ".facce.json"), encoding="utf-8") as f:
+            refs.append(model_file(other + ending, finish(dict(model, facce=json.load(f)), name, elements, textures_of(model))))
+    return refs if every and len(refs) > 1 else refs[0]
+
+
+def bright(block_id, model, lights=None):
+    """The faces of the groups that glow, as {@code glow} does with the boxes: by the same names."""
+    lights = GLOW.get(block_id, {}) if lights is None else lights
+    for f in model["facce"]["facce"] if "facce" in model else ():
+        f[20] = lights.get(f[21], f[20])
 
 
 def sync_switched(model_id, switch):
@@ -389,7 +434,10 @@ def sync_single(model_id):
     closed, opened = LOOKS.get(model_id, ([(model_id, 1)], None))
 
     def drawn(looks, lit=False):
-        refs = [(whole(model_id, name, lit=lit), weight) for name, weight in looks]
+        refs = []
+        for name, weight in looks:
+            made = whole(model_id, name, lit=lit, every=True)
+            refs += [(made, weight)] if isinstance(made, str) else [(ref, weight) for ref in made]
         return refs[0][0] if len(refs) == 1 else refs
 
     states = [("", closed)] if opened is None else [(",open=false", closed), (",open=true", opened)]
@@ -416,7 +464,14 @@ def split(model_id, model, parts, name, source=None):
     textures = textures_of(model)
     elements = model.get("elements", [])
     glow(model_id, elements)
+    bright(model_id, model)
     by_part = {k: [] for k in range(len(parts))}
+    faces = {k: [] for k in range(len(parts))}
+    for f in model["facce"]["facce"] if "facce" in model else ():  # a face goes where its middle is, or to the part nearest to it
+        mid = [sum(f[i:12:3]) / 4 for i in range(3)]
+        k = min(range(len(parts)), key=lambda q: sum((mid[i] - 8 - 16 * parts[q][i] * (-1 if i == 2 else 1)) ** 2 for i in range(3)))
+        dx, dy, dz = -16 * parts[k][0], -16 * parts[k][1], 16 * parts[k][2]
+        faces[k].append([round(v + (dx, dy, dz)[i % 3], 3) if i < 12 else v for i, v in enumerate(f)])
     for element in elements:
         cx = (element["from"][0] + element["to"][0]) / 2.0
         cy = (element["from"][1] + element["to"][1]) / 2.0
@@ -443,7 +498,7 @@ def split(model_id, model, parts, name, source=None):
                 if any(v < -16 or v > 32 for v in e[corner]):
                     raise SystemExit(name + ": element " + str(e.get("name")) + " goes past -16..32 in part " + str(k))
         facce.rientra(part_elements)
-        refs.append(model_file(name + "_" + str(k), finish(model, source or name, part_elements, textures)))
+        refs.append(model_file(name + "_" + str(k), finish(model, source or name, part_elements, textures, faces[k])))
     return refs
 
 
@@ -490,7 +545,9 @@ def sync_multi(model_id, model, parts):
     size = max(hi[i] - lo[i] for i in range(3))
     scale = min(1.0, 48.0 / size)
     centre = [(lo[i] + hi[i]) / 2.0 for i in range(3)]
-    inventory = finish(model, icon, [moved(e, 8 - centre[0], 8 - centre[1], 8 - centre[2], scale, centre) for e in elements], textures)
+    bright(model_id, model)
+    small = [[round((v - centre[i % 3]) * scale + 8, 3) if i < 12 else v for i, v in enumerate(f)] for f in model["facce"]["facce"]] if "facce" in model else None
+    inventory = finish(model, icon, [moved(e, 8 - centre[0], 8 - centre[1], 8 - centre[2], scale, centre) for e in elements], textures, small)
     if facce.separa(inventory):  # made smaller, two faces a hundredth apart are one again
         for e in inventory["elements"]:
             for end in ("from", "to"):

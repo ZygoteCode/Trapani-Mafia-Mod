@@ -7,6 +7,7 @@ import it.trapanimafia.personaggi.Accessorio;
 import it.trapanimafia.personaggi.CitizenAccessories;
 import it.trapanimafia.residents.entity.CittadinoEntity;
 import it.trapanimafia.residents.model.Abito;
+import it.trapanimafia.residents.model.Contatto;
 import it.trapanimafia.residents.model.Gesto;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -67,17 +68,16 @@ final class Banconi {
 		who.turn((float) (Mth.atan2(-to.x, to.z) * Mth.RAD_TO_DEG), 46);
 		CitizenAccessories.part(who, Abito.BARISTA, null, Accessorio.PORTAFILTRO, null, null);
 		who.gesture(Gesto.BATTE_FILTRO);
-		noise(level, pos, SoundEvents.WOODEN_BUTTON_CLICK_ON, 0.7f, 1.3f, 6);
-		noise(level, pos, SoundEvents.WOODEN_BUTTON_CLICK_ON, 0.7f, 1.2f, 14);
-		noise(level, pos, SoundEvents.FIRE_EXTINGUISH, 0.25f, 1.7f, 26);
-		TrapaniScheduler.later(46, server -> {
+		int bangs = Gesto.BATTE_FILTRO.ticks(), steam = bangs + 14; // the bangs are heard where the hand falls (Contatto)
+		noise(level, pos, SoundEvents.FIRE_EXTINGUISH, 0.25f, 1.7f, bangs - 4);
+		TrapaniScheduler.later(steam, server -> {
 			if (!who.isRemoved()) {
 				CitizenAccessories.part(who, Abito.BARISTA, null, Accessorio.TAZZINA, null, null);
 				who.face(p, 60);
 				who.gesture(Gesto.SERVE);
 			}
 		});
-		TrapaniScheduler.later(64, server -> {
+		TrapaniScheduler.later(steam + Contatto.di(Gesto.SERVE).primo() + 2, server -> { // the cup is there when he has put it down
 			if (!p.hasDisconnected() && !p.getInventory().add(cup[0])) {
 				Containers.dropItemStack(p.level(), p.getX(), p.getY(), p.getZ(), cup[0]);
 			}

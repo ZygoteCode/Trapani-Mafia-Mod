@@ -477,6 +477,7 @@ public final class CivicFeature implements ModInitializer {
 				: day == lastSeizedDay ? "trapani_mafia.news.special.sequestro" : null);
 		DialogueOptions.register(new VolunteerOptions());
 		Campo.register();
+		Deposizione.register();
 		Terre.register();
 		Protezione.register();
 		Impresa.register();

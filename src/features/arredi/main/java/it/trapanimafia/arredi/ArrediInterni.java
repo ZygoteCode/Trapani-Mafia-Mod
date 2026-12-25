@@ -91,9 +91,12 @@ public final class ArrediInterni {
 					case "citofono" -> new CitofonoBlock(properties, shapes[0]);
 					case "fontanella" -> new FontanellaBlock(properties, shapes[0]);
 					case "ombrellone" -> MultiArredoBlock.openable(properties.pushReaction(PushReaction.IMMOVEABLE), parts, SoundEvents.BUNDLE_REMOVE_ONE, SoundEvents.BUNDLE_INSERT, shapes, shapes);
+					case "tenda" -> TendaBlock.tenda(properties.pushReaction(PushReaction.IMMOVEABLE), parts, shapes);
 					case "aiuola" -> new AiuolaBlock(properties, shapes[0]);
 					case "balaustra" -> new BalaustraBlock(properties, shapes[0]);
 					case "fondale" -> parts.length > 1 ? FondaleBlock.Grande.relitto(properties.pushReaction(PushReaction.IMMOVEABLE), parts, shapes) : new FondaleBlock(properties, shapes[0]);
+					case "portale" -> new PortaleBlock(properties.noCollision(), shapes[0]);
+					case "statua" -> StatuaBlock.statua(properties.pushReaction(PushReaction.IMMOVEABLE), parts, shapes);
 					case "doccia" -> DocciaBlock.shower(properties.pushReaction(PushReaction.IMMOVEABLE), parts, shapes);
 					default -> null;
 				};

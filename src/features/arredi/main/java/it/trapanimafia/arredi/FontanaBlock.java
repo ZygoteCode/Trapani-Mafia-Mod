@@ -15,7 +15,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * A fountain of the squares of Trapani: a piece bigger than a block whose water runs. Near the player the client lets the
  * drops fall from every spout, splashes them where they land and plays the sound of the water now and then.
  */
-public final class FontanaBlock extends MultiArredoBlock {
+public final class FontanaBlock extends MultiArredoBlock implements net.minecraft.world.level.block.EntityBlock {
 	/**
 	 * Where the water leaves the stone and where it lands, for the piece facing north: {x, y, z, x, y, z} in blocks from
 	 * the lower corner of part 0.
@@ -30,6 +30,17 @@ public final class FontanaBlock extends MultiArredoBlock {
 
 	static MultiArredoBlock fountain(double[][] jets, Properties properties, int[][] offsets, VoxelShape... north) {
 		return build((p, o, closed, open, s1, s2) -> new FontanaBlock(jets, p, o, closed, open, s1, s2), properties, offsets, north, null, null, null);
+	}
+
+	/** The stone, and who stands on it, are of free faces, as the statues are ({@link StatuaBlock}). */
+	@Override
+	public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+		return state.getValue(partProperty()) == 0 ? new StatuaEntity(pos, state) : null;
+	}
+
+	@Override
+	protected net.minecraft.world.level.block.RenderShape getRenderShape(BlockState state) {
+		return net.minecraft.world.level.block.RenderShape.INVISIBLE;
 	}
 
 	/** The jets, to check them. */

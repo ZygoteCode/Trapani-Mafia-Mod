@@ -23,7 +23,7 @@ ART = os.path.join(ROOT, "art", "blockbench")
 PACK = os.path.join(ART, "bozze", "assets", "trapani_mafia")
 OUT = os.path.join(PACK, "models", "block", "architettura")
 SIZES = {"finestra_verde": 64, "finestra_moderna_bianca": 64, "vetri": 64, "ferro_battuto": 64, "ferro_e_luce": 32, "vetrina": 64, "vetrocemento": 32,
-         "balcone_moderno": 32, "pietra_cornice": 64, "impianti": 32, "tenda_sole_verde": 32, "ferri_attesa": 32, "stendibiancheria": 32, "volta": (32, 16)}
+         "balcone_moderno": 32, "pietra_cornice": 64, "impianti": 32, "tenda_sole_verde": 32, "ferri_attesa": 32, "stendibiancheria": 32, "volta": (32, 16), "volta_tufo": (32, 16), "volta_erice": (32, 16)}
 
 
 class Paint:
@@ -471,23 +471,24 @@ def cornice():
 def vault():
     """The springing of a vault (IN-05), on the models of the stairs of the game like the cornice: a quarter of an ellipse from the moulding on the wall up to the ceiling, in bands two pixels high. Inner, where
     two walls meet, is the groin of a cloister vault; outer goes round a corner."""
-    plaster, moulding = Paint("volta", 0, 0, 16, 16, True), Paint("volta", 16, 0, 32, 16, True)
-    bands = [(0.0, 2.0, 1.8, moulding)]
-    for k in range(7):
-        y0, y1 = 2 + 2 * k, 4 + 2 * k
-        bands.append((y0, y1, round(16 * (1 - math.sqrt(1 - ((y0 + y1) / 2 - 2) ** 2 / 14 ** 2)), 2), plaster))
-    for shape in ("", "_inner", "_outer"):
-        p = Piece("volta" + shape, "volta", ao=False)
-        for k, (y0, y1, out, paint) in enumerate(bands):
-            x = round(16 - max(0.4, out), 2)
-            if shape == "_outer":
-                p.box("fascia_%d" % k, (x, y0, x), (16, y1, 16), paint, "west north down", {"down": plaster})
-            elif shape == "_inner":
-                p.box("fascia_%d" % k, (x, y0, 0), (16, y1, x), paint, "west down", {"down": plaster})
-                p.box("fascia_sud_%d" % k, (0, y0, x), (16, y1, 16), paint, "north down", {"down": plaster})
-            else:
-                p.box("fascia_%d" % k, (x, y0, 0), (16, y1, 16), paint, "west down", {"down": plaster})
-        p.write()
+    for stuff in ("volta", "volta_tufo", "volta_erice"):
+        plaster, moulding = Paint(stuff, 0, 0, 16, 16, True), Paint(stuff, 16, 0, 32, 16, True)
+        bands = [(0.0, 2.0, 1.8, moulding)]
+        for k in range(7):
+            y0, y1 = 2 + 2 * k, 4 + 2 * k
+            bands.append((y0, y1, round(16 * (1 - math.sqrt(1 - ((y0 + y1) / 2 - 2) ** 2 / 14 ** 2)), 2), plaster))
+        for shape in ("", "_inner", "_outer"):
+            p = Piece(stuff + shape, stuff, ao=False)
+            for k, (y0, y1, out, paint) in enumerate(bands):
+                x = round(16 - max(0.4, out), 2)
+                if shape == "_outer":
+                    p.box("fascia_%d" % k, (x, y0, x), (16, y1, 16), paint, "west north down", {"down": plaster})
+                elif shape == "_inner":
+                    p.box("fascia_%d" % k, (x, y0, 0), (16, y1, x), paint, "west down", {"down": plaster})
+                    p.box("fascia_sud_%d" % k, (0, y0, x), (16, y1, 16), paint, "north down", {"down": plaster})
+                else:
+                    p.box("fascia_%d" % k, (x, y0, 0), (16, y1, 16), paint, "west down", {"down": plaster})
+            p.write()
 
 
 # ------------------------------------------------------------------ what hangs on the fronts

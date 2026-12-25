@@ -193,6 +193,11 @@ public final class TrapaniConfig {
 		 * announced for 2028); 0 = never: the coaches go on standing in for the trains.
 		 */
 		public int miloCycles = 12;
+		/**
+		 * Brings the chunks of an old world to the city of today by itself as they are loaded, where nobody has touched them (phase 14 [NC-7]); false: only with
+		 * {@code /trapani rifinisci}.
+		 */
+		public boolean refreshOldCity = false;
 	}
 
 	public static TrapaniConfig get() {
@@ -222,8 +227,7 @@ public final class TrapaniConfig {
 			} else {
 				cfg = new TrapaniConfig();
 			}
-			Files.createDirectories(file.getParent());
-			Files.writeString(file, gson().toJson(cfg), StandardCharsets.UTF_8);
+			Scrittura.testo(file, gson().toJson(cfg));
 		} catch (IOException | JsonParseException e) {
 			TrapaniMafiaMod.LOGGER.error("Configurazione {} non valida: mantengo i valori precedenti", file, e);
 		}

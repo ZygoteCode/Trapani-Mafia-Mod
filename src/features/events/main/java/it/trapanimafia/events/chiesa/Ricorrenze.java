@@ -104,6 +104,12 @@ public final class Ricorrenze {
 			} else if (a.tipo() == Tipo.BARCHE && now % 260 < 10) { // from one boat and from another
 				city.playSound(null, a.x() - 20 + city.getRandom().nextInt(40), y, a.z() - 30 + city.getRandom().nextInt(60), EventsFeature.TROMBA, SoundSource.AMBIENT, 4, 0.85f + city.getRandom().nextFloat() * 0.3f);
 			}
+			if (a.tipo() == Tipo.PRESEPE) { // the small lights, one after the other, and the children count them
+				if (now % 40 < 10) {
+					city.playSound(null, a.x(), y - 1, a.z(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.7f, 0.9f + city.getRandom().nextInt(6) * 0.13f);
+				}
+				city.sendParticles(net.minecraft.core.particles.ParticleTypes.WAX_OFF, a.x() + 0.5, y - 1.2, a.z() + 0.5, 3, 1.1, 0.5, 0.6, 0.01);
+			}
 			for (ServerPlayer p : near) {
 				presente(city, p, a, day);
 			}

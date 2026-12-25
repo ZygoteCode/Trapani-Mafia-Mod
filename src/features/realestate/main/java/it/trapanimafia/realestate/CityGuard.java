@@ -38,10 +38,12 @@ final class CityGuard {
 			BlockPos target = level.getBlockState(clicked).canBeReplaced() ? clicked : clicked.relative(hit.getDirection());
 			Block block = item.getBlock();
 			ServerLevel city = (ServerLevel) level;
+			BlockState before = city.getBlockState(target);
 			// after the placing has happened (or not): write it down if the block is there
 			sp.level().getServer().execute(() -> {
 				if (city.getBlockState(target).is(block)) {
 					mark(city, target, true);
+					it.trapanimafia.world.Rifinitura.mano(city, target, before);
 				}
 			});
 			return InteractionResult.PASS;
@@ -59,6 +61,7 @@ final class CityGuard {
 		PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, blockEntity) -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level instanceof ServerLevel city) {
 				mark(city, pos, false);
+				it.trapanimafia.world.Rifinitura.mano(city, pos, state);
 			}
 		});
 	}

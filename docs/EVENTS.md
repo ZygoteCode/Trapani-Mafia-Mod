@@ -65,6 +65,10 @@ Amministratori e autotest: `/trapani evento sciopero|lavori|concerto|crociera|mo
 
 **La sera d'estate** (giorni 12-19 del ciclo, senza maestrale, dalle 18:50 alle 23): gli anziani del centro storico mettono una sedia davanti alla porta, sul lato libero del vicolo, e ci si siedono con i vicini (`Fresco`). **Dopo il mercato del pesce** restano le cassette vuote sulle banchine (`Crates`).
 
+## Il mercato del giovedì cambia posto (v0.11.0, fase 14)
+
+Dal 1993 il mercato è a piazzale Ilio; a giugno 2026 il Comune ha pubblicato l'avviso per spostarlo a Fontanelle Sud, perché quel parcheggio serve agli autobus veloci, e c'è chi raccoglie firme per restare. L'avviso lascia la data a un decreto e non dice la via. Nel gioco si sposta nel secondo anno del mondo (`Fairs.MOVED`), nei parcheggi tra i palazzi oltre via Salemi, dove c'è posto per tutti e sessantaquattro i banchi; il giornale lo racconta una settimana alla volta, con le ragioni degli uni e degli altri (`TraslocoMercato`). Chi compra, chi vende e chi parcheggia vanno dove il mercato è quel giorno.
+
 ## La nave da crociera (v0.11.0, fase 9 [9])
 
 Nei giorni di crociera entra in porto una nave di 148 metri, con un nome che non c'è: la si vede arrivare dal mare la sera prima, con le luci accese, passa tra la diga della Colombaia e quella delle saline, accosta alla **Banchina Garibaldi** alle 8 e riparte alle 17:45 con tre colpi di sirena.

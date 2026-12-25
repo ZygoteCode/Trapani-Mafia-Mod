@@ -45,7 +45,8 @@ public final class RoadWalk {
 			dz = -dz;
 		}
 		double half = Math.max(2.2, road.widthDm() / 20.0);
-		double off = Math.max(0, half - 1.4);
+		// in a lane so narrow that the door is nearer than that, short of the door: not in the wall
+		double off = Math.max(0, Math.min(half - 1.4, best / 10 - 1.6));
 		double x = qx / 10.0 + nx * off, z = qz / 10.0 + nz * off;
 		double yaw = Math.toDegrees(Math.atan2(-dx, dz));
 		return new double[] {x, z, yaw, dx, dz};

@@ -40,8 +40,16 @@ public final class Stormi {
 	 *
 	 * @param radius how far from its middle the outermost birds stand
 	 */
-	public record Stormo(int number, double x, double z, double radius, int birds) {
+	public record Stormo(int number, double x, double z, double radius, int birds, Specie specie) {
+		public Stormo(int number, double x, double z, double radius, int birds) {
+			this(number, x, z, radius, birds, Specie.FENICOTTERO);
+		}
 	}
+
+	/** From this number on the groups of the other waders ({@link #altri}). */
+	public static final int ALTRI = 10_000;
+	/** How many groups of each there may be at most. */
+	private static final int GRUPPI = 34;
 
 	/** A place with its gulls: some in the air, some on the roofs, on the quays or on the water. */
 	public record Posto(String meta, int x, int z, int flying, int standing) {
@@ -101,6 +109,45 @@ public final class Stormi {
 			}
 		}
 		return List.copyOf(out);
+	}
+
+	private static volatile Made others;
+
+	/** The egrets, the spoonbills, the avocets and the stilts of a day (phase 15): in small groups by the embankments, where the water is a palm deep, so that one sees them from the road. */
+	public static List<Stormo> altri(CityData data, long day) {
+		Made m = others;
+		if (m == null || m.data != data || m.day != day) {
+			SaltPans pans = SaltPans.of(data);
+			List<Stormo> out = new ArrayList<>();
+			int month = it.trapanimafia.core.provincia.Tempo.mese(day);
+			for (Specie kind : Specie.values()) {
+				if (kind == Specie.FENICOTTERO) {
+					continue;
+				}
+				SplittableRandom rng = new SplittableRandom(CityHash.mix(day * 6151 + kind.ordinal() * 977L + 0x7A4L));
+				List<Pan> basins = new ArrayList<>();
+				for (Pan p : pans.all()) {
+					if (p.kind() != Basin.CRUST && p.kind() != Basin.DRY && !(p.whole() && p.mapped()) && p.size() >= kind.vasca) {
+						basins.add(p);
+					}
+				}
+				int wanted = GRUPPI * kind.presenza(month) / 100, made = 0;
+				for (int tries = 0; made < wanted && tries < 2500 && !basins.isEmpty(); tries++) {
+					Polygon2 s = basins.get(rng.nextInt(basins.size())).shape();
+					double u = rng.nextDouble(), x = (s.minX + rng.nextDouble() * (s.maxX - s.minX)) / 10, z = (s.minZ + rng.nextDouble() * (s.maxZ - s.minZ)) / 10;
+					int birds = kind.da + (int) ((kind.a - kind.da + 1) * u * u);
+					double r = 0.7 * radius(birds);
+					// near enough to the bank to be seen, and with water all round
+					if (apart(out, x, z, 22) && clear(pans, x, z, r + kind.riva) && !clear(pans, x, z, r + kind.riva + 14)) {
+						out.add(new Stormo(ALTRI * (kind.ordinal()) + made, x, z, r, birds, kind));
+						made++;
+					}
+				}
+			}
+			m = new Made(data, day, List.copyOf(out));
+			others = m;
+		}
+		return m.flocks;
 	}
 
 	/** The basins flamingos feed in: the cold ones and the pink ones, large enough to be far from everybody. */

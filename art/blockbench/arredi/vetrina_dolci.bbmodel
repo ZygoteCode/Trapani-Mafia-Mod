@@ -1463,6 +1463,90 @@
 			"render_order": "default",
 			"allow_mirror_modeling": true,
 			"autouv": 0
+		},
+		{
+			"name": "perno_0",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"light_emission": 0,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				7.8,
+				14.1,
+				3.25
+			],
+			"to": [
+				8.2,
+				14.62,
+				4.2
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				8,
+				14.36,
+				3.725
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6.6,
+						-0.25,
+						7.4,
+						0.55
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						6.6,
+						-0.25,
+						7.4,
+						0.55
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						6.6,
+						-0.25,
+						7.4,
+						0.55
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						6.6,
+						-0.25,
+						7.4,
+						0.55
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						6.6,
+						-0.25,
+						7.4,
+						0.55
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						6.6,
+						-0.25,
+						7.4,
+						0.55
+					],
+					"texture": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "64853b71-bbb6-409c-94e6-ba6c0d8cd6d1"
 		}
 	],
 	"groups": [
@@ -1568,7 +1652,8 @@
 				"8eed5c82-66b0-4ee2-bf6e-ec8725358fc0",
 				"aa517414-3295-4935-b21c-557788bdacd4"
 			]
-		}
+		},
+		"64853b71-bbb6-409c-94e6-ba6c0d8cd6d1"
 	],
 	"textures": [
 		{
@@ -1604,5 +1689,5 @@
 	"timeline_setups": [],
 	"unhandled_root_fields": {},
 	"ai_used": true,
-	"ai_agents": "claude-code"
+	"ai_agents": "claude-code, trapani-mafia-tools"
 }

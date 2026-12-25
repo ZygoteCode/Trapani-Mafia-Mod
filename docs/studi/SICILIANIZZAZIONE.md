@@ -6,7 +6,7 @@ Il proprietario del progetto chiede una mod «il più siciliana possibile nelle 
 
 > **Da rivedere con parlanti trapanesi.** Tutto il siciliano scritto per questo lavoro (le voci dell'interfaccia, i messaggi nuovi, la normalizzazione dei dialoghi) è scritto per il gioco e va rivisto da chi parla il trapanese. Vale come per le battute marcate `da_verificare`: finché un parlante non le ha lette, sono una proposta.
 
-Le traduzioni sono state preparate nella cartella di lavoro `C:\Users\nmjuk\Desktop\Game Developing\staging-sicilianu\` (vedi la sezione 9).
+Le traduzioni sono state preparate in una cartella di lavoro fuori dal progetto (vedi la sezione 9).
 
 ## Stato dei lavori (fase 2, v0.11.0)
 

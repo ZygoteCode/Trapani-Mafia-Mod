@@ -107,6 +107,9 @@ public final class VehicleRenderer extends LivingEntityRenderer<VehicleEntity, V
 		state.road = going.strada(partialTick);
 		state.steer = going.sterzata(partialTick);
 		state.lean = going.piega(partialTick);
+		Sportelli doors = Sportelli.di(entity);
+		state.leftDoor = doors.quanto(true, partialTick);
+		state.rightDoor = doors.quanto(false, partialTick);
 		state.siren = entity.siren() > 0;
 		state.beat = entity.tickCount + partialTick;
 		state.opera = entity.kind().pompieri() ? entity.opera().posa(entity.level().getGameTime() + partialTick) : it.trapanimafia.vehicles.Opera.Posa.FERMA;

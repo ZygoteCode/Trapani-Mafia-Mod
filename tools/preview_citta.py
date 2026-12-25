@@ -68,7 +68,7 @@ class Assets:
         if name not in self.models:
             m = self.json("models", name) or {}
             parent = self.model(m["parent"]) if "parent" in m and not m["parent"].startswith("builtin") else {}
-            self.models[name] = {"textures": {**parent.get("textures", {}), **m.get("textures", {})}, "elements": m.get("elements", parent.get("elements", []))}
+            self.models[name] = {"textures": {**parent.get("textures", {}), **m.get("textures", {})}, "elements": m.get("elements", parent.get("elements", [])), "facce": m.get("facce", parent.get("facce"))}
         return self.models[name]
 
     def texture(self, name):
@@ -80,10 +80,31 @@ class Assets:
                 self.textures[name] = np.full((16, 16, 4), (220, 0, 220, 255), np.uint8)
             else:
                 im = Image.open(io.BytesIO(raw)).convert("RGBA")
-                if im.height > im.width and im.height % im.width == 0 and self.open("textures", name, ".png.mcmeta"):
-                    im = im.crop((0, 0, im.width, im.width))  # the first picture of a moving one
+                meta = self.open("textures", name, ".png.mcmeta")
+                if meta:  # the first picture of a moving one
+                    a = json.loads(meta).get("animation", {})
+                    im = im.crop((0, 0, a.get("width", im.width), a.get("height", min(im.width, im.height))))
                 self.textures[name] = np.array(im)
         return self.textures[name]
+
+
+def stagione(month, palette):
+    """The palette as the client draws it in a month (world/Stagioni), and the colour of the grass: for the previews."""
+    green = (0.92, 1, 1, 0.95, 0.62, 0.25, 0.06, 0, 0.12, 0.42, 0.7, 0.85)[month - 1]
+    base, end, t = TINTS["grass"], (0x7D, 0xA4, 0x45) if green >= 0.45 else (0xBC, 0xAB, 0x6B), (green - 0.45) / 0.55 * 0.85 if green >= 0.45 else (0.45 - green) / 0.45 * 0.8
+    TINTS["grass"] = tuple(round(a + (b - a) * t) for a, b in zip(base, end))
+    shown = {}
+    if month == 12 or month <= 2:
+        shown["foglie_eritrina"] = "foglie_eritrina_potata"
+    elif month >= 8:
+        shown["foglie_eritrina"] = "foglie_eritrina_verde"
+    if month >= 10 or month <= 4:
+        shown["foglie_oleandro"] = "foglie_oleandro_verde"
+    if month in (4, 5):
+        shown["foglie_agrumi"] = "foglie_agrumi_zagara"
+    elif 6 <= month <= 10:
+        shown["foglie_agrumi"] = "foglie_agrumi_verdi"
+    return [s.replace(parse(s)[0], "trapani_mafia:" + shown[parse(s)[0].split(":")[-1]], 1) if parse(s)[0].split(":")[-1] in shown else s for s in palette]
 
 
 def parse(state):
@@ -211,6 +232,19 @@ class View:
                     if "tintindex" in f and not any(w in name for w in WHITE):
                         tint = TINTS["grass" if "grass" in name else "leaves"]
                     out.append((corners, uv, f.get("rotation", 0), texture, tint, e.get("light_emission", 0), e.get("shade_direction_override")))
+        return out
+
+    def free(self, state, look):
+        """The free faces of a state (tools/gen_facce.py): (corners in sixteenths, their places in the picture from 0 to 1, the picture, the light), or an empty list."""
+        out = []
+        for v in variants(self.assets, state, (look + 0.5) / LOOKS):
+            m = self.assets.model(v["model"])
+            for f in m.get("facce") or ():
+                corners = [tuple(f[3 * k:3 * k + 3]) for k in range(4)]
+                for axis in ("x", "y"):
+                    if v.get(axis):
+                        corners = [turn(c, axis, -v[axis]) for c in corners]
+                out.append((corners, [(f[12 + 2 * k] / 16, f[13 + 2 * k] / 16) for k in range(4)], m["textures"]["facce"], f[20]))
         return out
 
     def stamp(self, state, look=0):

@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.personaggi.fauna.Atto;
+import it.trapanimafia.personaggi.fauna.Specie;
 import it.trapanimafia.personaggi.fauna.UccelloEntity;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -23,23 +24,40 @@ public final class UccelloRenderer extends EntityRenderer<UccelloEntity, Uccello
 
 	private final UccelloModel model;
 	private final boolean gull;
+	/** Its size beside the flamingo it has the bones of, and its sheet; the sheet of the flamingo when the one of free faces is not there. */
+	private final float small;
+	private final Identifier sheet, youngSheet;
 	/** The height about which it leans, in blocks. */
 	private final float middle;
 
-	private UccelloRenderer(EntityRendererProvider.Context context, boolean gull) {
+	private UccelloRenderer(EntityRendererProvider.Context context, Specie kind) {
 		super(context);
-		this.gull = gull;
-		model = gull ? UccelloModel.gabbiano(context.bakeLayer(UccelloModel.GABBIANO)) : UccelloModel.fenicottero(context.bakeLayer(UccelloModel.FENICOTTERO));
-		middle = gull ? 0.2f : 0.84f;
-		shadowRadius = gull ? 0.18f : 0.28f;
+		gull = kind == null;
+		small = gull ? 1 : kind.scala;
+		net.minecraft.client.model.geom.ModelPart free = gull ? null : it.trapanimafia.client.mesh.MeshParts.carica(context.getResourceManager(), TrapaniIds.id(kind.id));
+		if (gull) {
+			model = UccelloModel.gabbiano(context.bakeLayer(UccelloModel.GABBIANO));
+		} else if (kind == Specie.FENICOTTERO || free == null) {
+			model = UccelloModel.fenicottero(free == null ? context.bakeLayer(UccelloModel.FENICOTTERO) : free);
+		} else {
+			model = UccelloModel.trampoliere(free, kind == Specie.SPATOLA || kind == Specie.AVOCETTA);
+		}
+		sheet = gull ? GULL : free == null ? PINK : TrapaniIds.id("textures/entity/fauna/nuovi/" + kind.id + ".png");
+		youngSheet = free == null || kind != Specie.FENICOTTERO ? YOUNG : TrapaniIds.id("textures/entity/fauna/nuovi/fenicottero_giovane.png");
+		middle = gull ? 0.2f : 0.84f * small;
+		shadowRadius = gull ? 0.18f : 0.28f * small;
+	}
+
+	public static UccelloRenderer trampoliere(EntityRendererProvider.Context context, Specie kind) {
+		return new UccelloRenderer(context, kind);
 	}
 
 	public static UccelloRenderer fenicottero(EntityRendererProvider.Context context) {
-		return new UccelloRenderer(context, false);
+		return new UccelloRenderer(context, Specie.FENICOTTERO);
 	}
 
 	public static UccelloRenderer gabbiano(EntityRendererProvider.Context context) {
-		return new UccelloRenderer(context, true);
+		return new UccelloRenderer(context, null);
 	}
 
 	@Override
@@ -75,9 +93,9 @@ public final class UccelloRenderer extends EntityRenderer<UccelloEntity, Uccello
 			pose.rotateDegrees(Axis.XP, state.tilt);
 			pose.translate(0, -middle, 0);
 		}
-		pose.scale(-SCALE, -SCALE, SCALE);
+		pose.scale(-SCALE * small, -SCALE * small, SCALE * small);
 		pose.translate(0, -1.501, 0);
-		collector.submitModel(model, state, pose, gull ? GULL : state.young ? YOUNG : PINK, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
+		collector.submitModel(model, state, pose, state.young ? youngSheet : sheet, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
 		pose.popPose();
 		super.submit(state, pose, collector, camera);
 	}

@@ -27,7 +27,7 @@ public final class SpazzatriceModels {
 	private static AnimationChannel turn(boolean curve, Keyframe... keys) {
 		if (curve) {
 			for (int k = 0; k < keys.length; k++) {
-				keys[k] = new Keyframe(keys[k].timestamp(), keys[k].postTarget(), AnimationChannel.Interpolations.CATMULLROM);
+				keys[k] = new Keyframe(keys[k].timestamp(), keys[k].postTarget(), it.trapanimafia.client.mesh.Curva.DOLCE);
 			}
 		}
 		return new AnimationChannel(AnimationChannel.Targets.ROTATION, keys);

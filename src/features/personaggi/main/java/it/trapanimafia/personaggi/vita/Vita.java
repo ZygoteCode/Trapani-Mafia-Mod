@@ -18,6 +18,7 @@ public final class Vita {
 		Maresciallo.register();
 		Sportello.register();
 		Reti.register();
+		Lenze.register();
 		Raccolta.register();
 		Sagrato.register();
 	}

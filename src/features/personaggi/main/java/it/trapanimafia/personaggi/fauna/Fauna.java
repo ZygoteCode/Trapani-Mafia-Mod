@@ -194,7 +194,9 @@ public final class Fauna {
 			flamingos += f.birds.size();
 		}
 		List<Stormo> close = new ArrayList<>();
-		for (Stormo s : Stormi.of(data.data(), day)) {
+		List<Stormo> all = new ArrayList<>(Stormi.of(data.data(), day));
+		all.addAll(Stormi.altri(data.data(), day));
+		for (Stormo s : all) {
 			double[] at = MOVED.getOrDefault(s.number(), new double[] {s.x(), s.z()});
 			if (nearest(people, at[0], at[1]) < NEAR && FLOCKS.stream().noneMatch(f -> f.of.number() == s.number() && f.day == day)) {
 				close.add(s);
@@ -203,6 +205,9 @@ public final class Fauna {
 		close.sort(Comparator.comparingDouble(s -> nearest(people, s.x(), s.z())));
 		for (Stormo s : close) {
 			if (flamingos + s.birds() > set.maxFlamingos) {
+				if (s.specie() == Specie.FENICOTTERO) {
+					continue; // a smaller group farther away may still find room
+				}
 				break;
 			}
 			double[] at = MOVED.getOrDefault(s.number(), new double[] {s.x(), s.z()});
@@ -251,7 +256,7 @@ public final class Fauna {
 			double[] at = Stormi.spot(s, n, spell);
 			double bx = x + at[0], bz = z + at[1], by = Stormi.bottom(bx, bz);
 			float yaw = it.trapanimafia.world.gen.CityHash.at(n, s.number(), 0x3A) % 360;
-			UccelloEntity seen = put(city, PersonaggiFeature.FENICOTTERO, bx, by, bz, yaw, Stormi.act(s, n, spell, hour), Stormi.young(s, n, day));
+			UccelloEntity seen = put(city, PersonaggiFeature.uccello(s.specie()), bx, by, bz, yaw, Stormi.act(s, n, spell, hour), s.specie() == Specie.FENICOTTERO && Stormi.young(s, n, day));
 			if (seen != null) {
 				Bird b = new Bird(n, seen);
 				b.x = bx;

@@ -90,13 +90,17 @@ final class Avvisi {
 
 	private static boolean board(ServerPlayer p, ServerLevel level, BlockPos pos, BlockState state) {
 		long clock = level.getOverworldClockTime();
-		ServerPlayNetworking.send(p, new Bacheca(of(Luogo.of(pos), CityCalendar.day(clock), CityCalendar.hour(clock), pos.asLong(), Classifica.best(level.getServer(), LINES))));
+		ServerPlayNetworking.send(p, new Bacheca(of(Luogo.of(pos), CityCalendar.day(clock), CityCalendar.hour(clock), pos.asLong(), Classifica.best(level.getServer(), LINES), TorneoCircolo.albo(level.getServer()))));
 		level.playSound(null, pos, SoundEvents.BOOK_PAGE_TURN.value(), SoundSource.PLAYERS, 0.5f, 0.8f);
 		return true;
 	}
 
 	/** What hangs on a board: the programme of the week, the ranking at the club, and the notices of the place, which change every three days. */
 	static List<Foglio> of(Luogo place, long day, double hour, long seed, List<Classifica.Voce> best) {
+		return of(place, day, hour, seed, best, List.of());
+	}
+
+	static List<Foglio> of(Luogo place, long day, double hour, long seed, List<Classifica.Voce> best, List<String> cups) {
 		List<Foglio> out = new ArrayList<>();
 		out.add(new Foglio(0, Component.translatable("trapani_mafia.avviso.programma"), programme(day, hour)));
 		if (place == Luogo.CIRCOLO) {
@@ -106,6 +110,9 @@ final class Avvisi {
 				lines.add(Component.literal((k + 1) + ". " + v.name() + "  " + v.total()));
 			}
 			out.add(new Foglio(2, Component.translatable("trapani_mafia.avviso.classifica"), lines.isEmpty() ? List.of(Component.translatable("trapani_mafia.avviso.classifica.vuota")) : lines));
+		}
+		if (place == Luogo.CIRCOLO && !cups.isEmpty()) {
+			out.add(new Foglio(2, Component.translatable("trapani_mafia.avviso.torneo"), cups.stream().map(n -> (Component) Component.literal("\u2605 " + n)).toList()));
 		}
 		List<String> keys = new ArrayList<>();
 		notices(place, keys);

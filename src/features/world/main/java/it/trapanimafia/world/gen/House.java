@@ -192,6 +192,13 @@ public final class House {
 			}
 		}
 		Map<Front, List<Integer>> doors = new IdentityHashMap<>();
+		for (Front f : mine) { // the entrances that are on the map, beside the door every house has
+			for (int c = 0; c < f.length(); c++) {
+				if (Math.abs(c - f.door) > 2 && Cancelli.ingresso(f.x(c), f.z(c), f.side) && doors.getOrDefault(f, List.of()).stream().noneMatch(d -> true)) {
+					doors.computeIfAbsent(f, k -> new ArrayList<>()).add(c);
+				}
+			}
+		}
 		List<Plot> wings = whole.split();
 		List<Stairs> stairs = new ArrayList<>();
 		for (Plot wing : wings) {

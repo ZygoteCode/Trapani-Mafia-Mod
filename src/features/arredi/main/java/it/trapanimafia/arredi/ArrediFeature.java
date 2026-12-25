@@ -57,6 +57,8 @@ public final class ArrediFeature implements ModInitializer {
 	public static BlockEntityType<PaleMulinoEntity> PALE;
 	/** The words on the boards, the plaques and the poles (Scritto). */
 	public static BlockEntityType<ScrittaEntity> SCRITTA;
+	/** Where the statues and the fountains of free faces are drawn. */
+	public static BlockEntityType<StatuaEntity> STATUA;
 	public static BlockEntityType<VetrinaEntity> VETRINA;
 	private static final List<Block> ALL = new ArrayList<>();
 
@@ -215,6 +217,8 @@ public final class ArrediFeature implements ModInitializer {
 		fronts();
 		terraces();
 		ArrediInterni.register();
+		STATUA = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, TrapaniIds.id("statua"), new BlockEntityType<>(StatuaEntity::new,
+				ALL.stream().filter(b -> b instanceof StatuaBlock || b instanceof FontanaBlock || b instanceof PortaleBlock).collect(java.util.stream.Collectors.toUnmodifiableSet())));
 		SCRITTA = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, TrapaniIds.id("scritta"), new BlockEntityType<>(ScrittaEntity::new, java.util.Set.copyOf(ArrediInterni.WRITTEN)));
 		VETRINA = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, TrapaniIds.id("vetrina"), new BlockEntityType<>(VetrinaEntity::new, java.util.Set.copyOf(ArrediInterni.SHOPS)));
 		// the chairs that are older than the list
@@ -366,7 +370,7 @@ public final class ArrediFeature implements ModInitializer {
 			ToIntFunction<BlockState> base = light;
 			properties = properties.lightLevel(lamp ? state -> state.hasProperty(MultiArredoBlock.LIT) && !state.getValue(MultiArredoBlock.LIT) ? 0 : base.applyAsInt(state) : light);
 		}
-		Block block = Registry.register(BuiltInRegistries.BLOCK, key, lamp ? MultiArredoBlock.lamp(properties, parts, north) : MultiArredoBlock.create(properties, parts, north));
+		Block block = Registry.register(BuiltInRegistries.BLOCK, key, lamp ? MultiArredoBlock.lamp(properties, parts, north) : name.startsWith("statua_") || name.startsWith("busto_") ? StatuaBlock.statua(properties, parts, north) : MultiArredoBlock.create(properties, parts, north));
 		TrapaniItems.register(name, p -> new BlockItem(block, p), new Item.Properties().useBlockDescriptionPrefix());
 		ALL.add(block);
 		return block;

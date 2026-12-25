@@ -70,6 +70,21 @@
       "licenza": "MIT"
     },
     {
+      "glob": "data/city/cancelli.json",
+      "fonte": "Cancelli e sbarre: OpenStreetMap (barrier=gate, lift_gate, swing_gate, entrance), più quelli che il controllo delle porte ha chiesto (tools/gen_cancelli.py, tools/gen_porte.py)",
+      "licenza": "ODbL-1.0"
+    },
+    {
+      "glob": "data/city/porte.json",
+      "fonte": "Porte spostate sulla via o murate dopo averle raggiunte tutte a piedi: calcolate da tools/gen_porte.py sui dati della città",
+      "licenza": "ODbL-1.0"
+    },
+    {
+      "glob": "data/viste/viste.json",
+      "fonte": "Punti da cui sono state scattate 28 fotografie libere di Wikimedia Commons: solo coordinate, direzione e indirizzo della pagina, nessuna immagine",
+      "licenza": "MIT"
+    },
+    {
       "glob": "data/city/trapani_city.tpcd",
       "fonte": "Database derivato da OpenStreetMap (© OpenStreetMap contributors), con altezze dal LiDAR del Ministero dell'Ambiente e dalla carta 1:2000 della Regione Siciliana (CC BY 4.0) e impronte di Microsoft (CDLA-Permissive-2.0): vedi NOTICE",
       "licenza": "ODbL-1.0"

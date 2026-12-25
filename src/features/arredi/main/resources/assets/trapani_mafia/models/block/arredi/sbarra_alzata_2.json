@@ -1,0 +1,140 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/cancelli/sbarra_alzata.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/cancelli",
+    "particle": "trapani_mafia:block/arredi/cancelli"
+  },
+  "elements": [
+    {
+      "name": "braccio_4",
+      "from": [
+        7.2,
+        2.0,
+        12.4
+      ],
+      "to": [
+        8.8,
+        7.0,
+        13.2
+      ],
+      "rotation": {
+        "angle": -6,
+        "axis": "z",
+        "origin": [
+          8.0,
+          -17.4,
+          12.8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            4,
+            4,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            4,
+            4,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            4,
+            4,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            4,
+            4,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "braccio_5",
+      "from": [
+        7.2,
+        7.0,
+        12.4
+      ],
+      "to": [
+        8.8,
+        12.0,
+        13.2
+      ],
+      "rotation": {
+        "angle": -6,
+        "axis": "z",
+        "origin": [
+          8.0,
+          -17.4,
+          12.8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

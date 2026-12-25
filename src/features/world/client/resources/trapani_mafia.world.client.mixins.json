@@ -4,8 +4,10 @@
 	"compatibilityLevel": "JAVA_25",
 	"client": [
 		"ClientLevelMixin",
+		"ErbaMixin",
 		"FiammeMixin",
-		"SkyRendererMixin"
+		"SkyRendererMixin",
+		"ZolleMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

@@ -444,7 +444,7 @@ public final class SetUps {
 		return true;
 	}
 
-	/** Whether a thing has its room: nothing in its cells but air or grass, and ground under what stands on the ground; a gangway may reach out over the water. */
+	/** Whether a thing has its room: nothing in its cells but air, grass or a piece of the slope a pavement climbs by, which comes back after it, and ground under what stands on the ground; a gangway may reach out over the water. */
 	public static boolean fits(BlockGetter world, Map<BlockPos, BlockState> blocks) {
 		int low = blocks.keySet().stream().mapToInt(BlockPos::getY).min().orElse(0), stands = 0, hangs = 0;
 		for (BlockPos at : blocks.keySet()) {
@@ -453,7 +453,7 @@ public final class SetUps {
 				stands++;
 				continue;
 			}
-			if (!there.canBeReplaced() && !(there.getBlock() instanceof it.trapanimafia.world.ColturaBlock crop && crop.bassa()) || !there.getFluidState().isEmpty() && !sommerso(there, blocks.get(at))) {
+			if (!there.canBeReplaced() && !StradaBlock.slope(there) && !(there.getBlock() instanceof it.trapanimafia.world.ColturaBlock crop && crop.bassa()) || !there.getFluidState().isEmpty() && !sommerso(there, blocks.get(at))) {
 				return false;
 			}
 			if (at.getY() == low) {

@@ -45,6 +45,7 @@ public final class TrapaniWorld implements ModInitializer {
 		Verde.register();
 		Colture.register();
 		TerrainEra.register();
+		Rifinitura.register();
 		Registry.register(BuiltInRegistries.CHUNK_GENERATOR, TrapaniIds.id("city"), TrapaniChunkGenerator.CODEC);
 		Registry.register(BuiltInRegistries.BIOME_SOURCE, TrapaniIds.id("trapani"), it.trapanimafia.world.gen.TrapaniBiomeSource.CODEC);
 		TrapaniCommands.contribute(WorldCommands::register);
@@ -58,6 +59,7 @@ public final class TrapaniWorld implements ModInitializer {
 		it.trapanimafia.world.live.Campetti.init();
 		it.trapanimafia.world.live.Fairs.register();
 		it.trapanimafia.world.live.Fresco.register();
+		it.trapanimafia.world.live.Perline.register();
 		it.trapanimafia.world.live.Kiosks.register();
 		it.trapanimafia.world.live.Crates.register();
 		it.trapanimafia.world.live.SaltYear.register();

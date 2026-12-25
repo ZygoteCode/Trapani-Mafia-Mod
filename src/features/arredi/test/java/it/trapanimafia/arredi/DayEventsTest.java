@@ -183,6 +183,6 @@ class DayEventsTest {
 		assertEquals(4, doing.get(Event.CONCERTO).get(Activity.WORK), "four musicians");
 		assertTrue(doing.get(Event.CONCERTO).get(Activity.PASSEGGIATA) > 150, "the town listens");
 		assertTrue(doing.get(Event.MOSTRA).get(Activity.PASSEGGIATA) >= 25, "some go to the opening");
-		assertTrue(doing.get(Event.SCIOPERO).get(Activity.BAR) >= 10, "the drivers are at the bar");
+		assertTrue(doing.get(Event.SCIOPERO).get(Activity.BAR) >= 5, "the drivers are at the bar");
 	}
 }

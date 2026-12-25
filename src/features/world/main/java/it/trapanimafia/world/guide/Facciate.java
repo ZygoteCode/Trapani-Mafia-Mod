@@ -155,7 +155,7 @@ public final class Facciate {
 			house.hung(li).forEach(h -> hung.add(net.minecraft.core.BlockPos.asLong(h.x(), h.y(), h.z())));
 			for (int c = 0; c < f.length(); c++) {
 				int x = f.x(c) + f.side.dx, z = f.z(c) + f.side.dz, y = CityTerrain.streetY(x, z) + 1 - level;
-				columns.add(new Colonna(f.x(c), f.z(c), x, z, piano(s, c, y) && piano(s, c, y + 1), vuoto(s, c, y) && vuoto(s, c, y + 1) && !hung.contains(net.minecraft.core.BlockPos.asLong(x, y, z)) && !hung.contains(net.minecraft.core.BlockPos.asLong(x, y + 1, z))));
+				columns.add(new Colonna(f.x(c), f.z(c), x, z, piano(s, c, y) && piano(s, c, y + 1), (c == f.door || f.cuneo(c) == null) && vuoto(s, c, y) && vuoto(s, c, y + 1) && !hung.contains(net.minecraft.core.BlockPos.asLong(x, y, z)) && !hung.contains(net.minecraft.core.BlockPos.asLong(x, y + 1, z))));
 				shutter |= y >= 1 && y < s.out[c].length && s.out[c][y] != null && s.out[c][y].contains("serranda");
 			}
 			String door = s.wall[f.door][1];

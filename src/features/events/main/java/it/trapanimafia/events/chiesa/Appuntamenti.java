@@ -26,7 +26,9 @@ import java.util.List;
  */
 public final class Appuntamenti {
 	public enum Tipo {
-		ORGANO(20.5, 21.8), BARCHE(18, 19.3), CENA(19.6, 22.3);
+		ORGANO(20.5, 21.8), BARCHE(18, 19.3), CENA(19.6, 22.3),
+		/** The evening of the eighth of December: two parishes light the crib they have made, with the children (phase 15). */
+		PRESEPE(18, 19.2);
 
 		public final double dalle, alle;
 
@@ -87,7 +89,30 @@ public final class Appuntamenti {
 		if (cena(day)) {
 			out.add(new Appuntamento(Tipo.CENA, Concert.X, Concert.Z));
 		}
+		if (c == NameDays.cycleDayOf(12, 8) && city != null) {
+			out.addAll(accensioni(city, day));
+		}
 		return out;
+	}
+
+	private static volatile long accese = Long.MIN_VALUE;
+	private static volatile List<Appuntamento> accensioni = List.of();
+
+	/** The cribs that are lit with the children: two in the city, other ones every year. */
+	private static List<Appuntamento> accensioni(CityRepository.Loaded city, long day) {
+		if (accese != day) {
+			List<Appuntamento> all = new ArrayList<>();
+			for (Poi p : city.data().pois()) {
+				SetUps.SetUp crib = p.kind() == PoiKind.PLACE_OF_WORSHIP ? presepe(Parrocchie.di(city, p)) : null;
+				if (crib != null) {
+					all.add(new Appuntamento(Tipo.PRESEPE, crib.x(), crib.z()));
+				}
+			}
+			all.sort(java.util.Comparator.comparingLong(a -> CityHash.mix(a.x * 31L + a.z ^ Math.floorDiv(day, (long) CityCalendar.CYCLE))));
+			accensioni = List.copyOf(all.subList(0, Math.min(2, all.size())));
+			accese = day;
+		}
+		return accensioni;
 	}
 
 	/** Whether the cribs are out on a day, and whether the manger is still empty. */
@@ -178,7 +203,8 @@ public final class Appuntamenti {
 			}
 			long h = CityHash.mix(r.id().getLeastSignificantBits() ^ day * 13 ^ a.tipo.ordinal());
 			boolean sea = a.tipo == Tipo.BARCHE && r.profession() == it.trapanimafia.residents.model.Profession.PESCATORE;
-			if (!sea && (Math.floorMod(h, 100L) >= (a.tipo == Tipo.ORGANO ? age >= 40 ? 9 : 3 : 7) || Math.hypot(r.home().doorX() - a.x, r.home().doorZ() - a.z) > 1_100)) {
+			if (!sea && (Math.floorMod(h, 100L) >= (a.tipo == Tipo.PRESEPE ? age < 13 ? 34 : 9 : a.tipo == Tipo.ORGANO ? age >= 40 ? 9 : 3 : 7)
+					|| Math.hypot(r.home().doorX() - a.x, r.home().doorZ() - a.z) > (a.tipo == Tipo.PRESEPE ? 420 : 1_100))) {
 				continue;
 			}
 			int[] at = posto(a, h >>> 9);
@@ -191,6 +217,9 @@ public final class Appuntamenti {
 	public static int[] posto(Appuntamento a, long h) {
 		if (a.tipo == Tipo.ORGANO) {
 			return new int[] {a.x, a.z};
+		}
+		if (a.tipo == Tipo.PRESEPE) {
+			return Oratorio.accanto(a.x, a.z, h >>> 5, 3);
 		}
 		if (a.tipo == Tipo.BARCHE) {
 			return new int[] {a.x - 5 + (int) Math.floorMod(h, 4L), a.z - 10 + (int) Math.floorMod(h >>> 5, 24L)};

@@ -152,7 +152,14 @@ public final class Prevenzione {
 			return true;
 		}, "cartello_fuochi");
 		Usi.on((p, city, pos, state) -> {
-			p.sendOverlayMessage(Component.translatable(K + "estintore_muro"));
+			// the one on the wall serves for what burns near it: one does not go and look for the other (phase 15)
+			Cestino near = FUOCHI.values().stream().filter(o -> o.dove.distSqr(pos) <= 14 * 14).min(java.util.Comparator.comparingDouble(o -> o.dove.distSqr(pos))).orElse(null);
+			if (near != null) {
+				spegne(p, city, near);
+			} else {
+				p.sendOverlayMessage(Component.translatable(K + "estintore_muro"));
+				city.playSound(null, pos, SoundEvents.ITEM_FRAME_ROTATE_ITEM, SoundSource.BLOCKS, 0.4f, 1.4f);
+			}
 			return true;
 		}, "estintore_muro");
 		// the boards by the woods, all the year round

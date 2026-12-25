@@ -48,27 +48,62 @@ public final class Gazzetta {
 			return new Pagina(day, title, text, photo, List.copyOf(others));
 		});
 
+		/** As a copy of the paper keeps it. */
+		static final com.mojang.serialization.Codec<Pagina> SAVED = com.mojang.serialization.codecs.RecordCodecBuilder.create(i -> i.group(com.mojang.serialization.Codec.LONG.fieldOf("giorno").forGetter(Pagina::day),
+				com.mojang.serialization.Codec.STRING.fieldOf("titolo").forGetter(Pagina::title), com.mojang.serialization.Codec.STRING.optionalFieldOf("testo", "").forGetter(Pagina::text),
+				com.mojang.serialization.Codec.STRING.optionalFieldOf("foto", "").forGetter(Pagina::photo), com.mojang.serialization.Codec.STRING.listOf().optionalFieldOf("altre", List.of()).forGetter(Pagina::others))
+				.apply(i, Pagina::new));
+
 		@Override
 		public Type<Pagina> type() {
 			return TYPE;
 		}
 	}
 
+	/** The front page printed on a copy of the paper: the one bought on Tuesday stays that of Tuesday (phase 15 [NC3-129]). */
+	private static net.minecraft.core.component.DataComponentType<Pagina> STAMPATA;
+
 	private Gazzetta() {
 	}
 
 	public static void register() {
 		PayloadTypeRegistry.clientboundPlay().register(Pagina.TYPE, Pagina.CODEC);
+		STAMPATA = net.minecraft.core.Registry.register(net.minecraft.core.registries.BuiltInRegistries.DATA_COMPONENT_TYPE, TrapaniIds.id("gazzetta"),
+				net.minecraft.core.component.DataComponentType.<Pagina>builder().persistent(Pagina.SAVED).networkSynchronized(Pagina.CODEC).build());
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(server -> {
+			if (server.getTickCount() % 40 == 13) {
+				server.getPlayerList().getPlayers().forEach(Gazzetta::stampa);
+			}
+		});
 		NewsDesk.photographer(headline -> Foto.of(headline, TrapaniConfig.get().gameplay.schoolMode));
 		UseItemCallback.EVENT.register((player, level, hand) -> {
 			if (player.isSpectator() || !player.getItemInHand(hand).is(PersonaggiFeature.item(Accessorio.GIORNALE))) {
 				return InteractionResult.PASS;
 			}
 			if (player instanceof ServerPlayer p) {
-				read(p);
+				Pagina own = player.getItemInHand(hand).get(STAMPATA);
+				ServerPlayNetworking.send(p, own == null ? today(p) : own);
 			}
 			return InteractionResult.SUCCESS;
 		});
+	}
+
+	/** Whoever has just got a copy has that of today. */
+	private static void stampa(ServerPlayer p) {
+		var bag = p.getInventory();
+		Pagina now = null;
+		for (int k = 0; k < bag.getContainerSize(); k++) {
+			net.minecraft.world.item.ItemStack stack = bag.getItem(k);
+			if (stack.is(PersonaggiFeature.item(Accessorio.GIORNALE)) && !stack.has(STAMPATA)) {
+				now = now == null ? today(p) : now;
+				segna(stack, now);
+			}
+		}
+	}
+
+	private static void segna(net.minecraft.world.item.ItemStack stack, Pagina page) {
+		stack.set(STAMPATA, page);
+		stack.set(net.minecraft.core.component.DataComponents.LORE, new net.minecraft.world.item.component.ItemLore(List.of(it.trapanimafia.phone.Agenda.data(page.day()))));
 	}
 
 	/** Today's front page: first the news that has a photograph. */
@@ -91,6 +126,11 @@ public final class Gazzetta {
 		if (!day.title().isEmpty()) {
 			others.addFirst(day.title());
 		}
-		ServerPlayNetworking.send(p, new Pagina(day.day(), title, text, photo, others));
+		Pagina own = new Pagina(day.day(), title, text, photo, others);
+		ServerPlayNetworking.send(p, own);
+		// a copy one keeps: it is not every day that one is on the front page
+		net.minecraft.world.item.ItemStack copy = new net.minecraft.world.item.ItemStack(PersonaggiFeature.item(Accessorio.GIORNALE));
+		segna(copy, own);
+		p.getInventory().placeItemBackInInventory(copy, net.minecraft.util.Prediction.SERVER_ONLY);
 	}
 }

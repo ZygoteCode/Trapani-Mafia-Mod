@@ -17,6 +17,9 @@ it.trapanimafia.arredi.QuadranteTime
 it.trapanimafia.arredi.RinghieraBlock
 it.trapanimafia.arredi.ScrittaEntity
 it.trapanimafia.arredi.SemaforoBlock
+it.trapanimafia.arredi.StatuaBlock
+it.trapanimafia.arredi.TendaBlock
+it.trapanimafia.arredi.Tocco
 it.trapanimafia.arredi.Vento
 it.trapanimafia.arredi.VetrinaBlock
 it.trapanimafia.civic.Acqua
@@ -36,6 +39,7 @@ it.trapanimafia.civic.Comune
 it.trapanimafia.civic.ConfiscationPlanner
 it.trapanimafia.civic.ControlliPatente
 it.trapanimafia.civic.Cumuli
+it.trapanimafia.civic.Deposizione
 it.trapanimafia.civic.FondoAntiusura
 it.trapanimafia.civic.Giardinieri
 it.trapanimafia.civic.Giovani
@@ -103,6 +107,7 @@ it.trapanimafia.core.Prossimita
 it.trapanimafia.core.Risarcimenti
 it.trapanimafia.core.Ruolo
 it.trapanimafia.core.Scelte
+it.trapanimafia.core.Scrittura
 it.trapanimafia.core.ShopCommittee
 it.trapanimafia.core.TalkOfTheTown
 it.trapanimafia.core.TrapaniCommands
@@ -190,6 +195,7 @@ it.trapanimafia.events.Scenette
 it.trapanimafia.events.Scuola
 it.trapanimafia.events.Torneo
 it.trapanimafia.events.Traslochi
+it.trapanimafia.events.TraslocoMercato
 it.trapanimafia.events.TrombaMarina
 it.trapanimafia.events.WindWeather
 it.trapanimafia.events.autisti.Autisti
@@ -323,9 +329,11 @@ it.trapanimafia.personaggi.capi.Riunione
 it.trapanimafia.personaggi.fauna.Atto
 it.trapanimafia.personaggi.fauna.Fauna
 it.trapanimafia.personaggi.fauna.Greggi
+it.trapanimafia.personaggi.fauna.Specie
 it.trapanimafia.personaggi.fauna.Stormi
 it.trapanimafia.personaggi.giornale.Foto
 it.trapanimafia.personaggi.giornale.Gazzetta
+it.trapanimafia.personaggi.vita.Lenze
 it.trapanimafia.personaggi.vita.Maresciallo
 it.trapanimafia.personaggi.vita.Raccolta
 it.trapanimafia.personaggi.vita.Reti
@@ -594,6 +602,7 @@ it.trapanimafia.residents.gen.Ruoli
 it.trapanimafia.residents.model.Abito
 it.trapanimafia.residents.model.Appearance
 it.trapanimafia.residents.model.Aspetto
+it.trapanimafia.residents.model.Contatto
 it.trapanimafia.residents.model.Eta
 it.trapanimafia.residents.model.Gesti
 it.trapanimafia.residents.model.Gesto
@@ -626,6 +635,7 @@ it.trapanimafia.usi.Classifica
 it.trapanimafia.usi.Cucina
 it.trapanimafia.usi.Distributore
 it.trapanimafia.usi.Guantiera
+it.trapanimafia.usi.Lavagna
 it.trapanimafia.usi.Luogo
 it.trapanimafia.usi.Madia
 it.trapanimafia.usi.Mestieri
@@ -641,6 +651,7 @@ it.trapanimafia.usi.Sogni
 it.trapanimafia.usi.Strada
 it.trapanimafia.usi.Tavolino
 it.trapanimafia.usi.Tavolo
+it.trapanimafia.usi.TorneoCircolo
 it.trapanimafia.usi.Usi
 it.trapanimafia.usi.UsiFeature
 it.trapanimafia.usi.Vetrine
@@ -709,14 +720,17 @@ it.trapanimafia.world.CityServer
 it.trapanimafia.world.CityTerrain
 it.trapanimafia.world.Colture
 it.trapanimafia.world.CoppiBlock
+it.trapanimafia.world.CuneoBlock
 it.trapanimafia.world.Livellamento
 it.trapanimafia.world.Lungomare
 it.trapanimafia.world.Nebbia
 it.trapanimafia.world.Panorama
 it.trapanimafia.world.PavimentoBlock
+it.trapanimafia.world.Rifinitura
 it.trapanimafia.world.Riguardo
 it.trapanimafia.world.RoadWalk
 it.trapanimafia.world.Spianate
+it.trapanimafia.world.Stagioni
 it.trapanimafia.world.StradaBlock
 it.trapanimafia.world.StreetLevels
 it.trapanimafia.world.TerrainEra
@@ -736,6 +750,7 @@ it.trapanimafia.world.guide.Oggi
 it.trapanimafia.world.guide.Orari
 it.trapanimafia.world.guide.Portami
 it.trapanimafia.world.guide.Scene
+it.trapanimafia.world.guide.Viste
 it.trapanimafia.world.live.CalendarSync
 it.trapanimafia.world.live.Campetti
 it.trapanimafia.world.live.Concert
@@ -755,6 +770,7 @@ it.trapanimafia.world.live.Mastelli
 it.trapanimafia.world.live.Mercati
 it.trapanimafia.world.live.OpenGround
 it.trapanimafia.world.live.Opening
+it.trapanimafia.world.live.Perline
 it.trapanimafia.world.live.Pieces
 it.trapanimafia.world.live.Restituiti
 it.trapanimafia.world.live.RoadWorks

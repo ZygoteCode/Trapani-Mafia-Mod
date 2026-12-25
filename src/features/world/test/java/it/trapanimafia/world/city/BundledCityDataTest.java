@@ -102,11 +102,15 @@ class BundledCityDataTest {
 
 	@Test
 	void everyBuildingHasLotsWithDoorsOnItsOutline() {
-		int checked = 0, index = -1;
+		int checked = 0, index = -1, walled = 0;
 		for (CityFeatures.Building b : data.buildings()) {
 			index++;
 			assertFalse(b.lots().isEmpty(), "building without lots " + b.osmRef());
 			for (CityFeatures.Lot lot : b.lots()) {
+				if (!lot.conPorta()) {
+					walled++; // the rooms of a yard nobody can come into (Porte)
+					continue;
+				}
 				// the door column lies on (or right next to) the footprint
 				boolean near = planned(index, lot);
 				for (int dz = -1; dz <= 1 && !near; dz++) {
@@ -122,6 +126,7 @@ class BundledCityDataTest {
 			}
 		}
 		assertTrue(checked > 8000, "lots: " + checked);
+		assertTrue(walled < checked / 30, "lots without a door: " + walled + " of " + checked);
 	}
 
 	@Test

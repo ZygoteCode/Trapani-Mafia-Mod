@@ -65,7 +65,7 @@ public final class Materiali {
 	/** The terraces, the floors of the flats with half a block to spare under them and the lamp set into them. */
 	public static Block TERRAZZA_COTTO, TERRAZZA_GUAINA, SOLAIO, SOLAIO_LAMPADA;
 	/** The cornice of the palazzi (AR-04), the coping of the parapets (AR-17), the doors of the houses. */
-	public static Block CORNICIONE, VOLTA, COPERTINA, PORTA_NOCE, PORTA_VERDE, PORTA_ALLUMINIO;
+	public static Block CORNICIONE, VOLTA, VOLTA_TUFO, VOLTA_ERICE, CUNEO, COPERTINA, PORTA_NOCE, PORTA_VERDE, PORTA_ALLUMINIO;
 	/** The lining that closes the flank of an opening on the edge of a step (TF-6). */
 	public static Block RIVESTIMENTO;
 	/** The insides of the houses (TF-24): the wall between two rooms, the floors of each epoch whole and half as thick, the doors of the rooms and of the flats. */
@@ -111,11 +111,11 @@ public final class Materiali {
 		LASTRE_GRIGIE = block("lastre_grigie", 1.8f, StradaBlock::new);
 		BASOLE = block("basole", 1.8f, StradaBlock::new);
 		BASOLE_DIAGONALE = block("basole_diagonale", 1.8f, StradaBlock::new);
-		CIOTTOLI = block("ciottoli", 1.6f);
-		RIQUADRI_ERICE = block("riquadri_erice", 1.8f);
+		CIOTTOLI = block("ciottoli", 1.6f, StradaBlock::new);
+		RIQUADRI_ERICE = block("riquadri_erice", 1.8f, StradaBlock::new);
 		ASFALTO = block("asfalto", 1.4f, StradaBlock::new);
-		MARCIAPIEDE = block("marciapiede", 1.6f);
-		CORDOLO = block("cordolo", 2.0f);
+		MARCIAPIEDE = block("marciapiede", 1.6f, StradaBlock::new);
+		CORDOLO = block("cordolo", 2.0f, StradaBlock::new);
 		LASTRE_GRIGIE_LASTRA = slab("lastre_grigie_lastra", 1.8f);
 		BASOLE_LASTRA = slab("basole_lastra", 1.8f);
 		CIOTTOLI_LASTRA = slab("ciottoli_lastra", 1.6f);
@@ -142,12 +142,12 @@ public final class Materiali {
 		ASFALTO_FRESCO = block("asfalto_fresco", 1.4f, StradaBlock::new);
 		// the kerb ramps of the crossings (phase 19 [UL-39]): low on the kerb, as the carriageway; whole on the pavement behind
 		PAVIMENTO_TATTILE = block("pavimento_tattile", 1.6f, StradaBlock::new);
-		MARCIAPIEDE_ROSSO = block("marciapiede_rosso", 1.6f);
+		MARCIAPIEDE_ROSSO = block("marciapiede_rosso", 1.6f, StradaBlock::new);
 		MARCIAPIEDE_ROSSO_LASTRA = slab("marciapiede_rosso_lastra", 1.6f);
 		FORMELLA_ALBERO = block("formella_albero", 1.2f);
-		AUTOBLOCCANTI = block("autobloccanti", 1.6f);
+		AUTOBLOCCANTI = block("autobloccanti", 1.6f, StradaBlock::new);
 		AUTOBLOCCANTI_LASTRA = slab("autobloccanti_lastra", 1.6f);
-		LASTRE_BANCHINA = block("lastre_banchina", 2.0f);
+		LASTRE_BANCHINA = block("lastre_banchina", 2.0f, StradaBlock::new);
 		LASTRE_BANCHINA_LASTRA = slab("lastre_banchina_lastra", 2.0f);
 		BATTUTO = block("battuto", 1.8f);
 		BATTUTO_LASTRA = slab("battuto_lastra", 1.8f);
@@ -226,6 +226,9 @@ public final class Materiali {
 		PORTA_NOCE = block("porta_noce", 2.0f, BlockSoundSets.WOOD, p -> new DoorBlock(BlockSetType.DEFAULT_WOOD, p.noOcclusion()));
 		PORTA_VERDE = block("porta_verde", 2.0f, BlockSoundSets.WOOD, p -> new DoorBlock(BlockSetType.DEFAULT_WOOD, p.noOcclusion()));
 		PORTA_ALLUMINIO = block("porta_alluminio", 2.5f, BlockSoundSets.METAL, p -> new DoorBlock(BlockSetType.COPPER, p.noOcclusion()));
+		VOLTA_TUFO = block("volta_tufo", 1.8f, p -> new StairBlock(TUFO.defaultBlockState(), p));
+		VOLTA_ERICE = block("volta_erice", 1.8f, p -> new StairBlock(PIETRA_ERICE.defaultBlockState(), p));
+		CUNEO = block("cuneo", 1.4f, p -> new CuneoBlock(p.noOcclusion()));
 		RIVESTIMENTO = block("rivestimento", 1.0f, p -> new RivestimentoBlock(p.noOcclusion()));
 		TRAMEZZO = block("tramezzo", 1.0f, TramezzoBlock::new);
 		for (String floor : List.of("cementine_stella", "cementine_fiore", "cementine_scacchi", "cementine_esagoni", "graniglia", "graniglia_rossa", "ceramica", "gres", "cotto", "marmo",

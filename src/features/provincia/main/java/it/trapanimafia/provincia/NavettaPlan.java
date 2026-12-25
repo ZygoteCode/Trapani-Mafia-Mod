@@ -115,11 +115,11 @@ public final class NavettaPlan {
 			if (out.size() >= 14) {
 				break;
 			}
-			if (bd.lots().isEmpty() || CityHash.at(b, x, 0x9A7) % 23 != 0) {
+			if (bd.ingresso() == null || CityHash.at(b, x, 0x9A7) % 23 != 0) {
 				continue;
 			}
-			Lot l = bd.lots().getFirst();
-			Fermata f = l.doorX() == Integer.MIN_VALUE || !lontano(l.doorX(), l.doorZ(), shore, town) ? null : ScuolaPlan.accosto(data, l.doorX(), l.doorZ(), 14);
+			Lot l = bd.ingresso();
+			Fermata f = !lontano(l.doorX(), l.doorZ(), shore, town) ? null : ScuolaPlan.accosto(data, l.doorX(), l.doorZ(), 14);
 			if (f != null && here(comune, f.x(), f.z())) {
 				out.add(f);
 			}

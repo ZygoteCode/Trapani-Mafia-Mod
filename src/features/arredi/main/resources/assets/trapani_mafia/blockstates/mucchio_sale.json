@@ -1,19 +1,69 @@
 {
   "variants": {
-    "facing=north": {
-      "model": "trapani_mafia:block/arredi/mucchio_sale"
-    },
-    "facing=east": {
-      "model": "trapani_mafia:block/arredi/mucchio_sale",
-      "y": 90
-    },
-    "facing=south": {
-      "model": "trapani_mafia:block/arredi/mucchio_sale",
-      "y": 180
-    },
-    "facing=west": {
-      "model": "trapani_mafia:block/arredi/mucchio_sale",
-      "y": 270
-    }
+    "facing=north": [
+      {
+        "model": "trapani_mafia:block/arredi/mucchio_sale",
+        "weight": 1
+      },
+      {
+        "model": "trapani_mafia:block/arredi/mucchio_sale_1",
+        "weight": 1
+      },
+      {
+        "model": "trapani_mafia:block/arredi/mucchio_sale_2",
+        "weight": 1
+      }
+    ],
+    "facing=east": [
+      {
+        "model": "trapani_mafia:block/arredi/mucchio_sale",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "trapani_mafia:block/arredi/mucchio_sale_1",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "trapani_mafia:block/arredi/mucchio_sale_2",
+        "y": 90,
+        "weight": 1
+      }
+    ],
+    "facing=south": [
+      {
+        "model": "trapani_mafia:block/arredi/mucchio_sale",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "trapani_mafia:block/arredi/mucchio_sale_1",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "trapani_mafia:block/arredi/mucchio_sale_2",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "facing=west": [
+      {
+        "model": "trapani_mafia:block/arredi/mucchio_sale",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "trapani_mafia:block/arredi/mucchio_sale_1",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "trapani_mafia:block/arredi/mucchio_sale_2",
+        "y": 270,
+        "weight": 1
+      }
+    ]
   }
 }

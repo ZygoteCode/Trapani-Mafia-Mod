@@ -1,6 +1,7 @@
 package it.trapanimafia.usi;
 
 import it.trapanimafia.TrapaniMafiaMod;
+import it.trapanimafia.arredi.Tocco;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.residents.entity.CittadinoEntity;
 import net.fabricmc.fabric.api.event.Event;
@@ -21,8 +22,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
-import java.util.HashMap;
-import java.util.Map;
 import java.util.function.Predicate;
 
 /**
@@ -30,40 +29,24 @@ import java.util.function.Predicate;
  * serves, the machine makes a coffee, the cards are dealt. Crouching, or with a block in hand, the piece is only a block.
  */
 public final class Usi {
-	@FunctionalInterface
-	public interface Uso {
-		/** What happens, on the server. False when the piece has nothing to answer this time, and the click goes on to who else wants it. */
-		boolean use(ServerPlayer player, ServerLevel level, BlockPos pos, BlockState state);
+	/** What a piece does ({@link Tocco}). */
+	public interface Uso extends Tocco.Uso {
 	}
 
 	private static final Identifier FIRST = TrapaniIds.id("usi");
 	/** Who else receives at a desk by a door ({@code banco_piantone}), for the features that come after this one: the fire brigade. The first that answers has answered. */
 	public static final java.util.List<Uso> BANCO = new java.util.concurrent.CopyOnWriteArrayList<>();
-	private static final Map<String, Uso> PIECES = new HashMap<>();
 
 	private Usi() {
 	}
 
 	/** Gives some pieces their use; a name that ends with "*" is for all those that begin so. */
 	public static void on(Uso uso, String... pieces) {
-		for (String piece : pieces) {
-			if (PIECES.put(piece, uso) != null) {
-				throw new IllegalStateException("two uses for " + piece);
-			}
-		}
-	}
-
-	/** The use of a piece, or null. */
-	static Uso of(String piece) {
-		Uso own = PIECES.get(piece);
-		for (int cut = piece.lastIndexOf('_'); own == null && cut > 0; cut = piece.lastIndexOf('_', cut - 1)) {
-			own = PIECES.get(piece.substring(0, cut + 1) + "*");
-		}
-		return own;
+		Tocco.on(uso, pieces);
 	}
 
 	static java.util.Set<String> pieces() {
-		return java.util.Collections.unmodifiableSet(PIECES.keySet());
+		return Tocco.pieces();
 	}
 
 	static void register() {
@@ -78,7 +61,7 @@ public final class Usi {
 		}
 		BlockState state = level.getBlockState(hit.getBlockPos());
 		Identifier id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
-		Uso uso = id.getNamespace().equals(TrapaniMafiaMod.MOD_ID) ? of(id.getPath()) : null;
+		Tocco.Uso uso = id.getNamespace().equals(TrapaniMafiaMod.MOD_ID) ? Tocco.of(id.getPath()) : null;
 		if (uso == null) {
 			return InteractionResult.PASS;
 		}
@@ -91,7 +74,7 @@ public final class Usi {
 	/** Uses a piece as a click on it would (the autotest). False when it has no use, or does not answer now. */
 	public static boolean use(ServerPlayer p, BlockPos pos) {
 		BlockState state = p.level().getBlockState(pos);
-		Uso uso = of(BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath());
+		Tocco.Uso uso = Tocco.of(BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath());
 		return uso != null && uso.use(p, p.level(), pos, state);
 	}
 

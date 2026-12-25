@@ -928,6 +928,174 @@
 			"render_order": "default",
 			"allow_mirror_modeling": true,
 			"autouv": 0
+		},
+		{
+			"name": "perno_0",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"light_emission": 0,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				7.8,
+				15.1,
+				7.42
+			],
+			"to": [
+				8.2,
+				15.5,
+				8.2
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				8,
+				15.3,
+				7.81
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1.675,
+						12.700000000000001,
+						2.075,
+						13.1
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						1.675,
+						12.700000000000001,
+						2.075,
+						13.1
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						1.675,
+						12.700000000000001,
+						2.075,
+						13.1
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						1.675,
+						12.700000000000001,
+						2.075,
+						13.1
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						1.675,
+						12.700000000000001,
+						2.075,
+						13.1
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						1.675,
+						12.700000000000001,
+						2.075,
+						13.1
+					],
+					"texture": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "b7250263-2be8-4d1a-b099-4abce67e7d51"
+		},
+		{
+			"name": "perno_1",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"light_emission": 0,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				7.8,
+				8.6,
+				7.42
+			],
+			"to": [
+				8.2,
+				9,
+				8.2
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				8,
+				8.8,
+				7.81
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1.675,
+						12.475000000000001,
+						2.075,
+						12.875
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						1.675,
+						12.475000000000001,
+						2.075,
+						12.875
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						1.675,
+						12.475000000000001,
+						2.075,
+						12.875
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						1.675,
+						12.475000000000001,
+						2.075,
+						12.875
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						1.675,
+						12.475000000000001,
+						2.075,
+						12.875
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						1.675,
+						12.475000000000001,
+						2.075,
+						12.875
+					],
+					"texture": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "f80f64c8-dc7c-4d69-8d1a-a1b481e568f7"
 		}
 	],
 	"groups": [],
@@ -942,14 +1110,16 @@
 		"9ab2ec8f-d1a3-4af3-a1ad-82e4e0b89fab",
 		"03ab2683-04d2-400a-99a4-63a142eb5fce",
 		"d5cc7de3-2369-4e08-b0f9-684cd7627498",
-		"3a5de246-919a-4226-8d51-402ccace2899"
+		"3a5de246-919a-4226-8d51-402ccace2899",
+		"b7250263-2be8-4d1a-b099-4abce67e7d51",
+		"f80f64c8-dc7c-4d69-8d1a-a1b481e568f7"
 	],
 	"textures": [
 		{
 			"uuid": "2587c506-a319-4f23-960b-9d8c05d4985d",
 			"name": "cartello_strada_chiusa.png",
 			"source": "data:image/png;base64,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",
-			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/cartello_strada_chiusa.png",
+			"path": "",
 			"width": 64,
 			"height": 64,
 			"uv_width": 16,

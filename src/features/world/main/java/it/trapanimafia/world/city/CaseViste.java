@@ -34,6 +34,8 @@ public final class CaseViste {
 			Map.entry(105139569L, new Casa(Epoch.BAROQUE, "intonaco_paglierino", true)),
 			// Via Ammiraglio Staiti: four storeys before the harbour, one half ochre and the other straw, a room on the roof over the western corner
 			Map.entry(249632054L, new Casa(Epoch.NINETEENTH, null, false, Map.of(4, "intonaco_ocra", 3, "intonaco_paglierino"), true, new int[] {4, -27, -22, 437, 444})),
+			// Palazzo Staiti on Via Garibaldi, in the classical style of the eighteen hundreds: one palace, though the map cuts it in three lots (the page of the Comune, not a photograph)
+			Map.entry(-20289569L, new Casa(Epoch.NINETEENTH, "intonaco_crema", true)),
 			// Via Osorio, on Piazza Umberto I: five storeys of klinker over a white ground floor
 			Map.entry(436309094L, new Casa(Epoch.POSTWAR, "klinker", true)),
 			// behind the ferry terminal: ten storeys, sand-coloured, balconies all along

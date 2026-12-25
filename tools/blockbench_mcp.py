@@ -19,6 +19,10 @@ import shutil
 import subprocess
 import sys
 import threading
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import percorsi  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ART = os.path.join(ROOT, "art", "blockbench")
@@ -29,6 +33,7 @@ class Mcp:
     """A client of the server: one JSON message a line, each way."""
 
     def __init__(self):
+        self.begun = time.time() - 1
         bun = shutil.which("bun")
         if not bun or not os.path.exists(SERVER):
             raise SystemExit("the Blockbench MCP server is not here: " + SERVER)
@@ -71,6 +76,7 @@ class Mcp:
 
     def close(self):
         self.process.terminate()
+        percorsi.pulisci(percorsi.recenti(self.begun))  # it writes in each project the folders of this computer
 
 
 def tools(mcp, only):

@@ -442,6 +442,90 @@
 			"allow_mirror_modeling": true,
 			"autouv": 0,
 			"rotation_axis": "x"
+		},
+		{
+			"name": "perno_0",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"light_emission": 0,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				2.8,
+				0.4,
+				7.2
+			],
+			"to": [
+				3.2,
+				1.7,
+				7.6
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				3,
+				1.05,
+				7.4
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						3.8,
+						3.3,
+						4.2,
+						3.7
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						3.8,
+						3.3,
+						4.2,
+						3.7
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						3.8,
+						3.3,
+						4.2,
+						3.7
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						3.8,
+						3.3,
+						4.2,
+						3.7
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						3.8,
+						3.3,
+						4.2,
+						3.7
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						3.8,
+						3.3,
+						4.2,
+						3.7
+					],
+					"texture": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "fa624558-6d42-469b-bc7b-dc5a64459e5b"
 		}
 	],
 	"groups": [],
@@ -450,14 +534,15 @@
 		"11a2f6c1-a7d8-498a-b237-b9ddeec1b007",
 		"a0f738c8-a80e-462a-b8f1-cf9b26dc270a",
 		"bcf0049f-a06e-4d71-97e5-59b7cad7eee1",
-		"b84faf89-127e-4edb-b93c-14deb9687efc"
+		"b84faf89-127e-4edb-b93c-14deb9687efc",
+		"fa624558-6d42-469b-bc7b-dc5a64459e5b"
 	],
 	"textures": [
 		{
 			"uuid": "eef7fd1b-6b8e-49d1-878b-27b4103ff568",
 			"name": "triangolo_emergenza.png",
 			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABuklEQVR4nO1Uu07DMBS9fjQJGwtdyjcwIIZKTLDzHyws/Bo7rB1QP6KCBRbGPOwYnRtulIYkBZENH6m1Yzs+D19H0QT89UVAax6f1dia27v7YK0hpQ1VZUnWWgohUF3XlCQpee9Ia83PaL33ZIxp1nhPmg7gtSgn5xeLBWltSCtFSZKQUoqJgKLImRikGHeuavtVVZGxdlwA3IN8lSZtEmPAZnUI5JzjZ2wMYVl2xCnALdZYu2D3WIekuJ1yvn3/oC0RnZ8cj5JrY0h5T945douNKQR2ynFby6QA5uEeglioMcMJ7C7PApwLplIo8rzdOE1TKsuyJceYCBNxHPuXIMwNCgDhw8tb+4z+oVoAAWLOsoyLq4m44nqAEBwJjGOOO3gnhO8Cuk6vNhv+TaWAjaXwmkJz7LKuPRcnhCHqpvKbggQgEIntCRCCrvt+Cn0RcqUAtCCQggMhhOFY8jxvx9FiDLdk735jcyEX54Kn9Zrbm9Pl5Hfht9BdcjnnPnl3bCiFv8D2r13X7RCwZnW6pFkT2PWu3SHMmYLFn5DjgyN9+QpO9eeAFic/Iez356yFiIiIiIiIiIj/i0+lZDcaLOmqLQAAAABJRU5ErkJggg==",
-			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/triangolo_emergenza.png",
+			"path": "",
 			"width": 32,
 			"height": 32,
 			"uv_width": 16,

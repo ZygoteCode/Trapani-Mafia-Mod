@@ -30,7 +30,6 @@ import it.trapanimafia.residents.model.Gesto;
 import it.trapanimafia.residents.model.Profession;
 import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.residents.sim.Programme;
-import it.trapanimafia.usi.Usi;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.RoadWalk;
@@ -130,7 +129,7 @@ public final class Bagagliaio {
 		dati = new DelMondo<>("robba_senza_scontrino", Dati.CODEC, Dati.VUOTO);
 		SetUps.register(Bagagliaio::banco);
 		Programme.register((r, day, hour) -> r.id().equals(venditore) && oggi != null && day == giorno && hour >= DALLE - 0.3 && hour < ALLE ? new Programme.Duty(Activity.VISIT, dietro(oggi)[0], dietro(oggi)[1]) : null);
-		Usi.on((p, city, pos, state) -> {
+		it.trapanimafia.arredi.Tocco.on((p, city, pos, state) -> {
 			if (aperto(city)) {
 				Pagine.mostra(p, "robba:");
 			} else {

@@ -32,6 +32,8 @@ import java.util.Optional;
 public final class Verde {
 	public static Block FOGLIE_ERITRINA, FOGLIE_FICUS, FOGLIE_OLIVO, FOGLIE_PALMA, FOGLIE_PALMA_SECCA, FOGLIE_OLEANDRO,
 			FOGLIE_PINO, FOGLIE_AGRUMI;
+	/** What some of them look like in other months ({@link Stagioni}): the generator never lays these. */
+	public static Block FOGLIE_ERITRINA_VERDE, FOGLIE_ERITRINA_POTATA, FOGLIE_OLEANDRO_VERDE, FOGLIE_AGRUMI_VERDI, FOGLIE_AGRUMI_ZAGARA;
 	/** The palms (VE-04 to VE-06), from tools/gen_palme.py: their crowns of fronds in many blocks, their trunks, the dwarf palm of the beds. */
 	public static ChiomaBlock CHIOMA_DATTERO, CHIOMA_CANARIE, CHIOMA_WASHINGTONIA, PALMA_NANA;
 	public static Block TRONCO_DATTERO, TRONCO_CANARIE, TRONCO_WASHINGTONIA;
@@ -50,6 +52,11 @@ public final class Verde {
 		FOGLIE_OLEANDRO = leaves("foglie_oleandro", MapColor.PLANT);
 		FOGLIE_PINO = leaves("foglie_pino", MapColor.PLANT);
 		FOGLIE_AGRUMI = leaves("foglie_agrumi", MapColor.PLANT);
+		FOGLIE_ERITRINA_VERDE = leaves("foglie_eritrina_verde", MapColor.PLANT);
+		FOGLIE_ERITRINA_POTATA = leaves("foglie_eritrina_potata", MapColor.WOOD);
+		FOGLIE_OLEANDRO_VERDE = leaves("foglie_oleandro_verde", MapColor.PLANT);
+		FOGLIE_AGRUMI_VERDI = leaves("foglie_agrumi_verdi", MapColor.PLANT);
+		FOGLIE_AGRUMI_ZAGARA = leaves("foglie_agrumi_zagara", MapColor.PLANT);
 		CHIOMA_DATTERO = crown("chioma_dattero", Chiome.DATTERO.length);
 		CHIOMA_CANARIE = crown("chioma_canarie", Chiome.CANARIE.length);
 		CHIOMA_WASHINGTONIA = crown("chioma_washingtonia", Chiome.WASHINGTONIA.length);

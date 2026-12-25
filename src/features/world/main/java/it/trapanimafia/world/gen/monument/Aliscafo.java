@@ -2,7 +2,8 @@ package it.trapanimafia.world.gen.monument;
 
 /**
  * A hydrofoil for the Egadi (TF-21): thirty-one metres, white over a blue belt, one long cabin with its dark windows, the
- * wheelhouse forward over the roof, the nose that slopes down to the water, and at her sides the wings she rises on.
+ * wheelhouse forward over the roof, the nose that slopes down to the water, and at her sides the wings she rises on. One goes in
+ * by the door astern: eight rows of armchairs two and two, the rack for the bags, the life jackets, the screen that says where she is.
  */
 final class Aliscafo extends Nave {
 	private static final int LENGTH = 31;
@@ -70,11 +71,19 @@ final class Aliscafo extends Nave {
 			}
 		} else {
 			c.clear(2, 3);
-			if (u >= 5 && u <= 19 && u % 2 == 1) {
-				c.set(2, stairs("minecraft:dark_prismarine", astern, false)); // the seats, two and two beside the aisle
-			}
 			if (v == 0) {
-				c.clear(2, 3);
+				if (u == 20) {
+					c.set(3, "trapani_mafia:monitor_nave[facing=" + astern + "]");
+				}
+			} else if (u >= 6 && u <= 20 && u % 2 == 0) {
+				// the seats, two and two beside the aisle, looking ahead
+				c.set(2, "trapani_mafia:poltroncina_nave[facing=" + ahead + ",part=0]").set(3, "trapani_mafia:poltroncina_nave[facing=" + ahead + ",part=1]");
+			} else if (u == 4 && a == 2) {
+				if (v < 0) { // by the door: the bags on one side, the life jackets on the other
+					c.set(2, "trapani_mafia:portabagagli_nave[facing=" + ahead + ",part=0]").set(3, "trapani_mafia:portabagagli_nave[facing=" + ahead + ",part=1]");
+				} else {
+					c.set(2, "trapani_mafia:cassa_giubbotti[facing=" + ahead + "]");
+				}
 			}
 		}
 		c.set(4, v == 0 && u % 5 == 2 ? "minecraft:sea_lantern" : ACCIAIO);

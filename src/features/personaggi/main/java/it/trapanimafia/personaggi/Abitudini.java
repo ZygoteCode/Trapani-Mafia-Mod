@@ -297,6 +297,9 @@ public final class Abitudini {
 			return Abitudine.keeps(GUANTIERA_DOLCI, Gesto.PORTA);
 		}
 		if (m.job() == Profession.TURISTA) {
+			if (m.one(5) == 4 && !m.seated()) {
+				return Abitudine.keeps(CARTINA, Gesto.LEGGE); // the wrong way round: they will ask somebody
+			}
 			return m.one(2) == 0 ? Abitudine.does(MACCHINA_FOTOGRAFICA, Gesto.FOTOGRAFA) : Abitudine.does(null, Gesto.INDICA);
 		}
 		if (m.job() == Profession.PRETE) {

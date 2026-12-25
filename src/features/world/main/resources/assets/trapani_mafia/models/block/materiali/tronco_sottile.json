@@ -1,1 +1,80 @@
-{"parent":"minecraft:block/block","textures":{"particle":"trapani_mafia:block/materiali/tronco_grigio","side":"trapani_mafia:block/materiali/tronco_grigio","end":"trapani_mafia:block/materiali/tronco_grigio_testa"},"elements":[{"from":[3,0,3],"to":[13,16,13],"faces":{"north":{"uv":[3,0,13,16],"texture":"#side","tintindex":0},"south":{"uv":[3,0,13,16],"texture":"#side","tintindex":0},"east":{"uv":[3,0,13,16],"texture":"#side","tintindex":0},"west":{"uv":[3,0,13,16],"texture":"#side","tintindex":0},"up":{"uv":[3,3,13,13],"texture":"#end","cullface":"up","tintindex":0},"down":{"uv":[3,3,13,13],"texture":"#end","cullface":"down","tintindex":0}}}]}
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "trapani_mafia:block/materiali/tronco_grigio",
+    "side": "trapani_mafia:block/materiali/tronco_grigio",
+    "end": "trapani_mafia:block/materiali/tronco_grigio_testa"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        16,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            0,
+            13,
+            16
+          ],
+          "texture": "#side"
+        },
+        "south": {
+          "uv": [
+            3,
+            0,
+            13,
+            16
+          ],
+          "texture": "#side"
+        },
+        "east": {
+          "uv": [
+            3,
+            0,
+            13,
+            16
+          ],
+          "texture": "#side"
+        },
+        "west": {
+          "uv": [
+            3,
+            0,
+            13,
+            16
+          ],
+          "texture": "#side"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#end",
+          "cullface": "up"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#end",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

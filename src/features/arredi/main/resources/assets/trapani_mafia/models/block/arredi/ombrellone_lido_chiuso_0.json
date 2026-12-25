@@ -1,9 +1,17 @@
 {
+  "fabric:type": "trapani_mafia:facce",
   "format_version": "26.3",
   "parent": "minecraft:block/block",
   "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/spiaggia/ombrellone_lido_chiuso.bbmodel)",
   "ambientocclusion": false,
   "textures": {
-    "particle": "trapani_mafia:block/arredi/telo_lido_blu"
-  }
+    "particle": "trapani_mafia:block/arredi/telo_lido_blu",
+    "facce": "trapani_mafia:block/arredi/telo_lido_chiuso_blu_facce"
+  },
+  "facce": [
+    [8.21,0.0,8.508,7.79,0.0,8.508,7.492,0.0,8.21,8.0,0.0,8.0,3.599,11.11,3.599,7.427,3.599,9.703,3.599,6.02,0],
+    [8.508,0.0,7.79,8.508,0.0,8.21,8.21,0.0,8.508,8.0,0.0,8.0,3.599,11.11,3.599,7.427,3.599,9.703,3.599,6.02,0],
+    [7.79,0.0,7.492,8.21,0.0,7.492,8.508,0.0,7.79,8.0,0.0,8.0,3.599,11.11,3.599,7.427,3.599,9.703,3.599,6.02,0],
+    [7.492,0.0,8.21,7.492,0.0,7.79,7.79,0.0,7.492,8.0,0.0,8.0,3.599,11.11,3.599,7.427,3.599,9.703,3.599,6.02,0]
+  ]
 }

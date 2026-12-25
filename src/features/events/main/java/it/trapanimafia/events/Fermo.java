@@ -71,7 +71,10 @@ final class Fermo implements DialogueOptions.Provider {
 				continue;
 			}
 			Building b = city.data().buildings().get(p.building());
-			int[] door = {b.lots().getFirst().doorX(), b.lots().getFirst().doorZ()};
+			if (b.ingresso() == null) {
+				continue;
+			}
+			int[] door = {b.ingresso().doorX(), b.ingresso().doorZ()};
 			double best = Double.MAX_VALUE;
 			for (int dz = -34; dz <= 34; dz++) {
 				for (int dx = -34; dx <= 34; dx++) {

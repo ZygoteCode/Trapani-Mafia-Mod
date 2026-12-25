@@ -9,10 +9,14 @@ import it.trapanimafia.residents.entity.CittadinoEntity;
 import it.trapanimafia.residents.model.Gesto;
 import it.trapanimafia.residents.model.Profession;
 import it.trapanimafia.residents.model.Resident;
+import it.trapanimafia.world.CityRepository;
+import it.trapanimafia.world.gen.SaltPans;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -23,12 +27,14 @@ import net.minecraft.world.entity.decoration.LeashFenceKnotEntity;
 import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /** The things of the street and of the harbour: the bins (E-15…E-17), the pot of basil (E-09), the letter box (E-31), the bollard (E-50), the nets (E-54), the sluice of the salt pans (E-68). */
@@ -198,7 +204,34 @@ final class Strada {
 			level.playSound(null, pos, SoundEvents.WATER_AMBIENT, SoundSource.BLOCKS, 0.9f, 1.1f);
 			level.sendParticles(ParticleTypes.SPLASH, pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 24, 0.35, 0.05, 0.35, 0.05);
 		}
-		Usi.tell(p, open ? "sluice.open" : "sluice.shut");
+		Component between = tra(pos, state);
+		if (between == null) {
+			Usi.tell(p, open ? "sluice.open" : "sluice.shut");
+		} else {
+			p.sendOverlayMessage(Component.translatable("trapani_mafia.usi.sluice." + (open ? "open" : "shut")).append(" ").append(between));
+		}
 		return true;
+	}
+
+	/** Which basins a sluice is between, by the names the salt makers give them, the water going from the first to the second; null where it is between none. */
+	private static Component tra(BlockPos pos, BlockState state) {
+		CityRepository.Loaded city = CityRepository.at(pos.getX(), pos.getZ());
+		if (city == null) {
+			return null;
+		}
+		SaltPans pans = SaltPans.of(city.data());
+		Direction way = state.getValue(HorizontalDirectionalBlock.FACING);
+		SaltPans.Pan a = pans.accanto(pos.getX(), pos.getZ(), way.getStepX(), way.getStepZ()), b = pans.accanto(pos.getX(), pos.getZ(), -way.getStepX(), -way.getStepZ());
+		if (a == null && b == null) {
+			return null;
+		}
+		SaltPans.Nome from = SaltPans.Nome.di(a == null ? b : a), to = SaltPans.Nome.di(b == null ? a : b);
+		if (from.ordinal() > to.ordinal()) {
+			SaltPans.Nome other = from;
+			from = to;
+			to = other;
+		}
+		Component one = Component.translatable("trapani_mafia.vasca." + from.name().toLowerCase(Locale.ROOT)), two = Component.translatable("trapani_mafia.vasca." + to.name().toLowerCase(Locale.ROOT));
+		return from == to ? Component.translatable("trapani_mafia.vasca.sola", one, from.da, from.a) : Component.translatable("trapani_mafia.vasca.tra", one, two, to.da, to.a);
 	}
 }

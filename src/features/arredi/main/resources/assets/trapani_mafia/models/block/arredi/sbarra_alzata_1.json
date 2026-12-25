@@ -1,0 +1,320 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/cancelli/sbarra_alzata.bbmodel)",
+  "textures": {
+    "0": "trapani_mafia:block/arredi/cancelli",
+    "particle": "trapani_mafia:block/arredi/cancelli"
+  },
+  "elements": [
+    {
+      "name": "lampada",
+      "from": [
+        6.6,
+        1.0,
+        6.6
+      ],
+      "to": [
+        9.4,
+        3.0,
+        9.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "braccio_0",
+      "from": [
+        7.2,
+        -2.0,
+        12.4
+      ],
+      "to": [
+        8.8,
+        3.0,
+        13.2
+      ],
+      "rotation": {
+        "angle": -6,
+        "axis": "z",
+        "origin": [
+          8.0,
+          -1.4,
+          12.8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            4,
+            4,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            4,
+            4,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            4,
+            4,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            4,
+            4,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "braccio_1",
+      "from": [
+        7.2,
+        3.0,
+        12.4
+      ],
+      "to": [
+        8.8,
+        8.0,
+        13.2
+      ],
+      "rotation": {
+        "angle": -6,
+        "axis": "z",
+        "origin": [
+          8.0,
+          -1.4,
+          12.8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "braccio_2",
+      "from": [
+        7.2,
+        8.0,
+        12.4
+      ],
+      "to": [
+        8.8,
+        13.0,
+        13.2
+      ],
+      "rotation": {
+        "angle": -6,
+        "axis": "z",
+        "origin": [
+          8.0,
+          -1.4,
+          12.8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            4,
+            4,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            4,
+            4,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            4,
+            4,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            4,
+            4,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "braccio_3",
+      "from": [
+        7.2,
+        13.0,
+        12.4
+      ],
+      "to": [
+        8.8,
+        18.0,
+        13.2
+      ],
+      "rotation": {
+        "angle": -6,
+        "axis": "z",
+        "origin": [
+          8.0,
+          -1.4,
+          12.8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

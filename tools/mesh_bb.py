@@ -110,6 +110,8 @@ class Mesh:
         way = sub(middle, inside) if inside else sub(towards, middle) if towards else n
         if dot(n, way) < 0:
             points, uvs = points[::-1], uvs[::-1]
+            if points[0] == points[1]:  # a triangle keeps its double corner last: the first three say which way it looks
+                points, uvs = points[1:] + points[:1], uvs[1:] + uvs[:1]
         self.quads.append((bone, group, points, uvs))
 
     def grid(self, bone, group, rows, uv, inside=None, towards=None):

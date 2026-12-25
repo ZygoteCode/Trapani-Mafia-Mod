@@ -593,4 +593,4 @@ Se la prova dell'auto **non** piace, restano valide tutte le voci senza mesh (21
 1. Napulicraft, commit `9a51d41`, `tools/blockbench/`, `tools/real-map/`, client Java citati.
 2. Nostri generatori in `tools/`, progetti in `art/blockbench/`, client in `src/features/*/client`.
 3. Minecraft 26.4, `CuboidModelElement`, `ModelPart`, `BakedQuad`, `RenderTypes`; Fabric API 0.169.4, `UnbakedModelDeserializer`, `MeshQuadCollection`; lette con `javap`.
-4. Script e immagini di lavoro, temporanei: `C:\Users\nmjuk\AppData\Local\Temp\claude\s\406722687260\scratchpad\modelli`.
+4. Script e immagini di lavoro, temporanei: nella cartella temporanea della sessione, non conservati.

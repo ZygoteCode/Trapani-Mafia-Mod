@@ -3,6 +3,7 @@
   "parent": "minecraft:block/block",
   "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/officina/ponte_auto.bbmodel)",
   "textures": {
+    "0": "trapani_mafia:block/arredi/officina_ferro",
     "1": "trapani_mafia:block/arredi/officina_auto",
     "particle": "trapani_mafia:block/arredi/officina_ferro"
   },
@@ -64,6 +65,75 @@
             4
           ],
           "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "perno_1",
+      "from": [
+        14.94,
+        10.4,
+        8.87
+      ],
+      "to": [
+        16.3,
+        10.8,
+        9.66
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.8,
+            1.8,
+            10.2,
+            2.2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            9.8,
+            1.8,
+            10.2,
+            2.2
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            9.8,
+            1.8,
+            10.2,
+            2.2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            9.8,
+            1.8,
+            10.2,
+            2.2
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            9.8,
+            1.8,
+            10.2,
+            2.2
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            9.8,
+            1.8,
+            10.2,
+            2.2
+          ],
+          "texture": "#0"
         }
       }
     }

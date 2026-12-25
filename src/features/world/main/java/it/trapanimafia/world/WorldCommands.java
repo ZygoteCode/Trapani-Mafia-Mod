@@ -49,6 +49,23 @@ final class WorldCommands {
 					.executes(c -> goPlace(c, kind))));
 		}
 		// the comuni on the map, by name (phase 12)
+		go.then(Commands.literal("vista").then(Commands.argument("punto", com.mojang.brigadier.arguments.StringArgumentType.word())
+				.suggests(net.minecraft.commands.suggestions.SuggestionProviders.serverOnly((server, ctx, builder) -> {
+					for (it.trapanimafia.world.guide.Viste.Vista v : it.trapanimafia.world.guide.Viste.tutte()) {
+						if (v.id().startsWith(builder.getRemaining())) {
+							builder.suggest(v.id());
+						}
+					}
+					return builder.buildFuture();
+				}))
+				.executes(WorldCommands::vista)));
+		root.then(Commands.literal("rifinisci")
+				.executes(c -> rifinisci(c, p -> {
+					p.sendSystemMessage(Rifinitura.stato(p.level().getServer()));
+					return 1;
+				}))
+				.then(Commands.argument("raggio", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 16)).executes(c -> rifinisci(c, p -> Rifinitura.intorno(p, com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "raggio")))))
+				.then(Commands.literal("annulla").then(Commands.argument("raggio", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 16)).executes(c -> rifinisci(c, p -> Rifinitura.annulla(p, com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "raggio")))))));
 		go.then(Commands.literal("comune").then(Commands.argument("nome", net.minecraft.commands.arguments.StringArgument.greedyString())
 				.suggests(net.minecraft.commands.suggestions.SuggestionProviders.serverOnly((server, ctx, builder) -> {
 					for (String n : COMUNI.keySet()) {
@@ -217,6 +234,30 @@ final class WorldCommands {
 			return 0;
 		}
 		return goPlace(c, "quartiere", quarter);
+	}
+
+	/** Only for who runs the server, in the city. */
+	private static int rifinisci(CommandContext<CommandSourceStack> c, java.util.function.ToIntFunction<ServerPlayer> what) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+		ServerPlayer p = c.getSource().getPlayerOrException();
+		if (!TrapaniCommands.ADMIN.test(c.getSource()) || !TrapaniWorld.isInCity(p)) {
+			c.getSource().sendFailure(Component.translatable("trapani_mafia.rifinitura.solo_admin"));
+			return 0;
+		}
+		return what.applyAsInt(p);
+	}
+
+	/** To where a photograph was taken, looking the same way, with the link to it. */
+	private static int vista(CommandContext<CommandSourceStack> c) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+		ServerPlayer p = c.getSource().getPlayerOrException();
+		it.trapanimafia.world.guide.Viste.Vista v = it.trapanimafia.world.guide.Viste.di(com.mojang.brigadier.arguments.StringArgumentType.getString(c, "punto"));
+		if (v == null || !canTeleport(c.getSource())) {
+			c.getSource().sendFailure(Component.translatable(v == null ? "trapani_mafia.vista.quale" : "trapani_mafia.world.go.disabled"));
+			return 0;
+		}
+		p.teleportTo(TrapaniWorld.level(p.level().getServer()), v.x(), v.y() - 1.6, v.z(), java.util.Set.of(), v.yaw(), v.pitch(), true);
+		p.sendSystemMessage(Component.translatable("trapani_mafia.vista.qui", v.nome()).append(" ").append(Component.translatable("trapani_mafia.vista.foto")
+				.withStyle(s -> s.withColor(ChatFormatting.AQUA).withUnderlined(true).withClickEvent(new ClickEvent.OpenUrl(v.link())))));
+		return 1;
 	}
 
 	private static int goPlace(CommandContext<CommandSourceStack> c, String kind) throws com.mojang.brigadier.exceptions.CommandSyntaxException {

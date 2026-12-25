@@ -1182,6 +1182,40 @@ def bacchetta():
     return t
 
 
+@thing
+def cartina():
+    """The map of the tourists, folded in eight and opened again, held the wrong way round (phase 15): the sickle of the old town points down, the north too. No name of who printed it."""
+    t = Thing("cartina", 2445, 64)
+    sea, land, road, park, fold = hexc("#9CCBE0"), hexc("#F3E8CC"), hexc("#E08A4A"), hexc("#A9C98A"), hexc("#D9D2BE")
+    # as one would see it the right way up; one sees it turned: the sickle to the west, the grid to the east, the salt pans to the south
+    right = ["ssssssssssssss", "sssssssslllsss", "ssssssllllgllr", "sllllllrlllrll", "llrrrrrrrrrrrr", "sllllllrlgllrl", "ssssslllllrlll", "ssssssslllrllw", "ssssssssllwwww", "sssssssssswwws"]
+    paint = {"s": sea, "l": land, "r": road, "g": park, "w": hexc("#D8E6E6")}
+
+    def inside(half):
+        def paint_half(side, i, j, w, h):
+            if side == "back":  # what is printed behind: the hours of the museums, a list of streets
+                return hexc("#B9B4A6") if j % 2 and 0 < i < w - 1 and (i + j) % 5 else hexc("#F6F3EA")
+            if side != "front":
+                return fold
+            row = right[len(right) - 1 - min(len(right) - 1, int(j * len(right) / h))]
+            c = paint[row[len(row) - 1 - min(len(row) - 1, half * 7 + int(i * 7 / w))]]
+            return shade(c, 0.92 if i == w // 2 else 1.0)
+        return paint_half
+
+    def cover(side, i, j, w, h):
+        if side not in ("front", "back"):
+            return fold
+        if j >= h - 2:
+            return hexc("#C2303A")  # the title, where the foot of the page should be
+        if 0 < i < w - 1 and 0 < j:  # the photograph of the tower on the sea, head down
+            return hexc("#C98A4E") if abs(i - w / 2 + 0.5) < 1.6 and 1 < j < 6 else hexc("#2F6A94") if j < 3 else hexc("#6FB0DC")
+        return hexc("#F6F3EA")
+    t.box("foglio_a", (0.6, 1, 6.8), (7.4, 10, 0.3), inside(1), turn=(0, 9, 0, (8, 6, 7)))
+    t.box("foglio_b", (8, 1, 6.8), (7.4, 10, 0.3), inside(0), turn=(0, -9, 0, (8, 6, 7)))
+    t.box("copertina", (8.6, 1.2, 7.35), (6.4, 9.6, 0.2), cover, turn=(0, -9, 0, (8, 6, 7)))
+    return t
+
+
 # ---------------------------------------------------------------- how the game shows them
 
 SLOT = {"rotation": [20, -35, 0], "translation": [0, 0, 0], "scale": [0.8, 0.8, 0.8]}
@@ -1506,7 +1540,7 @@ DISPLAY = {
     "grancassa": display(other=((90, 0, 0), (-5, 6, 4), 0.95), hand=((90, 0, 0), (5, 6, 4), 0.95)), "borsa_avvocato": display(hanging(14.4, 0.55)), "trolley": display(hanging(21.2, 0.56)), "modellino_pala": display(((0, 0, 0), (0, 3, 1), 0.7)),
     "martelletto": display(((0, 0, 0), (0, 3.4, 1), 0.62)), "cazzuola_oro": display(((0, 0, 0), (0, 4, 1), 0.6)), "forbici_giganti": display(((0, 0, 0), (0, 5, 1), 0.8)), "timbro": display(((0, 0, 0), (0, 2.4, 1), 0.75)),
     "baule": display(((90, 0, 0), (-4.6, 5, 3), 0.72)), "baule_aperto": display(((90, 0, 0), (-4.6, 5, 3), 0.72)), "cesto_sale": display(((-90, 0, 0), (1, -1.6, 2), 0.72)), "ventaglio_carta": display(((0, 0, 0), (0, 4, 1), 0.6)),
-    "tazzina": display(((35, 0, 0), (0, 3, 2), 0.5)), "fascicolo": display(((0, 0, 0), (0, 3, 1), 0.6)), "guantiera_dolci": display(((24, 0, 0), (-4.8, 4.4, 1), 0.62)), "pennello": display(((0, 0, 0), (0, 4, 1), 0.6)), "opuscolo": display(UPRIGHT),
+    "tazzina": display(((35, 0, 0), (0, 3, 2), 0.5)), "fascicolo": display(((0, 0, 0), (0, 3, 1), 0.6)), "guantiera_dolci": display(((24, 0, 0), (-4.8, 4.4, 1), 0.62)), "pennello": display(((0, 0, 0), (0, 4, 1), 0.6)), "opuscolo": display(UPRIGHT), "cartina": display(((0, 0, 0), (0, 3, 1), 0.72)),
     "bastone": display(hanging(19.4, 0.62)), "stecca": display(hanging(5, 0.64)), "rete_in_spalla": display(((-90, 0, 0), (1, 0, 6), 0.62)), "portafiltro": display(((0, 0, 0), (0, 4, 1), 0.6)), "bicchiere": display(((20, 0, 0), (0, 3, 1), 0.6)),
     "pala_salinaro": display(((-64, 0, 0), (0, 1, 2), 0.95)), "zappa": display(((-64, 0, 0), (0, 1, 2), 0.95)), "cesta_uva": display(((-90, 0, 0), (1, -1.6, 2), 0.72)), "badile": display(((-64, 0, 0), (0, 1, 2), 0.95)), "flabello": display(((-64, 0, 0), (0, 1, 2), 0.95)), "ago_rete": display(UPRIGHT), "cono_calia": display(((30, 0, 0), (0, 3, 1), 0.6)), "libro": display(UPRIGHT), "panaru": display(hanging(14.2, 0.6)), "cufina_pane": display(hanging(12.2, 0.6)),
     # with the arm before the body the model's up is forward and up: these are turned until they stand

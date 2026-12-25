@@ -12,7 +12,7 @@ import java.util.List;
  * of green majolica with its stone ribs and lantern, and a little dome at each corner of its square drum.
  */
 final class Cattedrale extends Church {
-	private static final int PORCH = 11, TOWER = 16, DRUM = 20, BAY = 8;
+	private static final int PORCH = 11, TOWER = 16, DRUM = 23, BAY = 8;
 	/** Steps into the building where the front of the church stands, behind the porch. */
 	private static final int DEEP = 5;
 	private static final double ARCH = 2.4, CROSSING = 44.5;

@@ -31,6 +31,7 @@ class Rossa(Lorry):
         super().__init__(m, hexc(colour), front, back, wall, half=half, floor=floor, eaves=eaves, axles=axles, radius=radius, sill=sill, rake=rake)
         self.red, self.seam, self.doors = hexc(colour), shade(hexc(colour), 0.6), doors
         self.b0, self.b1, self.b2 = sill - 3.8, sill - 2.6, sill + 2.2  # the strip, the white band over it, its upper edge
+        m.porte = doors[0], (floor + 1, eaves - 1), half  # what tools/sportelli.py cuts out
 
     def base(self, z, y):
         """The colours the whole truck has."""

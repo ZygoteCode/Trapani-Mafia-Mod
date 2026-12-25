@@ -30,6 +30,9 @@ public final class Atmosphere {
 		shorter(level, builder, EnvironmentAttributes.SKY_FOG_END_DISTANCE, THICK);
 		shorter(level, builder, EnvironmentAttributes.CLOUD_FOG_END_DISTANCE, THICK * 1.5);
 		builder.addPositionalLayer(EnvironmentAttributes.FOG_COLOR, (colour, at, interpolator) -> grey(colour, fog(level, at)));
+		// the season, and the wind that sweeps the sky (phase 14 [TF-25])
+		builder.addPositionalLayer(EnvironmentAttributes.SKY_COLOR, (colour, at, interpolator) -> season(level, colour, 1));
+		builder.addPositionalLayer(EnvironmentAttributes.FOG_COLOR, (colour, at, interpolator) -> season(level, colour, 0.5f));
 		// the scirocco (phase 11 [3]): the sand of Africa in the air, the horizon gone, the sky the colour of milk and ochre
 		hazy(level, builder, EnvironmentAttributes.FOG_END_DISTANCE, HAZE);
 		hazy(level, builder, EnvironmentAttributes.SKY_FOG_END_DISTANCE, HAZE * 1.4);
@@ -42,6 +45,15 @@ public final class Atmosphere {
 		smoky(builder, EnvironmentAttributes.SKY_FOG_END_DISTANCE, 1);
 		smoky(builder, EnvironmentAttributes.CLOUD_FOG_END_DISTANCE, 1);
 		builder.addPositionalLayer(EnvironmentAttributes.FOG_COLOR, (colour, at, interpolator) -> soot(colour, fumo.applyAsDouble(at)));
+	}
+
+	private static Vector3fc season(ClientLevel level, Vector3fc colour, float part) {
+		float[] f = it.trapanimafia.world.Stagioni.cielo(it.trapanimafia.core.CityCalendar.day(level.getOverworldClockTime()));
+		return new Vector3f(tinge(colour.x(), f[0], part), tinge(colour.y(), f[1], part), tinge(colour.z(), f[2], part));
+	}
+
+	private static float tinge(float value, float factor, float part) {
+		return Math.min(1, value * (1 + (factor - 1) * part));
 	}
 
 	/** How thick the smoke of a fire is at a point, from 0 to 1 (phase 26 [VF-20]): who draws the fires says it. */

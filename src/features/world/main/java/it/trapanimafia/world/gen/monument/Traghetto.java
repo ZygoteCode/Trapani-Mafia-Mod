@@ -129,7 +129,11 @@ final class Traghetto extends Nave {
 		} else {
 			c.set(floor, floor == MAIN ? "minecraft:blue_terracotta" : c.get(floor)).clear(floor + 1, floor + 3);
 			if (u > u0 + 12 && u < u1 - 12 && u % 3 == 0 && a >= 2 && a < half - 1) {
-				c.set(floor + 1, stairs("minecraft:dark_prismarine", astern, false));
+				c.set(floor + 1, "trapani_mafia:poltroncina_nave[facing=" + ahead + ",part=0]").set(floor + 2, "trapani_mafia:poltroncina_nave[facing=" + ahead + ",part=1]");
+			} else if (a == half - 1 && (u == u0 + 11 || u == u1 - 13)) {
+				c.set(floor + 1, "trapani_mafia:cassa_giubbotti[facing=" + (v > 0 ? port : starboard) + "]");
+			} else if (v == 0 && u > u0 + 12 && u < u1 - 12 && u % 12 == 3) {
+				c.set(floor + 3, "trapani_mafia:monitor_nave[facing=" + astern + "]");
 			} else if (u == u1 - 4 && a <= 3) {
 				c.set(floor + 1, "minecraft:smooth_quartz"); // the bar
 			}

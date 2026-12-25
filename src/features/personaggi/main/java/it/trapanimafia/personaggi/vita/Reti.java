@@ -60,16 +60,29 @@ public final class Reti {
 		if (of == data) {
 			return spots;
 		}
+		spots = cerca(data, index, new int[][] {{270, 300, 800, 530}, {-1480, 190, -1200, 520}}, HarbourWorks::fishermen, 2, 5, 0x4E7, PLACES, APART);
+		of = data;
+		return spots;
+	}
+
+	/** A place where one may sit. */
+	@FunctionalInterface
+	interface Dove {
+		boolean qui(int x, int z);
+	}
+
+	/** Chairs looking at the water from the quays of some boxes: the land goes on for {@code land} steps before them, the water is there from {@code water} on. */
+	static List<Spot> cerca(CityData data, CityIndex index, int[][] boxes, Dove where, int land, int water, int salt, int places, int apart) {
 		List<Spot> all = new ArrayList<>();
-		for (int[] box : new int[][] {{270, 300, 800, 530}, {-1480, 190, -1200, 520}}) {
+		for (int[] box : boxes) {
 			for (int z = box[1]; z < box[3]; z += 2) {
 				for (int x = box[0]; x < box[2]; x += 2) {
-					if (!HarbourWorks.fishermen(x, z) || !data.landMask().isLand(x, z)) {
+					if (!data.landMask().isLand(x, z) || !where.qui(x, z)) {
 						continue;
 					}
 					for (int way = 0; way < 4; way++) {
 						int dx = way == 1 ? 1 : way == 3 ? -1 : 0, dz = way == 2 ? 1 : way == 0 ? -1 : 0;
-						if (data.landMask().isLand(x + dx * 2, z + dz * 2) && !data.landMask().isLand(x + dx * 5, z + dz * 5) && !data.landMask().isLand(x + dx * 9, z + dz * 9)
+						if (data.landMask().isLand(x + dx * land, z + dz * land) && !data.landMask().isLand(x + dx * water, z + dz * water) && !data.landMask().isLand(x + dx * (water + 4), z + dz * (water + 4))
 								&& data.landMask().isLand(x - dx * 4, z - dz * 4)) {
 							int y = OpenGround.level(data, index, x - 1 + Math.min(0, dx), z - 1 + Math.min(0, dz), x + 1 + Math.max(0, dx), z + 1 + Math.max(0, dz), OpenGround.Where.PEOPLE);
 							if (y != Integer.MIN_VALUE) {
@@ -81,16 +94,14 @@ public final class Reti {
 				}
 			}
 		}
-		all.sort(Comparator.comparingInt((Spot s) -> CityHash.at(s.x(), s.z(), 0x4E7)));
+		all.sort(Comparator.comparingInt((Spot s) -> CityHash.at(s.x(), s.z(), salt)));
 		List<Spot> out = new ArrayList<>();
 		for (Spot s : all) {
-			if (out.size() < PLACES && out.stream().allMatch(o -> Math.hypot(o.x() - s.x(), o.z() - s.z()) > APART)) {
+			if (out.size() < places && out.stream().allMatch(o -> Math.hypot(o.x() - s.x(), o.z() - s.z()) > apart)) {
 				out.add(s);
 			}
 		}
-		of = data;
-		spots = List.copyOf(out);
-		return spots;
+		return List.copyOf(out);
 	}
 
 	private static List<Spot> spots() {

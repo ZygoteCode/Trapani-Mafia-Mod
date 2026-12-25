@@ -130,7 +130,7 @@ public final class CensusGenerator {
 				}
 				String street = data.string(lot.street());
 				String number = data.string(lot.houseNumber());
-				if (where != Luogo.TRAPANI && lot.doorX() == Integer.MIN_VALUE) {
+				if (!lot.conPorta()) {
 					continue; // walled in: nobody goes in or out
 				}
 				if (where != Luogo.TRAPANI && where.vuota(it.trapanimafia.world.live.LotLife.seme(b, b.lots().indexOf(lot)))) {

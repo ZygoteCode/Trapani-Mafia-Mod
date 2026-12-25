@@ -61,6 +61,45 @@ public final class SaltPans {
 		}
 	}
 
+	/**
+	 * What the salt makers call a basin, by its place on the way of the water: the <em>fridda</em>, where the sea comes in; the <em>vasu cultivu</em>; the <em>ruffiana</em>, which stands between them
+	 * and the <em>càura</em>; the <em>casedda</em>, where the salt is born. The names and their order are those of the salt works of Trapani; which basin is which follows from its size, and only a
+	 * salt maker could say it for sure. {@code gradi}: about how salty the water is there, in degrees Baumé (the sea is at three and a half, the salt falls from twenty-five and a half on).
+	 */
+	public enum Nome {
+		FRIDDA(4, 6), VASU_CULTIVU(6, 11), RUFFIANA(11, 18), CAURA(18, 25), CASEDDA(25, 29), ABBANDONATA(0, 0);
+
+		public final int da, a;
+
+		Nome(int da, int a) {
+			this.da = da;
+			this.a = a;
+		}
+
+		public static Nome di(Pan p) {
+			return switch (p.kind()) {
+				case EVAPORATION -> p.whole() || p.size() >= 30000 ? FRIDDA : VASU_CULTIVU;
+				case CONCENTRATION -> p.size() >= 8000 ? RUFFIANA : CAURA;
+				case BRINE, CRUST -> CASEDDA;
+				case DRY -> ABBANDONATA;
+			};
+		}
+	}
+
+	/** The basin on a side of a point of an embankment (a sluice): the first one going that way within a few blocks, or null. */
+	public Pan accanto(int x, int z, int dx, int dz) {
+		for (int far = 1; far <= 6; far++) {
+			Cell c = at(x + dx * far, z + dz * far);
+			if (c == null) {
+				return null;
+			}
+			if (!c.bank()) {
+				return c.pan();
+			}
+		}
+		return null;
+	}
+
 	private static final Cell BANK = new Cell(null);
 
 	private static final Derivato<SaltPans> KEPT = new Derivato<>((data, index) -> new SaltPans(data));

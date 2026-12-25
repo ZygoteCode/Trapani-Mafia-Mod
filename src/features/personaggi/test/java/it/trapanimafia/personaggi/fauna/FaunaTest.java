@@ -96,6 +96,37 @@ class FaunaTest {
 		assertTrue(close < birds / 25, "birds one in the other: " + close + " of " + birds);
 	}
 
+	/** The egrets, the spoonbills, the avocets and the stilts (phase 15): in the water, near a bank, in the months in which they are there; the stilts are in Africa in the winter. */
+	@Test
+	void theOtherWaders() {
+		int[][] by = new int[Specie.values().length][13];
+		int dry = 0;
+		for (long day = 0; day < 28; day++) {
+			List<Stormo> all = Stormi.altri(city.data(), day);
+			assertEquals(all, Stormi.altri(city.data(), day), "the same for whoever asks");
+			assertEquals(all.size(), all.stream().map(Stormo::number).distinct().count(), "each its own number");
+			int month = it.trapanimafia.core.provincia.Tempo.mese(day);
+			for (Stormo f : all) {
+				assertTrue(f.number() >= Stormi.ALTRI && f.specie() != Specie.FENICOTTERO, "not mistaken for the flamingos");
+				assertTrue(f.birds() >= f.specie().da && f.birds() <= f.specie().a, f.toString());
+				by[f.specie().ordinal()][month] += f.birds();
+				for (int b = 0; b < f.birds(); b++) {
+					double[] at = Stormi.spot(f, b, Stormi.spell(f, b, 12345));
+					dry += Stormi.water(pans, f.x() + at[0], f.z() + at[1]) ? 0 : 1;
+				}
+			}
+		}
+		for (Specie kind : Specie.values()) {
+			System.out.println(kind.id + " per mese: " + java.util.Arrays.toString(by[kind.ordinal()]));
+		}
+		assertEquals(0, dry, "waders on dry land");
+		int[] stilts = by[Specie.CAVALIERE.ordinal()];
+		assertTrue(stilts[1] + stilts[2] + stilts[11] + stilts[12] == 0 && stilts[5] > 0, "the stilts winter in Africa");
+		for (Specie kind : List.of(Specie.GARZETTA, Specie.SPATOLA, Specie.AVOCETTA)) {
+			assertTrue(by[kind.ordinal()][1] > 0, kind + " in January");
+		}
+	}
+
 	/** build/fauna.json: the flamingos of the middle of August, or of the day TRAPANI_GIORNO, at ten in the morning, as tools/preview_strada.py puts them in its pictures. */
 	@Test
 	void whereTheyAreForThePreviews() throws Exception {

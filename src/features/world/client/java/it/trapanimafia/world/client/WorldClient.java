@@ -21,6 +21,7 @@ public final class WorldClient implements ClientModInitializer {
 		TrombaRenderer.register();
 		it.trapanimafia.world.client.treno.TreniRenderer.register();
 		Paesaggio.register();
+		StagioniClient.register();
 		ClientPlayNetworking.registerGlobalReceiver(CalendarSync.Today.TYPE, (today, context) -> {
 			if (!context.client().hasSingleplayerServer()) {
 				CalendarSync.follow(today);

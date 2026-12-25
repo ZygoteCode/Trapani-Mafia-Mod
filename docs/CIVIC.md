@@ -283,3 +283,12 @@ Tutte insieme cambiano il traffico per quartiere (`ProfiloTraffico.plan`), l'inc
 **La pista.** `Righe` la disegna come le altre righe (24 angoli, 8 posti): un metro e mezzo di rosso tra due righe bianche, a un quarto di metro dagli stalli blu per le portiere, una bicicletta ogni 24 metri dritta per chi pedala, interrotta alle traverse, alle strisce e alle fermate. La squadra la dipinge dalle due della notte dopo il voto: `PistaFardella` rifà la vernice dei chunk caricati, quattro al secondo, e il risultato è identico, blocco per blocco, alla città costruita con la pista; un piano che non la vuole la toglie nello stesso modo. I ciclisti la percorrono nel verso delle auto e si fermano al rosso.
 
 Limiti: il consiglio non ha volti finché non arrivano le elezioni (fase 24); il cambio dei sensi unici è da fare; cifre e modello sono del gioco, non un piano vero del Comune. Anteprime: `tools/mappa_piano.py`, `tools/preview_ciclabile.py`, `tools/preview_piano.py`.
+
+## La deposizione (`Deposizione`, fase 15)
+
+- Chi risolve un'indagine, per la polizia o per il giornale, dopo cinque giorni di udienza riceve la **citazione**: SMS del Tribunale e nota in agenda. Il Tribunale lavora dal lunedì al venerdì, mai nelle feste e nei giorni di silenzio.
+- Dalle 9 alle 13 si clicca il **banco del testimone**: prima si legge la formula dell'articolo 497 del codice di procedura penale, poi tre domande sul caso com'è andato davvero (dove, che reato, che cosa disse il testimone o l'indizio). Le risposte sbagliate vengono dagli altri sospettati.
+- **«Non ricordo»** è una risposta: non toglie niente, se non è l'unica. Tutte giuste +6 di reputazione con la giustizia; ogni errore −1; non ricordare niente −2. Se il colpevole è di un'organizzazione arriva prima la telefonata di uno sconosciuto, e chi parla lo stesso guadagna anche la stima della città.
+- Chi era in città e non si presenta paga 51 euro alla Cassa delle ammende (il minimo dell'articolo 133) e l'udienza torna dopo tre giorni; la seconda volta 102. Chi non era in città non paga: l'udienza è rinviata.
+- L'indennità del testimone residente è quella vera: 0,36 euro al giorno (articolo 45 del d.P.R. 115/2002).
+- `DeposizioneTest`: domande sul caso, una risposta giusta in un posto qualsiasi, giorni di udienza, pesi.

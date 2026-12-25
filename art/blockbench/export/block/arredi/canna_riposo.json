@@ -1,0 +1,301 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "trapani_mafia:block/arredi/usci",
+		"particle": "trapani_mafia:block/arredi/usci"
+	},
+	"elements": [
+		{
+			"name": "forcella",
+			"from": [
+				7.5,
+				0,
+				6
+			],
+			"to": [
+				8.5,
+				9,
+				7
+			],
+			"rotation": {
+				"angle": -12,
+				"axis": "x",
+				"origin": [
+					8,
+					0,
+					6.5
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0,
+						12,
+						4
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						8,
+						0,
+						12,
+						4
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						8,
+						0,
+						12,
+						4
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						8,
+						0,
+						12,
+						4
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						12,
+						4
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "canna",
+			"from": [
+				7.6,
+				1,
+				-15.4
+			],
+			"to": [
+				8.4,
+				1.8,
+				13
+			],
+			"rotation": {
+				"angle": 40,
+				"axis": "x",
+				"origin": [
+					8,
+					1.4,
+					13
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						4,
+						16,
+						8
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						12,
+						4,
+						16,
+						8
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						12,
+						4,
+						16,
+						8
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						12,
+						4,
+						16,
+						8
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						12,
+						4,
+						16,
+						8
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						12,
+						4,
+						16,
+						8
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "mulinello",
+			"from": [
+				7,
+				2,
+				9.6
+			],
+			"to": [
+				9,
+				4,
+				11.4
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						0,
+						16,
+						4
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						12,
+						0,
+						16,
+						4
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						12,
+						0,
+						16,
+						4
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						12,
+						0,
+						16,
+						4
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						12,
+						0,
+						16,
+						4
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						12,
+						0,
+						16,
+						4
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "secchio",
+			"from": [
+				11,
+				0,
+				9
+			],
+			"to": [
+				15.4,
+				5,
+				13.4
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						8,
+						16,
+						12
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						12,
+						8,
+						16,
+						12
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						12,
+						8,
+						16,
+						12
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						12,
+						8,
+						16,
+						12
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "acqua",
+			"from": [
+				11.2,
+				3.6,
+				9.2
+			],
+			"to": [
+				15.2,
+				3.6,
+				13.2
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						8,
+						8,
+						12,
+						12
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

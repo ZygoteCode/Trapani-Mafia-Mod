@@ -49,6 +49,11 @@ public final class UccelloEntity extends Entity {
 		return LinearInterpolationHandler.create(this, 3);
 	}
 
+	/** Which of the waders it is. */
+	public Specie specie() {
+		return Specie.di(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath());
+	}
+
 	public boolean gull() {
 		return getType() == PersonaggiFeature.GABBIANO;
 	}

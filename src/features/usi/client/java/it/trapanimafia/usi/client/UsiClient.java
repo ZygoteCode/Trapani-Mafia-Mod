@@ -26,6 +26,11 @@ public final class UsiClient implements ClientModInitializer {
 		net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<it.trapanimafia.arredi.VetrinaEntity, VetrinaRenderer.State> windows = VetrinaRenderer::new;
 		net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
 				net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(it.trapanimafia.arredi.ArrediFeature.VETRINA), windows);
+		ClientPlayNetworking.registerGlobalReceiver(it.trapanimafia.usi.Lavagna.Gesso.TYPE, (board, context) -> {
+			if (context.client().gui.screen() == null) {
+				context.client().gui.setScreen(new LavagnaScreen(board));
+			}
+		});
 		ClientPlayNetworking.registerGlobalReceiver(Merce.TYPE, (goods, context) -> Vetrina.told(goods));
 		net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> Vetrina.clear());
 		ClientPlayNetworking.registerGlobalReceiver(Tavolo.TYPE, (view, context) -> {

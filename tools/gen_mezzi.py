@@ -21,6 +21,7 @@ import mezzi_piccoli as piccoli  # noqa: E402
 import mezzi_vvf as vvf  # noqa: E402
 from blockbench_mcp import ROOT, Mcp  # noqa: E402
 import gen_navi as navi  # noqa: E402
+import sportelli  # noqa: E402
 import gen_treno as treno  # noqa: E402
 from gen_veicoli import COLOURS, OUT, lit  # noqa: E402
 
@@ -42,6 +43,14 @@ ALTRI = {"autobotte": ("vehicles", pesanti.autobotte, [None]), "carro_attrezzi":
          "carrozza": ("world", aria.carrozza, [None]), "gommone": ("provincia", vvf.gommone, ["#C2201C"])}
 # those whose lit windows are glass like the others by day, and whose lamps are dark: what makes the picture of the lamps, and that of the day
 GIORNO = {**{n: navi for n in ("traghetto", "crociera", "aliscafo", "peschereccio", "aereo", "caccia")}, "carrozza": treno}
+
+
+def fatto(make, name, colour, k):
+    """One of them in one of its liveries, with the doors that open (tools/sportelli.py)."""
+    m = make(colour, k)
+    if name in VEICOLI:
+        sportelli.apri(m, name, m.swatch((40, 42, 46)))
+    return m.trim()
 
 
 def amber_only(image):
@@ -72,7 +81,7 @@ if __name__ == "__main__":
                 feature, make, colours = ALTRI[name]
                 where = os.path.join(sheets(feature), name + "_%s.png")
                 os.makedirs(os.path.dirname(where), exist_ok=True)
-            all_ = [make(colour, k).trim() for k, colour in enumerate(colours)]
+            all_ = [fatto(make, name, colour, k) for k, colour in enumerate(colours)]
             lights = (GIORNO[name].lit if name in GIORNO else lit)(all_[0].img)
             if name in GIORNO:
                 for one in all_:

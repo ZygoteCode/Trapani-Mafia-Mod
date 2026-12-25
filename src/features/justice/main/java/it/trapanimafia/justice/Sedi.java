@@ -129,8 +129,8 @@ final class Sedi {
 			}
 		}
 		for (Building b : city.data().buildings()) {
-			if (b.osmRef() == s.osm() && !b.lots().isEmpty()) {
-				return new int[] {b.lots().get(0).doorX(), b.lots().get(0).doorZ()};
+			if (b.osmRef() == s.osm() && b.ingresso() != null) {
+				return new int[] {b.ingresso().doorX(), b.ingresso().doorZ()};
 			}
 		}
 		return null;

@@ -72,6 +72,12 @@ public final class PersonaggiClient implements ClientModInitializer {
 		EntityRendererProvider<UccelloEntity> flamingo = UccelloRenderer::fenicottero, gull = UccelloRenderer::gabbiano;
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(PersonaggiFeature.FENICOTTERO), flamingo);
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(PersonaggiFeature.GABBIANO), gull);
+		for (it.trapanimafia.personaggi.fauna.Specie kind : it.trapanimafia.personaggi.fauna.Specie.values()) {
+			if (kind != it.trapanimafia.personaggi.fauna.Specie.FENICOTTERO) {
+				EntityRendererProvider<UccelloEntity> wader = context -> UccelloRenderer.trampoliere(context, kind);
+				Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(PersonaggiFeature.uccello(kind)), wader);
+			}
+		}
 
 		net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(it.trapanimafia.personaggi.giornale.Gazzetta.Pagina.TYPE,
 				(page, context) -> context.client().gui.setScreen(new GazzettaScreen(page)));

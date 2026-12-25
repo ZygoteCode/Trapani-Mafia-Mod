@@ -110,6 +110,7 @@ public final class ArrediClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
+		FacceModel.register();
 		net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<it.trapanimafia.arredi.QuadranteEntity, QuadranteRenderer.State> dials = QuadranteRenderer::new;
 		net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
 				BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(ArrediFeature.QUADRANTE), dials);
@@ -119,6 +120,9 @@ public final class ArrediClient implements ClientModInitializer {
 		net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<it.trapanimafia.arredi.ScrittaEntity, ScrittaRenderer.State> words = ScrittaRenderer::new;
 		net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
 				BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(ArrediFeature.SCRITTA), words);
+		net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<it.trapanimafia.arredi.StatuaEntity, StatuaRenderer.State> statues = StatuaRenderer::new;
+		net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+				BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(ArrediFeature.STATUA), statues);
 		net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(GozzoModel.LAYER, GozzoModel::create);
 		net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(GozzoModel.WATER, GozzoModel::water);
 		for (int k = 0; k < ArrediFeature.GOZZI.size(); k++) {

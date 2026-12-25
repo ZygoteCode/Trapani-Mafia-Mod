@@ -5,6 +5,7 @@ import it.trapanimafia.residents.ResidentHooks;
 import it.trapanimafia.residents.ResidentsFeature;
 import it.trapanimafia.residents.model.Abito;
 import it.trapanimafia.residents.model.Activity;
+import it.trapanimafia.residents.model.Contatto;
 import it.trapanimafia.residents.model.Gesti;
 import it.trapanimafia.residents.model.Gesto;
 import it.trapanimafia.residents.model.Resident;
@@ -138,6 +139,29 @@ public final class CittadinoEntity extends PathfinderMob {
 	/** Keeps doing something with the hands from now on; null to leave them alone. */
 	public void habit(Gesto what) {
 		entityData.set(HANDS, Gesti.keep(entityData.get(HANDS), what));
+	}
+
+	@Override
+	public void tick() {
+		super.tick();
+		if (level().isClientSide()) {
+			contatto();
+		}
+	}
+
+	/** On each one's screen: the noise of what the hands touch, when they touch it (Contatto). */
+	private void contatto() {
+		float now = tickCount, before = now - 1;
+		Gesto once = hands.act(now), kept = hands.habit();
+		Contatto c = Contatto.di(once);
+		boolean touches = c != null && c.tocca(hands.age(before), hands.age(now));
+		if (once == null && (c = Contatto.di(kept)) != null && (kept.walking() || getDeltaMovement().horizontalDistanceSqr() < 1e-4)) {
+			double clock = Math.floorMod(getId() * 733L, 6000L) / 50.0; // as GestiState has it
+			touches = c.tocca(before + clock, now + clock);
+		}
+		if (touches && level().getNearestPlayer(this, 14) != null) {
+			level().playLocalSound(getX(), getY() + 1, getZ(), c.suono, net.minecraft.sounds.SoundSource.NEUTRAL, c.volume, c.altezza * (0.95f + random.nextFloat() * 0.1f), false);
+		}
 	}
 
 	/** What the hands are doing, as this side knows it. */

@@ -90,8 +90,9 @@ final class Places {
 			if (b >= 0) {
 				Building building = city.data().buildings().get(b);
 				int lot = building.lotAt(x, z);
-				if (lot >= 0 && lot < building.lots().size()) {
-					Lot l = building.lots().get(lot);
+				Lot l = lot >= 0 && lot < building.lots().size() ? building.lots().get(lot) : null;
+				l = l == null || l.conPorta() ? l : building.ingresso();
+				if (l != null) {
 					sx = l.doorX();
 					sz = l.doorZ();
 				}

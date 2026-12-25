@@ -274,9 +274,41 @@ Fuori dalla regione della città il generatore lavora sui **riquadri**: `CityRep
 - `/trapani audit`, `/trapani info`, `/trapani vai <monumento>`.
 - Autotest `runAutotestCity`: verifica blocchi reali in gioco (strada all'arrivo, mare a nord della penisola, altezze dei monumenti) e salva screenshot.
 
+## Quanto somiglia (v0.11.0, fase 14 [TF-1, TF-26])
+
+`python tools/fedelta.py` (due minuti e mezzo) costruisce la città da **28 punti** in cui è stata scattata una fotografia libera di Wikimedia Commons (`data/trapani_mafia/viste/viste.json`: coordinate, direzione, indirizzo della pagina; nessuna foto entra nella mod) e la disegna da lì; confronta ogni monumento con il volo laser. Scrive `reports/fedelta/*.jpg` e `reports/fedelta-report.md`, con la versione della città (`Rifinitura.VERSIONE`). Nel gioco: `/trapani vai vista <punto>`, e l'autotest scatta gli stessi punti (`vista-<id>`). Il laser ha corretto il tamburo della Cattedrale, il Lazzaretto e l'ex San Domenico di Erice.
+
+## Le rifiniture nei mondi già esistenti (v0.11.0, fase 14 [NC-7, NC-8, NC3-342, NC3-349])
+
+Ogni chunk porta scritto con quale versione del generatore è nato, un segno per ogni sezione e l'elenco dei blocchi messi o tolti da qualcuno (`world/Rifinitura`). Con `gameplay.refreshOldCity` (spento di fabbrica) o con `/trapani rifinisci [raggio]` un chunk vecchio si rifà **solo dove è intatto**: dove una persona ha toccato, e in tutto l'edificio che ha toccato, resta com'è. Di quello che si toglie resta una copia in `<mondo>/trapani_mafia/rifiniture/`, e `/trapani rifinisci annulla <raggio>` la rimette. I file della mod si scrivono sempre a parte e poi si scambiano, con la copia di prima (`core/Scrittura`). Costo dei segni: 0,73 ms a chunk in centro.
+
+## I muri di sbieco (v0.11.0, fase 14 [TF-6])
+
+Un muro che corre di traverso sale la griglia a scatti; in ogni tacca `CityChunkBuilder.cunei()` mette un cuneo (`CuneoBlock`: venti materiali, quindici forme, specchiato o no) dello stesso intonaco del muro che ha dietro, fino alla linea vera della facciata: 29.899 cunei su 5.600 fronti, continui da un pezzo all'altro (`CuneiTest`). In un vicolo largo meno di quattro blocchi si riempie solo sopra la testa di chi passa, e mai davanti a una porta. Chi mette sedie, mastelli e bancarelle lungo un muro chiede prima a `Cunei.qui` e sta un passo più in fuori.
+
+## I portali dei palazzi (v0.11.0, fase 14 [TF-8])
+
+Tre portali a facce libere (`tools/gen_portali.py`), appoggiati sul muro **all'angolo vero della facciata** (`Fronts.Front.piano`, `CityChunkBuilder.portali`): quello barocco di Palazzo Fardella Fontana, con le colonne, il mascherone in chiave e lo scudo vuoto; quello di gusto catalano di Palazzo Riccio di San Gioacchino, con i conci a ventaglio; i due archi di Palazzo Staiti, che ora è un palazzo solo da un capo all'altro. Le schede del Comune e delle guide dicono lo stile; i dettagli sono nostri. Il blocco (`PortaleBlock`) è sospeso sopra la porta, non ferma nessuno e tiene scritto dove posa e di quanti gradi è girato.
+
+## Le porte, una per una (v0.11.0, fase 14 [NC-9, NC-10])
+
+`AccessibilitaTest` parte dalle vie e cammina, un gradino alla volta, fino a ogni porta: case, chiese, monumenti, fermate, luoghi della Memoria. `TRAPANI_PORTE=tutte` fa tutta la città (quattro minuti), `TRAPANI_PORTE=provincia` le piazze dei comuni, `TRAPANI_PORTE=intera` tutta la provincia. L'esito è in `reports/accessibilita`. `tools/gen_porte.py` ne fa i dati (`city/porte.json`): una porta che dava su un cortile chiuso passa sul lato della via della stessa casa; se un lato così non c'è, è murata e non ci abita nessuno; chi ci abitava già entra dalla porta nuova. I cancelli dei muri e delle recinzioni, le sbarre dei parcheggi e gli ingressi segnati sulla mappa sono in `city/cancelli.json` (`tools/gen_cancelli.py`).
+
+## Sotto le case (v0.11.0, fase 14)
+
+Le vie che passano sotto le case hanno la volta di tufo o di pietra d'Erice, e il pavimento segue la via: scende e sale come fuori, con il mezzo gradino o lo scalino dove serve (`passo`, `gradino`), non alla quota della casa sopra.
+
+## Le stagioni (v0.11.0, fase 14 [TF-13, TF-25])
+
+`world/Stagioni` (puro) dice per ogni giorno quanto è verde l'erba, quali foglie si vedono al posto di altre e di che tinta è il cielo. L'erba è verde da novembre ad aprile e paglia d'estate; le eritrine sono potate da dicembre a febbraio, in fiore da marzo a luglio; gli agrumi hanno le arance d'inverno, la zagara ad aprile e maggio, i frutti verdi d'estate; l'oleandro fiorisce da maggio. **Nel mondo non si scrive niente**: è chi gioca che vede un'altra foglia e un altro colore (`StagioniClient`), e quando il colore cambia la terra si ridisegna poche colonne alla volta, solo dove c'è erba o un albero. Con il maestrale il cielo è più limpido. Anteprime: `preview_strada.py … mese=2`.
+
+## I nomi delle vasche (v0.11.0, fase 14 [TF-22])
+
+La fridda, il vasu cultivu, la ruffiana, la càura, la casedda: chi apre una paratoia legge tra quali vasche sta e quanto è salata l'acqua, in gradi Baumé. I nomi e il loro ordine sono quelli delle saline trapanesi; quale vasca sia quale segue dalla grandezza, e solo un salinaro può dirlo per certo.
+
 ## Limiti attuali
 
-Un edificio su quattro ha l'altezza dedotta dai vicini; i muri di sbieco oltre gli undici gradi restano a gradini; exclave rurale del comune non generata. Sono nostre ipotesi, da verificare sul posto: i confini delle zone e delle epoche, quale facciata ha quale casa (la grammatica dice com'è fatto un quartiere, non com'è quel civico), la pianta e gli arredi di ogni interno (nessun dato dice com'è dentro una casa), dove sono i circoli, la redazione e lo sportello antiracket, la fase di ogni vasca delle saline, le chiuse e i cumuli, le navi in porto, i cartelli stradali che la mappa non ha, le fioriere, la forma e i colori dei lidi. Le altezze di San Giovanni e della Torretta Pepoli a Erice vengono da fotografie e non tornano con la carta: da misurare.
+Un edificio su quattro ha l'altezza dedotta dai vicini; exclave rurale del comune non generata. Sono nostre ipotesi, da verificare sul posto: i confini delle zone e delle epoche, quale facciata ha quale casa (la grammatica dice com'è fatto un quartiere, non com'è quel civico), la pianta e gli arredi di ogni interno (nessun dato dice com'è dentro una casa), dove sono i circoli, la redazione e lo sportello antiracket, la fase di ogni vasca delle saline, le chiuse e i cumuli, le navi in porto, i cartelli stradali che la mappa non ha, le fioriere, la forma e i colori dei lidi. Le altezze di San Giovanni e della Torretta Pepoli a Erice vengono da fotografie e non tornano con la carta: da misurare.
 
 ## I profili dei quartieri (v0.11.0, fase 19 [UL-37])
 

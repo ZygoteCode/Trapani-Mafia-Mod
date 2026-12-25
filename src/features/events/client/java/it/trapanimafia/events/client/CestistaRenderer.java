@@ -2,6 +2,7 @@ package it.trapanimafia.events.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import it.trapanimafia.client.mesh.MeshParts;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.events.basket.CestistaEntity;
 import it.trapanimafia.events.basket.Partita;
@@ -28,15 +29,7 @@ import java.util.Map;
  */
 public final class CestistaRenderer extends EntityRenderer<CestistaEntity, CestistaRenderer.State> {
 	static final ModelLayerLocation PLAYER = new ModelLayerLocation(TrapaniIds.id("cestista"), "main"), REFEREE = new ModelLayerLocation(TrapaniIds.id("arbitro"), "main");
-	private static final Identifier[] SKINS = new Identifier[Partita.PLAYERS];
-
-	static {
-		for (int k = 0; k < 5; k++) {
-			SKINS[k] = TrapaniIds.id("textures/entity/basket/cestista_casa_" + Partita.HOME_NUMBERS[k] + ".png");
-			SKINS[5 + k] = TrapaniIds.id("textures/entity/basket/cestista_ospiti_" + Partita.AWAY_NUMBERS[k] + ".png");
-		}
-		SKINS[Partita.REFEREES] = SKINS[Partita.REFEREES + 1] = TrapaniIds.id("textures/entity/basket/arbitro.png");
-	}
+	private final Identifier[] skins = new Identifier[Partita.PLAYERS];
 
 	public static final class State extends EntityRenderState {
 		int role;
@@ -67,10 +60,19 @@ public final class CestistaRenderer extends EntityRenderer<CestistaEntity, Cesti
 
 	public CestistaRenderer(EntityRendererProvider.Context context) {
 		super(context);
-		player = new Model(context.bakeLayer(PLAYER), Map.of(Partita.Atto.ATTESA, BasketModels.CESTISTA_ATTESA, Partita.Atto.CORSA, BasketModels.CESTISTA_CORSA,
+		// with a face and the ball round (tools/gen_palle.py), on the same bones; the ones of boxes when those cannot be read
+		ModelPart free = MeshParts.carica(context.getResourceManager(), TrapaniIds.id("cestista")), whistle = MeshParts.carica(context.getResourceManager(), TrapaniIds.id("arbitro"));
+		String sheet = free == null || whistle == null ? ".png" : "_mesh.png";
+		for (int k = 0; k < 5; k++) {
+			skins[k] = TrapaniIds.id("textures/entity/basket/cestista_casa_" + Partita.HOME_NUMBERS[k] + sheet);
+			skins[5 + k] = TrapaniIds.id("textures/entity/basket/cestista_ospiti_" + Partita.AWAY_NUMBERS[k] + sheet);
+		}
+		skins[Partita.REFEREES] = skins[Partita.REFEREES + 1] = TrapaniIds.id("textures/entity/basket/arbitro" + sheet);
+		boolean boxes = free == null || whistle == null;
+		player = new Model(boxes ? context.bakeLayer(PLAYER) : free, Map.of(Partita.Atto.ATTESA, BasketModels.CESTISTA_ATTESA, Partita.Atto.CORSA, BasketModels.CESTISTA_CORSA,
 				Partita.Atto.PALLEGGIO, BasketModels.CESTISTA_PALLEGGIO, Partita.Atto.TIRO, BasketModels.CESTISTA_TIRO, Partita.Atto.PASSAGGIO, BasketModels.CESTISTA_PASSAGGIO,
 				Partita.Atto.DIFESA, BasketModels.CESTISTA_DIFESA, Partita.Atto.FESTA, BasketModels.CESTISTA_FESTA), BasketModels.CESTISTA_ATTESA);
-		referee = new Model(context.bakeLayer(REFEREE), Map.of(Partita.Atto.ATTESA, BasketModels.ARBITRO_ATTESA, Partita.Atto.CORSA, BasketModels.ARBITRO_CORSA,
+		referee = new Model(boxes ? context.bakeLayer(REFEREE) : whistle, Map.of(Partita.Atto.ATTESA, BasketModels.ARBITRO_ATTESA, Partita.Atto.CORSA, BasketModels.ARBITRO_CORSA,
 				Partita.Atto.FISCHIO, BasketModels.ARBITRO_FISCHIO), BasketModels.ARBITRO_ATTESA);
 		shadowRadius = 0.35f;
 	}
@@ -101,7 +103,7 @@ public final class CestistaRenderer extends EntityRenderer<CestistaEntity, Cesti
 		pose.rotateDegrees(Axis.YP, 180 - state.yRot);
 		pose.scale(-1, -1, 1);
 		pose.translate(0, -1.501, 0);
-		collector.submitModel(state.role >= Partita.REFEREES ? referee : player, state, pose, SKINS[state.role], state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
+		collector.submitModel(state.role >= Partita.REFEREES ? referee : player, state, pose, skins[state.role], state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
 		pose.popPose();
 		super.submit(state, pose, collector, camera);
 	}

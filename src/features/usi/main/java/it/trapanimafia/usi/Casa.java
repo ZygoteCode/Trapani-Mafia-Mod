@@ -25,7 +25,7 @@ import java.util.UUID;
 final class Casa {
 	/** What answers with a line and nothing else ("trapani_mafia.usi.caption.&lt;piece&gt;"). */
 	static final List<String> CAPTIONS = List.of("fotocopiatrice", "schedario", "pila_pratiche", "parchimetro", "colonnina_ricarica", "foto_famiglia", "quadro_saline", "quadro_egadi", "quadro_erice", "quadro_barca", "carta_geografica",
-			"defibrillatore", "meridiana", "lavatrice", "banco_corallaro", "scaffale_attrezzi", "damigiana", "trecce_aglio", "meloni_appesi", "manifesto_comitato", "lavagna_scuola", "nassa", "lampara", "ancora", "castello_sabbia",
+			"defibrillatore", "meridiana", "lavatrice", "banco_corallaro", "scaffale_attrezzi", "damigiana", "trecce_aglio", "meloni_appesi", "manifesto_comitato", "nassa", "lampara", "ancora", "castello_sabbia",
 			"chiavi_albergo");
 	/** How many blows, or turns of the pedals, each has given since they began. */
 	private static final Map<UUID, int[]> EFFORT = new HashMap<>();

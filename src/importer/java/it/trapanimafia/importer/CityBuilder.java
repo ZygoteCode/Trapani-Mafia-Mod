@@ -1064,7 +1064,7 @@ final class CityBuilder {
 		if (religious && name.contains("sant agostino")) {
 			return Landmark.CHIESA_SANT_AGOSTINO;
 		}
-		if (religious && name.contains("san domenico")) {
+		if (religious && name.contains("san domenico") && !name.startsWith("ex ")) { // not the one of Erice
 			return Landmark.CHIESA_SAN_DOMENICO;
 		}
 		if (name.contains("mercato del pesce")) {

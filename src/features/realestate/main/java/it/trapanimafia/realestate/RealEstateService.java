@@ -139,6 +139,9 @@ public final class RealEstateService {
 			for (int n = 0; n < lots; n++) {
 				int li = first == lots ? n : (first + n) % lots;
 				Lot l = b.lots().isEmpty() ? null : b.lots().get(li);
+				if (l != null && !l.conPorta()) {
+					continue; // the rooms of a shut yard
+				}
 				String key = lotKey(b, li);
 				int doorX = l == null ? Integer.MIN_VALUE : l.doorX();
 				int doorZ = l == null ? Integer.MIN_VALUE : l.doorZ();

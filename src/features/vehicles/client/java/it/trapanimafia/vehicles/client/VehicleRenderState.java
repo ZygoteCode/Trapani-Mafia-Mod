@@ -36,4 +36,6 @@ public final class VehicleRenderState extends LivingEntityRenderState {
 	public float steer, lean;
 	/** Too far for more than the model of boxes. */
 	public boolean far;
+	/** How open the doors of its two sides are, 0 to 1 (Sportelli). */
+	public float leftDoor, rightDoor;
 }

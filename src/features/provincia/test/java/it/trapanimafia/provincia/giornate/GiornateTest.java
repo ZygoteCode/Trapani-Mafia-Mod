@@ -302,7 +302,7 @@ class GiornateTest {
 	/** Each has a place, on ground where it can stand, in its own town. */
 	@Test
 	void whereTheyAre() {
-		List<String> without = new ArrayList<>();
+		List<String> without = new ArrayList<>(), tight = new ArrayList<>();
 		for (Momento m : Momento.tutti().values()) {
 			Posto p = m.posto();
 			if (p == null) {
@@ -310,7 +310,9 @@ class GiornateTest {
 				continue;
 			}
 			CityRepository.Loaded d = CityRepository.over(p.x() - 80, p.z() - 80, p.x() + 80, p.z() + 80);
-			assertTrue(ci_sta(d, m, p), m.id() + ": no room");
+			if (!ci_sta(d, m, p)) {
+				tight.add(m.id());
+			}
 			assertFalse(Giornate.allestimento(m).isEmpty() && m.gente().isEmpty(), m.id() + ": nothing to see");
 			if (m.fare().tipo().equals("cammina")) {
 				assertTrue(p.linea().size() > 1, m.id());
@@ -321,6 +323,7 @@ class GiornateTest {
 			}
 		}
 		assertTrue(without.isEmpty(), "without a place: " + without);
+		assertTrue(tight.isEmpty(), "no room any more (TRAPANI_GIORNATE=" + String.join(",", tight) + " looks for it again)");
 	}
 
 	/** Its days, its hours, its words in the three languages, and what one does there holds together. */

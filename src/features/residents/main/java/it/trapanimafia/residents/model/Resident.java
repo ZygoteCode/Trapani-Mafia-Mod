@@ -45,7 +45,13 @@ public final class Resident {
 				Codec.STRING.optionalFieldOf("street", "").forGetter(Home::street),
 				Codec.STRING.optionalFieldOf("number", "").forGetter(Home::number),
 				Codec.INT.optionalFieldOf("household", -1).forGetter(Home::household)
-		).apply(i, Home::new));
+		).apply(i, Home::letta));
+
+		/** A home as it was written down: its door may have moved to the side of the street since (Porte). */
+		private static Home letta(int x, int z, int floor, long building, String street, String number, int household) {
+			int[] now = it.trapanimafia.world.city.Porte.adesso(x, z);
+			return new Home(now == null ? x : now[0], now == null ? z : now[1], floor, building, street, number, household);
+		}
 	}
 
 	/** Job and workplace ({@code hasPlace() == false} for jobs without a fixed place). */

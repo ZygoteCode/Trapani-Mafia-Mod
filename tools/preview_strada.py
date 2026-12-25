@@ -10,7 +10,7 @@ cell, the shade of every side).
 The yaw is the game's: 0 south, 90 west, 180 north, 270 east. y is the height of the eyes. "giorno", "sera" (the warm light of dusk), "notte" or "pioggia" (a grey sky, and
 the rain that falls from it) may follow, then
 the picture's name and its size; and at the end "figure=<file.json>", the people and the animals to put in it (tools/figure_bb.py), and
-"acqua=#rrggbb", the colour the water has in the biome; "fuoco=<file.json>", a fire of the country (CityPreviewTest writes it): its flames, its smoke, the black behind it.
+"acqua=#rrggbb", the colour the water has in the biome; "mese=2", the month (the leaves and the grass of world/Stagioni); "fuoco=<file.json>", a fire of the country (CityPreviewTest writes it): its flames, its smoke, the black behind it.
 """
 import json
 import math
@@ -77,12 +77,15 @@ def lamp(state):
 
 
 class Scene:
-    def __init__(self, name, night=False, dusk=False):
+    def __init__(self, name, night=False, dusk=False, month=0):
         self.name = name
         self.dusk = dusk and not night
         self.rain = False
         self.fire, self.smoke, self.puffs = None, None, []
         self.palette, self.blocks, self.origin = city.load(name)
+        if month:
+            self.palette = city.stagione(month, self.palette)
+        statues = self.statues()
         self.assets = city.Assets()
         self.view = city.View(self.assets, 0, 16)
         self.night = night
@@ -98,7 +101,30 @@ class Scene:
         self.sky = spread(sky, self.opaque)
         self.glow = spread(np.array([lamp(s) for s in self.palette], np.int8)[self.blocks], self.opaque)
         self.quads = {}
-        self.figures = []
+        self.figures = statues
+
+    def statues(self):
+        """The statues and the fountains of free faces (tools/gen_statue.py): their blocks show nothing, a figure stands in the place of the first."""
+        out, there = [], os.path.join(city.ROOT, "art", "blockbench", "statue")
+        names = {f[:-8] for f in os.listdir(there) if f.endswith(".bbmodel")} if os.path.isdir(there) else set()
+        for k, state in enumerate(self.palette):
+            name, props = city.parse(state)
+            name = name.split(":")[-1]
+            if name not in names:
+                continue
+            if props.get("part", "0") == "0" and not name.startswith("portale_"):
+                for y, z, x in zip(*np.nonzero(self.blocks == k)):
+                    out.append({"model": "statue/" + name, "texture": name, "at": [int(x) + self.origin[0] + 0.5, int(y) + self.origin[1], int(z) + self.origin[2] + 0.5],
+                                "yaw": {"north": 180, "east": 270, "south": 0, "west": 90}[props.get("facing", "north")]})
+            self.palette[k] = "minecraft:air"
+        # the portals of the palaces, at the angle of their walls
+        path = os.path.join(city.SRC, self.name + ".portali.json")
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                for p in json.load(f):
+                    if p["what"] in names:
+                        out.append({"model": "statue/" + p["what"], "texture": p["what"], "at": [p["x"], p["y"], p["z"]], "yaw": 180 - p["degrees"]})
+        return out
 
     def light(self, y, z, x):
         """The brightness (0..1) of a cell, the open sky beyond the edges."""
@@ -141,6 +167,26 @@ class Scene:
                     if np.dot(n, normal) > 0.999 and abs(np.dot(c[0], normal) - (1 if sum(normal) > 0 else 0)) < 1e-3:
                         on = side
                 out.append((c, n, uv, spin, self.assets.texture(texture), tint, glow, on, SHADES.get(as_if)))
+            self.quads[key] = out
+        return self.quads[key]
+
+    def loose(self, state, look):
+        """The free faces of a state, a triangle at a time: (corners in blocks, normal, places in the picture, picture, light, the shade of the side it looks to)."""
+        key = (state, look, "facce")
+        if key not in self.quads:
+            out = []
+            for corners, uv, texture, glow in self.view.free(state, look):
+                image = self.assets.texture(texture)
+                whole = np.array(corners, np.float64) / 16
+                m = np.cross(whole[2] - whole[0], whole[3] - whole[1])
+                k = int(np.argmax(np.abs(m)))
+                side = 0.6 if k == 0 else 0.8 if k == 2 else 1.0 if m[1] > 0 else 0.5
+                for three in ((0, 1, 2), (0, 2, 3)):
+                    c = whole[list(three)]
+                    n = np.cross(c[1] - c[0], c[2] - c[0])
+                    size = np.linalg.norm(n)
+                    if size > 1e-9:
+                        out.append((c, n / size, tuple((uv[q][0] * 16, uv[q][1] * 16) for q in three), image, glow, side))
             self.quads[key] = out
         return self.quads[key]
 
@@ -288,6 +334,20 @@ class Scene:
             state = self.palette[self.blocks[y, z, x]]
             corner = np.array([x + x0, y + y0, z + z0], np.float64) - eye
             black = self.fire is not None and self.burnt(x + x0, z + z0, state)
+            if reach[k] < 30:  # what is made of free faces, near enough to tell; farther away its boxes
+                round_ones = self.loose(state, self.view.look(state, x + x0, y + y0, z + z0))
+                if round_ones:
+                    here_light = self.light(y, z, x)
+                    for c, n, uv, texture, glow, side in round_ones:
+                        p = c + corner
+                        if np.dot(n, p[0]) >= 0:
+                            continue
+                        cam = np.stack([p @ right, p @ up, p @ ahead], 1)
+                        box = self.bounds(cam, f, width, height)
+                        if box is not None:
+                            light = np.array([1.1, 1.05, 0.95]) * glow / 15 if glow else here_light * side
+                            drawn += self.fill(canvas, depth, veils, box, p, n, uv, 0, texture, None, light, right, up, ahead, f, width, height, fog, far)
+                    continue
             for c, n, uv, spin, texture, tint, glow, on, as_if in self.faces(state, self.view.look(state, x + x0, y + y0, z + z0)):
                 p = c + corner
                 if np.dot(n, p[0]) >= -1e-6:
@@ -577,7 +637,7 @@ def main(argv):
     if len(argv) < 6:
         print(__doc__)
         return
-    name, numbers, rest = argv[0], [float(v) for v in argv[1:6]], [a for a in argv[6:] if not a.startswith(("figure=", "acqua=", "fuoco=", "sbuffo=", "fiamma=", "getto=", "dentro="))]
+    name, numbers, rest = argv[0], [float(v) for v in argv[1:6]], [a for a in argv[6:] if not a.startswith(("figure=", "acqua=", "fuoco=", "sbuffo=", "fiamma=", "getto=", "dentro=", "mese="))]
     figures = [a[7:] for a in argv[6:] if a.startswith("figure=")]
     for a in argv[6:]:
         if a.startswith("acqua="):  # the colour of the water in the biome, #rrggbb
@@ -589,7 +649,7 @@ def main(argv):
         rest = rest[1:]
     out = rest[0] if rest else os.path.join(city.SRC, name + "-strada.png")
     size = (int(rest[1]), int(rest[2])) if len(rest) > 2 else (1280, 720)
-    scene = Scene(name, night, dusk)
+    scene = Scene(name, night, dusk, next((int(a[5:]) for a in argv[6:] if a.startswith("mese=")), 0))
     scene.rain = rain
     for a in argv[6:]:
         if a.startswith("fuoco="):

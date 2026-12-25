@@ -11,7 +11,7 @@ import java.util.List;
  * on top.
  */
 final class Lazzaretto extends Palazzo {
-	private static final int TOP = 6;
+	private static final int TOP = 5;
 	/** A room every so many metres along the middle of the half circle. */
 	private static final double ROOM = 6;
 

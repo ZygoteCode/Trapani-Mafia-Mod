@@ -106,7 +106,7 @@ public final class Chiosco extends Monument {
 	/** Where who sells stands, behind the counter: the middle of the back row. */
 	@Override
 	public int[] entrance() {
-		return index >= 0 ? new int[] {building.lots().isEmpty() ? x : building.lots().getFirst().doorX(), building.lots().isEmpty() ? z : building.lots().getFirst().doorZ()}
+		return index >= 0 ? new int[] {building.ingresso() == null ? x : building.ingresso().doorX(), building.ingresso() == null ? z : building.ingresso().doorZ()}
 				: new int[] {x + 2 * dx(way), z + 2 * dz(way)};
 	}
 

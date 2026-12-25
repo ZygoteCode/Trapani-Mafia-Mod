@@ -118,6 +118,7 @@ public final class EventsFeature implements ModInitializer {
 	public void onInitialize() {
 		it.trapanimafia.events.vita.Vita.register(); // first: at midnight the register of the town is brought up to date before anybody else looks at it
 		DayEvents.register();
+		TraslocoMercato.register();
 		Fermo.register();
 		Crociera.register();
 		Cicerone.register();

@@ -2,6 +2,11 @@
 
 ## Test unitari (JUnit 6) — `.\gradlew.bat test`
 
+Le prove lunghe girano in una copia della cartella, mentre si lavora nell'altra: due Gradle non possono stare insieme nella stessa. Gli interruttori della fase 14 sono variabili d'ambiente: `TRAPANI_PORTE=tutte|provincia|intera` (a ogni porta a piedi), `TRAPANI_PORTE_DISEGNO=1` (disegna il terreno intorno alle porte che non si raggiungono), `TRAPANI_STATI=1` (riscrive l'elenco degli stati da pulire tra un mondo e l'altro), `TRAPANI_MERCATO=1` (cerca dove c'è posto per il mercato).
+
+- `CuneiTest`, `VisteTest`, `FedeltaTest`, `RifinituraTest`, `ScritturaTest`, `AccessibilitaTest`, `StagioniTest`, `MercatoSudTest`: i muri di sbieco, i punti delle fotografie, i numeri del confronto con il laser, le rifiniture che non toccano il lavoro di nessuno, la scrittura dei file, le porte, i mesi, il mercato nel posto nuovo.
+- `FacceModelTest`: ogni faccia libera dei blocchi ha una grandezza, sta nel suo disegno, e i pezzi che ci sono in ogni casa restano leggeri.
+
 | Classe | Cosa verifica |
 |---|---|
 | `UtmTest` | proiezione WGS84 → UTM 33N contro valori di riferimento calcolati con **PROJ 9.5.1** (pyproj) entro 1 mm; ritorno inverso entro 1 cm; origine della griglia; orientamento degli assi |
@@ -151,6 +156,10 @@
 | `GiardiniTest` | le piante viste nelle foto: ognuna su terreno libero, mai in una casa, in una strada o su un albero della mappa; le aiuole nel lastricato; le chiome girate nei quattro versi |
 | `LungomareTest` | il Lungomare Dante Alighieri: il muro vero, la strada larga tra 9 e 14 metri, marciapiede in piano con la strada, massi più bassi, una balaustra sola senza buchi |
 | `FaunaTest` | fenicotteri e gabbiani: quanti per stagione, ogni uccello in acqua e lontano dagli argini, chi riposa non si muove, il volo che comincia e finisce dove deve senza scatti, i gabbiani che non attraversano i tetti, texture, animazioni e versi |
+| `SportelliTest`, `MezziMeshTest` | le porte dei mezzi, i modelli a facce libere interi e con i loro fogli |
+| `DeposizioneTest` | le tre domande sul caso, il peso di ogni risposta, i giorni in cui il Tribunale lavora |
+| `StaccatiTest` | nessun pezzo di un arredo resta sospeso, salvo i tre dichiarati in `art/blockbench/staccati.json` |
+| `CurvaTest`, `ContattoTest` | nessuna clip supera le sue pose; la mano tocca quando il gesto dice |
 | `SceneTest` | i racconti (NC-18): trenta domande intere in tre lingue, tre risposte diverse, la giusta non sempre allo stesso posto, la fonte; nessuna su fede, vittime o processi; un posto all'aperto per chi racconta |
 | `VisitorsTest` | chi viene da fuori e i tragitti (NC-22, NC-23): crocieristi a spasso, a tavola e poi via; turisti che tornano il giorno dopo con la stessa faccia; pendolari mai la domenica; un tragitto senza salti |
 | `LineaTest` | la funivia: le cabine ad almeno 3,2 blocchi dal suolo e sopra i tetti per tutta la linea, i piloni dove li ha OSM e alti tra 9 e 34 blocchi, nessuna cabina che salta o gira di colpo, le porte all'altezza dei marciapiedi, chiusa con il maestrale, aperta il lunedì dalle 14, le cabine del mattino che escono dal magazzino una alla volta |

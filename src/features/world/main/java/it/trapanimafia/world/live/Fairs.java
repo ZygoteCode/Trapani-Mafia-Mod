@@ -16,8 +16,8 @@ import java.util.Map;
 
 /**
  * The fairs of Trapani (docs/studi/CULTURA_SICILIANA.md, section 6). The weekly market is on Thursday morning in Piazzale Ilio, as it
- * has been since 1993 (resolution 172 of the town council; in 2026 it is being moved for some time to Fontanelle Sud, to build a car
- * park for the buses): on the big car park beside the sports hall, two lanes with a row of stalls on each side. On the feast of the patron,
+ * has been since 1993 (resolution 172 of the town council), and from the second year of the world at Fontanelle Sud, for the car park is
+ * wanted by the buses: on the big car park beside the sports hall, two lanes with a row of stalls on each side. On the feast of the patron,
  * Sant'Alberto, and on that of the Madonna di Trapani the stands of calia e simenza are out until late: along the Corso near the
  * cathedral, and before the sanctuary of the Annunziata. From the last days of the cycle to the Epiphany the huts of the Christmas
  * market are in Piazza Vittorio Emanuele. No real business is named on any of them.
@@ -36,7 +36,15 @@ public final class Fairs {
 	/** Where the huts of Christmas are: two rows across the square, the tree between them. */
 	private static final int SQUARE_X = 341, SQUARE_Z = -95;
 
-	public static final Fair MARKET = new Fair("mercato", DailyEvents::market, 6.4, 13.4, Fairs::market, Fairs::stall);
+	/**
+	 * The day the market leaves Piazzale Ilio for Fontanelle Sud, where the bus rapid transit wants its car park: the notice of the Comune (June 2026) leaves the date to a decree of the mayor, so
+	 * here it is in the second year of the world, and from then on the stalls are there.
+	 */
+	public static final long MOVED = CityCalendar.CYCLE + 10;
+	/** The middle of the market at Fontanelle Sud: the open ground with the most room for it in the quarter, for the notice names no street. */
+	public static final int SOUTH_X = 2926, SOUTH_Z = 822;
+
+	public static final Fair MARKET = new Fair("mercato", day -> DailyEvents.market(day) && day < MOVED, 6.4, 13.4, (fair, data, index) -> market(fair, data, index, MARKET_X, MARKET_Z, LANES), Fairs::stall);
 	public static final Fair SANT_ALBERTO = new Fair("calia_corso", day -> CityCalendar.cycleDay(day) == CityCalendar.SANT_ALBERTO_DAY, 17, 23.8,
 			(fair, data, index) -> stands(fair, data, index, along(data, "Corso Vittorio Emanuele", 38, -640, -200), 10), s -> new Pieces().add("banchetto_calia", s.x(), s.y() + 1, s.z(), s.way()));
 	public static final Fair FESTA = new Fair("calia_annunziata", day -> CityCalendar.cycleDay(day) == CityCalendar.FESTA_DAY, 17, 23.8,
@@ -44,6 +52,9 @@ public final class Fairs {
 			s -> new Pieces().add("banchetto_calia", s.x(), s.y() + 1, s.z(), s.way()));
 	public static final Fair CHRISTMAS = new Fair("natale", DailyEvents::christmas, 10, 21.5, Fairs::huts, s -> new Pieces().add("casetta_natale", s.x(), s.y() + 1, s.z(), s.way()));
 
+	/** The weekly market after it has moved. */
+	public static final Fair MARKET_SOUTH = new Fair("mercato_sud", day -> DailyEvents.market(day) && day >= MOVED, 6.4, 13.4,
+			(fair, data, index) -> market(fair, data, index, SOUTH_X, SOUTH_Z, new int[] {SOUTH_X - 7, SOUTH_X + 6}), Fairs::stall);
 	/** What the boats bring back, sold on the quay of the trawlers before it gets to the shops: every morning on which they have been out. */
 	public static final Fair LANDING = new Fair("sbarco", Marineria::landing, 8.2, 11.4, Fairs::landing, s -> new Pieces().add("bancarella_pesce", s.x(), s.y() + 1, s.z(), s.way()));
 	/** On the days of the cruise ship, before the gangway: what one takes home from Trapani. */
@@ -130,13 +141,13 @@ public final class Fairs {
 
 	// ------------------------------------------------------------------ the weekly market
 
-	private static List<Stall> market(Fair fair, CityData data, CityIndex index) {
+	private static List<Stall> market(Fair fair, CityData data, CityIndex index, int cx, int cz, int[] lanes) {
 		List<Stall> out = new ArrayList<>();
 		// from the side of the street: the food first, then the rest; the western row of a lane looks east and the eastern one west
 		for (int along = -HALF; along <= HALF; along += 4) {
-			for (int lane = 0; lane < LANES.length; lane++) {
+			for (int lane = 0; lane < lanes.length; lane++) {
 				for (int row = 0; row < 2 && out.size() < MOST; row++) {
-					int way = row == 0 ? 1 : 3, x = LANES[lane] + (row == 0 ? -ROW : ROW), z = MARKET_Z + along + (row == 0 ? 0 : 1);
+					int way = row == 0 ? 1 : 3, x = lanes[lane] + (row == 0 ? -ROW : ROW), z = cz + along + (row == 0 ? 0 : 1);
 					int y = ground(data, index, x, z, way, 1, 2, OpenGround.Where.PEOPLE);
 					if (y != Integer.MIN_VALUE) {
 						int n = out.size(), pick = new Stall(fair, n, "", 0, 0, 0, 0, 0, false).own(5);
@@ -146,6 +157,34 @@ public final class Fairs {
 			}
 		}
 		return out;
+	}
+
+	/** The fair the weekly market is on a day: the old place or the new one. */
+	public static Fair market(long day) {
+		return day < MOVED ? MARKET : MARKET_SOUTH;
+	}
+
+	/** Whether the weekly market of a day stands on a piece of the map: a car park, a street. */
+	public static boolean marketOn(it.trapanimafia.world.city.Polygon2 shape, long day) {
+		int[] at = marketPlace(day);
+		for (int dz = -HALF; dz <= HALF; dz += 4) {
+			for (int dx = -9; dx <= 9; dx += 6) {
+				if (shape.containsBlock(at[0] + dx, at[1] + dz)) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	/** The middle of the weekly market on a day. */
+	public static int[] marketPlace(long day) {
+		return day < MOVED ? new int[] {MARKET_X, MARKET_Z} : new int[] {SOUTH_X, SOUTH_Z};
+	}
+
+	/** How many stalls would find room round a point, with two lanes going north and south: to choose the place (the tests). */
+	static int room(CityData data, CityIndex index, int cx, int cz) {
+		return market(MARKET, data, index, cx, cz, new int[] {cx - 7, cx + 6}).size();
 	}
 
 	/** The level of the ground of a stall two cells wide with some cells behind it and before it, or MIN_VALUE when it is not free. */

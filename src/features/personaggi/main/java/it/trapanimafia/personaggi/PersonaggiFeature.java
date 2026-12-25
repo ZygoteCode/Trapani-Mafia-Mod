@@ -67,6 +67,21 @@ public final class PersonaggiFeature implements ModInitializer {
 	public static final EntityType<UccelloEntity> FENICOTTERO = register("fenicottero",
 			EntityType.Builder.<UccelloEntity>of(UccelloEntity::new, MobCategory.MISC)
 					.noLootTable().noSave().sized(0.6f, 1.4f).clientTrackingRange(9).updateInterval(2));
+	/** The egret, the spoonbill, the avocet, the stilt (phase 15), on the same terms. */
+	private static final java.util.Map<it.trapanimafia.personaggi.fauna.Specie, EntityType<UccelloEntity>> TRAMPOLIERI = new java.util.EnumMap<>(it.trapanimafia.personaggi.fauna.Specie.class);
+
+	static {
+		for (it.trapanimafia.personaggi.fauna.Specie kind : it.trapanimafia.personaggi.fauna.Specie.values()) {
+			TRAMPOLIERI.put(kind, kind == it.trapanimafia.personaggi.fauna.Specie.FENICOTTERO ? FENICOTTERO : register(kind.id, EntityType.Builder.<UccelloEntity>of(UccelloEntity::new, MobCategory.MISC)
+					.noLootTable().noSave().sized(0.35f, 1.6f * kind.scala).clientTrackingRange(8).updateInterval(2)));
+		}
+	}
+
+	/** The wader of a species. */
+	public static EntityType<UccelloEntity> uccello(it.trapanimafia.personaggi.fauna.Specie kind) {
+		return TRAMPOLIERI.get(kind);
+	}
+
 	public static final EntityType<UccelloEntity> GABBIANO = register("gabbiano",
 			EntityType.Builder.<UccelloEntity>of(UccelloEntity::new, MobCategory.MISC)
 					.noLootTable().noSave().sized(0.45f, 0.4f).clientTrackingRange(8).updateInterval(2));

@@ -14,6 +14,7 @@ Trapani Mafia Mod è una mod **Fabric** per **Minecraft Java Edition 26.4** che 
 
 **Trapani che funziona, in breve (fase 19)**
 
+- **Le cose della città** (fasi 14 e 15): statue e portali con le forme vere, le stagioni sugli alberi, ogni porta raggiungibile a piedi in tutta la provincia, cinque specie di uccelli nelle saline, gli sportelli dei mezzi che si aprono, il presepe, la lenza, le tende di perline; e chi risolve un'indagine viene chiamato a testimoniare.
 - **Storie di quartiere**: Mimma e la sua tortiera, il furgone della roba senza scontrino, le serrande che scendono presto quando due organizzazioni litigano e la passeggiata che le rialza, le ditte che vincono e chiudono.
 - **La vita che passa**: compleanni, scuole, pensioni, nozze, nascite e lutti di 3.600 persone; le festicciole dei bambini in strada, i vicini che litigano per una scala e fanno pace al bar, l'agenda e i gruppi sul telefono.
 - **I servizi**: la raccolta differenziata con i mastelli la sera e il compattatore all'alba, il cumulo abusivo da segnalare ai vigili; la crisi idrica con l'acqua a turni, i serbatoi sui tetti e l'autobotte con la fila delle taniche; i lampioni che si guastano e il cestello degli elettricisti; la spazzatrice, la potatura d'inverno, il cimitero come servizio della città.

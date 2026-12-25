@@ -359,6 +359,13 @@ public final class InvestigationService {
 		discover(p, data(p).active().orElseThrow(), lead);
 	}
 
+	/** Who wants to know when an inquiry has come to the right name, by the hand of a player: the summons as a witness (phase 15). */
+	public static final List<java.util.function.BiConsumer<ServerPlayer, InvestigationCase>> RISOLTI = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+	private static void risolto(ServerPlayer p, InvestigationCase c) {
+		RISOLTI.forEach(who -> who.accept(p, c));
+	}
+
 	/** The officer arrests the culprit named in the warrant: case solved. */
 	static void arrestCulprit(ServerPlayer p, CittadinoEntity npc, Resident culprit) {
 		Optional<InvestigationCase> active = data(p).active();
@@ -374,6 +381,7 @@ public final class InvestigationService {
 		culprit.relation(p.getUUID()).changeAffinity(-30);
 		ResidentsFeature.markDirty();
 		npc.pinnedUntil = Long.MIN_VALUE;
+		risolto(p, c);
 		p.sendSystemMessage(Component.translatable("trapani_mafia.case.solved_police", culprit.fullName()).withStyle(ChatFormatting.GREEN));
 		PhoneService.notify(p, Component.literal(MARESCIALLO), "caserma", Component.translatable("trapani_mafia.sms.case.solved"));
 		it.trapanimafia.core.TrapaniEvents.CULPRIT_ARRESTED.invoker().onCulpritArrested(p, culprit.id(), culprit.faction == null ? "" : culprit.faction,
@@ -425,6 +433,7 @@ public final class InvestigationService {
 			FactionsFeature.setProfile(p, profile);
 			p.sendSystemMessage(Component.translatable("trapani_mafia.case.published", s.name()).withStyle(ChatFormatting.GREEN));
 			PhoneService.notify(p, Component.literal(GAZZETTA), "redazione", Component.translatable("trapani_mafia.sms.case.published", c.place()));
+			risolto(p, solved);
 		} else {
 			InvestigationCase failed = c.withStatus(InvestigationCase.FAILED);
 			save(p, data(p).closed(failed, false));

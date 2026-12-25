@@ -4,6 +4,7 @@
   "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/giornate/carro_polpo.bbmodel)",
   "textures": {
     "0": "trapani_mafia:block/arredi/giornate_carta",
+    "1": "trapani_mafia:block/arredi/giornate_legno",
     "particle": "trapani_mafia:block/arredi/giornate_carta"
   },
   "elements": [
@@ -293,6 +294,144 @@
             4,
             12,
             8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "perno_0",
+      "from": [
+        12.23,
+        6.8,
+        12.9
+      ],
+      "to": [
+        12.63,
+        8.01,
+        13.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.8,
+            1.8,
+            6.2,
+            2.2
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            5.8,
+            1.8,
+            6.2,
+            2.2
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            5.8,
+            1.8,
+            6.2,
+            2.2
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            5.8,
+            1.8,
+            6.2,
+            2.2
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            5.8,
+            1.8,
+            6.2,
+            2.2
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            5.8,
+            1.8,
+            6.2,
+            2.2
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "perno_1",
+      "from": [
+        7.8,
+        3.8,
+        6.8
+      ],
+      "to": [
+        8.2,
+        5.2,
+        7.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.8,
+            5.8,
+            6.2,
+            6.2
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            5.8,
+            5.8,
+            6.2,
+            6.2
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            5.8,
+            5.8,
+            6.2,
+            6.2
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            5.8,
+            5.8,
+            6.2,
+            6.2
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            5.8,
+            5.8,
+            6.2,
+            6.2
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            5.8,
+            5.8,
+            6.2,
+            6.2
           ],
           "texture": "#0"
         }

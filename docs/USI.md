@@ -33,6 +33,11 @@ Ogni pezzo riceve il suo uso con `Usi.on(uso, "nome", "famiglia_*")`; un uso che
 | Reti, paratoia delle saline | il pescatore racconta; la paratoia si alza e si cala | `Strada` |
 | Lavandini, distributore dell'acqua, wc, sacco, cyclette, panca | si beve o si riempie una bottiglia; ci si allena | `Casa` |
 | Fotocopiatrice, schedario, quadri, meridiana e altri ventidue | una riga | `Casa` |
+| Lavagna di scuola | quattro righe da scrivere col gesso, che leggono tutti; chi le lascia vuote l'ha cancellata | `Lavagna` |
+| Tenda di perline | si attraversa, e suona; un clic la lega da un lato | `TendaBlock` |
+| Canna da pesca a riposo | quello che ne dice il pescatore; ogni tanto uno strappo | `Lenze` |
+| Estintore a muro | se entro 14 blocchi brucia un cestino, lo spegne | `Prevenzione` |
+| Banco del testimone | nel giorno della citazione si depone; negli altri dice quando | `civic/Deposizione` |
 | Armadi, credenze, comò, dispensa, frigorifero, libreria, casse | contenitori da 27 posti, solo in casa propria | `Mobili` |
 | Letti | di notte si dorme, nella controra si fa la pennichella | `Mobili` |
 
@@ -57,6 +62,8 @@ Dodici euro in pasticceria, quattordici al bar. Con la guantiera in borsa, parla
 - **Briscola e scopa** (`usi/carte`, puro, provato da `CarteTest`): mazzo siciliano di quaranta carte disegnato da `tools/gen_carte.py`, un avversario che sbaglia secondo il carattere di chi lo muove.
 - **Biliardo** (`usi/biliardo/Biliardo`, puro, provato da `BiliardoTest`): tavolo di 2,84 × 1,42 m, sponde, attrito, urti, cinque birilli. Si tira sulla gialla; i birilli che abbatte lei, o la rossa, sono di chi tira, quelli abbattuti dalla propria palla vanno all'altro. Il server gioca il tiro, il client lo rifà dagli stessi numeri.
 - Si gioca per la gloria: nessuna posta. La classifica (`Classifica`, salvata con il mondo) sta sulla bacheca del circolo.
+
+**Il torneo** (fase 15): il sabato dalle 16 alle 20.12 le partite di briscola ai tavoli del circolo contano. Quarti, semifinale, finale: chi perde è fuori fino a sabato, chi ne vince tre di fila porta a casa la coppa e il suo nome resta sulla bacheca, con gli ultimi cinque. Non si gioca niente (`TorneoCircolo`).
 
 ## Il cùscusu
 

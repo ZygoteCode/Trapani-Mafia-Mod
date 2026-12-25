@@ -66,7 +66,7 @@ import java.util.List;
 public final class CityChunkBuilder {
 	private static final int M = 4;
 	/** How far beyond its sides a chunk looks at the data. */
-	static final int MARGIN = M;
+	public static final int MARGIN = M;
 	private static final int W = 16 + 2 * M;
 	private static final int GROUND = TrapaniGrid.GROUND_Y;
 	private static final int SEA = TrapaniGrid.SEA_SURFACE_Y;
@@ -222,8 +222,11 @@ public final class CityChunkBuilder {
 				flowerBeds();
 				villaPalms();
 				geraniums();
+				sbarre();
 				stepSlabs();
 				ramps();
+				cunei();
+		portali();
 				paint();
 			}
 		} finally {
@@ -357,8 +360,7 @@ public final class CityChunkBuilder {
 				lift[i] = 0;
 			}
 		}
-		villa = VillaMargherita.of(data);
-		villa = villa != null && villa.near(gx, gz, x1, z1) ? villa : null;
+		villa = VillaMargherita.near(data, gx, gz, x1, z1);
 		// a monument built by hand stands all at the level of the street in front of its main door, courtyards included
 		monuments = Monument.near(data, gx, gz, x1, z1);
 		for (Monument m : monuments) {
@@ -723,6 +725,9 @@ public final class CityChunkBuilder {
 
 	private void set(int x, int y, int z, BlockState state) {
 		setRaw(x, y + liftOf(x, z), z, state);
+		if (state.hasBlockEntity()) {
+			blockEntity(x, y, z, state); // who has words of its own gets them after
+		}
 	}
 
 	/** Writes at the real height, without the lift of the column. */
@@ -952,7 +957,7 @@ public final class CityChunkBuilder {
 			}
 		} else if (barrier[i] >= 0 && data.barriers().get(barrier[i]).osmRef() == EriceWalls.GATE) {
 			// drawn with the gate (gen/monument/PortaErice)
-		} else if (barrier[i] >= 0 && !gate(x, z, data.barriers().get(barrier[i])) && !crossed(i, data.barriers().get(barrier[i]))) {
+		} else if (barrier[i] >= 0 && !cancello(x, z, i, data.barriers().get(barrier[i])) && !gate(x, z, data.barriers().get(barrier[i])) && !crossed(i, data.barriers().get(barrier[i]))) {
 			barrierColumn(x, z, data.barriers().get(barrier[i]), GROUND + 1);
 		}
 		if (villa != null && villa.gate(x, z) == 2) {
@@ -1521,6 +1526,82 @@ public final class CityChunkBuilder {
 	 */
 	private boolean crossed(int i, Barrier br) {
 		return br.kind() != BarrierKind.CITY_WALL && (road[i] >= 0 && roadDist[i] <= 1.6f || villa != null && villa.gate(gx + i % W, gz + i / W) != 0);
+	}
+
+	/**
+	 * A column of a wall or of a fence by a gate of the map ({@link Cancelli}): open for three blocks, with a leaf against each side, and a pillar where the wall begins again.
+	 *
+	 * @return whether the column has been drawn, or left open
+	 */
+	private boolean cancello(int x, int z, int i, Barrier br) {
+		if (br.kind() == BarrierKind.CITY_WALL || br.kind() == BarrierKind.DRY_WALL || br.kind() == BarrierKind.STREAM || villa != null && villa.ground(x, z) != VillaMargherita.Ground.OUTSIDE) {
+			return false; // the gates of the Villa have a drawing of their own
+		}
+		Cancelli.Punto p = Cancelli.cancello(x, z);
+		if (p == null) {
+			return false;
+		}
+		// which way the wall runs here, on the grid
+		int dx = i % W, dz = i / W;
+		boolean alongX = dx > 0 && barrier[i - 1] >= 0 || dx < W - 1 && barrier[i + 1] >= 0, alongZ = dz > 0 && barrier[i - W] >= 0 || dz < W - 1 && barrier[i + W] >= 0;
+		boolean ways = alongX == alongZ ? Math.abs(p.x() - x - 0.5) >= Math.abs(p.z() - z - 0.5) : alongX;
+		double along = ways ? x + 0.5 - p.x() : z + 0.5 - p.z();
+		if (Math.abs(along) <= Cancelli.VARCO) {
+			if (Math.abs(along) > 0.5) {
+				Direction hangs = ways ? along < 0 ? Direction.NORTH : Direction.SOUTH : along < 0 ? Direction.EAST : Direction.WEST;
+				for (int part = 0; part < 2; part++) {
+					BlockState leaf = pezzo("anta_cancello", hangs, part);
+					if (leaf != null && get(x, GROUND + 1 + part, z).isAir()) {
+						set(x, GROUND + 1 + part, z, leaf);
+					}
+				}
+			}
+			return true;
+		}
+		for (int part = 0; part < 3; part++) {
+			BlockState pillar = pezzo("pilastro_cancello", Direction.NORTH, part);
+			if (pillar == null) {
+				return false;
+			}
+			set(x, GROUND + 1 + part, z, pillar);
+		}
+		return true;
+	}
+
+	/** A part of a piece of the furniture that is taller than a block. */
+	private static BlockState pezzo(String name, Direction facing, int part) {
+		BlockState whole = furniture(name, facing);
+		if (whole != null && whole.getBlock().getStateDefinition().getProperty("part") instanceof net.minecraft.world.level.block.state.properties.IntegerProperty parts && parts.getPossibleValues().contains(part)) {
+			return whole.setValue(parts, part);
+		}
+		return null;
+	}
+
+	/** The bars of the car parks (barrier=lift_gate), up, on the side of the way they close. */
+	private void sbarre() {
+		for (Cancelli.Punto p : Cancelli.sbarre(gx + 1, gz + 1, gx + W - 2, gz + W - 2)) {
+			int bx = 0, bz = 0;
+			double least = 9;
+			for (int dz = 0; dz < W; dz++) {
+				for (int dx = 0; dx < W; dx++) {
+					int i = dz * W + dx;
+					double d = Math.hypot(gx + dx + 0.5 - p.x(), gz + dz + 0.5 - p.z());
+					if (d < least && d < 3.6 && openGround(i) && (road[i] < 0 || roadDist[i] > data.roads().get(road[i]).widthDm() / 20.0) && barrier[i] < 0) {
+						least = d;
+						bx = gx + dx;
+						bz = gz + dz;
+					}
+				}
+			}
+			if (least < 9 && inChunk(bx, bz) && get(bx, GROUND + 1, bz).isAir()) {
+				for (int part = 0; part < 3; part++) {
+					BlockState bar = pezzo("sbarra_alzata", Direction.NORTH, part);
+					if (bar != null) {
+						set(bx, GROUND + 1 + part, bz, bar);
+					}
+				}
+			}
+		}
 	}
 
 	/** The point of a polyline nearest to (px, pz), in decimetres. */
@@ -2280,12 +2361,25 @@ public final class CityChunkBuilder {
 	private void passage(Facade f, Palette p, int x, int z, int i, Interior in) {
 		if (archway(i)) {
 			Road rd = data.roads().get(archRoad[i]);
-			set(x, GROUND, z, surface(x, z, i, rd, area[i] >= 0 ? data.areas().get(area[i]).kind() : null));
-			for (int y = GROUND + 1; y <= GROUND + Math.max(2, Math.min(3, f.floors()[1] - 1)); y++) {
-				set(x, y, z, AIR);
+			BlockState paving = surface(x, z, i, rd, area[i] >= 0 ? data.areas().get(area[i]).kind() : null);
+			// the way goes on as the street does, up or down, and not at the level of the house over it
+			int over = f.floors()[1], step = Math.clamp(passo(i), -3, Math.max(0, over - 3)), top = step <= 0 ? Math.max(2, Math.min(3, over - 1)) : Math.max(step + 2, Math.min(step + 3, over - 1));
+			for (int y = Math.min(0, step); y <= step; y++) {
+				set(x, GROUND + y, z, paving);
 			}
-			if (f.floors()[1] > 3 && Math.floorMod(x * 3 + z * 5, 7) == 0) {
-				set(x, GROUND + 3, z, HANGING_LANTERN);
+			set(x, GROUND + step, z, paving);
+			for (int y = step + 1; y <= top; y++) {
+				set(x, GROUND + y, z, AIR);
+			}
+			gradino(rd, x, z, i, step, paving);
+			int spring = Math.max(3, step + 3);
+			if (over > spring) {
+				BlockState springing = volta(i);
+				if (springing != null) {
+					set(x, GROUND + spring, z, springing);
+				} else if (Math.floorMod(x * 3 + z * 5, 7) == 0) {
+					set(x, GROUND + spring, z, HANGING_LANTERN);
+				}
 			}
 			return;
 		}
@@ -2300,6 +2394,181 @@ public final class CityChunkBuilder {
 					set(x, y, z, p.wall());
 				}
 				return;
+			}
+		}
+	}
+
+	/** How much higher or lower than the ground floor of its building the way in a column goes: the level of the street it belongs to, as {@link StreetLevels} has it outside. */
+	private int passo(int i) {
+		int r = archRoad[i], x = gx + i % W, z = gz + i / W;
+		StreetLevels.Pick pick = new StreetLevels.Pick();
+		for (int s = 1; s < data.roads().get(r).line().size(); s++) {
+			StreetLevels.consider(data, r, s, x, z, true, pick);
+		}
+		return pick.road() < 0 && pick.pavementOf() < 0 ? 0 : StreetLevels.level(data, pick, x, z, true) - GROUND - lift[i];
+	}
+
+	/** Where the way under a house climbs a block, half a step before it: a stair where the map has stairs. */
+	private void gradino(Road rd, int x, int z, int i, int step, BlockState paving) {
+		int here = lift[i] + step;
+		for (Direction d : SIDES) {
+			int j = i + d.getStepX() + d.getStepZ() * W;
+			if (j < 0 || j >= W * W || Math.abs(j % W - i % W) > 1) {
+				continue;
+			}
+			boolean up = building[j] < 0 ? land[j] && lift[j] == here + 1 : archway(j) && lift[j] + passo(j) == here + 1;
+			if (!up) {
+				continue;
+			}
+			BlockState half = rd.kind() == RoadKind.STEPS ? (paving.getBlock() == it.trapanimafia.world.Materiali.CIOTTOLI ? Blocks.COBBLESTONE_STAIRS : Blocks.POLISHED_ANDESITE_STAIRS).defaultBlockState()
+					.setValue(StairBlock.FACING, d) : stepSlabMap().get(paving.getBlock());
+			if (half != null) {
+				set(x, GROUND + step + 1, z, half);
+			}
+			return;
+		}
+	}
+
+	/** The palaces whose portal is known, and by which of their doors it stands ([TF-8]): the building, its lot, the piece. */
+	private record Portale(long osm, int lot, String piece) {
+	}
+
+	private static final List<Portale> PORTALI = List.of(new Portale(-19971657L, 0, "portale_fontana"), new Portale(-20289569L, 2, "portale_staiti"), new Portale(-20289569L, 3, "portale_staiti"),
+			new Portale(-19931067L, 0, "portale_catalano"));
+
+	/** The portals of the known palaces on their walls, at the angle the walls have; the block that keeps one hangs over the door. */
+	private void portali() {
+		if (!data.city()) {
+			return;
+		}
+		for (int b : index.buildings(x0 - 4, z0 - 4, x0 + 19, z0 + 19)) {
+			long osm = data.buildings().get(b).osmRef();
+			for (Portale p : PORTALI) {
+				House h = p.osm == osm ? house(b) : null;
+				Fronts.Front front = h == null ? null : h.fronts.all.stream().filter(f -> f.lot == p.lot && f.door >= 0).findFirst().orElse(null);
+				if (front == null) {
+					continue;
+				}
+				// the middle of the great door: between its column and the next one, where the leaves are two
+				Fronts.Side side = front.side;
+				int next = front.door + (side == Fronts.Side.NORTH || side == Fronts.Side.EAST ? 1 : -1);
+				double at = front.level(front.door, next) ? Math.max(front.door, next) : front.door + 0.5;
+				double[] plane = front.piano(at, 2.6);
+				double x = side.alongX() ? front.from + at : plane[0], z = side.alongX() ? plane[0] : front.from + at, out = side.dx + side.dz;
+				double nx = side.alongX() ? -plane[1] * out : out, nz = side.alongX() ? out : -plane[1] * out, len = Math.hypot(nx, nz);
+				int bx = (int) Math.floor(x + nx / len * 0.45), bz = (int) Math.floor(z + nz / len * 0.45);
+				BlockState piece = inChunk(bx, bz) ? furniture(p.piece, Direction.byName(side.id)) : null;
+				if (piece == null) {
+					continue;
+				}
+				int level = it.trapanimafia.world.CityTerrain.lotY(data, index, b, p.lot), y = level + 5;
+				while (y < level + 8 && !getRaw(bx, y, bz).isAir() && !getRaw(bx, y, bz).is(it.trapanimafia.world.Materiali.CUNEO)) {
+					y++;
+				}
+				setRaw(bx, y, bz, piece);
+				CompoundTag tag = new CompoundTag();
+				tag.putString("id", "trapani_mafia:statua");
+				tag.putInt("x", bx);
+				tag.putInt("y", y);
+				tag.putInt("z", bz);
+				tag.putFloat("gradi", (float) Math.toDegrees(Math.atan2(-nx, -nz)));
+				tag.putFloat("dx", (float) (x - bx));
+				tag.putFloat("dy", level + 1 - y);
+				tag.putFloat("dz", (float) (z - bz));
+				chunk.setBlockEntityNbt(tag);
+			}
+		}
+	}
+
+	/** The springing of the vault over a column of an archway that has the wall on one side, or on two that meet; null under the middle of the vault, and where the way is one block wide. */
+	private BlockState volta(int i) {
+		int dx = i % W, dz = i / W, sides = 0;
+		Direction first = null, second = null;
+		for (Direction d : SIDES) {
+			int nx = dx + d.getStepX(), nz = dz + d.getStepZ();
+			if (nx < 0 || nz < 0 || nx >= W || nz >= W || building[nz * W + nx] < 0 || archway(nz * W + nx)) {
+				continue;
+			}
+			sides++;
+			second = first;
+			first = d;
+		}
+		if (sides == 0 || sides > 2 || sides == 2 && first == second.getOpposite()) {
+			return null;
+		}
+		BlockState s = (erice(i) ? it.trapanimafia.world.Materiali.VOLTA_ERICE : it.trapanimafia.world.Materiali.VOLTA_TUFO).defaultBlockState().setValue(StairBlock.HALF, net.minecraft.world.level.block.state.properties.Half.TOP)
+				.setValue(StairBlock.FACING, first);
+		if (sides == 2) { // where two walls meet: the groin, on the left of the first or on its right
+			s = s.setValue(StairBlock.SHAPE, second == first.getCounterClockWise() ? net.minecraft.world.level.block.state.properties.StairsShape.INNER_LEFT : net.minecraft.world.level.block.state.properties.StairsShape.INNER_RIGHT);
+		}
+		return s;
+	}
+
+	/**
+	 * The fronts that run askew climb the grid in steps: in the notch of each step a wedge of the wall's own stuff ({@link it.trapanimafia.world.CuneoBlock}) brings the wall up to the line of the house, so
+	 * that the front is one plane (TF-6). Not where something opens, hangs or stands before the wall: there it stays a niche. The very last thing, when all the rest is in its place.
+	 */
+	private void cunei() {
+		for (int dz = 1; dz < W - 1; dz++) {
+			for (int dx = 1; dx < W - 1; dx++) {
+				int i = dz * W + dx;
+				if (building[i] < 0 || !land[i] || plan[i] != null) {
+					continue;
+				}
+				House dressed = house(building[i]);
+				if (dressed == null) {
+					continue;
+				}
+				int x = gx + dx, z = gz + dz, top = 0;
+				Facade plain = null;
+				for (Fronts.Side side : SIDES_OF_FRONTS) {
+					Fronts.Front front = dressed.fronts.at(x, z, side);
+					int ox = x + side.dx, oz = z + side.dz;
+					if (front == null || !inChunk(ox, oz) || building[(oz - gz) * W + ox - gx] >= 0) {
+						continue;
+					}
+					Fronts.Front.Cuneo k = front.cuneo(front.column(x, z));
+					if (k == null) {
+						continue;
+					}
+					liftOverride = lift[i];
+					top = top == 0 ? dressed.top(x, z) : top;
+					// where one walks there must be room to go by, for the people too: in a lane less than four blocks wide only over their heads
+					boolean narrow = false;
+					for (int far = 1; far <= 3 && !narrow; far++) {
+						int fx = dx + side.dx * (1 + far), fz = dz + side.dz * (1 + far);
+						narrow = fx >= 0 && fz >= 0 && fx < W && fz < W && building[fz * W + fx] >= 0;
+					}
+					boolean filled = !narrow && !archway(i);
+					for (int y = filled ? 1 : 4; y <= top; y++) {
+						if (!get(ox, GROUND + y, oz).isAir()) {
+							filled = filled && y > 1; // a step before a door keeps its headroom
+							continue;
+						}
+						if (!filled && y < 4) {
+							continue; // over a door, or over a step
+						}
+						// what the wall is made of there: as it has been laid, or as the chunk beside will lay it
+						String piece = inChunk(x, z) ? null : dressed.wall(x, z, y);
+						BlockState wall;
+						if (inChunk(x, z)) {
+							wall = get(x, GROUND + y, z);
+						} else if (piece != null) {
+							wall = state(piece);
+						} else {
+							plain = plain == null ? facade(x, z, i) : plain;
+							wall = y == 1 ? plain.palette().base() : y > plain.floors()[plain.levels() - 1] && y < plain.height() && unfinished(plain.building(), plain.lotIndex()) ? null : plain.palette().wall();
+						}
+						var stuff = wall == null || !wall.canOcclude() ? null : it.trapanimafia.world.RivestimentoBlock.Muro.of(wall.getBlock());
+						filled = stuff != null;
+						if (stuff != null) {
+							set(ox, GROUND + y, oz, it.trapanimafia.world.Materiali.CUNEO.defaultBlockState().setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, Direction.byName(side.id))
+									.setValue(it.trapanimafia.world.CuneoBlock.MURO, stuff).setValue(it.trapanimafia.world.CuneoBlock.FORMA, it.trapanimafia.world.CuneoBlock.forma(k.lungo(), k.quale()))
+									.setValue(it.trapanimafia.world.CuneoBlock.SPECCHIO, k.specchio()));
+						}
+					}
+					liftOverride = NO_LIFT;
+				}
 			}
 		}
 	}
@@ -3077,7 +3346,7 @@ public final class CityChunkBuilder {
 					continue;
 				}
 				int level = GROUND + lift[i];
-				if (slope(x0 + lx, z0 + lz, i, level)) {
+				if (slope(x0 + lx, z0 + lz, i, level) || rampa(x0 + lx, z0 + lz, i, level)) {
 					continue;
 				}
 				Direction up = openGround(i - W) && lift[i - W] == lift[i] + 1 ? Direction.NORTH
@@ -3142,6 +3411,37 @@ public final class CityChunkBuilder {
 		return true;
 	}
 
+	/**
+	 * A pavement, or a square, that climbs a block does it as the carriageway beside it does (TF-11): in three pieces, a quarter of a block each time, where there is room for them.
+	 *
+	 * @return whether it has been done, here or by the piece before
+	 */
+	private boolean rampa(int x, int z, int i, int level) {
+		BlockState paving = getRaw(x, level, z);
+		if (!(paving.getBlock() instanceof it.trapanimafia.world.StradaBlock) || road[i] >= 0 && data.roads().get(road[i]).kind() == RoadKind.STEPS || !getRaw(x, level + 1, z).isAir()) {
+			return false;
+		}
+		for (int far = 1; far <= 3; far++) {
+			for (Direction d : SIDES) {
+				int step = d.getStepX() + d.getStepZ() * W;
+				boolean same = openGround(i + far * step) && lift[i + far * step] == lift[i] + 1;
+				for (int k = 1; k < far && same; k++) {
+					same = openGround(i + k * step) && lift[i + k * step] == lift[i];
+				}
+				// a whole slope or none: the foot of it on ground as low as this
+				for (int k = 1; k <= 3 - far && same; k++) {
+					same = openGround(i - k * step) && lift[i - k * step] == lift[i];
+				}
+				if (same) {
+					setRaw(x, level + 1, z, it.trapanimafia.world.StradaBlock.at(paving, 3 - far));
+					GenerationStats.stepSlabs.incrementAndGet();
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
 	/** Unbuilt land that follows the streets (not the rocks below the ramparts, which keep the sea level). */
 	private boolean openGround(int i) {
 		return building[i] < 0 && land[i] && !fore[i];
@@ -3174,6 +3474,9 @@ public final class CityChunkBuilder {
 				} else if (villa != null && ak == AreaKind.PARK) {
 					villaBed(x, z, i, h);
 				} else if (ak != null && use[i] == 0) {
+					if (villa != null && ak == AreaKind.GARDEN) {
+						villaBed(x, z, i, h); // the Villa Pepoli: the hedges and the flowers here, the trees below, for the map has none
+					}
 					boolean up = erice(i) && (ak == AreaKind.PARK || ak == AreaKind.GARDEN);
 					if (up) {
 						balioBed(x, z, i, h);
@@ -3938,6 +4241,10 @@ public final class CityChunkBuilder {
 	/** A bed of the Villa: its trees are the ones OSM has; here grass, flowers and a few low bushes. */
 	private void villaBed(int x, int z, int i, int h) {
 		if (!inChunk(x, z) || villa.ground(x, z) != VillaMargherita.Ground.BED || !get(x, GROUND + 1, z).isAir() || !get(x, GROUND, z).is(Blocks.GRASS_BLOCK)) {
+			return;
+		}
+		if (villa.rim(x, z)) {
+			set(x, GROUND + 1, z, it.trapanimafia.world.Verde.SIEPE.defaultBlockState());
 			return;
 		}
 		// the flowers in patches of one kind, as gardeners plant them

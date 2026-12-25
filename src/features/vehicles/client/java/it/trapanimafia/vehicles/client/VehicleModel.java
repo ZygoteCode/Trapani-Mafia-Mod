@@ -19,6 +19,7 @@ public final class VehicleModel extends EntityModel<VehicleRenderState> {
 	private final ModelPart[] goods = new ModelPart[GOODS.length];
 	private final Ruote wheels;
 	private final Attrezzi tools;
+	private final Sportelli.Ossa doors;
 	private final Passata pass;
 	private final Passata.Ossa bones;
 
@@ -44,6 +45,7 @@ public final class VehicleModel extends EntityModel<VehicleRenderState> {
 		}
 		wheels = new Ruote(root);
 		tools = new Attrezzi(parts);
+		doors = new Sportelli.Ossa(parts);
 		bones = new Passata.Ossa(root);
 	}
 
@@ -82,6 +84,7 @@ public final class VehicleModel extends EntityModel<VehicleRenderState> {
 		show(left, state.siren && it.trapanimafia.core.Effetti.lampo(state.beat, true, few));
 		wheels.gira(state.road, state.steer);
 		tools.muove(state.opera);
+		doors.muovi(state, !state.occupantView);
 		if (fork != null && glass == null) {
 			body.zRot = -state.lean; // on two wheels
 		}

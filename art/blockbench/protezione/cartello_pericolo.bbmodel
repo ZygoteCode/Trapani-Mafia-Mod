@@ -762,6 +762,90 @@
 			"render_order": "default",
 			"allow_mirror_modeling": true,
 			"autouv": 0
+		},
+		{
+			"name": "perno_0",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"light_emission": 0,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				7.8,
+				15.1,
+				7.42
+			],
+			"to": [
+				8.2,
+				15.5,
+				8.2
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				8,
+				15.3,
+				7.81
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1.675,
+						12.925,
+						2.075,
+						13.325
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						1.675,
+						12.925,
+						2.075,
+						13.325
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						1.675,
+						12.925,
+						2.075,
+						13.325
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						1.675,
+						12.925,
+						2.075,
+						13.325
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						1.675,
+						12.925,
+						2.075,
+						13.325
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						1.675,
+						12.925,
+						2.075,
+						13.325
+					],
+					"texture": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "fb9a5b05-047d-4a4b-a32e-2738dbecd97a"
 		}
 	],
 	"groups": [],
@@ -774,14 +858,15 @@
 		"13fc2975-eb7c-48db-acd2-4e3eb4bc3d02",
 		"a4162f2d-1d51-4ab5-9831-38ee78e3586e",
 		"f27bc7d1-b799-4159-bb95-9656581bffa0",
-		"9bbf9abb-25cc-4493-90d4-4b2940baa4d7"
+		"9bbf9abb-25cc-4493-90d4-4b2940baa4d7",
+		"fb9a5b05-047d-4a4b-a32e-2738dbecd97a"
 	],
 	"textures": [
 		{
 			"uuid": "ab5fbba8-f573-487c-84a2-059c81e9a042",
 			"name": "cartello_pericolo_frana.png",
 			"source": "data:image/png;base64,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",
-			"path": "C:/Users/nmjuk/Desktop/Game Developing/trapani-mafia-mod/art/blockbench/bozze/assets/trapani_mafia/textures/block/arredi/cartello_pericolo_frana.png",
+			"path": "",
 			"width": 64,
 			"height": 64,
 			"uv_width": 16,

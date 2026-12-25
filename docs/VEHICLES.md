@@ -276,3 +276,9 @@ Più dodici tra barche, treno e aerei: `crociera`, `traghetto`, `aliscafo`, `pes
 - `MezziMeshTest` (facce rivolte bene, coordinate dentro il foglio, meno di 2.400 facce, ruote a terra, ossa e ruote con gli stessi nomi, vetri da soli), `MezziAnimatiTest` (le clip dei camion trovano le ossa nello stesso punto; le braccia), `RullataTest`.
 - Le anteprime (`tools/figure_bb.py`) mostrano da sole i modelli nuovi al posto dei vecchi, con le stesse clip; `preview_figure.picture(water=True)` disegna il mare.
 - Da 181 facce (caccia) a 2.222 (crociera). Il tempo per fotogramma non è stato misurato e niente è stato visto nel gioco: da guardare per primi la piega in curva, le mani sul volante, i vetri di notte e il cambio di modello a 48 blocchi.
+
+## Gli sportelli (fase 15, 25 dicembre 2026)
+
+- `tools/sportelli.py` taglia le porte dalla carrozzeria finita, lungo le righe che sono già disegnate: lamiera, vetro, fodera, maniglia e specchio passano nell'osso `sportello_sx` o `sportello_dx` (il vetro in `vetri_sportello_…`, perché si disegna dopo), con lo spessore della lamiera dove si è tagliato. Le ante degli autobus sono `anta_a_N` e `anta_b_N`, e si piegano verso l'interno.
+- `Sportelli` (client) guarda da un tick all'altro chi è a bordo: chi sale o scende apre la porta del suo posto (pari a sinistra, dispari a destra; sugli autobus sempre a destra), che resta aperta circa mezzo secondo, quasi due sull'autobus. Non viaggia nessun pacchetto. Oltre 48 blocchi si vede il modello a scatole, che porte non ne ha.
+- `SportelliTest`: si aprono una volta, dal lato giusto, e le hanno tutti i mezzi che devono averle.
