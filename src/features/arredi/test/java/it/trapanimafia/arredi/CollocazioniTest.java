@@ -114,6 +114,12 @@ class CollocazioniTest {
 				int[] r = Officine.tra(o, 0, 0, Officine.FRONTE - 1, Officine.FONDO - 1);
 				prova("officina " + c.id(), r[0], r[1], r[2], r[3], true);
 			}
+			for (var shed : it.trapanimafia.provincia.pompieri.Capannoni.tutti()) {
+				if (shed.comune().equals(c.id())) {
+					int[] r = shed.tra(0, 0, it.trapanimafia.provincia.pompieri.Capannone.FRONTE - 1, it.trapanimafia.provincia.pompieri.Capannone.FONDO - 1);
+					prova("falegnameria " + c.id(), r[0], r[1], r[2], r[3], true);
+				}
+			}
 			for (Opificio w : Opificio.tutti()) {
 				if (w.comune().equals(c.id())) {
 					prova(w.cosa() + " " + c.id(), w.x(), w.z(), w.x() + w.largo() - 1, w.z() + w.lungo() - 1, true);

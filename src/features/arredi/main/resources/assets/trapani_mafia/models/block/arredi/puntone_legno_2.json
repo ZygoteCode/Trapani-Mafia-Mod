@@ -1,0 +1,159 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/soccorsi/puntone_legno.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "1": "trapani_mafia:block/arredi/soccorso_vvf",
+    "particle": "trapani_mafia:block/arredi/soccorsi"
+  },
+  "elements": [
+    {
+      "name": "trave_2",
+      "from": [
+        6.4,
+        -4.0,
+        8.467
+      ],
+      "to": [
+        9.6,
+        12.8,
+        11.667
+      ],
+      "rotation": {
+        "angle": 31.76,
+        "axis": "x",
+        "origin": [
+          8.0,
+          4.4,
+          10.067
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "piastra",
+      "from": [
+        5.6,
+        -6.0,
+        14.0
+      ],
+      "to": [
+        10.4,
+        14.4,
+        15.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/soccorsi/puntone_legno.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "1": "trapani_mafia:block/arredi/soccorso_vvf",
+    "particle": "trapani_mafia:block/arredi/soccorsi"
+  },
+  "elements": [
+    {
+      "name": "trave_1",
+      "from": [
+        6.4,
+        -2.0,
+        -0.2
+      ],
+      "to": [
+        9.6,
+        14.8,
+        3.0
+      ],
+      "rotation": {
+        "angle": 31.76,
+        "axis": "x",
+        "origin": [
+          8.0,
+          6.4,
+          1.4
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

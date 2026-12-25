@@ -96,6 +96,7 @@ class OfficineTest {
 		}
 		List<String> out = Comuni.all().parallelStream().filter(c -> !c.id().equals("trapani")).map(c -> {
 			int[] m = Piazze.centro(c.id());
+			it.trapanimafia.arredi.Town town = new it.trapanimafia.arredi.Town(Map.of());
 			CityRepository.Loaded data = CityRepository.over(m[0] - 1_300, m[1] - 1_300, m[0] + 1_300, m[1] + 1_300);
 			long has = diMappa(c, data);
 			Officina best = null;
@@ -105,7 +106,7 @@ class OfficineTest {
 					int x = m[0] + (int) (Math.cos(t) * (reach + a % 20)), z = m[1] + (int) (Math.sin(t) * (reach + a % 20));
 					for (int way = 0; way < 4 && best == null; way++) {
 						Officina o = new Officina(c.id(), x, z, way);
-						if (Objects.equals(Comuni.at(x, z), c) && libera(data, o)) {
+						if (Objects.equals(Comuni.at(x, z), c) && libera(data, o) && town.ciSta(data, Officine.blocchi(o))) {
 							best = o;
 						}
 					}

@@ -527,15 +527,15 @@ public final class SetUps {
 			if (rooms && blocks.get(at).isAir() && !(there.getBlock() instanceof net.minecraft.world.level.block.RotatedPillarBlock)) {
 				continue; // an empty cell takes what it finds, but no trunk may stand in a room
 			}
-			if (!there.canBeReplaced() && !StradaBlock.slope(there) && !(rooms ? libera(there) : there.getBlock() instanceof it.trapanimafia.world.ColturaBlock crop && crop.bassa()) || !there.getFluidState().isEmpty() && !sommerso(there, blocks.get(at))) {
+			if (!there.canBeReplaced() && !(there.getBlock() instanceof net.minecraft.world.level.block.FlowerBlock) && !StradaBlock.slope(there) && !(rooms ? libera(there) : there.getBlock() instanceof it.trapanimafia.world.ColturaBlock crop && crop.bassa()) || !there.getFluidState().isEmpty() && !sommerso(there, blocks.get(at))) {
 				return false;
 			}
 			if (at.getY() == low) {
 				BlockPos under = at.below();
-				if (world.getBlockState(under).isFaceSturdy(world, under, Direction.UP)) {
+				if (world.getBlockState(under).isFaceSturdy(world, under, Direction.UP) || world.getBlockState(under).is(net.minecraft.world.level.block.Blocks.DIRT_PATH)) {
 					stands++;
-				} else if (blocks.size() == 1 && hangs(world, at, blocks.get(at))) {
-					stands++; // a branch out of a trunk, a sign on a wall
+				} else if ((blocks.size() == 1 || blocks.get(at).getCollisionShape(world, at).isEmpty()) && hangs(world, at, blocks.get(at))) {
+					stands++; // a branch out of a trunk, a sign on a wall, a rope down it
 				} else if (world.getBlockState(under).getFluidState().isEmpty() && world.getBlockState(under.below()).getFluidState().isEmpty()) {
 					return false;
 				} else {
@@ -548,7 +548,7 @@ public final class SetUps {
 
 	/** Whether a house may take the place of what is there: air, grass, a crop however high, the branches that hang over it. */
 	private static boolean libera(BlockState there) {
-		return there.canBeReplaced() || there.getBlock() instanceof it.trapanimafia.world.ColturaBlock || there.getBlock() instanceof net.minecraft.world.level.block.LeavesBlock;
+		return there.canBeReplaced() || there.getBlock() instanceof net.minecraft.world.level.block.FlowerBlock || there.getBlock() instanceof it.trapanimafia.world.ColturaBlock || there.getBlock() instanceof net.minecraft.world.level.block.LeavesBlock;
 	}
 
 	/** Whether a piece may stand in the water that is there: those made for the bottom of the sea, that keep it round them. */

@@ -1,0 +1,125 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/soccorsi/porta_antipanico.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/soccorsi",
+    "2": "trapani_mafia:block/arredi/pompieri",
+    "particle": "trapani_mafia:block/arredi/soccorsi"
+  },
+  "elements": [
+    {
+      "name": "architrave",
+      "from": [
+        -16.0,
+        13.0,
+        14.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#2"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#2"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#2"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#2"
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#2"
+        },
+        "down": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#2"
+        }
+      }
+    },
+    {
+      "name": "vetro_b",
+      "from": [
+        3.5,
+        1.0,
+        14.8
+      ],
+      "to": [
+        10.6,
+        10.0,
+        15.9
+      ],
+      "rotation": {
+        "x": 0,
+        "y": -98,
+        "z": 0,
+        "origin": [
+          14.0,
+          -16.0,
+          15.4
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            14,
+            14,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            14,
+            14,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

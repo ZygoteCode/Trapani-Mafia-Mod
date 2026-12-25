@@ -42,6 +42,9 @@ public final class Programme {
 
 	private static final List<Asking> ASKING = new java.util.concurrent.CopyOnWriteArrayList<>();
 
+	/** The door {x, z} somebody comes out of for some days instead of their own, when their house is shut (phase 26 [VF-27]); null for their own. */
+	public static volatile java.util.function.Function<Resident, int[]> altrove = r -> null;
+
 	/** A feature that gives some citizens something to do: asked after the fairs and the events of the day. */
 	public static void register(Asking feature) {
 		ASKING.add(feature);

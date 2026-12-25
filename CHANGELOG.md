@@ -199,6 +199,14 @@
 - **Corretto**: corriere, fuoristrada dei contadini, bici e monopattini avevano i colori fuori posto in quasi tutte le livree.
 
 ### I Vigili del fuoco (fase 26)
+- **Giù con la corda**: in cima alla torre ti metti l'imbraco, rispondi a tre domande e scendi. A metà c'è qualcuno da portare giù con te. Se lasci la presa, ti tiene la seconda corda.
+- **La casa con le crepe**: vetrini, puntoni, un foglio del Comune sulla porta. La famiglia esce con le valigie e per dieci giorni la incontri in un'altra strada.
+- **Una cosa in fondo al mare**: bombole, una boa, otto minuti d'aria. Una cassetta, una campana, un motorino. Poi il pallone la porta su da solo.
+- **Prova a scuola**: tre squilli, la classe esce in fila per mano. Li conti tu. Ne manca sempre uno, e ha sempre una buona ragione.
+- **La falegnameria**: è bruciata di notte e il cartello dice già «RIAPRO». Servono tre carte, qualche mattone, e un po' di pazienza con le somme.
+- **Il mezzo si consuma e si sporca**: tagliando in officina, e un secchio per ogni lato.
+- **Alla radio della sala operativa**: se i tuoi amici sono in strada con l'autopompa, decidi tu chi va.
+- **Una cabina anche a Salemi e a Partanna**. E quando apre un presidio, dopo il nastro, cantano i bambini.
 - **Chiamate vere per strada**: un gatto che non scende dall'albero, un ramo buttato giù dal maestrale, il sugo dimenticato sul fuoco, un'auto che fuma, la signora che non sente il campanello, la cantina allagata. Si chiama il 112, arriva l'autopompa con la sirena e il traffico si ferma.
 - **Sette interventi nuovi**: l'incidente con la persona bloccata in auto, l'odore di gas, il cornicione che cade, l'albero intero sulla strada, il cassonetto che brucia, l'ascensore fermo, il bambino chiuso in macchina con le chiavi.
 - **Sei animali da salvare**: il cane in fondo al pozzo che sale con la corda, il cavallo nel fango sollevato dalla gru, il riccio nella rete, la biscia davanti al garage, il gabbiano con la lenza alla zampa, lo sciame d'api. Dopo il veterinario, gatti e cani cercano casa: se ne possono adottare due.
@@ -233,6 +241,7 @@
 - **Tutti in coda**: i taxi sono tre, il carro attrezzi uno, le squadre dei pompieri quelle che sono. Se sono fuori si aspetta, e si sa quanti ne ha uno davanti. Il venerdì notte e quando piove aspettano tutti.
 - **Si entra anche nelle altre caserme**: a Marsala, a Castelvetrano, al porto e a Birgi ci sono le divise appese, la sala radio, la mensa, i letti a castello. Dove c'è solo un piazzale, quasi sempre un modulo rosso e bianco con la scritta e qualcuno alla radio.
 - **Nove caserme** con la bacheca: i mezzi con la targa, chi è di turno, dove sono andati oggi e ieri, chi li ha aiutati.
+- **Corretto**: quattro officine dei paesi su quindici non comparivano, per un lampione o un cespuglio in mezzo; nei paesi qualcuno aveva un mestiere impossibile, come un medico di vent'anni; chi ha la pelle scura non nasce più con i capelli biondi.
 
 ### Terra, orto e impresa (fase 25)
 - **Gli orti del Comune** nei 25 comuni: si affitta un lotto, si semina di stagione, si annaffia, si strappano le erbacce, si raccoglie. I pensionati del lotto accanto danno consigli.

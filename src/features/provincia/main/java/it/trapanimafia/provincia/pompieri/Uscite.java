@@ -43,7 +43,7 @@ public final class Uscite {
 	private static double[] pesi(boolean wind, boolean flood, int people) {
 		double town = Math.min(1, people / 30_000.0);
 		return new double[] {3, wind ? 6 : 0, 3, 2, 2.5, flood ? 8 : 0, 1 + town, 0.8 + 0.8 * town, wind ? 2 : 0.7, wind ? 2.5 : 0, 0.6 + town, people < 12_000 ? 0 : 0.4 + 1.6 * town, 0.7, 0.5 + 0.7 * town,
-				1.1 - 0.7 * town, 0.7 - 0.4 * town, 1.0 - 0.5 * town, 0.8, 0.6, 0.9, 0.6 - 0.35 * town, wind ? 0 : 0.8};
+				1.1 - 0.7 * town, 0.7 - 0.4 * town, 1.0 - 0.5 * town, 0.8, 0.6, 0.9, 0.6 - 0.35 * town, wind ? 0 : 0.8, flood ? 1.6 : 0.35 + 0.3 * town, wind ? 0 : 0.5};
 	}
 
 	public static List<Uscita> del(long day, Comuni.Profilo town) {
@@ -55,6 +55,7 @@ public final class Uscite {
 		double[] weights = pesi(w, people);
 		weights[Caso.GABBIANO.ordinal()] *= coast ? 1 : 0; // where there is no quay
 		weights[Caso.MARE.ordinal()] *= mare(coast, Tempo.mese(day));
+		weights[Caso.FONDALE.ordinal()] *= coast ? 1 : 0;
 		double sum = DoubleStream.of(weights).sum();
 		// the bad weather does not take the place of the rest, it comes on top of it
 		double expected = attese(people) * sum / DoubleStream.of(pesi(false, false, people)).sum();

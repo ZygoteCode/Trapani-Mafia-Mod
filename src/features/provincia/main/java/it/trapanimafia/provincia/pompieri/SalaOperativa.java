@@ -105,11 +105,24 @@ public final class SalaOperativa {
 			public Pagina pagina(ServerPlayer p, String about) {
 				// just sat down: the sheet is put away, or it would cover the screens
 				Turno t = SEDUTI.get(p.getUUID());
-				return t != null && p.level().getGameTime() - t.da() < 40 ? Pagina.VUOTA : SalaOperativa.pagina(perche(p));
+				if (t != null && p.level().getGameTime() - t.da() < 40) {
+					return Pagina.VUOTA;
+				}
+				Pagina desk = SalaOperativa.pagina(perche(p));
+				if ("corso".equals(perche(p)) || !(p.level() instanceof net.minecraft.server.level.ServerLevel city) || !Radio.libera(p, city)) {
+					return desk;
+				}
+				java.util.List<Pagina.Voce> all = new java.util.ArrayList<>(desk.voci()); // there are players out with the pumpers: somebody can guide them (phase 26 [VF-49])
+				all.addAll(new Pagina.Penna().riga().testo(Component.translatable(Pompieri.K + "radio.spiega")).tasto(Component.translatable(Pompieri.K + "radio.tasto.prende"), "vvf_sala:radio").pagina("vvf_sala").voci());
+				return new Pagina(desk.id(), java.util.List.copyOf(all));
 			}
 
 			@Override
 			public void tasto(ServerPlayer p, String about, String action) {
+				if (action.equals("radio") && !"corso".equals(perche(p)) && p.level() instanceof net.minecraft.server.level.ServerLevel city && Radio.libera(p, city)) {
+					Radio.prende(p);
+					return;
+				}
 				if (action.equals("inizia") && perche(p) == null) {
 					long now = p.level().getGameTime();
 					Turno t = new Turno(p.getRandom().nextLong(), now);

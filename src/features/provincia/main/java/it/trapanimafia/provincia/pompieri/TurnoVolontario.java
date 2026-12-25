@@ -66,6 +66,8 @@ final class TurnoVolontario {
 		boolean cerca, rientro;
 		long prossima, partiti;
 		Pompieri.Chiamata chiamata;
+		/** Where the pumper was a second ago, for the kilometres. */
+		double ux = Double.NaN, uz;
 
 		Turno(UUID mezzo, Sedi.Sede sede, long day, long now, boolean mestiere, double fino) {
 			this.mezzo = mezzo;
@@ -175,6 +177,9 @@ final class TurnoVolontario {
 		double until = !trade ? day * 24 + Volontario.regole().alle() + 2.5 : of * 24 + (Carriere.di(p).turno(of) == 1 ? 20.5 : 32.5);
 		Turno t = new Turno(truck.getUUID(), s, of, city.getGameTime(), trade, until);
 		t.guasto = Officina.sfuggito(p, s, day);
+		if (t.guasto == null && Usure.di(s).rischia(day) && p.getRandom().nextInt(100) < 40) { // it should have been in the workshop: the brakes say so
+			t.guasto = Manutenzione.Voce.FRENI;
+		}
 		TURNI.put(p.getUUID(), t);
 		ItemStack helmet = new ItemStack(PersonaggiFeature.item(Accessorio.ELMO_POMPIERE));
 		if (!p.getInventory().contains(o -> o.is(helmet.getItem()))) {
@@ -229,6 +234,12 @@ final class TurnoVolontario {
 			}
 			if (truck != null) {
 				sale(city, p, t, truck, day, hour);
+				double gone = Double.isNaN(t.ux) ? 0 : Math.hypot(truck.getX() - t.ux, truck.getZ() - t.uz);
+				t.ux = truck.getX();
+				t.uz = truck.getZ();
+				if (gone > 0.2 && gone < 60) {
+					Usure.guidato(city, t.sede, gone, null);
+				}
 			}
 			double now24 = day * 24 + hour;
 			if (now24 > t.fino + 3 || now24 >= t.fino && t.chiamata == null || truck != null && truck.brokenDown()) {
@@ -348,16 +359,48 @@ final class TurnoVolontario {
 					t.prossima = now + 200;
 					return;
 				}
-				Comuni.Profilo town = Comuni.at(at.x(), at.z());
-				t.chiamata = Pompieri.perTurno(city, at, town == null ? t.sede.comune() : town.id(), p.getUUID());
-				t.partiti = now;
-				meta(p, at.x(), at.z(), Pompieri.K + "caso." + at.caso().id());
-				city.playSound(null, p.blockPosition(), VehiclesFeature.GONG_CASERMA, SoundSource.NEUTRAL, 1f, 1f);
-				Component what = Component.translatable(Pompieri.K + "caso." + at.caso().id());
-				PhoneService.notify(p, Component.translatable(Pompieri.K + "mittente"), "comune", at.via().isEmpty() ? Component.translatable(K + "chiamata_vicino", what)
-						: Component.translatable(K + "chiamata", what, at.via()));
+				if (Radio.offre(city, at, p.getUUID())) { // somebody is at the radio of the operations room, and says who goes
+					t.prossima = now + Radio.ASPETTA + 60;
+					return;
+				}
+				assegna(city, p, t, at, "");
 			});
 		});
+	}
+
+	/** A crew goes to a call. @param who who has sent them, among the players; "" for the station */
+	private static void assegna(ServerLevel city, ServerPlayer p, Turno t, Posto at, String who) {
+		Comuni.Profilo town = Comuni.at(at.x(), at.z());
+		t.chiamata = Pompieri.perTurno(city, at, town == null ? t.sede.comune() : town.id(), p.getUUID());
+		t.partiti = city.getGameTime();
+		meta(p, at.x(), at.z(), Pompieri.K + "caso." + at.caso().id());
+		city.playSound(null, p.blockPosition(), VehiclesFeature.GONG_CASERMA, SoundSource.NEUTRAL, 1f, 1f);
+		Component what = Component.translatable(Pompieri.K + "caso." + at.caso().id());
+		PhoneService.notify(p, who.isEmpty() ? Component.translatable(Pompieri.K + "mittente") : Component.translatable(Pompieri.K + "radio.mittente", who), "comune", at.via().isEmpty() ? Component.translatable(K + "chiamata_vicino", what)
+				: Component.translatable(K + "chiamata", what, at.via()));
+	}
+
+	/** The crews of players that are out: who drives, from which station, where they are, whether they could go to another call. For who is at the radio. */
+	static List<Radio.Squadra> squadre(ServerLevel city) {
+		List<Radio.Squadra> out = new ArrayList<>();
+		TURNI.forEach((u, t) -> {
+			ServerPlayer p = city.getServer().getPlayerList().getPlayer(u);
+			if (p != null && p.level() == city) {
+				out.add(new Radio.Squadra(u, p.getGameProfile().name(), t.sede.id(), p.getX(), p.getZ(), t.chiamata == null && !t.rientro && !t.cerca));
+			}
+		});
+		return out;
+	}
+
+	/** Whether somebody is on a shift at the wheel or aboard. */
+	static boolean manda(ServerLevel city, UUID driver, Posto at, String who) {
+		Turno t = TURNI.get(driver);
+		ServerPlayer p = city.getServer().getPlayerList().getPlayer(driver);
+		if (t == null || p == null || p.level() != city || t.chiamata != null || t.rientro) {
+			return false;
+		}
+		assegna(city, p, t, at, who);
+		return true;
 	}
 
 	/** A call is over: the pay, one more to one's name, then the next or home. */
@@ -369,6 +412,9 @@ final class TurnoVolontario {
 		t.chiamata = null;
 		t.fatti++;
 		t.propri++;
+		if (p.level() instanceof ServerLevel there) {
+			Usure.guidato(there, t.sede, 0, c.posto.caso());
+		}
 		conta(p, t, t.mestiere, t.propri, c);
 		if (p.level() instanceof ServerLevel there) { // the others of the crew who were there, and have done something
 			for (Map.Entry<UUID, int[]> e : t.altri.entrySet()) {

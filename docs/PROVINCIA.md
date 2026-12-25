@@ -22,7 +22,7 @@ Si cammina da Trapani a Pantelleria senza cambiare dimensione: 70 riquadri con 3
 
 **Le maioliche di Mazara** (25 dicembre 2026). Tra il porto canale e Porta Palermo (`Insegne.kasbah`, un rettangolo preso a occhio, non un confine) le targhe delle vie sono di maiolica, con il nome vero della via, e una facciata su cinque ha un quadro di sedici mattonelle. I cinque disegni sono nostri (`tools/gen_maiolica.py`): nessuno copia una mattonella vera.
 
-**Che cosa sta dove non deve** [NC3-351]. `CollocazioniTest` prende dai dati dei 25 comuni gli orti, i cartelli dei poderi, le officine, i cortili di cantine, frantoi e segheria, l'urna, le cabine e il palco, e controlla colonna per colonna che sotto non ci siano una carreggiata, un binario, l'acqua, un campo da gioco, un cimitero, una casa. La prima volta ne ha trovati sei: un frantoio su un campo sportivo, tre officine su strade senza nome, un seggio senza posto e un podere senza cartello.
+**Che cosa sta dove non deve** [NC3-351]. `CollocazioniTest` prende dai dati dei 25 comuni gli orti, i cartelli dei poderi, le officine, i cortili di cantine, frantoi e segheria, l'urna, le cabine e il palco, e controlla colonna per colonna che sotto non ci siano una carreggiata, un binario, l'acqua, un campo da gioco, un cimitero, una casa. `PompieriInPaeseTest` fa un passo in più e prova officine, cabine e falegnamerie sul terreno costruito, dove un lampione o un cespuglio basta a non far comparire niente: quattro officine su quindici erano così, e hanno cambiato posto (25 dicembre 2026). La prima volta `CollocazioniTest` ne ha trovati sei: un frantoio su un campo sportivo, tre officine su strade senza nome, un seggio senza posto e un podere senza cartello.
 
 ## La gente dei paesi [PV-2, PV-43]
 

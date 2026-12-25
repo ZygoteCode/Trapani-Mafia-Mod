@@ -165,4 +165,21 @@ class AspettoTest {
 		assertEquals(1, hands.talk(450));
 		assertEquals(0, hands.talk(500));
 	}
+
+	/** The hair goes with the skin: nobody with a dark skin is born with fair hair, and among the fair ones many are. */
+	@Test
+	void theHairGoesWithTheSkin() {
+		int[] fair = new int[4];
+		for (int shades = 0; shades < 4; shades++) {
+			for (int who = 0; who < 4_000; who++) {
+				Aspetto a = Aspetto.of(Aspetto.withSkin(Aspetto.number(who % 2 == 0, 20 + who % 10, who * 7_919, Abito.CIVILE, 120, 0), shades));
+				int light = (a.hair() >> 16 & 255) + (a.hair() >> 8 & 255) + (a.hair() & 255);
+				fair[shades] += light > 330 ? 1 : 0;
+				if (shades == 1 || shades == 2) {
+					assertTrue(light < 230, "a dark skin and light hair: " + Integer.toHexString(a.skin()) + " " + Integer.toHexString(a.hair()));
+				}
+			}
+		}
+		assertTrue(fair[3] > fair[0] * 2, "the fair ones: " + fair[3] + " of 4000, those of here " + fair[0]);
+	}
 }

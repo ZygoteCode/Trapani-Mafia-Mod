@@ -1,6 +1,6 @@
 # Roadmap
 
-Stato a v0.10.0 (2026-12-14); la v0.11.0 è in corso. ✅ fatto nel codice (nel gioco si guarda tutto nella fase 33) · 🟡 parziale · ⏳ da fare. Al 25 dicembre 2026 le fasi 0-25 non hanno più voci aperte, salvo tre che non può chiudere chi scrive il codice: il server dedicato (EULA), la revisione del siciliano con chi lo parla e la rilettura dei fatti storici.
+Stato a v0.10.0 (2026-12-14); la v0.11.0 è in corso. ✅ fatto nel codice (nel gioco si guarda tutto nella fase 33) · 🟡 parziale · ⏳ da fare. Al 25 dicembre 2026 le fasi 0-26 non hanno più voci aperte, salvo tre che non può chiudere chi scrive il codice: il server dedicato (EULA), la revisione del siciliano con chi lo parla e la rilettura dei fatti storici.
 
 Le fasi 9-17 vengono dagli studi del 14 dicembre 2026 in [docs/studi](studi/): i numeri tra parentesi quadre rimandano alle idee numerate di ciascuno studio. La qualità finale, prima fase 18, è ora l'ultima, la fase 33: il collaudo con l'autotest si fa alla fine di tutto. Le fasi 19-32 vengono dai quattordici studi del 20 dicembre 2026 (strade e logistica, provincia viva, casa, commercio, chiese e Caritas, politica, terra e impresa, vigili del fuoco, ospedali e 118, forze armate, armi civili, droghe e dipendenze, Capodanno, vita di tutti i giorni): 719 idee numerate, da fare dopo le fasi in corso. La roadmap si segue per intero: le fasi aggiunte non sostituiscono nessuna voce precedente.
 
@@ -66,7 +66,7 @@ Napulicraft analizzato (architettura, API 26.4), versioni verificate (MC 26.4, L
 **Correzioni dopo la terza lettura di Napulicraft** (23 dicembre 2026, da [studi/NAPULICRAFT_3_TECNICA_DIFETTI.md](studi/NAPULICRAFT_3_TECNICA_DIFETTI.md))
 ✅ La velocità di chi guida contata per pacchetto e non per tick: niente più errori ingiusti all'esame, investimenti a velocità doppia e schianti mai avvenuti quando la linea singhiozza [NC3-310, NC3-341]. ✅ «Già fatto oggi» salvato nel mondo per tutti i mestieri a giornata [NC3-308]. ✅ La benzina in ogni paese, e il soccorso che porta una tanica a chi è a secco [NC3-122]. ✅ Clacson sul tasto N: H era già del pannello del luogo.
 ✅ **Dove l'ho lasciata?** [NC3-126, NC3-347] (25 dicembre 2026): il registro dei mezzi salvato con il mondo, l'app «I miei mezzi» con via, distanza, benzina, stato e «Portami lì»; vicino al mezzo le chiavi fanno bip e lampeggiano le frecce; chiamato da lontano è lo stesso mezzo, con la sua benzina e le sue ammaccature; quello in depositeria ci resta anche dopo un riavvio. Mai visti nel gioco.
-✅ **L'officina dei paesi** (25 dicembre 2026): in quindici paesi che sulla mappa non ne hanno una, un capannone con il ponte, il banco e un meccanico del posto che ripara davvero; il carro attrezzi porta lì. Fuori: Salemi, dove non c'è un pezzo di terreno in piano abbastanza grande. Mai viste nel gioco.
+✅ **L'officina dei paesi** (25 dicembre 2026): in quindici paesi che sulla mappa non ne hanno una, un capannone con il ponte, il banco e un meccanico del posto che ripara davvero; il carro attrezzi porta lì. Fuori: Salemi, dove non c'è un pezzo di terreno in piano abbastanza grande. Mai viste nel gioco. Lo stesso giorno i posti sono stati riscelti sul terreno costruito: quattro su quindici avevano un lampione, un cespuglio o un marciapiede in mezzo e non sarebbero comparsi.
 
 ## Orientarsi in città (richiesta del 14 dicembre 2026) ✅
 ✅ (v0.6.0) Comando per andare in un punto preciso di Trapani: una via (con il **numero civico**, o il più vicino se quel civico non c'è), una **piazza**, un **quartiere** o una borgata, con i suggerimenti dei nomi mentre si scrive e la ricerca tollerante (maiuscole, accenti, «via» sottinteso); se ci sono vie omonime in altri comuni vince quella di Trapani. Configurabile per i server.
@@ -636,7 +636,7 @@ Il sindaco eletto dai giocatori e dai cittadini, i consigli, le campagne, il vot
 **Correzioni** (23 dicembre 2026)
 ✅ Un ordine per trattoria e non all'infinito [NC3-305]; il raccolto dell'ultimo giorno si consegna finché la cantina è aperta [NC3-306]; un richiamo o una multa al giorno per l'acqua [NC3-307]; ciò che avanza dalla liquidazione torna al proprietario [NC3-312]; un podere lasciato e ripreso non ricresce [NC3-313]; una busta per gara, e solo con le persone che servono [NC3-314]; ogni cartello apre il suo orto [NC3-321]; il notaio ha un indirizzo o dice che manca [NC3-324].
 
-## Fase 26 — I Vigili del fuoco di Trapani e il soccorso tecnico urgente 🟡 primo giro finito il 25 dicembre 2026 (richiesta del 20 dicembre 2026; da [studi/VIGILI_DEL_FUOCO.md](studi/VIGILI_DEL_FUOCO.md) [VF])
+## Fase 26 — I Vigili del fuoco di Trapani e il soccorso tecnico urgente ✅ finita nel codice il 25 dicembre 2026 (richiesta del 20 dicembre 2026; da [studi/VIGILI_DEL_FUOCO.md](studi/VIGILI_DEL_FUOCO.md) [VF])
 La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala operativa, gli incendi veri sopra una città che non brucia mai, il soccorso a persone e animali, le indagini, la carriera, la festa di Santa Barbara. Le persone sono inventate, le istituzioni hanno il nome vero, i mezzi non hanno marche.
 
 **Caserma, chiamata, uscite**
@@ -644,7 +644,7 @@ La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala ope
 ✅ Le chiamate del giorno in ogni comune, il 112, l'autopompa che arriva per le strade vere dal lato della sua caserma con lampeggianti e sirena, il traffico che si ferma per lei, la squadra di tre [VF-2, VF-3, VF-4] (prima parte).
 ✅ Autopompa a facce libere con la cabina riusabile [VF-5, NC3-229 in parte].
 ✅ Sede centrale di contrada Milo: rimessa con otto porte e i mezzi che escono davvero, sala operativa, dormitorio col palo, palestra, cucina, officina, torre di addestramento, stele per i caduti [VF-1] (24 dicembre 2026; la disposizione delle stanze è inventata).
-✅ Gli interni delle altre sedi: Marsala, Castelvetrano, porto e Birgi nel loro edificio, un modulo prefabbricato in 19 piazzali su 21 [VF-32] (25 dicembre 2026; a Salemi e a Partanna non c'è spazio).
+✅ Gli interni delle altre sedi: Marsala, Castelvetrano, porto e Birgi nel loro edificio, un modulo prefabbricato in tutti i 21 piazzali, più piccolo a Salemi e a Partanna [VF-32] (25 dicembre 2026; i posti sono provati sul terreno come lo costruisce la mod).
 ✅ La scheda del 112 con le domande dell'operatore, più mezzi per chiamata in fila, il lavoro a passi con il pezzo giusto [VF-2, VF-3].
 ✅ La sala operativa, con la radio che dice partenza, arrivo e rientro [VF-40, VF-21].
 ✅ Il resto della flotta, senza marchi: autoscala e autogrù con il braccio che arriva dove serve, autobotte, carro soccorso con le serrande e la torre faro, mezzo dell'aeroporto, furgone (squadra, cinofili, sommozzatori, comando), fuoristrada dei boschi, gommone; aerei ed elicottero già fatti [VF-5, VF-14, NC3-229].
@@ -662,27 +662,30 @@ La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala ope
 ✅ Ventidue interventi, sei dei quali con altri animali: gatto sull'albero, ramo caduto, fumo da una cucina, auto che fuma, porta bloccata, cantina allagata; incidente con le lamiere, odore di gas, cornicione pericolante, albero sulla strada, cassonetto in fiamme, ascensore fermo, bambino chiuso in auto, appartamento in fiamme. Si dà una mano con il pezzo giusto, e chi sbaglia momento legge perché no [VF-18 in parte, VF-23, VF-24, VF-25, VF-26, VF-27 in parte, NC3-346].
 ✅ Gli altri animali: il cane nel pozzo, il cavallo nel fango, il riccio nella rete, la biscia, il gabbiano con la lenza, lo sciame; il veterinario, il rifugio, le adozioni [VF-18, VF-19] (24 dicembre 2026).
 ✅ Le persone disperse: il piano di ricerca sulla mappa, il drone con la termocamera, il cane che segue la traccia, chi si era perso e il ritorno insieme [VF-28, VF-48] (24 dicembre 2026).
-✅ Il soccorso in mare: il gommone del nucleo nautico da guidare, chi il vento ha portato al largo su un fenicottero gonfiabile, il salvagente, il ritorno con il rimorchio [VF-29] (24 dicembre 2026; resta fuori la ricerca di oggetti sul fondo).
+✅ Il soccorso in mare: il gommone del nucleo nautico da guidare, chi il vento ha portato al largo su un fenicottero gonfiabile, il salvagente, il ritorno con il rimorchio; gli oggetti da cercare sul fondo con le bombole e il pallone di sollevamento [VF-29] (24 e 25 dicembre 2026).
 ✅ L'aeroporto di Birgi: la sagoma d'aereo, il cannone sul tetto da puntare con lo sguardo, i tempi sulla bacheca, la prova della squadra ogni due settimane [VF-30]; i rinforzi estivi di Pantelleria, che arrivano solo con il traghetto [VF-31] (24 dicembre 2026).
 
 **Territorio, prevenzione e persone**
-✅ La prevenzione: l'ordinanza per i terreni, il divieto di fuochi con i cartelli ai boschi, l'ufficio al comando di Milo, il mezzo di guardia alle feste con il giro degli estintori, il rapporto e l'assicurazione [VF-34, VF-35, VF-36, VF-37, VF-46, VF-47] (24 dicembre 2026; la ricostruzione di un capannone resta fuori).
-✅ I tempi di arrivo in ogni comune, nell'app Provincia; il presidio estivo di Custonaci; il sindaco che chiede un presidio per il suo paese, la risposta, il nastro da tagliare [VF-32, VF-33] (25 dicembre 2026; la benedizione e il coro dei bambini restano fuori).
+✅ La prevenzione: l'ordinanza per i terreni, il divieto di fuochi con i cartelli ai boschi, l'ufficio al comando di Milo, il mezzo di guardia alle feste con il giro degli estintori, il rapporto e l'assicurazione [VF-34, VF-35, VF-36, VF-37, VF-46, VF-47] (24 dicembre 2026).
+✅ I tempi di arrivo in ogni comune, nell'app Provincia; il presidio estivo di Custonaci; il sindaco che chiede un presidio per il suo paese, la risposta, il nastro da tagliare, la benedizione, il coro dei bambini [VF-32, VF-33] (25 dicembre 2026).
 ✅ Il giocatore volontario: quattro lezioni alla bacheca, il turno, l'autopompa da guidare con la sirena, tre chiamate, la paga, capo squadra dopo dodici interventi [VF-38].
 ✅ La vita in caserma ora per ora e la sala operativa giocabile: un turno di sei minuti, la mappa della provincia, le sedi con i mezzi che restano [VF-39, VF-40].
 ✅ Il vigile di mestiere: il bando, la prova scritta in aula magna, il colloquio, la graduatoria che scorre, il corso con i tre fuochi e il giuramento, le quattro squadre con i turni di giorno e di notte, cinque gradi con gli esami, i rapporti e le pratiche dell'ispettore [VF-38, VF-46] (24 dicembre 2026).
-✅ Il percorso della torre a tempo, nel cortile interno di Milo [VF-42] (24 dicembre 2026; il salvataggio con la corda resta fuori).
-✅ La manutenzione: il foglio del mattino con gli strumenti da leggere, il mezzo in officina e il sostituto, il guasto che salta fuori per strada se nessuno l'ha visto [VF-41] (24 dicembre 2026; usura per chilometro e lavaggio restano fuori).
-✅ Santa Barbara: la messa in Cattedrale, la corona alla stele, il silenzio, il bilancio dell'anno; le porte aperte di giugno con la casetta e gli elmetti [VF-43, VF-44] (24 dicembre 2026; la prova di evacuazione di una scuola resta fuori).
-✅ I ringraziamenti: il biglietto, la torta, la lettera alla Gazzetta, il disegno, la targa, mai soldi [VF-45]; fino a quattro giocatori sull'autopompa, con i ruoli e chi prende il volante se l'altro esce [VF-49]; il tetto alle fiamme, i lampi mai più di tre al secondo, gli effetti ridotti [VF-50] (25 dicembre 2026; la sala operativa non manda ancora le squadre degli altri giocatori).
+✅ Il percorso della torre a tempo, nel cortile interno di Milo; la calata con la corda e il salvataggio di chi è rimasto appeso [VF-42] (24 e 25 dicembre 2026).
+✅ La manutenzione: il foglio del mattino con gli strumenti da leggere, il mezzo in officina e il sostituto, il guasto che salta fuori per strada se nessuno l'ha visto; l'usura per chilometri, ore di pompa e giorni, il tagliando, il lavaggio lato per lato [VF-41] (24 e 25 dicembre 2026).
+✅ Santa Barbara: la messa in Cattedrale, la corona alla stele, il silenzio, il bilancio dell'anno; le porte aperte di giugno con la casetta e gli elmetti; la prova di evacuazione due volte l'anno in 21 comuni [VF-43, VF-44] (24 e 25 dicembre 2026; negli altri quattro la mappa non segna scuole).
+✅ I ringraziamenti: il biglietto, la torta, la lettera alla Gazzetta, il disegno, la targa, mai soldi [VF-45]; fino a quattro giocatori sull'autopompa, con i ruoli e chi prende il volante se l'altro esce [VF-49]; il tetto alle fiamme, i lampi mai più di tre al secondo, gli effetti ridotti [VF-50]; dalla radio della sala operativa un giocatore manda le squadre degli altri (25 dicembre 2026).
 ✅ Il drone pilotato, sopra un grande incendio e nelle ricerche: telecomando, termocamera, batteria che basta sempre a tornare [VF-48] (25 dicembre 2026).
 ✅ La città fa largo alla sirena: chi può accosta, poi si riparte uno alla volta [NC2-17].
 ✅ La coda delle chiamate, uguale per taxi, carro attrezzi, benzina e squadre dei Vigili del fuoco: prima i gravi, poi i vicini, e nessuno aspetta all'infinito [NC2-20] (25 dicembre 2026; il 118 la userà dalla fase 27).
 
-**Rimasto fuori dal primo giro**
-⏳ Lo sgombero di un palazzo pericolante, con un alloggio per chi ci abita [VF-27]; gli oggetti da cercare sul fondo del mare [VF-29]; il salvataggio con la corda alla torre [VF-42]; l'usura per chilometro e il lavaggio dei mezzi [VF-41].
-⏳ La prova di evacuazione di una scuola [VF-44]; la ricostruzione di un capannone bruciato [VF-47]; la benedizione e il coro dei bambini quando si apre un presidio [VF-33]; mandare dalla sala operativa le squadre degli altri giocatori [VF-49]; un posto per il modulo a Salemi e a Partanna [VF-32].
-⏳ Tutto da vedere nel gioco: per ora ci sono solo prove senza il gioco e anteprime (collaudo nella fase 33).
+**Gli avanzi del primo giro, chiusi il 25 dicembre 2026** (vedi [POMPIERI.md](POMPIERI.md))
+✅ Una casa vecchia con le crepe: il nastro, i vetrini spia, i puntoni, l'ordinanza sulla porta; chi ci abita dorme altrove per dieci giorni ed esce davvero da un'altra porta [VF-27].
+✅ La ricerca sul fondo del mare [VF-29]; la calata con la corda alla torre [VF-42]; l'usura e il lavaggio dei mezzi [VF-41]; la benedizione e il coro [VF-33]; la radio della sala operativa [VF-49]; il modulo a Salemi e a Partanna [VF-32].
+✅ La prova di evacuazione di una scuola: la campanella, la classe in fila, la conta, chi manca [VF-44].
+✅ Una falegnameria bruciata di notte che riapre: tre carte, il risarcimento con i conti che tornano, i mattoni da portare, la festa [VF-47].
+✅ Trovati lungo la strada: quattro officine dei paesi su quindici, cinque moduli su ventuno e la corda della torre erano nel codice ma nel gioco non sarebbero mai comparsi, per un palo, un albero, un tetto senza appoggio. Ora i posti si provano sul terreno costruito (`PompieriInPaeseTest`).
+Tutto da vedere nel gioco nella fase 33, come le altre fasi.
 
 ✅ Elicottero e aereo da lancio rifatti [NC3-210]. ✅ Il resto della flotta dalla cabina unica [NC3-229]. ✅ La caserma [NC3-230].
 

@@ -21,6 +21,7 @@ final class TurnoRicerca {
 		boolean coast = it.trapanimafia.core.provincia.Comuni.of(s.comune()).costa();
 		weights[Caso.GABBIANO.ordinal()] *= coast ? 1 : 0;
 		weights[Caso.MARE.ordinal()] *= Uscite.mare(coast, Tempo.mese(day));
+		weights[Caso.FONDALE.ordinal()] *= coast ? 1 : 0;
 		for (Caso c : Caso.values()) { // the ladder and the crane have their own drivers; to a flat on fire the ladder comes by itself, behind the pumper
 			weights[c.ordinal()] *= c == Caso.APPARTAMENTO ? 1.6 : Opera.braccio(c.mezzi.getFirst()) == null ? 1 : 0;
 		}

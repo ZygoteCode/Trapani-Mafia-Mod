@@ -85,7 +85,7 @@ public final class CensusGenerator {
 			g.household();
 		}
 		g.friends();
-		return new Census(Census.VERSION, seed, data.osmTimestamp(), g.residents);
+		return Ruoli.inPaese(new Census(Census.VERSION, seed, data.osmTimestamp(), g.residents));
 	}
 
 	private static final class CityHashes {

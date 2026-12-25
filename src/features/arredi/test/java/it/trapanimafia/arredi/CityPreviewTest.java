@@ -383,11 +383,30 @@ class CityPreviewTest {
 					System.out.println("vvf " + s.id() + " " + s.x() + "," + s.z() + " " + raised);
 				}
 			} else if (v[0].equals("vvf") && v[1].equals("percorso")) { // the course at the tower of Milo
-				for (var s : it.trapanimafia.provincia.pompieri.CampoProve.cose()) {
+				var course = new java.util.ArrayList<>(it.trapanimafia.provincia.pompieri.CampoProve.cose());
+				course.addAll(it.trapanimafia.provincia.pompieri.CalataTorre.cose());
+				for (var s : course) {
 					boolean raised = town.raise(s);
 					up += raised ? 1 : 0;
 					System.out.println("vvf " + s.id() + " " + s.x() + "," + s.z() + " " + raised);
 				}
+			} else if (v[0].equals("vvf") && v[1].equals("scuola")) { // the drill of a school: vvf/scuola/<comune>
+				var at = it.trapanimafia.provincia.pompieri.ProvaScuola.trova(v[2]);
+				boolean raised = false;
+				for (var s : it.trapanimafia.provincia.pompieri.InScuola.cose(at)) {
+					raised |= town.raise(s);
+				}
+				up += raised ? 1 : 0;
+				System.out.println("vvf scuola " + at.x() + "," + at.z() + " cartello " + at.mx() + "," + at.mz() + " y " + it.trapanimafia.world.CityTerrain.standY(at.mx(), at.mz()) + " verso " + at.verso() + " uscita " + at.uscita() + " " + raised);
+				for (int k = 0; k < 12; k++) {
+					double[] end = at.fila(k, 100_000), half = at.fila(k, at.tutti() / 2);
+					System.out.printf(java.util.Locale.ROOT, "  bimbo %d %.1f,%.1f a meta %.1f,%.1f%n", k, end[0], end[1], half[0], half[1]);
+				}
+			} else if (v[0].equals("vvf") && v[1].equals("capannone")) { // the carpenter's shed: vvf/capannone/<comune>/<FASE>/<step>
+				var c = it.trapanimafia.provincia.pompieri.Capannoni.tutti().stream().filter(o -> o.comune().equals(v[2])).findFirst().orElseThrow();
+				boolean raised = town.raise(new it.trapanimafia.world.live.SetUps.SetUp("vvf/capannone", c.x(), c.z(), 0, 24, () -> c.blocchi(it.trapanimafia.provincia.pompieri.Ricostruzione.Fase.valueOf(v[3]), Integer.parseInt(v[4]))));
+				up += raised ? 1 : 0;
+				System.out.println("vvf capannone " + c + " y " + (it.trapanimafia.world.CityTerrain.streetY(c.x(), c.z()) + 1) + " " + raised);
 			} else if (v[0].equals("vvf") && v[1].equals("sede")) { // the board of a station: vvf/sede/<id>
 				var s = it.trapanimafia.provincia.pompieri.Sedi.di(v[2]);
 				boolean raised = town.raise(new it.trapanimafia.world.live.SetUps.SetUp("vvf/bacheca", s.bx(), s.bz(), 0, 24,

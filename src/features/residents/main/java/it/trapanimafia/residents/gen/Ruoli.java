@@ -93,8 +93,15 @@ public final class Ruoli {
 		return new Census(Census.VERSION, c.seed, c.cityDataStamp, all, roles);
 	}
 
-	private static boolean suits(Resident r, Profession job) {
+	/** Whether a job is for somebody, by their age and by what the job asks; never by where they come from. */
+	public static boolean suits(Resident r, Profession job) {
 		return job.suits(r.identity().female(), r.identity().age());
+	}
+
+	/** The people of a town of the province: the jobs that are not for who has them change hands, as in the city. */
+	static Census inPaese(Census c) {
+		swap(c);
+		return c;
 	}
 
 	/** Who has a job that is not for them (a doctor of twenty) changes it with somebody who can do it; whom a player knows keeps it. */

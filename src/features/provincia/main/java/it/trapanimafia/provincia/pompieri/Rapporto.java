@@ -40,9 +40,9 @@ public final class Rapporto {
 	public static Natura natura(Caso c) {
 		return switch (c) {
 			case PENTOLA, AUTO, CASSONETTO, APPARTAMENTO -> Natura.INCENDIO;
-			case PORTA, ASCENSORE, CHIUSA, DISPERSO, MARE -> Natura.PERSONA;
+			case PORTA, ASCENSORE, CHIUSA, DISPERSO, MARE, FONDALE -> Natura.PERSONA;
 			case GATTO, POZZO, CAVALLO, RICCIO, BISCIA, GABBIANO, SCIAME -> Natura.ANIMALE;
-			case CORNICIONE, GAS -> Natura.DISSESTO;
+			case CORNICIONE, GAS, CREPA -> Natura.DISSESTO;
 			case CANTINA -> Natura.ACQUA;
 			case RAMO, ALBERO, INCIDENTE -> Natura.STRADA;
 		};
@@ -50,11 +50,11 @@ public final class Rapporto {
 
 	public static Copia copia(Caso c) {
 		return switch (c) {
-			case RAMO, ALBERO, CORNICIONE, CANTINA -> Copia.COMUNE;
+			case RAMO, ALBERO, CORNICIONE, CANTINA, CREPA -> Copia.COMUNE;
 			case INCIDENTE, AUTO, CASSONETTO, CHIUSA -> Copia.POLIZIA_LOCALE;
 			case GATTO, POZZO, CAVALLO, RICCIO, BISCIA, GABBIANO, SCIAME -> Copia.VETERINARIO;
 			case GAS -> Copia.GAS;
-			case MARE -> Copia.CAPITANERIA;
+			case MARE, FONDALE -> Copia.CAPITANERIA;
 			case DISPERSO -> Copia.PREFETTURA;
 			case PENTOLA, PORTA, ASCENSORE, APPARTAMENTO -> Copia.ARCHIVIO;
 		};
@@ -68,7 +68,7 @@ public final class Rapporto {
 			case CANTINA -> Consiglio.POMPA;
 			case INCIDENTE -> Consiglio.CINTURE;
 			case GAS -> Consiglio.CONTATORE;
-			case CORNICIONE -> Consiglio.TRANSENNE;
+			case CORNICIONE, CREPA -> Consiglio.TRANSENNE;
 			case RAMO, ALBERO -> Consiglio.POTATURA;
 			case CASSONETTO -> Consiglio.BRACI;
 			case ASCENSORE -> Consiglio.ASCENSORE;
@@ -76,7 +76,7 @@ public final class Rapporto {
 			case GATTO, BISCIA, RICCIO, GABBIANO, SCIAME -> Consiglio.PIANO;
 			case CAVALLO, POZZO -> Consiglio.ACQUA_FRESCA;
 			case DISPERSO -> Consiglio.TELEFONO;
-			case MARE -> Consiglio.VENTO;
+			case MARE, FONDALE -> Consiglio.VENTO;
 		};
 	}
 

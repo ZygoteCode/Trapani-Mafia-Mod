@@ -196,12 +196,17 @@
     },
     {
       "glob": "data/pompieri/moduli.json",
-      "fonte": "Il posto del modulo prefabbricato vicino a ogni piazzale di sedi.json e presidi.json, cercato dal test ModuloTest sulla mappa del mod (OpenStreetMap): terreno libero e in piano; che cosa ci sia davvero in quel punto non è verificato",
+      "fonte": "Il posto del modulo prefabbricato vicino a ogni piazzale di sedi.json e presidi.json, cercato dal test ModuloTest sulla mappa del mod (OpenStreetMap) e sul terreno costruito dal mod: libero e in piano; che cosa ci sia davvero in quel punto non è verificato",
+      "licenza": "ODbL-1.0"
+    },
+    {
+      "glob": "data/pompieri/capannoni.json",
+      "fonte": "Il posto della falegnameria inventata di dieci comuni, cercato dal test RicostruzioneTest sulla mappa del mod (OpenStreetMap) e sul terreno costruito dal mod: tra i capannoni dove la mappa segna una zona di lavoro, altrimenti ai margini del paese con al massimo tre case vicine; non corrisponde a nessuna ditta vera né a un incendio vero",
       "licenza": "ODbL-1.0"
     },
     {
       "glob": "data/provincia/officine.json",
-      "fonte": "Il posto dell'officina nei paesi che sulla mappa non ne hanno una, cercato dal test OfficineTest sulla mappa del mod (OpenStreetMap): terreno libero e in piano, accanto a una strada, mai in una piazza; le officine sono inventate e non corrispondono a ditte vere",
+      "fonte": "Il posto dell'officina nei paesi che sulla mappa non ne hanno una, cercato dal test OfficineTest sulla mappa del mod (OpenStreetMap) e sul terreno costruito dal mod: libero e in piano, accanto a una strada, mai in una piazza; le officine sono inventate e non corrispondono a ditte vere",
       "licenza": "ODbL-1.0"
     },
     {

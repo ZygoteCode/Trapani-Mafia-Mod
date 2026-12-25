@@ -87,7 +87,7 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 		SplittableRandom rng = new SplittableRandom(seed);
 		List<int[]> some = switch (caso.dove) {
 			case ALBERO -> alberi(data, x, z);
-			case PORTA -> porte(data, x, z, caso == Caso.ASCENSORE ? 13 : caso == Caso.CORNICIONE || caso == Caso.APPARTAMENTO ? 7 : 0);
+			case PORTA -> porte(data, x, z, caso == Caso.ASCENSORE ? 13 : caso == Caso.CORNICIONE || caso == Caso.APPARTAMENTO || caso == Caso.CREPA ? 7 : 0, caso == Caso.CREPA);
 			case STRADA -> bordi(data, x, z, rng);
 			case MOLO -> bordi(data, x, z, rng).stream().filter(t -> mare(data, t[0], t[1])).collect(java.util.stream.Collectors.toCollection(ArrayList::new));
 			case CAMPO -> campi(data, x, z, 1, rng);
@@ -143,13 +143,16 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 	}
 
 	/** The doors about of the houses at least so high, with how high they are. */
-	private static List<int[]> porte(CityRepository.Loaded data, double x, double z, int atLeast) {
+	private static List<int[]> porte(CityRepository.Loaded data, double x, double z, int atLeast, boolean houses) {
 		List<int[]> out = new ArrayList<>();
 		int r = (int) LONTANO;
 		for (int b : data.index().buildings((int) x - r, (int) z - r, (int) x + r, (int) z + r)) {
 			Building house = data.data().buildings().get(b);
 			if (house.osmRef() == Spianate.CASERMA_MILO) {
 				continue; // they are there already
+			}
+			if (houses && Dissesto.protetto(house.kind())) {
+				continue; // never a church, a school, a monument, a place where people are cared for
 			}
 			for (int k = 0; k < house.lots().size(); k++) {
 				Lot lot = house.lots().get(k);
@@ -316,6 +319,9 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 		if (caso == Caso.MARE && SoccorsoMare.di((qx, qz) -> mareQui(data, qx, qz), x, z, seme(x, z)) == null) {
 			return null; // no way out to sea
 		}
+		if (caso == Caso.FONDALE && RicercaFondo.di(fondo(data), x, z, seme(x, z)) == null) {
+			return null; // too shallow, or too deep
+		}
 		if (caso == Caso.DISPERSO && Ricerca.di(suolo(data), x + 2 * wx, z + 2 * wz, wx, wz, seme(x, z)) == null) {
 			return null; // nowhere to get lost
 		}
@@ -327,6 +333,11 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 			p = new Posto(caso, x, z, wx, wz, p.stop, p.corsia, 2, high, way, away, p.via, flat);
 		}
 		return reaches && !arriva(p) ? null : p;
+	}
+
+	/** How deep the sea is at a column as the map has it, in blocks; 0 on land. */
+	static RicercaFondo.Fondo fondo(CityRepository.Loaded data) {
+		return (x, z) -> mareQui(data, x, z) ? it.trapanimafia.world.geo.TrapaniGrid.SEA_SURFACE_Y - CityTerrain.fondale(data.data(), x, z, -60) : 0;
 	}
 
 	/** The ground as the map has it, for who looks for a trail. */

@@ -36,6 +36,8 @@ Codice in `src/features/provincia/main/java/it/trapanimafia/provincia/pompieri`.
 | `sciame` | uno sciame d'api su un ramo | furgone | arnia |
 | `disperso` | una persona che non è tornata dalla campagna | furgone cinofili, autopompa | mappa, zaino, coperte |
 | `mare` | una persona portata al largo dal vento, solo nei comuni di mare e mai con il maestrale | furgone sommozzatori, gommone | cima, salvagente, coperte |
+| `crepa` | una casa vecchia con le crepe, mai una chiesa, una scuola, un monumento o un ospedale | autopompa, carro soccorso | nastro, vetrini, puntoni, ordinanza |
+| `fondale` | una cosa caduta in mare che serve a qualcuno, solo nei comuni di mare e mai con il maestrale | furgone sommozzatori | autorespiratori, boa, coperte |
 
 Nessuno muore, nessun blocco viene distrutto, gli animali non muoiono, e niente spiega come nasce un incendio.
 
@@ -72,6 +74,9 @@ D'estate un fenicottero gonfiabile o un materassino, negli altri mesi una canoa 
 
 `SoccorsoMare` calcola la rotta sull'acqua: non attraversa mai la terra e resta a due blocchi da moli e scogli. Provato su tutti i comuni di costa: c'è una riva da cui partire in undici su dodici (manca Misiliscemi). Un gommone è ormeggiato davanti al nucleo nautico del porto. Gonfiabili e canoa in `tools/gen_soccorsi.py`, pezzi sulla riva in `tools/gen_mare.py`.
 
+### Che cosa c'è sul fondo (`RicercaFondo`, `SulFondo`)
+Una cassetta di attrezzi, la campana di una barca, un motorino che nessuno ha mai richiesto. La squadra mette una boa sull'acqua; chi ha fatto il corso indossa le bombole (otto minuti d'aria) e scende. Più si avvicina, più i messaggi si fanno precisi: sabbia e alghe, una riga, un'ombra, eccola. Dalla superficie si vede poco. Trovata la cosa la si lega al pallone di sollevamento, che la porta su da solo. Se nessuno scende la trovano loro. Il mare vero qui è basso: si cerca da 14 a 78 blocchi dalla riva, su fondali da 2 a 14 blocchi. Provato in otto comuni di mare: posti in sei.
+
 ## La prova sulla pista di Birgi (`ProvaPista`, `PistaBirgi`)
 Accanto alla sede dell'aeroporto c'è una sagoma d'aereo di ferro. Alla bacheca un volontario chiede la prova: al gong sale sul mezzo aeroportuale, percorre una sessantina di metri, si ferma entro 30 blocchi e **l'acqua del cannone sul tetto va dove guarda**. Tre fuochi, 4,5 secondi ciascuno, 45 secondi di serbatoio; quello lasciato a metà riprende piano. I tempi migliori vanno sulla bacheca. Ogni due settimane, alle 10:30 e mai con il maestrale, la fa la squadra e si guarda dalla recinzione. Solo particelle: nessun blocco brucia. **La sagoma e il prato sono inventati**, il percorso è verificato sul terreno vero.
 
@@ -91,6 +96,13 @@ Da giugno a settembre quattro vigili in più, con il fuoristrada dei boschi. Arr
 
 Quello che dice il gioco è cultura della sicurezza per tutti (non acqua sull'olio, porte accostate, bassi nel fumo, niente ascensore); non dice mai come nasce un incendio.
 
+## La casa con le crepe (`Dissesto`, `Sgomberi`)
+Una crepa che sale lungo la facciata. Prima il nastro, poi due vetrini murati a cavallo della crepa (se il vetro si rompe, il muro si muove ancora), poi i puntoni di legno contro il muro, poi l'ordinanza del Comune sulla porta. **Non crolla niente**, e una chiesa, una scuola, un monumento o un ospedale non sono mai tra le case scelte.
+
+- **Chi ci abita va a dormire altrove, sempre**: dai parenti, in parrocchia, in un albergo se ce n'è uno vicino, o in un alloggio del Comune. Per dieci giorni quelle persone escono davvero da un'altra porta (`Programme.altrove`) e, se glielo si chiede, raccontano com'è.
+- Puntoni, vetrini, nastro e ordinanza restano per i giorni dei lavori; la bacheca della sede dice quali case sono chiuse e fino a quando. Una casa di un giocatore non viene mai chiusa.
+- Provato in 25 comuni: 44 case; la crepa si vede sempre, i vetrini 42 volte, l'ordinanza 37.
+
 ## Acqua e idranti (`Idranti`, `world/signals/StreetThings.hydrants`)
 La mappa non segna idranti: il generatore ne mette uno circa ogni cento metri sulle strade con case, sul marciapiede. Nel riquadro della città sono 3.173, e il 98% delle porte provate ne ha uno entro 150 blocchi. **La posizione è inventata.** Durante un incendio il capo squadra dice a quanti metri e verso dove è il più vicino: un clic lo attacca alla manichetta. Senza idrante l'autopompa finisce l'acqua e la squadra aspetta l'autobotte. Litri e portate sono numeri di gioco.
 
@@ -99,7 +111,7 @@ La mappa non segna idranti: il generatore ne mette uno circa ogni cento metri su
 
 ### Dentro le altre caserme (`world/gen/interior/Caserma`, `Edifici`, `Modulo`, 25 dicembre 2026)
 - **Marsala, Castelvetrano, il porto e Birgi** hanno un edificio sulla mappa: ci si entra. Il generatore divide i piani come in ogni casa e poi dà le stanze per grandezza: ingresso con il banco e la bacheca, attrezzature (divise, bombole, manichette), sala radio, palestra, mensa con la cucina, camerate con gli armadietti, ufficio di chi comanda, spogliatoi. Prima dentro c'era l'arredo di un commissariato. **La pianta esterna è vera, le stanze sono inventate.** A Marsala la mappa disegna la caserma come un cortile: l'interno sta nell'edificio principale.
-- **Alcamo, Mazara, Pantelleria e i presidi** stanno in un piazzale: accanto c'è un modulo prefabbricato di nove blocchi per sei, con due letti a castello, gli armadietti e la radio. `ModuloTest` con `TRAPANI_MODULI=1` cerca il posto e scrive `moduli.json`: lo trovano 19 piazzali su 21. A Salemi e a Partanna non c'è spazio, restano la bacheca e il mezzo.
+- **Alcamo, Mazara, Pantelleria e i presidi** stanno in un piazzale: accanto c'è un modulo prefabbricato di nove blocchi per sei, con due letti a castello, gli armadietti e la radio. `ModuloTest` con `TRAPANI_MODULI=1` cerca il posto e scrive `moduli.json`: lo hanno tutti i 21 piazzali. A Salemi e a Partanna c'è una cabina più piccola, sei blocchi per cinque; quella di Partanna è a 84 blocchi dalla bacheca, prima non c'è spazio. Il posto si prova sul terreno costruito dalla mod, con i pali e gli alberi: prima cinque cabine erano nei dati ma nel gioco non sarebbero comparse.
 - **Qualcuno c'è sempre**: alla radio giorno e notte, al banco dalle sette alle ventuno. Un clic sul banco apre la stessa pagina della bacheca, anche a Milo.
 
 ### I presidi nei paesi lontani (`Presidi`, `NastroPresidio`)
@@ -107,7 +119,7 @@ Sulla carta della provincia nove sedi sono poche: da quella più vicina ci vogli
 
 - **Custonaci d'estate**, da giugno a settembre, come il presidio rurale vero aperto nel 2024. Quando è in servizio copre anche San Vito, che scende da 30 a 16 minuti, e le chiamate di quella zona passano sulla sua bacheca.
 - **Il sindaco giocatore** trova nel suo ufficio il foglio «Vigili del fuoco»: chi viene, in quanto, quante chiamate all'anno. Se la caserma è a 13 minuti o più può chiedere il presidio estivo (20.000 €) e poi quello di tutto l'anno (45.000 €). La risposta arriva dopo nove giorni; una volta su quattro è «non ci sono uomini», i soldi tornano in cassa e la seconda volta è sì.
-- **L'inaugurazione**: nastro tricolore, vigili in divisa da cerimonia, gente che applaude. Se governa un giocatore il nastro lo taglia lui, con un clic; se no, a mezzogiorno, chi governa.
+- **L'inaugurazione**: nastro tricolore, vigili in divisa da cerimonia, gente che applaude. Se governa un giocatore il nastro lo taglia lui, con un clic; se no, a mezzogiorno, chi governa. Poi una benedizione breve, senza immagini, e il coro dei bambini della scuola: una melodia breve, scritta per la mod.
 - I piazzali (`presidi.json`, uno per ognuno dei diciassette comuni senza caserma) sono posti liberi trovati sulla mappa da `PresidiTest` con `TRAPANI_PRESIDI=1`: **dove sarebbe davvero un presidio non lo sappiamo**. La sala operativa si gioca sempre con le sedi di sempre.
 - Nell'app Provincia la pagina di ogni comune dice da dove vengono i vigili e in quanto, e la carta degli incendi elenca chi aspetta di più.
 
@@ -122,6 +134,9 @@ Costruito sulla pianta vera dell'edificio, più la torre di addestramento, su un
 Un clic sulla consolle o sulla mappa, dopo il corso da volontario, una volta al giorno. Un turno va dalle 8 alle 20 a due minuti al secondo: sei minuti veri, da 15 a 19 chiamate in tutta la terraferma. Si sceglie la chiamata, poi la sede: accanto a ognuna i minuti di strada, in verde se parte il mezzo giusto, in giallo il sostituto. Chi è fuori non c'è, e ogni tanto un mezzo è in officina. Punti: 100 se parte subito la sede migliore, tre in meno per ogni minuto in più; dopo 45 minuti ci va un altro comando.
 
 Il client gioca, il server rigioca tutto dalle scelte (`Centrale.rigioca`) e solo allora paga: una media falsa non passa. Provato su 40 turni: chi risponde subito fa in media 99, chi aspetta un quarto d'ora 62, chi non fa niente 0. **I minuti di strada sono un parametro di gioco** (2 più 1,25 per chilometro), non tempi reali di soccorso.
+
+### La radio, quando in strada ci sono altri giocatori (`Radio`)
+Se qualcuno ha preso il turno e guida un'autopompa, chi siede in sala operativa può prendere la radio (pulsante sulla stessa consolle). Quando arriva una chiamata per una squadra di giocatori la scheda compare a chi è alla radio, con le squadre libere e i loro chilometri: sceglie chi mandare, entro trenta secondi. Se non risponde va la più vicina, come sempre. Ogni chiamata assegnata vale 3,50 €.
 
 **I mezzi di ogni sede** stanno in `data/trapani_mafia/pompieri/flotta.json`, con targhe inventate: la bacheca li elenca e dice quali sono in strada. Quali e quanti ne abbia davvero ogni sede non è stato trovato (`verificato: false`).
 
@@ -168,6 +183,9 @@ Provato: chi sa il 95% delle risposte e corre in 30 secondi vince quasi sempre; 
 ## Il percorso della torre (`Percorso`, `CampoProve`)
 Nel cortile interno di Milo, dalle 8 alle 19, da chi tiene il cronometro: due sacchi di sabbia fino al segno, il muro da scavalcare, la trave senza toccare terra, il manichino in spalla fin dentro la torre, sedici blocchi di scala e la campana. Il tempo parte al fischio. Chi salta qualcosa viene richiamato e torna indietro; volare ferma il cronometro. I tempi migliori vanno alla bacheca insieme a quelli di tre colleghi inventati. Una corsa perfetta calcolata sul terreno vero dura 20 secondi. Pezzi in `tools/gen_esercitazioni.py`; anteprima con `TRAPANI_PAESE="vvf/percorso"`.
 
+### La calata con la corda (`Calata`, `CalataTorre`)
+Sulla cima della stessa torre c'è un imbraco. Prima tre domande (che cosa si guarda dell'imbraco, chi controlla il nodo, che cosa si dice prima di scavalcare), poi due corde: dalla cima al tetto della caserma, dal tetto al cortile. A metà della seconda pende un manichino: ci si ferma accanto, un clic, e si scende in due. **Chi lascia la corda non si fa male**: lo tiene la seconda corda, e ricomincia quel tratto. Il voto va da 2 a 10: meno un punto e mezzo per ogni risposta sbagliata, due per ogni scivolata, e qualcosa oltre i 50 secondi. Sono giochi di attenzione, non istruzioni per calarsi davvero.
+
 ## I ringraziamenti (`Grazie`, `Ringraziamenti`, `PaginaGrazie`)
 Chi dà una mano in un intervento, anche da passante, trova qualcosa alla bacheca di una sede dal giorno dopo: il biglietto di un bambino la prima volta, una torta alla quarta, una lettera alla Gazzetta all'ottava, un disegno in cornice alla tredicesima, la targa del Comune alla venticinquesima; poi una cosa piccola ogni dieci interventi. Le parole dipendono da che cosa è successo e da dove. La torta si taglia per tutti: otto fette, una a testa, e anche la squadra mangia. Disegno e targa si appendono in casa. **Mai soldi**: un test controlla che il codice dei ringraziamenti non tocchi l'economia.
 
@@ -188,13 +206,37 @@ Giorno 25 del ciclo, sul programma vero pubblicato dal Comando: messa in Cattedr
 La divisa e il berretto da cerimonia sono inventati, senza stemma.
 
 ## Porte aperte (`PorteAperte`, `InFesta`)
-Un sabato di giugno, giorno 12 del ciclo, dalle 9 alle 13 nel piazzale di Milo: otto bambini con l'elmo troppo grande si mettono in fila per buttare giù le fiamme dipinte della casetta di Pompieropoli, i genitori fotografano, un vigile mostra come si spegne una catasta di legna, dietro i coni. Il giocatore prova la lancia (sei getti, un cappellino) e, se è della squadra, distribuisce gli elmetti. La prova di evacuazione di una scuola resta da fare.
+Un sabato di giugno, giorno 12 del ciclo, dalle 9 alle 13 nel piazzale di Milo: otto bambini con l'elmo troppo grande si mettono in fila per buttare giù le fiamme dipinte della casetta di Pompieropoli, i genitori fotografano, un vigile mostra come si spegne una catasta di legna, dietro i coni. Il giocatore prova la lancia (sei getti, un cappellino) e, se è della squadra, distribuisce gli elmetti.
+
+## La prova a scuola (`ProvaScuola`, `InScuola`)
+Due mattine l'anno, una in primavera e una in autunno (giorni 10 e 22, per metà dei comuni 11 e 24), dalle 9 alle 12. Sul prato o sul marciapiede davanti a una scuola c'è il cartello verde del punto di raccolta, una vigile o un vigile con il cronometro, la maestra.
+
+1. Chi clicca sul cartello **dà il via**; se nessuno lo fa, alle 11:12 comincia da sola. Tre squilli lunghi.
+2. Undici bambini escono uno dietro l'altro e si mettono in due file davanti al cartello.
+3. **La conta**: «In classe erano dodici, quanti ce ne sono qui?» Chi sbaglia riconta, la seconda volta la maestra conta con lui.
+4. **Ne manca sempre uno.** Uno solo va a prenderlo alla porta. Aveva le sue ragioni: la merenda, il bagno, un problema da finire, la porta tenuta aperta agli altri.
+5. Il tempo totale, un applauso. Niente soldi: due punti di stima in città e, prima o poi, un disegno alla bacheca. Se il giocatore se ne va fa tutto la maestra.
+
+**La strada è vera**: si esce dalla porta dell'edificio della scuola e si cammina solo su marciapiedi e cortili, mai attraverso una carreggiata, un recinto o uno scalino alto (`ProvaScuola.davanti` la cerca passo per passo). Funziona in 21 comuni; in Valderice, Buseto Palizzolo, Calatafimi e Vita la mappa non segna scuole. In un caso (Campobello) si esce dal cortile, da una porta con il maniglione. I giorni compaiono tra gli appuntamenti dell'app Provincia. Nella realtà le prove le organizza la scuola: orari, distanze e domande sono del gioco.
 
 ## La manutenzione (`Manutenzione`, `Officina`, `PaginaOfficina`)
 - **Il controllo del mattino**: dalle 7 alle 12, alla bacheca di ogni sede, per chi ha fatto il corso o è di mestiere, una volta al giorno. Sette strumenti da leggere sull'autopompa, ognuno con il suo intervallo: si segna che cosa è fuori e si firma. **Gli intervalli sono numeri di gioco.** Tre mattine su cinque c'è qualcosa che non va.
 - **Trovato**: il mezzo va in officina per quel giorno e il suo posto davanti alla caserma resta vuoto. Un controllo giusto vale 9 €.
 - **Sfuggito**: salta fuori nel turno dello stesso giorno. Dopo il primo intervento il mezzo si ferma, e il turno finisce lì.
 - **Gli altri mezzi**: da soli finiscono in officina circa 13 giorni su cento, 21 a Pantelleria, dove sono più vecchi. La bacheca dice quale; a Milo lo si vede in officina con due vigili che ci lavorano, e alle chiamate va il sostituto. Una sede con un solo mezzo non lo perde mai.
+
+### Usura, tagliando e lavaggio (`Usura`, `Usure`)
+Ogni autopompa ricorda i chilometri fatti dai giocatori, le ore di pompa e i giorni passati. A 900 chilometri, 30 ore o 56 giorni (**numeri di gioco**) andrebbe in officina: dal 60% la bacheca lo dice, dall'85% rischia di fermarsi per strada. Il pulsante «Chiedi il tagliando per domani» la manda in officina per un giorno. Si sporca di più con il fuoco e in campagna; un pulsante alla bacheca mette quattro secchi intorno al mezzo: a ogni lato sapone, spazzola e acqua, in quest'ordine. Un mezzo pulito dura un poco di più.
+
+## La falegnameria bruciata (`Ricostruzione`, `Capannoni`, `Capannone`, `PaginaCapannone`)
+In dieci comuni, dove la mappa segna una zona di lavoro o ai margini del paese, c'è una falegnameria inventata: pilastri di mattoni, tetto di lamiera, sega da banco, porte finite che aspettano le case. Una volta l'anno, nella notte del giorno 13 del ciclo, **una** brucia, ogni anno in un comune diverso. Dentro non c'è mai nessuno, e perché sia bruciata non si dice.
+
+- **Le tre carte**: il rapporto, da chiedere alla bacheca della sede che è intervenuta; tre foto, alla trave caduta, alle lamiere e a quel che era pronto; la perizia, cioè la somma dei danni da fare giusta. Con le carte i lavori cominciano anche cinque giorni prima.
+- **I conti tornano sempre**: cinque voci di danno, il 10% di franchigia, tre decimi del resto subito, il saldo alla fine. Sono numeri di gioco.
+- **I lavori** durano otto giorni: muri, tetto, intonaco, con il ponteggio e la betoniera. Chi vuole porta i mattoni dal bancale al muratore, quattro viaggi, 35 €, una volta al giorno: ogni turno è un giorno in meno, al massimo tre.
+- **La riapertura**: il paese davanti alla porta, chi ha aiutato riceve un messaggio, la Gazzetta ne scrive. Provato: da sola riapre dopo 14 giorni, con una mano dopo 6.
+
+I posti (`capannoni.json`) li cerca `RicostruzioneTest` con `TRAPANI_CAPANNONI=1`.
 
 ## La prevenzione (`provincia/prevenzione`)
 Costi, multe e scadenze stanno in `data/trapani_mafia/pompieri/prevenzione.json` con `verificato: false`: **sono numeri di gioco**, quelli veri dipendono dall'attività e dal Comune.
@@ -220,7 +262,7 @@ Quello che si muove (`vehicles/Opera`, `vehicles/client/Attrezzi`):
 - **Carro soccorso**: le serrande si arrotolano sugli attrezzi, la torre faro sale.
 - Il server manda solo il punto e l'istante in cui comincia; il movimento lo calcola il client.
 
-Altri modelli: gatto `tools/gen_gatto.py`; attrezzi in strada `tools/gen_pompieri.py` (31 pezzi); divisa `gen_aspetti.py`; elmo `gen_accessori.py`; sirena, gong, miagolii, cesoia e braccio idraulico `gen_suoni.py`.
+Altri modelli: corda, imbraco, boa, crepa, puntoni, porta antipanico, falegnameria `tools/gen_soccorsi_pezzi.py` (24 pezzi); gatto `tools/gen_gatto.py`; attrezzi in strada `tools/gen_pompieri.py` (31 pezzi); divisa `gen_aspetti.py`; elmo `gen_accessori.py`; sirena, gong, miagolii, cesoia e braccio idraulico `gen_suoni.py`.
 
 ## Provarla
-`/trapani pompieri <caso>` (operatori) la fa succedere vicino. Nell'incendio in appartamento lo schermo della maschera si disegna con `TermocameraTest` e `tools/preview_sala.py ... maschera su=immagine.png`. Anteprima fuori dal gioco: `TRAPANI_PAESE="vvf/<caso>/<x>/<z>/<seme>[/<passo>]"` con `CityPreviewTest`, che scrive anche dove si fermano i mezzi e gli angoli del braccio. Bacheca di una sede: `vvf/sede/<id>`. Il comando: `TRAPANI_ANTEPRIMA="caserma:5636,772,5764,900"`. La sala operativa: `SalaScreenTest`, poi `tools/preview_sala.py`, che disegna quello che disegna il gioco. **Non è mai stata vista nel gioco**: da controllare per primi la corsa dei mezzi nel traffico e la loro fila, i vigili che raggiungono il loro posto, la scala che sale, la guida e l'altezza del sedile.
+`/trapani pompieri <caso>` (operatori) la fa succedere vicino. Nell'incendio in appartamento lo schermo della maschera si disegna con `TermocameraTest` e `tools/preview_sala.py ... maschera su=immagine.png`. Anteprima fuori dal gioco: `TRAPANI_PAESE="vvf/<caso>/<x>/<z>/<seme>[/<passo>]"` con `CityPreviewTest`, che scrive anche dove si fermano i mezzi e gli angoli del braccio. Bacheca di una sede: `vvf/sede/<id>`; torre con le corde: `vvf/percorso`; scuola: `vvf/scuola/<comune>`; falegnameria: `vvf/capannone/<comune>/<INTERO|BRUCIATO|CANTIERE>/<0-3>` (con `TRAPANI_ORA`). Il comando: `TRAPANI_ANTEPRIMA="caserma:5636,772,5764,900"`. La sala operativa: `SalaScreenTest`, poi `tools/preview_sala.py`, che disegna quello che disegna il gioco. **Non è mai stata vista nel gioco**: da controllare per primi la corsa dei mezzi nel traffico e la loro fila, i vigili che raggiungono il loro posto, la scala che sale, la guida e l'altezza del sedile.

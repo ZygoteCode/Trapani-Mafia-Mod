@@ -75,6 +75,11 @@ final class Comparse {
 					fumo(city, ParticleTypes.WHITE_ASH, x + p.wx() * 0.8 + p.px() * 2, y, z + p.wz() * 0.8 + p.pz() * 2, 24, 0.5, 0.1, 0.5, 0.02);
 				}
 			}
+			case CREPA -> {
+				if (!over && (!there || c.lavoro.passo() < 2) && city.getGameTime() / 20 % 4 == 0) {
+					fumo(city, ParticleTypes.WHITE_ASH, x + p.wx() * 0.7 + p.px() * 2.5, CityTerrain.standY(p.x() + p.wx(), p.z() + p.wz()) + 2.4, z + p.wz() * 0.7 + p.pz() * 2.5, 14, 0.4, 0.5, 0.4, 0.01);
+				}
+			}
 			case INCIDENTE -> {
 				mette(city, c, over);
 				if (there && c.lavoro.passo() == 2 && auto.size() > 1) {

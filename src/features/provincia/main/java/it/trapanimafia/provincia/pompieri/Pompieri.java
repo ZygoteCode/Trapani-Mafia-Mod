@@ -103,6 +103,8 @@ public final class Pompieri implements DialogueOptions.Provider {
 		Dispersi ricerca;
 		/** Who is out at sea, null for the other calls. */
 		InMare mare;
+		/** What lies on the sea bed, null for the other calls. */
+		SulFondo fondo;
 		/** The middle of the thing the animal is in: {x, z}. */
 		double[] centro;
 		/** The water of the trucks, in litres; whether the hose of a hydrant is on, whether it has been asked for. */
@@ -128,6 +130,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 			casa = InCasa.di(posto);
 			ricerca = Dispersi.di(posto, clock);
 			mare = InMare.di(posto, clock);
+			fondo = SulFondo.di(posto);
 			da = now;
 		}
 
@@ -179,6 +182,13 @@ public final class Pompieri implements DialogueOptions.Provider {
 		InFesta.register();
 		Ringraziamenti.register();
 		NastroPresidio.register();
+		Usure.register();
+		Radio.register();
+		CalataTorre.register();
+		SulFondo.register();
+		Sgomberi.register();
+		InScuola.register();
+		Capannoni.register();
 		DialogueOptions.register(new Pompieri());
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
@@ -202,6 +212,12 @@ public final class Pompieri implements DialogueOptions.Provider {
 			InFesta.clear();
 			Ringraziamenti.clear();
 			NastroPresidio.clear();
+			Usure.clear();
+			Radio.clear();
+			CalataTorre.clear();
+			Sgomberi.clear();
+			InScuola.clear();
+			Capannoni.clear();
 			VitaCaserma.clear();
 			SalaOperativa.clear();
 			giorno = Long.MIN_VALUE;
@@ -252,8 +268,8 @@ public final class Pompieri implements DialogueOptions.Provider {
 				long clock = city.getOverworldClockTime();
 				long day = CityCalendar.day(clock);
 				double hour = CityCalendar.hour(clock);
-				return PaginaSede.di(s, day, hour, aiutanti.di(city.getServer()), new PaginaSede.Chi(TurnoVolontario.di(p), p.getUUID().toString(), TurnoVolontario.inTurno(p), TurnoVolontario.perche(p, s, day, hour), Officina.puo(p, day, hour), Ringraziamenti.di(p).pronti(day).size()), inStrada(s),
-						s.id().equals("birgi") ? new PaginaSede.Pista(PistaBirgi.migliori(city), PistaBirgi.perche(p, hour)) : null);
+				return Capannoni.aggiunge(Sgomberi.aggiunge(Usure.aggiunge(PaginaSede.di(s, day, hour, aiutanti.di(city.getServer()), new PaginaSede.Chi(TurnoVolontario.di(p), p.getUUID().toString(), TurnoVolontario.inTurno(p), TurnoVolontario.perche(p, s, day, hour), Officina.puo(p, day, hour), Ringraziamenti.di(p).pronti(day).size()), inStrada(s),
+						s.id().equals("birgi") ? new PaginaSede.Pista(PistaBirgi.migliori(city), PistaBirgi.perche(p, hour)) : null), s, volontario(p) || Carriere.di(p).inServizio(), day, hour), s, day), s, day);
 			}
 
 			@Override
@@ -276,6 +292,13 @@ public final class Pompieri implements DialogueOptions.Provider {
 					return;
 				}
 				if (s != null && p.level() instanceof ServerLevel city && city.dimension() == TrapaniWorld.LEVEL && Math.hypot(p.getX() - s.bx(), p.getZ() - s.bz()) < 12) {
+					if (Usure.tasto(p, city, s, action)) {
+						return;
+					}
+					if (action.equals("capannone")) {
+						Capannoni.rapporto(p, city);
+						return;
+					}
 					if (action.equals("controlli")) {
 						Officina.apre(p, s);
 						return;
@@ -376,9 +399,16 @@ public final class Pompieri implements DialogueOptions.Provider {
 			Carriere.tick(city);
 			Ringraziamenti.tick(city);
 			NastroPresidio.tick(city);
+			Usure.tick(city);
+			Radio.tick(city);
+			Sgomberi.tick(city);
+			InScuola.tick(city);
+			Capannoni.tick(city);
 		}
 		Ringraziamenti.mangiano(city, now);
 		CampoProve.tick(city, now);
+		CalataTorre.tick(city, now);
+		NastroPresidio.canta(city, now);
 		InFesta.tick(city, now);
 		Rimessa.tick(city, now);
 		InMare.porto(city, now);
@@ -413,6 +443,9 @@ public final class Pompieri implements DialogueOptions.Provider {
 			}
 			if (c.mare != null) {
 				c.mare.tick(city, c, now);
+			}
+			if (c.fondo != null) {
+				c.fondo.tick(city, c, now);
 			}
 			if (now % 20 == Math.floorMod(c.id * 7, 20)) {
 				secondo(city, c, now);
@@ -522,6 +555,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 		c.casa = InCasa.di(here);
 		c.ricerca = Dispersi.di(here, city.getOverworldClockTime());
 		c.mare = InMare.di(here, city.getOverworldClockTime());
+		c.fondo = SulFondo.di(here);
 		c.centro = null;
 		return true;
 	}
@@ -573,6 +607,9 @@ public final class Pompieri implements DialogueOptions.Provider {
 		if (c.mare != null) {
 			c.mare.secondo(city, c, now);
 		}
+		if (c.fondo != null) {
+			c.fondo.secondo(city, c, now);
+		}
 		c.comparse.secondo(city, c);
 		vicino(city, c, now);
 		switch (c.stato) {
@@ -597,7 +634,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 				squadra(city, c);
 				passo(city, c, now);
 				// on a shift one is one of the crew: without one's hands it takes twice as long
-				if (now - c.da > 100 && acqua(city, c) && (c.casa != null ? !c.casa.piano(now) : c.ricerca != null ? !c.ricerca.piano(city, c, now) : c.mare != null ? !c.mare.piano(c) : c.guidatore == null || now / 20 % 2 == 0)) {
+				if (now - c.da > 100 && acqua(city, c) && (c.casa != null ? !c.casa.piano(now) : c.ricerca != null ? !c.ricerca.piano(city, c, now) : c.mare != null ? !c.mare.piano(c) : c.fondo != null ? !c.fondo.piano(c) : c.guidatore == null || now / 20 % 2 == 0)) {
 					c.lavoro.secondo();
 				}
 				if (c.lavoro.caso.piano()) {
@@ -830,6 +867,9 @@ public final class Pompieri implements DialogueOptions.Provider {
 		if (c.posto.caso().animale()) {
 			Ospiti.arriva(city, c, day);
 		}
+		if (c.posto.caso() == Caso.CREPA) {
+			Sgomberi.nuovo(city, c.posto, c.comune, day);
+		}
 		for (ServerPlayer p : city.players()) {
 			boolean helped = c.lavoro.mani.getOrDefault(p.getUUID(), 0) > 0, called = p.getUUID().equals(c.chi);
 			if (c.far(p) < 40) {
@@ -872,6 +912,9 @@ public final class Pompieri implements DialogueOptions.Provider {
 		}
 		if (c.mare != null) {
 			c.mare.chiude(c);
+		}
+		if (c.fondo != null) {
+			c.fondo.chiude();
 		}
 		RIMASTE.addAll(c.comparse.lascia(seen));
 		Volontari.sparisce(c.key());
@@ -920,7 +963,14 @@ public final class Pompieri implements DialogueOptions.Provider {
 		long now = city.getGameTime();
 		int step = c.lavoro.passo();
 		// the bottles of air: who has done the course goes in
-		if (piece.equals("autorespiratori_vvf") && c.stato == Stato.AL_LAVORO && now - c.da > 60 && step <= 1 && TurnoVolontario.di(p) != null && TurnoVolontario.di(p).abilitato()) {
+		if (piece.equals("autorespiratori_vvf") && c.fondo != null) { // or down to the sea bed
+			if (c.stato == Stato.AL_LAVORO && now - c.da > 60 && step <= 1 && c.fondo.scende(p, c)) {
+				if (step == 0) {
+					c.lavoro.avanza(999);
+				}
+				return Esito.BENE;
+			}
+		} else if (piece.equals("autorespiratori_vvf") && c.stato == Stato.AL_LAVORO && now - c.da > 60 && step <= 1 && TurnoVolontario.di(p) != null && TurnoVolontario.di(p).abilitato()) {
 			Pagine.mostra(p, "vvf_dentro:" + c.id);
 			return Esito.BENE;
 		}
@@ -952,10 +1002,10 @@ public final class Pompieri implements DialogueOptions.Provider {
 			case "ramo_caduto", "albero_caduto" -> SoundEvents.AXE_STRIP.value();
 			case "estintore" -> SoundEvents.FIRE_EXTINGUISH;
 			case "manichetta_stesa", "idrante_colonna" -> SoundEvents.GENERIC_SPLASH;
-			case "cunei_legno", "puntelli_vvf", "calcinacci" -> SoundEvents.WOODEN_TRAPDOOR_CLOSE;
+			case "cunei_legno", "puntelli_vvf", "calcinacci", "puntone_legno" -> SoundEvents.WOODEN_TRAPDOOR_CLOSE;
 			case "cesoia_idraulica" -> CESOIA;
 			case "contatore_gas", "valigetta_vvf", "cassonetto_bruciato" -> SoundEvents.IRON_TRAPDOOR_OPEN;
-			case "barella_vvf", "zaino_ricerca", "cima_gommone", "salvagente_vvf", "brache_gru", "nastro_vvf", "cono_stradale", "autorespiratori_vvf", "cassa_coperte" -> SoundEvents.ARMOR_EQUIP_LEATHER.value();
+			case "barella_vvf", "zaino_ricerca", "cima_gommone", "salvagente_vvf", "brache_gru", "nastro_vvf", "cono_stradale", "autorespiratori_vvf", "cassa_coperte", "boa_sub", "valigie_sgombero" -> SoundEvents.ARMOR_EQUIP_LEATHER.value();
 			default -> SoundEvents.BAMBOO_WOOD_BUTTON_CLICK_ON;
 		};
 	}

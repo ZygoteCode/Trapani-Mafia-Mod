@@ -28,12 +28,18 @@ public record Aspetto(List<Strato> layers, int skin, int hair, int eyes, int lip
 	/** The shades of who comes from elsewhere (Origine.skin): olive and brown, dark, fair. The first is the Mediterranean one above. */
 	private static final int[][] SKINS = {SKIN, {0xD7A67E, 10, 0xC8956C, 24, 0xB78458, 28, 0xA06E48, 22, 0x87593A, 12, 0x6E4630, 4},
 			{0x8A5A3C, 10, 0x744A30, 26, 0x5E3A26, 32, 0x4A2E1E, 24, 0x3A2418, 8}, {0xF6DCC8, 18, 0xF2D0B4, 32, 0xEAC2A0, 30, 0xE0B48E, 20}};
-	private static final int[] DARK_EYES = {0x2A1C12, 40, 0x3A2818, 40, 0x4E3620, 20};
+	private static final int[] DARK_EYES = {0x2A1C12, 40, 0x3A2818, 40, 0x4E3620, 20}, FAIR_EYES = {0x3A2818, 14, 0x4E3620, 16, 0x6A5A30, 14, 0x46683E, 18, 0x4A6C92, 24, 0x6C7A80, 14};
 	private static final int[] HAIR = {0x1E1A18, 20, 0x33261E, 24, 0x4A3526, 20, 0x5E4430, 12, 0x6E4A2E, 8, 0x8A5F3A, 6, 0xA97E4E, 4, 0xC9A468, 2, 0x7A3322, 2};
 	private static final int[] DYED = {0xC9A468, 10, 0xDCC08A, 6, 0x7A3322, 8, 0x9A4A2E, 6, 0x4A2A3A, 4, 0x1E1A18, 6};
+	/** The hair goes with the shades of the skin: the olive and the dark ones have it dark, the fair ones often fair. The dyes too, and the lips. */
+	private static final int[][] HAIRS = {HAIR, {0x15110F, 40, 0x1E1A18, 34, 0x33261E, 20, 0x4A3526, 6}, {0x100D0C, 60, 0x1A1614, 34, 0x2A201A, 6},
+			{0x33261E, 10, 0x4A3526, 16, 0x6E4A2E, 18, 0x8A5F3A, 16, 0xA97E4E, 16, 0xC9A468, 14, 0xDCC08A, 6, 0x7A3322, 4}};
+	private static final int[][] DYES = {DYED, {0x15110F, 18, 0x4A2A3A, 6, 0x5E2A1E, 8, 0x5E4430, 6}, {0x100D0C, 20, 0x3E2230, 6, 0x4A2218, 5}, DYED};
 	private static final int[] GREY = {0x6E6A66, 6, 0x8C8884, 10, 0xB4B0AC, 12, 0xDEDBD6, 8};
 	private static final int[] EYES = {0x3A2818, 30, 0x4E3620, 26, 0x6A5A30, 12, 0x46683E, 7, 0x4A6C92, 7, 0x6C7A80, 3};
 	private static final int[] MEN_LIPS = {0xA8685A, 10, 0x9A5C50, 8, 0xB4766A, 6}, WOMEN_LIPS = {0xB86A60, 14, 0xB85A56, 10, 0xA84848, 8, 0xC0343C, 6, 0x8E3A4A, 4, 0xC87A80, 5};
+	private static final int[][] LIPS_M = {MEN_LIPS, {0x94584A, 10, 0x865044, 8, 0xA0665A, 6}, {0x6E4438, 10, 0x5E3A30, 8, 0x7A4E42, 6}, MEN_LIPS},
+			LIPS_F = {WOMEN_LIPS, {0xA05A50, 14, 0x9A4A48, 10, 0x8E3A4A, 6, 0xA84848, 6}, {0x7E4A40, 12, 0x6E4438, 10, 0x8E3A4A, 6, 0x9A3A3C, 4}, WOMEN_LIPS};
 
 	private static final int[] TOPS = {0xE9E7E0, 14, 0x26282E, 12, 0x2E3F66, 12, 0x4E6F9E, 8, 0x8FB2D3, 8, 0x6C7A58, 5, 0x3E6B52, 5, 0x8E3B3A, 6, 0xB9564A, 5, 0xD98E4A, 3, 0xE2C36A, 3, 0x8A6A9C, 3, 0xC98DA0, 4, 0x8C8577, 6, 0xC9B48E, 6, 0x5E4A3C, 4, 0x3F7C86, 4,
 			0xB7BCC2, 7};
@@ -100,8 +106,8 @@ public record Aspetto(List<Strato> layers, int skin, int hair, int eyes, int lip
 
 		Aspetto make() {
 			boolean child = age == 'c', old = age == 'e';
-			int skin = colour(SKINS[shades], born), eyes = colour(shades == 1 || shades == 2 ? DARK_EYES : EYES, born), lips = colour(female && !child ? WOMEN_LIPS : MEN_LIPS, born);
-			int chance = born.nextInt(100), natural = colour(HAIR, born), dyed = colour(DYED, born), grey = colour(GREY, born);
+			int skin = colour(SKINS[shades], born), eyes = colour(shades == 1 || shades == 2 ? DARK_EYES : shades == 3 ? FAIR_EYES : EYES, born), lips = colour((female && !child ? LIPS_F : LIPS_M)[shades], born);
+			int chance = born.nextInt(100), natural = colour(HAIRS[shades], born), dyed = colour(DYES[shades], born), grey = colour(GREY, born);
 			int hair = old ? (female && chance < 30 ? dyed : chance < 92 ? grey : natural) : age == 'a' ? (chance < 14 ? grey : female && chance < 36 ? dyed : natural) : female && !child && chance < 18 ? dyed : natural;
 			layers.add(new Strato("corpo", 0, 0));
 			add(piece(Guardaroba.VISI, born), 0, 0);

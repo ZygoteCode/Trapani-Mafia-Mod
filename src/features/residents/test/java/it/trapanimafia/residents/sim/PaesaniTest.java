@@ -101,4 +101,20 @@ class PaesaniTest {
 		}
 		assertTrue(!g.places().strollSpots.isEmpty() && !g.places().fields.isEmpty() && !g.places().churches.isEmpty());
 	}
+
+	/** In the towns too nobody is a doctor at twenty, and the priests are men who can be. */
+	@Test
+	void theJobsAreForWhoHasThem() {
+		int seen = 0;
+		for (Comuni.Profilo c : Comuni.all()) {
+			if (c.id().equals("trapani")) {
+				continue;
+			}
+			for (Resident r : Paesani.make(key(c), 7).census().residents()) {
+				seen++;
+				assertTrue(it.trapanimafia.residents.gen.Ruoli.suits(r, r.profession()), c.id() + ": " + r.fullName() + ", " + r.identity().age() + ", " + r.profession());
+			}
+		}
+		System.out.println("mestieri a posto per " + seen + " persone dei paesi");
+	}
 }

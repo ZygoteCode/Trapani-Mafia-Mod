@@ -49,6 +49,9 @@ public final class Agenda {
 				if (day - from < 3 && Sedute.oggi(c, day)) { // six towns every Thursday: only those that are near
 					out.add(new Voce(day, c.id(), "seduta", List.of()));
 				}
+				if (day - from < 4 && it.trapanimafia.provincia.pompieri.ProvaScuola.oggi(c, day)) {
+					out.add(new Voce(day, c.id(), "prova_scuola", List.of()));
+				}
 				if (s.paesi.get(c.id()).attesa == day) {
 					out.add(new Voce(day, c.id(), "ballottaggio", List.of()));
 				} else if (Elezioni.prossima(c, day) == day) {

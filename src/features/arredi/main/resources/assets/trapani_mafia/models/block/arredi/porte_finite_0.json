@@ -1,0 +1,168 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/soccorsi/porte_finite.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/falegname",
+    "particle": "trapani_mafia:block/arredi/falegname"
+  },
+  "elements": [
+    {
+      "name": "porta_0",
+      "from": [
+        1.0,
+        0.2,
+        12.6
+      ],
+      "to": [
+        14.0,
+        30.0,
+        14.0
+      ],
+      "rotation": {
+        "angle": 7,
+        "axis": "x",
+        "origin": [
+          1.0,
+          0.0,
+          12.6
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            2.6667,
+            4,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            5.3333,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            2.6667,
+            4,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            5.3333,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            5.3333,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            5.3333,
+            12,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "porta_1",
+      "from": [
+        9.4,
+        0.2,
+        10.8
+      ],
+      "to": [
+        22.4,
+        30.0,
+        12.2
+      ],
+      "rotation": {
+        "angle": 8,
+        "axis": "x",
+        "origin": [
+          9.4,
+          0.0,
+          10.8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            2.6667,
+            8,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            5.3333,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            2.6667,
+            8,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            5.3333,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            5.3333,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            5.3333,
+            12,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

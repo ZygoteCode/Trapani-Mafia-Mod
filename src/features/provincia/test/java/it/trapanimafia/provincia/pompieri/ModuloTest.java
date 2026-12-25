@@ -67,18 +67,21 @@ class ModuloTest {
 			return;
 		}
 		List<String> out = cortili().parallelStream().map(s -> {
-			CityRepository.Loaded data = CityRepository.over(s.x() - 110, s.z() - 110, s.x() + 110, s.z() + 110);
+			CityRepository.Loaded data = CityRepository.over(s.x() - 130, s.z() - 130, s.x() + 130, s.z() + 130);
+			it.trapanimafia.arredi.Town town = new it.trapanimafia.arredi.Town(Map.of());
 			Modulo.Dove best = null;
 			double least = Double.MAX_VALUE;
-			for (int reach = 36; reach <= 72 && best == null; reach += 36) {
+			for (int round = 0; round < 6 && best == null; round++) { // near, then farther; then the small one
+				int reach = new int[] {36, 72, 36, 72, 108, 108}[round];
+				boolean small = round == 2 || round == 3 || round == 5;
 				for (int k = 0; k < (2 * reach + 1) * (2 * reach + 1) * 4; k++) {
 					int dx = k / 4 % (2 * reach + 1) - reach, dz = k / 4 / (2 * reach + 1) - reach, way = k & 3;
 					{
-						Modulo.Dove d = new Modulo.Dove(s.bx() + dx, s.bz() + dz, way);
-						int[] before = Modulo.punto(d, Modulo.PORTA, -4);
+						Modulo.Dove d = new Modulo.Dove(s.bx() + dx, s.bz() + dz, way, small);
+						int[] before = Modulo.punto(d, d.porta(), -4);
 						// near the board, with its door towards the truck
 						double cost = Math.hypot(dx, dz) + 0.4 * Math.hypot(before[0] - s.mx(), before[1] - s.mz());
-						if (cost < least && libero(data, s, d)) {
+						if (cost < least && libero(data, s, d) && town.ciSta(data, Modulo.blocchi(d))) {
 							least = cost;
 							best = d;
 						}
@@ -86,7 +89,7 @@ class ModuloTest {
 				}
 			}
 			System.out.println("MODULO " + s.id() + " " + best + (best == null ? "" : " a " + Math.round(Math.hypot(best.x() - s.bx(), best.z() - s.bz())) + " blocchi dalla bacheca"));
-			return best == null ? null : String.format(java.util.Locale.ROOT, "\t[\"%s\", %d, %d, %d]", s.id(), best.x(), best.z(), best.way());
+			return best == null ? null : String.format(java.util.Locale.ROOT, "\t[\"%s\", %d, %d, %d%s]", s.id(), best.x(), best.z(), best.way(), best.piccolo() ? ", 1" : "");
 		}).filter(java.util.Objects::nonNull).sorted().toList();
 		Files.writeString(Path.of("src/features/provincia/main/resources/data/trapani_mafia/pompieri/moduli.json"), "[\n" + String.join(",\n", out) + "\n]\n");
 	}
@@ -101,7 +104,7 @@ class ModuloTest {
 				continue;
 			}
 			with++;
-			CityRepository.Loaded data = CityRepository.over(s.x() - 70, s.z() - 70, s.x() + 70, s.z() + 70);
+			CityRepository.Loaded data = CityRepository.over(s.x() - 130, s.z() - 130, s.x() + 130, s.z() + 130);
 			assertTrue(libero(data, s, d), s.id());
 			Map<BlockPos, BlockState> blocks = Modulo.blocchi(d);
 			int y = CityTerrain.standY(d.x(), d.z());
@@ -111,7 +114,7 @@ class ModuloTest {
 			}
 			Set<Long> seen = new HashSet<>();
 			ArrayDeque<int[]> queue = new ArrayDeque<>();
-			queue.add(Modulo.punto(d, Modulo.PORTA, -1));
+			queue.add(Modulo.punto(d, d.porta(), -1));
 			Set<Long> inside = new HashSet<>();
 			Modulo.dentro(d).forEach(c -> inside.add((long) c[0] << 32 | c[1] & 0xFFFFFFFFL));
 			while (!queue.isEmpty()) {
@@ -129,11 +132,11 @@ class ModuloTest {
 					}
 				}
 			}
-			assertTrue(seen.size() >= 13, s.id() + ": " + seen.size() + " columns to walk on");
+			assertTrue(seen.size() >= (d.piccolo() ? 6 : 13), s.id() + ": " + seen.size() + " columns to walk on");
 			int[] radio = Modulo.radio(d);
 			assertTrue(List.of(new int[][] {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}).stream().anyMatch(o -> seen.contains((long) (radio[0] + o[0]) << 32 | radio[1] + o[1] & 0xFFFFFFFFL)), s.id() + ": the chair is reached");
 		}
 		System.out.println("  moduli: " + with + " su " + cortili().size() + " sedi in un piazzale, " + new ArrayList<>(Modulo.tutti().keySet()));
-		assertTrue(with >= 15, "" + with);
+		assertEquals(cortili().size(), with, "every station in a yard has its cabin");
 	}
 }

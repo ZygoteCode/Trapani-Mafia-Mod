@@ -121,16 +121,22 @@ final class Officina {
 			SFUGGITI.put(p.getUUID(), new Sfuggito(s.id(), day, missed.iterator().next()));
 			return;
 		}
-		if (!wrong.isEmpty() && Flotta.di(s).size() > 1) { // it is mended today, and is back tomorrow
-			MinecraftServer server = p.level().getServer();
+		if (!wrong.isEmpty()) { // it is mended today, and is back tomorrow
+			segnala(p.level().getServer(), s, day);
+		}
+		if (!more) {
+			EconomyService.earn(p, PAGA, true, "trapani_mafia.ledger.vigile_controlli", "Vigili del fuoco");
+		}
+	}
+
+	/** The pumper of a station is in the workshop on a day: another goes in its place. A station with one truck keeps it, and is lent one. */
+	static void segnala(MinecraftServer server, Sedi.Sede s, long day) {
+		if (Flotta.di(s).size() > 1) {
 			Map<String, Long> all = new HashMap<>(segnalati.di(server));
 			all.values().removeIf(d -> d < day);
 			all.put(s.id(), day);
 			segnalati.salva(server, Map.copyOf(all));
 			Manutenzione.segnalati(all);
-		}
-		if (!more) {
-			EconomyService.earn(p, PAGA, true, "trapani_mafia.ledger.vigile_controlli", "Vigili del fuoco");
 		}
 	}
 

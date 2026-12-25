@@ -1,0 +1,36 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/soccorsi/fuliggine.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/falegname",
+    "particle": "trapani_mafia:block/arredi/falegname"
+  },
+  "elements": [
+    {
+      "name": "fumo",
+      "from": [
+        -16.0,
+        -16.0,
+        15.84
+      ],
+      "to": [
+        32.0,
+        16.0,
+        15.88
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            12,
+            13.3333
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

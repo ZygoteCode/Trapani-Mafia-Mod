@@ -82,6 +82,9 @@ public final class Scena {
 			case SCIAME -> List.of(a("sciame", p, 1, 0, p.alto(), out, -1, 0.82), a("scala_italiana", p, 1, 1, out, 0), a("arnia", p, 2, 0, 0, out, 0, RESTA), a("nastro_vvf", p, 4, -2, back, 0));
 			case DISPERSO -> List.of(a("mappa_ricerca", p, 0, 0, 0, out, 0, RESTA), a("zaino_ricerca", p, 2, -2, 0, out, 0, RESTA), a("drone_vvf", p, 1, 3, 0, out, 0, RESTA), a("cassa_coperte", p, 3, 4, back, 2));
 			case MARE -> List.of(a("cima_gommone", p, 0, 0, 0, back, 0, RESTA), a("salvagente_vvf", p, 1, 3, 0, out, 0, RESTA), a("cassa_coperte", p, 3, 4, back, 2));
+			case CREPA -> List.of(a("crepa_facciata", p, 1, 2, 0, out, -1, RESTA), a("nastro_vvf", p, 5, 0, back, 0), a("nastro_vvf", p, 2, 6, right, 0), a("vetrino_spia", p, 1, -2, 1, out, 0, RESTA), a("puntone_legno", p, 1, -3, 0, out, 2, RESTA),
+					a("puntone_legno", p, 1, 5, 0, out, 2, RESTA), a("valigie_sgombero", p, 3, -1, 0, out, 3, RESTA), a("ordinanza_sgombero", p, 1, 1, 1, out, 3, RESTA));
+			case FONDALE -> List.of(a("autorespiratori_vvf", p, 0, 0, 0, back, 0, RESTA), a("boa_sub", p, 1, 3, 0, out, 0, RESTA), a("cassa_coperte", p, 3, 4, back, 2));
 			case APPARTAMENTO -> List.of(a("autorespiratori_vvf", p, 3, 1, back, 0), a("manichetta_stesa", p, 2, -2, out, 0), a("nastro_vvf", p, 5, 0, back, 0), a("nastro_vvf", p, 2, 6, right, 0), a("ventilatore_vvf", p, 2, 0, back, 2),
 					a("cassa_coperte", p, 3, -4, back, 1));
 		};
@@ -116,6 +119,9 @@ public final class Scena {
 	/** Other places for a thing, near by, when its own is taken: a step this way or that. */
 	private static final int[][] INTORNO = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}, {2, 0}, {-2, 0}, {1, 1}, {-1, 1}, {1, -1}, {-1, -1}, {3, 0}, {0, 2}, {0, -2}};
 
+	/** What stands against the wall, or hangs on it: it may be moved along it. */
+	private static final Set<String> APPOGGIATE = Set.of("scala_italiana", "puntelli_vvf", "puntone_legno", "crepa_facciata", "vetrino_spia", "ordinanza_sgombero");
+
 	/** What has its place and no other: where that is taken, the thing is not there. */
 	private static final Set<String> FISSE = Set.of("ramo_gatto", "albero_caduto", "contatore_gas", "sciame", "pozzo_scoperto", "pozzo_treppiede", "fango_vvf");
 
@@ -125,15 +131,21 @@ public final class Scena {
 		for (int k = 0; k < all.size(); k++) {
 			Cosa c = all.get(k);
 			List<Supplier<Map<BlockPos, BlockState>>> others = new ArrayList<>();
-			boolean leans = c.pezzo().equals("scala_italiana") || c.pezzo().equals("puntelli_vvf");
+			boolean leans = APPOGGIATE.contains(c.pezzo());
 			if (leans && all.stream().anyMatch(o -> o.pezzo().equals("ramo_gatto") || o.pezzo().equals("sciame"))) { // on the other side of the branch
 				int[] d = {out(c.way())[1] * 2, -out(c.way())[0] * 2};
 				others.add(() -> altrove(c, d[0], d[1]).blocchi());
 			} else if (leans) { // against the wall: only along it
 				boolean x = c.way() == 0 || c.way() == 2;
+				int up = c.y() - CityTerrain.standY(c.x(), c.z()); // what hangs stays as high as it was
 				for (int k2 : new int[] {-4, 1, -5, 2, -1, 3, -6}) {
 					int d = k2 * ((x ? c.way() == 0 : c.way() == 1) ? 1 : -1);
-					others.add(() -> altrove(c, x ? d : 0, x ? 0 : d).blocchi());
+					others.add(() -> altrove(c, x ? d : 0, x ? 0 : d, up).blocchi());
+				}
+				for (int k2 : new int[] {0, -1, 1, -2, 2, -3, 3, -4, 4, -7, 7, -8, 8}) { // a sheet of paper finds a little of wall free higher up, or farther along
+					if (c.pezzo().equals("ordinanza_sgombero") || c.pezzo().equals("vetrino_spia")) {
+						others.add(() -> altrove(c, x ? k2 : 0, x ? 0 : k2, Math.abs(k2) > 6 ? up : up + 1).blocchi());
+					}
 				}
 			} else if (!FISSE.contains(c.pezzo())) {
 				for (int[] d : INTORNO) {
@@ -146,7 +158,11 @@ public final class Scena {
 	}
 
 	private static Cosa altrove(Cosa c, int dx, int dz) {
-		return new Cosa(c.pezzo(), c.x() + dx, CityTerrain.standY(c.x() + dx, c.z() + dz), c.z() + dz, c.way(), c.dal(), c.via());
+		return altrove(c, dx, dz, 0);
+	}
+
+	private static Cosa altrove(Cosa c, int dx, int dz, int up) {
+		return new Cosa(c.pezzo(), c.x() + dx, CityTerrain.standY(c.x() + dx, c.z() + dz) + up, c.z() + dz, c.way(), c.dal(), c.via());
 	}
 
 	/** The step of one of the ways of {@link #verso}. */
@@ -179,7 +195,7 @@ public final class Scena {
 
 	/** Where whoever has called waits: away from the tape. */
 	public static int[] vicino(Posto p) {
-		boolean tree = p.caso().dove == Caso.Dove.ALBERO, wide = p.caso() == Caso.GAS || p.caso() == Caso.CORNICIONE || p.caso() == Caso.APPARTAMENTO;
+		boolean tree = p.caso().dove == Caso.Dove.ALBERO, wide = p.caso() == Caso.GAS || p.caso() == Caso.CORNICIONE || p.caso() == Caso.APPARTAMENTO || p.caso() == Caso.CREPA;
 		int out = wide ? 6 : 2, side = tree ? 4 : wide ? -3 : -4;
 		return new int[] {p.x() + p.wx() * out + p.px() * side, p.z() + p.wz() * out + p.pz() * side};
 	}

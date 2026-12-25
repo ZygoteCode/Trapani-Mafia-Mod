@@ -18,10 +18,10 @@ import java.util.HashMap;
 import java.util.Map;
 
 /** Some chunks of the city built for a test, looked at as a world: what is put up in the streets is tried on the real ground. */
-final class Town implements BlockGetter {
+public final class Town implements BlockGetter {
 	private final Map<Long, ProtoChunk> chunks = new HashMap<>();
 
-	Town(int x0, int z0, int x1, int z1) throws Exception {
+	public Town(int x0, int z0, int x1, int z1) throws Exception {
 		CityRepository.Loaded city = CityRepository.get();
 		for (int cz = z0 >> 4; cz <= z1 >> 4; cz++) {
 			for (int cx = x0 >> 4; cx <= x1 >> 4; cx++) {
@@ -32,7 +32,7 @@ final class Town implements BlockGetter {
 		}
 	}
 
-	Town(Map<Long, ProtoChunk> built) {
+	public Town(Map<Long, ProtoChunk> built) {
 		chunks.putAll(built);
 	}
 
@@ -46,7 +46,7 @@ final class Town implements BlockGetter {
 	}
 
 	/** Builds what is still missing under some blocks: for who looks at one thing in each of many towns. */
-	void prepara(CityRepository.Loaded city, java.util.Set<BlockPos> blocks) throws Exception {
+	public void prepara(CityRepository.Loaded city, java.util.Set<BlockPos> blocks) throws Exception {
 		for (BlockPos p : blocks) {
 			if (!has(p.getX(), p.getZ())) {
 				ProtoChunk chunk = new ProtoChunk(new ChunkPos(p.getX() >> 4, p.getZ() >> 4), UpgradeData.EMPTY, LevelHeightAccessor.create(-64, 960), GameBlocks.containers(), null);
@@ -54,6 +54,16 @@ final class Town implements BlockGetter {
 				chunks.put(key(p.getX() >> 4, p.getZ() >> 4), chunk);
 			}
 		}
+	}
+
+	/** Whether something finds its room on the ground as the generator builds it, with its trees, its lamps, its walls: for who looks for a place. */
+	public boolean ciSta(CityRepository.Loaded city, Map<BlockPos, BlockState> blocks) {
+		try {
+			prepara(city, blocks.keySet());
+		} catch (Exception e) {
+			throw new IllegalStateException(e);
+		}
+		return SetUps.fits(this, blocks);
 	}
 
 	static long key(int cx, int cz) {
@@ -96,7 +106,7 @@ final class Town implements BlockGetter {
 	}
 
 	/** Puts up what finds its room, as the game does. @return whether it did */
-	boolean raise(SetUps.SetUp s) {
+	public boolean raise(SetUps.SetUp s) {
 		java.util.function.Predicate<Map<BlockPos, BlockState>> built = m -> m.keySet().stream().allMatch(p -> has(p.getX(), p.getZ()));
 		Map<BlockPos, BlockState> blocks = built.test(s.blocks().get()) ? s.fitting(this, built) : null;
 		if (blocks == null) {

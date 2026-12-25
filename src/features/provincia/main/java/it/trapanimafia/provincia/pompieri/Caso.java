@@ -58,7 +58,12 @@ public enum Caso {
 	/** Somebody who has not come back from the country: the map, the dog, the blankets ({@link Dispersi}). */
 	DISPERSO(Dove.CAMPO, false, List.of(VehicleType.FURGONE_VVF, VehicleType.AUTOPOMPA), new Passo("mappa_ricerca", 26, Gesto.INDICA), new Passo("zaino_ricerca", 150, Gesto.CHIACCHIERA), new Passo("cassa_coperte", 14, Gesto.PORGE)),
 	/** Somebody the wind has taken out to sea: the rope of the dinghy, the ring, the blankets ({@link InMare}). */
-	MARE(Dove.RIVA, true, List.of(VehicleType.FURGONE_VVF), new Passo("cima_gommone", 14, Gesto.TIRA_CORDA), new Passo("salvagente_vvf", 60, Gesto.INDICA), new Passo("cassa_coperte", 12, Gesto.PORGE));
+	MARE(Dove.RIVA, true, List.of(VehicleType.FURGONE_VVF), new Passo("cima_gommone", 14, Gesto.TIRA_CORDA), new Passo("salvagente_vvf", 60, Gesto.INDICA), new Passo("cassa_coperte", 12, Gesto.PORGE)),
+	/** An old house that has cracked: the tape, the glass across the crack, the raking shores, the suitcases of who has to sleep somewhere else ({@link Dissesto}). */
+	CREPA(Dove.PORTA, true, List.of(VehicleType.AUTOPOMPA, VehicleType.CARRO_SOCCORSO), new Passo("nastro_vvf", 10, Gesto.INDICA), new Passo("vetrino_spia", 14, Gesto.SCRIVE), new Passo("puntone_legno", 28, Gesto.REGGE),
+			new Passo("valigie_sgombero", 18, Gesto.PORGE)),
+	/** Something on the sea bed that somebody wants back: the bottles, the line of the float, the blankets ({@link SulFondo}). */
+	FONDALE(Dove.RIVA, false, List.of(VehicleType.FURGONE_VVF), new Passo("autorespiratori_vvf", 14, Gesto.REGGE), new Passo("boa_sub", 48, Gesto.TIRA_CORDA), new Passo("cassa_coperte", 10, Gesto.PORGE));
 
 	/** By what one looks for a place for it. */
 	public enum Dove {

@@ -30,7 +30,13 @@ import java.util.Set;
 
 /** The morning a post is opened in a far town (phase 26 [VF-33]): the ribbon before the pumper, the crew in their dress uniform, the people who clap, some children; who governs cuts it, and if it is a player, they do. Server thread. */
 final class NastroPresidio {
-	private static final double DALLE = 10.4, TAGLIO = 12, FINE = 12.8;
+	private static final double DALLE = 10.4, TAGLIO = 12, FINE = 13;
+	/** After the ribbon: the blessing, for whoever gets on that pumper; then the children of the school sing. */
+	static final double BENEDIZIONE = 12.1, CORO = 12.32, CORO_FINE = 12.72;
+	/** How many children; the song they have made themselves, by the notes of a flute: -1 a breath. A tune of ours. */
+	private static final int BAMBINI = 8;
+	static final int[] CANTO = {6, 8, 10, 13, 10, 8, 6, -1, 8, 10, 11, 15, 13, 11, 10, -1, 6, 10, 13, 18, 17, 15, 13, -1, 11, 10, 8, 10, 8, 6, 6, -1};
+	private static final int NOTA = 7;
 	/** The posts whose ribbon has been cut today, whose people have been told. */
 	private static final Set<String> TAGLIATI = new HashSet<>(), DETTI = new HashSet<>();
 
@@ -80,6 +86,8 @@ final class NastroPresidio {
 			if (!on) {
 				if (DETTI.remove(key)) {
 					Volontari.congeda(key);
+					Volontari.congeda(key + "/coro");
+					Volontari.congeda(key + "/parroco");
 					TAGLIATI.remove(post.id());
 				}
 				continue;
@@ -94,6 +102,7 @@ final class NastroPresidio {
 					tagliato(city, post);
 				}
 			}
+			coro(city, post, key, hour);
 			int[] mid = davanti(post, 6, 0);
 			Volontari.tiene(city, key, mid[0], mid[1], 14, true, 2_500, r -> r.identity().age() >= 6 && r.identity().age() <= 76, (e, k) -> {
 				boolean crew = k < 3;
@@ -106,6 +115,62 @@ final class NastroPresidio {
 				e.setTarget(at[0], at[1], Activity.VISIT, 1);
 				e.getLookControl().setLookAt(crew ? davanti(post, 12, 0)[0] : post.mx(), e.getEyeY(), crew ? davanti(post, 12, 0)[1] : post.mz());
 			});
+		}
+	}
+
+	/** The parish priest, a little aside; the children in two rows with their teacher before them. */
+	private static void coro(ServerLevel city, Sedi.Sede post, String key, double hour) {
+		int[] priest = davanti(post, 5, -3.4), choir = davanti(post, 6, 4.4);
+		boolean blessing = hour >= BENEDIZIONE && hour < CORO, singing = hour >= CORO && hour < CORO_FINE;
+		if (hour >= BENEDIZIONE && DETTI.add("detto/" + post.id())) {
+			dice(city, post, 60, Component.translatable(Pompieri.K + "nastro.benedizione"));
+		}
+		if (singing && DETTI.add("canto/" + post.id())) {
+			dice(city, post, 60, Component.translatable(Pompieri.K + "nastro.coro"));
+		}
+		if (hour >= CORO_FINE) {
+			DETTI.remove("detto/" + post.id());
+			DETTI.remove("canto/" + post.id());
+		}
+		Volontari.tiene(city, key + "/parroco", priest[0], priest[1], 1, true, 2_500, r -> !r.identity().female() && r.identity().age() >= 34 && r.identity().age() <= 74, (e, k) -> {
+			CitizenAccessories.part(e, Abito.PRETE, null, null, null, blessing ? null : Gesto.MANI_DIETRO);
+			e.setTarget(priest[0], priest[1], Activity.VISIT, 1);
+			e.getLookControl().setLookAt(post.mx(), e.getEyeY(), post.mz());
+			if (blessing && city.getGameTime() % 60 < 20) {
+				e.gesture(Gesto.SALUTA);
+			}
+		});
+		Volontari.tiene(city, key + "/coro", choir[0], choir[1], BAMBINI + 1, true, 2_500, r -> r.identity().age() >= 7 && r.identity().age() <= 11, (e, k) -> {
+			int[] at = k == BAMBINI ? davanti(post, 4.6, 4.4) : davanti(post, 6 + k / 4 * 1.2, 3 + k % 4);
+			CitizenAccessories.part(e, Abito.SCOLARO, null, null, null, null);
+			e.setTarget(at[0], at[1], Activity.VISIT, 1);
+			int[] look = davanti(post, 14, 0);
+			e.getLookControl().setLookAt(look[0], e.getEyeY(), look[1]);
+			if (singing && k < BAMBINI && (city.getGameTime() / 20 + k) % 3 == 0) {
+				city.sendParticles(ParticleTypes.NOTE, e.getX(), e.getY() + e.getBbHeight() + 0.3, e.getZ(), 1, 0.1, 0, 0.1, k / 24.0);
+			}
+		});
+	}
+
+	/** Every tick, while they sing: the tune, a flute under it. */
+	static void canta(ServerLevel city, long now) {
+		if (DETTI.isEmpty() || now % NOTA != 0) {
+			return;
+		}
+		double hour = CityCalendar.hour(city.getOverworldClockTime());
+		if (hour < CORO || hour >= CORO_FINE) {
+			return;
+		}
+		int note = CANTO[(int) Math.floorMod(now / NOTA, (long) CANTO.length)];
+		for (Sedi.Sede post : note < 0 ? List.<Sedi.Sede>of() : Presidi.tutti()) {
+			if (!DETTI.contains("canto/" + post.id())) {
+				continue;
+			}
+			int[] at = davanti(post, 6, 4.4);
+			BlockPos here = new BlockPos(at[0], CityTerrain.standY(at[0], at[1]) + 1, at[1]);
+			float pitch = (float) Math.pow(2, (note - 12) / 12.0);
+			city.playSound(null, here, SoundEvents.NOTE_BLOCK_FLUTE.value(), SoundSource.RECORDS, 1.4f, pitch);
+			city.playSound(null, here, SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.RECORDS, 0.5f, pitch);
 		}
 	}
 

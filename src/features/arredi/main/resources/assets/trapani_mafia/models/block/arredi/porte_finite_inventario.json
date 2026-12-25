@@ -1,0 +1,265 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/soccorsi/porte_finite.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/falegname",
+    "particle": "trapani_mafia:block/arredi/falegname"
+  },
+  "elements": [
+    {
+      "name": "porta_0",
+      "from": [
+        -6.7,
+        -6.9,
+        9.1
+      ],
+      "to": [
+        6.3,
+        22.9,
+        10.5
+      ],
+      "rotation": {
+        "angle": 7,
+        "axis": "x",
+        "origin": [
+          -6.7,
+          -7.1,
+          9.1
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            2.6667,
+            4,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            5.3333,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            2.6667,
+            4,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            5.3333,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            5.3333,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            5.3333,
+            12,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "porta_1",
+      "from": [
+        1.7,
+        -6.9,
+        7.3
+      ],
+      "to": [
+        14.7,
+        22.9,
+        8.7
+      ],
+      "rotation": {
+        "angle": 8,
+        "axis": "x",
+        "origin": [
+          1.7,
+          -7.1,
+          7.3
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            2.6667,
+            8,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            5.3333,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            2.6667,
+            8,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            5.3333,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            5.3333,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            5.3333,
+            12,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "porta_2",
+      "from": [
+        9.7,
+        -6.9,
+        5.5
+      ],
+      "to": [
+        22.7,
+        22.9,
+        6.9
+      ],
+      "rotation": {
+        "angle": 9,
+        "axis": "x",
+        "origin": [
+          9.7,
+          -7.1,
+          5.5
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            2.6667,
+            4,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            5.3333,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            2.6667,
+            4,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            5.3333,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            5.3333,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            5.3333,
+            12,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.419,
+        0.419,
+        0.419
+      ]
+    }
+  }
+}

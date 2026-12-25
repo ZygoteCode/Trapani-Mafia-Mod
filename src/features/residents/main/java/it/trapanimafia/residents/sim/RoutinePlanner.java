@@ -271,7 +271,8 @@ public final class RoutinePlanner {
 
 	/** Block column where the resident should be for an activity. */
 	public static int[] target(Resident r, Activity a, PlaceBook places, Census census) {
-		int hx = r.home().doorX(), hz = r.home().doorZ();
+		int[] away = Programme.altrove.apply(r);
+		int hx = away != null ? away[0] : r.home().doorX(), hz = away != null ? away[1] : r.home().doorZ();
 		switch (a) {
 			case WORK, FISHING, CAMPI -> {
 				if (r.profession() == Profession.GIORNALISTA && !places.newsrooms.isEmpty()) {

@@ -179,6 +179,9 @@ public final class Officine {
 				}
 				if (!wall) {
 					p.add(floor, at[0], y, at[1]);
+					for (int k = 1; k < 4; k++) { // nothing grows in there
+						p.add(net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), at[0], y + k, at[1]);
+					}
 				}
 			}
 		}
