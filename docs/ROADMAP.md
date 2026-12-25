@@ -685,6 +685,8 @@ La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala ope
 ✅ La prova di evacuazione di una scuola: la campanella, la classe in fila, la conta, chi manca [VF-44].
 ✅ Una falegnameria bruciata di notte che riapre: tre carte, il risarcimento con i conti che tornano, i mattoni da portare, la festa [VF-47].
 ✅ Trovati lungo la strada: quattro officine dei paesi su quindici, cinque moduli su ventuno e la corda della torre erano nel codice ma nel gioco non sarebbero mai comparsi, per un palo, un albero, un tetto senza appoggio. Ora i posti si provano sul terreno costruito (`PompieriInPaeseTest`).
+✅ **La mod si avvia di nuovo** (25 dicembre 2026). Tre registrazioni doppie (la cartolina di Custonaci, un pacchetto di rete, un disegno dei capi della provincia) fermavano il gioco prima del menu, e un quadrato al bordo di una cava fermava la generazione del terreno. Nessuna prova lo vedeva, perché nessuna avviava tutta la mod: ora `AvvioTest` avvia le 21 parti e le 21 del client, carica i dati di un mondo e registra i comandi, `MixinTest` controlla gli innesti, `CaveTest` le cave.
+✅ **Quello che si mette in strada c'è davvero** (25 dicembre 2026): con `TRAPANI_CISTA=1` la stessa prova monta sul terreno costruito più di quattordicimila cose, in 28 giorni e intorno alle piazze. Non si sarebbero mai viste la tenda del campo di volontariato, le cassette dell'asta del pesce a Trapani e l'argano dei ponteggi.
 Tutto da vedere nel gioco nella fase 33, come le altre fasi.
 
 ✅ Elicottero e aereo da lancio rifatti [NC3-210]. ✅ Il resto della flotta dalla cabina unica [NC3-229]. ✅ La caserma [NC3-230].

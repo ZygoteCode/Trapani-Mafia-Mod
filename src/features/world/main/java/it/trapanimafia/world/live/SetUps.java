@@ -63,6 +63,32 @@ public final class SetUps {
 			return new SetUp(id, x, z, from, to, blocks, List.of(), true);
 		}
 
+		/** The same as it is, some steps this way or that where its own place is taken by a tree or a pole, on ground a block higher or lower too: the nearest first. For what does not stand by a street. */
+		public SetUp vicino(int reach) {
+			List<int[]> steps = new ArrayList<>();
+			for (int dx = -reach; dx <= reach; dx++) {
+				for (int dz = -reach; dz <= reach; dz++) {
+					if (dx * dx + dz * dz <= reach * reach) {
+						for (int dy : new int[] {0, 1, -1}) {
+							if (dx != 0 || dz != 0 || dy != 0) {
+								steps.add(new int[] {dx, dy, dz});
+							}
+						}
+					}
+				}
+			}
+			steps.sort(java.util.Comparator.comparingInt((int[] d) -> d[0] * d[0] + 2 * d[1] * d[1] + d[2] * d[2]).thenComparingInt(d -> d[0]).thenComparingInt(d -> d[2]).thenComparingInt(d -> d[1]));
+			List<Supplier<Map<BlockPos, BlockState>>> more = new ArrayList<>(others);
+			for (int[] d : steps) {
+				more.add(() -> {
+					Map<BlockPos, BlockState> out = new LinkedHashMap<>();
+					blocks.get().forEach((at, state) -> out.put(at.offset(d[0], d[1], d[2]), state));
+					return out;
+				});
+			}
+			return new SetUp(id, x, z, from, to, blocks, List.copyOf(more), loose);
+		}
+
 		/** Its blocks at the first of its places that is free, among those that can be looked at now; null where none is. */
 		public Map<BlockPos, BlockState> fitting(BlockGetter world, java.util.function.Predicate<Map<BlockPos, BlockState>> loaded) {
 			Map<BlockPos, BlockState> first = blocks.get();
@@ -527,7 +553,7 @@ public final class SetUps {
 			if (rooms && blocks.get(at).isAir() && !(there.getBlock() instanceof net.minecraft.world.level.block.RotatedPillarBlock)) {
 				continue; // an empty cell takes what it finds, but no trunk may stand in a room
 			}
-			if (!there.canBeReplaced() && !(there.getBlock() instanceof net.minecraft.world.level.block.FlowerBlock) && !StradaBlock.slope(there) && !(rooms ? libera(there) : there.getBlock() instanceof it.trapanimafia.world.ColturaBlock crop && crop.bassa()) || !there.getFluidState().isEmpty() && !sommerso(there, blocks.get(at))) {
+			if (!there.canBeReplaced() && !(there.getBlock() instanceof net.minecraft.world.level.block.FlowerBlock) && !stuoia(there) && !StradaBlock.slope(there) && !(rooms ? libera(there) : there.getBlock() instanceof it.trapanimafia.world.ColturaBlock crop && crop.bassa()) || !there.getFluidState().isEmpty() && !sommerso(there, blocks.get(at))) {
 				return false;
 			}
 			if (at.getY() == low) {
@@ -544,6 +570,11 @@ public final class SetUps {
 			}
 		}
 		return hangs < stands;
+	}
+
+	/** A doormat: it is taken in for as long as something else hangs at the door. */
+	private static boolean stuoia(BlockState there) {
+		return net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(there.getBlock()).getPath().startsWith("zerbino");
 	}
 
 	/** Whether a house may take the place of what is there: air, grass, a crop however high, the branches that hang over it. */

@@ -138,7 +138,7 @@ public final class Fiera {
 		for (int end = 0; end < 2; end++) {
 			int out0 = 3; // beyond the last stand
 			int x = northSouth ? cx - 1 : end == 0 ? x0 - out0 : x1 + out0, z = northSouth ? end == 0 ? z0 - out0 : z1 + out0 : cz - 1, turn = northSouth ? 0 : 1;
-			out.add(new SetUps.SetUp(ID + "striscione" + end, x, z, APRE - 1.5, CHIUDE + 0.7, () -> new Pieces().add("striscione_fiera", x, y, z, turn).blocks()));
+			out.add(new SetUps.SetUp(ID + "striscione" + end, x, z, APRE - 1.5, CHIUDE + 0.7, () -> new Pieces().add("striscione_fiera", x, y, z, turn).blocks()).vicino(2));
 		}
 		return out;
 	}

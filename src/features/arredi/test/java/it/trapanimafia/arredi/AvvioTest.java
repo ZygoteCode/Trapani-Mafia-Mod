@@ -50,9 +50,17 @@ class AvvioTest {
 	void theWholeModStarts() throws Exception {
 		List<String> out = avvia("client");
 		out.stream().filter(l -> l.contains("AVVIO") || l.contains("ERRORE") || l.contains("USCITA")).forEach(System.out::println);
-		if (out.stream().noneMatch(l -> l.contains("AVVIO"))) {
-			out.stream().skip(Math.max(0, out.size() - 30)).forEach(l -> System.out.println("  " + l));
+		if (!out.getLast().equals("USCITA 0")) {
+			for (int k = 0; k < out.size(); k++) { // what the game says of a file it cannot read
+				if (out.get(k).contains("Errors in") || out.get(k).contains("Couldn't") || out.get(k).contains("Failed to")) {
+					out.subList(k, Math.min(out.size(), k + 40)).forEach(l -> System.out.println("DICE " + (l.length() > 1500 ? l.substring(0, 1500) : l)));
+				}
+			}
+			out.stream().skip(Math.max(0, out.size() - 70)).forEach(l -> System.out.println("FINE " + (l.length() > 1500 ? l.substring(0, 1500) : l)));
 		}
 		assertEquals("USCITA 0", out.getLast());
+		List<String> said = out.stream().filter(l -> (l.contains("/ERROR]") || l.contains("/WARN]")) && l.contains("trapani_mafia") && !l.contains("No data fixer registered")).distinct().toList();
+		said.stream().limit(60).forEach(l -> System.out.println("AVVISO " + (l.length() > 500 ? l.substring(0, 500) : l)));
+		assertEquals(List.of(), said, "what the game complains of while it reads the files of the mod");
 	}
 }

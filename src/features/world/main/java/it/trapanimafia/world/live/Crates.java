@@ -92,7 +92,7 @@ public final class Crates {
 		for (Heap h : heaps(city.data(), city.index())) {
 			double own = Math.floorMod(CityHash.mix(h.number * 53L + day), 100L) / 100.0;
 			if (own < 0.8) {
-				out.add(new SetUps.SetUp("cassette/" + h.number, h.x, h.z, FROM + own, TO + own, () -> new Pieces().add("cassette_vuote", h.x, h.y + 1, h.z, h.way).blocks()));
+				out.add(new SetUps.SetUp("cassette/" + h.number, h.x, h.z, FROM + own, TO + own, () -> new Pieces().add("cassette_vuote", h.x, h.y + 1, h.z, h.way).blocks()).vicino(3));
 			}
 		}
 		return out;

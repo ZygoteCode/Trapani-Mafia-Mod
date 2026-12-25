@@ -45,6 +45,7 @@ final class TuttoCiSta {
 	}
 
 	static void prova() throws Exception {
+		GameBlocks.containers();
 		Map<String, SetUps.SetUp> all = new ConcurrentHashMap<>();
 		List<String> stops = java.util.Collections.synchronizedList(new ArrayList<>());
 		for (Object o : registrati("PROVIDERS")) {

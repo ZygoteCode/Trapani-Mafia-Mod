@@ -625,7 +625,7 @@ public final class Lidi {
 					continue;
 				}
 				Supplier<Map<BlockPos, BlockState>> blocks = f.blocks != null ? f.blocks : () -> new Pieces().add(sea ? "bandiera_mare_bianca" : "bandiera_mare_rossa", f.x, CityTerrain.groundY(f.x, f.z) + 1, f.z, s.way).blocks();
-				out.add(new SetUps.SetUp(s.id(f.name), f.x, f.z, 0, 24, blocks));
+				out.add(new SetUps.SetUp(s.id(f.name), f.x, f.z, 0, 24, blocks).vicino(2));
 			}
 			for (Umbrella u : s.umbrellas) {
 				if (!here.test(new int[] {u.x, u.z})) {
@@ -634,7 +634,7 @@ public final class Lidi {
 				double own = Math.floorMod(CityHash.mix(u.x * 31L + u.z + day), 100) / 100.0;
 				if (!s.lido) {
 					if (came(s, u, day)) {
-						out.add(new SetUps.SetUp(s.id("giorno/" + u.number), u.x, u.z, 9.2 + 1.6 * own, CLOSES - 1.8 * own, () -> picnic(u)));
+						out.add(new SetUps.SetUp(s.id("giorno/" + u.number), u.x, u.z, 9.2 + 1.6 * own, CLOSES - 1.8 * own, () -> picnic(u)).vicino(2));
 					}
 				} else if (sea) {
 					double opens = OPENS + 0.5 * own, closes = CLOSES - 0.5 * own;

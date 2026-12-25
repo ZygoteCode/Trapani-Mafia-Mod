@@ -43,7 +43,7 @@ import java.util.Map;
  */
 final class Dispense {
 	private static final String K = PaginaDispensa.K;
-	private static final DelMondo<Map<String, String>> DATI = new DelMondo<>("dispense", Codec.unboundedMap(Codec.STRING, Codec.STRING), Map.of());
+	private static final DelMondo<Map<String, String>> DATI = new DelMondo<>("podere_dispense", Codec.unboundedMap(Codec.STRING, Codec.STRING), Map.of());
 	private static final Gson GSON = new Gson();
 	/** By the place of the first block of each. */
 	private static final Map<Long, Scaffale> TUTTE = new HashMap<>();

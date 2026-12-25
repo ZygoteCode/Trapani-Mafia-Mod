@@ -87,10 +87,10 @@ public final class Mastelli {
 		for (int[] d : doors(city.data(), city.index())) {
 			String id = "mastello/" + d[0] + "/" + d[1];
 			if (morning != null && puts(d, day)) {
-				out.add(new SetUps.SetUp(id + "/mattina", d[0], d[1], 0, GONE + own(d, day), () -> bin(city, d, morning)));
+				out.add(new SetUps.SetUp(id + "/mattina", d[0], d[1], 0, GONE + own(d, day), () -> bin(city, d, morning, 0), altri(city, d, morning)));
 			}
 			if (tomorrow != null && puts(d, day + 1)) {
-				out.add(new SetUps.SetUp(id + "/sera", d[0], d[1], EVENING + 2 * own(d, day), 24, () -> bin(city, d, tomorrow)));
+				out.add(new SetUps.SetUp(id + "/sera", d[0], d[1], EVENING + 2 * own(d, day), 24, () -> bin(city, d, tomorrow, 0), altri(city, d, tomorrow)));
 			}
 		}
 		return out;
@@ -106,21 +106,28 @@ public final class Mastelli {
 		return Math.floorMod(CityHash.mix(door[0] * 97L + door[1] * 13L + day * 7), 10) < ("marrone".equals(collected(day)) ? 9 : 7);
 	}
 
-	private static Map<BlockPos, BlockState> bin(CityRepository.Loaded city, int[] door, String paint) {
+	/** Where else it is put, where there is a rain pipe or a pole: on the other side of the door, or a step farther. */
+	private static List<java.util.function.Supplier<Map<BlockPos, BlockState>>> altri(CityRepository.Loaded city, int[] door, String paint) {
+		return List.of(() -> bin(city, door, paint, 1), () -> bin(city, door, paint, 2), () -> bin(city, door, paint, 3));
+	}
+
+	/** @param skip how many of the places that would do are passed over */
+	private static Map<BlockPos, BlockState> bin(CityRepository.Loaded city, int[] door, String paint, int skip) {
 		int[] out = CityTerrain.doorSide(city.data(), city.index(), door[0], door[1]);
 		if (out == null) {
 			return Map.of();
 		}
 		int dx = out[0] - door[0], dz = out[1] - door[1], level = CityTerrain.streetY(out[0], out[1]);
-		for (int side = own(door, 0) < 0.5 ? 1 : -1, n = 0; n < 2; n++, side = -side) {
-			int x = out[0] + side * dz, z = out[1] + side * dx;
+		int first = own(door, 0) < 0.5 ? 1 : -1;
+		for (int n = 0; n < 4; n++) {
+			int side = (n % 2 == 0 ? first : -first) * (1 + n / 2), x = out[0] + side * dz, z = out[1] + side * dx;
 			if (it.trapanimafia.world.gen.Cunei.qui(city.data(), city.index(), x, z)) { // against the wall as it really runs
 				x += dx;
 				z += dz;
 			}
 			int road = StreetLevels.pick(city.data(), city.index(), x, z, true).road();
 			if (OpenGround.free(city.data(), city.index(), x, z, OpenGround.Where.ANYWHERE) && CityTerrain.streetY(x, z) == level
-					&& (road < 0 || !StreetLevels.carriageway(city.data().roads().get(road)) || StreetLevels.rank(city.data().roads().get(road).kind()) <= 5)) {
+					&& (road < 0 || !StreetLevels.carriageway(city.data().roads().get(road)) || StreetLevels.rank(city.data().roads().get(road).kind()) <= 5) && skip-- == 0) {
 				return new Pieces().add("mastello_" + paint, x, level + 1, z, dz < 0 ? 0 : dx > 0 ? 1 : dz > 0 ? 2 : 3).blocks();
 			}
 		}

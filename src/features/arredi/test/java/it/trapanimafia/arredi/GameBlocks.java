@@ -22,6 +22,8 @@ import java.util.Map;
  */
 public final class GameBlocks {
 	private static PalettedContainerFactory containers;
+	/** Whether the whole mod has started in this process ({@link Avvio}): its blocks are there already. */
+	static boolean avviata;
 
 	private GameBlocks() {
 	}
@@ -34,17 +36,19 @@ public final class GameBlocks {
 		net.minecraft.server.Bootstrap.bootStrap();
 		List<Registry<?>> registries = List.of(BuiltInRegistries.BLOCK, BuiltInRegistries.ITEM, BuiltInRegistries.BLOCK_ENTITY_TYPE, BuiltInRegistries.ENTITY_TYPE,
 				BuiltInRegistries.SOUND_EVENT);
-		int vanilla = BuiltInRegistries.BLOCK.size();
-		for (Registry<?> r : registries) {
+		int vanilla = avviata ? (int) BuiltInRegistries.BLOCK.keySet().stream().filter(k -> !k.getNamespace().equals("trapani_mafia")).count() : BuiltInRegistries.BLOCK.size();
+		for (Registry<?> r : avviata ? List.<Registry<?>>of() : registries) {
 			frozen(r, false);
 		}
-		for (String materials : new String[] {"it.trapanimafia.world.Materiali", "it.trapanimafia.world.Verde", "it.trapanimafia.world.Colture"}) {
+		for (String materials : avviata ? new String[0] : new String[] {"it.trapanimafia.world.Materiali", "it.trapanimafia.world.Verde", "it.trapanimafia.world.Colture"}) {
 			Method register = Class.forName(materials).getDeclaredMethod("register");
 			register.setAccessible(true);
 			register.invoke(null);
 		}
-		new ArrediFeature().onInitialize();
-		for (Registry<?> r : registries) {
+		if (!avviata) {
+			new ArrediFeature().onInitialize();
+		}
+		for (Registry<?> r : avviata ? List.<Registry<?>>of() : registries) {
 			frozen(r, true);
 		}
 		tags();

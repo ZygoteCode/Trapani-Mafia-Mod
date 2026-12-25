@@ -241,6 +241,8 @@
 - **Tutti in coda**: i taxi sono tre, il carro attrezzi uno, le squadre dei pompieri quelle che sono. Se sono fuori si aspetta, e si sa quanti ne ha uno davanti. Il venerdì notte e quando piove aspettano tutti.
 - **Si entra anche nelle altre caserme**: a Marsala, a Castelvetrano, al porto e a Birgi ci sono le divise appese, la sala radio, la mensa, i letti a castello. Dove c'è solo un piazzale, quasi sempre un modulo rosso e bianco con la scritta e qualcuno alla radio.
 - **Nove caserme** con la bacheca: i mezzi con la targa, chi è di turno, dove sono andati oggi e ieri, chi li ha aiutati.
+- **Corretto l'avvio**: la versione in sviluppo si fermava prima del menu, per tre registrazioni doppie. Ora una prova avvia tutta la mod ogni volta.
+- **Corretto**: vicino al bordo di una cava di marmo il terreno non si generava; la dispensa di casa e quella della parrocchia salvavano i dati con lo stesso nome; l'asta del pesce a Trapani restava senza cassette e i ponteggi senza argano; la tenda del campo di volontariato finiva dentro un ulivo.
 - **Corretto**: quattro officine dei paesi su quindici non comparivano, per un lampione o un cespuglio in mezzo; nei paesi qualcuno aveva un mestiere impossibile, come un medico di vent'anni; chi ha la pelle scura non nasce più con i capelli biondi.
 
 ### Terra, orto e impresa (fase 25)

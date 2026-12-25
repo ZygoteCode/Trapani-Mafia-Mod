@@ -72,7 +72,7 @@ public final class Crociera {
 		for (int k = 0; k < 3; k++) {
 			for (int side : new int[] {-3, 4}) {
 				int bx = x + side, bz = foot - 2 - 2 * k;
-				out.add(new SetUps.SetUp("crociera/transenna/" + k + "/" + side, bx, bz, from - 0.5, to, () -> new Pieces().add("transenna", bx, CityTerrain.streetStandY(bx, bz), bz, side < 0 ? 1 : 3).blocks()));
+				out.add(new SetUps.SetUp("crociera/transenna/" + k + "/" + side, bx, bz, from - 0.5, to, () -> new Pieces().add("transenna", bx, CityTerrain.streetStandY(bx, bz), bz, side < 0 ? 1 : 3).blocks()).vicino(2));
 			}
 		}
 		return out;

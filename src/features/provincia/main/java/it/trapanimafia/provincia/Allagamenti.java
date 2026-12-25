@@ -218,7 +218,7 @@ public final class Allagamenti {
 		double from = prima(h);
 		for (int k = 0; k < 3; k++) {
 			int[] c = p.cell(reach + 6 + k * 1.05, p.half + 1.2);
-			out.add(new SetUps.SetUp(SetUps.FAR + "mucchio/" + heap[0] + "," + heap[1] + "/" + k, c[0], c[1], from, 24, at("sacchi_sabbia", c, p.looks(1) + 1 & 3)));
+			out.add(new SetUps.SetUp(SetUps.FAR + "mucchio/" + heap[0] + "," + heap[1] + "/" + k, c[0], c[1], from, 24, at("sacchi_sabbia", c, p.looks(1) + 1 & 3)).vicino(1));
 		}
 		List<Porta> doors = porte(data, p, day);
 		for (int k = 0; k < doors.size(); k++) {

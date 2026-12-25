@@ -127,7 +127,7 @@ final class Campo implements DialogueOptions.Provider {
 			return new Pieces().add("ombrellone_mercato_bianco", x, y, z, 0).add("ombrellone_mercato_bianco", x + 4, y, z, 0)
 					.add("tavolo_lungo", x + 1, y, z + 1, 0).add("cassa_legno", x - 2, y, z + 2, 0).add("cassa_legno", x - 2, y + 1, z + 2, 0)
 					.add("cassa_legno", x + 6, y, z + 2, 0).add("bacheca", x + 2, y, z - 2, 2).blocks();
-		}));
+		}).vicino(18)); // among the olive trees, where there is room for it
 		return out;
 	}
 

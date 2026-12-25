@@ -85,7 +85,13 @@ public final class Avvio {
 				System.out.println("ERRORE " + r.key().identifier() + ": fatti e mai registrati " + left);
 			}
 		}
+		GameBlocks.avviata = true;
 		System.out.println("AVVIO " + parts + " parti, " + screens + " del client, " + wrong + " errori");
+		if (wrong == 0 && screens > 0) {
+			List<String> bad = DatiDelMondo.prova();
+			bad.forEach(b -> System.out.println("ERRORE dati del mondo: " + b));
+			wrong += bad.size();
+		}
 		if (wrong == 0 && args.length > 0 && args[0].equals("cose")) {
 			TuttoCiSta.prova();
 		}
@@ -143,6 +149,13 @@ public final class Avvio {
 		waiting.setAccessible(true);
 		flag.setBoolean(r, true);
 		java.util.Map<?, ?> left = (java.util.Map<?, ?>) waiting.get(r);
+		Field values = MappedRegistry.class.getDeclaredField("byValue");
+		values.setAccessible(true);
+		java.lang.reflect.Method bind = net.minecraft.core.Holder.Reference.class.getDeclaredMethod("bindValue", Object.class);
+		bind.setAccessible(true);
+		for (var e : ((java.util.Map<?, ?>) values.get(r)).entrySet()) {
+			bind.invoke(e.getValue(), e.getKey());
+		}
 		waiting.set(r, null);
 		return left == null || left.isEmpty() ? null : left.size() + ": " + left.keySet().stream().limit(5).toList();
 	}

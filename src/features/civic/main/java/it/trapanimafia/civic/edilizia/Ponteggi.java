@@ -183,6 +183,7 @@ public final class Ponteggi implements DialogueOptions.Provider {
 					LesenaBlock.Tratto t = y == r0 + 2 ? LesenaBlock.Tratto.BASE : y == y0 + up + 1 ? LesenaBlock.Tratto.CAPITELLO : LesenaBlock.Tratto.FUSTO;
 					blocks.put(new BlockPos(rope[0], y, rope[1]), line.setValue(LesenaBlock.TRATTO, t));
 				}
+				blocks.putAll(new Pieces().add("bancale_mattoni", rope[0], r0, rope[1], facing == Direction.NORTH ? 0 : facing == Direction.EAST ? 1 : facing == Direction.SOUTH ? 2 : 3).blocks()); // what it takes up
 				return blocks;
 			}));
 			int way = switch (facing) {

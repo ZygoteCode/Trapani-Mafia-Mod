@@ -58,7 +58,7 @@ public final class Banchine {
 			return null;
 		}
 		int[] c = at.crates;
-		return new SetUps.SetUp((at == TRAPANI ? "" : SetUps.FAR) + "asta_pesce" + (at == TRAPANI ? "" : "/" + at.comune), c[0] + c[2] * c[4] / 2, c[1] + c[3] * c[4] / 2, at.from() - 0.25, at.to() + 0.4, () -> {
+		return SetUps.SetUp.loose((at == TRAPANI ? "" : SetUps.FAR) + "asta_pesce" + (at == TRAPANI ? "" : "/" + at.comune), c[0] + c[2] * c[4] / 2, c[1] + c[3] * c[4] / 2, at.from() - 0.25, at.to() + 0.4, () -> {
 			Map<BlockPos, BlockState> blocks = new HashMap<>();
 			CityRepository.Loaded city = CityRepository.at(c[0], c[1]);
 			for (int k = 0; k < c[4]; k++) {
