@@ -97,6 +97,11 @@ La mappa non segna idranti: il generatore ne mette uno circa ogni cento metri su
 ## Le caserme
 `data/trapani_mafia/pompieri/sedi.json`, scritto da `PompieriTest.theStations` con `TRAPANI_SEDI=1`. Cinque sono nella mappa: comando di contrada Milo, nucleo nautico del porto, aeroporto di Birgi, Marsala, Castelvetrano. **Alcamo, Mazara, Pantelleria e i volontari di Salemi esistono ma la mappa non li segna: stanno in un piazzale libero del comune, il posto vero è da verificare.** Porto e Birgi non coprono i paesi. Davanti a ciascuna: un'autopompa che aspetta e la bacheca con turno, uscite di oggi e di ieri, chi ha dato una mano, tempi per ogni comune.
 
+### Dentro le altre caserme (`world/gen/interior/Caserma`, `Edifici`, `Modulo`, 25 dicembre 2026)
+- **Marsala, Castelvetrano, il porto e Birgi** hanno un edificio sulla mappa: ci si entra. Il generatore divide i piani come in ogni casa e poi dà le stanze per grandezza: ingresso con il banco e la bacheca, attrezzature (divise, bombole, manichette), sala radio, palestra, mensa con la cucina, camerate con gli armadietti, ufficio di chi comanda, spogliatoi. Prima dentro c'era l'arredo di un commissariato. **La pianta esterna è vera, le stanze sono inventate.** A Marsala la mappa disegna la caserma come un cortile: l'interno sta nell'edificio principale.
+- **Alcamo, Mazara, Pantelleria e i presidi** stanno in un piazzale: accanto c'è un modulo prefabbricato di nove blocchi per sei, con due letti a castello, gli armadietti e la radio. `ModuloTest` con `TRAPANI_MODULI=1` cerca il posto e scrive `moduli.json`: lo trovano 19 piazzali su 21. A Salemi e a Partanna non c'è spazio, restano la bacheca e il mezzo.
+- **Qualcuno c'è sempre**: alla radio giorno e notte, al banco dalle sette alle ventuno. Un clic sul banco apre la stessa pagina della bacheca, anche a Milo.
+
 ### I presidi nei paesi lontani (`Presidi`, `NastroPresidio`)
 Sulla carta della provincia nove sedi sono poche: da quella più vicina ci vogliono circa 30 minuti fino a San Vito, 29 fino a Poggioreale, 27 fino a Salaparuta (minuti di gioco, 2 più 1,25 per chilometro). Perciò esistono i presidi: un mezzo, cinque persone, la bacheca.
 

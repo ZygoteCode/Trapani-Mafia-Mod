@@ -217,6 +217,7 @@ public final class Pompieri implements DialogueOptions.Provider {
 		// the stations: the board, a pumper that waits
 		SetUps.register((long day) -> inServizio(day).stream().map(s -> new SetUps.SetUp("vvf/bacheca/" + s.id(), s.bx(), s.bz(), 0, 24,
 				() -> new Pieces().add("bacheca_pompieri", s.bx(), CityTerrain.standY(s.bx(), s.bz()), s.bz(), s.way()).blocks())).toList());
+		SetUps.register((long day) -> inServizio(day).stream().filter(s -> Modulo.di(s) != null).map(s -> new SetUps.SetUp("vvf/modulo/" + s.id(), Modulo.di(s).x(), Modulo.di(s).z(), 0, 24, () -> Modulo.blocchi(Modulo.di(s)))).toList());
 		Soste.register(day -> {
 			List<Soste.Sosta> out = new ArrayList<>();
 			for (Sedi.Sede s : inServizio(day)) {
@@ -227,12 +228,20 @@ public final class Pompieri implements DialogueOptions.Provider {
 			return out;
 		});
 		Usi.on((p, city, pos, state) -> {
-			Sedi.Sede s = Sedi.all().stream().filter(o -> Math.hypot(o.bx() - pos.getX(), o.bz() - pos.getZ()) < 4).findFirst().orElse(null);
+			Sedi.Sede s = Sedi.all().stream().filter(o -> Math.hypot(o.bx() - pos.getX(), o.bz() - pos.getZ()) < 4 || interno(o, pos)).findFirst().orElse(null);
 			if (s != null) {
 				Pagine.mostra(p, "vvf:" + s.id());
 			}
 			return s != null;
 		}, "bacheca_pompieri");
+		// at the desk inside a station one is told what is on its board
+		Usi.BANCO.add((p, city, pos, state) -> {
+			Sedi.Sede s = Sedi.all().stream().filter(o -> interno(o, pos)).findFirst().orElse(null);
+			if (s != null) {
+				Pagine.mostra(p, "vvf:" + s.id());
+			}
+			return s != null;
+		});
 		Pagine.register("vvf", new Pagine.Libro() {
 			@Override
 			public Pagina pagina(ServerPlayer p, String about) {
@@ -322,6 +331,14 @@ public final class Pompieri implements DialogueOptions.Provider {
 	}
 
 	/** The stations of a day, with the posts that are on duty: for who asks before the day has been looked at. */
+	/** Whether something stands inside the building of a station. */
+	private static boolean interno(Sedi.Sede s, BlockPos pos) {
+		if (!s.mappa() || Math.hypot(s.x() - pos.getX(), s.z() - pos.getZ()) > 90) {
+			return false;
+		}
+		return s.id().equals("comando") ? Math.hypot(5698 - pos.getX(), 810 - pos.getZ()) < 6 : Edifici.dentro(s, pos.getX(), pos.getZ());
+	}
+
 	private static List<Sedi.Sede> inServizio(long day) {
 		return Sedi.con(Presidi.attivi(ProvinciaServer.seen, day));
 	}

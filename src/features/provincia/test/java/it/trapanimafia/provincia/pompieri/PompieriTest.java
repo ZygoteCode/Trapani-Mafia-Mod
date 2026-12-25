@@ -186,10 +186,13 @@ class PompieriTest {
 			}
 		}
 		for (Sedi.Sede s : Sedi.all()) {
+			Edifici.posti(s); // where one works inside is worked out aside: it may be there already or not
 			for (VitaCaserma.Chi o : VitaCaserma.altre(s, 40, 8)) {
 				CityRepository.Loaded there = CityRepository.over(o.x() - 20, o.z() - 20, o.x() + 20, o.z() + 20);
-				assertTrue(s.id().equals("comando") || Posto.libero(there, o.x(), o.z()), s.id() + " " + o);
+				boolean inside = o.posto().equals("banco") || o.posto().equals("radio");
+				assertTrue(s.id().equals("comando") || (inside ? Edifici.dentro(s, o.x(), o.z()) : Posto.libero(there, o.x(), o.z())), s.id() + " " + o);
 			}
+			assertTrue(VitaCaserma.dentro(s, 3).stream().allMatch(o -> o.posto().equals("radio") || o.posto().equals("modulo")), "at night one listens, nobody receives");
 		}
 	}
 

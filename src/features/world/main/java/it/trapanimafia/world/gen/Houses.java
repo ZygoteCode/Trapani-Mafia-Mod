@@ -77,6 +77,9 @@ public final class Houses {
 		return church == NONE ? null : (Chiesa) church;
 	}
 
+	/** The main building of the fire station of Marsala: OSM draws the station as the yard round it, and so has no place inside the building. */
+	private static final long MARSALA_VVF = 1_253_525_671L;
+
 	/** What is done on the ground floor of a lot, or null where people live, or keep their things. */
 	public static Trade trade(CityData data, CityIndex index, int b, int li) {
 		long key = ((long) b << 20) | (li & 0xFFFFF);
@@ -84,6 +87,9 @@ public final class Houses {
 			OurPlaces.Place ours = OurPlaces.at(data, index, b, li);
 			if (ours != null) {
 				return ours.trade();
+			}
+			if (data.buildings().get(b).osmRef() == MARSALA_VVF) {
+				return Trade.CASERMA;
 			}
 			Poi poi = business(data, index, b, li);
 			Trade trade = poi == null ? null : Trade.of(poi.kind());

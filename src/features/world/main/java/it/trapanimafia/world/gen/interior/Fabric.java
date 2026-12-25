@@ -29,8 +29,9 @@ final class Fabric {
 			Furnisher furnisher = new Furnisher(in);
 			Homes homes = new Homes(furnisher);
 			Shops shops = new Shops(furnisher);
+			Caserma station = new Caserma(furnisher);
 			for (Space s : in.spaces) {
-				if (!shops.furnish(s)) {
+				if (!station.furnish(s) && !shops.furnish(s)) {
 					homes.furnish(s);
 				}
 			}
@@ -209,6 +210,9 @@ final class Fabric {
 		int lot = p.pick(201, 100), unit = (int) Math.floorMod(CityHash.mix(p.seed * 31 + (s == null ? 0 : s.unit)), 100);
 		Use use = s == null ? Use.HALL : s.use;
 		boolean wet = use == Use.BATH || use == Use.KITCHEN;
+		if (in.trade == Trade.CASERMA && !wet && use != Use.SEALED) {
+			return use == Use.BACKROOM || use == Use.CELLAR || use == Use.GARAGE ? "pavimento_cemento" : "pavimento_gres";
+		}
 		switch (use) {
 			case WORKS, GARAGE, CELLAR, SEALED -> {
 				return "pavimento_cemento";
@@ -407,7 +411,7 @@ final class Fabric {
 			}
 			return;
 		}
-		String lamp = switch (s.use) {
+		String lamp = in.trade == Trade.CASERMA && !s.use.tiled() ? "plafoniera_neon" : switch (s.use) {
 			case LIVING, DINING, LIVING_KITCHEN, STUDIO, BEDROOM, MEETING -> next - base >= 4 ? "lampadario" : "plafoniera";
 			case WORKS, GARAGE, OFFICE, WAITING, CLASSROOM, ARCHIVE, BACKROOM, SHOP -> "plafoniera_neon";
 			default -> "plafoniera";

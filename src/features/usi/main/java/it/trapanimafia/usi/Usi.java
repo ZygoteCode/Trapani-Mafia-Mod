@@ -37,6 +37,8 @@ public final class Usi {
 	}
 
 	private static final Identifier FIRST = TrapaniIds.id("usi");
+	/** Who else receives at a desk by a door ({@code banco_piantone}), for the features that come after this one: the fire brigade. The first that answers has answered. */
+	public static final java.util.List<Uso> BANCO = new java.util.concurrent.CopyOnWriteArrayList<>();
 	private static final Map<String, Uso> PIECES = new HashMap<>();
 
 	private Usi() {

@@ -89,6 +89,7 @@ public final class Interior {
 	public static boolean one(Plot p, Trade house) {
 		return house != null && switch (house) {
 			case COURT, TOWNHALL, HOTEL -> true;
+			case CASERMA -> true;
 			case POLICE, CLINIC, SCHOOL -> p.levels <= 3 || p.rooms >= 130;
 			case MUSEUM -> p.levels <= 3;
 			default -> false;
@@ -646,6 +647,7 @@ public final class Interior {
 				case SCHOOL -> new Layout.Program(26, 52, bath, 6, size > 90, false);
 				case DOPOSCUOLA, BIBLIOTECA, GIOVANI, ANZIANI -> new Layout.Program(20, 70, bath, 3, size > 150, false);
 				case OFFICE, COUNTERS, TOWNHALL, POLICE, CLINIC, NEWSROOM, ANTIRACKET -> new Layout.Program(13, 48, bath, 3, size > 120, false);
+				case CASERMA -> new Layout.Program(15, 72, bath, 3, size > 110, false);
 				case COURT -> new Layout.Program(16, 120, bath, 3, size > 240, false);
 				case HOTEL, MUSEUM -> new Layout.Program(16, 64, bath, 3, size > 220, false);
 				// a supermarket in a shed is one large hall with the store behind
@@ -659,7 +661,7 @@ public final class Interior {
 			layout.cut(piece, null, entry, new Layout.Program(8, 26, 0, 0.3, size > 60, false));
 			settle(k, layout, r -> r.corridor ? Use.CORRIDOR : shutter(k, r) ? Use.GARAGE : Use.CELLAR);
 		} else if (purpose == Purpose.OFFICES) {
-			layout.cut(piece, null, entry, new Layout.Program(9, 26, size > 50 ? 1 : 0, 4, true, false));
+			layout.cut(piece, null, entry, this.trade == Trade.CASERMA ? new Layout.Program(12, 44, size > 50 ? 1 : 0, 4, true, false) : new Layout.Program(9, 26, size > 50 ? 1 : 0, 4, true, false));
 			offices(k, layout);
 		} else if (purpose == Purpose.SCHOOL) {
 			layout.cut(piece, null, entry, new Layout.Program(26, 52, 1, 6, true, false));
@@ -856,6 +858,7 @@ public final class Interior {
 		for (Layout.Room r : layout.rooms) {
 			boolean first = contains(r, entry);
 			Use use = !r.reached ? Use.SEALED : r == main ? Use.SHOP : r.bath ? Use.BATH : r.corridor ? Use.CORRIDOR : first ? Use.WAITING : switch (trade) {
+				case CASERMA -> r.size() >= 24 ? Use.BACKROOM : desks(r, n++);
 				case OFFICE, COUNTERS, TOWNHALL, POLICE, COURT, CLINIC, NEWSROOM, ANTIRACKET -> desks(r, n++);
 				case SCHOOL, DOPOSCUOLA -> r.size() >= 20 ? Use.CLASSROOM : r.light > 0 ? Use.OFFICE : Use.ARCHIVE;
 				case BIBLIOTECA, GIOVANI, ANZIANI -> r.size() >= 16 ? Use.SHOP : r.light > 0 ? Use.OFFICE : Use.ARCHIVE;

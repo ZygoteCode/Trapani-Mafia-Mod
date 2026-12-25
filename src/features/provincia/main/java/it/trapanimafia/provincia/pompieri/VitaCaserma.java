@@ -136,11 +136,12 @@ final class VitaCaserma {
 
 	/** At the other stations: one before the board by day, two at the change of the shifts. */
 	static List<Chi> altre(Sedi.Sede s, long day, double hour) {
+		List<Chi> in = dentro(s, hour);
 		if (hour < 7.6 || hour > 20.6) {
-			return List.of();
+			return in;
 		}
 		int dx = s.way() == 1 ? 1 : s.way() == 3 ? -1 : 0, dz = s.way() == 0 ? -1 : s.way() == 2 ? 1 : 0;
-		List<Chi> out = new ArrayList<>();
+		List<Chi> out = new ArrayList<>(in);
 		boolean change = ora(hour) == Ora.CAMBIO;
 		out.add(new Chi("bacheca/0", s.bx() + dx * 2, s.bz() + dz * 2, change ? s.bx() + dx * 2 - dz * 2 : s.bx() + dx * 9, change ? s.bz() + dz * 2 + dx * 2 : s.bz() + dz * 9, change ? Gesto.CHIACCHIERA : Gesto.MANI_DIETRO, false));
 		if (change) {
@@ -151,6 +152,34 @@ final class VitaCaserma {
 			int x = (int) Math.floor(s.mx() + Math.sin(a) * 9), z = (int) Math.floor(s.mz() - Math.cos(a) * 9);
 			out.add(new Chi("rinforzi/0", x + 3 * dx, z + 3 * dz, x, z, Gesto.SCRIVE, false));
 			out.add(new Chi("rinforzi/1", x + 3 * dx - dz * 2, z + 3 * dz + dx * 2, x, z, Gesto.TIRA_CORDA, true));
+		}
+		return out;
+	}
+
+	/** Who is inside another station: at the radio day and night, at the desk by day; in a yard one in the cabin. */
+	static List<Chi> dentro(Sedi.Sede s, double hour) {
+		List<Chi> out = new ArrayList<>();
+		Modulo.Dove cabin = s.mappa() ? null : Modulo.di(s);
+		if (cabin != null) {
+			int[] at = Modulo.radio(cabin);
+			out.add(new Chi("modulo", at[0], at[1], at[2], at[3], hour < 7 || hour > 22 ? Gesto.LEGGE : Gesto.SCRIVE, false));
+			return out;
+		}
+		boolean desk = false, radio = false;
+		for (Edifici.Posto p : s.mappa() ? Edifici.posti(s) : List.<Edifici.Posto>of()) {
+			boolean first = switch (p.stanza()) {
+				case INGRESSO -> !desk && hour >= 7 && hour < 21;
+				case RADIO -> !radio;
+				default -> false;
+			};
+			if (!first) {
+				continue;
+			}
+			boolean receives = p.stanza() == it.trapanimafia.world.gen.interior.Caserma.Stanza.INGRESSO;
+			desk |= receives;
+			radio |= !receives;
+			int dx = p.way() == 1 ? 1 : p.way() == 3 ? -1 : 0, dz = p.way() == 0 ? -1 : p.way() == 2 ? 1 : 0;
+			out.add(new Chi(receives ? "banco" : "radio", p.x(), p.z(), p.x() + 3 * dx, p.z() + 3 * dz, receives ? Gesto.SCRIVE : hour < 7 || hour > 22 ? Gesto.LEGGE : Gesto.BATTE_A_MACCHINA, false));
 		}
 		return out;
 	}

@@ -622,7 +622,7 @@ La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala ope
 ✅ Le chiamate del giorno in ogni comune, il 112, l'autopompa che arriva per le strade vere dal lato della sua caserma con lampeggianti e sirena, il traffico che si ferma per lei, la squadra di tre [VF-2, VF-3, VF-4] (prima parte).
 ✅ Autopompa a facce libere con la cabina riusabile [VF-5, NC3-229 in parte].
 ✅ Sede centrale di contrada Milo: rimessa con otto porte e i mezzi che escono davvero, sala operativa, dormitorio col palo, palestra, cucina, officina, torre di addestramento, stele per i caduti [VF-1] (24 dicembre 2026; la disposizione delle stanze è inventata).
-⏳ Gli interni delle altre sedi della provincia [VF-32].
+✅ Gli interni delle altre sedi: Marsala, Castelvetrano, porto e Birgi nel loro edificio, un modulo prefabbricato in 19 piazzali su 21 [VF-32] (25 dicembre 2026; a Salemi e a Partanna non c'è spazio).
 ✅ La scheda del 112 con le domande dell'operatore, più mezzi per chiamata in fila, il lavoro a passi con il pezzo giusto [VF-2, VF-3].
 ✅ La sala operativa, con la radio che dice partenza, arrivo e rientro [VF-40, VF-21].
 ✅ Il resto della flotta, senza marchi: autoscala e autogrù con il braccio che arriva dove serve, autobotte, carro soccorso con le serrande e la torre faro, mezzo dell'aeroporto, furgone (squadra, cinofili, sommozzatori, comando), fuoristrada dei boschi, gommone; aerei ed elicottero già fatti [VF-5, VF-14, NC3-229].

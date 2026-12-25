@@ -299,6 +299,12 @@ class CityPreviewTest {
 						() -> new it.trapanimafia.world.live.Pieces().add("bacheca_pompieri", s.bx(), it.trapanimafia.world.CityTerrain.standY(s.bx(), s.bz()), s.bz(), s.way()).blocks()));
 				up += raised ? 1 : 0;
 				System.out.println("vvf sede " + s + " y " + it.trapanimafia.world.CityTerrain.standY(s.mx(), s.mz()) + " bacheca " + raised);
+				var cabin = it.trapanimafia.provincia.pompieri.Modulo.di(s);
+				if (cabin != null) {
+					boolean put = town.raise(new it.trapanimafia.world.live.SetUps.SetUp("vvf/modulo", cabin.x(), cabin.z(), 0, 24, () -> it.trapanimafia.provincia.pompieri.Modulo.blocchi(cabin)));
+					up += put ? 1 : 0;
+					System.out.println("vvf modulo " + cabin + " y " + it.trapanimafia.world.CityTerrain.standY(cabin.x(), cabin.z()) + " " + put);
+				}
 			} else if (v[0].equals("vvf")) { // the fire brigade at work: vvf/<what>/<x>/<z>/<seed>[/<step>]
 				double px = Double.parseDouble(v[2]), pz = Double.parseDouble(v[3]);
 				var station = it.trapanimafia.provincia.pompieri.Sedi.vicina(px, pz);

@@ -62,6 +62,7 @@
 - **La sala operativa si gioca**: sei minuti, tutta la provincia sulla mappa, le chiamate che arrivano. Quale caserma mandare? L'unica autoscala serve adesso, o serve fra un minuto da un'altra parte?
 - **Il presidio di Custonaci** apre d'estate, e San Vito non aspetta più mezz'ora. Se sei sindaco di un paese lontano puoi chiederne uno: lettera, attesa, a volte un «per ora no», e poi il nastro tricolore da tagliare.
 - **Tutti in coda**: i taxi sono tre, il carro attrezzi uno, le squadre dei pompieri quelle che sono. Se sono fuori si aspetta, e si sa quanti ne ha uno davanti. Il venerdì notte e quando piove aspettano tutti.
+- **Si entra anche nelle altre caserme**: a Marsala, a Castelvetrano, al porto e a Birgi ci sono le divise appese, la sala radio, la mensa, i letti a castello. Dove c'è solo un piazzale, quasi sempre un modulo rosso e bianco con la scritta e qualcuno alla radio.
 - **Nove caserme** con la bacheca: i mezzi con la targa, chi è di turno, dove sono andati oggi e ieri, chi li ha aiutati.
 
 ### Terra, orto e impresa (fase 25)

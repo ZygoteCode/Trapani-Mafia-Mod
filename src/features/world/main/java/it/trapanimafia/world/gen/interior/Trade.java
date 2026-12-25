@@ -5,7 +5,10 @@ import it.trapanimafia.world.city.CityEnums.PoiKind;
 /** What is done on a ground floor that is no dwelling, from the kind of place OpenStreetMap has there. */
 public enum Trade {
 	BAR, GELATERIA, PASTRY, BAKERY, FISH, MEAT, FRUIT, GROCERY, TOBACCO, PHARMACY, HARDWARE, BARBER, CLOTHES, JEWELS, CRAFT, BOOKS,
-	RESTAURANT, TAKEAWAY, COUNTERS, OFFICE, POLICE, TOWNHALL, COURT, CLINIC, HOTEL, SCHOOL, GYM, MUSEUM, LAUNDRY, FURNITURE, ELECTRONICS,
+	RESTAURANT, TAKEAWAY, COUNTERS, OFFICE, POLICE,
+	/** A station of the fire brigade ({@link Caserma}). */
+	CASERMA,
+	TOWNHALL, COURT, CLINIC, HOTEL, SCHOOL, GYM, MUSEUM, LAUNDRY, FURNITURE, ELECTRONICS,
 	WORKSHOP, FLOWERS, VARIOUS,
 	/** Those the map does not have ({@link it.trapanimafia.world.gen.OurPlaces}): where the pensioners play cards, the newspaper, the desk against the racket. */
 	CLUB, NEWSROOM, ANTIRACKET,
@@ -35,7 +38,8 @@ public enum Trade {
 			case FAST_FOOD -> TAKEAWAY;
 			case BANK, POST_OFFICE -> COUNTERS;
 			case OFFICE, LAWYER, NOTARY, ESTATE_AGENT, TRAVEL_AGENCY -> OFFICE;
-			case POLICE, FIRE_STATION -> POLICE;
+			case POLICE -> POLICE;
+			case FIRE_STATION -> CASERMA;
 			case TOWNHALL -> TOWNHALL;
 			case COURTHOUSE -> COURT;
 			case CLINIC, DOCTORS, DENTIST, OPTICIAN, HOSPITAL -> CLINIC;
@@ -79,7 +83,7 @@ public enum Trade {
 			case RESTAURANT, FISH, MEAT, CLUB -> "tendina";
 			case TOBACCO, FURNITURE, VARIOUS -> "ceramiche";
 			case BARBER, COUNTERS, OFFICE, CLINIC, LAUNDRY, GYM, NEWSROOM, ANTIRACKET -> "tende";
-			case POLICE, TOWNHALL, COURT, HOTEL, SCHOOL, MUSEUM, DOPOSCUOLA, BIBLIOTECA, GIOVANI, ANZIANI, COOPERATIVA -> null;
+			case POLICE, CASERMA, TOWNHALL, COURT, HOTEL, SCHOOL, MUSEUM, DOPOSCUOLA, BIBLIOTECA, GIOVANI, ANZIANI, COOPERATIVA -> null;
 		};
 	}
 

@@ -142,6 +142,11 @@ final class Banchi {
 
 	/** The officer at the desk: what one has to tell them is in the conversation, also that one gives oneself up. */
 	private static boolean police(ServerPlayer p, ServerLevel level, BlockPos pos, BlockState state) {
+		for (Usi.Uso other : Usi.BANCO) {
+			if (other.use(p, level, pos, state)) {
+				return true;
+			}
+		}
 		Trade trade = Luogo.trade(pos);
 		if (trade != null && trade != Trade.POLICE) { // the same desk stands at the entrance of a hotel, of a library, of a surgery
 			CittadinoEntity who = Usi.near(level, pos, 5, Banchi::working);
