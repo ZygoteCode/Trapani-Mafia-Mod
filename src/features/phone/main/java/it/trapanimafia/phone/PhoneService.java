@@ -71,6 +71,16 @@ public final class PhoneService {
 		message(player, ModLang.text(code, sender), senderKey, line, subtitle);
 	}
 
+	/**
+	 * What somebody says in Sicilian, whatever the language of who reads: the words are the Sicilian ones of a key, and under them the same in the reader's own language, English for who reads English
+	 * and Italian for everybody else (leftover of phase 17).
+	 */
+	public static void detta(ServerPlayer player, String sender, String senderKey, String key, Object... words) {
+		Component said = Component.translatable(key, words);
+		String code = ModLang.code(player), under = ModLang.text(code.startsWith("en") ? "en_us" : ModLang.ITALIAN, said), line = ModLang.text(ModLang.SICILIAN, said);
+		message(player, sender, senderKey, line, under.equals(line) ? "" : under);
+	}
+
 	/** A name or title of the mod (for instance a sender) in the language of the player. */
 	public static String inLanguageOf(ServerPlayer player, Component text) {
 		return ModLang.text(ModLang.code(player), text);

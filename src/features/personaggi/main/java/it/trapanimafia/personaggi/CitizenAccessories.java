@@ -73,6 +73,9 @@ public final class CitizenAccessories {
 				Aspetto.weather(NameDays.dayOfYear(CityCalendar.cycleDay(day))), CityCalendar.weekday(day) == 6, CityCalendar.hour(clock), e.level().getGameTime() / 600,
 				CityCalendar.festa(day), e.level().isRainingAt(e.blockPosition().above(2)));
 		Fair.Stall stall = e.activity() == Activity.WORK && r.onDuty && e.arrived() ? Fair.stall(r.targetX, r.targetZ) : null;
+		if (e.arrived() && it.trapanimafia.personaggi.vita.Scalo.lavora(r, day, CityCalendar.hour(clock))) {
+			return Abitudine.does(Accessorio.MARTELLETTO, it.trapanimafia.residents.model.Gesto.BATTE_FILTRO); // three blows on the wood, and one looks at it
+		}
 		return stall == null ? Abitudini.of(now) : Abitudini.stall(stall.goods(), now);
 	}
 

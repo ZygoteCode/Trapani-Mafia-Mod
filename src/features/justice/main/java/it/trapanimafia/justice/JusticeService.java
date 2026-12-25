@@ -385,8 +385,7 @@ public final class JusticeService {
 			next = next.withReputation(f.id(), -60);
 		}
 		FactionsFeature.setProfile(p, next);
-		PhoneService.message(p, PhoneService.inLanguageOf(p, Component.translatable("trapani_mafia.justice.unknown_number")), "anonimo",
-				"Cu parra assai, campa picca.", "Chi parla troppo, vive poco.");
+		PhoneService.detta(p, PhoneService.inLanguageOf(p, Component.translatable("trapani_mafia.justice.unknown_number")), "anonimo", "trapani_mafia.detta.parra_assai");
 		PhoneService.notify(p, Component.translatable("trapani_mafia.justice.prosecutor_office"), "procura",
 				Component.translatable("trapani_mafia.justice.protection_message"));
 		// the programme and its rules: the record within three days, far from the old streets, nothing more

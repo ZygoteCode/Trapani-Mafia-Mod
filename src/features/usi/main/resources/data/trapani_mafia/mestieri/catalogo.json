@@ -150,6 +150,54 @@
     "tavola_panelle",
     "vetrina_tavola_calda"
    ]
+  },
+  {
+   "id": "mastro_dascia",
+   "mastro": "OPERAIO",
+   "gradi": [
+    "garzone",
+    "carpentiere",
+    "mastro_dascia"
+   ],
+   "turni": [
+    6,
+    18
+   ],
+   "paga": [
+    700,
+    1300,
+    2300
+   ],
+   "attrezzo": "minecraft:wooden_hoe",
+   "gesti": [
+    "scafo_",
+    "banco_ascia",
+    "catasta_tavole",
+    "pentola_pece"
+   ]
+  },
+  {
+   "id": "retaio",
+   "mastro": "PESCATORE",
+   "gradi": [
+    "garzone",
+    "rammendatore",
+    "mastro_retaio"
+   ],
+   "turni": [
+    4,
+    12
+   ],
+   "paga": [
+    550,
+    950,
+    1500
+   ],
+   "attrezzo": "trapani_mafia:ago_rete",
+   "gesti": [
+    "rete_pesca",
+    "stenditoio_reti"
+   ]
   }
  ]
 }

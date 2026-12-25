@@ -55,6 +55,7 @@ class MezziAnimatiTest {
 		same("vehicles", "spazzatrice", SpazzatriceModels.spazzatrice(), SpazzatriceModels.SPAZZATRICE_SPAZZA);
 		same("events", "furgone_corriere", CorriereModels.corriere(), CorriereModels.CORRIERE_CHIUSO, CorriereModels.CORRIERE_APERTO);
 		same("events", "furgone_traslochi", TraslochiModels.furgone(), TraslochiModels.FURGONE_CHIUSO, TraslochiModels.FURGONE_APERTO);
+		same("events", "furgone_traduzioni", TraslochiModels.furgone(), TraslochiModels.FURGONE_CHIUSO, TraslochiModels.FURGONE_APERTO);
 		same("events", "gozzo_regata", RegataModels.gozzoRegata(), RegataModels.GOZZO_REGATA_FERMO, RegataModels.GOZZO_REGATA_VOGA, RegataModels.GOZZO_REGATA_FESTA);
 		same("events", "cestista", it.trapanimafia.events.client.BasketModels.cestista(), it.trapanimafia.events.client.BasketModels.CESTISTA_TIRO, it.trapanimafia.events.client.BasketModels.CESTISTA_PALLEGGIO,
 				it.trapanimafia.events.client.BasketModels.CESTISTA_DIFESA);

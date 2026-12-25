@@ -105,8 +105,7 @@ final class MissionOptions implements DialogueOptions.Provider {
 				if (giver != null) {
 					giver.relation(p.getUUID()).changeAffinity(3);
 					giver.relation(p.getUUID()).changeTrust(5);
-					PhoneService.message(p, giver.displayName(), giver.id().toString(), "Grazzi assai, picciottu! Si n'avissi bisognu, ti chiamu.",
-							"Grazie mille, ragazzo! Se avrò bisogno, ti chiamo.");
+					PhoneService.detta(p, giver.displayName(), giver.id().toString(), "trapani_mafia.detta.grazzi");
 				}
 				ResidentsFeature.markDirty();
 				MissionsFeature.finish(p, m, "ok", true);
@@ -146,8 +145,7 @@ final class MissionOptions implements DialogueOptions.Provider {
 				PhoneService.notify(p, Component.literal("Maresciallo Lo Cascio"), "caserma",
 						Component.translatable("trapani_mafia.sms.pizzino.reported"));
 				if (f != null) {
-					PhoneService.message(p, PhoneService.inLanguageOf(p, Component.translatable("trapani_mafia.justice.unknown_number")), "anonimo",
-							"Hai fattu na scelta. Ora a cità ti talìa.", "Hai fatto una scelta. Ora la città ti guarda.");
+					PhoneService.detta(p, PhoneService.inLanguageOf(p, Component.translatable("trapani_mafia.justice.unknown_number")), "anonimo", "trapani_mafia.detta.scelta");
 				}
 				return Reply.of(say(npc, r, p, "police_report", Map.of()));
 			}

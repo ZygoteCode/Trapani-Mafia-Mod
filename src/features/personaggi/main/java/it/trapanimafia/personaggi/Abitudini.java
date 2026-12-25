@@ -64,7 +64,7 @@ public final class Abitudini {
 			return hands(hand, null, habit, null);
 		}
 
-		private static Abitudine does(Accessorio hand, Gesto act) {
+		static Abitudine does(Accessorio hand, Gesto act) {
 			return hands(hand, null, null, act);
 		}
 

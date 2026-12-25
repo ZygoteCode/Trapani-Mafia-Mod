@@ -1083,6 +1083,164 @@ def nassa():
     return s
 
 
+def scafo(stage):
+    """A gozzo of five metres and a half on its stocks, double-ended as they are here, bow to the water: 0 the keel and the ribs, 1 the planks, 2 painted and ready."""
+    def make():
+        s = Cosa(8720 + stage, 64, 128).mat("quercia", "#4E3019", "#9C6B3C", 0.07).mat("pino", "#8E6230", "#E6BE84", 0.06).mat("bianco", "#B4B8B2", "#FFFFFF", 0.015).mat("azzurro", "#1B4E86", "#6FAEE6").mat("rosso", "#7E1A16", "#E0604E")
+        s.mat("vecchio", "#4A4038", "#8E8070", 0.08)
+        z_at = lambda t: 12.5 - 89.0 * t  # noqa: E731  from the stern to the bow
+        end = lambda t: abs(2 * t - 1)  # noqa: E731
+        half = lambda t: 14.6 * max(0.0, 1 - end(t) ** 2.7) ** 0.72  # noqa: E731
+        low = lambda t: 9.6 + 5.5 * end(t) ** 5  # noqa: E731
+        high = lambda t: 25.0 + (6.4 if t > 0.5 else 4.2) * end(t) ** 2.2  # noqa: E731
+
+        def at(t, q, hand, off=0.0):
+            """A point of the skin: t along the boat, q from the keel (0) to the gunwale (1)."""
+            a = q * math.pi / 2
+            x = (half(t) + off) * math.sin(a) ** 0.62 if q > 0 else 0
+            return 16 + hand * x, low(t) + (high(t) - low(t)) * (1 - math.cos(a)) ** 0.78, z_at(t)
+        # the stocks and the props
+        for z in (1.5, -31, -64):
+            s.di("vecchio").scatola("cavalletto", (3, 5.6, z), (29, 8.0, z + 3.2), 0.6, 0.4)
+            for x in (6.4, 25.6):
+                s.tubo("gamba", [(x, 6.2, z + 1.6), (x + (-2.6 if x < 16 else 2.6), 0, z + 1.6)], 1.0, 4)
+        for t, hand in ((0.3, 1), (0.3, -1), (0.7, 1), (0.7, -1)):
+            p = at(t, 0.72, hand, 0.6)
+            s.di("pino").tubo("puntello", [p, (16 + hand * 23, 0.2, p[2])], 0.55, 4)
+        # keel, stem and sternpost
+        s.di("quercia")
+        s.scatola("chiglia", (14.7, 7.6, -70), (17.3, 10.6, 7), 0.55, 0.3)
+        for sign, t0, t1 in ((1, 0.94, 1.0), (-1, 0.06, 0.0)):
+            s.tubo("dritto", [(16, 8.6, z_at(0.9 if sign > 0 else 0.1), 1.3), (16, low(t0) + 0.2, z_at(t0), 1.35), (16, (low(t1) + high(t1)) / 2, z_at(t1) - sign * 0.6, 1.25), (16, high(t1) + (3.4 if sign > 0 else 2.0), z_at(t1) - sign * 1.6, 1.0)], sides=6)
+        ribs = [0.12 + 0.095 * k for k in range(9)]
+        for t in ribs:
+            for hand in (1, -1):
+                s.di("quercia" if stage < 2 else "bianco").tubo("ordinata", [at(t, q, hand, -0.9 if stage < 2 else -1.7) for q in ((0, 0.22, 0.45, 0.7, 0.92, 1.06 if stage == 0 else 0.99))], 0.72, 4, 0.62)
+        if stage == 0:
+            for q in (0.55, 0.96):  # the battens that hold the shape
+                for hand in (1, -1):
+                    s.di("pino").tubo("forma", [at(t, q, hand, 0.5) for t in (0.03, 0.12, 0.25, 0.4, 0.55, 0.7, 0.85, 0.97)], 0.42, 4, 0.75)
+            return s
+        rows = [q / 7 for q in range(8 if stage == 2 else 7)]
+        cols = [0, 0.04, 0.1, 0.2, 0.33, 0.47, 0.6, 0.73, 0.84, 0.93, 0.98, 1.0]
+        for hand in (1, -1):
+            for r in range(len(rows) - 1):
+                for c in range(len(cols) - 1):
+                    a, b, u, v = cols[c], cols[c + 1], rows[r], rows[r + 1]
+                    face = [at(a, u, hand), at(b, u, hand), at(b, v, hand), at(a, v, hand)]
+                    mid = (16, 18, (face[0][2] + face[1][2]) / 2)
+                    name = "pino" if stage == 1 else "rosso" if r < 3 else "azzurro" if r == len(rows) - 2 else "bianco"
+                    lit = (0.62 + 0.1 * ((r + c // 3) % 2)) if stage == 1 else 0.74 - 0.03 * (r % 2)
+                    s.di(name)
+                    s.quad("statua", "fasciame", face, [s.tone(lit - (0.14 if k > 1 and stage == 1 else 0), k) for k in range(4)], mid)
+                    s.di("pino" if stage == 1 else "bianco")
+                    s.quad("statua", "fodera", [at(a, u, hand, -0.35), at(b, u, hand, -0.35), at(b, v, hand, -0.35), at(a, v, hand, -0.35)], [s.tone(0.36, k) for k in range(4)], towards=(16, 60, mid[2]))
+        if stage == 2:
+            for hand in (1, -1):
+                s.di("quercia").tubo("trincarino", [at(t, 1.0, hand, 0.25) for t in (0.0, 0.06, 0.14, 0.26, 0.4, 0.55, 0.7, 0.83, 0.93, 1.0)], 0.62, 5, 0.7)
+            for t in (0.28, 0.5, 0.71):  # the thwarts
+                w = half(t) - 0.6
+                y = high(t) - 4.6
+                s.di("pino").scatola("banco", (16 - w, y, z_at(t) - 2), (16 + w, y + 1, z_at(t) + 2), 0.7, 0.25)
+        else:
+            s.di("pino")
+            for k in range(3):  # what is left of a plank, across the boat
+                s.scatola("tavola", (4 + 3 * k, 26.2 + 0.9 * k, -30 - 9 * k), (28 - 2 * k, 27.0 + 0.9 * k, -27.4 - 9 * k), 0.7, 0.15)
+        return s
+    return make
+
+
+def banco_ascia():
+    """The bench of the shipwright: the adze, the plane with its curl of wood, the mallet, the vice, the shavings on the ground."""
+    s = Cosa(8730, 64, 64).mat("pino", "#8E6230", "#E6BE84", 0.07).mat("quercia", "#4E3019", "#9C6B3C", 0.07).mat("ferro", "#30363B", "#9FA9AF").mat("truciolo", "#B98A4E", "#FBE3B4", 0.05)
+    s.di("pino")
+    for k in range(3):
+        s.scatola("piano", (0, 12.4, 3 + 3.4 * k), (32, 14.2, 6.3 + 3.4 * k), 0.66 + 0.05 * (k % 2), 0.2)
+    s.di("quercia")
+    for x in (3, 29):
+        for z in (4.4, 11.8):
+            s.tubo("gamba", [(x, 12.4, z, 1.2), (x, 0, z, 1.05)], sides=4)
+        s.tubo("traversa", [(x, 4.6, 4.4), (x, 4.6, 11.8)], 0.8, 4)
+    s.tubo("traversa", [(3, 4.6, 8), (29, 4.6, 8)], 0.8, 4)
+    s.di("quercia").tubo("ascia", [(6, 14.8, 5.0, 0.42), (10, 15.6, 5.6, 0.45), (15.6, 15.3, 6.4, 0.5)], sides=6)
+    s.di("ferro").scatola("ascia_ferro", (15.0, 14.3, 4.4), (16.4, 17.4, 8.2), 0.75, 0.25)
+    s.doppio("lama", [(15.0, 14.4, 4.4), (15.0, 14.4, 8.2), (12.6, 14.25, 7.9), (12.6, 14.25, 4.7)], 0.9, 0.6)
+    s.di("pino").scatola("pialla", (20.6, 14.2, 5.4), (27.4, 16.2, 8.4), 0.6, 0.3)
+    s.di("quercia").tubo("pialla_presa", [(25.8, 16.1, 6.9, 0.7), (26.4, 18.0, 6.9, 0.55), (25.4, 18.6, 6.9, 0.4)], sides=6)
+    s.di("ferro").scatola("pialla_ferro", (23.2, 15.6, 6.0), (23.8, 17.9, 7.8), 0.8, 0.1)
+    s.di("truciolo")
+    for k, (x, y, z, r) in enumerate(((23.0, 18.0, 6.9, 0.9), (22, 14.9, 10.4, 0.7), (8, 0.8, 3, 0.8), (13, 0.7, 1.4, 0.9), (19, 0.6, 4.4, 0.7), (26, 0.7, 2.4, 0.8), (17, 14.9, 10.8, 0.6))):
+        s.anello("truciolo", (x, y, z), r, 0.16, axis="xyz"[k % 3], sides=9, tube=3, last=5.4)
+    s.di("quercia").scatola("mazzuolo", (6.2, 14.2, 9.6), (10.4, 16.8, 12.0), 0.6, 0.4)
+    s.tubo("mazzuolo_manico", [(8.3, 15.5, 11.8), (9.4, 15.0, 15.2)], 0.4, 5)
+    s.di("ferro").scatola("morsa", (1.4, 9.4, 1.6), (6.0, 14.2, 2.8), 0.6, 0.2)
+    s.tubo("morsa_vite", [(3.7, 11.4, 3.0), (3.7, 11.4, 0.2)], 0.45, 6)
+    s.tubo("morsa_leva", [(2.4, 11.4, 0.3), (5.0, 11.4, 0.3)], 0.22, 5)
+    return s
+
+
+def pentola_pece():
+    s = Cosa(8740, 64, 64).mat("ghisa", "#0F1113", "#5A636A").mat("pece", "#050504", "#4A443A").mat("legno", "#4E3019", "#A8743F", 0.07).mat("cenere", "#4A4643", "#B9B2A8", 0.1)
+    s.mat("brace", "#8E1F08", "#FF9A3E", 0.1)
+    s.di("ghisa").giro("pentola", (8, 8), [(3.4, 1.4), (3.8, 3.2), (5.6, 4.4), (8.4, 4.6), (10.4, 4.1), (11.2, 4.5), (11.5, 4.4)], 14)
+    s.conca("pentola", (8, 8), [(11.5, 4.35), (10.2, 3.95)], 14, 0.3)
+    s.di("pece").disco("pece", (8, 8), 10.3, 4.0, sides=14, lit=0.5, folds=0.05)
+    s.di("ghisa").anello("manico", (8, 11.2, 8), 4.6, 0.28, axis="z", sides=12, tube=4, first=0.1, last=math.pi - 0.1)
+    for k in range(3):
+        t = TAU * (k + 0.3) / 3
+        s.tubo("piede", [(8 + 3.4 * math.cos(t), 4.6, 8 + 3.4 * math.sin(t)), (8 + 5.2 * math.cos(t), 0, 8 + 5.2 * math.sin(t))], 0.45, 5)
+    r = random.Random(41)
+    for k in range(9):
+        t, d = r.uniform(0, TAU), r.uniform(0, 3.2)
+        s.di("brace" if k % 3 else "cenere", 11 if k % 3 else 0).palla("brace", (8 + d * math.cos(t), 0.6, 8 + d * math.sin(t)), r.uniform(0.6, 1.1), 6, 4, (1, 0.7, 1), 0.7)
+    for k in range(5):
+        t = TAU * k / 5 + 0.4
+        s.di("legno").tubo("ceppo", [(8 + 1.0 * math.cos(t), 0.9, 8 + 1.0 * math.sin(t)), (8 + 6.6 * math.cos(t), 0.6, 8 + 6.6 * math.sin(t))], 0.6, 5)
+    s.di("legno").tubo("pennello", [(9.2, 9.4, 8.6, 0.42), (11.6, 17.6, 9.6, 0.36)], sides=6)
+    s.di("pece").tubo("setole", [(8.7, 8.8, 8.4, 0.5), (9.4, 10.6, 8.7, 0.8)], sides=6)
+    return s
+
+
+def catasta():
+    s = Cosa(8750, 64, 64).mat("pino", "#8E6230", "#E6BE84", 0.07).mat("listello", "#4E3019", "#8E6A44", 0.07)
+    r = random.Random(9)
+    for k in range(5):
+        y = 1.2 + 2.5 * k
+        for q in range(3 if k < 4 else 2):
+            a, b = r.uniform(-0.8, 0.6), r.uniform(-0.8, 0.8)
+            s.di("pino").scatola("tavola", (0.8 + a, y, 2.0 + 4.2 * q), (31.0 + b, y + 1.3, 5.8 + 4.2 * q), 0.58 + 0.12 * r.random(), 0.12)
+        for x in (4, 15.2, 26.4):
+            s.di("listello").scatola("listello", (x, y - 1.2, 1.9), (x + 1.5, y, 14.2), 0.6, 0.1)
+    return s
+
+
+def stendireti():
+    """The nets hung to dry between two forks: green, with their corks, some already mended with another thread."""
+    s = Cosa(8760, 128, 64).mat("palo", "#5E4A34", "#B49870", 0.07).mat("sughero", "#B5521C", "#FF9A55").mat("corda", "#7E6A44", "#D8C390")
+    s.di("palo").tubo("palo", [(0.6, 27.2, 8), (16, 26.6, 8), (32, 26.7, 8), (47.4, 27.4, 8)], 0.62, 6)
+    for x, lean in ((3, -1.4), (45, 1.4)):
+        s.tubo("forca", [(x + lean * 0.6, 0, 6.2, 0.8), (x, 26.4, 7.6, 0.6)], sides=5)
+        s.tubo("forca", [(x + lean * 0.6, 0, 9.8, 0.8), (x, 26.4, 8.4, 0.6)], sides=5)
+    a, b = maglia(s, 90, 26, 5, "#4F9F80", False, 0.06, 7), maglia(s, 40, 26, 5, "#C98A4E", False, 0.0, 8)
+    keep = s.shaded
+    for x0, x1, deep, region, bulge in ((4.5, 34, 20, a, 1.2), (30, 43.5, 15, b, -1.0)):
+        n = 8
+        for side in (1, -1):  # it goes over the pole and hangs on both sides
+            for k in range(n):
+                u0, u1 = k / n, (k + 1) / n
+                put = lambda u, v: (x0 + (x1 - x0) * u + 1.2 * v * math.sin(5 * u + side), 27.2 - (deep if side > 0 else deep * 0.7) * v * (0.86 + 0.14 * math.sin(7 * u + side)), 8 + side * (0.7 + (1.5 + bulge * math.sin(4 * u)) * v))  # noqa: E731,B023
+                for r in range(3):
+                    v0, v1 = r / 3, (r + 1) / 3
+                    s.shaded = False
+                    for away in (-99, 99):
+                        s.quad("statua", "rete", [put(u0, v0), put(u1, v0), put(u1, v1), put(u0, v1)], [region.at(u0, v0), region.at(u1, v0), region.at(u1, v1), region.at(u0, v1)], towards=(20, 14, away))
+                    s.shaded = keep
+            s.di("corda").tubo("corda", [put(k / 6, 1.0) for k in range(7)], 0.16, 4)
+            for k in range(0, 7, 2):
+                s.di("sughero").palla("sughero", put(k / 6, 1.0), 0.7, 6, 4, (1.2, 0.8, 1), 0.7)
+    return s
+
+
 LIDO = {"blu": ("#17457E", "#5E9BE0"), "giallo": ("#B07F10", "#FFDB5C"), "verde": ("#1C6B3C", "#6CC98A"), "rosso": ("#8E1A18", "#F06052"), "arancio": ("#A8480E", "#FFA04E")}
 MERCATO = {"bianco": ("#A8A89C", "#FFFFFF"), "verde": ("#17512E", "#5DAA75"), "rosso": ("#7E1A1A", "#D9544A"), "azzurro": ("#25628E", "#8CC6EC")}
 PASTI = {"pomodoro": (("#B98A3E", "#FFE0A0"), ("#8E1F14", "#F0604A")), "busiate": (("#A8702E", "#F2C27C"), ("#5C7A2A", "#C9D67E")), "cuscus": (("#C9962E", "#FFE9A8"), ("#A34A1E", "#F2A060"))}
@@ -1099,6 +1257,7 @@ TUTTI = {
     "anfora_fondale": anfora, "vetrina_anfora": teca, "pentolone_panelle": pentolone_panelle, "pentolone_sagra": pentolone_sagra, "palloncini_festa": palloncini, "sacco_nero": sacco_nero,
     "tenda_perline": perline(False), "tenda_perline_aperta": perline(True), "canna_riposo": canna,
     "canestro": canestro, "porta_calcetto": porta, "nassa": nassa,
+    "scafo_ordinate": scafo(0), "scafo_fasciame": scafo(1), "scafo_dipinto": scafo(2), "banco_ascia": banco_ascia, "pentola_pece": pentola_pece, "catasta_tavole": catasta, "stenditoio_reti": stendireti,
 }
 # the sheet of the pieces in several paints is named after the one the boxes have
 STEMS = {"ombrellone_lido": "telo_lido", "ombrellone_lido_chiuso": "telo_lido_chiuso", "ombrellone_mercato": "ombrellone", "coperto": "piatti"}

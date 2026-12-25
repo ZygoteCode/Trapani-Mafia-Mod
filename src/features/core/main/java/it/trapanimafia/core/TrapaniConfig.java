@@ -39,6 +39,8 @@ public final class TrapaniConfig {
 	public static final class Audio {
 		/** The music that follows what happens: the feasts, the evening by the sea, the night, a chase. */
 		public boolean situationalMusic = true;
+		/** How loud the radios of the vehicles that go by are, in hundredths: 0 for none (phase 16 [NC3-127]). */
+		public int otherRadios = 100;
 	}
 
 	/** Accessibility (phase 16 [NC-95]): read by each client from its own configuration. */
@@ -155,6 +157,8 @@ public final class TrapaniConfig {
 		public long lawyerFeeCents = 15000;
 		/** Pairs of officers patrolling the main streets near the players. */
 		public boolean patrols = true;
+		/** Who is sentenced walks the last fifty metres to the prison with two officers (phase 16); otherwise one is at its gate at once. */
+		public boolean escortOnFoot = true;
 	}
 
 	public static final class Vehicles {

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "trapani_mafia:tv_tubo_canale_meteo"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "trapani_mafia:blocks/tv_tubo_canale_meteo"
+}

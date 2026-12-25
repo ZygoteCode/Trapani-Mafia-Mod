@@ -139,19 +139,14 @@ public final class RacketService {
 		}
 		MissionsFeature.add(p, m);
 		save(p, data(p).offeredOn(day));
-		String[] text = switch (template) {
-			case BUSTA -> new String[]{"Passa di " + m.args().get(0) + ". " + m.args().get(1) + " sapi zoccu havi a fari.",
-					"Passa da " + m.args().get(0) + ". " + m.args().get(1) + " sa cosa deve fare."};
-			case APPALTO -> new String[]{"C'è na busta pi l'ufficiu tecnicu. Talìa ca è cosa dilicata.",
-					"C'è una busta per l'ufficio tecnico. Attento, è una cosa delicata."};
-			case RIUNIONE -> new String[]{"Dumani sira i famigghi s'arriunisciunu ô lungumari. Tu parri pi nuatri.",
-					"Domani sera le famiglie si riuniscono sul lungomare. Tu parli per noi."};
-			case VOCI -> new String[]{"Si dici ca " + m.args().get(0) + " parra assai. Vai a sentiri.",
-					"Si dice che " + m.args().get(0) + " parli troppo. Vai a sentire."};
-			default -> new String[]{"È arrivatu u mumentu. Ti aspettu nna " + m.args().get(0) + ".",
-					"È arrivato il momento. Ti aspetto in " + m.args().get(0) + "."};
+		String asked = switch (template) {
+			case BUSTA -> "busta";
+			case APPALTO -> "appalto";
+			case RIUNIONE -> "riunione";
+			case VOCI -> "voci";
+			default -> "mumentu";
 		};
-		PhoneService.message(p, f.leader(), f.id(), text[0], text[1]);
+		PhoneService.detta(p, f.leader(), f.id(), "trapani_mafia.detta.incarico." + asked, m.args().toArray());
 		return m;
 	}
 
@@ -298,8 +293,7 @@ public final class RacketService {
 			TrapaniEvents.CRIME_COMMITTED.invoker().onCrime(p, "estorsione", 3, p.blockPosition(), shop.id());
 			Faction f = Faction.byId(m.faction());
 			if (f != null) {
-				PhoneService.message(p, f.leader(), f.id(), "Ah, unn'ha vulutu? Va beni. Ci pinsamu nuatri, cu carma.",
-						"Ah, non ha voluto? Va bene. Ci pensiamo noi, con calma.");
+				PhoneService.detta(p, f.leader(), f.id(), "trapani_mafia.detta.unn_ha_vulutu");
 			}
 			return false;
 		}
@@ -359,7 +353,7 @@ public final class RacketService {
 			MissionsFeature.finish(p, m, "rinuncia", false);
 			FactionsFeature.setProfile(p, FactionsFeature.profile(p).withReputation(m.faction(), -15).withReputation(Profile.JUSTICE, 5));
 			if (f != null) {
-				PhoneService.message(p, f.leader(), f.id(), "Unni c'è fiducia, unn'è cosa. Ricordatillu.", "Dove non c'è fiducia, non va bene. Ricordatelo.");
+				PhoneService.detta(p, f.leader(), f.id(), "trapani_mafia.detta.fiducia");
 			}
 			return;
 		}
@@ -371,7 +365,7 @@ public final class RacketService {
 			FactionsFeature.setProfile(p, FactionsFeature.profile(p).withRank(2).withReputation(m.faction(), 15));
 			MissionsFeature.finish(p, m, "ok", true);
 			if (f != null) {
-				PhoneService.message(p, f.leader(), f.id(), "Bravu. Ora sì ca si un referenti.", "Bravo. Ora sì che sei un referente.");
+				PhoneService.detta(p, f.leader(), f.id(), "trapani_mafia.detta.referenti");
 			}
 		} else {
 			MissionsFeature.finish(p, m, "rifiutato", false);

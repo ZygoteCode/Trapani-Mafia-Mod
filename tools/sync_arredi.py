@@ -48,6 +48,7 @@ FACINGS = {"north": 0, "east": 90, "south": 180, "west": 270}
 
 # block id -> element name -> light_emission (0..15)
 GLOW = {
+    **{k + "_canale" + p: {"schermo": 12} for k in ("televisore", "tv_tubo") for p in ("", "_tg", "_meteo", "_partita", "_film", "_strada")},
     "frigo_bibite": {"corpo": 4},
     "distributore_automatico": {"vetrina": 11, "insegna": 13, "pannello": 6},
     "bacheca_parrocchia": {"lume": 12, "quadro": 3},
@@ -219,7 +220,7 @@ def doubles():
 
 def project(name):
     """The Blockbench project a model comes from, under art/blockbench."""
-    for folder in ("architettura", "cancelli", "nave", "usci", "compleanno", "quartiere", "officina", "giornate", "arredi", "interni", "botteghe", "mercato", "palasport", "soccorso", "fiocchi", "traslochi", "friggitoria", "cumuli", "operatore", "acqua", "pulizia", "potature", "cimitero", "ztl", "carburante", "bici", "corrieri", "posta", "industria", "quartieri", "cantiere", "lavori", "protezione", "paese", "estate", "filiere", "banchi", "marmo", "festa", "sagra", "casa", "commercio", "parrocchia", "oratorio", "presepi", "politica", "orto", "dispensa", "podere", "pompieri", "caserma", "bosco", "ricerca", "mare", "esercitazioni", "prevenzione", "strada", "spiaggia", "monumenti", "palazzi"):
+    for folder in ("architettura", "cancelli", "nave", "usci", "canali", "scalo", "compleanno", "quartiere", "officina", "giornate", "arredi", "interni", "botteghe", "mercato", "palasport", "soccorso", "fiocchi", "traslochi", "friggitoria", "cumuli", "operatore", "acqua", "pulizia", "potature", "cimitero", "ztl", "carburante", "bici", "corrieri", "posta", "industria", "quartieri", "cantiere", "lavori", "protezione", "paese", "estate", "filiere", "banchi", "marmo", "festa", "sagra", "casa", "commercio", "parrocchia", "oratorio", "presepi", "politica", "orto", "dispensa", "podere", "pompieri", "caserma", "bosco", "ricerca", "mare", "esercitazioni", "prevenzione", "strada", "spiaggia", "monumenti", "palazzi"):
         if os.path.exists(os.path.join(ART, folder, name + ".bbmodel")):
             return folder + "/" + name + ".bbmodel"
     return "arredi/" + name + ".bbmodel"
@@ -765,7 +766,7 @@ def catalogue():
                 entry["switch"] = True
             if name in WINDOWS:
                 entry["window"] = True
-            for key in ("soft", "walk"):
+            for key in ("soft", "walk", "hidden"):
                 if piece.get(key):
                     entry[key] = True
             if "made" in piece:

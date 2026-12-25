@@ -67,6 +67,12 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 	/** How sound it is, from 100 down to 0, broken down (see {@link Danni}). */
 	private static final EntityDataAccessor<Integer> CONDITION = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.INT);
 	/** Until when its indicators blink because the keys have asked where it is [NC3-126]. */
+	/** What the radio is playing (Radio.Stato), empty when it is off; the station stays with the vehicle. */
+	private static final EntityDataAccessor<String> RADIO = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.STRING);
+	private Radio.Stazione stazione = Radio.Stazione.SPENTA;
+	/** Server side: how long the piece on lasts, how many there have been. */
+	int dura;
+	long brani;
 	private static final EntityDataAccessor<Long> BIP = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.LONG);
 	/** How far the seat of a bus is over the point that the seats of the players are measured from, and the hips of who sits over their feet. */
 	private static final double CUSHION = 0.2, HIPS = 0.58;
@@ -118,6 +124,7 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 		builder.define(CONDITION, 100);
 		builder.define(FUEL, -1f);
 		builder.define(BIP, 0L);
+		builder.define(RADIO, "");
 	}
 
 	/** The keys ask where it is: two short notes, the indicators for two seconds. */
@@ -442,6 +449,7 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 	protected void addAdditionalSaveData(ValueOutput out) {
 		super.addAdditionalSaveData(out);
 		out.putFloat("carburante", entityData.get(FUEL));
+		out.putInt("stazione", stazione.ordinal());
 		out.putBoolean("ditta", ditta);
 		out.putInt("color", color());
 		out.putBoolean("scuola", isSchool());
@@ -458,6 +466,7 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 	protected void readAdditionalSaveData(ValueInput in) {
 		super.readAdditionalSaveData(in);
 		setColor(in.getIntOr("color", 0));
+		stazione = Radio.Stazione.values()[Math.clamp(in.getIntOr("stazione", 0), 0, Radio.Stazione.values().length - 1)];
 		setSchool(in.getBooleanOr("scuola", false));
 		entityData.set(FUEL, in.getFloatOr("carburante", -1f));
 		ditta = in.getBooleanOr("ditta", false);
@@ -810,8 +819,29 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 		}
 	}
 
+	/** The station the radio is on, whether or not somebody is there to hear it. */
+	public Radio.Stazione stazione() {
+		return stazione;
+	}
+
+	void stazione(Radio.Stazione station) {
+		stazione = station;
+	}
+
+	/** What is on now. */
+	public Radio.Stato radio() {
+		return Radio.Stato.leggi(entityData.get(RADIO));
+	}
+
+	void radio(Radio.Stato now) {
+		entityData.set(RADIO, now.scrivi());
+	}
+
 	@Override
 	public void tick() {
+		if (tickCount % 10 == 3 && !level().isClientSide()) {
+			Radio.tick(this);
+		}
 		if (kind == VehicleType.TRATTORE && level().isClientSide()) {
 			tow();
 		}

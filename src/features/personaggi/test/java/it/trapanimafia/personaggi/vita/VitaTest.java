@@ -87,6 +87,44 @@ class VitaTest {
 		}
 	}
 
+	/** The yard of the gozzi (phase 16 [NC-40]): a flat corner of a quay with the water before the bow, a boat that grows and goes, the shipwright between his bench and the boat. */
+	@Test
+	void theBoatOnTheStocks() {
+		Scalo.Posto p = Scalo.cerca(CITY.data(), CITY.index());
+		assertTrue(p != null, "no room for the yard");
+		System.out.println("scalo: " + p + " " + CityPlaces.describe(CITY, p.x(), p.z()).quarter());
+		int[] far = p.cella(0, 13);
+		assertFalse(CITY.data().landMask().isLand(far[0], far[1]), "the water before the bow");
+		Spot s = Scalo.banco(p);
+		assertTrue(CITY.data().landMask().isLand(s.x(), s.z()) && CityTerrain.standY(s.x(), s.z()) == p.y(), "on the same ground");
+		int empty = 0, days = 0;
+		for (long day = 0; day < 160; day++) {
+			empty += Scalo.fase(day) == Scalo.Fase.VUOTO ? 1 : 0;
+			Scalo.Fase before = Scalo.fase(day), after = Scalo.fase(day + 1);
+			assertTrue(after == before || after.ordinal() == (before.ordinal() + 1) % 4, "one thing after the other");
+			days += Scalo.hours(day, 10) ? 1 : 0;
+		}
+		assertEquals(10, empty, "a boat goes into the water every sixteen days");
+		assertTrue(days > 90, "days of work: " + days);
+	}
+
+	/** The old men with the rod (phase 15): on the quays, the rod a step before them and then the water; not when it blows. */
+	@Test
+	void theRodFishesByItself() {
+		List<Spot> all = Lenze.spots(CITY.data(), CITY.index());
+		assertTrue(all.size() >= 4, "rods: " + all.size());
+		for (Spot s : all) {
+			System.out.println("lenza: " + s);
+			assertTrue(CITY.data().landMask().isLand(s.x() + s.dx(), s.z() + s.dz()) && !CITY.data().landMask().isLand(s.x() + s.dx() * 3, s.z() + s.dz() * 3), s.toString());
+		}
+		int days = 0;
+		for (long day = 0; day < 56; day++) {
+			days += Lenze.hours(day, 8) || Lenze.hours(day, 10) ? 1 : 0;
+			assertFalse(Lenze.hours(day, 14), "at lunch they are at home");
+		}
+		assertTrue(days > 20, "days: " + days);
+	}
+
 	@Test
 	void theSaltIsGatheredInTheSummer() {
 		int days = 0;

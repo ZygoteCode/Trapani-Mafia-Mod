@@ -184,9 +184,7 @@ public final class Acqua implements DialogueOptions.Provider {
 			changed = true;
 			if (fase != TurniIdrici.Fase.NESSUNA && c.share() < 0.2 && WARNED.getOrDefault(p.getUUID(), Long.MIN_VALUE) != day) {
 				WARNED.put(p.getUUID(), day);
-				PhoneService.message(p, PhoneService.inLanguageOf(p, Component.translatable("trapani_mafia.family.mother", mother.identity().firstName())), "famiglia",
-						"U serbatoiu è quasi vacanti. Nenti lavatrici e docce curti, e si passi d'â funtanedda porta l'acqua.",
-						"Il serbatoio è quasi vuoto. Niente lavatrice e docce corte, e se passi dalla fontanella porta l'acqua.");
+				PhoneService.detta(p, PhoneService.inLanguageOf(p, Component.translatable("trapani_mafia.family.mother", mother.identity().firstName())), "famiglia", "trapani_mafia.detta.serbatoio");
 			}
 		}
 		if (changed) {

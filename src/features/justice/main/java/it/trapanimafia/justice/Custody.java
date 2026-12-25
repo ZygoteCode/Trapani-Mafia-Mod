@@ -54,13 +54,20 @@ final class Custody {
 		JusticeFeature.save(p, d.withDetention(seconds, mode, cell));
 		p.setGameMode(GameType.ADVENTURE);
 		p.sendSystemMessage(Component.translatable("trapani_mafia.justice.detained", seconds / 60, seconds % 60).withStyle(ChatFormatting.RED));
-		// the transfer (phase 16): first the gate of the real Casa circondariale and the registration office, then the cell
+		// the transfer (phase 16): the last stretch on foot with two officers, the gate of the real Casa circondariale and the registration office, then the cell
 		Poi prison = Places.nearest(PoiKind.PRISON, 0, 0);
 		if (prison == null) {
 			putInCell(p, city, cell);
 			return;
 		}
 		BlockPos gate = Places.arrival(city, prison.blockX(), prison.blockZ());
+		if (!Traduzione.inizia(p, city, prison.blockX(), prison.blockZ(), gate)) {
+			matricola(p, city, gate);
+		}
+	}
+
+	/** At the gate: the registration office for ten seconds, then the cell. */
+	static void matricola(ServerPlayer p, ServerLevel city, BlockPos gate) {
 		p.teleportTo(city, gate.getX() + 0.5, gate.getY(), gate.getZ() + 0.5, Set.of(), p.getYRot(), 0f, true);
 		MATRICOLA.put(p.getUUID(), city.getGameTime() + MATRICOLA_TICKS);
 		p.sendSystemMessage(Component.translatable("trapani_mafia.carcere.matricola").withStyle(ChatFormatting.GRAY));
@@ -85,8 +92,8 @@ final class Custody {
 			return;
 		}
 		BlockPos c = center(d.cell());
-		if (MATRICOLA.containsKey(p.getUUID())) {
-			return; // still at the registration office: the time of the sentence starts in the cell
+		if (MATRICOLA.containsKey(p.getUUID()) || Traduzione.inCammino(p.getUUID())) {
+			return; // still on the way, or at the registration office: the time of the sentence starts in the cell
 		}
 		if (p.level() != city || p.distanceToSqr(c.getX() + 0.5, c.getY(), c.getZ() + 0.5) > 3.5 * 3.5 + 4) {
 			ensureCell(city, d.cell());

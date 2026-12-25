@@ -26,6 +26,8 @@ import java.util.function.BiPredicate;
  */
 public final class FurgoneEntity extends Entity {
 	private static final EntityDataAccessor<Boolean> OPEN = SynchedEntityData.defineId(FurgoneEntity.class, EntityDataSerializers.BOOLEAN);
+	/** Whether it is the van that takes to the prison (phase 16 [NC-79]) and not that of the removals. */
+	private static final EntityDataAccessor<Boolean> TRADUZIONI = SynchedEntityData.defineId(FurgoneEntity.class, EntityDataSerializers.BOOLEAN);
 	/** What the scene does when a player uses the van: true when something happened. */
 	public static volatile BiPredicate<ServerPlayer, FurgoneEntity> use = (p, van) -> false;
 
@@ -42,6 +44,7 @@ public final class FurgoneEntity extends Entity {
 	@Override
 	protected void defineSynchedData(SynchedEntityData.Builder builder) {
 		builder.define(OPEN, false);
+		builder.define(TRADUZIONI, false);
 	}
 
 	@Override
@@ -67,6 +70,15 @@ public final class FurgoneEntity extends Entity {
 		return entityData.get(OPEN);
 	}
 
+	void setTraduzioni() {
+		entityData.set(TRADUZIONI, true);
+	}
+
+	/** Whether it is the one of the penitentiary police. */
+	public boolean traduzioni() {
+		return entityData.get(TRADUZIONI);
+	}
+
 	/** Seconds since the doors began to open or to close. */
 	public float sinceChange(float partial) {
 		return (tickCount + partial - changed) / 20f;
@@ -89,7 +101,7 @@ public final class FurgoneEntity extends Entity {
 
 	@Override
 	public InteractionResult interact(Player player, InteractionHand hand, net.minecraft.world.phys.Vec3 at) {
-		if (hand != InteractionHand.MAIN_HAND) {
+		if (hand != InteractionHand.MAIN_HAND || traduzioni()) {
 			return InteractionResult.PASS;
 		}
 		if (player instanceof ServerPlayer p) {

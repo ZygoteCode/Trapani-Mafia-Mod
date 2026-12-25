@@ -125,6 +125,15 @@ Arancina, pane cunzato e cannolo si mangiano camminando (`FoodFeature.walking`: 
 
 Sesto mestiere del catalogo (`data/trapani_mafia/mestieri/catalogo.json`): il panellaro si impara dal ristoratore al lavoro (garzone, friggitore, mastro panellaro; paga da € 5,50 a € 14,50 per turno; la ciotola numerata come attrezzo). I gesti sono la friggitrice delle panelle, il pentolone dell'impasto di ceci, la tavola di marmo dove l'impasto si rapprende e si taglia a quadri, e la vetrina della tavola calda. I tre arredi nuovi sono fatti da `tools/gen_friggitoria.py` nel MCP di Blockbench e stanno negli interni delle friggitorie (`Shops`, voce TAKEAWAY), contro il muro, con la tavola nelle botteghe più grandi.
 
+## Il mastro d'ascia e il retaio (25 dicembre 2026, fase 16)
+
+Due mestieri che si imparano in banchina, non in bottega: `Mestieri.di` guarda chi si ha davanti e che cosa sta facendo a quell'ora.
+
+- **Mastro d'ascia** (garzone, carpentiere di scalo, mastro d'ascia; paga € 7, 13 e 23): si chiede al vecchio dello **scalo** (`personaggi/vita/Scalo`) quando è al banco, dalle 8 alle 12:30 e dalle 15:12 alle 18:30, non la domenica né con la pioggia. I gesti: il gozzo, il banco, la catasta di tavole, la pentola della pece.
+- **Retaio** (garzone, rammendatore, mastro retaio; paga € 5,50, 9,50 e 15): si chiede a un pescatore che rammenda (`Reti`). I gesti: il mucchio di reti e quelle stese ad asciugare.
+
+I pezzi (`tools/gen_scalo.py` per le scatole, `tools/gen_facce.py` per quello che si vede da vicino): gozzo con le ordinate, con il fasciame, dipinto; banco, pentola della pece, catasta di tavole, reti stese. Prove: `VitaTest.theBoatOnTheStocks`, `MestieriTest`.
+
 ## Il camerino, la lavagnetta, il distributore (v0.11.0, fase 22)
 
 - **Camerino e specchio da terra** (`Prova`, `CamerinoScreen`): ci si vede addosso i capi del negozio, si gira la figura trascinando, si paga e si indossa subito.

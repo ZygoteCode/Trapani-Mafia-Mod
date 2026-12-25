@@ -67,6 +67,7 @@ public final class JusticeFeature implements ModInitializer {
 		Processo.register();
 		Ruoli.register();
 		Rieducazione.register();
+		Traduzione.register();
 		Sorveglianza.register();
 		Borseggi.register();
 		Notifica.register();

@@ -198,8 +198,7 @@ public final class Programma implements DialogueOptions.Provider {
 			// the family that stayed is looked for, once: words, a knock on the door, nothing more
 			if (profile.has(STAYS) && !profile.has(PRESSED) && decides >= 0 && day >= decides + LOOKED_FOR_AFTER) {
 				FactionsFeature.setProfile(p, profile = profile.withFlag(PRESSED));
-				PhoneService.message(p, PhoneService.inLanguageOf(p, Component.translatable("trapani_mafia.family.role.mother")), "famiglia",
-						"Vinniru a spiari di tia. Nun ci dissi nenti. Stamu boni, nun ti preoccupari.", "Sono venuti a chiedere di te. Non ho detto niente. Stiamo bene, non preoccuparti.");
+				PhoneService.detta(p, PhoneService.inLanguageOf(p, Component.translatable("trapani_mafia.family.role.mother")), "famiglia", "trapani_mafia.detta.vinniru");
 			}
 			if (profile.has(RECORD) && day > since + RECORD_DAYS) {
 				revoke(p, "trapani_mafia.programma.revoca.verbale");
@@ -214,8 +213,7 @@ public final class Programma implements DialogueOptions.Provider {
 			if ((after == 1 || after == 3 || after == 6) && !profile.has(WARNED + after)) {
 				FactionsFeature.setProfile(p, profile = profile.withFlag(WARNED + after));
 				int line = (int) (after == 1 ? 0 : after == 3 ? 1 : 2);
-				PhoneService.message(p, PhoneService.inLanguageOf(p, Component.translatable("trapani_mafia.justice.unknown_number")), "anonimo",
-						HOSTILE[line][0], HOSTILE[line][1]);
+				PhoneService.detta(p, PhoneService.inLanguageOf(p, Component.translatable("trapani_mafia.justice.unknown_number")), "anonimo", "trapani_mafia.detta.programma." + line);
 			}
 			// the old streets
 			Faction from = Faction.byId(value(profile, FROM));
@@ -233,12 +231,6 @@ public final class Programma implements DialogueOptions.Provider {
 			}
 		}
 	}
-
-	/** In Sicilian and in Italian: hostile, never a threat of blood. */
-	private static final String[][] HOSTILE = {
-			{"A lingua longa ti la purtasti appressu. Ccà nun ti voli cchiù nuddu.", "La lingua lunga te la sei portata dietro. Qui non ti vuole più nessuno."},
-			{"Ti canuscemu, macari cû nomu novu.", "Ti conosciamo, anche col nome nuovo."},
-			{"Cu parra cû sbirru, sulu resta.", "Chi parla con lo sbirro, solo resta."}};
 
 	@Override
 	public void collect(ServerPlayer p, CittadinoEntity npc, Resident r, List<DialogueOptions.Option> out) {

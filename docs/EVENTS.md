@@ -270,9 +270,11 @@ Prove: `PartitaTest` (il punteggio non scende mai e finisce come dice la notizia
 
 Sul client `events.client.Musica` sceglie il brano con le regole di `Colonna` (prima l'inseguimento, poi la festa la sera, il mare la sera, la notte all'aperto; altrimenti la musica del gioco), lo fa entrare e uscire in dissolvenza e intanto tace la musica del gioco. `audio.situationalMusic` la spegne.
 
-In macchina il tasto **R** accende l'autoradio (`vehicles.client.Autoradio`): **Radio Tramontana** suona i brani della città con la sigla tra l'uno e l'altro, e ogni tanto il conduttore dice la sua sullo schermo (il traffico in Via Fardella, lo scirocco, una dedica, lo sportello antiracket); di nuovo R e suona **la tua musica**, il primo disco che hai nell'inventario, come in un jukebox; ancora R e si spegne. Il suono viene dal mezzo e va con lui; scendendo, la radio si spegne. Mentre la radio suona, la musica della città aspetta.
+In macchina il tasto **R** gira la manopola dell'autoradio: spenta, **Radio Tramontana** (i brani della città con la sigla tra l'uno e l'altro e le battute del conduttore sullo schermo), **Radio Ficodindia** (il notiziario della provincia, fase 25), **i dischi** (il primo che hai nell'inventario, come in un jukebox).
 
-Prove: `ColonnaTest` (il brano giusto al momento giusto, ogni brano c'è ed è nel `sounds.json`).
+Dal 25 dicembre 2026 la stazione è **del mezzo** (`vehicles/Radio`, NC3-127): la decide il server, viaggia con il mezzo e la sentono tutti — chi è a bordo piena, chi è fuori più piano, da non più di tre mezzi insieme (`vehicles.client.Autoradio`). Un'auto della città su otto ha la radio accesa. Tace nei giorni di lutto e a meno di sessanta blocchi da una vara. Brani e battute non tornano prima di essere passati tutti (`core/Giro`, NC3-348). `audio.otherRadios` (0–100) regola le radio degli altri. Mentre la tua suona, la musica della città aspetta.
+
+Prove: `ColonnaTest` (il brano giusto al momento giusto, ogni brano c'è ed è nel `sounds.json`), `RadioTest`, `GiroTest`.
 
 ## Le nascite (v0.11.0, fase 16)
 

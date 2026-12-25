@@ -427,8 +427,7 @@ public final class InvestigationService {
 			Faction f = culprit == null ? null : Faction.byId(culprit.faction);
 			if (f != null) {
 				profile = profile.withReputation(f.id(), -15);
-				PhoneService.message(p, PhoneService.inLanguageOf(p, Component.translatable("trapani_mafia.justice.unknown_number")), "anonimo",
-						"Scrivi bene, picciottu. Ma talìa cu cu ti metti.", "Scrivi bene, ragazzo. Ma guarda con chi ti metti.");
+				PhoneService.detta(p, PhoneService.inLanguageOf(p, Component.translatable("trapani_mafia.justice.unknown_number")), "anonimo", "trapani_mafia.detta.scrivi_bene");
 			}
 			FactionsFeature.setProfile(p, profile);
 			p.sendSystemMessage(Component.translatable("trapani_mafia.case.published", s.name()).withStyle(ChatFormatting.GREEN));
@@ -490,8 +489,7 @@ public final class InvestigationService {
 				}
 				p.sendSystemMessage(Component.translatable("trapani_mafia.case.network.published", name).withStyle(ChatFormatting.GREEN));
 				PhoneService.notify(p, Component.literal(GAZZETTA), "redazione", Component.translatable("trapani_mafia.sms.network.published"));
-				PhoneService.message(p, PhoneService.inLanguageOf(p, Component.translatable("trapani_mafia.justice.unknown_number")), "anonimo",
-						"Scrivi bene, picciottu. Ma talìa cu cu ti metti.", "Scrivi bene, ragazzo. Ma guarda con chi ti metti.");
+				PhoneService.detta(p, PhoneService.inLanguageOf(p, Component.translatable("trapani_mafia.justice.unknown_number")), "anonimo", "trapani_mafia.detta.scrivi_bene");
 			} else {
 				EconomyService.earn(p, POLICE_NETWORK_REWARD, false, "trapani_mafia.ledger.case_reward", name.getString());
 				FactionsFeature.setProfile(p, FactionsFeature.profile(p).withReputation(Profile.JUSTICE, 15));

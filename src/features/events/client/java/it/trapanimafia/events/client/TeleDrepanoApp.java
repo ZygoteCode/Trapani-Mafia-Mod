@@ -1,11 +1,9 @@
 package it.trapanimafia.events.client;
 
 import it.trapanimafia.core.CityCalendar;
-import it.trapanimafia.core.CityWeather;
-import it.trapanimafia.core.Granata;
+import it.trapanimafia.events.TeleDrepano;
 import it.trapanimafia.phone.PhoneData;
 import it.trapanimafia.phone.PhoneFeature;
-import it.trapanimafia.phone.NewsDesk;
 import it.trapanimafia.phone.client.PhoneApps;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -14,7 +12,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -29,35 +26,6 @@ final class TeleDrepanoApp implements PhoneApps.App {
 	public int color() { return 0xFF2C4F7C; }
 	public String glyph() { return "TV"; }
 	public int order() { return 72; }
-
-	/** A programme: from which hour, its key. */
-	record Programma(double from, String key) {
-	}
-
-	/** The schedule of a day. */
-	static List<Programma> schedule(long day) {
-		List<Programma> out = new ArrayList<>();
-		out.add(new Programma(7, "buongiorno"));
-		out.add(new Programma(9.5, CityWeather.of(day) == CityWeather.Wind.SCIROCCO ? "meteo_scirocco" : "meteo"));
-		out.add(new Programma(10, "mercati"));
-		out.add(new Programma(13.5, "tg"));
-		out.add(new Programma(15, "cantastorie"));
-		out.add(new Programma(17, Granata.matchDay(day) ? "partita" : "rioni"));
-		out.add(new Programma(20, "tg"));
-		out.add(new Programma(20.75, CityCalendar.festa(day).isEmpty() ? "film" : "festa"));
-		out.add(new Programma(23.5, "notte"));
-		return out;
-	}
-
-	/** A headline of the Gazzetta from its key, as the news app reads it. */
-	private static Component headline(String news) {
-		String[] parts = NewsDesk.words(news).split("\\|");
-		Object[] args = new Object[parts.length - 1];
-		for (int i = 1; i < parts.length; i++) {
-			args[i - 1] = parts[i].startsWith("=") ? Component.literal(parts[i].substring(1)) : Component.translatable(parts[i]);
-		}
-		return Component.translatable(parts[0], args);
-	}
 
 	private static int line(GuiGraphicsExtractor g, Font font, Component text, int x, int y, int w, int color) {
 		for (FormattedCharSequence l : font.split(text, w)) {
@@ -78,10 +46,10 @@ final class TeleDrepanoApp implements PhoneApps.App {
 		double hour = CityCalendar.hour(clock);
 		y = line(g, font, Component.translatable("trapani_mafia.tv.testata").withStyle(ChatFormatting.BOLD), x, y, w, 0xFF2C4F7C);
 		y += 2;
-		List<Programma> today = schedule(day);
+		List<TeleDrepano.Programma> today = TeleDrepano.schedule(day);
 		String on = null;
 		for (int i = 0; i < today.size(); i++) {
-			Programma p = today.get(i);
+			TeleDrepano.Programma p = today.get(i);
 			double end = i + 1 < today.size() ? today.get(i + 1).from() : 24;
 			boolean now = hour >= p.from() && hour < end;
 			if (now) {
@@ -98,7 +66,7 @@ final class TeleDrepanoApp implements PhoneApps.App {
 			PhoneData d = mc.player.getAttached(PhoneFeature.PHONE);
 			if (d != null) {
 				for (String key : d.news().subList(0, Math.min(3, d.news().size()))) {
-					y = line(g, font, Component.literal("• ").append(headline(key)), x, y, w, INK);
+					y = line(g, font, Component.literal("• ").append(TeleDrepano.titolo(key)), x, y, w, INK);
 				}
 			}
 		}

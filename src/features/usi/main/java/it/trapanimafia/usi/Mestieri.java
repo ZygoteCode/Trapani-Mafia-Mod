@@ -138,7 +138,20 @@ final class Mestieri implements DialogueOptions.Provider {
 	}
 
 	static Mestiere of(Profession master) {
-		return CATALOGUE.stream().filter(m -> m.master() == master).findFirst().orElse(null);
+		return CATALOGUE.stream().filter(m -> m.master() == master && !m.id().equals("mastro_dascia") && !m.id().equals("retaio")).findFirst().orElse(null);
+	}
+
+	/** The trade somebody can teach at this hour: that of their shop; or, on the quay, that of who mends the nets and that of the shipwright at his yard. */
+	static Mestiere di(Resident r, long clock) {
+		long day = CityCalendar.day(clock);
+		double hour = CityCalendar.hour(clock);
+		if (it.trapanimafia.personaggi.vita.Scalo.lavora(r, day, hour)) {
+			return byId("mastro_dascia");
+		}
+		if (r.profession() == Profession.PESCATORE) {
+			return it.trapanimafia.personaggi.vita.Reti.rammenda(r, day, hour) ? byId("retaio") : null;
+		}
+		return r.work().poiRef() == 0 ? null : of(r.profession());
 	}
 
 	static Mestiere byId(String id) {
@@ -160,8 +173,8 @@ final class Mestieri implements DialogueOptions.Provider {
 
 	@Override
 	public void collect(ServerPlayer p, CittadinoEntity npc, Resident r, List<DialogueOptions.Option> out) {
-		Mestiere m = of(r.profession());
-		if (m == null || npc.activity() != Activity.WORK || r.work().poiRef() == 0) {
+		Mestiere m = di(r, p.level().getOverworldClockTime());
+		if (m == null || npc.activity() != Activity.WORK) {
 			return;
 		}
 		String[] l = learning(FactionsFeature.profile(p));
@@ -175,7 +188,7 @@ final class Mestieri implements DialogueOptions.Provider {
 
 	@Override
 	public DialogueOptions.Reply handle(ServerPlayer p, CittadinoEntity npc, Resident r, String id) {
-		Mestiere m = of(r.profession());
+		Mestiere m = di(r, p.level().getOverworldClockTime());
 		if (m == null) {
 			return null;
 		}
@@ -188,7 +201,8 @@ final class Mestieri implements DialogueOptions.Provider {
 				return DialogueOptions.Reply.of(Dialogue.say(npc, r, p, "mestiere_si", null).orElse(null));
 			}
 			case "mestiere_turno" -> {
-				Turno shift = new Turno(m.id(), r.work().x(), r.work().z(), CityCalendar.day(p.level().getOverworldClockTime()));
+				boolean quay = m.id().equals("mastro_dascia") || m.id().equals("retaio"); // where he works is where he is
+				Turno shift = new Turno(m.id(), quay ? npc.blockPosition().getX() : r.work().x(), quay ? npc.blockPosition().getZ() : r.work().z(), CityCalendar.day(p.level().getOverworldClockTime()));
 				shift.ref = r.work().poiRef();
 				shift.from = CityCalendar.hour(p.level().getOverworldClockTime());
 				SHIFTS.put(p.getUUID(), shift);

@@ -139,10 +139,12 @@ public final class EventsFeature implements ModInitializer {
 		it.trapanimafia.events.chiesa.Ricorrenze.register();
 		Nascite.register();
 		Traslochi.register();
+		it.trapanimafia.events.traslochi.Cellulare.register();
 		Comitiva.register();
 		CenaSanGiuseppe.register();
 		TrombaMarina.register();
 		Partite.register();
+		TeleDrepano.register();
 		Campagna.register();
 		Dibattito.register();
 		Mamma.register();

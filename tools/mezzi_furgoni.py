@@ -249,13 +249,15 @@ def furgone_corriere(colour, k):
 
 # ---------------------------------------------------------------- the van of the removals
 
-def furgone_traslochi(colour, k):
-    """The van of the removals: the cab, and behind it the tall box with «TRASLOCHI» on both sides; the two doors behind open wide, and in the box there is the load: boxes, a mattress in its plastic, a carpet, a chair, a lamp."""
-    m = Mesh(2632, 512, 512, 0.012)
-    white, blue, inkc = (238, 238, 233), hexc("#2A5CA4"), hexc("#1F3E78")
+CASSONE = (-25.4, 46.0, 8.6, 42.0, 17.0)  # the box behind: from, to, floor, top, half its width
+
+
+def _cassonato(seed, white, below, face, flank, load, leaf, crew, floor=(128, 106, 78)):
+    """A van with a tall box behind and two doors at its end: flank(hand, z, y) paints the sides, leaf(i, j) the doors, load(m, van) puts in it what it carries."""
+    m = Mesh(seed, 512, 512, 0.012)
     m.bone("body", (0, 0, 0))
-    van = Furgone(m, white, axles=(-40, 32), roof=35.4, panel=False, d=2, below=lambda hand, z, y: blue if 12.6 < y < 14.6 else None, face=lambda a, y: blue if 14.4 < y < 15.6 else None)
-    z0, z1, y0, y1, w = -25.4, 46.0, 8.6, 42.0, 17.0
+    van = Furgone(m, white, axles=(-40, 32), roof=35.4, panel=False, d=2, below=below, face=face)
+    z0, z1, y0, y1, w = CASSONE
     # -- the frame, the box: the sides with the words, bevelled above, and open behind
     iron = m.region(6, 40, lambda i, j: shade((40, 41, 45), 0.8 if j % 10 == 0 else 1.1 if i in (0, 5) else 1.0))
     for s in (1, -1):
@@ -263,15 +265,6 @@ def furgone_traslochi(colour, k):
         for a, b in ((-24, 24.6), (39.4, 45.4)):
             sbarra(m, "body", "minigonna", (s * 16.2, 6.6, a), (s * 16.2, 6.6, b), 0.7, 3.4, van.rubber)
     tornio(m, "body", "assale", (-13, 5.4, 32), (1, 0, 0), [(0, 1.0), (10, 1.2), (11, 2.2), (15, 2.2), (16, 1.2), (26, 1.0)], 8, van.dark)
-
-    def flank(hand, z, y):
-        if lettera("TRASLOCHI", z, y, 10.3 - caratteri.larga("TRASLOCHI") / 2, 36.4, hand, 1):
-            return inkc
-        if lettera("DA CASA A CASA", z, y, 10.3 - caratteri.larga("DA CASA A CASA") / 4, 23.6, hand, 2):
-            return blue
-        if 25.2 < y < 27.4:
-            return blue
-        return shade(white, 0.88) if (z - z0) % 14.3 < 0.5 else shade(white, 0.8) if y > y1 - 1.6 or y < y0 + 0.8 else shade(white, 1.03)
     cut, dark = 1.4, m.swatch((96, 92, 86))
     for hand in (1, -1):
         region = m.region(143, 67, lambda i, j, hand=hand: flank(hand, z0 + (i + 0.5) / 2, y1 - (j + 0.5) / 2))
@@ -287,38 +280,15 @@ def furgone_traslochi(colour, k):
     m.quad("body", "cassone_davanti", [(-w, y1 - cut, z0), (w, y1 - cut, z0), (w - cut, y1, z0), (cut - w, y1, z0)], [m.where["bianco"].middle()] * 4, towards=(0, 20, -999))
     m.quad("body", "cassone_bordo", [(-w, y1 - cut, z1), (w, y1 - cut, z1), (w - cut, y1, z1), (cut - w, y1, z1)], [m.where["bianco"].middle()] * 4, towards=(0, 20, 999))
     m.quad("body", "cassone_bordo", [(-w, y1 - cut, z1), (w, y1 - cut, z1), (w - 1.6, y1 - 2.6, z1), (1.6 - w, y1 - 2.6, z1)], [m.where["bianco"].middle()] * 4, towards=(0, 20, 999))
-    m.flat("body", "cassone_dentro", [(1 - w, y0 + 0.8, z0 + 0.8), (w - 1, y0 + 0.8, z0 + 0.8), (w - 1, y0 + 0.8, z1), (1 - w, y0 + 0.8, z1)], m.region(32, 72, lambda i, j: shade((128, 106, 78), 0.84 if i % 8 == 0 else 1.0)), towards=(0, 99, 10))
+    m.flat("body", "cassone_dentro", [(1 - w, y0 + 0.8, z0 + 0.8), (w - 1, y0 + 0.8, z0 + 0.8), (w - 1, y0 + 0.8, z1), (1 - w, y0 + 0.8, z1)], m.region(32, 72, lambda i, j: shade(floor, 0.84 if i % 8 == 0 else 1.0)), towards=(0, 99, 10))
     m.quad("body", "cassone_dentro", [(1 - w, y1 - 1, z0 + 0.8), (w - 1, y1 - 1, z0 + 0.8), (w - 1, y1 - 1, z1), (1 - w, y1 - 1, z1)], [dark.middle()] * 4, towards=(0, 0, 10))
     m.quad("body", "cassone_dentro", [(1 - w, y0, z0 + 0.8), (w - 1, y0, z0 + 0.8), (w - 1, y1 - 1, z0 + 0.8), (1 - w, y1 - 1, z0 + 0.8)], [dark.middle()] * 4, towards=(0, 20, 99))
     # a small spoiler over the cab
     m.quad("body", "spoiler", [(-13, 36.6, -36), (13, 36.6, -36), (14, y1 - 0.6, z0), (-14, y1 - 0.6, z0)], [m.where["bianco"].middle()] * 4, towards=(0, 99, -60))
     for s in (1, -1):
         m.quad("body", "spoiler", [(s * 13, 36.6, -36), (s * 14, y1 - 0.6, z0), (s * 14, 36.6, z0)], [m.where["bianco"].middle()] * 3, towards=(s * 99, 38, -30))
-    # -- what is in it
-    for n, (x, y, z, size) in enumerate(((-15, 9.5, 22, (11, 9, 9)), (-14, 18.5, 23, (8, 7, 8)), (-15, 9.5, 32, (8, 7, 8)), (-15, 9.5, 8, (13, 10, 12)), (-14, 19.5, 9, (10, 8, 9)), (-13, 27.5, 10, (7, 6, 7)), (-3, 9.5, 14, (9, 8, 8)), (-15, 9.5, -14, (14, 12, 14)), (0, 9.5, -12, (12, 14, 12)), (1, 17.5, 15, (7, 6, 6)))):
-        pacco(m, "body", "scatola_%d" % n, (x, y, z), size, n)
-    wrap = m.region(36, 30, lambda i, j: shade((206, 214, 220), 1.1 if (i + j) % 8 == 0 else 0.9 if (i - j) % 8 == 0 else 1.0))
-    edge = m.swatch((190, 198, 206))
-    x0, x1 = 11.2, 15.6
-    m.flat("body", "materasso", [(x0, 38, 2), (x0, 38, 38), (x0, 9.6, 38), (x0, 9.6, 2)], wrap, towards=(-99, 20, 20))
-    for four, way in (([(x0, 38, 38), (x1, 38, 38), (x1, 9.6, 38), (x0, 9.6, 38)], (13, 20, 999)), ([(x0, 38, 2), (x1, 38, 2), (x1, 38, 38), (x0, 38, 38)], (13, 999, 20)), ([(x0, 38, 2), (x1, 38, 2), (x1, 9.6, 2), (x0, 9.6, 2)], (13, 20, -999))):
-        m.quad("body", "materasso", four, [edge.middle()] * 4, towards=way)
-    rug = m.region(24, 12, lambda i, j: (150, 52, 46) if (j // 2) % 3 else (214, 186, 120))
-    curl = m.region(12, 12, lambda i, j: (150, 52, 46) if int(math.hypot(i - 5.5, j - 5.5)) % 2 else (196, 170, 130))
-    tornio(m, "body", "tappeto", (8.0, 10.0, 34), (0, 1, 0.02), [(0, 2.4), (25, 2.4)], 10, rug, (curl, curl))
-    wood, seat = m.swatch((134, 92, 54)), m.region(9, 9, lambda i, j: shade((196, 160, 96), 0.8 if (i + j) % 2 else 1.0))
-    for x, z in ((-3.4, 30), (4.0, 30), (-3.4, 38), (4.0, 38)):  # a chair with its seat of straw
-        asta(m, "body", "sedia", [(x, 9.4, z), (x, 26.4 if z < 34 else 17.4, z - (1.6 if z < 34 else 0))], 0.5, wood, 4)
-    m.box("body", "sedia_piano", (-4, 16.8, 29.6), (9, 1, 9), lambda side, i, j, w_, h: shade((196, 160, 96), 0.8 if (i + j) % 2 else 1.0) if side == "up" else (134, 92, 54))
-    for y in (20.6, 23.6, 25.8):
-        asta(m, "body", "sedia", [(-3.4, y, 29.0), (4.0, y, 29.0)], 0.45, wood, 4)
+    load(m, van)
     # -- the doors behind, hinged at the corners of the box
-    def leaf(i, j):
-        if i in (0, 29) or j in (0, 64):
-            return shade(white, 0.72)
-        if i in (24, 25) or 23 < i < 28 and 38 < j < 42:
-            return (112, 116, 120)
-        return (206, 44, 36) if 56 < j < 60 and (i // 5) % 2 else shade(white, 0.9) if j in (20, 21, 44, 45) else shade(white, 1.03)
     outside, bare = m.region(30, 65, leaf), m.region(15, 32, lambda i, j: shade((150, 152, 156), 0.84 if j % 8 == 0 or i in (0, 14) else 1.0))
     for name, s in (("porta_dx", 1), ("porta_sx", -1)):
         m.bone(name, (s * 15, 8, 46.5), "body")
@@ -334,6 +304,102 @@ def furgone_traslochi(colour, k):
     for s in (1, -1):
         m.flat("body", "fanale", [(s * 17.0, 15.0, 46.15), (s * 15.45, 15.0, 46.15), (s * 15.45, 9.2, 46.15), (s * 17.0, 9.2, 46.15)], lamps, towards=(0, 12, 999))
     targa(m, "body", 0, 5.2, 48.0, 1, 10, 2.0)
-    van.crew("#2A5CA4", mate=dict(skin="#B88660", hair="#241C18", shirt="#2A5CA4"))
+    van.crew(**crew)
     van.wheels()
     return m
+
+
+def furgone_traslochi(colour, k):
+    """The van of the removals: the cab, and behind it the tall box with «TRASLOCHI» on both sides; the two doors behind open wide, and in the box there is the load: boxes, a mattress in its plastic, a carpet, a chair, a lamp."""
+    white, blue, inkc = (238, 238, 233), hexc("#2A5CA4"), hexc("#1F3E78")
+    z0, z1, y0, y1, w = CASSONE
+
+    def flank(hand, z, y):
+        if lettera("TRASLOCHI", z, y, 10.3 - caratteri.larga("TRASLOCHI") / 2, 36.4, hand, 1):
+            return inkc
+        if lettera("DA CASA A CASA", z, y, 10.3 - caratteri.larga("DA CASA A CASA") / 4, 23.6, hand, 2):
+            return blue
+        if 25.2 < y < 27.4:
+            return blue
+        return shade(white, 0.88) if (z - z0) % 14.3 < 0.5 else shade(white, 0.8) if y > y1 - 1.6 or y < y0 + 0.8 else shade(white, 1.03)
+
+    def load(m, van):
+        for n, (x, y, z, size) in enumerate(((-15, 9.5, 22, (11, 9, 9)), (-14, 18.5, 23, (8, 7, 8)), (-15, 9.5, 32, (8, 7, 8)), (-15, 9.5, 8, (13, 10, 12)), (-14, 19.5, 9, (10, 8, 9)), (-13, 27.5, 10, (7, 6, 7)), (-3, 9.5, 14, (9, 8, 8)), (-15, 9.5, -14, (14, 12, 14)), (0, 9.5, -12, (12, 14, 12)), (1, 17.5, 15, (7, 6, 6)))):
+            pacco(m, "body", "scatola_%d" % n, (x, y, z), size, n)
+        wrap = m.region(36, 30, lambda i, j: shade((206, 214, 220), 1.1 if (i + j) % 8 == 0 else 0.9 if (i - j) % 8 == 0 else 1.0))
+        edge = m.swatch((190, 198, 206))
+        x0, x1 = 11.2, 15.6
+        m.flat("body", "materasso", [(x0, 38, 2), (x0, 38, 38), (x0, 9.6, 38), (x0, 9.6, 2)], wrap, towards=(-99, 20, 20))
+        for four, way in (([(x0, 38, 38), (x1, 38, 38), (x1, 9.6, 38), (x0, 9.6, 38)], (13, 20, 999)), ([(x0, 38, 2), (x1, 38, 2), (x1, 38, 38), (x0, 38, 38)], (13, 999, 20)), ([(x0, 38, 2), (x1, 38, 2), (x1, 9.6, 2), (x0, 9.6, 2)], (13, 20, -999))):
+            m.quad("body", "materasso", four, [edge.middle()] * 4, towards=way)
+        rug = m.region(24, 12, lambda i, j: (150, 52, 46) if (j // 2) % 3 else (214, 186, 120))
+        curl = m.region(12, 12, lambda i, j: (150, 52, 46) if int(math.hypot(i - 5.5, j - 5.5)) % 2 else (196, 170, 130))
+        tornio(m, "body", "tappeto", (8.0, 10.0, 34), (0, 1, 0.02), [(0, 2.4), (25, 2.4)], 10, rug, (curl, curl))
+        wood, seat = m.swatch((134, 92, 54)), m.region(9, 9, lambda i, j: shade((196, 160, 96), 0.8 if (i + j) % 2 else 1.0))
+        for x, z in ((-3.4, 30), (4.0, 30), (-3.4, 38), (4.0, 38)):  # a chair with its seat of straw
+            asta(m, "body", "sedia", [(x, 9.4, z), (x, 26.4 if z < 34 else 17.4, z - (1.6 if z < 34 else 0))], 0.5, wood, 4)
+        m.box("body", "sedia_piano", (-4, 16.8, 29.6), (9, 1, 9), lambda side, i, j, w_, h: shade((196, 160, 96), 0.8 if (i + j) % 2 else 1.0) if side == "up" else (134, 92, 54))
+        for y in (20.6, 23.6, 25.8):
+            asta(m, "body", "sedia", [(-3.4, y, 29.0), (4.0, y, 29.0)], 0.45, wood, 4)
+
+    def leaf(i, j):
+        if i in (0, 29) or j in (0, 64):
+            return shade(white, 0.72)
+        if i in (24, 25) or 23 < i < 28 and 38 < j < 42:
+            return (112, 116, 120)
+        return (206, 44, 36) if 56 < j < 60 and (i // 5) % 2 else shade(white, 0.9) if j in (20, 21, 44, 45) else shade(white, 1.03)
+    return _cassonato(2632, white, lambda hand, z, y: blue if 12.6 < y < 14.6 else None, lambda a, y: blue if 14.4 < y < 15.6 else None, flank, load, leaf,
+                      dict(shirt="#2A5CA4", mate=dict(skin="#B88660", hair="#241C18", shirt="#2A5CA4")))
+
+
+def furgone_traduzioni(colour, k):
+    """The van that takes to the prison and to court who is detained: dark blue with a pale band, two small windows with their bars high on each side, one in each door; within, two benches along the sides and a grating before the
+    cab. No real livery and no coat of arms."""
+    blue, pale, ink = hexc("#22385C"), hexc("#C9D3DE"), hexc("#E9EEF2")
+    z0, z1, y0, y1, w = CASSONE
+
+    def grata(x, y, x0, x1, low, high, step=2.2):
+        """A window with its bars: glass, bars, frame; None out of it."""
+        if not (x0 - 0.9 < x < x1 + 0.9 and low - 0.9 < y < high + 0.9):
+            return None
+        if not (x0 < x < x1 and low < y < high):
+            return (30, 32, 36)
+        return (150, 158, 166) if (x - x0) % step < 0.6 else (62, 84, 100) if (x + y) % 9 > 1.6 else (104, 128, 142)
+
+    def flank(hand, z, y):
+        for a in (-12.0, 18.0):
+            c = grata(z, y, a, a + 13.0, 32.0, 37.6)
+            if c:
+                return c
+        if lettera("TRADUZIONI", z, y, 10.3 - caratteri.larga("TRADUZIONI") / 3, 24.0, hand, 1.5):
+            return ink
+        if 13.4 < y < 16.0:
+            return pale
+        return shade(blue, 0.8) if (z - z0) % 14.3 < 0.5 else shade(blue, 0.75) if y > y1 - 1.6 or y < y0 + 0.8 else shade(blue, 1.05 - 0.004 * (y1 - y))
+
+    def load(m, van):
+        bench, back = m.region(8, 60, lambda i, j: shade((92, 98, 104), 0.86 if j % 15 == 0 else 1.05)), m.swatch((70, 75, 80))
+        for s in (1, -1):
+            sbarra(m, "body", "panca", (s * 12.6, 17.4, -20), (s * 12.6, 17.4, 40), 6.4, 1.2, bench)
+            sbarra(m, "body", "panca_piede", (s * 15.4, 13.2, -20), (s * 15.4, 13.2, 40), 0.8, 7.4, back)
+            for z in (-10, 10, 30):
+                asta(m, "body", "cintura", [(s * 15.6, 30, z), (s * 14.6, 18.2, z + 1.2)], 0.4, m.where.setdefault("cinta", m.swatch((36, 38, 42))), 4)
+        iron = m.where.setdefault("ferro", m.swatch((150, 156, 162)))
+        for k_ in range(9):  # the grating between them and the cab
+            asta(m, "body", "grata", [(-14 + 3.5 * k_, 9.4, -22.6), (-14 + 3.5 * k_, 40.8, -22.6)], 0.35, iron, 4)
+        for y in (16, 25, 34):
+            asta(m, "body", "grata", [(-15.8, y, -22.6), (15.8, y, -22.6)], 0.4, iron, 4)
+        # the lamps on the roof of the cab
+        sbarra(m, "body", "lampeggiante", (-7.4, 38.0, -32.4), (7.4, 38.0, -32.4), 2.6, 1.8, m.region(6, 16, lambda i, j: shade((40, 96, 200), 1.25 if i in (2, 3) else 0.95) if j < 6 or j > 9 else (54, 58, 62)))
+
+    def leaf(i, j):
+        if i in (0, 29) or j in (0, 64):
+            return shade(blue, 0.7)
+        c = grata(i / 2.0, -j / 2.0, 4.0, 11.0, -9.4, -4.4, 1.8)
+        if c:
+            return c
+        if i in (24, 25) or 23 < i < 28 and 38 < j < 42:
+            return (112, 116, 120)
+        return pale if 49 < j < 55 else shade(blue, 0.9) if j in (24, 25) else shade(blue, 1.03)
+    return _cassonato(2633, blue, lambda hand, z, y: pale if 13.4 < y < 16.0 else None, lambda a, y: pale if 14.4 < y < 15.6 else None, flank, load, leaf,
+                      dict(shirt="#2B3E63", mate=dict(skin="#C89B74", hair="#2A211B", shirt="#2B3E63")), floor=(84, 88, 92))

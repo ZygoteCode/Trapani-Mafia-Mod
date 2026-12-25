@@ -78,6 +78,9 @@ public final class EventsClient implements ClientModInitializer {
 		it.trapanimafia.phone.client.PhoneApps.register(new PrimiPassiApp());
 		it.trapanimafia.phone.client.PhoneApps.register(new DiarioApp());
 		it.trapanimafia.phone.client.PhoneApps.register(new TeleDrepanoApp());
+		Canali.register();
+		// no radio in the street while a procession goes by
+		it.trapanimafia.vehicles.client.Autoradio.SILENZIO.add(v -> !v.level().getEntitiesOfClass(it.trapanimafia.events.processioni.VaraEntity.class, v.getBoundingBox().inflate(60, 12, 60)).isEmpty());
 		PacchiApp.register();
 		Coriandoli.register();
 		Musica.register();

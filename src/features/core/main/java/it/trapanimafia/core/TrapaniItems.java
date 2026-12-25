@@ -21,6 +21,7 @@ import java.util.function.Function;
  */
 public final class TrapaniItems {
 	private static final List<Item> ALL = new ArrayList<>();
+	private static final java.util.Set<Item> HIDDEN = new java.util.HashSet<>();
 	private static Item icon = Items.PAPER;
 
 	private TrapaniItems() {
@@ -31,6 +32,11 @@ public final class TrapaniItems {
 		Item item = Registry.register(BuiltInRegistries.ITEM, key, factory.apply(properties.setId(key)));
 		ALL.add(item);
 		return item;
+	}
+
+	/** Takes something out of the creative tab: it exists, but nobody has any use for it. */
+	public static void nascondi(Item item) {
+		HIDDEN.add(item);
 	}
 
 	public static void setIcon(Item item) {
@@ -45,7 +51,7 @@ public final class TrapaniItems {
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, TrapaniIds.id("trapani_mafia"), FabricCreativeModeTab.builder()
 				.title(Component.translatable("itemGroup.trapani_mafia.trapani_mafia"))
 				.icon(() -> new ItemStack(icon))
-				.displayItems((params, output) -> ALL.forEach(output::accept))
+				.displayItems((params, output) -> ALL.stream().filter(i -> !HIDDEN.contains(i)).forEach(output::accept))
 				.build());
 	}
 }

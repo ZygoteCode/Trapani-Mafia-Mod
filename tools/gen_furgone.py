@@ -226,6 +226,18 @@ def van():
     return f
 
 
+def traduzioni(img):
+    """The same van seen from afar as the one of the penitentiary police (tools/mezzi_furgoni.py): what is white is dark blue."""
+    out = img.convert("RGBA")
+    px = out.load()
+    for y in range(out.height):
+        for x in range(out.width):
+            r, g, b, a = px[x, y]
+            if a and max(r, g, b) - min(r, g, b) < 24 and r > 150:
+                px[x, y] = (34 * r // 238, 56 * g // 238, 92 * b // 233, a)
+    return out
+
+
 DOC = """The removal van as the Blockbench MCP exports it from art/blockbench/traslochi/furgone_traslochi.bbmodel, geometry and clips, sixteen pixels
 to the metre. Written by tools/gen_furgone.py: change it there."""
 
@@ -236,6 +248,7 @@ if __name__ == "__main__":
     os.makedirs(os.path.join(ART, "textures"), exist_ok=True)
     f.skin.img.save(os.path.join(OUT, "furgone_traslochi.png"))
     f.skin.img.save(os.path.join(ART, "textures", "furgone_traslochi.png"))
+    traduzioni(f.skin.img).save(os.path.join(OUT, "furgone_traduzioni.png"))
     mcp = Mcp()
     try:
         code = entita_bb.build(mcp, "traslochi", "furgone_traslochi", f.dictionary(), [("furgone_traslochi", f.skin.img)], "FurgoneTraslochiModel")

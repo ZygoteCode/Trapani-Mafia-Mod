@@ -16,23 +16,29 @@ import net.minecraft.world.phys.AABB;
 import java.util.function.Function;
 
 /**
- * Draws the removal van ({@link TraslochiModels}, tools/gen_mezzi.py): the back doors swing open in a second when it has parked and close again before it leaves; the clip «aperto» is played up to the moment the doors rest
+ * Draws the removal van, and the one of the penitentiary police that has the same frame ({@link TraslochiModels}, tools/gen_mezzi.py): the back doors swing open in a second when it has parked and close again before it leaves; the clip «aperto» is played up to the moment the doors rest
  * against the corners, and backwards to close them.
  */
-public final class FurgoneRenderer extends EntityRenderer<FurgoneEntity, Mezzo.Stato> {
+public final class FurgoneRenderer extends EntityRenderer<FurgoneEntity, FurgoneRenderer.Stato> {
 	static final ModelLayerLocation LAYER = new ModelLayerLocation(TrapaniIds.id("furgone_traslochi"), "main");
 	/** Where the clip «aperto» has the doors open and still, in seconds; it loops after 1.5. */
 	private static final float OPEN = 1.4f, SWING = 0.9f;
 
-	private final Mezzo<Mezzo.Stato> model;
+	/** What a frame knows of it: also which of the two it is. */
+	public static final class Stato extends Mezzo.Stato {
+		boolean traduzioni;
+	}
+
+	private final Mezzo<Stato> model, police;
 
 	public FurgoneRenderer(EntityRendererProvider.Context context) {
 		super(context);
 		model = new Mezzo<>(context, LAYER, "furgone_traslochi", FurgoneRenderer::moto, TrapaniIds.id("textures/entity/traslochi/furgone_traslochi.png"));
+		police = new Mezzo<>(context, LAYER, "furgone_traduzioni", FurgoneRenderer::moto, TrapaniIds.id("textures/entity/traslochi/furgone_traduzioni.png"));
 		shadowRadius = 1.4f;
 	}
 
-	private static Mezzo.Moto<Mezzo.Stato> moto(ModelPart root) {
+	private static Mezzo.Moto<Stato> moto(ModelPart root) {
 		KeyframeAnimation shut = TraslochiModels.FURGONE_CHIUSO.bake(root), opening = TraslochiModels.FURGONE_APERTO.bake(root);
 		Function<String, ModelPart> parts = root.createPartLookup();
 		ModelPart driver = parts.apply("driver"), mate = parts.apply("compagno");
@@ -54,21 +60,22 @@ public final class FurgoneRenderer extends EntityRenderer<FurgoneEntity, Mezzo.S
 	}
 
 	@Override
-	public Mezzo.Stato createRenderState() {
-		return new Mezzo.Stato();
+	public Stato createRenderState() {
+		return new Stato();
 	}
 
 	@Override
-	public void extractRenderState(FurgoneEntity van, Mezzo.Stato state, float partial) {
+	public void extractRenderState(FurgoneEntity van, Stato state, float partial) {
 		super.extractRenderState(van, state, partial);
-		state.leggi(van, partial, model);
+		state.traduzioni = van.traduzioni();
+		state.leggi(van, partial, state.traduzioni ? police : model);
 		state.open = van.open();
 		state.since = van.sinceChange(partial);
 	}
 
 	@Override
-	public void submit(Mezzo.Stato state, PoseStack pose, SubmitNodeCollector nodes, CameraRenderState camera) {
-		model.disegna(state, pose, nodes);
+	public void submit(Stato state, PoseStack pose, SubmitNodeCollector nodes, CameraRenderState camera) {
+		(state.traduzioni ? police : model).disegna(state, pose, nodes);
 		super.submit(state, pose, nodes, camera);
 	}
 

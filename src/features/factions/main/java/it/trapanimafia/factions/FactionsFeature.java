@@ -294,9 +294,7 @@ public final class FactionsFeature implements ModInitializer {
 			TrapaniScheduler.later(160, server -> {
 				ServerPlayer p = server.getPlayerList().getPlayer(player.getUUID());
 				if (p != null) {
-					PhoneService.message(p, PhoneService.inLanguageOf(p, sender), "famiglia",
-							"Arrivasti? Unni sì? Quannu poi veni a manciari, ca ti fazzu i busiati.",
-							"Sei arrivato? Dove sei? Quando puoi vieni a mangiare, che ti preparo le busiate.");
+					PhoneService.detta(p, PhoneService.inLanguageOf(p, sender), "famiglia", "trapani_mafia.detta.arrivasti");
 				}
 			});
 		}

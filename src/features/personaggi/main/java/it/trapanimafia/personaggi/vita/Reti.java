@@ -119,6 +119,13 @@ public final class Reti {
 			Spot s = all.get(k);
 			out.add(new SetUps.SetUp("reti/" + k, s.x(), s.z(), 7.5, 20,
 					() -> new Pieces().add("sedia_impagliata", s.x(), s.y(), s.z(), s.way()).add("rete_pesca", s.x() + s.dx(), s.y(), s.z() + s.dz(), s.way()).blocks()));
+			// the nets hung to dry, behind the chair or beside it, where there is room
+			List<java.util.function.Supplier<Map<net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState>>> places = new ArrayList<>();
+			for (int[] at : new int[][] {{-1, -2}, {2, 0}, {-4, 0}, {-1, -3}}) {
+				int x = s.x() - s.dz() * at[0] + s.dx() * at[1], z = s.z() + s.dx() * at[0] + s.dz() * at[1];
+				places.add(() -> new Pieces().add("stenditoio_reti", x, s.y(), z, s.way()).blocks());
+			}
+			out.add(new SetUps.SetUp("reti/stese/" + k, s.x(), s.z(), 7.5, 20, places.getFirst(), List.copyOf(places.subList(1, places.size()))));
 		}
 		return out;
 	}
@@ -130,6 +137,11 @@ public final class Reti {
 			}
 		}
 		return null;
+	}
+
+	/** Whether somebody is mending the nets on the quay today, at this hour. */
+	public static boolean rammenda(Resident r, long day, double hour) {
+		return duty(r, day, hour) != null;
 	}
 
 	private static Programme.Duty duty(Resident r, long day, double hour) {

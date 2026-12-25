@@ -377,9 +377,7 @@ final class Traslochi implements DialogueOptions.Provider {
 				continue;
 			}
 			String from = Origine.of(first.identity()).place(first.id().getLeastSignificantBits()), where = first.home().street() + " " + first.home().number();
-			PhoneService.message(p, PhoneService.inLanguageOf(p, Component.translatable("trapani_mafia.family.mother", mother.identity().firstName())), "famiglia",
-					String.format("Arrivaru vicini novi, %s, vennu di %s. Passa a salutalli, ca su' suli.", where, from),
-					String.format("Sono arrivati vicini nuovi, %s, vengono da %s. Passa a salutarli, che sono soli.", where, from));
+			PhoneService.detta(p, PhoneService.inLanguageOf(p, Component.translatable("trapani_mafia.family.mother", mother.identity().firstName())), "famiglia", "trapani_mafia.detta.vicini", where, from);
 		}
 	}
 

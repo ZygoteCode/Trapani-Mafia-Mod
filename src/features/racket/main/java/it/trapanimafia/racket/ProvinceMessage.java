@@ -146,9 +146,7 @@ public final class ProvinceMessage {
 					"Caro amico, il vento cambia e noi pure. Se ti conviene lavorare con noi, fammelo sapere. Senza scrivere niente, s'intende."};
 		};
 		p.getInventory().add(PizzinoItem.sealed(MissionsFeature.PIZZINO, letter[0], letter[1], id));
-		PhoneService.message(p, f.leader(), f.id(),
-				far != null ? "C'è na littra sigillata pi l'amici dâ pruvincia. A machina aspetta supra a pruvinciali, luntanu dî paisi. Un l'apriri." : "C'è na littra sigillata pi l'amici dâ pruvincia. A machina aspetta ô cunfini dû comuni. Un l'apriri.",
-				far != null ? "C'è una lettera sigillata per gli amici della provincia. La macchina aspetta sulla provinciale, lontano dai paesi. Non aprirla." : "C'è una lettera sigillata per gli amici della provincia. La macchina aspetta al confine del comune. Non aprirla.");
+		PhoneService.detta(p, f.leader(), f.id(), "trapani_mafia.detta.littra." + (far != null ? "luntanu" : "cunfini"));
 		return m;
 	}
 
@@ -394,10 +392,9 @@ public final class ProvinceMessage {
 		removeCar(m.id(), 100);
 		if (f != null) {
 			if (sealed) {
-				PhoneService.message(p, f.leader(), f.id(), "Bravu. A pruvincia è cchiù vicina.", "Bravo. La provincia è più vicina.");
+				PhoneService.detta(p, f.leader(), f.id(), "trapani_mafia.detta.cchiu_vicina");
 			} else {
-				PhoneService.message(p, f.leader(), f.id(), "A littra arrivò aperta. Un ti l'haiu a diri du voti.",
-						"La lettera è arrivata aperta. Non te lo devo dire due volte.");
+				PhoneService.detta(p, f.leader(), f.id(), "trapani_mafia.detta.aperta");
 			}
 		}
 	}
@@ -430,8 +427,7 @@ public final class ProvinceMessage {
 		p.sendSystemMessage(Component.translatable("trapani_mafia.racket.letter.seized").withStyle(ChatFormatting.RED));
 		Faction f = Faction.byId(m.faction());
 		if (f != null) {
-			PhoneService.message(p, f.leader(), f.id(), "T'arristaru cu a littra 'n sacchetta. Ccà i cosi s'hannu a fari cu a testa.",
-					"Ti hanno fermato con la lettera in tasca. Qui le cose vanno fatte con la testa.");
+			PhoneService.detta(p, f.leader(), f.id(), "trapani_mafia.detta.sacchetta");
 		}
 	}
 
@@ -463,8 +459,7 @@ public final class ProvinceMessage {
 		Faction f = FactionsFeature.profile(p).factionEnum();
 		if (f != null) {
 			FactionsFeature.setProfile(p, FactionsFeature.profile(p).withReputation(f.id(), -10));
-			PhoneService.message(p, f.leader(), f.id(), "A littra unn'arrivò. Ccà i cosi si fannu ô so tempu.",
-					"La lettera non è arrivata. Qui le cose si fanno a tempo debito.");
+			PhoneService.detta(p, f.leader(), f.id(), "trapani_mafia.detta.unn_arrivo");
 		}
 	}
 

@@ -128,6 +128,7 @@ public final class VehiclesFeature implements ModInitializer {
 		Registro.register();
 		it.trapanimafia.residents.entity.CittadinoEntity.semaforo = Pedoni::fermo;
 		Clacson.register();
+		Radio.register();
 		Scansati.register();
 		Danni.register();
 		for (VehicleType kind : VehicleType.values()) {

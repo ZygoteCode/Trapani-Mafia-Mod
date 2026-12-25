@@ -275,8 +275,7 @@ final class Inchiesta implements DialogueOptions.Provider {
 		p.sendSystemMessage(Component.translatable("trapani_mafia.inchiesta.uscita", n, INSTALMENTS, s.firm()).withStyle(ChatFormatting.GOLD));
 		boolean relaunched = profile.rep(Profile.CITY) >= RELAUNCH;
 		switch (n) {
-			case 1 -> PhoneService.message(p, PhoneService.inLanguageOf(p, Component.translatable("trapani_mafia.justice.unknown_number")), "anonimo",
-					"Scrivi bonu. Scrivi assai. Ma talìa unni metti i pedi.", "Scrivi bene. Scrivi tanto. Ma guarda dove metti i piedi.");
+			case 1 -> PhoneService.detta(p, PhoneService.inLanguageOf(p, Component.translatable("trapani_mafia.justice.unknown_number")), "anonimo", "trapani_mafia.detta.scrivi_assai");
 			case 2 -> {
 				next = next.sued(day + LAWSUIT_ALONE);
 				PhoneService.notify(p, Component.literal(s.firm()), "querela", Component.translatable("trapani_mafia.inchiesta.querela", s.firm()));

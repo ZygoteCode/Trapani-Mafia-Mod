@@ -117,6 +117,9 @@ public final class ArrediInterni {
 				return piece.has("walk") ? made.thin() : made;
 			});
 			PIECES.put(id, block);
+			if (piece.has("hidden")) {
+				it.trapanimafia.core.TrapaniItems.nascondi(block.asItem()); // only drawn, in the place of another
+			}
 			if (strip != null) {
 				WRITTEN.add(block);
 			}

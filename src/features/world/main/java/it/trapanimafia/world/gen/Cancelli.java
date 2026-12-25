@@ -111,6 +111,13 @@ public final class Cancelli {
 		return false;
 	}
 
+	/** The gates of walls and fences within so many blocks of a point, the nearest first. */
+	public static List<Punto> vicini(int x, int z, int far) {
+		leggi();
+		return intorno(cancelli, x, z, far).stream().filter(p -> p.tipo.equals("cancello") && Math.hypot(p.x - x, p.z - z) <= far)
+				.sorted(java.util.Comparator.comparingDouble(p -> Math.hypot(p.x - x, p.z - z))).toList();
+	}
+
 	/** All the gates, for the tests. */
 	static List<Punto> tutti() {
 		leggi();

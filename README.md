@@ -258,7 +258,7 @@ I comandi per tutti hanno anche un **nome siciliano** (v0.11.0), in ogni lingua:
 `sicilian` (v0.11.0) vale solo per chi gioca con la lingua **Sicilianu** e la legge il client: `italianBeside` mostra fin dall'inizio l'italiano sotto il siciliano nelle app del telefono (il tasto **I** lo accende e spegne per la sessione), `italianOnHover` l'italiano al passaggio del mouse su chat, pulsanti e voci, `italianFallback` i menu di Minecraft in italiano invece che in inglese (Minecraft non ha un siciliano suo).
 
 
-Accessibilità (v0.11.0): `accessibility.reduceEffects` (predefinito `false`) toglie i coriandoli di Carnevale e rende la foschia di scirocco leggera; `sicilian.italianBeside` mostra sempre l'italiano accanto al siciliano, e `sicilian.besideLanguage = "en_us"` mette l'inglese al posto dell'italiano. Chat di prossimità: `gameplay.proximityChat` (blocchi, 0 = spenta). Città protetta: `gameplay.protectCity` (predefinito `true`: in sopravvivenza si rompono solo i blocchi messi dai giocatori, quelli dei propri lotti e ciò che cresce).
+Accessibilità (v0.11.0): `accessibility.reduceEffects` (predefinito `false`) toglie i coriandoli di Carnevale e rende la foschia di scirocco leggera; `sicilian.italianBeside` mostra sempre l'italiano accanto al siciliano, e `sicilian.besideLanguage = "en_us"` mette l'inglese al posto dell'italiano. Chat di prossimità: `gameplay.proximityChat` (blocchi, 0 = spenta). Le autoradio degli altri: `audio.otherRadios` (da 0 a 100, 0 = mute). La traduzione in carcere a piedi: `justice.escortOnFoot` (predefinito `true`). Città protetta: `gameplay.protectCity` (predefinito `true`: in sopravvivenza si rompono solo i blocchi messi dai giocatori, quelli dei propri lotti e ciò che cresce).
 
 ## Multiplayer
 

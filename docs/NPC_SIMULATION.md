@@ -44,6 +44,8 @@ Sono cittadini come gli altri, che a certe ore hanno quello da fare. Ognuna è u
 | Il maresciallo Lo Cascio (`Maresciallo`) | alla sua scrivania della Compagnia, quella in fondo, che nessun altro prende (`Seating.desk`): 7:48–13:30 e 15:36–20:12, la domenica solo la mattina |
 | Lo Sportello Antiracket (`Sportello`) | due volontari a turno su sei, nelle ore in cui la saracinesca è alzata |
 | I pescatori che rammendano (`Reti`) | su sei posti della banchina, sedia e mucchio di reti, la tarda mattina e prima di cena; con il maestrale tutta la mattina |
+| Il mastro d'ascia (`Scalo`) | allo scalo dei gozzi in banchina, mattina e pomeriggio dei giorni feriali senza pioggia; il gozzo va in acqua ogni sedici giorni |
+| Gli anziani con la canna (`Lenze`) | sulle banchine, la mattina presto e la sera; la canna sul suo cavalletto pesca da sola |
 | La raccolta del sale (`Raccolta`) | a luglio e agosto nelle ore fresche, tre salinari per cumulo: due spalano, uno porta il cesto in spalla |
 | Il parroco (`Sagrato`) | davanti alla chiesa quando la messa è finita |
 | La signora del panaru (`events/Panaru`) | dal balcone vero di casa sua (`Balconi`), la mattina e prima di cena: il cesto scende con un biglietto, si porta ciò che chiede, risale, e ne scendono i soldi e un dolce |

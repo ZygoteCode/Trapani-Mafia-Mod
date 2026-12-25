@@ -19,6 +19,7 @@ public final class Vita {
 		Sportello.register();
 		Reti.register();
 		Lenze.register();
+		Scalo.register();
 		Raccolta.register();
 		Sagrato.register();
 	}

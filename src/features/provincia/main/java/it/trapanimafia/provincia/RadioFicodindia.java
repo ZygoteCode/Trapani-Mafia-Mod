@@ -17,7 +17,7 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * «Radio Ficodindia», the radio of the province, invented (phase 20 [PV-13]): three times a day the road bulletin, that who is in a car, on a bus or on a coach hears with
+ * «Radio Ficodindia», the radio of the province, invented (phase 20 [PV-13]): three times a day the road bulletin, that who has it on in the car, or is on a bus or a coach, hears with
  * its jingle; the same words are in the app for who wants them at any time.
  */
 public final class RadioFicodindia {
@@ -46,7 +46,7 @@ public final class RadioFicodindia {
 					HEARD.clear();
 				}
 				for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-					if (p.getVehicle() instanceof VehicleEntity v && !v.kind().pedals() && HEARD.add(p.getUUID())) {
+					if (p.getVehicle() instanceof VehicleEntity v && (v.kind().bus() || v.radio().stazione() == it.trapanimafia.vehicles.Radio.Stazione.FICODINDIA) && HEARD.add(p.getUUID())) {
 						p.connection.send(new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SIGLA), SoundSource.RECORDS, p.getX(), p.getY(), p.getZ(), 0.7f, 1f, p.getRandom().nextLong()));
 						for (Component line : Bollettino.di(ProvinciaServer.today(server))) {
 							p.sendSystemMessage(line.copy().withStyle(ChatFormatting.GOLD));

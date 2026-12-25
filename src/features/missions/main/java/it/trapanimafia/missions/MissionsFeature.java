@@ -220,8 +220,7 @@ public final class MissionsFeature implements ModInitializer {
 		}
 		add(p, new Mission(newId(p), "primo_pizzino", List.of(f.meetingStreet(), f.leader(), f.secondStreet()), 0, pos[0], pos[1],
 				contact.id().toString(), "", 10_000, day(p) + 3, f.id()));
-		PhoneService.message(p, f.leader(), f.id(), "Benvinutu. Ti aspettanu nna " + f.meetingStreet() + ". Unn'arrivari tardu.",
-				"Benvenuto. Ti aspettano in " + f.meetingStreet() + ". Non arrivare tardi.");
+		PhoneService.detta(p, f.leader(), f.id(), "trapani_mafia.detta.benvinutu", f.meetingStreet());
 	}
 
 	static void startPatrol(ServerPlayer p) {
@@ -405,8 +404,7 @@ public final class MissionsFeature implements ModInitializer {
 				if (giver != null) {
 					giver.relation(p.getUUID()).changeAffinity(-10);
 					ResidentsFeature.markDirty();
-					PhoneService.message(p, PhoneService.inLanguageOf(p, Component.translatable("trapani_mafia.family.mother", giver.identity().firstName())),
-							"famiglia", "Ti aspittai e un vinisti. Va beni, un fa nenti...", "Ti ho aspettato e non sei venuto. Va bene, non fa niente...");
+					PhoneService.detta(p, PhoneService.inLanguageOf(p, Component.translatable("trapani_mafia.family.mother", giver.identity().firstName())), "famiglia", "trapani_mafia.detta.aspittai");
 				}
 			}
 			case "favore" -> {
@@ -432,7 +430,7 @@ public final class MissionsFeature implements ModInitializer {
 				Faction f = Faction.byId(m.faction());
 				if (f != null) {
 					FactionsFeature.setProfile(p, FactionsFeature.profile(p).withReputation(f.id(), -15));
-					PhoneService.message(p, f.leader(), f.id(), "Ccà a puntualità è rispettu. Ricordatillu.", "Qui la puntualità è rispetto. Ricordatelo.");
+					PhoneService.detta(p, f.leader(), f.id(), "trapani_mafia.detta.puntualita");
 				}
 				takeItem(p, PIZZINO, m.id());
 			}

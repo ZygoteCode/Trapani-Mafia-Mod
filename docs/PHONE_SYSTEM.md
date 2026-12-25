@@ -81,3 +81,7 @@ L'app **Diario** (events client, `DiarioApp`) non salva niente: legge quello che
 
 L'app **Tele Drepano** (events client, `TeleDrepanoApp`) è la TV locale inventata: il palinsesto del giorno con il programma in onda evidenziato. Segue la città: il meteo dice dello scirocco nei giorni di scirocco, alle 17 c'è la partita del Granata Falce nei giorni di partita (altrimenti il viaggio nei quartieri), la sera della festa la lunga notte in diretta invece del film. Durante il telegiornale (13:30 e 20) l'app mostra i primi tre titoli della Gazzetta del giorno.
 
+Il palinsesto sta in `events/TeleDrepano` e vale anche per i **televisori** di case, bar e circoli (NC3-130, 25 dicembre 2026): sullo schermo c'è il canale del programma in onda (`tools/gen_canali.py`, `events.client.Canali`: telegiornale, meteo, partita, film, strada); un clic dice che cosa danno, un secondo entro tre secondi spegne. La partita del Granata comincia alle 15 e il punteggio sullo schermo è quello di quel minuto (`core/Granata.gol`): al gol chi guarda esulta. Prove: `TeleDrepanoTest`.
+
+**La lingua dei messaggi.** Quando un cittadino scrive, il testo è in siciliano e il sottotitolo nella lingua di chi legge: `PhoneService.detta(giocatore, mittente, chiaveMittente, chiave, parole…)` prende la chiave dalle tre lingue. Nessun messaggio ha più il testo scritto nel codice.
+

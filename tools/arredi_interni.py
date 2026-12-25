@@ -48,6 +48,15 @@ FORMS = {"f": {"bianco": ("bianca", "janca"), "grigio": ("grigia", "griscia"), "
 WOODS = ("mobili", ["noce", "castagno", "bianco"])
 KITCHEN = ("cucina", ["muratura", "legno", "bianca"])
 TALL = [(0, 0, 0), (0, 1, 0)]
+
+
+def CANALI(it, en, scn):  # noqa: N802
+    """The names of a television by what is on."""
+    on = {"tg": ("telegiornale", "News", "tiliggiurnali"), "meteo": ("meteo", "Weather", "u tempu"), "partita": ("la partita", "the Match", "a partita"), "film": ("il film", "the Film", "u film"),
+          "strada": ("dai quartieri", "from the Quarters", "dî quarteri")}
+    return {k: (it + ", " + a, en + ", " + b, scn + ", " + c) for k, (a, b, c) in on.items()}
+
+
 LONG = [(0, 0, 0), (1, 0, 0)]
 DEEP = [(0, 0, 0), (0, 0, 1)]
 SQUARE = [(0, 0, 0), (1, 0, 0), (0, 0, 1), (1, 0, 1)]
@@ -151,6 +160,9 @@ PIECES = {
     "tappetino": dict(names=("Tappetino", "Bath Mat", "Tappitinu"), sound="wool", hard=0.2, soft=True),
     # what plugs in, and light
     "televisore": dict(names=("Televisore", "Television", "Tilivisioni"), sound="glass", light=6, switch="televisore_acceso"),
+    # what is on, drawn on each one's screen in the place of the two when they are lit (tools/gen_canali.py): nobody holds them
+    "televisore_canale": dict(names=CANALI("Televisore", "Television", "Tilivisioni"), sound="glass", hidden=True, paints=("canale", ["tg", "meteo", "partita", "film", "strada"])),
+    "tv_tubo_canale": dict(names=CANALI("Televisore a tubo", "Old Television", "Tilivisioni vecchia"), sound="glass", hidden=True, paints=("canale", ["tg", "meteo", "partita", "film", "strada"])),
     "tv_tubo": dict(names=("Televisore a tubo", "Old Television", "Tilivisioni vecchia"), sound="glass", light=6, switch="tv_tubo_acceso"),
     "termosifone": dict(names=("Termosifone", "Radiator", "Tirmusifuni"), sound="metal"),
     "ventilatore_piantana": dict(names=("Ventilatore a piantana", "Standing Fan", "Vintilaturi"), sound="metal", shape=[4, 0, 4, 12, 24, 11]),
@@ -363,6 +375,13 @@ PIECES = {
     "fioriera_tonda": dict(names=("Fioriera tonda di pietra", "Round Stone Planter", "Grasta tunna di petra"), sound="stone", hard=1.5, shape=[1, 0, 1, 15, 14, 15]),
     "fioriera": dict(names=("Fioriera con l'oleandro", "Oleander Planter", "Grasta granni cu l'oliànniru"), sound="stone", hard=1.5, shape=[0, 0, 0, 16, 16, 16]),
     # the monuments: what a wall of blocks cannot draw
+    "scafo_ordinate": dict(names=("Gozzo in costruzione, ordinate", "Boat on the Stocks, Ribs", "Gozzu ô cantieri, custani"), parts=[(x, y, z) for y in (0, 1) for z in range(6) for x in (0, 1)], sound="wood", hard=2),
+    "scafo_fasciame": dict(names=("Gozzo in costruzione, fasciame", "Boat on the Stocks, Planks", "Gozzu ô cantieri, tavuli"), parts=[(x, y, z) for y in (0, 1) for z in range(6) for x in (0, 1)], sound="wood", hard=2),
+    "scafo_dipinto": dict(names=("Gozzo finito sullo scalo", "Finished Boat on the Stocks", "Gozzu finutu supra u scalu"), parts=[(x, y, z) for y in (0, 1) for z in range(6) for x in (0, 1)], sound="wood", hard=2),
+    "banco_ascia": dict(names=("Banco del mastro d'ascia", "Shipwright's Bench", "Bancu dû mastru d'ascia"), parts=[(0, 0, 0), (1, 0, 0)], sound="wood", hard=1.5),
+    "pentola_pece": dict(names=("Pentola della pece", "Pot of Pitch", "Pignata dâ pici"), sound="metal", hard=1.5, light=5),
+    "catasta_tavole": dict(names=("Catasta di tavole", "Pile of Planks", "Catasta di tavuli"), parts=[(0, 0, 0), (1, 0, 0)], sound="wood", hard=1.5),
+    "stenditoio_reti": dict(names=("Reti stese ad asciugare", "Nets Hung to Dry", "Riti stinnuti a asciucari"), parts=[(x, y, 0) for y in (0, 1) for x in (0, 1, 2)], sound="wool", hard=0.8, soft=True),
     "tenda_perline": dict(names=("Tenda di perline", "Bead Curtain", "Tenna di pirlini"), parts=TALL, made="tenda", sound="wood", hard=0.3, soft=True, shape=[0, 0, 14, 16, 32, 16]),
     "canna_riposo": dict(names=("Canna da pesca a riposo", "Resting Fishing Rod", "Canna chi riposa"), sound="wood", hard=0.4, soft=True, shape=[1, 0, 2, 15, 9, 15]),
     "poltroncina_nave": dict(names=("Poltroncina di aliscafo", "Hydrofoil Seat", "Pultrunedda d'aliscafu"), parts=TALL, sound="wool", hard=1.0, seat=8.8),

@@ -35,7 +35,7 @@ VEICOLI = {"utilitaria": piccoli.utilitaria, "motorino": piccoli.motorino, "bici
 # the others: the feature they belong to, who makes them, the colours of their liveries; their sheets are textures/entity/mezzi/<name>_<k>.png
 ALTRI = {"autobotte": ("vehicles", pesanti.autobotte, [None]), "carro_attrezzi": ("vehicles", pesanti.carro_attrezzi, [None]), "cestello": ("vehicles", pesanti.cestello, [None] * 2),
          "compattatore": ("vehicles", pesanti.compattatore, [None]), "camion_porto": ("events", pesanti.camion_porto, ["#2F5C9A", "#8C9196", "#A8342C"]),
-         "furgone_traslochi": ("events", furgoni.furgone_traslochi, [None]), "furgone_corriere": ("events", furgoni.furgone_corriere, [None] * 4),
+         "furgone_traslochi": ("events", furgoni.furgone_traslochi, [None]), "furgone_traduzioni": ("events", furgoni.furgone_traduzioni, [None]), "furgone_corriere": ("events", furgoni.furgone_corriere, [None] * 4),
          "spazzatrice": ("vehicles", lavoro.spazzatrice, [None]), "escavatore": ("civic", lavoro.escavatore, [None]), "rullo": ("civic", lavoro.rullo, [None]),
          "traghetto": ("world", acqua.traghetto, [None]), "crociera": ("world", acqua.crociera, [None]), "aliscafo": ("world", acqua.aliscafo, [None]),
          "peschereccio": ("world", acqua.peschereccio, [None] * 4), "gozzo_regata": ("events", acqua.gozzo_regata, [None] * 4), "gozzo": ("arredi", acqua.gozzo, [None] * 4),

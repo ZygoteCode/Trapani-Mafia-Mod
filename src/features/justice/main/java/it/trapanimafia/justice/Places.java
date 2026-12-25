@@ -83,6 +83,17 @@ final class Places {
 				level.getChunk((x >> 4) + dx, (z >> 4) + dz);
 			}
 		}
+		int[] door = door(x, z);
+		int sx = door[0], sz = door[1];
+		BlockPos p = PopulationDirector.walkableNear(level, new BlockPos(sx, it.trapanimafia.world.CityTerrain.standY(sx, sz), sz));
+		if (p == null) {
+			p = PopulationDirector.walkableNear(level, new BlockPos(x, it.trapanimafia.world.CityTerrain.standY(x, z), z));
+		}
+		return p != null ? p : new BlockPos(x, it.trapanimafia.world.CityTerrain.standY(x, z), z);
+	}
+
+	/** The door of the building of a place, when it is known, or the place itself: {x, z}. */
+	static int[] door(int x, int z) {
 		CityRepository.Loaded here = CityRepository.get(), city = here != null && here.data().inRegion(x, z) ? here : CityRepository.at(x, z);
 		int sx = x, sz = z;
 		if (city != null) {
@@ -98,10 +109,6 @@ final class Places {
 				}
 			}
 		}
-		BlockPos p = PopulationDirector.walkableNear(level, new BlockPos(sx, it.trapanimafia.world.CityTerrain.standY(sx, sz), sz));
-		if (p == null) {
-			p = PopulationDirector.walkableNear(level, new BlockPos(x, it.trapanimafia.world.CityTerrain.standY(x, z), z));
-		}
-		return p != null ? p : new BlockPos(x, it.trapanimafia.world.CityTerrain.standY(x, z), z);
+		return new int[] {sx, sz};
 	}
 }

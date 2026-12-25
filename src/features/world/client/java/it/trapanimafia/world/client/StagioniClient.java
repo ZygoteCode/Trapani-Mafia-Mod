@@ -42,8 +42,45 @@ public final class StagioniClient {
 		ClientTickEvents.END_CLIENT_TICK.register(StagioniClient::tick);
 	}
 
+	/** Other blocks drawn in the place of some, by whoever has something to show that changes with the hour: the televisions (phase 16 [NC3-130]). */
+	private static volatile Map<BlockState, BlockState> altri = Map.of();
+	private static java.util.function.Predicate<BlockState> cambiati;
+
+	/** From now on these are drawn in the place of those: the land round the player is drawn anew where there are some. */
+	public static void alPosto(Map<BlockState, BlockState> instead) {
+		Map<BlockState, BlockState> before = altri;
+		if (instead.equals(before)) {
+			return;
+		}
+		java.util.Set<BlockState> touched = new java.util.HashSet<>(instead.keySet());
+		touched.addAll(before.keySet());
+		altri = Map.copyOf(instead);
+		cambiati = touched::contains;
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.level != null && mc.player != null) {
+			for (long[] at : around(mc, 5)) {
+				if (mc.level.getChunk((int) at[0], (int) at[1], ChunkStatus.FULL, false) instanceof LevelChunk chunk) {
+					LevelChunkSection[] sections = chunk.getSections();
+					for (int k = 0; k < sections.length; k++) {
+						if (!sections[k].hasOnlyAir() && sections[k].maybeHas(cambiati)) {
+							int y = mc.level.getSectionYFromSectionIndex(k);
+							mc.level.setSectionRangeDirty((int) at[0], y, (int) at[1], (int) at[0], y, (int) at[1]);
+						}
+					}
+				}
+			}
+		}
+	}
+
 	/** A block as it is drawn in the ground, for {@code mixin.ZolleMixin}: called from the threads that build the land. */
 	public static BlockState mostra(BlockState state) {
+		Map<BlockState, BlockState> other = altri;
+		if (!other.isEmpty()) {
+			BlockState shown = other.get(state);
+			if (shown != null) {
+				return shown;
+			}
+		}
 		Map<Block, Block> now = foglie;
 		return now.isEmpty() || !(state.getBlock() instanceof LeavesBlock) ? state : Stagioni.mostra(state, now);
 	}
