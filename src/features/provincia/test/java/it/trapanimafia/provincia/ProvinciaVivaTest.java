@@ -180,7 +180,7 @@ class ProvinciaVivaTest {
 		back.fino(340);
 		assertEquals(s.scrivi(), back.scrivi(), "it goes on the same after it has been read again");
 		System.out.println("stato: " + s.scrivi().length() + " caratteri");
-		assertTrue(s.scrivi().length() < 60_000);
+		assertTrue(s.scrivi().length() < 80_000); // the packet takes up to 262,144
 		assertTrue(s.scriviPerTutti().length() < s.scrivi().length(), "the players get less than what is kept");
 		assertEquals(null, StatoProvincia.leggi("{}"));
 		assertEquals(null, StatoProvincia.leggi("rotto"));

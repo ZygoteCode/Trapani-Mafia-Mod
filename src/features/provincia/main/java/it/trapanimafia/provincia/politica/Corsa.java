@@ -18,7 +18,7 @@ public final class Corsa {
 	public static final List<String> NOMI = List.of("Il Pesce Fuor d'Acqua", "Insieme per le Buche", "La Sedia in Strada", "Comitato del Parcheggio", "Il Cappero Testardo", "L'Ascensore", "Sale q.b.", "Chi Offre il Caffè");
 	private static final int[] COLORI = {0xFF1F7A8C, 0xFF7A6A53, 0xFFB56B2A, 0xFF5A5F73, 0xFF6E8B3D, 0xFF9C5B6B, 0xFFB9A27A, 0xFF6B4226};
 	/** What the most of each part of a campaign is worth, in points. */
-	public static final double FIRME = 10, MANIFESTI = 12, PORTE = 20, COMIZI = 26, CONFRONTO = 12, STIMA = 20;
+	public static final double FIRME = 10, MANIFESTI = 12, PORTE = 20, COMIZI = 26, CONFRONTO = 12, STIMA = 20, CENA = 6;
 	/** How many boards there are in a town for the posters. */
 	public static final int TABELLONI = 6;
 
@@ -36,6 +36,12 @@ public final class Corsa {
 	public TreeSet<Integer> tabelloni = new TreeSet<>();
 	public double comizi, confronto, stima;
 	public long spesa, giornoPorte = -1, comizio = -1;
+	/** The evening of the dinner of the street, -1 for none; what it was worth, in points; what has been spent, by what for, for whoever asks (phase 24 [PE-14]). */
+	public long cena = -1;
+	public double cenaPunti;
+	public Map<String, Long> spese = new java.util.TreeMap<>();
+	/** Posters put up at night where there is no board: 0 none, 1 tonight, 2 found and still to be fined, 3 nobody has said anything, 4 fined. */
+	public int abusivi;
 	/** Who has been left out and sides with them at the runoff, by the number of the candidate. */
 	public TreeSet<Integer> alleati = new TreeSet<>();
 	/** Whether somebody has offered them votes that are not theirs to give; and what they did: 0 nothing yet, 1 told the police, 2 said no, 3 said yes. */
@@ -83,9 +89,9 @@ public final class Corsa {
 		return Amministrazione.Stile.IMPIEGATO;
 	}
 
-	/** Each part of the campaign, in points, in the order it is shown: signatures, posters, doors, rallies, the debate, what people already thought, the promises of before. */
+	/** Each part of the campaign, in points, in the order it is shown: signatures, posters, doors, rallies, the debate, what people already thought, the promises of before, the dinner. */
 	public double[] parti(int needed) {
-		return new double[] {Math.min(FIRME, firme * FIRME / Math.max(1, needed * 1.5)), tabelloni.size() * MANIFESTI / TABELLONI, PORTE * (1 - Math.exp(-porte / 18.0)), Math.min(COMIZI, comizi), Math.min(CONFRONTO, confronto), STIMA * stima, memoria};
+		return new double[] {Math.min(FIRME, firme * FIRME / Math.max(1, needed * 1.5)), tabelloni.size() * MANIFESTI / TABELLONI, PORTE * (1 - Math.exp(-porte / 18.0)), Math.min(COMIZI, comizi), Math.min(CONFRONTO, confronto), STIMA * stima, memoria, Math.min(CENA, cenaPunti)};
 	}
 
 	/** How strong it is, from 0 to 100. */
@@ -97,7 +103,19 @@ public final class Corsa {
 		for (double d : parti(needed)) {
 			sum += d;
 		}
-		return Math.clamp(sum - multe * 7 + (offerta == 1 ? 5 : 0), 0, 100);
+		return Math.clamp(sum - multe * 7 + (offerta == 1 ? 5 : 0) + (abusivi == 1 || abusivi == 3 ? 2 : abusivi == 0 ? 0 : -8), 0, 100);
+	}
+
+	/** The best and the worst part of a campaign, by name, for who has to say how it went: nothing is said of what one was born with. */
+	public String[] giudizio(int needed) {
+		double[] have = parti(needed), most = {FIRME, MANIFESTI, PORTE, COMIZI, CONFRONTO};
+		String[] name = {"firme", "manifesti", "porte", "comizi", "confronto"};
+		int best = 0, worst = 0;
+		for (int k = 1; k < most.length; k++) {
+			best = have[k] / most[k] > have[best] / most[best] ? k : best;
+			worst = have[k] / most[k] < have[worst] / most[worst] ? k : worst;
+		}
+		return new String[] {name[best], name[worst]};
 	}
 
 	public boolean completa() {

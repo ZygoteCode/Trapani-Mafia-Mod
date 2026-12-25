@@ -90,6 +90,7 @@ public final class PaginaMandato {
 		for (String sheet : c.isola() ? List.of("giunta", "bilancio", "ordinanze", "albo") : List.of("giunta", "bilancio", "ordinanze", "soccorso", "albo")) {
 			w.tasto(t("tasto." + sheet), "mandato:foglio:" + sheet);
 		}
+		w.tasto(t("tasto.partecipa"), "mandato:partecipa");
 		w.piccolo(t("consiglio", Sedute.prossima(c, day) - day));
 		w.tasto(t("dimettersi"), "mandato:dimissioni");
 	}

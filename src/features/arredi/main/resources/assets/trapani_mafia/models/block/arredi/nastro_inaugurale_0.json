@@ -1,0 +1,201 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/politica/nastro_inaugurale.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/nastro_inaugurale",
+    "particle": "trapani_mafia:block/arredi/nastro_inaugurale"
+  },
+  "elements": [
+    {
+      "name": "piede_0",
+      "from": [
+        0.4,
+        0.0,
+        6.6
+      ],
+      "to": [
+        3.8,
+        0.8,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            6,
+            10,
+            12
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            6,
+            10,
+            12
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            6,
+            10,
+            12
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            6,
+            10,
+            12
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            4,
+            6,
+            10,
+            12
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "asta_0",
+      "from": [
+        1.4,
+        0.8,
+        7.6
+      ],
+      "to": [
+        2.8,
+        15.0,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            6,
+            4,
+            16
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            4,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            6,
+            4,
+            16
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            4,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "nastro_a",
+      "from": [
+        2.4,
+        11.2,
+        8.0
+      ],
+      "to": [
+        23.0,
+        13.2,
+        8.4
+      ],
+      "rotation": {
+        "angle": -3,
+        "axis": "z",
+        "origin": [
+          2.4,
+          13.0,
+          8.2
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

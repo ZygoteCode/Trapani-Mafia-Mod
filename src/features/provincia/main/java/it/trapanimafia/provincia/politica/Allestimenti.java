@@ -1,5 +1,6 @@
 package it.trapanimafia.provincia.politica;
 
+import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.events.processioni.FestaPaese;
 import it.trapanimafia.provincia.Elezioni;
@@ -129,7 +130,74 @@ public final class Allestimenti {
 			out.add(palco(nome(c, "palco"), open));
 		}
 		seggio(out, c, p, day, hall, open);
+		quartieri(out, c, p, day, hall, places, open);
 		return out;
+	}
+
+	/** What the life of the quarters puts out: the circle of chairs on a Tuesday, the box of a Saturday, the thing that has been chosen, the tables of a dinner, the posters where they should not be. */
+	private static void quartieri(List<SetUps.SetUp> out, Comuni.Profilo c, StatoProvincia.Paese p, long day, int[] hall, List<int[]> places, double[] open) {
+		if (CityCalendar.weekday(day) == Comitato.GIORNO && !CityCalendar.quiet(day)) {
+			for (int n = 0; n < Math.min(places.size(), Vicinato.comitati(c)); n++) {
+				out.add(FestaPaese.vicino(nome(c, "comitato/" + n), Allestimenti::cerchio, new double[] {places.get(n)[0] + 0.5, places.get(n)[1] + 0.5}, 6, 70, Comitato.DALLE - 0.6, Comitato.ALLE + 0.2));
+			}
+		}
+		if (Partecipato.oggi(day)) {
+			out.add(FestaPaese.vicino(nome(c, "urna_piazza"), "urna_quartiere", open, 4, 60, Partecipato.DALLE - 0.3, Partecipato.ALLE + 0.2));
+		}
+		Partecipato.Cosa there = p.partecipato.posata(day);
+		if (there != null) {
+			out.add(FestaPaese.vicino(nome(c, "partecipato"), there.pezzo, open, 9, 80, 0));
+		}
+		int ribbon = inaugura(c, day, places.size());
+		if (ribbon >= 0) {
+			out.add(FestaPaese.vicino(nome(c, "nastro"), "nastro_inaugurale", new double[] {places.get(ribbon)[0] + 0.5, places.get(ribbon)[1] + 0.5}, 5, 70, NASTRO_DA - 0.4, NASTRO_A));
+		}
+		Fase f = Fase.di(p, c, day);
+		if (f == Fase.CAMPAGNA && p.corse.stream().anyMatch(k -> k.cena == day)) {
+			out.add(FestaPaese.vicino(nome(c, "cena"), Allestimenti::tavolata, open, 8, 90, CENA_DA - 0.6, CENA_A + 0.3));
+		}
+		if (f == Fase.CAMPAGNA || f == Fase.SILENZIO) { // in every campaign somebody thinks that the walls are theirs
+			for (int n = 0; n < Math.min(2, places.size()); n++) {
+				int[] at = places.get((int) Math.floorMod(CityHash.mix(day * 7 + n), (long) places.size()));
+				out.add(FestaPaese.vicino(nome(c, "abusivo/" + day % 7 + "/" + n), "pannello_abusivo", new double[] {at[0] + 0.5, at[1] + 0.5}, 9 + n * 3, 70, 0));
+			}
+		}
+	}
+
+	/** The hours of a ribbon that is cut. */
+	static final double NASTRO_DA = 16.5, NASTRO_A = 18.75;
+
+	/** At which place of a town something is opened today, or -1: a bench, a lamp, a car park for four cars; once in four working days, never in the days one keeps quiet before a vote. */
+	public static int inaugura(Comuni.Profilo c, long day, int places) {
+		long h = CityHash.mix(c.istat().hashCode() * 23L + day);
+		return places == 0 || CityCalendar.weekday(day) > 4 || CityCalendar.quiet(day) || CityCalendar.solemn(day) || Elezioni.prossima(c, day) - day <= Elezioni.CAMPAGNA || Math.floorMod(h, 4L) != 0 ? -1 : (int) Math.floorMod(h >>> 9, (long) places);
+	}
+
+	/** The hours of a dinner of the street. */
+	static final double CENA_DA = 19.75, CENA_A = 22.5;
+
+	/** Six chairs in a circle, a little table in the middle. */
+	private static Pieces cerchio(int x, int y, int z, int way) {
+		Pieces p = new Pieces();
+		p.add("tavolo_fiori", x, y, z, way);
+		int[][] seats = {{0, -2, 2}, {2, -1, 3}, {2, 1, 3}, {0, 2, 0}, {-2, 1, 1}, {-2, -1, 1}};
+		for (int[] s : seats) {
+			p.add("sedia_moderna", x + s[0], y, z + s[1], s[2]);
+		}
+		return p;
+	}
+
+	/** Three long tables with their benches, and the flags over them. */
+	private static Pieces tavolata(int x, int y, int z, int way) {
+		Pieces p = new Pieces();
+		int rx = way == 0 ? -1 : way == 2 ? 1 : 0, rz = way == 1 ? -1 : way == 3 ? 1 : 0, bx = way == 1 ? -1 : way == 3 ? 1 : 0, bz = way == 0 ? 1 : way == 2 ? -1 : 0;
+		for (int n = -1; n <= 1; n++) {
+			int tx = x + rx * n * 4, tz = z + rz * n * 4;
+			p.add("tavolata_sagra", tx, y, tz, way);
+			p.add("panca_sagra", tx - bx, y, tz - bz, way);
+			p.add("panca_sagra", tx + bx, y, tz + bz, way);
+		}
+		return p;
 	}
 
 	/** The school where one votes: the nearest to the town hall; the town hall itself where the map has none. */
@@ -140,7 +208,14 @@ public final class Allestimenti {
 
 	/** The day of the vote: two booths and the table with the box before the school; at night the board with the numbers in the square, and until noon of the day after. */
 	private static void seggio(List<SetUps.SetUp> out, Comuni.Profilo c, StatoProvincia.Paese p, long day, int[] hall, double[] open) {
-		if (Fase.di(p, c, day) == Fase.VOTO) {
+		if (VotoEsterno.oggi(day)) { // the same school for the votes that come from outside
+			int[] s = scuola(c, hall);
+			double[] at = {s[0] + 0.5, s[1] + 0.5};
+			out.add(FestaPaese.vicino(nome(c, "urna"), "urna_elettorale", at, 3, 120, Municipio.SEGGI_DA - 0.5, Municipio.SEGGI_A + 0.4));
+			for (int n = 0; n < 2; n++) {
+				out.add(FestaPaese.vicino(nome(c, "cabina/" + n), "cabina_elettorale", at, 5 + n, 120, Municipio.SEGGI_DA - 0.5, Municipio.SEGGI_A + 0.4));
+			}
+		} else if (Fase.di(p, c, day) == Fase.VOTO) {
 			int[] s = scuola(c, hall);
 			double[] at = {s[0] + 0.5, s[1] + 0.5};
 			out.add(FestaPaese.vicino(nome(c, "urna"), "urna_elettorale", at, 3, 120, Municipio.SEGGI_DA - 0.5, Municipio.SEGGI_A + 0.4));

@@ -60,6 +60,10 @@ public final class Consorzio {
 		/** The money of each item, in thousands of euro. */
 		public int[] casse = {2_600, 1_100, 700};
 		public List<Delibera> delibere = new ArrayList<>();
+		/** Whom the players who sit in a council, or govern, mean to vote for: their identity, and the comune whose mayor it is (phase 24 [PE-39]). */
+		public Map<String, String> preferenze = new java.util.TreeMap<>();
+		/** What a player who presides puts first, by the number of the item; -1 for nobody has said. */
+		public int priorita = -1;
 	}
 
 	private Consorzio() {
@@ -153,6 +157,10 @@ public final class Consorzio {
 						best = k;
 					}
 				}
+				String player = elettore(s.paesi.get(c.id()), e);
+				if (player != null && run.contains(s.consorzio.preferenze.getOrDefault(player, ""))) { // a player votes as they have said, and it weighs as that of the others
+					best = run.indexOf(s.consorzio.preferenze.get(player));
+				}
 				votes[best] += weights.get(c.id());
 				// the list: the coast, the hills or neither
 				boolean hills = c.zona().equals("belice") || c.zona().equals("golfo");
@@ -180,6 +188,20 @@ public final class Consorzio {
 		}
 	}
 
+	/** Which player an elector of a comune is, or null: the mayor is the first, then those of the council. */
+	private static String elettore(StatoProvincia.Paese p, int e) {
+		if (e == 0) {
+			return p.giocatore == null ? null : p.giocatore.chi;
+		}
+		int k = e - 1;
+		return k < p.eletti.size() ? p.eletti.get(k).chi : null;
+	}
+
+	/** Who runs to preside, for who votes: the comuni of the three mayors. */
+	public static List<String> inCorsa(StatoProvincia s) {
+		return candidati(s);
+	}
+
 	/** How the money of a cycle is shared, in hundredths: roads first, more or less by what the president cares for. */
 	static int[] riparto(Amministrazione president) {
 		return switch (president.stile().forte) {
@@ -189,6 +211,9 @@ public final class Consorzio {
 			case TURISMO -> new int[] {54, 20, 26};
 		};
 	}
+
+	/** The shares when a player presides and has said what comes first. */
+	private static final int[][] PRIORITA = {{66, 20, 14}, {38, 46, 16}, {40, 18, 42}};
 
 	/** The next day the president is chosen, from a day on: every four cycles, or the first April after one has lost their own comune. */
 	public static long prossima(StatoProvincia s, long day) {
@@ -206,12 +231,14 @@ public final class Consorzio {
 		Dati d = s.consorzio;
 		if (d.eletto == Long.MIN_VALUE || prossima(s, day) == day) {
 			elezione(s, day);
+			d.preferenze.clear();
+			d.priorita = -1;
 			s.fatto(day, d.presidente, "consorzio_eletto", String.valueOf(d.voti));
 		}
 		// the money of the year
 		if (Math.floorMod(day, (long) CityCalendar.CYCLE) == 0 && !d.presidente.isEmpty()) {
 			Comuni.Profilo c = Comuni.of(d.presidente);
-			int[] share = riparto(Amministrazione.di(c, s.paesi.get(c.id())));
+			int[] share = d.priorita >= 0 && s.paesi.get(c.id()).giocatore != null ? PRIORITA[d.priorita] : riparto(Amministrazione.di(c, s.paesi.get(c.id())));
 			int money = 4_600 + (int) Math.floorMod(day * 7_919, 900L);
 			for (int i = 0; i < 3; i++) {
 				d.casse[i] = Math.min(9_000, d.casse[i] + money * share[i] / 100);
@@ -277,6 +304,16 @@ public final class Consorzio {
 		for (Comuni.Profilo c : Comuni.all()) {
 			all += c.abitanti();
 			boolean own = c == where, near = c.zona().equals(where.zona()), friends = c.id().equals(s.consorzio.presidente);
+			var mayor = s.paesi.get(c.id()).giocatore;
+			if (mayor != null && mayor.governo != null && mayor.governo.assemblea > 0) { // a player who has said how they vote
+				if (mayor.governo.assemblea == 1 || own || near) {
+					q.si++;
+					people += c.abitanti();
+				} else {
+					q.no++;
+				}
+				continue;
+			}
 			if (!own && !friends && rng.nextInt(100) < (c.isola() ? 40 : 14)) {
 				q.assenti++;
 			} else if (own || friends || rng.nextInt(100) < (near ? 88 : 61)) {

@@ -12,7 +12,6 @@ import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.TreeSet;
 
 /**
  * A comune in the hands of a player (phase 24 [PE-22 to PE-34]): the people of the giunta, the budget the council has to pass, the ordinances, the letters of every morning, the envelopes of a tender, and
@@ -79,7 +78,20 @@ public final class Governo {
 			{Effetto.di(Problema.STRADE, -1, 2.4, 12), Effetto.di(null, 0, -1.5, 0), Effetto.di(null, 0, 1, 4)},
 			{Effetto.di(Problema.TURISMO, 1, 0.8, 7), Effetto.di(Problema.TURISMO, 0.3, 0, 0)},
 			{Effetto.di(Problema.INCENDI, 2, 0.4, 8), Effetto.di(Problema.INCENDI, 0.8, -0.8, 0)},
-			{Effetto.di(Problema.SPOPOLAMENTO, 2, 1.2, 14), Effetto.di(null, 0, -1, 0)}};
+			{Effetto.di(Problema.SPOPOLAMENTO, 2, 1.2, 14), Effetto.di(null, 0, -1, 0)},
+			// a clerk who has seen something [PE-34]: who looks after them, who sends it on, who would rather not have known
+			{Effetto.di(null, 0, 1.8, 0), Effetto.di(null, 0, 2.4, 0), new Effetto(null, 0, -2.5, 0, true)},
+			{Effetto.di(Problema.STRADE, 1.2, 1.4, 11), Effetto.di(null, 0, -0.8, 0)},
+			{Effetto.di(Problema.SPOPOLAMENTO, 1.4, 1.2, 6), Effetto.di(Problema.SPOPOLAMENTO, 0.4, -0.4, 0), Effetto.di(null, 0, -1.4, 0)},
+			{Effetto.di(Problema.TURISMO, 0.8, 0.6, 5), Effetto.di(null, 0, 0.8, 0)},
+			{Effetto.di(null, 0, 1.4, 3), Effetto.di(null, 0, -1.6, 0)},
+			{Effetto.di(Problema.ACQUA, 1.4, 0.6, 9), Effetto.di(Problema.ACQUA, -0.4, -0.6, 0)},
+			{Effetto.di(Problema.STRADE, 0.8, -1, 0), Effetto.di(Problema.STRADE, -0.6, 1.2, 0), Effetto.di(null, 0, 0.6, 2)},
+			{Effetto.di(null, 0, 1.6, 4), Effetto.di(null, 0, 0.2, 0)},
+			{Effetto.di(Problema.INCENDI, 1.2, 0.5, 6), Effetto.di(Problema.INCENDI, -0.4, -0.4, 0)},
+			{Effetto.di(Problema.SPOPOLAMENTO, 0.8, 1.8, 8), Effetto.di(null, 0, -0.6, 0)},
+			{Effetto.di(null, 0, 1.2, 0), new Effetto(null, 0, 0.6, 0, true)},
+			{Effetto.di(Problema.TURISMO, 1.2, 0.4, 7), Effetto.di(Problema.TURISMO, -0.4, 0.8, 0)}};
 
 	/** An envelope of a tender: the price in thousands, the quality from 1 to 5, the days they say. */
 	public record Busta(int prezzo, int qualita, int giorni) {
@@ -101,12 +113,15 @@ public final class Governo {
 	public int[] giunta = {-1, -1, -1, -1, -1};
 	public Map<String, Long> ordinanze = new LinkedHashMap<>();
 	public int cassa = CASSA;
-	/** The letter on the table and the day it came; -1 for none; those already read this year. */
+	/** The letter on the table and the day it came; -1 for none. */
 	public int lettera = -1;
 	public long posta = NIENTE;
 	/** Long ago: not the least number there is, that a subtraction turns into the greatest [NC3-302]. */
 	public static final long NIENTE = -1_000;
-	public TreeSet<Integer> lette = new TreeSet<>();
+	/** How many letters have come since the first day. */
+	public int arrivate;
+	/** How the mayor votes in the assembly of the Consorzio: 0 case by case, 1 always yes, 2 only for their own zone [PE-39]. */
+	public int assemblea;
 	/** Which envelope won the tender of this work (-1 not yet); the shadow of favours done; the day the inspectors come, or come back with their report. */
 	public int busta = -1, qualita, ombre;
 	public long accesso = Long.MIN_VALUE;
@@ -260,15 +275,7 @@ public final class Governo {
 			g.atto(day, "vicesindaco", "");
 		}
 		if (g.lettera < 0 && day - g.posta >= 2) {
-			if (g.lette.size() >= LETTERE.length) {
-				g.lette.clear();
-			}
-			int next = (int) Math.floorMod(CityHash.mix(day * 37 + c.istat().hashCode()), (long) LETTERE.length);
-			while (g.lette.contains(next)) {
-				next = (next + 1) % LETTERE.length;
-			}
-			g.lette.add(next);
-			g.lettera = next;
+			g.lettera = it.trapanimafia.core.Giro.di(c.istat().hashCode() * 31L + term, g.arrivate++, LETTERE.length); // each once before any comes back
 			g.posta = day;
 		}
 		if (p.opera.fase == Opere.Fase.PROGETTO) {

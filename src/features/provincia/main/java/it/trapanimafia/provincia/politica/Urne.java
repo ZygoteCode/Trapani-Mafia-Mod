@@ -48,6 +48,11 @@ public final class Urne {
 	/** How many days before the vote the offer comes, in one campaign out of two. */
 	private static final int OFFERTA = 4;
 	private static final Map<UUID, Scrutinio> AL_TAVOLO = new HashMap<>();
+	/** The other column of the ballot, while one is in the booth; who looks on for a list. */
+	private static final Map<UUID, Nomi> NOMI = new HashMap<>();
+	private static final Map<UUID, Vigilanza> VIGILA = new HashMap<>();
+	private static final it.trapanimafia.core.Oggi PIEGATE = new it.trapanimafia.core.Oggi("scheda_piegata"), VISTI = new it.trapanimafia.core.Oggi("rappresentanti_lista");
+	private static final double VIGILA_DA = 8, VIGILA_A = 20;
 	/** Who has already been paid for a count, "player/comune", and on which day. */
 	private static final it.trapanimafia.core.Oggi PAGATI = new it.trapanimafia.core.Oggi("scrutinio");
 
@@ -74,6 +79,12 @@ public final class Urne {
 				BlockPos box = SetUps.posto(Allestimenti.nome(c, "urna"));
 				if (action.equals("spoglio")) {
 					comincia(p, c);
+				} else if (action.equals("vigila")) {
+					vigila(p, c);
+				} else if (box != null && box.distToCenterSqr(p.getX(), p.getY(), p.getZ()) < 400 && fuori(p, action)) {
+					return;
+				} else if (box != null && box.distToCenterSqr(p.getX(), p.getY(), p.getZ()) < 400 && colonna(p, c, action)) {
+					return;
 				} else if (box != null && box.distToCenterSqr(p.getX(), p.getY(), p.getZ()) < 400) {
 					Municipio.vota(p.level(), p, c, action.equals("bianca") ? Municipio.BIANCA : action.length() == 1 ? action.charAt(0) - '0' : 99);
 				}
@@ -89,6 +100,30 @@ public final class Urne {
 			@Override
 			public void tasto(ServerPlayer p, String about, String action) {
 				scrutinio(p, about, action);
+			}
+		});
+		Pagine.register("vigilanza", new Pagine.Libro() {
+			@Override
+			public Pagina pagina(ServerPlayer p, String about) {
+				Vigilanza v = VIGILA.get(p.getUUID());
+				return v == null ? null : v.pagina();
+			}
+
+			@Override
+			public void tasto(ServerPlayer p, String about, String action) {
+				Vigilanza v = VIGILA.get(p.getUUID());
+				if (v == null) {
+					return;
+				}
+				if (!action.equals("fine")) {
+					VIGILA.put(p.getUUID(), v.risponde(action));
+				} else if (v.finita()) {
+					VIGILA.remove(p.getUUID());
+					long day = CityCalendar.day(p.level().getServer().overworld().getOverworldClockTime());
+					VISTI.put(p.getUUID() + "/" + about, day);
+					Profile now = FactionsFeature.profile(p).withReputation(Profile.CITY, v.giuste());
+					FactionsFeature.setProfile(p, v.giuste() == Vigilanza.QUANTI ? now.withReputation(Profile.JUSTICE, 1) : now);
+				}
 			}
 		});
 		Pagine.register("spoglio", new Pagine.Libro() {
@@ -123,6 +158,8 @@ public final class Urne {
 		});
 		ServerLifecycleEvents.SERVER_STOPPED.register(s -> {
 			AL_TAVOLO.clear();
+			NOMI.clear();
+			VIGILA.clear();
 		});
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 100 == 61) {
@@ -137,6 +174,17 @@ public final class Urne {
 		StatoProvincia.Paese town = ProvinciaServer.today(p.level().getServer()).paesi.get(c.id());
 		long clock = p.level().getServer().overworld().getOverworldClockTime(), day = CityCalendar.day(clock);
 		double hour = CityCalendar.hour(clock);
+		if (VotoEsterno.oggi(day)) {
+			return schedaFuori(c, day, hour, ha_votato(p, day));
+		}
+		boolean lists = Municipio.votato(p, c, day) && town.attesa != day && PIEGATE.getOrDefault(p.getUUID() + "/" + c.id(), -1) != day && hour < Municipio.SEGGI_A;
+		if (lists) { // the vote for the mayor is given: there is still the other column
+			Pagina.Penna w = new Pagina.Penna();
+			w.titolo(Component.translatable(K + "scheda.titolo", c.nome()));
+			w.buono(Component.translatable(K + "scheda.votato"));
+			NOMI.getOrDefault(p.getUUID(), Nomi.VUOTA).pagina(w, c, town.mandato + 1, town.aspiranti);
+			return w.pagina("scheda");
+		}
 		return scheda(c, town, day, hour, p.getAttachedOrElse(Municipio.FASCICOLO, Municipio.Fascicolo.VUOTO).residenza().equals(c.id()), Municipio.votato(p, c, day), PAGATI.getOrDefault(p.getUUID() + "/" + c.id(), -1) == day);
 	}
 
@@ -164,7 +212,107 @@ public final class Urne {
 			w.tasto(Component.translatable(k + "bianca"), "scheda:bianca");
 			w.piccolo(Component.translatable(k + "segreto"));
 		}
+		if (open && hour >= VIGILA_DA && hour < VIGILA_A) {
+			w.riga();
+			w.piccolo(Component.translatable(k + "rappresentante"));
+			w.tasto(Component.translatable(k + "tasto.rappresentante"), "scheda:vigila");
+		}
 		return w.pagina("scheda");
+	}
+
+	/** The ballot of a vote from outside [PE-40]. Pure. */
+	static Pagina schedaFuori(Comuni.Profilo c, long day, double hour, boolean voted) {
+		String k = "trapani_mafia.fuori.";
+		Pagina.Penna w = new Pagina.Penna();
+		VotoEsterno.Tipo what = VotoEsterno.tipo(day);
+		w.titolo(Component.translatable(k + "titolo." + what.key()));
+		w.piccolo(Component.translatable(k + "seggio", c.nome()));
+		if (what == VotoEsterno.Tipo.REFERENDUM) {
+			w.testo(Component.translatable(k + "volete", Component.translatable(k + "quesito." + VotoEsterno.quesito(day))));
+			w.piccolo(Component.translatable(k + "quorum"));
+		}
+		if (hour < Municipio.SEGGI_DA || hour >= Municipio.SEGGI_A) {
+			w.testo(Component.translatable(K + "scheda.chiuso"));
+		} else if (voted) {
+			w.buono(Component.translatable(k + "votato"));
+		} else {
+			if (what == VotoEsterno.Tipo.REFERENDUM) {
+				w.tasto(Component.translatable(k + "si"), "scheda:f0");
+				w.tasto(Component.translatable(k + "no"), "scheda:f1");
+			} else {
+				for (int n = 0; n < VotoEsterno.LISTE.size(); n++) {
+					w.tasto(Component.literal("«" + VotoEsterno.LISTE.get(n) + "»"), "scheda:f" + n);
+				}
+			}
+			w.tasto(Component.translatable(K + "scheda.bianca"), "scheda:fb");
+			w.piccolo(Component.translatable(K + "scheda.segreto"));
+		}
+		return w.pagina("scheda");
+	}
+
+	private static boolean ha_votato(ServerPlayer p, long day) {
+		VotoEsterno.Dati d = ProvinciaServer.today(p.level().getServer()).fuori;
+		return d.giorno == day && d.voti.stream().anyMatch(v -> v.startsWith(p.getUUID() + "/"));
+	}
+
+	/** A vote from outside in the box: whoever is resident in any comune. @return whether it was one */
+	private static boolean fuori(ServerPlayer p, String action) {
+		MinecraftServer server = p.level().getServer();
+		long clock = server.overworld().getOverworldClockTime(), day = CityCalendar.day(clock);
+		double hour = CityCalendar.hour(clock);
+		if (!VotoEsterno.oggi(day) || action.length() != 2 || action.charAt(0) != 'f') {
+			return false;
+		}
+		int most = VotoEsterno.tipo(day) == VotoEsterno.Tipo.REFERENDUM ? 2 : VotoEsterno.LISTE.size();
+		char what = action.charAt(1);
+		if (hour < Municipio.SEGGI_DA || hour >= Municipio.SEGGI_A || ha_votato(p, day) || what != 'b' && (what < '0' || what >= '0' + most)) {
+			return true;
+		}
+		StatoProvincia s = ProvinciaServer.today(server);
+		if (s.fuori.giorno != day) {
+			s.fuori.giorno = day;
+			s.fuori.voti.clear();
+		}
+		s.fuori.voti.add(p.getUUID() + "/" + what);
+		ProvinciaServer.save(server);
+		p.level().playSound(null, p.blockPosition(), SoundEvents.BOOK_PUT, SoundSource.BLOCKS, 1, 0.8f);
+		return true;
+	}
+
+	/** Something written in the column of the council. @return whether it was that */
+	private static boolean colonna(ServerPlayer p, Comuni.Profilo c, String action) {
+		long day = CityCalendar.day(p.level().getServer().overworld().getOverworldClockTime());
+		StatoProvincia s = ProvinciaServer.today(p.level().getServer());
+		StatoProvincia.Paese town = s.paesi.get(c.id());
+		if (!Municipio.votato(p, c, day) || PIEGATE.getOrDefault(p.getUUID() + "/" + c.id(), -1) == day) {
+			return false;
+		}
+		Nomi now = NOMI.getOrDefault(p.getUUID(), Nomi.VUOTA).dice(c, town.mandato + 1, town.aspiranti, action);
+		if (!now.chiusa()) {
+			NOMI.put(p.getUUID(), now);
+			return true;
+		}
+		NOMI.remove(p.getUUID());
+		PIEGATE.put(p.getUUID() + "/" + c.id(), day);
+		java.util.List<Nomi.Nome> all = now.lista() < 0 ? java.util.List.of() : Nomi.candidati(c, town.mandato + 1, now.lista(), town.aspiranti);
+		for (int k : now.scelti()) { // the name of another player counts as one more; of whom it was written by, nothing is kept
+			town.aspiranti.stream().filter(a -> a.chi.equals(all.get(k).chi())).forEach(a -> a.preferenze++);
+		}
+		ProvinciaServer.save(p.level().getServer());
+		p.level().playSound(null, p.blockPosition(), SoundEvents.BOOK_PUT, SoundSource.BLOCKS, 1, 0.9f);
+		return true;
+	}
+
+	/** To look on for a list, once a day of vote [PE-18]. */
+	private static void vigila(ServerPlayer p, Comuni.Profilo c) {
+		long clock = p.level().getServer().overworld().getOverworldClockTime(), day = CityCalendar.day(clock);
+		double hour = CityCalendar.hour(clock);
+		if (Fase.di(ProvinciaServer.today(p.level().getServer()).paesi.get(c.id()), c, day) != Fase.VOTO || hour < VIGILA_DA || hour >= VIGILA_A || VISTI.getOrDefault(p.getUUID() + "/" + c.id(), -1) == day) {
+			p.sendOverlayMessage(Component.translatable("trapani_mafia.vigilanza.non_ora"));
+			return;
+		}
+		VIGILA.putIfAbsent(p.getUUID(), Vigilanza.nuova(p.getUUID().getLeastSignificantBits() ^ day * 17));
+		Pagine.apri(p, "vigilanza:" + c.id());
 	}
 
 	public static boolean urna(ServerPlayer p, ServerLevel city, BlockPos pos, net.minecraft.world.level.block.state.BlockState state) {
@@ -225,16 +373,40 @@ public final class Urne {
 		p.level().playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN.value(), SoundSource.PLAYERS, 0.7f, 1);
 	}
 
+	// ------------------------------------------------------------------ who keeps the peace
+
+	/** An officer before the school of a town that votes [PE-41]: outside, some steps from the door; nobody with a weapon goes where one votes. */
+	private static void guardia(ServerLevel city, StatoProvincia s, long day) {
+		for (Comuni.Profilo c : Comuni.all()) {
+			if (!VotoEsterno.oggi(day) && Fase.di(s.paesi.get(c.id()), c, day) != Fase.VOTO) {
+				continue;
+			}
+			BlockPos box = SetUps.posto(Allestimenti.nome(c, "urna"));
+			if (box == null) {
+				continue;
+			}
+			int[] at = Oratorio.accanto(box.getX(), box.getZ(), CityHash.mix(c.istat().hashCode()), 8);
+			var e = it.trapanimafia.realestate.InServizio.tiene(city, "seggio/" + c.id(), at[0], at[1], it.trapanimafia.residents.model.Abito.POLIZIA, null, r -> r.identity().age() >= 25 && r.identity().age() <= 55);
+			if (e != null) {
+				SindacoInGiro.ruolo(e.residentId(), "trapani_mafia.ruolo.seggio", day);
+			}
+		}
+	}
+
 	// ------------------------------------------------------------------ who goes, and when
 
 	/** Of ten grown people six or seven go, most of them before lunch; at night some wait for the numbers in the square. */
 	private static Programme.Duty duty(Resident r, long day, double hour) {
-		StatoProvincia s = CityCalendar.weekday(day) != 6 || hour < Municipio.SEGGI_DA || r.identity().age() < 18 ? null : ProvinciaServer.seen;
+		StatoProvincia s = CityCalendar.weekday(day) != 6 && !VotoEsterno.oggi(day) || hour < Municipio.SEGGI_DA || r.identity().age() < 18 ? null : ProvinciaServer.seen;
 		Comuni.Profilo c = s == null ? null : Politica.comune(r);
-		if (c == null || Fase.di(s.paesi.get(c.id()), c, day) != Fase.VOTO) {
+		boolean outside = VotoEsterno.oggi(day);
+		if (c == null || !outside && Fase.di(s.paesi.get(c.id()), c, day) != Fase.VOTO) {
 			return null;
 		}
 		long h = CityHash.mix(r.id().getLeastSignificantBits() ^ day);
+		if (outside && (Math.floorMod(h >>> 40, 100L) >= 60 || hour >= Spoglio.DALLE)) { // fewer go, and nobody waits in the square
+			return null;
+		}
 		if (hour >= Spoglio.DALLE + 0.1) {
 			BlockPos board = Math.floorMod(h >>> 30, 100L) < 9 ? SetUps.posto(Allestimenti.nome(c, "spoglio")) : null;
 			if (board == null || hour > Spoglio.ALLE || Math.hypot(r.home().doorX() - board.getX(), r.home().doorZ() - board.getZ()) > 900) {
@@ -269,6 +441,9 @@ public final class Urne {
 		long clock = server.overworld().getOverworldClockTime(), day = CityCalendar.day(clock);
 		double hour = CityCalendar.hour(clock);
 		StatoProvincia s = ProvinciaServer.seen == null ? null : ProvinciaServer.today(server); // something is written in it: never in a copy
+		if (s != null && hour >= Municipio.SEGGI_DA && hour < Municipio.SEGGI_A) {
+			guardia(city, s, day);
+		}
 		if (s == null || hour < 9) {
 			return;
 		}

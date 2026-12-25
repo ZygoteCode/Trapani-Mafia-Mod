@@ -20,6 +20,20 @@
 - **Mimma**: ha tenuto due libri per dodici anni, e ora ha una tortiera che pesa troppo. Una storia da decidere.
 - **Agenda, gruppi e foto dei pizzini** sul telefono. I pizzini, però, andavano stracciati: se ti arrestano, il giudice li legge.
 
+### La vita del Comune (fase 24)
+- **Si può entrare in consiglio** senza fare il sindaco: scegli una lista e chiedi alla gente di scrivere il tuo nome.
+- **Ogni quartiere ha i suoi discorsi**: buche, panchine, il rumore la notte. Ascoltali prima di promettere.
+- **La cena di quartiere**: tre tavoli, tre discorsi, un'altra porzione.
+- **Manifesti fuori posto?** Chi li attacca rischia, chi li stacca fa un favore a tutti.
+- **Il comitato si riunisce il martedì**, sedie in cerchio. Se siete abbastanza, il consiglio prende appunti.
+- **L'urna di cartone**: un sabato l'anno il quartiere sceglie una cosa piccola, e la cosa arriva.
+- **Chiedi un atto al Comune**: rispondono in quattro giorni. Quasi sempre.
+- **Rappresentante di lista**: guarda tutto, non tocca niente.
+- **Referendum**: volete che lo scirocco giustifichi i ritardi? Il mare, di solito, è contrario.
+- **I sindaci si incontrano**: la mattina davanti al municipio, il pomeriggio con le forbici che non tagliano.
+- **Dodici lettere nuove** sulla scrivania di chi governa, e nessuna si ripete finché non sono passate tutte.
+- Al Libero Consorzio adesso voti anche tu.
+
 ### Le parrocchie e chi ci vive intorno (fase 23)
 - **Il portone si chiude davvero**, e dentro si cammina piano: il telefono vibra, nessuno alza le mani, i vicini sussurrano.
 - **Compari**: chiedi il certificato, fai da padrino o madrina, e a Pasqua c'è un vassoio per te.

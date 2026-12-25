@@ -101,6 +101,16 @@ public final class Racconto<T> {
 			case "voto_di_scambio", "voto_denunciato", "comune_sciolto", "dimissioni" -> in.say(key, town, d.get(0));
 			case "petizione_accolta", "interrogazione" -> in.say(key, town, d.get(0), in.say("trapani_mafia.politica.promessa." + d.get(1)));
 			case "lista_ammessa", "lista_esclusa" -> in.say(key, town, d.get(0), d.get(1));
+			case "giudizio_campagna" -> in.say(key, town, d.get(0), in.say("trapani_mafia.politica.giudizio.bene." + d.get(1)), in.say("trapani_mafia.politica.giudizio.male." + d.get(2)));
+			case "consigliere_si", "consigliere_no" -> in.say(key, town, d.get(0), d.get(1));
+			case "atto_gazzetta", "atto_anac", "manifesti_abusivi" -> in.say(key, town, d.get(0));
+			case "comitato_ascoltato" -> in.say(key, town, in.say("trapani_mafia.politica.tema." + d.get(0)));
+			case "partecipato" -> in.say(key, town, in.say("trapani_mafia.partecipa.cosa." + d.get(0)));
+			case "consulta" -> in.say(key, town, in.say("trapani_mafia.partecipa.idea." + d.get(0)));
+			case "fuori_annuncio_referendum" -> in.say(key, in.say("trapani_mafia.fuori.quesito." + d.get(0)));
+			case "referendum_si", "referendum_no", "referendum_nullo" -> in.say(key, in.say("trapani_mafia.fuori.quesito." + d.get(0)), quota(Integer.parseInt(d.get(1))), quota(Integer.parseInt(d.get(2))), quota(Integer.parseInt(d.get(3))));
+			case "regione_voto" -> in.say(key, d.get(0), quota(Integer.parseInt(d.get(1))), quota(Integer.parseInt(d.get(2))));
+			case "satira" -> in.say("trapani_mafia.satira." + d.get(0), town);
 			case "ballottaggio" -> in.say(key, town, d.get(0), quota(Integer.parseInt(d.get(1))), d.get(2), quota(Integer.parseInt(d.get(3))));
 			case "eletto", "rieletto" -> in.say(key + (d.get(2).equals("1") ? "_ballottaggio" : "") + (d.get(4).equals("1") ? "_f" : ""), town, d.get(0), quota(Integer.parseInt(d.get(1))), d.get(3));
 			case "opera_gara", "opera_lavori", "opera_inaugurata" -> in.say(key, town, in.say("trapani_mafia.opera." + d.get(0)));

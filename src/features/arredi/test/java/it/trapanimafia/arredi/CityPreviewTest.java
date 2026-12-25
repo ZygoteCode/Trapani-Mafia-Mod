@@ -478,15 +478,20 @@ class CityPreviewTest {
 			} else if (v[0].equals("politica")) { // politica/comune/0: the table of the signatures; /1 the boards and the platform
 				var comune = it.trapanimafia.core.provincia.Comuni.of(v[1]);
 				var vote = it.trapanimafia.provincia.Elezioni.prossima(comune, 28);
-				long when2 = vote - (v[2].equals("0") ? 10 : v[2].equals("1") ? 4 : 0); // politica/comune/2: the polling station and the board of the count
+				// politica/comune/2: the polling station and the board of the count; politica/comune/g47: what a day has of its own, the circle, the box, the ribbon
+				long when2 = v[2].startsWith("g") ? Long.parseLong(v[2].substring(1)) : vote - (v[2].equals("0") ? 10 : v[2].equals("1") ? 4 : 0);
 				var state = it.trapanimafia.provincia.StatoProvincia.nuovo(when2);
 				state.paesi.get(v[1]).attesa = Long.MIN_VALUE;
 				state.paesi.get(v[1]).corse.add(it.trapanimafia.provincia.politica.Corsa.nuova("x", "Peppe", 0.5));
+				state.paesi.get(v[1]).corse.getFirst().cena = when2;
+				state.paesi.get(v[1]).partecipato.vinto = it.trapanimafia.provincia.politica.Partecipato.Cosa.LIBRI.ordinal();
+				state.paesi.get(v[1]).partecipato.votato = when2 - 6;
 				int[] mid = it.trapanimafia.provincia.Piazze.centro(v[1]);
 				var hall = it.trapanimafia.world.guide.Luoghi.vicini(city, mid[0], mid[1], 2_500, k -> k == it.trapanimafia.world.city.CityEnums.PoiKind.TOWNHALL).stream().findFirst().orElse(null);
 				for (var u : it.trapanimafia.provincia.politica.Allestimenti.di(state, comune, when2, hall == null ? mid : it.trapanimafia.world.guide.Luoghi.davanti(hall, mid[0], mid[1]))) {
 					if (u.x() >= x0 && u.x() < x1 && u.z() >= z0 && u.z() < z1) {
-						System.out.println("politica " + u.id() + " a " + u.x() + "," + u.z() + " " + town.raise(u));
+						var there = u.fitting(town, m -> m.keySet().stream().allMatch(p -> town.has(p.getX(), p.getZ())));
+						System.out.println("politica " + u.id() + " a " + (there == null || there.isEmpty() ? u.x() + "," + u.z() : there.keySet().iterator().next().toShortString()) + " " + town.raise(u));
 					} else {
 						System.out.println("politica fuori " + u.id() + " a " + u.x() + "," + u.z());
 					}

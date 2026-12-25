@@ -53,6 +53,7 @@ public enum Abito {
 	GIORNALISTA("divisa_giornalista", "", "sopra sotto scarpe"),
 	AVVOCATO("divisa_avvocato", "", ""),
 	ABITO_SCURO("divisa_abito_scuro", "", ""),
+	SINDACO("divisa_sindaco", "", ""),
 	MASSARO("divisa_massaro", "", ""),
 	PROCESSIONANTE("divisa_processionante", "", ""),
 	AMBULANTE("divisa_ambulante", "", "sotto scarpe"),

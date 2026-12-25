@@ -157,7 +157,9 @@ public record Amministrazione(Comuni.Profilo comune, Persona sindaco, Stile stil
 				int own = l - liste(c).size();
 				Persona who = persona(rng, 21, 74);
 				// who stood and lost sits in the council with the first seat of their list
-				council.add(new Consigliere(s == 0 && own >= 0 && own < p.insediate.size() && l != mayor.lista() && !p.insediate.get(own).decaduta ? p.insediate.get(own).persona() : who, l, first));
+				int from = seats[l] - 1 - s, list = l; // who was chosen by name sits at the end of the bench of their list (phase 24 [PE-9])
+				Persona named = first ? null : p.eletti.stream().filter(q -> q.lista == list).skip(from).findFirst().map(it.trapanimafia.provincia.politica.Aspirante::persona).orElse(null);
+				council.add(new Consigliere(named != null ? named : s == 0 && own >= 0 && own < p.insediate.size() && l != mayor.lista() && !p.insediate.get(own).decaduta ? p.insediate.get(own).persona() : who, l, first));
 			}
 		}
 		return new Amministrazione(c, mayor.persona(), mayor.stile(), mayor.lista(), lists, List.copyOf(giunta), List.copyOf(council));

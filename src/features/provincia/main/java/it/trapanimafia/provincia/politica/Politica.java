@@ -54,13 +54,21 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class Politica implements DialogueOptions.Provider {
 	private static final String K = PaginaPolitica.K;
 	/** What the posters of a board and an evening on the platform cost, in cents. */
-	static final long MANIFESTI = 2_500, PALCO = 6_000;
+	static final long MANIFESTI = 2_500, PALCO = 6_000, CENA = 12_000;
 	/** The most signatures one collects in a day, and how near the table one has to be. */
 	private static final int FIRME_AL_GIORNO = 9;
 	private static final double AL_BANCHETTO = 6;
 	private static final Map<UUID, Comizio> SUL_PALCO = new HashMap<>();
 	/** Which rally or debate that is. */
 	private static final Map<UUID, String> QUANDO = new HashMap<>();
+	/** What each quarter talks about, by the square it is in and the day; how a dinner goes for who gives it: where they last stopped, how many tables. */
+	private static final Map<Long, List<Temi.Peso>> TEMI = new HashMap<>();
+	private static long temiDi = Long.MIN_VALUE;
+
+	private record Cena(double x, double z, int fermo, int tavoli) {
+	}
+
+	private static final Map<UUID, Cena> A_CENA = new HashMap<>();
 	/** The comune of a home, by its door. */
 	private static final Map<Long, String> CASE = new ConcurrentHashMap<>();
 
@@ -76,6 +84,8 @@ public final class Politica implements DialogueOptions.Provider {
 		SetUps.register((day, x0, z0, side) -> intorno(day, x0, z0, side));
 		Programme.register(Politica::folla);
 		Paesani.register(Politica::folla);
+		Programme.register(Politica::invitati);
+		Paesani.register(Politica::invitati);
 		Pagine.register("politica", new Pagine.Libro() {
 			@Override
 			public Pagina pagina(ServerPlayer p, String about) {
@@ -109,6 +119,9 @@ public final class Politica implements DialogueOptions.Provider {
 			SUL_PALCO.clear();
 			QUANDO.clear();
 			CASE.clear();
+			TEMI.clear();
+			temiDi = Long.MIN_VALUE;
+			A_CENA.clear();
 		});
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 40 == 23) {
@@ -119,7 +132,23 @@ public final class Politica implements DialogueOptions.Provider {
 
 	private static PaginaPolitica.Io io(ServerPlayer p, String comune) {
 		return new PaginaPolitica.Io(p.getUUID().toString(), p.getAttachedOrElse(Municipio.FASCICOLO, Municipio.Fascicolo.VUOTO).residenza().equals(comune), JusticeFeature.data(p).convictions() > 0 || !FactionsFeature.profile(p).faction().isEmpty(),
-				ProvinciaServer.today(p.level().getServer()).paesi.get(comune).esclusi.getOrDefault(p.getUUID().toString(), Long.MIN_VALUE) >= CityCalendar.day(p.level().getServer().overworld().getOverworldClockTime()));
+				ProvinciaServer.today(p.level().getServer()).paesi.get(comune).esclusi.getOrDefault(p.getUUID().toString(), Long.MIN_VALUE) >= CityCalendar.day(p.level().getServer().overworld().getOverworldClockTime()),
+				Comuni.at(p.getX(), p.getZ()) != null && Comuni.at(p.getX(), p.getZ()).id().equals(comune) ? temi(ProvinciaServer.today(p.level().getServer()).paesi.get(comune), p.getX(), p.getZ(),
+						CityCalendar.day(p.level().getServer().overworld().getOverworldClockTime())) : List.of());
+	}
+
+	/** What people talk about round a place, today [PE-3]. */
+	static List<Temi.Peso> temi(StatoProvincia.Paese town, double x, double z, long day) {
+		if (temiDi != day) {
+			TEMI.clear();
+			temiDi = day;
+		}
+		long cell = Math.floorDiv((long) x, 300L) << 32 | Math.floorDiv((long) z, 300L) & 0xFFFFFFFFL;
+		return TEMI.computeIfAbsent(cell, k -> Temi.calcola(Paesani.neighbours(Math.floorDiv((long) x, 300L) * 300 + 150, Math.floorDiv((long) z, 300L) * 300 + 150, 320, r -> true, 160), town));
+	}
+
+	static Aspirante aspirante(StatoProvincia.Paese town, ServerPlayer p) {
+		return town.aspiranti.stream().filter(a -> a.chi.equals(p.getUUID().toString())).findFirst().orElse(null);
 	}
 
 	static Corsa mia(StatoProvincia s, Comuni.Profilo c, ServerPlayer p) {
@@ -146,10 +175,18 @@ public final class Politica implements DialogueOptions.Provider {
 			Pagine.apri(p, "mandato:" + c.id());
 			return;
 		}
+		if (w[0].equals("partecipa")) {
+			Pagine.apri(p, "partecipa:" + c.id());
+			return;
+		}
+		if (w[0].startsWith("aspira")) {
+			aspira(p, s, c, town, f, w);
+			return;
+		}
 		if (k == null) {
 			PaginaPolitica.Io me = io(p, c.id());
 			boolean twice = town.giocatore != null && town.giocatore.chi.equals(me.chi()) && town.giocatore.mandati >= Regole.get().mandati();
-			if (w[0].equals("candidati") && (f == Fase.NIENTE || f == Fase.DEPOSITO) && me.residente() && !me.condannato() && !me.escluso() && !twice && town.corse.size() < Corsa.NOMI.size()) {
+			if (w[0].equals("candidati") && aspirante(town, p) == null && (f == Fase.NIENTE || f == Fase.DEPOSITO) && me.residente() && !me.condannato() && !me.escluso() && !twice && town.corse.size() < Corsa.NOMI.size()) {
 				k = Corsa.nuova(me.chi(), p.getGameProfile().name(), (FactionsFeature.profile(p).rep(Profile.CITY) + 20) / 120.0);
 				Corsa made = k;
 				while (town.corse.stream().anyMatch(o -> o.lista == made.lista)) {
@@ -207,6 +244,20 @@ public final class Politica implements DialogueOptions.Provider {
 					dice(p, ChatFormatting.GREEN, k.comizio == day ? "palco_oggi" : "palco_domani");
 				}
 			}
+			case "cena" -> {
+				long evening = PaginaPolitica.serata(town, c, day, hour);
+				if (f == Fase.CAMPAGNA && evening >= 0 && k.cena < day && k.cenaPunti == 0 && spende(p, k, c, CENA, "trapani_mafia.ledger.cena_quartiere")) {
+					k.cena = evening;
+					SetUps.again();
+					dice(p, ChatFormatting.GREEN, evening == day ? "cena_oggi" : "cena_domani");
+				}
+			}
+			case "abusivi" -> {
+				if (f == Fase.CAMPAGNA && k.abusivi == 0) {
+					k.abusivi = 1;
+					dice(p, ChatFormatting.GOLD, "msg.abusivi");
+				}
+			}
 			case "radio" -> {
 				if (f == Fase.CAMPAGNA && k.confronto == 0 && Fase.voto(town, c, day) - day <= 3 && hour >= 18 && hour < 21.5) {
 					sale(p, "radio/" + day, Comizio.nuovo(c, CityHash.mix(p.getUUID().getLeastSignificantBits() ^ day) >>> 20, k, true));
@@ -243,7 +294,39 @@ public final class Politica implements DialogueOptions.Provider {
 			return false;
 		}
 		k.spesa += cents;
+		k.spese.merge(why.substring(why.lastIndexOf('.') + 1), cents, Long::sum);
 		return true;
+	}
+
+	/** To stand for the council, or to think better of it. */
+	private static void aspira(ServerPlayer p, StatoProvincia s, Comuni.Profilo c, StatoProvincia.Paese town, Fase f, String[] w) {
+		Aspirante mine = aspirante(town, p);
+		if (f != Fase.NIENTE && f != Fase.DEPOSITO) {
+			return;
+		}
+		switch (w[0]) {
+			case "aspira" -> {
+				int list = w.length > 1 && w[1].length() == 1 ? w[1].charAt(0) - '0' : -1;
+				PaginaPolitica.Io me = io(p, c.id());
+				if (mine != null || mia(s, c, p) != null || list < 0 || list >= it.trapanimafia.provincia.Amministrazione.quanteListe(c) || !me.residente() || me.condannato() || me.escluso()
+						|| town.giocatore != null && town.giocatore.chi.equals(me.chi())) {
+					return;
+				}
+				town.aspiranti.add(Aspirante.nuovo(me.chi(), p.getGameProfile().name(), list));
+				dice(p, ChatFormatting.GREEN, "msg.aspirante", it.trapanimafia.provincia.Amministrazione.liste(c).get(list).nome());
+			}
+			case "aspira_genere" -> {
+				if (mine == null) {
+					return;
+				}
+				mine.donna = !mine.donna;
+			}
+			case "aspira_ritira" -> town.aspiranti.remove(mine);
+			default -> {
+				return;
+			}
+		}
+		ProvinciaServer.save(p.level().getServer());
 	}
 
 	/** The day before the vote one is quiet: who is not is fined, and people do not like it. */
@@ -412,6 +495,50 @@ public final class Politica implements DialogueOptions.Provider {
 		return id.isEmpty() ? null : Comuni.of(id);
 	}
 
+	/** Who comes to the dinner of a candidate. */
+	private static Programme.Duty invitati(Resident r, long day, double hour) {
+		if (hour < Allestimenti.CENA_DA + 0.1 || hour >= Allestimenti.CENA_A - 0.1 || r.identity().age() < 8 || Math.floorMod(CityHash.mix(r.id().getLeastSignificantBits() ^ day * 211), 100L) >= 12) {
+			return null;
+		}
+		StatoProvincia s = ProvinciaServer.seen;
+		Comuni.Profilo c = s == null ? null : comune(r);
+		if (c == null || s.paesi.get(c.id()).corse.stream().noneMatch(k -> k.cena == day)) {
+			return null;
+		}
+		BlockPos at = SetUps.posto(Allestimenti.nome(c, "cena"));
+		if (at == null || Math.hypot(r.home().doorX() - at.getX(), r.home().doorZ() - at.getZ()) > 800) {
+			return null;
+		}
+		long h = CityHash.mix(r.id().getMostSignificantBits() ^ 0x43L);
+		int[] by = Oratorio.accanto(at.getX(), at.getZ(), h, 2 + (int) Math.floorMod(h >>> 7, 5L));
+		return new Programme.Duty(Activity.VISIT, by[0], by[1]);
+	}
+
+	/** Who gives a dinner goes from one table to the other: at each somebody says what they would like done. */
+	private static void cena(ServerLevel city, ServerPlayer p, Comuni.Profilo c, StatoProvincia.Paese town, Corsa k, long day) {
+		BlockPos at = SetUps.posto(Allestimenti.nome(c, "cena"));
+		if (at == null || k.cenaPunti > 0 || at.distToCenterSqr(p.getX(), p.getY(), p.getZ()) > 100) {
+			return;
+		}
+		Cena now = A_CENA.getOrDefault(p.getUUID(), new Cena(p.getX(), p.getZ(), 0, 0));
+		boolean still = Math.hypot(p.getX() - now.x, p.getZ() - now.z) < 1.6;
+		now = still ? new Cena(now.x, now.z, now.fermo + 2, now.tavoli) : new Cena(p.getX(), p.getZ(), 0, now.tavoli);
+		if (now.fermo == 8) { // four breaths at a table, and somebody speaks
+			List<Temi.Peso> themes = temi(town, at.getX(), at.getZ(), day);
+			Temi.Tema said = themes.get(now.tavoli % themes.size()).tema();
+			p.sendSystemMessage(Component.translatable(PaginaPartecipa.K + "voce." + said.key() + "." + now.tavoli % 2).withStyle(k.promesse.contains(said.per) ? ChatFormatting.GREEN : ChatFormatting.GRAY));
+			city.playSound(null, p.blockPosition(), SoundEvents.VILLAGER_AMBIENT, SoundSource.NEUTRAL, 0.8f, 0.9f);
+			now = new Cena(now.x, now.z, now.fermo, now.tavoli + 1);
+			if (now.tavoli == 3) {
+				long heard = themes.stream().filter(q -> k.promesse.contains(q.tema().per)).count();
+				k.cenaPunti = 3 + heard;
+				dice(p, ChatFormatting.GREEN, "msg.cena");
+				ProvinciaServer.save(city.getServer());
+			}
+		}
+		A_CENA.put(p.getUUID(), now);
+	}
+
 	private static void tick(ServerLevel city) {
 		StatoProvincia s = ProvinciaServer.seen;
 		if (s == null || city.players().isEmpty()) {
@@ -427,6 +554,10 @@ public final class Politica implements DialogueOptions.Provider {
 			StatoProvincia.Paese town = s.paesi.get(c.id());
 			Fase f = Fase.di(town, c, day);
 			Corsa k = mia(s, c, p);
+			if (k != null && k.cena == day && hour >= Allestimenti.CENA_DA && hour < Allestimenti.CENA_A) {
+				Corsa mine = mia(ProvinciaServer.today(city.getServer()), c, p);
+				cena(city, p, c, town, mine == null ? k : mine, day);
+			}
 			if (f == Fase.DEPOSITO && k != null && hour >= Allestimenti.FIRME_DA && hour < Allestimenti.FIRME_A) {
 				firme(city, p, c, k, day);
 			}
@@ -484,6 +615,13 @@ public final class Politica implements DialogueOptions.Provider {
 	public void collect(ServerPlayer p, CittadinoEntity npc, Resident r, List<DialogueOptions.Option> out) {
 		Comuni.Profilo c = r.identity().age() < 18 || ProvinciaServer.seen == null ? null : comune(r);
 		Corsa k = c == null ? null : mia(ProvinciaServer.seen, c, p);
+		Aspirante a = c == null ? null : aspirante(ProvinciaServer.seen.paesi.get(c.id()), p);
+		if (a != null && !a.chiesti.contains(r.id().toString()) && ProvinciaServer.seen.paesi.get(c.id()).attesa < 0) {
+			Fase f = Fase.di(ProvinciaServer.seen.paesi.get(c.id()), c, CityCalendar.day(p.level().getServer().overworld().getOverworldClockTime()));
+			if (f == Fase.CAMPAGNA) {
+				out.add(new DialogueOptions.Option("politica_nome", Component.translatable(K + "opzione.nome"), 24));
+			}
+		}
 		if (k == null || k.chiesti.contains(r.id() + "/" + k.ammessa) || k.decaduta) {
 			return;
 		}
@@ -498,12 +636,15 @@ public final class Politica implements DialogueOptions.Provider {
 
 	@Override
 	public DialogueOptions.Reply handle(ServerPlayer p, CittadinoEntity npc, Resident r, String id) {
-		if (!id.equals("politica_firma") && !id.equals("politica_voto")) {
+		if (!id.equals("politica_firma") && !id.equals("politica_voto") && !id.equals("politica_nome")) {
 			return null;
 		}
 		ServerLevel city = p.level();
 		StatoProvincia s = ProvinciaServer.today(city.getServer());
 		Comuni.Profilo c = comune(r);
+		if (id.equals("politica_nome")) {
+			return nome(p, npc, r, s, c);
+		}
 		Corsa k = c == null ? null : mia(s, c, p);
 		if (k == null || k.decaduta || !k.chiesti.add(r.id() + "/" + k.ammessa)) {
 			return null;
@@ -532,8 +673,9 @@ public final class Politica implements DialogueOptions.Provider {
 			return DialogueOptions.Reply.of(Dialogue.say(npc, r, p, "politica_stanco", null).orElse(null));
 		}
 		k.porteOggi++;
-		// what each cares about: what weighs in the town, and something of their own
-		Problema mine = Problema.values()[(int) Math.floorMod(CityHash.mix(r.id().getMostSignificantBits()), (long) Problema.values().length)];
+		// what each cares about: what the quarter talks of, or what one of their age does [PE-3]
+		Temi.Tema cares = Temi.di(r.id().getMostSignificantBits(), r.identity().age(), temi(s.paesi.get(c.id()), r.home().doorX(), r.home().doorZ(), day));
+		Problema mine = cares.per;
 		boolean heard = k.promesse.contains(mine);
 		if (heard || liking >= 5) {
 			k.porte++;
@@ -541,7 +683,33 @@ public final class Politica implements DialogueOptions.Provider {
 		r.relation(p.getUUID()).changeAffinity(1);
 		ResidentsFeature.markDirty();
 		ProvinciaServer.save(city.getServer());
-		p.sendOverlayMessage(Component.translatable(K + "msg.porta", k.porteOggi, Regole.get().visite()));
+		p.sendOverlayMessage(Component.translatable(K + "msg.porta", k.porteOggi, Regole.get().visite()).append(" · ").append(Component.translatable(K + "tema." + cares.key())));
 		return DialogueOptions.Reply.of(Dialogue.say(npc, r, p, heard ? "politica_promessa_" + PaginaPolitica.key(mine) : liking >= 5 ? "politica_simpatia" : "politica_scettico", null).orElse(null));
+	}
+
+	/** One name on a ballot: who is asked says it to one's face. */
+	private static DialogueOptions.Reply nome(ServerPlayer p, CittadinoEntity npc, Resident r, StatoProvincia s, Comuni.Profilo c) {
+		Aspirante a = c == null ? null : aspirante(s.paesi.get(c.id()), p);
+		long day = CityCalendar.day(p.level().getServer().overworld().getOverworldClockTime());
+		if (a == null || Fase.di(s.paesi.get(c.id()), c, day) != Fase.CAMPAGNA || a.chiesti.contains(r.id().toString())) {
+			return null;
+		}
+		if (a.giorno != day) {
+			a.giorno = day;
+			a.oggi = 0;
+		}
+		if (a.oggi >= Aspirante.AL_GIORNO) {
+			return DialogueOptions.Reply.of(Dialogue.say(npc, r, p, "politica_stanco", null).orElse(null));
+		}
+		a.oggi++;
+		a.chiesti.add(r.id().toString());
+		int liking = r.relation(p.getUUID()).affinity;
+		boolean yes = Math.floorMod(CityHash.mix(r.id().getLeastSignificantBits() ^ day * 3), 100L) < 30 + liking * 1.6 + FactionsFeature.profile(p).rep(Profile.CITY) / 6.0;
+		a.preferenze += yes ? 1 : 0;
+		r.relation(p.getUUID()).changeAffinity(1);
+		ResidentsFeature.markDirty();
+		ProvinciaServer.save(p.level().getServer());
+		p.sendOverlayMessage(Component.translatable(K + "msg.nome", a.preferenze, a.oggi, Aspirante.AL_GIORNO));
+		return DialogueOptions.Reply.of(Dialogue.say(npc, r, p, yes ? "politica_nome_si" : "politica_nome_no", null).orElse(null));
 	}
 }

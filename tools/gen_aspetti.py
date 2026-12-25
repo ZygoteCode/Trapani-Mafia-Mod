@@ -383,6 +383,19 @@ def uniforms():
     sleeves(l, black, 10, "right_sleeve")
     l.rows("jacket", "front", 1, 0, ["L    L", "L    L", " L  L "], {"L": (30, 30, 36)})
     add("abito_scuro", l)
+    blue = dyed((46, 58, 88), 3)
+    l = trousers(shirt(Layer("divisa_sindaco"), dyed((236, 238, 240), 2), 12, tie=(118, 34, 44)), blue, (40, 28, 24))
+    l.part("jacket", where(lambda side, i, j, w, h: side != "down" and not (side == "front" and i in (3, 4) and j < 5), blue))
+    sleeves(l, blue, 11, "right_sleeve")
+
+    def band(side, i, j, w, h):
+        """Green, white and red, from the right shoulder to the left side, the green towards the neck."""
+        if side not in ("front", "back"):
+            return None
+        at = j - (i if side == "front" else w - 1 - i) * 1.25  # one looks at the front from before: the right shoulder is on the left
+        return (0, 128, 74) if 0 <= at < 1.2 else (244, 244, 240) if 1.2 <= at < 2.4 else (200, 38, 44) if 2.4 <= at < 3.6 else None
+    l.part("jacket", band)
+    add("sindaco", l)
     # who carries the vare on Good Friday: a dark grey shirt buttoned to the neck, black trousers; the white shirt and the black gloves of who walks before with a candle
     grey = dyed((62, 64, 70), 4)
     l = trousers(shirt(Layer("divisa_massaro"), grey, 12, button=(150, 152, 156)), dyed((38, 38, 44), 3), (26, 24, 26))

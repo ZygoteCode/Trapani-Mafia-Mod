@@ -549,22 +549,22 @@ Ogni comune della provincia come luogo da abitare: area generata, stile urbano, 
 
 ✅ La spesa portata e i tavoli serviti si notano una volta al giorno [NC3-320]. **Il calcio balilla vero** [NC3-116] (25 dicembre 2026: otto aste, la palla rotola e rimbalza davvero, mouse e clic, sei gol; contro un ragazzo del quartiere, o contro un altro giocatore che si mette dall'altra parte; la versione semplice di prima resta per chi non usa bene il mouse).
 
-## Fase 24 — Politica locale ed elezioni ⏳ (richiesta del 20 dicembre 2026; da [studi/POLITICA_ELEZIONI.md](studi/POLITICA_ELEZIONI.md) [PE])
+## Fase 24 — Politica locale ed elezioni ✅ (richiesta del 20 dicembre 2026; da [studi/POLITICA_ELEZIONI.md](studi/POLITICA_ELEZIONI.md) [PE])
 Il sindaco eletto dai giocatori e dai cittadini, i consigli, le campagne, il voto nelle scuole, la prima seduta, il bilancio, l'albo online, le petizioni e i comitati di quartiere, in tutti i 24 Comuni della provincia, con persone, liste e partiti sempre inventati e satirici. Le regole elettorali siciliane stanno in un file di configurazione, con i valori ancora da verificare segnati; nessuna persona vera; il voto di scambio c'è solo come reato con conseguenze.
 
 **Fondamenta**
 ✅ **Le regole in un file** [PE-1, PE-2, PE-5] (v0.11.0: `politica/regole.json`: soglia, giorni, firme, tetti di spesa, mandati, con i valori da verificare segnati; `Fase`: deposito, campagna, silenzio, voto; sindaci, giunte, consigli e liste inventate c'erano dalla fase 20). Trapani vota nel secondo ciclo di un mondo nuovo.
 ✅ **Come decide chi vota** [PE-3, PE-4] (v0.11.0: per un giocatore conta quello che ha fatto: senza campagna prende circa l'11% e non vince mai, con mezza campagna vince una volta su due, ben fatta nove su dieci).
-⏳ I temi del quartiere ricavati dal censimento [PE-3].
+✅ **I temi del quartiere** [PE-3] (25 dicembre 2026, [docs/POLITICA.md](POLITICA.md): `Temi`: tre cose per quartiere, con un peso da uno a cinque, dall'età di chi ci abita e da come sta il Comune; a chi si bussa si chiede quello, e una strada rifatta se ne parla meno).
 
 **Candidarsi e fare campagna**
 ✅ **Candidarsi a sindaco in ogni comune dove si è residenti** [PE-6, PE-7, PE-8, PE-10, PE-32] (v0.11.0: `Corsa`, `PaginaPolitica`, `Politica`: nome della lista, sindaco o sindaca, tre promesse, le firme al banchetto o di persona; fuori chi ha una condanna o sta in un'organizzazione; due mandati di fila al massimo).
 ✅ **La campagna** [PE-11, PE-12, PE-13, PE-15, PE-16] (v0.11.0: sei tabelloni per comune con lo stesso spazio per tutti, il palco in piazza con tre voci a cui rispondere (`Comizio`), dieci persone al giorno da ascoltare, il confronto in radio, il tetto di spesa, la multa a chi rompe il silenzio; le altre sere parlano gli altri candidati).
-⏳ Candidarsi al consiglio con le preferenze; la cena di quartiere; l'affissione abusiva; il giudizio della Gazzetta sulla campagna [PE-9, PE-14].
+✅ **Il consiglio, la cena, i manifesti di notte, il giudizio** [PE-9, PE-14] (25 dicembre 2026: ci si candida al consiglio con una delle liste del comune, si chiede alla gente di scrivere il proprio nome, i seggi vanno alle liste e nella lista a chi ha più nomi; sulla scheda c'è la seconda colonna, con uno o due nomi di genere diverso; la cena di quartiere con tre tavoli da ascoltare e il rendiconto delle spese; i manifesti fuori dagli spazi si scoprono una volta su due e costano, e chiunque può staccare quelli degli altri; il giorno del silenzio la Gazzetta dice che cosa è andato bene e che cosa no).
 
 **Il voto**
 ✅ **Il giorno del voto e la sua notte** [PE-17, PE-18, PE-19, PE-20, PE-21] (v0.11.0: `Urne`, `Scrutinio`, `Spoglio`: cabine e urna davanti alla scuola più vicina al municipio, la gente che ci va soprattutto prima di pranzo, la scheda segreta e la scheda bianca; dalle 22 ci si può sedere al tavolo a riconoscere schede valide, nulle e bianche; il tabellone in piazza che si riempie sezione dopo sezione fino a mezzanotte e dice lo stesso risultato della mattina dopo; il ballottaggio con gli accordi sul programma; il pacchetto di voti offerto da uno sconosciuto: chi lo denuncia guadagna stima, chi accetta decade e finisce indagato).
-⏳ I rappresentanti di lista e la vigilanza davanti ai seggi [PE-18, PE-41].
+✅ **Chi guarda e chi sorveglia** [PE-18, PE-41] (25 dicembre 2026: il rappresentante di lista vede tre episodi su otto e dice al presidente che cosa non va, anche quando riguarda la sua lista; un agente sta davanti alla scuola, fuori, mai dentro). L'auto di pattuglia ferma davanti al seggio non c'è.
 
 **Governare**
 ✅ **La scrivania di chi governa** [PE-22, PE-23, PE-24, PE-25, PE-26, PE-28, PE-30, PE-45] (v0.11.0: `Governo`, `PaginaMandato`, `Scrivania`: cinque deleghe con chi è capace e chi è fedele, il bilancio in dodici parti che il consiglio può bocciare, otto ordinanze di cui due insieme, dodici lettere del mattino con risposte che costano soldi o consenso, le tre buste della gara senza nomi, le promesse misurate dal primo giorno; se il sindaco non risponde ci pensa il vice).
@@ -572,14 +572,14 @@ Il sindaco eletto dai giocatori e dai cittadini, i consigli, le campagne, il vot
 
 **Antimafia e anticorruzione**
 ✅ **La Prefettura** [PE-32, PE-33] (v0.11.0: chi dà la gara alla busta «consigliata» o fa due favori vede arrivare gli ispettori; il consiglio viene sciolto, governa una commissione straordinaria fino al voto, e chi governava non si può ricandidare per due elezioni).
-⏳ L'accesso civico a un atto e il segnalante in Comune da proteggere [PE-31, PE-34].
+✅ **L'accesso civico e il segnalante** [PE-31, PE-34] (25 dicembre 2026: sei atti da chiedere, quattro giorni per rispondere, il riesame se non rispondono; una volta su quattro c'è una riga che non torna, da portare alla Gazzetta o all'Autorità anticorruzione; a chi governa arriva un'impiegata con una cartella: si può proteggere, o spostarla in archivio, e allora se ne accorge la Prefettura). Le lettere del mattino sono ventiquattro e nessuna torna prima che siano passate le altre.
 
 **Partecipazione**
 ✅ **Le petizioni** [PE-35] (v0.11.0: chiunque ne apre una sui problemi del comune, con dodici firme chieste di persona il consiglio risponde alla prima seduta).
-⏳ Comitati di quartiere, consulta dei giovani, bilancio partecipato, sala consiliare dove assistere alle sedute, il sindaco inventato in giro con la fascia [PE-36, PE-37, PE-38, PE-44].
+✅ **Comitati, consulta, bilancio partecipato, sindaci con la fascia** [PE-36, PE-37, PE-38, PE-44] (25 dicembre 2026: le sedie in cerchio il martedì sera; tre idee dei ragazzi un lunedì di luglio; un sabato di settembre l'urna di cartone in piazza, e la cosa che vince resta lì un anno; il sindaco inventato la mattina davanti al municipio, certi pomeriggi a tagliare un nastro, la domenica in piazza, e risponde a tre domande nel suo modo). La sala consiliare dove assistere c'è già nei quattordici municipi che hanno una pianta con l'aula; negli altri la seduta si segue dal telefono.
 
 **Sopra il Comune e nella provincia**
-⏳ Libero Consorzio con il voto di secondo livello, elezioni esterne e referendum come sfondo, ordine pubblico dei seggi, i Comuni della provincia con il loro carattere, satira, sindaci NPC con routine e vicesindaco [PE-39, 40, 41, 42, 43, 44, 45].
+✅ **Sopra il Comune e nella provincia** [PE-39, PE-40, PE-42, PE-43, PE-45] (25 dicembre 2026: chi governa o siede in consiglio vota per il presidente del Consorzio, e pesa come gli altri; chi governa decide come vota il suo comune in assemblea, e se presiede decide che cosa viene prima; un referendum o il voto per la Regione ogni due anni, un sabato di dicembre, con dieci quesiti che non esistono e il quorum che di solito non c'è; quaranta righe di satira su nessuno). Le regole per numero di abitanti, le liste e il vicesindaco che risponde per chi non c'è erano già nella v0.11.0.
 
 **Correzioni** (23 dicembre 2026)
 ✅ Il voto di scambio scoperto durante il ballottaggio non rompe più il mondo: la candidatura decade e passa chi viene dopo; un mondo già rovinato si riapre [NC3-301]. ✅ Le lettere del mattino al sindaco arrivano [NC3-302]. ✅ Tabelloni, palco e banchetto ci sono dal primo giorno [NC3-304]. ✅ Una multa al giorno e non una ogni quinto di secondo; nei giorni di silenzio il tabellone si legge soltanto [NC3-307]. ✅ Il palco non si prenota per una sera di silenzio [NC3-311]; comizio e confronto non si ricominciano da capo [NC3-315]; all'offerta si può sempre rispondere, o denunciare [NC3-317]; agli schermi non arriva il risultato prima dello spoglio [NC3-319].

@@ -119,6 +119,10 @@ public final class Scrivania implements DialogueOptions.Provider {
 		long day = giorno(p);
 		String arg = w.length > 1 ? w[1] : "";
 		switch (w[0]) {
+			case "partecipa" -> {
+				Pagine.apri(p, "partecipa:" + c.id());
+				return;
+			}
 			case "foglio" -> {
 				if (PaginaMandato.FOGLI.contains(arg)) {
 					FOGLIO.put(p.getUUID(), arg);
@@ -244,7 +248,7 @@ public final class Scrivania implements DialogueOptions.Provider {
 
 	/** Whether somebody sits in the council without governing. */
 	static boolean consigliere(StatoProvincia.Paese town, String who) {
-		return town.insediate.stream().anyMatch(k -> k.chi.equals(who)) && (town.giocatore == null || !town.giocatore.chi.equals(who)) && !town.commissariato;
+		return (town.insediate.stream().anyMatch(k -> k.chi.equals(who)) || town.eletti.stream().anyMatch(a -> a.chi.equals(who))) && (town.giocatore == null || !town.giocatore.chi.equals(who)) && !town.commissariato;
 	}
 
 	@Override

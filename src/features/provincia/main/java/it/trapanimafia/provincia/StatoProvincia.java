@@ -45,6 +45,11 @@ public final class StatoProvincia {
 		public boolean commissariato;
 		public Map<String, Long> esclusi = new LinkedHashMap<>();
 		public it.trapanimafia.provincia.politica.Petizione petizione;
+		/** The players who stand for the council, and those who sit there since the last vote; the papers asked for; the committees of the quarters; what is decided in the square (phase 24). */
+		public List<it.trapanimafia.provincia.politica.Aspirante> aspiranti = new ArrayList<>(), eletti = new ArrayList<>();
+		public List<it.trapanimafia.provincia.politica.Accesso> accessi = new ArrayList<>();
+		public List<it.trapanimafia.provincia.politica.Comitato> comitati = new ArrayList<>();
+		public it.trapanimafia.provincia.politica.Partecipato partecipato = new it.trapanimafia.provincia.politica.Partecipato();
 		/** The post of the fire brigade: what the town has, what it has asked for (phase 26 [VF-33]). */
 		public it.trapanimafia.provincia.pompieri.Presidi.Dati presidio = new it.trapanimafia.provincia.pompieri.Presidi.Dati();
 		/** The last day the opposition of a player has asked something in the council. */
@@ -99,6 +104,8 @@ public final class StatoProvincia {
 	public TreeMap<String, Long> pane = new TreeMap<>();
 	/** What the towns by the sea do about the crowd of this summer. */
 	public Turismo.Dati turismo = new Turismo.Dati();
+	/** The votes that come from outside: a referendum, the Region (phase 24 [PE-40]). */
+	public it.trapanimafia.provincia.politica.VotoEsterno.Dati fuori = new it.trapanimafia.provincia.politica.VotoEsterno.Dati();
 	/** The latest first. */
 	public List<Fatto> fatti = new ArrayList<>();
 
@@ -222,8 +229,10 @@ public final class StatoProvincia {
 				it.trapanimafia.provincia.politica.Mandati.avanza(this, c, p, day);
 			}
 			it.trapanimafia.provincia.politica.Mandati.petizione(this, c, p, day);
+			it.trapanimafia.provincia.politica.Vicinato.avanza(this, c, p, way, day);
 			vota(c, p, day);
 		}
+		it.trapanimafia.provincia.politica.Vicinato.fuori(this, day);
 	}
 
 	/** What the season does to a problem: the drought and the fires of the summer, the crowds of August. */
@@ -254,6 +263,14 @@ public final class StatoProvincia {
 			p.notte = t.quote();
 			p.notteAffluenza = t.affluenza();
 			p.notteDi = day;
+		}
+		if (Elezioni.prossima(c, day) - day == 1 || p.attesa == day + 1) { // the day one is quiet, the paper says how the campaign has gone
+			for (it.trapanimafia.provincia.politica.Corsa k : Elezioni.ammesse(p)) {
+				String[] how = k.giudizio(it.trapanimafia.provincia.politica.Regole.get().firme(c));
+				if (!k.decaduta) {
+					fatto(day, c.id(), "giudizio_campagna", k.nome, how[0], how[1]);
+				}
+			}
 		}
 		long urne = day - 1; // one votes until the evening: they are counted in the night, and the town knows in the morning
 		if (p.attesa == urne) {
@@ -303,6 +320,16 @@ public final class StatoProvincia {
 		p.insediate = new ArrayList<>(stood);
 		p.seggi = p.quote.length > run.size() ? java.util.Arrays.copyOf(p.quote, run.size()) : p.quote;
 		p.corse.clear();
+		int[] seats = Elezioni.seggi(c.consiglieri(), won, p.seggi);
+		p.eletti = new ArrayList<>();
+		for (it.trapanimafia.provincia.politica.Aspirante a : p.aspiranti) { // the seats go to the lists, and in a list by the names written
+			boolean in = a.entra(c, p.mandato, seats) && !(a.lista == won && seats[won] - 1 <= a.posto(c, p.mandato));
+			fatto(day, c.id(), in ? "consigliere_si" : "consigliere_no", a.nome, String.valueOf(a.preferenze));
+			if (in) {
+				p.eletti.add(a);
+			}
+		}
+		p.aspiranti = new ArrayList<>();
 		it.trapanimafia.provincia.politica.Corsa before = p.giocatore;
 		p.giocatore = own >= 0 ? stood.get(own) : null;
 		p.commissariato = false;
@@ -364,6 +391,14 @@ public final class StatoProvincia {
 			p.remove("notte");
 			p.remove("notteDi");
 			p.remove("notteAffluenza");
+			for (String list : new String[] {"aspiranti", "eletti"}) {
+				if (p.has(list) && p.get(list).isJsonArray()) {
+					p.getAsJsonArray(list).forEach(k -> k.getAsJsonObject().remove("chiesti"));
+				}
+			}
+			if (p.has("partecipato")) {
+				p.getAsJsonObject("partecipato").remove("voti"); // the box is opened in the evening
+			}
 			for (String list : new String[] {"corse", "insediate"}) {
 				if (p.has(list) && p.get(list).isJsonArray()) {
 					p.getAsJsonArray(list).forEach(k -> riserva(k.getAsJsonObject()));
@@ -373,6 +408,10 @@ public final class StatoProvincia {
 				riserva(p.getAsJsonObject("giocatore"));
 			}
 		});
+		all.remove("fuori"); // who has voted, and what: nobody's business
+		if (all.has("consorzio")) {
+			all.getAsJsonObject("consorzio").remove("preferenze");
+		}
 		return GSON.toJson(all);
 	}
 
@@ -398,6 +437,11 @@ public final class StatoProvincia {
 					p.seggi = p.seggi == null || p.seggi.length == 0 ? p.quote : p.seggi;
 					p.corse = p.corse == null ? new ArrayList<>() : p.corse;
 					p.insediate = p.insediate == null ? new ArrayList<>() : p.insediate;
+					p.aspiranti = p.aspiranti == null ? new ArrayList<>() : p.aspiranti;
+					p.eletti = p.eletti == null ? new ArrayList<>() : p.eletti;
+					p.accessi = p.accessi == null ? new ArrayList<>() : p.accessi;
+					p.comitati = p.comitati == null ? new ArrayList<>() : p.comitati;
+					p.partecipato = p.partecipato == null ? new it.trapanimafia.provincia.politica.Partecipato() : p.partecipato;
 				});
 			}
 			if (s == null || s.paesi == null || s.giorno == Long.MIN_VALUE) {
