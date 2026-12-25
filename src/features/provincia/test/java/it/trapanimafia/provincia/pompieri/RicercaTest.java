@@ -166,6 +166,6 @@ class RicercaTest {
 		assertEquals(Ricerca.Chi.SENTIERO, Ricerca.Chi.di(11));
 		assertTrue(Comuni.all().size() > 20);
 		Ricerca r = Ricerca.di(PROVA, 0, 0, 0, 1, 977L);
-		PagineScritte.scrive("vvf_ricerca", Map.of("prima", PaginaRicerca.di(Ricerca.Chi.ASPARAGI, "Nicolò Bica", 71, r, false, false), "drone", PaginaRicerca.di(Ricerca.Chi.ASPARAGI, "Nicolò Bica", 71, r, true, false)));
+		PagineScritte.scrive("vvf_ricerca", Map.of("prima", PaginaRicerca.di(Ricerca.Chi.ASPARAGI, "Nicolò Bica", 71, r, false, false), "drone", PaginaRicerca.di(Ricerca.Chi.ASPARAGI, "Nicolò Bica", 71, r, true, false), "pedana", PaginaRicerca.drone()));
 	}
 }

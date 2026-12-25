@@ -639,7 +639,7 @@ La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala ope
 **Soccorso**
 ✅ Ventidue interventi, sei dei quali con altri animali: gatto sull'albero, ramo caduto, fumo da una cucina, auto che fuma, porta bloccata, cantina allagata; incidente con le lamiere, odore di gas, cornicione pericolante, albero sulla strada, cassonetto in fiamme, ascensore fermo, bambino chiuso in auto, appartamento in fiamme. Si dà una mano con il pezzo giusto, e chi sbaglia momento legge perché no [VF-18 in parte, VF-23, VF-24, VF-25, VF-26, VF-27 in parte, NC3-346].
 ✅ Gli altri animali: il cane nel pozzo, il cavallo nel fango, il riccio nella rete, la biscia, il gabbiano con la lenza, lo sciame; il veterinario, il rifugio, le adozioni [VF-18, VF-19] (24 dicembre 2026).
-✅ Le persone disperse: il piano di ricerca sulla mappa, il drone con la termocamera, il cane che segue la traccia, chi si era perso e il ritorno insieme [VF-28, VF-48 in parte] (24 dicembre 2026).
+✅ Le persone disperse: il piano di ricerca sulla mappa, il drone con la termocamera, il cane che segue la traccia, chi si era perso e il ritorno insieme [VF-28, VF-48] (24 dicembre 2026).
 ✅ Il soccorso in mare: il gommone del nucleo nautico da guidare, chi il vento ha portato al largo su un fenicottero gonfiabile, il salvagente, il ritorno con il rimorchio [VF-29] (24 dicembre 2026; resta fuori la ricerca di oggetti sul fondo).
 ✅ L'aeroporto di Birgi: la sagoma d'aereo, il cannone sul tetto da puntare con lo sguardo, i tempi sulla bacheca, la prova della squadra ogni due settimane [VF-30]; i rinforzi estivi di Pantelleria, che arrivano solo con il traghetto [VF-31] (24 dicembre 2026).
 
@@ -653,7 +653,7 @@ La caserma di contrada Milo con tutti i suoi mezzi, i distaccamenti, la sala ope
 ✅ La manutenzione: il foglio del mattino con gli strumenti da leggere, il mezzo in officina e il sostituto, il guasto che salta fuori per strada se nessuno l'ha visto [VF-41] (24 dicembre 2026; usura per chilometro e lavaggio restano fuori).
 ✅ Santa Barbara: la messa in Cattedrale, la corona alla stele, il silenzio, il bilancio dell'anno; le porte aperte di giugno con la casetta e gli elmetti [VF-43, VF-44] (24 dicembre 2026; la prova di evacuazione di una scuola resta fuori).
 ✅ I ringraziamenti: il biglietto, la torta, la lettera alla Gazzetta, il disegno, la targa, mai soldi [VF-45]; fino a quattro giocatori sull'autopompa, con i ruoli e chi prende il volante se l'altro esce [VF-49]; il tetto alle fiamme, i lampi mai più di tre al secondo, gli effetti ridotti [VF-50] (25 dicembre 2026; la sala operativa non manda ancora le squadre degli altri giocatori).
-⏳ Il drone pilotato sopra un incendio [VF-48].
+✅ Il drone pilotato, sopra un grande incendio e nelle ricerche: telecomando, termocamera, batteria che basta sempre a tornare [VF-48] (25 dicembre 2026).
 ✅ La città fa largo alla sirena: chi può accosta, poi si riparte uno alla volta [NC2-17].
 ✅ La coda delle chiamate, uguale per taxi, carro attrezzi, benzina e squadre dei Vigili del fuoco: prima i gravi, poi i vicini, e nessuno aspetta all'infinito [NC2-20] (25 dicembre 2026; il 118 la userà dalla fase 27).
 

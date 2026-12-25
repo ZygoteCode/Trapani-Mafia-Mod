@@ -4,6 +4,7 @@ import it.trapanimafia.provincia.fuoco.DroneBosco.Lettura;
 import it.trapanimafia.provincia.fuoco.Evacuazione.Casa;
 import org.junit.jupiter.api.Test;
 
+import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -27,7 +28,28 @@ class DroneBoscoTest {
 		assertEquals("carica", d.stato(5_000 + DroneBosco.VOLO, false));
 		assertFalse(d.parte(5_000 + DroneBosco.VOLO + 10, false), "the battery");
 		assertTrue(d.parte(5_000 + DroneBosco.VOLO + DroneBosco.CARICA, false));
-		assertTrue(d.letture(5_100).isEmpty(), "it has not looked yet");
+		assertTrue(d.letture(5_100, 3).isEmpty(), "it has not looked yet");
+	}
+
+	/** Somebody pilots it: each front is known for a minute from when it was looked at, each house for as long as the fire lasts; then the battery, as after any flight. */
+	@Test
+	void somebodyPilotsIt() {
+		DroneBosco d = new DroneBosco();
+		assertFalse(d.parteGuidato(1_000, true), "not with the maestrale");
+		assertTrue(d.parteGuidato(1_000, false));
+		assertEquals("pilotato", d.stato(1_200, false));
+		assertFalse(d.parteGuidato(1_200, false) || d.parte(1_200, false), "it is up already");
+		d.letto(1, new Lettura(4, 90), 1_300);
+		d.letto(2, new Lettura(2, 40), 2_000);
+		assertEquals(Arrays.asList(null, new Lettura(4, 90), new Lettura(2, 40)), d.letture(2_100, 3));
+		assertEquals(1, DroneBosco.peggiore(d.letture(2_100, 3)));
+		assertEquals(Arrays.asList(null, null, new Lettura(2, 40)), d.letture(1_300 + DroneBosco.VALE, 3), "the first is old");
+		assertTrue(d.letture(2_000 + DroneBosco.VALE, 3).isEmpty());
+		d.vista(4);
+		assertTrue(d.casa(4) && !d.casa(3));
+		d.tornato(4_000);
+		assertEquals("carica", d.stato(4_010, false));
+		assertEquals("pronto", d.stato(4_000 + DroneBosco.CARICA, false));
 	}
 
 	/** The hottest front first; between two as hot, the one that is nearer to a house; a front that is out never. */

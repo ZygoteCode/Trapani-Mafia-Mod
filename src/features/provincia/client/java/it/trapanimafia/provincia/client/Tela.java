@@ -6,7 +6,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 
 /** Where the screens of the fire brigade draw: the game, or a list for the previews without it. */
-interface Tela {
+public interface Tela {
 	void fill(int x0, int y0, int x1, int y1, int colour);
 
 	void text(Component text, int x, int y, int colour);

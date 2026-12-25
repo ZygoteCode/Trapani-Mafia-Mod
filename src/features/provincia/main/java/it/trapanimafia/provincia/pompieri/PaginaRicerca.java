@@ -12,6 +12,17 @@ final class PaginaRicerca {
 	private PaginaRicerca() {
 	}
 
+	/** By the pad of the drone, for who has done the course: to fly it, or to let it fly. */
+	static Pagina drone() {
+		Pagina.Penna w = new Pagina.Penna();
+		w.titolo(Component.translatable(K + "drone.titolo"));
+		w.testo(Component.translatable(K + "drone.come"));
+		w.riga();
+		w.tasto(Component.translatable("trapani_mafia.grande.tasto.pilota"), "vvf_drone:pilota");
+		w.tasto(Component.translatable("trapani_mafia.grande.tasto.drone"), "vvf_drone:solo");
+		return w.pagina("vvf_drone");
+	}
+
 	/**
 	 * @param nome     who is lost, and how old they are
 	 * @param drone    whether the drone has looked

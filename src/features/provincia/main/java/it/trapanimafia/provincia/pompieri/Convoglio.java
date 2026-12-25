@@ -54,6 +54,11 @@ public final class Convoglio {
 	}
 
 	/** The truck by the place, or null: that of the player on a shift, or the first. */
+	/** Those that are there. */
+	List<VehicleEntity> presenti() {
+		return tutti.stream().map(m -> m.v).filter(v -> v != null && !v.isRemoved()).toList();
+	}
+
 	VehicleEntity primo() {
 		return guidato != null ? guidato : tutti.isEmpty() ? null : tutti.getFirst().v;
 	}

@@ -58,8 +58,9 @@ public final class Pagine {
 		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.serverboundPlay().register(Preme.TYPE, Preme.CODEC);
 		net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(Preme.TYPE, (q, context) -> {
 			tasto(context.player(), q.azione());
-			Pagina page = di(context.player());
-			net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(context.player(), new Foglio(page));
+			if (APERTE.containsKey(context.player().getUUID())) { // else the button has led to a screen of its own
+				net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(context.player(), new Foglio(di(context.player())));
+			}
 		});
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(s -> APERTE.clear());
 	}
@@ -72,6 +73,11 @@ public final class Pagine {
 		if (LIBRI.containsKey(kind(name))) {
 			APERTE.put(p.getUUID(), name);
 		}
+	}
+
+	/** The sheet is put away: what its button has opened stays in front. */
+	public static void chiudi(ServerPlayer p) {
+		APERTE.remove(p.getUUID());
 	}
 
 	private static String kind(String name) {

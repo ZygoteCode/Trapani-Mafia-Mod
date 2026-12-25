@@ -80,6 +80,29 @@ public final class FuocoClient {
 		return new ModelLayerLocation(TrapaniIds.id("aib_" + name), "main");
 	}
 
+	/** A fire that burns, for who looks at it from the drone: the arrays are never written again, so they may be read aside. */
+	record Ardente(int x0, int z0, byte[] cells, int[] vive, double wx, double wz) {
+		int di(int x, int z) {
+			int c = Math.floorDiv(x - x0, Incendio.CELL), r = Math.floorDiv(z - z0, Incendio.CELL);
+			return c < 0 || r < 0 || c >= Incendio.SIDE || r >= Incendio.SIDE ? Incendio.SANA : cells[r * Incendio.SIDE + c];
+		}
+	}
+
+	static List<Ardente> ardenti() {
+		List<Ardente> out = new ArrayList<>();
+		for (Fuoco f : FUOCHI.values()) {
+			if (f.cells != null) {
+				out.add(new Ardente(f.x0, f.z0, f.cells, f.vive, f.wx, f.wz));
+			}
+		}
+		return out;
+	}
+
+	/** The aircraft that are in the air now. */
+	static List<Volo.Punto> aerei(double clock) {
+		return VOLI.stream().map(v -> v.at(clock)).filter(java.util.Objects::nonNull).toList();
+	}
+
 	/** For the autotest: how many flames were drawn in the last frame. */
 	public static int drawn() {
 		return drawn;
@@ -98,6 +121,7 @@ public final class FuocoClient {
 		}));
 		LevelRenderEvents.COLLECT_SUBMITS.register(FuocoClient::submit);
 		ClientTickEvents.END_CLIENT_TICK.register(FuocoClient::tick);
+		DroneScreen.register();
 	}
 
 	private static void detto(Minecraft mc, Fuochi.Vista v) {

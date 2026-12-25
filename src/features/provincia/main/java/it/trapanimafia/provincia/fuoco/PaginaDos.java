@@ -53,7 +53,7 @@ final class PaginaDos {
 			w.testo(t("drone." + s.drone));
 			for (int k = 0; k < s.letture.size(); k++) {
 				DroneBosco.Lettura l = s.letture.get(k);
-				if (l.calore() > 0) {
+				if (l != null && l.calore() > 0) {
 					w.dato(t("fronte", k + 1), Component.literal("■".repeat(l.calore()) + "□".repeat(5 - l.calore())));
 					if (l.casa() >= 0) {
 						w.piccolo(t("drone.casa", l.casa()));
@@ -65,6 +65,7 @@ final class PaginaDos {
 				w.avviso(t("drone.consiglio", worst + 1));
 			}
 			if (s.volontario && s.drone.equals("pronto")) {
+				w.tasto(t("tasto.pilota"), "dos:pilota");
 				w.tasto(t("tasto.drone"), "dos:drone");
 			}
 		}

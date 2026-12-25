@@ -1023,6 +1023,32 @@ def termocamera():
 
 
 @thing
+def radiocomando():
+    """The remote control of the drone (phase 26 [VF-48]): held in both hands, two sticks, the screen that stands up behind them with the picture of the thermal camera, two short aerials. No name on it."""
+    t = Thing("radiocomando", 2425, 64)
+    dark, edge = hexc("#2E3238"), hexc("#1A1C20")
+    heat = ["#1B1440", "#5A1A78", "#B8304A", "#F07A24", "#FFD75A", "#FFF6C8"]
+
+    def screen(side, i, j, w, h):
+        if side == "back" and 1 <= i <= w - 2 and 1 <= j <= h - 2:  # a fire seen from above, by its warmth
+            far = math.hypot((i - w * 0.42) * 0.9, (j - h * 0.5) * 1.5)
+            return hexc(heat[max(0, min(5, int(5.6 - far * 1.25)))])
+        return edge
+    t.box("corpo", (2.4, 3, 4.2), (11.2, 2.4, 6.4), lambda side, i, j, w, h: shade(dark, {"up": 1.16, "down": 0.7}.get(side, 0.95)) if (i + j) % 6 else shade(dark, 0.9))
+    for n, x in enumerate((1.9, 11.5)):
+        t.box("impugnatura_%d" % n, (x, 2.3, 8.4), (2.6, 2.8, 3.4), lambda side, i, j, w, h: shade(edge, 1.25 if (i + j) % 2 else 1.0))
+    t.box("schermo", (3.4, 5.3, 3.4), (9.2, 6, 0.9), screen, turn=(-20, 0, 0, (8, 5.3, 3.8)))
+    for n, x in enumerate((4.9, 10.3)):
+        t.box("ghiera_%d" % n, (x - 0.7, 5.4, 6.4), (2.2, 0.3, 2.2), plain("#4A5058"))
+        t.box("levetta_%d" % n, (x, 5.6, 7.1), (0.8, 1.3, 0.8), plain("#8C939B"))
+        t.box("pomello_%d" % n, (x - 0.3, 6.9, 6.8), (1.4, 0.6, 1.4), plain("#C9CED3"))
+    for n, x in enumerate((2.7, 12.5)):
+        t.box("antenna_%d" % n, (x, 5.2, 4.4), (0.8, 5.6, 0.8), plain("#15171A"), turn=(-8, 0, (8, -8)[n], (x + 0.4, 5.2, 4.8)))
+    t.box("spia", (7.6, 5.4, 9), (0.8, 0.3, 0.8), plain("#58C47C"))
+    return t
+
+
+@thing
 def coperta_spalle():
     """The blanket on the shoulders of who has come out: wool with a stripe, round the neck, closed before with a hand, down the back."""
     t = hat("coperta_spalle", 2424)
@@ -1313,7 +1339,7 @@ DISPLAY = {
     "ciaccula": display(((20, 0, 0), (0, 3, 1), 0.66)), "cero": display(((32, 0, 0), (0, 3, 1), 0.8)), **{"ombrello_" + c: display(((32, 0, 0), (0, 2, 1), 1.05)) for c in ("nero", "rosso", "blu")}, "stendardo": display(((13, 0, 0), (0, 2, 1), 1.75)), "tamburo": display(other=((46, 0, 0), (-5, 2.4, 2.6), 0.72), hand=((46, 0, 0), (5, 2.4, 2.6), 0.72)),
     "bacchetta": display(((0, 0, 0), (0, 3, 1), 0.6)),
     # held between both hands before the chest, as the tray of sweets is (Gesto.PORTA)
-    "scatola_trasloco": display(((24, 0, 0), (-4.8, 3.0, 2.0), 0.66)),
+    "scatola_trasloco": display(((24, 0, 0), (-4.8, 3.0, 2.0), 0.66)), "radiocomando": display(((24, 0, 0), (-4.8, 3.4, 1.6), 0.62)),
     "tanica": display(hanging(10.6, 0.62)), "estintore_mano": display(hanging(14.6, 0.62)), "termocamera": display(hanging(13.6, 0.6)), "lancia_vvf": display(((0, 0, 0), (0, 2.6, 0.5), 0.8)), "coperta_ignifuga": display(((0, 0, 0), (-4.4, 1.5, 0.5), 0.85)), "sacchetto_farmacia": display(hanging(8.6, 0.6)), "borsa_spesa": display(hanging(12.4, 0.66)), "cassetta_pane": display(((24, 0, 0), (-4.8, 3.0, 2.0), 0.66)), "secchio_calcinacci": display(hanging(12.7, 0.62)),
     "borsa_postino": display(hanging(13.0, 0.62)),
     "bouquet": display(((24, 0, 0), (-3.4, 3.2, 1.6), 0.72)), "cestino_petali": display(hanging(9.4, 0.66)),

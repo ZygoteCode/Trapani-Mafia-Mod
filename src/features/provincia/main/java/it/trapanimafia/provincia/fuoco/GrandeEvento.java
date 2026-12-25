@@ -71,7 +71,7 @@ public final class GrandeEvento implements DialogueOptions.Provider {
 	private static final double VEDE = 14;
 
 	/** One, while it lasts. */
-	static final class Evento {
+	static final class Evento implements PilotaDrone.Missione {
 		final Bosco bosco;
 		final GrandeIncendio.Campo campo;
 		final List<Casa> porte;
@@ -108,6 +108,59 @@ public final class GrandeEvento implements DialogueOptions.Provider {
 			return now - avvistato < AVVISTATO || drone.utile(now);
 		}
 
+		@Override
+		public int[] pedana() {
+			return davanti(campo, 1, -3);
+		}
+
+		/** The fronts, the houses, the post itself. */
+		@Override
+		public List<PilotaDrone.Bersaglio> bersagli(long now) {
+			List<PilotaDrone.Bersaglio> all = new ArrayList<>();
+			for (int k = 0; k < fronti.size(); k++) {
+				Incendio f = fronti.get(k).fuoco;
+				double[] h = f.finito() ? new double[] {f.ox, f.oz} : f.testa();
+				DroneBosco.Lettura seen = drone.lettura(k, now);
+				all.add(new PilotaDrone.Bersaglio(PilotaDrone.FRONTE, (byte) (k + 1), (float) h[0], CityTerrain.terrainY((int) h[0], (int) h[1]) + 3, (float) h[1], f.finito() ? PilotaDrone.SPENTO : seen == null ? PilotaDrone.ARDE : PilotaDrone.LETTO,
+						(byte) (seen == null ? 0 : seen.calore()), (short) (seen == null ? -1 : Math.min(Short.MAX_VALUE, seen.casa()))));
+			}
+			for (int k = 0; k < porte.size(); k++) {
+				Casa c = porte.get(k);
+				boolean home = stato[k] < 2;
+				all.add(new PilotaDrone.Bersaglio(PilotaDrone.CASA, (byte) (k + 1), c.x() + c.wx() + 0.5f, CityTerrain.standY(c.x() + c.wx(), c.z() + c.wz()), c.z() + c.wz() + 0.5f, !drone.casa(k) ? PilotaDrone.IGNOTA : home ? PilotaDrone.GENTE : PilotaDrone.VUOTA,
+						(byte) (home ? 1 : 0), (short) -1));
+			}
+			all.add(new PilotaDrone.Bersaglio(PilotaDrone.GAZEBO, (byte) 0, campo.x() + 0.5f, CityTerrain.standY(campo.x(), campo.z()), campo.z() + 0.5f, (byte) 0, (byte) 0, (short) -1));
+			for (double[] m : campo.mezzi()) {
+				all.add(new PilotaDrone.Bersaglio(PilotaDrone.MEZZO, (byte) 0, (float) m[0], CityTerrain.standY((int) Math.floor(m[0]), (int) Math.floor(m[1])), (float) m[1], (byte) 0, (byte) 0, (short) -1));
+			}
+			return all;
+		}
+
+		/** How hot a front is and how near to a house; whether somebody is still at home. */
+		@Override
+		public void visto(ServerPlayer p, byte che, int numero, double x, double z, long now) {
+			int k = numero - 1;
+			if (che == PilotaDrone.FRONTE && k >= 0 && k < fronti.size() && !fronti.get(k).fuoco.finito()) {
+				Incendio f = fronti.get(k).fuoco;
+				double[] h = f.testa();
+				if (Math.hypot(h[0] - x, h[1] - z) < PianoDrone.VEDE + 60) {
+					if (drone.lettura(k, now) == null) {
+						avvisi.merge(p.getUUID(), 3, Integer::sum);
+					}
+					drone.letto(k, DroneBosco.legge(f.accese(), h[0], h[1], porte), now);
+				}
+			} else if (che == PilotaDrone.CASA && k >= 0 && k < porte.size() && Math.hypot(porte.get(k).x() - x, porte.get(k).z() - z) < PianoDrone.VEDE + 20 && !drone.casa(k)) {
+				drone.vista(k);
+				avvisi.merge(p.getUUID(), 1, Integer::sum);
+			}
+		}
+
+		@Override
+		public void tornato(long now) {
+			drone.tornato(now);
+		}
+
 		int fuori() {
 			int n = 0;
 			for (int s : stato) {
@@ -135,6 +188,7 @@ public final class GrandeEvento implements DialogueOptions.Provider {
 			ora = null;
 			cerca = false;
 		});
+		PilotaDrone.register();
 		DialogueOptions.register(new GrandeEvento());
 		Usi.on((p, city, pos, state) -> {
 			if (ora != null) {
@@ -174,14 +228,14 @@ public final class GrandeEvento implements DialogueOptions.Provider {
 		return it.trapanimafia.core.CityWeather.of(e.giorno) == it.trapanimafia.core.CityWeather.Wind.MAESTRALE;
 	}
 
-	/** Every tick while the drone is up: over the front the aircraft go to; when it has looked, everybody at the post is told. */
+	/** Every tick while the drone is up by itself: over the front the aircraft go to; when it has looked, everybody at the post is told. */
 	private static void drone(ServerLevel city, Evento e) {
-		int[] pad = davanti(e.campo, 1, -3);
+		int[] pad = e.pedana();
 		double[] to = e.aria == null ? new double[] {e.bosco.x(), e.bosco.z()} : e.aria.fuoco.testa();
 		if (!e.drone.vola(city, pad, to[0], to[1], city.getGameTime(), e)) {
 			return;
 		}
-		int worst = DroneBosco.peggiore(e.drone.letture(city.getGameTime()));
+		int worst = DroneBosco.peggiore(e.drone.letture(city.getGameTime(), e.fronti.size()));
 		for (ServerPlayer p : city.players()) {
 			if (worst >= 0 && Math.hypot(p.getX() - e.campo.x(), p.getZ() - e.campo.z()) < 60) {
 				p.sendSystemMessage(Component.translatable(K + "drone.dice", worst + 1).withStyle(ChatFormatting.AQUA));
@@ -203,7 +257,7 @@ public final class GrandeEvento implements DialogueOptions.Provider {
 		}
 		String role = e.ruoli.getOrDefault(p.getUUID(), "");
 		return new PaginaDos.Stato(e.bosco.nome(), Comuni.of(e.bosco.comune()).nome(), fronts, e.attesa.size(), Idranti.verso(Rischio.vento(e.giorno)[0], Rischio.vento(e.giorno)[1]), e.fuori(), e.porte.size(), role, Pompieri.volontario(p), e.visto(p.level().getGameTime()),
-				e.drone.stato(p.level().getGameTime(), maestrale(e)), e.drone.letture(p.level().getGameTime()));
+				e.drone.stato(p.level().getGameTime(), maestrale(e)), e.drone.letture(p.level().getGameTime(), e.fronti.size()));
 	}
 
 	// ------------------------------------------------------------------ it begins
@@ -300,7 +354,7 @@ public final class GrandeEvento implements DialogueOptions.Provider {
 		pezzo("grande/gazebo", "gazebo_comando", c.x(), c.z(), c.way());
 		int[] pool = davanti(c, -4, 5);
 		pezzo("grande/vasca", "vasca_elicottero", pool[0], pool[1], c.way());
-		int[] pad = davanti(c, 1, -3);
+		int[] pad = e.pedana();
 		boolean up = e.drone.inVolo(city.getGameTime());
 		SetUps.toglie(up ? "grande/drone" : "grande/pedana");
 		pezzo(up ? "grande/pedana" : "grande/drone", up ? "pedana_drone" : "drone_vvf", pad[0], pad[1], c.way());
@@ -312,7 +366,7 @@ public final class GrandeEvento implements DialogueOptions.Provider {
 			}
 			switch (k) {
 				case 0 -> CitizenAccessories.part(p, Abito.FORESTALE, null, Accessorio.TACCUINO, null, Gesto.INDICA);
-				case 1 -> CitizenAccessories.part(p, Abito.PROTEZIONE_CIVILE, null, null, null, Gesto.TELEFONO);
+				case 1 -> CitizenAccessories.part(p, Abito.PROTEZIONE_CIVILE, null, up ? Accessorio.RADIOCOMANDO : null, null, up ? Gesto.PORTA : Gesto.TELEFONO);
 				case 2 -> CitizenAccessories.part(p, Abito.POMPIERE, Accessorio.ELMO_POMPIERE, null, null, Gesto.CHIACCHIERA);
 				default -> CitizenAccessories.part(p, Abito.FORESTALE, null, Accessorio.FLABELLO, null, null);
 			}
@@ -362,6 +416,13 @@ public final class GrandeEvento implements DialogueOptions.Provider {
 			case "drone" -> {
 				if (Pompieri.volontario(p) && e.drone.parte(p.level().getGameTime(), maestrale(e))) {
 					p.sendOverlayMessage(Component.translatable(K + "drone.parte").withStyle(ChatFormatting.GREEN));
+				}
+			}
+			case "pilota" -> {
+				if (Pompieri.volontario(p) && PilotaDrone.puo(p) && e.drone.parteGuidato(p.level().getGameTime(), maestrale(e))) {
+					Pagine.chiudi(p);
+					e.fronti.forEach(r -> Fuochi.mostra(p, r)); // however far they are: the camera will be over them
+					PilotaDrone.parte(p, e);
 				}
 			}
 			case "terra" -> {
@@ -489,6 +550,9 @@ public final class GrandeEvento implements DialogueOptions.Provider {
 			String name = one.name().toLowerCase(java.util.Locale.ROOT);
 			out.add(new DialogueOptions.Option("grande_" + name, Component.translatable(K + "opzione." + name), 7));
 		}
+		if (ora.drone.casa(k)) { // the drone has looked at this very house, and at how far the fire is from it
+			out.add(new DialogueOptions.Option("grande_drone", Component.translatable(K + "opzione.drone"), 8));
+		}
 	}
 
 	@Override
@@ -498,6 +562,16 @@ public final class GrandeEvento implements DialogueOptions.Provider {
 			return null;
 		}
 		Casa c = ora.porte.get(k);
+		if (id.equals("grande_drone")) {
+			if (!ora.drone.casa(k)) {
+				return null;
+			}
+			ora.stato[k] = 2;
+			ora.quando[k] = p.level().getGameTime();
+			ora.convinti.merge(p.getUUID(), 1, Integer::sum);
+			prossima(p, ora);
+			return DialogueOptions.Reply.of(Spoken.of(ModLang.text(ModLang.SICILIAN, K + "viene.drone"), ModLang.text(ModLang.ITALIAN, K + "viene.drone"), ModLang.text(ModLang.ENGLISH, K + "viene.drone"), "comune"));
+		}
 		Perche said = Perche.valueOf(id.substring("grande_".length()).toUpperCase(java.util.Locale.ROOT));
 		String why = c.perche().name().toLowerCase(java.util.Locale.ROOT), key;
 		if (Evacuazione.convince(c, said)) {
@@ -517,6 +591,7 @@ public final class GrandeEvento implements DialogueOptions.Provider {
 
 	private static void fine(ServerLevel city, Evento e, long day) {
 		ora = null;
+		PilotaDrone.finisce(city.getServer(), e);
 		e.drone.via();
 		for (String piece : new String[] {"gazebo", "vasca", "drone", "pedana"}) {
 			SetUps.toglie("grande/" + piece);

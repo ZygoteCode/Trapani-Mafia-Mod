@@ -322,6 +322,36 @@ public final class Campagna {
 	}
 
 	/**
+	 * A column of the country for who looks at it from above (phase 26 [VF-48]).
+	 *
+	 * @param area   what the map says of it, or null
+	 * @param uso    what it is used for; null for what is no country: the water, the squares, the gardens of the town
+	 * @param albero the tree whose trunk stands there, or null; {@code rossa} whether its earth is the red one
+	 */
+	public record Colonna(AreaKind area, Uso uso, TreeKind albero, boolean rossa) {
+	}
+
+	/** What a column is, as the generator plants it: the streets, the houses and what is under the sea are for the caller to look for first. */
+	public static Colonna colonna(CityData data, it.trapanimafia.world.CityIndex index, int x, int z, boolean steep) {
+		int a = -1;
+		for (int k : index.areas(x, z, x, z)) {
+			if (data.areas().get(k).shape().containsBlock(x, z) && (a < 0 || data.areas().get(k).kind().ordinal() > data.areas().get(a).kind().ordinal())) {
+				a = k;
+			}
+		}
+		AreaKind kind = a < 0 ? null : data.areas().get(a).kind();
+		Abitato lived = Abitato.of(data);
+		boolean plain = kind == null || kind == AreaKind.RESIDENTIAL;
+		if (plain && (data.city() || lived.town(x, z)) || !plain && !kind.grove() && kind != AreaKind.FARMLAND && kind != AreaKind.MEADOW && kind != AreaKind.GRASS && kind != AreaKind.SCRUB && kind != AreaKind.FOREST
+				&& kind != AreaKind.WETLAND && kind != AreaKind.SOLAR && kind != AreaKind.QUARRY) {
+			return new Colonna(kind, null, null, false);
+		}
+		Campagna c = KEPT.of(data, index);
+		Uso use = c.use(x, z, kind, steep, lived.hamlet(x, z));
+		return new Colonna(kind, use, c.tree(x, z, use, kind != null && (kind.grove() || kind == AreaKind.FARMLAND || kind == AreaKind.SOLAR) ? a : -1), c.red(x, z));
+	}
+
+	/**
 	 * How well what grows in a column burns in the dry season, 0 to 100 (phase 20 [PV-15]). Nought for the houses and what is near them, the streets, the water, the ploughed land, the
 	 * gardens, the parks, the cemeteries: what must never burn.
 	 *

@@ -328,7 +328,7 @@ public final class Fuochi {
 		Vista whole = vista(r, true), smoke = vista(r, false);
 		for (ServerPlayer p : city.players()) {
 			double far = Math.hypot(p.getX() - head[0], p.getZ() - head[1]);
-			if (far < CELLE) {
+			if (far < CELLE || dalDrone(p, r)) {
 				ServerPlayNetworking.send(p, whole);
 			} else if (f.passi % 3 == 0) {
 				ServerPlayNetworking.send(p, smoke);
@@ -340,9 +340,20 @@ public final class Fuochi {
 	static void subito(ServerLevel city, Rogo r) {
 		Vista whole = vista(r, true);
 		for (ServerPlayer p : city.players()) {
-			if (Math.hypot(p.getX() - whole.hx(), p.getZ() - whole.hz()) < CELLE) {
+			if (Math.hypot(p.getX() - whole.hx(), p.getZ() - whole.hz()) < CELLE || dalDrone(p, r)) {
 				ServerPlayNetworking.send(p, whole);
 			}
+		}
+	}
+
+	/** Whether somebody looks at a fire through the camera of the drone. */
+	private static boolean dalDrone(ServerPlayer p, Rogo r) {
+		return r.evento != null && PilotaDrone.guarda(p.getUUID(), r.evento);
+	}
+
+	static void mostra(ServerPlayer p, Rogo r) {
+		if (ServerPlayNetworking.canSend(p, Vista.TYPE)) {
+			ServerPlayNetworking.send(p, vista(r, true));
 		}
 	}
 

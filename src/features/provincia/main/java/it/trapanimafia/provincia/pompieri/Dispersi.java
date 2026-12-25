@@ -8,6 +8,7 @@ import it.trapanimafia.personaggi.CitizenAccessories;
 import it.trapanimafia.personaggi.PersonaggiFeature;
 import it.trapanimafia.personaggi.fauna.AnimaleEntity;
 import it.trapanimafia.personaggi.fauna.AnimaleEntity.Atto;
+import it.trapanimafia.provincia.fuoco.PilotaDrone;
 import it.trapanimafia.provincia.pompieri.Pompieri.Chiamata;
 import it.trapanimafia.provincia.pompieri.Pompieri.Stato;
 import it.trapanimafia.realestate.Pagine;
@@ -63,6 +64,8 @@ final class Dispersi {
 	/** For how many ticks the drone is up; how high. */
 	private static final int VOLO = 440;
 	private static final double QUOTA = 17;
+	/** How far from the table the middle of each side is, for who looks at it from above. */
+	private static final int ZONA = 88;
 
 	private final Ricerca.Chi chi;
 	private Ricerca via;
@@ -79,6 +82,9 @@ final class Dispersi {
 	private final Map<UUID, Long> sbaglio = new HashMap<>();
 	/** Whether the drone has told what it has seen. */
 	private boolean guardato;
+	/** The flight of who pilots it, while it lasts; the sides that have been looked at. */
+	private PilotaDrone.Missione guidato;
+	private final Set<Ricerca.Lato> guardati = java.util.EnumSet.noneOf(Ricerca.Lato.class);
 	private AnimaleEntity cane, drone;
 
 	private Dispersi(long day) {
@@ -115,11 +121,34 @@ final class Dispersi {
 		}, java.util.Arrays.stream(Ricerca.Chi.values()).flatMap(w -> w.indizi.stream()).distinct().toArray(String[]::new));
 		Usi.on((p, city, pos, state) -> {
 			Chiamata c = Pompieri.ATTIVE.stream().filter(o -> o.ricerca != null && o.far(p) < 16).findFirst().orElse(null);
-			if (c != null) {
+			if (c != null && Pompieri.volontario(p) && PilotaDrone.puo(p) && c.ricerca.pronto(c) && !vento(city)) {
+				Pagine.mostra(p, "vvf_drone:" + c.id); // who has done the course may fly it
+			} else if (c != null) {
 				c.ricerca.decolla(p, city, c);
 			}
 			return c != null;
 		}, "drone_vvf");
+		Pagine.register("vvf_drone", new Pagine.Libro() {
+			@Override
+			public Pagina pagina(ServerPlayer p, String about) {
+				Chiamata c = chiamata(about);
+				return c == null || !c.ricerca.pronto(c) ? Pagina.VUOTA : PaginaRicerca.drone();
+			}
+
+			@Override
+			public void tasto(ServerPlayer p, String about, String action) {
+				Chiamata c = chiamata(about);
+				if (c == null || !c.ricerca.pronto(c) || c.far(p) > 20 || !Pompieri.volontario(p)) {
+					return;
+				}
+				if (action.equals("solo")) {
+					c.ricerca.decolla(p, (ServerLevel) p.level(), c);
+				} else if (action.equals("pilota") && PilotaDrone.puo(p) && !vento((ServerLevel) p.level())) {
+					Pagine.chiudi(p);
+					c.ricerca.pilota(p, c);
+				}
+			}
+		});
 		UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> {
 			if (hand != InteractionHand.MAIN_HAND || !(player instanceof ServerPlayer p) || !(entity instanceof CittadinoEntity e)) {
 				return InteractionResult.PASS;
@@ -230,10 +259,67 @@ final class Dispersi {
 		return CityWeather.of(CityCalendar.day(city.getOverworldClockTime())) == CityWeather.Wind.MAESTRALE;
 	}
 
+	/** Whether the drone is on its pad, and there is still something for it to see. */
+	private boolean pronto(Chiamata c) {
+		return via != null && guidato == null && volo == Long.MIN_VALUE && c.stato == Stato.AL_LAVORO && c.lavoro.passo() == 0;
+	}
+
+	/** Somebody flies it: the four sides of the map, to be looked at from above. Over three of them there are only rabbits; over the right one the trees are too thick to tell. */
+	private void pilota(ServerPlayer p, Chiamata c) {
+		Scena.Cosa pad = pedana(c);
+		guidato = new PilotaDrone.Missione() {
+			@Override
+			public int[] pedana() {
+				return new int[] {pad.x(), pad.z()};
+			}
+
+			@Override
+			public List<PilotaDrone.Bersaglio> bersagli(long now) {
+				List<PilotaDrone.Bersaglio> all = new java.util.ArrayList<>();
+				for (Ricerca.Lato l : Ricerca.Lato.values()) {
+					int x = c.posto.x() + l.dx * ZONA, z = c.posto.z() + l.dz * ZONA;
+					boolean here = l == via.giusto();
+					all.add(new PilotaDrone.Bersaglio(PilotaDrone.ZONA, (byte) (l.ordinal() + 1), x + 0.5f, CityTerrain.standY(x, z), z + 0.5f, !guardati.contains(l) ? PilotaDrone.IGNOTA : here ? PilotaDrone.GENTE : PilotaDrone.VUOTA, (byte) (here ? 0 : 1), (short) -1));
+				}
+				for (var v : c.mezzi.presenti()) {
+					all.add(new PilotaDrone.Bersaglio(PilotaDrone.MEZZO, (byte) 0, (float) v.getX(), (float) v.getY(), (float) v.getZ(), (byte) 0, (byte) 0, (short) -1));
+				}
+				return all;
+			}
+
+			@Override
+			public void visto(ServerPlayer who, byte che, int numero, double x, double z, long now) {
+				if (che != PilotaDrone.ZONA || numero < 1 || numero > Ricerca.Lato.values().length || !guardati.add(Ricerca.Lato.values()[numero - 1])) {
+					return;
+				}
+				if (Ricerca.Lato.values()[numero - 1] == via.fatti().getLast().lato()) {
+					vede((ServerLevel) who.level(), c);
+				}
+			}
+
+			@Override
+			public void tornato(long now) {
+				guidato = null; // whoever wants may send it up again
+			}
+		};
+		c.lavoro.mani.merge(p.getUUID(), 1, Integer::sum);
+		PilotaDrone.parte(p, guidato);
+	}
+
+	/** What the drone had to see, it has seen: the side nobody could speak for. */
+	private void vede(ServerLevel city, Chiamata c) {
+		guardato = true;
+		for (ServerPlayer p : city.players()) {
+			if (c.far(p) < 20) {
+				p.sendSystemMessage(Component.translatable(K + "drone.visto", Component.translatable(K + "a." + via.fatti().getLast().lato().id())).withStyle(ChatFormatting.AQUA));
+			}
+		}
+	}
+
 	/** The drone goes up, unless the wind is too strong: it sees the side nobody can speak for. */
 	private void decolla(ServerPlayer p, ServerLevel city, Chiamata c) {
 		boolean wind = vento(city);
-		if (wind || via == null || volo != Long.MIN_VALUE || c.stato != Stato.AL_LAVORO || c.lavoro.passo() > 0) {
+		if (wind || !pronto(c)) {
 			p.sendOverlayMessage(Component.translatable(K + (wind ? "drone.vento" : "drone.no")).withStyle(ChatFormatting.YELLOW));
 			return;
 		}
@@ -638,21 +724,20 @@ final class Dispersi {
 			}
 		}
 		if (t == 290) {
-			guardato = true;
-			for (ServerPlayer p : city.players()) {
-				if (c.far(p) < 20) {
-					p.sendSystemMessage(Component.translatable(K + "drone.visto", Component.translatable(K + "a." + side.id())).withStyle(ChatFormatting.AQUA));
-				}
-			}
+			vede(city, c);
 		}
 	}
 
 	/** Whether the drone is up: then only its pad is on the ground. */
 	boolean vola(long now) {
-		return volo != Long.MIN_VALUE && now - volo <= VOLO;
+		return guidato != null || volo != Long.MIN_VALUE && now - volo <= VOLO;
 	}
 
 	void chiude(ServerLevel city, Chiamata c) {
+		if (guidato != null) {
+			PilotaDrone.finisce(city.getServer(), guidato);
+			guidato = null;
+		}
 		for (AnimaleEntity e : new AnimaleEntity[] {cane, drone}) {
 			if (e != null) {
 				e.discard();

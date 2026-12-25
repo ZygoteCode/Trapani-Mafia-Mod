@@ -50,7 +50,19 @@ Ai margini di un paese qualcuno non è tornato: d'inverno e primavera cercava as
 2. **Il cane.** Un clic sullo zaino e si parte dietro al cane, che corre se lo si segue, si siede ad aspettare oltre 13 blocchi, annusa ogni tanto. La traccia ha tre tratti, 70-120 passi in linea d'aria: `Ricerca.di` la cerca a piedi sul terreno vero, un gradino al massimo, mai su un marciapiede. Alla fine dei primi due c'è una cosa di chi si è perso.
 3. **Il ritorno.** Chi è perso saluta da lontano; un clic, una coperta, e si torna insieme fino ai mezzi.
 
+Chi ha fatto il corso può anche pilotare il drone di persona: dall'alto si guardano i quattro lati della mappa, e su tre ci sono solo conigli. Sul quarto la macchia è troppo fitta: lì va il cane.
+
 Chi non va con il cane non perde niente: la squadra va da sola, e **trova sempre tutti**. Provato in dieci paesi: posti in otto, venti tracce percorribili. Pezzi in `tools/gen_ricerca.py`, cane e drone in `tools/gen_soccorsi.py`.
+
+## Il drone si pilota (`provincia/fuoco/PianoDrone`, `PilotaDrone`, `client/fuoco/DroneScreen`, `VistaDrone`, `Rilievo`)
+Al posto di comando di un grande incendio e nelle ricerche in campagna, dal foglio accanto alla pedana, chi ha fatto il corso prende il radiocomando. Chi pilota resta fermo dov'è: si apre lo schermo del telecomando.
+
+- **Il volo** (`PianoDrone`, puro): tasti di movimento, Salto e Accovacciati per la quota, mouse o frecce per guardare, clic o T per la termocamera, R per rientrare. Il drone tiene da solo sette metri da terra, alberi e tetti, e non passa i 95. La batteria dura 170 secondi: sulla barra c'è il segno di quanta ne serve per tornare, e quando ci arriva rientra da solo, dritto sopra quello che c'è in mezzo oppure per la strada da cui è venuto, se è più corta. È un parametro di gioco, non una scheda tecnica.
+- **L'immagine** (`Rilievo`, `VistaDrone`, puri): la fa la mod punto per punto dalla mappa, con il terreno, i campi, gli alberi dove li pianta il generatore, strade e case; sopra, le fiamme, il bosco bruciato e il fumo. Il mondo lontano non viene caricato. Le tessere del terreno si preparano a parte (circa 16 millesimi di secondo l'una), un'immagine costa 13-20 millesimi, anche lei a parte.
+- **La termocamera** passa il fumo: per leggere un fronte, una casa o un lato bisogna tenerlo al centro un secondo e mezzo con la termocamera accesa.
+- **Il server** (`PilotaDrone`) crede solo a posizioni possibili, muove il drone che vedono gli altri e lo riporta a casa se chi pilota lascia il telecomando o esce dal gioco.
+
+Con gli effetti ridotti le fiamme sullo schermo stanno ferme. Il radiocomando in mano a chi sta alla pedana è fatto con il MCP di Blockbench (`tools/gen_accessori.py`). Anteprime: `tools/preview_drone.py`.
 
 ## Il soccorso in mare (`SoccorsoMare`, `InMare`, `GommoneEntity`, `client/GommoneRenderer`)
 D'estate un fenicottero gonfiabile o un materassino, negli altri mesi una canoa senza pagaia: il vento di terra ci ha portato qualcuno 60-110 blocchi al largo. Il furgone si ferma dietro la spiaggia, la squadra vara il gommone.
