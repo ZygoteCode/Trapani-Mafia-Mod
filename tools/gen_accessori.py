@@ -722,6 +722,20 @@ def velo_sposa():
 
 
 @thing
+def velo_suora():
+    """A short grey veil with its white band (phase 23 [CC-28]): of no community in particular."""
+    t = hat("velo_suora", 2449)
+    grey, white = hexc("#7C828C"), hexc("#F0EEE8")
+    cloth = lambda side, i, j, w, h: shade(grey, {"up": 1.06, "down": 0.8, "back": 0.92}.get(side, 0.97) - 0.03 * (i % 3 == 1))  # noqa: E731
+    t.box("fascia", (-4.35, 5.6, -4.45), (8.7, 1.3, 1.2), lambda side, i, j, w, h: white if side != "down" else None)
+    t.box("sopra", (-4.4, 7.9, -3.6), (8.8, 0.8, 8.2), cloth)
+    t.box("dietro", (-4.4, -2.4, 4.2), (8.8, 11, 0.6), cloth)
+    for k, x in enumerate((-4.8, 4.2)):
+        t.box("lato_%d" % k, (x, -1.4, -2.2), (0.6, 10, 6.8), cloth)
+    return t
+
+
+@thing
 def bouquet():
     """The bride's flowers: white, pale pink, some green, the ribbon that hangs."""
     t = Thing("bouquet", 2212, 64)
@@ -1521,6 +1535,55 @@ def tortiera():
     return t
 
 
+@thing
+def scopa():
+    """The broom of a shopkeeper who sweeps before opening (phase 22 [CO-47]): a stick, the sorghum tied with a red thread."""
+    t = Thing("scopa", 2446, 64)
+    straw = lambda side, i, j, w, h: None if side in ("front", "back", "left", "right") and j >= h - 1 and i % 3 == 1 else shade(hexc("#D8B45E" if i % 2 else "#BE9844"), 1.0 - 0.02 * j)  # noqa: E731
+    t.box("manico", (7.5, -7, 6.5), (1, 20, 1), grain("#B98A52", "#99703E"))
+    t.box("legatura", (6.2, 12.6, 5.9), (3.6, 1.8, 2.2), plain("#B5302A"))
+    t.box("saggina", (5.4, 14.4, 5.5), (5.2, 3, 3), straw)
+    t.box("punta", (4.4, 17.4, 5.2), (7.2, 4.6, 3.6), straw)
+    return t
+
+
+@thing
+def chitarra():
+    """The guitar of who plays at the pub (phase 22 [CO-15]): no make on it."""
+    t = Thing("chitarra", 2447, 128)
+    top, side_ = hexc("#D9A45A"), hexc("#8A4B26")
+    wood = lambda s, i, j, w, h: shade(top, 1.04 - 0.05 * (i % 3 == 1)) if s == "front" else shade(side_, 1.05 if s == "up" else 0.92)  # noqa: E731
+    t.box("fianchi", (3.2, 1, 6), (9.6, 5.6, 2.6), wood)
+    t.box("fondo", (4, 0, 6.02), (8, 1, 2.56), wood)
+    t.box("vita", (4.4, 6.6, 6.02), (7.2, 1.6, 2.56), wood)
+    t.box("spalle", (3.9, 8.2, 6), (8.2, 4, 2.6), wood)
+    t.box("cima", (4.7, 12.2, 6.02), (6.6, 0.8, 2.56), wood)
+    t.box("buca", (6.6, 6.6, 5.94), (2.8, 2.8, 0.1), lambda s, i, j, w, h: hexc("#1E1712") if s == "front" else None)
+    t.box("ponte", (5.8, 3, 5.6), (4.4, 0.7, 0.5), plain("#3A2618"))
+    t.box("manico", (7.3, 9.6, 5.4), (1.4, 14.4, 1), lambda s, i, j, w, h: hexc("#C9CED2") if s == "front" and j % 3 == 2 else hexc("#3A2618"))
+    t.box("corde", (7.55, 3.4, 5.3), (0.9, 20, 0.06), lambda s, i, j, w, h: hexc("#E9E4D2") if s == "front" else None)
+    t.box("paletta", (7, 24, 5.6), (2, 3.6, 0.8), plain("#4E3220"))
+    for k in range(3):
+        for x in (6.2, 9):
+            t.box("chiave_%d_%d" % (k, int(x)), (x, 24.5 + k * 1.1, 5.7), (0.8, 0.5, 0.5), plain("#C9CED2"))
+    return t
+
+
+@thing
+def busta_negozio():
+    """The paper bags of who has been round the shops (phase 22 [CO-11]): two, one inside the arm of the other, with a ribbon and nothing written."""
+    t = Thing("busta_negozio", 2448, 64)
+    for n, x, z, w, h, d, col, rib in (("a", 3.4, 4.6, 7.4, 8.6, 3.4, "#E9E0CC", "#B5302A"), ("b", 5.4, 8.2, 6.4, 7.2, 3.0, "#3E7C8A", "#F2E6C8")):
+        c, r = hexc(col), hexc(rib)
+        t.box("busta_" + n, (x, 0.4, z), (w, h, d), lambda side, i, j, ww, hh, c=c, r=r: None if side == "up" else r if side in ("front", "back") and j in (3, 4) else shade(c, {"front": 1.0, "back": 0.95, "down": 0.8}.get(side, 0.88)))
+        t.box("velina_" + n, (x + 0.6, h - 0.2, z + 0.5), (w - 1.2, 1.4, d - 1), plain("#F7F4EC"))
+        for k, zz in enumerate((z, z + d - 0.4)):
+            t.box("manico_%s_%da" % (n, k), (x + 1.4, h + 0.4, zz), (0.4, 3, 0.4), plain(rib))
+            t.box("manico_%s_%db" % (n, k), (x + w - 1.8, h + 0.4, zz), (0.4, 3, 0.4), plain(rib))
+            t.box("manico_%s_%dc" % (n, k), (x + 1.4, h + 3.4, zz), (w - 2.8, 0.4, 0.4), plain(rib))
+    return t
+
+
 UPRIGHT = ((0, 0, 0), (0, 3, 1), 0.55)  # stands on from the hand, as a flat thing does
 
 
@@ -1530,7 +1593,7 @@ def hanging(high, size, forward=0.0):
 
 
 ON_HEAD = display(gui={"rotation": [24, 214, 0], "translation": [0, -2.5, 0], "scale": [0.85, 0.85, 0.85]}, head={"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]})
-WORN = ("cappello_paglia", "velo_sposa", "berretto_vigile", "berretto_carabiniere", "berretto_polizia", "berretto_finanza", "berretto_marina", "berretto_banda", "cappello_capitano", "elmetto_cantiere", "elmo_pompiere", "elmo_maschera", "berretto_vvf", "coperta_spalle", "berretto_lana", "cappello_viaggio", "cappellino_rosso",
+WORN = ("cappello_paglia", "velo_sposa", "velo_suora", "berretto_vigile", "berretto_carabiniere", "berretto_polizia", "berretto_finanza", "berretto_marina", "berretto_banda", "cappello_capitano", "elmetto_cantiere", "elmo_pompiere", "elmo_maschera", "berretto_vvf", "coperta_spalle", "berretto_lana", "cappello_viaggio", "cappellino_rosso",
         "cappellino_blu", "cuffie_antirumore", "cuffie_musica", "maschera", "sciarpa_granata", "cappellino_festa", "occhiali_tarocchi", "cuffie_tarocche")
 LYING = (90, 0, 0)  # what one carries flat: its top looks up while the arm hangs
 DISPLAY = {
@@ -1553,6 +1616,7 @@ DISPLAY = {
     "bouquet": display(((24, 0, 0), (-3.4, 3.2, 1.6), 0.72)), "cestino_petali": display(hanging(9.4, 0.66)),
     "cannistru": display(hanging(11.2, 0.62)), "crisantemi": display(((24, 0, 0), (0, 3, 1), 0.7)), "ramo_alloro": display(((14, 0, 0), (0, 3, 1), 0.72)),
     "ciaramedda": display(((60, 0, 0), (-3.6, 4.4, 2.4), 0.78)),
+    "scopa": display(((-64, 0, 0), (0, 1, 2), 0.95)), "chitarra": display(((8, 0, 52), (-2.6, 5.4, 2.6), 0.62)), "busta_negozio": display(hanging(11.4, 0.6)),
     "orologio_tarocco": display(UPRIGHT), "borsa_tarocca": display(hanging(11.8, 0.62)), "profumo_tarocco": display(((20, 0, 0), (0, 3, 1), 0.6)), "tortiera": display(((24, 0, 0), (-4.8, 3.6, 1.6), 0.66)),
     # at the mouth when the arm goes up (Gesto.MANGIA)
     "cono_gelato": display(((-18, 0, 0), (0, 3, 1), 0.62)), "fetta_torta": display(((24, 0, 0), (0, 3, 2), 0.6)),

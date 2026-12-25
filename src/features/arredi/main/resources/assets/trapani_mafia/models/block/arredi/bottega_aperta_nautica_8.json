@@ -1,0 +1,210 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/vetrine/bottega_aperta_nautica.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "1": "trapani_mafia:block/arredi/bottega_merce",
+    "particle": "trapani_mafia:block/arredi/bottega_aperta_nautica"
+  },
+  "elements": [
+    {
+      "name": "merce_1",
+      "from": [
+        5.622,
+        1.4,
+        12.7
+      ],
+      "to": [
+        9.578,
+        3.0,
+        14.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.125,
+            4.125,
+            0.6195,
+            4.325
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0.125,
+            4.125,
+            0.3,
+            4.325
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0.125,
+            4.125,
+            0.3,
+            4.325
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0.125,
+            4.125,
+            0.6195,
+            4.3
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            0.125,
+            4.125,
+            0.6195,
+            4.3
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "merce_2",
+      "from": [
+        8.875,
+        0.053,
+        12.7
+      ],
+      "to": [
+        12.831,
+        1.653,
+        14.1
+      ],
+      "rotation": {
+        "angle": -45,
+        "axis": "z",
+        "origin": [
+          10.853,
+          0.853,
+          13.4
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            4.125,
+            8.6195,
+            4.325
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            8.125,
+            4.125,
+            8.3,
+            4.325
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            8.125,
+            4.125,
+            8.3,
+            4.325
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            8.125,
+            4.125,
+            8.6195,
+            4.3
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            8.125,
+            4.125,
+            8.6195,
+            4.3
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "merce_8",
+      "from": [
+        2.369,
+        0.053,
+        12.7
+      ],
+      "to": [
+        6.325,
+        1.653,
+        14.1
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          4.347,
+          0.853,
+          13.4
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            4.125,
+            8.6195,
+            4.325
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            8.125,
+            4.125,
+            8.3,
+            4.325
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            8.125,
+            4.125,
+            8.3,
+            4.325
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            8.125,
+            4.125,
+            8.6195,
+            4.3
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            8.125,
+            4.125,
+            8.6195,
+            4.3
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

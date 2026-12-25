@@ -161,6 +161,9 @@ public final class PaginaCasa {
 			} else {
 				p.tasto(t("tasto.chiama", t("artigiano." + r.che().chi.key()), Money.format(price)), "casa:chiama:" + r.che().name());
 			}
+			if (r.che().kit != null) {
+				p.tasto(t("tasto.faida", Component.translatable("item.trapani_mafia." + r.che().kit)), "casa:faida:" + r.che().name());
+			}
 			if (r.che().peggiora) {
 				p.piccolo(t("peggiora"));
 			}

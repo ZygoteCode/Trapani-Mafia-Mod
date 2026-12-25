@@ -33,8 +33,10 @@ public final class Facciate {
 	 * @param bottega whether there is a shop nobody knows of; {@code luogo} the place of the map it is, or null
 	 * @param porta   the column of the door, {@code anta} whether it is of one leaf; {@code verso} which way it looks (0 north, 1 east, 2 south, 3 west)
 	 * @param livello the level of the ground floor, {@code alto} how high the front goes over it; {@code metri} the square metres of the house, all its floors
+	 * @param vetrina whether behind the rolling shutter there is a shop window, not a garage; {@code nata} whether the town was built with that shutter going up in the morning
+	 * @param saracinesche the rolling shutters three columns wide that hide a wall: where a piece three blocks wide has its first one, {x, z}
 	 */
-	public record Fronte(String paese, int edificio, int lotto, String id, long seme, boolean intera, boolean bottega, Poi luogo, List<Colonna> colonne, int porta, boolean anta, int verso, int livello, int alto, int metri, String via) {
+	public record Fronte(String paese, int edificio, int lotto, String id, long seme, boolean intera, boolean bottega, Poi luogo, List<Colonna> colonne, int porta, boolean anta, int verso, int livello, int alto, int metri, String via, boolean vetrina, boolean nata, List<int[]> saracinesche) {
 		public Colonna ingresso() {
 			return colonne.get(porta);
 		}
@@ -46,6 +48,15 @@ public final class Facciate {
 
 		public int dz() {
 			return verso == 2 ? 1 : verso == 0 ? -1 : 0;
+		}
+
+		/** Where one stands before the shop: a step out of the middle of its shutter, or of the door where there is none. */
+		public int[] davanti() {
+			if (saracinesche.isEmpty()) {
+				return new int[] {ingresso().x() + dx(), ingresso().z() + dz()};
+			}
+			int[] at = saracinesche.getFirst();
+			return new int[] {at[0] + dx() + (verso == 0 ? 1 : verso == 2 ? -1 : 0), at[1] + dz() + (verso == 1 ? 1 : verso == 3 ? -1 : 0)};
 		}
 
 		/** The columns beside the door where something can stand against the wall, from so many steps away, the nearest first. */
@@ -149,7 +160,7 @@ public final class Facciate {
 				continue;
 			}
 			List<Colonna> columns = new ArrayList<>();
-			boolean shutter = false;
+			boolean shutter = false, window = false, born = false;
 			// the number of the house and the names of the streets hang there too
 			java.util.Set<Long> hung = new java.util.HashSet<>();
 			house.hung(li).forEach(h -> hung.add(net.minecraft.core.BlockPos.asLong(h.x(), h.y(), h.z())));
@@ -157,6 +168,8 @@ public final class Facciate {
 				int x = f.x(c) + f.side.dx, z = f.z(c) + f.side.dz, y = CityTerrain.streetY(x, z) + 1 - level;
 				columns.add(new Colonna(f.x(c), f.z(c), x, z, piano(s, c, y) && piano(s, c, y + 1), (c == f.door || f.cuneo(c) == null) && vuoto(s, c, y) && vuoto(s, c, y + 1) && !hung.contains(net.minecraft.core.BlockPos.asLong(x, y, z)) && !hung.contains(net.minecraft.core.BlockPos.asLong(x, y + 1, z))));
 				shutter |= y >= 1 && y < s.out[c].length && s.out[c][y] != null && s.out[c][y].contains("serranda");
+				window |= y >= 1 && y <= s.top && s.wall[c][y] != null && s.wall[c][y].contains("vetrina_strada_");
+				born |= y >= 1 && y < s.out[c].length && s.out[c][y] != null && s.out[c][y].contains("serranda[open=true");
 			}
 			String door = s.wall[f.door][1];
 			int way = switch (f.side) {
@@ -170,9 +183,28 @@ public final class Facciate {
 			String via = street < 0 ? "" : data.data().string(street), at = number < 0 ? "" : data.data().string(number);
 			return new Fronte(town, b, li, bd.osmRef() + "/" + li, LotLife.seme(bd, li), LotLife.intera(bd, li), shutter && place == null, place, List.copyOf(columns), f.door,
 					door != null && door.contains("porta_") && door.contains("half=lower"), way, level, s.top, (int) Math.round(bd.shape().areaSquareMetres() / bd.lots().size() * levels),
-					((via == null ? "" : via) + (at == null || at.isEmpty() ? "" : " " + at)).trim());
+					((via == null ? "" : via) + (at == null || at.isEmpty() ? "" : " " + at)).trim(), window && shutter, born, saracinesche(s, f, way));
 		}
 		return null;
+	}
+
+	/** The shutters that are down on a wall, three columns one beside the other in a straight line. */
+	private static List<int[]> saracinesche(Facades.Sheet s, Front f, int way) {
+		List<int[]> out = new ArrayList<>();
+		int run = 0;
+		for (int c = 0; c < f.length(); c++) {
+			String there = s.out[c].length > 1 ? s.out[c][1] : null;
+			boolean down = there != null && there.contains("serranda[") && there.contains("open=false") && (s.wall[c][1] == null || !s.wall[c][1].contains("vetrina_strada_"))
+					&& (run == 0 || Math.abs(f.x(c) - f.x(c - 1)) + Math.abs(f.z(c) - f.z(c - 1)) == 1 && (f.x(c) == f.x(c - 1)) == (way % 2 == 1));
+			run = down ? run + 1 : 0;
+			if (run == 3) {
+				int a = c - 2, dx = f.side.dx, dz = f.side.dz;
+				boolean first = way == 0 ? f.x(a) < f.x(c) : way == 1 ? f.z(a) < f.z(c) : way == 2 ? f.x(a) > f.x(c) : f.z(a) > f.z(c);
+				out.add(new int[] {f.x(first ? a : c) + dx, f.z(first ? a : c) + dz});
+				run = 0;
+			}
+		}
+		return List.copyOf(out);
 	}
 
 	/** Whether the wall is only a wall there: no window, no door, no shop. */

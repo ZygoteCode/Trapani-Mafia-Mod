@@ -1,0 +1,72 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/sera/lampadine_palo.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/sera",
+    "particle": "trapani_mafia:block/arredi/sera"
+  },
+  "elements": [
+    {
+      "name": "piede",
+      "from": [
+        4.6,
+        0.0,
+        4.6
+      ],
+      "to": [
+        11.4,
+        1.4,
+        11.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.125,
+            4.125,
+            2.975,
+            4.3
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            2.125,
+            4.125,
+            2.975,
+            4.3
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            2.125,
+            4.125,
+            2.975,
+            4.3
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            2.125,
+            4.125,
+            2.975,
+            4.3
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            2.125,
+            4.125,
+            2.975,
+            4.975
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

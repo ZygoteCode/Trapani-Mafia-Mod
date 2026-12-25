@@ -1,0 +1,81 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/sera/lampadine_palo.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/sera",
+    "particle": "trapani_mafia:block/arredi/sera"
+  },
+  "elements": [
+    {
+      "name": "gancio",
+      "from": [
+        6.8,
+        12.0,
+        7.6
+      ],
+      "to": [
+        9.2,
+        12.8,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.125,
+            0.125,
+            2.425,
+            0.225
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            2.125,
+            0.125,
+            2.225,
+            0.225
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            2.125,
+            0.125,
+            2.425,
+            0.225
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            2.125,
+            0.125,
+            2.225,
+            0.225
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            2.125,
+            0.125,
+            2.425,
+            0.225
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            2.125,
+            0.125,
+            2.425,
+            0.225
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

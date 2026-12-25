@@ -46,14 +46,26 @@ public final class Botteghe {
 	}
 
 	/** Other papers of a shop, kept by later features: what the button says, the kind of the page; the page is about the shop. */
-	private record Altro(String testo, String pagina) {
+	private record Altro(String testo, String pagina, java.util.function.BiPredicate<MinecraftServer, String> quando) {
 	}
 
 	private static final java.util.List<Altro> ALTRI = new java.util.ArrayList<>();
 
 	/** Adds a button to the register of every shop. */
 	public static void altro(String textKey, String page) {
-		ALTRI.add(new Altro(textKey, page));
+		altro(textKey, page, (server, key) -> true);
+	}
+
+	/** The same, only for the shops it is about. */
+	public static void altro(String textKey, String page, java.util.function.BiPredicate<MinecraftServer, String> when) {
+		ALTRI.add(new Altro(textKey, page, when));
+	}
+
+	/** A shop that opens today: everything in the middle, and customers who have yet to come. */
+	static void nuova(MinecraftServer server, String key, double faith) {
+		Gestione g = Gestione.NUOVA;
+		salva(server, key, new Gestione(g.orario(), g.prezzi(), g.assortimento(), g.domenica(), g.inRegola(), faith, g.registro(), g.ultimo()));
+		dichiara(server);
 	}
 
 	private Botteghe() {
@@ -73,7 +85,7 @@ public final class Botteghe {
 				}
 				Pagina own = PaginaBottega.di(di(p.level().getServer(), about), o.label(), RealEstateService.conDipendente(p.level().getServer(), about));
 				java.util.List<Pagina.Voce> all = new java.util.ArrayList<>(own.voci());
-				ALTRI.forEach(a -> all.add(new Pagina.Voce(Pagina.Tipo.TASTO, Component.translatable(a.testo), Component.empty(), "bottega:altro:" + a.pagina)));
+				ALTRI.stream().filter(a -> a.quando.test(p.level().getServer(), about)).forEach(a -> all.add(new Pagina.Voce(Pagina.Tipo.TASTO, Component.translatable(a.testo), Component.empty(), "bottega:altro:" + a.pagina)));
 				return new Pagina(own.id(), java.util.List.copyOf(all));
 			}
 
@@ -91,6 +103,11 @@ public final class Botteghe {
 	private static Ownership mia(ServerPlayer p, String key) {
 		Ownership o = RealEstateService.proprieta(p.level().getServer(), key);
 		return o != null && o.ownedBy(p.getUUID()) && o.kind().equals(RealEstateService.BUSINESS) ? o : null;
+	}
+
+	/** How a shop of a player is run. */
+	public static Gestione gestione(MinecraftServer server, String key) {
+		return di(server, key);
 	}
 
 	static Gestione di(MinecraftServer server, String key) {
@@ -165,7 +182,8 @@ public final class Botteghe {
 	public static long giornata(ServerPlayer owner, String key, Ownership o, long base, long day) {
 		MinecraftServer server = owner.level().getServer();
 		Poi shop = Luoghi.di(Long.parseLong(key.substring(5)), o.x(), o.z());
-		Gestione.Giornata g = di(server, key).lavora(key, shop == null ? PoiKind.SHOP_OTHER : shop.kind(), base, day, RealEstateService.conDipendente(server, key));
+		Contratto lease = Locali.di(server, key);
+		Gestione.Giornata g = di(server, key).lavora(key, lease != null ? lease.mestiere() : shop == null ? PoiKind.SHOP_OTHER : shop.kind(), base, day, RealEstateService.conDipendente(server, key));
 		salva(server, key, g.dopo());
 		if (g.multa() != null) {
 			owner.sendSystemMessage(Component.translatable(PaginaBottega.K + "multa." + g.multa(), o.label(), Money.format(g.multa().equals("prezzi") ? Gestione.MULTA_PREZZI : Gestione.MULTA_IGIENE)).withStyle(ChatFormatting.RED));

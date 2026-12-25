@@ -22,7 +22,7 @@ from gen_interni import ALL, R
 from gen_interni_textures import Sheet
 
 draft.OUT = os.path.join(PACK, "models", "block", "paese")
-CARTELLI = ("vendesi", "vendo", "affittasi", "riapre")
+CARTELLI = ("vendesi", "vendo", "affittasi", "riapre", "liquidazione", "prossima", "inaugura")
 EURO = ("libera", "assegnata")
 ERBE = ("parietaria", "gramigna", "cappero")
 draft.SIZES.update({**{"cartello_casa_" + k: 64 for k in CARTELLI}, **{"cartello_euro_" + k: 64 for k in EURO}, **{"erbacce_" + k: 32 for k in ERBE},
@@ -119,6 +119,32 @@ def textures():
         middle(d, (0, 50, 207, 90), "si riapre", HAND, 30, "#23405A")
         middle(d, (0, 88, 207, 130), "a Pasqua!", HAND, 32, "#C23A2C")
     board("cartello_casa_riapre", season, 6204, 0.03, "#D8D5CA")
+
+    def clearance(d):  # a shop that shuts for good (phase 22 [CO-49]): red on yellow, as they all are
+        d.rectangle((0, 0, 207, 143), fill="#F6D32B")
+        d.rectangle((0, 0, 207, 40), fill="#C8231E")
+        middle(d, (0, 2, 207, 40), "SI CHIUDE", BOLD, 30, "#FBF4D8")
+        middle(d, (0, 44, 207, 84), "liquidazione", NARROW, 34, "#C8231E")
+        middle(d, (0, 80, 207, 134), "TOTALE", BOLD, 46, "#1E1E20")
+    board("cartello_casa_liquidazione", clearance, 6205, 0.03, "#D9B923")
+
+    def soon(d):  # the paper on the shutter of who is about to open
+        d.rectangle((0, 0, 207, 143), fill="#E9E4D6")
+        for x in range(0, 208, 26):
+            d.line((x, 0, x - 40, 143), fill="#E0DACA", width=6)
+        middle(d, (0, 8, 207, 62), "prossima", HAND, 40, "#2F6B4A")
+        middle(d, (0, 54, 207, 112), "apertura", HAND, 44, "#2F6B4A")
+        d.line((40, 122, 168, 116), fill="#C8231E", width=5)
+    board("cartello_casa_prossima", soon, 6206, 0.03, "#CFC9BA")
+
+    def opened(d):  # the first days: a wreath of flags round the word
+        d.rectangle((0, 0, 207, 143), fill="#FBF8EE")
+        for k in range(9):
+            c = ("#C8231E", "#2F7FB0", "#F2C230", "#3F8552")[k % 4]
+            d.polygon([(4 + k * 23, 0), (24 + k * 23, 0), (14 + k * 23, 26)], fill=c)
+        middle(d, (0, 30, 207, 82), "NUOVA", BOLD, 46, "#C8231E")
+        middle(d, (0, 78, 207, 134), "APERTURA", BOLD, 34, "#23405A")
+    board("cartello_casa_inaugura", opened, 6207, 0.02, "#D9D5C8")
 
     def euro(kind):
         def draw(d):  # the board of the comune: the blue band, the little house, the price

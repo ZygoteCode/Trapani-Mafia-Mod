@@ -1,0 +1,468 @@
+{
+ "_": "The shops of the quarter (phase 22 [CO-22...CO-42]): fifteen, all invented, each in a shop of the map nobody knows the name of, the nearest to x, z. riposo: the weekday it is shut, 0 Monday. vende: what one takes away at once. servizi: what is done to order: cents, working days, what one has to bring, how many times one has to come to try. A name searched on the web on 25 December 2026 gave no business of Trapani.",
+ "botteghe": [
+  {
+   "id": "atelier",
+   "nome": "Atelier Due Sì",
+   "chi": "Mariella",
+   "x": -190,
+   "z": 60,
+   "pezzo": "manichino",
+   "altro": "",
+   "riposo": 0,
+   "vende": [],
+   "servizi": [
+    {
+     "id": "completo",
+     "cent": 24000,
+     "giorni": 6,
+     "porta": "",
+     "prove": 2
+    },
+    {
+     "id": "vestito",
+     "cent": 22000,
+     "giorni": 6,
+     "porta": "",
+     "prove": 2
+    }
+   ]
+  },
+  {
+   "id": "sarta",
+   "nome": "Punto e Daccapo",
+   "chi": "Pinuccia",
+   "x": -330,
+   "z": 150,
+   "pezzo": "macchina_cucire",
+   "altro": "manichino",
+   "riposo": 6,
+   "vende": [
+    {
+     "cosa": "trapani_mafia:ago_filo",
+     "cent": 350
+    }
+   ],
+   "servizi": [
+    {
+     "id": "stringere",
+     "cent": 1200,
+     "giorni": 2,
+     "porta": "capo",
+     "prove": 0
+    }
+   ]
+  },
+  {
+   "id": "merceria",
+   "nome": "Bottone Spaiato",
+   "chi": "Ninetta",
+   "x": -60,
+   "z": 160,
+   "pezzo": "stand_abiti",
+   "altro": "",
+   "riposo": 6,
+   "vende": [
+    {
+     "cosa": "trapani_mafia:ago_filo",
+     "cent": 300
+    },
+    {
+     "cosa": "minecraft:string",
+     "cent": 50
+    },
+    {
+     "cosa": "minecraft:white_wool",
+     "cent": 300
+    },
+    {
+     "cosa": "minecraft:red_wool",
+     "cent": 320
+    },
+    {
+     "cosa": "minecraft:blue_wool",
+     "cent": 320
+    },
+    {
+     "cosa": "trapani_mafia:tenda_perline",
+     "cent": 2800
+    }
+   ],
+   "servizi": []
+  },
+  {
+   "id": "calzolaio",
+   "nome": "Tacco Pensieroso",
+   "chi": "Vincenzo",
+   "x": -480,
+   "z": 60,
+   "pezzo": "banco_scarpe",
+   "altro": "scaffale_scarpe",
+   "riposo": 0,
+   "vende": [],
+   "servizi": [
+    {
+     "id": "risuolatura",
+     "cent": 1100,
+     "giorni": 1,
+     "porta": "scarpe",
+     "prove": 0
+    },
+    {
+     "id": "lucido",
+     "cent": 300,
+     "giorni": 0,
+     "porta": 0,
+     "prove": 0
+    }
+   ]
+  },
+  {
+   "id": "ottica",
+   "nome": "Vedo Doppio",
+   "chi": "Rosalba",
+   "x": 520,
+   "z": -170,
+   "pezzo": "tabella_ottica",
+   "altro": "",
+   "riposo": 6,
+   "vende": [
+    {
+     "cosa": "trapani_mafia:occhiali_sole",
+     "cent": 2900
+    }
+   ],
+   "servizi": [
+    {
+     "id": "visita",
+     "cent": 0,
+     "giorni": 0,
+     "porta": 0,
+     "prove": 0
+    },
+    {
+     "id": "montatura",
+     "cent": 6500,
+     "giorni": 5,
+     "porta": 0,
+     "prove": 0
+    }
+   ]
+  },
+  {
+   "id": "orologiaio",
+   "nome": "Cinque Minuti Avanti",
+   "chi": "Baldassare",
+   "x": -260,
+   "z": 40,
+   "pezzo": "banco_orologi",
+   "altro": "",
+   "riposo": 0,
+   "vende": [
+    {
+     "cosa": "trapani_mafia:orologio_polso",
+     "cent": 8900
+    },
+    {
+     "cosa": "minecraft:clock",
+     "cent": 4500
+    },
+    {
+     "cosa": "trapani_mafia:orologio_parete",
+     "cent": 3200
+    }
+   ],
+   "servizi": [
+    {
+     "id": "pila",
+     "cent": 400,
+     "giorni": 0,
+     "porta": "orologio",
+     "prove": 0
+    },
+    {
+     "id": "regolazione",
+     "cent": 1200,
+     "giorni": 2,
+     "porta": "orologio",
+     "prove": 0
+    }
+   ]
+  },
+  {
+   "id": "erboristeria",
+   "nome": "Erba Pazienza",
+   "chi": "Crocetta",
+   "x": 60,
+   "z": 130,
+   "pezzo": "barattoli_erbe",
+   "altro": "",
+   "riposo": 3,
+   "vende": [
+    {
+     "cosa": "trapani_mafia:tisana",
+     "cent": 250
+    },
+    {
+     "cosa": "minecraft:honey_bottle",
+     "cent": 700
+    },
+    {
+     "cosa": "trapani_mafia:sapone_sale",
+     "cent": 480
+    },
+    {
+     "cosa": "trapani_mafia:basilico",
+     "cent": 120
+    }
+   ],
+   "servizi": []
+  },
+  {
+   "id": "cartoleria",
+   "nome": "Righe Storte",
+   "chi": "Enzina",
+   "x": 760,
+   "z": -130,
+   "pezzo": "tavolo_libri",
+   "altro": "",
+   "riposo": 6,
+   "vende": [
+    {
+     "cosa": "minecraft:writable_book",
+     "cent": 550
+    },
+    {
+     "cosa": "minecraft:paper",
+     "cent": 20
+    },
+    {
+     "cosa": "minecraft:bundle",
+     "cent": 2900
+    },
+    {
+     "cosa": "trapani_mafia:gioco_oca",
+     "cent": 1600
+    }
+   ],
+   "servizi": [
+    {
+     "id": "copertine",
+     "cent": 300,
+     "giorni": 0,
+     "porta": 0,
+     "prove": 0
+    }
+   ]
+  },
+  {
+   "id": "giocattoli",
+   "nome": "Il Cavallo Zoppo",
+   "chi": "Mommo",
+   "x": 900,
+   "z": -200,
+   "pezzo": "cavallo_dondolo",
+   "altro": "",
+   "riposo": 0,
+   "vende": [
+    {
+     "cosa": "trapani_mafia:bambola_pezza",
+     "cent": 1900
+    },
+    {
+     "cosa": "trapani_mafia:trenino_legno",
+     "cent": 2400
+    },
+    {
+     "cosa": "trapani_mafia:gioco_oca",
+     "cent": 1500
+    },
+    {
+     "cosa": "trapani_mafia:strummula",
+     "cent": 600
+    },
+    {
+     "cosa": "trapani_mafia:pallone",
+     "cent": 1500
+    },
+    {
+     "cosa": "trapani_mafia:cavallo_dondolo",
+     "cent": 9800
+    }
+   ],
+   "servizi": []
+  },
+  {
+   "id": "nautica",
+   "nome": "Cima Persa",
+   "chi": "Giacomo",
+   "x": 40,
+   "z": 380,
+   "pezzo": "cima_avvolta",
+   "altro": "nassa",
+   "riposo": 6,
+   "vende": [
+    {
+     "cosa": "minecraft:fishing_rod",
+     "cent": 2700
+    },
+    {
+     "cosa": "minecraft:lead",
+     "cent": 600
+    },
+    {
+     "cosa": "minecraft:spyglass",
+     "cent": 5200
+    },
+    {
+     "cosa": "minecraft:lantern",
+     "cent": 1700
+    },
+    {
+     "cosa": "trapani_mafia:nassa",
+     "cent": 2100
+    },
+    {
+     "cosa": "trapani_mafia:cima_avvolta",
+     "cent": 900
+    }
+   ],
+   "servizi": []
+  },
+  {
+   "id": "telefoni",
+   "nome": "Tilin Tilin",
+   "chi": "Kevin",
+   "x": 1250,
+   "z": -200,
+   "pezzo": "vetrinetta_gioielli",
+   "altro": "",
+   "riposo": 6,
+   "vende": [
+    {
+     "cosa": "trapani_mafia:fotocamera",
+     "cent": 11500
+    }
+   ],
+   "servizi": [
+    {
+     "id": "vetro",
+     "cent": 3000,
+     "giorni": 1,
+     "porta": 0,
+     "prove": 0
+    }
+   ]
+  },
+  {
+   "id": "fotografo",
+   "nome": "Occhi Chiusi",
+   "chi": "Matteo",
+   "x": 400,
+   "z": 60,
+   "pezzo": "fondale_foto",
+   "altro": "",
+   "riposo": 0,
+   "vende": [],
+   "servizi": [
+    {
+     "id": "fototessera",
+     "cent": 500,
+     "giorni": 0,
+     "porta": 0,
+     "prove": 0
+    },
+    {
+     "id": "ritratto",
+     "cent": 2500,
+     "giorni": 2,
+     "porta": 0,
+     "prove": 0
+    }
+   ]
+  },
+  {
+   "id": "usato",
+   "nome": "Roba che Racconta",
+   "chi": "Zu Petru",
+   "x": -560,
+   "z": 170,
+   "pezzo": "cassa_legno",
+   "altro": "",
+   "riposo": 3,
+   "vende": [],
+   "servizi": [
+    {
+     "id": "rivendi",
+     "cent": 0,
+     "giorni": 0,
+     "porta": 0,
+     "prove": 0
+    }
+   ]
+  },
+  {
+   "id": "lavanderia",
+   "nome": "Calzino Solo",
+   "chi": "Agata",
+   "x": 1050,
+   "z": 60,
+   "pezzo": "lavatrice",
+   "altro": "stand_abiti",
+   "riposo": 6,
+   "vende": [],
+   "servizi": [
+    {
+     "id": "lavaggio",
+     "cent": 700,
+     "giorni": 1,
+     "porta": "capo",
+     "prove": 0
+    },
+    {
+     "id": "gettoni",
+     "cent": 300,
+     "giorni": 0,
+     "porta": "capo",
+     "prove": 0
+    }
+   ]
+  },
+  {
+   "id": "corniciaio",
+   "nome": "Molle e Cornici",
+   "chi": "Liborio",
+   "x": 240,
+   "z": -40,
+   "pezzo": "quadro_barca",
+   "altro": "",
+   "riposo": 0,
+   "vende": [
+    {
+     "cosa": "trapani_mafia:quadro_saline",
+     "cent": 3200
+    },
+    {
+     "cosa": "trapani_mafia:quadro_erice",
+     "cent": 3200
+    }
+   ],
+   "servizi": [
+    {
+     "id": "cornice",
+     "cent": 1800,
+     "giorni": 3,
+     "porta": "cartolina",
+     "prove": 0
+    },
+    {
+     "id": "poltrona",
+     "cent": 5500,
+     "giorni": 5,
+     "porta": "poltrona",
+     "prove": 0
+    }
+   ]
+  }
+ ]
+}

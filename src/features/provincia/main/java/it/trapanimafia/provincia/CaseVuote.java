@@ -160,7 +160,7 @@ public final class CaseVuote implements LotLife.Vuoti {
 		List<SetUps.SetUp> out = new ArrayList<>();
 		for (Fronte f : fronts) {
 			CaseAntiche.Vecchia one = CaseAntiche.of(f.paese(), f.seme());
-			if (one != null && Rinascita.fase(s, f.paese(), one.quale()) != null) {
+			if (it.trapanimafia.realestate.bottega.Serrande.affittato(f.id()) || one != null && Rinascita.fase(s, f.paese(), one.quale()) != null) {
 				continue; // the works have their own things there (Cantiere)
 			}
 			Demografia.Vita v = Demografia.di(s, f.paese());

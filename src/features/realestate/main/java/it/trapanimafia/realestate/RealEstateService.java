@@ -568,6 +568,11 @@ public final class RealEstateService {
 		};
 	}
 
+	/** A shop a player opens in rooms they rent: what it takes in a day is that of its trade, more or less by the street (phase 22 [CO-50]). */
+	public static void apreLocale(MinecraftServer server, it.trapanimafia.realestate.bottega.Contratto c, double street) {
+		save(server, registry(server).with(c.chiave(), new Ownership(c.chi(), BUSINESS, c.dal(), 0, 0, Math.round(businessDaily(c.mestiere()) * street), c.nome(), c.x(), c.z(), 0)));
+	}
+
 	static boolean buyBusiness(ServerPlayer p, Poi shop, String name) {
 		MinecraftServer server = p.level().getServer();
 		String key = shopKey(shop);
@@ -672,10 +677,14 @@ public final class RealEstateService {
 					}
 				}
 				case BUSINESS -> {
+					if (!it.trapanimafia.realestate.bottega.Locali.mattina(owner, e.getKey(), day)) {
+						reg = reg.with(e.getKey(), null); // rented rooms, given back
+						continue;
+					}
 					long till = tillOf(shops, e.getKey());
 					long fromPlayers = Math.max(0, till - o.lastTill()) * 3 / 10;
 					// with the traffic plan of the town in force the shops of a quarter take more or less (phase 19 [UL-46])
-					long income = it.trapanimafia.realestate.bottega.Botteghe.giornata(owner, e.getKey(), o, Math.round(o.dailyCents() * plan.applyAsDouble(o.x(), o.z())), day - 1) + fromPlayers;
+					long income = it.trapanimafia.realestate.bottega.Botteghe.giornata(owner, e.getKey(), o, Math.round(o.dailyCents() * plan.applyAsDouble(o.x(), o.z()) * it.trapanimafia.realestate.bottega.Periferia.fattore(o.x(), o.z(), day - 1)), day - 1) + fromPlayers;
 					// a member of an organisation under the anti-mafia interdiction: no more public work, four tenths less until they change partners
 					it.trapanimafia.factions.Profile profile = it.trapanimafia.factions.FactionsFeature.profile(owner);
 					String faction = profile.faction();

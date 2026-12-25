@@ -171,6 +171,7 @@ public final class PhoneFeature implements ModInitializer {
 						Component.translatable("trapani_mafia.phone.welcome", d.number()));
 			}
 		});
+		Schermo.register();
 		Scambio.register();
 		Agenda.register();
 		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("telefono").executes(c -> {

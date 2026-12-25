@@ -7,6 +7,7 @@ drawing conventions (facing north: the customer stands at z < 0, the wall or who
     python tools/gen_botteghe.py                        writes the drafts (art/blockbench/bozze/.../block/botteghe)
     python tools/blockbench_mcp.py porta botteghe       takes them through the MCP: projects, checks, exports
 """
+import math
 import os
 import shutil
 
@@ -158,6 +159,65 @@ def food():
     p.write()
 
 
+CUTS = "tagli_carne"
+draft.SIZES.update({CUTS: 64})
+CUT = {n: (k % 4 * 16, k // 4 * 16) for k, n in enumerate(("manzo", "maiale", "salsiccia", "grasso", "osso", "spago", "carta", "verde", "giallo", "pollo", "legno", "inchiostro"))}
+
+
+def cut(name):
+    x, y = CUT[name]
+    return R(CUTS, x + 1, y + 1, x + 15, y + 15, True)
+
+
+def butcher():
+    """The colours of the cuts (phase 22 [NC3-220]): one knows them by their shape, and the grain of the meat helps."""
+    from gen_arredi_textures import hexc
+    from gen_interni_textures import Sheet
+    from gen_rifatti import shade, smooth
+    s = Sheet(64, 64, 8101)
+    for n, c in {"manzo": "#9E2F2C", "maiale": "#D98A80", "salsiccia": "#B5564A", "grasso": "#F0DED0", "osso": "#EFE8D6", "spago": "#D8C49A", "carta": "#F6F2E6", "verde": "#5C8C3C", "giallo": "#E0AE3A", "pollo": "#E8C39A", "legno": "#B98A52",
+                 "inchiostro": "#2B2622"}.items():
+        x, y = CUT[n]
+        smooth(s, x, y, x + 16, y + 16, c, 1.1, 0.86, spread=0.05 if n in ("manzo", "maiale", "salsiccia") else 0.015)
+        if n in ("manzo", "maiale"):  # the marbling
+            for k in range(16):
+                a, b = s.rng.randrange(14), s.rng.randrange(15)
+                s.px(x + a, y + b, shade(hexc("#E7C3B4"), 0.95)), s.px(x + a + 1, y + b + (k % 2), shade(hexc("#E7C3B4"), 0.88))
+    s.save(CUTS)
+
+
+def cuts(p):
+    """Three trays on paper: the roast tied with string, the steaks with their edge of fat, the chops with the bone; the sausage in its coil, the skewers, the chicken; a card in each with the price nobody reads."""
+    for k, x in enumerate((0.6, 5.7, 10.8)):
+        p.box("vassoio_%d" % k, (x, 9, 2.6), (x + 4.6, 9.3, 13.4), cut("carta"), "north up east west")
+    p.box("arrosto", (1, 9.3, 8.6), (4.8, 11.6, 12.8), cut("manzo"), SIDES + " up"), p.box("arrosto_sopra", (1.5, 11.6, 9.1), (4.3, 12.3, 12.3), cut("manzo"), SIDES + " up")
+    for k in range(3):
+        p.box("spago_%d" % k, (0.94, 9.3, 9.2 + k * 1.3), (4.86, 12.36, 9.5 + k * 1.3), cut("spago"), "north south east west up")
+    for k in range(3):  # steaks, one leaning on the other
+        y = 9.3 + k * 0.62
+        p.box("bistecca_%d" % k, (1, y, 3.2 + k * 0.7), (4.5, y + 0.6, 6.6 + k * 0.5), cut("manzo"), SIDES + " up"), p.box("grasso_%d" % k, (4.5, y, 3.4 + k * 0.7), (4.9, y + 0.6, 6.4 + k * 0.5), cut("grasso"), SIDES + " up")
+    for k in range(4):  # chops: the round of the meat, the rib
+        z = 3 + k * 1.15
+        p.box("braciola_%d" % k, (6, 9.3, z), (8.2, 11.2, z + 0.8), cut("maiale"), SIDES + " up", turn=("x", -24, (7, 9.3, z))), p.box("osso_%d" % k, (8.2, 10.2, z + 0.15), (10, 10.7, z + 0.65), cut("osso"), SIDES + " up", turn=("x", -24, (7, 9.3, z)))
+    for r, n in ((2.05, 8), (1.1, 6)):  # the sausage, a ring inside the other
+        for k in range(n):
+            t = math.pi * 2 * k / n
+            cx, cz = 8 + r * math.cos(t), 10.6 + r * math.sin(t)
+            p.box("salsiccia_%d_%d" % (n, k), (cx - 0.5, 9.3, cz - r * 0.42), (cx + 0.5, 10.3, cz + r * 0.42), cut("salsiccia"), SIDES + " up", turn=("y", -math.degrees(t), (cx, 9.3, cz)))
+    for k in range(4):  # skewers
+        x = 11.3 + k * 1.05
+        p.box("stecco_%d" % k, (x + 0.25, 9.65, 2.9), (x + 0.45, 9.85, 7.4), cut("legno"), SIDES + " up")
+        for j, c in enumerate(("manzo", "giallo", "maiale", "verde")):
+            p.box("spiedino_%d%d" % (k, j), (x, 9.3, 3.5 + j * 0.9), (x + 0.7, 10.1, 4.2 + j * 0.9), cut(c), SIDES + " up")
+    p.box("pollo", (11.6, 9.3, 8.8), (14.8, 11.4, 12.6), cut("pollo"), SIDES + " up"), p.box("petto", (12.1, 11.4, 9.2), (14.3, 12.2, 12.2), cut("pollo"), SIDES + " up")
+    for k, x in enumerate((11, 14.8)):
+        p.box("coscia_%d" % k, (x, 9.4, 8.2), (x + 0.9, 10.8, 10.4), cut("pollo"), SIDES + " up", turn=("y", (14, -14)[k], (x + 0.4, 9.4, 9.4)))
+    for k, x in enumerate((2, 7.1, 12.2)):
+        p.box("prezzo_%d" % k, (x, 9.3, 2.62), (x + 2, 10.7, 2.75), cut("carta"), "south east west up", {"south": cut("carta")}), p.box("scritta_%d" % k, (x, 9.3, 2.6), (x + 2, 10.7, 2.61), cut("carta"), "north")
+        for j in range(2):
+            p.box("riga_%d%d" % (k, j), (x + 0.3, 9.7 + j * 0.45, 2.56), (x + 1.6 - j * 0.5, 9.9 + j * 0.45, 2.59), cut("inchiostro"), "north")
+
+
 def bakery_and_meat():
     p = Piece("cesta_pane", A)
     p.box("cesta", (3.4, 0, 4.4), (12.6, 4.4, 11.6), WICKER, SIDES + " up", {"up": LOAVES})
@@ -167,9 +227,10 @@ def bakery_and_meat():
     p.box("quadrante", (5.6, 2, 8.4), (10.4, 6.6, 10.4), R(B, 49, 17, 55, 23), ALL)
     p.box("piatto", (4.4, 6.6, 5), (11.6, 7.2, 11), CHROME, ALL)
     p.write()
-    p = Piece("banco_macelleria", A, B, ao=False)
+    butcher()
+    p = Piece("banco_macelleria", A, B, CUTS, ao=False)
     p.box("banco", (0, 0, 1.6), (16, 9, 14.6), STEEL, SIDES + " up")
-    p.box("carne", (0.4, 9, 3), (15.6, 9.1, 13), R(A, 32, 32, 48, 48), "up north")
+    cuts(p)
     p.box("cristallo", (0, 9, 1.9), (16, 18, 1.9), PANE, "north south")
     p.box("mensola", (0, 18, 1.6), (16, 19, 14.6), STEEL, ALL)
     for k, x in enumerate((0, 15.2)):

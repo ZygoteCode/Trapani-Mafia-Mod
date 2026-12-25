@@ -1,0 +1,238 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/vetrine/bottega_aperta_corniciaio.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/bottega_aperta_corniciaio",
+    "1": "trapani_mafia:block/arredi/bottega_merce",
+    "particle": "trapani_mafia:block/arredi/bottega_aperta_corniciaio"
+  },
+  "elements": [
+    {
+      "name": "zoccolo_1",
+      "from": [
+        0.6,
+        0.0,
+        10.9
+      ],
+      "to": [
+        14.6,
+        6.2,
+        15.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            12.5,
+            3.75,
+            13.275
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            2,
+            12.5,
+            3.75,
+            13.1
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "davanzale_1",
+      "from": [
+        0.4,
+        6.2,
+        10.3
+      ],
+      "to": [
+        14.8,
+        7.0,
+        15.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12.5,
+            1.8,
+            12.6
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            12.5,
+            1.8,
+            13.175
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            12.5,
+            1.8,
+            13.175
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "merce_7",
+      "from": [
+        1.2,
+        7.0,
+        14.0
+      ],
+      "to": [
+        7.2,
+        15.0,
+        14.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.125,
+            6.125,
+            6.875,
+            7.125
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            6.125,
+            6.125,
+            6.225,
+            7.125
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            6.125,
+            6.125,
+            6.225,
+            7.125
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            6.125,
+            6.125,
+            6.875,
+            6.225
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "merce_8",
+      "from": [
+        1.9,
+        7.7,
+        13.92
+      ],
+      "to": [
+        6.5,
+        14.3,
+        14.02
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            2.125,
+            10.7,
+            2.95
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "merce_9",
+      "from": [
+        8.5,
+        7.0,
+        14.0
+      ],
+      "to": [
+        13.9,
+        13.4,
+        14.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            4.125,
+            8.8,
+            4.925
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            8.125,
+            4.125,
+            8.225,
+            4.925
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            8.125,
+            4.125,
+            8.225,
+            4.925
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            8.125,
+            4.125,
+            8.8,
+            4.225
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "merce_10",
+      "from": [
+        9.2,
+        7.7,
+        13.92
+      ],
+      "to": [
+        13.2,
+        12.7,
+        14.02
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            8.125,
+            4.625,
+            8.75
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

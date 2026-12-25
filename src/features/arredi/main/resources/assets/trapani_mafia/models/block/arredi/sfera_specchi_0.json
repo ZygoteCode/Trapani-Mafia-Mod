@@ -1,0 +1,72 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/sera/sfera_specchi.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/sera",
+    "particle": "trapani_mafia:block/arredi/sera"
+  },
+  "elements": [
+    {
+      "name": "piede",
+      "from": [
+        4.0,
+        0.0,
+        4.0
+      ],
+      "to": [
+        12.0,
+        1.2,
+        12.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.125,
+            0.125,
+            3.125,
+            0.275
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            2.125,
+            0.125,
+            3.125,
+            0.275
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            2.125,
+            0.125,
+            3.125,
+            0.275
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            2.125,
+            0.125,
+            3.125,
+            0.275
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            2.125,
+            0.125,
+            3.125,
+            1.125
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

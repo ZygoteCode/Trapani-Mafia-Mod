@@ -105,9 +105,18 @@ public final class SetUps {
 		}
 	}
 
+	/** Whether a block of an open shop takes the place of the rolling shutter that hides it at night (phase 22): when it goes the shutter is down again. */
+	private static boolean apre(BlockState there, BlockState state) {
+		return nome(there).equals("serranda") && nome(state).startsWith("bottega_aperta_");
+	}
+
+	private static String nome(BlockState s) {
+		return net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath();
+	}
+
 	/** Whether a block of a thing takes the place of the carriageway itself: a hole, asphalt laid again (phase 19 [UL-19]). */
 	private static boolean digs(BlockState there, BlockState state) {
-		return state.hasProperty(StradaBlock.ALTEZZA) && there.hasProperty(StradaBlock.ALTEZZA) && !StradaBlock.slope(there);
+		return apre(there, state) || state.hasProperty(StradaBlock.ALTEZZA) && there.hasProperty(StradaBlock.ALTEZZA) && !StradaBlock.slope(there);
 	}
 
 	/** Whether the carriageway comes up to what stands on it; not to the water, that fills it to the kerbs. */
@@ -212,6 +221,12 @@ public final class SetUps {
 	/** Whether a thing is up now. */
 	public static boolean up(String id) {
 		return standing != null && standing.containsKey(id);
+	}
+
+	/** Where a thing that is up has its first block, or null: it may have found its room a little farther than where it was meant to be. */
+	public static BlockPos dove(String id) {
+		Up up = standing == null ? null : standing.get(id);
+		return up == null || up.blocks().isEmpty() ? null : BlockPos.of(up.blocks().getFirst().pos());
 	}
 
 	/** How many of the things whose name begins so are up. */

@@ -765,6 +765,130 @@ def stadio_cori_1():
     return room(roar * 0.7 + claps * 0.4 + band(chant, 150, 1800) * 0.35, 8.0, 0.6, 309)
 
 
+# ---------------------------------------------------------------- the evening of the shops (phase 22)
+
+@sound("usi", group="campanello_molla")
+def campanello_molla_1():
+    """The bell on a spring at the hatch of the baker: it is struck once and goes on trembling."""
+    t = time(1.6)
+    out = np.zeros(len(t))
+    for k in range(7):
+        u = np.maximum(0, t - k * 0.09)
+        out += ring(u, [2210, 3370, 5120], [0.5, 0.3, 0.16], [1, 0.5, 0.25]) * (t >= k * 0.09) * 0.75 ** k
+    return room(out + band(noise(len(t), 801), 2500, 9000) * np.exp(-t / 0.004) * 0.6, 0.8, 0.2, 802)
+
+
+@sound("usi", group="scopa_strada")
+def scopa_strada_1():
+    """A straw broom on the paving: three strokes, the last one longer."""
+    t = time(2.1)
+    out = np.zeros(len(t))
+    for start, long, loud in ((0.0, 0.42, 0.9), (0.62, 0.42, 1.0), (1.24, 0.7, 0.85)):
+        u = (t - start) / long
+        out += band(noise(len(t), 811 + int(start * 10)), 1400, 7800) * np.where((u > 0) & (u < 1), np.sin(np.pi * np.clip(u, 0, 1)) ** 1.6 * (0.7 + 0.3 * np.sin(2 * np.pi * 31 * t)), 0) * loud
+    return room(out, 0.4, 0.2, 812)
+
+
+@sound("usi", group="freccetta")
+def freccetta_1():
+    """A dart in the sisal: a dull tap, the shaft that quivers."""
+    t = time(0.35)
+    return band(noise(len(t), 821), 200, 2600) * np.exp(-t / 0.012) + ring(t, [190, 410], [0.03, 0.02], [1, 0.5]) + np.sin(2 * np.pi * 128 * t + 3 * np.sin(2 * np.pi * 37 * t)) * np.exp(-t / 0.07) * 0.25
+
+
+@sound("usi", group="freccetta")
+def freccetta_2():
+    t = time(0.35)
+    return band(noise(len(t), 823), 240, 3100) * np.exp(-t / 0.010) + ring(t, [214, 455], [0.028, 0.02], [1, 0.5]) + np.sin(2 * np.pi * 141 * t + 3 * np.sin(2 * np.pi * 41 * t)) * np.exp(-t / 0.06) * 0.25
+
+
+@sound("usi", group="varco_allarme")
+def varco_allarme_1():
+    """The gate at the exit of a shop that has something against somebody: five beeps."""
+    t = time(1.5)
+    on = (t % 0.28 < 0.15) & (t < 1.36)
+    return room(np.sin(2 * np.pi * 1960 * t) * on * 0.8 + np.sin(2 * np.pi * 2940 * t) * on * 0.3, 0.5, 0.25, 831)
+
+
+@sound("usi", group="cassa_registratore")
+def cassa_registratore_1():
+    """An old till: the keys, the drawer, its bell, the coins."""
+    t = time(1.2)
+    out = sum(band(noise(len(t), 841 + k), 900, 5200) * np.exp(-np.maximum(0, t - s) / 0.012) * (t >= s) for k, s in enumerate((0.0, 0.11, 0.2)))
+    u = np.maximum(0, t - 0.34)
+    out = out + ring(u, [2640, 3960, 5280], [0.35, 0.2, 0.12], [1, 0.5, 0.3]) * (t >= 0.34)
+    for k, s in enumerate((0.52, 0.58, 0.67, 0.71, 0.8)):
+        v = np.maximum(0, t - s)
+        out = out + ring(v, [4100 + 370 * k, 6400 + 210 * k], [0.05, 0.03], [0.4, 0.25]) * (t >= s)
+    return room(out, 0.4, 0.15, 842)
+
+
+def plucked(t, start, pitch, long, bright=0.5):
+    """A string that is plucked: its harmonics, the high ones gone first."""
+    u = np.maximum(0, t - start)
+    return sum(np.sin(2 * np.pi * pitch * h * u) * np.exp(-u * (1.2 + h * 1.5) / long) * bright ** (h - 1) for h in range(1, 7)) * (t >= start)
+
+
+def drum(t, start, seed, kind):
+    u = np.maximum(0, t - start)
+    on = t >= start
+    if kind == "cassa":
+        return np.sin(2 * np.pi * (52 * u + 5.4 * (1 - np.exp(-u / 0.035)))) * np.exp(-u / 0.13) * on
+    if kind == "rullante":
+        return (band(noise(len(t), seed), 900, 6500) * np.exp(-u / 0.07) * 0.6 + np.sin(2 * np.pi * 186 * u) * np.exp(-u / 0.05) * 0.5) * on
+    return band(noise(len(t), seed), 6500, 14000) * np.exp(-u / 0.03) * 0.3 * on
+
+
+@sound("usi", group="band_pub")
+def band_pub_1():
+    """Sixteen bars of a guitar, a bass and brushes at a pub, a blues in E of our own; it goes round without a seam."""
+    beat = 60 / 112
+    long = beat * 4 * 12
+    t = time(long)
+    out = np.zeros(len(t))
+    roots = [82.4, 82.4, 82.4, 82.4, 110, 110, 82.4, 82.4, 123.5, 110, 82.4, 123.5]
+    for bar, root in enumerate(roots):
+        s = bar * beat * 4
+        for k, m in enumerate((1, 1.26, 1.5, 1.68, 1.78, 1.68, 1.5, 1.26)):  # the walking bass
+            if k % 2 == 0:
+                out += plucked(t, s + k * beat / 2, root * m / 2 * 1, 1.4, 0.35) * 0.9
+            out += plucked(t, s + (k + (0.16 if k % 2 else 0)) * beat / 2, root * m * 2, 0.7, 0.62) * (0.34 if k % 2 else 0.5)
+        for k in range(4):
+            out += drum(t, s + k * beat, 850 + bar, "cassa" if k % 2 == 0 else "rullante") * (0.8 if k % 2 == 0 else 0.5)
+            out += drum(t, s + k * beat, 870 + bar * 4 + k, "piatto") + drum(t, s + (k + 0.66) * beat, 930 + bar * 4 + k, "piatto") * 0.7
+        for k, (when, m) in enumerate(((0.5, 6), (1.16, 7.1), (1.66, 6), (2.5, 5.05), (3.16, 4.75), (3.66, 4))[:6 if bar % 4 != 3 else 3]):  # the guitar that answers
+            out += plucked(t, s + when * beat, root * m if root < 100 else root * m * 0.75, 0.9, 0.7) * 0.3 * (1 if bar % 2 else 0.5)
+    return np.tanh(out * 0.5)
+
+
+@sound("usi", group="disco_battito")
+def disco_battito_1():
+    """Eight bars at a hundred and twenty-four, four on the floor, heard from the sand: ours, and only what goes through the air."""
+    beat = 60 / 124
+    long = beat * 4 * 8
+    t = time(long)
+    out = np.zeros(len(t))
+    for k in range(32):
+        out += drum(t, k * beat, 0, "cassa") * 1.3
+        out += drum(t, (k + 0.5) * beat, 1000 + k, "piatto") * 0.9
+        if k % 2 == 1:
+            out += drum(t, k * beat, 1100 + k, "rullante") * 0.45
+    pump = 0.25 + 0.75 * np.clip((t % beat) / beat * 1.6, 0, 1)
+    saw = lambda f: sum(np.sin(2 * np.pi * f * h * t) / h for h in range(1, 9))  # noqa: E731
+    chords = [(220, 261.6, 329.6), (174.6, 220, 261.6), (261.6, 329.6, 392), (196, 246.9, 293.7)]
+    for b in range(8):
+        on = (t >= b * beat * 4) & (t < (b + 1) * beat * 4)
+        c = chords[b % 4]
+        out += np.where(on, saw(c[0] / 4) * 0.42 * pump, 0)
+        pad = sum(saw(f) for f in c) * 0.07 * pump
+        out += np.where(on, band(pad, 200, 2600), 0)
+        for k in range(16):  # a little figure over it
+            s = b * beat * 4 + k * beat / 4
+            if k in (0, 3, 6, 8, 11, 14):
+                out += plucked(t, s, c[(k * 5 + b) % 3] * 4, 0.35, 0.55) * 0.22
+    return np.tanh(out * 0.55)
+
+
 # ---------------------------------------------------------------- writing
 
 def pack(name, x, path):
@@ -805,7 +929,7 @@ def table():
 
 # ---------------------------------------------------------------- the engines (phase 16), loops the game plays on and on
 
-LOOPS = {"motore_motorino_1", "motore_monopattino_1", "motore_utilitaria_1", "motore_motocarro_1", "motore_autobus_1", "motore_trattore_1"}
+LOOPS = {"band_pub_1", "disco_battito_1", "motore_motorino_1", "motore_monopattino_1", "motore_utilitaria_1", "motore_motocarro_1", "motore_autobus_1", "motore_trattore_1"}
 
 
 def engine(seconds, firing, harmonics, rough, low, high, seed, beat=0.0, clatter=0.0):
@@ -1301,7 +1425,7 @@ def cowbell(k):
 
 
 # from how far one hears it, in blocks, when it is more than sixteen
-REACH = {"clacson_pesante": 48, "braccio_idraulico": 40, "cesoia_morsa": 32, "sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
+REACH = {"band_pub": 40, "disco_battito": 64, "scopa_strada": 20, "clacson_pesante": 48, "braccio_idraulico": 40, "cesoia_morsa": 32, "sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
 
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(MADE)

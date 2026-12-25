@@ -13,6 +13,8 @@ public enum CrimeKind {
 	INVESTIMENTO("investimento", 2),
 	/** Damaging property. */
 	DANNEGGIAMENTO("danneggiamento", 1),
+	/** Walking out of a shop without paying (phase 22 [CO-54]). */
+	TACCHEGGIO("taccheggio", 1),
 	/** Taking part in the organisations' racket (abstract "busta" missions). */
 	ESTORSIONE("estorsione", 3),
 	/** Offering an envelope to a public official (the "appalto" mission). */

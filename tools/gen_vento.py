@@ -3,7 +3,7 @@
 The wind (phase 14 [TF-25]): the washing on its racks, the flags, the little flags of a feast, the fronds of the palms, the reeds, the leaves of the trees. The blocks of the game stand still, so what moves is
 the picture on them: some frames one under the other, with the .mcmeta that plays them. Nothing is drawn again: each picture is read, its first frame if it already has some, and bent.
 
-    python tools/gen_vento.py            writes the frames in the place of the pictures (after any generator that draws them again)
+    python tools/gen_vento.py [name...]  writes the frames in the place of the pictures (after any generator that draws them again), of all or of those named
     python tools/gen_vento.py --fermo    puts back the still pictures
 """
 import glob
@@ -27,6 +27,7 @@ PICTURES = {
     "verde/foglie_eritrina_verde": ("foglie", 6, True), "verde/foglie_oleandro_verde": ("foglie", 6, True), "verde/foglie_agrumi_verdi": ("foglie", 7, True),
     "verde/foglie_agrumi_zagara": ("foglie", 7, True),
     "arredi/stendibiancheria": ("panno", 4, True, [(0, 4, 8, 16), (8, 8, 16, 16), (16, 0, 24, 8), (24, 0, 32, 8), (16, 8, 24, 16), (24, 8, 32, 16)]),
+    "arredi/pista_colori": ("luci", 10, False),
     "arredi/bandierine": ("bandierine", 3, False), "arredi/striscione_scuola": ("panno", 5, True, [(0, 0, 128, 50)]), "arredi/striscione_grest": ("panno", 5, True, None),
 }
 
@@ -101,8 +102,19 @@ def pennants(a, t):
     return out
 
 
+def lights(a, t):
+    """The floor of a dance: the four colours go round, one at a time brighter than the others."""
+    n, half = round(t / (2 * math.pi) * N), a.shape[0] // 2
+    cells = [a[:half, :half], a[:half, half:], a[half:, half:], a[half:, :half]]
+    turned = [lit(cells[(k + n) % 4], np.full((half, half), 1.12 if (k + n) % 2 == 0 else 0.62)) for k in range(4)]
+    return np.concatenate([np.concatenate([turned[0], turned[1]], 1), np.concatenate([turned[3], turned[2]], 1)], 0)
+
+
 def main(argv):
+    only = [a for a in argv if not a.startswith("--")]
     for name, what in PICTURES.items():
+        if only and name not in only:
+            continue
         p = path(name)
         if p is None:
             print("not there:", name)
@@ -116,7 +128,7 @@ def main(argv):
         frames = []
         for k in range(N):
             t = 2 * math.pi * k / N
-            frames.append(frond(a, t) if kind == "fronda" else reed(a, t) if kind == "canna" else leaves(a, t) if kind == "foglie" else pennants(a, t) if kind == "bandierine" else cloth(a, t, what[3]))
+            frames.append(frond(a, t) if kind == "fronda" else reed(a, t) if kind == "canna" else leaves(a, t) if kind == "foglie" else pennants(a, t) if kind == "bandierine" else lights(a, t) if kind == "luci" else cloth(a, t, what[3]))
         Image.fromarray(np.concatenate(frames)).save(p, optimize=True)
         with open(p + ".mcmeta", "w", encoding="utf-8", newline="\n") as f:
             json.dump({"animation": {"width": a.shape[1], "height": a.shape[0], "frametime": what[1], "interpolate": what[2]}}, f)

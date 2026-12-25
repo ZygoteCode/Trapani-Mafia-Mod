@@ -31,12 +31,15 @@ public enum Guasto {
 	public final boolean proprietario;
 	/** Whether it gets worse when one lets it be. */
 	public final boolean peggiora;
+	/** What the hardware shop has for who wants to mend it alone, or null (phase 22 [CO-27]): never for the light, the gas, the roof. */
+	public final String kit;
 
 	Guasto(Artigiano who, long cost, boolean landlord, boolean worse) {
 		chi = who;
 		costo = cost;
 		proprietario = landlord;
 		peggiora = worse;
+		kit = name().equals("SERRATURA") ? "kit_serratura" : name().equals("PERDITA") ? "guarnizioni" : null;
 	}
 
 	public String key() {

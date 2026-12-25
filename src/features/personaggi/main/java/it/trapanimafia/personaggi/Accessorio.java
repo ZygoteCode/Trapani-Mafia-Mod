@@ -51,7 +51,11 @@ public enum Accessorio {
 	/** What is sold without a receipt from the back of a van, and the cake tin of Mimma (leftover of the fifth phase). */
 	OROLOGIO_TAROCCO(false), OCCHIALI_TAROCCHI(true), BORSA_TAROCCA(false), CUFFIE_TAROCCHE(true), PROFUMO_TAROCCO(false), TORTIERA(false),
 	/** The map of the tourists, held the wrong way round (phase 15). */
-	CARTINA(false);
+	CARTINA(false),
+	/** The broom of who opens a shop, the guitar of the pub, the bags of who has been shopping (phase 22). */
+	SCOPA(false), CHITARRA(false), BUSTA_NEGOZIO(false),
+	/** The short veil of the sisters (phase 23 [CC-28]). */
+	VELO_SUORA(true);
 
 	private final boolean worn;
 

@@ -17,6 +17,6 @@ class RegaliTest {
 				loved += Regali.adora(who * 7_919L, e.getKey()) ? 1 : 0;
 			}
 		}
-		assertTrue(loved > people * 6 / 4 && loved < people * 6 / 2);
+		assertTrue(loved > people * Regali.DONI.size() / 4 && loved < people * Regali.DONI.size() / 2);
 	}
 }

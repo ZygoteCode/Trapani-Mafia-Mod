@@ -1,0 +1,562 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "orologio_polso_in_mano",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "43f7b931-1e4b-4270-b011-fbe7dcc067e9",
+			"name": "cinturino_su",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				6,
+				9.6,
+				7
+			],
+			"to": [
+				10,
+				14,
+				7.8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						4,
+						4.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						8,
+						0,
+						8.8,
+						4.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						4,
+						0,
+						8,
+						4.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						9,
+						0,
+						9.8,
+						4.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						5,
+						4,
+						5.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						4,
+						5,
+						8,
+						5.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "8f72c95d-c18f-4917-9976-581446ff9544",
+			"name": "cinturino_giu",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				6,
+				1.6,
+				7
+			],
+			"to": [
+				10,
+				6,
+				7.8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						0,
+						14,
+						4.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						18,
+						0,
+						18.8,
+						4.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						14,
+						0,
+						18,
+						4.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						19,
+						0,
+						19.8,
+						4.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						8,
+						5,
+						12,
+						5.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						12,
+						5,
+						16,
+						5.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "623bb5ea-8578-4a1b-a7d2-1f8ed8fcc74f",
+			"name": "cassa",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				4.8,
+				5,
+				6.6
+			],
+			"to": [
+				11.2,
+				10.6,
+				8.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						6,
+						6.4,
+						11.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						14,
+						6,
+						15.6,
+						11.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						7,
+						6,
+						13.4,
+						11.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						16,
+						6,
+						17.6,
+						11.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						12,
+						6.4,
+						13.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						7,
+						12,
+						13.4,
+						13.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "a75c94be-20b7-4791-a63b-6c2a882002b1",
+			"name": "quadrante",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				5.6,
+				5.8,
+				6.4
+			],
+			"to": [
+				10.4,
+				9.8,
+				6.7
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						20,
+						0,
+						24.8,
+						4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						30,
+						0,
+						30.3,
+						4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						25,
+						0,
+						29.8,
+						4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						31,
+						0,
+						31.3,
+						4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						16,
+						5,
+						20.8,
+						5.3
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						21,
+						5,
+						25.8,
+						5.3
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "587b205e-b9a1-465e-b981-ce06633e0586",
+			"name": "corona",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 4,
+			"type": "cube",
+			"from": [
+				11.2,
+				7.2,
+				7
+			],
+			"to": [
+				12,
+				8.4,
+				7.8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						14,
+						12,
+						14.8,
+						13.2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						16,
+						12,
+						16.8,
+						13.2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						15,
+						12,
+						15.8,
+						13.2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						17,
+						12,
+						17.8,
+						13.2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						26,
+						5,
+						26.8,
+						5.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						27,
+						5,
+						27.8,
+						5.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "3ed01e79-1601-413a-a269-392ba4405d86",
+			"name": "fibbia",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 5,
+			"type": "cube",
+			"from": [
+				5.6,
+				1,
+				6.8
+			],
+			"to": [
+				10.4,
+				2,
+				8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						28,
+						5,
+						32.8,
+						6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						38,
+						5,
+						39.2,
+						6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						33,
+						5,
+						37.8,
+						6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						40,
+						5,
+						41.2,
+						6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						18,
+						12,
+						22.8,
+						13.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						23,
+						12,
+						27.8,
+						13.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"43f7b931-1e4b-4270-b011-fbe7dcc067e9",
+		"8f72c95d-c18f-4917-9976-581446ff9544",
+		"623bb5ea-8578-4a1b-a7d2-1f8ed8fcc74f",
+		"a75c94be-20b7-4791-a63b-6c2a882002b1",
+		"587b205e-b9a1-465e-b981-ce06633e0586",
+		"3ed01e79-1601-413a-a269-392ba4405d86"
+	],
+	"textures": [
+		{
+			"uuid": "21aab714-c055-4c48-8aa4-042ac3c628dd",
+			"name": "orologio_polso_in_mano.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADd0lEQVR4nO2XO48cRRSFT726e2Z3iJBITIhIEBJIBEBCgBwQOOAvIEtOTAgBEREREiSIkD9AQGAJp5BYsDjAGXJiLCHxCrysZ7qr64HOrZ6FlAANI+63mqnZqprWnnMfVWs+ePOFao2BMUDKFcYCpVbUCnhrZNzTeSt7gjfYxixzZllz1iA4i+uffo7VaoXnXryKu3duwXuHrutwfv4HTk9PsN1u4b1HCAExRqyfuLJ/xEGwFJ4XlfxM8ZSVS0WpbW6/Rrg+zWWZM80s0Cwrc5vNBtYalFKQc5axyjMrxnGEtVYMoRGr1YBD4+lAcEYiaw0wpQpv+ec2OmcRcxGnzBJpvi6mBGPaLq6l0vbUUhDjLEJfevWarH9/9qUYI1mWshhCE/6eXYfCJ4k0RVuJqM1FUp/z/BlTERNadkAyg/su00fG9pmvcZqkBO59dxu73YjN5gQXF1s4ZzGOEzKfv5TFdrc7sHzAUxwNmBfhrGOK52gWcS2F/yrVXIr0g0hzlr7gfOsjh67pf4qnAKY0xdCAH34+lxquS7SfeWpzaUopFQ9+30p5tHKw+PDWV5IRjO4w9Lj5Wao0bJomaXTsAX3f4/7tt/HtvV/w5Mvvo+t7TOMo5WKslTGlBB8C3ZbewT2c47P4/auvvfKvGGt+/PqdGoITQY93rF2DofcYpySCmbIUOk5tLXgnkX50ESU7KN5Yg+ff+PioIr/H//TgPladw5wKgrfYTRmna4/HuwS2vZRbF59TRQhWDGH85zlj6B22Y8J68DhW/MOHvyKl1vCY9kx3pgOjP8Yi/YFlQoOcY51TfJGewdLhunznSPHjlJdzu4og3glKaicDm10fnGSB960psi8wEyQrcoVfjtBjxQ9dq2lGnyNTnZEO1opACpbzvVbE1C40g/OtHyy3x8tLwxFiKWTcX2t5oclFjMhLVFuat98ZbRo2zfnStLpkxLFifjt7rzL916tOjizv2NiidP6PPvkCvOGyxnn9HTqLOLfav/b6s2D5sBHGlHH+9LvSHGkijz/rHM6+uSNH2xyj3AzJzRtv/adOC8u39RBE1BSzZABhGVAw5xntfa0zL9gnWBo8AZgNYuD6RP7JYakYY5FTkufwjN/jfTiUTkVRFEVRFEVRFEVRFEVRFEVRFEVRFEVRFEVRFEVRFEVRFEVRFAX/F/4Et0XQIJ3kjFAAAAAASUVORK5CYII=",
+			"path": "",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

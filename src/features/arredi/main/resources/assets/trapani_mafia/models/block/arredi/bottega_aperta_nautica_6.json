@@ -1,0 +1,72 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/vetrine/bottega_aperta_nautica.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "1": "trapani_mafia:block/arredi/bottega_merce",
+    "particle": "trapani_mafia:block/arredi/bottega_aperta_nautica"
+  },
+  "elements": [
+    {
+      "name": "merce_9",
+      "from": [
+        8.852,
+        0.0,
+        12.7
+      ],
+      "to": [
+        11.948,
+        1.6,
+        14.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            8.125,
+            8.512,
+            8.325
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            8.125,
+            8.125,
+            8.3,
+            8.325
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            8.125,
+            8.125,
+            8.3,
+            8.325
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            8.125,
+            8.125,
+            8.512,
+            8.3
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            8.125,
+            8.125,
+            8.512,
+            8.3
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

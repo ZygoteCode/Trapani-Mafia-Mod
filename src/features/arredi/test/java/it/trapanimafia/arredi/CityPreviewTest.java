@@ -168,6 +168,15 @@ class CityPreviewTest {
 		}
 		if (city.data().city()) {
 			var windows = it.trapanimafia.realestate.compra.Agenzie.Elenco.cerca(city);
+			var shops = it.trapanimafia.usi.quartiere.Negozio.cerca(city);
+			for (int n = 0; n < shops.size(); n++) {
+				var at = shops.get(n).ingresso();
+				if (at.x() >= x0 && at.x() < x1 && at.z() >= z0 && at.z() < z1) {
+					for (var s : it.trapanimafia.usi.quartiere.Negozio.tutti().get(n).cose(shops.get(n), Long.parseLong(when.length > 1 ? when[0] : "8"))) {
+						up += town.raise(s) ? 1 : 0;
+					}
+				}
+			}
 			for (int n = 0; n < windows.size(); n++) {
 				var at = windows.get(n).ingresso();
 				up += at.x() >= x0 && at.x() < x1 && at.z() >= z0 && at.z() < z1 && town.raise(it.trapanimafia.realestate.compra.Agenzie.Elenco.vetrina(n, windows.get(n))) ? 1 : 0;
@@ -178,6 +187,28 @@ class CityPreviewTest {
 						up += f.ingresso().x() >= x0 && f.ingresso().x() < x1 && f.ingresso().z() >= z0 && f.ingresso().z() < z1
 								&& town.raise(f.allestisce("centro/chiavi/" + f.id(), 1, (at, y) -> new it.trapanimafia.world.live.Pieces().add("cassetta_chiavi", at.x(), y + 1, at.z(), f.verso()))) ? 1 : 0;
 					}
+				}
+			}
+		}
+		if (city.data().city()) {
+			java.util.Map<String, it.trapanimafia.realestate.bottega.Serrande.Ore> kept = new java.util.HashMap<>();
+			it.trapanimafia.usi.quartiere.Negozio.cerca(city).forEach(f -> kept.put(f.id(), (d, h) -> true));
+			for (var p : it.trapanimafia.usi.sera.Posti.cerca(city, java.util.Set.copyOf(kept.keySet()))) { // the places of the evening
+				if (p.fronte() != null) {
+					kept.put(p.fronte().id(), (d, h) -> true);
+				}
+				if (p.x() >= x0 && p.x() < x1 && p.z() >= z0 && p.z() < z1) {
+					for (var s : it.trapanimafia.usi.sera.Posti.cose(city, p, now.day(), java.util.Set.of(), false)) {
+						up += now.hour() >= s.from() && now.hour() < s.to() && town.raise(s) ? 1 : 0;
+					}
+				}
+			}
+			it.trapanimafia.realestate.bottega.Serrande.occupa(kept);
+		}
+		for (int x = Math.floorDiv(x0, 128) * 128; x < x1; x += 128) { // the shops behind the shutters nobody has a name for
+			for (int z = Math.floorDiv(z0, 128) * 128; z < z1; z += 128) {
+				for (var s : it.trapanimafia.realestate.bottega.Serrande.cose(it.trapanimafia.realestate.bottega.Serrande.vetrine(city, x, z, 128), now.day())) {
+					up += s.x() >= x0 && s.x() < x1 && s.z() >= z0 && s.z() < z1 && now.hour() >= s.from() && now.hour() < s.to() && town.raise(s) ? 1 : 0;
 				}
 			}
 		}

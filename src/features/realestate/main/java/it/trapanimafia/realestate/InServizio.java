@@ -58,6 +58,11 @@ public final class InServizio {
 
 	/** Keeps somebody at a place; to be asked again every couple of seconds. Without a dress they come as they are. Null while nobody is near, or nobody is free. */
 	public static CittadinoEntity tiene(ServerLevel city, String key, int x, int z, Abito dress, Accessorio hand) {
+		return tiene(city, key, x, z, dress, hand, r -> r.identity().age() >= 24 && r.identity().age() <= 70);
+	}
+
+	/** The same, saying who may be asked: how old, of what trade. Never who serves the law nor who is of an organisation. */
+	public static CittadinoEntity tiene(ServerLevel city, String key, int x, int z, Abito dress, Accessorio hand, java.util.function.Predicate<Resident> who) {
 		if (city.players().stream().noneMatch(p -> Math.hypot(p.getX() - x, p.getZ() - z) < DA_LONTANO) || city.getChunkSource().getChunkNow(x >> 4, z >> 4) == null) {
 			return null;
 		}
@@ -65,7 +70,7 @@ public final class InServizio {
 		Posto known = POSTI.get(key);
 		CittadinoEntity e = known == null ? null : ResidentsFeature.director().entityOf(known.chi);
 		if (e == null) {
-			for (Resident r : Paesani.neighbours(x, z, 1_500, r -> r.faction.isEmpty() && !r.profession().lawEnforcement() && r.identity().age() >= 24 && r.identity().age() <= 70
+			for (Resident r : Paesani.neighbours(x, z, 1_500, r -> r.faction.isEmpty() && !r.profession().lawEnforcement() && who.test(r)
 					&& ResidentsFeature.director().entityOf(r.id()) == null, 6)) {
 				e = ResidentsFeature.director().materializeAt(city, r, new BlockPos(x, CityTerrain.standY(x, z), z), 400);
 				if (e != null) {
@@ -79,7 +84,7 @@ public final class InServizio {
 		POSTI.put(key, new Posto(e.residentId(), now));
 		e.pinnedUntil = Math.max(e.pinnedUntil, city.getGameTime() + 200);
 		e.setTarget(x, z, Activity.WORK, 2);
-		if (dress != null) {
+		if (dress != null || hand != null) {
 			CitizenAccessories.part(e, dress, null, hand, null, null);
 		}
 		return e;

@@ -195,9 +195,14 @@ final class Banchi {
 		if (who == null || p.isPassenger()) {
 			return false; // only a chair, then
 		}
+		if (it.trapanimafia.usi.quartiere.Sportelli.inRitardo(p, who.resident().id())) { // who had an hour and let it go by waits like the others
+			Usi.tell(p, "barbiere.ritardo");
+			return true;
+		}
 		if (!Seating.sit(level, pos, p, 0.1)) {
 			return false;
 		}
+		long less = it.trapanimafia.usi.quartiere.Sportelli.puntuale(p, who.resident().id());
 		who.follow(p, 0.5, 190);
 		who.face(p, 190);
 		Dialogue.say(who, who.resident(), p, "barbiere", null);
@@ -222,8 +227,11 @@ final class Banchi {
 				Dialogue.say(who, who.resident(), p, "barbiere_meta", null);
 				return;
 			}
-			boolean paid = EconomyService.pay(p, HAIRCUT, "trapani_mafia.ledger.barbiere", who.resident().fullName());
+			boolean paid = EconomyService.pay(p, HAIRCUT - less, "trapani_mafia.ledger.barbiere", who.resident().fullName());
 			Dialogue.say(who, who.resident(), p, paid ? "barbiere_fatto" : "barbiere_credito", null);
+			if (paid) { // for some days it shows (phase 22 [CO-40])
+				it.trapanimafia.economy.shop.Aspetto.cura(p, it.trapanimafia.economy.shop.Aspetto.Cura.TAGLIO);
+			}
 			who.gesture(paid ? Gesto.STRETTA_DI_MANO : Gesto.NZU);
 		});
 		return true;

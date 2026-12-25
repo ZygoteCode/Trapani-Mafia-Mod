@@ -1,0 +1,121 @@
+{
+ "nota": "I posti della sera (fase 22). I locali e la discoteca sono inventati e stanno dietro serrande senza nome; per i forni e le gelaterie contano solo i punti: si prende il primo della mappa vicino. Ore e prezzi sono di gioco.",
+ "verificato": false,
+ "locali": [
+  {
+   "id": "gatto",
+   "nome": "Il Gatto Astemio",
+   "chi": "Ignazio",
+   "x": -140,
+   "z": 200,
+   "riposo": 0,
+   "band": "Quartetto in Tre",
+   "musica": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "sedia",
+   "nome": "La Terza Sedia",
+   "chi": "Loredana",
+   "x": -330,
+   "z": 240,
+   "riposo": 1,
+   "band": "Zia Armonica",
+   "musica": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "zero",
+   "nome": "Zero a Zero",
+   "chi": "Calogero",
+   "x": 420,
+   "z": -110,
+   "riposo": 2,
+   "band": "I Senza Bis",
+   "musica": [
+    4,
+    5,
+    6
+   ]
+  }
+ ],
+ "forni": [
+  [
+   -96,
+   389
+  ],
+  [
+   -40,
+   373
+  ],
+  [
+   -668,
+   170
+  ],
+  [
+   1365,
+   -559
+  ]
+ ],
+ "gelaterie": [
+  [
+   -377,
+   340
+  ],
+  [
+   -334,
+   235
+  ],
+  [
+   775,
+   -130
+  ],
+  [
+   1050,
+   -129
+  ]
+ ],
+ "marina": {
+  "vie": [
+   "Lungomare Dante Alighieri",
+   "Via Torrearsa"
+  ],
+  "sera": [
+   21.5,
+   25
+  ]
+ },
+ "lidi": {
+  "giorni": [
+   4,
+   5,
+   6
+  ],
+  "sera": [
+   19.5,
+   24
+  ],
+  "festa": [
+   17,
+   19.5
+  ],
+  "ombrellone": 1200
+ },
+ "discoteca": {
+  "nome": "Scarpe in Mano",
+  "x": 2382,
+  "z": -2279,
+  "giorni": [
+   5
+  ],
+  "dalle": 23,
+  "alle": 28,
+  "ingresso": 1200,
+  "eta": 18
+ }
+}

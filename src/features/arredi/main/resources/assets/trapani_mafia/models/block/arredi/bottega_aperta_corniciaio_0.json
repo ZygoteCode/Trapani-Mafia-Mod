@@ -1,0 +1,292 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/vetrine/bottega_aperta_corniciaio.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/bottega_aperta_corniciaio",
+    "1": "trapani_mafia:block/arredi/bottega_merce",
+    "particle": "trapani_mafia:block/arredi/bottega_aperta_corniciaio"
+  },
+  "elements": [
+    {
+      "name": "zoccolo_0",
+      "from": [
+        1.4,
+        0.0,
+        10.9
+      ],
+      "to": [
+        15.4,
+        6.2,
+        15.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            12.5,
+            3.75,
+            13.275
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            2,
+            12.5,
+            3.75,
+            13.1
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "davanzale_0",
+      "from": [
+        1.2,
+        6.2,
+        10.3
+      ],
+      "to": [
+        15.6,
+        7.0,
+        15.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12.5,
+            1.8,
+            12.6
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            12.5,
+            1.8,
+            13.175
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            12.5,
+            1.8,
+            13.175
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "merce_13",
+      "from": [
+        4.2,
+        7.0,
+        11.4
+      ],
+      "to": [
+        12.6,
+        10.6,
+        15.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            8.125,
+            11.175,
+            8.575
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            8.125,
+            10.625,
+            8.575
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            8.125,
+            10.625,
+            8.575
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            8.125,
+            11.175,
+            8.625
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "merce_14",
+      "from": [
+        4.2,
+        10.6,
+        13.8
+      ],
+      "to": [
+        12.6,
+        16.6,
+        15.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.125,
+            8.125,
+            11.175,
+            8.875
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            10.125,
+            8.125,
+            10.325,
+            8.875
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            10.125,
+            8.125,
+            10.325,
+            8.875
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            10.125,
+            8.125,
+            11.175,
+            8.325
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "merce_15",
+      "from": [
+        3.3,
+        7.0,
+        11.38
+      ],
+      "to": [
+        4.3,
+        12.4,
+        15.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.125,
+            6.125,
+            6.25,
+            6.8
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            6.125,
+            6.125,
+            6.625,
+            6.8
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            6.125,
+            6.125,
+            6.625,
+            6.8
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            6.125,
+            6.125,
+            6.25,
+            6.625
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "merce_16",
+      "from": [
+        12.5,
+        7.0,
+        11.38
+      ],
+      "to": [
+        13.5,
+        12.4,
+        15.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.125,
+            6.125,
+            6.25,
+            6.8
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            6.125,
+            6.125,
+            6.625,
+            6.8
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            6.125,
+            6.125,
+            6.625,
+            6.8
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            6.125,
+            6.125,
+            6.25,
+            6.625
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

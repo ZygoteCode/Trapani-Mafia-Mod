@@ -18,6 +18,13 @@ public final class UsiFeature implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		Banconi.register();
+		it.trapanimafia.usi.quartiere.Quartiere.register();
+		it.trapanimafia.usi.sera.Serate.register();
+		it.trapanimafia.usi.quartiere.Banco.register();
+		it.trapanimafia.usi.quartiere.GiroFornitore.register();
+		it.trapanimafia.usi.quartiere.Centro.register();
+		it.trapanimafia.usi.quartiere.Sportelli.register();
+		it.trapanimafia.usi.quartiere.Passeggio.register();
 		Tavolino.register();
 		Biliardi.register();
 		Cucina.register();
@@ -49,6 +56,7 @@ public final class UsiFeature implements ModInitializer {
 			Tavolino.clear();
 			Biliardi.clear();
 			Banchi.clear();
+			AlTavolo.clear();
 			Strada.clear();
 			Casa.clear();
 			Mobili.clear();

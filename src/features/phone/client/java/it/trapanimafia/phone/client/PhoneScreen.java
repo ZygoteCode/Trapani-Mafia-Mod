@@ -130,6 +130,7 @@ public final class PhoneScreen extends Screen {
 		// home bar
 		g.fill(left + W / 2 - 24, top + H - 14, left + W / 2 + 24, top + H - 11, 0xFF6A7380);
 		super.extractRenderState(g);
+		Crepe.disegna(g, left + 4, top + 4, left + W - 4, top + H - 4);
 	}
 
 	private static void wallpaper(GuiGraphicsExtractor g, int x, int y, int w, int h) {

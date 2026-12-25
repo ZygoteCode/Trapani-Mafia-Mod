@@ -1,0 +1,73 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/sera/totem_quattroventi.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/sera_scritte",
+    "1": "trapani_mafia:block/arredi/sera",
+    "particle": "trapani_mafia:block/arredi/sera_scritte"
+  },
+  "elements": [
+    {
+      "name": "corpo_1",
+      "from": [
+        -13.0,
+        0.0,
+        5.4
+      ],
+      "to": [
+        13.0,
+        30.0,
+        10.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            16,
+            8.14
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            2.125,
+            0.125,
+            2.775,
+            1.875
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            16,
+            8.14
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            2.125,
+            0.125,
+            2.775,
+            1.875
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            2.125,
+            0.125,
+            3.875,
+            0.775
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

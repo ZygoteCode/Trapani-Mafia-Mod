@@ -18,9 +18,16 @@ import java.io.InputStream;
 public final class CityRepository {
 	public static final String RESOURCE = "/data/trapani_mafia/city/trapani_city.tpcd";
 
+	/** About the middle of the city, and how far it goes. */
+	private static final int CITTA_X = 500, CITTA_Z = -100, CITTA = 2_400;
+
 	public record Loaded(CityData data, CityIndex index) {
-		/** Midpoint of the named street, or null. */
+		/** Midpoint of the named street, or null. The map of the city holds the towns next to it too, each with its Via Torrearsa: the one of Trapani comes first. */
 		public int[] streetMidpoint(String name) {
+			int[] own = data.city() ? streetMidpointNear(name, CITTA_X, CITTA_Z, CITTA) : null;
+			if (own != null) {
+				return own;
+			}
 			Road best = null;
 			for (Road r : data.roads()) {
 				if (name.equals(data.string(r.name())) && (best == null || r.line().lengthMetres() > best.line().lengthMetres())) {

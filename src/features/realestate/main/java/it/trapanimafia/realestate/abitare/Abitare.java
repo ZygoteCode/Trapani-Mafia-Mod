@@ -350,6 +350,18 @@ public final class Abitare {
 					}
 				}
 			}
+			case "faida" -> { // the kit of the hardware shop: four times in five it works (phase 22 [CO-27])
+				Guasto g = uno(Guasto.class, what);
+				var kit = g == null || g.kit == null || !a.rotto(g) ? null : net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(it.trapanimafia.core.TrapaniIds.id(g.kit));
+				if (kit != null && p.getInventory().clearOrCountMatchingItems(s -> s.is(kit), false, 1, p.inventoryMenu.getCraftSlots()) > 0) {
+					boolean works = Math.floorMod(it.trapanimafia.world.gen.CityHash.mix(key.hashCode() * 31L + (long) (now * 4)), 5L) != 0;
+					a = works ? a.aggiustato(g) : a;
+					suona(p, works ? SoundEvents.IRON_TRAPDOOR_CLOSE : SoundEvents.NOTE_BLOCK_BASS.value());
+					dice(p, works ? ChatFormatting.GREEN : ChatFormatting.GOLD, works ? "fatto_da_solo" : "peggio_di_prima", Component.translatable(K + "rotto." + g.key()));
+				} else if (kit != null) {
+					dice(p, ChatFormatting.GRAY, "manca_kit", new net.minecraft.world.item.ItemStack(kit).getHoverName());
+				}
+			}
 			case "lavoro", "nascosto" -> {
 				Lavoro job = uno(Lavoro.class, what);
 				boolean papers = w[0].equals("lavoro");
@@ -399,6 +411,34 @@ public final class Abitare {
 			}
 		}
 		salva(server, key, a);
+	}
+
+	/** A bill of a home of a player still to be paid, for who takes them at a counter (phase 22 [CO-43]). */
+	public record DaPagare(String casa, String dove, int n, String voce, long cents) {
+	}
+
+	public static List<DaPagare> daPagare(ServerPlayer p) {
+		MinecraftServer server = p.level().getServer();
+		List<DaPagare> out = new ArrayList<>();
+		for (Map.Entry<String, Ownership> e : RealEstateService.holdings(server, p.getUUID())) {
+			Abitazione a = CASE.di(server).get(e.getKey());
+			for (int n = 0; a != null && n < a.bollette().size(); n++) {
+				out.add(new DaPagare(e.getKey(), e.getValue().label(), n, a.bollette().get(n).voce(), a.dovuto(n)));
+			}
+		}
+		return out;
+	}
+
+	/** Pays one of them, with something for who does it. */
+	public static boolean paga(ServerPlayer p, DaPagare bill, long fee) {
+		MinecraftServer server = p.level().getServer();
+		Abitazione a = CASE.di(server).get(bill.casa);
+		if (a == null || bill.n >= a.bollette().size() || a.dovuto(bill.n) != bill.cents || !paga(p, bill.cents + fee, "trapani_mafia.ledger.casa_bollette", bill.dove)) {
+			return false;
+		}
+		it.trapanimafia.realestate.vicini.Convivenza.spesa(server, bill.casa, bill.cents);
+		salva(server, bill.casa, a.pagata(bill.n));
+		return true;
 	}
 
 	private static void suona(ServerPlayer p, net.minecraft.sounds.SoundEvent sound) {

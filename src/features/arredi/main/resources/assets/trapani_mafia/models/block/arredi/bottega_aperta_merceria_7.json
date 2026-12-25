@@ -1,0 +1,192 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/vetrine/bottega_aperta_merceria.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/bottega_aperta_merceria",
+    "particle": "trapani_mafia:block/arredi/bottega_aperta_merceria"
+  },
+  "elements": [
+    {
+      "name": "architrave",
+      "from": [
+        -16,
+        5.4,
+        10.4
+      ],
+      "to": [
+        32,
+        6.2,
+        15.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12.5,
+            2,
+            12.6
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            12.5,
+            0.675,
+            12.6
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            12.5,
+            0.675,
+            12.6
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            12.5,
+            2,
+            13.175
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            12.5,
+            2,
+            13.175
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "insegna",
+      "from": [
+        -15.6,
+        6.2,
+        11.2
+      ],
+      "to": [
+        31.6,
+        12.6,
+        15.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            10,
+            12,
+            11.75
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            12.5,
+            0.575,
+            13.3
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            12.5,
+            0.575,
+            13.3
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            12.5,
+            2,
+            13.075
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            12.5,
+            2,
+            13.075
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "cassonetto",
+      "from": [
+        -16.0,
+        12.6,
+        9.6
+      ],
+      "to": [
+        32.0,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            12.5,
+            6,
+            12.925
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            12.5,
+            4.8,
+            12.925
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            12.5,
+            4.8,
+            12.925
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            4,
+            12.5,
+            6,
+            13.3
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            4,
+            12.5,
+            6,
+            13.3
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

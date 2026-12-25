@@ -20,6 +20,21 @@
 - **Mimma**: ha tenuto due libri per dodici anni, e ora ha una tortiera che pesa troppo. Una storia da decidere.
 - **Agenda, gruppi e foto dei pizzini** sul telefono. I pizzini, però, andavano stracciati: se ti arrestano, il giudice li legge.
 
+### Le botteghe, la sera e la notte (fase 22)
+- **Le serrande si alzano**: centinaia di botteghe senza nome aprono e chiudono a orario, ognuna con la sua vetrina. Dodici mestieri, tutti da toccare e comprare.
+- **Quindici botteghe di quartiere**: atelier, sarta, merceria, calzolaio, ottico, orologiaio, erboristeria, cartoleria, giocattoli, nautica, telefoni, fotografo, usato, lavanderia, corniciaio. Dodici oggetti nuovi.
+- **I negozi hanno gli anni**: liquidazione, «Affittasi», nuova apertura. Un locale vuoto si può prendere in affitto e aprirci quello che si vuole.
+- **Il bottegaio spazza prima di aprire** e conta la cassa quando chiude; i clienti fissi hanno un nome.
+- **Tre locali serali** con band, tavoli e freccette, e un gatto che non ha mai bevuto.
+- **Il patto sulla musica**: ascolta chi vuole dormire e chi vuole lavorare, poi mettili d'accordo.
+- **Pane di notte**, fila al gelato, serate ai lidi, discoteca sulla sabbia (scalzi).
+- **Alle quattro e mezza al porto**: Peppe cerca due braccia.
+- **La giornata delle botteghe**, con le locandine e i timbri.
+- **Il centro commerciale** fuori città, che la domenica svuota il centro.
+- Al banco o al tavolo, l'appuntamento dal barbiere, le bollette in tabaccheria, i commenti dell'edicolante.
+- Se cadi male, si crepa lo schermo del telefono.
+- **Corretto**: le strade con lo stesso nome nei paesi vicini non vengono più scambiate per quelle di Trapani (la passeggiata dei ragazzi in via Torrearsa finiva a quattro chilometri).
+
 ### La casa, gli ultimi pezzi (fase 21)
 - **Il trasloco**: furgone davanti al portone, scatoloni in braccio. Dentro ci sono il letto, il tavolo, due sedie e una foto.
 - **Il catalogo dei mobili**: scegli per stanza, guarda se ci sta, aspetta chi monta. Avanza sempre una vite.

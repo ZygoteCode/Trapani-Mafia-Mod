@@ -80,6 +80,14 @@ public final class LotLife {
 
 	public static volatile Vuoti vuoti;
 
+	/** Who says whether the shutter of a shop that has no name on the map is up at an hour (phase 22 [CO-49, CO-50]): shops open and shut for good over the years, some are rented by a player. */
+	public interface Anonime {
+		/** @param born whether the town was built with that shutter going up in the morning; {@code town} the town it is of, null for the city. Null where the habits of always hold. */
+		Boolean su(long ref, int lot, long seed, boolean born, int x, int z, String town, long day, double hour);
+	}
+
+	public static volatile Anonime anonime;
+
 	/** The number a house goes by for its habits. */
 	public static long seme(Building b, int li) {
 		return CityHash.mix(b.osmRef() * 131 + li);
@@ -322,6 +330,11 @@ public final class LotLife {
 		}
 		switch (p.thing) {
 			case ROLLER -> {
+				Anonime who = kind == null && trade == null ? anonime : null;
+				Boolean told = who == null ? null : who.su(ref, lot, seed, p.flag, x, z, town, m.day, m.hour);
+				if (told != null) {
+					return told;
+				}
 				// the ones that are always down hide a shop that has closed for good, unless the map has one there
 				return (p.flag || kind != null) && !shut(m.day) && open(m, 0.1);
 			}

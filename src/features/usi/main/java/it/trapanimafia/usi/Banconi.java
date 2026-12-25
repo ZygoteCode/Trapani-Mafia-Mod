@@ -10,6 +10,7 @@ import it.trapanimafia.residents.model.Abito;
 import it.trapanimafia.residents.model.Contatto;
 import it.trapanimafia.residents.model.Gesto;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
@@ -50,6 +51,17 @@ final class Banconi {
 
 	/** The barman bangs the filter, the steam blows, the cup comes: two seconds of scene for a euro and twenty. */
 	private static boolean coffee(ServerPlayer p, ServerLevel level, BlockPos pos, BlockState state) {
+		BlockPos table = AlTavolo.tavolo(p, level, pos);
+		if (table != null) { // «Al banco o s'assittassi?»
+			it.trapanimafia.core.Scelte.chiedi(p, Component.translatable("trapani_mafia.usi.caffe.dove"), Component.translatable("trapani_mafia.usi.caffe.domanda", it.trapanimafia.economy.Money.format(AlTavolo.TAVOLO)), java.util.List.of(
+					new it.trapanimafia.core.Scelte.Opzione(Component.translatable("trapani_mafia.usi.caffe.banco"), q -> alBanco(q, level, pos)),
+					new it.trapanimafia.core.Scelte.Opzione(Component.translatable("trapani_mafia.usi.caffe.tavolo"), q -> AlTavolo.ordina(q, level, pos, table, Usi.near(level, pos, VOICE, e -> EconomyFeature.sells(e, COFFEE))))));
+			return true;
+		}
+		return alBanco(p, level, pos);
+	}
+
+	private static boolean alBanco(ServerPlayer p, ServerLevel level, BlockPos pos) {
 		CittadinoEntity who = Usi.near(level, pos, VOICE, e -> EconomyFeature.sells(e, COFFEE));
 		if (who == null) {
 			Usi.tell(p, "nobody");

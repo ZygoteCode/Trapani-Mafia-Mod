@@ -1,0 +1,85 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "0": "trapani_mafia:block/arredi/sera",
+  "1": "trapani_mafia:block/arredi/pista_colori",
+  "particle": "trapani_mafia:block/arredi/sera"
+ },
+ "elements": [
+  {
+   "name": "piastra",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    0.9,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      12.125,
+      4.125,
+      13.875,
+      4.2375
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      12.125,
+      4.125,
+      13.875,
+      4.2375
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      12.125,
+      4.125,
+      13.875,
+      4.2375
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      12.125,
+      4.125,
+      13.875,
+      4.2375
+     ],
+     "texture": "#0"
+    }
+   }
+  },
+  {
+   "name": "colori",
+   "from": [
+    0,
+    0.9,
+    0
+   ],
+   "to": [
+    16,
+    1,
+    16
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ],
+     "texture": "#1"
+    }
+   }
+  }
+ ]
+}

@@ -136,6 +136,8 @@ I pezzi (`tools/gen_scalo.py` per le scatole, `tools/gen_facce.py` per quello ch
 
 ## Il camerino, la lavagnetta, il distributore (v0.11.0, fase 22)
 
+Le botteghe di quartiere, le serrande che si alzano, la sera e la notte sono in [COMMERCIO.md](COMMERCIO.md).
+
 - **Camerino e specchio da terra** (`Prova`, `CamerinoScreen`): ci si vede addosso i capi del negozio, si gira la figura trascinando, si paga e si indossa subito.
 - **Lavagnetta** (`Avvisi.blackboard`): un clic dice il nome del negozio, l'orario di oggi, perché è chiuso, lo sconto dei saldi.
 - **Distributore automatico** (`Distributore`, `DistributoreScreen`): nove molle, prezzi un po' più alti del negozio, aperto sempre.

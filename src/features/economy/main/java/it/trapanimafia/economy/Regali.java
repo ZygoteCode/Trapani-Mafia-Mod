@@ -34,6 +34,11 @@ public final class Regali implements DialogueOptions.Provider {
 		DONI.put("trapani_mafia:pupo", 8);
 		DONI.put("trapani_mafia:torrone", 5);
 		DONI.put("minecraft:book", 7);
+		DONI.put("trapani_mafia:sapone_sale", 5);
+		DONI.put("trapani_mafia:bambola_pezza", 6);
+		DONI.put("trapani_mafia:trenino_legno", 6);
+		DONI.put("trapani_mafia:gioco_oca", 6);
+		DONI.put("trapani_mafia:strummula", 5);
 	}
 
 	static void register() {
@@ -97,7 +102,16 @@ public final class Regali implements DialogueOptions.Provider {
 		}
 		boolean feast = CityCalendar.weekday(day) == 6 || CityCalendar.holiday(day) || !CityCalendar.festa(day).isEmpty(), birthday = it.trapanimafia.residents.model.Eta.compie(r.id(), day);
 		rel.remember("regalo:" + day);
-		rel.changeAffinity(vale(DONI.get(gift), who, gift, feast || birthday, lately) + (birthday ? 4 : 0)); // on a birthday it is the thought that counts, and the present too
+		boolean toy = it.trapanimafia.economy.shop.Articoli.GIOCATTOLI.contains(gift) && r.identity().age() < 12;
+		if (toy) { // the parents see it too (phase 22 [CO-34])
+			for (java.util.UUID parent : r.family().parents()) {
+				Resident of = ResidentsFeature.resident(parent);
+				if (of != null) {
+					of.relation(p.getUUID()).changeAffinity(3);
+				}
+			}
+		}
+		rel.changeAffinity(vale(DONI.get(gift), who, gift, feast || birthday, lately) * (toy ? 2 : 1) + (birthday ? 4 : 0)); // on a birthday it is the thought that counts, and the present too
 		ResidentsFeature.markDirty();
 		boolean loved = adora(who, gift);
 		npc.gesture(loved ? Gesto.STRETTA_DI_MANO : Gesto.SALUTA);
