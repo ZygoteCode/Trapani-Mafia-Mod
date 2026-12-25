@@ -382,6 +382,7 @@ PIECES = {
     "cartello_diciotto": dict(names=('Cartello «Sotto i diciotto, chinotto»', '“Under Eighteen, Chinotto” Sign', 'Cartellu «Sutta i diciottu, chinottu»'), sound="wood", hard=0.2, soft=True, shape=[3, 2, 15, 13, 12, 16]),
     "locandina_botteghe": dict(names=('Locandina «Botteghe a testa alta»', '“Shops Hold Their Heads High” Poster', 'Locannina «Putìi a testa àuta»'), sound="wood", hard=0.2, soft=True, shape=[1, 0, 15, 15, 16, 16]),
     # the shops that open where a rolling shutter is down (phase 22 [CO-22...CO-50])
+    "bottega_aperta_ufficio": dict(names=("Ufficio aperto", "Open Office", "Ufficiu graputu"), parts=WIDE[:9], sound="glass", hard=1.5, light=9),
     "bottega_aperta_pane": dict(names=('Panificio aperto', 'Open Bakery', 'Panificiu graputu'), parts=WIDE[:9], sound="glass", hard=1.5, light=9),
     "bottega_aperta_dolci": dict(names=('Pasticceria aperta', 'Open Pastry Shop', 'Pasticcirìa graputa'), parts=WIDE[:9], sound="glass", hard=1.5, light=9),
     "bottega_aperta_gelati": dict(names=('Gelateria aperta', 'Open Ice-Cream Shop', 'Gilatirìa graputa'), parts=WIDE[:9], sound="glass", hard=1.5, light=9),

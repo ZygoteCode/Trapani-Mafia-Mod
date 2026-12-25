@@ -35,6 +35,11 @@
 - **La cooperativa Sei Zappe**: porti la roba, prendi subito una parte, il resto a fine anno. In assemblea una testa, un voto. Vale anche per la proposta della cena.
 - **Camere e tavola in campagna**: una casa di tufo tra i filari, la pergola, la colazione con le tue marmellate, la cena del sabato e il libro degli ospiti, che non perdona.
 - **I negozi ti guardano**: se vendi tanto e a poco, abbassano anche loro.
+- **L'impresa ha un ufficio vero**, su una strada vera: la serranda si alza la mattina, la targa ha il tuo nome, dentro ci sono le scrivanie. E la vicina porta il caffè.
+- **Chi lavora con te ha un nome**, un carattere, un contratto e delle ferie. Dagliele.
+- **Commesse e fatture**: c'è chi paga in tempo, chi se lo dimentica, e chi non paga mai.
+- **Soci**: fino a cinque giocatori nella stessa impresa, con quote e voti.
+- **Aprire allo sportello**: un numero, quattro carte, una marca da bollo che manca sempre.
 - **Origano e finocchietto** intorno ai paesi: un mazzetto, e la radice resta.
 - **La mappa catastale nel telefono**: tocca un quadratino e vedi il campo, i vicini, la strada.
 - **La terra cambia prezzo** ogni anno. Se il bando va male, chiedi di rifare i conti: qualche volta erano sbagliati.

@@ -610,7 +610,7 @@ Il sindaco eletto dai giocatori e dai cittadini, i consigli, le campagne, il vot
 
 **L'impresa** [IT-34-41]
 ✅ **L'impresa** [IT-34, IT-35, IT-36, IT-37, IT-39, IT-40, IT-41] (v0.11.0: `provincia/impresa`: quattro forme con rischi diversi, quattro carte in quattro giorni, cassa separata dal portafoglio, forfettario e ordinario con acconto e saldo, commercialista, fino a tre dipendenti con contratto, prestito, diffida, sospensione, liquidazione con l'ordine dei creditori e ripartenza. Le soglie sono quelle dello studio, ancora `verificato: false`).
-⏳ L'ufficio con gli arredi e la targa [IT-38]; ruoli diversi, ferie e malattia; le fatture una per una; lo sportello di persona.
+✅ **L'ufficio, le persone, le fatture, lo sportello** [IT-35, IT-37, IT-38, IT-39] (25 dicembre 2026, [docs/TERRA.md](TERRA.md): un locale vuoto o un garage vero su una strada del comune diventa ufficio: la serranda si alza in orario, la targa d'ottone ha il nome dell'impresa, dietro ci sono le stanze con le scrivanie, e tutto torna com'era quando lo si lascia; quattro ruoli, contratti a tempo indeterminato, a termine e di apprendistato, candidati presi tra i cittadini senza lavoro, ferie, malattie, aumenti, chi si stufa se ne va; commesse a casse e fatture numerate con chi paga, chi tarda e chi non paga; le quattro carte dell'apertura allo sportello del municipio in una mattina, se c'è tutto).
 
 **I settori del territorio** [IT-42-47]
 ✅ **Sei mestieri** [IT-42, IT-44, IT-45, IT-46, IT-47] (v0.11.0: `Settore`: conserve ovunque; sale, corallo con le carte in regola, pesce sotto sale, marmo e gite in barca nei paesi in cui hanno senso; ognuno con materia, stagione, deperimento e il suo edificio).
@@ -618,7 +618,8 @@ Il sindaco eletto dai giocatori e dai cittadini, i consigli, le campagne, il vot
 
 **Legge, antimafia e città** [IT-48-55]
 ✅ **Chi denuncia non è solo** [IT-48, IT-50] (v0.11.0: qualcuno può chiedere soldi a un'impresa che va bene; pagare non è previsto: si denuncia con l'associazione, il Fondo di solidarietà rimborsa i danni e il paese compra di più. Chi è nella white list non viene avvicinato e può partecipare alle gare del Comune, con buste, ribasso anomalo, penali).
-⏳ Il racket sui poderi; l'usura e il mutuo del Fondo [IT-49]; il lavoro dei giocatori nella cooperativa «Terra Ritrovata» [IT-51]; le società tra giocatori [IT-52]; le fiere e la Camera di Commercio [IT-54: lo spaccio del Consorzio agrario c'è, uno per paese].
+⏳ Il racket sui poderi; l'usura e il mutuo del Fondo [IT-49]; il lavoro dei giocatori nella cooperativa «Terra Ritrovata» [IT-51]; le fiere e la Camera di Commercio [IT-54: lo spaccio del Consorzio agrario c'è, uno per paese].
+✅ **Le società tra giocatori** [IT-52] (25 dicembre 2026: fino a cinque soci; quote del 20% nelle società, una testa un voto nella cooperativa; si votano utili, prestiti, chiusura, chi entra e chi amministra; chi esce riprende la sua parte).
 ✅ **Il mercato di ogni paese** [IT-53] (25 dicembre 2026: quanto di quello che un comune compra viene da chi gioca, genere per genere, con il grafico nel telefono; chi vende tanto e a poco fa scendere i prezzi dei negozi e se lo sente dire; oltre il 60% per otto giorni il Comune chiede di lasciare spazio).
 ✅ **Le colture di ogni comune** [IT-55] (25 dicembre 2026: la mappa della provincia nel telefono, ogni comune nel colore di ciò di cui vive di più, con parte, prezzo di oggi, annata e prezzo della terra).
 

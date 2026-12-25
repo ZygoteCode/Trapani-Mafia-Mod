@@ -207,8 +207,18 @@ public final class Restituiti {
 		}
 	}
 
+	/** Whether all the rooms of a plan can be looked at now. */
+	public static boolean vicino(ServerLevel city, Piano plan) {
+		return plan.cells.stream().noneMatch(c -> city.getChunkSource().getChunkNow(c.x >> 4, c.z >> 4) == null);
+	}
+
+	/** The rooms as they were before: for who gives them back (the offices of the enterprises, phase 25 [IT-38]). */
+	public static int riporta(ServerLevel city, Piano plan) {
+		return furnish(city, new Piano(plan.cells.stream().map(c -> new Cella(c.x, c.y, c.z, c.after, c.before)).toList(), plan.people));
+	}
+
 	/** Empties the rooms of what the generator had put there, and furnishes them again; what is no longer as it was is somebody's, and stays. */
-	private static int furnish(ServerLevel city, Piano plan) {
+	public static int furnish(ServerLevel city, Piano plan) {
 		int flags = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS;
 		List<Cella> ours = new ArrayList<>();
 		BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
@@ -229,6 +239,11 @@ public final class Restituiti {
 			}
 		}
 		return ours.size();
+	}
+
+	/** The block of a name as the plans write it; a null is air. */
+	public static BlockState stato(String name) {
+		return state(name);
 	}
 
 	private static BlockState state(String name) {

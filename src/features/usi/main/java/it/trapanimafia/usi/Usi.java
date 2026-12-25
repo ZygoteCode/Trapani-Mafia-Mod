@@ -37,6 +37,9 @@ public final class Usi {
 	/** Who else receives at a desk by a door ({@code banco_piantone}), for the features that come after this one: the fire brigade. The first that answers has answered. */
 	public static final java.util.List<Uso> BANCO = new java.util.concurrent.CopyOnWriteArrayList<>();
 
+	/** Who else has something to do at the window of a town hall, when it is one's turn: the papers of an enterprise (phase 25 [IT-35]). The first that answers has answered. */
+	public static final java.util.List<Predicate<ServerPlayer>> COMUNE = new java.util.concurrent.CopyOnWriteArrayList<>();
+
 	private Usi() {
 	}
 

@@ -124,7 +124,9 @@ final class Banchi {
 		clerk.gesture(Gesto.SERVE);
 		Dialogue.say(clerk, clerk.resident(), p, "sportello_prego", null);
 		if (Luogo.trade(pos) == Trade.TOWNHALL) {
-			ServerPlayNetworking.send(p, new Apri("app:comune"));
+			if (Usi.COMUNE.stream().noneMatch(one -> one.test(p))) {
+				ServerPlayNetworking.send(p, new Apri("app:comune"));
+			}
 		} else {
 			CASH.put(p.getUUID(), pos.immutable());
 			ServerPlayNetworking.send(p, new Apri("bancomat"));

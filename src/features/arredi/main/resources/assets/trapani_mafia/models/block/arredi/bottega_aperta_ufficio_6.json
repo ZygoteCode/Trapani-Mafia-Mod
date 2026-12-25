@@ -1,0 +1,72 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/vetrine/bottega_aperta_ufficio.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "1": "trapani_mafia:block/arredi/bottega_merce",
+    "particle": "trapani_mafia:block/arredi/bottega_aperta_ufficio"
+  },
+  "elements": [
+    {
+      "name": "merce_43",
+      "from": [
+        11.1,
+        -0.6,
+        12.1
+      ],
+      "to": [
+        14.5,
+        3.4,
+        14.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            2.125,
+            8.55,
+            2.625
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            8.125,
+            2.125,
+            8.45,
+            2.625
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            8.125,
+            2.125,
+            8.45,
+            2.625
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            8.125,
+            2.125,
+            8.55,
+            2.45
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            8.125,
+            2.125,
+            8.55,
+            2.45
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

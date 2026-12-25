@@ -85,6 +85,9 @@ public final class PaginaImpresa {
 			w.testo(t("niente_fido"));
 		}
 		w.riga();
+		if (i.forma() != Forma.INDIVIDUALE) {
+			w.tasto(t("tasto.soci", i.societa.altri.size() + 1), "impresa:soci");
+		}
 		w.tasto(t("tasto.chiudi"), "impresa:chiudi");
 		return w.pagina("impresa");
 	}
@@ -140,13 +143,16 @@ public final class PaginaImpresa {
 		if (i.ortaggi + s.lotto() <= s.magazzino()) {
 			w.tasto(t("tasto.compra", s.lotto(), Money.format(s.lotto() * s.materia())), "impresa:compra");
 		}
-		w.dato(t("dipendenti"), Component.literal(i.dipendenti + " / " + Impresa.DIPENDENTI));
+		w.dato(t("dipendenti"), Component.literal(i.dipendenti + " / " + i.posti(Addetto.OPERAIO)));
 		w.piccolo(t("dipendenti_come", s.aPersona(), Money.format(Forma.cents("giornata"))));
-		if (i.dipendenti < Impresa.DIPENDENTI) {
-			w.tasto(t("tasto.assumi"), "impresa:assumi");
+		long asks = i.addetti.stream().filter(a -> a.vuole >= 0).count();
+		if (asks > 0) {
+			w.avviso(t(asks == 1 ? "uno_chiede" : "alcuni_chiedono", asks));
 		}
-		if (i.dipendenti > 0) {
-			w.tasto(t("tasto.preavviso"), "impresa:preavviso");
+		w.tasto(t("tasto.gente", i.addetti.size()), "impresa:gente");
+		w.tasto(t(i.ufficio == null ? "tasto.cerca_ufficio" : "tasto.vedi_ufficio"), "impresa:ufficio");
+		if (i.ufficio != null || i.inMano(i.giorno) > 0) {
+			w.tasto(t("tasto.clienti", i.inMano(i.giorno)), "impresa:clienti");
 		}
 	}
 

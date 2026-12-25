@@ -90,6 +90,18 @@ public final class Serrande implements LotLife.Anonime {
 		occupati = Map.copyOf(all);
 	}
 
+	/** Whether a shop without a name has somebody of ours. */
+	public static boolean occupato(String id) {
+		return occupati.containsKey(id);
+	}
+
+	/** Nobody of ours is there any more. */
+	public static void libera(String id) {
+		Map<String, Ore> all = new HashMap<>(occupati);
+		all.remove(id);
+		occupati = Map.copyOf(all);
+	}
+
 	private static Stato stato(long seed, boolean born, int x, int z, long day) {
 		return Ricambio.di(seed, born, centro(x, z), day, y -> insieme.getOrDefault(y, 0) / 100.0);
 	}
@@ -187,6 +199,11 @@ public final class Serrande implements LotLife.Anonime {
 	/** The fronts of the shops without a name of a square. Any thread. */
 	public static List<Fronte> vetrine(CityRepository.Loaded data, int x0, int z0, int side) {
 		return Facciate.del(data, Serrande::paese, x0, z0, side).stream().filter(f -> f.luogo() == null && (f.vetrina() || tipo(f) != null)).toList();
+	}
+
+	/** The fronts of a square with a rolling shutter and only a garage behind it: they can become something else (the offices of the enterprises, phase 25 [IT-38]). Any thread. */
+	public static List<Fronte> garage(CityRepository.Loaded data, int x0, int z0, int side) {
+		return Facciate.del(data, Serrande::paese, x0, z0, side).stream().filter(f -> f.luogo() == null && !f.vetrina() && !f.saracinesche().isEmpty() && tipo(f) == null).toList();
 	}
 
 	/** What hangs on some of those shops on a day: whose they are now, or how it goes with them. The towns write their own boards. */

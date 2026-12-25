@@ -7,8 +7,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * An enterprise (phase 25 [IT-27, IT-34 to IT-41]): its papers, its till, its books, the taxes with their two dates, who works there, the workshop where the preserves are made as the rules want, the loan, and
- * what happens when it does not hold. It has its own till, so it lives a day at a time also when nobody is there. Saved as its fields; money in cents. Pure.
+ * An enterprise (phase 25 [IT-27, IT-34 to IT-41]): its papers, its till, its books, the taxes with their two dates, who works there one by one, the workshop where the preserves are made as the rules want,
+ * the office with its clients and its invoices, the loan, and what happens when it does not hold. It has its own till, so it lives a day at a time also when nobody is there. Saved as its fields; money in cents. Pure.
  */
 public final class Impresa {
 	/** The papers, in order; a day each. */
@@ -66,6 +66,15 @@ public final class Impresa {
 	public boolean lista;
 	/** When it was closed, or -1. */
 	public long cessata = -1;
+	/** Who works there, one by one; those of the workshop are as many as {@code dipendenti}, whoever counts them. */
+	public List<Addetto> addetti = new ArrayList<>();
+	/** The office, or null; what has been ordered, what is still to be paid; the number of the last invoice. */
+	public Ufficio ufficio;
+	public List<Commessa> commesse = new ArrayList<>();
+	public List<Fattura> fatture = new ArrayList<>();
+	public int numeroFattura;
+	/** Who else owns a part of it, and what they vote. */
+	public Societa societa = new Societa();
 	/** What has happened and has still to be told, as "key" or "key|number". */
 	public List<String> notizie = new ArrayList<>();
 
@@ -86,6 +95,81 @@ public final class Impresa {
 
 	public Settore settore() {
 		return Settore.di(settore);
+	}
+
+	/** Whether somebody owns it, all or in part. */
+	public boolean di(String who) {
+		return chi.equals(who) || societa.di(who) != null;
+	}
+
+	/** The name of one of those who own it. */
+	public String nomeDi(String who) {
+		return societa.di(who) != null ? societa.di(who).nome : nome.startsWith("Ditta ") ? nome.substring(6) : nome;
+	}
+
+	/** Whether somebody runs it: they decide what is done every day. */
+	public boolean guida(String who) {
+		return societa.guida.isEmpty() ? chi.equals(who) : societa.guida.equals(who);
+	}
+
+	/** In a cooperative every head counts one. */
+	public boolean teste() {
+		return forma() == Forma.COOPERATIVA;
+	}
+
+	/** What it is worth, more or less: what is in the till and on the shelves, less what it owes. */
+	public long valore() {
+		return Math.max(0, cassa + crediti() / 2 + barattoli * settore().prezzo() / 3 - debito() - prestito);
+	}
+
+	/** What who comes in puts in the till for a part of it: never less than a hundred euros. */
+	public long ingresso() {
+		return teste() ? Math.max(10_000, forma().capitale() / 4) : Math.max(10_000, Math.round(valore() * Societa.PARTE / (100.0 - Societa.PARTE) / 100) * 100);
+	}
+
+	/** Somebody comes in with their money. */
+	public boolean entra(String who, String name, long day) {
+		if (!attiva() || forma() == Forma.INDIVIDUALE || di(who) || societa.altri.size() >= Societa.SOCI - 1 || !teste() && societa.quota(chi, chi, false) <= Societa.PARTE) {
+			return false;
+		}
+		Societa.Socio s = new Societa.Socio();
+		s.chi = who;
+		s.nome = name;
+		s.dal = day;
+		cassa += ingresso();
+		if (!teste()) { // everybody gives up a little of theirs
+			societa.altri.forEach(o -> o.quota = o.quota * (100 - Societa.PARTE) / 100);
+			s.quota = Societa.PARTE;
+		}
+		societa.altri.add(s);
+		return true;
+	}
+
+	/** Somebody goes away with their part of what it is worth, a tenth less, as far as there is money in the till. @return what they have; -1 when they own no part */
+	public long recede(String who) {
+		Societa.Socio s = societa.di(who);
+		if (s == null) {
+			return -1;
+		}
+		long worth = Math.max(0, valore() * societa.quota(who, chi, teste()) / 100 * 9 / 10), now = Math.min(worth, Math.max(0, cassa - debito()));
+		cassa -= now;
+		long all = now + s.daDare;
+		societa.altri.remove(s);
+		if (societa.guida.equals(who)) {
+			societa.guida = "";
+		}
+		if (societa.mozione != null && (societa.mozione.da.equals(who) || societa.mozione.su.equals(who))) {
+			societa.mozione = null;
+		}
+		if (societa.mozione != null) {
+			societa.mozione.voti.remove(who);
+		}
+		return all;
+	}
+
+	/** Those who work there hear when who owns it does not agree. */
+	public void litigio() {
+		addetti.forEach(a -> a.umore -= 4);
 	}
 
 	public boolean attiva() {
@@ -111,6 +195,21 @@ public final class Impresa {
 		return true;
 	}
 
+	/** A paper is done, by the net or at the window; with the last one it is open. */
+	void passo(long day) {
+		if (aperta >= 0 || passi >= PASSI.length) {
+			return;
+		}
+		passi++;
+		inCorso = -1;
+		if (passi == PASSI.length) {
+			aperta = annoDal = day;
+			notizie.add("aperta");
+		} else {
+			notizie.add("passo");
+		}
+	}
+
 	// ------------------------------------------------------------------ the days
 
 	public void fino(long day) {
@@ -125,28 +224,38 @@ public final class Impresa {
 			return;
 		}
 		if (inCorso >= 0 && day > inCorso) {
-			passi++;
-			inCorso = -1;
-			if (passi == PASSI.length) {
-				aperta = annoDal = day;
-				notizie.add("aperta");
-			} else {
-				notizie.add("passo");
-			}
+			passo(day);
 		}
 		if (aperta < 0) {
 			return;
 		}
 		boolean works = CityCalendar.weekday(day) < 5 && !CityCalendar.holiday(day);
+		registro(day);
 		boolean begun = laboratorio || ricavi > 0 || scorso > 0; // papers in a drawer cost nothing
-		paga(3, (begun ? forma().alGiorno() : 0) + (studio ? Forma.cents("studio_al_giorno") : 0) + (laboratorio ? settore().affitto() : 0));
-		if (works && dipendenti > 0) {
-			if (!paga(0, paga()) && debiti[0] > 3 * paga()) { // nobody works for nothing
-				dipendenti--;
+		paga(3, (begun ? forma().alGiorno() : 0) + (studio ? Forma.cents("studio_al_giorno") : 0) + (laboratorio ? settore().affitto() : 0) + (ufficio != null ? ufficio.canone : 0));
+		boolean paid = true;
+		if (works && !addetti.isEmpty()) {
+			paid = paga(0, paga());
+			if (!paid && debiti[0] > 3 * paga()) { // nobody works for nothing
+				va(addetti.stream().filter(a -> a.ruolo.equals(Addetto.OPERAIO)).findFirst().orElse(addetti.getLast()));
 				fama = Math.max(0, fama - 6);
 				notizie.add("dimissioni");
 			}
 		}
+		for (Addetto a : List.copyOf(addetti)) {
+			racconta(a, a.avanza(day, works, paid), day);
+		}
+		if (ufficio != null && ufficio.disdetta >= 0 && day >= ufficio.disdetta) {
+			cassa += ufficio.deposito;
+			ufficio = null;
+			for (Addetto a : List.copyOf(addetti)) {
+				if (a.ruolo.equals(Addetto.UFFICIO)) {
+					va(a);
+				}
+			}
+			notizie.add("ufficio_reso");
+		}
+		clienti(day, works);
 		if (gara != null) {
 			lavoraGara(day, works);
 		}
@@ -174,7 +283,189 @@ public final class Impresa {
 
 	/** What a day of all who work there costs, contributions and all; in a cooperative they are its members and take a little less, but part of the profit. */
 	public long paga() {
-		return Math.round(dipendenti * Forma.cents("giornata") * (forma() == Forma.COOPERATIVA ? 0.88 : 1));
+		long sum = 0;
+		int hands = 0;
+		for (Addetto a : addetti) {
+			if (!a.ruolo.equals(Addetto.OPERAIO) || hands++ < dipendenti) {
+				sum += a.paga();
+			}
+		}
+		return Math.round((sum + Math.max(0, dipendenti - hands) * Forma.cents("giornata")) * (forma() == Forma.COOPERATIVA ? 0.88 : 1));
+	}
+
+	// ------------------------------------------------------------------ who works there
+
+	/** The register and the count say the same: an enterprise that only counted its hands gets somebody without a name for each. */
+	void registro(long day) {
+		int hands = quanti(Addetto.OPERAIO);
+		for (; hands < dipendenti; hands++) {
+			addetti.add(Addetto.qualunque(day));
+		}
+		for (int k = addetti.size() - 1; k >= 0 && hands > dipendenti; k--) {
+			if (addetti.get(k).ruolo.equals(Addetto.OPERAIO)) {
+				addetti.remove(k);
+				hands--;
+			}
+		}
+	}
+
+	public int quanti(String role) {
+		return (int) addetti.stream().filter(a -> a.ruolo.equals(role)).count();
+	}
+
+	/** Those of a role who are there on a day. */
+	public int presenti(String role, long day) {
+		return (int) addetti.stream().filter(a -> a.ruolo.equals(role) && a.presente(day)).count();
+	}
+
+	/** How many of a role there can be: the workshop holds three, five when an office finds it clients, the counter and the wheel one, the office one for each desk. */
+	public int posti(String role) {
+		return switch (role) {
+			case Addetto.OPERAIO -> !laboratorio ? 0 : ufficio == null ? DIPENDENTI : DIPENDENTI + 2; // with an office there is work for more
+			case Addetto.UFFICIO -> ufficio == null ? 0 : ufficio.scrivanie;
+			default -> laboratorio ? 1 : 0;
+		};
+	}
+
+	/** Takes somebody on. @return whether there was a place for them */
+	public boolean assume(Addetto a, long day) {
+		if (sospesa() || quanti(a.ruolo) >= posti(a.ruolo)) {
+			return false;
+		}
+		a.comincia(day);
+		addetti.add(a);
+		dipendenti = quanti(Addetto.OPERAIO);
+		return true;
+	}
+
+	/** Somebody goes away. */
+	void va(Addetto a) {
+		addetti.remove(a);
+		dipendenti = quanti(Addetto.OPERAIO);
+	}
+
+	/** What it costs to send somebody away: the days of notice; or what is left of a contract with a day on it. */
+	public long preavviso(Addetto a, long day) {
+		long days = a.scade < 0 ? (long) Forma.numero("preavviso_giorni") : Math.max(0, a.scade - day) * 5 / 7;
+		return days * a.paga();
+	}
+
+	private void racconta(Addetto a, String what, long day) {
+		if (what == null) {
+			return;
+		}
+		if (what.equals("finito") || what.equals("lascia")) {
+			va(a);
+			fama = what.equals("lascia") ? Math.max(0, fama - 3) : fama;
+		}
+		if (!a.nome.isEmpty()) {
+			notizie.add("gente_" + what + "|" + a.nome + "|" + switch (what) {
+				case "malato" -> a.malatoA - day + 1;
+				case "ferie" -> a.spettano();
+				default -> 1;
+			});
+		} else if (what.equals("ferie")) { // nobody one knows: they arrange it among themselves
+			a.concede(day);
+		}
+	}
+
+	// ------------------------------------------------------------------ the clients, the invoices
+
+	/** How many things of the clients there are to look after: the orders, and who has not paid in time. */
+	public int inMano(long day) {
+		return commesse.size() + (int) fatture.stream().filter(f -> f.scaduta(day)).count();
+	}
+
+	/** What is still to come in. */
+	public long crediti() {
+		return fatture.stream().mapToLong(f -> f.cents).sum();
+	}
+
+	private void clienti(long day, boolean works) {
+		int clerks = ufficio == null ? 0 : presenti(Addetto.UFFICIO, day);
+		for (Fattura f : List.copyOf(fatture)) {
+			Fattura.Esito how = f.giorno(day);
+			if (how == Fattura.Esito.PAGATA) {
+				fatture.remove(f);
+				incassa(f.dovuto(day));
+				if (f.scaduta(day)) {
+					notizie.add("fattura_pagata|" + f.numero + "|" + f.dovuto(day));
+				}
+			} else if (how == Fattura.Esito.PERSA) {
+				fatture.remove(f);
+				notizie.add("fattura_persa|" + f.numero + "|" + f.cents);
+			} else if (day == f.scade + 2 && f.legale < 0) {
+				if (clerks > 0) {
+					f.solleciti++; // the office does it by itself, with all the courtesy there is
+				} else {
+					notizie.add("fattura_scaduta|" + f.numero + "|" + f.cents);
+				}
+			}
+		}
+		for (Commessa c : List.copyOf(commesse)) {
+			if (clerks > 0) {
+				c.accettata = true;
+			}
+			if (c.accettata && barattoli >= c.pezzi && works && clerks > 0) {
+				spedisce(c, day);
+			} else if (day > c.entro) {
+				commesse.remove(c);
+				if (c.accettata) { // promised, and not kept
+					paga(3, Math.round(c.cents * Forma.numero("commessa_penale_percento") / 100));
+					fama = Math.max(0, fama - 6);
+					notizie.add("commessa_mancata|" + c.cliente + "|" + c.comune);
+				}
+			}
+		}
+		if (ufficio == null || !laboratorio || sospesa() || !works || inMano(day) >= Ufficio.clienti(clerks) || tiro(day, 21) >= 45 + fama / 3) {
+			return;
+		}
+		boolean far = presenti(Addetto.GUIDA, day) > 0;
+		List<String> towns = it.trapanimafia.core.provincia.Comuni.IDS;
+		Commessa c = new Commessa();
+		long h = CityHash.mix(chi.hashCode() * 77L ^ day * 0x9E3779B97F4A7C15L);
+		List<String> who = Commessa.clienti(settore());
+		c.cliente = who.get((int) Math.floorMod(h, (long) who.size()));
+		c.comune = far && Math.floorMod(h >>> 8, 3L) != 0 ? towns.get((int) Math.floorMod(h >>> 16, (long) towns.size())) : comune;
+		if (c.cliente.equals("fuori") && !far) {
+			c.cliente = who.getFirst();
+		}
+		int day1 = Math.max(1, dipendenti) * settore().aPersona() / settore().perPezzo(); // who buys looks at how large one is
+		c.pezzi = Math.max(2, (int) Math.round(day1 * (0.4 + Math.floorMod(h >>> 24, 100L) / 100.0)));
+		c.cents = Math.round(c.pezzi * settore().prezzo() * Forma.numero("commessa_sconto") / 100 * (c.comune.equals(comune) ? 1 : 1.08));
+		c.dal = day;
+		c.entro = day + 5 + Math.floorMod(h >>> 32, 4L);
+		c.accettata = clerks > 0;
+		commesse.add(c);
+		if (clerks == 0) {
+			notizie.add("commessa|" + c.cliente + "|" + c.comune);
+		}
+	}
+
+	/** The cases go out, the invoice with them. */
+	public boolean spedisce(Commessa c, long day) {
+		if (!commesse.contains(c) || !c.accettata || barattoli < c.pezzi) {
+			return false;
+		}
+		commesse.remove(c);
+		barattoli -= c.pezzi;
+		fatture.add(Fattura.di(++numeroFattura, c.cliente, c.comune, c.cents, day));
+		fama = Math.min(100, fama + 1);
+		return true;
+	}
+
+	/** One asks for one's money, politely; the third time through a lawyer, who has their fee. */
+	public boolean sollecita(Fattura f, long day) {
+		if (!fatture.contains(f) || !f.scaduta(day) || f.legale >= 0) {
+			return false;
+		}
+		if (f.solleciti < 2) {
+			f.solleciti++;
+			return true;
+		}
+		paga(3, Forma.cents("fattura_legale"));
+		f.legale = day;
+		return true;
 	}
 
 	/** Pays from the till, or writes it down as owed. */
@@ -211,13 +502,23 @@ public final class Impresa {
 
 	private void produce(long day, boolean works) {
 		if (works) {
-			int hands = dipendenti - (gara != null && gara.vinta ? Math.min(dipendenti, Gara.SERVONO) : 0), can = Math.min(ortaggi, hands * settore().aPersona()), each = settore().perPezzo();
+			// who works for the Comune is not in the workshop, nor who is ill or on holiday
+			int away = gara != null && gara.vinta ? Gara.SERVONO : 0, each = settore().perPezzo();
+			double hands = 0;
+			for (Addetto a : addetti) {
+				if (a.ruolo.equals(Addetto.OPERAIO) && a.presente(day) && away-- <= 0) {
+					hands += a.resa();
+				}
+			}
+			boolean cases = commesse.stream().anyMatch(c -> c.accettata); // a large order is made all in a row
+			int can = Math.min(ortaggi, (int) Math.round(hands * settore().aPersona() * (cases ? Forma.numero("commessa_resa") : 1)));
 			barattoli += can / each;
 			ortaggi -= can / each * each;
 			pulizia = Math.max(0, pulizia - (can > 0 ? 7 : 1));
 		}
 		ortaggi -= ortaggi * settore().scarto() / 100;
-		int sold = Math.min(barattoli, domanda(day));
+		int kept = commesse.stream().filter(c -> c.accettata).mapToInt(c -> c.pezzi).sum(); // what is promised is not for the shelf
+		int sold = Math.clamp(barattoli - kept, 0, domanda(day));
 		barattoli -= sold;
 		incassa(sold * settore().prezzo());
 		if (works && tiro(day, 5) < 11) { // somebody of the health office at the door
@@ -420,7 +721,8 @@ public final class Impresa {
 
 	/** How many pieces are asked for on a day: more by who is known, more before the feasts. */
 	int domanda(long day) {
-		return (int) Math.round((24 + fama * 0.8) * settore().domanda(it.trapanimafia.core.provincia.Tempo.mese(day)) * (0.8 + tiro(day, 7) / 250.0) * (CityCalendar.weekday(day) >= 5 ? 1.25 : 1));
+		return (int) Math.round((24 + fama * 0.8) * settore().domanda(it.trapanimafia.core.provincia.Tempo.mese(day)) * (0.8 + tiro(day, 7) / 250.0) * (CityCalendar.weekday(day) >= 5 ? 1.25 : 1)
+				* (1 + 0.35 * presenti(Addetto.BANCO, day)));
 	}
 
 	/** Money from outside: into the till and into the books. */
@@ -497,8 +799,12 @@ public final class Impresa {
 			debiti[1] += s.importo;
 		}
 		scadenze.clear();
-		cassa += barattoli * settore().prezzo() / 2;
+		cassa += barattoli * settore().prezzo() / 2 + crediti() / 2 + (ufficio == null ? 0 : ufficio.deposito);
 		barattoli = ortaggi = dipendenti = 0;
+		addetti.clear();
+		commesse.clear();
+		fatture.clear();
+		ufficio = null;
 		laboratorio = false;
 		for (int k = 0; k < debiti.length; k++) {
 			long now = Math.min(cassa, debiti[k]);
@@ -516,7 +822,7 @@ public final class Impresa {
 
 	/** Closes it with the books in order. @return what is left in the till, or -1 while something is owed */
 	public long chiude(long day) {
-		if (debito() > 0 || prestito > 0 || gara != null && gara.vinta || !scadenze.isEmpty() || dipendenti > 0) {
+		if (debito() > 0 || prestito > 0 || gara != null && gara.vinta || !scadenze.isEmpty() || dipendenti > 0 || !addetti.isEmpty() || ufficio != null || !fatture.isEmpty()) {
 			return -1;
 		}
 		long due = aperta < 0 ? 0 : tasse(ordinario || forma() != Forma.INDIVIDUALE, ricavi, costi, anni(day));

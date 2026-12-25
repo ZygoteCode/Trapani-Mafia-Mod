@@ -507,6 +507,31 @@ class CityPreviewTest {
 				for (var thing : it.trapanimafia.provincia.podere.Fondo.cose(land, farm, now.day())) {
 					System.out.println("podere " + thing.id() + " " + town.raise(thing));
 				}
+			} else if (v[0].equals("ufficio")) { // ufficio/x/z: the first empty shop or garage of the square becomes the office of an enterprise, rooms and all
+				int px = Integer.parseInt(v[1]), pz = Integer.parseInt(v[2]);
+				var data = it.trapanimafia.world.CityRepository.at(px + 64, pz + 64);
+				var fronts = new java.util.ArrayList<>(it.trapanimafia.realestate.bottega.Serrande.garage(data, px, pz, 128));
+				fronts.addAll(it.trapanimafia.realestate.bottega.Serrande.vetrine(data, px, pz, 128));
+				for (var f : fronts) {
+					if (it.trapanimafia.realestate.bottega.Serrande.chi(f, now.day()) != null || f.saracinesche().isEmpty()) {
+						continue;
+					}
+					var office = it.trapanimafia.provincia.impresa.Ufficio.di(f, 60, 900, now.day());
+					var lot = data.data().buildings().get(office.edificio).lots().get(office.lotto);
+					var plan = it.trapanimafia.world.live.Restituiti.plan(data.data(), data.index(), new it.trapanimafia.world.live.Restituiti.Bene(office.edificio, office.lotto, lot.doorX(), lot.doorZ(), it.trapanimafia.world.gen.interior.Trade.OFFICE));
+					if (plan.people().posts().isEmpty()) {
+						continue;
+					}
+					for (var c : plan.cells()) {
+						town.mette(java.util.Map.of(new net.minecraft.core.BlockPos(c.x(), c.y(), c.z()), it.trapanimafia.world.live.Restituiti.stato(c.after())));
+					}
+					for (var thing : office.cose(now.day())) {
+						up += now.hour() >= thing.from() && now.hour() < thing.to() && town.raise(thing) ? 1 : 0;
+					}
+					var desk = plan.people().posts().getFirst();
+					System.out.println("ufficio in " + office.via + " a " + office.sx + "," + office.livello + "," + office.sz + " verso " + office.verso + ", scrivanie " + plan.people().posts().size() + ", la prima a " + desk.x() + "," + desk.y() + "," + desk.z() + " porta " + office.x + "," + office.z);
+					break;
+				}
 			} else if (v[0].equals("casa")) { // casa/comune/n/rooms[/lavori]: the farmhouse with the rooms to let
 				var house = it.trapanimafia.provincia.vendita.CasaColonica.cosa(v[1] + "/" + v[2], new it.trapanimafia.provincia.vendita.CasaColonica.Aspetto(Integer.parseInt(v[3]), v.length < 5, v.length < 5));
 				var stands = house.fitting(town, m -> m.keySet().stream().allMatch(p -> town.has(p.getX(), p.getZ())));
