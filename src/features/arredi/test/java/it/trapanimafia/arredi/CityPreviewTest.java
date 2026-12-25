@@ -502,6 +502,7 @@ class CityPreviewTest {
 				if (farm != null) {
 					farm.cassette = 2_600;
 					farm.pozzo = farm.consorzio = true;
+					farm.cantina = land.coltura() == it.trapanimafia.provincia.podere.Coltura.VITE ? new it.trapanimafia.provincia.podere.Cantina() : null;
 				}
 				for (var thing : it.trapanimafia.provincia.podere.Fondo.cose(land, farm, now.day())) {
 					System.out.println("podere " + thing.id() + " " + town.raise(thing));

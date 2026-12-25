@@ -36,6 +36,15 @@ final class Town implements BlockGetter {
 		chunks.putAll(built);
 	}
 
+	/** Puts some blocks there, as they are. */
+	void mette(Map<BlockPos, BlockState> blocks) {
+		blocks.forEach((p, s) -> {
+			if (at(p) != null) {
+				at(p).setBlockState(p, s, 0);
+			}
+		});
+	}
+
 	/** Builds what is still missing under some blocks: for who looks at one thing in each of many towns. */
 	void prepara(CityRepository.Loaded city, java.util.Set<BlockPos> blocks) throws Exception {
 		for (BlockPos p : blocks) {

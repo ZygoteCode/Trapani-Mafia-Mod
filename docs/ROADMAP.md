@@ -597,11 +597,11 @@ Il sindaco eletto dai giocatori e dai cittadini, i consigli, le campagne, il vot
 **Frutteto, uliveto, vigna** [IT-16-21]
 ✅ **Potare, zappare, raccogliere, portare** [IT-17, IT-18, IT-19] (v0.11.0: potatura con le cesoie nei mesi giusti, erbacce, sete, un malanno per coltura; raccolta a mano o con una squadra in regola; il trattore va alla cantina o al frantoio, si vendono le olive o si torna con il proprio olio).
 ✅ **Alberi piantati da sé, varietà, capperi, erbe** [IT-16, IT-19, IT-21] (25 dicembre 2026: `Frutteto`: settantacinque terreni nudi, tre per comune, isole comprese; dodici buche e nove specie in quattro età, con fiori, frutti e rami spogli secondo il mese; i primi frutti dopo uno, due, tre o quattro anni di gioco; potare vale il 10%; i capperi si colgono all'alba, ogni due giorni, da maggio a ottobre; origano e finocchietto intorno ai terreni nudi. Nove varietà di uva, olive e agrumi con prezzo, resa e dolcezza propri).
-⏳ La cantina e il vino liquoroso [IT-20].
+✅ **La cantina** [IT-20] (25 dicembre 2026: una stanza di tufo accanto alla propria vigna, fino a quattro botti; il mosto da guardare ogni giorno, il travaso al momento giusto o diventa aceto; vino da bere giovane, oppure con l'acquavite e anni di botte, da fine a vergine; la commissione d'assaggio per la denominazione; si vende la botte imbottigliata, sei bottiglie restano a casa. Il vino si vende e si regala, non si beve).
 
 **Trasformare** [IT-22-27]
 ✅ **Il cortile della salsa** [IT-22, IT-23, IT-24] (v0.11.0: `Salsa`, `Dispensa`: la quadara sui mattoni con quattro momenti da prendere al volo, lo *strattu* e i pomodori secchi che vogliono tre giorni di sole veri del meteo, le melanzane sott'olio; un rito, senza istruzioni; quello che si fa in casa è per casa e per i regali).
-⏳ Marmellate, mandorle sgusciate, torrone fatto da sé, dispensa con gli scaffali [IT-25]. (La voce IT-26 è scartata.)
+✅ **La dispensa e quello che si fa in casa** [IT-24, IT-25] (25 dicembre 2026: mensole da mettere in casa, che si riempiono a vista: ventiquattro vasi, ognuno con la sua durata; mandorle sgusciate, fichi d'India senza spine con i guanti, marmellate di arance e limoni, fichi al sole, capperi sotto sale, torrone solo a Natale; quello che si è fatto vale di più come regalo). (La voce IT-26 è scartata.)
 ✅ **Il laboratorio delle conserve** [IT-27] (v0.11.0: accanto agli orti del comune, con magazzino, pulizia, fama e ispettore dell'ASP: prima avvisa, poi multa)
 
 **Vendere** [IT-28-33]

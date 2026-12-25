@@ -224,6 +224,53 @@ def _():
     return s
 
 
+def vasetto(seed, colour, cloth, light=(255, 214, 120)):
+    """A jar with a cloth on its lid and a label nobody has printed."""
+    def draw():
+        s = Sprite(seed)
+        s.rect(3, 6, 12, 14, colour), s.rect(3, 6, 3, 13, tuple(min(255, c + 40) for c in colour)), s.rect(12, 7, 12, 14, tuple(int(c * 0.7) for c in colour))
+        s.rect(5, 8, 10, 12, (244, 238, 220)), s.rect(6, 9, 9, 9, (150, 128, 104)), s.rect(6, 11, 8, 11, (170, 150, 126)), s.px(4, 7, light)
+        for y in range(2, 6):
+            for x in range(2 + (y < 3), 14 - (y < 3)):
+                s.px(x, y, cloth if (x // 2 + y // 2) % 2 == 0 else (246, 242, 230))
+        s.rect(3, 5, 12, 5, (190, 160, 104))
+        s.outline((58, 38, 24))
+        return s
+    return draw
+
+
+ICONE["marmellata_arance"] = vasetto(2580, (226, 128, 36), (190, 52, 44))
+ICONE["marmellata_limoni"] = vasetto(2581, (238, 206, 62), (62, 108, 150), (255, 246, 190))
+
+
+@icona("fichi_secchi")
+def _():
+    s = Sprite(2582)
+    for x, y in ((4.4, 11), (8.4, 11.6), (12, 10.6), (6.4, 7.6), (10.4, 7.2)):
+        s.ellipse(x, y, 2.4, 1.9, (150, 106, 60)), s.px(int(x), int(y), (196, 152, 96)), s.px(int(x) + 1, int(y) + 1, (112, 74, 40))
+    for x in range(1, 15):
+        s.px(x, 5 if x % 5 == 0 else 14, (210, 176, 112))
+    s.rect(2, 13, 13, 14, (204, 168, 104))
+    s.outline((66, 42, 22))
+    return s
+
+
+def bottiglia(seed, glass, wine, cap, label=(242, 234, 214)):
+    def draw():
+        s = Sprite(seed)
+        s.rect(5, 6, 10, 15, wine), s.rect(5, 6, 5, 14, tuple(min(255, c + 46) for c in wine)), s.rect(10, 7, 10, 15, tuple(int(c * 0.66) for c in wine))
+        s.rect(6, 4, 9, 5, glass), s.rect(7, 1, 8, 4, glass), s.rect(7, 0, 8, 1, cap)
+        s.rect(5, 9, 10, 13, label), s.rect(6, 10, 9, 10, (142, 108, 74)), s.rect(6, 12, 8, 12, (176, 150, 118))
+        s.outline((30, 26, 22))
+        return s
+    return draw
+
+
+ICONE["vino_bianco"] = bottiglia(2583, (168, 186, 104), (214, 202, 116), (206, 172, 84))
+ICONE["vino_rosso"] = bottiglia(2584, (58, 74, 48), (92, 26, 44), (140, 38, 52))
+ICONE["vino_liquoroso"] = bottiglia(2585, (120, 78, 40), (166, 96, 40), (62, 44, 32), (232, 214, 176))
+
+
 def mazzetto(seed, green, top, band):
     def draw():
         s = Sprite(seed)
@@ -351,6 +398,46 @@ for name, seed, build in (("fichi", 3740, dict(colours=("#5E3E68", "#6E4A74", "#
                           ("gelsi", 3744, dict(colours=("#4A1E3E", "#5E2648"), r=2.1, spots=("#80345C", "#2E1228"), tall=True)), ("mandorle_guscio", 3745, dict(colours=("#BC8C56", "#C89A64"), r=2.3, spots=("#94683A",), tall=True)),
                           ("ficodindia_spine", 3746, dict(colours=("#CE462E", "#E89634", "#BE425C"), r=2.6, spots=("#FAF0C4", "#FAF0C4"), tall=True)), ("capperi_freschi", 3747, dict(colours=("#688C48", "#76995A"), r=1.6, spots=("#A0BE76",)))):
     MADE[name] = (mucchio(name, seed, **build), "piatto")
+
+
+def barattolo(name, seed, colour, cloth):
+    def build():
+        t = Thing(name, seed, 64)
+        t.box("vetro", (4, 1, 4), (8, 8.4, 8), lambda side, i, j, w, h: hexc("#F4EFDE") if side == "front" and 2 <= i <= w - 3 and 2 <= j <= h - 3 else shade(hexc(colour), SIDES.get(side, 1.0)))
+        t.box("coperchio", (3.8, 9.4, 3.8), (8.4, 1, 8.4), plain("#C6A15C"))
+        check = lambda side, i, j, w, h: shade(hexc(cloth if (i // 2 + j // 2) % 2 == 0 else "#F6F2E6"), SIDES.get(side, 1.0))  # noqa: E731
+        t.box("telo", (3.4, 10.2, 3.4), (9.2, 1, 9.2), check), t.box("spago", (3.5, 9.6, 3.5), (9, 0.5, 9), plain("#D8BC86"))
+        for k, (x, z) in enumerate(((3.2, 3.2), (11, 3.2), (3.2, 11), (11, 11))):
+            t.box("lembo_%d" % k, (x, 8.4, z), (1.8, 2, 1.8), check)
+        return t
+    return build
+
+
+MADE["marmellata_arance"] = (barattolo("marmellata_arance", 3750, "#E28024", "#BE342C"), "dritto")
+MADE["marmellata_limoni"] = (barattolo("marmellata_limoni", 3751, "#EECE3E", "#3E6C96"), "dritto")
+
+
+@thing("piatto")
+def fichi_secchi():
+    t = Thing("fichi_secchi", 3752, 64)
+    t.box("cannizzo", (1.6, 3, 2.6), (12.8, 0.6, 10.8), lambda side, i, j, w, h: shade(hexc("#D8BC86" if j % 2 else "#BE9C62"), SIDES.get(side, 1.0)))
+    for k, (x, z) in enumerate(((3, 4), (7, 3.6), (11, 4.2), (4.6, 7.6), (9, 7.4), (3.4, 11), (7.6, 10.8), (11.2, 10.4))):
+        t.box("fico_%d" % k, (x - 1.4, 3.6, z - 1.2), (2.8, 1.3, 2.4), ogg.mottled("#966A3C", "#C49860", "#704A28", often=30), turn=(0, k * 23, 0, (x, 4, z)))
+    return t
+
+
+def vetro(name, seed, glass, wine, cap, label="#F2EAD6"):
+    def build():
+        t = Thing(name, seed, 64)
+        t.box("corpo", (5.2, 0, 5.2), (5.6, 9.4, 5.6), lambda side, i, j, w, h: hexc(label) if side == "front" and 3 <= j <= 7 else shade(hexc(wine), SIDES.get(side, 1.0) * (1.16 if i == 0 else 1)))
+        t.box("spalla", (5.9, 9.4, 5.9), (4.2, 1.4, 4.2), plain(glass)), t.box("collo", (7, 10.8, 7), (2, 4, 2), plain(glass)), t.box("capsula", (6.9, 13.4, 6.9), (2.2, 2.2, 2.2), plain(cap))
+        return t
+    return build
+
+
+MADE["vino_bianco"] = (vetro("vino_bianco", 3753, "#A8BA68", "#D6CA74", "#CEAC54"), "dritto")
+MADE["vino_rosso"] = (vetro("vino_rosso", 3754, "#3A4A30", "#5C1A2C", "#8C2634"), "dritto")
+MADE["vino_liquoroso"] = (vetro("vino_liquoroso", 3755, "#784E28", "#A66028", "#3E2C20", "#E8D6B0"), "dritto")
 
 
 def mazzo(name, seed, green, top):

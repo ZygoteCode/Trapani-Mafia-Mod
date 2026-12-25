@@ -39,6 +39,15 @@ public final class Regali implements DialogueOptions.Provider {
 		DONI.put("trapani_mafia:trenino_legno", 6);
 		DONI.put("trapani_mafia:gioco_oca", 6);
 		DONI.put("trapani_mafia:strummula", 5);
+		// what one has made or grown (phase 25 [IT-24]): it counts for more than it costs
+		DONI.put("trapani_mafia:marmellata_arance", 6);
+		DONI.put("trapani_mafia:marmellata_limoni", 6);
+		DONI.put("trapani_mafia:fichi_secchi", 5);
+		DONI.put("trapani_mafia:melanzane_sottolio", 6);
+		DONI.put("trapani_mafia:strattu", 7);
+		DONI.put("trapani_mafia:vino_bianco", 7);
+		DONI.put("trapani_mafia:vino_rosso", 7);
+		DONI.put("trapani_mafia:vino_liquoroso", 10);
 	}
 
 	static void register() {

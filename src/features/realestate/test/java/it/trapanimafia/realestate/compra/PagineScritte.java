@@ -19,7 +19,10 @@ import java.util.Map;
 public final class PagineScritte {
 	private static final Map<String, String> IT = new LinkedHashMap<>();
 
-	static {
+	static { // some things of the game itself, that the mod does not name
+		IT.put("item.minecraft.sugar", "Zucchero");
+		IT.put("item.minecraft.honey_bottle", "Bottiglia di miele");
+		IT.put("item.minecraft.egg", "Uovo");
 		for (String feature : List.of("realestate", "arredi", "world", "core", "residents", "phone", "events", "usi", "civic", "provincia", "vehicles", "personaggi", "food", "economy", "factions", "justice", "missions", "viaggi")) {
 			Path file = radice().resolve("src/features/" + feature + "/main/lang/it_it.json");
 			if (Files.exists(file)) {

@@ -12,6 +12,7 @@ import it.trapanimafia.economy.Money;
 import it.trapanimafia.phone.PhoneService;
 import it.trapanimafia.provincia.Tabella;
 import it.trapanimafia.provincia.attrezzi.Attrezzi;
+import it.trapanimafia.provincia.attrezzi.PaginaAttrezzi;
 import it.trapanimafia.realestate.Pagine;
 import it.trapanimafia.realestate.RealEstateService;
 import it.trapanimafia.realestate.abitare.Abitare;
@@ -61,7 +62,7 @@ public final class OrtiCasa {
 	private static final Map<String, OrtoCasa> ORTI = new HashMap<>();
 	private static final Set<String> DETTI = new HashSet<>();
 	/** What the home page sells, brought to the door. */
-	private static final List<String> PEZZI = List.of("cassone_terra", "cisterna_orto", "compostiera", "capanno_orto");
+	private static final List<String> PEZZI = PaginaAttrezzi.CORTILE;
 
 	private OrtiCasa() {
 	}
@@ -285,7 +286,7 @@ public final class OrtiCasa {
 					p.sendSystemMessage(Component.translatable(K + "casa.vieni").withStyle(ChatFormatting.GRAY));
 					return;
 				}
-				long cost = Tabella.cents("orto_casa." + (w[1].equals("cassone_terra") ? "cassone" : w[1]));
+				long cost = PaginaAttrezzi.prezzo(w[1]);
 				if (EconomyService.pay(p, cost, "trapani_mafia.ledger.orto", "")) {
 					da(p, w[1]);
 				} else {

@@ -262,6 +262,9 @@ public final class PaginaTerre {
 				w.tasto(t("tasto.frantoio_olio"), "podere:porta:olio");
 			}
 		}
+		if (c == Coltura.VITE) {
+			w.tasto(t(o.cantina == null ? "tasto.cantina_apri" : "tasto.cantina_vedi"), "podere:cantina");
+		}
 		w.riga();
 		w.titolo(t("acqua_titolo"));
 		if (o.pozzo) {

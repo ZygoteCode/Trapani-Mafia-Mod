@@ -125,6 +125,8 @@ public final class Terreni implements DialogueOptions.Provider {
 		registraVendita();
 		Campagna.register();
 		Raccolti.register();
+		Cantine.register();
+		Dispense.register();
 		Frutteti.register();
 		Erbe.register();
 		Pagine.register("podere", new Pagine.Libro() {
@@ -221,7 +223,13 @@ public final class Terreni implements DialogueOptions.Provider {
 		return at;
 	}
 
-	private static void salva(MinecraftServer server) {
+	/** A farm when it is of who plays; else null. */
+	static Podere mio(ServerPlayer p, String id) {
+		Podere o = PODERI.get(id);
+		return o != null && o.chi.equals(chi(p)) ? o : null;
+	}
+
+	static void salva(MinecraftServer server) {
 		Map<String, String> all = new HashMap<>(), deals = new HashMap<>();
 		PODERI.forEach((k, o) -> all.put(k, GSON.toJson(o)));
 		TRATTATIVE.forEach((k, a) -> deals.put(k, GSON.toJson(a)));
@@ -248,7 +256,7 @@ public final class Terreni implements DialogueOptions.Provider {
 	}
 
 	/** Something at the edge of a farm is another now: it is put up again. */
-	private static void cambiato(MinecraftServer server) {
+	static void cambiato(MinecraftServer server) {
 		salva(server);
 		SetUps.again();
 	}
@@ -548,7 +556,7 @@ public final class Terreni implements DialogueOptions.Provider {
 
 	/** What one sees of a farm from the road: when it is the same, nothing has to be put up again. */
 	private static String aspetto(Podere o) {
-		return o.cassette / 800 + "/" + (o.cassette > 0) + "/" + (o.attesi > 0) + "/" + (o.potate > 4) + "/" + o.pozzo + "/" + (o.pozzoScavo >= 0) + "/" + o.consorzio + "/" + (o.erba > 85);
+		return o.cassette / 800 + "/" + (o.cassette > 0) + "/" + (o.attesi > 0) + "/" + (o.potate > 4) + "/" + o.pozzo + "/" + (o.pozzoScavo >= 0) + "/" + o.consorzio + "/" + (o.erba > 85) + "/" + (o.cantina != null);
 	}
 
 	private static void rogito(ServerPlayer p, Particella q, Affare a, long day) {
@@ -644,6 +652,11 @@ public final class Terreni implements DialogueOptions.Provider {
 					dice(p, ChatFormatting.RED, "non_rinnova");
 				} else if (paga(p, q.canone(day), "trapani_mafia.ledger.podere_affitto", q)) {
 					o.fino += ANNO;
+				}
+			}
+			case "cantina" -> {
+				if (q.coltura() == Coltura.VITE) {
+					Pagine.apri(p, "cantina:" + q.id());
 				}
 			}
 			case "vendi" -> {
@@ -822,7 +835,7 @@ public final class Terreni implements DialogueOptions.Provider {
 	}
 
 	/** The land whose gate is near a block. */
-	private static Particella vicina(BlockPos at) {
+	static Particella vicina(BlockPos at) {
 		return Particella.tutte().stream().filter(q -> Math.hypot(q.cx() - at.getX(), q.cz() - at.getZ()) < 24).min(java.util.Comparator.comparingDouble(q -> Math.hypot(q.cx() - at.getX(), q.cz() - at.getZ()))).orElse(null);
 	}
 

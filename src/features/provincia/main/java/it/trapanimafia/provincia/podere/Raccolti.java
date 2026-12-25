@@ -20,6 +20,8 @@ public final class Raccolti {
 	/** Those one eats, with how much they fill. */
 	private static final List<String> FRUTTA = List.of("fichi", "limoni", "melograni", "nespole", "gelsi");
 	private static final List<String> ALTRO = List.of("mandorle_guscio", "ficodindia_spine", "capperi_freschi", "origano", "finocchietto");
+	/** What comes in jars and in bottles. */
+	private static final List<String> VASI = List.of("marmellata_arance", "marmellata_limoni", "fichi_secchi", "vino_bianco", "vino_rosso", "vino_liquoroso");
 
 	private Raccolti() {
 	}
@@ -30,6 +32,10 @@ public final class Raccolti {
 		}
 		for (String name : ALTRO) {
 			TrapaniItems.register(name, Item::new, props(name));
+		}
+		for (String name : VASI) {
+			Item.Properties one = props(name).stacksTo(16);
+			TrapaniItems.register(name, Item::new, name.startsWith("vino") ? one : one.food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.6f).build()));
 		}
 	}
 

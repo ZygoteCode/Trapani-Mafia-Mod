@@ -296,6 +296,8 @@ Passi principali:
 
 **Prove senza il gioco della fase 25, terra e frutteto (25 dicembre 2026)**: `CatastoTest` (terra in tutti i comuni, prezzi in ottant'anni, riesame, colture, tutte le mappe catastali), `FruttetoTest` (nove specie per nove anni, chi cura e chi no, capperi all'alba, tutti i fogli in tutti i mesi), `CampagnaInPaeseTest` (trecento piantine e trecento alberi grandi sul terreno generato).
 
+**Prove senza il gioco della fase 25, cantina e dispensa (25 dicembre 2026)**: `CantinaTest` (vino curato e trascurato, aceto, anni e nomi, conti di una botte, sette lavorazioni, durata dei vasi), `CampagnaInPaeseTest` (centodue poderi con cartello, cancello, casotto, cassette, pozzo; cinquantacinque cantine su cinquantasei).
+
 **Anteprime senza il gioco.** `tools/preview_figure.py` fotografa figure vestite su un piano; `tools/gen_foto_gazzetta.py` le mette nei pezzi di città scritti da `CityPreviewTest` (le foto a colori in `reports/gazzetta`, tre scene in `reports/figure`).
 
 ## Non coperto

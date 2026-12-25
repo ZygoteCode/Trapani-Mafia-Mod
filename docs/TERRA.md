@@ -58,6 +58,15 @@ Lo studio è in [studi/IMPRESA_TERRA_LAVORO.md](studi/IMPRESA_TERRA_LAVORO.md). 
 - **Erbe** (`Erbe`, `Campo`): tre ciuffi di finocchietto (marzo-maggio) e tre di origano (maggio-luglio) intorno a ogni terreno; una settimana per ricrescere.
 - **Anteprima**: `TRAPANI_PAESE="frutteto/<comune>/<n>/<anni>"`.
 
+## La cantina e la dispensa (25 dicembre 2026)
+- **Cantina** (`Cantina`, `Botte`, `Cantine`): si apre dalla scheda di una vigna propria, anche in affitto (420 euro, 180 per ogni altra botte). 315 chili d'uva riempiono una botte: 300 bottiglie. Le azioni si fanno al podere, non dal telefono.
+- **I giorni**: quattro di fermentazione, con un'occhiata al giorno (+3 punti, −5 se nessuno viene); travaso dal quarto al settimo; dopo il dodicesimo è aceto. Il vino giovane riposa sette giorni e regge tre anni; quello con l'acquavite è vino dopo un anno, e a due, quattro e cinque anni cambia nome.
+- **L'uva conta**: colta all'inizio della stagione va bene per il vino giovane, alla fine per quello da invecchiare.
+- **Denominazione**: 72 punti su cento; per il vino liquoroso non vale a Pantelleria, Favignana e Alcamo, come dice lo studio. Le tasse e i controlli veri sono molti di più.
+- **Conti provati** (`CantinaTest`): la stessa uva vale 151 euro in cantina sociale, circa 560 in una botte curata, 100 in una trascurata, 1.590 dopo tre anni di botte.
+- **Dispensa** (`Scaffale`, `Catena`, `Dispense`): si compra al Consorzio o dalla pagina della casa e si posa dove si vuole. Le ricette sono in `terra/regole.json` (`catena`), le durate in `dispensa.durata`. Nessuna istruzione per conservare: è un gioco.
+- **Pezzi**: `cantina_podere`, `dispensa_casa_0`…`_3` (`tools/gen_terra.py`).
+
 ## L'impresa (`provincia/impresa`)
 - **Cassa propria**: vive un giorno alla volta anche quando il giocatore non c'è (`Impresa.avanza`). Finché non incassa e non ha un laboratorio non costa nulla.
 - **Vendite**: `Imprese.vende` è il solo passaggio per ciò che si coltiva (poderi, ordini, cassette). Con l'impresa va in cassa e nei libri; senza, si può vendere fino a 2.000 euro l'anno, poi richiamo e trattenuta del 10%.

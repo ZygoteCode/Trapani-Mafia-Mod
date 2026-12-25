@@ -85,9 +85,9 @@ public final class PaginaOrto {
 			w.avviso(t("casa.secco"));
 		}
 		w.riga().titolo(t("casa.compra"));
-		for (String piece : List.of("cassone_terra", "cisterna_orto", "compostiera", "capanno_orto")) {
+		for (String piece : it.trapanimafia.provincia.attrezzi.PaginaAttrezzi.CORTILE) {
 			w.tasto(Component.translatable("trapani_mafia.attrezzi.tasto.compra", Component.translatable("block.trapani_mafia." + piece),
-					Money.format(Tabella.cents("orto_casa." + (piece.equals("cassone_terra") ? "cassone" : piece)))), "orto_casa:compra:" + piece);
+					Money.format(it.trapanimafia.provincia.attrezzi.PaginaAttrezzi.prezzo(piece))), "orto_casa:compra:" + piece);
 		}
 		return w.pagina("orto_casa");
 	}

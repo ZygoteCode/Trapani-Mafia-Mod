@@ -69,6 +69,9 @@ public final class Fondo {
 		if (o.erba > 85) {
 			out.add(uno(data, p, "rovi", 13, 12));
 		}
+		if (o.cantina != null) {
+			out.add(uno(data, p, "cantina_podere", 14, 26));
+		}
 		return out;
 	}
 
@@ -94,7 +97,9 @@ public final class Fondo {
 		boolean crates = piece.startsWith("cassette");
 		double want = n < 2 ? 0 : among ? 3 : crates ? 4.5 : 5 + n * 5 % 8;
 		int side = crates ? 3 : n * 5 % 8;
-		spots.sort(java.util.Comparator.comparingDouble(s -> Math.abs(Math.hypot(s[0], s[1]) - want) + 1.2 * Math.abs(Math.IEEEremainder(Math.atan2(s[1], s[0]) - side * Math.PI / 4, 2 * Math.PI)) * (n < 2 ? 0 : 1) + s[0] * 0.001 + s[1] * 0.0001));
+		// the cellar is a house: beside the road rather than among the vines
+		it.trapanimafia.world.city.Polygon2 field = piece.startsWith("cantina") ? p.bordi(data) : null;
+		spots.sort(java.util.Comparator.comparingDouble(s -> (field != null && field.containsBlock(ox + s[0], oz + s[1]) ? 100 : 0) + Math.abs(Math.hypot(s[0], s[1]) - want) + 1.2 * Math.abs(Math.IEEEremainder(Math.atan2(s[1], s[0]) - side * Math.PI / 4, 2 * Math.PI)) * (n < 2 ? 0 : 1) + s[0] * 0.001 + s[1] * 0.0001));
 		for (int[] s : spots) {
 			int x = ox + s[0], z = oz + s[1];
 			if (places.size() < 90 && libero(data, x, z)) {

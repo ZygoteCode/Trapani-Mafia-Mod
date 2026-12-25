@@ -12,7 +12,7 @@ import java.util.List;
 public final class PaginaAttrezzi {
 	static final String K = "trapani_mafia.attrezzi.";
 	/** What the counter sells for a garden at home, in the order of the sheet: the piece of furniture. */
-	static final List<String> CORTILE = List.of("cassone_terra", "cisterna_orto", "compostiera", "capanno_orto");
+	public static final List<String> CORTILE = List.of("cassone_terra", "cisterna_orto", "compostiera", "capanno_orto", "dispensa_casa_0");
 
 	private PaginaAttrezzi() {
 	}
@@ -29,8 +29,8 @@ public final class PaginaAttrezzi {
 		return a.rotto(worn) ? t("rotto") : Component.literal(a.usi() - worn + " / " + a.usi());
 	}
 
-	static long prezzo(String piece) {
-		return Tabella.cents("orto_casa." + (piece.equals("cassone_terra") ? "cassone" : piece));
+	public static long prezzo(String piece) {
+		return Tabella.cents(piece.startsWith("dispensa_casa") ? "dispensa.prezzo" : "orto_casa." + (piece.equals("cassone_terra") ? "cassone" : piece));
 	}
 
 	/** The shed. @param carried how many tools who reads has with them */

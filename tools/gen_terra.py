@@ -22,7 +22,8 @@ from PIL import Image, ImageDraw
 T = "terra_attrezzi"
 C = "consorzio_agrario"
 G, L = "frutteto", "frutteto_foglie"
-draft.SIZES.update({T: 64, C: 64, G: 64, L: 64})
+V, S = "cantina_podere", "dispensa_casa"
+draft.SIZES.update({T: 64, C: 64, G: 64, L: 64, V: 64, S: 64})
 # the leaves of each: their greens, how thick, how large; what hangs among them
 CHIOME = {
     "mandorlo": (("#7FA05A", "#8DB066", "#6E9150"), 0.74, 1), "fico": (("#4E7E3A", "#5C8C45", "#447033"), 0.8, 2), "limone": (("#3F7030", "#4C8038", "#356028"), 0.82, 1),
@@ -370,10 +371,109 @@ def orchard():
     caper("cappero_verde", full), caper("cappero_frutti", full, 26, 3), caper("cappero_fiori", full, 4, 7), caper("cappero_spoglio", (), stubs=True)
 
 
+# ---------------------------------------------------------------- the cellar and the pantry
+
+def cellar_textures():
+    rng = random.Random(2580)
+    s = Sheet(64, 64, 9120)
+    for y in range(32):
+        for x in range(32):
+            row = y // 8
+            joint = y % 8 == 7 or (x + row * 7) % 13 == 12
+            s.px(x, y, shade(hexc("#A98C5E" if joint else "#D2B682"), (0.9 + rng.random() * 0.16) * (0.94 if y > 24 else 1)))  # blocks of tufa
+    for y in range(16):
+        for x in range(16):
+            s.px(32 + x, y, shade(hexc("#8E5E36"), (0.76 if x % 4 == 3 else 1.04) * (0.94 + rng.random() * 0.1)))  # staves
+            s.px(48 + x, y, shade(hexc("#C0633E"), (0.74 if y % 5 == 4 else 1.1 - 0.05 * (y % 5)) * (1.0 if (x + y // 5 * 3) % 6 else 0.8)))  # tiles
+            r = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+            s.px(32 + x, 16 + y, hexc("#4A3422") if r > 7.4 else shade(hexc("#A8743F"), (0.8 if x % 4 == 3 else 1.04)) if r > 1.2 or y < 8 else hexc("#3A2818"))  # the end of a barrel
+            s.px(48 + x, 16 + y, shade(hexc("#241C18"), 1 + rng.random() * 0.2))  # the dark inside
+    smooth(s, 0, 32, 8, 40, "#4A4F55", 1.14, 0.8), smooth(s, 8, 32, 16, 40, "#5E8E6A", 1.3, 0.7), smooth(s, 16, 32, 32, 40, "#C6A15C", 1.1, 0.84), smooth(s, 32, 32, 40, 40, "#8A2C3E", 1.2, 0.8)
+    s.save(V)
+    s = Sheet(64, 64, 9121)
+    for y in range(16):
+        for x in range(16):
+            s.px(x, y, shade(hexc("#9A7046"), (0.82 if y % 5 == 4 else 1.02) * (0.94 + rng.random() * 0.1)))  # shelves
+            s.px(16 + x, y, shade(hexc("#6E4C30"), (0.8 if x % 5 == 4 else 1.0) * (0.94 + rng.random() * 0.1)))  # the boards behind
+    jars = ("#C8321F", "#E8862A", "#F0CE3A", "#5E7A34", "#6A2A3E", "#8A6A3A", "#3E5A36", "#D8C89A")  # sauce, orange jam, lemon jam, oil, wine, dried figs, capers, white wine
+    for k, c in enumerate(jars):
+        for y in range(8):
+            for x in range(8):
+                s.px(k * 8 + x, 16 + y, shade(hexc("#F4EFE0"), 1) if 3 <= y <= 5 and 2 <= x <= 5 else shade(hexc(c), 1.24 if x == 1 else 0.86 if x > 5 else 1.0))
+    for k, (a, b) in enumerate((("#D8362B", "#F4EFE0"), ("#3D6B8C", "#F4EFE0"), ("#4C8A54", "#F4EFE0"), ("#D9B23A", "#D9B23A"))):  # cloths over the lids, squares; a brass lid
+        for y in range(8):
+            for x in range(8):
+                s.px(k * 8 + x, 24 + y, hexc(a if (x // 2 + y // 2) % 2 == 0 else b))
+    s.save(S)
+
+
+def disc(p, name, cx, cy, z0, z1, r, paint, faces=ALL, other=None):
+    """Something round lying along z: four boxes."""
+    half = r * 0.414
+    for k, (dx, dy, a) in enumerate(((r, half, 0), (half, r, 0), (r, half, 45), (half, r, 45))):
+        d = 0.02 if a else 0
+        p.box("%s_%d" % (name, k), (cx - dx, cy - dy, z0 + d), (cx + dx, cy + dy, z1 - d), paint, faces, other, **(dict(turn=("z", a, (cx, cy, z0))) if a else {}))
+
+
+def barrel(p, name, cx, cy, z0, z1, r):
+    staves, end, hoop = R(V, 32, 0, 48, 16), R(V, 32, 16, 48, 32), R(V, 0, 32, 8, 40)
+    long = z1 - z0
+    disc(p, name, cx, cy, z0, z1, r, staves, SIDES + " up down", {"north": end, "south": end})
+    disc(p, name + "_pancia", cx, cy, z0 + long * 0.26, z1 - long * 0.26, r * 1.09, staves)
+    for k, z in enumerate((z0 + 0.8, z0 + long * 0.26 - 0.6, z1 - long * 0.26 - 0.4, z1 - 1.8)):
+        disc(p, "%s_cerchio_%d" % (name, k), cx, cy, z, z + 1, r * (1.05 if k in (0, 3) else 1.13), hoop, SIDES + " up down")
+
+
+def cellar():
+    """A small cellar: walls of tufa, a wide door on the dark with a barrel in it, another outside on its blocks, a demijohn in its straw."""
+    p = Piece(V, V, ao=False)
+    wall, stave, tile, dark, iron, glass, straw, wine = R(V, 0, 0, 32, 32), R(V, 32, 0, 48, 16), R(V, 48, 0, 64, 16), R(V, 48, 16, 64, 32), R(V, 0, 32, 8, 40), R(V, 8, 32, 16, 40), R(V, 16, 32, 32, 40), R(V, 32, 32, 40, 40)
+    p.box("retro", (1, 0, 29), (31, 21, 31), wall, SIDES), p.box("fianco_a", (1, 0, 4), (3, 21, 29), wall, "east west north"), p.box("fianco_b", (29, 0, 4), (31, 21, 29), wall, "east west north")
+    for k, (z0, z1, y) in enumerate(((8, 26, 22.6), (13, 21, 24))):  # the gables, a step at a time under the tiles
+        p.box("timpano_a_%d" % k, (1, 21 if k == 0 else 22.6, z0), (3, y, z1), wall, SIDES + " up"), p.box("timpano_b_%d" % k, (29, 21 if k == 0 else 22.6, z0), (31, y, z1), wall, SIDES + " up")
+    p.box("fronte_a", (3, 0, 4), (6, 21, 6), wall, "north south east"), p.box("fronte_b", (21, 0, 4), (29, 21, 6), wall, "north south west"), p.box("architrave", (6, 16.6, 4), (21, 21, 6), wall, "north south down")
+    p.box("chiave", (12, 15.8, 3.4), (15, 20.4, 4), wall, ALL), p.box("stipite_a", (4.6, 0, 3.4), (6.2, 16.6, 4.4), wall, ALL), p.box("stipite_b", (20.8, 0, 3.4), (22.4, 16.6, 4.4), wall, ALL)
+    p.box("pavimento", (3, 0, 6), (29, 0.4, 29), dark, "up"), p.box("buio", (3, 0.4, 25), (29, 21, 29), dark, "north")
+    barrel(p, "botte_dentro", 13.5, 8, 7.4, 21, 5.6), p.box("sella_dentro_a", (8.6, 0.4, 9), (18.4, 3, 10.6), stave, ALL), p.box("sella_dentro_b", (8.6, 0.4, 17), (18.4, 3, 18.6), stave, ALL)
+    p.box("anta", (22.6, 0.4, 2.2), (30.4, 16.2, 3), stave, ALL, turn=("y", 7, (22.6, 0, 3)))
+    for k, y in enumerate((3, 12)):
+        p.box("cerniera_%d" % k, (22.8, y, 1.7), (29, y + 1.4, 2.7), iron, ALL, turn=("y", 7, (22.6, 0, 3)))
+    p.box("tetto_a", (0, 24.6, 2), (32, 26, 18), tile, ALL, turn=("x", -13, (16, 25, 17))), p.box("tetto_b", (0, 24.6, 16), (32, 26, 32), tile, ALL, turn=("x", 13, (16, 25, 17)))
+    p.box("damigiana_paglia", (0.4, 0, -1), (4.8, 4.4, 3.4), straw, SIDES + " up"), p.box("damigiana_vetro", (0.9, 4.4, -0.5), (4.3, 6.4, 2.9), glass, SIDES + " up"), p.box("damigiana_collo", (2, 6.4, 0.6), (3.2, 8.6, 1.8), glass, SIDES + " up"), p.box("tappo", (2.1, 8.6, 0.7), (3.1, 9.4, 1.7), stave, ALL)
+    p.box("macchia", (11, 0.05, 1), (15, 0.15, 3.4), wine, "up")
+    p.sposta(dz=-16).write()
+
+
+def pantry():
+    wood, back = R(S, 0, 0, 16, 16), R(S, 16, 0, 32, 16)
+    jar = [R(S, k * 8, 16, k * 8 + 8, 24) for k in range(8)]
+    cloth = [R(S, k * 8, 24, k * 8 + 8, 32) for k in range(4)]
+    # one jar after the other: shelf, place along it, what
+    row = [(0, 2, 0), (0, 6, 0), (0, 10, 1), (1, 3, 2), (1, 8, 5), (0, 15, 3), (0, 20, 0), (1, 13, 1), (1, 18, 6), (2, 4, 4), (2, 8, 4), (0, 25, 7), (1, 24, 2), (2, 13, 0), (2, 17, 0), (3, 4, 1), (2, 22, 3), (3, 9, 5), (3, 14, 6), (2, 26, 7), (3, 19, 2), (3, 25, 0)]
+    for level, many in enumerate((0, 6, 13, 22)):
+        p = Piece("dispensa_casa_%d" % level, S, ao=False)
+        p.box("schiena", (1, 0.6, 14.4), (31, 31, 15.2), back, "north south")
+        for k, x in enumerate((0.2, 30.4)):
+            p.box("fianco_%d" % k, (x, 0, 6), (x + 1.4, 31.4, 15.4), wood, ALL)
+        for k, y in enumerate((1.2, 8.8, 16.4, 24)):
+            p.box("mensola_%d" % k, (1.6, y, 6.4), (30.4, y + 1, 14.4), wood, "north up down")
+        p.box("cimasa", (0, 31.4, 5.6), (32, 32, 15.6), wood, ALL)
+        for n, (shelf, x, what) in enumerate(row[:many]):
+            y, z = 2.2 + shelf * 7.6, 8.6 + (n % 3) * 0.8
+            if what in (0, 3, 4, 7):  # bottles
+                p.box("bottiglia_%d" % n, (x, y, z), (x + 2.4, y + 3.8, z + 2.4), jar[what], SIDES + " up"), p.box("collo_%d" % n, (x + 0.8, y + 3.8, z + 0.8), (x + 1.6, y + 5.6, z + 1.6), jar[what], SIDES), p.box("tappo_%d" % n, (x + 0.7, y + 5.6, z + 0.7), (x + 1.7, y + 6.1, z + 1.7), cloth[3], ALL)
+            else:
+                p.box("vaso_%d" % n, (x, y, z), (x + 3.2, y + 3.6, z + 3.2), jar[what], SIDES), p.box("telo_%d" % n, (x - 0.3, y + 3.6, z - 0.3), (x + 3.5, y + 4.5, z + 3.5), cloth[n % 3], ALL)
+        if many == 0:  # a mouse has been here
+            p.box("briciola", (6, 2.2, 9), (6.8, 2.6, 9.8), cloth[3], ALL)
+        p.write()
+
+
 if __name__ == "__main__":
     draft.OUT = os.path.join(PACK, "models", "block", "terra")
     shutil.rmtree(draft.OUT, ignore_errors=True)
     textures()
     cupboard(), wheelbarrow(), shop()
     orchard()
+    cellar_textures(), cellar(), pantry()
     print("drafts in", draft.OUT, len(os.listdir(draft.OUT)))

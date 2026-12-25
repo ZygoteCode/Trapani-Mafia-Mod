@@ -35,6 +35,8 @@ public final class Podere {
 	public int abusi;
 	/** Whether it has been mown for the summer, as the Comune asks (phase 26 [VF-34]): then no fire of the country goes over it. */
 	public boolean pulito;
+	/** The cellar beside the vines, or null. */
+	public Cantina cantina;
 	/** The last day one was told off for the water: once a day. */
 	public long ripreso = -1;
 
@@ -81,6 +83,9 @@ public final class Podere {
 
 	void avanza(long day, Tempo.Giorno weather, int month) {
 		sera(day - 1, 24);
+		if (cantina != null) {
+			cantina.avanza(day);
+		}
 		boolean green = month >= 10 || month <= 5;
 		erba = Math.min(100, erba + (green ? weather.pioggia() > 0 ? 9 : 5 : 1.5));
 		double hot = weather.massima() >= 30 ? 1.7 : weather.massima() >= 23 ? 1 : 0.3;

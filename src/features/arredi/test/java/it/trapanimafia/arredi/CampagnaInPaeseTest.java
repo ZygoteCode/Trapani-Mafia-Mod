@@ -72,6 +72,33 @@ class CampagnaInPaeseTest {
 		assertTrue(big > holes * 0.8 && boards >= 23 && herbs > tufts * 0.6);
 	}
 
+	/** At the gate of every farm the board, the gate, the shed, the crates, and of a vineyard the cellar. */
+	@Test
+	void theFarms() throws Exception {
+		Map<String, int[]> up = new java.util.TreeMap<>();
+		List<String> none = new ArrayList<>();
+		for (it.trapanimafia.provincia.podere.Particella q : it.trapanimafia.provincia.podere.Particella.tutte()) {
+			CityRepository.Loaded city = CityRepository.at(q.cx(), q.cz());
+			Town town = new Town(Map.of());
+			for (SetUps.SetUp s : it.trapanimafia.provincia.podere.Campo.podere(q, 40)) {
+				String what = s.id().substring(s.id().indexOf('/', s.id().indexOf(q.id()) + q.id().length()) + 1).replaceAll("/.*", "").replaceAll("_(vite|olivo|agrumi|nome)$", "");
+				int[] n = up.computeIfAbsent(what, k -> new int[2]);
+				n[1]++;
+				Map<BlockPos, BlockState> stands = posto(city, town, s);
+				if (stands != null) {
+					n[0]++;
+					town.mette(stands); // the next thing has to find another place
+				} else if (!what.startsWith("telo") && !what.startsWith("scala")) {
+					none.add(q.id() + " " + what);
+				}
+			}
+		}
+		up.forEach((k, n) -> System.out.println("  " + k + ": " + n[0] + " su " + n[1]));
+		System.out.println("poderi, senza posto: " + none);
+		assertTrue(up.get("cantina_podere")[0] >= up.get("cantina_podere")[1] * 0.9, "cellars");
+		assertTrue(up.get("casotto_attrezzi")[0] >= up.get("casotto_attrezzi")[1] * 0.9, "sheds");
+	}
+
 	@Test
 	void theWorkshopsAndTheConsortium() throws Exception {
 		List<String> none = new ArrayList<>();

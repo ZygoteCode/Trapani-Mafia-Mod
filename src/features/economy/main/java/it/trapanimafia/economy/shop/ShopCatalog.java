@@ -54,7 +54,7 @@ public final class ShopCatalog {
 				new Offer("trapani_mafia:melanzane", 90, 40), new Offer("trapani_mafia:zucchine", 70, 40), new Offer("trapani_mafia:lattuga", 80, 30), new Offer("trapani_mafia:fave", 60, 40), new Offer("trapani_mafia:carciofi", 110, 30),
 				// what the trees and the open country give (phase 25 [IT-16, IT-21])
 				new Offer("trapani_mafia:limoni", 45, 40), new Offer("trapani_mafia:fichi", 80, 20), new Offer("trapani_mafia:melograni", 95, 16), new Offer("trapani_mafia:nespole", 60, 24), new Offer("trapani_mafia:gelsi", 85, 12),
-				new Offer("trapani_mafia:mandorle_guscio", 55, 30), new Offer("trapani_mafia:origano", 90, 20), new Offer("trapani_mafia:finocchietto", 60, 20)));
+				new Offer("trapani_mafia:mandorle_guscio", 28, 30), new Offer("trapani_mafia:origano", 90, 20), new Offer("trapani_mafia:finocchietto", 60, 20)));
 		OFFERS.put(PoiKind.CAR_DEALER, List.of(new Offer("trapani_mafia:chiavi_utilitaria", 350_000, 2),
 				new Offer("trapani_mafia:chiavi_motocarro", 180_000, 2), new Offer("trapani_mafia:chiavi_motorino", 90_000, 3)));
 		OFFERS.put(PoiKind.BICYCLE, List.of(new Offer("trapani_mafia:chiavi_motorino", 95_000, 2)));
@@ -87,7 +87,8 @@ public final class ShopCatalog {
 		OFFERS.put(PoiKind.NEWSAGENT, List.of(new Offer("trapani_mafia:giornale", 150, 40)));
 		OFFERS.put(PoiKind.TOBACCO, List.of(new Offer("trapani_mafia:giornale", 150, 20), new Offer("trapani_mafia:calia_simenza", 250, 20), new Offer("minecraft:paper", 20, 40), new Offer("trapani_mafia:marca_da_bollo", 1600, 20)));
 		OFFERS.put(PoiKind.BUTCHER, List.of(new Offer("minecraft:beef", 1200, 16), new Offer("minecraft:porkchop", 800, 16), new Offer("minecraft:chicken", 600, 20), new Offer("minecraft:mutton", 1000, 10)));
-		OFFERS.put(PoiKind.WINE, List.of(new Offer("trapani_mafia:olive_condite", 320, 16), new Offer("trapani_mafia:pecorino", 480, 12), new Offer("trapani_mafia:sale_trapani", 250, 24)));
+		OFFERS.put(PoiKind.WINE, List.of(new Offer("trapani_mafia:vino_bianco", 750, 12), new Offer("trapani_mafia:vino_rosso", 850, 12), new Offer("trapani_mafia:vino_liquoroso", 1400, 8), new Offer("trapani_mafia:marmellata_arance", 480, 8),
+				new Offer("trapani_mafia:marmellata_limoni", 480, 8), new Offer("trapani_mafia:fichi_secchi", 420, 10), new Offer("trapani_mafia:olive_condite", 320, 16), new Offer("trapani_mafia:pecorino", 480, 12), new Offer("trapani_mafia:sale_trapani", 250, 24)));
 
 		List<Offer> fruit = List.of(new Offer("minecraft:apple", 40, 60), new Offer("minecraft:melon_slice", 35, 60), new Offer("trapani_mafia:ficodindia", 80, 50), new Offer("trapani_mafia:ficodindia_spine", 48, 40));
 		STALLS.put("frutta", fruit);

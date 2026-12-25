@@ -849,5 +849,367 @@
       "valore": 8,
       "verificato": false
     }
+  },
+  "cantina": {
+    "apertura": {
+      "valore": 420,
+      "verificato": false
+    },
+    "botte": {
+      "valore": 180,
+      "verificato": false
+    },
+    "botti": {
+      "valore": 4,
+      "verificato": false
+    },
+    "chili": {
+      "valore": 315,
+      "verificato": false,
+      "nota": "uva per riempire una botte da 225 litri"
+    },
+    "litri": {
+      "valore": 225,
+      "verificato": false
+    },
+    "bottiglie": {
+      "valore": 300,
+      "verificato": false,
+      "nota": "bottiglie da 0,75 per botte"
+    },
+    "fermenta": {
+      "valore": 4,
+      "verificato": false
+    },
+    "travaso_da": {
+      "valore": 4,
+      "verificato": false
+    },
+    "travaso_a": {
+      "valore": 7,
+      "verificato": false
+    },
+    "aceto": {
+      "valore": 12,
+      "verificato": false
+    },
+    "riposo": {
+      "valore": 7,
+      "verificato": false
+    },
+    "acquavite": {
+      "valore": 90,
+      "verificato": false,
+      "nota": "per una botte di vino liquoroso"
+    },
+    "assaggio": {
+      "valore": 40,
+      "verificato": false
+    },
+    "punteggio": {
+      "valore": 72,
+      "verificato": false,
+      "nota": "punti su cento per la denominazione"
+    },
+    "imbottigliare": {
+      "valore": 0.9,
+      "verificato": false,
+      "nota": "vetro, tappo ed etichetta per bottiglia"
+    },
+    "prezzo_bianco": {
+      "valore": 1.9,
+      "verificato": false
+    },
+    "prezzo_rosso": {
+      "valore": 2.2,
+      "verificato": false
+    },
+    "prezzo_liquoroso": {
+      "valore": 2.6,
+      "verificato": false
+    },
+    "anno_in_piu": {
+      "valore": 0.28,
+      "verificato": false,
+      "nota": "quanto vale in piu' ogni anno di botte"
+    },
+    "denominazione_piu": {
+      "valore": 0.35,
+      "verificato": false
+    }
+  },
+  "catena": {
+    "sguscia": {
+      "da": {
+        "valore": {
+          "trapani_mafia:mandorle_guscio": 6
+        },
+        "verificato": false
+      },
+      "a": {
+        "valore": {
+          "trapani_mafia:mandorle": 4
+        },
+        "verificato": false
+      },
+      "giorni": {
+        "valore": 0,
+        "verificato": false
+      },
+      "mesi": {
+        "valore": [
+          1,
+          12
+        ],
+        "verificato": false
+      },
+      "serve": {
+        "valore": "",
+        "verificato": true
+      }
+    },
+    "spina": {
+      "da": {
+        "valore": {
+          "trapani_mafia:ficodindia_spine": 4
+        },
+        "verificato": false
+      },
+      "a": {
+        "valore": {
+          "trapani_mafia:ficodindia": 4
+        },
+        "verificato": false
+      },
+      "giorni": {
+        "valore": 0,
+        "verificato": false
+      },
+      "mesi": {
+        "valore": [
+          1,
+          12
+        ],
+        "verificato": false
+      },
+      "serve": {
+        "valore": "guanti_spine",
+        "verificato": true
+      }
+    },
+    "marmellata_arance": {
+      "da": {
+        "valore": {
+          "trapani_mafia:arance": 6,
+          "minecraft:sugar": 3
+        },
+        "verificato": false
+      },
+      "a": {
+        "valore": {
+          "trapani_mafia:marmellata_arance": 3
+        },
+        "verificato": false
+      },
+      "giorni": {
+        "valore": 0,
+        "verificato": false
+      },
+      "mesi": {
+        "valore": [
+          1,
+          12
+        ],
+        "verificato": false
+      },
+      "serve": {
+        "valore": "",
+        "verificato": true
+      }
+    },
+    "marmellata_limoni": {
+      "da": {
+        "valore": {
+          "trapani_mafia:limoni": 6,
+          "minecraft:sugar": 4
+        },
+        "verificato": false
+      },
+      "a": {
+        "valore": {
+          "trapani_mafia:marmellata_limoni": 3
+        },
+        "verificato": false
+      },
+      "giorni": {
+        "valore": 0,
+        "verificato": false
+      },
+      "mesi": {
+        "valore": [
+          1,
+          12
+        ],
+        "verificato": false
+      },
+      "serve": {
+        "valore": "",
+        "verificato": true
+      }
+    },
+    "fichi_secchi": {
+      "da": {
+        "valore": {
+          "trapani_mafia:fichi": 8
+        },
+        "verificato": false
+      },
+      "a": {
+        "valore": {
+          "trapani_mafia:fichi_secchi": 4
+        },
+        "verificato": false
+      },
+      "giorni": {
+        "valore": 3,
+        "verificato": false
+      },
+      "mesi": {
+        "valore": [
+          7,
+          10
+        ],
+        "verificato": false
+      },
+      "serve": {
+        "valore": "",
+        "verificato": true
+      }
+    },
+    "capperi": {
+      "da": {
+        "valore": {
+          "trapani_mafia:capperi_freschi": 6,
+          "trapani_mafia:sale_trapani": 1
+        },
+        "verificato": false
+      },
+      "a": {
+        "valore": {
+          "trapani_mafia:capperi": 3
+        },
+        "verificato": false
+      },
+      "giorni": {
+        "valore": 6,
+        "verificato": false
+      },
+      "mesi": {
+        "valore": [
+          1,
+          12
+        ],
+        "verificato": false
+      },
+      "serve": {
+        "valore": "",
+        "verificato": true
+      }
+    },
+    "torrone": {
+      "da": {
+        "valore": {
+          "trapani_mafia:mandorle": 6,
+          "minecraft:sugar": 2,
+          "minecraft:honey_bottle": 1
+        },
+        "verificato": false
+      },
+      "a": {
+        "valore": {
+          "trapani_mafia:torrone": 4
+        },
+        "verificato": false
+      },
+      "giorni": {
+        "valore": 0,
+        "verificato": false
+      },
+      "mesi": {
+        "valore": [
+          12,
+          1
+        ],
+        "verificato": false
+      },
+      "serve": {
+        "valore": "",
+        "verificato": true
+      }
+    }
+  },
+  "dispensa": {
+    "prezzo": {
+      "valore": 75,
+      "verificato": false
+    },
+    "posti": {
+      "valore": 24,
+      "verificato": false
+    },
+    "durata": {
+      "salsa_pomodoro": {
+        "valore": 56,
+        "verificato": false
+      },
+      "strattu": {
+        "valore": 84,
+        "verificato": false
+      },
+      "pomodori_secchi": {
+        "valore": 56,
+        "verificato": false
+      },
+      "melanzane_sottolio": {
+        "valore": 28,
+        "verificato": false
+      },
+      "marmellata_arance": {
+        "valore": 56,
+        "verificato": false
+      },
+      "marmellata_limoni": {
+        "valore": 56,
+        "verificato": false
+      },
+      "fichi_secchi": {
+        "valore": 28,
+        "verificato": false
+      },
+      "capperi": {
+        "valore": 84,
+        "verificato": false
+      },
+      "mostarda": {
+        "valore": 56,
+        "verificato": false
+      },
+      "olio_nuovo": {
+        "valore": 56,
+        "verificato": false
+      },
+      "vino_bianco": {
+        "valore": 84,
+        "verificato": false
+      },
+      "vino_rosso": {
+        "valore": 112,
+        "verificato": false
+      },
+      "vino_liquoroso": {
+        "valore": 560,
+        "verificato": false
+      }
+    }
   }
 }

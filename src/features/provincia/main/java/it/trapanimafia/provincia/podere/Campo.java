@@ -67,6 +67,16 @@ public final class Campo {
 		return ciuffi(a, day, Map.of());
 	}
 
+	/** Everything that can stand at the gate of a farm, all of it together: for the tests. */
+	public static List<SetUps.SetUp> podere(Particella q, long day) {
+		Podere o = Podere.nuovo("x", "Pina", q, Podere.PROPRIETA, day);
+		o.cassette = 1_700;
+		o.attesi = 900;
+		o.pozzo = o.consorzio = true;
+		o.cantina = q.coltura() == Coltura.VITE ? new Cantina() : null;
+		return Fondo.cose(q, o, day);
+	}
+
 	/** An orchard with a tree of every kind, all as old as that: for the pictures. */
 	public static List<SetUps.SetUp> frutteto(Appezzamento a, long day, int years) {
 		Frutteto f = Frutteto.nuovo("x", "Pina", a, day);

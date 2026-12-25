@@ -28,6 +28,8 @@
 - **La domenica dei vicini**: tre pomodori contro una ricotta, e si diventa amici.
 - **Il tuo frutteto**: compri un pezzo di terra nuda, scavi dodici buche, scegli fra nove alberi. Poi aspetti: il mandorlo fiorisce a gennaio, le mandorle arrivano al quarto anno.
 - **I capperi all'alba**: dopo le nove si sono già aperti. **I fichi d'India** con i guanti.
+- **La tua cantina**: una botte, il mosto da guardare ogni giorno, il travaso al momento giusto. Chi si distrae fa l'aceto. Chi ha pazienza, dopo cinque anni, ha il vergine.
+- **La dispensa con le mensole**: si riempie davvero di vasi. Marmellate, fichi secchi, capperi sotto sale, e il torrone, ma solo a Natale.
 - **Origano e finocchietto** intorno ai paesi: un mazzetto, e la radice resta.
 - **La mappa catastale nel telefono**: tocca un quadratino e vedi il campo, i vicini, la strada.
 - **La terra cambia prezzo** ogni anno. Se il bando va male, chiedi di rifare i conti: qualche volta erano sbagliati.
