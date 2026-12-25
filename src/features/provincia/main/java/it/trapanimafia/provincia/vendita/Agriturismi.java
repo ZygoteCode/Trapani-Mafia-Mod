@@ -175,6 +175,7 @@ public final class Agriturismi implements DialogueOptions.Provider {
 			Agriturismo.Giornata g = a.fino(day, firm);
 			changed = true;
 			ServerPlayer p = server.getPlayerList().getPlayer(UUID.fromString(a.chi));
+			Quaderni.di(a.chi).conto.entra("agriturismo", g.soldi(), day);
 			if (g.soldi() > 0 && !Imprese.incassa(server, a.chi, g.soldi()) && p != null) {
 				EconomyService.earn(p, g.soldi(), true, "trapani_mafia.ledger.agriturismo", "");
 			}

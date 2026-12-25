@@ -44,6 +44,8 @@ public final class Impresa {
 	/** The workshop: what is to be worked in store, what is ready on the shelf, how clean it is, how well known what it makes is; how many times an inspector has found it dirty. */
 	public boolean laboratorio;
 	public int ortaggi, barattoli, pulizia = 100, fama = 30, richiami, dipendenti;
+	/** How much more than the usual is worth what is in the workshop, raw and ready, because it was bought at the auction of dawn (phase 25 [IT-44]). */
+	public long pregio;
 	public long prestito, rata;
 	/** The tender it has an offer in, or is working on; null for none. */
 	public Gara gara;
@@ -468,6 +470,16 @@ public final class Impresa {
 		return true;
 	}
 
+	/** Some crates of the auction come into the workshop. @param start what they were worth at the first cry, in cents; {@code kilos} what is in them. @return how much goes in */
+	public int cassetta(int kilos, long start) {
+		int in = laboratorio && settore() == Settore.PESCE && settore().magazzino() - ortaggi >= kilos ? kilos : 0; // a crate goes in whole
+		if (in > 0) {
+			ortaggi += in;
+			pregio += Math.max(0, Math.round(start * it.trapanimafia.provincia.Tabella.numero("asta.pesce_fino")) - in * settore().prezzo() / settore().perPezzo());
+		}
+		return in;
+	}
+
 	/** Pays from the till, or writes it down as owed. */
 	private boolean paga(int whom, long cents) {
 		costi += cents;
@@ -516,11 +528,15 @@ public final class Impresa {
 			ortaggi -= can / each * each;
 			pulizia = Math.max(0, pulizia - (can > 0 ? 7 : 1));
 		}
+		int whole = ortaggi / settore().perPezzo() + barattoli;
 		ortaggi -= ortaggi * settore().scarto() / 100;
+		pregio = whole == 0 ? 0 : pregio * (ortaggi / settore().perPezzo() + barattoli) / whole; // what goes bad takes its worth with it
 		int kept = commesse.stream().filter(c -> c.accettata).mapToInt(c -> c.pezzi).sum(); // what is promised is not for the shelf
 		int sold = Math.clamp(barattoli - kept, 0, domanda(day));
+		long fine = sold == 0 ? 0 : pregio * sold / Math.max(1, ortaggi / settore().perPezzo() + barattoli);
+		pregio -= fine;
 		barattoli -= sold;
-		incassa(sold * settore().prezzo());
+		incassa(sold * settore().prezzo() + fine);
 		if (works && tiro(day, 5) < 11) { // somebody of the health office at the door
 			if (pulizia >= 70) {
 				fama = Math.min(100, fama + 8);

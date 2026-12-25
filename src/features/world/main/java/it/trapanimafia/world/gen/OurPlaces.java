@@ -43,7 +43,9 @@ public final class OurPlaces {
 			// the driving school of the game (phase 19 [UL-22]), off Via Fardella; last, so that the places before keep their ground floors
 			new Wish(Trade.OFFICE, "Autoscuola Libeccio", 900, -150),
 			// the depot of the couriers where a player takes a round (phase 19 [UL-40]), towards the port; last, as above
-			new Wish(Trade.OFFICE, "Spedizioni Ponente", 1100, 250));
+			new Wish(Trade.OFFICE, "Spedizioni Ponente", 1100, 250),
+			// the counter of the Chamber of Commerce (phase 25 [IT-54]), in Corso Italia as the real one; which door is ours; last, as above
+			new Wish(Trade.OFFICE, "Camera di Commercio", 60, 292));
 	private static final int FAR = 120;
 
 	private record Known(List<Place> list, Map<Long, Place> byLot) {

@@ -13,6 +13,7 @@ import it.trapanimafia.economy.EconomyService;
 import it.trapanimafia.economy.Money;
 import it.trapanimafia.events.autisti.Autisti;
 import it.trapanimafia.personaggi.Accessorio;
+import it.trapanimafia.factions.FactionsFeature;
 import it.trapanimafia.phone.PhoneService;
 import it.trapanimafia.provincia.Conferimento;
 import it.trapanimafia.provincia.Filiera;
@@ -126,6 +127,7 @@ public final class Terreni implements DialogueOptions.Provider {
 		Campagna.register();
 		Raccolti.register();
 		Cantine.register();
+		Frantoi.register();
 		Dispense.register();
 		Frutteti.register();
 		Erbe.register();
@@ -232,6 +234,24 @@ public final class Terreni implements DialogueOptions.Provider {
 		return o != null && o.chi.equals(chi(p)) ? o : null;
 	}
 
+	/** What a player has, counted: farms, barrels of their cellars, olive groves, mills, square metres. */
+	public static int[] riassunto(ServerPlayer p) {
+		int[] out = new int[5];
+		for (Podere o : di(p)) {
+			out[0]++;
+			out[1] += o.cantina == null ? 0 : Math.max(1, o.cantina.botti.size());
+			out[2] += o.coltura() == Coltura.OLIVO ? 1 : 0;
+			out[3] += o.frantoio == null ? 0 : 1;
+			out[4] += o.dove().mq();
+		}
+		return out;
+	}
+
+	/** How many barrels of a player have the name of the zone. */
+	public static int denominazioni(ServerPlayer p) {
+		return (int) di(p).stream().filter(o -> o.cantina != null).flatMap(o -> o.cantina.botti.stream()).filter(b -> b.denominazione).count();
+	}
+
 	/** Whether a player has any. */
 	public static boolean ne(ServerPlayer p) {
 		return !di(p).isEmpty();
@@ -308,6 +328,7 @@ public final class Terreni implements DialogueOptions.Provider {
 			if (o.giorno < day) {
 				o.fino(day);
 				ordinanza(server, o, day);
+				looks |= minaccia(server, o, day);
 				changed = true;
 			}
 			int got = o.sera(day, hour);
@@ -345,6 +366,47 @@ public final class Terreni implements DialogueOptions.Provider {
 		} else if (changed) {
 			salva(server);
 		}
+	}
+
+	/** Somebody has asked for money, or something has been broken in the night (phase 25 [IT-48]); only while who has the farm is there to do something about it. @return whether something looks different */
+	private static boolean minaccia(MinecraftServer server, Podere o, long day) {
+		ServerPlayer p = server.getPlayerList().getPlayer(UUID.fromString(o.chi));
+		boolean ash = o.minaccia.cenere(day - 1) && !o.minaccia.cenere(day);
+		String what = p == null ? null : o.minaccia.giorno(o.id, day, o.florido(), FactionsFeature.profile(p).flags().contains("white_list"));
+		if (what == null) {
+			return ash;
+		}
+		switch (what) {
+			case Minaccia.ATTREZZO -> {
+				Attrezzo gone = Attrezzi.sparisce(server, "podere/" + o.id);
+				sms(server, o.chi, "vicino", gone == null ? "minaccia.casotto" : "minaccia.attrezzo", gone == null ? "" : Component.translatable("item.trapani_mafia." + gone.id));
+			}
+			case Minaccia.FUOCO -> {
+				o.salute = Math.max(12, o.salute - 7);
+				sms(server, o.chi, "pompieri", "minaccia.fuoco");
+			}
+			default -> sms(server, o.chi, "vicino", "minaccia.richiesta");
+		}
+		return true;
+	}
+
+	/** One reports it, with the association at one's side: what was lost comes back, and in all that town the neighbours keep watch in turns. */
+	private static void denuncia(ServerPlayer p, Podere o, long day) {
+		long back = o.minaccia.denuncia(day);
+		if (back < 0) {
+			return;
+		}
+		String town = o.dove().comune();
+		PODERI.values().stream().filter(x -> x.chi.equals(o.chi) && x.dove().comune().equals(town)).forEach(x -> {
+			x.minaccia.richiesta = -1;
+			x.minaccia.protetta = Math.max(x.minaccia.protetta, o.minaccia.protetta);
+		});
+		if (back > 0) {
+			EconomyService.earn(p, back, true, "trapani_mafia.ledger.fondo_solidarieta", "");
+		}
+		it.trapanimafia.provincia.Anticorpi.denuncia(p.level().getServer(), town);
+		FactionsFeature.setProfile(p, FactionsFeature.profile(p).withReputation(it.trapanimafia.factions.Profile.CITY, 4));
+		dice(p, ChatFormatting.GREEN, back > 0 ? "denuncia_fondo" : "denuncia", Money.format(back));
 	}
 
 	/** The order of the Comune before the summer (phase 26 [VF-34]): whoever has a field mows it, or pays for it. */
@@ -674,6 +736,12 @@ public final class Terreni implements DialogueOptions.Provider {
 				}
 			}
 			case "banchetto" -> Pagine.apri(p, "banchetto:podere/" + q.id());
+			case "frantoio" -> {
+				if (q.coltura() == Coltura.OLIVO) {
+					Pagine.apri(p, "frantoio:" + q.id());
+				}
+			}
+			case "denuncia" -> denuncia(p, o, day);
 			case "agriturismo" -> Pagine.apri(p, "agriturismo:" + q.id());
 			case "cooperativa" -> { // their lorry comes to the gate [IT-32]
 				long worth = PaginaTerre.alla(o, day), now = o.cassette > 0 ? it.trapanimafia.provincia.vendita.Cooperative.raccolto(p, worth) : 0;

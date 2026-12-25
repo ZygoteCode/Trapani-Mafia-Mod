@@ -17,6 +17,13 @@ public final class Registro {
 	/** What one has of one's own, by thing. */
 	public Map<String, Integer> miei = new TreeMap<>();
 	public long anno = Long.MIN_VALUE, propri, altrui, scorsoPropri, scorsoAltrui;
+	/** What the whole farm has brought and cost; the label one has chosen for the bottles, or -1; the order of the year from far away. */
+	public Conto conto = new Conto();
+	public int etichetta = -1;
+	/** How good was the best wine one has bottled, the best oil one has pressed, of a hundred, and in which year: what a jury tastes (phase 25 [IT-54]). */
+	public double vino, olio;
+	public long vinoAnno = -1, olioAnno = -1;
+	public Estero estero;
 	/** How many times one has been told off, and when the last; until when one may not sell at a market. */
 	public int richiami;
 	public long ultimo = -1, fermo = -1;
@@ -34,6 +41,24 @@ public final class Registro {
 		if (richiami > 0 && day - ultimo > CityCalendar.CYCLE) {
 			richiami = 0;
 		}
+	}
+
+	/** Some wine or some oil has come out: a jury remembers the best of the year and of the one before. */
+	public void buono(boolean wine, double mark, long day) {
+		long year = Math.floorDiv(day, (long) CityCalendar.CYCLE);
+		if (wine) {
+			vino = vinoAnno >= year - 1 ? Math.max(vino, mark) : mark;
+			vinoAnno = year;
+		} else {
+			olio = olioAnno >= year - 1 ? Math.max(olio, mark) : mark;
+			olioAnno = year;
+		}
+	}
+
+	/** How good it is held to be on a day; 0 when it was too long ago, or never. */
+	public double voto(boolean wine, long day) {
+		long year = Math.floorDiv(day, (long) CityCalendar.CYCLE), when = wine ? vinoAnno : olioAnno;
+		return when >= 0 && year - when <= 1 ? wine ? vino : olio : 0;
 	}
 
 	public void produce(String item, int n) {

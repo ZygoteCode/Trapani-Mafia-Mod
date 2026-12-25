@@ -11,6 +11,14 @@ public final class EconomyService {
 	private EconomyService() {
 	}
 
+	/** Who wants to know of every payment, with its reason: the books of the farms (phase 25 [IT-43]). Cents below zero have gone out. */
+	@FunctionalInterface
+	public interface Contabile {
+		void segna(ServerPlayer player, long cents, String reason);
+	}
+
+	public static final java.util.List<Contabile> CONTABILI = new java.util.concurrent.CopyOnWriteArrayList<>();
+
 	public static Wallet wallet(ServerPlayer player) {
 		Wallet w = player.getAttached(EconomyFeature.WALLET);
 		if (w == null || !w.initialized()) {
@@ -45,6 +53,7 @@ public final class EconomyService {
 			next = next.with(next.cash(), next.bank() - fromBank, tx(player, next, -fromBank, "bank", reason, counterparty));
 		}
 		player.setAttached(EconomyFeature.WALLET, next);
+		CONTABILI.forEach(c -> c.segna(player, -cents, reason));
 		return true;
 	}
 

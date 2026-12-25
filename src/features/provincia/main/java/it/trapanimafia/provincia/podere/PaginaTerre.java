@@ -31,7 +31,7 @@ public final class PaginaTerre {
 		return t("nome." + p.coltura().id(), numero(p.mq()), Comuni.of(p.comune()).nome());
 	}
 
-	static String numero(long n) {
+	public static String numero(long n) {
 		return String.format(Locale.ITALY, "%,d", n);
 	}
 
@@ -205,6 +205,12 @@ public final class PaginaTerre {
 		int month = Tempo.mese(day);
 		Filiera f = Filiera.di(c.filiera);
 		w.dato(t("titolo_di"), o.titolo.equals(Podere.PROPRIETA) ? t("titolo.proprieta") : t("titolo.fino", t("titolo." + o.titolo), giorni(Math.max(0, o.fino - day))));
+		if (o.minaccia.richiesta >= 0) {
+			w.male(t(o.minaccia.danno == 0 ? "minaccia" : "minaccia." + o.minaccia.che));
+			w.piccolo(t("minaccia_nessuno_paga")).tasto(t("tasto.denuncia"), "podere:denuncia");
+		} else if (day < o.minaccia.protetta) {
+			w.buono(t("sorvegliato"));
+		}
 		w.dato(t("salute"), perc(o.salute));
 		w.dato(t("acqua"), perc(o.acqua));
 		w.dato(t("erba"), perc(o.erba));
@@ -268,6 +274,9 @@ public final class PaginaTerre {
 		if (c == Coltura.VITE) {
 			w.tasto(t(o.cantina == null ? "tasto.cantina_apri" : "tasto.cantina_vedi"), "podere:cantina");
 		}
+		if (c == Coltura.OLIVO && !p.alCancello()) {
+			w.tasto(t(o.frantoio == null ? "tasto.frantoio_apri" : "tasto.frantoio_vedi"), "podere:frantoio");
+		}
 		w.tasto(Component.translatable("trapani_mafia.campagna.tasto.banchetto"), "podere:banchetto");
 		if (o.titolo.equals(Podere.PROPRIETA)) {
 			w.tasto(Component.translatable("trapani_mafia.campagna.tasto.agriturismo"), "podere:agriturismo");
@@ -303,7 +312,7 @@ public final class PaginaTerre {
 		}
 	}
 
-	static long cents(String name) {
+	public static long cents(String name) {
 		return Math.round(Coltura.numero(name) * 100);
 	}
 

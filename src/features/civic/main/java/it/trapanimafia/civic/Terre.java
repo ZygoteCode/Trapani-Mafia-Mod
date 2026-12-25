@@ -118,8 +118,19 @@ final class Terre implements DialogueOptions.Provider {
 		int x = m[0] - 6, z = m[1] - 12;
 		out.add(new SetUps.SetUp("terre/cassette", x, z, FROM - 0.5, TO + 0.5, () -> {
 			int y = CityTerrain.streetY(x, z) + 1;
-			return new Pieces().add("cassa_legno", x, y, z, 0).add("cassa_legno", x + 1, y, z, 0).add("cassa_legno", x, y + 1, z, 0)
-					.add("cassa_legno", x + 3, y, z + 1, 1).add("tavolo_lungo", x + 5, y, z, 0).blocks();
+			Pieces all = new Pieces().add("cassa_legno", x, y, z, 0).add("cassa_legno", x + 1, y, z, 0).add("cassa_legno", x, y + 1, z, 0)
+					.add("cassa_legno", x + 3, y, z + 1, 1).add("tavolo_lungo", x + 5, y, z, 0);
+			// with every piece of land that is won there are more of them (phase 25 [IT-51])
+			int[][] more = {{1, 1, 0}, {4, 0, 1}, {3, 1, 1}, {-1, 0, 0}, {-1, 1, 0}, {-2, 0, 0}, {4, 1, 1}, {-2, 1, 0}};
+			for (int k = 0; k < Math.min(more.length, it.trapanimafia.core.TerraRitrovata.casse.getAsInt() - 4); k++) {
+				all.add("cassa_legno", x + more[k][0], y + more[k][1], z + more[k][2], 0);
+			}
+			if (it.trapanimafia.core.TerraRitrovata.ripianta.getAsBoolean()) {
+				for (int k = 0; k < 4; k++) {
+					all.add("piantina_limone", x + 7 + k, CityTerrain.streetY(x + 7 + k, z + 2) + 1, z + 2, k);
+				}
+			}
+			return all.blocks();
 		}));
 		return out;
 	}
@@ -185,6 +196,7 @@ final class Terre implements DialogueOptions.Provider {
 		}
 		EconomyService.earn(p, WAGE, true, "trapani_mafia.ledger.turno_terre", "trapani_mafia.controparte.cooperativa");
 		long day = CityCalendar.day(level.getOverworldClockTime());
+		it.trapanimafia.core.TerraRitrovata.turno.accept(p, day);
 		if (ResidentsFeature.director() != null) {
 			for (CittadinoEntity e : ResidentsFeature.director().activeEntities()) {
 				Resident r = ResidentsFeature.resident(e.residentId());

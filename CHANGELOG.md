@@ -40,6 +40,15 @@
 - **Commesse e fatture**: c'è chi paga in tempo, chi se lo dimentica, e chi non paga mai.
 - **Soci**: fino a cinque giocatori nella stessa impresa, con quote e voti.
 - **Aprire allo sportello**: un numero, quattro carte, una marca da bollo che manca sempre.
+- **Il tuo frantoio** accanto ai tuoi ulivi, i **conti dell'azienda** voce per voce, l'**etichetta** sulle bottiglie, e ogni autunno un ordine da un negozio lontano.
+- **Un gozzo tuo**: quindici giorni dal mastro d'ascia, il colore, il nome sulle tavole, un occhio sulla prua. Se la mattina gli dai una mano costa meno e va più svelto. Poi il varo, con tutto il quartiere.
+- **Gioielli di corallo su misura**, con un nome dietro. Non sbagliare persona.
+- **Le cassette dell'asta** entrano nel tuo laboratorio del pesce.
+- **La fiera dell'olio e del vino**: ogni anno in un paese diverso, con la giuria. Si vince un diploma. I soldi no, quelli si guadagnano.
+- **La Camera di Commercio** in Corso Italia: la visura della tua impresa, il posto alla fiera.
+- **Soldi «senza carte»**: qualcuno telefona proprio quando sei a corto. Si può dire di no. E se hai detto sì, se ne esce, denunciando.
+- **Un podere che va bene** può dare fastidio a qualcuno. Anche qui: si denuncia, non si paga.
+- **«Terra Ritrovata» mostra i conti a tutti**. Con abbastanza mani, l'anno dopo c'è un altro pezzo di terra.
 - **Origano e finocchietto** intorno ai paesi: un mazzetto, e la radice resta.
 - **La mappa catastale nel telefono**: tocca un quadratino e vedi il campo, i vicini, la strada.
 - **La terra cambia prezzo** ogni anno. Se il bando va male, chiedi di rifare i conti: qualche volta erano sbagliati.

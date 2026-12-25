@@ -31,6 +31,9 @@ public final class Regali implements DialogueOptions.Provider {
 		DONI.put("trapani_mafia:mazzo_fiori", 9);
 		DONI.put("trapani_mafia:profumo", 11);
 		DONI.put("trapani_mafia:ciondolo_corallo", 16);
+		DONI.put("trapani_mafia:orecchini_corallo", 18);
+		DONI.put("trapani_mafia:spilla_corallo", 17);
+		DONI.put("trapani_mafia:specchietto_corallo", 20);
 		DONI.put("trapani_mafia:pupo", 8);
 		DONI.put("trapani_mafia:torrone", 5);
 		DONI.put("minecraft:book", 7);
@@ -63,18 +66,33 @@ public final class Regali implements DialogueOptions.Provider {
 		return Math.max(1, (most * (taste + 2) / 4 + (feast ? 3 : 0)) / (1 + lately));
 	}
 
+	/** Something with one's own name behind it counts double; with somebody else's, next to nothing. Pure. */
+	static int suMisura(int worth, int whose) {
+		return whose > 0 ? worth * 2 : whose < 0 ? Math.max(1, worth / 4) : worth;
+	}
+
 	/** Whether it is just what somebody wanted. */
 	static boolean adora(long person, String gift) {
 		return Math.floorMod(it.trapanimafia.world.gen.CityHash.mix(person ^ gift.hashCode() * 31L), 3L) == 2;
 	}
 
-	private static int slot(ServerPlayer p, String gift) {
+	/** Whom something was made for, written behind it (phase 25 [IT-45]): 1 this one, -1 somebody else, 0 nobody. */
+	private static int per(net.minecraft.world.item.ItemStack s, Resident r) {
+		String whose = s.getOrDefault(DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.EMPTY).copyTag().getStringOr("per", "");
+		return whose.isEmpty() ? 0 : whose.equals(r.id().toString()) ? 1 : -1;
+	}
+
+	/** Where a present is in the pockets: the one made for them before the others, and one made for somebody else last. */
+	private static int slot(ServerPlayer p, String gift, Resident r) {
+		int best = -1, how = -2;
 		for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
-			if (BuiltInRegistries.ITEM.getKey(p.getInventory().getItem(i).getItem()).toString().equals(gift)) {
-				return i;
+			net.minecraft.world.item.ItemStack s = p.getInventory().getItem(i);
+			if (BuiltInRegistries.ITEM.getKey(s.getItem()).toString().equals(gift) && per(s, r) > how) {
+				best = i;
+				how = per(s, r);
 			}
 		}
-		return -1;
+		return best;
 	}
 
 	@Override
@@ -85,7 +103,7 @@ public final class Regali implements DialogueOptions.Provider {
 		}
 		int n = 0;
 		for (String gift : DONI.keySet()) {
-			int at = slot(p, gift);
+			int at = slot(p, gift, r);
 			if (at >= 0 && n++ < 3) {
 				out.add(new DialogueOptions.Option("regalo:" + gift, Component.translatable("trapani_mafia.regalo.option", p.getInventory().getItem(at).getHoverName()), 60 + n));
 			}
@@ -100,10 +118,11 @@ public final class Regali implements DialogueOptions.Provider {
 		String gift = id.substring(7);
 		long day = CityCalendar.day(npc.level().getOverworldClockTime()), who = r.id().getLeastSignificantBits();
 		Resident.Relation rel = r.relation(p.getUUID());
-		int at = DONI.containsKey(gift) ? slot(p, gift) : -1;
+		int at = DONI.containsKey(gift) ? slot(p, gift, r) : -1;
 		if (at < 0 || rel.memories.contains("regalo:" + day)) {
 			return DialogueOptions.Reply.of(Dialogue.sayWith(npc, r, p, "regalo_niente", Map.of()).orElse(null));
 		}
+		int made = per(p.getInventory().getItem(at), r);
 		p.getInventory().getItem(at).shrink(1);
 		int lately = 0;
 		for (long d = day - 7; d < day; d++) {
@@ -120,10 +139,10 @@ public final class Regali implements DialogueOptions.Provider {
 				}
 			}
 		}
-		rel.changeAffinity(vale(DONI.get(gift), who, gift, feast || birthday, lately) * (toy ? 2 : 1) + (birthday ? 4 : 0)); // on a birthday it is the thought that counts, and the present too
+		rel.changeAffinity(suMisura(vale(DONI.get(gift), who, gift, feast || birthday, lately) * (toy ? 2 : 1), made) + (birthday ? 4 : 0)); // on a birthday it is the thought that counts, and the present too
 		ResidentsFeature.markDirty();
-		boolean loved = adora(who, gift);
+		boolean loved = made > 0 || made == 0 && adora(who, gift);
 		npc.gesture(loved ? Gesto.STRETTA_DI_MANO : Gesto.SALUTA);
-		return DialogueOptions.Reply.of(Dialogue.sayWith(npc, r, p, lately > 1 ? "regalo_troppi" : loved ? "regalo_adora" : "regalo_grazie", Map.of()).orElse(null));
+		return DialogueOptions.Reply.of(Dialogue.sayWith(npc, r, p, made > 0 ? "regalo_su_misura" : made < 0 ? "regalo_altrui" : lately > 1 ? "regalo_troppi" : loved ? "regalo_adora" : "regalo_grazie", Map.of()).orElse(null));
 	}
 }

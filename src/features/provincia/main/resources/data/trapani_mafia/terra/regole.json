@@ -1657,5 +1657,292 @@
       "valore": "olio_nuovo:14 vino_bianco:5 vino_rosso:5 vino_liquoroso:6 pecorino:5 ricotta:3 olive_condite:5 capperi:6 capperi_freschi:1 busiate:3 aglio_nubia:4 origano:3 finocchietto:2 basilico:2 pomodori:1 melanzane:1 zucchine:1 lattuga:1 fave:1 carciofi:1 minecraft:bread:2",
       "verificato": true
     }
+  },
+  "frantoio": {
+    "apertura": {
+      "valore": 1900,
+      "verificato": false
+    },
+    "lotto": {
+      "valore": 500,
+      "verificato": false,
+      "nota": "Chili d'olive per una molitura."
+    },
+    "corrente": {
+      "valore": 14,
+      "verificato": false
+    },
+    "pulizia": {
+      "valore": 12,
+      "verificato": false
+    },
+    "freddo_resa": {
+      "valore": 0.86,
+      "verificato": false,
+      "nota": "A freddo si ricava meno olio."
+    },
+    "freddo_prezzo": {
+      "valore": 1.18,
+      "verificato": false
+    },
+    "latte": {
+      "valore": 40,
+      "verificato": false,
+      "nota": "Quante latte da un litro restano per la casa e per il banco, a ogni molitura."
+    },
+    "ingrosso": {
+      "valore": 0.86,
+      "verificato": false
+    }
+  },
+  "minaccia": {
+    "percento": {
+      "valore": 0.9,
+      "verificato": false,
+      "nota": "Ogni giorno, per un podere che va bene."
+    },
+    "aspettano": {
+      "valore": 4,
+      "verificato": false
+    },
+    "danno_fuoco": {
+      "valore": 260,
+      "verificato": false
+    },
+    "danno_attrezzo": {
+      "valore": 90,
+      "verificato": false
+    },
+    "protezione": {
+      "valore": 56,
+      "verificato": false
+    }
+  },
+  "azienda": {
+    "etichetta": {
+      "valore": 60,
+      "verificato": false
+    },
+    "etichetta_piu": {
+      "valore": 8,
+      "verificato": false,
+      "nota": "Percento in piu' su vino e olio con l'etichetta propria."
+    },
+    "estero_giorno": {
+      "valore": 19,
+      "verificato": false
+    },
+    "estero_entro": {
+      "valore": 26,
+      "verificato": false
+    },
+    "estero_piu": {
+      "valore": 35,
+      "verificato": false,
+      "nota": "Percento in piu' di chi compra una volta all'anno da lontano."
+    },
+    "estero_vino": {
+      "valore": 58,
+      "verificato": false,
+      "nota": "Qualita' minima della botte."
+    },
+    "estero_olio": {
+      "valore": 24,
+      "verificato": false
+    },
+    "estero_vasi": {
+      "valore": 12,
+      "verificato": false
+    }
+  },
+  "usura": {
+    "prestito": {
+      "valore": 1000,
+      "verificato": false
+    },
+    "ogni_giorni": {
+      "valore": 3,
+      "verificato": false
+    },
+    "cresce": {
+      "valore": 12,
+      "verificato": false,
+      "nota": "Percento che si aggiunge ogni tre giorni: inventato, serve a far vedere come non finisce mai."
+    },
+    "scala": {
+      "valore": 35,
+      "verificato": false,
+      "nota": "Di quello che si paga, quanto toglie davvero il debito."
+    },
+    "soglia_annua": {
+      "valore": 24,
+      "verificato": false,
+      "nota": "Una soglia indicativa: quella vera cambia ogni trimestre e per tipo di prestito."
+    },
+    "mutuo_minimo": {
+      "valore": 500,
+      "verificato": false
+    },
+    "mutuo_massimo": {
+      "valore": 3000,
+      "verificato": false
+    },
+    "mutuo_anni": {
+      "valore": 10,
+      "verificato": false,
+      "nota": "Lo studio dice: mutuo senza interessi, decennale, del Fondo di solidarieta' (fatto 21)."
+    }
+  },
+  "ritrovata": {
+    "ettari": {
+      "valore": 12,
+      "verificato": false
+    },
+    "massimo": {
+      "valore": 36,
+      "verificato": false
+    },
+    "bando": {
+      "valore": 8,
+      "verificato": false,
+      "nota": "Turni dei giocatori in un anno perche' la cooperativa vinca un altro pezzo di terra."
+    },
+    "bando_ettari": {
+      "valore": 3,
+      "verificato": false
+    },
+    "resa_euro": {
+      "valore": 520,
+      "verificato": false,
+      "nota": "Quanto rende un ettaro in un anno di gioco."
+    },
+    "soci": {
+      "valore": 9,
+      "verificato": false
+    },
+    "paga": {
+      "valore": 35,
+      "verificato": false
+    },
+    "turni_socio": {
+      "valore": 18,
+      "verificato": false
+    }
+  },
+  "gozzo": {
+    "prezzo": {
+      "valore": 2200,
+      "verificato": false,
+      "nota": "Un gozzo di legno di cinque metri fatto a mano: cifra di gioco, non un listino."
+    },
+    "acconto": {
+      "valore": 700,
+      "verificato": false
+    },
+    "mano": {
+      "valore": 60,
+      "verificato": false,
+      "nota": "Quanto leva dal conto una mattina di lavoro fatta con il mastro."
+    },
+    "mani": {
+      "valore": 15,
+      "verificato": false
+    },
+    "pece": {
+      "valore": 45,
+      "verificato": false
+    },
+    "copia": {
+      "valore": 180,
+      "verificato": false
+    }
+  },
+  "corallo": {
+    "ciondolo_corallo": {
+      "valore": 95,
+      "verificato": false
+    },
+    "orecchini_corallo": {
+      "valore": 140,
+      "verificato": false
+    },
+    "spilla_corallo": {
+      "valore": 180,
+      "verificato": false
+    },
+    "specchietto_corallo": {
+      "valore": 260,
+      "verificato": false
+    },
+    "giorni": {
+      "valore": 3,
+      "verificato": false
+    },
+    "ogni_giorni": {
+      "valore": 4,
+      "verificato": false,
+      "nota": "Ogni quanto il maestro ha un lavoro su misura da passare."
+    },
+    "scade_giorni": {
+      "valore": 6,
+      "verificato": false
+    },
+    "paga_bene": {
+      "valore": 95,
+      "verificato": false
+    },
+    "paga_arte": {
+      "valore": 150,
+      "verificato": false
+    }
+  },
+  "asta": {
+    "pesce_fino": {
+      "valore": 1.55,
+      "verificato": false,
+      "nota": "Quanto vale, lavorato, il pesce comprato all'asta, sul prezzo di partenza."
+    },
+    "fresco_giorni": {
+      "valore": 1,
+      "verificato": false
+    }
+  },
+  "fiera": {
+    "ciclo": {
+      "valore": 19,
+      "verificato": false,
+      "nota": "Un sabato d'autunno: giorno del gioco, non una fiera vera."
+    },
+    "posto": {
+      "valore": 40,
+      "verificato": false
+    },
+    "mostra": {
+      "valore": 6,
+      "verificato": false,
+      "nota": "Quanti pezzi propri bisogna mettere in mostra perche' la giuria assaggi."
+    },
+    "tiene": {
+      "valore": 80,
+      "verificato": false
+    },
+    "prezzo_piu": {
+      "valore": 1.1,
+      "verificato": false
+    },
+    "prenota_giorni": {
+      "valore": 14,
+      "verificato": false
+    }
+  },
+  "camera": {
+    "visura": {
+      "valore": 5,
+      "verificato": false
+    },
+    "rea": {
+      "valore": 200000,
+      "verificato": false
+    }
   }
 }

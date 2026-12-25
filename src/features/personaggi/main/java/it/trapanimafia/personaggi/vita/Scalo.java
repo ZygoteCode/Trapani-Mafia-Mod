@@ -46,11 +46,14 @@ public final class Scalo {
 	/** Where the yard is: the cell of the stern on its left, the way the bow looks (0 north, 1 east, 2 south, 3 west), towards the water. */
 	public record Posto(int x, int y, int z, int way) {
 		/** A cell so many blocks across, to the right of who looks at the water, and so many towards it. */
-		int[] cella(int across, int ahead) {
+		public int[] cella(int across, int ahead) {
 			int fx = way == 1 ? 1 : way == 3 ? -1 : 0, fz = way == 2 ? 1 : way == 0 ? -1 : 0;
 			return new int[] {x - fz * across + fx * ahead, z + fx * across + fz * ahead};
 		}
 	}
+
+	/** What stands on the stocks on a day of paint, or on that of the launch, when somebody has ordered the boat (phase 25 [IT-46]); null for the usual one. */
+	public static volatile java.util.function.LongFunction<String> ordinato = day -> null;
 
 	private static CityData of;
 	private static Posto posto;
@@ -69,6 +72,15 @@ public final class Scalo {
 		});
 		Programme.register(Scalo::duty);
 		NewsDesk.addSpecial(day -> fase(day) == Fase.VUOTO && fase(day - 1) == Fase.DIPINTO && !CityCalendar.quiet(day) ? "trapani_mafia.news.special.varo_gozzo" : null);
+	}
+
+	/** Which boat is on the stocks on a day, one after the other; and the first day of one of them. */
+	public static long turno(long day) {
+		return Math.floorDiv(day + 3, (long) GIORNI);
+	}
+
+	public static long inizio(long turn) {
+		return turn * GIORNI - 3;
 	}
 
 	/** How far the boat is on a day. */
@@ -139,8 +151,9 @@ public final class Scalo {
 		}
 		List<SetUps.SetUp> out = new ArrayList<>();
 		Fase f = fase(day);
-		if (f.pezzo != null) {
-			out.add(new SetUps.SetUp("scalo/" + f.pezzo, p.x, p.z, 0, 24, () -> new Pieces().add(f.pezzo, p.x, p.y, p.z, p.way).blocks()));
+		String own = f == Fase.DIPINTO || f == Fase.VUOTO ? ordinato.apply(day) : null, there = own == null ? f.pezzo : own;
+		if (there != null) {
+			out.add(new SetUps.SetUp("scalo/" + there, p.x, p.z, 0, 24, () -> new Pieces().add(there, p.x, p.y, p.z, p.way).blocks()));
 		}
 		int[] bench = p.cella(4, 1), pot = p.cella(4, 4), pile = p.cella(-3, 4);
 		out.add(new SetUps.SetUp("scalo/banco", bench[0], bench[1], 0, 24, () -> new Pieces().add("banco_ascia", bench[0], p.y, bench[1], p.way + 3 & 3).blocks()));

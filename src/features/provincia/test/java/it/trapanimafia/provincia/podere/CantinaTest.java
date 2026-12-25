@@ -196,6 +196,23 @@ class CantinaTest {
 		}
 	}
 
+	/** One's own mill, its sheet (phase 25 [IT-43]); and how good its oil is held to be. */
+	@Test
+	void theMill() throws java.io.IOException {
+		Podere o = Podere.nuovo("x", "Pina", Particella.di("erice/0"), Podere.PROPRIETA, 45);
+		assertEquals(Coltura.OLIVO, o.coltura());
+		Map<String, Pagina> out = new LinkedHashMap<>();
+		out.put("vuoto", Frantoi.di(o, 1, 50));
+		o.frantoio = new Frantoio();
+		out.put("poche", Frantoi.di(o, 1, 50));
+		o.cassette = 620;
+		o.frantoio.pulizia = 52;
+		out.put("pronto", Frantoi.di(o, 1.08, 50));
+		assertTrue(Frantoio.voto(15.4, 100, true) > Frantoio.voto(15.4, 100, false) && Frantoio.voto(15.4, 100, true) > Frantoio.voto(15.4, 40, true));
+		out.values().forEach(CantinaTest::prova);
+		PagineScritte.scrive("frantoio", out);
+	}
+
 	private static void prova(Pagina p) {
 		p.voci().forEach(v -> {
 			PagineScritte.testo(v.testo());

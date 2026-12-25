@@ -85,6 +85,10 @@ public final class Bottega implements DialogueOptions.Provider {
 		}
 	}
 
+	/** A pendant has come out of somebody's hands, and how well: for who passes them work (phase 25 [IT-45]). */
+	public static volatile java.util.function.BiConsumer<ServerPlayer, Integer> fatto = (p, grade) -> {
+	};
+
 	/** Who is at the bench now, with which seed. */
 	private static final Map<UUID, Long> AT_THE_BENCH = new HashMap<>();
 	private static UUID master;
@@ -104,7 +108,7 @@ public final class Bottega implements DialogueOptions.Provider {
 	}
 
 	/** Where the workshop is. */
-	static OurPlaces.Place place() {
+	public static OurPlaces.Place place() {
 		CityRepository.Loaded city = CityRepository.get();
 		if (city == null) {
 			return null;
@@ -118,7 +122,7 @@ public final class Bottega implements DialogueOptions.Provider {
 	}
 
 	/** The master: a craftsman of the town between forty-five and seventy-five, the same every time. */
-	static synchronized UUID master() {
+	public static synchronized UUID master() {
 		Census census = ResidentsFeature.census();
 		if (census == null) {
 			return null;
@@ -219,6 +223,10 @@ public final class Bottega implements DialogueOptions.Provider {
 		ItemStack pendant = new ItemStack(CIONDOLO);
 		pendant.set(DataComponents.LORE, new ItemLore(List.of(Component.translatable("trapani_mafia.corallo.grado." + grade).withStyle(ChatFormatting.GOLD),
 				Component.translatable("item.trapani_mafia.ciondolo_corallo.lore"))));
+		net.minecraft.nbt.CompoundTag tag = new net.minecraft.nbt.CompoundTag();
+		tag.putInt("grado", grade);
+		pendant.set(DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(tag));
+		fatto.accept(p, grade);
 		if (!p.getInventory().add(pendant)) {
 			p.drop(pendant, false, net.minecraft.util.Prediction.SERVER_ONLY);
 		}

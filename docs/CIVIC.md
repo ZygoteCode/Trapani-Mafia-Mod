@@ -147,6 +147,8 @@ Un commerciante su tre che **conferma la denuncia** in tribunale parte la mattin
 
 Quando un giocatore non riesce a pagare l'affitto o la rata del mutuo (`RealEstateService`, gancio `core/Antiusura`), prima ancora dello sfratto il Fondo antiusura dell'associazione gli offre € 600 senza interessi, con un clic («[Chiedi il prestito del Fondo]», `/trapani fondo`). Il prestito arriva sul conto; il debito sta nel profilo (`fondo:<centesimi>`) e ogni mattina dopo le 8, se il giocatore ha almeno il doppio della rata, se ne restituiscono € 30, finché è chiuso. Un prestito alla volta.
 
+Dalla fase 25 chi è rimasto indietro può ricevere anche l'altra telefonata, quella sbagliata: la trappola e la via d'uscita sono in [TERRA.md](TERRA.md) (`provincia/usura`).
+
 ## La paura della vittima e la denuncia ritardata (v0.11.0, fase 16)
 
 Quando un giocatore chiede la busta a un negoziante e c'è qualcun altro in città, la denuncia non parte più subito (`Paura`): la paura tiene il negoziante zitto per tre giorni, due se la radio di quartiere ha reso la città più coraggiosa (almeno 10 centesimi di coraggio) o se la bottega è già nel comitato, uno con entrambe. Un altro giocatore che entra e gli dice «Lei non è solo: l'associazione e la città sono con lei» lo fa denunciare subito (e guadagna la sua fiducia); poi il caso segue la strada di sempre (`Antiracket.open`). I tentativi delle organizzazioni per conto loro restano denunciati subito, come prima.

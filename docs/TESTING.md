@@ -302,6 +302,8 @@ Passi principali:
 
 **Prove senza il gioco della fase 25, l'impresa che cresce (25 dicembre 2026)**: `AziendaTest` (ferie e dimissioni, malattia, 600 fatture, due anni di conti con e senza ufficio, quote e voti, le carte allo sportello), `UfficiInCittaTest` (venti locali veri di Trapani: vetrina al posto della serranda in venti, targa in diciotto, scrivanie in diciassette), `ImpresaTest` e `DitteTest` come prima. Nel gioco non è stato visto niente.
 
+**Prove senza il gioco della fase 25, l'ultimo blocco (25 dicembre 2026)**: `AziendaAgricolaTest` (molitura, conti, ordine da lontano, duecento poderi sotto minaccia per quattro anni), `GozzoTest` e `FiancataTest` (fila allo scalo, mattine di lavoro, varo tick per tick, lettere sulle tavole confrontate con la mesh), `OrdineTest` (gioielli e lavori del maestro), `DebitoTest` (due anni di usura e il mutuo restituito al centesimo), `RitrovataTest` (dodici anni di bilanci), `FieraTest` (tredici paesi a turno, giuria, sportello in Corso Italia), `AziendaTest` (cassette dell'asta); `CampagnaInPaeseTest` conta anche i frantoi: 44 su 44. Le guardie della fase: 119 prove, tutte passate. Nel gioco non è stato visto niente.
+
 **Anteprime senza il gioco.** `tools/preview_figure.py` fotografa figure vestite su un piano; `tools/gen_foto_gazzetta.py` le mette nei pezzi di città scritti da `CityPreviewTest` (le foto a colori in `reports/gazzetta`, tre scene in `reports/figure`).
 
 ## Non coperto

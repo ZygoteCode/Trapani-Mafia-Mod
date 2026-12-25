@@ -74,6 +74,9 @@ public final class Campo {
 		o.attesi = 900;
 		o.pozzo = o.consorzio = true;
 		o.cantina = q.coltura() == Coltura.VITE ? new Cantina() : null;
+		o.frantoio = q.coltura() == Coltura.OLIVO ? new Frantoio() : null;
+		o.minaccia.che = Minaccia.FUOCO;
+		o.minaccia.quando = day;
 		return Fondo.cose(q, o, day);
 	}
 

@@ -1131,10 +1131,14 @@ def nassa():
     return s
 
 
-def scafo(stage):
-    """A gozzo of five metres and a half on its stocks, double-ended as they are here, bow to the water: 0 the keel and the ribs, 1 the planks, 2 painted and ready."""
+def scafo(stage, tones=None):
+    """A gozzo of five metres and a half on its stocks, double-ended as they are here, bow to the water: 0 the keel and the ribs, 1 the planks, 2 painted and ready; tones: the sides, the stripe, the bottom of one of the other
+    paints (gen_arredi_textures.GOZZI, phase 25 [IT-46])."""
     def make():
         s = Cosa(8720 + stage, 64, 128).mat("quercia", "#4E3019", "#9C6B3C", 0.07).mat("pino", "#8E6230", "#E6BE84", 0.06).mat("bianco", "#B4B8B2", "#FFFFFF", 0.015).mat("azzurro", "#1B4E86", "#6FAEE6").mat("rosso", "#7E1A16", "#E0604E")
+        for name, tone in zip(("bianco", "azzurro", "rosso"), tones or ()):
+            r, g, b = (int(tone[k:k + 2], 16) for k in (1, 3, 5))
+            s.mat(name, "#%02X%02X%02X" % (r * 5 // 9, g * 5 // 9, b * 5 // 9), "#%02X%02X%02X" % tuple(min(255, c + (255 - c) // 3) for c in (r, g, b)), 0.015)
         s.mat("vecchio", "#4A4038", "#8E8070", 0.08)
         z_at = lambda t: 12.5 - 89.0 * t  # noqa: E731  from the stern to the bow
         end = lambda t: abs(2 * t - 1)  # noqa: E731
@@ -1305,7 +1309,8 @@ TUTTI = {
     "anfora_fondale": anfora, "vetrina_anfora": teca, "pentolone_panelle": pentolone_panelle, "pentolone_sagra": pentolone_sagra, "palloncini_festa": palloncini, "sacco_nero": sacco_nero,
     "tenda_perline": perline(False), "tenda_perline_aperta": perline(True), "canna_riposo": canna,
     "canestro": canestro, "porta_calcetto": porta, "nassa": nassa,
-    "scafo_ordinate": scafo(0), "scafo_fasciame": scafo(1), "scafo_dipinto": scafo(2), "banco_ascia": banco_ascia, "pentola_pece": pentola_pece, "catasta_tavole": catasta, "stenditoio_reti": stendireti,
+    "scafo_ordinate": scafo(0), "scafo_fasciame": scafo(1), "scafo_dipinto": scafo(2), "scafo_rosso": scafo(2, ("#B23A2E", "#F2F0E8", "#2C3F55")), "scafo_verde": scafo(2, ("#F2F0E8", "#2F7A55", "#7A3426")),
+    "scafo_giallo": scafo(2, ("#E3B83A", "#25598A", "#A63A2C")), "banco_ascia": banco_ascia, "pentola_pece": pentola_pece, "catasta_tavole": catasta, "stenditoio_reti": stendireti,
 }
 # the sheet of the pieces in several paints is named after the one the boxes have
 STEMS = {"ombrellone_lido": "telo_lido", "ombrellone_lido_chiuso": "telo_lido_chiuso", "ombrellone_mercato": "ombrellone", "coperto": "piatti"}

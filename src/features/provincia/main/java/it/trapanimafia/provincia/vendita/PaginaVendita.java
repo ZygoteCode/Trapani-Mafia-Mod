@@ -196,6 +196,103 @@ public final class PaginaVendita {
 		return w.pagina("banchetto");
 	}
 
+	/** Some generic drawings for a label: a sun, a boat, an olive branch, a gecko. */
+	private static Disegno etichetta(int k, String who) {
+		Disegno d = new Disegno(58).pieno(40, 2, 140, 56, 0xF4EAD0).cornice(40, 2, 139, 55, 0x7A5A32).cornice(43, 5, 136, 52, 0xB9983E);
+		switch (k) {
+			case 0 -> {
+				d.poligono(0xE0A02E, 78, 24, 82, 14, 90, 10, 98, 14, 102, 24, 98, 32, 82, 32);
+				for (int[] r : new int[][] {{90, 6, 90, 9}, {72, 14, 76, 17}, {104, 17, 108, 14}, {68, 26, 74, 26}, {106, 26, 112, 26}}) {
+					d.linea(0xE0A02E, r);
+				}
+				d.pieno(66, 32, 114, 34, 0x3E7A9A);
+			}
+			case 1 -> d.poligono(0x8A4A2A, 68, 28, 112, 28, 104, 35, 76, 35).poligono(0xF9F6EC, 88, 9, 88, 26, 72, 26).poligono(0xC0432E, 91, 12, 91, 26, 104, 26).pieno(89, 8, 90, 28, 0x5A3B24).pieno(62, 35, 118, 37, 0x3E7A9A);
+			case 2 -> {
+				d.linea(0x6A5A2E, 68, 30, 90, 22, 112, 12);
+				for (int j = 0; j < 5; j++) {
+					d.poligono(0x5E7E34, 72 + j * 8, 28 - j * 4, 76 + j * 8, 21 - j * 4, 80 + j * 8, 25 - j * 4).pieno(75 + j * 8, 29 - j * 4, 78 + j * 8, 33 - j * 4, 0x38301E);
+				}
+			}
+			default -> d.poligono(0x6A8A4A, 74, 24, 82, 19, 98, 19, 104, 22, 98, 26, 82, 28).linea(0x6A8A4A, 104, 22, 112, 27, 108, 33).linea(0x6A8A4A, 80, 19, 76, 13).linea(0x6A8A4A, 80, 28, 77, 34).linea(0x6A8A4A, 96, 19, 99, 12).linea(0x6A8A4A, 96, 26, 100, 33).pieno(77, 21, 79, 23, 0x1E1E1E);
+		}
+		return d.scritta(90, 45, who, 0x5A3B24);
+	}
+
+	/**
+	 * The whole farm: what there is, the books, the label, the order from far away.
+	 *
+	 * @param has  farms, barrels, olive groves, mills, square metres
+	 * @param tins how many tins of one's own oil one has in the bag, {@code jars} how many jars
+	 */
+	public static Pagina azienda(Registro r, String who, int[] has, int tins, int jars, long day) {
+		Pagina.Penna w = new Pagina.Penna().titolo(t("azienda_di", who));
+		w.piccolo(t("azienda_ha", has[0], PaginaTerre.numero(has[4]), has[1], has[3]));
+		Estero e = r.estero;
+		if (e != null && e.aperto(day)) {
+			w.riga().titolo(t("estero", t("citta." + e.citta))).testo(t("estero_come", Tabella.intero("azienda.estero_piu"), PaginaTerre.giorni(Tabella.intero("azienda.estero_entro") - it.trapanimafia.core.CityCalendar.cycleDay(day) + 1)));
+			if (e.botte) {
+				w.tasto(t("tasto.parte_botte", Tabella.intero("azienda.estero_vino")), "azienda:parte:botte");
+			}
+			if (e.latte > 0) {
+				w.dato(t("mancano_latte"), Component.literal(String.valueOf(e.latte)));
+				if (tins > 0) {
+					w.tasto(t("tasto.parte", Math.min(tins, e.latte)), "azienda:parte:latte");
+				}
+			}
+			if (e.vasi > 0) {
+				w.dato(t("mancano_vasi"), Component.literal(String.valueOf(e.vasi)));
+				if (jars > 0) {
+					w.tasto(t("tasto.parte", Math.min(jars, e.vasi)), "azienda:parte:vasi");
+				}
+			}
+			if (e.pagato > 0) {
+				w.dato(t("pagato"), Component.literal(Money.format(e.pagato)));
+			}
+		} else if (e != null && e.finito) {
+			w.buono(t("estero_fatto", t("citta." + e.citta), Money.format(e.pagato)));
+		}
+		w.riga().titolo(t("conti"));
+		boolean begun = !r.conto.entrate.isEmpty() || !r.conto.uscite.isEmpty();
+		long most = Math.max(1, Math.max(Conto.somma(r.conto.entrate), Conto.somma(r.conto.uscite)));
+		w.dato(t("entrate"), Component.literal(Money.format(Conto.somma(r.conto.entrate))), 0x5C8A4A).dato(t("uscite"), Component.literal(Money.format(Conto.somma(r.conto.uscite))), 0xB3402A);
+		if (begun) {
+			w.disegno(new Disegno(22).pieno(0, 2, Math.round(180f * Conto.somma(r.conto.entrate) / most), 10, 0x5C8A4A).pieno(0, 12, Math.round(180f * Conto.somma(r.conto.uscite) / most), 20, 0xB3402A));
+		}
+		for (String item : Conto.ENTRATE) {
+			if (r.conto.entrate.getOrDefault(item, 0L) > 0) {
+				w.dato(t("voce_in." + item), Component.literal("+" + Money.format(r.conto.entrate.get(item))));
+			}
+		}
+		for (String item : Conto.USCITE) {
+			if (r.conto.uscite.getOrDefault(item, 0L) > 0) {
+				w.dato(t("voce_out." + item), Component.literal("−" + Money.format(r.conto.uscite.get(item))));
+			}
+		}
+		long left = r.conto.risultato();
+		if (!begun) {
+			w.testo(t("conti_niente"));
+		} else if (left >= 0) {
+			w.buono(t("risultato_bene", Money.format(left)));
+		} else {
+			w.male(t("risultato_male", Money.format(-left)));
+		}
+		if (r.conto.scorsoEntrate + r.conto.scorsoUscite > 0) {
+			w.piccolo(t("conti_scorso", Money.format(r.conto.scorsoEntrate), Money.format(r.conto.scorsoUscite)));
+		}
+		w.riga().titolo(t("etichetta"));
+		if (r.etichetta >= 0) {
+			w.disegno(etichetta(r.etichetta, who));
+		}
+		w.piccolo(t(r.etichetta < 0 ? "etichetta_come" : "etichetta_c_e", Tabella.intero("azienda.etichetta_piu"), Money.format(Tabella.cents("azienda.etichetta"))));
+		for (int k = 0; k < 4; k++) {
+			if (k != r.etichetta) {
+				w.tasto(t("tasto.etichetta." + k), "azienda:etichetta:" + k);
+			}
+		}
+		return w.pagina("azienda");
+	}
+
 	private static final int[] TINTE = {0x6E9A3E, 0xE08A2E, 0xA9793F, 0x8A2E4A, 0x3E7A9A, 0xC46A9A, 0x7A7A7A};
 
 	/** How much one counts in the markets: the towns where one sells, then one of them kind by kind. */

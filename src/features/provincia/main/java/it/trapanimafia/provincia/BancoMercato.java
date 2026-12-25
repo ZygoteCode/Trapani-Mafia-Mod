@@ -137,6 +137,7 @@ public final class BancoMercato implements DialogueOptions.Provider {
 		it.trapanimafia.provincia.vendita.Banchetti.register();
 		it.trapanimafia.provincia.vendita.Cooperative.register();
 		it.trapanimafia.provincia.vendita.Agriturismi.register();
+		it.trapanimafia.provincia.vendita.Aziende.register();
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(s -> {
 			VOCE.clear();
 			VIGILE.clear();

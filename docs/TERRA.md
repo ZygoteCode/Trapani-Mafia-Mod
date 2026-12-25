@@ -105,3 +105,35 @@ Il giocatore: il suo ribasso si confronta con il migliore degli altri (a 5 per c
 - **Soci** (`Societa`): si invita chi è accanto, che mette i soldi nella cassa. Una proposta alla volta, tre giorni per votare. Chi ha una ditta individuale non può avere soci.
 - **Sportello** (`Sportello`): con un numero in mano allo sportello di un municipio. A volte manca la marca da bollo, a volte c'è un modulo, a volte tre firme.
 
+## L'azienda agricola intera (`provincia/podere`, `provincia/vendita`, 25 dicembre 2026)
+- **Il frantoio proprio** (`Frantoio`, `Frantoi`): 1.900 euro, accanto agli ulivi (44 uliveti su 44 hanno il posto). Fino a 500 chili alla volta, almeno 250; a freddo esce il 15% di olio in meno, ma vale di più. Quaranta latte restano a casa. Provato: mille chili di olive venduti alla cooperativa fanno 990 euro; con il frantoio proprio 170 litri, cioè 668 euro più 80 latte.
+- **Chi chiede soldi** (`Minaccia`): solo a poderi che vanno bene, circa uno all'anno ogni quattro. Dopo quattro giorni di silenzio sparisce un attrezzo dal capanno o bruciano le fascine. La denuncia rimborsa e tiene lontani tutti per 56 giorni.
+- **I conti** (`Conto`): presi dalle chiavi del portafoglio, quindi non si può dimenticare niente; quest'anno e l'anno prima.
+- **L'etichetta**: quattro disegni, 60 euro la prima stampa, 8% in più su vino e olio.
+- **L'ordine da lontano** (`Estero`): dal giorno 19 al 26 del ciclo una botte, 24 latte, 12 vasi al 35% in più. Quello che non è pronto resta per l'anno dopo.
+
+## Il gozzo (`provincia/gozzo`, `arredi/GozzoEntity`, 25 dicembre 2026)
+- **L'ordine** (`Commissione`): al banco del mastro d'ascia dello scalo (`personaggi/vita/Scalo`). Una barca ogni sedici giorni: chiglia, fasciame dal giorno 6, vernice dal 12, varo il 15. 2.200 euro, 700 subito. Se lo scalo è occupato ci si mette in fila.
+- **La mattina di lavoro**: tavola dalla catasta, pialla sul banco, chiodi allo scafo, tre volte; poi stoppa e pece; poi il colore. Una al giorno, solo quando c'è il mastro: 60 euro in meno, e i remi spingono fino al 16% in più.
+- **Il varo** (`Varo`): la barca scivola sulla banchina e cade in acqua; dalle dieci arriva la gente del quartiere. Chi manca quel giorno la trova in acqua.
+- **La barca**: nome e segno (occhio, stella, pesce) si salvano con lei anche quando la si tira fuori dall'acqua. Dopo 28 giorni senza pece fa acqua e va il 30% più piano. Se si perde, il mastro la rifà e quella vecchia non vale più.
+- Il nome è scritto lettera per lettera lungo le tavole (`Fiancata`, la stessa curva di `tools/mezzi_acqua.py`).
+
+## Il corallo e il pesce (`provincia/corallo`, `provincia/impresa`, 25 dicembre 2026)
+- **Su misura** (`Ordine`, `Gioielli`): 95, 140, 180 o 260 euro, metà subito. Il nome sta nei dati dell'oggetto; `economy/Regali` lo legge.
+- **Il lavoro del maestro**: solo a chi ha fatto almeno un ciondolo «bel lavoro»; matrimoni e nozze d'oro solo a chi lavora a regola d'arte. 95 o 150 euro, sei giorni di tempo.
+- **Le cassette dell'asta**: fresche di oggi o di ieri, intere. Dieci chili di triglie da 120 euro valgono 186 euro una volta lavorate.
+
+## L'usura (`provincia/usura`, 25 dicembre 2026)
+- La telefonata arriva il giorno dopo un pagamento mancato di casa o bottega, o una diffida all'impresa; al terzo no non chiama più nessuno.
+- **I numeri** (`Debito`): il 12% ogni tre giorni, e di quello che si paga conta solo il 35%. Provato: presi 1.000 euro, dati 1.400 in due anni, ne vuole ancora 6.060. È il 188% in un anno di gioco; la soglia di legge scritta nella pagina è indicativa.
+- **La denuncia**: il debito si azzera; il Fondo presta quanto si era già dato, fra 500 e 3.000 euro, senza interessi, primo anno libero, poi a rate settimanali per dieci anni di gioco.
+- Nessun nome, nessun luogo, nessuna organizzazione. Le pagine non spiegano come si presta: solo come si esce.
+
+## «Terra Ritrovata», il bilancio (`provincia/ritrovata`, 25 dicembre 2026)
+Dodici ettari, che crescono di tre quando in un anno si fanno otto turni, fino a trentasei. Le entrate si dividono in paghe uguali per tutti e terra. Un anno su tre qualcuno brucia un pezzo di uliveto: per cinque giorni chi fa un turno ripianta. Più terra, più cassette sul bordo del campo.
+
+## La fiera e la Camera di Commercio (`provincia/fiera`, 25 dicembre 2026)
+- **La fiera** (`Fiera`, `Fiere`): giorno 19 del ciclo, un sabato; tredici paesi a turno, quelli con il mercato libero di sabato e nessuna sagra quella sera. Stand al posto dei banchi del mercato, uno striscione a ogni capo. Si prenota nelle due settimane prima (40 euro) e sul tavolo va solo roba propria.
+- **La giuria** alle 18.30: per il vino il voto della migliore botte dell'anno o di quello prima, per l'olio quello del frantoio, per il resto quante cose diverse ci sono. Il diploma si appende; con lui si diventa più conosciuti ai banchetti e l'impresa prende fama.
+- **La Camera di Commercio** (`Camera`): uno sportello in Corso Italia, dove ha sede quella vera; il portone è quello che il gioco aveva libero. Visura (5 euro), denominazioni, posti alla fiera.

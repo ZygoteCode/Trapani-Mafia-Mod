@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * One's own cellar beside one's own vines (phase 25 [IT-20]): one treads the grapes, looks at the must every day, racks it in time, and then it is wine; or it ages for years. It is sold a barrel at a time
  * to who bottles it; six bottles always stay at home. Server thread.
  */
-final class Cantine {
+public final class Cantine {
 	private static final String K = PaginaCantina.K;
 	/** How many bottles of a barrel are for the house. */
 	private static final int CASA = 6;
@@ -47,6 +47,28 @@ final class Cantine {
 				}
 			}
 		});
+	}
+
+	/** The best barrel a player has ready, among all their cellars, as good as that at least; taken away and paid so much more than here. @return the money, or -1 when there is none */
+	public static long parte(ServerPlayer p, double least, double more) {
+		long day = giorno(p);
+		Podere from = null;
+		Botte best = null;
+		for (Podere o : Terreni.di(p)) {
+			for (Botte b : o.cantina == null ? java.util.List.<Botte>of() : o.cantina.botti) {
+				if (b.vino(day) && b.qualita >= least && (best == null || b.qualita > best.qualita)) {
+					from = o;
+					best = b;
+				}
+			}
+		}
+		if (best == null) {
+			return -1;
+		}
+		long cents = Math.round(PaginaCantina.ricavo(best, day) * more);
+		from.cantina.botti.remove(best);
+		Terreni.salva(p.level().getServer());
+		return cents;
 	}
 
 	private static long giorno(ServerPlayer p) {
@@ -149,7 +171,8 @@ final class Cantine {
 					Imprese.vende(p, PaginaCantina.ACETO, "trapani_mafia.ledger.cantina", "");
 				} else {
 					Raccolti.miei(p, b.oggetto(), CASA);
-					Imprese.vende(p, PaginaCantina.ricavo(b, day), "trapani_mafia.ledger.cantina", "");
+					it.trapanimafia.provincia.vendita.Quaderni.buono(p, true, b.qualita);
+					Imprese.vende(p, Math.round(PaginaCantina.ricavo(b, day) * it.trapanimafia.provincia.vendita.Quaderni.etichetta(p)), "trapani_mafia.ledger.cantina", "");
 					p.sendSystemMessage(Component.translatable(K + "msg.venduto", PaginaCantina.nome(b, day), CASA).withStyle(ChatFormatting.GREEN));
 				}
 			}

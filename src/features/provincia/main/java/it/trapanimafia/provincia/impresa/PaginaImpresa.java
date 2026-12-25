@@ -137,8 +137,11 @@ public final class PaginaImpresa {
 		if (s.scarto() > 0) {
 			w.piccolo(t("deperisce"));
 		}
-		if (s == Settore.CONSERVE && bag > 0 && i.ortaggi < s.magazzino()) {
-			w.tasto(t("tasto.porta", Math.min(bag, s.magazzino() - i.ortaggi)), "impresa:porta");
+		if ((s == Settore.CONSERVE || s == Settore.PESCE) && bag > 0 && i.ortaggi < s.magazzino()) {
+			w.tasto(t(s == Settore.PESCE ? "tasto.porta_asta" : "tasto.porta", Math.min(bag, s.magazzino() - i.ortaggi)), "impresa:porta");
+		}
+		if (i.pregio > 0) {
+			w.piccolo(t("pregio", Money.format(i.pregio)));
 		}
 		if (i.ortaggi + s.lotto() <= s.magazzino()) {
 			w.tasto(t("tasto.compra", s.lotto(), Money.format(s.lotto() * s.materia())), "impresa:compra");

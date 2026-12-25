@@ -610,6 +610,39 @@ def gozzo_regata(colour, k):
     return m
 
 
+def segno_occhio(i, j):
+    """The eye the boats of these seas have on the bow, looking ahead."""
+    x, y = (i - 9.5) / 9.0, (j - 7.5) / 4.6
+    if j in (1, 2) and abs(x) < 0.95 and abs((j - 1.2) - 1.6 * x * x) < 1.0:
+        return DARK  # the brow
+    lid = 1 - x * x
+    if lid <= 0 or abs(y) > lid:
+        return None
+    r = math.hypot(i - 9.5, j - 7.5)
+    return DARK if r < 1.6 else hexc("#2F77B5") if r < 3.4 else DARK if abs(y) > lid - 0.26 else SNOW
+
+
+def segno_stella(i, j):
+    """A star with eight points, like the ones of the majolica."""
+    x, y = i - 9.5, j - 6.5
+    a, r = math.atan2(y, x), math.hypot(x, y)
+    edge = 3.2 + 3.4 * abs(((a / (math.pi / 4)) % 1) - 0.5) * 2
+    return None if r > edge else hexc("#1D4E80") if r > edge - 1.1 else hexc("#F4D35E") if r > 1.6 else hexc("#B3402A")
+
+
+def segno_pesce(i, j):
+    """A fish, going where the boat goes."""
+    x, y = i - 8.0, j - 6.5
+    if i >= 15:
+        return hexc("#2F77B5") if abs(y) <= (i - 13.6) * 0.9 and i < 19 else None
+    body = 1 - (x / 7.6) ** 2
+    if body <= 0 or abs(y) > 4.4 * body ** 0.8:
+        return None
+    if math.hypot(i - 3.6, j - 5.6) < 1.0:
+        return DARK
+    return hexc("#1D4E80") if abs(y) > 4.4 * body ** 0.8 - 1 else hexc("#7FB4D8") if (i + j) % 4 == 0 else hexc("#4C93C4")
+
+
 def gozzo(colour, k):
     """The gozzo one rows (arredi): five metres of painted planks with three thwarts. It lies in the bones the game gives to its own boats: the bow towards -x, the two oars that it moves by itself."""
     from gen_arredi_textures import GOZZI
@@ -627,6 +660,22 @@ def gozzo(colour, k):
     rope = m.region(16, 6, lambda i, j: shade((198, 168, 112), 0.74 if (i + j) % 3 == 0 else 1.0))
     for n in range(2):  # a coil of rope in the bottom, forward
         tornio(m, "scafo", "cima", (2.4, 23.0 + 0.9 * n, -26), (0, 1, 0), [(0.5, 1.5), (0, 2.3), (0.5, 3.1), (1.0, 2.3), (0.5, 1.5)], 10, rope)
+    for n, sign in enumerate((segno_occhio, segno_stella, segno_pesce)):  # what the one made to measure has on its bow; the game shows one of them, or none (GozzoRenderer)
+        name = "segno_%d" % (n + 1)
+        m.bone(name, (0, 19, 0), "scafo")
+        picture = m.region(20, 14, sign)  # drawn from the bow to the stern, on either side
+        for hand in (1, -1):
+            keel = lambda z: 20 + 14.4 * 0.24 * (abs(z) / 41) ** 5  # noqa: E731
+            turn = right if hand > 0 else left
+            for a in range(4):
+                for b in range(3):
+                    where, uv = [], []
+                    for u, v in ((a / 4, b / 3), ((a + 1) / 4, b / 3), ((a + 1) / 4, (b + 1) / 3), (a / 4, (b + 1) / 3)):
+                        z = -35.4 + 9.0 * u
+                        y = keel(z) + (rail(z) - keel(z)) * (0.9 - 0.42 * v)
+                        where.append(turn((half(z, y) + 0.22, y, z)))
+                        uv.append(picture.at(u, v))
+                    m.quad(name, "segno", where, uv, inside=(0, where[0][1], where[0][2] + 4))
     iron = m.swatch((70, 74, 80))
     for s in (1, -1):
         for dz in (0.7, 3.3):

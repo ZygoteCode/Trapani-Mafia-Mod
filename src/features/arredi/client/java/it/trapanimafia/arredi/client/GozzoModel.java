@@ -9,6 +9,7 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.model.object.boat.AbstractBoatModel;
+import net.minecraft.client.renderer.entity.state.BoatRenderState;
 
 /**
  * The gozzo (E-57) of art/blockbench/arredi/gozzo.bbmodel, its bow towards +x as the boats of the game: two strakes of
@@ -21,6 +22,16 @@ final class GozzoModel extends AbstractBoatModel {
 
 	GozzoModel(ModelPart root) {
 		super(root);
+	}
+
+	/** One of the signs of the bow, or none: only the boat made for somebody has it (phase 25 [IT-46]). */
+	@Override
+	public void setupAnim(BoatRenderState state) {
+		super.setupAnim(state);
+		ModelPart hull = root().getChild("scafo");
+		for (int k = 1; hull.hasChild("segno_" + k); k++) {
+			hull.getChild("segno_" + k).visible = state instanceof GozzoState g && g.segno == k;
+		}
 	}
 
 	static LayerDefinition create() {

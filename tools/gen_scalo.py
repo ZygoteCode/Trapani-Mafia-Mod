@@ -127,6 +127,8 @@ def main():
     hull("scafo_ordinate", False, False)
     hull("scafo_fasciame", True, False)
     hull("scafo_dipinto", True, True)
+    for paint in ("rosso", "verde", "giallo"):  # who has ordered one chooses its paint (phase 25 [IT-46]): the colours are in the free faces
+        hull("scafo_" + paint, True, True)
     bench()
     pot()
     pile()

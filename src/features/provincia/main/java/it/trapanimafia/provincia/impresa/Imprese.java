@@ -147,7 +147,7 @@ public final class Imprese {
 	}
 
 	/** The enterprise of somebody: their own, or the one they have a part in. */
-	private static Impresa mia(String who) {
+	public static Impresa mia(String who) {
 		Impresa own = IMPRESE.get(who);
 		if (own != null && own.cessata < 0) {
 			return own;
@@ -180,6 +180,7 @@ public final class Imprese {
 	 * warns, and from then on keeps a tenth of it.
 	 */
 	public static void vende(ServerPlayer p, long cents, String ledger, String counterpart) {
+		it.trapanimafia.provincia.vendita.Quaderni.entra(p, ledger, cents);
 		Impresa i = mia(chi(p));
 		MinecraftServer server = p.level().getServer();
 		if (i != null && i.attiva()) {
@@ -214,6 +215,15 @@ public final class Imprese {
 		i.incassa(cents);
 		salva(server);
 		return true;
+	}
+
+	/** An enterprise is better known, or less. */
+	public static void fama(MinecraftServer server, String who, int more) {
+		Impresa i = mia(who);
+		if (i != null && i.attiva()) {
+			i.fama = Math.clamp(i.fama + more, 0, 100);
+			salva(server);
+		}
 	}
 
 	// ------------------------------------------------------------------ the days
@@ -274,6 +284,9 @@ public final class Imprese {
 				}
 				PhoneService.notify(p, Component.translatable(K + "mittente." + (w[0].startsWith("ispezione") ? "asp" : w[0].startsWith("gara") ? "gare" : w[0].equals("richiesta") || w[0].equals("danno") ? "associazione" : w[0].equals("aperta") || w[0].equals("passo") ? "sportello" : "studio")), "impresa",
 						w.length > 2 ? Component.translatable(K + "sms." + w[0], i.nome, w[1], w[2]) : Component.translatable(K + "sms." + w[0], w.length > 1 ? Money.format(Long.parseLong(w[1])) : i.nome));
+				if (w[0].equals("diffida")) { // who is short of money gets a telephone call (phase 25 [IT-49])
+					it.trapanimafia.provincia.usura.Usure.segna(p);
+				}
 				if (w[0].equals("turbativa")) { // out of the white list, until the Prefecture believes one again
 					FactionsFeature.setProfile(p, FactionsFeature.profile(p).withoutFlag("white_list").withReputation(Profile.CITY, -6));
 				}
@@ -645,6 +658,15 @@ public final class Imprese {
 	// ------------------------------------------------------------------ the buttons
 
 	private static int borsa(ServerPlayer p) {
+		Impresa mine = mia(chi(p));
+		if (mine != null && mine.settore() == Settore.PESCE) { // the kilos of the crates bought at the auction of dawn
+			int kilos = 0;
+			for (int k = 0; k < p.getInventory().getContainerSize(); k++) {
+				var crate = asta(p.getInventory().getItem(k), giorno(p));
+				kilos += crate == null ? 0 : crate.getIntOr("kilos", 0);
+			}
+			return kilos;
+		}
 		return Ortaggio.tutti().stream().mapToInt(o -> p.getInventory().countItem(cosa(o))).sum();
 	}
 
@@ -784,7 +806,23 @@ public final class Imprese {
 		salva(server);
 	}
 
+	/** What is written on a crate of the auction still fresh; null for anything else. */
+	private static net.minecraft.nbt.CompoundTag asta(net.minecraft.world.item.ItemStack s, long day) {
+		var tag = s.isEmpty() ? null : s.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.EMPTY).copyTag();
+		return tag != null && tag.getBooleanOr("asta", false) && day - tag.getLongOr("day", 0) <= it.trapanimafia.provincia.Tabella.intero("asta.fresco_giorni") ? tag : null;
+	}
+
 	private static void porta(ServerPlayer p, Impresa i) {
+		if (i.settore() == Settore.PESCE) {
+			long day = giorno(p);
+			for (int k = 0; k < p.getInventory().getContainerSize(); k++) {
+				var crate = asta(p.getInventory().getItem(k), day);
+				if (crate != null && i.cassetta(crate.getIntOr("kilos", 0), crate.getLongOr("start", 0)) > 0) {
+					p.getInventory().getItem(k).shrink(1);
+				}
+			}
+			return;
+		}
 		int room = i.laboratorio && i.settore() == Settore.CONSERVE ? i.settore().magazzino() - i.ortaggi : 0;
 		for (Ortaggio o : Ortaggio.tutti()) {
 			Item item = cosa(o);

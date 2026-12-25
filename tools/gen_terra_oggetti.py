@@ -456,6 +456,102 @@ MADE["origano"] = (mazzo("origano", 3748, "#74925A", "#A086B2"), "dritto")
 MADE["finocchietto"] = (mazzo("finocchietto", 3749, "#84B052", "#E2CE42"), "dritto")
 
 
+# ---------------------------------------------------------------- the jewels made to measure by the coral worker (phase 25 [IT-45])
+
+GOLD, GOLD_LIGHT, GOLD_DARK, CORAL, CORAL_LIGHT, CORAL_DARK = (214, 170, 66), (246, 212, 120), (150, 108, 34), (206, 44, 50), (244, 122, 110), (140, 24, 32)
+
+
+@icona("orecchini_corallo")
+def orecchini_icona():
+    s = Sprite(2590)
+    for x in (4, 11):
+        s.px(x, 1, GOLD_LIGHT), s.px(x + 1, 2, GOLD), s.px(x, 3, GOLD), s.px(x - 1, 2, GOLD_DARK)
+        s.rect(x, 4, x, 5, GOLD)
+        s.ellipse(x + 0.5, 7.5, 2.2, 2.2, GOLD)
+        s.px(x, 7, CORAL_LIGHT), s.px(x + 1, 7, CORAL), s.px(x, 8, CORAL), s.px(x - 1, 7, CORAL_DARK)
+        s.ellipse(x + 0.5, 12, 2.0, 2.8, CORAL)
+        s.px(x, 11, CORAL_LIGHT), s.px(x + 1, 13, CORAL_DARK), s.px(x, 14, GOLD)
+    s.outline((92, 40, 20))
+    return s
+
+
+@icona("spilla_corallo")
+def spilla_icona():
+    s = Sprite(2591)
+    s.ellipse(8, 8, 7, 5.4, GOLD)
+    s.ellipse(8, 8, 5.4, 4, (250, 238, 210))
+    for x, y, c in ((5, 10, CORAL), (6, 9, CORAL), (7, 8, CORAL), (8, 7, CORAL), (9, 6, CORAL), (10, 5, CORAL_LIGHT), (8, 9, CORAL_DARK), (9, 9, CORAL), (10, 9, CORAL), (11, 8, CORAL_LIGHT), (6, 7, CORAL), (5, 6, CORAL_LIGHT), (7, 6, CORAL), (7, 5, CORAL_LIGHT)):
+        s.px(x, y, c)
+    for x, y in ((1, 8), (14, 8), (4, 3), (11, 3), (4, 12), (11, 12), (8, 2), (8, 13)):
+        s.px(x, y, CORAL)
+    s.outline((92, 58, 20))
+    return s
+
+
+@icona("specchietto_corallo")
+def specchietto_icona():
+    s = Sprite(2592)
+    s.rect(7, 10, 8, 15, GOLD), s.rect(7, 10, 7, 15, GOLD_LIGHT), s.px(7, 14, CORAL), s.px(8, 12, CORAL)
+    s.ellipse(8, 5.8, 5.6, 5.6, GOLD)
+    s.ellipse(8, 5.8, 3.9, 3.9, (190, 216, 226))
+    for x, y in ((6, 4), (7, 4), (6, 5)):
+        s.px(x, y, (240, 250, 252))
+    for x, y in ((8, 0), (4, 1), (12, 2), (2, 5), (13, 6), (3, 9), (11, 10), (12, 9)):
+        s.px(x, y, CORAL)
+    s.outline((92, 58, 20))
+    return s
+
+
+ORO, ROSSO = ogg.mottled("#D6AA42", "#F0CC6A", "#A87C24", often=20), ogg.mottled("#D2353C", "#F06A62", often=30)
+
+
+@thing("dritto")
+def orecchini_corallo():
+    """Two drops of coral under a gold flower, on their hooks."""
+    t = Thing("orecchini_corallo", 3761, 64)
+    for k, x in enumerate((4.8, 11.2)):
+        t.box("gancio_%d" % k, (x - 0.3, 12.2, 7.7), (0.6, 2.2, 0.6), plain("#C9A646"))
+        t.box("gancio_su_%d" % k, (x - 0.3, 14.4, 6.6), (0.6, 0.6, 1.7), plain("#C9A646"))
+        t.box("fiore_%d" % k, (x - 1.6, 10, 7.4), (3.2, 2.4, 1.2), ORO)
+        t.box("fiore_su_%d" % k, (x - 1.1, 9.6, 7.3), (2.2, 3.2, 1.4), ORO)
+        ogg.ball(t, "bottone_%d" % k, x, 11.2, 7.2, 0.9, ROSSO)
+        ogg.ball(t, "goccia_%d" % k, x, 6.8, 8, 1.7, ROSSO, 1.5)
+        t.box("punta_%d" % k, (x - 0.5, 3.6, 7.5), (1, 0.8, 1), ORO)
+    return t
+
+
+@thing("dritto")
+def spilla_corallo():
+    """An oval brooch: a little branch of coral on enamel, in its frame of gilded copper."""
+    t = Thing("spilla_corallo", 3762, 64)
+    ogg.round_(t, "cornice", 8, 4, 8, 5.4, 0.9, ORO)
+    ogg.round_(t, "smalto", 8, 4.86, 8, 4.0, 0.2, plain("#F6EED8"))
+    for k, (x, z, long_, a) in enumerate(((5.2, 10.2, 6.6, 42), (7.4, 8, 3.2, -12), (6.6, 8.6, 2.8, 86))):
+        t.box("ramo_%d" % k, (x, 5, z - 0.5), (long_, 0.8, 1), ROSSO, turn=(0, a, 0, (x, 5, z)))
+    for k in range(8):
+        import math
+        w = math.pi * (k + 0.5) / 4
+        ogg.ball(t, "perla_%d" % k, 8 + 4.8 * math.cos(w), 5, 8 + 4.8 * math.sin(w), 0.62, ROSSO)
+    return t
+
+
+@thing("dritto")
+def specchietto_corallo():
+    """A hand mirror, its gilded frame set with coral."""
+    import math
+    t = Thing("specchietto_corallo", 3763, 64)
+    t.box("manico", (7.2, 0.6, 7.4), (1.6, 6.4, 1.2), ORO)
+    t.box("pomo", (6.8, 0, 7.2), (2.4, 1.2, 1.6), ORO)
+    ogg.ball(t, "perla_manico", 8, 4, 7.2, 0.7, ROSSO)
+    for name, r, z0, deep, paint in (("cornice", 4.6, 7.3, 1.4, ORO), ("vetro", 3.4, 7.16, 1.68, lambda side, i, j, w, h: shade(hexc("#EAF6FA") if (i + j) % 7 < 2 else hexc("#BFD8E2"), 1.0))):
+        for part, (a, b) in {"lungo": (r, r * 0.42), "alto": (r * 0.42, r), "pieno": (r * 0.74, r * 0.74)}.items():
+            t.box(name + "_" + part, (8 - a, 11 - b, z0 - (0.01 if part == "alto" else 0.02 if part == "pieno" else 0)), (2 * a, 2 * b, deep), paint)
+    for k in range(10):
+        w = math.tau * k / 10 + 0.3
+        ogg.ball(t, "perla_%d" % k, 8 + 4.1 * math.cos(w), 11 + 4.1 * math.sin(w), 7.3, 0.6, ROSSO)
+    return t
+
+
 def make(names):
     folder = out_dir(FEATURE)
     os.makedirs(os.path.join(os.path.dirname(os.path.dirname(folder)), "models", "item"), exist_ok=True)

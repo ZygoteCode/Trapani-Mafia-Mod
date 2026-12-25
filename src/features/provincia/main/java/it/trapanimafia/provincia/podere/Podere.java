@@ -35,8 +35,11 @@ public final class Podere {
 	public int abusi;
 	/** Whether it has been mown for the summer, as the Comune asks (phase 26 [VF-34]): then no fire of the country goes over it. */
 	public boolean pulito;
-	/** The cellar beside the vines, or null. */
+	/** The cellar beside the vines, the mill beside the olives, or null. */
 	public Cantina cantina;
+	public Frantoio frantoio;
+	/** Whoever asks for money of who does well, and how it goes. */
+	public Minaccia minaccia = new Minaccia();
 	/** What the cooperative pays at once of a harvest, in hundredths, when who has the farm is a member; worked out each time, not saved. */
 	public transient int acconto;
 	/** The last day one was told off for the water: once a day. */
@@ -73,6 +76,11 @@ public final class Podere {
 
 	private long tiro(long day, int salt) {
 		return Math.floorMod(CityHash.mix(id.hashCode() * 31L + salt * 7_919L ^ day * 0x9E3779B97F4A7C15L), 100L);
+	}
+
+	/** Whether it does well enough for others to notice. */
+	public boolean florido() {
+		return salute >= 55 && (consegne >= 2 || cantina != null || frantoio != null);
 	}
 
 	/** Lives until a day. */

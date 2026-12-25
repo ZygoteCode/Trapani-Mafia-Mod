@@ -325,6 +325,24 @@ class CityPreviewTest {
 					up += raised ? 1 : 0;
 					System.out.println("  " + t[0] + " " + x + "," + it.trapanimafia.world.CityTerrain.standY(x, z) + "," + z + " " + raised);
 				}
+			} else if (v[0].equals("fiera")) { // the fair of the oil and of the wine: fiera/<town>
+				java.util.List<String> kinds = new java.util.ArrayList<>();
+				for (int k = 0; k < it.trapanimafia.provincia.fiera.Fiera.posti(v[1]).size(); k++) {
+					kinds.add(it.trapanimafia.provincia.fiera.Fiera.GENERI.get(k % 3));
+				}
+				for (var s : it.trapanimafia.provincia.fiera.Fiera.allestimenti(v[1], kinds)) {
+					boolean raised = town.raise(s);
+					up += raised ? 1 : 0;
+					System.out.println("fiera " + s.id() + " " + s.x() + "," + s.z() + " " + raised);
+				}
+			} else if (v[0].equals("gozzo")) { // the yard, with the boat of somebody on the stocks: gozzo/<scafo_...>
+				var yard = it.trapanimafia.personaggi.vita.Scalo.posto();
+				int[] bench = yard.cella(4, 1), pot = yard.cella(4, 4), pile = yard.cella(-3, 4), sea = yard.cella(0, 12);
+				Object[][] things = {{v[1], yard.x(), yard.z(), yard.way()}, {"banco_ascia", bench[0], bench[1], yard.way() + 3 & 3}, {"catasta_tavole", pile[0], pile[1], yard.way() + 1 & 3}, {"pentola_pece", pot[0], pot[1], yard.way() + 3 & 3}};
+				for (Object[] t : things) {
+					up += town.raise(new it.trapanimafia.world.live.SetUps.SetUp("gozzo/" + t[0], (int) t[1], (int) t[2], 0, 24, () -> new it.trapanimafia.world.live.Pieces().add((String) t[0], (int) t[1], yard.y(), (int) t[2], (int) t[3]).blocks())) ? 1 : 0;
+				}
+				System.out.println("scalo " + yard + ", acqua verso " + sea[0] + "," + sea[1]);
 			} else if (v[0].equals("salita")) { // the straw at the bends of the hill climb
 				for (var straw : it.trapanimafia.provincia.Cronoscalata.balle()) {
 					up += town.raise(straw) ? 1 : 0;
@@ -503,6 +521,9 @@ class CityPreviewTest {
 					farm.cassette = 2_600;
 					farm.pozzo = farm.consorzio = true;
 					farm.cantina = land.coltura() == it.trapanimafia.provincia.podere.Coltura.VITE ? new it.trapanimafia.provincia.podere.Cantina() : null;
+					farm.frantoio = land.coltura() == it.trapanimafia.provincia.podere.Coltura.OLIVO ? new it.trapanimafia.provincia.podere.Frantoio() : null;
+					farm.minaccia.che = System.getenv("TRAPANI_FUOCO") == null ? "" : it.trapanimafia.provincia.podere.Minaccia.FUOCO;
+					farm.minaccia.quando = now.day();
 				}
 				for (var thing : it.trapanimafia.provincia.podere.Fondo.cose(land, farm, now.day())) {
 					System.out.println("podere " + thing.id() + " " + town.raise(thing));

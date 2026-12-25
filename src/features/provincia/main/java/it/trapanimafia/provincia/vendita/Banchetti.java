@@ -137,6 +137,11 @@ public final class Banchetti {
 		return out;
 	}
 
+	/** People talk about somebody: all their stands are better known. */
+	public static void noti(String who, int more) {
+		TUTTI.values().stream().filter(b -> b.chi.equals(who)).forEach(b -> b.noto = Math.min(100, b.noto + more));
+	}
+
 	// ------------------------------------------------------------------ the days
 
 	/** What a piece is worth on a stand in the country, before one's own price: a little less than in town, for who has come as far as there. */

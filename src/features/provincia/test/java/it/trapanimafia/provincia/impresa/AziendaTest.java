@@ -16,6 +16,23 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** An enterprise that grows: the people one by one, the office, the orders and the invoices, the partners (phase 25 [IT-37, IT-38, IT-39, IT-52]). */
 class AziendaTest {
+	/** Triglie bought at the auction of dawn are worth more than what they cost, worked in one's own shop the same day; and nothing when they go bad (phase 25 [IT-44]). */
+	@Test
+	void theCratesOfTheAuction() {
+		Impresa plain = aperta(Forma.SRL, 1), fine = aperta(Forma.SRL, 2);
+		for (Impresa i : new Impresa[] {plain, fine}) {
+			i.settore = "pesce";
+		}
+		assertEquals(0, aperta(Forma.SRL, 3).cassetta(10, 12_000), "only who works fish takes them");
+		plain.ortaggi = 10;
+		assertEquals(10, fine.cassetta(10, 12_000));
+		assertTrue(fine.pregio > 0 && fine.ortaggi == 10);
+		long whole = 10 / fine.settore().perPezzo() * fine.settore().prezzo() + fine.pregio;
+		System.out.println("dieci chili di triglie da 120 euro: lavorati valgono " + whole / 100);
+		assertTrue(whole > 12_000 * 1.35 && whole < 12_000 * 1.7);
+		assertEquals(0, fine.cassetta(fine.settore().magazzino(), 90_000), "a crate goes in whole, or stays out");
+	}
+
 	private static Impresa aperta(Forma f, int who) {
 		Impresa i = Impresa.nuova("prova-" + who, "Ditta Pina", f, "marsala", 28 + who % 28);
 		while (!i.attiva()) {

@@ -4,6 +4,8 @@ import com.google.gson.Gson;
 import com.mojang.serialization.Codec;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
+import it.trapanimafia.economy.EconomyService;
+import it.trapanimafia.provincia.Tabella;
 import it.trapanimafia.provincia.impresa.Imprese;
 import it.trapanimafia.provincia.podere.Campagna;
 import it.trapanimafia.realestate.Pagine;
@@ -32,6 +34,13 @@ public final class Quaderni {
 			DATI.di(server).forEach((k, v) -> TUTTI.put(k, GSON.fromJson(v, Registro.class)));
 		});
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> TUTTI.clear());
+		EconomyService.CONTABILI.add((p, cents, reason) -> {
+			String item = Conto.voce(reason);
+			if (item != null && cents < 0) {
+				di(p).conto.esce(item, -cents, giorno(p));
+				salva(p.level().getServer());
+			}
+		});
 		Campagna.voci(p -> List.of(new Campagna.Voce(Component.translatable(PaginaVendita.K + "quaderno"), "quaderno:")));
 		Pagine.register("quaderno", new Pagine.Libro() {
 			@Override
@@ -72,6 +81,26 @@ public final class Quaderni {
 			di(p).produce(item.contains(":") ? item : "trapani_mafia:" + item, n);
 			salva(p.level().getServer());
 		}
+	}
+
+	/** Some wine or some oil has come out, and how good it is. */
+	public static void buono(ServerPlayer p, boolean wine, double mark) {
+		di(p).buono(wine, mark, giorno(p));
+		salva(p.level().getServer());
+	}
+
+	/** Money that the land has brought, by the key of the ledger. */
+	public static void entra(ServerPlayer p, String ledger, long cents) {
+		String item = Conto.voce(ledger);
+		if (item != null && cents > 0) {
+			di(p).conto.entra(item, cents, giorno(p));
+			salva(p.level().getServer());
+		}
+	}
+
+	/** How much more a bottle of somebody is worth with their own label on it: one for none. */
+	public static double etichetta(ServerPlayer p) {
+		return di(p).etichetta < 0 ? 1 : 1 + Tabella.numero("azienda.etichetta_piu") / 100;
 	}
 
 	/** So many pieces are sold. @return how many were of one's own */

@@ -98,7 +98,16 @@ public final class Anticorpi implements Pagine.Libro {
 	public Pagina pagina(ServerPlayer p, String about) {
 		StatoProvincia s = ProvinciaServer.today(p.level().getServer());
 		Comuni.Profilo c = about.isEmpty() ? null : Comuni.of(about);
-		return c == null ? prima(s) : paese(s, c);
+		if (c != null) {
+			return paese(s, c);
+		}
+		Pagina first = prima(s);
+		if (!it.trapanimafia.provincia.usura.Usure.ha(p)) {
+			return first;
+		}
+		List<Pagina.Voce> all = new java.util.ArrayList<>(first.voci()); // who has something of their own to get out of sees it here (phase 25 [IT-49])
+		all.add(2, new Pagina.Voce(Pagina.Tipo.TASTO, Component.translatable("trapani_mafia.usura.tasto.apri"), Component.empty(), "anticorpi:debito"));
+		return new Pagina(first.id(), List.copyOf(all.subList(0, Math.min(all.size(), Pagina.MASSIMO))));
 	}
 
 	/** A bar of ten. */
@@ -142,7 +151,9 @@ public final class Anticorpi implements Pagine.Libro {
 
 	@Override
 	public void tasto(ServerPlayer p, String about, String action) {
-		if (action.equals("indietro")) {
+		if (action.equals("debito")) {
+			Pagine.mostra(p, "usura:");
+		} else if (action.equals("indietro")) {
 			Pagine.apri(p, "anticorpi:");
 		} else if (action.startsWith("vai/")) {
 			Momento m = Momento.di(action.substring(4));
