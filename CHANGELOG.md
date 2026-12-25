@@ -16,6 +16,11 @@
 - **Mimma**: ha tenuto due libri per dodici anni, e ora ha una tortiera che pesa troppo. Una storia da decidere.
 - **Agenda, gruppi e foto dei pizzini** sul telefono. I pizzini, però, andavano stracciati: se ti arrestano, il giudice li legge.
 
+### Per strada
+- **«Dove l'ho lasciata?»**: l'app «I miei mezzi» dice dove hai lasciato ogni mezzo, con quanta benzina e in che stato, e il navigatore ti ci porta. Vicino al mezzo le chiavi fanno bip.
+- **Un'officina in quasi ogni paese**, con il ponte, il banco e il meccanico del posto. E un cartello: «Gommi usati, comu novi (quasi)».
+- **Agli stop ci si ferma**, e i pedoni aspettano il verde sul marciapiede.
+
 ### Casa, condominio e immobili (fase 21)
 - **Comprare casa sul serio**: cartelli «Vendesi» accanto ai portoni, la scheda sul telefono, la visita con chi ha le chiavi, le carte da chiedere prima di firmare, la trattativa, il preliminare con la caparra, il mutuo con la perizia della banca, il rogito davanti al notaio.
 - **Abitare**: arrivano le bollette e la tassa rifiuti, si rompono i tubi e la caldaia, si chiama l'idraulico, si rifà il bagno con la CILA o di nascosto. Chi non paga resta senza gas.

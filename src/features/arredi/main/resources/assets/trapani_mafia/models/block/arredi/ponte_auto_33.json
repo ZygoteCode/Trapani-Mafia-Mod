@@ -1,0 +1,80 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/officina/ponte_auto.bbmodel)",
+  "textures": {
+    "1": "trapani_mafia:block/arredi/officina_auto",
+    "particle": "trapani_mafia:block/arredi/officina_ferro"
+  },
+  "elements": [
+    {
+      "name": "faro_0",
+      "from": [
+        11.6,
+        0.2,
+        3.7
+      ],
+      "to": [
+        16.0,
+        2.8,
+        4.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

@@ -67,6 +67,14 @@ public final class CittadinoEntity extends PathfinderMob {
 	/** Game time when it goes on to another stall of the market. */
 	public long movesOnAt = Long.MAX_VALUE;
 	int panicTicks;
+
+	/** Who knows whether a step down from the kerb has to wait for the green: the lights belong to the vehicles, that come later. */
+	@FunctionalInterface
+	public interface Semaforo {
+		boolean fermo(net.minecraft.world.level.Level level, net.minecraft.core.BlockPos from, net.minecraft.core.BlockPos next);
+	}
+
+	public static volatile Semaforo semaforo = (level, from, next) -> false;
 	Vec3 panicFrom = Vec3.ZERO;
 	int stuckTicks;
 	public long lastConversationTick = Long.MIN_VALUE;

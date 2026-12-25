@@ -212,17 +212,26 @@ public final class Danni implements DialogueOptions.Provider {
 		return garages;
 	}
 
-	/** The nearest garage to a place, or null. */
-	private static Poi garage(double x, double z) {
-		CityRepository.Loaded city = CityRepository.at((int) x, (int) z);
-		if (city == null || city.data().pois().stream().noneMatch(q -> q.kind() == PoiKind.CAR_REPAIR)) {
-			city = CityRepository.get();
+	/** The garages that are not on the map, by where one stops before them, {x, z}: those of the towns (see the province). */
+	public static final List<int[]> ALTRE = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+	/** The nearest garage to a place, {x, z}, or null: one of the map about there, one of the towns, or else one of the city. */
+	private static int[] garage(double x, double z) {
+		int[] best = vicina(CityRepository.at((int) x, (int) z), x, z);
+		for (int[] o : ALTRE) {
+			if (Math.hypot(o[0] - x, o[1] - z) < 6_000 && (best == null || Math.hypot(o[0] - x, o[1] - z) < Math.hypot(best[0] - x, best[1] - z))) {
+				best = o;
+			}
 		}
-		Poi best = null;
+		return best != null ? best : vicina(CityRepository.get(), x, z);
+	}
+
+	private static int[] vicina(CityRepository.Loaded city, double x, double z) {
+		int[] best = null;
 		if (city != null) {
 			for (Poi poi : city.data().pois()) {
-				if (poi.kind() == PoiKind.CAR_REPAIR && (best == null || Math.hypot(poi.blockX() - x, poi.blockZ() - z) < Math.hypot(best.blockX() - x, best.blockZ() - z))) {
-					best = poi;
+				if (poi.kind() == PoiKind.CAR_REPAIR && (best == null || Math.hypot(poi.blockX() - x, poi.blockZ() - z) < Math.hypot(best[0] - x, best[1] - z))) {
+					best = new int[] {poi.blockX(), poi.blockZ()};
 				}
 			}
 		}
@@ -268,7 +277,7 @@ public final class Danni implements DialogueOptions.Provider {
 			if (owner == null || city == null || !(city.getEntity(which) instanceof VehicleEntity car) || car.condition() > 0) {
 				return;
 			}
-			Poi g = garage(car.getX(), car.getZ());
+			int[] g = garage(car.getX(), car.getZ());
 			if (g == null) {
 				return;
 			}
@@ -277,14 +286,15 @@ public final class Danni implements DialogueOptions.Provider {
 				owner.sendSystemMessage(Component.translatable("trapani_mafia.danni.soccorso.soldi", Money.format(cost)).withStyle(ChatFormatting.RED));
 				return;
 			}
-			CityLocator.StreetHit door = CityLocator.nearestStreet(CityRepository.at(g.blockX(), g.blockZ()), g.blockX(), g.blockZ(), 60);
-			double x = door == null ? g.blockX() : door.x(), z = door == null ? g.blockZ() : door.z();
+			CityLocator.StreetHit door = CityLocator.nearestStreet(CityRepository.at(g[0], g[1]), g[0], g[1], 60);
+			double x = door == null ? g[0] : door.x(), z = door == null ? g[1] : door.z();
 			String street = door == null ? "" : door.name();
 			Runnable toTheGarage = () -> {
 				ServerPlayer still = server.getPlayerList().getPlayer(who);
 				car.ejectPassengers();
 				car.teleportTo(x + 0.5, CityTerrain.streetStandY(x, z), z + 0.5);
 				car.mend();
+				Registro.dove(car, Registro.OFFICINA);
 				if (still != null) {
 					PhoneService.notify(still, Component.translatable("trapani_mafia.danni.soccorso.mittente"), "soccorso",
 							Component.translatable("trapani_mafia.danni.soccorso.fatto", street, Money.format(cost)));
@@ -299,7 +309,20 @@ public final class Danni implements DialogueOptions.Provider {
 
 	/** Whether a citizen works at a garage. */
 	private static boolean mechanic(Resident r) {
-		return r.work() != null && r.work().poiRef() != 0 && garages().contains(r.work().poiRef());
+		if (r.work() == null) {
+			return false;
+		}
+		// in the towns too, by the door of the garage where they work [NC3-126]
+		return r.work().poiRef() != 0 && garages().contains(r.work().poiRef()) || r.profession() == it.trapanimafia.residents.model.Profession.MECCANICO && r.work().hasPlace() || banco.test(r);
+	}
+
+	/** Who else mends what is brought to them, now: the mechanic of a town that has no garage on the map (see the province). */
+	public static volatile java.util.function.Predicate<Resident> banco = r -> false;
+
+	/** For who offers to mend: what it costs to put back as new the vehicle of a player that stands near, or -1 when there is none. */
+	public static long preventivo(ServerPlayer p) {
+		VehicleEntity v = damaged(p);
+		return v == null ? -1 : repair(v.condition());
 	}
 
 	/** The damaged vehicle of a player at the door of the garage, or null. */

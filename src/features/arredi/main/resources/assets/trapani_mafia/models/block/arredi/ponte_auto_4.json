@@ -1,0 +1,80 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/officina/ponte_auto.bbmodel)",
+  "textures": {
+    "1": "trapani_mafia:block/arredi/officina_auto",
+    "particle": "trapani_mafia:block/arredi/officina_ferro"
+  },
+  "elements": [
+    {
+      "name": "paraurti_dietro",
+      "from": [
+        -6.4,
+        13.2,
+        11.6
+      ],
+      "to": [
+        22.4,
+        15.6,
+        13.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

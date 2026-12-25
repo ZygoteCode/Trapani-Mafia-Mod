@@ -47,7 +47,11 @@ public final class StreetThings {
 	public record Thing(String piece, int x, int y, int z, int way, String state, List<String> words, int part) {
 	}
 
-	private record Known(List<Thing> all, Map<Long, List<Thing>> chunks) {
+	/** What a sign at a junction asks of those who arrive: where they stop, which way they go, whether they must stop or only give way (phase 19 [UL-15]). */
+	public record Obbligo(double x, double z, double hx, double hz, boolean stop) {
+	}
+
+	private record Known(List<Thing> all, Map<Long, List<Thing>> chunks, Map<Long, List<Obbligo>> obblighi) {
 	}
 
 	private static final Derivato<Known> KEPT = new Derivato<>(StreetThings::work);
@@ -55,6 +59,7 @@ public final class StreetThings {
 	private final CityData data;
 	private final CityIndex index;
 	private final List<Thing> out = new ArrayList<>();
+	private final List<Obbligo> obblighi = new ArrayList<>();
 	private final Set<Long> taken = new HashSet<>();
 	/** The vertices of the streets for cars, by position: {road, vertex}. */
 	private final Map<Long, List<int[]>> corners = new HashMap<>();
@@ -69,7 +74,8 @@ public final class StreetThings {
 	}
 
 	private static Known work(CityData data, CityIndex index) {
-		List<Thing> all = plan(data, index);
+		StreetThings made = made(data, index);
+		List<Thing> all = List.copyOf(made.out);
 		Map<Long, List<Thing>> chunks = new HashMap<>();
 		for (Thing t : all) {
 			// a big piece may reach into the chunk beside
@@ -81,12 +87,28 @@ public final class StreetThings {
 			}
 			keys.forEach(c -> chunks.computeIfAbsent(c, n -> new ArrayList<>()).add(t));
 		}
-		return new Known(all, chunks);
+		Map<Long, List<Obbligo>> signs = new HashMap<>();
+		for (Obbligo o : made.obblighi) {
+			signs.computeIfAbsent(key((int) Math.floor(o.x) >> 5, (int) Math.floor(o.z) >> 5), n -> new ArrayList<>()).add(o);
+		}
+		return new Known(all, chunks, signs);
 	}
 
 	/** Everything there is in the city. */
 	public static List<Thing> of(CityData data, CityIndex index) {
 		return known(data, index).all;
+	}
+
+	/** What the signs ask of who drives, in the squares of thirty-two blocks about a place. */
+	public static List<Obbligo> obblighi(CityData data, CityIndex index, double x, double z) {
+		Map<Long, List<Obbligo>> all = known(data, index).obblighi;
+		List<Obbligo> near = new ArrayList<>();
+		for (int dx = -1; dx <= 1; dx++) {
+			for (int dz = -1; dz <= 1; dz++) {
+				near.addAll(all.getOrDefault(key(((int) Math.floor(x) >> 5) + dx, ((int) Math.floor(z) >> 5) + dz), List.of()));
+			}
+		}
+		return near;
 	}
 
 	/** What may stand, at least in part, in a chunk. */
@@ -99,6 +121,10 @@ public final class StreetThings {
 	}
 
 	public static List<Thing> plan(CityData data, CityIndex index) {
+		return List.copyOf(made(data, index).out);
+	}
+
+	private static StreetThings made(CityData data, CityIndex index) {
 		StreetThings s = new StreetThings(data, index);
 		s.vertices();
 		for (Fixture f : data.fixtures()) {
@@ -123,7 +149,7 @@ public final class StreetThings {
 		s.hairpins();
 		s.litterBins();
 		s.hydrants();
-		return List.copyOf(s.out);
+		return s;
 	}
 
 	// ------------------------------------------------------------------ the ground
@@ -393,6 +419,7 @@ public final class StreetThings {
 		}
 		double hx = back ? -axis[0] : axis[0], hz = back ? -axis[1] : axis[1];
 		add(piece, right(x, z, hx, hz, half(r)), way(-hx, -hz));
+		obblighi.add(new Obbligo(x, z, hx, hz, piece.equals("cartello_stop")));
 	}
 
 	/**

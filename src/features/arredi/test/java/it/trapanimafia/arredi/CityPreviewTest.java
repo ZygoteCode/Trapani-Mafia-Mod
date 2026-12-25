@@ -276,6 +276,12 @@ class CityPreviewTest {
 					up += raised ? 1 : 0;
 					System.out.println("  " + t[0] + " " + x + "," + it.trapanimafia.world.CityTerrain.standY(x, z) + "," + z + " " + raised);
 				}
+			} else if (v[0].equals("officina")) { // the garage of a town that has none on the map: officina/<comune>
+				var shed = it.trapanimafia.provincia.Officine.di(v[1]);
+				if (shed != null && shed.x() >= x0 && shed.x() < x1 && shed.z() >= z0 && shed.z() < z1) {
+					boolean put = town.raise(new it.trapanimafia.world.live.SetUps.SetUp("officina", shed.x(), shed.z(), 0, 24, () -> it.trapanimafia.provincia.Officine.blocchi(shed)));
+					System.out.println("  officina " + shed + ": " + put);
+				}
 			} else if (v[0].equals("cosa")) { // something of the town that depends on its people, at a place: cosa/<what>/<x>/<z>
 				int x = Integer.parseInt(v[2]), z = Integer.parseInt(v[3]);
 				var s = switch (v[1]) {

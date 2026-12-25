@@ -40,6 +40,7 @@ public final class PaginaApp implements PhoneApps.App {
 
 	static void register() {
 		ClientPlayNetworking.registerGlobalReceiver(Pagine.Schermo.TYPE, (payload, context) -> PAGINE.put(payload.libro(), payload.pagina()));
+		ClientPlayNetworking.registerGlobalReceiver(Pagine.Portami.TYPE, (payload, context) -> it.trapanimafia.world.client.Navigator.go(payload.nome(), payload.x(), payload.z(), 0x2E9E5B));
 		ClientPlayNetworking.registerGlobalReceiver(Pagine.Numero.TYPE, (payload, context) -> NUMERI.put(payload.libro(), payload.quanti()));
 	}
 

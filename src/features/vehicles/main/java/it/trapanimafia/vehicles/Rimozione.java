@@ -92,6 +92,7 @@ final class Rimozione {
 		ServerLevel city = (ServerLevel) v.level();
 		v.teleportTo(at[0] + 0.5, CityTerrain.standY(at[0], at[1]), at[1] + 0.5);
 		TOWED.put(v.getUUID(), FEE);
+		Registro.dove(v, Registro.DEPOSITERIA);
 		SEEN.remove(v.getUUID());
 		ServerPlayer owner = city.getServer().getPlayerList().getPlayer(v.owner());
 		if (owner != null) {
@@ -115,6 +116,7 @@ final class Rimozione {
 			return false;
 		}
 		TOWED.remove(v.getUUID());
+		Registro.dove(v, Registro.STRADA);
 		p.sendSystemMessage(Component.translatable("trapani_mafia.rimozione.ripreso", Money.format(fee)).withStyle(ChatFormatting.GREEN));
 		return true;
 	}
@@ -146,6 +148,7 @@ final class Rimozione {
 			double y = CityTerrain.standY(at[0], at[1]);
 			v.teleportTo(at[0] + 0.5, y, at[1] + 0.5);
 			TOWED.put(v.getUUID(), FEE);
+			Registro.dove(v, Registro.DEPOSITERIA);
 			SEEN.remove(v.getUUID());
 			ServerPlayer owner = server.getPlayerList().getPlayer(v.owner());
 			if (owner != null) {

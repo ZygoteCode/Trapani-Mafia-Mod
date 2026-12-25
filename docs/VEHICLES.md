@@ -120,7 +120,7 @@ Lungo le vie carrabili larghe almeno 7 m ci sono auto in sosta (`ParkedCars`, po
 
 ## Limiti
 
-Agli incroci senza semaforo la precedenza è a destra per tutti (autobus, taxi e traffico di fondo, `PathDriver.yields`, con il clacson dopo un'attesa); alle rotatorie, riconosciute dalla forma perché la mappa non le segna, chi gira passa prima e chi sta per entrare aspetta (`Rotatorie`, fase 19 [UL-15]); stop e «dare precedenza» non ci sono ancora (i dati non li hanno). I pedoni non aspettano il verde della loro lanterna, il veicolo del traffico è un corpo unico (si può attraversare con lo sguardo ma non a piedi: la hitbox è quadrata).
+Agli incroci senza semaforo la precedenza è a destra per tutti (autobus, taxi e traffico di fondo, `PathDriver.yields`, con il clacson dopo un'attesa); alle rotatorie, riconosciute dalla forma perché la mappa non le segna, chi gira passa prima e chi sta per entrare aspetta (`Rotatorie`, fase 19 [UL-15]); gli stop e i «dare precedenza» sono solo i 31 che la mappa segna. Il veicolo del traffico è un corpo unico (si può attraversare con lo sguardo ma non a piedi: la hitbox è quadrata).
 
 ## Le feste di paese in pullman (v0.11.0, fase 11)
 
@@ -167,6 +167,26 @@ Prove: `DanniTest` (l'urto solo andando forte contro qualcosa, il motore debole 
 Dove non c'è semaforo vale la precedenza a destra. Ogni mezzo della città (traffico di fondo, autobus, taxi) guarda i mezzi in movimento entro dodici blocchi: se la via di uno taglia la sua poco più avanti (il punto d'incontro entro undici blocchi davanti a entrambi, non per chi va parallelo o di fronte, `PathDriver.crosses`) e quello viene da destra, si ferma e aspetta (`PathDriver.yields`). I mezzi dei giocatori non aspettano nessuno, ma i mezzi della città aspettano loro quando arrivano da destra. Se due o più si aspettano a vicenda, dopo quasi tre secondi uno suona il clacson e dopo quattro passa chi ha il numero più basso.
 
 Prove: `PrecedenzeTest`.
+
+## Stop, precedenze e pedoni al semaforo (25 dicembre 2026)
+
+I cartelli «stop» e «dare precedenza» della mappa (`StreetThings`) lasciano un `Obbligo` (dove, verso, se è uno stop): `Segnali` trova quello che chi guida ha davanti, entro cinque blocchi e mezzo, sulla sua strada e per il suo verso. Allo stop ci si ferma un secondo e mezzo anche se non viene nessuno; a tutti e due si lascia passare chi attraversa, da destra e da sinistra; dopo otto secondi si va lo stesso.
+
+`Pedoni` dice a chi cammina se il prossimo passo scende sulla carreggiata davanti a un semaforo che dà via libera alle auto, o sta per darla: `CittadinoNavigation` aspetta sul marciapiede, al massimo un giro del semaforo. Chi scappa, chi segue qualcuno e chi va a un'emergenza passa. Prova: `SegnaliTest`.
+
+## Dove l'ho lasciata? (25 dicembre 2026) [NC3-126, NC3-347]
+
+`Registro` è salvato con il mondo: ogni mezzo di un giocatore scrive dov'è, quanta benzina ha e in che stato è, ogni due secondi e solo se qualcosa è cambiato, e quando il suo pezzo di mappa si scarica. Da lì:
+
+- l'app **«I miei mezzi»** (`PaginaMezzi`): via, comune, distanza, benzina, stato, quanto costa rimetterlo a nuovo, da quanti giorni è lì, e «Portami lì» che accende il navigatore;
+- **le chiavi**: entro 48 blocchi il mezzo risponde con due note e le frecce; accovacciati, o da lontano, viene accanto come prima, ma è lo stesso mezzo, con la benzina e i danni che aveva. Se era in un posto non caricato, quello rimasto lì sparisce appena lo si incontra;
+- **la depositeria** tiene i mezzi rimossi anche dopo un riavvio, e le chiavi non bastano a tirarli fuori.
+
+Prova: `RegistroTest`, `PaginaMezziTest`.
+
+## Le officine dei paesi (25 dicembre 2026)
+
+`provincia/Officine`: nei quindici paesi che sulla mappa non hanno un'officina ce n'è una inventata, un capannone di lamiera con due campate (ponte sollevatore con un'auto, banco, gomme, compressore; l'altra campata è libera). I posti sono in `officine.json`, cercati da `OfficineTest` (`TRAPANI_OFFICINE=1` per rifarli): terreno in piano accanto a una strada, mai in una piazza. Il meccanico del paese che abita più vicino, o un operaio dove non c'è, ci lavora dalle 8:30 alle 13 e dalle 15:30 alle 18:30, il sabato solo la mattina: gli si chiede «Me lo sistema?» con il mezzo davanti alla porta. Il carro attrezzi porta all'officina più vicina, anche in paese. Pezzi: `tools/gen_officina.py`, progetti in `art/blockbench/officina/`.
 
 ## Ritardi, sciopero e l'app «Partenze» (v0.11.0, fase 16)
 

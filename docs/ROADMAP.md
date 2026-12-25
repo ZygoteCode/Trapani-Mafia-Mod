@@ -52,7 +52,9 @@ Napulicraft analizzato (architettura, API 26.4), versioni verificate (MC 26.4, L
 ✅ taxi dal telefono con percorsi stradali reali (v0.2.0).
 ✅ semafori nelle posizioni reali (v0.2.0).
 ✅ linee reali degli autobus dai dati OSM, sorpasso dei veicoli lenti (v0.3.0).
-⏳ precedenze agli incroci senza semaforo, carburante; i pedoni che aspettano il verde (la lanterna per loro c'è, dalla v0.11.0, sul palo di ogni semaforo).
+✅ precedenze agli incroci senza semaforo e carburante (v0.11.0, fasi 16 e 19).
+✅ **Stop e «dare precedenza»** rispettati dal traffico (25 dicembre 2026): i 31 segnali della mappa hanno un obbligo ciascuno; allo stop ci si ferma un secondo e mezzo anche se non viene nessuno. Mai visto nel gioco.
+✅ **I pedoni aspettano il verde** (25 dicembre 2026) sul marciapiede, per un giro di semaforo al massimo; chi scappa, o segue qualcuno, passa. Mai visto nel gioco.
 
 ### Corretto dopo la seconda lettura di Napulicraft (22 dicembre 2026, [studi/NAPULICRAFT.md](studi/NAPULICRAFT.md), sezione 6)
 ✅ Il server conosce la velocità vera dei mezzi guidati dai giocatori: l'esame di guida, il vigile che ferma chi non ha la patente, i pedoni che si scansano, le fermate di autobus, scuolabus, navetta, autobotte e camion [NC2-1].
@@ -63,7 +65,8 @@ Napulicraft analizzato (architettura, API 26.4), versioni verificate (MC 26.4, L
 
 **Correzioni dopo la terza lettura di Napulicraft** (23 dicembre 2026, da [studi/NAPULICRAFT_3_TECNICA_DIFETTI.md](studi/NAPULICRAFT_3_TECNICA_DIFETTI.md))
 ✅ La velocità di chi guida contata per pacchetto e non per tick: niente più errori ingiusti all'esame, investimenti a velocità doppia e schianti mai avvenuti quando la linea singhiozza [NC3-310, NC3-341]. ✅ «Già fatto oggi» salvato nel mondo per tutti i mestieri a giornata [NC3-308]. ✅ La benzina in ogni paese, e il soccorso che porta una tanica a chi è a secco [NC3-122]. ✅ Clacson sul tasto N: H era già del pannello del luogo.
-⏳ L'officina dei paesi con il suo meccanico; dove ho lasciato il mezzo, anche lontano [NC3-126, NC3-347].
+✅ **Dove l'ho lasciata?** [NC3-126, NC3-347] (25 dicembre 2026): il registro dei mezzi salvato con il mondo, l'app «I miei mezzi» con via, distanza, benzina, stato e «Portami lì»; vicino al mezzo le chiavi fanno bip e lampeggiano le frecce; chiamato da lontano è lo stesso mezzo, con la sua benzina e le sue ammaccature; quello in depositeria ci resta anche dopo un riavvio. Mai visti nel gioco.
+✅ **L'officina dei paesi** (25 dicembre 2026): in quindici paesi che sulla mappa non ne hanno una, un capannone con il ponte, il banco e un meccanico del posto che ripara davvero; il carro attrezzi porta lì. Fuori: Salemi, dove non c'è un pezzo di terreno in piano abbastanza grande. Mai viste nel gioco.
 
 ## Orientarsi in città (richiesta del 14 dicembre 2026) ✅
 ✅ (v0.6.0) Comando per andare in un punto preciso di Trapani: una via (con il **numero civico**, o il più vicino se quel civico non c'è), una **piazza**, un **quartiere** o una borgata, con i suggerimenti dei nomi mentre si scrive e la ricerca tollerante (maiuscole, accenti, «via» sottinteso); se ci sono vie omonime in altri comuni vince quella di Trapani. Configurabile per i server.

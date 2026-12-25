@@ -43,6 +43,9 @@ public final class PathDriver {
 	int overtaking;
 	/** How long it has been giving way at a crossing, and how often it has, for diagnostics. */
 	int yielding, yieldTicks;
+	/** The sign at a junction one is waiting at, and since how many ticks; the one that has already been honoured. */
+	private it.trapanimafia.world.signals.StreetThings.Obbligo sign, passed;
+	private int atSign;
 	/** After this long giving way, the one with the lower number goes; at this point it sounds the horn. */
 	static final int PATIENCE = 80, HORN = 55;
 
@@ -145,6 +148,24 @@ public final class PathDriver {
 		Entity blocker = red ? null : blocker(city, e, fx, fz, 0);
 		// right of way at a crossing without lights: who comes from the right goes first
 		boolean giveWay = !urgent && !red && blocker == null && !last && overtaking == 0 && (Rotatorie.mustYield(city, e, fx, fz) || yields(city, e, fx, fz, yielding));
+		// a stop, a give-way of the map
+		it.trapanimafia.world.signals.StreetThings.Obbligo ahead2 = urgent || red || blocker != null || overtaking > 0 ? null : Segnali.davanti(e, fx, fz);
+		if (ahead2 == null || ahead2 != sign) {
+			atSign = 0;
+		}
+		sign = ahead2;
+		if (sign != null && sign != passed) {
+			if (speed < 0.05f) {
+				atSign++;
+			}
+			if (Segnali.attende(city, e, fx, fz, sign, atSign)) {
+				desired = 0;
+			} else {
+				passed = sign;
+			}
+		} else if (sign == null) {
+			passed = null;
+		}
 		if (giveWay) {
 			desired = 0;
 			yielding++;

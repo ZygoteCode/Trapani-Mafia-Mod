@@ -80,6 +80,24 @@ public final class Pagine {
 		}
 	}
 
+	/** Server -> client: the navigator takes there. */
+	public record Portami(net.minecraft.network.chat.Component nome, int x, int z) implements net.minecraft.network.protocol.common.custom.CustomPacketPayload {
+		public static final Type<Portami> TYPE = new Type<>(it.trapanimafia.core.TrapaniIds.id("portami"));
+		public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, Portami> CODEC = net.minecraft.network.codec.StreamCodec.composite(
+				net.minecraft.network.chat.ComponentSerialization.STREAM_CODEC, Portami::nome, net.minecraft.network.codec.ByteBufCodecs.INT, Portami::x, net.minecraft.network.codec.ByteBufCodecs.INT, Portami::z, Portami::new);
+
+		@Override
+		public Type<Portami> type() {
+			return TYPE;
+		}
+	}
+
+	/** The navigator of a player takes them to a place. */
+	public static void portami(ServerPlayer p, net.minecraft.network.chat.Component name, int x, int z) {
+		net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(p, new Portami(name, x, z));
+		p.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("trapani_mafia.app.portami", name));
+	}
+
 	private static final java.util.Set<String> APP = new java.util.HashSet<>();
 
 	/** A book that is an app of the phone: its first page is that about nothing. */
@@ -123,6 +141,7 @@ public final class Pagine {
 		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.serverboundPlay().register(Tocca.TYPE, Tocca.CODEC);
 		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay().register(Schermo.TYPE, Schermo.CODEC);
 		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay().register(Numero.TYPE, Numero.CODEC);
+		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay().register(Portami.TYPE, Portami.CODEC);
 		net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(Tocca.TYPE, (q, context) -> tocca(context.player(), q));
 		net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(Preme.TYPE, (q, context) -> {
 			tasto(context.player(), q.azione());

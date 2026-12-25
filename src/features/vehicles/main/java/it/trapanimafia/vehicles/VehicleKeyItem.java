@@ -39,9 +39,30 @@ public final class VehicleKeyItem extends Item {
 	@Override
 	public InteractionResult use(Level level, Player player, InteractionHand hand) {
 		if (player instanceof ServerPlayer sp) {
+			if (!sp.isShiftKeyDown() && risponde(sp, player.getItemInHand(hand))) {
+				return InteractionResult.SUCCESS;
+			}
 			return summon(sp, player.getItemInHand(hand)) != null ? InteractionResult.SUCCESS : InteractionResult.FAIL;
 		}
 		return InteractionResult.SUCCESS;
+	}
+
+	/** From how near the vehicle answers its keys instead of coming, and from how near there is no need to. */
+	private static final double BIP = 48, ACCANTO = 5;
+
+	/** The vehicle is near: it blinks and beeps, and the player finds it. Crouching, it is called all the same. */
+	private static boolean risponde(ServerPlayer p, ItemStack stack) {
+		String id = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getStringOr("vehicle", "");
+		try {
+			if (id.isEmpty() || !(((ServerLevel) p.level()).getEntity(UUID.fromString(id)) instanceof VehicleEntity v) || !p.getUUID().equals(v.owner()) || v.distanceTo(p) > BIP || v.distanceTo(p) < ACCANTO) {
+				return false;
+			}
+			v.bip();
+			p.sendOverlayMessage(Component.translatable("trapani_mafia.vehicle.bip", Math.round(v.distanceTo(p))).withStyle(ChatFormatting.AQUA));
+			return true;
+		} catch (IllegalArgumentException ignored) {
+			return false; // malformed id in an edited item
+		}
 	}
 
 	/** Calls the vehicle of these keys three blocks in front of the player. @return the vehicle, or null */
@@ -61,13 +82,25 @@ public final class VehicleKeyItem extends Item {
 			return null;
 		}
 		String old = tag.getStringOr("vehicle", "");
+		Registro.Mezzo before = null;
 		if (!old.isEmpty()) {
 			try {
-				Entity e = level.getEntity(UUID.fromString(old));
-				if (e instanceof VehicleEntity v) {
-					v.ejectPassengers();
-					v.discard();
+				UUID id = UUID.fromString(old);
+				if (Rimozione.TOWED.containsKey(id)) { // the pound does not give it back to a pair of keys
+					p.sendSystemMessage(Component.translatable("trapani_mafia.vehicle.in_depositeria", it.trapanimafia.economy.Money.format(Rimozione.FEE)).withStyle(ChatFormatting.GOLD));
+					return null;
 				}
+				Entity e = level.getEntity(id);
+				if (e instanceof VehicleEntity v) {
+					Registro.osserva(v);
+					before = Registro.mezzo(id);
+					v.ejectPassengers();
+					v.takeTriangle();
+					v.discard();
+				} else {
+					before = Registro.mezzo(id);
+				}
+				Registro.togli(id, e != null || before != null && before.dove().equals(Registro.RIPOSTO));
 			} catch (IllegalArgumentException ignored) {
 				// malformed id in an edited item
 			}
@@ -82,6 +115,9 @@ public final class VehicleKeyItem extends Item {
 		v.setYHeadRot(p.getYRot());
 		v.setColor(color);
 		v.setOwner(p.getUUID());
+		if (before != null) {
+			v.eredita(before.litri(), before.stato());
+		}
 		if (!level.addFreshEntity(v)) {
 			return null;
 		}

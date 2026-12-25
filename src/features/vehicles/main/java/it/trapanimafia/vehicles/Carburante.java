@@ -72,7 +72,7 @@ public final class Carburante {
 	}
 
 	/** Whether the players have to mind the fuel of a kind of vehicle: not of the buses. */
-	static boolean counts(VehicleType kind) {
+	public static boolean counts(VehicleType kind) {
 		return !kind.bus() && !kind.pedals();
 	}
 }

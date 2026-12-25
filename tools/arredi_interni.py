@@ -759,6 +759,15 @@ PIECES = {
     "festone_compleanno": dict(names=("Festone di bandierine", "Bunting", "Filera di bannerini"), parts=BIG, sound="wool", hard=0.3, soft=True),
     # what appears in a street now and then (leftover of the fifth phase)
     "banco_robba": dict(names=("Banco della roba senza scontrino", "Table of Things without a Receipt", "Bancu dâ robba senza scontrinu"), parts=BIG, sound="wood", hard=0.8),
+    # the garage of a town (leftover of the seventh phase [NC3-126])
+    "ponte_auto": dict(names=("Ponte sollevatore con un'auto", "Car Lift with a Car", "Ponti pi l'autu"), parts=[(x, y, z) for z in (0, 1, 2, 3) for y in (0, 1, 2) for x in (0, 1, 2)], sound="metal", hard=4.0),
+    "banco_morsa": dict(names=("Banco del meccanico", "Mechanic's Bench", "Bancu dû miccànicu"), parts=LONG, sound="wood", hard=1.5, shape=[0, 0, 1, 32, 15, 16]),
+    "carrello_attrezzi": dict(names=("Carrello degli attrezzi", "Tool Trolley", "Carrellu dî firramenti"), sound="metal", hard=1.2, shape=[1, 0, 1, 15, 14, 14]),
+    "pila_gomme": dict(names=("Pila di gomme usate", "Pile of Used Tyres", "Pila di gommi usati"), sound="wool", hard=0.8, shape=[1, 0, 2, 15, 14, 16]),
+    "rastrelliera_gomme": dict(names=("Rastrelliera delle gomme", "Tyre Rack", "Rastrillera dî gommi"), parts=BIG, sound="metal", hard=1.5),
+    "compressore_officina": dict(names=("Compressore", "Compressor", "Cumprissuri"), parts=LONG, sound="metal", hard=1.5, shape=[3, 0, 2, 31, 20, 14]),
+    "cric_carrello": dict(names=("Cric a carrello", "Trolley Jack", "Cricchi a carrellu"), sound="metal", hard=0.8, soft=True),
+    "insegna_officina": dict(names=("Insegna dell'officina", "Garage Sign", "Nsigna di l'officina"), parts=[(0, 0, 0), (1, 0, 0), (2, 0, 0)], sound="metal", hard=1.0, soft=True),
     "pila_scatoloni": dict(names=("Pila di scatoloni del trasloco", "Stack of Moving Boxes", "Pila di scatuluna dô traslocu"), sound="wool", hard=0.4, shape=[1, 0, 1, 15, 15, 15]),
     "scatolone_aperto": dict(names=("Scatolone aperto con i libri", "Open Box of Books", "Scatuluni rapertu chî libbra"), sound="wool", hard=0.4, shape=[2, 0, 2, 14, 9, 14]),
 }

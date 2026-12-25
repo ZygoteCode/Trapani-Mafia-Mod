@@ -30,6 +30,7 @@ public final class ProvinciaFeature implements ModInitializer {
 		Navetta.register();
 		AlMare.register();
 		Opifici.register();
+		Officine.register();
 		Conferimento.register();
 		Raccolta.register();
 		BancoMercato.register();

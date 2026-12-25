@@ -166,6 +166,7 @@ public final class EventsFeature implements ModInitializer {
 		it.trapanimafia.events.autisti.Autisti.register();
 		it.trapanimafia.events.porto.Camionisti.register();
 		it.trapanimafia.events.mobilita.DiarioGiornate.register();
+		it.trapanimafia.events.mobilita.PaginaMezzi.register();
 		Prenotazioni.register();
 		Guasti.register();
 		Enigma.register();

@@ -66,6 +66,8 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 	private static final EntityDataAccessor<Float> FUEL = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.FLOAT);
 	/** How sound it is, from 100 down to 0, broken down (see {@link Danni}). */
 	private static final EntityDataAccessor<Integer> CONDITION = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.INT);
+	/** Until when its indicators blink because the keys have asked where it is [NC3-126]. */
+	private static final EntityDataAccessor<Long> BIP = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.LONG);
 	/** How far the seat of a bus is over the point that the seats of the players are measured from, and the hips of who sits over their feet. */
 	private static final double CUSHION = 0.2, HIPS = 0.58;
 
@@ -115,6 +117,44 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 		builder.define(SIGN, "");
 		builder.define(CONDITION, 100);
 		builder.define(FUEL, -1f);
+		builder.define(BIP, 0L);
+	}
+
+	/** The keys ask where it is: two short notes, the indicators for two seconds. */
+	void bip() {
+		entityData.set(BIP, level().getGameTime() + 44);
+		for (int k = 0; k < 2; k++) {
+			level().playSound(null, blockPosition(), net.minecraft.sounds.SoundEvents.NOTE_BLOCK_BIT.value(), net.minecraft.sounds.SoundSource.NEUTRAL, 1.6f, k == 0 ? 1.7f : 1.95f);
+		}
+	}
+
+	/** Whether the indicators blink because the keys have asked. */
+	public boolean risponde() {
+		return entityData.get(BIP) > level().getGameTime();
+	}
+
+	/** The litres as they are written down: below nought when nobody has counted them. */
+	float litri() {
+		return entityData.get(FUEL);
+	}
+
+	/** It is the same vehicle as before, called from somewhere else: with its petrol and its knocks. */
+	void eredita(float litres, int state) {
+		entityData.set(FUEL, litres);
+		entityData.set(CONDITION, Math.clamp(state, 0, 100));
+	}
+
+	/** Whether a firm or a comune has lent it for a shift. */
+	boolean prestato() {
+		return ditta;
+	}
+
+	@Override
+	public void remove(RemovalReason reason) {
+		if (!level().isClientSide() && reason == RemovalReason.UNLOADED_TO_CHUNK) {
+			Registro.osserva(this);
+		}
+		super.remove(reason);
 	}
 
 	/** How sound the vehicle is: 100 new, 0 broken down. */
@@ -677,6 +717,9 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 		}
 		if (source.getEntity() instanceof ServerPlayer p && p.isShiftKeyDown() && (owner == null || owner.equals(p.getUUID()))) {
 			ejectPassengers();
+			if (owner != null) {
+				Registro.dove(this, Registro.RIPOSTO);
+			}
 			discard();
 			p.sendOverlayMessage(Component.translatable("trapani_mafia.vehicle.parked", Component.translatable(kind.nameKey())));
 			return true;
@@ -798,6 +841,16 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 			ejectPassengers();
 			discard();
 			return;
+		}
+		if (owner != null && level() instanceof ServerLevel && tickCount > 5) {
+			if (tickCount < 60 && Registro.richiamato(getUUID())) { // its keys have called it elsewhere while it was here alone
+				ejectPassengers();
+				discard();
+				return;
+			}
+			if (tickCount % 40 == 21) {
+				Registro.osserva(this);
+			}
 		}
 		// a car of the hire whose day is over: the firm took it back
 		if (!VehiclesFeature.RECALLED.isEmpty() && VehiclesFeature.RECALLED.remove(getUUID())) {
