@@ -58,21 +58,17 @@ public final class ViaggiFeature implements ModInitializer {
 		for (Biglietteria.Linea line : Biglietteria.Linea.values()) {
 			Biglietteria.TICKETS.put(line, TrapaniItems.register(line.item, Item::new, new Item.Properties().stacksTo(16)));
 		}
-		for (String island : Gite.ISLANDS) {
-			TrapaniItems.register("cartolina_" + island, Item::new, new Item.Properties().stacksTo(16));
-		}
-		TrapaniItems.register("cartolina_" + Gite.MARSALA, Item::new, new Item.Properties().stacksTo(16));
-		for (String near : java.util.List.of("erice", "valderice", "paceco", "misiliscemi")) {
-			TrapaniItems.register("cartolina_" + near, Item::new, new Item.Properties().stacksTo(16));
-		}
-		for (String feast : Feste.PLACES) {
-			TrapaniItems.register("cartolina_" + feast, Item::new, new Item.Properties().stacksTo(16));
+		// a postcard for each place, once: Custonaci has a feast and a coach, and an item registered twice stops the game at its start
+		java.util.Set<String> places = new java.util.LinkedHashSet<>(Gite.ISLANDS);
+		places.add(Gite.MARSALA);
+		places.addAll(java.util.List.of("erice", "valderice", "paceco", "misiliscemi"));
+		places.addAll(Feste.PLACES);
+		places.addAll(new java.util.TreeSet<>(Provincia.TRIPS.keySet()));
+		for (String place : places) {
+			TrapaniItems.register("cartolina_" + place, Item::new, new Item.Properties().stacksTo(16));
 		}
 		Feste.register();
 		Provincia.register();
-		for (String comune : Provincia.TRIPS.keySet()) {
-			TrapaniItems.register("cartolina_" + comune, Item::new, new Item.Properties().stacksTo(16));
-		}
 		Biglietteria.register();
 		Gite.register();
 		CorriereInPaese.register();

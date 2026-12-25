@@ -50,7 +50,8 @@ public final class PersonaggiClient implements ClientModInitializer {
 		ModelLayerRegistry.registerModelLayer(CapoModel.layer(Capo.NINNI), CapiModels::ninni);
 		ModelLayerRegistry.registerModelLayer(CapoModel.layer(Capo.CONCETTA), CapiModels::concetta);
 		for (Capo who : Capo.values()) {
-			EntityRendererProvider<CapoEntity> boss = who.province() ? CapoProvinciaRenderer::new : context -> CapoRenderer.of(who, context);
+			// one of its own for each of them: the same one registered twice stops the game at its start
+			EntityRendererProvider<CapoEntity> boss = context -> who.province() ? new CapoProvinciaRenderer(context) : CapoRenderer.of(who, context);
 			Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(PersonaggiFeature.capo(who)), boss);
 		}
 		ModelLayerRegistry.registerModelLayer(PescivendoloModel.LAYER, PescivendoloModel::createBodyLayer);

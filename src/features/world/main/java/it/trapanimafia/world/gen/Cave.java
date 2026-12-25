@@ -185,9 +185,9 @@ public final class Cave {
 		return pendio(c, x, z) ? CityTerrain.terrainY(x, z) : piano(x, z);
 	}
 
-	/** Whether the slope is there as it was. */
+	/** Whether the slope is there as it was: also everywhere outside the quarry. */
 	static boolean pendio(Cava c, int x, int z) {
-		return Math.floorMod(c.lungoX ? z : x, RAMPE) < RAMPA || c.piano.get(c.bit(x, z)) || c.shape.distanceToEdge(x * 10 + 5, z * 10 + 5) < ORLO;
+		return !c.near(x, z, x, z) || Math.floorMod(c.lungoX ? z : x, RAMPE) < RAMPA || c.piano.get(c.bit(x, z)) || c.shape.distanceToEdge(x * 10 + 5, z * 10 + 5) < ORLO;
 	}
 
 	/** The floor of the square a column is in: the step under the slope at its middle. */
@@ -210,7 +210,7 @@ public final class Cave {
 	/** What stands on the floor of a square, when all of it is one floor. */
 	static List<Cosa> cose(Cava c, int cx, int cz) {
 		int x0 = cx * LATO, z0 = cz * LATO, h = CityHash.at(cx, cz, 0xCA7A);
-		if (!c.marmo || !c.viva || h % 100 >= 46 || cantiere(cx, cz)) {
+		if (!c.marmo || !c.viva || h % 100 >= 46 || cantiere(cx, cz) || !c.shape.containsBlock(x0 + 6, z0 + 6)) {
 			return List.of();
 		}
 		int y = y(c, x0 + 6, z0 + 6);

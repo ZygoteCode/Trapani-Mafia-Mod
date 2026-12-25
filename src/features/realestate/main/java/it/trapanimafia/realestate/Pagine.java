@@ -82,7 +82,7 @@ public final class Pagine {
 
 	/** Server -> client: the navigator takes there. */
 	public record Portami(net.minecraft.network.chat.Component nome, int x, int z) implements net.minecraft.network.protocol.common.custom.CustomPacketPayload {
-		public static final Type<Portami> TYPE = new Type<>(it.trapanimafia.core.TrapaniIds.id("portami"));
+		public static final Type<Portami> TYPE = new Type<>(it.trapanimafia.core.TrapaniIds.id("pagina_portami")); // «portami» is that of the guide: two with one name stop the game at its start
 		public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, Portami> CODEC = net.minecraft.network.codec.StreamCodec.composite(
 				net.minecraft.network.chat.ComponentSerialization.STREAM_CODEC, Portami::nome, net.minecraft.network.codec.ByteBufCodecs.INT, Portami::x, net.minecraft.network.codec.ByteBufCodecs.INT, Portami::z, Portami::new);
 
