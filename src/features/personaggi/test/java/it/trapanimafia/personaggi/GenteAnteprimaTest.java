@@ -62,7 +62,7 @@ class GenteAnteprimaTest {
 			for (Resident r : g.census().residents()) {
 				Activity doing = RoutinePlanner.activity(r, clock);
 				int[] at = RoutinePlanner.target(r, doing, g.places(), g.census());
-				if (at[0] < x0 || at[0] >= x1 || at[1] < z0 || at[1] >= z1 || !doing.outdoors()) {
+				if (at[0] < x0 || at[0] >= x1 || at[1] < z0 || at[1] >= z1 || !doing.outdoors() || System.getenv("TRAPANI_FORZE") != null && r.profession() == it.trapanimafia.residents.model.Profession.MILITARE) {
 					continue;
 				}
 				Resident.Identity who = r.identity();

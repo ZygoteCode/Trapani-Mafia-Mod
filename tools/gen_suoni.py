@@ -71,7 +71,8 @@ def room(x, seconds, amount, seed):
     tail = noise(n, seed) * np.exp(-np.arange(n) / RATE / (seconds / 5))
     tail = band(tail, 200, 5200)
     tail /= np.sqrt(np.sum(tail ** 2))
-    wet = np.convolve(x, tail)
+    size = len(x) + len(tail) - 1
+    wet = np.fft.irfft(np.fft.rfft(x, size) * np.fft.rfft(tail, size), size)  # the same as np.convolve, a hundred times faster on what lasts seconds
     out = np.zeros(len(wet))
     out[:len(x)] = x
     return out + wet * amount
@@ -1555,8 +1556,148 @@ def pale_elicottero():
     return (wash + engine) * edge
 
 
+# ---------------------------------------------------------------- the barracks heard from the street (phase 28 [FA-3, FA-4]): the calls are tunes of ours on the notes a bugle has, not the real ones
+
+def brass(pitch, long, seed, bright=1.0, tongue=0.03):
+    """A note of a brass instrument: the lips begin a little flat, the louder it is the more partials it has, a slow tremble when it is held."""
+    t = time(long + 0.12)
+    r = rng(seed)
+    swell = np.clip(t / tongue, 0, 1) ** 1.4 * np.clip((long + 0.1 - t) / 0.1, 0, 1) * (0.86 + 0.14 * np.exp(-t / 0.18))
+    p = pitch * (1 - 0.035 * np.exp(-t / 0.022)) * (1 + 0.0035 * np.sin(2 * np.pi * 5.3 * t + r.uniform(0, 6)) * np.clip((t - 0.25) / 0.4, 0, 1))
+    turn = 2 * np.pi * np.cumsum(p) / RATE
+    out = np.zeros(len(t))
+    for k in range(1, 15):
+        if pitch * k < 9000:
+            out += np.sin(k * turn) * np.exp(-(k - 1) * (0.42 - 0.2 * bright * swell)) * (0.75 if k == 1 else 1)
+    air = band(noise(len(t), seed), 900, 5200) * 0.012 * (1 + 3 * np.exp(-t / 0.03))
+    return (out + air) * swell
+
+
+BUGLE = 116.54  # the note whose partials a bugle plays: the third is an F, the fourth a B flat
+
+
+def call(tune, beat, seed, hold=0.92, bright=1.0):
+    """A call: (partial, beats), 0 a rest; the yard round it."""
+    parts, now = [], 0.0
+    for k, (partial, beats) in enumerate(tune):
+        if partial:
+            parts.append((now, brass(BUGLE * partial, beats * beat * hold, seed + k, bright)))
+        now += beats * beat
+    return room(at(now + 0.4, *parts), 2.2, 0.5, seed + 90)
+
+
+@sound("forze")
+def squillo_sveglia():
+    """Get up: quick, up and down the partials, twice."""
+    return call([(4, 0.5), (4, 0.25), (5, 0.25), (6, 0.5), (5, 0.5), (4, 0.5), (5, 0.25), (6, 0.25), (8, 1), (6, 0.5), (8, 0.25), (6, 0.25), (5, 0.5), (4, 0.5), (3, 0.5), (4, 0.25), (5, 0.25), (4, 1.4)], 0.44, 2811, 0.8)
+
+
+@sound("forze")
+def squillo_alzabandiera():
+    """The flag goes up: slow and open."""
+    return call([(3, 1), (4, 1.5), (5, 0.5), (6, 2), (5, 0.75), (4, 0.25), (6, 1), (8, 2), (6, 1), (5, 1), (6, 0.5), (5, 0.5), (4, 3)], 0.56, 2831)
+
+
+@sound("forze")
+def squillo_adunata():
+    """Fall in: short notes in threes, whoever is late runs."""
+    return call([(6, 0.33), (6, 0.33), (6, 0.34), (4, 0.5), (6, 0.33), (6, 0.33), (6, 0.34), (5, 0.5), (4, 0.33), (5, 0.33), (6, 0.34), (8, 0.5), (6, 0.5), (4, 0.33), (4, 0.33), (4, 0.34), (6, 1.4)], 0.46, 2851, 0.74)
+
+
+@sound("forze")
+def squillo_ammainabandiera():
+    """The flag comes down: the same way, backwards, and softer."""
+    return call([(6, 1.5), (5, 0.5), (4, 2), (5, 1), (6, 1), (5, 0.5), (4, 0.5), (3, 2), (4, 1), (5, 0.5), (4, 0.5), (3, 1), (4, 3)], 0.6, 2871, 0.94, 0.7)
+
+
+@sound("forze")
+def squillo_silenzio():
+    """Lights out: long notes that go down, one by one."""
+    return call([(5, 2), (4, 1), (3, 1), (4, 3), (0, 0.5), (4, 1), (5, 1), (4, 1), (3, 3), (0, 0.5), (3, 1), (2, 1), (3, 1), (4, 4)], 0.68, 2891, 0.96, 0.5)
+
+
+def boots(steps, pace, seed, many=16):
+    """Many boots that fall together, or nearly."""
+    r = rng(seed)
+    t = time(0.22)
+    parts = []
+    for k in range(steps):
+        for n in range(many // 4):
+            thud = band(noise(len(t), seed + k * 31 + n), 60, 420) * np.exp(-t / 0.035) + 0.35 * band(noise(len(t), seed + k * 37 + n), 900, 3600) * np.exp(-t / 0.012)
+            parts.append((k * pace + r.uniform(0, 0.028), thud * r.uniform(0.7, 1)))
+    return at(steps * pace + 0.3, *parts)
+
+
+def shout(pitch, long, seed, vowel=(620, 1050)):
+    """A voice across a yard: no words in it, only that somebody calls."""
+    t = time(long)
+    r = rng(seed)
+    p = pitch * (1 + 0.12 * np.exp(-t / 0.05) - 0.1 * t / long) * (1 + 0.01 * np.sin(2 * np.pi * 6 * t))
+    turn = 2 * np.pi * np.cumsum(p) / RATE
+    raw = sum(np.sin(k * turn + r.uniform(0, 6)) / k ** 0.9 for k in range(1, 26))
+    out = sum(band(raw, f * 0.82, f * 1.2) * g for f, g in zip((*vowel, 2500), (1, 0.7, 0.22)))
+    return (out + 0.05 * band(noise(len(t), seed), 700, 3400)) * np.sin(np.pi * np.clip(t / long, 0, 1)) ** 0.5
+
+
+@sound("forze")
+def caserma_passo():
+    """A squad that marches on the other side of the wall, and who gives the time."""
+    pace = 0.52
+    voices = [(k * pace * 2 + 0.02, shout(150 if k % 2 == 0 else 134, 0.26 if k % 2 == 0 else 0.34, 2910 + k, (640, 1080) if k % 2 == 0 else (470, 880)) * 0.55) for k in range(5)]
+    return room(at(5.8, (0, boots(11, pace, 2921)), *voices), 1.6, 0.55, 2941)
+
+
+@sound("forze")
+def caserma_motore():
+    """A heavy engine that starts on the third try, warms up, and is switched off."""
+    t = time(7.4)
+    crank = np.where((t > 0.1) & (t < 1.5), 1, 0) * (0.6 + 0.4 * np.sin(2 * np.pi * 7 * t)) * band(noise(len(t), 2951), 90, 700) * 0.7
+    speed = np.interp(t, [0, 1.4, 1.7, 2.3, 3.2, 4.2, 4.9, 6.3, 7.0, 7.4], [0, 0, 46, 62, 34, 36, 58, 34, 14, 6])
+    turn = 2 * np.pi * np.cumsum(speed) / RATE
+    body = sum(np.sin(k * turn + k) / k ** 0.8 for k in (1, 2, 3, 4, 6, 8)) * (0.7 + 0.3 * np.sin(turn / 2))
+    clatter = band(noise(len(t), 2952), 700, 2600) * np.clip(np.sin(turn), 0, 1) ** 3 * 0.5
+    loud = np.interp(t, [0, 1.4, 1.7, 6.4, 7.2, 7.4], [0, 0, 1, 0.9, 0.2, 0])
+    return room(band((body + clatter) * loud + crank, 30, 2800), 1.2, 0.35, 2953)
+
+
+@sound("forze")
+def caserma_fischio():
+    """A whistle: a long one, a short one."""
+    def blow(long, seed):
+        t = time(long)
+        f = 2350 + 60 * np.sin(2 * np.pi * 34 * t)
+        return (np.sin(2 * np.pi * np.cumsum(f) / RATE) + 0.3 * np.sin(4 * np.pi * np.cumsum(f) / RATE)) * (0.62 + 0.38 * np.sin(2 * np.pi * 34 * t)) * np.minimum(1, np.minimum(t, long - t) / 0.02) + 0.1 * band(noise(len(t), seed), 1800, 6000)
+    return room(at(1.5, (0, blow(0.62, 2961)), (0.86, blow(0.24, 2962))), 1.4, 0.5, 2963)
+
+
+@sound("forze")
+def caserma_ferro():
+    """Something of iron put down on concrete, and a second one."""
+    t = time(0.9)
+    one = ring(t, [410, 987, 1630, 2480, 3390], [0.22, 0.14, 0.1, 0.06, 0.04], [1, 0.7, 0.55, 0.4, 0.25]) + band(noise(len(t), 2971), 300, 5000) * np.exp(-t / 0.01)
+    two = ring(t, [365, 902, 1475, 2210], [0.2, 0.12, 0.09, 0.05], [1, 0.7, 0.5, 0.3]) + band(noise(len(t), 2972), 300, 5000) * np.exp(-t / 0.01)
+    return room(at(1.6, (0, one), (0.42, two * 0.7)), 1.1, 0.45, 2973)
+
+
+@sound("forze")
+def caserma_fanfara():
+    """The band that practises behind the sheds, far off: eight bars of a run of ours, twice, with a mistake in the second."""
+    beat = 0.2
+    lead = [(6, 1), (6, 1), (8, 1), (6, 1), (5, 1), (4, 1), (5, 2), (6, 1), (5, 1), (4, 1), (3, 1), (4, 2), (0, 2), (6, 1), (6, 1), (8, 1), (6, 1), (5, 1), (6, 1), (4, 2), (3, 1), (4, 1), (5, 1), (4, 1), (4, 3)]
+    parts, now = [], 0.0
+    for k, (partial, beats) in enumerate(lead):
+        if partial:
+            wrong = 1.06 if k == 20 else 1
+            for n, (ratio, gain) in enumerate(((1, 1), (0.75, 0.6), (0.5, 0.7))):
+                parts.append((now + 0.006 * n, brass(BUGLE * 2 * partial * ratio * wrong / 1.5, beats * beat * 0.8, 3000 + k * 3 + n, 0.8) * gain))
+        now += beats * beat
+    for k in range(int(now / beat / 2)):
+        parts.append((k * beat * 2, skin(3100 + k, 92, 0.3, 0.7) * 0.8))
+    return band(room(at(now + 0.5, *parts), 2.6, 0.9, 3190), 120, 2600)
+
+
 # from how far one hears it, in blocks, when it is more than sixteen
-REACH = {"sirena_ambulanza": 110, "pale_elicottero": 160, "ruote_barella": 20, "portelloni": 28, "band_pub": 40, "disco_battito": 64, "scopa_strada": 20, "clacson_pesante": 48, "braccio_idraulico": 40, "cesoia_morsa": 32, "sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
+REACH = {**{"squillo_" + n: 190 for n in ("sveglia", "alzabandiera", "adunata", "ammainabandiera", "silenzio")}, **{"caserma_" + n: 120 for n in ("passo", "motore", "fischio", "ferro", "fanfara")}, "sirena_ambulanza": 110, "pale_elicottero": 160, "ruote_barella": 20, "portelloni": 28, "band_pub": 40, "disco_battito": 64, "scopa_strada": 20, "clacson_pesante": 48, "braccio_idraulico": 40, "cesoia_morsa": 32, "sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
 
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(MADE)

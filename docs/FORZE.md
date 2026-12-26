@@ -54,5 +54,22 @@ Tutto è acceso all'inizio. Mezzi e poligono servono comunque solo a chi è in s
 ## Chi presta servizio [FA-6]
 Quaranta persone circa del censimento (`Ruoli.militari`), poco più di un adulto su cento: una trentina alla Giannettino, undici a Birgi. Sono vicini di casa con una famiglia; il più anziano comanda. Il mestiere `MILITARE` non è una forza di polizia: non ferma, non multa, non interviene. Uniformi in due toni o azzurre per chi sta a Birgi, i propri vestiti la sera. Anche i mondi salvati prima li ricevono.
 
+### La giornata in caserma (`Posti`, `InCaserma`)
+Nei giorni feriali ognuno ha il suo posto, sempre lo stesso alla stessa ora: schierati alle otto davanti alla bandiera, poi al lavoro (lezione, officina, ufficio, palestra, percorso, passo sul piazzale), il caffè alle dieci, due turni a tavola, l'adunata alle due, a casa verso le quattro e mezza. `CasermaTest` controlla ogni posto ogni quattro minuti: nessuno dentro un tavolo, nessuno seduto dove non c'è una sedia, mai due nello stesso punto. Chi comanda è nell'ufficio al primo piano. Al deposito sulla via Libica lavorano cinque della Giannettino; sull'altura di Marsala vicini del posto.
+
+### Chi vive intorno [FA-7, FA-8]
+- Trentotto battute in siciliano, italiano e inglese (`dialogue/caserma_*.json`): i vicini, chi ha il bar, chi presta servizio, chi comanda. **Il siciliano è da far rivedere a un parlante.**
+- `Indotto`: i bar e i panifici entro duecento blocchi aprono alle sei nei giorni feriali; se il negozio è del giocatore gli incassi crescono (18% bar e panifici, 8% trattorie, 22% le trattorie la domenica). La domenica la trattoria più vicina ha fuori la lavagna del menù a prezzo fisso.
+- Tra chi cerca casa in affitto adesso ci sono anche i militari fuori sede.
+
+### La libera uscita [FA-9]
+Dalle 18:30 alle 23, a mezzanotte il sabato: da sei a quattordici giovani, metà se piove, a gruppi di tre, ogni sera altri. Il corso, qualcosa da mangiare, il lungomare. Vestiti come tutti.
+
+## Quello che si sente dalla strada [FA-3, FA-4]
+- **Cinque squilli** (sveglia 6:30, alzabandiera 8, adunata 14, ammainabandiera al tramonto, silenzio 22:30; nei festivi solo bandiera e silenzio). Sono motivi nostri sulle note che una tromba naturale ha: **non sono quelli veri**.
+- **I rumori** (`Rumori`): passi in cadenza, un motore pesante che parte, un fischietto, ferro sul cemento, la fanfara che prova due mattine la settimana. Al massimo uno ogni sei secondi, quasi niente la domenica, niente di notte.
+- Si sente fino a 120 blocchi dal recinto; il maestrale porta il suono da una parte e lo toglie dall'altra.
+- Tutto è sintetizzato da `tools/gen_suoni.py`.
+
 ## La bandiera [FA-3]
 `Orario.bandiera` e `Drappo`: sale alle 8 nei giorni feriali e alle 9 nei festivi, scende al tramonto del mese. Mezzo minuto per salire. Il vento del giorno la muove: penzola con la calma, si tende con il maestrale. Non c'è un blocco che la porta: la disegna il client dall'orologio.

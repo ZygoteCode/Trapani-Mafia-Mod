@@ -31,6 +31,13 @@ public final class CasermaGente {
 		double y = CityTerrain.standY(gx, gz);
 		boolean air = z.tipo() == ZoneMilitari.Tipo.AEROPORTO;
 		out.add(new Uno(z.x(5, 2) + 0.5, y, z.z(5, 2) + 0.5, z.way(2), false, air ? Abito.AVIERE : Abito.MIMETICA, air ? Accessorio.BUSTINA_AVIERE : Accessorio.FEZ_BERSAGLIERE, Gesto.MANI_DIETRO, 20, 34));
+		int n = air ? 11 : z.tipo() == ZoneMilitari.Tipo.REGGIMENTO ? 26 : 6;
+		for (int k = 0; k < n; k++) {
+			Posti.Posto p = Posti.di(k, n, day, hour);
+			if (p != null) {
+				out.add(new Uno(z.x(p.u(), p.v()) + 0.5, y + p.piano() * ZonaMilitare.PIANO, z.z(p.u(), p.v()) + 0.5, z.way(p.verso()), p.siede(), p.cosa() == Posti.Cosa.CUCINA ? Abito.CUOCO : air ? Abito.AVIERE : Abito.MIMETICA, Posti.testa(p, air, n > 20), Posti.gesto(p, day, hour), k == 0 ? 46 : k < 7 ? 28 : 19, k == 0 ? 60 : k < 7 ? 50 : 32));
+			}
+		}
 		bandiera(z, y, day, hour);
 		return out;
 	}

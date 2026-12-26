@@ -70,6 +70,16 @@ public final class Bottega {
 		return out;
 	}
 
+	/** Whether a shop opens earlier than the others on a day (phase 28 [FA-8]: the bars and the bakeries by the barracks). The same on both sides. */
+	@FunctionalInterface
+	public interface Mattiniera {
+		boolean apre(PoiKind kind, long ref, long day);
+	}
+
+	public static volatile Mattiniera mattiniera = (kind, ref, day) -> false;
+	/** At what hour, then, at the latest. */
+	public static final double MATTINO = 6;
+
 	private static final double[] CHIUSO = {};
 	private static final Derivato<List<Long>> FARMACIE = new Derivato<>((data, index) -> data.pois().stream().filter(p -> p.kind() == PoiKind.PHARMACY).map(Poi::osmRef).sorted().toList());
 
@@ -186,6 +196,11 @@ public final class Bottega {
 			return !own.domenica && (CityCalendar.weekday(day) == 6 || CityCalendar.holiday(day)) ? new Giorno(CHIUSO, Motivo.NESSUNO) : new Giorno(own.ore, Motivo.NESSUNO);
 		}
 		Giorno g = di(kind, ref, day, kind == PoiKind.PHARMACY && diTurno(ref, day));
+		if (g.ore != null && g.ore.length > 1 && g.ore[0] > MATTINO && ref != 0 && (kind == PoiKind.BAR || kind == PoiKind.CAFE || kind == PoiKind.BAKERY) && mattiniera.apre(kind, ref, day)) {
+			double[] early = g.ore.clone();
+			early[0] = MATTINO;
+			g = new Giorno(early, g.motivo);
+		}
 		return g.ore != null && libera(kind) && !presto.isEmpty() && presto.contains(ref) ? new Giorno(taglia(g.ore, PRESTO), g.motivo) : g;
 	}
 

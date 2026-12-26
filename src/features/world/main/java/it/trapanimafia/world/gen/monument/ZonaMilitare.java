@@ -538,7 +538,7 @@ public final class ZonaMilitare extends Monument {
 		metti("lavagna_scuola", -17, 2, 43, 1, 2, 1).metti("carta_geografica", -17, 2, 46, 1, 1, 1).metti("carta_geografica", -17, 2, 39, 1, 1, 1).metti("scrivania_ufficio", -15, 1, 43, 1, 2, 1).metti("sedia_ufficio", -16, 43, 1);
 		for (int v : new int[] {39, 41, 44, 46}) {
 			for (int u : new int[] {-12, -10, -8}) {
-				metti("banco_scuola", u, v, 1);
+				metti("banco_scuola", u, v, 3); // towards the blackboard
 			}
 		}
 		posto(-16, 42, 1);

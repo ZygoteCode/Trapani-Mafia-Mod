@@ -7,6 +7,11 @@
 - **«Signo', di qua non si passa»**: la sentinella te lo dice due volte, poi ti accompagna fuori. Alla terza in un giorno lo sanno i Carabinieri.
 - **La bandiera sale alle otto** e scende al tramonto. Con lo scirocco pende da un lato, con il maestrale dall'altro.
 - **Il vicino in divisa**: una quarantina di persone della città lavora in caserma o a Birgi. La mattina escono presto, la sera sono vestiti come tutti.
+- **La tromba delle sei e mezza**: sveglia, bandiera, adunata, silenzio. Si sentono fino a in fondo alla via, meno se il vento tira contro. I motivi sono nostri.
+- **Una giornata intera oltre il recinto**: schierati alle otto, a lezione, in officina, in palestra, a tavola in due turni. Alle quattro e mezza a casa.
+- **I vicini hanno da dire**: chi si sveglia con la tromba, chi ha affittato una stanza a uno di Potenza, chi ha il bar e capisce dai caffè che è cambiato il turno.
+- **Il bar vicino alla caserma apre alle sei**, e se è tuo incassa di più. La domenica, menù a prezzo fisso.
+- **La libera uscita**: la sera li incontri sul corso, a tre a tre, che cercano una pizzeria.
 - **Chi tiene un server decide**: un interruttore per ogni cosa (`forces`), anche dal comando `/trapani forze`.
 
 ### Ospedali, 118 ed elisoccorso (fase 27)

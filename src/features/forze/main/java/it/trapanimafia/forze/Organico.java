@@ -5,6 +5,7 @@ import it.trapanimafia.residents.model.Census;
 import it.trapanimafia.residents.model.Profession;
 import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.residents.model.Vestire;
+import it.trapanimafia.world.city.ZoneMilitari;
 import it.trapanimafia.world.city.ZoneMilitari.Zona;
 
 import java.util.ArrayList;
@@ -12,6 +13,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 /**
  * Who serves where (phase 28 [FA-6]): the people of the census who have that trade, the oldest first, for the first of them commands. The barracks lends some of its people to the store on the ring road; on the height beyond Marsala, where
@@ -21,6 +23,11 @@ public final class Organico {
 	/** How many of the barracks are at the store. */
 	private static final int PRESTATI = 5;
 	private static final Map<String, List<Resident>> CHI = new HashMap<>();
+	private static final Map<UUID, Dove> DOVE = new HashMap<>();
+	/** Where somebody serves, and the number they have there: 0 commands. */
+	public record Dove(Zona zona, int numero, int quanti) {
+	}
+
 	private static Census di;
 	private static int cambi = -1;
 
@@ -29,6 +36,7 @@ public final class Organico {
 
 	static void clear() {
 		CHI.clear();
+		DOVE.clear();
 		di = null;
 		cambi = -1;
 	}
@@ -46,6 +54,7 @@ public final class Organico {
 			di = census;
 			cambi = census.changes();
 			CHI.clear();
+			DOVE.clear();
 			List<Resident> all = census.residents().stream().filter(r -> r.alive && r.profession() == Profession.MILITARE).sorted(Comparator.comparingInt((Resident r) -> -r.identity().age()).thenComparing(Resident::id)).toList();
 			List<Resident> airmen = all.stream().filter(Vestire::aviere).toList();
 			List<Resident> barracks = new ArrayList<>(all.stream().filter(r -> !Vestire.aviere(r)).toList()), lent = new ArrayList<>();
@@ -55,8 +64,23 @@ public final class Organico {
 			CHI.put("giannettino", List.copyOf(barracks));
 			CHI.put("deposito", List.copyOf(lent));
 			CHI.put("birgi", airmen);
+			CHI.forEach((id, who) -> {
+				for (int k = 0; k < who.size(); k++) {
+					DOVE.put(who.get(k).id(), new Dove(ZoneMilitari.di(id), k, who.size()));
+				}
+			});
 		}
 		return CHI.getOrDefault(zona, List.of());
+	}
+
+	/** Where somebody serves, or null. */
+	public static Dove dove(UUID who) {
+		Census census = ResidentsFeature.census();
+		if (census == null) {
+			return null;
+		}
+		di(census, "");
+		return DOVE.get(who);
 	}
 
 	/** Who stands at the gate in these hours of guard: never who commands, everybody in turn; null where nobody of the census serves. */

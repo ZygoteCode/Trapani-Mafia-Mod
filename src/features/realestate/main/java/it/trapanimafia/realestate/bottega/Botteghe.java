@@ -178,12 +178,21 @@ public final class Botteghe {
 		dichiara(server);
 	}
 
+	/** How many more customers a place brings to a trade on a day, one for the usual (phase 28 [FA-8]: the barracks round the corner). */
+	@FunctionalInterface
+	public interface Affluenza {
+		double di(PoiKind kind, long ref, long day);
+	}
+
+	public static volatile Affluenza affluenza = (kind, ref, day) -> 1;
+
 	/** The day of a shop when the morning comes: what is left of it, that may be less than nothing. */
 	public static long giornata(ServerPlayer owner, String key, Ownership o, long base, long day) {
 		MinecraftServer server = owner.level().getServer();
 		Poi shop = Luoghi.di(Long.parseLong(key.substring(5)), o.x(), o.z());
 		Contratto lease = Locali.di(server, key);
-		Gestione.Giornata g = di(server, key).lavora(key, lease != null ? lease.mestiere() : shop == null ? PoiKind.SHOP_OTHER : shop.kind(), base, day, RealEstateService.conDipendente(server, key));
+		PoiKind trade = lease != null ? lease.mestiere() : shop == null ? PoiKind.SHOP_OTHER : shop.kind();
+		Gestione.Giornata g = di(server, key).lavora(key, trade, Math.round(base * affluenza.di(trade, Long.parseLong(key.substring(5)), day)), day, RealEstateService.conDipendente(server, key));
 		salva(server, key, g.dopo());
 		if (g.multa() != null) {
 			owner.sendSystemMessage(Component.translatable(PaginaBottega.K + "multa." + g.multa(), o.label(), Money.format(g.multa().equals("prezzi") ? Gestione.MULTA_PREZZI : Gestione.MULTA_IGIENE)).withStyle(ChatFormatting.RED));

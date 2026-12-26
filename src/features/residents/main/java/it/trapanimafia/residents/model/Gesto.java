@@ -130,7 +130,19 @@ public enum Gesto {
 	/** Bends over who is lying down, both hands busy, and looks them in the face. */
 	SOCCORRE(64, Come.STILL),
 	/** Pushes a stretcher, or a chair with somebody in it, both hands on the bar. */
-	SPINGE(40, Come.WALKING);
+	SPINGE(40, Come.WALKING),
+	/** The hand to the brow, and it stays there. */
+	SALUTO_MILITARE(80, Come.STILL),
+	/** Stands still, the arms along the body, the chin up. */
+	SULL_ATTENTI(80, Come.STILL),
+	/** Jumps opening arms and legs, and the hands meet over the head. */
+	GINNASTICA(20, Come.STILL),
+	/** Plays the trombone, the slide out and in. */
+	TROMBONE(32, Come.WALKING),
+	/** Waves a little flag over the head. */
+	AGITA(24, Come.WALKING),
+	/** Works at a bench with both hands, a tool in one. */
+	LAVORA_AL_BANCO(32, Come.STILL);
 
 	/** How a gesture is done. */
 	private enum Come {

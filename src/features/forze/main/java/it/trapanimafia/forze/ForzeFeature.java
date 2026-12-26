@@ -2,6 +2,7 @@ package it.trapanimafia.forze;
 
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
+import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.TrapaniCommands;
 import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.world.TrapaniWorld;
@@ -19,17 +20,29 @@ import net.minecraft.network.chat.Component;
 public final class ForzeFeature implements ModInitializer {
 	@Override
 	public void onInitialize() {
+		ForzeSuoni.register();
 		OpzioniCaserma.register();
+		InCaserma.register();
+		LiberaUscita.register();
+		Indotto.register();
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
 				if (level.getGameTime() % 10 == 7) {
 					Ingresso.tick(level);
+					long clock = level.getServer().overworld().getOverworldClockTime(), day = CityCalendar.day(clock);
+					double hour = CityCalendar.hour(clock);
+					InCaserma.suoni(level, day, hour);
+					if (level.getGameTime() % 20 == 17 && Sistema.ZONE.acceso()) {
+						InCaserma.gente(level, day, hour);
+					}
 				}
 			}
 		});
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
 			Ingresso.clear();
 			Organico.clear();
+			InCaserma.clear();
+			LiberaUscita.clear();
 		});
 		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("forze").requires(TrapaniCommands.ADMIN).executes(c -> {
 			for (Sistema s : Sistema.values()) {

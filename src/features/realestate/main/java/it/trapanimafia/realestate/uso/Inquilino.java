@@ -21,7 +21,7 @@ public record Inquilino(String nome, String lavoro, int persone, long guadagna, 
 	}
 
 	private static final List<Lavoro> LAVORI = List.of(new Lavoro("infermiera", 5_600, false), new Lavoro("maestra", 5_000, false), new Lavoro("muratore", 4_800, false), new Lavoro("barista", 3_900, false), new Lavoro("pescatore", 4_300, false),
-			new Lavoro("commessa", 3_800, false), new Lavoro("pensionato", 3_600, false), new Lavoro("cuoco", 4_700, false), new Lavoro("impiegata", 5_200, false), new Lavoro("stagionale", 3_300, false), new Lavoro("studente", 2_300, true), new Lavoro("dottorando", 3_000, true));
+			new Lavoro("commessa", 3_800, false), new Lavoro("pensionato", 3_600, false), new Lavoro("cuoco", 4_700, false), new Lavoro("impiegata", 5_200, false), new Lavoro("stagionale", 3_300, false), new Lavoro("studente", 2_300, true), new Lavoro("dottorando", 3_000, true), new Lavoro("militare", 5_300, false));
 
 	/** Who answers an advertisement of a day: three, or more names than that are not asked for. */
 	public static List<Inquilino> candidati(String key, Contratto how, long day, List<String> names) {

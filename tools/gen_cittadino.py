@@ -194,8 +194,20 @@ GESTI.update({
     "spinge": ("pushes a stretcher, or a chair with somebody in it, both hands on the bar", 2, False, both(bend((0, 8), (1, 10), (2, 8)), {"right_arm": [(0, (52, 4, 0)), (1, (54, 4, 0)), (2, (52, 4, 0))], "left_arm": [(0, (52, -4, 0)), (1, (54, -4, 0)), (2, (52, -4, 0))]})),
 })
 
+# ---- the yard of a barracks, the ceremonies (phase 28)
+GESTI.update({
+    "saluto_militare": ("the hand to the brow, and it stays there", 4, False, {"right_arm": [(0, (140, 42, 0)), (2, (142, 42, 0)), (4, (140, 42, 0))], "left_arm": [(0, (0, 0, 2))], "head": [(0, (4, 0, 0))]}),
+    "sull_attenti": ("stands still, the arms along the body, the chin up", 4, False, {"right_arm": [(0, (0, 0, -1))], "left_arm": [(0, (0, 0, 1))], "head": [(0, (5, 0, 0)), (2, (6, 0, 0)), (4, (5, 0, 0))]}),
+    "ginnastica": ("jumps opening arms and legs, and the hands meet over the head", 1, False, {"right_arm": wave(1, 0.25, (0, 0, 10), (0, 0, 158)), "left_arm": wave(1, 0.25, (0, 0, -10), (0, 0, -158)), "right_leg": wave(1, 0.25, (0, 0, 0), (0, 0, 14)), "left_leg": wave(1, 0.25, (0, 0, 0), (0, 0, -14)),
+                                                                                                "body/position": wave(1, 0.25, (0, 0, 0), (0, 1.2, 0)), "head/position": wave(1, 0.25, (0, 0, 0), (0, 1.2, 0)), "right_arm/position": wave(1, 0.25, (0, 0, 0), (0, 1.2, 0)), "left_arm/position": wave(1, 0.25, (0, 0, 0), (0, 1.2, 0))}),
+    "trombone": ("plays the trombone, the slide out and in", 1.6, False, {"right_arm": [(0, (84, 10, 0)), (0.4, (76, -2, 0)), (0.8, (86, 14, 0)), (1.2, (72, -4, 0)), (1.6, (84, 10, 0))], "left_arm": [(0, (96, -30, 0))], "head": [(0, (4, 0, 0)), (0.8, (7, 0, 0)), (1.6, (4, 0, 0))]}),
+    "agita": ("waves a little flag over the head", 1.2, False, {"right_arm": wave(1.2, 0.3, (156, 0, -4), (152, 0, -34)), "head": [(0, (4, 0, 0))]}),
+    "lavora_al_banco": ("works at a bench with both hands, a tool in one", 1.6, False, both(bend((0, 14), (0.8, 18), (1.6, 14)), {"right_arm": [(0, (62, 18, 0)), (0.3, (48, 14, 0)), (0.6, (64, 20, 0)), (0.9, (48, 14, 0)), (1.2, (62, 8, 0)), (1.6, (62, 18, 0))], "left_arm": [(0, (52, -18, 0)), (0.8, (56, -12, 0)), (1.6, (52, -18, 0))],
+                                                                                                                                         "head": [(0, (-20, 0, 0)), (0.8, (-24, 5, 0)), (1.6, (-20, 0, 0))]})),
+})
+
 # the habits one keeps also when walking; the others wait until one stands still
-WALKING = ("mangia", "chiacchiera", "mani_dietro", "applaude", "in_spalla", "sventola", "telefono", "tromba", "clarinetto", "grancassa", "porta", "asta_destra", "asta_sinistra", "cero", "stendardo", "tamburo", "spinge")
+WALKING = ("mangia", "chiacchiera", "mani_dietro", "applaude", "in_spalla", "sventola", "telefono", "tromba", "clarinetto", "grancassa", "porta", "asta_destra", "asta_sinistra", "cero", "stendardo", "tamburo", "spinge", "trombone", "agita")
 # the habits that leave the hands free to talk
 FREE = ("mani_dietro", "braccia_conserte", "ginocchia")
 
