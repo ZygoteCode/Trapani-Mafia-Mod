@@ -47,6 +47,7 @@ public final class SanitaFeature implements ModInitializer {
 		// the cabins of the posts, all over the province; and the ambulance that waits by each
 		SetUps.register((long day) -> Postazione.tutte().stream().map(p -> new SetUps.SetUp("118/cabina/" + p.id(), p.x(), p.z(), 0, 24, () -> Cabina118.blocchi(p.x(), p.z(), p.way()))).toList());
 		SetUps.register((long day) -> Ingressi.tutti());
+		SetUps.register(Piste::tutte);
 		it.trapanimafia.vehicles.Soste.register(day -> Postazione.tutte().stream().map(p -> new it.trapanimafia.vehicles.Soste.Sosta(it.trapanimafia.vehicles.VehicleType.AMBULANZA, p.asp() ? 3 : p.medici().contains(true) ? 1 : 0, p.sosta()[0], p.sosta()[1],
 				(float) p.sosta()[2], false, "", 0, 24)).toList());
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
@@ -54,6 +55,7 @@ public final class SanitaFeature implements ModInitializer {
 				Soccorsi.tick(level);
 				Accoglienza.tick(level);
 				Uscite.tick(level);
+				Atterraggi.tick(level);
 				Cibo.tick(level);
 				if (level.getGameTime() % 20 == 3) {
 					Emergenze.tick(level);
@@ -81,6 +83,7 @@ public final class SanitaFeature implements ModInitializer {
 			PaginaSalute.clear();
 			Emergenze.clear();
 			Uscite.clear();
+			Atterraggi.clear();
 			Cibo.clear();
 			Controlli.clear();
 		});
@@ -111,7 +114,17 @@ public final class SanitaFeature implements ModInitializer {
 			}
 			c.getSource().sendSuccess(() -> Component.translatable("trapani_mafia.sanita.prova", what), false);
 			return 1;
-		}))));
+		}))).then(Commands.literal("elisoccorso").requires(TrapaniCommands.ADMIN).executes(c -> { // brings the helicopter to the nearest pad
+			ServerPlayer p = c.getSource().getPlayerOrException();
+			Piazzola pad = Piazzola.vicina(p.getX(), p.getZ(), 1);
+			if (pad == null) {
+				c.getSource().sendFailure(Component.translatable("trapani_mafia.volo.nessuna"));
+				return 0;
+			}
+			Atterraggi.chiama(pad, p.level().getGameTime() + 20);
+			c.getSource().sendSuccess(() -> Component.translatable("trapani_mafia.volo.prova", pad.nome()), false);
+			return 1;
+		})));
 	}
 
 	private static final it.trapanimafia.core.Oggi VISTO = new it.trapanimafia.core.Oggi("ambulanza_bloccata");

@@ -13,6 +13,9 @@ public final class SanitaClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		EntityRendererProvider<BarellaEntity> bed = BarellaRenderer::new;
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(BarellaEntity.TIPO), bed);
+		EntityRendererProvider<it.trapanimafia.sanita.VoloEntity> flies = context -> new VoloRenderer(context, false), sails = context -> new VoloRenderer(context, true);
+		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(it.trapanimafia.sanita.VoloEntity.ELICOTTERO), flies);
+		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(it.trapanimafia.sanita.VoloEntity.BARCA), sails);
 		SintomiSchermo.register();
 		// how old the food one carries is, for who looks at it before eating
 		net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {

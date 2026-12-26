@@ -27,6 +27,9 @@
 - **I minuti che contano**: con il dolore al petto una barra dice da quanto va avanti. Chiama subito: torni prima a casa.
 - **Nati in salita**: ogni tanto un bambino non aspetta l'ospedale. Se hai aiutato la madre, ti scrivono come si chiama.
 - **Palermo e ritorno**: per le cose più serie si fa l'autostrada, di notte, dormendo.
+- **L'elisoccorso**: dalle isole si parte così. Il portellone, il mare, poi le saline e la città tutta sotto, e la H dietro l'ospedale.
+- **La «Santa Lucia»**: l'ambulanza che va per mare, al suo molo di Favignana.
+- **Con il vento forte non si vola**, e te lo dicono subito. Da Pantelleria, di notte, arriva l'aereo.
 - **La farmacia di turno**: di notte si suona, e dallo sportello esce una mano.
 - **Una sirena dietro di te**: accosta. Nessuno ti multa, ma se resti in mezzo qualcuno lo racconta.
 

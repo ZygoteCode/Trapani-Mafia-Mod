@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "trapani_mafia:piazzola_h",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "trapani_mafia:piazzola_h",
+            "state": {
+              "part": "0"
+            }
+          }
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "trapani_mafia:blocks/piazzola_h"
+}

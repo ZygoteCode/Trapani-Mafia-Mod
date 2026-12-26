@@ -62,6 +62,7 @@ final class Uscite {
 			return;
 		}
 		Presidio to = Destinazione.scegli(what, c.x(), c.z(), day).verso();
+		Atterraggi.parte(city, c, day, hour);
 		TUTTE.add(new Uscita(a.mezzo(), city.getGameTime() + DURA, new double[] {a.da().x(), a.da().z()}, new double[] {c.x(), c.z()}, new double[] {to.x(), to.z()}, a.codice().sirena(), a.medico()));
 		Soccorsi.FUORI.add(a.mezzo());
 	}

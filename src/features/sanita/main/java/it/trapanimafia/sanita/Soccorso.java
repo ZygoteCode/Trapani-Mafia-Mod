@@ -473,8 +473,11 @@ final class Soccorso {
 		}
 		ServerPlayer p = player(city);
 		if (p != null) {
-			p.sendSystemMessage(Component.translatable("trapani_mafia.sanita.verso", dove.verso().nome(), viaggio.minuti()).withStyle(ChatFormatting.AQUA));
-			if (viaggio.stacco() > 0) {
+			long clock = city.getServer().overworld().getOverworldClockTime();
+			missione = MissioneSoccorso.per(cosa(), x, z, dove.verso(), it.trapanimafia.core.CityCalendar.day(clock), it.trapanimafia.core.CityCalendar.hour(clock));
+			boolean flies = missione.mezzo() != MissioneSoccorso.Mezzo.NESSUNO;
+			p.sendSystemMessage((flies ? Component.translatable("trapani_mafia.volo.verso", missione.molo() != null ? missione.molo().nome() : missione.da().nome(), dove.verso().nome()) : Component.translatable("trapani_mafia.sanita.verso", dove.verso().nome(), viaggio.minuti())).withStyle(ChatFormatting.AQUA));
+			if (viaggio.stacco() > 0 && !flies) {
 				Soccorsi.chiediSveglio(p, this, viaggio);
 			}
 		} else {
@@ -520,8 +523,27 @@ final class Soccorso {
 			}
 			return;
 		}
-		tiene(city, who);
 		ServerPlayer p = (ServerPlayer) who;
+		if (trasferta != null) { // by the sky, or by the sea (phase 27 [OS-25, OS-26])
+			if (trasferta.tick(city, now)) {
+				trasferta = null;
+				inOspedale = true;
+				consegna(city);
+				passa(Fase.FINE, now);
+			}
+			return;
+		}
+		if (missione.mezzo() != MissioneSoccorso.Mezzo.NESSUNO && now - da >= VERSO_LA_PISTA) {
+			corsa.togli();
+			if (barella != null) {
+				barella.ejectPassengers();
+				barella.discard();
+				barella = null;
+			}
+			trasferta = new Trasferta(missione, p, tutti(city).stream().filter(q -> q != p).toList(), now);
+			return;
+		}
+		tiene(city, who);
 		if (buio != Long.MIN_VALUE) {
 			if (now - buio == LA) {
 				trasloca(city, p);
@@ -552,6 +574,11 @@ final class Soccorso {
 		}
 	}
 
+	/** How somebody goes on from here, when the road is not enough; the flight they are on; how long they are driven to it before the eyes shut. */
+	private MissioneSoccorso missione = MissioneSoccorso.per(null, 0, 0, null, 0, 0);
+	private Trasferta trasferta;
+	private static final int VERSO_LA_PISTA = 150;
+
 	/** How long whoever has come along with one of the town rides before the eyes shut on the rest of the road. */
 	private static final int ACCOMPAGNA = 520;
 
@@ -580,7 +607,8 @@ final class Soccorso {
 
 	/** From the first pain to the door of the hospital, as the operations centre writes it down. */
 	int minuti() {
-		return ReteTempo.minuti(atteso, mezzo.minuti(), viaggio == null ? 12 : viaggio.minuti());
+		boolean flies = missione.mezzo() != MissioneSoccorso.Mezzo.NESSUNO;
+		return ReteTempo.minuti(atteso, mezzo.minuti(), flies ? 8 + missione.minuti() + missione.attesa() / 3 : viaggio == null ? 12 : viaggio.minuti());
 	}
 
 	/** Who lies in it, and who has come along. */
@@ -755,6 +783,10 @@ final class Soccorso {
 
 	/** Everything of it goes. */
 	void chiudi(ServerLevel city) {
+		if (trasferta != null) {
+			trasferta.togli();
+			trasferta = null;
+		}
 		Volontari.sparisce(key());
 		if (barella != null) {
 			barella.ejectPassengers();

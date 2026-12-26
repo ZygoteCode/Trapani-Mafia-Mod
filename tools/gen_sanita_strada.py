@@ -21,7 +21,8 @@ from gen_vendere import lettering
 
 M, W = "sanita_strada", "sanita_strada_scritte"
 K = 4
-draft.SIZES.update({M: 64, W: (64 * K, 32 * K)})
+W2, Q = "sanita_piazzola", 2
+draft.SIZES.update({M: 64, W: (64 * K, 32 * K), W2: (96 * Q, 80 * Q)})
 COLOURS = (("RED", "#B8322A"), ("DARK", "#24272C"), ("STEEL", "#AEB6BC"), ("RUBBER", "#17181B"), ("SEAT", "#33302E"), ("LAMP", "#F4EDC8"), ("AMBER", "#E79A2C"), ("HELMET", "#2C5FA0"), ("VISOR", "#8FB6C8"), ("WHITE", "#EFF2EE"),
            ("GREEN", "#2E8A56"), ("POLE", "#9AA2A6"), ("WOOD", "#A87E50"), ("ORANGE", "#E0662A"), ("LINING", "#5A5450"), ("PLATE", "#E8E6DC"))
 AT = {name: R(M, 16 * (k % 4), 16 * (k // 4), 16 * (k % 4) + 16, 16 * (k // 4) + 16) for k, (name, _) in enumerate(COLOURS)}
@@ -58,6 +59,16 @@ def textures():
         middle(d, (0, 0, w, h * 0.5), "PRIMO", BOLD, 88, "#2E8A56"), middle(d, (0, h * 0.46, w, h), "SOCCORSO", BOLD, 72, "#2E8A56")
     lettering(s, 40 * K, 0, 16 * K, 8 * K, words)
     s.save(W)
+    s = Sheet(96 * Q, 80 * Q, 9502)
+    grey = random.Random(2732)
+    for y in range(80 * Q):
+        for x in range(96 * Q):
+            dx, dy = x / Q - 40, y / Q - 40
+            d = (dx * dx + dy * dy) ** 0.5
+            letter = abs(dy) < 15 and (8.6 < abs(dx) < 13.4 or abs(dy) < 2.6 and abs(dx) < 10)
+            white = 32.6 < d < 36.4 or letter
+            s.px(x, y, shade(hexc("#EDEEEA" if white else "#5A5F64"), 1 + grey.uniform(-0.05, 0.05) - (0.12 if (x // Q) % 16 == 0 or (y // Q) % 16 == 0 else 0)))
+    s.save(W2)
 
 
 def wheel(p, name, cx, y, cz, r, high):
@@ -95,10 +106,33 @@ def pieces():
     p.write()
 
 
+def piazzola():
+    """The pad of the helicopter: five by five blocks of a thin plate with the circle and the letter, in tiles of a block; the lamps of its edge; the sleeve that says where the wind comes from."""
+    p = Piece("piazzola_h", W2, ao=False)
+    for i in range(5):
+        for j in range(5):
+            u, v = i * 16 * Q, (4 - j) * 16 * Q  # the rows go away from who puts it down
+            p.box("lastra_%d%d" % (i, j), (16 * i, 0, -16 * j), (16 * i + 16, 0.7, 16 - 16 * j), R(W2, 80 * Q, 0, 84 * Q, 4 * Q), "up north south east west", {"up": R(W2, u, v, u + 16 * Q, v + 16 * Q)})
+    p.write()
+    p = Piece("luce_piazzola", M, ao=False)
+    p.box("base", (5.4, 0, 5.4), (10.6, 1.2, 10.6), AT["DARK"], ALL), p.box("corpo", (6.2, 1.2, 6.2), (9.8, 2.4, 9.8), AT["STEEL"], ALL), p.box("vetro", (6.6, 2.4, 6.6), (9.4, 4.6, 9.4), AT["LAMP"], ALL)
+    p.write()
+    p = Piece("manica_vento", M, W2, ao=False)
+    p.box("piede", (5, 0, 10), (11, 1, 16), AT["DARK"], ALL), p.box("palo", (7.4, 1, 12.4), (8.6, 46, 13.6), AT["POLE"], ALL), p.box("luce", (7, 46, 12), (9, 48, 14), AT["AMBER"], ALL), p.box("anello", (5.6, 38.6, 11.8), (10.4, 43.4, 12.4), AT["STEEL"], ALL)
+    # the cone streams towards the front, thinner and lower: five rings, orange and white
+    y, z, r = 41.0, 11.8, 2.4
+    for k in range(5):
+        a = 5.4
+        p.box("tela_%d" % k, (8 - r, y - r, z - a), (8 + r, y + r, z), AT["ORANGE"] if k % 2 == 0 else AT["WHITE"], ALL, turn=("x", (-22.5, -22.5, 0, 0, 22.5)[k] * 0.34, (8, y, z)))
+        y, z, r = y - (0.9 if k < 3 else 1.3), z - a, r * 0.88
+    p.write()
+
+
 if __name__ == "__main__":
     draft.OUT = os.path.join(PACK, "models", "block", "sanita_strada")
     shutil.rmtree(draft.OUT, ignore_errors=True)
     os.makedirs(draft.OUT, exist_ok=True)
     textures()
     pieces()
+    piazzola()
     print("drafts in", draft.OUT, len(os.listdir(draft.OUT)))

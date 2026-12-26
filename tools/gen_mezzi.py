@@ -14,6 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mezzi_118 as soccorso  # noqa: E402
 import mezzi_acqua as acqua  # noqa: E402
 import mezzi_aria as aria  # noqa: E402
+import mezzi_volo as volo  # noqa: E402
 import mezzi_cava as cava  # noqa: E402
 import mezzi_furgoni as furgoni  # noqa: E402
 import mezzi_lavoro as lavoro  # noqa: E402
@@ -44,7 +45,8 @@ ALTRI = {"autobotte": ("vehicles", pesanti.autobotte, [None]), "carro_attrezzi":
          "peschereccio": ("world", acqua.peschereccio, [None] * 4), "gozzo_regata": ("events", acqua.gozzo_regata, [None] * 4), "gozzo": ("arredi", acqua.gozzo, [None] * 4),
          "elicottero": ("provincia", aria.elicottero, [None]), "anfibio": ("provincia", aria.anfibio, [None]), "aereo": ("world", aria.aereo, [None]), "caccia": ("world", aria.caccia, [None]),
          "carrozza": ("world", aria.carrozza, [None]), "binario": ("world", aria.binario, [None]), "sbarra_ferrovia": ("world", aria.sbarra_ferrovia, [None]), "gommone": ("provincia", vvf.gommone, ["#C2201C"]),
-         "pala_gommata": ("provincia", cava.pala_gommata, [None]), "tagliatrice_filo": ("provincia", cava.tagliatrice_filo, [None]), "barella": ("sanita", soccorso.barella, [None])}
+         "pala_gommata": ("provincia", cava.pala_gommata, [None]), "tagliatrice_filo": ("provincia", cava.tagliatrice_filo, [None]), "barella": ("sanita", soccorso.barella, [None]),
+         "elisoccorso": ("sanita", volo.elisoccorso, ["#E9661F"]), "idroambulanza": ("sanita", volo.idroambulanza, ["#E9661F"])}
 # those whose lit windows are glass like the others by day, and whose lamps are dark: what makes the picture of the lamps, and that of the day
 GIORNO = {**{n: navi for n in ("traghetto", "crociera", "aliscafo", "peschereccio", "aereo", "caccia")}, "carrozza": treno}
 

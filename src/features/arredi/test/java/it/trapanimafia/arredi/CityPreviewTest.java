@@ -377,6 +377,12 @@ class CityPreviewTest {
 						System.out.println("  sanita " + s.id() + ": " + (town.raise(s) ? "su" : "NON CI STA"));
 					}
 				}
+			} else if (v[0].equals("sanita") && v[1].equals("piazzola")) { // the pad of the helicopter: sanita/piazzola/<id>/<day>
+				for (var s : it.trapanimafia.sanita.Piste.tutte(v.length > 3 ? Long.parseLong(v[3]) : 3)) {
+					if (s.id().endsWith("/" + v[2])) {
+						System.out.println("  sanita " + s.id() + ": " + (town.raise(s) ? "su" : "NON CI STA"));
+					}
+				}
 			} else if (v[0].equals("sanita") && v[1].equals("cabina")) { // the cabin of a post of the 118: sanita/cabina/<id>
 				var post = it.trapanimafia.sanita.Postazione.di(v[2]);
 				boolean raised = town.raise(new it.trapanimafia.world.live.SetUps.SetUp("sanita/" + up, post.x(), post.z(), 0, 24, () -> it.trapanimafia.sanita.Cabina118.blocchi(post.x(), post.z(), post.way())));

@@ -1,0 +1,22 @@
+{
+	"nota": "Dove scende l'elicottero del soccorso. Quella del Sant'Antonio Abate e' dietro l'ospedale, in contrada Raganzili, dove la Regione ne ha autorizzata una vera (Quotidiano Sanita', 2018) e dove nel 2023 e' atterrato un soccorso (tp24): la posizione esatta e la forma sono del gioco. Le altre sono scelte su terreno piano, cercato con una sonda: verificato=false finche' non c'e' una fonte. 'mare' e' dove si ferma l'ambulanza marina.",
+	"piazzole": [
+		{"id": "abate", "nome": "Sant'Antonio Abate", "x": 3291, "z": -1145, "way": 3, "presidio": "sant_antonio_abate", "isola": "", "notte": true, "verificato": false},
+		{"id": "marsala", "nome": "Marsala", "x": -1828, "z": 24715, "way": 0, "presidio": "paolo_borsellino", "isola": "", "notte": true, "verificato": false},
+		{"id": "mazara", "nome": "Mazara del Vallo", "x": 6792, "z": 40185, "way": 3, "presidio": "abele_ajello", "isola": "", "notte": false, "verificato": false},
+		{"id": "castelvetrano", "nome": "Castelvetrano", "x": 24053, "z": 38780, "way": 3, "presidio": "vittorio_emanuele", "isola": "", "notte": true, "verificato": false},
+		{"id": "alcamo", "nome": "Alcamo", "x": 39262, "z": 5026, "way": 0, "presidio": "santo_spirito", "isola": "", "notte": false, "verificato": false},
+		{"id": "salemi", "nome": "Salemi", "x": 24891, "z": 21559, "way": 2, "presidio": "vittorio_emanuele_iii", "isola": "", "notte": false, "verificato": false},
+		{"id": "san_vito", "nome": "San Vito Lo Capo", "x": 19851, "z": -16558, "way": 2, "presidio": "", "isola": "", "notte": false, "verificato": false},
+		{"id": "pantelleria", "nome": "Pantelleria", "x": -54092, "z": 129786, "way": 3, "presidio": "bernardo_nagar", "isola": "pantelleria", "notte": true, "verificato": false},
+		{"id": "favignana", "nome": "Favignana", "x": -16250, "z": 9615, "way": 1, "presidio": "", "isola": "favignana", "notte": true, "verificato": false},
+		{"id": "levanzo", "nome": "Levanzo", "x": -15376, "z": 3214, "way": 1, "presidio": "", "isola": "levanzo", "notte": false, "verificato": false},
+		{"id": "marettimo", "nome": "Marettimo", "x": -38498, "z": 4586, "way": 1, "presidio": "", "isola": "marettimo", "notte": true, "verificato": false}
+	],
+	"moli": [
+		{"id": "trapani", "nome": "Molo di Trapani", "isola": "", "molo": [-470, 418], "mare": [-470, 452], "largo": [-760, 690]},
+		{"id": "favignana", "nome": "Porto di Favignana", "isola": "favignana", "molo": [-16780, 9028], "mare": [-16792, 9044], "largo": [-17010, 8750]},
+		{"id": "levanzo", "nome": "Cala Dogana, Levanzo", "isola": "levanzo", "molo": [-15133, 3044], "mare": [-15120, 3070], "largo": [-15000, 3420]},
+		{"id": "marettimo", "nome": "Scalo di Marettimo", "isola": "marettimo", "molo": [-38554, 4586], "mare": [-38540, 4612], "largo": [-38390, 4920]}
+	]
+}

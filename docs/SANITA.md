@@ -97,11 +97,22 @@ Tutto in `sanita/pronto.json` è regola di gioco (`verificato: false`); i cinque
 - **Nascere**: le nascite del censimento (due per ciclo, già dalla fase 16) mandano la madre due giorni in ostetricia; all'ora delle visite il padre ha i fiori e una nonna i dolci. Se un giocatore aiuta una madre per strada il bambino nasce davvero e prende un nome. Una volta su quattro nasce in ambulanza.
 - **Chi accompagna** un residente sale davanti e scende al pronto soccorso.
 
+## Per aria e per mare
+- **Undici piazzole** (`Piazzola`, `sanita/piazzole.json`): una per ospedale, una a San Vito, una su ogni isola. Sono su terreno piano trovato sulla mappa, venticinque blocchi per lato liberi (a San Vito, Mazara e Marettimo qualcosa di meno). Che dietro il Sant'Antonio Abate ce ne sia una è scritto sui giornali; il punto esatto no (`verificato: false`).
+- **Che cosa ci sta sopra** (`Piste`): la lastra con la H, le luci dove si vola di notte, la manica a vento che gira con il vento del giorno.
+- **Quando si vola** (`FinestraDiVolo`): con il vento forte no; di notte arriva un elicottero da più lontano, e ci mette di più; a Marettimo, sotto il monte, si prova. Lo si dice subito, senza promesse.
+- **Come si lascia un'isola** (`MissioneSoccorso`): elicottero per le cose gravi; per le altre l'ambulanza marina dell'ASP; quando non si vola, da Pantelleria l'aereo dell'Aeronautica su richiesta della Prefettura, dalle Egadi la nave. A Pantelleria c'è un ospedale: si parte solo se lì non basta.
+- **Il viaggio** (`Trasferta`, `VoloEntity`, `Rotta`): dalla barella, con il portellone accanto. Si decolla, si chiudono gli occhi sul tratto lungo, si riaprono sopra le saline con la città davanti, si scende sulla H. Chi accompagna siede vicino al portellone. L'elicottero è dove dice la sua rotta, sul server e su ogni schermo, così chi ci è seduto non sobbalza.
+- **Quello che arriva per qualcun altro** (`Atterraggi`): chi è vicino alla piazzola lo sente e lo vede scendere, due soccorritori tengono indietro la gente, dopo mezzo minuto riparte.
+- **La «Santa Lucia»** è al suo molo di Favignana quando non è in mare. Il nome della barca è quello vero; nessuna marca e nessun donatore.
+- **La base a Trapani non c'è**: per la Regione gli elicotteri partono da Palermo, Lampedusa e Pantelleria.
+
 ## Prove e anteprime
+- `VoloTest`: le rotte senza salti e sopra i tetti, le piazzole piane e libere, le barche sempre in acqua, tutti i modi di lasciare un'isola in seicento giorni. `TRAPANI_PAESE="sanita/piazzola/<id>/<giorno>"` mette una piazzola in un'anteprima.
 - `RetiTest`: i minuti, la via per Palermo, le sale con qualcuno dentro, i letti accanto ai monitor.
 - `PercorsoTest`: le attese di una settimana intera restano credibili (a Trapani 94 persone al giorno, 47 minuti in media), il codice 2 non aspetta più di un quarto d'ora, ogni condizione ha il suo percorso. `CasiTest`: quanti casi al giorno, nella stagione giusta, a Capodanno solo lievi, le frasi per tutti. `VitaOspedaleTest`: il parcheggio si riempie quando deve e mai con due auto nello stesso posto, il cantiere non sta su nessuna strada. `AccoglienzaTest`: c'è una frase per ogni cosa che può succedere, c'è qualcuno a ogni ora in ogni ospedale, ogni passo ha la sua stanza a Trapani e a Marsala; scrive le pagine da guardare con `tools/preview_casa.py`.
 - `RepartiTest`: ogni ospedale ha le stanze che servono con quello che ci deve stare, i corridoi arrivano ovunque, i reparti sono ai piani che le tabelle dicono; a Trapani i letti di osservazione sono otto.
 - `TRAPANI_PAESE="sanita/ingressi/<presidio>"` mette pensiline e insegne in un'anteprima; `TRAPANI_OSPEDALE=<presidio>` con `GenteAnteprimaTest` ci mette chi lavora e chi aspetta a quell'ora.
 - `SanitaTest`, `AccessoTest`, `PostazioniTest`, `Pagina118Test`, `SintomiSchermoTest`; `AvvioTest` controlla che la mod parta.
 - `TRAPANI_118=tutte` rifà la ricerca delle postazioni; `TRAPANI_PAESE="sanita/cabina/<id>"` mette una cabina in un'anteprima.
-- Comando per gli amministratori: `/trapani salute <condizione>` (o `niente`).
+- Comandi per gli amministratori: `/trapani salute <condizione>` (o `niente`); `/trapani elisoccorso` fa arrivare l'elicottero alla piazzola più vicina.

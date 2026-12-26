@@ -724,7 +724,7 @@ La sanità trapanese come la vive chi ci abita: il 118, il pronto soccorso del S
 ✅ La chirurgia come momento rispettoso, dal punto di vista del paziente, con l'avviso e «salto» [OS-20]; nascere a Trapani, anche in ambulanza [OS-21]; la rete dell'infarto con l'elettrocardiogramma a bordo, i minuti e la UTIC [OS-22]; l'ictus, la stroke unit e la riabilitazione [OS-23]; il trauma grave e il trasferimento a Palermo [OS-24] (26 dicembre 2026). Il minigioco del chirurgo arriva con le carriere [OS-40].
 
 **Elisoccorso, isole e mare** [OS-25…OS-27]
-⏳ L'elisoccorso con base, decollo, volo e atterraggio all'elisuperficie, come passeggero [OS-25]; le isole: Egadi, Pantelleria e l'ambulanza marina dell'ASP [OS-26]; il volo di notte, il vento e il ripiego con l'aereo militare [OS-27].
+✅ L'elisoccorso con decollo, volo e atterraggio all'elisuperficie, come passeggero, e quello che arriva per gli altri [OS-25]; le isole: Egadi, Pantelleria e l'ambulanza marina dell'ASP [OS-26]; il volo di notte, il vento e il ripiego con l'aereo militare o la nave [OS-27] (26 dicembre 2026). La base si vede con la carriera dell'equipaggio [OS-42]: a Trapani non c'è, gli elicotteri partono da Palermo, Lampedusa e Pantelleria.
 
 **Il giocatore paziente** [OS-28]
 ✅ Dal malore al risveglio: chi lo vede chiama il 118, dopo un minuto la chiamata parte da sola, il soccorso arriva sempre, niente si perde; si può sempre scegliere di risvegliarsi in ospedale [OS-28].
@@ -745,7 +745,7 @@ La sanità trapanese come la vive chi ci abita: il 118, il pronto soccorso del S
 
 ✅ Ambulanza con il vano sanitario e quattro livree, automedica, barella, cabina del 118 [NC3-231].
 ✅ Arredi dell'ospedale nelle stanze dei sette presìdi, con targhe, tabelle dei reparti e insegne [NC3-232] (26 dicembre 2026).
-⏳ Elisoccorso ed elisuperficie [NC3-233].
+✅ Elisoccorso, ambulanza marina ed elisuperfici con luci e manica a vento [NC3-233] (26 dicembre 2026).
 
 ## Fase 28 — Forze armate, servizio militare e servizio civile ⏳ (richiesta del 20 dicembre 2026; da [studi/FORZE_ARMATE_SERVIZIO.md](studi/FORZE_ARMATE_SERVIZIO.md) [FA])
 
