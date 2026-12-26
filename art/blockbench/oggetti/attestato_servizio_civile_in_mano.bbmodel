@@ -1,0 +1,394 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "attestato_servizio_civile_in_mano",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "d93ec5d2-b78c-4b54-9dff-a34188c6f9bc",
+			"name": "foglio",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				2.4,
+				0,
+				3.6
+			],
+			"to": [
+				13.6,
+				0.25,
+				12
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						11.2,
+						0.25
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						24,
+						0,
+						32.4,
+						0.25
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						12,
+						0,
+						23.2,
+						0.25
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						33,
+						0,
+						41.4,
+						0.25
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						1,
+						11.2,
+						9.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						12,
+						1,
+						23.2,
+						9.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "368760fc-da30-4696-80aa-67a984c05bf6",
+			"name": "coccarda",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				10,
+				0.2,
+				9
+			],
+			"to": [
+				12,
+				0.55,
+				11
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						42,
+						0,
+						44,
+						0.35
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						46,
+						0,
+						48,
+						0.35
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						44,
+						0,
+						46,
+						0.35
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						48,
+						0,
+						50,
+						0.35
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						10,
+						2,
+						12
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						2,
+						10,
+						4,
+						12
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "a1f707ae-95bb-40bc-8b98-6eb7fd8073e4",
+			"name": "nastro_a",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				10,
+				0.15,
+				10.8
+			],
+			"to": [
+				10.8,
+				0.35,
+				12.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						50,
+						0,
+						50.8,
+						0.2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						52,
+						0,
+						53.8,
+						0.2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						51,
+						0,
+						51.8,
+						0.2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						54,
+						0,
+						55.8,
+						0.2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						4,
+						10,
+						4.8,
+						11.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						5,
+						10,
+						5.8,
+						11.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "315a3813-248c-427c-8e3f-201f304c176d",
+			"name": "nastro_b",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				11.2,
+				0.15,
+				10.8
+			],
+			"to": [
+				12,
+				0.35,
+				12.3
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						56,
+						0,
+						56.8,
+						0.2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						58,
+						0,
+						59.5,
+						0.2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						57,
+						0,
+						57.8,
+						0.2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						60,
+						0,
+						61.5,
+						0.2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						6,
+						10,
+						6.8,
+						11.5
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						7,
+						10,
+						7.8,
+						11.5
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"d93ec5d2-b78c-4b54-9dff-a34188c6f9bc",
+		"368760fc-da30-4696-80aa-67a984c05bf6",
+		"a1f707ae-95bb-40bc-8b98-6eb7fd8073e4",
+		"315a3813-248c-427c-8e3f-201f304c176d"
+	],
+	"textures": [
+		{
+			"uuid": "f22d1f2d-3e5b-46b2-90b0-1219784d87e8",
+			"name": "attestato_servizio_civile_in_mano.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADK0lEQVR4nO2WvasWRxTGn5md3X13730tRIvk2gmKRTCKVUhjoyg2EdRGiIVfXf6FVCFdGgMigiIxISGK/gP2EhLFW9iKEELgQsK978e+s/MRnrNeSZ9mA+cHw+7OzuzOOec5Z8b88eaXPF1fw85sDucKVFUF73sYA+Sc4ZxDCBFAhrVW+ob3Rsbwfd8HTCY1vPfyvq5r9H2Ppmlk3my+QF1V6LoVmmYiYzif/1utPMqyxGKxRFk66ef31tZazOcLtG2DEAJOfv2aCwJsId/MwcMUlYyXhRiDnNLQ70rk2MPYAsa+uy8cUljBWIccA17dumwAwMz+fptfPr6OTy5/Jz9i40eLopCF0hAa9OtPV3Di0n0sdraQYuQSULoSvu/FiLquZA7Hk8FxAfs2jsmPxop5/uBsjpGRNkgJKJ2FDxEGBlVpEWKCNQYxZfQh4fCpr2QiI7m9MwPVM18sMalrLLsOdVVKBAkdMnoHLLZ/zy8eXcXH5++IZLuuEwOm03WJICNJaW8+uYZDZ75F3/0l74vCinQHyfbv70WemcZbkfz+A8dH7QAbI/Mbkvuy/nfRpfxpBK/Mfd8nuQ4MRtJBdFhV0XggpYSu8+KI5bKTtBg7joWndEYMTSlLJ3OaTpjP5zDGYn29lXRg0Zr1QZRCI+m8qixlDlXBZi1TKUlB835IhTHjWOEZ6R8f3kVdlkgSeVbnlUR8iK7BhzEhxiTPjC4jvlso6Qg6jIpomwYhRhS2QAgeY8eJTHPG+Yufv6/izGey8h57plPpe/HzMzGUcMsbdodhy5xMJiwnaNsWi+VSnmP6d8qMF/Pb9+cyK71j0VpF2oG6KiTarPzs5xUZkgYbn34psqeTdmYzSZFdpdApQ73oYQ2LpMPeD46Ougi6g6dvYfPpTRw5d1uKG6s+YWq0zUQOMczrV09u4KPP7mHrz7eiDDqATdLFD1LfVQi3zaGQJowdc/SLHzLDzpNSTlEaDwR85knq5TcXRh3B/4pl/tNQOoFHROsqgEfeGOToqCiKoiiKoiiKoiiKoiiKoiiKoiiKoiiKoiiKoiiKoiiKoiiKoiiKgv8R/wDz0JOyui19ygAAAABJRU5ErkJggg==",
+			"path": "",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

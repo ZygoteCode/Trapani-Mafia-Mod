@@ -321,6 +321,57 @@ def cartolina_giuramento():
     return cartolina("cartolina_giuramento", 3165, lambda x, y: "#E6E6E2" if 0.86 < x < 0.93 and y > 0.1 else ("#2C8A4B" if x > 0.76 else "#F2F0E8" if x > 0.68 else "#C4342D") if 0.6 < x <= 0.86 and 0.1 < y < 0.34 else ("#CEA07C" if y < 0.56 else "#5C6842" if y < 0.76 else "#343A2C") if int(x * 11) % 2 == 1 and 0.44 < y < 0.88 and x < 0.86 else "#C4B89C" if y > 0.7 else "#B0CEE2")
 
 
+@thing("piatto")
+def tessera_operatore():
+    """The card of who serves in the civil service (phase 28 [FA-27]), in its clear pocket with the ribbon it hangs from."""
+    t = Thing("tessera_operatore", 3166, 64)
+
+    def face(side, i, j, w, h):
+        if side != "up":
+            return hexc("#D8DCDC")
+        x, y = i / (w - 1), j / (h - 1)
+        if y < 0.2:
+            return hexc("#2F6FA8")
+        if y > 0.88:
+            return hexc("#2C8A4B" if x < 0.34 else "#F2F0E8" if x < 0.67 else "#C4342D")
+        if 0.06 < x < 0.34 and 0.3 < y < 0.8:
+            return hexc("#2F6FA8") if y > 0.66 else hexc("#CEA07C") if 0.13 < x < 0.27 and y > 0.42 else hexc("#4A3426") if 0.12 < x < 0.28 and y > 0.33 else hexc("#BED2DE")
+        return hexc("#828A92") if 0.42 < x < (0.92 if y < 0.5 else 0.74) and int(y * 12) % 2 == 0 and y > 0.3 else hexc("#F0F2F0")
+    t.box("tessera", (3, 0, 5), (10, 0.3, 6.4), face)
+    t.box("fermaglio", (7.2, 0.1, 11.2), (1.6, 0.4, 1.2), lambda *_: hexc("#9AA1A4"))
+    t.box("laccio_a", (7.4, 0.1, 12.2), (0.6, 0.2, 3.4), lambda side, i, j, w, h: hexc("#2F6FA8")), t.box("laccio_b", (8.2, 0.1, 12.2), (0.6, 0.2, 3), lambda side, i, j, w, h: hexc("#285E90"))
+    return t
+
+
+def attestato(name, seed, ribbon):
+    """A sheet with its golden frame, some lines, the rosette with its two tails (phase 28 [FA-29, FA-30])."""
+    t = Thing(name, seed, 64)
+
+    def face(side, i, j, w, h):
+        if side != "up":
+            return hexc("#EDE6D0")
+        x, y = i / (w - 1), j / (h - 1)
+        if i in (1, w - 2) or j in (1, h - 2):
+            return hexc("#C9A24A")
+        if 0.24 < x < 0.76 and 0.14 < y < 0.24:
+            return hexc("#5C5442")
+        return hexc("#A89F88") if 0.14 < x < 0.86 and 0.32 < y < 0.62 and int(y * 22) % 2 == 0 else hexc("#F8F4E6")
+    t.box("foglio", (2.4, 0, 3.6), (11.2, 0.25, 8.4), face)
+    t.box("coccarda", (10, 0.2, 9), (2, 0.35, 2), lambda side, i, j, w, h: hexc("#F0D678") if side == "up" and 0 < i < w - 1 and 0 < j < h - 1 else hexc(ribbon))
+    t.box("nastro_a", (10, 0.15, 10.8), (0.8, 0.2, 1.8), lambda *_: hexc(ribbon)), t.box("nastro_b", (11.2, 0.15, 10.8), (0.8, 0.2, 1.5), lambda *_: hexc(ribbon))
+    return t
+
+
+@thing("piatto")
+def attestato_servizio_civile():
+    return attestato("attestato_servizio_civile", 3167, "#2F6FA8")
+
+
+@thing("piatto")
+def attestato_protezione_civile():
+    return attestato("attestato_protezione_civile", 3168, "#E07B2C")
+
+
 @thing("appeso")
 def secchio_bitume():
     """The bucket of hot asphalt of the road crew (phase 19 [UL-43]), carried by its handle: battered steel, the black mass over the rim."""

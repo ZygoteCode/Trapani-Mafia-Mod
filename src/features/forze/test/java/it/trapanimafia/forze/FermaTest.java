@@ -217,10 +217,10 @@ class FermaTest {
 					Quesiti.Domanda q = Quesiti.di(s, seed, n);
 					assertEquals(q.risposte().size(), q.vale().length);
 					assertTrue(java.util.Arrays.stream(q.vale()).max().orElse(0) == 2, "one can always do well");
-					if (s != Quesiti.Serie.COLLOQUIO) {
+					if (s != Quesiti.Serie.COLLOQUIO && s != Quesiti.Serie.MOTIVI) {
 						assertEquals(1, java.util.Arrays.stream(q.vale()).filter(v -> v == 2).count(), s + " has one right answer");
 					}
-					if (s != Quesiti.Serie.ACCOGLIENZA && s != Quesiti.Serie.MAGAZZINO) {
+					if (!EnumSet.of(Quesiti.Serie.ACCOGLIENZA, Quesiti.Serie.MAGAZZINO, Quesiti.Serie.SCADENZE, Quesiti.Serie.SCHEDE, Quesiti.Serie.APPELLO, Quesiti.Serie.VEDETTA).contains(s)) { // what these ask is in the drawing
 						assertTrue(asked.add(q.testo().getFirst().toString()), "never the same twice");
 					}
 					assertEquals(new HashSet<>(q.risposte().stream().map(Object::toString).toList()).size(), q.risposte().size(), "the answers differ");

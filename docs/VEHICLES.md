@@ -142,6 +142,8 @@ Dove una strada della provincia è chiusa le auto fanno inversione prima delle t
 
 **La cisterna** (`VehicleType.CISTERNA`, `tools/gen_veicoli.py`, fase 20 [PV-14]): autocarro con serbatoio tondo, passerella, scaletta e valvola, in quattro livree (Protezione civile, vino e mosto, olio di oliva, acqua potabile). La prima sta nelle piazze dei paesi senz'acqua (`Soste.register`, per chi ha mezzi che sostano a ore) o la guida il giocatore (`provincia/GiroAutobotte`); non si compra.
 
+**Camion e fuoristrada telonati** (`CAMION_TELONATO`, `FUORISTRADA_TELONATO`, fase 28 [FA-31, FA-41, NC3-234], `tools/mezzi_militari.py`): solo a facce libere, quattro livree ciascuno (due verde oliva, protezione civile, volontari). Il camion porta otto persone, sei sulle panche sotto il telo. Sono mezzi di servizio (`VehicleType.servizio()`): non si comprano, li guida chi li ha ricevuti.
+
 **Il fuoristrada** (`VehicleType.FUORISTRADA`, fase 20 [PV-15]): pick-up con cassone aperto; livree dei volontari antincendio e dei forestali, con serbatoio, naspo e lampeggiante, e due di contadini, che si incontrano nel traffico di campagna.
 
 ## Il casco (v0.11.0, fase 16)
@@ -249,7 +251,7 @@ Chi guida sta in piedi: `VehicleEntity.standing` lo dice e due mixin del client 
 Prova: `MonopattinoNoleggioTest`. Anteprima: `tools/preview_monopattini.py`. Limiti: la posa nel gioco non è stata ancora vista; targa e assicurazione non si simulano; cifre del gioco.
 
 ## I mezzi a facce libere (v0.11.0, fase 15)
-Trentadue mezzi, con il `pianale` del marmo (25 dicembre 2026: carico di un blocco o vuoto, due colori): `utilitaria`, `motorino`, `bici`, `monopattino`, `motocarro`, `fuoristrada`, `trattore`, `autopompa`, `autoscala`, `autobottepompa`, `autogru`, `carro_soccorso`, `mezzo_aeroportuale`, `furgone_vvf`, `fuoristrada_vvf`, `autocarro`, `cisterna`, `autobus`, `minibus`, `corriera` (tipi di `VehicleType`); `autobotte`, `carro_attrezzi`, `cestello`, `compattatore`, `spazzatrice` (`vehicles`); `camion_porto`, `furgone_traslochi`, `furgone_corriere` (`events`); `escavatore`, `rullo` (`civic`).
+Trentaquattro mezzi, con i due telonati della fase 28 e il `pianale` del marmo (25 dicembre 2026: carico di un blocco o vuoto, due colori): `utilitaria`, `motorino`, `bici`, `monopattino`, `motocarro`, `fuoristrada`, `trattore`, `autopompa`, `autoscala`, `autobottepompa`, `autogru`, `carro_soccorso`, `mezzo_aeroportuale`, `furgone_vvf`, `fuoristrada_vvf`, `autocarro`, `cisterna`, `autobus`, `minibus`, `corriera` (tipi di `VehicleType`); `autobotte`, `carro_attrezzi`, `cestello`, `compattatore`, `spazzatrice` (`vehicles`); `camion_porto`, `furgone_traslochi`, `furgone_corriere` (`events`); `escavatore`, `rullo` (`civic`).
 
 Più dodici tra barche, treno e aerei: `crociera`, `traghetto`, `aliscafo`, `peschereccio`, `carrozza`, `aereo`, `caccia` (`world`); `gozzo_regata` (`events`); `gozzo` (`arredi`); `elicottero`, `anfibio`, `gommone` (`provincia`).
 

@@ -17,6 +17,14 @@
 - **La fanfara corre**: dodici cappelli piumati lungo il Corso, trombe e tromboni senza fiatone. Tu a piedi le stai dietro, loro intanto suonano.
 - **Il piazzale aperto**: il 4 novembre la caserma apre il cortile. Due banchi uguali, uno per i volontari e uno per il servizio civile; il caffè della moka del Circolo dei Congedati «La Branda».
 - **Il cubo**: un signore in pensione ti insegna a rifare la branda. Quattro mosse. «Questo non è un cubo, è un cuscino con delle opinioni.»
+- **Il servizio civile**: otto banchi in otto piazze, da «Passo Lento» a «La Terza Cassetta». In primavera si sceglie un progetto, uno solo; chi arriva quinto su quattro posti aspetti: qualcuno rinuncia sempre.
+- **Dodici cose da fare**: portare i libri a casa, rialzare i paletti di un sentiero, capire se uno yogurt si può ancora dare, aiutare con i compiti senza dire la risposta.
+- **La spesa con chi va piano**: se corri avanti, si ferma e ti richiama. Quando torni al banco sai dov'era il barbiere.
+- **Una storia sulla sedia a dondolo**: quattro frasi, poi ti chiedono che cosa ricordi. Il mulo si chiamava Garibaldi.
+- **I volontari in giacca gialla**: quattro associazioni in città, tre corsi, un pick-up. D'estate si guarda dall'alto: fumo, nebbia o un trattore?
+- **L'esercitazione di Valderice**: un prato pieno di tende, la cucina con la tenda a righe, la catena dei sacchi, l'appello che non torna mai.
+- **Il campo di Calatafimi-Segesta**: d'estate arrivano da Bergamo e dal Friuli. Dopo un'allerta rossa ci dorme chi ha l'acqua in casa.
+- **Divise**: felpa del servizio civile, giacca e pantaloni di protezione civile, mimetica e anfibi per chi fa il corso.
 - **L'app Concorsi**: tre blocchi di domande l'anno. Corsa sul lungomare, piegamenti, colloquio; poi la graduatoria, con trenta nomi e una riga sotto l'ultimo posto buono.
 - **Cinque giorni di corso**: la branda, la lezione, la marcia nel posto vuoto in fondo alla fila, le foglie del piazzale, la lettera a casa. Il sabato tua madre risponde.
 - **Il giuramento**: venti sedie con le famiglie, la formula vera, un grido solo. Poi arriva tua madre e ti trova dimagrito.

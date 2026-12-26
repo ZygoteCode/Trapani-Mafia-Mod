@@ -43,12 +43,27 @@ abstract class Lavoro {
 	private static final double LONTANO = 64;
 
 	final ServerPlayer chi;
+	/** The yard it is done in, or null outside. */
 	final Zona zona;
 	final long da;
+	/** The middle of where it is done, and how far from it one may go. */
+	private final double mx, mz, raggio;
 
 	Lavoro(ServerPlayer who, Zona zone) {
+		this(who, zone, zone.x(0, 22), zone.z(0, 22), LONTANO);
+	}
+
+	/** Somewhere else than in a barracks: about a point, within so many blocks. */
+	Lavoro(ServerPlayer who, double x, double z, double reach) {
+		this(who, null, x, z, reach);
+	}
+
+	private Lavoro(ServerPlayer who, Zona zone, double x, double z, double reach) {
 		chi = who;
 		zona = zone;
+		mx = x;
+		mz = z;
+		raggio = reach;
 		da = who.level().getGameTime();
 	}
 
@@ -69,7 +84,12 @@ abstract class Lavoro {
 	}
 
 	boolean lontano() {
-		return Math.hypot(chi.getX() - zona.x(0, 22), chi.getZ() - zona.z(0, 22)) > LONTANO;
+		return Math.hypot(chi.getX() - mx, chi.getZ() - mz) > raggio;
+	}
+
+	/** The sheets with questions that are open now, or null. */
+	Fogli fogli() {
+		return null;
 	}
 
 	static void dice(ServerPlayer p, ChatFormatting colour, String key, Object... args) {
@@ -87,6 +107,14 @@ abstract class Lavoro {
 
 		Ritmo(ServerPlayer who, Zona zone, int[] turns, String how) {
 			super(who, zone);
+			giri = turns;
+			ultimo = da;
+			giu = who.isShiftKeyDown();
+			dice(who, ChatFormatting.GRAY, how);
+		}
+
+		Ritmo(ServerPlayer who, double x, double z, int[] turns, String how) {
+			super(who, x, z, 24);
 			giri = turns;
 			ultimo = da;
 			giu = who.isShiftKeyDown();
@@ -140,6 +168,22 @@ abstract class Lavoro {
 			seme = seed;
 		}
 
+		Fogli(ServerPlayer who, double x, double z, Serie series, long seed) {
+			super(who, x, z, 24);
+			serie = series;
+			seme = seed;
+		}
+
+		@Override
+		Fogli fogli() {
+			return this;
+		}
+
+		/** How many have been answered. */
+		int risposte() {
+			return n;
+		}
+
 		it.trapanimafia.realestate.compra.Pagina pagina() {
 			return n >= serie.quante ? it.trapanimafia.realestate.compra.Pagina.VUOTA : PaginaConcorsi.quesito(serie, Quesiti.di(serie, seme, n), n);
 		}
@@ -152,8 +196,9 @@ abstract class Lavoro {
 			}
 			int worth = q.vale()[which];
 			punti += worth;
-			if (serie == Serie.COLLOQUIO) {
-				chi.sendSystemMessage(Component.translatable("trapani_mafia.forze.quesito.colloquio." + Quesiti.colloquio(seme, n) + ".dice." + (which + 1)).withStyle(ChatFormatting.AQUA));
+			String said = Quesiti.risposta(serie, seme, n, which);
+			if (said != null) {
+				chi.sendSystemMessage(Component.translatable(said).withStyle(ChatFormatting.AQUA));
 			} else {
 				dice(chi, worth == 2 ? ChatFormatting.GREEN : ChatFormatting.YELLOW, worth == 2 ? "giusto" : "sbagliato");
 			}
@@ -167,7 +212,7 @@ abstract class Lavoro {
 
 		@Override
 		int tick(ServerLevel city, long now) {
-			return chiuso ? Quesiti.voto(serie, punti) : now - da > 2_400 ? -2 : -1;
+			return chiuso ? Quesiti.voto(serie, punti) : now - da > 2_400 || lontano() ? -2 : -1;
 		}
 
 		@Override

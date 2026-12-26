@@ -183,6 +183,9 @@ class MezziMeshTest {
 				for (String bone : new String[] {"vetri", "lampo_destro", "lampo_sinistro"}) {
 					assertNotNull(parts.apply(bone), name(file) + ": " + bone);
 				}
+			} else if (kind.servizio()) { // those of the regiment and of the Protezione civile never had one of boxes
+				assertNotNull(parts.apply("vetri"), name(file));
+				assertTrue(new Ruote(root).nomi().size() >= 4, name(file) + ": " + new Ruote(root).nomi());
 			} else {
 				ModelPart before = VehicleModels.create(kind).bakeRoot();
 				assertEquals(new Ruote(before).nomi(), new Ruote(root).nomi(), name(file));

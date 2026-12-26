@@ -32,6 +32,8 @@ public final class CerimoniaGente {
 	public static List<SetUps.SetUp> cose(long day) {
 		List<SetUps.SetUp> out = new ArrayList<>(InPiazza.cose(day));
 		out.addAll(CasermeAperte.cose(day));
+		out.addAll(Civili.cose(day));
+		out.addAll(ProtezioneCivile.cose(day));
 		if ("giuramento".equals(System.getenv("TRAPANI_CERIMONIA"))) {
 			Zona z = ZoneMilitari.di(CasermeAperte.ZONA);
 			out.addAll(Giuramento.cose(z, CityTerrain.standY(z.varco()[0], z.varco()[1])));
@@ -40,7 +42,45 @@ public final class CerimoniaGente {
 	}
 
 	public static List<Uno> di(String what, long day, double hour) {
-		return what.equals("piazza") ? piazza(day, hour) : what.equals("fanfara") ? fanfara(hour) : what.equals("giuramento") ? giuramento() : what.equals("partenza") ? partenza(day, hour) : aperta(hour);
+		return what.equals("piazza") ? piazza(day, hour) : what.equals("fanfara") ? fanfara(hour) : what.equals("giuramento") ? giuramento() : what.equals("partenza") ? partenza(day, hour) : what.equals("civile") ? civile(hour) : what.equals("campo") ? campo(day) : aperta(hour);
+	}
+
+	/** In the two camps of the volunteers. */
+	private static List<Uno> campo(long day) {
+		List<Uno> out = new ArrayList<>();
+		for (CampoMobile c : List.of(ProtezioneCivile.prova(), ProtezioneCivile.accoglienza())) {
+			List<CampoMobile.Ruolo> all = new ArrayList<>(CampoMobile.GENTE);
+			if (c == ProtezioneCivile.prova()) {
+				all.addAll(CampoMobile.STAZIONI);
+			}
+			for (CampoMobile.Ruolo r : all) {
+				int x = c.x(r.destra(), r.avanti()), z = c.z(r.destra(), r.avanti());
+				boolean tent = r.id().startsWith("tenda");
+				out.add(new Uno(x + 0.5, CityTerrain.standY(x, z), z + 0.5, yaw(c.way(r.verso())), Abito.PROTEZIONE_CIVILE, null, tent ? Accessorio.MARTELLETTO : r.id().equals("segreteria") ? Accessorio.TACCUINO : null, null, tent ? Gesto.BATTE_FILTRO : r.id().equals("capo") ? Gesto.MANI_DIETRO : null, 20, 62,
+						false));
+			}
+		}
+		return out;
+	}
+
+	/** At the eight desks of the civil service. */
+	private static List<Uno> civile(double hour) {
+		List<Uno> out = new ArrayList<>();
+		for (Enti.Ente e : Enti.tutti()) {
+			double y = e.y();
+			out.add(new Uno(e.x(0, -1) + 0.5, y, e.z(0, -1) + 0.5, yaw(e.way()), null, null, null, null, null, 38, 60, false));
+			for (int k = 0; k < Civili.GIOVANI; k++) {
+				int[] at = Civili.giovane(e, k);
+				out.add(new Uno(at[0] + 0.5, y, at[1] + 0.5, yaw(at[2]), Abito.SERVIZIO_CIVILE, null, null, null, null, 18, 27, false));
+			}
+			if (e.numero() == 1) {
+				out.add(new Uno(e.x(-3, 0) + 0.5, y, e.z(-3, 0) + 0.5, yaw(e.way()), null, null, null, null, null, 76, 88, false));
+			} else if (e.numero() == 5 && hour >= 15.5) {
+				out.add(new Uno(e.x(-3, 1) + 0.5, y, e.z(-3, 1) + 0.5, yaw(e.way(2)), null, null, null, null, null, 7, 11, false));
+				out.add(new Uno(e.x(-1, 2) + 0.5, y, e.z(-1, 2) + 0.5, yaw(e.way(2)), null, null, null, null, null, 7, 11, false));
+			}
+		}
+		return out;
 	}
 
 	private static double yaw(int way) {

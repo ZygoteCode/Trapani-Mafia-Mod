@@ -107,7 +107,7 @@ PORTE = {
     "fuoristrada": ((-22.6, -0.6), (9.8, 30.4), 11.3, 14.2, ("scocca_fianco", "maniglia", "pannello", "montanti", "montanti_dentro", "vetro_fianco", "specchio_destro", "specchio_sinistro", "specchio_destro_braccio", "specchio_sinistro_braccio"),
                     ("scocca_fianco", "montanti"), (20.4, -22.2, 0.64)),
 }
-PORTE["fuoristrada_vvf"] = PORTE["fuoristrada"]
+PORTE["fuoristrada_vvf"] = PORTE["fuoristrada_telonato"] = PORTE["fuoristrada"]
 PORTE["automedica"] = ((-19.6, -3.0), (8.6, 28.4)) + PORTE["fuoristrada"][2:6] + ((18.2, -19.2, 0.7),)
 # the cabs of the lorries and of the vans: the z from and to, the y from and to, half the width
 CABINE = {"autocarro": ((-56, -42), (12, 55), 19.4), "cisterna": ((-56, -42), (12, 52), 19.4), "pianale": ((-56, -42), (12, 55), 19.4), "furgone_vvf": ((-44, -28.4), (7.8, 35.2), 16.6),

@@ -18,7 +18,11 @@ final class Quesiti {
 	private static final String K = "trapani_mafia.forze.quesito.";
 
 	enum Serie {
-		LEZIONE(3), ESAME(4), COLLOQUIO(3), ACCOGLIENZA(4), MANUTENZIONE(4), MAGAZZINO(3);
+		LEZIONE(3), ESAME(4), COLLOQUIO(3), ACCOGLIENZA(4), MANUTENZIONE(4), MAGAZZINO(3),
+		/** Of the civil service: the talk with who runs the project, the four lessons, what the projects do ({@link QuesitiCivili}). */
+		MOTIVI(3), COSTITUZIONE(4), DOVERI(4), ALLERTE(4), PROGETTO(4), MODULI(3), SCHEDE(4), TURISTI(3), COMPITI(3), SCADENZE(4), RACCONTO(3),
+		/** Of the volunteers of the Protezione civile. */
+		RADIO(4), POMPA(4), APPELLO(3), VEDETTA(3);
 
 		final int quante;
 
@@ -43,12 +47,12 @@ final class Quesiti {
 	private Quesiti() {
 	}
 
-	private static Component t(String key, Object... args) {
+	static Component t(String key, Object... args) {
 		return Component.translatable(K + key, args);
 	}
 
 	/** The n-th of a series for a seed: never the same twice in it. */
-	private static int pesca(int many, long seed, int n) {
+	static int pesca(int many, long seed, int n) {
 		List<Integer> left = new ArrayList<>();
 		for (int k = 0; k < many; k++) {
 			left.add(k);
@@ -60,7 +64,7 @@ final class Quesiti {
 		return out;
 	}
 
-	private static Domanda scritta(String serie, int which, int[] worth) {
+	static Domanda scritta(String serie, int which, int[] worth) {
 		List<Component> answers = new ArrayList<>();
 		for (int k = 1; k <= 3; k++) {
 			answers.add(t(serie + "." + which + "." + k));
@@ -68,7 +72,7 @@ final class Quesiti {
 		return new Domanda(List.of(t(serie + "." + which)), null, answers, worth);
 	}
 
-	private static int[] una(int right) {
+	static int[] una(int right) {
 		int[] worth = new int[3];
 		worth[right] = 2;
 		return worth;
@@ -92,12 +96,13 @@ final class Quesiti {
 			case ACCOGLIENZA -> arrivo(rng);
 			case MANUTENZIONE -> controllo(n, rng);
 			case MAGAZZINO -> conta(rng);
+			default -> QuesitiCivili.di(s, seed, n, rng);
 		};
 	}
 
-	/** Which question of the talk it is, for what who commands says to an answer. */
-	static int colloquio(long seed, int n) {
-		return pesca(COLLOQUIO.length, seed, n);
+	/** What somebody says to an answer, where no answer is simply wrong: its key, or null. */
+	static String risposta(Serie s, long seed, int n, int which) {
+		return s == Serie.COLLOQUIO ? K + "colloquio." + pesca(COLLOQUIO.length, seed, n) + ".dice." + (which + 1) : s == Serie.MOTIVI ? K + "motivi." + pesca(QuesitiCivili.MOTIVI.length, seed, n) + ".dice." + (which + 1) : null;
 	}
 
 	/** Somebody at the gate: on the list at that hour, on the list for later, or not on it at all. */
@@ -147,7 +152,7 @@ final class Quesiti {
 	}
 
 	/** Shelves of crates, some of them empty: how many blankets. */
-	private static Domanda conta(SplittableRandom rng) {
+	static Domanda conta(SplittableRandom rng) {
 		int each = new int[] {6, 8, 10, 12}[rng.nextInt(4)], wide = 5 + rng.nextInt(3), gone = 1 + rng.nextInt(4), all = wide * 2;
 		Disegno d = new Disegno(64);
 		List<Integer> empty = new ArrayList<>();

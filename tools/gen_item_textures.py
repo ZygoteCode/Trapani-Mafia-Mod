@@ -1267,6 +1267,48 @@ def cartolina_giuramento():
     return cartolina(2812, (176, 206, 226), draw)
 
 
+def tessera_operatore():
+    """The card of who serves in the civil service (phase 28 [FA-27]): a photograph, a few lines, the band of three colours."""
+    s = Sprite(2813)
+    for y in range(4, 13):
+        for x in range(1, 15):
+            s.px(x, y, (240, 242, 240))
+    for x in range(1, 15):
+        s.px(x, 4, (47, 111, 168)); s.px(x, 5, (47, 111, 168))
+        s.px(x, 12, (44, 138, 75) if x < 6 else (242, 240, 232) if x < 10 else (196, 52, 45))
+    for y in range(7, 11):
+        for x in range(2, 6):
+            s.px(x, y, (190, 210, 222))
+    s.px(3, 7, (74, 52, 38)); s.px(4, 7, (74, 52, 38)); s.px(3, 8, (206, 160, 124)); s.px(4, 8, (206, 160, 124))
+    for x in range(2, 6):
+        s.px(x, 10, (47, 111, 168))
+    for y, w in ((7, 6), (9, 5), (10, 3)):
+        for x in range(7, 7 + w):
+            s.px(x, y, (130, 138, 146))
+    s.outline((96, 104, 112))
+    return s
+
+
+def attestato(seed, ribbon):
+    """A sheet with its frame, some lines and a rosette."""
+    s = Sprite(seed)
+    for y in range(2, 14):
+        for x in range(2, 14):
+            s.px(x, y, (248, 244, 230))
+    for k in range(2, 14):
+        for x, y in ((k, 2), (k, 13), (2, k), (13, k)):
+            s.px(x, y, (201, 162, 74))
+    for y, a, b in ((4, 5, 11), (6, 4, 12), (7, 4, 12), (9, 4, 8)):
+        for x in range(a, b):
+            s.px(x, y, (92, 84, 66) if y == 4 else (160, 152, 134))
+    for x, y in ((10, 9), (11, 9), (9, 10), (10, 10), (11, 10), (12, 10), (10, 11), (11, 11)):
+        s.px(x, y, ribbon)
+    s.px(10, 12, ribbon); s.px(12, 12, ribbon)
+    s.px(10, 10, (240, 214, 120)); s.px(11, 10, (240, 214, 120))
+    s.outline((120, 98, 54))
+    return s
+
+
 def melanzane():
     """Two aubergines with their green caps."""
     s = Sprite(2501)
@@ -1388,7 +1430,8 @@ ITEMS = {
     "phone": {"telefono": telefono},
     "missions": {"pizzino": pizzino, "pacco": pacco},
     "events": {"cartolina_liberty": cartolina_liberty, "pacco_consegna": pacco_consegna},
-    "forze": {"cartolina_repubblica": cartolina_repubblica, "cartolina_giuramento": cartolina_giuramento},
+    "forze": {"cartolina_repubblica": cartolina_repubblica, "cartolina_giuramento": cartolina_giuramento, "tessera_operatore": tessera_operatore, "attestato_servizio_civile": lambda: attestato(2814, (47, 111, 168)),
+              "attestato_protezione_civile": lambda: attestato(2815, (224, 123, 44))},
     "vehicles": {"chiavi_motorino": chiavi((200, 54, 46)), "chiavi_utilitaria": chiavi((46, 95, 168)),
                  "chiavi_motocarro": chiavi((78, 138, 74)), "tanica_benzina": tanica_benzina, "foglio_rosa": foglio_rosa, "patente_guida": patente_guida,
                  "constatazione_amichevole": constatazione_amichevole},

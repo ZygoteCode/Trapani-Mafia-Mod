@@ -131,6 +131,32 @@ Il 28 marzo cadrebbe il giorno della Memoria: è spostato al giorno dopo, perch�
 ## Partenze e ritorni [FA-25]
 `Partenze`: il giorno 19 (un sabato) dalle 7:36 un pullman accanto alla caserma, sette militari, quattordici familiari (quelli veri, se ne hanno), quattro della banda, un bambino con il cartello. Alle 8:57 il pullman gira l'angolo. Il giorno 26 alle 17:30 tornano; i bar vicini offrono il caffè. Nel frattempo nel piazzale non ci sono. **Non si dice mai dove vanno né perché**, e non c'è nient'altro da vedere.
 
+## Il servizio civile [FA-27, FA-28, FA-29]
+`Enti` (gli otto banchi e il bando, da `forze/servizio_civile.json`), `Operatore` (pura: il percorso), `Civili` (il server), `PaginaCivile`, `Incarico`, `Fuori` (che cosa si fa per strada), `QuesitiCivili`. **Dal bando 2026** vengono età 18–28, venticinque ore, 519,47 €, una chiamata in primavera con una settimana di proroga; il resto è del gioco (`verificato: false`). Una settimana di gioco vale tre mesi: un progetto dura tre o quattro settimane, e ogni settimana porta un assegno.
+
+| Quando | Che cosa |
+|---|---|
+| giorni 2–6, prorogato all'8 | domanda, per un progetto solo |
+| 10–12 | colloquio al banco con chi guida il progetto; chi non viene resta fuori |
+| 14, ore 10 | graduatoria: più domande che posti, nomi inventati |
+| 15 | si comincia: tessera e felpa |
+| 22 | comincia chi subentra a chi ha rinunciato (da nessuno a due per progetto) |
+
+- **I banchi**: Sportello Facile (Municipio), Passo Lento (piazza Ventuno Aprile), Il Segnalibro Perso (Fardelliana), Sentieri Puliti (Tramontana), Cose Ritrovate (piazza Lucatelli), Terzo Banco (piazza Martiri d'Ungheria), La Terza Cassetta (piazza Caruso), Pala e Caffè (il piazzale dei volontari). Nomi e luoghi inventati. Aperti dal lunedì al sabato, 8:30–18:30.
+- **I dodici incarichi**: un turno vale cinque ore, due al giorno al massimo. Con 20 ore l'assegno è intero, sotto è in proporzione; due settimane senza venire e si resta fuori.
+- **Le quattro lezioni** (Costituzione, diritti e doveri, allerte, progetto): una al giorno, passa chi risponde a tre su quattro. Dalla seconda settimana l'assegno aspetta chi non le ha finite.
+- **I compiti**: la risposta giusta è quella che **non** dà la soluzione. **Le scadenze**: «entro» e «preferibilmente entro» non sono la stessa cosa.
+- **Chi serve**: sedici giovani veri del censimento, due per banco, gli stessi per tutto l'anno; nella conversazione hanno il titolo di «operatore volontario».
+
+## I volontari di protezione civile [FA-30, FA-31, NC3-234]
+`Volontariato` (pura, da `forze/protezione_civile.json`), `ProtezioneCivile` (server), `CampoMobile` (il campo), `PaginaVolontari`.
+
+- **Dodici associazioni inventate**, quattro nel capoluogo, che condividono il piazzale di «Pala e Caffè». Tre corsi (radio, pompa, tenda), poi la giacca. Mai denaro, solo la benzina: 5 €.
+- **Il turno del giorno**: con l'acqua nelle strade si va lì; nei giorni 12–18 la vigilanza con il pick-up su tre punti panoramici di OpenStreetMap (serve la patente); altrimenti il magazzino.
+- **L'esercitazione** (giorno 10, fine maggio): prato di Valderice, dalle 9 alle 17:30. Cinque stazioni, un attestato.
+- **Il campo di Calatafimi-Segesta**: giorni 15–18 per le colonne mobili di altre regioni (nel 2026 è successo davvero, 18 luglio – 23 agosto), e il giorno di un'allerta rossa per la pioggia più quello dopo. Chiunque può dare una mano.
+- **Il campo**: sei tende in cui si entra, alcune con le brandine, cucina, tavoli, bagni, torri faro, gazebo, pannello, bandiera, cinque mezzi. Ogni cosa cerca da sola il terreno piano entro tre passi.
+
 ## La naia [FA-16, FA-17]
 `Leva`: hanno fatto la leva gli uomini nati prima del 1986 (settanta su cento; diciotto riformati, dodici obiettori se nati dal 1952). Le quote sono di gioco. Si può chiedere al bar, il giorno delle cerimonie, al tavolo del Circolo, e altrove a uno su cinque. Trentuno battute: chi vide la prima neve, chi cuciva bottoni, chi fece l'obiettore con gli anziani, chi aspettò tredici mesi; i giovani dicono che adesso è volontario. **Nessuna meccanica di leva**: è solo un ricordo. Due schede nell'app Storia, con le fonti: la leva sospesa dal 1° gennaio 2005 e il 4 novembre.
 

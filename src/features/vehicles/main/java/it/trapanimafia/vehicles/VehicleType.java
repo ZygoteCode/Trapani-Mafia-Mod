@@ -58,7 +58,11 @@ public enum VehicleType {
 	/** The car of the doctor. */
 	AUTOMEDICA("automedica", 1.9f, 2.0f, 0.3f, 0.009f, 3.6f, 0.07f, new float[][]{{0.4f, 0.32f, 0.45f}, {-0.4f, 0.32f, 0.45f}}),
 	/** The mobile unit where one gives blood (phase 27 [OS-36]): it stands in a square with its awning out, and nobody drives it off; its two places are the armchairs inside. */
-	AUTOEMOTECA("autoemoteca", 2.1f, 2.7f, 0.16f, 0.006f, 4.5f, 0.04f, new float[][]{{0.56f, 0.5f, 0.12f}, {0.56f, 0.5f, -1.34f}});
+	AUTOEMOTECA("autoemoteca", 2.1f, 2.7f, 0.16f, 0.006f, 4.5f, 0.04f, new float[][]{{0.56f, 0.5f, 0.12f}, {0.56f, 0.5f, -1.34f}}),
+	/** The lorry with a canvas top (phase 28 [FA-31, FA-33, FA-41], tools/mezzi_militari.py): who drives, who sits beside, six on the benches behind. Its liveries: two of the regiment, the Protezione civile, the volunteers. */
+	CAMION_TELONATO("camion_telonato", 2.5f, 3.6f, 0.2f, 0.005f, 2.5f, 0.05f, new float[][]{{0.56f, 1.5f, 3.1f}, {-0.56f, 1.5f, 3.1f}, {0.72f, 1.42f, 0.4f}, {-0.72f, 1.42f, 0.4f}, {0.72f, 1.42f, -0.9f}, {-0.72f, 1.42f, -0.9f}, {0.72f, 1.42f, -2.2f}, {-0.72f, 1.42f, -2.2f}}),
+	/** The pick-up with its bed under a canvas, in the same liveries. */
+	FUORISTRADA_TELONATO("fuoristrada_telonato", 1.9f, 2.1f, 0.26f, 0.008f, 3.4f, 0.06f, new float[][]{{0.4f, 0.42f, 0.55f}, {-0.4f, 0.42f, 0.55f}});
 
 	public static final int COLORS = 4;
 
@@ -137,7 +141,7 @@ public enum VehicleType {
 
 	/** Players can own it (keys sold by dealers); the bus belongs to the city, the bikes of the sharing are rented. */
 	public boolean ownable() {
-		return !bus() && !pedals() && this != TRATTORE && this != CISTERNA && this != PIANALE && this != FUORISTRADA && !emergenza();
+		return !bus() && !pedals() && this != TRATTORE && this != CISTERNA && this != PIANALE && this != FUORISTRADA && !emergenza() && !servizio();
 	}
 
 	/** The bike and the electric scooter: no fuel, no licence, no crash report; a bell for a horn. */
@@ -163,9 +167,14 @@ public enum VehicleType {
 		return pompieri() || sanitario();
 	}
 
+	/** Those of the regiment and of the Protezione civile (phase 28): nobody owns one, who drives it has been given it. */
+	public boolean servizio() {
+		return this == CAMION_TELONATO || this == FUORISTRADA_TELONATO;
+	}
+
 	/** Whether it is made of free faces alone (tools/gen_mezzi.py): there is no older one of boxes. */
 	public boolean soloFacce() {
-		return emergenza() || this == PIANALE || this == AUTOEMOTECA;
+		return emergenza() || servizio() || this == PIANALE || this == AUTOEMOTECA;
 	}
 
 	/** How far before the middle of it the road must be clear for it not to touch, in blocks. */
@@ -174,9 +183,9 @@ public enum VehicleType {
 			case AUTOBUS -> 5.8;
 			case CORRIERA -> 6.3;
 			case MINIBUS, AUTOEMOTECA -> 3.9;
-			case CAMION, CISTERNA, PIANALE, AUTOPOMPA, AUTOSCALA, AUTOBOTTEPOMPA, AUTOGRU, CARRO_SOCCORSO, FURGONE_VVF, AMBULANZA -> 5.4;
+			case CAMION, CISTERNA, PIANALE, AUTOPOMPA, AUTOSCALA, AUTOBOTTEPOMPA, AUTOGRU, CARRO_SOCCORSO, FURGONE_VVF, AMBULANZA, CAMION_TELONATO -> 5.4;
 			case MEZZO_AEROPORTUALE -> 6.0;
-			case FUORISTRADA, FUORISTRADA_VVF, AUTOMEDICA -> 4.4;
+			case FUORISTRADA, FUORISTRADA_VVF, AUTOMEDICA, FUORISTRADA_TELONATO -> 4.4;
 			default -> 1.2 + width;
 		};
 	}
@@ -189,7 +198,7 @@ public enum VehicleType {
 			case TRATTORE -> 4.8;
 			case MINIBUS, AUTOEMOTECA -> 3.0;
 			case CAMION, CISTERNA, PIANALE, MEZZO_AEROPORTUALE -> 3.8;
-			case AUTOPOMPA, AUTOSCALA, AUTOBOTTEPOMPA, AUTOGRU, CARRO_SOCCORSO -> 3.4;
+			case AUTOPOMPA, AUTOSCALA, AUTOBOTTEPOMPA, AUTOGRU, CARRO_SOCCORSO, CAMION_TELONATO -> 3.4;
 			case FURGONE_VVF, AMBULANZA -> 2.8;
 			default -> 2.0;
 		};

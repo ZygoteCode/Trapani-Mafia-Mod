@@ -33,6 +33,8 @@ public final class Allagamenti {
 	/** From how many millimetres the streets go under water, and nearly all of those that can. */
 	static final int PIOGGIA = 28, TANTA = 45;
 	static final int SIDE = 128;
+	/** How wide the squares are in each of which there can be one. */
+	public static final int LATO = SIDE;
 	/** How high the ground of the sea level is, in blocks. */
 	private static final int SEA = 62;
 	/** How many doors get their bags. */

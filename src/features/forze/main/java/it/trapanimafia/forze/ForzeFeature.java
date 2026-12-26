@@ -38,6 +38,10 @@ public final class ForzeFeature implements ModInitializer {
 		for (String card : List.of("cartolina_repubblica", "cartolina_giuramento")) {
 			TrapaniItems.register(card, Item::new, new Item.Properties().stacksTo(16));
 		}
+		for (String paper : List.of("tessera_operatore", "attestato_servizio_civile", "attestato_protezione_civile")) {
+			TrapaniItems.register(paper, Item::new, new Item.Properties().stacksTo(1));
+		}
+		Divise.register();
 		ForzeSuoni.register();
 		OpzioniCaserma.register();
 		InCaserma.register();
@@ -48,16 +52,19 @@ public final class ForzeFeature implements ModInitializer {
 		InPiazza.register();
 		OpzioniPiazza.register();
 		CasermeAperte.register();
+		InCorso.register();
 		Ferme.register();
 		Giuramento.register();
 		Partenze.register();
 		Trasferimenti.register();
+		Civili.register();
+		ProtezioneCivile.register();
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
 				long now = level.getGameTime();
 				InPiazza.tick(level, now);
 				FanfaraInCorsa.tick(level, now);
-				Ferme.tick(level, now);
+				InCorso.tick(level, now);
 				Giuramento.tick(level, now);
 				Partenze.tick(level, now);
 				if (now % 2 == 0) {
@@ -75,12 +82,18 @@ public final class ForzeFeature implements ModInitializer {
 							Ferme.gente(level, day, hour);
 						}
 					}
+					if (level.getGameTime() % 20 == 7 && Sistema.SERVIZIO_CIVILE.acceso()) {
+						Civili.gente(level, day, hour);
+						ProtezioneCivile.gente(level, day, hour);
+					}
 				}
 			}
 		});
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			if (server.getTickCount() % 100 == 63) {
 				Ferme.giornata(server);
+				Civili.giornata(server);
+				ProtezioneCivile.giornata(server);
 			}
 		});
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
@@ -91,9 +104,11 @@ public final class ForzeFeature implements ModInitializer {
 			InPiazza.clear();
 			FanfaraInCorsa.clear();
 			CasermeAperte.clear();
-			Ferme.clear();
+			InCorso.clear();
 			Giuramento.clear();
 			Partenze.clear();
+			Civili.clear();
+			ProtezioneCivile.clear();
 		});
 		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("forze").requires(TrapaniCommands.ADMIN).executes(c -> {
 			for (Sistema s : Sistema.values()) {

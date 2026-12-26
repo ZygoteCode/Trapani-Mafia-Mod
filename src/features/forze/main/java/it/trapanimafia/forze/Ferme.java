@@ -31,7 +31,6 @@ import it.trapanimafia.world.city.ZoneMilitari;
 import it.trapanimafia.world.city.ZoneMilitari.Zona;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -39,11 +38,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
-import java.util.UUID;
 
 /**
  * Whoever plays and serves as a volunteer, or would like to (phase 28 [FA-18…FA-22, FA-24, FA-26]): the app with the calls, who gives the orders in the yard and what they have one do, the messages of the barracks and those of one's mother.
@@ -67,15 +63,7 @@ final class Ferme implements DialogueOptions.Provider {
 	private record Scopo(Perche perche, int quale) {
 	}
 
-	private static final Map<UUID, Lavoro> LAVORI = new HashMap<>();
-	private static final Map<UUID, Scopo> SCOPI = new HashMap<>();
-
 	private Ferme() {
-	}
-
-	static void clear() {
-		LAVORI.clear();
-		SCOPI.clear();
 	}
 
 	static Ferma di(ServerPlayer p) {
@@ -146,8 +134,7 @@ final class Ferme implements DialogueOptions.Provider {
 				default -> false;
 			};
 		});
-		Usi.on((p, city, pos, state) -> LAVORI.get(p.getUUID()) instanceof Lavoro.Foglie heaps && heaps.tocca(city, pos), "foglie_caserma");
-		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> basta(handler.player, false));
+		Usi.on((p, city, pos, state) -> InCorso.di(p) instanceof Lavoro.Foglie heaps && heaps.tocca(city, pos), "foglie_caserma");
 		Pagine.app("concorsi", new Pagine.Libro() {
 			@Override
 			public Pagina pagina(ServerPlayer p, String about) {
@@ -183,38 +170,12 @@ final class Ferme implements DialogueOptions.Provider {
 		Pagine.register("caserma", new Pagine.Libro() {
 			@Override
 			public Pagina pagina(ServerPlayer p, String about) {
-				return PaginaConcorsi.istruttore(di(p), giorno(p), ora(p), LAVORI.containsKey(p.getUUID()));
+				return PaginaConcorsi.istruttore(di(p), giorno(p), ora(p), InCorso.occupato(p));
 			}
 
 			@Override
 			public void tasto(ServerPlayer p, String about, String action) {
 				ordina(p, action);
-			}
-		});
-		Pagine.register("quesito", new Pagine.Libro() {
-			@Override
-			public Pagina pagina(ServerPlayer p, String about) {
-				return LAVORI.get(p.getUUID()) instanceof Lavoro.Fogli sheets ? sheets.pagina() : Pagina.VUOTA;
-			}
-
-			@Override
-			public void tasto(ServerPlayer p, String about, String action) {
-				if (LAVORI.get(p.getUUID()) instanceof Lavoro.Fogli sheets && action.length() == 1) {
-					sheets.preme(action.charAt(0) - '0');
-				}
-			}
-		});
-		Pagine.register("lettera", new Pagine.Libro() {
-			@Override
-			public Pagina pagina(ServerPlayer p, String about) {
-				return LAVORI.get(p.getUUID()) instanceof Lavoro.Lettera letter && letter.meta < 2 ? PaginaConcorsi.lettera(letter.meta) : Pagina.VUOTA;
-			}
-
-			@Override
-			public void tasto(ServerPlayer p, String about, String action) {
-				if (LAVORI.get(p.getUUID()) instanceof Lavoro.Lettera letter && action.length() == 1) {
-					letter.preme(action.charAt(0) - '0');
-				}
 			}
 		});
 	}
@@ -309,6 +270,10 @@ final class Ferme implements DialogueOptions.Provider {
 					MATTINA.put(p.getUUID(), day);
 					e.face(p, 100);
 					Spoken.key(K + "istruttore.saluto." + f.passo().name().toLowerCase(Locale.ROOT) + "." + Math.floorMod(day, 3L)).aloud(e, 90);
+					if (f.passo() == Passo.CORSO && f.corso().giorni() == 0 && day == f.dal()) { // the first morning: what one wears
+						List.of("giacca_mimetica", "pantaloni_mimetici", "stivali_campo").forEach(thing -> Civili.dai(p, thing));
+						dice(p, ChatFormatting.GOLD, "divisa");
+					}
 				}
 			}
 			if (f.provabile(Prova.CORSA, day, hour)) {
@@ -330,7 +295,7 @@ final class Ferme implements DialogueOptions.Provider {
 		String key = Custodi.chiave(r.id());
 		Ferma f = di(p);
 		if (key != null && key.equals("istruttore/corsa")) {
-			if (f.provabile(Prova.CORSA, giorno(p), ora(p)) && !LAVORI.containsKey(p.getUUID())) {
+			if (f.provabile(Prova.CORSA, giorno(p), ora(p)) && !InCorso.occupato(p)) {
 				out.add(new DialogueOptions.Option("ferma_corsa", Component.translatable(K + "chiedi.corsa"), 1));
 			}
 		} else if (key != null && key.startsWith("istruttore/")) {
@@ -338,7 +303,7 @@ final class Ferme implements DialogueOptions.Provider {
 			out.add(new DialogueOptions.Option("ferma_consiglio", Component.translatable(K + "chiedi.consiglio"), 2));
 		}
 		Organico.Dove at = Organico.dove(r.id());
-		if (at != null && at.numero() == 0 && at.zona().id().equals(CasermeAperte.ZONA) && f.provabile(Prova.COLLOQUIO, giorno(p), ora(p)) && !LAVORI.containsKey(p.getUUID())) {
+		if (at != null && at.numero() == 0 && at.zona().id().equals(CasermeAperte.ZONA) && f.provabile(Prova.COLLOQUIO, giorno(p), ora(p)) && !InCorso.occupato(p)) {
 			out.add(new DialogueOptions.Option("ferma_colloquio", Component.translatable(K + "chiedi.colloquio"), 0));
 		}
 	}
@@ -380,23 +345,11 @@ final class Ferme implements DialogueOptions.Provider {
 	// ------------------------------------------------------------------ what one does
 
 	private static void comincia(ServerPlayer p, Lavoro what, Scopo why) {
-		basta(p, false);
-		LAVORI.put(p.getUUID(), what);
-		SCOPI.put(p.getUUID(), why);
+		InCorso.comincia(p, what, (q, city, w, vote, points) -> finito(q, city, why, vote, points));
 	}
 
-	/** Puts down what somebody was doing. */
-	static void basta(ServerPlayer p, boolean said) {
-		Lavoro was = LAVORI.remove(p.getUUID());
-		SCOPI.remove(p.getUUID());
-		if (was != null) {
-			if (p.level() instanceof ServerLevel city) {
-				was.finisce(city);
-			}
-			if (said) {
-				p.sendSystemMessage(Component.translatable(Lavoro.K + "lasciato").withStyle(ChatFormatting.GRAY));
-			}
-		}
+	private static void basta(ServerPlayer p, boolean said) {
+		InCorso.basta(p, said);
 	}
 
 	/** A button of the sheet of who gives the orders. */
@@ -409,10 +362,9 @@ final class Ferme implements DialogueOptions.Provider {
 			basta(p, true);
 			return;
 		}
-		if (LAVORI.containsKey(p.getUUID()) || !(p.level() instanceof ServerLevel) || Math.hypot(p.getX() - z.x(0, 22), p.getZ() - z.z(0, 22)) > 60) {
+		if (InCorso.occupato(p) || !(p.level() instanceof ServerLevel) || Math.hypot(p.getX() - z.x(0, 22), p.getZ() - z.z(0, 22)) > 60) {
 			return;
 		}
-		boolean sheet = false;
 		if (action.equals("prova_forza") && f.provabile(Prova.FORZA, day, hour)) {
 			comincia(p, new Lavoro.Ritmo(p, z, new int[] {44, 42, 40, 38, 36, 34, 32, 30, 28, 26}, "piegamenti"), new Scopo(Perche.PROVA, Prova.FORZA.ordinal()));
 		} else if (action.startsWith("compito_") && f.passo() == Passo.CORSO) {
@@ -428,7 +380,6 @@ final class Ferme implements DialogueOptions.Provider {
 						case MARCIA -> new Lavoro.Riga(p, z);
 						case PERCORSO -> new Lavoro.Pista(p, z);
 					}, new Scopo(Perche.COMPITO, c.ordinal()));
-					sheet = c == Compito.LEZIONE || c == Compito.LETTERA;
 				}
 			}
 		} else if (action.startsWith("turno_") && f.inServizio()) {
@@ -442,7 +393,6 @@ final class Ferme implements DialogueOptions.Provider {
 						case MAGAZZINO -> new Lavoro.Fogli(p, z, Serie.MAGAZZINO, seed + f.servizio().turni());
 						case CUCINA -> new Lavoro.Ritmo(p, z, new int[] {52, 34, 46, 28, 38}, "cucina");
 					}, new Scopo(Perche.TURNO, s.ordinal()));
-					sheet = s == Turno.ACCOGLIENZA || s == Turno.MANUTENZIONE || s == Turno.MAGAZZINO;
 				}
 			}
 		} else if (action.equals("esame") && f.promuovibile() && f.dopo().esame()) {
@@ -452,53 +402,20 @@ final class Ferme implements DialogueOptions.Provider {
 			}
 			ESAME.put(p.getUUID(), day);
 			comincia(p, new Lavoro.Fogli(p, z, Serie.ESAME, seed), new Scopo(Perche.ESAME, 0));
-			sheet = true;
 		}
-		if (sheet) {
-			String book = LAVORI.get(p.getUUID()) instanceof Lavoro.Lettera ? "lettera:" : "quesito:";
-			Pagine.apri(p, book);
-		} else if (LAVORI.containsKey(p.getUUID())) {
-			Pagine.chiudi(p);
-			p.closeContainer();
-		}
-	}
-
-	/** Every tick. */
-	static void tick(ServerLevel city, long now) {
-		for (UUID u : List.copyOf(LAVORI.keySet())) {
-			Lavoro w = LAVORI.get(u);
-			ServerPlayer p = city.getServer().getPlayerList().getPlayer(u);
-			if (p == null || p != w.chi || p.level() != city) {
-				LAVORI.remove(u);
-				SCOPI.remove(u);
-				w.finisce(city);
-				continue;
-			}
-			int how = w.tick(city, now);
-			if (how == -2) {
-				basta(p, true);
-			} else if (how >= 0) {
-				Scopo why = SCOPI.get(u);
-				int points = w.punti();
-				basta(p, false);
-				finito(p, city, w, why, how, points);
-			}
-		}
+		InCorso.apri(p);
 	}
 
 	/** The cube somebody was making is made: 0 to 2. */
 	static void cubo(ServerPlayer p, int how) {
-		if (LAVORI.get(p.getUUID()) instanceof Lavoro.Cubo bunk) {
+		if (InCorso.di(p) instanceof Lavoro.Cubo bunk) {
 			bunk.esito = how;
 		}
 	}
 
-	private static void finito(ServerPlayer p, ServerLevel city, Lavoro w, Scopo why, int vote, int points) {
+	private static void finito(ServerPlayer p, ServerLevel city, Scopo why, int vote, int points) {
 		Ferma f = di(p);
 		long day = giorno(p);
-		if (why == null) {
-			return;
-		}
 		switch (why.perche) {
 			case PROVA -> {
 				Prova what = Prova.values()[why.quale];
@@ -612,7 +529,7 @@ final class Ferme implements DialogueOptions.Provider {
 					if (Disciplina.passata(f, day)) {
 						salva(p, f.perdonato());
 						sms(p, "perdonato");
-					} else if (f.inRitardo(day, hour) && !LAVORI.containsKey(p.getUUID())) {
+					} else if (f.inRitardo(day, hour) && !InCorso.occupato(p)) {
 						Ferma then = f.richiamato(day);
 						salva(p, then);
 						sms(p, "disciplina." + Disciplina.di(then).id());

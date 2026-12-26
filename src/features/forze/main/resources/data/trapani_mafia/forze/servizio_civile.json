@@ -1,0 +1,32 @@
+{
+  "_": "Il servizio civile universale nel gioco (fase 28 [FA-27, FA-28, FA-29]). Dal bando 2026: eta' 18-28, assegno di 519,47 euro, circa 25 ore la settimana, una chiamata l'anno in primavera con una settimana di proroga (domande fino all'8 aprile, prorogate al 16). Gli otto enti, i loro nomi, i posti e i luoghi dei banchi sono inventati. Una settimana del gioco vale tre mesi e porta un assegno: 'verificato' resta falso.",
+  "verificato": false,
+  "fonte": "docs/studi/FORZE_ARMATE_SERVIZIO.md [13][14]",
+  "apre": 2, "chiude": 6, "proroga": 8,
+  "colloqui": [10, 12], "lista": 14, "inizio": 15, "subentro": 22,
+  "eta": [18, 28],
+  "assegno": 51947,
+  "ore": 25, "turno": 5, "turni_al_giorno": 2,
+  "dalle": 8.5, "alle": 18.5,
+  "formazione_entro": 7, "giuste": 3,
+  "enti": [
+    {"id": "sportello", "banco": [74, -94, 1], "posti": 3, "mesi": 12, "incarichi": ["MODULI"]},
+    {"id": "passo", "banco": [1138, -417, 3], "posti": 4, "mesi": 12, "incarichi": ["SPESA", "RACCONTO"]},
+    {"id": "segnalibro", "banco": [-221, 388, 1], "posti": 2, "mesi": 12, "incarichi": ["SCHEDE", "PRESTITO"]},
+    {"id": "sentieri", "banco": [-1255, 52, 2], "posti": 4, "mesi": 9, "incarichi": ["PULIZIA", "PALETTI"]},
+    {"id": "cose", "banco": [-405, 304, 1], "posti": 2, "mesi": 12, "incarichi": ["TURISTI"]},
+    {"id": "banco", "banco": [1827, -283, 2], "posti": 4, "mesi": 9, "incarichi": ["COMPITI"]},
+    {"id": "cassetta", "banco": [1561, -1259, 0], "posti": 3, "mesi": 12, "incarichi": ["SCADENZE", "CONSEGNA"]},
+    {"id": "pala", "banco": [1168, -827, 2], "posti": 4, "mesi": 12, "incarichi": ["TENDA"]}
+  ],
+  "mete": [
+    {"id": "cattedrale", "dove": [-472, 178]},
+    {"id": "ligny", "dove": [-1421, -250]},
+    {"id": "villa", "dove": [342, -93]},
+    {"id": "stazione", "dove": [447, 91]},
+    {"id": "fardelliana", "dove": [-241, 385]},
+    {"id": "purgatorio", "dove": [-532, 300]},
+    {"id": "pescheria", "dove": [-308, 39]},
+    {"id": "senatorio", "dove": [-320, 253]}
+  ]
+}

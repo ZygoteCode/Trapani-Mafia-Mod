@@ -18,6 +18,7 @@ import mezzi_volo as volo  # noqa: E402
 import mezzi_cava as cava  # noqa: E402
 import mezzi_furgoni as furgoni  # noqa: E402
 import mezzi_lavoro as lavoro  # noqa: E402
+import mezzi_militari as militari  # noqa: E402
 import mezzi_pesanti as pesanti  # noqa: E402
 import mezzi_persone as persone  # noqa: E402
 import mezzi_piccoli as piccoli  # noqa: E402
@@ -31,12 +32,14 @@ from gen_veicoli import COLOURS, OUT, lit  # noqa: E402
 
 REDS = ["#C2201C", "#BA2420", "#C8281C", "#B41F1E"]
 COLOURS = {**COLOURS, "pianale": ["#2E5E8C", "#A8442E", "#2E5E8C", "#A8442E"], **{name: REDS for name in ("autopompa", "autoscala", "autobottepompa", "autogru", "carro_soccorso", "mezzo_aeroportuale", "furgone_vvf", "fuoristrada_vvf")},
-           "ambulanza": ["#E9661F", "#D8402A", "#1E8C7A", "#2A62B0"], "automedica": ["#E9661F"] * 4, "autoemoteca": ["#C02C36"] * 4}
+           "ambulanza": ["#E9661F", "#D8402A", "#1E8C7A", "#2A62B0"], "automedica": ["#E9661F"] * 4, "autoemoteca": ["#C02C36"] * 4,
+           "camion_telonato": [None] * 4, "fuoristrada_telonato": [None] * 4}
 # the kinds of VehicleType: their sheets are beside those of the models of boxes, <name>_mesh_<k>.png, with those of the lamps and of the indicators
 VEICOLI = {"utilitaria": piccoli.utilitaria, "motorino": piccoli.motorino, "bici": piccoli.bici, "monopattino": piccoli.monopattino, "motocarro": piccoli.motocarro, "fuoristrada": piccoli.fuoristrada,
            "trattore": piccoli.trattore, "autopompa": vvf.autopompa, "autoscala": vvf.autoscala, "autobottepompa": vvf.autobottepompa, "autogru": vvf.autogru,
            "carro_soccorso": vvf.carro_soccorso, "mezzo_aeroportuale": vvf.mezzo_aeroportuale, "furgone_vvf": vvf.furgone_vvf,
-           "fuoristrada_vvf": vvf.fuoristrada_vvf, "autocarro": pesanti.autocarro, "cisterna": pesanti.cisterna, "pianale": cava.pianale, "autobus": persone.autobus, "minibus": persone.minibus, "corriera": persone.corriera, "ambulanza": soccorso.ambulanza, "autoemoteca": sangue.autoemoteca, "automedica": soccorso.automedica}
+           "fuoristrada_vvf": vvf.fuoristrada_vvf, "autocarro": pesanti.autocarro, "cisterna": pesanti.cisterna, "pianale": cava.pianale, "autobus": persone.autobus, "minibus": persone.minibus, "corriera": persone.corriera, "ambulanza": soccorso.ambulanza, "autoemoteca": sangue.autoemoteca, "automedica": soccorso.automedica,
+           "camion_telonato": militari.camion_telonato, "fuoristrada_telonato": militari.fuoristrada_telonato}
 # the others: the feature they belong to, who makes them, the colours of their liveries; their sheets are textures/entity/mezzi/<name>_<k>.png
 ALTRI = {"autobotte": ("vehicles", pesanti.autobotte, [None]), "carro_attrezzi": ("vehicles", pesanti.carro_attrezzi, [None]), "cestello": ("vehicles", pesanti.cestello, [None] * 2),
          "compattatore": ("vehicles", pesanti.compattatore, [None]), "camion_porto": ("events", pesanti.camion_porto, ["#2F5C9A", "#8C9196", "#A8342C"]),
