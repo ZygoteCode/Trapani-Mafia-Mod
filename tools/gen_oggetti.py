@@ -339,6 +339,22 @@ def aeroplanino_carta():
 
 
 @thing("piatto")
+def nastro_zefira():
+    """The ribbon of a sailor's cap with the name of the ship in gold (phase 28 [FA-39]), tied, with its two ends."""
+    t = Thing("nastro_zefira", 3168, 64)
+
+    def cloth(side, i, j, w, h):
+        if side == "up" and w > 8 and 1 <= i < w - 1 and h > 2 and 0 < j < h - 1 and (i * 3 + j) % 4 < 2:
+            return hexc("#E2BA58")
+        return shade(hexc("#22345C"), SIDES.get(side, 1.0) * (1.25 if j == 0 else 1.0))
+    t.box("fascia", (2, 7, 4), (12, 0.4, 3), cloth)
+    t.box("nodo", (6.6, 6.9, 6.6), (2.8, 0.8, 1.8), cloth)
+    t.box("capo_a", (4.2, 7, 8), (2.4, 0.4, 6), cloth, turn=(0, 14, 0, (5.4, 7, 8)))
+    t.box("capo_b", (9.4, 7, 8), (2.4, 0.4, 5.4), cloth, turn=(0, -16, 0, (10.6, 7, 8)))
+    return t
+
+
+@thing("piatto")
 def tessera_operatore():
     """The card of who serves in the civil service (phase 28 [FA-27]), in its clear pocket with the ribbon it hangs from."""
     t = Thing("tessera_operatore", 3166, 64)

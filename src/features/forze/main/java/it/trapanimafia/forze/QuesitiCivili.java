@@ -69,7 +69,7 @@ final class QuesitiCivili {
 	}
 
 	/** Three answers of which the first given is the right one, turned round. */
-	private static Domanda giro(List<Component> text, Disegno d, List<Component> three, int turn) {
+	static Domanda giro(List<Component> text, Disegno d, List<Component> three, int turn) {
 		List<Component> answers = new ArrayList<>();
 		int[] worth = new int[three.size()];
 		for (int k = 0; k < three.size(); k++) {

@@ -168,9 +168,28 @@ def paper():
     p.write()
 
 
+def tub():
+    """The blue tub in which the turtle is taken to the centre: a hand of water, her shell out of it, a wet cloth, the board of who comes to fetch her."""
+    p = Piece("vasca_tartaruga", M, C, ao=False)
+    blue, water, shell, skin = AT["BLUE"], AT["PANE"], AT["BROWN"], AT["STRAW"]
+    slab(p, "fondo", (2, 0, 2), (30, 1, 14), blue)
+    for name, a, b in (("davanti", (2, 1, 2), (30, 9, 3)), ("dietro", (2, 1, 13), (30, 9, 14)), ("sinistra", (2, 1, 3), (3, 9, 13)), ("destra", (29, 1, 3), (30, 9, 13))):
+        slab(p, name, a, b, blue)
+    slab(p, "orlo_a", (1.4, 9, 1.4), (30.6, 9.8, 3), AT["TENT_D"]), slab(p, "orlo_b", (1.4, 9, 13), (30.6, 9.8, 14.6), AT["TENT_D"]), slab(p, "orlo_c", (1.4, 9, 3), (3, 9.8, 13), AT["TENT_D"]), slab(p, "orlo_d", (29, 9, 3), (30.6, 9.8, 13), AT["TENT_D"])
+    slab(p, "acqua", (3, 3.6, 3), (29, 4, 13), water, "up")
+    slab(p, "guscio_a", (9.4, 3, 4), (20.6, 6, 12), shell), slab(p, "guscio_b", (10.6, 6, 5), (19.6, 7.4, 11), shell), p.box("guscio_c", (12.4, 7.4, 6.2), (16, 8.2, 9.8), shell, ALL), p.box("guscio_d", (16, 7.4, 6.2), (18, 8.2, 9.8), shell, ALL)
+    p.box("testa", (21.2, 4, 6.8), (24.2, 6.4, 9.2), skin, ALL), p.box("occhio", (23, 5.4, 6.7), (23.6, 6, 6.8), AT["DARK"], "north")
+    for n, (x, z, a) in enumerate(((17.6, 3.2, 24), (17.6, 10.8, -24), (9, 3.4, -30), (9, 10.6, 30))):
+        p.box("pinna_%d" % n, (x, 3.8, z), (x + 3.6, 4.5, z + 2), skin, ALL, turn=("y", a, (x + 1.6, 4, z + 1)))
+    p.box("panno", (12.2, 8.2, 5.6), (15.9, 8.6, 10.4), AT["WHITE"], ALL), p.box("panno_b", (11.6, 6.2, 5), (12.2, 8.6, 11), AT["WHITE"], ALL)
+    lettered(p, "cartello", 6, 26, 2, 7, 1.7, (C, 0, 35, 32, 43), 0.3, AT["WHITE"])
+    p.write()
+
+
 def pieces():
     air()
     paper()
+    tub()
 
 
 if __name__ == "__main__":

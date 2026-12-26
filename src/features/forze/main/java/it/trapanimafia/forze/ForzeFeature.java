@@ -39,7 +39,7 @@ public final class ForzeFeature implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		for (String card : List.of("cartolina_repubblica", "cartolina_giuramento")) {
+		for (String card : List.of("cartolina_repubblica", "cartolina_giuramento", "nastro_zefira")) {
 			TrapaniItems.register(card, Item::new, new Item.Properties().stacksTo(16));
 		}
 		for (String paper : List.of("tessera_operatore", "attestato_servizio_civile", "attestato_protezione_civile")) {
@@ -70,6 +70,8 @@ public final class ForzeFeature implements ModInitializer {
 		Pioggia.register();
 		Sgombero.register();
 		GiornataAria.register();
+		VisitaNave.register();
+		InMare.register();
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
 				long now = level.getGameTime();
@@ -104,6 +106,8 @@ public final class ForzeFeature implements ModInitializer {
 					if (level.getGameTime() % 20 == 17) {
 						Sgombero.tick(level, day, hour);
 						GiornataAria.tick(level, day, hour);
+						VisitaNave.tick(level, day, hour);
+						InMare.tick(level, day, hour);
 					}
 				}
 			}
@@ -133,6 +137,7 @@ public final class ForzeFeature implements ModInitializer {
 			Sgombero.clear();
 			GiornataAria.clear();
 			Aeroplanino.clear();
+			InMare.clear();
 		});
 		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("forze").requires(TrapaniCommands.ADMIN).executes(c -> {
 			for (Sistema s : Sistema.values()) {

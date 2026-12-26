@@ -38,6 +38,9 @@
 - **L'elicottero di Birgi**: quando il bosco brucia sul serio, ne arriva un terzo.
 - **I jet passano due volte al giorno**, mai a tavola e mai la domenica. Prima li vedi, poi li senti, poi tremano i vetri.
 - **La giornata dell'aria**: ogni quattro anni, a fine agosto, sette aerei disegnano sul golfo un loop, un ventaglio, una fontana. E un cuore. «È per tutti, non fate i gelosi.»
+- **La nave Zefira**: tre giorni l'anno in banchina Garibaldi. Si sale, si gira dappertutto, si suona la campana. In cucina ti danno un caffè; in sala carte ti fanno leggere quanto è fondo.
+- **Il 1530**: d'estate, dal lungomare, guarda bene l'acqua. Un gommone fermo, una tartaruga nella rete, uno che non riesce più a tirare su la vela. Telefona, e la motovedetta esce.
+- **L'app «Mare»**: com'è il vento, quando c'è la nave, quanto dev'essere lunga una triglia.
 - **Gli aeroplanini di carta**: naso pesante, polso leggero. Con lo scirocco vanno a Favignana senza biglietto.
 - **«Lei l'ha fatto, il militare?»**: ventotto ore di treno, la prima neve, la pasta per quattrocento. C'è chi fece l'obiettore, chi fu riformato per i piedi piatti e poi ha fatto quarant'anni da cameriere.
 - **Chi tiene un server decide**: un interruttore per ogni cosa (`forces`), anche dal comando `/trapani forze`.

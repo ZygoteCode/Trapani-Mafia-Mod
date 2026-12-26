@@ -1285,6 +1285,26 @@ def aeroplanino_carta():
     return s
 
 
+def nastro_zefira():
+    """The ribbon of a sailor's cap with the name of the ship (phase 28 [FA-39]): blue, gold where one reads, its two ends hanging."""
+    s = Sprite(2817)
+    navy, light, gold = (34, 52, 92), (52, 76, 126), (226, 186, 88)
+    for x in range(1, 15):
+        lift = round(1.4 * ((x - 7.5) / 7) ** 2)
+        for y in range(5):
+            s.px(x, 4 - lift + y + 1, light if y == 0 else navy)
+        if 3 <= x <= 12 and x % 2:
+            s.px(x, 7 - lift, gold); s.px(x, 8 - lift - (x % 4 == 1), gold)
+    for k, (x0, lean) in enumerate(((3, -0.25), (9, 0.25))):
+        for y in range(9, 15):
+            for w in range(3):
+                x = x0 + w + round(lean * (y - 9))
+                if y < 14 or w != 1:
+                    s.px(x, y, light if w == 0 else navy)
+        s.px(x0 + 1 + round(lean * 3), 12, gold)
+    return s
+
+
 def tessera_operatore():
     """The card of who serves in the civil service (phase 28 [FA-27]): a photograph, a few lines, the band of three colours."""
     s = Sprite(2813)
@@ -1448,7 +1468,7 @@ ITEMS = {
     "phone": {"telefono": telefono},
     "missions": {"pizzino": pizzino, "pacco": pacco},
     "events": {"cartolina_liberty": cartolina_liberty, "pacco_consegna": pacco_consegna},
-    "forze": {"cartolina_repubblica": cartolina_repubblica, "cartolina_giuramento": cartolina_giuramento, "aeroplanino_carta": aeroplanino_carta, "tessera_operatore": tessera_operatore, "attestato_servizio_civile": lambda: attestato(2814, (47, 111, 168)),
+    "forze": {"cartolina_repubblica": cartolina_repubblica, "cartolina_giuramento": cartolina_giuramento, "aeroplanino_carta": aeroplanino_carta, "nastro_zefira": nastro_zefira, "tessera_operatore": tessera_operatore, "attestato_servizio_civile": lambda: attestato(2814, (47, 111, 168)),
               "attestato_protezione_civile": lambda: attestato(2815, (224, 123, 44))},
     "vehicles": {"chiavi_motorino": chiavi((200, 54, 46)), "chiavi_utilitaria": chiavi((46, 95, 168)),
                  "chiavi_motocarro": chiavi((78, 138, 74)), "tanica_benzina": tanica_benzina, "foglio_rosa": foglio_rosa, "patente_guida": patente_guida,

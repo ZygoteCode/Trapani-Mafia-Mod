@@ -220,7 +220,7 @@ class FermaTest {
 					if (s != Quesiti.Serie.COLLOQUIO && s != Quesiti.Serie.MOTIVI) {
 						assertEquals(1, java.util.Arrays.stream(q.vale()).filter(v -> v == 2).count(), s + " has one right answer");
 					}
-					if (!EnumSet.of(Quesiti.Serie.ACCOGLIENZA, Quesiti.Serie.MAGAZZINO, Quesiti.Serie.SCADENZE, Quesiti.Serie.SCHEDE, Quesiti.Serie.APPELLO, Quesiti.Serie.VEDETTA).contains(s)) { // what these ask is in the drawing
+					if (!EnumSet.of(Quesiti.Serie.ACCOGLIENZA, Quesiti.Serie.MAGAZZINO, Quesiti.Serie.SCADENZE, Quesiti.Serie.SCHEDE, Quesiti.Serie.APPELLO, Quesiti.Serie.VEDETTA, Quesiti.Serie.FONDALE).contains(s)) { // what these ask is in the drawing
 						assertTrue(asked.add(q.testo().getFirst().toString()), "never the same twice");
 					}
 					assertEquals(new HashSet<>(q.risposte().stream().map(Object::toString).toList()).size(), q.risposte().size(), "the answers differ");

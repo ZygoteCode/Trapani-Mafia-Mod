@@ -114,7 +114,7 @@ class MezziMeshTest {
 			ModelPart root = MeshParts.legge(text(file));
 			List<ModelPart.Polygon> faces = faces(root);
 			System.out.println("  " + name + ": " + faces.size() + " facce");
-			assertTrue(faces.size() < (name.startsWith("portale_") ? 3_200 : MOST), name + " has too many faces: " + faces.size()); // there is one of each portal in the whole city
+			assertTrue(faces.size() < (name.startsWith("portale_") ? 3_200 : name.equals("zefira") ? 5_600 : MOST), name + " has too many faces: " + faces.size()); // there is one of each portal in the whole city, and one ship with rooms one walks through (three days a year)
 			for (ModelPart.Polygon p : faces) {
 				assertEquals(1, new Vector3f(p.normal()).length(), 1e-3);
 				assertEquals(sign, Math.signum(way(p).dot(new Vector3f(p.normal()))), name);

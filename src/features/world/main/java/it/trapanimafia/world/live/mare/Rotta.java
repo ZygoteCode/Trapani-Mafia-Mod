@@ -25,6 +25,11 @@ public final class Rotta {
 	 * @param first  which way the bow looks at the berth, in degrees
 	 */
 	public Rotta(double[][] points, Nave ship, boolean in, float first) {
+		this(points, ship, in, first, false);
+	}
+
+	/** @param both whether it stops at the other end too, as a boat does that goes out to somebody and comes back */
+	public Rotta(double[][] points, Nave ship, boolean in, float first, boolean both) {
 		List<double[]> line = smooth(points);
 		int n = line.size();
 		x = new double[n];
@@ -55,7 +60,7 @@ public final class Rotta {
 		speed = ship.cruise;
 		for (int i = 1; i < n; i++) {
 			double done = STEP * (i - 0.5), left = in ? total - done : done;
-			time[i] = time[i - 1] + STEP / pace(ship, left);
+			time[i] = time[i - 1] + STEP / (both ? Math.min(pace(ship, left), Math.max(0.12, ship.cruise * Math.min(1, (total - left) / 70))) : pace(ship, left));
 		}
 	}
 
@@ -67,6 +72,9 @@ public final class Rotta {
 	/** How fast it goes so far from its berth: a hydrofoil, short and quick, runs as soon as it is out of the basin. */
 	static double pace(Nave ship, double left) {
 		boolean small = ship == Nave.ALISCAFO, boat = ship == Nave.PESCHERECCIO;
+		if (ship == Nave.MOTOVEDETTA) { // out of the harbour as fast as it can
+			return left < 24 ? Math.max(0.08, ship.harbour * Math.sqrt(left / 24)) : ship.harbour + (ship.cruise - ship.harbour) * Math.clamp((left - 50) / 160, 0, 1);
+		}
 		double open = small ? 520 : OPEN, near = small ? 240 : NEAR, last = small ? 45 : boat ? 36 : LAST;
 		double f = Math.clamp((left - near) / (open - near), 0, 1), far = ship.harbour + (ship.cruise - ship.harbour) * f * f * (3 - 2 * f);
 		return left < last ? Math.max(0.03, ship.harbour * Math.sqrt(left / last)) : far;

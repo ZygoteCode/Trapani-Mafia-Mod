@@ -24,6 +24,7 @@ public final class ForzeClient implements ClientModInitializer {
 		Bandiera.register();
 		Pattuglia.register();
 		Vetri.register();
+		Costa.register();
 		PhoneApps.register(new PaginaApp("concorsi", Component.translatable("trapani_mafia.phone.app.concorsi"), 0xFF4F5A7C, "Con", 24, null, 0));
 		EntityRendererProvider<Schiera> none = NoopRenderer::new; // one sees who is in it
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(ForzeFeature.SCHIERA), none);
@@ -35,7 +36,10 @@ public final class ForzeClient implements ClientModInitializer {
 				Voli.daCapo();
 			}
 		});
+		ClientPlayNetworking.registerGlobalReceiver(it.trapanimafia.forze.InMare.Notizia.TYPE, (p, context) -> Costa.stato = p.stato());
+		PhoneApps.register(new PaginaApp("mare", Component.translatable("trapani_mafia.phone.app.mare"), 0xFF2F7F9C, "Mar", 25, null, 0));
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
+			Costa.stato = it.trapanimafia.forze.GuardiaCostiera.Stato.NIENTE;
 			Sistema.segui(-1);
 			Voli.daCapo();
 		});

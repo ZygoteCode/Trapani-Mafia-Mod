@@ -214,6 +214,30 @@ Ci sono dalla fase 26 (`ProvaScuola`). Adesso dietro il cartello stanno due volo
 
 Mai a meno di 190 blocchi dal parapetto, mai a meno di 7 l'uno dall'altro (lo controlla `CieloTest`). Il fumo non sono particelle: si ridisegna da dove sono passati negli ultimi 24 secondi. Dal tavolo si prendono tre **aeroplanini di carta** (`Aeroplanino`): planano, il vento del giorno li porta, non fanno male a nessuno, si raccolgono.
 
+## Il mare [FA-39, FA-40]
+
+### La nave «Zefira»
+Nave idrografica inventata, 54 metri: disegna il fondo del mare. Nessuna nave vera ha questo nome, e a bordo non c'è niente che spara. `NaveInPorto` (pura) dice quando c'è: giorni 8, 18 e 22, mai con una nave da crociera né con il maestrale; se il posto è occupato aspetta fino a due giorni.
+
+- **La maglia** (`tools/mezzi_marina.py`) ha le stanze dentro: sala carte con la carta del fondale e gli scandagli, quadrato, cucina, plancia con timone e consolle. Finché è ormeggiata non dondola: ci cammina la gente.
+- **Quello che è duro** (`Bordo`) sono blocchi invisibili `ponte_nave`, con la nuova proprietà `forma` (intero, scalino, soffitto sottile, ringhiera). La pianta la scrive lo stesso script della maglia (`forze/zefira.json`). `MareTest` ci cammina sopra: dalla banchina si arriva a ogni marinaio senza saltare, e da nessuna parte si cade in acqua.
+- **Le visite** (`VisitaNave`): 9:30–12:30 e 15–19. Fuori orario la passerella è chiusa e chi è a bordo viene accompagnato a terra. Undici in coda, sette in giro, otto dell'equipaggio.
+- **Il giro**: barcarizzo, poppa, cucina (un caffè), sala carte (due letture dello scandaglio), campana (un rintocco), plancia (due luoghi da cercare con la bussola). Alla fine il nastro con il nome della nave.
+
+### La Guardia Costiera
+`GuardiaCostiera` (pura: dov'è ogni cosa dipende da quando è cominciata e da quando qualcuno ha chiamato), `InMare` (server), `Costa` (schermo), `PaginaMare` (app «Mare»).
+
+| Chi | Quando |
+|---|---|
+| gommone con il motore fermo, windsurf stanco | solo nella stagione dei bagni |
+| tartaruga in una rete, boa alla deriva | tutto l'anno |
+| controllo del pescato | la mattina, accanto a chi è di guardia |
+
+- Un giorno su tre d'estate, uno su nove nel resto dell'anno, dalle 8:36 alle 13:24, in quattro zone. Si vedono da riva; dopo poco più di un'ora, se non chiama chi gioca, chiama qualcun altro.
+- **1530** dall'app: si dice che cosa si vede. Se è sbagliato partono lo stesso; se non c'è niente ringraziano. Tre segnalazioni buone e il 2 giugno la città dice grazie.
+- La motovedetta esce dal molo della Capitaneria, gira al largo dei pontili (rotte controllate in `MareTest` contro terra e moli), lavora, rientra con chi ha trovato.
+- **Le misure** dei pesci sono quelle dell'allegato IX del regolamento (UE) 2019/1241 nel testo del 2019: le modifiche successive non sono state controllate.
+
 ## La naia [FA-16, FA-17]
 `Leva`: hanno fatto la leva gli uomini nati prima del 1986 (settanta su cento; diciotto riformati, dodici obiettori se nati dal 1952). Le quote sono di gioco. Si può chiedere al bar, il giorno delle cerimonie, al tavolo del Circolo, e altrove a uno su cinque. Trentuno battute: chi vide la prima neve, chi cuciva bottoni, chi fece l'obiettore con gli anziani, chi aspettò tredici mesi; i giovani dicono che adesso è volontario. **Nessuna meccanica di leva**: è solo un ricordo. Due schede nell'app Storia, con le fonti: la leva sospesa dal 1° gennaio 2005 e il 4 novembre.
 

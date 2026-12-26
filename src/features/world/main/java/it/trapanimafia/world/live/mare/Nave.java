@@ -13,7 +13,11 @@ public enum Nave {
 	/** The work barge of the restoration of the Colombaia: slow, flat, loaded with tufa. */
 	CHIATTA("chiatta", 18, 7, 1, 2, 0.16, 0.13, 0),
 	/** A trawler of the small ports of the province: along the harbour canal of Mazara, out at sea for days ({@link Uscite}). */
-	PESCHERECCIO("peschereccio", 24.4, 6.6, 1.5, 2, 0.4, 0.4, 0);
+	PESCHERECCIO("peschereccio", 24.4, 6.6, 1.5, 2, 0.4, 0.4, 0),
+	/** The survey ship of the navy that comes in some days of the year, the «Zefira»: one goes aboard of her (phase 28 [FA-39], forze/VisitaNave). */
+	ZEFIRA("zefira", 54, 10, 2.5, 2, 0.5, 0.2, 13),
+	/** The launch of the coast guard, that goes out to who is in trouble (phase 28 [FA-40]). */
+	MOTOVEDETTA("motovedetta", 15, 4.4, 0.9, 1, 1.6, 0.4, 0);
 
 	/** The name of its model and of its textures. */
 	public final String id;
@@ -28,11 +32,16 @@ public enum Nave {
 
 	/** How far off the quay its way ends, in blocks, and how long it takes to come alongside, in ticks: a trawler has little room, and needs less. */
 	double off() {
-		return this == PESCHERECCIO ? 8.5 : Viaggio.OFF;
+		return this == PESCHERECCIO ? 8.5 : this == MOTOVEDETTA ? 6 : Viaggio.OFF;
 	}
 
 	double slide() {
-		return this == PESCHERECCIO ? 170 : Viaggio.SLIDE;
+		return this == PESCHERECCIO ? 170 : this == MOTOVEDETTA ? 60 : Viaggio.SLIDE;
+	}
+
+	/** Whether her deck is one that people walk on while she lies at the quay: then she does not rock. */
+	public boolean ospita() {
+		return this == ZEFIRA;
 	}
 
 	Nave(String id, double length, double beam, double draft, float scale, double cruise, double harbour, double door) {

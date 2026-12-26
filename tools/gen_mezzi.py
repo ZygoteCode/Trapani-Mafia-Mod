@@ -18,6 +18,7 @@ import mezzi_volo as volo  # noqa: E402
 import mezzi_cava as cava  # noqa: E402
 import mezzi_furgoni as furgoni  # noqa: E402
 import mezzi_lavoro as lavoro  # noqa: E402
+import mezzi_marina as marina  # noqa: E402
 import mezzi_militari as militari  # noqa: E402
 import mezzi_pesanti as pesanti  # noqa: E402
 import mezzi_persone as persone  # noqa: E402
@@ -50,6 +51,8 @@ ALTRI = {"autobotte": ("vehicles", pesanti.autobotte, [None]), "carro_attrezzi":
          "elicottero": ("provincia", aria.elicottero, [None] * 2), "anfibio": ("provincia", aria.anfibio, [None]), "aereo": ("world", aria.aereo, [None]), "caccia": ("world", aria.caccia, [None] * 3),
          "carrozza": ("world", aria.carrozza, [None]), "binario": ("world", aria.binario, [None]), "sbarra_ferrovia": ("world", aria.sbarra_ferrovia, [None]), "gommone": ("provincia", vvf.gommone, ["#C2201C"]),
          "pala_gommata": ("provincia", cava.pala_gommata, [None]), "tagliatrice_filo": ("provincia", cava.tagliatrice_filo, [None]), "barella": ("sanita", soccorso.barella, [None]),
+         "zefira": ("forze", marina.zefira, [None]), "motovedetta": ("forze", marina.motovedetta, [None]), "gommone_fermo": ("forze", marina.gommone_fermo, [None]), "surf": ("forze", marina.surf, [None]),
+         "tartaruga": ("forze", marina.tartaruga, [None]), "boa_persa": ("forze", marina.boa_persa, [None]),
          "elisoccorso": ("sanita", volo.elisoccorso, ["#E9661F"]), "idroambulanza": ("sanita", volo.idroambulanza, ["#E9661F"])}
 # those whose lit windows are glass like the others by day, and whose lamps are dark: what makes the picture of the lamps, and that of the day
 GIORNO = {**{n: navi for n in ("traghetto", "crociera", "aliscafo", "peschereccio", "aereo", "caccia")}, "carrozza": treno}

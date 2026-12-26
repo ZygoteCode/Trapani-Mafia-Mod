@@ -22,7 +22,9 @@ final class Quesiti {
 		/** Of the civil service: the talk with who runs the project, the four lessons, what the projects do ({@link QuesitiCivili}). */
 		MOTIVI(3), COSTITUZIONE(4), DOVERI(4), ALLERTE(4), PROGETTO(4), MODULI(3), SCHEDE(4), TURISTI(3), COMPITI(3), SCADENZE(4), RACCONTO(3),
 		/** Of the volunteers of the Protezione civile. */
-		RADIO(4), POMPA(4), APPELLO(3), VEDETTA(3);
+		RADIO(4), POMPA(4), APPELLO(3), VEDETTA(3),
+		/** Of the sea: the echo sounder, the places one sees from the bridge, the fish on the ruler ({@link QuesitiMare}). */
+		FONDALE(2), ORIZZONTE(2), PESCA(4);
 
 		final int quante;
 
@@ -96,6 +98,7 @@ final class Quesiti {
 			case ACCOGLIENZA -> arrivo(rng);
 			case MANUTENZIONE -> controllo(n, rng);
 			case MAGAZZINO -> conta(rng);
+			case FONDALE, ORIZZONTE, PESCA -> QuesitiMare.di(s, seed, n, rng);
 			default -> QuesitiCivili.di(s, seed, n, rng);
 		};
 	}

@@ -129,10 +129,30 @@ public final class Colture {
 		}
 	}
 
+	/** What a piece of deck is like: 0 all of the block; 1 to 7 as many eighths of it from below, a step; 8 a ceiling, with somebody's floor on it; 9 a rail, too high to be jumped over. */
+	public static final net.minecraft.world.level.block.state.properties.IntegerProperty FORMA = net.minecraft.world.level.block.state.properties.IntegerProperty.create("forma", 0, 9);
+
 	/** The deck of a boat that is drawn by the screen: hard while the boat is there, and not to be seen; when it has gone out to sea ({@link it.trapanimafia.world.live.mare.Uscite}) it is air. */
 	private static final class Ponte extends Block {
+		private static final VoxelShape[] FORME = new VoxelShape[10];
+
+		static {
+			FORME[0] = net.minecraft.world.phys.shapes.Shapes.block();
+			for (int n = 1; n < 8; n++) {
+				FORME[n] = Block.box(0, 0, 0, 16, n * 2, 16);
+			}
+			FORME[8] = Block.box(0, 14, 0, 16, 16, 16);
+			FORME[9] = Block.box(0, 0, 0, 16, 24, 16);
+		}
+
 		private Ponte(Properties properties) {
 			super(properties);
+			registerDefaultState(stateDefinition.any().setValue(FORMA, 0));
+		}
+
+		@Override
+		protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+			builder.add(FORMA);
 		}
 
 		@Override
@@ -143,7 +163,7 @@ public final class Colture {
 					return net.minecraft.world.phys.shapes.Shapes.empty();
 				}
 			}
-			return net.minecraft.world.phys.shapes.Shapes.block();
+			return FORME[state.getValue(FORMA)];
 		}
 
 		@Override

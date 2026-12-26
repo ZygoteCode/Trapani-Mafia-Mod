@@ -567,6 +567,7 @@ PIECES = {
     # the day of the air (phase 28 [FA-38]): tools/gen_cielo.py
     "banco_aria": dict(names=("Banco della giornata dell'aria", "Air Day Stand", "Bancu dâ jurnata di l'aria"), parts=[(0, 0, 0), (1, 0, 0), (0, 1, 0), (1, 1, 0), (2, 0, 0), (2, 1, 0)], sound="wood", hard=0.8),
     "tavolo_aeroplanini": dict(names=("Tavolo degli aeroplanini di carta", "Paper Plane Table", "Tàvula di l'aeruplanini di carta"), parts=LONG, sound="wood", hard=0.8),
+    "vasca_tartaruga": dict(names=("Vasca della tartaruga", "Turtle Tub", "Vasca dâ tartuca"), parts=LONG, sound="metal", hard=0.8),
     "banco_progetto_0": dict(names=("Banco di «Sportello Facile»", "“Sportello Facile” Desk", "Bancu di «Sportello Facile»"), parts=[(0, 0, 0), (1, 0, 0), (2, 0, 0), (2, 1, 0)], sound="wood", hard=0.8),
     "banco_progetto_1": dict(names=("Banco di «Passo Lento»", "“Passo Lento” Desk", "Bancu di «Passo Lento»"), parts=[(0, 0, 0), (1, 0, 0), (2, 0, 0), (2, 1, 0)], sound="wood", hard=0.8),
     "banco_progetto_2": dict(names=("Banco di «Il Segnalibro Perso»", "“Il Segnalibro Perso” Desk", "Bancu di «Il Segnalibro Perso»"), parts=[(0, 0, 0), (1, 0, 0), (2, 0, 0), (2, 1, 0)], sound="wood", hard=0.8),

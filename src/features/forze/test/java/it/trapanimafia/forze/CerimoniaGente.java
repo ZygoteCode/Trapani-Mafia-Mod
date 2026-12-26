@@ -129,6 +129,60 @@ public final class CerimoniaGente {
 		return List.of();
 	}
 
+	/** The quay of the coast guard with the launch back: "molo@0" (which case, as in GuardiaCostiera.Caso). */
+	private static List<Uno> molo(String what) {
+		int which = Integer.parseInt(what.substring(5));
+		List<Uno> out = new ArrayList<>();
+		for (int k = 0; k < 2; k++) {
+			int[] at = InMare.banchina(k == 0 ? 5 : -3, 1.6);
+			out.add(new Uno(at[0] + 0.5, CityTerrain.standY(at[0], at[1]), at[1] + 0.5, k == 0 ? 0 : 90, Abito.GUARDIA_COSTIERA, null, null, null, k == 0 ? Gesto.MANI_DIETRO : Gesto.CHIACCHIERA, 26, 45, false));
+		}
+		for (int k = 0; k < 3 && which == 0; k++) {
+			int[] at = InMare.banchina(-6 - 1.6 * k, 1.4 + k % 2);
+			out.add(new Uno(at[0] + 0.5, CityTerrain.standY(at[0], at[1]), at[1] + 0.5, k == 0 ? -90 : 180, null, null, null, null, k == 0 ? Gesto.CHIACCHIERA : null, k == 2 ? 8 : 26, k == 2 ? 13 : 48, false));
+		}
+		GuardiaCostiera.Stato s = new GuardiaCostiera.Stato(which, 3, 100_000, 100_400);
+		double t = GuardiaCostiera.tempi(s)[3] + 20;
+		var boat = GuardiaCostiera.barca(s, t);
+		double[] who = GuardiaCostiera.chi(s, t);
+		List<Object> all = new ArrayList<>(List.of(Map.of("model", "mezzi/motovedetta", "texture", "motovedetta_0", "at", new double[] {boat.x(), 62.89, boat.z()}, "yaw", boat.yaw())));
+		if (who != null) {
+			String mesh = s.quale().mesh;
+			all.add(Map.of("model", "mezzi/" + mesh, "texture", mesh + "_0", "at", new double[] {who[0], 62.89, who[1]}, "yaw", who[2]));
+		}
+		try {
+			Path file = Path.of("build", "anteprime-gente", "molo-barche.json");
+			Files.createDirectories(file.getParent());
+			Files.writeString(file, new Gson().toJson(all));
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
+		System.out.printf("MOLO boat %.1f %.1f yaw %.0f%n", boat.x(), boat.z(), boat.yaw());
+		return out;
+	}
+
+	/** The crew, who looks round aboard, the queue on the quay. */
+	private static List<Uno> nave() {
+		List<Uno> out = new ArrayList<>();
+		for (VisitaNave.Marinaio m : VisitaNave.EQUIPAGGIO) {
+			var at = Bordo.piedi(m.destra(), m.avanti(), m.h());
+			out.add(new Uno(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, yaw(Bordo.verso(m.verso())), m.id().equals("cuoco") ? Abito.CUOCO : Abito.MARINAIO, null, null, null, m.gesto(), m.da(), m.a(), false));
+		}
+		for (int k = 0; k < VisitaNave.CODA; k++) {
+			double[] at = VisitaNave.coda(k);
+			int x = (int) Math.floor(at[0]), z = (int) Math.floor(at[1]);
+			out.add(new Uno(x + 0.5, CityTerrain.standY(x, z), z + 0.5, yaw(Bordo.verso(k < 5 ? 0 : 2)), null, null, null, null, k % 4 == 1 ? Gesto.CHIACCHIERA : k % 4 == 3 ? Gesto.INDICA : null, k % 3 == 0 ? 6 : 26, k % 3 == 0 ? 12 : 78, false));
+		}
+		for (int k = 0; k < VisitaNave.PASSEGGIO.length; k += 2) {
+			double[] p = VisitaNave.PASSEGGIO[k];
+			var at = Bordo.piedi(p[0], p[1], (int) p[2]);
+			out.add(new Uno(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, k * 53 % 360, null, null, null, null, k % 3 == 0 ? Gesto.INDICA : null, k % 4 == 0 ? 6 : 26, k % 4 == 0 ? 12 : 78, false));
+		}
+		double[] g = Bordo.passerella(), foot = Bordo.punto(g[2] - 1, g[0] + 1.6);
+		out.add(new Uno(foot[0], CityTerrain.standY((int) Math.floor(foot[0]), (int) Math.floor(foot[1])), foot[1], yaw(Bordo.verso(3)), Abito.MARINAIO, null, Accessorio.TACCUINO, null, null, 32, 50, false));
+		return out;
+	}
+
 	/** Those along the wall of the seafront, looking up. */
 	private static List<Uno> lungomare() {
 		List<Uno> out = new ArrayList<>();
@@ -240,6 +294,12 @@ public final class CerimoniaGente {
 		}
 		if (what.equals("lungomare")) {
 			return lungomare();
+		}
+		if (what.equals("nave")) {
+			return nave();
+		}
+		if (what.startsWith("molo@")) {
+			return molo(what);
 		}
 		return what.equals("piazza") ? piazza(day, hour) : what.equals("fanfara") ? fanfara(hour) : what.equals("giuramento") ? giuramento() : what.equals("partenza") ? partenza(day, hour) : what.equals("civile") ? civile(hour) : what.equals("campo") ? campo(day) : aperta(hour);
 	}

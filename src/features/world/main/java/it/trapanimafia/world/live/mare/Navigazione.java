@@ -124,6 +124,19 @@ public final class Navigazione {
 		return out;
 	}
 
+	/** Whether the ship of the navy is in on a day: told by who knows of the armed forces (phase 28 [FA-39]). The same on both sides. */
+	public static volatile java.util.function.LongPredicate MARINA = day -> false;
+	/** Where she lies, on the quay of the cruise ships: they never come on the same day; from when to when. */
+	public static final Ormeggio ZEFIRA = berth("zefira", QUAY_X, QUAY_Z, Nave.ZEFIRA.beam / 2 + GAP);
+	public static final double MARINA_IN = 7.5, MARINA_OUT = 21;
+	private static final Rotta ZEFIRA_IN = new Rotta(join(CHANNEL, IN, new double[][] {Viaggio.off(ZEFIRA)}), Nave.ZEFIRA, true, ZEFIRA.yaw()),
+			ZEFIRA_OUT = new Rotta(join(new double[][] {Viaggio.off(ZEFIRA)}, TURN, back(CHANNEL)), Nave.ZEFIRA, false, ZEFIRA.yaw());
+
+	/** The voyage of the ship of the navy of a day, or null. */
+	public static Viaggio marina(long day) {
+		return MARINA.test(day) && cruise(day) == null ? new Viaggio(Nave.ZEFIRA, ZEFIRA, ZEFIRA_IN, ZEFIRA_OUT, clock(day, MARINA_IN), clock(day, MARINA_OUT)) : null;
+	}
+
 	/** Every voyage that is going on at a moment: those of the day, those that come for the next one, those that left the day before. */
 	public static List<Viaggio> voyages(double clock) {
 		long day = (long) Math.floor((clock + 6000) / 24000);
@@ -132,6 +145,10 @@ public final class Navigazione {
 			Viaggio cruise = cruise(d);
 			if (cruise != null && clock >= cruise.from() && clock <= cruise.to()) {
 				out.add(cruise);
+			}
+			Viaggio navy = marina(d);
+			if (navy != null && clock >= navy.from() && clock <= navy.to()) {
+				out.add(navy);
 			}
 			for (Viaggio v : hydrofoils(d)) {
 				if (clock >= v.from() && clock <= v.to()) {
@@ -169,7 +186,8 @@ public final class Navigazione {
 	/** Where the gangway of the cruise ship goes: no bollard and no rope there. */
 	public static boolean landing(int x, int z) {
 		double[] foot = gangway();
-		return Math.abs(x + 0.5 - foot[0]) < 3 && Math.abs(z + 0.5 - foot[1]) < 6;
+		double off = -(Nave.ZEFIRA.beam / 2 + GAP) - 1.5, nx = ZEFIRA.x() - QUAY_DX * Nave.ZEFIRA.door - QUAY_DZ * off, nz = ZEFIRA.z() - QUAY_DZ * Nave.ZEFIRA.door + QUAY_DX * off;
+		return Math.abs(x + 0.5 - foot[0]) < 3 && Math.abs(z + 0.5 - foot[1]) < 6 || Math.abs(x + 0.5 - nx) < 3 && Math.abs(z + 0.5 - nz) < 5;
 	}
 
 	/** The foot of the gangway of the cruise ship, on the quay, {x, z}. */

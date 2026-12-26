@@ -546,6 +546,7 @@ public final class SetUps {
 	/** Whether a thing has its room: nothing in its cells but air, grass or a piece of the slope a pavement climbs by, which comes back after it, and ground under what stands on the ground; a gangway may reach out over the water. */
 	public static boolean fits(BlockGetter world, Map<BlockPos, BlockState> blocks) {
 		int low = blocks.keySet().stream().mapToInt(BlockPos::getY).min().orElse(0), stands = 0, hangs = 0;
+		boolean deck = !blocks.isEmpty() && blocks.values().stream().allMatch(s -> s.is(it.trapanimafia.world.Colture.PONTE_NAVE)); // under the deck of a ship there is only the sea (phase 28)
 		boolean rooms = blocks.values().stream().anyMatch(BlockState::isAir); // a house has empty cells of its own: the vines that grew there go, and the branches that hung over it (phase 25)
 		for (BlockPos at : blocks.keySet()) {
 			BlockState there = world.getBlockState(at);
@@ -559,7 +560,9 @@ public final class SetUps {
 			if (!there.canBeReplaced() && !(there.getBlock() instanceof net.minecraft.world.level.block.FlowerBlock) && !stuoia(there) && !StradaBlock.slope(there) && !(rooms ? libera(there) : there.getBlock() instanceof it.trapanimafia.world.ColturaBlock crop && crop.bassa()) || !there.getFluidState().isEmpty() && !sommerso(there, blocks.get(at))) {
 				return false;
 			}
-			if (at.getY() == low) {
+			if (deck) {
+				stands++;
+			} else if (at.getY() == low) {
 				BlockPos under = at.below();
 				if (world.getBlockState(under).isFaceSturdy(world, under, Direction.UP) || world.getBlockState(under).is(net.minecraft.world.level.block.Blocks.DIRT_PATH)) {
 					stands++;

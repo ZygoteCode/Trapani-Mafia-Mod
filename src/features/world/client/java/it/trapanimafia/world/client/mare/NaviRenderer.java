@@ -62,7 +62,7 @@ public final class NaviRenderer {
 		}
 	}
 
-	private static final Map<Nave, Corpo<Unit>> HULLS = new EnumMap<>(Nave.class);
+	private static final Map<Nave, Corpo<Viaggio.Stato>> HULLS = new EnumMap<>(Nave.class);
 	private static Hull wake;
 	private static EntityModelSet baked;
 	private static double lastClock = Double.NaN;
@@ -85,6 +85,9 @@ public final class NaviRenderer {
 		ModelLayerRegistry.registerModelLayer(layer(Nave.TRAGHETTO.id), NaviMesh::traghetto);
 		ModelLayerRegistry.registerModelLayer(layer(Nave.ALISCAFO.id), NaviMesh::aliscafo);
 		ModelLayerRegistry.registerModelLayer(layer(Nave.CHIATTA.id), NaviMesh::chiatta);
+		for (Nave n : new Nave[] {Nave.ZEFIRA, Nave.MOTOVEDETTA}) { // made of free faces only
+			ModelLayerRegistry.registerModelLayer(layer(n.id), () -> net.minecraft.client.model.geom.builders.LayerDefinition.create(new net.minecraft.client.model.geom.builders.MeshDefinition(), 16, 16));
+		}
 		ModelLayerRegistry.registerModelLayer(WAKE, NaviMesh::scia);
 		LevelRenderEvents.COLLECT_SUBMITS.register(NaviRenderer::submit);
 		ClientTickEvents.END_CLIENT_TICK.register(NaviRenderer::tick);
@@ -96,10 +99,33 @@ public final class NaviRenderer {
 		if (models != baked) {
 			baked = models;
 			for (Nave n : Nave.values()) {
-				HULLS.put(n, new Corpo<>(mc, layer(n.id), n.id, Corpo.fermo(), TrapaniIds.id("textures/entity/nave/" + n.id + "_luci.png"), TrapaniIds.id("textures/entity/nave/" + n.id + ".png")));
+				HULLS.put(n, new Corpo<>(mc, layer(n.id), n.id, NaviRenderer::moto, TrapaniIds.id("textures/entity/nave/" + n.id + "_luci.png"), TrapaniIds.id("textures/entity/nave/" + n.id + ".png")));
 			}
 			wake = new Hull(models.bakeLayer(WAKE));
 		}
+	}
+
+	/** What of a ship is there only while she lies at the quay (her gangway, her flags), and what turns by itself. */
+	private static it.trapanimafia.client.mesh.Mezzo.Moto<Viaggio.Stato> moto(ModelPart root) {
+		ModelPart hull = root.hasChild("scafo") ? root.getChild("scafo") : null;
+		if (hull == null) {
+			return state -> {
+			};
+		}
+		ModelPart gangway = hull.hasChild("passerella") ? hull.getChild("passerella") : null, flags = hull.hasChild("pavese") ? hull.getChild("pavese") : null, rooms = hull.hasChild("tuga") ? hull.getChild("tuga") : null,
+				radar = rooms != null && rooms.hasChild("radar") ? rooms.getChild("radar") : null;
+		return state -> {
+			boolean there = state.phase() == Viaggio.Fase.FERMA;
+			if (gangway != null) {
+				gangway.visible = there;
+			}
+			if (flags != null) {
+				flags.visible = there;
+			}
+			if (radar != null) {
+				radar.yRot = (float) ((System.currentTimeMillis() % 3_200) / 3_200.0 * Math.PI * 2);
+			}
+		};
 	}
 
 	private static void submit(LevelSubmitContext context) {
@@ -137,6 +163,10 @@ public final class NaviRenderer {
 		// it breathes with the water; a hydrofoil that runs comes out of it, and lifts its nose
 		float run = n == Nave.ALISCAFO ? (float) Math.clamp((s.speed() - 0.45) / 0.35, 0, 1) : 0, rest = n == Nave.ALISCAFO ? 0.1f : 0.06f;
 		float t = (float) (clock % 100_000), roll = (Mth.sin(t * 0.031f) + 0.5f * Mth.sin(t * 0.053f + 1)) * (n == Nave.ALISCAFO ? 1.3f * (1 - 0.6f * run) : 0.35f), pitch = Mth.sin(t * 0.023f + 2) * (n == Nave.ALISCAFO ? 0.8f : 0.15f) + run * 1.6f;
+		if (n.ospita() && s.phase() == Viaggio.Fase.FERMA) { // people stand on her: she does not move under their feet
+			roll = pitch = 0;
+			rest = 0;
+		}
 		pose.pushPose();
 		pose.translate(dx * small, dy * small, dz * small);
 		pose.scale((float) small, (float) small, (float) small);
@@ -151,16 +181,16 @@ public final class NaviRenderer {
 		pose.rotateDegrees(Axis.XP, pitch);
 		pose.scale(-n.scale, -n.scale, n.scale);
 		pose.translate(0, -1.5, 0);
-		Corpo<Unit> hull = HULLS.get(n);
-		hull.disegna(Unit.INSTANCE, 0, pose, nodes, light, (float) seen);
+		Corpo<Viaggio.Stato> hull = HULLS.get(n);
+		hull.disegna(s, 0, pose, nodes, light, (float) seen);
 		if (lamps) {
-			hull.luci(Unit.INSTANCE, pose, nodes, (float) seen);
+			hull.luci(s, pose, nodes, (float) seen);
 		}
 		pose.popPose();
 	}
 
 	/** The foam a hull leaves behind, so wide and so long, from so far behind its middle: the pose looks where the ship goes. */
-	static void scia(PoseStack pose, SubmitNodeCollector nodes, int light, float wide, float long_, double astern) {
+	public static void scia(PoseStack pose, SubmitNodeCollector nodes, int light, float wide, float long_, double astern) {
 		bake(Minecraft.getInstance());
 		pose.pushPose();
 		pose.translate(0, 0.05, -astern);
@@ -216,10 +246,10 @@ public final class NaviRenderer {
 	}
 
 	/** The side of a ship is hard: who swims or rows against it stays outside. */
-	static void keepOut(Entity who, Viaggio.Stato s) {
+	public static void keepOut(Entity who, Viaggio.Stato s) {
 		Nave n = s.ship();
 		double dx = who.getX() - s.x(), dz = who.getZ() - s.z(), room = who.getBbWidth() / 2 + 0.05;
-		if (Math.abs(dx) > n.length || Math.abs(dz) > n.length || who.getY() > WATER + n.beam || who.getY() < WATER - n.draft - 2) {
+		if (Math.abs(dx) > n.length || Math.abs(dz) > n.length || who.getY() > WATER + (n.ospita() && s.phase() == Viaggio.Fase.FERMA ? 0.7 : n.beam) || who.getY() < WATER - n.draft - 2) {
 			return;
 		}
 		double a = Math.toRadians(s.yaw()), fx = -Math.sin(a), fz = Math.cos(a), ahead = dx * fx + dz * fz, right = -dx * fz + dz * fx;
