@@ -579,11 +579,16 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 		return !isTraffic() && !isParked() && kind != VehicleType.AUTOEMOTECA && getFirstPassenger() instanceof Player p ? p : null;
 	}
 
+	/** Whether who drives has gone up into the turret to aim: nobody else is there, and the vehicle stands where one may (phase 28 [FA-47]). */
+	private boolean inTorretta() {
+		return miraChiGuida && kind.torretta() && getPassengers().size() == 1;
+	}
+
 	/** Seat positions; x is to the driver's left (in Italy the driver sits on the left). */
 	@Override
 	protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float scale) {
 		int taken = kind.bus() ? seatOf(passenger) : -1;
-		int index = taken >= 0 ? taken : kind == VehicleType.AMBULANZA ? posto(passenger) : Math.max(0, getPassengers().indexOf(passenger)) + (isTaxi() ? 1 : 0);
+		int index = taken >= 0 ? taken : kind == VehicleType.AMBULANZA ? posto(passenger) : Math.max(0, getPassengers().indexOf(passenger)) + (isTaxi() || inTorretta() ? 1 : 0);
 		boolean onFoot = kind.bus() && index >= kind.seatCount();
 		float[] s = onFoot ? kind.place(index) : kind.seat(Math.min(index, kind.seatCount() - 1));
 		// the citizens are held by their feet, the players by the hips; who stands has the feet on the floor

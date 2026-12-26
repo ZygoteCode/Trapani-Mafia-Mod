@@ -83,6 +83,17 @@ final class InCampo implements DialogueOptions.Provider {
 	static void register() {
 		DialogueOptions.register(new InCampo());
 		Ingresso.passa((p, zone, day, hour) -> Terrequiete.qui(zone) && acceso() && Ferme.serve(p) && hour >= 7 && hour < 18);
+		Pagine.register("tiro", new Pagine.Libro() {
+			@Override
+			public Pagina pagina(ServerPlayer p, String about) {
+				return PaginaCampo.tiro(AlBersaglio.ULTIMI.getOrDefault(p.getUUID(), List.of()));
+			}
+
+			@Override
+			public void tasto(ServerPlayer p, String about, String action) {
+				chiude(p);
+			}
+		});
 		Pagine.register("campo", new Pagine.Libro() {
 			@Override
 			public Pagina pagina(ServerPlayer p, String about) {
@@ -110,7 +121,7 @@ final class InCampo implements DialogueOptions.Provider {
 				mine = m.id();
 			}
 		}
-		return new PaginaCampo.Stato(day, ora(p), f.servizio().grado(), Patentini.di(p), f.restano(day), InCorso.occupato(p), out, mine, Rimessa.resta(p.getUUID(), p.level().getGameTime()));
+		return new PaginaCampo.Stato(day, ora(p), f.servizio().grado(), Patentini.di(p), f.restano(day), InCorso.occupato(p), out, mine, Rimessa.resta(p.getUUID(), p.level().getGameTime()), LineaDiTiro.aperto(day, ora(p)), LineaDiTiro.acceso() ? Poligono.prossimo(day + (ora(p) >= Poligono.ALLE ? 1 : 0)) : -1);
 	}
 
 	// ------------------------------------------------------------------ there and back
@@ -137,7 +148,7 @@ final class InCampo implements DialogueOptions.Provider {
 
 	// ------------------------------------------------------------------ who is there
 
-	private static void tiene(ServerLevel city, String key, double u, double v, int turn, Abito dress, Accessorio head, Accessorio hand, Gesto habit, int from, int to) {
+	static void tiene(ServerLevel city, String key, double u, double v, int turn, Abito dress, Accessorio head, Accessorio hand, Gesto habit, int from, int to) {
 		Custodi.tiene(city, "campo/" + key, 9_000, r -> Custodi.ADULTI.test(r) && r.identity().age() >= from && r.identity().age() <= to, (int) Math.floor(Terrequiete.x(u, v)), Terrequiete.livello(), (int) Math.floor(Terrequiete.z(u, v)), Terrequiete.zona().way(turn), dress, head, hand, habit);
 	}
 
@@ -239,7 +250,7 @@ final class InCampo implements DialogueOptions.Provider {
 		if (key == null || !key.startsWith("campo/")) {
 			return;
 		}
-		if (Ferme.serve(p) && (key.endsWith("/capo") || key.endsWith("/sergente") || key.endsWith("/pista"))) {
+		if (Ferme.serve(p) && (key.endsWith("/capo") || key.endsWith("/sergente") || key.endsWith("/pista") || key.endsWith("/direttore"))) {
 			out.add(new DialogueOptions.Option("campo_ordini", Component.translatable(K + "chiedi.ordini"), 0));
 		}
 		out.add(new DialogueOptions.Option("campo_parla", Component.translatable(K + "chiedi.parla"), 1));
@@ -255,7 +266,7 @@ final class InCampo implements DialogueOptions.Provider {
 			return null;
 		}
 		String key = Custodi.chiave(r.id());
-		String who = key == null ? "capo" : key.substring(key.lastIndexOf('/') + 1);
+		String who = key == null ? "capo" : key.startsWith("campo/tiro/") || key.startsWith("campo/aspetta/") ? "soldato" : key.substring(key.lastIndexOf('/') + 1);
 		return DialogueOptions.Reply.of(Spoken.key(K + "dice." + who + "." + Math.floorMod(giorno(p) + r.id().getLeastSignificantBits(), 3L)));
 	}
 
@@ -286,16 +297,40 @@ final class InCampo implements DialogueOptions.Provider {
 		if (!Terrequiete.lavora(day, ora(p)) || Rimessa.di(p.getUUID()) != null) {
 			return;
 		}
+		boolean may = f.inServizio() && f.restano(day) > 0 && Disciplina.di(f) != Disciplina.CONSEGNA;
 		if (action.equals("officina")) {
-			if (Ferme.turno(p, new Manutenzione(p, Terrequiete.zona(), p.getUUID().getLeastSignificantBits() ^ day * 7919L ^ f.servizio().turni()), vote -> {
+			if (may && Ferme.turno(p, new Manutenzione(p, Terrequiete.zona(), p.getUUID().getLeastSignificantBits() ^ day * 7919L ^ f.servizio().turni()), vote -> {
 			})) {
 				chiude(p);
 			}
 			return;
 		}
+		if (action.equals("tiro") && may && LineaDiTiro.aperto(day, ora(p))) {
+			AlBersaglio range = AlBersaglio.chiede(p, Patentini.regole(p), p.getUUID().getLeastSignificantBits() ^ day * 7919L ^ f.servizio().turni());
+			if (range == null) {
+				p.sendSystemMessage(Component.translatable(AlBersaglio.T + "pieno").withStyle(ChatFormatting.YELLOW));
+			} else if (Ferme.turno(p, range, vote -> {
+			})) {
+				if (range.fogli() != null) {
+					Pagine.mostra(p, "quesito:");
+				} else {
+					chiude(p);
+				}
+			}
+			return;
+		}
+		if (action.equals("tiro_mezzo") && may && LineaDiTiro.aperto(day, ora(p)) && Patentini.ha(p, Patentino.CINGOLI)) {
+			VehicleEntity v = Rimessa.presta(p, city, ParcoMezzi.di("cingoli"), -1);
+			if (v != null && !Ferme.turno(p, new TiroMezzo(p, v), vote -> {
+			})) {
+				Rimessa.rende(p.getUUID());
+			}
+			chiude(p);
+			return;
+		}
 		if (action.startsWith("prova_")) {
 			Patentino what = Patentino.di(action.substring(6));
-			if (what == null || ParcoMezzi.prova(what, f.servizio().grado(), Patentini.di(p)) != ParcoMezzi.Esito.SI || f.restano(day) <= 0) {
+			if (what == null || ParcoMezzi.prova(what, f.servizio().grado(), Patentini.di(p)) != ParcoMezzi.Esito.SI || !may) {
 				return;
 			}
 			VehicleEntity v = Rimessa.presta(p, city, ParcoMezzi.scuola(what), -1);

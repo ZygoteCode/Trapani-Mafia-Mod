@@ -12,6 +12,7 @@ import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.city.ZoneMilitari;
 import it.trapanimafia.world.city.ZoneMilitari.Zona;
+import it.trapanimafia.world.gen.monument.CampoManovra;
 import it.trapanimafia.world.live.SetUps;
 
 import java.io.IOException;
@@ -49,6 +50,9 @@ public final class CerimoniaGente {
 			}
 			if (what.startsWith("residuato@")) {
 				out.addAll(Residuato.cose(CityRepository.get(), sgombero(what, day)));
+			}
+			if (what.equals("poligono")) {
+				out.addAll(LineaDiTiro.cose(java.util.Set.of("1/1", "0/0")));
 			}
 			if (what.equals("lungomare")) {
 				out.addAll(GiornataAria.cose(CityRepository.get()));
@@ -283,6 +287,27 @@ public final class CerimoniaGente {
 		return out;
 	}
 
+	/** The two ranges in use: three of the regiment at the first benches, who plays at the fifth, who runs it, the red flag; the tracked one on its place, the turret to a silhouette. In poligono-mezzi.json and poligono-bandiera.json. */
+	private static List<Uno> poligono() {
+		List<Uno> out = new ArrayList<>();
+		double y = Terrequiete.livello();
+		for (int lane : new int[] {0, 1, 2, 4}) {
+			double[] p = Tiro.posto(lane), c = Tiro.centro(lane, lane == 4);
+			out.add(new Uno(Terrequiete.x(p[0], p[1]), y, Terrequiete.z(p[0], p[1]), Terrequiete.yaw(c[0] - p[0], c[1] - p[1]), lane == 4 ? null : Abito.MIMETICA, Accessorio.CUFFIE_ANTIRUMORE, Accessorio.FUCILE_SCUOLA, null, Gesto.MIRA, 20, 34, false));
+		}
+		out.add(new Uno(Terrequiete.x(26, 56), y, Terrequiete.z(26, 56), yaw(Terrequiete.zona().way(0)), Abito.MIMETICA, Accessorio.BERRETTO_MIMETICO, Accessorio.TACCUINO, null, null, 36, 54, false));
+		out.add(new Uno(Terrequiete.x(20, 55), y, Terrequiete.z(20, 55), yaw(Terrequiete.zona().way(0)), Abito.MIMETICA, Accessorio.BERRETTO_MIMETICO, null, null, Gesto.BRACCIA_CONSERTE, 20, 34, false));
+		Bersagli.Bersaglio b = Bersagli.di(1).get(3);
+		double u = CampoManovra.PIAZZOLE[1], v = 141.5, du = b.mezzo() - u, dv = b.v() - v;
+		java.util.Map<String, Object> one = new java.util.HashMap<>(mezzo(it.trapanimafia.vehicles.VehicleType.CINGOLATO, 0, Terrequiete.x(u, v), y, Terrequiete.z(u, v), Terrequiete.yaw(0, 1), 0, true));
+		one.put("turn", Map.of("torre", new double[] {0, Math.toDegrees(Math.atan2(du, dv)), 0}, "canna", new double[] {-Bersagli.alzo(Math.hypot(du, dv)), 0, 0}));
+		mezzi("poligono", List.of(one));
+		System.out.printf("PIAZZOLA %.1f %.1f bersaglio %.1f %.1f, giro %.1f alzo %.1f%n", Terrequiete.x(u, v), Terrequiete.z(u, v), Terrequiete.x(b.mezzo(), b.v()), Terrequiete.z(b.mezzo(), b.v()), Math.toDegrees(Math.atan2(du, dv)), Bersagli.alzo(Math.hypot(du, dv)));
+		MiraProva.main(new String[0]);
+		drappo("poligono", Terrequiete.zona().x(CampoManovra.BANDIERA_U, CampoManovra.BANDIERA_V), y, Terrequiete.zona().z(CampoManovra.BANDIERA_U, CampoManovra.BANDIERA_V), 1, Drappo.ROSSA);
+		return out;
+	}
+
 	/** One of the police and two of the regiment on their street, and somebody who has stopped them: "ronda@centro,3" (the place, and how far along the way). */
 	private static List<Uno> ronda(String what) {
 		String[] v = what.substring(6).split(",");
@@ -364,6 +389,9 @@ public final class CerimoniaGente {
 		}
 		if (what.equals("terrequiete")) {
 			return terrequiete();
+		}
+		if (what.equals("poligono")) {
+			return poligono();
 		}
 		if (what.startsWith("ronda@")) {
 			return ronda(what);
@@ -550,9 +578,13 @@ public final class CerimoniaGente {
 	}
 
 	private static void drappo(String name, int px, double y, int pz, double high) {
+		drappo(name, px, y, pz, high, null);
+	}
+
+	private static void drappo(String name, int px, double y, int pz, double high, int[] colours) {
 		List<Object> faces = new ArrayList<>();
 		if (high > 0) {
-			for (Drappo.Faccia f : Drappo.disegno(px + 0.5, y, pz + 0.5, high, 31.7, CityWeather.Wind.MAESTRALE)) {
+			for (Drappo.Faccia f : colours == null ? Drappo.disegno(px + 0.5, y, pz + 0.5, high, 31.7, CityWeather.Wind.MAESTRALE) : Drappo.disegno(px + 0.5, y, pz + 0.5, high, 31.7, CityWeather.Wind.MAESTRALE, colours)) {
 				faces.add(List.of(f.punti(), String.format("#%06x", f.colore())));
 			}
 		}

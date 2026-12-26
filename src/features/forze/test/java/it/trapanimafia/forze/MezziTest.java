@@ -390,12 +390,12 @@ class MezziTest {
 	@Test
 	void theSheet() throws Exception {
 		Map<String, Pagina> all = new LinkedHashMap<>();
-		all.put("nuovo", PaginaCampo.prima(new PaginaCampo.Stato(LUNEDI, 9, 0, 0, 2, false, Set.of(), null, -1)));
-		all.put("caporale", PaginaCampo.prima(new PaginaCampo.Stato(LUNEDI, 9, 1, 0, 2, false, Set.of("camion"), null, -1)));
-		all.put("esperto", PaginaCampo.prima(new PaginaCampo.Stato(LUNEDI, 9, 3, 3, 0, false, Set.of(), null, -1)));
-		all.put("fuori", PaginaCampo.prima(new PaginaCampo.Stato(LUNEDI, 9, 3, 3, 0, false, Set.of("ruote"), "ruote", 3_000)));
-		all.put("notte", PaginaCampo.prima(new PaginaCampo.Stato(LUNEDI, 22, 3, 3, 0, false, Set.of(), null, -1)));
-		all.put("occupato", PaginaCampo.prima(new PaginaCampo.Stato(LUNEDI, 9, 3, 3, 1, true, Set.of(), null, -1)));
+		all.put("nuovo", PaginaCampo.prima(new PaginaCampo.Stato(LUNEDI, 9, 0, 0, 2, false, Set.of(), null, -1, false, LUNEDI + 1)));
+		all.put("caporale", PaginaCampo.prima(new PaginaCampo.Stato(LUNEDI, 9, 1, 0, 2, false, Set.of("camion"), null, -1, false, LUNEDI + 1)));
+		all.put("esperto", PaginaCampo.prima(new PaginaCampo.Stato(LUNEDI, 9, 3, 3, 0, false, Set.of(), null, -1, false, LUNEDI + 1)));
+		all.put("fuori", PaginaCampo.prima(new PaginaCampo.Stato(LUNEDI, 9, 3, 3, 0, false, Set.of("ruote"), "ruote", 3_000, false, LUNEDI + 1)));
+		all.put("notte", PaginaCampo.prima(new PaginaCampo.Stato(LUNEDI, 22, 3, 3, 0, false, Set.of(), null, -1, false, LUNEDI + 1)));
+		all.put("occupato", PaginaCampo.prima(new PaginaCampo.Stato(LUNEDI, 9, 3, 3, 1, true, Set.of(), null, -1, false, LUNEDI + 1)));
 		PagineScritte.scrive("campo_manovra", all);
 		Set<String> keys = new HashSet<>();
 		all.values().forEach(p -> p.voci().forEach(v -> chiavi(v.testo(), keys)));

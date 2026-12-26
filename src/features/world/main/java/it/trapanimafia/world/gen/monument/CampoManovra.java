@@ -42,11 +42,13 @@ public final class CampoManovra extends Monument {
 	static final int[] AVVALLAMENTO = {-70, 88, -48, 91}, GRADONE = {-36, 90, -29, 95};
 	/** The short range: the lanes, five blocks one from the other, from the left cell of the first bench; the row of the benches; those of the near and of the far targets; the foot of the bank behind them. */
 	public static final int CORSIE = 6, CORSIA_U = 13, CORSIA_PASSO = 5, LINEA_V = 61, VICINI_V = 86, LONTANI_V = 111;
+	/** The pole of the red flag. */
+	public static final int BANDIERA_U = 28, BANDIERA_V = 51;
 	private static final int TIRO_U0 = 11, TIRO_U1 = 40, ARGINE_V0 = 117, ARGINE_V1 = 129;
 	/** The long range, for what is aimed from a vehicle: where one stops, the rows of the targets, the bank that closes it. */
 	public static final int[] PIAZZOLE = {-84, -52, -20}, BERSAGLI_V = {172, 186, 200};
 	public static final int PIAZZOLA_V0 = 137, PIAZZOLA_V1 = 146;
-	private static final int BANCO_V0 = 206, BANCO_V1 = 220;
+	public static final int BANCO_V0 = 206, BANCO_V1 = 220;
 	/** The terrace of who has come to see, over the bank between the long range and the olives. */
 	public static final int TERRAZZA_U0 = 7, TERRAZZA_U1 = 12, TERRAZZA_V0 = 146, TERRAZZA_V1 = 168, TERRAZZA_ALTA = 4;
 	private static final int[][] OLIVI = {{19, 150}, {27, 146}, {35, 152}, {20, 162}, {29, 160}, {37, 165}, {18, 175}, {26, 173}, {34, 178}, {21, 187}, {30, 186}, {37, 191}, {17, 198}, {26, 200}, {34, 203}, {22, 211}, {31, 213}};
@@ -312,8 +314,9 @@ public final class CampoManovra extends Monument {
 		}
 	}
 
+	/** Where the grass is kept short: near what is built, and all along the lanes of the short range, that one may see the sheets. */
 	private static boolean vicinoCase(int u, int v) {
-		return v <= 19 || u <= OFFICINA_U1 + 1 && v <= OFFICINA_V1 + 1 || u >= TIRO_U0 - 2 && v < 66;
+		return u >= TIRO_U0 - 1 && u <= TIRO_U1 + 1 && v < ARGINE_V0 || v <= 19 || u <= OFFICINA_U1 + 1 && v <= OFFICINA_V1 + 1 || u >= TIRO_U0 - 2 && v < 66;
 	}
 
 	/** The place to aim from a column is of, from 1, or nothing. */
@@ -545,6 +548,7 @@ public final class CampoManovra extends Monument {
 			metti("banco_tiro", u, 1, LINEA_V, 0, 2, 1).metti("numero_corsia_" + (k + 1), u, 3, 62, 2, 1, 1).metti("sedia_moderna", u + 1, 60, 0);
 			metti("bersaglio_carta", u, 1, VICINI_V, 2, 1, 2).metti("bersaglio_carta", u + 1, 1, LONTANI_V, 2, 1, 2);
 		}
+		metti("asta_bandiera", BANDIERA_U, 1, BANDIERA_V, 2, 1, 9); // for the red one
 		metti("regole_poligono", 22, 1, 55, 2, 2, 2).metti("cassetta_soccorso", TIRO_U1, 1, 55, 2, 1, 2).metti("estintore", TIRO_U1 - 1, 55, 2);
 		for (int k = 0; k <= CORSIE; k++) {
 			metti("sacchi_sabbia", TIRO_U0 + CORSIA_PASSO * k, 63, 2);

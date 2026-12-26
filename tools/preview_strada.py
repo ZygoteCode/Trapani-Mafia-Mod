@@ -637,7 +637,7 @@ def main(argv):
     if len(argv) < 6:
         print(__doc__)
         return
-    name, numbers, rest = argv[0], [float(v) for v in argv[1:6]], [a for a in argv[6:] if not a.startswith(("figure=", "acqua=", "fuoco=", "sbuffo=", "fiamma=", "getto=", "dentro=", "mese="))]
+    name, numbers, rest = argv[0], [float(v) for v in argv[1:6]], [a for a in argv[6:] if not a.startswith(("figure=", "acqua=", "fuoco=", "sbuffo=", "fiamma=", "getto=", "dentro=", "mese=", "fov="))]
     figures = [a[7:] for a in argv[6:] if a.startswith("figure=")]
     for a in argv[6:]:
         if a.startswith("acqua="):  # the colour of the water in the biome, #rrggbb
@@ -662,7 +662,7 @@ def main(argv):
     for path in figures:
         with open(path, encoding="utf-8") as f:
             scene.figures += json.load(f)
-    scene.picture(numbers[:3], numbers[3], numbers[4], size).save(out)
+    scene.picture(numbers[:3], numbers[3], numbers[4], size, next((float(a[4:]) for a in argv[6:] if a.startswith("fov=")), 70)).save(out)
     print(out)
 
 

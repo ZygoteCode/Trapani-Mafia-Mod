@@ -25,6 +25,7 @@ public final class ForzeClient implements ClientModInitializer {
 		Pattuglia.register();
 		Vetri.register();
 		Costa.register();
+		Mirino.register();
 		PhoneApps.register(new PaginaApp("concorsi", Component.translatable("trapani_mafia.phone.app.concorsi"), 0xFF4F5A7C, "Con", 24, null, 0));
 		EntityRendererProvider<Schiera> none = NoopRenderer::new; // one sees who is in it
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(ForzeFeature.SCHIERA), none);

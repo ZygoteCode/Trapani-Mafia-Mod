@@ -24,7 +24,9 @@ final class Quesiti {
 		/** Of the volunteers of the Protezione civile. */
 		RADIO(4), POMPA(4), APPELLO(3), VEDETTA(3),
 		/** Of the sea: the echo sounder, the places one sees from the bridge, the fish on the ruler ({@link QuesitiMare}). */
-		FONDALE(2), ORIZZONTE(2), PESCA(4);
+		FONDALE(2), ORIZZONTE(2), PESCA(4),
+		/** Before one takes a place at the range: what the board on the wall says ({@link Tiro}). */
+		REGOLE(3);
 
 		final int quante;
 
@@ -42,7 +44,7 @@ final class Quesiti {
 	}
 
 	/** Which answer is the right one to each question of the lessons ("lezione.N", answers ".1" to ".3"), and of the examinations. */
-	static final int[] LEZIONE = {2, 1, 3, 1, 2, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3}, ESAME = {2, 3, 1, 2, 3, 1, 2, 1, 3, 2};
+	static final int[] LEZIONE = {2, 1, 3, 1, 2, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3, 2, 1, 3}, ESAME = {2, 3, 1, 2, 3, 1, 2, 1, 3, 2}, REGOLE = {1, 3, 2, 1, 2, 3};
 	/** What the answers of the talk are worth. */
 	static final int[][] COLLOQUIO = {{1, 2, 0}, {2, 0, 1}, {0, 2, 1}, {1, 2, 0}, {2, 1, 0}, {0, 1, 2}, {2, 0, 1}, {1, 0, 2}};
 
@@ -94,6 +96,10 @@ final class Quesiti {
 			case COLLOQUIO -> {
 				int q = pesca(COLLOQUIO.length, seed, n);
 				yield scritta("colloquio", q, COLLOQUIO[q]);
+			}
+			case REGOLE -> {
+				int q = pesca(REGOLE.length, seed, n);
+				yield scritta("regole", q, una(REGOLE[q] - 1));
 			}
 			case ACCOGLIENZA -> arrivo(rng);
 			case MANUTENZIONE -> controllo(n, rng);

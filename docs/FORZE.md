@@ -251,7 +251,7 @@ Area addestrativa inventata (`zone_militari.json`, tipo `addestramento`): non es
 | corpo di guardia, aula, consegna, infermeria | da 8 a 34, file 7–17 |
 | anello d'asfalto, 300 blocchi | intorno a (−52, 93) |
 | sterrato: sei dossi, un avvallamento, un gradone | dentro l'anello |
-| linea di tiro e terrapieno | da 11 a 41, file 57–129 (si usano nel blocco del poligono) |
+| linea di tiro e terrapieno | da 11 a 41, file 57–129 |
 | tre piazzole e terrapieno lungo | file 137–220 |
 | ulivi della cooperativa, terrazza di chi guarda | in fondo a destra |
 
@@ -275,6 +275,19 @@ Ci si arriva dal foglio degli ordini in cortile («Sali sul camion per Terrequie
 
 ### L'officina
 `Manutenzione`: quattro cose da guardare girando intorno al mezzo, con lo stesso foglio di prima; quello che non va si rimette a posto tenendo premuto il tasto per abbassarsi e lasciandolo quando il segno è nel verde. Vale come turno, in cortile e a Terrequiete.
+
+## Il poligono [FA-23, FA-47]
+Dentro Terrequiete, quindi inventato come il resto. In uso il martedì e il giovedì dalle 8:30 alle 12:30 (`Poligono`, pura), mai nei giorni di festa o di silenzio: bandiera rossa sull'asta (`Bandiera`, stesso drappo delle altre), cartello e transenne sulla strada, avviso nella pagina della viabilità (`Ordinanze.register`), una voce nell'agenda di chi serve. I colpi si sentono da vicino uno per uno, fra 120 e 600 blocchi come un'eco dalla parte giusta, più forti sottovento.
+
+### I fogli di carta
+- **Prima le regole**: tre domande sul tabellone, una volta sola (`Quesiti.Serie.REGOLE`).
+- **L'attrezzo** (`FucileScuola`) è arancione, con il tappo blu, ed esiste solo durante il turno: fuori dalla linea non fa niente e sparisce dalle tasche.
+- **Il tiro** (`Tiro`, pura): una retta dall'occhio al foglio, otto cerchi (da dieci a tre punti, uno sulla carta nuda), nessun dato vero. Cinque colpi al foglio vicino (25 blocchi), cinque a quello in fondo (50). `Mira.respiro` muove davvero la vista: largo appena si guarda, fermo dopo un secondo, di nuovo largo dopo cinque. Il server giudica con lo sguardo del momento in cui si lascia il tasto.
+- **La sicurezza è una regola del gioco**: chi si gira oltre 32 gradi con l'attrezzo in mano viene richiamato, la seconda volta esce; se c'è qualcuno oltre la linea, persona o cane, «Cessate» vale per tutti (`LineaDiTiro.oltre`).
+- **Il foglio** torna con i buchi disegnati; con 70 punti il turno vale il massimo.
+
+### Il cingolato
+Con il patentino dei cingoli, negli stessi orari: sei colpi di prova da una delle tre piazzole (`TiroMezzo`). Da fermo, chi guida sale in torretta: la vista si avvicina, un riquadro dice dove guarda la canna, quattro tacche dicono dove passa il colpo a 25, 40, 55 e 70 metri. La traiettoria è un arco lento (`Bersagli`, pura), fumo alla bocca e polvere dove cade. Quello che finirebbe di là dal terrapieno non parte: `PoligonoTest` prova ogni direzione della torretta. Le sagome cadute restano giù fino alla mattina dopo.
 
 ## La naia [FA-16, FA-17]
 `Leva`: hanno fatto la leva gli uomini nati prima del 1986 (settanta su cento; diciotto riformati, dodici obiettori se nati dal 1952). Le quote sono di gioco. Si può chiedere al bar, il giorno delle cerimonie, al tavolo del Circolo, e altrove a uno su cinque. Trentuno battute: chi vide la prima neve, chi cuciva bottoni, chi fece l'obiettore con gli anziani, chi aspettò tredici mesi; i giovani dicono che adesso è volontario. **Nessuna meccanica di leva**: è solo un ricordo. Due schede nell'app Storia, con le fonti: la leva sospesa dal 1° gennaio 2005 e il 4 novembre.

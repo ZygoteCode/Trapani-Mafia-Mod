@@ -141,6 +141,8 @@ public enum Gesto {
 	TROMBONE(32, Come.WALKING),
 	/** Plays the bass flugelhorn, held upright before the chest. */
 	FLICORNO(32, Come.WALKING),
+	/** Stands behind a bench and aims with both arms, breathing slowly. */
+	MIRA(80, Come.STILL),
 	/** Waves a little flag over the head. */
 	AGITA(24, Come.WALKING),
 	/** Works at a bench with both hands, a tool in one. */

@@ -8,11 +8,13 @@ import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.forze.Cerimonia;
 import it.trapanimafia.forze.Drappo;
 import it.trapanimafia.forze.Orario;
+import it.trapanimafia.forze.Poligono;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.city.ZoneMilitari;
 import it.trapanimafia.world.city.ZoneMilitari.Zona;
+import it.trapanimafia.world.gen.monument.CampoManovra;
 import it.trapanimafia.world.gen.monument.ZonaMilitare;
 import it.trapanimafia.world.live.Pieces;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
@@ -57,6 +59,11 @@ final class Bandiera {
 		for (Zona z : ZoneMilitari.aperte()) {
 			asta(context, mc, level, eye, z.id(), z.x(0, ZonaMilitare.ASTA_V), z.z(0, ZonaMilitare.ASTA_V), z.varco(), Orario.bandiera(day, hour), day);
 		}
+		// the red one of the range: up before the first shot, down after the last
+		Zona range = it.trapanimafia.forze.Terrequiete.zona();
+		if (range != null && it.trapanimafia.forze.Sistema.POLIGONO.acceso()) {
+			asta(context, mc, level, eye, "poligono", range.x(CampoManovra.BANDIERA_U, CampoManovra.BANDIERA_V), range.z(CampoManovra.BANDIERA_U, CampoManovra.BANDIERA_V), range.varco(), Poligono.bandiera(day, hour), day, Drappo.ROSSA);
+		}
 		// the pole that is put up in the square for the two ceremonies: where there is no pole there is no flag
 		double square = Cerimonia.bandiera(day, hour);
 		if (square > 0 && Math.hypot(eye.x - Cerimonia.ASTA[0], eye.z - Cerimonia.ASTA[1]) < LONTANO && level.getBlockState(new BlockPos(Cerimonia.ASTA[0], CityTerrain.standY(Cerimonia.ASTA[0], Cerimonia.ASTA[1]) + 4, Cerimonia.ASTA[1])).is(Pieces.block("asta_bandiera"))) {
@@ -66,6 +73,10 @@ final class Bandiera {
 
 	/** The cloth on a pole: {@code under} the column whose ground it stands on. */
 	private static void asta(LevelSubmitContext context, Minecraft mc, ClientLevel level, Vec3 eye, String id, int px, int pz, int[] under, double high, long day) {
+		asta(context, mc, level, eye, id, px, pz, under, high, day, null);
+	}
+
+	private static void asta(LevelSubmitContext context, Minecraft mc, ClientLevel level, Vec3 eye, String id, int px, int pz, int[] under, double high, long day, int[] colours) {
 		if (high <= 0 || Math.hypot(eye.x - px, eye.z - pz) > LONTANO) {
 			return;
 		}
@@ -77,7 +88,7 @@ final class Bandiera {
 			SUOLO.put(id, ground = CityTerrain.standY(under[0], under[1]));
 		}
 		double seconds = (level.getGameTime() + mc.getDeltaTracker().getGameTimeDeltaPartialTick(false)) / 20.0;
-		List<Drappo.Faccia> cloth = Drappo.disegno(px + 0.5, ground, pz + 0.5, high, seconds, CityWeather.of(day));
+		List<Drappo.Faccia> cloth = colours == null ? Drappo.disegno(px + 0.5, ground, pz + 0.5, high, seconds, CityWeather.of(day)) : Drappo.disegno(px + 0.5, ground, pz + 0.5, high, seconds, CityWeather.of(day), colours);
 		int light = LightCoordsUtil.pack(level.getBrightness(LightLayer.BLOCK, new BlockPos(px, ground + 6, pz)), 15);
 		context.submitNodeCollector().submitCustomGeometry(context.poseStack(), RenderTypes.entityCutout(WHITE), (last, out) -> {
 			for (Drappo.Faccia f : cloth) {

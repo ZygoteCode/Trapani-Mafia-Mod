@@ -19,6 +19,8 @@ public final class ForzeSuoni {
 	public static SoundEvent GIURO, APPLAUSI;
 	/** The siren of the town, the pump at work, a thud from very far. */
 	public static SoundEvent SIRENA, POMPA, LONTANO;
+	/** The range: a crack, the same from afar, the tube of the tracked one, a shape that goes down. */
+	public static SoundEvent COLPO, LONTANI, TIRO, LEGNO;
 
 	private ForzeSuoni() {
 	}
@@ -40,6 +42,10 @@ public final class ForzeSuoni {
 		SIRENA = TrapaniSounds.register("sirena_allerta");
 		POMPA = TrapaniSounds.register("pompa_idrovora");
 		LONTANO = TrapaniSounds.register("colpo_lontano");
+		COLPO = TrapaniSounds.register("colpo_scuola");
+		LONTANI = TrapaniSounds.register("colpi_lontani");
+		TIRO = TrapaniSounds.register("tiro_mezzo");
+		LEGNO = TrapaniSounds.register("bersaglio_legno");
 	}
 
 	public static SoundEvent di(Squillo s) {

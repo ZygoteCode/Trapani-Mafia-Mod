@@ -15,6 +15,8 @@ public final class Drappo {
 	public static final double PIEDE = 1.4, CIMA = 8.5;
 	private static final int STRISCE = 12, FILE = 3;
 	private static final int[] COLORI = {0x2C8A4B, 0xF2F0E8, 0xC4342D};
+	/** The plain red one of the range (phase 28 [FA-23]). */
+	public static final int[] ROSSA = {0xC4342D, 0xCB3A32, 0xC4342D};
 
 	/** Four corners and a colour. */
 	public record Faccia(double[][] punti, int colore) {
@@ -49,6 +51,10 @@ public final class Drappo {
 	 * @param high how high it is on it, from 0 to 1
 	 */
 	public static List<Faccia> disegno(double x, double y, double z, double high, double seconds, Wind wind) {
+		return disegno(x, y, z, high, seconds, wind, COLORI);
+	}
+
+	public static List<Faccia> disegno(double x, double y, double z, double high, double seconds, Wind wind, int[] colours) {
 		List<Faccia> out = new ArrayList<>(STRISCE * FILE);
 		double[][][] net = new double[STRISCE + 1][FILE + 1][];
 		double pull = teso(wind), quick = 2.2 + 4.2 * pull;
@@ -67,7 +73,7 @@ public final class Drappo {
 		}
 		for (int i = 0; i < STRISCE; i++) {
 			for (int j = 0; j < FILE; j++) {
-				out.add(new Faccia(new double[][] {net[i][j], net[i + 1][j], net[i + 1][j + 1], net[i][j + 1]}, COLORI[i * 3 / STRISCE]));
+				out.add(new Faccia(new double[][] {net[i][j], net[i + 1][j], net[i + 1][j + 1], net[i][j + 1]}, colours[i * 3 / STRISCE]));
 			}
 		}
 		return out;

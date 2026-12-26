@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "it.trapanimafia.forze.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"AbstractClientPlayerMixin",
+		"PlayerMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

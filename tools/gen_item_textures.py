@@ -1285,6 +1285,29 @@ def aeroplanino_carta():
     return s
 
 
+def fucile_addestramento():
+    """The orange thing one learns to aim with (phase 28 [FA-23]): the stock below on the left, the wooden part, a blue plug at its end above on the right; the short tube one looks through."""
+    s = Sprite(2818)
+    orange, light, deep, wood = (216, 112, 52), (238, 148, 84), (164, 76, 34), (206, 164, 112)
+    for k in range(13):
+        x, y = 1 + k, 13 - k
+        if k < 4:
+            s.px(x, y, orange); s.px(x + 1, y, deep); s.px(x, y + 1, orange); s.px(x + 1, y + 1, deep); s.px(x, y - 1, light)
+        elif k < 8:
+            s.px(x, y, orange); s.px(x + 1, y, deep); s.px(x, y - 1, light)
+        elif k < 11:
+            s.px(x, y, wood); s.px(x + 1, y, (176, 134, 86))
+        else:
+            s.px(x, y, orange)
+    s.px(6, 10, deep); s.px(7, 11, deep); s.px(6, 11, deep)
+    for k in range(4):
+        s.px(4 + k, 7 - k, (52, 60, 68))
+    s.px(8, 3, (92, 158, 206))
+    s.px(14, 1, (54, 112, 178)); s.px(14, 0, (92, 150, 210)); s.px(15, 0, (54, 112, 178)); s.px(15, 1, (36, 84, 140))
+    s.outline((58, 34, 20))
+    return s
+
+
 def nastro_zefira():
     """The ribbon of a sailor's cap with the name of the ship (phase 28 [FA-39]): blue, gold where one reads, its two ends hanging."""
     s = Sprite(2817)
@@ -1468,7 +1491,7 @@ ITEMS = {
     "phone": {"telefono": telefono},
     "missions": {"pizzino": pizzino, "pacco": pacco},
     "events": {"cartolina_liberty": cartolina_liberty, "pacco_consegna": pacco_consegna},
-    "forze": {"cartolina_repubblica": cartolina_repubblica, "cartolina_giuramento": cartolina_giuramento, "aeroplanino_carta": aeroplanino_carta, "nastro_zefira": nastro_zefira, "tessera_operatore": tessera_operatore, "attestato_servizio_civile": lambda: attestato(2814, (47, 111, 168)),
+    "forze": {"cartolina_repubblica": cartolina_repubblica, "cartolina_giuramento": cartolina_giuramento, "aeroplanino_carta": aeroplanino_carta, "nastro_zefira": nastro_zefira, "fucile_addestramento": fucile_addestramento, "tessera_operatore": tessera_operatore, "attestato_servizio_civile": lambda: attestato(2814, (47, 111, 168)),
               "attestato_protezione_civile": lambda: attestato(2815, (224, 123, 44))},
     "vehicles": {"chiavi_motorino": chiavi((200, 54, 46)), "chiavi_utilitaria": chiavi((46, 95, 168)),
                  "chiavi_motocarro": chiavi((78, 138, 74)), "tanica_benzina": tanica_benzina, "foglio_rosa": foglio_rosa, "patente_guida": patente_guida,

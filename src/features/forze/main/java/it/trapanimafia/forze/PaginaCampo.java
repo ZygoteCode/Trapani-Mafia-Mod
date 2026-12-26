@@ -20,8 +20,9 @@ final class PaginaCampo {
 	 * @param turni    how many shifts they can still do today
 	 * @param fuori    the ones that are out, by name
 	 * @param mio      the one they have out, or null; {@code resta} the ticks they may still keep it
+	 * @param poligono whether the range is in use now; {@code prossimo} the next day it is, or -1
 	 */
-	record Stato(long giorno, double ora, int grado, int imparato, int turni, boolean occupato, Set<String> fuori, String mio, long resta) {
+	record Stato(long giorno, double ora, int grado, int imparato, int turni, boolean occupato, Set<String> fuori, String mio, long resta, boolean poligono, long prossimo) {
 	}
 
 	private PaginaCampo() {
@@ -29,6 +30,19 @@ final class PaginaCampo {
 
 	static Component t(String key, Object... args) {
 		return Component.translatable(K + key, args);
+	}
+
+	/** The two sheets of paper, and how it went. */
+	static Pagina tiro(java.util.List<Tiro.Colpo> all) {
+		int points = Tiro.punti(all);
+		Pagina.Penna w = new Pagina.Penna().titolo(t("tiro")).disegno(Tiro.fogli(all)).dato(t("tiro.vicino"), Component.literal(String.valueOf(Tiro.punti(all.subList(0, Math.min(all.size(), Tiro.VICINI))))))
+				.dato(t("tiro.lontano"), Component.literal(String.valueOf(Tiro.punti(all.subList(Math.min(all.size(), Tiro.VICINI), all.size())))));
+		if (points >= 85) {
+			w.buono(t("tiro.scelto", points));
+		} else {
+			w.avviso(t("tiro.totale", points));
+		}
+		return w.piccolo(t("tiro.nota")).tasto(t("tiro.piega"), "tiro:piega").pagina("tiro");
 	}
 
 	static Pagina prima(Stato s) {
@@ -67,6 +81,15 @@ final class PaginaCampo {
 			}
 		}
 		w.riga();
+		// -- the range
+		if (s.poligono && s.turni > 0) {
+			w.tasto(t("tasto.tiro"), "campo:tiro");
+			if ((s.imparato & Patentino.CINGOLI.bit()) != 0 && !s.fuori.contains("cingoli")) {
+				w.tasto(t("tasto.tiro_mezzo"), "campo:tiro_mezzo");
+			}
+		} else if (s.prossimo >= 0) {
+			w.dato(t("poligono"), s.prossimo == s.giorno ? t("poligono.oggi") : it.trapanimafia.phone.Agenda.data(s.prossimo));
+		}
 		if (s.turni > 0) {
 			w.tasto(t("tasto.officina"), "campo:officina");
 		} else {

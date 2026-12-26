@@ -87,6 +87,11 @@ abstract class Lavoro {
 		return Math.hypot(chi.getX() - mx, chi.getZ() - mz) > raggio;
 	}
 
+	/** Whether it is done aboard something that has been lent for it: when that is fetched, it is over. */
+	boolean conMezzo() {
+		return false;
+	}
+
 	/** The sheets with questions that are open now, or null. */
 	Fogli fogli() {
 		return null;

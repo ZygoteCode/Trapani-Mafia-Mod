@@ -16,10 +16,10 @@ import java.util.List;
  * the days of the week, whether only in summer, the hours, the vehicles it stops (all, or a kind) and the fine; who drives against it under the eyes of a
  * vigile is warned, then fined.
  */
-final class Ordinanze {
+public final class Ordinanze {
 	static final String FILE = "/data/trapani_mafia/servizi/ordinanze.json";
 
-	record Ordinanza(String id, String street, List<Integer> weekdays, boolean summer, double from, double to, List<String> vehicles, long fine, String reason) {
+	public record Ordinanza(String id, String street, List<Integer> weekdays, boolean summer, double from, double to, List<String> vehicles, long fine, String reason) {
 		/** Whether it stops a kind of vehicle (its name, as VehicleType says it). */
 		boolean stops(String kind) {
 			return vehicles.contains("tutti") || vehicles.contains(kind);
@@ -27,6 +27,17 @@ final class Ordinanze {
 	}
 
 	static final List<Ordinanza> ALL = load();
+	/** Those of a day alone, that somebody else has asked for: an exercise, a range (phase 28). */
+	private static final List<java.util.function.LongFunction<List<Ordinanza>>> ALTRE = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+	/** Whoever needs a street shut on some days says which, day by day: the same for the same day. */
+	public static void register(java.util.function.LongFunction<List<Ordinanza>> more) {
+		ALTRE.add(more);
+	}
+
+	private static List<Ordinanza> altre(long day) {
+		return ALTRE.isEmpty() ? List.of() : ALTRE.stream().flatMap(f -> f.apply(day).stream()).toList();
+	}
 
 	private Ordinanze() {
 	}
@@ -62,13 +73,18 @@ final class Ordinanze {
 
 	/** The ordinances of a day, in the order of their hours. */
 	static List<Ordinanza> of(long day) {
-		return ALL.stream().filter(o -> today(o, day)).sorted(java.util.Comparator.comparingDouble(Ordinanza::from)).toList();
+		return java.util.stream.Stream.concat(ALL.stream().filter(o -> today(o, day)), altre(day).stream()).sorted(java.util.Comparator.comparingDouble(Ordinanza::from)).toList();
 	}
 
 	/** The ordinance that stops a kind of vehicle in a street at an hour of a day, or null. */
 	static Ordinanza against(String street, String kind, long day, double hour) {
 		for (Ordinanza o : ALL) {
 			if (o.street().equals(street) && o.stops(kind) && active(o, day, hour)) {
+				return o;
+			}
+		}
+		for (Ordinanza o : altre(day)) {
+			if (o.street().equals(street) && o.stops(kind) && hour >= o.from() && hour < o.to()) {
 				return o;
 			}
 		}

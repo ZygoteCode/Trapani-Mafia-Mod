@@ -8,6 +8,8 @@ import net.minecraft.server.level.ServerPlayer;
 
 /** What who plays has learned to drive in the training ground (phase 28 [FA-41]): kept with them, also when they leave the service. Server thread. */
 final class Patentini {
+	/** The bit of who knows the rules of the range [FA-23]. */
+	static final int REGOLE = 1 << 8;
 	private static AttachmentType<Integer> patentini;
 
 	private Patentini() {
@@ -23,6 +25,15 @@ final class Patentini {
 
 	static boolean ha(ServerPlayer p, Patentino what) {
 		return (di(p) & what.bit()) != 0;
+	}
+
+	/** Whether they have learned the rules of the range. */
+	static boolean regole(ServerPlayer p) {
+		return (di(p) & REGOLE) != 0;
+	}
+
+	static void sa(ServerPlayer p) {
+		p.setAttached(patentini, di(p) | REGOLE);
 	}
 
 	static void impara(ServerPlayer p, Patentino what) {

@@ -96,6 +96,11 @@ final class ProvaGuida extends Lavoro {
 	}
 
 	@Override
+	boolean conMezzo() {
+		return true;
+	}
+
+	@Override
 	int tick(ServerLevel city, long now) {
 		if (mezzo.isRemoved() || lontano() || now - da > MASSIMO) {
 			return -2;

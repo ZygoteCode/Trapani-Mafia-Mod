@@ -1778,6 +1778,19 @@ def flicorno_basso():
 
 
 @thing
+def fucile_scuola():
+    """What one learns to aim with at the training ground (phase 28 [FA-23]): a shape of wood and plastic, orange all over as the ones for teaching are, a blue plug in its mouth, a tube to look through; nothing of a real one."""
+    t = Thing("fucile_scuola", 2814, 128)
+    orange, dark, blue, wood = hexc("#E8762C"), hexc("#B4541A"), hexc("#2F6FB4"), hexc("#F0A054")
+    body = lambda side, i, j, w, h: shade(orange, 1.08) if side == "up" else dark if side == "down" or i == 0 or i == w - 1 else orange  # noqa: E731
+    t.box("calcio", (7.1, -1.4, 9.5), (1.8, 4.6, 6.5), body), t.box("impugnatura", (7.2, -2.0, 6.4), (1.6, 3.6, 2.2), body), t.box("corpo", (7.0, 1.6, -2), (2.0, 2.6, 12), body)
+    t.box("paramano", (7.0, 1.4, -11), (2.0, 2.2, 9), lambda side, i, j, w, h: shade(wood, 0.8 if (i + j) % 4 == 0 else 1.0)), t.box("canna", (7.5, 2.0, -18), (1, 1, 7), body), t.box("tappo", (7.2, 1.7, -19.4), (1.6, 1.6, 1.6), plain("#2F6FB4"))
+    t.box("cannocchiale", (7.3, 4.8, -1.4), (1.4, 1.4, 8), lambda side, i, j, w, h: blue if side in ("front", "back") else shade(hexc("#3A3F44"), 1.2 if side == "up" else 1.0)), t.box("anello_a", (7.5, 4.0, 0), (1, 1, 1), plain("#3A3F44")), t.box("anello_b", (7.5, 4.0, 4.6), (1, 1, 1), plain("#3A3F44"))
+    t.box("etichetta", (6.9, 2.2, 1.6), (2.2, 1.2, 5), lambda side, i, j, w, h: hexc("#F6F2E6") if side in ("left", "right") else None)
+    return t
+
+
+@thing
 def cartello_torna():
     """The sign a child has made (phase 28 [FA-25]): a piece of a box on a broomstick, «TORNA PRESTO» with a heart, in felt pen."""
     t = Thing("cartello_torna", 2813, 128)
@@ -1830,7 +1843,7 @@ DISPLAY = {
     # held between both hands before the chest, as the tray of sweets is (Gesto.PORTA)
     "scatola_trasloco": display(((24, 0, 0), (-4.8, 3.0, 2.0), 0.66)), "radiocomando": display(((24, 0, 0), (-4.8, 3.4, 1.6), 0.62)),
     "tanica": display(hanging(10.6, 0.62)), "estintore_mano": display(hanging(14.6, 0.62)), "termocamera": display(hanging(13.6, 0.6)), "lancia_vvf": display(((0, 0, 0), (0, 2.6, 0.5), 0.8)), "coperta_ignifuga": display(((0, 0, 0), (-4.4, 1.5, 0.5), 0.85)), "sacchetto_farmacia": display(hanging(8.6, 0.6)), "borsa_spesa": display(hanging(12.4, 0.66)), "cassetta_pane": display(((24, 0, 0), (-4.8, 3.0, 2.0), 0.66)), "secchio_calcinacci": display(hanging(12.7, 0.62)),
-    "borsa_postino": display(hanging(13.0, 0.62)), "sacco_marinaro": display(hanging(12.0, 0.72)), "bandierina_carta": display(((14, 0, 0), (0, 3, 1), 0.7)), "trombone": display(((0, 0, 0), (0, 1, -3), 0.62)), "flicorno_basso": display(((30, 0, 0), (-3.2, 1.6, 0.6), 0.86)), "cartello_torna": display(((13, 0, 0), (0, 2, 1), 0.8)), "zaino_soccorso": display(hanging(14.0, 0.6)), "stampella": display(hanging(14.8, 0.72)),
+    "borsa_postino": display(hanging(13.0, 0.62)), "sacco_marinaro": display(hanging(12.0, 0.72)), "bandierina_carta": display(((14, 0, 0), (0, 3, 1), 0.7)), "fucile_scuola": display(((-9, -17, 0), (0.6, 1.6, -2.4), 0.9)), "trombone": display(((0, 0, 0), (0, 1, -3), 0.62)), "flicorno_basso": display(((30, 0, 0), (-3.2, 1.6, 0.6), 0.86)), "cartello_torna": display(((13, 0, 0), (0, 2, 1), 0.8)), "zaino_soccorso": display(hanging(14.0, 0.6)), "stampella": display(hanging(14.8, 0.72)),
     "bouquet": display(((24, 0, 0), (-3.4, 3.2, 1.6), 0.72)), "cestino_petali": display(hanging(9.4, 0.66)),
     "cannistru": display(hanging(11.2, 0.62)), "crisantemi": display(((24, 0, 0), (0, 3, 1), 0.7)), "ramo_alloro": display(((14, 0, 0), (0, 3, 1), 0.72)),
     "ciaramedda": display(((60, 0, 0), (-3.6, 4.4, 2.4), 0.78)),

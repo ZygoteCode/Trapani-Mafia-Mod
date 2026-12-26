@@ -1701,6 +1701,52 @@ def caserma_fischio():
 
 
 @sound("forze")
+def colpo_scuola():
+    """One of the dry cracks of the training ground (phase 28 [FA-23]): white noise that is over at once, and what the bank of earth gives back. Nothing measured from anything real."""
+    t = time(0.7)
+    crack = band(noise(len(t), 3011), 700, 7600) * np.exp(-t / 0.012) + 0.5 * band(noise(len(t), 3012), 160, 900) * np.exp(-t / 0.05)
+    back = np.zeros(len(t))
+    i = int(0.16 * RATE)
+    back[i:] = band(noise(len(t) - i, 3013), 300, 2400) * np.exp(-t[:len(t) - i] / 0.09) * 0.16
+    return room(crack + back, 0.7, 0.18, 3014)
+
+
+@sound("forze")
+def colpi_lontani():
+    """The same from some hundred blocks: five pops, one after the other without a rhythm, that the wind carries."""
+    def pop(seed, loud):
+        t = time(0.5)
+        return band(noise(len(t), seed), 180, 1300) * np.exp(-t / 0.05) * loud
+    return room(at(4.2, *((s, pop(3020 + k, g)) for k, (s, g) in enumerate(((0.05, 0.8), (0.9, 1.0), (1.35, 0.7), (2.4, 0.9), (3.1, 0.75))))), 1.8, 0.6, 3026)
+
+
+@sound("forze")
+def tiro_mezzo():
+    """The tube of the tracked one when it is aimed at a plywood shape (phase 28 [FA-47]): a thump that is felt in the chest, a puff, the iron that settles."""
+    t = time(1.6)
+    f = 74 * np.exp(-t / 0.22) + 34
+    thump = np.sin(2 * np.pi * np.cumsum(f) / RATE) * np.exp(-t / 0.2) * np.minimum(1, t / 0.003)
+    puff = band(noise(len(t), 3031), 120, 1500) * np.exp(-t / 0.11) * 0.7
+    iron = np.zeros(len(t))
+    i = int(0.34 * RATE)
+    q = t[:len(t) - i]
+    iron[i:] = (np.sin(2 * np.pi * 420 * q) + 0.6 * np.sin(2 * np.pi * 965 * q)) * np.exp(-q / 0.07) * 0.16
+    return room(thump + puff + iron, 1.3, 0.35, 3032)
+
+
+@sound("forze")
+def bersaglio_legno():
+    """A plywood shape that is hit and goes down on its back."""
+    t = time(1.1)
+    hit = band(noise(len(t), 3041), 250, 3200) * np.exp(-t / 0.03) + ring(t, [196, 328, 515], [0.06, 0.05, 0.03], [1, 0.7, 0.4])
+    fall = np.zeros(len(t))
+    i = int(0.52 * RATE)
+    q = t[:len(t) - i]
+    fall[i:] = band(noise(len(t) - i, 3042), 120, 1400) * np.exp(-q / 0.06) * 0.8 + ring(q, [142, 251], [0.08, 0.06], [0.8, 0.5])
+    return room(hit * 0.8 + fall, 0.9, 0.25, 3043)
+
+
+@sound("forze")
 def caserma_ferro():
     """Something of iron put down on concrete, and a second one."""
     t = time(0.9)
@@ -1892,7 +1938,7 @@ def vetri_tremano():
     return room(at(2.7, *out, (0, band(noise(len(t), 4922), 40, 130) * np.sin(np.pi * t / 2.6) ** 2 * 0.5)), 0.7, 0.18, 4923)
 
 
-REACH = {"pattuglia_passa": 60, "vetri_tremano": 14, "sirena_allerta": 260, "colpo_lontano": 420, "pompa_idrovora": 34, "giuramento_grido": 90, "applausi_piazza": 60, **{"fanfara_" + n: 96 for n in ("corsa", "piazza", "saluto")}, "cerimonia_corona": 72, "cerimonia_silenzio": 84, **{"squillo_" + n: 190 for n in ("sveglia", "alzabandiera", "adunata", "ammainabandiera", "silenzio")}, **{"caserma_" + n: 120 for n in ("passo", "motore", "fischio", "ferro", "fanfara")}, "sirena_ambulanza": 110, "pale_elicottero": 160, "ruote_barella": 20, "portelloni": 28, "band_pub": 40, "disco_battito": 64, "scopa_strada": 20, "clacson_pesante": 48, "braccio_idraulico": 40, "cesoia_morsa": 32, "sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_blindato": 44, "motore_cingolato": 56, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
+REACH = {"pattuglia_passa": 60, "colpo_scuola": 90, "colpi_lontani": 40, "tiro_mezzo": 200, "bersaglio_legno": 120, "vetri_tremano": 14, "sirena_allerta": 260, "colpo_lontano": 420, "pompa_idrovora": 34, "giuramento_grido": 90, "applausi_piazza": 60, **{"fanfara_" + n: 96 for n in ("corsa", "piazza", "saluto")}, "cerimonia_corona": 72, "cerimonia_silenzio": 84, **{"squillo_" + n: 190 for n in ("sveglia", "alzabandiera", "adunata", "ammainabandiera", "silenzio")}, **{"caserma_" + n: 120 for n in ("passo", "motore", "fischio", "ferro", "fanfara")}, "sirena_ambulanza": 110, "pale_elicottero": 160, "ruote_barella": 20, "portelloni": 28, "band_pub": 40, "disco_battito": 64, "scopa_strada": 20, "clacson_pesante": 48, "braccio_idraulico": 40, "cesoia_morsa": 32, "sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_blindato": 44, "motore_cingolato": 56, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
 
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(MADE)

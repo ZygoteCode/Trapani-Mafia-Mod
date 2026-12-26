@@ -37,6 +37,9 @@ public final class ForzeFeature implements ModInitializer {
 	public static final EntityType<Aeroplanino> AEROPLANINO = Registry.register(BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("aeroplanino"),
 			EntityType.Builder.<Aeroplanino>of(Aeroplanino::new, MobCategory.MISC).noLootTable().sized(0.3f, 0.2f).clientTrackingRange(5).updateInterval(4).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("aeroplanino"))));
 
+	/** What one learns to aim with: given at a bench, taken back there. */
+	public static final Item FUCILE_SCUOLA = TrapaniItems.register("fucile_addestramento", FucileScuola::new, new Item.Properties().stacksTo(1));
+
 	@Override
 	public void onInitialize() {
 		for (String card : List.of("cartolina_repubblica", "cartolina_giuramento", "nastro_zefira")) {
@@ -75,6 +78,8 @@ public final class ForzeFeature implements ModInitializer {
 		Patentini.register();
 		InCampo.register();
 		InColonna.register();
+		LineaDiTiro.register();
+		TiroMezzo.register();
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
 				long now = level.getGameTime();
@@ -85,6 +90,7 @@ public final class ForzeFeature implements ModInitializer {
 				Partenze.tick(level, now);
 				InColonna.tick(level, now);
 				InCampo.tick(level, now);
+				LineaDiTiro.tick(level, now);
 				if (now % 2 == 0) {
 					CasermeAperte.mosse(level, now);
 				}
@@ -115,6 +121,7 @@ public final class ForzeFeature implements ModInitializer {
 						InMare.tick(level, day, hour);
 						Rimessa.tick(level, day, hour);
 						InCampo.gente(level, day, hour);
+						LineaDiTiro.gente(level, day, hour);
 					}
 				}
 			}
@@ -148,6 +155,7 @@ public final class ForzeFeature implements ModInitializer {
 			Rimessa.clear();
 			InColonna.clear();
 			InCampo.clear();
+			LineaDiTiro.clear();
 		});
 		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("forze").requires(TrapaniCommands.ADMIN).executes(c -> {
 			for (Sistema s : Sistema.values()) {

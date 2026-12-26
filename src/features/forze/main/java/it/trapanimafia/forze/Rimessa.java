@@ -216,7 +216,7 @@ final class Rimessa {
 			p.sendSystemMessage(Component.translatable(K + "fuori").withStyle(ChatFormatting.RED));
 		} else if (now - u.fuori > PAZIENZA) {
 			p.sendSystemMessage(Component.translatable(K + "ripreso").withStyle(ChatFormatting.YELLOW));
-			if (InCorso.di(p) instanceof ProvaGuida) {
+			if (InCorso.di(p) != null && InCorso.di(p).conMezzo()) {
 				InCorso.basta(p, true);
 			} else {
 				rende(who);
