@@ -18,7 +18,7 @@ import java.util.UUID;
 
 /** The care near home, in the app of the health (phase 27 [OS-33…OS-38]): the doctor and who comes at night, the bookings, the tests and the blood one has given, the volunteers, somebody to talk to. The pages are pure; what the buttons do is not. */
 final class PaginaCura {
-	static final String[] PARTI = {"medico", "cup", "sangue", "vento", "serd"};
+	static final String[] PARTI = {"medico", "cup", "sangue", "vento", "serd", "lavoro"};
 	private static final String APP = PaginaSalute.APP;
 
 	private PaginaCura() {
@@ -143,6 +143,68 @@ final class PaginaCura {
 		return w.tasto(t("serd.portami"), APP + ":cura/serd_li").piccolo(t("serd.nota")).pagina(APP + "/cura/serd");
 	}
 
+	/** Who wants to work there (phase 27 [OS-39…OS-42]). @param missing for each trade what is still missing, nothing for those one can have; {@code why} why no shift can begin now, or null */
+	static Pagina lavoro(Curriculum c, List<List<String>> missing, String why, boolean on, long rest) {
+		Pagina.Penna w = new Pagina.Penna().titolo(t("parte.lavoro"));
+		Mestiere mine = Mestiere.di(c.mestiere());
+		if (mine == null) {
+			w.testo(t("lavoro.testo"));
+		} else {
+			w.dato(t("lavoro.sei"), Component.translatable(mine.key())).dato(t("lavoro.turni"), Component.literal(Integer.toString(c.turni(mine.id())))).dato(t("lavoro.voto"), Component.literal(c.voto() + "/100"));
+			w.dato(t("lavoro.paga"), Component.literal(Money.format(mine.paga(c.voto()))));
+			if (on) {
+				w.tasto(t("lavoro.fine"), APP + ":cura/smette");
+			} else if (why == null) {
+				w.tasto(t("lavoro.inizia"), APP + ":cura/inizia");
+			} else {
+				w.piccolo(Carriere.t("no." + why, Math.max(1, rest)));
+			}
+		}
+		// what is asked of everybody is said once
+		for (String one : new String[] {"certificato", "patente"}) {
+			if (missing.stream().anyMatch(o -> o.contains(one))) {
+				w.avviso(Carriere.t("manca." + one));
+			}
+		}
+		w.riga();
+		for (int k = 0; k < Mestiere.tutti().size(); k++) {
+			Mestiere m = Mestiere.tutti().get(k);
+			List<String> need = missing.get(k);
+			if (m == mine || need.contains("dopo")) {
+				continue;
+			}
+			w.dato(Component.translatable(m.key()), c.turni(m.id()) > 0 ? t("lavoro.fatti", c.turni(m.id())) : Component.empty()).piccolo(Component.translatable(m.key() + ".che"));
+			if (need.stream().allMatch(o -> o.equals("esame") || o.equals("lezioni"))) {
+				w.tasto(t(need.contains("lezioni") ? m.volo() ? "lavoro.prova" : "lavoro.studia" : need.contains("esame") ? "lavoro.esame" : "lavoro.candidati"), APP + ":cura/mestiere/" + m.id());
+			}
+		}
+		boolean later = false;
+		for (int k = 0; k < Mestiere.tutti().size(); k++) {
+			Mestiere m = Mestiere.tutti().get(k);
+			if (missing.get(k).contains("dopo") && m != mine) {
+				if (!later) {
+					w.riga().testo(t("lavoro.dopo"));
+					later = true;
+				}
+				w.piccolo(t("lavoro.poi", Component.translatable(m.key()), dopo(m)));
+			}
+		}
+		return w.piccolo(t("lavoro.nota")).pagina(APP + "/cura/lavoro");
+	}
+
+	/** "Prima: 3 turni da infermiere o da soccorritore." */
+	private static Component dopo(Mestiere m) {
+		net.minecraft.network.chat.MutableComponent out = Component.empty();
+		int n = 0;
+		for (Mestiere from : Mestiere.tutti()) {
+			Integer many = m.dopo().get(from.id());
+			if (many != null) {
+				out.append(n++ == 0 ? Component.empty() : t("lavoro.o")).append(t("lavoro.turni_da", many, Component.translatable(from.key() + ".da")));
+			}
+		}
+		return out;
+	}
+
 	// ------------------------------------------------------------------ for a player
 
 	static Pagina pagina(ServerPlayer p, String where) {
@@ -159,6 +221,7 @@ final class PaginaCura {
 			case "cura/sangue" -> sangue(l, day, Donazione.oggi(day), Donazione.prossima(day));
 			case "cura/vento" -> vento(l.vento(), VentoAmico.cassa(p.level().getServer()), VentoAmico.meta());
 			case "cura/serd" -> serd(Serd.aperto(day, hour));
+			case "cura/lavoro" -> lavoro(Carriere.di(p), Mestiere.tutti().stream().map(m -> Carriere.manca(p, m)).toList(), Carriere.perche(p), Carriere.inTurno(p), Math.round(Carriere.di(p).riposo() - SaluteServer.ora(p)));
 			default -> indice();
 		};
 	}
@@ -176,6 +239,11 @@ final class PaginaCura {
 			if (letter != null) {
 				SportelloCup.offre(p, letter);
 			}
+		} else if (what.startsWith("mestiere/")) {
+			Mestiere m = Mestiere.di(what.substring(9));
+			if (m != null) {
+				Carriere.candida(p, m);
+			}
 		} else if (what.startsWith("organi")) {
 			Cure.metti(p, Cure.di(p).conOrgani(what.charAt(6) - '0'));
 		} else {
@@ -188,6 +256,12 @@ final class PaginaCura {
 		long day = Cure.giorno(p);
 		switch (what) {
 			case "chiama" -> GuardiaMedica.chiama(p);
+			case "inizia" -> Carriere.inizia(p);
+			case "smette" -> {
+				if (p.level() instanceof net.minecraft.server.level.ServerLevel city) {
+					Carriere.smette(p, city);
+				}
+			}
 			case "guardia" -> {
 				Punto near = Territorio.vicino(p.getX(), p.getZ(), day, Cure.ora(p));
 				if (near != null) {

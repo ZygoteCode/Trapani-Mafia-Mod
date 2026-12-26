@@ -41,6 +41,11 @@ public final class VoloEntity extends Entity {
 
 	private static final EntityDataAccessor<String> ROTTA = SynchedEntityData.defineId(VoloEntity.class, EntityDataSerializers.STRING);
 	private static final EntityDataAccessor<Boolean> APERTA = SynchedEntityData.defineId(VoloEntity.class, EntityDataSerializers.BOOLEAN);
+	/** Whether the first player aboard has the seat beside the pilot; whether they have the controls (phase 27 [OS-42]); where the wind pushes meanwhile. */
+	private static final EntityDataAccessor<Boolean> COMANDI_A = SynchedEntityData.defineId(VoloEntity.class, EntityDataSerializers.BOOLEAN), PILOTATA = SynchedEntityData.defineId(VoloEntity.class, EntityDataSerializers.BOOLEAN);
+	private static final EntityDataAccessor<Float> VENTO_X = SynchedEntityData.defineId(VoloEntity.class, EntityDataSerializers.FLOAT), VENTO_Z = SynchedEntityData.defineId(VoloEntity.class, EntityDataSerializers.FLOAT);
+	/** What the keys of who has the controls ask for: set by the client, that knows of keys. */
+	public static volatile java.util.function.Function<net.minecraft.world.entity.player.Player, Pilotaggio.Comandi> tasti = p -> Pilotaggio.Comandi.NIENTE;
 	/** The seats, across to the left and ahead of the middle, and how high, in blocks: by the door, behind it, at the back; then those of who flies. On the boat: on the deck behind the cabin. */
 	private static final double[][] SEDILI = {{-0.42, 1.3, 0.42}, {-0.3, 1.3, -0.62}, {0.25, 1.3, -0.9}}, PONTE = {{-0.9, 1.75, -3.7}, {-0.9, 1.75, -4.7}, {0.9, 1.75, -5.4}};
 	private static final Vec3 LETTO = new Vec3(0.38, 0.84, -0.1), LETTO_BARCA = new Vec3(0.3, 0.9, -4.2);
@@ -52,8 +57,10 @@ public final class VoloEntity extends Entity {
 	private double orologio = Double.NaN;
 	private int kept;
 	private float giri, pale, palePrima, porta, portaPrima, pitch, pitchPrima, bank, bankPrima;
-	/** Whether the player who sits first is at the controls. */
-	private boolean comandi;
+	/** How it goes while a player has the controls: on their screen alone. */
+	private Pilotaggio stato;
+	/** How fast it was coming down a moment ago, in blocks a tick: for how hard it touches. */
+	private double scende, primaY = Double.NaN;
 
 	public VoloEntity(EntityType<? extends VoloEntity> type, Level level) {
 		super(type, level);
@@ -70,6 +77,10 @@ public final class VoloEntity extends Entity {
 	protected void defineSynchedData(SynchedEntityData.Builder builder) {
 		builder.define(ROTTA, "");
 		builder.define(APERTA, false);
+		builder.define(COMANDI_A, false);
+		builder.define(PILOTATA, false);
+		builder.define(VENTO_X, 0f);
+		builder.define(VENTO_Z, 0f);
 	}
 
 	public boolean barca() {
@@ -128,11 +139,16 @@ public final class VoloEntity extends Entity {
 		super.tick();
 		double now = adesso();
 		Rotta r = rotta();
+		scende = Double.isNaN(primaY) ? 0 : primaY - getY();
+		primaY = getY();
 		palePrima = pale;
 		portaPrima = porta;
 		pitchPrima = pitch;
 		bankPrima = bank;
-		if (r != null) {
+		if (pilotata()) {
+			pilota();
+		} else if (r != null) {
+			stato = null;
 			Rotta.Punto p = r.at(now - r.parte());
 			setPos(p.x(), p.y(), p.z());
 			setYRot(p.yaw());
@@ -161,6 +177,64 @@ public final class VoloEntity extends Entity {
 		if (tickCount - kept > 100 && getPassengers().stream().noneMatch(LivingEntity.class::isInstance)) {
 			ejectPassengers();
 			discard();
+		}
+	}
+
+	// ------------------------------------------------------------------ in the hands of a player
+
+	public boolean pilotata() {
+		return entityData.get(PILOTATA);
+	}
+
+	/** Gives the controls to the first player aboard, or takes them back. */
+	void pilota(boolean on, double wx, double wz) {
+		if (on) {
+			entityData.set(ROTTA, "");
+			entityData.set(VENTO_X, (float) wx);
+			entityData.set(VENTO_Z, (float) wz);
+		}
+		entityData.set(PILOTATA, on);
+		resta();
+	}
+
+	/** How fast it is coming down, in blocks a tick. */
+	double scende() {
+		return scende;
+	}
+
+	/** How high the ground is under it. */
+	double terra() {
+		return level().getHeight(Heightmap.Types.MOTION_BLOCKING, blockPosition().getX(), blockPosition().getZ()) + 0.08;
+	}
+
+	@Override
+	public LivingEntity getControllingPassenger() {
+		if (pilotata()) { // the first of the players: a stretcher may have got on before them
+			for (Entity e : getPassengers()) {
+				if (e instanceof net.minecraft.world.entity.player.Player p) {
+					return p;
+				}
+			}
+		}
+		return null;
+	}
+
+	/** A tick in the hands of a player: it is their screen that says where it is, the others only look on. */
+	private void pilota() {
+		giri = Math.min(1, giri + 0.02f);
+		if (level().isClientSide() && isLocalInstanceAuthoritative() && getControllingPassenger() instanceof net.minecraft.world.entity.player.Player p) {
+			if (stato == null || Math.hypot(stato.x() - getX(), stato.z() - getZ()) > 6) { // it has been put somewhere else
+				stato = Pilotaggio.fermo(getX(), getY(), getZ(), getYRot());
+			}
+			stato = stato.passo(tasti.apply(p), terra(), entityData.get(VENTO_X), entityData.get(VENTO_Z));
+			setPos(stato.x(), stato.y(), stato.z());
+			setYRot(stato.yaw());
+			pitch += (stato.inclina() - pitch) * 0.2f;
+			bank += (stato.sbanda() - bank) * 0.2f;
+		} else {
+			pitch *= 0.92f;
+			bank *= 0.92f;
+			needsSync = true; // it goes where they say: everybody else must be told at once
 		}
 	}
 
@@ -202,9 +276,13 @@ public final class VoloEntity extends Entity {
 
 	// ------------------------------------------------------------------ who is aboard
 
-	/** Puts the first player who gets on at the controls. */
+	/** Puts the first player who gets on in the seat beside the pilot. */
 	void aiComandi(boolean on) {
-		comandi = on;
+		entityData.set(COMANDI_A, on);
+	}
+
+	public boolean aiComandi() {
+		return entityData.get(COMANDI_A);
 	}
 
 	@Override
@@ -218,7 +296,7 @@ public final class VoloEntity extends Entity {
 			return (barca() ? LETTO_BARCA : LETTO).yRot(-getYRot() * Mth.DEG_TO_RAD);
 		}
 		int k = (int) getPassengers().stream().filter(e -> !(e instanceof BarellaEntity)).takeWhile(e -> e != who).count();
-		double[] at = barca() ? PONTE[Math.min(k, PONTE.length - 1)] : k == 0 && comandi ? COMANDI : SEDILI[Math.min(k, SEDILI.length - 1)];
+		double[] at = barca() ? PONTE[Math.min(k, PONTE.length - 1)] : k == 0 && aiComandi() ? COMANDI : SEDILI[Math.min(k, SEDILI.length - 1)];
 		return new Vec3(at[0], at[1], at[2]).yRot(-getYRot() * Mth.DEG_TO_RAD);
 	}
 

@@ -57,6 +57,12 @@ final class PaginaSalute implements Pagine.Libro {
 		DOVE.clear();
 	}
 
+	/** Opens the app on one of its pages. */
+	static void apri(ServerPlayer p, String where) {
+		DOVE.put(p.getUUID(), where);
+		Pagine.mostra(p, APP + ":");
+	}
+
 	private static int numero(String s) {
 		try {
 			return Integer.parseInt(s);

@@ -95,8 +95,8 @@ def elisoccorso(colour, k):
     # what hangs on the wall behind: two rucksacks, a net
     m.box("cabina", "zaino_rosso", (-10, 24, 16), (8, 11, 4), plain("#C8362E")), m.box("cabina", "zaino_blu", (0, 24, 16), (8, 11, 4), plain("#2E6FB4")), m.box("cabina", "monitor", (-12, 32, 13), (6, 6, 3), lambda side, i, j, w, h: (60, 220, 130, 254) if side == "front" and (i + j * 2) % 5 == 0 and 0 < j < 5 else (24, 28, 32))
     # the panel in front, the two who fly
-    m.box("cabina", "cruscotto", (-12, 22, -46), (24, 8, 5), lambda side, i, j, w, h: ((90, 200, 230, 254) if (i // 5) % 2 == 0 else (240, 180, 70, 254)) if side == "back" and 1 < j < 6 and i % 5 not in (0, 4) else (38, 40, 45))
-    m.box("cabina", "console", (-3, 13, -42), (6, 9, 14), plain((48, 51, 56)))
+    m.box("cabina", "cruscotto", (-12, 17, -46), (24, 8, 5), lambda side, i, j, w, h: ((90, 200, 230, 254) if (i // 5) % 2 == 0 else (240, 180, 70, 254)) if side == "back" and 1 < j < 6 and i % 5 not in (0, 4) else (38, 40, 45))
+    m.box("cabina", "console", (-3, 13, -42), (6, 6, 14), plain((48, 51, 56)))
     for s in (1, -1):
         asta(m, "cabina", "muso", [(s * 6.0, 27, -50), (s * 9.6, 37, -42), (s * 9.0, 44, -30)], 0.7, tube, 5, False)
     asta(m, "cabina", "muso", [(0, 27, -51), (0, 38, -44), (0, 44.4, -30)], 0.7, tube, 5, False)

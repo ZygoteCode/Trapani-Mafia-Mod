@@ -110,6 +110,7 @@ final class OpzioniOspedale implements DialogueOptions.Provider {
 						out.add(o("reparto/" + here.reparti().get(k), 10 + k, t("opzione.dove", Component.translatable("trapani_mafia.reparto." + here.reparti().get(k)))));
 					}
 					out.add(o("visite", 9, t("opzione.visite")));
+					out.add(o("lavoro", 22, t("opzione.lavoro")));
 				}
 				case INFERMIERE, MEDICO, NIDO -> out.add(o("visite", 2, t("opzione.visite")));
 				case CUP -> {
@@ -226,6 +227,10 @@ final class OpzioniOspedale implements DialogueOptions.Provider {
 			return r("cup.disdetta");
 		}
 		switch (what) {
+			case "lavoro" -> {
+				PaginaSalute.apri(p, "cura/lavoro");
+				return new DialogueOptions.Reply(Spoken.key(K + "lavoro"), true);
+			}
 			case "cup_come" -> {
 				return r("cup.come." + Math.floorMod(day, 2));
 			}

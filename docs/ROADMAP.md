@@ -721,7 +721,7 @@ La sanità trapanese come la vive chi ci abita: il 118, il pronto soccorso del S
 ✅ Il malore da sostanze senza istruzioni, con il servizio per le dipendenze e il gruppo del giovedì [OS-33] (26 dicembre 2026).
 
 **Reparti e reti** [OS-20…OS-24]
-✅ La chirurgia come momento rispettoso, dal punto di vista del paziente, con l'avviso e «salto» [OS-20]; nascere a Trapani, anche in ambulanza [OS-21]; la rete dell'infarto con l'elettrocardiogramma a bordo, i minuti e la UTIC [OS-22]; l'ictus, la stroke unit e la riabilitazione [OS-23]; il trauma grave e il trasferimento a Palermo [OS-24] (26 dicembre 2026). Il minigioco del chirurgo arriva con le carriere [OS-40].
+✅ La chirurgia come momento rispettoso, dal punto di vista del paziente, con l'avviso e «salto» [OS-20]; nascere a Trapani, anche in ambulanza [OS-21]; la rete dell'infarto con l'elettrocardiogramma a bordo, i minuti e la UTIC [OS-22]; l'ictus, la stroke unit e la riabilitazione [OS-23]; il trauma grave e il trasferimento a Palermo [OS-24] (26 dicembre 2026). Il minigioco del chirurgo è tra le carriere [OS-40].
 
 **Elisoccorso, isole e mare** [OS-25…OS-27]
 ✅ L'elisoccorso con decollo, volo e atterraggio all'elisuperficie, come passeggero, e quello che arriva per gli altri [OS-25]; le isole: Egadi, Pantelleria e l'ambulanza marina dell'ASP [OS-26]; il volo di notte, il vento e il ripiego con l'aereo militare o la nave [OS-27] (26 dicembre 2026). La base si vede con la carriera dell'equipaggio [OS-42]: a Trapani non c'è, gli elicotteri partono da Palermo, Lampedusa e Pantelleria.
@@ -733,7 +733,7 @@ La sanità trapanese come la vive chi ci abita: il 118, il pronto soccorso del S
 ✅ Medico di famiglia, guardia medica (anche a casa) e ambulatorio [OS-34]; CUP, prenotazioni, liste d'attesa e ticket, con lo studio privato [OS-35]; laboratorio, prelievi, donazione del sangue e autoemoteca [OS-36]; dialisi e day hospital con il rispetto del caso [OS-37]; i volontari di «Vento Amico» e il trasporto sociale [OS-38] (26 dicembre 2026). Fuori: la guardia medica turistica di Tre Fontane e Triscina, dove non c'è una cabina del 118.
 
 **Carriere** [OS-39…OS-42]
-⏳ Infermiere, OSS e portantino [OS-39]; medico di guardia e medico del 118 con decisioni solo narrative [OS-40]; autista-soccorritore [OS-41]; l'equipaggio dell'elicottero e il pilotaggio semplificato [OS-42].
+✅ Infermiere, OSS e portantino [OS-39]; medico di guardia e medico del 118 con decisioni solo narrative, e il minigioco astratto del chirurgo [OS-40]; autista-soccorritore [OS-41]; l'equipaggio dell'elicottero e il pilotaggio semplificato [OS-42] (26 dicembre 2026). La base non si visita: a Trapani non c'è, l'elicottero passa a prendere l'equipaggio.
 
 **Voce della città** [OS-43…OS-48]
 ⏳ Il personale che manca e la voce dei lavoratori, raccontati con le fonti [OS-43]; la sanità nelle elezioni [OS-44]; il lutto e la camera ardente senza mai vedere il corpo [OS-45]; il referto, la polizia e le indagini [OS-46]; le maxi-emergenze [OS-47]; la sanità alle feste [OS-48].

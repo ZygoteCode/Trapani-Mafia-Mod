@@ -49,6 +49,8 @@ public final class SanitaFeature implements ModInitializer {
 		SetUps.register((long day) -> Ingressi.tutti());
 		SetUps.register(Piste::tutte);
 		Cure.register();
+		Carriere.register();
+		SalaOperatoria.register();
 		OpzioniCura.register();
 		Poltrone.register();
 		SetUps.register(VentoAmico::sede);
@@ -56,7 +58,7 @@ public final class SanitaFeature implements ModInitializer {
 		SetUps.register(Donatori::banco);
 		it.trapanimafia.vehicles.Soste.register(VentoAmico::parcheggio);
 		it.trapanimafia.vehicles.Soste.register(Donatori::parcheggio);
-		it.trapanimafia.vehicles.Soste.register(day -> Postazione.tutte().stream().map(p -> new it.trapanimafia.vehicles.Soste.Sosta(it.trapanimafia.vehicles.VehicleType.AMBULANZA, p.asp() ? 3 : p.medici().contains(true) ? 1 : 0, p.sosta()[0], p.sosta()[1],
+		it.trapanimafia.vehicles.Soste.register(day -> Postazione.tutte().stream().filter(p -> !TurnoMezzo.fuori(p.sosta()[0], p.sosta()[1])).map(p -> new it.trapanimafia.vehicles.Soste.Sosta(it.trapanimafia.vehicles.VehicleType.AMBULANZA, p.asp() ? 3 : p.medici().contains(true) ? 1 : 0, p.sosta()[0], p.sosta()[1],
 				(float) p.sosta()[2], false, "", 0, 24)).toList());
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
@@ -66,10 +68,15 @@ public final class SanitaFeature implements ModInitializer {
 				Atterraggi.tick(level);
 				Cibo.tick(level);
 				Donatori.sedute(level);
+				TurnoCorsia.tick(level);
+				TurnoVolo.tick(level);
+				TurnoVolo.ripartono();
 				if (level.getGameTime() % 10 == 5) {
 					GuardiaMedica.visite(level);
 					Passaggio.tick(level);
 					VentoAmico.tick(level);
+					TurnoMezzo.tick(level);
+					SalaOperatoria.tick(level);
 				}
 				if (level.getGameTime() % 40 == 31) {
 					territorio(level);
@@ -109,6 +116,10 @@ public final class SanitaFeature implements ModInitializer {
 			Poltrone.clear();
 			Passaggio.clear();
 			VentoAmico.clear();
+			TurnoCorsia.clear();
+			TurnoMezzo.clear();
+			SalaOperatoria.clear();
+			TurnoVolo.clear();
 		});
 		ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
 			var city = TrapaniWorld.level(server);

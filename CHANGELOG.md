@@ -37,6 +37,11 @@
 - **Le mattine in poltrona**: c'è chi in ospedale ci va tre volte la settimana. Puoi sederti accanto.
 - **Vento Amico**: guidi un pulmino e porti chi non ha nessuno. Frena piano, che si lamentano.
 - **Una porta su viale della Provincia**: per chi vuole parlarne. Gratis, senza dire il nome.
+- **Lavorare in ospedale**: si comincia da operatore, tra letti, vassoi e una barella che tira a sinistra. Poi infermiere.
+- **Autista soccorritore**: tre chiamate, la sirena, e un collega che dietro prova a stare in piedi.
+- **Medico di guardia**: ascolti come parlano, non che cosa dicono. Poi decidi: ospedale, casa, ambulanza.
+- **Chirurgo**: una linea di luce, una mano ferma. Non si vede altro, ed è meglio così.
+- **Elisoccorso, ai comandi**: prima impari a dire «oggi non si vola». Poi impari ad atterrare sulla H.
 - **La farmacia di turno**: di notte si suona, e dallo sportello esce una mano.
 - **Una sirena dietro di te**: accosta. Nessuno ti multa, ma se resti in mezzo qualcuno lo racconta.
 

@@ -26,7 +26,7 @@ import java.util.Map;
 public final class VoloRenderer extends EntityRenderer<VoloEntity, VoloRenderer.State> {
 	public static final class State extends EntityRenderState {
 		float yRot, pitch, bank, pale, giri, porta, onda;
-		boolean dentro;
+		boolean dentro, comandi;
 	}
 
 	private final Corpo<State> model;
@@ -45,7 +45,7 @@ public final class VoloRenderer extends EntityRenderer<VoloEntity, VoloRenderer.
 			return state -> {
 			};
 		}
-		ModelPart body = root.getChild("body"), rotor = body.getChild("rotore"), tail = body.getChild("rotore_coda"), door = body.getChild("portellone"), inside = body.getChild("cabina");
+		ModelPart body = root.getChild("body"), rotor = body.getChild("rotore"), tail = body.getChild("rotore_coda"), door = body.getChild("portellone"), inside = body.getChild("cabina"), mate = inside.hasChild("pilota") ? inside.getChild("pilota") : null;
 		ModelPart blur = rotor.hasChild("rotore_disco") ? rotor.getChild("rotore_disco") : null, blurTail = tail.hasChild("rotore_coda_disco") ? tail.getChild("rotore_coda_disco") : null;
 		return state -> {
 			rotor.yRot = state.pale;
@@ -59,6 +59,9 @@ public final class VoloRenderer extends EntityRenderer<VoloEntity, VoloRenderer.
 			door.z += 21 * state.porta;
 			door.x -= 1.2f * Math.min(1, state.porta * 6);
 			inside.visible = state.dentro;
+			if (mate != null) {
+				mate.visible = !state.comandi; // a player has their place
+			}
 			door.visible = !state.dentro;
 			body.skipDraw = state.dentro;
 		};
@@ -92,6 +95,7 @@ public final class VoloRenderer extends EntityRenderer<VoloEntity, VoloRenderer.
 		state.giri = e.giri();
 		state.porta = e.porta(partial);
 		state.onda = boat ? (float) Math.sin((e.tickCount + partial) * 0.07) : 0;
+		state.comandi = e.aiComandi();
 		Minecraft mc = Minecraft.getInstance();
 		state.dentro = mc.player != null && mc.options.getCameraType().isFirstPerson() && mc.player.getRootVehicle() == e;
 	}

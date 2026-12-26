@@ -17,6 +17,15 @@ public final class SanitaClient implements ClientModInitializer {
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(it.trapanimafia.sanita.VoloEntity.ELICOTTERO), flies);
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(it.trapanimafia.sanita.VoloEntity.BARCA), sails);
 		SintomiSchermo.register();
+		net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(it.trapanimafia.sanita.SalaOperatoria.Apri.TYPE, (packet, context) -> context.client().execute(() -> context.client().gui.setScreen(new PrecisioneScreen(packet))));
+		// what the keys ask of the helicopter, for who is at its controls: ahead and back, to the sides, up with the jump, down with the sprint
+		it.trapanimafia.sanita.VoloEntity.tasti = p -> {
+			if (!(p instanceof net.minecraft.client.player.LocalPlayer me) || net.minecraft.client.Minecraft.getInstance().gui.screen() != null) {
+				return it.trapanimafia.sanita.Pilotaggio.Comandi.NIENTE;
+			}
+			var k = me.input.keyPresses;
+			return new it.trapanimafia.sanita.Pilotaggio.Comandi((k.forward() ? 1 : 0) - (k.backward() ? 1 : 0), (k.right() ? 1 : 0) - (k.left() ? 1 : 0), (k.jump() ? 1 : 0) - (k.sprint() ? 1 : 0));
+		};
 		// how old the food one carries is, for who looks at it before eating
 		net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
 			String id = stack.isEmpty() ? "" : BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();

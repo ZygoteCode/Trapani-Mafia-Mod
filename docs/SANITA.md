@@ -121,7 +121,18 @@ Per tutto quello che non è da pronto soccorso. Le regole sono in `sanita/territ
 - **Il servizio per le dipendenze** (`Serd`): una porta, qualcuno che ascolta, il gruppo il giovedì sera con chi ne è uscito. È gratis e non si dice il nome. Dov'è a Trapani non è stato trovato: sta su viale della Provincia per ipotesi, e la pagina lo dice.
 - **La febbre dell'inverno** gira da dicembre a febbraio: chi ha fatto il vaccino la prende di rado.
 
+## I mestieri della sanità
+Sette mestieri (`sanita/mestieri.json`, `Mestiere`, `Curriculum`, `Carriere`), dalla pagina «Lavorare in sanità» dell'app Salute o chiedendo al portiere di un ospedale. Tutto è regola di gioco (`verificato: false`): nella realtà ci vogliono anni di studio, e la pagina lo dice. **Nessun mestiere chiede, o insegna, qualcosa di medicina o di volo.**
+
+- **Come ci si arriva**: serve il certificato del medico di famiglia; per chi guida, la patente B. L'esame (`EsameSanita`) è di cultura generale sul territorio: quattordici domande su strade, isole, feste. Dopo un turno si riposa dieci ore.
+- **Operatore e infermiere** (`TurnoCorsia`): le consegne, il giro dei letti, il pranzo, un campanello, le lenzuola, chi si è perso all'ingresso. La barella si spinge davvero nei corridoi: se tocca il muro, chi c'è sopra lo dice.
+- **Autista soccorritore** (`TurnoMezzo`): da una postazione del 118, tre chiamate con la sirena. Conta arrivare presto e frenare piano. Chi viene portato in ospedale ci resta davvero (`Ricoveri`).
+- **Medico di guardia** (`TurnoMezzo`): con l'automedica, tre visite. Come sta qualcuno lo dice il modo in cui parla; si decide ospedale, casa o ambulanza. Essere prudenti costa poco, mandare a letto chi sta male costa molto, e in quel caso il collega manda comunque l'ambulanza: nessuno resta senza cure.
+- **Chirurgo** (`SalaOperatoria`, `Precisione`, `PrecisioneScreen`): una linea di luce da seguire con la mano ferma e un anello da prendere a tempo. Non si vede nient'altro. L'operazione va sempre bene; si può lasciar fare ai colleghi.
+- **Tecnico di bordo e pilota** (`TurnoVolo`, `Pilotaggio`): l'elicottero passa a prendere l'equipaggio dietro il Sant'Antonio Abate. Prima si decide se volare: con il vento forte la risposta giusta è no, e vale il turno intero. Il tecnico legge la manica a vento; il pilota, dopo due prove, porta giù un elicottero da gioco che sta su da solo, va dove lo si inclina e si ferma quando si lasciano i tasti (W e S, A e D, spazio per salire, il tasto della corsa per scendere). Chi non riesce entro due minuti viene aiutato.
+
 ## Prove e anteprime
+- `MestieriSanitaTest`: si arriva a tutti i mestieri, la linea si può seguire a mano, chi non ha mai volato atterra da ventiquattro direzioni con il vento, c'è lavoro in ogni reparto dei sette ospedali, le parole ci sono tutte.
 - `CuraTest`: le attese per lettera, mai nei giorni di festa; un medico a ogni ora della notte; uno specialista in ogni ospedale; quattro donazioni l'anno; quante persone hanno una terapia; le sedi e l'autoemoteca al loro posto; una frase per ogni cosa. `TRAPANI_PAESE="sanita/vento"`, `"sanita/serd"`, `"sanita/sangue/<giorno>"` le mettono in un'anteprima.
 - `VoloTest`: le rotte senza salti e sopra i tetti, le piazzole piane e libere, le barche sempre in acqua, tutti i modi di lasciare un'isola in seicento giorni. `TRAPANI_PAESE="sanita/piazzola/<id>/<giorno>"` mette una piazzola in un'anteprima.
 - `RetiTest`: i minuti, la via per Palermo, le sale con qualcuno dentro, i letti accanto ai monitor.
