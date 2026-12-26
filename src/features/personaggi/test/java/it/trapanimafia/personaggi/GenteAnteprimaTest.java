@@ -229,7 +229,9 @@ class GenteAnteprimaTest {
 		String feast = System.getenv("TRAPANI_CERIMONIA");
 		if (feast != null && !feast.isBlank()) {
 			java.util.Set<java.util.UUID> taken = new java.util.HashSet<>();
-			for (var u : it.trapanimafia.forze.CerimoniaGente.di(feast, day, CityCalendar.hour(clock))) {
+			List<it.trapanimafia.forze.CerimoniaGente.Uno> there = new ArrayList<>(it.trapanimafia.forze.CerimoniaGente.di(feast, day, CityCalendar.hour(clock)));
+			there.addAll(it.trapanimafia.armi.ArmiGente.di(feast, day, CityCalendar.hour(clock)));
+			for (var u : there) {
 				if (u.x() < x0 || u.x() >= x1 || u.z() < z0 || u.z() >= z1) {
 					continue;
 				}
@@ -246,6 +248,9 @@ class GenteAnteprimaTest {
 				o.put("y", u.y());
 				o.put("z", u.z());
 				o.put("fisso", u.yaw());
+				if (it.trapanimafia.armi.ArmiGente.SEDUTI.contains(u)) {
+					o.put("siede", true);
+				}
 				out.add(o);
 			}
 		}

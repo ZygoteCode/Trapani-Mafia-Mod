@@ -10,12 +10,23 @@ import net.minecraft.server.level.ServerPlayer;
 /** Where the papers of who plays are kept (phase 29 [AR-4]): with them, also when they die. Server thread. */
 final class Carte {
 	private static AttachmentType<Documenti> documenti;
+	private static AttachmentType<Pratiche> pratiche;
 
 	private Carte() {
 	}
 
 	static void register() {
 		documenti = AttachmentRegistry.create(TrapaniIds.id("armi_documenti"), b -> b.persistent(Documenti.CODEC).copyOnDeath());
+		pratiche = AttachmentRegistry.create(TrapaniIds.id("armi_pratiche"), b -> b.persistent(Pratiche.CODEC).copyOnDeath());
+	}
+
+	static Pratiche pratiche(ServerPlayer p) {
+		return pratiche == null ? Pratiche.NIENTE : p.getAttachedOrElse(pratiche, Pratiche.NIENTE);
+	}
+
+	static void salva(ServerPlayer p, Pratiche q) {
+		p.setAttached(pratiche, q);
+		Pagine.rinfresca(p, "documenti");
 	}
 
 	static Documenti di(ServerPlayer p) {

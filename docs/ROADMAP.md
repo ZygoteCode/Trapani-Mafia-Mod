@@ -805,7 +805,7 @@ Un modulo con interruttori (`armi.*`, spento nella build pubblica e nella modali
 ✅ (26 dicembre 2026, v0.11.0; [ARMI.md](ARMI.md); cifre inventate, `verificato: false`) Interruttori, catalogo e documenti: la sezione `weapons` della configurazione con `dannoAPersone=false` come default [AR-1, AR-3]; il catalogo delle armi in dati e le munizioni come conteggi [AR-2, AR-7]; i documenti nel telefono (porto di fucile per caccia e per uso sportivo, certificato di idoneità, tesserino) con scadenza di cinque cicli [AR-4]; la tabella di chi può portare cosa [AR-5]; i suoni sintetizzati [AR-6].
 
 **Il percorso verso la licenza**
-⏳ L'esame di abilitazione venatoria, la visita medica, la pratica in Questura con gli accertamenti dei Carabinieri [AR-8, AR-9, AR-10]; la catena dell'uso sportivo con la sezione del Tiro a Segno, il corso di sicurezza e il certificato [AR-11, AR-16].
+✅ (26 dicembre 2026, v0.11.0; [ARMI.md](ARMI.md); prezzi e tempi di gioco, `verificato: false`) L'esame di abilitazione venatoria, la visita medica, la pratica in Questura con gli accertamenti dei Carabinieri [AR-8, AR-9, AR-10]; la catena dell'uso sportivo con la sezione del Tiro a Segno, il corso di sicurezza e il certificato [AR-11, AR-16]. Scelte: l'esame si fa nell'aula della sezione di tiro, luogo inventato, perché l'indirizzo vero della commissione di Trapani non è stato trovato; più di duecento domande, una parte generate dalla tabella degli animali.
 
 **I luoghi**
 ⏳ L'armeria con licenza, il registro e gli orari [AR-12]; la sezione del Tiro a Segno e il poligono con il direttore di tiro [AR-13]; le gare di tiro a segno e il campo di tiro a volo [AR-14, AR-15].

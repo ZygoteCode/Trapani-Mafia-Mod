@@ -387,7 +387,7 @@ public final class ZoneMilitari {
 	}
 
 	/** The point of a public street nearest to a point, in decimetres, or null when there is none within a hundred blocks. */
-	private static double[] strada(List<Road> roads, double x, double z) {
+	static double[] strada(List<Road> roads, double x, double z) {
 		double least = 1_000;
 		double[] best = null;
 		for (Road r : roads) {

@@ -32,6 +32,8 @@ final class Questura extends Monument {
 	private final java.util.Map<Long, Integer> piers = new java.util.HashMap<>();
 	private final List<int[]> posts = new ArrayList<>(), guests = new ArrayList<>();
 	private final java.util.Map<Long, String> things = new java.util.HashMap<>();
+	/** The window of the licences, with the machine of the numbers (phase 29 [AR-10]). */
+	private final Mobilia licenze = new Mobilia();
 
 	Questura(List<Building> buildings, int index) {
 		super(buildings, index);
@@ -121,6 +123,7 @@ final class Questura extends Monument {
 				c.set(2, thing.replace("part=0", "part=1"));
 			}
 		}
+		licenze.column(x, z, c);
 	}
 
 	/** Whether a column is on the outside of a shape given by who is in it. */
@@ -304,7 +307,10 @@ final class Questura extends Monument {
 			things.put(key(desk[0] + right[0] * k, desk[1] + right[1] * k), "trapani_mafia:banco_piantone[facing=" + out + ",part=" + k + "]");
 		}
 		posts.add(new int[] {desk[0] - dx(out), desk[1] - dz(out), way(out)});
-		posts.add(new int[] {desk[0] - dx(out) * 3 + right[0] * 3, desk[1] - dz(out) * 3 + right[1] * 3, way(out)});
+		int[] clerk = {desk[0] - dx(out) * 3 + right[0] * 3, desk[1] - dz(out) * 3 + right[1] * 3, way(out)};
+		posts.add(clerk);
+		licenze.put("sportello", clerk[0] + dx(out), 1, clerk[1] + dz(out), out, 2, 2).put("cartello_licenze", clerk[0] + dx(out), 3, clerk[1] + dz(out), out, 2, 1)
+				.put("eliminacode", clerk[0] + dx(out) * 3 + right[0] * 3, clerk[1] + dz(out) * 3 + right[1] * 3, Monument.opposite(f.right()));
 		thing(DOOR - 5, 3, "bandiere_ufficio", out, 0);
 		thing(DOOR + 5, 10.5, "schedario", out, -1);
 		thing(DOOR + 6, 10.5, "schedario", out, -1);

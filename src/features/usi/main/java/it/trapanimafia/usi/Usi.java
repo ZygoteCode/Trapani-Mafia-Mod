@@ -40,7 +40,22 @@ public final class Usi {
 	/** Who else has something to do at the window of a town hall, when it is one's turn: the papers of an enterprise (phase 25 [IT-35]). The first that answers has answered. */
 	public static final java.util.List<Predicate<ServerPlayer>> COMUNE = new java.util.concurrent.CopyOnWriteArrayList<>();
 
+	/** Who else receives at a window, when it is one's turn: the licences at the Questura (phase 29 [AR-10]). The first that answers has answered. */
+	public static final java.util.List<Uso> SPORTELLO = new java.util.concurrent.CopyOnWriteArrayList<>();
+	/** Who is behind a window for a reason of their own, and not because it is where they work. */
+	public static final java.util.List<Predicate<CittadinoEntity>> AL_LAVORO = new java.util.concurrent.CopyOnWriteArrayList<>();
+
 	private Usi() {
+	}
+
+	/** Whether somebody has a number that has been called: then it is their turn, and the number is done with. */
+	public static boolean tocca(ServerPlayer p) {
+		return Banchi.tocca(p);
+	}
+
+	/** Whether somebody has a number and waits. */
+	public static boolean inFila(ServerPlayer p) {
+		return Banchi.inFila(p);
 	}
 
 	/** Gives some pieces their use; a name that ends with "*" is for all those that begin so. */

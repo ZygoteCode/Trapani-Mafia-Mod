@@ -7,6 +7,8 @@ import net.minecraft.sounds.SoundEvent;
 public final class ArmiSuoni {
 	/** A shot at the range, one in the country, either from afar or through a pair of earmuffs. */
 	public static SoundEvent TIRO, CACCIA, OVATTATO;
+	/** In the offices: the stamp, a sheet of paper, the note of the visit. */
+	static SoundEvent TIMBRO, FOGLIO, TONO;
 	static SoundEvent SICURA, VUOTO, APRE, CHIUDE, INFILA, VIA, DENTRO, BOSSOLO, SCATTI;
 
 	private ArmiSuoni() {
@@ -25,5 +27,8 @@ public final class ArmiSuoni {
 		DENTRO = TrapaniSounds.register("caricatore_dentro");
 		BOSSOLO = TrapaniSounds.register("bossolo_cade");
 		SCATTI = TrapaniSounds.register("custodia_scatti");
+		TIMBRO = TrapaniSounds.register("timbro_ufficio");
+		FOGLIO = TrapaniSounds.register("foglio_esame");
+		TONO = TrapaniSounds.register("tono_visita");
 	}
 }

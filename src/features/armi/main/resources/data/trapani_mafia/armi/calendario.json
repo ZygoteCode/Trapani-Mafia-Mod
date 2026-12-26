@@ -1,0 +1,167 @@
+{
+ "_": "Il calendario venatorio del gioco (fase 29 [AR-22, AR-24, AR-45]): la struttura e' quella della Regione Siciliana, i giorni sono quelli del ciclo (19 settembre, 20-21 ottobre, 22-24 novembre, 25-27 dicembre, 0 gennaio). Chi vuole aggiornarlo cambia questo file. Le date vere cambiano ogni anno, e nel 2026 piu' volte.",
+ "verificato": false,
+ "fonti": [
+  "Regione Siciliana, calendario venatorio 2026-2027, stagione residuale (allegato 1, dicembre 2026)",
+  "Regione Siciliana, D.A. 218/Gab del 16 settembre 2026 (coniglio selvatico)",
+  "Regione Siciliana, D.A. 246/Gab del settembre 2026 (isole Egadi)",
+  "Legge 11 febbraio 1992, n. 157, articoli 12, 18, 21, 30, 31, 32"
+ ],
+ "dal": 19,
+ "al": 0,
+ "giornate": [
+  0,
+  2,
+  3,
+  5,
+  6
+ ],
+ "a_settimana": 3,
+ "capi_al_giorno": 15,
+ "ore_prima_dell_alba": 1.0,
+ "ore_dopo_il_tramonto": 0.0,
+ "distanze": {
+  "case": 100,
+  "strade": 50,
+  "verso_case": 150
+ },
+ "specie": [
+  {
+   "id": "colombaccio",
+   "dal": 19,
+   "al": 0,
+   "giorno": 15,
+   "stagione": 0
+  },
+  {
+   "id": "quaglia",
+   "dal": 19,
+   "al": 21,
+   "giorno": 5,
+   "stagione": 25
+  },
+  {
+   "id": "merlo",
+   "dal": 20,
+   "al": 27,
+   "giorno": 5,
+   "stagione": 25
+  },
+  {
+   "id": "tordo",
+   "dal": 20,
+   "al": 0,
+   "giorno": 15,
+   "stagione": 0
+  },
+  {
+   "id": "beccaccia",
+   "dal": 21,
+   "al": 0,
+   "giorno": 3,
+   "stagione": 20,
+   "dopo_l_alba": 1.0,
+   "prima_del_tramonto": 1.0
+  },
+  {
+   "id": "gazza",
+   "dal": 19,
+   "al": 0,
+   "giorno": 15,
+   "stagione": 0
+  },
+  {
+   "id": "coniglio",
+   "dal": 19,
+   "al": 23,
+   "giorno": 3,
+   "stagione": 15,
+   "atc": {
+    "tp2": {
+     "dal": 19,
+     "al": 20,
+     "giorno": 1,
+     "stagione": 5
+    },
+    "tp3": {
+     "dal": 20,
+     "al": 27,
+     "giorno": 1,
+     "stagione": 5
+    }
+   }
+  },
+  {
+   "id": "volpe",
+   "dal": 19,
+   "al": 0,
+   "giorno": 15,
+   "stagione": 0
+  },
+  {
+   "id": "cinghiale",
+   "dal": 20,
+   "al": 0,
+   "giorno": 15,
+   "stagione": 0
+  }
+ ],
+ "atc": [
+  {
+   "id": "tp1",
+   "comuni": [
+    "trapani",
+    "erice",
+    "paceco",
+    "valderice",
+    "buseto_palizzolo",
+    "custonaci",
+    "san_vito_lo_capo",
+    "castellammare_del_golfo",
+    "alcamo",
+    "calatafimi_segesta",
+    "misiliscemi"
+   ],
+   "cacciatori": 1893
+  },
+  {
+   "id": "tp2",
+   "comuni": [
+    "marsala",
+    "petrosino",
+    "mazara_del_vallo",
+    "campobello_di_mazara",
+    "castelvetrano",
+    "partanna",
+    "santa_ninfa",
+    "gibellina",
+    "salemi",
+    "vita",
+    "salaparuta",
+    "poggioreale"
+   ],
+   "cacciatori": 2634
+  },
+  {
+   "id": "tp3",
+   "comuni": [
+    "favignana"
+   ],
+   "cacciatori": 27,
+   "solo_residenti": true,
+   "vietate": [
+    "beccaccia",
+    "quaglia",
+    "tordo"
+   ]
+  },
+  {
+   "id": "tp4",
+   "comuni": [
+    "pantelleria"
+   ],
+   "cacciatori": 0,
+   "chiuso": true
+  }
+ ]
+}

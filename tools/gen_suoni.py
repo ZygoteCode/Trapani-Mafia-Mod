@@ -2078,6 +2078,34 @@ def custodia_scatti():
     return click(t, 0.01, 980, 0.02, 2972) + click(t, 0.3, 1040, 0.02, 2973, 0.95) + band(noise(len(t), 2974), 200, 900) * np.where(t > 0.36, np.exp(-(t - 0.36) / 0.05), 0) * 0.3
 
 
+@sound("armi")
+def timbro_ufficio():
+    """A rubber stamp: the arm comes down on the pad, then on the paper, the wood of the desk under it."""
+    t = time(0.75)
+    x = np.zeros(len(t))
+    for at, low, loud in ((0.05, 210, 0.5), (0.38, 120, 1.0)):
+        k = np.where(t >= at, t - at, 0)
+        on = (t >= at).astype(float)
+        x = x + on * loud * (np.sin(2 * np.pi * (low + 60 * np.exp(-k / 0.012)) * k) * np.exp(-k / 0.045) + 0.5 * band(noise(len(t), 2981 + int(at * 100)), 300, 2400) * np.exp(-k / 0.012))
+    return x + click(t, 0.47, 640, 0.02, 2983, 0.22)
+
+
+@sound("armi")
+def foglio_esame():
+    """A sheet of paper laid on a desk and smoothed with a hand."""
+    t = time(0.9)
+    rustle = band(noise(len(t), 2985), 1400, 7200) * (np.exp(-((t - 0.12) / 0.05) ** 2) * 0.8 + np.exp(-((t - 0.26) / 0.07) ** 2) * 0.5 + 0.28 * np.exp(-((t - 0.58) / 0.14) ** 2))
+    return rustle * (0.75 + 0.25 * np.sin(2 * np.pi * 31 * t))
+
+
+@sound("armi")
+def tono_visita():
+    """The note of the hearing test: soft, pure, no beginning and no end one could call sudden."""
+    t = time(0.9)
+    swell = np.clip(t / 0.09, 0, 1) * np.clip((0.86 - t) / 0.16, 0, 1)
+    return np.sin(2 * np.pi * 988 * t) * swell * 0.8 + np.sin(2 * np.pi * 1976 * t) * swell * 0.05
+
+
 REACH = {"colpo_tiro": 56, "colpo_caccia": 96, "colpo_ovattato": 40, "pattuglia_passa": 60, "colpo_scuola": 90, "colpi_lontani": 40, "tiro_mezzo": 200, "bersaglio_legno": 120, "motore_modellino": 110, "vetri_tremano": 14, "sirena_allerta": 260, "colpo_lontano": 420, "pompa_idrovora": 34, "giuramento_grido": 90, "applausi_piazza": 60, **{"fanfara_" + n: 96 for n in ("corsa", "piazza", "saluto")}, "cerimonia_corona": 72, "cerimonia_silenzio": 84, **{"squillo_" + n: 190 for n in ("sveglia", "alzabandiera", "adunata", "ammainabandiera", "silenzio")}, **{"caserma_" + n: 120 for n in ("passo", "motore", "fischio", "ferro", "fanfara")}, "sirena_ambulanza": 110, "pale_elicottero": 160, "ruote_barella": 20, "portelloni": 28, "band_pub": 40, "disco_battito": 64, "scopa_strada": 20, "clacson_pesante": 48, "braccio_idraulico": 40, "cesoia_morsa": 32, "sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_blindato": 44, "motore_cingolato": 56, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
 
 if __name__ == "__main__":

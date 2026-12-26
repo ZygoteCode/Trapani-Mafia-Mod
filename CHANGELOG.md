@@ -9,6 +9,12 @@
 - **Mai contro qualcuno**: con una persona davanti, o con il cane di qualcuno, la sicura scatta da sola. E te lo dice prima.
 - **L'app Documenti**: licenze, tesserino, polizza, patente, e quanto manca alla scadenza. Con le istruzioni passo per passo, e un «Portami».
 - **Tonfi, non scoppi**: in campagna i colpi lontani si sentono ovattati, come la domenica mattina.
+- **L'esame di caccia**: venti domande davanti a tre persone sedute, e un tabellone alle loro spalle con ventitré animali. Distinguere una beccaccia da una coturnice, qui, conta.
+- **Il manuale nel telefono**: regole, sicurezza, soccorso, e la scheda di ogni animale. Quelli da non toccare sono più di quelli che si cacciano.
+- **La visita**: le forchette sul tabellone, un suono a destra o a sinistra, quattro domande. Si esce sempre idonei. Qualcuno con gli occhiali.
+- **L'ufficio licenze della Questura**: si prende il numero, si presenta la domanda, si aspetta. Nessuno può farla andare più in fretta, e chi lo promette mente.
+- **I Carabinieri chiedono di te in giro**: li trovi sotto casa con il taccuino, a parlare con il vicino. Poi il vicino te lo racconta. A modo suo.
+- **La sezione di tiro Passo Ginestra**, fuori Paceco: la tessera, il corso di sicurezza con il direttore di tiro, i soci che bevono il caffè. Nella bacheca c'è scritto: solo stima, niente premi.
 
 ### Forze armate, servizio civile, aiuto alla città (fase 28)
 - **La caserma in fondo alla via**: recinto, garitta, sbarra, piazzale con la bandiera. Il contorno è quello della mappa; dentro è tutto inventato, e lo stesso dappertutto.

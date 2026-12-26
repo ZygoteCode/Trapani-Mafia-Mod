@@ -3,6 +3,7 @@ package it.trapanimafia.armi;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
+import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.TrapaniCommands;
 import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.core.TrapaniItems;
@@ -14,6 +15,7 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 
@@ -58,18 +60,52 @@ public final class ArmiFeature implements ModInitializer {
 		Interruttori.register();
 		Carte.register();
 		Portafoglio.register();
+		Esame.register();
+		Corso.register();
+		Visita.register();
+		Licenze.register();
+		OpzioniArmi.register();
+		Strada.register();
 		ServerPlayNetworking.registerGlobalReceiver(Messaggi.Lascia.TYPE, (m, context) -> Sparo.lascia(context.player(), m.yaw(), m.pitch()));
 		ServerPlayNetworking.registerGlobalReceiver(Messaggi.Carica.TYPE, (m, context) -> InMano.ricarica(context.player()));
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
 				InMano.tick(level, level.getGameTime());
+				uffici(level, level.getGameTime());
 			}
 		});
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
 			InMano.clear();
 			Sparo.clear();
+			Esame.clear();
+			Corso.clear();
+			Visita.clear();
+			Accertamenti.clear();
 		});
 		comandi();
+	}
+
+	/** Who is behind the desks, and what is decided there. */
+	private static void uffici(ServerLevel city, long now) {
+		if (!Parte.MODULO.acceso()) {
+			return;
+		}
+		if (now % 10 == 3) {
+			Esame.tick(city);
+			Corso.tick(city);
+		}
+		if (now % 20 == 13) {
+			long clock = city.getServer().overworld().getOverworldClockTime(), day = CityCalendar.day(clock);
+			double hour = CityCalendar.hour(clock);
+			Sezione.tick(city, day, hour);
+			Licenze.tick(city, day, hour);
+			for (ServerPlayer p : city.players()) {
+				Accertamenti.tick(city, p, day, hour);
+				if (now % 100 == 13) {
+					Licenze.decide(p, day, hour);
+				}
+			}
+		}
 	}
 
 	private static void comandi() {

@@ -73,7 +73,16 @@ final class Banchi {
 	}
 
 	private static boolean working(CittadinoEntity e) {
-		return e.resident() != null && e.activity() == Activity.WORK && e.occasion() == null;
+		return e.resident() != null && (e.activity() == Activity.WORK && e.occasion() == null || Usi.AL_LAVORO.stream().anyMatch(t -> t.test(e)));
+	}
+
+	static boolean inFila(ServerPlayer p) {
+		return QUEUE.containsKey(p.getUUID());
+	}
+
+	static boolean tocca(ServerPlayer p) {
+		Numero n = QUEUE.get(p.getUUID());
+		return n != null && n.called && QUEUE.remove(p.getUUID()) != null;
 	}
 
 	// ------------------------------------------------------------------ the queue
@@ -123,6 +132,11 @@ final class Banchi {
 		clerk.face(p, 100);
 		clerk.gesture(Gesto.SERVE);
 		Dialogue.say(clerk, clerk.resident(), p, "sportello_prego", null);
+		for (Usi.Uso other : Usi.SPORTELLO) {
+			if (other.use(p, level, pos, state)) {
+				return true;
+			}
+		}
 		if (Luogo.trade(pos) == Trade.TOWNHALL) {
 			if (Usi.COMUNE.stream().noneMatch(one -> one.test(p))) {
 				ServerPlayNetworking.send(p, new Apri("app:comune"));

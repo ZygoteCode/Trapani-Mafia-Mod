@@ -85,6 +85,31 @@
       "licenza": "ODbL-1.0"
     },
     {
+      "glob": "data/city/terreni_nostri.json",
+      "fonte": "Luoghi inventati dal gioco, messi dove la mappa di OpenStreetMap ha solo campi; nomi, forma e contenuto sono nostri",
+      "licenza": "MIT"
+    },
+    {
+      "glob": "data/armi/calendario.json",
+      "fonte": "Struttura del calendario venatorio della Regione Siciliana 2026-2027 (atti citati nel file); i giorni sono quelli del ciclo del gioco",
+      "licenza": "MIT"
+    },
+    {
+      "glob": "data/armi/fauna.json",
+      "fonte": "Specie e tutela secondo la legge 157/1992 e il calendario della Regione Siciliana; habitat e ore sono di gioco",
+      "licenza": "MIT"
+    },
+    {
+      "glob": "data/armi/tavole.json",
+      "fonte": "Disegni originali del progetto (tools/gen_tavole_fauna.py)",
+      "licenza": "MIT"
+    },
+    {
+      "glob": "data/armi/pratiche.json",
+      "fonte": "Inventato per il gioco: prezzi, giorni e orari; l'ordine dei passaggi segue le norme citate in docs/studi/ARMI_E_LICENZE.md",
+      "licenza": "MIT"
+    },
+    {
       "glob": "data/armi/catalogo.json",
       "fonte": "Inventato per il gioco: nomi, cifre e prezzi non vengono da nessun oggetto vero",
       "licenza": "MIT"

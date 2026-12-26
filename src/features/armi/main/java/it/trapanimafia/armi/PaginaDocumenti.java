@@ -42,7 +42,7 @@ final class PaginaDocumenti {
 	}
 
 	/** The first page. */
-	static Pagina prima(Documenti d, long day, List<Altro> others, boolean module) {
+	static Pagina prima(Documenti d, Pratiche q, long day, List<Altro> others, boolean module) {
 		Pagina.Penna w = new Pagina.Penna().titolo(t("titolo"));
 		for (Altro a : others) {
 			w.dato(a.nome, a.stato);
@@ -67,8 +67,9 @@ final class PaginaDocumenti {
 		if (day < d.divieto()) {
 			w.male(t("divieto", d.divieto() - day));
 		}
+		PaginaUffici.inCorso(w, q, day);
 		registrate(w, d, day);
-		w.tasto(t("tasto.caccia"), "documenti:caccia").tasto(t("tasto.tiro"), "documenti:tiro").tasto(t("tasto.regole"), "documenti:regole");
+		w.riga().tasto(t("tasto.caccia"), "documenti:caccia").tasto(t("tasto.tiro"), "documenti:tiro").tasto(t("tasto.regole"), "documenti:regole");
 		return w.piccolo(t("nota")).pagina("documenti");
 	}
 
@@ -121,8 +122,8 @@ final class PaginaDocumenti {
 		return w.pagina("documenti/carta");
 	}
 
-	/** The way to a licence, step by step, with what is already done; the first that is not is said in full. */
-	static Pagina percorso(String which, List<Passo> steps, String name) {
+	/** The way to a licence, step by step, with what is already done; the first that is not is said in full, with what one can do about it from the phone. */
+	static Pagina percorso(String which, List<Passo> steps, java.util.function.BiConsumer<String, Pagina.Penna> fromHere) {
 		Pagina.Penna w = new Pagina.Penna().titolo(t(which + ".titolo")).testo(t(which + ".testo"));
 		boolean next = true;
 		int k = 1;
@@ -132,10 +133,14 @@ final class PaginaDocumenti {
 				w.buono(line);
 			} else if (next) {
 				next = false;
-				w.avviso(line).testo(t(which + "." + s.id + ".come")).tasto(t("tasto.dove"), "documenti:dove/" + which + "/" + s.id);
+				w.avviso(line).testo(t(which + "." + s.id + ".come"));
+				fromHere.accept(s.id, w);
 			} else {
 				w.piccolo(line);
 			}
+		}
+		if (which.equals("caccia")) {
+			w.riga().tasto(t("tasto.manuale"), "documenti:manuale");
 		}
 		return (next ? w.buono(t(which + ".fatto")) : w).piccolo(t("nota.tempi")).pagina("documenti/" + which);
 	}

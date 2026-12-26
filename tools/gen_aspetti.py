@@ -11,6 +11,7 @@ A uniform is a generic colour scheme, without badges nor arms of anybody. A pers
 bathing suit, at home and in the street their own; in summer sleeves are short, in winter come coats and scarves.
 """
 import glob
+import math
 import os
 import random
 import sys
@@ -463,6 +464,37 @@ def uniforms():
     sleeves(l, lambda side, i, j, w, h: dark(side, i, j, w, h) if side in WALLS and (j < 3 or j == 11) else moss(side, i, j, w, h), 12, "right_sleeve")
     trousers(l, moss, (44, 36, 30), boots=9)
     add("forestale", l)
+    # who teaches at the range, who hunts, who looks after those who hunt (phase 29 [AR-16, AR-25, AR-28]): a red waistcoat with the circles on its back; an olive jacket and the orange vest that one sees from afar; the green of the
+    # wardens with a yellow band round the arm. No badge, no name of anybody
+    l = Layer("divisa_istruttore_tiro")
+    red_vest = dyed((178, 44, 40), 3)
+
+    def waistcoat(side, i, j, w, h):
+        if side == "down" or side == "front" and (i in (3, 4) and j < 5 or j < 3 and i in (2, 5)):
+            return None
+        if side == "back" and 3 <= j <= 8:
+            r = math.hypot(i - (w - 1) / 2, (j - 5.5) * 1.1)
+            return WHITE if r < 1.0 or 2.0 <= r < 3.0 else (28, 28, 32) if r < 2.0 else red_vest(side, i, j, w, h)
+        return (232, 190, 60) if side in WALLS and j == h - 1 else (120, 26, 26) if side == "front" and j in (7, 8) and i in (1, 6) else red_vest(side, i, j, w, h)
+    l.part("jacket", waistcoat)
+    add("istruttore_tiro", l, keeps="sopra sotto scarpe")
+    l = Layer("divisa_cacciatore")
+    drab, orange, silver = dyed((96, 98, 66), 5), (244, 122, 28), (226, 230, 228)
+    l.part("body", dyed((120, 104, 74), 3))
+    l.part("jacket", lambda side, i, j, w, h: None if side == "down" else silver if side in WALLS and j in (5, 9) else (250, 214, 60) if side in WALLS and j in (4, 6) and side != "front" and i in (0, w - 1) else (150, 70, 14) if side == "front" and i in (3, 4) and j % 2 == 0
+           else tuple(v * (0.93 if (i + j) % 3 else 1) for v in orange))
+    sleeves(l, drab, 12, "right_sleeve")
+    trousers(l, dyed((112, 94, 64), 5), (58, 42, 28), boots=8)
+    add("cacciatore", l)
+    l = Layer("divisa_guardia_venatoria")
+    green, deep = dyed((74, 98, 66), 3), dyed((48, 66, 46), 2)
+    shirt(l, dyed((196, 192, 156), 3), 12, tie=(52, 60, 40))
+    l.part("jacket", lambda side, i, j, w, h: None if side == "down" or side == "front" and i in (3, 4) and j < 4 else (60, 48, 34) if side in WALLS and j == h - 1 else (198, 184, 110) if side == "front" and i == 3 and j in (5, 8) else deep(side, i, j, w, h) if side == "up" or side == "front" and j in (4, 5) and i in (1, 2, 5, 6)
+           else green(side, i, j, w, h))
+    sleeves(l, green, 12, "right_sleeve")
+    l.part("left_sleeve", where(lambda side, i, j, w, h: side in WALLS and 3 <= j <= 5, flat((236, 204, 64))))
+    trousers(l, deep, (40, 34, 28), boots=9)
+    add("guardia_venatoria", l)
     l = Layer("divisa_giornalista")
     vest = dyed((178, 160, 122), 4)
     l.part("jacket", lambda side, i, j, w, h: None if side == "down" or side == "front" and i in (3, 4) else (146, 128, 92) if side == "front" and (j in (3, 7) or j in (4, 5, 8, 9) and i in (0, 2, 5, 7)) else vest(side, i, j, w, h))

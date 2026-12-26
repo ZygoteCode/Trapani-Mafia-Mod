@@ -172,21 +172,21 @@ class LicenzeTest {
 	void thePages() throws Exception {
 		String it = Files.readString(Path.of("src/features/armi/main/lang/it_it.json"));
 		Documenti d = con(Documento.PORTO_CACCIA, Documento.ABILITAZIONE, Documento.TESSERINO).prende(41207, "fucile_caccia", DAY, "armeria").sospendi(DAY + 3);
-		List<Pagina> all = new ArrayList<>(List.of(PaginaDocumenti.prima(Documenti.NIENTE, DAY, List.of(), true), PaginaDocumenti.prima(d.revoca(DAY + 9), DAY, List.of(), true), PaginaDocumenti.prima(d, DAY, List.of(), true), PaginaDocumenti.regole(),
-				PaginaDocumenti.percorso("caccia", Portafoglio.caccia(d, DAY), "A"), PaginaDocumenti.percorso("tiro", Portafoglio.tiro(Documenti.NIENTE, DAY), "A"), PaginaDocumenti.percorso("caccia", Portafoglio.caccia(con(Documento.values()).prende(1, "fucile_caccia", DAY, "").denuncia(DAY), DAY), "A")));
+		List<Pagina> all = new ArrayList<>(List.of(PaginaDocumenti.prima(Documenti.NIENTE, Pratiche.NIENTE, DAY, List.of(), true), PaginaDocumenti.prima(d.revoca(DAY + 9), Pratiche.NIENTE, DAY, List.of(), true), PaginaDocumenti.prima(d, Pratiche.NIENTE, DAY, List.of(), true), PaginaDocumenti.regole(),
+				PaginaDocumenti.percorso("caccia", Portafoglio.caccia(d, DAY), (step, w) -> { }), PaginaDocumenti.percorso("tiro", Portafoglio.tiro(Documenti.NIENTE, DAY), (step, w) -> { }), PaginaDocumenti.percorso("caccia", Portafoglio.caccia(con(Documento.values()).prende(1, "fucile_caccia", DAY, "").denuncia(DAY), DAY), (step, w) -> { })));
 		for (Documento what : Documento.values()) {
 			all.add(PaginaDocumenti.carta(con(Documento.values()), what, "Tanino Scaduto", DAY, true));
 		}
 		var others = List.of(new PaginaDocumenti.Altro(PaginaDocumenti.t("patente"), PaginaDocumenti.t("patente.b"), true));
 		Documenti good = con(Documento.PORTO_CACCIA, Documento.ABILITAZIONE, Documento.TESSERINO, Documento.ASSICURAZIONE).prende(41207, "fucile_caccia", DAY - 2, "armeria");
 		java.util.Map<String, Pagina> shown = new java.util.LinkedHashMap<>();
-		shown.put("prima", PaginaDocumenti.prima(good, DAY, others, true));
+		shown.put("prima", PaginaDocumenti.prima(good, Pratiche.NIENTE, DAY, others, true));
 		shown.put("carta", PaginaDocumenti.carta(good, Documento.PORTO_CACCIA, "Tanino Scaduto", DAY, false));
 		shown.put("tesserino", PaginaDocumenti.carta(good, Documento.TESSERINO, "Tanino Scaduto", DAY, false));
-		shown.put("caccia", PaginaDocumenti.percorso("caccia", Portafoglio.caccia(con(Documento.ABILITAZIONE, Documento.CERTIFICATO_MEDICO), DAY), "A"));
+		shown.put("caccia", PaginaDocumenti.percorso("caccia", Portafoglio.caccia(con(Documento.ABILITAZIONE, Documento.CERTIFICATO_MEDICO), DAY), (step, w) -> { }));
 		shown.put("regole", PaginaDocumenti.regole());
 		PagineScritte.scrive("armi_documenti", shown);
-		assertEquals(1, PaginaDocumenti.prima(d, DAY, List.of(), false).voci().stream().filter(v -> v.tipo() == Pagina.Tipo.PICCOLO).count(), "with the module off there is nothing of it");
+		assertEquals(1, PaginaDocumenti.prima(d, Pratiche.NIENTE, DAY, List.of(), false).voci().stream().filter(v -> v.tipo() == Pagina.Tipo.PICCOLO).count(), "with the module off there is nothing of it");
 		for (Pagina p : all) {
 			assertTrue(p.voci().size() < Pagina.MASSIMO && p.id().length() <= 32, p.id());
 			for (Pagina.Voce v : p.voci()) {

@@ -66,3 +66,24 @@ Chi viene in possesso di un'arma la denuncia entro tre giorni (`Documenti.Detenu
 ## Chi può portare che cosa [AR-5]
 
 `ChiPuoPortare.verifica` è la tabella che guardano tutti: l'agente al posto di blocco, l'armiere, il direttore di tiro, la guardia. Per strada scarica e in custodia, con la licenza; fuori dalla custodia solo dove si usa, da chi ha le carte, all'ora giusta. `LicenzeTest.neverReadyInTheStreet` prova ogni attrezzo in ogni luogo.
+
+## La strada verso una licenza [AR-8, AR-9, AR-10, AR-11, AR-16]
+
+Prezzi, giorni e orari in `armi/pratiche.json`; gli uffici aperti li dice `Uffici`. Chi sta dietro ai banchi è tenuto lì da `Custodi` (fase 27): sempre la stessa persona per lo stesso posto.
+
+| passaggio | dove | quando | che cosa succede |
+|---|---|---|---|
+| esame | aula della sezione di tiro Passo Ginestra, fuori Paceco | mercoledì e venerdì 9-12:30 | ci si presenta alla commissione, ci si siede a un banco e il foglio arriva: venti domande, sedici giuste. Si prenota dal telefono o si paga lì. Chi non passa riprova dopo tre giorni |
+| visita | qualunque medico della città al lavoro | orario di ambulatorio | la riga piccola del tabellone, tre suoni a destra o a sinistra, quattro domande. Finisce bene per tutti, con quello che serve sapere |
+| licenza | Questura, ufficio licenze | feriali 9-12:30, martedì e giovedì anche 15-17 | si prende il numero, si presenta la domanda, si aspetta da due a quattro giorni, si torna a ritirare |
+| polizza | telefono | sempre | si paga e basta |
+| tessera e corso | sezione di tiro | martedì e giovedì 18-21, sabato 9-13 | la tessera in segreteria; il corso nella prima ora e mezza: sei passi con le figure, tre domande tutte giuste, e si rifà gratis |
+
+- **Le domande** (`Domande`): 84 scritte a mano su regole, sicurezza, soccorso e buona condotta, le altre generate dalla tabella degli animali e dal calendario, così restano giuste quando quelli cambiano. Mai una su come funziona qualcosa.
+- **Le tavole** dei 23 animali (`tools/gen_tavole_fauna.py`) sono le stesse nel manuale del telefono, nel foglio d'esame e nel tabellone appeso in aula.
+- **I Carabinieri chiedono in giro** (`Accertamenti`): nei giorni della pratica uno di loro parla con un vicino vicino a casa di chi ha fatto domanda, e i vicini lo raccontano.
+- **Quando è no** (`Pratiche.contro`): un divieto dopo una revoca, una condanna grave negli ultimi cinque cicli, una per fatti violenti negli ultimi due, un procedimento aperto. Dal telefono si scrive al Prefetto, che dice sì solo se le cose sono cambiate o sono vecchie. Nessuno può farla andare più in fretta.
+
+### La sezione di tiro Passo Ginestra
+
+Posto inventato in mezzo ai campi di via Citrolo, dove la mappa vera non ha niente e la casa più vicina è lontana (`city/terreni_nostri.json`, `TerreniNostri`, `SezioneTiro`): piazzale con gli ulivi, casa bassa anni Sessanta con sala, aula, stanza dei soci e deposito chiuso; dietro, sei corsie infossate tra due terrapieni, con le travi di traverso e il parapalle di terra. Alla linea si spara nel prossimo blocco.

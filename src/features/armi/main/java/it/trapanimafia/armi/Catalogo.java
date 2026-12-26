@@ -3,12 +3,7 @@ package it.trapanimafia.armi;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -60,12 +55,7 @@ public final class Catalogo {
 	public static final long PREZZO_CARICATORE;
 
 	static {
-		JsonObject o;
-		try (InputStream in = Catalogo.class.getResourceAsStream("/data/trapani_mafia/armi/catalogo.json")) {
-			o = JsonParser.parseReader(new InputStreamReader(java.util.Objects.requireNonNull(in, "armi/catalogo.json"), StandardCharsets.UTF_8)).getAsJsonObject();
-		} catch (IOException e) {
-			throw new IllegalStateException(e);
-		}
+		JsonObject o = Dati.leggi("catalogo");
 		for (JsonElement e : o.getAsJsonArray("armi")) {
 			JsonObject a = e.getAsJsonObject();
 			List<Documento> papers = new ArrayList<>();

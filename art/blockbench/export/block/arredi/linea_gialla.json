@@ -1,0 +1,35 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "trapani_mafia:block/arredi/campo",
+		"particle": "trapani_mafia:block/arredi/campo"
+	},
+	"elements": [
+		{
+			"name": "riga",
+			"from": [
+				0,
+				0.1,
+				6
+			],
+			"to": [
+				16,
+				0.1,
+				10
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						6,
+						0,
+						8,
+						2
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

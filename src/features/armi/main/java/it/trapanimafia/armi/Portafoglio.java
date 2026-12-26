@@ -2,6 +2,8 @@ package it.trapanimafia.armi;
 
 import it.trapanimafia.armi.PaginaDocumenti.Altro;
 import it.trapanimafia.armi.PaginaDocumenti.Passo;
+import it.trapanimafia.economy.EconomyService;
+import it.trapanimafia.economy.Money;
 import it.trapanimafia.realestate.Pagine;
 import it.trapanimafia.realestate.compra.Pagina;
 import it.trapanimafia.vehicles.Autoscuola;
@@ -37,14 +39,17 @@ final class Portafoglio {
 				Documenti d = Carte.di(p);
 				long day = Carte.giorno(p);
 				boolean on = Parte.MODULO.acceso();
+				if (on && about.startsWith("manuale")) {
+					return PaginaUffici.manuale(about.length() > 8 ? about.substring(8) : "");
+				}
 				if (on && about.startsWith("carta/")) {
 					Documento what = documento(about.substring(6));
 					Pagina page = what == null ? null : PaginaDocumenti.carta(d, what, p.getGameProfile().name(), day, stampata(p, what));
 					return page == null ? prima(p, d, day, true) : page;
 				}
 				return switch (on ? about : "") {
-					case "caccia" -> PaginaDocumenti.percorso("caccia", caccia(d, day), p.getGameProfile().name());
-					case "tiro" -> PaginaDocumenti.percorso("tiro", tiro(d, day), p.getGameProfile().name());
+					case "caccia" -> PaginaDocumenti.percorso("caccia", caccia(d, day), (step, w) -> daQui(p, "caccia", step, w));
+					case "tiro" -> PaginaDocumenti.percorso("tiro", tiro(d, day), (step, w) -> daQui(p, "tiro", step, w));
 					case "regole" -> PaginaDocumenti.regole();
 					default -> prima(p, d, day, on);
 				};
@@ -56,15 +61,62 @@ final class Portafoglio {
 					Pagine.apri(p, "documenti:");
 				} else if (!Parte.MODULO.acceso()) {
 					return;
-				} else if (action.startsWith("carta/") || action.equals("caccia") || action.equals("tiro") || action.equals("regole")) {
+				} else if (action.startsWith("carta/") || action.equals("caccia") || action.equals("tiro") || action.equals("regole") || action.startsWith("manuale")) {
 					Pagine.apri(p, "documenti:" + action);
 				} else if (action.startsWith("stampa/")) {
 					stampa(p, documento(action.substring(7)));
+				} else if (action.equals("prenota")) {
+					Esame.prenota(p);
+				} else if (action.equals("polizza")) {
+					polizza(p);
+				} else if (action.startsWith("ricorso/")) {
+					Documento what = documento(action.substring(8));
+					if (what != null) {
+						Carte.salva(p, Carte.pratiche(p).ricorre(what, Carte.giorno(p)));
+					}
 				} else if (action.startsWith("dove/") && DOVE.stream().noneMatch(w -> w.porta(p, action.substring(5)))) {
 					p.sendOverlayMessage(PaginaDocumenti.t("dove_no").copy().withStyle(ChatFormatting.GRAY));
 				}
 			}
 		});
+	}
+
+	/** What one can do about the next step without leaving the phone: the place, a seat at the exam, the insurance. */
+	private static void daQui(ServerPlayer p, String which, String step, Pagina.Penna w) {
+		long day = Carte.giorno(p);
+		Pratiche q = Carte.pratiche(p);
+		switch (step) {
+			case "esame" -> {
+				if (q.prenotato() >= day) {
+					w.buono(Component.translatable("trapani_mafia.armi.esame." + (q.prenotato() == day ? "oggi" : q.prenotato() == day + 1 ? "domani" : "tra"), q.prenotato() - day));
+				} else {
+					if (day < q.riprova()) {
+						w.piccolo(Component.translatable("trapani_mafia.armi.esame.riprova", q.riprova() - day));
+					}
+					w.tasto(Component.translatable("trapani_mafia.armi.esame.prenota", Money.format(Dati.prezzo("esame"))), "documenti:prenota");
+				}
+			}
+			case "polizza" -> {
+				w.tasto(Component.translatable("trapani_mafia.armi.polizza.paga", Money.format(Dati.prezzo("polizza"))), "documenti:polizza");
+				return;
+			}
+			default -> {
+			}
+		}
+		w.tasto(PaginaDocumenti.t("tasto.dove"), "documenti:dove/" + which + "/" + step);
+	}
+
+	/** The insurance is paid from the phone, as everybody does. */
+	private static void polizza(ServerPlayer p) {
+		long day = Carte.giorno(p);
+		if (PaginaUffici.presto(Documento.ASSICURAZIONE, Carte.di(p), day)) {
+			return;
+		}
+		if (EconomyService.pay(p, Dati.prezzo("polizza"), "trapani_mafia.ledger.polizza_caccia", "")) {
+			Carte.salva(p, Carte.di(p).rilascia(Documento.ASSICURAZIONE, day));
+		} else {
+			p.sendOverlayMessage(Component.translatable("trapani_mafia.armi.licenze.soldi").withStyle(ChatFormatting.YELLOW));
+		}
 	}
 
 	private static Documento documento(String id) {
@@ -79,7 +131,7 @@ final class Portafoglio {
 	private static Pagina prima(ServerPlayer p, Documenti d, long day, boolean on) {
 		var car = Autoscuola.licences(p);
 		List<Altro> others = List.of(new Altro(PaginaDocumenti.t("patente"), PaginaDocumenti.t(car.b() ? "patente.b" : car.am() ? "patente.am" : "patente.no"), car.am() || car.b()));
-		return PaginaDocumenti.prima(d, day, others, on);
+		return PaginaDocumenti.prima(d, Carte.pratiche(p), day, others, on);
 	}
 
 	/** What going hunting takes, in order. */
