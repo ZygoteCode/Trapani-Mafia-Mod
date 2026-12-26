@@ -1774,8 +1774,37 @@ def cerimonia_silenzio():
     return call([(3, 1), (4, 2), (3, 0.75), (4, 0.25), (5, 2.5), (4, 0.75), (5, 0.25), (6, 2), (5, 1), (4, 1), (3, 3)], 0.54, 4501, 0.98, 0.62)
 
 
+@sound("forze")
+def giuramento_grido():
+    """A hundred who shout the same two words together: no word can be told, only that they are two."""
+    r = rng(4601)
+    parts = []
+    for k in range(22):
+        low, late = r.uniform(118, 190), r.uniform(0, 0.05)
+        parts.append((late, shout(low, 0.2, 4610 + k, (r.uniform(420, 520), 900)) * 0.4))
+        parts.append((0.24 + late, shout(low * 1.18, 0.34, 4640 + k, (r.uniform(560, 660), 1080)) * 0.55))
+        parts.append((0.6 + late, shout(low * 0.96, 0.5, 4670 + k, (r.uniform(430, 500), 860)) * 0.5))
+    return room(at(1.5, *parts), 2.4, 0.7, 4699)
+
+
+@sound("forze")
+def applausi_piazza():
+    """Fifty who clap in the open: each hand at its own pace, more, then fewer."""
+    r = rng(4701)
+    t = time(0.05)
+    parts = []
+    for k in range(48):
+        pace, now, pitch = r.uniform(0.19, 0.31), r.uniform(0, 0.7), r.uniform(700, 1500)
+        ends = r.uniform(3.4, 6.4)
+        clap = band(noise(len(t), 4710 + k), pitch, pitch * 3.2) * np.exp(-t / 0.007) * r.uniform(0.5, 1)
+        while now < ends:
+            parts.append((now, clap * r.uniform(0.6, 1) * min(1, (now + 0.2) / 0.8) * min(1, (ends - now) / 0.9 + 0.1)))
+            now += pace * r.uniform(0.9, 1.12)
+    return room(at(6.8, *parts), 1.3, 0.35, 4799)
+
+
 # from how far one hears it, in blocks, when it is more than sixteen
-REACH = {**{"fanfara_" + n: 96 for n in ("corsa", "piazza", "saluto")}, "cerimonia_corona": 72, "cerimonia_silenzio": 84, **{"squillo_" + n: 190 for n in ("sveglia", "alzabandiera", "adunata", "ammainabandiera", "silenzio")}, **{"caserma_" + n: 120 for n in ("passo", "motore", "fischio", "ferro", "fanfara")}, "sirena_ambulanza": 110, "pale_elicottero": 160, "ruote_barella": 20, "portelloni": 28, "band_pub": 40, "disco_battito": 64, "scopa_strada": 20, "clacson_pesante": 48, "braccio_idraulico": 40, "cesoia_morsa": 32, "sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
+REACH = {"giuramento_grido": 90, "applausi_piazza": 60, **{"fanfara_" + n: 96 for n in ("corsa", "piazza", "saluto")}, "cerimonia_corona": 72, "cerimonia_silenzio": 84, **{"squillo_" + n: 190 for n in ("sveglia", "alzabandiera", "adunata", "ammainabandiera", "silenzio")}, **{"caserma_" + n: 120 for n in ("passo", "motore", "fischio", "ferro", "fanfara")}, "sirena_ambulanza": 110, "pale_elicottero": 160, "ruote_barella": 20, "portelloni": 28, "band_pub": 40, "disco_battito": 64, "scopa_strada": 20, "clacson_pesante": 48, "braccio_idraulico": 40, "cesoia_morsa": 32, "sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
 
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(MADE)

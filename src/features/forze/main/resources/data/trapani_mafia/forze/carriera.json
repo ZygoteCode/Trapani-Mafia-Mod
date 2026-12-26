@@ -1,0 +1,34 @@
+{
+  "_": "La carriera volontaria di chi gioca (fase 28 [FA-18...FA-22, FA-26]). Le finestre di domanda ricalcano quelle vere del bando 2027 (novembre, gennaio-febbraio, giugno-luglio) sul calendario di 28 giorni; i posti sono quelli veri divisi per trecento. Eta', durate, paghe, punti e gradi sono del gioco e NON vengono da un bando: 'verificato' resta falso.",
+  "verificato": false,
+  "fonte": "docs/studi/FORZE_ARMATE_SERVIZIO.md [11]",
+  "finestre": [{"dal": 22, "al": 23, "posti": 7}, {"dal": 0, "al": 1, "posti": 7}, {"dal": 13, "al": 14, "posti": 8}],
+  "eta": [18, 24],
+  "ferma_anni": 3,
+  "candidati": 30,
+  "attesa": 2,
+  "ritenta": 7,
+  "corsa": {"via": ["@466,-359", "Lungomare Dante Alighieri", "@775,-615"], "tempi": [82, 90, 102, 118, 150]},
+  "corso": [
+    ["CUBO", "LEZIONE", "LETTERA"],
+    ["GINNASTICA", "PULIZIA", "LEZIONE"],
+    ["BANDIERA", "MARCIA", "CUBO"],
+    ["GINNASTICA", "LEZIONE", "MARCIA"],
+    ["PULIZIA", "PERCORSO", "LETTERA"]
+  ],
+  "assenze": 3,
+  "licenza": 2,
+  "turni_al_giorno": 2,
+  "gradi": [
+    {"id": "soldato", "punti": 0, "paga": 5300, "esame": false},
+    {"id": "caporale", "punti": 8, "paga": 5700, "esame": false},
+    {"id": "caporal_maggiore", "punti": 18, "paga": 6200, "esame": false},
+    {"id": "sergente", "punti": 32, "paga": 7000, "esame": true},
+    {"id": "maresciallo", "punti": 50, "paga": 7800, "esame": true},
+    {"id": "sottotenente", "punti": 72, "paga": 8600, "esame": true},
+    {"id": "tenente", "punti": 96, "paga": 9400, "esame": false},
+    {"id": "capitano", "punti": 124, "paga": 10400, "esame": true},
+    {"id": "maggiore", "punti": 156, "paga": 11600, "esame": false},
+    {"id": "colonnello", "punti": 200, "paga": 13000, "esame": true}
+  ]
+}

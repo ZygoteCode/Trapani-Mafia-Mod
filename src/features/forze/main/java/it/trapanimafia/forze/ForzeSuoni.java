@@ -15,6 +15,8 @@ public final class ForzeSuoni {
 
 	/** The slow piece for the wreath, the bugle for the fallen; the three of the band: at a run, standing in the square, before it goes. All of them tunes of ours. */
 	public static SoundEvent CORONA, CADUTI, CORSA, PIAZZA, SALUTO;
+	/** Many voices together, and many hands. */
+	public static SoundEvent GIURO, APPLAUSI;
 
 	private ForzeSuoni() {
 	}
@@ -31,6 +33,8 @@ public final class ForzeSuoni {
 		CORSA = TrapaniSounds.register("fanfara_corsa");
 		PIAZZA = TrapaniSounds.register("fanfara_piazza");
 		SALUTO = TrapaniSounds.register("fanfara_saluto");
+		GIURO = TrapaniSounds.register("giuramento_grido");
+		APPLAUSI = TrapaniSounds.register("applausi_piazza");
 	}
 
 	public static SoundEvent di(Squillo s) {

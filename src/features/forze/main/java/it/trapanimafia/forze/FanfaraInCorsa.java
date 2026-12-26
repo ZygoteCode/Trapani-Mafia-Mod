@@ -196,6 +196,9 @@ final class FanfaraInCorsa {
 			return;
 		}
 		musica = now;
+		if (begins && runs) { // who looks on claps when they set off
+			city.playSound(null, first.blockPosition(), ForzeSuoni.APPLAUSI, SoundSource.NEUTRAL, 1.6f, 1f);
+		}
 		SoundEvent what = runs ? ForzeSuoni.CORSA : phase == Fase.SUONA ? ForzeSuoni.PIAZZA : ForzeSuoni.SALUTO;
 		city.playSound(null, first, what, SoundSource.RECORDS, 4f, 1f);
 	}

@@ -56,7 +56,7 @@ import java.util.UUID;
  * can give a hand, carrying three boxes; at one the van leaves along the street. Who arrived says where they come from, who leaves why; the parents of
  * those who left say how they are doing. Nobody's origin says what they do or what they believe.
  */
-final class Traslochi implements DialogueOptions.Provider {
+public final class Traslochi implements DialogueOptions.Provider {
 	/** The days of the cycle: who arrives, who leaves. */
 	static final int[] ARRIVE = {9, 24}, LEAVE = {13, 27};
 	/** The morning of the move: the census changes at seven, the van comes at nine and leaves at one. */
@@ -77,6 +77,18 @@ final class Traslochi implements DialogueOptions.Provider {
 			List.of("Bologna", "Barcellona", "Amsterdam", "Padova"),
 			List.of("Milano", "Torino", "Parma", "Berlino"),
 			List.of("Roma", "Milano", "Bologna", "Parigi"));
+	/** The reason of who has been moved elsewhere by who they serve, and where to (phase 28 [FA-24]). */
+	static final int COMANDATO = 8;
+	private static final List<String> SEDI = List.of("Udine", "Caserta", "Bari", "Pisa", "Cagliari", "Roma");
+
+	/** Whom somebody else moves away from the town on a day, instead of a young one who leaves by choice: null for nobody. */
+	@FunctionalInterface
+	public interface Comando {
+		Resident di(Census census, long day, Set<UUID> kept);
+	}
+
+	public static volatile Comando comandato = (census, day, kept) -> null;
+
 	/** The trades of who arrives, as common as they are among those who move for work; the uniforms only for who is transferred from Italy. */
 	private static final List<Profession> TRADES = List.of(Profession.OPERAIO, Profession.MURATORE, Profession.COMMERCIANTE, Profession.BARISTA, Profession.RISTORATORE,
 			Profession.IMPIEGATO, Profession.INSEGNANTE, Profession.INFERMIERE, Profession.MEDICO, Profession.PESCATORE, Profession.ARTIGIANO, Profession.MECCANICO,
@@ -315,7 +327,7 @@ final class Traslochi implements DialogueOptions.Provider {
 	}
 
 	static String city(long day, int reason) {
-		List<String> cities = REASONS.get(reason);
+		List<String> cities = reason == COMANDATO ? SEDI : REASONS.get(reason);
 		return cities.get((int) Math.floorMod(CityHash.mix(day * 0xC17L + 11), (long) cities.size()));
 	}
 
@@ -355,8 +367,8 @@ final class Traslochi implements DialogueOptions.Provider {
 			for (ServerPlayer p : city.getServer().getPlayerList().getPlayers()) {
 				kept.addAll(FactionsFeature.profile(p).family());
 			}
-			Resident r = leaver(census, day, kept);
-			int why = reason(day);
+			Resident ordered = comandato.di(census, day, kept), r = ordered != null ? ordered : leaver(census, day, kept);
+			int why = ordered != null ? COMANDATO : reason(day);
 			save(city, d = d.withDeparture(day, r == null ? "" : r.id().toString(), city(day, why), why));
 		}
 		// at one the van leaves, and who was moving away goes with it

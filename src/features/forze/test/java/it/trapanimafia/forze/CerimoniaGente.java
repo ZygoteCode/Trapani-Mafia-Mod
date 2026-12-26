@@ -32,11 +32,15 @@ public final class CerimoniaGente {
 	public static List<SetUps.SetUp> cose(long day) {
 		List<SetUps.SetUp> out = new ArrayList<>(InPiazza.cose(day));
 		out.addAll(CasermeAperte.cose(day));
+		if ("giuramento".equals(System.getenv("TRAPANI_CERIMONIA"))) {
+			Zona z = ZoneMilitari.di(CasermeAperte.ZONA);
+			out.addAll(Giuramento.cose(z, CityTerrain.standY(z.varco()[0], z.varco()[1])));
+		}
 		return out;
 	}
 
 	public static List<Uno> di(String what, long day, double hour) {
-		return what.equals("piazza") ? piazza(day, hour) : what.equals("fanfara") ? fanfara(hour) : aperta(hour);
+		return what.equals("piazza") ? piazza(day, hour) : what.equals("fanfara") ? fanfara(hour) : what.equals("giuramento") ? giuramento() : what.equals("partenza") ? partenza(day, hour) : aperta(hour);
 	}
 
 	private static double yaw(int way) {
@@ -84,6 +88,46 @@ public final class CerimoniaGente {
 			double[] to = near ? band : road;
 			out.add(new Uno(at[0] + 0.5, CityTerrain.standY(at[0], at[1]), at[1] + 0.5, Math.toDegrees(Math.atan2(-(to[0] - at[0] - 0.5), to[1] - at[1] - 0.5)), null, null, flag ? Accessorio.BANDIERINA_CARTA : null, null, near ? flag ? Gesto.AGITA : Gesto.APPLAUDE : null, child ? 5 : 16,
 					child ? 12 : 82, false));
+		}
+		return out;
+	}
+
+	private static List<Uno> giuramento() {
+		List<Uno> out = new ArrayList<>();
+		Zona z = ZoneMilitari.di(CasermeAperte.ZONA);
+		double y = CityTerrain.standY(z.varco()[0], z.varco()[1]);
+		for (int k = 0; k <= Giuramento.RECLUTE; k++) {
+			int[] at = k == Giuramento.RECLUTE ? Giuramento.MIO : Giuramento.recluta(k);
+			out.add(uno(z, y, at[0], at[1], 0, Abito.MIMETICA, Accessorio.FEZ_BERSAGLIERE, Gesto.SULL_ATTENTI, 18, 25));
+		}
+		for (int k = 0; k < Giuramento.SEDIE; k++) {
+			int[] at = Giuramento.sedia(k);
+			Uno u = uno(z, y, at[0], at[1], 3, null, null, k % 2 == 0 ? Gesto.APPLAUDE : null, k % 6 == 4 ? 5 : 40, k % 6 == 4 ? 12 : 80);
+			out.add(u);
+		}
+		out.add(uno(z, y, Giuramento.COMANDA[0], Giuramento.COMANDA[1], 2, Abito.BERSAGLIERE, Accessorio.CAPPELLO_PIUMATO, null, 48, 60));
+		drappo("giuramento", z.x(0, 30), y, z.z(0, 30), 1);
+		return out;
+	}
+
+	private static List<Uno> partenza(long day, double hour) {
+		List<Uno> out = new ArrayList<>();
+		int m = Partenze.momento(day, hour);
+		for (int k = 0; k < Partenze.QUANTI; k++) {
+			int[] at = Partenze.soldato(k, day, hour);
+			if (at != null) {
+				out.add(new Uno(at[0] + 0.5, CityTerrain.streetStandY(at[0], at[1]), at[1] + 0.5, yaw(at == Partenze.PORTA ? 3 : 1), Abito.MIMETICA, Accessorio.BERRETTO_MIMETICO, Accessorio.SACCO_MARINARO, null, m == 4 ? Gesto.CHIACCHIERA : null, 21, 44, false));
+			}
+		}
+		for (int k = 0; k < Partenze.FAMIGLIE; k++) {
+			int[] at = Partenze.famiglia(k);
+			boolean child = k % 5 == 3;
+			out.add(new Uno(at[0] + 0.5, CityTerrain.streetStandY(at[0], at[1]) + 1, at[1] + 0.5, yaw(3), null, null, k == 3 ? Accessorio.CARTELLO_TORNA : null, null, k == 3 ? Gesto.STENDARDO : m == 1 && k % 2 == 0 ? Gesto.AGITA : null, child ? 6 : 24, child ? 11 : 74, false));
+		}
+		for (int k = 0; k < Partenze.BANDA; k++) {
+			int[] at = Partenze.banda(k);
+			out.add(new Uno(at[0] + 0.5, CityTerrain.streetStandY(at[0], at[1]), at[1] + 0.5, yaw(1), Abito.BANDISTA, Accessorio.BERRETTO_BANDA, k == 0 ? Accessorio.TROMBA : k == 1 ? Accessorio.CLARINETTO : k == 2 ? Accessorio.FLICORNO_BASSO : Accessorio.BACCHETTA, k == 3 ? Accessorio.TAMBURO : null,
+					k == 0 ? Gesto.TROMBA : k == 1 ? Gesto.CLARINETTO : k == 2 ? Gesto.FLICORNO : Gesto.TAMBURO, 24, 66, false));
 		}
 		return out;
 	}

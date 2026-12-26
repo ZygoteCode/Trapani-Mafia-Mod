@@ -418,6 +418,7 @@ final class InPiazza {
 			return;
 		}
 		if (n < premiati.size()) {
+			suona(city, ForzeSuoni.APPLAUSI, Cerimonia.MEZZO, 1.8f);
 			Onorificenze.Premiato who = premiati.get(n);
 			dice(city, Component.translatable(K + "chiama", who.chi().displayName(), Component.translatable(K + "motivo." + who.motivo())).withStyle(ChatFormatting.WHITE));
 		} else if (n == Cerimonia.CHIAMATE - 1) {
@@ -435,6 +436,7 @@ final class InPiazza {
 	/** The handshake, the card with the flag: nothing that is worth money. */
 	private static void consegna(ServerPlayer p, String why) {
 		Onorificenze.detta(p, why);
+		suona((ServerLevel) p.level(), ForzeSuoni.APPLAUSI, Cerimonia.MEZZO, 2.2f);
 		CittadinoEntity prefect = entita("autorita/1");
 		if (prefect != null) {
 			prefect.gesture(Gesto.STRETTA_DI_MANO);

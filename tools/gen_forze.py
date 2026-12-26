@@ -593,7 +593,24 @@ def honours():
     p.write()
 
 
+def leaves():
+    """A heap of pine needles, leaves and a ticket, for who has to rake the yard."""
+    p = Piece("foglie_caserma", M, ao=False)
+    rng = random.Random(2871)
+    tondo(p, "mucchio_a", 8, 8, 5.2, 0, 0.7, AT["LAUREL_D"], top("LAUREL_D")), tondo(p, "mucchio_b", 7.6, 8.4, 3.2, 0.7, 1.4, AT["LAUREL_D"], top("CRATE"))
+    kinds = ("WOOD", "LAUREL", "CRATE", "GOLD", "LAUREL_D", "WOOD", "SAND")
+    for n in range(46):
+        a, r = rng.uniform(0, 6.28), 6.9 * rng.random() ** 0.6
+        x, z = 8 + r * math.cos(a), 8 + r * math.sin(a)
+        y = (1.35 if r < 3 else 0.65 if r < 5 else 0) + rng.uniform(0, 0.25)
+        half, wide = rng.uniform(0.8, 1.5), rng.uniform(0.35, 0.7)
+        p.box("foglia_%d" % n, (x - half, y, z - wide), (x + half, y + 0.3, z + wide), AT[kinds[n % 7]], ALL, turn=("y", rng.choice((-45, -22.5, 0, 22.5, 45)), (x, y, z)) if n % 3 else ("z", rng.choice((-22.5, 22.5)), (x, y, z)))
+    p.box("scontrino", (9.6, 1.5, 5.4), (11.4, 1.7, 8.4), AT["PAPER"], ALL, turn=("y", 22.5, (10.5, 1.5, 6.9)))
+    p.write()
+
+
 def pieces():
+    leaves()
     wreath()
     flowers()
     lectern()

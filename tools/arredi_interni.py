@@ -546,6 +546,7 @@ PIECES = {
     "casse_magazzino": dict(form="p", names=("Casse di magazzino", "Store Crates", "Casci di magasenu"), sound="wood", hard=1, shape=[0.6, 0, 2, 15.4, 16, 14]),
     "finestra_caserma": dict(form="f", names=("Finestra con le persiane verdi", "Green-shuttered Window", "Finestra câ pirsiana virdi"), parts=[(x, y, 0) for y in (0, 1, 2) for x in (0, 1)], sound="stone", hard=2),
     # the ceremonies and the open day (phase 28)
+    "foglie_caserma": dict(names=("Mucchio di foglie", "Heap of Leaves", "Munzeddu di fogghi"), sound="grass", hard=0.2, soft=True),
     "corona_caduti": dict(names=("Corona dei caduti", "Wreath of the Fallen", "Curuna dî caduti"), parts=TALL, sound="grass", hard=0.5, soft=True),
     "fiori_monumento": dict(names=("Fiori dei bambini", "Children's Flowers", "Ciuri dî picciriddi"), parts=[(x, 0, 0) for x in range(3)], sound="grass", hard=0.3, soft=True),
     "leggio_cerimonia": dict(names=("Leggio delle cerimonie", "Ceremony Lectern", "Liggìu dî cirimonii"), parts=TALL, sound="wood", hard=1),

@@ -17,6 +17,12 @@
 - **La fanfara corre**: dodici cappelli piumati lungo il Corso, trombe e tromboni senza fiatone. Tu a piedi le stai dietro, loro intanto suonano.
 - **Il piazzale aperto**: il 4 novembre la caserma apre il cortile. Due banchi uguali, uno per i volontari e uno per il servizio civile; il caffè della moka del Circolo dei Congedati «La Branda».
 - **Il cubo**: un signore in pensione ti insegna a rifare la branda. Quattro mosse. «Questo non è un cubo, è un cuscino con delle opinioni.»
+- **L'app Concorsi**: tre blocchi di domande l'anno. Corsa sul lungomare, piegamenti, colloquio; poi la graduatoria, con trenta nomi e una riga sotto l'ultimo posto buono.
+- **Cinque giorni di corso**: la branda, la lezione, la marcia nel posto vuoto in fondo alla fila, le foglie del piazzale, la lettera a casa. Il sabato tua madre risponde.
+- **Il giuramento**: venti sedie con le famiglie, la formula vera, un grido solo. Poi arriva tua madre e ti trova dimagrito.
+- **Dieci gradi e cinque turni**: al cancello con la lista, in magazzino a contare coperte, in cucina con cinque pentole che non scolano mai insieme.
+- **Chi non si presenta**: prima te lo dicono, poi te lo scrivono, poi il piazzale pieno di aghi di pino è tutto tuo fino a lunedì.
+- **Il pullman del sabato**: qualcuno parte. Le famiglie lo salutano lungo la rete, un bambino ha fatto un cartello. Tornano prima di Natale, e quella sera il caffè non si paga.
 - **«Lei l'ha fatto, il militare?»**: ventotto ore di treno, la prima neve, la pasta per quattrocento. C'è chi fece l'obiettore, chi fu riformato per i piedi piatti e poi ha fatto quarant'anni da cameriere.
 - **Chi tiene un server decide**: un interruttore per ogni cosa (`forces`), anche dal comando `/trapani forze`.
 

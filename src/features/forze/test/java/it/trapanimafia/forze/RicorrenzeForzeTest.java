@@ -334,7 +334,7 @@ class RicorrenzeForzeTest {
 		assertTrue(most >= 8 && most <= 20, "not a crowd, not a desert: " + most);
 		assertNotNull(InCaserma.dove(z, 1, 26, NOVEMBRE, 10));
 		assertNull(InCaserma.dove(z, 22, 26, NOVEMBRE, 10), "who has the day off");
-		assertEquals(Posti.di(22, 26, NOVEMBRE + 1, 10), InCaserma.dove(z, 22, 26, NOVEMBRE + 1, 10));
+		assertEquals(Posti.di(10, 26, NOVEMBRE + 1, 10), InCaserma.dove(z, 10, 26, NOVEMBRE + 1, 10), "the day after everything is as always");
 	}
 
 	@Test

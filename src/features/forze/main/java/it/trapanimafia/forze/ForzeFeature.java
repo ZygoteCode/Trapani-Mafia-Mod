@@ -48,11 +48,18 @@ public final class ForzeFeature implements ModInitializer {
 		InPiazza.register();
 		OpzioniPiazza.register();
 		CasermeAperte.register();
+		Ferme.register();
+		Giuramento.register();
+		Partenze.register();
+		Trasferimenti.register();
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
 				long now = level.getGameTime();
 				InPiazza.tick(level, now);
 				FanfaraInCorsa.tick(level, now);
+				Ferme.tick(level, now);
+				Giuramento.tick(level, now);
+				Partenze.tick(level, now);
 				if (now % 2 == 0) {
 					CasermeAperte.mosse(level, now);
 				}
@@ -64,8 +71,16 @@ public final class ForzeFeature implements ModInitializer {
 					if (level.getGameTime() % 20 == 17 && Sistema.ZONE.acceso()) {
 						InCaserma.gente(level, day, hour);
 						CasermeAperte.tick(level, day, hour);
+						if (Sistema.CARRIERA.acceso()) {
+							Ferme.gente(level, day, hour);
+						}
 					}
 				}
+			}
+		});
+		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			if (server.getTickCount() % 100 == 63) {
+				Ferme.giornata(server);
 			}
 		});
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
@@ -76,6 +91,9 @@ public final class ForzeFeature implements ModInitializer {
 			InPiazza.clear();
 			FanfaraInCorsa.clear();
 			CasermeAperte.clear();
+			Ferme.clear();
+			Giuramento.clear();
+			Partenze.clear();
 		});
 		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("forze").requires(TrapaniCommands.ADMIN).executes(c -> {
 			for (Sistema s : Sistema.values()) {

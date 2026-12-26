@@ -59,7 +59,7 @@ public enum Accessorio {
 	/** For the health service (phase 27): the rucksack of the ambulance, a crutch, the cap and mask of the operating theatre, the helmet of who flies. */
 	ZAINO_SOCCORSO(false), STAMPELLA(false), CUFFIA_SALA(true), CASCO_VOLO(true),
 	/** For the armed forces and their ceremonies (phase 28): the fez and the feathered hat of the bersaglieri, the cap of every day, the helmet of the exercises, the caps of the airmen and of the sailors; the bag of who leaves, the paper flag of the children, the trombone of the band. */
-	FEZ_BERSAGLIERE(true), CAPPELLO_PIUMATO(true), BERRETTO_MIMETICO(true), ELMETTO_ESERCITAZIONE(true), BUSTINA_AVIERE(true), BERRETTO_MARINAIO(true), SACCO_MARINARO(false), BANDIERINA_CARTA(false), TROMBONE(false), FLICORNO_BASSO(false);
+	FEZ_BERSAGLIERE(true), CAPPELLO_PIUMATO(true), BERRETTO_MIMETICO(true), ELMETTO_ESERCITAZIONE(true), BUSTINA_AVIERE(true), BERRETTO_MARINAIO(true), SACCO_MARINARO(false), BANDIERINA_CARTA(false), TROMBONE(false), FLICORNO_BASSO(false), CARTELLO_TORNA(false);
 
 	private final boolean worn;
 

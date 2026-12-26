@@ -282,6 +282,7 @@ public final class CasermeAperte {
 		} else {
 			p.sendSystemMessage(Component.translatable(K + "cubo.esito." + how));
 		}
+		Ferme.cubo(p, how);
 		if (how > 0) {
 			rifa(city, pos, "branda_sfatta", "branda_cubo");
 			FATTE.put(pos.immutable(), now + 500);

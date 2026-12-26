@@ -65,7 +65,7 @@ public final class InCaserma {
 			if (Cerimonia.inPiazza(at.numero(), day, hour)) {
 				return new Programme.Duty(Activity.WORK, Cerimonia.MEZZO[0], Cerimonia.MEZZO[1]);
 			}
-			if (CasermeAperte.aperto(day, hour) && CasermeAperte.servizio(at.numero()) == null) {
+			if (Partenze.lontano(at.numero(), day, hour) || CasermeAperte.aperto(day, hour) && CasermeAperte.servizio(at.numero()) == null) {
 				return new Programme.Duty(Activity.HOME, r.home().doorX(), r.home().doorZ());
 			}
 		}
@@ -76,7 +76,7 @@ public final class InCaserma {
 	/** Where one of a zone is: the day of the open yard for who comes, on the days of the ceremonies some of them in the square of the town; null when they are not in. */
 	static Posto dove(Zona z, int k, int n, long day, double hour) {
 		if (z.id().equals(CasermeAperte.ZONA)) {
-			if (Cerimonia.inPiazza(k, day, hour) && Sistema.CERIMONIE.acceso()) {
+			if (Sistema.CERIMONIE.acceso() && (Cerimonia.inPiazza(k, day, hour) || Partenze.lontano(k, day, hour))) {
 				return null;
 			}
 			if (CasermeAperte.aperto(day, hour)) {
@@ -98,10 +98,12 @@ public final class InCaserma {
 			int n = neighbours ? VICINI : all.size();
 			double ground = CityTerrain.standY(z.varco()[0], z.varco()[1]);
 			String guard = "sentinella/" + z.id();
+			boolean oath = z.id().equals(CasermeAperte.ZONA) && Giuramento.inCorso(city);
 			for (int k = 0; k < n; k++) {
 				String key = "militare/" + z.id() + "/" + k;
 				Resident r = neighbours ? null : all.get(k);
-				Posto p = r != null && r.id().equals(Custodi.chi(guard)) ? null : dove(z, k, n, day, hour);
+				// while somebody swears the ground is theirs: only who works under a roof goes on
+				Posto p = r != null && r.id().equals(Custodi.chi(guard)) || oath && (k == 0 || k > 6) ? null : dove(z, k, n, day, hour);
 				if (p == null) {
 					if (Custodi.chi(key) != null) {
 						Custodi.lascia(key);

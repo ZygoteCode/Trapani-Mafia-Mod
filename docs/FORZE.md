@@ -102,6 +102,35 @@ Il 28 marzo cadrebbe il giorno della Memoria: è spostato al giorno dopo, perch�
 ## Il piazzale aperto [FA-14]
 `CasermeAperte`: il 4 novembre dalle 9 alle 17 si entra nel piazzale della Giannettino e da nessun'altra parte. Banco con i due bandi della stessa grandezza, mostra di fotografie inventate, tavolo del **Circolo dei Congedati «La Branda»** (nome inventato, controllato sul web) con un caffè a testa, due brande per imparare a fare il «cubo» in quattro mosse. Cinquantadue visitatori nella giornata, al massimo una quindicina insieme, un terzo bambini. Alle 16:42 si avvisa che si chiude. I mezzi fermi arriveranno con quelli da guidare.
 
+## La carriera di chi gioca [FA-18…FA-22, FA-24, FA-26]
+`Ferma` (pura: le regole, da `forze/carriera.json`), `Ferme` (messaggi, permessi, chi dà gli ordini), `Lavoro` e `ProvaCorsa` (che cosa si fa), `Quesiti`, `PaginaConcorsi`, `Distintivi`. **Tutte le cifre sono del gioco** (`verificato: false`): dal bando vero vengono solo le tre finestre dell'anno e la proporzione dei posti.
+
+| Passo | Che cosa succede |
+|---|---|
+| Domanda | nell'app **Concorsi**, giorni 22–23, 0–1, 13–14 del ciclo; con una condanna non si può |
+| Prove | corsa di 443 metri sul lungomare Dante Alighieri (con le proprie gambe), dieci piegamenti (ci si accovaccia quando il segno è nel verde), tre domande di chi comanda; ognuna vale 10. La visita medica è una riga |
+| Graduatoria | due giorni dopo, alle 10: trenta nomi inventati, sette od otto posti; chi resta fuori riprova dopo una settimana |
+| Corso | cinque giornate, tre cose ciascuna; finite quelle si è liberi. Tre assenze e si torna a casa |
+| Giuramento | il primo giorno feriale dopo, alle 11 |
+| Servizio | due turni al giorno, da 53 € in su; chi si segna per il giorno dopo guadagna un punto, ma deve esserci |
+
+- **I compiti del corso**: il cubo, la lezione (Costituzione, chiamare aiuto, carta e bussola, allerte, ordini che non si eseguono), la lettera a casa, la ginnastica, le foglie da togliere, stare fermi mentre sale la bandiera, un giro del piazzale nel posto vuoto di una squadra, il percorso a tempo.
+- **I turni**: accoglienza al cancello (la lista e chi si ha davanti), pulizia, controllo di un mezzo rientrato (quattro disegni da guardare), conta delle coperte, cinque pentole di pasta.
+- **I gradi**: dieci, da soldato a colonnello, con i punti; cinque chiedono un esame. I nomi sono quelli che tutti conoscono, **i distintivi sono disegni nostri**.
+- **La disciplina** (`Disciplina`): un richiamo a voce, uno scritto con un turno non pagato, il fine settimana a pulire il piazzale. Nessun carcere. I reati restano una faccenda della città.
+- **Licenze**: due giorni l'anno. **Trasferimento**: fra Giannettino, via Libica, Birgi e l'altura sopra Marsala; il piazzale è lo stesso, quindi si fanno le stesse cose.
+- **La madre** di chi gioca (quella della famiglia scelta all'inizio) scrive: se sei sicuro, il sabato, per una promozione. Se le hai scritto, risponde a quello che hai scritto.
+- La sentinella fa passare chi ha una prova, un corso o un turno in quella sede, e nessun altro.
+
+### Il giuramento [FA-15]
+`Giuramento`: tre file da cinque con un posto vuoto in prima fila, che è di chi gioca; venti sedie per le famiglie; chi comanda al leggio. La formula è quella dell'articolo 2 della legge 382 del 1978. Poi il grido, gli applausi, la fanfara, la madre e il padre. Una cartolina. Finché dura, chi lavora all'aperto in caserma fa posto.
+
+### Chi viene trasferito [FA-24]
+`Trasferimenti`: circa tre militari su cento l'anno, mai chi ha moglie, marito o figli in città, mai un parente di chi gioca. Partono come tutti: scatoloni, furgone, saluti.
+
+## Partenze e ritorni [FA-25]
+`Partenze`: il giorno 19 (un sabato) dalle 7:36 un pullman accanto alla caserma, sette militari, quattordici familiari (quelli veri, se ne hanno), quattro della banda, un bambino con il cartello. Alle 8:57 il pullman gira l'angolo. Il giorno 26 alle 17:30 tornano; i bar vicini offrono il caffè. Nel frattempo nel piazzale non ci sono. **Non si dice mai dove vanno né perché**, e non c'è nient'altro da vedere.
+
 ## La naia [FA-16, FA-17]
 `Leva`: hanno fatto la leva gli uomini nati prima del 1986 (settanta su cento; diciotto riformati, dodici obiettori se nati dal 1952). Le quote sono di gioco. Si può chiedere al bar, il giorno delle cerimonie, al tavolo del Circolo, e altrove a uno su cinque. Trentuno battute: chi vide la prima neve, chi cuciva bottoni, chi fece l'obiettore con gli anziani, chi aspettò tredici mesi; i giovani dicono che adesso è volontario. **Nessuna meccanica di leva**: è solo un ricordo. Due schede nell'app Storia, con le fonti: la leva sospesa dal 1° gennaio 2005 e il 4 novembre.
 
