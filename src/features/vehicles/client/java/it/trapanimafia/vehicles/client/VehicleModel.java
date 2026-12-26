@@ -14,7 +14,7 @@ import java.util.function.Function;
  */
 public final class VehicleModel extends EntityModel<VehicleRenderState> {
 	private final ModelPart body;
-	private final ModelPart driver, glass, taxiSign, vendor, load, umbrella, school, instructor, trailer, right, left, fork;
+	private final ModelPart driver, glass, taxiSign, vendor, load, umbrella, school, instructor, trailer, right, left, fork, mate, nurse;
 	private static final String[] GOODS = {"carico_uva", "carico_olive", "carico_fieno"};
 	private final ModelPart[] goods = new ModelPart[GOODS.length];
 	private final Ruote wheels;
@@ -40,6 +40,8 @@ public final class VehicleModel extends EntityModel<VehicleRenderState> {
 		right = parts.apply("lampo_destro");
 		left = parts.apply("lampo_sinistro");
 		fork = parts.apply("gira");
+		mate = parts.apply("compagno");
+		nurse = parts.apply("soccorritore");
 		for (int k = 0; k < GOODS.length; k++) {
 			goods[k] = parts.apply(GOODS[k]);
 		}
@@ -68,7 +70,11 @@ public final class VehicleModel extends EntityModel<VehicleRenderState> {
 	public void setupAnim(VehicleRenderState state) {
 		super.setupAnim(state);
 		pass.apply(bones);
-		show(driver, state.cityDriver && !state.seller);
+		show(driver, state.cityDriver && !state.seller && (state.crew == null || state.crew.indexOf('G') >= 0));
+		if (state.crew != null) {
+			show(mate, state.crew.indexOf('C') >= 0);
+			show(nurse, state.crew.indexOf('S') >= 0);
+		}
 		if (pass != Passata.CORPO) {
 			show(glass, !state.occupantView);
 		}

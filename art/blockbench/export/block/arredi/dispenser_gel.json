@@ -1,0 +1,294 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "trapani_mafia:block/arredi/sanita",
+		"1": "trapani_mafia:block/arredi/sanita_insegne",
+		"particle": "trapani_mafia:block/arredi/sanita"
+	},
+	"elements": [
+		{
+			"name": "corpo",
+			"from": [
+				5,
+				4,
+				12.6
+			],
+			"to": [
+				11,
+				13,
+				15.9
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "vetro",
+			"from": [
+				6,
+				5.4,
+				12.3
+			],
+			"to": [
+				10,
+				9,
+				12.6
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						14,
+						8,
+						16
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						6,
+						14,
+						8,
+						16
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						6,
+						14,
+						8,
+						16
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						6,
+						14,
+						8,
+						16
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						6,
+						14,
+						8,
+						16
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "leva",
+			"from": [
+				5.4,
+				2.4,
+				11.6
+			],
+			"to": [
+				10.6,
+				4,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0,
+						12,
+						4
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						8,
+						0,
+						12,
+						4
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						8,
+						0,
+						12,
+						4
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						8,
+						0,
+						12,
+						4
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						12,
+						4
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						8,
+						0,
+						12,
+						4
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "foglio",
+			"from": [
+				1.6,
+				13.6,
+				15.7
+			],
+			"to": [
+				14.4,
+				30.6,
+				15.9
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8.25,
+						10.6667,
+						11
+					],
+					"texture": "#1"
+				}
+			}
+		},
+		{
+			"name": "nastro",
+			"from": [
+				6.6,
+				13,
+				15.7
+			],
+			"to": [
+				9.4,
+				13.8,
+				15.9
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						14,
+						8,
+						16
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						6,
+						14,
+						8,
+						16
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						6,
+						14,
+						8,
+						16
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						6,
+						14,
+						8,
+						16
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						6,
+						14,
+						8,
+						16
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

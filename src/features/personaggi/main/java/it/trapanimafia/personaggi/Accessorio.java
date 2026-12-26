@@ -55,7 +55,9 @@ public enum Accessorio {
 	/** The broom of who opens a shop, the guitar of the pub, the bags of who has been shopping (phase 22). */
 	SCOPA(false), CHITARRA(false), BUSTA_NEGOZIO(false),
 	/** The short veil of the sisters (phase 23 [CC-28]). */
-	VELO_SUORA(true);
+	VELO_SUORA(true),
+	/** For the health service (phase 27): the rucksack of the ambulance, a crutch, the cap and mask of the operating theatre, the helmet of who flies. */
+	ZAINO_SOCCORSO(false), STAMPELLA(false), CUFFIA_SALA(true), CASCO_VOLO(true);
 
 	private final boolean worn;
 

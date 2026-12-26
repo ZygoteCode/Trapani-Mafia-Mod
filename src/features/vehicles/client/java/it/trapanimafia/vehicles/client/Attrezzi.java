@@ -13,8 +13,10 @@ import java.util.function.Function;
 final class Attrezzi {
 	/** How far the beams of the legs come out, how far their feet go down; how far the mast rises; how far each length of a ladder and of a boom slides out, how long the rope of the hook is: units of the model. */
 	private static final float FUORI = 14, GIU = 2.4f, PALO = 30, SCALA = 86, GRU = 74, FUNE = 28, CALATA = 62;
+	/** The doors behind of an ambulance: how far they turn, in radians; how far the one on the side slides back, and comes out of the body. */
+	private static final float ANTE = 1.95f, SCORRE = 13.4f, STACCA = 1.1f;
 
-	private final ModelPart turret, first, second, third, basket, tip, rope, hook, right, left, rightFoot, leftFoot, shutters, mast, fireman, cannon;
+	private final ModelPart turret, first, second, third, basket, tip, rope, hook, right, left, rightFoot, leftFoot, shutters, mast, fireman, cannon, backRight, backLeft, side;
 	private final boolean some;
 
 	Attrezzi(Function<String, ModelPart> parts) {
@@ -34,7 +36,10 @@ final class Attrezzi {
 		mast = parts.apply("torre_faro");
 		fireman = parts.apply("pompiere_cesta");
 		cannon = parts.apply("cannone");
-		some = turret != null || shutters != null || cannon != null;
+		backRight = parts.apply("porta_dx");
+		backLeft = parts.apply("porta_sx");
+		side = parts.apply("porta_lato");
+		some = turret != null || shutters != null || cannon != null || backRight != null;
 	}
 
 	void muove(Opera.Posa p) {
@@ -46,6 +51,14 @@ final class Attrezzi {
 		}
 		if (p.ferma()) {
 			return;
+		}
+		if (backRight != null && backLeft != null) {
+			backRight.yRot -= ANTE * p.gambe();
+			backLeft.yRot += ANTE * p.gambe();
+			if (side != null) {
+				side.x -= STACCA * Math.min(1, p.gambe() * 4);
+				side.z += SCORRE * p.gambe();
+			}
 		}
 		if (cannon != null) { // the monitor on the roof, that follows who aims it
 			cannon.yRot += (float) Math.toRadians(p.giro());

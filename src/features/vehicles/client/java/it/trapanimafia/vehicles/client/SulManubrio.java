@@ -20,9 +20,13 @@ public final class SulManubrio {
 	/**
 	 * @param onFoot the legs of who stands on a scooter
 	 * @param arms   the turns of the right arm about x and y, then of the left one; null for those of the game
+	 * @param steso  who lies on a stretcher: how high it is over their feet, how far the heels are from there (Giaciglio); null for the others; {@code verso} which way the head is
 	 * @param lean   how much the vehicle leans, in radians, more than nothing to the right; over the ground by high blocks
 	 */
-	public record Posa(boolean onFoot, float[] arms, float lean, float high) {
+	public record Posa(boolean onFoot, float[] arms, float lean, float high, float[] steso, float verso) {
+		Posa(boolean onFoot, float[] arms, float lean, float high) {
+			this(onFoot, arms, lean, high, null, 0);
+		}
 	}
 
 	public static final RenderStateDataKey<Posa> KEY = RenderStateDataKey.create(() -> "trapani_mafia: sul manubrio");
@@ -44,6 +48,9 @@ public final class SulManubrio {
 
 	/** How a player is drawn now, or null when there is nothing to say. */
 	public static Posa di(net.minecraft.world.entity.Avatar who, float partial) {
+		if (who.getVehicle() instanceof it.trapanimafia.residents.entity.Giaciglio bed && bed.steso(who)) {
+			return new Posa(false, null, 0, 0, new float[] {bed.sopra(who), bed.talloni(who)}, who.getVehicle().getYRot(partial));
+		}
 		boolean onFoot = who.getVehicle() instanceof InPiedi v && v.standing(who);
 		if (!(who.getVehicle() instanceof VehicleEntity car)) {
 			return onFoot ? new Posa(true, null, 0, 0) : null;

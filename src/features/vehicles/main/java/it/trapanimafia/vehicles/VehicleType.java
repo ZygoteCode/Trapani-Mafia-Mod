@@ -52,7 +52,11 @@ public enum VehicleType {
 	/** The van of the brigade: a crew of two, the dogs, the divers, the headquarters, by its livery. */
 	FURGONE_VVF("furgone_vvf", 2.0f, 2.7f, 0.27f, 0.008f, 3.2f, 0.06f, new float[][]{{0.47f, 0.52f, 2.12f}, {-0.47f, 0.52f, 2.12f}}),
 	/** The pick-up of the brigade for the woods. */
-	FUORISTRADA_VVF("fuoristrada_vvf", 1.9f, 2.1f, 0.26f, 0.008f, 3.4f, 0.06f, new float[][]{{0.4f, 0.42f, 0.55f}, {-0.4f, 0.42f, 0.55f}});
+	FUORISTRADA_VVF("fuoristrada_vvf", 1.9f, 2.1f, 0.26f, 0.008f, 3.4f, 0.06f, new float[][]{{0.4f, 0.42f, 0.55f}, {-0.4f, 0.42f, 0.55f}}),
+	/** The ambulance (phase 27 [OS-4, OS-5]): who drives, who sits beside; the third place is that of the stretcher, in the room behind. Its liveries: the 118, the 118 with a doctor, the volunteers, the transfers. */
+	AMBULANZA("ambulanza", 2.0f, 2.8f, 0.27f, 0.008f, 3.2f, 0.06f, new float[][]{{0.47f, 0.52f, 2.12f}, {-0.47f, 0.52f, 2.12f}, {0.22f, 0.78f, -0.1f}}),
+	/** The car of the doctor. */
+	AUTOMEDICA("automedica", 1.9f, 2.0f, 0.3f, 0.009f, 3.6f, 0.07f, new float[][]{{0.4f, 0.32f, 0.45f}, {-0.4f, 0.32f, 0.45f}});
 
 	public static final int COLORS = 4;
 
@@ -131,7 +135,7 @@ public enum VehicleType {
 
 	/** Players can own it (keys sold by dealers); the bus belongs to the city, the bikes of the sharing are rented. */
 	public boolean ownable() {
-		return !bus() && !pedals() && this != TRATTORE && this != CISTERNA && this != PIANALE && this != FUORISTRADA && !pompieri();
+		return !bus() && !pedals() && this != TRATTORE && this != CISTERNA && this != PIANALE && this != FUORISTRADA && !emergenza();
 	}
 
 	/** The bike and the electric scooter: no fuel, no licence, no crash report; a bell for a horn. */
@@ -147,9 +151,19 @@ public enum VehicleType {
 		};
 	}
 
+	/** Those of the health service (phase 27): the ambulance and the car of the doctor. */
+	public boolean sanitario() {
+		return this == AMBULANZA || this == AUTOMEDICA;
+	}
+
+	/** Those with the blue lamps and the siren, that belong to a service and to nobody. */
+	public boolean emergenza() {
+		return pompieri() || sanitario();
+	}
+
 	/** Whether it is made of free faces alone (tools/gen_mezzi.py): there is no older one of boxes. */
 	public boolean soloFacce() {
-		return pompieri() || this == PIANALE;
+		return emergenza() || this == PIANALE;
 	}
 
 	/** How far before the middle of it the road must be clear for it not to touch, in blocks. */
@@ -158,9 +172,9 @@ public enum VehicleType {
 			case AUTOBUS -> 5.8;
 			case CORRIERA -> 6.3;
 			case MINIBUS -> 3.9;
-			case CAMION, CISTERNA, PIANALE, AUTOPOMPA, AUTOSCALA, AUTOBOTTEPOMPA, AUTOGRU, CARRO_SOCCORSO, FURGONE_VVF -> 5.4;
+			case CAMION, CISTERNA, PIANALE, AUTOPOMPA, AUTOSCALA, AUTOBOTTEPOMPA, AUTOGRU, CARRO_SOCCORSO, FURGONE_VVF, AMBULANZA -> 5.4;
 			case MEZZO_AEROPORTUALE -> 6.0;
-			case FUORISTRADA, FUORISTRADA_VVF -> 4.4;
+			case FUORISTRADA, FUORISTRADA_VVF, AUTOMEDICA -> 4.4;
 			default -> 1.2 + width;
 		};
 	}
@@ -174,7 +188,7 @@ public enum VehicleType {
 			case MINIBUS -> 3.0;
 			case CAMION, CISTERNA, PIANALE, MEZZO_AEROPORTUALE -> 3.8;
 			case AUTOPOMPA, AUTOSCALA, AUTOBOTTEPOMPA, AUTOGRU, CARRO_SOCCORSO -> 3.4;
-			case FURGONE_VVF -> 2.8;
+			case FURGONE_VVF, AMBULANZA -> 2.8;
 			default -> 2.0;
 		};
 	}

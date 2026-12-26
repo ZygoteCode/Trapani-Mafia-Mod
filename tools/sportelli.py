@@ -108,8 +108,10 @@ PORTE = {
                     ("scocca_fianco", "montanti"), (20.4, -22.2, 0.64)),
 }
 PORTE["fuoristrada_vvf"] = PORTE["fuoristrada"]
+PORTE["automedica"] = ((-19.6, -3.0), (8.6, 28.4)) + PORTE["fuoristrada"][2:6] + ((18.2, -19.2, 0.7),)
 # the cabs of the lorries and of the vans: the z from and to, the y from and to, half the width
-CABINE = {"autocarro": ((-56, -42), (12, 55), 19.4), "cisterna": ((-56, -42), (12, 52), 19.4), "pianale": ((-56, -42), (12, 55), 19.4), "furgone_vvf": ((-44, -28.4), (7.8, 35.2), 16.6)}
+CABINE = {"autocarro": ((-56, -42), (12, 55), 19.4), "cisterna": ((-56, -42), (12, 52), 19.4), "pianale": ((-56, -42), (12, 55), 19.4), "furgone_vvf": ((-44, -28.4), (7.8, 35.2), 16.6),
+          "ambulanza": ((-44, -28.4), (7.8, 35.2), 16.6)}
 # the buses: their doors on the right, the y from and to, half the width
 AUTOBUS = {"autobus": ([(-67.2, -58.0), (-4, 14)], (5.6, 39.0), 20.0), "minibus": ([(-9, 9)], (5.0, 35.4), 17.0), "corriera": ([(-73.4, -60.6)], (5.6, 44.4), 20.0)}
 

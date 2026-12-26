@@ -1,0 +1,173 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/sanita/negatoscopio.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/sanita",
+    "1": "trapani_mafia:block/arredi/sanita_schermi",
+    "particle": "trapani_mafia:block/arredi/sanita"
+  },
+  "elements": [
+    {
+      "name": "cassa",
+      "from": [
+        -7.4,
+        0.8,
+        7.15
+      ],
+      "to": [
+        23.4,
+        15.2,
+        9.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "luce_a",
+      "from": [
+        -6.4,
+        1.8,
+        6.95
+      ],
+      "to": [
+        7.4,
+        14.2,
+        7.15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            6,
+            8,
+            12
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "luce_b",
+      "from": [
+        8.6,
+        1.8,
+        6.95
+      ],
+      "to": [
+        22.4,
+        14.2,
+        7.15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            6,
+            8,
+            12
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "lastra",
+      "from": [
+        -4.6,
+        2.2,
+        6.75
+      ],
+      "to": [
+        5.0,
+        14.0,
+        6.95
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            6,
+            4,
+            12
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.406,
+        0.406,
+        0.406
+      ]
+    }
+  }
+}

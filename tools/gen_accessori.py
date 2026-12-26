@@ -1584,6 +1584,61 @@ def busta_negozio():
     return t
 
 
+@thing
+def zaino_soccorso():
+    """The rucksack of who comes with the ambulance (phase 27): red, a white cross on its pocket, a strip that shines, carried by its handle."""
+    t = Thing("zaino_soccorso", 2701, 64)
+    red, dark, shine = hexc("#C8362E"), hexc("#7E1F1A"), hexc("#D8E23E")
+    body = lambda side, i, j, w, h: shine if side in ("front", "back", "left", "right") and j == h - 3 else dark if j in (0, h - 1) and side not in ("up", "down") else shade(red, {"up": 1.05, "down": 0.7, "left": 0.9, "right": 0.9}.get(side, 1.0))  # noqa: E731
+    t.box("corpo", (3, 0, 5), (10, 11, 5), body)
+    t.box("tasca", (4, 1.6, 3.6), (8, 6, 1.4), lambda side, i, j, w, h: hexc("#F2F2EE") if side == "front" and (3 <= i <= 4 and 1 <= j <= 4 or 2 <= j <= 3 and 2 <= i <= 5) else dark if j == 0 else shade(red, 0.94))
+    t.box("coperchio", (3.4, 11, 5.4), (9.2, 1.2, 4.2), lambda side, i, j, w, h: shade(red, 1.08 if side == "up" else 0.86))
+    for k, x in enumerate((6, 9.2)):
+        t.box("maniglia_%d" % k, (x, 12, 7), (0.8, 1.8, 0.9), plain("#26272B"))
+    t.box("maniglia", (6, 13.6, 7), (4, 0.8, 0.9), plain("#26272B"))
+    return t
+
+
+@thing
+def stampella():
+    """A crutch: the grey tube with its holes, the cuff for the arm, the grip."""
+    t = Thing("stampella", 2702, 64)
+    t.box("asta", (7.5, 0, 7.5), (1, 20, 1), lambda side, i, j, w, h: shade(hexc("#8E979E"), 0.6 if side in ("front", "back") and j % 3 == 1 and j > 10 else 1.0))
+    t.box("puntale", (7.1, -0.8, 7.1), (1.8, 1.6, 1.8), plain("#26272B"))
+    t.box("impugnatura", (7.2, 14, 3.6), (1.6, 1.6, 4.6), plain("#2E6FB4"))
+    t.box("braccio", (7.5, 19.6, 7.7), (1, 5.6, 1), plain("#8E979E"), turn=(-14, 0, 0, (8, 19.6, 8)))
+    for k, x in enumerate((5.6, 9.6)):
+        t.box("bracciale_%d" % k, (x, 23, 5.4), (0.8, 2.6, 4), plain("#2E6FB4"))
+    t.box("bracciale", (5.6, 23, 9), (4.8, 2.6, 0.8), plain("#2E6FB4"))
+    return t
+
+
+@thing
+def cuffia_sala():
+    """The cap and the mask of who works in an operating theatre: only the eyes are seen."""
+    t = hat("cuffia_sala", 2703)
+    green, pale = hexc("#4A8C78"), hexc("#A9CFE0")
+    t.box("cuffia", (-4.3, 5.6, -4.3), (8.6, 3.2, 8.8), lambda side, i, j, w, h: None if side == "down" else shade(green, 0.84 if j == h - 1 and side != "up" else 1.05 if side == "up" else 1.0 - 0.06 * (i % 2)))
+    t.box("mascherina", (-3.2, 0.2, -4.7), (6.4, 3, 0.7), lambda side, i, j, w, h: shade(pale, 0.9 if j == 1 else 1.0))
+    for k, x in enumerate((-4.35, 4.05)):
+        t.box("elastico_%d" % k, (x, 1.6, -4.4), (0.3, 0.6, 5.6), plain("#E8EEF0"))
+    return t
+
+
+@thing
+def casco_volo():
+    """The helmet of who flies: white, round, the dark visor down to the nose, the small microphone."""
+    t = hat("casco_volo", 2704)
+    white, dark = hexc("#ECEEEE"), hexc("#27323C")
+    t.box("calotta", (-4.7, 3.4, -4.6), (9.4, 5, 9.4), lambda side, i, j, w, h: None if side in ("down", "up") else shade(white, 0.94 if j == h - 1 else 1.0))
+    t.box("cupola", (-4.1, 8.3, -4.0), (8.2, 1.4, 8.2), lambda side, i, j, w, h: None if side == "down" else (206, 60, 44) if side == "up" and i in (3, 4) else white)
+    t.box("visiera", (-4.4, 3.2, -5.2), (8.8, 3.4, 0.8), lambda side, i, j, w, h: shade(dark, 1.9 if side == "front" and i + j in (3, 4) else 1.0))
+    for k, x in enumerate((-5.3, 4.5)):
+        t.box("cuffia_%d" % k, (x, 2, -1.6), (0.9, 4, 3.6), plain("#3A4148"))
+    t.box("microfono", (-5.0, 1.2, -5.4), (0.5, 0.5, 4.4), plain("#26272B")), t.box("spugna", (-4.8, 0.9, -5.7), (2.2, 1.1, 0.9), plain("#26272B"))
+    return t
+
+
 UPRIGHT = ((0, 0, 0), (0, 3, 1), 0.55)  # stands on from the hand, as a flat thing does
 
 
@@ -1593,7 +1648,7 @@ def hanging(high, size, forward=0.0):
 
 
 ON_HEAD = display(gui={"rotation": [24, 214, 0], "translation": [0, -2.5, 0], "scale": [0.85, 0.85, 0.85]}, head={"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]})
-WORN = ("cappello_paglia", "velo_sposa", "velo_suora", "berretto_vigile", "berretto_carabiniere", "berretto_polizia", "berretto_finanza", "berretto_marina", "berretto_banda", "cappello_capitano", "elmetto_cantiere", "elmo_pompiere", "elmo_maschera", "berretto_vvf", "coperta_spalle", "berretto_lana", "cappello_viaggio", "cappellino_rosso",
+WORN = ("cuffia_sala", "casco_volo", "cappello_paglia", "velo_sposa", "velo_suora", "berretto_vigile", "berretto_carabiniere", "berretto_polizia", "berretto_finanza", "berretto_marina", "berretto_banda", "cappello_capitano", "elmetto_cantiere", "elmo_pompiere", "elmo_maschera", "berretto_vvf", "coperta_spalle", "berretto_lana", "cappello_viaggio", "cappellino_rosso",
         "cappellino_blu", "cuffie_antirumore", "cuffie_musica", "maschera", "sciarpa_granata", "cappellino_festa", "occhiali_tarocchi", "cuffie_tarocche")
 LYING = (90, 0, 0)  # what one carries flat: its top looks up while the arm hangs
 DISPLAY = {
@@ -1612,7 +1667,7 @@ DISPLAY = {
     # held between both hands before the chest, as the tray of sweets is (Gesto.PORTA)
     "scatola_trasloco": display(((24, 0, 0), (-4.8, 3.0, 2.0), 0.66)), "radiocomando": display(((24, 0, 0), (-4.8, 3.4, 1.6), 0.62)),
     "tanica": display(hanging(10.6, 0.62)), "estintore_mano": display(hanging(14.6, 0.62)), "termocamera": display(hanging(13.6, 0.6)), "lancia_vvf": display(((0, 0, 0), (0, 2.6, 0.5), 0.8)), "coperta_ignifuga": display(((0, 0, 0), (-4.4, 1.5, 0.5), 0.85)), "sacchetto_farmacia": display(hanging(8.6, 0.6)), "borsa_spesa": display(hanging(12.4, 0.66)), "cassetta_pane": display(((24, 0, 0), (-4.8, 3.0, 2.0), 0.66)), "secchio_calcinacci": display(hanging(12.7, 0.62)),
-    "borsa_postino": display(hanging(13.0, 0.62)),
+    "borsa_postino": display(hanging(13.0, 0.62)), "zaino_soccorso": display(hanging(14.0, 0.6)), "stampella": display(hanging(14.8, 0.72)),
     "bouquet": display(((24, 0, 0), (-3.4, 3.2, 1.6), 0.72)), "cestino_petali": display(hanging(9.4, 0.66)),
     "cannistru": display(hanging(11.2, 0.62)), "crisantemi": display(((24, 0, 0), (0, 3, 1), 0.7)), "ramo_alloro": display(((14, 0, 0), (0, 3, 1), 0.72)),
     "ciaramedda": display(((60, 0, 0), (-3.6, 4.4, 2.4), 0.78)),

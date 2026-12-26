@@ -58,7 +58,7 @@ public record Aspetto(List<Strato> layers, int skin, int hair, int eyes, int lip
 	/** Who one is and how one is dressed, in a number. */
 	public static long number(boolean female, int age, int who, Abito dress, int dayOfYear, int outfit) {
 		int years = age < 13 ? 0 : age < 19 ? 1 : age < 32 ? 2 : age < 64 ? 3 : 4;
-		return (female ? 1 : 0) | years << 1 | dress.ordinal() << 4 | WEATHERS.indexOf(weather(dayOfYear)) << 10 | (long) Math.floorMod(outfit, OUTFITS) << 12 | (who & 0xFFFFFFFFL) << 16;
+		return (female ? 1 : 0) | years << 1 | (dress.ordinal() & 63) << 4 | (long) (dress.ordinal() >> 6) << 48 | WEATHERS.indexOf(weather(dayOfYear)) << 10 | (long) Math.floorMod(outfit, OUTFITS) << 12 | (who & 0xFFFFFFFFL) << 16;
 	}
 
 	/** The same number with the shades of the skin of an origin (0 to 3, see Origine.skin); the bits were free, so 0 changes nobody. */
@@ -76,7 +76,7 @@ public record Aspetto(List<Strato> layers, int skin, int hair, int eyes, int lip
 		boolean female = (number & 1) != 0;
 		int years = (int) (number >> 1 & 7);
 		char age = AGES.charAt(Math.min(years, AGES.length() - 1)), weather = WEATHERS.charAt(Math.min((int) (number >> 10 & 3), WEATHERS.length() - 1));
-		Abito dress = Abito.byNumber((int) (number >> 4 & 63));
+		Abito dress = Abito.byNumber((int) (number >> 4 & 63 | (number >>> 48 & 3) << 6)); // sixty-four fill the first six bits: the others go over the person
 		long who = number >>> 16 & 0xFFFFFFFFL;
 		return new Maker(female, age, weather, dress, who, number >>> 12 & 3, (int) (number >>> 14 & 3)).make();
 	}

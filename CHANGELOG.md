@@ -2,6 +2,13 @@
 
 ## 0.11.0 — in corso
 
+### Ospedali, 118 ed elisoccorso (fase 27, in corso)
+- **In città non si muore più**: chi starebbe per farlo sviene. Un passante telefona, l'ambulanza arriva, e non si perde niente.
+- **Il 118 sul telefono**: due tocchi, dove sei e che cosa è successo. L'operatore dice da dove parte l'ambulanza e fra quanto arriva. Alla terza telefonata per scherzo ti mette in attesa.
+- **L'ambulanza vista da dentro**: il soffitto, le luci, chi ti sta accanto, la strada che scappa dal vetro dietro. Un amico può salire davanti.
+- **Le postazioni vere** del 118 in tutta la provincia, con la cabina, le divise appese e il mezzo pronto. D'estate, ogni tanto, manca il medico.
+- **Una sirena dietro di te**: accosta. Nessuno ti multa, ma se resti in mezzo qualcuno lo racconta.
+
 ### Lo Stato contro le mafie (fase 13)
 - **Le sedi vere delle istituzioni**: Procura e Tribunale al Palazzo di Giustizia di via XXX Gennaio, Questura con la Squadra mobile, Comandi provinciali di Carabinieri e Guardia di Finanza, Prefettura al Palazzo del Governo, Casa circondariale «Pietro Cerulli»; chi ha un ruolo lavora alla sua sede negli orari giusti; le targhe di Tribunale, Procura, Prefettura e carcere; l'indirizzo nelle convocazioni. Chiusi con le fonti gli ultimi tre punti aperti dello studio: la sezione DIA di Trapani dipende dal Centro operativo di Palermo, la 1ª sezione della Squadra mobile è «Criminalità organizzata e catturandi», lo SCICO nasce nel 1993.
 

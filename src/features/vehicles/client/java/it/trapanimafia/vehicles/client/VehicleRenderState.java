@@ -21,6 +21,8 @@ public final class VehicleRenderState extends LivingEntityRenderState {
 	public boolean hazard, blink;
 	/** The blue lights are on; where they are in their flashing, in ticks. */
 	public boolean siren;
+	/** Who of its crew is aboard an ambulance (VehicleEntity.sign): G who drives, C who sits beside, S who sits by the patient; null for the other vehicles. */
+	public String crew;
 	/** What a truck of the fire brigade does with its ladder, its crane, its shutters. */
 	public it.trapanimafia.vehicles.Opera.Posa opera = it.trapanimafia.vehicles.Opera.Posa.FERMA;
 	public float beat;

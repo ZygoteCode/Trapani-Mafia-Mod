@@ -23,7 +23,7 @@ public final class PagineScritte {
 		IT.put("item.minecraft.sugar", "Zucchero");
 		IT.put("item.minecraft.honey_bottle", "Bottiglia di miele");
 		IT.put("item.minecraft.egg", "Uovo");
-		for (String feature : List.of("realestate", "arredi", "world", "core", "residents", "phone", "events", "usi", "civic", "provincia", "vehicles", "personaggi", "food", "economy", "factions", "justice", "missions", "viaggi")) {
+		for (String feature : List.of("realestate", "arredi", "world", "core", "residents", "phone", "events", "usi", "civic", "provincia", "vehicles", "personaggi", "food", "economy", "factions", "justice", "missions", "viaggi", "sanita")) {
 			Path file = radice().resolve("src/features/" + feature + "/main/lang/it_it.json");
 			if (Files.exists(file)) {
 				try {

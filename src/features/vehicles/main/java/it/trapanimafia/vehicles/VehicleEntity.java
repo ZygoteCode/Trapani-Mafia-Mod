@@ -499,8 +499,18 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 
 	// ------------------------------------------------------------------ passengers
 
+	/** The place of the stretcher in the room of an ambulance, and that of who comes along, beside the driver (phase 27). */
+	private static final int BARELLA = 2, ACCANTO = 1;
+
+	/** Who asks to come along on an ambulance that is not theirs: a friend of who lies in it. True when they are let in. Set by the health service, that comes later. */
+	public static volatile java.util.function.BiPredicate<VehicleEntity, ServerPlayer> accompagna;
+
 	@Override
 	protected boolean canAddPassenger(Entity passenger) {
+		if (kind == VehicleType.AMBULANZA) {
+			boolean bed = passenger instanceof it.trapanimafia.residents.entity.Giaciglio;
+			return getPassengers().stream().filter(p -> p instanceof it.trapanimafia.residents.entity.Giaciglio == bed).count() < (bed || isTraffic() ? 1 : 2);
+		}
 		if (isTaxi() || !kind.bus()) {
 			return getPassengers().size() < (isTaxi() ? 1 : kind.seatCount());
 		}
@@ -534,12 +544,30 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 	@Override
 	protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float scale) {
 		int taken = kind.bus() ? seatOf(passenger) : -1;
-		int index = taken >= 0 ? taken : Math.max(0, getPassengers().indexOf(passenger)) + (isTaxi() ? 1 : 0);
+		int index = taken >= 0 ? taken : kind == VehicleType.AMBULANZA ? posto(passenger) : Math.max(0, getPassengers().indexOf(passenger)) + (isTaxi() ? 1 : 0);
 		boolean onFoot = kind.bus() && index >= kind.seatCount();
 		float[] s = onFoot ? kind.place(index) : kind.seat(Math.min(index, kind.seatCount() - 1));
 		// the citizens are held by their feet, the players by the hips; who stands has the feet on the floor
 		double y = onFoot ? s[1] : kind.bus() && passenger instanceof CittadinoEntity c ? s[1] + CUSHION - HIPS * c.visualScale() : s[1];
 		return new Vec3(s[0], y, s[2]).yRot(-getYRot() * Mth.DEG_TO_RAD);
+	}
+
+	/** Which place of an ambulance is somebody's: the stretcher in the room behind; who drives it, when it is a player's; who comes along. */
+	private int posto(Entity passenger) {
+		if (passenger instanceof it.trapanimafia.residents.entity.Giaciglio) {
+			return BARELLA;
+		}
+		if (isTraffic()) {
+			return ACCANTO;
+		}
+		int before = 0;
+		for (Entity p : getPassengers()) {
+			if (p == passenger) {
+				break;
+			}
+			before += p instanceof it.trapanimafia.residents.entity.Giaciglio ? 0 : 1;
+		}
+		return Math.min(before, ACCANTO);
 	}
 
 	/** On a bus: the seats, each with the number of who has it, or 0. */
@@ -617,6 +645,10 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 	@Override
 	protected void positionRider(Entity passenger, MoveFunction move) {
 		super.positionRider(passenger, move);
+		if (passenger instanceof it.trapanimafia.residents.entity.Giaciglio) { // the stretcher is held fast to the floor
+			passenger.setYRot(getYRot());
+			passenger.yRotO = yRotO;
+		}
 		if (kind.bus() && passenger instanceof CittadinoEntity c) {
 			float turn = Math.clamp(Mth.wrapDegrees(c.getYHeadRot() - getYRot()), -70f, 70f);
 			c.setYRot(getYRot());
@@ -676,6 +708,9 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 				return InteractionResult.SUCCESS;
 			}
 			return TaxiService.board(this, sp) ? InteractionResult.SUCCESS : InteractionResult.FAIL;
+		}
+		if (isTraffic() && kind.sanitario() && player instanceof ServerPlayer sp && accompagna != null && accompagna.test(this, sp)) {
+			return InteractionResult.SUCCESS;
 		}
 		if (isTraffic() && !kind.bus()) {
 			if (player instanceof ServerPlayer sp) {

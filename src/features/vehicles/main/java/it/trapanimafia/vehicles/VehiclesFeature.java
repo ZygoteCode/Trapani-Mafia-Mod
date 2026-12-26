@@ -37,7 +37,7 @@ public final class VehiclesFeature implements ModInitializer {
 	/** The engines, loops made by tools/gen_suoni.py (phase 16): the client plays them on the vehicles that run near the player. */
 	public static final net.minecraft.sounds.SoundEvent MOTORE_MOTORINO = it.trapanimafia.core.TrapaniSounds.register("motore_motorino"),
 			MOTORE_UTILITARIA = it.trapanimafia.core.TrapaniSounds.register("motore_utilitaria"), MOTORE_MOTOCARRO = it.trapanimafia.core.TrapaniSounds.register("motore_motocarro"),
-			MOTORE_AUTOBUS = it.trapanimafia.core.TrapaniSounds.register("motore_autobus"), SIRENA_POMPIERI = it.trapanimafia.core.TrapaniSounds.register("sirena_pompieri"),
+			MOTORE_AUTOBUS = it.trapanimafia.core.TrapaniSounds.register("motore_autobus"), SIRENA_POMPIERI = it.trapanimafia.core.TrapaniSounds.register("sirena_pompieri"), SIRENA_AMBULANZA = it.trapanimafia.core.TrapaniSounds.register("sirena_ambulanza"),
 			GONG_CASERMA = it.trapanimafia.core.TrapaniSounds.register("gong_caserma"), BRACCIO_IDRAULICO = it.trapanimafia.core.TrapaniSounds.register("braccio_idraulico"), MOTORE_TRATTORE = it.trapanimafia.core.TrapaniSounds.register("motore_trattore");
 	private static final Map<VehicleType, EntityType<VehicleEntity>> TYPES = new EnumMap<>(VehicleType.class);
 	private static final Map<VehicleType, Item> KEYS = new EnumMap<>(VehicleType.class);

@@ -46,6 +46,16 @@ public final class CittadinoRenderer extends HumanoidMobRenderer<CittadinoEntity
 			state.isPassenger = false;
 			state.walkAnimationSpeed = 0;
 		}
+		state.steso = null;
+		if (entity.getVehicle() instanceof it.trapanimafia.residents.entity.Giaciglio bed && bed.steso(entity)) {
+			// on their back, the arms along the body
+			state.isPassenger = false;
+			state.walkAnimationSpeed = 0;
+			state.bodyRot = entity.getVehicle().getYRot(partialTick);
+			state.yRot = 0;
+			state.xRot = 0;
+			state.steso = new float[] {bed.sopra(entity), bed.talloni(entity)};
+		}
 		// in their own seat, unless they have got on to something that has one
 		state.sedia = entity.isPassenger() ? -1 : entity.sedia();
 		if (state.sedia >= 0) {
@@ -77,6 +87,21 @@ public final class CittadinoRenderer extends HumanoidMobRenderer<CittadinoEntity
 	@Override
 	public Identifier getTextureLocation(CittadinoRenderState state) {
 		return state.texture;
+	}
+
+	@Override
+	protected void setupRotations(CittadinoRenderState state, PoseStack pose, float turn, float scale) {
+		super.setupRotations(state, pose, turn, scale);
+		if (state.steso != null) {
+			stende(pose, state.steso);
+		}
+	}
+
+	/** Lays down who would stand, the head towards where they look, the face up: how high the bed is over the feet, how far the heels are from there. */
+	public static void stende(PoseStack pose, float[] how) {
+		pose.translate(0, how[0], -how[1]);
+		pose.rotateDegrees(com.mojang.math.Axis.XP, -90);
+		pose.rotateDegrees(com.mojang.math.Axis.YP, 180);
 	}
 
 	@Override

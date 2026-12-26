@@ -530,7 +530,7 @@ public final class TrafficDirector {
 			case CAMION, CISTERNA, PIANALE, AUTOPOMPA, AUTOSCALA, AUTOBOTTEPOMPA, AUTOGRU, CARRO_SOCCORSO, MEZZO_AEROPORTUALE -> 0.24f;
 			case BICI, MONOPATTINO -> 0.2f;
 			case TRATTORE -> 0.19f;
-			case FUORISTRADA, FUORISTRADA_VVF, FURGONE_VVF -> 0.34f;
+			case FUORISTRADA, FUORISTRADA_VVF, FURGONE_VVF, AMBULANZA, AUTOMEDICA -> 0.34f;
 		};
 		boolean open = !Abitato.of(data).hamlet(e.getBlockX(), e.getBlockZ());
 		if (open && kind != VehicleType.TRATTORE && !kind.pedals()) {

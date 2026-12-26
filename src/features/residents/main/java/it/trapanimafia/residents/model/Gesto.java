@@ -126,7 +126,11 @@ public enum Gesto {
 	/** A sip, the head back, and the glass comes down again. */
 	BEVE(96, Come.STILL),
 	/** Raises the glass to somebody, and drinks. */
-	BRINDA(60, Come.ONCE);
+	BRINDA(60, Come.ONCE),
+	/** Bends over who is lying down, both hands busy, and looks them in the face. */
+	SOCCORRE(64, Come.STILL),
+	/** Pushes a stretcher, or a chair with somebody in it, both hands on the bar. */
+	SPINGE(40, Come.WALKING);
 
 	/** How a gesture is done. */
 	private enum Come {

@@ -273,6 +273,23 @@ public final class GestiClips {
 	public static final AnimationDefinition GESTO_BRINDA = AnimationDefinition.Builder.withLength(3f)
 			.addAnimation("right_arm", turn(true, key(0f, 0f, 0f, 0f), key(0.45f, -108f, 14f, 0f), key(1f, -112f, 14f, 0f), key(1.5f, -118f, -26f, 0f), key(2.1f, -124f, -26f, 0f), key(2.6f, -50f, -12f, 0f), key(3f, 0f, 0f, 0f)))
 			.addAnimation("head", turn(true, key(0f, 0f, 0f, 0f), key(0.45f, -6f, 8f, 0f), key(1f, -6f, 8f, 0f), key(1.6f, -14f, 0f, 0f), key(2.1f, -16f, 0f, 0f), key(3f, 0f, 0f, 0f))).build();
+	public static final AnimationDefinition GESTO_SOCCORRE = AnimationDefinition.Builder.withLength(3.2f).looping()
+			.addAnimation("body", turn(true, key(0f, 50f, 0f, 0f), key(1f, 56f, 0f, 0f), key(1.9f, 52f, 0f, 0f), key(3.2f, 50f, 0f, 0f)))
+			.addAnimation("body", shift(new float[] {0f, 0f, -4.287f, -9.193f}, new float[] {1f, 0f, -5.29f, -9.948f}, new float[] {1.9f, 0f, -4.612f, -9.456f}, new float[] {3.2f, 0f, -4.287f, -9.193f}))
+			.addAnimation("head", shift(new float[] {0f, 0f, -4.287f, -9.193f}, new float[] {1f, 0f, -5.29f, -9.948f}, new float[] {1.9f, 0f, -4.612f, -9.456f}, new float[] {3.2f, 0f, -4.287f, -9.193f}))
+			.addAnimation("right_arm", shift(new float[] {0f, 0f, -4.287f, -9.193f}, new float[] {1f, 0f, -5.29f, -9.948f}, new float[] {1.9f, 0f, -4.612f, -9.456f}, new float[] {3.2f, 0f, -4.287f, -9.193f}))
+			.addAnimation("left_arm", shift(new float[] {0f, 0f, -4.287f, -9.193f}, new float[] {1f, 0f, -5.29f, -9.948f}, new float[] {1.9f, 0f, -4.612f, -9.456f}, new float[] {3.2f, 0f, -4.287f, -9.193f}))
+			.addAnimation("right_arm", turn(true, key(0f, -62f, -14f, 0f), key(0.6f, -74f, -22f, 0f), key(1.2f, -70f, -6f, 0f), key(1.9f, -58f, -12f, 0f), key(3.2f, -62f, -14f, 0f)))
+			.addAnimation("left_arm", turn(true, key(0f, -66f, 16f, 0f), key(0.8f, -60f, 24f, 0f), key(1.6f, -76f, 10f, 0f), key(2.4f, -66f, 18f, 0f), key(3.2f, -66f, 16f, 0f)))
+			.addAnimation("head", turn(true, key(0f, 26f, 0f, 0f), key(0.9f, 20f, -12f, 0f), key(1.9f, 30f, 10f, 0f), key(3.2f, 26f, 0f, 0f))).build();
+	public static final AnimationDefinition GESTO_SPINGE = AnimationDefinition.Builder.withLength(2f).looping()
+			.addAnimation("body", turn(true, key(0f, 8f, 0f, 0f), key(1f, 10f, 0f, 0f), key(2f, 8f, 0f, 0f)))
+			.addAnimation("body", shift(new float[] {0f, 0f, -0.117f, -1.67f}, new float[] {1f, 0f, -0.182f, -2.084f}, new float[] {2f, 0f, -0.117f, -1.67f}))
+			.addAnimation("head", shift(new float[] {0f, 0f, -0.117f, -1.67f}, new float[] {1f, 0f, -0.182f, -2.084f}, new float[] {2f, 0f, -0.117f, -1.67f}))
+			.addAnimation("right_arm", shift(new float[] {0f, 0f, -0.117f, -1.67f}, new float[] {1f, 0f, -0.182f, -2.084f}, new float[] {2f, 0f, -0.117f, -1.67f}))
+			.addAnimation("left_arm", shift(new float[] {0f, 0f, -0.117f, -1.67f}, new float[] {1f, 0f, -0.182f, -2.084f}, new float[] {2f, 0f, -0.117f, -1.67f}))
+			.addAnimation("right_arm", turn(true, key(0f, -52f, -4f, 0f), key(1f, -54f, -4f, 0f), key(2f, -52f, -4f, 0f)))
+			.addAnimation("left_arm", turn(true, key(0f, -52f, 4f, 0f), key(1f, -54f, 4f, 0f), key(2f, -52f, 4f, 0f))).build();
 
 	/** The clip of a gesture. */
 	public static AnimationDefinition of(Gesto gesture) {
@@ -338,6 +355,8 @@ public final class GestiClips {
 			case MANGIA -> GESTO_MANGIA;
 			case BEVE -> GESTO_BEVE;
 			case BRINDA -> GESTO_BRINDA;
+			case SOCCORRE -> GESTO_SOCCORRE;
+			case SPINGE -> GESTO_SPINGE;
 		};
 	}
 }

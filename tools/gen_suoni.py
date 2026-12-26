@@ -1424,8 +1424,139 @@ def cowbell(k):
     return out
 
 
+# ---------------------------------------------------------------- the health service (phase 27)
+
+@sound("vehicles", group="sirena_ambulanza")
+def sirena_ambulanza_1():
+    """The two notes of the ambulances, farther apart than those of the fire brigade; it goes round without a seam."""
+    t = time(2.4)
+    note = np.where((t % 1.2) < 0.6, 392.0, 659.3)
+    note = np.convolve(note, np.ones(int(RATE * 0.02)) / int(RATE * 0.02), "same")
+    phase = 2 * np.pi * np.cumsum(note) / RATE
+    horn_ = sum(g * np.sin(h * phase + h * 0.4) for h, g in ((1, 1.0), (2, 0.6), (3, 0.66), (4, 0.24), (5, 0.3), (7, 0.1)))
+    breath = 0.05 * band(noise(len(t), 2711), 600, 4000)
+    edge = np.minimum(1, np.minimum(t, t[-1] - t) / 0.012)
+    return (np.tanh(horn_ * 0.85) + breath) * edge
+
+
+@sound("sanita")
+def respiro_affannato():
+    """Somebody who breathes badly, heard from inside: in through the mouth, out in two goes."""
+    t = time(3.2)
+    draw = np.sin(np.pi * np.clip(t / 1.1, 0, 1)) ** 0.8 * (t < 1.1)
+    let = np.sin(np.pi * np.clip((t - 1.35) / 1.2, 0, 1)) ** 0.7 * ((t > 1.35) & (t < 2.55)) * (1 - 0.4 * np.clip(np.sin(2 * np.pi * 1.7 * (t - 1.35)), 0, 1))
+    return soft(band(noise(len(t), 2721), 900, 3600) * draw * 0.7 + band(noise(len(t), 2722), 260, 1700) * let, 0.02, 0.2)
+
+
+@sound("sanita")
+def battito():
+    """A heart, two beats and a rest."""
+    t = time(1.0)
+    out = np.zeros(len(t))
+    for start, low, loud in ((0.02, 58, 1.0), (0.3, 72, 0.6)):
+        u = np.maximum(0, t - start)
+        out += loud * np.sin(2 * np.pi * low * u * (1 + 0.5 * np.exp(-u * 30))) * np.exp(-u * 17) * (t >= start)
+    return soft(out + 0.05 * band(out, 90, 300), 0.004, 0.1)
+
+
+@sound("sanita")
+def bip_monitor():
+    """The machine by the bed: one soft note."""
+    t = time(0.22)
+    return soft(np.sin(2 * np.pi * 880 * t) * 0.8 + 0.2 * np.sin(2 * np.pi * 1760 * t), 0.008, 0.07)
+
+
+@sound("sanita")
+def portelloni():
+    """The two doors behind an ambulance: the latch, one, then the other."""
+    t = time(0.9)
+    out = np.zeros(len(t))
+    for start, low, k in ((0.0, 210, 0), (0.12, 96, 1), (0.42, 88, 2)):
+        u = np.maximum(0, t - start)
+        out += (t >= start) * ((np.sin(2 * np.pi * low * u) + 0.5 * np.sin(2 * np.pi * low * 2.7 * u)) * np.exp(-u * (30 if k == 0 else 15)) * (0.4 if k == 0 else 1) + 0.6 * band(noise(len(t), 2731 + k), 300, 3000) * np.exp(-u * 34))
+    return soft(out, 0.002, 0.1)
+
+
+@sound("sanita")
+def ruote_barella():
+    """Four small wheels on a pavement: the joints of the slabs go by."""
+    t = time(1.6)
+    hum = band(noise(len(t), 2741), 180, 900) * 0.4 + band(noise(len(t), 2742), 1200, 3000) * 0.14
+    out = hum * (0.8 + 0.2 * np.sin(2 * np.pi * 5 * t))
+    for n in range(8):
+        for off in (0.0, 0.055):
+            u = np.maximum(0, t - 0.2 * n - off)
+            out += (t >= 0.2 * n + off) * 0.8 * band(noise(len(t), 2750 + n), 250, 1800) * np.exp(-u * 60)
+    return soft(out, 0.04, 0.1)
+
+
+@sound("sanita")
+def radio_soccorso():
+    """The radio of the ambulance: two notes, a voice one does not make out, the click of who lets go."""
+    t = time(1.9)
+    beep = np.where(t < 0.09, np.sin(2 * np.pi * 1050 * t), 0) + np.where((t > 0.12) & (t < 0.21), np.sin(2 * np.pi * 1400 * t), 0)
+    word = np.clip(np.sin(2 * np.pi * 3.7 * t + 1.1 * np.sin(2 * np.pi * 1.3 * t)), 0, 1) * ((t > 0.36) & (t < 1.7))
+    throat = np.sign(np.sin(2 * np.pi * np.cumsum(128 + 26 * np.sin(2 * np.pi * 2.1 * t)) / RATE)) * 0.3 + band(noise(len(t), 2761), 500, 2400) * 0.3
+    hiss = band(noise(len(t), 2762), 900, 3600) * 0.1 * (t > 0.25)
+    click = band(noise(len(t), 2763), 1500, 6000) * np.exp(-np.maximum(0, t - 1.74) * 90) * (t > 1.74)
+    return soft(band(0.5 * beep + word * throat + hiss + click, 400, 3000), 0.004, 0.08)
+
+
+@sound("sanita")
+def chiamata_numero():
+    """The next number: two notes going down, like a door-bell that is not in a hurry."""
+    t = time(1.3)
+    out = sum((t >= at_) * np.exp(-np.maximum(0, t - at_) * 4.4) * (np.sin(2 * np.pi * f * np.maximum(0, t - at_)) + 0.3 * np.sin(2 * np.pi * 2 * f * np.maximum(0, t - at_))) for at_, f in ((0.0, 784.0), (0.34, 622.3)))
+    return soft(out, 0.004, 0.2)
+
+
+@sound("sanita")
+def ronzio_esame():
+    """The plate is taken: a click behind the glass, a buzz of a second, a click."""
+    t = time(1.8)
+    buzz = ((t > 0.35) & (t < 1.35)) * (np.sin(2 * np.pi * 100 * t) + 0.6 * np.sin(2 * np.pi * 300 * t) + 0.3 * np.sin(2 * np.pi * 500 * t)) * 0.5
+    tick = sum((t >= a) * band(noise(len(t), 2771 + k), 900, 5000) * np.exp(-np.maximum(0, t - a) * 80) for k, a in enumerate((0.3, 1.36)))
+    return soft(buzz + tick, 0.01, 0.12)
+
+
+@sound("sanita")
+def anello_tac():
+    """The ring that turns: a wind that comes and goes, a hum under it; it goes round without a seam."""
+    t = time(3.0)
+    turn = 0.62 + 0.38 * np.sin(2 * np.pi * t / 1.0)
+    wind = band(noise(len(t), 2781), 240, 1500) * turn * 0.7
+    hum = 0.3 * np.sin(2 * np.pi * 120 * t) + 0.14 * np.sin(2 * np.pi * 240 * t) + 0.1 * np.sin(2 * np.pi * 1.0 * t) * np.sin(2 * np.pi * 420 * t)
+    edge = np.minimum(1, np.minimum(t, t[-1] - t) / 0.05)
+    return (wind + hum) * edge
+
+
+@sound("sanita")
+def vagito():
+    """Somebody who has just come: two short cries."""
+    t = time(1.5)
+    out = np.zeros(len(t))
+    for start, long_ in ((0.02, 0.5), (0.72, 0.62)):
+        u = np.clip((t - start) / long_, 0, 1)
+        pitch = 430 + 150 * np.sin(np.pi * u) + 12 * np.sin(2 * np.pi * 21 * t)
+        phase = 2 * np.pi * np.cumsum(pitch) / RATE
+        swell = np.sin(np.pi * u) ** 0.6 * ((t >= start) & (t <= start + long_))
+        out += swell * sum(g * np.sin(h * phase) for h, g in ((1, 0.8), (2, 1.0), (3, 0.7), (4, 0.3), (6, 0.15)))
+    return soft(np.tanh(out * 0.7) * 0.7 + 0.03 * band(noise(len(t), 2791), 1000, 4000), 0.01, 0.1)
+
+
+@sound("sanita")
+def pale_elicottero():
+    """The blades of a helicopter that stands or passes: eighteen beats a second over the turbine; it goes round without a seam."""
+    t = time(2.0)
+    beat = 0.35 + 0.65 * np.clip(np.sin(2 * np.pi * 18 * t), 0, 1) ** 2.2
+    wash = band(noise(len(t), 2801), 60, 900) * beat * 1.1 + band(noise(len(t), 2802), 900, 3200) * beat * 0.35
+    engine = 0.16 * np.sin(2 * np.pi * 1240 * t + 0.6 * np.sin(2 * np.pi * 36 * t)) + 0.1 * np.sin(2 * np.pi * 2480 * t) + 0.3 * np.sin(2 * np.pi * 54 * t) * beat
+    edge = np.minimum(1, np.minimum(t, t[-1] - t) / 0.02)
+    return (wash + engine) * edge
+
+
 # from how far one hears it, in blocks, when it is more than sixteen
-REACH = {"band_pub": 40, "disco_battito": 64, "scopa_strada": 20, "clacson_pesante": 48, "braccio_idraulico": 40, "cesoia_morsa": 32, "sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
+REACH = {"sirena_ambulanza": 110, "pale_elicottero": 160, "ruote_barella": 20, "portelloni": 28, "band_pub": 40, "disco_battito": 64, "scopa_strada": 20, "clacson_pesante": 48, "braccio_idraulico": 40, "cesoia_morsa": 32, "sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
 
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(MADE)

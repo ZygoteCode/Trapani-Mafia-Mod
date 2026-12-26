@@ -109,7 +109,7 @@ public final class Radio {
 	/** Every half second, on the server: the next piece when one is over; off when nobody is there to hear it, and on again, on the same station, when somebody gets in. */
 	static void tick(VehicleEntity v) {
 		long now = v.level().getGameTime();
-		if (v.isTraffic() && v.stazione() == Stazione.SPENTA && v.tickCount < 30 && !v.kind().pompieri() && !v.kind().pedals()) {
+		if (v.isTraffic() && v.stazione() == Stazione.SPENTA && v.tickCount < 30 && !v.kind().emergenza() && !v.kind().pedals()) {
 			int h = Math.floorMod(v.getUUID().hashCode(), 840);
 			if (h % IN_QUANTI == 0 || v.isSeller() && h % 8 < 6) {
 				v.stazione(h % 3 == 0 ? Stazione.FICODINDIA : Stazione.TRAMONTANA);

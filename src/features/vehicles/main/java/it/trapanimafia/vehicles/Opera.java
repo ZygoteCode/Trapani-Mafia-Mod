@@ -69,6 +69,11 @@ public record Opera(float giro, float alza, float allunga, long da, boolean chiu
 		return new Opera(giro, alza, 0, now - TUTTO, false);
 	}
 
+	/** The doors behind an ambulance (phase 27): they open, or shut, in two seconds. */
+	public static Opera porte(boolean open, long now) {
+		return new Opera(0, 0, 0, open ? now : now - TUTTO + GAMBE, !open);
+	}
+
 	/** The shutters and the mast. */
 	public static Opera aperta(long now) {
 		return new Opera(0, 0, 1, now, false);

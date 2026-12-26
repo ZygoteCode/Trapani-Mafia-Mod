@@ -1,0 +1,36 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/sanita/dispenser_gel.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "1": "trapani_mafia:block/arredi/sanita_insegne",
+    "particle": "trapani_mafia:block/arredi/sanita"
+  },
+  "elements": [
+    {
+      "name": "foglio",
+      "from": [
+        1.6,
+        -2.4,
+        15.7
+      ],
+      "to": [
+        14.4,
+        14.6,
+        15.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            8.25,
+            10.6667,
+            11
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

@@ -186,8 +186,16 @@ GESTI.update({
                                                                     "head": [(0, REST), (0.45, (6, -8, 0)), (1.0, (6, -8, 0)), (1.6, (14, 0, 0)), (2.1, (16, 0, 0)), (3, REST)]}),
 })
 
+# ---- to help (phase 27): over who lies on the ground, behind a stretcher
+GESTI.update({
+    "soccorre": ("bends over who is lying down, both hands busy, and looks them in the face", 3.2, False, both(bend((0, 50), (1.0, 56), (1.9, 52), (3.2, 50)), {
+        "right_arm": [(0, (62, 14, 0)), (0.6, (74, 22, 0)), (1.2, (70, 6, 0)), (1.9, (58, 12, 0)), (3.2, (62, 14, 0))], "left_arm": [(0, (66, -16, 0)), (0.8, (60, -24, 0)), (1.6, (76, -10, 0)), (2.4, (66, -18, 0)), (3.2, (66, -16, 0))],
+        "head": [(0, (-26, 0, 0)), (0.9, (-20, 12, 0)), (1.9, (-30, -10, 0)), (3.2, (-26, 0, 0))]})),
+    "spinge": ("pushes a stretcher, or a chair with somebody in it, both hands on the bar", 2, False, both(bend((0, 8), (1, 10), (2, 8)), {"right_arm": [(0, (52, 4, 0)), (1, (54, 4, 0)), (2, (52, 4, 0))], "left_arm": [(0, (52, -4, 0)), (1, (54, -4, 0)), (2, (52, -4, 0))]})),
+})
+
 # the habits one keeps also when walking; the others wait until one stands still
-WALKING = ("mangia", "chiacchiera", "mani_dietro", "applaude", "in_spalla", "sventola", "telefono", "tromba", "clarinetto", "grancassa", "porta", "asta_destra", "asta_sinistra", "cero", "stendardo", "tamburo")
+WALKING = ("mangia", "chiacchiera", "mani_dietro", "applaude", "in_spalla", "sventola", "telefono", "tromba", "clarinetto", "grancassa", "porta", "asta_destra", "asta_sinistra", "cero", "stendardo", "tamburo", "spinge")
 # the habits that leave the hands free to talk
 FREE = ("mani_dietro", "braccia_conserte", "ginocchia")
 

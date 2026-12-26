@@ -59,7 +59,7 @@ class SportelliTest {
 
 	@Test
 	void theBodiesHaveThem() throws Exception {
-		for (String name : new String[] {"utilitaria", "motocarro", "fuoristrada", "autocarro", "cisterna", "pianale", "autopompa", "autoscala", "autobottepompa", "autogru", "carro_soccorso", "mezzo_aeroportuale", "furgone_vvf", "fuoristrada_vvf"}) {
+		for (String name : new String[] {"utilitaria", "motocarro", "fuoristrada", "autocarro", "cisterna", "pianale", "autopompa", "autoscala", "autobottepompa", "autogru", "carro_soccorso", "mezzo_aeroportuale", "furgone_vvf", "fuoristrada_vvf", "ambulanza", "automedica"}) {
 			Map<String, JsonObject> bones = ossa(name);
 			for (String door : new String[] {"sportello_sx", "sportello_dx", "vetri_sportello_sx", "vetri_sportello_dx"}) {
 				assertTrue(bones.containsKey(door) && !bones.get(door).getAsJsonArray("facce").isEmpty(), name + " has no " + door);

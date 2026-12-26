@@ -111,8 +111,9 @@ public final class VehicleRenderer extends LivingEntityRenderer<VehicleEntity, V
 		state.leftDoor = doors.quanto(true, partialTick);
 		state.rightDoor = doors.quanto(false, partialTick);
 		state.siren = entity.siren() > 0;
+		state.crew = entity.kind().sanitario() ? entity.sign() : null;
 		state.beat = entity.tickCount + partialTick;
-		state.opera = entity.kind().pompieri() ? entity.opera().posa(entity.level().getGameTime() + partialTick) : it.trapanimafia.vehicles.Opera.Posa.FERMA;
+		state.opera = entity.kind().emergenza() ? entity.opera().posa(entity.level().getGameTime() + partialTick) : it.trapanimafia.vehicles.Opera.Posa.FERMA;
 		state.words = null;
 		state.number = entity.kind() == VehicleType.UTILITARIA && !entity.sign().isEmpty() ? net.minecraft.network.chat.Component.literal(" " + entity.sign() + " ").getVisualOrderText() : null;
 		if (entity.kind().bus() && !entity.sign().isEmpty() && state.distanceToCameraSq < READABLE * READABLE) {

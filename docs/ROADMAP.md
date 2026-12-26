@@ -691,18 +691,24 @@ Tutto da vedere nel gioco nella fase 33, come le altre fasi.
 
 ✅ Elicottero e aereo da lancio rifatti [NC3-210]. ✅ Il resto della flotta dalla cabina unica [NC3-229]. ✅ La caserma [NC3-230].
 
-## Fase 27 — Ospedali, 118 ed elisoccorso ⏳ (richiesta del 20 dicembre 2026; da [studi/OSPEDALI_118_ELISOCCORSO.md](studi/OSPEDALI_118_ELISOCCORSO.md) [OS])
+## Fase 27 — Ospedali, 118 ed elisoccorso ⏳ in corso (richiesta del 20 dicembre 2026; da [studi/OSPEDALI_118_ELISOCCORSO.md](studi/OSPEDALI_118_ELISOCCORSO.md) [OS])
 
 La sanità trapanese come la vive chi ci abita: il 118, il pronto soccorso del Sant'Antonio Abate a Casa Santa e il «Paolo Borsellino» di Marsala, le ambulanze con la sirena sulle strade vere, l'elisoccorso e le isole. Medicina solo al livello di quello che vede il pubblico: niente protocolli, farmaci o dosi; chirurgia ed esami sono momenti sobri e mai cruenti; persone tutte inventate, istituzioni con il loro nome vero, niente marchi, soccorso che arriva sempre.
 
 **Salute e chiamata** [OS-1…OS-3]
-⏳ La salute del giocatore: poche condizioni generiche (ferito, malessere, intossicazione da cibo, colpo di calore, malore da sostanze) con la gravità da 1 a 5 come i codici del pronto soccorso e i sintomi che il gioco mostra senza terapie [OS-1]. Il 118 dal telefono accanto al 112, con la posizione e la richiesta in due tocchi e una regola contro gli scherzi [OS-2]. La centrale operativa Palermo-Trapani che sceglie codice e mezzo (base, medicalizzato, auto medica, elicottero), con il tempo d'arrivo dichiarato e le postazioni declassate quando manca il medico [OS-3].
+✅ La salute del giocatore: venti condizioni in parole semplici con la gravità da 1 a 5, i sintomi sullo schermo, il corso delle ore; nessuno muore in città [OS-1] (26 dicembre 2026, vedi [SANITA.md](SANITA.md)).
+✅ Il 118 dal telefono accanto al 112: due tocchi, dove e che cosa; chi sta male è sempre creduto; dalla terza chiamata a vuoto si aspetta in linea [OS-2].
+✅ La centrale operativa Palermo-Trapani: codice e ambulanza, tempo d'arrivo vero e di gioco, turni senza medico, automedica dalla città [OS-3]. L'elicottero arriva con [OS-25].
 
 **Ambulanze e strada** [OS-4, OS-5, OS-18, OS-19]
-⏳ Postazioni e ambulanze che partono davvero lungo il percorso stradale reale, con sirena e lampeggianti [OS-4]; l'equipaggio che valuta, carica e trasporta, con la scena in prima persona [OS-5]; le ambulanze che lavorano anche senza giocatori vicini [OS-18]; il traffico che si apre e i giocatori avvisati se bloccano il passaggio [OS-19].
+✅ Le postazioni del 118 della provincia, con sigle e vie prese dalle linee di indirizzo della Regione, la cabina e l'ambulanza ferma accanto; le ambulanze che partono lungo le strade vere, con sirena e lampeggianti [OS-4].
+✅ L'equipaggio che scende, valuta, carica e trasporta, con la scena in prima persona dalla barella e l'amico che può salire davanti [OS-5].
+✅ Il traffico che si apre, i giocatori avvisati se bloccano il passaggio e nessuna multa [OS-19].
+⏳ Le ambulanze che lavorano anche senza giocatori vicini [OS-18].
 
 **Il pronto soccorso e le cure** [OS-6…OS-12]
-⏳ La destinazione giusta per ogni condizione, con i ripieghi quando un reparto è fuori servizio [OS-6]; il pronto soccorso con triage a numeri, sala d'attesa e ticket del codice bianco [OS-7]; la sala d'attesa viva e gli otto posti di osservazione breve [OS-8]; visita ed esami (radiografia, prelievo, ecografia, TAC) come momenti rispettosi [OS-9]; l'app Salute con i referti in parole semplici [OS-10]; dimissione, ricetta generica e farmacia di turno [OS-11]; il ricovero in reparto con gli orari di visita [OS-12].
+✅ La destinazione giusta per ogni condizione, con i ripieghi quando un reparto è fermo per lavori [OS-6].
+⏳ Il pronto soccorso con triage a numeri, sala d'attesa e ticket del codice bianco [OS-7]; la sala d'attesa viva e gli otto posti di osservazione breve [OS-8]; visita ed esami (radiografia, prelievo, ecografia, TAC) come momenti rispettosi [OS-9]; l'app Salute con i referti in parole semplici [OS-10]; dimissione, ricetta generica e farmacia di turno [OS-11]; il ricovero in reparto con gli orari di visita [OS-12].
 
 **Gli edifici** [OS-13…OS-16]
 ⏳ La vita dell'ospedale: parcheggio, bar, cappella, volontari [OS-13]; il Sant'Antonio Abate fuori e dentro, con il pronto soccorso nell'ex chiesa e il cantiere dell'ampliamento [OS-14]; il «Paolo Borsellino» di Marsala con il nome trattato come la Memoria richiede, cartello e scheda con le fonti [OS-15]; i presìdi di Mazara, Castelvetrano, Alcamo, Salemi e Pantelleria [OS-16].
@@ -717,7 +723,7 @@ La sanità trapanese come la vive chi ci abita: il 118, il pronto soccorso del S
 ⏳ L'elisoccorso con base, decollo, volo e atterraggio all'elisuperficie, come passeggero [OS-25]; le isole: Egadi, Pantelleria e l'ambulanza marina dell'ASP [OS-26]; il volo di notte, il vento e il ripiego con l'aereo militare [OS-27].
 
 **Il giocatore paziente** [OS-28]
-⏳ Dal malore al risveglio: chi lo vede chiama il 118, il soccorso arriva sempre, nessun permadeath e nessuna perdita di progresso [OS-28].
+✅ Dal malore al risveglio: chi lo vede chiama il 118, dopo un minuto la chiamata parte da sola, il soccorso arriva sempre, niente si perde; si può sempre scegliere di risvegliarsi in ospedale [OS-28].
 
 **Servizi e rete di cura** [OS-34…OS-38]
 ⏳ Medico di famiglia, guardia medica e ambulatorio [OS-34]; CUP, prenotazioni, liste d'attesa e ticket [OS-35]; laboratorio, prelievi e donazione del sangue [OS-36]; dialisi, oncologia e day hospital con il rispetto del caso [OS-37]; volontari del soccorso e trasporto sociale [OS-38].
@@ -730,9 +736,11 @@ La sanità trapanese come la vive chi ci abita: il 118, il pronto soccorso del S
 
 **Tutele e strumenti** [OS-49, OS-50]
 ⏳ Accessibilità e avvisi sulle scene sensibili [OS-49]; l'anteprima della sanità senza il gioco (mappe, simulatore del pronto soccorso, rotte dell'elicottero) [OS-50].
-⏳ Chi scende, da che porta e chi resta a bordo, scelto dal percorso a piedi, sempre con un ripiego [NC2-18]; il trasferimento lungo con lo stacco, che si può rifiutare [NC2-19]; le stesse persone agli stessi posti in caserma, in ospedale e in istituto (fasi 26, 27 e 28) [NC2-22].
+✅ Chi scende, da che porta e chi resta a bordo, scelto dal percorso a piedi, sempre con un ripiego [NC2-18]; il trasferimento lungo con lo stacco, che si può rifiutare [NC2-19].
+⏳ Le stesse persone agli stessi posti in caserma, in ospedale e in istituto (fasi 26, 27 e 28) [NC2-22].
 
-⏳ Ambulanza e barella, arredi dell'ospedale, elisoccorso ed elisuperficie [NC3-231, 232, 233].
+✅ Ambulanza con il vano sanitario e quattro livree, automedica, barella, cabina del 118 [NC3-231].
+⏳ Arredi dell'ospedale (modelli già fatti, da mettere nelle stanze), elisoccorso ed elisuperficie [NC3-232, 233].
 
 ## Fase 28 — Forze armate, servizio militare e servizio civile ⏳ (richiesta del 20 dicembre 2026; da [studi/FORZE_ARMATE_SERVIZIO.md](studi/FORZE_ARMATE_SERVIZIO.md) [FA])
 

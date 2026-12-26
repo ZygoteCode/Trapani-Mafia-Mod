@@ -182,4 +182,19 @@ class AspettoTest {
 		}
 		assertTrue(fair[3] > fair[0] * 2, "the fair ones: " + fair[3] + " of 4000, those of here " + fair[0]);
 	}
+
+	/** There are more dresses than six bits can count (phase 27): each comes back as it was, with the same person in it. */
+	@Test
+	void everyDressComesBack() {
+		assertTrue(Abito.values().length > 64);
+		Resident r = census().residents().stream().findFirst().orElseThrow();
+		Aspetto plain = Aspetto.of(Vestire.look(r, Abito.CIVILE, 14));
+		for (Abito a : Abito.values()) {
+			Aspetto look = Aspetto.of(Aspetto.withSkin(Aspetto.number(false, 40, 12_345, a, 14, 3), 2));
+			for (String layer : a.layers()) {
+				assertTrue(look.layers().stream().anyMatch(l -> l.name().equals(layer)), a + ": " + layer);
+			}
+			assertEquals(plain.eyes(), Aspetto.of(Vestire.look(r, a, 14)).eyes(), a.name());
+		}
+	}
 }

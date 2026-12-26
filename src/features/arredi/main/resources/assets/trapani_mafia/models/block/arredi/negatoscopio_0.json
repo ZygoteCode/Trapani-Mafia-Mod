@@ -1,0 +1,60 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/sanita/negatoscopio.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "1": "trapani_mafia:block/arredi/sanita_schermi",
+    "particle": "trapani_mafia:block/arredi/sanita"
+  },
+  "elements": [
+    {
+      "name": "luce_a",
+      "from": [
+        1.6,
+        2.0,
+        13.6
+      ],
+      "to": [
+        15.4,
+        14.4,
+        13.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            6,
+            8,
+            12
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "lastra",
+      "from": [
+        3.4,
+        2.4,
+        13.4
+      ],
+      "to": [
+        13.0,
+        14.2,
+        13.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            6,
+            4,
+            12
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

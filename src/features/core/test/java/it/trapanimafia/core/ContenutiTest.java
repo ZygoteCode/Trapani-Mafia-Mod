@@ -63,4 +63,26 @@ class ContenutiTest {
 		}
 		assertTrue(found.isEmpty(), "words the mod never uses: " + found);
 	}
+
+	/** Names of medicines and of what is in them, tools and procedures: the health service of the game speaks as a waiting room does (phase 27). In small letters. */
+	private static final List<String> MEDICINE = List.of("paracetamol", "ibuprofen", "aspirina", "acetilsalicilic", "tachipirina", "morfina", "adrenalina", "epinefrin", "insulina", "cortison", "amoxicillin", "penicillin", "antibiotic", "anestetic", "eparina", "atropin",
+			"diazepam", "benzodiazep", "oppioid", "metadone", "naloxon", "principio attivo", "posologia", "milligramm", "trombolis", "angioplast", "intubazion", "defibrillazion", "laringoscop", "bisturi", "siringa", "emorragia", "suturare");
+
+	@Test
+	void noMedicineOneCouldLearnFrom() throws IOException {
+		java.util.regex.Pattern dose = java.util.regex.Pattern.compile("\\b\\d+[.,]?\\d* ?(mg|mcg|ml|cc|grammi|gocce|compresse|fiale)\\b");
+		List<String> found = new ArrayList<>();
+		for (Path p : texts()) {
+			String text = Files.readString(p, StandardCharsets.UTF_8).toLowerCase(Locale.ROOT);
+			for (String w : MEDICINE) {
+				if (text.contains(w)) {
+					found.add(p + ": " + w);
+				}
+			}
+			if (p.toString().contains("sanita") && dose.matcher(text).find()) {
+				found.add(p + ": a dose");
+			}
+		}
+		assertTrue(found.isEmpty(), "medicine the mod never teaches: " + found);
+	}
 }

@@ -104,7 +104,7 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 	}
 
 	/** The nearest street cars go along, with a name or without; the name is empty for these. Null when none is so near. */
-	static StreetHit via(CityRepository.Loaded data, double x, double z, double within) {
+	public static StreetHit via(CityRepository.Loaded data, double x, double z, double within) {
 		StreetHit best = null;
 		int r = (int) Math.ceil(within);
 		for (int k : data.index().roads((int) x - r, (int) z - r, (int) x + r, (int) z + r)) {
@@ -193,7 +193,7 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 	}
 
 	/** Whether the ground is earth or grass: a field, a meadow, a garden, or the open country round a town. */
-	static boolean terra(CityRepository.Loaded data, int x, int z) {
+	public static boolean terra(CityRepository.Loaded data, int x, int z) {
 		it.trapanimafia.world.city.CityEnums.AreaKind kind = null;
 		for (int a : data.index().areas(x, z, x, z)) {
 			var area = data.data().areas().get(a);
@@ -222,7 +222,7 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 	}
 
 	/** Whether there is sea at a column, as the map has it. */
-	static boolean mareQui(CityRepository.Loaded data, int x, int z) {
+	public static boolean mareQui(CityRepository.Loaded data, int x, int z) {
 		return data.data().inRegion(x, z) && !data.data().landMask().isLand(x, z);
 	}
 
@@ -391,12 +391,12 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 		return Math.max(0, Math.max(2.2, road.widthDm() / 20.0) - 1.4);
 	}
 
-	static boolean libero(CityRepository.Loaded data, int x, int z) {
+	public static boolean libero(CityRepository.Loaded data, int x, int z) {
 		return CityTerrain.land(data, x, z) && !CityTerrain.built(data.data(), data.index(), x, z);
 	}
 
 	/** The streets from some way off to a point on the middle of a street: from the side of the station if there is a way, else from another. */
-	static List<double[]> strada(CityRepository.Loaded data, double x, double z, int[] from, SplittableRandom rng) {
+	public static List<double[]> strada(CityRepository.Loaded data, double x, double z, int[] from, SplittableRandom rng) {
 		double side = Math.atan2(from[1] - z, from[0] - x), near = Math.hypot(from[0] - x, from[1] - z);
 		List<double[]> best = List.of();
 		for (int k = 0; k < 8; k++) {
@@ -419,7 +419,7 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 	}
 
 	/** Makes a way that ends at the nearest bend of the map end at the point itself. */
-	static void arriva(List<double[]> way, double x, double z) {
+	public static void arriva(List<double[]> way, double x, double z) {
 		while (way.size() > 2) {
 			double[] a = way.get(way.size() - 2), b = way.getLast();
 			double sx = b[0] - a[0], sz = b[1] - a[1], len = sx * sx + sz * sz, t = len < 1e-9 ? 1 : ((x - a[0]) * sx + (z - a[1]) * sz) / len;
@@ -437,7 +437,7 @@ public record Posto(Caso caso, int x, int z, int wx, int wz, double[] stop, doub
 	}
 
 	/** A way cut so many blocks before its end. */
-	static List<double[]> accorcia(List<double[]> way, double by) {
+	public static List<double[]> accorcia(List<double[]> way, double by) {
 		List<double[]> out = new ArrayList<>(way);
 		double left = by;
 		while (out.size() > 2) {

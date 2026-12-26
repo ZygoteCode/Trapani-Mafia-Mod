@@ -1,0 +1,101 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/sanita/tabella_reparti.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/sanita_insegne",
+    "1": "trapani_mafia:block/arredi/sanita",
+    "particle": "trapani_mafia:block/arredi/sanita_insegne"
+  },
+  "elements": [
+    {
+      "name": "tabella",
+      "from": [
+        -15.6,
+        -6.7,
+        7.5
+      ],
+      "to": [
+        31.6,
+        22.7,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8.25,
+            8,
+            12
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            8,
+            0,
+            12,
+            4
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.265,
+        0.265,
+        0.265
+      ]
+    }
+  }
+}

@@ -371,6 +371,10 @@ class CityPreviewTest {
 				boolean raised = there != null && town.raise(new it.trapanimafia.world.live.SetUps.SetUp("cosa", x, z, 0, 24, () -> there));
 				up += raised ? 1 : 0;
 				System.out.println("cosa " + v[1] + " " + s.id() + " " + raised + (there == null ? "" : " " + there.size() + " pezzi da " + there.entrySet().iterator().next()));
+			} else if (v[0].equals("sanita") && v[1].equals("cabina")) { // the cabin of a post of the 118: sanita/cabina/<id>
+				var post = it.trapanimafia.sanita.Postazione.di(v[2]);
+				boolean raised = town.raise(new it.trapanimafia.world.live.SetUps.SetUp("sanita/" + up, post.x(), post.z(), 0, 24, () -> it.trapanimafia.sanita.Cabina118.blocchi(post.x(), post.z(), post.way())));
+				System.out.println("  sanita " + up + " a " + post.x() + "," + post.z() + " way " + post.way() + ", sosta " + java.util.Arrays.toString(post.sosta()) + ": " + (raised ? "su" : "NON CI STA"));
 			} else if (v[0].equals("vvf") && v[1].equals("pezzo")) { // a piece of theirs by itself: vvf/pezzo/<name>/<x>/<z>/<way>
 				int x = Integer.parseInt(v[3]), z = Integer.parseInt(v[4]), way = Integer.parseInt(v[5]);
 				boolean raised = town.raise(new it.trapanimafia.world.live.SetUps.SetUp("vvf/pezzo/" + up, x, z, 0, 24, () -> new it.trapanimafia.world.live.Pieces().add(v[2], x, it.trapanimafia.world.CityTerrain.standY(x, z), z, way).blocks()));

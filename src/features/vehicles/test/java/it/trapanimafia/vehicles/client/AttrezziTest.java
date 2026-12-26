@@ -85,7 +85,7 @@ class AttrezziTest {
 	@Test
 	void everyTruckHasItsLamps() throws IOException {
 		for (VehicleType kind : VehicleType.values()) {
-			if (kind.pompieri()) {
+			if (kind.emergenza()) {
 				Function<String, ModelPart> parts = mesh(kind.id()).createPartLookup();
 				for (String bone : new String[] {"lampo_destro", "lampo_sinistro", "driver", "vetri", "wheel_fl", "wheel_rr"}) {
 					assertNotNull(parts.apply(bone), kind + " " + bone);
@@ -93,5 +93,20 @@ class AttrezziTest {
 				assertFalse(kind.ownable());
 			}
 		}
+	}
+
+	/** The doors behind an ambulance open outwards, each on its side, and the one on the right slides back (phase 27). */
+	@Test
+	void theAmbulanceOpens() throws IOException {
+		Function<String, ModelPart> parts = mesh("ambulanza").createPartLookup();
+		for (String bone : new String[] {"porta_dx", "porta_sx", "porta_lato", "compagno", "soccorritore", "vetri_vano", "vetri_porta_dx", "vetri_porta_sx"}) {
+			assertNotNull(parts.apply(bone), bone);
+		}
+		float side = parts.apply("porta_lato").z;
+		new Attrezzi(parts).muove(Opera.porte(true, 0).posa(60));
+		assertTrue(parts.apply("porta_dx").yRot < -1.5 && parts.apply("porta_sx").yRot > 1.5);
+		assertTrue(parts.apply("porta_lato").z > side + 12);
+		assertTrue(Opera.porte(false, 1_000).posa(1_041).ferma() && !Opera.porte(false, 1_000).posa(1_010).ferma(), "they shut in two seconds");
+		assertTrue(Opera.FERMA.posa(5_000).ferma());
 	}
 }

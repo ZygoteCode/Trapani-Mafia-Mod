@@ -1,0 +1,91 @@
+package it.trapanimafia.sanita;
+
+import com.mojang.brigadier.arguments.StringArgumentType;
+import it.trapanimafia.core.TrapaniCommands;
+import it.trapanimafia.core.TrapaniEvents;
+import it.trapanimafia.phone.PhoneService;
+import it.trapanimafia.world.CityTerrain;
+import it.trapanimafia.world.TrapaniWorld;
+import it.trapanimafia.world.live.SetUps;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.commands.Commands;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+
+/** Hospitals, the 118 and the rescues from the air (phase 27): the health service as who lives there meets it. The last of the features. */
+public final class SanitaFeature implements ModInitializer {
+	@Override
+	public void onInitialize() {
+		SanitaSuoni.register();
+		SaluteServer.register();
+		Telefonata.register();
+		it.trapanimafia.vehicles.VehicleEntity.accompagna = Soccorsi::accompagna;
+		it.trapanimafia.vehicles.Precedenza.senzaSirene = p -> SaluteServer.di(p).vuole(Tutela.SENZA_SIRENE);
+		it.trapanimafia.vehicles.Precedenza.ostacola = SanitaFeature::ostacola;
+		// the cabins of the posts, all over the province; and the ambulance that waits by each
+		SetUps.register((long day) -> Postazione.tutte().stream().map(p -> new SetUps.SetUp("118/cabina/" + p.id(), p.x(), p.z(), 0, 24, () -> Cabina118.blocchi(p.x(), p.z(), p.way()))).toList());
+		it.trapanimafia.vehicles.Soste.register(day -> Postazione.tutte().stream().map(p -> new it.trapanimafia.vehicles.Soste.Sosta(it.trapanimafia.vehicles.VehicleType.AMBULANZA, p.asp() ? 3 : p.medici().contains(true) ? 1 : 0, p.sosta()[0], p.sosta()[1],
+				(float) p.sosta()[2], false, "", 0, 24)).toList());
+		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+			if (level.dimension() == TrapaniWorld.LEVEL) {
+				Soccorsi.tick(level);
+				if (level.getGameTime() % 20 == 9) {
+					SaluteServer.secondo(level);
+				}
+			}
+		});
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+			Soccorsi.clear();
+			SaluteServer.clear();
+			Telefonata.clear();
+		});
+		TrapaniEvents.CITY_ENTERED.register((player, first) -> numero(player));
+		ServerPlayerEvents.JOIN.register(p -> {
+			if (p.level().dimension() == TrapaniWorld.LEVEL) {
+				numero(p);
+			}
+		});
+		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("salute").requires(TrapaniCommands.ADMIN).then(Commands.argument("condizione", StringArgumentType.word()).suggests((c, b) -> {
+			Condizione.tutte().stream().filter(Condizione::tutti).forEach(o -> b.suggest(o.id()));
+			b.suggest("niente");
+			return b.buildFuture();
+		}).executes(c -> {
+			ServerPlayer p = c.getSource().getPlayerOrException();
+			String what = StringArgumentType.getString(c, "condizione");
+			if (what.equals("niente")) {
+				SaluteServer.metti(p, SaluteServer.di(p).guarita());
+				SaluteServer.dici(p);
+			} else {
+				SaluteServer.ammala(p, what);
+			}
+			c.getSource().sendSuccess(() -> Component.translatable("trapani_mafia.sanita.prova", what), false);
+			return 1;
+		}))));
+	}
+
+	private static final it.trapanimafia.core.Oggi VISTO = new it.trapanimafia.core.Oggi("ambulanza_bloccata");
+
+	/** Whoever has not let an ambulance pass is not fined: somebody has seen them, and says so (phase 27 [OS-19]). */
+	private static void ostacola(ServerPlayer p, it.trapanimafia.vehicles.VehicleEntity v) {
+		long day = it.trapanimafia.core.CityCalendar.day(p.level().getServer().overworld().getOverworldClockTime());
+		if (!v.kind().sanitario() || VISTO.getOrDefault(p.getUUID(), Long.MIN_VALUE) == day) {
+			return;
+		}
+		VISTO.put(p.getUUID(), day);
+		it.trapanimafia.factions.FactionsFeature.setProfile(p, it.trapanimafia.factions.FactionsFeature.profile(p).withReputation(it.trapanimafia.factions.Profile.CITY, -1));
+		PhoneService.notify(p, Component.translatable("trapani_mafia.sanita.vicino"), "vicino", Component.translatable("trapani_mafia.sanita.bloccata"));
+	}
+
+	/** The number in the telephone, beside the 112. */
+	private static void numero(ServerPlayer p) {
+		PhoneService.addContact(p, Telefonata.NUMERO, "118 · Emergenza sanitaria", "trapani_mafia.numeri.118");
+	}
+
+	/** How high somebody stands at a door. */
+	static double soglia(int x, int z) {
+		return CityTerrain.standY(x + 0.5, z + 0.5);
+	}
+}

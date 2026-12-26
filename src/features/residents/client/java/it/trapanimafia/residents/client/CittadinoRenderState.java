@@ -26,4 +26,6 @@ public class CittadinoRenderState extends HumanoidRenderState {
 	public boolean libere;
 	/** What the hands are doing. */
 	public final GestiState hands = new GestiState();
+	/** Who lies on something (Giaciglio): how high it is over their feet, how far their heels are from there; null for who does not. */
+	public float[] steso;
 }
