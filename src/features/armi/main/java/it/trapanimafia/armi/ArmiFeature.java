@@ -93,6 +93,9 @@ public final class ArmiFeature implements ModInitializer {
 		Tavola.register();
 		Mattina.register();
 		Squadra.register();
+		Vigilanza.register(); // after the bag: it wants to know how that stands
+		Frodo.register();
+		Indagini.register();
 		Tabelle.register();
 		Custodia.register();
 		Controllo.register();
@@ -123,6 +126,11 @@ public final class ArmiFeature implements ModInitializer {
 			Altri.clear();
 			Mattina.clear();
 			Squadra.clear();
+			Vigilanza.clear();
+			Volontari.clear();
+			Frodo.clear();
+			Perquisizione.clear();
+			Indagini.clear();
 			Piattelli.clear();
 		});
 		comandi();
@@ -149,6 +157,13 @@ public final class ArmiFeature implements ModInitializer {
 			Mattina.gente(city, day, hour);
 		} else if (now % 20 == 16) {
 			Squadra.tick(city, day, hour);
+			Vigilanza.tick(city, day, hour);
+		} else if (now % 20 == 9) {
+			Frodo.tick(city, day, hour);
+			Perquisizione.gente(city);
+			if (now % 100 == 9) {
+				Indagini.tick(city.getServer());
+			}
 		}
 		if (now % 20 == 13) {
 			Sezione.tick(city, day, hour);
@@ -166,6 +181,10 @@ public final class ArmiFeature implements ModInitializer {
 					Prestito.tick(p, day, hour);
 					Mattina.tick(p, day, hour);
 					Squadra.avvisa(p, day, hour);
+					Vigilanza.giro(p, day, hour);
+					Volontari.tick(p, day, hour);
+					Perquisizione.tick(p, day, hour);
+					Revoca.tick(p, day, hour);
 					if (hour >= 8 && hour < 12 && AVVISATI.getOrDefault(p.getUUID(), -1L) != day) {
 						AVVISATI.put(p.getUUID(), day);
 						Armerie.avvisa(p, day);

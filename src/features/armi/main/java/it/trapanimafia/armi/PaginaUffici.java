@@ -129,10 +129,14 @@ final class PaginaUffici {
 		return one.torna() && (how == Vendita.Esito.SI || how == Vendita.Esito.TROPPE);
 	}
 
-	static Pagina licenze(Documenti d, Pratiche q, Fascicolo f, long day) {
+	/** {@code handOver} by which day what one has is to be left here, -1 when nothing is. */
+	static Pagina licenze(Documenti d, Pratiche q, Fascicolo f, long handOver, long day) {
 		Pagina.Penna w = new Pagina.Penna().titolo(t("licenze.titolo")).testo(t("licenze.testo"));
 		if (!d.daDenunciare().isEmpty()) {
 			w.riga().avviso(t("licenze.denuncia")).testo(t(d.inRitardo(day) ? "licenze.denuncia.tardi" : "licenze.denuncia.dice", d.daDenunciare().size())).tasto(t("licenze.denuncia.tasto"), "licenze:denuncia");
+		}
+		if (handOver >= 0 && !d.armi().isEmpty()) {
+			w.riga().male(t("licenze.consegna")).testo(t("licenze.consegna.testo", d.armi().size(), Math.max(0, handOver - day))).tasto(t("licenze.consegna.tasto"), "licenze:consegna");
 		}
 		if (!f.deposito().isEmpty()) {
 			w.riga().avviso(t("licenze.deposito"));

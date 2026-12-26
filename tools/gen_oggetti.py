@@ -1556,6 +1556,19 @@ def fischietto_cane():
     return t
 
 
+@thing("in_braccio")
+def richiamo_vietato():
+    """The box that says what a quail says (phase 29 [AR-29]): a tin throat, a red light, a wire that goes nowhere."""
+    t = Thing("richiamo_vietato", 3710, 64)
+    t.box("scatola", (3.4, 2, 5), (9.2, 5.6, 6), lambda side, i, j, w, h: shade(hexc("#545C42") if (i * 3 + j) % 11 else hexc("#626B4E"), SIDES.get(side, 1.0)))
+    t.box("coperchio", (3.1, 7.6, 4.7), (9.8, 0.8, 6.6), plain("#707A58"))
+    round_(t, "tromba", 6.2, 2.6, 5.2, 1.0, 0.4, plain("#2A2E26"))
+    t.box("bocca", (4.4, 3.2, 4.4), (3.8, 3.4, 0.7), lambda side, i, j, w, h: shade(hexc("#6C7262"), 0.6 if i in (0, w - 1) or j in (0, h - 1) else 1.0))
+    t.box("spia", (9.6, 5.6, 4.7), (1, 1, 0.4), plain("#E24A3A")), t.box("manopola", (9.4, 3.2, 4.5), (1.4, 1.4, 0.6), plain("#B0B6AA"))
+    t.box("filo_a", (12.6, 3, 7.6), (1.8, 0.4, 0.4), plain("#96302A")), t.box("filo_b", (14, 0.8, 7.6), (0.4, 2.4, 0.4), plain("#96302A"))
+    return t
+
+
 if __name__ == "__main__":
     names = sys.argv[1:] or list(MADE)
     mcp = Mcp()

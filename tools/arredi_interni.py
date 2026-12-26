@@ -605,6 +605,8 @@ PIECES = {
     # in the country, and at the town hall of Trapani (phase 29 [AR-22, AR-24])
     "tabella_riserva": dict(names=("Tabella della riserva", "Nature Reserve Board", "Tabbella dâ riserva"), parts=TALL, sound="wood", hard=0.8, soft=True),
     "picchetto_posta": dict(names=("Paletto della posta", "Post Marker Stake", "Palettu di la posta"), sound="wood", hard=0.4, soft=True),
+    "richiamo_elettronico": dict(names=("Richiamo elettronico", "Electronic Bird Call", "Richiamu alittronicu"), sound="metal", hard=0.6, soft=True),
+    "tracce_frodo": dict(names=("Tracce di bracconaggio", "Traces of Poaching", "Tracci di bracconaggiu"), sound="wood", hard=0.2, soft=True),
     "nastro_settore": dict(names=("Nastro del settore di tiro", "Arc Limit Ribbon", "Nastru dû sitturi di tiru"), parts=TALL, sound="wood", hard=0.4, soft=True),
     "tabella_oasi": dict(names=("Tabella dell'oasi", "Wildlife Oasis Board", "Tabbella di l'oasi"), parts=TALL, sound="wood", hard=0.8, soft=True),
     "cartello_comune": dict(names=("Cartello dello sportello del cittadino", "Citizens' Window Sign", "Cartellu dû spurteddu"), parts=LONG, sound="metal", hard=0.8, soft=True),

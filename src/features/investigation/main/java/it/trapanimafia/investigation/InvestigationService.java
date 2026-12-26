@@ -99,7 +99,7 @@ public final class InvestigationService {
 		List<CaseGenerator.Person> people = people(p, census);
 		long day = RoutinePlanner.day(p.level().getOverworldClockTime());
 		long seed = p.getUUID().getMostSignificantBits() ^ census.seed ^ (d.nextId() * 0x9E3779B97F4A7C15L);
-		String[] kinds = journalist(p) ? new String[]{"busta", "truffa", "furto"} : CaseGenerator.KINDS;
+		String[] kinds = journalist(p) ? CaseGenerator.adesso("busta", "truffa", "furto") : CaseGenerator.adesso(CaseGenerator.KINDS);
 		int start = (int) Math.floorMod(seed, (long) kinds.length);
 		InvestigationCase c = null;
 		for (int k = 0; k < kinds.length && c == null; k++) {
@@ -303,7 +303,7 @@ public final class InvestigationService {
 			return describeNetwork(lead);
 		}
 		String v = lead.value();
-		String suffix = "online".equals(kind) ? ".online" : "";
+		String suffix = CaseGenerator.parole(kind);
 		return switch (lead.attribute()) {
 			case Lead.SEX_AGE -> {
 				String[] parts = v.split(":", 2);

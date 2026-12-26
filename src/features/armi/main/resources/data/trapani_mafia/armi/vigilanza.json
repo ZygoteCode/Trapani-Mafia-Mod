@@ -1,0 +1,32 @@
+{
+  "_": "Che cosa succede a chi non sta alle regole (fase 29 [AR-28, AR-29, AR-31, AR-32]): il capo di accusa o, quando manca, un verbale; la multa in centesimi, per quanti giorni di gioco dormono le licenze, se l'attrezzo resta in deposito. La divisione fra reati e verbali segue gli articoli 30, 31 e 32 della legge 157/1992; importi e tempi sono del gioco.",
+  "verificato": false,
+  "fonti": ["Legge 11 febbraio 1992, n. 157, articoli 21, 27, 28, 30, 31, 32"],
+  "violazioni": {
+    "senza_licenza": {"reato": "porto_abusivo", "multa": 80000, "dorme": 28, "sequestro": true},
+    "tutelata": {"reato": "specie_protetta", "multa": 120000, "dorme": 28, "sequestro": true},
+    "riserva": {"reato": "caccia_vietata", "multa": 90000, "dorme": 28, "sequestro": true},
+    "stagione": {"reato": "caccia_chiusa", "multa": 80000, "dorme": 28, "sequestro": true},
+    "abitato": {"reato": "sparo_vietato", "multa": 70000, "dorme": 28, "sequestro": true},
+    "sospesa": {"reato": "caccia_chiusa", "multa": 60000, "dorme": 14, "sequestro": true},
+    "case": {"reato": "sparo_vietato", "multa": 60000, "dorme": 14},
+    "verso_case": {"reato": "sparo_vietato", "multa": 60000, "dorme": 14},
+    "veicolo": {"reato": "caccia_vietata", "multa": 60000, "dorme": 14},
+    "squadra": {"reato": "caccia_vietata", "multa": 60000, "dorme": 14},
+    "specie": {"reato": "caccia_chiusa", "multa": 60000, "dorme": 14},
+    "giorno": {"reato": "caccia_chiusa", "multa": 50000, "dorme": 14},
+    "ambito": {"reato": "caccia_vietata", "multa": 50000, "dorme": 7},
+    "strade": {"reato": "sparo_vietato", "multa": 40000, "dorme": 7},
+    "richiamo": {"reato": "richiamo_vietato", "multa": 50000, "dorme": 14},
+    "fagotto": {"multa": 30000, "dorme": 7},
+    "carniere": {"multa": 25000},
+    "orario": {"multa": 20000},
+    "senza_tesserino": {"multa": 20000},
+    "senza_assicurazione": {"multa": 20000},
+    "segno": {"multa": 15000},
+    "alt": {"multa": 10000}
+  },
+  "revoca": {"condanne": 2, "cicli": 3, "consegna": 3},
+  "perquisizione": {"elementi": 3, "durano": 28, "dopo": 2, "dalle": 8.0, "alle": 11.5},
+  "volontari": {"attesa": 3, "controlli": 3, "rimborso": 1500, "dalle": 5.5, "alle": 11.0}
+}

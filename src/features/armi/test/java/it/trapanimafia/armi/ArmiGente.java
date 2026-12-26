@@ -51,6 +51,13 @@ public final class ArmiGente {
 			int x = Integer.parseInt(w[1]), z = Integer.parseInt(w[2]);
 			out.add(new Uno(x + 0.5, it.trapanimafia.world.CityTerrain.standY(x, z), z + 0.5, Integer.parseInt(w[3]) * 90f - 180f, Abito.CACCIATORE, Accessorio.COPPOLA, Accessorio.DOPPIETTA_APERTA, null, null, 50, 66, false));
 		}
+		if (what.startsWith("guardie/")) { // two wardens, "guardie/x/z/way"
+			String[] w = what.split("/");
+			for (int k = 0; k < 2; k++) {
+				int x = Integer.parseInt(w[1]) + k, z = Integer.parseInt(w[2]) + k;
+				out.add(new Uno(x + 0.5, it.trapanimafia.world.CityTerrain.standY(x, z), z + 0.5, Integer.parseInt(w[3]) * 90f - 180f, Abito.FORESTALE, null, k == 0 ? null : Accessorio.TACCUINO, null, k == 0 ? null : Gesto.SCRIVE, 30, 50, false));
+			}
+		}
 		if (what.startsWith("battuta/")) { // "battuta/salemi"
 			Uscite.Terreno t = Uscite.terreni().stream().filter(x -> x.id().equals(what.substring(8))).findFirst().orElseThrow();
 			for (Squadra.Posto p : Squadra.schiera(t, Battuta.fase(hour), hour)) {

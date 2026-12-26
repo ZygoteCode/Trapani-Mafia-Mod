@@ -69,7 +69,7 @@ final class Licenze {
 		Pagine.register(LIBRO, new Pagine.Libro() {
 			@Override
 			public Pagina pagina(ServerPlayer p, String about) {
-				return PaginaUffici.licenze(Carte.di(p), Carte.pratiche(p), Carte.fascicolo(p), Carte.giorno(p));
+				return PaginaUffici.licenze(Carte.di(p), Carte.pratiche(p), Carte.fascicolo(p), Carte.vigilato(p).consegna(), Carte.giorno(p));
 			}
 
 			@Override
@@ -87,6 +87,9 @@ final class Licenze {
 		boolean done = false;
 		if (w[0].equals("denuncia") && !d.daDenunciare().isEmpty()) {
 			denuncia(p, day);
+			done = true;
+		} else if (w[0].equals("consegna") && !d.armi().isEmpty()) {
+			Revoca.consegna(p);
 			done = true;
 		} else if (w[0].equals("deposito") && w.length == 2) {
 			done = ritira(p, Integer.parseInt(w[1]), day);

@@ -67,6 +67,31 @@ class CaseGeneratorTest {
 		}
 	}
 
+	/** A kind that another part of the game brings has a place of its own, and one culprit only like all the others (phase 29 [AR-30]). */
+	@Test
+	void aCaseBroughtByAnotherPart() {
+		boolean[] on = {true};
+		CaseGenerator.aggiungi(new CaseGenerator.Altro("prova", () -> on[0], seed -> new CaseGenerator.Scena("Campagna", 2400, -300)));
+		assertEquals(CaseGenerator.KINDS.length + 1, CaseGenerator.adesso(CaseGenerator.KINDS).length);
+		assertEquals(".prova", CaseGenerator.parole("prova"));
+		assertEquals("", CaseGenerator.parole("furto"));
+		List<Person> people = population(5, 600);
+		for (long seed = 0; seed < 60; seed++) {
+			InvestigationCase c = CaseGenerator.generate("x" + seed, "prova", people, seed, 3);
+			assertNotNull(c, "seed " + seed);
+			assertEquals("Campagna", c.place());
+			assertEquals(2400, c.sceneX());
+			InvestigationCase all = c;
+			for (Lead l : c.leads()) {
+				all = all.withLead(l.discovered());
+			}
+			assertEquals(1, all.compatible().size(), "seed " + seed);
+			assertEquals(c.culprit(), all.compatible().getFirst().id());
+		}
+		on[0] = false;
+		assertEquals(CaseGenerator.KINDS.length, CaseGenerator.adesso(CaseGenerator.KINDS).length, "with that part off nobody has heard of it");
+	}
+
 	@Test
 	void witnessesAreNeitherSuspectsNorExcludedAndLiveNearTheScene() {
 		List<Person> people = population(11, 500);

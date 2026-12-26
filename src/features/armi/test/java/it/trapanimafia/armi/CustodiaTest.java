@@ -206,7 +206,7 @@ class CustodiaTest {
 		shown.put("nonno", PaginaCustodia.nonno(l, false));
 		shown.put("nonno_scelta", PaginaCustodia.nonno(l.in(Stato.DENUNCIATO, true, DAY), true));
 		shown.put("nonno_fine", PaginaCustodia.nonno(l.in(Stato.ARMERIA, true, DAY), true));
-		shown.put("deposito", PaginaUffici.licenze(d, Pratiche.NIENTE, f, DAY));
+		shown.put("deposito", PaginaUffici.licenze(d, Pratiche.NIENTE, f, -1, DAY));
 		for (Stato s : Stato.values()) {
 			shown.put("nonno_" + s, PaginaCustodia.nonno(l.in(s, true, DAY), false));
 		}

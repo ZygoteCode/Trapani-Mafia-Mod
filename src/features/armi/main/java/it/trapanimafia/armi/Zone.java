@@ -127,6 +127,21 @@ final class Zone {
 		return l == null ? Double.MAX_VALUE : casa(l, (int) Math.floor(x), (int) Math.floor(z), reach);
 	}
 
+	/** Whether there is a house in the way one looks, nearer than the law wants: nobody lets go towards it. */
+	static boolean versoCase(double x, double z, double dx, double dz) {
+		double n = Math.hypot(dx, dz);
+		if (n < 0.05) {
+			return false;
+		}
+		CityRepository.Loaded l = CityRepository.at((int) Math.floor(x), (int) Math.floor(z));
+		for (int r = 14; l != null && r <= Calendario.VERSO_CASE; r += 14) {
+			if (casa(l, (int) Math.floor(x + dx / n * r), (int) Math.floor(z + dz / n * r), 12) < 3 + r * 0.05) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	/** What a point of the country is. */
 	static Dove di(double px, double pz) {
 		int x = (int) Math.floor(px), z = (int) Math.floor(pz);

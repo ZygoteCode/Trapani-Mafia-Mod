@@ -6,6 +6,7 @@ import it.trapanimafia.personaggi.Accessorio;
 import it.trapanimafia.residents.model.Abito;
 import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.sanita.Custodi;
+import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.gen.CityHash;
 import net.minecraft.server.level.ServerLevel;
@@ -80,6 +81,21 @@ final class Altri {
 		return r -> Custodi.ADULTI.test(r) && !r.identity().female() && r.identity().age() >= from && r.identity().age() <= to;
 	}
 
+	/** Whether the map of a whole square is in memory. */
+	static boolean letta(int x, int z, int side) {
+		return CityRepository.ready(x, z) != null && CityRepository.ready(x + side, z) != null && CityRepository.ready(x, z + side) != null && CityRepository.ready(x + side, z + side) != null;
+	}
+
+	/** How many of them wait within so many blocks of a point. */
+	static int vicini(double x, double z, double reach) {
+		return TROVATE.values().stream().filter(o -> o.quanti > 0 && Math.hypot(o.x - x, o.z - z) < reach).mapToInt(Posta::quanti).sum();
+	}
+
+	/** The nearest of those one knows of, no nearer than so much; null when there is none. */
+	static int[] vicino(double x, double z, double least) {
+		return TROVATE.values().stream().filter(o -> o.quanti > 0 && Math.hypot(o.x - x, o.z - z) > least).min(java.util.Comparator.comparingDouble(o -> Math.hypot(o.x - x, o.z - z))).map(o -> new int[] {o.x, o.z}).orElse(null);
+	}
+
 	/** Every second. */
 	static void tick(ServerLevel city, long day, double hour) {
 		if (!Parte.CACCIA.acceso() || Calendario.giornata(day, Caccia.sospesa.test(day)) != Calendario.Perche.SI || hour < Calendario.alba(day) - 1 || hour > Calendario.tramonto(day)) {
@@ -102,6 +118,9 @@ final class Altri {
 						continue;
 					}
 					Posta o = TROVATE.get(key);
+					if (o == null && !letta(cx * CELLA, cz * CELLA, CELLA)) {
+						continue; // the map of that square is not in memory: nobody waits for it
+					}
 					if (o == null) {
 						if (asked++ > 0) {
 							continue; // one a second: the map is slow to say

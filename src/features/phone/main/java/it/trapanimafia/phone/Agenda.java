@@ -166,6 +166,12 @@ public final class Agenda {
 				Component.translatable("trapani_mafia.mese." + date.getMonthValue()));
 	}
 
+	/** The day and the month as one writes them on a card: 7/4. */
+	public static String breve(long day) {
+		java.time.LocalDate date = java.time.LocalDate.ofYearDay(2025, Math.clamp(NameDays.dayOfYear((int) Math.floorMod(day, (long) CityCalendar.CYCLE)) + 1, 1, 365));
+		return date.getDayOfMonth() + "/" + date.getMonthValue();
+	}
+
 	/** An hour as the clock has it. */
 	public static String ora(double hour) {
 		return String.format(java.util.Locale.ROOT, "%d:%02d", (int) hour, (int) Math.round((hour - Math.floor(hour)) * 60) % 60);

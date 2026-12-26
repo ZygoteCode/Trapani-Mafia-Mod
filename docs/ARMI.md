@@ -179,3 +179,24 @@ I reati arrivano **a piede libero** (`JusticeService.denuncia`): nessuno insegue
 Sparare fuori dal corno, fuori dai nastri o lontano dalla posta, lasciare la posta per più di dieci secondi dopo il richiamo, girare con il fucile carico: si va alla macchina, e niente battute fino alla stagione dopo. Volpi e cinghiali fuori da una squadra sono bracconaggio.
 
 **La sospensione** (`Sospensione`): due anni su cinque, dopo l'apertura, un tribunale ferma il calendario per due o tre giorni di gioco. La Gazzetta lo scrive, il telefono avvisa, il tesserino non vale, uscite e battute saltano; poi un nuovo decreto riapre. È quello che in Sicilia è successo davvero più di una volta.
+
+## Vigilanza e giustizia [AR-28, AR-29, AR-30, AR-31, AR-32]
+
+**Che cosa è reato e che cosa è un verbale** (`Reati`, `armi/vigilanza.json`): la divisione è quella degli articoli 30 e 31 della legge 157/1992. Stagione o giorno chiuso, specie protetta, riserva, veicolo, richiamo, licenza che manca: denuncia, licenze ferme da una a quattro settimane, a volte l'attrezzo in deposito. Fuori orario, giornata non segnata, polizza o tesserino che mancano, un fagotto senza cartellino: verbale alla posta. Per un fatto solo si scrivono al massimo due denunce e un verbale. Nessuno viene inseguito: dopo cinque giorni decide un giudice sulle carte. In paese no: lì vengono le pattuglie, come per ogni altro reato.
+
+**Le guardie** (`Vigilanza`): due divise del Corpo forestale e il loro fuoristrada verde. Vengono in due casi.
+
+- **Qualcuno ha chiamato.** Dopo un colpo che non era in regola conta chi c'è: le case entro 170 blocchi, chi caccia lì attorno, chi passa. Con qualcuno arrivano dopo un minuto; senza nessuno, no, ma i bossoli restano e valgono come **elemento** per quattro settimane.
+- **È il loro giro.** Al massimo una volta al giorno, di più nell'ultima settimana di stagione e di notte. Con il fucile in custodia non si fermano nemmeno.
+
+Leggono una riga per ogni cosa: licenza, tesserino, polizza, giorno e ora, crocetta, posto, carniere. Chi se ne va prima riceve tutto per posta, più dieci minuti di vergogna e un verbale per non essersi fermato. Ogni tre controlli andati bene la città lo sa.
+
+**Le guardie volontarie** (`Volontari`, `Verifica`): si chiedono nell'app Caccia, con la fedina pulita e l'esame passato; il Prefetto firma dopo tre giorni. Nei giorni aperti, tra le 5:30 e le 11, si prende servizio: tre persone da raggiungere (il navigatore porta da chi aspetta nella campagna), i documenti in mano, otto risposte possibili. Quattro volte su dieci è tutto in regola. Rimborso della benzina, niente paga; una condanna toglie il decreto.
+
+**Il richiamo** (`Frodo`): da agosto, in qualche notte, una scatola nella stoppia fa il verso della quaglia, sempre uguale. Vicino c'è qualcuno con un debole per le scorciatoie. A chi si avvicina scappa; chi resta lontano e chiama il **1515** (in rubrica) lo fa trovare. La scatola si può spegnere, o portar via: in tasca è un reato.
+
+**La perquisizione** (`Perquisizione`): con almeno tre elementi un magistrato firma, e due mattine dopo due carabinieri suonano a casa tra le 8 e le 11:30. Guardano quello che è stato dichiarato e dov'è. Quello che è al suo posto resta; il resto va in deposito e nel verbale. Si può restare, leggere, chiamare un avvocato (la multa scende di un quinto). Se in casa non c'è nessuno si fa davanti a due testimoni. Fuori, due vicini guardano.
+
+**La revoca** (`Revoca`): la prima condanna in questa materia sospende per un ciclo, la seconda revoca; una violenza revoca subito. Tre giorni per lasciare tutto all'ufficio licenze, dove resta in deposito; poi vengono a prenderlo loro. Dopo tre cicli si può rifare domanda, dall'esame.
+
+**Le indagini** (`Indagini`, `CaseGenerator.aggiungi`): due tipi di caso in più per chi indaga, con le loro parole per ogni testimone. «Colpi fuori stagione nella campagna di…», con le tracce nell'erba finché il caso è aperto; e il tentato furto in un'armeria, dove gli armadi blindati hanno tenuto e mancano due giubbini arancioni.

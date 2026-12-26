@@ -15,6 +15,8 @@ public final class ArmiSuoni {
 	static SoundEvent FRULLO, FRUSCIO;
 	/** The dog, its whistle, the flask; the horn of a drive: it begins, it is over, everybody still. */
 	static SoundEvent ANNUSA, ANSIMA, FISCHIO, VERSA, CORNO_INIZIO, CORNO_FINE, CORNO_FERMA;
+	/** A box in the stubble that says what a quail says. */
+	static SoundEvent RICHIAMO;
 	static final java.util.Map<String, SoundEvent> VERSI = new java.util.HashMap<>();
 	static SoundEvent SICURA, VUOTO, APRE, CHIUDE, INFILA, VIA, DENTRO, BOSSOLO, SCATTI;
 
@@ -48,6 +50,7 @@ public final class ArmiSuoni {
 		CORNO_INIZIO = TrapaniSounds.register("corno_inizio");
 		CORNO_FINE = TrapaniSounds.register("corno_fine");
 		CORNO_FERMA = TrapaniSounds.register("corno_ferma");
+		RICHIAMO = TrapaniSounds.register("richiamo_elettronico");
 		for (Fauna.Specie s : Fauna.tutte()) {
 			if (!s.verso().isEmpty()) {
 				VERSI.put(s.id(), TrapaniSounds.register("verso_" + s.verso()));

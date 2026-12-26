@@ -33,6 +33,13 @@
 - **La battuta in squadra**: registro, cinque regole lette ad alta voce, nove poste, due nastri arancioni che dicono fin dove. Il corno apre e il corno chiude. Chi sbaglia va alla macchina, e ci si rivede la prossima stagione.
 - **Il tribunale ferma tutto**: certi anni, per qualche giorno, il tesserino non vale niente. Lo scrive la Gazzetta. I conigli prendono tempo.
 - **A casa la pasta è all'una**: se torni in tempo. «Prima ti lavi le mani.»
+- **«Buongiorno, Corpo forestale»**: un fuoristrada verde in fondo al campo, due divise, una carta alla volta. Se è tutto a posto, dura mezzo minuto. A fine stagione passano più spesso, e anche di notte.
+- **Qualcuno chiama**: un colpo vicino alle case, in una riserva, a stagione chiusa. Se c'è gente, arrivano. Se non c'è nessuno, restano i bossoli.
+- **Tre elementi e un decreto**: una mattina suonano due carabinieri con un foglio del magistrato. Guardano, scrivono, non rompono niente. Puoi restare, leggere e chiamare l'avvocato. La vicina di sopra lascia la porta accostata.
+- **Di notte una quaglia che si ripete**: non è una quaglia. Stai lontano e chiama il 1515, che adesso è in rubrica.
+- **Guardia volontaria**: domanda al Prefetto, tre giorni, e la domenica tocca a te chiedere i documenti. Tre controlli a mattina: licenza, polizza, crocetta, carniere, distanze. Di solito è tutto in regola. Quando non lo è, trova che cosa.
+- **Licenze che si perdono**: la prima condanna le addormenta, la seconda le revoca. Tre giorni per consegnare quello che hai, tre cicli per poter ricominciare.
+- **Due casi nuovi per chi indaga**: «Colpi fuori stagione nella campagna di…», con piume e bossoli nell'erba, e una serranda d'armeria forzata per due giubbini arancioni.
 - **Lo sportello del cittadino a Palazzo D'Alì**: numero, panca, due impiegati. Il tesserino si ritira lì, e negli altri comuni.
 - **Sotto chiave**: un armadietto verde con la chiave, o una cassaforte dietro al quadro delle saline. Quello che lasci in giro la notte, qualcuno in casa lo nota. La terza volta può non esserci più.
 - **Il baule**: la custodia ci sta, e al posto di blocco la guardano. «Tutto in ordine.» Quasi con dispiacere.

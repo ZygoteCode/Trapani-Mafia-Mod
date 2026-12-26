@@ -154,7 +154,18 @@ final class Mattina {
 				return InteractionResult.SUCCESS_SERVER;
 			}
 			if (key.startsWith("campagna/")) {
+				if (Volontari.ferma(p, c)) {
+					return InteractionResult.SUCCESS_SERVER;
+				}
 				dice(p, c, "campagna." + Math.floorMod(c.resident().id().hashCode() + Carte.giorno(p), 6));
+				return InteractionResult.SUCCESS_SERVER;
+			}
+			if (key.startsWith("guardia/")) {
+				Vigilanza.parla(p, c);
+				return InteractionResult.SUCCESS_SERVER;
+			}
+			if (key.startsWith("perquisizione/") && c.resident().profession().lawEnforcement()) {
+				Perquisizione.parla(p);
 				return InteractionResult.SUCCESS_SERVER;
 			}
 			if (key.startsWith("battuta/")) {

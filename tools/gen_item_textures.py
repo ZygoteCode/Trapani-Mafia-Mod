@@ -593,6 +593,17 @@ def termos():
     return s
 
 
+def richiamo_vietato():
+    """The box that says what a quail says: a loudspeaker, a red light, a wire."""
+    s = Sprite(2965)
+    s.rect(2, 5, 12, 13, (84, 92, 66)); s.rect(2, 5, 12, 6, (112, 122, 88)); s.rect(2, 12, 12, 13, (60, 66, 48))
+    s.ellipse(6, 9.4, 2.9, 2.9, (40, 44, 36)); s.ellipse(6, 9.4, 1.7, 1.7, (108, 114, 98)); s.px(6, 9, (30, 32, 28))
+    s.px(10, 8, (226, 74, 58)); s.px(11, 8, (226, 74, 58)); s.px(10, 11, (176, 182, 170)); s.px(11, 11, (176, 182, 170))
+    s.px(13, 10, (150, 44, 36)); s.px(14, 9, (150, 44, 36)); s.px(14, 8, (150, 44, 36)); s.px(13, 7, (150, 44, 36))
+    s.outline((34, 36, 28))
+    return s
+
+
 def busiate_secche():
     """Dry busiate, a handful of twisted pasta."""
     s = Sprite(62)
@@ -1818,7 +1829,7 @@ ITEMS = {
     "events": {"cartolina_liberty": cartolina_liberty, "pacco_consegna": pacco_consegna},
     "forze": {"cartolina_repubblica": cartolina_repubblica, "cartolina_giuramento": cartolina_giuramento, "aeroplanino_carta": aeroplanino_carta, "nastro_zefira": nastro_zefira, "fucile_addestramento": fucile_addestramento, "brevetto_volo": lambda: attestato(2819, (232, 116, 40)), "brevetto_mare": lambda: attestato(2820, (34, 58, 92)), "tessera_operatore": tessera_operatore, "attestato_servizio_civile": lambda: attestato(2814, (47, 111, 168)),
               "attestato_protezione_civile": lambda: attestato(2815, (224, 123, 44))},
-    "armi": {"fucile_caccia": fucile_caccia, "fucile_nonno": lambda: fucile_caccia(True), "carabina_tiro": carabina_tiro, "pistola_tiro": pistola_tiro, "custodia_lunga_icona": lambda: custodia(True), "custodia_corta_icona": lambda: custodia(False), "caricatore_tiro": caricatore_tiro, "bossolo": bossolo, "kit_pulizia": kit_pulizia, "coccarda_gara": coccarda_gara, "coniglio_incartato": lambda: incartato("coniglio", 2952), "penna_incartata": lambda: incartato("penna", 2953), "cinghiale_incartato": lambda: incartato("cinghiale", 2954), "fagotto_senza_nome": lambda: incartato("", 2955, True), "coniglio_agrodolce": coniglio_agrodolce, "tordi_umido": tordi_umido, "busiate_cinghiale": busiate_cinghiale, "fischietto_cane": fischietto_corno, "termos_caffe": termos,
+    "armi": {"fucile_caccia": fucile_caccia, "fucile_nonno": lambda: fucile_caccia(True), "carabina_tiro": carabina_tiro, "pistola_tiro": pistola_tiro, "custodia_lunga_icona": lambda: custodia(True), "custodia_corta_icona": lambda: custodia(False), "caricatore_tiro": caricatore_tiro, "bossolo": bossolo, "kit_pulizia": kit_pulizia, "coccarda_gara": coccarda_gara, "coniglio_incartato": lambda: incartato("coniglio", 2952), "penna_incartata": lambda: incartato("penna", 2953), "cinghiale_incartato": lambda: incartato("cinghiale", 2954), "fagotto_senza_nome": lambda: incartato("", 2955, True), "coniglio_agrodolce": coniglio_agrodolce, "tordi_umido": tordi_umido, "busiate_cinghiale": busiate_cinghiale, "fischietto_cane": fischietto_corno, "termos_caffe": termos, "richiamo_vietato": richiamo_vietato,
              "scatola_tiro": lambda: scatola_colpi(2907, (217, 205, 176), (62, 108, 148), False), "scatola_caccia": lambda: scatola_colpi(2908, (201, 168, 118), (78, 122, 62), True),
              "carta_porto_caccia": lambda: libretto(2910, (64, 104, 62)), "carta_porto_sportivo": lambda: libretto(2911, (52, 78, 122)), "carta_abilitazione": lambda: attestato(2912, (78, 122, 62)), "carta_maneggio": lambda: attestato(2913, (62, 108, 148)),
              "carta_certificato_medico": lambda: foglio_timbrato(2914, (62, 120, 170)), "carta_nulla_osta": lambda: foglio_timbrato(2917, (176, 52, 44), (52, 78, 122)), "carta_trasporto": lambda: foglio_timbrato(2918, (176, 52, 44), (226, 150, 170)),

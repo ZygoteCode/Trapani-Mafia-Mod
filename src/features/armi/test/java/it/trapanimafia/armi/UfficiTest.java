@@ -281,7 +281,7 @@ class UfficiTest {
 		shown.put("bocciato", PaginaUffici.esito(12, 20, 16, Map.of(Materia.NORME, 4, Materia.SICUREZZA, 1, Materia.FAUNA, 3)));
 		shown.put("manuale", PaginaUffici.manuale(""));
 		shown.put("animale", PaginaUffici.manuale("animale/coturnice"));
-		shown.put("licenze", PaginaUffici.licenze(d, q, Fascicolo.VUOTO, DAY));
+		shown.put("licenze", PaginaUffici.licenze(d, q, Fascicolo.VUOTO, -1, DAY));
 		shown.put("telefono", PaginaDocumenti.prima(d, q.prenota(DAY + 1), DAY, List.of(), true));
 		shown.put("segreteria", PaginaUffici.segreteria(Documenti.NIENTE, DAY, true));
 		shown.put("lezione", PaginaUffici.lezione(1, 5, -1));

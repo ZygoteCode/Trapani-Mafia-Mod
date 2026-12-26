@@ -467,6 +467,23 @@ def country():
     p.box("coda_a", (6.7, 7.6, 6.9), (7.1, 11.6, 7.1), AT["ORANGE"], ALL), p.box("coda_b", (6.1, 8.4, 6.95), (6.5, 11.8, 7.1), AT["ORANGE"], ALL)
     slab(p, "tacca", (7.3, 14.2, 7.3), (8.7, 14.8, 8.7), AT["DARK"], SIDES)
     p.write()
+    # poaching, seen from outside [AR-29, AR-30]: a box that says what a quail says, half under a cloth; what is left in the grass afterwards
+    p = Piece("richiamo_elettronico", M, W4, ao=False)
+    slab(p, "scatola", (4.4, 0, 5.4), (11.6, 4.8, 10.6), AT["OLIVE_D"], ALL), slab(p, "coperchio", (4.2, 4.8, 5.2), (11.8, 5.4, 10.8), AT["OLIVE"], ALL)
+    slab(p, "tromba", (5.4, 1.2, 4.4), (8.6, 4.0, 5.4), AT["DARK"], ALL), p.box("bocca", (5.8, 1.6, 4.2), (8.2, 3.6, 4.4), AT["GREY"], ALL)
+    p.box("spia", (9.6, 3.2, 5.2), (10.2, 3.8, 5.4), AT["RED"], ALL), p.box("manopola", (9.4, 1.4, 5.1), (10.4, 2.4, 5.4), AT["ALU"], ALL)
+    slab(p, "batteria", (12.0, 0, 6.6), (14.2, 2.8, 9.8), AT["DARK"], ALL), p.box("filo", (11.6, 0.6, 7.8), (12.0, 1.0, 8.2), AT["RED"], ALL)
+    slab(p, "telo", (3.6, 5.4, 7.6), (12.4, 5.7, 12.6), AT["OLIVE_D"], ALL), p.box("telo_giu", (3.6, 1.0, 12.4), (12.4, 5.5, 12.7), AT["OLIVE_D"], ALL)
+    p.write()
+    p = Piece("tracce_frodo", M, W4, ao=False)
+    for k, (x, z, w, d) in enumerate(((2.0, 2.4, 1.6, 3.4), (4.6, 6.0, 1.6, 3.4), (2.6, 9.8, 1.6, 3.4))):  # boots in the mud
+        p.box("orma_%d" % k, (x, 0, z), (x + w, 0.12, z + d), AT["BROWN"], ALL), p.box("tacco_%d" % k, (x, 0, z + d + 0.4), (x + w, 0.12, z + d + 1.6), AT["BROWN"], ALL)
+    for k, (x, z) in enumerate(((8.6, 3.2), (10.4, 5.4), (12.2, 2.8), (9.4, 8.4))):  # shells nobody has picked up
+        p.box("bossolo_%d" % k, (x, 0, z), (x + 2.2, 0.9, z + 0.9), AT["RED"], ALL), p.box("fondello_%d" % k, (x + 2.2, 0.05, z + 0.05), (x + 2.7, 0.85, z + 0.85), AT["YELLOW"], ALL)
+    for k, (x, z) in enumerate(((7.0, 11.6), (10.6, 11.0), (12.4, 8.6), (6.4, 13.6))):  # feathers
+        p.box("piuma_%d" % k, (x, 0, z), (x + 1.8, 0.1, z + 0.6), AT["PAPER"] if k % 2 else AT["GREY"], ALL)
+    p.box("scontrino", (11.4, 0, 13.0), (14.0, 0.1, 14.6), AT["WHITE"], ALL)
+    p.write()
     p = Piece("nastro_settore", M, W4, ao=False)
     slab(p, "canna", (7.6, 0, 7.6), (8.4, 30, 8.4), AT["WOOD"], ALL), slab(p, "cima", (7.4, 28, 7.4), (8.6, 30.6, 8.6), AT["ORANGE"], ALL)
     for k, (y, long_) in enumerate(((24.8, 6.4), (21.6, 4.8))):

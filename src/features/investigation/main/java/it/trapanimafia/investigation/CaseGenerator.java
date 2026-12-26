@@ -19,6 +19,36 @@ public final class CaseGenerator {
 	/** Theft at a shop, phone scam on an elderly person at home, pressure on shopkeepers, online fraud (Polizia Postale). */
 	public static final String[] KINDS = {"furto", "truffa", "busta", "online"};
 
+	/** Where something has happened: what one calls the place, and its column. */
+	public record Scena(String luogo, int x, int z) {
+	}
+
+	/** A kind of case that another part of the game brings (phase 29 [AR-30]): when it may come up, and where, by the seed; it has words of its own for every lead. */
+	public record Altro(String kind, java.util.function.BooleanSupplier quando, java.util.function.LongFunction<Scena> dove) {
+	}
+
+	private static final List<Altro> ALTRI = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+	public static void aggiungi(Altro one) {
+		ALTRI.add(one);
+	}
+
+	/** The kinds that may come up now: those of always, and those of the parts that are on. */
+	static String[] adesso(String... always) {
+		List<String> out = new ArrayList<>(List.of(always));
+		ALTRI.stream().filter(a -> a.quando.getAsBoolean()).forEach(a -> out.add(a.kind));
+		return out.toArray(String[]::new);
+	}
+
+	private static Altro altro(String kind) {
+		return ALTRI.stream().filter(a -> a.kind.equals(kind)).findFirst().orElse(null);
+	}
+
+	/** What comes at the end of the keys of its leads: nothing for those of always. */
+	static String parole(String kind) {
+		return "online".equals(kind) || altro(kind) != null ? "." + kind : "";
+	}
+
 	private CaseGenerator() {
 	}
 
@@ -49,9 +79,19 @@ public final class CaseGenerator {
 
 	/** @return the case, or null when the population cannot provide one of this kind */
 	public static InvestigationCase generate(String id, String kind, List<Person> people, long seed, long day) {
+		Altro other = altro(kind);
+		if (other != null) {
+			Scena at = other.dove.apply(seed);
+			return at == null ? null : generate(id, kind, people, seed, day, at);
+		}
+		return generate(id, kind, people, seed, day, null);
+	}
+
+	/** The same where one knows where it has happened: whoever has called lives or works nearest to it. */
+	public static InvestigationCase generate(String id, String kind, List<Person> people, long seed, long day, Scena at) {
 		SplittableRandom rng = new SplittableRandom(seed);
 		boolean atHome = kind.equals("truffa") || kind.equals("online");
-		List<Person> victims = people.stream().filter(p -> !p.excluded() && switch (kind) {
+		List<Person> victims = at != null ? people.stream().filter(p -> !p.excluded() && p.age() >= 24).sorted(Comparator.comparingDouble(p -> p.distanceTo(at.x, at.z))).limit(6).toList() : people.stream().filter(p -> !p.excluded() && switch (kind) {
 			case "truffa" -> p.pensioner() && p.age() >= 70;
 			case "online" -> p.age() >= 25 && !p.homeStreet().isEmpty();
 			default -> p.shopkeeper() && p.hasWork() && !p.workPlace().isEmpty();
@@ -60,9 +100,9 @@ public final class CaseGenerator {
 			return null;
 		}
 		Person victim = victims.get(rng.nextInt(victims.size()));
-		int sceneX = atHome ? victim.homeX() : victim.workX();
-		int sceneZ = atHome ? victim.homeZ() : victim.workZ();
-		String place = atHome ? victim.homeStreet() : victim.workPlace();
+		int sceneX = at != null ? at.x : atHome ? victim.homeX() : victim.workX();
+		int sceneZ = at != null ? at.z : atHome ? victim.homeZ() : victim.workZ();
+		String place = at != null ? at.luogo : atHome ? victim.homeStreet() : victim.workPlace();
 
 		List<Person> candidates = people.stream().filter(p -> !p.excluded() && p != victim && p.age() >= 20 && p.age() <= 70
 				&& !p.homeStreet().isEmpty() && !p.barStreet().isEmpty()).toList();

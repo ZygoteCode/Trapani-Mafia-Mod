@@ -128,6 +128,8 @@ final class Caccia {
 			case "rilascio" -> PaginaCaccia.rilascio(d, day);
 			case "mattina" -> PaginaUscite.mattina(Carte.uscita(p), Uscite.mattina(day), Uscite.mattina(day + 1), Mattina.manca(p, day + 1), card, day, hour);
 			case "caffe" -> Uscite.mattina(day) == null || Carte.uscita(p).fase() != Uscita.Fase.BAR ? null : PaginaUscite.caffe(Uscite.mattina(day), Mattina.giroOfferto(p, day), Carte.uscita(p).cane());
+			case "vigilanza" -> PaginaGuardia.vigilanza(Carte.vigile(p), Carte.vigilato(p), Volontari.manca(p), Volontari.apre(day, hour), day);
+			case "verifica" -> Volontari.davanti(p) == null ? null : PaginaGuardia.verifica(Volontari.davanti(p), day);
 			case "pranzo" -> PaginaUscite.pranzo(Mattina.aTavola(p), card.di(day) == null ? 0 : card.di(day).tutti());
 			case "regole" -> PaginaUscite.regole(Battuta.posta(p.getUUID(), day), Vestiti.visibile(p));
 			case "battuta" -> {
@@ -177,6 +179,8 @@ final class Caccia {
 			Mattina.tasto(p, action.substring(5));
 		} else if (action.startsWith("squadra/")) {
 			Squadra.tasto(p, action.substring(8));
+		} else if (action.startsWith("vigila/")) {
+			Volontari.tasto(p, action.substring(7));
 		} else if (action.equals("manuale")) {
 			Pagine.mostra(p, "documenti:manuale");
 		} else if (action.equals("segna")) {
