@@ -28,7 +28,9 @@ final class Quesiti {
 		/** Before one takes a place at the range: what the board on the wall says ({@link Tiro}). */
 		REGOLE(3),
 		/** What one finds going round the fields ({@link QuesitiCampi}). */
-		DANNI(4);
+		DANNI(4),
+		/** Of the two courses, for the sky and for the sea ({@link QuesitiCorso}). */
+		CIELO(4), STRUMENTI(4), VENTI(4), NODI(3), CARTA(3), GUARDIA(3);
 
 		final int quante;
 
@@ -104,6 +106,7 @@ final class Quesiti {
 				yield scritta("regole", q, una(REGOLE[q] - 1));
 			}
 			case DANNI -> QuesitiCampi.di(seed, n);
+			case CIELO, STRUMENTI, VENTI, NODI, CARTA, GUARDIA -> QuesitiCorso.di(s, seed, n, rng);
 			case ACCOGLIENZA -> arrivo(rng);
 			case MANUTENZIONE -> controllo(n, rng);
 			case MAGAZZINO -> conta(rng);

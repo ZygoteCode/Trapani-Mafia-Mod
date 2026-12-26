@@ -54,6 +54,9 @@ public final class CerimoniaGente {
 			if (what.equals("poligono")) {
 				out.addAll(LineaDiTiro.cose(java.util.Set.of("1/1", "0/0")));
 			}
+			if (what.equals("corso")) {
+				out.add(Corsi.simulatore());
+			}
 			if (what.startsWith("ventomuto")) {
 				out.addAll(Esercitazione.cose(day));
 			}
@@ -423,6 +426,10 @@ public final class CerimoniaGente {
 		}
 		if (what.startsWith("ventomuto")) {
 			return ventomuto(day, hour);
+		}
+		if (what.equals("corso")) { // who teaches to fly by the simulator, the bosun on the quay
+			return List.of(new Uno(Terrequiete.x(12, 42), Terrequiete.livello(), Terrequiete.z(12, 42), yaw(Terrequiete.zona().way(2)), Abito.MIMETICA, Accessorio.BUSTINA_AVIERE, null, null, Gesto.BRACCIA_CONSERTE, 32, 52, false),
+					new Uno(Corsi.NOSTROMO[0] + 0.5, CityTerrain.standY(Corsi.NOSTROMO[0], Corsi.NOSTROMO[1]), Corsi.NOSTROMO[1] + 0.5, 180, Abito.MARINAIO, Accessorio.BERRETTO_MARINAIO, null, null, Gesto.MANI_DIETRO, 40, 62, false));
 		}
 		if (what.startsWith("ronda@")) {
 			return ronda(what);

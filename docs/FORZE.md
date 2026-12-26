@@ -21,9 +21,9 @@ Sezione `forces` di `config/trapani-mafia.json`, uno per sistema:
 | `career` | la carriera volontaria del giocatore |
 | `civilService` | il servizio civile |
 | `emergencies` | gli aiuti in caso di allagamenti, incendi, ritrovamenti |
-| `vehicles` | i mezzi da guidare |
-| `range` | il poligono |
-| `militaryFlights` | gli aerei nel cielo |
+| `vehicles` | i mezzi da guidare, la colonna, l'esercitazione «Ventomuto» |
+| `range` | il poligono, il tiro dal cingolato, la stazione di inseguimento |
+| `militaryFlights` | gli aerei nel cielo, i due corsi e il simulatore |
 | `schoolMode` | spegne in un colpo mezzi, poligono e voli; anche `gameplay.schoolMode` lo fa |
 
 Tutto è acceso all'inizio. Mezzi e poligono servono comunque solo a chi è in servizio. Gli amministratori: `/trapani forze` dice che cosa è acceso, `/trapani forze <sistema|scuola> <true|false>` cambia e scrive il file.
@@ -312,6 +312,28 @@ Nome, giorni, orari e cifre inventati (`forze/ventomuto.json`, `verificato: fals
 - **Il tavolo** (`Tavolo`, pura; `PaginaTavolo`): ore della strada, campi, soldi; si firma quando nessuno dei due resta sotto la tacca. Tre proposte, più di una soluzione buona, nessuna che dia tutto a uno.
 - **Chi ha dato una mano** riceve il grazie della cooperativa e una latta d'olio; chi ha fatto firmare può essere chiamato in piazza il 2 giugno.
 - Il conflitto è una faccenda di campi e di strade: nessuno viene insultato, nessuno viene mandato via.
+
+## I due corsi [FA-45, FA-49]
+Otto tappe ciascuno (`Corso`, pura), una al giorno, da rifare se va male; per chi è in servizio, da caporale in su, nei giorni feriali dalle 8 alle 17. Dipendono da `militaryFlights`. Il foglio è `PaginaCorso`; `Corsi` mette chi insegna, comincia le tappe e tiene il conto.
+
+| | Volo (Terrequiete, accanto al simulatore) | Mare (banchina della Capitaneria, dal nostromo) |
+|---|---|---|
+| 1 | la domanda e un colloquio | la domanda e un colloquio |
+| 2 | quattro domande di buon senso | la rosa dei venti |
+| 3 | la sedia che gira | cinque boe a nuoto davanti alla spiaggetta |
+| 4 | quota, bussola, orizzonte, serbatoio | tre nodi |
+| 5 | il simulatore | la carta e lo scoglio |
+| 6 | il primo volo, otto anelli | le luci di notte |
+| 7 | navigazione, otto anelli lontani | la prima uscita, otto coppie di boe |
+| 8 | seguire il bersaglio, poi sei anelli in discesa | fuori e ritorno, ventitré coppie |
+
+- **Il jet** (`Pilotaggio`, pura; `CacciaEntity`): va dove si guarda, si inclina quando gira, avanti e indietro danno e tolgono motore su una scala di dieci. Resta fra 92 e 520 di altezza e dentro il suo pezzo di mare: al bordo torna indietro da solo. È un giocattolo: nessuna misura vera, niente da cui si possa imparare a volare. `VoloTest` lo guida per 240.000 passi a comandi impazziti: mai fuori, mai basso, mai sopra una casa.
+- **Il volo comincia in aria**: della base si conosce solo il recinto, quindi decollo e atterraggio non si vedono. `Rientro` scrive sul giocatore da dove è partito: chi chiude il gioco in volo, al ritorno è a terra. Il tettuccio non si apre: chi si abbassa due volte rientra.
+- **Le porte** (`Porte`, pura): anelli in cielo, coppie di boe in darsena, e il bersaglio radiocomandato. Si vedono solo sullo schermo di chi vola o naviga (`Anelli`); quella dopo è arancione. Il percorso delle boe è provato contro terra e pontili.
+- **Il cruscotto** (`Cruscotto`): bussola, motore, quota, dove punta il muso, quanto manca. Lo stesso nel jet e nel simulatore.
+- **Il simulatore** (`SimulatoreScreen`): schermo verde, mare a quadretti, stessa legge di volo del jet, stessi anelli del primo volo. Dopo averlo superato ci si può giocare quando si vuole.
+- **Il battello grigio** (`BattelloEntity`, `InBarca`): ormeggiato nei giorni di lavoro; lo prende solo chi è di turno.
+- **Alla fine**: un attestato, un posto fra i ringraziati del 2 giugno, e un turno al giorno in volo o alle boe.
 
 ## La naia [FA-16, FA-17]
 `Leva`: hanno fatto la leva gli uomini nati prima del 1986 (settanta su cento; diciotto riformati, dodici obiettori se nati dal 1952). Le quote sono di gioco. Si può chiedere al bar, il giorno delle cerimonie, al tavolo del Circolo, e altrove a uno su cinque. Trentuno battute: chi vide la prima neve, chi cuciva bottoni, chi fece l'obiettore con gli anziani, chi aspettò tredici mesi; i giovani dicono che adesso è volontario. **Nessuna meccanica di leva**: è solo un ricordo. Due schede nell'app Storia, con le fonti: la leva sospesa dal 1° gennaio 2005 e il 4 novembre.

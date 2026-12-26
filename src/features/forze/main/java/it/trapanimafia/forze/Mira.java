@@ -53,6 +53,46 @@ public final class Mira {
 		}
 	}
 
+	/** How a flight or an outing goes: which course, the next gate, how many have been taken, for how many ticks the target has been kept (-1 when there is none), since when, the ticks that are left. */
+	public record Rotta(String percorso, int porta, int prese, int tenuti, long da, int resta) implements CustomPacketPayload {
+		public static final Rotta NIENTE = new Rotta("", 0, 0, -1, 0, 0);
+		public static final Type<Rotta> TYPE = new Type<>(TrapaniIds.id("forze_rotta"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, Rotta> CODEC = StreamCodec.composite(ByteBufCodecs.stringUtf8(16), Rotta::percorso, ByteBufCodecs.VAR_INT, Rotta::porta, ByteBufCodecs.VAR_INT, Rotta::prese, ByteBufCodecs.VAR_INT, r -> r.tenuti + 1, ByteBufCodecs.VAR_LONG, Rotta::da,
+				ByteBufCodecs.VAR_INT, Rotta::resta, (course, gate, taken, kept, since, left) -> new Rotta(course, gate, taken, kept - 1, since, left));
+
+		public boolean niente() {
+			return percorso.isEmpty();
+		}
+
+		@Override
+		public Type<Rotta> type() {
+			return TYPE;
+		}
+	}
+
+	/** The simulator is to be opened. */
+	public record Simula() implements CustomPacketPayload {
+		public static final Simula ORA = new Simula();
+		public static final Type<Simula> TYPE = new Type<>(TrapaniIds.id("forze_simula"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, Simula> CODEC = StreamCodec.unit(ORA);
+
+		@Override
+		public Type<Simula> type() {
+			return TYPE;
+		}
+	}
+
+	/** How it went at the simulator: the rings, how long it took. */
+	public record Simulato(int porte, int ticks) implements CustomPacketPayload {
+		public static final Type<Simulato> TYPE = new Type<>(TrapaniIds.id("forze_simulato"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, Simulato> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Simulato::porte, ByteBufCodecs.VAR_INT, Simulato::ticks, Simulato::new);
+
+		@Override
+		public Type<Simulato> type() {
+			return TYPE;
+		}
+	}
+
 	private Mira() {
 	}
 

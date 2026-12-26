@@ -704,6 +704,16 @@ def tartaruga(colour, k):
     return m
 
 
+def battello(colour, k):
+    """The grey boat of who learns to have a tiller in the hand (phase 28 [FA-49]): the same hull as the dinghy of the fire brigade, with another name on its sides and other colours."""
+    import mezzi_vvf as vvf
+    name, vvf.NAME = vvf.NAME, "BATTELLO SCUOLA"
+    try:
+        return vvf.gommone("#66747E", k)
+    finally:
+        vvf.NAME = name
+
+
 def boa_persa(colour, k):
     """A yellow buoy of a bathing beach that has broken its chain and goes where the wind goes, with a cormorant on it."""
     m = Mesh(2696, 128, 128, 0.012)

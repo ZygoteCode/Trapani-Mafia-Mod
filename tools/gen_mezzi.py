@@ -56,7 +56,7 @@ ALTRI = {"autobotte": ("vehicles", pesanti.autobotte, [None]), "carro_attrezzi":
          "pala_gommata": ("provincia", cava.pala_gommata, [None]), "tagliatrice_filo": ("provincia", cava.tagliatrice_filo, [None]), "barella": ("sanita", soccorso.barella, [None]),
          "zefira": ("forze", marina.zefira, [None]), "motovedetta": ("forze", marina.motovedetta, [None]), "gommone_fermo": ("forze", marina.gommone_fermo, [None]), "surf": ("forze", marina.surf, [None]),
          "tartaruga": ("forze", marina.tartaruga, [None]), "boa_persa": ("forze", marina.boa_persa, [None]),
-         "stazione": ("forze", poligono.stazione, [None]), "aeromodello": ("forze", poligono.aeromodello, [None] * 2),
+         "stazione": ("forze", poligono.stazione, [None]), "battello": ("forze", marina.battello, [None]), "aeromodello": ("forze", poligono.aeromodello, [None] * 2),
          "elisoccorso": ("sanita", volo.elisoccorso, ["#E9661F"]), "idroambulanza": ("sanita", volo.idroambulanza, ["#E9661F"])}
 # those whose lit windows are glass like the others by day, and whose lamps are dark: what makes the picture of the lamps, and that of the day
 GIORNO = {**{n: navi for n in ("traghetto", "crociera", "aliscafo", "peschereccio", "aereo", "caccia")}, "carrozza": treno}

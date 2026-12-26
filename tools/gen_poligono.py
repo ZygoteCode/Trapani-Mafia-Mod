@@ -112,6 +112,25 @@ def words2():
         middle(d, (0, h * 0.05, w, h * 0.30), "ESERCITAZIONE", BOLD, int(h * 0.17), INK), middle(d, (0, h * 0.27, w, h * 0.55), "VENTOMUTO", BOLD, int(h * 0.24), INK)
         d.rectangle((w * 0.06, h * 0.58, w * 0.94, h * 0.90), fill=INK), middle(d, (w * 0.06, h * 0.58, w * 0.94, h * 0.75), "VIA SALEMI CHIUSA", BOLD, int(h * 0.13), "#F2C530"), middle(d, (w * 0.06, h * 0.73, w * 0.94, h * 0.90), "secondo ordinanza", NARROW, int(h * 0.12), "#F2C530")
     lettering(s, 64 * K, 0, 30 * K, 24 * K, shut)
+
+    def screen(d, w, h):
+        """What the simulator shows: the horizon, the sea in squares, three rings one beyond the other, a few figures."""
+        d.rectangle((0, 0, w, h), fill="#0E2233"), d.rectangle((0, h * 0.52, w, h), fill="#0A1A24")
+        for k in range(1, 7):
+            y = h * (0.52 + 0.48 * (k / 6) ** 2)
+            d.line((0, y, w, y), fill="#1F6B5E", width=2)
+        for k in range(-6, 7):
+            d.line((w * (0.5 + 0.03 * k), h * 0.52, w * (0.5 + 0.26 * k), h), fill="#1F6B5E", width=2)
+        d.line((0, h * 0.52, w, h * 0.52), fill="#7FE0B8", width=3)
+        for cx, cy, r, c in ((0.62, 0.30, 0.05, "#5E8F86"), (0.55, 0.36, 0.09, "#9FC7B8"), (0.44, 0.44, 0.17, "#F2A03C")):
+            d.ellipse((w * cx - h * r, h * cy - h * r, w * cx + h * r, h * cy + h * r), outline=c, width=max(3, int(h * r * 0.12)))
+        d.line((w * 0.44, h * 0.50, w * 0.48, h * 0.50), fill="#F4F1E6", width=3), d.line((w * 0.52, h * 0.50, w * 0.56, h * 0.50), fill="#F4F1E6", width=3)
+        middle(d, (w * 0.02, h * 0.03, w * 0.26, h * 0.15), "MOTORE 6", NARROW, int(h * 0.09), "#7FE0B8"), middle(d, (w * 0.74, h * 0.03, w * 0.98, h * 0.15), "QUOTA 220", NARROW, int(h * 0.09), "#7FE0B8")
+    lettering(s, 0, 32 * K, 28 * K, 16 * K, screen)
+
+    def name(d, w, h):
+        d.rectangle((0, 0, w, h), fill="#E8762C"), middle(d, (0, 0, w, h * 0.96), "SIMULATORE", BOLD, int(h * 0.8), "#FFFFFF")
+    lettering(s, 32 * K, 32 * K, 30 * K, 5 * K, name)
     s.save(W2)
 
 
@@ -130,6 +149,31 @@ def fields():
     slab(p, "traversa", (2.2, 5, 8.6), (29.8, 6.2, 9.4), AT["STEEL"]), lettered(p, "tabella", 1, 31, 7, 31, 7.8, (W2, 64, 0, 94, 24), 0.6, AT["STEEL"])
     p.box("lampada", (13, 31, 7.2), (16, 32, 9.4), AT["ORANGE"], ALL), p.box("lampada_b", (16, 31, 7.2), (19, 32, 9.4), AT["ORANGE"], ALL)
     p.write()
+
+
+def simulator():
+    """The cabin of who learns to fly without leaving the ground (phase 28 [FA-49]): a step, a shell open on one side with a seat and a stick in it, a screen as wide as one's arms, a fan that turns nothing."""
+    p = Piece("simulatore_volo", M, W2, ao=False)
+    slab(p, "pedana", (0.5, 0, 1), (31.5, 2.2, 31.5), AT["GREY"], ALL), slab(p, "gradino", (10, 0, 0), (22, 1.1, 1), AT["DARK"], ALL)
+    # the back, that holds the screen; the two sides, lower towards who gets in; the roof
+    slab(p, "fondo", (1, 2.2, 27.4), (31, 37, 30.4), AT["WHITE"], ALL)
+    for n, (x, out) in enumerate(((1, "west"), (29.6, "east"))):
+        slab(p, "fianco_%d" % n, (x, 2.2, 15), (x + 1.4, 37, 27.4), AT["WHITE"], ALL), slab(p, "fianco_basso_%d" % n, (x, 2.2, 5), (x + 1.4, 17, 15), AT["WHITE"], ALL)
+        a = x - 0.12 if n == 0 else x + 1.4
+        p.box("banda_%d" % n, (a, 12, 5), (a + 0.12, 15, 16), AT["ORANGE"], out), p.box("banda_a%d" % n, (a, 12, 16), (a + 0.12, 15, 30), AT["ORANGE"], out)
+        p.box("tubo_%d" % n, (x + 0.2, 17, 13.8), (x + 1.2, 32, 14.8), AT["ALU"], SIDES), p.box("tubo_a%d" % n, (x + 0.2, 32, 13.8), (x + 1.2, 37, 14.8), AT["ALU"], SIDES)
+    slab(p, "tetto", (0.4, 37, 12), (31.6, 38.6, 31), AT["ORANGE"], ALL)
+    lettered(p, "nome", 1, 31, 38.8, 43.8, 20.6, (W2, 32, 32, 62, 37), 0.8, AT["ORANGE"])
+    lettered(p, "schermo", 2.6, 29.4, 17.6, 33.4, 26.9, (W2, 0, 32, 28, 48), 0.5, AT["DARK"])
+    # the desk under it with its switches, the seat, the stick, the lever
+    slab(p, "banco", (2.4, 2.2, 21.6), (29.6, 15.4, 27.4), AT["DARK"], ALL)
+    for k in range(6):
+        p.box("spia_%d" % k, (5 + 4 * k, 15.4, 23 + (k % 2) * 1.6), (6.2 + 4 * k, 15.9, 24.2 + (k % 2) * 1.6), AT[("GREEN", "YELLOW", "RED", "WHITE", "GREEN", "ORANGE")[k]], ALL)
+    p.box("sedile", (11, 2.2, 7), (16, 8, 15), AT["BLUE"], ALL), p.box("sedile_b", (16, 2.2, 7), (21, 8, 15), AT["BLUE"], ALL)
+    slab(p, "schienale", (11, 8, 5.4), (21, 23, 7.4), AT["BLUE"], ALL), p.box("cinghia_a", (12.6, 9, 7.4), (13.8, 15.8, 7.6), AT["RED"], "south"), p.box("cinghia_b", (18.2, 9, 7.4), (19.4, 15.8, 7.6), AT["RED"], "south")
+    p.box("barra", (15.4, 2.2, 17.4), (16, 12.6, 18.4), AT["DARK"], ALL), p.box("barra_b", (16, 2.2, 17.4), (16.6, 12.6, 18.4), AT["DARK"], ALL), p.box("pomello", (15, 12.6, 17), (16, 15, 18.8), AT["ORANGE"], ALL), p.box("pomello_b", (16, 12.6, 17), (17, 15, 18.8), AT["ORANGE"], ALL)
+    p.box("manetta", (23.4, 2.2, 13), (24.8, 9.6, 14.2), AT["DARK"], ALL), p.box("manetta_su", (23, 9.6, 12.8), (25.2, 11, 14.4), AT["YELLOW"], ALL)
+    deep(p, 2)
 
 
 def paper():
@@ -272,7 +316,7 @@ def store():
 
 
 def pieces():
-    paper(), vehicle(), drums(), bench(), sign(), plaque(), track(), store(), fields()
+    paper(), vehicle(), drums(), bench(), sign(), plaque(), track(), store(), fields(), simulator()
 
 
 if __name__ == "__main__":

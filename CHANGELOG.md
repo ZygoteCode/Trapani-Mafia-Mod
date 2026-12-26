@@ -51,6 +51,9 @@
 - **La stazione di inseguimento**: un sedile che gira, due cannocchiali e un aeroplanino che non ne vuole sapere. Un minuto per tenerlo nell'anello. Non si tira a niente: viene solo il torcicollo.
 - **«Ventomuto»**: tre giorni d'autunno. Arrivano le tende, chiude via Salemi, e la domenica la cooperativa Vomere Storto si presenta al cancello coi trattori: «E le fave?». Si contano i danni, conigli compresi, e alle quattro si va in Prefettura. Il tavolo è sul marciapiede.
 - **Il martedì si guarda**: terrazza aperta a tutti, jet a orari civili, e un sergente che lascia provare la stazione a chi la chiede per favore.
+- **Il corso di volo**: otto tappe, una al giorno. La sedia che gira, un simulatore a schermo verde in mezzo al piazzale, e poi il jet bianco e arancione sul mare vero, con chi insegna seduto dietro che respira forte.
+- **Va dove guardi**: anelli in cielo, un bersaglio che scappa, tre numeri sul vetro. Se chiudi il gioco in volo, al ritorno sei a terra: ci abbiamo pensato.
+- **Il corso di mare**: venti, nodi, cinque boe a nuoto, una carta con uno scoglio, e il battello grigio fra le boe della darsena. Andare è facile. È tornare che è un mestiere.
 - **Due mezzi nel piazzale aperto** del 4 novembre: ci si può sedere dentro. Accendere, no.
 - **Gli aeroplanini di carta**: naso pesante, polso leggero. Con lo scirocco vanno a Favignana senza biglietto.
 - **«Lei l'ha fatto, il militare?»**: ventotto ore di treno, la prima neve, la pasta per quattrocento. C'è chi fece l'obiettore, chi fu riformato per i piedi piatti e poi ha fatto quarant'anni da cameriere.

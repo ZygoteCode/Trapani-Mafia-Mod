@@ -41,6 +41,15 @@ public final class ForzeFeature implements ModInitializer {
 	public static final EntityType<Stazione> STAZIONE = Registry.register(BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("stazione"),
 			EntityType.Builder.<Stazione>of(Stazione::new, MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune().sized(2.4f, 2.3f).clientTrackingRange(12).updateInterval(3).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("stazione"))));
 
+	/** The jet of who is learning, and the grey boat. */
+	public static final EntityType<CacciaEntity> CACCIA = Registry.register(BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("caccia_scuola"),
+			EntityType.Builder.<CacciaEntity>of(CacciaEntity::new, MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune().sized(3f, 1.6f).clientTrackingRange(32).updateInterval(2).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("caccia_scuola"))));
+	public static final EntityType<BattelloEntity> BATTELLO = Registry.register(BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("battello"),
+			EntityType.Builder.<BattelloEntity>of(BattelloEntity::new, MobCategory.MISC).noLootTable().noSave().noSummon().sized(1.9f, 0.5f).eyeHeight(0.8f).clientTrackingRange(12).updateInterval(2).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("battello"))));
+
+	/** The two papers of who has done a course. */
+	public static final Item BREVETTO_VOLO = TrapaniItems.register("brevetto_volo", Item::new, new Item.Properties().stacksTo(1)), BREVETTO_MARE = TrapaniItems.register("brevetto_mare", Item::new, new Item.Properties().stacksTo(1));
+
 	/** What one learns to aim with: given at a bench, taken back there. */
 	public static final Item FUCILE_SCUOLA = TrapaniItems.register("fucile_addestramento", FucileScuola::new, new Item.Properties().stacksTo(1));
 
@@ -86,6 +95,7 @@ public final class ForzeFeature implements ModInitializer {
 		TiroMezzo.register();
 		AllaStazione.register();
 		Esercitazione.register();
+		Corsi.register();
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
 				long now = level.getGameTime();
@@ -130,6 +140,8 @@ public final class ForzeFeature implements ModInitializer {
 						LineaDiTiro.gente(level, day, hour);
 						AllaStazione.tiene(level, day, hour);
 						Esercitazione.gente(level, day, hour);
+						Corsi.gente(level, day, hour);
+						InBarca.tiene(level, day, hour);
 					}
 				}
 			}
@@ -166,6 +178,8 @@ public final class ForzeFeature implements ModInitializer {
 			LineaDiTiro.clear();
 			AllaStazione.clear();
 			Esercitazione.clear();
+			InVolo.clear();
+			InBarca.clear();
 		});
 		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("forze").requires(TrapaniCommands.ADMIN).executes(c -> {
 			for (Sistema s : Sistema.values()) {

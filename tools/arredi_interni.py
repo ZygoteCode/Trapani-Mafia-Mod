@@ -576,6 +576,7 @@ PIECES = {
     "fusti_prova": dict(names=("Fusti di prova", "Practice Drums", "Fusti di prova"), parts=[(0, 0, 0), (1, 0, 0), (0, 1, 0), (1, 1, 0)], sound="metal", hard=1),
     "fusti_prova_giu": dict(names=("Fusti di prova rovesciati", "Tumbled Practice Drums", "Fusti di prova arriminati"), parts=LONG, sound="metal", hard=1),
     "banco_tiro": dict(names=("Banco di tiro", "Shooting Bench", "Bancu di tiru"), parts=LONG, sound="wood", hard=1),
+    "simulatore_volo": dict(form="f", names=("Simulatore di volo", "Flight Simulator", "Simulaturi di volu"), parts=[(x, y, z) for z in (0, 1) for y in (0, 1, 2) for x in (0, 1)], sound="metal", hard=3),
     "striscione_fave": dict(names=("Striscione «E le fave?»", "“What About the Beans?” Banner", "Striscioni «E li favi?»"), parts=[(x, y, 0) for y in (0, 1, 2) for x in range(4)], sound="wool", hard=0.3, soft=True),
     "cartello_ventomuto": dict(names=("Cartello dell'esercitazione", "Exercise Road Board", "Cartellu di l'esercitazzioni"), parts=BIG, sound="metal", hard=0.8, soft=True),
     "cartello_poligono": dict(names=("Cartello del poligono", "Range Sign", "Cartellu dû pulìgunu"), parts=TALL, sound="metal", hard=0.8, soft=True),
