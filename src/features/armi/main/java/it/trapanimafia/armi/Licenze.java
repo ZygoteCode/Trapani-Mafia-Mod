@@ -69,7 +69,7 @@ final class Licenze {
 		Pagine.register(LIBRO, new Pagine.Libro() {
 			@Override
 			public Pagina pagina(ServerPlayer p, String about) {
-				return PaginaUffici.licenze(Carte.di(p), Carte.pratiche(p), Carte.giorno(p));
+				return PaginaUffici.licenze(Carte.di(p), Carte.pratiche(p), Carte.fascicolo(p), Carte.giorno(p));
 			}
 
 			@Override
@@ -86,8 +86,10 @@ final class Licenze {
 		String[] w = action.split("/");
 		boolean done = false;
 		if (w[0].equals("denuncia") && !d.daDenunciare().isEmpty()) {
-			Carte.salva(p, d.denuncia(day));
+			denuncia(p, day);
 			done = true;
+		} else if (w[0].equals("deposito") && w.length == 2) {
+			done = ritira(p, Integer.parseInt(w[1]), day);
 		} else if (w.length == 2) {
 			Documento what = PaginaUffici.SERVIZI.stream().filter(o -> o.id().equals(w[1])).findFirst().orElse(null);
 			Pratica open = what == null ? null : q.di(what);
@@ -109,6 +111,44 @@ final class Licenze {
 			CittadinoEntity clerk = Custodi.chi(CUSTODE) == null ? null : it.trapanimafia.residents.ResidentsFeature.director().entityOf(Custodi.chi(CUSTODE));
 			if (clerk != null) {
 				clerk.gesture(Gesto.SERVE);
+			}
+		}
+	}
+
+	/** Everything that is still to be declared is declared, here or at a station: a receipt for each; a ticket when the three days have gone by [AR-17]. @return whether it was late */
+	static boolean denuncia(ServerPlayer p, long day) {
+		Documenti d = Carte.di(p);
+		boolean late = d.inRitardo(day);
+		for (Documenti.Detenuta one : d.daDenunciare()) {
+			InMano.rende(p, CartaItem.ricevuta(p.getGameProfile().name(), one.matricola(), day));
+		}
+		Carte.salva(p, d.denuncia(day));
+		if (late) {
+			it.trapanimafia.civic.Verbali.issue(p, "armi_tardi", "", 15_000, "trapani_mafia.armi.prefettura", "prefettura");
+		}
+		return late;
+	}
+
+	/** What lies in the store goes back to who has the papers for it again. */
+	private static boolean ritira(ServerPlayer p, int number, long day) {
+		Fascicolo f = Carte.fascicolo(p);
+		Fascicolo.Deposito one = f.in(number);
+		if (one == null || !PaginaUffici.torna(one, Carte.di(p), day) || !EconomyService.pay(p, Fascicolo.CUSTODIA, "trapani_mafia.ledger.licenza", "")) {
+			return false;
+		}
+		net.minecraft.world.item.ItemStack gun = new net.minecraft.world.item.ItemStack(ArmiFeature.di(one.arma()));
+		Carica.metti(gun, Carica.NUOVA.matricola(number));
+		Carte.salva(p, f.ritira(number));
+		Carte.salva(p, Carte.di(p).prende(number, one.arma(), day, "").denuncia(day));
+		InMano.rende(p, gun);
+		return true;
+	}
+
+	/** In the morning: who still has something to declare is told so on the last two days. */
+	static void ricorda(ServerPlayer p, long day) {
+		for (Documenti.Detenuta one : Carte.di(p).daDenunciare()) {
+			if (one.resta(day) == 1 || one.resta(day) == 0) {
+				PhoneService.notify(p, Component.translatable("trapani_mafia.armi.licenze.titolo"), "questura", Component.translatable("trapani_mafia.armi.licenze.ricorda." + one.resta(day), Component.translatable("item.trapani_mafia." + one.arma()), Carica.scritta(one.matricola())));
 			}
 		}
 	}

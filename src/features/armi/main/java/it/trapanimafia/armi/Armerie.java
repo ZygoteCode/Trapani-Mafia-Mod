@@ -165,12 +165,14 @@ final class Armerie {
 	// ------------------------------------------------------------------ selling
 
 	/** What anybody may buy: ear muffs, the orange vest, the cleaning set. */
-	static final List<String> PER_TUTTI = List.of("cuffie", "giubbino", "kit");
+	static final List<String> PER_TUTTI = List.of("cuffie", "giubbino", "kit", "armadietto", "cassaforte");
 
 	static Item cosa(String id) {
 		return switch (id) {
 			case "cuffie" -> BuiltInRegistries.ITEM.getValue(TrapaniIds.id("cuffie_tiro"));
 			case "giubbino" -> BuiltInRegistries.ITEM.getValue(TrapaniIds.id("giubbino_alta_visibilita"));
+			case "armadietto" -> BuiltInRegistries.ITEM.getValue(TrapaniIds.id(Custodia.ARMADIETTO));
+			case "cassaforte" -> BuiltInRegistries.ITEM.getValue(TrapaniIds.id(Custodia.CASSAFORTE));
 			default -> ArmiFeature.KIT;
 		};
 	}
@@ -260,6 +262,18 @@ final class Armerie {
 
 	/** The nearest to a player, for who asks the way. */
 	static Bottega vicina(ServerPlayer p) {
-		return TUTTE.stream().min(java.util.Comparator.comparingDouble(b -> Math.hypot(b.x - p.getX(), b.z - p.getZ()))).orElse(null);
+		return vicina(p.getX(), p.getZ());
+	}
+
+	private static Bottega vicina(double x, double z) {
+		return TUTTE.stream().min(java.util.Comparator.comparingDouble(b -> Math.hypot(b.x - x, b.z - z))).orElse(null);
+	}
+
+	/** Somebody leaves what they have inherited with the nearest of them: it is written in the register. */
+	static void deposita(double x, double z, int number, String what, String whose, long day, net.minecraft.server.MinecraftServer server) {
+		Bottega b = vicina(x, z);
+		if (b != null) {
+			registro.salva(server, registro.di(server).scrive(new Riga(day, b.id, what, number, 1, whose, "")));
+		}
 	}
 }

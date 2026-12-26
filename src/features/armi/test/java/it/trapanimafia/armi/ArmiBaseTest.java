@@ -64,11 +64,10 @@ class ArmiBaseTest {
 	@Test
 	void theCatalogue() throws Exception {
 		List<Arma> all = Catalogo.tutte();
-		assertEquals(4, all.size());
-		assertEquals(1, all.stream().filter(a -> !a.inVendita()).count(), "the one of who is on duty is not for sale");
+		assertEquals(5, all.size());
+		assertEquals(java.util.Set.of("arma_servizio", "fucile_nonno"), all.stream().filter(a -> !a.inVendita()).map(Arma::id).collect(java.util.stream.Collectors.toSet()), "that of who is on duty and that of the grandfather are not for sale");
 		for (Arma a : all) {
-			if (!a.inVendita()) {
-				assertEquals(Famiglia.SERVIZIO, a.famiglia());
+			if (a.famiglia() == Famiglia.SERVIZIO) {
 				assertTrue(a.colpi() == 0 && a.raggio() == 0 && a.danno() == 0 && a.dove().isEmpty(), "it does nothing at all");
 				continue;
 			}

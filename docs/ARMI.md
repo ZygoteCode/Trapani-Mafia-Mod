@@ -112,3 +112,28 @@ Tre, inventate: **Quattro Canneti** a Trapani, **del Ginepro** a Marsala, **Mand
 - Un giorno ogni due cicli viene la Questura a contare: chiuso, e chi ci ha comprato riceve un messaggio.
 
 **La pulizia** (`KitItem`): dopo una sessantina di colpi qualcosa può non partire. Si scarica, si mette nell'altra mano, si usa il kit.
+
+## Casa, viaggio, famiglia [AR-17, AR-18, AR-19, AR-20, AR-21]
+
+**La denuncia** (`Licenze.denuncia`): entro tre giorni, allo sportello della Questura o a un carabiniere al lavoro in una stazione. Ricevuta con numero, nome e giorno. Il telefono lo ricorda gli ultimi due giorni; in ritardo c'è un verbale, e basta, se ci si presenta da soli.
+
+**Sotto chiave** (`Custodia`): l'armadietto verde (tre attrezzi, otto scatole) e la cassaforte dietro al quadro (solo quella corta, quattro scatole) si comprano in armeria e si mettono in casa propria. Con qualcosa in mano si ripone, a mani vuote si apre la pagina. Chi non è il padrone di casa non ha la chiave; pieno, non si smonta.
+
+Ogni mattina qualcuno ha notato quello che è rimasto fuori, in casa o in macchina: la prima volta lo dice, la seconda lo dice più forte (e di più se in casa ci sono bambini), dalla terza una volta su due non c'è più. Allora c'è una denuncia per omessa custodia, e dopo cinque-nove giorni i Carabinieri la ritrovano: è in deposito alla Questura.
+
+**In macchina**: accucciati e tasto destro sulla propria utilitaria o sul fuoristrada, e la custodia va nel baule; a mani vuote si riprende. Al **posto di blocco** del martedì e del sabato guardano anche lì (`Controllo`, `PostoDiBlocco.ALTRI`): in regola, buonasera; se no `Provvedimenti` dice che cosa succede.
+
+| che cosa non va | conseguenza |
+|---|---|
+| attrezzo da tiro senza carta di trasporto | verbale |
+| fuori dalla custodia | verbale, licenze ferme una settimana |
+| licenza scaduta | verbale, in deposito finché non si rinnova |
+| non denunciata in tempo | reato di gravità 1, in deposito finché non si mette in regola |
+| licenza sospesa | reato di gravità 3, in deposito, licenze ferme un ciclo |
+| senza licenza, o non a nome proprio | reato di gravità 3, non torna più |
+
+I reati arrivano **a piede libero** (`JusticeService.denuncia`): nessuno insegue nessuno. Dopo cinque giorni il giudice decide sulle carte: decreto penale, una multa da pagare alla posta, e resta nel casellario.
+
+**Il fucile del nonno** (`Nonno`): una famiglia che si conosce svuota un armadio. In fondo, in una coperta, c'è il fucile, con una fotografia. Chiedono consiglio: si denuncia entro tre giorni, poi va in armeria, o alla Questura che lo distrugge, o a chi ha una licenza. Se nessuno risponde ci pensano da soli, un po' più tardi. Se qualcuno dice di rimetterlo a posto, lo trovano i Carabinieri. Nessuno ci guadagna niente: resta la fotografia da appendere.
+
+**Il prestito** (`Prestito`): ogni due cicli circa un amico che prende le cose alla leggera offre il suo, o chiede di tenerglielo fino a domani. Non si presta. Chi dice di no e spiega perché ha un amico che ci pensa; chi dice di sì la mattina dopo ha un messaggio della stazione, una denuncia e la licenza ferma.

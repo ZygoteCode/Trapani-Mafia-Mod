@@ -28,10 +28,16 @@ import java.util.UUID;
  * The checkpoint (phase 16 [NC-76]): two evenings a week two carabinieri stand on a road into the town with the paddle. Whoever drives past is stopped:
  * licence and registration, a look, «buonasera»; whoever is wanted does not go any further.
  */
-final class PostoDiBlocco {
+public final class PostoDiBlocco {
 	static final double FROM = 21, TO = 24, STOP = 7;
 	static final String[] ROADS = {"Via Giovanbattista Fardella", "Viale Regina Margherita"};
 
+	/** What else they look at when licence and registration are in order: what is in the boot (phase 29 [AR-19]). The first that has something to say has said it. */
+	public interface Controllo {
+		boolean guarda(ServerPlayer p, VehicleEntity car, String street);
+	}
+
+	public static final List<Controllo> ALTRI = new java.util.concurrent.CopyOnWriteArrayList<>();
 	private static final Map<UUID, Long> CHECKED = new HashMap<>();
 	private static List<UUID> officers = List.of();
 	private static Object officersOf;
@@ -109,7 +115,7 @@ final class PostoDiBlocco {
 			} else if (p.getVehicle() instanceof VehicleEntity v && v.getControllingPassenger() == p && p.getUUID().equals(v.owner()) && !Autoscuola.licensed(p, v.kind())) {
 				// licence and registration: without the licence, the ticket and the vehicle held (phase 19 [UL-22])
 				Autoscuola.caught(p, v, ROADS[(int) Math.floorMod(day / 7, (long) ROADS.length)]);
-			} else {
+			} else if (ALTRI.stream().noneMatch(o -> o.guarda(p, (VehicleEntity) p.getVehicle(), ROADS[(int) Math.floorMod(day / 7, (long) ROADS.length)]))) {
 				p.sendSystemMessage(Component.translatable("trapani_mafia.posto_blocco.controllo").withStyle(ChatFormatting.AQUA));
 			}
 		}

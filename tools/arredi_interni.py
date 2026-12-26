@@ -602,6 +602,10 @@ PIECES = {
     "scaffale_armeria": dict(form="f", names=("Scaffale dell'armeria", "Gunsmith's Shelf", "Scaffali di l'armerìa"), parts=TALL, sound="wood", hard=1.5),
     "registro_armeria": dict(names=("Registro di carico e scarico", "Gunsmith's Register", "Riggistru di càricu e scàricu"), sound="wool", hard=0.3, soft=True),
     "manichino_giubbotto": dict(names=("Manichino con il giubbotto", "Dummy with a Vest", "Manichinu cû giubbottu"), parts=TALL, sound="wool", hard=0.6),
+    # at home (phase 29 [AR-18, AR-20])
+    "armadietto_fucili": dict(form="p", names=("Armadietto con chiave", "Cabinet with a Key", "Armadiettu câ chiavi"), parts=TALL, sound="metal", hard=3),
+    "cassaforte_muro": dict(form="f", names=("Cassaforte dietro al quadro", "Safe Behind the Picture", "Cascia forti darreri ô quatru"), sound="metal", hard=3, soft=True),
+    "foto_nonno": dict(form="f", names=("Fotografia del nonno", "Grandfather's Photograph", "Fotugrafìa dû nannu"), sound="wood", hard=0.4, soft=True),
     "avviso_armeria": dict(form="f", names=("Avviso dell'armeria", "Gunsmith's Notice", "Avvisu di l'armerìa"), sound="wood", hard=0.4, soft=True),
     "insegna_ventobasso": dict(names=("Insegna del circolo del piattello", "Clay Club Sign", "Nzigna dû circulu dû piatteddu"), parts=[(x, y, 0) for y in (0, 1) for x in range(3)], sound="wood", hard=1, soft=True),
     "cartello_tiro_volo": dict(names=("Cartello del tiro a volo", "Clay Shooting Warning Sign", "Cartellu dû tiru a volu"), parts=TALL, sound="metal", hard=0.8, soft=True),

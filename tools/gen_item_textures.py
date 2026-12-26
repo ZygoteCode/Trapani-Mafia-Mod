@@ -1370,10 +1370,10 @@ def attestato(seed, ribbon):
     return s
 
 
-def fucile_caccia():
-    """The gun with two barrels (phase 29 [AR-2]): walnut below on the left, the bright action, the two blued barrels above on the right with their bead."""
-    s = Sprite(2901)
-    wood, dark, light, steel, blued, shine = (104, 64, 38), (70, 42, 26), (140, 90, 54), (190, 194, 198), (52, 58, 68), (96, 106, 120)
+def fucile_caccia(old=False):
+    """The gun with two barrels (phase 29 [AR-2]): walnut below on the left, the bright action, the two blued barrels above on the right with their bead. {@code old}: that of the grandfather [AR-20], pale and brown."""
+    s = Sprite(2951 if old else 2901)
+    wood, dark, light, steel, blued, shine = ((136, 92, 56), (92, 58, 34), (176, 130, 84), (156, 152, 134), (78, 62, 52), (122, 102, 84)) if old else ((104, 64, 38), (70, 42, 26), (140, 90, 54), (190, 194, 198), (52, 58, 68), (96, 106, 120))
     for x, y in ((0, 13), (1, 12), (0, 14), (1, 13), (2, 12), (1, 14), (2, 13), (3, 12), (2, 11), (3, 11), (4, 11), (4, 10), (5, 10)):
         s.px(x, y, wood)
     for x, y in ((1, 12), (2, 11), (3, 10), (4, 9)):
@@ -1739,7 +1739,7 @@ ITEMS = {
     "events": {"cartolina_liberty": cartolina_liberty, "pacco_consegna": pacco_consegna},
     "forze": {"cartolina_repubblica": cartolina_repubblica, "cartolina_giuramento": cartolina_giuramento, "aeroplanino_carta": aeroplanino_carta, "nastro_zefira": nastro_zefira, "fucile_addestramento": fucile_addestramento, "brevetto_volo": lambda: attestato(2819, (232, 116, 40)), "brevetto_mare": lambda: attestato(2820, (34, 58, 92)), "tessera_operatore": tessera_operatore, "attestato_servizio_civile": lambda: attestato(2814, (47, 111, 168)),
               "attestato_protezione_civile": lambda: attestato(2815, (224, 123, 44))},
-    "armi": {"fucile_caccia": fucile_caccia, "carabina_tiro": carabina_tiro, "pistola_tiro": pistola_tiro, "custodia_lunga_icona": lambda: custodia(True), "custodia_corta_icona": lambda: custodia(False), "caricatore_tiro": caricatore_tiro, "bossolo": bossolo, "kit_pulizia": kit_pulizia, "coccarda_gara": coccarda_gara,
+    "armi": {"fucile_caccia": fucile_caccia, "fucile_nonno": lambda: fucile_caccia(True), "carabina_tiro": carabina_tiro, "pistola_tiro": pistola_tiro, "custodia_lunga_icona": lambda: custodia(True), "custodia_corta_icona": lambda: custodia(False), "caricatore_tiro": caricatore_tiro, "bossolo": bossolo, "kit_pulizia": kit_pulizia, "coccarda_gara": coccarda_gara,
              "scatola_tiro": lambda: scatola_colpi(2907, (217, 205, 176), (62, 108, 148), False), "scatola_caccia": lambda: scatola_colpi(2908, (201, 168, 118), (78, 122, 62), True),
              "carta_porto_caccia": lambda: libretto(2910, (64, 104, 62)), "carta_porto_sportivo": lambda: libretto(2911, (52, 78, 122)), "carta_abilitazione": lambda: attestato(2912, (78, 122, 62)), "carta_maneggio": lambda: attestato(2913, (62, 108, 148)),
              "carta_certificato_medico": lambda: foglio_timbrato(2914, (62, 120, 170)), "carta_nulla_osta": lambda: foglio_timbrato(2917, (176, 52, 44), (52, 78, 122)), "carta_trasporto": lambda: foglio_timbrato(2918, (176, 52, 44), (226, 150, 170)),

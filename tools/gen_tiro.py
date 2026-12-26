@@ -22,7 +22,8 @@ from gen_tavole_fauna import DATA, dipingi
 from gen_vendere import lettering
 
 K, W, W2 = 8, "tiro_scritte", "piattelli_scritte"
-draft.SIZES.update({W: (128 * K, 64 * K), W2: (128 * K, 64 * K)})
+W3 = "casa_tiro_scritte"
+draft.SIZES.update({W: (128 * K, 64 * K), W2: (128 * K, 64 * K), W3: (32 * K, 32 * K)})
 PAPER, INK, GREEN, RED, BLUE, OCHRE = "#F6F1E3", "#23262A", "#4E7A3E", "#B23A30", "#34588A", "#C9A24A"
 NOMI = {"colombaccio": "COLOMBACCIO", "quaglia": "QUAGLIA", "merlo": "MERLO", "tordo": "TORDO", "beccaccia": "BECCACCIA", "gazza": "GAZZA", "coniglio": "CONIGLIO", "volpe": "VOLPE", "cinghiale": "CINGHIALE", "lepre_italica": "LEPRE ITALICA", "coturnice": "COTURNICE",
         "gheppio": "GHEPPIO", "poiana": "POIANA", "pellegrino": "PELLEGRINO", "barbagianni": "BARBAGIANNI", "upupa": "UPUPA", "cardellino": "CARDELLINO", "pettirosso": "PETTIROSSO", "fenicottero": "FENICOTTERO", "cavaliere": "CAVALIERE", "airone": "AIRONE",
@@ -396,10 +397,92 @@ def pieces():
     boards(), cabinet(), muffs(), divider(), line(), shop(), clays()
 
 
+# ---------------------------------------------------------------- at home
+
+def words3():
+    """The photograph of the grandfather with his dog, as they were made in the Sixties: brown on cream, a white edge with its teeth; the postcard that hides the safe."""
+    s = Sheet(32 * K, 32 * K, 9742)
+
+    def grandfather(d, w, h):
+        d.rectangle((0, 0, w, h), fill="#EDE3CB")
+        for k in range(0, int(w), 8):  # the edge cut in waves
+            for y in (0, h):
+                d.ellipse((k - 3, y - 3, k + 3, y + 3), fill="#C9BA98")
+        for k in range(0, int(h), 8):
+            for x in (0, w):
+                d.ellipse((x - 3, k - 3, x + 3, k + 3), fill="#C9BA98")
+        a, b = w * 0.08, h * 0.07
+        d.rectangle((a, b, w - a, h - b), fill="#CDB78E")
+        d.polygon([(a, h * 0.52), (w * 0.3, h * 0.40), (w * 0.62, h * 0.47), (w - a, h * 0.36), (w - a, h * 0.7), (a, h * 0.7)], fill="#A98F66")
+        d.rectangle((a, h * 0.62, w - a, h - b), fill="#8F774F")
+        for k in range(9):  # the grass
+            x = a + (w - 2 * a) * (k + 0.5) / 9
+            d.line((x, h * 0.93 - b, x + (k % 3 - 1) * 5, h * 0.80), fill="#6E5836", width=2)
+        d.rectangle((w * 0.80, h * 0.40, w * 0.84, h * 0.70), fill="#5C4427"), d.ellipse((w * 0.66, h * 0.16, w * 0.94, h * 0.48), fill="#6E5A38")  # an olive tree
+        dark, coat, skin, light = "#3F2E1B", "#5A4429", "#D9C196", "#E9D9B2"
+        d.polygon([(w * 0.34, h * 0.36), (w * 0.58, h * 0.36), (w * 0.61, h * 0.66), (w * 0.31, h * 0.66)], fill=coat)
+        d.rectangle((w * 0.35, h * 0.64, w * 0.44, h * 0.90), fill=dark), d.rectangle((w * 0.48, h * 0.64, w * 0.57, h * 0.90), fill=dark), d.rectangle((w * 0.33, h * 0.86, w * 0.45, h * 0.92), fill="#2A1E11"), d.rectangle((w * 0.47, h * 0.86, w * 0.59, h * 0.92), fill="#2A1E11")
+        d.polygon([(w * 0.42, h * 0.36), (w * 0.50, h * 0.36), (w * 0.46, h * 0.46)], fill=light)
+        d.ellipse((w * 0.38, h * 0.19, w * 0.54, h * 0.38), fill=skin), d.pieslice((w * 0.36, h * 0.14, w * 0.56, h * 0.32), 180, 360, fill=dark), d.rectangle((w * 0.33, h * 0.225, w * 0.56, h * 0.245), fill=dark)
+        d.rectangle((w * 0.42, h * 0.315, w * 0.50, h * 0.33), fill="#F2E8D0")  # the moustache, white already
+        d.line((w * 0.30, h * 0.66, w * 0.63, h * 0.22), fill="#2A1E11", width=int(w * 0.055))  # it hangs from the shoulder in its case, shut
+        d.line((w * 0.36, h * 0.38, w * 0.57, h * 0.60), fill="#8A6B3E", width=max(2, int(w * 0.018)))
+        d.ellipse((w * 0.12, h * 0.66, w * 0.30, h * 0.80), fill="#E4D6B6"), d.ellipse((w * 0.10, h * 0.55, w * 0.24, h * 0.69), fill="#E4D6B6"), d.ellipse((w * 0.09, h * 0.565, w * 0.145, h * 0.68), fill=dark), d.ellipse((w * 0.20, h * 0.565, w * 0.25, h * 0.67), fill=dark)  # the dog, sitting
+        for x in (0.15, 0.19, 0.24):
+            d.rectangle((w * x, h * 0.77, w * (x + 0.025), h * 0.90), fill="#E4D6B6")
+        d.ellipse((w * 0.15, h * 0.625, w * 0.185, h * 0.65), fill="#2A1E11")
+    lettering(s, 1 * K, 1 * K, 14 * K, 18 * K, grandfather)
+
+    def postcard(d, w, h):
+        d.rectangle((0, 0, w, h * 0.5), fill="#F0B878"), d.rectangle((0, h * 0.30, w, h * 0.5), fill="#F6D7A0"), d.rectangle((0, h * 0.5, w, h), fill="#7FB0C2")
+        for k in range(5):
+            d.line((0, h * (0.58 + 0.09 * k), w, h * (0.55 + 0.1 * k)), fill="#E9F1F2", width=3)
+        d.polygon([(w * 0.60, h * 0.5), (w * 0.63, h * 0.24), (w * 0.72, h * 0.24), (w * 0.75, h * 0.5)], fill="#F4EEE0"), d.polygon([(w * 0.61, h * 0.24), (w * 0.675, h * 0.12), (w * 0.74, h * 0.24)], fill="#B8553A")
+        for a, b in ((-0.17, -0.14), (0.17, 0.14), (-0.14, 0.17), (0.14, -0.17)):
+            d.line((w * 0.675, h * 0.24, w * (0.675 + a), h * (0.24 + b)), fill="#5B4632", width=4)
+        for k in range(3):
+            x = w * (0.12 + 0.15 * k)
+            d.polygon([(x - w * 0.07, h * 0.62), (x, h * 0.46), (x + w * 0.07, h * 0.62)], fill="#FBFBF7")
+    lettering(s, 17 * K, 1 * K, 14 * K, 11 * K, postcard)
+
+    def shut(d, w, h):
+        d.rectangle((0, 0, w, h), fill="#E9C64A")
+        middle(d, (0, 0, w, h), "CHIUSO", BOLD, int(h * 0.72), INK)
+    lettering(s, 17 * K, 14 * K, 12 * K, 4 * K, shut)
+    s.save(W3)
+
+
+def home():
+    """What one keeps things in at home (phase 29 [AR-18]): the narrow cabinet with its key, the small safe behind the picture; and the photograph of the grandfather [AR-20]."""
+    p = Piece("armadietto_fucili", M, W3, ao=False)
+    slab(p, "corpo", (1.6, 0.8, 7), (14.4, 30.8, 16), AT["OLIVE_D"], ALL), slab(p, "zoccolo", (2.2, 0, 7.6), (13.8, 0.8, 15.6), AT["DARK"], SIDES), slab(p, "cima", (1.2, 30.8, 6.4), (14.8, 31.8, 16), AT["WOOD"], ALL)
+    slab(p, "anta", (2.3, 1.6, 6.5), (13.7, 30, 7), AT["OLIVE"], "north east west up down")
+    slab(p, "riquadro", (3.7, 17.4, 6.3), (12.3, 28.4, 6.5), AT["OLIVE_D"], "north east west up down"), slab(p, "riquadro_b", (3.7, 3.2, 6.3), (12.3, 14.2, 6.5), AT["OLIVE_D"], "north east west up down")
+    for k, y in enumerate((4, 26)):
+        p.box("cerniera_%d" % k, (13.4, y, 6.0), (14.3, y + 2, 7), AT["DARK"], ALL)
+    p.box("piastra", (3.2, 14.6, 6.1), (6.0, 16, 6.5), AT["YELLOW"], ALL), p.box("piastra_b", (3.2, 16, 6.1), (6.0, 17.2, 6.5), AT["YELLOW"], ALL), p.box("toppa", (4.4, 15.2, 6.0), (4.9, 16, 6.1), AT["DARK"], "north")
+    p.box("chiave", (4.45, 15.35, 4.4), (4.85, 15.75, 6.0), AT["ALU"], ALL), p.box("anello", (4.0, 14.3, 4.2), (5.3, 15.6, 4.5), AT["ALU"], ALL), p.box("nastro", (4.4, 11.8, 4.25), (4.9, 14.3, 4.45), AT["RED"], ALL)
+    scritto(p, "targhetta", 7.4, 11.8, 21.6, 23.2, 6.1, (17, 14, 29, 18), 0.2, AT["YELLOW"], W=W3)
+    p.write()
+    p = Piece("cassaforte_muro", M, W3, ao=False)
+    slab(p, "nicchia", (2.6, 3.6, 13.6), (13.4, 13.4, 16), AT["GREY"], ALL), slab(p, "porta", (3.6, 4.6, 12.9), (12.4, 12.4, 13.6), AT["STEEL"], "north east west up down")
+    p.box("disco", (8.4, 7.2, 12.4), (11.2, 10, 12.9), AT["DARK"], ALL), p.box("disco_b", (9.2, 8, 12.1), (10.4, 9.2, 12.4), AT["ALU"], ALL), p.box("tacca", (9.6, 9.3, 12.35), (10, 9.9, 12.4), AT["RED"], "north")
+    p.box("maniglia", (5.2, 6.6, 12.2), (5.9, 10.6, 12.7), AT["ALU"], ALL), p.box("maniglia_perno", (5.2, 8.2, 12.7), (5.9, 9, 12.9), AT["ALU"], ALL)
+    # the picture that hid it, swung open on the left as one looks at it
+    slab(p, "quadro", (13.7, 3, 4.4), (14.5, 14, 15.8), AT["WOOD"], ALL), p.box("tela", (13.5, 4, 5.4), (13.7, 13, 14.8), AT["PAPER"], "west", {"west": R(W3, 17 * K, 1 * K, 31 * K, 12 * K)}), p.box("retro", (14.5, 4, 5.4), (14.6, 13, 14.8), AT["BROWN"], "east")
+    p.write()
+    p = Piece("foto_nonno", M, W3, ao=False)
+    slab(p, "cornice", (2.4, 1.2, 14.9), (13.6, 15.2, 16), AT["BROWN"], ALL), slab(p, "passepartout", (3.4, 2.2, 14.7), (12.6, 14.2, 14.9), AT["CREAM"], "north east west up down")
+    p.box("fotografia", (4.0, 2.7, 14.6), (12.0, 13.7, 14.7), AT["PAPER"], "north", {"north": R(W3, 1 * K, 1 * K, 15 * K, 19 * K)})
+    p.box("chiodo", (7.7, 15.2, 15.2), (8.3, 15.8, 16), AT["ALU"], ALL), p.box("rametto", (9.6, 13.4, 14.3), (13.0, 13.9, 14.6), AT["OLIVE"], ALL), p.box("foglia_a", (10.2, 13.9, 14.2), (11.4, 14.4, 14.5), AT["OLIVE"], ALL), p.box("foglia_b", (11.8, 12.9, 14.2), (13.0, 13.4, 14.5), AT["OLIVE"], ALL)
+    p.write()
+
+
 if __name__ == "__main__":
     draft.OUT = os.path.join(PACK, "models", "block", "tiro")
     shutil.rmtree(draft.OUT, ignore_errors=True)
     os.makedirs(draft.OUT, exist_ok=True)
-    words(), words2()
+    words(), words2(), words3()
     pieces()
+    home()
     print("drafts in", draft.OUT, len(os.listdir(draft.OUT)))

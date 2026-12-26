@@ -61,6 +61,12 @@ final class OpzioniArmi implements DialogueOptions.Provider {
 		return r.profession() == Profession.MEDICO && r.activity == Activity.WORK && Turni.ruolo(r.id()) == null && Custodi.chiave(r.id()) == null;
 	}
 
+	/** Whether somebody stands in a station, or before it. */
+	private static boolean inCaserma(CittadinoEntity npc) {
+		int[] at = it.trapanimafia.justice.Caserme.vicina(npc.getX(), npc.getZ());
+		return at != null && Math.hypot(at[0] - npc.getX(), at[1] - npc.getZ()) < 32;
+	}
+
 	@Override
 	public boolean alone(ServerPlayer p, CittadinoEntity npc, Resident r) {
 		return Sezione.parte(r.id()).startsWith("commissione");
@@ -110,6 +116,14 @@ final class OpzioniArmi implements DialogueOptions.Provider {
 			out.add(o("licenze_quanto", 1));
 		} else if (Custodi.ruolo(r.id()).equals("accertamenti")) {
 			out.add(o("accertamenti", 0));
+		} else if (Nonno.suo(p, r)) {
+			out.add(o("nonno", 7));
+		} else if (Prestito.chiede(p, r)) {
+			out.add(o("prestito_come", 7));
+			out.add(o("prestito_no", 8));
+			out.add(o("prestito_si", 9));
+		} else if (r.profession() == Profession.CARABINIERE && r.activity == Activity.WORK && !Carte.di(p).daDenunciare().isEmpty() && inCaserma(npc)) {
+			out.add(o("denuncia", 2));
 		} else if (medico(r)) {
 			out.add(o("visita", 9, Money.format(Dati.prezzo("visita"))));
 		} else if (Accertamenti.suDi(p) && (Custodi.ruolo(r.id()).equals("vicino_di_casa") || Accertamenti.vicino(p, r))) {
@@ -219,6 +233,21 @@ final class OpzioniArmi implements DialogueOptions.Provider {
 					TrapaniScheduler.later(16, s -> Visita.apre(p));
 				}
 				return chiude("medico." + how, Money.format(Dati.prezzo("visita")));
+			}
+			case "nonno" -> {
+				TrapaniScheduler.later(12, s -> Pagine.mostra(p, "nonno:"));
+				return chiude("nonno.dice." + Carte.lascito(p).stato().name().toLowerCase(java.util.Locale.ROOT));
+			}
+			case "prestito_come" -> {
+				return r("prestito.come." + (Carte.offerta(p).tieni() ? "tieni" : "prova"));
+			}
+			case "prestito_no", "prestito_si" -> {
+				return Prestito.chiede(p, r) ? chiude("prestito.dice." + Prestito.risponde(p, r, id.endsWith("_si"))) : null;
+			}
+			case "denuncia" -> {
+				boolean late = Licenze.denuncia(p, day);
+				p.level().playSound(null, p.blockPosition(), ArmiSuoni.TIMBRO, net.minecraft.sounds.SoundSource.PLAYERS, 0.8f, 1);
+				return chiude("denuncia." + (late ? "tardi" : "fatta"));
 			}
 			case "vicino" -> {
 				return r("vicino." + Math.floorMod(r.id().hashCode() + (int) day, 5));

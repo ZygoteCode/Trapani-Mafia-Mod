@@ -95,6 +95,11 @@ public record JusticeData(List<Offence> record, int nextId, int detentionLeft, S
 		return new JusticeData(List.copyOf(l), nextId, detentionLeft, savedMode, cell, convictions);
 	}
 
+	/** One offence that has been decided on its own. */
+	public JusticeData with(int id, String status, String outcome) {
+		return new JusticeData(record.stream().map(o -> o.id() == id ? o.with(status, outcome) : o).toList(), nextId, detentionLeft, savedMode, cell, convictions);
+	}
+
 	public JusticeData charge() {
 		List<Offence> l = new ArrayList<>(record.size());
 		for (Offence o : record) {

@@ -119,9 +119,11 @@ def flat(colour, **more):
 HINGE = (16, 12.6, 18)
 
 
-def two_barrels(name, open_=False, shells=0):
-    """Side by side, a straight walnut stock, a bright action with an olive branch. Open, the barrels hang from their hinge and one sees into them; {@code shells} is how many are in."""
-    t = Thing(name, 2901, 256, unit=0.5)
+def two_barrels(name, open_=False, shells=0, old=False):
+    """Side by side, a straight walnut stock, a bright action with an olive branch. Open, the barrels hang from their hinge and one sees into them; {@code shells} is how many are in. {@code old}: that of the grandfather, brown barrels,
+    a dull action, pale wood where the hand has been, a leather cheek sewn by hand, a small brass plate without a name."""
+    t = Thing(name, 2951 if old else 2901, 256, unit=0.5)
+    WALNUT, BLUED, SILVER = (hexc("#7A5232"), hexc("#46382F"), hexc("#94917F")) if old else (globals()["WALNUT"], globals()["BLUED"], globals()["SILVER"])
     down = (-30, 0, 0, HINGE) if open_ else None
 
     def breech(paint):
@@ -140,7 +142,7 @@ def two_barrels(name, open_=False, shells=0):
         for k in range(shells):
             x = 16.55 if k == 0 else 13.25
             t.box("colpo_%d" % k, (x, 16.6, 16.4), (2.2, 2.2, 2.5), lambda side, i, j, w, h: (shade(SILVER, 0.7) if i == j == 1 else BRASS) if side == "back" else shade(BRASS, 1.0 if side != "down" else 0.7), down)
-    t.box("bascula", (13.0, 11.6, 18), (6, 7.2 if not open_ else 5.4, 9.4), engraved(), dense=3)
+    t.box("bascula", (13.0, 11.6, 18), (6, 7.2 if not open_ else 5.4, 9.4), engraved(SILVER), dense=3)
     if open_:  # the standing breech, with the two pins
         t.box("culatta", (13.0, 17, 24), (6, 1.9, 3.4), lambda side, i, j, w, h: shade(SILVER, 0.6) if side == "front" and i in (1, 4) else shade(SILVER, {"up": 1.08}.get(side, 0.95)))
     t.box("chiave", (15.4, 18.5, 22), (1.2, 0.7, 7), flat(STEEL), (0, 24 if open_ else 0, 0, (16, 19, 23)))
@@ -153,7 +155,13 @@ def two_barrels(name, open_=False, shells=0):
     t.box("dorso", (13.9, 9.4, 34.4), (4.2, 5.6, 23), wood(WALNUT, 9), (7, 0, 0, (16, 15, 34)), dense=2)
     t.box("pancia", (13.8, 6.4, 35.4), (4.4, 5.2, 22), wood(WALNUT, 13, 0.96), (14, 0, 0, (16, 11, 35)), dense=2)
     t.box("pancia_fondo", (13.85, 1.7, 46.4), (4.3, 4.6, 11.2), wood(WALNUT, 17, 0.92), (6, 0, 0, (16, 4, 46)), dense=2)
-    t.box("calciolo", (13.7, -0.4, 57.2), (4.6, 13.2, 1.8), lambda side, i, j, w, h: shade(RUBBER, 0.6 if side in ("right", "left") and i == 0 else 1.0 if side != "down" else 0.7), (4, 0, 0, (16, 6, 57)))
+    if old:
+        leather = hexc("#8A5A34")
+        t.box("guancia_cuoio", (13.55, 7.4, 41), (4.9, 6.2, 11), lambda side, i, j, w, h: hexc("#E2D2AE") if side in ("right", "left") and i in (0, w - 1) and j % 2 == 0 else shade(leather, 0.9 + 0.2 * (dice(i, j, 21) % 5) / 5), (7, 0, 0, (16, 15, 34)), dense=2)
+        t.box("targhetta", (18.05, 4.4, 50), (0.3, 1.8, 3.4), flat(BRASS), (6, 0, 0, (16, 4, 46)))
+        for k, (y, z) in enumerate(((13.9, -6), (4.2, 48))):
+            t.box("anello_%d" % k, (15.5, y - 2.4, z), (1, 1.8, 1), flat(BRASS), down if k == 0 else None)
+    t.box("calciolo", (13.7, -0.4, 57.2), (4.6, 13.2, 1.8), lambda side, i, j, w, h: shade(hexc("#4A3524") if old else RUBBER, 0.6 if side in ("right", "left") and i == 0 else 1.0 if side != "down" else 0.7), (4, 0, 0, (16, 6, 57)))
     return t
 
 
@@ -175,6 +183,26 @@ def fucile_caccia_uno():
 @model
 def fucile_caccia_due():
     return two_barrels("fucile_caccia_due", True, 2)
+
+
+@model
+def fucile_nonno_in_mano():
+    return two_barrels("fucile_nonno_in_mano", old=True)
+
+
+@model
+def fucile_nonno_aperto():
+    return two_barrels("fucile_nonno_aperto", True, old=True)
+
+
+@model
+def fucile_nonno_uno():
+    return two_barrels("fucile_nonno_uno", True, 1, old=True)
+
+
+@model
+def fucile_nonno_due():
+    return two_barrels("fucile_nonno_due", True, 2, old=True)
 
 
 # ---------------------------------------------------------------- the carbine
@@ -351,18 +379,19 @@ def held(third, first, gui=None, ground=0.5):
 LONG_THIRD, SHORT_THIRD = ((-9, -17, 0), (0.6, 1.4, -3.0), 0.82), ((-6, -8, 0), (0.2, 1.8, -1.8), 0.7)
 HELD = {
     "fucile_caccia": held(LONG_THIRD, ((6, 12, 0), (0.6, 4.4, -4.6), 0.86)),
+    "fucile_nonno": held(LONG_THIRD, ((6, 12, 0), (0.6, 4.4, -4.6), 0.86)),
     "carabina_tiro": held(LONG_THIRD, ((6, 12, 0), (0.6, 4.2, -4.6), 0.8)),
     "pistola_tiro": held(SHORT_THIRD, ((4, 8, 0), (-0.6, 4.2, -2.4), 0.86)),
     "custodia_lunga": held(((90, 0, 0), (0, -2.6, -2), 0.62), ((0, 10, 0), (2.4, -2.6, -2.2), 0.72)),
     "custodia_corta": held(((90, 0, 0), (0, -2.6, -2), 0.6), ((0, 14, 0), (2.0, -1.8, -2.2), 0.8)),
 }
 # taking aim: the line of the sights before the eye
-AIM = {"fucile_caccia": ((0, 0, 0), (-8.96, 6.0, -7.6), 0.86), "pistola_tiro": ((0, 0, 0), (-8.96, 6.0, -7.0), 0.86)}
+AIM = {"fucile_caccia": ((0, 0, 0), (-8.96, 6.0, -7.6), 0.86), "fucile_nonno": ((0, 0, 0), (-8.96, 6.0, -7.6), 0.86), "pistola_tiro": ((0, 0, 0), (-8.96, 6.0, -7.0), 0.86)}
 SMALL = held(((0, 0, 0), (0, 3, 1), 0.5), ((4, 158, 8), (1.1, 3.2, 1.1), 0.62))
 
 
 def family(name):
-    for f in ("fucile_caccia", "carabina_tiro", "pistola_tiro"):
+    for f in ("fucile_caccia", "fucile_nonno", "carabina_tiro", "pistola_tiro"):
         if name.startswith(f):
             return f
     return name
@@ -413,7 +442,7 @@ def one(name):
 
 def choices():
     """The definitions: the icon in the windows, the case when it is in its case, the open one while it is being loaded, the one of who takes aim."""
-    for gun, case_, states in (("fucile_caccia", "custodia_lunga", {2: "fucile_caccia_aperto", 3: "fucile_caccia_uno", 4: "fucile_caccia_due"}), ("carabina_tiro", "custodia_lunga", {5: "carabina_tiro_vuota"}), ("pistola_tiro", "custodia_corta", {5: "pistola_tiro_vuota"})):
+    for gun, case_, states in (("fucile_caccia", "custodia_lunga", {2: "fucile_caccia_aperto", 3: "fucile_caccia_uno", 4: "fucile_caccia_due"}), ("fucile_nonno", "custodia_lunga", {2: "fucile_nonno_aperto", 3: "fucile_nonno_uno", 4: "fucile_nonno_due"}), ("carabina_tiro", "custodia_lunga", {5: "carabina_tiro_vuota"}), ("pistola_tiro", "custodia_corta", {5: "pistola_tiro_vuota"})):
         ready = one(gun + "_in_mano")
         if gun in AIM:
             r, m, s = AIM[gun]

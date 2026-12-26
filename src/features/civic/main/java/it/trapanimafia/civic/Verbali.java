@@ -21,7 +21,7 @@ import java.util.UUID;
  * ticket. Each ticket has its kind, its street, the amount and the day; paid within five days it costs thirty per cent less, as the highway code allows;
  * one pays at the post office.
  */
-final class Verbali {
+public final class Verbali {
 	/** Within how many days the reduction holds, and how much it takes off. */
 	static final int REDUCED_DAYS = 5;
 	static final double REDUCTION = 0.3;
@@ -47,7 +47,7 @@ final class Verbali {
 	}
 
 	/** The kinds with no reduction: driving without the licence (phase 19 [UL-22]) is not an ordinary ticket; the true rules to be checked. */
-	static final java.util.Set<String> WHOLE = java.util.Set.of("senza_patente");
+	static final java.util.Set<String> WHOLE = java.util.Set.of("senza_patente", "armi_decreto");
 
 	/** What a ticket costs on a day: thirty per cent less within five days of it. Pure. */
 	static long due(long amount, long issued, long day) {
@@ -65,12 +65,17 @@ final class Verbali {
 
 	/** A new ticket: written down, and the phone of who gets it says what and how much, with the reduction. */
 	static void issue(ServerPlayer p, String kind, String street, long amount) {
+		issue(p, kind, street, amount, "trapani_mafia.controparte.polizia_municipale", "vigili");
+	}
+
+	/** The same from another office: who writes, and under which name the phone keeps it (phase 29 [AR-28]). */
+	public static void issue(ServerPlayer p, String kind, String street, long amount, String from, String sender) {
 		ServerLevel city = (ServerLevel) p.level();
 		long day = CityCalendar.day(city.getOverworldClockTime());
 		List<Verbale> open = new ArrayList<>(data(city).open());
 		open.add(new Verbale(p.getUUID(), kind, street, amount, day));
 		city.getServer().overworld().setAttached(CivicFeature.VERBALI, new Data(List.copyOf(open)));
-		PhoneService.notify(p, Component.translatable("trapani_mafia.controparte.polizia_municipale"), "vigili", Component.translatable("trapani_mafia.verbali.nuovo." + kind,
+		PhoneService.notify(p, Component.translatable(from), sender, Component.translatable("trapani_mafia.verbali.nuovo." + kind,
 				street, Money.format(amount), Money.format(due(kind, amount, day, day)), REDUCED_DAYS));
 	}
 

@@ -38,7 +38,13 @@ final class Strada {
 					}
 					Pagine.portami(p, Component.translatable("trapani_mafia.armi.visita.dove", doctor.fullName()), doctor.work().x(), doctor.work().z());
 				}
-				case "caccia/questura", "tiro/questura", "caccia/denuncia", "tiro/denuncia", "tiro/trasporto" -> Pagine.portami(p, Component.translatable("trapani_mafia.armi.licenze.titolo"), Licenze.posto().x() + 5, Licenze.posto().z() + 11);
+				case "caccia/denuncia", "tiro/denuncia" -> { // at the nearest station, or at the Questura when that is nearer
+					int[] at = it.trapanimafia.justice.Caserme.vicina(p.getX(), p.getZ());
+					int x = Licenze.posto().x() + 5, z = Licenze.posto().z() + 11;
+					boolean station = at != null && Math.hypot(at[0] - p.getX(), at[1] - p.getZ()) < Math.hypot(x - p.getX(), z - p.getZ());
+					Pagine.portami(p, station ? Component.literal(it.trapanimafia.justice.Caserme.nome(p.getX(), p.getZ())) : Component.translatable("trapani_mafia.armi.licenze.titolo"), station ? at[0] : x, station ? at[1] : z);
+				}
+				case "caccia/questura", "tiro/questura", "tiro/trasporto" -> Pagine.portami(p, Component.translatable("trapani_mafia.armi.licenze.titolo"), Licenze.posto().x() + 5, Licenze.posto().z() + 11);
 				case "caccia/armeria", "tiro/armeria" -> {
 					Armerie.Bottega b = Armerie.vicina(p);
 					it.trapanimafia.world.gen.OurPlaces.Place door = b == null ? null : Armerie.luogo(b);

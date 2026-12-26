@@ -12,6 +12,9 @@ final class Carte {
 	private static AttachmentType<Documenti> documenti;
 	private static AttachmentType<Pratiche> pratiche;
 	private static AttachmentType<Quaderno> quaderno;
+	private static AttachmentType<Fascicolo> fascicolo;
+	private static AttachmentType<Nonno.Lascito> lascito;
+	private static AttachmentType<Prestito.Offerta> offerta;
 
 	private Carte() {
 	}
@@ -20,6 +23,33 @@ final class Carte {
 		documenti = AttachmentRegistry.create(TrapaniIds.id("armi_documenti"), b -> b.persistent(Documenti.CODEC).copyOnDeath());
 		pratiche = AttachmentRegistry.create(TrapaniIds.id("armi_pratiche"), b -> b.persistent(Pratiche.CODEC).copyOnDeath());
 		quaderno = AttachmentRegistry.create(TrapaniIds.id("armi_quaderno"), b -> b.persistent(Quaderno.CODEC).copyOnDeath());
+		fascicolo = AttachmentRegistry.create(TrapaniIds.id("armi_fascicolo"), b -> b.persistent(Fascicolo.CODEC).copyOnDeath());
+		lascito = AttachmentRegistry.create(TrapaniIds.id("armi_lascito"), b -> b.persistent(Nonno.Lascito.CODEC).copyOnDeath());
+		offerta = AttachmentRegistry.create(TrapaniIds.id("armi_prestito"), b -> b.persistent(Prestito.Offerta.CODEC).copyOnDeath());
+	}
+
+	static Fascicolo fascicolo(ServerPlayer p) {
+		return fascicolo == null ? Fascicolo.VUOTO : p.getAttachedOrElse(fascicolo, Fascicolo.VUOTO);
+	}
+
+	static void salva(ServerPlayer p, Fascicolo f) {
+		p.setAttached(fascicolo, f);
+	}
+
+	static Nonno.Lascito lascito(ServerPlayer p) {
+		return lascito == null ? Nonno.NIENTE : p.getAttachedOrElse(lascito, Nonno.NIENTE);
+	}
+
+	static void salva(ServerPlayer p, Nonno.Lascito l) {
+		p.setAttached(lascito, l);
+	}
+
+	static Prestito.Offerta offerta(ServerPlayer p) {
+		return offerta == null ? Prestito.NIENTE : p.getAttachedOrElse(offerta, Prestito.NIENTE);
+	}
+
+	static void salva(ServerPlayer p, Prestito.Offerta o) {
+		p.setAttached(offerta, o);
 	}
 
 	static Quaderno quaderno(ServerPlayer p) {

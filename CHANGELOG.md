@@ -20,6 +20,11 @@
 - **Il circolo del piattello Ventobasso**: cinque pedane, tre macchine nella fossa, venticinque piattelli arancioni contro il cielo. Partono da soli un attimo dopo che hai preso la mira. Nel resto del tempo si mangia.
 - **Tre armerie**, a Trapani, Marsala e Alcamo. Prima i documenti, poi il registro, poi la custodia chiusa: in quest'ordine, anche con i cugini. In vetrina, solo un giubbino arancione.
 - **Il registro sul banco** si può leggere. C'è scritto chi ha comprato che cosa, e la Questura lo legge anche lei.
+- **Sotto chiave**: un armadietto verde con la chiave, o una cassaforte dietro al quadro delle saline. Quello che lasci in giro la notte, qualcuno in casa lo nota. La terza volta può non esserci più.
+- **Il baule**: la custodia ci sta, e al posto di blocco la guardano. «Tutto in ordine.» Quasi con dispiacere.
+- **Il fucile del nonno**: in fondo all'armadio, in una coperta, con una fotografia. La famiglia chiede a te. La risposta giusta comincia con i Carabinieri e finisce con la fotografia appesa in casa tua.
+- **«Te lo presto fino a domenica»**: non si presta, nemmeno a un fratello. Un amico te lo chiederà comunque.
+- **Denuncia entro tre giorni**, in Questura o dal carabiniere in stazione. La ricevuta va con le bollette importanti.
 - **Quaderno di tiro e kit di pulizia**: i fogli migliori restano scritti, e anche le note del direttore.
 
 ### Forze armate, servizio civile, aiuto alla città (fase 28)

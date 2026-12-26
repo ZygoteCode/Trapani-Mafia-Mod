@@ -50,6 +50,16 @@ public final class CartaItem extends Item {
 		return out;
 	}
 
+	/** The receipt of a declaration [AR-17]: whose, which number, on which day. */
+	static ItemStack ricevuta(String name, int number, long day) {
+		ItemStack out = new ItemStack(ArmiFeature.CARTA);
+		out.set(TIPO, RICEVUTA);
+		out.set(STAMPA, new Stampa(name.length() > 40 ? name.substring(0, 40) : name, number, day));
+		return out;
+	}
+
+	static final String RICEVUTA = "denuncia";
+
 	@Override
 	public Component getName(ItemStack stack) {
 		String kind = stack.get(TIPO);
@@ -59,7 +69,11 @@ public final class CartaItem extends Item {
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> lines, TooltipFlag flag) {
 		Stampa s = stack.get(STAMPA);
-		if (s != null) {
+		if (s != null && RICEVUTA.equals(stack.get(TIPO))) {
+			lines.accept(Component.literal(s.nome).withStyle(ChatFormatting.GRAY));
+			lines.accept(Component.literal(Carica.scritta(s.numero)).withStyle(ChatFormatting.DARK_GRAY));
+			lines.accept(Component.translatable("trapani_mafia.armi.dice.presentata", Agenda.data(s.al)).withStyle(ChatFormatting.DARK_GRAY));
+		} else if (s != null) {
 			lines.accept(Component.literal(s.nome).withStyle(ChatFormatting.GRAY));
 			lines.accept(Component.translatable("trapani_mafia.armi.dice.numero", s.numero).withStyle(ChatFormatting.DARK_GRAY));
 			lines.accept((s.al == Long.MAX_VALUE ? Component.translatable(PaginaDocumenti.K + "sempre") : Component.translatable("trapani_mafia.armi.dice.fino", Agenda.data(s.al - 1))).copy().withStyle(ChatFormatting.DARK_GRAY));

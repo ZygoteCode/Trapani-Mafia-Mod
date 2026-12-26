@@ -811,7 +811,7 @@ Un modulo con interruttori (`armi.*`, spento nella build pubblica e nella modali
 ✅ (26 dicembre 2026, v0.11.0; [ARMI.md](ARMI.md); prezzi, orari e punteggi di gioco, `verificato: false`) L'armeria con licenza, il registro e gli orari [AR-12]: tre, a Trapani, Marsala e Alcamo; la sezione del Tiro a Segno e il poligono con il direttore di tiro [AR-13]; le gare di tiro a segno e il campo di tiro a volo [AR-14, AR-15]. Scelte: tutti luoghi inventati, con nomi controllati; con il modulo spento non vengono generati; si vince solo stima, una coppa e una coccarda; ai piattelli si va con il proprio fucile. Il furto in un'armeria arriva con le indagini [AR-30].
 
 **Casa, trasporto, famiglia**
-⏳ La denuncia di detenzione entro tre giorni, la custodia in casa, il trasporto con il posto di blocco [AR-17, AR-18, AR-19]; il fucile del nonno e il prestito tra amici [AR-20, AR-21].
+✅ (26 dicembre 2026, v0.11.0; [ARMI.md](ARMI.md); multe e tempi di gioco, `verificato: false`) La denuncia di detenzione entro tre giorni, la custodia in casa, il trasporto con il posto di blocco [AR-17, AR-18, AR-19]; il fucile del nonno e il prestito tra amici [AR-20, AR-21]. Scelte: quello che è in tasca, nella sua custodia, va bene anche di notte; i reati del modulo arrivano a piede libero con un decreto del giudice, senza inseguimenti; il baule c'è solo per queste cose, nell'utilitaria e nel fuoristrada.
 
 **La caccia**
 ⏳ Il calendario venatorio in dati, la fauna cacciabile e quella tutelata, gli ATC e le zone vietate, il mattino della caccia, la cacciagione in cucina e la battuta a squadre [AR-22, AR-23, AR-24, AR-25, AR-26, AR-27]; la sospensione del calendario [AR-43].

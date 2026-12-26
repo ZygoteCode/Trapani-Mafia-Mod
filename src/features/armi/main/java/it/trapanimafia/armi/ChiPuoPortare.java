@@ -36,7 +36,7 @@ public final class ChiPuoPortare {
 
 	/** What there is to say: yes, or the first thing that is wrong. */
 	public enum Perche {
-		SI, DI_SERVIZIO, NON_DENUNCIATA, SENZA_LICENZA, LICENZA_SCADUTA, LICENZA_SOSPESA, FUORI_CUSTODIA, LUOGO_VIETATO, NON_QUI, SENZA_TESSERA, SENZA_MANEGGIO, SENZA_TESSERINO, SENZA_ASSICURAZIONE, SENZA_TRASPORTO, CHIUSA;
+		SI, DI_SERVIZIO, NON_TUA, NON_DENUNCIATA, SENZA_LICENZA, LICENZA_SCADUTA, LICENZA_SOSPESA, FUORI_CUSTODIA, LUOGO_VIETATO, NON_QUI, SENZA_TESSERA, SENZA_MANEGGIO, SENZA_TESSERINO, SENZA_ASSICURAZIONE, SENZA_TRASPORTO, CHIUSA;
 
 		public boolean si() {
 			return this == SI;
@@ -92,6 +92,9 @@ public final class ChiPuoPortare {
 			// on the way: with a licence always; without one only the thing just bought or inherited, home and to be declared; that of the range with the paper for the journey
 			if (late) {
 				return Perche.NON_DENUNCIATA;
+			}
+			if (paper.si() && own == null && c.luogo == Luogo.STRADA) {
+				return Perche.NON_TUA; // lent, found: it is written down as nobody's, or as somebody else's
 			}
 			if (paper.si()) {
 				return c.arma.famiglia() == Famiglia.TIRO && own != null && own.inRegola() && !c.carte.ha(Documento.TRASPORTO, c.giorno) && c.luogo == Luogo.STRADA ? Perche.SENZA_TRASPORTO : Perche.SI;

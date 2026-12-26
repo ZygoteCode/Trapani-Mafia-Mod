@@ -1,0 +1,79 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "gui",
+          "on_shelf"
+        ],
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:component",
+          "component": "trapani_mafia:arma_aspetto",
+          "cases": [
+            {
+              "when": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "trapani_mafia:item/custodia_lunga_icona"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "trapani_mafia:item/fucile_nonno"
+          }
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:select",
+      "property": "minecraft:component",
+      "component": "trapani_mafia:arma_aspetto",
+      "cases": [
+        {
+          "when": 1,
+          "model": {
+            "type": "minecraft:model",
+            "model": "trapani_mafia:item/custodia_lunga"
+          }
+        },
+        {
+          "when": 2,
+          "model": {
+            "type": "minecraft:model",
+            "model": "trapani_mafia:item/fucile_nonno_aperto"
+          }
+        },
+        {
+          "when": 3,
+          "model": {
+            "type": "minecraft:model",
+            "model": "trapani_mafia:item/fucile_nonno_uno"
+          }
+        },
+        {
+          "when": 4,
+          "model": {
+            "type": "minecraft:model",
+            "model": "trapani_mafia:item/fucile_nonno_due"
+          }
+        }
+      ],
+      "fallback": {
+        "type": "minecraft:condition",
+        "property": "minecraft:using_item",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "trapani_mafia:item/fucile_nonno_mira"
+        },
+        "on_false": {
+          "type": "minecraft:model",
+          "model": "trapani_mafia:item/fucile_nonno_in_mano"
+        }
+      }
+    }
+  }
+}

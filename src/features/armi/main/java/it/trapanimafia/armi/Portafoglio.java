@@ -139,12 +139,12 @@ final class Portafoglio {
 	static List<Passo> caccia(Documenti d, long day) {
 		boolean licence = d.ha(Documento.PORTO_CACCIA, day);
 		return List.of(new Passo("esame", d.ha(Documento.ABILITAZIONE, day)), new Passo("visita", licence || d.ha(Documento.CERTIFICATO_MEDICO, day)), new Passo("questura", licence), new Passo("polizza", d.ha(Documento.ASSICURAZIONE, day)),
-				new Passo("tesserino", d.ha(Documento.TESSERINO, day)), new Passo("armeria", d.armi().stream().anyMatch(a -> a.arma().equals("fucile_caccia"))), new Passo("denuncia", !d.armi().isEmpty() && d.daDenunciare().isEmpty()));
+				new Passo("tesserino", d.ha(Documento.TESSERINO, day)), new Passo("armeria", d.armi().stream().anyMatch(a -> Catalogo.arma(a.arma()).famiglia() == Catalogo.Famiglia.CACCIA)), new Passo("denuncia", !d.armi().isEmpty() && d.daDenunciare().isEmpty()));
 	}
 
 	/** What shooting at paper takes. */
 	static List<Passo> tiro(Documenti d, long day) {
-		boolean own = d.armi().stream().anyMatch(a -> !a.arma().equals("fucile_caccia"));
+		boolean own = d.armi().stream().anyMatch(a -> Catalogo.arma(a.arma()).famiglia() == Catalogo.Famiglia.TIRO);
 		return List.of(new Passo("tessera", d.ha(Documento.TESSERA, day)), new Passo("corso", d.ha(Documento.MANEGGIO, day)), new Passo("visita", d.ha(Documento.PORTO_SPORTIVO, day) || d.ha(Documento.CERTIFICATO_MEDICO, day)),
 				new Passo("questura", d.ha(Documento.PORTO_SPORTIVO, day)), new Passo("armeria", own), new Passo("denuncia", own && d.daDenunciare().isEmpty()), new Passo("trasporto", d.ha(Documento.TRASPORTO, day)));
 	}

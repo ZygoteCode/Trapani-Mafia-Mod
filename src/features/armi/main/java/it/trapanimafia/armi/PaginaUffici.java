@@ -123,10 +123,27 @@ final class PaginaUffici {
 		return d.ha(what, day) && d.resta(what, day) > what.giorni / 5;
 	}
 
-	static Pagina licenze(Documenti d, Pratiche q, long day) {
+	/** Whether something that lies in the store may go back to who had it. */
+	static boolean torna(Fascicolo.Deposito one, Documenti d, long day) {
+		Vendita.Esito how = Vendita.arma(d, Catalogo.arma(one.arma()), day);
+		return one.torna() && (how == Vendita.Esito.SI || how == Vendita.Esito.TROPPE);
+	}
+
+	static Pagina licenze(Documenti d, Pratiche q, Fascicolo f, long day) {
 		Pagina.Penna w = new Pagina.Penna().titolo(t("licenze.titolo")).testo(t("licenze.testo"));
 		if (!d.daDenunciare().isEmpty()) {
 			w.riga().avviso(t("licenze.denuncia")).testo(t(d.inRitardo(day) ? "licenze.denuncia.tardi" : "licenze.denuncia.dice", d.daDenunciare().size())).tasto(t("licenze.denuncia.tasto"), "licenze:denuncia");
+		}
+		if (!f.deposito().isEmpty()) {
+			w.riga().avviso(t("licenze.deposito"));
+			for (Fascicolo.Deposito one : f.deposito()) {
+				w.dato(Component.translatable("item.trapani_mafia." + one.arma()), Component.literal(Carica.scritta(one.matricola())));
+				if (torna(one, d, day)) {
+					w.tasto(t("licenze.deposito.ritira", Money.format(Fascicolo.CUSTODIA)), "licenze:deposito/" + one.matricola());
+				} else {
+					w.piccolo(t(one.torna() ? "licenze.deposito.resta" : "licenze.deposito.mai"));
+				}
+			}
 		}
 		for (Documento what : SERVIZI) {
 			Pratica p = q.di(what);

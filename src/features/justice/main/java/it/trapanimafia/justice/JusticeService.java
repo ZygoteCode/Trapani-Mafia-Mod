@@ -189,6 +189,24 @@ public final class JusticeService {
 		JusticeFeature.save(p, JusticeFeature.data(p).withEvidence(more));
 	}
 
+	/** A charge without an arrest (phase 29 [AR-28]): it is written in the record and nobody looks for anybody; a judge decides on paper ({@link #decreto}), or with everything else when there is a trial first. @return its number in the record */
+	public static int denuncia(ServerPlayer p, String kind, int severity, int witnesses) {
+		JusticeData d = JusticeFeature.data(p);
+		JusticeFeature.save(p, d.add(kind, Math.clamp(severity, 1, 5), Math.max(1, witnesses), RoutinePlanner.day(p.level().getServer().overworld().getOverworldClockTime())));
+		Programma.onReport(p);
+		return d.nextId();
+	}
+
+	/** Decided on paper: a fine and a conviction. @return whether the charge was still open; if not there is nothing to pay */
+	public static boolean decreto(ServerPlayer p, int number, long cents) {
+		JusticeData d = JusticeFeature.data(p);
+		if (d.record().stream().noneMatch(o -> o.id() == number && Offence.REPORTED.equals(o.status()))) {
+			return false;
+		}
+		JusticeFeature.save(p, d.with(number, Offence.CONVICTED, "multa:" + cents).withConviction());
+		return true;
+	}
+
 	/** Records the offence and raises the wanted level. */
 	public static void report(ServerPlayer p, String kind, int severity, int witnesses, boolean byOfficer) {
 		long day = RoutinePlanner.day(p.level().getOverworldClockTime());

@@ -36,7 +36,7 @@ public final class ArmiFeature implements ModInitializer {
 		CartaItem.register();
 	}
 
-	public static final Item PISTOLA = arma("pistola_tiro"), CARABINA = arma("carabina_tiro"), FUCILE = arma("fucile_caccia");
+	public static final Item PISTOLA = arma("pistola_tiro"), CARABINA = arma("carabina_tiro"), FUCILE = arma("fucile_caccia"), FUCILE_NONNO = arma("fucile_nonno");
 	public static final Item SCATOLA_TIRO = scatolaNuova("scatola_tiro"), SCATOLA_CACCIA = scatolaNuova("scatola_caccia");
 	public static final Item CARICATORE = TrapaniItems.register("caricatore_tiro", CaricatoreItem::new, new Item.Properties().stacksTo(1).component(Carica.CONTA, 0));
 	public static final Item BOSSOLO = TrapaniItems.register("bossolo", Item::new, new Item.Properties().stacksTo(32));
@@ -58,7 +58,7 @@ public final class ArmiFeature implements ModInitializer {
 
 	/** The thing of the catalogue with that name. */
 	static Item di(String id) {
-		return id.equals("pistola_tiro") ? PISTOLA : id.equals("carabina_tiro") ? CARABINA : FUCILE;
+		return id.equals("pistola_tiro") ? PISTOLA : id.equals("carabina_tiro") ? CARABINA : id.equals("fucile_nonno") ? FUCILE_NONNO : FUCILE;
 	}
 
 	static Item scatola(String id) {
@@ -83,6 +83,9 @@ public final class ArmiFeature implements ModInitializer {
 		Piattelli.register();
 		Gare.register();
 		Armerie.register();
+		Custodia.register();
+		Controllo.register();
+		Nonno.register();
 		OpzioniArmi.register();
 		Strada.register();
 		ServerPlayNetworking.registerGlobalReceiver(Messaggi.Lascia.TYPE, (m, context) -> Sparo.lascia(context.player(), m.yaw(), m.pitch()));
@@ -132,9 +135,14 @@ public final class ArmiFeature implements ModInitializer {
 				if (now % 100 == 13) {
 					Licenze.decide(p, day, hour);
 					Gare.premia(p, day, hour);
+					Custodia.tick(p, day, hour);
+					Provvedimenti.tick(p, day, hour);
+					Nonno.tick(p, day, hour);
+					Prestito.tick(p, day, hour);
 					if (hour >= 8 && hour < 12 && AVVISATI.getOrDefault(p.getUUID(), -1L) != day) {
 						AVVISATI.put(p.getUUID(), day);
 						Armerie.avvisa(p, day);
+						Licenze.ricorda(p, day);
 					}
 				}
 			}
