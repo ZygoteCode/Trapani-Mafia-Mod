@@ -15,7 +15,6 @@ abstract class PalazzoObliquo extends Palazzo {
 	protected final boolean south;
 	protected final Storeys storeys;
 	protected final Mobilia mobilia = new Mobilia();
-	protected static final String NEON = "trapani_mafia:plafoniera_neon[facing=north,lit=true]";
 	/** The first and the last column of the front: the corners may be a column by themselves. */
 	private final int west, east;
 

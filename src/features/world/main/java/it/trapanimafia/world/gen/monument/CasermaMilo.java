@@ -266,7 +266,10 @@ final class CasermaMilo extends Monument {
 			c.set(PIANO, room && Math.floorMod(x, 4) == 1 && Math.floorMod(z, 4) == 0 ? LUCE : TETTO);
 		}
 		if (above) {
-			c.set(PIANO, c.get(PIANO).equals(LUCE) ? LUCE : z >= 840 || x >= 5681 || z <= 813 ? GRES : GRANIGLIA).clear(PIANO + 1, ALTO - 1);
+			if (c.get(PIANO).equals(LUCE) && (c.get(PIANO - 1) == null || c.get(PIANO - 1).equals(AIR))) {
+				c.set(PIANO - 1, NEON);
+			}
+			c.set(PIANO, z >= 840 || x >= 5681 || z <= 813 ? GRES : GRANIGLIA).clear(PIANO + 1, ALTO - 1);
 			if (x == 5678 && z >= 816 && z <= 821) {
 				c.set(PIANO + 1, "minecraft:glass_pane[north=true,south=true]");
 			}

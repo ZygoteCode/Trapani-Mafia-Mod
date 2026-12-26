@@ -176,6 +176,20 @@ def simulator():
     deep(p, 2)
 
 
+def leaf():
+    """A step of the leaf that shuts the gate of a yard at night (phase 28 [FA-5]): as many of them as one needs side by side, with no seam; green bars, two rails, a wheel in its groove."""
+    p = Piece("anta_caserma", M, ao=False)
+    slab(p, "guida", (0, 0, 7.4), (16, 0.6, 9.4), AT["STEEL"], ALL)
+    for name, y, h in (("sotto", 1.6, 2.2), ("sopra", 26.4, 1.8)):
+        slab(p, "traverso_" + name, (0, y, 7.6), (16, y + h, 9.2), AT["GREEN_D"], "north south up down")
+    for k in range(4):
+        x = 1.2 + 4 * k
+        slab(p, "sbarra_%d" % k, (x, 3.8, 7.8), (x + 1.4, 26.4, 9.0), AT["GREEN_D"], SIDES), p.box("punta_%d" % k, (x, 28.2, 7.8), (x + 1.4, 30.4, 9.0), AT["GREEN_D"], ALL)
+    slab(p, "piatto", (0, 14.2, 7.5), (16, 15.8, 7.8), AT["GREEN_D"], "north up down"), slab(p, "piatto_dietro", (0, 14.2, 9.0), (16, 15.8, 9.3), AT["GREEN_D"], "south up down")
+    p.box("ruota", (7, 0.3, 7.7), (9, 2.2, 9.1), AT["DARK"], ALL)
+    p.write()
+
+
 def paper():
     """The frame of the paper target: two laths in the ground, the card, the sheet with its circles."""
     p = Piece("bersaglio_carta", M, W, ao=False)
@@ -316,7 +330,7 @@ def store():
 
 
 def pieces():
-    paper(), vehicle(), drums(), bench(), sign(), plaque(), track(), store(), fields(), simulator()
+    paper(), vehicle(), drums(), bench(), sign(), plaque(), track(), store(), fields(), simulator(), leaf()
 
 
 if __name__ == "__main__":

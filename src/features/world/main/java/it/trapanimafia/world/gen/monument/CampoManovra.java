@@ -370,7 +370,7 @@ public final class CampoManovra extends Monument {
 		if (in) {
 			c.set(0, FONDO_CEMENTO);
 			if (v == RIMESSA_V0 || end) {
-				c.set(1, ZOCCOLO).fill(2, BASSO - 1, STUCCO);
+				parete(c, STUCCO, v == RIMESSA_V0 ? 0 : u == RIMESSA_U0 ? 1 : 3, 1, BASSO - 1, y -> "calce");
 				if (v == RIMESSA_V0 && !end && Math.floorMod(u - RIMESSA_U0, 7) == 3) {
 					c.set(4, "trapani_mafia:finestra_ferro[facing=" + zona.lato(2) + "]");
 				}
@@ -399,7 +399,7 @@ public final class CampoManovra extends Monument {
 		if (in) {
 			c.set(0, FONDO_CEMENTO);
 			if (side || end) {
-				c.set(1, ZOCCOLO).fill(2, BASSO - 1, STUCCO);
+				parete(c, STUCCO, v == OFFICINA_V0 ? 0 : v == OFFICINA_V1 ? 2 : u == OFFICINA_U0 ? 1 : 3, 1, BASSO - 1, y -> "calce");
 				if (side && end) {
 					c.fill(1, BASSO - 1, CEMENTO);
 				}
@@ -432,6 +432,18 @@ public final class CampoManovra extends Monument {
 		}
 	}
 
+	/** A wall between two heights, rusticated at its foot, with the face that looks inside dressed. */
+	private void parete(Column c, String wall, int turn, int from, int to, java.util.function.IntFunction<String> finish) {
+		for (int y = from; y <= to; y++) {
+			c.set(y, vestito(y == 1 ? ZOCCOLO : wall, finish.apply(y), zona.way(turn)));
+		}
+	}
+
+	/** What the rooms of the low building wear: the washable band, tiles in the first aid. */
+	private static String veste(int u, int y) {
+		return u > 30 && y <= 2 ? "piastrelle" : y == 1 ? "banda" : "calce";
+	}
+
 	private void porta(Column c, int turn) {
 		String leaf = "trapani_mafia:porta_verde[facing=" + zona.lato(turn) + ",hinge=left,open=false,half=";
 		c.set(1, leaf + "lower]").set(2, leaf + "upper]");
@@ -444,6 +456,9 @@ public final class CampoManovra extends Monument {
 		c.set(0, wall ? CEMENTO : u < 14 || u > 30 ? GRES : GRANIGLIA);
 		if (wall) {
 			c.set(1, ZOCCOLO).fill(2, 4, corner ? PIETRA : OCRA);
+			if (!corner) {
+				parete(c, OCRA, v == CASA_V0 ? 0 : v == CASA_V1 ? 2 : u == CASA_U0 ? 1 : 3, 1, 4, y -> veste(u, y));
+			}
 			if (v == CASA_V1 && (u == 19 || u == 32)) {
 				porta(c, 0);
 			}
@@ -451,7 +466,12 @@ public final class CampoManovra extends Monument {
 				porta(c, 3);
 			}
 		} else if (inner) {
-			c.fill(1, 4, BIANCO);
+			for (int y = 1; y <= 4; y++) {
+				String[] f = {"calce", "calce", "calce", "calce"};
+				f[zona.way(1)] = veste(u + 1, y);
+				f[zona.way(3)] = veste(u - 1, y);
+				c.set(y, tramezzo(f));
+			}
 			if (v == 15 && u != 30) {
 				String leaf = "trapani_mafia:porta_interna_noce[facing=" + zona.lato(1) + ",hinge=left,open=false,half=";
 				c.set(1, leaf + "lower]").set(2, leaf + "upper]");
@@ -508,9 +528,7 @@ public final class CampoManovra extends Monument {
 	private void arreda() {
 		// -- the gate, as those of the yards
 		metti("garitta", 5, 1, 3, 2, 1, 3).metti("sbarra_caserma", 3, 1, 2, 2, 8, 1).metti("targa_terrequiete", 9, 2, -1, 2, 3, 1);
-		for (int k = 0; k < 4; k++) {
-			metti("cancello_scorrevole", -6 - k, 1, 1, 2, 1, 2);
-		}
+		// the leaf that slides comes and goes with the hours (forze/Cancelli)
 		// -- the open ground
 		metti("asta_bandiera", 0, 1, ZonaMilitare.ASTA_V, 2, 1, 9);
 		for (int[] at : new int[][] {{-61, 20, 1}, {-14, 20, 1}, {17, 46, 3}, {-79, 46, 1}}) {

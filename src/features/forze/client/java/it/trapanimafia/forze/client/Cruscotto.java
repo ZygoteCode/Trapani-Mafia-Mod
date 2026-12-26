@@ -66,7 +66,7 @@ public final class Cruscotto {
 			double[] w = a.verso();
 			disegna(t, g.guiWidth(), g.guiHeight(), new Quadro(a, Mira.schermo(new double[] {a.x() + w[0] * 200, a.y() + w[1] * 200, a.z() + w[2] * 200}, eye.x, eye.y, eye.z, camera.yRot(), camera.xRot(), fov, g.guiWidth(), g.guiHeight()),
 					goal == null ? null : Mira.schermo(goal, eye.x, eye.y, eye.z, camera.yRot(), camera.xRot(), fov, g.guiWidth(), g.guiHeight()), goal == null ? 0 : verso(a.x(), a.z(), camera.yRot(), goal[0], goal[2]),
-					goal == null ? 0 : (int) Math.round(Math.sqrt(Math.pow(goal[0] - a.x(), 2) + Math.pow(goal[1] - a.y(), 2) + Math.pow(goal[2] - a.z(), 2))), under, follows ? Math.min(1, r.tenuti() / 460.0) : -1, Pilotaggio.bordo(a)));
+					goal == null ? 0 : (int) Math.round(Math.sqrt(Math.pow(goal[0] - a.x(), 2) + Math.pow(goal[1] - a.y(), 2) + Math.pow(goal[2] - a.z(), 2))), under, follows ? Math.min(1, r.tenuti() / (double) Porte.SEGUE) : -1, Pilotaggio.bordo(a)));
 		} else if (mc.player.getVehicle() instanceof BattelloEntity boat && goal != null) {
 			mare(t, g.guiWidth(), g.guiHeight(), Mira.schermo(goal, eye.x, eye.y, eye.z, camera.yRot(), camera.xRot(), fov, g.guiWidth(), g.guiHeight()), verso(boat.getX(), boat.getZ(), camera.yRot(), goal[0], goal[2]), under);
 		}

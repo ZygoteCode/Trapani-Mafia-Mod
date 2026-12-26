@@ -38,6 +38,7 @@ public final class CerimoniaGente {
 		out.addAll(CasermeAperte.cose(day));
 		out.addAll(Civili.cose(day));
 		out.addAll(ProtezioneCivile.cose(day));
+		out.addAll(Cancelli.cose(day));
 		String asked = System.getenv("TRAPANI_CERIMONIA");
 		for (String what : asked == null ? new String[0] : asked.split(";")) {
 			if (what.startsWith("pioggia@")) {

@@ -8,5 +8,5 @@ Scritto da `TerritorioTest` (fase 8 della roadmap) dai dati della città che il 
 - Edifici dentro il comune: 5533, di cui 0 fuori dalla regione.
 
 ## Le strade che si guidano
-- Strade percorribili in auto in tutta la regione: 3883 pezzi, 749 km; dentro il comune 277 km.
+- Strade percorribili in auto in tutta la regione: 3873 pezzi, 747 km; dentro il comune 276 km.
 - Unite in un'unica rete: 99,9% dei chilometri del comune; pezzi staccati più lunghi di 50 m: 1.

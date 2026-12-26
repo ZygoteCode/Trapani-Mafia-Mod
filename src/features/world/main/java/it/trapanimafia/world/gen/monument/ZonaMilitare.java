@@ -219,7 +219,7 @@ public final class ZonaMilitare extends Monument {
 	static void cancello(int u, int v, int left, int right, Column c) {
 		int side = Math.abs(u), fence = u < 0 ? left : right;
 		boolean wall = side >= 6 && side <= 9 && v == 0 || side == 9 && v >= Math.min(0, fence) && v <= Math.max(0, fence);
-		if (v >= 2 && side <= 9) {
+		if (v >= 2 && side <= 9 || v == 1 && side >= 5 && side <= 9) { // behind the walls too, where the leaf runs
 			c.own().clear(1, 8);
 			c.set(0, side <= 3 ? ASFALTO : side <= 5 ? PASSO : ERBA);
 		}
@@ -238,11 +238,40 @@ public final class ZonaMilitare extends Monument {
 		c.set(0, wall ? CEMENTO : GRES);
 		if (wall) {
 			c.set(1, ZOCCOLO).fill(2, 4, corner ? PIETRA : OCRA_Z);
+			if (!corner) {
+				parete(c, OCRA_Z, v == GUARDIA_V0 ? 0 : v == GUARDIA_V1 ? 2 : u == GUARDIA_U0 ? 1 : 3, 1, 4, y -> y == 1 ? "banda" : "calce");
+			}
 			if (u == GUARDIA_U0 && v == 8) {
 				porta(c, 1, 3);
 			}
 		}
 		c.set(5, wall ? PIETRA : (u + v) % 4 == 0 ? LUCE : TETTO).set(6, wall ? "trapani_mafia:copertina" : "trapani_mafia:terrazza_guaina_lastra[type=bottom]");
+	}
+
+	/** A wall between two heights, the lowest block of it rusticated outside, with its inner face dressed: the face that looks towards a side. */
+	private void parete(Column c, String wall, int turn, int from, int to, java.util.function.IntFunction<String> finish) {
+		for (int y = from; y <= to; y++) {
+			c.set(y, vestito(y == 1 ? ZOCCOLO : wall, finish.apply(y), zona.way(turn)));
+		}
+	}
+
+	/** What the rooms of the building wear, by their column and their height: the washable band of all the halls of the State, tiles where one washes, a skirting in the office upstairs. */
+	private static String veste(int u, int y) {
+		boolean foot = y == 1 || y == PIANO + 1;
+		if (y > PIANO && u > 5) {
+			return u > 12 ? y <= PIANO + 3 ? "piastrelle" : "calce" : foot ? "zoccolo" : "calce";
+		}
+		return foot ? "banda" : "calce";
+	}
+
+	/** The wall between the rooms at the two sides of a column. */
+	private void divide(int u, int from, int to, Column c) {
+		for (int y = from; y <= to; y++) {
+			String[] f = {"calce", "calce", "calce", "calce"};
+			f[zona.way(1)] = veste(u + 1, y);
+			f[zona.way(3)] = veste(u - 1, y);
+			c.set(y, tramezzo(f));
+		}
 	}
 
 	/** A door of wood that looks towards a side: 0 ahead, 1 to the right, 2 towards the gate, 3 to the left. */
@@ -275,6 +304,11 @@ public final class ZonaMilitare extends Monument {
 		if (wall) {
 			boolean corner = side == CASA_U && (v == CASA_V0 || v == CASA_V1);
 			c.set(1, ZOCCOLO).fill(2, 4, corner ? PIETRA : OCRA_Z).set(PIANO, PIETRA).fill(PIANO + 1, ALTO - 1, corner ? PIETRA : OCRA_Z).set(ALTO, PIETRA);
+			if (!corner) {
+				int turn = v == CASA_V0 ? 0 : v == CASA_V1 ? 2 : u < 0 ? 1 : 3;
+				parete(c, OCRA_Z, turn, 1, 4, y -> veste(u, y));
+				parete(c, OCRA_Z, turn, PIANO + 1, ALTO - 1, y -> veste(u, y));
+			}
 			if (v == CASA_V0 && side <= 1) { // the way in, an arch without a door
 				c.set(0, GRANIGLIA).clear(1, 3).set(4, side == 1 ? stairs("minecraft:smooth_sandstone", zona.lato(u > 0 ? 1 : 3), true) : AIR);
 				if (side == 0) {
@@ -300,9 +334,14 @@ public final class ZonaMilitare extends Monument {
 	private void piani(int u, int v, Column c) {
 		int side = Math.abs(u);
 		boolean lamp = Math.floorMod(u, 4) == 0 && Math.floorMod(v, 4) == 1;
-		c.set(PIANO, lamp ? LUCE : side <= 4 ? GRANIGLIA : u > 11 ? "trapani_mafia:pavimento_ceramica" : "minecraft:birch_planks").set(ALTO, lamp ? LUCE : TETTO);
+		c.set(PIANO, side <= 4 ? GRANIGLIA : u < 0 ? GRES : u > 12 ? "trapani_mafia:pavimento_ceramica" : "trapani_mafia:pavimento_cementine_scacchi").set(ALTO, TETTO);
+		if (lamp) {
+			c.set(PIANO - 1, NEON).set(ALTO - 1, NEON);
+		}
 		if (side == 5) {
-			c.fill(1, 4, BIANCO).fill(PIANO + 1, ALTO - 1, BIANCO).set(PIANO, TETTO);
+			divide(u, 1, 4, c);
+			divide(u, PIANO + 1, ALTO - 1, c);
+			c.set(PIANO, TETTO);
 			if (v == 41) {
 				portaInterna(c, 1, u > 0 ? 1 : 3);
 			}
@@ -310,7 +349,7 @@ public final class ZonaMilitare extends Monument {
 				portaInterna(c, PIANO + 1, u > 0 ? 1 : 3);
 			}
 		} else if (u == 12) {
-			c.fill(PIANO + 1, ALTO - 1, BIANCO);
+			divide(u, PIANO + 1, ALTO - 1, c);
 			if (v == 43) {
 				portaInterna(c, PIANO + 1, 1);
 			}
@@ -376,7 +415,7 @@ public final class ZonaMilitare extends Monument {
 		boolean front = u == LATO_U0, back = u == LATO_U1, end = v == LATO_V0 || v == LATO_V1, wall = front || back || end;
 		c.set(0, BATTUTO);
 		if (wall) {
-			c.set(1, ZOCCOLO).fill(2, BASSO - 1, STUCCO);
+			parete(c, STUCCO, v == LATO_V0 ? 0 : v == LATO_V1 ? 2 : front ? 3 : 1, 1, BASSO - 1, y -> "calce");
 			boolean post = end || front && v % 5 == 2;
 			if (post && (front || back)) {
 				c.fill(1, BASSO - 1, CEMENTO);
@@ -402,7 +441,11 @@ public final class ZonaMilitare extends Monument {
 		boolean front = u == LATO_U0, back = u == LATO_U1, end = v == LATO_V0 || v == LATO_V1, wall = front || back || end;
 		c.set(0, v < 22 ? GRES : v == 22 ? CEMENTO : "minecraft:birch_planks");
 		if (wall) {
-			c.set(1, ZOCCOLO).fill(2, BASSO - 1, (front || back) && end ? PIETRA : STUCCO);
+			boolean corner = (front || back) && end, stove = back && v < 22; // tiles behind the kitchen
+			c.set(1, ZOCCOLO).fill(2, BASSO - 1, corner ? PIETRA : STUCCO);
+			if (!corner) {
+				parete(c, STUCCO, v == LATO_V0 ? 0 : v == LATO_V1 ? 2 : front ? 1 : 3, 1, BASSO - 1, y -> stove && y <= 3 ? "piastrelle" : y == 1 ? "banda" : "calce");
+			}
 			if (front && (v == 17 || v == 27)) {
 				porta(c, 1, 3);
 			}
@@ -410,9 +453,13 @@ public final class ZonaMilitare extends Monument {
 				c.set(4, "trapani_mafia:finestra_ferro[facing=" + zona.lato(1) + "]");
 			}
 		} else {
-			c.set(BASSO, u % 4 == 0 && v % 4 == 3 ? LUCE : TETTO);
+			c.set(BASSO, u % 4 == 2 && v % 4 == 3 ? LUCE : TETTO);
 			if (v == 22) {
-				c.fill(1, BASSO - 1, BIANCO);
+				for (int y = 1; y < BASSO; y++) {
+					String[] f = {"calce", "calce", "calce", "calce"};
+					f[zona.way(0)] = f[zona.way(2)] = y == 1 ? "banda" : "calce";
+					c.set(y, tramezzo(f));
+				}
 			}
 		}
 		falda(u, v, c, wall);
@@ -502,9 +549,7 @@ public final class ZonaMilitare extends Monument {
 		if (zona.tipo() == ZoneMilitari.Tipo.REGGIMENTO) {
 			metti("targa_reggimento", -6, 2, -1, 2, 3, 1);
 		}
-		for (int k = 0; k < 4; k++) {
-			metti("cancello_scorrevole", -6 - k, 1, 1, 2, 1, 2);
-		}
+		// the leaf that slides comes and goes with the hours (forze/Cancelli)
 		posto(5, 2, 2);
 		// -- the guardhouse
 		finestra(10, GUARDIA_V0, 2, false);

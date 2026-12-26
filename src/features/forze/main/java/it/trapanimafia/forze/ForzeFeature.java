@@ -96,6 +96,7 @@ public final class ForzeFeature implements ModInitializer {
 		AllaStazione.register();
 		Esercitazione.register();
 		Corsi.register();
+		it.trapanimafia.world.live.SetUps.register((long day) -> Cancelli.cose(day));
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
 				long now = level.getGameTime();

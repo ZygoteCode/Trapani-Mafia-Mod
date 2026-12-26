@@ -82,7 +82,7 @@ public final class Porte {
 
 	/** How near one has to be to it and how far at the most; within how many degrees of the nose; for how many ticks. */
 	public static final double VICINO = 14, LONTANO = 95, CONO = 22;
-	static final int SEGUE = 460;
+	public static final int SEGUE = 460;
 	private static final double RX = 1050, RZ = 780, CX = -2900, CZ = -5600, GIRO = 3_900;
 
 	/** Where it is so many ticks after it has been let go: {x, y, z, yaw}. A wide round that undulates, a little slower than the jet at its middle pace. */

@@ -36,6 +36,20 @@ public abstract class Monument {
 			COPPI_VECCHI = "trapani_mafia:coppi_vecchi";
 	/** The steps of a front beside it ({@link Front#t}). */
 	protected static final int FAR = Front.FAR;
+	/** The lamp under a ceiling that is the floor of somebody else: one in the slab would show in it. */
+	protected static final String NEON = "trapani_mafia:plafoniera_neon[facing=north,lit=true]";
+	/** The faces of a wall, in the order of the ways of the grid. */
+	private static final String[] FACCE = {"north", "east", "south", "west"};
+
+	/** A wall with the face that looks into a room dressed as rooms are (IN-04): calce, zoccolo, banda, piastrelle. */
+	protected static String vestito(String wall, String finish, int way) {
+		return wall + "[interno=" + finish + "," + FACCE[way] + "=true]";
+	}
+
+	/** A wall between two rooms, by what its faces wear to the north, east, south and west. */
+	protected static String tramezzo(String[] finish) {
+		return "trapani_mafia:tramezzo[east=" + finish[1] + ",north=" + finish[0] + ",south=" + finish[2] + ",west=" + finish[3] + "]";
+	}
 
 	protected final int index;
 	protected final Building building;

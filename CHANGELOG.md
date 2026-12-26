@@ -5,10 +5,12 @@
 ### Forze armate, servizio civile, aiuto alla città (fase 28)
 - **La caserma in fondo alla via**: recinto, garitta, sbarra, piazzale con la bandiera. Il contorno è quello della mappa; dentro è tutto inventato, e lo stesso dappertutto.
 - **«Signo', di qua non si passa»**: la sentinella te lo dice due volte, poi ti accompagna fuori. Alla terza in un giorno lo sanno i Carabinieri.
+- **Di notte il cancello si chiude**, un quarto d'ora dopo l'ultimo che rientra dalla libera uscita. A piedi si passa ancora, accanto alla garitta. Se hai il permesso.
 - **La bandiera sale alle otto** e scende al tramonto. Con lo scirocco pende da un lato, con il maestrale dall'altro.
 - **Il vicino in divisa**: una quarantina di persone della città lavora in caserma o a Birgi. La mattina escono presto, la sera sono vestiti come tutti.
 - **La tromba delle sei e mezza**: sveglia, bandiera, adunata, silenzio. Si sentono fino a in fondo alla via, meno se il vento tira contro. I motivi sono nostri.
 - **Una giornata intera oltre il recinto**: schierati alle otto, a lezione, in officina, in palestra, a tavola in due turni. Alle quattro e mezza a casa.
+- **Dentro è come te lo ricordi**: fascia verde lavabile alle pareti, neon, piastrelle bianche in bagno. Chi ha fatto le scuole in Italia la riconosce, quella vernice.
 - **I vicini hanno da dire**: chi si sveglia con la tromba, chi ha affittato una stanza a uno di Potenza, chi ha il bar e capisce dai caffè che è cambiato il turno.
 - **Il bar vicino alla caserma apre alle sei**, e se è tuo incassa di più. La domenica, menù a prezzo fisso.
 - **La libera uscita**: la sera li incontri sul corso, a tre a tre, che cercano una pizzeria.
@@ -382,6 +384,8 @@
 - **L'anno delle chiese**: le Ceneri, la veglia di Pasqua, la notte di Natale.
 
 ### Corretto
+- **Il cambio della guardia**: quando due cose si alternano nello stesso posto (la lavagna di oggi al posto di quella di ieri, l'anta del cancello a mezzanotte), la seconda aspetta che la prima se ne vada. Prima spesso rinunciava fino al giorno dopo, e il posto restava vuoto.
+- **I banchi sulle righe dipinte**: su un piazzale o un campo segnato a terra adesso si può montare qualcosa. Le righe tornano quando si smonta.
 - **Al volante**: l'esame di guida conta davvero la velocità e gli stop, il vigile ferma chi guida senza patente, la gente si scansa, le fermate di autobus, scuolabus, navetta, autobotte e camion valgono solo da fermi. Prima il server credeva sempre fermi i mezzi guidati dai giocatori.
 - **Il carburante si consuma**: il livello si vede salendo, la riserva avvisa, la pompa fa pagare quello che manca.
 - **I mezzi dei turni tornano alla ditta**: chi usciva dal gioco durante un turno si teneva l'autobus.

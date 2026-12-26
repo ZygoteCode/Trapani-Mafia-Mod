@@ -22,6 +22,7 @@ import java.util.Map;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -211,6 +212,41 @@ class CasermaTest {
 		for (String id : List.of("squillo_sveglia", "squillo_alzabandiera", "squillo_adunata", "squillo_ammainabandiera", "squillo_silenzio", "caserma_passo", "caserma_motore", "caserma_fischio", "caserma_ferro", "caserma_fanfara")) {
 			assertTrue(table.has(id), id);
 			assertTrue(Files.size(Path.of("src/features/forze/client/resources/assets/trapani_mafia/sounds/forze/" + id + ".ogg")) > 5_000, id);
+		}
+	}
+
+	/** The leaf of the gate: drawn at night after the last of those on leave are back, one leaf at any hour, never where something else is; a step beside the sentry stays open. */
+	@Test
+	void theLeafOfTheGate() {
+		for (long day = 0; day < 14; day++) {
+			List<it.trapanimafia.world.live.SetUps.SetUp> all = Cancelli.cose(day);
+			for (double h = 0.01; h < 24; h += 0.1) {
+				double hour = h;
+				for (Zona z : ZoneMilitari.aperte()) {
+					var now = all.stream().filter(s -> s.id().startsWith("cancello/" + z.id() + "/") && hour >= s.from() && hour < s.to()).toList();
+					assertEquals(1, now.size(), z.id() + " on day " + day + " at " + hour);
+					boolean shut = now.getFirst().id().endsWith("/notte") || now.getFirst().id().endsWith("/sera");
+					assertEquals(Cancelli.chiuso(day, hour), shut, "day " + day + " at " + hour);
+					int week = it.trapanimafia.core.CityCalendar.weekday(day);
+					if (hour > 6 && hour < (week == 5 ? 24 : LiberaUscita.ALLE)) {
+						assertFalse(shut, "somebody is still out");
+					}
+				}
+			}
+		}
+		for (Zona z : ZoneMilitari.aperte()) {
+			it.trapanimafia.world.gen.monument.Monument plan = z.tipo() == ZoneMilitari.Tipo.ADDESTRAMENTO ? it.trapanimafia.world.gen.monument.CampoManovra.di(z) : it.trapanimafia.world.gen.monument.ZonaMilitare.di(z);
+			assertNotNull(plan, z.id());
+			for (int u = -5 - Cancelli.RACCOLTA; u <= 4; u++) {
+				if (u == -5) {
+					continue; // the pillar between where it stands by day and the lane
+				}
+				it.trapanimafia.world.gen.monument.Column c = plan.plan(z.x(u, Cancelli.V), z.z(u, Cancelli.V), new it.trapanimafia.world.gen.monument.Column());
+				for (int y = 1; y <= 2; y++) {
+					assertEquals(it.trapanimafia.world.gen.monument.Column.AIR, c.get(y), z.id() + " at " + u); // cleared, not left as the hill has it
+				}
+			}
+			assertTrue(Cancelli.PRIMO < 4, "beside the box one passes on foot");
 		}
 	}
 }

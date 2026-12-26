@@ -122,7 +122,7 @@ public final class SetUps {
 	}
 
 	/** One block that was put there; and, where it took the place of something (the ground of a street, a slope, some grass), what there was. */
-	private record Placed(long pos, BlockState state, java.util.Optional<BlockState> was) {
+	record Placed(long pos, BlockState state, java.util.Optional<BlockState> was) {
 		static final Codec<Placed> CODEC = RecordCodecBuilder.create(i -> i.group(Codec.LONG.fieldOf("p").forGetter(Placed::pos), BlockState.CODEC.fieldOf("s").forGetter(Placed::state),
 				BlockState.CODEC.optionalFieldOf("w").forGetter(Placed::was)).apply(i, Placed::new));
 
@@ -167,7 +167,7 @@ public final class SetUps {
 	}
 
 	/** What is up: on which day, until when, with which blocks. */
-	private record Up(long day, double from, double to, List<Placed> blocks) {
+	record Up(long day, double from, double to, List<Placed> blocks) {
 		static final Codec<Up> CODEC = RecordCodecBuilder.create(i -> i.group(Codec.LONG.fieldOf("day").forGetter(Up::day), Codec.DOUBLE.fieldOf("from").forGetter(Up::from),
 				Codec.DOUBLE.fieldOf("to").forGetter(Up::to), Placed.CODEC.listOf().fieldOf("blocks").forGetter(Up::blocks)).apply(i, Up::new));
 
@@ -371,7 +371,9 @@ public final class SetUps {
 			n++;
 			blocks = s.fitting(city, m -> loaded(city, m));
 			if (blocks == null) {
-				refused.add(s.id());
+				if (!cede(standing.values(), s.blocks().get().keySet(), now, hour)) {
+					refused.add(s.id());
+				}
 				continue;
 			}
 			if (inTheWay(city, blocks)) {
@@ -405,6 +407,16 @@ public final class SetUps {
 		if (changed) {
 			city.getServer().overworld().setAttached(Saved.STANDING, new HashMap<>(standing));
 		}
+	}
+
+	/** Whether what is in the way is another thing of ours whose hour is over: it comes down within the second, and then there is room. The night leaf of a gate follows that of the evening, the notice of a shop the one before it. */
+	static boolean cede(java.util.Collection<Up> standing, Set<BlockPos> cells, long now, double hour) {
+		for (Up up : standing) {
+			if (up.due(now, hour) && up.blocks().stream().anyMatch(b -> cells.contains(BlockPos.of(b.pos())))) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/** Things by the square they are in. */
@@ -578,9 +590,10 @@ public final class SetUps {
 		return hangs < stands;
 	}
 
-	/** A doormat: it is taken in for as long as something else hangs at the door. */
+	/** A doormat, that is taken in for as long as something else hangs at the door; a line painted on the ground, that is under what stands on it. Both are there again afterwards. */
 	private static boolean stuoia(BlockState there) {
-		return net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(there.getBlock()).getPath().startsWith("zerbino");
+		String name = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(there.getBlock()).getPath();
+		return name.startsWith("zerbino") || name.equals("riga_campo");
 	}
 
 	/** Whether a house may take the place of what is there: air, grass, a crop however high, the branches that hang over it. */

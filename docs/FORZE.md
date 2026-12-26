@@ -41,7 +41,7 @@ Tutto è acceso all'inizio. Mezzi e poligono servono comunque solo a chi è in s
 
 - **Quello che la mappa ha dentro non si costruisce.** Quando `CityDataIO` legge una mappa, `ZoneMilitari.adatta` toglie edifici, viali, piazzali, alberi e luoghi che cadono nei contorni: 338 edifici in tutto, 191 solo a Birgi. I viali che entrano vengono tagliati al recinto. Gli edifici tengono il loro numero (i mondi salvati li contano) ma non coprono più terreno e non hanno porta.
 - **Il cancello è nostro**: vicino a una strada pubblica, sul piano, ad almeno quaranta blocchi da ogni punto in cui un viale vero attraversa il contorno (`ZoneMilitariTest.theGatesAreNotTheRealOnes`).
-- **Dietro ogni cancello lo stesso piazzale inventato** (`gen/monument/ZonaMilitare`): corpo di guardia, sbarra, piazza con l'asta, palazzina a due piani (atrio, aula, ufficio, camerate, stanza di chi comanda), rimessa, mensa, palestra, percorso ginnico. Un test lo confronta blocco per blocco fra le quattro zone. Il resto è prato con qualche pino.
+- **Dietro ogni cancello lo stesso piazzale inventato** (`gen/monument/ZonaMilitare`): corpo di guardia, sbarra, piazza con l'asta, palazzina a due piani (atrio, aula, ufficio, camerate, stanza di chi comanda), rimessa, mensa, palestra, percorso ginnico. Un test lo confronta blocco per blocco fra le quattro zone. Il resto è prato con qualche pino. Dentro, i muri hanno la fascia lavabile verde di tutti gli uffici dello Stato, le piastrelle nei bagni e dietro la cucina, i neon sotto il soffitto.
 - Recinto (`BarrierKind.RECINTO`): muretto, rete, un pilastrino ogni quattro blocchi, un cartello ogni ventidue, sul lato di chi passa. Le stazioni di Carabinieri, Polizia e Finanza e i lidi segnati come militari sulla mappa restano com'erano.
 
 ## Il cancello e la sentinella [FA-5]
@@ -50,6 +50,7 @@ Tutto è acceso all'inizio. Mezzi e poligono servono comunque solo a chi è in s
 - La terza volta in un giorno il capoposto avvisa i Carabinieri: «ingresso in una zona militare», gravità 1.
 - Chi passa in volo non entra. In creativa e da spettatore si passa.
 - Alla sentinella si può chiedere che posto è, quando si entra, a che ora sale la bandiera.
+- L'anta (`Cancelli`) di giorno sta raccolta lungo il muro; di notte chiude la corsia, un quarto d'ora dopo l'ultimo rientro della libera uscita (il sabato dopo mezzanotte), e si riapre alle sei. Accanto alla garitta resta un passo per chi va a piedi.
 
 ## Chi presta servizio [FA-6]
 Quaranta persone circa del censimento (`Ruoli.militari`), poco più di un adulto su cento: una trentina alla Giannettino, undici a Birgi. Sono vicini di casa con una famiglia; il più anziano comanda. Il mestiere `MILITARE` non è una forza di polizia: non ferma, non multa, non interviene. Uniformi in due toni o azzurre per chi sta a Birgi, i propri vestiti la sera. Anche i mondi salvati prima li ricevono.
