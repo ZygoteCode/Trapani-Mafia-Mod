@@ -86,6 +86,9 @@ public final class SaluteServer {
 			if (who instanceof ServerPlayer p && qui(p) && taken > 0 && p.getHealth() > 0) {
 				String left = ModelloSalute.daColpo(causa(p, source), taken, false, casco(p));
 				if (left != null) {
+					if (source.getEntity() instanceof net.minecraft.world.entity.LivingEntity by && by != p) {
+						Referti.aggredito(p);
+					}
 					ammala(p, left);
 				}
 			}

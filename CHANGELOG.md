@@ -42,6 +42,12 @@
 - **Medico di guardia**: ascolti come parlano, non che cosa dicono. Poi decidi: ospedale, casa, ambulanza.
 - **Chirurgo**: una linea di luce, una mano ferma. Non si vede altro, ed è meglio così.
 - **Elisoccorso, ai comandi**: prima impari a dire «oggi non si vola». Poi impari ad atterrare sulla H.
+- **«Più personale, meno attese»**: una mattina l'anno chi lavora in ospedale sta fuori, con uno striscione. Puoi firmare, o scrivere alla Gazzetta.
+- **Chi decide che cosa**: adesso lo sai. Ai comizi, chi promette un reparto arrossisce.
+- **Le giornate difficili**: troppo caldo, un pullman che frena. Letti sul prato, codici bianchi in fondo alla fila, e qualcuno che cerca suo padre. Aiutalo.
+- **Il primo soccorso ai Misteri**: dodici ore in piedi sono tante anche per la fede.
+- **Il referto**: se qualcuno ti ha fatto male, un agente te lo chiede, piano. Puoi dire di no. I numeri nella pagina sono veri.
+- **Un corridoio in silenzio**: quando qualcuno se ne va, si possono fare le condoglianze.
 - **La farmacia di turno**: di notte si suona, e dallo sportello esce una mano.
 - **Una sirena dietro di te**: accosta. Nessuno ti multa, ma se resti in mezzo qualcuno lo racconta.
 

@@ -174,12 +174,16 @@ public final class GeneratoreCasi {
 			for (Comuni.Profilo c : Comuni.all()) {
 				out.addAll(comune(c, day));
 			}
+			out.addAll(InPiazza.casi(day)); // near the posts of the great feasts
 			out.sort(Comparator.comparingDouble(Caso::ora));
 			known = List.copyOf(out);
 			if (NOTI.size() > 4) {
 				NOTI.remove(NOTI.keySet().iterator().next());
 			}
 			NOTI.put(day, known);
+		}
+		if (Telefonata.scuola()) { // where children play, nobody has taken anything
+			return known.stream().filter(c -> !c.tipo().equals("sostanze")).toList();
 		}
 		return known;
 	}

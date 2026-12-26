@@ -1,0 +1,88 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/sanita_piazza/striscione_sanita.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/sanita_piazza_scritte",
+    "1": "trapani_mafia:block/arredi/sanita_piazza",
+    "particle": "trapani_mafia:block/arredi/sanita_piazza_scritte"
+  },
+  "elements": [
+    {
+      "name": "telo_2",
+      "from": [
+        0.0,
+        2.0,
+        7.8
+      ],
+      "to": [
+        16.0,
+        26.0,
+        8.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.3333,
+            2.6667,
+            8,
+            10.6667
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            12,
+            4,
+            16
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            12,
+            4,
+            16
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            0,
+            12,
+            4,
+            16
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "telo_dietro_2",
+      "from": [
+        0.0,
+        2.0,
+        8.2
+      ],
+      "to": [
+        16.0,
+        26.0,
+        8.24
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            12,
+            4,
+            16
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

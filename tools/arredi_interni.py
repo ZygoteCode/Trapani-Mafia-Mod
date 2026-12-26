@@ -531,6 +531,9 @@ PIECES = {
     "cartello_donatori": dict(form="f", names=("Cavalletto «oggi si dona»", "“Donors Today” Board", "Cavallettu «oggi si duna»"), sound="wood", hard=0.5),
     "insegna_vento_amico": dict(form="f", names=("Insegna di Vento Amico", "Vento Amico Sign", "Nzigna di Ventu Amicu"), parts=[(x, 0, 0) for x in range(3)], sound="metal", hard=1, soft=True),
     "cassetta_pulmino": dict(form="f", names=("Cassetta per il pulmino", "Van Donation Box", "Cascitedda pû purminu"), parts=[(0, 0, 0), (0, 1, 0)], sound="metal", hard=1),
+    "gazebo_soccorso": dict(form="f", names=("Gazebo del primo soccorso", "First Aid Gazebo", "Tenna dû primu succursu"), parts=HOUSE, sound="wool", hard=1.5, soft=True),
+    "brandina": dict(form="f", names=("Brandina", "Folding Bed", "Brannina"), parts=[(0, 0, 0), (0, 0, 1)], sound="wool", hard=0.8),
+    "striscione_sanita": dict(form="f", names=("Striscione «più personale»", "“More Staff” Banner", "Striscioni «cchiù pirsunali»"), parts=[(x, y, 0) for y in (0, 1, 2) for x in range(5)], sound="wool", hard=0.6, soft=True),
     "cassetta_soccorso": dict(form="f", names=("Cassetta di primo soccorso", "First-Aid Box", "Cascittina di primu succursu"), parts=[(0, 0, 0), (0, 1, 0)], sound="metal", hard=1),
     # what was left of the fire brigade (phase 26, tools/gen_soccorsi_pezzi.py)
     "secchio_lavaggio": dict(names=("Secchio e spazzolone", "Bucket and Brush", "Catu e scupazzuni"), sound="metal", hard=0.3),

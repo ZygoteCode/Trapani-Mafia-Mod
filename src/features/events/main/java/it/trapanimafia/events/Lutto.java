@@ -119,6 +119,14 @@ public final class Lutto implements DialogueOptions.Provider {
 		return home || dead.family().isRelative(r.id());
 	}
 
+	/** The family of who has died in the night, on that day alone: nobody on the others (phase 27 [OS-45]). */
+	public static List<Resident> famiglia(long day) {
+		Data d = now;
+		Resident gone = d.deceased().isEmpty() || d.day() != day ? null : dead();
+		Census census = ResidentsFeature.census();
+		return gone == null || census == null ? List.of() : census.residents().stream().filter(r -> r.alive && r.identity().age() >= 18 && family(gone, r)).limit(4).toList();
+	}
+
 	private static Resident dead() {
 		try {
 			return now.deceased().isEmpty() ? null : ResidentsFeature.resident(UUID.fromString(now.deceased()));

@@ -193,6 +193,11 @@ public final class Accoglienza {
 		TriageSala.Attesa wait = TriageSala.attesa(where.id(), giorno(p), hour, c.livello());
 		o.minuti = wait.minuti();
 		o.davanti = wait.davanti();
+		int longer = InPiazza.minuti(where.id(), giorno(p), hour, c.livello(), o.minuti);
+		if (longer > o.minuti) { // the plan for the great emergencies
+			o.minuti = longer;
+			p.sendSystemMessage(t("triage.maxi").copy().withStyle(ChatFormatting.YELLOW));
+		}
 		o.da = p.level().getGameTime();
 		DENTRO.put(p.getUUID(), o);
 		SaluteServer.metti(p, s.affidata(where.id()));
@@ -875,6 +880,7 @@ public final class Accoglienza {
 			p.sendSystemMessage(t("ricetta").copy().withStyle(ChatFormatting.GRAY));
 		}
 		Cure.controllo(p, c);
+		Referti.chiede(p);
 		Pagine.mostra(p, PaginaSalute.LETTERA + ":0");
 	}
 

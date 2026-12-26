@@ -1,0 +1,157 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/sanita_piazza/striscione_sanita.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/sanita_piazza_scritte",
+    "1": "trapani_mafia:block/arredi/sanita_piazza",
+    "particle": "trapani_mafia:block/arredi/sanita_piazza_scritte"
+  },
+  "elements": [
+    {
+      "name": "asta_11",
+      "from": [
+        14.0,
+        0.0,
+        7.2
+      ],
+      "to": [
+        15.6,
+        16.0,
+        8.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            12,
+            8,
+            16
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            4,
+            12,
+            8,
+            16
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            4,
+            12,
+            8,
+            16
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            4,
+            12,
+            8,
+            16
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            4,
+            12,
+            8,
+            16
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            4,
+            12,
+            8,
+            16
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "telo_4",
+      "from": [
+        0.0,
+        2.0,
+        7.8
+      ],
+      "to": [
+        14.0,
+        26.0,
+        8.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.3333,
+            2.6667,
+            2.6667,
+            10.6667
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            12,
+            4,
+            16
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            12,
+            4,
+            16
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            0,
+            12,
+            4,
+            16
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "telo_dietro_4",
+      "from": [
+        0.0,
+        2.0,
+        8.2
+      ],
+      "to": [
+        14.0,
+        26.0,
+        8.24
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            12,
+            4,
+            16
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

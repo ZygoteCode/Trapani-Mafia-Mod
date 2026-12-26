@@ -17,6 +17,15 @@ public final class VentoAmicoSede {
 		return Serd.sede(day);
 	}
 
+	/** The banner, the gazebos of the feasts, the beds of a difficult day; on the day -1 those of the first difficult day there is. */
+	public static List<SetUps.SetUp> piazza(long day) {
+		long that = day;
+		while (day < 0 && Voce.maxi(that) == null) {
+			that++;
+		}
+		return InPiazza.pezzi(that);
+	}
+
 	public static List<SetUps.SetUp> sangue(long day) {
 		return Donatori.banco(day);
 	}

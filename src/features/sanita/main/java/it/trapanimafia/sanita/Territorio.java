@@ -44,6 +44,10 @@ public final class Territorio {
 		return dati.getAsJsonObject(part);
 	}
 
+	static double zero(JsonObject of, String name) {
+		return of.get(name).getAsDouble();
+	}
+
 	static double numero(String part, String name) {
 		return di(part).get(name).getAsDouble();
 	}

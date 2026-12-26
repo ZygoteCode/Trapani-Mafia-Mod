@@ -238,7 +238,7 @@ class CorsaTest {
 						for (Pagina.Voce v : q.pagina().voci()) {
 							PagineScritte.testo(v.testo());
 						}
-						q = q.risponde(!always.equals("giusta") ? always : q.promesse().contains(q.domanda()) ? "concreto" : "onesto");
+						q = q.risponde(!always.equals("giusta") ? always : !q.sanita() && q.promesse().contains(q.domanda()) ? "concreto" : "onesto");
 					}
 					for (Pagina.Voce v : q.pagina().voci()) {
 						PagineScritte.testo(v.testo());

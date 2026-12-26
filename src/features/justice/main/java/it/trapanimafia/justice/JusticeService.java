@@ -93,6 +93,14 @@ public final class JusticeService {
 
 	// ------------------------------------------------------------------ crimes and witnesses
 
+	/** Somebody has been hurt by a player: who takes care of them, and what is written of it (phase 27 [OS-46]). Set by the health service. */
+	public interface Refertato {
+		void vittima(ServerPlayer by, String kind, UUID victim);
+	}
+
+	public static volatile Refertato refertato = (by, kind, victim) -> {
+	};
+
 	/** A crime in Trapani: citizens and officers who saw it may report it. */
 	public static void onCrime(ServerPlayer p, String kind, int severity, BlockPos where, UUID victim) {
 		TrapaniConfig.Justice cfg = TrapaniConfig.get().justice;
@@ -106,6 +114,9 @@ public final class JusticeService {
 			return; // the same incident (several hits in a row)
 		}
 		RECENT.put(key, now);
+		if (victim != null) {
+			refertato.vittima(p, kind, victim);
+		}
 		RECENT.values().removeIf(t -> now - t > 2400);
 		int officers = 0, civilians = 0;
 		double r2 = (double) cfg.witnessRadius * cfg.witnessRadius;

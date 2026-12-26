@@ -54,7 +54,7 @@ final class Cartelli {
 			public Pagina pagina(ServerPlayer p, String about) {
 				Presidio here = Presidio.di(about);
 				long clock = p.level().getServer().overworld().getOverworldClockTime();
-				return here == null ? Pagina.VUOTA : coda(here, CityCalendar.day(clock), CityCalendar.hour(clock));
+				return here == null ? Pagina.VUOTA : coda(here, CityCalendar.day(clock), CityCalendar.hour(clock), InPiazza.ottenuto(p.level().getServer(), CityCalendar.day(clock)));
 			}
 
 			@Override
@@ -136,11 +136,24 @@ final class Cartelli {
 
 	/** The board of the calls: how long who comes in now would wait, by colour. */
 	static Pagina coda(Presidio p, long day, double hour) {
+		return coda(p, day, hour, 0);
+	}
+
+	/** @param more what the town has obtained for who works there, in points of a hundred */
+	static Pagina coda(Presidio p, long day, double hour, int more) {
 		Pagina.Penna w = new Pagina.Penna().titolo(t("coda.titolo")).dato(Component.literal(p.nome()), Component.literal(Degenza.orologio(hour)));
 		w.dato(t("coda.presenti"), Component.literal(Integer.toString(TriageSala.presenti(p.id(), day, hour))));
 		for (int code = 1; code <= 5; code++) {
 			TriageSala.Attesa wait = TriageSala.attesa(p.id(), day, hour, code);
-			w.dato(t("coda.codice", code, t("colore." + TriageSala.NOMI[code])), code == 1 || wait.minuti() <= 0 ? t("coda.subito") : t("coda.minuti", wait.minuti()), TriageSala.COLORI[code]);
+			int minutes = InPiazza.minuti(p.id(), day, hour, code, wait.minuti());
+			w.dato(t("coda.codice", code, t("colore." + TriageSala.NOMI[code])), code == 1 || minutes <= 0 ? t("coda.subito") : t("coda.minuti", minutes), TriageSala.COLORI[code]);
+		}
+		Voce.Organico staff = Voce.organico(p.id(), day, more);
+		w.riga().dato(t("coda.organico"), Component.literal(staff.percento() + "%"));
+		if (InPiazza.attiva(p.id(), day, hour) != null) {
+			w.avviso(t("coda.maxi"));
+		} else if (staff.livello() == 2) {
+			w.avviso(t("coda.pochi"));
 		}
 		return w.piccolo(t("coda.regola")).piccolo(t("coda.nota")).pagina(CODA);
 	}

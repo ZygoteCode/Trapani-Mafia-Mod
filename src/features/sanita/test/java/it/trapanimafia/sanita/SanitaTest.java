@@ -120,6 +120,13 @@ class SanitaTest {
 		assertEquals(Postazione.tutte().stream().filter(p -> !p.isola()).mapToInt(p -> p.sigle().size()).sum(), n);
 		Assegnazione island = CentraleOperativa.assegna(-54_224, 129_805, 2, Set.of(), 12, 11);
 		assertEquals("pantelleria", island.da().comune());
+		assertEquals("pantelleria", CentraleOperativa.assegna(-54_456, 129_888, 1, Set.of(), 5, 11).da().comune(), "on the pier of an island one is still on the island");
+		for (long day = 0; day < 120; day++) {
+			for (GeneratoreCasi.Caso c : GeneratoreCasi.giorno(day)) {
+				Assegnazione a = CentraleOperativa.assegna(c.x(), c.z(), c.cosa().livello(), Set.of(), day, c.ora());
+				assertTrue(a.minuti() <= 40, "no ambulance crosses the sea: " + c + " " + a);
+			}
+		}
 		// how often a doctor is missing: more in summer
 		Map<Boolean, int[]> missing = new TreeMap<>();
 		for (long day = 0; day < 28 * 40; day++) {

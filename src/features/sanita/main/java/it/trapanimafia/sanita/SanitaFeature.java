@@ -51,6 +51,10 @@ public final class SanitaFeature implements ModInitializer {
 		Cure.register();
 		Carriere.register();
 		SalaOperatoria.register();
+		OpzioniVoce.register();
+		Referti.register();
+		SetUps.register(InPiazza::pezzi);
+		it.trapanimafia.vehicles.Soste.register(InPiazza::mezzi);
 		OpzioniCura.register();
 		Poltrone.register();
 		SetUps.register(VentoAmico::sede);
@@ -169,7 +173,12 @@ public final class SanitaFeature implements ModInitializer {
 		GuardiaMedica.tick(city, day, hour);
 		Donatori.tick(city, day, hour);
 		VentoAmico.presenza(city, hour);
-		Serd.presenza(city, day, hour);
+		if (!Telefonata.scuola()) {
+			Serd.presenza(city, day, hour);
+		}
+		InPiazza.tick(city, day, hour);
+		InLutto.tick(city, day, hour);
+		Referti.agente(city, hour);
 		for (Presidio p : Presidio.tutti()) {
 			java.util.List<ServerPlayer> near = city.players().stream().filter(q -> Math.hypot(q.getX() - p.x(), q.getZ() - p.z()) < 170).toList();
 			if (!near.isEmpty() && !Reparti.sale(p).isEmpty()) {

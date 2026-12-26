@@ -18,7 +18,7 @@ import java.util.UUID;
 
 /** The care near home, in the app of the health (phase 27 [OS-33…OS-38]): the doctor and who comes at night, the bookings, the tests and the blood one has given, the volunteers, somebody to talk to. The pages are pure; what the buttons do is not. */
 final class PaginaCura {
-	static final String[] PARTI = {"medico", "cup", "sangue", "vento", "serd", "lavoro"};
+	static final String[] PARTI = {"medico", "cup", "sangue", "vento", "lavoro", "aiuto", "serd", "decide"};
 	private static final String APP = PaginaSalute.APP;
 
 	private PaginaCura() {
@@ -30,9 +30,13 @@ final class PaginaCura {
 
 	// ------------------------------------------------------------------ the pages
 
-	static Pagina indice() {
+	/** @param school whether the game is played at school: then nothing is said of addictions */
+	static Pagina indice(boolean school) {
 		Pagina.Penna w = new Pagina.Penna().titolo(t("titolo")).testo(t("testo"));
 		for (String part : PARTI) {
+			if (school && part.equals("serd")) {
+				continue;
+			}
 			w.tasto(t("parte." + part), APP + ":cura/" + part);
 		}
 		return w.piccolo(t("nota")).pagina(APP + "/cura");
@@ -143,6 +147,30 @@ final class PaginaCura {
 		return w.tasto(t("serd.portami"), APP + ":cura/serd_li").piccolo(t("serd.nota")).pagina(APP + "/cura/serd");
 	}
 
+	/** Who is being hurt by somebody: the numbers that answer, true ones. */
+	static Pagina aiuto() {
+		return new Pagina.Penna().titolo(t("parte.aiuto")).testo(t("aiuto.testo")).dato(t("aiuto.1522"), Component.literal("1522")).piccolo(t("aiuto.1522.che")).dato(t("aiuto.114"), Component.literal("114")).piccolo(t("aiuto.114.che")).dato(t("aiuto.112"), Component.literal("112")).piccolo(t("aiuto.112.che"))
+				.riga().testo(t("aiuto.segreto")).piccolo(t("aiuto.nota")).pagina(APP + "/cura/aiuto");
+	}
+
+	/** Who decides what (phase 27 [OS-44]): so that one knows whom to ask before one votes. */
+	static Pagina decide() {
+		return decide(false);
+	}
+
+	/** @param writes whether one can still write to the newspaper about it, this year */
+	static Pagina decide(boolean writes) {
+		Pagina.Penna w = new Pagina.Penna().titolo(t("parte.decide")).testo(t("decide.testo"));
+		for (String who : new String[] {"stato", "regione", "asp", "comune"}) {
+			w.riga().dato(t("decide." + who), Component.empty()).piccolo(t("decide." + who + ".che"));
+		}
+		w.riga().testo(t("decide.quindi"));
+		if (writes) {
+			w.tasto(t("decide.scrivi"), APP + ":cura/scrivi");
+		}
+		return w.pagina(APP + "/cura/decide");
+	}
+
 	/** Who wants to work there (phase 27 [OS-39…OS-42]). @param missing for each trade what is still missing, nothing for those one can have; {@code why} why no shift can begin now, or null */
 	static Pagina lavoro(Curriculum c, List<List<String>> missing, String why, boolean on, long rest) {
 		Pagina.Penna w = new Pagina.Penna().titolo(t("parte.lavoro"));
@@ -222,7 +250,9 @@ final class PaginaCura {
 			case "cura/vento" -> vento(l.vento(), VentoAmico.cassa(p.level().getServer()), VentoAmico.meta());
 			case "cura/serd" -> serd(Serd.aperto(day, hour));
 			case "cura/lavoro" -> lavoro(Carriere.di(p), Mestiere.tutti().stream().map(m -> Carriere.manca(p, m)).toList(), Carriere.perche(p), Carriere.inTurno(p), Math.round(Carriere.di(p).riposo() - SaluteServer.ora(p)));
-			default -> indice();
+			case "cura/aiuto" -> aiuto();
+			case "cura/decide" -> decide(InPiazza.puoScrivere(p));
+			default -> indice(Telefonata.scuola());
 		};
 	}
 
@@ -256,6 +286,7 @@ final class PaginaCura {
 		long day = Cure.giorno(p);
 		switch (what) {
 			case "chiama" -> GuardiaMedica.chiama(p);
+			case "scrivi" -> InPiazza.scrive(p);
 			case "inizia" -> Carriere.inizia(p);
 			case "smette" -> {
 				if (p.level() instanceof net.minecraft.server.level.ServerLevel city) {

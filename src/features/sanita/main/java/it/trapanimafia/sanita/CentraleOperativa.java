@@ -86,9 +86,10 @@ public final class CentraleOperativa {
 		return new Assegnazione(best, which, doctor, best.declassata(which, day, hour), both, code, minuti(km, code), secondi(km));
 	}
 
+	/** Whether a place is on one of the islands; on a pier or in the water, where there is no comune, as the nearest post is. */
 	static boolean isola(double x, double z) {
 		it.trapanimafia.core.provincia.Comuni.Profilo c = it.trapanimafia.core.provincia.Comuni.at(x, z);
-		return c != null && c.zona().equals("isole");
+		return c != null ? c.zona().equals("isole") : Postazione.tutte().stream().min(java.util.Comparator.comparingDouble(p -> p.km(x, z))).map(Postazione::isola).orElse(false);
 	}
 
 	/** What the operator says: two minutes to set off, then the road, a third longer than the crow's way; with the siren on forty an hour in town and more than seventy outside. */

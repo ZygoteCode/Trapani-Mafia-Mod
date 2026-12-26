@@ -736,10 +736,10 @@ La sanità trapanese come la vive chi ci abita: il 118, il pronto soccorso del S
 ✅ Infermiere, OSS e portantino [OS-39]; medico di guardia e medico del 118 con decisioni solo narrative, e il minigioco astratto del chirurgo [OS-40]; autista-soccorritore [OS-41]; l'equipaggio dell'elicottero e il pilotaggio semplificato [OS-42] (26 dicembre 2026). La base non si visita: a Trapani non c'è, l'elicottero passa a prendere l'equipaggio.
 
 **Voce della città** [OS-43…OS-48]
-⏳ Il personale che manca e la voce dei lavoratori, raccontati con le fonti [OS-43]; la sanità nelle elezioni [OS-44]; il lutto e la camera ardente senza mai vedere il corpo [OS-45]; il referto, la polizia e le indagini [OS-46]; le maxi-emergenze [OS-47]; la sanità alle feste [OS-48].
+✅ Il personale che manca e la voce dei lavoratori, con il presidio, le firme e la lettera alla Gazzetta [OS-43]; la sanità nelle elezioni, con la pagina che dice chi decide che cosa [OS-44]; il lutto nel corridoio, senza mai vedere il corpo [OS-45]; il referto, l'agente e le indagini [OS-46]; le giornate difficili con il gazebo e le brandine [OS-47]; il primo soccorso ai Misteri, a Sant'Alberto e alla Madonna [OS-48] (26 dicembre 2026, vedi [SANITA.md](SANITA.md)).
 
 **Tutele e strumenti** [OS-49, OS-50]
-⏳ Accessibilità: ognuno sceglie dall'app Salute che cosa non vedere ✅; gli avvisi prima delle scene sensibili, con «salto» ✅ [OS-49]; l'anteprima della sanità senza il gioco (mappe, simulatore del pronto soccorso, rotte dell'elicottero) [OS-50].
+✅ Accessibilità: ognuno sceglie dall'app Salute che cosa non vedere, gli avvisi prima delle scene sensibili con «salto», la modalità scuola senza sostanze e senza lutti [OS-49]; l'anteprima della sanità senza il gioco: mappa, attese del pronto soccorso, voli dalle isole, piante degli ospedali [OS-50] (26 dicembre 2026).
 ✅ Chi scende, da che porta e chi resta a bordo, scelto dal percorso a piedi, sempre con un ripiego [NC2-18]; il trasferimento lungo con lo stacco, che si può rifiutare [NC2-19].
 ⏳ Le stesse persone agli stessi posti in caserma ✅ e in ospedale ✅ (un nome per ogni posto e per ogni turno); in istituto con la fase 28 [NC2-22].
 

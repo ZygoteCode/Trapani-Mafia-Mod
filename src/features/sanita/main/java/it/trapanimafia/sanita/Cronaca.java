@@ -34,6 +34,10 @@ final class Cronaca {
 		if (CityCalendar.cycleDay(day) == 0) {
 			return K + "capodanno";
 		}
+		String voice = InPiazza.notizia(day);
+		if (voice != null) {
+			return K + voice;
+		}
 		String care = cura(day);
 		if (care != null) {
 			return K + care;
@@ -57,7 +61,7 @@ final class Cronaca {
 		int of = CityCalendar.cycleDay(day);
 		return switch (of) {
 			case 18 -> "attese";
-			case 19 -> "attese_risposta";
+			case 20 -> "attese_risposta";
 			case 22 -> CityCalendar.quiet(day) ? null : "trapianto";
 			default -> null;
 		};

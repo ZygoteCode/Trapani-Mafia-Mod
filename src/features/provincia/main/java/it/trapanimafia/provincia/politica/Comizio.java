@@ -41,9 +41,18 @@ public record Comizio(String comune, long seme, List<Problema> promesse, int num
 		return all.get(numero % all.size());
 	}
 
+	/** Whether the next voice asks about the hospitals (phase 27 [OS-44]): it is not for a mayor to decide, and the best answer says so. */
+	public boolean sanita() {
+		return numero == quante() - 1 && Math.floorMod(seme, 3L) == 0;
+	}
+
+	private String tema() {
+		return sanita() ? "sanita" : domanda().name().toLowerCase(java.util.Locale.ROOT);
+	}
+
 	/** What an answer is worth. */
 	int vale(String answer) {
-		boolean promised = promesse.contains(domanda());
+		boolean promised = !sanita() && promesse.contains(domanda());
 		return switch (answer) {
 			case "concreto" -> promised ? 3 : 0; // promising on the spot what is not on the leaflet: nobody believes it
 			case "onesto" -> promised ? 1 : 3;
@@ -81,13 +90,12 @@ public record Comizio(String comune, long seme, List<Problema> promesse, int num
 			p.tasto(Component.translatable(K + "scendi"), "comizio:fine");
 			return p.pagina("comizio");
 		}
-		Problema q = domanda();
 		p.piccolo(Component.translatable(K + "voce", numero + 1, quante()));
-		p.testo(Component.translatable(K + "domanda." + q.name().toLowerCase(java.util.Locale.ROOT) + "." + Math.floorMod(seme + numero, 2L)));
+		p.testo(Component.translatable(K + "domanda." + tema() + "." + Math.floorMod(seme + numero, 2L)));
 		int turn = (int) Math.floorMod(seme / 3 + numero, 4L);
 		for (int k = 0; k < RISPOSTE.length; k++) {
 			String a = RISPOSTE[(k + turn) % RISPOSTE.length];
-			p.tasto(Component.translatable(K + "risposta." + a + "." + q.name().toLowerCase(java.util.Locale.ROOT)), "comizio:" + a);
+			p.tasto(Component.translatable(K + "risposta." + a + "." + tema()), "comizio:" + a);
 		}
 		return p.pagina("comizio");
 	}

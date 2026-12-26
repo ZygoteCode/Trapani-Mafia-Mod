@@ -32,6 +32,7 @@ Trapani Mafia Mod è una mod **Fabric** per **Minecraft Java Edition 26.4** che 
 - Ogni giorno la città ha i suoi casi (cadute, scooter, caldo, mare, nascite): ci si può fermare ad aiutare, e i residenti ricoverati si vanno a trovare in reparto.
 - Per le cose piccole ci sono il medico di famiglia, la guardia medica che viene a casa, il CUP con le sue attese, le analisi, l'autoemoteca; con i volontari di «Vento Amico» si accompagna in ospedale chi non ha nessuno.
 - In sanità si può lavorare: operatore, infermiere, autista soccorritore, medico di guardia, chirurgo (un minigioco astratto), tecnico di bordo e pilota di un elicottero semplificato.
+- Gli ospedali fanno parlare: il presidio di chi ci lavora, le domande ai comizi, le giornate difficili, il primo soccorso alle feste.
 - Dalle isole si parte con l'elisoccorso o con l'ambulanza marina dell'ASP; con il vento forte non si vola, e il gioco lo dice subito.
 - L'app Salute tiene i referti in parole semplici e permette di scegliere che cosa non vedere.
 - Dalla barella si vede tutto in prima persona; se l'ospedale è lontano si chiudono gli occhi, o si resta svegli.

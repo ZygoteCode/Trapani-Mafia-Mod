@@ -260,7 +260,7 @@ class CuraTest {
 		Libretto none = Libretto.NUOVO, some = none.conMedico(UUID.nameUUIDFromBytes("x".getBytes()).toString(), "Rosaria Adragna").conImpegnativa(new Impegnativa("oculistica", "D", 20)).conImpegnativa(new Impegnativa("analisi", "D", 22))
 				.referta(new Libretto.Referto("analisi", "", 14, 3)).referta(new Libretto.Referto("ortopedia", Presidio.TRAPANI, 18, 1)).prenota(new Prenotazione("cardiologia", Presidio.TRAPANI, 26, 9.5, 0)).dona(12).dona(20).vaccinato(21).certificato(40).conOrgani(1);
 		Map<String, Pagina> all = new LinkedHashMap<>();
-		all.put("indice", PaginaCura.indice());
+		all.put("indice", PaginaCura.indice(false));
 		all.put("medico", PaginaCura.medico(some, false, Territorio.punti().getFirst(), 1.4, "", 23));
 		all.put("medico_nessuno", PaginaCura.medico(none, false, null, 0, "chiusa", 23));
 		all.put("cup", PaginaCura.cup(some, 23));

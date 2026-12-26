@@ -44,7 +44,7 @@ import java.util.UUID;
  */
 public final class SindacoInGiro implements DialogueOptions.Provider {
 	private static final String K = "trapani_mafia.sindaco.";
-	private static final List<String> DOMANDE = List.of("paese", "promessa", "limite");
+	private static final List<String> DOMANDE = List.of("paese", "promessa", "limite", "sanita");
 	/** Who is playing which part now, for the title under their name: until which day. */
 	private record Parte(String ruolo, long giorno) {
 	}
@@ -177,6 +177,9 @@ public final class SindacoInGiro implements DialogueOptions.Provider {
 			return null;
 		}
 		Elezioni.Candidato mayor = Elezioni.sindaco(Comuni.of(c), ProvinciaServer.seen.paesi.get(c));
+		if (id.endsWith("sanita")) { // it is not up to them, and some say so better than others (phase 27 [OS-44])
+			return DialogueOptions.Reply.of(detto(K + "sanita." + Math.floorMod(c.hashCode(), 3), Comuni.of(c).nome()));
+		}
 		String way = mayor.stile().name().toLowerCase(Locale.ROOT), key = id.endsWith("paese") ? K + "chi." + way : K + id.substring(8) + "." + PaginaPolitica.key(id.endsWith("limite") ? mayor.stile().debole : mayor.programma().getFirst());
 		return DialogueOptions.Reply.of(detto(key, mayor.persona().intero(), Comuni.of(c).nome()));
 	}
