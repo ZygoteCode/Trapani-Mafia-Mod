@@ -143,7 +143,7 @@ final class CampoMobile {
 						p.add("brandina", at[0] - f[1] * k + f[0], y, at[1] + f[0] * k + f[1], turn);
 					}
 					return p.blocks();
-				}));
+				}).vicino(2));
 			}
 		}
 		return out;

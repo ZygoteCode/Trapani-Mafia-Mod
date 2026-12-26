@@ -80,7 +80,9 @@ ROSSA, VERDE = (240, 60, 50, 254), (70, 220, 110, 254)
 def elicottero(colour, k):
     """The helicopter of the fires, ten metres: a round cabin almost all of glass, the engine behind the mast, the thin tail with its fin and its small rotor, the skids, the orange bucket on its rope. Invented livery."""
     m = Mesh(2671, 512, 512, 0.012)
-    white, dark, steel = (238, 238, 234), (52, 55, 60), (158, 164, 170)
+    # the second livery is that of the base of Birgi (phase 28 [FA-34]): grey-green with a yellow band, invented too
+    white, dark, steel = ((112, 122, 110) if k == 1 else (238, 238, 234)), (52, 55, 60), (158, 164, 170)
+    RED = (236, 190, 48) if k == 1 else globals()["RED"]
     m.bone("body", (0, 0, 0))
 
     def paint(hand, z, y):

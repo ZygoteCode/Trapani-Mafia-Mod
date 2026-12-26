@@ -48,6 +48,7 @@ FACINGS = {"north": 0, "east": 90, "south": 180, "west": 270}
 
 # block id -> element name -> light_emission (0..15)
 GLOW = {
+    "lumino_votivo": {"vetro": 12},
     **{k + "_canale" + p: {"schermo": 12} for k in ("televisore", "tv_tubo") for p in ("", "_tg", "_meteo", "_partita", "_film", "_strada")},
     "frigo_bibite": {"corpo": 4},
     "distributore_automatico": {"vetrina": 11, "insegna": 13, "pannello": 6},

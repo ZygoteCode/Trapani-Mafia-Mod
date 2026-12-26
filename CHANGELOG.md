@@ -31,6 +31,11 @@
 - **Dieci gradi e cinque turni**: al cancello con la lista, in magazzino a contare coperte, in cucina con cinque pentole che non scolano mai insieme.
 - **Chi non si presenta**: prima te lo dicono, poi te lo scrivono, poi il piazzale pieno di aghi di pino è tutto tuo fino a lunedì.
 - **Il pullman del sabato**: qualcuno parte. Le famiglie lo salutano lungo la rete, un bambino ha fatto un cartello. Tornano prima di Natale, e quella sera il caffè non si paga.
+- **La ronda della sera**: un agente e due militari in centro, alla stazione, a Erice, a Marsala, a Petrosino. Qualcuno vuole la foto, qualcuno chiede il bancomat, a qualcuno chiedono i documenti: «Ho solo il pane». Il pane è in regola.
+- **Quando piove davvero**: arriva il camion, i sacchi passano di mano in mano, la pompa beve. Il giorno dopo c'è il fango, e chi ha una pala è il benvenuto.
+- **La sera del 5 novembre**, nelle vie basse, un lumino accanto alle porte. Chi c'era, nel 1976, se glielo chiedi, racconta. Piano.
+- **La domenica del residuato**: un quartiere intero fuori casa fino alle tre, per un pezzo di ferro vecchio. Sedie davanti alle chiese, caffè, una briscola lasciata a metà.
+- **L'elicottero di Birgi**: quando il bosco brucia sul serio, ne arriva un terzo.
 - **«Lei l'ha fatto, il militare?»**: ventotto ore di treno, la prima neve, la pasta per quattrocento. C'è chi fece l'obiettore, chi fu riformato per i piedi piatti e poi ha fatto quarant'anni da cameriere.
 - **Chi tiene un server decide**: un interruttore per ogni cosa (`forces`), anche dal comando `/trapani forze`.
 

@@ -59,6 +59,9 @@ public final class ForzeFeature implements ModInitializer {
 		Trasferimenti.register();
 		Civili.register();
 		ProtezioneCivile.register();
+		StradeSicure.register();
+		Pioggia.register();
+		Sgombero.register();
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
 				long now = level.getGameTime();
@@ -86,6 +89,13 @@ public final class ForzeFeature implements ModInitializer {
 						Civili.gente(level, day, hour);
 						ProtezioneCivile.gente(level, day, hour);
 					}
+					if (level.getGameTime() % 40 == 27 && Sistema.EMERGENZE.acceso()) {
+						StradeSicure.tick(level, day, hour);
+						Pioggia.tick(level, day, hour);
+					}
+					if (level.getGameTime() % 20 == 17) {
+						Sgombero.tick(level, day, hour);
+					}
 				}
 			}
 		});
@@ -109,6 +119,9 @@ public final class ForzeFeature implements ModInitializer {
 			Partenze.clear();
 			Civili.clear();
 			ProtezioneCivile.clear();
+			StradeSicure.clear();
+			Pioggia.clear();
+			Sgombero.clear();
 		});
 		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("forze").requires(TrapaniCommands.ADMIN).executes(c -> {
 			for (Sistema s : Sistema.values()) {

@@ -14,7 +14,7 @@ class VoloTest {
 	void thereAndAway() {
 		for (boolean plane : new boolean[] {false, true}) {
 			for (double turn : new double[] {0.6, -1.9, 3.0, 0}) {
-				Volo v = new Volo(1, plane, 1000, 500, 80, -300, 0.6, -0.8, Math.cos(turn), Math.sin(turn));
+				Volo v = new Volo(1, plane, !plane && turn > 0, 1000, 500, 80, -300, 0.6, -0.8, Math.cos(turn), Math.sin(turn));
 				assertNull(v.at(999));
 				assertNull(v.at(1001 + v.lungo()));
 				Volo.Punto before = null;

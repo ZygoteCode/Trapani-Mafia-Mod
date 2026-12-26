@@ -291,7 +291,7 @@ public final class FuocoClient {
 					// the bucket lags behind, and swings when it is empty
 					rope.xRot = (float) Math.toRadians(g.full ? 9 : 14 + 6 * Math.sin(g.time * 0.16));
 				};
-			}, null, TrapaniIds.id("textures/entity/fuoco/elicottero.png"));
+			}, null, TrapaniIds.id("textures/entity/fuoco/elicottero.png"), TrapaniIds.id("textures/entity/fuoco/elicottero.png"));
 			plane = new Corpo<>(mc, layer("anfibio"), "anfibio", root -> {
 				ModelPart body = root.getChild("body"), right = body.getChild("elica_destro"), left = body.getChild("elica_sinistro");
 				return g -> {
@@ -312,7 +312,7 @@ public final class FuocoClient {
 		float scale = (float) (2 * small * (1 + Math.min(0.5, far / 5_000)));
 		pose.scale(-scale, -scale, scale);
 		pose.translate(0, -1.5, 0);
-		body.disegna(turn, 0, pose, context.submitNodeCollector(), light, 1);
+		body.disegna(turn, v.militare() ? 1 : 0, pose, context.submitNodeCollector(), light, 1);
 		body.luci(turn, pose, context.submitNodeCollector(), 1);
 		pose.popPose();
 	}

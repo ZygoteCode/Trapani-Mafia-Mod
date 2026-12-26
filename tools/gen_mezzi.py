@@ -47,7 +47,7 @@ ALTRI = {"autobotte": ("vehicles", pesanti.autobotte, [None]), "carro_attrezzi":
          "spazzatrice": ("vehicles", lavoro.spazzatrice, [None]), "escavatore": ("civic", lavoro.escavatore, [None]), "rullo": ("civic", lavoro.rullo, [None]),
          "traghetto": ("world", acqua.traghetto, [None]), "crociera": ("world", acqua.crociera, [None]), "aliscafo": ("world", acqua.aliscafo, [None]),
          "peschereccio": ("world", acqua.peschereccio, [None] * 4), "gozzo_regata": ("events", acqua.gozzo_regata, [None] * 4), "gozzo": ("arredi", acqua.gozzo, [None] * 4),
-         "elicottero": ("provincia", aria.elicottero, [None]), "anfibio": ("provincia", aria.anfibio, [None]), "aereo": ("world", aria.aereo, [None]), "caccia": ("world", aria.caccia, [None]),
+         "elicottero": ("provincia", aria.elicottero, [None] * 2), "anfibio": ("provincia", aria.anfibio, [None]), "aereo": ("world", aria.aereo, [None]), "caccia": ("world", aria.caccia, [None]),
          "carrozza": ("world", aria.carrozza, [None]), "binario": ("world", aria.binario, [None]), "sbarra_ferrovia": ("world", aria.sbarra_ferrovia, [None]), "gommone": ("provincia", vvf.gommone, ["#C2201C"]),
          "pala_gommata": ("provincia", cava.pala_gommata, [None]), "tagliatrice_filo": ("provincia", cava.tagliatrice_filo, [None]), "barella": ("sanita", soccorso.barella, [None]),
          "elisoccorso": ("sanita", volo.elisoccorso, ["#E9661F"]), "idroambulanza": ("sanita", volo.idroambulanza, ["#E9661F"])}

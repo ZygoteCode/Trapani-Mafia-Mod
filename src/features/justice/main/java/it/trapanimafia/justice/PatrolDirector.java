@@ -27,7 +27,7 @@ import java.util.UUID;
  * nobody is wanted. They are often the first to see a crime; when the player becomes wanted they join the chase
  * (the pursuit takes over), when the player moves away they go back to their duties.
  */
-final class PatrolDirector {
+public final class PatrolDirector {
 	/** Blocks walked each way from the point of the street nearest to the player. */
 	static final double REACH = 45;
 	/** Twenty seconds between the end of a patrol (or a failed attempt) and the next one around the same player. */
@@ -198,6 +198,16 @@ final class PatrolDirector {
 			return null;
 		}
 		return patrol;
+	}
+
+	/** The stretch of pavement somebody on patrol walks up and down near a place: at least twenty blocks long, or null. Pure. */
+	public static List<double[]> giro(CityRepository.Loaded city, double x, double z) {
+		Road road = mainStreetNear(city, x, z, 60);
+		if (road == null) {
+			return null;
+		}
+		List<double[]> way = stretch(road.line(), x, z, REACH, road.kind() == RoadKind.PEDESTRIAN || road.kind() == RoadKind.LIVING_STREET ? 1.0 : road.widthDm() / 20.0 + 1.3);
+		return way.size() < 2 || pathLength(way) < 20 ? null : way;
 	}
 
 	/** The nearest named main street (where a patrol is seen) within {@code radius} blocks, or null. */

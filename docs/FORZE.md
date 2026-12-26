@@ -157,6 +157,37 @@ Il 28 marzo cadrebbe il giorno della Memoria: è spostato al giorno dopo, perch�
 - **Il campo di Calatafimi-Segesta**: giorni 15–18 per le colonne mobili di altre regioni (nel 2026 è successo davvero, 18 luglio – 23 agosto), e il giorno di un'allerta rossa per la pioggia più quello dopo. Chiunque può dare una mano.
 - **Il campo**: sei tende in cui si entra, alcune con le brandine, cucina, tavoli, bagni, torri faro, gazebo, pannello, bandiera, cinque mezzi. Ogni cosa cerca da sola il terreno piano entro tre passi.
 
+## Quando la città ha bisogno [FA-32…FA-36]
+
+### Le ronde serali [FA-32]
+`StradeSicure`, luoghi e giorni in `forze/strade_sicure.json` (`verificato: false`; dalle notizie vengono solo i quattro comuni e il fatto che si copre anche la sera). Dalle 17:30 alle 2 un agente cammina su e giù per una via e due militari lo seguono. **Se manca l'agente non esce nessuno.** Quando incontrano qualcuno c'è una scenetta di tre battute: una foto, un'indicazione, un documento, chi non capisce perché proprio lui. Chiede e decide sempre chi è di polizia. A loro si può domandare la strada; le segnalazioni le prende l'agente. Chi è ricercato non li vede arrivare: per lui c'è già la pattuglia della fase 6.
+
+### Sotto la pioggia [FA-33]
+`Pioggia`. Le strade allagate sono quelle della fase 16 (`Allagamenti`). Con un'allerta arancione o rossa: camion telonato accostato all'asciutto, quattro militari che si passano i sacchi, un'idrovora con un volontario. Si può entrare nella catena o dare una mano alla pompa. Con la rossa, a Trapani suona la sirena. Quando l'acqua va via restano cinque mucchi di fango per strada fino alle 14 del giorno dopo: al quarto spalato arriva un caffè.
+
+**Il 5 novembre** (giorno 24, dalle 17): un lumino accanto a tre porte in ogni via bassa della città. Il 5 novembre 1976 l'acqua portò via delle persone; le fonti non concordano sul numero e il gioco non lo dice. Gli anziani, se glielo si chiede, raccontano di chi aprì la porta. Nessun premio, nessuna scena.
+
+### La domenica del residuato [FA-35]
+`Residuato` (pura) e `Sgombero` (server), da `forze/residuato.json`. Una domenica ogni ottanta giorni, mai festiva.
+
+| Quando | Che cosa |
+|---|---|
+| giovedì, ore 17 | SMS del Comune, agenda, Gazzetta |
+| dalle 7:24 | si esce di casa, una famiglia per volta |
+| 8:30 | sirena, transenne a ogni strada, autobus e auto che girano intorno |
+| 14:18 | un colpo, lontano |
+| 15 | si torna a casa |
+
+- **Chi abita entro trecento metri** (da 117 a 189 persone nei quattro cantieri) aspetta davanti a tre chiese lì vicino: dieci sedie, un tavolo con acqua e caffè, due volontari. Chi gioca può portare l'acqua a cinque di loro: vale un turno.
+- **Chi gioca ed è dentro** viene avvisato; dopo venticinque secondi qualcuno lo accompagna alla transenna più vicina.
+- **Che cosa sia, chi se ne occupi e come** il gioco non lo dice e non lo mostra. I cantieri sono piazzali qualunque.
+
+### L'elicottero di Birgi [FA-34]
+`Fuochi.militare`: quando il fuoco è un fronte del grande incendio dell'anno, o ha già bruciato molto, un po' dopo gli altri due, e solo con la luce, arriva dalla parte della base un terzo velivolo, grigioverde con la fascia gialla e la benna. La livrea è nostra.
+
+### Le prove nelle scuole [FA-36]
+Ci sono dalla fase 26 (`ProvaScuola`). Adesso dietro il cartello stanno due volontari in giallo, e chi aiuta una classe a uscire fa un turno di volontariato.
+
 ## La naia [FA-16, FA-17]
 `Leva`: hanno fatto la leva gli uomini nati prima del 1986 (settanta su cento; diciotto riformati, dodici obiettori se nati dal 1952). Le quote sono di gioco. Si può chiedere al bar, il giorno delle cerimonie, al tavolo del Circolo, e altrove a uno su cinque. Trentuno battute: chi vide la prima neve, chi cuciva bottoni, chi fece l'obiettore con gli anziani, chi aspettò tredici mesi; i giovani dicono che adesso è volontario. **Nessuna meccanica di leva**: è solo un ricordo. Due schede nell'app Storia, con le fonti: la leva sospesa dal 1° gennaio 2005 e il 4 novembre.
 

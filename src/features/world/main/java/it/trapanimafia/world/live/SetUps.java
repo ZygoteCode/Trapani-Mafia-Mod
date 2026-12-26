@@ -276,6 +276,9 @@ public final class SetUps {
 	public static void toglie(String id) {
 		if (names.remove(id) && today instanceof HashMap<Long, List<SetUp>> some) {
 			some.values().forEach(l -> l.removeIf(s -> s.id().equals(id)));
+			if (id.startsWith(FAR)) { // one of those asked for square by square: the mud somebody has shovelled away
+				found.values().forEach(l -> l.removeIf(s -> s.id().equals(id)));
+			}
 		}
 		refused.remove(id);
 	}

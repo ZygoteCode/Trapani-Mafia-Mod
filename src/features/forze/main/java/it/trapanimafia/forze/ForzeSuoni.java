@@ -17,6 +17,8 @@ public final class ForzeSuoni {
 	public static SoundEvent CORONA, CADUTI, CORSA, PIAZZA, SALUTO;
 	/** Many voices together, and many hands. */
 	public static SoundEvent GIURO, APPLAUSI;
+	/** The siren of the town, the pump at work, a thud from very far. */
+	public static SoundEvent SIRENA, POMPA, LONTANO;
 
 	private ForzeSuoni() {
 	}
@@ -35,6 +37,9 @@ public final class ForzeSuoni {
 		SALUTO = TrapaniSounds.register("fanfara_saluto");
 		GIURO = TrapaniSounds.register("giuramento_grido");
 		APPLAUSI = TrapaniSounds.register("applausi_piazza");
+		SIRENA = TrapaniSounds.register("sirena_allerta");
+		POMPA = TrapaniSounds.register("pompa_idrovora");
+		LONTANO = TrapaniSounds.register("colpo_lontano");
 	}
 
 	public static SoundEvent di(Squillo s) {

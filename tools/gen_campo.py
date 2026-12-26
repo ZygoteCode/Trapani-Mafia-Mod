@@ -616,6 +616,27 @@ def pantry():
     p.write()
 
 
+def refreshments():
+    """What one finds where a whole quarter waits: two urns of coffee, water, paper cups, a tray of biscuits, a pack of cards."""
+    p = Piece("tavolo_ristoro", M, ao=False)
+    slab(p, "piano", (0.6, 11.6, 2), (31.4, 12.4, 14), AT["CHECK"]), slab(p, "tovaglia", (0.6, 5, 1.6), (31.4, 12.4, 2), AT["CHECK"], "north south down east west")
+    for n, (x, z) in enumerate(((1.8, 3), (29, 3), (1.8, 12), (29, 12))):
+        p.box("gamba_%d" % n, (x, 0, z), (x + 1.2, 11.6, z + 1.2), AT["ALU"], SIDES)
+    for n, x in enumerate((4.4, 9.6)):
+        tondo(p, "bidone_%d" % n, x, 9.4, 2.2, 12.4, 19.6, AT["POT"], top("ALU")), tondo(p, "coperchio_%d" % n, x, 9.4, 1.4, 19.6, 20.6, AT["DARK"], top("DARK"))
+        p.box("rubinetto_%d" % n, (x - 0.4, 13.6, 6), (x + 0.4, 14.4, 7.4), AT["DARK"], ALL)
+    for n in range(8):
+        x, z = 18 + 2.1 * (n % 4), 8.6 + 2.6 * (n // 4)
+        p.box("bottiglia_%d" % n, (x, 12.4, z), (x + 1.5, 16.8, z + 1.5), AT["PANE"], ALL), p.box("tappo_%d" % n, (x + 0.4, 16.8, z + 0.4), (x + 1.1, 17.4, z + 1.1), AT["BLUE"], ALL)
+    for n in range(3):
+        tondo(p, "bicchieri_%d" % n, 17.8 + 2.2 * n, 4.6, 0.8, 12.4, 15.4 + 0.8 * (n % 2), AT["WHITE"], top("WHITE"))
+    p.box("vassoio", (24.6, 12.4, 3.2), (30.6, 12.8, 7.2), AT["ALU"], ALL)
+    for n in range(8):
+        p.box("biscotto_%d" % n, (25 + 1.35 * (n % 4), 12.8, 3.6 + 1.7 * (n // 4)), (26 + 1.35 * (n % 4), 13.4, 4.9 + 1.7 * (n // 4)), AT["STRAW"], ALL)
+    p.box("carte", (13, 12.4, 4), (15.4, 13.4, 7.4), AT["PAPER"], ALL, {"up": AT["BLUE"]}, turn=("y", 14, (14, 12.4, 5.6)))
+    p.write()
+
+
 def rocking():
     """The rocking chair of who has a story to tell: dark wood, the woven seat, the cushion crocheted by somebody."""
     p = Piece("sedia_dondolo", M, ao=False)
@@ -645,6 +666,7 @@ def pieces():
     litter()
     trail()
     pantry()
+    refreshments()
     rocking()
 
 

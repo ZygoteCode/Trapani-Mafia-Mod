@@ -46,12 +46,12 @@ public final class Allagamenti {
 			return SetUps.FAR + "acqua/" + x + "," + z;
 		}
 
-		int[] cell(double along, double across) {
+		public int[] cell(double along, double across) {
 			return new int[] {(int) Math.floor(x + 0.5 + ux * along - uz * across), (int) Math.floor(z + 0.5 + uz * along + ux * across)};
 		}
 
 		/** The way of the plans one looks going along the street, or against. */
-		int looks(int way) {
+		public int looks(int way) {
 			return Math.abs(ux) > Math.abs(uz) ? ux * way > 0 ? 1 : 3 : uz * way > 0 ? 2 : 0;
 		}
 	}
@@ -142,13 +142,13 @@ public final class Allagamenti {
 	}
 
 	/** From when to when the water stands on a day of heavy rain, or null. */
-	static double[] ore(long day) {
+	public static double[] ore(long day) {
 		double[] r = Allerte.pioggia(day);
 		return r == null || Tempo.di(day).pioggia() < PIOGGIA ? null : new double[] {Math.min(23, r[0] + 0.8), Math.min(24, r[1] + 3)};
 	}
 
 	/** How far the water reaches along the street. */
-	static double fin(long day) {
+	public static double fin(long day) {
 		return Math.min(14, 5 + Tempo.di(day).pioggia() / 8.0);
 	}
 

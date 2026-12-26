@@ -20,6 +20,9 @@ import it.trapanimafia.phone.Agenda;
 import it.trapanimafia.phone.NewsDesk;
 import it.trapanimafia.phone.PhoneService;
 import it.trapanimafia.provincia.Allagamenti;
+import it.trapanimafia.provincia.fuoco.Fuochi;
+import it.trapanimafia.provincia.pompieri.InScuola;
+import it.trapanimafia.provincia.pompieri.ProvaScuola;
 import it.trapanimafia.realestate.Pagine;
 import it.trapanimafia.realestate.compra.Pagina;
 import it.trapanimafia.residents.entity.CittadinoEntity;
@@ -172,6 +175,8 @@ final class ProtezioneCivile implements DialogueOptions.Provider {
 		NewsDesk.addSpecial(day -> !Sistema.SERVIZIO_CIVILE.acceso() ? null : Volontariato.esercitazione(day) ? "trapani_mafia.news.special.esercitazione_pc" : CityCalendar.cycleDay(day) == Volontariato.regole().ospitaDal() ? "trapani_mafia.news.special.colonna_mobile"
 				: Volontariato.emergenza(day - 1) ? "trapani_mafia.news.special.accoglienza" : null);
 		TalkOfTheTown.register(day -> Sistema.SERVIZIO_CIVILE.acceso() && Volontariato.esercitazione(day) ? "forze_esercitazione_pc" : null);
+		Fuochi.militare = () -> Sistema.EMERGENZE.acceso();
+		InScuola.finita = p -> aiutato(p, 2); // who has helped a class to come out has done a turn
 		Onorificenze.merito(p -> di(p).turni() >= 3 || di(p).prove() > 0 ? "protezione_civile" : null);
 		Pagine.register("protezione", new Pagine.Libro() {
 			@Override
@@ -212,6 +217,13 @@ final class ProtezioneCivile implements DialogueOptions.Provider {
 		}
 		if (!Volontariato.accoglienza(day).isEmpty() && hour >= 6.5 && hour < 23) {
 			campo(city, accoglienza(), "accoglienza", false, day);
+		}
+		for (ProvaScuola.Luogo l : InScuola.oggi()) { // behind the sign of the drill of a school, two of the volunteers
+			int fx = l.verso() == 1 ? 1 : l.verso() == 3 ? -1 : 0, fz = l.verso() == 2 ? 1 : l.verso() == 0 ? -1 : 0;
+			for (int k = 0; k < 2 && hour >= ProvaScuola.DALLE && hour < ProvaScuola.ALLE; k++) {
+				int side = k == 0 ? 3 : -3, x = l.mx() - fx - fz * side, z = l.mz() - fz + fx * side;
+				Custodi.tiene(city, "campo/scuola/" + l.comune() + "/" + k, 4_000, VOLONTARI, x, CityTerrain.standY(x, z), z, l.verso(), Abito.PROTEZIONE_CIVILE, k == 0 ? Accessorio.CAPPELLINO_BLU : null, k == 0 ? null : Accessorio.TACCUINO, k == 0 ? Gesto.MANI_DIETRO : null);
+			}
 		}
 		for (Map.Entry<UUID, Long> e : Map.copyOf(RIENTRO).entrySet()) { // a pick-up nobody is in any more goes home by itself
 			VehicleEntity v = city.getEntity(e.getKey()) instanceof VehicleEntity near ? near : null;
@@ -285,7 +297,7 @@ final class ProtezioneCivile implements DialogueOptions.Provider {
 				return new DialogueOptions.Reply(null, true);
 			}
 			case "pc_parla" -> {
-				String kind = key == null || key.startsWith("campo/prova") ? "prova" : Volontariato.accoglienza(day).equals("pioggia") ? "pioggia" : "estate";
+				String kind = key != null && key.startsWith("campo/scuola") ? "scuola" : key == null || key.startsWith("campo/prova") ? "prova" : Volontariato.accoglienza(day).equals("pioggia") ? "pioggia" : "estate";
 				return DialogueOptions.Reply.of(Spoken.key(K + "parla." + (key != null && key.endsWith("/cuoco") ? "cuoco." + Math.floorMod(day, 3L) : kind + "." + Math.floorMod(who, 5L))));
 			}
 			case "pc_stazione" -> {

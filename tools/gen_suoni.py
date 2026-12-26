@@ -1804,7 +1804,38 @@ def applausi_piazza():
 
 
 # from how far one hears it, in blocks, when it is more than sixteen
-REACH = {"giuramento_grido": 90, "applausi_piazza": 60, **{"fanfara_" + n: 96 for n in ("corsa", "piazza", "saluto")}, "cerimonia_corona": 72, "cerimonia_silenzio": 84, **{"squillo_" + n: 190 for n in ("sveglia", "alzabandiera", "adunata", "ammainabandiera", "silenzio")}, **{"caserma_" + n: 120 for n in ("passo", "motore", "fischio", "ferro", "fanfara")}, "sirena_ambulanza": 110, "pale_elicottero": 160, "ruote_barella": 20, "portelloni": 28, "band_pub": 40, "disco_battito": 64, "scopa_strada": 20, "clacson_pesante": 48, "braccio_idraulico": 40, "cesoia_morsa": 32, "sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
+@sound("forze")
+def sirena_allerta():
+    """The siren of the town for a red alert: it climbs, holds, comes down, and once more. It says «indoors», it does not frighten."""
+    t = time(9.2)
+    note = np.interp(t, [0, 1.6, 3.1, 4.5, 4.7, 6.3, 7.6, 9.2], [165, 415, 415, 185, 185, 415, 415, 150])
+    phase = 2 * np.pi * np.cumsum(note) / RATE
+    horn = sum(g * np.sin(h * phase + h * 0.4) for h, g in ((1, 1.0), (2, 0.5), (3, 0.42), (4, 0.2), (5, 0.16), (6, 0.08)))
+    loud = np.interp(t, [0, 0.5, 3.6, 4.6, 5.2, 7.9, 9.2], [0, 0.85, 1, 0.45, 0.9, 1, 0])
+    return room(band(np.tanh(horn * 0.8), 120, 3000) * loud, 3.4, 0.62, 4801)
+
+
+@sound("forze")
+def colpo_lontano():
+    """One low thud, miles away, in the afternoon: the glasses in the sideboard hardly notice. Nothing else is heard of it."""
+    t = time(2.8)
+    low = np.sin(2 * np.pi * (34 * t + 1.6 * (1 - np.exp(-t / 0.09)))) * np.exp(-t / 0.42)
+    air = band(noise(len(t), 4811), 28, 150) * np.exp(-t / 0.62)
+    return room((low + 0.8 * air) * np.clip(t / 0.03, 0, 1), 4.2, 0.8, 4812) * 0.8
+
+
+@sound("forze")
+def pompa_idrovora():
+    """The pump at work: a small diesel that never changes its mind, and the water that goes away down a hose. It goes round without a seam."""
+    t = time(4.0)
+    turn = 2 * np.pi * 27 * t  # a whole number of turns in the four seconds
+    engine = sum(np.sin(k * turn + k * 0.7) / k ** 0.85 for k in (1, 2, 3, 4, 6, 8)) * (0.8 + 0.2 * np.sin(turn / 2))
+    clack = band(noise(len(t), 4821), 800, 2600) * np.clip(np.sin(turn), 0, 1) ** 4 * 0.5
+    water = band(noise(len(t), 4822), 500, 3800) * (0.3 + 0.08 * np.sin(2 * np.pi * 1.5 * t))
+    return band(engine + clack, 40, 2600) * 0.7 + water
+
+
+REACH = {"sirena_allerta": 260, "colpo_lontano": 420, "pompa_idrovora": 34, "giuramento_grido": 90, "applausi_piazza": 60, **{"fanfara_" + n: 96 for n in ("corsa", "piazza", "saluto")}, "cerimonia_corona": 72, "cerimonia_silenzio": 84, **{"squillo_" + n: 190 for n in ("sveglia", "alzabandiera", "adunata", "ammainabandiera", "silenzio")}, **{"caserma_" + n: 120 for n in ("passo", "motore", "fischio", "ferro", "fanfara")}, "sirena_ambulanza": 110, "pale_elicottero": 160, "ruote_barella": 20, "portelloni": 28, "band_pub": 40, "disco_battito": 64, "scopa_strada": 20, "clacson_pesante": 48, "braccio_idraulico": 40, "cesoia_morsa": 32, "sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
 
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(MADE)

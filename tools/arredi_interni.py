@@ -562,6 +562,7 @@ PIECES = {
     "paletto_sentiero": dict(names=("Paletto del sentiero", "Trail Marker", "Palettu dâ trazzera"), sound="wood", hard=0.5, soft=True),
     "paletto_caduto": dict(names=("Paletto caduto", "Fallen Trail Marker", "Palettu cadutu"), sound="wood", hard=0.3, soft=True),
     "cassette_dispensa": dict(form="f", names=("Cassette della dispensa", "Food Bank Crates", "Cassetti dâ dispensa"), parts=LONG, sound="wood", hard=0.8),
+    "tavolo_ristoro": dict(names=("Tavolo del caffè e dell'acqua", "Coffee and Water Table", "Tàvula dû cafè e di l'acqua"), parts=LONG, sound="wood", hard=0.8),
     "sedia_dondolo": dict(form="f", names=("Sedia a dondolo", "Rocking Chair", "Seggia a dònnulu"), parts=TALL, sound="wood", hard=0.8, seat=9),
     "banco_progetto_0": dict(names=("Banco di «Sportello Facile»", "“Sportello Facile” Desk", "Bancu di «Sportello Facile»"), parts=[(0, 0, 0), (1, 0, 0), (2, 0, 0), (2, 1, 0)], sound="wood", hard=0.8),
     "banco_progetto_1": dict(names=("Banco di «Passo Lento»", "“Passo Lento” Desk", "Bancu di «Passo Lento»"), parts=[(0, 0, 0), (1, 0, 0), (2, 0, 0), (2, 1, 0)], sound="wood", hard=0.8),

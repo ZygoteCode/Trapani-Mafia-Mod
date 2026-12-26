@@ -5,11 +5,12 @@ package it.trapanimafia.provincia.fuoco;
  * server, that wets the ground at the right moment, and for the screen, that draws it: a pure function of the clock.
  *
  * @param plane whether it is the amphibious plane, or else the helicopter with its bucket
+ * @param militare whether the helicopter is that of the Aeronautica Militare, from Birgi, that comes for the worst of them (phase 28 [FA-34])
  * @param start the tick of the clock of the world it begins, in time from there it takes {@link #lungo}
  * @param x     where the water falls; {@code y} the ground there
  * @param fromX the way it comes from, as long as one block; {@code toX} the way it leaves
  */
-public record Volo(int incendio, boolean plane, long start, double x, double y, double z, double fromX, double fromZ, double toX, double toZ) {
+public record Volo(int incendio, boolean plane, boolean militare, long start, double x, double y, double z, double fromX, double fromZ, double toX, double toZ) {
 	/** How far off it begins and ends, in blocks; how fast it goes, in blocks a tick. */
 	static final double FAR = 1300;
 

@@ -67,7 +67,16 @@ public final class InScuola {
 	private static final Set<String> CERCATI = ConcurrentHashMap.newKeySet();
 	private static long giorno = Long.MIN_VALUE;
 
+	/** Who else wants to know that somebody has done their part in a drill: the volunteers of the Protezione civile (phase 28 [FA-36]). */
+	public static volatile java.util.function.Consumer<ServerPlayer> finita = p -> {
+	};
+
 	private InScuola() {
+	}
+
+	/** Where the drill of a town is today, or null when there is none near anybody. */
+	public static List<Luogo> oggi() {
+		return PROVE.values().stream().map(q -> q.dove).toList();
 	}
 
 	static void clear() {
@@ -340,6 +349,7 @@ public final class InScuola {
 				GRAZIE.put(p.getUUID(), day);
 				FactionsFeature.setProfile(p, FactionsFeature.profile(p).withReputation(Profile.CITY, 2));
 				Ringraziamenti.aiutato(p, Caso.PORTA, q.dove.comune(), day); // sooner or later there will be a drawing
+				finita.accept(p);
 			}
 		}
 	}

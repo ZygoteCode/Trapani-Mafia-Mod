@@ -85,11 +85,12 @@ public final class Fuochi {
 			Volo v = p.volo;
 			buf.writeVarInt(v.incendio());
 			buf.writeBoolean(v.plane());
+			buf.writeBoolean(v.militare());
 			buf.writeLong(v.start());
 			for (double d : new double[] {v.x(), v.y(), v.z(), v.fromX(), v.fromZ(), v.toX(), v.toZ()}) {
 				buf.writeDouble(d);
 			}
-		}, buf -> new InVolo(new Volo(buf.readVarInt(), buf.readBoolean(), buf.readLong(), buf.readDouble(), buf.readDouble(), buf.readDouble(), buf.readDouble(), buf.readDouble(), buf.readDouble(), buf.readDouble())));
+		}, buf -> new InVolo(new Volo(buf.readVarInt(), buf.readBoolean(), buf.readBoolean(), buf.readLong(), buf.readDouble(), buf.readDouble(), buf.readDouble(), buf.readDouble(), buf.readDouble(), buf.readDouble(), buf.readDouble())));
 
 		@Override
 		public Type<InVolo> type() {
@@ -105,8 +106,8 @@ public final class Fuochi {
 		int allarme = -1;
 		final Set<UUID> detto = new HashSet<>();
 		final Map<UUID, Integer> spente = new HashMap<>();
-		Volo elicottero, aereo;
-		boolean cadutaE, cadutaA;
+		Volo elicottero, aereo, militare;
+		boolean cadutaE, cadutaA, cadutaM;
 		/** The great fire it is a front of, or null. */
 		GrandeEvento.Evento evento;
 		final long seed;
@@ -484,17 +485,51 @@ public final class Fuochi {
 			r.aereo = parte(city, r, clock, true);
 			r.cadutaA = false;
 		}
+		// for the worst of them, the helicopter of the base of Birgi: it did so in the summer of 2017 (phase 28 [FA-34])
+		if (r.militare != null && !r.cadutaM && clock >= r.militare.start() + r.militare.alLancio()) {
+			r.cadutaM = true;
+			f.bagna(r.militare.x(), r.militare.z(), 13, 40);
+		}
+		free = r.militare == null || clock > r.militare.start() + r.militare.lungo() + 300 || clock < r.militare.start();
+		if (light && militare.getAsBoolean() && since >= 18 && grave(r) && free && f.accese() > 20) {
+			boolean first = r.militare == null;
+			r.militare = parte(city, r, clock, false, true);
+			r.cadutaM = false;
+			for (ServerPlayer p : first ? city.players() : List.<ServerPlayer>of()) {
+				if (Math.hypot(p.getX() - r.militare.x(), p.getZ() - r.militare.z()) < 900) {
+					p.sendSystemMessage(net.minecraft.network.chat.Component.translatable("trapani_mafia.incendio.birgi").withStyle(net.minecraft.ChatFormatting.AQUA));
+				}
+			}
+		}
+	}
+
+	/** Whether the helicopter of the base may come: the last feature says so. */
+	public static volatile java.util.function.BooleanSupplier militare = () -> false;
+
+	/** Where the base is, that it comes from and goes back to: its gate on the map. */
+	static int[] birgi() {
+		return it.trapanimafia.world.city.ZoneMilitari.di("birgi").varco();
+	}
+
+	/** A fire that is too much for whoever is there: a front of the great one, or a very large one. Pure. */
+	static boolean grave(Rogo r) {
+		return r.evento != null || r.fuoco.accese() + r.fuoco.bruciate() >= 420;
+	}
+
+	private static Volo parte(ServerLevel city, Rogo r, long clock, boolean plane) {
+		return parte(city, r, clock, plane, false);
 	}
 
 	/** An aircraft sets out: from the side of the sea, or of the nearest water, onto the head of the fire. */
-	private static Volo parte(ServerLevel city, Rogo r, long clock, boolean plane) {
+	private static Volo parte(ServerLevel city, Rogo r, long clock, boolean plane, boolean base) {
 		double[] at = r.fuoco.testa();
-		int ticks = new Volo(0, plane, 0, 0, 0, 0, 1, 0, 0, 1).alLancio();
+		int ticks = new Volo(0, plane, base, 0, 0, 0, 0, 1, 0, 0, 1).alLancio();
 		// the head will have gone on a little by then
 		double x = at[0] + r.fuoco.wx() * ticks * 0.004 * Incendio.CELL, z = at[1] + r.fuoco.wz() * ticks * 0.004 * Incendio.CELL;
-		double[] sea = mare(x, z);
+		double far = Math.max(1, Math.hypot(birgi()[0] - x, birgi()[1] - z));
+		double[] sea = base ? new double[] {(birgi()[0] - x) / far, (birgi()[1] - z) / far} : mare(x, z);
 		double turn = plane ? 0.7 : 1.9, side = r.fuoco.passi % 2 == 0 ? 1 : -1, a = Math.atan2(sea[1], sea[0]) + Math.PI + turn * side;
-		Volo v = new Volo(r.fuoco.id, plane, clock, x, CityTerrain.terrainY((int) x, (int) z), z, sea[0], sea[1], Math.cos(a), Math.sin(a));
+		Volo v = new Volo(r.fuoco.id, plane, base, clock, x, CityTerrain.terrainY((int) x, (int) z), z, sea[0], sea[1], Math.cos(a), Math.sin(a));
 		for (ServerPlayer p : city.players()) {
 			if (Math.hypot(p.getX() - x, p.getZ() - z) < 2_600 && ServerPlayNetworking.canSend(p, InVolo.TYPE)) {
 				ServerPlayNetworking.send(p, new InVolo(v));

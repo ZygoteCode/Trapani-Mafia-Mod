@@ -489,4 +489,48 @@ abstract class Fuori extends Lavoro {
 			return -1;
 		}
 	}
+
+	// ------------------------------------------------------------------ a cup of water
+
+	/** Something to drink for some of those who sit and wait, one after the other. */
+	static final class Acqua extends Fuori {
+		private final List<String> assetati;
+		private int fatti;
+		private long prossimo;
+
+		Acqua(ServerPlayer who, List<String> keys) {
+			super(who, who.getX(), who.getZ(), 40);
+			assetati = keys;
+			dice(who, ChatFormatting.GRAY, "acqua", keys.size());
+		}
+
+		@Override
+		int tick(ServerLevel city, long now) {
+			if (fatti >= assetati.size()) {
+				return 2;
+			}
+			if (lontano() || now - da > 4_800) {
+				return -2;
+			}
+			UUID id = Custodi.chi(assetati.get(fatti));
+			CittadinoEntity e = id == null ? null : ResidentsFeature.director().entityOf(id);
+			if (e == null) { // they have got up for a moment
+				if (now - da > 100) {
+					fatti++;
+				}
+				return -1;
+			}
+			if (now % 5 == 0) {
+				chi.sendOverlayMessage(Component.translatable(K + "acqua.a", fatti, assetati.size(), e.resident() == null ? "" : e.resident().fullName(), verso(chi, e.getX(), e.getZ())));
+			}
+			if (now >= prossimo && e.distanceTo(chi) < 2.6) {
+				prossimo = now + 40;
+				e.face(chi, 80);
+				Spoken.key("trapani_mafia.forze.residuato.grazie." + (int) Math.floorMod(CityHash.mix(id.getLeastSignificantBits()), 6L)).aloud(e, 80);
+				city.playSound(null, e.blockPosition(), SoundEvents.BOTTLE_FILL, SoundSource.PLAYERS, 0.6f, 1.1f);
+				fatti++;
+			}
+			return -1;
+		}
+	}
 }

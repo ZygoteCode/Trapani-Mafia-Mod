@@ -2,7 +2,10 @@ package it.trapanimafia.forze;
 
 import com.google.gson.Gson;
 import it.trapanimafia.core.CityWeather;
+import it.trapanimafia.justice.PatrolDirector;
 import it.trapanimafia.personaggi.Accessorio;
+import it.trapanimafia.provincia.Allagamenti;
+import it.trapanimafia.provincia.Allagamenti.Pozza;
 import it.trapanimafia.residents.model.Abito;
 import it.trapanimafia.residents.model.Gesto;
 import it.trapanimafia.world.CityRepository;
@@ -34,6 +37,20 @@ public final class CerimoniaGente {
 		out.addAll(CasermeAperte.cose(day));
 		out.addAll(Civili.cose(day));
 		out.addAll(ProtezioneCivile.cose(day));
+		String asked = System.getenv("TRAPANI_CERIMONIA");
+		for (String what : asked == null ? new String[0] : asked.split(";")) {
+			if (what.startsWith("pioggia@")) {
+				Pozza p = pozza(what, day);
+				out.addAll(Pioggia.cose(day, Math.floorDiv(p.x(), 128) * 128, Math.floorDiv(p.z(), 128) * 128, 128));
+			}
+			if (what.startsWith("lumini@")) {
+				String[] at = what.substring(7).split(",");
+				out.addAll(Pioggia.cose(day, Math.floorDiv(Integer.parseInt(at[0]), 128) * 128, Math.floorDiv(Integer.parseInt(at[1]), 128) * 128, 128));
+			}
+			if (what.startsWith("residuato@")) {
+				out.addAll(Residuato.cose(CityRepository.get(), sgombero(what, day)));
+			}
+		}
 		if ("giuramento".equals(System.getenv("TRAPANI_CERIMONIA"))) {
 			Zona z = ZoneMilitari.di(CasermeAperte.ZONA);
 			out.addAll(Giuramento.cose(z, CityTerrain.standY(z.varco()[0], z.varco()[1])));
@@ -41,7 +58,105 @@ public final class CerimoniaGente {
 		return out;
 	}
 
+	private static Pozza pozza(String what, long day) {
+		String[] at = what.substring(8).split(",");
+		Allagamenti.attesa = true;
+		return Allagamenti.oggi(Integer.parseInt(at[0]), Integer.parseInt(at[1]), day);
+	}
+
+	private static Residuato.Sgombero sgombero(String what, long day) {
+		int[] at = Residuato.regole().cantieri().get(Integer.parseInt(what.substring(10)));
+		return new Residuato.Sgombero(day, at[0], at[1]);
+	}
+
+	/** One of the police and two of the regiment on their street, and somebody who has stopped them: "ronda@centro,3" (the place, and how far along the way). */
+	private static List<Uno> ronda(String what) {
+		String[] v = what.substring(6).split(",");
+		StradeSicure.Luogo l = StradeSicure.luoghi().stream().filter(o -> o.id().equals(v[0])).findFirst().orElseThrow();
+		int[] at = l.centro();
+		List<double[]> way = PatrolDirector.giro(CityRepository.at(at[0], at[1]), at[0], at[1]);
+		int k = Math.min(way.size() - 2, Integer.parseInt(v[1]));
+		double[] a = way.get(k), b = way.get(k + 1);
+		double part = v.length > 2 ? Double.parseDouble(v[2]) : 0.5, len = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / len, uz = (b[1] - a[1]) / len, x = a[0] + (b[0] - a[0]) * part, z = a[1] + (b[1] - a[1]) * part;
+		double y = CityTerrain.streetStandY((int) Math.floor(x), (int) Math.floor(z)), yaw = Math.toDegrees(Math.atan2(-ux, uz));
+		System.out.printf("RONDA %s: %.1f %.1f %.1f yaw %.0f, %d points%n", v[0], x, y, z, yaw, way.size());
+		List<Uno> out = new ArrayList<>();
+		out.add(new Uno(x, y, z, yaw, Abito.VIGILE, null, null, null, Gesto.CHIACCHIERA, 30, 55, false));
+		out.add(new Uno(x - ux * 1.5 - uz * 0.9, y, z - uz * 1.5 + ux * 0.9, yaw, Abito.MIMETICA, Accessorio.BERRETTO_MIMETICO, null, null, Gesto.MANI_DIETRO, 20, 35, false));
+		out.add(new Uno(x - ux * 1.7 + uz * 0.7, y, z - uz * 1.7 - ux * 0.7, yaw, Abito.MIMETICA, Accessorio.BERRETTO_MIMETICO, null, null, Gesto.MANI_DIETRO, 20, 35, false));
+		out.add(new Uno(x + ux * 1.9, y, z + uz * 1.9, yaw + 180, null, null, null, null, Gesto.INDICA, 25, 60, false));
+		return out;
+	}
+
+	/** In a street with water: who passes the bags, who sees to the pump. */
+	private static List<Uno> pioggia(String what, long day) {
+		Pozza p = pozza(what, day);
+		CityRepository.Loaded city = CityRepository.at(p.x(), p.z());
+		List<Uno> out = new ArrayList<>();
+		System.out.printf("POZZA %d %d half %.1f along %.2f %.2f end %.1f%n", p.x(), p.z(), p.half(), p.ux(), p.uz(), Allagamenti.fin(day));
+		for (int k = 0; k < 4; k++) {
+			int[] at = Pioggia.catena(city, p, day, k);
+			out.add(new Uno(at[0] + 0.5, CityTerrain.streetStandY(at[0], at[1]), at[1] + 0.5, Math.toDegrees(Math.atan2(p.ux(), -p.uz())), Abito.MIMETICA, Accessorio.BERRETTO_MIMETICO, k == 0 ? Accessorio.BADILE : null, null, k == 0 ? Gesto.SPALA : Gesto.PORTA, 20, 40, false));
+		}
+		int[] at = Pioggia.pompiere(p, day);
+		out.add(new Uno(at[0] + 0.5, CityTerrain.streetStandY(at[0], at[1]), at[1] + 0.5, Math.toDegrees(Math.atan2(-p.ux(), p.uz())), Abito.PROTEZIONE_CIVILE, Accessorio.CAPPELLINO_BLU, null, null, Gesto.CHIACCHIERA, 25, 60, false));
+		int[] lorry = p.cell(Allagamenti.fin(day) + 16, 0);
+		double[] park = it.trapanimafia.provincia.pompieri.Posto.accosto(city, lorry[0], lorry[1], 24, 40);
+		System.out.println("CAMION " + (park == null ? "none" : park[0] + " " + park[1] + " " + park[2]));
+		int[] pump = Pioggia.pompa(p, day);
+		System.out.println("POMPA " + pump[0] + " " + pump[1]);
+		return out;
+	}
+
+	/** Those who wait before the churches on the Sunday of the relic, and who is at the barriers. */
+	private static List<Uno> residuato(String what, long day) {
+		CityRepository.Loaded city = CityRepository.get();
+		Residuato.Sgombero s = sgombero(what, day);
+		List<Uno> out = new ArrayList<>();
+		int n = 0;
+		for (Residuato.Varco v : Residuato.varchi(city, s)) {
+			int x = (int) Math.floor(v.x() + v.ux() * 1.8 + v.uz() * 1.2), z = (int) Math.floor(v.z() + v.uz() * 1.8 - v.ux() * 1.2), k = n++;
+			System.out.printf("VARCO %d %.0f %.0f out %.2f %.2f half %.1f%n", k, v.x(), v.z(), v.ux(), v.uz(), v.half());
+			out.add(new Uno(x + 0.5, CityTerrain.streetStandY(x, z), z + 0.5, yaw(Residuato.verso(v.ux(), v.uz())), k % 3 == 0 ? Abito.VIGILE : k % 3 == 1 ? Abito.MIMETICA : Abito.PROTEZIONE_CIVILE, k % 3 == 1 ? Accessorio.BERRETTO_MIMETICO : null, null, null, Gesto.MANI_DIETRO, 25, 45, false));
+		}
+		for (Residuato.Attesa a : Residuato.attese(city, s)) {
+			int y = CityTerrain.standY(a.x(), a.z());
+			System.out.println("ATTESA " + a);
+			for (int k = 0; k < Residuato.SEDIE; k++) {
+				int[] at = a.sedia(k);
+				out.add(new Uno(at[0] + 0.5, y, at[1] + 0.5, yaw(a.way()), null, null, null, null, k % 3 == 0 ? Gesto.CHIACCHIERA : null, k % 5 != 2 ? 60 : 6, k % 5 != 2 ? 88 : 13, false));
+			}
+			for (int k = 0; k < 2; k++) {
+				out.add(new Uno(a.x(-k, 4) + 0.5, y, a.z(-k, 4) + 0.5, yaw(a.way() + 2 & 3), Abito.PROTEZIONE_CIVILE, null, null, null, null, 25, 60, false));
+			}
+			for (int k = 0; k < 8; k++) { // who stands about
+				int x = a.x((k * 5) % 11 - 5, 1 + (k * 3) % 6), z = a.z((k * 5) % 11 - 5, 1 + (k * 3) % 6);
+				out.add(new Uno(x + 0.5, y, z + 0.5, k * 67 % 360, null, null, null, null, k % 2 == 0 ? Gesto.CHIACCHIERA : null, 18, 70, false));
+			}
+		}
+		return out;
+	}
+
 	public static List<Uno> di(String what, long day, double hour) {
+		if (what.contains(";")) {
+			List<Uno> all = new ArrayList<>();
+			for (String one : what.split(";")) {
+				all.addAll(di(one, day, hour));
+			}
+			return all;
+		}
+		if (what.startsWith("ronda@")) {
+			return ronda(what);
+		}
+		if (what.startsWith("pioggia@")) {
+			return pioggia(what, day);
+		}
+		if (what.startsWith("residuato@")) {
+			return residuato(what, day);
+		}
+		if (what.startsWith("lumini@")) {
+			return List.of();
+		}
 		return what.equals("piazza") ? piazza(day, hour) : what.equals("fanfara") ? fanfara(hour) : what.equals("giuramento") ? giuramento() : what.equals("partenza") ? partenza(day, hour) : what.equals("civile") ? civile(hour) : what.equals("campo") ? campo(day) : aperta(hour);
 	}
 
