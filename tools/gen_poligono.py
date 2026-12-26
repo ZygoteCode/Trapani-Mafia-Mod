@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 What stands in the training ground of phase 28 [FA-23, FA-41...FA-47], an invented place in the country: the sheet of paper one aims at, the plywood shape of a vehicle that is no vehicle and the painted drums, standing and fallen; the
-bench with its cushion, the numbers of the lanes, the rules on the wall, the sign that says what a red flag means, the painted tyres along the track, the cabinet of the teaching material, the pan for the old oil. No emblem, no make, no
+bench with its cushion, the numbers of the lanes, the rules on the wall, the sign that says what a red flag means, the painted tyres along the track, the cabinet of the teaching material, the pan for the old oil; and for the days of the exercise the sheet of those of the fields and the board of the road that is shut. No emblem, no make, no
 measure of anything real. The colours are those of the camp (gen_campo).
 
     python -X utf8 tools/gen_poligono.py        the drafts in art/blockbench/bozze, then: python -X utf8 tools/blockbench_mcp.py porta poligono
@@ -19,8 +19,8 @@ from gen_paese import BOLD, NARROW
 from gen_rifatti import tondo
 from gen_vendere import lettering
 
-W = "poligono_scritte"
-draft.SIZES.update({W: (128 * K, 64 * K)})
+W, W2 = "poligono_scritte", "ventomuto_scritte"
+draft.SIZES.update({W: (128 * K, 64 * K), W2: (128 * K, 64 * K)})
 PAPER, INK, RED, PLY, PLY_DARK, SAGE = "#F3EFE2", "#1E2124", "#C2392E", "#C9A46C", "#A98552", "#7C8A66"
 
 
@@ -87,6 +87,49 @@ def words():
         middle(d, (0, h * 0.10, w, h * 0.44), "AREA ADDESTRATIVA", NARROW, int(h * 0.27), "#4A4338"), middle(d, (0, h * 0.42, w, h * 0.92), "TERREQUIETE", BOLD, int(h * 0.42), "#2E2A24")
     lettering(s, 66 * K, 40 * K, 48 * K, 12 * K, plaque)
     s.save(W)
+
+
+def words2():
+    """What is written on the days of the exercise (phase 28 [FA-48]): the sheet of those of the fields, the yellow board that says the road is shut."""
+    s = Sheet(128 * K, 64 * K, 9721)
+
+    def sheet(d, w, h):
+        for k in range(24):  # an old bed sheet, with its creases
+            d.rectangle((w * k / 24, 0, w * (k + 1) / 24 + 1, h), fill=("#EFE9DA", "#F6F1E4", "#EAE3D2", "#F3EEE0")[k * 7 % 4])
+        for k in range(1, 4):
+            d.line((0, h * k / 4, w, h * (k / 4 + 0.01)), fill="#DDD5C2", width=3)
+        middle(d, (w * 0.02, h * 0.02, w * 0.74, h * 0.66), "E LE FAVE?", BOLD, int(h * 0.38), "#2F6B3A")
+        # a pod, with its beans showing
+        pod = [(0.77, 0.52), (0.80, 0.30), (0.88, 0.14), (0.97, 0.08), (0.975, 0.16), (0.93, 0.36), (0.86, 0.54), (0.79, 0.60)]
+        d.polygon([(w * a, h * b) for a, b in pod], fill="#5E9A4A"), d.line([(w * a, h * b) for a, b in [*pod, pod[0]]], fill="#2F6B3A", width=7, joint="curve")
+        for a, b in ((0.815, 0.46), (0.86, 0.34), (0.915, 0.22)):
+            d.ellipse((w * a - h * 0.05, h * b - h * 0.07, w * a + h * 0.05, h * b + h * 0.07), fill="#BFDB8F", outline="#2F6B3A", width=4)
+        middle(d, (w * 0.02, h * 0.68, w * 0.98, h * 0.94), "COOPERATIVA VOMERE STORTO", NARROW, int(h * 0.19), "#B23A30")
+    lettering(s, 0, 0, 62 * K, 29 * K, sheet)
+
+    def shut(d, w, h):
+        d.rectangle((0, 0, w, h), fill="#F2C530"), d.rectangle((int(w * 0.02), int(h * 0.03), int(w * 0.98), int(h * 0.97)), outline=INK, width=max(4, int(w * 0.02)))
+        middle(d, (0, h * 0.05, w, h * 0.30), "ESERCITAZIONE", BOLD, int(h * 0.17), INK), middle(d, (0, h * 0.27, w, h * 0.55), "VENTOMUTO", BOLD, int(h * 0.24), INK)
+        d.rectangle((w * 0.06, h * 0.58, w * 0.94, h * 0.90), fill=INK), middle(d, (w * 0.06, h * 0.58, w * 0.94, h * 0.75), "VIA SALEMI CHIUSA", BOLD, int(h * 0.13), "#F2C530"), middle(d, (w * 0.06, h * 0.73, w * 0.94, h * 0.90), "secondo ordinanza", NARROW, int(h * 0.12), "#F2C530")
+    lettering(s, 64 * K, 0, 30 * K, 24 * K, shut)
+    s.save(W2)
+
+
+def fields():
+    """The sheet of the co-operative between two canes, four blocks wide; the board on its trestle."""
+    p = Piece("striscione_fave", M, W2, ao=False)
+    for k, x in enumerate((0.4, 62.2)):
+        slab(p, "canna_%d" % k, (x, 0, 7.4), (x + 1.4, 46, 8.8), AT["STRAW"], ALL)
+        for n, y in enumerate((9, 21, 33)):
+            p.box("nodo_%d%d" % (k, n), (x - 0.2, y, 7.2), (x + 1.6, y + 0.7, 9.0), AT["WOOD"], ALL)
+    lettered(p, "lenzuolo", 1.0, 63.0, 15.6, 44.6, 7.0, (W2, 0, 0, 62, 29), 0.3, AT["PAPER"])
+    p.write()
+    p = Piece("cartello_ventomuto", M, W2, ao=False)
+    for k, x in enumerate((2.2, 28.2)):
+        slab(p, "gamba_%d" % k, (x, 0, 8.4), (x + 1.6, 27, 9.6), AT["STEEL"], ALL), p.box("piede_%d" % k, (x - 0.4, 0, 3), (x + 2, 1.2, 15), AT["DARK"], ALL), p.box("zavorra_%d" % k, (x - 1.2, 1.2, 10), (x + 2.8, 3.8, 14.6), AT["STRAW"], ALL)
+    slab(p, "traversa", (2.2, 5, 8.6), (29.8, 6.2, 9.4), AT["STEEL"]), lettered(p, "tabella", 1, 31, 7, 31, 7.8, (W2, 64, 0, 94, 24), 0.6, AT["STEEL"])
+    p.box("lampada", (13, 31, 7.2), (16, 32, 9.4), AT["ORANGE"], ALL), p.box("lampada_b", (16, 31, 7.2), (19, 32, 9.4), AT["ORANGE"], ALL)
+    p.write()
 
 
 def paper():
@@ -229,13 +272,13 @@ def store():
 
 
 def pieces():
-    paper(), vehicle(), drums(), bench(), sign(), plaque(), track(), store()
+    paper(), vehicle(), drums(), bench(), sign(), plaque(), track(), store(), fields()
 
 
 if __name__ == "__main__":
     draft.OUT = os.path.join(PACK, "models", "block", "poligono")
     shutil.rmtree(draft.OUT, ignore_errors=True)
     os.makedirs(draft.OUT, exist_ok=True)
-    words()
+    words(), words2()
     pieces()
     print("drafts in", draft.OUT, len(os.listdir(draft.OUT)))

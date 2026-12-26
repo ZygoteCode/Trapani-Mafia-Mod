@@ -26,7 +26,9 @@ final class Quesiti {
 		/** Of the sea: the echo sounder, the places one sees from the bridge, the fish on the ruler ({@link QuesitiMare}). */
 		FONDALE(2), ORIZZONTE(2), PESCA(4),
 		/** Before one takes a place at the range: what the board on the wall says ({@link Tiro}). */
-		REGOLE(3);
+		REGOLE(3),
+		/** What one finds going round the fields ({@link QuesitiCampi}). */
+		DANNI(4);
 
 		final int quante;
 
@@ -101,6 +103,7 @@ final class Quesiti {
 				int q = pesca(REGOLE.length, seed, n);
 				yield scritta("regole", q, una(REGOLE[q] - 1));
 			}
+			case DANNI -> QuesitiCampi.di(seed, n);
 			case ACCOGLIENZA -> arrivo(rng);
 			case MANUTENZIONE -> controllo(n, rng);
 			case MAGAZZINO -> conta(rng);

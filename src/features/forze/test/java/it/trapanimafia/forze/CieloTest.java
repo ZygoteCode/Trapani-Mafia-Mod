@@ -44,7 +44,7 @@ class CieloTest {
 				assertTrue(all.isEmpty());
 				continue;
 			}
-			assertTrue(all.isEmpty() || all.size() == (VoliMilitari.esercitazione(day) ? 12 : 4), all.size() + " on day " + cycle);
+			assertTrue(all.isEmpty() || all.size() == (VoliMilitari.esercitazione(day) || Ventomuto.giorno(day) == Ventomuto.Giorno.GRANDE ? 12 : 4), all.size() + " on day " + cycle);
 			with += all.isEmpty() ? 0 : 1;
 			without += all.isEmpty() ? 1 : 0;
 			for (Volo v : all) {

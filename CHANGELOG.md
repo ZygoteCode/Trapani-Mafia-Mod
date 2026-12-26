@@ -48,6 +48,9 @@
 - **Il turno in officina**: olio, gomme, luci, acqua. Si guarda, si dice se va bene, e quello che non va si versa, si gonfia, si cambia. Lasciando il tasto al momento giusto.
 - **Il poligono**: martedì e giovedì mattina, bandiera rossa, dieci colpi su due fogli di carta. Si trattiene il fiato, si lascia andare il tasto, e poi si va a vedere. L'attrezzo è arancione e resta al banco.
 - **Dalla torretta del cingolato**: tre piazzole, sagome di compensato, bidoni vuoti. Il mirino ha le tacche, la distanza la leggi, il resto è pazienza. Fumo, un tonfo, polvere: il prato resta un prato.
+- **La stazione di inseguimento**: un sedile che gira, due cannocchiali e un aeroplanino che non ne vuole sapere. Un minuto per tenerlo nell'anello. Non si tira a niente: viene solo il torcicollo.
+- **«Ventomuto»**: tre giorni d'autunno. Arrivano le tende, chiude via Salemi, e la domenica la cooperativa Vomere Storto si presenta al cancello coi trattori: «E le fave?». Si contano i danni, conigli compresi, e alle quattro si va in Prefettura. Il tavolo è sul marciapiede.
+- **Il martedì si guarda**: terrazza aperta a tutti, jet a orari civili, e un sergente che lascia provare la stazione a chi la chiede per favore.
 - **Due mezzi nel piazzale aperto** del 4 novembre: ci si può sedere dentro. Accendere, no.
 - **Gli aeroplanini di carta**: naso pesante, polso leggero. Con lo scirocco vanno a Favignana senza biglietto.
 - **«Lei l'ha fatto, il militare?»**: ventotto ore di treno, la prima neve, la pasta per quattrocento. C'è chi fece l'obiettore, chi fu riformato per i piedi piatti e poi ha fatto quarant'anni da cameriere.

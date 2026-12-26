@@ -289,6 +289,30 @@ Dentro Terrequiete, quindi inventato come il resto. In uso il martedì e il giov
 ### Il cingolato
 Con il patentino dei cingoli, negli stessi orari: sei colpi di prova da una delle tre piazzole (`TiroMezzo`). Da fermo, chi guida sale in torretta: la vista si avvicina, un riquadro dice dove guarda la canna, quattro tacche dicono dove passa il colpo a 25, 40, 55 e 70 metri. La traiettoria è un arco lento (`Bersagli`, pura), fumo alla bocca e polvere dove cade. Quello che finirebbe di là dal terrapieno non parte: `PoligonoTest` prova ogni direzione della torretta. Le sagome cadute restano giù fino alla mattina dopo.
 
+## La stazione di inseguimento [FA-46]
+Un rimorchio inventato (`tools/mezzi_poligono.py`): due cannocchiali, un anello, un sedile che gira. Non lancia niente. Sta accanto alla terza piazzola e non sul mare, perché Terrequiete è nell'entroterra.
+
+- **Quando**: il giovedì di poligono (`Ventomuto.cielo`), e la mattina grande dell'esercitazione.
+- **L'aeromodello** (`Aeromodello`, pura): un giro chiuso di circa un minuto sopra il campo lungo, prima lento, poi un otto, poi veloce. L'orologio dice dov'è: nessuna entità, nessun pacchetto; `Modellino` lo disegna e lo fa sentire.
+- **La mano** (`Inseguimento`, pura): i cannocchiali vanno dietro allo sguardo con un attimo di ritardo. Tenerlo nell'anello per il 55% del giro vale il massimo, il 25% vale la sufficienza. Vuota, la stazione segue l'aeromodello da sola.
+- **Chi ci sale**: chi serve, da caporale, come turno; il giorno dell'esercitazione chiunque, chiedendo a chi tiene il radiocomando.
+
+## «Ventomuto», l'esercitazione d'autunno [FA-48]
+Nome, giorni, orari e cifre inventati (`forze/ventomuto.json`, `verificato: false`). `Ventomuto` è il calendario (pura), `Esercitazione` la fa succedere; dipende da `vehicles` e `zones`.
+
+| Giorno dell'anno | Che cosa succede |
+|---|---|
+| 17 | l'annuncio sulla Gazzetta, in tv, sul telefono |
+| 19, sabato | 14:00–15:30 via Salemi chiusa: arrivano i mezzi; tende verdi, cucina e gazebo sul prato, fino al 22 |
+| 20, domenica | 9:00–12:00 la cooperativa «Vomere Storto» al cancello, tre trattori e uno striscione; 16:00–18:00 il tavolo davanti alla Prefettura |
+| 22, martedì | 9:00–12:30 (o 9:00–11:00, se si è deciso così) strada chiusa; colonna, jet, nave in porto; la terrazza è aperta a tutti |
+| 26 | i danni pagati: 1.800, 3.200 o 4.600 euro |
+
+- **La conta** (`Conta`, `QuesitiCampi`): quattro coni nei campi, e a ogni cono chi è stato: i mezzi, gli animali o il tempo. Una conta onesta aiuta tutti e due al tavolo.
+- **Il tavolo** (`Tavolo`, pura; `PaginaTavolo`): ore della strada, campi, soldi; si firma quando nessuno dei due resta sotto la tacca. Tre proposte, più di una soluzione buona, nessuna che dia tutto a uno.
+- **Chi ha dato una mano** riceve il grazie della cooperativa e una latta d'olio; chi ha fatto firmare può essere chiamato in piazza il 2 giugno.
+- Il conflitto è una faccenda di campi e di strade: nessuno viene insultato, nessuno viene mandato via.
+
 ## La naia [FA-16, FA-17]
 `Leva`: hanno fatto la leva gli uomini nati prima del 1986 (settanta su cento; diciotto riformati, dodici obiettori se nati dal 1952). Le quote sono di gioco. Si può chiedere al bar, il giorno delle cerimonie, al tavolo del Circolo, e altrove a uno su cinque. Trentuno battute: chi vide la prima neve, chi cuciva bottoni, chi fece l'obiettore con gli anziani, chi aspettò tredici mesi; i giovani dicono che adesso è volontario. **Nessuna meccanica di leva**: è solo un ricordo. Due schede nell'app Storia, con le fonti: la leva sospesa dal 1° gennaio 2005 e il 4 novembre.
 

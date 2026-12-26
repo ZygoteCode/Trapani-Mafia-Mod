@@ -54,6 +54,9 @@ public final class CerimoniaGente {
 			if (what.equals("poligono")) {
 				out.addAll(LineaDiTiro.cose(java.util.Set.of("1/1", "0/0")));
 			}
+			if (what.startsWith("ventomuto")) {
+				out.addAll(Esercitazione.cose(day));
+			}
 			if (what.equals("lungomare")) {
 				out.addAll(GiornataAria.cose(CityRepository.get()));
 			}
@@ -308,6 +311,31 @@ public final class CerimoniaGente {
 		return out;
 	}
 
+	/** The exercise at an hour of one of its days: who is at the gate, at the table, at the tents, on the terrace; the tractors, the station and the model aeroplane in ventomuto-mezzi.json. */
+	private static List<Uno> ventomuto(long day, double hour) {
+		List<Uno> out = new ArrayList<>();
+		double y = Terrequiete.livello();
+		List<Object> all = new ArrayList<>();
+		for (it.trapanimafia.vehicles.Soste.Sosta s : Esercitazione.mezzi(day)) {
+			if (hour >= s.from() && hour < s.to()) {
+				all.add(mezzo(s.kind(), s.colour(), s.x(), s.y(), s.z(), s.yaw(), 0, false));
+			}
+		}
+		for (Esercitazione.Chi c : Esercitazione.chi(day, hour)) {
+			out.add(new Uno(c.x() + 0.5, c.y(), c.z() + 0.5, yaw(c.way()), c.abito(), c.testa(), c.mano(), null, c.gesto(), c.da(), c.a(), false));
+		}
+		double high = Ventomuto.vola(day, hour);
+		if (high > 0) {
+			double[] p = Inseguimento.posto(), at = Aeromodello.dove(740, high);
+			double dx = at[0] - p[0], dy = at[1] - p[1] - Inseguimento.ASSE, dz = at[2] - p[2], turn = Math.toDegrees(Math.atan2(-dx, dz)) - p[3], rise = Math.toDegrees(Math.atan2(dy, Math.hypot(dx, dz)));
+			all.add(Map.of("model", "mezzi/stazione", "texture", "stazione_0", "at", new double[] {p[0], p[1], p[2]}, "yaw", p[3], "turn", Map.of("torre", new double[] {0, turn, 0}, "tubo", new double[] {-rise, 0, 0})));
+			all.add(Map.of("model", "mezzi/aeromodello", "texture", "aeromodello_0", "at", new double[] {at[0], at[1], at[2]}, "yaw", at[3], "turn", Map.of("body", new double[] {-at[4], 0, at[5]})));
+			System.out.printf(java.util.Locale.ROOT, "STAZIONE %.2f %.2f %.2f giro %.1f alzo %.1f aereo %.1f %.1f %.1f%n", p[0], p[1], p[2], turn, rise, at[0], at[1], at[2]);
+		}
+		mezzi("ventomuto", all);
+		return out;
+	}
+
 	/** One of the police and two of the regiment on their street, and somebody who has stopped them: "ronda@centro,3" (the place, and how far along the way). */
 	private static List<Uno> ronda(String what) {
 		String[] v = what.substring(6).split(",");
@@ -392,6 +420,9 @@ public final class CerimoniaGente {
 		}
 		if (what.equals("poligono")) {
 			return poligono();
+		}
+		if (what.startsWith("ventomuto")) {
+			return ventomuto(day, hour);
 		}
 		if (what.startsWith("ronda@")) {
 			return ronda(what);

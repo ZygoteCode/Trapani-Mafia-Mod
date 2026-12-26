@@ -94,6 +94,20 @@ class MirinoTest {
 		assertEquals(0, none.fills, "nothing when it points behind");
 	}
 
+	/** At the station: a ring as wide as what counts, green with the thing in it; the bar with its two marks; nothing of the bar when nobody has a turn. */
+	@Test
+	void theRing() throws Exception {
+		double fov = Math.toRadians(70 * Mirino.CIELO), wide = Math.tan(Math.toRadians(it.trapanimafia.forze.Inseguimento.ANELLO)) / Math.tan(fov / 2) * H / 2;
+		assertTrue(wide > 10 && wide < 30, "it is " + wide + " wide");
+		Scritta t = new Scritta();
+		Mirino.anello(t, W, H, new double[] {W / 2.0 - 3, H / 2.0 + 2}, wide, new Mira.Tenuto(47, true, 412));
+		t.scrive("mirino_stazione");
+		assertTrue(t.fills > 50);
+		Scritta none = new Scritta();
+		Mirino.anello(none, W, H, null, wide, Mira.Tenuto.NIENTE);
+		assertEquals(0, none.fills);
+	}
+
 	@Test
 	void theBreath() throws Exception {
 		Scritta t = new Scritta();

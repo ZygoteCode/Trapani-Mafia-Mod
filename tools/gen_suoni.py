@@ -930,7 +930,7 @@ def table():
 
 # ---------------------------------------------------------------- the engines (phase 16), loops the game plays on and on
 
-LOOPS = {"band_pub_1", "disco_battito_1", "motore_motorino_1", "motore_monopattino_1", "motore_utilitaria_1", "motore_motocarro_1", "motore_autobus_1", "motore_trattore_1", "motore_blindato_1", "motore_cingolato_1"}
+LOOPS = {"band_pub_1", "disco_battito_1", "motore_motorino_1", "motore_monopattino_1", "motore_utilitaria_1", "motore_motocarro_1", "motore_autobus_1", "motore_trattore_1", "motore_blindato_1", "motore_cingolato_1", "motore_modellino_1"}
 
 
 def engine(seconds, firing, harmonics, rough, low, high, seed, beat=0.0, clatter=0.0):
@@ -1746,6 +1746,12 @@ def bersaglio_legno():
     return room(hit * 0.8 + fall, 0.9, 0.25, 3043)
 
 
+@sound("forze", group="motore_modellino")
+def motore_modellino_1():
+    """The engine of a model aeroplane (phase 28 [FA-46]): a wasp in a jar, a hundred and fifty beats a second, a thin silencer, a flutter."""
+    return engine(1.0, 150, [(1, 1.0), (2, 0.8), (3, 0.62), (4, 0.4), (5, 0.28), (7, 0.16)], 0.22, 400, 5200, 3051, beat=0.12)
+
+
 @sound("forze")
 def caserma_ferro():
     """Something of iron put down on concrete, and a second one."""
@@ -1938,7 +1944,7 @@ def vetri_tremano():
     return room(at(2.7, *out, (0, band(noise(len(t), 4922), 40, 130) * np.sin(np.pi * t / 2.6) ** 2 * 0.5)), 0.7, 0.18, 4923)
 
 
-REACH = {"pattuglia_passa": 60, "colpo_scuola": 90, "colpi_lontani": 40, "tiro_mezzo": 200, "bersaglio_legno": 120, "vetri_tremano": 14, "sirena_allerta": 260, "colpo_lontano": 420, "pompa_idrovora": 34, "giuramento_grido": 90, "applausi_piazza": 60, **{"fanfara_" + n: 96 for n in ("corsa", "piazza", "saluto")}, "cerimonia_corona": 72, "cerimonia_silenzio": 84, **{"squillo_" + n: 190 for n in ("sveglia", "alzabandiera", "adunata", "ammainabandiera", "silenzio")}, **{"caserma_" + n: 120 for n in ("passo", "motore", "fischio", "ferro", "fanfara")}, "sirena_ambulanza": 110, "pale_elicottero": 160, "ruote_barella": 20, "portelloni": 28, "band_pub": 40, "disco_battito": 64, "scopa_strada": 20, "clacson_pesante": 48, "braccio_idraulico": 40, "cesoia_morsa": 32, "sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_blindato": 44, "motore_cingolato": 56, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
+REACH = {"pattuglia_passa": 60, "colpo_scuola": 90, "colpi_lontani": 40, "tiro_mezzo": 200, "bersaglio_legno": 120, "motore_modellino": 110, "vetri_tremano": 14, "sirena_allerta": 260, "colpo_lontano": 420, "pompa_idrovora": 34, "giuramento_grido": 90, "applausi_piazza": 60, **{"fanfara_" + n: 96 for n in ("corsa", "piazza", "saluto")}, "cerimonia_corona": 72, "cerimonia_silenzio": 84, **{"squillo_" + n: 190 for n in ("sveglia", "alzabandiera", "adunata", "ammainabandiera", "silenzio")}, **{"caserma_" + n: 120 for n in ("passo", "motore", "fischio", "ferro", "fanfara")}, "sirena_ambulanza": 110, "pale_elicottero": 160, "ruote_barella": 20, "portelloni": 28, "band_pub": 40, "disco_battito": 64, "scopa_strada": 20, "clacson_pesante": 48, "braccio_idraulico": 40, "cesoia_morsa": 32, "sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_blindato": 44, "motore_cingolato": 56, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
 
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(MADE)

@@ -547,6 +547,7 @@ PIECES = {
     "finestra_caserma": dict(form="f", names=("Finestra con le persiane verdi", "Green-shuttered Window", "Finestra câ pirsiana virdi"), parts=[(x, y, 0) for y in (0, 1, 2) for x in (0, 1)], sound="stone", hard=2),
     # the ceremonies and the open day (phase 28)
     # -- the camp of who comes to help, the projects of the civil service (phase 28, tools/gen_campo.py)
+    "tenda_verde": dict(form="f", names=("Tenda verde da campo", "Green Field Tent", "Tenna virdi di campu"), parts=[(x, y, z) for z in range(5) for y in range(3) for x in range(4) if not (x in (1, 2) and y < 2 and z > 0)], sound="wool", hard=2, soft=True),
     "tenda_campo": dict(form="f", names=("Tenda da campo", "Relief Tent", "Tenna di campu"), parts=[(x, y, z) for z in range(5) for y in range(3) for x in range(4) if not (x in (1, 2) and y < 2 and z > 0)], sound="wool", hard=2, soft=True),
     "cucina_campo": dict(form="f", names=("Cucina da campo", "Field Kitchen", "Cucina di campu"), parts=HOUSE, sound="metal", hard=2),
     "idrovora": dict(form="f", names=("Idrovora", "Water Pump", "Pompa di l'acqua"), parts=[(x, y, 0) for y in (0, 1) for x in range(3)], sound="metal", hard=2),
@@ -575,6 +576,8 @@ PIECES = {
     "fusti_prova": dict(names=("Fusti di prova", "Practice Drums", "Fusti di prova"), parts=[(0, 0, 0), (1, 0, 0), (0, 1, 0), (1, 1, 0)], sound="metal", hard=1),
     "fusti_prova_giu": dict(names=("Fusti di prova rovesciati", "Tumbled Practice Drums", "Fusti di prova arriminati"), parts=LONG, sound="metal", hard=1),
     "banco_tiro": dict(names=("Banco di tiro", "Shooting Bench", "Bancu di tiru"), parts=LONG, sound="wood", hard=1),
+    "striscione_fave": dict(names=("Striscione «E le fave?»", "“What About the Beans?” Banner", "Striscioni «E li favi?»"), parts=[(x, y, 0) for y in (0, 1, 2) for x in range(4)], sound="wool", hard=0.3, soft=True),
+    "cartello_ventomuto": dict(names=("Cartello dell'esercitazione", "Exercise Road Board", "Cartellu di l'esercitazzioni"), parts=BIG, sound="metal", hard=0.8, soft=True),
     "cartello_poligono": dict(names=("Cartello del poligono", "Range Sign", "Cartellu dû pulìgunu"), parts=TALL, sound="metal", hard=0.8, soft=True),
     "regole_poligono": dict(form="f", names=("Regole del poligono", "Range Rules", "Règuli dû pulìgunu"), parts=BIG, sound="wood", hard=0.8, soft=True),
     **{"numero_corsia_%d" % k: dict(names=("Numero di corsia %d" % k, "Lane Number %d" % k, "Nùmmaru di cursìa %d" % k), sound="metal", hard=0.5, soft=True) for k in range(1, 7)},

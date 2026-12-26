@@ -24,6 +24,7 @@ import mezzi_militari as militari  # noqa: E402
 import mezzi_pesanti as pesanti  # noqa: E402
 import mezzi_persone as persone  # noqa: E402
 import mezzi_piccoli as piccoli  # noqa: E402
+import mezzi_poligono as poligono  # noqa: E402
 import mezzi_sangue as sangue  # noqa: E402
 import mezzi_vvf as vvf  # noqa: E402
 from blockbench_mcp import ROOT, Mcp  # noqa: E402
@@ -55,6 +56,7 @@ ALTRI = {"autobotte": ("vehicles", pesanti.autobotte, [None]), "carro_attrezzi":
          "pala_gommata": ("provincia", cava.pala_gommata, [None]), "tagliatrice_filo": ("provincia", cava.tagliatrice_filo, [None]), "barella": ("sanita", soccorso.barella, [None]),
          "zefira": ("forze", marina.zefira, [None]), "motovedetta": ("forze", marina.motovedetta, [None]), "gommone_fermo": ("forze", marina.gommone_fermo, [None]), "surf": ("forze", marina.surf, [None]),
          "tartaruga": ("forze", marina.tartaruga, [None]), "boa_persa": ("forze", marina.boa_persa, [None]),
+         "stazione": ("forze", poligono.stazione, [None]), "aeromodello": ("forze", poligono.aeromodello, [None] * 2),
          "elisoccorso": ("sanita", volo.elisoccorso, ["#E9661F"]), "idroambulanza": ("sanita", volo.idroambulanza, ["#E9661F"])}
 # those whose lit windows are glass like the others by day, and whose lamps are dark: what makes the picture of the lamps, and that of the day
 GIORNO = {**{n: navi for n in ("traghetto", "crociera", "aliscafo", "peschereccio", "aereo", "caccia")}, "carrozza": treno}

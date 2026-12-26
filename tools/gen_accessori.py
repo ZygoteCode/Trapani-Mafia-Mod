@@ -1815,6 +1815,28 @@ def cartello_torna():
     return t
 
 
+@thing
+def cartello_fave():
+    """The sign of one of the co-operative (phase 28 [FA-48]): the lid of a crate on a cane, «CHI PAGA?» in red paint, a bean drawn under it."""
+    t = Thing("cartello_fave", 2815, 128)
+    wood, cane = hexc("#C9A46C"), hexc("#B8B07A")
+    font = {"C": ("111", "100", "100", "100", "111"), "H": ("101", "101", "111", "101", "101"), "I": ("111", "010", "010", "010", "111"), "P": ("110", "101", "110", "100", "100"), "A": ("010", "101", "111", "101", "101"), "G": ("111", "100", "101", "101", "111"), "?": ("110", "001", "010", "000", "010")}
+
+    def face(side, i, j, w, h):
+        base = shade(wood, 0.72 if j % 8 == 7 else 0.96 if (i * 3 + j) % 11 == 0 else 1.0)
+        if side != "front":
+            return base
+        for word, x0, y0 in (("CHI", w // 2 - 6, 2), ("PAGA?", w // 2 - 10, 9)):
+            k, u = divmod(i - x0, 4)
+            if 0 <= k < len(word) and u < 3 and 0 <= j - y0 < 5 and font[word[k]][j - y0][u] == "1":
+                return hexc("#B23A30")
+        a, b = (i - w / 2) / 6.0, (j - 19.5) / 2.8
+        return hexc("#4E8A40") if a * a + b * b < 1 else base
+    t.box("canna", (7.4, -4, 7.7), (1, 17, 1), lambda side, i, j, w, h: shade(cane, 0.8 if j % 6 == 0 else 1.0))
+    t.box("coperchio", (-6, 12, 6.9), (28, 24, 0.9), face)
+    return t
+
+
 UPRIGHT = ((0, 0, 0), (0, 3, 1), 0.55)  # stands on from the hand, as a flat thing does
 
 
@@ -1843,7 +1865,7 @@ DISPLAY = {
     # held between both hands before the chest, as the tray of sweets is (Gesto.PORTA)
     "scatola_trasloco": display(((24, 0, 0), (-4.8, 3.0, 2.0), 0.66)), "radiocomando": display(((24, 0, 0), (-4.8, 3.4, 1.6), 0.62)),
     "tanica": display(hanging(10.6, 0.62)), "estintore_mano": display(hanging(14.6, 0.62)), "termocamera": display(hanging(13.6, 0.6)), "lancia_vvf": display(((0, 0, 0), (0, 2.6, 0.5), 0.8)), "coperta_ignifuga": display(((0, 0, 0), (-4.4, 1.5, 0.5), 0.85)), "sacchetto_farmacia": display(hanging(8.6, 0.6)), "borsa_spesa": display(hanging(12.4, 0.66)), "cassetta_pane": display(((24, 0, 0), (-4.8, 3.0, 2.0), 0.66)), "secchio_calcinacci": display(hanging(12.7, 0.62)),
-    "borsa_postino": display(hanging(13.0, 0.62)), "sacco_marinaro": display(hanging(12.0, 0.72)), "bandierina_carta": display(((14, 0, 0), (0, 3, 1), 0.7)), "fucile_scuola": display(((-9, -17, 0), (0.6, 1.6, -2.4), 0.9)), "trombone": display(((0, 0, 0), (0, 1, -3), 0.62)), "flicorno_basso": display(((30, 0, 0), (-3.2, 1.6, 0.6), 0.86)), "cartello_torna": display(((13, 0, 0), (0, 2, 1), 0.8)), "zaino_soccorso": display(hanging(14.0, 0.6)), "stampella": display(hanging(14.8, 0.72)),
+    "borsa_postino": display(hanging(13.0, 0.62)), "sacco_marinaro": display(hanging(12.0, 0.72)), "bandierina_carta": display(((14, 0, 0), (0, 3, 1), 0.7)), "fucile_scuola": display(((-9, -17, 0), (0.6, 1.6, -2.4), 0.9)), "trombone": display(((0, 0, 0), (0, 1, -3), 0.62)), "flicorno_basso": display(((30, 0, 0), (-3.2, 1.6, 0.6), 0.86)), "cartello_torna": display(((13, 0, 0), (0, 2, 1), 0.8)), "cartello_fave": display(((13, 0, 0), (0, 2, 1), 0.8)), "zaino_soccorso": display(hanging(14.0, 0.6)), "stampella": display(hanging(14.8, 0.72)),
     "bouquet": display(((24, 0, 0), (-3.4, 3.2, 1.6), 0.72)), "cestino_petali": display(hanging(9.4, 0.66)),
     "cannistru": display(hanging(11.2, 0.62)), "crisantemi": display(((24, 0, 0), (0, 3, 1), 0.7)), "ramo_alloro": display(((14, 0, 0), (0, 3, 1), 0.72)),
     "ciaramedda": display(((60, 0, 0), (-3.6, 4.4, 2.4), 0.78)),

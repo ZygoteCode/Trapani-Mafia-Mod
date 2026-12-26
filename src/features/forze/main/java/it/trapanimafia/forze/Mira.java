@@ -41,6 +41,18 @@ public final class Mira {
 		}
 	}
 
+	/** How a turn on the station goes: the part of it the thing has been kept in the ring, whether it is in it now, the ticks that are left; less than nothing when it is over. */
+	public record Tenuto(int cento, boolean dentro, int resta) implements CustomPacketPayload {
+		public static final Tenuto NIENTE = new Tenuto(0, false, -1);
+		public static final Type<Tenuto> TYPE = new Type<>(TrapaniIds.id("forze_tenuto"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, Tenuto> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Tenuto::cento, ByteBufCodecs.BOOL, Tenuto::dentro, ByteBufCodecs.VAR_INT, t -> t.resta + 1, (all, in, left) -> new Tenuto(all, in, left - 1));
+
+		@Override
+		public Type<Tenuto> type() {
+			return TYPE;
+		}
+	}
+
 	private Mira() {
 	}
 

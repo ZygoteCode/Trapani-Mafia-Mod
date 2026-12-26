@@ -121,7 +121,7 @@ final class InCampo implements DialogueOptions.Provider {
 				mine = m.id();
 			}
 		}
-		return new PaginaCampo.Stato(day, ora(p), f.servizio().grado(), Patentini.di(p), f.restano(day), InCorso.occupato(p), out, mine, Rimessa.resta(p.getUUID(), p.level().getGameTime()), LineaDiTiro.aperto(day, ora(p)), LineaDiTiro.acceso() ? Poligono.prossimo(day + (ora(p) >= Poligono.ALLE ? 1 : 0)) : -1);
+		return new PaginaCampo.Stato(day, ora(p), f.servizio().grado(), Patentini.di(p), f.restano(day), InCorso.occupato(p), out, mine, Rimessa.resta(p.getUUID(), p.level().getGameTime()), LineaDiTiro.aperto(day, ora(p)), LineaDiTiro.acceso() ? Poligono.prossimo(day + (ora(p) >= Poligono.ALLE ? 1 : 0)) : -1, AllaStazione.libera(day, ora(p)));
 	}
 
 	// ------------------------------------------------------------------ there and back
@@ -250,7 +250,7 @@ final class InCampo implements DialogueOptions.Provider {
 		if (key == null || !key.startsWith("campo/")) {
 			return;
 		}
-		if (Ferme.serve(p) && (key.endsWith("/capo") || key.endsWith("/sergente") || key.endsWith("/pista") || key.endsWith("/direttore"))) {
+		if (Ferme.serve(p) && (key.endsWith("/capo") || key.endsWith("/sergente") || key.endsWith("/pista") || key.endsWith("/direttore") || key.endsWith("/operatore"))) {
 			out.add(new DialogueOptions.Option("campo_ordini", Component.translatable(K + "chiedi.ordini"), 0));
 		}
 		out.add(new DialogueOptions.Option("campo_parla", Component.translatable(K + "chiedi.parla"), 1));
@@ -316,6 +316,13 @@ final class InCampo implements DialogueOptions.Provider {
 				} else {
 					chiude(p);
 				}
+			}
+			return;
+		}
+		if (action.equals("stazione") && may && f.servizio().grado() > 0 && AllaStazione.libera(day, ora(p))) {
+			if (Ferme.turno(p, new AllaStazione(p, false), vote -> {
+			})) {
+				chiude(p);
 			}
 			return;
 		}

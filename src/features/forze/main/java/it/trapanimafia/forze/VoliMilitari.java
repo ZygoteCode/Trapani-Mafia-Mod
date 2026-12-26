@@ -90,7 +90,7 @@ public final class VoliMilitari {
 		if (silenzio(day)) {
 			return List.of();
 		}
-		boolean more = esercitazione(day);
+		boolean more = esercitazione(day) || Ventomuto.giorno(day) == Ventomuto.Giorno.GRANDE;
 		long h = CityHash.mix(day * 0x51ED270B7F4A7C15L + 37);
 		if (!more && Math.floorMod(h, 5L) == 0) {
 			return List.of(); // the day they stay in the hangar

@@ -40,7 +40,7 @@ COLOURS = (("TENT", "#2F62A6"), ("TENT_D", "#264F88"), ("CREAM", "#E8E3D2"), ("Y
            ("GREEN_D", "#256B3E"), ("WOOD", "#9A744A"), ("STEEL", "#8E969B"), ("BLUE", "#3A6FB4"), ("RUBBER", "#232527"), ("GREY", "#6E767B"), ("PANE", "#A9C2CC"), ("BLANKET", "#7A6A58"), ("CARD", "#B98C5C"), ("PAPER", "#F6F2E6"),
            ("HOSE", "#3C5A78"), ("COPPER", "#B5713C"), ("POT", "#C5CACD"), ("APPLE", "#B8382F"), ("LEMON", "#E6C93C"), ("PASTA", "#E2B85C"), ("MILK", "#EEF1F2"), ("TOMATO", "#C8412F"), ("BROWN", "#6B4A30"), ("CRATE", "#5E8F5A"),
            ("BIN", "#5A7D3A"), ("BAG", "#2E3236"), ("GLASS", "#4F8A5C"), ("CAN", "#C9CED2"), ("LAMP", "#FFF4CF"), ("STRAW", "#C9A565"), ("EARTH", "#7A5C40"), ("CUSHION", "#8A3F3A"), ("OLIVE", "#666C4B"), ("CHECK", "#D7463A"),
-           ("CONCRETE", "#B9B4A8"), ("SOUP", "#C8742E"))
+           ("CONCRETE", "#B9B4A8"), ("SOUP", "#C8742E"), ("OLIVE_D", "#555B3D"))
 SIDES = "north south east west"
 
 
@@ -70,7 +70,7 @@ def textures():
         for y in range(16):
             for x in range(16):
                 f, px = 1 + rng.uniform(-0.03, 0.03), None
-                if name in ("TENT", "TENT_D", "CREAM", "CUSHION") and (x % 2 + y % 2) == 1:
+                if name in ("TENT", "TENT_D", "CREAM", "CUSHION", "OLIVE_D") and (x % 2 + y % 2) == 1:
                     f *= 0.965  # the weave
                 elif name == "PANE":
                     px = (*shade(base, f)[:3], 150) if (x + y) % 9 else (*shade(base, 1.25)[:3], 190)
@@ -268,23 +268,23 @@ def deep(p, cells):
 
 # ------------------------------------------------------------------ the camp
 
-def tent():
+def tent(name="tenda_campo", cloth="TENT", dark="TENT_D", band="YELLOW", sign=True):
     """Four steps wide and five deep, high enough to stand in: walls, two slopes, the door open with its flaps rolled up, windows of clear plastic, a ridge pole with a lamp. Inside it is empty: what is there is put there by who needs it."""
-    p = Piece("tenda_campo", M, W, ao=False)
+    p = Piece(name, M, W, ao=False)
     eave, ridge, wide, long_ = 24, 45, 64, 80
     for n, x in enumerate((1, 61.8)):
         out = "west" if n == 0 else "east"
         for j in range(5):
             z0, z1 = 16 * j, 16 * j + 16
             for lev, (y0, y1) in enumerate(((0, 16), (16, eave))):
-                p.box("telo_%d%d%d" % (n, j, lev), (x, y0, z0), (x + 1.2, y1, z1), AT["TENT"], "east west" + (" down" if lev == 0 else ""), {"east" if n == 0 else "west": AT["CREAM"]})
+                p.box("telo_%d%d%d" % (n, j, lev), (x, y0, z0), (x + 1.2, y1, z1), AT[cloth], "east west" + (" down" if lev == 0 else ""), {"east" if n == 0 else "west": AT["CREAM"]})
             if j in (1, 3):
                 a = x - 0.25 if n == 0 else x + 1.2
                 p.box("finestra_%d%d" % (n, j), (a, 9, z0 + 3), (a + 0.25, 16, z0 + 13), AT["CREAM"], out), p.box("finestra_a%d%d" % (n, j), (a, 16, z0 + 3), (a + 0.25, 19, z0 + 13), AT["CREAM"], out)
                 b = a - 0.05 if n == 0 else a + 0.05
                 p.box("luce_%d%d" % (n, j), (b, 10, z0 + 4), (b + 0.25, 16, z0 + 12), AT["PANE"], "east west"), p.box("luce_a%d%d" % (n, j), (b, 16, z0 + 4), (b + 0.25, 18, z0 + 12), AT["PANE"], "east west")
             a = x - 0.15 if n == 0 else x + 1.2
-            p.box("banda_%d%d" % (n, j), (a, 20.4, z0), (a + 0.15, 22.8, z1), AT["YELLOW"], out)
+            p.box("banda_%d%d" % (n, j), (a, 20.4, z0), (a + 0.15, 22.8, z1), AT[band], out)
             for q, z in enumerate((z0 + 2, z0 + 10)):  # the pegs along the ground
                 p.box("picchetto_%d%d%d" % (n, j, q), (x - 0.9 if n == 0 else x + 1.3, 0, z), (x - 0.1 if n == 0 else x + 2.1, 2.2, z + 0.8), AT["ALU"], ALL)
     rise, run = ridge - eave, wide / 2 - 1
@@ -295,14 +295,14 @@ def tent():
         for k in range(4):
             cx = 16 * k + 8
             y = eave + rise * ((cx - 1) if k < 2 else (wide - 1 - cx)) / run + 0.4
-            p.box("tetto_%d%d" % (j, k), (cx - half, y - 0.5, z0), (cx + half, y + 0.5, z1), AT["TENT_D"] if j % 2 else AT["TENT"], ALL, {"down": AT["CREAM"]}, turn=("z", slope if k < 2 else -slope, (cx, y, z0 + 8)))
-        p.box("colmo_%d" % j, (31, ridge + 0.2, z0), (33, ridge + 1.2, z1), AT["TENT_D"], ALL)
+            p.box("tetto_%d%d" % (j, k), (cx - half, y - 0.5, z0), (cx + half, y + 0.5, z1), AT[dark] if j % 2 else AT[cloth], ALL, {"down": AT["CREAM"]}, turn=("z", slope if k < 2 else -slope, (cx, y, z0 + 8)))
+        p.box("colmo_%d" % j, (31, ridge + 0.2, z0), (33, ridge + 1.2, z1), AT[dark], ALL)
         p.box("trave_%d" % j, (31.6, ridge - 1.4, z0), (32.4, ridge - 0.6, z1), AT["ALU"], ALL)
     # the two ends: strips that follow the slopes
     for end, z in enumerate((0.2, long_ - 1.4)):
         out, inn = ("north", "south") if end == 0 else ("south", "north")
         for n, (x0, x1) in enumerate(((1, 16), (48, 63)) if end == 0 else ((1, 63),)):
-            slab(p, "testa_%d%d" % (end, n), (x0, 0, z), (x1, eave, z + 1.2), AT["TENT"], "north south down", {inn: AT["CREAM"]})
+            slab(p, "testa_%d%d" % (end, n), (x0, 0, z), (x1, eave, z + 1.2), AT[cloth], "north south down", {inn: AT["CREAM"]})
         steps = 7
         for s in range(steps):
             y0, y1 = eave + rise * s / steps, eave + rise * (s + 1) / steps
@@ -310,13 +310,14 @@ def tent():
             x0, x1 = 1 + inset, 63 - inset
             for n, (a, b) in enumerate(((x0, 16), (48, x1)) if end == 0 and y0 < 33 else ((x0, x1),)):
                 if b - a > 0.3:
-                    slab(p, "timpano_%d%d%d" % (end, s, n), (a, y0, z), (b, y1, z + 1.2), AT["TENT_D"] if s > 3 else AT["TENT"], "north south", {inn: AT["CREAM"]})
+                    slab(p, "timpano_%d%d%d" % (end, s, n), (a, y0, z), (b, y1, z + 1.2), AT[dark] if s > 3 else AT[cloth], "north south", {inn: AT["CREAM"]})
     slab(p, "architrave", (16, 33, 0.1), (48, 35, 1.5), AT["CREAM"], ALL)
-    lettered(p, "insegna", 20, 44, 35.2, 39.7, 0.0, (W, 54, 0, 86, 6), 0.3, AT["YELLOW"])
+    if sign:
+        lettered(p, "insegna", 20, 44, 35.2, 39.7, 0.0, (W, 54, 0, 86, 6), 0.3, AT[band])
     for n, x in enumerate((13.6, 48)):  # the flaps, rolled up and tied
         p.box("lembo_%d" % n, (x, 1, 1.5), (x + 2.4, 16, 4), AT["CREAM"], ALL), p.box("lembo_a%d" % n, (x, 16, 1.5), (x + 2.4, 32, 4), AT["CREAM"], ALL)
         for q, y in enumerate((8, 22)):
-            p.box("laccio_%d%d" % (n, q), (x - 0.2, y, 1.3), (x + 2.6, y + 1, 4.2), AT["YELLOW"], SIDES)
+            p.box("laccio_%d%d" % (n, q), (x - 0.2, y, 1.3), (x + 2.6, y + 1, 4.2), AT[band], SIDES)
     p.box("finestra_dietro", (24, 34.2, 79.3), (32, 38, 79.5), AT["PANE"], "north south"), p.box("finestra_dietro_a", (32, 34.2, 79.3), (40, 38, 79.5), AT["PANE"], "north south")
     for n, (x, z) in enumerate(((2.4, 2), (60.8, 2), (2.4, 39.5), (60.8, 39.5), (2.4, 77.4), (60.8, 77.4))):
         for q in range(2):
@@ -655,6 +656,7 @@ def rocking():
 
 def pieces():
     tent()
+    tent("tenda_verde", "OLIVE", "OLIVE_D", "OLIVE_D", False)  # that of an exercise (phase 28 [FA-48])
     kitchen()
     pump()
     lamps()

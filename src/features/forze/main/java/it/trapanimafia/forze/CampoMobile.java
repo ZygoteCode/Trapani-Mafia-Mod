@@ -86,6 +86,27 @@ final class CampoMobile {
 				new Cosa("pila_brandine", -10, 9, 0, 1, 1), new Cosa("punto_raccolta", 17, 12, 0, 1, 1), new Cosa("cono_stradale", -6, 12, 0, 1, 1), new Cosa("cono_stradale", 7, 12, 0, 1, 1));
 	}
 
+	/** The small one of an exercise (phase 28 [FA-48]): three tents in a row, a kitchen with two tables, the lamps, the gazebo with the maps. */
+	static List<Cosa> piccolo() {
+		List<Cosa> out = new ArrayList<>();
+		for (int k = 0; k < 3; k++) {
+			out.add(new Cosa("tenda_verde", -13 + 7 * k, -8, 0, 4, 5));
+		}
+		out.add(new Cosa("cucina_campo", 9, -7, 0, 3, 2));
+		for (int k = 0; k < 2; k++) {
+			out.add(new Cosa("tavolata_sagra", 9, -1 + 4 * k, 0, 2, 1));
+			out.add(new Cosa("panca_sagra", 9, 4 * k, 0, 2, 1));
+			out.add(new Cosa("panca_sagra", 9, -2 + 4 * k, 0, 2, 1));
+		}
+		out.add(new Cosa("torre_faro_campo", -14, 1, 0, 1, 1));
+		out.add(new Cosa("torre_faro_campo", 13, -3, 0, 1, 1));
+		out.add(new Cosa("gruppo_elettrogeno", 8, -10, 0, 2, 1));
+		out.add(new Cosa("gazebo_comando", -4, 2, 0, 3, 2));
+		out.add(new Cosa("pila_brandine", 5, -6, 1, 1, 1));
+		out.add(new Cosa("cassette_dispensa", 13, -7, 0, 2, 1));
+		return out;
+	}
+
 	/** Who is there: at the pots, at the gazebo, at the tables, about the tents. */
 	static final List<Ruolo> GENTE = List.of(new Ruolo("cuoco", 9, -6, 0), new Ruolo("aiuto", 11, -6, 0), new Ruolo("capo", -3, 4, 0), new Ruolo("segreteria", -1, 6, 2), new Ruolo("tavola0", 8, 2, 2), new Ruolo("tavola1", 9, 0, 0), new Ruolo("tavola2", 12, 2, 2), new Ruolo("tavola3", 13, 4, 0),
 			new Ruolo("tenda0", -13, -12, 1), new Ruolo("tenda1", -11, -12, 3), new Ruolo("tenda2", -3, -12, 0), new Ruolo("cancello", 4, 10, 0), new Ruolo("branda", -7, -11, 1), new Ruolo("fila", 10, -1, 2));
@@ -128,13 +149,18 @@ final class CampoMobile {
 		if (drill) {
 			all.addAll(prova());
 		}
+		return cose(key, all, from, to);
+	}
+
+	/** The same for the things one wants. */
+	List<SetUps.SetUp> cose(String key, List<Cosa> all, double from, double to) {
 		List<SetUps.SetUp> out = new ArrayList<>();
 		int n = 0;
 		for (Cosa c : all) {
 			int[] at = posto(c);
 			String id = SetUps.FAR + "campo/" + key + "/" + n++;
 			if (at != null) {
-				boolean slept = c.pezzo.equals("tenda_campo") && n % 3 != 0; // in some of them there are beds already
+				boolean slept = c.pezzo.startsWith("tenda_") && n % 3 != 0; // in some of them there are beds already
 				out.add(new SetUps.SetUp(id, at[0], at[1], from, to, () -> {
 					int y = CityTerrain.standY(at[0], at[1]), turn = way(c.giro);
 					Pieces p = new Pieces().add(c.pezzo, at[0], y, at[1], turn);

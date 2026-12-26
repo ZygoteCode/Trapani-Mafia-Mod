@@ -21,6 +21,8 @@ public final class ForzeSuoni {
 	public static SoundEvent SIRENA, POMPA, LONTANO;
 	/** The range: a crack, the same from afar, the tube of the tracked one, a shape that goes down. */
 	public static SoundEvent COLPO, LONTANI, TIRO, LEGNO;
+	/** The little engine of the model aeroplane. */
+	public static SoundEvent MODELLINO;
 
 	private ForzeSuoni() {
 	}
@@ -46,6 +48,7 @@ public final class ForzeSuoni {
 		LONTANI = TrapaniSounds.register("colpi_lontani");
 		TIRO = TrapaniSounds.register("tiro_mezzo");
 		LEGNO = TrapaniSounds.register("bersaglio_legno");
+		MODELLINO = TrapaniSounds.register("motore_modellino");
 	}
 
 	public static SoundEvent di(Squillo s) {

@@ -37,6 +37,10 @@ public final class ForzeFeature implements ModInitializer {
 	public static final EntityType<Aeroplanino> AEROPLANINO = Registry.register(BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("aeroplanino"),
 			EntityType.Builder.<Aeroplanino>of(Aeroplanino::new, MobCategory.MISC).noLootTable().sized(0.3f, 0.2f).clientTrackingRange(5).updateInterval(4).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("aeroplanino"))));
 
+	/** The trailer one follows a model aeroplane from. */
+	public static final EntityType<Stazione> STAZIONE = Registry.register(BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("stazione"),
+			EntityType.Builder.<Stazione>of(Stazione::new, MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune().sized(2.4f, 2.3f).clientTrackingRange(12).updateInterval(3).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("stazione"))));
+
 	/** What one learns to aim with: given at a bench, taken back there. */
 	public static final Item FUCILE_SCUOLA = TrapaniItems.register("fucile_addestramento", FucileScuola::new, new Item.Properties().stacksTo(1));
 
@@ -80,6 +84,8 @@ public final class ForzeFeature implements ModInitializer {
 		InColonna.register();
 		LineaDiTiro.register();
 		TiroMezzo.register();
+		AllaStazione.register();
+		Esercitazione.register();
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
 				long now = level.getGameTime();
@@ -122,6 +128,8 @@ public final class ForzeFeature implements ModInitializer {
 						Rimessa.tick(level, day, hour);
 						InCampo.gente(level, day, hour);
 						LineaDiTiro.gente(level, day, hour);
+						AllaStazione.tiene(level, day, hour);
+						Esercitazione.gente(level, day, hour);
 					}
 				}
 			}
@@ -156,6 +164,8 @@ public final class ForzeFeature implements ModInitializer {
 			InColonna.clear();
 			InCampo.clear();
 			LineaDiTiro.clear();
+			AllaStazione.clear();
+			Esercitazione.clear();
 		});
 		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("forze").requires(TrapaniCommands.ADMIN).executes(c -> {
 			for (Sistema s : Sistema.values()) {

@@ -20,9 +20,10 @@ final class PaginaCampo {
 	 * @param turni    how many shifts they can still do today
 	 * @param fuori    the ones that are out, by name
 	 * @param mio      the one they have out, or null; {@code resta} the ticks they may still keep it
+	 * @param cielo    whether the model aeroplane is up and the seat of the station free
 	 * @param poligono whether the range is in use now; {@code prossimo} the next day it is, or -1
 	 */
-	record Stato(long giorno, double ora, int grado, int imparato, int turni, boolean occupato, Set<String> fuori, String mio, long resta, boolean poligono, long prossimo) {
+	record Stato(long giorno, double ora, int grado, int imparato, int turni, boolean occupato, Set<String> fuori, String mio, long resta, boolean poligono, long prossimo, boolean cielo) {
 	}
 
 	private PaginaCampo() {
@@ -89,6 +90,9 @@ final class PaginaCampo {
 			}
 		} else if (s.prossimo >= 0) {
 			w.dato(t("poligono"), s.prossimo == s.giorno ? t("poligono.oggi") : it.trapanimafia.phone.Agenda.data(s.prossimo));
+		}
+		if (s.cielo && s.turni > 0 && s.grado > 0) {
+			w.tasto(t("tasto.stazione"), "campo:stazione");
 		}
 		if (s.turni > 0) {
 			w.tasto(t("tasto.officina"), "campo:officina");

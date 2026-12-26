@@ -181,8 +181,8 @@ class PoligonoTest {
 		pages.put("bene", PaginaCampo.tiro(good));
 		pages.put("male", PaginaCampo.tiro(bad));
 		long day = Poligono.prossimo(28 * 3);
-		pages.put("campo", PaginaCampo.prima(new PaginaCampo.Stato(day, 10, 3, 3 | Patentini.REGOLE, 1, false, Set.of(), null, -1, true, day)));
-		pages.put("altro_giorno", PaginaCampo.prima(new PaginaCampo.Stato(day - 1, 10, 3, 0, 1, false, Set.of(), null, -1, false, day)));
+		pages.put("campo", PaginaCampo.prima(new PaginaCampo.Stato(day, 10, 3, 3 | Patentini.REGOLE, 1, false, Set.of(), null, -1, true, day, true)));
+		pages.put("altro_giorno", PaginaCampo.prima(new PaginaCampo.Stato(day - 1, 10, 3, 0, 1, false, Set.of(), null, -1, false, day, false)));
 		PagineScritte.scrive("poligono", pages);
 		assertTrue(pages.get("campo").voci().stream().anyMatch(v -> "campo:tiro_mezzo".equals(v.azione())), "who knows the tracked one may aim it");
 		assertFalse(pages.get("altro_giorno").voci().stream().anyMatch(v -> String.valueOf(v.azione()).startsWith("campo:tiro")), "not on another day");
