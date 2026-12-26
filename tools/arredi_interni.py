@@ -602,6 +602,10 @@ PIECES = {
     "scaffale_armeria": dict(form="f", names=("Scaffale dell'armeria", "Gunsmith's Shelf", "Scaffali di l'armerìa"), parts=TALL, sound="wood", hard=1.5),
     "registro_armeria": dict(names=("Registro di carico e scarico", "Gunsmith's Register", "Riggistru di càricu e scàricu"), sound="wool", hard=0.3, soft=True),
     "manichino_giubbotto": dict(names=("Manichino con il giubbotto", "Dummy with a Vest", "Manichinu cû giubbottu"), parts=TALL, sound="wool", hard=0.6),
+    # in the country, and at the town hall of Trapani (phase 29 [AR-22, AR-24])
+    "tabella_riserva": dict(names=("Tabella della riserva", "Nature Reserve Board", "Tabbella dâ riserva"), parts=TALL, sound="wood", hard=0.8, soft=True),
+    "tabella_oasi": dict(names=("Tabella dell'oasi", "Wildlife Oasis Board", "Tabbella di l'oasi"), parts=TALL, sound="wood", hard=0.8, soft=True),
+    "cartello_comune": dict(names=("Cartello dello sportello del cittadino", "Citizens' Window Sign", "Cartellu dû spurteddu"), parts=LONG, sound="metal", hard=0.8, soft=True),
     # at home (phase 29 [AR-18, AR-20])
     "armadietto_fucili": dict(form="p", names=("Armadietto con chiave", "Cabinet with a Key", "Armadiettu câ chiavi"), parts=TALL, sound="metal", hard=3),
     "cassaforte_muro": dict(form="f", names=("Cassaforte dietro al quadro", "Safe Behind the Picture", "Cascia forti darreri ô quatru"), sound="metal", hard=3, soft=True),

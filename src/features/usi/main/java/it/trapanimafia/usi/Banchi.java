@@ -137,7 +137,7 @@ final class Banchi {
 				return true;
 			}
 		}
-		if (Luogo.trade(pos) == Trade.TOWNHALL) {
+		if (Luogo.comune(pos)) {
 			if (Usi.COMUNE.stream().noneMatch(one -> one.test(p))) {
 				ServerPlayNetworking.send(p, new Apri("app:comune"));
 			}

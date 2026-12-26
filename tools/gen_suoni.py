@@ -2126,7 +2126,156 @@ def piattello_rotto():
     return x
 
 
-REACH = {"macchina_piattelli": 60, "piattello_rotto": 90, "colpo_tiro": 56, "colpo_caccia": 96, "colpo_ovattato": 40, "pattuglia_passa": 60, "colpo_scuola": 90, "colpi_lontani": 40, "tiro_mezzo": 200, "bersaglio_legno": 120, "motore_modellino": 110, "vetri_tremano": 14, "sirena_allerta": 260, "colpo_lontano": 420, "pompa_idrovora": 34, "giuramento_grido": 90, "applausi_piazza": 60, **{"fanfara_" + n: 96 for n in ("corsa", "piazza", "saluto")}, "cerimonia_corona": 72, "cerimonia_silenzio": 84, **{"squillo_" + n: 190 for n in ("sveglia", "alzabandiera", "adunata", "ammainabandiera", "silenzio")}, **{"caserma_" + n: 120 for n in ("passo", "motore", "fischio", "ferro", "fanfara")}, "sirena_ambulanza": 110, "pale_elicottero": 160, "ruote_barella": 20, "portelloni": 28, "band_pub": 40, "disco_battito": 64, "scopa_strada": 20, "clacson_pesante": 48, "braccio_idraulico": 40, "cesoia_morsa": 32, "sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_blindato": 44, "motore_cingolato": 56, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
+# ---- the voices of the country (phase 29 [AR-23]): whistles worked out from nothing, near enough to know who it is
+
+def fischiata(t, start, long, pitches, loud=1.0, harsh=0.0, seed=0, flutter=0.0):
+    """A whistled note: its pitches one after the other along its length, soft at both ends; harsh puts breath in it, flutter makes it tremble."""
+    k = np.clip((t - start) / long, 0, 1)
+    on = (t >= start) & (t <= start + long)
+    pitch = np.interp(k, np.linspace(0, 1, len(pitches)), pitches) * (1 + 0.02 * flutter * np.sin(2 * np.pi * 27 * t))
+    wave_ = np.sin(2 * np.pi * np.cumsum(pitch) / RATE)
+    wave_ = wave_ + 0.16 * np.sin(4 * np.pi * np.cumsum(pitch) / RATE)
+    if harsh:
+        wave_ = wave_ * (1 - harsh) + harsh * band(noise(len(t), 3100 + seed), min(pitches) * 0.7, max(pitches) * 1.7) * 1.4
+    return np.where(on, wave_ * np.sin(np.pi * k) ** 0.6 * loud, 0)
+
+
+def aperto(x, seed=0):
+    """Out of doors: a little of it comes back from the hill."""
+    return at(len(x) / RATE + 0.5, (0, x), (0.19, band(x, 300, 3000) * 0.10), (0.36, band(x, 300, 2200) * 0.05))
+
+
+@sound("armi")
+def verso_quaglia():
+    """Three notes, the first long and the other two quick, twice over: whoever has heard it once in the wheat knows it."""
+    t = time(1.7)
+    return aperto(sum(fischiata(t, o + a, d, p, g) for o in (0.05, 0.95) for a, d, p, g in ((0, 0.10, (1750, 2150, 1900), 0.8), (0.21, 0.06, (2000, 2300), 0.9), (0.30, 0.11, (2350, 2550, 2000), 1.0))))
+
+
+@sound("armi")
+def verso_tordo():
+    """The song thrush says each thing two or three times, as if one had not listened."""
+    t = time(2.3)
+    x = np.zeros(len(t))
+    for o in (0.03, 0.30, 0.57):
+        x += fischiata(t, o, 0.09, (2500, 3200)) + fischiata(t, o + 0.10, 0.08, (2900, 2300), 0.8)
+    for o in (0.98, 1.22):
+        x += fischiata(t, o, 0.16, (3500, 2700, 3300), 0.8, flutter=1)
+    for o in (1.58, 1.76, 1.94):
+        x += fischiata(t, o, 0.07, (2100, 3700), 0.9)
+    return aperto(x)
+
+
+@sound("armi")
+def verso_merlo():
+    """The alarm of the blackbird: it goes off like a handful of coins."""
+    t = time(1.3)
+    return aperto(sum(fischiata(t, 0.03 + 0.105 * k - 0.0022 * k * k, 0.055, (2100 + 170 * k, 2900 + 160 * k, 2300 + 150 * k), 0.7 + 0.03 * k, 0.12, k) for k in range(11)))
+
+
+@sound("armi")
+def verso_colombaccio():
+    """Five soft notes from the top of a pine, the second longer."""
+    t = time(2.4)
+    return aperto(sum(fischiata(t, a, d, p, g, 0.10, k) for k, (a, d, p, g) in enumerate(((0.05, 0.24, (440, 470, 440), 0.7), (0.40, 0.46, (490, 540, 500), 1.0), (0.98, 0.30, (470, 480, 450), 0.8), (1.45, 0.22, (480, 500), 0.8), (1.76, 0.30, (470, 440), 0.7)))))
+
+
+@sound("armi")
+def verso_gazza():
+    """A rattle shaken by somebody who is cross."""
+    t = time(1.1)
+    x = band(noise(len(t), 3120), 1700, 5200) * np.clip(np.sin(2 * np.pi * 13.5 * t), 0, 1) ** 1.4
+    return aperto(x * np.clip(t / 0.05, 0, 1) * np.clip((0.95 - t) / 0.2, 0, 1) + sum(fischiata(t, 0.02 + k / 13.5, 0.045, (2600, 2100), 0.35, 0.4, k) for k in range(12)))
+
+
+@sound("armi")
+def verso_coturnice():
+    """From the stones: a chuckle that hurries."""
+    t = time(1.7)
+    return aperto(sum(fischiata(t, 0.04 + 0.21 * k - 0.006 * k * k, 0.11, (1250, 1750 + 30 * k, 1300), 0.8, 0.34, k) for k in range(8)))
+
+
+@sound("armi")
+def verso_gheppio():
+    """Kli, kli, kli, kli: all on one side of the sky."""
+    t = time(1.5)
+    return aperto(sum(fischiata(t, 0.03 + 0.15 * k, 0.09, (3100, 3700, 2900), 0.85, 0.14, k) for k in range(8)))
+
+
+@sound("armi")
+def verso_poiana():
+    """The buzzard mews like a cat that is very far up."""
+    t = time(1.6)
+    return aperto(fischiata(t, 0.05, 1.05, (2000, 2750, 2500, 2100, 1750), 1.0, 0.10, 1, 1))
+
+
+@sound("armi")
+def verso_barbagianni():
+    """A long hoarse breath in the dark. It is only an owl."""
+    t = time(1.7)
+    swell = np.clip(t / 0.25, 0, 1) * np.clip((1.35 - t) / 0.18, 0, 1)
+    return aperto(band(noise(len(t), 3130), 1500, 4600) * swell * (0.75 + 0.25 * np.sin(2 * np.pi * 34 * t)) * 0.8 + fischiata(t, 0.1, 1.2, (1900, 2300, 2100), 0.25, 0.5, 2, 2))
+
+
+@sound("armi")
+def verso_upupa():
+    """Up, up, up."""
+    t = time(1.2)
+    return aperto(sum(fischiata(t, 0.05 + 0.2 * k, 0.095, (505, 540, 500), 1.0, 0.05, k) for k in range(3)))
+
+
+@sound("armi")
+def verso_cardellino():
+    """Small bells dropped down a stair."""
+    t, r = time(1.7), np.random.default_rng(3140)
+    return aperto(sum(fischiata(t, 0.03 + 0.085 * k, 0.05 + 0.02 * r.random(), (3600 + 1900 * r.random(), 3400 + 2200 * r.random()), 0.5 + 0.5 * r.random()) for k in range(17)))
+
+
+@sound("armi")
+def verso_pettirosso():
+    """Silver water, falling, with a stop in the middle."""
+    t, r = time(2.1), np.random.default_rng(3150)
+    x = sum(fischiata(t, 0.03 + 0.06 * k, 0.055, (5600 - 160 * k + 300 * r.random(), 5000 - 150 * k), 0.75) for k in range(14))
+    return aperto(x + sum(fischiata(t, 1.15 + 0.10 * k, 0.09, (3300 + 900 * r.random(), 4300 - 180 * k), 0.8, flutter=1) for k in range(7)))
+
+
+@sound("armi")
+def verso_cinghiale():
+    """Somebody large who is busy with the roots."""
+    t = time(1.5)
+    x = np.zeros(len(t))
+    for k, (o, long, low) in enumerate(((0.04, 0.22, 92), (0.36, 0.16, 104), (0.62, 0.34, 84), (1.1, 0.2, 98))):
+        q = np.clip((t - o) / long, 0, 1)
+        on = ((t >= o) & (t <= o + long)).astype(float)
+        x += on * np.sin(np.pi * q) ** 0.7 * band(noise(len(t), 3160 + k), 90, 900) * (0.4 + 0.6 * np.clip(np.sin(2 * np.pi * low / 3.2 * t), 0, 1))
+    return x
+
+
+@sound("armi", group="frullo_ali")
+def frullo_ali_1():
+    """Wings that go off all at once, close by."""
+    t = time(1.0)
+    beat_ = np.clip(np.sin(2 * np.pi * (17 * t - 3.2 * t * t)), 0, 1) ** 0.8
+    return band(noise(len(t), 3170), 260, 2600) * beat_ * np.exp(-t / 0.42) * np.clip(t / 0.012, 0, 1) + band(noise(len(t), 3171), 90, 340) * beat_ * np.exp(-t / 0.3) * 0.6
+
+
+@sound("armi", group="frullo_ali")
+def frullo_ali_2():
+    t = time(0.9)
+    beat_ = np.clip(np.sin(2 * np.pi * (12.5 * t - 1.5 * t * t)), 0, 1) ** 0.6
+    return band(noise(len(t), 3172), 220, 2100) * beat_ * np.exp(-t / 0.38) + sum(click(t, 0.02 + 0.085 * k, 900 - 60 * k, 0.014, 3173 + k, 0.5 * 0.8 ** k) for k in range(5))
+
+
+@sound("armi", group="fruscio_macchia")
+def fruscio_macchia_1():
+    """Something has gone through the lentisk."""
+    t = time(0.9)
+    x = band(noise(len(t), 3180), 1500, 7400) * (np.exp(-((t - 0.1) / 0.07) ** 2) + 0.7 * np.exp(-((t - 0.32) / 0.08) ** 2) + 0.4 * np.exp(-((t - 0.58) / 0.1) ** 2))
+    return x * (0.7 + 0.3 * np.sin(2 * np.pi * 21 * t)) + click(t, 0.12, 1800, 0.012, 3181, 0.5) + click(t, 0.36, 1500, 0.012, 3182, 0.35)
+
+
+VERSI = {"quaglia": 70, "tordo": 80, "merlo": 60, "colombaccio": 80, "gazza": 80, "coturnice": 90, "gheppio": 110, "poiana": 160, "barbagianni": 90, "upupa": 100, "cardellino": 48, "pettirosso": 44, "cinghiale": 48}
+REACH = {**{"verso_" + n: far for n, far in VERSI.items()}, "frullo_ali": 34, "fruscio_macchia": 20, "macchina_piattelli": 60, "piattello_rotto": 90, "colpo_tiro": 56, "colpo_caccia": 96, "colpo_ovattato": 40, "pattuglia_passa": 60, "colpo_scuola": 90, "colpi_lontani": 40, "tiro_mezzo": 200, "bersaglio_legno": 120, "motore_modellino": 110, "vetri_tremano": 14, "sirena_allerta": 260, "colpo_lontano": 420, "pompa_idrovora": 34, "giuramento_grido": 90, "applausi_piazza": 60, **{"fanfara_" + n: 96 for n in ("corsa", "piazza", "saluto")}, "cerimonia_corona": 72, "cerimonia_silenzio": 84, **{"squillo_" + n: 190 for n in ("sveglia", "alzabandiera", "adunata", "ammainabandiera", "silenzio")}, **{"caserma_" + n: 120 for n in ("passo", "motore", "fischio", "ferro", "fanfara")}, "sirena_ambulanza": 110, "pale_elicottero": 160, "ruote_barella": 20, "portelloni": 28, "band_pub": 40, "disco_battito": 64, "scopa_strada": 20, "clacson_pesante": 48, "braccio_idraulico": 40, "cesoia_morsa": 32, "sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_blindato": 44, "motore_cingolato": 56, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
 
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(MADE)

@@ -12,8 +12,11 @@ import java.util.List;
 
 /** Where somebody is, as far as the module is concerned (phase 29 [AR-5]): each place says it of itself. Server thread. */
 final class Luoghi {
-	/** A place, and whether it is the time for it: the range is open, the day is one for hunting. */
-	record Qui(Luogo luogo, boolean aperta) {
+	/** A place, and whether it is the time for it: the range is open, the day is one for hunting; {@code perche} the key of what is in the way there, when the place knows it better than the table. */
+	record Qui(Luogo luogo, boolean aperta, String perche) {
+		Qui(Luogo where, boolean open) {
+			this(where, open, "");
+		}
 	}
 
 	interface Posto {

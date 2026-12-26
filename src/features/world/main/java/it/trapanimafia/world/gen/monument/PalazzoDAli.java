@@ -17,8 +17,15 @@ final class PalazzoDAli extends Palazzo {
 	private static final int FIRST = 7, SECOND = 14, TOP = 21; // 22 metres with its balustrade (laser)
 	private static final Storeys STOREYS = new Storeys(new int[] {FIRST, SECOND, TOP}, CREMA, PIETRA, 5, LISCIA);
 
+	/** The hall to the left of the way in, where the town receives (phase 29 [AR-22]): two windows, a number to take, benches along the wall. */
+	private final Mobilia sportelli = new Mobilia();
+	private static final int SALA_X0 = 37, SALA_X1 = 44, BANCO_Z = -88;
+
 	PalazzoDAli(List<Building> buildings, int index) {
 		super(buildings, index);
+		sportelli.window(39, BANCO_Z, "south").window(43, BANCO_Z, "south").put("cartello_comune", 41, 3, BANCO_Z + 1, "south", 2, 1).put("eliminacode", SALA_X1, -84, "west").bench("panca_attesa", 39, -82, "north", 2).bench("panca_attesa", 42, -82, "north", 2)
+				.put("bandiere_ufficio", SALA_X0, 1, BANCO_Z - 1, "south", 1, 2).put("schedario", SALA_X1, BANCO_Z - 1, "west").put("pianta_salotto", SALA_X0, -82, "north").block(40, FIRST - 1, -86, NEON).block(43, FIRST - 1, -84, NEON)
+				.block(41, FIRST - 1, BANCO_Z - 1, NEON);
 		double x0 = shape.minX / 10.0, x1 = shape.maxX / 10.0, z1 = shape.maxZ / 10.0;
 		Frame f = frame(x0 + 17, z1, x1, z1 - 20, 38);
 		front = new Front(this, f);
@@ -47,8 +54,28 @@ final class PalazzoDAli extends Palazzo {
 		return !inside(x, z) && Math.hypot(x + 0.5 - m[0], z + 0.5 - m[1]) < 14;
 	}
 
+	/** Whether a place is in the hall where the town receives. */
+	static boolean sala(int x, int z) {
+		return x >= SALA_X0 && x <= SALA_X1 && z >= BANCO_Z - 1 && z <= -82;
+	}
+
+	@Override
+	public List<int[]> posts() {
+		return sportelli.posts();
+	}
+
+	@Override
+	public List<int[]> guests() {
+		return sportelli.guests();
+	}
+
 	@Override
 	protected void column(int x, int z, Column c) {
+		disegna(x, z, c);
+		sportelli.column(x, z, c);
+	}
+
+	private void disegna(int x, int z, Column c) {
 		int t = front.t(x, z);
 		double s = front.s(x, z), a = Math.abs(s);
 		if (t == 0 || t == 1) {

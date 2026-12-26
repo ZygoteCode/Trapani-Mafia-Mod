@@ -15,6 +15,7 @@ final class Carte {
 	private static AttachmentType<Fascicolo> fascicolo;
 	private static AttachmentType<Nonno.Lascito> lascito;
 	private static AttachmentType<Prestito.Offerta> offerta;
+	private static AttachmentType<Tesserino> tesserino;
 
 	private Carte() {
 	}
@@ -25,6 +26,7 @@ final class Carte {
 		quaderno = AttachmentRegistry.create(TrapaniIds.id("armi_quaderno"), b -> b.persistent(Quaderno.CODEC).copyOnDeath());
 		fascicolo = AttachmentRegistry.create(TrapaniIds.id("armi_fascicolo"), b -> b.persistent(Fascicolo.CODEC).copyOnDeath());
 		lascito = AttachmentRegistry.create(TrapaniIds.id("armi_lascito"), b -> b.persistent(Nonno.Lascito.CODEC).copyOnDeath());
+		tesserino = AttachmentRegistry.create(TrapaniIds.id("armi_tesserino"), b -> b.persistent(Tesserino.CODEC).copyOnDeath());
 		offerta = AttachmentRegistry.create(TrapaniIds.id("armi_prestito"), b -> b.persistent(Prestito.Offerta.CODEC).copyOnDeath());
 	}
 
@@ -50,6 +52,15 @@ final class Carte {
 
 	static void salva(ServerPlayer p, Prestito.Offerta o) {
 		p.setAttached(offerta, o);
+	}
+
+	static Tesserino tesserino(ServerPlayer p) {
+		return tesserino == null ? Tesserino.BIANCO : p.getAttachedOrElse(tesserino, Tesserino.BIANCO);
+	}
+
+	static void salva(ServerPlayer p, Tesserino t) {
+		p.setAttached(tesserino, t);
+		Pagine.rinfresca(p, "caccia");
 	}
 
 	static Quaderno quaderno(ServerPlayer p) {

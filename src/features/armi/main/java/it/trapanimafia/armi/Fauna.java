@@ -26,7 +26,29 @@ final class Fauna {
 		}
 	}
 
-	record Specie(String id, boolean uccello, Stato stato, List<String> habitat, String ore) {
+	/** How one lives: on the ground, on the trees, in the sky, on four legs; those of the salt pans are there already. */
+	enum Vita {
+		TERRA, ALBERO, CIELO, PELO, ALTROVE
+	}
+
+	/** @param da the months it is about, {@code a} the last of them; {@code pochi} how many together, {@code tanti} at the most; {@code fuga} how near one gets; {@code verso} its voice, or nothing */
+	record Specie(String id, boolean uccello, Stato stato, List<String> habitat, String ore, int da, int a, int pochi, int tanti, double fuga, Vita vita, String verso) {
+		/** Whether it is about in a month. */
+		boolean ora(int month) {
+			return da <= a ? month >= da && month <= a : month >= da || month <= a;
+		}
+
+		/** How much it is about at an hour, 0 to 1. */
+		double momento(double hour) {
+			double dawn = Math.max(0, 1 - Math.abs(hour - 6.6) / 2.4), dusk = Math.max(0, 1 - Math.abs(hour - 17.4) / 1.8), day = hour > 6.5 && hour < 17.8 ? 1 : 0, night = hour > 19.2 || hour < 5 ? 1 : 0;
+			return switch (ore) {
+				case "alba" -> Math.max(Math.max(dawn, dusk * 0.8), day * 0.25);
+				case "mattina" -> Math.max(dawn, hour > 6.5 && hour < 11.5 ? 1 : day * 0.45);
+				case "notte" -> night;
+				default -> day;
+			};
+		}
+
 		String key() {
 			return "trapani_mafia.armi.fauna." + id;
 		}
@@ -51,7 +73,9 @@ final class Fauna {
 			List<String> where = new ArrayList<>();
 			o.getAsJsonArray("habitat").forEach(h -> where.add(h.getAsString()));
 			String id = o.get("id").getAsString();
-			SPECIE.put(id, new Specie(id, o.get("classe").getAsString().equals("uccello"), Stato.valueOf(o.get("stato").getAsString().toUpperCase(Locale.ROOT)), List.copyOf(where), o.get("ore").getAsString()));
+			SPECIE.put(id, new Specie(id, o.get("classe").getAsString().equals("uccello"), Stato.valueOf(o.get("stato").getAsString().toUpperCase(Locale.ROOT)), List.copyOf(where), o.get("ore").getAsString(),
+					o.getAsJsonArray("mesi").get(0).getAsInt(), o.getAsJsonArray("mesi").get(1).getAsInt(), o.getAsJsonArray("gruppo").get(0).getAsInt(), o.getAsJsonArray("gruppo").get(1).getAsInt(), o.get("fuga").getAsDouble(),
+					Vita.valueOf(o.get("vita").getAsString().toUpperCase(Locale.ROOT)), o.get("verso").getAsString()));
 		}
 		JsonObject plates = Dati.leggi("tavole");
 		LARGA = plates.get("larga").getAsInt();

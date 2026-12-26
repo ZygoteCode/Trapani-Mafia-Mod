@@ -33,8 +33,9 @@ class InManoTest {
 			assertTrue(Files.exists(assets.resolve("textures/item/" + name + ".png")) && Files.exists(assets.resolve("textures/item/" + name + "_in_mano.png")), name);
 			JsonObject item = read(assets.resolve("items/" + name + ".json")).getAsJsonObject("model");
 			assertEquals("minecraft:display_context", item.get("property").getAsString(), name);
-			assertEquals("trapani_mafia:item/" + name, item.getAsJsonArray("cases").get(0).getAsJsonObject().getAsJsonObject("model").get("model").getAsString(), name);
-			assertEquals("trapani_mafia:item/" + name + "_in_mano", item.getAsJsonObject("fallback").get("model").getAsString(), name);
+			// one that has several looks (in its case, open, ready) chooses among them on both sides
+			assertTrue(item.getAsJsonArray("cases").get(0).getAsJsonObject().getAsJsonObject("model").toString().contains("\"trapani_mafia:item/" + name + "\""), name);
+			assertTrue(item.getAsJsonObject("fallback").toString().contains("\"trapani_mafia:item/" + name + "_in_mano\""), name);
 			JsonObject display = read(model).getAsJsonObject("display");
 			for (String where : List.of("firstperson_righthand", "firstperson_lefthand", "thirdperson_righthand", "thirdperson_lefthand", "ground", "fixed")) {
 				assertTrue(display.has(where), name + " " + where);

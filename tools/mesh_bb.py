@@ -197,7 +197,7 @@ class Mesh:
 
     def write(self, feature, name):
         folder = os.path.join(ROOT, "src", "features", feature, "client", "resources", "assets", "trapani_mafia", "meshes")
-        os.makedirs(folder, exist_ok=True)
+        os.makedirs(os.path.dirname(os.path.join(folder, name)), exist_ok=True)
         with open(os.path.join(folder, name + ".json"), "w", encoding="utf-8", newline="\n") as f:
             json.dump(self.data(), f, separators=(",", ":"))
             f.write("\n")

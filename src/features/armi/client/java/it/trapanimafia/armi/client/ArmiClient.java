@@ -4,6 +4,7 @@ import it.trapanimafia.armi.ArmiFeature;
 import it.trapanimafia.armi.Interruttori;
 import it.trapanimafia.armi.Parte;
 import it.trapanimafia.armi.PiattelloEntity;
+import it.trapanimafia.armi.SelvaticoEntity;
 import it.trapanimafia.phone.client.PhoneApps;
 import it.trapanimafia.realestate.client.PaginaApp;
 import net.fabricmc.api.ClientModInitializer;
@@ -23,7 +24,10 @@ public final class ArmiClient implements ClientModInitializer {
 		SceltaMondo.register();
 		EntityRendererProvider<PiattelloEntity> clay = PiattelloRenderer::new;
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(ArmiFeature.PIATTELLO), clay);
+		EntityRendererProvider<SelvaticoEntity> wild = SelvaticoRenderer::new;
+		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(ArmiFeature.SELVATICO), wild);
 		PhoneApps.register(new PaginaApp("documenti", Component.translatable("trapani_mafia.phone.app.documenti"), 0xFF7A6A3E, "Doc", 26, null, 0));
+		PhoneApps.register(new PaginaApp("caccia", Component.translatable("trapani_mafia.phone.app.caccia"), 0xFF5E7F4A, "Cac", 27, null, 0));
 		ClientPlayNetworking.registerGlobalReceiver(Interruttori.TYPE, (p, context) -> {
 			if (!context.client().hasSingleplayerServer()) {
 				Parte.segui(p.accesi());

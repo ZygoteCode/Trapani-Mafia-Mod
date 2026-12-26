@@ -46,6 +46,8 @@ public final class ArmiFeature implements ModInitializer {
 	public static final Item PIATTELLO_COSA = TrapaniItems.register("piattello", Item::new, new Item.Properties().stacksTo(16));
 	public static final EntityType<PiattelloEntity> PIATTELLO = Registry.register(BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("piattello"),
 			EntityType.Builder.<PiattelloEntity>of(PiattelloEntity::new, MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune().sized(0.68f, 0.24f).clientTrackingRange(9).updateInterval(Integer.MAX_VALUE).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("piattello"))));
+	public static final EntityType<SelvaticoEntity> SELVATICO = Registry.register(BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("selvatico"),
+			EntityType.Builder.<SelvaticoEntity>of(SelvaticoEntity::new, MobCategory.MISC).noLootTable().noSave().noSummon().sized(0.5f, 0.45f).clientTrackingRange(10).updateInterval(2).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("selvatico"))));
 	public static final Item CARTA = TrapaniItems.register("carta_armi", CartaItem::new, new Item.Properties().stacksTo(1));
 
 	private static Item arma(String id) {
@@ -83,6 +85,8 @@ public final class ArmiFeature implements ModInitializer {
 		Piattelli.register();
 		Gare.register();
 		Armerie.register();
+		Caccia.register();
+		Tabelle.register();
 		Custodia.register();
 		Controllo.register();
 		Nonno.register();
@@ -93,6 +97,7 @@ public final class ArmiFeature implements ModInitializer {
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
 				InMano.tick(level, level.getGameTime());
+				Selvatici.tick(level, level.getGameTime());
 				uffici(level, level.getGameTime());
 			}
 		});
@@ -104,6 +109,8 @@ public final class ArmiFeature implements ModInitializer {
 			Visita.clear();
 			Accertamenti.clear();
 			Linea.clear();
+			Selvatici.clear();
+			Caccia.clear();
 			Piattelli.clear();
 		});
 		comandi();
@@ -143,6 +150,7 @@ public final class ArmiFeature implements ModInitializer {
 						AVVISATI.put(p.getUUID(), day);
 						Armerie.avvisa(p, day);
 						Licenze.ricorda(p, day);
+						Caccia.avvisa(p, day);
 					}
 				}
 			}

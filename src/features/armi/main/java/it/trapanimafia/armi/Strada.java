@@ -45,6 +45,13 @@ final class Strada {
 					Pagine.portami(p, station ? Component.literal(it.trapanimafia.justice.Caserme.nome(p.getX(), p.getZ())) : Component.translatable("trapani_mafia.armi.licenze.titolo"), station ? at[0] : x, station ? at[1] : z);
 				}
 				case "caccia/questura", "tiro/questura", "tiro/trasporto" -> Pagine.portami(p, Component.translatable("trapani_mafia.armi.licenze.titolo"), Licenze.posto().x() + 5, Licenze.posto().z() + 11);
+				case "caccia/tesserino" -> { // the town hall of the town one is in
+					it.trapanimafia.world.city.CityFeatures.Poi hall = it.trapanimafia.world.guide.Luoghi.vicini(p.getX(), p.getZ(), 9_000, k -> k == it.trapanimafia.world.city.CityEnums.PoiKind.TOWNHALL).stream().findFirst().orElse(null);
+					if (hall == null) {
+						return false;
+					}
+					Pagine.portami(p, Component.translatable("trapani_mafia.armi.caccia.comune"), hall.blockX(), hall.blockZ());
+				}
 				case "caccia/armeria", "tiro/armeria" -> {
 					Armerie.Bottega b = Armerie.vicina(p);
 					it.trapanimafia.world.gen.OurPlaces.Place door = b == null ? null : Armerie.luogo(b);

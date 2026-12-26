@@ -343,6 +343,7 @@ def box_of(name, seed, base, band, word, w, h, d):
         return c
     t.box("scatola", (16 - w / 2, 10, 16 - d / 2), (w, h, d), paint)
     t.box("linguetta", (14, 10 + h - 0.2, 16 - d / 2 - 0.2), (4, 0.3, 2), flat(shade(card, 0.86)))
+    t.box("sigillo", (15, 10 + h * 0.86, 16 - d / 2 - 0.25), (2, 1.6, 0.3), flat(hexc("#E8E0C8")))
     return t
 
 
@@ -363,6 +364,7 @@ def bossolo_in_mano():
     red = hexc("#B8392E")
     t.box("tubo", (14, 12, 14), (4, 9, 4), lambda side, i, j, w, h: shade(BLACK, 1.2) if side == "up" and 0 < i < w - 1 and 0 < j < h - 1 else shade(red, 1.15 if side == "up" else 0.96 + 0.1 * (i == 1)))
     t.box("fondo", (13.7, 9.6, 13.7), (4.6, 2.6, 4.6), flat(BRASS))
+    t.box("centro", (15.2, 9.35, 15.2), (1.6, 0.5, 1.6), flat(SILVER, down=0.8))
     return t
 
 

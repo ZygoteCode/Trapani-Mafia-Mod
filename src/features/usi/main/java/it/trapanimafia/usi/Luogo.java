@@ -25,6 +25,15 @@ enum Luogo {
 		return given != null ? given : Houses.trade(city.data(), city.index(), b, lot);
 	}
 
+	/** Whether a place is in a town hall: that of Trapani is a palace drawn by hand (phase 29 [AR-22]). */
+	static boolean comune(BlockPos pos) {
+		CityRepository.Loaded city = CityRepository.ready(pos.getX(), pos.getZ());
+		int b = city == null ? -1 : CityLocator.buildingAt(city, pos.getX(), pos.getZ());
+		return b >= 0 && city.data().buildings().get(b).osmRef() == PALAZZO_DALI || trade(pos) == Trade.TOWNHALL;
+	}
+
+	private static final long PALAZZO_DALI = -14917017L;
+
 	static Luogo of(BlockPos pos) {
 		CityRepository.Loaded city = CityRepository.ready(pos.getX(), pos.getZ());
 		if (city == null || CityLocator.buildingAt(city, pos.getX(), pos.getZ()) < 0) {

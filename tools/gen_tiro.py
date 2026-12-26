@@ -22,8 +22,8 @@ from gen_tavole_fauna import DATA, dipingi
 from gen_vendere import lettering
 
 K, W, W2 = 8, "tiro_scritte", "piattelli_scritte"
-W3 = "casa_tiro_scritte"
-draft.SIZES.update({W: (128 * K, 64 * K), W2: (128 * K, 64 * K), W3: (32 * K, 32 * K)})
+W3, W4 = "casa_tiro_scritte", "campagna_scritte"
+draft.SIZES.update({W: (128 * K, 64 * K), W2: (128 * K, 64 * K), W3: (32 * K, 32 * K), W4: (52 * K, 34 * K)})
 PAPER, INK, GREEN, RED, BLUE, OCHRE = "#F6F1E3", "#23262A", "#4E7A3E", "#B23A30", "#34588A", "#C9A24A"
 NOMI = {"colombaccio": "COLOMBACCIO", "quaglia": "QUAGLIA", "merlo": "MERLO", "tordo": "TORDO", "beccaccia": "BECCACCIA", "gazza": "GAZZA", "coniglio": "CONIGLIO", "volpe": "VOLPE", "cinghiale": "CINGHIALE", "lepre_italica": "LEPRE ITALICA", "coturnice": "COTURNICE",
         "gheppio": "GHEPPIO", "poiana": "POIANA", "pellegrino": "PELLEGRINO", "barbagianni": "BARBAGIANNI", "upupa": "UPUPA", "cardellino": "CARDELLINO", "pettirosso": "PETTIROSSO", "fenicottero": "FENICOTTERO", "cavaliere": "CAVALIERE", "airone": "AIRONE",
@@ -452,6 +452,47 @@ def words3():
     s.save(W3)
 
 
+def country():
+    """The boards of the country (phase 29 [AR-24]), on a chestnut pole: the red one of a reserve, the green one of an oasis; and the board over the windows of the town hall."""
+    for name, area, edge in (("tabella_riserva", (0, 0, 24, 18), "RED"), ("tabella_oasi", (26, 0, 50, 18), "GREEN")):
+        p = Piece(name, M, W4, ao=False)
+        slab(p, "palo", (7.2, 0, 7.6), (8.8, 30.4, 9.2), AT["BROWN"], ALL), p.box("punta", (7.5, 30.4, 7.9), (8.5, 31.2, 8.9), AT["WOOD"], ALL)
+        slab(p, "tavola", (1.2, 18.2, 6.9), (14.8, 29.2, 7.6), AT[edge], ALL), scritto(p, "scritta", 1.6, 14.4, 18.6, 28.8, 6.72, area, 0.18, AT["WHITE"], W=W4)
+        for k, y in enumerate((20, 27)):
+            p.box("vite_%d" % k, (7.7, y, 6.5), (8.3, y + 0.6, 6.72), AT["ALU"], ALL)
+        p.write()
+    p = Piece("cartello_comune", M, W4, ao=False)
+    for k, x in enumerate((5, 26)):
+        p.box("catena_%d" % k, (x, 12, 7.8), (x + 0.5, 16, 8.3), AT["DARK"], SIDES)
+    scritto(p, "tabella", 1, 31, 3, 12, 7.6, (0, 20, 40, 32), 0.8, AT["STEEL"], True, W=W4)
+    p.write()
+
+
+def words4():
+    s = Sheet(52 * K, 34 * K, 9743)
+
+    def hare(d, x, y, r, c):
+        d.ellipse((x - r, y - r * 0.55, x + r * 0.9, y + r * 0.6), fill=c), d.ellipse((x + r * 0.55, y - r * 0.95, x + r * 1.35, y - r * 0.2), fill=c)
+        d.polygon([(x + r * 0.72, y - r * 0.8), (x + r * 0.30, y - r * 1.75), (x + r * 0.98, y - r * 0.9)], fill=c), d.polygon([(x + r * 0.95, y - r * 0.85), (x + r * 0.72, y - r * 1.85), (x + r * 1.2, y - r * 0.8)], fill=c)
+        d.ellipse((x - r * 1.25, y - r * 0.35, x - r * 0.8, y + r * 0.1), fill=c), d.rectangle((x - r * 0.8, y + r * 0.4, x - r * 0.1, y + r * 0.75), fill=c), d.rectangle((x + r * 0.4, y + r * 0.4, x + r * 0.7, y + r * 0.85), fill=c)
+
+    def board(top, below, colour):
+        def draw(d, w, h):
+            d.rectangle((0, 0, w, h), fill="#FBFAF4"), d.rectangle((0, 0, w - 1, h - 1), outline=colour, width=max(6, int(h * 0.05))), d.rectangle((0, h * 0.72, w, h), fill=colour)
+            middle(d, (w * 0.04, h * 0.05, w * 0.96, h * 0.27), top[0], BOLD, int(h * 0.19), INK), middle(d, (w * 0.04, h * 0.25, w * 0.96, h * 0.45), top[1], BOLD, int(h * 0.17), INK)
+            hare(d, w * 0.36, h * 0.61, h * 0.10, INK)
+            d.ellipse((w * 0.56, h * 0.50, w * 0.68, h * 0.68), outline=colour, width=max(5, int(h * 0.03))), d.line((w * 0.58, h * 0.65, w * 0.66, h * 0.53), fill=colour, width=max(5, int(h * 0.03)))
+            middle(d, (w * 0.03, h * 0.73, w * 0.97, h * 0.99), below, BOLD, int(h * 0.19), "#FFFFFF")
+        return draw
+    lettering(s, 0, 0, 24 * K, 18 * K, board(("RISERVA", "NATURALE"), "DIVIETO DI CACCIA", RED)), lettering(s, 26 * K, 0, 24 * K, 18 * K, board(("OASI DI", "PROTEZIONE"), "DIVIETO DI CACCIA", GREEN))
+
+    def windows(d, w, h):
+        d.rectangle((0, 0, w, h), fill="#2F4A63"), d.rectangle((0, 0, w - 1, h - 1), outline="#E8DFC6", width=max(4, int(h * 0.04)))
+        middle(d, (0, h * 0.06, w, h * 0.56), "SPORTELLO DEL CITTADINO", BOLD, int(h * 0.34), "#FFFFFF"), middle(d, (0, h * 0.54, w, h * 0.92), "anagrafe · permessi · tesserini", NARROW, int(h * 0.27), "#E8DFC6")
+    lettering(s, 0, 20 * K, 40 * K, 12 * K, windows)
+    s.save(W4)
+
+
 def home():
     """What one keeps things in at home (phase 29 [AR-18]): the narrow cabinet with its key, the small safe behind the picture; and the photograph of the grandfather [AR-20]."""
     p = Piece("armadietto_fucili", M, W3, ao=False)
@@ -482,7 +523,8 @@ if __name__ == "__main__":
     draft.OUT = os.path.join(PACK, "models", "block", "tiro")
     shutil.rmtree(draft.OUT, ignore_errors=True)
     os.makedirs(draft.OUT, exist_ok=True)
-    words(), words2(), words3()
+    words(), words2(), words3(), words4()
     pieces()
     home()
+    country()
     print("drafts in", draft.OUT, len(os.listdir(draft.OUT)))

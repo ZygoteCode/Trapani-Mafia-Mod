@@ -11,6 +11,9 @@ public final class ArmiSuoni {
 	static SoundEvent TIMBRO, FOGLIO, TONO;
 	/** In the field of the clays: the arm of the machine, a clay in pieces. */
 	static SoundEvent MACCHINA, PIATTELLO;
+	/** In the country: wings that go off, something through a bush; and the voice of each animal that has one. */
+	static SoundEvent FRULLO, FRUSCIO;
+	static final java.util.Map<String, SoundEvent> VERSI = new java.util.HashMap<>();
 	static SoundEvent SICURA, VUOTO, APRE, CHIUDE, INFILA, VIA, DENTRO, BOSSOLO, SCATTI;
 
 	private ArmiSuoni() {
@@ -34,5 +37,12 @@ public final class ArmiSuoni {
 		TONO = TrapaniSounds.register("tono_visita");
 		MACCHINA = TrapaniSounds.register("macchina_piattelli");
 		PIATTELLO = TrapaniSounds.register("piattello_rotto");
+		FRULLO = TrapaniSounds.register("frullo_ali");
+		FRUSCIO = TrapaniSounds.register("fruscio_macchia");
+		for (Fauna.Specie s : Fauna.tutte()) {
+			if (!s.verso().isEmpty()) {
+				VERSI.put(s.id(), TrapaniSounds.register("verso_" + s.verso()));
+			}
+		}
 	}
 }

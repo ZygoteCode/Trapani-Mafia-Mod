@@ -23,6 +23,33 @@ final class Calendario {
 		}
 	}
 
+	/** A district: its towns, whether only who lives there hunts, whether nobody does, what is shut there. */
+	record Ambito(String id, List<String> comuni, int cacciatori, boolean soloResidenti, boolean chiuso, List<String> vietate) {
+		String key() {
+			return "trapani_mafia.armi.atc." + id;
+		}
+	}
+
+	/** What there is to say of a species, on a day, at an hour, in a district: yes, or the first thing that is wrong. */
+	enum Perche {
+		SI, TUTELATA, SOSPESA, STAGIONE, AMBITO, SPECIE, GIORNO, ORA;
+
+		boolean si() {
+			return this == SI;
+		}
+
+		String key() {
+			return "trapani_mafia.armi.caccia.perche." + name().toLowerCase(java.util.Locale.ROOT);
+		}
+	}
+
+	/** The days of the week one may choose among, and how many; from how long before the sun is up to how long after it is down. */
+	static final List<Integer> GIORNATE;
+	static final int A_SETTIMANA;
+	static final double PRIMA, DOPO;
+	/** How far from houses, from roads, and how far one may not aim towards a house from. */
+	static final int CASE, STRADE, VERSO_CASE;
+	private static final List<Ambito> AMBITI = new java.util.ArrayList<>();
 	private static final Map<String, Apertura> SPECIE = new LinkedHashMap<>();
 	private static final Map<String, Map<String, Apertura>> PER_AMBITO = new HashMap<>();
 	/** The whole season, as days of the cycle; how many in all in a day. */
@@ -33,6 +60,18 @@ final class Calendario {
 		DAL = c.get("dal").getAsInt();
 		AL = c.get("al").getAsInt();
 		CAPI = c.get("capi_al_giorno").getAsInt();
+		GIORNATE = c.getAsJsonArray("giornate").asList().stream().map(JsonElement::getAsInt).toList();
+		A_SETTIMANA = c.get("a_settimana").getAsInt();
+		PRIMA = c.get("ore_prima_dell_alba").getAsDouble();
+		DOPO = c.get("ore_dopo_il_tramonto").getAsDouble();
+		CASE = c.getAsJsonObject("distanze").get("case").getAsInt();
+		STRADE = c.getAsJsonObject("distanze").get("strade").getAsInt();
+		VERSO_CASE = c.getAsJsonObject("distanze").get("verso_case").getAsInt();
+		for (JsonElement e : c.getAsJsonArray("atc")) {
+			JsonObject o = e.getAsJsonObject();
+			AMBITI.add(new Ambito(o.get("id").getAsString(), o.getAsJsonArray("comuni").asList().stream().map(JsonElement::getAsString).toList(), o.get("cacciatori").getAsInt(), o.has("solo_residenti") && o.get("solo_residenti").getAsBoolean(),
+					o.has("chiuso") && o.get("chiuso").getAsBoolean(), o.has("vietate") ? o.getAsJsonArray("vietate").asList().stream().map(JsonElement::getAsString).toList() : List.of()));
+		}
 		for (JsonElement e : c.getAsJsonArray("specie")) {
 			JsonObject o = e.getAsJsonObject();
 			String id = o.get("id").getAsString();
@@ -70,6 +109,57 @@ final class Calendario {
 	static boolean stagione(long day) {
 		int c = CityCalendar.cycleDay(day);
 		return c >= DAL || c <= AL;
+	}
+
+	static List<Ambito> ambiti() {
+		return List.copyOf(AMBITI);
+	}
+
+	/** The district of a town, or null. */
+	static Ambito ambito(String town) {
+		return AMBITI.stream().filter(a -> a.comuni.contains(town)).findFirst().orElse(null);
+	}
+
+	/** When the sun is up, by month; when it is down is what the barracks go by. */
+	private static final double[] ALBA = {6.9, 6.7, 6.4, 6.0, 5.8, 5.6, 5.7, 5.9, 6.2, 6.4, 6.6, 6.8};
+
+	static double alba(long day) {
+		return ALBA[Tempo.mese(day) - 1];
+	}
+
+	static double tramonto(long day) {
+		return it.trapanimafia.forze.Orario.tramonto(day);
+	}
+
+	/** The hours of a day: from when to when; of a species that has its own, those. */
+	static double[] ore(Apertura a, long day) {
+		boolean own = a != null && a.dopoAlba >= 0;
+		return new double[] {alba(day) + (own ? a.dopoAlba : -PRIMA), tramonto(day) + (own ? -a.primaTramonto : DOPO)};
+	}
+
+	/** Whether one may go hunting on a day at all: the season, the days of the week, nothing suspended. */
+	static Perche giornata(long day, boolean suspended) {
+		return !stagione(day) ? Perche.STAGIONE : suspended ? Perche.SOSPESA : !GIORNATE.contains(CityCalendar.weekday(day)) || CityCalendar.quiet(day) ? Perche.GIORNO : Perche.SI;
+	}
+
+	/** Whether a species may be taken there and then; {@code suspended} when a court has stopped everything. Pure. */
+	static Perche consentito(String species, Ambito where, long day, double hour, boolean suspended) {
+		Apertura a = where == null ? di(species) : di(species, where.id);
+		if (a == null) {
+			return Perche.TUTELATA;
+		}
+		Perche today = giornata(day, suspended);
+		if (today == Perche.STAGIONE || today == Perche.SOSPESA) {
+			return today;
+		}
+		if (where != null && where.chiuso) {
+			return Perche.AMBITO;
+		}
+		if (where != null && where.vietate.contains(species) || !a.dentro(CityCalendar.cycleDay(day))) {
+			return Perche.SPECIE;
+		}
+		double[] h = ore(a, day);
+		return today != Perche.SI ? today : hour < h[0] || hour > h[1] ? Perche.ORA : Perche.SI;
 	}
 
 	/** The month a day of the cycle stands for, from 1. */

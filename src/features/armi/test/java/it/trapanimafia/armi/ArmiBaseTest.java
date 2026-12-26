@@ -195,7 +195,7 @@ class ArmiBaseTest {
 					}
 				}
 				double seconds = count[0] / rate;
-				assertTrue(seconds > 0.1 && seconds < 2.6, name + ": " + seconds + " s");
+				assertTrue(seconds > 0.1 && seconds < 3.1, name + ": " + seconds + " s");
 				assertTrue(peak[0] > 0.3 && peak[0] < 0.995, name + ": " + peak[0]);
 				assertTrue(Math.sqrt(sum[0] / count[0]) > 0.004, name + " is nearly silent");
 				assertTrue(table.contains("trapani_mafia:armi/" + name + "\""), name + " is in no event");
@@ -203,6 +203,6 @@ class ArmiBaseTest {
 				n++;
 			}
 		}
-		assertEquals(23, n);
+		assertEquals(39, n);
 	}
 }

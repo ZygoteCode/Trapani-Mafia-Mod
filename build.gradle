@@ -256,6 +256,16 @@ tasks.register('importProvincia', JavaExec) {
 	args = [file('city-data/osm/isole-latest.osm.pbf').absolutePath, file('src/features/core/main/resources/data/trapani_mafia/comuni/provincia.json').absolutePath]
 }
 
+// ./gradlew importRiserve  -> the borders of the nature reserves of the province (phase 29 [AR-24]), from the same extract
+tasks.register('importRiserve', JavaExec) {
+	group = 'trapani'
+	description = 'Writes the borders of the nature reserves of the province (armi/riserve.json)'
+	classpath = sourceSets.importer.runtimeClasspath
+	mainClass = 'it.trapanimafia.importer.RiserveImporter'
+	maxHeapSize = '3g'
+	args 'city-data/osm/isole-latest.osm.pbf', 'src/features/armi/main/resources/data/trapani_mafia/armi/riserve.json'
+}
+
 // ./gradlew probeOsm -PprobeArgs="relation=39404 name=gennaio"  -> diagnostic dump of collected OSM elements
 tasks.register('probeOsm', JavaExec) {
 	group = 'trapani'

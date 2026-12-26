@@ -17,7 +17,7 @@
 	},
 	"elements": [
 		{
-			"uuid": "076513ec-020f-45e0-84a2-804b5f836168",
+			"uuid": "542b7a5b-c1d9-4180-a47a-eadc9eef770f",
 			"name": "tubo",
 			"origin": [
 				0,
@@ -100,7 +100,7 @@
 			"autouv": 0
 		},
 		{
-			"uuid": "b430cf0d-8ad4-430a-ba32-a45f7e0e6123",
+			"uuid": "e73f8d44-e29d-404d-add3-c69f70ad3105",
 			"name": "fondo",
 			"origin": [
 				0,
@@ -181,18 +181,102 @@
 			"render_order": "default",
 			"allow_mirror_modeling": true,
 			"autouv": 0
+		},
+		{
+			"uuid": "98034378-4203-40c1-bc84-2fe78641dbf9",
+			"name": "centro",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				7.6,
+				4.675,
+				7.6
+			],
+			"to": [
+				8.4,
+				4.925,
+				8.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						18,
+						1.6,
+						18.5
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						4,
+						18,
+						5.6,
+						18.5
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						2,
+						18,
+						3.6,
+						18.5
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						6,
+						18,
+						7.6,
+						18.5
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						28,
+						9,
+						29.6,
+						10.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						30,
+						9,
+						31.6,
+						10.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
 		}
 	],
 	"groups": [],
 	"outliner": [
-		"076513ec-020f-45e0-84a2-804b5f836168",
-		"b430cf0d-8ad4-430a-ba32-a45f7e0e6123"
+		"542b7a5b-c1d9-4180-a47a-eadc9eef770f",
+		"e73f8d44-e29d-404d-add3-c69f70ad3105",
+		"98034378-4203-40c1-bc84-2fe78641dbf9"
 	],
 	"textures": [
 		{
-			"uuid": "8942e159-f6f0-4eda-b18e-a2662c9c7315",
+			"uuid": "8443bf28-dd8e-4dc1-b66e-159a83b736f0",
 			"name": "bossolo_in_mano.png",
-			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACj0lEQVR4nO1Vu24UQRCs7pnZexgs8cggMomFRM5HEBjhDyHmm5CQcEpChggRRGQkIDkgMFrva6ZR9e4hITAB68u2pdmZW426q6uq9+Ts8SO7mxLOuw5BBE0pvh/GiO99DwFwKyXUOeOyFKxVUcxwp0r41nZ49v4Tr/x3KGCeOKogm6Ga9o2qF1tNu4cBKnBQAvG7cyMOBZAANLn4CzGmhoMqMGQDWp7NkFTQF4OKwGAIfnNeKHMY4LQzMZvieauKrhiSsFPFYOaLJQkmivjv+QBspJuJmZTJeWZyFmf3fp5k2AFpC9mZDyAKizqhcHr5uzNzFvhuHZRGQVcKKr9LBuDgriOUXbMbFuOTxWg6SkHN6Q3ulCePPvRnnQtWQecDMJh3xsQEo9MoUn8uduvMuPNH/ckSzzUdPDMiqeYIEgSDW5qAcMy4WGZnOr7nzSDjSM4GcLTdePeboK775x+1j57RbMVw/OIB6L+2L8jZcLCJuKh7Z+FmLviYjqxuBtw+rKAqGLKh7bKDTEmR4ihT3WR2i+OT17/Bjiz+5MuFJ3x5b+turya3E1AIwkFxQNt1QNcX/wg1bcYqKYZcsFkFNN2490NxkAQSVLxwoY6U7y+M6WUuo6YT5cRLD+y80PbZZVmlgFwMq0qhQRCjoM+GYTAHSDlYJgX1ggTmTFDSqA6GNf6Q4EYMeHX/wAsTKPWmB7j4GX749Ox65u2KkK9vTo2dsSPSS6TvPpw75fw6UzfKcPL87V6AaNNlL8DCVVTXkItDR41JJ/XeVygf7BLTjNNA1JsMkJH5H9t/R2Rxdkwjxahou/Gfz9GpIFGaa/jgXBVaJf4RTfLa6HIConNHN9uvWV5iiSWWWGKJJbCH+AkP1lab8NQZuQAAAABJRU5ErkJggg==",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACv0lEQVR4nO1VPYsUQRB9Xd09s7vnHeiZaXQmIpgLIqiBkYGiP8RM8DcJBpeKoBiI2R0amZmccIHByex8dZe8mtnA4AycW0ymoKdnh6bq1Xuvet3hndt6NUacti28c6hztn0vBPzsOjgAl2NElRLWOWMhgqyK/SLiR9Pi2eevPPLPIYBa4iAOSRXFuC9FrFg57hYKiIOBcnB2dmqEPgPOA3XK9sEpU8NAZSiSAg3fVRHFocsKcQ4KhbeT00KYQwGjnYnZFN9XImizIjp2KuhVbbEkwQTn7Pd0ADrQzcRMyuR8Z3IWZ/f2PsqwAdJksjMdQHAsaoTC6OXvVtVY4LeFFxoFbc4o7CwZgIG7iBB2zW5YjE8Wo+koBTWnN7hTnjT40J5Vyii9TAegUOuMiQlGxlGk/lzs1pgx5w/6kyW+V3TwxAikmiNIEAxucQTCMeNimY3p+J0nvRtGcjKAg9XSul96Md2//aps9JRmy4qbr26A/mu6jJQUO8uAs6ozFnZTxpd4oFXd48peARGHPimaNhnIGAUxDDJVdWK3ONl/ibIscXx0hKZpEFj88fczS/j62srcXoxuJyDvHQfFAK0WHm2X7RKqm4QyCvqUsSw96nbYuz4bSALx4qxwpo6Ub2Qs52zFWTOsUx40HSmX8RLaDcG80HQs5G2lrCgLMWZCcOjS4A2JDvQjy0QvVpDA+n6UNAzfWOPBvbt/CBcuBY8313esMIFSb3qAi9fwraeHFzNv54Q7eftc09gR6SVtn45PjXLeztSNMjx58X4rQKRukxVg4SKIacjFoaPGpI56byuED3aJccZpIOpNBsjI9Mv27xFYnB3T6SEImnb45zN04hApzQVcOOeFFJF/RKO8OricgDbO5ThtZnkb4d59+Kicy3q9tvkU7+2i6Pse3ns8enh/q1MwxxxzzDHHHPjf8Rs6e3MdDozYrwAAAABJRU5ErkJggg==",
 			"path": "",
 			"width": 32,
 			"height": 32,

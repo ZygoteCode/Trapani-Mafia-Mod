@@ -239,7 +239,8 @@ final class InMano {
 		Perche why = here.luogo() == Luogo.CASA ? Perche.SI : ChiPuoPortare.verifica(caso(p, a, c, here, false));
 		if (!why.si() && !p.isCreative()) {
 			suona(p, ArmiSuoni.SICURA, 0.5f);
-			dice(p, ChatFormatting.YELLOW, "resta", Component.translatable(why == Perche.FUORI_CUSTODIA ? T + "non_qui" : why.key()));
+			boolean own = !here.perche().isEmpty() && (why == Perche.CHIUSA || why == Perche.LUOGO_VIETATO);
+			dice(p, ChatFormatting.YELLOW, "resta", Component.translatable(own ? here.perche() : why == Perche.FUORI_CUSTODIA ? T + "non_qui" : why.key()));
 			return;
 		}
 		Carica.metti(stack, c.custodia(false));

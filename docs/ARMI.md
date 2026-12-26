@@ -137,3 +137,20 @@ I reati arrivano **a piede libero** (`JusticeService.denuncia`): nessuno insegue
 **Il fucile del nonno** (`Nonno`): una famiglia che si conosce svuota un armadio. In fondo, in una coperta, c'è il fucile, con una fotografia. Chiedono consiglio: si denuncia entro tre giorni, poi va in armeria, o alla Questura che lo distrugge, o a chi ha una licenza. Se nessuno risponde ci pensano da soli, un po' più tardi. Se qualcuno dice di rimetterlo a posto, lo trovano i Carabinieri. Nessuno ci guadagna niente: resta la fotografia da appendere.
 
 **Il prestito** (`Prestito`): ogni due cicli circa un amico che prende le cose alla leggera offre il suo, o chiede di tenerglielo fino a domani. Non si presta. Chi dice di no e spiega perché ha un amico che ci pensa; chi dice di sì la mattina dopo ha un messaggio della stazione, una denuncia e la licenza ferma.
+
+## La campagna [AR-22, AR-23, AR-24, AR-45]
+
+**Gli animali** (`Selvatici`, `SelvaticoEntity`, `tools/gen_selvatici.py`): venti specie a facce libere, disegnate da noi, che vivono nella campagna **anche con il modulo spento**. Chi c'è dipende dal terreno vero (ulivi, bosco, macchia, stoppie, prato, pietre), dal mese e dall'ora: i tordi e il pettirosso d'inverno, la quaglia e l'upupa d'estate, il riccio di notte e mai in gennaio. Quelli delle saline c'erano già.
+
+- Guardano, ascoltano, vanno via: ognuno alla sua distanza, minore per chi si accuccia e sta fermo. Chi li ha già spaventati una volta li vede partire prima.
+- La quaglia parte quasi sotto ai piedi, la beccaccia fa lo slalom, i conigli spariscono in un buco, il gheppio resta fermo nel vento, il riccio fa la palla, l'istrice prima avverte.
+- Tredici versi, sintetizzati, uno per chi ce l'ha.
+- Al massimo 34 in tutto, solo vicino a chi gioca (`fauna.enabled` li spegne).
+
+**Dove si può** (`Zone`): non nelle riserve, con i confini veri di OpenStreetMap (`armi/riserve.json`, `./gradlew importRiserve`: Zingaro, Saline, Cofano, Stagnone, Bosco di Alcamo, Angimbè, Foce del Belice, Preola, Pantelleria, più Capo Feto e Grotta di Santa Ninfa come cerchi), non in paese, non a meno di 100 blocchi da una casa o di 50 da una strada. Sono le distanze della legge: in provincia resta libero il 40-70% della campagna, a seconda del comune. Lungo i confini, ogni 80 passi, c'è la tabella sul palo (`Tabelle`).
+
+**Quando** (`Calendario`, `armi/calendario.json`): da settembre a gennaio, cioè dal giorno 19 del ciclo al giorno 0; lunedì, mercoledì, giovedì, sabato e domenica, tre a scelta; da un'ora prima dell'alba al tramonto. Ogni specie ha la sua finestra e i suoi limiti, che cambiano per ambito: coniglio più corto nel TP2, Egadi solo per chi ci abita e senza beccacce, quaglie e tordi, Pantelleria chiusa.
+
+**Il tesserino** (`Tesserino`): si ritira allo sportello di un Comune (a Trapani, la sala a sinistra dell'ingresso di Palazzo D'Alì) con la licenza in mano. Una crocetta prima di uscire, al massimo tre a settimana; a fine gennaio torna bianco.
+
+**L'app Caccia**: se qui e adesso si può e perché no, gli orari, le specie aperte con quello che è stato preso, il calendario a strisce, la mappa delle zone attorno, il tesserino.

@@ -1,5 +1,5 @@
 {
- "_": "Gli animali della campagna per il modulo armi (fase 29 [AR-23]): quali si possono cacciare e quali no, dove stanno, quando si vedono. Lo stato segue la legge 157/1992 e il calendario della Regione; habitat e ore sono di gioco.",
+ "_": "Gli animali della campagna (fase 29 [AR-23]): quali si possono cacciare e quali no, dove stanno, in che mesi e a che ore si vedono, quanti insieme, a quanti blocchi scappano. «vita»: terra, albero, cielo, pelo; «altrove» quelli delle saline, che ci sono gia'. Lo stato segue la legge 157/1992 e il calendario della Regione; il resto e' di gioco.",
  "verificato": false,
  "specie": [
   {
@@ -10,7 +10,18 @@
     "bosco",
     "oliveto"
    ],
-   "ore": "mattina"
+   "ore": "mattina",
+   "mesi": [
+    1,
+    12
+   ],
+   "gruppo": [
+    3,
+    8
+   ],
+   "fuga": 24,
+   "vita": "albero",
+   "verso": "colombaccio"
   },
   {
    "id": "quaglia",
@@ -20,7 +31,18 @@
     "stoppie",
     "prato"
    ],
-   "ore": "alba"
+   "ore": "alba",
+   "mesi": [
+    4,
+    10
+   ],
+   "gruppo": [
+    1,
+    3
+   ],
+   "fuga": 5,
+   "vita": "terra",
+   "verso": "quaglia"
   },
   {
    "id": "merlo",
@@ -30,7 +52,18 @@
     "macchia",
     "oliveto"
    ],
-   "ore": "mattina"
+   "ore": "mattina",
+   "mesi": [
+    1,
+    12
+   ],
+   "gruppo": [
+    1,
+    2
+   ],
+   "fuga": 11,
+   "vita": "albero",
+   "verso": "merlo"
   },
   {
    "id": "tordo",
@@ -38,9 +71,21 @@
    "stato": "cacciabile",
    "habitat": [
     "oliveto",
-    "macchia"
+    "macchia",
+    "bosco"
    ],
-   "ore": "alba"
+   "ore": "alba",
+   "mesi": [
+    10,
+    3
+   ],
+   "gruppo": [
+    2,
+    6
+   ],
+   "fuga": 15,
+   "vita": "albero",
+   "verso": "tordo"
   },
   {
    "id": "beccaccia",
@@ -50,7 +95,18 @@
     "bosco",
     "macchia"
    ],
-   "ore": "alba"
+   "ore": "alba",
+   "mesi": [
+    10,
+    3
+   ],
+   "gruppo": [
+    1,
+    1
+   ],
+   "fuga": 6,
+   "vita": "terra",
+   "verso": ""
   },
   {
    "id": "gazza",
@@ -60,7 +116,18 @@
     "oliveto",
     "stoppie"
    ],
-   "ore": "giorno"
+   "ore": "giorno",
+   "mesi": [
+    1,
+    12
+   ],
+   "gruppo": [
+    2,
+    4
+   ],
+   "fuga": 18,
+   "vita": "albero",
+   "verso": "gazza"
   },
   {
    "id": "coniglio",
@@ -68,9 +135,21 @@
    "stato": "cacciabile",
    "habitat": [
     "macchia",
-    "rocce"
+    "rocce",
+    "prato"
    ],
-   "ore": "alba"
+   "ore": "alba",
+   "mesi": [
+    1,
+    12
+   ],
+   "gruppo": [
+    2,
+    5
+   ],
+   "fuga": 13,
+   "vita": "pelo",
+   "verso": ""
   },
   {
    "id": "volpe",
@@ -80,7 +159,18 @@
     "macchia",
     "stoppie"
    ],
-   "ore": "alba"
+   "ore": "alba",
+   "mesi": [
+    1,
+    12
+   ],
+   "gruppo": [
+    1,
+    1
+   ],
+   "fuga": 22,
+   "vita": "pelo",
+   "verso": ""
   },
   {
    "id": "cinghiale",
@@ -90,7 +180,18 @@
     "bosco",
     "macchia"
    ],
-   "ore": "alba"
+   "ore": "alba",
+   "mesi": [
+    1,
+    12
+   ],
+   "gruppo": [
+    3,
+    6
+   ],
+   "fuga": 16,
+   "vita": "pelo",
+   "verso": "cinghiale"
   },
   {
    "id": "lepre_italica",
@@ -100,16 +201,39 @@
     "prato",
     "macchia"
    ],
-   "ore": "alba"
+   "ore": "alba",
+   "mesi": [
+    1,
+    12
+   ],
+   "gruppo": [
+    1,
+    1
+   ],
+   "fuga": 8,
+   "vita": "pelo",
+   "verso": ""
   },
   {
    "id": "coturnice",
    "classe": "uccello",
    "stato": "tutelata",
    "habitat": [
-    "rocce"
+    "rocce",
+    "macchia"
    ],
-   "ore": "mattina"
+   "ore": "mattina",
+   "mesi": [
+    1,
+    12
+   ],
+   "gruppo": [
+    4,
+    7
+   ],
+   "fuga": 12,
+   "vita": "terra",
+   "verso": "coturnice"
   },
   {
    "id": "gheppio",
@@ -119,7 +243,18 @@
     "stoppie",
     "ruderi"
    ],
-   "ore": "giorno"
+   "ore": "giorno",
+   "mesi": [
+    1,
+    12
+   ],
+   "gruppo": [
+    1,
+    1
+   ],
+   "fuga": 26,
+   "vita": "cielo",
+   "verso": "gheppio"
   },
   {
    "id": "poiana",
@@ -129,16 +264,39 @@
     "bosco",
     "stoppie"
    ],
-   "ore": "giorno"
+   "ore": "giorno",
+   "mesi": [
+    1,
+    12
+   ],
+   "gruppo": [
+    1,
+    2
+   ],
+   "fuga": 30,
+   "vita": "cielo",
+   "verso": "poiana"
   },
   {
    "id": "pellegrino",
    "classe": "uccello",
    "stato": "tutelata",
    "habitat": [
-    "rocce"
+    "rocce",
+    "stoppie"
    ],
-   "ore": "giorno"
+   "ore": "giorno",
+   "mesi": [
+    1,
+    12
+   ],
+   "gruppo": [
+    1,
+    1
+   ],
+   "fuga": 30,
+   "vita": "cielo",
+   "verso": ""
   },
   {
    "id": "barbagianni",
@@ -147,7 +305,18 @@
    "habitat": [
     "ruderi"
    ],
-   "ore": "notte"
+   "ore": "notte",
+   "mesi": [
+    1,
+    12
+   ],
+   "gruppo": [
+    1,
+    1
+   ],
+   "fuga": 16,
+   "vita": "cielo",
+   "verso": "barbagianni"
   },
   {
    "id": "upupa",
@@ -157,7 +326,18 @@
     "oliveto",
     "prato"
    ],
-   "ore": "giorno"
+   "ore": "giorno",
+   "mesi": [
+    3,
+    9
+   ],
+   "gruppo": [
+    1,
+    2
+   ],
+   "fuga": 14,
+   "vita": "terra",
+   "verso": "upupa"
   },
   {
    "id": "cardellino",
@@ -167,7 +347,18 @@
     "stoppie",
     "oliveto"
    ],
-   "ore": "giorno"
+   "ore": "giorno",
+   "mesi": [
+    1,
+    12
+   ],
+   "gruppo": [
+    4,
+    9
+   ],
+   "fuga": 11,
+   "vita": "albero",
+   "verso": "cardellino"
   },
   {
    "id": "pettirosso",
@@ -177,7 +368,18 @@
     "macchia",
     "oliveto"
    ],
-   "ore": "giorno"
+   "ore": "giorno",
+   "mesi": [
+    10,
+    3
+   ],
+   "gruppo": [
+    1,
+    1
+   ],
+   "fuga": 5,
+   "vita": "albero",
+   "verso": "pettirosso"
   },
   {
    "id": "fenicottero",
@@ -186,7 +388,18 @@
    "habitat": [
     "acqua"
    ],
-   "ore": "giorno"
+   "ore": "giorno",
+   "mesi": [
+    1,
+    12
+   ],
+   "gruppo": [
+    1,
+    1
+   ],
+   "fuga": 30,
+   "vita": "altrove",
+   "verso": ""
   },
   {
    "id": "cavaliere",
@@ -195,7 +408,18 @@
    "habitat": [
     "acqua"
    ],
-   "ore": "giorno"
+   "ore": "giorno",
+   "mesi": [
+    3,
+    9
+   ],
+   "gruppo": [
+    1,
+    1
+   ],
+   "fuga": 20,
+   "vita": "altrove",
+   "verso": ""
   },
   {
    "id": "airone",
@@ -204,7 +428,18 @@
    "habitat": [
     "acqua"
    ],
-   "ore": "giorno"
+   "ore": "giorno",
+   "mesi": [
+    1,
+    12
+   ],
+   "gruppo": [
+    1,
+    1
+   ],
+   "fuga": 24,
+   "vita": "altrove",
+   "verso": ""
   },
   {
    "id": "riccio",
@@ -214,7 +449,18 @@
     "prato",
     "oliveto"
    ],
-   "ore": "notte"
+   "ore": "notte",
+   "mesi": [
+    3,
+    11
+   ],
+   "gruppo": [
+    1,
+    1
+   ],
+   "fuga": 3,
+   "vita": "pelo",
+   "verso": ""
   },
   {
    "id": "istrice",
@@ -223,7 +469,18 @@
    "habitat": [
     "macchia"
    ],
-   "ore": "notte"
+   "ore": "notte",
+   "mesi": [
+    1,
+    12
+   ],
+   "gruppo": [
+    1,
+    2
+   ],
+   "fuga": 7,
+   "vita": "pelo",
+   "verso": ""
   }
  ]
 }

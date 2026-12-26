@@ -20,6 +20,12 @@
 - **Il circolo del piattello Ventobasso**: cinque pedane, tre macchine nella fossa, venticinque piattelli arancioni contro il cielo. Partono da soli un attimo dopo che hai preso la mira. Nel resto del tempo si mangia.
 - **Tre armerie**, a Trapani, Marsala e Alcamo. Prima i documenti, poi il registro, poi la custodia chiusa: in quest'ordine, anche con i cugini. In vetrina, solo un giubbino arancione.
 - **Il registro sul banco** si può leggere. C'è scritto chi ha comprato che cosa, e la Questura lo legge anche lei.
+- **Venti animali nella campagna**: conigli, cinghiali, volpi, quaglie, tordi, upupe, il gheppio fermo nel vento, il barbagianni di notte lungo i muri. Ci sono anche se le armi sono spente: basta uscire di casa e camminare piano.
+- **Hanno orecchie**: se ti accucci li vedi da vicino, se corri senti solo il frullo. La quaglia parte sotto ai piedi. L'istrice, prima, ti avverte.
+- **Ognuno ha la sua voce** e la sua stagione: i tordi d'inverno, l'upupa d'estate, il riccio che a gennaio dorme.
+- **Le riserve hanno i confini veri** e le tabelle sui pali: Zingaro, Saline, Cofano, Stagnone, Bosco di Alcamo e le altre.
+- **L'app Caccia**: ti dice se qui e adesso si può, e perché no. Con la mappa, il calendario a strisce e il tesserino da crocettare.
+- **Lo sportello del cittadino a Palazzo D'Alì**: numero, panca, due impiegati. Il tesserino si ritira lì, e negli altri comuni.
 - **Sotto chiave**: un armadietto verde con la chiave, o una cassaforte dietro al quadro delle saline. Quello che lasci in giro la notte, qualcuno in casa lo nota. La terza volta può non esserci più.
 - **Il baule**: la custodia ci sta, e al posto di blocco la guardano. «Tutto in ordine.» Quasi con dispiacere.
 - **Il fucile del nonno**: in fondo all'armadio, in una coperta, con una fotografia. La famiglia chiede a te. La risposta giusta comincia con i Carabinieri e finisce con la fotografia appesa in casa tua.
