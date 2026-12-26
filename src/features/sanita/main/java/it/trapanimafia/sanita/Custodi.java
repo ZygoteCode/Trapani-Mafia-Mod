@@ -35,6 +35,8 @@ public final class Custodi {
 	/** By key: what they do, a slash, where. */
 	private static final Map<String, Uno> TUTTI = new HashMap<>();
 	private static final double VICINO = 46, ALTO = 7;
+	/** From how far, and from how high above or below, one sees who is there: only for what is out in the open. */
+	private static final Map<String, double[]> VEDUTE = new HashMap<>();
 	private static final int LASCIA = 110;
 
 	/** Who may be asked: a grown-up of the place, free, of no family and no force. */
@@ -49,7 +51,21 @@ public final class Custodi {
 
 	/** Whether a player would see who stands at a place. */
 	public static boolean vicino(ServerLevel city, double x, double y, double z) {
-		return city.players().stream().anyMatch(p -> Math.hypot(p.getX() - x, p.getZ() - z) < VICINO && Math.abs(p.getY() - y) < ALTO) && city.getChunkSource().getChunkNow((int) Math.floor(x) >> 4, (int) Math.floor(z) >> 4) != null;
+		return vicino(city, x, y, z, VICINO, ALTO);
+	}
+
+	private static boolean vicino(ServerLevel city, double x, double y, double z, double far, double high) {
+		return city.players().stream().anyMatch(p -> Math.hypot(p.getX() - x, p.getZ() - z) < far && Math.abs(p.getY() - y) < high) && city.getChunkSource().getChunkNow((int) Math.floor(x) >> 4, (int) Math.floor(z) >> 4) != null;
+	}
+
+	private static boolean vicino(ServerLevel city, String key, double x, double y, double z) {
+		double[] v = VEDUTE.get(key.substring(0, Math.max(0, key.indexOf('/'))));
+		return v == null ? vicino(city, x, y, z) : vicino(city, x, y, z, v[0], v[1]);
+	}
+
+	/** Whoever has this part is out in the country: one sees them from farther off (phase 29 [AR-25]). */
+	public static void veduta(String role, double far, double high) {
+		VEDUTE.put(role, new double[] {far, high});
 	}
 
 	/** Somebody for a place, always the same as far as they are free; null when nobody is. */
@@ -60,7 +76,7 @@ public final class Custodi {
 
 	/** Keeps somebody at a place, while a player is near. @return their entity, or null */
 	public static CittadinoEntity tiene(ServerLevel city, String key, double reach, Predicate<Resident> fit, int x, double y, int z, int way, Abito dress, Accessorio head, Accessorio hand, Gesto habit) {
-		if (!vicino(city, x, y, z)) {
+		if (!vicino(city, key, x, y, z)) {
 			return null;
 		}
 		long now = city.getGameTime();
@@ -79,7 +95,7 @@ public final class Custodi {
 
 	/** The same with somebody in particular. */
 	public static CittadinoEntity tieni(ServerLevel city, String key, Resident r, int x, double y, int z, int way, Abito dress, Accessorio head, Accessorio hand, Gesto habit) {
-		if (!vicino(city, x, y, z)) {
+		if (!vicino(city, key, x, y, z)) {
 			return null;
 		}
 		int floor = (int) Math.round(y);

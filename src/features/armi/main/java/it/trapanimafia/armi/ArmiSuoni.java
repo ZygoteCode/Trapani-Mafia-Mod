@@ -13,6 +13,8 @@ public final class ArmiSuoni {
 	static SoundEvent MACCHINA, PIATTELLO;
 	/** In the country: wings that go off, something through a bush; and the voice of each animal that has one. */
 	static SoundEvent FRULLO, FRUSCIO;
+	/** The dog, its whistle, the flask; the horn of a drive: it begins, it is over, everybody still. */
+	static SoundEvent ANNUSA, ANSIMA, FISCHIO, VERSA, CORNO_INIZIO, CORNO_FINE, CORNO_FERMA;
 	static final java.util.Map<String, SoundEvent> VERSI = new java.util.HashMap<>();
 	static SoundEvent SICURA, VUOTO, APRE, CHIUDE, INFILA, VIA, DENTRO, BOSSOLO, SCATTI;
 
@@ -39,6 +41,13 @@ public final class ArmiSuoni {
 		PIATTELLO = TrapaniSounds.register("piattello_rotto");
 		FRULLO = TrapaniSounds.register("frullo_ali");
 		FRUSCIO = TrapaniSounds.register("fruscio_macchia");
+		ANNUSA = TrapaniSounds.register("cane_annusa");
+		ANSIMA = TrapaniSounds.register("cane_ansima");
+		FISCHIO = TrapaniSounds.register("fischio_cane");
+		VERSA = TrapaniSounds.register("termos_versa");
+		CORNO_INIZIO = TrapaniSounds.register("corno_inizio");
+		CORNO_FINE = TrapaniSounds.register("corno_fine");
+		CORNO_FERMA = TrapaniSounds.register("corno_ferma");
 		for (Fauna.Specie s : Fauna.tutte()) {
 			if (!s.verso().isEmpty()) {
 				VERSI.put(s.id(), TrapaniSounds.register("verso_" + s.verso()));

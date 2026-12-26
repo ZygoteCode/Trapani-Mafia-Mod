@@ -82,6 +82,8 @@ final class Selvatici {
 		Atto atto = Atto.FERMO;
 		int fino, da, attesa = -1;
 		boolean posato;
+		/** Where it is driven to, when it is: it does not stop before. */
+		double[] meta;
 
 		Vivo(SelvaticoEntity e, Gruppo g, int n) {
 			this.e = e;
@@ -182,21 +184,21 @@ final class Selvatici {
 	}
 
 	/** The top of the ground of a column, or NaN where it has not been read yet; {@code leaves} with the crowns of the trees. */
-	private static double suolo(ServerLevel city, double x, double z, boolean leaves) {
+	static double suolo(ServerLevel city, double x, double z, boolean leaves) {
 		int bx = Mth.floor(x), bz = Mth.floor(z);
 		LevelChunk chunk = city.getChunkSource().getChunkNow(bx >> 4, bz >> 4);
 		return chunk == null ? Double.NaN : chunk.getHeight(leaves ? Heightmap.Types.MOTION_BLOCKING : Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, bx & 15, bz & 15) + 1;
 	}
 
 	/** Exactly where something stands on a column: half steps and all. */
-	private static double piede(ServerLevel city, double x, double y, double z) {
+	static double piede(ServerLevel city, double x, double y, double z) {
 		BlockPos at = BlockPos.containing(x, y - 0.5, z);
 		BlockState s = city.getBlockState(at);
 		var shape = s.getCollisionShape(city, at);
 		return shape.isEmpty() ? y : at.getY() + Math.min(1, shape.max(net.minecraft.core.Direction.Axis.Y));
 	}
 
-	private static boolean asciutto(ServerLevel city, double x, double y, double z) {
+	static boolean asciutto(ServerLevel city, double x, double y, double z) {
 		return city.getFluidState(BlockPos.containing(x, y - 0.6, z)).isEmpty() && city.getFluidState(BlockPos.containing(x, y + 0.1, z)).isEmpty();
 	}
 
@@ -516,7 +518,7 @@ final class Selvatici {
 	}
 
 	private static void corre(ServerLevel city, Vivo v, net.minecraft.util.RandomSource rng, List<ServerPlayer> people) {
-		double pace = corsa(v.di.s.id()), base = Math.atan2(v.vz, v.vx);
+		double pace = corsa(v.di.s.id()), base = v.meta == null ? Math.atan2(v.vz, v.vx) : Math.atan2(v.meta[1] - v.z, v.meta[0] - v.x);
 		boolean zigzag = v.di.s.id().equals("coniglio") || v.di.s.id().equals("lepre_italica");
 		if (zigzag && v.da % 14 == 9) {
 			base += (rng.nextBoolean() ? 1 : -1) * (0.5 + rng.nextDouble() * 0.7);
@@ -533,6 +535,12 @@ final class Selvatici {
 			}
 		}
 		double near = vicino(people, v.x, v.z);
+		if (v.meta != null) {
+			if (Math.hypot(v.meta[0] - v.x, v.meta[1] - v.z) < 5 || !went && near > 30 || v.da > 900) {
+				v.e.discard(); // through, and far away
+			}
+			return;
+		}
 		if (!went || v.da > 90 + v.n * 7) {
 			if (near > 22 && (v.di.s.id().equals("coniglio") || near > 60)) { // down a hole, or beyond the hedge
 				city.sendParticles(ParticleTypes.POOF, v.x, v.y + 0.1, v.z, 3, 0.15, 0.05, 0.15, 0.01);
@@ -707,6 +715,84 @@ final class Selvatici {
 			v.da = 0;
 			city.playSound(null, v.x, v.y, v.z, ArmiSuoni.FRUSCIO, SoundSource.NEUTRAL, 0.4f, 0.8f);
 		}
+	}
+
+	/** The nearest one may hunt that is on the ground or on a branch within reach of a nose; null for none. */
+	static SelvaticoEntity fiuta(double x, double z, double reach) {
+		SelvaticoEntity best = null;
+		double near = reach;
+		for (Gruppo g : VIVI) {
+			if (!g.s.stato().siCaccia() || g.s.stato() == Fauna.Stato.SQUADRA) {
+				continue;
+			}
+			for (Vivo v : g.chi) {
+				double d = Math.hypot(v.x - x, v.z - z);
+				if (d < near && (v.modo == Modo.QUIETO || v.modo == Modo.PASSO) && v.attesa < 0) {
+					best = v.e;
+					near = d;
+				}
+			}
+		}
+		return best;
+	}
+
+	/** The nearest that somebody has taken and lies farther than a few steps from them. */
+	static SelvaticoEntity aTerra(java.util.UUID of, double px, double pz, double x, double z, double reach) {
+		SelvaticoEntity best = null;
+		double near = reach;
+		for (Gruppo g : VIVI) {
+			for (Vivo v : g.chi) {
+				double d = Math.hypot(v.x - x, v.z - z);
+				if (v.modo == Modo.GIACE && of.equals(v.e.chi()) && d < near && Math.hypot(v.x - px, v.z - pz) > 5 && g.s.stato() != Fauna.Stato.SQUADRA) {
+					best = v.e;
+					near = d;
+				}
+			}
+		}
+		return best;
+	}
+
+	/** One that lies is carried somewhere: it does not grow old meanwhile. */
+	static void sposta(SelvaticoEntity e, double x, double y, double z, float yaw) {
+		Vivo v = di(e);
+		if (v != null && v.modo == Modo.GIACE) {
+			v.x = x;
+			v.y = y;
+			v.z = z;
+			v.yaw = yaw;
+			v.da = 0;
+		}
+	}
+
+	/** Some of a species are driven from one place to another: they run there whoever is in the way, and go. @return how many there are */
+	static int spinge(ServerLevel city, String species, int many, double x, double z, double tx, double tz) {
+		int before = VIVI.size(), some = nasce(city, new Posto(Fauna.di(species), many, (int) Math.floor(x), (int) Math.floor(z), city.getRandom().nextLong()));
+		if (VIVI.size() > before) {
+			for (Vivo v : VIVI.getLast().chi) {
+				v.meta = new double[] {tx + (v.n - many / 2.0) * 2.4, tz + (v.n % 2) * 2};
+				v.modo = Modo.CORSA;
+				v.atto = Atto.CORRE;
+				v.vx = tx - x;
+				v.vz = tz - z;
+				v.da = 0;
+			}
+			city.playSound(null, x, VIVI.getLast().chi.getFirst().y, z, ArmiSuoni.FRUSCIO, SoundSource.NEUTRAL, 1.4f, 0.7f);
+		}
+		return some;
+	}
+
+	/** Those of a species that lie within a circle are taken away: the drive is over. @return how many there were */
+	static int raccoglie(String species, double x, double z, double reach) {
+		int n = 0;
+		for (Gruppo g : VIVI) {
+			for (Vivo v : g.chi) {
+				if (g.s.id().equals(species) && (v.modo == Modo.GIACE || v.modo == Modo.CADE) && Math.hypot(v.x - x, v.z - z) < reach) {
+					v.e.discard();
+					n++;
+				}
+			}
+		}
+		return n;
 	}
 
 	/** Whether one lies on the ground, for who picks it up. */

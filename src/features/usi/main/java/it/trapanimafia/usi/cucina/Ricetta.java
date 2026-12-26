@@ -27,26 +27,51 @@ public record Ricetta(String id, String station, int ticks, List<Serve> needs, S
 
 	private static List<Ricetta> all;
 
+	/** Some recipes that another part of the game brings, and when they are in the book: where that part is switched off they are not there (phase 29 [AR-26]). */
+	private record Altre(String file, java.util.function.BooleanSupplier quando) {
+	}
+
+	private static final List<Altre> ALTRE = new java.util.concurrent.CopyOnWriteArrayList<>();
+	private static final java.util.Map<String, List<Ricetta>> LETTE = new java.util.concurrent.ConcurrentHashMap<>();
+
+	public static void aggiungi(String file, java.util.function.BooleanSupplier when) {
+		ALTRE.add(new Altre(file, when));
+	}
+
 	/** The recipes, in the order of the book. */
-	public static synchronized List<Ricetta> all() {
-		if (all == null) {
-			try (InputStream in = Ricetta.class.getResourceAsStream("/data/trapani_mafia/cucina/ricette.json")) {
-				if (in == null) {
-					throw new IllegalStateException("the recipes are missing");
-				}
-				List<Ricetta> out = new ArrayList<>();
-				for (JsonElement e : JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonArray()) {
-					JsonObject r = e.getAsJsonObject();
-					List<Serve> needs = new ArrayList<>();
-					r.getAsJsonObject("needs").entrySet().forEach(n -> needs.add(new Serve(List.of(n.getKey().split("\\|")), n.getValue().getAsInt())));
-					out.add(new Ricetta(r.get("id").getAsString(), r.get("station").getAsString(), r.get("seconds").getAsInt() * 20, List.copyOf(needs), r.get("gives").getAsString(), r.get("many").getAsInt()));
-				}
-				all = List.copyOf(out);
-			} catch (IOException e) {
-				throw new UncheckedIOException(e);
+	public static List<Ricetta> all() {
+		List<Ricetta> out = new ArrayList<>(base());
+		for (Altre a : ALTRE) {
+			if (a.quando.getAsBoolean()) {
+				out.addAll(LETTE.computeIfAbsent(a.file, Ricetta::leggi));
 			}
 		}
+		return out;
+	}
+
+	private static synchronized List<Ricetta> base() {
+		if (all == null) {
+			all = leggi("ricette");
+		}
 		return all;
+	}
+
+	private static List<Ricetta> leggi(String file) {
+		try (InputStream in = Ricetta.class.getResourceAsStream("/data/trapani_mafia/cucina/" + file + ".json")) {
+			if (in == null) {
+				throw new IllegalStateException("the recipes are missing: " + file);
+			}
+			List<Ricetta> out = new ArrayList<>();
+			for (JsonElement e : JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonArray()) {
+				JsonObject r = e.getAsJsonObject();
+				List<Serve> needs = new ArrayList<>();
+				r.getAsJsonObject("needs").entrySet().forEach(n -> needs.add(new Serve(List.of(n.getKey().split("\\|")), n.getValue().getAsInt())));
+				out.add(new Ricetta(r.get("id").getAsString(), r.get("station").getAsString(), r.get("seconds").getAsInt() * 20, List.copyOf(needs), r.get("gives").getAsString(), r.get("many").getAsInt()));
+			}
+			return List.copyOf(out);
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
 	}
 
 	public static List<Ricetta> at(String station) {

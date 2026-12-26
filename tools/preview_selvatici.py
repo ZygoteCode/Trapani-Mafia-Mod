@@ -4,7 +4,7 @@ The animals of the country (phase 29 [AR-23]) put in a picture made without the 
 
     python -X utf8 -P tools/preview_selvatici.py out.json "species:pose:x:y:z:yaw" ...      then: preview_strada.py ... figure=out.json
 
-poses: fermo, mangia, allerta, corre, vola (vola2 with the wings down), plana, giace.
+poses: fermo, mangia, allerta, corre, vola (vola2 with the wings down), plana, giace; the dog also seduto.
 """
 import json
 import math
@@ -45,6 +45,13 @@ def figura(species, pose, x, y, z, yaw):
             out["turn"], out["move"] = girata(body=(0, 0, 1.45), head=(0.35, 0.3, 0)), {"body": [0, -0.62 * alto, 0]}
         else:
             out["turn"] = girata(head=(0.05, 0.5, 0))
+    elif species == "cirneco" and pose in ("allerta", "seduto", "mangia"):  # the dog: on the point, sitting, nose to the ground
+        if pose == "allerta":
+            out["turn"], out["move"] = girata(body=(0.05, 0, 0), head=(0.16, 0, 0), fr=(-0.92, 0, 0), tail=(0.42, 0, 0), ear_right=(0.16, 0, 0), ear_left=(0.16, 0, 0)), {"head": [0, 0, -0.05 * alto], "fr": [0, 0.03 * alto, 0]}
+        elif pose == "seduto":
+            out["turn"], out["move"] = girata(body=(-0.62, 0, 0), br=(-0.63, 0, 0), bl=(-0.63, 0, 0), fr=(0.6, 0, 0), fl=(0.6, 0, 0), head=(0.55, 0.3, 0), tail=(0.5, 0.3, 0)), {"body": [0, -0.2 * alto, 0]}
+        else:
+            out["turn"] = girata(body=(0.1, 0, 0), head=(0.88, 0.2, 0), tail=(0, 0.4, 0))
     elif pose == "mangia":
         out["turn"] = girata(head=(0.6, 0, 0))
     elif pose == "allerta" and hare:

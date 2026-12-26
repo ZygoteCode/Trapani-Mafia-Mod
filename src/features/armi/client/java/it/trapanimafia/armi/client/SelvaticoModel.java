@@ -17,7 +17,7 @@ final class SelvaticoModel extends EntityModel<SelvaticoStato> {
 	private ModelPart fr, fl, br, bl, rightEar, leftEar;
 	/** How high its middle is, in pixels; how fast it beats its wings and how much; how it runs. */
 	private final float alto, battito, ampio;
-	private final boolean salta, sfarfalla;
+	private final boolean salta, sfarfalla, cane;
 	private final float falcata;
 
 	SelvaticoModel(ModelPart root, String id, boolean bird) {
@@ -54,10 +54,12 @@ final class SelvaticoModel extends EntityModel<SelvaticoStato> {
 		ampio = id.equals("poiana") ? 0.6f : id.equals("quaglia") || id.equals("coturnice") ? 0.75f : 0.95f;
 		sfarfalla = id.equals("cardellino") || id.equals("pettirosso") || id.equals("merlo") || id.equals("tordo");
 		salta = id.equals("coniglio") || id.equals("lepre_italica");
+		cane = id.equals("cirneco");
 		falcata = switch (id) {
 			case "lepre_italica" -> 2.1f;
 			case "coniglio" -> 1.35f;
 			case "volpe" -> 1.5f;
+			case "cirneco" -> 2.0f;
 			case "cinghiale" -> 1.3f;
 			case "istrice" -> 0.6f;
 			default -> 0.24f;
@@ -96,8 +98,13 @@ final class SelvaticoModel extends EntityModel<SelvaticoStato> {
 		} else {
 			boolean ball = s.atto == Atto.CHIUSO && s.id.equals("riccio");
 			fr.visible = fl.visible = br.visible = bl.visible = head.visible = !ball;
-			peloso(s, s.prima, 1 - s.passaggio);
-			peloso(s, s.atto, s.passaggio);
+			if (cane) {
+				cane(s, s.prima, 1 - s.passaggio);
+				cane(s, s.atto, s.passaggio);
+			} else {
+				peloso(s, s.prima, 1 - s.passaggio);
+				peloso(s, s.atto, s.passaggio);
+			}
 			cammina(s);
 		}
 	}
@@ -189,6 +196,57 @@ final class SelvaticoModel extends EntityModel<SelvaticoStato> {
 	private void orecchie(float back, float w) {
 		rightEar.xRot += back * w;
 		leftEar.xRot += back * w;
+	}
+
+	/** The dog [AR-25]: it wags, it follows a track with its nose on the ground, it stops with a paw in the air when it has found somebody, it sits. */
+	private void cane(SelvaticoStato s, Atto act, float w) {
+		if (w <= 0) {
+			return;
+		}
+		float t = s.tempo;
+		switch (act) {
+			case MANGIA -> {
+				head.xRot += w * (0.86f + 0.05f * Mth.sin(t * 1.7f));
+				head.yRot += w * 0.34f * Mth.sin(t * 0.31f);
+				body.xRot += w * 0.1f;
+				tail.yRot += w * 0.55f * Mth.sin(t * 0.9f);
+				orecchie(-0.12f, w);
+			}
+			case ALLERTA -> { // not a hair moves but the end of the tail
+				head.xRot += w * 0.16f;
+				head.z -= w * 0.05f * alto;
+				fr.xRot -= w * 0.92f;
+				fr.y -= w * 0.03f * alto;
+				body.xRot += w * 0.05f;
+				tail.xRot += w * 0.42f;
+				tail.yRot += w * 0.03f * Mth.sin(t * 2.2f);
+				orecchie(0.16f, w);
+			}
+			case CHIUSO -> {
+				body.xRot -= w * 0.62f;
+				body.y += w * 0.2f * alto;
+				br.xRot += w * (0.62f - 1.25f);
+				bl.xRot += w * (0.62f - 1.25f);
+				fr.xRot += w * 0.6f;
+				fl.xRot += w * 0.6f;
+				head.xRot += w * 0.55f;
+				head.yRot += w * 0.45f * sguardo(t, 40, 7);
+				tail.xRot += w * 0.5f;
+				tail.yRot += w * 0.4f * Mth.sin(t * 0.7f);
+			}
+			case CORRE -> {
+				orecchie(-0.55f, w);
+				head.xRot -= w * 0.1f;
+				tail.xRot += w * 0.25f;
+			}
+			default -> {
+				head.yRot += w * 0.5f * sguardo(t, 38, 3);
+				rightEar.yRot += w * 0.25f * sguardo(t + 7, 23, 3);
+				leftEar.yRot += w * 0.25f * sguardo(t + 19, 29, 3);
+				tail.yRot += w * 0.6f * Mth.sin(t * 0.62f);
+				body.y += w * 0.01f * alto * Mth.sin(t * 0.22f);
+			}
+		}
 	}
 
 	private void peloso(SelvaticoStato s, Atto act, float w) {

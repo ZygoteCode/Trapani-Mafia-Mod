@@ -70,7 +70,7 @@ class CucinaTest {
 			assertTrue(need(r.gives(), ids), r.gives());
 		}
 		assertTrue(Ricetta.at("fornelli").size() >= 6 && Ricetta.at("cuscusiera").size() == 1);
-		assertTrue(Ricetta.at("fornelli").size() <= 8, "no more than eight fit on a page of the notebook");
+		assertTrue(Ricetta.at("fornelli").size() <= 14, "two pages of the notebook hold seven each");
 	}
 
 	private static boolean need(String gives, Set<String> ids) {

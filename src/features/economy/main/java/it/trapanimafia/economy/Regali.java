@@ -53,6 +53,11 @@ public final class Regali implements DialogueOptions.Provider {
 		DONI.put("trapani_mafia:vino_liquoroso", 10);
 	}
 
+	/** Something else one may take to somebody (phase 29 [AR-26]: what one has cooked, or brought home). */
+	public static void anche(String thing, int worth) {
+		DONI.put(thing, worth);
+	}
+
 	static void register() {
 		for (String name : List.of("mazzo_fiori", "profumo", "copia_chiavi")) {
 			TrapaniItems.register(name, Item::new, new Item.Properties().stacksTo(name.equals("copia_chiavi") ? 1 : 16).component(DataComponents.LORE, new ItemLore(List.of(Component.translatable("item.trapani_mafia." + name + ".lore")))));

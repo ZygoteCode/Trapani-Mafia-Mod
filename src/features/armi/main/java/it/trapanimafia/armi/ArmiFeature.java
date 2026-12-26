@@ -48,6 +48,8 @@ public final class ArmiFeature implements ModInitializer {
 			EntityType.Builder.<PiattelloEntity>of(PiattelloEntity::new, MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune().sized(0.68f, 0.24f).clientTrackingRange(9).updateInterval(Integer.MAX_VALUE).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("piattello"))));
 	public static final EntityType<SelvaticoEntity> SELVATICO = Registry.register(BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("selvatico"),
 			EntityType.Builder.<SelvaticoEntity>of(SelvaticoEntity::new, MobCategory.MISC).noLootTable().noSave().noSummon().sized(0.5f, 0.45f).clientTrackingRange(10).updateInterval(2).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("selvatico"))));
+	public static final EntityType<CaneEntity> CANE = Registry.register(BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("cane_caccia"),
+			EntityType.Builder.<CaneEntity>of(CaneEntity::new, MobCategory.MISC).noLootTable().noSave().noSummon().sized(0.6f, 0.95f).clientTrackingRange(10).updateInterval(2).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("cane_caccia"))));
 	public static final Item CARTA = TrapaniItems.register("carta_armi", CartaItem::new, new Item.Properties().stacksTo(1));
 
 	private static Item arma(String id) {
@@ -86,6 +88,11 @@ public final class ArmiFeature implements ModInitializer {
 		Gare.register();
 		Armerie.register();
 		Caccia.register();
+		Sospensione.register();
+		Carniere.register();
+		Tavola.register();
+		Mattina.register();
+		Squadra.register();
 		Tabelle.register();
 		Custodia.register();
 		Controllo.register();
@@ -98,6 +105,7 @@ public final class ArmiFeature implements ModInitializer {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
 				InMano.tick(level, level.getGameTime());
 				Selvatici.tick(level, level.getGameTime());
+				Cane.tick(level, level.getGameTime());
 				uffici(level, level.getGameTime());
 			}
 		});
@@ -111,6 +119,10 @@ public final class ArmiFeature implements ModInitializer {
 			Linea.clear();
 			Selvatici.clear();
 			Caccia.clear();
+			Cane.clear();
+			Altri.clear();
+			Mattina.clear();
+			Squadra.clear();
 			Piattelli.clear();
 		});
 		comandi();
@@ -132,6 +144,12 @@ public final class ArmiFeature implements ModInitializer {
 			Esame.tick(city);
 			Corso.tick(city);
 		}
+		if (now % 20 == 5) {
+			Altri.tick(city, day, hour);
+			Mattina.gente(city, day, hour);
+		} else if (now % 20 == 16) {
+			Squadra.tick(city, day, hour);
+		}
 		if (now % 20 == 13) {
 			Sezione.tick(city, day, hour);
 			Licenze.tick(city, day, hour);
@@ -146,11 +164,14 @@ public final class ArmiFeature implements ModInitializer {
 					Provvedimenti.tick(p, day, hour);
 					Nonno.tick(p, day, hour);
 					Prestito.tick(p, day, hour);
+					Mattina.tick(p, day, hour);
+					Squadra.avvisa(p, day, hour);
 					if (hour >= 8 && hour < 12 && AVVISATI.getOrDefault(p.getUUID(), -1L) != day) {
 						AVVISATI.put(p.getUUID(), day);
 						Armerie.avvisa(p, day);
 						Licenze.ricorda(p, day);
 						Caccia.avvisa(p, day);
+						Sospensione.avvisa(p, day);
 					}
 				}
 			}

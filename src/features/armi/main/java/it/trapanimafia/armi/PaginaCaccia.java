@@ -46,11 +46,11 @@ final class PaginaCaccia {
 	}
 
 	private static Pagina.Penna tasti(Pagina.Penna w) {
-		return w.riga().tasto(t("tasto.calendario"), "caccia:vai/calendario").tasto(t("tasto.mappa"), "caccia:vai/mappa").tasto(t("tasto.tesserino"), "caccia:vai/tesserino").tasto(t("tasto.manuale"), "caccia:manuale");
+		return w.riga().tasto(t("tasto.uscite"), "caccia:vai/mattina").tasto(t("tasto.calendario"), "caccia:vai/calendario").tasto(t("tasto.mappa"), "caccia:vai/mappa").tasto(t("tasto.tesserino"), "caccia:vai/tesserino").tasto(t("tasto.manuale"), "caccia:manuale");
 	}
 
 	/** Today and here. {@code missing} is the end of the key of what is in the way, or nothing. */
-	static Pagina oggi(Zone.Dove where, String missing, Tesserino card, Documenti d, long day, double hour, boolean suspended) {
+	static Pagina oggi(Zone.Dove where, String missing, Tesserino card, Documenti d, Uscita u, long day, double hour, boolean suspended) {
 		Pagina.Penna w = new Pagina.Penna().titolo(t("titolo")).piccolo(Agenda.data(day));
 		if (missing.isEmpty()) {
 			w.buono(t("si"));
@@ -58,6 +58,9 @@ final class PaginaCaccia {
 			w.male(where.nome().isEmpty() ? Component.translatable("trapani_mafia.armi." + missing) : t("nome", Component.translatable("trapani_mafia.armi." + missing), where.nome()));
 		} else {
 			w.avviso(Component.translatable("trapani_mafia.armi." + missing));
+		}
+		if (u.fase() == Uscita.Fase.INVITO || u.giorno() == day && (u.fase() == Uscita.Fase.VIENE || u.fase().fuori())) {
+			w.tasto(Component.translatable("trapani_mafia.armi.uscite.tasto." + (u.fase() == Uscita.Fase.INVITO ? "invito" : "oggi")), "caccia:vai/mattina");
 		}
 		w.dato(t("ambito"), where.ambito() == null ? t("nessuno") : Component.translatable(where.ambito().key()));
 		boolean open = Calendario.giornata(day, suspended).si();

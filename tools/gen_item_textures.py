@@ -514,6 +514,85 @@ def semola():
     return s
 
 
+def incartato(tag, seed, cloth=False):
+    """Game as one brings it home (phase 29 [AR-25, AR-26]): cleaned, in brown paper with a string, and a tag that says what it is; {@code cloth}: a grey bundle with no tag at all, that nobody will cook."""
+    s = Sprite(seed)
+    paper, light, dark, string = ((112, 112, 108), (138, 138, 132), (84, 84, 82), (60, 60, 58)) if cloth else ((186, 146, 98), (212, 174, 124), (152, 114, 72), (246, 236, 208))
+    for y in range(5, 14):
+        for x in range(2, 14):
+            if (x, y) not in ((2, 5), (13, 5), (2, 13), (13, 13)):
+                s.px(x, y, light if y < 7 else dark if y > 11 else paper)
+    if cloth:
+        for x, y in ((6, 4), (7, 3), (8, 3), (9, 4), (7, 4), (8, 4), (5, 3), (10, 3)):
+            s.px(x, y, paper)
+        s.px(7, 5, dark); s.px(8, 5, dark); s.px(4, 9, dark); s.px(11, 8, dark); s.px(6, 11, dark)
+    else:
+        for x in range(2, 14):
+            s.px(x, 9, string)
+        for y in range(5, 14):
+            s.px(7, y, string)
+        s.px(6, 8, string); s.px(8, 8, string); s.px(5, 7, string); s.px(9, 7, string); s.px(6, 6, string); s.px(8, 6, string)
+        for y in range(1, 6):  # the tag
+            for x in range(10, 15):
+                s.px(x, y, (250, 246, 232))
+        for x, y in {"coniglio": ((11, 1), (13, 1), (11, 2), (13, 2), (11, 3), (12, 3), (13, 3), (12, 4)), "penna": ((13, 1), (12, 2), (13, 2), (11, 3), (12, 3), (11, 4)), "cinghiale": ((11, 2), (12, 2), (13, 2), (10, 3), (11, 3), (12, 3), (13, 3), (11, 4), (13, 4))}[tag]:
+            s.px(x, y, {"coniglio": (132, 96, 66), "penna": (84, 112, 148), "cinghiale": (70, 54, 46)}[tag])
+    s.outline((62, 44, 28) if not cloth else (40, 40, 40))
+    return s
+
+
+def coniglio_agrodolce():
+    """Rabbit sweet and sour: olives, capers, raisins, a shine of vinegar and sugar."""
+    def extra(s):
+        s.rect(4, 7, 7, 8, (170, 96, 54)); s.rect(9, 6, 11, 8, (184, 108, 62)); s.px(5, 7, (214, 144, 92)); s.px(10, 6, (214, 144, 92))
+        for x, y, c in ((8, 7, (92, 118, 52)), (12, 8, (92, 118, 52)), (3, 8, (74, 98, 44)), (8, 9, (60, 44, 60)), (6, 9, (60, 44, 60)), (11, 9, (112, 134, 66))):
+            s.px(x, y, c)
+    return bowl((152, 78, 42), extra)
+
+
+def tordi_umido():
+    """Small birds stewed with onion and bay."""
+    def extra(s):
+        for x in (4, 7, 10):
+            s.px(x, 7, (150, 92, 54)); s.px(x + 1, 7, (174, 112, 68)); s.px(x, 8, (126, 74, 44)); s.px(x + 1, 8, (150, 92, 54))
+        s.px(6, 8, (88, 122, 66)); s.px(12, 7, (88, 122, 66)); s.px(12, 9, (238, 222, 180)); s.px(3, 9, (238, 222, 180))
+    return bowl((128, 70, 40), extra)
+
+
+def busiate_cinghiale():
+    """Busiate with a dark sauce that has been on the fire since the morning."""
+    def extra(s):
+        for x in range(3, 13):
+            if x % 2 == 0:
+                s.px(x, 8, (236, 206, 110)); s.px(x + 1, 7, (226, 196, 100))
+        for x, y in ((4, 7), (7, 8), (9, 7), (11, 8), (6, 6), (10, 6)):
+            s.px(x, y, (98, 46, 32))
+        s.px(8, 6, (250, 244, 226)); s.px(7, 6, (250, 244, 226))
+    return bowl((132, 52, 36), extra)
+
+
+def fischietto_corno():
+    """The whistle for the dog, of horn, on its cord."""
+    s = Sprite(2963)
+    for k in range(6):
+        s.px(5 + k, 10 - k, (214, 190, 142)); s.px(6 + k, 10 - k, (178, 150, 104)); s.px(5 + k, 9 - k, (240, 222, 184))
+    s.px(4, 11, (120, 92, 58)); s.px(5, 11, (120, 92, 58)); s.px(4, 10, (120, 92, 58)); s.px(8, 7, (52, 36, 26))
+    for x, y in ((11, 4), (12, 3), (13, 4), (13, 5), (12, 6), (13, 7), (13, 8), (12, 9), (11, 10), (10, 11), (9, 12), (8, 12)):
+        s.px(x, y, (142, 44, 36))
+    s.outline((54, 40, 28))
+    return s
+
+
+def termos():
+    """The flask of the coffee: green enamel, a steel cup for a lid, a strap."""
+    s = Sprite(2964)
+    s.rect(5, 5, 10, 14, (62, 104, 76)); s.rect(5, 5, 6, 14, (92, 142, 104)); s.rect(10, 5, 10, 14, (44, 78, 56))
+    s.rect(5, 1, 10, 4, (186, 192, 196)); s.rect(5, 1, 6, 4, (226, 230, 232)); s.rect(10, 1, 10, 4, (142, 148, 152))
+    s.rect(5, 9, 10, 9, (214, 204, 176)); s.rect(11, 5, 12, 5, (120, 82, 50)); s.rect(12, 6, 12, 11, (120, 82, 50)); s.px(11, 12, (120, 82, 50))
+    s.outline((30, 40, 36))
+    return s
+
+
 def busiate_secche():
     """Dry busiate, a handful of twisted pasta."""
     s = Sprite(62)
@@ -1739,7 +1818,7 @@ ITEMS = {
     "events": {"cartolina_liberty": cartolina_liberty, "pacco_consegna": pacco_consegna},
     "forze": {"cartolina_repubblica": cartolina_repubblica, "cartolina_giuramento": cartolina_giuramento, "aeroplanino_carta": aeroplanino_carta, "nastro_zefira": nastro_zefira, "fucile_addestramento": fucile_addestramento, "brevetto_volo": lambda: attestato(2819, (232, 116, 40)), "brevetto_mare": lambda: attestato(2820, (34, 58, 92)), "tessera_operatore": tessera_operatore, "attestato_servizio_civile": lambda: attestato(2814, (47, 111, 168)),
               "attestato_protezione_civile": lambda: attestato(2815, (224, 123, 44))},
-    "armi": {"fucile_caccia": fucile_caccia, "fucile_nonno": lambda: fucile_caccia(True), "carabina_tiro": carabina_tiro, "pistola_tiro": pistola_tiro, "custodia_lunga_icona": lambda: custodia(True), "custodia_corta_icona": lambda: custodia(False), "caricatore_tiro": caricatore_tiro, "bossolo": bossolo, "kit_pulizia": kit_pulizia, "coccarda_gara": coccarda_gara,
+    "armi": {"fucile_caccia": fucile_caccia, "fucile_nonno": lambda: fucile_caccia(True), "carabina_tiro": carabina_tiro, "pistola_tiro": pistola_tiro, "custodia_lunga_icona": lambda: custodia(True), "custodia_corta_icona": lambda: custodia(False), "caricatore_tiro": caricatore_tiro, "bossolo": bossolo, "kit_pulizia": kit_pulizia, "coccarda_gara": coccarda_gara, "coniglio_incartato": lambda: incartato("coniglio", 2952), "penna_incartata": lambda: incartato("penna", 2953), "cinghiale_incartato": lambda: incartato("cinghiale", 2954), "fagotto_senza_nome": lambda: incartato("", 2955, True), "coniglio_agrodolce": coniglio_agrodolce, "tordi_umido": tordi_umido, "busiate_cinghiale": busiate_cinghiale, "fischietto_cane": fischietto_corno, "termos_caffe": termos,
              "scatola_tiro": lambda: scatola_colpi(2907, (217, 205, 176), (62, 108, 148), False), "scatola_caccia": lambda: scatola_colpi(2908, (201, 168, 118), (78, 122, 62), True),
              "carta_porto_caccia": lambda: libretto(2910, (64, 104, 62)), "carta_porto_sportivo": lambda: libretto(2911, (52, 78, 122)), "carta_abilitazione": lambda: attestato(2912, (78, 122, 62)), "carta_maneggio": lambda: attestato(2913, (62, 108, 148)),
              "carta_certificato_medico": lambda: foglio_timbrato(2914, (62, 120, 170)), "carta_nulla_osta": lambda: foglio_timbrato(2917, (176, 52, 44), (52, 78, 122)), "carta_trasporto": lambda: foglio_timbrato(2918, (176, 52, 44), (226, 150, 170)),

@@ -61,7 +61,9 @@ public enum Accessorio {
 	/** For the armed forces and their ceremonies (phase 28): the fez and the feathered hat of the bersaglieri, the cap of every day, the helmet of the exercises, the caps of the airmen and of the sailors; the bag of who leaves, the paper flag of the children, the trombone of the band. */
 	FEZ_BERSAGLIERE(true), CAPPELLO_PIUMATO(true), BERRETTO_MIMETICO(true), ELMETTO_ESERCITAZIONE(true), BUSTINA_AVIERE(true), BERRETTO_MARINAIO(true), SACCO_MARINARO(false), BANDIERINA_CARTA(false), TROMBONE(false), FLICORNO_BASSO(false), CARTELLO_TORNA(false), FUCILE_SCUOLA(false), CARTELLO_FAVE(false),
 	/** The ear muffs and the yellow glasses of who shoots at paper and at clays (phase 29 [AR-12]). */
-	CUFFIE_TIRO(true);
+	CUFFIE_TIRO(true),
+	/** For who is out hunting (phase 29 [AR-25, AR-27]): the gun open on the arm, as one carries it when there is somebody about; the orange cap of a drive in a team. */
+	DOPPIETTA_APERTA(false), CAPPELLINO_ARANCIO(true);
 
 	private final boolean worn;
 

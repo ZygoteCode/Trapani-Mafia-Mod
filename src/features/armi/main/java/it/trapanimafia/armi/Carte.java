@@ -16,6 +16,7 @@ final class Carte {
 	private static AttachmentType<Nonno.Lascito> lascito;
 	private static AttachmentType<Prestito.Offerta> offerta;
 	private static AttachmentType<Tesserino> tesserino;
+	private static AttachmentType<Uscita> uscita;
 
 	private Carte() {
 	}
@@ -27,6 +28,7 @@ final class Carte {
 		fascicolo = AttachmentRegistry.create(TrapaniIds.id("armi_fascicolo"), b -> b.persistent(Fascicolo.CODEC).copyOnDeath());
 		lascito = AttachmentRegistry.create(TrapaniIds.id("armi_lascito"), b -> b.persistent(Nonno.Lascito.CODEC).copyOnDeath());
 		tesserino = AttachmentRegistry.create(TrapaniIds.id("armi_tesserino"), b -> b.persistent(Tesserino.CODEC).copyOnDeath());
+		uscita = AttachmentRegistry.create(TrapaniIds.id("armi_uscita"), b -> b.persistent(Uscita.CODEC).copyOnDeath());
 		offerta = AttachmentRegistry.create(TrapaniIds.id("armi_prestito"), b -> b.persistent(Prestito.Offerta.CODEC).copyOnDeath());
 	}
 
@@ -60,6 +62,15 @@ final class Carte {
 
 	static void salva(ServerPlayer p, Tesserino t) {
 		p.setAttached(tesserino, t);
+		Pagine.rinfresca(p, "caccia");
+	}
+
+	static Uscita uscita(ServerPlayer p) {
+		return uscita == null ? Uscita.NESSUNA : p.getAttachedOrElse(uscita, Uscita.NESSUNA);
+	}
+
+	static void salva(ServerPlayer p, Uscita u) {
+		p.setAttached(uscita, u);
 		Pagine.rinfresca(p, "caccia");
 	}
 

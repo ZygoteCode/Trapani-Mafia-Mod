@@ -154,3 +154,28 @@ I reati arrivano **a piede libero** (`JusticeService.denuncia`): nessuno insegue
 **Il tesserino** (`Tesserino`): si ritira allo sportello di un Comune (a Trapani, la sala a sinistra dell'ingresso di Palazzo D'Alì) con la licenza in mano. Una crocetta prima di uscire, al massimo tre a settimana; a fine gennaio torna bianco.
 
 **L'app Caccia**: se qui e adesso si può e perché no, gli orari, le specie aperte con quello che è stato preso, il calendario a strisce, la mappa delle zone attorno, il tesserino.
+
+## Le uscite [AR-25, AR-26, AR-27, AR-43]
+
+**La mattina con quelli della sezione** (`Mattina`, `Uscite`, `armi/uscite.json`): in quattro giorni della stagione, la sera prima dopo le cinque, un messaggio invita chi ha licenza, tesserino e assicurazione. Alle quattro e mezza «siamo sotto casa» (un tasto nell'app Caccia) o ci si va da soli: Buseto Palizzolo, Custonaci, Salemi, Gibellina o Salaparuta. Davanti al bar tre soci con la tazzina; si parla con loro, si può offrire il giro (4,80 €), poi «Si va». Si riceve un termos da quattro tazzine e il cane; il navigatore porta al proprio posto, a qualche centinaio di blocchi, gli altri tre aspettano ad almeno sessanta. A mezzogiorno è finita, o prima se si vuole; si può farsi riportare a casa. Chi ha una madre nel gioco riceve un messaggio alle undici e mezza, e se arriva in tempo si siede a tavola.
+
+**Il cane** (`Cane`, `CaneEntity`): un cirneco a facce libere. Cerca a destra e a sinistra davanti a chi accompagna, si ferma con una zampa alzata entro tredici blocchi da qualcosa che si può cacciare, va a prendere quello che è nell'erba (fino a settanta blocchi) e lo posa ai piedi. Una mano sulla testa e si siede. In macchina sparisce nel baule, in paese resta a casa. Saitta è prestata; dopo tre mattine uno dei suoi cuccioli è di chi gioca, con un nome a scelta fra sei. Il fischietto lo chiama; accucciati, lo manda a casa.
+
+**Il carniere** (`Carniere`): quello che cade resta nell'erba due minuti. Raccogliendolo si scrive da solo sul tesserino della giornata e diventa un incarto con il nome della specie; volpi e gazze si segnano e basta, perché non si mangiano. Fuori da un posto, da un'ora, da una specie permessa, oltre il numero del giorno o senza squadra per volpe e cinghiale, diventa un **fagotto senza nome**: in cucina non serve a niente, e a un controllo racconta tutto da solo.
+
+**In cucina** (`Tavola`, `cucina/cacciagione.json`): coniglio in agrodolce, tordi in umido (vale ogni incarto di penna), busiate al ragù di cinghiale. Le ricette stanno nel quaderno solo con la caccia accesa. Si mangia o si regala; nessun negozio compra o vende niente di tutto questo.
+
+**Gli altri** (`Altri`): nei giorni aperti qua e là qualcuno aspetta vicino a un muretto, con il fucile aperto sul braccio, sempre dove si può. Si sentono fino a 420 blocchi, sordi, più spesso nella prima ora e mezza di luce; con qualcuno entro 45 blocchi tacciono.
+
+**La battuta in squadra** (`Battuta`, `Squadra`): tre giorni della stagione, uno per la volpe (campagna di Trapani, verso Fulgatore) e due per il cinghiale (Buseto Palizzolo, Salemi). Ci si iscrive entro la sera prima, perché la lista va in Regione; da sei a trentacinque persone.
+
+| ora | che cosa |
+|---|---|
+| 5:12 | ritrovo; il caposquadra legge le cinque regole, si firma, tutti in arancione (se manca, presta un giubbino) |
+| 6:30 | alle poste, nove, una ogni 48 blocchi: un paletto e due nastri che chiudono un settore di 38 gradi per parte |
+| 7:00 | il corno: tre volte passa qualcosa, spinto da quattro battitori con i cani |
+| 9:12 | tre note di corno: fine. Per il cinghiale parti uguali, uno o due incarti a testa |
+
+Sparare fuori dal corno, fuori dai nastri o lontano dalla posta, lasciare la posta per più di dieci secondi dopo il richiamo, girare con il fucile carico: si va alla macchina, e niente battute fino alla stagione dopo. Volpi e cinghiali fuori da una squadra sono bracconaggio.
+
+**La sospensione** (`Sospensione`): due anni su cinque, dopo l'apertura, un tribunale ferma il calendario per due o tre giorni di gioco. La Gazzetta lo scrive, il telefono avvisa, il tesserino non vale, uscite e battute saltano; poi un nuovo decreto riapre. È quello che in Sicilia è successo davvero più di una volta.

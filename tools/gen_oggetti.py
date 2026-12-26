@@ -1445,6 +1445,117 @@ def annaffiatoio():
     return t
 
 
+# ---------------------------------------------------------------- what comes home from the country (phase 29 [AR-25, AR-26])
+
+def parcel(name, seed, tag, ink):
+    """Brown paper folded over, a string crossed on it, a tag with a drawing: what is inside is nobody's sight."""
+    t = Thing(name, seed, 64)
+    paper = lambda side, i, j, w, h: shade(hexc("#C79C68") if (i * 3 + j * 7) % 17 < 2 else hexc("#BA8F5C") if (i + 2 * j) % 9 else hexc("#A97E4C"), SIDES.get(side, 1.0))  # noqa: E731
+    t.box("carta", (2.6, 2, 4), (10.8, 4.2, 8), paper)
+    t.box("piega", (3.4, 6.2, 5), (9.2, 0.7, 6), paper)
+    t.box("orlo_a", (1.9, 2.6, 4.8), (0.8, 2.8, 6.4), plain("#D3AC7A")), t.box("orlo_b", (13.3, 2.6, 4.8), (0.8, 2.8, 6.4), plain("#D3AC7A"))
+    string = plain("#F2E8CF")
+    t.box("spago_lungo", (2.4, 6.86, 7.7), (11.2, 0.16, 0.6), string), t.box("spago_corto", (7.7, 6.9, 3.8), (0.6, 0.16, 8.4), string)
+    t.box("spago_davanti", (7.7, 2, 3.84), (0.6, 5, 0.16), string), t.box("spago_dietro", (7.7, 2, 12), (0.6, 5, 0.16), string)
+    t.box("fiocco_a", (5.7, 7.0, 7.4), (2.2, 0.5, 1.2), string, turn=(0, 24, 0, (8, 7, 8))), t.box("fiocco_b", (8.1, 7.0, 7.4), (2.2, 0.5, 1.2), string, turn=(0, -24, 0, (8, 7, 8)))
+    drawing = lambda side, i, j, w, h: hexc(ink) if side in ("up", "front") and j < len(tag) and i < len(tag[0]) and tag[j][i] == "x" else shade(hexc("#FBF7E8"), SIDES.get(side, 1.0))  # noqa: E731
+    t.box("cartellino", (9.4, 7.06, 4.6), (4.4, 0.24, 3.0), drawing, turn=(0, -14, 0, (11, 7, 6)))
+    return t
+
+
+@thing("in_braccio")
+def coniglio_incartato():
+    return parcel("coniglio_incartato", 3701, ("x.x..", "xxx..", ".xxx."), "#845F42")
+
+
+@thing("in_braccio")
+def penna_incartata():
+    return parcel("penna_incartata", 3702, ("..xx.", ".xx..", "x...."), "#54708F")
+
+
+@thing("in_braccio")
+def cinghiale_incartato():
+    return parcel("cinghiale_incartato", 3703, (".xxx.", "xxxx.", "x.x.."), "#46362E")
+
+
+@thing("in_braccio")
+def fagotto_senza_nome():
+    """A grey cloth knotted in a hurry, without a tag: whoever carries it knows why."""
+    t = Thing("fagotto_senza_nome", 3704, 64)
+    cloth = lambda side, i, j, w, h: shade(hexc("#6E6E6A") if (i * 5 + j * 3) % 13 < 3 else hexc("#7E7E78"), SIDES.get(side, 1.0))  # noqa: E731
+    round_(t, "fagotto", 8, 2, 8, 5.4, 4.4, cloth), round_(t, "colmo", 8, 6.4, 8, 3.6, 1.6, cloth)
+    t.box("nodo", (6.9, 7.8, 6.9), (2.2, 1.4, 2.2), cloth)
+    for k, a in enumerate((28, 118, 208, 298)):
+        t.box("punta_%d" % k, (8, 8.4, 7.4), (3.4, 0.6, 1.2), cloth, turn=(0, a, 0, (8, 8.6, 8)))
+    return t
+
+
+@thing("piatto")
+def coniglio_agrodolce():
+    """Rabbit sweet and sour: olives, capers, raisins, celery, a gloss of vinegar and sugar."""
+    t = Thing("coniglio_agrodolce", 3705, 64)
+    bowl(t, 2.6, 6.2, 3.4, "#B86A3E", "#EAD7B0")
+    round_(t, "sugo", 8, 5.6, 8, 5.4, 0.6, mottled("#8A4426", "#B8683A", "#6E3018", often=34))
+    for k, (x, z, a, l) in enumerate(((4.4, 5, 24, 4.4), (7.6, 8.4, -18, 4), (5, 9.4, 62, 3.4), (8.6, 4.6, -52, 3.6))):
+        t.box("pezzo_%d" % k, (x, 6.1, z), (l, 1.4, 1.9), mottled("#B9713F", "#D6955E", "#96552C", often=40), turn=(0, a, 0, (x + 2, 6, z + 1)))
+    for k, (x, z, c) in enumerate(((6.2, 7.6, "#5E7A34"), (10.8, 7.2, "#5E7A34"), (7.8, 6.6, "#3E2C3A"), (9.8, 10.4, "#3E2C3A"), (4.4, 8, "#7C9648"), (8, 11, "#D9CFA0"))):
+        ball(t, "oliva_%d" % k, x, 6.9, z, 0.62, plain(c))
+    return t
+
+
+@thing("piatto")
+def tordi_umido():
+    """Small birds stewed with onion, bay and a slice of toasted bread under them."""
+    t = Thing("tordi_umido", 3706, 64)
+    plate(t)
+    round_(t, "sugo", 8, 4.5, 8, 5.2, 0.4, mottled("#7E4426", "#A4623A", often=30))
+    t.box("crostone", (4.4, 4.8, 5), (7.2, 0.9, 6), lambda side, i, j, w, h: shade(hexc("#B87A3C") if side != "up" or i in (0, w - 1) or j in (0, h - 1) else hexc("#E6C48A"), SIDES.get(side, 1.0)), turn=(0, 14, 0, (8, 5, 8)))
+    for k, (x, z, a) in enumerate(((4.8, 5.6, 16), (7.4, 7.6, -8), (5.2, 8.8, 30))):
+        t.box("arrosto_%d" % k, (x, 5.7, z), (3.4, 1.7, 1.8), mottled("#A25F34", "#C98350", "#7E4422", often=36), turn=(0, a, 0, (x + 1.7, 6, z + 0.9)))
+    for k, (x, z, a) in enumerate(((9.8, 5.2, 40), (4, 11, -20))):
+        t.box("alloro_%d" % k, (x, 5.8, z), (2.6, 0.24, 1.0), plain("#5C7E3E"), turn=(0, a, 0, (x + 1.3, 6, z + 0.5)))
+    t.box("cipolla", (10.2, 5.2, 9.6), (1.6, 0.6, 1.4), plain("#EFE0BE"))
+    return t
+
+
+@thing("piatto")
+def busiate_cinghiale():
+    """Busiate with a dark sauce that has been on the fire since the morning, pecorino over it."""
+    t = Thing("busiate_cinghiale", 3707, 64)
+    plate(t)
+    pasta = lambda side, i, j, w, h: shade(hexc("#7A2E1E") if dice(side, i, j, 1) < 38 else hexc("#E8C168") if (i + j) % 3 else hexc("#C99A40"), SIDES.get(side, 1.0))  # noqa: E731
+    round_(t, "pasta", 8, 4.5, 8, 4.4, 1.5, pasta), round_(t, "colmo", 8, 6, 8, 2.9, 1.0, pasta)
+    for k, (x, z, a) in enumerate(((5, 5.4, 30), (9.2, 8.8, -40), (5.8, 10, 75))):
+        t.box("busiata_%d" % k, (x, 6.8 if k else 6.1, z), (4, 0.9, 0.9), lambda side, i, j, w, h: hexc("#EFCF7A") if i % 2 else hexc("#C99A40"), turn=(0, a, 0, (x + 2, 6.5, z + 0.4)))
+    round_(t, "ragu", 8, 7.0, 8, 1.9, 0.7, mottled("#6A2618", "#8C3A24", "#4E1A10", often=44))
+    for k, (x, z) in enumerate(((7.2, 7), (8.8, 8.6), (7.4, 9.2), (9, 6.8))):
+        t.box("pecorino_%d" % k, (x, 7.7, z), (0.7, 0.2, 0.5), plain("#FBF4DE"))
+    return t
+
+
+@thing("dritto")
+def termos_caffe():
+    """The flask of the coffee: green enamel, the steel cup for a lid, a leather strap."""
+    t = Thing("termos_caffe", 3708, 64)
+    round_(t, "corpo", 8, 0.6, 8, 2.4, 9.4, lambda side, i, j, w, h: shade(hexc("#D6CCB0") if side not in ("up", "down") and j == 4 else hexc("#3E684C"), SIDES.get(side, 1.0) * (1.2 if i == 0 else 1.0)))
+    round_(t, "collo", 8, 10, 8, 1.9, 0.6, plain("#2E3236")), round_(t, "tazza", 8, 10.6, 8, 2.2, 3.0, lambda side, i, j, w, h: shade(hexc("#C4CACD"), SIDES.get(side, 1.0) * (1.12 if i % 3 == 0 else 1.0)))
+    t.box("manico", (10.1, 11.2, 7.6), (1.2, 1.8, 0.8), plain("#AEB5B8"))
+    t.box("cinghia_a", (10.3, 1.6, 7.5), (0.5, 8, 1), plain("#7A5232")), t.box("cinghia_b", (5.3, 8.6, 5.3), (5.4, 0.6, 5.4), plain("#7A5232")), t.box("cinghia_c", (5.3, 1.6, 5.3), (5.4, 0.6, 5.4), plain("#7A5232"))
+    return t
+
+
+@thing("dritto")
+def fischietto_cane():
+    """The whistle for the dog: a tip of horn with its hole, on a red cord."""
+    t = Thing("fischietto_cane", 3709, 32)
+    horn_ = lambda side, i, j, w, h: shade(hexc("#D9C39A") if j < h * 0.6 else hexc("#A98A5E"), SIDES.get(side, 1.0) * (1.1 if i == 0 else 1.0))  # noqa: E731
+    t.box("canna", (7.1, 3, 7.1), (1.8, 5.4, 1.8), horn_), t.box("bocca", (7.3, 8.4, 7.3), (1.4, 1.2, 1.4), plain("#E9D9B4")), t.box("punta", (7.4, 2, 7.4), (1.2, 1, 1.2), plain("#7E6240"))
+    t.box("tacca", (7.4, 6.4, 6.94), (1.2, 0.8, 0.2), plain("#33261A"))
+    cord = plain("#A83A30")
+    t.box("anello", (7.5, 4.2, 8.8), (1, 1, 0.8), plain("#B9BDBF")), t.box("cordino_a", (7.8, 4.4, 9.4), (0.4, 5.6, 0.4), cord, turn=(-14, 0, 0, (8, 4.4, 9.6))), t.box("cordino_b", (7.8, 9.8, 8.0), (0.4, 0.4, 3.4), cord), t.box("cordino_c", (7.8, 5, 11.2), (0.4, 5, 0.4), cord, turn=(10, 0, 0, (8, 10, 11.4)))
+    return t
+
+
 if __name__ == "__main__":
     names = sys.argv[1:] or list(MADE)
     mcp = Mcp()

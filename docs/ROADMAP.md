@@ -815,7 +815,7 @@ Un modulo con interruttori (`armi.*`, spento nella build pubblica e nella modali
 
 **La caccia**
 ✅ (26 dicembre 2026, v0.11.0; [ARMI.md](ARMI.md); date di gioco, `verificato: false`) Il calendario venatorio in dati, la fauna cacciabile e quella tutelata, gli ATC e le zone vietate, la stagione in tutta la provincia [AR-22, AR-23, AR-24, AR-45]. Scelte: gli animali ci sono anche con il modulo spento; un terzo più grandi del vero, come quelli del gioco; confini delle riserve da OpenStreetMap, due come cerchi; distanze di legge (100 e 50) in blocchi. Resta fuori: i pantani di contrada Pozzillo, che sulla mappa non si trovano.
-⏳ Il mattino della caccia, la cacciagione in cucina e la battuta a squadre [AR-25, AR-26, AR-27]; la sospensione del calendario [AR-43].
+✅ (27 dicembre 2026, v0.11.0; [ARMI.md](ARMI.md); orari, numeri e giorni di gioco, `verificato: false`) Il mattino della caccia con il cane, la cacciagione in cucina e la battuta a squadre [AR-25, AR-26, AR-27]; la sospensione del calendario [AR-43]. Scelte: gli animali presi si vedono cadere, poi c'è solo un incarto con il cartellino; quello che non si poteva prendere diventa un fagotto senza nome, che nessuna ricetta accetta; niente si vende, nemmeno i piatti; il cane è un cirneco, prestato, e il proprio arriva dopo tre mattine; la sospensione capita due anni su cinque, uguale per tutti in un mondo; ragù di cinghiale con le busiate e coniglio in agrodolce sono piatti attestati, per i tordi in umido non è stata trovata una ricetta trapanese.
 
 **Bracconaggio, vigilanza e giustizia**
 ⏳ I reati del modulo con le gravità, la guardia forestale, il caso del bracconaggio, la perquisizione e il sequestro, la revoca della licenza [AR-28, AR-29, AR-30, AR-31, AR-32].

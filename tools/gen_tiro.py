@@ -461,6 +461,17 @@ def country():
         for k, y in enumerate((20, 27)):
             p.box("vite_%d" % k, (7.7, y, 6.5), (8.3, y + 0.6, 6.72), AT["ALU"], ALL)
         p.write()
+    # the drive in a team [AR-27]: the stake of a post, and the two ribbons that say how far one may turn
+    p = Piece("picchetto_posta", M, W4, ao=False)
+    slab(p, "paletto", (7.4, 0, 7.4), (8.6, 15, 8.6), AT["WOOD"], ALL), slab(p, "fascia", (7.2, 10.4, 7.2), (8.8, 13.4, 8.8), AT["ORANGE"], ALL), p.box("nodo", (6.6, 11.4, 6.8), (7.4, 12.4, 7.2), AT["ORANGE"], ALL)
+    p.box("coda_a", (6.7, 7.6, 6.9), (7.1, 11.6, 7.1), AT["ORANGE"], ALL), p.box("coda_b", (6.1, 8.4, 6.95), (6.5, 11.8, 7.1), AT["ORANGE"], ALL)
+    slab(p, "tacca", (7.3, 14.2, 7.3), (8.7, 14.8, 8.7), AT["DARK"], SIDES)
+    p.write()
+    p = Piece("nastro_settore", M, W4, ao=False)
+    slab(p, "canna", (7.6, 0, 7.6), (8.4, 30, 8.4), AT["WOOD"], ALL), slab(p, "cima", (7.4, 28, 7.4), (8.6, 30.6, 8.6), AT["ORANGE"], ALL)
+    for k, (y, long_) in enumerate(((24.8, 6.4), (21.6, 4.8))):
+        slab(p, "nastro_%d" % k, (8.4, y, 7.85), (8.4 + long_, y + 2.0, 8.05), AT["ORANGE"], ALL), slab(p, "bianco_%d" % k, (8.4 + long_ * 0.4, y, 7.8), (8.4 + long_ * 0.7, y + 2.0, 8.1), AT["WHITE"], ALL)
+    p.write()
     p = Piece("cartello_comune", M, W4, ao=False)
     for k, x in enumerate((5, 26)):
         p.box("catena_%d" % k, (x, 12, 7.8), (x + 0.5, 16, 8.3), AT["DARK"], SIDES)

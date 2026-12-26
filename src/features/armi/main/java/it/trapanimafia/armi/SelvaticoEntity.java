@@ -15,7 +15,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 /** An animal of the country (phase 29 [AR-23]): {@link Selvatici} says where it is and what it does, tick by tick; here there is what everybody sees of it. Nothing hurts it but what the module says, and it is never saved. */
-public final class SelvaticoEntity extends Entity {
+public class SelvaticoEntity extends Entity {
 	/** What it does. */
 	public enum Atto {
 		FERMO, MANGIA, ALLERTA, CORRE, VOLA, PLANA, SOSPESO, CHIUSO, CADE, GIACE;
@@ -30,6 +30,9 @@ public final class SelvaticoEntity extends Entity {
 	private float passi, passiPrima, andatura, andaturaPrima, inclina, inclinaPrima, giroPrima;
 	private Atto mostrato = Atto.FERMO, prima = Atto.FERMO;
 	private int cambiato = -100;
+	/** Who has taken it and how that stands, once it lies there; only the server knows. */
+	private java.util.UUID chi;
+	private Carniere.Esito esito = Carniere.Esito.LUOGO;
 
 	public SelvaticoEntity(EntityType<? extends SelvaticoEntity> type, Level level) {
 		super(type, level);
@@ -131,6 +134,27 @@ public final class SelvaticoEntity extends Entity {
 	/** How much it leans into a turn, in degrees. */
 	public float inclina(float partial) {
 		return Mth.lerp(partial, inclinaPrima, inclina);
+	}
+
+	void preso(java.util.UUID who, Carniere.Esito how) {
+		chi = who;
+		esito = how;
+	}
+
+	java.util.UUID chi() {
+		return chi;
+	}
+
+	Carniere.Esito esito() {
+		return esito;
+	}
+
+	@Override
+	public net.minecraft.world.InteractionResult interact(net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.Vec3 at) {
+		if (hand != net.minecraft.world.InteractionHand.MAIN_HAND || atto() != Atto.GIACE) {
+			return net.minecraft.world.InteractionResult.PASS;
+		}
+		return !(player instanceof net.minecraft.server.level.ServerPlayer p) ? net.minecraft.world.InteractionResult.SUCCESS : Carniere.raccoglie(p, this) ? net.minecraft.world.InteractionResult.SUCCESS_SERVER : net.minecraft.world.InteractionResult.PASS;
 	}
 
 	@Override

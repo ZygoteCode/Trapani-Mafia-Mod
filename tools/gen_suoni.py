@@ -2274,8 +2274,87 @@ def fruscio_macchia_1():
     return x * (0.7 + 0.3 * np.sin(2 * np.pi * 21 * t)) + click(t, 0.12, 1800, 0.012, 3181, 0.5) + click(t, 0.36, 1500, 0.012, 3182, 0.35)
 
 
+def corno(notes, seed, pitch=174.6):
+    """The horn of a drive (phase 29 [AR-27]), made out of nothing: a tube of brass blown by lips, brighter the harder one blows, and the valley that gives it back. notes: (when, how long, which partial)."""
+    total = max(o + long for o, long, _ in notes) + 0.35
+    t = time(total)
+    r = rng(seed)
+    out = np.zeros(len(t))
+    for o, long, k in notes:
+        q = np.clip((t - o) / long, 0, 1)
+        on = ((t >= o) & (t <= o + long)).astype(float)
+        blow = np.clip((t - o) / 0.07, 0, 1) * np.clip((o + long - t) / 0.12, 0, 1) * (0.82 + 0.18 * np.sin(np.pi * q))
+        p = pitch * k * (1 - 0.035 * np.exp(-np.clip(t - o, 0, None) / 0.035)) * (1 + 0.003 * np.sin(2 * np.pi * 5.2 * t + r.uniform(0, 6)))
+        turn = 2 * np.pi * np.cumsum(p) / RATE
+        out += on * sum(np.sin(n * turn) * np.clip(blow, 0, 1) ** (0.8 + 0.34 * n) / n ** 0.82 for n in range(1, 11)) + on * band(noise(len(t), seed + 7), 500, 2600) * blow * 0.05
+    return room(band(out, 130, 3600), 1.0, 0.45, seed + 9)
+
+
+@sound("armi")
+def corno_inizio():
+    """It begins: one long note, and one above it."""
+    return corno([(0.02, 1.0, 2), (1.08, 0.9, 3)], 3201)[:int(RATE * 2.9)]
+
+
+@sound("armi")
+def corno_fine():
+    """It is over: three notes that come down. Whoever has something loaded opens it."""
+    return corno([(0.02, 0.6, 3), (0.68, 0.6, 3), (1.34, 0.95, 2)], 3202)[:int(RATE * 3.0)]
+
+
+@sound("armi")
+def corno_ferma():
+    """Everybody still: short and short and short."""
+    return corno([(0.02 + 0.26 * k, 0.19, 3) for k in range(5)], 3203)[:int(RATE * 2.2)]
+
+
+@sound("armi", group="cane_annusa")
+def cane_annusa_1():
+    """A nose at work along the ground."""
+    t = time(1.1)
+    x = np.zeros(len(t))
+    for k, o in enumerate((0.03, 0.17, 0.3, 0.43, 0.66, 0.79, 0.92)):
+        x += band(noise(len(t), 3210 + k), 900, 5200) * np.exp(-((t - o - 0.035) / 0.026) ** 2) * (0.7 + 0.3 * (k % 2))
+    return x
+
+
+@sound("armi", group="cane_ansima")
+def cane_ansima_1():
+    """A dog that has run and is happy about it."""
+    t = time(1.5)
+    x = np.zeros(len(t))
+    for k in range(7):
+        o = 0.05 + 0.2 * k
+        x += band(noise(len(t), 3220 + k), 380 if k % 2 else 620, 2300 if k % 2 else 3300) * np.exp(-((t - o - 0.05) / 0.042) ** 2) * (0.75 if k % 2 else 1.0)
+    return x
+
+
+@sound("armi")
+def fischio_cane():
+    """The whistle of horn: two notes, the second one goes up."""
+    t = time(0.85)
+    x = np.zeros(len(t))
+    for o, long, a, b in ((0.02, 0.24, 2150, 2230), (0.34, 0.4, 2150, 3050)):
+        q = np.clip((t - o) / long, 0, 1)
+        on = ((t >= o) & (t <= o + long)).astype(float)
+        p = a + (b - a) * q ** 1.6
+        x += on * np.sin(np.pi * np.clip(q * 1.02, 0, 1)) ** 0.35 * (np.sin(2 * np.pi * np.cumsum(p) / RATE) + 0.18 * np.sin(4 * np.pi * np.cumsum(p) / RATE) + band(noise(len(t), 3230), 1800, 6400) * 0.12)
+    return room(x, 0.5, 0.3, 3231)[:int(RATE * 1.3)]
+
+
+@sound("armi")
+def termos_versa():
+    """Coffee poured in the lid of a flask, in the cold."""
+    t = time(1.2)
+    x = band(noise(len(t), 3240), 420, 2600) * np.clip(t / 0.08, 0, 1) * np.clip((0.95 - t) / 0.2, 0, 1) * (0.7 + 0.3 * np.sin(2 * np.pi * 17 * t + 2 * np.sin(2 * np.pi * 3 * t)))
+    for k in range(9):
+        o = 0.08 + 0.095 * k
+        x += np.sin(2 * np.pi * (520 + 46 * k + 260 * np.clip(t - o, 0, 1)) * t) * np.exp(-np.clip(t - o, 0, None) / 0.03) * (t >= o) * 0.3
+    return x + click(t, 1.0, 2100, 0.02, 3241, 0.5)
+
+
 VERSI = {"quaglia": 70, "tordo": 80, "merlo": 60, "colombaccio": 80, "gazza": 80, "coturnice": 90, "gheppio": 110, "poiana": 160, "barbagianni": 90, "upupa": 100, "cardellino": 48, "pettirosso": 44, "cinghiale": 48}
-REACH = {**{"verso_" + n: far for n, far in VERSI.items()}, "frullo_ali": 34, "fruscio_macchia": 20, "macchina_piattelli": 60, "piattello_rotto": 90, "colpo_tiro": 56, "colpo_caccia": 96, "colpo_ovattato": 40, "pattuglia_passa": 60, "colpo_scuola": 90, "colpi_lontani": 40, "tiro_mezzo": 200, "bersaglio_legno": 120, "motore_modellino": 110, "vetri_tremano": 14, "sirena_allerta": 260, "colpo_lontano": 420, "pompa_idrovora": 34, "giuramento_grido": 90, "applausi_piazza": 60, **{"fanfara_" + n: 96 for n in ("corsa", "piazza", "saluto")}, "cerimonia_corona": 72, "cerimonia_silenzio": 84, **{"squillo_" + n: 190 for n in ("sveglia", "alzabandiera", "adunata", "ammainabandiera", "silenzio")}, **{"caserma_" + n: 120 for n in ("passo", "motore", "fischio", "ferro", "fanfara")}, "sirena_ambulanza": 110, "pale_elicottero": 160, "ruote_barella": 20, "portelloni": 28, "band_pub": 40, "disco_battito": 64, "scopa_strada": 20, "clacson_pesante": 48, "braccio_idraulico": 40, "cesoia_morsa": 32, "sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_blindato": 44, "motore_cingolato": 56, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
+REACH = {**{"verso_" + n: far for n, far in VERSI.items()}, "frullo_ali": 34, "fruscio_macchia": 20, "corno_inizio": 340, "corno_fine": 340, "corno_ferma": 340, "cane_annusa": 14, "cane_ansima": 14, "fischio_cane": 120, "termos_versa": 12, "macchina_piattelli": 60, "piattello_rotto": 90, "colpo_tiro": 56, "colpo_caccia": 96, "colpo_ovattato": 40, "pattuglia_passa": 60, "colpo_scuola": 90, "colpi_lontani": 40, "tiro_mezzo": 200, "bersaglio_legno": 120, "motore_modellino": 110, "vetri_tremano": 14, "sirena_allerta": 260, "colpo_lontano": 420, "pompa_idrovora": 34, "giuramento_grido": 90, "applausi_piazza": 60, **{"fanfara_" + n: 96 for n in ("corsa", "piazza", "saluto")}, "cerimonia_corona": 72, "cerimonia_silenzio": 84, **{"squillo_" + n: 190 for n in ("sveglia", "alzabandiera", "adunata", "ammainabandiera", "silenzio")}, **{"caserma_" + n: 120 for n in ("passo", "motore", "fischio", "ferro", "fanfara")}, "sirena_ambulanza": 110, "pale_elicottero": 160, "ruote_barella": 20, "portelloni": 28, "band_pub": 40, "disco_battito": 64, "scopa_strada": 20, "clacson_pesante": 48, "braccio_idraulico": 40, "cesoia_morsa": 32, "sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_blindato": 44, "motore_cingolato": 56, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
 
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(MADE)

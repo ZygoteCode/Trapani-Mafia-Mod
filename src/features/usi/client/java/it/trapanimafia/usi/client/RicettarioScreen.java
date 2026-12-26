@@ -23,9 +23,11 @@ import java.util.List;
 public final class RicettarioScreen extends Screen {
 	private static final Identifier SHEET = TrapaniIds.id("textures/gui/cucina/quaderno.png");
 	private static final int W = 312, H = 208, ROW = 21, INK = 0xFF2A3A6A, DARK = 0xFF3C2E24, RED = 0xFFB0342C, GREEN = 0xFF2E7A3C;
+	/** How many dishes a page of the notebook holds. */
+	private static final int RIGHE = 7;
 
 	private final List<Ricetta> recipes;
-	private int left, top, chosen;
+	private int left, top, chosen, first;
 	private Button fire;
 
 	public RicettarioScreen(Ricettario view) {
@@ -34,6 +36,7 @@ public final class RicettarioScreen extends Screen {
 		for (int k = 0; k < recipes.size(); k++) {
 			if (ready(recipes.get(k))) { // the first that can be done now
 				chosen = k;
+				first = k / RIGHE * RIGHE;
 				break;
 			}
 		}
@@ -74,8 +77,12 @@ public final class RicettarioScreen extends Screen {
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean twice) {
 		int k = (int) Math.floor((event.y() - top - 32) / ROW);
-		if (event.x() > left + 10 && event.x() < left + 150 && k >= 0 && k < recipes.size()) {
-			chosen = k;
+		if (event.x() > left + 10 && event.x() < left + 150 && k >= 0 && k < RIGHE && first + k < recipes.size()) {
+			chosen = first + k;
+			return true;
+		}
+		if (recipes.size() > RIGHE && k == RIGHE && event.x() > left + 10 && event.x() < left + 150) { // the corner of the page
+			first = event.x() < left + 80 ? Math.max(0, first - RIGHE) : first + RIGHE < recipes.size() ? first + RIGHE : first;
 			return true;
 		}
 		return super.mouseClicked(event, twice);
@@ -94,9 +101,16 @@ public final class RicettarioScreen extends Screen {
 	public void extractRenderState(GuiGraphicsExtractor g) {
 		g.blit(GuiPipeline.TEXTURED, SHEET, left, top, 0f, 0f, 320, 212, 320, 212, 320, 212, 0xFFFFFFFF);
 		g.text(font, getTitle().copy().withStyle(ChatFormatting.BOLD), left + 26, top + 15, RED, false);
-		for (int k = 0; k < recipes.size(); k++) {
+		if (recipes.size() > RIGHE) {
+			int y = top + 32 + RIGHE * ROW + 4, pages = (recipes.size() + RIGHE - 1) / RIGHE;
+			g.text(font, "◀", left + 30, y, first > 0 ? RED : 0xFFC9BDA4, false);
+			g.text(font, "▶", left + 132, y, first + RIGHE < recipes.size() ? RED : 0xFFC9BDA4, false);
+			String where = first / RIGHE + 1 + " / " + pages;
+			g.text(font, where, left + 85 - font.width(where) / 2, y, INK, false);
+		}
+		for (int k = first; k < Math.min(recipes.size(), first + RIGHE); k++) {
 			Ricetta r = recipes.get(k);
-			int y = top + 32 + k * ROW;
+			int y = top + 32 + (k - first) * ROW;
 			if (k == chosen) { // the marker pen
 				g.fill(left + 24, y + 2, left + 146, y + 17, 0x70FFE04A);
 			}

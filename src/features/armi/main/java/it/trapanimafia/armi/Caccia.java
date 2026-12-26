@@ -126,6 +126,14 @@ final class Caccia {
 			case "calendario" -> PaginaCaccia.calendario(day, sospesa.test(day));
 			case "tesserino" -> PaginaCaccia.tesserino(card, d.ha(Documento.TESSERINO, day), day);
 			case "rilascio" -> PaginaCaccia.rilascio(d, day);
+			case "mattina" -> PaginaUscite.mattina(Carte.uscita(p), Uscite.mattina(day), Uscite.mattina(day + 1), Mattina.manca(p, day + 1), card, day, hour);
+			case "caffe" -> Uscite.mattina(day) == null || Carte.uscita(p).fase() != Uscita.Fase.BAR ? null : PaginaUscite.caffe(Uscite.mattina(day), Mattina.giroOfferto(p, day), Carte.uscita(p).cane());
+			case "pranzo" -> PaginaUscite.pranzo(Mattina.aTavola(p), card.di(day) == null ? 0 : card.di(day).tutti());
+			case "regole" -> PaginaUscite.regole(Battuta.posta(p.getUUID(), day), Vestiti.visibile(p));
+			case "battuta" -> {
+				long on = Uscite.battuta(day) != null && Battuta.fase(hour) != Battuta.Fase.FINITA && Carte.uscita(p).iscritto() == day ? day : Uscite.prossima(day + 1);
+				yield PaginaUscite.battuta(Carte.uscita(p), on < 0 ? null : Uscite.battuta(on), on, on < 0 ? "" : Squadra.manca(p, on), Battuta.posta(p.getUUID(), on), day, hour);
+			}
 			case "mappa" -> {
 				Carta map = CARTE.get(p.getUUID());
 				if (map == null || Math.hypot(map.x - p.getX(), map.z - p.getZ()) > PASSO * 4) {
@@ -135,7 +143,7 @@ final class Caccia {
 			}
 			default -> {
 				Zone.Dove where = dove(p);
-				yield PaginaCaccia.oggi(where, manca(p, where, day, hour), card, d, day, hour, sospesa.test(day));
+				yield PaginaCaccia.oggi(where, manca(p, where, day, hour), card, d, Carte.uscita(p), day, hour, sospesa.test(day));
 			}
 		};
 	}
@@ -165,6 +173,10 @@ final class Caccia {
 		long day = Carte.giorno(p);
 		if (action.startsWith("vai/")) {
 			Pagine.apri(p, "caccia:" + action.substring(4));
+		} else if (action.startsWith("esco/")) {
+			Mattina.tasto(p, action.substring(5));
+		} else if (action.startsWith("squadra/")) {
+			Squadra.tasto(p, action.substring(8));
 		} else if (action.equals("manuale")) {
 			Pagine.mostra(p, "documenti:manuale");
 		} else if (action.equals("segna")) {

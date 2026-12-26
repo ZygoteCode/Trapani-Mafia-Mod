@@ -684,7 +684,23 @@ def istrice():
     return s.finito()
 
 
-ALL = {"colombaccio": colombaccio, "quaglia": quaglia, "merlo": merlo, "tordo": tordo, "beccaccia": beccaccia, "gazza": gazza, "coniglio": coniglio, "volpe": volpe, "cinghiale": cinghiale, "lepre_italica": lambda: coniglio(True), "coturnice": coturnice,
+def cirneco():
+    """The dog of Etna, that goes for rabbits without a word: fawn, a white shirt front, ears like two sails, a tail like a sickle (phase 29 [AR-25])."""
+    fawn, white, deep = hexc("#BE7A44"), hexc("#F2EADD"), hexc("#96572E")
+    s = Peloso(2941, 11.6, (0, 15.4, -8.4), (0, 14.0, 9.0), ((1.9, 11.0, -6.4), (2.0, 11.4, 6.2)), (1.35, 21.6, -10.8))
+    s.mat("naso", "#7A4436", "#C98A78").mat("iride", "#8A5A1C", "#D9A54A").mat("collare", "#8E2A22", "#D9564A")
+    s.su("body").pelle("corpo", [(0, 15.6, -9.0, 1.9, 2.3), (0, 13.8, -7.0, 2.5, 3.6), (0, 13.0, -3.2, 2.6, 3.5), (0, 13.6, 1.4, 2.1, 2.5), (0, 13.9, 5.4, 2.4, 2.8), (0, 13.9, 8.8, 1.3, 1.6)], lambda u, a, q: white if u < -0.45 and a < 0.42 or a < 0.13 and u < 0.45 and abs(q) < 0.8 else pelo(mix(fawn, deep, 0.35 * passa(0.4, 1, u)), q, a, 0.09), 13, (48, 38))
+    s.su("head").pelle("testa", [(0, 18.6, -17.2, 0.62, 0.62), (0, 18.8, -15.6, 0.95, 0.95), (0, 19.4, -13.4, 1.3, 1.3), (0, 20.2, -11.4, 1.95, 1.75), (0, 19.8, -9.6, 1.9, 1.95), (0, 17.6, -8.4, 1.6, 1.9), (0, 15.8, -7.6, 1.9, 2.4)], lambda u, a, q: white if a < 0.34 and abs(q) < 0.45 and u > 0 or a > 0.7 and u < -0.2 else pelo(fawn, q, a, 0.08), 13, (48, 36))
+    s.occhi(1.18, 20.4, -12.4, 0.42, "iride"), s.su("head").di("naso").palla("naso", (0, 18.9, -17.6), 0.52, 7, 5, (1, 0.85, 0.8), 0.5)
+    s.di("collare").anello("collare", (0, 16.8, -8.1), 2.0, 0.28, sides=12, tube=5, big2=2.05)
+    s.orecchie(4.9, 2.3, 0.55, 0.25, hexc("#E3B598"), fawn, deep, pointed=0.62)
+    s.su("tail").pelle("coda", [(0, 14.2, 8.8, 0.72, 0.72), (0, 13.4, 11.0, 0.62, 0.62), (0, 14.2, 13.8, 0.54, 0.54), (0, 17.0, 15.2, 0.42, 0.42), (0, 19.4, 14.4, 0.2, 0.2)], lambda u, a, q: white if a > 0.82 else pelo(fawn, q, a, 0.08), 9, (16, 26))
+    s.gambe([(1.9, 12.4, -6.6, 1.0, 1.7), (1.9, 8.0, -6.4, 0.72, 0.85), (1.9, 4.0, -6.4, 0.55, 0.58), (1.9, 1.0, -6.4, 0.55, 0.55), (1.9, 0.5, -7.4, 0.66, 0.42), (1.9, 0.4, -8.2, 0.3, 0.25)],
+            [(2.0, 13.0, 5.8, 1.35, 2.2), (2.1, 9.4, 5.6, 1.0, 1.35), (2.0, 5.8, 7.8, 0.58, 0.64), (2.0, 1.6, 7.2, 0.52, 0.55), (2.0, 0.5, 6.0, 0.66, 0.42), (2.0, 0.4, 5.2, 0.3, 0.25)], lambda a: white if a > 0.8 else pelo(fawn, a, a * 2, 0.08))
+    return s.finito()
+
+
+ALL = {"cirneco": cirneco, "colombaccio": colombaccio, "quaglia": quaglia, "merlo": merlo, "tordo": tordo, "beccaccia": beccaccia, "gazza": gazza, "coniglio": coniglio, "volpe": volpe, "cinghiale": cinghiale, "lepre_italica": lambda: coniglio(True), "coturnice": coturnice,
        "gheppio": gheppio, "poiana": poiana, "pellegrino": pellegrino, "barbagianni": barbagianni, "upupa": upupa, "cardellino": cardellino, "pettirosso": pettirosso, "riccio": riccio, "istrice": istrice}
 
 
@@ -730,7 +746,7 @@ def vista(out, models, px=420, cols=5, turn=-52, up=12, back="#8FA2AE"):
 
 
 # how long each is in the game, from the bill to the end of the tail, in blocks: a third more than they are, as the game does with its own, or one would lose them in the grass
-LUNGO = {"colombaccio": 0.76, "quaglia": 0.5, "merlo": 0.58, "tordo": 0.54, "beccaccia": 0.7, "gazza": 0.88, "coniglio": 0.74, "volpe": 1.45, "cinghiale": 1.75, "lepre_italica": 0.94, "coturnice": 0.68, "gheppio": 0.72, "poiana": 1.02, "pellegrino": 0.86,
+LUNGO = {"cirneco": 1.3, "colombaccio": 0.76, "quaglia": 0.5, "merlo": 0.58, "tordo": 0.54, "beccaccia": 0.7, "gazza": 0.88, "coniglio": 0.74, "volpe": 1.45, "cinghiale": 1.75, "lepre_italica": 0.94, "coturnice": 0.68, "gheppio": 0.72, "poiana": 1.02, "pellegrino": 0.86,
          "barbagianni": 0.74, "upupa": 0.62, "cardellino": 0.38, "pettirosso": 0.39, "riccio": 0.5, "istrice": 1.2}
 
 

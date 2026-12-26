@@ -212,6 +212,12 @@ def cappellino_blu():
     return baseball("cappellino_blu", 2114, "#2F4E86", "#2F4E86")
 
 
+@thing
+def cappellino_arancio():
+    """For a drive in a team (phase 29 [AR-27]): everybody is to be seen from the other side of the valley."""
+    return baseball("cappellino_arancio", 2994, "#F47A1C", "#F47A1C")
+
+
 def headset(name, seed, cup, band, pad, big):
     t = hat(name, seed, sheet=32)
     for k, x in enumerate((4.1, -4.1 - big)):
@@ -1804,6 +1810,15 @@ def fucile_scuola():
 
 
 @thing
+def doppietta_aperta():
+    """The gun of who waits in the country, carried as it should be (phase 29 [AR-25]): open, its barrels hanging down, so that anybody who comes by sees that there is nothing in it. The one of tools/gen_armi.py."""
+    from gen_armi import two_barrels
+    t = two_barrels("doppietta_aperta", True)
+    t.name = "doppietta_aperta"
+    return t
+
+
+@thing
 def cartello_torna():
     """The sign a child has made (phase 28 [FA-25]): a piece of a box on a broomstick, «TORNA PRESTO» with a heart, in felt pen."""
     t = Thing("cartello_torna", 2813, 128)
@@ -1860,7 +1875,7 @@ def hanging(high, size, forward=0.0):
 
 ON_HEAD = display(gui={"rotation": [24, 214, 0], "translation": [0, -2.5, 0], "scale": [0.85, 0.85, 0.85]}, head={"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]})
 WORN = ("fez_bersagliere", "cappello_piumato", "berretto_mimetico", "elmetto_esercitazione", "bustina_aviere", "berretto_marinaio", "cuffia_sala", "casco_volo", "cappello_paglia", "velo_sposa", "velo_suora", "berretto_vigile", "berretto_carabiniere", "berretto_polizia", "berretto_finanza", "berretto_marina", "berretto_banda", "cappello_capitano", "elmetto_cantiere", "elmo_pompiere", "elmo_maschera", "berretto_vvf", "coperta_spalle", "berretto_lana", "cappello_viaggio", "cappellino_rosso",
-        "cappellino_blu", "cuffie_antirumore", "cuffie_tiro", "cuffie_musica", "maschera", "sciarpa_granata", "cappellino_festa", "occhiali_tarocchi", "cuffie_tarocche")
+        "cappellino_blu", "cappellino_arancio", "cuffie_antirumore", "cuffie_tiro", "cuffie_musica", "maschera", "sciarpa_granata", "cappellino_festa", "occhiali_tarocchi", "cuffie_tarocche")
 LYING = (90, 0, 0)  # what one carries flat: its top looks up while the arm hangs
 DISPLAY = {
     **{name: ON_HEAD for name in WORN},
@@ -1874,7 +1889,7 @@ DISPLAY = {
     "pala_salinaro": display(((-64, 0, 0), (0, 1, 2), 0.95)), "zappa": display(((-64, 0, 0), (0, 1, 2), 0.95)), "cesta_uva": display(((-90, 0, 0), (1, -1.6, 2), 0.72)), "badile": display(((-64, 0, 0), (0, 1, 2), 0.95)), "flabello": display(((-64, 0, 0), (0, 1, 2), 0.95)), "ago_rete": display(UPRIGHT), "cono_calia": display(((30, 0, 0), (0, 3, 1), 0.6)), "libro": display(UPRIGHT), "panaru": display(hanging(14.2, 0.6)), "cufina_pane": display(hanging(12.2, 0.6)),
     # with the arm before the body the model's up is forward and up: these are turned until they stand
     "ciaccula": display(((20, 0, 0), (0, 3, 1), 0.66)), "cero": display(((32, 0, 0), (0, 3, 1), 0.8)), **{"ombrello_" + c: display(((32, 0, 0), (0, 2, 1), 1.05)) for c in ("nero", "rosso", "blu")}, "stendardo": display(((13, 0, 0), (0, 2, 1), 1.75)), "tamburo": display(other=((46, 0, 0), (-5, 2.4, 2.6), 0.72), hand=((46, 0, 0), (5, 2.4, 2.6), 0.72)),
-    "bacchetta": display(((0, 0, 0), (0, 3, 1), 0.6)),
+    "doppietta_aperta": display(((40, -12, 0), (0.9, 1.6, -1.6), 0.8)), "bacchetta": display(((0, 0, 0), (0, 3, 1), 0.6)),
     # held between both hands before the chest, as the tray of sweets is (Gesto.PORTA)
     "scatola_trasloco": display(((24, 0, 0), (-4.8, 3.0, 2.0), 0.66)), "radiocomando": display(((24, 0, 0), (-4.8, 3.4, 1.6), 0.62)),
     "tanica": display(hanging(10.6, 0.62)), "estintore_mano": display(hanging(14.6, 0.62)), "termocamera": display(hanging(13.6, 0.6)), "lancia_vvf": display(((0, 0, 0), (0, 2.6, 0.5), 0.8)), "coperta_ignifuga": display(((0, 0, 0), (-4.4, 1.5, 0.5), 0.85)), "sacchetto_farmacia": display(hanging(8.6, 0.6)), "borsa_spesa": display(hanging(12.4, 0.66)), "cassetta_pane": display(((24, 0, 0), (-4.8, 3.0, 2.0), 0.66)), "secchio_calcinacci": display(hanging(12.7, 0.62)),

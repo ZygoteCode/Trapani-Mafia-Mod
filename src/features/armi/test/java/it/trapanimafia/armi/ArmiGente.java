@@ -38,6 +38,26 @@ public final class ArmiGente {
 				}
 			}
 		}
+		if (what.startsWith("uscita/")) { // the friends at the bar, "uscita/salemi"
+			Uscite.Meta m = Uscite.mete().stream().filter(x -> x.id().equals(what.substring(7))).findFirst().orElseThrow();
+			List<int[]> at = Largo.di(m.barX(), m.barZ(), 4, 26, (x, y, z) -> true);
+			for (int k = 0; k < 3; k++) {
+				int[] p = at.get(k);
+				out.add(new Uno(p[0] + 0.5, p[1], p[2] + 0.5, p[3] * 90f - 180f, Abito.CACCIATORE, k == 1 ? Accessorio.BERRETTO_LANA : Accessorio.COPPOLA, Accessorio.TAZZINA, null, k == 2 ? Gesto.CHIACCHIERA : null, k == 0 ? 58 : 34, k == 0 ? 72 : 60, false));
+			}
+		}
+		if (what.startsWith("posta/")) { // one who waits, "posta/x/z/way"
+			String[] w = what.split("/");
+			int x = Integer.parseInt(w[1]), z = Integer.parseInt(w[2]);
+			out.add(new Uno(x + 0.5, it.trapanimafia.world.CityTerrain.standY(x, z), z + 0.5, Integer.parseInt(w[3]) * 90f - 180f, Abito.CACCIATORE, Accessorio.COPPOLA, Accessorio.DOPPIETTA_APERTA, null, null, 50, 66, false));
+		}
+		if (what.startsWith("battuta/")) { // "battuta/salemi"
+			Uscite.Terreno t = Uscite.terreni().stream().filter(x -> x.id().equals(what.substring(8))).findFirst().orElseThrow();
+			for (Squadra.Posto p : Squadra.schiera(t, Battuta.fase(hour), hour)) {
+				int x = (int) Math.floor(p.x()), z = (int) Math.floor(p.z());
+				out.add(new Uno(x + 0.5, it.trapanimafia.world.CityTerrain.standY(x, z), z + 0.5, p.way() * 90f - 180f, Abito.CACCIATORE, Accessorio.CAPPELLINO_ARANCIO, p.mano(), null, p.gesto(), p.da(), p.a(), false));
+			}
+		}
 		if (what.equals("circolo")) {
 			Telaio t = Ventobasso.telaio();
 			for (Ventobasso.Posto p : Ventobasso.gente(day, hour)) {

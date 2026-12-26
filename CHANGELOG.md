@@ -25,6 +25,14 @@
 - **Ognuno ha la sua voce** e la sua stagione: i tordi d'inverno, l'upupa d'estate, il riccio che a gennaio dorme.
 - **Le riserve hanno i confini veri** e le tabelle sui pali: Zingaro, Saline, Cofano, Stagnone, Bosco di Alcamo e le altre.
 - **L'app Caccia**: ti dice se qui e adesso si può, e perché no. Con la mappa, il calendario a strisce e il tesserino da crocettare.
+- **«Domani si esce. Alle quattro e mezza siamo sotto casa»**: il messaggio arriva la sera prima. Un bar di paese con l'unica luce accesa, quattro caffè, e poi ognuno al suo posto. A mezzogiorno si torna, con qualcosa o con niente.
+- **Saitta, la cirneca**: cerca davanti a te, si ferma con una zampa per aria, riporta e posa ai piedi. Non abbaia mai. Dopo tre mattine insieme, uno dei suoi cuccioli è tuo, e il nome lo scegli tu.
+- **Gli altri si sentono**: colpi sordi dalle altre valli, fitti all'alba, poi quasi niente. Se passi vicino, aprono il fucile e ti salutano.
+- **Quello che si prende si scrive subito**, e va in un incarto con il cartellino. Quello che non si doveva prendere diventa un fagotto senza nome: nessuno lo cucina, nessuno lo vuole.
+- **Tre pagine nuove nel quaderno di cucina**: coniglio in agrodolce, tordi in umido, busiate al ragù di cinghiale. Si mangiano o si portano a qualcuno. Non si vendono.
+- **La battuta in squadra**: registro, cinque regole lette ad alta voce, nove poste, due nastri arancioni che dicono fin dove. Il corno apre e il corno chiude. Chi sbaglia va alla macchina, e ci si rivede la prossima stagione.
+- **Il tribunale ferma tutto**: certi anni, per qualche giorno, il tesserino non vale niente. Lo scrive la Gazzetta. I conigli prendono tempo.
+- **A casa la pasta è all'una**: se torni in tempo. «Prima ti lavi le mani.»
 - **Lo sportello del cittadino a Palazzo D'Alì**: numero, panca, due impiegati. Il tesserino si ritira lì, e negli altri comuni.
 - **Sotto chiave**: un armadietto verde con la chiave, o una cassaforte dietro al quadro delle saline. Quello che lasci in giro la notte, qualcuno in casa lo nota. La terza volta può non esserci più.
 - **Il baule**: la custodia ci sta, e al posto di blocco la guardano. «Tutto in ordine.» Quasi con dispiacere.

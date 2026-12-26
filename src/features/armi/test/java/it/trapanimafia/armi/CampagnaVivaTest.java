@@ -257,9 +257,9 @@ class CampagnaVivaTest {
 		}
 		int mx = 13300, mz = -6900;
 		Map<String, Pagina> shown = new LinkedHashMap<>();
-		shown.put("oggi", PaginaCaccia.oggi(free, "", card, d, day, 8, false));
-		shown.put("riserva", PaginaCaccia.oggi(reserve, "zona.riserva", Tesserino.BIANCO, Documenti.NIENTE, day, 8, false));
-		shown.put("chiusa", PaginaCaccia.oggi(free, "caccia.perche.stagione", Tesserino.BIANCO, d, CYCLE + 10, 8, false));
+		shown.put("oggi", PaginaCaccia.oggi(free, "", card, d, Uscita.NESSUNA, day, 8, false));
+		shown.put("riserva", PaginaCaccia.oggi(reserve, "zona.riserva", Tesserino.BIANCO, Documenti.NIENTE, Uscita.NESSUNA, day, 8, false));
+		shown.put("chiusa", PaginaCaccia.oggi(free, "caccia.perche.stagione", Tesserino.BIANCO, d, Uscita.NESSUNA, CYCLE + 10, 8, false));
 		shown.put("calendario", PaginaCaccia.calendario(day, false));
 		shown.put("mappa", PaginaCaccia.mappa(Zone.mappa(mx, mz, Caccia.PASSO, Caccia.LARGA, Caccia.ALTA), mx, mz, mx + 60, mz - 90));
 		shown.put("tesserino", PaginaCaccia.tesserino(card, true, day));
