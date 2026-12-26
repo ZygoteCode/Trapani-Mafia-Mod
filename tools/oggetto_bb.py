@@ -38,10 +38,10 @@ class Thing:
         self.shelves.append((top, h, w))
         return 0, top
 
-    def box(self, name, at, size, paint, turn=None, swell=0.0, like=None, sides=None):
+    def box(self, name, at, size, paint, turn=None, swell=0.0, like=None, sides=None, dense=1):
         """
         A box: its least corner and its size in pixels of the painting; turn = (degrees about x, y, z, the point it turns about), swell makes it a
-        little larger all round, like takes the painting of another box. A side with nothing on it is left out.
+        little larger all round, like takes the painting of another box, dense paints it finer: so many dots to a pixel. A side with nothing on it is left out.
         """
         u, o = self.unit, self.origin
         w, h, d = size
@@ -53,6 +53,7 @@ class Thing:
             if like:
                 found = self.painted[like].get(side)
             else:
+                pw, ph = pw * dense, ph * dense
                 cols, rows = max(1, math.ceil(pw - 1e-6)), max(1, math.ceil(ph - 1e-6))
                 dots = [[paint(side, i, j, cols, rows) for i in range(cols)] for j in range(rows)]
                 found = None

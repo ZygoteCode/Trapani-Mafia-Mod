@@ -1,0 +1,15 @@
+{
+  "_": "Il catalogo del modulo armi (fase 29 [AR-2, AR-7]): oggetti e cifre inventati per il gioco. Nessun modello, nessun produttore, nessuna misura vera. «raggio» sono blocchi di gioco, «rosa» gradi, «rinculo» quanto si sposta la vista, «danno» vale solo per la fauna che si puo' cacciare.",
+  "verificato": false,
+  "armi": [
+    {"id": "pistola_tiro", "famiglia": "tiro", "colpi": 5, "caricatore": true, "ricarica": 46, "pausa": 10, "rinculo": 1.7, "raggio": 30, "rosa": 0, "danno": 0, "scatola": "scatola_tiro", "vista": 0.8, "respiro": 1.4, "prezzo": 64000, "licenze": ["porto_sportivo", "nulla_osta"], "dove": ["poligono"]},
+    {"id": "carabina_tiro", "famiglia": "tiro", "colpi": 5, "caricatore": true, "ricarica": 52, "pausa": 16, "rinculo": 1.1, "raggio": 70, "rosa": 0, "danno": 0, "scatola": "scatola_tiro", "vista": 0.3, "respiro": 0.8, "prezzo": 88000, "licenze": ["porto_sportivo", "nulla_osta"], "dove": ["poligono"]},
+    {"id": "fucile_caccia", "famiglia": "caccia", "colpi": 2, "caricatore": false, "ricarica": 44, "pausa": 7, "rinculo": 3.8, "raggio": 36, "rosa": 5, "danno": 1, "scatola": "scatola_caccia", "vista": 0.86, "respiro": 0.9, "prezzo": 82000, "licenze": ["porto_caccia", "porto_sportivo"], "dove": ["caccia", "piattelli"]},
+    {"id": "arma_servizio", "famiglia": "servizio", "colpi": 0, "caricatore": false, "ricarica": 0, "pausa": 0, "rinculo": 0, "raggio": 0, "rosa": 0, "danno": 0, "scatola": "", "vista": 1, "respiro": 1, "prezzo": 0, "licenze": [], "dove": []}
+  ],
+  "scatole": [
+    {"id": "scatola_tiro", "colpi": 25, "prezzo": 900, "tetto": 4},
+    {"id": "scatola_caccia", "colpi": 10, "prezzo": 750, "tetto": 4}
+  ],
+  "caricatore": {"colpi": 5, "prezzo": 2400}
+}

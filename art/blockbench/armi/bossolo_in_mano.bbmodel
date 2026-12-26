@@ -1,0 +1,226 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "bossolo_in_mano",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 32,
+		"height": 32
+	},
+	"elements": [
+		{
+			"uuid": "076513ec-020f-45e0-84a2-804b5f836168",
+			"name": "tubo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				7,
+				6,
+				7
+			],
+			"to": [
+				9,
+				10.5,
+				9
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						4,
+						9
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						8,
+						0,
+						12,
+						9
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						4,
+						0,
+						8,
+						9
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						12,
+						0,
+						16,
+						9
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						9,
+						4,
+						13
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						4,
+						9,
+						8,
+						13
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "b430cf0d-8ad4-430a-ba32-a45f7e0e6123",
+			"name": "fondo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				6.85,
+				4.8,
+				6.85
+			],
+			"to": [
+				9.15,
+				6.1,
+				9.15
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						9,
+						12.6,
+						11.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						18,
+						9,
+						22.6,
+						11.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						13,
+						9,
+						17.6,
+						11.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						23,
+						9,
+						27.6,
+						11.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						13,
+						4.6,
+						17.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						5,
+						13,
+						9.6,
+						17.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"076513ec-020f-45e0-84a2-804b5f836168",
+		"b430cf0d-8ad4-430a-ba32-a45f7e0e6123"
+	],
+	"textures": [
+		{
+			"uuid": "8942e159-f6f0-4eda-b18e-a2662c9c7315",
+			"name": "bossolo_in_mano.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACj0lEQVR4nO1Vu24UQRCs7pnZexgs8cggMomFRM5HEBjhDyHmm5CQcEpChggRRGQkIDkgMFrva6ZR9e4hITAB68u2pdmZW426q6uq9+Ts8SO7mxLOuw5BBE0pvh/GiO99DwFwKyXUOeOyFKxVUcxwp0r41nZ49v4Tr/x3KGCeOKogm6Ga9o2qF1tNu4cBKnBQAvG7cyMOBZAANLn4CzGmhoMqMGQDWp7NkFTQF4OKwGAIfnNeKHMY4LQzMZvieauKrhiSsFPFYOaLJQkmivjv+QBspJuJmZTJeWZyFmf3fp5k2AFpC9mZDyAKizqhcHr5uzNzFvhuHZRGQVcKKr9LBuDgriOUXbMbFuOTxWg6SkHN6Q3ulCePPvRnnQtWQecDMJh3xsQEo9MoUn8uduvMuPNH/ckSzzUdPDMiqeYIEgSDW5qAcMy4WGZnOr7nzSDjSM4GcLTdePeboK775x+1j57RbMVw/OIB6L+2L8jZcLCJuKh7Z+FmLviYjqxuBtw+rKAqGLKh7bKDTEmR4ihT3WR2i+OT17/Bjiz+5MuFJ3x5b+turya3E1AIwkFxQNt1QNcX/wg1bcYqKYZcsFkFNN2490NxkAQSVLxwoY6U7y+M6WUuo6YT5cRLD+y80PbZZVmlgFwMq0qhQRCjoM+GYTAHSDlYJgX1ggTmTFDSqA6GNf6Q4EYMeHX/wAsTKPWmB7j4GX749Ox65u2KkK9vTo2dsSPSS6TvPpw75fw6UzfKcPL87V6AaNNlL8DCVVTXkItDR41JJ/XeVygf7BLTjNNA1JsMkJH5H9t/R2Rxdkwjxahou/Gfz9GpIFGaa/jgXBVaJf4RTfLa6HIConNHN9uvWV5iiSWWWGKJJbCH+AkP1lab8NQZuQAAAABJRU5ErkJggg==",
+			"path": "",
+			"width": 32,
+			"height": 32,
+			"uv_width": 32,
+			"uv_height": 32,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

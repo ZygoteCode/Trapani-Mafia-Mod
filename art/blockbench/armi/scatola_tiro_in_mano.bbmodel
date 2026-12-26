@@ -1,0 +1,226 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "scatola_tiro_in_mano",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 128,
+		"height": 128
+	},
+	"elements": [
+		{
+			"uuid": "4249c21a-d6c3-4a2a-a170-1af1a560d251",
+			"name": "scatola",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				3,
+				5,
+				5
+			],
+			"to": [
+				13,
+				10,
+				11
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						20,
+						10
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						40,
+						0,
+						52,
+						10
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						20,
+						0,
+						40,
+						10
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						52,
+						0,
+						64,
+						10
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						10,
+						20,
+						22
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						20,
+						10,
+						40,
+						22
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "7b67d23e-527a-4eca-b7b0-5983d07647fb",
+			"name": "linguetta",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				7,
+				9.9,
+				4.9
+			],
+			"to": [
+				9,
+				10.05,
+				5.9
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						22,
+						4,
+						22.3
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						8,
+						22,
+						10,
+						22.3
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						4,
+						22,
+						8,
+						22.3
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						10,
+						22,
+						12,
+						22.3
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						23,
+						4,
+						25
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						4,
+						23,
+						8,
+						25
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"4249c21a-d6c3-4a2a-a170-1af1a560d251",
+		"7b67d23e-527a-4eca-b7b0-5983d07647fb"
+	],
+	"textures": [
+		{
+			"uuid": "29ecadff-05c7-4501-a3db-ad06561da892",
+			"name": "scatola_tiro_in_mano.png",
+			"source": "data:image/png;base64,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",
+			"path": "",
+			"width": 128,
+			"height": 128,
+			"uv_width": 128,
+			"uv_height": 128,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

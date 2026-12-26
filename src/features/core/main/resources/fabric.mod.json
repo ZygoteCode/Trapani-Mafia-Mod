@@ -35,7 +35,8 @@
 			"it.trapanimafia.viaggi.ViaggiFeature",
 			"it.trapanimafia.provincia.ProvinciaFeature",
 			"it.trapanimafia.sanita.SanitaFeature",
-			"it.trapanimafia.forze.ForzeFeature"
+			"it.trapanimafia.forze.ForzeFeature",
+			"it.trapanimafia.armi.ArmiFeature"
 		],
 		"client": [
 			"it.trapanimafia.client.TrapaniMafiaClient",
@@ -60,7 +61,8 @@
 			"it.trapanimafia.viaggi.client.ViaggiClient",
 			"it.trapanimafia.provincia.client.ProvinciaClient",
 			"it.trapanimafia.sanita.client.SanitaClient",
-			"it.trapanimafia.forze.client.ForzeClient"
+			"it.trapanimafia.forze.client.ForzeClient",
+			"it.trapanimafia.armi.client.ArmiClient"
 		]
 	},
 	"mixins": [
@@ -74,6 +76,10 @@
 		},
 		{
 			"config": "trapani_mafia.forze.client.mixins.json",
+			"environment": "client"
+		},
+		{
+			"config": "trapani_mafia.armi.client.mixins.json",
 			"environment": "client"
 		}
 	],

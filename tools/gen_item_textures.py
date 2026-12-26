@@ -1370,6 +1370,214 @@ def attestato(seed, ribbon):
     return s
 
 
+def fucile_caccia():
+    """The gun with two barrels (phase 29 [AR-2]): walnut below on the left, the bright action, the two blued barrels above on the right with their bead."""
+    s = Sprite(2901)
+    wood, dark, light, steel, blued, shine = (104, 64, 38), (70, 42, 26), (140, 90, 54), (190, 194, 198), (52, 58, 68), (96, 106, 120)
+    for x, y in ((0, 13), (1, 12), (0, 14), (1, 13), (2, 12), (1, 14), (2, 13), (3, 12), (2, 11), (3, 11), (4, 11), (4, 10), (5, 10)):
+        s.px(x, y, wood)
+    for x, y in ((1, 12), (2, 11), (3, 10), (4, 9)):
+        s.px(x, y, light)
+    for x, y in ((1, 15), (2, 14), (3, 13), (4, 12), (0, 15)):
+        s.px(x, y, dark)
+    for x, y in ((5, 9), (6, 9), (6, 8), (5, 10), (7, 8), (6, 10)):
+        s.px(x, y, steel)
+    s.px(6, 9, (150, 154, 160)); s.px(7, 9, (150, 154, 160)); s.px(6, 11, (120, 124, 130)); s.px(5, 11, (120, 124, 130))
+    for k in range(7):
+        s.px(7 + k, 7 - k, shine); s.px(8 + k, 7 - k, blued)
+        if k < 6:
+            s.px(8 + k, 8 - k, (36, 40, 48))
+    s.px(8, 8, wood); s.px(9, 7, wood); s.px(9, 8, dark); s.px(10, 7, dark)
+    s.px(14, 0, (222, 184, 88)); s.px(15, 0, blued)
+    s.outline((30, 24, 22))
+    return s
+
+
+def carabina_tiro():
+    """The carbine for paper (phase 29 [AR-2]): sheets of blue and pale wood, a glass over the barrel, a coral red weight at its end."""
+    s = Sprite(2902)
+    blue, pale, steel, black, coral = (62, 108, 148), (201, 168, 118), (96, 104, 114), (38, 42, 48), (208, 82, 66)
+    for x, y in ((0, 13), (1, 12), (2, 11), (0, 14), (1, 13), (3, 10), (4, 9)):
+        s.px(x, y, blue)
+    for x, y in ((1, 14), (2, 13), (2, 12), (3, 11), (4, 10), (5, 9), (6, 8), (7, 7)):
+        s.px(x, y, pale)
+    for x, y in ((3, 12), (4, 11), (5, 10), (6, 9), (7, 8), (8, 7), (9, 6)):
+        s.px(x, y, blue)
+    s.px(5, 12, (110, 74, 46)); s.px(5, 11, (110, 74, 46)); s.px(6, 12, (84, 56, 34)); s.px(7, 10, black); s.px(8, 9, black)
+    for k in range(6):
+        s.px(8 + k, 6 - k, steel)
+    s.px(13, 1, coral); s.px(14, 1, coral); s.px(14, 0, coral); s.px(13, 0, coral)
+    for k in range(5):
+        s.px(4 + k, 7 - k, black)
+    s.px(3, 8, black); s.px(9, 2, black); s.px(8, 2, black); s.px(9, 3, (111, 168, 216)); s.px(3, 7, (72, 108, 140)); s.px(6, 7, steel); s.px(8, 5, steel)
+    s.outline((24, 28, 34))
+    return s
+
+
+def pistola_tiro():
+    """The pistol for paper (phase 29 [AR-2]): a long line of sight, a coral red weight under it, the walnut grip with its shelf."""
+    s = Sprite(2903)
+    blued, shine, coral, wood, light, dark, steel = (54, 60, 70), (96, 106, 120), (208, 82, 66), (108, 68, 40), (142, 94, 58), (74, 46, 28), (130, 136, 144)
+    for x in range(1, 13):
+        s.px(x, 4, shine); s.px(x, 5, blued)
+    s.px(1, 3, (30, 32, 36)); s.px(12, 3, (30, 32, 36)); s.px(11, 3, (30, 32, 36))
+    for x in range(1, 7):
+        s.px(x, 6, coral)
+    for x in range(7, 13):
+        s.px(x, 6, blued); s.px(x, 7, steel if x < 11 else wood)
+    s.px(7, 8, steel); s.px(7, 9, steel); s.px(8, 9, steel); s.px(9, 8, (190, 194, 198))
+    for y in range(7, 13):
+        for x in range(10, 14):
+            s.px(x + (y - 7) // 3, y, dark if (x * 3 + y * 5) % 7 == 0 else light if x == 10 else wood)
+    for x in range(9, 16):
+        s.px(x, 13, wood if x % 3 else light)
+    s.px(12, 14, coral); s.px(13, 14, coral)
+    s.outline((28, 24, 24))
+    return s
+
+
+def custodia(long):
+    """A hard case (phase 29 [AR-19]): ribs, two latches, a label, the handle; the long one lies across the icon."""
+    s = Sprite(2904 if long else 2905)
+    shell, rib, edge, brass, label = (58, 64, 72), (42, 46, 52), (92, 100, 110), (222, 184, 88), (233, 226, 207)
+    if long:
+        for k in range(12):
+            for d, c in ((0, edge), (1, shell), (2, rib if k % 3 == 0 else shell), (3, shell), (4, rib)):
+                s.px(1 + k + d // 2, 12 - k + (d + 1) // 2, c)
+        s.px(5, 9, label); s.px(6, 8, label); s.px(7, 7, label); s.px(3, 10, brass); s.px(11, 2, brass)
+        s.px(5, 6, (30, 32, 36)); s.px(6, 5, (30, 32, 36)); s.px(7, 4, (30, 32, 36))
+    else:
+        for y in range(6, 14):
+            for x in range(1, 15):
+                s.px(x, y, edge if y == 6 else rib if y == 10 or x % 5 == 0 else shell)
+        for x in range(6, 10):
+            s.px(x, 3, (30, 32, 36)); s.px(x, 8, label)
+        s.px(5, 4, (30, 32, 36)); s.px(10, 4, (30, 32, 36)); s.px(5, 5, (30, 32, 36)); s.px(10, 5, (30, 32, 36))
+        s.px(3, 6, brass); s.px(3, 7, brass); s.px(12, 6, brass); s.px(12, 7, brass)
+    s.outline((22, 24, 28))
+    return s
+
+
+def caricatore_tiro():
+    """The magazine (phase 29 [AR-7]): one counts what is in it through the slots."""
+    s = Sprite(2906)
+    black, light, brass, coral = (46, 50, 56), (78, 86, 96), (222, 184, 88), (208, 82, 66)
+    for y in range(3, 13):
+        x0 = 5 + (12 - y) // 4
+        for x in range(x0, x0 + 5):
+            s.px(x, y, light if x == x0 else black)
+        if y in (5, 7, 9, 11):
+            s.px(x0 + 2, y, brass)
+    for x in range(4, 12):
+        s.px(x, 13, coral)
+    s.px(8, 2, brass); s.px(9, 2, brass); s.px(10, 2, brass)
+    s.outline((22, 24, 28))
+    return s
+
+
+def scatola_colpi(seed, card, band, big):
+    """A small box of card with its band (phase 29 [AR-7])."""
+    s = Sprite(seed)
+    top = 4 if big else 6
+    for y in range(top, 14):
+        for x in range(2, 14):
+            s.px(x, y, mul(card, 1.1 if y == top else 0.9 if x > 10 else 1.0))
+    for y in range(top + 3, 12):
+        for x in range(2, 14):
+            s.px(x, y, mul(band, 0.86 if x > 10 else 1.0))
+    for x in (4, 6, 8) if big else (4, 6, 8, 9):
+        s.px(x, top + 5, (246, 240, 222)); s.px(x, top + 4, (246, 240, 222))
+    for x in range(6, 10):
+        s.px(x, top - 1, mul(card, 1.16))
+    if big:
+        for x in (3, 6, 9, 12):
+            s.px(x, 3, (184, 57, 46)); s.px(x, 2, (222, 184, 88))
+    s.outline((64, 50, 34))
+    return s
+
+
+def bossolo():
+    """An empty shell (phase 29 [AR-7]): one picks them up."""
+    s = Sprite(2909)
+    red, dark, brass = (190, 60, 48), (140, 40, 34), (222, 184, 88)
+    for k in range(7):
+        s.px(5 + k, 10 - k, red); s.px(6 + k, 10 - k, red); s.px(6 + k, 11 - k, dark)
+    s.px(12, 3, (60, 30, 28)); s.px(13, 4, (60, 30, 28)); s.px(12, 4, (60, 30, 28))
+    for x, y in ((4, 11), (5, 11), (5, 12), (4, 12), (3, 12), (4, 13)):
+        s.px(x, y, brass)
+    s.outline((60, 34, 24))
+    return s
+
+
+def libretto(seed, cover):
+    """A licence (phase 29 [AR-4]): the small booklet with its photograph, the band of three colours."""
+    s = Sprite(seed)
+    for y in range(2, 14):
+        for x in range(3, 13):
+            s.px(x, y, mul(cover, 0.8 if x == 3 else 1.0))
+    for x in range(5, 11):
+        s.px(x, 4, (238, 214, 140))
+    for y in range(6, 10):
+        for x in range(6, 10):
+            s.px(x, y, (206, 218, 224))
+    s.px(7, 6, (74, 52, 38)); s.px(8, 6, (74, 52, 38)); s.px(7, 7, (214, 170, 134)); s.px(8, 7, (214, 170, 134)); s.px(7, 9, cover); s.px(8, 9, cover)
+    for x in range(5, 11):
+        s.px(x, 11, (44, 138, 75) if x < 7 else (242, 240, 232) if x < 9 else (196, 52, 45))
+    s.outline(mul(cover, 0.45))
+    return s
+
+
+def foglio_timbrato(seed, stamp, band=None):
+    """A sheet from an office (phase 29 [AR-4]): lines, a band above when it has one, a round stamp."""
+    s = Sprite(seed)
+    for y in range(1, 15):
+        for x in range(3, 13):
+            s.px(x, y, (246, 244, 236))
+    if band:
+        for x in range(3, 13):
+            s.px(x, 1, band); s.px(x, 2, band)
+    for y, w in ((4, 6), (6, 8), (7, 7), (9, 4)):
+        for x in range(4, 4 + w):
+            s.px(x, y, (150, 152, 156))
+    for x, y in ((9, 9), (10, 9), (8, 10), (11, 10), (8, 11), (11, 11), (9, 12), (10, 12), (9, 11), (10, 10)):
+        s.px(x, y, stamp)
+    s.outline((116, 116, 112))
+    return s
+
+
+def tesserino_venatorio():
+    """The card of the season (phase 29 [AR-22]): folded, a box for each day, some already crossed."""
+    s = Sprite(2915)
+    for y in range(3, 14):
+        for x in range(1, 15):
+            s.px(x, y, (236, 220, 158) if x != 7 else (204, 184, 118))
+    for x in range(2, 7):
+        s.px(x, 4, (78, 122, 62))
+    for y in (6, 8, 10, 12):
+        for x in (2, 4, 9, 11, 13):
+            s.px(x, y, (150, 130, 78))
+    for x, y in ((2, 6), (4, 6), (2, 8), (9, 6)):
+        s.px(x, y, (184, 57, 46))
+    s.outline((112, 94, 48))
+    return s
+
+
+def tessera_tiro():
+    """The card of the shooting section (phase 29 [AR-11]): blue plastic, the rings of a target, a line for the name."""
+    s = Sprite(2916)
+    for y in range(4, 13):
+        for x in range(1, 15):
+            s.px(x, y, (52, 92, 134) if y > 5 else (74, 120, 166))
+    for x, y in ((3, 7), (4, 7), (5, 7), (2, 8), (6, 8), (2, 9), (6, 9), (2, 10), (6, 10), (3, 11), (4, 11), (5, 11)):
+        s.px(x, y, (240, 240, 232))
+    s.px(4, 9, (208, 82, 66))
+    for y, w in ((7, 6), (9, 5), (11, 4)):
+        for x in range(8, 8 + w):
+            s.px(x, y, (196, 212, 226))
+    s.outline((26, 48, 76))
+    return s
+
+
 def melanzane():
     """Two aubergines with their green caps."""
     s = Sprite(2501)
@@ -1493,6 +1701,11 @@ ITEMS = {
     "events": {"cartolina_liberty": cartolina_liberty, "pacco_consegna": pacco_consegna},
     "forze": {"cartolina_repubblica": cartolina_repubblica, "cartolina_giuramento": cartolina_giuramento, "aeroplanino_carta": aeroplanino_carta, "nastro_zefira": nastro_zefira, "fucile_addestramento": fucile_addestramento, "brevetto_volo": lambda: attestato(2819, (232, 116, 40)), "brevetto_mare": lambda: attestato(2820, (34, 58, 92)), "tessera_operatore": tessera_operatore, "attestato_servizio_civile": lambda: attestato(2814, (47, 111, 168)),
               "attestato_protezione_civile": lambda: attestato(2815, (224, 123, 44))},
+    "armi": {"fucile_caccia": fucile_caccia, "carabina_tiro": carabina_tiro, "pistola_tiro": pistola_tiro, "custodia_lunga_icona": lambda: custodia(True), "custodia_corta_icona": lambda: custodia(False), "caricatore_tiro": caricatore_tiro, "bossolo": bossolo,
+             "scatola_tiro": lambda: scatola_colpi(2907, (217, 205, 176), (62, 108, 148), False), "scatola_caccia": lambda: scatola_colpi(2908, (201, 168, 118), (78, 122, 62), True),
+             "carta_porto_caccia": lambda: libretto(2910, (64, 104, 62)), "carta_porto_sportivo": lambda: libretto(2911, (52, 78, 122)), "carta_abilitazione": lambda: attestato(2912, (78, 122, 62)), "carta_maneggio": lambda: attestato(2913, (62, 108, 148)),
+             "carta_certificato_medico": lambda: foglio_timbrato(2914, (62, 120, 170)), "carta_nulla_osta": lambda: foglio_timbrato(2917, (176, 52, 44), (52, 78, 122)), "carta_trasporto": lambda: foglio_timbrato(2918, (176, 52, 44), (226, 150, 170)),
+             "carta_assicurazione": lambda: foglio_timbrato(2919, (44, 138, 75), (44, 138, 75)), "carta_denuncia": lambda: foglio_timbrato(2920, (52, 78, 122), (176, 52, 44)), "carta_tesserino": tesserino_venatorio, "carta_tessera": tessera_tiro},
     "vehicles": {"chiavi_motorino": chiavi((200, 54, 46)), "chiavi_utilitaria": chiavi((46, 95, 168)),
                  "chiavi_motocarro": chiavi((78, 138, 74)), "tanica_benzina": tanica_benzina, "foglio_rosa": foglio_rosa, "patente_guida": patente_guida,
                  "constatazione_amichevole": constatazione_amichevole},

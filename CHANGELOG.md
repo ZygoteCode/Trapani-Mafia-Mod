@@ -2,6 +2,14 @@
 
 ## 0.11.0 — in corso
 
+### Armi civili, licenze e caccia regolata (fase 29)
+- **Un modulo che si accende**: nella mod pubblicata le armi civili sono spente finché non le vuoi. Si sceglie quando crei il mondo: spente, caccia e tiro, complete.
+- **Il fucile a due canne**: noce, canne brunite, un ramo d'ulivo inciso. Si apre, i colpi entrano uno alla volta, si chiude con un clac. I bossoli cadono, e si raccolgono.
+- **Pistola e carabina per la carta**, con il caricatore da riempire a mano, un clic per colpo.
+- **Mai contro qualcuno**: con una persona davanti, o con il cane di qualcuno, la sicura scatta da sola. E te lo dice prima.
+- **L'app Documenti**: licenze, tesserino, polizza, patente, e quanto manca alla scadenza. Con le istruzioni passo per passo, e un «Portami».
+- **Tonfi, non scoppi**: in campagna i colpi lontani si sentono ovattati, come la domenica mattina.
+
 ### Forze armate, servizio civile, aiuto alla città (fase 28)
 - **La caserma in fondo alla via**: recinto, garitta, sbarra, piazzale con la bandiera. Il contorno è quello della mappa; dentro è tutto inventato, e lo stesso dappertutto.
 - **«Signo', di qua non si passa»**: la sentinella te lo dice due volte, poi ti accompagna fuori. Alla terza in un giorno lo sanno i Carabinieri.

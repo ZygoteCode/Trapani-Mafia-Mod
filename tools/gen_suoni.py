@@ -69,7 +69,7 @@ def room(x, seconds, amount, seed):
     """The walls of a street round a sound."""
     n = int(RATE * seconds)
     tail = noise(n, seed) * np.exp(-np.arange(n) / RATE / (seconds / 5))
-    tail = band(tail, 200, 5200)
+    tail = band(np.r_[tail, np.zeros(8192)], 200, 5200)[:n]  # with silence after it, or the filter brings its beginning round to its end
     tail /= np.sqrt(np.sum(tail ** 2))
     size = len(x) + len(tail) - 1
     wet = np.fft.irfft(np.fft.rfft(x, size) * np.fft.rfft(tail, size), size)  # the same as np.convolve, a hundred times faster on what lasts seconds
@@ -1944,7 +1944,141 @@ def vetri_tremano():
     return room(at(2.7, *out, (0, band(noise(len(t), 4922), 40, 130) * np.sin(np.pi * t / 2.6) ** 2 * 0.5)), 0.7, 0.18, 4923)
 
 
-REACH = {"pattuglia_passa": 60, "colpo_scuola": 90, "colpi_lontani": 40, "tiro_mezzo": 200, "bersaglio_legno": 120, "motore_modellino": 110, "vetri_tremano": 14, "sirena_allerta": 260, "colpo_lontano": 420, "pompa_idrovora": 34, "giuramento_grido": 90, "applausi_piazza": 60, **{"fanfara_" + n: 96 for n in ("corsa", "piazza", "saluto")}, "cerimonia_corona": 72, "cerimonia_silenzio": 84, **{"squillo_" + n: 190 for n in ("sveglia", "alzabandiera", "adunata", "ammainabandiera", "silenzio")}, **{"caserma_" + n: 120 for n in ("passo", "motore", "fischio", "ferro", "fanfara")}, "sirena_ambulanza": 110, "pale_elicottero": 160, "ruote_barella": 20, "portelloni": 28, "band_pub": 40, "disco_battito": 64, "scopa_strada": 20, "clacson_pesante": 48, "braccio_idraulico": 40, "cesoia_morsa": 32, "sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_blindato": 44, "motore_cingolato": 56, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
+# ---------------------------------------------------------------- the module of who has a licence (phase 29 [AR-6]): thuds, never bangs, out of noise and nothing else
+
+def thud(seed, low, body, crack, long, wall):
+    """A shot as the game has it: something heavy and dull that is over at once, a dry edge on it, what the walls or the hills give back. Nothing here was measured or recorded."""
+    t = time(long)
+    f = low * (1 + 1.1 * np.exp(-t / 0.016))
+    deep = np.sin(2 * np.pi * np.cumsum(f) / RATE) * np.exp(-t / body)
+    puff = band(noise(len(t), seed), 110, 1100) * np.exp(-t / (body * 0.8)) * 0.8
+    edge = band(noise(len(t), seed + 1), 1200, 5200) * np.exp(-t / 0.007) * crack
+    return room(deep * 0.9 + puff + edge, wall, 0.2, seed + 2)
+
+
+@sound("armi", group="colpo_tiro")
+def colpo_tiro_1():
+    return thud(2920, 128, 0.045, 0.75, 0.4, 0.5)
+
+
+@sound("armi", group="colpo_tiro")
+def colpo_tiro_2():
+    return thud(2923, 121, 0.048, 0.7, 0.4, 0.5)
+
+
+@sound("armi", group="colpo_tiro")
+def colpo_tiro_3():
+    return thud(2926, 134, 0.043, 0.78, 0.4, 0.5)
+
+
+@sound("armi", group="colpo_caccia")
+def colpo_caccia_1():
+    return thud(2930, 78, 0.095, 0.6, 0.7, 1.2)
+
+
+@sound("armi", group="colpo_caccia")
+def colpo_caccia_2():
+    return thud(2933, 73, 0.1, 0.55, 0.7, 1.2)
+
+
+@sound("armi", group="colpo_caccia")
+def colpo_caccia_3():
+    return thud(2936, 82, 0.09, 0.62, 0.7, 1.2)
+
+
+def far(seed, low, k):
+    """The same from behind a hill, or through a pair of earmuffs: only what is deep of it."""
+    t = time(0.9)
+    x = band(noise(len(t), seed), 60, 420) * np.exp(-t / 0.09) + 0.7 * np.sin(2 * np.pi * low * t) * np.exp(-t / 0.08)
+    return room(band(np.r_[np.zeros(2048), x, np.zeros(8192)], 40, 520)[1800:2048 + len(x)], 1.4, 0.5 + 0.1 * k, seed + 1)
+
+
+@sound("armi", group="colpo_ovattato")
+def colpo_ovattato_1():
+    return far(2940, 74, 0)
+
+
+@sound("armi", group="colpo_ovattato")
+def colpo_ovattato_2():
+    return far(2942, 68, 1)
+
+
+@sound("armi", group="colpo_ovattato")
+def colpo_ovattato_3():
+    return far(2944, 81, 2)
+
+
+def click(t, start, pitch, long, seed, loud=1.0):
+    """Two pieces of steel that meet."""
+    q = np.maximum(0, t - start)
+    on = t >= start
+    return (ring(q, [pitch, pitch * 1.62, pitch * 2.7, pitch * 4.1], [long, long * 0.7, long * 0.45, long * 0.3], [0.6, 0.5, 0.35, 0.2]) + band(noise(len(t), seed), 1500, 9000) * np.exp(-q / 0.004) * 0.7) * on * loud
+
+
+@sound("armi")
+def sicura_clic():
+    """The safety that goes on by itself: one small click, and a smaller one."""
+    t = time(0.22)
+    return click(t, 0.005, 1900, 0.014, 2950) + click(t, 0.075, 2500, 0.01, 2951, 0.55)
+
+
+@sound("armi")
+def colpo_a_vuoto():
+    """There is nothing in it: the spring, and that is all."""
+    t = time(0.25)
+    return click(t, 0.005, 1240, 0.02, 2952) + band(noise(len(t), 2953), 300, 900) * np.exp(-t / 0.02) * 0.4
+
+
+@sound("armi")
+def bascula_apre():
+    """The two barrels go down on their hinge."""
+    t = time(0.55)
+    slide = band(noise(len(t), 2954), 500, 2600) * np.where((t > 0.05) & (t < 0.24), np.sin(np.pi * (t - 0.05) / 0.19), 0) * 0.28
+    return click(t, 0.01, 1050, 0.018, 2955) + slide + click(t, 0.25, 620, 0.04, 2956, 0.9)
+
+
+@sound("armi")
+def bascula_chiude():
+    """And they come up again: one full clack."""
+    t = time(0.5)
+    slide = band(noise(len(t), 2957), 500, 2400) * np.where(t < 0.14, np.sin(np.pi * t / 0.14), 0) * 0.25
+    return slide + click(t, 0.14, 540, 0.05, 2958, 1.1) + click(t, 0.165, 1400, 0.016, 2959, 0.6)
+
+
+@sound("armi")
+def colpo_infila():
+    """One slides in."""
+    t = time(0.26)
+    return band(noise(len(t), 2960), 700, 3200) * np.where(t < 0.09, np.sin(np.pi * t / 0.09), 0) * 0.3 + click(t, 0.095, 860, 0.018, 2961, 0.8)
+
+
+@sound("armi")
+def caricatore_via():
+    t = time(0.34)
+    return click(t, 0.005, 1500, 0.012, 2962, 0.7) + band(noise(len(t), 2963), 600, 2800) * np.where((t > 0.03) & (t < 0.17), np.sin(np.pi * (t - 0.03) / 0.14), 0) * 0.3
+
+
+@sound("armi")
+def caricatore_dentro():
+    t = time(0.36)
+    return band(noise(len(t), 2964), 600, 2800) * np.where(t < 0.12, np.sin(np.pi * t / 0.12), 0) * 0.3 + click(t, 0.125, 760, 0.03, 2965) + click(t, 0.21, 1700, 0.012, 2966, 0.5)
+
+
+@sound("armi")
+def bossolo_cade():
+    """An empty one on the ground: three little jumps."""
+    t = time(0.7)
+    return sum(click(t, s, p, 0.05, 2967 + k, g) for k, (s, p, g) in enumerate(((0.01, 3300, 1.0), (0.17, 3520, 0.6), (0.27, 3400, 0.35), (0.33, 3600, 0.2))))
+
+
+@sound("armi")
+def custodia_scatti():
+    """The two latches of a case, one after the other."""
+    t = time(0.62)
+    return click(t, 0.01, 980, 0.02, 2972) + click(t, 0.3, 1040, 0.02, 2973, 0.95) + band(noise(len(t), 2974), 200, 900) * np.where(t > 0.36, np.exp(-(t - 0.36) / 0.05), 0) * 0.3
+
+
+REACH = {"colpo_tiro": 56, "colpo_caccia": 96, "colpo_ovattato": 40, "pattuglia_passa": 60, "colpo_scuola": 90, "colpi_lontani": 40, "tiro_mezzo": 200, "bersaglio_legno": 120, "motore_modellino": 110, "vetri_tremano": 14, "sirena_allerta": 260, "colpo_lontano": 420, "pompa_idrovora": 34, "giuramento_grido": 90, "applausi_piazza": 60, **{"fanfara_" + n: 96 for n in ("corsa", "piazza", "saluto")}, "cerimonia_corona": 72, "cerimonia_silenzio": 84, **{"squillo_" + n: 190 for n in ("sveglia", "alzabandiera", "adunata", "ammainabandiera", "silenzio")}, **{"caserma_" + n: 120 for n in ("passo", "motore", "fischio", "ferro", "fanfara")}, "sirena_ambulanza": 110, "pale_elicottero": 160, "ruote_barella": 20, "portelloni": 28, "band_pub": 40, "disco_battito": 64, "scopa_strada": 20, "clacson_pesante": 48, "braccio_idraulico": 40, "cesoia_morsa": 32, "sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_blindato": 44, "motore_cingolato": 56, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
 
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(MADE)

@@ -1,0 +1,90 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "trapani_mafia:carta_tipo",
+    "cases": [
+      {
+        "when": "porto_caccia",
+        "model": {
+          "type": "minecraft:model",
+          "model": "trapani_mafia:item/carta_porto_caccia"
+        }
+      },
+      {
+        "when": "porto_sportivo",
+        "model": {
+          "type": "minecraft:model",
+          "model": "trapani_mafia:item/carta_porto_sportivo"
+        }
+      },
+      {
+        "when": "abilitazione",
+        "model": {
+          "type": "minecraft:model",
+          "model": "trapani_mafia:item/carta_abilitazione"
+        }
+      },
+      {
+        "when": "maneggio",
+        "model": {
+          "type": "minecraft:model",
+          "model": "trapani_mafia:item/carta_maneggio"
+        }
+      },
+      {
+        "when": "certificato_medico",
+        "model": {
+          "type": "minecraft:model",
+          "model": "trapani_mafia:item/carta_certificato_medico"
+        }
+      },
+      {
+        "when": "nulla_osta",
+        "model": {
+          "type": "minecraft:model",
+          "model": "trapani_mafia:item/carta_nulla_osta"
+        }
+      },
+      {
+        "when": "trasporto",
+        "model": {
+          "type": "minecraft:model",
+          "model": "trapani_mafia:item/carta_trasporto"
+        }
+      },
+      {
+        "when": "assicurazione",
+        "model": {
+          "type": "minecraft:model",
+          "model": "trapani_mafia:item/carta_assicurazione"
+        }
+      },
+      {
+        "when": "denuncia",
+        "model": {
+          "type": "minecraft:model",
+          "model": "trapani_mafia:item/carta_denuncia"
+        }
+      },
+      {
+        "when": "tesserino",
+        "model": {
+          "type": "minecraft:model",
+          "model": "trapani_mafia:item/carta_tesserino"
+        }
+      },
+      {
+        "when": "tessera",
+        "model": {
+          "type": "minecraft:model",
+          "model": "trapani_mafia:item/carta_tessera"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "trapani_mafia:item/carta_abilitazione"
+    }
+  }
+}

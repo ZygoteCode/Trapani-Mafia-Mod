@@ -36,6 +36,7 @@ public final class TrapaniConfig {
 	public Audio audio = new Audio();
 	public Health health = new Health();
 	public Forces forces = new Forces();
+	public Weapons weapons = new Weapons();
 
 	/**
 	 * The armed forces, the civil service and the help of both to the town (phase 28 [FA-1]): a switch for each part. Whoever switches one off keeps the buildings and the signs, without life. The school mode, this one or that of the game,
@@ -44,6 +45,31 @@ public final class TrapaniConfig {
 	public static final class Forces {
 		public boolean zones = true, soundsFromOutside = true, ceremonies = true, career = true, civilService = true, emergencies = true, vehicles = true, range = true, militaryFlights = true;
 		public boolean schoolMode = false;
+	}
+
+	/**
+	 * What a civilian may have a licence for: hunting and target shooting, as rules, offices and consequences (phase 29 [AR-1]). All of it is on where the mod is being made and off in what is published, until somebody switches it on: on the
+	 * screen that makes a world, here, or with {@code /trapani armi}. The school mode, this one or that of the game, has none of it.
+	 */
+	public static final class Weapons {
+		public boolean enabled = inSviluppo();
+		public boolean hunting = true, range = true, gunShops = true, holsters = true, protections = true;
+		/**
+		 * False: nothing is ever fired with a person before it. An operator of a server of adults may write true: whoever then aims at somebody commits the gravest crime there is, loses licence and weapons, and is never paid for it. Citizens
+		 * are not hurt all the same as long as {@link Gameplay#npcsInvulnerable} says so.
+		 */
+		public boolean harmToPeople = false;
+		public boolean schoolMode = false;
+		/** How loud a shot is, out of a hundred of what it would be; with the reduced effects of the accessibility it is never more than half. */
+		public int soundPercent = 100;
+
+		private static boolean inSviluppo() {
+			try {
+				return FabricLoader.getInstance().isDevelopmentEnvironment();
+			} catch (RuntimeException | LinkageError e) {
+				return true; // the tests, that start without the game
+			}
+		}
 	}
 
 	/** The hospitals and the 118 (phase 27 [OS-49]); what each player prefers not to see is chosen in the Salute app instead. */
@@ -307,6 +333,9 @@ public final class TrapaniConfig {
 		if (forces == null) {
 			forces = new Forces();
 		}
+		if (weapons == null) {
+			weapons = new Weapons();
+		}
 	}
 
 	private void clamp() {
@@ -334,6 +363,7 @@ public final class TrapaniConfig {
 		townLife.radius = Math.clamp(townLife.radius, 16, 256);
 		townLife.changesPerTick = Math.clamp(townLife.changesPerTick, 1, 200);
 		health.casesPercent = Math.clamp(health.casesPercent, 0, 400);
+		weapons.soundPercent = Math.clamp(weapons.soundPercent, 0, 100);
 		performance.tickBudgetWarnMillis = Math.clamp(performance.tickBudgetWarnMillis, 1, 50);
 	}
 }

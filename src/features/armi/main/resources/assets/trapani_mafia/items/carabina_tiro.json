@@ -1,0 +1,57 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "gui",
+          "on_shelf"
+        ],
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:component",
+          "component": "trapani_mafia:arma_aspetto",
+          "cases": [
+            {
+              "when": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "trapani_mafia:item/custodia_lunga_icona"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "trapani_mafia:item/carabina_tiro"
+          }
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:select",
+      "property": "minecraft:component",
+      "component": "trapani_mafia:arma_aspetto",
+      "cases": [
+        {
+          "when": 1,
+          "model": {
+            "type": "minecraft:model",
+            "model": "trapani_mafia:item/custodia_lunga"
+          }
+        },
+        {
+          "when": 5,
+          "model": {
+            "type": "minecraft:model",
+            "model": "trapani_mafia:item/carabina_tiro_vuota"
+          }
+        }
+      ],
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "trapani_mafia:item/carabina_tiro_in_mano"
+      }
+    }
+  }
+}

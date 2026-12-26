@@ -1,0 +1,138 @@
+package it.trapanimafia.armi;
+
+import com.mojang.brigadier.arguments.BoolArgumentType;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import it.trapanimafia.core.TrapaniCommands;
+import it.trapanimafia.core.TrapaniConfig;
+import it.trapanimafia.core.TrapaniItems;
+import it.trapanimafia.world.TrapaniWorld;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.ChatFormatting;
+import net.minecraft.commands.Commands;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.Item;
+
+/**
+ * What a civilian may have a licence for (phase 29): offices, terms, places and consequences round three things one never aims at anybody. It comes after everything else, because it stands on everything else, and it can be switched off whole. The
+ * organisations have none of it, and there is nowhere to buy it but at a gunsmith's with a register.
+ */
+public final class ArmiFeature implements ModInitializer {
+	static {
+		Carica.register(); // the things below are made with these data
+		CartaItem.register();
+	}
+
+	public static final Item PISTOLA = arma("pistola_tiro"), CARABINA = arma("carabina_tiro"), FUCILE = arma("fucile_caccia");
+	public static final Item SCATOLA_TIRO = scatolaNuova("scatola_tiro"), SCATOLA_CACCIA = scatolaNuova("scatola_caccia");
+	public static final Item CARICATORE = TrapaniItems.register("caricatore_tiro", CaricatoreItem::new, new Item.Properties().stacksTo(1).component(Carica.CONTA, 0));
+	public static final Item BOSSOLO = TrapaniItems.register("bossolo", Item::new, new Item.Properties().stacksTo(32));
+	public static final Item CARTA = TrapaniItems.register("carta_armi", CartaItem::new, new Item.Properties().stacksTo(1));
+
+	private static Item arma(String id) {
+		return TrapaniItems.register(id, p -> new ArmaItem(p, id), new Item.Properties().stacksTo(1).component(Carica.DATO, Carica.NUOVA).component(Carica.ASPETTO, Carica.IN_CUSTODIA));
+	}
+
+	private static Item scatolaNuova(String id) {
+		return TrapaniItems.register(id, p -> new ScatolaItem(p, id), new Item.Properties().stacksTo(1).component(Carica.CONTA, Catalogo.scatola(id).colpi()));
+	}
+
+	/** The thing of the catalogue with that name. */
+	static Item di(String id) {
+		return id.equals("pistola_tiro") ? PISTOLA : id.equals("carabina_tiro") ? CARABINA : FUCILE;
+	}
+
+	static Item scatola(String id) {
+		return id.equals("scatola_tiro") ? SCATOLA_TIRO : SCATOLA_CACCIA;
+	}
+
+	@Override
+	public void onInitialize() {
+		TrapaniItems.nascondi(CARTA); // it has a name on it, or it is nothing
+		ArmiSuoni.register();
+		Messaggi.register();
+		Interruttori.register();
+		Carte.register();
+		Portafoglio.register();
+		ServerPlayNetworking.registerGlobalReceiver(Messaggi.Lascia.TYPE, (m, context) -> Sparo.lascia(context.player(), m.yaw(), m.pitch()));
+		ServerPlayNetworking.registerGlobalReceiver(Messaggi.Carica.TYPE, (m, context) -> InMano.ricarica(context.player()));
+		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+			if (level.dimension() == TrapaniWorld.LEVEL) {
+				InMano.tick(level, level.getGameTime());
+			}
+		});
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+			InMano.clear();
+			Sparo.clear();
+		});
+		comandi();
+	}
+
+	private static void comandi() {
+		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("armi").requires(TrapaniCommands.ADMIN).executes(c -> {
+			for (Parte p : Parte.values()) {
+				boolean on = p.acceso(), written = p.scritto(TrapaniConfig.get().weapons);
+				c.getSource().sendSuccess(() -> Component.translatable("trapani_mafia.forze.stato." + (on ? "acceso" : written && TrapaniConfig.get().weapons.enabled ? "scuola" : "spento"), Component.translatable(p.key())).withStyle(on ? ChatFormatting.GREEN : ChatFormatting.GRAY), false);
+			}
+			return 1;
+		}).then(Commands.literal("livello").then(Commands.argument("quale", StringArgumentType.word()).suggests((c, b) -> {
+			for (Parte.Livello l : Parte.Livello.values()) {
+				b.suggest(l.name().toLowerCase(java.util.Locale.ROOT));
+			}
+			return b.buildFuture();
+		}).executes(c -> {
+			Parte.Livello l = java.util.Arrays.stream(Parte.Livello.values()).filter(x -> x.name().equalsIgnoreCase(StringArgumentType.getString(c, "quale"))).findFirst().orElse(null);
+			if (l == null) {
+				c.getSource().sendFailure(Component.translatable("trapani_mafia.forze.stato.nessuno", StringArgumentType.getString(c, "quale")));
+				return 0;
+			}
+			l.scrivi(TrapaniConfig.get().weapons);
+			TrapaniConfig.salva();
+			Interruttori.cambia(c.getSource().getServer());
+			c.getSource().sendSuccess(() -> Component.translatable("trapani_mafia.armi.livello.ora", Component.translatable(l.key())), true);
+			return 1;
+		}))).then(Commands.literal("documento").then(Commands.argument("quale", StringArgumentType.word()).suggests((c, b) -> {
+			for (Documento d : Documento.values()) {
+				b.suggest(d.id());
+			}
+			return b.buildFuture();
+		}).executes(c -> {
+			ServerPlayer p = c.getSource().getPlayerOrException();
+			for (Documento d : Documento.values()) {
+				if (d.id().equals(StringArgumentType.getString(c, "quale"))) {
+					Carte.salva(p, Carte.di(p).rilascia(d, Carte.giorno(p)));
+					c.getSource().sendSuccess(() -> Component.translatable("trapani_mafia.armi.documento.dato", Component.translatable(d.key())), true);
+					return 1;
+				}
+			}
+			return 0;
+		}))).then(Commands.literal("suono").then(Commands.argument("cento", IntegerArgumentType.integer(0, 100)).executes(c -> {
+			TrapaniConfig.get().weapons.soundPercent = IntegerArgumentType.getInteger(c, "cento");
+			TrapaniConfig.salva();
+			c.getSource().sendSuccess(() -> Component.translatable("trapani_mafia.armi.suono", TrapaniConfig.get().weapons.soundPercent), true);
+			return 1;
+		}))).then(Commands.argument("parte", StringArgumentType.word()).suggests((c, b) -> {
+			for (Parte p : Parte.values()) {
+				b.suggest(p.id());
+			}
+			return b.buildFuture();
+		}).then(Commands.argument("acceso", BoolArgumentType.bool()).executes(c -> {
+			String id = StringArgumentType.getString(c, "parte");
+			boolean on = BoolArgumentType.getBool(c, "acceso");
+			Parte p = Parte.di(id);
+			if (p == null) {
+				c.getSource().sendFailure(Component.translatable("trapani_mafia.forze.stato.nessuno", id));
+				return 0;
+			}
+			p.scrivi(TrapaniConfig.get().weapons, on);
+			TrapaniConfig.salva();
+			Interruttori.cambia(c.getSource().getServer());
+			c.getSource().sendSuccess(() -> Component.translatable("trapani_mafia.forze.stato." + (on ? "acceso" : "spento"), Component.translatable(p.key())), true);
+			return 1;
+		})))));
+	}
+}

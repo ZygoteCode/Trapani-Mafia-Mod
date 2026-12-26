@@ -1,0 +1,226 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "scatola_caccia_in_mano",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 128,
+		"height": 128
+	},
+	"elements": [
+		{
+			"uuid": "6b91ef7a-fb78-426c-b5ce-d62eba4acf16",
+			"name": "scatola",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				2,
+				5,
+				4.75
+			],
+			"to": [
+				14,
+				12.5,
+				11.25
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						24,
+						15
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						48,
+						0,
+						61,
+						15
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						24,
+						0,
+						48,
+						15
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						61,
+						0,
+						74,
+						15
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						74,
+						0,
+						98,
+						13
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						98,
+						0,
+						122,
+						13
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "1fbd6ace-2e2b-40ac-8241-c3c1e3ee714d",
+			"name": "linguetta",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				7,
+				12.4,
+				4.65
+			],
+			"to": [
+				9,
+				12.55,
+				5.65
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						15,
+						4,
+						15.3
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						8,
+						15,
+						10,
+						15.3
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						4,
+						15,
+						8,
+						15.3
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						10,
+						15,
+						12,
+						15.3
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						16,
+						4,
+						18
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						4,
+						16,
+						8,
+						18
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"6b91ef7a-fb78-426c-b5ce-d62eba4acf16",
+		"1fbd6ace-2e2b-40ac-8241-c3c1e3ee714d"
+	],
+	"textures": [
+		{
+			"uuid": "98a0622d-0a11-4249-bb50-fdbcfcaadd5f",
+			"name": "scatola_caccia_in_mano.png",
+			"source": "data:image/png;base64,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",
+			"path": "",
+			"width": 128,
+			"height": 128,
+			"uv_width": 128,
+			"uv_height": 128,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

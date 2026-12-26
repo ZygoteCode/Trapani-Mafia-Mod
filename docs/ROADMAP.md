@@ -802,7 +802,7 @@ Le forze armate viste da chi ci abita accanto, e il servizio civile alla stessa 
 Un modulo con interruttori (`armi.*`, spento nella build pubblica e nella modalità scuola) per la parte civile e regolata delle armi: licenze, poligono, caccia, vigilanza e conseguenze. Gli oggetti sono inventati, senza modelli né dati reali; nessun colpo contro le persone; le organizzazioni non hanno armi; nessun esplosivo (i simulacri inerti dell'addestramento militare a parte).
 
 **Base e documenti**
-⏳ Interruttori, catalogo e documenti: la sezione `armi` della configurazione con `dannoAPersone=false` come default [AR-1, AR-3]; il catalogo delle armi in dati e le munizioni come conteggi [AR-2, AR-7]; i documenti nel telefono (porto di fucile per caccia e per uso sportivo, certificato di idoneità, tesserino) con scadenza di cinque cicli [AR-4]; la tabella di chi può portare cosa [AR-5]; i suoni sintetizzati [AR-6].
+✅ (26 dicembre 2026, v0.11.0; [ARMI.md](ARMI.md); cifre inventate, `verificato: false`) Interruttori, catalogo e documenti: la sezione `weapons` della configurazione con `dannoAPersone=false` come default [AR-1, AR-3]; il catalogo delle armi in dati e le munizioni come conteggi [AR-2, AR-7]; i documenti nel telefono (porto di fucile per caccia e per uso sportivo, certificato di idoneità, tesserino) con scadenza di cinque cicli [AR-4]; la tabella di chi può portare cosa [AR-5]; i suoni sintetizzati [AR-6].
 
 **Il percorso verso la licenza**
 ⏳ L'esame di abilitazione venatoria, la visita medica, la pratica in Questura con gli accertamenti dei Carabinieri [AR-8, AR-9, AR-10]; la catena dell'uso sportivo con la sezione del Tiro a Segno, il corso di sicurezza e il certificato [AR-11, AR-16].

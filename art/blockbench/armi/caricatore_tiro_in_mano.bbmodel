@@ -1,0 +1,320 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "caricatore_tiro_in_mano",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "a4607a25-38f3-4618-b7dd-9f257964e2c9",
+			"name": "corpo",
+			"origin": [
+				8,
+				4,
+				8
+			],
+			"rotation": [
+				8,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				7,
+				4,
+				6
+			],
+			"to": [
+				9,
+				11,
+				10
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						4,
+						14
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						8,
+						0,
+						16,
+						14
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						4,
+						0,
+						8,
+						14
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						16,
+						0,
+						24,
+						14
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						14,
+						4,
+						22
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						4,
+						14,
+						8,
+						22
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "09c98763-3a5c-41ed-83b5-adf4a827ec75",
+			"name": "fondello",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				6.7,
+				3.2,
+				5.5
+			],
+			"to": [
+				9.3,
+				4.1,
+				10.5
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						22,
+						5.2,
+						23.8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						12,
+						22,
+						22,
+						23.8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						6,
+						22,
+						11.2,
+						23.8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						22,
+						22,
+						32,
+						23.8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						24,
+						0,
+						29.2,
+						10
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						30,
+						0,
+						35.2,
+						10
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "e75ff25d-c934-40a7-94e3-d98432d0c35b",
+			"name": "colpo",
+			"origin": [
+				8,
+				4,
+				8
+			],
+			"rotation": [
+				8,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				7.6,
+				10.8,
+				6.5
+			],
+			"to": [
+				8.4,
+				11.5,
+				9
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						32,
+						22,
+						33.6,
+						23.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						36,
+						22,
+						41,
+						23.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						34,
+						22,
+						35.6,
+						23.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						41,
+						22,
+						46,
+						23.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						24,
+						1.6,
+						29
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						2,
+						24,
+						3.6,
+						29
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"a4607a25-38f3-4618-b7dd-9f257964e2c9",
+		"09c98763-3a5c-41ed-83b5-adf4a827ec75",
+		"e75ff25d-c934-40a7-94e3-d98432d0c35b"
+	],
+	"textures": [
+		{
+			"uuid": "aed8bd38-57f4-4ca4-9037-bbf3a0e88e32",
+			"name": "caricatore_tiro_in_mano.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAEHElEQVR4nO2Yz6sURxDHq2t692Xf01PEqxJjnsGY/yBnCd4UPXrPVZKbNwUDin+JQoIhMefgwYMEQgL+QPAHQU0QcvHtvt3pbvlWT+30zr5DQNn33K0PzM5M70zvfqurqrvLHd08npiZQErySYpzjmKMck4pzZz1e9znd/NZv9P7W5sHpW0YAg2qiiYxyi/ce/0fMfpPibxztB0j9Zjp/J3fcwcLglUkjpRiIWJWpBpJBQK8o2LR3hWv70B0n52cxxDaCMfTeLJOiXqc2xYNqyj9sxCuxshC3IwnqEFK0Xi39AwF72CUMcLeaf9EsTnQu3oAnlu8fCJWMWp81QBRWWA7ovi8celQ89z8aN+8fGjGMGI4SiIWowzWKhYvQGc495lpkhKN6kh1XLwJfCskj7CKU8OoOHH3lOjMxSetuCI/4Dhz8elMnsABUVXj8tI3OeozicsruMYzCw3+0gNAGwKtAcq4BmUi1LxQGi2HThsK6DoHEfJAmnoBpEIw2mAHDDwMFHYzB6Tmj6uIuVhuxP5y7cjcd9rHr9ePdrrP8Y0ZoF8xrVeV3I9CkKw/8EzDGkECQ7ipgRYJq3uX01g56t3E9vW3j6dt3cR48sKjmXfEoCmHAIDwWmaanBjhATBCiGmaDBeNzyMvf3duTi/zQJss2ymxFKvt3fUAEpycm4SH5g3PkhhhmO2QyGMQmmlx0fA0UIvRL72g6w0/fv+JXJdhop6AGUK9QdcWWPzoyMo6IORYx7og97E7sT/V9NmxL9JOC5nyeqdEWSbEsk3R0Hr04K/dGNj/jcdHFtuuBUB3sdOKxTknxTIHlMnwQ4JbV5+NX13hdcPhhyuHyTWx3s0FP1/9dEcv2su4zc9PJJ3mQJnoys3RTktgpduungEe3v9zT1vBr2/sm87zMQb659WLVhAzvfz7+Z4W8K6wxn0ewWbJ25CK62XF6xoAdPf6qwCX8Qo0068KXE5h0iDJUOfD5TcEd6erMqOX5bFlhctSV3nd3REudQ6YjrxcFWWhFcDdO/VVGkdsTpi26lrOuEe5Cnv0SVOtlcptiLS/V8nmBceG93LWYobT513e9WmxQ/uBgVEQDQklsii7wQPffCwLrjfDmrxn2r/uaWsUZEAGH3mKMe8SR+Mg92gfjgJ9efan9zJKvFVH2Y9D/FpVyZ9C3Y6aP7vPe2nL+7ZcuIBBchEz7/XVIHgIuz9EEp4vC51y3RgjFDUC3/yW1ARiotF2oMFaRRsDT8NRTSFkz8R9CKhbEPV8uwR/V9yz26dTv890949/aXsS6dx3v62O/xMRe5+LkeNJpLXe+7Psh4LvexYXq9hRWP6V7xx+XEea1EnK176ilcMjCbHLCQyGMAzDMAzDMAzDMAzDMAzDMAzDMAzDMAzDMAyDlom3qJCumI7iSRUAAAAASUVORK5CYII=",
+			"path": "",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

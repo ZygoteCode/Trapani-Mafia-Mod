@@ -55,8 +55,10 @@ class ContenutiTest {
 				continue; // documentary pages with sources may quote the name of the organisation, as in the slogans of the marches against it
 			}
 			String text = Files.readString(p, StandardCharsets.UTF_8).toLowerCase(Locale.ROOT);
+			// the module of who has a licence (phase 29) names what one shoots at paper with, and nothing else of the list; what it may not say is in ArmiBaseTest
+			boolean licensed = p.toString().replace('\\', '/').contains("features/armi/");
 			for (String w : NEVER) {
-				if (text.contains(w)) {
+				if (text.contains(w) && !(licensed && w.equals("pistola"))) {
 					found.add(p.getFileName() + ": " + w);
 				}
 			}

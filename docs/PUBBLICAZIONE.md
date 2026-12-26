@@ -26,6 +26,7 @@ Modrinth: Adventure, Social, Worldgen (la città), Game Mechanics; loader Fabric
 1. `./gradlew.bat test` tutto verde, e l'autotest del gioco (`docs/TESTING.md`) su una build pulita.
 2. `ProvenienzaTest`: ogni file distribuito ha fonte e licenza (`docs/PROVENIENZA.json`).
 3. `ContenutiTest` e `NomiBloccatiTest`: nessun nome reale di capi, riti, armi o droghe nelle parole del gioco.
+   Il modulo delle armi civili ([ARMI.md](ARMI.md)) nel jar è **spento** finché chi gioca non lo accende (`Weapons.enabled` vale come `isDevelopmentEnvironment()`): nella pagina va descritto come «caccia regolata e tiro sportivo, facoltativi». Le regole di moderazione di CurseForge per Minecraft vanno rilette prima di caricare.
 4. `MigrazioniTest`: i salvataggi delle versioni precedenti si caricano.
 5. Il `CHANGELOG.md` della versione e le immagini della pagina (dalle anteprime in `reports/`).
 6. La prova su server dedicato (fase 33) richiede di accettare l'EULA di Minecraft: lo fa il proprietario, non il codice.
