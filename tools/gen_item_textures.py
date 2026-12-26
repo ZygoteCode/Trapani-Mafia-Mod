@@ -1159,6 +1159,32 @@ def constatazione_amichevole():
     return s
 
 
+def tessera_sanitaria():
+    """The health card (phase 27 [OS-10]): like no real one, a teal band, a chip, two lines of writing."""
+    s = Sprite(271)
+    s.rect(1, 4, 14, 12, (226, 238, 240))
+    s.rect(1, 4, 14, 6, (42, 142, 150))
+    s.rect(2, 5, 6, 5, (214, 240, 240))
+    s.rect(3, 8, 5, 10, (220, 186, 96)); s.px(4, 9, (170, 134, 58))
+    s.rect(7, 8, 12, 8, (96, 116, 124)); s.rect(7, 10, 11, 10, (140, 158, 164))
+    s.px(12, 5, (255, 255, 255)); s.px(11, 5, (255, 255, 255)); s.px(13, 5, (255, 255, 255))
+    s.outline((52, 82, 90))
+    return s
+
+
+def scatola_farmacia():
+    """The box of the chemist's (phase 27 [OS-11]): white, a green band, the label where the hours are written by hand. No name on it."""
+    s = Sprite(272)
+    for y in range(3, 6):
+        for x in range(3 + (5 - y), 13 - (y - 3) // 2):
+            s.px(x, y, (246, 246, 240))
+    s.rect(2, 6, 9, 13, (238, 238, 232)); s.rect(10, 6, 13, 13, (206, 210, 206))
+    s.rect(2, 7, 9, 8, (56, 158, 96)); s.rect(10, 7, 13, 8, (40, 124, 74))
+    s.rect(3, 10, 8, 12, (250, 244, 214)); s.rect(4, 11, 7, 11, (90, 96, 130)); s.px(4, 10, (90, 96, 130)); s.px(6, 12, (90, 96, 130))
+    s.outline((82, 98, 90))
+    return s
+
+
 def pacco_consegna():
     """The parcel of a courier round (phase 19 [UL-40]): a box of brown cardboard seen at three quarters, the tape across it, the white label of the address."""
     s = Sprite(102)
@@ -1341,6 +1367,7 @@ ITEMS = {
     },
     "economy": {"mazzo_fiori": mazzo_fiori, "profumo": profumo, "copia_chiavi": copia_chiavi, "pupo": pupo, "strummula": strummula, "coffa": coffa, "pallone": pallone},
     "provincia": {"annaffiatoio": annaffiatoio},
+    "sanita": {"tessera_sanitaria": tessera_sanitaria, "scatola_farmacia": scatola_farmacia},
     "usi": {"corallo_grezzo": corallo_grezzo, "lamina_rame": lamina_rame, "ciondolo_corallo": ciondolo_corallo},
 }
 

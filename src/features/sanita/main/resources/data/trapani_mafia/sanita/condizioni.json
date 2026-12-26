@@ -2,6 +2,7 @@
 	"nota": "Le condizioni di [OS-1]: parole da sala d'attesa e numeri del gioco. Livelli, durate ed esiti sono ipotesi dichiarate, senza valore clinico; i cinque codici sono quelli numerici del triage italiano.",
 	"verificato": false,
 	"condizioni": [
+		{"id": "controllo", "livello": 5, "voce": "malessere", "sintomi": [], "ore": 4, "rete": "generale", "esami": ["prelievo"], "esito": "dimissione", "giorni": 0, "segno": "", "cura": "", "diventa": "", "dopo": 0, "chi": "sportello"},
 		{"id": "botta", "livello": 5, "voce": "male", "sintomi": ["dolore"], "ore": 8, "rete": "generale", "esami": ["radiografia"], "esito": "dimissione", "giorni": 0, "segno": "", "cura": "dolore", "diventa": "", "dopo": 0, "chi": "tutti"},
 		{"id": "ferita", "livello": 4, "voce": "male", "sintomi": ["dolore"], "ore": 14, "rete": "generale", "esami": [], "esito": "dimissione", "giorni": 0, "segno": "fascia", "cura": "pomata", "diventa": "", "dopo": 0, "chi": "tutti"},
 		{"id": "scottatura", "livello": 4, "voce": "male", "sintomi": ["dolore"], "ore": 14, "rete": "generale", "esami": [], "esito": "dimissione", "giorni": 0, "segno": "fascia", "cura": "pomata", "diventa": "", "dopo": 0, "chi": "tutti"},

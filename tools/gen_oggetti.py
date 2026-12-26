@@ -1113,6 +1113,43 @@ def pacco():
 
 
 @thing("dritto")
+def tessera_sanitaria():
+    """The health card: a teal band, the chip, two lines; like no real one."""
+    t = Thing("tessera_sanitaria", 2710, 64)
+
+    def card(side, i, j, w, h):
+        if side == "back" and 1 <= j <= 2:
+            return hexc("#30383C")
+        if side != "front":
+            return shade(hexc("#E2EEF0"), SIDES.get(side, 1.0))
+        if j <= 1:
+            return hexc("#D6F0F0") if j == 1 and 1 <= i <= 4 else hexc("#2A8E96")
+        if 1 <= i <= 3 and 3 <= j <= 4:
+            return hexc("#AA863A") if i == 2 and j == 4 else hexc("#DCBA60")
+        return hexc("#60747C") if j == 3 and 5 <= i <= w - 2 else hexc("#8C9EA4") if j == 5 and 1 <= i <= w - 3 else hexc("#E2EEF0")
+    t.box("carta", (3.2, 5, 7.7), (9.6, 6.2, 0.5), card)
+    return t
+
+
+@thing("dritto")
+def scatola_farmacia():
+    """The box of the chemist's: white, a green band, a label written by hand; no name on it."""
+    t = Thing("scatola_farmacia", 2711, 64)
+
+    def card(side, i, j, w, h):
+        if side in ("up", "down"):
+            return shade(hexc("#F6F6F0"), SIDES.get(side, 1.0))
+        if 1 <= j <= 2:
+            return shade(hexc("#389E60"), SIDES.get(side, 1.0))
+        if side == "front" and 1 <= i < w - 1 and 4 <= j <= 6:
+            return hexc("#5A6082") if j == 5 and 2 <= i < w - 2 or j == 4 and i == 2 else hexc("#FAF4D6")
+        return shade(hexc("#EEEEE8"), SIDES.get(side, 1.0))
+    t.box("scatola", (4.2, 3, 6.4), (7.6, 8.4, 3.2), card)
+    t.box("linguetta", (6.6, 11.35, 7.7), (2.8, 0.2, 1.9), plain("#DCDCD2"))
+    return t
+
+
+@thing("dritto")
 def pizzino():
     """A slip of paper folded small, closed with tape."""
     t = Thing("pizzino", 3131, 64)

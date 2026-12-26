@@ -22,8 +22,10 @@ import java.util.List;
  * The surgery that really works (phase 16 [NC-56]): a doctor or a nurse of the town visits whoever asks. Who is hurt or ill pays the ticket and is
  * treated: health back, the bad effects gone; who is well is sent home with a smile and pays nothing.
  */
-final class Ambulatorio implements DialogueOptions.Provider {
+public final class Ambulatorio implements DialogueOptions.Provider {
 	static final long TICKET = 1_800;
+	/** Who is not to be asked for a visit though they have the trade: whoever is on duty in a hospital (phase 27). */
+	public static volatile java.util.function.Predicate<java.util.UUID> altrove = id -> false;
 
 	static void register() {
 		DialogueOptions.register(new Ambulatorio());
@@ -45,7 +47,7 @@ final class Ambulatorio implements DialogueOptions.Provider {
 
 	@Override
 	public void collect(ServerPlayer p, CittadinoEntity npc, Resident r, List<DialogueOptions.Option> out) {
-		if (r.profession() == Profession.MEDICO || r.profession() == Profession.INFERMIERE) {
+		if ((r.profession() == Profession.MEDICO || r.profession() == Profession.INFERMIERE) && !altrove.test(r.id())) {
 			out.add(new DialogueOptions.Option("visita", Component.translatable("trapani_mafia.ambulatorio.chiedi"), 12));
 		}
 	}

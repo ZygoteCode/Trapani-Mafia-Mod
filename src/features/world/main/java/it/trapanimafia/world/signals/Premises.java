@@ -15,8 +15,11 @@ import it.trapanimafia.world.gen.Houses;
 import it.trapanimafia.world.gen.OurPlaces;
 import it.trapanimafia.world.gen.interior.Chiesa;
 import it.trapanimafia.world.gen.interior.Interior;
+import it.trapanimafia.world.gen.interior.Ospedale;
+import it.trapanimafia.world.gen.interior.Trade;
 import it.trapanimafia.world.gen.monument.Column;
 import it.trapanimafia.world.gen.monument.Monument;
+import it.trapanimafia.world.gen.monument.PiantaPronto;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -200,8 +203,10 @@ public final class Premises {
 			if (at.worship) {
 				benches(monument, y, guests);
 			}
-			monument.posts().forEach(p -> posts.add(new Spot(p[0], y, p[1], p[2], false)));
-			monument.guests().forEach(p -> guests.add(new Spot(p[0], y, p[1], p[2], p[3] == 1)));
+			if (bd.osmRef() != PiantaPronto.OSM) { // who works there and who waits there is told by the shifts of the hospital (phase 27)
+				monument.posts().forEach(p -> posts.add(new Spot(p[0], y, p[1], p[2], false)));
+				monument.guests().forEach(p -> guests.add(new Spot(p[0], y, p[1], p[2], p[3] == 1)));
+			}
 		} else if (Facades.grammar(bd.kind())) {
 			Lot door = at.lot >= 0 ? bd.lots().get(at.lot) : Houses.nearestDoor(bd, at.x, at.z);
 			if (door == null) {
@@ -209,7 +214,9 @@ public final class Premises {
 			}
 			int li = bd.lots().indexOf(door), y = CityTerrain.lotY(data, index, b, li) + 1;
 			for (Interior in : Houses.of(data, index, b).lot(li).inside()) {
-				if (in.trade != null) {
+				if (in.trade == Trade.OSPEDALE) {
+					ospedale(in, y, posts, guests);
+				} else if (in.trade != null) {
 					add(posts, in.posts, y, false);
 					add(guests, in.customers, y, true);
 				}
@@ -222,6 +229,17 @@ public final class Premises {
 			}
 		}
 		return new Place(at.ref, List.copyOf(posts), List.copyOf(guests.size() > MOST ? guests.subList(0, MOST) : guests));
+	}
+
+	/** Of a hospital only the clinics, the offices and the seats of the halls: the emergency room and the wards have shifts of their own (phase 27 [NC2-22]). */
+	private static void ospedale(Interior in, int y, List<Spot> posts, List<Spot> guests) {
+		var rooms = Ospedale.camere(in);
+		java.util.function.BiPredicate<int[], java.util.Set<Ospedale.Stanza>> is = (p, kinds) -> {
+			var room = rooms.get(in.at(p[0], p[1], 0));
+			return room != null && kinds.contains(room.stanza());
+		};
+		add(posts, in.posts.stream().filter(p -> is.test(p, java.util.Set.of(Ospedale.Stanza.AMBULATORIO, Ospedale.Stanza.UFFICIO, Ospedale.Stanza.MEDICI))).toList(), y, false);
+		add(guests, in.customers.stream().filter(p -> is.test(p, java.util.Set.of(Ospedale.Stanza.ATRIO, Ospedale.Stanza.CUP, Ospedale.Stanza.BAR, Ospedale.Stanza.PRELIEVI, Ospedale.Stanza.ATTESA))).toList(), y, true);
 	}
 
 	private static void add(List<Spot> out, List<int[]> places, int y, boolean seats) {

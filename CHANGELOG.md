@@ -9,6 +9,12 @@
 - **Le postazioni vere** del 118 in tutta la provincia, con la cabina, le divise appese e il mezzo pronto. D'estate, ogni tanto, manca il medico.
 - **Sette ospedali in cui si entra davvero**: atrio, CUP, bar, cappella, ambulatori, reparti ai piani con l'ascensore, sale operatorie, il nido. Le sagome sono quelle vere, dentro è tutto inventato.
 - **Il pronto soccorso del Sant'Antonio Abate nell'ex chiesa**: la sala d'attesa sotto la volta, il triage, otto letti di osservazione, radiologia e TAC. Fuori la pensilina delle ambulanze, il piazzale, il cantiere con la gru.
+- **Il triage, con il numero**: si aspetta davvero, dietro a chi sta peggio. Da seduti passa prima, e chi ti sta accanto ha sempre una storia.
+- **Visita, esami, referto**: si segue il proprio numero da una stanza all'altra. La TAC fa rumore, l'infermiera dice sempre «un pizzico».
+- **Il ricovero**: un letto vero, il giro dei medici, la pastina in brodo, le visite dalle 13:30. Puoi restare, far passare i giorni, o firmare e andartene.
+- **L'infermiera della mattina è sempre la stessa**: chi lavora in ospedale ha un nome, un turno e un posto.
+- **L'app Salute**: referti in parole semplici, ricetta, tessera sanitaria, orari di visita. E l'elenco di quello che preferisci non vedere.
+- **La farmacia di turno**: di notte si suona, e dallo sportello esce una mano.
 - **Una sirena dietro di te**: accosta. Nessuno ti multa, ma se resti in mezzo qualcuno lo racconta.
 
 ### Lo Stato contro le mafie (fase 13)

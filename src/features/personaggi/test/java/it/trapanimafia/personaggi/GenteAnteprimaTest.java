@@ -200,6 +200,31 @@ class GenteAnteprimaTest {
 				}
 			}
 		}
+		// who works and who waits in a hospital: TRAPANI_OSPEDALE="sant_antonio_abate" (phase 27)
+		String hospital = System.getenv("TRAPANI_OSPEDALE");
+		if (hospital != null && !hospital.isBlank()) {
+			java.util.Set<java.util.UUID> taken = new java.util.HashSet<>();
+			for (var u : it.trapanimafia.sanita.OspedaleGente.di(hospital, day, CityCalendar.hour(clock))) {
+				if (u.x() < x0 || u.x() >= x1 || u.z() < z0 || u.z() >= z1) {
+					continue;
+				}
+				Resident r = all.stream().flatMap(g -> g.census().residents().stream()).filter(q -> q.identity().age() >= u.da() && q.identity().age() <= u.a() && !taken.contains(q.id()))
+						.min(java.util.Comparator.comparingLong(q -> Math.floorMod(q.id().getLeastSignificantBits() ^ (long) (u.x() * 31 + u.z()), 1_000_003L))).orElse(null);
+				if (r == null) {
+					continue;
+				}
+				taken.add(r.id());
+				Resident.Identity who = r.identity();
+				var dress = u.abito() != null ? u.abito() : Vestire.per(r.profession(), Activity.PASSEGGIATA, who.female(), who.age(), who.index());
+				Map<String, Object> o = person(r, "WORK", new int[] {0, 0}, Aspetto.of(Vestire.look(r, dress, day)), null, null, null, u.gesto());
+				o.put("x", u.x());
+				o.put("y", u.y());
+				o.put("z", u.z());
+				o.put("fisso", (u.way() * 90 + 180) % 360);
+				o.put("siede", u.siede());
+				out.add(o);
+			}
+		}
 		// some people one wants to see standing somewhere, by age and by what they do: TRAPANI_GRUPPO="x,z,yaw,from,to,how many,SCHOOL;...", and at the end if wanted an outfit and what is in the hand: ",ABITO_SCURO,FASCICOLO"
 		String groups = System.getenv("TRAPANI_GRUPPO");
 		for (String one : groups == null || groups.isBlank() ? new String[0] : groups.split(";")) {

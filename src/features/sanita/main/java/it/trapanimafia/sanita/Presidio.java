@@ -58,7 +58,10 @@ public record Presidio(String id, String comune, String nome, String breve, List
 
 	/** The nearest one with something, as the crow flies; the others of the same island first. */
 	public static Presidio vicino(double x, double z, String rete) {
-		Presidio best = null;
+		Presidio best = tutti().stream().filter(p -> p.isola && p.km(x, z) < 20).findFirst().orElse(null);
+		if (best != null) {
+			return best;
+		}
 		for (Presidio p : tutti()) {
 			if (p.reti.contains(rete) && !p.isola && (best == null || p.km(x, z) < best.km(x, z))) {
 				best = p;

@@ -52,7 +52,21 @@ Sette presìdi, con il nome che hanno negli atti della Regione. **Le sagome sono
 - `Reparti`: legge la pianta e dice dove sono letti, lettini, macchine, sedie e chi ci lavora.
 - Nell'atrio di Marsala una lapide dice in una frase chi ricorda il nome dell'ospedale.
 
+## Dalla porta del pronto soccorso alla farmacia
+Tutto in `sanita/pronto.json` è regola di gioco (`verificato: false`); i cinque codici numerici sono quelli italiani.
+
+- **Il triage** (`TriageSala`): si parla con l'infermiere allo sportello, che dà un numero e un codice da 1 a 5. La coda non è finta: `TriageSala.giornata` calcola la giornata intera di ogni ospedale (chi arriva a che ora, con che codice, quanti medici ci sono) e l'attesa è quella di chi arriva in quel momento. Il codice 1 entra subito, il 2 entro un quarto d'ora. Nel gioco i minuti diventano secondi, e da seduti passano prima. Il codice bianco paga un ticket; chi non ha soldi non paga.
+- **Il percorso** (`Percorso`, `Accoglienza`): attesa, visita, esami, risultati, esito. Chi è in piedi segue il numero da una stanza all'altra e parla con chi lo aspetta; chi è arrivato in barella viene portato, e chiude e apre gli occhi. Chi se ne va perde il numero, e nient'altro.
+- **Gli esami** durano pochi secondi e si vedono dagli occhi del paziente: un ronzio, una lampada, la voce del tecnico, il lettino che entra nell'anello. «Ho un po' paura» è una risposta possibile, e cambia quello che ti dicono.
+- **L'osservazione breve e il ricovero** (`Degenza`): un letto vero in un reparto vero. Una giornata dura un minuto e un quarto: la sveglia, il giro dei medici, il pranzo, la visita di chi ti vuole bene, la sera. Si può restare, far passare il tempo, o firmare e andare.
+- **Chi ci lavora** (`Personale`, `Turni`): un nome per ogni posto e per ogni turno (7-14, 14-21, 21-7), scelto tra i residenti con quel mestiere. L'infermiera della mattina è sempre la stessa. Sportelli e macchine hanno orari d'ufficio; il triage e un medico ci sono sempre.
+- **Chi aspetta e chi è a letto**: tante persone quante ne dice la coda, dodici storie diverse (`Storie`), un bicchiere d'acqua da portare. Nei reparti qualche letto è occupato; in pediatria no.
+- **La lettera e l'app Salute** (`PaginaSalute`): i referti in parole semplici, la ricetta, la farmacia di turno, la tessera sanitaria, gli orari di visita. I referti li vede solo chi li ha; si possono far leggere in famiglia.
+- **Le farmacie** (`Farmacia`): la ricetta è nella tessera; si riceve una scatola senza nome («come da ricetta») che accorcia la convalescenza. Di notte una sola è aperta, una settimana per una: si suona e una mano esce dallo sportello.
+- **Che cosa si preferisce non vedere** (`Tutela`): nell'app, ognuno per sé: senza cure (si legge solo «sei stato curato»), senza sirene, senza lutti, senza avvisi prima delle scene.
+
 ## Prove e anteprime
+- `PercorsoTest`: le attese di una settimana intera restano credibili (a Trapani 94 persone al giorno, 47 minuti in media), il codice 2 non aspetta più di un quarto d'ora, ogni condizione ha il suo percorso. `AccoglienzaTest`: c'è una frase per ogni cosa che può succedere, c'è qualcuno a ogni ora in ogni ospedale, ogni passo ha la sua stanza a Trapani e a Marsala; scrive le pagine da guardare con `tools/preview_casa.py`.
 - `RepartiTest`: ogni ospedale ha le stanze che servono con quello che ci deve stare, i corridoi arrivano ovunque, i reparti sono ai piani che le tabelle dicono; a Trapani i letti di osservazione sono otto.
 - `TRAPANI_PAESE="sanita/ingressi/<presidio>"` mette pensiline e insegne in un'anteprima.
 - `SanitaTest`, `AccessoTest`, `PostazioniTest`, `Pagina118Test`, `SintomiSchermoTest`; `AvvioTest` controlla che la mod parta.

@@ -1,0 +1,226 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "scatola_farmacia_in_mano",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "3c258c0d-43dd-4fef-a666-4282e14f06b4",
+			"name": "scatola",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				4.2,
+				3,
+				6.4
+			],
+			"to": [
+				11.8,
+				11.4,
+				9.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						7.6,
+						8.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						16,
+						0,
+						19.2,
+						8.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						8,
+						0,
+						15.6,
+						8.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						20,
+						0,
+						23.2,
+						8.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						9,
+						7.6,
+						12.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						8,
+						9,
+						15.6,
+						12.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "fe5003d0-df0f-4c60-b40d-4c20e5b698dc",
+			"name": "linguetta",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				6.6,
+				11.35,
+				7.7
+			],
+			"to": [
+				9.4,
+				11.55,
+				9.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						13,
+						2.8,
+						13.2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						6,
+						13,
+						7.9,
+						13.2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						3,
+						13,
+						5.8,
+						13.2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						8,
+						13,
+						9.9,
+						13.2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						16,
+						9,
+						18.8,
+						10.9
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						19,
+						9,
+						21.8,
+						10.9
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"3c258c0d-43dd-4fef-a666-4282e14f06b4",
+		"fe5003d0-df0f-4c60-b40d-4c20e5b698dc"
+	],
+	"textures": [
+		{
+			"uuid": "331e3f07-4e60-4a92-bc89-3d8d73e63023",
+			"name": "scatola_farmacia_in_mano.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAC6ElEQVR4nO2WvW7VQBCFz67Xf8kNFIQidRQlioQU3oOKEmqEREvHY9DS08MT0ESKqGhTE4SUiBTJ/bF9vTvojOOk4QF8xXzS2l5775XPzJlZu6urX1LXFRaLJbz3EBEURY4QcjRNgxgTnHNYr9cgPIcQ0HWdzvu+1zkHn2VZpvfHtQcHxw4TJrz48gFIAngHH/xw1ztInyBJkJoOcA7Oe6Q+IqsLSB/huCYJJCYdLh+Ep7a//3NfBEydwIOvgmY5dT1EAB4o2BcZUuvgMq8Bycqg4gmfAwkQj9j1cAwiAxUyDQh/C/7XxHHz+bW+Jq1PO9P+gEPXtRqMm5u5LkwpYmdnhtWqUWsXRaElc3t7q8FjqXjv7u9zcN3+/tGkS8CzluvsCm/efURIv+HWF0D3E4/rG+R5fhcQQVVVWK97pJRUZKL9RVRoWZZMvl6zB3TdGqvVSp9PncCXZLODA96+/6ovLSni86fXmkGOra0tLBYLFTpk2iPGHs4FvUexdEfbduqiPB9qn86YOu7y8kKePlpq/aYYkUQQmPWUcD3f0azT2hTH66oqVSB3DQaLGeeZgRozzh2BtG2Lo6Nnk45CoM3/zGeIMWqmmbW2HbYwkQiRhPm8ubP3sE0ulystCWabJTH2BM5H4XTGJpSAp2AOih8F0e4MCOfUsL29rf2Aonm/rmtdx+xTLK/Hmueca0PIdP3UcW3byJi9oXs/fMiQ09Nv2iNoa66heIrUHzuHk5Nj9H3UNWdn3/U5G+vLl68mbf0RzwMzxy+/B/GiTW4YUQPDzk6XLJfDF2NZFhqUpmk1ELPZ7K58hvmmEMbsh8B9u1M7l2V1HxRmk1anYH4D0N4cFMqGuLe3vzlq/4Hn/seMkjwvVByh+JHR/gwCs8vg0BlshpuOOz//IVVVqBjamQFg1nd3n9xvbxR7ePh8ozNtGIZhGIZhGIZhGIZhGIZhGIZhGIZhGIZhGIZhGIZhGIZhGIZh4D/hLyy3slM6BqXnAAAAAElFTkSuQmCC",
+			"path": "",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

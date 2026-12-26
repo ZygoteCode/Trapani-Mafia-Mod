@@ -1,0 +1,14 @@
+{
+	"nota": "Il pronto soccorso come regola di gioco: quanta gente arriva, quanto dura una visita, quanti medici ci sono. Numeri inventati, tarati perche' le attese somiglino a quelle che si raccontano; i cinque codici sono quelli numerici italiani, l'attesa del codice 1 e' nulla e quella del 2 non passa i 15 minuti (indicazioni nazionali del 2019). Gli orari di visita sono da confermare in ogni ospedale.",
+	"verificato": false,
+	"ore": [1.6, 1.2, 1.0, 0.8, 0.8, 1.0, 1.6, 3.0, 5.0, 6.4, 6.6, 6.2, 5.2, 4.4, 4.2, 4.4, 4.8, 5.2, 5.4, 5.2, 4.8, 4.0, 3.2, 2.4],
+	"codici": [2, 14, 34, 36, 14],
+	"durate": [80, 50, 38, 26, 18],
+	"grandezza": {"sant_antonio_abate": 1.0, "paolo_borsellino": 0.85, "vittorio_emanuele": 0.6, "abele_ajello": 0.55, "santo_spirito": 0.4, "vittorio_emanuele_iii": 0.2, "bernardo_nagar": 0.12},
+	"medici_giorno": {"sant_antonio_abate": 3, "paolo_borsellino": 3, "vittorio_emanuele": 2, "abele_ajello": 2, "santo_spirito": 1, "vittorio_emanuele_iii": 1, "bernardo_nagar": 1},
+	"medici_notte": {"sant_antonio_abate": 2, "paolo_borsellino": 2, "vittorio_emanuele": 1, "abele_ajello": 1, "santo_spirito": 1, "vittorio_emanuele_iii": 1, "bernardo_nagar": 1},
+	"visite": [[13.5, 14.5], [18.0, 19.0]],
+	"visitatori": 2,
+	"giorno_di_reparto": 1500,
+	"ticket_ricetta": 300
+}

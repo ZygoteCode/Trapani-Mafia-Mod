@@ -22,6 +22,12 @@ public final class SanitaFeature implements ModInitializer {
 		SanitaSuoni.register();
 		SaluteServer.register();
 		Telefonata.register();
+		SanitaOggetti.register();
+		PaginaSalute.register();
+		OpzioniOspedale.register();
+		Farmacia.register();
+		// whoever works in a hospital is spoken to about the hospital: the visit for a fee is that of the surgeries of the town
+		it.trapanimafia.events.Ambulatorio.altrove = id -> Turni.ruolo(id) != null;
 		it.trapanimafia.vehicles.VehicleEntity.accompagna = Soccorsi::accompagna;
 		it.trapanimafia.vehicles.Precedenza.senzaSirene = p -> SaluteServer.di(p).vuole(Tutela.SENZA_SIRENE);
 		it.trapanimafia.vehicles.Precedenza.ostacola = SanitaFeature::ostacola;
@@ -33,6 +39,10 @@ public final class SanitaFeature implements ModInitializer {
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
 				Soccorsi.tick(level);
+				Accoglienza.tick(level);
+				if (level.getGameTime() % 40 == 17) {
+					Turni.tick(level);
+				}
 				if (level.getGameTime() % 20 == 9) {
 					SaluteServer.secondo(level);
 				}
@@ -42,6 +52,9 @@ public final class SanitaFeature implements ModInitializer {
 			Soccorsi.clear();
 			SaluteServer.clear();
 			Telefonata.clear();
+			Accoglienza.clear();
+			Turni.clear();
+			PaginaSalute.clear();
 		});
 		TrapaniEvents.CITY_ENTERED.register((player, first) -> numero(player));
 		ServerPlayerEvents.JOIN.register(p -> {

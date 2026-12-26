@@ -1,0 +1,81 @@
+{
+ "textures": {
+  "0": "trapani_mafia:item/tessera_sanitaria_in_mano",
+  "particle": "trapani_mafia:item/tessera_sanitaria_in_mano"
+ },
+ "texture_size": [
+  64,
+  64
+ ],
+ "elements": [
+  {
+   "name": "carta",
+   "from": [
+    3.2,
+    5.0,
+    7.7
+   ],
+   "to": [
+    12.8,
+    11.2,
+    8.2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      2.4,
+      1.55
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      2.5,
+      0.0,
+      4.9,
+      1.55
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      5.0,
+      0.0,
+      5.125,
+      1.55
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      5.25,
+      0.0,
+      5.375,
+      1.55
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      0.0,
+      1.75,
+      2.4,
+      1.875
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      2.5,
+      1.75,
+      4.9,
+      1.875
+     ],
+     "texture": "#0"
+    }
+   }
+  }
+ ]
+}

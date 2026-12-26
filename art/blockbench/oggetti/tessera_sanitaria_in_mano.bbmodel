@@ -1,0 +1,142 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "tessera_sanitaria_in_mano",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "d8c8be41-00af-4c4e-859e-cf9b486fc74d",
+			"name": "carta",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				3.2,
+				5,
+				7.7
+			],
+			"to": [
+				12.8,
+				11.2,
+				8.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						9.6,
+						6.2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						20,
+						0,
+						20.5,
+						6.2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						10,
+						0,
+						19.6,
+						6.2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						21,
+						0,
+						21.5,
+						6.2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						7,
+						9.6,
+						7.5
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						10,
+						7,
+						19.6,
+						7.5
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"d8c8be41-00af-4c4e-859e-cf9b486fc74d"
+	],
+	"textures": [
+		{
+			"uuid": "19f060d9-6b94-4ae2-99aa-3495edf4c31c",
+			"name": "tessera_sanitaria_in_mano.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACBklEQVR4nO3Uv4rUUBQG8O8mN8lMZnVqH2BdtRFdn2AZF7RwFXTF0trKxkYQBBtFLCysLAVXl8XKV1h9A7URRNRaZp38uffmyjk7s/55AiPfD0KSyZ2Q7+ScmBOPnkSTpoghIHYdRGItYoxAF2CyHNF7vNq8iC4E2CxDCEG3JDGQZWma6nme56iqCm3bYvXYUYMesBJu+/o1ZPLwsxmGwyEuPX0GKQqkMM5pMa5e3oQxBl3X6V7snwc5Orjh1vYLLUBfmG/TH7FpGg1WFIW+SeccytEIdVVpSCnK+tpk/w/z8H/c5LdCPH+5hbqucXpluRcdYL58n8bp7g0UeQrvI8zJB7j38LG2e5YX8L7FnVs34Z3TIkmbS8GkUEtLh1DXlf6+IG9frp05vtKLAljvPUbDDG923+HU6rJ2wf27t7ULJNhi08XybZjvZfidaw9GYvEdEHLcF1bme+fzOsKRNXz85JB9fY00TeaXDTbOTTTQzDkkSaLhsyzXqxJ40f5yHymeFMTaDH1hJdSVC+c1nLxd6dumrpGkqYbx3mFYHsZsbw95UczXRR0JGKMjIeFl7lNrtSAx/hqJf50dj8f68KNyoOFDBMqyRNs0GljmfTAo8PbDe+0EGRnZZI0UoP3rA7pxdtKL2SciIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiL8d34CMUj7jaixfrEAAAAASUVORK5CYII=",
+			"path": "",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

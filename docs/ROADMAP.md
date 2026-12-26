@@ -708,7 +708,7 @@ La sanità trapanese come la vive chi ci abita: il 118, il pronto soccorso del S
 
 **Il pronto soccorso e le cure** [OS-6…OS-12]
 ✅ La destinazione giusta per ogni condizione, con i ripieghi quando un reparto è fermo per lavori [OS-6].
-⏳ Il pronto soccorso con triage a numeri, sala d'attesa e ticket del codice bianco [OS-7]; la sala d'attesa viva e gli otto posti di osservazione breve [OS-8]; visita ed esami (radiografia, prelievo, ecografia, TAC) come momenti rispettosi [OS-9]; l'app Salute con i referti in parole semplici [OS-10]; dimissione, ricetta generica e farmacia di turno [OS-11]; il ricovero in reparto con gli orari di visita [OS-12].
+✅ Il pronto soccorso con triage a numeri, coda calcolata sulla giornata vera, ticket del codice bianco [OS-7]; la sala d'attesa viva con dodici storie e gli otto posti di osservazione breve [OS-8]; visita ed esami (radiografia, prelievo, ecografia, TAC, elettrocardiogramma) come momenti rispettosi [OS-9]; l'app Salute con i referti in parole semplici [OS-10]; dimissione con la lettera, ricetta generica e farmacia di turno anche di notte [OS-11]; il ricovero in reparto con la giornata e gli orari di visita [OS-12] (26 dicembre 2026, vedi [SANITA.md](SANITA.md)).
 
 **Gli edifici** [OS-13…OS-16]
 ✅ Il Sant'Antonio Abate fuori e dentro: cinque livelli, corridoi e stanze, il pronto soccorso nell'ex chiesa con gli otto letti di osservazione, il piazzale, il cantiere dell'ampliamento [OS-14] (26 dicembre 2026; la pianta interna è inventata).
@@ -738,9 +738,9 @@ La sanità trapanese come la vive chi ci abita: il 118, il pronto soccorso del S
 ⏳ Il personale che manca e la voce dei lavoratori, raccontati con le fonti [OS-43]; la sanità nelle elezioni [OS-44]; il lutto e la camera ardente senza mai vedere il corpo [OS-45]; il referto, la polizia e le indagini [OS-46]; le maxi-emergenze [OS-47]; la sanità alle feste [OS-48].
 
 **Tutele e strumenti** [OS-49, OS-50]
-⏳ Accessibilità e avvisi sulle scene sensibili [OS-49]; l'anteprima della sanità senza il gioco (mappe, simulatore del pronto soccorso, rotte dell'elicottero) [OS-50].
+⏳ Accessibilità: ognuno sceglie dall'app Salute che cosa non vedere ✅; gli avvisi prima delle scene sensibili [OS-49]; l'anteprima della sanità senza il gioco (mappe, simulatore del pronto soccorso, rotte dell'elicottero) [OS-50].
 ✅ Chi scende, da che porta e chi resta a bordo, scelto dal percorso a piedi, sempre con un ripiego [NC2-18]; il trasferimento lungo con lo stacco, che si può rifiutare [NC2-19].
-⏳ Le stesse persone agli stessi posti in caserma, in ospedale e in istituto (fasi 26, 27 e 28) [NC2-22].
+⏳ Le stesse persone agli stessi posti in caserma ✅ e in ospedale ✅ (un nome per ogni posto e per ogni turno); in istituto con la fase 28 [NC2-22].
 
 ✅ Ambulanza con il vano sanitario e quattro livree, automedica, barella, cabina del 118 [NC3-231].
 ✅ Arredi dell'ospedale nelle stanze dei sette presìdi, con targhe, tabelle dei reparti e insegne [NC3-232] (26 dicembre 2026).
