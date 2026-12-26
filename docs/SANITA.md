@@ -89,7 +89,16 @@ Tutto in `sanita/pronto.json` è regola di gioco (`verificato: false`); i cinque
 - **Le farmacie** (`Farmacia`): la ricetta è nella tessera; si riceve una scatola senza nome («come da ricetta») che accorcia la convalescenza. Di notte una sola è aperta, una settimana per una: si suona e una mano esce dallo sportello.
 - **Che cosa si preferisce non vedere** (`Tutela`): nell'app, ognuno per sé: senza cure (si legge solo «sei stato curato»), senza sirene, senza lutti, senza avvisi prima delle scene.
 
+## Quello che conta di più
+- **L'operazione** (`Operazione`): il soffitto, la lampada, qualcuno con la mascherina, si conta da cinque, poi buio e il risveglio. Prima si avvisa, e si può saltare; chi non risponde viene saltato. Mai un corpo, mai uno strumento.
+- **Il cuore** (`ReteTempo`): a bordo dell'ambulanza esce la striscia dell'elettrocardiogramma, una linea uguale per tutti; una barra dice i minuti passati dal primo dolore. Chi arriva entro l'ora resta tre giorni, poi quattro, al massimo cinque: si guarisce sempre. Il letto è in terapia intensiva cardiologica, accanto ai monitor. A Castelvetrano c'è l'emodinamica.
+- **L'ictus** riguarda solo i residenti: chi li vede chiama, in ospedale c'è la stroke unit, poi si torna a casa col bastone. Alcune mattine li si trova in palestra con il fisioterapista.
+- **Il trauma grave**: una volta su tre l'operazione si fa a Palermo. Si va per l'autostrada, si dorme, si torna nel proprio ospedale per i giorni di riposo. I minuti sono una stima dalla distanza (`verificato: no`).
+- **Nascere**: le nascite del censimento (due per ciclo, già dalla fase 16) mandano la madre due giorni in ostetricia; all'ora delle visite il padre ha i fiori e una nonna i dolci. Se un giocatore aiuta una madre per strada il bambino nasce davvero e prende un nome. Una volta su quattro nasce in ambulanza.
+- **Chi accompagna** un residente sale davanti e scende al pronto soccorso.
+
 ## Prove e anteprime
+- `RetiTest`: i minuti, la via per Palermo, le sale con qualcuno dentro, i letti accanto ai monitor.
 - `PercorsoTest`: le attese di una settimana intera restano credibili (a Trapani 94 persone al giorno, 47 minuti in media), il codice 2 non aspetta più di un quarto d'ora, ogni condizione ha il suo percorso. `CasiTest`: quanti casi al giorno, nella stagione giusta, a Capodanno solo lievi, le frasi per tutti. `VitaOspedaleTest`: il parcheggio si riempie quando deve e mai con due auto nello stesso posto, il cantiere non sta su nessuna strada. `AccoglienzaTest`: c'è una frase per ogni cosa che può succedere, c'è qualcuno a ogni ora in ogni ospedale, ogni passo ha la sua stanza a Trapani e a Marsala; scrive le pagine da guardare con `tools/preview_casa.py`.
 - `RepartiTest`: ogni ospedale ha le stanze che servono con quello che ci deve stare, i corridoi arrivano ovunque, i reparti sono ai piani che le tabelle dicono; a Trapani i letti di osservazione sono otto.
 - `TRAPANI_PAESE="sanita/ingressi/<presidio>"` mette pensiline e insegne in un'anteprima; `TRAPANI_OSPEDALE=<presidio>` con `GenteAnteprimaTest` ci mette chi lavora e chi aspetta a quell'ora.

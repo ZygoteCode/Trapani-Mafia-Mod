@@ -13,7 +13,7 @@ import java.util.List;
  */
 public final class Percorso {
 	public enum Fase {
-		ATTESA, VISITA, ESAME, RISULTATI, ESITO, OSSERVAZIONE, OPERAZIONE, RICOVERO
+		ATTESA, VISITA, ESAME, RISULTATI, ESITO, OSSERVAZIONE, TRASFERIMENTO, OPERAZIONE, RICOVERO
 	}
 
 	/** One step: which, and for an examination which one. */
@@ -31,6 +31,7 @@ public final class Percorso {
 					case ELETTROCARDIOGRAMMA -> code <= 2 ? List.of(Stanza.CODICE_ROSSO, Stanza.VISITA) : List.of(Stanza.VISITA);
 				};
 				case OSSERVAZIONE -> List.of(Stanza.OSSERVAZIONE);
+				case TRASFERIMENTO -> List.of(Stanza.CODICE_ROSSO, Stanza.VISITA);
 				case OPERAZIONE -> List.of(Stanza.SALA_OPERATORIA);
 				case RICOVERO -> List.of(Stanza.DEGENZA);
 			};
@@ -50,6 +51,11 @@ public final class Percorso {
 	 * @param carried whether one is brought in on a stretcher: then nobody waits
 	 */
 	public static List<Tappa> di(Condizione c, boolean carried) {
+		return di(c, carried, false);
+	}
+
+	/** The same; {@code onward} when the operation is done in Palermo: one is taken there, and brought back for the days of rest. */
+	public static List<Tappa> di(Condizione c, boolean carried, boolean onward) {
 		List<Tappa> out = new ArrayList<>();
 		if (!carried && c.livello() > 1) {
 			out.add(t(Fase.ATTESA));
@@ -65,7 +71,7 @@ public final class Percorso {
 		if (c.esito() == Esito.OSSERVAZIONE) {
 			out.add(t(Fase.OSSERVAZIONE));
 		} else if (c.esito() == Esito.OPERAZIONE) {
-			out.add(t(Fase.OPERAZIONE));
+			out.add(t(onward ? Fase.TRASFERIMENTO : Fase.OPERAZIONE));
 		}
 		if (c.giorni() > 0) {
 			out.add(t(Fase.RICOVERO));
@@ -88,6 +94,7 @@ public final class Percorso {
 			case RISULTATI -> 360;
 			case ESITO -> 160;
 			case OSSERVAZIONE -> 1_000;
+			case TRASFERIMENTO -> 700;
 			case OPERAZIONE -> 520;
 			case RICOVERO -> c.giorni() * Degenza.giornoTick();
 		};

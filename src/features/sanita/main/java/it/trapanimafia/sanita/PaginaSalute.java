@@ -234,7 +234,7 @@ final class PaginaSalute implements Pagine.Libro {
 		Pagina.Penna w = corpo(new Pagina.Penna().titolo(t("lettera")), e, today);
 		Condizione c = Condizione.di(e.condizione());
 		if (c != null) {
-			w.riga().testo(t("indicazioni." + (c.livello() <= 2 ? "gravi" : c.livello() == 3 ? "serie" : "lievi")));
+			w.riga().testo(t("indicazioni." + (c.rete().equals("cuore") ? "cuore" : c.livello() <= 2 ? "gravi" : c.livello() == 3 ? "serie" : "lievi")));
 		}
 		if (!s.ricetta().isEmpty()) {
 			w.dato(t("ricetta"), Component.translatable("trapani_mafia.ospedale.cura." + s.ricetta())).piccolo(t("ricetta.nota")).tasto(t("tasto.farmacia"), book + ":farmacia");

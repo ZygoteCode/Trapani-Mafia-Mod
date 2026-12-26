@@ -48,7 +48,7 @@ public final class Turni {
 		final String presidio;
 		Ruolo ruolo;
 		Storie storia;
-		boolean degente, visita;
+		boolean degente, visita, nascita;
 		long visto;
 		BarellaEntity letto;
 
@@ -99,6 +99,12 @@ public final class Turni {
 	static boolean visita(UUID who) {
 		Persona p = di(who);
 		return p != null && p.visita;
+	}
+
+	/** Whether somebody is there for a child just born. */
+	static boolean nascita(UUID who) {
+		Persona p = di(who);
+		return p != null && p.nascita;
 	}
 
 	static boolean degente(UUID who) {
@@ -308,6 +314,7 @@ public final class Turni {
 			lavorano(city, p, near, day, hour);
 			aspettano(city, p, near, day, hour);
 			giacciono(city, p, near, day, hour);
+			palestra(city, p, near, day, hour);
 			fuoriOrario(city, p, near, hour);
 			chiama(city, p, near);
 		}
@@ -355,6 +362,9 @@ public final class Turni {
 			CittadinoEntity e = tiene(city, key, p, r, a.posto(), a.ruolo().abito(), a.ruolo().gesto(hour));
 			if (e != null) {
 				PRESENTI.get(key).ruolo = a.ruolo();
+				if (a.ruolo() == Ruolo.CHIRURGO) {
+					CitizenAccessories.part(e, a.ruolo().abito(), it.trapanimafia.personaggi.Accessorio.CUFFIA_SALA, null, null, a.ruolo().gesto(hour));
+				}
 			}
 		}
 	}
@@ -426,6 +436,29 @@ public final class Turni {
 		}
 	}
 
+	/** In the gym, in the mornings: those who are learning to walk again, some days after they have gone home (phase 27 [OS-23]). */
+	private static void palestra(ServerLevel city, Presidio p, List<ServerPlayer> near, long day, double hour) {
+		Sala room = hour >= 9 && hour < 12.5 && CityCalendar.weekday(day) < 6 ? Reparti.prima(p, Stanza.PALESTRA) : null;
+		if (room == null || lontano(near, room.x(), room.y(), room.z()) > VICINO) {
+			return;
+		}
+		List<Posto> places = new ArrayList<>(room.pezzi("cyclette"));
+		room.pezzi("spalliera_palestra").forEach(s -> places.add(new Posto("", s.davanti(1)[0], s.y(), s.davanti(1)[1], s.way() + 2 & 3)));
+		int k = 0;
+		for (Ricoveri.Ricovero o : Ricoveri.tornati(p, Ricoveri.ora(city.getServer()))) {
+			Resident r = ResidentsFeature.resident(o.chi());
+			if (r == null || k >= Math.min(2, places.size())) {
+				continue;
+			}
+			Posto at = places.get(k++);
+			String key = p.id() + "/palestra/" + o.chi();
+			CittadinoEntity e = tiene(city, key, p, r, new Posto("", at.x(), at.y(), at.z(), at.way()), null, null);
+			if (e != null) {
+				PRESENTI.get(key).visita = true;
+			}
+		}
+	}
+
 	/** Those of the town who have really been taken in: each in the same bed until they go home. @return the beds they have */
 	private static Set<Posto> ricoverati(ServerLevel city, Presidio p, List<ServerPlayer> near, Set<Posto> kept) {
 		Set<Posto> out = new HashSet<>();
@@ -435,7 +468,9 @@ public final class Turni {
 			if (r == null) {
 				continue;
 			}
-			List<Posto> beds = (c.giorni() > 0 ? Reparti.reparto(p, Percorso.reparto(c, p)).stream().filter(s -> s.stanza() == Stanza.DEGENZA) : Reparti.sale(p).stream().filter(s -> s.stanza() == Stanza.OSSERVAZIONE)).flatMap(s -> s.pezzi("letto_ospedale").stream())
+			Stanza watched = c.rete().equals("cuore") ? Stanza.UTIC : c.rete().equals("ictus") ? Stanza.STROKE : Stanza.DEGENZA;
+			boolean kind = Reparti.sale(p).stream().anyMatch(s -> s.stanza() == watched);
+			List<Posto> beds = (c.giorni() > 0 ? watched != Stanza.DEGENZA && kind ? Reparti.sale(p).stream().filter(s -> s.stanza() == watched) : Reparti.reparto(p, Percorso.reparto(c, p)).stream().filter(s -> s.stanza() == Stanza.DEGENZA) : Reparti.sale(p).stream().filter(s -> s.stanza() == Stanza.OSSERVAZIONE)).flatMap(s -> s.pezzi("letto_ospedale").stream())
 					.filter(b -> !kept.contains(b) && !out.contains(b)).toList();
 			if (beds.isEmpty()) {
 				continue;
@@ -444,9 +479,37 @@ public final class Turni {
 			out.add(bed);
 			if (lontano(near, bed.x(), bed.y(), bed.z()) < 22) {
 				corica(city, p.id() + "/ricovero/" + o.chi(), p, r, bed);
+				if (o.condizione().equals("travaglio")) {
+					parenti(city, p, r, bed);
+				}
 			}
 		}
 		return out;
+	}
+
+	/** Beside who has just had a child, at the hours of the visits: the father with the flowers, a grandmother with the pastries (phase 27 [OS-21]). */
+	private static void parenti(ServerLevel city, Presidio p, Resident mother, Posto bed) {
+		if (!Degenza.visita(CityCalendar.hour(city.getServer().overworld().getOverworldClockTime()))) {
+			return;
+		}
+		List<UUID> who = new ArrayList<>();
+		if (mother.family().spouse() != null) {
+			who.add(mother.family().spouse());
+		}
+		mother.family().parents().stream().limit(1).forEach(who::add);
+		int[][] at = {bed.davanti(2), bed.davanti(3)};
+		for (int k = 0; k < Math.min(2, who.size()); k++) {
+			Resident r = ResidentsFeature.resident(who.get(k));
+			if (r == null || !r.alive || !it.trapanimafia.residents.sim.PopulationDirector.walkable(city, new BlockPos(at[k][0], bed.y(), at[k][1]))) {
+				continue;
+			}
+			String key = p.id() + "/nascita/" + who.get(k);
+			CittadinoEntity e = tiene(city, key, p, r, new Posto("", at[k][0], bed.y(), at[k][1], bed.way() + 2 & 3), null, null);
+			if (e != null) {
+				PRESENTI.get(key).nascita = true;
+				CitizenAccessories.part(e, null, null, k == 0 ? it.trapanimafia.personaggi.Accessorio.BOUQUET : it.trapanimafia.personaggi.Accessorio.GUANTIERA_DOLCI, null, null);
+			}
+		}
 	}
 
 	/** Two at the most beside a bed at the hours of the visits: one on the chair of the room, one standing at the foot of the bed. */

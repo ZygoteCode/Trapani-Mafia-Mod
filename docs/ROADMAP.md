@@ -721,7 +721,7 @@ La sanità trapanese come la vive chi ci abita: il 118, il pronto soccorso del S
 ⏳ Il malore da sostanze senza istruzioni ✅, con il servizio per le dipendenze [OS-33].
 
 **Reparti e reti** [OS-20…OS-24]
-⏳ La chirurgia come momento rispettoso, dal punto di vista del paziente [OS-20]; nascere a Trapani [OS-21]; la rete dell'infarto con l'elettrocardiogramma a bordo e la UTIC [OS-22]; l'ictus e la stroke unit [OS-23]; il trauma grave e il trasferimento all'hub di Palermo [OS-24].
+✅ La chirurgia come momento rispettoso, dal punto di vista del paziente, con l'avviso e «salto» [OS-20]; nascere a Trapani, anche in ambulanza [OS-21]; la rete dell'infarto con l'elettrocardiogramma a bordo, i minuti e la UTIC [OS-22]; l'ictus, la stroke unit e la riabilitazione [OS-23]; il trauma grave e il trasferimento a Palermo [OS-24] (26 dicembre 2026). Il minigioco del chirurgo arriva con le carriere [OS-40].
 
 **Elisoccorso, isole e mare** [OS-25…OS-27]
 ⏳ L'elisoccorso con base, decollo, volo e atterraggio all'elisuperficie, come passeggero [OS-25]; le isole: Egadi, Pantelleria e l'ambulanza marina dell'ASP [OS-26]; il volo di notte, il vento e il ripiego con l'aereo militare [OS-27].
@@ -739,7 +739,7 @@ La sanità trapanese come la vive chi ci abita: il 118, il pronto soccorso del S
 ⏳ Il personale che manca e la voce dei lavoratori, raccontati con le fonti [OS-43]; la sanità nelle elezioni [OS-44]; il lutto e la camera ardente senza mai vedere il corpo [OS-45]; il referto, la polizia e le indagini [OS-46]; le maxi-emergenze [OS-47]; la sanità alle feste [OS-48].
 
 **Tutele e strumenti** [OS-49, OS-50]
-⏳ Accessibilità: ognuno sceglie dall'app Salute che cosa non vedere ✅; gli avvisi prima delle scene sensibili [OS-49]; l'anteprima della sanità senza il gioco (mappe, simulatore del pronto soccorso, rotte dell'elicottero) [OS-50].
+⏳ Accessibilità: ognuno sceglie dall'app Salute che cosa non vedere ✅; gli avvisi prima delle scene sensibili, con «salto» ✅ [OS-49]; l'anteprima della sanità senza il gioco (mappe, simulatore del pronto soccorso, rotte dell'elicottero) [OS-50].
 ✅ Chi scende, da che porta e chi resta a bordo, scelto dal percorso a piedi, sempre con un ripiego [NC2-18]; il trasferimento lungo con lo stacco, che si può rifiutare [NC2-19].
 ⏳ Le stesse persone agli stessi posti in caserma ✅ e in ospedale ✅ (un nome per ogni posto e per ogni turno); in istituto con la fase 28 [NC2-22].
 

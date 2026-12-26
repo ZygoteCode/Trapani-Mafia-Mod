@@ -93,6 +93,24 @@ public final class Ricoveri {
 		return indice().values().stream().filter(r -> r.presidio.equals(p.id()) && r.dentro(now)).toList();
 	}
 
+	/** Those who have come home from a hospital with a stick or a crutch, and go back there in the mornings to walk again. */
+	static List<Ricovero> tornati(Presidio p, double now) {
+		return indice().values().stream().filter(r -> r.presidio.equals(p.id()) && now >= r.a && now < r.segno && r.cosa() != null && (r.cosa().segno().equals("bastone") || r.cosa().segno().equals("stampella"))).toList();
+	}
+
+	/** How a child who has just been born is called: that of the census, or one of its own. */
+	static String nato(Resident mother) {
+		for (UUID id : mother.family().children()) {
+			Resident c = ResidentsFeature.resident(id);
+			if (c != null && c.identity().age() == 0) {
+				return (c.identity().female() ? "f" : "m") + c.identity().firstName();
+			}
+		}
+		java.util.SplittableRandom rng = new java.util.SplittableRandom(mother.id().getLeastSignificantBits());
+		boolean girl = rng.nextBoolean();
+		return (girl ? "f" : "m") + it.trapanimafia.residents.gen.NameBank.firstName(girl, 0, rng);
+	}
+
 	/** How long one is kept, in hours: some for an observation, days for a ward. Pure. */
 	static double ore(Condizione c) {
 		return switch (c.esito()) {
@@ -128,6 +146,9 @@ public final class Ricoveri {
 		}
 		mondo.salva(server, List.copyOf(next));
 		Resident r = ResidentsFeature.resident(who);
+		if (condition.equals("travaglio") && r != null && helper != null) { // seen by somebody: the child is really born, and written in the census of the city
+			it.trapanimafia.events.Nascite.nasce(server, r);
+		}
 		if (r != null) { // whoever has them in their telephone is told
 			Presidio p = Presidio.di(hospital);
 			for (ServerPlayer q : server.getPlayerList().getPlayers()) {
@@ -173,12 +194,13 @@ public final class Ricoveri {
 			if (e != null && now >= o.a && now < o.segno && e.occasion() == null && !e.isPassenger()) {
 				veste(e, o.cosa() == null ? "" : o.cosa().segno());
 			}
-			if (now >= o.a && !o.detto && !o.aiuto.isEmpty()) {
+			boolean birth = o.condizione.equals("travaglio");
+			if (now >= (birth ? o.da + 2 : o.a) && !o.detto && !o.aiuto.isEmpty()) {
 				ServerPlayer p = server.getPlayerList().getPlayer(UUID.fromString(o.aiuto));
 				Resident r = ResidentsFeature.resident(o.chi);
 				if (p != null && r != null) {
 					PhoneService.addContact(p, o.chi.toString(), r.displayName(), r.profession().key());
-					PhoneService.notify(p, Component.literal(r.displayName()), o.chi.toString(), Component.translatable("trapani_mafia.casi.grazie." + Math.floorMod(o.chi.hashCode(), 4)));
+					PhoneService.notify(p, Component.literal(r.displayName()), o.chi.toString(), birth ? Component.translatable("trapani_mafia.casi.nato." + nato(r).charAt(0), nato(r).substring(1)) : Component.translatable("trapani_mafia.casi.grazie." + Math.floorMod(o.chi.hashCode(), 4)));
 					next = next == null ? new ArrayList<>(all) : next;
 					next.set(k, o.ringraziato());
 				}

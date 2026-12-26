@@ -33,6 +33,8 @@ public final class SanitaFeature implements ModInitializer {
 		Cronaca.register();
 		it.trapanimafia.events.Calore.colpo = p -> SaluteServer.ammala(p, "colpo_di_calore");
 		it.trapanimafia.vehicles.Incidenti.ferito = Emergenze::ferito;
+		// two days in the ward, with the flowers on the chair
+		it.trapanimafia.events.Nascite.nato = (server, mother, child) -> Ricoveri.entra(server, mother.id(), "travaglio", Presidio.TRAPANI, null);
 		SetUps.register(Spiaggia::cassette);
 		SetUps.register(Controlli::cartelli);
 		it.trapanimafia.provincia.AlMare.fermo = Controlli::chiuso;

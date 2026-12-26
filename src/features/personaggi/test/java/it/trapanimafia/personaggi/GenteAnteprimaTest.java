@@ -216,7 +216,7 @@ class GenteAnteprimaTest {
 				taken.add(r.id());
 				Resident.Identity who = r.identity();
 				var dress = u.abito() != null ? u.abito() : Vestire.per(r.profession(), Activity.PASSEGGIATA, who.female(), who.age(), who.index());
-				Map<String, Object> o = person(r, "WORK", new int[] {0, 0}, Aspetto.of(Vestire.look(r, dress, day)), null, null, null, u.gesto());
+				Map<String, Object> o = person(r, "WORK", new int[] {0, 0}, Aspetto.of(Vestire.look(r, dress, day)), u.testa(), null, null, u.gesto());
 				o.put("x", u.x());
 				o.put("y", u.y());
 				o.put("z", u.z());

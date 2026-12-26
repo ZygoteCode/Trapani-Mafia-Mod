@@ -23,6 +23,10 @@
 - **Il cùscusu di ieri**: il cibo adesso ha un giorno. Il frigorifero serve a qualcosa.
 - **Meduse e ricci**: il bagnino ha la pinzetta, la nonna ha i suoi rimedi. Scegli il bagnino.
 - **Capodanno**: il 118 ti scrive prima di mezzanotte. Spera di non sentirti.
+- **L'operazione dagli occhi del paziente**: una lampada, una mascherina, cinque, quattro… Se preferisci, salti.
+- **I minuti che contano**: con il dolore al petto una barra dice da quanto va avanti. Chiama subito: torni prima a casa.
+- **Nati in salita**: ogni tanto un bambino non aspetta l'ospedale. Se hai aiutato la madre, ti scrivono come si chiama.
+- **Palermo e ritorno**: per le cose più serie si fa l'autostrada, di notte, dormendo.
 - **La farmacia di turno**: di notte si suona, e dallo sportello esce una mano.
 - **Una sirena dietro di te**: accosta. Nessuno ti multa, ma se resti in mezzo qualcuno lo racconta.
 

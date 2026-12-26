@@ -66,6 +66,24 @@ class SintomiSchermoTest {
 		assertEquals(0, SintomiSchermo.nero(130, 110), 0.01);
 	}
 
+	/** The strip of paper with the line of a heart [OS-22]: it comes out from the right, inside its own edges, and its peaks are as many as its beats. */
+	@Test
+	void theStripOfTheHeart() throws Exception {
+		Scritta half = new Scritta(), all = new Scritta();
+		SintomiSchermo.carta(half, 103, 148, 220, 34, 0.5);
+		SintomiSchermo.carta(all, 103, 148, 220, 34, 1);
+		assertTrue(all.fills.size() > half.fills.size());
+		int peaks = 0;
+		for (int k = 1; k < 4000; k++) {
+			double a = SintomiSchermo.onda((k - 1) / 1000.0), b = SintomiSchermo.onda(k / 1000.0), c = SintomiSchermo.onda((k + 1) / 1000.0);
+			assertTrue(Math.abs(b) <= 1);
+			peaks += b > 0.7 && b > a && b >= c ? 1 : 0;
+		}
+		assertEquals(4, peaks);
+		Files.createDirectories(Path.of("build/pagine"));
+		Files.writeString(Path.of("build/pagine/striscia.json"), "{\"striscia\": [" + String.join(",", all.fills) + "]}\n");
+	}
+
 	@Test
 	void theLegsFold() {
 		assertEquals(0, BarellaRenderer.piega(alta()), 0.01);

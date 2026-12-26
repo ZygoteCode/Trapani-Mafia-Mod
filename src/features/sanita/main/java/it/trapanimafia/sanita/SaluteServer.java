@@ -57,6 +57,17 @@ public final class SaluteServer {
 		}
 	}
 
+	/** Server -> client: the strip of paper with the line of a heart on it, for so many ticks (phase 27 [OS-22]): a line like all of them, of nobody. */
+	public record Striscia(int ticks) implements CustomPacketPayload {
+		public static final Type<Striscia> TYPE = new Type<>(TrapaniIds.id("sanita_striscia"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, Striscia> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Striscia::ticks, Striscia::new);
+
+		@Override
+		public Type<Striscia> type() {
+			return TYPE;
+		}
+	}
+
 	private static final Identifier PASSO = TrapaniIds.id("sanita_passo");
 	private static AttachmentType<Salute> salute;
 	/** What each client has been told last. */
@@ -69,6 +80,7 @@ public final class SaluteServer {
 		salute = AttachmentRegistry.create(TrapaniIds.id("sanita_salute"), b -> b.persistent(Salute.CODEC).copyOnDeath());
 		PayloadTypeRegistry.clientboundPlay().register(Sintomi.TYPE, Sintomi.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(Stacco.TYPE, Stacco.CODEC);
+		PayloadTypeRegistry.clientboundPlay().register(Striscia.TYPE, Striscia.CODEC);
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register((who, source, amount) -> !(who instanceof ServerPlayer p) || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) || !Soccorsi.assistito(p));
 		ServerLivingEntityEvents.AFTER_DAMAGE.register((who, source, base, taken, blocked) -> {
 			if (who instanceof ServerPlayer p && qui(p) && taken > 0 && p.getHealth() > 0) {

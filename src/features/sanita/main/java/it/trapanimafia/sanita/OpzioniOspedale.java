@@ -111,6 +111,9 @@ final class OpzioniOspedale implements DialogueOptions.Provider {
 			}
 			out.add(o("come_va", 20, t("opzione.come_va")));
 			out.add(o("cosa", 21, t("opzione.cosa")));
+			if (who == Ruolo.NIDO) {
+				out.add(o("nati", 0, t("opzione.nati")));
+			}
 			if (who == Ruolo.VOLONTARIO) {
 				out.add(o("volontari", 0, t("opzione.volontari")));
 			}
@@ -121,7 +124,9 @@ final class OpzioniOspedale implements DialogueOptions.Provider {
 			out.add(o("acqua", 1, t("opzione.acqua")));
 		} else if (Turni.degente(r.id())) {
 			out.add(o("degente", 0, t("opzione.degente")));
-		} else if (Turni.visita(r.id())) {
+		} else if (Turni.nascita(r.id())) {
+			out.add(o("auguri", 0, t("opzione.auguri")));
+		} else if (Turni.visita(r.id()) && Ricoveri.segno(r.id(), Ricoveri.ora(p.level().getServer())).isEmpty()) {
 			out.add(o("visitatore", 0, t("opzione.visitatore")));
 		} else {
 			Presidio near = suo(r, npc);
@@ -228,6 +233,18 @@ final class OpzioniOspedale implements DialogueOptions.Provider {
 			}
 			case "visitatore" -> {
 				return r("visitatore." + Math.floorMod(r.id().hashCode() + day, 5));
+			}
+			case "nati" -> {
+				Ricoveri.Ricovero last = Ricoveri.dentro(here, Ricoveri.ora(p.level().getServer())).stream().filter(q -> q.condizione().equals("travaglio")).findFirst().orElse(null);
+				Resident mother = last == null ? null : it.trapanimafia.residents.ResidentsFeature.resident(last.chi());
+				if (mother != null) {
+					String child = Ricoveri.nato(mother);
+					return r("nido." + child.charAt(0), child.substring(1));
+				}
+				return r("nido.oggi", 3 + Math.floorMod(day * 7, 6L));
+			}
+			case "auguri" -> {
+				return r("nascita.parente." + Math.floorMod(r.id().hashCode() + day, 3L));
 			}
 			case "volontari" -> {
 				return new DialogueOptions.Reply(Spoken.key(K + "volontari"), true);

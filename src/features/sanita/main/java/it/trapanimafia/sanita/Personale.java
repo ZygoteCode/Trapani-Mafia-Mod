@@ -20,7 +20,7 @@ import java.util.Set;
 public final class Personale {
 	/** What somebody does there. */
 	public enum Ruolo {
-		TRIAGE, VISITA, ROSSO, RADIOLOGIA, TAC, ECOGRAFIA, PRELIEVI, OSSERVAZIONE, PORTINERIA, CUP, BAR, INFERMIERE, MEDICO, NIDO, DIALISI, CAPPELLA, VOLONTARIO;
+		TRIAGE, VISITA, ROSSO, RADIOLOGIA, TAC, ECOGRAFIA, PRELIEVI, OSSERVAZIONE, PORTINERIA, CUP, BAR, INFERMIERE, MEDICO, NIDO, DIALISI, CAPPELLA, VOLONTARIO, CHIRURGO, FISIOTERAPISTA;
 
 		public String key() {
 			return name().toLowerCase(Locale.ROOT);
@@ -33,6 +33,8 @@ public final class Personale {
 				case BAR -> Abito.BARISTA;
 				case CAPPELLA -> Abito.PRETE;
 				case VOLONTARIO -> Abito.VOLONTARIO_OSPEDALE;
+				case CHIRURGO -> Abito.SALA_OPERATORIA;
+				case FISIOTERAPISTA -> Abito.OSS;
 				default -> Abito.INFERMIERE;
 			};
 		}
@@ -46,6 +48,7 @@ public final class Personale {
 				case PORTINERIA -> Gesto.LEGGE;
 				case VOLONTARIO -> Gesto.CHIACCHIERA;
 				case CAPPELLA -> Gesto.MANI_DIETRO;
+				case CHIRURGO, FISIOTERAPISTA -> Gesto.BRACCIA_CONSERTE;
 				default -> Gesto.SCRIVE;
 			};
 		}
@@ -53,8 +56,8 @@ public final class Personale {
 		/** Of what trade whoever does it is, when there is one of them free. */
 		Profession mestiere() {
 			return switch (this) {
-				case VISITA, ROSSO, ECOGRAFIA, MEDICO -> Profession.MEDICO;
-				case TRIAGE, RADIOLOGIA, TAC, PRELIEVI, OSSERVAZIONE, INFERMIERE, NIDO, DIALISI -> Profession.INFERMIERE;
+				case VISITA, ROSSO, ECOGRAFIA, MEDICO, CHIRURGO -> Profession.MEDICO;
+				case TRIAGE, RADIOLOGIA, TAC, PRELIEVI, OSSERVAZIONE, INFERMIERE, NIDO, DIALISI, FISIOTERAPISTA -> Profession.INFERMIERE;
 				case BAR -> Profession.BARISTA;
 				case CAPPELLA -> Profession.PRETE;
 				case PORTINERIA, CUP -> Profession.IMPIEGATO;
@@ -77,7 +80,8 @@ public final class Personale {
 				case DIALISI -> weekday < 6 && hour >= 7 && hour < 19;
 				case CAPPELLA -> hour >= 8 && hour < 9.5 || hour >= 17 && hour < 18.5;
 				case VOLONTARIO -> hour >= 9 && hour < 12 || hour >= 16 && hour < 18.5;
-				case ROSSO -> false;
+				case FISIOTERAPISTA -> weekday < 6 && hour >= 8.5 && hour < 13;
+				case ROSSO, CHIRURGO -> false;
 			};
 		}
 	}
@@ -117,8 +121,19 @@ public final class Personale {
 			case DIALISI, DAY_HOSPITAL -> Ruolo.DIALISI;
 			case CAPPELLA -> Ruolo.CAPPELLA;
 			case VOLONTARI -> Ruolo.VOLONTARIO;
+			case SALA_OPERATORIA, EMODINAMICA -> Ruolo.CHIRURGO;
+			case PALESTRA -> Ruolo.FISIOTERAPISTA;
 			default -> null;
 		};
+	}
+
+	/** Which way one looks who stands in the middle of a room: towards what is done there. */
+	private static int verso(Sala s) {
+		if (s.pezzi().isEmpty()) {
+			return 2;
+		}
+		int dx = s.pezzi().getFirst().x() - s.x(), dz = s.pezzi().getFirst().z() - s.z();
+		return Math.abs(dx) > Math.abs(dz) ? dx > 0 ? 1 : 3 : dz > 0 ? 2 : 0;
 	}
 
 	/** Every place of work of a hospital: one for each room, two at the windows and at the bar; one doctor for each ward. */
@@ -133,7 +148,7 @@ public final class Personale {
 			}
 			int here = r == Ruolo.CUP || r == Ruolo.BAR || r == Ruolo.TRIAGE ? 2 : 1;
 			for (int k = 0; k < Math.min(here, Math.max(1, s.lavora().size())); k++) {
-				Posto at = s.lavora().isEmpty() ? new Posto("", s.x(), s.y(), s.z(), 2) : s.lavora().get(k);
+				Posto at = s.lavora().isEmpty() ? new Posto("", s.x(), s.y(), s.z(), verso(s)) : s.lavora().get(k);
 				out.add(new Addetto(r, many[r.ordinal()]++, s, at));
 			}
 		}

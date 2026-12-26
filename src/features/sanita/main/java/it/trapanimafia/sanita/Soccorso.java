@@ -52,6 +52,8 @@ final class Soccorso {
 	final String condizione;
 	final Assegnazione mezzo;
 	final Destinazione.Scelta dove;
+	/** How many hours whoever is waited for had been unwell before somebody called. */
+	double atteso;
 	/** Whether who is waited for cannot say anything. */
 	boolean svenuto;
 	/** Where they are, or were. */
@@ -375,6 +377,13 @@ final class Soccorso {
 		if (line > detto && line < lines) {
 			detto = line;
 			dice(city, svenuto ? "svenuto" : line == 3 ? "striscia" : "valuta", line);
+			if (line == 3) { // the strip comes out of the machine, and the ward knows already (phase 27 [OS-22])
+				for (ServerPlayer q : city.players()) {
+					if (q.distanceToSqr(x, q.getY(), z) < 64 && net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.canSend(q, SaluteServer.Striscia.TYPE)) {
+						net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(q, new SaluteServer.Striscia(120));
+					}
+				}
+			}
 		}
 		if (who instanceof ServerPlayer p && !svenuto) {
 			if (Math.hypot(p.getX() - x, p.getZ() - z) > ALTROVE || barella != null && p.distanceTo(barella) > SPARITO) {
@@ -497,6 +506,15 @@ final class Soccorso {
 		}
 		if (!giocatore) { // out of sight one of the town is at the hospital
 			VehicleEntity v = ambulanza();
+			nasce(city, now);
+			List<ServerPlayer> with = v == null ? List.of() : tutti(city).stream().filter(q -> q.getRootVehicle() == v).toList();
+			if (!with.isEmpty()) {
+				if (there || now - da > ACCOMPAGNA) {
+					portati(city, with);
+					passa(Fase.FINE, now);
+				}
+				return;
+			}
 			if (v == null || there || city.getNearestPlayer(v.getX(), v.getY(), v.getZ(), 110, false) == null || now - da > 1_600) {
 				passa(Fase.FINE, now);
 			}
@@ -524,11 +542,45 @@ final class Soccorso {
 			}
 			return;
 		}
+		if (now % 20 == 0 && ReteTempo.conta(cosa()) && !there) {
+			p.sendOverlayMessage(Component.translatable("trapani_mafia.ospedale.tempo.barra", ReteTempo.barra(minuti()), minuti()));
+		}
 		if (there) {
 			arrivati(city, now);
 		} else if (now % 90 == 0) {
 			p.connection.send(new net.minecraft.network.protocol.game.ClientboundSoundPacket(net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.wrapAsHolder(now % 270 == 0 ? SanitaSuoni.RADIO : SanitaSuoni.BIP), SoundSource.NEUTRAL, p.getX(), p.getY(), p.getZ(), 0.4f, 1f, now));
 		}
+	}
+
+	/** How long whoever has come along with one of the town rides before the eyes shut on the rest of the road. */
+	private static final int ACCOMPAGNA = 520;
+
+	/** One time out of four a child does not wait for the hospital: a cry, and four people who laugh (phase 27 [OS-21]). */
+	private void nasce(ServerLevel city, long now) {
+		if (now - da == 240 && condizione.equals("travaglio") && Math.floorMod(chi.hashCode() + id, 4) == 0 && ambulanza() != null) {
+			city.playSound(null, ambulanza().blockPosition(), SanitaSuoni.VAGITO, SoundSource.NEUTRAL, 0.9f, 1f);
+			for (ServerPlayer q : city.players()) {
+				if (q.distanceTo(ambulanza()) < 24) {
+					q.sendSystemMessage(Component.translatable("trapani_mafia.sanita.dice", Component.translatable("trapani_mafia.sanita.voce.nata." + id % 2)).withStyle(ChatFormatting.LIGHT_PURPLE));
+				}
+			}
+		}
+	}
+
+	/** Whoever has come along gets off at the door of the hospital. */
+	private void portati(ServerLevel city, List<ServerPlayer> with) {
+		int[] at = Ingressi.punto(dove.verso().ps(), 1, 2);
+		for (ServerPlayer q : with) {
+			SaluteServer.stacco(q, 50, Component.literal(dove.verso().nome()), Component.translatable("trapani_mafia.sanita.accompagnato"));
+			q.stopRiding();
+			q.teleportTo(city, at[0] + 0.5, CityTerrain.standY(at[0] + 0.5, at[1] + 0.5) + 0.1, at[1] + 0.5, Set.of(), q.getYRot(), 0f, true);
+		}
+		insieme.clear();
+	}
+
+	/** From the first pain to the door of the hospital, as the operations centre writes it down. */
+	int minuti() {
+		return ReteTempo.minuti(atteso, mezzo.minuti(), viaggio == null ? 12 : viaggio.minuti());
 	}
 
 	/** Who lies in it, and who has come along. */

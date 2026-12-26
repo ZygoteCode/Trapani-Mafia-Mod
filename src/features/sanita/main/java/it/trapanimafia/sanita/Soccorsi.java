@@ -184,7 +184,11 @@ public final class Soccorsi {
 		if (!(p.level() instanceof ServerLevel city)) {
 			return null;
 		}
-		return chiama(city, p.getUUID(), true, caller, condition, p.getX(), p.getZ(), fainted);
+		Soccorso s = chiama(city, p.getUUID(), true, caller, condition, p.getX(), p.getZ(), fainted);
+		if (s != null && s.atteso == 0 && !SaluteServer.di(p).condizione().isEmpty()) {
+			s.atteso = Math.max(0, SaluteServer.ora(p) - SaluteServer.di(p).da());
+		}
+		return s;
 	}
 
 	static Soccorso chiama(ServerLevel city, UUID who, boolean player, UUID caller, String condition, double x, double z, boolean fainted) {

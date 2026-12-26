@@ -33,6 +33,8 @@ final class SintomiSchermo {
 	private static final Map<Sintomo, Float> ORA = new EnumMap<>(Sintomo.class);
 	private static Stacco stacco;
 	private static int tick, svenuto, chiusi;
+	/** The strip of paper: how long it is shown, since how many ticks. */
+	private static int striscia, uscita;
 	private static float buio, buioPrima;
 
 	private SintomiSchermo() {
@@ -49,10 +51,15 @@ final class SintomiSchermo {
 			stacco = s;
 			chiusi = 0;
 		}));
+		ClientPlayNetworking.registerGlobalReceiver(it.trapanimafia.sanita.SaluteServer.Striscia.TYPE, (s, context) -> context.client().execute(() -> {
+			striscia = s.ticks();
+			uscita = 0;
+		}));
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> client.execute(() -> {
 			detto = new Sintomi("", false, 0, 0);
 			ORA.clear();
 			stacco = null;
+			striscia = 0;
 			buio = buioPrima = 0;
 		}));
 		ClientTickEvents.END_CLIENT_TICK.register(SintomiSchermo::tick);
@@ -75,6 +82,9 @@ final class SintomiSchermo {
 		boolean down = detto.stato() == 1 || detto.stato() == 2;
 		float to = down ? Svenimento.buio(svenuto, detto.stato() == 2) : 0;
 		buio += Math.clamp(to - buio, -0.03f, 0.06f);
+		if (striscia > 0 && ++uscita > striscia) {
+			striscia = 0;
+		}
 		if (stacco != null && ++chiusi > stacco.ticks() + 20) {
 			stacco = null;
 		}
@@ -109,6 +119,41 @@ final class SintomiSchermo {
 		}
 		disegna(t, g.guiWidth(), g.guiHeight(), new Quadro(k * ORA.getOrDefault(Sintomo.DOLORE, 0f), k * ORA.getOrDefault(Sintomo.APPANNATO, 0f), k * ORA.getOrDefault(Sintomo.BRIVIDI, 0f), k * ORA.getOrDefault(Sintomo.RESPIRO, 0f), (buio + buioPrima) / 2, 0,
 				few ? 0.25 : tick / 20.0, null, null));
+		if (striscia > 0) {
+			carta(t, g.guiWidth() / 2 - 110, g.guiHeight() - 92, 220, 34, Math.clamp(uscita / (striscia * 0.7), 0, 1));
+		}
+	}
+
+	/** How high the line of a heart is at a point of its beat, from -1 to 1: the little hill, the peak, the round one after it. The one everybody can draw. */
+	static double onda(double at) {
+		double x = at - Math.floor(at);
+		return 0.16 * campana(x, 0.18, 0.035) - 0.12 * campana(x, 0.33, 0.012) + 0.95 * campana(x, 0.36, 0.014) - 0.24 * campana(x, 0.395, 0.014) + 0.27 * campana(x, 0.6, 0.05);
+	}
+
+	private static double campana(double x, double at, double wide) {
+		return Math.exp(-(x - at) * (x - at) / (2 * wide * wide));
+	}
+
+	/** The strip comes out from the right, squared paper with a line on it; {@code done} how much of it is out. */
+	static void carta(Tela t, int x, int y, int w, int h, double done) {
+		int out = (int) Math.round(w * done), left = x + w - out;
+		t.fill(left + 2, y + 2, x + w + 2, y + h + 2, 0x50000000);
+		t.fill(left, y, x + w, y + h, 0xFFF8F2E6);
+		for (int k = 0; k <= w; k += 5) {
+			if (x + w - k >= left) {
+				t.fill(x + w - k, y, x + w - k + 1, y + h, k % 25 == 0 ? 0xFFE8B4AC : 0xFFF2D8D0);
+			}
+		}
+		for (int k = 0; k <= h; k += 5) {
+			t.fill(left, y + k, x + w, Math.min(y + h, y + k + 1), k % 25 == 0 ? 0xFFE8B4AC : 0xFFF2D8D0);
+		}
+		int mid = y + h * 2 / 3, before = mid;
+		for (int px = left; px < x + w; px++) {
+			int py = mid - (int) Math.round(onda((px - x - w + out) / 42.0) * h * 0.55);
+			t.fill(px, Math.min(before, py), px + 1, Math.max(before, py) + 1, 0xFF23262C);
+			before = py;
+		}
+		t.fill(x + w - 2, y - 3, x + w + 4, y + h + 3, 0xFF3A4048); // the edge of the machine
 	}
 
 	/** Draws it on anything: the screen of the game, or a picture. */

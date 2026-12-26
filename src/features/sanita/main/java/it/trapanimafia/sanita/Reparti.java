@@ -60,7 +60,7 @@ public final class Reparti {
 
 	/** What is worth finding: where one lies or sits, what one is examined with, where one is served. */
 	private static final List<String> COSE = List.of("letto_ospedale", "lettino_medico", "tavolo_radiologico", "tac_anello", "tac_lettino", "ecografo", "poltrona_prelievi", "banco_triage", "tavolo_operatorio", "culla_nido", "culla_vuota",
-			"incubatrice", "sportello", "bancone_bar", "banco_piantone", "monitor_parametri", "scrivania_ufficio", "banco_chiesa", "tavolo_bianco", "cavallo_dondolo");
+			"incubatrice", "sportello", "bancone_bar", "banco_piantone", "monitor_parametri", "spalliera_palestra", "cyclette", "scrivania_ufficio", "banco_chiesa", "tavolo_bianco", "cavallo_dondolo");
 	private static final Map<String, List<Sala>> SALE = new ConcurrentHashMap<>();
 	private static final Map<String, Boolean> CHIESTE = new ConcurrentHashMap<>();
 

@@ -198,7 +198,7 @@ final class Emergenze {
 
 	/** Who it is: somebody who lives about there, of the right age, always the same for the same case. */
 	private static Resident chi(Caso c, int x, int z) {
-		List<Resident> near = Paesani.neighbours(x, z, c.dove().equals("spiaggia") ? 5_000 : 900, r -> r.identity().age() >= Math.max(18, c.eta0()) && r.identity().age() <= Math.max(26, c.eta1()) && (!c.donna() || r.identity().female()) && r.faction.isEmpty()
+		List<Resident> near = Paesani.neighbours(x, z, c.dove().equals("spiaggia") ? 5_000 : 900, r -> r.identity().age() >= Math.max(18, c.eta0()) && r.identity().age() <= Math.max(26, c.eta1()) && (!c.donna() || r.identity().female() && r.family().spouse() != null) && r.faction.isEmpty()
 				&& !r.profession().lawEnforcement() && Ricoveri.di(r.id()) == null && Turni.ruolo(r.id()) == null, 40);
 		return near.stream().min(Comparator.comparingLong(r -> CityHash.mix(r.id().getLeastSignificantBits() ^ c.seme()))).orElse(null);
 	}

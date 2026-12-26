@@ -69,15 +69,24 @@ public final class Accoglienza {
 		int fermo, momento = -1;
 		long via = Long.MIN_VALUE;
 		boolean paura, chiesto;
+		/** How many days one is kept; the minutes it took to get here, 0 where they do not count. */
+		int giorni, minuti118;
+		/** Whether one has been told what comes, and has not answered yet. */
+		boolean avvisato, aspetta;
 
 		Permanenza(UUID who, Presidio where, Condizione c, boolean carried, String slip) {
+			this(who, where, c, carried, slip, false);
+		}
+
+		Permanenza(UUID who, Presidio where, Condizione c, boolean carried, String slip, boolean onward) {
+			giorni = c.giorni();
 			chi = who;
 			dove = where;
 			condizione = c.id();
 			codice = c.livello();
 			portato = carried;
 			numero = slip;
-			tappe = Percorso.di(c, carried);
+			tappe = Percorso.di(c, carried, onward);
 		}
 
 		Condizione cosa() {
@@ -176,7 +185,8 @@ public final class Accoglienza {
 	/** Through the door, on a stretcher; or on foot with the crew, where no ambulance could come. */
 	static void arriva(ServerPlayer p, Soccorso s, boolean piedi) {
 		Soccorsi.sveglia(p);
-		entra(p, s.dove.verso(), s.condizione);
+		Condizione c = Condizione.di(s.condizione);
+		entra(p, s.dove.verso(), s.condizione, ReteTempo.conta(c) ? s.minuti() : 0, s.dove.palermo());
 	}
 
 	/** One has not waited: one wakes up there. */
@@ -200,6 +210,10 @@ public final class Accoglienza {
 	}
 
 	private static void entra(ServerPlayer p, Presidio to, String condition) {
+		entra(p, to, condition, 0, false);
+	}
+
+	private static void entra(ServerPlayer p, Presidio to, String condition, int minutes, boolean onward) {
 		ServerLevel city = TrapaniWorld.level(p.level().getServer());
 		Condizione c = Condizione.di(condition);
 		if (city == null) {
@@ -210,7 +224,12 @@ public final class Accoglienza {
 			return;
 		}
 		p.setHealth(Math.max(p.getHealth(), Svenimento.TENUTO));
-		Permanenza o = new Permanenza(p.getUUID(), to, c, true, TriageSala.numero(ora(p), slip++));
+		Permanenza o = new Permanenza(p.getUUID(), to, c, true, TriageSala.numero(ora(p), slip++), onward);
+		if (minutes > 0) { // the sooner one is there, the sooner one is out
+			o.minuti118 = minutes;
+			o.giorni = ReteTempo.esito(minutes).giorni;
+			p.sendSystemMessage(t("tempo", minutes, Component.translatable(ReteTempo.esito(minutes).key())).copy().withStyle(ChatFormatting.AQUA));
+		}
 		DENTRO.put(p.getUUID(), o);
 		SaluteServer.metti(p, SaluteServer.di(p).affidata(to.id()));
 		p.stopRiding();
@@ -237,14 +256,23 @@ public final class Accoglienza {
 			return;
 		}
 		Tappa now = o.tappa();
+		if ((now.fase() == Fase.OPERAZIONE || now.fase() == Fase.TRASFERIMENTO) && !o.avvisato) {
+			o.avvisato = true;
+			if (!SaluteServer.di(p).vuole(Tutela.SENZA_AVVISI)) {
+				avvisa(p, o, now);
+				return;
+			}
+		}
 		o.sala = sala(o, now);
 		o.posto = o.sala == null ? null : posto(o, now);
-		o.dura = now.fase() == Fase.ATTESA ? TriageSala.ticks(o.minuti) : Percorso.dura(now, o.cosa());
+		o.dura = now.fase() == Fase.ATTESA ? TriageSala.ticks(o.minuti) : now.fase() == Fase.RICOVERO ? o.giorni * Degenza.giornoTick() : Percorso.dura(now, o.cosa());
 		if (now.fase() == Fase.ATTESA && o.dura <= 0) {
 			passa(p, o, k + 1);
 			return;
 		}
-		if (o.portato || now.fase() == Fase.OPERAZIONE || now.fase() == Fase.RICOVERO) {
+		if (now.fase() == Fase.TRASFERIMENTO) {
+			SaluteServer.stacco(p, 200, t("palermo.titolo"), t("palermo.strada", ReteTempo.palermo(o.dove)));
+		} else if (o.portato || now.fase() == Fase.OPERAZIONE || now.fase() == Fase.RICOVERO) {
 			SaluteServer.stacco(p, STACCO, titolo(o, now), Component.literal(o.dove.nome()));
 		} else if (now.fase() != Fase.ATTESA && now.fase() != Fase.RISULTATI && o.sala != null) {
 			int[] at = o.posto == null ? new int[] {o.sala.x(), o.sala.z()} : o.posto.davanti(1);
@@ -254,6 +282,27 @@ public final class Accoglienza {
 		} else {
 			o.dentro = true;
 		}
+	}
+
+	/** What comes may be more than somebody wants to see: they say so before, and may skip it (phase 27 [OS-20, OS-49]). */
+	private static void avvisa(ServerPlayer p, Permanenza o, Tappa now) {
+		o.aspetta = true;
+		o.dentro = true;
+		UUID id = p.getUUID();
+		Scelte.chiedi(p, t("avviso.titolo"), t(now.fase() == Fase.TRASFERIMENTO ? "avviso.palermo" : "avviso.sala"), List.of(new Scelte.Opzione(t("avviso.vedo"), q -> {
+			Permanenza r = DENTRO.get(id);
+			if (r != null && r.aspetta) {
+				r.aspetta = false;
+				passa(q, r, r.k);
+			}
+		}), new Scelte.Opzione(t("avviso.salto"), q -> {
+			Permanenza r = DENTRO.get(id);
+			if (r != null && r.aspetta) {
+				r.aspetta = false;
+				q.sendSystemMessage(t("avviso.saltato").copy().withStyle(ChatFormatting.GRAY));
+				passa(q, r, r.k + 1);
+			}
+		})));
 	}
 
 	/** The words for a step: where one is called to. */
@@ -271,7 +320,19 @@ public final class Accoglienza {
 		int[] ps = o.dove.ps();
 		if (now.fase() == Fase.RICOVERO) {
 			String ward = Percorso.reparto(o.cosa(), o.dove);
+			if (o.cosa().rete().equals("cuore")) { // watched over, by the monitors
+				Sala watched = Reparti.sale(o.dove).stream().filter(s -> s.stanza() == Stanza.UTIC && !s.pezzi("letto_ospedale").isEmpty()).findFirst().orElse(null);
+				if (watched != null) {
+					return watched;
+				}
+			}
 			return Reparti.reparto(o.dove, ward).stream().filter(s -> s.stanza() == Stanza.DEGENZA && !s.pezzi("letto_ospedale").isEmpty()).findFirst().orElse(null);
+		}
+		if (now.fase() == Fase.OPERAZIONE && o.cosa().rete().equals("cuore")) {
+			Sala room = Reparti.sale(o.dove).stream().filter(s -> s.stanza() == Stanza.EMODINAMICA && pezzo(o, now, s) != null).findFirst().orElse(null);
+			if (room != null) {
+				return room;
+			}
 		}
 		for (Stanza want : now.dove(o.portato ? Math.min(o.codice, 2) : Math.max(o.codice, 3))) {
 			List<Sala> all = Reparti.per(o.dove, want, ps[0], ps[1]);
@@ -298,6 +359,7 @@ public final class Accoglienza {
 			};
 			case OSSERVAZIONE, RICOVERO -> new String[] {"letto_ospedale"};
 			case OPERAZIONE -> new String[] {"tavolo_operatorio"};
+			case TRASFERIMENTO -> new String[] {"letto_ospedale", "lettino_medico"};
 		};
 		for (String id : ids) {
 			Posto at = s.primo(id);
@@ -312,7 +374,7 @@ public final class Accoglienza {
 	private static Posto posto(Permanenza o, Tappa now) {
 		if (now.fase() == Fase.OSSERVAZIONE || now.fase() == Fase.RICOVERO) {
 			Set<Posto> taken = occupati(o.dove);
-			for (Sala s : now.fase() == Fase.OSSERVAZIONE ? Reparti.per(o.dove, Stanza.OSSERVAZIONE, o.dove.ps()[0], o.dove.ps()[1]) : Reparti.reparto(o.dove, o.sala.reparto()).stream().filter(q -> q.stanza() == Stanza.DEGENZA).toList()) {
+			for (Sala s : now.fase() == Fase.OSSERVAZIONE ? Reparti.per(o.dove, Stanza.OSSERVAZIONE, o.dove.ps()[0], o.dove.ps()[1]) : o.sala.stanza() == Stanza.UTIC ? List.of(o.sala) : Reparti.reparto(o.dove, o.sala.reparto()).stream().filter(q -> q.stanza() == Stanza.DEGENZA).toList()) {
 				for (Posto bed : s.pezzi("letto_ospedale")) {
 					if (!taken.contains(bed)) {
 						o.sala = s;
@@ -391,7 +453,14 @@ public final class Accoglienza {
 		long now = city.getGameTime();
 		int gone = (int) (now - o.da);
 		Tappa step = o.tappa();
-		boolean carried = o.portato || step.fase() == Fase.OPERAZIONE || step.fase() == Fase.RICOVERO;
+		if (o.aspetta) {
+			if (gone > 400) { // no answer: they are spared it
+				o.aspetta = false;
+				passa(p, o, o.k + 1);
+			}
+			return;
+		}
+		boolean carried = o.portato || step.fase() == Fase.OPERAZIONE || step.fase() == Fase.TRASFERIMENTO || step.fase() == Fase.RICOVERO;
 		if (o.letto != null) {
 			o.letto.resta();
 		}
@@ -578,6 +647,7 @@ public final class Accoglienza {
 				}
 			}
 			case OPERAZIONE -> Operazione.scena(city, p, o, gone);
+			case TRASFERIMENTO -> Operazione.palermo(p, o, gone);
 			case RICOVERO -> reparto(city, p, o, gone);
 			default -> {
 			}
@@ -629,16 +699,16 @@ public final class Accoglienza {
 	/** The days in a ward: who comes, what one hears from the bed. */
 	private static void reparto(ServerLevel city, ServerPlayer p, Permanenza o, int gone) {
 		Degenza.Momento now = Degenza.momento(gone);
-		int day = Degenza.giorno(gone, o.cosa().giorni());
+		int day = Degenza.giorno(gone, o.giorni);
 		if (gone % 20 == 0) {
-			p.sendOverlayMessage(t("reparto.giorno", day, o.cosa().giorni(), Degenza.orologio(Degenza.ora(gone))));
+			p.sendOverlayMessage(t("reparto.giorno", day, o.giorni, Degenza.orologio(Degenza.ora(gone))));
 		}
 		int mark = day * 10 + now.ordinal();
 		if (mark == o.momento) {
 			return;
 		}
 		o.momento = mark;
-		boolean last = day == o.cosa().giorni();
+		boolean last = day == o.giorni;
 		switch (now) {
 			case MATTINA -> dice(p, o, Ruolo.INFERMIERE, "reparto.mattina." + day % 3);
 			case GIRO -> dice(p, o, Ruolo.MEDICO, last ? "reparto.giro.ultimo" : "reparto.giro." + day % 3);
@@ -648,7 +718,7 @@ public final class Accoglienza {
 			case SERA -> p.sendSystemMessage(t("reparto.sera." + day % 3).copy().withStyle(ChatFormatting.GRAY));
 			case NOTTE -> {
 				p.sendSystemMessage(t("reparto.notte").copy().withStyle(ChatFormatting.DARK_GRAY));
-				p.setHealth(Math.min(p.getMaxHealth(), p.getHealth() + p.getMaxHealth() / Math.max(1, o.cosa().giorni())));
+				p.setHealth(Math.min(p.getMaxHealth(), p.getHealth() + p.getMaxHealth() / Math.max(1, o.giorni)));
 			}
 		}
 	}

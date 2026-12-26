@@ -120,6 +120,31 @@ public final class Nascite implements DialogueOptions.Provider {
 		return child;
 	}
 
+	/** Who is told of a birth: the mother and the child (phase 27 [OS-21]). */
+	@FunctionalInterface
+	public interface Nato {
+		void fatto(net.minecraft.server.MinecraftServer server, Resident mother, Resident child);
+	}
+
+	public static volatile Nato nato = (server, mother, child) -> {
+	};
+
+	/** A child who would not wait for its day: written in the census like the others when the mother is of the city, married, and no other bow is on a door. @return the child, or null */
+	public static Resident nasce(net.minecraft.server.MinecraftServer server, Resident mother) {
+		Census census = ResidentsFeature.census();
+		long day = CityCalendar.day(server.overworld().getOverworldClockTime());
+		Data d = server.overworld().getAttachedOrElse(EventsFeature.NASCITE, Data.NONE);
+		Resident father = census == null || census.get(mother.id()) == null || mother.family().spouse() == null ? null : census.get(mother.family().spouse());
+		if (father == null || d.bow() != Long.MIN_VALUE || d.day() == day) {
+			return null;
+		}
+		Resident child = born(census, mother, day);
+		ResidentsFeature.markDirty();
+		now = new Data(child.id().toString(), day, Long.MIN_VALUE);
+		server.overworld().setAttached(EventsFeature.NASCITE, now);
+		return child;
+	}
+
 	private static void tick(ServerLevel city) {
 		long clock = city.getOverworldClockTime(), day = CityCalendar.day(clock);
 		double hour = CityCalendar.hour(clock);
@@ -133,6 +158,7 @@ public final class Nascite implements DialogueOptions.Provider {
 				ResidentsFeature.markDirty();
 				d = new Data(child.id().toString(), day, Long.MIN_VALUE);
 				save(city, d);
+				nato.fatto(city.getServer(), mother, child);
 			}
 		}
 		// the bow: put beside the door when the street is loaded, taken away after a week
