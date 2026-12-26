@@ -68,6 +68,13 @@ class VoloTest {
 	@Test
 	void everyPadIsOnLevelGround() {
 		Set<String> names = new HashSet<>();
+		it.trapanimafia.arredi.Town town = new it.trapanimafia.arredi.Town(java.util.Map.of());
+		for (it.trapanimafia.world.live.SetUps.SetUp s : Piste.tutte(10)) { // on the ground as it is built, with its walls and its prickly pears
+			if (!s.id().contains("/luci/")) { // of the lamps those that can
+				CityRepository.Loaded d = CityRepository.over(s.x() - 24, s.z() - 24, s.x() + 24, s.z() + 24);
+				assertTrue(town.ciSta(d, s.blocks().get()) || s.others().stream().anyMatch(o -> town.ciSta(d, o.get())), s.id() + " has no room");
+			}
+		}
 		for (Piazzola p : Piazzola.tutte()) {
 			assertTrue(names.add(p.id()));
 			CityRepository.Loaded d = CityRepository.over(p.x() - 40, p.z() - 40, p.x() + 40, p.z() + 40);

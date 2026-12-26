@@ -17,7 +17,7 @@
 	},
 	"elements": [
 		{
-			"uuid": "3c258c0d-43dd-4fef-a666-4282e14f06b4",
+			"uuid": "e16fb2e5-36d1-4516-9df1-b241e121f0b3",
 			"name": "scatola",
 			"origin": [
 				0,
@@ -100,7 +100,7 @@
 			"autouv": 0
 		},
 		{
-			"uuid": "fe5003d0-df0f-4c60-b40d-4c20e5b698dc",
+			"uuid": "3e782327-b406-49f6-ab1b-8898fd64898c",
 			"name": "linguetta",
 			"origin": [
 				0,
@@ -181,18 +181,196 @@
 			"render_order": "default",
 			"allow_mirror_modeling": true,
 			"autouv": 0
+		},
+		{
+			"uuid": "793ef236-72f0-4100-9920-971f31cfd03c",
+			"name": "foglietto",
+			"origin": [
+				8,
+				11,
+				7
+			],
+			"rotation": [
+				-8,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				5,
+				11,
+				6.9
+			],
+			"to": [
+				10.8,
+				12.2,
+				7.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						22,
+						9,
+						27.8,
+						10.2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						34,
+						9,
+						34.3,
+						10.2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						28,
+						9,
+						33.8,
+						10.2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						35,
+						9,
+						35.3,
+						10.2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						10,
+						13,
+						15.8,
+						13.3
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						16,
+						13,
+						21.8,
+						13.3
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "f5f77603-fbcc-4e51-9c23-a906549f4b69",
+			"name": "scontrino",
+			"origin": [
+				10,
+				9,
+				9.6
+			],
+			"rotation": [
+				6,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				9.6,
+				4,
+				9.6
+			],
+			"to": [
+				11.5,
+				9.4,
+				9.75
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						24,
+						0,
+						25.9,
+						5.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						28,
+						0,
+						28.15,
+						5.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						26,
+						0,
+						27.9,
+						5.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						29,
+						0,
+						29.15,
+						5.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						22,
+						13,
+						23.9,
+						13.15
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						24,
+						13,
+						25.9,
+						13.15
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
 		}
 	],
 	"groups": [],
 	"outliner": [
-		"3c258c0d-43dd-4fef-a666-4282e14f06b4",
-		"fe5003d0-df0f-4c60-b40d-4c20e5b698dc"
+		"e16fb2e5-36d1-4516-9df1-b241e121f0b3",
+		"3e782327-b406-49f6-ab1b-8898fd64898c",
+		"793ef236-72f0-4100-9920-971f31cfd03c",
+		"f5f77603-fbcc-4e51-9c23-a906549f4b69"
 	],
 	"textures": [
 		{
-			"uuid": "331e3f07-4e60-4a92-bc89-3d8d73e63023",
+			"uuid": "4898f3c0-5c42-4c4b-8854-9d3a577ae650",
 			"name": "scatola_farmacia_in_mano.png",
-			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAC6ElEQVR4nO2WvW7VQBCFz67Xf8kNFIQidRQlioQU3oOKEmqEREvHY9DS08MT0ESKqGhTE4SUiBTJ/bF9vTvojOOk4QF8xXzS2l5775XPzJlZu6urX1LXFRaLJbz3EBEURY4QcjRNgxgTnHNYr9cgPIcQ0HWdzvu+1zkHn2VZpvfHtQcHxw4TJrz48gFIAngHH/xw1ztInyBJkJoOcA7Oe6Q+IqsLSB/huCYJJCYdLh+Ep7a//3NfBEydwIOvgmY5dT1EAB4o2BcZUuvgMq8Bycqg4gmfAwkQj9j1cAwiAxUyDQh/C/7XxHHz+bW+Jq1PO9P+gEPXtRqMm5u5LkwpYmdnhtWqUWsXRaElc3t7q8FjqXjv7u9zcN3+/tGkS8CzluvsCm/efURIv+HWF0D3E4/rG+R5fhcQQVVVWK97pJRUZKL9RVRoWZZMvl6zB3TdGqvVSp9PncCXZLODA96+/6ovLSni86fXmkGOra0tLBYLFTpk2iPGHs4FvUexdEfbduqiPB9qn86YOu7y8kKePlpq/aYYkUQQmPWUcD3f0azT2hTH66oqVSB3DQaLGeeZgRozzh2BtG2Lo6Nnk45CoM3/zGeIMWqmmbW2HbYwkQiRhPm8ubP3sE0ulystCWabJTH2BM5H4XTGJpSAp2AOih8F0e4MCOfUsL29rf2Aonm/rmtdx+xTLK/Hmueca0PIdP3UcW3byJi9oXs/fMiQ09Nv2iNoa66heIrUHzuHk5Nj9H3UNWdn3/U5G+vLl68mbf0RzwMzxy+/B/GiTW4YUQPDzk6XLJfDF2NZFhqUpmk1ELPZ7K58hvmmEMbsh8B9u1M7l2V1HxRmk1anYH4D0N4cFMqGuLe3vzlq/4Hn/seMkjwvVByh+JHR/gwCs8vg0BlshpuOOz//IVVVqBjamQFg1nd3n9xvbxR7ePh8ozNtGIZhGIZhGIZhGIZhGIZhGIZhGIZhGIZhGIZhGIZhGIZhGIZh4D/hLyy3slM6BqXnAAAAAElFTkSuQmCC",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADpElEQVR4nO2WO48cRRSFT1VXv+ZhAuzAiSXsxd4FLV7bErIsQjIjckSMkEjJ+BmkRCTk8AOQJWQwRjwsG9CSYsuSVzjYnUc/qqvQuT09FoFDrLZ0P6mmpx4z6nPvqVtljo4exbIssFyuYK1FjBFZlsK5FFVVoesCjDFo2xaET+ccmqaRvvde+mycS5JExoe1Ozt7235d1zLP/3POGYwA997XnwEhAtbAOtuPWoPoA2KICFUDGANjLYLvkJQZou9guCZExC5IM2kvPNR+++c2c/jhtS8RQsC9P/6SsYM3L2FMOH7YwklWQuMRI8APCrZZglAbmMRKQJLciXjCeSAA0aJrPAyDyEC5RALC3yJCMs62v7uDLMvEYXTaWDCLxVNKlhejnWl/wKBpagnG8fFCFobQYT6fYb2uxNoUQyEnJycSPG4Va812nI3rzp+/JNvll/t/ytxbe69LQCwXjwDLlyuTI3z0yedw4TFM+xBo/sYr5THSNN0EJKIoCrStFztTSKD9N9nM85zJl+8U1zQt1uu1zPc1JcP1a5dxdX9PakXX9S4aA44vyGIHA3z86Tf9S4cOX33xoWSQbTKZYLlcitA+0xZd52GMkzGKpTvquhEXpansrH5bhSBB+f6nX0X821f2ZWwsmCdPHsYzp1ayf0PXIcQIx6yHgKeLuWSdbqU4fi+KXATy1GCwKI5PBopPQqFD1d/d3R+F1Z+Ho83/WczElsw0s1bX/REWY4cYAxaLamPv/phcrdayJZhtZnOoCewPwumMISBjxlIwG8UPgmh3BoR9aphOp1IPKJrjZVlurU2x/D7sefa51rlE1o8dV5anttnrq3eC+fzZgtu3b0mNoK25huIpkjBwBwdvwPtO1ty5c1fmWVhv3nwft+7+jhDq+O2PD/DOlYv47udDvHvjMlarJSaT6eY5Q9syaAxWZF15oVvG8oOZ482P4nuiFLm+dRIYVna6ZLXqb4x5nklQqqqWQMxms8326ftZlss8/7vZuML7/jbZb48gz7pei3jvGdQXv2XckH3neG43Yuc8L7ZBYTZpdQrmHYBC2CiUBfHs2QvPydgHeBmwPP+Gm1maZiKOUPzAYH8GgdllcOgMFsOXHXN4+FssikzE0M4MALN++vSr2+ONYs+duyA/4AWIW6Gq1jI+nfIE8eISbo+hBqTp5D9XXsPIKYqiKIqiKIqiKIqiKIqiKIqiKIqiKIqiKIqiKIqiKIqiKIqiKAr+b/4F+1MOxYXFNw8AAAAASUVORK5CYII=",
 			"path": "",
 			"width": 64,
 			"height": 64,

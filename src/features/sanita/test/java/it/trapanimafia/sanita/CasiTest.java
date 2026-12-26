@@ -26,6 +26,28 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class CasiTest {
 	private static final int DAYS = 28 * 60;
 
+	/** Who runs a server chooses how many fall ill: nobody, the usual, twice as many. */
+	@Test
+	void howManyIsForTheOwnerToSay() {
+		it.trapanimafia.core.TrapaniConfig.Health health = it.trapanimafia.core.TrapaniConfig.get().health;
+		int usual = health.casesPercent;
+		try {
+			int[] many = new int[3];
+			for (int k = 0; k < 3; k++) {
+				health.casesPercent = k * 100;
+				for (long day = 1; day < 60; day++) {
+					many[k] += GeneratoreCasi.comune(it.trapanimafia.core.provincia.Comuni.of("trapani"), day).size();
+				}
+			}
+			assertEquals(0, many[0]);
+			assertTrue(many[2] > many[1] * 1.6 && many[2] < many[1] * 2.4, many[1] + " " + many[2]);
+			health.casesPercent = 0;
+			assertTrue(InPiazza.casi(7).isEmpty());
+		} finally {
+			health.casesPercent = usual;
+		}
+	}
+
 	@Test
 	void aDayOfTheProvince() {
 		Map<String, Integer> kinds = new TreeMap<>();

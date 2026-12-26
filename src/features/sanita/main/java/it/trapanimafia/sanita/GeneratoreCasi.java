@@ -137,6 +137,8 @@ public final class GeneratoreCasi {
 		}
 		int month = Tempo.mese(day);
 		double mean = town.abitanti() / data.get("abitanti_per_caso").getAsDouble() * (0.5 + 0.5 * season / year) * (town.costa() && month >= 7 && month <= 8 ? data.get("estate_costa").getAsDouble() : 1);
+		double asked = it.trapanimafia.core.TrapaniConfig.get().health.casesPercent / 100.0;
+		mean *= asked;
 		List<Caso> out = new ArrayList<>();
 		int many = quanti(mean, rng);
 		for (int k = 0; k < many; k++) {
@@ -145,7 +147,7 @@ public final class GeneratoreCasi {
 		if (CityCalendar.cycleDay(day) == 0) { // the fireworks of the night: only light things, and more of them
 			JsonObject night = data.getAsJsonObject(CAPODANNO);
 			Tipo sparks = tipo(CAPODANNO, night);
-			int burnt = quanti(town.abitanti() / night.get("ogni_abitanti").getAsDouble(), rng);
+			int burnt = quanti(town.abitanti() / night.get("ogni_abitanti").getAsDouble() * asked, rng);
 			for (int k = 0; k < burnt; k++) {
 				out.add(uno(town, day, 50 + k, sparks, rng));
 			}

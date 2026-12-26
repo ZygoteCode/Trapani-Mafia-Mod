@@ -17,7 +17,7 @@
 	},
 	"elements": [
 		{
-			"uuid": "d8c8be41-00af-4c4e-859e-cf9b486fc74d",
+			"uuid": "212f122b-9614-48b3-84b2-bdc02d80490f",
 			"name": "carta",
 			"origin": [
 				0,
@@ -98,17 +98,185 @@
 			"render_order": "default",
 			"allow_mirror_modeling": true,
 			"autouv": 0
+		},
+		{
+			"uuid": "a3b06357-9bd8-4a78-ae22-290310cf5f2a",
+			"name": "microchip",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				9,
+				6.1,
+				7.6
+			],
+			"to": [
+				11.8,
+				8.1,
+				7.7
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						8,
+						2.8,
+						10
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						6,
+						8,
+						6.1,
+						10
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						3,
+						8,
+						5.8,
+						10
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						7,
+						8,
+						7.1,
+						10
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						20,
+						7,
+						22.8,
+						7.1
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						23,
+						7,
+						25.8,
+						7.1
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "cfda5446-1b14-457d-a6e0-a71194de4090",
+			"name": "banda",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				3.2,
+				9,
+				8.2
+			],
+			"to": [
+				12.8,
+				10.3,
+				8.3
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						17.6,
+						9.3
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						28,
+						8,
+						28.1,
+						9.3
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						18,
+						8,
+						27.6,
+						9.3
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						29,
+						8,
+						29.1,
+						9.3
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						26,
+						7,
+						35.6,
+						7.1
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						36,
+						7,
+						45.6,
+						7.1
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
 		}
 	],
 	"groups": [],
 	"outliner": [
-		"d8c8be41-00af-4c4e-859e-cf9b486fc74d"
+		"212f122b-9614-48b3-84b2-bdc02d80490f",
+		"a3b06357-9bd8-4a78-ae22-290310cf5f2a",
+		"cfda5446-1b14-457d-a6e0-a71194de4090"
 	],
 	"textures": [
 		{
-			"uuid": "19f060d9-6b94-4ae2-99aa-3495edf4c31c",
+			"uuid": "120c8862-19ce-44f3-8205-8c2260cd68b6",
 			"name": "tessera_sanitaria_in_mano.png",
-			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACBklEQVR4nO3Uv4rUUBQG8O8mN8lMZnVqH2BdtRFdn2AZF7RwFXTF0trKxkYQBBtFLCysLAVXl8XKV1h9A7URRNRaZp38uffmyjk7s/55AiPfD0KSyZ2Q7+ScmBOPnkSTpoghIHYdRGItYoxAF2CyHNF7vNq8iC4E2CxDCEG3JDGQZWma6nme56iqCm3bYvXYUYMesBJu+/o1ZPLwsxmGwyEuPX0GKQqkMM5pMa5e3oQxBl3X6V7snwc5Orjh1vYLLUBfmG/TH7FpGg1WFIW+SeccytEIdVVpSCnK+tpk/w/z8H/c5LdCPH+5hbqucXpluRcdYL58n8bp7g0UeQrvI8zJB7j38LG2e5YX8L7FnVs34Z3TIkmbS8GkUEtLh1DXlf6+IG9frp05vtKLAljvPUbDDG923+HU6rJ2wf27t7ULJNhi08XybZjvZfidaw9GYvEdEHLcF1bme+fzOsKRNXz85JB9fY00TeaXDTbOTTTQzDkkSaLhsyzXqxJ40f5yHymeFMTaDH1hJdSVC+c1nLxd6dumrpGkqYbx3mFYHsZsbw95UczXRR0JGKMjIeFl7lNrtSAx/hqJf50dj8f68KNyoOFDBMqyRNs0GljmfTAo8PbDe+0EGRnZZI0UoP3rA7pxdtKL2SciIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiL8d34CMUj7jaixfrEAAAAASUVORK5CYII=",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACtUlEQVR4nO2VvWsUQRjGn9mZ3c3dRXv/gLtEG2Muah9CQAs/QBOtxNrKxkYQFRtFLCysrEQwGsTKQggWEiIYjYmiYoxBEbUOF+/2dmZ35H1zGzVYpsjB+4Nhd3ZmP55nnndW7bpxyyut4bMMPs9BBMbAew/kGVQYwTuHR2NHkGcZTBgiyzJuQaBA07TW3I+iCK1WC2maot5fU+gCDImbPH0SIX18s4lSqYSjt++CTAEZYy2bMX5sDEop5HnOR2Ktn9HZ+gMnJu+zAd2C+tn45dvtNguL45hX0lqLcqWCpNVikWTK6PDI2g0d8f885C8j7j2YQJIkGOyrdkUC1PeVhm/MnEEcaTjnoXZfw5XrNznuYRTDuRQXzp2Fs5ZNopiTYWRUb+82JEmLrxfQ6tPY0M6+rjDAOOdQKYV4PvMBe+pVTsHVS+c5BSSsaDyZ9obOkYrf2nS9JIp9gKDzbsFQfT/8NopsxzCWv1qEPx5D66AzrHD4wAgLalqLIAhYfBhGPEqCi/jTc8g8MsSYEN2CIVHHDx1kcbS6lNt2kiDQmsU4Z1Eqb0dzdRVRHHfmeS4JKMUlQeKp7rUxbIj3f0piq6NWMu/p4yvlHhafeU430nabBVO99/TEeDo1xUmgkqFWLpfZgHTDBlqzd/Bu4TMG6lU4l+PN/BIGBqs4cfkLv5CM5RcAfB8b2ukTq42V9ev/Gy9YfDu/KXuM+vTklH85u4jBeg1GK8y9WkR9bx+MDpCkDuMXl/kDqNHqFn+Bol+cczkEAShGnADv11NEIgrBZCLNez3zbEtskmZhbgn1oRpmX3xEHGrs29+P6en3PKgDBaiQxfwjnIWumcKrU4jt7AlFORUmbTSvSIAgCIIgCIIgCIIgCIIgCIIgCIIgCIIgCIIgCIIgCIIgCIIgCIIgCIIgYFP5DbZycYAsaZDaAAAAAElFTkSuQmCC",
 			"path": "",
 			"width": 64,
 			"height": 64,

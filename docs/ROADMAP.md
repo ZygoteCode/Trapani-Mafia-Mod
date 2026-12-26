@@ -1,6 +1,6 @@
 # Roadmap
 
-Stato a v0.10.0 (2026-12-14); la v0.11.0 è in corso. ✅ fatto nel codice (nel gioco si guarda tutto nella fase 33) · 🟡 parziale · ⏳ da fare. Al 25 dicembre 2026 le fasi 0-26 non hanno più voci aperte, salvo tre che non può chiudere chi scrive il codice: il server dedicato (EULA), la revisione del siciliano con chi lo parla e la rilettura dei fatti storici.
+Stato a v0.10.0 (2026-12-14); la v0.11.0 è in corso. ✅ fatto nel codice (nel gioco si guarda tutto nella fase 33) · 🟡 parziale · ⏳ da fare. Al 26 dicembre 2026 le fasi 0-27 non hanno più voci aperte, salvo quattro che non può chiudere chi scrive il codice: il server dedicato (EULA), la revisione del siciliano con chi lo parla, la rilettura dei fatti storici e due conferme sulla sanità (l'atto che intitola l'ospedale di Marsala, l'indirizzo del servizio per le dipendenze di Trapani).
 
 Le fasi 9-17 vengono dagli studi del 14 dicembre 2026 in [docs/studi](studi/): i numeri tra parentesi quadre rimandano alle idee numerate di ciascuno studio. La qualità finale, prima fase 18, è ora l'ultima, la fase 33: il collaudo con l'autotest si fa alla fine di tutto. Le fasi 19-32 vengono dai quattordici studi del 20 dicembre 2026 (strade e logistica, provincia viva, casa, commercio, chiese e Caritas, politica, terra e impresa, vigili del fuoco, ospedali e 118, forze armate, armi civili, droghe e dipendenze, Capodanno, vita di tutti i giorni): 719 idee numerate, da fare dopo le fasi in corso. La roadmap si segue per intero: le fasi aggiunte non sostituiscono nessuna voce precedente.
 
@@ -691,7 +691,7 @@ Tutto da vedere nel gioco nella fase 33, come le altre fasi.
 
 ✅ Elicottero e aereo da lancio rifatti [NC3-210]. ✅ Il resto della flotta dalla cabina unica [NC3-229]. ✅ La caserma [NC3-230].
 
-## Fase 27 — Ospedali, 118 ed elisoccorso ⏳ in corso (richiesta del 20 dicembre 2026; da [studi/OSPEDALI_118_ELISOCCORSO.md](studi/OSPEDALI_118_ELISOCCORSO.md) [OS])
+## Fase 27 — Ospedali, 118 ed elisoccorso ✅ finita nel codice il 26 dicembre 2026 (richiesta del 20 dicembre 2026; da [studi/OSPEDALI_118_ELISOCCORSO.md](studi/OSPEDALI_118_ELISOCCORSO.md) [OS])
 
 La sanità trapanese come la vive chi ci abita: il 118, il pronto soccorso del Sant'Antonio Abate a Casa Santa e il «Paolo Borsellino» di Marsala, le ambulanze con la sirena sulle strade vere, l'elisoccorso e le isole. Medicina solo al livello di quello che vede il pubblico: niente protocolli, farmaci o dosi; chirurgia ed esami sono momenti sobri e mai cruenti; persone tutte inventate, istituzioni con il loro nome vero, niente marchi, soccorso che arriva sempre.
 
@@ -741,7 +741,7 @@ La sanità trapanese come la vive chi ci abita: il 118, il pronto soccorso del S
 **Tutele e strumenti** [OS-49, OS-50]
 ✅ Accessibilità: ognuno sceglie dall'app Salute che cosa non vedere, gli avvisi prima delle scene sensibili con «salto», la modalità scuola senza sostanze e senza lutti [OS-49]; l'anteprima della sanità senza il gioco: mappa, attese del pronto soccorso, voli dalle isole, piante degli ospedali [OS-50] (26 dicembre 2026).
 ✅ Chi scende, da che porta e chi resta a bordo, scelto dal percorso a piedi, sempre con un ripiego [NC2-18]; il trasferimento lungo con lo stacco, che si può rifiutare [NC2-19].
-⏳ Le stesse persone agli stessi posti in caserma ✅ e in ospedale ✅ (un nome per ogni posto e per ogni turno); in istituto con la fase 28 [NC2-22].
+✅ Le stesse persone agli stessi posti in caserma e in ospedale: un nome per ogni posto e per ogni turno [NC2-22]. Nel carcere arrivano con la visita in permanenza [NC2-21], fase 32.
 
 ✅ Ambulanza con il vano sanitario e quattro livree, automedica, barella, cabina del 118 [NC3-231].
 ✅ Arredi dell'ospedale nelle stanze dei sette presìdi, con targhe, tabelle dei reparti e insegne [NC3-232] (26 dicembre 2026).
@@ -899,7 +899,7 @@ Un modulo con interruttori (`armi.*`, spento nella build pubblica e nella modali
 
 **Notizie e satira**
 ⏳ Recensioni online, chat di quartiere, edicola, cronista della TV, lunario, cartoline, granita [AD-26, 27, 66, 67, 83, 84, 85].
-⏳ La visita in permanenza e il ritorno a casa: la sala colloqui, la famiglia, il lavoro all'uscita; nessun denaro e nessun messaggio di organizzazioni [NC2-21].
+⏳ La visita in permanenza e il ritorno a casa: la sala colloqui, la famiglia, il lavoro all'uscita; nessun denaro e nessun messaggio di organizzazioni [NC2-21]; chi lavora nell'istituto ha un nome per ogni posto e per ogni turno, come in ospedale [NC2-22].
 
 **Si gioca davvero** (23 dicembre 2026, da [studi/NAPULICRAFT_3_CITTA_DINAMICHE.md](studi/NAPULICRAFT_3_CITTA_DINAMICHE.md); il server decide e il client rifà la stessa fisica [NC3-344])
 ⏳ **Le fondamenta**: i campi veri uno per uno [NC3-101], la palla che dà appuntamento [NC3-102], si prende il posto di un abitante [NC3-103], aiuti e tasti uguali per tutti [NC3-104], il giocatore automatico che misura il divertimento [NC3-105].

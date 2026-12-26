@@ -7,6 +7,7 @@ Codice in `src/features/sanita` (package `it.trapanimafia.sanita`), l'ultima del
 - Le istituzioni hanno il loro nome vero, le persone sono tutte inventate, i mezzi e gli arredi non hanno marche né stemmi.
 - Il soccorso arriva sempre. Nessuno muore, nessuno perde niente.
 - Livelli, durate, turni e tempi sono ipotesi di gioco: ogni file di dati ha `verificato` e una nota con la fonte.
+- Chi tiene un server decide in `config/trapani-mafia.json`, sezione `health`: se in città si sviene invece di morire, e quanta gente si fa male in un giorno. Che cosa non vedere lo sceglie ogni giocatore nell'app Salute.
 
 ## Fonti ufficiali usate per i dati
 | Dato | Fonte |
@@ -98,7 +99,7 @@ Tutto in `sanita/pronto.json` è regola di gioco (`verificato: false`); i cinque
 - **Chi accompagna** un residente sale davanti e scende al pronto soccorso.
 
 ## Per aria e per mare
-- **Undici piazzole** (`Piazzola`, `sanita/piazzole.json`): una per ospedale, una a San Vito, una su ogni isola. Sono su terreno piano trovato sulla mappa, venticinque blocchi per lato liberi (a San Vito, Mazara e Marettimo qualcosa di meno). Che dietro il Sant'Antonio Abate ce ne sia una è scritto sui giornali; il punto esatto no (`verificato: false`).
+- **Undici piazzole** (`Piazzola`, `sanita/piazzole.json`): una per ospedale, una a San Vito, una su ogni isola. Sono su terreno piano trovato sulla mappa e controllato sul mondo costruito, con i suoi muretti e i suoi alberi: la lastra è sempre libera e intorno non c'è niente di alto (ad Alcamo resta qualche siepe a sette passi). Che dietro il Sant'Antonio Abate ce ne sia una è scritto sui giornali; il punto esatto no (`verificato: false`).
 - **Che cosa ci sta sopra** (`Piste`): la lastra con la H, le luci dove si vola di notte, la manica a vento che gira con il vento del giorno.
 - **Quando si vola** (`FinestraDiVolo`): con il vento forte no; di notte arriva un elicottero da più lontano, e ci mette di più; a Marettimo, sotto il monte, si prova. Lo si dice subito, senza promesse.
 - **Come si lascia un'isola** (`MissioneSoccorso`): elicottero per le cose gravi; per le altre l'ambulanza marina dell'ASP; quando non si vola, da Pantelleria l'aereo dell'Aeronautica su richiesta della Prefettura, dalle Egadi la nave. A Pantelleria c'è un ospedale: si parte solo se lì non basta.

@@ -34,6 +34,15 @@ public final class TrapaniConfig {
 	public Server server = new Server();
 	public Accessibility accessibility = new Accessibility();
 	public Audio audio = new Audio();
+	public Health health = new Health();
+
+	/** The hospitals and the 118 (phase 27 [OS-49]); what each player prefers not to see is chosen in the Salute app instead. */
+	public static final class Health {
+		/** In the city one faints instead of dying, and is taken to hospital with everything one had; false: one dies, as Minecraft has it. */
+		public boolean faintInsteadOfDying = true;
+		/** How many people of the province get hurt or feel ill in a day, in hundredths of the usual; 0 for nobody. */
+		public int casesPercent = 100;
+	}
 
 	/** The music of the town (phase 16): pieces made by tools/gen_musica.py. */
 	public static final class Audio {
@@ -273,6 +282,9 @@ public final class TrapaniConfig {
 		if (server == null) {
 			server = new Server();
 		}
+		if (health == null) {
+			health = new Health();
+		}
 	}
 
 	private void clamp() {
@@ -299,6 +311,7 @@ public final class TrapaniConfig {
 		dialogue.ambientCooldownSeconds = Math.clamp(dialogue.ambientCooldownSeconds, 5, 3600);
 		townLife.radius = Math.clamp(townLife.radius, 16, 256);
 		townLife.changesPerTick = Math.clamp(townLife.changesPerTick, 1, 200);
+		health.casesPercent = Math.clamp(health.casesPercent, 0, 400);
 		performance.tickBudgetWarnMillis = Math.clamp(performance.tickBudgetWarnMillis, 1, 50);
 	}
 }

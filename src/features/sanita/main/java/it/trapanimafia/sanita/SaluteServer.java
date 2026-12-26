@@ -94,8 +94,8 @@ public final class SaluteServer {
 			}
 		});
 		ServerLivingEntityEvents.ALLOW_DEATH.register((who, source, amount) -> {
-			if (!(who instanceof ServerPlayer p) || !qui(p) || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
-				return true; // out of the city the game goes as it always has; so does whoever is taken away by a command
+			if (!(who instanceof ServerPlayer p) || !qui(p) || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) || !it.trapanimafia.core.TrapaniConfig.get().health.faintInsteadOfDying) {
+				return true; // out of the city the game goes as it always has; so does whoever is taken away by a command, or plays where it has been chosen so
 			}
 			p.setHealth(Svenimento.TENUTO);
 			p.clearFire();

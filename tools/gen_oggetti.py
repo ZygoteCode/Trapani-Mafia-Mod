@@ -1128,6 +1128,8 @@ def tessera_sanitaria():
             return hexc("#AA863A") if i == 2 and j == 4 else hexc("#DCBA60")
         return hexc("#60747C") if j == 3 and 5 <= i <= w - 2 else hexc("#8C9EA4") if j == 5 and 1 <= i <= w - 3 else hexc("#E2EEF0")
     t.box("carta", (3.2, 5, 7.7), (9.6, 6.2, 0.5), card)
+    t.box("microchip", (9, 6.1, 7.6), (2.8, 2, 0.1), lambda side, i, j, w, h: hexc("#AA863A") if (i + j) % 2 else hexc("#DCBA60"))
+    t.box("banda", (3.2, 9, 8.2), (9.6, 1.3, 0.1), plain("#30383C"))
     return t
 
 
@@ -1146,6 +1148,8 @@ def scatola_farmacia():
         return shade(hexc("#EEEEE8"), SIDES.get(side, 1.0))
     t.box("scatola", (4.2, 3, 6.4), (7.6, 8.4, 3.2), card)
     t.box("linguetta", (6.6, 11.35, 7.7), (2.8, 0.2, 1.9), plain("#DCDCD2"))
+    t.box("foglietto", (5, 11, 6.9), (5.8, 1.2, 0.3), lambda side, i, j, w, h: hexc("#B9C3C9") if side == "front" and i % 2 else hexc("#FBFBF6"), turn=(-8, 0, 0, (8, 11, 7)))
+    t.box("scontrino", (9.6, 4, 9.6), (1.9, 5.4, 0.15), lambda side, i, j, w, h: hexc("#C9CED2") if side == "back" and j % 2 else hexc("#FFFFFF"), turn=(6, 0, 0, (10, 9, 9.6)))
     return t
 
 

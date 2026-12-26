@@ -2,7 +2,7 @@
 
 ## 0.11.0 — in corso
 
-### Ospedali, 118 ed elisoccorso (fase 27, in corso)
+### Ospedali, 118 ed elisoccorso (fase 27)
 - **In città non si muore più**: chi starebbe per farlo sviene. Un passante telefona, l'ambulanza arriva, e non si perde niente.
 - **Il 118 sul telefono**: due tocchi, dove sei e che cosa è successo. L'operatore dice da dove parte l'ambulanza e fra quanto arriva. Alla terza telefonata per scherzo ti mette in attesa.
 - **L'ambulanza vista da dentro**: il soffitto, le luci, chi ti sta accanto, la strada che scappa dal vetro dietro. Un amico può salire davanti.

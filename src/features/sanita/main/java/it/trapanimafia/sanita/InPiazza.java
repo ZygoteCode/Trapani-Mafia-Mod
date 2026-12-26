@@ -158,6 +158,9 @@ final class InPiazza {
 	/** Who feels faint after hours on their feet, near the post of a feast: never anything grave. Pure. */
 	static List<Caso> casi(long day) {
 		List<Caso> out = new ArrayList<>();
+		if (it.trapanimafia.core.TrapaniConfig.get().health.casesPercent == 0) {
+			return out;
+		}
 		for (Festa f : feste()) {
 			double[] w = f.oggi(day);
 			for (int k = 0; w != null && k < f.casi; k++) {

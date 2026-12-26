@@ -78,9 +78,14 @@ class DroneScreenTest {
 			int n = 0;
 			for (int k = 0; k < words.length(); k++) {
 				String c = words.substring(k, k + 1);
-				n += larghe != null && larghe.has(c) ? larghe.get(c).getAsInt() : 6;
+				n += larghe != null && larghe.has(c) ? larghe.get(c).getAsInt() : larga(c);
 			}
 			return n;
+		}
+
+		/** As wide as in the font of the game, for where nobody has drawn the widths before. */
+		private static int larga(String c) {
+			return "i!',.:;|·".contains(c) ? 2 : "l`ì".contains(c) ? 3 : " tI[]()\"{}*".contains(c) ? 4 : "fk<>°".contains(c) ? 5 : 6;
 		}
 
 		@Override

@@ -116,6 +116,36 @@ class VoceTest {
 		}
 	}
 
+	/** The ambulances that stand by the tent are on level ground, and out of the way of those that go on arriving. */
+	@Test
+	void theOthersCanStillArrive() {
+		long day = 7;
+		while (InPiazza.mezzi(day).isEmpty() || Voce.maxi(day) == null) {
+			day++;
+		}
+		Presidio h = Presidio.di(Presidio.TRAPANI);
+		CityRepository.Loaded data = CityRepository.at(h.ps()[0], h.ps()[1]);
+		assertEquals(2, InPiazza.mezzi(day).size());
+		for (it.trapanimafia.vehicles.Soste.Sosta s : InPiazza.mezzi(day)) {
+			Set<Integer> levels = new HashSet<>();
+			for (int dx = -1; dx <= 1; dx++) {
+				for (int dz = -3; dz <= 3; dz++) {
+					levels.add((int) it.trapanimafia.world.CityTerrain.standY((int) Math.floor(s.x()) + dx, (int) Math.floor(s.z()) + dz));
+				}
+			}
+			assertEquals(1, levels.size(), "not level: " + levels);
+			for (Postazione p : Postazione.tutte()) {
+				Accesso way = p.isola() ? null : Accesso.cerca(data, h.ps()[0], h.ps()[1], new double[] {p.x(), p.z()}, null, 0);
+				for (int k = 1; way != null && k < way.arrivo().size(); k++) {
+					double[] a = way.arrivo().get(k - 1), b = way.arrivo().get(k);
+					double n = Math.max(1e-6, Math.hypot(b[0] - a[0], b[1] - a[1])), hx = (b[0] - a[0]) / n, hz = (b[1] - a[1]) / n, c = way.corsia();
+					double t = Math.clamp((s.x() - a[0] + hz * c) * hx + (s.z() - a[1] - hx * c) * hz, 0, n);
+					assertTrue(Math.hypot(a[0] - hz * c + hx * t - s.x(), a[1] + hx * c + hz * t - s.z()) > 2.6, "in the way of who comes from " + p.id());
+				}
+			}
+		}
+	}
+
 	@Test
 	void readingTheBoardStopsNobody() {
 		Cartelli.coda(Presidio.di(Presidio.TRAPANI), 9, 12);
