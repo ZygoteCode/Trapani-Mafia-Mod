@@ -9,7 +9,7 @@ public final class Spianate {
 	public static final long CASERMA_MILO = -21815853L, TORRE_MILO = 1573147041L;
 	private static final int MILO = 99;
 	/** {x0, z0, x1, z1, the ground block}. */
-	private static final int[][] YARDS = {{5695, 806, 5741, 872, MILO}, {5689, 842, 5694, 868, MILO}};
+	private static final int[][] YARDS = {{5695, 806, 5741, 872, MILO}, {5689, 842, 5694, 868, MILO}, {3169, -1061, 3202, -1027, it.trapanimafia.world.gen.monument.PiantaPronto.QUOTA}, {3206, -1078, 3216, -1018, 94}};
 
 	private Spianate() {
 	}
@@ -26,6 +26,6 @@ public final class Spianate {
 
 	/** The ground block a house stands on, whatever there is before its door, or {@link Integer#MIN_VALUE}. */
 	static int casa(long osmRef) {
-		return osmRef == CASERMA_MILO || osmRef == TORRE_MILO ? MILO : Integer.MIN_VALUE;
+		return osmRef == CASERMA_MILO || osmRef == TORRE_MILO ? MILO : osmRef == it.trapanimafia.world.gen.monument.PiantaPronto.OSM ? it.trapanimafia.world.gen.monument.PiantaPronto.QUOTA : Integer.MIN_VALUE;
 	}
 }

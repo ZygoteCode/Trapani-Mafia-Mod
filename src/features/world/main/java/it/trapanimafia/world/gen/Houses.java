@@ -7,6 +7,7 @@ import it.trapanimafia.world.city.CityEnums.BuildingKind;
 import it.trapanimafia.world.city.CityFeatures.Building;
 import it.trapanimafia.world.city.CityFeatures.Lot;
 import it.trapanimafia.world.city.CityFeatures.Poi;
+import it.trapanimafia.world.city.Ospedali;
 import it.trapanimafia.world.city.Polygon2;
 import it.trapanimafia.world.gen.interior.Chiesa;
 import it.trapanimafia.world.gen.interior.Trade;
@@ -90,6 +91,9 @@ public final class Houses {
 			}
 			if (data.buildings().get(b).osmRef() == MARSALA_VVF) {
 				return Trade.CASERMA;
+			}
+			if (Ospedali.di(data.buildings().get(b).osmRef()) != null) {
+				return Trade.OSPEDALE;
 			}
 			Poi poi = business(data, index, b, li);
 			Trade trade = poi == null ? null : Trade.of(poi.kind());

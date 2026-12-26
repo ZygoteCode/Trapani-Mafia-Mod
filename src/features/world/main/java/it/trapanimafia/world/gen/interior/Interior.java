@@ -44,6 +44,8 @@ public final class Interior {
 	private final Plot p;
 	private final int w;
 	private int units;
+	/** What each room of a hospital is for; null for any other house. */
+	java.util.Map<Space, Ospedale.Camera> camere;
 
 	/** What changes by itself: {column, row, what it is (0 a lamp of the ceiling, 1 a television, 2 a lamp by a bed, 3 a mirror, 4 the washing), its room or 0}. */
 	public final List<int[]> lights;
@@ -72,6 +74,10 @@ public final class Interior {
 				storey(k);
 			}
 		}
+		if (ospedale()) {
+			camere = Ospedale.assegna(this);
+			Ospedale.varchi(this);
+		}
 		Fabric.write(this);
 		lights = Lights.gather(this, blocks);
 		blocks.seal();
@@ -89,7 +95,7 @@ public final class Interior {
 	public static boolean one(Plot p, Trade house) {
 		return house != null && switch (house) {
 			case COURT, TOWNHALL, HOTEL -> true;
-			case CASERMA -> true;
+			case CASERMA, OSPEDALE -> true;
 			case POLICE, CLINIC, SCHOOL -> p.levels <= 3 || p.rooms >= 130;
 			case MUSEUM -> p.levels <= 3;
 			default -> false;
@@ -144,7 +150,7 @@ public final class Interior {
 			keep[i] = true;
 		}
 		int gate = k == 0 ? stairs.gate >= 0 ? stairs.gate : p.hall : -1;
-		boolean common = well && flats(purpose), apart = k == 0 && shop && stairs.gate != p.hall && stairs.kind != Stairs.Kind.NONE;
+		boolean common = well && flats(purpose) && !ospedale(), apart = k == 0 && shop && stairs.gate != p.hall && stairs.kind != Stairs.Kind.NONE && !ospedale();
 		if (k == 0 && (common || apart)) {
 			boolean[][] with = {free.clone(), hall.clone(), walls.clone()};
 			hallway(with[0], with[1], with[2], gate);
@@ -635,9 +641,50 @@ public final class Interior {
 
 	private static final int ANY = 1 << 20;
 
+	/** From so many columns a storey of a hospital has corridors that reach everywhere. */
+	private static final int CORSIE = 220;
+
+	/** The plan of a storey of a hospital: its corridors first, a hall behind each door of the street, then the rooms along them. */
+	private void corsie(int k, boolean[] piece, boolean[] keep, int entry, Layout layout) {
+		List<int[]> doors = new ArrayList<>();
+		if (k == 0) {
+			int[] ps = it.trapanimafia.world.city.Ospedali.di(p.building.osmRef()).pronto();
+			if (p.hall >= 0 && piece[p.hall]) {
+				doors.add(new int[] {p.hall, p.out + 2 & 3});
+			}
+			for (int d = 0; ps != null && p.inside(ps[0], ps[1]) && d < 4; d++) {
+				int at = p.index(ps[0], ps[1]), in = at + p.step[d];
+				if (piece[in] && (p.open[at] >> (d + 2 & 3) & 1) != 0) {
+					doors.add(new int[] {in, d});
+					break;
+				}
+			}
+		}
+		boolean[] must = new boolean[piece.length];
+		for (int i = 0; i < piece.length; i++) {
+			must[i] = piece[i] && (keep[i] || i == entry);
+		}
+		Corsie ways = new Corsie(p, piece, must, doors);
+		boolean[] rest = piece.clone(), hall = ways.corridoio.clone();
+		for (int i = 0; i < rest.length; i++) {
+			rest[i] &= !hall[i] && !ways.muri[i];
+		}
+		layout.around(rest, ways.muri, hall, entry, new Layout.Program(16, k == 0 ? 56 : 42, 2, 3, true, false));
+	}
+
 	/** Cuts a stretch into rooms and says what each is for. */
 	private void cut(int k, boolean[] piece, boolean[] keep, int entry, boolean common) {
 		int size = cells(piece).length;
+		if (ospedale() && size >= CORSIE) {
+			Layout layout = new Layout(p, openings[k], keep);
+			corsie(k, piece, keep, entry, layout);
+			if (k == 0 && shop && (counter < 0 ? entry == p.hall : piece[counter])) {
+				shop(k, layout, entry);
+			} else {
+				offices(k, layout);
+			}
+			return;
+		}
 		boolean trade = k == 0 && shop && (counter < 0 ? entry == p.hall : piece[counter]);
 		boolean below = k == 0 && common && (purpose == Purpose.FLATS || purpose == Purpose.PALAZZO || shop);
 		Layout layout = new Layout(p, openings[k], keep);
@@ -648,6 +695,7 @@ public final class Interior {
 				case DOPOSCUOLA, BIBLIOTECA, GIOVANI, ANZIANI -> new Layout.Program(20, 70, bath, 3, size > 150, false);
 				case OFFICE, COUNTERS, TOWNHALL, POLICE, CLINIC, NEWSROOM, ANTIRACKET -> new Layout.Program(13, 48, bath, 3, size > 120, false);
 				case CASERMA -> new Layout.Program(15, 72, bath, 3, size > 110, false);
+				case OSPEDALE -> new Layout.Program(16, 60, 2, 2, size > 110, false);
 				case COURT -> new Layout.Program(16, 120, bath, 3, size > 240, false);
 				case HOTEL, MUSEUM -> new Layout.Program(16, 64, bath, 3, size > 220, false);
 				// a supermarket in a shed is one large hall with the store behind
@@ -661,7 +709,7 @@ public final class Interior {
 			layout.cut(piece, null, entry, new Layout.Program(8, 26, 0, 0.3, size > 60, false));
 			settle(k, layout, r -> r.corridor ? Use.CORRIDOR : shutter(k, r) ? Use.GARAGE : Use.CELLAR);
 		} else if (purpose == Purpose.OFFICES) {
-			layout.cut(piece, null, entry, council(k) ? new Layout.Program(9, 110, size > 50 ? 1 : 0, 4, true, false) : this.trade == Trade.CASERMA ? new Layout.Program(12, 44, size > 50 ? 1 : 0, 4, true, false) : new Layout.Program(9, 26, size > 50 ? 1 : 0, 4, true, false));
+			layout.cut(piece, null, entry, ospedale() ? new Layout.Program(16, 44, size > 50 ? 2 : 0, 4, true, false) : council(k) ? new Layout.Program(9, 110, size > 50 ? 1 : 0, 4, true, false) : this.trade == Trade.CASERMA ? new Layout.Program(12, 44, size > 50 ? 1 : 0, 4, true, false) : new Layout.Program(9, 26, size > 50 ? 1 : 0, 4, true, false));
 			offices(k, layout);
 		} else if (purpose == Purpose.SCHOOL) {
 			layout.cut(piece, null, entry, new Layout.Program(26, 52, 1, 6, true, false));
@@ -860,6 +908,7 @@ public final class Interior {
 			boolean first = contains(r, entry);
 			Use use = !r.reached ? Use.SEALED : r == main ? Use.SHOP : r == hall ? Use.COUNCIL : r.bath ? Use.BATH : r.corridor ? Use.CORRIDOR : first ? Use.WAITING : switch (trade) {
 				case CASERMA -> r.size() >= 24 ? Use.BACKROOM : desks(r, n++);
+				case OSPEDALE -> corsia(r);
 				case OFFICE, COUNTERS, TOWNHALL, POLICE, COURT, CLINIC, NEWSROOM, ANTIRACKET -> desks(r, n++);
 				case SCHOOL, DOPOSCUOLA -> r.size() >= 20 ? Use.CLASSROOM : r.light > 0 ? Use.OFFICE : Use.ARCHIVE;
 				case BIBLIOTECA, GIOVANI, ANZIANI -> r.size() >= 16 ? Use.SHOP : r.light > 0 ? Use.OFFICE : Use.ARCHIVE;
@@ -876,9 +925,19 @@ public final class Interior {
 		int unit = ++units, n = 0;
 		Layout.Room hall = council(k) ? aula(layout, null) : null;
 		for (Layout.Room r : layout.rooms) {
-			space(k, unit, !r.reached ? Use.SEALED : r == hall ? Use.COUNCIL : r.corridor ? Use.CORRIDOR : r.bath ? Use.BATH : desks(r, n++), r.cells, -1);
+			space(k, unit, !r.reached ? Use.SEALED : r == hall ? Use.COUNCIL : r.corridor ? Use.CORRIDOR : r.bath ? Use.BATH : ospedale() ? corsia(r) : desks(r, n++), r.cells, -1);
 		}
 		join(k, layout);
+	}
+
+	/** Whether it is the main body of a hospital, whatever the wing. */
+	boolean ospedale() {
+		return it.trapanimafia.world.city.Ospedali.di(p.building.osmRef()) != null;
+	}
+
+	/** A room of a hospital before {@link Ospedale} says what it is: where one waits, where things are kept, where one is looked after. */
+	private static Use corsia(Layout.Room r) {
+		return r.passage ? Use.WAITING : r.size() < 9 ? r.light == 0 && r.size() >= 4 && r.id % 2 == 0 ? Use.BATH : Use.ARCHIVE : Use.OFFICE;
 	}
 
 	/** Whether the council of the town sits on a storey: on the first floor of the town hall, or on its only one. */
@@ -966,7 +1025,7 @@ public final class Interior {
 
 	/** The column behind the street door from which one goes up: {x, z}, or null. */
 	public int[] gate() {
-		int i = stairs.gate >= 0 ? stairs.gate : p.hall;
+		int i = stairs.gate >= 0 && !ospedale() ? stairs.gate : p.hall;
 		return i < 0 ? null : new int[] {p.x(i), p.z(i)};
 	}
 

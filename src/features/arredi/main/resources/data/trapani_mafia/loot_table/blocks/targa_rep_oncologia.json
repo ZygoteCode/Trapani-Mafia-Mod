@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "trapani_mafia:targa_rep_oncologia",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "trapani_mafia:targa_rep_oncologia",
+            "state": {
+              "part": "0"
+            }
+          }
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "trapani_mafia:blocks/targa_rep_oncologia"
+}

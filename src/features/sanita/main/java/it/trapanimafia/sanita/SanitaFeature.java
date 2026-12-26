@@ -27,6 +27,7 @@ public final class SanitaFeature implements ModInitializer {
 		it.trapanimafia.vehicles.Precedenza.ostacola = SanitaFeature::ostacola;
 		// the cabins of the posts, all over the province; and the ambulance that waits by each
 		SetUps.register((long day) -> Postazione.tutte().stream().map(p -> new SetUps.SetUp("118/cabina/" + p.id(), p.x(), p.z(), 0, 24, () -> Cabina118.blocchi(p.x(), p.z(), p.way()))).toList());
+		SetUps.register((long day) -> Ingressi.tutti());
 		it.trapanimafia.vehicles.Soste.register(day -> Postazione.tutte().stream().map(p -> new it.trapanimafia.vehicles.Soste.Sosta(it.trapanimafia.vehicles.VehicleType.AMBULANZA, p.asp() ? 3 : p.medici().contains(true) ? 1 : 0, p.sosta()[0], p.sosta()[1],
 				(float) p.sosta()[2], false, "", 0, 24)).toList());
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {

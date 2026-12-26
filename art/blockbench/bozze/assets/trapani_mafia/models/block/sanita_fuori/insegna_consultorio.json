@@ -1,0 +1,79 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "0": "trapani_mafia:block/arredi/sanita_nomi",
+  "1": "trapani_mafia:block/arredi/sanita_metallo",
+  "particle": "trapani_mafia:block/arredi/sanita_nomi"
+ },
+ "elements": [
+  {
+   "name": "cassonetto",
+   "from": [
+    0.3,
+    1.0,
+    14.5
+   ],
+   "to": [
+    47.7,
+    15.0,
+    15.9
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0.0,
+      0.0,
+      8.0,
+      16.0
+     ],
+     "texture": "#1"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      0.0,
+      8.0,
+      16.0
+     ],
+     "texture": "#1"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      0.0,
+      8.0,
+      16.0
+     ],
+     "texture": "#1"
+    },
+    "up": {
+     "uv": [
+      0.0,
+      0.0,
+      8.0,
+      16.0
+     ],
+     "texture": "#1"
+    },
+    "down": {
+     "uv": [
+      0.0,
+      0.0,
+      8.0,
+      16.0
+     ],
+     "texture": "#1"
+    },
+    "north": {
+     "uv": [
+      0.0,
+      14.4,
+      8.0,
+      15.8
+     ],
+     "texture": "#0"
+    }
+   }
+  }
+ ]
+}

@@ -493,6 +493,69 @@ final class Furnisher {
 		return true;
 	}
 
+	/** Hangs a board of more rows where the wall is whole and nobody has put anything before it: the directory of the wards. */
+	boolean quadro(String id, int row, Worth worth) {
+		int[][] parts = PARTS.getOrDefault(id, ONE);
+		int best = -1, way = 0;
+		double most = 0;
+		for (int i : s.cells) {
+			next:
+			for (int d = 0; d < 4; d++) {
+				for (int[] part : parts) {
+					int c = i + part[0] * p.step[d + 1 & 3], y = row + part[1];
+					if (c < 0 || c >= use.length || use[c] == 0 || use[c] == 3 || y > rows || !out.empty(c, floor + y) || !wall(c, d + 2 & 3, 2)) {
+						continue next;
+					}
+				}
+				double w = worth.of(i, d);
+				if (w >= 0 && (best < 0 || w > most)) {
+					best = i;
+					way = d;
+					most = w;
+				}
+			}
+		}
+		if (best < 0) {
+			return false;
+		}
+		for (int k = 0; k < parts.length; k++) {
+			out.set(best + parts[k][0] * p.step[way + 1 & 3], floor + row + parts[k][1], MOD + id + "[facing=" + Plot.WAY[way] + ",part=" + k + "]");
+		}
+		return true;
+	}
+
+	/** Hangs something under the ceiling over a column. */
+	boolean sopra(String id, int cell) {
+		if (rows < 3 || !out.empty(cell, floor + rows)) {
+			return false;
+		}
+		out.set(cell, floor + rows, MOD + id + "[facing=north]");
+		return true;
+	}
+
+	/** A plate two blocks wide over a door of a storey, on the side one comes from: {@code before} is the column before the door, {@code way} the way through it. */
+	boolean targa(String id, int storey, int before, int way) {
+		int base = p.floors[storey], row = 3, facing = way + 2 & 3;
+		if (p.floors[storey + 1] - base <= row) {
+			return false;
+		}
+		for (int side = 1; side >= -1; side -= 2) {
+			int first = side > 0 ? before : before - p.step[facing + 1 & 3], second = first + p.step[facing + 1 & 3];
+			if (libero(storey, first, way, base + row) && libero(storey, second, way, base + row)) {
+				for (int k = 0; k < 2; k++) {
+					out.set(k == 0 ? first : second, base + row, MOD + id + "[facing=" + Plot.WAY[facing] + ",part=" + k + "]");
+				}
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private boolean libero(int storey, int i, int way, int y) {
+		int wall = i + p.step[way];
+		return i >= 0 && i < use.length && p.kind[i] == Plot.ROOM && in.rooms[storey][i] > 0 && out.empty(i, y) && p.kind[wall] == Plot.ROOM && in.rooms[storey][wall] < 0;
+	}
+
 	/** The same wherever there is room for it. */
 	boolean board(String id) {
 		for (int turn = 0, first = pick(4); turn < 4; turn++) {

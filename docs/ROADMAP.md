@@ -711,7 +711,10 @@ La sanità trapanese come la vive chi ci abita: il 118, il pronto soccorso del S
 ⏳ Il pronto soccorso con triage a numeri, sala d'attesa e ticket del codice bianco [OS-7]; la sala d'attesa viva e gli otto posti di osservazione breve [OS-8]; visita ed esami (radiografia, prelievo, ecografia, TAC) come momenti rispettosi [OS-9]; l'app Salute con i referti in parole semplici [OS-10]; dimissione, ricetta generica e farmacia di turno [OS-11]; il ricovero in reparto con gli orari di visita [OS-12].
 
 **Gli edifici** [OS-13…OS-16]
-⏳ La vita dell'ospedale: parcheggio, bar, cappella, volontari [OS-13]; il Sant'Antonio Abate fuori e dentro, con il pronto soccorso nell'ex chiesa e il cantiere dell'ampliamento [OS-14]; il «Paolo Borsellino» di Marsala con il nome trattato come la Memoria richiede, cartello e scheda con le fonti [OS-15]; i presìdi di Mazara, Castelvetrano, Alcamo, Salemi e Pantelleria [OS-16].
+✅ Il Sant'Antonio Abate fuori e dentro: cinque livelli, corridoi e stanze, il pronto soccorso nell'ex chiesa con gli otto letti di osservazione, il piazzale, il cantiere dell'ampliamento [OS-14] (26 dicembre 2026; la pianta interna è inventata).
+✅ I presìdi di Mazara, Castelvetrano, Alcamo, Salemi e Pantelleria sulle sagome vere, con i loro reparti [OS-16].
+⏳ Il «Paolo Borsellino» di Marsala: edificio, reparti ai piani delle schede e lapide ✅; la scheda nella Memoria con le fonti e il 19 luglio [OS-15].
+⏳ La vita dell'ospedale: parcheggio, bar e cappella ci sono; le persone, gli orari e i volontari [OS-13].
 
 **La città che produce pazienti** [OS-17, OS-29…OS-33]
 ⏳ I casi di ogni giorno generati dalla vita della città: cadute, scooter, caldo, nascite, malori [OS-17]; l'intossicazione da cibo e la qualità del cibo, con i controlli dell'ASP [OS-29]; caldo, meduse e ricci in spiaggia con i bagnini [OS-30]; gli incidenti stradali [OS-31]; Capodanno e i feriti lievi, in collegamento con lo studio dei fuochi [OS-32]; il malore da sostanze senza istruzioni, con il servizio per le dipendenze [OS-33].
@@ -740,7 +743,8 @@ La sanità trapanese come la vive chi ci abita: il 118, il pronto soccorso del S
 ⏳ Le stesse persone agli stessi posti in caserma, in ospedale e in istituto (fasi 26, 27 e 28) [NC2-22].
 
 ✅ Ambulanza con il vano sanitario e quattro livree, automedica, barella, cabina del 118 [NC3-231].
-⏳ Arredi dell'ospedale (modelli già fatti, da mettere nelle stanze), elisoccorso ed elisuperficie [NC3-232, 233].
+✅ Arredi dell'ospedale nelle stanze dei sette presìdi, con targhe, tabelle dei reparti e insegne [NC3-232] (26 dicembre 2026).
+⏳ Elisoccorso ed elisuperficie [NC3-233].
 
 ## Fase 28 — Forze armate, servizio militare e servizio civile ⏳ (richiesta del 20 dicembre 2026; da [studi/FORZE_ARMATE_SERVIZIO.md](studi/FORZE_ARMATE_SERVIZIO.md) [FA])
 

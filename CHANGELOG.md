@@ -7,6 +7,8 @@
 - **Il 118 sul telefono**: due tocchi, dove sei e che cosa è successo. L'operatore dice da dove parte l'ambulanza e fra quanto arriva. Alla terza telefonata per scherzo ti mette in attesa.
 - **L'ambulanza vista da dentro**: il soffitto, le luci, chi ti sta accanto, la strada che scappa dal vetro dietro. Un amico può salire davanti.
 - **Le postazioni vere** del 118 in tutta la provincia, con la cabina, le divise appese e il mezzo pronto. D'estate, ogni tanto, manca il medico.
+- **Sette ospedali in cui si entra davvero**: atrio, CUP, bar, cappella, ambulatori, reparti ai piani con l'ascensore, sale operatorie, il nido. Le sagome sono quelle vere, dentro è tutto inventato.
+- **Il pronto soccorso del Sant'Antonio Abate nell'ex chiesa**: la sala d'attesa sotto la volta, il triage, otto letti di osservazione, radiologia e TAC. Fuori la pensilina delle ambulanze, il piazzale, il cantiere con la gru.
 - **Una sirena dietro di te**: accosta. Nessuno ti multa, ma se resti in mezzo qualcuno lo racconta.
 
 ### Lo Stato contro le mafie (fase 13)

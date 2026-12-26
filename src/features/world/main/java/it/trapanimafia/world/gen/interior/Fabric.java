@@ -30,11 +30,13 @@ final class Fabric {
 			Homes homes = new Homes(furnisher);
 			Shops shops = new Shops(furnisher);
 			Caserma station = new Caserma(furnisher);
+			Ospedale hospital = new Ospedale(furnisher);
 			for (Space s : in.spaces) {
-				if (!station.furnish(s) && !shops.furnish(s)) {
+				if (!station.furnish(s) && !hospital.furnish(s) && !shops.furnish(s)) {
 					homes.furnish(s);
 				}
 			}
+			hospital.targhe();
 		}
 		lift(in, out);
 		lamps(in, out);
@@ -88,7 +90,7 @@ final class Fabric {
 	/** The blocks of flats and the offices of the last century have a lift from the fourth storey: a door on every landing, one over the other. */
 	private static void lift(Interior in, Voxels out) {
 		Plot p = in.plot;
-		if (in.stairs.kind != Stairs.Kind.DOGLEG || p.levels < 4 || p.epoch != Epoch.POSTWAR && p.epoch != Epoch.COUNCIL && p.epoch != Epoch.VILLAGE) {
+		if (in.stairs.kind != Stairs.Kind.DOGLEG || !in.ospedale() && (p.levels < 4 || p.epoch != Epoch.POSTWAR && p.epoch != Epoch.COUNCIL && p.epoch != Epoch.VILLAGE)) {
 			return;
 		}
 		for (int i = 0; i < p.kind.length; i++) {
@@ -213,6 +215,9 @@ final class Fabric {
 		if (in.trade == Trade.CASERMA && !wet && use != Use.SEALED) {
 			return use == Use.BACKROOM || use == Use.CELLAR || use == Use.GARAGE ? "pavimento_cemento" : "pavimento_gres";
 		}
+		if (in.ospedale() && use != Use.SEALED) {
+			return wet ? "pavimento_ceramica" : use == Use.CORRIDOR || use == Use.HALL || use == Use.SHOP || use == Use.WAITING ? "pavimento_graniglia" : "pavimento_gres";
+		}
 		switch (use) {
 			case WORKS, GARAGE, CELLAR, SEALED -> {
 				return "pavimento_cemento";
@@ -284,6 +289,10 @@ final class Fabric {
 			return Finish.CALCE;
 		}
 		boolean old = old(in.plot);
+		if (in.ospedale()) {
+			Use use = in.spaces.get(id - 1).use;
+			return use == Use.SEALED || use == Use.CLOSET ? Finish.CALCE : use == Use.BATH || use == Use.OFFICE && row == 1 ? row <= 2 ? Finish.PIASTRELLE : Finish.CALCE : row == 1 ? Finish.BANDA : Finish.CALCE;
+		}
 		return switch (in.spaces.get(id - 1).use) {
 			case BATH -> row <= 2 ? Finish.PIASTRELLE : Finish.CALCE;
 			case KITCHEN -> row <= 2 ? old ? Finish.MAIOLICA : Finish.PIASTRELLE : Finish.CALCE;
@@ -355,6 +364,10 @@ final class Fabric {
 		Space to = in.rooms[k][i + p.step[d[2]]] > 0 ? in.spaces.get(in.rooms[k][i + p.step[d[2]]] - 1) : null;
 		boolean wet = to != null && (to.use == Use.BATH || to.use == Use.CLOSET);
 		String id = front ? "porta_caposcala" : old(p) ? p.pick(207, 3) == 0 ? "porta_interna_noce" : "porta_interna_avorio" : p.pick(207, 3) == 0 ? "porta_interna_avorio" : "porta_interna_noce";
+		Ospedale.Camera ward = in.camere == null || to == null ? null : in.camere.get(to);
+		if (in.camere != null) { // in a hospital what the public may enter stands open, the rest is shut
+			roll = ward != null && ward.stanza().chiusa() || wet ? 19 : 0;
+		}
 		for (int y = base + 1; y < next; y++) {
 			int row = y - base;
 			if (row <= 2 || opening && row == 3 && next - base >= 5) {
@@ -414,7 +427,7 @@ final class Fabric {
 			}
 			return;
 		}
-		String lamp = in.trade == Trade.CASERMA && !s.use.tiled() ? "plafoniera_neon" : switch (s.use) {
+		String lamp = (in.trade == Trade.CASERMA || in.ospedale()) && !s.use.tiled() ? "plafoniera_neon" : switch (s.use) {
 			case LIVING, DINING, LIVING_KITCHEN, STUDIO, BEDROOM, MEETING, COUNCIL -> next - base >= 4 ? "lampadario" : "plafoniera";
 			case WORKS, GARAGE, OFFICE, WAITING, CLASSROOM, ARCHIVE, BACKROOM, SHOP -> "plafoniera_neon";
 			default -> "plafoniera";

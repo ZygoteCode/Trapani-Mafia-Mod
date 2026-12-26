@@ -8,6 +8,8 @@ public enum Trade {
 	RESTAURANT, TAKEAWAY, COUNTERS, OFFICE, POLICE,
 	/** A station of the fire brigade ({@link Caserma}). */
 	CASERMA,
+	/** The main body of a hospital ({@link Ospedale}). */
+	OSPEDALE,
 	TOWNHALL, COURT, CLINIC, HOTEL, SCHOOL, GYM, MUSEUM, LAUNDRY, FURNITURE, ELECTRONICS,
 	WORKSHOP, FLOWERS, VARIOUS,
 	/** Those the map does not have ({@link it.trapanimafia.world.gen.OurPlaces}): where the pensioners play cards, the newspaper, the desk against the racket. */
@@ -83,7 +85,7 @@ public enum Trade {
 			case RESTAURANT, FISH, MEAT, CLUB -> "tendina";
 			case TOBACCO, FURNITURE, VARIOUS -> "ceramiche";
 			case BARBER, COUNTERS, OFFICE, CLINIC, LAUNDRY, GYM, NEWSROOM, ANTIRACKET -> "tende";
-			case POLICE, CASERMA, TOWNHALL, COURT, HOTEL, SCHOOL, MUSEUM, DOPOSCUOLA, BIBLIOTECA, GIOVANI, ANZIANI, COOPERATIVA -> null;
+			case POLICE, CASERMA, OSPEDALE, TOWNHALL, COURT, HOTEL, SCHOOL, MUSEUM, DOPOSCUOLA, BIBLIOTECA, GIOVANI, ANZIANI, COOPERATIVA -> null;
 		};
 	}
 

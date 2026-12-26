@@ -133,6 +133,8 @@ FLAGS = {
     "atelier": ("Insegna a bandiera dell'atelier", "Bridal Atelier Flag Sign", "Nzigna di l'àbbiti di zita"),
 }
 
+OSPEDALI = (("sant_antonio_abate", "Sant'Antonio Abate"), ("paolo_borsellino", "Paolo Borsellino"), ("abele_ajello", "Abele Ajello"), ("vittorio_emanuele", "Vittorio Emanuele II"),
+            ("santo_spirito", "San Vito e Santo Spirito"), ("vittorio_emanuele_iii", "Vittorio Emanuele III"), ("bernardo_nagar", "Bernardo Nagar"))
 PIECES = {
     # the furniture of wood
     "armadio": dict(names=("Armadio", "Wardrobe", "Armuarru"), parts=TALL, paints=WOODS, sound="wood", hard=1.5),
@@ -500,6 +502,23 @@ PIECES = {
     "culla_nido": dict(form="f", names=("Culla del nido", "Nursery Cot", "Naca dû nidu"), sound="glass", hard=0.8),
     "culla_vuota": dict(form="f", names=("Culla che aspetta", "Waiting Cot", "Naca chi aspetta"), sound="glass", hard=0.8),
     "incubatrice": dict(form="f", names=("Culla termica", "Warm Cot", "Naca càuda"), parts=TALL, sound="glass", hard=0.8),
+    # what is written on the hospitals (phase 27, tools/gen_sanita_fuori.py): the names over the doors, the boards of the halls, the plates of the wards
+    **{"insegna_osp_" + k: dict(form="f", names=("Insegna «%s»" % n, "“%s” Sign" % n, "Nzigna «%s»" % n), parts=[(x, 0, 0) for x in range(6)], sound="metal", hard=1, soft=True, light=4) for k, n in OSPEDALI},
+    **{"tabella_" + k: dict(form="f", names=("Reparti del «%s»" % n, "Wards of “%s”" % n, "Riparti dû «%s»" % n), parts=[(x, y, 0) for y in (0, 1) for x in (0, 1, 2)], sound="metal", hard=0.8, soft=True) for k, n in OSPEDALI},
+    "insegna_pronto": dict(form="f", names=("Insegna del pronto soccorso", "Emergency Room Sign", "Nzigna dû prontu succursu"), parts=[(x, 0, 0) for x in range(5)], sound="metal", hard=1, soft=True, light=10),
+    "insegna_medico": dict(form="f", names=("Insegna del medico di famiglia", "Family Doctor's Sign", "Nzigna dû mèdicu"), parts=LONG, sound="metal", hard=1, soft=True, light=4),
+    **{"insegna_" + k: dict(form="f", names=(a, b, c), parts=[(x, 0, 0) for x in range(3)], sound="metal", hard=1, soft=True, light=4) for k, a, b, c in (
+        ("guardia_medica", "Insegna della guardia medica", "Out-of-Hours Doctor's Sign", "Nzigna dâ guardia mèdica"), ("consultorio", "Insegna del consultorio", "Family Clinic Sign", "Nzigna dû cunsurtoriu"),
+        ("serd", "Insegna del servizio per le dipendenze", "Addiction Service Sign", "Nzigna dû sirvizziu pî dipinnenzi"))},
+    **{"targa_rep_" + k: dict(form="f", names=("Targa del reparto «%s»" % a, "“%s” Ward Plate" % b, "Targa dû ripartu «%s»" % a), parts=LONG, sound="metal", hard=0.4, soft=True) for k, a, b in (
+        ("medicina", "Medicina", "Medicine"), ("chirurgia", "Chirurgia", "Surgery"), ("ortopedia", "Ortopedia", "Orthopaedics"), ("cardiologia", "Cardiologia", "Cardiology"), ("neurologia", "Neurologia", "Neurology"),
+        ("ostetricia", "Ostetricia", "Maternity"), ("pediatria", "Pediatria", "Paediatrics"), ("rianimazione", "Rianimazione", "Intensive Care"), ("dialisi", "Dialisi", "Dialysis"), ("oncologia", "Day hospital", "Day Hospital"),
+        ("comunita", "Ospedale di comunità", "Community Hospital"), ("riabilitazione", "Riabilitazione", "Rehabilitation"), ("oculistica", "Oculistica", "Eye Clinic"), ("otorino", "Otorino", "Ear, Nose and Throat"),
+        ("infettive", "Malattie infettive", "Infectious Diseases"), ("blocco", "Blocco operatorio", "Theatres"), ("direzione", "Direzione", "Management"), ("ambulatori", "Ambulatori", "Clinics"))},
+    "targa_borsellino": dict(form="f", names=("Targa del nome dell'ospedale", "Plaque on the Hospital's Name", "Làpidi dû nomu dû spitali"), parts=[(x, y, 0) for y in (0, 1) for x in (0, 1, 2)], sound="stone", hard=1.5, soft=True),
+    "cartello_pronto": dict(form="f", names=("Cartello del pronto soccorso", "Emergency Room Road Sign", "Cartellu dû prontu succursu"), parts=BIG, sound="metal", hard=1, soft=True),
+    "cartello_h": dict(form="f", names=("Cartello dell'ospedale", "Hospital Road Sign", "Cartellu dû spitali"), parts=TALL, sound="metal", hard=1, soft=True),
+    "totem_ospedale": dict(form="f", names=("Totem dell'ospedale", "Hospital Totem", "Tòtim dû spitali"), parts=TALL, sound="metal", hard=1.5, light=4),
     # what was left of the fire brigade (phase 26, tools/gen_soccorsi_pezzi.py)
     "secchio_lavaggio": dict(names=("Secchio e spazzolone", "Bucket and Brush", "Catu e scupazzuni"), sound="metal", hard=0.3),
     "corda_torre": dict(names=("Corda di discesa", "Descent Rope", "Corda pi scìnniri"), sound="wool", hard=0.3, soft=True),

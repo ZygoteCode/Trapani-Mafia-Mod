@@ -338,8 +338,8 @@ public final class CityDataIO {
 					lots.add(Porte.oggi(ref, l, new CityFeatures.Lot(in.readInt(), in.readInt(), in.readInt(), in.readInt(), readZig(in), readZig(in),
 							readZig(in), readVar(in), in.readBoolean(), version >= 5 ? readVar(in) : 0)));
 				}
-				buildings.add(epochs == null ? new Building(ref, kind, shape, height, levels, roof, hs, name, street, house, landmark, flags, List.copyOf(lots))
-						: new Building(ref, kind, shape, height, levels, roof, hs, name, street, house, landmark, flags, List.copyOf(lots), epochs[in.readUnsignedByte()]));
+				buildings.add(Ospedali.corregge(epochs == null ? new Building(ref, kind, shape, height, levels, roof, hs, name, street, house, landmark, flags, List.copyOf(lots))
+						: new Building(ref, kind, shape, height, levels, roof, hs, name, street, house, landmark, flags, List.copyOf(lots), epochs[in.readUnsignedByte()])));
 			}
 
 			int nr = readVar(in);

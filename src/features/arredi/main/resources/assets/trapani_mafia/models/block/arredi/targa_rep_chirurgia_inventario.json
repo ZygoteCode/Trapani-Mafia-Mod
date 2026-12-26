@@ -1,0 +1,101 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/sanita_fuori/targa_rep_chirurgia.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/sanita_reparti",
+    "1": "trapani_mafia:block/arredi/sanita_metallo",
+    "particle": "trapani_mafia:block/arredi/sanita_reparti"
+  },
+  "elements": [
+    {
+      "name": "cassonetto",
+      "from": [
+        -7.7,
+        3.5,
+        7.65
+      ],
+      "to": [
+        23.7,
+        12.5,
+        8.35
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.3333,
+            0,
+            10.6667,
+            2.4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            16
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            8,
+            16
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            8,
+            16
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            8,
+            16
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            8,
+            16
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.398,
+        0.398,
+        0.398
+      ]
+    }
+  }
+}

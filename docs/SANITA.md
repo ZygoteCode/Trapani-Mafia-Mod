@@ -38,9 +38,23 @@ Restano ipotesi: quali ambulanze hanno il medico, quanto spesso manca, che cosa 
 La sirena dell'ambulanza ha due note sue. Il traffico accosta (già dalla fase 26). Chi guida un proprio mezzo riceve un avviso; dopo dieci secondi in mezzo alla strada qualcuno lo nota (una volta al giorno, un punto di reputazione in meno). Nessuna multa. Chi vuole può non sentire le sirene.
 
 ## Postazioni
-Venticinque cabine (`Cabina118`), una per postazione, più il presidio dell'ASP a Favignana, con l'ambulanza ferma accanto. I luoghi sono cercati da `PostazioniTest` sul terreno come lo costruisce la mod, vicino alla via ufficiale: di solito entro venti blocchi, al massimo 282 a Castellammare.
+Venticinque cabine (`Cabina118`): le ventiquattro postazioni del 118 della provincia e il presidio dell'ASP a Favignana, con l'ambulanza ferma accanto. I luoghi sono cercati da `PostazioniTest` sul terreno come lo costruisce la mod, il più vicino possibile alla via ufficiale dove c'è posto per la cabina e per l'ambulanza: undici sono entro venti blocchi, quattordici entro quaranta; le più lontane sono Castellammare (282), Favignana (239), Alcamo CMR (204) e Custonaci (137).
+
+## Gli ospedali
+Sette presìdi, con il nome che hanno negli atti della Regione. **Le sagome sono quelle della mappa; le piante dentro sono inventate**: nessuno le pubblica, e qui non si finge di conoscerle.
+
+- `city/ospedali.json` e `Ospedali`: per ogni corpo i piani, le porte (ingresso e pronto soccorso) e che cosa c'è a ogni piano. A Marsala i piani dei reparti sono quelli delle schede pubbliche (chirurgia 1, ortopedia 3, ostetricia e nido 5, pediatria 6, otorino e malattie infettive 7); il resto è un'ipotesi di gioco (`verificato: false`). La mappa divideva alcuni corpi in lotti o li credeva di un piano: `Ospedali.corregge` li rimette insieme quando i dati si caricano.
+- `Corsie`: prima si disegnano i corridoi, larghi due blocchi, che arrivano dappertutto; poi le stanze ai lati. Nessuna stanza di cura si attraversa per arrivare in un'altra.
+- `Ospedale`: a che cosa serve ogni stanza e che cosa c'è dentro: atrio, CUP, bar, cappella (sobria, senza immagini), prelievi, volontari; il pronto soccorso attorno alla sua porta (attesa, triage, visita, radiologia, TAC, ecografia, osservazione, codice rosso); sopra i reparti, ognuno con gli infermieri vicino all'ascensore; il blocco operatorio, la rianimazione, il nido, la dialisi, il day hospital. Sulle porte ci sono le targhe, in ogni piano la tabella dei reparti.
+- `ProntoSoccorso` e `PiantaPronto`: il pronto soccorso del Sant'Antonio Abate, disegnato a mano sull'ex chiesa dell'ospedale: la sala d'attesa sotto la volta, otto letti di osservazione (quattro per braccio), un corpo basso con visita, prelievi, ecografia, radiologia e TAC, la pensilina delle ambulanze su via Cosenza.
+- `PiazzaleAbate`: il viale, il parcheggio, la gradinata e il cantiere dell'ampliamento, senza date.
+- `Ingressi`: pensiline e insegne davanti alle porte; dove il muro è storto o la via è stretta, la sola insegna.
+- `Reparti`: legge la pianta e dice dove sono letti, lettini, macchine, sedie e chi ci lavora.
+- Nell'atrio di Marsala una lapide dice in una frase chi ricorda il nome dell'ospedale.
 
 ## Prove e anteprime
+- `RepartiTest`: ogni ospedale ha le stanze che servono con quello che ci deve stare, i corridoi arrivano ovunque, i reparti sono ai piani che le tabelle dicono; a Trapani i letti di osservazione sono otto.
+- `TRAPANI_PAESE="sanita/ingressi/<presidio>"` mette pensiline e insegne in un'anteprima.
 - `SanitaTest`, `AccessoTest`, `PostazioniTest`, `Pagina118Test`, `SintomiSchermoTest`; `AvvioTest` controlla che la mod parta.
 - `TRAPANI_118=tutte` rifà la ricerca delle postazioni; `TRAPANI_PAESE="sanita/cabina/<id>"` mette una cabina in un'anteprima.
 - Comando per gli amministratori: `/trapani salute <condizione>` (o `niente`).

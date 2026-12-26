@@ -27,6 +27,7 @@ Trapani Mafia Mod è una mod **Fabric** per **Minecraft Java Edition 26.4** che 
 **Ospedali e 118, in breve (fase 27, in corso)**
 
 - In città nessuno muore: si sviene, qualcuno chiama il 118 e l'ambulanza arriva per le strade vere, dalla postazione vera più vicina.
+- I sette ospedali della provincia hanno corridoi, reparti ai piani, blocco operatorio, nido, bar e cappella; a Trapani il pronto soccorso è nell'ex chiesa, come nella realtà. Le piante interne sono inventate.
 - Dalla barella si vede tutto in prima persona; se l'ospedale è lontano si chiudono gli occhi, o si resta svegli.
 - Medicina da sala d'attesa: niente farmaci, niente dosi, niente sangue. Chi non vuole passare per tutto questo può scegliere «senza cure».
 

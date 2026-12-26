@@ -371,6 +371,12 @@ class CityPreviewTest {
 				boolean raised = there != null && town.raise(new it.trapanimafia.world.live.SetUps.SetUp("cosa", x, z, 0, 24, () -> there));
 				up += raised ? 1 : 0;
 				System.out.println("cosa " + v[1] + " " + s.id() + " " + raised + (there == null ? "" : " " + there.size() + " pezzi da " + there.entrySet().iterator().next()));
+			} else if (v[0].equals("sanita") && v[1].equals("ingressi")) { // the canopies and the boards of a hospital: sanita/ingressi/<id>
+				for (var s : it.trapanimafia.sanita.Ingressi.tutti()) {
+					if (s.id().endsWith("/" + v[2])) {
+						System.out.println("  sanita " + s.id() + ": " + (town.raise(s) ? "su" : "NON CI STA"));
+					}
+				}
 			} else if (v[0].equals("sanita") && v[1].equals("cabina")) { // the cabin of a post of the 118: sanita/cabina/<id>
 				var post = it.trapanimafia.sanita.Postazione.di(v[2]);
 				boolean raised = town.raise(new it.trapanimafia.world.live.SetUps.SetUp("sanita/" + up, post.x(), post.z(), 0, 24, () -> it.trapanimafia.sanita.Cabina118.blocchi(post.x(), post.z(), post.way())));

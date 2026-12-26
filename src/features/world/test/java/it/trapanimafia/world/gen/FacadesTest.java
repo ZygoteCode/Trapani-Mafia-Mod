@@ -261,7 +261,8 @@ class FacadesTest {
 				if (f.door >= 0 && !f.yard) {
 					withDoor++;
 					String door = s.wall[f.door][1];
-					if (door == null || !door.startsWith("trapani_mafia:port")) {
+					boolean open = it.trapanimafia.world.city.Ospedali.di(bd.osmRef()) != null && "minecraft:air".equals(door); // a hospital never shuts
+					if (!open && (door == null || !door.startsWith("trapani_mafia:port"))) {
 						wrong.add(where + ": no door at its door but " + door);
 					}
 				}

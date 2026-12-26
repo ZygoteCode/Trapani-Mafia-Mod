@@ -1,0 +1,82 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/sanita_fuori/targa_rep_dialisi.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/sanita_reparti",
+    "1": "trapani_mafia:block/arredi/sanita_metallo",
+    "particle": "trapani_mafia:block/arredi/sanita_reparti"
+  },
+  "elements": [
+    {
+      "name": "cassonetto",
+      "from": [
+        -15.7,
+        3.5,
+        15.2
+      ],
+      "to": [
+        15.7,
+        12.5,
+        15.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.6667,
+            5.3333,
+            16,
+            7.7333
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            16
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            8,
+            16
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            8,
+            16
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            8,
+            16
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            8,
+            16
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

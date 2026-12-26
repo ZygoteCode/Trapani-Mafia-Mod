@@ -4,11 +4,13 @@ import it.trapanimafia.world.CityIndex;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.city.CityData;
 import it.trapanimafia.world.city.CityFeatures.Building;
+import it.trapanimafia.world.city.Ospedali;
 import it.trapanimafia.world.geo.TrapaniGrid;
 import it.trapanimafia.world.gen.Fronts.Front;
 import it.trapanimafia.world.gen.Fronts.Side;
 import it.trapanimafia.world.gen.interior.Grounds;
 import it.trapanimafia.world.gen.interior.Interior;
+import it.trapanimafia.world.gen.interior.Ospedale;
 import it.trapanimafia.world.gen.interior.Plot;
 import it.trapanimafia.world.gen.interior.Space;
 import it.trapanimafia.world.gen.interior.Stairs;
@@ -194,7 +196,7 @@ public final class House {
 		Map<Front, List<Integer>> doors = new IdentityHashMap<>();
 		for (Front f : mine) { // the entrances that are on the map, beside the door every house has
 			for (int c = 0; c < f.length(); c++) {
-				if (Math.abs(c - f.door) > 2 && Cancelli.ingresso(f.x(c), f.z(c), f.side) && doors.getOrDefault(f, List.of()).stream().noneMatch(d -> true)) {
+				if (Math.abs(c - f.door) > 2 && (Cancelli.ingresso(f.x(c), f.z(c), f.side) || Ospedali.pronto(building.osmRef(), f.x(c), f.z(c))) && doors.getOrDefault(f, List.of()).stream().noneMatch(d -> true)) {
 					doors.computeIfAbsent(f, k -> new ArrayList<>()).add(c);
 				}
 			}
@@ -203,7 +205,7 @@ public final class House {
 		List<Stairs> stairs = new ArrayList<>();
 		for (Plot wing : wings) {
 			int gate = ways(wing, mine, doors);
-			stairs.add(trade && wing.hasDoor() ? overShop(wing, gate, mine, doors, business) : Stairs.place(wing, gate, Interior.flats(wing, business)));
+			stairs.add(business == Trade.OSPEDALE ? Stairs.place(wing, Ospedale.scale(wing, gate), true) : trade && wing.hasDoor() ? overShop(wing, gate, mine, doors, business) : Stairs.place(wing, gate, Interior.flats(wing, business)));
 		}
 		Part part = build(whole, wings, stairs, mine, doors, business, flat);
 		// what the stairs and the hall have cut off from every door gets one of its own, and the house is drawn again

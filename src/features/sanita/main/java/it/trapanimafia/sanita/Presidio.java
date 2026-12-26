@@ -15,7 +15,7 @@ import java.util.Set;
  *
  * @param edifici  the outlines of the map, by their numbers
  * @param x, z     about its middle
- * @param ps       the door of the emergency department; {@code ingresso} that of who comes to visit
+ * @param ps       the door of the emergency department: its column, the way out (0 north, 1 east, 2 south, 3 west), how deep a canopy may be before it; {@code ingresso} that of who comes to visit
  * @param reti     what can be looked after there; {@code reparti} the wards one may lie in
  */
 public record Presidio(String id, String comune, String nome, String breve, List<Long> edifici, int x, int z, int[] ps, int[] ingresso, Set<String> reti, List<String> reparti, boolean isola) {
@@ -25,7 +25,7 @@ public record Presidio(String id, String comune, String nome, String breve, List
 	private static List<Presidio> all;
 
 	private static int[] porta(JsonArray a) {
-		return new int[] {a.get(0).getAsInt(), a.get(1).getAsInt()};
+		return new int[] {a.get(0).getAsInt(), a.get(1).getAsInt(), a.get(2).getAsInt(), a.get(3).getAsInt()};
 	}
 
 	public static synchronized List<Presidio> tutti() {

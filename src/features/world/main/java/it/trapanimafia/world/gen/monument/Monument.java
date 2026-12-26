@@ -466,6 +466,7 @@ public abstract class Monument {
 		addHeaps(data, list);
 		if (data.city()) {
 			Porto.add(data, list);
+			list.add(new PiazzaleAbate()); // the forecourt of the hospital of Casa Santa
 			// the confiscated concrete works, an invention, in an industrial lot with no name
 			list.add(new Calcestruzzi());
 		} else {
@@ -600,6 +601,7 @@ public abstract class Monument {
 				: PalazzoVisto.of(buildings, b) != null ? PalazzoVisto.of(buildings, b)
 				: ref == Questura.OSM ? new Questura(buildings, b)
 				: ref == CasermaMilo.OSM ? new CasermaMilo(buildings, b)
+				: ref == PiantaPronto.OSM ? new ProntoSoccorso(buildings, b)
 				: ref == StazioneMarittima.OSM ? new StazioneMarittima(buildings, b)
 				: ref == PalazzoLucatelli.OSM ? new PalazzoLucatelli(buildings, b)
 				: ref == PalazzoTrifore.OSM ? new PalazzoTrifore(buildings, b)

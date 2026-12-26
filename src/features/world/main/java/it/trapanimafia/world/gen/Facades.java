@@ -78,6 +78,8 @@ public final class Facades {
 	private final Behind behind;
 	/** Whether it is one of the houses before the harbour that a photograph shows. */
 	private final boolean marina;
+	/** Whether it is the main body of a hospital: its doors never shut. */
+	private final boolean hospital;
 
 	/**
 	 * What the inside of the house has to say about a front.
@@ -120,6 +122,7 @@ public final class Facades {
 		int lotStyle = it.trapanimafia.world.city.CaseViste.style(b, front.lot);
 		it.trapanimafia.world.city.CaseViste.Casa seen = it.trapanimafia.world.city.CaseViste.of(ref);
 		this.marina = seen != null && seen.marina();
+		this.hospital = it.trapanimafia.world.city.Ospedali.di(ref) != null;
 		this.style = (int) Math.floorMod(CityHash.mix(epoch == Epoch.COUNCIL ? ref : ref * 31 + lotStyle), 1 << 20);
 		this.main = front.door >= 0;
 	}
@@ -382,6 +385,15 @@ public final class Facades {
 
 	/** The door of the house, two blocks high. */
 	private void door(String id) {
+		if (hospital) {
+			if (main) {
+				passaggio(front.door);
+			}
+			for (int c : behind.doors) {
+				passaggio(c);
+			}
+			return;
+		}
 		if (main) {
 			doorAt(id, front.door);
 		}
@@ -390,7 +402,25 @@ public final class Facades {
 
 	private void otherDoors(String id) {
 		for (int c : behind.doors) {
+			if (hospital && !front.yard) {
+				passaggio(c);
+				continue;
+			}
 			doorAt(id, c);
+		}
+	}
+
+	/** The way into a hospital: two columns where the wall is straight, three blocks high, with nothing to open: whoever is carried in does not wait. Glass at its sides. */
+	private void passaggio(int c) {
+		int next = c + 1 < n && front.level(c, c + 1) ? c + 1 : c > 0 && front.level(c, c - 1) ? c - 1 : c, high = floors[1] >= 5 ? 3 : 2;
+		for (int y = 1; y <= high; y++) {
+			sheet.wall(c, y, AIR);
+			sheet.wall(next, y, AIR);
+			for (int side : new int[] {Math.min(c, next) - 1, Math.max(c, next) + 1}) {
+				if (side > 0 && side < n - 1 && front.level(side, c)) {
+					sheet.wall(side, y, "minecraft:glass");
+				}
+			}
 		}
 	}
 
@@ -763,7 +793,7 @@ public final class Facades {
 	private void civic() {
 		int[] bays = bays(3.6);
 		door("porta_alluminio");
-		if (main) {
+		if (main && !hospital) {
 			int next = front.door + (side == Side.NORTH || side == Side.EAST ? 1 : -1);
 			if (next >= 1 && next <= n - 2 && front.level(front.door, next) && behind.at(next) == 0 && !front.bare(next)) {
 				doorAt("porta_alluminio", next);
