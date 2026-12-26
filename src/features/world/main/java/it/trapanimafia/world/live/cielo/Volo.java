@@ -7,18 +7,23 @@ public final class Volo {
 	/** What flies. */
 	public enum Aereo {
 		/** An airliner, from or to the airport of Birgi. */
-		LINEA("aereo", 37, 4.6),
-		/** A fighter of the base of Birgi. */
-		CACCIA("caccia", 16, 9);
+		LINEA("aereo", 37, 4.6, 4, 1),
+		/** A jet of the base of Birgi: of no real kind (phase 28 [FA-37]). */
+		CACCIA("caccia", 13, 9, 1, 3);
 
 		public final String id;
 		/** How long it is, in blocks, and how fast it goes, in blocks a tick. */
 		public final double length, speed;
+		/** How many blocks sixteen units of its model are, and how many liveries it has. */
+		public final float scale;
+		public final int livree;
 
-		Aereo(String id, double length, double speed) {
+		Aereo(String id, double length, double speed, float scale, int livree) {
 			this.id = id;
 			this.length = length;
 			this.speed = speed;
+			this.scale = scale;
+			this.livree = livree;
 		}
 	}
 
@@ -28,6 +33,8 @@ public final class Volo {
 
 	private static final int STEP = 20;
 	public final Aereo kind;
+	/** Which of the liveries of its kind it has. */
+	public final int livrea;
 	/** When it is first there, and when it is last, on the clock of the town. */
 	public final double from, to;
 	private final double[][] way;
@@ -35,7 +42,12 @@ public final class Volo {
 	private final double aside, behind;
 
 	public Volo(Aereo kind, double[][] points, double from, double aside, double behind) {
+		this(kind, points, from, aside, behind, 0);
+	}
+
+	public Volo(Aereo kind, double[][] points, double from, double aside, double behind, int livrea) {
 		this.kind = kind;
+		this.livrea = livrea;
 		this.from = from;
 		this.aside = aside;
 		this.behind = behind;

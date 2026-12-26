@@ -188,6 +188,32 @@ Il 28 marzo cadrebbe il giorno della Memoria: è spostato al giorno dopo, perch�
 ### Le prove nelle scuole [FA-36]
 Ci sono dalla fase 26 (`ProvaScuola`). Adesso dietro il cartello stanno due volontari in giallo, e chi aiuta una classe a uscire fa un turno di volontariato.
 
+## Il cielo [FA-37, FA-38]
+
+### I jet di Birgi
+`VoliMilitari` (pura, da `forze/cielo.json`) riempie `Voli.militari`: da lì in poi li disegna `AereiRenderer`, come gli aerei di linea. **Il velivolo non esiste**: ala a freccia, coda a V, due posti, niente sotto le ali. Quello di prima somigliava troppo a uno vero ed è stato rifatto.
+
+- Due uscite di due jet nei giorni feriali, una per finestra (9–12:30 e 14:30–17:30); un giorno su cinque restano in hangar. Sei nei giorni 1 e 2, quelli dell'esercitazione: nelle notizie del 2025 e del 2026 è a febbraio, due settimane, reparti italiani.
+- **Silenzio** il sabato, la domenica, nelle feste e nei giorni 4, 21, 23, 24 e 25.
+- In casa, quando passano entro sei chilometri, tremano i vetri (`Vetri`). A chi abita entro cinque chilometri e mezzo dalla base si può chiedere come si vive lì sotto.
+- **Su un server** decide il server: `Interruttori` manda a chi entra quali sistemi sono accesi, perché aerei e navi li disegna lo schermo.
+
+### La giornata dell'aria
+`Acrobazia` (pura: dove sta ciascuno dei sette in ogni istante), `GiornataAria` (la città), `Pattuglia` (lo schermo). Ogni quattro anni, giorno 18, alle 15; lungomare chiuso dalle 14 alle 19:12.
+
+| Figura | Che cosa fanno |
+|---|---|
+| Arrivo | in sette, a freccia |
+| Rombo | un giro completo senza perdere il posto |
+| Ventaglio | in cinque dal mare, poi ognuno sale per conto suo |
+| Incrocio | due solisti, uno da una parte e uno dall'altra |
+| Cuore | in due; un terzo lo attraversa |
+| Spirale | uno dritto e due che gli girano intorno |
+| Fontana | su tutti insieme, giù ognuno dalla sua parte |
+| Saluto | in fila, muovendo le ali |
+
+Mai a meno di 190 blocchi dal parapetto, mai a meno di 7 l'uno dall'altro (lo controlla `CieloTest`). Il fumo non sono particelle: si ridisegna da dove sono passati negli ultimi 24 secondi. Dal tavolo si prendono tre **aeroplanini di carta** (`Aeroplanino`): planano, il vento del giorno li porta, non fanno male a nessuno, si raccolgono.
+
 ## La naia [FA-16, FA-17]
 `Leva`: hanno fatto la leva gli uomini nati prima del 1986 (settanta su cento; diciotto riformati, dodici obiettori se nati dal 1952). Le quote sono di gioco. Si può chiedere al bar, il giorno delle cerimonie, al tavolo del Circolo, e altrove a uno su cinque. Trentuno battute: chi vide la prima neve, chi cuciva bottoni, chi fece l'obiettore con gli anziani, chi aspettò tredici mesi; i giovani dicono che adesso è volontario. **Nessuna meccanica di leva**: è solo un ricordo. Due schede nell'app Storia, con le fonti: la leva sospesa dal 1° gennaio 2005 e il 4 novembre.
 

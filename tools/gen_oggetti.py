@@ -322,6 +322,23 @@ def cartolina_giuramento():
 
 
 @thing("piatto")
+def aeroplanino_carta():
+    """A sheet of an exercise book folded into an aeroplane (phase 28 [FA-38]): the lines of the page on its wings; its nose looks north, the way it flies."""
+    t = Thing("aeroplanino_carta", 3167, 64)
+
+    def page(side, i, j, w, h):
+        return hexc("#A9C4DC") if side in ("up", "down") and j % 3 == 2 else shade(hexc("#FBF9F1"), SIDES.get(side, 1.0))
+    for s in (0, 1):  # three strips each, wider and wider towards the tail
+        for n, (wide, z, long_) in enumerate(((1.4, 1.5, 4), (3.2, 5.5, 4), (5, 9.5, 5))):
+            x = 8.2 if s else 7.8 - wide
+            t.box("ala_%d%d" % (s, n), (x, 7, z), (wide, 0.2, long_), page, turn=(0, 0, 9 if s else -9, (8, 7, 8)))
+    t.box("chiglia_a", (7.8, 5.6, 4.5), (0.4, 1.4, 10), page)
+    t.box("chiglia_b", (7.8, 4.6, 9), (0.4, 1, 5.5), page)
+    t.box("naso", (7.7, 6.4, 0.6), (0.6, 0.7, 4), page)
+    return t
+
+
+@thing("piatto")
 def tessera_operatore():
     """The card of who serves in the civil service (phase 28 [FA-27]), in its clear pocket with the ribbon it hangs from."""
     t = Thing("tessera_operatore", 3166, 64)

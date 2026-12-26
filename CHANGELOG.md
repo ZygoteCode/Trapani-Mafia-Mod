@@ -36,6 +36,9 @@
 - **La sera del 5 novembre**, nelle vie basse, un lumino accanto alle porte. Chi c'era, nel 1976, se glielo chiedi, racconta. Piano.
 - **La domenica del residuato**: un quartiere intero fuori casa fino alle tre, per un pezzo di ferro vecchio. Sedie davanti alle chiese, caffè, una briscola lasciata a metà.
 - **L'elicottero di Birgi**: quando il bosco brucia sul serio, ne arriva un terzo.
+- **I jet passano due volte al giorno**, mai a tavola e mai la domenica. Prima li vedi, poi li senti, poi tremano i vetri.
+- **La giornata dell'aria**: ogni quattro anni, a fine agosto, sette aerei disegnano sul golfo un loop, un ventaglio, una fontana. E un cuore. «È per tutti, non fate i gelosi.»
+- **Gli aeroplanini di carta**: naso pesante, polso leggero. Con lo scirocco vanno a Favignana senza biglietto.
 - **«Lei l'ha fatto, il militare?»**: ventotto ore di treno, la prima neve, la pasta per quattrocento. C'è chi fece l'obiettore, chi fu riformato per i piedi piatti e poi ha fatto quarant'anni da cameriere.
 - **Chi tiene un server decide**: un interruttore per ogni cosa (`forces`), anche dal comando `/trapani forze`.
 

@@ -120,16 +120,21 @@ final class Residuato {
 
 	/** The streets cars go along that cross the edge, one mark for each. */
 	static List<Varco> varchi(CityRepository.Loaded city, Sgombero s) {
-		int r = regole().raggio;
+		return varchi(city, s.x, s.z, regole().raggio, road -> RouteFinder.drivable(road) && road.layer() == 0);
+	}
+
+	/** Where some streets cross the edge of a circle. */
+	static List<Varco> varchi(CityRepository.Loaded city, int cx, int cz, double r, java.util.function.Predicate<Road> which) {
+		int reach = (int) r + 4;
 		List<Varco> out = new ArrayList<>();
-		for (int k : city.index().roads(s.x - r - 4, s.z - r - 4, s.x + r + 4, s.z + r + 4)) {
+		for (int k : city.index().roads(cx - reach, cz - reach, cx + reach, cz + reach)) {
 			Road road = city.data().roads().get(k);
-			if (!RouteFinder.drivable(road) || road.layer() != 0) {
+			if (!which.test(road)) {
 				continue;
 			}
 			Polyline2 l = road.line();
 			for (int i = 1; i < l.size(); i++) {
-				double ax = l.x(i - 1) / 10.0 - s.x, az = l.z(i - 1) / 10.0 - s.z, bx = l.x(i) / 10.0 - s.x, bz = l.z(i) / 10.0 - s.z;
+				double ax = l.x(i - 1) / 10.0 - cx, az = l.z(i - 1) / 10.0 - cz, bx = l.x(i) / 10.0 - cx, bz = l.z(i) / 10.0 - cz;
 				if (Math.hypot(ax, az) < r == Math.hypot(bx, bz) < r) {
 					continue;
 				}
@@ -144,7 +149,7 @@ final class Residuato {
 						hi = t;
 					}
 				}
-				double x = s.x + ax + (bx - ax) * lo, z = s.z + az + (bz - az) * lo, len = Math.max(1e-6, Math.hypot(bx - ax, bz - az)), way = in ? 1 : -1;
+				double x = cx + ax + (bx - ax) * lo, z = cz + az + (bz - az) * lo, len = Math.max(1e-6, Math.hypot(bx - ax, bz - az)), way = in ? 1 : -1;
 				if (out.stream().noneMatch(v -> Math.hypot(v.x - x, v.z - z) < 8)) {
 					out.add(new Varco(x, z, (bx - ax) / len * way, (bz - az) / len * way, road.widthDm() / 20.0));
 				}

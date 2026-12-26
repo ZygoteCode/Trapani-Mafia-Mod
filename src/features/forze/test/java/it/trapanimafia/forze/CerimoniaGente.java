@@ -50,6 +50,9 @@ public final class CerimoniaGente {
 			if (what.startsWith("residuato@")) {
 				out.addAll(Residuato.cose(CityRepository.get(), sgombero(what, day)));
 			}
+			if (what.equals("lungomare")) {
+				out.addAll(GiornataAria.cose(CityRepository.get()));
+			}
 		}
 		if ("giuramento".equals(System.getenv("TRAPANI_CERIMONIA"))) {
 			Zona z = ZoneMilitari.di(CasermeAperte.ZONA);
@@ -67,6 +70,81 @@ public final class CerimoniaGente {
 	private static Residuato.Sgombero sgombero(String what, long day) {
 		int[] at = Residuato.regole().cantieri().get(Integer.parseInt(what.substring(10)));
 		return new Residuato.Sgombero(day, at[0], at[1]);
+	}
+
+	/**
+	 * What the team of the day of the air has drawn by a moment, for who looks from a place: "aria@ticks,x,y,z,name" writes build/anteprime-gente/name-aria.json, with the smoke as cloth and the aeroplanes that fly level.
+	 */
+	private static List<Uno> aria(String what) {
+		String[] v = what.substring(5).split(",");
+		double t = Double.parseDouble(v[0]);
+		double[] eye = {Double.parseDouble(v[1]), 0, Double.parseDouble(v[3])};
+		eye[1] = v[2].equals("s") ? CityTerrain.standY((int) Math.floor(eye[0]), (int) Math.floor(eye[2])) + 1.7 : Double.parseDouble(v[2]);
+		System.out.println("ARIA " + v[4] + " eye " + eye[0] + " " + eye[1] + " " + eye[2]);
+		List<Object> all = new ArrayList<>(), faces = new ArrayList<>();
+		for (int k = 0; k < Acrobazia.AEREI; k++) {
+			double[] before = null;
+			for (double at = Math.floor(t); at > Math.max(0, t - 480); at -= 4) {
+				int colour = Acrobazia.fumo(k, at);
+				Acrobazia.Punto p = colour < 0 ? null : Acrobazia.punto(k, at);
+				if (p == null || Acrobazia.figura(at) != Acrobazia.figura(at + 4)) {
+					before = null;
+					continue;
+				}
+				double[] w = GiornataAria.mondo(p.u(), p.v()), here = {w[0], 62.9 + p.h(), w[1]};
+				double age = t - at, wide = 1 + 6.5 * (1 - Math.exp(-age / 260));
+				if (before != null) { // drawn nearer and as much smaller, as the screen does: so the haze does not take the colours
+					double[] a = {here[0] - before[0], here[1] - before[1], here[2] - before[2]}, l = {here[0] - eye[0], here[1] - eye[1], here[2] - eye[2]};
+					double far = Math.sqrt(l[0] * l[0] + l[1] * l[1] + l[2] * l[2]), small = Math.min(1, 90 / far);
+					double[] n = {a[1] * l[2] - a[2] * l[1], a[2] * l[0] - a[0] * l[2], a[0] * l[1] - a[1] * l[0]};
+					double len = Math.max(1e-6, Math.sqrt(n[0] * n[0] + n[1] * n[1] + n[2] * n[2])), alpha = 0.88 * Math.pow(1 - age / 480, 1.15);
+					double[][] four = new double[4][3];
+					for (int m = 0; m < 3; m++) {
+						double side = n[m] / len * wide, from = before[m] - a[m] * 0.12, to = here[m] + a[m] * 0.12;
+						four[0][m] = eye[m] + (from + side - eye[m]) * small;
+						four[1][m] = eye[m] + (to + side - eye[m]) * small;
+						four[2][m] = eye[m] + (to - side - eye[m]) * small;
+						four[3][m] = eye[m] + (from - side - eye[m]) * small;
+					}
+					int[] sky = {0x9C, 0xC2, 0xEC}, ink = {colour >> 16 & 255, colour >> 8 & 255, colour & 255};
+					faces.add(List.of(four, String.format("#%02x%02x%02x", (int) (sky[0] + (ink[0] - sky[0]) * alpha), (int) (sky[1] + (ink[1] - sky[1]) * alpha), (int) (sky[2] + (ink[2] - sky[2]) * alpha))));
+				}
+				before = here;
+			}
+			Acrobazia.Punto p = Acrobazia.punto(k, t);
+			double[][] way = Acrobazia.assetto(k, t);
+			if (p != null && way != null && Acrobazia.visibile(k, t) > 0.3) {
+				double[] w = GiornataAria.mondo(p.u(), p.v()), o = GiornataAria.mondo(0, 0), d = GiornataAria.mondo(way[0][0], way[0][2]);
+				all.add(Map.of("model", "mezzi/caccia", "texture", "caccia_1", "at", new double[] {w[0], 62.9 + p.h(), w[1]}, "yaw", Math.toDegrees(Math.atan2(-(d[0] - o[0]), d[1] - o[1])), "hide", List.of("carrello")));
+			}
+		}
+		all.add(Map.of("at", new double[] {eye[0], 200, eye[2]}, "drappo", faces));
+		try {
+			Path out = Path.of("build", "anteprime-gente", v[4] + "-aria.json");
+			Files.createDirectories(out.getParent());
+			Files.writeString(out, new Gson().toJson(all));
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
+		return List.of();
+	}
+
+	/** Those along the wall of the seafront, looking up. */
+	private static List<Uno> lungomare() {
+		List<Uno> out = new ArrayList<>();
+		CityRepository.Loaded city = CityRepository.get();
+		int n = 0;
+		double sea = yaw(GiornataAria.verso());
+		for (int[] at : GiornataAria.posti(city)) {
+			int k = n++;
+			out.add(new Uno(at[0] + 0.5, CityTerrain.standY(at[0], at[1]), at[1] + 0.5, sea + (k * 37 % 50 - 25), null, null, null, null, k % 4 == 0 ? Gesto.INDICA : k % 4 == 2 ? Gesto.FOTOGRAFA : null, k % 5 == 3 ? 6 : 20, k % 5 == 3 ? 12 : 80, false));
+		}
+		for (int k = 0; k < 26; k++) {
+			double[] at = GiornataAria.mondo((k * 47 % 170) - 85, 7 - k % 5);
+			int x = (int) Math.floor(at[0]), z = (int) Math.floor(at[1]);
+			out.add(new Uno(x + 0.5, CityTerrain.standY(x, z), z + 0.5, sea + (k * 53 % 80 - 40), null, null, null, null, k % 6 == 0 ? Gesto.INDICA : null, k % 6 == 3 ? 6 : 18, k % 6 == 3 ? 12 : 82, false));
+		}
+		return out;
 	}
 
 	/** One of the police and two of the regiment on their street, and somebody who has stopped them: "ronda@centro,3" (the place, and how far along the way). */
@@ -156,6 +234,12 @@ public final class CerimoniaGente {
 		}
 		if (what.startsWith("lumini@")) {
 			return List.of();
+		}
+		if (what.startsWith("aria@")) {
+			return aria(what);
+		}
+		if (what.equals("lungomare")) {
+			return lungomare();
 		}
 		return what.equals("piazza") ? piazza(day, hour) : what.equals("fanfara") ? fanfara(hour) : what.equals("giuramento") ? giuramento() : what.equals("partenza") ? partenza(day, hour) : what.equals("civile") ? civile(hour) : what.equals("campo") ? campo(day) : aperta(hour);
 	}

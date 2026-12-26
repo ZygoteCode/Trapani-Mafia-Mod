@@ -1267,6 +1267,24 @@ def cartolina_giuramento():
     return cartolina(2812, (176, 206, 226), draw)
 
 
+def aeroplanino_carta():
+    """A sheet folded into an aeroplane (phase 28 [FA-38]): the nose up on the right, the wing in the light and the one in the shade, the keel under them."""
+    s = Sprite(2816)
+    for y in range(16):
+        for x in range(16):
+            a, b = x + y - 15, x - y  # across the sheet, and along it towards the nose
+            if -12 <= b <= 11 and x + y >= 0:
+                wide = (11 - b) * 0.42
+                if 0 <= a <= wide and a + abs(b) < 15:
+                    s.px(x, y, (252, 250, 242) if a < wide - 1 else (226, 222, 208))
+                elif -wide * 0.8 <= a < 0:
+                    s.px(x, y, (206, 212, 216) if a > -wide * 0.8 + 1 else (178, 186, 192))
+    for k in range(9):
+        s.px(3 + k, 12 - k, (150, 158, 166))
+    s.px(14, 2, (120, 128, 136))
+    return s
+
+
 def tessera_operatore():
     """The card of who serves in the civil service (phase 28 [FA-27]): a photograph, a few lines, the band of three colours."""
     s = Sprite(2813)
@@ -1430,7 +1448,7 @@ ITEMS = {
     "phone": {"telefono": telefono},
     "missions": {"pizzino": pizzino, "pacco": pacco},
     "events": {"cartolina_liberty": cartolina_liberty, "pacco_consegna": pacco_consegna},
-    "forze": {"cartolina_repubblica": cartolina_repubblica, "cartolina_giuramento": cartolina_giuramento, "tessera_operatore": tessera_operatore, "attestato_servizio_civile": lambda: attestato(2814, (47, 111, 168)),
+    "forze": {"cartolina_repubblica": cartolina_repubblica, "cartolina_giuramento": cartolina_giuramento, "aeroplanino_carta": aeroplanino_carta, "tessera_operatore": tessera_operatore, "attestato_servizio_civile": lambda: attestato(2814, (47, 111, 168)),
               "attestato_protezione_civile": lambda: attestato(2815, (224, 123, 44))},
     "vehicles": {"chiavi_motorino": chiavi((200, 54, 46)), "chiavi_utilitaria": chiavi((46, 95, 168)),
                  "chiavi_motocarro": chiavi((78, 138, 74)), "tanica_benzina": tanica_benzina, "foglio_rosa": foglio_rosa, "patente_guida": patente_guida,

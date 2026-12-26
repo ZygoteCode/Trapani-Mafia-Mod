@@ -44,7 +44,7 @@ class VoliTest {
 
 	@Test
 	void fewerInWinterAndNoneInTheMaestrale() {
-		int summer = 0, winter = 0, jets = 0;
+		int summer = 0, winter = 0;
 		for (long d = 1; d < 600; d++) {
 			int n = Voli.arrivals(d).length;
 			if (CityWeather.of(d) == CityWeather.Wind.MAESTRALE) {
@@ -54,9 +54,7 @@ class VoliTest {
 			} else {
 				winter = Math.max(winter, n);
 			}
-			jets += Voli.at(Navigazione.clock(d, 11)).stream().anyMatch(v -> v.kind == Volo.Aereo.CACCIA) ? 1 : 0;
 		}
 		assertTrue(summer > winter && winter >= 4, summer + " in summer, " + winter + " in winter");
-		assertTrue(jets > 10 && jets < 200, "mornings with the fighters: " + jets);
 	}
 }

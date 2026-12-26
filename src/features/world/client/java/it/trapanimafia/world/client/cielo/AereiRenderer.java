@@ -57,6 +57,20 @@ public final class AereiRenderer {
 		ClientTickEvents.END_CLIENT_TICK.register(AereiRenderer::tick);
 	}
 
+	/** The model of one of them, with its wheels up: also for who draws some of their own. */
+	public static Corpo<Unit> corpo(Minecraft mc, Aereo a) {
+		net.minecraft.resources.Identifier[] skins = new net.minecraft.resources.Identifier[a.livree];
+		java.util.Arrays.fill(skins, TrapaniIds.id("textures/entity/nave/" + a.id + ".png"));
+		return new Corpo<>(mc, layer(a), a.id, root -> {
+			net.minecraft.client.model.geom.ModelPart body = root.hasChild("body") ? root.getChild("body") : root, wheels = body.hasChild("carrello") ? body.getChild("carrello") : null;
+			return state -> {
+				if (wheels != null) {
+					wheels.visible = false;
+				}
+			};
+		}, TrapaniIds.id("textures/entity/nave/" + a.id + "_luci.png"), skins);
+	}
+
 	private static void submit(LevelSubmitContext context) {
 		Minecraft mc = Minecraft.getInstance();
 		ClientLevel level = mc.level;
@@ -67,7 +81,7 @@ public final class AereiRenderer {
 		if (mc.getEntityModels() != baked) {
 			baked = mc.getEntityModels();
 			for (Aereo a : Aereo.values()) {
-				BODIES.put(a, new Corpo<>(mc, layer(a), a.id, Corpo.fermo(), TrapaniIds.id("textures/entity/nave/" + a.id + "_luci.png"), TrapaniIds.id("textures/entity/nave/" + a.id + ".png")));
+				BODIES.put(a, corpo(mc, a));
 			}
 		}
 		long now = level.getOverworldClockTime();
@@ -90,17 +104,21 @@ public final class AereiRenderer {
 			pose.rotateDegrees(Axis.YP, 180 - p.yaw());
 			pose.rotateDegrees(Axis.XP, p.climb());
 			pose.rotateDegrees(Axis.ZP, -p.bank());
-			float scale = (float) (4 * small * large);
+			float scale = (float) (v.kind.scale * small * large);
 			pose.scale(-scale, -scale, scale);
 			pose.translate(0, -1.5, 0);
 			Corpo<Unit> body = BODIES.get(v.kind);
-			body.disegna(Unit.INSTANCE, 0, pose, context.submitNodeCollector(), LightCoordsUtil.pack(0, 15), (float) seen);
+			body.disegna(Unit.INSTANCE, v.livrea, pose, context.submitNodeCollector(), LightCoordsUtil.pack(0, 15), (float) seen);
 			if (hour < 6.8 || hour > 18.2 || v.kind == Aereo.CACCIA) {
 				body.luci(Unit.INSTANCE, pose, context.submitNodeCollector(), (float) Math.min(1, seen * 1.4));
 			}
 			pose.popPose();
 		}
 	}
+
+	/** What else happens to who is under a jet when it passes: where they are, how far it is (the panes of forze). */
+	public static volatile java.util.function.ObjDoubleConsumer<Vec3> passa = (ear, far) -> {
+	};
 
 	private static void tick(Minecraft mc) {
 		if (mc.player == null || mc.level == null || mc.level.dimension() != TrapaniWorld.LEVEL) {
@@ -118,6 +136,9 @@ public final class AereiRenderer {
 					Volo.Punto there = v.at(v.nearest(ear.x, ear.z));
 					Vec3 to = there == null ? new Vec3(0, 1, 0) : new Vec3(there.x() - ear.x, there.y() - ear.y, there.z() - ear.z);
 					double far = to.length();
+					if (v.kind == Aereo.CACCIA) {
+						passa.accept(ear, far);
+					}
 					if (far < HEARD) {
 						Vec3 from = ear.add(to.scale(20 / far));
 						mc.level.playLocalSound(from.x, from.y, from.z, v.kind == Aereo.CACCIA ? FIGHTER : LINER, SoundSource.AMBIENT, (float) Math.max(0.06, Math.pow(1 - far / HEARD, 1.6)), 1f, false);

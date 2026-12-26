@@ -10,7 +10,7 @@ import gen_treno as treno
 from entita_bb import hexc, plain, shade
 from gen_navi import GLASS, LAMP, LIT, STEEL, WHITE, noise
 from mesh_bb import Mesh
-from mezzi_comuni import BLACK, Guscio, asta, between, casco, cerchio, left, right, sbarra, tornio
+from mezzi_comuni import BLACK, Guscio, asta, between, casco, cerchio, left, palla, right, road_wheel, sbarra, smooth, tornio
 
 
 def fusoliera(m, bone, stations, paint, sides=12, d=2, group="fusoliera", caps=(None, None)):
@@ -251,20 +251,107 @@ def aereo(colour, k):
 
 
 def caccia(colour, k):
-    """A fighter of the base of Birgi, sixteen metres, grey on grey: a wing in a triangle, the small ones before it, the canopy. No sign on it."""
-    m = Mesh(2674, 256, 256, 0.01)
-    grey, dark = (146, 154, 162), (112, 120, 128)
+    """
+    The jet of the game, thirteen metres, two seats one behind the other (phase 28 [FA-37, FA-38, FA-45]): a swept wing, a tail like a V, an air intake on each side. It is nobody's: no aircraft looks like this, and there is nothing
+    under its wings. The liveries: 0 the grey of who keeps watch, 1 white, turquoise and coral of the invented team, 2 white and orange of who is learning. A unit is a sixteenth of a block. The wheels are a bone of their own.
+    """
+    m = Mesh(2674, 512, 512, 0.012)
+    grey, belly, top = [((132, 142, 152), (160, 168, 174), (112, 122, 134)), ((240, 241, 238), (46, 166, 170), (240, 241, 238)), ((238, 239, 236), (238, 239, 236), (232, 112, 40))][k]
+    accent, dark = [(92, 102, 114), (226, 92, 74), (232, 112, 40)][k], (44, 48, 54)
     m.bone("body", (0, 0, 0))
-    fusoliera(m, "body", [(-34, 0, 0.2, 0.2, 0.2), (-29, 0, 1.4, 1.4, 1.2), (-20, 0.2, 2.6, 2.4, 2.4), (-10, 0.2, 3.6, 3.0, 3.4), (8, 0, 4.4, 3.0, 3.4), (24, 0, 4.0, 2.6, 2.8), (31, 0, 3.2, 2.2, 2.2)], lambda hand, z, y: dark if z < -28 else shade(grey, 0.82 if y < -2 else 1.0 + 0.01 * y), 10, caps=(None, m.swatch(dark)))
-    carena_ = [(-21, 1.0, 0.4, 0.4, 0.2), (-17, 2.2, 1.7, 1.9, 0.6), (-12, 2.6, 1.8, 2.0, 0.6), (-4, 2.4, 1.0, 1.0, 0.4)]
-    fusoliera(m, "body", carena_, lambda hand, z, y: shade(GLASS, 1.4 if (z + y) % 5 < 1.2 else 0.9) if z < -7 else grey, 8, group="tettuccio")
-    skin, small = m.region(24, 20, lambda i, j: shade(grey, 0.86 if j == 15 or i % 9 == 0 else 1.0)), m.swatch(dark)
+    inside = lambda z, y: -73 < z < -15 and y > 7.4  # noqa: E731
+
+    def paint(hand, z, y):
+        if inside(z, y):
+            return None  # the cockpit is open under the glass
+        if z < -92:
+            return dark
+        line = -1.4 + 3.4 * math.sin((z + 90) / 34)
+        c = belly if y < line else accent if y < line + 1.7 and k else grey if y < 6 else top if k != 1 else grey
+        if k == 1 and z > 52 and y > line + 1.7:
+            c = accent if (z + y * 1.4) % 16 < 8 else c
+        if abs(z + 80) < 0.4 or abs(z - 8) < 0.4 or abs(z - 48) < 0.4 or abs(z - 88) < 0.4:
+            c = shade(c, 0.82)
+        if -66 < z < -58 and -5 < y < -4:
+            return shade(c, 0.7)
+        return c
+    fusoliera(m, "body", [(-104, -1.0, 0.5, 0.5, 0.5), (-99, -0.8, 2.6, 2.4, 2.4), (-88, 0, 5.4, 5.0, 4.8), (-74, 0.8, 7.6, 7.4, 6.4), (-52, 1.2, 9.2, 8.4, 7.6), (-16, 1.4, 10.0, 9.6, 8.4), (18, 1.4, 10.0, 10.0, 8.4), (52, 1.2, 8.8, 9.0, 7.8), (84, 1.0, 6.8, 6.8, 6.6), (98, 1.0, 5.8, 5.8, 5.8)],
+              paint, 16, caps=(m.swatch(dark), None))
+    # the cockpit: a tub, two seats, what there is to read, the two who fly
+    tub, seat, belt = m.swatch((58, 62, 66)), m.swatch((46, 50, 44)), m.swatch((150, 40, 36))
+    ring = [(-73, 4.2), (-60, 6.6), (-36, 7.2), (-15, 6.4)]
+    for turn in (right, left):
+        m.grid("body", "abitacolo", [[turn((w, 9.4, z)) for z, w in ring], [turn((w * 0.9, -3.0, z)) for z, w in ring]], lambda *_: tub.middle(), towards=(0, 4, -44))
+    for (za, wa), (zb, wb) in zip(ring, ring[1:]):
+        m.quad("body", "abitacolo", [(wa * 0.9, -3, za), (-wa * 0.9, -3, za), (-wb * 0.9, -3, zb), (wb * 0.9, -3, zb)], [tub.middle()] * 4, towards=(0, 99, -40))
+    for z, w in ((-73, 4.2), (-15, 6.4)):
+        m.quad("body", "abitacolo", [(w, 9.4, z), (-w, 9.4, z), (-w * 0.9, -3, z), (w * 0.9, -3, z)], [tub.middle()] * 4, towards=(0, 4, -44))
+    clock = m.region(20, 12, lambda i, j: (26, 28, 32) if (i - 4.5) ** 2 + (j - 5.5) ** 2 > 9 and (i - 14.5) ** 2 + (j - 5.5) ** 2 > 9 else (96, 214, 178, 254) if (i + j) % 5 == 0 else (40, 46, 50))
+    for q, z in enumerate((-46, -21)):  # the seats
+        m.box("body", "seggiolino_%d" % q, (-4, -2, z - 8), (8, 3, 9), lambda *_: (52, 58, 50))
+        m.box("body", "schienale_%d" % q, (-4, 0, z), (8, 13, 3), lambda side, i, j, w, h: (170, 48, 40) if side == "front" and i in (1, 6) and j > 3 else (52, 58, 50))
+        m.box("body", "poggiatesta_%d" % q, (-3, 12, z - 0.6), (6, 5, 3), lambda *_: (36, 38, 40))
+        m.flat("body", "cruscotto", [(5.2, 9.6, z - 15.4), (-5.2, 9.6, z - 15.4), (-5.2, 3.4, z - 14.2), (5.2, 3.4, z - 14.2)], clock, towards=(0, 8, z))
+        m.quad("body", "cruscotto_sopra", [(5.6, 9.8, z - 19), (-5.6, 9.8, z - 19), (-5.4, 9.6, z - 15.2), (5.4, 9.6, z - 15.2)], [m.where.setdefault("nero", m.swatch((28, 30, 32))).middle()] * 4, towards=(0, 99, z))
+        asta(m, "body", "barra", [(0, -2, z - 11), (0, 4.4, z - 10)], 0.5, m.where["nero"], 5)
+        who = m.bone("pilota" if q == 0 else "secondo", (0, 0, z), "body")
+        suit = [(84, 98, 74), (40, 120, 124), (212, 100, 40)][k]
+        m.box(who, "busto_%d" % q, (-3.5, 1, z - 4), (7, 9, 4), lambda side, i, j, w, h: shade(suit, 0.8) if j > 6 or side == "front" and i == 3 else suit)
+        for s in (1, -1):
+            asta(m, who, "braccio", [(s * 4.4, 8.6, z - 2), (s * 4.8, 3.6, z - 5), (s * 1.0, 3.8, z - 10)], 1.4, m.where.setdefault("tuta", m.swatch(suit)), 6)
+            asta(m, who, "gamba", [(s * 2.2, 1.8, z - 4), (s * 2.6, 2.0, z - 12)], 1.7, m.where["tuta"], 6)
+        palla(m, who, "casco", (0, 13.2, z - 2.4), 3.6, m.where.setdefault("casco", m.swatch([(196, 200, 202), (236, 238, 236), (236, 238, 236)][k])), 10)
+        m.box(who, "visiera_%d" % q, (-2.6, 12.2, z - 6.4), (5, 2, 1), lambda *_: (24, 40, 48))
+        m.box(who, "maschera_%d" % q, (-1.4, 10.2, z - 6.2), (3, 2, 2), lambda *_: (50, 54, 52))
+    # the glass, with the bow that divides it
+    m.bone("vetri", (0, 0, 0), "body")
+    dome = [(-78, 0.3, 0.2), (-72, 4.4, 3.4), (-62, 6.4, 7.4), (-48, 7.4, 9.8), (-34, 7.4, 9.8), (-22, 6.6, 7.2), (-10, 3.4, 2.4), (-4, 0.4, 0.3)]
+    base = lambda z: 7.6 + 1.6 * smooth((z + 78) / 50)  # noqa: E731
+    rows = [[(w * math.cos(t), base(z) + up * math.sin(t), z) for t in (math.pi * q / 10 for q in range(11))] for z, w, up in dome]
+    pane = m.region(30, 20, lambda i, j: (188, 214, 222, 128) if (i + j) % 13 < 2 else (120, 160, 176, 84), 0)
+    for r in range(len(rows) - 1):
+        m.grid("vetri", "tettuccio", rows[r:r + 2], lambda p, q, c, r=r: pane.at((r + q) / (len(rows) - 1), c / 10), inside=(0, base(-40), sum(p[2] for p in (rows[r][0], rows[r + 1][0])) / 2))
+    for z, w, up in ((-62, 6.5, 7.5), (-35, 7.5, 9.9), (-13, 4.5, 3.6)):
+        asta(m, "body", "arco", [(w * math.cos(t), base(z) + up * math.sin(t), z) for t in (math.pi * q / 8 for q in range(9))], 0.45, m.where.setdefault("bordo", m.swatch(shade(grey, 0.72))), 5)
+    # the intakes
+    skin = m.region(48, 16, lambda i, j: shade(belly if j > 9 else grey, 0.86 if i % 16 == 15 else 1.0))
     for s in (1, -1):
-        piano(m, "body", "ala", (s * 3, -0.6, 2), (s * 25, -0.6, 22), (28, 5), (1.1, 0.4), skin)
-        piano(m, "body", "canard", (s * 2.4, 1.2, -15), (s * 9.4, 1.4, -11), (6, 2.4), (0.6, 0.3), small)
-        tornio(m, "body", "scarico", (s * 1.8, 0, 30), (0, 0, 1), [(0, 2.0), (3.4, 1.6)], 10, small, (None, m.where.setdefault("fuoco", m.swatch((255, 150, 60, 254)))))
-        m.box("body", "presa_%d" % s, (s * 2.6 - 1.5, -4.4, -9), (3, 3, 8), lambda side, i, j, w, h: (40, 44, 50) if side == "front" else shade(grey, 0.88))
-    piano(m, "body", "deriva", (0, 2, 18), (0, 14, 29), (17, 6), (1.0, 0.4), small)
+        rings = [((s * 12.4, 0.6, -20), (3.6, 0, 0), (0, 6.2, 0)), ((s * 12.6, 0.8, -6), (3.8, 0, 0), (0, 6.4, 0)), ((s * 11, 1.0, 16), (3.4, 0, 0), (0, 6, 0)), ((s * 8.4, 1.2, 44), (1.6, 0, 0), (0, 4.4, 0))]
+        m.tube("body", "presa_aria", rings, 10, skin, (m.where["nero"], None))
+        m.tube("body", "presa_labbro", [((s * 12.4, 0.6, -20.4), (3.9, 0, 0), (0, 6.6, 0)), ((s * 12.4, 0.6, -18.4), (3.9, 0, 0), (0, 6.6, 0))], 10, m.where["bordo"], (m.where["nero"], None))
+    # the wings, the tail; what moves at their edge is drawn
+
+    def wing(i, j):
+        if j < 1:
+            return shade(grey, 0.72)
+        if j == 22 or (j > 22 and i in (6, 20)):
+            return shade(grey, 0.7)
+        if k and i > 21:
+            return accent
+        if k == 1 and 8 < i + j * 0.6 < 14:
+            return belly
+        return shade(grey, 0.93 if i % 9 == 0 else 1.0)
+    plane, fin = m.region(28, 32, wing), m.region(20, 24, lambda i, j: accent if (k and j < 24 and i > 11) or (not k and i > 17) else shade(grey, 0.8 if j == 17 else 1.0))
+    tip = m.swatch(accent)
+    for s in (1, -1):
+        piano(m, "body", "ala", (s * 8, -1.0, 4), (s * 84, -3.4, 46), (64, 22), (5.4, 1.6), plane, edge=tip)
+        piano(m, "body", "coda", (s * 4.6, 6.4, 80), (s * 32, 40, 99), (33, 16), (3.0, 1.0), fin, edge=tip)
+        m.box("body", "luce_ala_%d" % s, (s * 84 - 1, -4, 40), (2, 2, 3), lambda *_, s=s: (46, 196, 92, 254) if s > 0 else (214, 44, 36, 254))
+    # the exhaust, with what glows in it
+    tornio(m, "body", "scarico", (0, 1, 97), (0, 0, 1), [(0, 5.9), (6, 5.0)], 14, m.where["bordo"])
+    tornio(m, "body", "scarico_dentro", (0, 1, 102.8), (0, 0, -1), [(0, 4.8), (7, 3.4)], 14, m.where["nero"], (None, m.where.setdefault("fuoco", m.swatch((255, 150, 60, 254)))), hollow=True)
+    m.box("body", "luce_coda", (-1, 7.6, 96), (2, 1, 3), lambda *_: LAMP)
+    m.box("body", "luce_atterraggio", (-1.5, -5.6, -90), (3, 2, 1), lambda *_: LAMP)
+    # three legs
+    m.bone("carrello", (0, 0, 0), "body")
+    strut = m.swatch((206, 210, 212))
+    asta(m, "carrello", "gamba_carrello", [(0, -5, -70), (0, -20, -72)], 1.0, strut, 6)
+    road_wheel(m, "ruota_muso", (0, -21, -72), 4.6, 2.6, parent="carrello", key="ruota_muso", sides=14)
+    for s in (1, -1):
+        asta(m, "carrello", "gamba_carrello", [(s * 20, -3, 16), (s * 26, -19, 18)], 1.2, strut, 6)
+        road_wheel(m, "ruota_%s" % ("destra" if s > 0 else "sinistra"), (s * 27, -20, 18), 5.6, 3.4, parent="carrello", key="ruota_ala", sides=14)
+        m.quad("carrello", "portello", [(s * 14, -4, 6), (s * 14, -4, 28), (s * 16, -13, 26), (s * 16, -13, 8)], [m.where["bordo"].middle()] * 4, towards=(s * 99, -8, 16))
+        m.quad("carrello", "portello", [(s * 14, -4, 6), (s * 14, -4, 28), (s * 16, -13, 26), (s * 16, -13, 8)], [m.where["bordo"].middle()] * 4, towards=(-s * 99, -8, 16))
     return m
 
 

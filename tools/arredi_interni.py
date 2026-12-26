@@ -564,6 +564,9 @@ PIECES = {
     "cassette_dispensa": dict(form="f", names=("Cassette della dispensa", "Food Bank Crates", "Cassetti dâ dispensa"), parts=LONG, sound="wood", hard=0.8),
     "tavolo_ristoro": dict(names=("Tavolo del caffè e dell'acqua", "Coffee and Water Table", "Tàvula dû cafè e di l'acqua"), parts=LONG, sound="wood", hard=0.8),
     "sedia_dondolo": dict(form="f", names=("Sedia a dondolo", "Rocking Chair", "Seggia a dònnulu"), parts=TALL, sound="wood", hard=0.8, seat=9),
+    # the day of the air (phase 28 [FA-38]): tools/gen_cielo.py
+    "banco_aria": dict(names=("Banco della giornata dell'aria", "Air Day Stand", "Bancu dâ jurnata di l'aria"), parts=[(0, 0, 0), (1, 0, 0), (0, 1, 0), (1, 1, 0), (2, 0, 0), (2, 1, 0)], sound="wood", hard=0.8),
+    "tavolo_aeroplanini": dict(names=("Tavolo degli aeroplanini di carta", "Paper Plane Table", "Tàvula di l'aeruplanini di carta"), parts=LONG, sound="wood", hard=0.8),
     "banco_progetto_0": dict(names=("Banco di «Sportello Facile»", "“Sportello Facile” Desk", "Bancu di «Sportello Facile»"), parts=[(0, 0, 0), (1, 0, 0), (2, 0, 0), (2, 1, 0)], sound="wood", hard=0.8),
     "banco_progetto_1": dict(names=("Banco di «Passo Lento»", "“Passo Lento” Desk", "Bancu di «Passo Lento»"), parts=[(0, 0, 0), (1, 0, 0), (2, 0, 0), (2, 1, 0)], sound="wood", hard=0.8),
     "banco_progetto_2": dict(names=("Banco di «Il Segnalibro Perso»", "“Il Segnalibro Perso” Desk", "Bancu di «Il Segnalibro Perso»"), parts=[(0, 0, 0), (1, 0, 0), (2, 0, 0), (2, 1, 0)], sound="wood", hard=0.8),

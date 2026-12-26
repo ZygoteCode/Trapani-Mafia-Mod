@@ -9,9 +9,30 @@ import java.util.Locale;
 public enum Sistema {
 	ZONE, SUONI, CERIMONIE, CARRIERA, SERVIZIO_CIVILE, EMERGENZE, MEZZI, POLIGONO, VOLI;
 
+	/** What the server one plays on has on, when it is not this one; -1 otherwise. */
+	private static volatile int altrove = -1;
+
 	public boolean acceso() {
+		int there = altrove;
+		return there >= 0 ? (there & 1 << ordinal()) != 0 : qui();
+	}
+
+	private boolean qui() {
 		TrapaniConfig c = TrapaniConfig.get();
 		return acceso(c.forces, c.forces.schoolMode || c.gameplay.schoolMode);
+	}
+
+	/** On the screen of who plays on somebody else's server: that one says what is on. Less than nothing, and it is this one again. */
+	public static void segui(int mask) {
+		altrove = mask;
+	}
+
+	static int maschera() {
+		int out = 0;
+		for (Sistema s : values()) {
+			out |= s.qui() ? 1 << s.ordinal() : 0;
+		}
+		return out;
 	}
 
 	/** Whether it is on with these switches; at school there is nothing that shoots, that is driven or that flies low. */

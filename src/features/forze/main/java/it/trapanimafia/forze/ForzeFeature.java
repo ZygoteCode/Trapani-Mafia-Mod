@@ -33,6 +33,10 @@ public final class ForzeFeature implements ModInitializer {
 	public static final EntityType<Schiera> SCHIERA = Registry.register(BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("schiera"),
 			EntityType.Builder.<Schiera>of(Schiera::new, MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune().sized(0.6f, 1.9f).clientTrackingRange(8).updateInterval(1).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("schiera"))));
 
+	/** A sheet folded into an aeroplane, in the air. */
+	public static final EntityType<Aeroplanino> AEROPLANINO = Registry.register(BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("aeroplanino"),
+			EntityType.Builder.<Aeroplanino>of(Aeroplanino::new, MobCategory.MISC).noLootTable().sized(0.3f, 0.2f).clientTrackingRange(5).updateInterval(4).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("aeroplanino"))));
+
 	@Override
 	public void onInitialize() {
 		for (String card : List.of("cartolina_repubblica", "cartolina_giuramento")) {
@@ -41,8 +45,11 @@ public final class ForzeFeature implements ModInitializer {
 		for (String paper : List.of("tessera_operatore", "attestato_servizio_civile", "attestato_protezione_civile")) {
 			TrapaniItems.register(paper, Item::new, new Item.Properties().stacksTo(1));
 		}
+		TrapaniItems.register("aeroplanino_carta", Aeroplanino.Foglio::new, new Item.Properties().stacksTo(16));
 		Divise.register();
 		ForzeSuoni.register();
+		Interruttori.register();
+		it.trapanimafia.world.live.cielo.Voli.militari = VoliMilitari::voli;
 		OpzioniCaserma.register();
 		InCaserma.register();
 		LiberaUscita.register();
@@ -62,6 +69,7 @@ public final class ForzeFeature implements ModInitializer {
 		StradeSicure.register();
 		Pioggia.register();
 		Sgombero.register();
+		GiornataAria.register();
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
 				long now = level.getGameTime();
@@ -95,6 +103,7 @@ public final class ForzeFeature implements ModInitializer {
 					}
 					if (level.getGameTime() % 20 == 17) {
 						Sgombero.tick(level, day, hour);
+						GiornataAria.tick(level, day, hour);
 					}
 				}
 			}
@@ -122,6 +131,8 @@ public final class ForzeFeature implements ModInitializer {
 			StradeSicure.clear();
 			Pioggia.clear();
 			Sgombero.clear();
+			GiornataAria.clear();
+			Aeroplanino.clear();
 		});
 		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("forze").requires(TrapaniCommands.ADMIN).executes(c -> {
 			for (Sistema s : Sistema.values()) {
@@ -148,6 +159,7 @@ public final class ForzeFeature implements ModInitializer {
 				s.scrivi(TrapaniConfig.get().forces, on);
 			}
 			TrapaniConfig.salva();
+			Interruttori.cambia(c.getSource().getServer());
 			c.getSource().sendSuccess(() -> Component.translatable("trapani_mafia.forze.stato." + (on ? "acceso" : "spento"), Component.translatable(s == null ? "trapani_mafia.forze.sistema.scuola" : s.key())), true);
 			return 1;
 		})))));
