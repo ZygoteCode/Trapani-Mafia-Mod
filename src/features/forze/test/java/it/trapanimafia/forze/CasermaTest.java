@@ -33,7 +33,7 @@ class CasermaTest {
 	/** Nobody stands in a table, nobody sits where there is no chair, no two in one place, at any moment of a working day. */
 	@Test
 	void everybodyHasTheirPlace() throws Exception {
-		Set<String> soft = new HashSet<>(Set.of("light", "porta_verde", "porta_interna_noce", "riga_bianca", "poppy", "azure_bluet")), seats = new HashSet<>();
+		Set<String> soft = new HashSet<>(Set.of("light", "porta_verde", "porta_interna_noce", "riga_campo", "poppy", "azure_bluet")), seats = new HashSet<>();
 		for (JsonElement e : JsonParser.parseString(Files.readString(Path.of("src/features/arredi/main/resources/data/trapani_mafia/arredi/interni.json"))).getAsJsonObject().getAsJsonArray("pieces")) {
 			JsonObject o = e.getAsJsonObject();
 			if (o.has("soft") && o.get("soft").getAsBoolean()) {

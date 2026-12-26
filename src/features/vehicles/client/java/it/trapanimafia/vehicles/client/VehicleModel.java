@@ -20,6 +20,7 @@ public final class VehicleModel extends EntityModel<VehicleRenderState> {
 	private final Ruote wheels;
 	private final Attrezzi tools;
 	private final Sportelli.Ossa doors;
+	private final Cingoli tracks;
 	private final Passata pass;
 	private final Passata.Ossa bones;
 
@@ -48,6 +49,7 @@ public final class VehicleModel extends EntityModel<VehicleRenderState> {
 		wheels = new Ruote(root);
 		tools = new Attrezzi(parts);
 		doors = new Sportelli.Ossa(parts);
+		tracks = new Cingoli(parts);
 		bones = new Passata.Ossa(root);
 	}
 
@@ -91,6 +93,12 @@ public final class VehicleModel extends EntityModel<VehicleRenderState> {
 		wheels.gira(state.road, state.steer);
 		tools.muove(state.opera);
 		doors.muovi(state, !state.occupantView);
+		tracks.muovi(state);
+		if (state.pitch != 0 || state.roll != 0 || state.lift != 0) { // as it lies on the ground
+			body.xRot = -state.pitch;
+			body.zRot = state.roll;
+			body.y -= state.lift * 16;
+		}
 		if (fork != null && glass == null) {
 			body.zRot = -state.lean; // on two wheels
 		}

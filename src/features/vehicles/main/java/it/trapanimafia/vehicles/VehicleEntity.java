@@ -74,6 +74,8 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 	int dura;
 	long brani;
 	private static final EntityDataAccessor<Long> BIP = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.LONG);
+	/** When the tube of the tracked one last made its noise at the range (phase 28 [FA-47]), 0 for never. */
+	private static final EntityDataAccessor<Long> COLPO = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.LONG);
 	/** How far the seat of a bus is over the point that the seats of the players are measured from, and the hips of who sits over their feet. */
 	private static final double CUSHION = 0.2, HIPS = 0.58;
 
@@ -124,6 +126,7 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 		builder.define(CONDITION, 100);
 		builder.define(FUEL, -1f);
 		builder.define(BIP, 0L);
+		builder.define(COLPO, 0L);
 		builder.define(RADIO, "");
 	}
 
@@ -133,6 +136,17 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 		for (int k = 0; k < 2; k++) {
 			level().playSound(null, blockPosition(), net.minecraft.sounds.SoundEvents.NOTE_BLOCK_BIT.value(), net.minecraft.sounds.SoundSource.NEUTRAL, 1.6f, k == 0 ? 1.7f : 1.95f);
 		}
+	}
+
+	/** The tube makes its noise. Server side. */
+	public void colpo() {
+		entityData.set(COLPO, level().getGameTime());
+	}
+
+	/** How many ticks ago the tube made its noise; less than nothing when it never did. */
+	public float colpoDa(float partial) {
+		long when = entityData.get(COLPO);
+		return when == 0 ? -1 : level().getGameTime() - when + partial;
 	}
 
 	/** Whether the indicators blink because the keys have asked. */
@@ -368,6 +382,9 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 		}
 	}
 
+	/** What is written, and not shown, on one that stands there to be looked at: one may sit in it, and it goes nowhere (phase 28 [FA-14]). */
+	public static final String IN_MOSTRA = "in_mostra";
+
 	/** Parked along a kerb by the city ({@link ParkedCars}): locked, never saved. */
 	public boolean isParked() {
 		return entityData.get(PARKED);
@@ -396,6 +413,28 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 	/** The part of its pace a scooter for hire keeps where it is now. */
 	private float walkingPace = 1f;
 	private java.util.UUID lastRider;
+
+	/** What turns on the tracked one, on the server; whether who drives may aim it, where one has stopped to do it (phase 28 [FA-47]). */
+	private Torretta torretta = Torretta.AVANTI;
+	public boolean miraChiGuida;
+
+	public Torretta torretta() {
+		return torretta;
+	}
+
+	/** Who aims it: who sits in the turret, or who drives where that is allowed. */
+	private Entity mira() {
+		return getPassengers().size() > 1 && getPassengers().get(1) instanceof Player second ? second : miraChiGuida && getFirstPassenger() instanceof Player first ? first : null;
+	}
+
+	private void punta() {
+		Entity who = mira();
+		Torretta then = who == null ? torretta.torna() : torretta.segue(who.getYHeadRot(), who.getXRot(), getYRot());
+		if (!then.equals(torretta)) {
+			torretta = then;
+			opera(then.avanti() ? Opera.FERMA : Opera.cannone(then.giro(), then.alza(), level().getGameTime()));
+		}
+	}
 
 	/** The litres in the tank. */
 	public float fuel() {
@@ -537,7 +576,7 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 
 	@Override
 	public LivingEntity getControllingPassenger() {
-		return !isTraffic() && kind != VehicleType.AUTOEMOTECA && getFirstPassenger() instanceof Player p ? p : null;
+		return !isTraffic() && !isParked() && kind != VehicleType.AUTOEMOTECA && getFirstPassenger() instanceof Player p ? p : null;
 	}
 
 	/** Seat positions; x is to the driver's left (in Italy the driver sits on the left). */
@@ -718,7 +757,7 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 			}
 			return InteractionResult.FAIL;
 		}
-		if (isParked()) {
+		if (isParked() && !sign().equals(IN_MOSTRA)) {
 			if (player instanceof ServerPlayer sp) {
 				sp.sendOverlayMessage(Component.translatable("trapani_mafia.vehicle.parked_locked"));
 			}
@@ -800,19 +839,11 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 			if (kind == VehicleType.MONOPATTINO && tickCount % 5 == 0) {
 				walkingPace = Monopattini.limit(level(), getX(), getZ());
 			}
-			float most = kind.maxSpeed() * Danni.pace(state) * walkingPace;
-			speed = speed > most ? Math.max(most, speed - kind.acceleration() * 2) : Math.min(most, speed + kind.acceleration());
-		} else if (forward < -0.01f) {
-			speed = speed > 0 ? Math.max(0f, speed - kind.acceleration() * 3f) : Math.max(-kind.maxReverse(), speed - kind.acceleration());
-		} else {
-			speed *= 0.94f;
-			if (Math.abs(speed) < 0.002f) {
-				speed = 0f;
-			}
 		}
-		if (Math.abs(speed) > 0.01f && Math.abs(strafe) > 0.01f) {
-			float grip = Math.min(1f, Math.abs(speed) / (kind.maxSpeed() * 0.5f));
-			setYRot(getYRot() - strafe * kind.turnDegrees() * grip * Math.signum(speed));
+		speed = Guida.spinta(kind, speed, forward, kind.maxSpeed() * Danni.pace(state) * walkingPace);
+		float turn = Guida.sterza(kind, speed, strafe);
+		if (turn != 0) {
+			setYRot(getYRot() - turn);
 		}
 		setYBodyRot(getYRot());
 		setYHeadRot(getYRot());
@@ -879,6 +910,9 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 		}
 		if (kind == VehicleType.TRATTORE && level().isClientSide()) {
 			tow();
+		}
+		if (kind.torretta() && !isTraffic() && !isParked() && !level().isClientSide()) {
+			punta();
 		}
 		super.tick();
 		if (getControllingPassenger() == null) {

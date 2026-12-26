@@ -233,7 +233,7 @@ class FermaTest {
 
 	private static String nome(String state) {
 		String s = state == null ? "" : state.replaceAll("\\[.*", "").replaceAll(".*:", "");
-		return s.equals("air") || s.equals("light") || s.equals("riga_bianca") ? "" : s;
+		return s.equals("air") || s.equals("light") || s.equals("riga_campo") ? "" : s;
 	}
 
 	/** The lap of the squad, the marks of the track, the heaps of leaves, the rows and the chairs of the oath: on free ground, in every yard. */

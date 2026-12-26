@@ -17,7 +17,7 @@ public final class Rullata {
 	private static final double JUMP = 4;
 
 	private int tick = Integer.MIN_VALUE;
-	private double x, z, gone, goneBefore;
+	private double x, z, gone, goneBefore, turned, turnedBefore;
 	private float yaw, steer, steerBefore, lean, leanBefore;
 
 	Rullata() {
@@ -37,10 +37,12 @@ public final class Rullata {
 		double turn = Math.toRadians(nyaw), ahead = (nx - x) * -Math.sin(turn) + (nz - z) * Math.cos(turn);
 		boolean on = tick != Integer.MIN_VALUE && now > tick && now - tick <= 5 && Math.abs(nx - x) + Math.abs(nz - z) < JUMP;
 		goneBefore = on ? gone : 0;
+		turnedBefore = on ? turned : 0;
 		steerBefore = steer;
 		leanBefore = lean;
 		if (on) {
 			gone += ahead;
+			turned += Math.toRadians(Mth.wrapDegrees(nyaw - yaw));
 			double bend = Math.toRadians(Mth.wrapDegrees(nyaw - yaw)), each = 1.0 / (now - tick);
 			// at walking pace one tick says little of a bend: the wheels stay as they are
 			float want = Math.abs(ahead) > 0.015 ? (float) Math.clamp(Math.atan(wheelbase * bend / ahead), -STEER, STEER) : steer * 0.96f;
@@ -48,7 +50,7 @@ public final class Rullata {
 			float falls = (float) Math.clamp(ahead * each * bend * each * 400 / 9.8 * 0.4, -LEAN, LEAN);
 			lean += (falls - lean) * 0.25f;
 		} else {
-			gone = steer = lean = steerBefore = leanBefore = 0;
+			gone = turned = steer = lean = steerBefore = leanBefore = 0;
 		}
 		tick = now;
 		x = nx;
@@ -59,6 +61,11 @@ public final class Rullata {
 	/** How far it has gone since one began to look, in blocks: less when it goes backwards. */
 	public double strada(float partial) {
 		return Mth.lerp(partial, goneBefore, gone);
+	}
+
+	/** How much it has turned since then, in radians: more than nothing to the right. */
+	public double voltata(float partial) {
+		return Mth.lerp(partial, turnedBefore, turned);
 	}
 
 	/** Which way the front wheels are turned, in radians: more than nothing to the right. */

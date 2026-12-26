@@ -185,6 +185,18 @@ class MezziMeshTest {
 				}
 			} else if (kind.servizio()) { // those of the regiment and of the Protezione civile never had one of boxes
 				assertNotNull(parts.apply("vetri"), name(file));
+				if (kind.cingoli()) { // two tracks, each drawn four times, with six wheels in them; the turret with its tube
+					for (String side : new String[] {"dx", "sx"}) {
+						for (int k = 0; k < 6; k++) {
+							assertNotNull(parts.apply("rullo_" + side + "_" + k), side + k);
+							assertTrue(k > 3 || parts.apply("cinghia_" + side + "_" + k) != null, side + k);
+						}
+					}
+					assertNotNull(parts.apply("torre"));
+					assertNotNull(parts.apply("canna"));
+					read++;
+					continue;
+				}
 				assertTrue(new Ruote(root).nomi().size() >= 4, name(file) + ": " + new Ruote(root).nomi());
 			} else {
 				ModelPart before = VehicleModels.create(kind).bakeRoot();

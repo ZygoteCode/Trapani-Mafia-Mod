@@ -1,0 +1,36 @@
+{
+  "_": "I mezzi della fase 28 [FA-41...FA-44, FA-50]: quali stanno sotto la rimessa di Terrequiete e nei cortili, a chi si danno, la colonna del martedi'. Disegni e numeri del gioco: nessun mezzo vero, nessuna prestazione vera, nessun percorso militare vero. 'verificato' resta falso.",
+  "verificato": false,
+  "fonte": "docs/studi/FORZE_ARMATE_SERVIZIO.md [11]",
+  "patentini": [
+    {"id": "ruote", "grado": 1},
+    {"id": "cingoli", "grado": 2, "prima": "ruote"}
+  ],
+  "guida_libera": 7200,
+  "parco": [
+    {"id": "camion", "tipo": "camion_telonato", "livrea": 0, "baia": 0, "grado": 0},
+    {"id": "ruote_scuola", "tipo": "blindato", "livrea": 2, "baia": 1, "grado": 1, "scuola": "ruote"},
+    {"id": "ruote", "tipo": "blindato", "livrea": 3, "baia": 2, "grado": 1, "patentino": "ruote"},
+    {"id": "fuoristrada", "tipo": "fuoristrada_telonato", "livrea": 1, "baia": 3, "grado": 0},
+    {"id": "cingoli_scuola", "tipo": "cingolato", "livrea": 2, "baia": 4, "grado": 2, "scuola": "cingoli"},
+    {"id": "cingoli", "tipo": "cingolato", "livrea": 0, "baia": 5, "grado": 2, "patentino": "cingoli"}
+  ],
+  "cortili": {
+    "giannettino": [{"tipo": "blindato", "livrea": 0, "baia": 0}, {"tipo": "camion_telonato", "livrea": 0, "baia": 1}, {"tipo": "blindato", "livrea": 1, "baia": 2}, {"tipo": "fuoristrada_telonato", "livrea": 0, "baia": 3}],
+    "deposito": [{"tipo": "camion_telonato", "livrea": 1, "baia": 1}, {"tipo": "fuoristrada_telonato", "livrea": 1, "baia": 3}],
+    "birgi": [{"tipo": "fuoristrada_telonato", "livrea": 0, "baia": 0}, {"tipo": "camion_telonato", "livrea": 1, "baia": 2}],
+    "altura": [{"tipo": "fuoristrada_telonato", "livrea": 1, "baia": 1}]
+  },
+  "colonna": {
+    "giorno": 1,
+    "raduno": 8.0,
+    "parte": 8.6,
+    "passo_kmh": 25,
+    "distanza": 13,
+    "via": ["@2244,-381", "@2251,-325", "@2067,-304", "@1856,-279", "@1696,-263", "@1572,-250", "@1468,-236", "@1578,-118", "@1688,-4", "@1854,167", "@1912,293", "@1944,362", "@1877,387", "@1870,448", "@1887,617", "@1923,735", "@1958,818", "@1962,838"],
+    "arrivo": "deposito",
+    "mezzi": [{"tipo": "blindato", "livrea": 0, "baia": 0}, {"tipo": "camion_telonato", "livrea": 0, "baia": 1}, {"tipo": "blindato", "livrea": 1, "baia": 2}],
+    "incroci": [58, 497, 594, 850, 1626, 1712],
+    "saluti": [151, 466, 684, 916, 1186, 1366, 1546, 1816, 1996]
+  }
+}

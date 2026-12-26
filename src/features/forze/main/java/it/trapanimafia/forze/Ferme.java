@@ -170,7 +170,10 @@ final class Ferme implements DialogueOptions.Provider {
 		Pagine.register("caserma", new Pagine.Libro() {
 			@Override
 			public Pagina pagina(ServerPlayer p, String about) {
-				return PaginaConcorsi.istruttore(di(p), giorno(p), ora(p), InCorso.occupato(p));
+				Ferma f = di(p);
+				long day = giorno(p);
+				double hour = ora(p);
+				return PaginaConcorsi.istruttore(f, day, hour, InCorso.occupato(p), new PaginaConcorsi.Fuori(InCampo.partenza(f, day, hour), Patentini.ha(p, ParcoMezzi.Patentino.RUOTE) && InColonna.guidabile(day, hour)));
 			}
 
 			@Override
@@ -352,6 +355,19 @@ final class Ferme implements DialogueOptions.Provider {
 		InCorso.basta(p, said);
 	}
 
+	/** A shift done somewhere else than in the yard, that counts and is paid as the others; {@code after} hears how it went. */
+	static boolean turno(ServerPlayer p, Lavoro what, java.util.function.IntConsumer after) {
+		Ferma f = di(p);
+		if (!f.inServizio() || f.restano(giorno(p)) <= 0 || Disciplina.di(f) == Disciplina.CONSEGNA || InCorso.occupato(p)) {
+			return false;
+		}
+		InCorso.comincia(p, what, (q, city, w, vote, points) -> {
+			finito(q, city, new Scopo(Perche.TURNO, 0), vote, points);
+			after.accept(vote);
+		});
+		return true;
+	}
+
 	/** A button of the sheet of who gives the orders. */
 	private static void ordina(ServerPlayer p, String action) {
 		Ferma f = di(p);
@@ -389,12 +405,19 @@ final class Ferme implements DialogueOptions.Provider {
 					comincia(p, switch (s) {
 						case ACCOGLIENZA -> new Lavoro.Fogli(p, z, Serie.ACCOGLIENZA, seed + f.servizio().turni());
 						case PULIZIA -> new Lavoro.Foglie(p, z, seed + f.servizio().turni());
-						case MANUTENZIONE -> new Lavoro.Fogli(p, z, Serie.MANUTENZIONE, seed + f.servizio().turni());
+						case MANUTENZIONE -> Sistema.MEZZI.acceso() ? new Manutenzione(p, z, seed + f.servizio().turni()) : new Lavoro.Fogli(p, z, Serie.MANUTENZIONE, seed + f.servizio().turni());
 						case MAGAZZINO -> new Lavoro.Fogli(p, z, Serie.MAGAZZINO, seed + f.servizio().turni());
 						case CUCINA -> new Lavoro.Ritmo(p, z, new int[] {52, 34, 46, 28, 38}, "cucina");
 					}, new Scopo(Perche.TURNO, s.ordinal()));
 				}
 			}
+		} else if (action.equals("campo") && InCampo.partenza(f, day, hour) && p.level() instanceof ServerLevel city) {
+			Pagine.chiudi(p);
+			p.closeContainer();
+			InCampo.alCampo(p, city, "camion");
+			return;
+		} else if (action.equals("colonna") && f.restano(day) > 0 && Patentini.ha(p, ParcoMezzi.Patentino.RUOTE) && InColonna.guidabile(day, hour)) {
+			comincia(p, new InColonna.InCoda(p), new Scopo(Perche.TURNO, 0));
 		} else if (action.equals("esame") && f.promuovibile() && f.dopo().esame()) {
 			if (ESAME.getOrDefault(p.getUUID(), -1L) == day) {
 				dice(p, ChatFormatting.YELLOW, "esame.domani");

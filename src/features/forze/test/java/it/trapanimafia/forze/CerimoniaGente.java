@@ -201,6 +201,88 @@ public final class CerimoniaGente {
 		return out;
 	}
 
+	private static final List<String> FASI = List.of("cinghia_dx_1", "cinghia_dx_2", "cinghia_dx_3", "cinghia_sx_1", "cinghia_sx_2", "cinghia_sx_3");
+
+	/** One of the vehicles for the pictures: with its driver or without, one of the four drawings of its tracks. */
+	private static Map<String, Object> mezzo(it.trapanimafia.vehicles.VehicleType kind, int livery, double x, double y, double z, double yaw, double nose, boolean driven) {
+		List<String> hide = new ArrayList<>(kind.cingoli() ? FASI : List.of());
+		if (!driven) {
+			hide.add("driver");
+		}
+		return Map.of("model", "mezzi/" + kind.id(), "texture", kind.id() + "_" + livery, "at", new double[] {x, y, z}, "yaw", yaw, "hide", hide, "turn", Map.of("body", new double[] {nose, 0, 0}));
+	}
+
+	private static void mezzi(String name, List<Object> all) {
+		try {
+			Path file = Path.of("build", "anteprime-gente", name + "-mezzi.json");
+			Files.createDirectories(file.getParent());
+			Files.writeString(file, new Gson().toJson(all));
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
+	}
+
+	/** The column when its first one is so far along: "colonna@850". The vehicles go in colonna-mezzi.json. */
+	private static List<Uno> colonna(String what) {
+		double head = Double.parseDouble(what.substring(8));
+		Colonna c = Colonna.di(CityRepository.get());
+		var week = ParcoMezzi.settimana();
+		List<Object> all = new ArrayList<>();
+		for (int k = 0; k < week.mezzi().size(); k++) {
+			double w = head - week.distanza() * k;
+			double[] at = c.dove(w);
+			all.add(mezzo(week.mezzi().get(k).tipo(), week.mezzi().get(k).livrea(), at[0], CityTerrain.streetStandY(at[0], at[1]) - 0.125, at[1], c.yaw(w), 0, true));
+			System.out.printf("COLONNA %d: %.1f %.1f yaw %.0f%n", k, at[0], at[1], c.yaw(w));
+		}
+		mezzi("colonna", all);
+		List<Uno> out = new ArrayList<>();
+		for (double[] v : c.vigili()) {
+			if (Math.abs(v[2] - head) < 70) {
+				double[] mid = c.punto(v[2], 0);
+				out.add(new Uno(v[0] + 0.5, CityTerrain.standY((int) v[0], (int) v[1]), v[1] + 0.5, Math.toDegrees(Math.atan2(-(mid[0] - v[0]), mid[1] - v[1])), Abito.VIGILE, Accessorio.BERRETTO_VIGILE, Accessorio.PALETTA_VIGILE, null, Gesto.ALT, 28, 55, false));
+				System.out.printf("VIGILE %.0f %.0f all'incrocio %.1f %.1f%n", v[0], v[1], mid[0], mid[1]);
+			}
+		}
+		int n = 0;
+		for (int[] s : c.salutano()) {
+			int k = n++;
+			double w = c.vicino(s[0], s[1], 0, c.length());
+			if (Math.abs(w - head) < 60) {
+				double[] mid = c.punto(w + 6, 0);
+				out.add(new Uno(s[0] + 0.5, CityTerrain.standY(s[0], s[1]), s[1] + 0.5, Math.toDegrees(Math.atan2(-(mid[0] - s[0]), mid[1] - s[1])), null, null, null, null, k % 5 == 0 ? Gesto.APPLAUDE : Gesto.AGITA, k % 5 == 0 ? 30 : 6, k % 5 == 0 ? 60 : 11, false));
+			}
+		}
+		return out;
+	}
+
+	/** The training ground on a morning: who works there, what stands in the bays, the two that go round, one over the pit. The vehicles go in terrequiete-mezzi.json. */
+	private static List<Uno> terrequiete() {
+		List<Object> all = new ArrayList<>();
+		for (ParcoMezzi.Mezzo m : ParcoMezzi.parco()) {
+			if (!m.id().equals("ruote") && !m.id().equals("cingoli")) {
+				double[] at = ParcoMezzi.posto(m);
+				all.add(mezzo(m.tipo(), m.livrea(), at[0], at[1], at[2], at[3], 0, false));
+			}
+		}
+		double[] a = Giri.anello(30), p = Giri.sui_dossi(23), b = Giri.dossi(23);
+		all.add(mezzo(ParcoMezzi.di("ruote").tipo(), 3, a[0], a[1], a[2], a[3], 0, true));
+		double ahead = Terrequiete.suolo(p[0] + p[2] * 2.1, p[1] + p[3] * 2.1), behind = Terrequiete.suolo(p[0] - p[2] * 2.1, p[1] - p[3] * 2.1);
+		all.add(mezzo(ParcoMezzi.di("cingoli").tipo(), 0, b[0], (ahead + behind) / 2, b[2], b[3], Math.toDegrees(Math.atan2(ahead - behind, 4.2)), true));
+		double[] pit = Manutenzione.dove(Terrequiete.zona());
+		all.add(mezzo(it.trapanimafia.vehicles.VehicleType.BLINDATO, 1, pit[0], pit[1], pit[2], pit[3], 0, false));
+		mezzi("terrequiete", all);
+		System.out.printf("ANELLO %.1f %.1f %.0f DOSSI %.1f %.1f %.1f %.0f OFFICINA %.1f %.1f%n", a[0], a[2], a[3], b[0], b[1], b[2], b[3], pit[0], pit[2]);
+		List<Uno> out = new ArrayList<>();
+		double y = Terrequiete.livello();
+		for (Object[] w : new Object[][] {{-15.0, 21.0, 0, Gesto.MANI_DIETRO}, {-44.0, 49.0, 0, null}, {13.0, 19.0, 0, Gesto.BRACCIA_CONSERTE}, {-78.0, 15.0, 3, Gesto.LAVORA_AL_BANCO}, {-70.4, 19.8, 2, Gesto.INDICA}}) {
+			double u = (double) w[0], v = (double) w[1];
+			boolean shop = u < -62;
+			out.add(new Uno(Terrequiete.x(u, v), y, Terrequiete.z(u, v), yaw(Terrequiete.zona().way((int) w[2])), shop && v < 16 ? Abito.MECCANICO : Abito.MIMETICA, Accessorio.BERRETTO_MIMETICO, u == -44.0 ? Accessorio.TACCUINO : null, null, (Gesto) w[3], 26, 50, false));
+		}
+		drappo("terrequiete", Terrequiete.zona().x(0, 30), y, Terrequiete.zona().z(0, 30), 1);
+		return out;
+	}
+
 	/** One of the police and two of the regiment on their street, and somebody who has stopped them: "ronda@centro,3" (the place, and how far along the way). */
 	private static List<Uno> ronda(String what) {
 		String[] v = what.substring(6).split(",");
@@ -276,6 +358,12 @@ public final class CerimoniaGente {
 				all.addAll(di(one, day, hour));
 			}
 			return all;
+		}
+		if (what.startsWith("colonna@")) {
+			return colonna(what);
+		}
+		if (what.equals("terrequiete")) {
+			return terrequiete();
 		}
 		if (what.startsWith("ronda@")) {
 			return ronda(what);

@@ -930,7 +930,7 @@ def table():
 
 # ---------------------------------------------------------------- the engines (phase 16), loops the game plays on and on
 
-LOOPS = {"band_pub_1", "disco_battito_1", "motore_motorino_1", "motore_monopattino_1", "motore_utilitaria_1", "motore_motocarro_1", "motore_autobus_1", "motore_trattore_1"}
+LOOPS = {"band_pub_1", "disco_battito_1", "motore_motorino_1", "motore_monopattino_1", "motore_utilitaria_1", "motore_motocarro_1", "motore_autobus_1", "motore_trattore_1", "motore_blindato_1", "motore_cingolato_1"}
 
 
 def engine(seconds, firing, harmonics, rough, low, high, seed, beat=0.0, clatter=0.0):
@@ -1016,6 +1016,36 @@ def motore_autobus_1():
 def motore_trattore_1():
     """The tractor of the vineyards: an old diesel of three cylinders that thumps slowly, each blow apart, with the rattle of its injectors."""
     return engine(2.0, 13, [(1, 1.0), (2, 0.9), (3, 0.62), (4, 0.36), (6, 0.24), (9, 0.1)], 0.34, 60, 900, 417, beat=0.86, clatter=0.55)
+
+
+@sound("vehicles", group="motore_blindato")
+def motore_blindato_1():
+    """The heavy wheeled one (phase 28 [FA-42]): a big slow diesel shut in a box, its hum in the sheets, the turbine a thin whistle over it."""
+    base = engine(2.0, 16, [(1, 1.0), (2, 0.95), (3, 0.55), (4, 0.46), (6, 0.3), (8, 0.14)], 0.3, 45, 560, 431, beat=0.35, clatter=0.3)
+    t = np.arange(len(base)) / RATE
+    return base + 0.035 * np.sin(2 * np.pi * 1310 * t) * (1 + 0.3 * np.sin(2 * np.pi * 2 * t)) + 0.05 * np.sin(2 * np.pi * 88 * t)
+
+
+@sound("vehicles", group="motore_cingolato")
+def motore_cingolato_1():
+    """The tracked one (phase 28 [FA-44]): the same diesel, deeper, and over it the links that fall one after the other on the wheels, and now and then the squeak of a pin that wants oil."""
+    base = engine(2.0, 14, [(1, 1.0), (2, 0.9), (3, 0.6), (4, 0.42), (6, 0.24)], 0.32, 45, 520, 433, beat=0.45, clatter=0.25)
+    n = len(base)
+    t = np.arange(n) / RATE
+    clank = np.zeros(n)
+    m = int(RATE * 0.11)
+    q = np.arange(m) / RATE
+    for k in range(18):  # nine links a second, none quite as the one before
+        i = int(k / 18 * n)
+        hit = (sum(np.sin(2 * np.pi * f * (1 + 0.03 * ((k * 7) % 5 - 2)) * q) * np.exp(-q * d) * g for f, d, g in ((430, 60, 0.5), (1120, 85, 0.32), (2270, 120, 0.16))) + band(noise(m, 440 + k), 500, 4200) * np.exp(-q / 0.012) * 0.5) * (0.75 + 0.25 * ((k * 5) % 4) / 3)
+        clank[(i + np.arange(m)) % n] += hit
+    squeak = np.zeros(n)
+    for start, f, long in ((0.32, 1720, 0.16), (1.28, 1910, 0.12), (1.52, 1660, 0.2)):
+        w = int(RATE * long)
+        q = np.arange(w) / RATE
+        i = int(start * RATE)
+        squeak[(i + np.arange(w)) % n] += np.sin(2 * np.pi * np.cumsum(f * (1 + 0.09 * np.sin(np.pi * q / long))) / RATE) * np.sin(np.pi * q / long) ** 2 * 0.16
+    return base * 0.8 + clank * 0.5 + squeak + 0 * t
 
 
 @sound("personaggi", group="campanaccio")
@@ -1862,7 +1892,7 @@ def vetri_tremano():
     return room(at(2.7, *out, (0, band(noise(len(t), 4922), 40, 130) * np.sin(np.pi * t / 2.6) ** 2 * 0.5)), 0.7, 0.18, 4923)
 
 
-REACH = {"pattuglia_passa": 60, "vetri_tremano": 14, "sirena_allerta": 260, "colpo_lontano": 420, "pompa_idrovora": 34, "giuramento_grido": 90, "applausi_piazza": 60, **{"fanfara_" + n: 96 for n in ("corsa", "piazza", "saluto")}, "cerimonia_corona": 72, "cerimonia_silenzio": 84, **{"squillo_" + n: 190 for n in ("sveglia", "alzabandiera", "adunata", "ammainabandiera", "silenzio")}, **{"caserma_" + n: 120 for n in ("passo", "motore", "fischio", "ferro", "fanfara")}, "sirena_ambulanza": 110, "pale_elicottero": 160, "ruote_barella": 20, "portelloni": 28, "band_pub": 40, "disco_battito": 64, "scopa_strada": 20, "clacson_pesante": 48, "braccio_idraulico": 40, "cesoia_morsa": 32, "sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
+REACH = {"pattuglia_passa": 60, "vetri_tremano": 14, "sirena_allerta": 260, "colpo_lontano": 420, "pompa_idrovora": 34, "giuramento_grido": 90, "applausi_piazza": 60, **{"fanfara_" + n: 96 for n in ("corsa", "piazza", "saluto")}, "cerimonia_corona": 72, "cerimonia_silenzio": 84, **{"squillo_" + n: 190 for n in ("sveglia", "alzabandiera", "adunata", "ammainabandiera", "silenzio")}, **{"caserma_" + n: 120 for n in ("passo", "motore", "fischio", "ferro", "fanfara")}, "sirena_ambulanza": 110, "pale_elicottero": 160, "ruote_barella": 20, "portelloni": 28, "band_pub": 40, "disco_battito": 64, "scopa_strada": 20, "clacson_pesante": 48, "braccio_idraulico": 40, "cesoia_morsa": 32, "sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_blindato": 44, "motore_cingolato": 56, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
 
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(MADE)

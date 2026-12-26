@@ -324,7 +324,7 @@ class RicorrenzeForzeTest {
 				int u = Integer.parseInt(s.split(" ")[0]), v = Integer.parseInt(s.split(" ")[1]);
 				Column c = yard.plan(z.x(u, v), z.z(u, v), new Column());
 				String feet = c.get(1);
-				if (v > 4 && feet != null && !feet.contains("air") && !feet.contains("riga_bianca") && !feet.contains("light")) {
+				if (v > 4 && feet != null && !feet.contains("air") && !feet.contains("riga_campo") && !feet.contains("light")) {
 					wrong.add(s + " is in " + feet);
 				}
 			}

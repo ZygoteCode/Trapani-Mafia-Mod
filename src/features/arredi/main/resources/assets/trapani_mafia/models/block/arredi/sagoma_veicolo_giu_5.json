@@ -1,0 +1,88 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/poligono/sagoma_veicolo_giu.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/campo",
+    "1": "trapani_mafia:block/arredi/poligono_scritte",
+    "particle": "trapani_mafia:block/arredi/campo"
+  },
+  "elements": [
+    {
+      "name": "faccia_11",
+      "from": [
+        0.0,
+        1.6,
+        0.0
+      ],
+      "to": [
+        16.0,
+        2.1,
+        16.0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            6,
+            10.15,
+            4,
+            6.15
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            6,
+            6
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "montante_1_001",
+      "from": [
+        15.0,
+        0.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        1.6,
+        16.0
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            6,
+            2,
+            8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6,
+            2,
+            8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            6,
+            2,
+            8,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

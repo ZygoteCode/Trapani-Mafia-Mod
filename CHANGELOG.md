@@ -41,6 +41,12 @@
 - **La nave Zefira**: tre giorni l'anno in banchina Garibaldi. Si sale, si gira dappertutto, si suona la campana. In cucina ti danno un caffè; in sala carte ti fanno leggere quanto è fondo.
 - **Il 1530**: d'estate, dal lungomare, guarda bene l'acqua. Un gommone fermo, una tartaruga nella rete, uno che non riesce più a tirare su la vela. Telefona, e la motovedetta esce.
 - **L'app «Mare»**: com'è il vento, quando c'è la nave, quanto dev'essere lunga una triglia.
+- **Terrequiete**: sulla mappa vera lì c'è un campo. Nel gioco c'è una rimessa con sei baie, un'officina con la fossa, una pista con sei coni e un pezzo di terra pieno di gobbe. Ci si arriva col camion, telone chiuso, con uno che russa.
+- **Il blindato**: sei posti, due vetri piccoli così, e una prova di guida in cui conta la mano, non la fretta. I coni sono di gomma. La dignità no.
+- **Il cingolato**: va piano, gira su se stesso, sale sui dossi e si inclina davvero. Fuori dal cancello non ci va: l'asfalto della provinciale costa più del maresciallo.
+- **La colonna**: una mattina a settimana tre mezzi attraversano la città a venticinque all'ora. I vigili fermano tutti, i bambini salutano, i mezzi rispondono col clacson. Se dai una mano a un incrocio, qualcuno se ne ricorda.
+- **Il turno in officina**: olio, gomme, luci, acqua. Si guarda, si dice se va bene, e quello che non va si versa, si gonfia, si cambia. Lasciando il tasto al momento giusto.
+- **Due mezzi nel piazzale aperto** del 4 novembre: ci si può sedere dentro. Accendere, no.
 - **Gli aeroplanini di carta**: naso pesante, polso leggero. Con lo scirocco vanno a Favignana senza biglietto.
 - **«Lei l'ha fatto, il militare?»**: ventotto ore di treno, la prima neve, la pasta per quattrocento. C'è chi fece l'obiettore, chi fu riformato per i piedi piatti e poi ha fatto quarant'anni da cameriere.
 - **Chi tiene un server decide**: un interruttore per ogni cosa (`forces`), anche dal comando `/trapani forze`.

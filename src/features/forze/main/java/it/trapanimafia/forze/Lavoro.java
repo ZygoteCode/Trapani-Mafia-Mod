@@ -184,6 +184,10 @@ abstract class Lavoro {
 			return n;
 		}
 
+		long seme() {
+			return seme;
+		}
+
 		it.trapanimafia.realestate.compra.Pagina pagina() {
 			return n >= serie.quante ? it.trapanimafia.realestate.compra.Pagina.VUOTA : PaginaConcorsi.quesito(serie, Quesiti.di(serie, seme, n), n);
 		}

@@ -238,6 +238,44 @@ Nave idrografica inventata, 54 metri: disegna il fondo del mare. Nessuna nave ve
 - La motovedetta esce dal molo della Capitaneria, gira al largo dei pontili (rotte controllate in `MareTest` contro terra e moli), lavora, rientra con chi ha trovato.
 - **Le misure** dei pesci sono quelle dell'allegato IX del regolamento (UE) 2019/1241 nel testo del 2019: le modifiche successive non sono state controllate.
 
+## I mezzi [FA-41, FA-42, FA-43, FA-44, FA-50]
+Tutti disegni nostri: nessuna marca, nessun modello, nessuna prestazione vera. Il blindato ha il muso di un vecchio camion e tre assi alla stessa distanza; il cingolato è una scodella rovesciata su due cingoli, con gli specchietti. Dati in `forze/mezzi.json` (`verificato: false`).
+
+### Terrequiete
+Area addestrativa inventata (`zone_militari.json`, tipo `addestramento`): non esiste, nessun luogo vero ha questo nome, ed è lontana da case, riserve e luoghi della memoria. `CampoManovra` la costruisce in piano, con il bordo che torna poco a poco al terreno vero.
+
+| Che cosa | Dove (destra del cancello, dentro) |
+|---|---|
+| rimessa, sei baie | da −60 a −18, file 7–18 |
+| officina con la fossa | da −80 a −63, file 7–25 |
+| corpo di guardia, aula, consegna, infermeria | da 8 a 34, file 7–17 |
+| anello d'asfalto, 300 blocchi | intorno a (−52, 93) |
+| sterrato: sei dossi, un avvallamento, un gradone | dentro l'anello |
+| linea di tiro e terrapieno | da 11 a 41, file 57–129 (si usano nel blocco del poligono) |
+| tre piazzole e terrapieno lungo | file 137–220 |
+| ulivi della cooperativa, terrazza di chi guarda | in fondo a destra |
+
+Ci si arriva dal foglio degli ordini in cortile («Sali sul camion per Terrequiete», giorni feriali 7:24–15:30), e si torna allo stesso modo. `Terrequiete` (pura) traduce fra pianta e mondo; `InCampo` mette le persone; il martedì e il giovedì mattina due mezzi girano da soli (`Giri`).
+
+### Chi guida che cosa
+`ParcoMezzi` (pura) decide per grado e patentino, `Rimessa` (server) tiene i mezzi nelle baie, li presta e li riprende: sei minuti di guida libera, cinque secondi di pazienza se escono dal recinto, niente resta nel salvataggio.
+
+| Mezzo | Da che grado | Serve la prova |
+|---|---|---|
+| camion, fuoristrada | soldato | no |
+| blindato | caporale | sì |
+| cingolato | caporal maggiore | sì, dopo quella del blindato |
+
+- **Le prove** (`ProvaGuida`): pista, slalom, linea d'arresto; dossi, avvallamento, giro completo da fermi, gradone. Al massimo un errore e poco più di un minuto e mezzo per il voto pieno. `MezziTest` le guida davvero, con la stessa fisica di chi gioca: 60 secondi e 39 secondi, zero errori.
+- **Come rispondono** sta in `Guida` (pura): il blindato parte piano e curva largo; il cingolato gira anche da fermo, meno quando corre. La torretta (`Torretta`) segue lo sguardo di chi ci sta seduto, senza scatti.
+- **Sullo schermo**: `Cingoli` mostra uno di quattro disegni del cingolo secondo quanta strada ha fatto da quel lato; `Assetto` sente il terreno sotto i quattro angoli e inclina il mezzo. Per il gioco resta una scatola, e il terreno non cambia mai.
+
+### La colonna
+`Colonna` (pura): una volta a settimana, di martedì o il primo giorno buono dopo, tre mezzi dalla caserma al deposito. La strada è scritta punto per punto e passa solo dove sulla mappa non c'è una casa in mezzo; `MezziTest` la percorre metro per metro. `InColonna` (server) li muove, li ferma per chi attraversa, tiene ferme le auto intorno (`Closures.passing`), mette sei vigili e una quarantina di persone sui marciapiedi. Chi serve e ha il patentino guida l'ultimo (fra 3 e 24 metri da quello davanti); chiunque può chiedere al vigile se serve una mano.
+
+### L'officina
+`Manutenzione`: quattro cose da guardare girando intorno al mezzo, con lo stesso foglio di prima; quello che non va si rimette a posto tenendo premuto il tasto per abbassarsi e lasciandolo quando il segno è nel verde. Vale come turno, in cortile e a Terrequiete.
+
 ## La naia [FA-16, FA-17]
 `Leva`: hanno fatto la leva gli uomini nati prima del 1986 (settanta su cento; diciotto riformati, dodici obiettori se nati dal 1952). Le quote sono di gioco. Si può chiedere al bar, il giorno delle cerimonie, al tavolo del Circolo, e altrove a uno su cinque. Trentuno battute: chi vide la prima neve, chi cuciva bottoni, chi fece l'obiettore con gli anziani, chi aspettò tredici mesi; i giovani dicono che adesso è volontario. **Nessuna meccanica di leva**: è solo un ricordo. Due schede nell'app Storia, con le fonti: la leva sospesa dal 1° gennaio 2005 e il 4 novembre.
 

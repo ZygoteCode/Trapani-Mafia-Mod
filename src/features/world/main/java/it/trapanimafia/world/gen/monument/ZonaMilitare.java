@@ -70,7 +70,7 @@ public final class ZonaMilitare extends Monument {
 	}
 
 	/** How far in the fence is, {@code u} blocks beside the gate: the outline runs across the grid. */
-	private static int recinto(Zona o, Polygon2 outline, int u) {
+	static int recinto(Zona o, Polygon2 outline, int u) {
 		for (int v = -7; v <= 7; v++) {
 			if (outline.containsBlock(o.x(u, v), o.z(u, v))) {
 				return v;
@@ -146,7 +146,7 @@ public final class ZonaMilitare extends Monument {
 			return;
 		}
 		if (v < INIZIO) {
-			cancello(u, v, c);
+			cancello(u, v, recintoSinistra, recintoDestra, c);
 			cose.column(x, z, c);
 			return;
 		}
@@ -175,7 +175,7 @@ public final class ZonaMilitare extends Monument {
 	}
 
 	private static String riga(boolean alongX) {
-		return "trapani_mafia:riga_bianca[angolo=0,asse=" + (alongX ? "x" : "z") + ",posto=3]";
+		return "trapani_mafia:riga_campo[facing=" + (alongX ? "north" : "east") + "]";
 	}
 
 	/** What one walks on: the lane, the parade ground with its painted rectangle, the paths, grass and hedges for the rest. */
@@ -216,8 +216,8 @@ public final class ZonaMilitare extends Monument {
 	}
 
 	/** The gate, in the fence: two pillars with their lamps, a wall on each side with the plaques on it, the leaf that slides behind the left one. */
-	private void cancello(int u, int v, Column c) {
-		int side = Math.abs(u), fence = u < 0 ? recintoSinistra : recintoDestra;
+	static void cancello(int u, int v, int left, int right, Column c) {
+		int side = Math.abs(u), fence = u < 0 ? left : right;
 		boolean wall = side >= 6 && side <= 9 && v == 0 || side == 9 && v >= Math.min(0, fence) && v <= Math.max(0, fence);
 		if (v >= 2 && side <= 9) {
 			c.own().clear(1, 8);

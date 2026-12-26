@@ -164,7 +164,7 @@ class MonumentsTest {
 		for (Map.Entry<String, List<String>> e : BLOCKS.entrySet()) {
 			for (String row : e.getValue()) {
 				String state = row.split(";", 4)[3];
-				assertTrue(state.matches("(minecraft|trapani_mafia):[a-z_]+(\\[[a-z_]+=[a-z0-9_]+(,[a-z_]+=[a-z0-9_]+)*])?"), e.getKey() + ": " + state);
+				assertTrue(state.matches("(minecraft|trapani_mafia):[a-z_]+(_[0-9])?(\\[[a-z_]+=[a-z0-9_]+(,[a-z_]+=[a-z0-9_]+)*])?"), e.getKey() + ": " + state);
 			}
 		}
 	}

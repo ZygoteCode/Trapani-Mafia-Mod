@@ -107,6 +107,20 @@ public final class VehicleRenderer extends LivingEntityRenderer<VehicleEntity, V
 		state.road = going.strada(partialTick);
 		state.steer = going.sterzata(partialTick);
 		state.lean = going.piega(partialTick);
+		state.turned = going.voltata(partialTick);
+		state.pitch = state.roll = state.lift = 0;
+		if (entity.kind().corazzato() && !state.far) {
+			Assetto lies = Assetto.di(entity);
+			state.pitch = lies.muso(partialTick);
+			state.roll = lies.fianco(partialTick);
+			state.lift = lies.alto(partialTick);
+		}
+		if (entity.kind().torretta()) {
+			Cingoli.Moto aims = Cingoli.Moto.di(entity);
+			state.turret = aims.giro(partialTick);
+			state.gun = aims.alza(partialTick);
+			state.shot = entity.colpoDa(partialTick);
+		}
 		Sportelli doors = Sportelli.di(entity);
 		state.leftDoor = doors.quanto(true, partialTick);
 		state.rightDoor = doors.quanto(false, partialTick);

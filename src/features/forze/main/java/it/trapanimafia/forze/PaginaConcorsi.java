@@ -188,6 +188,15 @@ final class PaginaConcorsi {
 
 	/** What who gives the orders has for somebody now. */
 	static Pagina istruttore(Ferma f, long day, double hour, boolean busy) {
+		return istruttore(f, day, hour, busy, Fuori.NIENTE);
+	}
+
+	/** What there is to do out of the yard: the lorry for the training ground, a place in the column (phase 28 [FA-41, FA-43]). */
+	record Fuori(boolean campo, boolean colonna) {
+		static final Fuori NIENTE = new Fuori(false, false);
+	}
+
+	static Pagina istruttore(Ferma f, long day, double hour, boolean busy, Fuori out) {
 		Pagina.Penna w = new Pagina.Penna().titolo(t("istruttore"));
 		if (busy) {
 			return w.testo(t("istruttore.finisci")).tasto(t("tasto.basta"), "caserma:basta").pagina("caserma");
@@ -234,6 +243,12 @@ final class PaginaConcorsi {
 					for (Turno s : Turno.values()) {
 						w.tasto(t("turno." + s.id()), "caserma:turno_" + s.id());
 					}
+					if (out.colonna) {
+						w.tasto(t("tasto.colonna"), "caserma:colonna");
+					}
+				}
+				if (out.campo) {
+					w.riga().piccolo(t("campo.nota")).tasto(t("tasto.campo"), "caserma:campo");
 				}
 				if (f.promuovibile() && f.dopo().esame()) {
 					w.riga().avviso(t("servizio.esame", gradoNome(f.dopo().id()))).tasto(t("tasto.esame"), "caserma:esame");

@@ -36,6 +36,11 @@ public final class VehicleRenderState extends LivingEntityRenderState {
 	/** How far it has gone, in blocks; which way the front wheels are turned and how much it leans, in radians, more than nothing to the right. */
 	public double road;
 	public float steer, lean;
+	/** How much it has turned, in radians, for what goes on tracks; where its turret and its tube point, in degrees; how many ticks ago it made its noise, less than nothing for never. */
+	public double turned;
+	public float turret, gun, shot = -1;
+	/** How a heavy one lies on the ground: nose up, right side up, in radians; how far over its box, in blocks. */
+	public float pitch, roll, lift;
 	/** Too far for more than the model of boxes. */
 	public boolean far;
 	/** How open the doors of its two sides are, 0 to 1 (Sportelli). */

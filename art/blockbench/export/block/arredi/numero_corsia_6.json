@@ -1,0 +1,183 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "trapani_mafia:block/arredi/campo",
+		"1": "trapani_mafia:block/arredi/poligono_scritte",
+		"particle": "trapani_mafia:block/arredi/campo"
+	},
+	"elements": [
+		{
+			"name": "filo_4",
+			"from": [
+				4.4,
+				11.4,
+				7.8
+			],
+			"to": [
+				4.9,
+				16,
+				8.3
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						0,
+						14,
+						2
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						12,
+						0,
+						14,
+						2
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						12,
+						0,
+						14,
+						2
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						12,
+						0,
+						14,
+						2
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "filo_11",
+			"from": [
+				11,
+				11.4,
+				7.8
+			],
+			"to": [
+				11.5,
+				16,
+				8.3
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						0,
+						14,
+						2
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						12,
+						0,
+						14,
+						2
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						12,
+						0,
+						14,
+						2
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						12,
+						0,
+						14,
+						2
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "tabella",
+			"from": [
+				3.4,
+				2.4,
+				7.6
+			],
+			"to": [
+				12.6,
+				11.6,
+				8.4
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						14.5,
+						7,
+						15.625,
+						9.25
+					],
+					"texture": "#1"
+				},
+				"east": {
+					"uv": [
+						8,
+						0,
+						10,
+						2
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						14.5,
+						7,
+						15.625,
+						9.25
+					],
+					"texture": "#1"
+				},
+				"west": {
+					"uv": [
+						8,
+						0,
+						10,
+						2
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						10,
+						2
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						8,
+						0,
+						10,
+						2
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

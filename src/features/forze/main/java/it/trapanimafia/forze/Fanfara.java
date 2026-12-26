@@ -66,7 +66,7 @@ public final class Fanfara {
 	}
 
 	/** Whether there is no wall there, nor beside it: the pilasters and the shutters stand a block out of the houses. */
-	private static boolean libero(CityRepository.Loaded city, int x, int z) {
+	static boolean libero(CityRepository.Loaded city, int x, int z) {
 		for (int k = 0; k < 9; k++) {
 			if (CityLocator.buildingAt(city, x + k % 3 - 1, z + k / 3 - 1) >= 0) {
 				return false;

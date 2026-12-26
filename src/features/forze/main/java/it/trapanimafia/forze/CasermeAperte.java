@@ -14,6 +14,9 @@ import it.trapanimafia.residents.model.Gesto;
 import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.sanita.Custodi;
 import it.trapanimafia.usi.Usi;
+import it.trapanimafia.vehicles.Soste;
+import it.trapanimafia.vehicles.VehicleEntity;
+import it.trapanimafia.vehicles.VehicleType;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.city.ZoneMilitari;
 import it.trapanimafia.world.city.ZoneMilitari.Zona;
@@ -52,7 +55,9 @@ public final class CasermeAperte {
 
 	/** Where one can stand to look: {u, v, the way}. */
 	static final int[][] TAPPE = {{-13, 17, 3}, {13, 16, 1}, {-13, 24, 3}, {12, 22, 1}, {-2, 27, 0}, {-3, 14, 0}, {-13, 19, 3}, {13, 15, 1}, {-13, 25, 3}, {12, 25, 1}, {1, 26, 0}, {2, 15, 0}, {-12, 18, 3}, {12, 17, 1}, {-12, 23, 3}, {11, 23, 1}, {4, 27, 0}, {5, 21, 3}, {-6, 20, 1},
-			{7, 25, 2}, {-7, 28, 1}, {4, 17, 2}, {-4, 23, 2}, {8, 19, 1}};
+			{7, 25, 2}, {-4, 29, 3}, {4, 17, 2}, {-4, 31, 3}, {9, 30, 1}};
+	/** The two that have been put there for who comes, with their doors open and nobody at the wheel [FA-14]: {right of the gate, in}, looking at it. */
+	static final double[] RUOTE = {12.6, 30.5}, CINGOLI = {-8, 29.8};
 	/** Those of the barracks who are there for who comes: at the desk, at the photographs, at the bunks, along the way in, by the pole. */
 	private static final int[][] SERVIZIO = {{2, 24, 2}, {-16, 19, 1}, {15, 19, 3}, {-5, 9, 1}, {5, 11, 3}};
 
@@ -99,7 +104,23 @@ public final class CasermeAperte {
 		return v < FONDO + 1 && Math.abs(u) <= LATO;
 	}
 
+	/** Where one of the two stands: {x, y, z, yaw}. */
+	static double[] mostra(double[] at) {
+		Zona z = ZoneMilitari.di(ZONA);
+		return new double[] {z.x(0, 0) + 0.5 + (z.x(1, 0) - z.x(0, 0)) * at[0] + (z.x(0, 1) - z.x(0, 0)) * at[1], CityTerrain.standY(z.varco()[0], z.varco()[1]), z.z(0, 0) + 0.5 + (z.z(1, 0) - z.z(0, 0)) * at[0] + (z.z(0, 1) - z.z(0, 0)) * at[1], z.yaw(2)};
+	}
+
+	/** The vehicles of the open day, that stand there to be looked at and to be sat in. */
+	static List<Soste.Sosta> soste(long day) {
+		if (!giorno(day) || !Sistema.CERIMONIE.acceso() || !Sistema.ZONE.acceso() || !Sistema.MEZZI.acceso()) {
+			return List.of();
+		}
+		double[] a = mostra(RUOTE), b = mostra(CINGOLI);
+		return List.of(new Soste.Sosta(VehicleType.BLINDATO, 0, a[0], a[2], (float) a[3], false, VehicleEntity.IN_MOSTRA, 7, ALLE + 0.6, a[1]), new Soste.Sosta(VehicleType.CINGOLATO, 1, b[0], b[2], (float) b[3], false, VehicleEntity.IN_MOSTRA, 7, ALLE + 0.6, b[1]));
+	}
+
 	static void register() {
+		Soste.register(CasermeAperte::soste);
 		Ingresso.passa((p, zone, day, hour) -> zone != null && zone.id().equals(ZONA) && aperto(day, hour) && visitabile(zone.u(p.getBlockX(), p.getBlockZ()), zone.v(p.getBlockX(), p.getBlockZ())));
 		SetUps.register((long day) -> cose(day));
 		Usi.on((p, city, pos, state) -> {

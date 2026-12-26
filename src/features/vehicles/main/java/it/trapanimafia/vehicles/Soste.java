@@ -21,8 +21,11 @@ import java.util.Map;
  * come into being and go while nobody is near enough to see it, and are never saved.
  */
 public final class Soste {
-	/** One of them: what it is, where, what is written on it, from when to when. */
-	public record Sosta(VehicleType kind, int colour, double x, double z, float yaw, boolean taxi, String sign, double from, double to) {
+	/** One of them: what it is, where, what is written on it, from when to when; how high the ground is where it is not that of the street, or not a number. */
+	public record Sosta(VehicleType kind, int colour, double x, double z, float yaw, boolean taxi, String sign, double from, double to, double y) {
+		public Sosta(VehicleType kind, int colour, double x, double z, float yaw, boolean taxi, String sign, double from, double to) {
+			this(kind, colour, x, z, yaw, taxi, sign, from, to, Double.NaN);
+		}
 	}
 
 	private static final double SEEN = 150, GONE = 190, NEAR = 34;
@@ -147,7 +150,7 @@ public final class Soste {
 			v.setColor(s.colour);
 			v.setRank(s.taxi);
 			v.setSign(s.sign);
-			v.snapTo(s.x, CityTerrain.surfaceY(city, s.x, s.z), s.z, s.yaw, 0f);
+			v.snapTo(s.x, Double.isNaN(s.y) ? CityTerrain.surfaceY(city, s.x, s.z) : s.y, s.z, s.yaw, 0f);
 			v.setYBodyRot(s.yaw);
 			v.setYHeadRot(s.yaw);
 			if (city.addFreshEntity(v)) {

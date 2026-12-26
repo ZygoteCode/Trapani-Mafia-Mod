@@ -62,7 +62,11 @@ public enum VehicleType {
 	/** The lorry with a canvas top (phase 28 [FA-31, FA-33, FA-41], tools/mezzi_militari.py): who drives, who sits beside, six on the benches behind. Its liveries: two of the regiment, the Protezione civile, the volunteers. */
 	CAMION_TELONATO("camion_telonato", 2.5f, 3.6f, 0.2f, 0.005f, 2.5f, 0.05f, new float[][]{{0.56f, 1.5f, 3.1f}, {-0.56f, 1.5f, 3.1f}, {0.72f, 1.42f, 0.4f}, {-0.72f, 1.42f, 0.4f}, {0.72f, 1.42f, -0.9f}, {-0.72f, 1.42f, -0.9f}, {0.72f, 1.42f, -2.2f}, {-0.72f, 1.42f, -2.2f}}),
 	/** The pick-up with its bed under a canvas, in the same liveries. */
-	FUORISTRADA_TELONATO("fuoristrada_telonato", 1.9f, 2.1f, 0.26f, 0.008f, 3.4f, 0.06f, new float[][]{{0.4f, 0.42f, 0.55f}, {-0.4f, 0.42f, 0.55f}});
+	FUORISTRADA_TELONATO("fuoristrada_telonato", 1.9f, 2.1f, 0.26f, 0.008f, 3.4f, 0.06f, new float[][]{{0.4f, 0.42f, 0.55f}, {-0.4f, 0.42f, 0.55f}}),
+	/** The wheeled one that carries six behind small thick panes (phase 28 [FA-42], tools/mezzi_corazzati.py): heavy, slow to get going and slow in a bend, fifty-five an hour at the most. An invention of the game, and the next one too. */
+	BLINDATO("blindato", 2.6f, 2.8f, 0.345f, 0.0045f, 1.8f, 0.045f, new float[][]{{0.47f, 1.3f, 1.05f}, {-0.47f, 1.3f, 1.05f}, {0.92f, 1.2f, -0.25f}, {-0.92f, 1.2f, -0.25f}, {0.92f, 1.2f, -1.4f}, {-0.92f, 1.2f, -1.4f}}),
+	/** The tracked one with its round turret (phase 28 [FA-44]): thirty-five an hour, it turns where it stands; who drives has the head out ahead, who sits in the turret turns it by looking round. It never leaves the training ground. */
+	CINGOLATO("cingolato", 3.0f, 2.5f, 0.221f, 0.006f, 2.9f, 0.08f, new float[][]{{0.52f, 1.33f, 1.85f}, {0f, 2.13f, -0.28f}});
 
 	public static final int COLORS = 4;
 
@@ -169,7 +173,22 @@ public enum VehicleType {
 
 	/** Those of the regiment and of the Protezione civile (phase 28): nobody owns one, who drives it has been given it. */
 	public boolean servizio() {
-		return this == CAMION_TELONATO || this == FUORISTRADA_TELONATO;
+		return this == CAMION_TELONATO || this == FUORISTRADA_TELONATO || corazzato();
+	}
+
+	/** The two heavy ones of the training ground. */
+	public boolean corazzato() {
+		return this == BLINDATO || this == CINGOLATO;
+	}
+
+	/** Whether it goes on tracks: it steers by them, also where it stands. */
+	public boolean cingoli() {
+		return this == CINGOLATO;
+	}
+
+	/** Whether it has something on it that turns and that somebody aims. */
+	public boolean torretta() {
+		return this == CINGOLATO;
 	}
 
 	/** Whether it is made of free faces alone (tools/gen_mezzi.py): there is no older one of boxes. */
@@ -183,7 +202,7 @@ public enum VehicleType {
 			case AUTOBUS -> 5.8;
 			case CORRIERA -> 6.3;
 			case MINIBUS, AUTOEMOTECA -> 3.9;
-			case CAMION, CISTERNA, PIANALE, AUTOPOMPA, AUTOSCALA, AUTOBOTTEPOMPA, AUTOGRU, CARRO_SOCCORSO, FURGONE_VVF, AMBULANZA, CAMION_TELONATO -> 5.4;
+			case CAMION, CISTERNA, PIANALE, AUTOPOMPA, AUTOSCALA, AUTOBOTTEPOMPA, AUTOGRU, CARRO_SOCCORSO, FURGONE_VVF, AMBULANZA, CAMION_TELONATO, BLINDATO, CINGOLATO -> 5.4;
 			case MEZZO_AEROPORTUALE -> 6.0;
 			case FUORISTRADA, FUORISTRADA_VVF, AUTOMEDICA, FUORISTRADA_TELONATO -> 4.4;
 			default -> 1.2 + width;
@@ -198,7 +217,7 @@ public enum VehicleType {
 			case TRATTORE -> 4.8;
 			case MINIBUS, AUTOEMOTECA -> 3.0;
 			case CAMION, CISTERNA, PIANALE, MEZZO_AEROPORTUALE -> 3.8;
-			case AUTOPOMPA, AUTOSCALA, AUTOBOTTEPOMPA, AUTOGRU, CARRO_SOCCORSO, CAMION_TELONATO -> 3.4;
+			case AUTOPOMPA, AUTOSCALA, AUTOBOTTEPOMPA, AUTOGRU, CARRO_SOCCORSO, CAMION_TELONATO, BLINDATO, CINGOLATO -> 3.4;
 			case FURGONE_VVF, AMBULANZA -> 2.8;
 			default -> 2.0;
 		};
