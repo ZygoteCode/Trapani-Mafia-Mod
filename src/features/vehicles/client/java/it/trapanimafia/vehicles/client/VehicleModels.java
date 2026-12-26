@@ -20,7 +20,7 @@ public final class VehicleModels {
 			case UTILITARIA -> VeicoliMesh.utilitaria();
 			case MOTOCARRO -> VeicoliMesh.motocarro();
 			case AUTOBUS -> VeicoliMesh.autobus();
-			case MINIBUS -> VeicoliMesh.minibus();
+			case MINIBUS, AUTOEMOTECA -> VeicoliMesh.minibus();
 			case BICI -> VeicoliMesh.bici();
 			case MONOPATTINO -> VeicoliMesh.monopattino();
 			// the trucks of the fire brigade and the lorry of the marble have no body of boxes: should their own not be there, that of the lorry

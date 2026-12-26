@@ -55,11 +55,32 @@ public final class Cabina118 {
 		}
 	}
 
+	/** Whose it is: the colour of its foot, what stands in it; {piece, u, v, up, way from the front}. */
+	public enum Casa {
+		POSTAZIONE("minecraft:orange_concrete", new Object[][] {{"divise_118", 3, 3, 0, 0}, {"zaini_soccorso", 1, 1, 0, 1}, {"barella_chiusa", 1, 3, 0, 0}, {"scrivania_ufficio", 4, 2, 0, 3}, {"sedia_ufficio", 3, 2, 0, 1}, {"orologio_parete", 2, 3, 2, 0}, {"insegna_118", 1, -1, 2, 0}}),
+		/** The volunteers who drive people to the hospital and back (phase 27 [OS-38]). */
+		VENTO("minecraft:light_blue_concrete", new Object[][] {{"appendiabiti", 3, 3, 0, 0}, {"distributore_acqua", 1, 1, 0, 1}, {"sedia_rotelle", 1, 3, 0, 0}, {"scrivania_ufficio", 4, 2, 0, 3}, {"sedia_ufficio", 3, 2, 0, 1}, {"orologio_parete", 2, 3, 2, 0}, {"insegna_vento_amico", 1, -1, 2, 0}}),
+		/** The service for the addictions (phase 27 [OS-33]): a small room with two chairs, a plant, nobody at the window. */
+		SERD("minecraft:lime_terracotta", new Object[][] {{"libreria_bianco", 3, 3, 0, 0}, {"distributore_acqua", 1, 1, 0, 1}, {"tavolo_bianco", 1, 3, 0, 0}, {"scrivania_ufficio", 4, 2, 0, 3}, {"sedia_ufficio", 3, 2, 0, 1}, {"orologio_parete", 2, 3, 2, 0}, {"insegna_serd", 1, -1, 2, 0}});
+
+		private final String foot;
+		private final Object[][] things;
+
+		Casa(String foot, Object[][] things) {
+			this.foot = foot;
+			this.things = things;
+		}
+	}
+
 	/** All of it, in the world. */
 	public static Map<BlockPos, BlockState> blocchi(int x, int z, int way) {
-		int y = CityTerrain.standY(x, z), right = way + 1 & 3, left = way + 3 & 3;
+		return blocchi(x, z, way, Casa.POSTAZIONE);
+	}
+
+	public static Map<BlockPos, BlockState> blocchi(int x, int z, int way, Casa whose) {
+		int y = CityTerrain.standY(x, z), right = way + 1 & 3;
 		Pieces p = new Pieces();
-		BlockState white = stato("minecraft:white_concrete"), foot = stato("minecraft:orange_concrete"), corner = stato("minecraft:smooth_quartz"), lamp = stato("trapani_mafia:plafoniera_neon"), floor = stato("minecraft:light_gray_carpet");
+		BlockState white = stato("minecraft:white_concrete"), foot = stato(whose.foot), corner = stato("minecraft:smooth_quartz"), lamp = stato("trapani_mafia:plafoniera_neon"), floor = stato("minecraft:light_gray_carpet");
 		for (int u = 0; u < FRONTE; u++) {
 			for (int v = 0; v < FONDO; v++) {
 				int[] at = punto(x, z, way, u, v);
@@ -81,10 +102,9 @@ public final class Cabina118 {
 				}
 			}
 		}
-		Object[][] things = {{"divise_118", 3, 3, 0, way}, {"zaini_soccorso", 1, 1, 0, right}, {"barella_chiusa", 1, 3, 0, way}, {"scrivania_ufficio", 4, 2, 0, left}, {"sedia_ufficio", 3, 2, 0, right}, {"orologio_parete", 2, 3, 2, way}, {"insegna_118", 1, -1, 2, way}};
-		for (Object[] t : things) {
+		for (Object[] t : whose.things) {
 			int[] at = punto(x, z, way, (int) t[1], (int) t[2]);
-			p.add((String) t[0], at[0], y + (int) t[3], at[1], (int) t[4]);
+			p.add((String) t[0], at[0], y + (int) t[3], at[1], way + (int) t[4] & 3);
 		}
 		for (int[] free : LIBERE) {
 			int[] at = punto(x, z, way, free[0], free[1]);

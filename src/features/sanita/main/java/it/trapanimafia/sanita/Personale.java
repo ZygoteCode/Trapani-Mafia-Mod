@@ -20,7 +20,7 @@ import java.util.Set;
 public final class Personale {
 	/** What somebody does there. */
 	public enum Ruolo {
-		TRIAGE, VISITA, ROSSO, RADIOLOGIA, TAC, ECOGRAFIA, PRELIEVI, OSSERVAZIONE, PORTINERIA, CUP, BAR, INFERMIERE, MEDICO, NIDO, DIALISI, CAPPELLA, VOLONTARIO, CHIRURGO, FISIOTERAPISTA;
+		TRIAGE, VISITA, ROSSO, RADIOLOGIA, TAC, ECOGRAFIA, PRELIEVI, OSSERVAZIONE, PORTINERIA, CUP, BAR, INFERMIERE, MEDICO, NIDO, DIALISI, CAPPELLA, VOLONTARIO, CHIRURGO, FISIOTERAPISTA, SPECIALISTA;
 
 		public String key() {
 			return name().toLowerCase(Locale.ROOT);
@@ -28,7 +28,7 @@ public final class Personale {
 
 		Abito abito() {
 			return switch (this) {
-				case VISITA, ROSSO, ECOGRAFIA, MEDICO -> Abito.MEDICO;
+				case VISITA, ROSSO, ECOGRAFIA, MEDICO, SPECIALISTA -> Abito.MEDICO;
 				case PORTINERIA, CUP -> null;
 				case BAR -> Abito.BARISTA;
 				case CAPPELLA -> Abito.PRETE;
@@ -43,7 +43,7 @@ public final class Personale {
 			boolean late = hour < 7 || hour > 22;
 			return switch (this) {
 				case TRIAGE, CUP -> late ? Gesto.LEGGE : Gesto.BATTE_A_MACCHINA;
-				case VISITA, MEDICO, RADIOLOGIA, TAC -> Gesto.SCRIVE;
+				case VISITA, MEDICO, RADIOLOGIA, TAC, SPECIALISTA -> Gesto.SCRIVE;
 				case BAR -> Gesto.ASCIUGA;
 				case PORTINERIA -> Gesto.LEGGE;
 				case VOLONTARIO -> Gesto.CHIACCHIERA;
@@ -56,7 +56,7 @@ public final class Personale {
 		/** Of what trade whoever does it is, when there is one of them free. */
 		Profession mestiere() {
 			return switch (this) {
-				case VISITA, ROSSO, ECOGRAFIA, MEDICO, CHIRURGO -> Profession.MEDICO;
+				case VISITA, ROSSO, ECOGRAFIA, MEDICO, CHIRURGO, SPECIALISTA -> Profession.MEDICO;
 				case TRIAGE, RADIOLOGIA, TAC, PRELIEVI, OSSERVAZIONE, INFERMIERE, NIDO, DIALISI, FISIOTERAPISTA -> Profession.INFERMIERE;
 				case BAR -> Profession.BARISTA;
 				case CAPPELLA -> Profession.PRETE;
@@ -75,6 +75,7 @@ public final class Personale {
 				case PRELIEVI -> hour >= 7 && hour < 13;
 				case PORTINERIA -> hour >= 6.5 && hour < 21.5;
 				case CUP -> office;
+				case SPECIALISTA -> weekday < 5 && (hour >= 8 && hour < 13.5 || hour >= 15 && hour < 17.5);
 				case BAR -> hour >= 6 && hour < 20;
 				case MEDICO -> hour >= 8 && hour < (weekday < 5 ? 20 : 14);
 				case DIALISI -> weekday < 6 && hour >= 7 && hour < 19;
@@ -93,6 +94,9 @@ public final class Personale {
 			return presidio + "/" + ruolo.key() + "/" + numero + "/" + shift;
 		}
 	}
+
+	/** In how many of the surgeries somebody receives who has booked. */
+	static final int SPECIALISTI = 8;
 
 	private Personale() {
 	}
@@ -141,8 +145,14 @@ public final class Personale {
 		List<Addetto> out = new ArrayList<>();
 		int[] many = new int[Ruolo.values().length];
 		Set<String> doctors = new HashSet<>();
+		boolean low = rooms.stream().anyMatch(s -> s.stanza() == Stanza.AMBULATORIO && s.piano() == 0);
+		int surgeries = 0;
 		for (Sala s : rooms) {
 			Ruolo r = ruolo(s.stanza());
+			if (s.stanza() == Stanza.AMBULATORIO && (s.piano() == 0 || !low) && s.primo("lettino_medico") != null && surgeries < SPECIALISTI) {
+				surgeries++;
+				r = Ruolo.SPECIALISTA;
+			}
 			if (r == null || r == Ruolo.MEDICO && (s.reparto().equals("servizi") || !doctors.add(s.reparto()))) {
 				continue;
 			}

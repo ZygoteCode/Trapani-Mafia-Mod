@@ -718,7 +718,7 @@ La sanità trapanese come la vive chi ci abita: il 118, il pronto soccorso del S
 
 **La città che produce pazienti** [OS-17, OS-29…OS-33]
 ✅ I casi di ogni giorno generati dalla vita della città, con i residenti che si ricoverano e tornano col gesso [OS-17]; il cibo che invecchia, il frigorifero e i controlli dell'ASP, solo sui carretti inventati delle spiagge [OS-29]; caldo, meduse e ricci con i bagnini e la cassetta di primo soccorso [OS-30]; gli incidenti stradali con il motorino a terra [OS-31]; Capodanno con i soli casi lievi e il messaggio di prudenza [OS-32] (26 dicembre 2026, vedi [SANITA.md](SANITA.md)).
-⏳ Il malore da sostanze senza istruzioni ✅, con il servizio per le dipendenze [OS-33].
+✅ Il malore da sostanze senza istruzioni, con il servizio per le dipendenze e il gruppo del giovedì [OS-33] (26 dicembre 2026).
 
 **Reparti e reti** [OS-20…OS-24]
 ✅ La chirurgia come momento rispettoso, dal punto di vista del paziente, con l'avviso e «salto» [OS-20]; nascere a Trapani, anche in ambulanza [OS-21]; la rete dell'infarto con l'elettrocardiogramma a bordo, i minuti e la UTIC [OS-22]; l'ictus, la stroke unit e la riabilitazione [OS-23]; il trauma grave e il trasferimento a Palermo [OS-24] (26 dicembre 2026). Il minigioco del chirurgo arriva con le carriere [OS-40].
@@ -730,7 +730,7 @@ La sanità trapanese come la vive chi ci abita: il 118, il pronto soccorso del S
 ✅ Dal malore al risveglio: chi lo vede chiama il 118, dopo un minuto la chiamata parte da sola, il soccorso arriva sempre, niente si perde; si può sempre scegliere di risvegliarsi in ospedale [OS-28].
 
 **Servizi e rete di cura** [OS-34…OS-38]
-⏳ Medico di famiglia, guardia medica e ambulatorio [OS-34]; CUP, prenotazioni, liste d'attesa e ticket [OS-35]; laboratorio, prelievi e donazione del sangue [OS-36]; dialisi, oncologia e day hospital con il rispetto del caso [OS-37]; volontari del soccorso e trasporto sociale [OS-38].
+✅ Medico di famiglia, guardia medica (anche a casa) e ambulatorio [OS-34]; CUP, prenotazioni, liste d'attesa e ticket, con lo studio privato [OS-35]; laboratorio, prelievi, donazione del sangue e autoemoteca [OS-36]; dialisi e day hospital con il rispetto del caso [OS-37]; i volontari di «Vento Amico» e il trasporto sociale [OS-38] (26 dicembre 2026). Fuori: la guardia medica turistica di Tre Fontane e Triscina, dove non c'è una cabina del 118.
 
 **Carriere** [OS-39…OS-42]
 ⏳ Infermiere, OSS e portantino [OS-39]; medico di guardia e medico del 118 con decisioni solo narrative [OS-40]; autista-soccorritore [OS-41]; l'equipaggio dell'elicottero e il pilotaggio semplificato [OS-42].

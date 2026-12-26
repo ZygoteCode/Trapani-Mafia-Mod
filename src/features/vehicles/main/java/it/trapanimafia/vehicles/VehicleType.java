@@ -56,7 +56,9 @@ public enum VehicleType {
 	/** The ambulance (phase 27 [OS-4, OS-5]): who drives, who sits beside; the third place is that of the stretcher, in the room behind. Its liveries: the 118, the 118 with a doctor, the volunteers, the transfers. */
 	AMBULANZA("ambulanza", 2.0f, 2.8f, 0.27f, 0.008f, 3.2f, 0.06f, new float[][]{{0.47f, 0.52f, 2.12f}, {-0.47f, 0.52f, 2.12f}, {0.22f, 0.78f, -0.1f}}),
 	/** The car of the doctor. */
-	AUTOMEDICA("automedica", 1.9f, 2.0f, 0.3f, 0.009f, 3.6f, 0.07f, new float[][]{{0.4f, 0.32f, 0.45f}, {-0.4f, 0.32f, 0.45f}});
+	AUTOMEDICA("automedica", 1.9f, 2.0f, 0.3f, 0.009f, 3.6f, 0.07f, new float[][]{{0.4f, 0.32f, 0.45f}, {-0.4f, 0.32f, 0.45f}}),
+	/** The mobile unit where one gives blood (phase 27 [OS-36]): it stands in a square with its awning out, and nobody drives it off; its two places are the armchairs inside. */
+	AUTOEMOTECA("autoemoteca", 2.1f, 2.7f, 0.16f, 0.006f, 4.5f, 0.04f, new float[][]{{0.56f, 0.5f, 0.12f}, {0.56f, 0.5f, -1.34f}});
 
 	public static final int COLORS = 4;
 
@@ -163,7 +165,7 @@ public enum VehicleType {
 
 	/** Whether it is made of free faces alone (tools/gen_mezzi.py): there is no older one of boxes. */
 	public boolean soloFacce() {
-		return emergenza() || this == PIANALE;
+		return emergenza() || this == PIANALE || this == AUTOEMOTECA;
 	}
 
 	/** How far before the middle of it the road must be clear for it not to touch, in blocks. */
@@ -171,7 +173,7 @@ public enum VehicleType {
 		return switch (this) {
 			case AUTOBUS -> 5.8;
 			case CORRIERA -> 6.3;
-			case MINIBUS -> 3.9;
+			case MINIBUS, AUTOEMOTECA -> 3.9;
 			case CAMION, CISTERNA, PIANALE, AUTOPOMPA, AUTOSCALA, AUTOBOTTEPOMPA, AUTOGRU, CARRO_SOCCORSO, FURGONE_VVF, AMBULANZA -> 5.4;
 			case MEZZO_AEROPORTUALE -> 6.0;
 			case FUORISTRADA, FUORISTRADA_VVF, AUTOMEDICA -> 4.4;
@@ -185,7 +187,7 @@ public enum VehicleType {
 			case AUTOBUS -> 5.0;
 			case CORRIERA -> 5.4;
 			case TRATTORE -> 4.8;
-			case MINIBUS -> 3.0;
+			case MINIBUS, AUTOEMOTECA -> 3.0;
 			case CAMION, CISTERNA, PIANALE, MEZZO_AEROPORTUALE -> 3.8;
 			case AUTOPOMPA, AUTOSCALA, AUTOBOTTEPOMPA, AUTOGRU, CARRO_SOCCORSO -> 3.4;
 			case FURGONE_VVF, AMBULANZA -> 2.8;

@@ -37,7 +37,7 @@ public final class Motori {
 			case AUTOBUS, CAMION, CORRIERA, CISTERNA, PIANALE, AUTOPOMPA, AUTOSCALA, AUTOBOTTEPOMPA, AUTOGRU, CARRO_SOCCORSO, MEZZO_AEROPORTUALE -> VehiclesFeature.MOTORE_AUTOBUS;
 			case TRATTORE -> VehiclesFeature.MOTORE_TRATTORE;
 			case MONOPATTINO -> it.trapanimafia.vehicles.Monopattini.MOTORE;
-			case MINIBUS, BICI -> null;
+			case MINIBUS, BICI, AUTOEMOTECA -> null;
 		};
 	}
 

@@ -30,6 +30,13 @@
 - **L'elisoccorso**: dalle isole si parte così. Il portellone, il mare, poi le saline e la città tutta sotto, e la H dietro l'ospedale.
 - **La «Santa Lucia»**: l'ambulanza che va per mare, al suo molo di Favignana.
 - **Con il vento forte non si vola**, e te lo dicono subito. Da Pantelleria, di notte, arriva l'aereo.
+- **Il medico di famiglia**: lo scegli tu, in ambulatorio. Cura, consiglia, firma. A volte ti dice di andare a dormire.
+- **La guardia medica viene a casa**: di notte, con la borsa. Lascia accesa la luce delle scale.
+- **Il CUP**: prenoti, aspetti, ricevi un promemoria. O vai dal privato, prima e più caro: decidi tu.
+- **Donare il sangue**: all'ospedale o sull'autoemoteca in piazza. Un'arancia, e qualche giorno dopo un messaggio: è servito a qualcuno.
+- **Le mattine in poltrona**: c'è chi in ospedale ci va tre volte la settimana. Puoi sederti accanto.
+- **Vento Amico**: guidi un pulmino e porti chi non ha nessuno. Frena piano, che si lamentano.
+- **Una porta su viale della Provincia**: per chi vuole parlarne. Gratis, senza dire il nome.
 - **La farmacia di turno**: di notte si suona, e dallo sportello esce una mano.
 - **Una sirena dietro di te**: accosta. Nessuno ti multa, ma se resti in mezzo qualcuno lo racconta.
 

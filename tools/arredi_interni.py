@@ -527,6 +527,10 @@ PIECES = {
     "piazzola_h": dict(form="f", names=("Piazzola dell'elisoccorso", "Helipad", "Piazzola di l'elisuccursu"), parts=[(x, 0, z) for z in range(5) for x in range(5)], sound="stone", hard=2, shape=[0, 0, 0, 16, 0.7, 16]),
     "luce_piazzola": dict(names=("Luce della piazzola", "Helipad Lamp", "Luci dâ piazzola"), sound="metal", hard=0.6, light=13),
     "manica_vento": dict(form="f", names=("Manica a vento", "Windsock", "Mànica a ventu"), parts=[(0, 0, 0), (0, 1, 0), (0, 2, 0)], sound="metal", hard=1, light=4),
+    "banco_donatori": dict(form="f", names=("Banco del ristoro dei donatori", "Blood Donors' Table", "Bancu dî dunatura"), parts=[(0, 0, 0), (1, 0, 0)], sound="wood", hard=1),
+    "cartello_donatori": dict(form="f", names=("Cavalletto «oggi si dona»", "“Donors Today” Board", "Cavallettu «oggi si duna»"), sound="wood", hard=0.5),
+    "insegna_vento_amico": dict(form="f", names=("Insegna di Vento Amico", "Vento Amico Sign", "Nzigna di Ventu Amicu"), parts=[(x, 0, 0) for x in range(3)], sound="metal", hard=1, soft=True),
+    "cassetta_pulmino": dict(form="f", names=("Cassetta per il pulmino", "Van Donation Box", "Cascitedda pû purminu"), parts=[(0, 0, 0), (0, 1, 0)], sound="metal", hard=1),
     "cassetta_soccorso": dict(form="f", names=("Cassetta di primo soccorso", "First-Aid Box", "Cascittina di primu succursu"), parts=[(0, 0, 0), (0, 1, 0)], sound="metal", hard=1),
     # what was left of the fire brigade (phase 26, tools/gen_soccorsi_pezzi.py)
     "secchio_lavaggio": dict(names=("Secchio e spazzolone", "Bucket and Brush", "Catu e scupazzuni"), sound="metal", hard=0.3),

@@ -79,6 +79,15 @@ public final class Percorso {
 		return List.copyOf(out);
 	}
 
+	/** The steps of who has booked a visit, or has come for the tests or to give blood: one waits a little, one is called, it is done. */
+	public static List<Tappa> prenotata(String what) {
+		return switch (what) {
+			case "analisi", "sangue" -> List.of(t(Fase.ATTESA), new Tappa(Fase.ESAME, Esame.PRELIEVO));
+			case "ecografia" -> List.of(t(Fase.ATTESA), new Tappa(Fase.ESAME, Esame.ECOGRAFIA));
+			default -> List.of(t(Fase.ATTESA), t(Fase.VISITA));
+		};
+	}
+
 	/** How many ticks something goes on once one is there: long enough to look round, never long enough to be bored. */
 	public static int dura(Tappa t, Condizione c) {
 		return switch (t.fase) {

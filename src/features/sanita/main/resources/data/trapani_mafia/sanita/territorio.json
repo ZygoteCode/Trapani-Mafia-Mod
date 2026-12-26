@@ -1,0 +1,47 @@
+{
+	"nota": "La cura vicino a casa: medico di famiglia, guardia medica, CUP, analisi, sangue, terapie, volontari. Regole di gioco. Le fonti: gli orari della guardia medica e il suo posto accanto al pronto soccorso di Trapani (BlogSicilia, 5 agosto 2022); le guardie mediche ordinarie e turistiche nominate dall'ASP (QdS, 23 giugno 2025); le quattro classi di priorita' U, B, D, P con 72 ore, 10, 30 e 120 giorni (Regione Lombardia, Altroconsumo: schema nazionale), qui accorciate in giorni di gioco; 90 giorni e 4 donazioni l'anno (linee guida CRI), che nell'anno di 28 giorni diventano 7; il centro trasfusionale aperto dalle 8 alle 12 (elenchi della Polizia di Stato, 2022 e 2023); la tariffa di 26 euro della prima visita (Altroconsumo, 2026). Il resto e' inventato.",
+	"verificato": false,
+	"medico": {"ore": [[8.5, 12.5], [16, 19]], "certificato": 2000, "certificato_vale": 28, "vaccino_mesi": [10, 11, 12]},
+	"guardia": {
+		"dalle_feriali": 20, "dalle_festivi": 10, "fino": 8, "attesa": 620, "raggio": 4500, "estate": [7, 8],
+		"punti": [
+			{"id": "trapani", "nome": "Erice Casa Santa", "presidio": "sant_antonio_abate", "cabina": "", "estiva": false},
+			{"id": "marsala", "nome": "Marsala", "presidio": "paolo_borsellino", "cabina": "", "estiva": false},
+			{"id": "mazara", "nome": "Mazara del Vallo", "presidio": "abele_ajello", "cabina": "", "estiva": false},
+			{"id": "castelvetrano", "nome": "Castelvetrano", "presidio": "vittorio_emanuele", "cabina": "", "estiva": false},
+			{"id": "alcamo", "nome": "Alcamo", "presidio": "santo_spirito", "cabina": "", "estiva": false},
+			{"id": "salemi", "nome": "Salemi", "presidio": "vittorio_emanuele_iii", "cabina": "", "estiva": false},
+			{"id": "pantelleria", "nome": "Pantelleria", "presidio": "bernardo_nagar", "cabina": "", "estiva": false},
+			{"id": "favignana", "nome": "Favignana", "presidio": "", "cabina": "favignana", "estiva": false},
+			{"id": "campobello", "nome": "Campobello di Mazara", "presidio": "", "cabina": "campobello", "estiva": false},
+			{"id": "san_vito", "nome": "San Vito Lo Capo", "presidio": "", "cabina": "san_vito", "estiva": true},
+			{"id": "castellammare", "nome": "Castellammare del Golfo", "presidio": "", "cabina": "castellammare", "estiva": true}
+		]
+	},
+	"cup": {
+		"classi": {"U": [1, 1], "B": [2, 3], "D": [5, 9], "P": [10, 18]}, "ticket": 2600, "privato": 11000, "esente_sotto": 30000, "anticipo": 2.0, "ritardo": 1.2,
+		"servizi": [
+			{"id": "cardiologia", "reti": ["cuore"], "presidi": ["sant_antonio_abate", "paolo_borsellino", "vittorio_emanuele"], "attesa": 1},
+			{"id": "ortopedia", "reti": ["ortopedia", "trauma"], "presidi": ["sant_antonio_abate", "paolo_borsellino", "abele_ajello", "vittorio_emanuele"], "attesa": 0},
+			{"id": "chirurgia", "reti": ["chirurgia"], "presidi": ["sant_antonio_abate", "paolo_borsellino", "vittorio_emanuele"], "attesa": 0},
+			{"id": "medicina", "reti": ["generale", "ictus"], "presidi": ["sant_antonio_abate", "paolo_borsellino", "abele_ajello", "vittorio_emanuele", "santo_spirito", "vittorio_emanuele_iii", "bernardo_nagar"], "attesa": 0},
+			{"id": "oculistica", "reti": [], "presidi": ["sant_antonio_abate", "paolo_borsellino"], "attesa": 2},
+			{"id": "dermatologia", "reti": [], "presidi": ["sant_antonio_abate", "paolo_borsellino", "santo_spirito"], "attesa": 2},
+			{"id": "otorino", "reti": [], "presidi": ["sant_antonio_abate", "paolo_borsellino"], "attesa": 1},
+			{"id": "ecografia", "reti": [], "presidi": ["sant_antonio_abate", "paolo_borsellino", "abele_ajello", "vittorio_emanuele", "santo_spirito", "vittorio_emanuele_iii", "bernardo_nagar"], "attesa": 1}
+		]
+	},
+	"analisi": {"ore": [7, 10], "ticket": 1200, "pronte": 12},
+	"sangue": {
+		"ore": [8, 12], "intervallo": 7, "anno": 4, "reputazione": 3, "usata": [2, 5], "presidi": ["sant_antonio_abate", "paolo_borsellino"],
+		"autoemoteca": [
+			{"id": "centro", "giorno": 2, "nome": "Piazza Vittorio Emanuele", "x": 306.13, "z": -99.2, "yaw": -117.5, "festa": false},
+			{"id": "festa", "giorno": 12, "nome": "Piazza Vittorio Emanuele", "x": 306.13, "z": -99.2, "yaw": -117.5, "festa": true},
+			{"id": "lungomare", "giorno": 15, "nome": "Lungomare Dante Alighieri", "x": 216.33, "z": -248.96, "yaw": -111.0, "festa": false},
+			{"id": "novembre", "giorno": 24, "nome": "Piazza Vittorio Emanuele", "x": 306.13, "z": -99.2, "yaw": -117.5, "festa": false}
+		]
+	},
+	"terapie": {"dialisi_ogni": 130, "cure_ogni": 150, "dalle": 7.5, "alle": 11.5, "attorno": 6000},
+	"serd": {"x": 2890, "z": -1492, "way": 3, "ore": [[8.5, 13], [15, 17.5]], "gruppo": 3, "gruppo_ore": [18, 20]},
+	"vento": {"nome": "Vento Amico", "x": 3084, "z": -1090, "way": 1, "sosta": [3089.38, -1089.76, -7.8], "ore": [8, 18.5], "lezioni": 3, "dalle": 7, "fino": 17, "viaggi": 3, "attorno": 2600, "meta": 180000, "turni_grazie": [1, 5, 15]}
+}

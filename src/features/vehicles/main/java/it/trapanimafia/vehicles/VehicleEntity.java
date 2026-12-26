@@ -537,7 +537,7 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 
 	@Override
 	public LivingEntity getControllingPassenger() {
-		return !isTraffic() && getFirstPassenger() instanceof Player p ? p : null;
+		return !isTraffic() && kind != VehicleType.AUTOEMOTECA && getFirstPassenger() instanceof Player p ? p : null;
 	}
 
 	/** Seat positions; x is to the driver's left (in Italy the driver sits on the left). */

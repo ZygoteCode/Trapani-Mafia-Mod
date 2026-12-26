@@ -90,6 +90,9 @@ final class PaginaSalute implements Pagine.Libro {
 		if (where.equals("tutele")) {
 			return tutele(s);
 		}
+		if (where.startsWith("cura")) {
+			return PaginaCura.pagina(p, where);
+		}
 		Poi duty = Farmacia.diTurno(p.getX(), p.getZ(), giorno(p));
 		return casa(s, Accoglienza.di(p), duty == null ? "" : Farmacia.nome(duty), Farmacia.alCampanello(p));
 	}
@@ -97,8 +100,8 @@ final class PaginaSalute implements Pagine.Libro {
 	@Override
 	public void tasto(ServerPlayer p, String about, String action) {
 		switch (action) {
-			case "indietro" -> DOVE.put(p.getUUID(), DOVE.getOrDefault(p.getUUID(), "").startsWith("ep/") ? "episodi" : "");
-			case "episodi", "tessera", "visite", "tutele" -> DOVE.put(p.getUUID(), action);
+			case "indietro" -> DOVE.put(p.getUUID(), DOVE.getOrDefault(p.getUUID(), "").startsWith("ep/") ? "episodi" : DOVE.getOrDefault(p.getUUID(), "").startsWith("cura/") ? "cura" : "");
+			case "episodi", "tessera", "visite", "tutele", "cura" -> DOVE.put(p.getUUID(), action);
 			case "118" -> it.trapanimafia.realestate.Pagine.mostra(p, chiamata(p));
 			case "vicino" -> {
 				Presidio near = Presidio.vicino(p.getX(), p.getZ(), "generale");
@@ -122,6 +125,11 @@ final class PaginaSalute implements Pagine.Libro {
 			default -> {
 				if (action.startsWith("ep/")) {
 					DOVE.put(p.getUUID(), action);
+				} else if (action.startsWith("cura/")) {
+					String then = PaginaCura.tasto(p, action);
+					if (then != null) {
+						DOVE.put(p.getUUID(), then);
+					}
 				} else if (action.startsWith("tutela/")) {
 					for (Tutela u : Tutela.values()) {
 						if (u.id().equals(action.substring(7))) {
@@ -179,7 +187,7 @@ final class PaginaSalute implements Pagine.Libro {
 				w.tasto(t("tasto.campanello"), APP + ":campanello");
 			}
 		}
-		w.riga().tasto(t("tasto.episodi", s.episodi().size()), APP + ":episodi").tasto(t("tasto.tessera"), APP + ":tessera").tasto(t("tasto.visite"), APP + ":visite").tasto(t("tasto.tutele"), APP + ":tutele");
+		w.riga().tasto(t("tasto.cura"), APP + ":cura").tasto(t("tasto.episodi", s.episodi().size()), APP + ":episodi").tasto(t("tasto.tessera"), APP + ":tessera").tasto(t("tasto.visite"), APP + ":visite").tasto(t("tasto.tutele"), APP + ":tutele");
 		return w.piccolo(t("nota")).pagina(APP);
 	}
 

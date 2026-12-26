@@ -40,7 +40,7 @@ public final class SanitaFeature implements ModInitializer {
 		it.trapanimafia.provincia.AlMare.fermo = Controlli::chiuso;
 		it.trapanimafia.vehicles.Soste.register(Parcheggio::oggi);
 		// whoever works in a hospital is spoken to about the hospital: the visit for a fee is that of the surgeries of the town
-		it.trapanimafia.events.Ambulatorio.altrove = id -> Turni.ruolo(id) != null;
+		it.trapanimafia.events.Ambulatorio.altrove = id -> Turni.ruolo(id) != null || Custodi.chiave(id) != null;
 		it.trapanimafia.vehicles.VehicleEntity.accompagna = Soccorsi::accompagna;
 		it.trapanimafia.vehicles.Precedenza.senzaSirene = p -> SaluteServer.di(p).vuole(Tutela.SENZA_SIRENE);
 		it.trapanimafia.vehicles.Precedenza.ostacola = SanitaFeature::ostacola;
@@ -48,6 +48,14 @@ public final class SanitaFeature implements ModInitializer {
 		SetUps.register((long day) -> Postazione.tutte().stream().map(p -> new SetUps.SetUp("118/cabina/" + p.id(), p.x(), p.z(), 0, 24, () -> Cabina118.blocchi(p.x(), p.z(), p.way()))).toList());
 		SetUps.register((long day) -> Ingressi.tutti());
 		SetUps.register(Piste::tutte);
+		Cure.register();
+		OpzioniCura.register();
+		Poltrone.register();
+		SetUps.register(VentoAmico::sede);
+		SetUps.register(Serd::sede);
+		SetUps.register(Donatori::banco);
+		it.trapanimafia.vehicles.Soste.register(VentoAmico::parcheggio);
+		it.trapanimafia.vehicles.Soste.register(Donatori::parcheggio);
 		it.trapanimafia.vehicles.Soste.register(day -> Postazione.tutte().stream().map(p -> new it.trapanimafia.vehicles.Soste.Sosta(it.trapanimafia.vehicles.VehicleType.AMBULANZA, p.asp() ? 3 : p.medici().contains(true) ? 1 : 0, p.sosta()[0], p.sosta()[1],
 				(float) p.sosta()[2], false, "", 0, 24)).toList());
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
@@ -57,6 +65,15 @@ public final class SanitaFeature implements ModInitializer {
 				Uscite.tick(level);
 				Atterraggi.tick(level);
 				Cibo.tick(level);
+				Donatori.sedute(level);
+				if (level.getGameTime() % 10 == 5) {
+					GuardiaMedica.visite(level);
+					Passaggio.tick(level);
+					VentoAmico.tick(level);
+				}
+				if (level.getGameTime() % 40 == 31) {
+					territorio(level);
+				}
 				if (level.getGameTime() % 20 == 3) {
 					Emergenze.tick(level);
 				}
@@ -86,6 +103,12 @@ public final class SanitaFeature implements ModInitializer {
 			Atterraggi.clear();
 			Cibo.clear();
 			Controlli.clear();
+			Custodi.clear();
+			GuardiaMedica.clear();
+			Donatori.clear();
+			Poltrone.clear();
+			Passaggio.clear();
+			VentoAmico.clear();
 		});
 		ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
 			var city = TrapaniWorld.level(server);
@@ -125,6 +148,24 @@ public final class SanitaFeature implements ModInitializer {
 			c.getSource().sendSuccess(() -> Component.translatable("trapani_mafia.volo.prova", pad.nome()), false);
 			return 1;
 		})));
+	}
+
+	/** Every two seconds: the care near home. */
+	private static void territorio(net.minecraft.server.level.ServerLevel city) {
+		long clock = city.getServer().overworld().getOverworldClockTime(), day = it.trapanimafia.core.CityCalendar.day(clock);
+		double hour = it.trapanimafia.core.CityCalendar.hour(clock);
+		Cure.tick(city);
+		GuardiaMedica.tick(city, day, hour);
+		Donatori.tick(city, day, hour);
+		VentoAmico.presenza(city, hour);
+		Serd.presenza(city, day, hour);
+		for (Presidio p : Presidio.tutti()) {
+			java.util.List<ServerPlayer> near = city.players().stream().filter(q -> Math.hypot(q.getX() - p.x(), q.getZ() - p.z()) < 170).toList();
+			if (!near.isEmpty() && !Reparti.sale(p).isEmpty()) {
+				Poltrone.tick(city, p, near, day, hour);
+			}
+		}
+		Custodi.tick(city);
 	}
 
 	private static final it.trapanimafia.core.Oggi VISTO = new it.trapanimafia.core.Oggi("ambulanza_bloccata");

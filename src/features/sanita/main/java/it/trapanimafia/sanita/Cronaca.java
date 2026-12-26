@@ -34,6 +34,10 @@ final class Cronaca {
 		if (CityCalendar.cycleDay(day) == 0) {
 			return K + "capodanno";
 		}
+		String care = cura(day);
+		if (care != null) {
+			return K + care;
+		}
 		if (Math.floorMod(day, 3L) != 1) {
 			return null;
 		}
@@ -42,6 +46,21 @@ final class Cronaca {
 			return K + "controlli";
 		}
 		return NOTIZIE.stream().filter(had::contains).findFirst().map(t -> K + t).orElse(null);
+	}
+
+	/** What is worth a line of the care near home (phase 27 [OS-35, OS-36]): the days of the donors, the waiting lists with who answers for them, a yes that was said in Marsala; null on most days. */
+	static String cura(long day) {
+		Donazione.Sosta unit = Donazione.oggi(day);
+		if (unit != null) {
+			return unit.festa() ? "donatori" : "autoemoteca";
+		}
+		int of = CityCalendar.cycleDay(day);
+		return switch (of) {
+			case 18 -> "attese";
+			case 19 -> "attese_risposta";
+			case 22 -> CityCalendar.quiet(day) ? null : "trapianto";
+			default -> null;
+		};
 	}
 
 	/** On the last evening of the year, once: what is sold without a mark is not bought, what has not gone off is not picked up. */

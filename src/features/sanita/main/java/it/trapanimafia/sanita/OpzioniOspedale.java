@@ -54,6 +54,9 @@ final class OpzioniOspedale implements DialogueOptions.Provider {
 	/** Whether the step somebody is at is done by who has this place. */
 	private static boolean serve(Permanenza mine, Ruolo who) {
 		Tappa now = mine.tappa();
+		if (mine.cup != null && now.fase() == Percorso.Fase.VISITA) {
+			return who == Ruolo.SPECIALISTA;
+		}
 		return switch (now.fase()) {
 			case VISITA, ESITO -> who == Ruolo.VISITA;
 			case ESAME -> switch (now.esame()) {
@@ -68,11 +71,16 @@ final class OpzioniOspedale implements DialogueOptions.Provider {
 		};
 	}
 
+	/** Whether it is this one of them: there is a doctor in each of the surgeries, and one is called to one of them. */
+	private static boolean proprio(Permanenza mine, CittadinoEntity npc) {
+		return mine.cup == null || mine.sala == null || Math.hypot(npc.getX() - mine.sala.x(), npc.getZ() - mine.sala.z()) < 9;
+	}
+
 	@Override
 	public boolean alone(ServerPlayer p, CittadinoEntity npc, Resident r) {
 		Permanenza mine = Accoglienza.di(p);
 		Ruolo who = Turni.ruolo(r.id());
-		return mine != null && who != null && !mine.dentro && serve(mine, who);
+		return mine != null && who != null && !mine.dentro && serve(mine, who) && proprio(mine, npc);
 	}
 
 	@Override
@@ -80,7 +88,7 @@ final class OpzioniOspedale implements DialogueOptions.Provider {
 		Ruolo who = Turni.ruolo(r.id());
 		Permanenza mine = Accoglienza.di(p);
 		if (who != null) {
-			if (mine != null && !mine.dentro && serve(mine, who)) {
+			if (mine != null && !mine.dentro && serve(mine, who) && proprio(mine, npc)) {
 				out.add(o("eccomi", 0, t("opzione.eccomi", mine.numero)));
 				out.add(o("paura", 1, t("opzione.paura")));
 				return;
@@ -104,6 +112,28 @@ final class OpzioniOspedale implements DialogueOptions.Provider {
 					out.add(o("visite", 9, t("opzione.visite")));
 				}
 				case INFERMIERE, MEDICO, NIDO -> out.add(o("visite", 2, t("opzione.visite")));
+				case CUP -> {
+					List<Cup.Impegnativa> letters = Cure.di(p).impegnative().stream().filter(l -> Cup.servizio(l.servizio()) != null).toList();
+					for (int k = 0; k < letters.size(); k++) {
+						out.add(o("cup/" + letters.get(k).servizio(), k, t("opzione.cup", Component.translatable(Cup.servizio(letters.get(k).servizio()).key()))));
+					}
+					List<Cup.Prenotazione> had = Cure.di(p).prenotazioni();
+					for (int k = 0; k < Math.min(3, had.size()); k++) {
+						out.add(o("disdici/" + k, 7 + k, t("opzione.disdici", Component.translatable(Cup.servizio(had.get(k).servizio()).key()), Cure.fra(had.get(k).giorno(), giorno(p)))));
+					}
+					if (letters.isEmpty()) {
+						out.add(o("cup_come", 0, t("opzione.cup_come")));
+					}
+				}
+				case PRELIEVI -> {
+					if (mine == null && Cure.di(p).impegnativa("analisi") != null) {
+						out.add(o("analisi", 0, t("opzione.analisi")));
+					}
+					Presidio here = Turni.presidio(r.id());
+					if (mine == null && here != null && Territorio.di("sangue").getAsJsonArray("presidi").toString().contains('"' + here.id() + '"')) {
+						out.add(o("dona", 1, t("opzione.dona")));
+					}
+				}
 				case BAR -> out.add(o("caffe", 0, t("opzione.caffe")));
 				case CAPPELLA -> out.add(o("silenzio", 0, t("opzione.silenzio")));
 				default -> {
@@ -134,6 +164,12 @@ final class OpzioniOspedale implements DialogueOptions.Provider {
 				out.add(o("cosa", 36, t("opzione.cosa_gente")));
 			}
 		}
+	}
+
+	private static com.google.gson.JsonArray orario(String part) {
+		com.google.gson.JsonArray out = new com.google.gson.JsonArray();
+		out.add(Territorio.di(part).getAsJsonArray("ore"));
+		return out;
 	}
 
 	/** The hospital near which somebody of its town is met: they have something to say of it. */
@@ -176,7 +212,38 @@ final class OpzioniOspedale implements DialogueOptions.Provider {
 			Sala there = Reparti.reparto(here, ward).stream().filter(s -> s.stanza() == Stanza.INFERMIERI).findFirst().orElse(Reparti.reparto(here, ward).stream().findFirst().orElse(null));
 			return dove(p, there, "trapani_mafia.reparto." + ward);
 		}
+		if (what.startsWith("cup/")) {
+			Cup.Impegnativa letter = Cure.di(p).impegnativa(what.substring(4));
+			if (letter == null) {
+				return null;
+			}
+			SportelloCup.offre(p, letter);
+			npc.gesture(Gesto.BATTE_A_MACCHINA);
+			return new DialogueOptions.Reply(Spoken.key(K + "cup.cerco"), true);
+		}
+		if (what.startsWith("disdici/")) {
+			SportelloCup.disdici(p, what.charAt(8) - '0');
+			return r("cup.disdetta");
+		}
 		switch (what) {
+			case "cup_come" -> {
+				return r("cup.come." + Math.floorMod(day, 2));
+			}
+			case "analisi" -> {
+				if (CityCalendar.weekday(day) == 6 || !Territorio.dentro(orario("analisi"), CityCalendar.hour(p.level().getServer().overworld().getOverworldClockTime()))) {
+					return r("cup.analisi.ora");
+				}
+				SportelloCup.subito(p, here, "analisi");
+				return new DialogueOptions.Reply(Spoken.key(K + "cup.analisi.si"), true);
+			}
+			case "dona" -> {
+				String why = Donatori.perche(p, false);
+				if (why != null) {
+					return r("dona.no." + why, Donazione.quando(Cure.di(p).donazioni(), day) - day);
+				}
+				SportelloCup.subito(p, here, "sangue");
+				return new DialogueOptions.Reply(Spoken.key(K + "dona.si"), true);
+			}
 			case "eccomi", "paura" -> {
 				if (mine == null || who == null || !serve(mine, who)) {
 					return null;

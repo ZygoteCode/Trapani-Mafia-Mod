@@ -377,6 +377,11 @@ class CityPreviewTest {
 						System.out.println("  sanita " + s.id() + ": " + (town.raise(s) ? "su" : "NON CI STA"));
 					}
 				}
+			} else if (v[0].equals("sanita") && java.util.List.of("vento", "serd", "sangue").contains(v[1])) { // the seats of the care near home, the table of the donors on a day: sanita/sangue/<day>
+				long that = v.length > 2 ? Long.parseLong(v[2]) : 3;
+				for (var s : v[1].equals("vento") ? it.trapanimafia.sanita.VentoAmicoSede.di(that) : v[1].equals("serd") ? it.trapanimafia.sanita.VentoAmicoSede.serd(that) : it.trapanimafia.sanita.VentoAmicoSede.sangue(that)) {
+					System.out.println("  sanita " + s.id() + ": " + (town.raise(s) ? "su" : "NON CI STA"));
+				}
 			} else if (v[0].equals("sanita") && v[1].equals("piazzola")) { // the pad of the helicopter: sanita/piazzola/<id>/<day>
 				for (var s : it.trapanimafia.sanita.Piste.tutte(v.length > 3 ? Long.parseLong(v[3]) : 3)) {
 					if (s.id().endsWith("/" + v[2])) {

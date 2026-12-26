@@ -73,6 +73,13 @@ public final class Accoglienza {
 		int giorni, minuti118;
 		/** Whether one has been told what comes, and has not answered yet. */
 		boolean avvisato, aspetta;
+		/** What they have booked, for who has not come through the emergency room; null for the others. */
+		Cup.Prenotazione cup;
+
+		/** The steps of the giving of blood are those of a blood test, but longer. */
+		boolean dono() {
+			return cup != null && cup.servizio().equals("sangue");
+		}
 
 		Permanenza(UUID who, Presidio where, Condizione c, boolean carried, String slip) {
 			this(who, where, c, carried, slip, false);
@@ -87,6 +94,18 @@ public final class Accoglienza {
 			portato = carried;
 			numero = slip;
 			tappe = Percorso.di(c, carried, onward);
+		}
+
+		/** Somebody who has booked, or has come for the tests: on their feet, by other steps (phase 27 [OS-35, OS-36]). */
+		Permanenza(UUID who, Presidio where, String slip, Cup.Prenotazione booked) {
+			chi = who;
+			dove = where;
+			condizione = "controllo";
+			codice = 5;
+			portato = false;
+			numero = slip;
+			cup = booked;
+			tappe = Percorso.prenotata(booked.servizio());
 		}
 
 		Condizione cosa() {
@@ -179,6 +198,25 @@ public final class Accoglienza {
 		SaluteServer.metti(p, s.affidata(where.id()));
 		p.sendSystemMessage(t("codice", o.numero, c.livello(), t("colore." + TriageSala.NOMI[c.livello()])).copy().withColor(TriageSala.COLORI[c.livello()]));
 		p.sendSystemMessage(c.livello() <= 1 ? t("subito") : t("attesa", o.davanti, o.minuti));
+		if (Cure.di(p).biglietto() >= giorno(p) - 1) {
+			p.sendSystemMessage(t("triage.biglietto").copy().withStyle(ChatFormatting.GRAY));
+		} else if (c.livello() >= 5 && Territorio.guardiaAperta(giorno(p), hour)) { // for so little there is somebody next door
+			p.sendSystemMessage(t("triage.guardia").copy().withStyle(ChatFormatting.GRAY));
+		}
+		passa(p, o, 0);
+	}
+
+	/** Who has booked is at the desk: they are given a number of the surgeries, and few are before them. */
+	static void prenotata(ServerPlayer p, Presidio where, Cup.Prenotazione b) {
+		if (inCorso(p)) {
+			return;
+		}
+		Permanenza o = new Permanenza(p.getUUID(), where, TriageSala.numero(ora(p), slip++), b);
+		int some = Math.floorMod(p.getUUID().hashCode() + (int) b.giorno() * 7, 5);
+		o.davanti = o.dono() ? some / 3 : 1 + some;
+		o.minuti = o.dono() ? 3 + some : 5 + 4 * some;
+		DENTRO.put(p.getUUID(), o);
+		p.sendSystemMessage(t("cup.numero", o.numero, titolo(o, o.tappe.getLast()), o.minuti).copy().withStyle(ChatFormatting.AQUA));
 		passa(p, o, 0);
 	}
 
@@ -265,7 +303,7 @@ public final class Accoglienza {
 		}
 		o.sala = sala(o, now);
 		o.posto = o.sala == null ? null : posto(o, now);
-		o.dura = now.fase() == Fase.ATTESA ? TriageSala.ticks(o.minuti) : now.fase() == Fase.RICOVERO ? o.giorni * Degenza.giornoTick() : Percorso.dura(now, o.cosa());
+		o.dura = o.dono() && now.fase() == Fase.ESAME ? Donatori.DURA : now.fase() == Fase.ATTESA ? TriageSala.ticks(o.minuti) : now.fase() == Fase.RICOVERO ? o.giorni * Degenza.giornoTick() : Percorso.dura(now, o.cosa());
 		if (now.fase() == Fase.ATTESA && o.dura <= 0) {
 			passa(p, o, k + 1);
 			return;
@@ -307,6 +345,9 @@ public final class Accoglienza {
 
 	/** The words for a step: where one is called to. */
 	private static Component titolo(Permanenza o, Tappa now) {
+		if (o.cup != null && Cup.servizio(o.cup.servizio()) != null && now.fase() != Fase.ATTESA) {
+			return Component.translatable(Cup.servizio(o.cup.servizio()).key());
+		}
 		if (now.fase() == Fase.ESAME) {
 			return t("esame." + now.esame().key());
 		}
@@ -317,7 +358,10 @@ public final class Accoglienza {
 	}
 
 	private static Sala sala(Permanenza o, Tappa now) {
-		int[] ps = o.dove.ps();
+		int[] ps = o.cup != null ? o.dove.ingresso() : o.dove.ps();
+		if (o.cup != null && (now.fase() == Fase.VISITA || now.fase() == Fase.ESITO)) {
+			return SportelloCup.stanza(o.dove, o.cup.servizio());
+		}
 		if (now.fase() == Fase.RICOVERO) {
 			String ward = Percorso.reparto(o.cosa(), o.dove);
 			if (o.cosa().rete().equals("cuore")) { // watched over, by the monitors
@@ -534,7 +578,7 @@ public final class Accoglienza {
 
 	/** Whoever goes away loses their number: nobody runs after them. */
 	private static boolean lontanato(ServerPlayer p, Permanenza o, long now) {
-		if (Math.hypot(p.getX() - o.dove.ps()[0], p.getZ() - o.dove.ps()[1]) < LONTANO || o.sala != null && Math.hypot(p.getX() - o.sala.x(), p.getZ() - o.sala.z()) < LONTANO) {
+		if (Math.hypot(p.getX() - o.dove.ps()[0], p.getZ() - o.dove.ps()[1]) < LONTANO || o.cup != null && Math.hypot(p.getX() - o.dove.ingresso()[0], p.getZ() - o.dove.ingresso()[1]) < LONTANO || o.sala != null && Math.hypot(p.getX() - o.sala.x(), p.getZ() - o.sala.z()) < LONTANO) {
 			o.via = Long.MIN_VALUE;
 			return false;
 		}
@@ -612,6 +656,15 @@ public final class Accoglienza {
 	private static void scena(ServerLevel city, ServerPlayer p, Permanenza o, Tappa step, int gone) {
 		switch (step.fase()) {
 			case VISITA -> {
+				if (o.cup != null) {
+					if (gone == 12) {
+						dice(p, o, Ruolo.SPECIALISTA, "cup.visita." + o.cup.servizio());
+					}
+					if (gone == 92) {
+						dice(p, o, Ruolo.SPECIALISTA, "cup.visita.dopo." + Math.floorMod(o.numero.hashCode(), 3));
+					}
+					return;
+				}
 				Ruolo who = o.portato ? Ruolo.ROSSO : Ruolo.VISITA;
 				if (gone == 12) {
 					dice(p, o, who, o.portato ? "arrivo." + Math.min(2, o.codice) : "visita." + o.condizione);
@@ -663,6 +716,11 @@ public final class Accoglienza {
 			case TAC -> Ruolo.TAC;
 			case ELETTROCARDIOGRAMMA -> o.portato ? Ruolo.ROSSO : Ruolo.VISITA;
 		};
+		if (o.dono()) { // the armchair, a red ball to squeeze, the ceiling
+			CittadinoEntity nurse = Turni.addetto(o.dove, Ruolo.PRELIEVI, p.getX(), p.getZ());
+			Donatori.scena(p, nurse == null ? null : nurse.getUUID(), gone);
+			return;
+		}
 		if (gone == 10) {
 			dice(p, o, who, "esame." + e.key() + ".0");
 		}
@@ -757,6 +815,19 @@ public final class Accoglienza {
 	private static void fine(ServerPlayer p, Permanenza o) {
 		libera(p, o);
 		DENTRO.remove(o.chi);
+		if (o.dono()) {
+			Donatori.fatto(p);
+			return;
+		}
+		if (o.cup != null) {
+			if (o.cup.servizio().equals("analisi")) {
+				Cure.metti(p, Cure.di(p).conAnalisi(giorno(p)));
+				p.sendSystemMessage(t("cup.analisi").copy().withStyle(ChatFormatting.GREEN));
+			} else {
+				Cure.fatta(p, o.cup);
+			}
+			return;
+		}
 		dimetti(p, o.dove, o.condizione);
 	}
 
@@ -784,7 +855,7 @@ public final class Accoglienza {
 			return;
 		}
 		long due = 0;
-		if (c.livello() == 5) {
+		if (c.livello() == 5 && Cure.di(p).biglietto() < day - 1) { // whoever is sent by a doctor does not pay
 			if (EconomyService.pay(p, TICKET, "trapani_mafia.ledger.ticket_ps", where.nome())) {
 				due = TICKET;
 			} else { // whoever has nothing does not pay
@@ -803,6 +874,7 @@ public final class Accoglienza {
 		if (!c.cura().isEmpty()) {
 			p.sendSystemMessage(t("ricetta").copy().withStyle(ChatFormatting.GRAY));
 		}
+		Cure.controllo(p, c);
 		Pagine.mostra(p, PaginaSalute.LETTERA + ":0");
 	}
 
