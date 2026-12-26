@@ -22,7 +22,9 @@ public enum CrimeKind {
 	/** A citizen died at the player's hands (only possible when citizens are not invulnerable). */
 	OMICIDIO("omicidio", 5),
 	/** Not complying with a court obligation (community service, reporting to the police). */
-	INOTTEMPERANZA("inottemperanza", 2);
+	INOTTEMPERANZA("inottemperanza", 2),
+	/** Being found inside the fence of a military zone for the third time in a day (phase 28 [FA-5]). */
+	INGRESSO_ABUSIVO("ingresso_abusivo", 1);
 
 	private final String id;
 	private final int severity;

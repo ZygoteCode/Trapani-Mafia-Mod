@@ -81,9 +81,9 @@ final class Traslochi implements DialogueOptions.Provider {
 	private static final List<Profession> TRADES = List.of(Profession.OPERAIO, Profession.MURATORE, Profession.COMMERCIANTE, Profession.BARISTA, Profession.RISTORATORE,
 			Profession.IMPIEGATO, Profession.INSEGNANTE, Profession.INFERMIERE, Profession.MEDICO, Profession.PESCATORE, Profession.ARTIGIANO, Profession.MECCANICO,
 			Profession.PARRUCCHIERE, Profession.PORTUALE, Profession.AUTISTA, Profession.CASALINGO, Profession.OPERAIO, Profession.IMPIEGATO, Profession.COMMERCIANTE);
-	private static final List<Profession> TRANSFERRED = List.of(Profession.CARABINIERE, Profession.POLIZIOTTO, Profession.FINANZIERE, Profession.INSEGNANTE, Profession.MEDICO);
+	private static final List<Profession> TRANSFERRED = List.of(Profession.MILITARE, Profession.CARABINIERE, Profession.POLIZIOTTO, Profession.FINANZIERE, Profession.INSEGNANTE, Profession.MEDICO);
 	private static final Set<Profession> STAYS = Set.of(Profession.MAGISTRATO, Profession.PRETE, Profession.POLIZIOTTO, Profession.CARABINIERE, Profession.FINANZIERE,
-			Profession.VIGILE, Profession.GUARDIA_COSTIERA);
+			Profession.VIGILE, Profession.GUARDIA_COSTIERA, Profession.MILITARE);
 
 	/** One who left: who, when, where to, why. */
 	record Partito(String id, long day, String city, int reason) {

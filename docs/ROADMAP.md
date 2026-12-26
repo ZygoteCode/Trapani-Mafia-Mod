@@ -750,8 +750,8 @@ La sanità trapanese come la vive chi ci abita: il 118, il pronto soccorso del S
 ## Fase 28 — Forze armate, servizio militare e servizio civile ⏳ (richiesta del 20 dicembre 2026; da [studi/FORZE_ARMATE_SERVIZIO.md](studi/FORZE_ARMATE_SERVIZIO.md) [FA])
 
 **Fondamenta e zone militari**
-⏳ Interruttori e modalità scuola: sezione `forze` nella configurazione con un interruttore per ogni sistema (zone, suoni da fuori, cerimonie, carriera, servizio civile, emergenze, mezzi, poligono, voli) e comandi per gli amministratori; con la modalità scuola mezzi, poligono e voli sono spenti [FA-1].
-⏳ Zone militari come aree riservate sulla mappa: i contorni pubblici di OpenStreetMap diventano recinti generici con cartelli e cancello, interno identico e inventato per tutte le zone, nessuna pianta e nessuna sentinella in posizioni reali; la sentinella al cancello avvisa, richiama e accompagna fuori senza forza [FA-2, FA-5].
+✅ (26 dicembre 2026, v0.11.0; sezione `forces`, comando `/trapani forze`) Interruttori e modalità scuola: sezione `forze` nella configurazione con un interruttore per ogni sistema (zone, suoni da fuori, cerimonie, carriera, servizio civile, emergenze, mezzi, poligono, voli) e comandi per gli amministratori; con la modalità scuola mezzi, poligono e voli sono spenti [FA-1].
+✅ (26 dicembre 2026, v0.11.0; otto zone, 338 edifici veri della mappa non costruiti) Zone militari come aree riservate sulla mappa: i contorni pubblici di OpenStreetMap diventano recinti generici con cartelli e cancello, interno identico e inventato per tutte le zone, nessuna pianta e nessuna sentinella in posizioni reali; la sentinella al cancello avvisa, richiama e accompagna fuori senza forza [FA-2, FA-5].
 ⏳ Vita della caserma sentita da fuori: gli squilli di tromba a orari di gioco (sveglia, alzabandiera, adunata, ammainabandiera, silenzio), il rumore di voci, passo e motori attutito dal maestrale, i bar e le camere in affitto intorno, i militari inventati tra i residenti e la libera uscita serale [FA-3, FA-4, FA-6, FA-7, FA-8, FA-9].
 
 **Ricorrenze, cerimonie e fanfara**

@@ -1,0 +1,116 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"texture_size": [
+		64,
+		64
+	],
+	"textures": {
+		"0": "trapani_mafia:item/bandierina_carta",
+		"particle": "trapani_mafia:item/bandierina_carta"
+	},
+	"elements": [
+		{
+			"name": "asta",
+			"from": [
+				7.6,
+				0,
+				6.7
+			],
+			"to": [
+				8.3,
+				17,
+				7.4
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						0.175,
+						4.25
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						0.5,
+						0,
+						0.675,
+						4.25
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						0.25,
+						0,
+						0.425,
+						4.25
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						0.75,
+						0,
+						0.925,
+						4.25
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						0,
+						4.25,
+						0.175,
+						4.425
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						0.25,
+						4.25,
+						0.425,
+						4.425
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "carta",
+			"from": [
+				7.85,
+				9.6,
+				7.4
+			],
+			"to": [
+				8.1,
+				16.6,
+				17
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						4.5,
+						2.4,
+						6.25
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						2.5,
+						4.5,
+						4.9,
+						6.25
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

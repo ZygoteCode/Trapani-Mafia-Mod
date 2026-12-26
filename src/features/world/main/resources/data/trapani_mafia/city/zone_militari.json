@@ -1,0 +1,14 @@
+{
+	"nota": "Le zone militari che OpenStreetMap mostra a tutti, con il loro contorno e niente altro: che cosa c'e' dentro non si legge dalla mappa e non si costruisce, l'interno e' inventato ed e' lo stesso per tutte. Il varco e' nostro, lontano da ogni ingresso vero.",
+	"fonte": "OpenStreetMap (landuse=military), ODbL 1.0",
+	"zone": [
+		{"id": "giannettino", "refs": [80161282], "nome": "Caserma Luigi Giannettino", "tipo": "reggimento", "comune": "trapani", "varco": [2244, -436], "verso": 1},
+		{"id": "deposito", "refs": [1243522047], "tipo": "deposito", "comune": "trapani", "varco": [1972, 903], "verso": 1},
+		{"id": "porto", "refs": [1243523947], "nome": "Marina Militare", "tipo": "chiusa", "comune": "trapani"},
+		{"id": "birgi", "refs": [186436391], "tipo": "aeroporto", "comune": "trapani", "varco": [-3049, 10217], "verso": 2},
+		{"id": "altura", "refs": [140034230, 1032645035], "tipo": "altura", "comune": "marsala", "varco": [1696, 20981], "verso": 3},
+		{"id": "stagnone", "refs": [248941545], "tipo": "chiusa", "comune": "marsala"},
+		{"id": "pantelleria_paese", "refs": [389369795], "tipo": "chiusa", "comune": "pantelleria"},
+		{"id": "pantelleria_colle", "refs": [390052883], "tipo": "chiusa", "comune": "pantelleria"}
+	]
+}

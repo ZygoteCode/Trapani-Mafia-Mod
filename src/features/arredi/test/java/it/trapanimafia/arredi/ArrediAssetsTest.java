@@ -124,7 +124,7 @@ class ArrediAssetsTest {
 						assertTrue(Files.exists(resource(ref, "models", ".json")), id + ": model " + ref);
 					}
 				}
-				assertEquals(id.startsWith("insegna_") ? 16 : id.equals("targa_civico") ? 240 : id.startsWith("balaustra_") || id.equals("aiuola") ? 5 : 12, cases.size(), id + ": " + cases);
+				assertEquals(id.startsWith("insegna_") ? 16 : id.equals("targa_civico") ? 240 : id.startsWith("balaustra_") || id.equals("recinto_militare") || id.equals("aiuola") ? 5 : 12, cases.size(), id + ": " + cases);
 			} else {
 				JsonObject variants = blockstate.getAsJsonObject("variants");
 				parts = parts(variants);

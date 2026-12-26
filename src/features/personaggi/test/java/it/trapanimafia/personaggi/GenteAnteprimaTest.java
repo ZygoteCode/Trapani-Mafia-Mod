@@ -201,10 +201,10 @@ class GenteAnteprimaTest {
 			}
 		}
 		// who works and who waits in a hospital: TRAPANI_OSPEDALE="sant_antonio_abate" (phase 27)
-		String hospital = System.getenv("TRAPANI_OSPEDALE");
-		if (hospital != null && !hospital.isBlank()) {
+		String hospital = System.getenv("TRAPANI_OSPEDALE"), barracks = System.getenv("TRAPANI_FORZE"); // or in a military zone: TRAPANI_FORZE="giannettino" (phase 28)
+		if (hospital != null && !hospital.isBlank() || barracks != null && !barracks.isBlank()) {
 			java.util.Set<java.util.UUID> taken = new java.util.HashSet<>();
-			for (var u : it.trapanimafia.sanita.OspedaleGente.di(hospital, day, CityCalendar.hour(clock))) {
+			for (var u : barracks != null && !barracks.isBlank() ? it.trapanimafia.forze.CasermaGente.di(barracks, day, CityCalendar.hour(clock)) : it.trapanimafia.sanita.OspedaleGente.di(hospital, day, CityCalendar.hour(clock))) {
 				if (u.x() < x0 || u.x() >= x1 || u.z() < z0 || u.z() >= z1) {
 					continue;
 				}

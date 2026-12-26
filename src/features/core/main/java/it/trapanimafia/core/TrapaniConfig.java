@@ -35,6 +35,16 @@ public final class TrapaniConfig {
 	public Accessibility accessibility = new Accessibility();
 	public Audio audio = new Audio();
 	public Health health = new Health();
+	public Forces forces = new Forces();
+
+	/**
+	 * The armed forces, the civil service and the help of both to the town (phase 28 [FA-1]): a switch for each part. Whoever switches one off keeps the buildings and the signs, without life. The school mode, this one or that of the game,
+	 * leaves the ceremonies, the civil service and the civil protection, and has no vehicles, no range and no military flights. What one drives and the range are only for who serves, whatever is written here.
+	 */
+	public static final class Forces {
+		public boolean zones = true, soundsFromOutside = true, ceremonies = true, career = true, civilService = true, emergencies = true, vehicles = true, range = true, militaryFlights = true;
+		public boolean schoolMode = false;
+	}
 
 	/** The hospitals and the 118 (phase 27 [OS-49]); what each player prefers not to see is chosen in the Salute app instead. */
 	public static final class Health {
@@ -248,6 +258,15 @@ public final class TrapaniConfig {
 		return cfg;
 	}
 
+	/** Writes the configuration in use to its file: after a command has changed something of it. */
+	public static synchronized void salva() {
+		try {
+			Scrittura.testo(path(), gson().toJson(current));
+		} catch (IOException e) {
+			TrapaniMafiaMod.LOGGER.error("Configurazione {} non scritta", path(), e);
+		}
+	}
+
 	private void fillMissing() {
 		if (population == null) {
 			population = new Population();
@@ -284,6 +303,9 @@ public final class TrapaniConfig {
 		}
 		if (health == null) {
 			health = new Health();
+		}
+		if (forces == null) {
+			forces = new Forces();
 		}
 	}
 

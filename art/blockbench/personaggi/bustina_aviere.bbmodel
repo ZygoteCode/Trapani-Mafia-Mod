@@ -1,0 +1,325 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "bustina_aviere",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "b84c2801-e573-4de6-9717-c2de3bb2dba1",
+			"name": "corpo",
+			"origin": [
+				8,
+				11.2,
+				8
+			],
+			"rotation": [
+				0,
+				0,
+				-6
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				1.94,
+				11.22,
+				0.34
+			],
+			"to": [
+				14.06,
+				15.34,
+				15.66
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						7.2,
+						2.2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						16,
+						0,
+						25.2,
+						2.2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						8,
+						0,
+						15.2,
+						2.2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						26,
+						0,
+						35.2,
+						2.2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						3,
+						7.2,
+						12.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "5609b989-072a-47d0-86a3-22c0bdbb89ab",
+			"name": "piega",
+			"origin": [
+				8,
+				11.2,
+				8
+			],
+			"rotation": [
+				0,
+				0,
+				-6
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				5.44,
+				15.04,
+				1.28
+			],
+			"to": [
+				10.56,
+				17.6,
+				14.72
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						36,
+						0,
+						39.2,
+						1.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						44,
+						0,
+						52.4,
+						1.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						40,
+						0,
+						43.2,
+						1.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						53,
+						0,
+						61.4,
+						1.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						8,
+						3,
+						11.2,
+						11.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						12,
+						3,
+						15.2,
+						11.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "f6c5470e-82f6-485b-81b9-bfd9cdc1b83a",
+			"name": "filo",
+			"origin": [
+				8,
+				11.2,
+				8
+			],
+			"rotation": [
+				0,
+				0,
+				-6
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				2.08,
+				13.76,
+				0.16
+			],
+			"to": [
+				13.92,
+				14.56,
+				0.8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						13,
+						7.4,
+						13.5
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						62,
+						0,
+						62.4,
+						0.5
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						8,
+						13,
+						15.4,
+						13.5
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						63,
+						0,
+						63.4,
+						0.5
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						16,
+						13,
+						23.4,
+						13.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						24,
+						13,
+						31.4,
+						13.4
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"b84c2801-e573-4de6-9717-c2de3bb2dba1",
+		"5609b989-072a-47d0-86a3-22c0bdbb89ab",
+		"f6c5470e-82f6-485b-81b9-bfd9cdc1b83a"
+	],
+	"textures": [
+		{
+			"uuid": "aeaaa9c5-6153-42a5-ac9b-05c8b1743de5",
+			"name": "bustina_aviere.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACsElEQVR4nO2XO24UQRCG/67u9fISxMSEnIArICEuwCWIOQzkZGTOsRASAZITLkCGRIBk2Tsz3eiv6p51RIRWGuv/7H1Mb21NvbqqNz1/8aaZFbS2oDUAaEgpI5mhzgcuIPXPUzJQqLXKRaSU/D3l43vm176GhIaG0N2On/MVCbVSX/I1vofr5HUGEi8XJMtddu73or6MVqt/Rp1c4+Noi3U5c9upbLWJ9vO6zvj07hfu7zOKK+KXK/xLbgyaO295txocTqb4Txl1mf2af8O5AY10wcqgUh9leDn5vUDHqIdyNN4MrYYOrocDEfQaWXEd1BvBCCc9ER7kfr8eaLffA0ybKEO9vMcS908Jz16du1Flvrly9Z4lNyatUcN00xWGsa6ALjO6lPfALWHsUD7M9feRvQhA6KEsMHUDQ/bocMWPbx+PSk5ACcOYYU+JG0XjRgYePHnqmYvsGA7Xf9ZSJJcXH05q8P+m7PaP+h6JfcPX0rM3qiKyzZfIsvVy8krYODYaDIlmFRUQTS/W1pLvO37IRr/YNualHm9uNZZjQMY+9UbVuykfVna4CxR2+bbMaBxB3Ne19nYVjWxUxdok+8jj2Bh9YMsYnbLMzhyzN4hyrwyGb4eYApSLrk7ZY6VsGRslz63ghwwu5t06n+n0OFTQ6TFzWTk+1zdOGQeYcahgTodjqZ+y/PQHjsbctwRPVdwyUTlbpvDJ57xZODQc5hRYDz8kRqMHLMZDD9q2KT4CR2Z9v98q8zrj++f329/o/yD9PH/Zqp/DgavrBdmYZaAyHnzqp9jDXLHfGeal4TBV3DvLyDnh8cOC/RmrApimhpIjXkvX+fXyNwcLpqXC/MdO/zmQEqa54vXbL3c6wEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEAIn5i/6M5sTnQVkPAAAAABJRU5ErkJggg==",
+			"path": "",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

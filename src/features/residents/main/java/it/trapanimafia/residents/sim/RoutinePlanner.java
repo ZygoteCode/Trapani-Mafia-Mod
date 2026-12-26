@@ -244,6 +244,20 @@ public final class RoutinePlanner {
 				}
 				return h >= 21 && h < 22.5 && roll(r, day, 23) < 30 ? Activity.PASSEGGIATA : Activity.HOME;
 			}
+			case CASERMA -> {
+				// in at half past seven, out at half past four; in the evening the young ones go for a walk in the centre, longer on Saturdays (phase 28 [FA-6, FA-9])
+				if (!sunday && !saturday && h >= 7.5 && h < 16.6) {
+					return Activity.WORK;
+				}
+				double late = saturday ? 24 : 22.8;
+				if (h >= 18.5 && h < late && roll(r, day, 41) < (age < 32 ? saturday ? 62 : 44 : 16)) {
+					return h >= 20 && h < 21.4 && roll(r, day, 42) < 45 ? Activity.RESTAURANT : roll(r, day, 43) < 30 ? Activity.BAR : Activity.PASSEGGIATA;
+				}
+				if ((sunday || saturday) && h >= 10 && h < 12.5) {
+					return roll(r, day, 44) < 45 ? Activity.BAR : roll(r, day, 45) < 30 ? Activity.MARKET : Activity.HOME;
+				}
+				return h >= 13 && h < 15 ? Activity.LUNCH : Activity.HOME;
+			}
 			case OFFICE -> {
 				if (sunday || saturday) {
 					if (h >= 10 && h < 12.5) {

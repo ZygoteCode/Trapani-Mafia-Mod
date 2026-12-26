@@ -464,6 +464,7 @@ public abstract class Monument {
 			}
 		}
 		addHeaps(data, list);
+		ZonaMilitare.add(data, list);
 		if (data.city()) {
 			Porto.add(data, list);
 			list.add(new PiazzaleAbate()); // the forecourt of the hospital of Casa Santa

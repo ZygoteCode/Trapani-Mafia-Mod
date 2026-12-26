@@ -1,0 +1,231 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "berretto_mimetico",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "ce517608-9cff-40ce-8528-4bad19686049",
+			"name": "corpo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				1,
+				9.96,
+				1
+			],
+			"to": [
+				15,
+				15.96,
+				15
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						8,
+						3
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						16,
+						0,
+						24,
+						3
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						8,
+						0,
+						16,
+						3
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						24,
+						0,
+						32,
+						3
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						3,
+						8,
+						11
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "72de1cd0-bd6c-4ae1-969d-3135edff94a9",
+			"name": "visiera",
+			"origin": [
+				8,
+				10.88,
+				1.28
+			],
+			"rotation": [
+				10,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				2.56,
+				10.4,
+				-2.88
+			],
+			"to": [
+				13.44,
+				11.36,
+				1.6
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						32,
+						0,
+						38.8,
+						0.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						46,
+						0,
+						48.8,
+						0.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						39,
+						0,
+						45.8,
+						0.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						49,
+						0,
+						51.8,
+						0.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						52,
+						0,
+						58.8,
+						2.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						11,
+						6.8,
+						13.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"ce517608-9cff-40ce-8528-4bad19686049",
+		"72de1cd0-bd6c-4ae1-969d-3135edff94a9"
+	],
+	"textures": [
+		{
+			"uuid": "517b0be3-8f75-4085-a19e-c36d5d0ca32f",
+			"name": "berretto_mimetico.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACSUlEQVR4nO2XuYoVQRSG/1q6r/cdBMEFDEQMDAxEfAVBMBNMNTDRhxCMBgQFg4mNDQVNFFEUDIZBURzRV5Chl6qS/3T3ncEFREym7//BvV1r16mzVbV7uHGjtG2PxaJC03Soqog+JVQhoE8Zbz59AymlIOcC753V+z7Z8/ypo9be9QnLQ7W1s55zRowBrz58tbn8EfaxXFXBymePH7b2EANyyqjraHM5/OX2Fzi/N8d7b32Aw7mTR1DFwCKeb322MXznxTMnTMaUMkLwJgPfVUrGlWt3B+H3Ebl5slJC22FRVcil2AtMbscNZ1uAG3TOIcZoZS5EvHPoun4laF3XVnYONoZzUDAq0KHvEkIVcP3Wg1+E+hs2/9Aeb14qlJvr5ZIHpY0y/nb807fvR83uWXew1Lgx7+1J+duGChmsQcVwkSevt8f+YW7J7KDGh81OVqNQ1gGYomL0SN8Hr/if0EimcO+Q+wwHZ2tPhvoZ92jzdmm7ZKJxctP0WC5rE5LhcPnqnX+y0EHBM3ajufpgDVqGcPPMCXMnvtjaMfegu06xQ+gBU3nOeP5NG2VSYzIsowesgwLihdPHzPK0OBPhlDAYEjxC7mHeRMY/8wCzNRP+dH7T+EPmnjfx2buPq3OaR5glQ+esvgYRAM+4ny48nknQzm63ugfMndh1Cbu77Vgdr33jcXh/4/HsfcAPMc9YL3Yf52Vour6uA5Fx7/Z9NNjFiB8Z5g1CCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBC4IDxAwrkI7gq/4dSAAAAAElFTkSuQmCC",
+			"path": "",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

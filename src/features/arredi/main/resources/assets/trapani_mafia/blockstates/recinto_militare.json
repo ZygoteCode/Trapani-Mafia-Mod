@@ -1,0 +1,47 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "pilastro": "true"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/recinto_militare_pilastro"
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/recinto_militare_tubo"
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/recinto_militare_tubo",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/recinto_militare_tubo",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "trapani_mafia:block/arredi/recinto_militare_tubo",
+        "y": 270
+      }
+    }
+  ]
+}

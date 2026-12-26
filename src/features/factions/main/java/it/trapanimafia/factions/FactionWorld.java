@@ -84,7 +84,7 @@ public final class FactionWorld {
 			int age = r.identity().age();
 			Profession p = r.profession();
 			boolean excluded = switch (p) {
-				case POLIZIOTTO, CARABINIERE, VIGILE, FINANZIERE, GUARDIA_COSTIERA, MAGISTRATO, PRETE, MEDICO, INSEGNANTE, STUDENTE, BAMBINO -> true;
+				case POLIZIOTTO, CARABINIERE, VIGILE, FINANZIERE, GUARDIA_COSTIERA, MILITARE, MAGISTRATO, PRETE, MEDICO, INSEGNANTE, STUDENTE, BAMBINO -> true;
 				default -> false;
 			};
 			if (age >= 22 && age <= 72 && !excluded) {

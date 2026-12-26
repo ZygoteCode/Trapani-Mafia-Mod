@@ -97,7 +97,8 @@ public final class CitizenAccessories {
 			int which = Math.floorMod(e.resident().identity().index(), 4);
 			hand = which == 3 ? stack(Accessorio.TROLLEY) : new ItemStack(it.trapanimafia.arredi.ArrediInterni.all().get("valigia_" + new String[] {"rosso", "azzurro", "grigio"}[which]));
 		}
-		return new ItemStack[] {stack(habits.head()), hand, stack(habits.other())};
+		Accessorio head = habits.head() == Accessorio.BERRETTO_MIMETICO || habits.head() == Accessorio.FEZ_BERSAGLIERE ? it.trapanimafia.residents.model.Vestire.aviere(e.resident()) ? Accessorio.BUSTINA_AVIERE : habits.head() : habits.head();
+		return new ItemStack[] {stack(head), hand, stack(habits.other())};
 	}
 
 	/** Something to eat, by its name. */

@@ -318,7 +318,7 @@ public final class CittadinoEntity extends PathfinderMob {
 	public void dress() {
 		Resident r = resident();
 		if (r != null) {
-			Abito clothes = occasion != null ? occasion : Vestire.per(r.profession(), activity, r.identity().female(), r.identity().age(), r.identity().index());
+			Abito clothes = occasion != null ? occasion : Vestire.per(r, activity);
 			entityData.set(LOOK, Vestire.look(r, clothes, it.trapanimafia.core.CityCalendar.day(level().getOverworldClockTime())));
 		}
 	}

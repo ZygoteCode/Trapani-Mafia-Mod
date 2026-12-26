@@ -219,6 +219,7 @@ public final class CityChunkBuilder {
 				harbourLamps();
 				quays();
 				signs();
+				cartelliZona();
 				streetThings();
 				benches();
 				mappedTrees();
@@ -405,7 +406,7 @@ public final class CityChunkBuilder {
 				continue;
 			}
 			double half = br.kind() == BarrierKind.CITY_WALL ? 15 : 5;
-			line(br.line(), half, w, br.kind() == BarrierKind.FENCE || br.kind() == BarrierKind.HEDGE || br.kind() == BarrierKind.DRY_WALL);
+			line(br.line(), half, w, br.kind() == BarrierKind.FENCE || br.kind() == BarrierKind.HEDGE || br.kind() == BarrierKind.DRY_WALL || br.kind() == BarrierKind.RECINTO);
 		}
 		for (int r : index.roads(gx, gz, x1, z1)) {
 			roadRaster(r);
@@ -486,6 +487,7 @@ public final class CityChunkBuilder {
 			return 0;
 		}
 		AreaKind ak = area[i] >= 0 ? data.areas().get(area[i]).kind() : null;
+		ak = zonaMilitare(i) ? AreaKind.MEADOW : ak;
 		boolean plain = ak == null || ak == AreaKind.RESIDENTIAL;
 		if (plain && (lived.town(x, z) || nearBuilding[i] || it.trapanimafia.world.Beaches.sand(data, x, z) || quayside(x, z) != null)) {
 			return 0;
@@ -495,6 +497,11 @@ public final class CityChunkBuilder {
 			return 0;
 		}
 		return country.use(x, z, ak, steep(i), lived.hamlet(x, z)).ordinal() + 1;
+	}
+
+	/** Whether a column is inside the fence of a military zone (phase 28): what the map has there is not built, it is a meadow. */
+	private boolean zonaMilitare(int i) {
+		return area[i] >= 0 && data.areas().get(area[i]).kind() == AreaKind.MILITARY && it.trapanimafia.world.city.ZoneMilitari.conArea(data.areas().get(area[i]).osmRef()) != null;
 	}
 
 	/** The paving by the water in a small port of the province (phase 20 [PV-37]): the slabs of the quay, the asphalt behind them; null elsewhere. */
@@ -1464,6 +1471,9 @@ public final class CityChunkBuilder {
 					return piazzale(x, z, i);
 				}
 				case HARBOUR, RAILWAY, MILITARY -> {
+					if (zonaMilitare(i)) {
+						return CityHash.at(x, z, 0x28) % 13 == 0 ? COARSE : GRASS; // a meadow nobody walks on
+					}
 					return nearBuilding[i] || carEdge[i] < 6 ? it.trapanimafia.world.Materiali.BATTUTO.defaultBlockState() : COARSE;
 				}
 				case CONSTRUCTION, BROWNFIELD -> {
@@ -1573,7 +1583,7 @@ public final class CityChunkBuilder {
 	 * Erice, and a door shut behind one was unreachable). From the data alone, so every chunk agrees.
 	 */
 	private boolean gate(int x, int z, Barrier br) {
-		if (br.kind() == BarrierKind.CITY_WALL) {
+		if (br.kind() == BarrierKind.CITY_WALL || br.kind() == BarrierKind.RECINTO) {
 			return false;
 		}
 		if (br.kind() == BarrierKind.FENCE && it.trapanimafia.world.live.mare.Navigazione.gate(x, z)) {
@@ -1600,6 +1610,9 @@ public final class CityChunkBuilder {
 	 * whole, and leaves out the gate. A wall that only runs beside a street keeps off its middle, and stays.
 	 */
 	private boolean crossed(int i, Barrier br) {
+		if (br.kind() == BarrierKind.RECINTO) { // only a street for everybody goes through, and the gate
+			return road[i] >= 0 && it.trapanimafia.world.city.ZoneMilitari.pubblica(data.roads().get(road[i])) || portaZona(gx + i % W, gz + i / W);
+		}
 		return br.kind() != BarrierKind.CITY_WALL && (road[i] >= 0 && roadDist[i] <= 1.6f || villa != null && villa.gate(gx + i % W, gz + i / W) != 0);
 	}
 
@@ -1609,7 +1622,7 @@ public final class CityChunkBuilder {
 	 * @return whether the column has been drawn, or left open
 	 */
 	private boolean cancello(int x, int z, int i, Barrier br) {
-		if (br.kind() == BarrierKind.CITY_WALL || br.kind() == BarrierKind.DRY_WALL || br.kind() == BarrierKind.STREAM || villa != null && villa.ground(x, z) != VillaMargherita.Ground.OUTSIDE) {
+		if (br.kind() == BarrierKind.CITY_WALL || br.kind() == BarrierKind.DRY_WALL || br.kind() == BarrierKind.STREAM || br.kind() == BarrierKind.RECINTO || villa != null && villa.ground(x, z) != VillaMargherita.Ground.OUTSIDE) {
 			return false; // the gates of the Villa have a drawing of their own
 		}
 		Cancelli.Punto p = Cancelli.cancello(x, z);
@@ -1751,6 +1764,15 @@ public final class CityChunkBuilder {
 						.setValue(net.minecraft.world.level.block.IronBarsBlock.SOUTH, joins(i + W)).setValue(net.minecraft.world.level.block.IronBarsBlock.WEST, joins(i - 1))
 						.setValue(net.minecraft.world.level.block.IronBarsBlock.EAST, joins(i + 1)));
 			}
+			case RECINTO -> {
+				// the wire of a military zone on its low wall, a post every four blocks
+				int i = (z - gz) * W + x - gx;
+				BlockState wire = recinto(i);
+				set(x, fromY, z, it.trapanimafia.world.Materiali.CEMENTO_VISTA.defaultBlockState());
+				if (wire != null) {
+					set(x, fromY + 1, z, wire);
+				}
+			}
 			case DRY_WALL -> {
 				int i = (z - gz) * W + x - gx;
 				if (country != null) {
@@ -1766,6 +1788,45 @@ public final class CityChunkBuilder {
 				}
 			}
 		}
+	}
+
+	/** The signs on the fences of the military zones, on the side of who passes; on a pavement too, never over a carriageway. */
+	private void cartelliZona() {
+		for (it.trapanimafia.world.city.ZoneMilitari.Cartello c : it.trapanimafia.world.city.ZoneMilitari.cartelli(data)) {
+			if (!inChunk(c.x(), c.z())) {
+				continue;
+			}
+			int i = (c.z() - gz) * W + c.x() - gx;
+			BlockState sign = !land[i] || building[i] >= 0 || road[i] >= 0 && data.roads().get(road[i]).kind().carriesCars() ? null : furniture("cartello_zona", Direction.from2DDataValue(c.verso() + 2 & 3));
+			if (sign != null && get(c.x(), GROUND + 2, c.z()).isAir()) {
+				set(c.x(), GROUND + 2, c.z(), sign);
+			}
+		}
+	}
+
+	/** Whether a column of the fence is in front of a gate, which is drawn with its yard (gen/monument/ZonaMilitare). */
+	private static boolean portaZona(int x, int z) {
+		it.trapanimafia.world.city.ZoneMilitari.Zona o = it.trapanimafia.world.city.ZoneMilitari.varco(x, z, 14);
+		return o != null && Math.abs(o.u(x, z)) <= 9 && Math.abs(o.v(x, z)) <= 8;
+	}
+
+	/** The wire on column i: on towards those beside it on the same level, with a post every four, at the corners and at the ends. */
+	private BlockState recinto(int i) {
+		Block block = BuiltInRegistries.BLOCK.getOptional(TrapaniIds.id("recinto_militare")).orElse(null);
+		if (block == null) {
+			return null;
+		}
+		BlockState state = block.defaultBlockState();
+		int dx = i % W, dz = i / W, on = 0;
+		for (Direction d : SIDES) {
+			int nx = dx + d.getStepX(), nz = dz + d.getStepZ(), j = nz * W + nx;
+			boolean goesOn = nx >= 0 && nz >= 0 && nx < W && nz < W && barrier[j] >= 0 && data.barriers().get(barrier[j]).kind() == BarrierKind.RECINTO && building[j] < 0 && !crossed(j, data.barriers().get(barrier[j])) && Math.abs(lift[j] - lift[i]) <= 1;
+			on += goesOn ? 1 : 0;
+			state = state.setValue(net.minecraft.world.level.block.PipeBlock.PROPERTY_BY_DIRECTION.get(d), goesOn);
+		}
+		@SuppressWarnings("unchecked")
+		net.minecraft.world.level.block.state.properties.Property<Boolean> stands = (net.minecraft.world.level.block.state.properties.Property<Boolean>) block.getStateDefinition().getProperty("pilastro");
+		return stands == null ? state : state.setValue(stands, Math.floorMod(gx + dx + gz + dz, 4) == 0 || on != 2);
 	}
 
 	/** Whether the bars of a fence go on into column j: more of the fence, a garden wall, a house. */
@@ -3990,6 +4051,7 @@ public final class CityChunkBuilder {
 						case PARK, GARDEN -> up ? 25 : 37;
 						case ORCHARD -> 19;
 						case SCRUB, MEADOW -> 61;
+						case MILITARY -> plan[i] == null && zonaMilitare(i) ? 911 : 0;
 						default -> 0;
 					};
 					if (chance > 0 && h % chance == 0 && clearAround(dx, dz) && !nearMappedTree(x, z) && !it.trapanimafia.world.live.funivia.Linea.under(x, z, 9)) {
@@ -4694,6 +4756,7 @@ public final class CityChunkBuilder {
 			case FOREST -> h % 4 == 0 ? TreeKind.CONIFERA : TreeKind.PINO;
 			case ORCHARD -> h % 3 == 0 ? TreeKind.AGRUMI : TreeKind.OLIVO;
 			case CEMETERY -> TreeKind.CIPRESSO;
+			case MILITARY -> h % 5 == 0 ? TreeKind.OLIVO : TreeKind.PINO;
 			case SCRUB, MEADOW -> h % 2 == 0 ? TreeKind.OLIVO : TreeKind.OLEANDRO;
 			default -> switch ((h / 3) % 7) {
 				case 0, 5 -> TreeKind.ERITRINA;

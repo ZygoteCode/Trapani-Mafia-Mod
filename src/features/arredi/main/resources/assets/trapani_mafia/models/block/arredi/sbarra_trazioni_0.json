@@ -1,0 +1,141 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/forze/sbarra_trazioni.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/forze",
+    "particle": "trapani_mafia:block/arredi/forze"
+  },
+  "elements": [
+    {
+      "name": "sabbia_0",
+      "from": [
+        1.0,
+        0.0,
+        1.0
+      ],
+      "to": [
+        16.0,
+        0.6,
+        15.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            10.6667,
+            12,
+            13.3333
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            10.6667,
+            12,
+            13.3333
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            10.6667,
+            12,
+            13.3333
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            10.6667,
+            12,
+            13.3333
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            10.6667,
+            12,
+            13.3333
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "palo_00",
+      "from": [
+        2.0,
+        0.0,
+        7.0
+      ],
+      "to": [
+        4.0,
+        16.0,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            2.6667,
+            12,
+            5.3333
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            2.6667,
+            12,
+            5.3333
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            2.6667,
+            12,
+            5.3333
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            2.6667,
+            12,
+            5.3333
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            2.6667,
+            12,
+            5.3333
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            2.6667,
+            12,
+            5.3333
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

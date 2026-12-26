@@ -140,7 +140,9 @@ public final class CityEnums {
 	public enum BarrierKind {
 		CITY_WALL, WALL, RETAINING_WALL, FENCE, HEDGE,
 		/** The low wall of stones without mortar between two fields; the bed of a stream, dry for most of the year. */
-		DRY_WALL, STREAM
+		DRY_WALL, STREAM,
+		/** The fence of a military zone (phase 28), wire on a low wall. Not in the data: it is said when they are read. */
+		RECINTO
 	}
 
 	/**

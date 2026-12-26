@@ -1,0 +1,226 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "bandierina_carta",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "c5c92cf4-79c0-48df-94e5-479216793eb7",
+			"name": "asta",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				7.6,
+				0,
+				6.7
+			],
+			"to": [
+				8.3,
+				17,
+				7.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						0.7,
+						17
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						2,
+						0,
+						2.7,
+						17
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						1,
+						0,
+						1.7,
+						17
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						3,
+						0,
+						3.7,
+						17
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						17,
+						0.7,
+						17.7
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						1,
+						17,
+						1.7,
+						17.7
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "0fc1f8fb-8720-415a-b3a0-ab514785da28",
+			"name": "carta",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				7.85,
+				9.6,
+				7.4
+			],
+			"to": [
+				8.1,
+				16.6,
+				17
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"east": {
+					"uv": [
+						0,
+						18,
+						9.6,
+						25
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"west": {
+					"uv": [
+						10,
+						18,
+						19.6,
+						25
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"c5c92cf4-79c0-48df-94e5-479216793eb7",
+		"0fc1f8fb-8720-415a-b3a0-ab514785da28"
+	],
+	"textures": [
+		{
+			"uuid": "7616ef44-fe46-47f0-8167-184f54d82318",
+			"name": "bandierina_carta.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACUElEQVR4nO3YPa4TMRAH8L/Hn/tQjkFJQYMA0XIOCnoqKhpKOhq6dwg6KBACjoAQB6CgpIw2++H1oJkN6HEDIs9P2mwUOat47Bnbcd/fveLTvKDkhJIibj9+7tARYgbIE3pFOQeEcwB86C8QNE0rnHMI3mOeV/SGSon6xntCa4ze0LY1sBQCMJre+0IpBRAR5qUip4DeEBhoreHWkNHhBECoW9MiuKwVkg69obVuOE2LFsEehRwDGidwYwwloTe01KrrvyOHda3oDQ05AQ6a/0vd0Jsgxe+qZN0O7/uBvpCsAMdxghRDT9RnAEqKgHO6HPaGpM/zWhG973IrHIYc8fXnL9x79rK/4QfgPj28w9E5bAzc//hFP6y14tH1U02Ltm6gQHj99gekXXAOdz98xuk0IaWIB2+egJLf284V3168v6hABoJDJAfHwDiepB/IOaNV2SLLIZH/nhFWZshmWWrFMBQ9RLmbf6LQRfVdkXR+boyNWUdUrOuqo+486QZJLgmUxME7iQnL1mF3jg5vTR6GSxOk8Mm0nltDjFFPhnLJaHJt4AbwXLGBMRBhYcY4jjr6IQTdQoOgbcGXFwCSFxl975ymQCkFKSW0qe7Tm1lz/IoITeaAjL7bOy/tdFpIEBz+TYcLEWQqSwrIvZSMeZ51BlAOYKmMtBdCnPspNYC5aZ04Ho/7UyRFYtgbXBiSnyx1oOhxmLVjsgpIp1nOBo01GJOkBjMKEQ6Hg35ZZsHNUf8TKGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxuB/8Bv9RP6OF9XFCQAAAABJRU5ErkJggg==",
+			"path": "",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

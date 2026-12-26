@@ -408,6 +408,53 @@ def uniforms():
     uniform_jacket(l, suit, button=GOLD, gloves=(246, 246, 244))
     l.both("right_sleeve", where(lambda side, i, j, w, h: side in WALLS and j in (8, 9), flat(GOLD)))
     add("pompiere_festa", l)
+    # the armed forces as one meets them in town (phase 28 [FA-6]): the clothes of every day in two tones, the suit of the ceremonies with the crimson flames, the blue of who serves by the runways, the white of the sailors, the suit
+    # of who flies; the jacket of the civil service. Generic cuts, no badge, no number, no name of anybody
+    olive, sand = (102, 108, 78), (160, 150, 110)
+
+    def spotted(seed):
+        light = cloth(A, seed)
+
+        def paint(side, i, j, w, h):
+            n = (i // 2 * 7 + j // 2 * 13 + "front back right left up down".split().index(side) * 5 + seed) * 2654435761 % 97
+            c = sand if n < 40 else olive
+            return tuple(v * light(side, i, j, w, h)[1] for v in c)
+        return paint
+    l = trousers(Layer("divisa_mimetica"), spotted(3), (38, 34, 30), boots=8)
+    l.part("body", dyed((96, 100, 76), 2))
+    cloth_two = spotted(5)
+    l.part("jacket", lambda side, i, j, w, h: None if side == "down" else (70, 72, 52) if side in WALLS and j == 8 else (190, 186, 160) if side == "front" and j == 8 and i in (3, 4) else tuple(v * 0.84 for v in cloth_two(side, i, j, w, h)) if side == "front" and j in (3, 5) and i in (1, 2, 5, 6) else cloth_two(side, i, j, w, h))
+    sleeves(l, cloth_two, 12, "right_sleeve")
+    add("mimetica", l)
+    l = Layer("divisa_bersagliere")  # the suit of the ceremonies: khaki, white shirt, the two crimson flames on the collar, white gloves and belt
+    khaki, crimson = dyed((150, 138, 102), 2), (166, 22, 44)
+    trousers(shirt(l, dyed(WHITE, 2), 12, tie=(92, 84, 58)), khaki)
+    uniform_jacket(l, khaki, button=GOLD, belt=(238, 236, 228), gloves=(246, 246, 244), lapels=False)
+    l.rows("jacket", "front", 1, 0, ["r    r", " r  r "], {"r": crimson})
+    add("bersagliere", l)
+    l = trousers(shirt(Layer("divisa_aviere"), dyed((172, 196, 222), 3), 5, button=WHITE), dyed((44, 58, 92), 4))
+    epaulettes(l, (44, 58, 92))
+    add("aviere", l, cold=[uniform_jacket(Layer("divisa_aviere_giacca"), dyed((44, 58, 92), 2), GOLD)])
+    l = Layer("divisa_marinaio")
+    linen, blue_collar = dyed(WHITE, 4), (40, 62, 120)
+    trousers(l, linen, (240, 240, 236))
+    l.part("body", linen)
+    sleeves(l, linen, 12)
+    l.part("body", where(lambda side, i, j, w, h: side == "back" and j < 4 or side == "front" and (j == 0 or i in (1, 6) and j < 3 or i in (2, 5) and j == 3 or i in (3, 4) and j == 4), flat(blue_collar)))
+    l.both("right_arm", where(lambda side, i, j, w, h: side in WALLS and j == 10, flat(blue_collar)))
+    add("marinaio", l)
+    l = Layer("divisa_tuta_volo")
+    sage = dyed((96, 108, 86), 3)
+    l.part("body", dyed((70, 78, 66), 2))
+    l.part("jacket", lambda side, i, j, w, h: None if side == "down" else (176, 178, 172) if side == "front" and i in (3, 4) and j % 3 == 0 else (72, 82, 66) if side == "front" and i in (3, 4) else (214, 212, 200) if side == "front" and j == 3 and i in (1, 2) else sage(side, i, j, w, h))
+    sleeves(l, sage, 12, "right_sleeve")
+    trousers(l, lambda side, i, j, w, h: (70, 80, 64) if side == "front" and j in (5, 6) else sage(side, i, j, w, h), (34, 34, 36), boots=9)
+    add("tuta_volo", l)
+    l = Layer("divisa_servizio_civile")
+    azure = dyed((58, 132, 190), 3)
+    l.part("jacket", lambda side, i, j, w, h: None if side == "down" or side == "front" and i in (3, 4) and j < 2 else (240, 240, 234) if side in WALLS and j == 5 else (244, 202, 60) if side in WALLS and j == 6 else azure(side, i, j, w, h))
+    sleeves(l, azure, 9, "right_sleeve")
+    add("servizio_civile", l, keeps="sotto scarpe")
     l = Layer("divisa_forestale")  # the foresters of the Region in the woods: grey-green, the darker shoulders, a belt, boots; no badge (phase 26 [VF-15])
     moss, dark = dyed((92, 104, 82), 4), dyed((62, 74, 58), 3)
     l.part("body", dyed((112, 120, 98), 2))

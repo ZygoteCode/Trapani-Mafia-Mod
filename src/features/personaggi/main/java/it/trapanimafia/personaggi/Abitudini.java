@@ -164,6 +164,9 @@ public final class Abitudini {
 				case GUARDIA_COSTIERA -> {
 					return BERRETTO_MARINA;
 				}
+				case MILITARE -> {
+					return m.one(3) == 0 ? FEZ_BERSAGLIERE : BERRETTO_MIMETICO;
+				}
 				case MURATORE -> {
 					return ELMETTO_CANTIERE;
 				}
@@ -268,6 +271,7 @@ public final class Abitudini {
 			case INSEGNANTE -> m.now(2) == 0 ? Abitudine.keeps(LIBRO, Gesto.LEGGE) : Abitudine.hands(null, null, Gesto.CHIACCHIERA, Gesto.INDICA);
 			case GIORNALISTA -> m.now(3) == 0 ? Abitudine.does(MACCHINA_FOTOGRAFICA, Gesto.FOTOGRAFA) : Abitudine.hands(PENNA, TACCUINO, Gesto.SCRIVE, null);
 			case POLIZIOTTO, CARABINIERE, FINANZIERE, GUARDIA_COSTIERA -> m.seated() ? Abitudine.keeps(FASCICOLO, Gesto.TAMBURELLA) : Abitudine.keeps(null, Gesto.MANI_DIETRO);
+			case MILITARE -> m.seated() ? Abitudine.keeps(FASCICOLO, Gesto.TAMBURELLA) : m.now(3) == 0 ? Abitudine.does(null, Gesto.INDICA) : Abitudine.keeps(null, Gesto.MANI_DIETRO);
 			case VIGILE -> m.now(4) == 0 ? Abitudine.hands(PENNA, TACCUINO, Gesto.SCRIVE, null) : m.now(4) == 1 ? Abitudine.does(null, Gesto.FISCHIA) : Abitudine.keeps(null, Gesto.MANI_DIETRO);
 			case MURATORE -> m.now(2) == 0 ? Abitudine.keeps(PENNELLO, Gesto.DIPINGE) : Abitudine.keeps(BADILE, Gesto.SPALA);
 			case OPERAIO -> Abitudine.keeps(BADILE, Gesto.SPALA);

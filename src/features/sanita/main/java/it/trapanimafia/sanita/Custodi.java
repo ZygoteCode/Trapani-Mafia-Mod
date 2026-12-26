@@ -23,9 +23,9 @@ import java.util.function.Predicate;
 
 /**
  * Whoever is at a place of the care near home (phase 27 [OS-34…OS-38]): the out-of-hours doctor in the cabin, who answers at the service for the addictions, the volunteers at their desk, the nurse of the mobile unit, who sits in the
- * armchair of the dialysis and who has come along. The same person for the same place; there while a player is near. Server thread.
+ * armchair of the dialysis and who has come along; and whoever the later features keep somewhere (phase 28: the sentry, who serves in the barracks). The same person for the same place; there while a player is near. Server thread.
  */
-final class Custodi {
+public final class Custodi {
 	private static final class Uno {
 		UUID chi;
 		long visto, cercato = Long.MIN_VALUE;
@@ -37,7 +37,7 @@ final class Custodi {
 	private static final int LASCIA = 110;
 
 	/** Who may be asked: a grown-up of the place, free, of no family and no force. */
-	static final Predicate<Resident> ADULTI = r -> r.faction.isEmpty() && !r.profession().lawEnforcement() && r.identity().age() >= 24 && r.identity().age() <= 68;
+	public static final Predicate<Resident> ADULTI = r -> r.faction.isEmpty() && !r.profession().lawEnforcement() && r.identity().age() >= 24 && r.identity().age() <= 68;
 
 	private Custodi() {
 	}
@@ -47,18 +47,18 @@ final class Custodi {
 	}
 
 	/** Whether a player would see who stands at a place. */
-	static boolean vicino(ServerLevel city, double x, double y, double z) {
+	public static boolean vicino(ServerLevel city, double x, double y, double z) {
 		return city.players().stream().anyMatch(p -> Math.hypot(p.getX() - x, p.getZ() - z) < VICINO && Math.abs(p.getY() - y) < ALTO) && city.getChunkSource().getChunkNow((int) Math.floor(x) >> 4, (int) Math.floor(z) >> 4) != null;
 	}
 
 	/** Somebody for a place, always the same as far as they are free; null when nobody is. */
-	static Resident scegli(String key, double x, double z, double reach, Predicate<Resident> fit) {
+	public static Resident scegli(String key, double x, double z, double reach, Predicate<Resident> fit) {
 		return Paesani.neighbours(x, z, reach, r -> r.alive && fit.test(r) && ResidentsFeature.director().entityOf(r.id()) == null && chiave(r.id()) == null && Turni.presidio(r.id()) == null, 80).stream()
 				.min(Comparator.comparingLong(r -> CityHash.mix(r.id().getLeastSignificantBits() ^ key.hashCode() * 0x9E3779B97F4A7C15L))).orElse(null);
 	}
 
 	/** Keeps somebody at a place, while a player is near. @return their entity, or null */
-	static CittadinoEntity tiene(ServerLevel city, String key, double reach, Predicate<Resident> fit, int x, double y, int z, int way, Abito dress, Accessorio head, Accessorio hand, Gesto habit) {
+	public static CittadinoEntity tiene(ServerLevel city, String key, double reach, Predicate<Resident> fit, int x, double y, int z, int way, Abito dress, Accessorio head, Accessorio hand, Gesto habit) {
 		if (!vicino(city, x, y, z)) {
 			return null;
 		}
@@ -77,7 +77,7 @@ final class Custodi {
 	}
 
 	/** The same with somebody in particular. */
-	static CittadinoEntity tieni(ServerLevel city, String key, Resident r, int x, double y, int z, int way, Abito dress, Accessorio head, Accessorio hand, Gesto habit) {
+	public static CittadinoEntity tieni(ServerLevel city, String key, Resident r, int x, double y, int z, int way, Abito dress, Accessorio head, Accessorio hand, Gesto habit) {
 		if (!vicino(city, x, y, z)) {
 			return null;
 		}
@@ -104,7 +104,7 @@ final class Custodi {
 	}
 
 	/** What somebody is doing now: the key of their place, or null. */
-	static String chiave(UUID who) {
+	public static String chiave(UUID who) {
 		for (Map.Entry<String, Uno> e : TUTTI.entrySet()) {
 			if (who.equals(e.getValue().chi)) {
 				return e.getKey();
@@ -114,18 +114,18 @@ final class Custodi {
 	}
 
 	/** What they do: the first part of it, or nothing. */
-	static String ruolo(UUID who) {
+	public static String ruolo(UUID who) {
 		String key = chiave(who);
 		return key == null ? "" : key.substring(0, key.indexOf('/'));
 	}
 
-	static UUID chi(String key) {
+	public static UUID chi(String key) {
 		Uno u = TUTTI.get(key);
 		return u == null ? null : u.chi;
 	}
 
 	/** They go back to their own day. */
-	static void lascia(String key) {
+	public static void lascia(String key) {
 		Uno u = TUTTI.remove(key);
 		CittadinoEntity e = u == null || u.chi == null ? null : ResidentsFeature.director().entityOf(u.chi);
 		if (e != null) {

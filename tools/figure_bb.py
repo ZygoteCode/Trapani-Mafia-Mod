@@ -187,6 +187,14 @@ SIDES = {  # the corners of a face as whoever looks at it sees them, from the up
 
 def faces(spec):
     """Every face of a figure: (its corners in the world, its uv in sixteenths of the picture, the picture). Three corners for a piece of a mesh, whose uv are three points."""
+    if "drappo" in spec:  # faces of one colour each, seen from both sides (a flag, a sail): [[four corners, "#rrggbb"], ...]
+        for corners, colour in spec["drappo"]:
+            paint = np.full((1, 1, 4), 255, np.uint8)
+            paint[0, 0, :3] = [int(colour[k:k + 2], 16) for k in (1, 3, 5)]
+            c = np.array(corners, np.float64)
+            yield c, (0, 0, 16, 16), paint
+            yield c[[1, 0, 3, 2]], (0, 0, 16, 16), paint
+        return
     model, bones = project(spec["model"]), {}
     clips = {a["name"]: a for a in model.get("animations", [])}
     new = nuovo(spec["model"], spec.get("texture"))

@@ -1639,6 +1639,128 @@ def casco_volo():
     return t
 
 
+@thing
+def fez_bersagliere():
+    """The crimson fez with its blue tassel (phase 28 [FA-13]): what they wear when they do not wear the hat."""
+    t = hat("fez_bersagliere", 2801)
+    red, blue = hexc("#A3182E"), hexc("#2C4F9E")
+    t.box("corpo", (-3.9, 5.6, -3.9), (7.8, 3.4, 7.8), lambda side, i, j, w, h: None if side == "down" else shade(red, 1.06 if side == "up" else 0.95 if j == h - 1 else 1.0), swell=0.5)
+    t.box("cima", (-3.2, 9.4, -3.2), (6.4, 0.9, 6.4), lambda side, i, j, w, h: shade(red, 1.1))
+    t.box("cordone", (-0.4, 10.1, 0), (0.8, 0.6, 4.6), plain("#2C4F9E"))
+    t.box("cordone_giu", (-0.4, 5.4, 4.4), (0.8, 5, 0.7), plain("#2C4F9E"))
+    t.box("nappa", (-1, 2.6, 4.0), (2, 3, 1.6), lambda side, i, j, w, h: shade(blue, 1.15 if i % 2 else 0.85))
+    return t
+
+
+@thing
+def cappello_piumato():
+    """The black hat worn aslant, with its cascade of dark green feathers on the right (phase 28 [FA-13])."""
+    t = hat("cappello_piumato", 2802, sheet=128)
+    felt, band = hexc("#1D1E22"), hexc("#2B2C31")
+    lean = (0, 0, -9, (0, 6, 0))
+    t.box("tesa", (-7, 6.0, -7), (14, 0.7, 14), lambda side, i, j, w, h: disc(7.2, felt, rim=hexc("#34363C"))(side, i, j, w, h) if side in ("up", "down") else (felt if 2 < i < 11 else None), turn=lean)
+    t.box("cupola", (-4.3, 6.7, -4.3), (8.6, 3, 8.6), lambda side, i, j, w, h: band if side not in ("up", "down") and j == h - 1 else shade(felt, 1.1 if side == "up" else 1.0), swell=0.2, turn=lean)
+    t.box("cima", (-3.4, 9.8, -3.4), (6.8, 0.8, 6.8), lambda side, i, j, w, h: shade(felt, 1.12), turn=lean)
+    greens = [hexc(c) for c in ("#1E3B2E", "#28513B", "#16302A", "#35664A", "#1B2B33")]
+
+    def feather(k):
+        def paint(side, i, j, w, h):
+            # a plume seen from the side: thin at its ends, ragged along its edge
+            along = j if h > w else i
+            if (i * 3 + j * 5 + k) % 7 == 0 and along > 1:
+                return None
+            return shade(greens[(k + i // 2 + j // 2) % 5], 1.0 + 0.12 * ((i + j + k) % 2))
+        return paint
+    # on the right side of the head, sweeping back and down over the ear
+    for k, (x, y, z, w, h, d, tilt) in enumerate(((-7.6, 4.2, -3.4, 1.2, 6.2, 5.2, 12), (-8.4, 2.4, -0.6, 1.4, 7.0, 6.0, 22), (-8.8, 0.4, 2.0, 1.2, 7.0, 5.4, 30), (-7.0, 6.8, -5.0, 1.6, 4.4, 6.0, 4), (-6.8, 1.0, 4.4, 1.6, 6.4, 4.4, 34), (-7.8, 5.6, 0.6, 2.2, 4.0, 6.6, 18))):
+        t.box("piuma_%d" % k, (x, y, z), (w, h, d), feather(k), turn=(-tilt, 0, 8, (x, y + h / 2, z)))
+    t.box("coccarda", (-6.0, 6.2, -4.4), (0.8, 2.4, 2.4), lambda side, i, j, w, h: hexc("#C2352B") if (i + j) % 3 == 0 else hexc("#F0EEE6") if (i + j) % 3 == 1 else hexc("#3B7A4A"))
+    return t
+
+
+@thing
+def berretto_mimetico():
+    """The soft cap of every day, in the two tones of the jacket."""
+    t = hat("berretto_mimetico", 2803)
+    olive, sand = hexc("#666C4E"), hexc("#A0966E")
+    two = lambda side, i, j, w, h: shade(sand if (i // 2 * 5 + j // 2 * 3 + len(side)) % 5 < 2 else olive, 1.05 if side == "up" else 0.96)  # noqa: E731
+    t.box("corpo", (-4, 5.6, -4), (8, 3, 8), lambda side, i, j, w, h: None if side == "down" else shade(olive, 0.85) if side != "up" and j == h - 1 else two(side, i, j, w, h), swell=0.6)
+    t.box("visiera", (-3.4, 5.5, -6.8), (6.8, 0.6, 2.8), two, turn=(10, 0, 0, (0, 5.8, -4.2)))
+    return t
+
+
+@thing
+def elmetto_esercitazione():
+    """A plain round helmet, for the days of an exercise."""
+    t = hat("elmetto_esercitazione", 2804)
+    green = hexc("#5C6348")
+    t.box("calotta", (-4.7, 4.6, -4.8), (9.4, 4, 9.6), lambda side, i, j, w, h: None if side == "down" else shade(green, 0.9 if j == h - 1 else 1.0), swell=0.1)
+    t.box("cupola", (-4, 8.6, -4.1), (8, 1.3, 8.2), lambda side, i, j, w, h: None if side == "down" else shade(green, 1.08))
+    t.box("bordo", (-5.1, 4.2, -5.4), (10.2, 0.7, 10.8), lambda side, i, j, w, h: shade(green, 0.82))
+    for k, x in enumerate((-4.9, 4.3)):
+        t.box("sottogola_%d" % k, (x, 0.2, -0.9), (0.6, 4.2, 1.4), plain("#3A3E2E"))
+    return t
+
+
+@thing
+def bustina_aviere():
+    """The folded cap of the airmen, dark blue."""
+    t = hat("bustina_aviere", 2805)
+    navy = hexc("#2C3A5E")
+    t.box("corpo", (-3.6, 6.2, -4.6), (7.2, 2.2, 9.2), lambda side, i, j, w, h: None if side == "down" else shade(navy, 0.9 if j == h - 1 else 1.0), swell=0.3, turn=(0, 0, -6, (0, 6, 0)))
+    t.box("piega", (-1.6, 8.4, -4.2), (3.2, 1.6, 8.4), lambda side, i, j, w, h: shade(navy, 1.12 if side == "up" else 1.0), turn=(0, 0, -6, (0, 6, 0)))
+    t.box("filo", (-3.7, 7.6, -4.9), (7.4, 0.5, 0.4), plain(GOLD), turn=(0, 0, -6, (0, 6, 0)))
+    return t
+
+
+@thing
+def berretto_marinaio():
+    """The round white cap of the sailors, the dark ribbon with its two tails behind."""
+    t = hat("berretto_marinaio", 2806)
+    white, ribbon = hexc("#F3F2EC"), hexc("#232A40")
+    t.box("nastro", (-4, 6, -4), (8, 1.6, 8), lambda side, i, j, w, h: None if side in ("up", "down") else ribbon, swell=0.7)
+    t.box("piatto", (-5.2, 7.9, -5.2), (10.4, 1.5, 10.4), lambda side, i, j, w, h: shade(white, 0.86 if side == "down" else 1.0 if side == "up" else 0.95))
+    for k, x in enumerate((-1.6, 0.6)):
+        t.box("coda_%d" % k, (x, 2.2, 4.8), (1, 4.4, 0.3), plain("#232A40"), turn=(-8, 0, 0, (x, 6.4, 4.8)))
+    return t
+
+
+@thing
+def sacco_marinaro():
+    """The long bag of who leaves and of who comes home (phase 28 [FA-24, FA-25]): canvas, the rope at its mouth, the strap one holds it by."""
+    t = Thing("sacco_marinaro", 2807, 64)
+    canvas, rope = hexc("#7A7C5C"), hexc("#D8CDB0")
+    t.box("corpo", (4.6, -4, 4.4), (6.8, 14, 6.8), lambda side, i, j, w, h: shade(canvas, 0.86 if j in (0, h - 1) else 1.04 if (i + j) % 5 == 0 else 1.0))
+    t.box("bocca", (5.8, 10, 5.6), (4.4, 2.4, 4.4), lambda side, i, j, w, h: rope if side not in ("up", "down") and j == h - 1 else shade(canvas, 0.9))
+    t.box("cinghia", (7.4, 11.6, 5.2), (1.2, 1, 5.2), plain("#4E4F3A"))
+    t.box("tasca", (5.6, 0, 4.0), (4.8, 5, 0.6), lambda side, i, j, w, h: shade(canvas, 0.78 if j == 0 else 0.92))
+    return t
+
+
+@thing
+def bandierina_carta():
+    """The little paper flag the children wave: a stick, green, white and red."""
+    t = Thing("bandierina_carta", 2808, 64)
+    t.box("asta", (7.6, 0, 6.7), (0.7, 17, 0.7), plain("#D8B98A"))
+    t.box("carta", (7.85, 9.6, 7.4), (0.25, 7, 9.6), lambda side, i, j, w, h: None if side not in ("right", "left") else (hexc("#2F8A4C") if (i if side == "left" else w - 1 - i) < w / 3 else hexc("#F4F2EA") if (i if side == "left" else w - 1 - i) < 2 * w / 3 else hexc("#C23B2E")))
+    return t
+
+
+@thing
+def trombone():
+    """The trombone of the band that runs: the long slide, the bell beside the head."""
+    t = Thing("trombone", 2809, 128)
+    brass, dark, light = hexc(BRASS), hexc("#A87A22"), hexc("#FFE9A0")
+    tube = lambda side, i, j, w, h: light if side == "up" else shade(brass, 0.8) if side == "down" else dark if (i + j) % 7 == 6 else brass  # noqa: E731
+    t.box("bocchino", (7.2, 3.8, 14.4), (1.6, 1.6, 1.4), plain("#E9D9A0"))
+    t.box("coulisse_a", (7.5, 4.1, -12), (1, 1, 26.4), tube), t.box("coulisse_b", (7.5, 1.6, -12), (1, 1, 20), tube), t.box("coulisse_c", (7.5, 1.6, -13), (1, 3.5, 1), tube)
+    t.box("traversa_a", (7.6, 2.4, 4), (0.8, 1.8, 0.8), tube), t.box("traversa_b", (7.6, 2.4, -6), (0.8, 1.8, 0.8), tube)
+    t.box("ritorno", (10.4, 4.1, 0), (1, 1, 17), tube), t.box("curva", (7.5, 4.1, 16.4), (3.9, 1, 1), tube)
+    t.box("campana_1", (9.4, 3.1, -4), (3, 3, 4), tube)
+    t.box("campana_2", (8.3, 2, -6.4), (5.2, 5.2, 2.4), lambda side, i, j, w, h: dark if side == "front" and 1 <= i < w - 1 and 1 <= j < h - 1 else tube(side, i, j, w, h))
+    return t
+
+
 UPRIGHT = ((0, 0, 0), (0, 3, 1), 0.55)  # stands on from the hand, as a flat thing does
 
 
@@ -1648,7 +1770,7 @@ def hanging(high, size, forward=0.0):
 
 
 ON_HEAD = display(gui={"rotation": [24, 214, 0], "translation": [0, -2.5, 0], "scale": [0.85, 0.85, 0.85]}, head={"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]})
-WORN = ("cuffia_sala", "casco_volo", "cappello_paglia", "velo_sposa", "velo_suora", "berretto_vigile", "berretto_carabiniere", "berretto_polizia", "berretto_finanza", "berretto_marina", "berretto_banda", "cappello_capitano", "elmetto_cantiere", "elmo_pompiere", "elmo_maschera", "berretto_vvf", "coperta_spalle", "berretto_lana", "cappello_viaggio", "cappellino_rosso",
+WORN = ("fez_bersagliere", "cappello_piumato", "berretto_mimetico", "elmetto_esercitazione", "bustina_aviere", "berretto_marinaio", "cuffia_sala", "casco_volo", "cappello_paglia", "velo_sposa", "velo_suora", "berretto_vigile", "berretto_carabiniere", "berretto_polizia", "berretto_finanza", "berretto_marina", "berretto_banda", "cappello_capitano", "elmetto_cantiere", "elmo_pompiere", "elmo_maschera", "berretto_vvf", "coperta_spalle", "berretto_lana", "cappello_viaggio", "cappellino_rosso",
         "cappellino_blu", "cuffie_antirumore", "cuffie_musica", "maschera", "sciarpa_granata", "cappellino_festa", "occhiali_tarocchi", "cuffie_tarocche")
 LYING = (90, 0, 0)  # what one carries flat: its top looks up while the arm hangs
 DISPLAY = {
@@ -1667,7 +1789,7 @@ DISPLAY = {
     # held between both hands before the chest, as the tray of sweets is (Gesto.PORTA)
     "scatola_trasloco": display(((24, 0, 0), (-4.8, 3.0, 2.0), 0.66)), "radiocomando": display(((24, 0, 0), (-4.8, 3.4, 1.6), 0.62)),
     "tanica": display(hanging(10.6, 0.62)), "estintore_mano": display(hanging(14.6, 0.62)), "termocamera": display(hanging(13.6, 0.6)), "lancia_vvf": display(((0, 0, 0), (0, 2.6, 0.5), 0.8)), "coperta_ignifuga": display(((0, 0, 0), (-4.4, 1.5, 0.5), 0.85)), "sacchetto_farmacia": display(hanging(8.6, 0.6)), "borsa_spesa": display(hanging(12.4, 0.66)), "cassetta_pane": display(((24, 0, 0), (-4.8, 3.0, 2.0), 0.66)), "secchio_calcinacci": display(hanging(12.7, 0.62)),
-    "borsa_postino": display(hanging(13.0, 0.62)), "zaino_soccorso": display(hanging(14.0, 0.6)), "stampella": display(hanging(14.8, 0.72)),
+    "borsa_postino": display(hanging(13.0, 0.62)), "sacco_marinaro": display(hanging(12.0, 0.72)), "bandierina_carta": display(((14, 0, 0), (0, 3, 1), 0.7)), "trombone": display(((0, 0, 0), (0, 1, -3), 0.62)), "zaino_soccorso": display(hanging(14.0, 0.6)), "stampella": display(hanging(14.8, 0.72)),
     "bouquet": display(((24, 0, 0), (-3.4, 3.2, 1.6), 0.72)), "cestino_petali": display(hanging(9.4, 0.66)),
     "cannistru": display(hanging(11.2, 0.62)), "crisantemi": display(((24, 0, 0), (0, 3, 1), 0.7)), "ramo_alloro": display(((14, 0, 0), (0, 3, 1), 0.72)),
     "ciaramedda": display(((60, 0, 0), (-3.6, 4.4, 2.4), 0.78)),

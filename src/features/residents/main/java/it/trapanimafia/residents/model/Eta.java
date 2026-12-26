@@ -62,6 +62,7 @@ public final class Eta {
 	/** When one stops working: the uniforms earlier, the judges and the priests later. */
 	public static int pensione(Profession job) {
 		return switch (job) {
+			case MILITARE -> 60;
 			case POLIZIOTTO, CARABINIERE, VIGILE, FINANZIERE, GUARDIA_COSTIERA -> 62;
 			case MAGISTRATO -> 70;
 			case PRETE -> 75;

@@ -34,7 +34,7 @@ public final class Ruoli {
 
 	/** The same census when nothing is missing, else another one put right. */
 	public static Census settle(Census c, CityData data) {
-		return ragioniera(maresciallo(c, data));
+		return militari(ragioniera(maresciallo(c, data)));
 	}
 
 	/** Gives the town its Mimma: somebody no player knows, without a husband, with a child of school age at home. She keeps her surname, that is her child's too, and her home. */
@@ -55,6 +55,31 @@ public final class Ruoli {
 		Map<String, UUID> roles = new HashMap<>(c.roles());
 		roles.put(MIMMA, who.id());
 		return new Census(c.version(), c.seed, c.cityDataStamp, all, roles);
+	}
+
+	/** Who serves (phase 28 [FA-6]), about one grown-up in seventy: {the zone, how many, from which age, up to which}. The first of a zone commands it. */
+	private static final Object[][] SERVONO = {{"giannettino", 1, 46, 57}, {"giannettino", 3, 36, 55}, {"giannettino", 6, 27, 46}, {"giannettino", 21, 19, 33}, {"birgi", 1, 42, 56}, {"birgi", 3, 29, 49}, {"birgi", 7, 20, 36}};
+
+	/** Gives the barracks and the airport their people: neighbours without a shop or an office of their own, whom no player knows; the same ones for the same town, also in the worlds saved before. */
+	private static Census militari(Census c) {
+		if (c.residents().stream().anyMatch(r -> r.alive && r.profession() == Profession.MILITARE)) {
+			return c;
+		}
+		List<Resident> free = new ArrayList<>(c.residents().stream().filter(r -> r.alive && r.faction.isEmpty() && r.relationCount() == 0 && !c.roles().containsValue(r.id())
+				&& (r.profession() == Profession.OPERAIO || r.profession() == Profession.DISOCCUPATO || r.profession() == Profession.MURATORE || r.profession().works() && !r.work().hasPlace() && r.profession() != Profession.PESCATORE && r.profession() != Profession.SALINARO))
+				.sorted(Comparator.comparingLong((Resident r) -> it.trapanimafia.world.gen.CityHash.mix(r.id().getLeastSignificantBits() ^ 0x28A6L))).toList());
+		for (Object[] who : SERVONO) {
+			it.trapanimafia.world.city.ZoneMilitari.Zona zone = it.trapanimafia.world.city.ZoneMilitari.di((String) who[0]);
+			for (int k = 0; zone != null && k < (int) who[1]; k++) {
+				Resident r = free.stream().filter(o -> o.identity().age() >= (int) who[2] && o.identity().age() <= (int) who[3]).findFirst().orElse(null);
+				if (r == null) {
+					break;
+				}
+				free.remove(r);
+				r.setWork(new Resident.Work(Profession.MILITARE.name(), zone.x(0, 20), zone.z(0, 20), 0, zone.nome() == null ? "Aeroporto militare" : zone.nome()));
+			}
+		}
+		return c;
 	}
 
 	/** Her child: of school age, at home with her. */

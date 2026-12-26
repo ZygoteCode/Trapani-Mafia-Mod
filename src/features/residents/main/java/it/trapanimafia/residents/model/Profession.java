@@ -38,6 +38,8 @@ public enum Profession {
 	VIGILE(Schedule.OFFICE, 160_000, 6, PoiKind.TOWNHALL),
 	FINANZIERE(Schedule.SHIFT, 185_000, 2, PoiKind.FERRY_TERMINAL),
 	GUARDIA_COSTIERA(Schedule.SHIFT, 180_000, 12),
+	/** Who serves in the barracks or on the side of the airport that is not for passengers (phase 28 [FA-6]): not a policeman, nobody is stopped or fined by them. The pay is the game's. */
+	MILITARE(Schedule.CASERMA, 160_000, 0),
 	PRETE(Schedule.CHURCH, 90_000, 1, PoiKind.PLACE_OF_WORSHIP),
 	ALBERGATORE(Schedule.SHOP, 170_000, 3, PoiKind.HOTEL, PoiKind.GUEST_HOUSE),
 	PORTUALE(Schedule.OFFICE, 160_000, 6, PoiKind.FERRY_TERMINAL, PoiKind.MARINA),
@@ -60,7 +62,7 @@ public enum Profession {
 
 	/** Daily pattern used by the routine planner. */
 	public enum Schedule {
-		OFFICE, SHOP, SHOP_EARLY, RESTAURANT, BAKERY, MARKET, SCHOOL, SHIFT, CHURCH, FISHING, FIELD, STUDENT, RETIRED, HOME, CHILD, VISITOR
+		CASERMA, OFFICE, SHOP, SHOP_EARLY, RESTAURANT, BAKERY, MARKET, SCHOOL, SHIFT, CHURCH, FISHING, FIELD, STUDENT, RETIRED, HOME, CHILD, VISITOR
 	}
 
 	private final Schedule schedule;
@@ -99,6 +101,7 @@ public enum Profession {
 			case AVVOCATO, FARMACISTA -> age >= 27;
 			case INSEGNANTE -> age >= 24;
 			case POLIZIOTTO, CARABINIERE, VIGILE, FINANZIERE, GUARDIA_COSTIERA -> age < 62;
+			case MILITARE -> age >= 18 && age < 60;
 			default -> true;
 		};
 	}

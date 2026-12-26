@@ -8,6 +8,18 @@ public final class Vestire {
 	private Vestire() {
 	}
 
+	/** The clothes of somebody for what they are doing: who serves by the runways is in blue (phase 28 [FA-6]). */
+	public static Abito per(Resident r, Activity doing) {
+		Resident.Identity who = r.identity();
+		Abito a = per(r.profession(), doing, who.female(), who.age(), who.index());
+		return a == Abito.MIMETICA && aviere(r) ? Abito.AVIERE : a;
+	}
+
+	/** Whether somebody who serves does it at the airport. */
+	public static boolean aviere(Resident r) {
+		return r.profession() == Profession.MILITARE && r.work().placeName().startsWith("Aeroporto");
+	}
+
 	/** The clothes for what somebody is doing. */
 	public static Abito per(Profession job, Activity doing, boolean female, int age, int index) {
 		if (job == Profession.PRETE) {
@@ -35,6 +47,7 @@ public final class Vestire {
 			case VIGILE -> Abito.VIGILE;
 			case FINANZIERE -> Abito.FINANZA;
 			case GUARDIA_COSTIERA -> Abito.GUARDIA_COSTIERA;
+			case MILITARE -> Abito.MIMETICA;
 			case MEDICO -> Abito.MEDICO;
 			case INFERMIERE -> Abito.INFERMIERE;
 			case FARMACISTA -> Abito.FARMACISTA;

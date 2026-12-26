@@ -253,6 +253,11 @@ public final class CityDataIO {
 	// ------------------------------------------------------------------ read
 
 	public static CityData read(InputStream source) throws IOException {
+		return read(source, true);
+	}
+
+	/** @param zones whether what is inside the military zones is taken out ({@link ZoneMilitari}); the map as it is only for the tests, that look for what must not be built */
+	static CityData read(InputStream source, boolean zones) throws IOException {
 		try (DataInputStream in = new DataInputStream(new BufferedInputStream(new GZIPInputStream(source, 1 << 16), 1 << 16))) {
 			if (in.readInt() != MAGIC) {
 				throw new IOException("Not a Trapani city data file");
@@ -418,6 +423,9 @@ public final class CityDataIO {
 				}
 			}
 			sepolture(buildings, areas);
+			if (zones) {
+				ZoneMilitari.adatta(buildings, roads, areas, pois, barriers, trees, fixtures, minX, minZ, maxX, maxZ);
+			}
 			return new CityData(timestamp, sourceText, originE, originN, zone, minX, minZ, maxX, maxZ, strings, mask,
 					comune, List.copyOf(buildings), List.copyOf(roads), List.copyOf(areas), List.copyOf(pois), List.copyOf(barriers),
 					List.copyOf(lines), List.copyOf(trees), List.copyOf(fixtures));

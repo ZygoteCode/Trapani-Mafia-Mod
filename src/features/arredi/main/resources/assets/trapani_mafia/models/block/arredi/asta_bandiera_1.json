@@ -1,0 +1,213 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/forze/asta_bandiera.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/forze",
+    "particle": "trapani_mafia:block/arredi/forze"
+  },
+  "elements": [
+    {
+      "name": "asta_1_0",
+      "from": [
+        6.72,
+        0.0,
+        7.47
+      ],
+      "to": [
+        9.28,
+        16.0,
+        8.53
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            10.6667,
+            4,
+            13.3333
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            10.6667,
+            4,
+            13.3333
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "asta_1_1",
+      "from": [
+        7.47,
+        0.0,
+        6.72
+      ],
+      "to": [
+        8.53,
+        16.0,
+        9.28
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            10.6667,
+            4,
+            13.3333
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            10.6667,
+            4,
+            13.3333
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "asta_1_2",
+      "from": [
+        6.72,
+        0.01,
+        7.47
+      ],
+      "to": [
+        9.28,
+        15.99,
+        8.53
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8.0,
+          0.0,
+          8.0
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            10.6667,
+            4,
+            13.3333
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            10.6667,
+            4,
+            13.3333
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "asta_1_3",
+      "from": [
+        7.47,
+        0.01,
+        6.72
+      ],
+      "to": [
+        8.53,
+        15.99,
+        9.28
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8.0,
+          0.0,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            10.6667,
+            4,
+            13.3333
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            10.6667,
+            4,
+            13.3333
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "sagola_1",
+      "from": [
+        9.85,
+        0.0,
+        7.9
+      ],
+      "to": [
+        10.05,
+        16.0,
+        8.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            5.3333,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            5.3333,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            5.3333,
+            12,
+            8
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            5.3333,
+            12,
+            8
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}
