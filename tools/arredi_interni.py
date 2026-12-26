@@ -521,6 +521,10 @@ PIECES = {
     "cartello_pronto": dict(form="f", names=("Cartello del pronto soccorso", "Emergency Room Road Sign", "Cartellu dû prontu succursu"), parts=BIG, sound="metal", hard=1, soft=True),
     "cartello_h": dict(form="f", names=("Cartello dell'ospedale", "Hospital Road Sign", "Cartellu dû spitali"), parts=TALL, sound="metal", hard=1, soft=True),
     "totem_ospedale": dict(form="f", names=("Totem dell'ospedale", "Hospital Totem", "Tòtim dû spitali"), parts=TALL, sound="metal", hard=1.5, light=4),
+    # what the health service leaves in the street (phase 27, tools/gen_sanita_strada.py)
+    "motorino_a_terra": dict(form="f", names=("Motorino a terra", "Moped on its Side", "Muturinu nterra"), parts=[(0, 0, 0), (1, 0, 0)], sound="metal", hard=1.5),
+    "cartello_sanificazione": dict(form="f", names=("Cartello «chiuso per sanificazione»", "“Closed for Cleaning” Board", "Cartellu «chiusu pi sanificazioni»"), sound="wood", hard=0.5),
+    "cassetta_soccorso": dict(form="f", names=("Cassetta di primo soccorso", "First-Aid Box", "Cascittina di primu succursu"), parts=[(0, 0, 0), (0, 1, 0)], sound="metal", hard=1),
     # what was left of the fire brigade (phase 26, tools/gen_soccorsi_pezzi.py)
     "secchio_lavaggio": dict(names=("Secchio e spazzolone", "Bucket and Brush", "Catu e scupazzuni"), sound="metal", hard=0.3),
     "corda_torre": dict(names=("Corda di discesa", "Descent Rope", "Corda pi scìnniri"), sound="wool", hard=0.3, soft=True),

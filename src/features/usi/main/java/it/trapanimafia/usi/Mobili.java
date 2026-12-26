@@ -52,7 +52,7 @@ import java.util.UUID;
  * The furniture of one's own house (I-55…I-58, NC-58): the wardrobes, the sideboards, the larder and the refrigerator keep things; on the bed one sleeps at night, and in the hour of the
  * <i>controra</i> takes a nap. What is inside is kept with the world, by where the piece stands, and falls out when it is broken.
  */
-final class Mobili {
+public final class Mobili {
 	private static final int ROWS = 3;
 	/** How many books there are to open at random on the shelves of a library. */
 	static final int BOOKS = 10;
@@ -145,6 +145,15 @@ final class Mobili {
 	}
 
 	/** The piece whose things are kept at a place. */
+	/** Who wants to know when a refrigerator is opened, and what is in it (phase 27 [OS-29]). */
+	@FunctionalInterface
+	public interface Frigo {
+		void apre(ServerLevel level, BlockPos at, net.minecraft.world.Container inside);
+	}
+
+	public static volatile Frigo frigo = (level, at, inside) -> {
+	};
+
 	private static final class Cassetti extends SimpleContainer {
 		private final ServerLevel level;
 		private final BlockPos at;
@@ -210,6 +219,9 @@ final class Mobili {
 			left(piece).forEach(drawers::addItem);
 		}
 		boolean cold = piece.equals("frigorifero");
+		if (cold) {
+			frigo.apre(level, at, drawers);
+		}
 		level.playSound(null, at, cold ? SoundEvents.IRON_DOOR_OPEN : SoundEvents.BARREL_OPEN, SoundSource.BLOCKS, 0.4f, cold ? 1.6f : 1.1f);
 		p.openMenu(new SimpleMenuProvider((id, bag, who) -> ChestMenu.threeRows(id, bag, drawers), state.getBlock().getName()));
 		return true;

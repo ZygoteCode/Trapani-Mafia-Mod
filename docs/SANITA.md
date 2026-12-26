@@ -52,6 +52,22 @@ Sette presìdi, con il nome che hanno negli atti della Regione. **Le sagome sono
 - `Reparti`: legge la pianta e dice dove sono letti, lettini, macchine, sedie e chi ci lavora.
 - Nell'atrio di Marsala una lapide dice in una frase chi ricorda il nome dell'ospedale.
 
+## La città che produce pazienti
+Tutto in `sanita/casi.json` è regola di gioco (`verificato: false`).
+
+- **I casi di ogni giorno** (`GeneratoreCasi`): quattordici tipi, ognuno con le sue ore, i suoi mesi, la sua età. In provincia succedono circa 29 cose al giorno; a Trapani e dintorni il 118 parte in media 4 o 5 volte. Lo stesso giorno dà gli stessi casi a tutti.
+- **Se succede vicino a un giocatore** (`Emergenze`) si vede: qualcuno si piega o cade, due passanti si fermano, dopo venti secondi uno telefona. Il giocatore può arrivare prima: chiedere come sta, portare acqua, chiamare il 118. Un bambino malato non è mai una scena: lo porta la sua famiglia.
+- **Se succede lontano** (`Uscite`) l'ambulanza esce lo stesso, e per un po' non è alla sua postazione. Se la sua strada passa vicino a qualcuno si vede passare davvero, lungo le vie della mappa; il traffico accosta e chi è sul marciapiede si gira.
+- **I residenti ricoverati** (`Ricoveri`): per qualche ora o qualche giorno non si incontrano per strada, si trovano nel loro letto e si possono andare a trovare. Poi tornano a casa col gesso, la fascia, la stampella. Chi li ha aiutati riceve un messaggio.
+- **Il cibo ha un giorno** (`QualitaCibo`, `Cibo`): quello che va a male ricorda da quando lo si ha; in frigorifero i giorni non passano. Il pesce e i dolci di ricotta sono per oggi; l'arancina anche per domani. Dopo, si rischia.
+- **I controlli dell'ASP** (`Controlli`) riguardano solo i carretti delle granite delle spiagge, che sono inventati: nessun negozio vero viene mai raccontato così. Un giorno chiuso, e l'indomani riapre.
+- **In spiaggia** (`Spiaggia`): meduse per chi nuota d'estate, ricci per chi cammina scalzo sugli scogli. Ogni bagnino ha la cassetta di primo soccorso e cura le cose piccole.
+- **Il caldo**: quasi tre minuti sotto il sole della controra fanno un colpo di calore; prima si riceve un avviso. L'ombra e la granita bastano.
+- **Gli incidenti**: il motorino a terra con il casco accanto; negli scontri con ferito lieve arriva anche l'ambulanza.
+- **Capodanno**: solo casi lievi, la sala d'attesa piena alle due di notte. La sera del 31 il 118 manda un messaggio di prudenza.
+- **Il malore da sostanze** è raro, e di lui si sa solo che qualcuno sta male: mai che cosa, mai quanto.
+- **La Gazzetta** ne parla in una riga, senza nomi, un giorno su tre.
+
 ## La vita dell'ospedale
 - **Il parcheggio** del Sant'Antonio Abate (`Parcheggio`): tredici posti segnati a terra. La mattina e all'ora delle visite sono quasi tutti presi, la notte restano le auto di chi lavora.
 - **Le tabelle si leggono** (`Cartelli`): quella dei reparti dice che cosa c'è a ogni piano e porta dove serve; il tabellone del pronto soccorso dice quanto aspetterebbe chi arriva adesso, codice per codice; la lapide di Marsala dice chi ricorda il nome.
@@ -74,7 +90,7 @@ Tutto in `sanita/pronto.json` è regola di gioco (`verificato: false`); i cinque
 - **Che cosa si preferisce non vedere** (`Tutela`): nell'app, ognuno per sé: senza cure (si legge solo «sei stato curato»), senza sirene, senza lutti, senza avvisi prima delle scene.
 
 ## Prove e anteprime
-- `PercorsoTest`: le attese di una settimana intera restano credibili (a Trapani 94 persone al giorno, 47 minuti in media), il codice 2 non aspetta più di un quarto d'ora, ogni condizione ha il suo percorso. `VitaOspedaleTest`: il parcheggio si riempie quando deve e mai con due auto nello stesso posto, il cantiere non sta su nessuna strada. `AccoglienzaTest`: c'è una frase per ogni cosa che può succedere, c'è qualcuno a ogni ora in ogni ospedale, ogni passo ha la sua stanza a Trapani e a Marsala; scrive le pagine da guardare con `tools/preview_casa.py`.
+- `PercorsoTest`: le attese di una settimana intera restano credibili (a Trapani 94 persone al giorno, 47 minuti in media), il codice 2 non aspetta più di un quarto d'ora, ogni condizione ha il suo percorso. `CasiTest`: quanti casi al giorno, nella stagione giusta, a Capodanno solo lievi, le frasi per tutti. `VitaOspedaleTest`: il parcheggio si riempie quando deve e mai con due auto nello stesso posto, il cantiere non sta su nessuna strada. `AccoglienzaTest`: c'è una frase per ogni cosa che può succedere, c'è qualcuno a ogni ora in ogni ospedale, ogni passo ha la sua stanza a Trapani e a Marsala; scrive le pagine da guardare con `tools/preview_casa.py`.
 - `RepartiTest`: ogni ospedale ha le stanze che servono con quello che ci deve stare, i corridoi arrivano ovunque, i reparti sono ai piani che le tabelle dicono; a Trapani i letti di osservazione sono otto.
 - `TRAPANI_PAESE="sanita/ingressi/<presidio>"` mette pensiline e insegne in un'anteprima; `TRAPANI_OSPEDALE=<presidio>` con `GenteAnteprimaTest` ci mette chi lavora e chi aspetta a quell'ora.
 - `SanitaTest`, `AccessoTest`, `PostazioniTest`, `Pagina118Test`, `SintomiSchermoTest`; `AvvioTest` controlla che la mod parta.

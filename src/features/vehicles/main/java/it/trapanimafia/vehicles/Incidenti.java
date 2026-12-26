@@ -68,6 +68,15 @@ public final class Incidenti implements DialogueOptions.Provider {
 	}
 
 	public static final List<Verbale> TICKETS = new CopyOnWriteArrayList<>();
+
+	/** Who looks after somebody who has got a knock in a crash (phase 27 [OS-31]). */
+	@FunctionalInterface
+	public interface Ferito {
+		void fatto(ServerLevel level, UUID who, double x, double z);
+	}
+
+	public static volatile Ferito ferito = (level, who, x, z) -> {
+	};
 	public static final SoundEvent TAMPONAMENTO = TrapaniSounds.register("tamponamento");
 	static final AttachmentType<Integer> CLASSE = AttachmentRegistry.create(TrapaniIds.id("classe_merito"), b -> b.persistent(Codec.INT).copyOnDeath());
 	public static Item CAI;
@@ -263,6 +272,9 @@ public final class Incidenti implements DialogueOptions.Provider {
 		if (esito == IncidenteLieve.Esito.FERITO_LIEVE && !parked) {
 			p.sendSystemMessage(Component.translatable("trapani_mafia.incidente.ferito").withStyle(ChatFormatting.YELLOW));
 			call(level, s);
+			if (s.driver != null) {
+				ferito.fatto(level, s.driver, mine.getX(), mine.getZ());
+			}
 		}
 		Voci.nasce("trapani_mafia.voce.tamponamento", (int) mine.getX(), (int) mine.getZ(), day, street);
 	}

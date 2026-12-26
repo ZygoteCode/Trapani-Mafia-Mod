@@ -285,6 +285,8 @@ final class Soccorso {
 			ServerPlayer p = player(city);
 			if (p != null) {
 				Accoglienza.arriva(p, this, true);
+			} else if (!giocatore) {
+				Accoglienza.residente(city, chi, this);
 			}
 			passa(Fase.FINE, now);
 			return;

@@ -18,6 +18,11 @@
 - **«La Sedia Accanto»**: volontari che fanno esattamente quello che dice il nome.
 - **Il parcheggio dell'ospedale**: tredici posti. Buona fortuna.
 - **Marsala**: la scheda sul nome dell'ospedale nell'app Memoria, con le fonti; il 19 luglio una corona e un minuto di silenzio.
+- **La città sta male da sola**: chi scivola sulle basole, chi prende troppo sole, chi ha fretta di nascere. Se passi di lì puoi fermarti, portare acqua, chiamare il 118. Se no, ci pensa un altro.
+- **Il vicino col gesso**: sparisce per qualche giorno, lo trovi in reparto, poi torna e racconta. Se l'hai aiutato, se lo ricorda.
+- **Il cùscusu di ieri**: il cibo adesso ha un giorno. Il frigorifero serve a qualcosa.
+- **Meduse e ricci**: il bagnino ha la pinzetta, la nonna ha i suoi rimedi. Scegli il bagnino.
+- **Capodanno**: il 118 ti scrive prima di mezzanotte. Spera di non sentirti.
 - **La farmacia di turno**: di notte si suona, e dallo sportello esce una mano.
 - **Una sirena dietro di te**: accosta. Nessuno ti multa, ma se resti in mezzo qualcuno lo racconta.
 

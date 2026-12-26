@@ -399,6 +399,7 @@ public final class Turni {
 		}
 		List<Letto> beds = new ArrayList<>();
 		Set<Posto> kept = Accoglienza.occupati(p);
+		kept.addAll(ricoverati(city, p, near, kept));
 		for (Sala s : Reparti.sale(p)) {
 			boolean ward = s.stanza() == Stanza.DEGENZA && !s.reparto().equals("pediatria");
 			if (!ward && s.stanza() != Stanza.OSSERVAZIONE && s.stanza() != Stanza.UTIC || lontano(near, s.x(), s.y(), s.z()) > 18) {
@@ -423,6 +424,29 @@ public final class Turni {
 				}
 			}
 		}
+	}
+
+	/** Those of the town who have really been taken in: each in the same bed until they go home. @return the beds they have */
+	private static Set<Posto> ricoverati(ServerLevel city, Presidio p, List<ServerPlayer> near, Set<Posto> kept) {
+		Set<Posto> out = new HashSet<>();
+		for (Ricoveri.Ricovero o : Ricoveri.dentro(p, Ricoveri.ora(city.getServer()))) {
+			Condizione c = o.cosa();
+			Resident r = c == null ? null : ResidentsFeature.resident(o.chi());
+			if (r == null) {
+				continue;
+			}
+			List<Posto> beds = (c.giorni() > 0 ? Reparti.reparto(p, Percorso.reparto(c, p)).stream().filter(s -> s.stanza() == Stanza.DEGENZA) : Reparti.sale(p).stream().filter(s -> s.stanza() == Stanza.OSSERVAZIONE)).flatMap(s -> s.pezzi("letto_ospedale").stream())
+					.filter(b -> !kept.contains(b) && !out.contains(b)).toList();
+			if (beds.isEmpty()) {
+				continue;
+			}
+			Posto bed = beds.get(Math.floorMod(CityHash.mix(o.chi().getLeastSignificantBits()), beds.size()));
+			out.add(bed);
+			if (lontano(near, bed.x(), bed.y(), bed.z()) < 22) {
+				corica(city, p.id() + "/ricovero/" + o.chi(), p, r, bed);
+			}
+		}
+		return out;
 	}
 
 	/** Two at the most beside a bed at the hours of the visits: one on the chair of the room, one standing at the foot of the bed. */

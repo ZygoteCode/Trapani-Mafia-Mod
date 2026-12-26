@@ -190,6 +190,9 @@ final class OpzioniOspedale implements DialogueOptions.Provider {
 				return new DialogueOptions.Reply(Spoken.key(K + (now == null ? "triage.fatto" : "triage.codice." + now.codice)), true);
 			}
 			case "quanto" -> {
+				if (it.trapanimafia.core.CityCalendar.cycleDay(day) == 0 && CityCalendar.hour(p.level().getServer().overworld().getOverworldClockTime()) < 8) {
+					return r("triage.capodanno");
+				}
 				int people = TriageSala.presenti(here.id(), day, CityCalendar.hour(p.level().getServer().overworld().getOverworldClockTime()));
 				return r(people == 0 ? "quanto.nessuno" : people < 6 ? "quanto.pochi" : "quanto.tanti", people);
 			}

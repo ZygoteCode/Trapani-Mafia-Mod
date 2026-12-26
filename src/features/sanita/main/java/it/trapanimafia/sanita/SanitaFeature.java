@@ -27,6 +27,15 @@ public final class SanitaFeature implements ModInitializer {
 		OpzioniOspedale.register();
 		Farmacia.register();
 		Cartelli.register();
+		OpzioniStrada.register();
+		Ricoveri.register();
+		Cibo.register();
+		Cronaca.register();
+		it.trapanimafia.events.Calore.colpo = p -> SaluteServer.ammala(p, "colpo_di_calore");
+		it.trapanimafia.vehicles.Incidenti.ferito = Emergenze::ferito;
+		SetUps.register(Spiaggia::cassette);
+		SetUps.register(Controlli::cartelli);
+		it.trapanimafia.provincia.AlMare.fermo = Controlli::chiuso;
 		it.trapanimafia.vehicles.Soste.register(Parcheggio::oggi);
 		// whoever works in a hospital is spoken to about the hospital: the visit for a fee is that of the surgeries of the town
 		it.trapanimafia.events.Ambulatorio.altrove = id -> Turni.ruolo(id) != null;
@@ -42,6 +51,17 @@ public final class SanitaFeature implements ModInitializer {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
 				Soccorsi.tick(level);
 				Accoglienza.tick(level);
+				Uscite.tick(level);
+				Cibo.tick(level);
+				if (level.getGameTime() % 20 == 3) {
+					Emergenze.tick(level);
+				}
+				if (level.getGameTime() % Spiaggia.OGNI == 21) {
+					Spiaggia.tick(level);
+					Ricoveri.tick(level);
+					Controlli.tick(level);
+					Cronaca.vigilia(level);
+				}
 				if (level.getGameTime() % 40 == 17) {
 					Turni.tick(level);
 				}
@@ -57,6 +77,16 @@ public final class SanitaFeature implements ModInitializer {
 			Accoglienza.clear();
 			Turni.clear();
 			PaginaSalute.clear();
+			Emergenze.clear();
+			Uscite.clear();
+			Cibo.clear();
+			Controlli.clear();
+		});
+		ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
+			var city = TrapaniWorld.level(server);
+			if (city != null) {
+				Motorino.tutti(city);
+			}
 		});
 		TrapaniEvents.CITY_ENTERED.register((player, first) -> numero(player));
 		ServerPlayerEvents.JOIN.register(p -> {

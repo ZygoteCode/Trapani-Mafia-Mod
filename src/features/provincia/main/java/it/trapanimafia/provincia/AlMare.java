@@ -126,8 +126,20 @@ public final class AlMare implements DialogueOptions.Provider {
 
 	// ------------------------------------------------------------------ the cart and the umbrella
 
+	/** Whether the cart at a place is shut for the day by who inspects it (phase 27 [OS-29]). */
+	@FunctionalInterface
+	public interface Fermo {
+		boolean chiuso(int x, int z, long day);
+	}
+
+	public static volatile Fermo fermo = (x, z, day) -> false;
+
 	private static InteractionResult granita(ServerLevel city, ServerPlayer p, BlockPos at) {
 		double hour = CityCalendar.hour(city.getOverworldClockTime());
+		if (fermo.chiuso(at.getX(), at.getZ(), CityCalendar.day(city.getOverworldClockTime()))) {
+			p.sendOverlayMessage(Component.translatable(KEY + "carretto_controllo").withStyle(ChatFormatting.YELLOW));
+			return InteractionResult.SUCCESS;
+		}
 		if (hour < 9 || hour >= 20) {
 			p.sendOverlayMessage(Component.translatable(KEY + "carretto_chiuso").withStyle(ChatFormatting.GRAY));
 			return InteractionResult.SUCCESS;

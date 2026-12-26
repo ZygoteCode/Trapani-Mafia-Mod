@@ -759,6 +759,7 @@ public final class Accoglienza {
 
 	/** One of the town has been taken away: they will be back in some days. */
 	static void residente(ServerLevel city, UUID who, Soccorso s) {
+		Ricoveri.entra(city.getServer(), who, s.condizione, s.dove.verso().id(), s.chiamante != null && city.getPlayerByUUID(s.chiamante) != null ? s.chiamante : null);
 	}
 
 	static List<String> nomi() {

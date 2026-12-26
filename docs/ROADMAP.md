@@ -704,7 +704,7 @@ La sanità trapanese come la vive chi ci abita: il 118, il pronto soccorso del S
 ✅ Le postazioni del 118 della provincia, con sigle e vie prese dalle linee di indirizzo della Regione, la cabina e l'ambulanza ferma accanto; le ambulanze che partono lungo le strade vere, con sirena e lampeggianti [OS-4].
 ✅ L'equipaggio che scende, valuta, carica e trasporta, con la scena in prima persona dalla barella e l'amico che può salire davanti [OS-5].
 ✅ Il traffico che si apre, i giocatori avvisati se bloccano il passaggio e nessuna multa [OS-19].
-⏳ Le ambulanze che lavorano anche senza giocatori vicini [OS-18].
+✅ Le ambulanze che lavorano anche senza giocatori vicini: mancano dalla postazione, e passano davvero quando la loro strada è vicina a qualcuno [OS-18].
 
 **Il pronto soccorso e le cure** [OS-6…OS-12]
 ✅ La destinazione giusta per ogni condizione, con i ripieghi quando un reparto è fermo per lavori [OS-6].
@@ -717,7 +717,8 @@ La sanità trapanese come la vive chi ci abita: il 118, il pronto soccorso del S
 ✅ La vita dell'ospedale: il parcheggio che si riempie, bar e cappella con i loro orari, i volontari de «La Sedia Accanto», le visite ai letti, le tabelle che si leggono, quello che la gente dice di ogni ospedale [OS-13].
 
 **La città che produce pazienti** [OS-17, OS-29…OS-33]
-⏳ I casi di ogni giorno generati dalla vita della città: cadute, scooter, caldo, nascite, malori [OS-17]; l'intossicazione da cibo e la qualità del cibo, con i controlli dell'ASP [OS-29]; caldo, meduse e ricci in spiaggia con i bagnini [OS-30]; gli incidenti stradali [OS-31]; Capodanno e i feriti lievi, in collegamento con lo studio dei fuochi [OS-32]; il malore da sostanze senza istruzioni, con il servizio per le dipendenze [OS-33].
+✅ I casi di ogni giorno generati dalla vita della città, con i residenti che si ricoverano e tornano col gesso [OS-17]; il cibo che invecchia, il frigorifero e i controlli dell'ASP, solo sui carretti inventati delle spiagge [OS-29]; caldo, meduse e ricci con i bagnini e la cassetta di primo soccorso [OS-30]; gli incidenti stradali con il motorino a terra [OS-31]; Capodanno con i soli casi lievi e il messaggio di prudenza [OS-32] (26 dicembre 2026, vedi [SANITA.md](SANITA.md)).
+⏳ Il malore da sostanze senza istruzioni ✅, con il servizio per le dipendenze [OS-33].
 
 **Reparti e reti** [OS-20…OS-24]
 ⏳ La chirurgia come momento rispettoso, dal punto di vista del paziente [OS-20]; nascere a Trapani [OS-21]; la rete dell'infarto con l'elettrocardiogramma a bordo e la UTIC [OS-22]; l'ictus e la stroke unit [OS-23]; il trauma grave e il trasferimento all'hub di Palermo [OS-24].

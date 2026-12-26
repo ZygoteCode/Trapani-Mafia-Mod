@@ -22,7 +22,13 @@ import java.util.UUID;
  * faster; the shade of a doorway, the inside of a bar or the sea take it away, and a granita keeps it off for a while. The town knows it: at those hours
  * the old are in, the shutters are half closed.
  */
-final class Calore {
+public final class Calore {
+	/** Whoever has stayed in the sun of the controra too long (phase 27 [OS-30]): after how many seconds one is told, after how many it is a stroke. */
+	private static final int AVVISO = 95, COLPO = 170;
+	private static final Map<UUID, Integer> AL_SOLE = new HashMap<>();
+	public static volatile java.util.function.Consumer<ServerPlayer> colpo = p -> {
+	};
+
 	static final double FROM = 13, TO = 16.5;
 	static final float EXHAUSTION = 0.06f;
 	static final long GRANITA_TICKS = 20 * 60 * 8;
@@ -70,7 +76,15 @@ final class Calore {
 			}
 			if (!hot || p.isCreative() || p.isSpectator() || p.isInWater() || !city.canSeeSky(p.blockPosition().above())
 					|| COOL_UNTIL.getOrDefault(p.getUUID(), Long.MIN_VALUE) > now) {
+				AL_SOLE.computeIfPresent(p.getUUID(), (k, s) -> s <= 4 ? null : s - 4);
 				continue;
+			}
+			int sun = AL_SOLE.merge(p.getUUID(), 1, Integer::sum);
+			if (sun == AVVISO) {
+				p.sendSystemMessage(Component.translatable("trapani_mafia.calore.testa").withStyle(ChatFormatting.RED));
+			} else if (sun >= COLPO) {
+				AL_SOLE.remove(p.getUUID());
+				colpo.accept(p);
 			}
 			p.causeFoodExhaustion(EXHAUSTION);
 			if (WARNED.getOrDefault(p.getUUID(), Long.MIN_VALUE) != day) {
