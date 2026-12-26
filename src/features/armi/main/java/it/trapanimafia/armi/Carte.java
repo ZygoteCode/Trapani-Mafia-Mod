@@ -11,6 +11,7 @@ import net.minecraft.server.level.ServerPlayer;
 final class Carte {
 	private static AttachmentType<Documenti> documenti;
 	private static AttachmentType<Pratiche> pratiche;
+	private static AttachmentType<Quaderno> quaderno;
 
 	private Carte() {
 	}
@@ -18,6 +19,16 @@ final class Carte {
 	static void register() {
 		documenti = AttachmentRegistry.create(TrapaniIds.id("armi_documenti"), b -> b.persistent(Documenti.CODEC).copyOnDeath());
 		pratiche = AttachmentRegistry.create(TrapaniIds.id("armi_pratiche"), b -> b.persistent(Pratiche.CODEC).copyOnDeath());
+		quaderno = AttachmentRegistry.create(TrapaniIds.id("armi_quaderno"), b -> b.persistent(Quaderno.CODEC).copyOnDeath());
+	}
+
+	static Quaderno quaderno(ServerPlayer p) {
+		return quaderno == null ? Quaderno.BIANCO : p.getAttachedOrElse(quaderno, Quaderno.BIANCO);
+	}
+
+	static void salva(ServerPlayer p, Quaderno q) {
+		p.setAttached(quaderno, q);
+		Pagine.rinfresca(p, "documenti");
 	}
 
 	static Pratiche pratiche(ServerPlayer p) {

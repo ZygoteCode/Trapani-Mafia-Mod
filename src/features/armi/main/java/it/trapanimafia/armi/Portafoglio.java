@@ -51,6 +51,7 @@ final class Portafoglio {
 					case "caccia" -> PaginaDocumenti.percorso("caccia", caccia(d, day), (step, w) -> daQui(p, "caccia", step, w));
 					case "tiro" -> PaginaDocumenti.percorso("tiro", tiro(d, day), (step, w) -> daQui(p, "tiro", step, w));
 					case "regole" -> PaginaDocumenti.regole();
+					case "quaderno" -> PaginaLuoghi.quaderno(Carte.quaderno(p));
 					default -> prima(p, d, day, on);
 				};
 			}
@@ -61,7 +62,7 @@ final class Portafoglio {
 					Pagine.apri(p, "documenti:");
 				} else if (!Parte.MODULO.acceso()) {
 					return;
-				} else if (action.startsWith("carta/") || action.equals("caccia") || action.equals("tiro") || action.equals("regole") || action.startsWith("manuale")) {
+				} else if (action.startsWith("carta/") || action.equals("caccia") || action.equals("tiro") || action.equals("regole") || action.equals("quaderno") || action.startsWith("manuale")) {
 					Pagine.apri(p, "documenti:" + action);
 				} else if (action.startsWith("stampa/")) {
 					stampa(p, documento(action.substring(7)));

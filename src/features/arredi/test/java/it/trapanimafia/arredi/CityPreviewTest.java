@@ -112,6 +112,7 @@ class CityPreviewTest {
 			return chunk == null ? net.minecraft.world.level.block.Blocks.AIR.defaultBlockState() : chunk.getBlockState(p);
 		};
 		int changed = 0;
+		LotLife.armeriaChiusa = (where, day) -> false; // the module of weapons is not here to say so
 		// in the towns of the province many houses are shut (phase 20 [PV-16])
 		var people = it.trapanimafia.provincia.StatoProvincia.nuovo(now.day());
 		if (System.getenv("TRAPANI_EURO") != null) { // the houses of the calls have their own boards

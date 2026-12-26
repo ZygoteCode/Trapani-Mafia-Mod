@@ -14,6 +14,8 @@ public enum Trade {
 	WORKSHOP, FLOWERS, VARIOUS,
 	/** Those the map does not have ({@link it.trapanimafia.world.gen.OurPlaces}): where the pensioners play cards, the newspaper, the desk against the racket. */
 	CLUB, NEWSROOM, ANTIRACKET,
+	/** The gunsmith's (phase 29 [AR-12]): shut cabinets, a register, and never a weapon in the window. */
+	ARMERIA,
 	/** What becomes of the properties confiscated from the organisations ({@link it.trapanimafia.world.live.Restituiti}): help with the homework, a library, a place for the young, one for the old, a cooperative. */
 	DOPOSCUOLA, BIBLIOTECA, GIOVANI, ANZIANI, COOPERATIVA;
 
@@ -84,7 +86,7 @@ public enum Trade {
 			case ELECTRONICS -> "elettro";
 			case RESTAURANT, FISH, MEAT, CLUB -> "tendina";
 			case TOBACCO, FURNITURE, VARIOUS -> "ceramiche";
-			case BARBER, COUNTERS, OFFICE, CLINIC, LAUNDRY, GYM, NEWSROOM, ANTIRACKET -> "tende";
+			case BARBER, COUNTERS, OFFICE, CLINIC, LAUNDRY, GYM, NEWSROOM, ANTIRACKET, ARMERIA -> "tende";
 			case POLICE, CASERMA, OSPEDALE, TOWNHALL, COURT, HOTEL, SCHOOL, MUSEUM, DOPOSCUOLA, BIBLIOTECA, GIOVANI, ANZIANI, COOPERATIVA -> null;
 		};
 	}

@@ -45,6 +45,37 @@ final class Uffici {
 		return uno(o, day) && hour >= h(o, "dalle") && hour < h(o, "alle") || CityCalendar.weekday(day) == 5 && hour >= h(o, "sabato_dalle") && hour < h(o, "sabato_alle");
 	}
 
+	/** The race at the paper: every Sunday morning, but for the holidays. */
+	static boolean gara(long day) {
+		return CityCalendar.weekday(day) == 6 && !CityCalendar.solemn(day) && !CityCalendar.holiday(day);
+	}
+
+	static boolean gara(long day, double hour) {
+		JsonObject o = Dati.leggi("pratiche").getAsJsonObject("gara");
+		return gara(day) && hour >= h(o, "dalle") && hour < h(o, "alle");
+	}
+
+	/** The field of the clays: Saturdays, and Sunday mornings. */
+	static boolean piattelli(long day, double hour) {
+		if (CityCalendar.solemn(day) || CityCalendar.holiday(day)) {
+			return false;
+		}
+		JsonObject o = Dati.leggi("pratiche").getAsJsonObject("piattelli");
+		int week = CityCalendar.weekday(day);
+		return week == 5 && (hour >= h(o, "sabato_dalle") && hour < h(o, "sabato_alle") || hour >= h(o, "sabato_ancora_dalle") && hour < h(o, "sabato_ancora_alle")) || week == 6 && hour >= h(o, "domenica_dalle") && hour < h(o, "domenica_alle");
+	}
+
+	/** Its races: the Sundays of spring. */
+	static boolean garaPiattelli(long day) {
+		JsonObject o = Dati.leggi("pratiche").getAsJsonObject("piattelli");
+		int c = CityCalendar.cycleDay(day);
+		return gara(day) && c >= o.get("gara_dal").getAsInt() && c <= o.get("gara_al").getAsInt();
+	}
+
+	static boolean garaPiattelli(long day, double hour) {
+		return garaPiattelli(day) && piattelli(day, hour);
+	}
+
 	/** The next day the section opens, from a day on, and its first hour. */
 	static double[] prossima(long day, double hour) {
 		for (long d = day; ; d++) {

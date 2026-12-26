@@ -68,7 +68,19 @@ public final class Messaggi {
 		}
 	}
 
+	/** Server -> client: how it is going: 0 nothing to show, 1 a sheet of paper, 2 the same in a race, 3 clays, 4 clays in a race; for a sheet where each has gone, two numbers a shot in hundredths of its outer ring, for clays 1 for a hit and 0 for a miss. */
+	public record Punti(int cosa, java.util.List<Integer> dati, int totale, int quanti) implements CustomPacketPayload {
+		public static final Type<Punti> TYPE = new Type<>(TrapaniIds.id("armi_punti"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, Punti> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Punti::cosa, ByteBufCodecs.INT.apply(ByteBufCodecs.list(64)), Punti::dati, ByteBufCodecs.VAR_INT, Punti::totale, ByteBufCodecs.VAR_INT, Punti::quanti, Punti::new);
+
+		@Override
+		public Type<Punti> type() {
+			return TYPE;
+		}
+	}
+
 	static void register() {
+		PayloadTypeRegistry.clientboundPlay().register(Punti.TYPE, Punti.CODEC);
 		PayloadTypeRegistry.serverboundPlay().register(Lascia.TYPE, Lascia.CODEC);
 		PayloadTypeRegistry.serverboundPlay().register(Carica.TYPE, Carica.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(Partito.TYPE, Partito.CODEC);

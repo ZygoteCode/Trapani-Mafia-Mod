@@ -808,7 +808,7 @@ Un modulo con interruttori (`armi.*`, spento nella build pubblica e nella modali
 ✅ (26 dicembre 2026, v0.11.0; [ARMI.md](ARMI.md); prezzi e tempi di gioco, `verificato: false`) L'esame di abilitazione venatoria, la visita medica, la pratica in Questura con gli accertamenti dei Carabinieri [AR-8, AR-9, AR-10]; la catena dell'uso sportivo con la sezione del Tiro a Segno, il corso di sicurezza e il certificato [AR-11, AR-16]. Scelte: l'esame si fa nell'aula della sezione di tiro, luogo inventato, perché l'indirizzo vero della commissione di Trapani non è stato trovato; più di duecento domande, una parte generate dalla tabella degli animali.
 
 **I luoghi**
-⏳ L'armeria con licenza, il registro e gli orari [AR-12]; la sezione del Tiro a Segno e il poligono con il direttore di tiro [AR-13]; le gare di tiro a segno e il campo di tiro a volo [AR-14, AR-15].
+✅ (26 dicembre 2026, v0.11.0; [ARMI.md](ARMI.md); prezzi, orari e punteggi di gioco, `verificato: false`) L'armeria con licenza, il registro e gli orari [AR-12]: tre, a Trapani, Marsala e Alcamo; la sezione del Tiro a Segno e il poligono con il direttore di tiro [AR-13]; le gare di tiro a segno e il campo di tiro a volo [AR-14, AR-15]. Scelte: tutti luoghi inventati, con nomi controllati; con il modulo spento non vengono generati; si vince solo stima, una coppa e una coccarda; ai piattelli si va con il proprio fucile. Il furto in un'armeria arriva con le indagini [AR-30].
 
 **Casa, trasporto, famiglia**
 ⏳ La denuncia di detenzione entro tre giorni, la custodia in casa, il trasporto con il posto di blocco [AR-17, AR-18, AR-19]; il fucile del nonno e il prestito tra amici [AR-20, AR-21].

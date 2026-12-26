@@ -9,6 +9,8 @@ public final class ArmiSuoni {
 	public static SoundEvent TIRO, CACCIA, OVATTATO;
 	/** In the offices: the stamp, a sheet of paper, the note of the visit. */
 	static SoundEvent TIMBRO, FOGLIO, TONO;
+	/** In the field of the clays: the arm of the machine, a clay in pieces. */
+	static SoundEvent MACCHINA, PIATTELLO;
 	static SoundEvent SICURA, VUOTO, APRE, CHIUDE, INFILA, VIA, DENTRO, BOSSOLO, SCATTI;
 
 	private ArmiSuoni() {
@@ -30,5 +32,7 @@ public final class ArmiSuoni {
 		TIMBRO = TrapaniSounds.register("timbro_ufficio");
 		FOGLIO = TrapaniSounds.register("foglio_esame");
 		TONO = TrapaniSounds.register("tono_visita");
+		MACCHINA = TrapaniSounds.register("macchina_piattelli");
+		PIATTELLO = TrapaniSounds.register("piattello_rotto");
 	}
 }

@@ -204,6 +204,6 @@ class ArmiBaseTest {
 				n++;
 			}
 		}
-		assertEquals(21, n);
+		assertEquals(23, n);
 	}
 }

@@ -69,7 +69,7 @@ final class PaginaDocumenti {
 		}
 		PaginaUffici.inCorso(w, q, day);
 		registrate(w, d, day);
-		w.riga().tasto(t("tasto.caccia"), "documenti:caccia").tasto(t("tasto.tiro"), "documenti:tiro").tasto(t("tasto.regole"), "documenti:regole");
+		w.riga().tasto(t("tasto.caccia"), "documenti:caccia").tasto(t("tasto.tiro"), "documenti:tiro").tasto(t("tasto.quaderno"), "documenti:quaderno").tasto(t("tasto.regole"), "documenti:regole");
 		return w.piccolo(t("nota")).pagina("documenti");
 	}
 

@@ -13,6 +13,50 @@ final class MiraDisegnata {
 	private MiraDisegnata() {
 	}
 
+	/** How it is going, on the right edge: the sheet with its holes, or the twenty-five clays; the points under it. */
+	static void punti(Tela t, int w, int h, Messaggi.Punti p) {
+		boolean paper = p.cosa() <= 2, race = p.cosa() % 2 == 0;
+		int x = w - 66, y = h / 2 - 44, dark = 0x90101410;
+		t.fill(x - 4, y - 4, x + 62, y + 82, dark);
+		if (race) {
+			t.fill(x - 4, y - 6, x + 62, y - 4, 0xFFF2C14E);
+		}
+		if (paper) {
+			int cx = x + 29, cy = y + 29;
+			t.fill(x, y, x + 58, y + 58, 0xFFF3EFE2);
+			for (int ring = 0; ring < 4; ring++) { // light, dark, light, dark: enough at this size
+				int r = new int[] {26, 13, 7, 3}[ring], c = new int[] {0xFFCFC8B4, 0xFF1E2124, 0xFF4A4E54, 0xFFF3EFE2}[ring];
+				for (int k = -r; k <= r; k++) {
+					int half = (int) Math.round(Math.sqrt(r * r - k * k));
+					t.fill(cx - half, cy + k, cx + half + 1, cy + k + 1, c);
+				}
+			}
+			int n = p.dati().size() / 2;
+			for (int k = 0; k < n; k++) {
+				int hx = cx + Math.round(p.dati().get(2 * k) * 0.26f), hy = cy - Math.round(p.dati().get(2 * k + 1) * 0.26f);
+				hx = Math.clamp(hx, x + 1, x + 56);
+				hy = Math.clamp(hy, y + 1, y + 56);
+				t.fill(hx - 1, hy - 1, hx + 2, hy + 2, k == n - 1 ? 0xFFF0883A : 0xFFC2392E);
+				t.fill(hx, hy, hx + 1, hy + 1, 0xFFFFFFFF);
+			}
+			Component line = Component.literal(n + "/" + p.quanti());
+			t.text(line, x, y + 66, 0xFFB9C4B0);
+		} else {
+			for (int k = 0; k < p.quanti(); k++) {
+				int cx = x + 2 + k % 5 * 11, cy = y + 2 + k / 5 * 11;
+				int c = k >= p.dati().size() ? 0xFF3A3F42 : p.dati().get(k) == 1 ? 0xFFF0883A : 0xFF6E767B;
+				t.fill(cx, cy + 2, cx + 9, cy + 6, c);
+				t.fill(cx + 2, cy, cx + 7, cy + 2, c);
+				if (k == p.dati().size()) { // the one that is next
+					t.fill(cx, cy + 7, cx + 9, cy + 8, 0xFFF2C14E);
+				}
+			}
+			t.text(Component.literal(p.dati().size() + "/" + p.quanti()), x, y + 66, 0xFFB9C4B0);
+		}
+		Component total = Component.literal(String.valueOf(p.totale()));
+		t.text(total, x + 58 - t.width(total), y + 66, 0xFFF2C14E);
+	}
+
 	static void disegna(Tela t, int w, int h, Quadro q) {
 		int dark = 0x90101410, ink = 0xFFE8F2D8;
 		if (!q.custodia) { // one small upright mark for each, full or empty

@@ -72,6 +72,12 @@ public final class TrapaniConfig {
 		}
 	}
 
+	/** Whether the places of the module of weapons are there at all (phase 29 [AR-1]): asked when ground that nobody has seen yet is made; what has been made stays, shut. */
+	public static boolean armi() {
+		TrapaniConfig c = get();
+		return c.weapons.enabled && !c.weapons.schoolMode && !c.gameplay.schoolMode;
+	}
+
 	/** The hospitals and the 118 (phase 27 [OS-49]); what each player prefers not to see is chosen in the Salute app instead. */
 	public static final class Health {
 		/** In the city one faints instead of dying, and is taken to hospital with everything one had; false: one dies, as Minecraft has it. */

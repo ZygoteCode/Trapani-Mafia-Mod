@@ -17,15 +17,25 @@ import net.minecraft.world.item.ItemStack;
  * @param matricola  0 when nobody has written it anywhere yet
  * @param vuoti      how many empty shells are still in the barrels, until one opens them
  * @param caricatore whether there is a magazine in it
+ * @param sporco     how many have gone since it was cleaned
  */
-public record Carica(int matricola, int colpi, int vuoti, boolean custodia, boolean caricatore) {
+public record Carica(int matricola, int colpi, int vuoti, boolean custodia, boolean caricatore, int sporco) {
+	/** After so many it wants cleaning: now and then one does not go. */
+	public static final int DA_PULIRE = 60;
+
 	/** How it looks: in the hand ready, in its case, open with nothing, one or two in it, without its magazine. The models choose by it (tools/gen_armi.py). */
 	public static final int PRONTA = 0, IN_CUSTODIA = 1, APERTA = 2, SENZA_CARICATORE = 5;
 
-	public static final Carica NUOVA = new Carica(0, 0, 0, true, false);
+	public static final Carica NUOVA = new Carica(0, 0, 0, true, false, 0);
 	static final Codec<Carica> CODEC = RecordCodecBuilder.create(i -> i.group(Codec.INT.optionalFieldOf("matricola", 0).forGetter(Carica::matricola), Codec.INT.optionalFieldOf("colpi", 0).forGetter(Carica::colpi),
-			Codec.INT.optionalFieldOf("vuoti", 0).forGetter(Carica::vuoti), Codec.BOOL.optionalFieldOf("custodia", true).forGetter(Carica::custodia), Codec.BOOL.optionalFieldOf("caricatore", false).forGetter(Carica::caricatore)).apply(i, Carica::new));
-	static final StreamCodec<RegistryFriendlyByteBuf, Carica> STREAM = StreamCodec.composite(ByteBufCodecs.VAR_INT, Carica::matricola, ByteBufCodecs.VAR_INT, Carica::colpi, ByteBufCodecs.VAR_INT, Carica::vuoti, ByteBufCodecs.BOOL, Carica::custodia, ByteBufCodecs.BOOL, Carica::caricatore, Carica::new);
+			Codec.INT.optionalFieldOf("vuoti", 0).forGetter(Carica::vuoti), Codec.BOOL.optionalFieldOf("custodia", true).forGetter(Carica::custodia), Codec.BOOL.optionalFieldOf("caricatore", false).forGetter(Carica::caricatore),
+			Codec.INT.optionalFieldOf("sporco", 0).forGetter(Carica::sporco)).apply(i, Carica::new));
+	static final StreamCodec<RegistryFriendlyByteBuf, Carica> STREAM = StreamCodec.composite(ByteBufCodecs.VAR_INT, Carica::matricola, ByteBufCodecs.VAR_INT, Carica::colpi, ByteBufCodecs.VAR_INT, Carica::vuoti, ByteBufCodecs.BOOL, Carica::custodia, ByteBufCodecs.BOOL, Carica::caricatore, ByteBufCodecs.VAR_INT, Carica::sporco, Carica::new);
+
+	/** One that has nothing to do with how clean it is: a magazine, one of the members. */
+	public Carica(int number, int rounds, int empty, boolean inCase, boolean magazine) {
+		this(number, rounds, empty, inCase, magazine, 0);
+	}
 
 	/** The three data of the things of the module; the second is also that of the boxes and of the magazines, their count. */
 	static DataComponentType<Carica> DATO;
@@ -38,30 +48,38 @@ public record Carica(int matricola, int colpi, int vuoti, boolean custodia, bool
 	}
 
 	public Carica colpi(int n) {
-		return new Carica(matricola, n, vuoti, custodia, caricatore);
+		return new Carica(matricola, n, vuoti, custodia, caricatore, sporco);
 	}
 
 	/** One has gone. */
 	public Carica parte() {
-		return new Carica(matricola, Math.max(0, colpi - 1), vuoti + 1, custodia, caricatore);
+		return new Carica(matricola, Math.max(0, colpi - 1), vuoti + 1, custodia, caricatore, sporco + 1);
 	}
 
 	/** Into its case, with nothing in it, or out of it. */
 	public Carica custodia(boolean in) {
-		return new Carica(matricola, 0, 0, in, false);
+		return new Carica(matricola, 0, 0, in, false, sporco);
 	}
 
 	public Carica matricola(int n) {
-		return new Carica(n, colpi, vuoti, custodia, caricatore);
+		return new Carica(n, colpi, vuoti, custodia, caricatore, sporco);
 	}
 
 	/** A magazine in it, with so many; or none. */
 	public Carica caricatore(boolean in, int n) {
-		return new Carica(matricola, n, 0, custodia, in);
+		return new Carica(matricola, n, 0, custodia, in, sporco);
 	}
 
 	public Carica senzaVuoti() {
-		return new Carica(matricola, colpi, 0, custodia, caricatore);
+		return new Carica(matricola, colpi, 0, custodia, caricatore, sporco);
+	}
+
+	public Carica pulita() {
+		return new Carica(matricola, colpi, vuoti, custodia, caricatore, 0);
+	}
+
+	public boolean daPulire() {
+		return sporco >= DA_PULIRE;
 	}
 
 	/** As it is stamped on it. */

@@ -1,0 +1,318 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/tiro/manichino_giubbotto.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/campo",
+    "particle": "trapani_mafia:block/arredi/campo"
+  },
+  "elements": [
+    {
+      "name": "base_0",
+      "from": [
+        3.6,
+        0.0,
+        6.177
+      ],
+      "to": [
+        12.4,
+        0.8,
+        9.823
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            8,
+            2,
+            10,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            2,
+            10,
+            4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8.45,
+            2.7722,
+            9.55,
+            3.2278
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "base_1",
+      "from": [
+        6.177,
+        0.0,
+        3.6
+      ],
+      "to": [
+        9.823,
+        0.82,
+        12.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            2,
+            10,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            2,
+            10,
+            4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8.7722,
+            2.45,
+            9.2278,
+            3.55
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "base_2",
+      "from": [
+        3.6,
+        0.01,
+        6.177
+      ],
+      "to": [
+        12.4,
+        0.79,
+        9.823
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8.0,
+          0.0,
+          8.0
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            8,
+            2,
+            10,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            2,
+            10,
+            4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8.45,
+            2.7722,
+            9.55,
+            3.2278
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "base_3",
+      "from": [
+        6.177,
+        0.01,
+        3.6
+      ],
+      "to": [
+        9.823,
+        0.81,
+        12.4
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8.0,
+          0.0,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            2,
+            10,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            2,
+            10,
+            4
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8.7722,
+            2.45,
+            9.2278,
+            3.55
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "asta",
+      "from": [
+        7.4,
+        0.8,
+        7.4
+      ],
+      "to": [
+        8.6,
+        12.0,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            2,
+            10,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            2,
+            10,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            2,
+            10,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            2,
+            10,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "bacino",
+      "from": [
+        4.2,
+        12.0,
+        5.8
+      ],
+      "to": [
+        11.8,
+        16.0,
+        10.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            10,
+            6,
+            12
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4,
+            10,
+            6,
+            12
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            4,
+            10,
+            6,
+            12
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            10,
+            6,
+            12
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            4,
+            10,
+            6,
+            12
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            4,
+            10,
+            6,
+            12
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

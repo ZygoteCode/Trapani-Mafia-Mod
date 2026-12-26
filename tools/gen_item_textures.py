@@ -1509,6 +1509,44 @@ def bossolo():
     return s
 
 
+def kit_pulizia():
+    """The cleaning set (phase 29 [AR-12]): a tin with its lid off, a brush, a red cloth, a small bottle of oil."""
+    s = Sprite(2992)
+    for y in range(7, 14):
+        for x in range(2, 14):
+            s.px(x, y, mul((92, 104, 78), 1.15 if y == 7 else 0.82 if x in (2, 13) or y == 13 else 1.0))
+    for x in range(3, 13):
+        s.px(x, 8, (54, 60, 46))
+    for y in range(2, 8):
+        s.px(5, y, (178, 134, 82)); s.px(6, y, (150, 108, 62))
+    for x, y in ((4, 1), (5, 1), (6, 1), (7, 1), (4, 2), (7, 2)):
+        s.px(x, y, (216, 176, 78))
+    for y in range(3, 8):
+        for x in (9, 10):
+            s.px(x, y, mul((226, 178, 62), 1.1 if x == 9 else 0.85))
+    s.px(9, 2, (40, 42, 46)); s.px(10, 2, (40, 42, 46))
+    for x, y in ((11, 6), (12, 6), (12, 7), (13, 7), (11, 7), (13, 8), (14, 8), (14, 9)):
+        s.px(x, y, (196, 56, 48) if (x + y) % 2 else (232, 224, 208))
+    s.outline((40, 44, 34))
+    return s
+
+
+def coccarda_gara():
+    """The rosette of a Sunday race (phase 29 [AR-14]): the circles of the target in the middle, two ribbons."""
+    s = Sprite(2993)
+    for x, y in ((5, 10), (5, 11), (4, 12), (4, 13), (5, 12), (5, 13), (6, 11), (6, 12)):
+        s.px(x, y, (52, 88, 138))
+    for x, y in ((10, 10), (10, 11), (11, 12), (11, 13), (10, 12), (10, 13), (9, 11), (9, 12)):
+        s.px(x, y, (194, 57, 46))
+    for y in range(1, 11):
+        for x in range(3, 13):
+            r = math.hypot(x - 7.5, y - 5.5)
+            if r <= 5:
+                s.px(x, y, (194, 57, 46) if r < 1 else (246, 243, 232) if r < 2.2 else (36, 38, 42) if r < 3.2 else mul((226, 186, 72), 1.12 if (x + y) % 2 else 0.88))
+    s.outline((70, 48, 24))
+    return s
+
+
 def libretto(seed, cover):
     """A licence (phase 29 [AR-4]): the small booklet with its photograph, the band of three colours."""
     s = Sprite(seed)
@@ -1701,7 +1739,7 @@ ITEMS = {
     "events": {"cartolina_liberty": cartolina_liberty, "pacco_consegna": pacco_consegna},
     "forze": {"cartolina_repubblica": cartolina_repubblica, "cartolina_giuramento": cartolina_giuramento, "aeroplanino_carta": aeroplanino_carta, "nastro_zefira": nastro_zefira, "fucile_addestramento": fucile_addestramento, "brevetto_volo": lambda: attestato(2819, (232, 116, 40)), "brevetto_mare": lambda: attestato(2820, (34, 58, 92)), "tessera_operatore": tessera_operatore, "attestato_servizio_civile": lambda: attestato(2814, (47, 111, 168)),
               "attestato_protezione_civile": lambda: attestato(2815, (224, 123, 44))},
-    "armi": {"fucile_caccia": fucile_caccia, "carabina_tiro": carabina_tiro, "pistola_tiro": pistola_tiro, "custodia_lunga_icona": lambda: custodia(True), "custodia_corta_icona": lambda: custodia(False), "caricatore_tiro": caricatore_tiro, "bossolo": bossolo,
+    "armi": {"fucile_caccia": fucile_caccia, "carabina_tiro": carabina_tiro, "pistola_tiro": pistola_tiro, "custodia_lunga_icona": lambda: custodia(True), "custodia_corta_icona": lambda: custodia(False), "caricatore_tiro": caricatore_tiro, "bossolo": bossolo, "kit_pulizia": kit_pulizia, "coccarda_gara": coccarda_gara,
              "scatola_tiro": lambda: scatola_colpi(2907, (217, 205, 176), (62, 108, 148), False), "scatola_caccia": lambda: scatola_colpi(2908, (201, 168, 118), (78, 122, 62), True),
              "carta_porto_caccia": lambda: libretto(2910, (64, 104, 62)), "carta_porto_sportivo": lambda: libretto(2911, (52, 78, 122)), "carta_abilitazione": lambda: attestato(2912, (78, 122, 62)), "carta_maneggio": lambda: attestato(2913, (62, 108, 148)),
              "carta_certificato_medico": lambda: foglio_timbrato(2914, (62, 120, 170)), "carta_nulla_osta": lambda: foglio_timbrato(2917, (176, 52, 44), (52, 78, 122)), "carta_trasporto": lambda: foglio_timbrato(2918, (176, 52, 44), (226, 150, 170)),

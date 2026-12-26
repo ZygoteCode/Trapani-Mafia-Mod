@@ -6,6 +6,7 @@ import it.trapanimafia.residents.ResidentsFeature;
 import it.trapanimafia.residents.entity.CittadinoEntity;
 import it.trapanimafia.residents.model.Abito;
 import it.trapanimafia.residents.model.Gesto;
+import it.trapanimafia.residents.model.Profession;
 import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.residents.sim.Paesani;
 import it.trapanimafia.residents.sim.Seating;
@@ -37,7 +38,7 @@ public final class Custodi {
 	private static final int LASCIA = 110;
 
 	/** Who may be asked: a grown-up of the place, free, of no family and no force. */
-	public static final Predicate<Resident> ADULTI = r -> r.faction.isEmpty() && !r.profession().lawEnforcement() && r.identity().age() >= 24 && r.identity().age() <= 68;
+	public static final Predicate<Resident> ADULTI = r -> r.faction.isEmpty() && !r.profession().lawEnforcement() && r.profession() != Profession.PRETE && r.identity().age() >= 24 && r.identity().age() <= 68;
 
 	private Custodi() {
 	}

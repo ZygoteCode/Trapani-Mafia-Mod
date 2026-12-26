@@ -509,6 +509,18 @@ final class Shops {
 				f.hang("orologio_parete", 2, (i, d) -> 1);
 				f.hang("carta_geografica", 2, (i, d) -> 1);
 			}
+			case ARMERIA -> {
+				// everything that needs a licence is behind steel; what one sees is what anybody may buy
+				Piece[] c = counter(new String[] {"cassa_bar", "banco_armeria", "banco_armeria"}, "armadio_armeria", 2, room ? 5 : 3);
+				on(c, 2, "registro_armeria");
+				walls("armadio_armeria", Math.min(5, size / 9));
+				walls("scaffale_armeria", Math.min(8, size / 6));
+				alone("manichino_giubbotto", room ? 2 : 1);
+				f.hang("avviso_armeria", 2, (i, d) -> 2);
+				f.hang("orologio_parete", 2, (i, d) -> 1);
+				seats();
+				plant();
+			}
 			case ANTIRACKET -> {
 				// a table to listen at, before the desk where a complaint is written
 				Piece table = f.table("tavolo_fiori", "sedia_moderna", 4);

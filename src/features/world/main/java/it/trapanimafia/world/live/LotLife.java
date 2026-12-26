@@ -292,6 +292,11 @@ public final class LotLife {
 		return shut;
 	}
 
+	/** The hours of a gunsmith's (phase 29 [AR-12]). */
+	public static final double[] ORE_ARMERIA = {9, 13, 16, 19.5};
+	/** Whether a gunsmith's is shut all day: on Sundays, and when somebody has come to count; the module of weapons says so, and until it does they are always shut. */
+	public static volatile java.util.function.BiPredicate<Integer, Long> armeriaChiusa = (where, day) -> true;
+
 	/** Whether the business on the ground floor is open, {@code late} hours after it closes still counting as open. */
 	private boolean open(Moment m, double late) {
 		double own = Math.floorMod(seed, 100L) / 100.0 * 0.2 - 0.1; // nobody looks at the clock to the minute
@@ -300,6 +305,7 @@ public final class LotLife {
 			case CLUB -> new double[] {9, 12.6, 15.5, 20.6};
 			case NEWSROOM -> new double[] {9, 21};
 			case ANTIRACKET -> CityCalendar.weekday(m.day) >= 5 ? new double[] {} : new double[] {9, 13, 16, 19};
+			case ARMERIA -> armeriaChiusa.test(doorX * 31 + doorZ, m.day) ? new double[] {} : ORE_ARMERIA;
 			default -> null;
 		};
 		if (hours != null) {

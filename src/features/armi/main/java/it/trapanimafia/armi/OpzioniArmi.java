@@ -81,13 +81,30 @@ final class OpzioniArmi implements DialogueOptions.Provider {
 			out.add(o("candidato", 0));
 		} else if (part.equals("segreteria")) {
 			out.add(o("segreteria", 0));
-			out.add(o("segreteria_chi", 1));
+			out.add(o("gara_carta", 1));
+			out.add(o("segreteria_chi", 2));
 		} else if (part.equals("direttore")) {
-			out.add(o("corso", 0));
-			out.add(o("regole", 1));
-			out.add(o("direttore_perche", 2));
+			out.add(o("linea", 0));
+			out.add(o("corso", 1));
+			out.add(o("regole", 2));
+			out.add(o("direttore_perche", 3));
 		} else if (part.startsWith("socio/")) {
 			out.add(o("socio", 0));
+		} else if (part.startsWith("pubblico/")) {
+			out.add(o("pubblico", 0));
+		} else if (Ventobasso.parte(r.id()).equals("segreteria")) {
+			out.add(o("piattelli", 0));
+			out.add(o("gara_piattelli", 1));
+			out.add(o("circolo_cucina", 2));
+		} else if (Ventobasso.parte(r.id()).equals("direttore")) {
+			out.add(o("piattelli", 0));
+			out.add(o("piattelli_come", 1));
+		} else if (Ventobasso.parte(r.id()).startsWith("tavola/")) {
+			out.add(o("tavola", 0));
+		} else if (Armerie.sua(r.id()) != null) {
+			out.add(o("armeria", 0));
+			out.add(o("armeria_curiosa", 1));
+			out.add(o("armeria_prima", 2));
 		} else if (Licenze.CUSTODE.equals(Custodi.chiave(r.id()))) {
 			out.add(o("licenze", 0));
 			out.add(o("licenze_quanto", 1));
@@ -127,6 +144,45 @@ final class OpzioniArmi implements DialogueOptions.Provider {
 			}
 			case "segreteria_chi" -> {
 				return r("segreteria.chi." + one);
+			}
+			case "linea" -> {
+				TrapaniScheduler.later(12, s -> Pagine.mostra(p, "linea:"));
+				return chiude("direttore.linea");
+			}
+			case "gara_carta", "gara_piattelli" -> {
+				String which = id.substring(10);
+				TrapaniScheduler.later(12, s -> Pagine.mostra(p, "gara:" + which + "/iscrizione"));
+				return chiude("gara.dice." + which);
+			}
+			case "pubblico" -> {
+				return r("pubblico." + one);
+			}
+			case "piattelli" -> {
+				TrapaniScheduler.later(12, s -> Pagine.mostra(p, "piattelli:"));
+				return chiude("circolo.dice");
+			}
+			case "piattelli_come" -> {
+				return r("circolo.come." + one);
+			}
+			case "circolo_cucina" -> {
+				return r("circolo.cucina." + one);
+			}
+			case "tavola" -> {
+				return r("circolo.tavola." + Math.floorMod(r.id().hashCode() + (int) day, 5));
+			}
+			case "armeria" -> {
+				Armerie.Bottega b = Armerie.sua(r.id());
+				if (b == null) {
+					return null;
+				}
+				TrapaniScheduler.later(12, s -> Pagine.mostra(p, "armeria:" + b.id()));
+				return chiude("armiere.prego." + one);
+			}
+			case "armeria_curiosa" -> {
+				return r("armiere.curiosa." + one);
+			}
+			case "armeria_prima" -> {
+				return r("armiere.prima");
 			}
 			case "corso" -> {
 				String how = Corso.presenta(p);

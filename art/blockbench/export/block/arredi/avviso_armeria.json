@@ -1,0 +1,150 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "trapani_mafia:block/arredi/campo",
+		"1": "trapani_mafia:block/arredi/piattelli_scritte",
+		"particle": "trapani_mafia:block/arredi/campo"
+	},
+	"elements": [
+		{
+			"name": "cornice_000",
+			"from": [
+				0.6,
+				0.6,
+				15.2
+			],
+			"to": [
+				15.4,
+				15.4,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						2,
+						8,
+						4
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						6,
+						2,
+						8,
+						4
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						6,
+						2,
+						8,
+						4
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						6,
+						2,
+						8,
+						4
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						6,
+						2,
+						8,
+						4
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						6,
+						2,
+						8,
+						4
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "foglio_00",
+			"from": [
+				1,
+				1,
+				15
+			],
+			"to": [
+				15,
+				15,
+				15.2
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						3.5,
+						7.75,
+						7
+					],
+					"texture": "#1"
+				},
+				"east": {
+					"uv": [
+						6,
+						4,
+						8,
+						6
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						6,
+						4,
+						8,
+						6
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						6,
+						4,
+						8,
+						6
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						6,
+						4,
+						8,
+						6
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						6,
+						4,
+						8,
+						6
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

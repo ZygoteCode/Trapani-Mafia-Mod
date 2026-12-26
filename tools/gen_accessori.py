@@ -228,6 +228,19 @@ def cuffie_antirumore():
 
 
 @thing
+def cuffie_tiro():
+    """For the range (phase 29 [AR-12, AR-13]): orange cups and a pair of clear yellow glasses, that nobody goes to the benches without."""
+    t = headset("cuffie_tiro", 2990, "#E8762C", "#2B2E33", "#1F2124", 2.3)
+    frame = plain("#24262B")
+    for n, x in enumerate((-3.7, 0.5)):
+        t.box("lente_%d" % n, (x, 3.1, -4.6), (3.2, 2.0, 0.3), lambda side, i, j, w, h: shade(hexc("#EFC94C"), 1.25 if (i, j) in ((0, 0), (1, 0)) else 0.94 + 0.05 * ((i + j) % 2)))
+        t.box("sopra_%d" % n, (x - 0.1, 5.0, -4.7), (3.4, 0.4, 0.5), frame)
+    for n, x in enumerate((-4.35, 4.0)):
+        t.box("stanghetta_%d" % n, (x, 4.7, -4.5), (0.35, 0.5, 2.6), frame)
+    return t
+
+
+@thing
 def cuffie_musica():
     return headset("cuffie_musica", 2116, "#E06A5A", "#F0EEE8", "#33343A", 1.3)
 
@@ -1847,7 +1860,7 @@ def hanging(high, size, forward=0.0):
 
 ON_HEAD = display(gui={"rotation": [24, 214, 0], "translation": [0, -2.5, 0], "scale": [0.85, 0.85, 0.85]}, head={"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]})
 WORN = ("fez_bersagliere", "cappello_piumato", "berretto_mimetico", "elmetto_esercitazione", "bustina_aviere", "berretto_marinaio", "cuffia_sala", "casco_volo", "cappello_paglia", "velo_sposa", "velo_suora", "berretto_vigile", "berretto_carabiniere", "berretto_polizia", "berretto_finanza", "berretto_marina", "berretto_banda", "cappello_capitano", "elmetto_cantiere", "elmo_pompiere", "elmo_maschera", "berretto_vvf", "coperta_spalle", "berretto_lana", "cappello_viaggio", "cappellino_rosso",
-        "cappellino_blu", "cuffie_antirumore", "cuffie_musica", "maschera", "sciarpa_granata", "cappellino_festa", "occhiali_tarocchi", "cuffie_tarocche")
+        "cappellino_blu", "cuffie_antirumore", "cuffie_tiro", "cuffie_musica", "maschera", "sciarpa_granata", "cappellino_festa", "occhiali_tarocchi", "cuffie_tarocche")
 LYING = (90, 0, 0)  # what one carries flat: its top looks up while the arm hangs
 DISPLAY = {
     **{name: ON_HEAD for name in WORN},

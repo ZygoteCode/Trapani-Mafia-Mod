@@ -121,17 +121,19 @@ def uniforms():
     epaulettes(l, (32, 38, 60))
     add("guardia_costiera", l, cold=[uniform_jacket(Layer("divisa_guardia_costiera_giacca"), dyed((32, 38, 60), 3), GOLD)])
 
-    def coat(name, mark):
+    def coat(name, mark, cloth=WHITE, lapel=(206, 206, 202)):
         l = Layer(name)
-        white = dyed(WHITE, 3)
+        white = dyed(cloth, 3)
         l.part("jacket", lambda side, i, j, w, h: None if side == "down" or side == "front" and i in (3, 4) else white(side, i, j, w, h))
         sleeves(l, white, 12, "right_sleeve")
         l.part("gonna", where(lambda side, i, j, w, h: side != "down" and j < 6 and not (side == "front" and i in (3, 4)), white))
-        l.rows("jacket", "front", 1, 0, ["L    L", " L  L "], {"L": (206, 206, 202)})
+        l.rows("jacket", "front", 1, 0, ["L    L", " L  L "], {"L": lapel})
         mark(l)
         return l
     add("medico", coat("divisa_medico", lambda l: l.rows("jacket", "front", 2, 0, ["k  k", "k  k", " kk ", "  k ", "  s "], {"k": (52, 56, 64), "s": SILVER})), keeps="sopra sotto scarpe", parts=("gonna",))
     add("farmacista", coat("divisa_farmacista", lambda l: l.rows("jacket", "front", 5, 2, [" g ", "ggg", " g "], {"g": (40, 150, 84)})), keeps="sopra sotto scarpe", parts=("gonna",))
+    # the shop coat of who keeps a register: a pencil and a folding rule in the pocket (phase 29 [AR-12])
+    add("armiere", coat("divisa_armiere", lambda l: l.rows("jacket", "front", 5, 2, ["pr ", "ddd", "ddd"], {"p": (222, 170, 60), "r": (236, 226, 196), "d": (88, 94, 92)}), (118, 126, 122), (92, 98, 96)), keeps="sopra sotto scarpe", parts=("gonna",))
     scrubs = dyed((122, 184, 204), 4)
     l = trousers(Layer("divisa_infermiere"), scrubs, (238, 238, 234))
     l.part("body", scrubs)

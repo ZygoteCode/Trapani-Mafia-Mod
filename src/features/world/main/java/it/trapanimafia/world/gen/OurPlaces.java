@@ -18,7 +18,7 @@ import java.util.Map;
 /**
  * The places of the game that the map does not have: the clubs where the pensioners play cards, the newsroom of the Gazzetta
  * della Falce, the desk against the racket (docs/studi/BLOCCHI_ARREDI_PERSONAGGI.md, 3.6 and 3.9). Each takes the ground floor
- * nearest to a point among those where the map knows of no business: their names, and that they are there, are ours. Pure.
+ * nearest to a point among those where the map knows of no business: their names, and that they are there, are ours. The gunsmiths of phase 29 are there only where the module of weapons is on. Pure.
  */
 public final class OurPlaces {
 	/** @param lot the lot of the building whose ground floor it has, {@code doorX, doorZ} its door */
@@ -45,10 +45,15 @@ public final class OurPlaces {
 			// the depot of the couriers where a player takes a round (phase 19 [UL-40]), towards the port; last, as above
 			new Wish(Trade.OFFICE, "Spedizioni Ponente", 1100, 250),
 			// the counter of the Chamber of Commerce (phase 25 [IT-54]), in Corso Italia as the real one; which door is ours; last, as above
-			new Wish(Trade.OFFICE, "Camera di Commercio", 60, 292));
+			new Wish(Trade.OFFICE, "Camera di Commercio", 60, 292),
+			// the gunsmith's of the game (phase 29 [AR-12]), in the new town; last, as above
+			new Wish(Trade.ARMERIA, "Armeria Quattro Canneti", 1240, -230));
+	/** Those of the other towns: a square of the province has the ones whose point is in it. */
+	private static final List<Wish> PROVINCIA = List.of(new Wish(Trade.ARMERIA, "Armeria del Ginepro", -7400, 24420), new Wish(Trade.ARMERIA, "Armeria Mandorlaia", 39560, 5430));
 	private static final int FAR = 120;
 
-	private record Known(List<Place> list, Map<Long, Place> byLot) {
+	/** @param senza the list without the gunsmiths, for where the module of weapons is off */
+	private record Known(List<Place> list, List<Place> senza, Map<Long, Place> byLot) {
 	}
 
 	private static final Derivato<Known> KEPT = new Derivato<>(OurPlaces::choose);
@@ -60,18 +65,20 @@ public final class OurPlaces {
 		return KEPT.of(data, index);
 	}
 
-	/** The wishes are of the city: a square of the province has none of them. */
 	private static Known choose(CityData data, CityIndex index) {
 		List<Place> list = new ArrayList<>();
 		Map<Long, Place> by = new HashMap<>();
-		for (Wish w : data.city() ? WISHES : List.<Wish>of()) {
+		for (Wish w : data.city() ? WISHES : PROVINCIA) {
+			if (!data.inRegion(w.x, w.z)) {
+				continue;
+			}
 			Place p = find(data, index, w, by);
 			if (p != null) {
 				list.add(p);
 				by.put(key(p.building, p.lot), p);
 			}
 		}
-		return new Known(List.copyOf(list), by);
+		return new Known(List.copyOf(list), list.stream().filter(p -> p.trade != Trade.ARMERIA).toList(), by);
 	}
 
 	private static long key(int building, int lot) {
@@ -79,12 +86,18 @@ public final class OurPlaces {
 	}
 
 	public static List<Place> all(CityData data, CityIndex index) {
-		return known(data, index).list;
+		return it.trapanimafia.core.TrapaniConfig.armi() ? known(data, index).list : known(data, index).senza;
 	}
 
 	/** The one on the ground floor of a lot, or null. */
 	public static Place at(CityData data, CityIndex index, int building, int lot) {
-		return known(data, index).byLot.get(key(building, lot));
+		Place p = known(data, index).byLot.get(key(building, lot));
+		return p != null && p.trade == Trade.ARMERIA && !it.trapanimafia.core.TrapaniConfig.armi() ? null : p;
+	}
+
+	/** Those of the towns, by their name and near what they are looked for, without reading the map: for who asks the way. */
+	public static List<Place> armerie() {
+		return java.util.stream.Stream.concat(WISHES.stream(), PROVINCIA.stream()).filter(w -> w.trade == Trade.ARMERIA).map(w -> new Place(w.trade, w.name, -1, -1, w.x, w.z)).toList();
 	}
 
 	private static Place find(CityData data, CityIndex index, Wish w, Map<Long, Place> taken) {

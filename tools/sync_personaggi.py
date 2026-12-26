@@ -80,5 +80,6 @@ def sync(item_id):
 
 
 if __name__ == "__main__":
-    done = [sync(f[:-5]) for f in sorted(os.listdir(EXPORT)) if f.endswith(".json") and not f.endswith("_in_mano.json")]  # those are of tools/gen_oggetti.py
+    # those that end so are of tools/gen_oggetti.py, those whose project is not in the folder of the accessories of tools/gen_armi.py
+    done = [sync(f[:-5]) for f in sorted(os.listdir(EXPORT)) if f.endswith(".json") and not f.endswith("_in_mano.json") and os.path.exists(os.path.join(ROOT, "art", "blockbench", "personaggi", f[:-5] + ".bbmodel"))]
     print("synced:", ", ".join(done))

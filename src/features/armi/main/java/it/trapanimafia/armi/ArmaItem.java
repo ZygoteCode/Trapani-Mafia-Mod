@@ -95,6 +95,9 @@ public final class ArmaItem extends Item {
 		Carica c = Carica.di(stack);
 		lines.accept(Component.translatable("trapani_mafia.armi.dice." + id).withStyle(ChatFormatting.GRAY));
 		lines.accept(Component.translatable("trapani_mafia.armi.dice.matricola", c.scritta()).withStyle(ChatFormatting.DARK_GRAY));
+		if (c.daPulire()) {
+			lines.accept(Component.translatable("trapani_mafia.armi.dice.da_pulire").withStyle(ChatFormatting.YELLOW));
+		}
 		lines.accept(Component.translatable(c.custodia() ? "trapani_mafia.armi.dice.custodia" : "trapani_mafia.armi.dice.colpi", c.colpi(), arma().colpi()).withStyle(c.custodia() ? ChatFormatting.DARK_GREEN : ChatFormatting.GOLD));
 	}
 }

@@ -89,4 +89,20 @@ class InMiraTest {
 		assertTrue(disegna(new Quadro(0, 2, false, true, 0, -1, false), "armi_carica").ops.size() < ready);
 		assertEquals(0, disegna(new Quadro(0, 2, true, false, 0, -1, false), "armi_custodia").ops.size(), "in its case there is nothing to say");
 	}
+
+	@Test
+	void theScore() throws Exception {
+		java.util.List<Integer> holes = java.util.List.of(4, 6, -20, 12, 31, -22, 60, 70, -128, 139, 0, 0);
+		int five = 0;
+		for (Object[] one : new Object[][] {{"punti_foglio", new it.trapanimafia.armi.Messaggi.Punti(1, holes, 41, 10)}, {"punti_gara", new it.trapanimafia.armi.Messaggi.Punti(2, java.util.List.of(), 0, 10)}, {"punti_piattelli", new it.trapanimafia.armi.Messaggi.Punti(3, java.util.List.of(1, 1, 0, 1, 1, 1, 0, 1), 6, 25)},
+				{"punti_piattelli_gara", new it.trapanimafia.armi.Messaggi.Punti(4, java.util.List.of(1), 1, 25)}}) {
+			Foglio t = new Foglio(427, 240);
+			MiraDisegnata.punti(t, 427, 240, (it.trapanimafia.armi.Messaggi.Punti) one[1]);
+			MiraDisegnata.disegna(t, 427, 240, new Quadro(3, 5, false, false, 0, 0.9, false));
+			assertEquals(0, t.fuori, one[0] + " goes over the edge");
+			t.scrive((String) one[0]);
+			five += t.ops.size();
+		}
+		assertTrue(five > 100);
+	}
 }

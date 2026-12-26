@@ -96,11 +96,17 @@ final class Sparo {
 			InMano.dice(p, ChatFormatting.RED, Bersaglio.di(before) == Bersaglio.PERSONA ? "persone" : "animali");
 			return;
 		}
+		if (c.daPulire() && p.getRandom().nextInt(12) == 0) { // it has been put away dirty too many times
+			PRONTI.put(p.getUUID(), now + 20);
+			city.playSound(null, p.blockPosition(), ArmiSuoni.VUOTO, SoundSource.PLAYERS, 0.8f, 1);
+			InMano.dice(p, ChatFormatting.YELLOW, "sporca");
+			return;
+		}
 		PRONTI.put(p.getUUID(), now + a.pausa());
 		Carica.metti(stack, c.parte());
 		Luoghi.Qui here = Luoghi.di(p);
 		Perche why = p.isCreative() ? Perche.SI : ChiPuoPortare.verifica(InMano.caso(p, a, c, here, false));
-		Rumore.sparo(city, p, a, here.luogo());
+		Rumore.sparo(city, eye, a, here.luogo());
 		if (ServerPlayNetworking.canSend(p, Messaggi.Partito.TYPE)) {
 			ServerPlayNetworking.send(p, new Messaggi.Partito((float) a.rinculo()));
 		}

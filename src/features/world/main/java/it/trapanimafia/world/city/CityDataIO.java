@@ -425,7 +425,7 @@ public final class CityDataIO {
 			sepolture(buildings, areas);
 			if (zones) {
 				ZoneMilitari.adatta(buildings, roads, areas, pois, barriers, trees, fixtures, minX, minZ, maxX, maxZ);
-				TerreniNostri.adatta(roads, areas, barriers, trees, fixtures, minX, minZ, maxX, maxZ);
+				TerreniNostri.adatta(areas, barriers, trees, fixtures, minX, minZ, maxX, maxZ);
 			}
 			return new CityData(timestamp, sourceText, originE, originN, zone, minX, minZ, maxX, maxZ, strings, mask,
 					comune, List.copyOf(buildings), List.copyOf(roads), List.copyOf(areas), List.copyOf(pois), List.copyOf(barriers),

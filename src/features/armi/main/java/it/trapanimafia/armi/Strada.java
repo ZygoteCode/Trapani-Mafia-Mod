@@ -39,6 +39,14 @@ final class Strada {
 					Pagine.portami(p, Component.translatable("trapani_mafia.armi.visita.dove", doctor.fullName()), doctor.work().x(), doctor.work().z());
 				}
 				case "caccia/questura", "tiro/questura", "caccia/denuncia", "tiro/denuncia", "tiro/trasporto" -> Pagine.portami(p, Component.translatable("trapani_mafia.armi.licenze.titolo"), Licenze.posto().x() + 5, Licenze.posto().z() + 11);
+				case "caccia/armeria", "tiro/armeria" -> {
+					Armerie.Bottega b = Armerie.vicina(p);
+					it.trapanimafia.world.gen.OurPlaces.Place door = b == null ? null : Armerie.luogo(b);
+					if (b == null) {
+						return false;
+					}
+					Pagine.portami(p, Component.literal(b.nome()), door == null ? b.x() : door.doorX(), door == null ? b.z() : door.doorZ());
+				}
 				default -> {
 					return false;
 				}

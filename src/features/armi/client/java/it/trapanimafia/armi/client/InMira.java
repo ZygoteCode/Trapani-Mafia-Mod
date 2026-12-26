@@ -37,6 +37,10 @@ public final class InMira {
 	static final KeyMapping RICARICA = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.trapani_mafia.ricarica", InputConstants.KEY_R, TrapaniKeys.CATEGORY));
 	private static final int SCOSSA = 8;
 	private static int guardando, scossa, sicura;
+	/** How it is going, and for how long it has been on the screen. */
+	private static Messaggi.Punti punti;
+	private static int mostrati;
+	private static final int RESTANO = 900;
 	private static float rinculo;
 	private static double prima = -1, dato, datoSu;
 
@@ -65,7 +69,14 @@ public final class InMira {
 			float loud = TrapaniConfig.get().accessibility.reduceEffects ? Math.min(0.5f, m.forte()) : m.forte();
 			context.player().level().playLocalSound(m.x(), m.y(), m.z(), what, m.quale() == 2 ? SoundSource.AMBIENT : SoundSource.PLAYERS, loud, 0.95f + context.player().getRandom().nextFloat() * 0.1f, false);
 		});
-		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> sicura = 0);
+		ClientPlayNetworking.registerGlobalReceiver(Messaggi.Punti.TYPE, (m, context) -> {
+			punti = m.cosa() == 0 ? null : m;
+			mostrati = 0;
+		});
+		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
+			sicura = 0;
+			punti = null;
+		});
 		ClientTickEvents.END_CLIENT_TICK.register(InMira::tick);
 		LevelRenderEvents.COLLECT_SUBMITS.register(context -> respira(Minecraft.getInstance()));
 		ClientPreAttackCallback.EVENT.register((mc, player, clicks) -> {
@@ -94,6 +105,9 @@ public final class InMira {
 	private static void tick(Minecraft mc) {
 		if (mc.player == null || mc.isPaused()) {
 			return;
+		}
+		if (punti != null && ++mostrati > RESTANO) {
+			punti = null;
 		}
 		while (RICARICA.consumeClick()) {
 			if (mc.player.getMainHandItem().getItem() instanceof ArmaItem && mc.player.getVehicle() == null) {
@@ -138,7 +152,15 @@ public final class InMira {
 
 	private static void hud(GuiGraphicsExtractor g) {
 		Minecraft mc = Minecraft.getInstance();
-		if (mc.player == null || mc.gui.hud.isHidden() || !(mc.player.getMainHandItem().getItem() instanceof ArmaItem gun)) {
+		if (mc.player == null || mc.gui.hud.isHidden()) {
+			return;
+		}
+		Messaggi.Punti score = punti;
+		if (score != null) {
+			MiraDisegnata.punti(Tela.gioco(g, mc.font, 0, 0, false, (name, x, y, w, h) -> {
+			}), g.guiWidth(), g.guiHeight(), score);
+		}
+		if (!(mc.player.getMainHandItem().getItem() instanceof ArmaItem gun)) {
 			return;
 		}
 		Carica c = Carica.di(mc.player.getMainHandItem());

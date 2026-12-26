@@ -30,11 +30,32 @@ public final class ArmiGente {
 		if (what.equals("sezione") || what.equals("corso_tiro")) {
 			Telaio t = Sezione.telaio();
 			for (Sezione.Posto p : Sezione.gente(day, hour, what.equals("corso_tiro"))) {
-				boolean chair = !p.parte().equals("segreteria") && !p.parte().equals("direttore");
+				boolean chair = !p.parte().equals("segreteria") && !p.parte().equals("direttore") && !p.parte().startsWith("linea/") && !p.parte().equals("pubblico/3") && !p.parte().equals("pubblico/4");
 				Uno one = new Uno(t.x(p.u(), p.v()) + 0.5, Sezione.livello() + (chair ? 0.2 : 0), t.z(p.u(), p.v()) + 0.5, t.yaw(p.turno()), p.abito(), p.testa(), p.mano(), null, chair ? null : p.gesto(), p.da(), p.a(), false);
 				out.add(one);
 				if (chair) {
 					SEDUTI.add(one);
+				}
+			}
+		}
+		if (what.equals("circolo")) {
+			Telaio t = Ventobasso.telaio();
+			for (Ventobasso.Posto p : Ventobasso.gente(day, hour)) {
+				boolean chair = p.parte().startsWith("tavola/");
+				Uno one = new Uno(t.px(p.u(), p.v()), Ventobasso.livello() + (chair ? 0.2 : 0), t.pz(p.u(), p.v()), t.yaw(p.turno()), p.abito(), p.testa(), p.mano(), null, chair ? null : p.gesto(), p.da(), p.a(), false);
+				out.add(one);
+				if (chair) {
+					SEDUTI.add(one);
+				}
+			}
+		}
+		if (what.equals("armeria")) {
+			var l = it.trapanimafia.world.CityRepository.get();
+			for (var o : it.trapanimafia.world.gen.OurPlaces.all(l.data(), l.index())) {
+				if (o.trade() == it.trapanimafia.world.gen.interior.Trade.ARMERIA) {
+					var s = it.trapanimafia.world.signals.Premises.at(o.doorX(), o.doorZ(), Runnable::run).posts().getFirst();
+					out.add(new Uno(s.x() + 0.5, s.y(), s.z() + 0.5, s.yaw(), Abito.ARMIERE, null, null, null, Gesto.TAMBURELLA, 48, 64, false));
+					out.add(new Uno(s.x() + 0.5 + 3 * s.dx() + s.dz(), s.y(), s.z() + 0.5 + 3 * s.dz() + s.dx(), s.yaw() + 180, null, null, Accessorio.FASCICOLO, null, null, 26, 44, false));
 				}
 			}
 		}

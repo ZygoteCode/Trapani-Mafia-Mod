@@ -210,7 +210,7 @@ class Scene:
             n, gap = len(w["lines"]), 0.42
             widest = max([font.getlength(line) for line in w["lines"]] + [1])
             scale = min(wide * dots / widest, high * dots / (0.7 * size * (n + gap * (n - 1))))
-            font = ImageFont.truetype(os.path.join(fonts, w["font"] + ".ttf"), max(1, round(size * scale)))
+            font = ImageFont.truetype(os.path.join(fonts, w["font"] + ".ttf"), max(1, int(size * scale)))
             capital = 0.7 * size * scale
             top = (high * dots - capital * (n + gap * (n - 1))) / 2
             ink = w["ink"] & 0xFFFFFF

@@ -375,6 +375,25 @@ def write(path, data):
         f.write("\n")
 
 
+@model
+def piattello():
+    """A clay (phase 29 [AR-15]): a shallow dome, orange above and black below, larger than a real one so that one sees it against the sky."""
+    t = Thing("piattello", 2991, 64)
+    orange, black = hexc("#F07A28"), hexc("#26262A")
+
+    def dome(side, i, j, w, h):
+        if side == "up":
+            r = math.hypot(i - (w - 1) / 2, j - (h - 1) / 2) / (w / 2)
+            return shade(orange, 1.2 if r < 0.35 else 0.8 if 0.52 < r < 0.62 else 1.0)
+        return shade(black, 0.8) if side == "down" else shade(orange, 0.82)
+    for k, (a, y, high) in enumerate(((7.6, 6.4, 0.9), (6.2, 7.3, 0.9), (4.4, 8.2, 0.7))):
+        b = a * 0.62
+        t.box("lungo_%d" % k, (8 - a, y, 8 - b), (2 * a, high, 2 * b), dome)
+        t.box("largo_%d" % k, (8 - b, y - 0.01, 8 - a), (2 * b, high, 2 * a), dome)
+    t.box("orlo", (8 - 6.6, 6.0, 8 - 6.6), (13.2, 0.4, 13.2), plain("#26262A"))
+    return t
+
+
 def into_the_mod(name):
     with open(os.path.join(ROOT, "art", "blockbench", "export", "item", name + ".json"), encoding="utf-8") as f:
         m = json.load(f)
@@ -405,6 +424,7 @@ def choices():
         write(os.path.join(ASSETS, "items", gun + ".json"), {"model": {"type": "minecraft:select", "property": "minecraft:display_context", "cases": [
             {"when": ["gui", "on_shelf"], "model": {**look, "cases": [{"when": 1, "model": one(case_ + "_icona")}], "fallback": one(gun)}}],
             "fallback": {**look, "cases": [{"when": 1, "model": one(case_)}] + [{"when": k, "model": one(v)} for k, v in states.items()], "fallback": ready}}})
+    write(os.path.join(ASSETS, "items", "piattello.json"), {"model": one("piattello")})
     for name in ("caricatore_tiro", "scatola_tiro", "scatola_caccia", "bossolo"):
         write(os.path.join(ASSETS, "items", name + ".json"), {"model": {"type": "minecraft:select", "property": "minecraft:display_context", "cases": [{"when": ["gui", "on_shelf"], "model": one(name)}], "fallback": one(name + "_in_mano")}})
 

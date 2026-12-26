@@ -6,6 +6,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.TrapaniCommands;
 import it.trapanimafia.core.TrapaniConfig;
+import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.TrapaniItems;
 import it.trapanimafia.world.TrapaniWorld;
 import net.fabricmc.api.ModInitializer;
@@ -14,9 +15,15 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.Commands;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.Item;
 
 /**
@@ -33,6 +40,12 @@ public final class ArmiFeature implements ModInitializer {
 	public static final Item SCATOLA_TIRO = scatolaNuova("scatola_tiro"), SCATOLA_CACCIA = scatolaNuova("scatola_caccia");
 	public static final Item CARICATORE = TrapaniItems.register("caricatore_tiro", CaricatoreItem::new, new Item.Properties().stacksTo(1).component(Carica.CONTA, 0));
 	public static final Item BOSSOLO = TrapaniItems.register("bossolo", Item::new, new Item.Properties().stacksTo(32));
+	/** The cleaning set; the rosette of a race; the clay, that nobody holds. */
+	public static final Item KIT = TrapaniItems.register("kit_pulizia", KitItem::new, new Item.Properties().durability(8));
+	public static final Item COCCARDA = TrapaniItems.register("coccarda_gara", Item::new, new Item.Properties().stacksTo(16));
+	public static final Item PIATTELLO_COSA = TrapaniItems.register("piattello", Item::new, new Item.Properties().stacksTo(16));
+	public static final EntityType<PiattelloEntity> PIATTELLO = Registry.register(BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("piattello"),
+			EntityType.Builder.<PiattelloEntity>of(PiattelloEntity::new, MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune().sized(0.68f, 0.24f).clientTrackingRange(9).updateInterval(Integer.MAX_VALUE).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("piattello"))));
 	public static final Item CARTA = TrapaniItems.register("carta_armi", CartaItem::new, new Item.Properties().stacksTo(1));
 
 	private static Item arma(String id) {
@@ -55,6 +68,8 @@ public final class ArmiFeature implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		TrapaniItems.nascondi(CARTA); // it has a name on it, or it is nothing
+		TrapaniItems.nascondi(PIATTELLO_COSA);
+		Vestiti.register();
 		ArmiSuoni.register();
 		Messaggi.register();
 		Interruttori.register();
@@ -64,6 +79,10 @@ public final class ArmiFeature implements ModInitializer {
 		Corso.register();
 		Visita.register();
 		Licenze.register();
+		Linea.register();
+		Piattelli.register();
+		Gare.register();
+		Armerie.register();
 		OpzioniArmi.register();
 		Strada.register();
 		ServerPlayNetworking.registerGlobalReceiver(Messaggi.Lascia.TYPE, (m, context) -> Sparo.lascia(context.player(), m.yaw(), m.pitch()));
@@ -81,28 +100,42 @@ public final class ArmiFeature implements ModInitializer {
 			Corso.clear();
 			Visita.clear();
 			Accertamenti.clear();
+			Linea.clear();
+			Piattelli.clear();
 		});
 		comandi();
 	}
+
+	/** Who has been told about the day already. */
+	private static final it.trapanimafia.core.Oggi AVVISATI = new it.trapanimafia.core.Oggi("armi_avviso");
 
 	/** Who is behind the desks, and what is decided there. */
 	private static void uffici(ServerLevel city, long now) {
 		if (!Parte.MODULO.acceso()) {
 			return;
 		}
+		long clock = city.getServer().overworld().getOverworldClockTime(), day = CityCalendar.day(clock);
+		double hour = CityCalendar.hour(clock);
+		Linea.tick(city, now, day, hour);
+		Piattelli.tick(city, now, day, hour);
 		if (now % 10 == 3) {
 			Esame.tick(city);
 			Corso.tick(city);
 		}
 		if (now % 20 == 13) {
-			long clock = city.getServer().overworld().getOverworldClockTime(), day = CityCalendar.day(clock);
-			double hour = CityCalendar.hour(clock);
 			Sezione.tick(city, day, hour);
 			Licenze.tick(city, day, hour);
+			Ventobasso.tick(city, day, hour);
+			Armerie.tick(city, day, hour);
 			for (ServerPlayer p : city.players()) {
 				Accertamenti.tick(city, p, day, hour);
 				if (now % 100 == 13) {
 					Licenze.decide(p, day, hour);
+					Gare.premia(p, day, hour);
+					if (hour >= 8 && hour < 12 && AVVISATI.getOrDefault(p.getUUID(), -1L) != day) {
+						AVVISATI.put(p.getUUID(), day);
+						Armerie.avvisa(p, day);
+					}
 				}
 			}
 		}

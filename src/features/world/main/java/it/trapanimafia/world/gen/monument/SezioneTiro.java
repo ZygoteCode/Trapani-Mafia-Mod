@@ -1,5 +1,6 @@
 package it.trapanimafia.world.gen.monument;
 
+import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.city.CityData;
 import it.trapanimafia.world.city.Telaio;
@@ -16,10 +17,8 @@ import java.util.List;
  * <p>
  * It is planned from its gate ({@link Telaio}): {@code u} blocks to the right of who goes in, {@code v} blocks beyond the gate.
  */
-public final class SezioneTiro extends Monument {
-	private static final String ASFALTO = "trapani_mafia:asfalto", CEMENTO = "trapani_mafia:cemento_vista", ZOCCOLO = "trapani_mafia:bugnato_liscio", MURO = CREMA, PASSO = "trapani_mafia:marciapiede", FONDO_CEMENTO = "trapani_mafia:pavimento_cemento",
-			GRES = "trapani_mafia:pavimento_gres", GRANIGLIA = "trapani_mafia:pavimento_graniglia", LUCE = "trapani_mafia:solaio_lampada", TETTO = "trapani_mafia:solaio", SIEPE = "trapani_mafia:siepe", ERBA = "minecraft:grass_block",
-			TERRA = "trapani_mafia:terra_bruna", SMOSSA = "minecraft:coarse_dirt", SOTTO = "minecraft:dirt", CHIARORE = "minecraft:light[level=13]";
+public final class SezioneTiro extends LuogoNostro {
+	private static final String MURO = CREMA;
 	/** The yard of asphalt before the house, the bays along the hedge. */
 	private static final int PIAZZALE_U = 20, PIAZZALE_V0 = 3, PIAZZALE_V1 = 15;
 	/** The house: half its width, its front, its back; the ceiling. */
@@ -41,14 +40,8 @@ public final class SezioneTiro extends Monument {
 	public static final int[] BANCHI_U = {-14, -12, -10}, BANCHI_V = {27, 30, 33, 36, 39};
 	private static final int[][] OLIVI = {{-15, 19}, {-8, 20}, {9, 20}, {16, 19}}, CIPRESSI = {{-20, 88}, {-14, 89}, {-8, 88}, {-2, 89}, {4, 88}, {10, 89}, {16, 88}, {21, 89}};
 
-	private final Terreno terreno;
-	private final Telaio t;
-	private final Mobilia cose = new Mobilia();
-
 	private SezioneTiro(Terreno terreno) {
-		super(terreno.forma());
-		this.terreno = terreno;
-		t = terreno.telaio();
+		super(terreno);
 		arreda();
 	}
 
@@ -74,39 +67,9 @@ public final class SezioneTiro extends Monument {
 		return null;
 	}
 
-	public Terreno terreno() {
-		return terreno;
-	}
-
-	@Override
-	public String name() {
-		return "sezione_tiro";
-	}
-
-	@Override
-	public String title() {
-		return terreno.nome();
-	}
-
-	/** The lane before its gate. */
-	@Override
-	public int[] entrance() {
-		return new int[] {t.x(0, -1), t.z(0, -1)};
-	}
-
-	@Override
-	public int margin() {
-		return 0;
-	}
-
-	@Override
-	public boolean covers(int x, int z) {
-		return terreno.dentro(x, z);
-	}
-
 	@Override
 	public Plaque plaque() {
-		return new Plaque(t.x(3, CASA_V0 - 1), 2, t.z(3, CASA_V0 - 1), t.lato(2));
+		return !TrapaniConfig.armi() ? null : new Plaque(t.x(3, CASA_V0 - 1), 2, t.z(3, CASA_V0 - 1), t.lato(2));
 	}
 
 	// ------------------------------------------------------------------ the ground
@@ -136,11 +99,7 @@ public final class SezioneTiro extends Monument {
 	}
 
 	@Override
-	protected void column(int x, int z, Column c) {
-		int u = t.u(x, z), v = t.v(x, z);
-		if (!terreno.dentro(x, z)) {
-			return;
-		}
+	protected void pianta(int u, int v, int x, int z, Column c) {
 		int h = quota(u, v);
 		c.own();
 		c.fill(0, h - 1, SOTTO).clear(h + 1, h + 14);
@@ -152,21 +111,11 @@ public final class SezioneTiro extends Monument {
 			giardino(u, v, h, x, z, c);
 		}
 		for (int[] o : OLIVI) {
-			olivo(u - o[0], v - o[1], x, z, c);
+			olivo(u - o[0], v - o[1], 0, x, z, c);
 		}
 		for (int[] o : CIPRESSI) {
 			cipresso(u - o[0], v - o[1], h, c);
 		}
-		cose.column(x, z, c);
-	}
-
-	private boolean lungoX() {
-		return t.verso() % 2 == 1;
-	}
-
-	/** A painted line on the ground, along the rows ({@code ahead}) or across them. */
-	private String riga(boolean ahead) {
-		return "trapani_mafia:riga_campo[facing=" + (ahead == lungoX() ? "north" : "east") + "]";
 	}
 
 	/** Everything that is neither the house nor the lanes: the fence and its gate, the yard, the grass. */
@@ -213,21 +162,9 @@ public final class SezioneTiro extends Monument {
 		}
 	}
 
-	/** A wall between two heights, rusticated at its foot, with the face that looks inside dressed. */
-	private void parete(Column c, int turn, java.util.function.IntFunction<String> finish) {
-		for (int y = 1; y <= 4; y++) {
-			c.set(y, vestito(y == 1 ? ZOCCOLO : MURO, finish.apply(y), t.way(turn)));
-		}
-	}
-
 	/** What the rooms wear: a washable band, tiles where there is water. */
 	private static String veste(int u, int v, int y) {
 		return u > MURO_DEPOSITO && v > MURO_DIETRO && y <= 3 ? "piastrelle" : y == 1 ? "banda" : "calce";
-	}
-
-	private void porta(Column c, String id, int turn, String hinge) {
-		String leaf = "trapani_mafia:" + id + "[facing=" + t.lato(turn) + ",hinge=" + hinge + ",open=false,half=";
-		c.set(1, leaf + "lower]").set(2, leaf + "upper]");
 	}
 
 	private void casa(int u, int v, Column c) {
@@ -237,7 +174,7 @@ public final class SezioneTiro extends Monument {
 		if (corner) {
 			c.set(1, ZOCCOLO).fill(2, 4, PIETRA);
 		} else if (wall) {
-			parete(c, v == CASA_V0 ? 0 : v == CASA_V1 ? 2 : u < 0 ? 1 : 3, y -> veste(u, v, y));
+			parete(c, MURO, v == CASA_V0 ? 0 : v == CASA_V1 ? 2 : u < 0 ? 1 : 3, y -> veste(u, v, y));
 			if (v == CASA_V0 && (u == INGRESSO_U || u == INGRESSO_U + 1)) {
 				porta(c, "porta_verde", 2, u == INGRESSO_U ? "right" : "left");
 			} else if (v == CASA_V1 && (u == PORTA_LINEA_U || u == PORTA_LINEA_U + 1)) {
@@ -259,8 +196,7 @@ public final class SezioneTiro extends Monument {
 			} else if (across && u == PORTA_SERVIZI_U) {
 				porta(c, "porta_interna_noce", 0, "left");
 			} else if (u == MURO_SOCI && v == PORTA_DEPOSITO_V) { // shut, and it stays so
-				String leaf = "minecraft:iron_door[facing=" + t.lato(1) + ",hinge=left,open=false,half=";
-				c.set(1, leaf + "lower]").set(2, leaf + "upper]");
+				porta(c, "minecraft:iron_door", 1, "left");
 			}
 		}
 		c.set(SOFFITTO, wall ? PIETRA : Math.floorMod(u, 4) == 2 && v % 4 == 0 ? LUCE : TETTO).set(SOFFITTO + 1, wall ? "trapani_mafia:copertina" : "trapani_mafia:terrazza_guaina_lastra[type=bottom]");
@@ -299,56 +235,7 @@ public final class SezioneTiro extends Monument {
 		}
 	}
 
-	/** An olive: a short trunk, a wide low crown with some holes in it. */
-	private static void olivo(int du, int dv, int x, int z, Column c) {
-		double far = Math.hypot(du, dv);
-		if (far > 2.9) {
-			return;
-		}
-		if (du == 0 && dv == 0) {
-			c.set(0, SMOSSA).fill(1, 3, "minecraft:oak_log[axis=y]");
-		}
-		String leaves = "trapani_mafia:foglie_olivo[persistent=true]";
-		int torn = hash(x, z, 91) % 6;
-		if (far > 0.5 && torn != 0) {
-			c.set(3, leaves);
-		}
-		if (far <= 2.3 && !(far > 1.5 && torn == 1)) {
-			c.set(4, leaves);
-		}
-		if (far <= 1.1) {
-			c.set(5, leaves);
-		}
-	}
-
-	/** A cypress: narrow and tall, all green from a block over the ground. */
-	private static void cipresso(int du, int dv, int h, Column c) {
-		int a = Math.abs(du) + Math.abs(dv);
-		if (a > 1) {
-			return;
-		}
-		String leaves = "minecraft:spruce_leaves[persistent=true]";
-		if (a == 0) {
-			c.set(h + 1, "minecraft:spruce_log[axis=y]").fill(h + 2, h + 8, leaves);
-		} else {
-			c.fill(h + 2, h + 6, leaves);
-		}
-	}
-
 	// ------------------------------------------------------------------ what stands in it
-
-	private SezioneTiro metti(String id, int u, int y, int v, int turn, int wide, int high) {
-		cose.put(id, t.x(u, v), y, t.z(u, v), t.lato(turn), wide, high);
-		return this;
-	}
-
-	private SezioneTiro metti(String id, int u, int v, int turn) {
-		return metti(id, u, 1, v, turn, 1, 1);
-	}
-
-	private void sedia(String id, int u, int v, int turn) {
-		cose.seat(id, t.x(u, v), t.z(u, v), t.lato(turn));
-	}
 
 	private void arreda() {
 		// -- the gate and the yard
@@ -364,9 +251,9 @@ public final class SezioneTiro extends Monument {
 		metti("banco_piantone", BANCO[0], 1, BANCO[1], 2, 2, 1);
 		cose.post(t.x(SEGRETERIA[0], SEGRETERIA[1]), t.z(SEGRETERIA[0], SEGRETERIA[1]), t.lato(2));
 		cose.waits(t.x(3, 31), t.z(3, 31), t.lato(0));
-		metti("bacheca_coppe", 6, 1, 40, 2, 2, 2).metti("schedario", 6, 36, 3).metti("schedario", 6, 37, 3).metti("bandiere_ufficio", 6, 1, 32, 3, 1, 2).metti("orologio_parete", 6, 3, 29, 3, 1, 1);
+		metti("bacheca_coppe", 6, 1, 40, 2, 2, 2).metti("tabellone_gare", 1, 2, 25, 0, 3, 2).metti("schedario", 6, 36, 3).metti("schedario", 6, 37, 3).metti("bandiere_ufficio", 6, 1, 32, 3, 1, 2).metti("orologio_parete", 6, 3, 29, 3, 1, 1);
 		for (int v : new int[] {28, 31}) {
-			cose.bench("panca_attesa", t.x(-6, v), t.z(-6, v), t.lato(1), 2);
+			panca("panca_attesa", -6, v, 1, 2);
 		}
 		metti("regole_poligono", -6, 1, 35, 1, 2, 2).metti("bacheca", -6, 1, 33, 1, 1, 2).metti("distributore_acqua", -6, 25, 1).metti("rastrelliera_cuffie", -5, 2, 40, 2, 1, 1).metti("rastrelliera_cuffie", -6, 2, 40, 2, 1, 1).metti("estintore_muro", 6, 1, 26, 3, 1, 2)
 				.metti("pianta_salotto", -6, 39, 1).metti("pianta_salotto", 6, 25, 3).metti("quadro_egadi", -6, 3, 28, 1, 1, 1).metti("quadro_erice", -6, 3, 31, 1, 1, 1);
@@ -406,18 +293,8 @@ public final class SezioneTiro extends Monument {
 			}
 		}
 		for (int u : new int[] {6, 11}) {
-			cose.bench("panca_attesa", t.x(u, 42), t.z(u, 42), t.lato(0), 2);
+			panca("panca_attesa", u, 42, 0, 2);
 		}
 		metti("regole_poligono", -8, 1, 42, 0, 2, 2).metti("cassetta_soccorso", 14, 1, 42, 0, 1, 2).metti("estintore_muro", 15, 1, 44, 3, 1, 2).metti("asta_bandiera", -4, 1, 17, 2, 1, 9);
-	}
-
-	@Override
-	public List<int[]> posts() {
-		return cose.posts();
-	}
-
-	@Override
-	public List<int[]> guests() {
-		return cose.guests();
 	}
 }

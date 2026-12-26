@@ -15,6 +15,12 @@
 - **L'ufficio licenze della Questura**: si prende il numero, si presenta la domanda, si aspetta. Nessuno può farla andare più in fretta, e chi lo promette mente.
 - **I Carabinieri chiedono di te in giro**: li trovi sotto casa con il taccuino, a parlare con il vicino. Poi il vicino te lo racconta. A modo suo.
 - **La sezione di tiro Passo Ginestra**, fuori Paceco: la tessera, il corso di sicurezza con il direttore di tiro, i soci che bevono il caffè. Nella bacheca c'è scritto: solo stima, niente premi.
+- **Dieci colpi, dieci cerchi**: si prende una corsia, si mettono le cuffie, e il foglio con i buchi ti resta sul bordo dello schermo. Al fischio si ferma tutto. Al secondo richiamo vai a casa.
+- **La gara della domenica**: contro nove soci che hanno la giornata sì e la giornata no. Coppa, coccarda, e un posto a tavola.
+- **Il circolo del piattello Ventobasso**: cinque pedane, tre macchine nella fossa, venticinque piattelli arancioni contro il cielo. Partono da soli un attimo dopo che hai preso la mira. Nel resto del tempo si mangia.
+- **Tre armerie**, a Trapani, Marsala e Alcamo. Prima i documenti, poi il registro, poi la custodia chiusa: in quest'ordine, anche con i cugini. In vetrina, solo un giubbino arancione.
+- **Il registro sul banco** si può leggere. C'è scritto chi ha comprato che cosa, e la Questura lo legge anche lei.
+- **Quaderno di tiro e kit di pulizia**: i fogli migliori restano scritti, e anche le note del direttore.
 
 ### Forze armate, servizio civile, aiuto alla città (fase 28)
 - **La caserma in fondo alla via**: recinto, garitta, sbarra, piazzale con la bandiera. Il contorno è quello della mappa; dentro è tutto inventato, e lo stesso dappertutto.

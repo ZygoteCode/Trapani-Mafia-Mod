@@ -90,7 +90,8 @@ final class InMano {
 		return best;
 	}
 
-	private static void rende(ServerPlayer p, ItemStack stack) {
+	/** Into their pockets, or at their feet. */
+	static void rende(ServerPlayer p, ItemStack stack) {
 		if (!p.getInventory().add(stack)) {
 			p.drop(stack, false, net.minecraft.util.Prediction.SERVER_ONLY);
 		}
@@ -100,7 +101,8 @@ final class InMano {
 	private static void svuota(ServerPlayer p, Arma a, Carica c) {
 		if (a.caricatore()) {
 			if (c.caricatore()) {
-				ItemStack mag = new ItemStack(ArmiFeature.CARICATORE);
+				boolean lent = c.matricola() > 0 && c.matricola() <= Linea.DELLA_SEZIONE;
+				ItemStack mag = lent ? Linea.caricatore(c.matricola(), c.colpi()) : new ItemStack(ArmiFeature.CARICATORE);
 				mag.set(Carica.CONTA, c.colpi());
 				rende(p, mag);
 			}

@@ -7,6 +7,7 @@ import it.trapanimafia.core.TrapaniConfig;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.function.Predicate;
 
@@ -51,13 +52,14 @@ final class Rumore {
 		return muffled ? new Sentito(2, 0.5) : new Sentito(country ? 1 : 0, 1 - 0.45 * far / near);
 	}
 
-	static void sparo(ServerLevel city, ServerPlayer by, Arma a, Luogo where) {
+	/** One goes off at a point; {@code where} says whether that is under the ground. */
+	static void sparo(ServerLevel city, Vec3 by, Arma a, Luogo where) {
 		double loud = TrapaniConfig.get().weapons.soundPercent / 100.0;
 		if (loud <= 0) {
 			return;
 		}
 		for (ServerPlayer p : city.players()) {
-			double dx = p.getX() - by.getX(), dy = p.getY() - by.getY(), dz = p.getZ() - by.getZ(), far = Math.sqrt(dx * dx + dy * dy + dz * dz);
+			double dx = p.getX() - by.x, dy = p.getEyeY() - by.y, dz = p.getZ() - by.z, far = Math.sqrt(dx * dx + dy * dy + dz * dz);
 			boolean buried = where == Luogo.POLIGONO && Luoghi.di(p).luogo() != Luogo.POLIGONO;
 			Sentito s = sente(a.famiglia() == Famiglia.CACCIA, buried, cuffie.test(p), far);
 			if (s == null || !ServerPlayNetworking.canSend(p, Messaggi.Sente.TYPE)) {

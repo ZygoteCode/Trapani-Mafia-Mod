@@ -84,6 +84,31 @@ Prezzi, giorni e orari in `armi/pratiche.json`; gli uffici aperti li dice `Uffic
 - **I Carabinieri chiedono in giro** (`Accertamenti`): nei giorni della pratica uno di loro parla con un vicino vicino a casa di chi ha fatto domanda, e i vicini lo raccontano.
 - **Quando è no** (`Pratiche.contro`): un divieto dopo una revoca, una condanna grave negli ultimi cinque cicli, una per fatti violenti negli ultimi due, un procedimento aperto. Dal telefono si scrive al Prefetto, che dice sì solo se le cose sono cambiate o sono vecchie. Nessuno può farla andare più in fretta.
 
+## I luoghi [AR-12, AR-13, AR-14, AR-15]
+
 ### La sezione di tiro Passo Ginestra
 
-Posto inventato in mezzo ai campi di via Citrolo, dove la mappa vera non ha niente e la casa più vicina è lontana (`city/terreni_nostri.json`, `TerreniNostri`, `SezioneTiro`): piazzale con gli ulivi, casa bassa anni Sessanta con sala, aula, stanza dei soci e deposito chiuso; dietro, sei corsie infossate tra due terrapieni, con le travi di traverso e il parapalle di terra. Alla linea si spara nel prossimo blocco.
+Posto inventato in mezzo ai campi di via Citrolo, dove la mappa vera non ha niente e la casa più vicina è lontana (`city/terreni_nostri.json`, `TerreniNostri`, `SezioneTiro`): piazzale con gli ulivi, casa bassa anni Sessanta con sala, aula, stanza dei soci e deposito chiuso; dietro, sei corsie infossate tra due terrapieni, con le travi di traverso e il parapalle di terra. Con il modulo spento la sezione, il campo dei piattelli e le armerie non ci sono proprio: al loro posto resta la campagna, e un negozio qualunque.
+
+**La linea** (`Linea`, `FoglioTiro`): corso fatto, tessera in tasca, si chiede una corsia al direttore. L'attrezzo della sezione arriva in custodia con cinque caricatori pieni e un numero di due cifre; resta in sezione, e chi esce se lo vede riprendere alla porta. Dieci colpi a foglio, dieci cerchi: il foglio con i buchi sta sul bordo dello schermo, poi si guarda con calma. I soci sparano nelle altre corsie, con le cuffie.
+
+Il direttore fischia (`CESSATE IL FUOCO`) quando qualcuno passa la linea gialla, e ogni tanto per cambiare i fogli. Sono richiami: sparare dopo il fischio, sul foglio di un altro, girarsi con la bocca verso chi sta accanto, passare la linea. Al secondo la linea è chiusa fino a domani e resta scritto sul **quaderno di tiro** (telefono, app Documenti).
+
+**La gara della domenica** (`Gare`, `Classifica`): 9:30-12, dieci colpi una volta sola contro nove soci che hanno una mano loro e una giornata sì o no. I primi tre portano a casa una coppa e una coccarda. Niente denaro, niente scommesse.
+
+### Il circolo del piattello Ventobasso
+
+Anche questo inventato, in mezzo ai campi (`CampoPiattelli`): cancello, piazzale, casa con il portico e i tavoli, cinque pedane e la fossa con tre macchine. Sabato 9-13 e 15-18, domenica 9-13. Serve una licenza e il proprio fucile a due canne: qui non si presta niente.
+
+**Una serie** (`Piattelli`, `Volo`): venticinque piattelli, cinque per pedana. Si sale sulla pedana che brilla, si carica, si prende la mira: il piattello parte da solo un attimo dopo, a sinistra, dritto o a destra, sempre via da chi spara. Due colpi. Il volo è lo stesso per tutti gli schermi perché viene dal numero della serie. Una domenica di giugno c'è la **gara di primavera**, e poi si mangia tutti insieme.
+
+### Le armerie
+
+Tre, inventate: **Quattro Canneti** a Trapani, **del Ginepro** a Marsala, **Mandorlaia** ad Alcamo (`OurPlaces.armerie`, `Armerie`). Feriali 9-13 e 16-19:30. In vetrina c'è solo un giubbino arancione; il resto sta negli armadi blindati e nessuno mostra la chiave.
+
+- Prima i documenti: senza la licenza giusta la pagina dice quale serve, e il tasto non c'è (`Vendita`). Chi ha qualcosa da denunciare lo denuncia prima. Tre in tutto, non di più, e un tetto anche alle scatole.
+- Ogni vendita finisce nel **registro di carico e scarico**, un quaderno sul banco che si può leggere: numero, giorno, e il nome solo se è il proprio.
+- Per tutti: cuffie e occhiali, giubbino ad alta visibilità, kit di pulizia.
+- Un giorno ogni due cicli viene la Questura a contare: chiuso, e chi ci ha comprato riceve un messaggio.
+
+**La pulizia** (`KitItem`): dopo una sessantina di colpi qualcosa può non partire. Si scarica, si mette nell'altra mano, si usa il kit.
