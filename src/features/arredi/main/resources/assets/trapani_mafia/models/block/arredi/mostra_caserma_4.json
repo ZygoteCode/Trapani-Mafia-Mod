@@ -1,0 +1,124 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/forze/mostra_caserma.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/forze",
+    "1": "trapani_mafia:block/arredi/forze_feste",
+    "particle": "trapani_mafia:block/arredi/forze"
+  },
+  "elements": [
+    {
+      "name": "pannello_11",
+      "from": [
+        0.0,
+        0.0,
+        7.4
+      ],
+      "to": [
+        16.0,
+        14.0,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.6667,
+            5.75,
+            5.3333,
+            9.25
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            2,
+            4,
+            4,
+            6
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            2,
+            4,
+            4,
+            6
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "bordo_1",
+      "from": [
+        0.0,
+        14.0,
+        7.0
+      ],
+      "to": [
+        16.0,
+        15.0,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            4,
+            4,
+            6
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            2,
+            4,
+            4,
+            6
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            2,
+            4,
+            4,
+            6
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            2,
+            4,
+            4,
+            6
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            2,
+            4,
+            4,
+            6
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            2,
+            4,
+            4,
+            6
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

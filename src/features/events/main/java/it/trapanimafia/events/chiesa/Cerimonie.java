@@ -173,8 +173,12 @@ public final class Cerimonie implements DialogueOptions.Provider {
 				}
 			}
 			guests.removeAll(whose);
-			people.residents().stream().filter(r -> r.alive && r.identity().age() >= 6 && !whose.contains(r.id()) && !busy.contains(r.id()) && Math.hypot(r.home().doorX() - c.x(), r.home().doorZ() - c.z()) < RAGGIO)
-					.sorted(Comparator.comparingLong(r -> CityHash.mix(r.id().getMostSignificantBits() ^ day * 31 ^ c.ref()))).limit(Math.max(0, 22 - guests.size())).forEach(r -> guests.add(r.id()));
+			// where few live, or many are already at another feast, they come from farther off too
+			for (double about : new double[] {RAGGIO, 3 * RAGGIO}) {
+				int most = about > RAGGIO ? 12 : 22;
+				people.residents().stream().filter(r -> r.alive && r.identity().age() >= 6 && !whose.contains(r.id()) && !busy.contains(r.id()) && !guests.contains(r.id()) && Math.hypot(r.home().doorX() - c.x(), r.home().doorZ() - c.z()) < about)
+						.sorted(Comparator.comparingLong(r -> CityHash.mix(r.id().getMostSignificantBits() ^ day * 31 ^ c.ref()))).limit(Math.max(0, most - guests.size())).forEach(r -> guests.add(r.id()));
+			}
 			busy.addAll(whose);
 			busy.addAll(guests);
 			out.add(new Festa(c, what, List.copyOf(whose), List.copyOf(guests)));

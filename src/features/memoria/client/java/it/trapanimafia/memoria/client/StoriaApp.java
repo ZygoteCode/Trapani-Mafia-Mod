@@ -63,7 +63,7 @@ final class StoriaApp implements PhoneApps.App {
 
 	/** Where a card can be visited: a monument of the map or a named street or square, or null. */
 	static MemoriaClient.Place where(Card c) {
-		if (!c.landmark().isEmpty()) {
+		if (!c.landmark().isEmpty() && !c.landmark().equals("NONE")) { // «NONE» is no monument: the name of the place counts
 			CityRepository.Loaded city = CityRepository.get();
 			int[] at;
 			try {

@@ -173,15 +173,16 @@ public final class Percorso {
 
 	private static Percorso read(CityRepository.Loaded city, String name) {
 		JsonObject entry = all().getAsJsonObject(name);
-		if (entry == null) {
-			return null;
-		}
+		return entry == null ? null : lungo(city, entry.getAsJsonArray("passi").asList().stream().map(JsonElement::getAsString).toList());
+	}
+
+	/** The way of who goes along some streets, written as those of the processions are: the names on the map, «@x,z» for a place; null when one cannot go that way. */
+	public static Percorso lungo(CityRepository.Loaded city, List<String> passi) {
 		List<StreetRoute.Step> steps = new ArrayList<>();
 		List<String> streets = new ArrayList<>();
 		int pause = -1;
 		double[] from = null, to = null;
-		for (JsonElement e : entry.getAsJsonArray("passi")) {
-			String step = e.getAsString();
+		for (String step : passi) {
 			if (!step.startsWith("@")) {
 				steps.add(StreetRoute.Step.street(step));
 				streets.add(step);
@@ -270,7 +271,7 @@ public final class Percorso {
 	}
 
 	/** Where the way goes by a place, of the times it does the one nearest to a distance. */
-	private double nearest(double x, double z, double about) {
+	public double nearest(double x, double z, double about) {
 		double best = Double.MAX_VALUE, where = -1;
 		for (double w = 0; w <= length(); w += 1) {
 			double[] p = point(w, 0);

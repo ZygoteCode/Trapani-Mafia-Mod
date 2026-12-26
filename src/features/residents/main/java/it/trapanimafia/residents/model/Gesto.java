@@ -139,6 +139,8 @@ public enum Gesto {
 	GINNASTICA(20, Come.STILL),
 	/** Plays the trombone, the slide out and in. */
 	TROMBONE(32, Come.WALKING),
+	/** Plays the bass flugelhorn, held upright before the chest. */
+	FLICORNO(32, Come.WALKING),
 	/** Waves a little flag over the head. */
 	AGITA(24, Come.WALKING),
 	/** Works at a bench with both hands, a tool in one. */

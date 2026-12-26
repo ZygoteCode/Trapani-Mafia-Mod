@@ -1,0 +1,55 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/forze/mostra_caserma.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/forze",
+    "1": "trapani_mafia:block/arredi/forze_feste",
+    "particle": "trapani_mafia:block/arredi/forze"
+  },
+  "elements": [
+    {
+      "name": "pannello_10",
+      "from": [
+        0.0,
+        3.0,
+        7.4
+      ],
+      "to": [
+        16.0,
+        16.0,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.6667,
+            9.25,
+            5.3333,
+            12.5
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            2,
+            4,
+            4,
+            6
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            2,
+            4,
+            4,
+            6
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

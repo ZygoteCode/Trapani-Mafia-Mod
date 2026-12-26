@@ -1696,8 +1696,86 @@ def caserma_fanfara():
     return band(room(at(now + 0.5, *parts), 2.6, 0.9, 3190), 120, 2600)
 
 
+def tune(notes, beat, seed, voices, hold=0.86, key=1.0):
+    """A tune of our own for some brass together: {@code notes} (semitones over a B flat, beats), None a rest; {@code voices} (semitones above or below, how loud, how bright, how far behind)."""
+    parts, now = [], 0.0
+    for k, (note, beats) in enumerate(notes):
+        if note is not None:
+            for n, (shift, gain, bright, late) in enumerate(voices):
+                other = shift[k % len(shift)] if isinstance(shift, tuple) else shift
+                parts.append((now + late, brass(233.08 * key * 2 ** ((note + other) / 12), beats * beat * hold, seed + 7 * k + n, bright) * gain))
+        now += beats * beat
+    return parts, now
+
+
+def under(pattern, bars, beat, seed, gain, key=1.0):
+    """The low brass that gives the step: a note to a beat."""
+    parts = []
+    for k in range(bars * 4):
+        note = pattern[(k // 4) % len(pattern)] + (0 if k % 2 == 0 else 7)
+        parts.append((k * beat, brass(58.27 * 2 * key * 2 ** (note / 12), beat * 0.62, seed + k, 0.66, 0.018) * gain))
+    return parts
+
+
+# three tunes made for the game: nothing of the march everybody knows, nor of any other
+RUN = [(0, 1), (0, 0.5), (4, 0.5), (7, 1), (4, 1), (9, 1), (7, 1), (4, 2), (2, 1), (2, 0.5), (5, 0.5), (9, 1), (5, 1), (7, 1.5), (5, 0.5), (4, 2), (0, 1), (4, 0.5), (7, 0.5), (12, 1), (9, 1), (7, 1), (9, 0.5), (7, 0.5), (5, 2), (4, 1), (2, 1), (5, 0.5), (4, 0.5), (2, 1), (0, 3), (None, 1),
+       (7, 0.5), (7, 0.5), (9, 1), (7, 0.5), (5, 0.5), (4, 1), (5, 0.5), (5, 0.5), (7, 1), (4, 2), (7, 0.5), (9, 0.5), (11, 1), (12, 1), (11, 0.5), (9, 0.5), (7, 3), (None, 1)]
+SQUARE = [(7, 1.5), (4, 0.5), (0, 2), (4, 1), (5, 1), (7, 2), (9, 1.5), (7, 0.5), (5, 1), (4, 1), (2, 3), (None, 1), (5, 1.5), (4, 0.5), (2, 2), (4, 1), (5, 1), (9, 2), (7, 1), (9, 1), (11, 1), (9, 1), (12, 3), (None, 1),
+          (12, 1.5), (9, 0.5), (7, 2), (5, 1), (4, 1), (2, 2), (4, 1), (7, 1), (5, 1), (2, 1), (0, 4)]
+GOODBYE = [(0, 0.5), (0, 0.5), (0, 1), (4, 1), (7, 1), (12, 2), (9, 2), (7, 0.5), (7, 0.5), (7, 1), (5, 1), (4, 1), (2, 4), (4, 0.5), (4, 0.5), (4, 1), (5, 1), (7, 1), (9, 2), (12, 2), (11, 1), (9, 1), (7, 1), (11, 1), (12, 4)]
+
+
+@sound("forze")
+def fanfara_corsa():
+    """The band at a run: a hundred and eighty steps a minute, forty-eight of them, and it goes round without a seam."""
+    beat = 1 / 3
+    lead, long = tune(RUN, beat, 3200, ((0, 1, 1, 0), (-12, 0.4, 0.8, 0.008), ((-3, -5, -4), 0.5, 0.8, 0.012)), 0.8)
+    low = under((0, 0, 5, 0, 7, 5, 0, 7), 12, beat, 3500, 0.62)
+    steps = [(k * beat, boots(1, beat, 3600 + k, 12) * 0.4) for k in range(48)]
+    x = room(at(16.0, *lead, *low, *steps), 1.4, 0.34, 3690)
+    n = int(RATE * 16)
+    y = x[:n].copy()
+    tail = x[n:]
+    y[:len(tail)] += tail  # what rings on goes over the beginning: the next turn takes it up
+    return y
+
+
+@sound("forze")
+def fanfara_piazza():
+    """The band standing before the palace: broad, in three voices."""
+    beat = 0.46
+    lead, long = tune(SQUARE, beat, 3700, ((0, 1, 1, 0), (-12, 0.42, 0.9, 0.01), ((-3, -4, -5), 0.55, 0.8, 0.014)), 0.9)
+    low = under((0, 0, 7, 7, 5, 5, 0, 0, 5, 2, 7, 0), 12, beat, 3900, 0.55)
+    return room(at(long + 0.6, *lead, *low[:int(long / beat)]), 2.2, 0.42, 3990)
+
+
+@sound("forze")
+def fanfara_saluto():
+    """The piece it leaves with, quick and bright."""
+    beat = 0.4
+    lead, long = tune(GOODBYE, beat, 4000, ((0, 1, 1, 0), (-12, 0.42, 0.9, 0.01), ((-5, -3, -4), 0.55, 0.85, 0.012)), 0.84)
+    low = under((0, 5, 0, 7, 0, 5, 7, 0), 10, beat, 4200, 0.58)
+    return room(at(long + 0.5, *lead, *low[:int(long / beat)]), 2.0, 0.4, 4290)
+
+
+@sound("forze")
+def cerimonia_corona():
+    """What the band of the town plays while the wreath is carried: slow, low, a muffled drum under it."""
+    beat = 0.76
+    notes = [(-5, 1), (-3, 1), (0, 2), (-1, 1), (-3, 1), (-5, 2), (-3, 1), (0, 1), (2, 1.5), (0, 0.5), (0, 3)]
+    lead, long = tune(notes, beat, 4300, ((0, 0.8, 0.5, 0), (-12, 0.6, 0.5, 0.02), ((-4, -3, -5), 0.5, 0.45, 0.02)), 0.96)
+    drums = [(k * beat * 2, skin(4400 + k, 86, 0.7, 0.9) * 1.1) for k in range(int(long / beat / 2))]
+    return room(at(long + 0.6, *lead, *drums), 2.8, 0.5, 4490)
+
+
+@sound("forze")
+def cerimonia_silenzio():
+    """The bugle for the fallen, alone: a tune of ours, that does not finish on the note one waits for."""
+    return call([(3, 1), (4, 2), (3, 0.75), (4, 0.25), (5, 2.5), (4, 0.75), (5, 0.25), (6, 2), (5, 1), (4, 1), (3, 3)], 0.54, 4501, 0.98, 0.62)
+
+
 # from how far one hears it, in blocks, when it is more than sixteen
-REACH = {**{"squillo_" + n: 190 for n in ("sveglia", "alzabandiera", "adunata", "ammainabandiera", "silenzio")}, **{"caserma_" + n: 120 for n in ("passo", "motore", "fischio", "ferro", "fanfara")}, "sirena_ambulanza": 110, "pale_elicottero": 160, "ruote_barella": 20, "portelloni": 28, "band_pub": 40, "disco_battito": 64, "scopa_strada": 20, "clacson_pesante": 48, "braccio_idraulico": 40, "cesoia_morsa": 32, "sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
+REACH = {**{"fanfara_" + n: 96 for n in ("corsa", "piazza", "saluto")}, "cerimonia_corona": 72, "cerimonia_silenzio": 84, **{"squillo_" + n: 190 for n in ("sveglia", "alzabandiera", "adunata", "ammainabandiera", "silenzio")}, **{"caserma_" + n: 120 for n in ("passo", "motore", "fischio", "ferro", "fanfara")}, "sirena_ambulanza": 110, "pale_elicottero": 160, "ruote_barella": 20, "portelloni": 28, "band_pub": 40, "disco_battito": 64, "scopa_strada": 20, "clacson_pesante": 48, "braccio_idraulico": 40, "cesoia_morsa": 32, "sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
 
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(MADE)

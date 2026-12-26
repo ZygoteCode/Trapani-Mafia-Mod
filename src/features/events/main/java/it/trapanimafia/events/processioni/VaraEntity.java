@@ -1,7 +1,6 @@
 package it.trapanimafia.events.processioni;
 
 import it.trapanimafia.residents.entity.Portata;
-import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -18,7 +17,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * A vara in the streets, or a row of those who walk with it: who carries it, who has a candle or a drum, are its passengers, on their feet, each in
@@ -224,7 +222,7 @@ public final class VaraEntity extends Entity implements Portata {
 		float sway = k == CAPORALE || row() != null ? sway(1) * 0.4f : sway(1);
 		double right = p[0] + sway * SIDE, ahead = p[1] + (row() != null ? 0 : surge(1) * FORWARD), a = Math.toRadians(getYRot());
 		double x = getX() - Math.cos(a) * right - Math.sin(a) * ahead, z = getZ() - Math.sin(a) * right + Math.cos(a) * ahead;
-		move.accept(passenger, x, ground(x, z), z);
+		move.accept(passenger, x, Portata.suolo(level(), x, getY(), z), z);
 		if (passenger instanceof LivingEntity living) {
 			living.setYBodyRot(getYRot());
 			float turn = Mth.wrapDegrees(living.getYHeadRot() - getYRot());
@@ -237,22 +235,6 @@ public final class VaraEntity extends Entity implements Portata {
 		if (passenger instanceof LivingEntity living) {
 			living.setYBodyRot(getYRot());
 		}
-	}
-
-	/** The paving there: each of them walks on it, up the steps and down, whatever the middle of the vara does. */
-	private double ground(double x, double z) {
-		BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
-		for (int y = Mth.floor(getY() + 1.05); y >= Mth.floor(getY()) - 2; y--) {
-			at.set(Mth.floor(x), y, Mth.floor(z));
-			VoxelShape shape = level().getBlockState(at).getCollisionShape(level(), at);
-			if (!shape.isEmpty()) {
-				double top = y + shape.max(net.minecraft.core.Direction.Axis.Y);
-				if (top <= getY() + 1.1) {
-					return top;
-				}
-			}
-		}
-		return getY();
 	}
 
 	@Override

@@ -1,0 +1,310 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "cartolina_giuramento_in_mano",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "9de1f818-5c96-4519-bee7-a87fbe468c9a",
+			"name": "cartoncino",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				2.5,
+				0,
+				4.5
+			],
+			"to": [
+				13.5,
+				0.25,
+				11.5
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						11,
+						0.25
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						22,
+						0,
+						29,
+						0.25
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						11,
+						0,
+						22,
+						0.25
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						29,
+						0,
+						36,
+						0.25
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						1,
+						11,
+						8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						11,
+						1,
+						22,
+						8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "4587bffa-bc71-4efd-8240-c84f99d52a40",
+			"name": "francobollo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				11.2,
+				-0.08,
+				5
+			],
+			"to": [
+				12.9,
+				0.02,
+				7.1
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						36,
+						0,
+						37.7,
+						0.1
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						40,
+						0,
+						42.1,
+						0.1
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						38,
+						0,
+						39.7,
+						0.1
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						43,
+						0,
+						45.1,
+						0.1
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						8,
+						1.7,
+						10.1
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						2,
+						8,
+						3.7,
+						10.1
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "6cd45d31-eaee-45b9-99b4-05a4d246a63b",
+			"name": "angolo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				2.5,
+				0.2,
+				10.2
+			],
+			"to": [
+				3.8,
+				0.55,
+				11.5
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						46,
+						0,
+						47.3,
+						0.35
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						50,
+						0,
+						51.3,
+						0.35
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						48,
+						0,
+						49.3,
+						0.35
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						52,
+						0,
+						53.3,
+						0.35
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						4,
+						8,
+						5.3,
+						9.3
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						6,
+						8,
+						7.3,
+						9.3
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"9de1f818-5c96-4519-bee7-a87fbe468c9a",
+		"4587bffa-bc71-4efd-8240-c84f99d52a40",
+		"6cd45d31-eaee-45b9-99b4-05a4d246a63b"
+	],
+	"textures": [
+		{
+			"uuid": "743a45a7-cd01-4025-a497-f9ef1ba9baee",
+			"name": "cartolina_giuramento_in_mano.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACwElEQVR4nO3Wz2vUQBQH8O/k9ybpluIPsIieLB4WPBZbLEpL0R5EBE9W9OLNi4IH/xSxxbZCK+rFH3cvSr1J8SaUHrQq1rLY3SaZZJKRN+0WwUtvkvI+ENJMmmTem5k3K76sreiiKBBFEaSUEELsHdTuui4814XMc9i2jSRJ0eyLUekKaSpRVRXiKESaZVCqhOe5pk1rDc/zkGUZ+uLYPO/7dC3Nmd4vZW6+4fu++XYUhhg4dATd7jZ6bNuBUgUs24ZtWSjLCmWpYIsSeV6gLEtoDQSBb75p2xaSJMPgyZbAPoj25jcdxxHSNN3rCL200WiYzlHQ1BbHMXKZmGvLoo8kCILA/K/jOOZMwdJz9HfcP7ivDvxvFqCxsfkbK8uvMTp+Dh/fv8Tk5YtYWX6FC5fG8enDG3NNQc/PzWLu8QxmZx7ixfOnJkGOQ7MiMfcpIZQgGvm6cMIwRJZ30R6cwlBrEb+OTuL0mWdY7z+PodY8fhyewFBrAZ1OB9enb5rRpenbmyFFoUzQNC1petP7lFKoC6fXWVUUeDA2hs8A7g2PYLVUuD8yilUpcXf4rBndJ/OPdtc3IAQwfeOWWfPbSQolczSbfeh2E9CsqgtRFh29/n0DU0t38O72DN6u5XA9n24h3e7AD2ikc0ycCiG0QqMRmGJHdWFn5KnweWYJ9JJJSWoOHK9FDXC2tjqmwzSkVEUpcJmmcFx3p1JTYYsi6EpjaXEBruuY6ktBX7l6Df5u8NRGs4LaKTl1IWTa1lS9ae1SMaOKTgcFQWcKjHaJPM8BTes8M0kKw4ZJHB29oGnLpPv0XF12AbHV/moWLAVitsG0u7f/09Z47MT+9tO6csyeHcdm/VISqJLTjxxqj6IQB52QyU/99y+yukxdxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhj+NcfnXxtm1IMRaAAAAAASUVORK5CYII=",
+			"path": "",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

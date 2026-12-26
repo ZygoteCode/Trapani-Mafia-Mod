@@ -14,8 +14,6 @@ import it.trapanimafia.residents.model.Resident;
 import it.trapanimafia.residents.sim.Paesani;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.CityTerrain;
-import it.trapanimafia.world.city.CityData;
-import it.trapanimafia.world.city.Polyline2;
 import it.trapanimafia.world.route.Closures;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -656,26 +654,12 @@ public final class Processioni {
 		CityRepository.Loaded city = CityRepository.get();
 		Set<Long> legs = new HashSet<>();
 		if (city != null) {
-			CityData data = city.data();
 			for (Corso c : RUNNING.values()) {
 				for (VaraEntity v : c.rito.paese != null ? List.<VaraEntity>of() : c.vare.values()) {
-					int x = v.getBlockX(), z = v.getBlockZ(), reach = 24;
-					for (int ri : city.index().roads(x - reach, z - reach, x + reach, z + reach)) {
-						Polyline2 l = data.roads().get(ri).line();
-						for (int i = 1; i < l.size(); i++) {
-							if (near(l.x(i - 1) / 10.0, l.z(i - 1) / 10.0, l.x(i) / 10.0, l.z(i) / 10.0, x, z) < reach) {
-								legs.add(Closures.key(ri, i - 1));
-							}
-						}
-					}
+					legs.addAll(Closures.intorno(city, v.getX(), v.getZ(), 24));
 				}
 			}
 		}
 		Closures.passing(legs);
-	}
-
-	private static double near(double ax, double az, double bx, double bz, double x, double z) {
-		double dx = bx - ax, dz = bz - az, l = dx * dx + dz * dz, t = l == 0 ? 0 : Math.clamp(((x - ax) * dx + (z - az) * dz) / l, 0, 1);
-		return Math.hypot(ax + dx * t - x, az + dz * t - z);
 	}
 }

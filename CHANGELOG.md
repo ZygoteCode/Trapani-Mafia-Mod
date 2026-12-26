@@ -12,6 +12,12 @@
 - **I vicini hanno da dire**: chi si sveglia con la tromba, chi ha affittato una stanza a uno di Potenza, chi ha il bar e capisce dai caffè che è cambiato il turno.
 - **Il bar vicino alla caserma apre alle sei**, e se è tuo incassa di più. La domenica, menù a prezzo fisso.
 - **La libera uscita**: la sera li incontri sul corso, a tre a tre, che cercano una pizzeria.
+- **Quattro novembre in piazza Vittorio Veneto**: la bandiera, la corona d'alloro portata da due bersaglieri, una tromba, un silenzio vero. Poi i bambini posano i fiori, uno alla volta. Niente premi: si sta fermi, e basta.
+- **Due giugno**: sei diciottenni leggono la Costituzione, la città ringrazia sei persone che non volevano venire. Se hai fatto qualcosa per gli altri, chiamano anche te. Le copie della Costituzione sono sul tavolo, gratis.
+- **La fanfara corre**: dodici cappelli piumati lungo il Corso, trombe e tromboni senza fiatone. Tu a piedi le stai dietro, loro intanto suonano.
+- **Il piazzale aperto**: il 4 novembre la caserma apre il cortile. Due banchi uguali, uno per i volontari e uno per il servizio civile; il caffè della moka del Circolo dei Congedati «La Branda».
+- **Il cubo**: un signore in pensione ti insegna a rifare la branda. Quattro mosse. «Questo non è un cubo, è un cuscino con delle opinioni.»
+- **«Lei l'ha fatto, il militare?»**: ventotto ore di treno, la prima neve, la pasta per quattrocento. C'è chi fece l'obiettore, chi fu riformato per i piedi piatti e poi ha fatto quarant'anni da cameriere.
 - **Chi tiene un server decide**: un interruttore per ogni cosa (`forces`), anche dal comando `/trapani forze`.
 
 ### Ospedali, 118 ed elisoccorso (fase 27)

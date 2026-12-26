@@ -166,6 +166,11 @@ class CityPreviewTest {
 				up += town.raise(s) ? 1 : 0;
 			}
 		}
+		for (var s : it.trapanimafia.forze.CerimoniaGente.cose(now.day())) { // the ceremonies and the open yard (phase 28)
+			if (s.x() >= x0 && s.x() < x1 && s.z() >= z0 && s.z() < z1 && now.hour() >= s.from() && now.hour() < s.to()) {
+				up += town.raise(s) ? 1 : 0;
+			}
+		}
 		if (city.data().city()) {
 			var windows = it.trapanimafia.realestate.compra.Agenzie.Elenco.cerca(city);
 			var shops = it.trapanimafia.usi.quartiere.Negozio.cerca(city);

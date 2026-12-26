@@ -293,6 +293,34 @@ def cartolina_liberty():
     return t
 
 
+def cartolina(name, seed, face):
+    """A postcard: the drawing above, the lines of the address below, the stamp, a corner bent by the pocket it was in."""
+    t = Thing(name, seed, 64)
+
+    def paint(side, i, j, w, h):
+        if side == "up":
+            return hexc("#F6F4EC") if i in (0, w - 1) or j in (0, h - 1) else hexc(face(i / (w - 1), j / (h - 1)))
+        if side == "down":
+            return hexc("#9A9688") if j % 2 and i > w * 0.55 and 0 < j < h - 1 else hexc("#F4F1E6")
+        return hexc("#E4E0D2")
+    t.box("cartoncino", (2.5, 0, 4.5), (11, 0.25, 7), paint)
+    t.box("francobollo", (11.2, -0.08, 5), (1.7, 0.1, 2.1), lambda side, i, j, w, h: hexc("#F4F1E6") if i in (0, w - 1) or j in (0, h - 1) else hexc("#3E6FA8"))
+    t.box("angolo", (2.5, 0.2, 10.2), (1.3, 0.35, 1.3), lambda side, i, j, w, h: hexc("#EDE8DA"))
+    return t
+
+
+@thing("piatto")
+def cartolina_repubblica():
+    """The card of the second of June (phase 28 [FA-12]): the flag that waves, the laurel under it."""
+    return cartolina("cartolina_repubblica", 3164, lambda x, y: ("#4A7A3E" if int(x * 12) % 2 == int(y * 14) % 2 else "#5E8A48") if y > 0.74 else ("#2C8A4B" if x < 0.42 else "#F2F0E8" if x < 0.62 else "#C4342D") if 0.22 < x < 0.86 and 0.2 + 0.06 * (0.42 < x < 0.62) < y < 0.62 + 0.06 * (0.42 < x < 0.62) else "#A8CCE6")
+
+
+@thing("piatto")
+def cartolina_giuramento():
+    """The card of the day of the oath (phase 28 [FA-15]): a row of people in the square, the pole with its flag."""
+    return cartolina("cartolina_giuramento", 3165, lambda x, y: "#E6E6E2" if 0.86 < x < 0.93 and y > 0.1 else ("#2C8A4B" if x > 0.76 else "#F2F0E8" if x > 0.68 else "#C4342D") if 0.6 < x <= 0.86 and 0.1 < y < 0.34 else ("#CEA07C" if y < 0.56 else "#5C6842" if y < 0.76 else "#343A2C") if int(x * 11) % 2 == 1 and 0.44 < y < 0.88 and x < 0.86 else "#C4B89C" if y > 0.7 else "#B0CEE2")
+
+
 @thing("appeso")
 def secchio_bitume():
     """The bucket of hot asphalt of the road crew (phase 19 [UL-43]), carried by its handle: battered steel, the black mass over the rim."""

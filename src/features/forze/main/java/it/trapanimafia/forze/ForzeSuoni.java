@@ -13,6 +13,9 @@ public final class ForzeSuoni {
 	private static final Map<Squillo, SoundEvent> SQUILLI = new EnumMap<>(Squillo.class);
 	private static final Map<Rumore, SoundEvent> RUMORI = new EnumMap<>(Rumore.class);
 
+	/** The slow piece for the wreath, the bugle for the fallen; the three of the band: at a run, standing in the square, before it goes. All of them tunes of ours. */
+	public static SoundEvent CORONA, CADUTI, CORSA, PIAZZA, SALUTO;
+
 	private ForzeSuoni() {
 	}
 
@@ -23,6 +26,11 @@ public final class ForzeSuoni {
 		for (Rumore r : Rumore.values()) {
 			RUMORI.put(r, TrapaniSounds.register(r.id()));
 		}
+		CORONA = TrapaniSounds.register("cerimonia_corona");
+		CADUTI = TrapaniSounds.register("cerimonia_silenzio");
+		CORSA = TrapaniSounds.register("fanfara_corsa");
+		PIAZZA = TrapaniSounds.register("fanfara_piazza");
+		SALUTO = TrapaniSounds.register("fanfara_saluto");
 	}
 
 	public static SoundEvent di(Squillo s) {

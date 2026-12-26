@@ -1761,6 +1761,22 @@ def trombone():
     return t
 
 
+@thing
+def flicorno_basso():
+    """The bass flugelhorn of the band that runs (phase 28 [FA-13]): held upright before the chest, the bell to the sky, the three valves under the fingers."""
+    t = Thing("flicorno_basso", 2810, 128)
+    brass, dark, light = hexc(BRASS), hexc("#A87A22"), hexc("#FFE9A0")
+    tube = lambda side, i, j, w, h: light if side in ("up", "left") and (i + j) % 5 == 0 else shade(brass, 0.8) if side == "down" else dark if i == w - 1 else brass  # noqa: E731
+    t.box("canna_grande", (3.8, 1.4, 6.8), (2.4, 11, 2.4), tube), t.box("curva_sotto", (3.8, -0.6, 6.8), (7.4, 2, 2.4), tube), t.box("canna_destra", (9, 1.4, 6.9), (2.2, 8.4, 2.2), tube)
+    t.box("campana_1", (3.2, 12.4, 6.2), (3.6, 1.8, 3.6), tube), t.box("campana_2", (2.4, 14.2, 5.4), (5.2, 1.3, 5.2), tube)
+    t.box("campana_3", (1.5, 15.5, 4.5), (7, 0.9, 7), lambda side, i, j, w, h: dark if side == "up" and 1 <= i < w - 1 and 1 <= j < h - 1 else tube(side, i, j, w, h))
+    t.box("ansa_a", (6.6, 2.2, 7.3), (1, 7.6, 1.4), tube), t.box("ansa_b", (6.6, 9.8, 7.3), (4.6, 1, 1.4), tube)
+    for k in range(3):
+        t.box("pistone_%d" % k, (6.3 + 1.2 * k, 3.4, 5.2), (0.9, 5.2, 1.4), tube), t.box("tasto_%d" % k, (6.4 + 1.2 * k, 8.6 + (0.5 if k == 1 else 0), 5.5), (0.7, 1.2, 0.8), plain("#EFE6CC"))
+    t.box("traversa", (6, 5, 6), (4, 0.8, 1.2), tube), t.box("imboccatura", (9.6, 9.8, 8.4), (1, 1, 5), tube), t.box("bocchino", (9.3, 9.5, 13.4), (1.6, 1.6, 1.2), plain("#E9D9A0"))
+    return t
+
+
 UPRIGHT = ((0, 0, 0), (0, 3, 1), 0.55)  # stands on from the hand, as a flat thing does
 
 
@@ -1789,7 +1805,7 @@ DISPLAY = {
     # held between both hands before the chest, as the tray of sweets is (Gesto.PORTA)
     "scatola_trasloco": display(((24, 0, 0), (-4.8, 3.0, 2.0), 0.66)), "radiocomando": display(((24, 0, 0), (-4.8, 3.4, 1.6), 0.62)),
     "tanica": display(hanging(10.6, 0.62)), "estintore_mano": display(hanging(14.6, 0.62)), "termocamera": display(hanging(13.6, 0.6)), "lancia_vvf": display(((0, 0, 0), (0, 2.6, 0.5), 0.8)), "coperta_ignifuga": display(((0, 0, 0), (-4.4, 1.5, 0.5), 0.85)), "sacchetto_farmacia": display(hanging(8.6, 0.6)), "borsa_spesa": display(hanging(12.4, 0.66)), "cassetta_pane": display(((24, 0, 0), (-4.8, 3.0, 2.0), 0.66)), "secchio_calcinacci": display(hanging(12.7, 0.62)),
-    "borsa_postino": display(hanging(13.0, 0.62)), "sacco_marinaro": display(hanging(12.0, 0.72)), "bandierina_carta": display(((14, 0, 0), (0, 3, 1), 0.7)), "trombone": display(((0, 0, 0), (0, 1, -3), 0.62)), "zaino_soccorso": display(hanging(14.0, 0.6)), "stampella": display(hanging(14.8, 0.72)),
+    "borsa_postino": display(hanging(13.0, 0.62)), "sacco_marinaro": display(hanging(12.0, 0.72)), "bandierina_carta": display(((14, 0, 0), (0, 3, 1), 0.7)), "trombone": display(((0, 0, 0), (0, 1, -3), 0.62)), "flicorno_basso": display(((30, 0, 0), (-3.2, 1.6, 0.6), 0.86)), "zaino_soccorso": display(hanging(14.0, 0.6)), "stampella": display(hanging(14.8, 0.72)),
     "bouquet": display(((24, 0, 0), (-3.4, 3.2, 1.6), 0.72)), "cestino_petali": display(hanging(9.4, 0.66)),
     "cannistru": display(hanging(11.2, 0.62)), "crisantemi": display(((24, 0, 0), (0, 3, 1), 0.7)), "ramo_alloro": display(((14, 0, 0), (0, 3, 1), 0.72)),
     "ciaramedda": display(((60, 0, 0), (-3.6, 4.4, 2.4), 0.78)),

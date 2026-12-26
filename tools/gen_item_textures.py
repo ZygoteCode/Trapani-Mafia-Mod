@@ -1227,6 +1227,46 @@ def cartolina_liberty():
     return s
 
 
+def cartolina(seed, sky, draw):
+    """A postcard with its white border: the sky, and what {@code draw} puts on it."""
+    s = Sprite(seed)
+    for y in range(3, 13):
+        for x in range(1, 15):
+            s.px(x, y, (246, 244, 236))
+    for y in range(4, 12):
+        for x in range(2, 14):
+            s.px(x, y, sky)
+    draw(s)
+    s.outline((140, 130, 110))
+    return s
+
+
+def cartolina_repubblica():
+    """The card of the second of June (phase 28 [FA-12]): the flag that waves over a branch of laurel."""
+    def draw(s):
+        for y in range(5, 9):
+            for x in range(4, 13):
+                s.px(x, y + (1 if x in (7, 8, 9) else 0), (44, 138, 75) if x < 7 else (242, 240, 232) if x < 10 else (196, 52, 45))
+        for x, y in ((3, 11), (4, 10), (5, 11), (6, 10), (7, 11), (8, 10), (9, 11), (10, 10), (11, 11), (12, 10)):
+            s.px(x, y, (74, 122, 62))
+        s.px(3, 5, (110, 96, 70)); s.px(3, 6, (110, 96, 70)); s.px(3, 7, (110, 96, 70)); s.px(3, 8, (110, 96, 70)); s.px(3, 9, (110, 96, 70)); s.px(3, 10, (110, 96, 70))
+    return cartolina(2811, (168, 204, 230), draw)
+
+
+def cartolina_giuramento():
+    """The card of the day of the oath (phase 28 [FA-15]): a row of people in the square, the pole behind them."""
+    def draw(s):
+        for y in range(9, 12):
+            for x in range(2, 14):
+                s.px(x, y, (196, 184, 156))
+        for x in (3, 5, 7, 9, 11):
+            s.px(x, 7, (206, 160, 124)); s.px(x, 8, (92, 104, 66)); s.px(x, 9, (92, 104, 66)); s.px(x, 10, (52, 58, 44))
+        for y in range(4, 11):
+            s.px(13, y, (230, 230, 226))
+        s.px(12, 4, (44, 138, 75)); s.px(11, 4, (242, 240, 232)); s.px(10, 4, (196, 52, 45)); s.px(12, 5, (44, 138, 75)); s.px(11, 5, (242, 240, 232)); s.px(10, 5, (196, 52, 45))
+    return cartolina(2812, (176, 206, 226), draw)
+
+
 def melanzane():
     """Two aubergines with their green caps."""
     s = Sprite(2501)
@@ -1348,6 +1388,7 @@ ITEMS = {
     "phone": {"telefono": telefono},
     "missions": {"pizzino": pizzino, "pacco": pacco},
     "events": {"cartolina_liberty": cartolina_liberty, "pacco_consegna": pacco_consegna},
+    "forze": {"cartolina_repubblica": cartolina_repubblica, "cartolina_giuramento": cartolina_giuramento},
     "vehicles": {"chiavi_motorino": chiavi((200, 54, 46)), "chiavi_utilitaria": chiavi((46, 95, 168)),
                  "chiavi_motocarro": chiavi((78, 138, 74)), "tanica_benzina": tanica_benzina, "foglio_rosa": foglio_rosa, "patente_guida": patente_guida,
                  "constatazione_amichevole": constatazione_amichevole},

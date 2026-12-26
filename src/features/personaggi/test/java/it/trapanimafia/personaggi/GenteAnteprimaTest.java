@@ -62,7 +62,7 @@ class GenteAnteprimaTest {
 			for (Resident r : g.census().residents()) {
 				Activity doing = RoutinePlanner.activity(r, clock);
 				int[] at = RoutinePlanner.target(r, doing, g.places(), g.census());
-				if (at[0] < x0 || at[0] >= x1 || at[1] < z0 || at[1] >= z1 || !doing.outdoors() || System.getenv("TRAPANI_FORZE") != null && r.profession() == it.trapanimafia.residents.model.Profession.MILITARE) {
+				if (at[0] < x0 || at[0] >= x1 || at[1] < z0 || at[1] >= z1 || !doing.outdoors() || (System.getenv("TRAPANI_FORZE") != null || System.getenv("TRAPANI_CERIMONIA") != null) && r.profession() == it.trapanimafia.residents.model.Profession.MILITARE) {
 					continue;
 				}
 				Resident.Identity who = r.identity();
@@ -222,6 +222,30 @@ class GenteAnteprimaTest {
 				o.put("z", u.z());
 				o.put("fisso", (u.way() * 90 + 180) % 360);
 				o.put("siede", u.siede());
+				out.add(o);
+			}
+		}
+		// a ceremony, the band that runs, the open yard: TRAPANI_CERIMONIA="piazza", "fanfara", "aperta" (phase 28)
+		String feast = System.getenv("TRAPANI_CERIMONIA");
+		if (feast != null && !feast.isBlank()) {
+			java.util.Set<java.util.UUID> taken = new java.util.HashSet<>();
+			for (var u : it.trapanimafia.forze.CerimoniaGente.di(feast, day, CityCalendar.hour(clock))) {
+				if (u.x() < x0 || u.x() >= x1 || u.z() < z0 || u.z() >= z1) {
+					continue;
+				}
+				Resident r = all.stream().flatMap(g -> g.census().residents().stream()).filter(q -> q.identity().age() >= u.da() && q.identity().age() <= u.a() && !taken.contains(q.id()))
+						.min(java.util.Comparator.comparingLong(q -> Math.floorMod(q.id().getLeastSignificantBits() ^ (long) (u.x() * 31 + u.z()), 1_000_003L))).orElse(null);
+				if (r == null) {
+					continue;
+				}
+				taken.add(r.id());
+				Resident.Identity who = r.identity();
+				var dress = u.abito() != null ? u.abito() : Vestire.per(r.profession(), Activity.PASSEGGIATA, who.female(), who.age(), who.index());
+				Map<String, Object> o = person(r, u.corre() ? "CORRE" : "WORK", new int[] {0, 0}, Aspetto.of(Vestire.look(r, dress, day)), u.testa(), u.destra(), u.sinistra(), u.gesto());
+				o.put("x", u.x());
+				o.put("y", u.y());
+				o.put("z", u.z());
+				o.put("fisso", u.yaw());
 				out.add(o);
 			}
 		}

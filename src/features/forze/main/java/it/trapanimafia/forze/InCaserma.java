@@ -55,11 +55,35 @@ public final class InCaserma {
 		Programme.register(InCaserma::duty);
 	}
 
-	/** Whoever serves is in the yard on a working day, also when nobody looks. */
+	/** Whoever serves is in the yard on a working day, also when nobody looks; in the square of the town for a ceremony; at home on the day the yard is open, if they have nothing to do there. */
 	private static Programme.Duty duty(Resident r, long day, double hour) {
 		Organico.Dove at = Organico.dove(r.id());
-		Posto p = at == null ? null : Posti.di(at.numero(), at.quanti(), day, hour);
+		if (at == null) {
+			return null;
+		}
+		if (at.zona().id().equals(CasermeAperte.ZONA) && Sistema.CERIMONIE.acceso()) {
+			if (Cerimonia.inPiazza(at.numero(), day, hour)) {
+				return new Programme.Duty(Activity.WORK, Cerimonia.MEZZO[0], Cerimonia.MEZZO[1]);
+			}
+			if (CasermeAperte.aperto(day, hour) && CasermeAperte.servizio(at.numero()) == null) {
+				return new Programme.Duty(Activity.HOME, r.home().doorX(), r.home().doorZ());
+			}
+		}
+		Posto p = dove(at.zona(), at.numero(), at.quanti(), day, hour);
 		return p == null ? null : new Programme.Duty(Activity.WORK, at.zona().x(p.u(), p.v()), at.zona().z(p.u(), p.v()));
+	}
+
+	/** Where one of a zone is: the day of the open yard for who comes, on the days of the ceremonies some of them in the square of the town; null when they are not in. */
+	static Posto dove(Zona z, int k, int n, long day, double hour) {
+		if (z.id().equals(CasermeAperte.ZONA)) {
+			if (Cerimonia.inPiazza(k, day, hour) && Sistema.CERIMONIE.acceso()) {
+				return null;
+			}
+			if (CasermeAperte.aperto(day, hour)) {
+				return CasermeAperte.servizio(k);
+			}
+		}
+		return Posti.di(k, n, day, hour);
 	}
 
 	/** Every second: who is where. */
@@ -77,7 +101,7 @@ public final class InCaserma {
 			for (int k = 0; k < n; k++) {
 				String key = "militare/" + z.id() + "/" + k;
 				Resident r = neighbours ? null : all.get(k);
-				Posto p = r != null && r.id().equals(Custodi.chi(guard)) ? null : Posti.di(k, n, day, hour);
+				Posto p = r != null && r.id().equals(Custodi.chi(guard)) ? null : dove(z, k, n, day, hour);
 				if (p == null) {
 					if (Custodi.chi(key) != null) {
 						Custodi.lascia(key);

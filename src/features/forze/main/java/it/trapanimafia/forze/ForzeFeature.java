@@ -5,35 +5,65 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.TrapaniCommands;
 import it.trapanimafia.core.TrapaniConfig;
+import it.trapanimafia.core.TrapaniIds;
+import it.trapanimafia.core.TrapaniItems;
 import it.trapanimafia.world.TrapaniWorld;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.Commands;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.item.Item;
+
+import java.util.List;
 
 /**
  * The armed forces as a town lives with them, the civil service, and the help of both to who needs it (phase 28): barracks heard from outside, ceremonies, families, work, floods and fires. There is no war in it, no enemy and nobody to
  * shoot at. The last of the features.
  */
 public final class ForzeFeature implements ModInitializer {
+	/** People who go at one step: the band that runs, a squad that marches. */
+	public static final EntityType<Schiera> SCHIERA = Registry.register(BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("schiera"),
+			EntityType.Builder.<Schiera>of(Schiera::new, MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune().sized(0.6f, 1.9f).clientTrackingRange(8).updateInterval(1).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("schiera"))));
+
 	@Override
 	public void onInitialize() {
+		for (String card : List.of("cartolina_repubblica", "cartolina_giuramento")) {
+			TrapaniItems.register(card, Item::new, new Item.Properties().stacksTo(16));
+		}
 		ForzeSuoni.register();
 		OpzioniCaserma.register();
 		InCaserma.register();
 		LiberaUscita.register();
 		Indotto.register();
+		Ricorrenze.register();
+		Onorificenze.register();
+		InPiazza.register();
+		OpzioniPiazza.register();
+		CasermeAperte.register();
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL) {
-				if (level.getGameTime() % 10 == 7) {
+				long now = level.getGameTime();
+				InPiazza.tick(level, now);
+				FanfaraInCorsa.tick(level, now);
+				if (now % 2 == 0) {
+					CasermeAperte.mosse(level, now);
+				}
+				if (now % 10 == 7) {
 					Ingresso.tick(level);
 					long clock = level.getServer().overworld().getOverworldClockTime(), day = CityCalendar.day(clock);
 					double hour = CityCalendar.hour(clock);
 					InCaserma.suoni(level, day, hour);
 					if (level.getGameTime() % 20 == 17 && Sistema.ZONE.acceso()) {
 						InCaserma.gente(level, day, hour);
+						CasermeAperte.tick(level, day, hour);
 					}
 				}
 			}
@@ -43,6 +73,9 @@ public final class ForzeFeature implements ModInitializer {
 			Organico.clear();
 			InCaserma.clear();
 			LiberaUscita.clear();
+			InPiazza.clear();
+			FanfaraInCorsa.clear();
+			CasermeAperte.clear();
 		});
 		TrapaniCommands.contribute((root, context) -> root.then(Commands.literal("forze").requires(TrapaniCommands.ADMIN).executes(c -> {
 			for (Sistema s : Sistema.values()) {

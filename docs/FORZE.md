@@ -71,5 +71,39 @@ Dalle 18:30 alle 23, a mezzanotte il sabato: da sei a quattordici giovani, metà
 - Si sente fino a 120 blocchi dal recinto; il maestrale porta il suono da una parte e lo toglie dall'altra.
 - Tutto è sintetizzato da `tools/gen_suoni.py`.
 
+## Le ricorrenze [FA-10]
+`data/trapani_mafia/forze/ricorrenze.json` e `Ricorrenze`: sette voci, ognuna con il giorno del ciclo, la data vera, che cosa si fa, la fonte e `verificato`. Vanno nell'agenda del telefono, nella Gazzetta del mattino e nelle chiacchiere.
+
+| Voce | Giorno del ciclo | Data vera | Che cosa si fa |
+|---|---|---|---|
+| Aeronautica Militare | 5 | 28 marzo (da verificare) | una riga in agenda |
+| Esercito | 10 | 4 maggio | una riga in agenda |
+| Festa della Repubblica | 13, domenica | 2 giugno | cerimonia in piazza dalle 10 |
+| Marina Militare | 13 | 10 giugno | una riga in agenda |
+| Bersaglieri | 13, sera | 18 giugno | la fanfara dalle 19 |
+| Unità nazionale e Forze armate | 24, giovedì | 4 novembre | cerimonia dalle 10, piazzale aperto 9–17 |
+
+Il 28 marzo cadrebbe il giorno della Memoria: è spostato al giorno dopo, perché quel giorno non si mette altro. **Non abbiamo trovato il programma vero delle cerimonie di Trapani**: orari e ordine sono del gioco (una cronaca del 2018 conferma piazza Vittorio Veneto, il monumento, l'alzabandiera, la corona, la banda dei bersaglieri).
+
+## Le due cerimonie in piazza [FA-11, FA-12]
+`Cerimonia` (pura: chi sta dove, che cosa fa, a ogni ora) e `InPiazza` (le persone e le cose vere). Piazza Vittorio Veneto, davanti al monumento che c'è già.
+
+- **4 novembre**: 9:24 si radunano, 10:00 la bandiera, 10:12 due bersaglieri portano la corona ai piedi del monumento, 10:30 una tromba e il silenzio, 10:57 poche parole della prefetta e di una bambina, 11:12 i fiori, 11:30 tutti a casa. Cinquantuno persone: picchetto, banda, due classi con le maestre, autorità, il Circolo dei Congedati, chi passa, due vigili. **Nessuna ricompensa**: chi resta fermo legge una riga, e basta. La corona e i fiori restano altri due giorni; con un mazzo di fiori in mano se ne può aggiungere uno.
+- **2 giugno**: la bandiera, sei diciottenni che leggono sei articoli della Costituzione (testo ufficiale dal sito del Governo), sei persone ringraziate (`Onorificenze`: una per motivo, mai le stesse in cinque anni). Settimo nome: chi gioca, se ha fatto qualcosa per gli altri (vigile volontario, tre turni in ambulanza, cinque aiuti a un'associazione); una volta per ciascuna cosa. Una stretta di mano e una cartolina, tre punti di reputazione. Sul tavolo le copie dei principi fondamentali, un libro da leggere.
+- Durante la cerimonia a chi partecipa si possono chiedere solo due cose, senza battute. Se il sindaco di Trapani è un giocatore, il posto accanto alla prefetta resta libero per lui.
+- Le strade intorno sono chiuse al traffico (`Closures.passing` ora tiene insieme più cose che passano: processioni, cerimonie, fanfara).
+- `RicorrenzeForzeTest` controlla ogni centesimo d'ora che nessuno stia in un albero, nel monumento, nella corona o in un altro.
+
+## La fanfara [FA-13]
+`Fanfara` (pura) e `FanfaraInCorsa`. Dodici persone in quattro file: sette trombe, tre tromboni, due flicorni bassi, **nessun tamburo**, perché chi corre suona solo ottoni. Passo di 8 km/h, 180 al minuto. Dalle 19: suonano fermi davanti a Palazzo Senatorio, corrono fino alla Cattedrale, suonano ancora, ripartono, alle 22 sono finite le note. Il giocatore può andare loro dietro a piedi.
+- Le posizioni vengono dall'orologio, come per le processioni. `Schiera` è l'entità che porta persone in piedi, tutte allo stesso passo: di corsa, in marcia o ferme. Servirà anche alle reclute.
+- **I tre brani sono nostri** (`fanfara_corsa`, `fanfara_piazza`, `fanfara_saluto`): la marcia vera non c'è, e nemmeno le somiglia di proposito.
+
+## Il piazzale aperto [FA-14]
+`CasermeAperte`: il 4 novembre dalle 9 alle 17 si entra nel piazzale della Giannettino e da nessun'altra parte. Banco con i due bandi della stessa grandezza, mostra di fotografie inventate, tavolo del **Circolo dei Congedati «La Branda»** (nome inventato, controllato sul web) con un caffè a testa, due brande per imparare a fare il «cubo» in quattro mosse. Cinquantadue visitatori nella giornata, al massimo una quindicina insieme, un terzo bambini. Alle 16:42 si avvisa che si chiude. I mezzi fermi arriveranno con quelli da guidare.
+
+## La naia [FA-16, FA-17]
+`Leva`: hanno fatto la leva gli uomini nati prima del 1986 (settanta su cento; diciotto riformati, dodici obiettori se nati dal 1952). Le quote sono di gioco. Si può chiedere al bar, il giorno delle cerimonie, al tavolo del Circolo, e altrove a uno su cinque. Trentuno battute: chi vide la prima neve, chi cuciva bottoni, chi fece l'obiettore con gli anziani, chi aspettò tredici mesi; i giovani dicono che adesso è volontario. **Nessuna meccanica di leva**: è solo un ricordo. Due schede nell'app Storia, con le fonti: la leva sospesa dal 1° gennaio 2005 e il 4 novembre.
+
 ## La bandiera [FA-3]
-`Orario.bandiera` e `Drappo`: sale alle 8 nei giorni feriali e alle 9 nei festivi, scende al tramonto del mese. Mezzo minuto per salire. Il vento del giorno la muove: penzola con la calma, si tende con il maestrale. Non c'è un blocco che la porta: la disegna il client dall'orologio.
+`Orario.bandiera` e `Drappo`: sale alle 8 nei giorni feriali e alle 9 nei festivi, scende al tramonto del mese. Mezzo minuto per salire. Il vento del giorno la muove: penzola con la calma, si tende con il maestrale. Non c'è un blocco che la porta: la disegna il client dall'orologio. Nei due giorni di cerimonia ce n'è una anche in piazza Vittorio Veneto, su un'asta montata per l'occasione.

@@ -1,0 +1,310 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "cartolina_repubblica_in_mano",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "be2a4ded-7e40-4881-82a1-2b860e7b2f9e",
+			"name": "cartoncino",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				2.5,
+				0,
+				4.5
+			],
+			"to": [
+				13.5,
+				0.25,
+				11.5
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						11,
+						0.25
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						22,
+						0,
+						29,
+						0.25
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						11,
+						0,
+						22,
+						0.25
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						29,
+						0,
+						36,
+						0.25
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						1,
+						11,
+						8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						11,
+						1,
+						22,
+						8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "7fb572c3-b796-4f34-9c13-2e6ebdfd7a73",
+			"name": "francobollo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				11.2,
+				-0.08,
+				5
+			],
+			"to": [
+				12.9,
+				0.02,
+				7.1
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						36,
+						0,
+						37.7,
+						0.1
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						40,
+						0,
+						42.1,
+						0.1
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						38,
+						0,
+						39.7,
+						0.1
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						43,
+						0,
+						45.1,
+						0.1
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						8,
+						1.7,
+						10.1
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						2,
+						8,
+						3.7,
+						10.1
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "48209e13-fee8-44cf-bd7d-7dc0f1fec7f9",
+			"name": "angolo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				2.5,
+				0.2,
+				10.2
+			],
+			"to": [
+				3.8,
+				0.55,
+				11.5
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						46,
+						0,
+						47.3,
+						0.35
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						50,
+						0,
+						51.3,
+						0.35
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						48,
+						0,
+						49.3,
+						0.35
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						52,
+						0,
+						53.3,
+						0.35
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						4,
+						8,
+						5.3,
+						9.3
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						6,
+						8,
+						7.3,
+						9.3
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"be2a4ded-7e40-4881-82a1-2b860e7b2f9e",
+		"7fb572c3-b796-4f34-9c13-2e6ebdfd7a73",
+		"48209e13-fee8-44cf-bd7d-7dc0f1fec7f9"
+	],
+	"textures": [
+		{
+			"uuid": "0873c59e-fd33-4d11-8108-b2220cff07e1",
+			"name": "cartolina_repubblica_in_mano.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACl0lEQVR4nO3WPWsUQRgH8P+87cvtJSYmjY2KdhZ+BzutBAloCjGIAf0MqfwKlmIhianEQuwk+DFErAMqmMTjbvf2dUae514am2AjK88Pltu7mZ2beeaZmVXfjz+HrutQ1TWMNkiSCHXdoGlaJEkMpRSonD7pstagqmpEkYNWGj54eB9AyrKEc47vqY3BIEUIHmVZwRjDzztn0bYdQgjcBj3btu2yzLoBt8H31izLqX7TNAgBfN/WBXwIGGYDbp/qRFHE/02fKxevKpyDGo9+hDiOeMDeeyRJgrquuRPU6KJzaZoin4y4nL7neT7v6KwedarrPIDA7axvXjlXB/41S9F68mIbJ6Mp1rIYv4oKmxcG8J3H6XiK9WGKn2c53u69w+GbfcyC1fAMPdh+yMGiNoqi4GAsgtcXapqfhA9fW/hulpZ3rs9S/tNxzBUoxZuqxN0bKSJHy0DPZ3mWmrNgOF4WFBzKDvptbeNyPzLAOQeFFtee3UaLAHN0xOv1+ccdQCns3XqJOB3QLQ72X/PgqNxai3tb93lNUsCGw4xnn4JCZX1hab3SNek8MqOXGx4NTFuNrm14xpNkFY92HiPPC94HaMPjSgjQWvPAqR3aK+j5vlBlcRref6kRvId1EepyCqU1XBTzbwEBTV1h6+YKDg9eLR7DtCyxu/sU4/GETwvaRLVWy2D0ZQmo0dm3QClb01qep24cRXws0nFF63pxEhgdYIzGZFIgywacLXTR4OnIq6pqeTK4ZKMXAbCR0/C+hTOANUAxGaEY02xqPqfT7FIvBvK37OIFZ7Gj08DpopeQPJ/if2dp4+JNSyk+z7PVfrzACCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEwJ9+AzTEVNqYzCfSAAAAAElFTkSuQmCC",
+			"path": "",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

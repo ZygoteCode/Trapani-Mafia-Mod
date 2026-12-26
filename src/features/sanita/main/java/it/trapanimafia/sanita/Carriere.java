@@ -20,7 +20,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** The players who work in the health service (phase 27 [OS-39…OS-42]): how they are hired, examined, sent to the ward, to the ambulance, to the theatre, to the helicopter, and paid. Server thread. */
-final class Carriere {
+public final class Carriere {
 	static final String K = "trapani_mafia.mestiere.";
 	private static AttachmentType<Curriculum> curriculum;
 	/** How near the door of a hospital, a post of the 118 or the pad one must be to begin. */
@@ -33,7 +33,8 @@ final class Carriere {
 		curriculum = AttachmentRegistry.create(TrapaniIds.id("sanita_curriculum"), b -> b.persistent(Curriculum.CODEC).copyOnDeath());
 	}
 
-	static Curriculum di(ServerPlayer p) {
+	/** What a player has done and studied so far. */
+	public static Curriculum di(ServerPlayer p) {
 		return curriculum == null ? Curriculum.VUOTO : p.getAttachedOrElse(curriculum, Curriculum.VUOTO);
 	}
 

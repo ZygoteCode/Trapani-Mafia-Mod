@@ -1,0 +1,13 @@
+{
+  "_": "Le ricorrenze delle forze armate e della Repubblica come le vive la citta' di gioco (fase 28 [FA-10]). 'giorno' e' il giorno del ciclo di 28 in cui cadono, 'data' giorno e mese veri, 'cerimonia' dove si va (vuota: solo una riga in calendario), 'verificato' se la data vera e' stata controllata su una fonte ufficiale. Gli orari delle cerimonie di Trapani sono del gioco: nessun programma locale trovato.",
+  "ricorrenze": [
+    {"id": "aeronautica", "giorno": 5, "data": [28, 3], "cerimonia": "", "verificato": false, "fonte": "docs/studi/FORZE_ARMATE_SERVIZIO.md"},
+    {"id": "esercito", "giorno": 10, "data": [4, 5], "cerimonia": "", "verificato": true, "fonte": "https://www.agi.it/politica/news/2026-05-04/mattarella-esercito-anniversario-esercito-36877426/"},
+    {"id": "repubblica", "giorno": 13, "data": [2, 6], "cerimonia": "piazza", "dalle": 10, "alle": 11.6, "verificato": true, "fonte": "https://www.governo.it/it/costituzione-italiana/principi-fondamentali/2839"},
+    {"id": "marina", "giorno": 13, "data": [10, 6], "cerimonia": "", "verificato": true, "fonte": "https://www.marina.difesa.it/EN/Conosciamoci/notizie/Pagine/20250611_Italian-Navy-Day-2025.aspx"},
+    {"id": "bersaglieri", "giorno": 13, "data": [18, 6], "cerimonia": "fanfara", "dalle": 19, "alle": 22.4, "verificato": true, "fonte": "https://www.esercito.difesa.it/en/organization/Armies-and-Corps/Infantry/The-Specialties/Bersaglieri"},
+    {"id": "unita_nazionale", "giorno": 24, "data": [4, 11], "cerimonia": "piazza", "dalle": 10, "alle": 11.5, "verificato": true, "fonte": "https://www.normattiva.it/eli/id/2024/03/16/24G00044/ORIGINAL"},
+    {"id": "caserma_aperta", "giorno": 24, "data": [4, 11], "cerimonia": "caserma", "dalle": 9, "alle": 17, "verificato": false, "fonte": "https://www.blogsicilia.it/palermo/festa-delle-forze-armate-caserme-aperte-e-manifestazioni-a-palermo/416359/"}
+  ],
+  "fanfara": ["@-336,250", "Corso Vittorio Emanuele", "@-580,187"]
+}

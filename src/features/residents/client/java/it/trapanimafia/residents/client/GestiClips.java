@@ -311,6 +311,10 @@ public final class GestiClips {
 			.addAnimation("right_arm", turn(true, key(0f, -84f, -10f, 0f), key(0.4f, -76f, 2f, 0f), key(0.8f, -86f, -14f, 0f), key(1.2f, -72f, 4f, 0f), key(1.6f, -84f, -10f, 0f)))
 			.addAnimation("left_arm", turn(false, key(0f, -96f, 30f, 0f)))
 			.addAnimation("head", turn(true, key(0f, -4f, 0f, 0f), key(0.8f, -7f, 0f, 0f), key(1.6f, -4f, 0f, 0f))).build();
+	public static final AnimationDefinition GESTO_FLICORNO = AnimationDefinition.Builder.withLength(1.6f).looping()
+			.addAnimation("right_arm", turn(true, key(0f, -60f, -24f, 0f), key(0.4f, -62f, -25f, 0f), key(0.8f, -60f, -24f, 0f), key(1.6f, -60f, -24f, 0f)))
+			.addAnimation("left_arm", turn(false, key(0f, -56f, 38f, 0f)))
+			.addAnimation("head", turn(true, key(0f, -3f, 0f, 0f), key(0.8f, -6f, 0f, 0f), key(1.6f, -3f, 0f, 0f))).build();
 	public static final AnimationDefinition GESTO_AGITA = AnimationDefinition.Builder.withLength(1.2f).looping()
 			.addAnimation("right_arm", turn(true, key(0f, -156f, 0f, -4f), key(0.3f, -152f, 0f, -34f), key(0.6f, -156f, 0f, -4f), key(0.9f, -152f, 0f, -34f), key(1.2f, -156f, 0f, -4f)))
 			.addAnimation("head", turn(false, key(0f, -4f, 0f, 0f))).build();
@@ -394,6 +398,7 @@ public final class GestiClips {
 			case SULL_ATTENTI -> GESTO_SULL_ATTENTI;
 			case GINNASTICA -> GESTO_GINNASTICA;
 			case TROMBONE -> GESTO_TROMBONE;
+			case FLICORNO -> GESTO_FLICORNO;
 			case AGITA -> GESTO_AGITA;
 			case LAVORA_AL_BANCO -> GESTO_LAVORA_AL_BANCO;
 		};
