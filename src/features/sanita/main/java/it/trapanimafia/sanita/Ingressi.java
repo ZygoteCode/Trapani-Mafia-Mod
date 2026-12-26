@@ -35,7 +35,75 @@ public final class Ingressi {
 				out.add(uno("118/pronto/" + p.id(), p, p.ps(), "insegna_pronto", 5, "lamiera_rossa"));
 			}
 		}
+		out.addAll(cantiere());
 		return out;
+	}
+
+	/** Behind the hospital of Marsala, where the pavilion for the emergencies is to be: {x, z} of its corner, how wide, how deep. On the lawn, away from the service road, found with a probe. */
+	static final int[] CANTIERE = {-1956, 24627, 20, 13};
+
+	/** A building site told as such, without a date and without a name (phase 27 [OS-15]): the fence, the board, the first irons, a heap of earth. In parts, each where it finds its room. */
+	private static List<SetUps.SetUp> cantiere() {
+		int x0 = CANTIERE[0], z0 = CANTIERE[1], x1 = x0 + CANTIERE[2], z1 = z0 + CANTIERE[3];
+		List<SetUps.SetUp> out = new ArrayList<>();
+		out.add(SetUps.SetUp.loose("118/cantiere/rete", x0, z0, 0, 24, () -> {
+			Pieces p = new Pieces();
+			for (int x = x0; x <= x1; x++) {
+				rete(p, x, z0, true);
+				if (x < x0 + 9 || x > x0 + 13) { // the gate
+					rete(p, x, z1, true);
+				}
+			}
+			for (int z = z0 + 1; z < z1; z++) {
+				rete(p, x0, z, false);
+				rete(p, x1, z, false);
+			}
+			return p.blocks();
+		}));
+		out.add(new SetUps.SetUp("118/cantiere/tabella", x0 + 7, z1 + 1, 0, 24, () -> {
+			Pieces p = new Pieces();
+			p.add("tabella_cantiere_osp", x0 + 6, CityTerrain.standY(x0 + 6, z1 + 1), z1 + 1, 2);
+			return p.blocks();
+		}));
+		out.add(new SetUps.SetUp("118/cantiere/cartello", x0 + 15, z1 + 1, 0, 24, () -> {
+			Pieces p = new Pieces();
+			p.add("cartello_lavori", x0 + 15, CityTerrain.standY(x0 + 15, z1 + 1), z1 + 1, 2);
+			return p.blocks();
+		}));
+		out.add(SetUps.SetUp.loose("118/cantiere/ferri", x0 + 14, z0 + 7, 0, 24, () -> {
+			Pieces p = new Pieces();
+			BlockState concrete = blocco("cemento_vista"), irons = blocco("ferri_attesa"), earth = blocco("coarse_dirt");
+			for (int u = 9; u <= 19; u++) {
+				for (int v = 2; v <= 11; v++) {
+					boolean knot = (u - 9) % 5 == 0 && (v - 2) % 3 == 0;
+					int y = CityTerrain.standY(x0 + u, z0 + v);
+					if (knot) {
+						p.add(concrete, x0 + u, y, z0 + v);
+						p.add(irons, x0 + u, y + 1, z0 + v);
+					}
+				}
+			}
+			for (int u = 2; u <= 7; u++) { // the earth taken out, waiting to be taken away
+				for (int v = 3; v <= 8; v++) {
+					int high = (int) Math.round(2.6 - Math.hypot(u - 4.5, v - 5.5) * 0.85);
+					for (int y = 0; y < high; y++) {
+						p.add(earth, x0 + u, CityTerrain.standY(x0 + u, z0 + v) + y, z0 + v);
+					}
+				}
+			}
+			return p.blocks();
+		}));
+		return out;
+	}
+
+	private static void rete(Pieces p, int x, int z, boolean alongX) {
+		int y = CityTerrain.standY(x, z);
+		p.add(blocco((x + z) % 6 == 0 ? "orange_concrete" : "white_concrete"), x, y, z);
+		BlockState bars = Blocks.IRON_BARS.defaultBlockState();
+		for (var side : alongX ? new net.minecraft.core.Direction[] {net.minecraft.core.Direction.EAST, net.minecraft.core.Direction.WEST} : new net.minecraft.core.Direction[] {net.minecraft.core.Direction.NORTH, net.minecraft.core.Direction.SOUTH}) {
+			bars = bars.setValue(net.minecraft.world.level.block.PipeBlock.PROPERTY_BY_DIRECTION.get(side), true);
+		}
+		p.add(bars, x, y + 1, z);
 	}
 
 	private static SetUps.SetUp uno(String id, Presidio p, int[] door, String sign, int wide, String rim) {

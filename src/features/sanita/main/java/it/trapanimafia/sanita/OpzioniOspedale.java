@@ -110,6 +110,10 @@ final class OpzioniOspedale implements DialogueOptions.Provider {
 				}
 			}
 			out.add(o("come_va", 20, t("opzione.come_va")));
+			out.add(o("cosa", 21, t("opzione.cosa")));
+			if (who == Ruolo.VOLONTARIO) {
+				out.add(o("volontari", 0, t("opzione.volontari")));
+			}
 			return;
 		}
 		if (Turni.storia(r.id()) != null) {
@@ -117,7 +121,24 @@ final class OpzioniOspedale implements DialogueOptions.Provider {
 			out.add(o("acqua", 1, t("opzione.acqua")));
 		} else if (Turni.degente(r.id())) {
 			out.add(o("degente", 0, t("opzione.degente")));
+		} else if (Turni.visita(r.id())) {
+			out.add(o("visitatore", 0, t("opzione.visitatore")));
+		} else {
+			Presidio near = suo(r, npc);
+			if (near != null) {
+				out.add(o("cosa", 36, t("opzione.cosa_gente")));
+			}
 		}
+	}
+
+	/** The hospital near which somebody of its town is met: they have something to say of it. */
+	private static Presidio suo(Resident r, CittadinoEntity npc) {
+		Presidio near = Presidio.presso(npc.getX(), npc.getZ(), 260);
+		if (near == null) {
+			return null;
+		}
+		String home = it.trapanimafia.residents.sim.Paesani.town(r.id());
+		return near.comune().equals(home) || home == null && near.id().equals(Presidio.TRAPANI) ? near : null;
 	}
 
 	private static long giorno(ServerPlayer p) {
@@ -133,6 +154,10 @@ final class OpzioniOspedale implements DialogueOptions.Provider {
 		Ruolo who = Turni.ruolo(r.id());
 		Presidio here = Turni.presidio(r.id());
 		Permanenza mine = Accoglienza.di(p);
+		if (what.equals("cosa")) {
+			Presidio about = here != null ? here : suo(r, npc);
+			return about == null ? null : r("cosa." + about.id() + "." + Math.floorMod(r.id().hashCode() + giorno(p), 2));
+		}
 		if (here == null) {
 			return null;
 		}
@@ -197,6 +222,12 @@ final class OpzioniOspedale implements DialogueOptions.Provider {
 					it.trapanimafia.factions.FactionsFeature.setProfile(p, it.trapanimafia.factions.FactionsFeature.profile(p).withReputation(it.trapanimafia.factions.Profile.CITY, 1));
 				}
 				return r(first ? "acqua." + Math.floorMod(r.id().hashCode(), 3) : "acqua.gia");
+			}
+			case "visitatore" -> {
+				return r("visitatore." + Math.floorMod(r.id().hashCode() + day, 5));
+			}
+			case "volontari" -> {
+				return new DialogueOptions.Reply(Spoken.key(K + "volontari"), true);
 			}
 			case "degente" -> {
 				return r("degente." + Math.floorMod(r.id().hashCode() + day / 3, 6));

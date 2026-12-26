@@ -26,6 +26,8 @@ public final class SanitaFeature implements ModInitializer {
 		PaginaSalute.register();
 		OpzioniOspedale.register();
 		Farmacia.register();
+		Cartelli.register();
+		it.trapanimafia.vehicles.Soste.register(Parcheggio::oggi);
 		// whoever works in a hospital is spoken to about the hospital: the visit for a fee is that of the surgeries of the town
 		it.trapanimafia.events.Ambulatorio.altrove = id -> Turni.ruolo(id) != null;
 		it.trapanimafia.vehicles.VehicleEntity.accompagna = Soccorsi::accompagna;

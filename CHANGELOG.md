@@ -14,6 +14,10 @@
 - **Il ricovero**: un letto vero, il giro dei medici, la pastina in brodo, le visite dalle 13:30. Puoi restare, far passare i giorni, o firmare e andartene.
 - **L'infermiera della mattina è sempre la stessa**: chi lavora in ospedale ha un nome, un turno e un posto.
 - **L'app Salute**: referti in parole semplici, ricetta, tessera sanitaria, orari di visita. E l'elenco di quello che preferisci non vedere.
+- **L'ora delle visite**: accanto ai letti c'è chi è venuto a trovare qualcuno. Fuori orario un'infermiera te lo dice, piano.
+- **«La Sedia Accanto»**: volontari che fanno esattamente quello che dice il nome.
+- **Il parcheggio dell'ospedale**: tredici posti. Buona fortuna.
+- **Marsala**: la scheda sul nome dell'ospedale nell'app Memoria, con le fonti; il 19 luglio una corona e un minuto di silenzio.
 - **La farmacia di turno**: di notte si suona, e dallo sportello esce una mano.
 - **Una sirena dietro di te**: accosta. Nessuno ti multa, ma se resti in mezzo qualcuno lo racconta.
 

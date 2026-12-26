@@ -713,8 +713,8 @@ La sanità trapanese come la vive chi ci abita: il 118, il pronto soccorso del S
 **Gli edifici** [OS-13…OS-16]
 ✅ Il Sant'Antonio Abate fuori e dentro: cinque livelli, corridoi e stanze, il pronto soccorso nell'ex chiesa con gli otto letti di osservazione, il piazzale, il cantiere dell'ampliamento [OS-14] (26 dicembre 2026; la pianta interna è inventata).
 ✅ I presìdi di Mazara, Castelvetrano, Alcamo, Salemi e Pantelleria sulle sagome vere, con i loro reparti [OS-16].
-⏳ Il «Paolo Borsellino» di Marsala: edificio, reparti ai piani delle schede e lapide ✅; la scheda nella Memoria con le fonti e il 19 luglio [OS-15].
-⏳ La vita dell'ospedale: parcheggio, bar e cappella ci sono; le persone, gli orari e i volontari [OS-13].
+✅ Il «Paolo Borsellino» di Marsala: edificio, reparti ai piani delle schede, lapide, scheda nella Memoria con le fonti e la data di verifica, il 19 luglio con la corona e il minuto di silenzio, il cantiere del padiglione delle emergenze [OS-15] (26 dicembre 2026). Resta da trovare l'atto di intitolazione: nelle fonti consultate non c'è.
+✅ La vita dell'ospedale: il parcheggio che si riempie, bar e cappella con i loro orari, i volontari de «La Sedia Accanto», le visite ai letti, le tabelle che si leggono, quello che la gente dice di ogni ospedale [OS-13].
 
 **La città che produce pazienti** [OS-17, OS-29…OS-33]
 ⏳ I casi di ogni giorno generati dalla vita della città: cadute, scooter, caldo, nascite, malori [OS-17]; l'intossicazione da cibo e la qualità del cibo, con i controlli dell'ASP [OS-29]; caldo, meduse e ricci in spiaggia con i bagnini [OS-30]; gli incidenti stradali [OS-31]; Capodanno e i feriti lievi, in collegamento con lo studio dei fuochi [OS-32]; il malore da sostanze senza istruzioni, con il servizio per le dipendenze [OS-33].

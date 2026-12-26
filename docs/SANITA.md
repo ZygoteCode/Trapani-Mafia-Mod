@@ -52,6 +52,14 @@ Sette presìdi, con il nome che hanno negli atti della Regione. **Le sagome sono
 - `Reparti`: legge la pianta e dice dove sono letti, lettini, macchine, sedie e chi ci lavora.
 - Nell'atrio di Marsala una lapide dice in una frase chi ricorda il nome dell'ospedale.
 
+## La vita dell'ospedale
+- **Il parcheggio** del Sant'Antonio Abate (`Parcheggio`): tredici posti segnati a terra. La mattina e all'ora delle visite sono quasi tutti presi, la notte restano le auto di chi lavora.
+- **Le tabelle si leggono** (`Cartelli`): quella dei reparti dice che cosa c'è a ogni piano e porta dove serve; il tabellone del pronto soccorso dice quanto aspetterebbe chi arriva adesso, codice per codice; la lapide di Marsala dice chi ricorda il nome.
+- **L'ora delle visite**: accanto ai letti occupati si siede chi è venuto a trovare qualcuno, mai più di due. Fuori orario un infermiere lo fa notare, una volta e con garbo: nessuno viene messo alla porta.
+- **«La Sedia Accanto»**: l'associazione di volontari che si trova nell'atrio. Il nome è inventato, cercato sul web il 26 dicembre 2026 senza trovare nessuno che lo usi. Hanno un carrello di libri.
+- **Che cosa si dice di ogni ospedale**: chi ci lavora e chi abita lì vicino ha due frasi per ognuno dei sette.
+- **Marsala**: la scheda sul nome è nell'app Memoria («Luoghi che portano il loro nome»), con le fonti e la data in cui sono state controllate; l'atto di intitolazione non è stato trovato, e la scheda lo dice. Il 19 luglio c'è una corona davanti all'ingresso e un minuto di silenzio (`giornate/momenti.json`, `luglio_marsala`, senza premi). Dietro l'ospedale il cantiere del padiglione delle emergenze: «lavori in corso», senza date e senza nomi.
+
 ## Dalla porta del pronto soccorso alla farmacia
 Tutto in `sanita/pronto.json` è regola di gioco (`verificato: false`); i cinque codici numerici sono quelli italiani.
 
@@ -66,9 +74,9 @@ Tutto in `sanita/pronto.json` è regola di gioco (`verificato: false`); i cinque
 - **Che cosa si preferisce non vedere** (`Tutela`): nell'app, ognuno per sé: senza cure (si legge solo «sei stato curato»), senza sirene, senza lutti, senza avvisi prima delle scene.
 
 ## Prove e anteprime
-- `PercorsoTest`: le attese di una settimana intera restano credibili (a Trapani 94 persone al giorno, 47 minuti in media), il codice 2 non aspetta più di un quarto d'ora, ogni condizione ha il suo percorso. `AccoglienzaTest`: c'è una frase per ogni cosa che può succedere, c'è qualcuno a ogni ora in ogni ospedale, ogni passo ha la sua stanza a Trapani e a Marsala; scrive le pagine da guardare con `tools/preview_casa.py`.
+- `PercorsoTest`: le attese di una settimana intera restano credibili (a Trapani 94 persone al giorno, 47 minuti in media), il codice 2 non aspetta più di un quarto d'ora, ogni condizione ha il suo percorso. `VitaOspedaleTest`: il parcheggio si riempie quando deve e mai con due auto nello stesso posto, il cantiere non sta su nessuna strada. `AccoglienzaTest`: c'è una frase per ogni cosa che può succedere, c'è qualcuno a ogni ora in ogni ospedale, ogni passo ha la sua stanza a Trapani e a Marsala; scrive le pagine da guardare con `tools/preview_casa.py`.
 - `RepartiTest`: ogni ospedale ha le stanze che servono con quello che ci deve stare, i corridoi arrivano ovunque, i reparti sono ai piani che le tabelle dicono; a Trapani i letti di osservazione sono otto.
-- `TRAPANI_PAESE="sanita/ingressi/<presidio>"` mette pensiline e insegne in un'anteprima.
+- `TRAPANI_PAESE="sanita/ingressi/<presidio>"` mette pensiline e insegne in un'anteprima; `TRAPANI_OSPEDALE=<presidio>` con `GenteAnteprimaTest` ci mette chi lavora e chi aspetta a quell'ora.
 - `SanitaTest`, `AccessoTest`, `PostazioniTest`, `Pagina118Test`, `SintomiSchermoTest`; `AvvioTest` controlla che la mod parta.
 - `TRAPANI_118=tutte` rifà la ricerca delle postazioni; `TRAPANI_PAESE="sanita/cabina/<id>"` mette una cabina in un'anteprima.
 - Comando per gli amministratori: `/trapani salute <condizione>` (o `niente`).

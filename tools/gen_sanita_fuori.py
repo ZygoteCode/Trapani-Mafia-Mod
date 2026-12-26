@@ -123,6 +123,35 @@ def sheets():
                 d.rectangle((w * 0.04, y, w * 0.96, y + h * 0.115), fill="#C8281E")
             middle(d, (0, y, w, y + h * 0.11), words, NARROW, 86, "#FFFFFF")
     lettering(s, 0, 96 * T, 16 * T, 32 * T, ways)
+
+    def works(d, w, h):  # the board of a building site: what is being built, the lines nobody has filled in yet
+        d.rectangle((0, 0, w, h), fill="#F2F1EA"), d.rectangle((0, 0, w, h * 0.2), fill="#F0B428")
+        for k in range(-2, 12):  # the stripes over it
+            d.polygon(((w * k / 10, h * 0.2), (w * (k + 0.5) / 10, h * 0.2), (w * (k + 1.1) / 10, h * 0.14), (w * (k + 0.6) / 10, h * 0.14)), fill="#2A2A2A")
+        middle(d, (0, 0, w, h * 0.14), "LAVORI IN CORSO", BOLD, 92, "#2A2A2A")
+        middle(d, (0, h * 0.23, w, h * 0.37), "PADIGLIONE", BOLD, 112, "#1C3F6E"), middle(d, (0, h * 0.36, w, h * 0.5), "EMERGENZE", BOLD, 112, "#1C3F6E")
+        for k, words in enumerate(("Inizio lavori", "Fine lavori", "Variante n.")):
+            y = h * (0.57 + 0.13 * k)
+            d.text((w * 0.06, y), words, fill="#3A4048", font=font(NARROW, 58), anchor="lm")
+            d.line((w * 0.44, y + 22, w * 0.94, y + 22), fill="#8A9098", width=5)
+        d.line((w * 0.5, h * 0.68, w * 0.62, h * 0.72, w * 0.72, h * 0.67, w * 0.86, h * 0.73), fill="#4A5A9A", width=7)  # something was written, and crossed out
+        d.line((w * 0.46, h * 0.7, w * 0.92, h * 0.7), fill="#B03A2A", width=7)
+    lettering(s, 16 * T, 96 * T, 32 * T, 32 * T, works)
+
+    def books(d, w, h):  # two rows of spines
+        import random
+        rng = random.Random(27)
+        d.rectangle((0, 0, w, h), fill="#4A3424")
+        for row in range(2):
+            x = w * 0.02
+            while x < w * 0.95:
+                wide, tall = w * rng.uniform(0.045, 0.085), h * rng.uniform(0.34, 0.43)
+                colour = rng.choice(("#A33A2B", "#2E6FB4", "#E0C060", "#3E7A5A", "#7A4A8A", "#D8D2C0", "#C77A1E", "#38506A"))
+                base = h * (0.48 + 0.5 * row)
+                d.rectangle((x, base - tall, x + wide - 3, base), fill=colour), d.rectangle((x, base - tall * 0.8, x + wide - 3, base - tall * 0.7), fill="#F2E8C8")
+                x += wide
+            d.rectangle((0, h * (0.48 + 0.5 * row), w, h * (0.5 + 0.5 * row)), fill="#8A6A48")
+    lettering(s, 48 * T, 96 * T, 16 * T, 16 * T, books)
     s.save(TAB)
 
     s = Sheet(96 * K, 60 * K, 9403)
@@ -177,6 +206,21 @@ def pieces():
     p.write()
     p = Piece("cartello_h", TAB, MET, ao=False)
     p.box("palo", (7.3, 0, 7.6), (8.7, 31, 9), STEEL, ALL), p.box("pannello", (0.6, 16.4, 6.8), (15.4, 31.2, 7.6), STEEL, "south east west up down north", {"north": tab(128, 64, 144, 80)})
+    p.write()
+    p = Piece("tabella_cantiere_osp", TAB, MET, ao=False)
+    for k, x in enumerate((3, 28)):
+        p.box("palo_%d" % k, (x, 0, 7.4), (x + 1.2, 31, 8.6), STEEL, ALL)
+    p.box("pannello", (0.4, 7, 6.6), (31.6, 31.6, 7.4), STEEL, "south east west up down north", {"north": tab(16, 96, 48, 128)})
+    p.write()
+    # the trolley of books of who keeps people company (phase 27 [OS-13])
+    p = Piece("carrello_libri", TAB, MET, ao=False)
+    for k, (x, z) in enumerate(((1.2, 3.2), (13.8, 3.2), (1.2, 11.8), (13.8, 11.8))):
+        p.box("ruota_%d" % k, (x, 0, z), (x + 1, 1.6, z + 1), R(MET, 0, 0, 4, 4), ALL)
+        p.box("montante_%d" % k, (x, 1.6, z), (x + 1, 15.4, z + 1), STEEL, ALL)
+    p.box("piano_basso", (1, 2, 3), (15, 2.8, 13), PALE, ALL), p.box("piano_alto", (1, 8.6, 3), (15, 9.4, 13), PALE, ALL)
+    p.box("libri_bassi", (2.4, 2.8, 4.4), (13.6, 7.8, 11.6), R(TAB, 48 * T, 104 * T, 64 * T, 112 * T), "north south east west"), p.box("libri_alti", (2.4, 9.4, 4.4), (13.6, 14.4, 11.6), R(TAB, 48 * T, 96 * T, 64 * T, 104 * T), "north south east west")
+    p.box("dorsi_bassi", (2.42, 2.82, 4.42), (13.58, 7.6, 11.58), PALE, "up"), p.box("dorsi_alti", (2.42, 9.42, 4.42), (13.58, 14.2, 11.58), PALE, "up")
+    p.box("maniglia", (0.2, 14.4, 3), (1.2, 15.4, 13), STEEL, ALL)
     p.write()
     p = Piece("totem_ospedale", TAB, MET, ao=False)
     p.box("piede", (1, 0, 5.4), (15, 1.4, 10.6), STEEL, ALL), p.box("colonna", (0.8, 1.4, 6.4), (15.2, 31.2, 9.6), PALE, "east west up down north south", {"north": tab(0, 96, 16, 128), "south": tab(0, 96, 16, 128)})

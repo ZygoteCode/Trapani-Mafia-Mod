@@ -77,8 +77,12 @@ public final class MemoriaClient implements ClientModInitializer {
 	record Place(String name, int x, int z) {
 	}
 
-	record Book(List<Entry> entries, String footerIt, String footerEn, List<Source> footerSources) {
-		static final Book EMPTY = new Book(List.of(), "", "", List.of());
+	/** A place of the game that bears the real name of one of the victims (phase 27 [OS-15]): what is known of the name, when the sources were looked at, where it is. */
+	record Named(String titleIt, String titleEn, String textIt, String textEn, String checked, int x, int z, List<Source> sources) {
+	}
+
+	record Book(List<Entry> entries, List<Named> named, String footerIt, String footerEn, List<Source> footerSources) {
+		static final Book EMPTY = new Book(List.of(), List.of(), "", "", List.of());
 	}
 
 	static Book load() {
@@ -91,7 +95,12 @@ public final class MemoriaClient implements ClientModInitializer {
 						x.get("date").getAsString(), x.get("place").getAsString(), x.get("text_it").getAsString(), x.get("text_en").getAsString(),
 						sources(x.getAsJsonArray("sources")), places(x.getAsJsonArray("places"))));
 			}
-			return new Book(List.copyOf(entries), o.get("footer_it").getAsString(), o.get("footer_en").getAsString(),
+			List<Named> named = new ArrayList<>();
+			for (JsonElement e : o.has("luoghi") ? o.getAsJsonArray("luoghi") : new JsonArray()) {
+				JsonObject x = e.getAsJsonObject();
+				named.add(new Named(x.get("title_it").getAsString(), x.get("title_en").getAsString(), x.get("text_it").getAsString(), x.get("text_en").getAsString(), x.get("checked").getAsString(), x.get("x").getAsInt(), x.get("z").getAsInt(), sources(x.getAsJsonArray("sources"))));
+			}
+			return new Book(List.copyOf(entries), List.copyOf(named), o.get("footer_it").getAsString(), o.get("footer_en").getAsString(),
 					sources(o.getAsJsonArray("footer_sources")));
 		} catch (Exception e) {
 			TrapaniMafiaMod.LOGGER.warn("Memoria non leggibile", e);
@@ -320,6 +329,24 @@ public final class MemoriaClient implements ClientModInitializer {
 					y = wrap(g, font, Component.translatable("trapani_mafia.memoria.place", name, dist).withStyle(ChatFormatting.UNDERLINE), x, y, w, 0xFF3E6B5A);
 					links.add(new Link(top - start, y - start, null, p));
 				}
+				g.fill(x, y + 3, x + w, y + 4, 0xFFDDD6C8);
+				y += 9;
+			}
+			if (!book.named().isEmpty()) {
+				y = wrap(g, font, Component.translatable("trapani_mafia.memoria.luoghi").withStyle(ChatFormatting.ITALIC), x, y, w, 0xFF4A5260) + 3;
+			}
+			for (Named n : book.named()) {
+				y = wrap(g, font, Component.literal(english ? n.titleEn() : n.titleIt()).withStyle(ChatFormatting.BOLD), x, y, w, 0xFF20242B);
+				y = wrap(g, font, Component.literal(english ? n.textEn() : n.textIt()), x, y + 2, w, 0xFF20242B);
+				y = wrap(g, font, Component.translatable("trapani_mafia.memoria.verificato", date(n.checked())), x, y, w, 0xFF6B7380);
+				for (Source s : n.sources()) {
+					int top = y;
+					y = wrap(g, font, Component.translatable("trapani_mafia.memoria.source", s.title()).withStyle(ChatFormatting.UNDERLINE), x, y, w, 0xFF2F5FA8);
+					links.add(new Link(top - start, y - start, s.url(), null));
+				}
+				int top = y;
+				y = wrap(g, font, Component.translatable("trapani_mafia.memoria.portami").withStyle(ChatFormatting.UNDERLINE), x, y, w, 0xFF3E6B5A);
+				links.add(new Link(top - start, y - start, null, new Place(english ? n.titleEn() : n.titleIt(), n.x(), n.z())));
 				g.fill(x, y + 3, x + w, y + 4, 0xFFDDD6C8);
 				y += 9;
 			}

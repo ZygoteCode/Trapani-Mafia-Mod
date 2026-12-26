@@ -515,6 +515,8 @@ PIECES = {
         ("ostetricia", "Ostetricia", "Maternity"), ("pediatria", "Pediatria", "Paediatrics"), ("rianimazione", "Rianimazione", "Intensive Care"), ("dialisi", "Dialisi", "Dialysis"), ("oncologia", "Day hospital", "Day Hospital"),
         ("comunita", "Ospedale di comunità", "Community Hospital"), ("riabilitazione", "Riabilitazione", "Rehabilitation"), ("oculistica", "Oculistica", "Eye Clinic"), ("otorino", "Otorino", "Ear, Nose and Throat"),
         ("infettive", "Malattie infettive", "Infectious Diseases"), ("blocco", "Blocco operatorio", "Theatres"), ("direzione", "Direzione", "Management"), ("ambulatori", "Ambulatori", "Clinics"))},
+    "tabella_cantiere_osp": dict(form="f", names=("Tabella dei lavori dell'ospedale", "Hospital Works Board", "Tabbella dî travagghi dû spitali"), parts=[(x, y, 0) for y in (0, 1) for x in (0, 1)], sound="metal", hard=1.0),
+    "carrello_libri": dict(form="f", names=("Carrello dei libri", "Book Trolley", "Carrellu dî libbra"), sound="metal", hard=0.8),
     "targa_borsellino": dict(form="f", names=("Targa del nome dell'ospedale", "Plaque on the Hospital's Name", "Làpidi dû nomu dû spitali"), parts=[(x, y, 0) for y in (0, 1) for x in (0, 1, 2)], sound="stone", hard=1.5, soft=True),
     "cartello_pronto": dict(form="f", names=("Cartello del pronto soccorso", "Emergency Room Road Sign", "Cartellu dû prontu succursu"), parts=BIG, sound="metal", hard=1, soft=True),
     "cartello_h": dict(form="f", names=("Cartello dell'ospedale", "Hospital Road Sign", "Cartellu dû spitali"), parts=TALL, sound="metal", hard=1, soft=True),

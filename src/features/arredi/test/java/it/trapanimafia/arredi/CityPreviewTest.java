@@ -373,7 +373,7 @@ class CityPreviewTest {
 				System.out.println("cosa " + v[1] + " " + s.id() + " " + raised + (there == null ? "" : " " + there.size() + " pezzi da " + there.entrySet().iterator().next()));
 			} else if (v[0].equals("sanita") && v[1].equals("ingressi")) { // the canopies and the boards of a hospital: sanita/ingressi/<id>
 				for (var s : it.trapanimafia.sanita.Ingressi.tutti()) {
-					if (s.id().endsWith("/" + v[2])) {
+					if (s.id().endsWith("/" + v[2]) || v[2].equals("paolo_borsellino") && s.id().startsWith("118/cantiere/")) {
 						System.out.println("  sanita " + s.id() + ": " + (town.raise(s) ? "su" : "NON CI STA"));
 					}
 				}

@@ -48,7 +48,7 @@ public final class Turni {
 		final String presidio;
 		Ruolo ruolo;
 		Storie storia;
-		boolean degente;
+		boolean degente, visita;
 		long visto;
 		BarellaEntity letto;
 
@@ -78,6 +78,8 @@ public final class Turni {
 		POSTI.clear();
 		CODE.clear();
 		GENTE.clear();
+		DETTO.clear();
+		chiamata = 0;
 	}
 
 	// ------------------------------------------------------------------ who is who
@@ -91,6 +93,12 @@ public final class Turni {
 	static Storie storia(UUID who) {
 		Persona p = di(who);
 		return p == null ? null : p.storia;
+	}
+
+	/** Whether somebody has come to see somebody. */
+	static boolean visita(UUID who) {
+		Persona p = di(who);
+		return p != null && p.visita;
 	}
 
 	static boolean degente(UUID who) {
@@ -299,7 +307,9 @@ public final class Turni {
 			}
 			lavorano(city, p, near, day, hour);
 			aspettano(city, p, near, day, hour);
-			giacciono(city, p, near, day);
+			giacciono(city, p, near, day, hour);
+			fuoriOrario(city, p, near, hour);
+			chiama(city, p, near);
 		}
 		for (Iterator<Persona> i = PRESENTI.values().iterator(); i.hasNext(); ) {
 			Persona o = i.next();
@@ -384,7 +394,7 @@ public final class Turni {
 	}
 
 	/** Who lies in the beds: some of them, the nearest; never the one a player is given. */
-	private static void giacciono(ServerLevel city, Presidio p, List<ServerPlayer> near, long day) {
+	private static void giacciono(ServerLevel city, Presidio p, List<ServerPlayer> near, long day, double hour) {
 		record Letto(Sala sala, Posto bed, double far) {
 		}
 		List<Letto> beds = new ArrayList<>();
@@ -408,6 +418,70 @@ public final class Turni {
 			Resident r = paziente(city, p, key, q -> birth ? q.identity().female() && q.identity().age() >= 20 && q.identity().age() <= 42 : q.identity().age() >= 40);
 			if (r != null) {
 				corica(city, key, p, r, l.bed);
+				if (Degenza.visita(hour) && l.sala.stanza() == Stanza.DEGENZA) {
+					visitano(city, p, l.sala, l.bed, day);
+				}
+			}
+		}
+	}
+
+	/** Two at the most beside a bed at the hours of the visits: one on the chair of the room, one standing at the foot of the bed. */
+	private static void visitano(ServerLevel city, Presidio p, Sala room, Posto bed, long day) {
+		long roll = CityHash.mix(bed.x() * 31L + bed.z() * 17L + bed.y() + day * 977L);
+		int many = (int) Math.floorMod(roll, (long) Degenza.visitatori() + 1);
+		int[] foot = bed.davanti(2);
+		List<Posto> places = new ArrayList<>();
+		if (it.trapanimafia.residents.sim.PopulationDirector.walkable(city, new BlockPos(foot[0], bed.y(), foot[1]))) {
+			places.add(new Posto("", foot[0], bed.y(), foot[1], bed.way() + 2 & 3));
+		}
+		room.sedie().stream().filter(s -> !s.pezzo().isEmpty()).findFirst().ifPresent(places::add);
+		for (int k = 0; k < Math.min(many, places.size()); k++) {
+			Posto at = places.get(k);
+			String key = p.id() + "/visita/" + day + "/" + at.x() + "," + at.y() + "," + at.z();
+			Resident r = paziente(city, p, key, q -> q.identity().age() >= 18 && q.identity().age() <= 78);
+			CittadinoEntity e = r == null ? null : tiene(city, key, p, r, at, null, k == 0 ? Gesto.CHIACCHIERA : Gesto.GINOCCHIA);
+			if (e != null) {
+				PRESENTI.get(key).visita = true;
+			}
+		}
+	}
+
+	/** Until when a nurse has told each player that it is not the hour. */
+	private static final Map<UUID, Long> DETTO = new HashMap<>();
+	private static long chiamata;
+
+	/** Whoever goes round the wards when they are shut is told so, kindly and once: nobody puts them out. */
+	private static void fuoriOrario(ServerLevel city, Presidio p, List<ServerPlayer> near, double hour) {
+		if (Degenza.visita(hour)) {
+			return;
+		}
+		for (ServerPlayer q : near) {
+			if (Accoglienza.inCorso(q) || DETTO.getOrDefault(q.getUUID(), Long.MIN_VALUE) > city.getGameTime() || q.isSpectator()) {
+				continue;
+			}
+			CittadinoEntity nurse = addetto(p, Ruolo.INFERMIERE, q.getX(), q.getZ());
+			if (nurse != null && nurse.distanceTo(q) < 7 && Math.abs(nurse.getY() - q.getY()) < 2 && nurse.hasLineOfSight(q)) {
+				DETTO.put(q.getUUID(), city.getGameTime() + 4_800);
+				String key = "trapani_mafia.ospedale.fuori_orario." + Math.floorMod(q.getUUID().hashCode() + city.getGameTime() / 4_800, 3);
+				nurse.say(it.trapanimafia.core.ModLang.text(it.trapanimafia.core.ModLang.SICILIAN, key), it.trapanimafia.core.ModLang.text(it.trapanimafia.core.ModLang.ITALIAN, key), it.trapanimafia.core.ModLang.text(it.trapanimafia.core.ModLang.ENGLISH, key), 90);
+				nurse.face(q, 80);
+			}
+		}
+	}
+
+	/** Every now and then a number is called in the waiting room: somebody else's. */
+	private static void chiama(ServerLevel city, Presidio p, List<ServerPlayer> near) {
+		Sala room = Reparti.prima(p, Stanza.ATTESA_PS);
+		if (room == null || city.getGameTime() < chiamata) {
+			return;
+		}
+		chiamata = city.getGameTime() + 900 + city.getRandom().nextInt(700);
+		for (ServerPlayer q : near) {
+			if (Math.hypot(q.getX() - room.x(), q.getZ() - room.z()) < 14 && Math.abs(q.getY() - room.y()) < 4) {
+				Accoglienza.suono(q, SanitaSuoni.CHIAMATA, 0.35f);
+				if (!Accoglienza.inCorso(q)) {
+					q.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("trapani_mafia.ospedale.annuncio", TriageSala.numero(CityCalendar.hour(city.getServer().overworld().getOverworldClockTime()), city.getRandom().nextInt(40)), 1 + city.getRandom().nextInt(2)));
+				}
 			}
 		}
 	}

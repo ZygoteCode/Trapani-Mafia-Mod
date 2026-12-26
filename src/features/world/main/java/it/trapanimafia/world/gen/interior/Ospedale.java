@@ -740,6 +740,7 @@ public final class Ospedale {
 		solo("appendiabiti", 1);
 		solo("libreria_bianco", 1);
 		solo("sedia_rotelle", 1);
+		solo("carrello_libri", 1);
 		solo("distributore_acqua", 1);
 		appende("bacheca", 1);
 		quadro();
