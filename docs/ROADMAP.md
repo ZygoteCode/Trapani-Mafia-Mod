@@ -851,10 +851,15 @@ Un modulo con interruttori (`armi.*`, spento nella build pubblica e nella modali
 
 ✅ (27 dicembre 2026, v0.11.0: `Richiami`, `Mastro`, `core/Lucidita`, `Pensieri`, `Casa`) Il lavoro perso con tre richiami, e ripreso dopo quattordici giorni puliti; i mestieri da cui dipende la vita di altri non cominciano nemmeno [DD-9]. La famiglia: il messaggio, le chiamate, la mamma sotto casa, la cena con tutti [DD-10]. Le voci del quartiere [DD-11].
 
-⏳ Overdose, 118 e fiala di soccorso generica, in appoggio alla fase 27 [DD-12].
+✅ (27 dicembre 2026, v0.11.0: `Allarme`, `Malore`, `sanita/Malori`, `MaloreTest`) Il malore: può essere qualsiasi volta, il corpo avvisa quaranta secondi prima, un tocco per il 118; la fiala di soccorso senza nome; da soli troppo a lungo diventa grave. Al posto della morte, uno schermo nero che dice che cosa sarebbe stato [DD-12].
 
 **Dopo l'uso: pronto soccorso, polizia, Prefettura** [DD-13-20]
-⏳ Notte in osservazione e dimissione con l'indirizzo del SerD [DD-13]. Controlli con unità cinofila a posti di blocco, porto e Birgi [DD-14]. Procedimento amministrativo della Prefettura con colloquio e programma [DD-15]. Guida sotto effetto con verbale e sequestro del mezzo [DD-16]. Detenzione e cessione come reati che non convengono mai [DD-17]. Il percorso al SerD nelle cinque sedi dell'ASP [DD-18]. L'app «Aiuto» con servizi verificati [DD-19]. La telefonata di ascolto [DD-20].
+
+✅ (27 dicembre 2026, v0.11.0: `PaginaMalore`) La notte in osservazione, la mattina con la dottoressa e una domanda sola, il mastro che ti manda a riposare [DD-13].
+
+✅ (27 dicembre 2026, v0.11.0: `Aiuto`, `Elenco`, `Centralino`, `Linea`) L'app «Aiuto» con i numeri veri, solo se verificati e con la data [DD-19]. La Linea Ascolto Drepano, inventata: ventisette strade, tutte finiscono con un'offerta d'aiuto [DD-20].
+
+⏳ Controlli con unità cinofila a posti di blocco, porto e Birgi [DD-14]. Procedimento amministrativo della Prefettura con colloquio e programma [DD-15]. Guida sotto effetto con verbale e sequestro del mezzo [DD-16]. Detenzione e cessione come reati che non convengono mai [DD-17]. Il percorso al SerD nelle cinque sedi dell'ASP [DD-18].
 
 **Recupero: comunità, gruppi, lavoro** [DD-21-26]
 ⏳ La comunità terapeutica inventata [DD-21]. La ricaduta con il progresso che resta [DD-22]. Il gruppo di mutuo aiuto [DD-23]. Il reinserimento al lavoro con la borsa lavoro [DD-24]. Lo sportello per i familiari [DD-25]. Il centro di ascolto della Caritas [DD-26].

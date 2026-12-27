@@ -1,0 +1,49 @@
+{
+ "_": "A chi si puo' telefonare e dove si puo' andare (fase 30 [DD-19]). Un numero vero compare nel gioco solo con verificato = true e il giorno in cui qualcuno l'ha controllato sulla pagina di chi risponde; quelli non controllati restano scritti qui e non si vedono. Da rifare a ogni rilascio.",
+ "numeri": [
+  {
+   "id": "emergenza",
+   "numero": "112",
+   "verificato": true,
+   "data": "2026-12-27",
+   "fonte": "https://112.gov.it/"
+  },
+  {
+   "id": "dipendenze",
+   "numero": "800 940 789",
+   "verificato": true,
+   "data": "2026-12-27",
+   "fonte": "https://www.quotidianosanita.it/insights/dipendenze-attivo-da-oggi-il-numero-unico-nazionale-dell-iss-800940789/"
+  },
+  {
+   "id": "telefono_verde",
+   "numero": "800 186 070",
+   "verificato": true,
+   "data": "2026-12-27",
+   "fonte": "https://www.iss.it/-/800-186070-telefono-verde-droga"
+  },
+  {
+   "id": "alcol",
+   "numero": "800 632 000",
+   "verificato": false,
+   "nota": "solo dallo studio del 20 dicembre 2026: da controllare sulla pagina dell'Istituto prima di mostrarlo"
+  }
+ ],
+ "sedi": [
+  {
+   "comune": "trapani",
+   "nome": "Trapani",
+   "x": 2890,
+   "z": -1492,
+   "way": 3,
+   "verificato": false
+  }
+ ],
+ "linea": {
+  "_": "La Linea Ascolto Drepano e' inventata: quando risponde qualcuno",
+  "ore": [
+   17,
+   24
+  ]
+ }
+}

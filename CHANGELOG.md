@@ -14,6 +14,10 @@
 - **Una cena con tutti intorno al tavolo**. Si può restare o alzarsi: la sedia non la sposta nessuno.
 - **Una scatola di latta per terra**, la domenica mattina. Chiami il 112 e resti lì, o la porti a una pattuglia. Altro non puoi farne.
 - **Non si comincia il turno se non sei in te**: ambulanza, autobotte, autobus, reparto. Si torna a casa, si riprova domani.
+- **Il corpo avvisa**: quaranta secondi prima si apre una pagina con due tasti, «Chiama il 118» e «Chiama casa». Vale la pena di premerne uno. E può succedere qualsiasi volta, anche la prima.
+- **La mattina dopo in ospedale**: una dottoressa con due bicchieri di tè ti fa una domanda sola, e una volta sola.
+- **La Linea Ascolto Drepano**: tra i contatti, dalle cinque a mezzanotte. Una voce calma, tre domande, e nessuna risposta sbagliata.
+- **Numeri veri**, con scritto il giorno in cui sono stati controllati, e «Un amico sta male»: quattro cose da fare, che valgono anche fuori dal gioco.
 - **L'app «Aiuto»** con la pagina «Come stai»: poche righe semplici, nessun giudizio, e i giorni puliti che si accendono uno alla volta.
 - **Si esce sempre**: con il tempo da soli, in metà tempo con una mano. Chi ricade perde il conto dei giorni, non la strada fatta.
 

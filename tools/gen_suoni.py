@@ -2420,6 +2420,124 @@ def termos_versa():
     return x + click(t, 1.0, 2100, 0.02, 3241, 0.5)
 
 
+# ---------------------------------------------------------------- the module of the addictions (phase 30): cloth, breath, a hum; never a tool
+
+def tremito(long, seed, bursts):
+    """A telephone that shakes on a hard floor: a small motor, the case that rattles against the tiles."""
+    t = time(long)
+    on = sum(((t >= a) & (t < b)).astype(float) * np.clip((t - a) / 0.02, 0, 1) * np.clip((b - t) / 0.04, 0, 1) for a, b in bursts)
+    motor = np.sign(np.sin(2 * np.pi * 152 * t)) * 0.4 + np.sin(2 * np.pi * 304 * t) * 0.3
+    rattle = band(noise(len(t), seed), 900, 4200) * np.clip(np.sin(2 * np.pi * 76 * t), 0, 1) ** 3
+    return band(motor, 120, 1800) * on * 0.55 + rattle * on * 0.5
+
+
+def tonfo(t, when, seed):
+    """Something heavy that sits down for good."""
+    k = np.clip(t - when, 0, None)
+    return (t >= when) * (np.sin(2 * np.pi * (52 + 30 * np.exp(-k / 0.03)) * k) * np.exp(-k / 0.19) + 0.22 * band(noise(len(t), seed), 60, 420) * np.exp(-k / 0.07))
+
+
+def stoffa(t, a, b, seed):
+    q = np.clip((t - a) / (b - a), 0, 1)
+    return band(noise(len(t), seed), 500, 3400) * np.sin(np.pi * q) ** 1.4 * (0.6 + 0.4 * np.sin(2 * np.pi * 9 * t + np.sin(2 * np.pi * 3 * t)))
+
+
+@sound("ombre")
+def stacco_nero():
+    """The short shot: a sleeve, a breath in, a thud, and somebody is ringing."""
+    t = time(2.3)
+    breath = band(noise(len(t), 30101), 420, 1700) * np.exp(-((t - 0.86) / 0.17) ** 2) * 0.55
+    return stoffa(t, 0.02, 0.62, 30100) * 0.5 + breath + tonfo(t, 1.24, 30102) * 1.5 + at(2.3, (0.2, tremito(1.0, 30103, ((0, 0.42), (0.6, 0.96))) * 0.14))
+
+
+@sound("ombre")
+def stacco_nero_lungo():
+    """The long one: the same, with more silence in it."""
+    t = time(4.4)
+    breaths = sum(band(noise(len(t), 30111 + k), 380, 1600) * np.exp(-((t - c) / w) ** 2) * g for k, (c, w, g) in enumerate(((0.95, 0.24, 0.35), (1.9, 0.2, 0.6))))
+    return stoffa(t, 0.05, 0.9, 30110) * 0.45 + stoffa(t, 1.2, 1.7, 30113) * 0.3 + breaths + tonfo(t, 2.62, 30114) * 1.5 + at(4.4, (0.5, tremito(3.2, 30115, ((0, 0.5), (0.7, 1.2), (2.2, 2.7), (2.9, 3.2))) * 0.13))
+
+
+@sound("ombre")
+def telefono_a_terra():
+    """It shakes on the tiles, twice, and stops."""
+    return room(tremito(1.7, 30120, ((0.02, 0.55), (0.85, 1.4))), 0.4, 0.2, 30121)[:int(RATE * 2.0)]
+
+
+def largo(t, long):
+    """In and out, so that one follows the other without a seam."""
+    return np.sin(np.pi * np.clip(t / long, 0, 1)) ** 0.7
+
+
+@sound("ombre")
+def velo_calma():
+    """Everything far away, as with one's head under water."""
+    t = time(8)
+    hum = np.sin(2 * np.pi * 73 * t) + 0.7 * np.sin(2 * np.pi * 73.6 * t + 1) + 0.4 * np.sin(2 * np.pi * 110 * t)
+    return (hum * 0.5 + band(noise(len(t), 30130), 50, 260) * (1.1 + 0.4 * np.sin(2 * np.pi * 0.21 * t))) * largo(t, 8)
+
+
+@sound("ombre")
+def velo_sveglia():
+    """A heart that goes too fast, a thin whistle over it."""
+    t = time(8)
+    x = np.zeros(len(t))
+    for k in range(17):
+        for o, g, p in ((0.0, 1.0, 58), (0.17, 0.6, 74)):
+            a = 0.15 + 0.455 * k + o
+            q = np.clip(t - a, 0, None)
+            x += (t >= a) * g * np.sin(2 * np.pi * (p + 24 * np.exp(-q / 0.02)) * q) * np.exp(-q / 0.06)
+    return (x + 0.035 * np.sin(2 * np.pi * 3150 * t) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.5 * t)) + 0.12 * band(noise(len(t), 30131), 1800, 5200)) * largo(t, 8)
+
+
+@sound("ombre")
+def velo_visione():
+    """Glass that is struck backwards, in no order."""
+    x = np.zeros(int(RATE * 8))
+    r = rng(30140)
+    for k in range(13):
+        t = time(1.6)
+        p = 330 * 2 ** (r.integers(0, 19) / 12) * r.uniform(0.985, 1.015)
+        one = ring(t, [p, p * 2.76, p * 5.4], [0.5, 0.22, 0.1], [1, 0.35, 0.12])[::-1] * np.clip((1.6 - t) / 0.05, 0, 1)
+        i = int(RATE * (0.15 + 0.5 * k))
+        x[i:i + len(one)] += one[:len(x) - i] * r.uniform(0.4, 0.9)
+    t = time(8)
+    return room(x, 1.4, 0.7, 30141)[:len(t)] * largo(t, 8)
+
+
+@sound("ombre")
+def velo_crollo():
+    """The fall: a low wind that comes from nowhere, a whistle in one's ears."""
+    t = time(8)
+    wind = band(noise(len(t), 30150), 70, 340) * (1 + 0.55 * np.sin(2 * np.pi * 0.17 * t + 0.6))
+    return (wind * 1.1 + 0.05 * np.sin(2 * np.pi * 4180 * t) + 0.24 * np.sin(2 * np.pi * 41 * t)) * largo(t, 8)
+
+
+@sound("ombre")
+def linea_squilla():
+    """The tone one hears while it rings at the other end, and somebody who picks up."""
+    t = time(2.2)
+    tone = band(np.sin(2 * np.pi * 425 * t) + 0.1 * np.sin(2 * np.pi * 850 * t), 300, 3400) * np.clip(t / 0.01, 0, 1) * np.clip((1.1 - t) / 0.02, 0, 1)
+    return tone * 0.6 + click(t, 1.62, 1300, 0.014, 30160, 0.5) + band(noise(len(t), 30161), 300, 3000) * (t > 1.63) * 0.03
+
+
+@sound("ombre")
+def linea_voce():
+    """A voice that is in no hurry, through a wire: how it goes up and down, not one word of it."""
+    t = time(3.1)
+    out = np.zeros(len(t))
+    vowels = {"a": (760, 1240, 2500), "e": (480, 1850, 2550), "o": (480, 900, 2500), "i": (320, 2200, 2950), "u": (340, 760, 2350)}
+    pitch = 176 + 16 * np.sin(2 * np.pi * 0.62 * t + 0.4) - 14 * t / 3.1 + 2.2 * np.sin(2 * np.pi * 5.1 * t)
+    phase = 2 * np.pi * np.cumsum(pitch) / RATE
+    source = sum(np.sin(h * phase) / h ** 1.15 for h in range(1, 18))
+    for k, (a, long, v) in enumerate(((0.06, 0.20, "o"), (0.27, 0.16, "a"), (0.44, 0.24, "e"), (0.80, 0.17, "i"), (0.98, 0.15, "o"), (1.14, 0.26, "a"), (1.62, 0.14, "u"), (1.77, 0.18, "e"), (1.96, 0.16, "a"), (2.13, 0.17, "i"), (2.31, 0.42, "a"))):
+        q = np.clip((t - a) / long, 0, 1)
+        on = np.sin(np.pi * q) ** 0.6 * ((t > a) & (t < a + long))
+        out += on * sum(band(source, f - 90, f + 90) * g for f, g in zip(vowels[v], (1.0, 0.55, 0.25)))
+        out += band(noise(len(t), 30170 + k), 1500, 3300) * np.exp(-((t - a) / 0.018) ** 2) * 0.12
+    return band(out, 280, 3400) + band(noise(len(t), 30190), 300, 3000) * 0.015
+
+
 VERSI = {"quaglia": 70, "tordo": 80, "merlo": 60, "colombaccio": 80, "gazza": 80, "coturnice": 90, "gheppio": 110, "poiana": 160, "barbagianni": 90, "upupa": 100, "cardellino": 48, "pettirosso": 44, "cinghiale": 48}
 REACH = {**{"verso_" + n: far for n, far in VERSI.items()}, "frullo_ali": 34, "fruscio_macchia": 20, "corno_inizio": 340, "corno_fine": 340, "corno_ferma": 340, "richiamo_elettronico": 110, "cane_annusa": 14, "cane_ansima": 14, "fischio_cane": 120, "termos_versa": 12, "macchina_piattelli": 60, "piattello_rotto": 90, "colpo_tiro": 56, "colpo_caccia": 96, "colpo_ovattato": 40, "pattuglia_passa": 60, "colpo_scuola": 90, "vernice_sbuffo": 46, "vernice_schizzo": 34, "tonfo_legno": 40, "colpi_lontani": 40, "tiro_mezzo": 200, "bersaglio_legno": 120, "motore_modellino": 110, "vetri_tremano": 14, "sirena_allerta": 260, "colpo_lontano": 420, "pompa_idrovora": 34, "giuramento_grido": 90, "applausi_piazza": 60, **{"fanfara_" + n: 96 for n in ("corsa", "piazza", "saluto")}, "cerimonia_corona": 72, "cerimonia_silenzio": 84, **{"squillo_" + n: 190 for n in ("sveglia", "alzabandiera", "adunata", "ammainabandiera", "silenzio")}, **{"caserma_" + n: 120 for n in ("passo", "motore", "fischio", "ferro", "fanfara")}, "sirena_ambulanza": 110, "pale_elicottero": 160, "ruote_barella": 20, "portelloni": 28, "band_pub": 40, "disco_battito": 64, "scopa_strada": 20, "clacson_pesante": 48, "braccio_idraulico": 40, "cesoia_morsa": 32, "sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_blindato": 44, "motore_cingolato": 56, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
 

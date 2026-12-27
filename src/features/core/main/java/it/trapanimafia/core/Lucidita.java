@@ -8,7 +8,7 @@ import net.minecraft.server.level.ServerPlayer;
 public final class Lucidita {
 	/** What a master says of who comes to work. */
 	public enum Esito {
-		BENE, RICHIAMO, SOSPESO, VIA
+		BENE, RICHIAMO, SOSPESO, VIA, RIPOSO
 	}
 
 	public interface Sa {

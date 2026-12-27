@@ -3,6 +3,7 @@ package it.trapanimafia.ombre.client;
 import it.trapanimafia.core.TrapaniConfig;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.ombre.Messaggi.ComeStai;
+import it.trapanimafia.ombre.OmbreSuoni;
 import it.trapanimafia.provincia.client.Tela;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
@@ -10,6 +11,7 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 
 /**
  * What the screen looks like for a while, and then for longer (phase 30 [DD-4]): a grey veil that breathes, edges that close in, patches of colour that drift; afterwards the dark at the edges, and the cold of who misses it. Nothing in it is
@@ -41,9 +43,31 @@ final class Velo {
 			if (!mc.isPaused()) {
 				gone++;
 				freddo += (Math.clamp((detto.bisogno() - 55) / 45.0, 0, 1) - freddo) * 0.02;
+				suona(mc);
 			}
 		});
 		HudElementRegistry.addFirst(TrapaniIds.id("ombre_velo"), Velo::hud);
+	}
+
+	/** What it sounds like: a hum of its own for each, the wind of the fall, a telephone that nobody answers. The music of the game waits; whoever wants fewer effects hears nothing of it. */
+	private static void suona(Minecraft mc) {
+		Quadro q = adesso(detto, gone, freddo);
+		if (mc.player == null || q.su < 0.05 && q.giu < 0.05) {
+			return;
+		}
+		mc.getMusicManager().stopPlaying();
+		if (TrapaniConfig.get().accessibility.reduceEffects) {
+			return;
+		}
+		if (q.su > 0.12 && gone % 128 == 40) {
+			mc.getSoundManager().play(SimpleSoundInstance.forLocalAmbience(q.famiglia == 1 ? OmbreSuoni.CALMA : q.famiglia == 2 ? OmbreSuoni.SVEGLIA : OmbreSuoni.VISIONE, 1, (float) (0.55 * q.su)));
+		}
+		if (q.giu > 0.12 && gone % 128 == 104) {
+			mc.getSoundManager().play(SimpleSoundInstance.forLocalAmbience(OmbreSuoni.CROLLO, 1, (float) (0.6 * q.giu)));
+		}
+		if (q.giu > 0.5 && gone % 640 == 300) {
+			mc.getSoundManager().play(SimpleSoundInstance.forLocalAmbience(OmbreSuoni.A_TERRA, 1, 0.4f));
+		}
 	}
 
 	private static void hud(GuiGraphicsExtractor g) {

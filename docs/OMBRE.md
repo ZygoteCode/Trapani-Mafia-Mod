@@ -61,6 +61,28 @@ Un venerdì o un sabato, dopo le dieci, quando si è fuori con la comitiva o vic
 - **A casa** lo vedono prima di te: dopo tre giorni la mamma chiede, dopo sette chiama ogni sera, dopo quattordici è sotto casa con una teglia, dopo ventuno c'è una cena con tutti intorno al tavolo. Si può ascoltare o alzarsi: la sedia resta lì. Dopo ognuna, una riga dice dove trovare aiuto. Se smetti, respirano.
 - **Il quartiere** racconta di averti visto stare male, con la credibilità di tutte le voci. Mai da chi, mai che cosa.
 
+## Quando va male [DD-12, DD-13]
+
+- **Può essere qualsiasi volta, anche la prima**: quattro su cento, sempre. Due volte in due giorni, con poche forze, mentre si sta ancora cadendo: molto di più, fino a sessanta. Nessun testo dice mai che una volta sola non fa niente.
+- **Il corpo avvisa.** Quaranta secondi prima si apre da sola una pagina con due tasti: «Chiama il 118», «Chiama casa». Chi chiama subito vede arrivare l'ambulanza prima di cadere.
+- **Poi si è a terra**, e vale tutto quello che c'è dalla fase 27: chi passa si ferma, telefona e resta; se non c'è nessuno la chiamata parte da sola. Chi soccorre usa una «fiala di soccorso», e il gioco non dice altro.
+- **Quasi tre minuti da soli** e il malore diventa grave: tre giorni di ricovero invece di una notte.
+- **Nessuno muore a schermo.** Dopo un malore grave c'è uno schermo nero, una volta: «Per un momento, qui, la storia finiva. È un gioco, e qualcuno l'ha riaperta. Fuori non succede.»
+- **La mattina** una dottoressa con due bicchieri di tè fa una domanda, una volta sola: vuole un appuntamento? Sì o non adesso, e la porta resta aperta. Il soccorso non costa niente; il mastro ha saputo, e per due giorni ti manda a riposare senza segnarlo.
+
+## L'app «Aiuto» e la Linea Ascolto [DD-3, DD-19, DD-20]
+
+Sul telefono, a ogni livello, anche a scuola (dove non c'è «Come stai»). Chi la apre quando non sta bene trova prima una cosa sola da fare.
+
+- **Parlare con qualcuno**: i numeri **veri**, da `ombre/servizi.json`. Uno compare solo con `verificato: true` e il giorno del controllo, e la pagina scrive quel giorno. Il 27 dicembre 2026: 112, numero verde nazionale per le dipendenze 800 940 789, Telefono Verde Droga 800 186 070. Il Telefono Verde Alcol sta nel file ma non si vede, perché nessuno l'ha ancora ricontrollato. **Vanno riguardati a ogni rilascio.**
+- **Dove sono i servizi**: il SerD, con «Portami». Il comune è vero, la via e gli orari sono un'ipotesi del gioco, ed è scritto.
+- **Un amico sta male**: chiama, resta con lui, parlagli, fai venire chi arriva. A chi soccorre si dice la verità.
+- **Linea Ascolto Drepano**: inventata, tra i contatti, dalle 17 a mezzanotte. Una voce calma, tre domande, tre risposte ciascuna e nessuna sbagliata: ventisette strade, tutte finiscono con una mano tesa e con i numeri veri.
+
+## I suoni [DD-4, DD-6]
+
+Nove, fatti dal niente con `tools/gen_suoni.py`: per l'inquadratura stoffa, un respiro, un tonfo e un telefono che vibra; per i tre veli un ronzio diverso ciascuno; per la caduta un vento basso. La musica del gioco tace. Con gli effetti ridotti non si sente niente di tutto questo.
+
 ## Quello che si trova per terra [DD-5]
 
 Il sabato e la domenica mattina, dove la sera prima c'era gente: una scatola di latta, una busta, un fazzoletto annodato. Si chiama il 112 e si resta lì, si porta a una pattuglia, o si lascia dov'è. **Non è un oggetto del gioco**: è un numero scritto accanto a chi lo porta (`Tasca`), quindi non si può vendere, regalare, buttare, mettere in un baule. Un test controlla che il modulo non dia mai un soldo a nessuno.
@@ -84,6 +106,9 @@ Una scala con le cassette della posta, una panchina davanti alle isole, una stan
 | come si sta | `Stato`, `Effetto`, `Ombre` |
 | la serata | `Serata` (regole), `Compagnia`, `PaginaSerata` |
 | il giorno dopo | `Conti`, `Domani`, `Richiami`, `Mastro`, `Pensieri`, `Casa`, `PaginaCasa` |
+| il malore, la mattina dopo | `Allarme`, `Malore`, `PaginaMalore`, `sanita/Malori` |
+| la linea | `Linea`, `Centralino`, `PaginaLinea` |
+| i numeri veri | `Elenco`, `ombre/servizi.json` |
 | quello che si trova | `Ritrovati`, `Tasca`, `tools/gen_ombre.py` |
 | l'app | `Aiuto`, `PaginaAiuto`; quello che si tiene di ognuno: `Taccuino` |
 | lo schermo | `client/Velo`, `client/Cinema`, `Ripresa`, `Riprese`, `ombre/modulo/riprese.json` |

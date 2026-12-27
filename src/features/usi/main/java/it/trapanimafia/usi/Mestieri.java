@@ -223,7 +223,7 @@ final class Mestieri implements DialogueOptions.Provider {
 			}
 			case "mestiere_turno" -> {
 				Lucidita.Esito seen = Lucidita.chi.comincia(p, m.id());
-				if (seen == Lucidita.Esito.SOSPESO || seen == Lucidita.Esito.VIA) {
+				if (seen == Lucidita.Esito.SOSPESO || seen == Lucidita.Esito.VIA || seen == Lucidita.Esito.RIPOSO) {
 					return new DialogueOptions.Reply(it.trapanimafia.dialogue.Spoken.key("trapani_mafia.mestieri.dice." + seen.name().toLowerCase(java.util.Locale.ROOT)), true);
 				}
 				boolean quay = m.id().equals("mastro_dascia") || m.id().equals("retaio"); // where he works is where he is

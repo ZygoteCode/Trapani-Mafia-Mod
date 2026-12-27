@@ -2,6 +2,7 @@ package it.trapanimafia.ombre.client;
 
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.ombre.Messaggi.Gira;
+import it.trapanimafia.ombre.OmbreSuoni;
 import it.trapanimafia.ombre.Riprese;
 import it.trapanimafia.provincia.client.Tela;
 import it.trapanimafia.realestate.compra.Disegno;
@@ -14,6 +15,7 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.PauseScreen;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 
 /** The shot on the whole screen (phase 30 [DD-6]): two seconds of a dark figure in a corner, or four, a cut, black; then the town again. Over everything else, and one can leave it with the key that leaves anything. */
 final class Cinema {
@@ -27,6 +29,7 @@ final class Cinema {
 		ClientPlayNetworking.registerGlobalReceiver(Gira.TYPE, (s, context) -> context.client().execute(() -> {
 			gira = s;
 			gone = 0;
+			context.client().getSoundManager().play(SimpleSoundInstance.forLocalAmbience(s.ticks() > 50 ? OmbreSuoni.STACCO_LUNGO : OmbreSuoni.STACCO, 1, 0.9f));
 		}));
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> client.execute(() -> gira = null));
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {

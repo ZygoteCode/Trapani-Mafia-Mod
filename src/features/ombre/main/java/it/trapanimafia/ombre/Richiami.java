@@ -12,15 +12,16 @@ import java.util.List;
  * can still do. Pure.
  *
  * @param giorni   the days on which one came to work and could not
- * @param casa     the last day on which one is to stay at home
+ * @param casa     the last day on which one is to stay at home; {@code riposo} the same, when one has been in a hospital: then it is no reproach
  * @param mestiere the trade that has been lost, as it was; empty when none has
  * @param via      since which day
  */
-record Richiami(List<Long> giorni, long casa, String mestiere, long via) {
+record Richiami(List<Long> giorni, long casa, String mestiere, long via, long riposo) {
 	static final int TRE = 3, DIECI = 10, PULITI = 14;
-	static final Richiami NESSUNO = new Richiami(List.of(), Long.MIN_VALUE / 2, "", Long.MIN_VALUE / 2);
+	static final Richiami NESSUNO = new Richiami(List.of(), Long.MIN_VALUE / 2, "", Long.MIN_VALUE / 2, Long.MIN_VALUE / 2);
 	static final Codec<Richiami> CODEC = RecordCodecBuilder.create(i -> i.group(Codec.LONG.listOf().optionalFieldOf("giorni", List.of()).forGetter(Richiami::giorni), Codec.LONG.optionalFieldOf("casa", Long.MIN_VALUE / 2).forGetter(Richiami::casa),
-			Codec.STRING.optionalFieldOf("mestiere", "").forGetter(Richiami::mestiere), Codec.LONG.optionalFieldOf("via", Long.MIN_VALUE / 2).forGetter(Richiami::via)).apply(i, Richiami::new));
+			Codec.STRING.optionalFieldOf("mestiere", "").forGetter(Richiami::mestiere), Codec.LONG.optionalFieldOf("via", Long.MIN_VALUE / 2).forGetter(Richiami::via),
+			Codec.LONG.optionalFieldOf("riposo", Long.MIN_VALUE / 2).forGetter(Richiami::riposo)).apply(i, Richiami::new));
 
 	/** How many of the last ten days, today with them. */
 	int recenti(long day) {
@@ -34,7 +35,7 @@ record Richiami(List<Long> giorni, long casa, String mestiere, long via) {
 		}
 		List<Long> all = new ArrayList<>(giorni.stream().filter(d -> d > day - DIECI).toList());
 		all.add(day);
-		return new Richiami(List.copyOf(all), all.size() == TRE - 1 ? day + 1 : casa, mestiere, via);
+		return new Richiami(List.copyOf(all), all.size() == TRE - 1 ? day + 1 : casa, mestiere, via, riposo);
 	}
 
 	/** What he says now. */
@@ -49,7 +50,12 @@ record Richiami(List<Long> giorni, long casa, String mestiere, long via) {
 
 	/** Let go, with what one could do. */
 	Richiami perde(String trade, long day) {
-		return new Richiami(List.of(), Long.MIN_VALUE / 2, trade, day);
+		return new Richiami(List.of(), Long.MIN_VALUE / 2, trade, day, riposo);
+	}
+
+	/** One has been in a hospital: the master has heard of it. */
+	Richiami riposa(long lastDay) {
+		return new Richiami(giorni, casa, mestiere, via, lastDay);
 	}
 
 	boolean fuori() {

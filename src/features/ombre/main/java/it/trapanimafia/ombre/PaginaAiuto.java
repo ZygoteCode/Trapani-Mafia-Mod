@@ -18,6 +18,43 @@ final class PaginaAiuto {
 		return Component.translatable(T + key, args);
 	}
 
+	/** The first page: whom one can talk to, where one can go, what one does for a friend; and how one is, but not at school. */
+	static Pagina indice(boolean school, boolean bad) {
+		Pagina.Penna w = new Pagina.Penna().titolo(t("titolo")).testo(t("testo"));
+		if (bad) {
+			w.avviso(t("adesso")).tasto(t("parte.adesso"), "aiuto:adesso").riga();
+		}
+		w.tasto(t("parte.numeri"), "aiuto:numeri").tasto(t("parte.dove"), "aiuto:dove").tasto(t("parte.amico"), "aiuto:amico");
+		if (!school) {
+			w.tasto(t("parte.come"), "aiuto:come");
+		}
+		return w.riga().piccolo(t("nota")).pagina("aiuto");
+	}
+
+	/** The numbers that are real, each with who answers and when; and the one that is of the game. */
+	static Pagina numeri(java.util.List<Elenco.Numero> all, boolean school) {
+		Pagina.Penna w = new Pagina.Penna().titolo(t("parte.numeri"));
+		for (Elenco.Numero n : all) {
+			w.testo(t("numero." + n.id())).dato(t("numero"), Component.literal(n.numero())).piccolo(t("numero." + n.id() + ".quando")).riga();
+		}
+		if (!all.isEmpty()) {
+			w.avviso(t("numeri.veri", all.stream().map(Elenco.Numero::visto).max(java.util.Comparator.naturalOrder()).orElse("")));
+		}
+		if (!school) {
+			w.riga().testo(t("linea", Centralino.NOME)).tasto(t("linea.chiama"), "aiuto:linea");
+		}
+		return w.pagina("aiuto/numeri");
+	}
+
+	/** Where the public service is, town by town. */
+	static Pagina dove(java.util.List<Elenco.Sede> all, String hours) {
+		Pagina.Penna w = new Pagina.Penna().titolo(t("parte.dove")).testo(t("dove.testo")).dato(t("dove.ore"), Component.literal(hours));
+		for (Elenco.Sede s : all) {
+			w.tasto(t("dove.portami", s.nome()), "aiuto:va/" + s.comune());
+		}
+		return w.riga().piccolo(t("dove.nota")).pagina("aiuto/dove");
+	}
+
 	/** Four bars, plain: how clear one's head is, how much one misses it, how much strength is left, and the days, one small mark each. */
 	static Disegno barre(int clear, int need, int strength, long days) {
 		int w = Disegno.LARGO;

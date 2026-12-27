@@ -74,6 +74,9 @@ final class Mastro implements Lucidita.Sa, DialogueOptions.Provider {
 	public Esito comincia(ServerPlayer p, String trade) {
 		long day = Ombre.giorno(p);
 		Richiami r = Taccuino.richiami(p);
+		if (day <= r.riposo()) {
+			return Esito.RIPOSO;
+		}
 		if (r.aCasa(day)) {
 			return Esito.SOSPESO;
 		}

@@ -25,6 +25,7 @@ public final class OmbreFeature implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		Messaggi.register();
+		OmbreSuoni.register();
 		Ombre.register();
 		Taccuino.register();
 		Compagnia.register();
@@ -33,6 +34,8 @@ public final class OmbreFeature implements ModInitializer {
 		Casa.register();
 		Ritrovati.register();
 		Aiuto.register();
+		Malore.register();
+		Centralino.register();
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
 			Ombre.livello(handler.player);
 			Ombre.avvisa(handler.player);
@@ -42,6 +45,7 @@ public final class OmbreFeature implements ModInitializer {
 				boolean five = level.getGameTime() % 100 == 7;
 				for (ServerPlayer p : level.players()) {
 					Ombre.tick(p, false);
+					Malore.tick(p);
 					if (ResidentsFeature.census() == null) {
 						continue;
 					}
@@ -60,6 +64,8 @@ public final class OmbreFeature implements ModInitializer {
 			Compagnia.clear();
 			Casa.clear();
 			Ritrovati.clear();
+			Malore.clear();
+			Centralino.clear();
 		});
 		comandi();
 	}

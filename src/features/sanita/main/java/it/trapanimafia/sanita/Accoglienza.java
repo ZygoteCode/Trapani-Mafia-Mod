@@ -881,7 +881,9 @@ public final class Accoglienza {
 		}
 		Cure.controllo(p, c);
 		Referti.chiede(p);
-		Pagine.mostra(p, PaginaSalute.LETTERA + ":0");
+		if (!Malori.dimesso(p, condition, where.nome())) {
+			Pagine.mostra(p, PaginaSalute.LETTERA + ":0");
+		}
 	}
 
 	/** Looked after where they were, or left there because they would not come. */
