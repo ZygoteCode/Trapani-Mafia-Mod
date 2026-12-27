@@ -18,5 +18,6 @@ public final class QuotidianoClient implements ClientModInitializer {
 		PhoneApps.register(new PaginaApp("stelle", Component.translatable("trapani_mafia.phone.app.stelle"), 0xFFE0A526, "3★", 31, null, 0));
 		PhoneApps.register(new PaginaApp("chat", Component.translatable("trapani_mafia.phone.app.chat"), 0xFF3E8F52, "Ch", 32, null, 0));
 		PhoneApps.register(new PaginaApp("stagioni", Component.translatable("trapani_mafia.phone.app.stagioni"), 0xFFB5562F, "Sta", 33, null, 0));
+		PhoneApps.register(new PaginaApp("universita", Component.translatable("trapani_mafia.phone.app.universita"), 0xFF6B4A8C, "Un", 34, null, 0));
 	}
 }

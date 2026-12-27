@@ -38,6 +38,8 @@ public enum Accessorio {
 	SACCHETTO_FARMACIA(false), BORSA_SPESA(false), CASSETTA_PANE(false),
 	/** For the weddings (phase 23): the veil, the flowers, the basket of petals. */
 	VELO_SPOSA(true), BOUQUET(false), CESTINO_PETALI(false),
+	/** The laurel of who has just taken a degree (phase 32 [AD-30]). */
+	CORONA_ALLORO(true),
 	/** The helmet of the fire brigade (phase 26 [VF-5]). */
 	ELMO_POMPIERE(true),
 	/** For who goes into a flat on fire (phase 26 [VF-9, VF-20, VF-21, VF-22]): the helmet with the mask on, the nozzle of the hose, the small extinguisher, the fire blanket, the thermal camera; the blanket on the shoulders of who has come out. */

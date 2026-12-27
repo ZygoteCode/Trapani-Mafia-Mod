@@ -89,5 +89,7 @@ Le cinque domande della sezione 5.7 dello studio [MAFIA_E_ANTIMAFIA.md](studi/MA
 | Recensioni e chat parlano di qualcuno di vero? | No: vento, fila, parcheggio e posti del gioco; nessun negozio vero, nessuna persona | `Stelle.COSE`, `VociTest`; una persona: _da fare_ |
 | Il nome di un giocatore finisce sul giornale? | Solo se ha detto di sì; si può cambiare idea | `Fatti.chi` |
 | I detti sono veri? | Tre su quattordici, con la fonte; gli altri sono nostri ed è scritto nella pagina | `Lunario.DETTI` |
+| Quello che si insegna all'università è vero? | Trentasei fatti dallo studio sulla città, con le fonti. **Da rileggere** da chi quelle cose le insegna davvero | `docs/studi/TRAPANI.md`; una persona: _da fare (nome, data)_ |
+| Le nozze restano un rito serio? | Sì: la chiesa è quella di prima e non è toccata; il corteo comincia quando i petali sono a terra | `Corteo` (codice) |
 | Le cifre sono vere? | Quelle segnate «verificato» o «vero», con la fonte nel file. **Da rifare ogni anno** | una persona: _da fare (nome, data)_ |
 | Il siciliano è giusto? | **Non ancora riletto da un parlante** | una persona: _da fare (nome, data)_ |

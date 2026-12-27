@@ -91,6 +91,21 @@ Campana, nascondino e figurine («Facce da Corso», ventiquattro, e la tredici n
 - **Le cartoline**: un anziano su undici, per qualche giorno, ne ha una in tasca. Otto città, tre modi di rispondere.
 - **La granita**: quattro versioni, un rito, una discussione.
 
+## Studiare, leggere [AD-29, 30, 32]
+
+- **Il Polo universitario** ha una porta nostra vicino a Via dell'Università. Iscrizione 156 euro: quello che paga a Palermo chi è nella «no tax area» (`studi.json`). Sei esami, due lezioni per uno; lezioni nei giorni feriali, esami il mercoledì e il venerdì mattina.
+- **Quello che si insegna è vero**: trentasei fatti sul territorio, presi da [studi/TRAPANI.md](studi/TRAPANI.md) con le loro fonti. Il corso e chi insegna sono inventati. All'orale si chiede solo quello che è stato detto a lezione: chi ascolta passa, chi tira a indovinare passa una volta su cinque.
+- **La laurea** si discute nei giorni in cui in città si laurea qualcuno. Il papiro conta caffè, chilometri, arancine e sconfitte vere del giocatore.
+- **Le biblioteche** sono quelle della mappa. Otto libri nostri, uno alla volta per una settimana; chi tarda non paga, aspetta. In sala si può ripassare una lezione.
+
+## Serate e domeniche [AD-31, 33, 41, 45, 50]
+
+- **Cinema**: dove la mappa ha una sala, dalle 20 alle 23. Tre film nostri di otto quadri, che cambiano ogni tre giorni; mercoledì ridotto. D'estate, dal venerdì alla domenica, gratis in piazza.
+- **La vasca**: domenica 11–13 e 18–21, nelle strade del passeggio. Una vasca sono 230 blocchi, piano.
+- **Il corteo**: alla fine dei matrimoni veri del calendario, dalla chiesa a un ristorante. Le macchine esistono solo dove qualcuno le vede.
+- **La corsa del lungomare**: giorno 13 del ciclo, partenza alle 10, 1.140 blocchi. Correre consuma il fiato, camminare lo rende. Chi lo amministra arriva sul podio sei volte su dieci; chi parte a tutta arriva sesto.
+- **La gita**: giorno 10, davanti alla scuola. Si conta due volte, poi ne manca uno.
+
 ## Chi esce [NC2-21, 22]
 
 La sala colloqui: un tavolo, un orologio, mezz'ora che passa come le altre. Viene chi non ha mollato, o un amico che è in partita, se vuole. Si può promettere qualcosa: stare fuori dai guai, andare a chiedere scusa, cercare un lavoro. La promessa si mantiene o no, e chi ci ha creduto se ne ricorda. L'ultimo giorno al cancello c'è qualcuno.

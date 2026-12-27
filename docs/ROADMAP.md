@@ -987,12 +987,12 @@ Lo studio elenca 86 cose. Alcune erano già nate con altre fasi: sono segnate «
 **Casa e famiglia**
 ✅ Il centro anziani: tombola, valzer del venerdì, gita [AD-44].
 ✅ C'era: condominio [AD-28], compleanni e onomastici [AD-48], fiocco [AD-49], comunione e cresima [AD-51], custode del cimitero [AD-52], conto in salumeria [AD-82].
-⏳ Il corteo nuziale [AD-50]: il matrimonio c'è, manca la fila di macchine.
+✅ Il corteo nuziale [AD-50]: il matrimonio c'era, adesso c'è la fila di macchine fino al ristorante.
 
 **Studio, svago, sport**
-✅ La notte prima degli esami [AD-31, metà], banda con un tamburo per chi gioca [AD-34], filodrammatica con una parte [AD-35], calcetto e padel [AD-36], bocce [AD-43, metà], giochi di strada [AD-46], Pasquetta e Ferragosto [AD-54], luminarie [AD-75], raduno d'epoca [AD-76], presepi [AD-77], un'autrice in libreria [AD-78], cinema all'aperto [AD-79].
+✅ Polo universitario e laurea propria [AD-29, 30], notte degli esami e gita [AD-31], biblioteca [AD-32], una sera al cinema [AD-33], corsa sul lungomare [AD-41], vasca della domenica [AD-45], banda con un tamburo per chi gioca [AD-34], filodrammatica con una parte [AD-35], calcetto e padel [AD-36], bocce [AD-43, metà], giochi di strada [AD-46], Pasquetta e Ferragosto [AD-54], luminarie [AD-75], raduno d'epoca [AD-76], presepi [AD-77], un'autrice in libreria [AD-78], cinema all'aperto [AD-79].
 ✅ C'era: il campionato di calcio [AD-37] e basket [AD-38], le carte [AD-42], il centro estivo [AD-47], la festa di rione [AD-81].
-⏳ Polo universitario e laurea propria [AD-29, 30], gita scolastica [AD-31], biblioteca [AD-32], una sera a teatro o al cinema [AD-33], corsa podistica [AD-41], dama [AD-43], vasca della domenica [AD-45].
+⏳ La dama [AD-43].
 
 **Animali**
 ✅ Veterinario e il proprio animale che viene dietro [AD-55], quattro colonie di gatti [AD-56], rifugio con passeggiata e colloquio [AD-57], gabbiani [AD-58].

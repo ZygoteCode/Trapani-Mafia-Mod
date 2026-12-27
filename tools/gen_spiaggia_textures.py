@@ -68,7 +68,7 @@ def lido():
     128x64, squares of 16 in the first row: white paint, silvered boards, red paint, white rope, blue paint, varnished wood, sand, steel
       (0,16)-(64,24) SALVATAGGIO in white on red   (64,16)-(128,24) the same in red on white   (0,24)-(32,48) the side of the rowing boat
       (32,24)-(48,40) the red flag   (48,24)-(64,40) the white flag   (64,24)-(80,40) a lifebelt   (80,24)-(96,40) grey boards of the walkway
-      (96,24)-(112,40) a castle wall of sand with its battlements   (112,24)-(128,40) a red bucket
+      (96,24)-(112,40) a castle wall of sand with its battlements   (112,24)-(128,40) a red bucket   (32,40)-(48,56) the green flag   (48,40)-(64,56) the yellow one
     """
     a = Sheet(128, 64, 5200)
     for k, c in enumerate(("#F1EEE6", "#A3998A", "#B4281F", "#E9E2CC", "#3F7FB0", "#B5834E", "#E3D3A0", "#B4BABE")):
@@ -112,6 +112,10 @@ def lido():
     for y in range(16):
         for x in range(16):
             a.px(112 + x, 24 + y, shade(hexc("#F1EEE6") if 5 <= y <= 7 else hexc("#C9362B"), 1.12 - 0.02 * abs(x - 5) + a.rng.uniform(-0.02, 0.02)))
+    for k, c in enumerate(("#2F8F4E", "#F0C52E")):  # the green flag and the yellow one (phase 32 [AD-21]), below the others
+        for y in range(16):
+            for x in range(16):
+                a.px(32 + 16 * k + x, 40 + y, shade(hexc(c), 1 + 0.09 * math.sin(x * 0.9 + y * 0.25) + a.rng.uniform(-0.015, 0.015)))
     a.save("lido")
 
 

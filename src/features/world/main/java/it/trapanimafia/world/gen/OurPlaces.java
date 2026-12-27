@@ -35,6 +35,8 @@ public final class OurPlaces {
 	public static final String CAF = "CAF Penna e Pazienza", IMPIEGO = "Centro per l'Impiego";
 	/** The vet of the quarter (phase 32 [AD-55]): invented. */
 	public static final String VETERINARIO = "Ambulatorio Coda Dritta";
+	/** Where one studies (phase 32 [AD-29]): there is a university here, by the sea of Casa Santa; which door it is, the course and whoever teaches are of the game. */
+	public static final String POLO = "Polo universitario";
 	/** Near what they look for a house: the old town, the Giudecca, Via Fardella, the new quarters, Casa Santa, Paceco, Erice. */
 	private static final List<Wish> WISHES = List.of(
 			new Wish(Trade.NEWSROOM, "Gazzetta della Falce", -150, 50),
@@ -61,7 +63,9 @@ public final class OurPlaces {
 			// the two offices with windows of phase 32, in the new town; last, as above
 			new Wish(Trade.SPORTELLI, CAF, 1320, 40), new Wish(Trade.SPORTELLI, IMPIEGO, 480, 330),
 			// the vet of phase 32, towards the villa; last, as above
-			new Wish(Trade.CLINIC, VETERINARIO, 980, 90));
+			new Wish(Trade.CLINIC, VETERINARIO, 980, 90),
+			// the Polo of phase 32, by the street that is called after it; last, as above
+			new Wish(Trade.SCHOOL, POLO, 1955, -1790));
 	/** Those of the other towns: a square of the province has the ones whose point is in it. */
 	private static final List<Wish> PROVINCIA = List.of(new Wish(Trade.ARMERIA, "Armeria del Ginepro", -7400, 24420), new Wish(Trade.ARMERIA, "Armeria Mandorlaia", 39560, 5430),
 			new Wish(Trade.FESTA, "Articoli da Festa Donna Ninfa", -7420, 23560), new Wish(Trade.FESTA, "Articoli da Festa Don Vituzzu", 39520, 5010));

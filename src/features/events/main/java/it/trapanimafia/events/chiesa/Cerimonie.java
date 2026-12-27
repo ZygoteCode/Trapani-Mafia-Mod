@@ -186,6 +186,11 @@ public final class Cerimonie implements DialogueOptions.Provider {
 		return List.copyOf(out);
 	}
 
+	/** The weddings of today, for who goes behind them afterwards (phase 32 [AD-50]). */
+	public static List<Festa> matrimoni(long d) {
+		return oggi(d).stream().filter(f -> f.che.tipo() == Tipo.MATRIMONIO).toList();
+	}
+
 	private static synchronized List<Festa> oggi(long d) {
 		if (d != day) {
 			Census people = ResidentsFeature.census();

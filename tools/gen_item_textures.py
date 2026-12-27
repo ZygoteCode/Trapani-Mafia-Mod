@@ -132,6 +132,19 @@ def cassatella():
     return s
 
 
+def pergamena():
+    """A degree certificate, half unrolled, with its seal of wax and its ribbon (phase 32 [AD-30])."""
+    s = Sprite(732)
+    s.rect(3, 3, 12, 12, (240, 228, 196))
+    s.rect(2, 2, 13, 3, (222, 204, 160)); s.rect(2, 12, 13, 13, (222, 204, 160))
+    for y, (a, b) in {5: (5, 10), 7: (5, 10), 9: (5, 8)}.items():
+        for x in range(a, b + 1):
+            s.px(x, y, (142, 118, 84))
+    s.rect(10, 9, 11, 10, (190, 44, 40)); s.px(10, 11, (150, 30, 30)); s.px(11, 11, (190, 44, 40))
+    s.outline((96, 74, 44))
+    return s
+
+
 def granita(color, top):
     s = Sprite(11 + color[0])
     s.rect(4, 6, 11, 13, (200, 226, 236, 170))                 # glass
@@ -2077,7 +2090,7 @@ SEA = {
 
 
 ITEMS = {
-    "quotidiano": {"carta_identita": carta_identita, "pesce_arrosto": pesce_arrosto, **{"pesce_" + k: f for k, f in SEA.items()}},
+    "quotidiano": {"pergamena": pergamena, "carta_identita": carta_identita, "pesce_arrosto": pesce_arrosto, **{"pesce_" + k: f for k, f in SEA.items()}},
     "silvestro": {"bollicine": bollicine, "filo_caldo": filo_caldo, "resti_botti": resti_botti, "pacco_anonimo": pacco_anonimo},
     "civic": {"guanti_lavoro": guanti_lavoro, "tanica_acqua": tanica_acqua, "secchio_bitume": secchio_bitume, "rullo_asfalto": rullo_asfalto, "lampadina": lampadina, "fischietto": fischietto,
               "blocchetto_verbali": blocchetto_verbali, "paletta_moviere": paletta_moviere},

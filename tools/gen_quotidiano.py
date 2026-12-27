@@ -245,6 +245,25 @@ def street():
     written(p, "testa", 1, 15, 38.6, 45.6, 6.0, (105, 0, 119, 7), 0.2, AT["BLUE"], other_faces="north"), p.box("testa_dietro", (1, 38.6, 9.8), (15, 45.6, 10), AT["BLUE"], "south", {"south": R(W, 105 * K, 0, 119 * K, 7 * K)})
     p.write()
 
+    # the dinghy of the sailing school on its trolley, the sail up to dry (phase 32 [AD-40])
+    p = Piece("deriva_scuola", M, ao=False)
+    for k, z in enumerate((1.6, 14.4)):
+        ring(p, "ruota_%d" % k, 20, 3, z, 2.8, 1.0, 0.9, AT["RUBBER"])
+    p.box("asse", (19.4, 2.6, 2), (20.6, 3.4, 14), AT["ALU"], ALL), p.box("timone_carrello", (20, 2.6, 7.4), (46, 3.4, 8.6), AT["ALU"], ALL), p.box("culla_a", (12, 3.4, 4), (13.4, 4.6, 12), AT["CUSHION"], ALL), p.box("culla_b", (30, 3.4, 4), (31.4, 4.6, 12), AT["CUSHION"], ALL)
+    for k, (x0, x1, y, zz) in enumerate(((7, 38, 4.4, 4.4), (5, 41, 6, 2.8), (4, 43.4, 7.8, 1.8))):  # the hull, wider as it goes up
+        p.box("scafo_%d" % k, (x0, y, zz), (x1, y + 1.9, 16 - zz), AT["WHITE"] if k else AT["TENT"], ALL, {"up": AT["CREAM"]} if k == 2 else None)
+    p.box("prua", (43.4, 7.2, 5), (46.4, 9.7, 11), AT["WHITE"], ALL)
+    for k, z in enumerate((1.2, 13.8)):
+        p.box("bordo_%d" % k, (4, 9.7, z), (43.4, 11.4, z + 1), AT["TENT"], ALL)
+    p.box("specchio", (3.2, 7.8, 1.6), (4.4, 11.4, 14.4), AT["TENT"], ALL), p.box("bordo_prua", (43, 9.7, 4.4), (46.8, 11.4, 11.6), AT["TENT"], ALL), p.box("panca", (17, 10, 2.2), (20, 10.8, 13.8), AT["WOOD"], ALL)
+    slab(p, "albero", (29.5, 9.7, 7.5), (30.5, 47.6, 8.5), AT["ALU"], ALL), p.box("boma", (9, 15.4, 7.6), (29.6, 16.3, 8.4), AT["ALU"], ALL)
+    for k in range(7):  # the sail, narrower as it goes up; it goes over two cells
+        y0, y1, x0 = 16.3 + 4.3 * k, 20.6 + 4.3 * k, 10 + 2.6 * k
+        slab(p, "vela_%d" % k, (x0, y0, 7.9), (29.5, y1, 8.1), AT["RED"] if k == 5 else AT["CREAM"], ALL)
+    p.box("pennello", (29.2, 47.4, 7.8), (32.4, 47.9, 8.2), AT["ORANGE"], ALL)
+    p.box("timone", (1.4, 4.6, 7.6), (3.2, 13, 8.4), AT["WOOD"], ALL), p.box("barra", (3.2, 12, 7.7), (12, 12.7, 8.3), AT["WOOD"], ALL)
+    p.write()
+
     # the grinder: his bicycle on its stand, the stone over the back wheel, the tin of water, the loudspeaker
     p = Piece("mola_arrotino", M, ao=False)
     for k, cx in enumerate((6, 26)):

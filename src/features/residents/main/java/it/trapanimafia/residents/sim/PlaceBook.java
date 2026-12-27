@@ -34,6 +34,11 @@ public final class PlaceBook {
 			"Viale Regina Elena", "Via Giovanbattista Fardella", "Piazza Vittorio Emanuele", "Viale Regina Margherita",
 			"Piazza Garibaldi", "Via Ammiraglio Staiti", "Via Libertà");
 
+	/** Whether a street is one of those where people stroll (phase 32 [AD-45]). */
+	public static boolean passeggio(String street) {
+		return street != null && PASSEGGIATA_STREETS.contains(street);
+	}
+
 	public final List<Place> bars = new ArrayList<>();
 	public final List<Place> churches = new ArrayList<>();
 	public final List<Place> schools = new ArrayList<>();

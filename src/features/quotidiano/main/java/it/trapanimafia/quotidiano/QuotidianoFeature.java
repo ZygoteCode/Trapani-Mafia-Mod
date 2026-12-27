@@ -11,6 +11,8 @@ import it.trapanimafia.quotidiano.motori.Motori;
 import it.trapanimafia.quotidiano.ritorno.Colloqui;
 import it.trapanimafia.quotidiano.sport.Partite;
 import it.trapanimafia.quotidiano.tempo.IlTempo;
+import it.trapanimafia.quotidiano.serate.Serate;
+import it.trapanimafia.quotidiano.studi.Studi;
 import it.trapanimafia.quotidiano.voci.Voci;
 import it.trapanimafia.residents.ResidentsFeature;
 import it.trapanimafia.world.TrapaniWorld;
@@ -36,10 +38,14 @@ public final class QuotidianoFeature implements ModInitializer {
 	public static final Item PESCATO = TrapaniItems.register("pescato", it.trapanimafia.quotidiano.mare.PesceItem::new, new Item.Properties().stacksTo(1)), PESCE_ARROSTO = TrapaniItems.register("pesce_arrosto", Item::new,
 			new Item.Properties().stacksTo(16).food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(9).saturationModifier(0.8f).build()));
 
+	/** What one is given on the day of one's degree (phase 32 [AD-30]). */
+	public static final Item PERGAMENA = TrapaniItems.register("pergamena", Item::new, new Item.Properties().stacksTo(1));
+
 	@Override
 	public void onInitialize() {
 		TrapaniItems.nascondi(CARTA);
 		TrapaniItems.nascondi(PESCATO);
+		TrapaniItems.nascondi(PERGAMENA);
 		QuotidianoSuoni.register();
 		Sportelli.register();
 		IlTempo.register();
@@ -51,6 +57,8 @@ public final class QuotidianoFeature implements ModInitializer {
 		Animali.register();
 		Colloqui.register();
 		Voci.register();
+		Studi.register();
+		Serate.register();
 		Calendario.register();
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() != TrapaniWorld.LEVEL || ResidentsFeature.census() == null) {
@@ -68,12 +76,15 @@ public final class QuotidianoFeature implements ModInitializer {
 				Animali.secondo(level, day, hour);
 				Colloqui.secondo(level, day);
 				Voci.secondo(level, day, hour);
+				Studi.secondo(level, day, hour);
+				Serate.secondo(level, day, hour);
 			}
 			Partite.tick(level);
 			AlMare.tick(level);
 			Giochi.tick(level);
 			Motori.tick(level);
 			Animali.tick(level);
+			Serate.tick(level);
 		});
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
 			Sportelli.clear();
@@ -85,6 +96,8 @@ public final class QuotidianoFeature implements ModInitializer {
 			Animali.clear();
 			Colloqui.clear();
 			Voci.clear();
+			Studi.clear();
+			Serate.clear();
 		});
 	}
 }

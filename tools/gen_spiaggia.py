@@ -142,14 +142,14 @@ def shower():
 
 def flag():
     """The flag that tells how the sea is."""
-    for name, paint in (("bianca", R(L, 48, 24, 64, 40)), ("rossa", R(L, 32, 24, 48, 40))):
+    for name, (u, v) in {"bianca": (48, 24), "rossa": (32, 24), "verde": (32, 40), "gialla": (48, 40)}.items():
         p = Piece("bandiera_mare_" + name, L, ao=False)
         p.box("base", (5.4, 0, 5.4), (10.6, 2, 10.6), SILVER, SIDES + " up")
         p.box("pennone", (7.5, 2, 7.5), (8.5, 32, 8.5), WHITE, SIDES)
         p.box("pennone_alto", (7.5, 32, 7.5), (8.5, 60, 8.5), WHITE, SIDES + " up")
         for k in range(3):
             x = 8.5 + 5 * k
-            p.box("telo_%d" % k, (x, 48 - 0.5 * k, 8), (x + 5.1, 59 - 0.5 * k, 8), R(L, (48 if name == "bianca" else 32) + 5 * k, 24, (53 if name == "bianca" else 37) + 5 * k, 40), "north south",
+            p.box("telo_%d" % k, (x, 48 - 0.5 * k, 8), (x + 5.1, 59 - 0.5 * k, 8), R(L, u + 5 * k, v, u + 5 + 5 * k, v + 16), "north south",
                   turn=("y", (9, -7, 8)[k], (x, 50, 8)))
         p.write()
 

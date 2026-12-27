@@ -747,6 +747,35 @@ def velo_sposa():
 
 
 @thing
+def corona_alloro():
+    """The laurel of who has just taken a degree (phase 32 [AD-30]): two sprigs that go round from the back and do not meet over the brow, berries, the red ribbon."""
+    t = hat("corona_alloro", 2450)
+    leaves, twig = [hexc(x) for x in ("#4E8A3C", "#3E7432", "#5E9C48", "#356A2C")], plain("#6E5430")
+    leaf = lambda c: lambda side, i, j, w, h: shade(c, 1.12 if j == h // 2 else {"up": 1.06, "down": 0.8}.get(side, 0.96))  # noqa: E731
+    for n, (at, size) in enumerate((((-4.5, 6.3, 4.2), (9, 0.5, 0.5)), ((-4.7, 6.3, -3.6), (0.5, 0.5, 8)), ((4.2, 6.3, -3.6), (0.5, 0.5, 8)))):
+        t.box("rametto_%d" % n, at, size, twig)
+    k = 0
+    for z in (3.0, 1.3, -0.4, -2.1, -3.8):  # along the temples, from the back to the brow
+        for side in (-1, 1):
+            for up in (0, 1):
+                x = side * (4.9 + 0.15 * up) - 0.25
+                y = 6.2 + 1.0 * up
+                t.box("foglia_%d" % k, (x, y, z), (0.5, 1.3, 2.3), leaf(leaves[k % 4]), turn=(-24 if up else 18, 7 * side, 0, (x, y + 0.6, z + 1.1)))
+                k += 1
+    for x in (-3.9, -1.9, 1.0, 2.6):  # behind
+        t.box("foglia_%d" % k, (x, 6.4 + 0.6 * (k % 2), 4.5), (2.2, 1.3, 0.5), leaf(leaves[k % 4]), turn=(0, 0, 14 if k % 2 else -14, (x + 1.1, 7, 4.7)))
+        k += 1
+    for side in (-1, 1):  # the two tips, over the brow, apart
+        t.box("cima_%d" % (side + 1), (side * 3.3 - 1.1, 6.9, -4.9), (2.2, 1.2, 0.5), leaf(leaves[0]), turn=(0, 0, 26 * side, (side * 3.3, 7.4, -4.7)))
+    for n, (x, y, z) in enumerate(((-5.2, 6.1, 0.6), (4.7, 6.1, 0.6), (-5.2, 6.1, -2.8), (4.7, 6.1, -2.8))):
+        t.box("bacca_%d" % n, (x, y, z), (0.6, 0.6, 0.6), plain("#26201E"))
+    t.box("fiocco", (-1.0, 6.0, 4.6), (2, 1.6, 0.7), plain("#C2302C"))
+    for n, x in enumerate((-1.1, 0.3)):
+        t.box("nastro_%d" % n, (x, 1.8 - n * 0.7, 4.7), (0.9, 4.6 + n * 0.7, 0.3), lambda side, i, j, w, h: shade(hexc("#C2302C"), 0.94 + 0.08 * (j % 2)), turn=(0, 0, -7 + 14 * n, (x + 0.4, 6.2, 4.8)))
+    return t
+
+
+@thing
 def velo_suora():
     """A short grey veil with its white band (phase 23 [CC-28]): of no community in particular."""
     t = hat("velo_suora", 2449)
@@ -2080,7 +2109,7 @@ def hanging(high, size, forward=0.0):
 
 
 ON_HEAD = display(gui={"rotation": [24, 214, 0], "translation": [0, -2.5, 0], "scale": [0.85, 0.85, 0.85]}, head={"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]})
-WORN = ("fazzoletto_befana", "berretto_guardia", "fez_bersagliere", "cappello_piumato", "berretto_mimetico", "elmetto_esercitazione", "bustina_aviere", "berretto_marinaio", "cuffia_sala", "casco_volo", "cappello_paglia", "velo_sposa", "velo_suora", "berretto_vigile", "berretto_carabiniere", "berretto_polizia", "berretto_finanza", "berretto_marina", "berretto_banda", "cappello_capitano", "elmetto_cantiere", "elmo_pompiere", "elmo_maschera", "berretto_vvf", "coperta_spalle", "berretto_lana", "cappello_viaggio", "cappellino_rosso",
+WORN = ("corona_alloro", "fazzoletto_befana", "berretto_guardia", "fez_bersagliere", "cappello_piumato", "berretto_mimetico", "elmetto_esercitazione", "bustina_aviere", "berretto_marinaio", "cuffia_sala", "casco_volo", "cappello_paglia", "velo_sposa", "velo_suora", "berretto_vigile", "berretto_carabiniere", "berretto_polizia", "berretto_finanza", "berretto_marina", "berretto_banda", "cappello_capitano", "elmetto_cantiere", "elmo_pompiere", "elmo_maschera", "berretto_vvf", "coperta_spalle", "berretto_lana", "cappello_viaggio", "cappellino_rosso",
         "cappellino_blu", "cappellino_arancio", "cuffie_antirumore", "cuffie_tiro", "cuffie_musica", "maschera", "sciarpa_granata", "cappellino_festa", "occhiali_tarocchi", "cuffie_tarocche")
 LYING = (90, 0, 0)  # what one carries flat: its top looks up while the arm hangs
 DISPLAY = {

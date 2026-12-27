@@ -45,6 +45,14 @@
 - **La linea di casa ogni tanto si guasta.** Prema tre. Resti in linea. Il tecnico passa domani, tra le otto e le venti.
 - **Una cartolina da lontano**: qualcuno non ha gli occhiali e ha un figlio a Stoccarda. Gliela leggi tu, e scrivi tu la risposta. Dopo una settimana torna a chiedere.
 - **Granita di gelsi**, da maggio ad agosto. Con la brioche, prima delle undici. E una discussione sul tuppo che dura dalla lira.
+- **All'università**: sei esami, dodici lezioni, un professore con la penna che non va. Quello che si insegna è vero. Il voto si può rifiutare.
+- **La tua laurea**: la commissione, l'alloro, la mamma che saluta. E il papiro, che racconta in rima quello che hai fatto davvero.
+- **In biblioteca**: una tessera che non costa niente e otto libri da leggere sul serio. Se corri tra gli scaffali, qualcuno ti dice «Ssst».
+- **Una sera al cinema**: tre film nostri, il posto in fondo o in prima fila, l'intervallo con la calia. D'estate, in piazza, sotto le stelle.
+- **La vasca della domenica**: su e giù per il Corso, salutando. Dopo tre fai parte dell'arredo.
+- **Il corteo degli sposi**: quattro macchine, tutti i clacson, e la strada che applaude.
+- **La corsa del lungomare**, una domenica di giugno alle dieci: undici avversari e il tuo fiato. Oppure stai al tavolo dell'acqua.
+- **La gita dell'ultimo anno**: il professore conta ventidue, ventuno, ventitré. Presta gli occhi.
 - **Nel calendario**: arrotino, rigattiere, laurea, notte degli esami, luminarie, raduno delle macchine di una volta, la granita del mattino.
 - **Corretto**: pompe di benzina, buche delle lettere, armadietti dei pacchi, varchi, cassonetti, cartelli della pulizia strade e bacheche non venivano mai messi a terra. Adesso arrivano, anche nei mondi già cominciati.
 
