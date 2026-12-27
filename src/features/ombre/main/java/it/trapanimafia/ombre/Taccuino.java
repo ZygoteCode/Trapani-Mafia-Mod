@@ -25,6 +25,7 @@ final class Taccuino {
 	private static AttachmentType<Amico> amico;
 	private static AttachmentType<Uscita.Diario> uscite;
 	private static AttachmentType<Corso> corso;
+	private static AttachmentType<Ragazzo> ragazzo;
 
 	private Taccuino() {
 	}
@@ -48,6 +49,7 @@ final class Taccuino {
 		amico = di("amico", Amico.CODEC);
 		uscite = di("uscite", Uscita.Diario.CODEC);
 		corso = di("corso", Corso.CODEC);
+		ragazzo = di("ragazzo", Ragazzo.CODEC);
 	}
 
 	static double ora(ServerPlayer p) {
@@ -155,6 +157,14 @@ final class Taccuino {
 
 	static void salva(ServerPlayer p, Uscita.Diario d) {
 		p.setAttached(uscite, d);
+	}
+
+	static Ragazzo ragazzo(ServerPlayer p) {
+		return p.getAttachedOrElse(ragazzo, Ragazzo.NESSUNO);
+	}
+
+	static void salva(ServerPlayer p, Ragazzo r) {
+		p.setAttached(ragazzo, r);
 	}
 
 	static Corso corso(ServerPlayer p) {

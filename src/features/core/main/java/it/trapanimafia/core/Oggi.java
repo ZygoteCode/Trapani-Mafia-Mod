@@ -43,6 +43,20 @@ public final class Oggi {
 		return last == null ? never : last;
 	}
 
+	/** All that is written down of this kind: who, and when. */
+	public Map<String, Long> tutti() {
+		if (!world()) {
+			return Map.copyOf(here);
+		}
+		Map<String, Long> out = new HashMap<>();
+		fatti.di(server).forEach((k, v) -> {
+			if (k.startsWith(what + "/")) {
+				out.put(k.substring(what.length() + 1), v);
+			}
+		});
+		return out;
+	}
+
 	/** Writes it down. @return when it had been done before, or null */
 	public Long put(Object who, long day) {
 		Long before = get(who);

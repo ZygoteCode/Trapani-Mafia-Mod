@@ -889,7 +889,17 @@ Un modulo con interruttori (`armi.*`, spento nella build pubblica e nella modali
 ✅ (27 dicembre 2026, v0.11.0: `Corso`, `SeraCorso`, `sanita/Malori.sa`) Il corso del martedì in due sere: chi l'ha fatto riconosce prima i segni e, quando chiama il 118, lo si raggiunge prima. Le chiamate del 118 per malori da sostanze c'erano dalla fase 27 [DD-33].
 
 **La città e lo Stato** [DD-34-42]
-⏳ Cittadini con una storia di dipendenza, senza stigma sui quartieri [DD-34]. Stigma e compassione nei dialoghi [DD-35]. Lutti con rispetto [DD-36]. Notizie e radio [DD-37]. La parrocchia come ponte [DD-38]. Le organizzazioni: nessuna missione con le sostanze [DD-41]. I minori tenuti lontani [DD-42].
+✅ (27 dicembre 2026, v0.11.0: `Cammino`, `Confidenze`, `CittaTest`) Chi c'è passato lo dice solo a chi si fida, e nessuno al posto suo; a chi ci è ricaduto si può dire «ci andiamo insieme» [DD-34].
+
+✅ (27 dicembre 2026, v0.11.0: `Parola`, `Dicerie`, `dialogue/ombre_citta.json`) Che cosa pensa la città della casa sul viale: 49 adulti su 100 aiutano, 33 passano dall'altro lato, 18 parlano alle spalle, secondo il mestiere e il carattere e mai secondo il quartiere. Una parola detta bene fa cambiare idea; dare ragione a chi evita non rende niente [DD-35].
+
+✅ (27 dicembre 2026, v0.11.0: `Perdita`, `Silenzio`) Una sera finita male, mai due in sessanta giorni: nessun nome, nessun come, una mattina davanti a una chiesa, un quaderno [DD-36].
+
+✅ (27 dicembre 2026, v0.11.0: `Notizie`, `Campagna`, `Merce`, `civic/Radio.PEZZI`) Le notizie, sempre con una riga di servizio accanto [DD-37]; la satira della radio su chi vive del dolore degli altri, con la controvoce [DD-41].
+
+✅ (27 dicembre 2026, v0.11.0: `Ponte`, `Serata.vietato`) Il parroco che accompagna, l'avviso dal sagrato la domenica, e nessuna offerta davanti a nessuna chiesa [DD-38].
+
+✅ (27 dicembre 2026, v0.11.0: `Ragazzo`, `Ragazzi`, `CittaTest`) Le organizzazioni non hanno nessun incarico e nessun grado che c'entri con le sostanze, e un test lo controlla in tutta la mod [DD-41]. I minorenni restano fuori: si racconta di uno che si preoccupa, e in tutti i casi la cosa si ferma [DD-42].
 
 ✅ (27 dicembre 2026, v0.11.0: `Traffico`) L'inchiesta sul container più corto dentro che fuori, un caso per chi indaga: bolle, soldi, una telefonata, e in fondo una delle organizzazioni inventate [DD-39].
 

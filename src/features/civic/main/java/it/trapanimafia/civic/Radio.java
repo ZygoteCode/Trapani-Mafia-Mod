@@ -39,7 +39,9 @@ import java.util.UUID;
  * The player may go on the air once a day against the organisation of the quarter. Laughing at them makes the shopkeepers bolder: for a week the envelope is
  * refused more often. The risk is the risk of the real ones: a damaged aerial, a message on the shutter, never violence shown; the town pays for the repair.
  */
-final class Radio implements DialogueOptions.Provider {
+public final class Radio implements DialogueOptions.Provider {
+	/** Pieces about something else than the organisation of the quarter: by day, the satire and the line of service after it, two keys, or null (phase 30 [DD-41]). */
+	public static final List<java.util.function.LongFunction<String[]>> PEZZI = new java.util.concurrent.CopyOnWriteArrayList<>();
 	static final String NAME = "Radio Tramontana";
 	static final double FROM = 18, TO = 20;
 	/** The days of the week that count for the courage, and how much a day on the air adds, in hundredths. */
@@ -204,8 +206,9 @@ final class Radio implements DialogueOptions.Provider {
 		int piece = (int) Math.floorMod(day, 3L);
 		Data next = d.aired(day);
 		p.sendSystemMessage(Component.translatable("trapani_mafia.radio.in_onda", NAME).withStyle(ChatFormatting.GOLD));
-		p.sendSystemMessage(Component.translatable("trapani_mafia.radio.satira." + f.id() + "." + piece).withStyle(ChatFormatting.WHITE));
-		p.sendSystemMessage(Component.translatable("trapani_mafia.radio.controvoce." + piece).withStyle(ChatFormatting.AQUA));
+		String[] other = PEZZI.stream().map(o -> o.apply(day)).filter(java.util.Objects::nonNull).findFirst().orElse(null);
+		p.sendSystemMessage(Component.translatable(other == null ? "trapani_mafia.radio.satira." + f.id() + "." + piece : other[0]).withStyle(ChatFormatting.WHITE));
+		p.sendSystemMessage(Component.translatable(other == null ? "trapani_mafia.radio.controvoce." + piece : other[1]).withStyle(ChatFormatting.AQUA));
 		FactionsFeature.setProfile(p, FactionsFeature.profile(p).withReputation(Profile.CITY, 2).withReputation(f.id(), -5));
 		r.relation(p.getUUID()).changeAffinity(4);
 		r.relation(p.getUUID()).remember("radio");

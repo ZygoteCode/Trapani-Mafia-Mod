@@ -155,6 +155,26 @@ Per chi gioca al livello «Racconto», dove ci sono solo storie. Dopo otto giorn
 
 La mattina dopo una ricaduta si apre una pagina: i giorni tornano a zero, la strada fatta no (se ne perde un decimo). Sotto, tre passi piccoli: una telefonata, un appuntamento, una sedia.
 
+## La città [DD-34…DD-38, DD-41, DD-42]
+
+Dal livello «Racconto» in su, e mai in modalità scuola per quello che riguarda le persone.
+
+**Che cosa se ne dice** (`Parola`, `Dicerie`). Alla domanda sulla casa del viale ognuno risponde a modo suo: 49 su 100 aiutano, 33 evitano, 18 sparlano. Conta il mestiere (chi vede la gente per lavoro sa come va) e conta il carattere, **mai il quartiere**. Si può rispondere: «potrebbe capitare a chiunque» fa ripensare circa metà di chi è contrario. «Meglio starne alla larga» non rende niente e qualcuno ha sentito. Settantacinque battute in `dialogue/ombre_citta.json`; `CittaTest` controlla che anche chi è cattivo non usi mai un'etichetta.
+
+**Chi si confida** (`Confidenze`). Chi c'è passato lo dice solo a chi ha la sua fiducia (30 su 100), non più di una volta ogni tre giorni. Niente, a vederlo, lo distingue dagli altri. A chi ci è ricaduto si può dire «ci andiamo insieme»: per un mese torna tra quelli che si curano, e la mattina dopo scrive.
+
+**Una sera finita male** (`Perdita`, `Silenzio`). Rara: una volta ogni novantun giorni, mai due in sessanta. **Nessun residente del gioco muore**, non si vede e non si dice niente: non chi, non dove, non come. La Gazzetta fa silenzio. La mattina dopo, alle dieci, dodici persone davanti a una parrocchia, due corone, un quaderno, due frasi del parroco. Si può restare un minuto. Non si guadagna niente.
+
+**Le notizie** (`Notizie`). Dodici, a turno, circa un giorno su cinque. Nessun titolo che attiri, nessuna quantità, e accanto a ognuna una riga di servizio. La satira colpisce verso l'alto: il convegno di quattro ore di saluti, il consiglio comunale di undici minuti.
+
+**La radio** (`Merce`, `civic/Radio.PEZZI`). Una sera su quattro chi va in onda prende in giro chi vive del dolore degli altri. Subito dopo, la controvoce: il doposcuola, il 112, gli orari.
+
+**La parrocchia** (`Ponte`). Il parroco non risolve: accompagna. La domenica, dal sagrato, qualcuno dice quando ci sono le sedie. Davanti a una chiesa non succede mai niente di quello che succede nella serata (`Serata.vietato`): il test ha trovato una chiesa che la mappa non segna come tale, e adesso vale anche per lei.
+
+**I ragazzi** (`Ragazzo`, `Ragazzi`). Un'insegnante o un genitore, un telefono nuovo che nessuno ha comprato. Nessun minorenne compare mai. Si può andare al doposcuola, chiamare il 112 («cercheranno quello più grande»), dire che non è affar proprio: in tutti e tre i casi la cosa si ferma. Un test controlla che in nessun censimento un minorenne abbia un lavoro.
+
+**Le organizzazioni**: nessun incarico, nessun grado, nessuna reputazione che c'entri con le sostanze. `CittaTest` legge i sorgenti e i testi di tutta la mod.
+
 ## Chi c'è passato, in città [DD-34]
 
 Diciotto adulti su mille, un numero del gioco e non di una statistica. Dipende solo da chi sono: non dal quartiere, dal mestiere, dai soldi (`PercorsoTest` li conta in dieci censimenti). Quasi due terzi ne sono fuori. Nessuno lo dice al posto loro.
@@ -258,6 +278,7 @@ Una scala con le cassette della posta, una panchina davanti alle isole, una stan
 | Passo Accanto | `Uscita` (regole), `Passo`, `PaginaStrada`, `sanita/Custodi.accompagna`, `sanita/Malori.perStrada` |
 | la poltrona | `Colloqui` (regole), `TurnoServizio`, `sanita/Mestiere`, `sanita/Carriere.Altrove` |
 | il corso | `Corso` (regole), `SeraCorso`, `sanita/Malori.sa` |
+| la città | `Parola`, `Dicerie`, `Confidenze`, `Perdita`, `Silenzio`, `Notizie`, `Merce`, `Ponte`, `Ragazzo`, `Ragazzi`, `PaginaCitta` |
 | quello che si trova | `Ritrovati`, `Tasca`, `tools/gen_ombre.py` |
 | l'app | `Aiuto`, `PaginaAiuto`; quello che si tiene di ognuno: `Taccuino` |
 | lo schermo | `client/Velo`, `client/Cinema`, `Ripresa`, `Riprese`, `ombre/modulo/riprese.json` |

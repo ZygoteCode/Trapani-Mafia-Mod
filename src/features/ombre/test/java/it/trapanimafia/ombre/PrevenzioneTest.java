@@ -137,8 +137,9 @@ class PrevenzioneTest {
 				scritto(key);
 			}
 		}
-		assertEquals(4, said.size(), "" + said);
-		assertTrue(days <= 12, "it is not in the news every day: " + days);
+		String n = "trapani_mafia.news.special.ombre_";
+		assertTrue(said.containsAll(List.of(n + "giornata", n + "scuola", n + "camper", n + "manifesti")), "" + said);
+		assertTrue(days <= 16, "it is not in the news every day: " + days);
 	}
 
 	// ------------------------------------------------------------------ the places

@@ -37,7 +37,10 @@ final class Campagna {
 			return N + "scuola|" + school.nome();
 		}
 		Prevenzione.Sosta s = Prevenzione.camper(day);
-		return s != null && s.dalle() < 12 ? N + "camper|" + s.nome() : Prevenzione.tema(day) != Prevenzione.tema(day - 1) ? N + "manifesti" : null;
+		if (Regole.permesso(Regole.Cosa.STORIE) && Perdita.saputo(day)) {
+			return Notizie.di(day);
+		}
+		return s != null && s.dalle() < 12 ? N + "camper|" + s.nome() : Prevenzione.tema(day) != Prevenzione.tema(day - 1) ? N + "manifesti" : Regole.permesso(Regole.Cosa.STORIE) ? Notizie.di(day) : null;
 	}
 
 	static List<SetUps.SetUp> manifesti(long day) {

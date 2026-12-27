@@ -126,6 +126,16 @@ final class Serata {
 				return true;
 			}
 		}
-		return l.data().pois().stream().anyMatch(p -> (p.kind() == PoiKind.SCHOOL || p.kind() == PoiKind.KINDERGARTEN) && Math.hypot(p.blockX() - x, p.blockZ() - z) < SCUOLA);
+		return l.data().pois().stream().anyMatch(p -> {
+			double far = Math.hypot(p.blockX() - x, p.blockZ() - z);
+			if (p.kind() == PoiKind.SCHOOL || p.kind() == PoiKind.KINDERGARTEN) {
+				return far < SCUOLA;
+			}
+			if (p.kind() != PoiKind.PLACE_OF_WORSHIP || far > 70) {
+				return false;
+			}
+			int[] before = it.trapanimafia.events.chiesa.Parrocchie.di(l, p).sagrato(); // some churches are not marked as such on the map: their door is known all the same
+			return far < CHIESA || Math.hypot(before[0] + 0.5 - x, before[1] + 0.5 - z) < CHIESA;
+		});
 	}
 }
