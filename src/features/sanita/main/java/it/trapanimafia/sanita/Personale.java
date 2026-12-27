@@ -140,17 +140,27 @@ public final class Personale {
 		return Math.abs(dx) > Math.abs(dz) ? dx > 0 ? 1 : 3 : dz > 0 ? 2 : 0;
 	}
 
-	/** Every place of work of a hospital: one for each room, two at the windows and at the bar; one doctor for each ward. */
+	private static boolean riceve(Sala s) {
+		return s.stanza() == Stanza.AMBULATORIO && s.primo("lettino_medico") != null;
+	}
+
+	/** Where somebody receives who has booked: the first surgeries of the ground floor, not those of a ward that is down there too. */
+	static List<Sala> visite(List<Sala> rooms) {
+		List<Sala> all = rooms.stream().filter(Personale::riceve).toList(), low = all.stream().filter(s -> s.piano() == 0 && s.reparto().equals("servizi")).toList(), from = low.isEmpty() ? all : low;
+		return from.subList(0, Math.min(SPECIALISTI, from.size()));
+	}
+
+	/** Every place of work of a hospital: one for each room, two at the windows and at the bar; one doctor for each ward, and one who receives where nobody sleeps. */
 	public static List<Addetto> tutti(List<Sala> rooms) {
 		List<Addetto> out = new ArrayList<>();
 		int[] many = new int[Ruolo.values().length];
 		Set<String> doctors = new HashSet<>();
-		boolean low = rooms.stream().anyMatch(s -> s.stanza() == Stanza.AMBULATORIO && s.piano() == 0);
-		int surgeries = 0;
+		Set<Sala> booked = new HashSet<>(visite(rooms));
+		Set<String> asleep = new HashSet<>(Set.of("servizi", "pronto")), byDay = new HashSet<>();
+		rooms.stream().filter(s -> s.stanza() == Stanza.DEGENZA).forEach(s -> asleep.add(s.reparto()));
 		for (Sala s : rooms) {
 			Ruolo r = ruolo(s.stanza());
-			if (s.stanza() == Stanza.AMBULATORIO && (s.piano() == 0 || !low) && s.primo("lettino_medico") != null && surgeries < SPECIALISTI) {
-				surgeries++;
+			if (booked.contains(s) || riceve(s) && !asleep.contains(s.reparto()) && byDay.add(s.reparto())) {
 				r = Ruolo.SPECIALISTA;
 			}
 			if (r == null || r == Ruolo.MEDICO && (s.reparto().equals("servizi") || !doctors.add(s.reparto()))) {

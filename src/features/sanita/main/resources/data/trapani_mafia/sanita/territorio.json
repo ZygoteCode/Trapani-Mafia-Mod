@@ -21,12 +21,12 @@
 	"cup": {
 		"classi": {"U": [1, 1], "B": [2, 3], "D": [5, 9], "P": [10, 18]}, "ticket": 2600, "privato": 11000, "esente_sotto": 30000, "anticipo": 2.0, "ritardo": 1.2,
 		"servizi": [
-			{"id": "cardiologia", "reti": ["cuore"], "presidi": ["sant_antonio_abate", "paolo_borsellino", "vittorio_emanuele"], "attesa": 1},
-			{"id": "ortopedia", "reti": ["ortopedia", "trauma"], "presidi": ["sant_antonio_abate", "paolo_borsellino", "abele_ajello", "vittorio_emanuele"], "attesa": 0},
-			{"id": "chirurgia", "reti": ["chirurgia"], "presidi": ["sant_antonio_abate", "paolo_borsellino", "vittorio_emanuele"], "attesa": 0},
+			{"id": "cardiologia", "reti": ["cuore"], "presidi": ["sant_antonio_abate", "paolo_borsellino", "abele_ajello", "vittorio_emanuele", "santo_spirito"], "attesa": 1},
+			{"id": "ortopedia", "reti": ["ortopedia", "trauma"], "presidi": ["sant_antonio_abate", "paolo_borsellino", "abele_ajello", "vittorio_emanuele", "santo_spirito"], "attesa": 0},
+			{"id": "chirurgia", "reti": ["chirurgia"], "presidi": ["sant_antonio_abate", "paolo_borsellino", "abele_ajello", "vittorio_emanuele", "santo_spirito", "vittorio_emanuele_iii", "bernardo_nagar"], "attesa": 0},
 			{"id": "medicina", "reti": ["generale", "ictus"], "presidi": ["sant_antonio_abate", "paolo_borsellino", "abele_ajello", "vittorio_emanuele", "santo_spirito", "vittorio_emanuele_iii", "bernardo_nagar"], "attesa": 0},
-			{"id": "oculistica", "reti": [], "presidi": ["sant_antonio_abate", "paolo_borsellino"], "attesa": 2},
-			{"id": "dermatologia", "reti": [], "presidi": ["sant_antonio_abate", "paolo_borsellino", "santo_spirito"], "attesa": 2},
+			{"id": "oculistica", "reti": [], "presidi": ["sant_antonio_abate", "paolo_borsellino", "vittorio_emanuele"], "attesa": 2},
+			{"id": "dermatologia", "reti": [], "presidi": ["sant_antonio_abate"], "attesa": 2},
 			{"id": "otorino", "reti": [], "presidi": ["sant_antonio_abate", "paolo_borsellino"], "attesa": 1},
 			{"id": "ecografia", "reti": [], "presidi": ["sant_antonio_abate", "paolo_borsellino", "abele_ajello", "vittorio_emanuele", "santo_spirito", "vittorio_emanuele_iii", "bernardo_nagar"], "attesa": 1}
 		]

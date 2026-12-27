@@ -50,6 +50,8 @@ final class Furnisher {
 	private final byte[] use;
 	/** The columns before the doors and the long windows: nothing may stand there. */
 	private final boolean[] keep;
+	/** Where a board to be read hangs, and the column before it: nothing tall stands there. */
+	private final boolean[] letto;
 	/** The columns one must be able to reach: those before the doors, one of those before each piece. */
 	private final List<int[]> reach = new ArrayList<>();
 	final List<Piece> pieces = new ArrayList<>();
@@ -63,6 +65,7 @@ final class Furnisher {
 		this.out = in.blocks;
 		use = new byte[p.kind.length];
 		keep = new boolean[p.kind.length];
+		letto = new boolean[p.kind.length];
 		queue = new int[p.kind.length];
 		seen = new int[p.kind.length];
 	}
@@ -103,6 +106,7 @@ final class Furnisher {
 		rows = p.floors[room.storey + 1] - floor - 1;
 		Arrays.fill(use, (byte) 0);
 		Arrays.fill(keep, false);
+		Arrays.fill(letto, false);
 		reach.clear();
 		pieces.clear();
 		salt = 0;
@@ -257,7 +261,7 @@ final class Furnisher {
 				if (wall && part[2] == 0 && !wall(i, facing + 2 & 3, high)) {
 					return false;
 				}
-				if (high > 1 && shades(i, facing)) {
+				if (high > 1 && (letto[i] || shades(i, facing))) {
 					return false;
 				}
 			}
@@ -482,6 +486,9 @@ final class Furnisher {
 	boolean board(String id, int cell, int facing, int row) {
 		int[][] parts = PARTS.getOrDefault(id, ONE);
 		for (int[] part : parts) {
+			if (part[1] != 0) {
+				throw new IllegalArgumentException(id + " is of more rows: it is hung with quadro");
+			}
 			int i = cell + part[0] * p.step[facing + 1 & 3];
 			if (i < 0 || i >= use.length || use[i] == 0 || use[i] == 3 || rows < row || !out.empty(i, floor + row) || !wall(i, facing + 2 & 3, 2)) {
 				return false;
@@ -519,7 +526,11 @@ final class Furnisher {
 			return false;
 		}
 		for (int k = 0; k < parts.length; k++) {
-			out.set(best + parts[k][0] * p.step[way + 1 & 3], floor + row + parts[k][1], MOD + id + "[facing=" + Plot.WAY[way] + ",part=" + k + "]");
+			int c = best + parts[k][0] * p.step[way + 1 & 3];
+			out.set(c, floor + row + parts[k][1], MOD + id + "[facing=" + Plot.WAY[way] + ",part=" + k + "]");
+			letto[c] = true;
+			letto[c + p.step[way]] = true;
+			keep[c] |= row + parts[k][1] < 2; // it comes down to the ground: nothing goes where it is
 		}
 		return true;
 	}

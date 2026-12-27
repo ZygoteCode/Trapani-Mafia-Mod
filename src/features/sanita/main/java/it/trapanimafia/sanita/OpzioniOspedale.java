@@ -2,6 +2,7 @@ package it.trapanimafia.sanita;
 
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.Oggi;
+import it.trapanimafia.core.TrapaniScheduler;
 import it.trapanimafia.dialogue.DialogueOptions;
 import it.trapanimafia.dialogue.Spoken;
 import it.trapanimafia.economy.EconomyService;
@@ -30,6 +31,8 @@ import java.util.Locale;
 final class OpzioniOspedale implements DialogueOptions.Provider {
 	private static final String K = "trapani_mafia.ospedale.";
 	/** Where the porter sends people, in the order one asks. */
+	/** How many wards one is offered to ask about at the desk. */
+	private static final int MOSTRATI = 5;
 	private static final Stanza[] DOVE = {Stanza.CUP, Stanza.PRELIEVI, Stanza.RADIOLOGIA, Stanza.BAR, Stanza.CAPPELLA};
 	private static final long CAFFE = 110;
 	/** Whom one has brought water to today. */
@@ -106,8 +109,11 @@ final class OpzioniOspedale implements DialogueOptions.Provider {
 						out.add(o("dove/" + DOVE[k].name(), 2 + k, t("opzione.dove", t("luogo." + DOVE[k].name().toLowerCase(Locale.ROOT)))));
 					}
 					Presidio here = Turni.presidio(r.id());
-					for (int k = 0; here != null && k < here.reparti().size(); k++) {
+					for (int k = 0; here != null && k < Math.min(MOSTRATI, here.reparti().size()); k++) {
 						out.add(o("reparto/" + here.reparti().get(k), 10 + k, t("opzione.dove", Component.translatable("trapani_mafia.reparto." + here.reparti().get(k)))));
+					}
+					if (here != null) { // there are more of them than one can ask about: the board says them all
+						out.add(o("tabella", 10 + MOSTRATI, t("opzione.tabella")));
 					}
 					out.add(o("visite", 9, t("opzione.visite")));
 					out.add(o("lavoro", 22, t("opzione.lavoro")));
@@ -198,7 +204,7 @@ final class OpzioniOspedale implements DialogueOptions.Provider {
 		Permanenza mine = Accoglienza.di(p);
 		if (what.equals("cosa")) {
 			Presidio about = here != null ? here : suo(r, npc);
-			return about == null ? null : r("cosa." + about.id() + "." + Math.floorMod(r.id().hashCode() + giorno(p), 2));
+			return about == null ? null : r("cosa." + about.id() + "." + Math.floorMod(r.id().hashCode() + giorno(p), 3));
 		}
 		if (here == null) {
 			return null;
@@ -207,6 +213,10 @@ final class OpzioniOspedale implements DialogueOptions.Provider {
 		if (what.startsWith("dove/")) {
 			Sala there = Reparti.prima(here, Stanza.valueOf(what.substring(5)));
 			return dove(p, there, K + "luogo." + what.substring(5).toLowerCase(Locale.ROOT));
+		}
+		if (what.equals("tabella")) {
+			TrapaniScheduler.later(10, server -> Pagine.mostra(p, Cartelli.REPARTI + ":" + here.id()));
+			return new DialogueOptions.Reply(Spoken.key(K + "tabella"), true);
 		}
 		if (what.startsWith("reparto/")) {
 			String ward = what.substring(8);

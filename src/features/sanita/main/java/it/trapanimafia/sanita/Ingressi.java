@@ -32,7 +32,7 @@ public final class Ingressi {
 		for (Presidio p : Presidio.tutti()) {
 			out.add(uno("118/ingresso/" + p.id(), p, p.ingresso(), "insegna_osp_" + p.id(), 6, "acciaio_blu"));
 			if (!p.id().equals(Presidio.TRAPANI)) {
-				out.add(uno("118/pronto/" + p.id(), p, p.ps(), "insegna_pronto", 5, "lamiera_rossa"));
+				out.add(uno("118/pronto/" + p.id(), p, p.ps(), p.pte() ? "insegna_pte" : "insegna_pronto", 5, "lamiera_rossa"));
 			}
 		}
 		out.addAll(cantiere());

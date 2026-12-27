@@ -124,10 +124,14 @@ class CuraTest {
 			List<Reparti.Sala> rooms = cerca(p);
 			List<Reparti.Sala> surgeries = rooms.stream().filter(s -> s.stanza() == Stanza.AMBULATORIO && s.primo("lettino_medico") != null).toList();
 			assertFalse(surgeries.isEmpty(), p.id());
-			long booked = Personale.tutti(rooms).stream().filter(a -> a.ruolo() == Personale.Ruolo.SPECIALISTA).count();
-			assertTrue(booked >= 1 && booked <= Personale.SPECIALISTI, p.id() + " " + booked);
+			List<Reparti.Sala> booked = Personale.visite(rooms), receives = Personale.tutti(rooms).stream().filter(a -> a.ruolo() == Personale.Ruolo.SPECIALISTA).map(Personale.Addetto::sala).toList();
+			assertTrue(!booked.isEmpty() && booked.size() <= Personale.SPECIALISTI && receives.containsAll(booked), p.id() + " " + booked.size());
+			assertTrue(booked.stream().allMatch(s -> s.piano() == 0 && s.reparto().equals("servizi")) || booked.stream().allMatch(s -> s.piano() > 0), p.id() + ": nobody who has booked ends up in a ward of the ground floor");
+			for (Reparti.Sala s : receives) { // the others are one for each ward where nobody sleeps
+				assertTrue(booked.contains(s) || rooms.stream().noneMatch(o -> o.reparto().equals(s.reparto()) && o.stanza() == Stanza.DEGENZA) && receives.stream().filter(o -> o.reparto().equals(s.reparto())).count() == 1, p.id() + " " + s.reparto());
+			}
 			assertTrue(rooms.stream().anyMatch(s -> s.stanza() == Stanza.PRELIEVI && s.primo("poltrona_prelievi") != null), p.id() + " has nowhere for the tests");
-			System.out.println("ambulatori " + p.id() + " " + surgeries.size() + " specialisti " + booked + " poltrone " + rooms.stream().filter(s -> s.stanza() == Stanza.DIALISI || s.stanza() == Stanza.DAY_HOSPITAL).mapToInt(s -> s.pezzi("poltrona_prelievi").size()).sum());
+			System.out.println("ambulatori " + p.id() + " " + surgeries.size() + " specialisti " + booked.size() + " e " + (receives.size() - booked.size()) + " nei reparti di giorno, poltrone " + rooms.stream().filter(s -> s.stanza() == Stanza.DIALISI || s.stanza() == Stanza.DAY_HOSPITAL).mapToInt(s -> s.pezzi("poltrona_prelievi").size()).sum());
 		}
 	}
 

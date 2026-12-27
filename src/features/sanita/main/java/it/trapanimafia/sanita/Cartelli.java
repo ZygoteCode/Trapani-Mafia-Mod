@@ -45,7 +45,7 @@ final class Cartelli {
 				Presidio here = Presidio.di(about);
 				Sala there = here == null ? null : action.startsWith("reparto/") ? Reparti.reparto(here, action.substring(8)).stream().findFirst().orElse(null) : stanza(here, action);
 				if (there != null) {
-					Pagine.portami(p, action.startsWith("reparto/") ? Component.translatable("trapani_mafia.reparto." + action.substring(8)) : t("luogo." + action), there.x(), there.z());
+					Pagine.portami(p, action.startsWith("reparto/") ? Component.translatable(here.chiave(action.substring(8))) : t("luogo." + action), there.x(), there.z());
 				}
 			}
 		});
@@ -119,19 +119,28 @@ final class Cartelli {
 	static Pagina reparti(Presidio p) {
 		Pagina.Penna w = new Pagina.Penna().titolo(Component.literal(p.nome()));
 		Ospedali.Corpo body = Ospedali.del(p.id());
-		w.dato(t("piano.terra"), t("piano.terra.cosa"));
+		w.dato(t("piano.terra"), t("piano.terra.cosa")).tasto(Component.translatable(p.chiave("pronto")), REPARTI + ":reparto/pronto");
+		if (body != null) {
+			body.reparti(0).forEach(q -> w.tasto(nome(p, body, q), REPARTI + ":reparto/" + q));
+		}
 		for (String s : List.of("cup", "prelievi", "radiologia", "bar", "cappella")) {
-			w.tasto(t("luogo." + s), REPARTI + ":" + s);
+			w.tasto(t("tabella." + s), REPARTI + ":" + s);
 		}
 		for (int k = 1; body != null && k < body.piani().size(); k++) {
-			List<String> wards = body.piani().get(k).stream().filter(q -> !q.equals("servizi")).toList();
+			List<String> wards = body.reparti(k);
 			if (!wards.isEmpty()) {
 				w.riga().dato(t("piano", k), Component.literal(""));
-				wards.forEach(q -> w.tasto(Component.translatable("trapani_mafia.reparto." + q), REPARTI + ":reparto/" + q));
+				wards.forEach(q -> w.tasto(nome(p, body, q), REPARTI + ":reparto/" + q));
 			}
 		}
 		List<double[]> h = Degenza.orari();
-		return w.piccolo(t("visite", Degenza.orologio(h.get(0)[0]), Degenza.orologio(h.get(0)[1]), Degenza.orologio(h.get(1)[0]), Degenza.orologio(h.get(1)[1]))).pagina(REPARTI);
+		return w.piccolo(t("visite", Degenza.orologio(h.get(0)[0]), Degenza.orologio(h.get(0)[1]), Degenza.orologio(h.get(1)[0]), Degenza.orologio(h.get(1)[1]))).piccolo(t("reparti.fonte", Presidio.visto())).pagina(REPARTI);
+	}
+
+	/** A ward on the board; one where nobody sleeps says that it only has surgeries. */
+	private static Component nome(Presidio p, Ospedali.Corpo body, String ward) {
+		Component name = Component.translatable(p.chiave(ward));
+		return body.diurni().contains(ward) ? t("diurno", name) : name;
 	}
 
 	/** The board of the calls: how long who comes in now would wait, by colour. */

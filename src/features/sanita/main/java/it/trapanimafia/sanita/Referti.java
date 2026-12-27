@@ -1,5 +1,6 @@
 package it.trapanimafia.sanita;
 
+import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.Oggi;
 import it.trapanimafia.core.Scelte;
 import it.trapanimafia.core.TrapaniScheduler;
@@ -50,8 +51,9 @@ final class Referti {
 			if (still == null || !still.alive) {
 				return;
 			}
-			Presidio near = Presidio.vicino(still.home().doorX(), still.home().doorZ(), "generale");
-			Ricoveri.entra(server, victim, kind.equals("investimento") ? "frattura" : "ferita", near == null ? Presidio.TRAPANI : near.id(), null);
+			String what = kind.equals("investimento") ? "frattura" : "ferita";
+			Presidio near = Destinazione.da_solo(Condizione.di(what), still.home().doorX(), still.home().doorZ(), CityCalendar.day(server.overworld().getOverworldClockTime()));
+			Ricoveri.entra(server, victim, what, near == null ? Presidio.TRAPANI : near.id(), null);
 			ServerPlayer p = server.getPlayerList().getPlayer(id);
 			if (p != null && JusticeService.heat(p) > 0) {
 				JusticeService.prove(p, 1);

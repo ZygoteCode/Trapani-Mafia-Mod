@@ -147,9 +147,7 @@ final class SportelloCup {
 
 	/** In which room of a hospital a service receives: one of the surgeries of the ground floor, always the same. */
 	static Sala stanza(Presidio there, String servizio) {
-		List<Sala> all = Reparti.sale(there).stream().filter(s -> s.stanza() == Stanza.AMBULATORIO && s.primo("lettino_medico") != null).toList();
-		List<Sala> low = all.stream().filter(s -> s.piano() == 0).toList();
-		List<Sala> from = low.isEmpty() ? all : low;
-		return from.isEmpty() ? null : from.get(Cup.stanza(servizio) % Math.min(8, from.size()));
+		List<Sala> from = Personale.visite(Reparti.sale(there));
+		return from.isEmpty() ? null : from.get(Cup.stanza(servizio) % from.size());
 	}
 }

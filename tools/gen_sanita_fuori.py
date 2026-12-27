@@ -30,7 +30,12 @@ REPARTI = {"medicina": ("MEDICINA", "Medicina", "#2E6FB4"), "chirurgia": ("CHIRU
            "neurologia": ("NEUROLOGIA", "Neurologia", "#7A5AA0"), "ostetricia": ("OSTETRICIA", "Ostetricia e nido", "#D88AA6"), "pediatria": ("PEDIATRIA", "Pediatria", "#E8A23A"), "rianimazione": ("RIANIMAZIONE", "Rianimazione", "#8A2E2E"),
            "dialisi": ("DIALISI", "Dialisi", "#2E8A9A"), "oncologia": ("DAY HOSPITAL", "Day hospital", "#6A8A3A"), "comunita": ("OSPEDALE DI COMUNITÀ", "Ospedale di comunità", "#3E8A5A"),
            "riabilitazione": ("RIABILITAZIONE", "Riabilitazione", "#C77A1E"), "oculistica": ("OCULISTICA", "Oculistica", "#3A6A9A"), "otorino": ("OTORINO", "Otorino", "#8A6A3A"), "infettive": ("MALATTIE INFETTIVE", "Malattie infettive", "#A08A2E"),
-           "blocco": ("BLOCCO OPERATORIO", "Blocco operatorio", "#1E7A5A"), "direzione": ("DIREZIONE", "Direzione", "#4A5560"), "ambulatori": ("AMBULATORI", "Ambulatori", "#2E8A6A")}
+           "blocco": ("BLOCCO OPERATORIO", "Blocco operatorio", "#1E7A5A"), "direzione": ("DIREZIONE", "Direzione", "#4A5560"), "ambulatori": ("AMBULATORI", "Ambulatori", "#2E8A6A"),
+           "geriatria": ("GERIATRIA", "Geriatria", "#8A5A7A"), "lungodegenza": ("LUNGODEGENZA", "Lungodegenza", "#5A7A9A"), "urologia": ("UROLOGIA", "Urologia", "#2A6A7A"), "ginecologia": ("GINECOLOGIA", "Ginecologia", "#B86A9A"),
+           "cardiologia_riabilitativa": ("CARDIOLOGIA RIABILITATIVA", "Cardiologia riabilitativa", "#C8562E"), "chirurgia_giorno": ("CHIRURGIA DI GIORNO", "Chirurgia di giorno", "#2E8A5A"), "pneumologia": ("PNEUMOLOGIA", "Pneumologia", "#4A8AB4"),
+           "radioterapia": ("RADIOTERAPIA", "Radioterapia", "#5A4E9A")}
+# where the emergencies are looked after by a territorial post and not by an emergency department
+PTE = ("vittorio_emanuele_iii",)
 SERVIZI = (("insegna_guardia_medica", "GUARDIA MEDICA", "#1E5A8A"), ("insegna_consultorio", "CONSULTORIO", "#B0567A"), ("insegna_serd", "SERVIZIO DIPENDENZE", "#3E7A5A"))
 
 
@@ -43,7 +48,7 @@ def sheets():
     s.save(MET)
 
     rows = len(OSPEDALI)
-    s = Sheet(96 * K, (16 * rows + 48) * K, 9401)
+    s = Sheet(96 * K, (16 * rows + 64) * K, 9401)
     for n, (_, words, _) in enumerate(OSPEDALI):
         def name(d, w, h, words=words):
             d.rectangle((0, 0, w, h), fill="#F4F5F1")
@@ -57,6 +62,13 @@ def sheets():
         d.rectangle((0, 0, w, h * 0.06), fill="#FFFFFF"), d.rectangle((0, h * 0.94, w, h), fill="#FFFFFF")
         middle(d, (0, 0, w, h), "PRONTO SOCCORSO", BOLD, 172, "#FFFFFF")
     lettering(s, 0, y, 80 * K, 14 * K, pronto)
+
+    def post(d, w, h):  # the same red, but it says what it is
+        d.rectangle((0, 0, w, h), fill="#C8281E")
+        d.rectangle((0, 0, w, h * 0.06), fill="#FFFFFF"), d.rectangle((0, h * 0.94, w, h), fill="#FFFFFF")
+        middle(d, (0, 0, w * 0.27, h), "PTE", BOLD, 172, "#FFFFFF"), d.rectangle((w * 0.28, h * 0.2, w * 0.285, h * 0.8), fill="#FFFFFF")
+        middle(d, (w * 0.29, h * 0.08, w * 0.99, h * 0.52), "PRESIDIO TERRITORIALE", BOLD, 80, "#FFFFFF"), middle(d, (w * 0.29, h * 0.47, w * 0.99, h * 0.92), "DI EMERGENZA", BOLD, 80, "#FFFFFF")
+    lettering(s, 0, y + 48 * K, 80 * K, 14 * K, post)
 
     def doctor(d, w, h):
         d.rectangle((0, 0, w, h), fill="#F6F6F0")
@@ -72,10 +84,11 @@ def sheets():
         lettering(s, (32 if n < 1 else 48 * (n - 1)) * K, y + (16 if n < 1 else 32) * K, 48 * K, 14 * K, service)
     s.save(NOMI)
 
-    bodies = {c["presidio"]: c["piani"] for c in json.load(open(os.path.join(ROOT, "src/features/world/main/resources/data/trapani_mafia/city/ospedali.json"), encoding="utf-8"))["corpi"]}
+    bodies = {c["presidio"]: c for c in json.load(open(os.path.join(ROOT, "src/features/world/main/resources/data/trapani_mafia/city/ospedali.json"), encoding="utf-8"))["corpi"]}
     s = Sheet(144 * T, 128 * T, 9402)
     for n, (key, _, title) in enumerate(OSPEDALI):
-        floors = [[w for w in f if w not in ("servizi",)] for f in bodies[key]]
+        # a ward where nobody sleeps says so: one goes there with an appointment
+        floors = [["Pronto soccorso" if f == "pronto" and key not in PTE else "Emergenza (PTE)" if f == "pronto" else REPARTI[f][1] + (" (amb.)" if f in bodies[key].get("diurni", ()) else "") for f in floor if f != "servizi"] for floor in bodies[key]["piani"]]
 
         def board(d, w, h, floors=floors, title=title):
             d.rectangle((0, 0, w, h), fill="#24507E"), d.rectangle((0, 0, w, h * 0.13), fill="#1A3C60")
@@ -84,7 +97,7 @@ def sheets():
             step = min(0.16, 0.84 / many)
             for k in range(many):
                 y = h * (0.15 + step * (many - 1 - k))
-                words = ["Pronto soccorso" if f == "pronto" else REPARTI[f][1] for f in floors[k]] + (["CUP", "Radiologia", "Prelievi", "Bar"] if k == 0 else [])
+                words = floors[k] + (["CUP", "Radiologia", "Prelievi", "Bar"] if k == 0 else [])
                 d.rectangle((w * 0.03, y, w * 0.12, y + h * step * 0.84), fill="#F2C53A")
                 middle(d, (w * 0.03, y, w * 0.12, y + h * step * 0.84), "T" if k == 0 else str(k), BOLD, min(86, int(h * step * 0.72)), "#22303E")
                 line = "  ·  ".join(words)
@@ -154,16 +167,16 @@ def sheets():
     lettering(s, 48 * T, 96 * T, 16 * T, 16 * T, books)
     s.save(TAB)
 
-    s = Sheet(96 * K, 60 * K, 9403)
+    s = Sheet(96 * K, 96 * K, 9403)
     for n, (_, (words, _, colour)) in enumerate(REPARTI.items()):
         def ward(d, w, h, words=words, colour=colour):
             d.rectangle((0, 0, w, h), fill=colour), d.rectangle((0, 0, w, h * 0.08), fill="#FFFFFF"), d.rectangle((0, h * 0.92, w, h), fill="#FFFFFF")
-            middle(d, (0, 0, w, h), words, BOLD if len(words) < 13 else NARROW, 96 if len(words) < 11 else 84 if len(words) < 13 else 82 if len(words) < 18 else 70, "#FFFFFF")
+            middle(d, (0, 0, w, h), words, BOLD if len(words) < 13 else NARROW, 96 if len(words) < 11 else 84 if len(words) < 13 else 82 if len(words) < 18 else 70 if len(words) < 22 else 56, "#FFFFFF")
         lettering(s, 32 * (n % 3) * K, 10 * (n // 3) * K, 32 * K, 9 * K, ward)
     s.save(REP)
 
 
-draft.SIZES.update({NOMI: (96 * K, (16 * len(OSPEDALI) + 48) * K), TAB: (144 * T, 128 * T), REP: (96 * K, 60 * K), MET: (32, 16)})
+draft.SIZES.update({NOMI: (96 * K, (16 * len(OSPEDALI) + 64) * K), TAB: (144 * T, 128 * T), REP: (96 * K, 96 * K), MET: (32, 16)})
 STEEL, PALE = R(MET, 0, 0, 16, 16), R(MET, 16, 0, 32, 16)
 nome = lambda x0, y0, x1, y1: R(NOMI, x0 * K, y0 * K, x1 * K, y1 * K)  # noqa: E731
 tab = lambda x0, y0, x1, y1: R(TAB, x0 * T, y0 * T, x1 * T, y1 * T)  # noqa: E731
@@ -191,6 +204,7 @@ def pieces():
         panel("tabella_" + key, 3, 31.4, tab(48 * (n % 3), 32 * (n // 3), 48 * (n % 3) + 48, 32 * (n // 3) + 32), TAB, 0.3, 0.9)
     y = 16 * len(OSPEDALI)
     panel("insegna_pronto", 5, 14, nome(0, y, 80, y + 14), NOMI, 1, 2.4)
+    panel("insegna_pte", 5, 14, nome(0, y + 48, 80, y + 62), NOMI, 1, 2.4)
     panel("insegna_medico", 2, 14, nome(0, y + 16, 32, y + 30), NOMI)
     for n, (key, _, _) in enumerate(SERVIZI):
         x, row = (32, y + 16) if n < 1 else (48 * (n - 1), y + 32)

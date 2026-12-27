@@ -746,7 +746,9 @@ La sanità trapanese come la vive chi ci abita: il 118, il pronto soccorso del S
 ✅ Ambulanza con il vano sanitario e quattro livree, automedica, barella, cabina del 118 [NC3-231].
 ✅ Arredi dell'ospedale nelle stanze dei sette presìdi, con targhe, tabelle dei reparti e insegne [NC3-232] (26 dicembre 2026).
 ✅ Elisoccorso, ambulanza marina ed elisuperfici con luci e manica a vento [NC3-233] (26 dicembre 2026).
-⏳ I reparti veri di Mazara, Castelvetrano, Alcamo, Salemi e Pantelleria: gli elenchi ufficiali dell'ASP sono stati trovati il 27 dicembre 2026 e stanno in [SANITA.md](SANITA.md#i-reparti-veri); nel gioco quei cinque ospedali ne hanno ancora meno del vero [OS-14, OS-15].
+✅ (27 dicembre 2026, v0.11.0: `Ospedali.Corpo`, `Ospedale`, `Destinazione`, `Personale.visite`, `RepartiTest`) I reparti veri dei sette ospedali, dalle pagine dell'ASP, ai piani che le schede danno ([SANITA.md](SANITA.md#i-reparti-veri)): otto reparti nuovi con la loro targa, i reparti di soli ambulatori, la radioterapia di Mazara, il presidio di emergenza di Salemi, si nasce solo dove si nasce davvero [OS-14, OS-15, OS-16].
+
+⏳ Il Sant'Antonio Abate alto com'è: la carta tecnica 1:2000 della Regione dà quaranta metri al corpo centrale, tra 24 e 36 ai bracci, tra 5 e 15 alle parti davanti; nel gioco è tutto alto ventuno. L'ospedale è su un pendio e la carta potrebbe misurare dal punto più basso: da confrontare con una fotografia. Con otto livelli starebbero al loro posto anche oncologia (4), pediatria (6) e otorino (7) [OS-14].
 
 ## Fase 28 — Forze armate, servizio militare e servizio civile ✅ finita nel codice il 26 dicembre 2026 (richiesta del 20 dicembre 2026; da [studi/FORZE_ARMATE_SERVIZIO.md](studi/FORZE_ARMATE_SERVIZIO.md) [FA])
 

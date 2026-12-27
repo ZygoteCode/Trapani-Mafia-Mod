@@ -110,7 +110,7 @@ final class PaginaSalute implements Pagine.Libro {
 			case "episodi", "tessera", "visite", "tutele", "cura" -> DOVE.put(p.getUUID(), action);
 			case "118" -> it.trapanimafia.realestate.Pagine.mostra(p, chiamata(p));
 			case "vicino" -> {
-				Presidio near = Presidio.vicino(p.getX(), p.getZ(), "generale");
+				Presidio near = Destinazione.da_solo(SaluteServer.di(p).cosa(), p.getX(), p.getZ(), Cure.giorno(p));
 				if (near != null) {
 					Pagine.portami(p, Component.literal(near.nome()), near.ps()[0], near.ps()[1]);
 				}

@@ -178,6 +178,19 @@ class SanitaTest {
 		System.out.println("  destinazioni: " + all + ", altrove per lavori " + turned + ", poi a Palermo " + palermo);
 		assertTrue(turned > all / 100 && turned < all / 5);
 		assertEquals("bernardo_nagar", Destinazione.scegli(Condizione.di("botta"), -54_224, 129_805, 3).verso().id());
+		assertEquals("bernardo_nagar", Destinazione.scegli(Condizione.di("ferita_seria"), -54_224, 129_805, 3).verso().id(), "there are surgeons on the island");
+		// at Salemi there is a territorial post: a knock, not somebody in danger
+		assertEquals("vittorio_emanuele_iii", Destinazione.scegli(Condizione.di("botta"), 24_960, 21_640, 3).verso().id());
+		assertEquals("vittorio_emanuele_iii", Destinazione.da_solo(null, 24_960, 21_640, 3).id());
+		assertFalse(Destinazione.da_solo(Condizione.di("svenimento"), 24_960, 21_640, 3).pte(), "the telephone does not send there who is about to faint");
+		for (long day = 0; day < 60; day++) {
+			for (Condizione c : Condizione.tutte()) {
+				Presidio to = Destinazione.scegli(c, 24_960, 21_640, day).verso();
+				assertTrue(c.livello() > 2 || !to.pte(), c.id() + " on day " + day);
+				Presidio born = Destinazione.scegli(Condizione.di("travaglio"), -54_224, 129_805, day).verso();
+				assertTrue(List.of(Presidio.TRAPANI, Presidio.MARSALA, "abele_ajello").contains(born.id()), "nobody is born on the island, nor in Castelvetrano: " + born.id());
+			}
+		}
 		assertEquals(Presidio.TRAPANI, Destinazione.scegli(Condizione.di("ictus"), -7_534, 24_318, 3).verso().id(), "the stroke unit is in Trapani");
 		assertEquals(Presidio.MARSALA, Destinazione.scegli(Condizione.di("botta"), -7_534, 24_318, 3).verso().id());
 	}

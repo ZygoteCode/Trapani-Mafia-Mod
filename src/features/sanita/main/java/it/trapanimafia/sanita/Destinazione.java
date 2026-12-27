@@ -38,14 +38,20 @@ public final class Destinazione {
 		return scegli(c.rete(), c.livello(), x, z, day);
 	}
 
+	/** Where whoever goes there on their own feet is sent: with nothing in particular to the nearest, otherwise where that can be looked after. */
+	static Presidio da_solo(Condizione c, double x, double z, long day) {
+		return c == null ? Presidio.vicino(x, z, "generale") : scegli(c, x, z, day).verso();
+	}
+
 	static Scelta scegli(String rete, int livello, double x, double z, long day) {
 		Presidio island = Presidio.tutti().stream().filter(p -> p.isola() && p.km(x, z) < 20).findFirst().orElse(null);
 		if (island != null && island.reti().contains(rete)) {
 			return new Scelta(island, null, false);
 		}
-		List<Presidio> fit = Presidio.tutti().stream().filter(p -> !p.isola() && p.reti().contains(rete)).sorted(Comparator.comparingDouble(p -> p.km(x, z))).toList();
+		// whoever is in danger does not stop at a territorial post
+		List<Presidio> able = Presidio.tutti().stream().filter(p -> !p.isola() && (livello > 2 || !p.pte())).sorted(Comparator.comparingDouble(p -> p.km(x, z))).toList(), fit = able.stream().filter(p -> p.reti().contains(rete)).toList();
 		if (fit.isEmpty()) {
-			fit = Presidio.tutti().stream().filter(p -> !p.isola()).sorted(Comparator.comparingDouble(p -> p.km(x, z))).toList();
+			fit = able;
 		}
 		Presidio first = fit.getFirst(), open = fit.stream().filter(p -> !fermo(p, rete, day)).findFirst().orElse(first);
 		// what cannot be looked after to the end in the province goes on to Palermo: the gravest accident, one time out of three

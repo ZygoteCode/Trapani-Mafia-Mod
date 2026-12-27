@@ -553,7 +553,9 @@ final class Shops {
 				// the longest way across the room is for the arrows; on the rest of it one does one's homework, on the sofa of who was there before
 				lanes(size >= 46 ? 3 : 2);
 				f.place("rastrelliera_archi", true, (i, d) -> 1 + f.corner(i, d));
-				f.board("regole_arco");
+				if (!f.quadro("regole_arco", 2, (i, d) -> 2 + f.corner(i, d))) {
+					f.quadro("regole_arco", 1, (i, d) -> 2 + f.corner(i, d));
+				}
 				group("tavolo_bianco", "sedia_moderna", Math.clamp(size / 26, 1, 3));
 				sit(f.place("divano_verde", true, (i, d) -> 1 + f.corner(i, d)));
 				walls("libreria_bianco", 1);

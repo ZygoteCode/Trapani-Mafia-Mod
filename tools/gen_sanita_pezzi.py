@@ -351,6 +351,16 @@ def looking():
     p = Piece("tac_lettino", N, ao=False)  # the bed that slides in: it goes towards the ring, behind it
     p.box("base", (3, 0, -13), (13, 8, 13), PALE, ALL), p.box("slitta", (2, 8, -15.6), (14, 9.6, 16), STEEL, ALL), p.box("materassino", (2.6, 9.6, -15), (13.4, 10.8, 16), BLUE, ALL), p.box("cuscino", (4.6, 10.8, 9.4), (11.4, 12.4, 15), SHEET, ALL), p.box("telo", (2.4, 10.8, -14.4), (13.6, 11.3, -2), SHEET, ALL)
     p.write()
+    p = Piece("acceleratore", N, U, ao=False)  # the great machine of the radiotherapy: a drum on the wall, an arm that comes forward, the head over the couch (the couch is that of the scanner)
+    p.box("zoccolo", (4, 0, 7.4), (44, 3, 15.9), PALE, ALL), p.box("parete", (2.4, 3, 10.4), (45.6, 47, 15.9), WHITE, ALL), p.box("fascia", (2.38, 25, 10.2), (45.62, 27, 15.92), SKY, "north east west up down")
+    for k in range(4):
+        p.box("tamburo_%d" % k, (24 - 17.4, 26 - 7.2, 5.4 + 0.02 * k), (24 + 17.4, 26 + 7.2, 10.6), WHITE, ALL, turn=("z", 45 * k, (24, 26, 8)))
+        p.box("anello_%d" % k, (24 - 18.2, 26 - 7.5, 8 + 0.02 * k), (24 + 18.2, 26 + 7.5, 9.4), SKY, ALL, turn=("z", 45 * k, (24, 26, 8)))
+    p.box("braccio", (18.6, 26, -3), (29.4, 47.4, 5.6), WHITE, ALL), p.box("testa", (15.6, 38, -15.6), (32.4, 47.6, -2.8), WHITE, ALL), p.box("bordo_testa", (15.4, 40.4, -15.8), (32.6, 41.6, -2.6), SKY, ALL)
+    p.box("collo", (18.6, 34.8, -13.4), (29.4, 38, -5), PALE, ALL), p.box("finestra", (21, 34.5, -11.4), (27, 34.8, -7), GLOW, "down north south east west")
+    p.box("contrappeso", (17, 3, -1), (31, 14, 5.6), PALE, ALL), p.box("bordo_basso", (16.8, 7.6, -1.2), (31.2, 8.8, 5.4), SKY, ALL)
+    p.box("schermo", (36.4, 34, 9.9), (43.6, 39.4, 10.4), DARK, "east west up down north", {"north": R(U, 0, 0, 32, 24)}), p.box("spia", (5, 42, 10), (6.6, 43.6, 10.4), LEAF, "east west up down north")
+    p.write()
     p = Piece("ecografo", N, U)
     wheels(p, (3, 13), (4, 13), 1.0)
     p.box("base", (2, 1.8, 3), (14, 4, 14), PALE, ALL), p.box("colonna", (5, 4, 7), (11, 13, 13), WHITE, ALL), p.box("consolle", (2, 13, 3), (14, 15.4, 13), WHITE, ALL, turn=("x", -8, (8, 14, 8))), p.box("tasti", (3.4, 15.2, 4), (12.6, 15.9, 9), DARK, ALL, turn=("x", -8, (8, 14, 8)))

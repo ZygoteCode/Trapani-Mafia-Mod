@@ -207,6 +207,11 @@ public final class Plot {
 		return x >= x0 && z >= z0 && x < x0 + w && z < z0 + h;
 	}
 
+	/** How many columns its grid has. */
+	public int columns() {
+		return kind.length;
+	}
+
 	int index(int x, int z) {
 		return (z - z0) * w + x - x0;
 	}

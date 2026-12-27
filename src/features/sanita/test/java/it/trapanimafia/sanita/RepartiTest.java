@@ -128,6 +128,81 @@ class RepartiTest {
 		throw new AssertionError("no building " + ref);
 	}
 
+	private static boolean ha(List<Sala> all, Stanza what) {
+		return quante(all, what) > 0;
+	}
+
+	/** The wards are those on the pages of the health service of Trapani (27 December 2026), on the storeys those pages give; {@code "*"} after the name where they are only surgeries. */
+	@Test
+	void theWardsAreTheRealOnes() {
+		Map<String, String> real = Map.of(
+				"sant_antonio_abate", "medicina=1 cardiologia=1 chirurgia=2 rianimazione ortopedia neurologia oncologia dialisi pneumologia urologia ostetricia pediatria otorino infettive",
+				"paolo_borsellino", "cardiologia=0 chirurgia=1 ortopedia=3 neurologia=3 ostetricia=5 pediatria=6 riabilitazione=6 otorino=7 infettive=7 rianimazione medicina dialisi pneumologia urologia oculistica oncologia comunita",
+				"abele_ajello", "pediatria=1 ostetricia=2 medicina=3 radioterapia=0 rianimazione cardiologia chirurgia ortopedia neurologia riabilitazione oncologia",
+				"vittorio_emanuele", "chirurgia=3 pediatria=4 rianimazione cardiologia medicina ortopedia ginecologia oculistica dialisi oncologia neurologia*",
+				"santo_spirito", "cardiologia_riabilitativa=1 urologia=1 chirurgia=2 medicina=3 rianimazione ortopedia ginecologia* pediatria*",
+				"vittorio_emanuele_iii", "ambulatori=2 medicina geriatria lungodegenza riabilitazione chirurgia_giorno comunita",
+				"bernardo_nagar", "medicina chirurgia ginecologia dialisi pediatria*");
+		assertEquals(Presidio.tutti().stream().map(Presidio::id).collect(Collectors.toSet()), real.keySet());
+		real.forEach((id, wards) -> {
+			Ospedali.Corpo body = Ospedali.del(id);
+			List<Sala> all = Reparti.cerca(Presidio.di(id));
+			Set<String> named = new HashSet<>(Set.of("blocco", "direzione"));
+			for (String w : wards.split(" ")) {
+				String[] at = w.replace("*", "").split("=");
+				named.add(at[0]);
+				int storey = body.dove(at[0]);
+				assertTrue(storey >= 0, id + " has no " + at[0]);
+				assertTrue(at.length < 2 || storey == Integer.parseInt(at[1]), id + ": " + at[0] + " is on storey " + storey);
+				List<Sala> rooms = all.stream().filter(s -> s.reparto().equals(at[0])).toList();
+				assertFalse(rooms.isEmpty(), id + ": nothing of " + at[0]);
+				assertEquals(w.endsWith("*"), body.diurni().contains(at[0]), id + " " + at[0]);
+				if (w.endsWith("*")) {
+					assertTrue(rooms.stream().noneMatch(s -> s.stanza().letti()) && ha(rooms, Stanza.AMBULATORIO), id + ": nobody sleeps in " + at[0]);
+				}
+			}
+			for (int k = 0; k < body.piani().size(); k++) {
+				assertTrue(named.containsAll(body.reparti(k)), id + ": " + body.reparti(k) + ", not on the pages");
+			}
+		});
+	}
+
+	/** Where one is taken there is what one is taken there for; and what a hospital does not have is not found in it. */
+	@Test
+	void whatIsWhere() {
+		for (Presidio p : Presidio.tutti()) {
+			List<Sala> all = Reparti.cerca(p);
+			assertEquals(p.reti().contains("ictus"), ha(all, Stanza.STROKE), p.id() + ": the stroke unit");
+			assertEquals(p.reti().contains("cuore"), ha(all, Stanza.EMODINAMICA), p.id() + ": the room for the hearts");
+			assertEquals(p.reti().contains("ostetricia"), ha(all, Stanza.PARTO) && ha(all, Stanza.NIDO), p.id() + ": where one is born");
+			assertEquals(p.reti().contains("chirurgia") || p.pte(), ha(all, Stanza.SALA_OPERATORIA), p.id() + ": a theatre");
+			assertEquals(p.id().equals("abele_ajello"), all.stream().anyMatch(s -> s.stanza() == Stanza.RADIOTERAPIA && s.primo("acceleratore") != null && s.primo("tac_lettino") != null), p.id() + ": the radiotherapy");
+		}
+	}
+
+	/** Every board is whole, from its first piece to its last: nothing tall has been put where it hangs. */
+	@Test
+	void theBoardsAreWhole() {
+		for (Ospedali.Corpo c : Ospedali.corpi()) {
+			for (Interior in : casa(CityRepository.at(c.porta()[0], c.porta()[1]), c.ref()).lot(0).inside()) {
+				Map<String, Integer> pieces = new java.util.TreeMap<>();
+				for (int i = 0; i < in.plot.columns(); i++) {
+					for (int y = 0; y < 4 * c.livelli() + 8; y++) {
+						String here = in.blocks.get(i, y);
+						if (here != null && (here.contains(":tabella_") || here.contains(":murale_ragazzi") || here.contains(":targa_borsellino"))) {
+							pieces.merge(here.replaceAll("facing=\\w+,", ""), 1, Integer::sum);
+						}
+					}
+				}
+				Set<String> kinds = pieces.keySet().stream().map(k -> k.replaceAll("\\[.*", "")).collect(Collectors.toSet());
+				for (String kind : kinds) {
+					Set<Integer> counts = pieces.entrySet().stream().filter(e -> e.getKey().startsWith(kind + "[")).map(Map.Entry::getValue).collect(Collectors.toSet());
+					assertEquals(1, counts.size(), c.presidio() + ": a piece is missing, " + pieces.entrySet().stream().filter(e -> e.getKey().startsWith(kind + "[")).toList());
+				}
+			}
+		}
+	}
+
 	/** The wards are where the boards of the halls say, and what is closed to the public is shut. */
 	@Test
 	void theBoardsTellTheTruth() {

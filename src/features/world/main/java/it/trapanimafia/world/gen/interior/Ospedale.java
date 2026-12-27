@@ -23,8 +23,8 @@ public final class Ospedale {
 		ATRIO, CUP, BAR, CAPPELLA, PRELIEVI, VOLONTARI,
 		/** The emergency room. */
 		ATTESA_PS, TRIAGE, VISITA, CODICE_ROSSO, OSSERVAZIONE,
-		/** Where one is looked at. */
-		RADIOLOGIA, TAC, ECOGRAFIA, AMBULATORIO,
+		/** Where one is looked at, and the great machine behind a thick door that some come to every morning for a while. */
+		RADIOLOGIA, TAC, ECOGRAFIA, RADIOTERAPIA, AMBULATORIO,
 		/** The wards. */
 		DEGENZA, INFERMIERI, MEDICI, SOGGIORNO, ATTESA, UTIC, STROKE, TERAPIA, NIDO, PARTO, GIOCHI, DIALISI, DAY_HOSPITAL, PALESTRA,
 		/** The theatres. */
@@ -53,7 +53,7 @@ public final class Ospedale {
 		/** Whether one sees it only from its door: nobody comes in but who works there and who is brought in. */
 		public boolean chiusa() {
 			return switch (this) {
-				case CODICE_ROSSO, UTIC, STROKE, TERAPIA, PARTO, PREPARAZIONE, SALA_OPERATORIA, RISVEGLIO, EMODINAMICA, SPOGLIATOIO, DEPOSITO, MEDICI -> true;
+				case CODICE_ROSSO, UTIC, STROKE, TERAPIA, RADIOTERAPIA, PARTO, PREPARAZIONE, SALA_OPERATORIA, RISVEGLIO, EMODINAMICA, SPOGLIATOIO, DEPOSITO, MEDICI -> true;
 				default -> false;
 			};
 		}
@@ -119,12 +119,12 @@ public final class Ospedale {
 
 	// ------------------------------------------------------------------ what each room is
 
-	/** How large a share of a storey a ward takes: the theatres and the beds that are followed hour by hour want few rooms. */
-	private static double peso(String ward) {
+	/** How large a share of a storey a ward takes: the theatres, the beds that are followed hour by hour and the wards where nobody sleeps want few rooms. */
+	private static double peso(Ospedali.Corpo corpo, String ward) {
 		return switch (ward) {
-			case "blocco", "dialisi", "oncologia" -> 0.6;
+			case "blocco", "dialisi", "oncologia", "chirurgia_giorno", "radioterapia" -> 0.6;
 			case "rianimazione", "direzione" -> 0.45;
-			default -> 1;
+			default -> corpo.diurni().contains(ward) ? 0.5 : 1;
 		};
 	}
 
@@ -140,7 +140,7 @@ public final class Ospedale {
 		int side = Math.min(x1 - x0, z1 - z0) + 1;
 		double full = s.size() / (double) ((x1 - x0 + 1) * (z1 - z0 + 1));
 		int want = switch (what) {
-			case SALA_OPERATORIA, EMODINAMICA, TAC, OSSERVAZIONE, TERAPIA, UTIC, STROKE, DIALISI, DAY_HOSPITAL, CAPPELLA, BAR, PALESTRA -> 5;
+			case SALA_OPERATORIA, EMODINAMICA, TAC, RADIOTERAPIA, OSSERVAZIONE, TERAPIA, UTIC, STROKE, DIALISI, DAY_HOSPITAL, CAPPELLA, BAR, PALESTRA -> 5;
 			default -> 4;
 		};
 		return (1 - full) * 40 + Math.max(0, want - side) * 9;
@@ -173,12 +173,29 @@ public final class Ospedale {
 	/** What the rooms where nobody sleeps are for, in turn. */
 	private static final Stanza[] SERVIZIO = {Stanza.DEPOSITO, Stanza.MEDICI, Stanza.SPOGLIATOIO, Stanza.UFFICIO};
 
-	/** What every ward has near the lift, and what is its own. */
-	private static Voglia[] reparto(String id) {
-		Voglia nurses = v(Stanza.INFERMIERI, 9, 32), doctors = v(Stanza.MEDICI, 9, 30), sitting = luce(Stanza.SOGGIORNO, 14, 40);
+	/** What every ward has near the lift, and what is its own; without the rooms this hospital does without. {@code rooms} are how many it has in all. */
+	private static Voglia[] reparto(Ospedali.Corpo corpo, String id, int rooms) {
+		return Arrays.stream(corpo.diurni().contains(id) ? diurno(id, rooms) : reparto(id, rooms)).filter(w -> !corpo.senza().contains(w.stanza.name())).toArray(Voglia[]::new);
+	}
+
+	/** A ward nobody sleeps in: where one waits, the surgeries, who looks after the appointments; for the children something to play with. Where there is hardly any room, first of all a surgery. */
+	private static Voglia[] diurno(String id, int rooms) {
+		Voglia waiting = v(Stanza.ATTESA, 9, 40), study = v(Stanza.AMBULATORIO, 9, 36), nurses = v(Stanza.INFERMIERI, 9, 32);
+		if (rooms < 3) {
+			return new Voglia[] {study, waiting};
+		}
+		return id.equals("pediatria") ? new Voglia[] {waiting, study, luce(Stanza.GIOCHI, 14, 50), nurses, study} : new Voglia[] {waiting, study, nurses, study};
+	}
+
+	private static Voglia[] reparto(String id, int rooms) {
+		Voglia nurses = v(Stanza.INFERMIERI, 9, 32), doctors = v(Stanza.MEDICI, 9, 30), sitting = luce(Stanza.SOGGIORNO, 14, 40), theatre = v(Stanza.SALA_OPERATORIA, 20, 60);
 		return switch (id) {
-			case "blocco" -> new Voglia[] {v(Stanza.ATTESA, 9, 40), v(Stanza.PREPARAZIONE, 12, 40), v(Stanza.SALA_OPERATORIA, 20, 60), v(Stanza.SALA_OPERATORIA, 20, 60), v(Stanza.RISVEGLIO, 16, 60), v(Stanza.SPOGLIATOIO, 9, 40),
-					v(Stanza.SALA_OPERATORIA, 20, 60)};
+			case "blocco" -> rooms < 8 // a small one: a theatre and what goes with it come first
+					? new Voglia[] {v(Stanza.PREPARAZIONE, 9, 40), theatre, v(Stanza.RISVEGLIO, 12, 60), v(Stanza.ATTESA, 9, 40), v(Stanza.SPOGLIATOIO, 9, 40), theatre}
+					: new Voglia[] {v(Stanza.ATTESA, 9, 40), v(Stanza.PREPARAZIONE, 12, 40), theatre, theatre, v(Stanza.RISVEGLIO, 16, 60), v(Stanza.SPOGLIATOIO, 9, 40), theatre};
+			case "chirurgia_giorno" -> new Voglia[] {v(Stanza.ATTESA, 9, 40), v(Stanza.PREPARAZIONE, 12, 40), theatre, v(Stanza.RISVEGLIO, 16, 60), nurses, v(Stanza.SPOGLIATOIO, 9, 40), doctors};
+			case "radioterapia" -> new Voglia[] {v(Stanza.ATTESA, 9, 40), v(Stanza.RADIOTERAPIA, 25, 70), v(Stanza.AMBULATORIO, 9, 36), nurses, doctors};
+			case "cardiologia_riabilitativa" -> new Voglia[] {nurses, luce(Stanza.PALESTRA, 24, 90), doctors, sitting};
 			case "rianimazione" -> new Voglia[] {v(Stanza.ATTESA, 9, 40), v(Stanza.TERAPIA, 24, 80), nurses, doctors, v(Stanza.TERAPIA, 24, 80)};
 			case "cardiologia" -> new Voglia[] {nurses, luce(Stanza.UTIC, 24, 70), v(Stanza.EMODINAMICA, 20, 60), doctors, sitting};
 			case "neurologia" -> new Voglia[] {nurses, luce(Stanza.STROKE, 24, 70), doctors, sitting};
@@ -187,7 +204,7 @@ public final class Ospedale {
 			case "dialisi" -> new Voglia[] {v(Stanza.ATTESA, 9, 36), luce(Stanza.DIALISI, 24, 80), nurses, luce(Stanza.DIALISI, 24, 80), doctors};
 			case "oncologia" -> new Voglia[] {v(Stanza.ATTESA, 9, 36), luce(Stanza.DAY_HOSPITAL, 24, 80), nurses, doctors, v(Stanza.AMBULATORIO, 9, 36)};
 			case "riabilitazione" -> new Voglia[] {nurses, luce(Stanza.PALESTRA, 24, 90), sitting, doctors};
-			case "comunita" -> new Voglia[] {nurses, sitting, doctors, sitting};
+			case "comunita", "geriatria", "lungodegenza" -> new Voglia[] {nurses, sitting, doctors, sitting};
 			default -> new Voglia[] {nurses, doctors, sitting};
 		};
 	}
@@ -235,7 +252,7 @@ public final class Ospedale {
 			if (k == 0) {
 				terra(in, corpo, rooms, out);
 			} else {
-				piano(in, k, corpo.piano(k), rooms, out);
+				piano(in, corpo, k, rooms, out);
 			}
 		}
 		return out;
@@ -334,6 +351,11 @@ public final class Ospedale {
 		if (ps >= 0) {
 			esaudisci(in, ANCORA, rooms, fromPs, "pronto", 0, out, number);
 		}
+		if (main) {
+			for (String ward : corpo.reparti(0)) {
+				corsia(in, corpo, 0, ward, angolo(in, corpo, ward, rooms, ps >= 0 ? fromPs : fromDoor), fromDoor, out, number);
+			}
+		}
 		rooms.sort(Comparator.<Space>comparingInt(s -> lontano(s, fromDoor)).thenComparingInt(s -> s.id));
 		int n = 0;
 		for (Space s : rooms) {
@@ -342,8 +364,42 @@ public final class Ospedale {
 		}
 	}
 
+	/** A ward on the ground floor: the rooms at the end of the house farthest from the emergency room, one beside the other. They are taken out of those that are left. */
+	private static List<Space> angolo(Interior in, Ospedali.Corpo corpo, String ward, List<Space> rooms, int[] dist) {
+		Space seed = rooms.stream().filter(s -> lontano(s, dist) < Integer.MAX_VALUE).max(Comparator.<Space>comparingInt(s -> lontano(s, dist)).thenComparingInt(s -> s.id)).orElse(null);
+		List<Space> mine = new ArrayList<>();
+		if (seed == null) {
+			return mine;
+		}
+		double[] at = mezzo(in, seed);
+		List<Space> near = new ArrayList<>(rooms);
+		near.sort(Comparator.<Space>comparingDouble(s -> Math.hypot(mezzo(in, s)[0] - at[0], mezzo(in, s)[1] - at[1])).thenComparingInt(s -> s.id));
+		double want = rooms.stream().mapToInt(Space::size).sum() * 0.45 * peso(corpo, ward);
+		for (Space s : near) {
+			if (want <= 0) {
+				break;
+			}
+			mine.add(s);
+			want -= s.size();
+		}
+		rooms.removeAll(mine);
+		return mine;
+	}
+
+	/** The middle of a room, in columns of the plan. */
+	private static double[] mezzo(Interior in, Space s) {
+		double x = 0, z = 0;
+		int w = in.plot.w;
+		for (int i : s.cells) {
+			x += i % w;
+			z += i / w;
+		}
+		return new double[] {x / s.size(), z / s.size()};
+	}
+
 	/** The rooms of a storey among its wards: side by side along the longest way of the building. */
-	private static void piano(Interior in, int k, List<String> wards, List<Space> rooms, Map<Space, Camera> out) {
+	private static void piano(Interior in, Ospedali.Corpo corpo, int k, List<Space> rooms, Map<Space, Camera> out) {
+		List<String> wards = corpo.piano(k);
 		if (rooms.isEmpty()) {
 			return;
 		}
@@ -377,23 +433,23 @@ public final class Ospedale {
 		double angle = 0.5 * Math.atan2(2 * xz, xx - zz), ax = Math.cos(angle), az = Math.sin(angle);
 		rooms.sort(Comparator.<Space>comparingDouble(s -> middle.get(s)[0] * ax + middle.get(s)[1] * az).thenComparingInt(s -> s.id));
 		int[] number = {0};
-		double done = 0, all = wards.stream().mapToDouble(Ospedale::peso).sum(), upTo = 0;
+		double done = 0, all = wards.stream().mapToDouble(w -> peso(corpo, w)).sum(), upTo = 0;
 		int at = 0;
 		for (int w = 0; w < wards.size(); w++) {
 			List<Space> mine = new ArrayList<>();
-			upTo += peso(wards.get(w));
+			upTo += peso(corpo, wards.get(w));
 			while (at < rooms.size() && (w == wards.size() - 1 || done < n * upTo / all)) {
 				done += rooms.get(at).size();
 				mine.add(rooms.get(at++));
 			}
-			corsia(in, k, wards.get(w), mine, dist, out, number);
+			corsia(in, corpo, k, wards.get(w), mine, dist, out, number);
 		}
 	}
 
-	private static void corsia(Interior in, int k, String ward, List<Space> rooms, int[] dist, Map<Space, Camera> out, int[] number) {
-		boolean studies = ward.equals("ambulatori"), offices = ward.equals("direzione");
+	private static void corsia(Interior in, Ospedali.Corpo corpo, int k, String ward, List<Space> rooms, int[] dist, Map<Space, Camera> out, int[] number) {
+		boolean studies = ward.equals("ambulatori"), offices = ward.equals("direzione"), byDay = corpo.diurni().contains(ward) || List.of("oncologia", "dialisi", "chirurgia_giorno", "radioterapia").contains(ward);
 		if (!studies && !offices) {
-			esaudisci(in, reparto(ward), rooms, dist, ward, k, out, number);
+			esaudisci(in, reparto(corpo, ward, rooms.size()), rooms, dist, ward, k, out, number);
 		}
 		rooms.sort(Comparator.<Space>comparingInt(s -> lontano(s, dist)).thenComparingInt(s -> s.id));
 		int n = 0;
@@ -403,7 +459,7 @@ public final class Ospedale {
 				what = Stanza.DEPOSITO;
 			} else if (s.use == Use.WAITING) {
 				what = ward.equals("blocco") ? Stanza.DEPOSITO : Stanza.ATTESA;
-			} else if (studies || ward.equals("oncologia") || ward.equals("dialisi")) {
+			} else if (studies || byDay) {
 				what = n++ % 5 == 4 ? Stanza.MEDICI : Stanza.AMBULATORIO;
 			} else if (offices) {
 				what = Stanza.UFFICIO;
@@ -448,6 +504,7 @@ public final class Ospedale {
 			case RADIOLOGIA -> radiologia();
 			case TAC -> tac();
 			case ECOGRAFIA -> ecografia();
+			case RADIOTERAPIA -> radioterapia();
 			case DEGENZA -> degenza(room.reparto);
 			case INFERMIERI -> infermieri();
 			case MEDICI -> medici();
@@ -858,6 +915,25 @@ public final class Ospedale {
 		solo("sedia_rotelle", 1);
 	}
 
+	/** The great machine with its couch before it: nobody but who lies there is in the room while it works, and on the wall there is the sea. */
+	private void radioterapia() {
+		Piece machine = f.place("acceleratore", false, (i, d) -> {
+			int right = p.step[d + 1 & 3], ahead = p.step[d], middle = i + right;
+			if (!f.free(middle + ahead) || !f.free(middle + 2 * ahead) || !f.clear(middle + 3 * ahead)) {
+				return -1;
+			}
+			return 4 + (f.wall(i, d + 2 & 3, 1) && f.wall(middle, d + 2 & 3, 1) ? 3 : 0) + f.away(i) * 0.05;
+		});
+		if (machine != null) {
+			int middle = machine.cell() + p.step[machine.facing() + 1 & 3];
+			f.put("tac_lettino", middle + p.step[machine.facing()], machine.facing(), false);
+		}
+		solo("armadio_bianco", 1);
+		solo("lavamani", 1);
+		appende("quadro_egadi", 2);
+		appende("orologio_parete", 2);
+	}
+
 	private void ecografia() {
 		Piece couch = f.place("lettino_medico", true, (i, d) -> 3 + f.corner(i, d));
 		f.place("ecografo", false, (i, d) -> {
@@ -971,7 +1047,6 @@ public final class Ospedale {
 	}
 
 	private void giochi() {
-		f.board("murale_ragazzi");
 		f.quadro("murale_ragazzi", 1, (i, d) -> 2);
 		f.table("tavolo_bianco", "sedia_moderna", 4);
 		solo("cavallo_dondolo", 2);

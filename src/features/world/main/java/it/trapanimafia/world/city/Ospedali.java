@@ -17,9 +17,11 @@ import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * The hospitals of the province (phase 27 [OS-14, OS-15, OS-16]): the map cuts them in lots, takes them for blocks of flats and knows little of their storeys; here each main body is one house again,
@@ -33,11 +35,18 @@ public final class Ospedali {
 	 * @param porta    the column of the main door {x, z}
 	 * @param pronto   that of the emergency room, null where it is in another building
 	 * @param piani    from the ground up, what is on each storey
+	 * @param senza    the rooms its wards do without, though the same wards have them elsewhere: a stroke unit, a delivery room
+	 * @param diurni   the wards one goes to by day and where nobody sleeps
 	 */
-	public record Corpo(long ref, String presidio, int livelli, int altezza, int[] porta, int[] pronto, List<List<String>> piani) {
+	public record Corpo(long ref, String presidio, int livelli, int altezza, int[] porta, int[] pronto, List<List<String>> piani, Set<String> senza, Set<String> diurni) {
 		/** What is on a storey. */
 		public List<String> piano(int k) {
 			return k >= 0 && k < piani.size() ? piani.get(k) : List.of("ambulatori");
+		}
+
+		/** The wards of a storey: on the ground those there are beside the emergency room and the services. */
+		public List<String> reparti(int k) {
+			return piano(k).stream().filter(w -> !w.equals("pronto") && !w.equals("servizi")).toList();
 		}
 
 		/** The storey a ward is on, or -1. */
@@ -72,7 +81,7 @@ public final class Ospedali {
 						floor.getAsJsonArray().forEach(w -> wards.add(w.getAsString()));
 						floors.add(List.copyOf(wards));
 					}
-					Corpo c = new Corpo(o.get("ref").getAsLong(), o.get("presidio").getAsString(), o.get("livelli").getAsInt(), o.get("altezza").getAsInt(), punto(o, "porta"), punto(o, "pronto"), List.copyOf(floors));
+					Corpo c = new Corpo(o.get("ref").getAsLong(), o.get("presidio").getAsString(), o.get("livelli").getAsInt(), o.get("altezza").getAsInt(), punto(o, "porta"), punto(o, "pronto"), List.copyOf(floors), nomi(o, "senza"), nomi(o, "diurni"));
 					out.put(c.ref, c);
 				}
 			}
@@ -80,6 +89,14 @@ public final class Ospedali {
 			throw new UncheckedIOException(e);
 		}
 		return corpi = Map.copyOf(out);
+	}
+
+	private static Set<String> nomi(JsonObject o, String key) {
+		Set<String> out = new HashSet<>();
+		if (o.has(key)) {
+			o.getAsJsonArray(key).forEach(e -> out.add(e.getAsString()));
+		}
+		return Set.copyOf(out);
 	}
 
 	private static int[] punto(JsonObject o, String key) {

@@ -319,7 +319,7 @@ final class GuardiaMedica {
 					Soccorsi.chiama(q, null, now.id(), false);
 				}
 			}), new Scelte.Opzione(Cure.t("invio.da_solo"), q -> {
-				Presidio near = Presidio.vicino(q.getX(), q.getZ(), "generale");
+				Presidio near = Destinazione.da_solo(SaluteServer.di(q).cosa(), q.getX(), q.getZ(), Cure.giorno(q));
 				if (near != null) {
 					it.trapanimafia.realestate.Pagine.portami(q, Component.literal(near.nome()), near.ps()[0], near.ps()[1]);
 				}

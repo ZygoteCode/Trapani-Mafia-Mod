@@ -172,7 +172,12 @@
 - **Il 118 sul telefono**: due tocchi, dove sei e che cosa è successo. L'operatore dice da dove parte l'ambulanza e fra quanto arriva. Alla terza telefonata per scherzo ti mette in attesa.
 - **L'ambulanza vista da dentro**: il soffitto, le luci, chi ti sta accanto, la strada che scappa dal vetro dietro. Un amico può salire davanti.
 - **Le postazioni vere** del 118 in tutta la provincia, con la cabina, le divise appese e il mezzo pronto. D'estate, ogni tanto, manca il medico.
-- **Sette ospedali in cui si entra davvero**: atrio, CUP, bar, cappella, ambulatori, reparti ai piani con l'ascensore, sale operatorie, il nido. Le sagome sono quelle vere, dentro è tutto inventato.
+- **Sette ospedali in cui si entra davvero**: atrio, CUP, bar, cappella, ambulatori, reparti ai piani con l'ascensore, sale operatorie, il nido. Le sagome e i reparti sono quelli veri, le stanze sono inventate.
+- **Reparti veri, ai piani veri**: ad Alcamo la chirurgia è al secondo, a Castelvetrano la pediatria al quarto, a Marsala la cardiologia è a pianterreno: almeno il cuore non fa le scale. Lo dicono anche le tabelle negli atri.
+- **La radioterapia di Mazara**: una macchina grande, un lettino, e sul muro un quadro col mare per chi ci sta sdraiato.
+- **A Salemi c'è un presidio di emergenza**, e l'insegna lo dice. Per una botta va benissimo. Per le cose gravi l'ambulanza tira dritto.
+- **Si nasce a Trapani, a Marsala e a Mazara**, come nella realtà. Da Pantelleria si parte in due e si torna in tre.
+- **Corretto**: le tabelle dei reparti negli atri si leggono per intero, il distributore delle merendine non ci finisce più dentro. Interi anche il murale dei bambini e le regole dell'arco nella Sala dei ragazzi. E da Salemi, se stai male davvero, «Portami al pronto soccorso» ti porta dove ti possono curare.
 - **Il pronto soccorso del Sant'Antonio Abate nell'ex chiesa**: la sala d'attesa sotto la volta, il triage, otto letti di osservazione, radiologia e TAC. Fuori la pensilina delle ambulanze, il piazzale, il cantiere con la gru.
 - **Il triage, con il numero**: si aspetta davvero, dietro a chi sta peggio. Da seduti passa prima, e chi ti sta accanto ha sempre una storia.
 - **Visita, esami, referto**: si segue il proprio numero da una stanza all'altra. La TAC fa rumore, l'infermiera dice sempre «un pizzico».
