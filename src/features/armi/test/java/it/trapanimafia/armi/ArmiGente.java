@@ -75,6 +75,11 @@ public final class ArmiGente {
 						alba ? Gesto.MANO_A_CARCIOFO : town || zampa ? null : at[0] % 2 == 0 ? Gesto.BRACCIA_CONSERTE : null, alba ? 55 : 26, alba ? 72 : 60, false));
 			}
 		}
+		if (what.startsWith("verdura/")) { // who waves at the helicopter, "verdura/x/z/yaw"
+			String[] w = what.split("/");
+			int x = Integer.parseInt(w[1]), z = Integer.parseInt(w[2]);
+			out.add(new Uno(x + 0.5, it.trapanimafia.world.CityTerrain.standY(x, z), z + 0.5, Float.parseFloat(w[3]), Abito.CONTADINO, Accessorio.CAPPELLO_PAGLIA, Accessorio.PANARU, null, Gesto.SALUTA, 52, 78, false));
+		}
 		if (what.startsWith("rilascio/")) { // "rilascio/<day>": the members, and who opens a crate
 			long on = Long.parseLong(what.substring(9));
 			Uscite.Meta m = Associazioni.dove(on);

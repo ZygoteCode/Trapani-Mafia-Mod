@@ -14,6 +14,7 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.AABB;
 
 import java.util.List;
@@ -27,6 +28,7 @@ public final class VoloRenderer extends EntityRenderer<VoloEntity, VoloRenderer.
 	public static final class State extends EntityRenderState {
 		float yRot, pitch, bank, pale, giri, porta, onda;
 		boolean dentro, comandi;
+		int livrea;
 	}
 
 	private final Corpo<State> model;
@@ -36,8 +38,12 @@ public final class VoloRenderer extends EntityRenderer<VoloEntity, VoloRenderer.
 		super(context);
 		this.boat = boat;
 		String name = boat ? "idroambulanza" : "elisoccorso";
-		model = new Corpo<>(MeshParts.carica(context.getResourceManager(), TrapaniIds.id(name)), () -> new ModelPart(List.of(), Map.of()), name, boat ? VoloRenderer::barca : VoloRenderer::elicottero, null, TrapaniIds.id("textures/entity/mezzi/" + name + "_0.png"));
+		model = new Corpo<>(MeshParts.carica(context.getResourceManager(), TrapaniIds.id(name)), () -> new ModelPart(List.of(), Map.of()), name, boat ? VoloRenderer::barca : VoloRenderer::elicottero, null, boat ? new Identifier[] {foglio(name, 0)} : new Identifier[] {foglio(name, 0), foglio(name, VoloEntity.FORESTALE)});
 		shadowRadius = boat ? 0 : 1.6f;
+	}
+
+	private static Identifier foglio(String name, int livery) {
+		return TrapaniIds.id("textures/entity/mezzi/" + name + "_" + livery + ".png");
 	}
 
 	private static Mezzo.Moto<State> elicottero(ModelPart root) {
@@ -96,6 +102,7 @@ public final class VoloRenderer extends EntityRenderer<VoloEntity, VoloRenderer.
 		state.porta = e.porta(partial);
 		state.onda = boat ? (float) Math.sin((e.tickCount + partial) * 0.07) : 0;
 		state.comandi = e.aiComandi();
+		state.livrea = e.livrea();
 		Minecraft mc = Minecraft.getInstance();
 		state.dentro = mc.player != null && mc.options.getCameraType().isFirstPerson() && mc.player.getRootVehicle() == e;
 	}
@@ -110,7 +117,7 @@ public final class VoloRenderer extends EntityRenderer<VoloEntity, VoloRenderer.
 		pose.translate(0, -1.6, 0);
 		pose.scale(-1, -1, 1);
 		pose.translate(0, -1.501, 0);
-		model.disegna(state, 0, pose, collector, state.lightCoords, 1);
+		model.disegna(state, state.livrea, pose, collector, state.lightCoords, 1);
 		model.luci(state, pose, collector, 1);
 		pose.popPose();
 		super.submit(state, pose, collector, camera);

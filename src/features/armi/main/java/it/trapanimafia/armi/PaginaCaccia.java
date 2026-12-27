@@ -50,7 +50,7 @@ final class PaginaCaccia {
 	}
 
 	/** Today and here. {@code missing} is the end of the key of what is in the way, or nothing. */
-	static Pagina oggi(Zone.Dove where, String missing, Tesserino card, Documenti d, Uscita u, long day, double hour, boolean suspended) {
+	static Pagina oggi(Zone.Dove where, String missing, Tesserino card, Documenti d, Uscita u, long day, double hour, boolean suspended, Component above) {
 		Pagina.Penna w = new Pagina.Penna().titolo(t("titolo")).piccolo(Agenda.data(day));
 		if (missing.isEmpty()) {
 			w.buono(t("si"));
@@ -61,6 +61,9 @@ final class PaginaCaccia {
 		}
 		if (u.fase() == Uscita.Fase.INVITO || u.giorno() == day && (u.fase() == Uscita.Fase.VIENE || u.fase().fuori())) {
 			w.tasto(Component.translatable("trapani_mafia.armi.uscite.tasto." + (u.fase() == Uscita.Fase.INVITO ? "invito" : "oggi")), "caccia:vai/mattina");
+		}
+		if (above != null) {
+			w.avviso(above); // what the helicopter has seen, as long as nobody has been there
 		}
 		w.dato(t("ambito"), where.ambito() == null ? t("nessuno") : Component.translatable(where.ambito().key()));
 		boolean open = Calendario.giornata(day, suspended).si();

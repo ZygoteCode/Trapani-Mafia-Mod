@@ -101,6 +101,7 @@ public final class ArmiFeature implements ModInitializer {
 		Vigilanza.register(); // after the bag: it wants to know how that stands
 		Frodo.register();
 		Indagini.register();
+		DallAlto.register();
 		Ricordi.register();
 		it.trapanimafia.forze.Protezioni.sospese = Ricordi::chiuso; // no paint and no throws on the days one remembers
 		Capodanno.register();
@@ -143,6 +144,7 @@ public final class ArmiFeature implements ModInitializer {
 			Frodo.clear();
 			Perquisizione.clear();
 			Indagini.clear();
+			DallAlto.clear();
 			Paura.clear();
 			Piattelli.clear();
 			Garzone.clear();
@@ -173,6 +175,7 @@ public final class ArmiFeature implements ModInitializer {
 			}
 			Esame.tick(city);
 			Corso.tick(city);
+			DallAlto.tick(city, now, day, hour);
 		}
 		if (now % 20 == 5) {
 			Altri.tick(city, day, hour);

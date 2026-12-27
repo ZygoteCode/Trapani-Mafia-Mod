@@ -145,7 +145,7 @@ final class Caccia {
 			}
 			default -> {
 				Zone.Dove where = dove(p);
-				yield PaginaCaccia.oggi(where, manca(p, where, day, hour), card, d, Carte.uscita(p), day, hour, sospesa.test(day));
+				yield PaginaCaccia.oggi(where, manca(p, where, day, hour), card, d, Carte.uscita(p), day, hour, sospesa.test(day), DallAlto.resta(p));
 			}
 		};
 	}

@@ -274,3 +274,13 @@ Due associazioni inventate (`Associazioni`, `Sedi`, `armi/associazioni.json`): *
 - **Il censimento** (`Censimento`): tre soste in aperta campagna, a sessanta blocchi l'una dall'altra, fermi diciotto secondi. Quello che si vede da lì finisce sul foglio, preda o no. Anche una sosta senza nessuno è un dato.
 - **Il tavolo** (`Tavolo`): il sabato non festivo, 17–19, davanti al municipio di Trapani. In mezzo l'assessore, di qua uno, di là l'altra. Sette argomenti: l'apertura della stagione, i bossoli per terra, i cartelli, i sentieri, quanti conigli ci sono, i cani sciolti, e il calendario fermato dal tribunale, che si discute solo la settimana in cui succede. Chi passa può proporre una cosa sola per sabato. Delle tre, una non la firma l'uno, una non la firma l'altra, la terza la firmano tutti e due, e nessuno è contento del tutto.
 - Il parere dell'ISPRA, che è un ente vero, sta «nel fascicolo»: qui nessuno ne inventa le parole. La domenica la Gazzetta mette le due voci una accanto all'altra.
+
+## Dall'alto [AR-44]
+
+L'elicottero della Forestale (`VoloForestale`, `DallAlto`, sezione `elicottero` di `armi/vigilanza.json`) vola nella stagione, una mattina su tre, fra le 7:30 e le 11, anche nei giorni di silenzio. Non vola nei giorni di memoria. Compare a chi è in aperta campagna, sotto il cielo.
+
+- **Il giro** (`sanita/Giro`): arriva in linea retta passando sopra chi è lì, gira una volta e mezza intorno a un punto, piegato verso l'interno, e se ne va. È una funzione dell'orologio, come la rotta del 118: ogni schermo lo vede nello stesso posto. L'elicottero è quello dei soccorsi con una seconda livrea, verde e panna. I rotori sono suoni sintetizzati. Gli animali scappano prima.
+- **Il messaggio** arriva quando ha fatto tre quarti del giro: da che parte, a quanti passi. Una rete, un capanno di canne, erba calpestata; oppure una persona che saluta, o niente. Resta scritto nell'app Caccia finché qualcuno non ci va.
+- **Chi ci va** trova la cosa, legge che cos'è e lo dice al 1515, dal foglio o dal telefono. Dopo un po' arrivano in due, a piedi, la guardano, scrivono e la tolgono. Una segnalazione in più sul conto, un po' di stima, niente soldi.
+- **Chi gioca**, se ha l'arma fuori dalla custodia in una riserva o in un giorno chiuso, si vede benissimo anche lui: parte la pattuglia di `Vigilanza`. Dall'alto non si leggono le licenze.
+- La rete è vuota, sempre. Nessun animale ci finisce dentro.

@@ -63,6 +63,56 @@ final class PaginaGuardia {
 		return new Pagina.Penna().titolo(t("frodo.titolo")).disegno(d).testo(t("frodo.testo")).tasto(t("frodo.spegni"), "guardia:spegni").tasto(t("frodo.prendi"), "guardia:prendi").pagina("guardia/richiamo");
 	}
 
+	/** What the helicopter went round [AR-44], as it is in its picture: the field from above, the thing in the middle; and what one does about it. {@code told} once the 1515 knows. */
+	static Pagina dallalto(VoloForestale.Visto what, boolean told, boolean warden) {
+		Disegno d = new Disegno(76);
+		int w = Disegno.LARGO, cx = w / 2, cy = 39;
+		d.pieno(0, 0, w, 76, 0xB79F64).poligono(0x8FA15A, 0, 0, 58, 0, 44, 30, 0, 38).poligono(0x9A7B4C, 118, 0, w, 0, w, 34, 128, 26).poligono(0xA9B06A, 0, 58, 40, 50, 66, 76, 0, 76).poligono(0x87694A, 132, 50, w, 44, w, 76, 120, 76);
+		for (int k = 0; k < 9; k++) { // what has been ploughed
+			d.linea(0x8A6C42, 122 + 6 * k, 1, 130 + 6 * k, 24 + k);
+		}
+		d.linea(0xE0D2A4, 0, 46, 34, 42, 70, 52, 108, 62, 140, 58, w, 66).linea(0xD2C392, 0, 47, 34, 43, 70, 53, 108, 63, 140, 59, w, 67); // the track
+		int[] trees = {33, 6, 48, 13, 40, 24, 9, 30, 63, 5, 103, 12, 112, 27, 24, 62, 50, 58, 57, 68, 14, 66, 118, 42, 163, 40, 171, 49, 150, 66, 98, 69};
+		for (int k = 0; k < trees.length; k += 2) { // trees, each with its shadow, some larger than others
+			int x = trees[k], y = trees[k + 1], big = 5 + k * 7 % 3;
+			d.pieno(x + 2, y + 2, x + big + 2, y + big + 1, 0x6E6236).pieno(x, y, x + big, y + big, k % 3 == 0 ? 0x4C6B34 : 0x5E7C3E).pieno(x + 1, y + 1, x + 3, y + 3, 0x7C9A54);
+		}
+		switch (what) {
+			case RETE -> {
+				d.linea(0x7A6A3C, cx - 13, cy + 5, cx + 15, cy - 3);
+				for (int k = 0; k < 9; k++) {
+					d.linea(0x4A5232, cx - 14 + 3 * k, cy + 3 - k, cx - 12 + 3 * k, cy + 2 - k);
+				}
+				d.pieno(cx - 16, cy + 2, cx - 13, cy + 5, 0x6A4A2A).pieno(cx + 12, cy - 7, cx + 15, cy - 4, 0x6A4A2A);
+			}
+			case CAPANNO -> d.pieno(cx - 10, cy + 3, cx + 13, cy + 7, 0x7A6A3C).pieno(cx - 12, cy - 4, cx + 11, cy + 4, 0x7C8A44).pieno(cx - 12, cy - 4, cx + 11, cy - 2, 0xC9BE93).pieno(cx - 8, cy, cx - 3, cy + 2, 0x55662E).pieno(cx + 2, cy + 1, cx + 7, cy + 3, 0x55662E)
+					.pieno(cx - 2, cy + 6, cx + 3, cy + 10, 0x8A6238).pieno(cx + 6, cy + 7, cx + 8, cy + 9, 0xB4382E);
+			default -> {
+				d.poligono(0x9C8850, cx - 15, cy - 2, cx - 4, cy - 9, cx + 12, cy - 6, cx + 16, cy + 4, cx + 2, cy + 9, cx - 11, cy + 6);
+				int[] shells = {-9, 0, -4, 4, 1, -5, 5, 3, 9, -2}, feathers = {-6, -4, 3, 6, 7, -4, -1, 1};
+				for (int k = 0; k < shells.length; k += 2) {
+					d.pieno(cx + shells[k], cy + shells[k + 1], cx + shells[k] + 3, cy + shells[k + 1] + 1, 0xC2362C);
+				}
+				for (int k = 0; k < feathers.length; k += 2) {
+					d.pieno(cx + feathers[k], cy + feathers[k + 1], cx + feathers[k] + 2, cy + feathers[k + 1] + 1, 0xE8E2D0);
+				}
+			}
+		}
+		int white = 0xF7F4EA; // what the camera writes over it
+		d.linea(white, cx - 26, cy - 10, cx - 26, cy - 17, cx - 19, cy - 17).linea(white, cx + 19, cy - 17, cx + 26, cy - 17, cx + 26, cy - 10).linea(white, cx - 26, cy + 10, cx - 26, cy + 17, cx - 19, cy + 17).linea(white, cx + 19, cy + 17, cx + 26, cy + 17, cx + 26, cy + 10);
+		d.scritta(16, 8, "1515", white).scritta(w - 10, 8, "N", white).linea(white, w - 10, 22, w - 10, 14).linea(white, w - 13, 17, w - 10, 14, w - 7, 17);
+		Pagina.Penna page = new Pagina.Penna().titolo(t("dallalto.titolo." + what.id())).disegno(d).testo(t("dallalto.testo." + what.id()));
+		if (told) {
+			page.buono(t("dallalto.detto"));
+		} else {
+			if (warden) {
+				page.avviso(t("dallalto.tuo"));
+			}
+			page.tasto(t("dallalto.segnala"), "guardia:segnala");
+		}
+		return page.piccolo(t("dallalto.nota")).pagina("guardia/dallalto");
+	}
+
 	/** The magistrate's sheet and what two officers write under it. */
 	static Pagina decreto(List<Perquisizione.Cosa> things, Vigilato v, int loose, boolean lawyer, long day) {
 		Pagina.Penna w = new Pagina.Penna().titolo(t("perquisizione.titolo")).piccolo(Agenda.data(day)).testo(t("perquisizione.testo", Math.max(v.validi(day), Vigilato.BASTANO)));

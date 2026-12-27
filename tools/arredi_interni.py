@@ -631,6 +631,8 @@ PIECES = {
     "tabella_riserva": dict(names=("Tabella della riserva", "Nature Reserve Board", "Tabbella dâ riserva"), parts=TALL, sound="wood", hard=0.8, soft=True),
     "picchetto_posta": dict(names=("Paletto della posta", "Post Marker Stake", "Palettu di la posta"), sound="wood", hard=0.4, soft=True),
     "richiamo_elettronico": dict(names=("Richiamo elettronico", "Electronic Bird Call", "Richiamu alittronicu"), sound="metal", hard=0.6, soft=True),
+    "rete_frodo": dict(names=("Rete tesa fra due canne", "Net Between Two Canes", "Riti tisa nta du canni"), parts=[(x, y, 0) for y in (0, 1) for x in range(3)], sound="wool", hard=0.4, soft=True),
+    "capanno_frodo": dict(names=("Capanno di frasche", "Brushwood Hide", "Pagghiareddu di frasca"), parts=[(x, y, 0) for y in (0, 1) for x in range(3)], sound="wood", hard=0.4, soft=True),
     "tracce_frodo": dict(names=("Tracce di bracconaggio", "Traces of Poaching", "Tracci di bracconaggiu"), sound="wood", hard=0.2, soft=True),
     "avviso_capodanno": dict(names=("Avviso di Capodanno", "New Year's Eve Notice", "Avvisu di Capudannu"), parts=TALL, sound="wood", hard=0.8),
     "leggio_ricordo": dict(names=("Leggio con il nastro nero", "Stand With a Black Ribbon", "Liggìu cû nastru nìuru"), sound="wood", hard=0.6),

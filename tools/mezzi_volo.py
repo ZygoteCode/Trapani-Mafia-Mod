@@ -22,8 +22,13 @@ CABINA = [(-52, 21.6, 1.2, 1.2, 1.2), (-50.2, 22.0, 6.4, 6.8, 6.2), (-45, 24.0, 
 PORTA = (-16.5, 3.5)
 
 
-def cavo(band, hand, z, y):
+# the two of them that fly: the skin, the strips beside the band, what is written on the band and on the engines. The second is that of the foresters (phase 29 [AR-44]), invented like the first
+VESTI = ((SNOW, LIME, "ELISOCCORSO", 40, "118", 6.6), ((226, 222, 204), (206, 164, 66), "FORESTALE", 36, "1515", 9.2))
+
+
+def cavo(band, hand, z, y, k=0):
     """The drawing of the outside: white, the orange band that climbs to the tail between two strips that shine, the glass, the doors, the words."""
+    skin, strip, name, at, number, high = VESTI[k]
     if z < -34 and y > 25.5 - (z + 52) * 0.12:
         return (34, 46, 52) if abs(z + 34.4) < 0.5 or y < 26.4 - (z + 52) * 0.12 else shade(GLASS, 1.32 if (z - y) % 9 < 1.8 else 1.0)
     for a, b in ((-32.4, -20.4), (PORTA[0] + 2.2, PORTA[1] - 2.2)):
@@ -31,41 +36,41 @@ def cavo(band, hand, z, y):
             return (34, 46, 52) if z - a < 0.7 or b - z < 0.7 or y > 38.7 or y < 28.2 else shade(GLASS, 1.35 if (z + y) % 9 < 1.8 else 1.0)
     for a, b in ((-33.6, -19.0), PORTA):
         if 14.6 < y < 41.4 and (abs(z - a) < 0.35 or abs(z - b) < 0.35):
-            return shade(SNOW, 0.72)
+            return shade(skin, 0.72)
     climb = min(64, max(0, z - 6)) * 0.2
     low = 19.4 + climb
     if low - 0.9 < y < low + 6.1:
         if y < low or y > low + 5.2:
-            return LIME if int(z * 1.3) % 6 else shade(LIME, 0.84)
-        if lettera("ELISOCCORSO", z, y - climb, 40, 23.9, hand, 1.55):
-            return SNOW
+            return strip if int(z * 1.3) % 6 else shade(strip, 0.84)
+        if lettera(name, z, y - climb, at, 23.9, hand, 1.55):
+            return skin
         return band
-    if lettera("118", z, y, 6.6, 41.6, hand, 0.92):
+    if lettera(number, z, y, high, 41.6, hand, 0.92):
         return band
     if y < 15.4:
-        return shade(SNOW, 0.8)
-    return shade(SNOW, 0.97 + 0.0016 * y)
+        return shade(skin, 0.8)
+    return shade(skin, 0.97 + 0.0016 * y)
 
 
 def elisoccorso(colour, k):
-    """The helicopter of the rescues: a round cabin with great windows, the engines on its back, the thin tail with its fin; white and orange."""
+    """The helicopter of the rescues: a round cabin with great windows, the engines on its back, the thin tail with its fin; white and orange. The second livery is the green one of the foresters."""
     m = Mesh(2721, 1024, 1024, 0.012)
-    band = hexc(colour)
-    white = m.swatch(SNOW)
+    band, snow, lime = hexc(colour), VESTI[k][0], VESTI[k][1]
+    white = m.swatch(snow)
     m.bone("body", (0, 0, 0))
-    fusoliera(m, "body", CABINA, lambda hand, z, y: cavo(band, hand, z, y), 14, caps=(None, white))
+    fusoliera(m, "body", CABINA, lambda hand, z, y: cavo(band, hand, z, y, k), 14, caps=(None, white))
     top = [(-19, 42.6, 6.2, 3.6, 2), (-13, 46.8, 9.2, 6.8, 4), (8, 48.2, 9.6, 7.8, 6), (24, 45.4, 7.4, 6.2, 6), (36, 40.2, 3.9, 3.2, 4)]
-    fusoliera(m, "body", top, lambda hand, z, y: BLACK if z < -14.4 else band if 46.6 < y < 49.6 else shade(SNOW, 0.84 if (z + 19) % 15 < 0.6 else 1.0), 12, group="motore", caps=(m.swatch(BLACK), None))
+    fusoliera(m, "body", top, lambda hand, z, y: BLACK if z < -14.4 else band if 46.6 < y < 49.6 else shade(snow, 0.84 if (z + 19) % 15 < 0.6 else 1.0), 12, group="motore", caps=(m.swatch(BLACK), None))
     pipe, tube, steel = m.swatch((96, 92, 90)), m.swatch(DARK), m.swatch(STEEL)
     for s in (1, -1):
         tornio(m, "body", "scarico", (s * 6.0, 48.4, 21), (s * 0.4, 0.2, 1), [(0, 2.4), (8.2, 2.8)], 9, pipe, (None, m.where.setdefault("nero", m.swatch((26, 28, 30)))))
         asta(m, "body", "pattino", [(s * 18.4, 5.0, -46), (s * 18.4, 1.6, -39), (s * 18.4, 1.0, 26)], 1.1, tube, 7)
         for z in (-24, 10):
             asta(m, "body", "traversa", [(s * 18.4, 1.4, z), (s * 16.4, 9.6, z), (s * 9.4, 14.6, z), (0, 15.0, z)], 1.0, tube, 6, False)
-        piano(m, "body", "piano_coda", (s * 2.8, 38.4, 84), (s * 19.4, 38.8, 87), (12, 9), (1.7, 1.0), m.where.setdefault("piano", m.region(16, 8, lambda i, j: band if i > 10 else SNOW)))
+        piano(m, "body", "piano_coda", (s * 2.8, 38.4, 84), (s * 19.4, 38.8, 87), (12, 9), (1.7, 1.0), m.where.setdefault("piano", m.region(16, 8, lambda i, j: band if i > 10 else snow)))
         # the step on the skid, where one gets on
         m.box("body", "pedana_%d" % s, (17.2 if s > 0 else -21.2, 2.0, PORTA[0]), (4, 1, 20), plain((74, 78, 84)))
-    piano(m, "body", "deriva", (0, 38.4, 102), (0, 65.6, 113), (19, 11.4), (2.4, 1.4), m.region(20, 12, lambda i, j: band if 6 < i < 13 else LIME if i in (5, 6, 13, 14) else SNOW))
+    piano(m, "body", "deriva", (0, 38.4, 102), (0, 65.6, 113), (19, 11.4), (2.4, 1.4), m.region(20, 12, lambda i, j: band if 6 < i < 13 else lime if i in (5, 6, 13, 14) else snow))
     piano(m, "body", "deriva", (0, 36.4, 103), (0, 20.4, 108), (14, 8), (2.2, 1.2), white)
     asta(m, "body", "albero", [(0, 54, -1), (0, 63, -1)], 1.8, steel, 8)
     m.box("body", "luce_rossa", (-1.5, 55.0, 10), (3, 2, 3), lambda *_: ROSSA), m.box("body", "faro", (-3, 11.4, -32), (6, 3, 4), lambda *_: LAMP)
@@ -77,7 +82,7 @@ def elisoccorso(colour, k):
     # who flies it, seen through the glass of the nose
     # -- the door on the right: a piece of the same skin, a hair outside it
     m.bone("portellone", (0, 0, 0), "body")
-    skin = m.region(42, 56, lambda i, j: cavo(band, 1, PORTA[0] + (i + 0.5) / 2.1, 42.0 - (j + 0.5) / 2.0) if not (2 < i < 7 and 30 < j < 34) else DARK)
+    skin = m.region(42, 56, lambda i, j: cavo(band, 1, PORTA[0] + (i + 0.5) / 2.1, 42.0 - (j + 0.5) / 2.0, k) if not (2 < i < 7 and 30 < j < 34) else DARK)
     rows = []
     for z in PORTA:
         rows.append([right((15.75 * math.sin(t), 27.5 + (19.0 if math.cos(t) > 0 else 15.2) * math.cos(t), z)) for t in (math.pi * q / 16 for q in range(4, 14))])

@@ -93,7 +93,7 @@ final class Vigilanza {
 		TrapaniItems.register(RICHIAMO, Item::new, new Item.Properties().stacksTo(1).component(DataComponents.LORE, new ItemLore(List.of(Component.translatable("item.trapani_mafia." + RICHIAMO + ".lore")))));
 		Custodi.veduta("guardia", 86, 40);
 		Sparo.ascolta(Vigilanza::sparo);
-		Numeri.CALLS.put(NUMERO, p -> Frodo.segnala(p) ? T + "1515.viene" : Parte.CACCIA.acceso() ? T + "1515.niente" : T + "1515.spento");
+		Numeri.CALLS.put(NUMERO, p -> Frodo.segnala(p) || DallAlto.segnala(p) ? T + "1515.viene" : Parte.CACCIA.acceso() ? T + "1515.niente" : T + "1515.spento");
 		TrapaniEvents.CITY_ENTERED.register((player, first) -> PhoneService.addContact(player, NUMERO, "1515 · Emergenza ambientale", T + "1515"));
 		Pagine.register("guardia", new Pagine.Libro() {
 			@Override
@@ -103,6 +103,9 @@ final class Vigilanza {
 				}
 				if (about.equals("richiamo")) {
 					return PaginaGuardia.richiamo();
+				}
+				if (about.equals("dallalto")) {
+					return DallAlto.pagina(p);
 				}
 				Visita v = VISITE.get(p.getUUID());
 				List<Reati.Voce> seen = Reati.esamina(quadro(p));
@@ -115,6 +118,8 @@ final class Vigilanza {
 					Perquisizione.tasto(p, action);
 				} else if (about.equals("richiamo")) {
 					Frodo.tasto(p, action);
+				} else if (about.equals("dallalto")) {
+					DallAlto.tasto(p, action);
 				} else {
 					Visita v = VISITE.get(p.getUUID());
 					if (action.equals("bene") && v != null && v.parte == Long.MAX_VALUE) {
@@ -196,6 +201,15 @@ final class Vigilanza {
 		Visita v = new Visita(round, p.level().getGameTime() + (round ? 160 : 700 + p.getRandom().nextInt(800)), luogo(p));
 		v.note.addAll(notes);
 		VISITE.put(p.getUUID(), v);
+	}
+
+	/** Somebody up in the air has seen them: they set out, unless they are on their way already. @return whether they do because of this */
+	static boolean chiamate(ServerPlayer p, Set<String> notes) {
+		if (VISITE.containsKey(p.getUUID())) {
+			return false;
+		}
+		manda(p, notes, false);
+		return true;
 	}
 
 	static String luogo(ServerPlayer p) {

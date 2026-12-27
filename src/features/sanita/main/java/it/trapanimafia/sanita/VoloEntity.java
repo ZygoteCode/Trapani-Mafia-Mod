@@ -41,6 +41,9 @@ public final class VoloEntity extends Entity {
 
 	private static final EntityDataAccessor<String> ROTTA = SynchedEntityData.defineId(VoloEntity.class, EntityDataSerializers.STRING);
 	private static final EntityDataAccessor<Boolean> APERTA = SynchedEntityData.defineId(VoloEntity.class, EntityDataSerializers.BOOLEAN);
+	/** Whose it is, for who paints it: 0 of the rescues, 1 of the foresters (phase 29 [AR-44]). */
+	private static final EntityDataAccessor<Integer> LIVREA = SynchedEntityData.defineId(VoloEntity.class, EntityDataSerializers.INT);
+	public static final int FORESTALE = 1;
 	/** Whether the first player aboard has the seat beside the pilot; whether they have the controls (phase 27 [OS-42]); where the wind pushes meanwhile. */
 	private static final EntityDataAccessor<Boolean> COMANDI_A = SynchedEntityData.defineId(VoloEntity.class, EntityDataSerializers.BOOLEAN), PILOTATA = SynchedEntityData.defineId(VoloEntity.class, EntityDataSerializers.BOOLEAN);
 	private static final EntityDataAccessor<Float> VENTO_X = SynchedEntityData.defineId(VoloEntity.class, EntityDataSerializers.FLOAT), VENTO_Z = SynchedEntityData.defineId(VoloEntity.class, EntityDataSerializers.FLOAT);
@@ -52,7 +55,7 @@ public final class VoloEntity extends Entity {
 	/** The seat of who learns to fly it: that on the left, ahead. */
 	private static final double[] COMANDI = {0.47, 1.3, 1.62};
 
-	private Rotta rotta;
+	private Tragitto rotta;
 	private String letta = "";
 	private double orologio = Double.NaN;
 	private int kept;
@@ -77,6 +80,7 @@ public final class VoloEntity extends Entity {
 	protected void defineSynchedData(SynchedEntityData.Builder builder) {
 		builder.define(ROTTA, "");
 		builder.define(APERTA, false);
+		builder.define(LIVREA, 0);
 		builder.define(COMANDI_A, false);
 		builder.define(PILOTATA, false);
 		builder.define(VENTO_X, 0f);
@@ -87,17 +91,17 @@ public final class VoloEntity extends Entity {
 		return getType() == BARCA;
 	}
 
-	Rotta rotta() {
+	Tragitto rotta() {
 		String now = entityData.get(ROTTA);
 		if (!now.equals(letta)) {
 			letta = now;
-			rotta = Rotta.leggi(now);
+			rotta = Tragitto.leggi(now);
 		}
 		return rotta;
 	}
 
 	/** It goes along a way: from the tick the way says. */
-	void segue(Rotta way) {
+	public void segue(Tragitto way) {
 		entityData.set(ROTTA, way.scritta());
 		resta();
 	}
@@ -110,17 +114,27 @@ public final class VoloEntity extends Entity {
 		resta();
 	}
 
+	public VoloEntity livrea(int which) {
+		entityData.set(LIVREA, which);
+		return this;
+	}
+
+	public int livrea() {
+		return entityData.get(LIVREA);
+	}
+
 	void apre(boolean open) {
 		entityData.set(APERTA, open);
 	}
 
-	void resta() {
+	/** Whoever sent it still wants it. */
+	public void resta() {
 		kept = tickCount;
 	}
 
 	/** How many ticks of its way are left; 0 when it is there. */
 	int manca() {
-		Rotta r = rotta();
+		Tragitto r = rotta();
 		return r == null ? 0 : (int) Math.max(0, r.parte() + r.lungo() - level().getGameTime());
 	}
 
@@ -138,7 +152,7 @@ public final class VoloEntity extends Entity {
 	public void tick() {
 		super.tick();
 		double now = adesso();
-		Rotta r = rotta();
+		Tragitto r = rotta();
 		scende = Double.isNaN(primaY) ? 0 : primaY - getY();
 		primaY = getY();
 		palePrima = pale;

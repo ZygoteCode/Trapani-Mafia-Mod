@@ -10,7 +10,7 @@ package it.trapanimafia.sanita;
  * @param yawA    which way it looks before it leaves, {@code yawB} once it has come down
  * @param daTerra whether it begins standing, with the blades still; {@code aTerra} whether it ends so
  */
-public record Rotta(boolean barca, double ax, double ay, double az, double bx, double by, double bz, double quota, long parte, float yawA, float yawB, boolean daTerra, boolean aTerra) {
+public record Rotta(boolean barca, double ax, double ay, double az, double bx, double by, double bz, double quota, long parte, float yawA, float yawB, boolean daTerra, boolean aTerra) implements Tragitto {
 	/** Where it is: the point, the way it looks, how it leans, how fast the blades turn, 0 to 1; whether it touches the ground. */
 	public record Punto(double x, double y, double z, float yaw, float pitch, float bank, float giri, boolean aTerra) {
 	}
@@ -49,7 +49,7 @@ public record Rotta(boolean barca, double ax, double ay, double az, double bx, d
 		return aTerra ? barca ? 20 : SPEGNE : 0;
 	}
 
-	/** From the first moment to the last, in ticks. */
+	@Override
 	public int lungo() {
 		return prima() + viaggio() + dopo();
 	}
@@ -88,7 +88,7 @@ public record Rotta(boolean barca, double ax, double ay, double az, double bx, d
 		return d > 180 ? d - 360 : d < -180 ? d + 360 : d;
 	}
 
-	/** Where it is after so many ticks. */
+	@Override
 	public Punto at(double gone) {
 		double t = gone - prima(), all = viaggio(), far = Math.max(1e-6, lontano()), s = strada(t) / far;
 		double rise = daTerra ? liscio(t / Math.min(SALE, all * 0.5)) : 1, fall = aTerra ? liscio((all - t) / Math.min(SCENDE, all * 0.55)) : 1;
@@ -112,8 +112,8 @@ public record Rotta(boolean barca, double ax, double ay, double az, double bx, d
 		return new Punto(x, y, z, (float) yaw, (float) (t <= 0 || t >= all ? 0 : lean), (float) bank, (float) blades, high < 0.05 && (t <= 0 || t >= all));
 	}
 
-	/** As one word, for whoever draws it far away. */
-	String scritta() {
+	@Override
+	public String scritta() {
 		return (barca ? "b" : "e") + ";" + ax + ";" + ay + ";" + az + ";" + bx + ";" + by + ";" + bz + ";" + quota + ";" + parte + ";" + yawA + ";" + yawB + ";" + (daTerra ? 1 : 0) + ";" + (aTerra ? 1 : 0);
 	}
 

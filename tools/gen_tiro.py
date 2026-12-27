@@ -9,6 +9,7 @@ tools/gen_tavole_fauna.py.
 import json
 import math
 import os
+import random
 import shutil
 
 import gen_architettura as draft
@@ -23,7 +24,7 @@ from gen_vendere import lettering
 
 K, W, W2 = 8, "tiro_scritte", "piattelli_scritte"
 W3, W4, W5 = "casa_tiro_scritte", "campagna_scritte", "ricordi_scritte"
-draft.SIZES.update({W: (128 * K, 64 * K), W2: (128 * K, 64 * K), W3: (32 * K, 32 * K), W4: (52 * K, 34 * K), W5: (48 * K, 34 * K)})
+draft.SIZES.update({"canna": (16, 32), "fogliame_potato": 16, W: (128 * K, 64 * K), W2: (128 * K, 64 * K), W3: (32 * K, 32 * K), W4: (52 * K, 34 * K), W5: (48 * K, 34 * K)})
 PAPER, INK, GREEN, RED, BLUE, OCHRE = "#F6F1E3", "#23262A", "#4E7A3E", "#B23A30", "#34588A", "#C9A24A"
 NOMI = {"colombaccio": "COLOMBACCIO", "quaglia": "QUAGLIA", "merlo": "MERLO", "tordo": "TORDO", "beccaccia": "BECCACCIA", "gazza": "GAZZA", "coniglio": "CONIGLIO", "volpe": "VOLPE", "cinghiale": "CINGHIALE", "lepre_italica": "LEPRE ITALICA", "coturnice": "COTURNICE",
         "gheppio": "GHEPPIO", "poiana": "POIANA", "pellegrino": "PELLEGRINO", "barbagianni": "BARBAGIANNI", "upupa": "UPUPA", "cardellino": "CARDELLINO", "pettirosso": "PETTIROSSO", "fenicottero": "FENICOTTERO", "cavaliere": "CAVALIERE", "airone": "AIRONE",
@@ -483,6 +484,48 @@ def country():
     for k, (x, z) in enumerate(((7.0, 11.6), (10.6, 11.0), (12.4, 8.6), (6.4, 13.6))):  # feathers
         p.box("piuma_%d" % k, (x, 0, z), (x + 1.8, 0.1, z + 0.6), AT["PAPER"] if k % 2 else AT["GREY"], ALL)
     p.box("scontrino", (11.4, 0, 13.0), (14.0, 0.1, 14.6), AT["WHITE"], ALL)
+    p.write()
+    # what a helicopter sees [AR-44]: a net between two canes, with nobody in it; a screen of branches where there should be none, with a crate to sit on behind it
+    p = Piece("rete_frodo", M, W4, ao=False)
+    for k, (x, high, lean) in enumerate(((2.8, 27.0, 4), (44.4, 25.4, -5))):
+        p.box("canna_%d" % k, (x, 0, 7.5), (x + 0.9, 15.5, 8.4), AT["WOOD"], ALL, turn=("z", lean, (x, 0, 8))), p.box("canna_su_%d" % k, (x, 15.5, 7.6), (x + 0.8, high, 8.3), AT["WOOD"], ALL, turn=("z", lean, (x, 0, 8)))
+        p.box("zolla_%d" % k, (x - 1.2, 0, 6.4), (x + 2.2, 0.9, 9.6), AT["BROWN"], ALL)
+    # the canes lean outwards: each string is as long as they are far apart at its height
+    ends = lambda y: (3.2 - math.sin(math.radians(4)) * y, 44.9 + math.sin(math.radians(5)) * y)  # noqa: E731
+    for r, y in enumerate((4.2, 8.4, 12.6, 16.8, 21.0, 24.2)):
+        left, right = ends(y)
+        edges = [left] + [3.6 + 40.8 * q / 6 for q in range(1, 6)] + [right]
+        for q in range(6):
+            down = 1.9 * (1 - ((q + 0.5) / 3 - 1) ** 2) * (0.5 + 0.1 * r)
+            p.box("filo_%d_%d" % (r, q), (edges[q], y - down, 7.94), (edges[q + 1], y - down + (0.3 if r in (0, 5) else 0.18), 8.06), AT["OLIVE_D"], "north south up")
+            if q:  # where two stretches meet at two heights, a knot
+                other = 1.9 * (1 - ((q - 0.5) / 3 - 1) ** 2) * (0.5 + 0.1 * r)
+                p.box("nodo_%d_%d" % (r, q), (edges[q] - 0.1, y - max(down, other), 7.92), (edges[q] + 0.1, y - min(down, other) + 0.3, 8.08), AT["OLIVE_D"], "north south")
+    for q in range(1, 18):
+        x = 3.6 + 40.8 * q / 18
+        p.box("maglia_%d" % q, (x, 3.0, 7.95), (x + 0.16, 15.6, 8.05), AT["OLIVE_D"], "north south"), p.box("maglia_su_%d" % q, (x, 15.6, 7.95), (x + 0.16, 23.2, 8.05), AT["OLIVE_D"], "north south")
+    p.write()
+    p = Piece("capanno_frodo", M, W4, "canna", "fogliame_potato", ao=False)
+    rng, reeds, leaves = random.Random(2944), R("canna", 0, 0, 16, 32), R("fogliame_potato", 0, 0, 16, 16)
+    for k, x in enumerate((3, 17.6, 30.4, 44.2)):
+        p.box("palo_%d" % k, (x, 0, 4.6), (x + 1.0, 15.8, 5.6), AT["WOOD"], ALL), p.box("palo_su_%d" % k, (x + 0.1, 15.8, 4.7), (x + 0.9, 21.6 + k % 2 * 1.4, 5.5), AT["WOOD"], ALL)
+    slab(p, "traversa", (2.4, 12.0, 4.0), (45.8, 12.8, 4.7), AT["WOOD"], ALL), slab(p, "traversa_su", (2.4, 19.2, 4.0), (45.8, 19.9, 4.7), AT["WOOD"], ALL)
+    for deep, z in enumerate((2.6, 3.3, 3.9, 6.2)):  # reeds, cut and leant against it, one row behind the other
+        for c in range(3):
+            if deep == 3 and c == 1:
+                continue  # behind the middle there is somebody's seat
+            x, high = 16 * c + (0, 5, -4, 2)[deep] * (1 if c < 2 else -1), 32 - (0, 5, 3, 8)[deep] - c % 2 * 3
+            p.box("canne_%d_%d" % (deep, c), (max(0, x), 0, z), (max(0, x) + 16, high, z), reeds, "north south", turn=("z", (3, -4, 5, -2)[deep] * (1 if c % 2 else -1), (x + 8, 0, z)))
+    for k in range(16):  # sticks between them
+        x, high = 3.2 + 41 * k / 15, rng.uniform(13, 24)
+        p.box("ramo_%d" % k, (x, 0, 3.4 + k % 3 * 0.3), (x + rng.uniform(0.6, 1.1), high, 4.1 + k % 3 * 0.3), AT[("BROWN", "OLIVE_D", "WOOD")[k % 3]], ALL, turn=("z", round(rng.uniform(-11, 11), 1), (x, 0, 3.8)))
+    for k in range(7):  # what is thrown over the top
+        x = 2.6 + 6.0 * k
+        p.box("fronda_%d" % k, (x, 18.6 + k % 3 * 0.8, 2.6 - k % 2 * 0.6), (x + 7.2, 21.4 + k % 3 * 0.8, 6.8 + k % 2), leaves, ALL, turn=("x", 10 - 7 * (k % 3), (x, 20, 5)))
+    for k, (x, z) in enumerate(((1.2, 1.4), (12.4, 0.9), (29.0, 1.2), (40.2, 1.0))):  # and at its foot
+        p.box("cespo_%d" % k, (x, 0, z), (x + 6.2, 4.2 + k % 2 * 1.6, z + 3.4), leaves, ALL, turn=("y", 9 - 6 * k, (x + 3, 0, z + 1.6)))
+    slab(p, "cassetta", (20.0, 0, 9.4), (28.6, 6.0, 14.6), AT["WOOD"], ALL), slab(p, "fondo_cassetta", (19.8, 6.0, 9.2), (28.8, 6.6, 14.8), AT["BROWN"], ALL)
+    p.box("termos", (33.6, 0, 11.0), (35.6, 4.6, 13.0), AT["RED"], ALL), p.box("tappo", (33.8, 4.6, 11.2), (35.4, 5.8, 12.8), AT["ALU"], ALL)
     p.write()
     p = Piece("nastro_settore", M, W4, ao=False)
     slab(p, "canna", (7.6, 0, 7.6), (8.4, 30, 8.4), AT["WOOD"], ALL), slab(p, "cima", (7.4, 28, 7.4), (8.6, 30.6, 8.6), AT["ORANGE"], ALL)
