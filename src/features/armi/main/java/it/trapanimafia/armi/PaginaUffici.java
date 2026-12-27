@@ -226,20 +226,20 @@ final class PaginaUffici {
 
 	/** A step of the lesson; {@code shown} the figure that has been touched, or -1. */
 	static Pagina lezione(int step, long seed, int shown) {
-		Pagina.Penna w = new Pagina.Penna().titolo(t("corso.titolo")).piccolo(t("corso.numero", step + 1, Lezione.PASSI)).testo(Lezione.testo(step)).disegno(Lezione.disegno(step, seed, "corso:figura/", shown));
+		Pagina.Penna w = new Pagina.Penna().titolo(t("corso.titolo")).piccolo(t("corso.numero", step + 1, Lezione.PASSI)).testo(Lezione.testo(step)).disegno(Lezione.disegno(step, seed, "corso_armi:figura/", shown));
 		if (!Lezione.chiede(step)) {
-			return w.tasto(t("corso.avanti"), "corso:avanti/" + step).pagina("corso");
+			return w.tasto(t("corso.avanti"), "corso_armi:avanti/" + step).pagina("corso_armi");
 		}
 		if (shown < 0) {
-			return w.piccolo(t("corso.tocca")).pagina("corso");
+			return w.piccolo(t("corso.tocca")).pagina("corso_armi");
 		}
 		boolean right = shown == Lezione.giusta(step, seed);
-		return (right ? w.buono(t("corso.bene")) : w.male(t("corso.male"))).testo(t("corso.passo." + step + ".perche")).tasto(t("corso.avanti"), "corso:avanti/" + step).pagina("corso");
+		return (right ? w.buono(t("corso.bene")) : w.male(t("corso.male"))).testo(t("corso.passo." + step + ".perche")).tasto(t("corso.avanti"), "corso_armi:avanti/" + step).pagina("corso_armi");
 	}
 
 	static Pagina corsoEsito(boolean passed, int right, int of) {
 		Pagina.Penna w = new Pagina.Penna().titolo(t("corso.titolo")).dato(t("esame.giuste"), Component.literal(right + "/" + of));
-		return passed ? w.buono(t("corso.fatto")).testo(t("corso.fatto.dice")).pagina("corso") : w.male(t("corso.rifai")).testo(t("corso.rifai.dice")).tasto(t("corso.ancora"), "corso:ancora").pagina("corso");
+		return passed ? w.buono(t("corso.fatto")).testo(t("corso.fatto.dice")).pagina("corso_armi") : w.male(t("corso.rifai")).testo(t("corso.rifai.dice")).tasto(t("corso.ancora"), "corso_armi:ancora").pagina("corso_armi");
 	}
 
 	// ------------------------------------------------------------------ the visit

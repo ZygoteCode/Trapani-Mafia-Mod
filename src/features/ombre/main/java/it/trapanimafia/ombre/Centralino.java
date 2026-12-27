@@ -44,12 +44,12 @@ final class Centralino {
 				ServerPlayer q = server.getPlayerList().getPlayer(id);
 				if (q != null) {
 					OmbreSuoni.suona(q, OmbreSuoni.VOCE, 0.7f);
-					Pagine.mostra(q, "linea:");
+					Pagine.mostra(q, "linea_ascolto:");
 				}
 			});
 			return PaginaLinea.T + (open ? "risponde" : "chiusa.breve");
 		});
-		Pagine.register("linea", new Pagine.Libro() {
+		Pagine.register("linea_ascolto", new Pagine.Libro() {
 			@Override
 			public Pagina pagina(ServerPlayer p, String about) {
 				return Linea.aperta(Taccuino.ora(p)) || IN_CORSO.getOrDefault(p.getUUID(), Linea.PRONTO).domanda() > 0 ? PaginaLinea.di(IN_CORSO.getOrDefault(p.getUUID(), Linea.PRONTO), Malore.sta(p)) : PaginaLinea.chiusa();

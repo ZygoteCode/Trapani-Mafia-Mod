@@ -152,8 +152,12 @@ public final class Pagine {
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(s -> APERTE.clear());
 	}
 
+	/** A name is of one book only: two with the same one, and the page of the first would open that of the second without anybody noticing. */
 	public static void register(String kind, Libro book) {
-		LIBRI.put(kind, book);
+		Libro old = LIBRI.put(kind, book);
+		if (old != null && old.getClass() != book.getClass()) { // the same one again is a feature that starts twice, as in the tests
+			throw new IllegalStateException("there is already a page called " + kind + ": " + old.getClass().getName() + ", " + book.getClass().getName());
+		}
 	}
 
 	public static void apri(ServerPlayer p, String name) {

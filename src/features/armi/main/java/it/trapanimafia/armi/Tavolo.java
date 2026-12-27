@@ -116,7 +116,7 @@ final class Tavolo {
 			}
 			return cose().stream().filter(s -> s.x() >= x0 && s.x() < x0 + side && s.z() >= z0 && s.z() < z0 + side).toList();
 		});
-		Pagine.register("tavolo", new Pagine.Libro() {
+		Pagine.register("tavolo_armi", new Pagine.Libro() {
 			@Override
 			public Pagina pagina(ServerPlayer p, String about) {
 				long day = Carte.giorno(p);
@@ -147,7 +147,7 @@ final class Tavolo {
 				if (Carte.socio(p).tavolo() != Carte.giorno(p)) {
 					DETTO.remove(p.getUUID());
 				}
-				Pagine.mostra(p, "tavolo:");
+				Pagine.mostra(p, "tavolo_armi:");
 			} else {
 				String who = key.substring(7);
 				Spoken.key(Associazioni.T + (who.startsWith("pubblico") ? "pubblico." + Math.floorMod(c.resident().id().hashCode(), 4) : Associazioni.tema(Carte.giorno(p)) + "." + who + ".1")).aloud(c, 90);
@@ -188,7 +188,7 @@ final class Tavolo {
 			Sedi.stima(p, 2);
 			p.sendSystemMessage(Component.translatable(Associazioni.T + "applauso").withStyle(ChatFormatting.GREEN));
 		}
-		Pagine.rinfresca(p, "tavolo");
+		Pagine.rinfresca(p, "tavolo_armi");
 	}
 
 	private static CittadinoEntity chi(String part) {

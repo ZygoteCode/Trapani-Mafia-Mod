@@ -21,24 +21,24 @@ final class PaginaCasa {
 	static Pagina chiede(int said) {
 		Pagina.Penna w = new Pagina.Penna().titolo(t("chiede.titolo")).disegno(cucina()).testo(t("chiede.testo"));
 		if (said < 0) {
-			w.tasto(t("chiede.vero"), "casa:vero").tasto(t("chiede.bene"), "casa:bene");
+			w.tasto(t("chiede.vero"), "casa_ombre:vero").tasto(t("chiede.bene"), "casa_ombre:bene");
 		} else {
 			w.riga().testo(t("chiede.risposta." + said));
 			aiuto(w);
 		}
-		return w.pagina("casa");
+		return w.pagina("casa_ombre");
 	}
 
 	/** She is at the door. */
 	static Pagina porta(int said) {
 		Pagina.Penna w = new Pagina.Penna().titolo(t("porta.titolo")).disegno(portone()).testo(t("porta.testo"));
 		if (said < 0) {
-			w.tasto(t("porta.sali"), "casa:vero").tasto(t("porta.no"), "casa:bene");
+			w.tasto(t("porta.sali"), "casa_ombre:vero").tasto(t("porta.no"), "casa_ombre:bene");
 		} else {
 			w.riga().testo(t("porta.risposta." + said));
 			aiuto(w);
 		}
-		return w.pagina("casa/porta");
+		return w.pagina("casa_ombre/porta");
 	}
 
 	/** The table: {@code voice} who has spoken so far; when all have, one stays or goes. {@code said} 0 stayed, 1 gone, -1 not yet; without a father it is an uncle who speaks for him. */
@@ -47,15 +47,15 @@ final class PaginaCasa {
 		if (said >= 0) {
 			w.testo(t("tavola.risposta." + said));
 			aiuto(w);
-			return w.pagina("casa/tavola");
+			return w.pagina("casa_ombre/tavola");
 		}
 		w.testo(voice == VOCI - 1 && !friend.isEmpty() ? t("tavola.voce.amico", friend) : t("tavola.voce." + (voice == 1 && !father ? "zio" : Integer.toString(Math.min(voice, VOCI - 1)))));
 		if (voice < VOCI - 1) {
-			w.tasto(t("tavola.ascolta"), "casa:avanti");
+			w.tasto(t("tavola.ascolta"), "casa_ombre:avanti");
 		} else {
-			w.tasto(t("tavola.resto"), "casa:resto");
+			w.tasto(t("tavola.resto"), "casa_ombre:resto");
 		}
-		return w.tasto(t("tavola.via"), "casa:via").pagina("casa/tavola");
+		return w.tasto(t("tavola.via"), "casa_ombre:via").pagina("casa_ombre/tavola");
 	}
 
 	private static void aiuto(Pagina.Penna w) {

@@ -20,7 +20,7 @@ import java.util.UUID;
 
 /** The course on safety with who runs the line (phase 29 [AR-11, AR-16]): it is paid once, one sits in the classroom, listens to six things, answers three questions, and starts again for nothing until they are all right. Server thread. */
 final class Corso {
-	static final String LIBRO = "corso";
+	static final String LIBRO = "corso_armi";
 
 	private static final class Lezioni {
 		final long seme;

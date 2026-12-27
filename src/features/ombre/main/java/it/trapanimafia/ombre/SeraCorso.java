@@ -56,7 +56,7 @@ final class SeraCorso implements DialogueOptions.Provider {
 		DialogueOptions.register(new SeraCorso());
 		SetUps.register(SeraCorso::manichino);
 		Malori.sa = p -> Taccuino.corso(p).fatto();
-		Pagine.register("corso", new Pagine.Libro() {
+		Pagine.register("corso_sera", new Pagine.Libro() {
 			@Override
 			public Pagina pagina(ServerPlayer p, String about) {
 				Lezione l = LEZIONI.get(p.getUUID());
@@ -71,7 +71,7 @@ final class SeraCorso implements DialogueOptions.Provider {
 					if (l.finita()) {
 						finita(p, l);
 					}
-					Pagine.apri(p, "corso:");
+					Pagine.apri(p, "corso_sera:");
 				}
 			}
 		});
@@ -154,7 +154,7 @@ final class SeraCorso implements DialogueOptions.Provider {
 			return DialogueOptions.Reply.of(Spoken.key(T + "dice.gia"));
 		}
 		LEZIONI.put(p.getUUID(), new Lezione(day, Math.min(1, c.sere()), 0, -1));
-		TrapaniScheduler.later(10, server -> Pagine.mostra(p, "corso:"));
+		TrapaniScheduler.later(10, server -> Pagine.mostra(p, "corso_sera:"));
 		return new DialogueOptions.Reply(Spoken.key(T + "dice." + (c.fatto() ? "ripasso" : c.sere() == 0 ? "prima" : "seconda")), true);
 	}
 }

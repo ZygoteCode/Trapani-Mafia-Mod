@@ -51,7 +51,7 @@ final class Casa implements DialogueOptions.Provider {
 	static void register() {
 		DialogueOptions.register(new Casa());
 		Mamma.inPena = p -> Regole.permesso(Cosa.USO) && Taccuino.pensieri(p).passo() > 0;
-		Pagine.register("casa", new Pagine.Libro() {
+		Pagine.register("casa_ombre", new Pagine.Libro() {
 			@Override
 			public Pagina pagina(ServerPlayer p, String about) {
 				Detto d = DETTI.computeIfAbsent(p.getUUID(), k -> new Detto());
@@ -134,7 +134,7 @@ final class Casa implements DialogueOptions.Provider {
 			switch (t.passo()) {
 				case Pensieri.CHIEDE -> {
 					sms(p, mother, "sms.chiede");
-					Pagine.mostra(p, "casa:");
+					Pagine.mostra(p, "casa_ombre:");
 				}
 				case Pensieri.A_TAVOLA -> {
 					sms(p, mother, "sms.cena");
@@ -163,7 +163,7 @@ final class Casa implements DialogueOptions.Provider {
 			Taccuino.salva(p, t.cenato());
 			DETTI.put(p.getUUID(), new Detto());
 			p.sendSystemMessage(Component.translatable(T + "si_entra").withStyle(ChatFormatting.GOLD));
-			Pagine.mostra(p, "casa:tavola");
+			Pagine.mostra(p, "casa_ombre:tavola");
 		}
 	}
 
@@ -246,7 +246,7 @@ final class Casa implements DialogueOptions.Provider {
 		if (!id.equals("ombre_mamma") || !lei(p, r)) {
 			return null;
 		}
-		it.trapanimafia.core.TrapaniScheduler.later(10, server -> Pagine.mostra(p, "casa:porta"));
+		it.trapanimafia.core.TrapaniScheduler.later(10, server -> Pagine.mostra(p, "casa_ombre:porta"));
 		return new DialogueOptions.Reply(Spoken.key(T + "porta.dice"), true);
 	}
 }

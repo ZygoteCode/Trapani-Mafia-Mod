@@ -116,7 +116,7 @@ class MaloreTest {
 					Pagina p = PaginaLinea.di(l, false);
 					String hand = a == 2 ? "linea.serd.altro" : "linea.serd";
 					assertTrue(p.voci().stream().anyMatch(v -> v.testo().getContents().toString().contains(hand)), a + " " + b + " " + c);
-					assertTrue(p.voci().stream().anyMatch(v -> v.azione().equals("linea:numeri")));
+					assertTrue(p.voci().stream().anyMatch(v -> v.azione().equals("linea_ascolto:numeri")));
 					ways++;
 				}
 			}

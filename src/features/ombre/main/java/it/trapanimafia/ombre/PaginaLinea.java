@@ -27,17 +27,17 @@ final class PaginaLinea {
 				w.avviso(t("adesso")).tasto(Component.translatable("trapani_mafia.ombre.malore.adesso.118"), "aiuto:118");
 			}
 			for (int k = 0; k < Linea.RISPOSTE; k++) {
-				w.tasto(t("tu." + l.chiave() + "." + k), "linea:" + k);
+				w.tasto(t("tu." + l.chiave() + "." + k), "linea_ascolto:" + k);
 			}
-			return w.pagina("linea");
+			return w.pagina("linea_ascolto");
 		}
 		w.testo(t("fine." + l.passo())).riga().buono(t(l.altro() ? "serd.altro" : "serd"));
-		return w.piccolo(t("veri")).tasto(t("numeri"), "linea:numeri").pagina("linea/fine");
+		return w.piccolo(t("veri")).tasto(t("numeri"), "linea_ascolto:numeri").pagina("linea_ascolto/fine");
 	}
 
 	/** Nobody answers at this hour: a recorded voice says who does. */
 	static Pagina chiusa() {
-		return new Pagina.Penna().titolo(t("titolo")).disegno(voce(-1)).testo(t("chiusa")).piccolo(t("veri")).tasto(t("numeri"), "linea:numeri").pagina("linea/fine");
+		return new Pagina.Penna().titolo(t("titolo")).disegno(voce(-1)).testo(t("chiusa")).piccolo(t("veri")).tasto(t("numeri"), "linea_ascolto:numeri").pagina("linea_ascolto/fine");
 	}
 
 	/** Somebody with a headset by a lamp, the window with the lights of the town; the voice comes along the wire, a little farther at every question. {@code far} -1: the chair is empty. */

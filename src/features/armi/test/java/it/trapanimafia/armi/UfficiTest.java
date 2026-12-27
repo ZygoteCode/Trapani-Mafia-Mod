@@ -223,7 +223,7 @@ class UfficiTest {
 		for (int step = 0; step < Lezione.PASSI; step++) {
 			Set<Integer> places = new HashSet<>();
 			for (long seed = 0; seed < 60; seed++) {
-				Disegno d = Lezione.disegno(step, seed, "corso:figura/", -1);
+				Disegno d = Lezione.disegno(step, seed, "corso_armi:figura/", -1);
 				long touch = Disegno.legge(d.testo()).stream().filter(f -> f.tipo() == 'Z').count();
 				assertEquals(Lezione.chiede(step) ? 3 : 0, touch);
 				if (Lezione.chiede(step)) {

@@ -107,13 +107,13 @@ final class PaginaSedi {
 		Pagina.Penna w = new Pagina.Penna().titolo(v(topic, "titolo")).dato(Component.literal(Quale.ALBA.nome()), Component.empty()).testo(v(topic, "alba.0")).dato(Component.literal(Quale.ZAMPA.nome()), Component.empty()).testo(v(topic, "zampa.0"));
 		w.riga().piccolo(v(topic, "fascicolo"));
 		if (said) {
-			return w.piccolo(Component.translatable(Associazioni.T + "detto")).pagina("tavolo");
+			return w.piccolo(Component.translatable(Associazioni.T + "detto")).pagina("tavolo_armi");
 		}
 		w.avviso(Component.translatable(Associazioni.T + "chiede"));
 		for (int k : order) {
-			w.tasto(v(topic, "proposta." + k), "tavolo:propone/" + k);
+			w.tasto(v(topic, "proposta." + k), "tavolo_armi:propone/" + k);
 		}
-		return w.pagina("tavolo");
+		return w.pagina("tavolo_armi");
 	}
 
 	static Pagina verbale(String topic, int proposal) {
@@ -125,6 +125,6 @@ final class PaginaSedi {
 			Quale no = how == Esito.ALBA_NO ? Quale.ALBA : Quale.ZAMPA;
 			w.avviso(Component.translatable(Associazioni.T + "non_firma." + no.id())).dato(Component.literal(no.nome()), Component.translatable(Associazioni.T + "non_firma")).dato(Component.literal(no.altra().nome()), Component.translatable(Associazioni.T + "firma"));
 		}
-		return w.piccolo(Component.translatable(Associazioni.T + (how == Esito.FIRMA ? "nota.firma" : "nota.rinvio"))).pagina("tavolo");
+		return w.piccolo(Component.translatable(Associazioni.T + (how == Esito.FIRMA ? "nota.firma" : "nota.rinvio"))).pagina("tavolo_armi");
 	}
 }

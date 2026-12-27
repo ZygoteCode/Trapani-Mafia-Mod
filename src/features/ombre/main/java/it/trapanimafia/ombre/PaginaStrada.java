@@ -33,16 +33,16 @@ final class PaginaStrada {
 		String s = SeraCorso.T;
 		Pagina.Penna w = new Pagina.Penna();
 		if (l.finita()) {
-			return w.titolo(Component.translatable(s + (l.sera() == 0 ? "fine.prima.titolo" : "fine.seconda.titolo"))).disegno(l.sera() == 0 ? cosa(2) : passi(Corso.PASSI)).testo(Component.translatable(s + (l.sera() == 0 ? "fine.prima" : "fine.seconda"))).riga().piccolo(Component.translatable(s + "nota")).pagina("corso/fine");
+			return w.titolo(Component.translatable(s + (l.sera() == 0 ? "fine.prima.titolo" : "fine.seconda.titolo"))).disegno(l.sera() == 0 ? cosa(2) : passi(Corso.PASSI)).testo(Component.translatable(s + (l.sera() == 0 ? "fine.prima" : "fine.seconda"))).riga().piccolo(Component.translatable(s + "nota")).pagina("corso_sera/fine");
 		}
 		if (l.sera() == 0) {
 			String q = s + "cosa." + l.n();
 			w.titolo(Component.translatable(s + "titolo.prima", l.n() + 1, Corso.COSE)).disegno(cosa(l.n())).testo(Component.translatable(q));
 			if (l.detto() < 0) {
 				for (int k = 0; k < 3; k++) {
-					w.tasto(Component.translatable(q + "." + k), "corso:" + k);
+					w.tasto(Component.translatable(q + "." + k), "corso_sera:" + k);
 				}
-				return w.pagina("corso");
+				return w.pagina("corso_sera");
 			}
 			boolean right = l.detto() == Corso.GIUSTA[l.n()];
 			w.piccolo(Component.translatable(q + "." + l.detto())).riga();
@@ -51,7 +51,7 @@ final class PaginaStrada {
 			} else {
 				w.testo(Component.translatable(s + "quasi")).testo(Component.translatable(q + ".perche"));
 			}
-			return w.tasto(Component.translatable(s + "avanti"), "corso:avanti").pagina("corso/dopo");
+			return w.tasto(Component.translatable(s + "avanti"), "corso_sera:avanti").pagina("corso_sera/dopo");
 		}
 		w.titolo(Component.translatable(s + "titolo.seconda")).disegno(passi(l.n())).testo(Component.translatable(s + (l.n() == 0 && l.detto() < 0 ? "ordine" : l.detto() >= 0 ? "ordine.no" : "ordine.ancora"), Component.translatable(s + "passo." + Math.max(0, l.detto()))));
 		for (int k = 0; k < l.n(); k++) {
@@ -59,10 +59,10 @@ final class PaginaStrada {
 		}
 		for (int k : mixed) {
 			if (k >= l.n()) {
-				w.tasto(Component.translatable(s + "passo." + k), "corso:" + k);
+				w.tasto(Component.translatable(s + "passo." + k), "corso_sera:" + k);
 			}
 		}
-		return w.pagina("corso/passi");
+		return w.pagina("corso_sera/passi");
 	}
 
 	/** In the armchair: who has come in; how long; what comes after; how they go home. */
