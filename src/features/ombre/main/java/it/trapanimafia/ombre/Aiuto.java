@@ -26,7 +26,7 @@ final class Aiuto {
 				return switch (about) {
 					case "adesso" -> bad ? PaginaMalore.adesso(Malore.chiamato(p) || Malori.stato(p) > 1) : PaginaAiuto.indice(school, false, Taccuino.procedimento(p));
 					case "numeri" -> PaginaAiuto.numeri(Elenco.numeri(), school);
-					case "dove" -> PaginaAiuto.dove(Serd.sedi(), Serd.orari());
+					case "dove" -> PaginaAiuto.dove(Serd.sedi());
 					case "amico" -> PaginaMalore.amico(Taccuino.corso(p));
 					case "giro" -> PaginaPrevenzione.inGiro(Ombre.giorno(p), school);
 					case "come" -> school ? PaginaAiuto.indice(true, bad) : come(p);

@@ -18,11 +18,11 @@ import java.util.List;
 
 /**
  * The public service for the addictions (phase 27 [OS-33], phase 30 [DD-18]): in the five towns where there is one, a house on the avenue in the first, a small door in the others; somebody who listens, two evenings a week some chairs in a
- * ring. One does not have to say one's name. Nothing is told of substances: only that there is a place to go to, that it is free, and that people come out of it. Where each of them stands is a guess of the game.
+ * ring. One does not have to say one's name. Nothing is told of substances: only that there is a place to go to, that it is free, and that people come out of it. Where they are and when they are open is what the page of the health authority says, on the day written in the data; the houses, who is in them and the chairs are of the game.
  */
 public final class Serd {
-	/** One of its places: the town; its door; whether it is the large one. */
-	public record Sede(String id, String nome, int x, int z, int way, boolean grande) {
+	/** One of its places: the town; the real address, as the health authority writes it; its door here; whether it is the large one. */
+	public record Sede(String id, String nome, String indirizzo, int x, int z, int way, boolean grande) {
 		/** Where who listens sits: x, z, way. */
 		public int[] ascolta() {
 			if (grande) {
@@ -63,12 +63,18 @@ public final class Serd {
 		}
 		List<Sede> out = new ArrayList<>();
 		TerreniNostri.Terreno large = TerreniNostri.di(Uso.SERVIZIO);
-		out.add(new Sede("trapani", "Trapani", large.telaio().gateX(), large.telaio().gateZ(), large.telaio().verso() + 2 & 3, true));
+		out.add(new Sede("trapani", "Trapani", dati().get("trapani").getAsString(), large.telaio().gateX(), large.telaio().gateZ(), large.telaio().verso() + 2 & 3, true));
 		for (JsonElement e : dati().getAsJsonArray("sedi")) {
 			JsonObject o = e.getAsJsonObject();
-			out.add(new Sede(o.get("id").getAsString(), o.get("nome").getAsString(), o.get("x").getAsInt(), o.get("z").getAsInt(), o.get("way").getAsInt(), false));
+			out.add(new Sede(o.get("id").getAsString(), o.get("nome").getAsString(), o.get("indirizzo").getAsString(), o.get("x").getAsInt(), o.get("z").getAsInt(), o.get("way").getAsInt(), false));
 		}
 		return sedi = List.copyOf(out);
+	}
+
+	/** The day on which somebody has last looked the addresses up: «27/12/2026». */
+	public static String visto() {
+		String[] d = dati().get("data").getAsString().split("-");
+		return d[2] + "/" + d[1] + "/" + d[0];
 	}
 
 	/** The nearest to a place. */
@@ -81,8 +87,17 @@ public final class Serd {
 		return new int[] {s.x, s.z};
 	}
 
+	/** Every morning, and two afternoons a week. */
 	public static boolean aperto(long day, double hour) {
-		return Territorio.feriale(day) && Territorio.dentro(dati().getAsJsonArray("ore"), hour);
+		return Territorio.feriale(day) && (Territorio.dentro(dati().getAsJsonArray("ore"), hour) || pomeriggio(day) && Territorio.dentro(dati().getAsJsonArray("ore_pomeriggio"), hour));
+	}
+
+	private static boolean pomeriggio(long day) {
+		boolean today = false;
+		for (JsonElement e : dati().getAsJsonArray("pomeriggi")) {
+			today |= CityCalendar.weekday(day) == e.getAsInt();
+		}
+		return today;
 	}
 
 	/** Whether it is one of the evenings of the ring: from when to when. */
@@ -99,8 +114,17 @@ public final class Serd {
 		return Territorio.feriale(day) && CityCalendar.weekday(day) == dati().get("familiari").getAsInt() && hour >= 15 && hour < 17;
 	}
 
-	public static String orari() {
+	/** The hours of the mornings, of the two afternoons, of a day: «8:30-13:30». */
+	public static String mattina() {
 		return Territorio.orari(dati().getAsJsonArray("ore"));
+	}
+
+	public static String pomeriggi() {
+		return Territorio.orari(dati().getAsJsonArray("ore_pomeriggio"));
+	}
+
+	public static String orari(long day) {
+		return pomeriggio(day) ? mattina() + ", " + pomeriggi() : mattina();
 	}
 
 	/** The small ones: the large one is of the town itself. */
@@ -110,10 +134,14 @@ public final class Serd {
 
 	/** Every two seconds. */
 	static void presenza(ServerLevel city, long day, double hour) {
-		if (!aperto(day, hour)) {
+		boolean open = aperto(day, hour);
+		if (!open && !familiari(day, hour)) {
 			return;
 		}
 		for (Sede s : sedi()) {
+			if (!open && !s.grande) {
+				continue; // the afternoon of those at home is only in the first
+			}
 			double y = CityTerrain.standY(s.x, s.z);
 			int[] who = s.ascolta(), desk = s.sportello();
 			if (occupata.test(s.id)) {

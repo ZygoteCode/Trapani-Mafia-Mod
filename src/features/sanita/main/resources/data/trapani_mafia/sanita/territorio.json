@@ -43,13 +43,14 @@
 	},
 	"terapie": {"dialisi_ogni": 130, "cure_ogni": 150, "dalle": 7.5, "alle": 11.5, "attorno": 6000},
 	"serd": {
-		"_": "La sede di Trapani e' in city/terreni_nostri.json. I cinque comuni sono quelli in cui l'ASP ha un servizio; vie e orari sono un'ipotesi del gioco (fase 30 [DD-18]).",
-		"ore": [[8.5, 13], [15, 17.5]], "gruppo": [0, 3], "gruppo_ore": [19, 20.25], "familiari": 2,
+		"_": "Sedi e orari sono quelli veri, letti nel giorno scritto qui sulla pagina dell'ASP di Trapani (https://www.asptrapani.it/servizi/menu/dinamica.aspx?ID=19134, aggiornata il 16 luglio 2026) e ritrovati sulla mappa dell'Istituto superiore di sanita' (zerosostanze.iss.it/centri). I telefoni delle sedi non si scrivono: niente scherzi a chi lavora. La sede di Trapani e' in city/terreni_nostri.json, sul viale. Le quattro porte piccole stanno sul posto libero piu' vicino all'indirizzo: 'vero' e' il punto che gli da' la mappa dell'Istituto, in blocchi. Case e persone, le sedie in cerchio e il pomeriggio di chi sta accanto sono del gioco (fase 30 [DD-18]). Da riguardare a ogni rilascio.",
+		"data": "2026-12-27", "trapani": "Cittadella della Salute, Palazzo Tulipano, viale della Provincia 2, Casa Santa (Erice)",
+		"ore": [[8.5, 13.5]], "pomeriggi": [1, 3], "ore_pomeriggio": [[15, 17.5]], "gruppo": [0, 3], "gruppo_ore": [19, 20.25], "familiari": 4,
 		"sedi": [
-			{"id": "alcamo", "nome": "Alcamo", "x": 39063, "z": 4518, "way": 2, "verificato": false},
-			{"id": "marsala", "nome": "Marsala", "x": -1902, "z": 24540, "way": 2, "verificato": false},
-			{"id": "mazara_del_vallo", "nome": "Mazara del Vallo", "x": 6499, "z": 40303, "way": 1, "verificato": false},
-			{"id": "castelvetrano", "nome": "Castelvetrano", "x": 24073, "z": 38893, "way": 3, "verificato": false}
+			{"id": "alcamo", "nome": "Alcamo", "indirizzo": "Via Cernaia 8, Alcamo", "x": 39547, "z": 5034, "way": 0, "vero": [39471, 5027], "verificato": true},
+			{"id": "marsala", "nome": "Marsala", "indirizzo": "Ex ospedale San Biagio, via Colocasio, Marsala", "x": -7348, "z": 23658, "way": 3, "vero": [-7381, 23639], "verificato": true},
+			{"id": "mazara_del_vallo", "nome": "Mazara del Vallo", "indirizzo": "Via Furia Tranquillina 1, Mazara del Vallo", "x": 6371, "z": 41045, "way": 3, "vero": [6380, 41026], "verificato": true},
+			{"id": "castelvetrano", "nome": "Castelvetrano", "indirizzo": "Via Bonsignore 6, Castelvetrano", "x": 23647, "z": 38243, "way": 2, "vero": [23653, 38274], "verificato": true}
 		]
 	},
 	"vento": {"nome": "Vento Amico", "x": 3084, "z": -1090, "way": 1, "sosta": [3089.38, -1089.76, -7.8], "ore": [8, 18.5], "lezioni": 3, "dalle": 7, "fino": 17, "viaggi": 3, "attorno": 2600, "meta": 180000, "turni_grazie": [1, 5, 15]}

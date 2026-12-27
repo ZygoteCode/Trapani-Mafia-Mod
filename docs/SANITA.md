@@ -16,7 +16,23 @@ Codice in `src/features/sanita` (package `it.trapanimafia.sanita`), l'ultima del
 | I nomi dei presìdi: Sant'Antonio Abate, Paolo Borsellino, Abele Ajello, Vittorio Emanuele, Santo Spirito, B. Nagar; gli ospedali di comunità di Trapani, Marsala e Salemi | [D.A. n. 1533 del 30 dicembre 2025](https://www.regione.sicilia.it/index%2Ephp/system/files/2026-03/D.A.%20n.1533%20del%2030%20dicembre%202025.pdf), Regione Siciliana |
 | Edifici, porte, strade | OpenStreetMap |
 
-Restano ipotesi: quali ambulanze hanno il medico, quanto spesso manca, che cosa si cura in ogni ospedale, la cabina delle postazioni.
+Restano ipotesi: quali ambulanze hanno il medico, quanto spesso manca, la cabina delle postazioni, a che piano sta ogni reparto.
+
+### I reparti veri
+
+Letti il 27 dicembre 2026 sulle pagine dell'ASP di Trapani, aggiornate tra febbraio e settembre 2026. **Il gioco non è ancora allineato**: a Trapani e a Marsala quello che c'è è giusto, negli altri cinque ospedali ci sono meno reparti che nella realtà.
+
+| ospedale | reparti veri | nel gioco |
+|---|---|---|
+| Sant'Antonio Abate, Trapani | chirurgia, medicina, ortopedia e traumatologia, cardiologia con UTIC ed emodinamica, neurologia con stroke unit, rianimazione, ostetricia, pediatria, neonatologia con terapia intensiva, nefrologia e dialisi, oncologia, infettive, pneumologia, urologia, oculistica, otorino, dermatologia, chirurgia vascolare e pediatrica, medicina iperbarica, talassemia, neuroriabilitazione ([ASP](https://www.asptrapani.it/servizi/Menu/dinamica.aspx?ID=17704)) | sì |
+| Paolo Borsellino, Marsala | chirurgia, medicina, ortopedia, cardiologia con UTIC, rianimazione, ostetricia, pediatria e nido, neurologia, infettive, pneumologia, urologia, oculistica, otorino, chirurgia plastica e toracica, emodialisi, riabilitazione, oncologia ([ASP](https://www.asptrapani.it/servizi/Menu/dinamica.aspx?ID=17725)) | sì |
+| Abele Ajello, Mazara | chirurgia, medicina, ortopedia, cardiologia con UTIC, rianimazione, ostetricia, pediatria, neurologia, riabilitazione, radioterapia, ematologia, terapia del dolore ([ASP](https://www.asptrapani.it/servizi/Menu/dinamica.aspx?ID=17721)) | mancano chirurgia, rianimazione, neurologia |
+| Vittorio Emanuele II, Castelvetrano | chirurgia, medicina, ortopedia, cardiologia con UTIC, rianimazione, ostetricia, pediatria, neurologia, emodialisi, oculistica, oncologia, ematologia ([ASP](https://www.asptrapani.it/servizi/Menu/dinamica.aspx?ID=17724)) | mancano ostetricia, pediatria, neurologia |
+| San Vito e Santo Spirito, Alcamo | chirurgia, medicina, ortopedia, rianimazione, ginecologia, pediatria, urologia, cardiologia riabilitativa, lungodegenza ([ASP](https://www.asptrapani.it/servizi/Menu/dinamica.aspx?ID=17718)) | c'è solo medicina |
+| Vittorio Emanuele III, Salemi | medicina, geriatria, lungodegenza, riabilitazione, chirurgia di giorno; per le urgenze un presidio territoriale (PTE), non un pronto soccorso ([ASP](https://www.asptrapani.it/servizi/Menu/dinamica.aspx?ID=17723)) | manca la geriatria; il pronto soccorso è un'invenzione |
+| Bernardo Nagar, Pantelleria | chirurgia, medicina, ostetricia, pediatria, emodialisi, pronto soccorso ([ASP](https://www.asptrapani.it/servizi/Menu/dinamica.aspx?ID=17719)) | c'è solo medicina |
+
+Allineare vuol dire cambiare `reti` e `reparti` in `sanita/presidi.json`, i `piani` in `city/ospedali.json` e i `presidi` del CUP in `sanita/territorio.json`; poi `RepartiTest`, `SanitaTest`, `RetiTest`, e rifare le anteprime degli interni.
 
 ## La salute di un giocatore (`Condizione`, `ModelloSalute`, `Salute`, `SaluteServer`)
 - Venti condizioni in parole semplici (`condizioni.json`), ognuna con il numero del triage da 1 a 5. Una sola alla volta: conta la più grave.
@@ -119,11 +135,11 @@ Per tutto quello che non è da pronto soccorso. Le regole sono in `sanita/territ
 - **Il sangue** (`Donazione`, `Donatori`): al Sant'Antonio Abate e a Marsala dalle 8 alle 12, o sull'autoemoteca, quattro giorni l'anno (il giorno dei donatori è in giugno). Un anno di gioco è di 28 giorni, perciò i 90 giorni tra una donazione e l'altra diventano 7. Niente denaro: un'arancia, tre punti di reputazione, un messaggio qualche giorno dopo: è servito, non si dice a chi. «Goccia di Trapani» è inventata.
 - **Le terapie** (`TerapiaPeriodica`, `Poltrone`): alcuni residenti passano la mattina in poltrona, in dialisi tre volte la settimana o al day hospital una. Ci si siede accanto, si parla, li si accompagna a casa. È la parte più sobria: nessuno scherzo, nessun dettaglio.
 - **«Vento Amico»** (`VentoAmico`, `Passaggio`): i volontari che accompagnano in ospedale chi non ha nessuno. Una cabina vicino all'ospedale, un pulmino bianco e verde. Tre domande di buon senso, poi i turni: tre persone da prendere e riportare, guidando piano. Niente paga: gente che saluta. Il nome è inventato, cercato sul web il 26 dicembre 2026.
-- **Il servizio per le dipendenze** (`Serd`): una porta, qualcuno che ascolta, il gruppo il giovedì sera con chi ne è uscito. È gratis e non si dice il nome. Dov'è a Trapani non è stato trovato: sta su viale della Provincia per ipotesi, e la pagina lo dice.
+- **Il servizio per le dipendenze** (`Serd`): una porta, qualcuno che ascolta, il lunedì e il giovedì sera le sedie in cerchio. È gratis e non si dice il nome. L'indirizzo vero, trovato il 27 dicembre 2026 sulla [pagina dell'ASP](https://www.asptrapani.it/servizi/menu/dinamica.aspx?ID=19134), è la Cittadella della Salute, viale della Provincia 2, a Casa Santa: proprio il viale dove stava già la casa del gioco. Le quattro porte di Alcamo, Marsala, Mazara e Castelvetrano sono state spostate accanto ai loro indirizzi veri. Anche gli orari sono quelli veri.
 - **La febbre dell'inverno** gira da dicembre a febbraio: chi ha fatto il vaccino la prende di rado.
 
 ## I mestieri della sanità
-Sette mestieri (`sanita/mestieri.json`, `Mestiere`, `Curriculum`, `Carriere`), dalla pagina «Lavorare in sanità» dell'app Salute o chiedendo al portiere di un ospedale. Tutto è regola di gioco (`verificato: false`): nella realtà ci vogliono anni di studio, e la pagina lo dice. **Nessun mestiere chiede, o insegna, qualcosa di medicina o di volo.**
+Dieci mestieri, tre dalla fase 30 (`sanita/mestieri.json`, `Mestiere`, `Curriculum`, `Carriere`), dalla pagina «Lavorare in sanità» dell'app Salute o chiedendo al portiere di un ospedale. Tutto è regola di gioco (`verificato: false`): nella realtà ci vogliono anni di studio, e la pagina lo dice. **Nessun mestiere chiede, o insegna, qualcosa di medicina o di volo.**
 
 - **Come ci si arriva**: serve il certificato del medico di famiglia; per chi guida, la patente B. L'esame (`EsameSanita`) è di cultura generale sul territorio: quattordici domande su strade, isole, feste. Dopo un turno si riposa dieci ore.
 - **Operatore e infermiere** (`TurnoCorsia`): le consegne, il giro dei letti, il pranzo, un campanello, le lenzuola, chi si è perso all'ingresso. La barella si spinge davvero nei corridoi: se tocca il muro, chi c'è sopra lo dice.

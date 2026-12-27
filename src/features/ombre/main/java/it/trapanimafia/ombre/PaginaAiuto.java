@@ -42,8 +42,21 @@ final class PaginaAiuto {
 	/** The numbers that are real, each with who answers and when; and the one that is of the game. */
 	static Pagina numeri(java.util.List<Elenco.Numero> all, boolean school) {
 		Pagina.Penna w = new Pagina.Penna().titolo(t("parte.numeri"));
+		boolean lines = false;
 		for (Elenco.Numero n : all) {
-			w.testo(t("numero." + n.id())).dato(t("numero"), Component.literal(n.numero())).piccolo(t("numero." + n.id() + ".quando")).riga();
+			Component when = n.dalle().isEmpty() ? t("numero.sempre") : t("numero.quando", n.dalle(), n.alle());
+			if (!n.linea()) {
+				w.testo(t("numero." + n.id())).dato(t("numero"), Component.literal(n.numero())).piccolo(when).riga();
+				continue;
+			}
+			if (!lines) {
+				w.testo(t("numero.linee")); // the first of them: from the national number one gets to all of these
+				lines = true;
+			}
+			w.dato(t("numero." + n.id()), Component.literal(n.numero())).piccolo(when);
+		}
+		if (lines) {
+			w.riga();
 		}
 		if (!all.isEmpty()) {
 			w.avviso(t("numeri.veri", all.stream().map(Elenco.Numero::visto).max(java.util.Comparator.naturalOrder()).orElse("")));
@@ -54,13 +67,13 @@ final class PaginaAiuto {
 		return w.pagina("aiuto/numeri");
 	}
 
-	/** Where the public service is, town by town. */
-	static Pagina dove(java.util.List<Serd.Sede> all, String hours) {
-		Pagina.Penna w = new Pagina.Penna().titolo(t("parte.dove")).testo(t("dove.testo")).dato(t("dove.ore"), Component.literal(hours));
+	/** Where the public service is, town by town, and when it is open: as the health authority says, on the day on which somebody has read it. */
+	static Pagina dove(java.util.List<Serd.Sede> all) {
+		Pagina.Penna w = new Pagina.Penna().titolo(t("parte.dove")).testo(t("dove.testo")).dato(t("dove.ore"), Component.literal(Serd.mattina())).dato(t("dove.ore_pomeriggio"), Component.literal(Serd.pomeriggi())).riga();
 		for (Serd.Sede s : all) {
-			w.tasto(t("dove.portami", s.nome()), "aiuto:va/" + s.id());
+			w.testo(t("dove.nome", s.nome())).piccolo(Component.literal(s.indirizzo())).tasto(t("dove.portami", s.nome()), "aiuto:va/" + s.id());
 		}
-		return w.riga().piccolo(t("dove.nota")).pagina("aiuto/dove");
+		return w.riga().piccolo(t("dove.nota", Serd.visto())).pagina("aiuto/dove");
 	}
 
 	/** Four bars, plain: how clear one's head is, how much one misses it, how much strength is left, and the days, one small mark each. */

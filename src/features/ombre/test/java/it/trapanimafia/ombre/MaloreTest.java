@@ -79,10 +79,15 @@ class MaloreTest {
 	@Test
 	void theRealNumbers() throws Exception {
 		List<Elenco.Numero> all = Elenco.numeri();
-		assertEquals(List.of("emergenza", "dipendenze", "telefono_verde"), all.stream().map(Elenco.Numero::id).toList());
+		assertEquals(List.of("emergenza", "dipendenze", "telefono_verde", "gioco", "internet", "alcol"), all.stream().map(Elenco.Numero::id).toList());
+		for (Elenco.Numero n : all) { // whoever does not always answer says when
+			assertTrue(n.id().equals("emergenza") ? n.dalle().isEmpty() && n.alle().isEmpty() : (n.dalle() + n.alle()).matches("(\\d\\d:\\d\\d){2}") && n.dalle().compareTo(n.alle()) < 0, n.id());
+			assertEquals(!List.of("emergenza", "dipendenze").contains(n.id()), n.linea(), n.id());
+		}
 		all.forEach(n -> assertTrue(n.data().matches("20\\d\\d-\\d\\d-\\d\\d") && n.visto().matches("\\d\\d/\\d\\d/20\\d\\d"), n.id()));
 		JsonObject file = JsonParser.parseString(Files.readString(Path.of("src/features/ombre/main/resources/data/trapani_mafia/ombre/servizi.json"))).getAsJsonObject();
-		assertTrue(file.getAsJsonArray("numeri").size() > all.size(), "one is written there that nobody has looked up yet: it is not shown");
+		file.getAsJsonArray("numeri").get(3).getAsJsonObject().addProperty("verificato", false);
+		assertEquals(all.stream().filter(n -> n != all.get(3)).toList(), Elenco.numeri(file), "one that nobody has looked up may be written there: it is not shown");
 		file.getAsJsonArray("numeri").forEach(e -> e.getAsJsonObject().addProperty("verificato", false));
 		assertTrue(Elenco.numeri(file).isEmpty());
 		Set<String> shown = new HashSet<>();
@@ -171,7 +176,7 @@ class MaloreTest {
 		all.put("indice", PaginaAiuto.indice(false, false));
 		all.put("indice_male", PaginaAiuto.indice(false, true));
 		all.put("numeri", PaginaAiuto.numeri(Elenco.numeri(), false));
-		all.put("dove", PaginaAiuto.dove(it.trapanimafia.sanita.Serd.sedi(), "8:30-13:00, 15:00-17:30"));
+		all.put("dove", PaginaAiuto.dove(it.trapanimafia.sanita.Serd.sedi()));
 		all.put("linea_chiusa", PaginaLinea.chiusa());
 		for (int a = 0; a < 3; a++) {
 			Linea l = Linea.PRONTO;

@@ -258,6 +258,20 @@ class OmbreBaseTest {
 		}
 	}
 
+	/** Whoever plays may be anybody: no Italian line of this module tells them whether they are a man or a woman. */
+	@Test
+	void nobodyGuessesWhoIsPlaying() throws Exception {
+		var guess = java.util.regex.Pattern.compile("\\b(bentornat[oa]|benvenut[oa]|resta svegli[oa]|sei (stat|venut|mancat|andat|arrivat|cadut|rimast|stanc|sol|brav|stran|sicur|pront)[oa]|sono (stat|venut|andat|arrivat|stanc)[oa]|sono sol[oa](?=[.,!?»])|(?<!coscienza )(?<!voce )tranquill[oa](?=[.,!?»]))\\b",
+				java.util.regex.Pattern.CASE_INSENSITIVE | java.util.regex.Pattern.UNICODE_CHARACTER_CLASS);
+		for (var e : JsonParser.parseString(Files.readString(Path.of("src/features/ombre/main/lang/it_it.json"))).getAsJsonObject().entrySet()) {
+			if (e.getKey().contains(".storia.") || e.getKey().endsWith(".corso.dice.seconda")) {
+				continue; // somebody who tells their own story; a whole company
+			}
+			var m = guess.matcher(e.getValue().getAsString());
+			assertFalse(m.find(), () -> e.getKey() + ": " + m.group());
+		}
+	}
+
 	/** The invented names are in the second file and nowhere else: whoever has the mod alone does not read them (phase 30 [DD-48]). */
 	@Test
 	void theNamesAreOnlyInTheSecondFile() throws Exception {

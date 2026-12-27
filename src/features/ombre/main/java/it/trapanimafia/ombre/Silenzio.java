@@ -60,7 +60,7 @@ final class Silenzio implements DialogueOptions.Provider {
 		DialogueOptions.register(new Silenzio());
 		SetUps.register(Silenzio::cose);
 		Custodi.veduta("silenzio", 56, 14);
-		TalkOfTheTown.register(day -> permesso() && Perdita.silenzio(day) ? "ombre_silenzio" : null);
+		TalkOfTheTown.register(day -> !permesso() || !Perdita.silenzio(day) ? null : Perdita.saputo(day) ? "ombre_silenzio" : "ombre_silenzio_dopo");
 		Pagine.register("silenzio", new Pagine.Libro() {
 			@Override
 			public Pagina pagina(ServerPlayer p, String about) {

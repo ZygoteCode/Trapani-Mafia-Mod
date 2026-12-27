@@ -46,8 +46,6 @@ final class Passo implements DialogueOptions.Provider {
 	private static final double VEDE = 70, LI = 6;
 	/** How long after the hour of going home an evening is still finished. */
 	private static final double TARDI = 1.0;
-	/** Those of the four who sit. */
-	private static final int PANCHINE = 2;
 
 	/** An evening of somebody who has gone along. */
 	private static final class Sera {
@@ -58,6 +56,8 @@ final class Passo implements DialogueOptions.Provider {
 		/** What one has offered and they did not need; whether they have been answered, and at which tick; who is unwell. */
 		Bisogno no;
 		boolean fatto, detto;
+		/** Whether the one with the bag walks with them: with the first who has asked, that evening. */
+		final boolean insieme;
 		long quando;
 		UUID malato;
 
@@ -65,6 +65,7 @@ final class Passo implements DialogueOptions.Provider {
 			giorno = day;
 			giro = g;
 			chi = Uscita.stasera(day);
+			insieme = SERE.values().stream().noneMatch(o -> o.insieme && o.giorno == day && o.k < Uscita.SERA);
 		}
 	}
 
@@ -105,15 +106,22 @@ final class Passo implements DialogueOptions.Provider {
 		return Component.translatable(T + key, args);
 	}
 
-	/** Two of the four are sitting: somebody has put a bench there, or it has always been there. */
+	/** A bench for whoever of the four is sitting: somebody has put it there, or it has always been there. */
 	static List<SetUps.SetUp> panchine(long day) {
 		Giro g = Prevenzione.giro(day);
 		List<SetUps.SetUp> out = new ArrayList<>();
-		for (int k = 0; g != null && k < PANCHINE; k++) {
-			int[] at = g.posti().get(2 * k + 1);
-			out.add(new SetUps.SetUp("passo/panchina/" + g.id() + "/" + k, at[0], at[1], Prevenzione.oreStrada()[0] - 0.5, 24, () -> new Pieces().add("panchina_pietra", at[0], CityTerrain.standY(at[0], at[1]), at[1], at[2]).blocks()));
+		List<Integer> all = g == null ? List.of() : Uscita.stasera(day);
+		for (int k = 0; k < all.size(); k++) {
+			if (Uscita.siede(all.get(k))) {
+				out.add(panchina(g, k));
+			}
 		}
 		return out;
+	}
+
+	static SetUps.SetUp panchina(Giro g, int k) {
+		int[] at = g.posti().get(k + 1);
+		return new SetUps.SetUp("passo/panchina/" + g.id() + "/" + k, at[0], at[1], Prevenzione.oreStrada()[0] - 0.5, 24, () -> new Pieces().add("panchina_pietra", at[0], CityTerrain.standY(at[0], at[1]), at[1], at[2]).blocks());
 	}
 
 	private static String chiave(ServerPlayer p, int k) {
@@ -140,7 +148,7 @@ final class Passo implements DialogueOptions.Provider {
 		}
 		int[] at = g.via();
 		double y = CityTerrain.standY(at[0], at[1]);
-		if (SERE.values().stream().noneMatch(s -> s.giorno == day && s.k < Uscita.SERA)) {
+		if (SERE.values().stream().noneMatch(s -> s.insieme && s.giorno == day && s.k < Uscita.SERA)) {
 			Custodi.tiene(city, INSIEME, 60_000, Custodi.ADULTI, at[0], y, at[1], at[2], Abito.PASSO_ACCANTO, Accessorio.ZAINO_SOCCORSO, null, Gesto.CHIACCHIERA);
 		}
 		Custodi.tiene(city, RESTA, 60_000, Custodi.ADULTI, at[0] + 1, y, at[1] + 1, at[2] + 3 & 3, Abito.PASSO_ACCANTO, null, Accessorio.OPUSCOLO, Gesto.BRACCIA_CONSERTE);
@@ -161,7 +169,7 @@ final class Passo implements DialogueOptions.Provider {
 		if (s.k >= Uscita.SERA) {
 			return;
 		}
-		CittadinoEntity mate = Custodi.accompagna(city, INSIEME, p, Abito.PASSO_ACCANTO, Accessorio.ZAINO_SOCCORSO, null);
+		CittadinoEntity mate = s.insieme ? Custodi.accompagna(city, INSIEME, p, Abito.PASSO_ACCANTO, Accessorio.ZAINO_SOCCORSO, null) : null;
 		int[] at = s.giro.posti().get(s.k + 1);
 		int who = s.chi.get(s.k);
 		boolean unwell = Uscita.serve(who) == Bisogno.SOCCORSO;
@@ -315,10 +323,11 @@ final class Passo implements DialogueOptions.Provider {
 				if (!diPasso(r) || s != null || g == null) {
 					return null;
 				}
-				SERE.put(p.getUUID(), new Sera(day, g));
+				Sera mine = new Sera(day, g);
+				SERE.put(p.getUUID(), mine);
 				int[] at = g.posti().get(1);
 				TrapaniScheduler.later(10, server -> Pagine.portami(p, t("prossimo"), at[0], at[1]));
-				return new DialogueOptions.Reply(Spoken.key(T + (Taccuino.uscite(p).volte() == 0 ? "vieni" : "vieni.ancora")), true);
+				return new DialogueOptions.Reply(Spoken.key(T + (!mine.insieme ? "vieni.altri" : Taccuino.uscite(p).volte() == 0 ? "vieni" : "vieni.ancora")), true);
 			}
 			case "passo_chi" -> {
 				return diPasso(r) ? DialogueOptions.Reply.of(Spoken.key(T + "chi." + Math.floorMod(day + r.id().hashCode(), 3))) : null;

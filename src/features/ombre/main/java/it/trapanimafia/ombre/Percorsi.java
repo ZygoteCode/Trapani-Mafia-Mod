@@ -109,7 +109,7 @@ final class Percorsi implements DialogueOptions.Provider {
 			q = q.chiede(Taccuino.ora(p) < 12 ? day : day + 1);
 			Taccuino.salva(p, q);
 		}
-		sms(p, "sms.appuntamento", Agenda.data(q.prossimo()), Serd.orari());
+		sms(p, "sms.appuntamento", Agenda.data(q.prossimo()), Serd.orari(q.prossimo()));
 	}
 
 	private static void tasto(ServerPlayer p, String action) {
@@ -200,7 +200,7 @@ final class Percorsi implements DialogueOptions.Provider {
 		}
 		if (q.atteso(day) && q.prossimo() == day && hour >= 8.5 && hour < 12 && AVVISATO.getOrDefault(p.getUUID(), -1L) != day) {
 			AVVISATO.put(p.getUUID(), day);
-			sms(p, "sms.oggi", Serd.orari());
+			sms(p, "sms.oggi", Serd.orari(day));
 		}
 		if (hour >= 9.5 && hour < 20 && Ombre.di(p).ricaduto(day) && CADUTO.getOrDefault(p.getUUID(), -1L) != day && !Malore.sta(p)) {
 			CADUTO.put(p.getUUID(), day);

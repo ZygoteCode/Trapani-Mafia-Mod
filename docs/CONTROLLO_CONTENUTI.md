@@ -38,3 +38,20 @@ Le cinque domande della sezione 5.7 dello studio [MAFIA_E_ANTIMAFIA.md](studi/MA
 
 - Età consigliata 14+ nella schermata iniziale; modalità scuola con le organizzazioni spente (v0.3.0).
 - La satira colpisce verso l'alto: ogni battuta della radio sui capi è seguita da una contro-voce (comitato, sportello, doposcuola); nessuna battuta durante gli eventi di memoria e le processioni.
+
+## Droghe e dipendenze (fase 30, 27 dicembre 2026)
+
+| domanda | risposta | chi lo controlla |
+|---|---|---|
+| Si può imparare qualcosa? | No: nessuna sostanza vera, quantità, modo, effetto sul corpo, prezzo, luogo; nessun verbo di procedura | `OmbreBaseTest` su testi e dati in tre lingue |
+| Conviene mai dire di sì? | No, in niente: soldi, affetto, forze, tempo, lavoro | `SimulatoreTest`, diecimila vite |
+| Si può vendere, comprare, guadagnare? | No; quello che si trova non è nemmeno un oggetto | `SerataTest.nobodyEarns` |
+| Le organizzazioni ci guadagnano, o chi gioca con loro? | Nessun incarico, nessun grado, nessuna reputazione | `CittaTest`, su tutta la mod |
+| Ci sono minorenni? | Solo nel cortile di una scuola e al camper; mai in una scena di uso, offerta o consegna | `CittaTest`, sei censimenti |
+| C'è un'etichetta su chi ne soffre, o su un quartiere? | No; nemmeno in bocca a chi parla male | `CittaTest`, `PercorsoTest` |
+| Si offre qualcosa davanti a una chiesa, una scuola, un ospedale? | No | `CittaTest.theChurches`, `SerataTest` |
+| C'è qualcosa su cui scommettere? | No, in tutta la mod | `TempoTest` |
+| I due file si mescolano? | No | `controllaJar`, a ogni compilazione |
+| I numeri telefonici sono veri e controllati? | Sei, con le ore, il 27 dicembre 2026, sulla pagina dell'Istituto superiore di sanità. **Da rifare a ogni rilascio** | una persona: _da fare (nome, data)_ |
+| Indirizzi e orari dei servizi sono veri? | Sì, dalla pagina dell'ASP di Trapani, lo stesso giorno; case e persone sono del gioco ed è scritto. Nessun nome di chi ci lavora, nessun telefono delle sedi | una persona: _da fare (nome, data)_ |
+| L'ha letto chi lavora in un servizio per le dipendenze? | **Non ancora** | una persona: _da fare (nome, data)_ |

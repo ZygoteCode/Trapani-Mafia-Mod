@@ -29,6 +29,9 @@ final class Campagna {
 
 	/** What the Gazzetta says of it: the day itself, never an evening. */
 	static String notizia(long day) {
+		if (Regole.permesso(Regole.Cosa.STORIE) && Perdita.saputo(day)) { // before anything else
+			return Notizie.di(day);
+		}
 		if (Prevenzione.giornata(day)) {
 			return N + "giornata";
 		}
@@ -37,9 +40,6 @@ final class Campagna {
 			return N + "scuola|" + school.nome();
 		}
 		Prevenzione.Sosta s = Prevenzione.camper(day);
-		if (Regole.permesso(Regole.Cosa.STORIE) && Perdita.saputo(day)) {
-			return Notizie.di(day);
-		}
 		return s != null && s.dalle() < 12 ? N + "camper|" + s.nome() : Prevenzione.tema(day) != Prevenzione.tema(day - 1) ? N + "manifesti" : Regole.permesso(Regole.Cosa.STORIE) ? Notizie.di(day) : null;
 	}
 

@@ -15,7 +15,7 @@ import net.minecraft.server.level.ServerPlayer;
 
 import java.util.List;
 
-/** The afternoon of those at home (phase 30 [DD-25]): Wednesdays from three to five, in the large house. Four small stories in which one may cover, stay, or lose one's temper, and four lines to put on the fridge. Server thread. */
+/** The afternoon of those at home (phase 30 [DD-25]): Fridays from three to five (in the town's short calendar every other Wednesday is a holiday), in the large house. Four small stories in which one may cover, stay, or lose one's temper, and four lines to put on the fridge. Server thread. */
 final class Familiari implements DialogueOptions.Provider {
 	static final String T = "trapani_mafia.ombre.familiari.";
 

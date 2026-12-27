@@ -52,6 +52,7 @@ final class TuttoCiSta {
 		}
 		List<String> names = List.of(asked.split(","));
 		Map<String, java.util.Set<Long>> found = new TreeMap<>();
+		java.util.Set<Object> asleep = new java.util.HashSet<>(); // who needs a game that is going on
 		for (long day = 0; day < 28; day++) {
 			List<SetUps.SetUp> today = new ArrayList<>();
 			for (Object o : registrati("PROVIDERS")) {
@@ -60,6 +61,35 @@ final class TuttoCiSta {
 					today.addAll(some == null ? List.of() : some);
 				} catch (Throwable t) {
 					// it needs a game that is going on: said below
+				}
+			}
+			java.util.Set<Long> squares = new java.util.TreeSet<>();
+			for (SetUps.SetUp s : today) {
+				for (int k = 0; k < 4 && names.stream().anyMatch(s.id()::startsWith); k++) {
+					squares.add((long) Math.floorDiv(s.x() + (k % 2 * 2 - 1) * 40, 128) << 32 | Math.floorDiv(s.z() + (k / 2 * 2 - 1) * 40, 128) & 0xFFFFFFFFL);
+				}
+			}
+			for (Object o : registrati("AROUND")) { // the markets, the feasts, the works of the towns about them
+				for (long square : asleep.contains(o) ? java.util.Set.<Long>of() : squares) {
+					try {
+						List<SetUps.SetUp> some = null;
+						for (int t = 0; t < 40 && some == null; t++) {
+							some = ((SetUps.Around) o).of(day, (int) (square >> 32) * 128, (int) square * 128, 128);
+							if (some == null) {
+								Thread.sleep(25);
+							}
+						}
+						if (some == null) {
+							asleep.add(o);
+							break;
+						}
+						today.addAll(some);
+					} catch (InterruptedException e) {
+						throw e;
+					} catch (Throwable t) {
+						asleep.add(o);
+						break;
+					}
 				}
 			}
 			for (SetUps.SetUp s : today) {
@@ -80,6 +110,7 @@ final class TuttoCiSta {
 			}
 		}
 		found.forEach((what, days) -> System.out.println("CISTA " + what + " nei giorni " + days));
+		System.out.println("CISTA scontri: " + found.size() + ", senza partita non dicono niente " + asleep.stream().map(TuttoCiSta::nome).sorted().toList());
 	}
 
 	private static java.util.Set<Long> colonne(SetUps.SetUp s) {

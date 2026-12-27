@@ -113,7 +113,7 @@ final class PaginaStrada {
 	/** A street lamp, somebody under it, two waistcoats that have stopped; when it is done the light is a little wider. */
 	private static Disegno notte(int who, boolean done) {
 		int w = Disegno.LARGO;
-		boolean sits = who % 3 != 0, sea = who % 2 == 1;
+		boolean sits = Uscita.siede(who), sea = who % 2 == 1;
 		Disegno d = new Disegno(82).pieno(0, 0, w, 82, 0x1B2338);
 		if (sea) {
 			d.pieno(0, 36, w, 50, 0x22395A).pieno(152, 6, 163, 17, 0xF6F0D8).pieno(155, 38, 160, 39, 0xC9C2A0).pieno(149, 42, 166, 43, 0x8A9AB0).pieno(153, 46, 162, 47, 0xC9C2A0);

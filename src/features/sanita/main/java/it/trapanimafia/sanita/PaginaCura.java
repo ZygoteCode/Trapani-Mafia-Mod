@@ -140,11 +140,11 @@ final class PaginaCura {
 	}
 
 	static Pagina serd(boolean open) {
-		Pagina.Penna w = new Pagina.Penna().titolo(t("parte.serd")).testo(t("serd.testo")).dato(t("serd.orari"), Component.literal(Serd.orari())).piccolo(t("serd.gruppo"));
+		Pagina.Penna w = new Pagina.Penna().titolo(t("parte.serd")).testo(t("serd.testo")).dato(t("serd.orari"), Component.literal(Serd.mattina())).dato(t("serd.orari.pomeriggio"), Component.literal(Serd.pomeriggi())).piccolo(t("serd.gruppo"));
 		if (open) {
 			w.buono(t("serd.aperto"));
 		}
-		return w.tasto(t("serd.portami"), APP + ":cura/serd_li").piccolo(t("serd.nota")).pagina(APP + "/cura/serd");
+		return w.tasto(t("serd.portami"), APP + ":cura/serd_li").piccolo(t("serd.nota", Serd.sedi().getFirst().indirizzo(), Serd.visto())).pagina(APP + "/cura/serd");
 	}
 
 	/** Who is being hurt by somebody: the numbers that answer, true ones. */

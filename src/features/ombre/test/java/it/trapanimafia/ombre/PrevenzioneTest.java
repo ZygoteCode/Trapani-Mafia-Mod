@@ -185,6 +185,10 @@ class PrevenzioneTest {
 	@Test
 	void whereTheVanStands() {
 		List<Sosta> all = new ArrayList<>(Prevenzione.soste());
+		for (Sosta s : all) { // out in the province, on Saturdays, it is a short walk from the service of that town
+			Serd.Sede near = Serd.vicina(s.x(), s.z());
+			assertTrue(near.grande() || Math.hypot(near.x() - s.x(), near.z() - s.z()) < 130, s.id());
+		}
 		all.add(Prevenzione.camper(Prevenzione.quando(0, Prevenzione::giornata)));
 		for (Sosta s : all) {
 			int y = CityTerrain.standY((int) Math.floor(s.x()), (int) Math.floor(s.z()));
@@ -272,7 +276,10 @@ class PrevenzioneTest {
 				double far = Math.hypot(at[0] - before[0], at[1] - before[1]);
 				assertTrue(far > 20 && far < 70, "a few steps: " + far);
 			}
-			for (SetUps.SetUp s : Passo.panchine(day)) {
+			List<Integer> tonight = Uscita.stasera(day);
+			assertEquals(tonight.stream().filter(Uscita::siede).count(), Passo.panchine(day).size(), "a bench for each of those who sit");
+			for (int b = 0; b < Uscita.SERA; b++) { // there is room for it wherever they happen to be
+				SetUps.SetUp s = Passo.panchina(g, b);
 				int y = CityTerrain.standY(s.x(), s.z());
 				Set<Long> taken = new HashSet<>();
 				for (long c : colonne(s, y)) {

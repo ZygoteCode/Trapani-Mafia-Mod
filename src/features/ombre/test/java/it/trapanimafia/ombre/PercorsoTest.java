@@ -1,5 +1,6 @@
 package it.trapanimafia.ombre;
 
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
@@ -208,15 +209,45 @@ class PercorsoTest {
 		assertTrue(later[Punto.RICADUTA.ordinal()] > 0, "and it is true that one may fall");
 	}
 
+	/** Open when the health authority says so: every morning of the week, two afternoons; and the afternoon of those at home is one on which nobody else comes. */
+	@Test
+	void whenItIsOpen() {
+		assertEquals("8:30-13:30", Serd.mattina());
+		assertEquals("15:00-17:30", Serd.pomeriggi());
+		int families = 0, weeks = 0;
+		for (long day = 0; day < 400; day++) {
+			int w = CityCalendar.weekday(day);
+			boolean work = w < 5 && !CityCalendar.holiday(day);
+			assertEquals(work, Serd.aperto(day, 9) && Serd.aperto(day, 13.4), "day " + day);
+			assertFalse(Serd.aperto(day, 8.4) || Serd.aperto(day, 13.6) || Serd.aperto(day, 14.9) || Serd.aperto(day, 17.6) || Serd.aperto(day, 22));
+			assertEquals(work && (w == 1 || w == 3), Serd.aperto(day, 16), "day " + day);
+			assertEquals(w == 1 || w == 3 ? "8:30-13:30, 15:00-17:30" : "8:30-13:30", Serd.orari(day));
+			weeks += w == 4 ? 1 : 0;
+			if (Serd.familiari(day, 16)) {
+				assertFalse(Serd.aperto(day, 16));
+				families++;
+			}
+		}
+		assertEquals(weeks, families, "those at home have their afternoon every week: no holiday of the short calendar falls on it");
+		assertTrue(Serd.visto().matches("\\d\\d/\\d\\d/20\\d\\d"));
+	}
+
 	/** In the large house there is a place for each of them, with a floor under their feet. */
 	@Test
-	void theHouseOnTheAvenue() {
+	void theHouseOnTheAvenue() throws Exception {
 		List<Serd.Sede> all = Serd.sedi();
 		assertEquals(List.of("trapani", "alcamo", "marsala", "mazara_del_vallo", "castelvetrano"), all.stream().map(Serd.Sede::id).toList());
 		assertTrue(all.getFirst().grande() && all.stream().skip(1).noneMatch(Serd.Sede::grande));
 		for (Serd.Sede s : all) {
+			assertTrue(s.indirizzo().length() > 10 && s.indirizzo().contains(s.grande() ? "Erice" : s.nome()), s.id() + ": the real address: " + s.indirizzo());
 			assertEquals(s, Serd.vicina(s.x() + 40, s.z() - 60));
 			assertEquals(CityTerrain.standY(s.x(), s.z()), CityTerrain.standY(s.ascolta()[0], s.ascolta()[1]), s.id());
+		}
+		for (JsonElement e : JsonParser.parseString(Files.readString(Path.of("src/features/sanita/main/resources/data/trapani_mafia/sanita/territorio.json"))).getAsJsonObject().getAsJsonObject("serd").getAsJsonArray("sedi")) {
+			JsonObject o = e.getAsJsonObject();
+			Serd.Sede s = all.stream().filter(q -> q.id().equals(o.get("id").getAsString())).findFirst().orElseThrow();
+			double far = Math.hypot(s.x() - o.getAsJsonArray("vero").get(0).getAsInt(), s.z() - o.getAsJsonArray("vero").get(1).getAsInt());
+			assertTrue(far < 80, s.id() + ": beside its real address, not " + far + " steps away");
 		}
 		Set<Long> taken = new HashSet<>();
 		List<int[]> places = new ArrayList<>(List.of(Serd.punto(ServizioDipendenze.SPORTELLO), Serd.punto(ServizioDipendenze.ASCOLTA), Serd.punto(ServizioDipendenze.PARLA)));

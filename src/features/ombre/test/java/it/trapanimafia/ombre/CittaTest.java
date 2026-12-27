@@ -117,7 +117,7 @@ class CittaTest {
 			}
 			for (String l : new String[] {"it", "en", "scn"}) {
 				assertFalse(ETICHETTE.matcher(o.get(l).getAsString()).find(), o.get("id") + " " + l + ": " + o.get(l));
-				assertTrue(!topic.equals("ombre_silenzio") || !PARTICOLARI.matcher(o.get(l).getAsString()).find(), o.get("id") + ": " + o.get(l));
+				assertTrue(!topic.startsWith("ombre_silenzio") || !PARTICOLARI.matcher(o.get(l).getAsString()).find(), o.get("id") + ": " + o.get(l));
 			}
 			if (o.has("when") && o.getAsJsonObject("when").has("professions")) {
 				o.getAsJsonObject("when").getAsJsonArray("professions").forEach(p -> Profession.valueOf(p.getAsString()));
@@ -126,9 +126,10 @@ class CittaTest {
 				o.getAsJsonObject("when").getAsJsonArray("traits_any").forEach(t -> Trait.valueOf(t.getAsString()));
 			}
 		}
-		for (String t : new String[] {"ombre_aiuta", "ombre_evita", "ombre_sparla", "ombre_ripensa", "ombre_testardo", "ombre_grazie", "ombre_delusa", "ombre_cura", "ombre_ricaduta", "ombre_guarito", "ombre_insieme", "ombre_chiuso", "ombre_silenzio"}) {
+		for (String t : new String[] {"ombre_aiuta", "ombre_evita", "ombre_sparla", "ombre_ripensa", "ombre_testardo", "ombre_grazie", "ombre_delusa", "ombre_cura", "ombre_ricaduta", "ombre_guarito", "ombre_insieme", "ombre_chiuso", "ombre_silenzio", "ombre_silenzio_dopo"}) {
 			assertTrue(free.getOrDefault(t, 0) >= 2, t + ": whoever is asked has something to say");
 		}
+		assertTrue(linee().stream().filter(o -> o.get("topic").getAsString().equals("ombre_silenzio_dopo")).noneMatch(o -> o.get("it").getAsString().toLowerCase().contains("domani") || o.get("en").getAsString().toLowerCase().contains("tomorrow")), "on the days after there is no tomorrow at ten");
 		assertTrue(topics.get("ombre_aiuta") > topics.get("ombre_evita") + topics.get("ombre_sparla") / 2, "more ways of helping than of keeping away: " + topics);
 		for (String language : new String[] {ModLang.ITALIAN, ModLang.ENGLISH, ModLang.SICILIAN}) {
 			for (var e : JsonParser.parseString(Files.readString(Path.of("src/features/ombre/main/lang/" + (language.equals(ModLang.ITALIAN) ? "it_it" : language.equals(ModLang.ENGLISH) ? "en_us" : "scn_it") + ".json"))).getAsJsonObject().entrySet()) {

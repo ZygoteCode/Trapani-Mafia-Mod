@@ -33,6 +33,11 @@ final class Uscita {
 		return SERVE[meeting];
 	}
 
+	/** Whether they are sitting when one comes by: one waits for the first bus, one does not get up. */
+	static boolean siede(int meeting) {
+		return meeting == 1 || meeting == 2;
+	}
+
 	static boolean basta(int meeting, Bisogno what) {
 		return SERVE[meeting] == what || ANCHE[meeting] == what;
 	}

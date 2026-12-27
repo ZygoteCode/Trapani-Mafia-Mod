@@ -32,3 +32,4 @@ Modrinth: Adventure, Social, Worldgen (la città), Game Mechanics; loader Fabric
 4. `MigrazioniTest`: i salvataggi delle versioni precedenti si caricano.
 5. Il `CHANGELOG.md` della versione e le immagini della pagina (dalle anteprime in `reports/`).
 6. La prova su server dedicato (fase 33) richiede di accettare l'EULA di Minecraft: lo fa il proprietario, non il codice.
+7. **I numeri e i servizi veri**, da riguardare ogni volta sulla pagina di chi risponde: `data/trapani_mafia/ombre/servizi.json` ([Istituto superiore di sanità](https://www.iss.it/numeri-verdi)) e la voce `serd` di `data/trapani_mafia/sanita/territorio.json` ([ASP di Trapani](https://www.asptrapani.it/servizi/menu/dinamica.aspx?ID=19134)). Se qualcosa è cambiato si corregge lì; in ogni caso si aggiorna `data`, che il telefono mostra a chi gioca.

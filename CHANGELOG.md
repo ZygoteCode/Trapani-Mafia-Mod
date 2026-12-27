@@ -17,18 +17,19 @@
 - **Il corpo avvisa**: quaranta secondi prima si apre una pagina con due tasti, «Chiama il 118» e «Chiama casa». Vale la pena di premerne uno. E può succedere qualsiasi volta, anche la prima.
 - **La mattina dopo in ospedale**: una dottoressa con due bicchieri di tè ti fa una domanda sola, e una volta sola.
 - **La Linea Ascolto Drepano**: tra i contatti, dalle cinque a mezzanotte. Una voce calma, tre domande, e nessuna risposta sbagliata.
-- **Numeri veri**, con scritto il giorno in cui sono stati controllati, e «Un amico sta male»: quattro cose da fare, che valgono anche fuori dal gioco.
+- **Numeri veri**, con le ore in cui rispondono e il giorno in cui sono stati controllati: dipendenze, gioco d'azzardo, Internet, alcol. E gli indirizzi e gli orari veri dei cinque servizi della provincia.
+- **«Un amico sta male»**: quattro cose da fare, che valgono anche fuori dal gioco.
 - **Bruma**: un pastore con la pettorina, al porto, all'autostazione, al posto di blocco. Se ti si siede davanti, sa qualcosa. Puoi dirlo subito, o fare finta. A fine turno si fa accarezzare.
 - **Una mattina in banchina**: sei casse, un container aperto, la Finanza che aspetta. Guarda come si comporta Bruma e di' quale. In una c'è sempre un pecorino per la zia.
 - **Una lettera della Prefettura**: non un tribunale. Una scrivania con una pianta, tre domande, e la prima volta, se sei schietto, solo un consiglio. Poi la patente in un cassetto, o cinque firme al servizio per riaverla.
 - **Al volante quando non sei in te**: la macchina sbanda da sola e il freno arriva tardi. Al posto di blocco c'è una penna da seguire con gli occhi. A casa si torna in autobus.
 - **Un'inchiesta nuova**: un container più corto dentro che fuori, e una telefonata sul pesce in un giorno di mare grosso.
-- **Una casa sul viale**: il servizio per le dipendenze ha una sede vera, con le poltrone e la scatola di fazzoletti che nessuno nomina. Otto incontri. E altre quattro porte in provincia.
+- **Una casa sul viale**: il servizio per le dipendenze ha una sede vera, con le poltrone e la scatola di fazzoletti che nessuno nomina. Otto incontri. E altre quattro porte in provincia, accanto agli indirizzi veri.
 - **Otto sedie in cerchio**, il lunedì e il giovedì sera. Ogni volta una storia. Si parla, o si sta zitti e si aiuta a impilare le sedie.
 - **Casa Maestrale**: una casa in campagna con un cancello senza cancello. Orto, cucina, sedie da rimettere in piedi, una campana. L'ultima sera, sul nono gancio, c'è una tazza.
 - **Trenta giorni tra gli ulivi**: chi ce l'ha fatta riceve un messaggio dalla cooperativa. Mezza paga, pane intero.
 - **Un amico ti chiede cinquanta euro**. È l'inizio di una storia lunga un mese e mezzo: una panchina, una porta, una domenica con le arance. Qualunque cosa tu dica finisce a tavola. Cambia dove ti fanno sedere.
-- **Chi sta accanto** ha il suo pomeriggio, il mercoledì, e quattro righe da mettere sul frigorifero.
+- **Chi sta accanto** ha il suo pomeriggio, il venerdì, e quattro righe da mettere sul frigorifero.
 - **Se si ricade**, i giorni tornano a zero. La strada fatta no.
 - **Un camper color mare** gira per Trapani e per la provincia: opuscoli, arance e una ruota di legno piena di domande. Nessuno tiene il punteggio.
 - **Tre modi per dire di no**: tre mattine l'anno, nel cortile di una scuola, i ragazzi fanno le scenette e a te chiedono la battuta. Secca, spiritosa o sincera: funzionano tutte.

@@ -1,6 +1,6 @@
 # Roadmap
 
-Stato a v0.10.0 (2026-12-14); la v0.11.0 è in corso. ✅ fatto nel codice (nel gioco si guarda tutto nella fase 33) · 🟡 parziale · ⏳ da fare. Al 26 dicembre 2026 le fasi 0-28 non hanno più voci aperte, salvo quattro che non può chiudere chi scrive il codice: il server dedicato (EULA), la revisione del siciliano con chi lo parla, la rilettura dei fatti storici e due conferme sulla sanità (l'atto che intitola l'ospedale di Marsala, l'indirizzo del servizio per le dipendenze di Trapani).
+Stato a v0.10.0 (2026-12-14); la v0.11.0 è in corso. ✅ fatto nel codice (nel gioco si guarda tutto nella fase 33) · 🟡 parziale · ⏳ da fare. Al 27 dicembre 2026 le fasi 0-30 non hanno più voci aperte, salvo quelle che non può chiudere chi scrive il codice: il server dedicato (EULA), la revisione del siciliano con chi lo parla, la rilettura dei fatti storici, l'atto che intitola l'ospedale di Marsala, e una scelta del proprietario (alcol e fumo legale, [DD-45]). Si può invece fare subito, con dati ufficiali appena trovati, una voce nuova della fase 27: i reparti veri di cinque ospedali.
 
 Le fasi 9-17 vengono dagli studi del 14 dicembre 2026 in [docs/studi](studi/): i numeri tra parentesi quadre rimandano alle idee numerate di ciascuno studio. La qualità finale, prima fase 18, è ora l'ultima, la fase 33: il collaudo con l'autotest si fa alla fine di tutto. Le fasi 19-32 vengono dai quattordici studi del 20 dicembre 2026 (strade e logistica, provincia viva, casa, commercio, chiese e Caritas, politica, terra e impresa, vigili del fuoco, ospedali e 118, forze armate, armi civili, droghe e dipendenze, Capodanno, vita di tutti i giorni): 719 idee numerate, da fare dopo le fasi in corso. La roadmap si segue per intero: le fasi aggiunte non sostituiscono nessuna voce precedente.
 
@@ -746,6 +746,7 @@ La sanità trapanese come la vive chi ci abita: il 118, il pronto soccorso del S
 ✅ Ambulanza con il vano sanitario e quattro livree, automedica, barella, cabina del 118 [NC3-231].
 ✅ Arredi dell'ospedale nelle stanze dei sette presìdi, con targhe, tabelle dei reparti e insegne [NC3-232] (26 dicembre 2026).
 ✅ Elisoccorso, ambulanza marina ed elisuperfici con luci e manica a vento [NC3-233] (26 dicembre 2026).
+⏳ I reparti veri di Mazara, Castelvetrano, Alcamo, Salemi e Pantelleria: gli elenchi ufficiali dell'ASP sono stati trovati il 27 dicembre 2026 e stanno in [SANITA.md](SANITA.md#i-reparti-veri); nel gioco quei cinque ospedali ne hanno ancora meno del vero [OS-14, OS-15].
 
 ## Fase 28 — Forze armate, servizio militare e servizio civile ✅ finita nel codice il 26 dicembre 2026 (richiesta del 20 dicembre 2026; da [studi/FORZE_ARMATE_SERVIZIO.md](studi/FORZE_ARMATE_SERVIZIO.md) [FA])
 
@@ -835,7 +836,7 @@ Un modulo con interruttori (`armi.*`, spento nella build pubblica e nella modali
 **Scelte fatte senza aspettare** (le domande della sezione 6 dello studio, da confermare o cambiare): il modulo sta nello stesso file della mod, spento nel jar pubblicato, e si sceglie quando si crea un mondo; con la modalità scuola non c'è mai [1]. Contro le persone mai: `harmToPeople` si scrive solo a mano, e anche acceso nessuno si fa male, resta il reato che toglie armi e licenze [2]. La cacciagione si cucina e si regala, non si vende [3]. Gli animali cacciabili sono quelli della domanda, le specie tutelate ci sono solo per essere guardate [4]. Sezione di tiro, circolo del piattello e armerie sono luoghi inventati [5]. Nelle gare si vince solo stima [6]. Cinque cicli di gioco per cinque anni [7]. Cinque giorni di memoria chiudono tutto [8]. La fondina si vede, sempre chiusa [9].
 **Resta fuori**: i pantani di contrada Pozzillo fra le riserve; una ricetta trapanese per i tordi, che non è stata trovata; un genitore che porta in braccio un figlio; la durata vera del decreto di guardia giurata. Il siciliano dei dialoghi è da far rivedere; prezzi, multe, tempi e punteggi sono `verificato: false`.
 
-## Fase 30 — Droghe e dipendenze 🟡 (in corso dal 27 dicembre 2026, [OMBRE.md](OMBRE.md); richiesta del 20 dicembre 2026; da [studi/DROGHE_DIPENDENZE.md](studi/DROGHE_DIPENDENZE.md) [DD])
+## Fase 30 — Droghe e dipendenze ✅ nel codice (27 dicembre 2026, da vedere nel gioco, [OMBRE.md](OMBRE.md); richiesta del 20 dicembre 2026; da [studi/DROGHE_DIPENDENZE.md](studi/DROGHE_DIPENDENZE.md) [DD])
 
 **Interruttori, stato e regole** [DD-1-12]
 
@@ -873,7 +874,7 @@ Un modulo con interruttori (`armi.*`, spento nella build pubblica e nella modali
 
 ✅ (27 dicembre 2026, v0.11.0: `Stato.ricaduto`, `Gruppo`, `Cerchio`) La ricaduta: i giorni a zero, nove decimi della strada restano, tre passi piccoli la mattina dopo [DD-22]. Le sedie in cerchio, due sere a settimana, otto storie [DD-23].
 
-✅ (27 dicembre 2026, v0.11.0: `Borsa`, `Reinserimento`, `Vicino`, `Familiari`, `CentroAscolto.ANCHE`) La borsa lavoro tra gli ulivi di «Terra Ritrovata» [DD-24]. Lo sportello per chi sta accanto, il mercoledì [DD-25]. Il centro di ascolto della Caritas che sa dove mandare [DD-26].
+✅ (27 dicembre 2026, v0.11.0: `Borsa`, `Reinserimento`, `Vicino`, `Familiari`, `CentroAscolto.ANCHE`) La borsa lavoro tra gli ulivi di «Terra Ritrovata» [DD-24]. Lo sportello per chi sta accanto, il venerdì [DD-25]. Il centro di ascolto della Caritas che sa dove mandare [DD-26].
 
 ✅ (27 dicembre 2026, v0.11.0: `Amico`, `Storia`, `PaginaAmico`) La storia di un amico in dieci scene, per il livello «Racconto»: 59.049 strade, tutte arrivano alla stessa tavola [DD-21, DD-25, DD-35].
 
@@ -916,6 +917,8 @@ Un modulo con interruttori (`armi.*`, spento nella build pubblica e nella modali
 ✅ (27 dicembre 2026, v0.11.0: `Fortuna`, `Venti`, `PaginaFortuna`) L'azzardo, solo come storia e come cura: sei scene che cominciano con venti euro e finiscono con due caffè contati al centesimo; nella mod non c'è niente su cui scommettere, e un test lo controlla ovunque [DD-44].
 
 ⏸ Alcol e fumo legale: fuori, perché la scelta è del proprietario (domanda 4 dello studio) [DD-45].
+
+**Resta fuori**: tutto quello che si può sapere solo dentro il gioco (fase 33); la prova su un server vero con due giocatori; la lettura dei testi da parte di chi lavora in un servizio e di chi parla siciliano; il parere di Modrinth e CurseForge. Numeri telefonici, indirizzi e orari dei servizi sono veri (Istituto superiore di sanità e ASP di Trapani, 27 dicembre 2026) e vanno ricontrollati a ogni rilascio. Le percentuali (18 per mille, 49 su 100) sono del gioco e di nessuna statistica.
 
 ## Fase 31 — La notte di San Silvestro ⏳ (richiesta del 20 dicembre 2026; da [studi/CAPODANNO_BOTTI.md](studi/CAPODANNO_BOTTI.md) [CB])
 

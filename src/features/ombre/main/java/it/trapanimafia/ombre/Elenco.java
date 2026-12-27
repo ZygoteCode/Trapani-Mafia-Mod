@@ -11,8 +11,11 @@ import java.util.List;
  * has not been is not here at all. Pure.
  */
 final class Elenco {
-	/** @param quando the hours, as they are written on the page of who answers; {@code data} the day on which it was looked up, year-month-day */
-	record Numero(String id, String numero, String data) {
+	/**
+	 * @param dalle from when somebody answers and {@code alle} until when, Monday to Friday; empty for one that always does
+	 * @param linea whether it is one of the direct lines the national number leads to; {@code data} the day on which it was looked up, year-month-day
+	 */
+	record Numero(String id, String numero, String dalle, String alle, boolean linea, String data) {
 		/** «27/12/2026». */
 		String visto() {
 			String[] d = data.split("-");
@@ -33,7 +36,9 @@ final class Elenco {
 		for (JsonElement e : file.getAsJsonArray("numeri")) {
 			JsonObject o = e.getAsJsonObject();
 			if (o.get("verificato").getAsBoolean() && o.has("data")) {
-				out.add(new Numero(o.get("id").getAsString(), o.get("numero").getAsString(), o.get("data").getAsString()));
+				var hours = o.getAsJsonArray("ore");
+				out.add(new Numero(o.get("id").getAsString(), o.get("numero").getAsString(), hours == null ? "" : hours.get(0).getAsString(), hours == null ? "" : hours.get(1).getAsString(), o.has("linea") && o.get("linea").getAsBoolean(),
+						o.get("data").getAsString()));
 			}
 		}
 		return List.copyOf(out);

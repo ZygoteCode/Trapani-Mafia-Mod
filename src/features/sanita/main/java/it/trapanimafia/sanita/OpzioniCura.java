@@ -275,7 +275,7 @@ final class OpzioniCura implements DialogueOptions.Provider {
 				return DialogueOptions.Reply.of(Spoken.key(V + "dice.chi." + one % 2));
 			}
 			case "serd/0", "serd/1", "serd/2" -> {
-				return r("serd.dice." + what.charAt(5), Serd.orari());
+				return r("serd.dice." + what.charAt(5), Serd.mattina(), Serd.pomeriggi());
 			}
 			case "uscito" -> {
 				return r("serd.uscito." + one % 2);

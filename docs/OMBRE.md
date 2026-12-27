@@ -34,7 +34,7 @@ Le dipendenze come le racconta un film maturo, non come le spiega un manuale: so
 
 ## Il catalogo [DD-2]
 
-Sei nomi in tre famiglie inventate per il gioco: la calma, la sveglia, la visione. Di ognuno si sa come si chiama, quanti secondi dura sullo schermo, quanti ne dura la caduta, quanto manca dopo, in che cosa è avvolto. **Il file non ha posto per altro**: con un campo in più viene rifiutato. I nomi sono stati cercati in rete e non risultano gergo di niente.
+Sei nomi in tre famiglie inventate per il gioco: la calma, la sveglia, la visione. Di ognuno si sa come si chiama, quanti secondi dura sullo schermo, quanti ne dura la caduta, quanto manca dopo, in che cosa è avvolto. **Il file non ha posto per altro**: con un campo in più viene rifiutato. I sei nomi sono stati cercati in rete il 27 dicembre 2026 e non risultano gergo né marchio di niente.
 
 ## Come si sta [DD-3, DD-4]
 
@@ -111,7 +111,7 @@ Un caso in più per chi indaga: un container più corto dentro che fuori. Si seg
 
 ## Il servizio per le dipendenze [DD-18, DD-26]
 
-Esiste davvero, in cinque città della provincia. **Dove sta nel gioco è un'ipotesi**: a Trapani una casa bassa sul viale, con sala d'attesa, bancone senza vetro, una stanza con due poltrone e una con otto sedie; ad Alcamo, Marsala, Mazara e Castelvetrano una porta piccola. Lunedì-venerdì, 8:30-13 e 15-17:30.
+Esiste davvero, in cinque città della provincia (e a Pantelleria). **Indirizzi e orari sono quelli veri**, dalla [pagina dell'ASP di Trapani](https://www.asptrapani.it/servizi/menu/dinamica.aspx?ID=19134) guardata il 27 dicembre 2026; case e persone sono del gioco. A Trapani una casa bassa sul viale della Provincia, davanti ai padiglioni della Cittadella della Salute, con sala d'attesa, bancone senza vetro, una stanza con due poltrone e una con otto sedie; ad Alcamo, Marsala, Mazara e Castelvetrano una porta piccola, sul posto libero più vicino al punto che la mappa dell'Istituto superiore di sanità dà per quell'indirizzo: a 21 passi a Mazara, 32 a Castelvetrano, 38 a Marsala, 76 ad Alcamo, dove via Cernaia ha solo case attaccate e la porta sta nella piazza accanto. Dal lunedì al venerdì, 8:30-13:30; il martedì e il giovedì anche 15-17:30. Le sedie in cerchio e il pomeriggio di chi sta accanto (venerdì 15-17) sono del gioco. I telefoni delle sedi non si scrivono da nessuna parte: chi lavora lì non deve ricevere scherzi.
 
 - **Otto incontri**, a tre giorni l'uno dall'altro: accoglienza, due per conoscersi, il patto, quattro per dire come va. Tre risposte ogni volta, nessuna sbagliata.
 - **Il patto** ha tre righe. Due le scrivono loro. La terza la scegli tu, e conta: una sera a settimana al gruppo, dirlo a casa, non passare più da certe strade.
@@ -141,7 +141,7 @@ Chi arriva in fondo agli otto incontri o a Casa Maestrale riceve un messaggio da
 
 ## Chi sta accanto [DD-25]
 
-Il mercoledì, 15-17, a Trapani: quattro scene piccole (i soldi, la telefonata del capo, la mezzanotte, «smetto da lunedì»). Si può coprire, restare o perdere la pazienza. «Nessuna era sbagliata: era stanchezza.» Si esce con quattro righe per il frigorifero.
+Il venerdì, 15-17, a Trapani (era il mercoledì, ma nel calendario corto della città Pasqua e Sant'Alberto cadono sempre di mercoledì: ne saltava uno su due): quattro scene piccole (i soldi, la telefonata del capo, la mezzanotte, «smetto da lunedì»). Si può coprire, restare o perdere la pazienza. «Nessuna era sbagliata: era stanchezza.» Si esce con quattro righe per il frigorifero.
 
 ## La storia di un amico [DD-21, DD-25, DD-35]
 
@@ -159,7 +159,7 @@ La mattina dopo una ricaduta si apre una pagina: i giorni tornano a zero, la str
 
 Dal livello «Racconto» in su, e mai in modalità scuola per quello che riguarda le persone.
 
-**Che cosa se ne dice** (`Parola`, `Dicerie`). Alla domanda sulla casa del viale ognuno risponde a modo suo: 49 su 100 aiutano, 33 evitano, 18 sparlano. Conta il mestiere (chi vede la gente per lavoro sa come va) e conta il carattere, **mai il quartiere**. Si può rispondere: «potrebbe capitare a chiunque» fa ripensare circa metà di chi è contrario. «Meglio starne alla larga» non rende niente e qualcuno ha sentito. Settantacinque battute in `dialogue/ombre_citta.json`; `CittaTest` controlla che anche chi è cattivo non usi mai un'etichetta.
+**Che cosa se ne dice** (`Parola`, `Dicerie`). Alla domanda sulla casa del viale ognuno risponde a modo suo: 49 su 100 aiutano, 33 evitano, 18 sparlano. Conta il mestiere (chi vede la gente per lavoro sa come va) e conta il carattere, **mai il quartiere**. Si può rispondere: «potrebbe capitare a chiunque» fa ripensare circa metà di chi è contrario. «Meglio starne alla larga» non rende niente e qualcuno ha sentito. Ottantadue battute in `dialogue/ombre_citta.json`; `CittaTest` controlla che anche chi è cattivo non usi mai un'etichetta.
 
 **Chi si confida** (`Confidenze`). Chi c'è passato lo dice solo a chi ha la sua fiducia (30 su 100), non più di una volta ogni tre giorni. Niente, a vederlo, lo distingue dagli altri. A chi ci è ricaduto si può dire «ci andiamo insieme»: per un mese torna tra quelli che si curano, e la mattina dopo scrive.
 
@@ -194,7 +194,7 @@ Tutto in `ombre/prevenzione.json`: giorni, orari, posti. Sono regole del gioco. 
 | cosa | quando | dove |
 |---|---|---|
 | il camper | martedì e giovedì 16-20, venerdì 17-21 | Piazza Vittorio Emanuele, Piazza Scarlatti, Lungomare Dante Alighieri |
-| il camper in provincia | sabato 10-14, un comune per volta | Alcamo, Marsala, Mazara del Vallo, Castelvetrano |
+| il camper in provincia | sabato 10-14, un comune per volta | Alcamo (piazza Ciullo), Marsala (via Colocasio), Mazara del Vallo (via Furia Tranquillina), Castelvetrano (piazza Principe di Piemonte): sempre a due passi dal servizio |
 | la mattina a scuola | tre l'anno (febbraio, giugno, ottobre), 10-11:30 | quattro cortili, a turno |
 | il sabato di giugno | il 27 giugno, 18-21; il messaggio alle 20 | Piazza Vittorio Emanuele |
 | Passo Accanto | venerdì e sabato 21-23 | via Torrearsa, Lungomare |
@@ -234,8 +234,8 @@ Prima sera, tre cose: guardarsi intorno e fare spazio, chiamare e non riattaccar
 
 Sul telefono, a ogni livello, anche a scuola (dove non c'è «Come stai»). Chi la apre quando non sta bene trova prima una cosa sola da fare.
 
-- **Parlare con qualcuno**: i numeri **veri**, da `ombre/servizi.json`. Uno compare solo con `verificato: true` e il giorno del controllo, e la pagina scrive quel giorno. Il 27 dicembre 2026: 112, numero verde nazionale per le dipendenze 800 940 789, Telefono Verde Droga 800 186 070. Il Telefono Verde Alcol sta nel file ma non si vede, perché nessuno l'ha ancora ricontrollato. **Vanno riguardati a ogni rilascio.**
-- **Dove sono i servizi**: le cinque sedi, con «Portami». I comuni sono veri, le vie e gli orari sono un'ipotesi del gioco, ed è scritto.
+- **Parlare con qualcuno**: i numeri **veri**, da `ombre/servizi.json`. Uno compare solo con `verificato: true` e il giorno del controllo, e la pagina scrive quel giorno. Il 27 dicembre 2026, sulla [pagina dell'Istituto superiore di sanità](https://www.iss.it/numeri-verdi): 112; numero nazionale per le dipendenze 800 940 789, dalle 10 alle 19:30, da cui si arriva a tutte le altre linee; Telefono Verde Droga 800 186 070 (stesse ore), gioco d'azzardo 800 558 822 (10–16), Internet e nuove tecnologie 800 940 717 (13–19:30), alcol 800 632 000 (10–16). Le ore stanno nei dati: se cambiano si cambia un file solo. **Vanno riguardati a ogni rilascio.**
+- **Dove sono i servizi**: le cinque sedi, con l'indirizzo **vero** e «Portami». Indirizzi e orari vengono dalla [pagina dell'ASP](https://www.asptrapani.it/servizi/menu/dinamica.aspx?ID=19134) e tornano con la [mappa dell'Istituto superiore di sanità](https://zerosostanze.iss.it/centri); la pagina scrive il giorno del controllo. Le case e le persone sono del gioco.
 - **Il mio percorso**: a che punto sei, il prossimo incontro, le sere in cerchio, un appuntamento in un minuto.
 - **Un amico sta male**: chiama, resta con lui, parlagli, fai venire chi arriva. A chi soccorre si dice la verità.
 - **Linea Ascolto Drepano**: inventata, tra i contatti, dalle 17 a mezzanotte. Una voce calma, tre domande, tre risposte ciascuna e nessuna sbagliata: ventisette strade, tutte finiscono con una mano tesa e con i numeri veri.
@@ -257,6 +257,24 @@ Il sabato e la domenica mattina, dove la sera prima c'era gente: una scatola di 
 ## Le inquadrature [DD-6]
 
 Una scala con le cassette della posta, una panchina davanti alle isole, una stanza con la luce della strada che passa dalla persiana. In terra c'è sempre un telefono che si illumina: qualcuno sta chiamando. Con `Esc` la scena si lascia.
+
+## Scelte prese, da confermare
+
+Le undici domande dello studio. Finché il proprietario non dice altro, vale questo.
+
+| domanda | com'è adesso |
+|---|---|
+| livello iniziale e modulo | «Racconto»; l'uso sta in un secondo file, spento |
+| età | 14+ il file principale, 18+ «Ombre» |
+| le inquadrature | uno stacco, mai un gesto; i quattro secondi del livello «Pieno» ci sono |
+| alcol e fumo | fuori |
+| azzardo | solo una storia, mai giocabile |
+| numeri veri | sei, mostrati con le ore e il giorno del controllo; **da ricontrollare a ogni rilascio** |
+| nomi delle sostanze | «Sciàuru grigio», «Acqua ferma», «Zàgara nera», «Sette scirocchi», «Velo di tufo», «Luna storta» |
+| morte del personaggio | non c'è: uno schermo nero dice che cosa sarebbe stato |
+| chi gioca e il crimine | nessuno può vendere niente, nemmeno per perderci |
+| Modrinth e CurseForge | scrivere alla moderazione tocca al proprietario |
+| sedi e orari dei servizi | veri, dalla pagina dell'ASP di Trapani, con il giorno del controllo; **da ricontrollare a ogni rilascio**. Nessun telefono delle sedi |
 
 ## Dove guardare nel codice
 
