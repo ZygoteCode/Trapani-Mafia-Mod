@@ -61,6 +61,29 @@ public final class GozzoRegataEntity extends Entity {
 		return a >= 0 && a < Corsa.Atto.values().length ? Corsa.Atto.values()[a] : Corsa.Atto.FERMO;
 	}
 
+	/** Whether one of us has the last thwart: whoever was there is not drawn (phase 32 [NC3-111]). */
+	public boolean ospite() {
+		return !getPassengers().isEmpty();
+	}
+
+	@Override
+	protected boolean canAddPassenger(Entity passenger) {
+		return getPassengers().isEmpty();
+	}
+
+	@Override
+	public boolean canBeCollidedWith(Entity other) {
+		return false;
+	}
+
+	/** On the last thwart, their back to the bow, as one rows. */
+	@Override
+	protected void positionRider(Entity passenger, MoveFunction move) {
+		double yaw = Math.toRadians(getYRot()), back = 22 / 16.0;
+		move.accept(passenger, getX() + Math.sin(yaw) * back, getY() + 0.62 - 0.6, getZ() - Math.cos(yaw) * back);
+		passenger.setYBodyRot(getYRot() + 180);
+	}
+
 	/** Puts it where it is in this tick. */
 	public void keep(double x, double y, double z, float yaw) {
 		kept = tickCount;

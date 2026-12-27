@@ -420,7 +420,7 @@ final class Shops {
 				tables("tavolo_quadri", "sedia_impagliata", Math.min(8, size / 7), true);
 				picture();
 			}
-			case COUNTERS, TOWNHALL -> {
+			case COUNTERS, TOWNHALL, SPORTELLI -> {
 				windows(trade == Trade.TOWNHALL);
 				plant();
 			}
@@ -453,6 +453,9 @@ final class Shops {
 			case SCHOOL -> classroom();
 			case GYM -> {
 				reception(null);
+				if (size >= 34) { // the mat of the evening courses (phase 32 [NC3-110]): in the middle, before the rest takes the room
+					f.place("tatami", false, (i, d) -> 1 + (f.beside(i, d) ? 0 : 2));
+				}
 				for (int k = 0; k < Math.min(24, size / 9 + 1); k++) {
 					f.place(k % 3 == 2 ? "panca_pesi" : "cyclette", k % 2 == 0, (i, d) -> 2);
 				}
@@ -819,6 +822,8 @@ final class Shops {
 		if (flags) {
 			alone("bandiere_ufficio", 1);
 			f.hang("bacheca", 2, (i, d) -> 1);
+		} else if (in.trade == Trade.SPORTELLI) {
+			f.hang("bacheca", 2, (i, d) -> 1);
 		} else {
 			f.place("bancomat", true, (i, d) -> 5 - f.away(i) * 0.5);
 		}
@@ -996,7 +1001,7 @@ final class Shops {
 				walls("scaffale_farmacia", Math.min(8, size / 4));
 				alone("scatoloni", 2);
 			}
-			case OFFICE, COUNTERS, TOWNHALL, POLICE, COURT -> {
+			case OFFICE, COUNTERS, TOWNHALL, POLICE, COURT, SPORTELLI -> {
 				if (trade == Trade.POLICE) {
 					f.board("lavagna_indagini");
 				}

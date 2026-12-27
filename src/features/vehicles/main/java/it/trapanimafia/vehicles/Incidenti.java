@@ -84,8 +84,17 @@ public final class Incidenti implements DialogueOptions.Provider {
 	static final double FLEE = 40, TALK = 8;
 	static final int VIGILE_TICKS = 900, WAIT_TICKS = 4800, AFTER = 160, SCENE_TICKS = 2400, SCENE_VIGILE = 700, PIN = 9000;
 
+	/** What a crash one has caused costs, by the policy of the vehicle one was driving (phase 32 [AD-16]): told when it is settled. */
+	public interface Polizza {
+		void paga(ServerPlayer p, UUID vehicle, int danno, IncidenteLieve.Colpa colpa);
+	}
+
+	public static volatile Polizza polizza;
+
 	/** A crash of a player under way. */
 	static final class Sinistro {
+		/** What the player was driving. */
+		UUID mio;
 		final UUID player;
 		final VehicleEntity other;
 		final UUID driver;
@@ -262,6 +271,7 @@ public final class Incidenti implements DialogueOptions.Provider {
 		}
 		Sinistro s = new Sinistro(p.getUUID(), other, driver, colpa, esito, casella, danno, street, mine.kind().nameKey(), other.kind().nameKey(), mine.getX(), mine.getY(),
 				mine.getZ(), now, day, parked);
+		s.mio = p.getUUID().equals(mine.owner()) ? mine.getUUID() : null;
 		OPEN.put(p.getUUID(), s);
 		String key = parked ? "trapani_mafia.incidente.sosta" : switch (colpa) {
 			case A -> "trapani_mafia.incidente.tuo";
@@ -407,6 +417,9 @@ public final class Incidenti implements DialogueOptions.Provider {
 		if (back > 0) {
 			EconomyService.earn(p, back, false, "trapani_mafia.ledger.risarcimento_danno", "trapani_mafia.controparte.assicurazione");
 			p.sendSystemMessage(Component.translatable("trapani_mafia.incidente.risarcito", Money.format(back)).withStyle(ChatFormatting.GREEN));
+		}
+		if (polizza != null && s.colpa != IncidenteLieve.Colpa.B && s.mio != null) {
+			polizza.paga(p, s.mio, s.danno, s.colpa);
 		}
 		if (byVigile) {
 			if (s.colpa == IncidenteLieve.Colpa.B) {

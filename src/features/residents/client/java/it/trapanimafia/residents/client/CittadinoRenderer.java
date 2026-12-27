@@ -112,7 +112,15 @@ public final class CittadinoRenderer extends HumanoidMobRenderer<CittadinoEntity
 		super.setupRotations(state, pose, turn, scale);
 		if (state.steso != null) {
 			stende(pose, state.steso);
+		} else if (state.hands.terra() > 0) {
+			cade(pose, state.hands.terra());
 		}
+	}
+
+	/** Lets fall on the back who stands, as far as one says from 0 to 1. */
+	public static void cade(PoseStack pose, float how) {
+		pose.translate(0, 0.12f * how, 0);
+		pose.rotateDegrees(com.mojang.math.Axis.XP, 88 * how);
 	}
 
 	/** Lays down who would stand, the head towards where they look, the face up: how high the bed is over the feet, how far the heels are from there. */

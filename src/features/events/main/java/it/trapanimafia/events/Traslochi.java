@@ -505,13 +505,12 @@ public final class Traslochi implements DialogueOptions.Provider {
 		}
 		String[] kinds = BOXES.toArray(String[]::new);
 		List<Long> placed = new ArrayList<>();
-		int y = CityTerrain.standY(s.doorX(), s.doorZ()) + 1, k = 0;
+		int k = 0;
 		for (int r = 1; r <= 3 && k < kinds.length; r++) {
 			for (int dx = -r; dx <= r && k < kinds.length; dx++) {
 				for (int dz = -r; dz <= r && k < kinds.length; dz++) {
-					BlockPos cell = new BlockPos(s.doorX() + dx, y, s.doorZ() + dz);
-					if (Math.max(Math.abs(dx), Math.abs(dz)) != r || !city.getBlockState(cell).isAir() || !city.getBlockState(cell.above()).isAir()
-							|| !city.getBlockState(cell.below()).isFaceSturdy(city, cell.below(), net.minecraft.core.Direction.UP) || Math.abs(dx) + Math.abs(dz) < 2) {
+					BlockPos cell = Math.max(Math.abs(dx), Math.abs(dz)) != r || Math.abs(dx) + Math.abs(dz) < 2 ? null : it.trapanimafia.world.live.ATerra.cella(city, s.doorX() + dx, s.doorZ() + dz);
+					if (cell == null) {
 						continue;
 					}
 					Block box = it.trapanimafia.arredi.ArrediInterni.all().get(kinds[k]);

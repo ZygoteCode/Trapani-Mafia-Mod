@@ -1,0 +1,310 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "gioco_rete_volley",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "441c6cbf-ef05-4dc7-8765-f5545639f634",
+			"name": "maglia",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				4,
+				11.6,
+				7.95
+			],
+			"to": [
+				12,
+				19,
+				8.05
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						24,
+						22.2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"south": {
+					"uv": [
+						24,
+						0,
+						48,
+						22.2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "198824b1-5340-4029-9dcd-ef2640bcc26e",
+			"name": "nastro",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				4,
+				18.8,
+				7.85
+			],
+			"to": [
+				12,
+				19.5,
+				8.15
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						23,
+						16,
+						24.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						32,
+						23,
+						32.6,
+						24.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						16,
+						23,
+						32,
+						24.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						33,
+						23,
+						33.6,
+						24.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						34,
+						23,
+						50,
+						23.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						25,
+						16,
+						25.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "04644b17-c8d6-42b1-8d4d-b4f5d16b4720",
+			"name": "nastro_giu",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				4,
+				11.2,
+				7.88
+			],
+			"to": [
+				12,
+				11.6,
+				8.12
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						16,
+						25,
+						32,
+						25.8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						50,
+						23,
+						50.48,
+						23.8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						32,
+						25,
+						48,
+						25.8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						51,
+						23,
+						51.48,
+						23.8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						48,
+						25,
+						64,
+						25.48
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						26,
+						16,
+						26.48
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"441c6cbf-ef05-4dc7-8765-f5545639f634",
+		"198824b1-5340-4029-9dcd-ef2640bcc26e",
+		"04644b17-c8d6-42b1-8d4d-b4f5d16b4720"
+	],
+	"textures": [
+		{
+			"uuid": "cafe132e-62de-4451-9c21-4178f2d5368b",
+			"name": "gioco_rete_volley.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAE8klEQVR4nO1YS44cRRCNzKrqmmYEXrGxF4gVwlh0t2fG8u8CHIVjsOQUHIBLIMQOkABhtraEBUJscXvql2lFZGVVZE0mXf2ZXTypVdmRkd968Su1efTcmq4DrTUY0wGA6tsmeCKsNQCAbQvWWpJhW+ss0KN2loE1Buq6Cubx45RS1FbKrwvDeD+H18PfdD84Fn9//PazgmOwunjiTwKbq+c2Jg/aDx9H5evLZ6w9yj3uf34xyB6sr6LtlA6X8/Znq8sb6+wLjW/Qw3Tt0MZbj4KJuY5jh29HhjFd/3anbY6RYeFYzhKucyjU5sq9uWEjSMueYiP1LaOs2wzq+7bvm24af2gCfi7q9/MbQ1fv5Z7mflwoc2YH2NdfNk6F/S9+/ek4E1hfPrW7zMFf0lQn1Ua/Ml2H05W3U5ROyVM6h0IHfwJ6xamZMo3AHBK0jm6ArRm1nRumZuNjD4Tyb45TsV+VNhSjJffe083Rv0EfoK6vHX1JrIfxHH7eqZk5PZT3ergXFkkQJzWBDaN6aAIzokOivYvScyLCrZqASnjnIDr0cXpKu1R7F/gb5GuGTjSuz/ebjFR7QK0u+rhugZIXf1ik6zQSjE9PTeXsvaev68cDKTdX10HXtcEBAjNzKwWJFU9y+EH5XngEOtoENoz23BxS0SEdNeLz7EPpB+tHO5OflMkcCs0pOMfDu5h8U853wnX+T3Zzzfh5UuZ1gjwIFKawSFvvvWliojUMOX7olcckxyc23gSopsAaACncmwaawHQspzhRnp0mllTxCOX7MBrgmKNNYDWDxvt6/lgUSHnvfXP+k5uAnuG9U553H4+cyttTtUBq7qlDPUkipJmnj3n+wQR6WocbU31uPtHtKevL4ZgJxA7JL4RHhDECjCU7zvjilx9v3wTWCZ1UOxYF5iQzc7x9ymROYgKGJTwcfJUUBdEBxuQ7I8wMnTkmc1Q5bNjXlylVh68wfWIzpaUvmsa8fSyRcVzbNkGuP66FdcFodh5T8/Pls49GwZ60ht+PNYHNjDw/VRqnyuRdJpCi9JxyOKV/KHSK9pgD7CqNQ/35tUAq/9835z/hFyFF9u8O7UpgvrjtTSC2KCVRfd0wLXV9FOCJ03S8NwWecI1ffnjyY4KPr36ekyZCK07jBKX5B89U7cA/kO6TCM35QHpqE1BvfnCbrRoDy1JDZwDazkJZuIvVGtlhSVbVFopcQaYBigIdkYVXf19jTU2Z7KJQcF079ixQL3MfM7Cvqt0bxjF57ubOtKI1//ynhqvLO1BVBsr3MoDWgqHqFPNxgGrbQXmW0URtayFfZuAUFEDnnv/e+QZev/4LHl482YsRubEWmtZ7fheWzhYa/tu2kGfuYCh09LR08Ddv0VzcYfEQfRd0xtLYt5Whw+O8dYM0xosEutSmBZLhRaJeWTjfoe5/d2Rx/9FBo9S3X39q8Y3gQXHDeKn9maEsNd049qG8bvvDKHy7Tv+LL78nm9xut5DnObUXi8UQqrquo2dd17BcLuki27alJ+q/fPkKiqKg/vPzc2iahjbmx6JeWZbkA5qmhYy+WTg24bi79z4mGf440EfgXLgPXAfnx31NkReffDVsssgymth79Kquh4Ww/0xr6quqCgxeAgC8/8GHx3+WEQgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAIB3AreAZgxu2rVqsESAAAAAElFTkSuQmCC",
+			"path": "",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

@@ -1,0 +1,36 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/quotidiano/campana_gesso.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/quotidiano_scritte",
+    "particle": "trapani_mafia:block/arredi/quotidiano_scritte"
+  },
+  "elements": [
+    {
+      "name": "casella_10",
+      "from": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "to": [
+        16.0,
+        0.07,
+        16.0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            1.75,
+            12.6,
+            0.875,
+            11.2
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

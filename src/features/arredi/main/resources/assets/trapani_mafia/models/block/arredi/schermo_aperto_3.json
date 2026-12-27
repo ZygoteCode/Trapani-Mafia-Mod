@@ -1,0 +1,97 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/quotidiano/schermo_aperto.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/campo",
+    "1": "trapani_mafia:block/arredi/quotidiano_scritte",
+    "particle": "trapani_mafia:block/arredi/campo"
+  },
+  "elements": [
+    {
+      "name": "palo_0_010",
+      "from": [
+        0.0,
+        0.0,
+        9.0
+      ],
+      "to": [
+        1.4,
+        16.0,
+        10.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            2,
+            8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6,
+            2,
+            8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            6,
+            2,
+            8,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6,
+            2,
+            8,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "telo_01",
+      "from": [
+        2.0,
+        0.0,
+        9.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        9.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.75,
+            4.2,
+            13.5,
+            7.4
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            10,
+            2
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

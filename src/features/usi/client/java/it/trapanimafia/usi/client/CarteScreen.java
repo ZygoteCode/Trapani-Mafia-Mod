@@ -170,6 +170,11 @@ public final class CarteScreen extends Screen {
 	}
 
 	private void rival(GuiGraphicsExtractor g) {
+		if (view.look() == Tavolo.AMICO) { // one of us: their own face
+			Volti.amico(g, view.name(), left + 12, top + 12, 32, WOOD);
+			g.text(font, Component.literal(view.name()), left + 12, top + 49, LIGHT, true);
+			return;
+		}
 		Identifier skin = Ritratti.of(view.look()).texture();
 		int x = left + 12, y = top + 12;
 		g.fill(x - 1, y - 1, x + 33, y + 33, WOOD);

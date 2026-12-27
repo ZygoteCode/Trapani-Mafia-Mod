@@ -72,3 +72,19 @@ Le cinque domande della sezione 5.7 dello studio [MAFIA_E_ANTIMAFIA.md](studi/MA
 | Il cane si perde o si fa male? | No: si trova sempre, e se nessuno lo cerca torna da solo | `SilvestroMappaTest.theDogIsAlwaysFound` |
 | Le ordinanze sono vere? | Trapani, Petrosino e Partanna, dai testi del dicembre 2025. Per gli altri comuni non sappiamo. **Da rifare ogni anno** | una persona: _da fare (nome, data)_ |
 | Il siciliano è giusto? | **Non ancora riletto da un parlante** | una persona: _da fare (nome, data)_ |
+
+## La vita di tutti i giorni (fase 32, 27 dicembre 2026)
+
+| domanda | risposta | chi lo controlla |
+|---|---|---|
+| Chi gioca può raggirare qualcuno? | No: la telefonata alla signora non riesce mai, e chi gioca può solo accorgersene | `SportelliTest.theTelephoneOfSomebodyOld` |
+| La satira ride di chi aspetta? | No: dell'ufficio, del modulo, di chi passa davanti | una persona: _da fare (nome, data)_ |
+| Chi assiste un anziano ha un'origine? | Non è scritto, perché non c'entra | `Assistenti` (codice) |
+| Negli sport girano soldi? | No, in nessuna partita | nessuna chiamata a `EconomyService` in `quotidiano/sport` |
+| La tonnara mostra la mattanza? | No: la rete sale vuota; parole e melodia sono nostre ed è scritto | `Cialoma` (codice); una persona: _da fare_ |
+| Agli animali può succedere qualcosa? | No: mettono il muso, tornano sempre, nessuno viene soppresso | `AnimaliTest.itSulksAndNothingWorse` |
+| In istituto passa qualcosa di mano, o un messaggio libero? | No: si sceglie tra cose scritte, e niente si consegna | `PromessaTest.theRoom` |
+| Il pesce si vende? | No: si cucina o si regala; sotto misura si libera | `PescaTest`, `CucinaTest` |
+| Ci sono marchi o nomi veri? | No: CAF, rifugio, veterinario, benzina sono nostri; cercati sul web il 27 dicembre 2026 | `ContenutiTest`; una persona: _da fare (nome, data)_ |
+| Le cifre sono vere? | Quelle segnate «verificato» o «vero», con la fonte nel file. **Da rifare ogni anno** | una persona: _da fare (nome, data)_ |
+| Il siciliano è giusto? | **Non ancora riletto da un parlante** | una persona: _da fare (nome, data)_ |

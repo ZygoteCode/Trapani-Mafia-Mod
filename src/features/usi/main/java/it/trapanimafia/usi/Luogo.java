@@ -43,7 +43,7 @@ enum Luogo {
 		return trade == null ? CONDOMINIO : switch (trade) {
 			case CLUB, ANZIANI -> CIRCOLO;
 			case TOWNHALL -> MUNICIPIO;
-			case COUNTERS, OFFICE, COURT, SCHOOL, CLINIC -> UFFICI;
+			case COUNTERS, OFFICE, COURT, SCHOOL, CLINIC, SPORTELLI -> UFFICI;
 			case GIOVANI, DOPOSCUOLA, BIBLIOTECA -> STRADA; // what hangs there is the life of the quarter
 			case POLICE -> CASERMA;
 			case ANTIRACKET -> Luogo.ANTIRACKET;

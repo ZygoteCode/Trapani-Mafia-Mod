@@ -307,6 +307,14 @@ public final class Danni implements DialogueOptions.Provider {
 		}, "trapani_mafia.danni.soccorso.arriva");
 	}
 
+	/** Who looks a vehicle over piece by piece instead of putting it all right at once (phase 32 [AD-20]). @return whether it has seen to it */
+	public static volatile java.util.function.BiPredicate<ServerPlayer, VehicleEntity> bancone;
+
+	/** Whether a citizen works at a garage: of the city or of a town. */
+	public static boolean meccanico(Resident r) {
+		return mechanic(r);
+	}
+
 	/** Whether a citizen works at a garage. */
 	private static boolean mechanic(Resident r) {
 		if (r.work() == null) {
@@ -346,6 +354,10 @@ public final class Danni implements DialogueOptions.Provider {
 		}
 		VehicleEntity v = damaged(p);
 		if (v == null) {
+			return new DialogueOptions.Reply(null, true);
+		}
+		java.util.function.BiPredicate<ServerPlayer, VehicleEntity> who = bancone;
+		if (who != null && who.test(p, v)) {
 			return new DialogueOptions.Reply(null, true);
 		}
 		long cost = repair(v.condition());

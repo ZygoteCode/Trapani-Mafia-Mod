@@ -134,9 +134,8 @@ final class PuliziaStrade {
 					if (hit == null || hit.distance() < 3.2 || hit.distance() > 5.5 || out.stream().anyMatch(o -> o.distSqr(new BlockPos(x, o.getY(), z)) < 100)) {
 						continue;
 					}
-					BlockPos cell = new BlockPos(x, CityTerrain.standY(x, z) + 1, z);
-					if (!city.getBlockState(cell).isAir() || !city.getBlockState(cell.above()).isAir() || !city.canSeeSky(cell)
-							|| !city.getBlockState(cell.below()).isFaceSturdy(city, cell.below(), Direction.UP)) {
+					BlockPos cell = it.trapanimafia.world.live.ATerra.cella(city, x, z);
+					if (cell == null || !city.canSeeSky(cell)) {
 						continue;
 					}
 					Direction facing = Direction.getApproximateNearest(hit.x() - x, 0, hit.z() - z);

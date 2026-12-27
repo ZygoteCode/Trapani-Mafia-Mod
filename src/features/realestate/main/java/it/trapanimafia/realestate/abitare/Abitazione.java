@@ -174,6 +174,11 @@ public record Abitazione(int metri, char classe, int persone, boolean affitto, i
 
 	/** Brings a home to a day, one at a time. {@code first} whether it is the first home of who lives there, {@code poor} whether the town takes something off the refuse tax. */
 	public Passo fino(String key, long day, boolean first, boolean poor) {
+		return fino(key, day, first, poor, 0);
+	}
+
+	/** The same, with the light and the water at so many hundredths less, for who has the reduced bills (phase 32 [AD-13]). */
+	public Passo fino(String key, long day, boolean first, boolean poor, int less) {
 		Abitazione a = this;
 		List<Fatto> out = new ArrayList<>();
 		// who has been away for long does not find a year of bills: two cycles at the most
@@ -182,7 +187,7 @@ public record Abitazione(int metri, char classe, int persone, boolean affitto, i
 			a = a.giorno(from);
 		}
 		while (a.pagatoFinoA < day) {
-			a = a.uno(key, a.pagatoFinoA + 1, first, poor, out);
+			a = a.uno(key, a.pagatoFinoA + 1, first, poor, less, out);
 		}
 		return new Passo(a, List.copyOf(out));
 	}
@@ -195,7 +200,7 @@ public record Abitazione(int metri, char classe, int persone, boolean affitto, i
 		return Math.floorMod(CityHash.mix(key.hashCode() * 0x9E3779B1L ^ day * 6_151L ^ salt * 0x5BD1E995L), (long) of);
 	}
 
-	private Abitazione uno(String key, long day, boolean first, boolean poor, List<Fatto> out) {
+	private Abitazione uno(String key, long day, boolean first, boolean poor, int less, List<Fatto> out) {
 		List<Bolletta> bills = new ArrayList<>(bollette);
 		List<Rotto> broken = new ArrayList<>(rotti);
 		List<Quota> back = new ArrayList<>();
@@ -231,6 +236,9 @@ public record Abitazione(int metri, char classe, int persone, boolean affitto, i
 				}
 				if (u == Utenze.ACQUA && rotto(Guasto.PERDITA)) {
 					sum *= 2.4;
+				}
+				if (u == Utenze.LUCE || u == Utenze.ACQUA) {
+					sum *= (100 - less) / 100.0;
 				}
 				long cents = Math.round(sum / 10) * 10;
 				bills.add(new Bolletta(u.key(), cents, day + Utenze.SCADE, false));

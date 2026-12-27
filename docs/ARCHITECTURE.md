@@ -47,6 +47,7 @@ Comunicazione senza dipendenze circolari:
 | armi | licenze, tiro e caccia regolata ([ARMI.md](ARMI.md)): un modulo che si può spegnere | `Parte` (gli interruttori), `Sicura`, `Documenti`, `Largo` (dove c'è posto per stare in piedi) |
 | ombre | le dipendenze, raccontate ([OMBRE.md](OMBRE.md)): nessun'altra feature la può nominare | `Livello`, `Serata`, `Cammino`, `Modulo`; il secondo file sta in `data/ombre/modulo` |
 | silvestro | la notte di San Silvestro ([SILVESTRO.md](SILVESTRO.md)). È l'ultima feature. Il server dice solo «questo articolo, con questo seme, qui, adesso»: scintille, fumo e suoni se li calcola ogni schermo (`Regia` è pura e uguale dappertutto) | `Catalogo`, `Regia`, `Botti` (chi ascolta gli scoppi), `Palchi`, `Mezzanotte`, `Cani`, `Mattino`; client: `Fuochi`, `Fiori`, `Volanti`, `Notte` |
+| quotidiano | la vita di tutti i giorni ([QUOTIDIANO.md](QUOTIDIANO.md)). È l'ultima feature, perché tocca un poco di tutto; ogni parte ha il suo pacchetto. Negli sport il server decide e lo schermo di chi gioca rifà la stessa fisica | `Vita`, `Corpo` (che cosa fa chi gioca con le mani), `sportelli.Fila`, `sport.Partite`, `sport.Tempismo`, `ritmo.Ritmo`, `motori.Motori`, `animali.Animali`, `ritorno.Colloqui`; client: `GiocoClient`, `CampiDisegnati`, `PompaDisegnata` |
 
 ### La città che vive: chi decide che cosa (v0.11.0)
 
@@ -91,6 +92,8 @@ La mappa del mondo è la città più settanta riquadri della provincia. Regole:
 | Missioni | `trapani_mafia:missions` sul giocatore | idem |
 | La notte di San Silvestro: che cosa è successo, i cani scappati, gli inviti a cena, le firme del quartiere | `silvestro_bilancio`, `silvestro_cani`, `silvestro_inviti`, `silvestro_bassavoce` sull'overworld | una pagina nuova ogni anno |
 | Avvisi, verbali, scottature, resti raccolti e spesa di ciascuno; quanto forte e quanto chiaro li vuole | `trapani_mafia:silvestro_diario`, `silvestro_gusti` sul giocatore | copiati alla morte |
+| La vita di tutti i giorni: primati dei campi, libretti dei mezzi, lavori in officina, contratti di chi assiste in casa, curriculum lasciati | `primati`, `libretti`, `officina_lavori`, `quotidiano_contratti_casa`, `quotidiano_curriculum` sull'overworld | |
+| Carte e scadenze, conti di famiglia, concorso; carriera sportiva, quaderno di pesca, figurine, prove di teatro e di tamburo; animali di casa; la promessa fatta ai colloqui | `trapani_mafia:carte_cittadino`, `conti_famiglia`, `concorso_comune`, `carriera_sportiva`, `quaderno_pesca`, `figurine`, `prove_teatro`, `bravura_tamburo`, `cura_animali`, `promessa_colloquio` sul giocatore | copiati alla morte |
 | Prima visita, posizione di rientro | `trapani_mafia:visited`, `return_position` | |
 | Mondo | chunk vanilla | generati una sola volta: le costruzioni dei giocatori non vengono mai sovrascritte |
 

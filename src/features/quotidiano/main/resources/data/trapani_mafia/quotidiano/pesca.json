@@ -1,0 +1,359 @@
+{
+ "_": "Che cosa abbocca dal molo (fase 32 [NC3-118]): dove, a che ora, in quali mesi, quanto pesa. Le misure minime con 'misura_verificata' sono quelle dell'allegato IX del Regolamento (UE) 2019/1241 lette nel testo del 20 giugno 2019 (https://www.legislation.gov.uk/eur/2019/1241/annex/IX/2019-06-20); le altre, i pesi, le stagioni e il limite di cinque chili al giorno sono del gioco o da verificare su una fonte ufficiale. Letto il 27 dicembre 2026.",
+ "specie": [
+  {
+   "id": "spigola",
+   "misura": 25,
+   "misura_verificata": true,
+   "grammi": [
+    95,
+    4600
+   ],
+   "forma": 0.011,
+   "dove": {
+    "banchina": 2,
+    "scoglio": 4,
+    "sabbia": 5,
+    "canale": 4
+   },
+   "ore": [
+    3,
+    1,
+    3,
+    3
+   ],
+   "mesi": [
+    10,
+    4
+   ],
+   "mosso": 2.0
+  },
+  {
+   "id": "orata",
+   "misura": 20,
+   "misura_verificata": true,
+   "grammi": [
+    80,
+    3600
+   ],
+   "forma": 0.0145,
+   "dove": {
+    "banchina": 2,
+    "scoglio": 2,
+    "sabbia": 4,
+    "canale": 4
+   },
+   "ore": [
+    2,
+    1,
+    3,
+    2
+   ],
+   "mesi": [
+    5,
+    11
+   ],
+   "mosso": 1.2
+  },
+  {
+   "id": "sarago_maggiore",
+   "misura": 23,
+   "misura_verificata": true,
+   "grammi": [
+    110,
+    1700
+   ],
+   "forma": 0.017,
+   "dove": {
+    "banchina": 2,
+    "scoglio": 6
+   },
+   "ore": [
+    3,
+    1,
+    3,
+    1
+   ],
+   "mesi": [
+    1,
+    12
+   ],
+   "mosso": 1.6
+  },
+  {
+   "id": "sarago_fasciato",
+   "misura": 18,
+   "misura_verificata": true,
+   "grammi": [
+    60,
+    900
+   ],
+   "forma": 0.017,
+   "dove": {
+    "banchina": 3,
+    "scoglio": 4
+   },
+   "ore": [
+    2,
+    2,
+    2,
+    1
+   ],
+   "mesi": [
+    1,
+    12
+   ],
+   "mosso": 1.4
+  },
+  {
+   "id": "triglia",
+   "misura": 11,
+   "misura_verificata": true,
+   "grammi": [
+    10,
+    340
+   ],
+   "forma": 0.0105,
+   "dove": {
+    "banchina": 1,
+    "scoglio": 2,
+    "sabbia": 4
+   },
+   "ore": [
+    2,
+    3,
+    2,
+    0
+   ],
+   "mesi": [
+    5,
+    11
+   ],
+   "mosso": 0.7
+  },
+  {
+   "id": "mormora",
+   "misura": 20,
+   "misura_verificata": true,
+   "grammi": [
+    60,
+    720
+   ],
+   "forma": 0.012,
+   "dove": {
+    "sabbia": 6
+   },
+   "ore": [
+    1,
+    1,
+    4,
+    4
+   ],
+   "mesi": [
+    4,
+    11
+   ],
+   "mosso": 1.0
+  },
+  {
+   "id": "sgombro",
+   "misura": 18,
+   "misura_verificata": true,
+   "grammi": [
+    40,
+    720
+   ],
+   "forma": 0.0085,
+   "dove": {
+    "banchina": 2,
+    "scoglio": 2
+   },
+   "ore": [
+    3,
+    3,
+    1,
+    0
+   ],
+   "mesi": [
+    4,
+    9
+   ],
+   "mosso": 0.8
+  },
+  {
+   "id": "acciuga",
+   "misura": 9,
+   "misura_verificata": true,
+   "grammi": [
+    3,
+    34
+   ],
+   "forma": 0.0062,
+   "dove": {
+    "banchina": 4
+   },
+   "ore": [
+    2,
+    0,
+    2,
+    4
+   ],
+   "mesi": [
+    3,
+    10
+   ],
+   "mosso": 0.5
+  },
+  {
+   "id": "cefalo",
+   "misura": 20,
+   "misura_verificata": false,
+   "grammi": [
+    70,
+    2600
+   ],
+   "forma": 0.0105,
+   "dove": {
+    "banchina": 6,
+    "canale": 7,
+    "sabbia": 1
+   },
+   "ore": [
+    2,
+    4,
+    2,
+    1
+   ],
+   "mesi": [
+    1,
+    12
+   ],
+   "mosso": 0.9
+  },
+  {
+   "id": "sugarello",
+   "misura": 15,
+   "misura_verificata": false,
+   "grammi": [
+    25,
+    620
+   ],
+   "forma": 0.0088,
+   "dove": {
+    "banchina": 3,
+    "scoglio": 1
+   },
+   "ore": [
+    1,
+    0,
+    2,
+    4
+   ],
+   "mesi": [
+    1,
+    12
+   ],
+   "mosso": 0.8
+  },
+  {
+   "id": "boga",
+   "misura": 0,
+   "misura_verificata": false,
+   "grammi": [
+    30,
+    340
+   ],
+   "forma": 0.0085,
+   "dove": {
+    "banchina": 5,
+    "scoglio": 3
+   },
+   "ore": [
+    2,
+    3,
+    2,
+    1
+   ],
+   "mesi": [
+    1,
+    12
+   ],
+   "mosso": 1.0
+  },
+  {
+   "id": "occhiata",
+   "misura": 0,
+   "misura_verificata": false,
+   "grammi": [
+    60,
+    620
+   ],
+   "forma": 0.013,
+   "dove": {
+    "banchina": 1,
+    "scoglio": 5
+   },
+   "ore": [
+    4,
+    1,
+    4,
+    1
+   ],
+   "mesi": [
+    4,
+    12
+   ],
+   "mosso": 1.9
+  },
+  {
+   "id": "aguglia",
+   "misura": 0,
+   "misura_verificata": false,
+   "grammi": [
+    50,
+    520
+   ],
+   "forma": 0.0011,
+   "dove": {
+    "banchina": 3,
+    "scoglio": 2
+   },
+   "ore": [
+    2,
+    4,
+    1,
+    0
+   ],
+   "mesi": [
+    9,
+    4
+   ],
+   "mosso": 0.8
+  },
+  {
+   "id": "ghiozzo",
+   "misura": 0,
+   "misura_verificata": false,
+   "grammi": [
+    12,
+    130
+   ],
+   "forma": 0.012,
+   "dove": {
+    "banchina": 3,
+    "canale": 4
+   },
+   "ore": [
+    1,
+    3,
+    1,
+    1
+   ],
+   "mesi": [
+    1,
+    12
+   ],
+   "mosso": 0.8
+  }
+ ]
+}

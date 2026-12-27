@@ -71,7 +71,7 @@ public final class CivicFeature implements ModInitializer {
 	/** The open tickets of the Polizia Municipale (see Verbali). */
 	static final AttachmentType<Verbali.Data> VERBALI = AttachmentRegistry.create(TrapaniIds.id("verbali"), b -> b.persistent(Verbali.Data.CODEC));
 	/** The ZTL gates already put at the kerb (see VarchiZtl). */
-	static final AttachmentType<List<Long>> ZTL_VARCHI = AttachmentRegistry.create(TrapaniIds.id("ztl_varchi"), b -> b.persistent(VarchiZtl.PLACED));
+	static final AttachmentType<List<Long>> ZTL_VARCHI = AttachmentRegistry.create(TrapaniIds.id("ztl_varchi_a_terra"), b -> b.persistent(VarchiZtl.PLACED));
 	/** The day the ladder and the watering cans were put at the gate of the cemetery (see Cimitero). */
 	static final AttachmentType<Long> CIMITERO = AttachmentRegistry.create(TrapaniIds.id("cimitero"), b -> b.persistent(Cimitero.DONE));
 	/** The leaves taken by the pruning and the heaps of branches (see Giardinieri). */

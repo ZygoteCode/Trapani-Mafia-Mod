@@ -1,0 +1,221 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"texture_size": [
+		32,
+		32
+	],
+	"textures": {
+		"0": "trapani_mafia:item/gioco_palo_rete",
+		"particle": "trapani_mafia:item/gioco_palo_rete"
+	},
+	"elements": [
+		{
+			"name": "palo",
+			"from": [
+				7.2,
+				0,
+				7.2
+			],
+			"to": [
+				8.8,
+				16.4,
+				8.8
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						0.8,
+						8.2
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						2,
+						0,
+						2.8,
+						8.2
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						1,
+						0,
+						1.8,
+						8.2
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						3,
+						0,
+						3.8,
+						8.2
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						0,
+						8.5,
+						0.8,
+						9.3
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						1,
+						8.5,
+						1.8,
+						9.3
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "tappo",
+			"from": [
+				7,
+				16.4,
+				7
+			],
+			"to": [
+				9,
+				17,
+				9
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						2,
+						8.5,
+						3,
+						8.8
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						4,
+						8.5,
+						5,
+						8.8
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						3,
+						8.5,
+						4,
+						8.8
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						5,
+						8.5,
+						6,
+						8.8
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						6,
+						8.5,
+						7,
+						9.5
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						7,
+						8.5,
+						8,
+						9.5
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "manovella",
+			"from": [
+				8.8,
+				9,
+				7.6
+			],
+			"to": [
+				10.4,
+				9.6,
+				8.2
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8.5,
+						8.8,
+						8.8
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						10,
+						8.5,
+						10.3,
+						8.8
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						9,
+						8.5,
+						9.8,
+						8.8
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						10.5,
+						8.5,
+						10.8,
+						8.8
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						11,
+						8.5,
+						11.8,
+						8.8
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						12,
+						8.5,
+						12.8,
+						8.8
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

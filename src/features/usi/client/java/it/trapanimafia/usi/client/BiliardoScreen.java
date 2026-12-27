@@ -4,6 +4,7 @@ import it.trapanimafia.client.Talianu;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.residents.client.Ritratti;
 import it.trapanimafia.usi.Panno;
+import it.trapanimafia.usi.Tavolo;
 import it.trapanimafia.usi.biliardo.Biliardo;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.ChatFormatting;
@@ -163,10 +164,14 @@ public final class BiliardoScreen extends Screen {
 	private void score(GuiGraphicsExtractor g) {
 		g.fill(left, top - 28, left + TABLE_W, top - 2, FRAME);
 		g.fill(left + 1, top - 27, left + TABLE_W - 1, top - 3, BACK);
-		Identifier skin = Ritratti.of(view.look()).texture();
 		int x = left + TABLE_W - 23, y = top - 25;
-		g.blit(skin, x, y, x + 20, y + 20, 8 / 128f, 16 / 128f, 8 / 64f, 16 / 64f);
-		g.blit(skin, x, y, x + 20, y + 20, 40 / 128f, 48 / 128f, 8 / 64f, 16 / 64f);
+		if (view.look() == Tavolo.AMICO) { // a friend: their own face
+			Volti.amico(g, view.name(), x, y, 20, FRAME);
+		} else {
+			Identifier skin = Ritratti.of(view.look()).texture();
+			g.blit(skin, x, y, x + 20, y + 20, 8 / 128f, 16 / 128f, 8 / 64f, 16 / 64f);
+			g.blit(skin, x, y, x + 20, y + 20, 40 / 128f, 48 / 128f, 8 / 64f, 16 / 64f);
+		}
 		sprite(g, left + 6, top - 19, 2, 176, 8, 8);
 		g.text(font, Component.translatable("trapani_mafia.carte.conto.tu"), left + 18, top - 24, MUTED, false);
 		g.text(font, Component.literal(view.points()[0] + " / " + Biliardo.GAME).withStyle(ChatFormatting.BOLD), left + 18, top - 13, view.turn() == 0 ? GOLD : LIGHT, false);

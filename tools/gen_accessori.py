@@ -1977,6 +1977,100 @@ def fazzoletto_befana():
     return t
 
 
+def strings(frame, cord, rim=1):
+    """The face of a racket: a frame, the strings crossed inside it, air between them."""
+    def paint(side, i, j, w, h):
+        if side not in ("front", "back"):
+            return frame
+        out = i < rim or j < rim or i >= w - rim or j >= h - rim or (i + j <= rim) or (w - 1 - i + j <= rim) or (i + h - 1 - j <= rim) or (w - 1 - i + h - 1 - j <= rim)
+        return frame if out else cord if i % 2 == 0 or j % 2 == 0 else None
+    return paint
+
+
+@thing
+def racchetta_tennis():
+    """The racket of the tennis (phase 32 [NC3-109]): the grip wound round, an oval of strings; no make on it."""
+    t = Thing("racchetta_tennis", 3201, 64)
+    red, cord = hexc("#B23A32"), hexc("#F0EDE0")
+    t.box("manico", (7.4, -4, 7.4), (1.2, 7, 1.2), lambda side, i, j, w, h: shade(hexc("#2C2A2C"), 1.25 if j % 2 else 1.0))
+    t.box("tappo", (7.2, -4.6, 7.2), (1.6, 0.7, 1.6), plain("#E8E4D8"))
+    t.box("cuore_a", (6.6, 2.8, 7.6), (0.8, 3.8, 0.8), plain("#B23A32"), turn=(0, 0, 16, (7, 2.8, 8)))
+    t.box("cuore_b", (8.6, 2.8, 7.6), (0.8, 3.8, 0.8), plain("#B23A32"), turn=(0, 0, -16, (9, 2.8, 8)))
+    t.box("ovale", (3.6, 6, 7.65), (8.8, 11, 0.7), strings(red, cord))
+    return t
+
+
+@thing
+def racchetta_padel():
+    """The short racket of the padel (phase 32 [NC3-109]): a solid face with holes, the loop round the wrist."""
+    t = Thing("racchetta_padel", 3202, 64)
+    blue, deep = hexc("#2D7F9E"), hexc("#1C3E54")
+
+    def face(side, i, j, w, h):
+        if side not in ("front", "back"):
+            return deep
+        if (i in (0, w - 1)) and (j in (0, 1, h - 1, h - 2)) or (j in (0, h - 1)) and (i in (0, 1, w - 1, w - 2)):
+            return deep
+        return hexc("#0E1C26") if 2 <= i < w - 2 and 2 <= j < h - 3 and i % 2 == 0 and j % 2 == 0 else hexc("#F1C644") if j == h - 2 else shade(blue, 1.0 + 0.02 * (h - j))
+    t.box("manico", (7.3, -3, 7.3), (1.4, 5.4, 1.4), lambda side, i, j, w, h: shade(hexc("#26282C"), 1.3 if j % 2 else 1.0))
+    t.box("laccio", (7.7, -5.4, 7.7), (0.6, 2.4, 0.6), plain("#F1C644"))
+    t.box("collo", (6.4, 2.4, 7.4), (3.2, 2.2, 1.2), plain("#1C3E54"))
+    t.box("piatto", (3.4, 4.4, 7.3), (9.2, 9.6, 1.4), face)
+    return t
+
+
+@thing
+def microfono():
+    """The microphone of who sings at the bar and of who asks in the street (phase 32): black, a round grille, no flag of any station."""
+    t = Thing("microfono", 3203, 64)
+    t.box("corpo", (7.2, -2, 7.2), (1.6, 8, 1.6), lambda side, i, j, w, h: hexc("#4A4D54") if j in (2, 3) else shade(hexc("#26272B"), 1.1 if side == "front" else 0.95))
+    t.box("anello", (6.9, 6, 6.9), (2.2, 0.8, 2.2), plain("#C9CED2"))
+    t.box("griglia", (6.6, 6.8, 6.6), (2.8, 3, 2.8), lambda side, i, j, w, h: hexc("#8F969C") if (i + j) % 2 else hexc("#5D6268"))
+    return t
+
+
+@thing
+def erogatore_carburante():
+    """The nozzle of the pump (phase 32 [NC3-123]): the grip and its lever, the spout that goes into the tank, the end of the hose."""
+    t = Thing("erogatore_carburante", 3204, 64)
+    green, dark, steel = "#2E8B4A", "#26282C", "#C9CED2"
+    t.box("impugnatura", (7, 0, 8), (2, 5.4, 2.4), plain(dark), turn=(-18, 0, 0, (8, 2.6, 9)))
+    t.box("leva", (7.5, 0.6, 5.6), (1, 4.6, 0.7), plain(steel), turn=(-10, 0, 0, (8, 2.6, 6)))
+    t.box("corpo", (6.7, 4.8, 4.6), (2.6, 3, 6.4), lambda side, i, j, w, h: shade(hexc(green), 1.1 if side == "up" else 0.95))
+    t.box("ghiera", (6.9, 5, 3.4), (2.2, 2.4, 1.4), plain(dark))
+    t.box("beccuccio", (7.4, 5.4, -2), (1.2, 1.2, 5.6), plain(steel))
+    t.box("punta", (7.4, 4.4, -3), (1.2, 2, 1.4), plain(steel), turn=(28, 0, 0, (8, 5.6, -2)))
+    t.box("tubo", (7.3, 5.6, 11), (1.4, 1.4, 3.6), plain(dark))
+    t.box("tubo_giu", (7.3, -2.6, 13.6), (1.4, 8.6, 1.4), plain(dark))
+    return t
+
+
+@thing
+def tergivetro():
+    """What one cleans a windscreen with at the pump (phase 32 [NC3-123]): a sponge on one side, a strip of rubber on the other."""
+    t = Thing("tergivetro", 3205, 64)
+    t.box("manico", (7.5, -4, 7.5), (1, 13, 1), lambda side, i, j, w, h: hexc("#E0B23A") if j < 9 else hexc("#3A3C40"))
+    t.box("testa", (3, 9, 7.4), (10, 1.2, 1.4), plain("#3A3C40"))
+    t.box("spugna", (3, 9.4, 8.6), (10, 2, 1.8), lambda side, i, j, w, h: shade(hexc("#4C8FC0"), 1.1 if (i * 3 + j) % 4 == 0 else 0.95))
+    t.box("gomma", (3, 10, 6.4), (10, 1.4, 0.6), plain("#1E1F22"))
+    return t
+
+
+@thing
+def trasportino_gatto():
+    """The carrier of a cat (phase 32 [AD-56]): a box with slits, a grille, a handle; behind the grille two eyes that have understood everything."""
+    t = Thing("trasportino_gatto", 3206, 64)
+    shell = lambda side, i, j, w, h: shade(hexc("#C9CDD2") if j < h * 0.5 else hexc("#4F7FA8"), 0.72 if side in ("east", "west") and j in (2, 4) and 2 < i < w - 3 else 1)
+    t.box("scatola", (3, 0, 1), (10, 8, 14), shell)
+    t.box("grata", (4, 1, 0.6), (8, 6, 0.5), lambda side, i, j, w, h: hexc("#2A2C31") if i % 2 == 0 or j in (0, h - 1) else hexc("#14151A"))
+    t.box("occhio_a", (6, 4, 0.4), (1, 1, 0.3), plain("#E7D24A"))
+    t.box("occhio_b", (9, 4, 0.4), (1, 1, 0.3), plain("#E7D24A"))
+    t.box("manico_a", (7.4, 8, 5), (1.2, 1.6, 1), plain("#33363B"))
+    t.box("manico_b", (7.4, 8, 10), (1.2, 1.6, 1), plain("#33363B"))
+    t.box("manico", (7.4, 9.4, 5), (1.2, 1, 6), plain("#33363B"))
+    return t
+
+
 UPRIGHT = ((0, 0, 0), (0, 3, 1), 0.55)  # stands on from the hand, as a flat thing does
 
 
@@ -2014,6 +2108,9 @@ DISPLAY = {
     # at the mouth when the arm goes up (Gesto.MANGIA)
     "cono_gelato": display(((-18, 0, 0), (0, 3, 1), 0.62)), "fetta_torta": display(((24, 0, 0), (0, 3, 2), 0.6)),
     **{"palloncino_" + c: display(hanging(2, 0.72)) for c in ("rosso", "giallo", "azzurro")},
+    # who plays, who sings, who fills a tank (phase 32)
+    "racchetta_tennis": display(((-8, 0, 0), (0, 4.6, 0.8), 0.72)), "racchetta_padel": display(((-8, 0, 0), (0, 4.2, 0.8), 0.66)), "microfono": display(((-18, 0, 0), (0, 2.6, 1), 0.6)),
+    "erogatore_carburante": display(((-52, 0, 0), (0, 2.4, 0.6), 0.62)), "tergivetro": display(((-20, 0, 0), (0, 3.4, 1), 0.72)), "trasportino_gatto": display(hanging(10, 0.62)),
     # the last night of the year: before the body with the arm up, along the leg, low over the ground
     "stellina": display(((32, 0, 0), (0, 3, 1), 0.8)), "calice": display(((20, 0, 0), (0, 3, 1), 0.6)), "soffiatore": display(((-64, 0, 0), (0, 1, 2), 0.9)), "sacco_cartoni": display(hanging(9.4, 0.72)),
 }

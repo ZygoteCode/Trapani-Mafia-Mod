@@ -693,7 +693,7 @@ public final class Interior {
 			layout.cut(piece, null, entry, switch (this.trade) {
 				case SCHOOL -> new Layout.Program(26, 52, bath, 6, size > 90, false);
 				case DOPOSCUOLA, BIBLIOTECA, GIOVANI, ANZIANI, RAGAZZI -> new Layout.Program(20, 70, bath, 3, size > 150, false);
-				case OFFICE, COUNTERS, TOWNHALL, POLICE, CLINIC, NEWSROOM, ANTIRACKET -> new Layout.Program(13, 48, bath, 3, size > 120, false);
+				case OFFICE, COUNTERS, TOWNHALL, POLICE, CLINIC, NEWSROOM, ANTIRACKET, SPORTELLI -> new Layout.Program(13, 48, bath, 3, size > 120, false);
 				case CASERMA -> new Layout.Program(15, 72, bath, 3, size > 110, false);
 				case OSPEDALE -> new Layout.Program(16, 60, 2, 2, size > 110, false);
 				case COURT -> new Layout.Program(16, 120, bath, 3, size > 240, false);
@@ -909,7 +909,7 @@ public final class Interior {
 			Use use = !r.reached ? Use.SEALED : r == main ? Use.SHOP : r == hall ? Use.COUNCIL : r.bath ? Use.BATH : r.corridor ? Use.CORRIDOR : first ? Use.WAITING : switch (trade) {
 				case CASERMA -> r.size() >= 24 ? Use.BACKROOM : desks(r, n++);
 				case OSPEDALE -> corsia(r);
-				case OFFICE, COUNTERS, TOWNHALL, POLICE, COURT, CLINIC, NEWSROOM, ANTIRACKET -> desks(r, n++);
+				case OFFICE, COUNTERS, TOWNHALL, POLICE, COURT, CLINIC, NEWSROOM, ANTIRACKET, SPORTELLI -> desks(r, n++);
 				case SCHOOL, DOPOSCUOLA, RAGAZZI -> r.size() >= 20 ? Use.CLASSROOM : r.light > 0 ? Use.OFFICE : Use.ARCHIVE;
 				case BIBLIOTECA, GIOVANI, ANZIANI -> r.size() >= 16 ? Use.SHOP : r.light > 0 ? Use.OFFICE : Use.ARCHIVE;
 				case HOTEL -> r.light > 0 && r.size() >= 14 && n++ == 0 ? Use.DINING : Use.BACKROOM;

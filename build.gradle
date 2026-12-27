@@ -266,6 +266,16 @@ tasks.register('importRiserve', JavaExec) {
 	args 'city-data/osm/isole-latest.osm.pbf', 'src/features/armi/main/resources/data/trapani_mafia/armi/riserve.json'
 }
 
+// ./gradlew importCampi  -> the sports pitches of the province with what is played on each (phase 32 [NC3-101]), from the same extract
+tasks.register('importCampi', JavaExec) {
+	group = 'trapani'
+	description = 'Writes the sports pitches of the province, one by one (quotidiano/campi.json)'
+	classpath = sourceSets.importer.runtimeClasspath
+	mainClass = 'it.trapanimafia.importer.CampiImporter'
+	maxHeapSize = '3g'
+	args 'city-data/osm/isole-latest.osm.pbf', 'src/features/quotidiano/main/resources/data/trapani_mafia/quotidiano/campi.json'
+}
+
 // ./gradlew probeOsm -PprobeArgs="relation=39404 name=gennaio"  -> diagnostic dump of collected OSM elements
 tasks.register('probeOsm', JavaExec) {
 	group = 'trapani'

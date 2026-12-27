@@ -40,7 +40,7 @@ COLOURS = (("TENT", "#2F62A6"), ("TENT_D", "#264F88"), ("CREAM", "#E8E3D2"), ("Y
            ("GREEN_D", "#256B3E"), ("WOOD", "#9A744A"), ("STEEL", "#8E969B"), ("BLUE", "#3A6FB4"), ("RUBBER", "#232527"), ("GREY", "#6E767B"), ("PANE", "#A9C2CC"), ("BLANKET", "#7A6A58"), ("CARD", "#B98C5C"), ("PAPER", "#F6F2E6"),
            ("HOSE", "#3C5A78"), ("COPPER", "#B5713C"), ("POT", "#C5CACD"), ("APPLE", "#B8382F"), ("LEMON", "#E6C93C"), ("PASTA", "#E2B85C"), ("MILK", "#EEF1F2"), ("TOMATO", "#C8412F"), ("BROWN", "#6B4A30"), ("CRATE", "#5E8F5A"),
            ("BIN", "#5A7D3A"), ("BAG", "#2E3236"), ("GLASS", "#4F8A5C"), ("CAN", "#C9CED2"), ("LAMP", "#FFF4CF"), ("STRAW", "#C9A565"), ("EARTH", "#7A5C40"), ("CUSHION", "#8A3F3A"), ("OLIVE", "#666C4B"), ("CHECK", "#D7463A"),
-           ("CONCRETE", "#B9B4A8"), ("SOUP", "#C8742E"), ("OLIVE_D", "#555B3D"))
+           ("CONCRETE", "#B9B4A8"), ("SOUP", "#C8742E"), ("OLIVE_D", "#555B3D"), ("SAND", "#DCCB9A"), ("SEA", "#4F93A8"))
 SIDES = "north south east west"
 
 

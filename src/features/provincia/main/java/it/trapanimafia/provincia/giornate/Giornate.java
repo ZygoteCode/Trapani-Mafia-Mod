@@ -132,6 +132,49 @@ public final class Giornate implements DialogueOptions.Provider {
 	private Giornate() {
 	}
 
+	/** What one plays at a moment whose kind is "gioco" (phase 32): by the name it has in the file. The later features bring them. */
+	private static final Map<String, java.util.function.BiConsumer<ServerPlayer, Momento>> GIOCHI = new java.util.concurrent.ConcurrentHashMap<>();
+
+	public static void gioco(String name, java.util.function.BiConsumer<ServerPlayer, Momento> begins) {
+		GIOCHI.put(name, begins);
+	}
+
+	/** Whoever tells the stories of a moment tells its story now, line by line; for whoever is there at the end it is done. */
+	public static void narra(ServerLevel city, Momento m) {
+		if (m.fare().volte() > 0) {
+			RACCONTI.put(m.id(), new Racconto(city.getGameTime()));
+		}
+	}
+
+	/** The first of those who are there says a line of the moment. */
+	public static void dice(ServerLevel city, Momento m, String what, int ticks) {
+		List<CittadinoEntity> here = presenti(city, m);
+		if (!here.isEmpty()) {
+			Spoken.key(m.chiave(what)).aloud(here.getFirst(), ticks);
+		}
+	}
+
+	/** The name of what is put up as one of the pieces of a moment (SetUps). */
+	public static String pezzo(Momento m, int k) {
+		return NOME + m.id() + "/" + k;
+	}
+
+	/** Those whose children are not to be called back to their places: they are playing (phase 32 [AD-46]). */
+	private static final Set<String> LIBERI = new HashSet<>();
+
+	public static void libera(Momento m, boolean free) {
+		if (free) {
+			LIBERI.add(m.id());
+		} else {
+			LIBERI.remove(m.id());
+		}
+	}
+
+	/** Those who are at a moment now, in the order of the file: the grown-ups, the old, the children. */
+	public static List<CittadinoEntity> chi(ServerLevel city, Momento m) {
+		return presenti(city, m);
+	}
+
 	/** Lets another part of the game say when something is there: the restoration that is over, the house that has been given. */
 	public static void quando(String name, java.util.function.LongPredicate when) {
 		Momento.CONDIZIONI.put(name, when);
@@ -168,6 +211,7 @@ public final class Giornate implements DialogueOptions.Provider {
 		});
 		ServerLifecycleEvents.SERVER_STOPPED.register(s -> {
 			TURNI.clear();
+			LIBERI.clear();
 			RACCONTI.clear();
 			PARLATO.clear();
 		});
@@ -347,8 +391,9 @@ public final class Giornate implements DialogueOptions.Provider {
 		} else if (these.stream().allMatch(g -> g.chi().equals("uomo"))) {
 			fit = fit.and(r -> !r.identity().female());
 		}
+		boolean free = kind.equals("bimbo") && LIBERI.contains(m.id());
 		Volontari.tiene(city, GENTE + m.id() + "/" + kind, x, z, these.size(), true, DA_LONTANO, fit, (e, k) -> {
-			if (k < these.size()) {
+			if (k < these.size() && !free) {
 				mette(m, e, these.get(k), walks ? new double[] {x + 0.5, z + 0.5} : null, k);
 			}
 		});
@@ -700,6 +745,15 @@ public final class Giornate implements DialogueOptions.Provider {
 				p.teleportTo(at[0], CityTerrain.standY(at[0], at[1]) + 0.1, at[1]);
 				city.playSound(null, p.blockPosition(), SoundEvents.BOAT_PADDLE_WATER, SoundSource.PLAYERS, 1f, 0.9f);
 				p.sendSystemMessage(Component.translatable(m.chiave("fatto")).withStyle(ChatFormatting.AQUA));
+			}
+			case "gioco" -> {
+				var game = m.fare().tipo().equals("gioco") ? GIOCHI.get(m.fare().dato()) : null;
+				if (game != null && (m.fare().prezzo() == 0 || EconomyService.pay(p, m.fare().prezzo(), "trapani_mafia.ledger.giornate", Comuni.of(m.comune()).nome()))) {
+					Pagine.chiudi(p);
+					game.accept(p, m);
+				} else if (game != null) {
+					p.sendOverlayMessage(Component.translatable("trapani_mafia.justice.no_money"));
+				}
 			}
 			case "gara" -> {
 				if (m.fare().tipo().equals("gara")) {

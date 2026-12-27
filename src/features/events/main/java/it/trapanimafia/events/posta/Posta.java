@@ -75,7 +75,7 @@ public final class Posta implements DialogueOptions.Provider {
 	}
 
 	static final AttachmentType<List<Bolletta>> BOLLETTE = AttachmentRegistry.create(TrapaniIds.id("bollette"), b -> b.persistent(Bolletta.CODEC.listOf()).copyOnDeath());
-	static final AttachmentType<List<Long>> CASSETTE = AttachmentRegistry.create(TrapaniIds.id("cassette_postali"), b -> b.persistent(Codec.LONG.listOf()));
+	static final AttachmentType<List<Long>> CASSETTE = AttachmentRegistry.create(TrapaniIds.id("cassette_postali_a_terra"), b -> b.persistent(Codec.LONG.listOf()));
 
 	private static UUID postman;
 	private static Object postmanOf;
@@ -286,7 +286,7 @@ public final class Posta implements DialogueOptions.Provider {
 						if (hit == null || hit.distance() < 2.5 || hit.distance() > 5) {
 							continue;
 						}
-						BlockPos cell = new BlockPos(x, CityTerrain.standY(x, z) + 1, z);
+						BlockPos cell = new BlockPos(x, CityTerrain.standY(x, z), z);
 						String below = BuiltInRegistries.BLOCK.getKey(city.getBlockState(cell.below()).getBlock()).getPath();
 						if (!city.getBlockState(cell).isAir() || !city.getBlockState(cell.above()).isAir() || below.contains("asfalto") || below.contains("strada")
 								|| !city.getBlockState(cell.below()).isFaceSturdy(city, cell.below(), Direction.UP)) {

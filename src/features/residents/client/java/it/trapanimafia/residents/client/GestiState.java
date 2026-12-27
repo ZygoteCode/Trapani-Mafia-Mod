@@ -13,6 +13,11 @@ public final class GestiState {
 	/** The clock of the habits and the one of the thing done once, in milliseconds. */
 	long clock, age;
 
+	/** How far on the ground a body is that is falling on its back, or getting up again: 0 on its feet, 1 lying (Gesto.CADE). */
+	public float terra() {
+		return act != Gesto.CADE ? 0 : age < 260 ? age / 260f * (age / 260f) : age < 1300 ? 1 : Math.clamp((2000 - age) / 700f, 0f, 1f);
+	}
+
 	/** @param id moves the clock, so that no two people fan themselves together */
 	public void extract(Gesti hands, int ticks, float partial, int id, float walkingSpeed) {
 		float time = ticks + partial;

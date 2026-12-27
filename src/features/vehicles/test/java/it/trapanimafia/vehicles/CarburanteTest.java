@@ -24,8 +24,8 @@ class CarburanteTest {
 	void theCostOfARefill() {
 		for (long day = 0; day < 200; day++) {
 			long p = Carburante.price(day);
-			assertTrue(p >= 179 && p <= 191, "about a euro and eighty-five: " + p);
-			assertEquals(p, Carburante.price(day - Math.floorMod(day, 7L)), "the same all the week");
+			assertTrue(p >= 172 && p <= 212, "within a tenth of a euro and ninety-two: " + p);
+			assertTrue(Math.abs(Carburante.price(day + 1) - p) <= 12, "no leaps from one day to the next: " + p + ", " + Carburante.price(day + 1));
 		}
 		assertEquals(Math.round(40 * Carburante.price(3)), Carburante.cost(40, 3));
 	}

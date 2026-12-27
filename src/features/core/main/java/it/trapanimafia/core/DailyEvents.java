@@ -40,6 +40,8 @@ public final class DailyEvents {
 	public static volatile java.util.function.LongPredicate badRoad = d -> false;
 	/** The days the school roof leaks and the pupils stay home (phase 10 [16]): set by civic. */
 	public static volatile java.util.function.LongPredicate schoolShut = d -> false;
+	/** The Thursdays on which the stalls stay in the lorries, for the rain or for the wind (phase 32 [AD-1]): set by who tells the alerts. */
+	public static volatile java.util.function.LongPredicate marketOff = d -> false;
 
 	public static Event of(long day) {
 		if (day == forcedDay) {
@@ -69,7 +71,7 @@ public final class DailyEvents {
 
 	/** The weekly market: every Thursday, unless it is a feast. */
 	public static boolean market(long day) {
-		return CityCalendar.weekday(day) == THURSDAY && !feast(day) && CityCalendar.cycleDay(day) != CityCalendar.MISTERI_DAY;
+		return CityCalendar.weekday(day) == THURSDAY && !feast(day) && CityCalendar.cycleDay(day) != CityCalendar.MISTERI_DAY && !marketOff.test(day);
 	}
 
 	/** Sant'Alberto and the Madonna di Trapani: the stands of calia e simenza are out. */

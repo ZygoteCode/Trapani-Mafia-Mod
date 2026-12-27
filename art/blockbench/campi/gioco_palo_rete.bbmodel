@@ -1,0 +1,310 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "gioco_palo_rete",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 32,
+		"height": 32
+	},
+	"elements": [
+		{
+			"uuid": "5bbfd0d4-9ea2-493b-b2d6-af8d00aa7ec8",
+			"name": "palo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				7.2,
+				0,
+				7.2
+			],
+			"to": [
+				8.8,
+				16.4,
+				8.8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						1.6,
+						16.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						4,
+						0,
+						5.6,
+						16.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						2,
+						0,
+						3.6,
+						16.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						6,
+						0,
+						7.6,
+						16.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						17,
+						1.6,
+						18.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						2,
+						17,
+						3.6,
+						18.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "62fc2c95-9cec-4710-b231-8ec0433b869d",
+			"name": "tappo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				7,
+				16.4,
+				7
+			],
+			"to": [
+				9,
+				17,
+				9
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						17,
+						6,
+						17.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						8,
+						17,
+						10,
+						17.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						6,
+						17,
+						8,
+						17.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						10,
+						17,
+						12,
+						17.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						12,
+						17,
+						14,
+						19
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						14,
+						17,
+						16,
+						19
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "90842b42-32e4-458f-a326-2e909bfde2a1",
+			"name": "manovella",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				8.8,
+				9,
+				7.6
+			],
+			"to": [
+				10.4,
+				9.6,
+				8.2
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						16,
+						17,
+						17.6,
+						17.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						20,
+						17,
+						20.6,
+						17.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						18,
+						17,
+						19.6,
+						17.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						21,
+						17,
+						21.6,
+						17.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						22,
+						17,
+						23.6,
+						17.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						24,
+						17,
+						25.6,
+						17.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"5bbfd0d4-9ea2-493b-b2d6-af8d00aa7ec8",
+		"62fc2c95-9cec-4710-b231-8ec0433b869d",
+		"90842b42-32e4-458f-a326-2e909bfde2a1"
+	],
+	"textures": [
+		{
+			"uuid": "d77589c0-657b-4057-b148-f07aab194c2a",
+			"name": "gioco_palo_rete.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABrklEQVR4nO1VQUoDQRCs7tkgxIvkDyKEsB78hY/wCQo+zIMQCHjwE0LwrBdJECMYQnZnWqpngx7E2+xpCwI7m5Cqrq7ukfOrS5OgaLY7wAANClHB/msHUcXy7lFQEEoyaxNSmwABLPE5AiJ+Lo2KLGYk5FFANxwSs6jSAlIbISG49TDLH/LLLzEFoaycbqeYkFJXsZ8jrBNTVICqOrmGkN+YwWJHTGWlBaSYfrJm5u0gL4X1kEF4k0l6sJvWUwGF9aFAJUgeO1YvmsOn1GWw1EMGwEJVnNi4ibwTFNOlsw8HjMuHQWTlB053oTzU7e8CzzF0JxhMCjmMZUkBQibLQeQzt5/ngiIOo1lSgCWDViHPv/fe8+dBZGuKC5CgeQMy/c7ereAeyF0AibkFOf8ugLdjym70gcqtRx67bDkvJX7FfVB+DKvqaAQdVfh8eXMnqtettyRyIwI4PZu6nLZpXNT4eOzvN5sPd+l+Pvffr1cr7Pd7nEwmeF+vMatrNE2Dh8UCMba4vbn+s5rKk95VzD98Xj79W/Z0Vhs3Jkm5Ny7qWR9XxoABAwYMGIBi+AZbFMhmgUd7mgAAAABJRU5ErkJggg==",
+			"path": "",
+			"width": 32,
+			"height": 32,
+			"uv_width": 32,
+			"uv_height": 32,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

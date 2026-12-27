@@ -1,0 +1,116 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"texture_size": [
+		64,
+		64
+	],
+	"textures": {
+		"0": "trapani_mafia:item/gioco_rete_tennis",
+		"particle": "trapani_mafia:item/gioco_rete_tennis"
+	},
+	"elements": [
+		{
+			"name": "maglia",
+			"from": [
+				0,
+				0.4,
+				7.9
+			],
+			"to": [
+				16,
+				13,
+				8.1
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						8,
+						6.3
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						8,
+						0,
+						16,
+						6.3
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "nastro",
+			"from": [
+				0,
+				12.8,
+				7.7
+			],
+			"to": [
+				16,
+				14.7,
+				8.3
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						6.5,
+						4,
+						6.975
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						8,
+						6.5,
+						8.15,
+						6.975
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						4,
+						6.5,
+						8,
+						6.975
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						8.25,
+						6.5,
+						8.4,
+						6.975
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						8.5,
+						6.5,
+						12.5,
+						6.65
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						0,
+						7,
+						4,
+						7.15
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

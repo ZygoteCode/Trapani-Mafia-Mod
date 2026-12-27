@@ -63,6 +63,11 @@ public final class Ospiti {
 	static final long VISITA = 4_500;
 	static final int DUE = 2, TANTI = 24, NOMI = 20;
 
+	/** The kind of a dog that wants a home, as it has been since the first one was pulled out of a well. */
+	public static final String CANE = "pozzo";
+	/** Those that are out with their master are not before the door (phase 32 [AD-55]). */
+	public static final java.util.Set<Integer> FUORI = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
 	private static DelMondo<List<Ospite>> tutti;
 	/** Until when each of them is afraid (phase 31 [CB-22]). */
 	private static final Map<Integer, Long> PAURA = new HashMap<>();
@@ -136,6 +141,30 @@ public final class Ospiti {
 		}
 	}
 
+	/** Those of somebody. */
+	public static List<Ospite> di(net.minecraft.server.MinecraftServer server, java.util.UUID who) {
+		String id = who.toString();
+		return tutti.di(server).stream().filter(o -> o.padrone().equals(id)).toList();
+	}
+
+	/** Its body before the door, or null. */
+	public static AnimaleEntity corpo(int id) {
+		AnimaleEntity e = CORPI.get(id);
+		return e == null || e.isRemoved() ? null : e;
+	}
+
+	/** Somebody takes home one that comes from the shelter of the town: null when they have no house, or two already. */
+	public static Ospite adotta(ServerPlayer p, String specie, int manto, String nome, String comune) {
+		net.minecraft.server.MinecraftServer server = p.level().getServer();
+		List<Ospite> all = tutti.di(server);
+		if (dimora(p) == null || di(server, p.getUUID()).size() >= DUE) {
+			return null;
+		}
+		Ospite one = new Ospite(all.stream().mapToInt(Ospite::id).max().orElse(0) + 1, specie, manto, nome, comune, CityCalendar.day(p.level().getOverworldClockTime()) - 1, p.getGameProfile().name(), p.getUUID().toString(), p.getGameProfile().name());
+		tutti.salva(server, aggiungi(all, one));
+		return one;
+	}
+
 	private static Ownership dimora(ServerPlayer p) {
 		return RealEstateService.holdings(p.level().getServer(), p.getUUID()).stream().map(Map.Entry::getValue).filter(RealEstateService::casa).findFirst().orElse(null);
 	}
@@ -173,6 +202,10 @@ public final class Ospiti {
 	private static void casa(ServerLevel city) {
 		for (Ospite o : tutti.di(city.getServer())) {
 			if (o.padrone().isEmpty()) {
+				continue;
+			}
+			if (FUORI.contains(o.id())) {
+				CORPI.remove(o.id());
 				continue;
 			}
 			ServerPlayer p = city.players().stream().filter(q -> q.getUUID().toString().equals(o.padrone())).findFirst().orElse(null);

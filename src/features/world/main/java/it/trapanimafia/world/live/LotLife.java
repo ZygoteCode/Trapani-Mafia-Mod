@@ -47,6 +47,11 @@ public final class LotLife {
 		public boolean far() {
 			return this == LAMP || this == SCREEN || this == ROLLER || this == GLOW || this == SIGN;
 		}
+
+		/** Whether it goes out with the current. */
+		public boolean elettrica() {
+			return this != SHUTTERS && this != ROLLER && this != WASHING;
+		}
 	}
 
 	/** The moment for which one asks: the day and the hour of the town, and whether it rains. */
@@ -304,6 +309,12 @@ public final class LotLife {
 		};
 	}
 
+	/** The hours of the offices with windows (phase 32 [AD-13, AD-61]): the mornings of the working days, and two afternoons as the other public offices. */
+	public static double[] oreSportelli(long day) {
+		int wd = CityCalendar.weekday(day);
+		return wd >= 5 || CityCalendar.holiday(day) ? new double[] {} : wd == 1 || wd == 3 ? new double[] {8.5, 13, 15, 17.5} : new double[] {8.5, 13};
+	}
+
 	/** Whether a gunsmith's is shut all day: on Sundays, and when somebody has come to count; the module of weapons says so, and until it does they are always shut. */
 	public static volatile java.util.function.BiPredicate<Integer, Long> armeriaChiusa = (where, day) -> true;
 
@@ -324,6 +335,7 @@ public final class LotLife {
 			case ANTIRACKET -> CityCalendar.weekday(m.day) >= 5 ? new double[] {} : new double[] {9, 13, 16, 19};
 			case ARMERIA -> armeriaChiusa.test(doorX * 31 + doorZ, m.day) ? new double[] {} : ORE_ARMERIA;
 			case FESTA -> oreFesta(m.day);
+			case SPORTELLI -> oreSportelli(m.day);
 			default -> null;
 		};
 		if (hours != null) {
@@ -351,6 +363,9 @@ public final class LotLife {
 		long own = family(p.unit);
 		if ((p.thing == Thing.GLOW || p.thing == Thing.SIGN) && !Habits.dark(m.hour)) {
 			return false;
+		}
+		if (p.thing.elettrica() && it.trapanimafia.core.Corrente.manca(p.x, p.z, m.day, m.hour)) {
+			return false; // the whole quarter is without light
 		}
 		switch (p.thing) {
 			case ROLLER -> {

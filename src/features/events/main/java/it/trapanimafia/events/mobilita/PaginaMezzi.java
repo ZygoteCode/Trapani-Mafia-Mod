@@ -25,6 +25,16 @@ public final class PaginaMezzi implements Pagine.Libro {
 		Pagine.app("mezzi", new PaginaMezzi());
 	}
 
+	/** Who else has something to say of a vehicle on its page, and buttons of their own: its papers (phase 32 [AD-15, AD-16]). */
+	public interface Altro {
+		void scrive(ServerPlayer p, Mezzo m, Pagina.Penna w);
+
+		/** @return whether the button was one of theirs; {@code action} is what comes after the name of the page */
+		boolean tasto(ServerPlayer p, String action);
+	}
+
+	public static final List<Altro> ALTRO = new java.util.concurrent.CopyOnWriteArrayList<>();
+
 	/** A line of the page: the vehicle, the street, how far in blocks. */
 	record Riga(Mezzo mezzo, Component luogo, int lontano) {
 	}
@@ -32,7 +42,7 @@ public final class PaginaMezzi implements Pagine.Libro {
 	@Override
 	public Pagina pagina(ServerPlayer p, String about) {
 		long day = CityCalendar.day(p.level().getOverworldClockTime());
-		return mezzi(Registro.di(p.getUUID()).stream().map(m -> new Riga(m, luogo(m.x(), m.z()), (int) Math.hypot(m.x() - p.getX(), m.z() - p.getZ()))).toList(), day);
+		return mezzi(Registro.di(p.getUUID()).stream().map(m -> new Riga(m, luogo(m.x(), m.z()), (int) Math.hypot(m.x() - p.getX(), m.z() - p.getZ()))).toList(), day, (w, m) -> ALTRO.forEach(a -> a.scrive(p, m, w)));
 	}
 
 	/** The street, and the town when it is not the city. */
@@ -56,6 +66,11 @@ public final class PaginaMezzi implements Pagine.Libro {
 
 	/** Pure. */
 	static Pagina mezzi(List<Riga> all, long day) {
+		return mezzi(all, day, (w, m) -> {
+		});
+	}
+
+	static Pagina mezzi(List<Riga> all, long day, java.util.function.BiConsumer<Pagina.Penna, Mezzo> more) {
 		Pagina.Penna w = new Pagina.Penna().titolo(Component.translatable(K + "titolo"));
 		if (all.isEmpty()) {
 			return w.testo(Component.translatable(K + "nessuno")).piccolo(Component.translatable(K + "dove_si_compra")).pagina("mezzi");
@@ -76,6 +91,7 @@ public final class PaginaMezzi implements Pagine.Libro {
 				w.dato(Component.translatable(K + "stato"), Component.literal(m.stato() + "%"));
 				w.piccolo(Component.translatable(K + "riparare", Money.format(Danni.repair(m.stato()))));
 			}
+			more.accept(w, m);
 			if (day - m.giorno() >= 2 && !m.dove().equals(Registro.RIPOSTO)) {
 				w.piccolo(Component.translatable(K + "da_giorni", day - m.giorno()));
 			}
@@ -89,6 +105,7 @@ public final class PaginaMezzi implements Pagine.Libro {
 	@Override
 	public void tasto(ServerPlayer p, String about, String action) {
 		if (!action.startsWith("portami/")) {
+			ALTRO.stream().anyMatch(a -> a.tasto(p, action));
 			return;
 		}
 		try {

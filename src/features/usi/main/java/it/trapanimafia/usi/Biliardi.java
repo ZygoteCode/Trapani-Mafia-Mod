@@ -42,10 +42,23 @@ final class Biliardi {
 		final Resident who;
 		final Vec3 middle;
 		final double skill;
+		/** The friend who holds the other cue (phase 32 [NC3-113]), or null; which way the long side of the cloth goes; the block at the corner of the table. */
+		ServerPlayer amico;
+		double ax = 1, az;
+		BlockPos table;
 		double[] before = Biliardo.start(), after = Biliardo.start(), shot = {-1, 0, 0};
 		int[] points = {0, 0}, gained = {0, 0};
 		int turn, shots, wait, winner = -2;
 		String event = "";
+
+		Partita(ServerPlayer player, ServerPlayer friend, Vec3 middle) {
+			this.player = player;
+			this.amico = friend;
+			this.rival = null;
+			this.who = null;
+			this.middle = middle;
+			this.skill = 0;
+		}
 
 		Partita(ServerPlayer player, CittadinoEntity rival, Vec3 middle) {
 			this.player = player;
@@ -57,6 +70,8 @@ final class Biliardi {
 	}
 
 	private static final Map<UUID, Partita> PLAYING = new HashMap<>();
+	/** Who has asked whom to a table, and until when. */
+	private static final Map<BlockPos, Object[]> INVITI = new HashMap<>();
 	private static final Random RANDOM = new Random();
 
 	private Biliardi() {
@@ -66,11 +81,12 @@ final class Biliardi {
 		PayloadTypeRegistry.clientboundPlay().register(Panno.TYPE, Panno.CODEC);
 		PayloadTypeRegistry.serverboundPlay().register(Panno.Colpo.TYPE, Panno.Colpo.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(Panno.Colpo.TYPE, (c, context) -> play(context.player(), c));
-		Usi.on(Biliardi::begin, "biliardo");
+		Usi.on(Biliardi::begin, "biliardo", "biliardo_in_gioco");
 	}
 
 	static void clear() {
 		PLAYING.clear();
+		INVITI.clear();
 	}
 
 	private static boolean free(CittadinoEntity e) {
@@ -97,6 +113,10 @@ final class Biliardi {
 				return true;
 			}
 		}
+		Vec3 along = Vec3.atLowerCornerOf(facing.getClockWise().getUnitVec3i());
+		if (sfida(p, level, origin, middle, along)) {
+			return true;
+		}
 		CittadinoEntity rival = Usi.near(level, pos, 9, Biliardi::free);
 		BlockPos side = rival == null ? null : side(level, origin, middle, p.position());
 		if (side == null) {
@@ -110,12 +130,68 @@ final class Biliardi {
 		rival.setYHeadRot(yaw);
 		rival.setYBodyRot(yaw);
 		Partita n = new Partita(p, rival, middle);
+		n.ax = along.x;
+		n.az = along.z;
+		n.table = origin;
 		PLAYING.put(p.getUUID(), n);
 		hold(n);
+		attorno(n, 0);
 		Dialogue.say(rival, n.who, p, "biliardo_saluto", null);
 		show(n);
 		return true;
 	}
+
+	/** Another of us by the table: the first click asks them, theirs says yes. @return whether it has been dealt with */
+	private static boolean sfida(ServerPlayer p, ServerLevel level, BlockPos table, Vec3 middle, Vec3 along) {
+		ServerPlayer friend = level.players().stream().filter(o -> o != p && !o.isSpectator() && o.distanceToSqr(middle) < 4.5 * 4.5 && !PLAYING.containsKey(o.getUUID())).findFirst().orElse(null);
+		if (friend == null) {
+			return false;
+		}
+		long now = level.getGameTime();
+		Object[] had = INVITI.get(table);
+		if (had != null && now > (Long) had[2]) {
+			had = null;
+		}
+		if (had != null && had[1].equals(p.getUUID()) && had[0].equals(friend.getUUID())) {
+			INVITI.remove(table);
+			Partita n = new Partita(friend, p, middle);
+			n.ax = along.x;
+			n.az = along.z;
+			n.table = table;
+			PLAYING.put(friend.getUUID(), n);
+			PLAYING.put(p.getUUID(), n);
+			attorno(n, 0);
+			show(n);
+			return true;
+		}
+		if (had != null && had[0].equals(p.getUUID())) {
+			INVITI.remove(table);
+			return false;
+		}
+		INVITI.put(table.immutable(), new Object[] {p.getUUID(), friend.getUUID(), now + 1200});
+		p.sendSystemMessage(net.minecraft.network.chat.Component.translatable("trapani_mafia.usi.billiards.sfidi", friend.getGameProfile().name()));
+		friend.sendSystemMessage(net.minecraft.network.chat.Component.translatable("trapani_mafia.usi.billiards.sfidato", p.getGameProfile().name()));
+		return true;
+	}
+
+	/** The cloth for who stands round: the shot that has just been played, or how the balls lie; -1 when they stop. The table of the club is without its balls meanwhile: they are drawn where they run. */
+	private static void attorno(Partita n, int shots) {
+		ServerLevel level = n.player.level();
+		String want = shots < 0 ? "biliardo" : "biliardo_in_gioco";
+		BlockState there = level.getBlockState(n.table);
+		if (there.getBlock() instanceof MultiArredoBlock t && net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(t).getPath().startsWith("biliardo")
+				&& !net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(t).getPath().equals(want)
+				&& net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(it.trapanimafia.core.TrapaniIds.id(want)) instanceof MultiArredoBlock next) {
+			Direction facing = there.getValue(ArredoBlock.FACING);
+			for (int k = 0; k < next.parts(); k++) { // the same table, piece by piece: nothing falls
+				level.setBlock(next.partPos(n.table, facing, k), next.stateOf(facing, k), net.minecraft.world.level.block.Block.UPDATE_CLIENTS | net.minecraft.world.level.block.Block.UPDATE_KNOWN_SHAPE);
+			}
+		}
+		Attorno.bilie(level, new Attorno.Bilie(n.middle.x, n.table.getY() + PANNO, n.middle.z, n.ax, n.az, shots > 0 ? n.before : n.after, n.shot, shots));
+	}
+
+	/** How high the cloth is over the floor. */
+	static final double PANNO = 12.0 / 16;
 
 	/** Where somebody can stand by the table, on the side where the player is not. */
 	private static BlockPos side(ServerLevel level, BlockPos table, Vec3 middle, Vec3 player) {
@@ -132,6 +208,9 @@ final class Biliardi {
 	}
 
 	private static void hold(Partita n) {
+		if (n.rival == null) {
+			return;
+		}
 		Resident.Identity i = n.who.identity();
 		CitizenAccessories.part(n.rival, Abito.CIVILE, Abitudini.coppola(i.female(), i.age(), i.index()) ? Accessorio.COPPOLA : null, Accessorio.STECCA, null, null);
 		n.rival.pinnedUntil = Math.max(n.rival.pinnedUntil, n.rival.level().getGameTime() + 200);
@@ -157,8 +236,8 @@ final class Biliardi {
 			show(n);
 		} else if (c.power() <= 0) {
 			end(n);
-		} else if (n.turn == 0 && n.wait <= 0) {
-			shoot(n, 0, c.angle(), Math.min(1, c.power()));
+		} else if (n.turn == (p == n.amico ? 1 : 0) && n.wait <= 0) {
+			shoot(n, n.turn, c.angle(), Math.min(1, c.power()));
 		}
 	}
 
@@ -175,9 +254,10 @@ final class Biliardi {
 		n.turn = 1 - who;
 		n.wait = (int) (time[0] * 20) + 24;
 		n.player.level().playSound(null, BlockPos.containing(n.middle), SoundEvents.NOTE_BLOCK_HAT.value(), SoundSource.PLAYERS, 0.8f, 0.7f);
-		if (who == 1) {
+		if (who == 1 && n.rival != null) {
 			n.rival.gesture(Gesto.STECCA);
 		}
+		attorno(n, n.shots);
 		if (n.points[0] >= Biliardo.GAME || n.points[1] >= Biliardo.GAME) {
 			n.winner = n.points[0] >= n.points[1] ? 0 : 1;
 			n.turn = -1;
@@ -187,6 +267,13 @@ final class Biliardi {
 
 	/** What he says when the balls have stopped. */
 	private static void comment(Partita n) {
+		if (n.rival == null) {
+			if (n.winner > -2) {
+				Classifica.played(n.player, "biliardo", n.winner == 0);
+				Classifica.played(n.amico, "biliardo", n.winner == 1);
+			}
+			return;
+		}
 		int who = (int) n.shot[0];
 		if (n.winner > -2) {
 			Classifica.played(n.player, "biliardo", n.winner == 0);
@@ -209,7 +296,7 @@ final class Biliardi {
 
 	static void tick(MinecraftServer server) {
 		for (Partita n : List.copyOf(PLAYING.values())) {
-			if (n.player.hasDisconnected() || !n.player.isAlive() || n.rival.isRemoved() || n.player.level() != n.rival.level() || n.player.distanceToSqr(n.middle) > FAR * FAR) {
+			if (via(n.player, n) || n.rival != null && (n.rival.isRemoved() || n.player.level() != n.rival.level()) || n.amico != null && via(n.amico, n)) {
 				end(n);
 				continue;
 			}
@@ -218,17 +305,28 @@ final class Biliardi {
 			}
 			if (n.wait > 0 && --n.wait == 0 && n.shots > 0) {
 				comment(n);
-				n.wait = n.turn == 1 ? -30 - RANDOM.nextInt(30) : 0;
-			} else if (n.wait <= 0 && n.turn == 1 && ++n.wait >= 0) {
+				n.wait = n.turn == 1 && n.rival != null ? -30 - RANDOM.nextInt(30) : 0;
+			} else if (n.wait <= 0 && n.turn == 1 && n.rival != null && ++n.wait >= 0) {
 				double[] shot = Biliardo.think(n.after, 1, n.skill, RANDOM);
 				shoot(n, 1, shot[0], shot[1]);
 			}
 		}
 	}
 
+	private static boolean via(ServerPlayer p, Partita n) {
+		return p.hasDisconnected() || !p.isAlive() || p.distanceToSqr(n.middle) > FAR * FAR;
+	}
+
 	private static void end(Partita n) {
 		PLAYING.remove(n.player.getUUID());
-		if (!n.rival.isRemoved()) {
+		attorno(n, -1);
+		if (n.amico != null) {
+			PLAYING.remove(n.amico.getUUID());
+			if (!n.amico.hasDisconnected()) {
+				ServerPlayNetworking.send(n.amico, Panno.closed());
+			}
+		}
+		if (n.rival != null && !n.rival.isRemoved()) {
 			CitizenAccessories.release(n.rival);
 			n.rival.placeSought = Long.MIN_VALUE; // back to a chair
 		}
@@ -237,7 +335,19 @@ final class Biliardi {
 		}
 	}
 
+	/** The cloth as whoever holds the yellow ball sees it: it is the white one for them. */
+	private static double[] scambia(double[] b) {
+		return new double[] {b[2], b[3], b[0], b[1], b[4], b[5]};
+	}
+
 	private static void show(Partita n) {
+		if (n.amico != null) {
+			int turn = n.turn < 0 ? n.turn : 1 - n.turn, won = n.winner < 0 ? n.winner : 1 - n.winner;
+			ServerPlayNetworking.send(n.player, new Panno(true, Tavolo.AMICO, n.amico.getGameProfile().name(), n.before, n.shot, n.after, n.points, n.gained, n.turn, n.shots, n.event, n.winner));
+			ServerPlayNetworking.send(n.amico, new Panno(true, Tavolo.AMICO, n.player.getGameProfile().name(), scambia(n.before), n.shot[0] < 0 ? n.shot : new double[] {1 - n.shot[0], n.shot[1], n.shot[2]}, scambia(n.after),
+					new int[] {n.points[1], n.points[0]}, new int[] {n.gained[1], n.gained[0]}, turn, n.shots, n.event, won));
+			return;
+		}
 		Resident.Relation rel = n.who.relationOrNull(n.player.getUUID());
 		ServerPlayNetworking.send(n.player, new Panno(true, n.rival.look(), rel != null && rel.knowsName ? n.who.displayName() : "", n.before, n.shot, n.after, n.points, n.gained, n.turn, n.shots, n.event, n.winner));
 	}

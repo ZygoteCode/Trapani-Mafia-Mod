@@ -245,6 +245,13 @@ public final class PaginaGiornate implements Pagine.Libro {
 			}
 			case "barca" -> w.riga().tasto(f.prezzo() > 0 ? Component.translatable(m.chiave("tasto"), Money.format(f.prezzo())) : Component.translatable(m.chiave("tasto")), "giornata:barca");
 			case "assaggia" -> w.riga().tasto(f.prezzo() > 0 ? Component.translatable(m.chiave("tasto"), Money.format(f.prezzo())) : Component.translatable(m.chiave("tasto")), "giornata:assaggio");
+			case "gioco" -> {
+				if (telling) {
+					w.riga().piccolo(Component.translatable(K + "sta_parlando"));
+				} else {
+					w.riga().tasto(f.prezzo() > 0 ? Component.translatable(m.chiave("tasto"), Money.format(f.prezzo())) : Component.translatable(m.chiave("tasto")), "giornata:gioco");
+				}
+			}
 			case "gara", "classifica" -> more.accept(w);
 			default -> {
 			}

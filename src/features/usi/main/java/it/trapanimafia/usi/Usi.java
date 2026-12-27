@@ -45,6 +45,27 @@ public final class Usi {
 	/** Who is behind a window for a reason of their own, and not because it is where they work. */
 	public static final java.util.List<Predicate<CittadinoEntity>> AL_LAVORO = new java.util.concurrent.CopyOnWriteArrayList<>();
 
+	/** Who runs the numbers where there is a real queue (phase 32 [AD-8]): asked before the machine that calls one after a while. */
+	public interface Numeri {
+		/** The machine is touched. @return false where the office has no queue of its own */
+		boolean numero(ServerPlayer p, ServerLevel level, BlockPos machine);
+
+		/** One comes to a window. */
+		Turno turno(ServerPlayer p, ServerLevel level, BlockPos window);
+
+		boolean inFila(ServerPlayer p);
+
+		/** Whether it is one's turn: then the number is done with. */
+		boolean tocca(ServerPlayer p);
+	}
+
+	/** At a window: no queue of its own here, no number, one has to wait, it is one's turn. */
+	public enum Turno {
+		ALTROVE, SENZA, ASPETTA, MIO
+	}
+
+	public static volatile Numeri numeri;
+
 	private Usi() {
 	}
 
@@ -56,6 +77,11 @@ public final class Usi {
 	/** Whether somebody has a number and waits. */
 	public static boolean inFila(ServerPlayer p) {
 		return Banchi.inFila(p);
+	}
+
+	/** The cash window opened by who is behind it, and not by a click on the glass (phase 32). */
+	public static void contanti(ServerPlayer p, BlockPos where) {
+		Banchi.contanti(p, where);
 	}
 
 	/** Gives some pieces their use; a name that ends with "*" is for all those that begin so. */

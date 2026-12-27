@@ -51,6 +51,11 @@ public final class AscensoreBlock extends MultiArredoBlock {
 		if (!(player instanceof ServerPlayer rider)) {
 			return InteractionResult.SUCCESS;
 		}
+		long clock = level.getServer().overworld().getOverworldClockTime();
+		if (it.trapanimafia.core.Corrente.manca(pos.getX(), pos.getZ(), it.trapanimafia.core.CityCalendar.day(clock), it.trapanimafia.core.CityCalendar.hour(clock))) {
+			rider.sendSystemMessage(Component.translatable("message.trapani_mafia.ascensore.corrente"), true);
+			return InteractionResult.SUCCESS;
+		}
 		Direction facing = state.getValue(FACING);
 		BlockPos door = origin(pos, state);
 		List<Integer> floors = floors(level, door, facing);

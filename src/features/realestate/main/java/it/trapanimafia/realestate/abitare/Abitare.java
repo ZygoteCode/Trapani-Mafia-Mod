@@ -286,6 +286,9 @@ public final class Abitare {
 						CONTRATTI.di(server).get(key), trasloco.test(p, key), it.trapanimafia.realestate.vicini.Convivenza.di(server, key));
 	}
 
+	/** By how many hundredths the light and the water cost less for a player: who works out the figures of the households comes later and says so (phase 32 [AD-13]). */
+	public static volatile java.util.function.ToIntFunction<ServerPlayer> sociale = p -> 0;
+
 	/** Whether a removal can still be arranged for a home; who does the removals comes later and says so. */
 	public static volatile java.util.function.BiPredicate<ServerPlayer, String> trasloco = (p, key) -> false;
 
@@ -495,7 +498,7 @@ public final class Abitare {
 					continue;
 				}
 				if (hour >= 7 && a.pagatoFinoA() < day) {
-					Abitazione.Passo step = a.fino(key, day, prima(p, key), EconomyService.wallet(p).total() < POCO);
+					Abitazione.Passo step = a.fino(key, day, prima(p, key), EconomyService.wallet(p).total() < POCO, sociale.applyAsInt(p));
 					a = step.casa();
 					if (it.trapanimafia.realestate.uso.UsoCase.di(server, key).affitto() != null) { // the bills are in the name of who lives there
 						a = a.conBollette(a.bollette().stream().filter(b -> b.voce().equals("condominio") || b.voce().equals("straordinaria") || b.voce().equals("multa")).toList());

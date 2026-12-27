@@ -213,6 +213,14 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 		}
 	}
 
+	/** Some of what was wrong has been put right. */
+	public void mend(int points) {
+		entityData.set(CONDITION, Math.min(100, condition() + Math.max(0, points)));
+		if (condition() > 0) {
+			takeTriangle();
+		}
+	}
+
 	/** Put back as new by the garage: the triangle is taken away. */
 	public void mend() {
 		entityData.set(CONDITION, 100);

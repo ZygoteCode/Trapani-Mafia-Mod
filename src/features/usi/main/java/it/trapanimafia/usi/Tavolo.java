@@ -25,6 +25,8 @@ import java.util.List;
 public record Tavolo(boolean open, long look, String name, String game, int[] hand, List<List<int[]>> ways, int rival, int[] table, int deck, int trump, int mine, int theirs, int myCards, int theirCards,
 					 int turn, int moves, Gioco.Mossa last, int winner, List<Gioco.Riga> count) implements CustomPacketPayload {
 	public static final Type<Tavolo> TYPE = new Type<>(TrapaniIds.id("carte_tavolo"));
+	/** The look of whoever is one of us: their face is their own (phase 32 [NC3-113]). */
+	public static final long AMICO = Long.MIN_VALUE;
 	/** What the client asks of a table: "briscola" or "scopa" to begin, "carta" to play one, "lascia" to get up. */
 	public record Giocata(String what, int index, int way) implements CustomPacketPayload {
 		public static final Type<Giocata> TYPE = new Type<>(TrapaniIds.id("carte_giocata"));

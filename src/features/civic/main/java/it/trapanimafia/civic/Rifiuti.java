@@ -17,7 +17,6 @@ import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.route.RouteFinder;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -297,13 +296,11 @@ final class Rifiuti {
 		if (bin == null) {
 			return null;
 		}
-		int y = CityTerrain.standY(x, z) + 1;
 		for (int r = 1; r <= 2; r++) {
 			for (int dx = -r; dx <= r; dx++) {
 				for (int dz = -r; dz <= r; dz++) {
-					BlockPos cell = new BlockPos(x + dx, y, z + dz);
-					if (Math.max(Math.abs(dx), Math.abs(dz)) != r || Math.abs(dx) + Math.abs(dz) < 2 || !city.getBlockState(cell).isAir() || !city.getBlockState(cell.above()).isAir()
-							|| !city.canSeeSky(cell) || !city.getBlockState(cell.below()).isFaceSturdy(city, cell.below(), Direction.UP)) {
+					BlockPos cell = Math.max(Math.abs(dx), Math.abs(dz)) != r || Math.abs(dx) + Math.abs(dz) < 2 ? null : it.trapanimafia.world.live.ATerra.cella(city, x + dx, z + dz);
+					if (cell == null || !city.canSeeSky(cell)) {
 						continue;
 					}
 					city.setBlock(cell, bin.defaultBlockState(), Block.UPDATE_ALL);

@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "it.trapanimafia.quotidiano.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"AvatarRendererMixin",
+		"PlayerModelMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

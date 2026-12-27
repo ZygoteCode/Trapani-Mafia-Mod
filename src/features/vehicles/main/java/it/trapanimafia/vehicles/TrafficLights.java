@@ -77,6 +77,9 @@ public final class TrafficLights {
 			return true; // the bars of the railway are coming down
 		}
 		List<Signal> near = near(x, z);
+		if (!near.isEmpty() && buio(level, x, z)) {
+			return false; // they flash: one looks and goes
+		}
 		return !near.isEmpty() && SignalPlan.mustStop(near, x, z, fx, fz, level.getGameTime() / 20);
 	}
 
@@ -105,6 +108,11 @@ public final class TrafficLights {
 		return false;
 	}
 
+	private static boolean buio(ServerLevel city, double x, double z) {
+		long clock = city.getOverworldClockTime();
+		return it.trapanimafia.core.Corrente.manca(x, z, it.trapanimafia.core.CityCalendar.day(clock), it.trapanimafia.core.CityCalendar.hour(clock));
+	}
+
 	/** Once a second: the lamps of the lights near players follow the phases. */
 	public static void tick(ServerLevel city) {
 		long seconds = city.getGameTime() / 20;
@@ -122,6 +130,11 @@ public final class TrafficLights {
 			}
 			if (!seen || city.getChunkSource().getChunkNow(s.poleX() >> 4, s.poleZ() >> 4) == null) {
 				SHOWN.remove(s);
+				continue;
+			}
+			if (buio(city, s.poleX(), s.poleZ())) { // without current the amber one flashes on its battery
+				SHOWN.remove(s);
+				SemaforoBlock.show(city, foot(s), seconds % 2 == 0 ? SemaforoBlock.Luce.GIALLO : SemaforoBlock.Luce.SPENTO);
 				continue;
 			}
 			Lamp lamp = SignalPlan.lamp(s, seconds);

@@ -39,6 +39,7 @@ public final class GozzoRegataRenderer extends EntityRenderer<GozzoRegataEntity,
 		Corsa.Atto act = Corsa.Atto.FERMO;
 		long clock;
 		float yRot;
+		boolean ospite;
 	}
 
 	private final Corpo<State> model;
@@ -52,11 +53,17 @@ public final class GozzoRegataRenderer extends EntityRenderer<GozzoRegataEntity,
 	/** The boat and its crew, one clip for each thing the crew does. */
 	private static Mezzo.Moto<State> moto(ModelPart root) {
 		KeyframeAnimation still = RegataModels.GOZZO_REGATA_FERMO.bake(root), stroke = RegataModels.GOZZO_REGATA_VOGA.bake(root), party = RegataModels.GOZZO_REGATA_FESTA.bake(root);
-		return state -> (switch (state.act) {
-			case VOGA -> stroke;
-			case FESTA -> party;
-			case FERMO -> still;
-		}).apply(state.clock, 1f);
+		ModelPart hull = root.hasChild("scafo") ? root.getChild("scafo") : root, last = hull.hasChild("busto_3") ? hull.getChild("busto_3") : null;
+		return state -> {
+			if (last != null) {
+				last.visible = !state.ospite;
+			}
+			(switch (state.act) {
+				case VOGA -> stroke;
+				case FESTA -> party;
+				case FERMO -> still;
+			}).apply(state.clock, 1f);
+		};
 	}
 
 	@Override
@@ -70,7 +77,9 @@ public final class GozzoRegataRenderer extends EntityRenderer<GozzoRegataEntity,
 		state.lane = boat.lane();
 		state.act = boat.act();
 		// each crew has its own stroke
-		state.clock = (long) ((boat.tickCount + partial) * 50) + boat.lane() * 311L;
+		state.ospite = boat.ospite();
+		// each crew has its own stroke; with one of us at an oar it is that of the voice, a little slower
+		state.clock = state.ospite ? (long) ((boat.level().getGameTime() + partial) * 50 * 25 / 43) : (long) ((boat.tickCount + partial) * 50) + boat.lane() * 311L;
 		state.yRot = boat.getYRot(partial);
 	}
 

@@ -1998,7 +1998,86 @@ def carbone_dolce():
     return s
 
 
+def carta_identita():
+    """The electronic identity card (phase 32 [AD-9]): light blue, a dark band, a face, the chip; no arms and no letters of any State."""
+    s = Sprite(3201)
+    for y in range(3, 13):
+        for x in range(1, 15):
+            if (x, y) not in ((1, 3), (14, 3), (1, 12), (14, 12)):
+                s.px(x, y, mul((214, 232, 240), 1.0 + 0.03 * ((x * 5 + y * 3) % 7 == 0)))
+    for x in range(2, 14):
+        s.px(x, 3, (44, 110, 140))
+    for x in range(1, 15):
+        s.px(x, 4, (44, 110, 140))
+    s.rect(2, 6, 5, 11, (246, 242, 232)), s.rect(3, 7, 4, 8, (222, 176, 142)), s.px(3, 6, (74, 46, 30)), s.px(4, 6, (74, 46, 30)), s.rect(2, 9, 5, 11, (63, 120, 184)), s.px(3, 9, (222, 176, 142))
+    for y, long in ((6, 6), (8, 5), (10, 3)):
+        s.rect(7, y, 6 + long, y, (110, 142, 158))
+    s.rect(11, 9, 13, 11, (218, 184, 92)), s.px(12, 10, (156, 126, 50))
+    s.outline((34, 74, 94))
+    return s
+
+
+def pesce(seed, back, side, belly, long=6.4, high=2.7, bands=(), spot=None, yellow=None, thin=False):
+    """A fish lying slantwise, its head up on the left: the back dark, the belly light; what tells one from the other (phase 32 [NC3-118])."""
+    s = Sprite(seed)
+    c = 0.8 if not thin else 0.86
+    for y in range(16):
+        for x in range(16):
+            dx, dy = x + 0.5 - 7.4, y + 0.5 - 7.6
+            u, v = dx * c + dy * (1 - c * c) ** 0.5, -dx * (1 - c * c) ** 0.5 + dy * c
+            wide = high * max(0.0, 1 - (abs(u) / long) ** 2.3) if u < long * 0.72 else high * 0.24
+            if abs(u) <= long and abs(v) <= wide:
+                tone = back if v < -wide * 0.3 else belly if v > wide * 0.42 else side
+                if any(abs(u - b) < 0.55 for b in bands):
+                    tone = mul(back, 0.72)
+                s.px(x, y, mul(tone, 1.06 - 0.02 * ((x * 7 + y * 3) % 5)))
+            elif long * 0.86 < u < long + 2.0 and abs(v) < (u - long * 0.86) * (0.95 if not thin else 0.8) and not (u > long + 1.1 and abs(v) < 0.7):  # the tail
+                s.px(x, y, mul(back, 0.94))
+            elif -long * 0.35 < u < long * 0.45 and -wide - 1.1 < v < -wide and not thin:  # the fin on the back
+                s.px(x, y, mul(back, 0.86))
+
+    def at(u, v, colour):
+        x, y = 7.4 + u * c - v * (1 - c * c) ** 0.5, 7.6 + u * (1 - c * c) ** 0.5 + v * c
+        s.px(int(x), int(y), colour)
+    at(-long * 0.72, -high * 0.16, (24, 24, 28))
+    if spot:
+        at(long * 0.62, 0, spot), at(long * 0.62, -0.7, spot)
+    if yellow:
+        at(-long * 0.52, -high * 0.5, yellow), at(-long * 0.6, -high * 0.35, yellow)
+    if thin:  # the long beak
+        for k in range(4):
+            at(-long - 0.4 - k * 0.8, 0.1, mul(back, 0.9))
+    s.outline((34, 40, 46))
+    return s
+
+
+def pesce_arrosto():
+    """One that has been on the fire, on a plate, with half a lemon."""
+    s = Sprite(3270)
+    s.ellipse(8, 9.6, 7.2, 4.6, (238, 236, 228)), s.ellipse(8, 9.3, 5.6, 3.3, (222, 220, 212))
+    for x in range(3, 13):
+        for y in range(6, 12):
+            if ((x - 7.4) / 4.6) ** 2 + ((y - 8.8) / 1.9) ** 2 < 1:
+                s.px(x, y, (96, 58, 30) if x in (5, 8, 10) else (188, 128, 66))
+    s.px(12, 8, (170, 112, 58)), s.px(12, 9, (170, 112, 58)), s.px(13, 7, (160, 104, 52)), s.px(13, 10, (160, 104, 52)), s.px(4, 8, (30, 24, 20))
+    s.ellipse(11.6, 11.8, 1.7, 1.2, (240, 212, 70)), s.px(11, 11, (252, 240, 160))
+    s.outline((70, 60, 52))
+    return s
+
+
+SEA = {
+    "spigola": lambda: pesce(3251, (104, 118, 128), (188, 198, 204), (236, 238, 236), 6.8, 2.4), "orata": lambda: pesce(3252, (112, 118, 122), (196, 200, 198), (236, 234, 224), 6, 3.3, yellow=(232, 186, 60)),
+    "sarago_maggiore": lambda: pesce(3253, (110, 116, 120), (204, 206, 200), (238, 236, 226), 5.6, 3.6, bands=(-2.6, -1.0, 0.6, 2.2), spot=(24, 24, 28)), "sarago_fasciato": lambda: pesce(3254, (120, 122, 116), (212, 208, 190), (240, 234, 214), 5.4, 3.5, bands=(-2.6, 3.0)),
+    "triglia": lambda: pesce(3255, (190, 70, 62), (228, 120, 104), (248, 206, 192), 5.8, 2.3, yellow=(240, 196, 90)), "mormora": lambda: pesce(3256, (138, 132, 112), (214, 208, 184), (242, 238, 222), 6, 2.9, bands=(-3, -1.8, -0.6, 0.6, 1.8, 3)),
+    "sgombro": lambda: pesce(3257, (38, 92, 112), (150, 186, 190), (236, 238, 232), 6.8, 2.2, bands=(-3.2, -1.4, 0.4, 2.2)), "acciuga": lambda: pesce(3258, (48, 84, 122), (170, 192, 206), (238, 240, 240), 5.6, 1.4),
+    "cefalo": lambda: pesce(3259, (98, 108, 112), (168, 176, 176), (230, 230, 222), 6.8, 2.5), "sugarello": lambda: pesce(3260, (70, 104, 104), (178, 194, 188), (238, 236, 224), 6.4, 2.1, spot=(40, 44, 46)),
+    "boga": lambda: pesce(3261, (102, 116, 96), (206, 208, 172), (240, 238, 222), 6, 2.0), "occhiata": lambda: pesce(3262, (88, 100, 110), (182, 192, 198), (232, 234, 232), 5.8, 2.9, spot=(24, 24, 28)),
+    "aguglia": lambda: pesce(3263, (42, 112, 104), (172, 206, 194), (240, 242, 236), 5.8, 1.0, thin=True), "ghiozzo": lambda: pesce(3264, (92, 74, 54), (140, 116, 84), (204, 186, 150), 5.2, 2.4, bands=(-1.5, 1.6)),
+}
+
+
 ITEMS = {
+    "quotidiano": {"carta_identita": carta_identita, "pesce_arrosto": pesce_arrosto, **{"pesce_" + k: f for k, f in SEA.items()}},
     "silvestro": {"bollicine": bollicine, "filo_caldo": filo_caldo, "resti_botti": resti_botti, "pacco_anonimo": pacco_anonimo},
     "civic": {"guanti_lavoro": guanti_lavoro, "tanica_acqua": tanica_acqua, "secchio_bitume": secchio_bitume, "rullo_asfalto": rullo_asfalto, "lampadina": lampadina, "fischietto": fischietto,
               "blocchetto_verbali": blocchetto_verbali, "paletta_moviere": paletta_moviere},

@@ -125,6 +125,7 @@ final class Custody {
 		JusticeFeature.save(p, d.released());
 		Rieducazione.released(p);
 		p.setGameMode(mode);
+		BlockPos gate = null;
 		if (city != null) {
 			Poi prison = Places.nearest(PoiKind.PRISON, 0, 0);
 			if (prison == null) {
@@ -132,10 +133,14 @@ final class Custody {
 			}
 			if (prison != null) {
 				BlockPos out = Places.arrival(city, prison.blockX(), prison.blockZ());
+				gate = out;
 				p.teleportTo(city, out.getX() + 0.5, out.getY(), out.getZ() + 0.5, Set.of(), p.getYRot(), 0f, true);
 			}
 		}
 		p.sendSystemMessage(Component.translatable("trapani_mafia.justice.released").withStyle(ChatFormatting.GREEN));
+		if (InIstituto.visite != null) {
+			InIstituto.visite.uscita(p, gate);
+		}
 	}
 
 	private static void putInCell(ServerPlayer p, ServerLevel city, int cell) {

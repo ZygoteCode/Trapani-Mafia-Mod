@@ -52,6 +52,9 @@ public final class PescaEgadi {
 	private static final Map<UUID, Integer> PRESI = new HashMap<>();
 	private static final Map<UUID, Long> DETTO = new HashMap<>();
 
+	/** How much the last one weighs, when somebody has already put it on the scales (phase 32 [NC3-118]); 0 when it has gone back. */
+	public static volatile java.util.function.ToIntFunction<ServerPlayer> bilancia;
+
 	private PescaEgadi() {
 	}
 
@@ -124,7 +127,10 @@ public final class PescaEgadi {
 		}
 		long day = CityCalendar.day(city.getOverworldClockTime());
 		if (before != null && now > before) {
-			int weight = Egadi.peso(city.getGameTime() * 31 + p.getUUID().getLeastSignificantBits() + now), sum = oggi(p, day) + weight;
+			int weight = bilancia != null ? bilancia.applyAsInt(p) : Egadi.peso(city.getGameTime() * 31 + p.getUUID().getLeastSignificantBits() + now), sum = oggi(p, day) + weight;
+			if (weight == 0) {
+				return;
+			}
 			p.setAttached(pescato, new Pescato(day, sum));
 			p.sendOverlayMessage(Component.translatable(KEY + (weight > Egadi.AL_GIORNO ? "preso_grosso" : "preso"), chili(weight), chili(sum)).withStyle(ChatFormatting.AQUA));
 		}

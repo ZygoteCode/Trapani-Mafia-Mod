@@ -1,0 +1,226 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "gioco_rete_tennis",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "1e9733b8-2db5-499d-872f-66392207810c",
+			"name": "maglia",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				0,
+				0.4,
+				7.9
+			],
+			"to": [
+				16,
+				13,
+				8.1
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						32,
+						25.2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"south": {
+					"uv": [
+						32,
+						0,
+						64,
+						25.2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						0,
+						0
+					],
+					"texture": null
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "62da3f90-dc08-45ad-bb08-802d8dd7ca10",
+			"name": "nastro",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				0,
+				12.8,
+				7.7
+			],
+			"to": [
+				16,
+				14.7,
+				8.3
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						26,
+						16,
+						27.9
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						32,
+						26,
+						32.6,
+						27.9
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						16,
+						26,
+						32,
+						27.9
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						33,
+						26,
+						33.6,
+						27.9
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						34,
+						26,
+						50,
+						26.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						28,
+						16,
+						28.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"1e9733b8-2db5-499d-872f-66392207810c",
+		"62da3f90-dc08-45ad-bb08-802d8dd7ca10"
+	],
+	"textures": [
+		{
+			"uuid": "b5e18fea-df12-4178-a14b-a0472af386e2",
+			"name": "gioco_rete_tennis.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAEEklEQVR4nO1ZXW7bMAyWFKdNCrRYD7GuS9IM3Y7Spx1124U6oMPeEifxz0DZdGhaE626w174Aa0lkaIoiaQoxa63n2tjalPXxljnTF1VxjlnqvYLgLK11pfruvbt8AVAO5ZpHfmgL4L2Q5RF0Y0FFBgFdPBlMibtz8dEHsqPPCFdad1sPn3pSVo9PEbrEn+qPIr71bZH+/DxoU6h8/rd/Ubkd3wlcRX/Vqc7OobOwflT+nJdvdlGZKMFx+BiCo2BNKi0oCmyB/QRE5Tk2fX2sbbW9VZ4sNLtxHCHqH8hOj8mfTlP3xd9iylOp66Nxp1zn4aPKs8thcYGjFc0BmGdxxQLdcmH37oeiwEDn2U+z+mpMSHE7yQzS/VLXpdiRpQm+LikC0dIFycJkQKJ5OO8HlNS9HlBljR2aC4WTJT7LTKj/6Cgpg7+NvRVpNN+/Oz1bfBt+0Ib5gE4DvdlOhm6g8gf1vEsh5ZBb0gwesFzJZzTTaI0np/7PO/P6yk+m5on8JgRqjuuxHBnJbOMkpOOPQ4pnkj80pEMcLKPxgPLMDeJ8ycFQQY5sanTYoTxeUBjksOFaP29ZeRntPc1MiTtz3NvGg+oj3o5ZRnt49vb2IFqN7qxuwlYhwXWft5B8wua53T6rgUf53TpnJf4YzEg1YdTz/1QHuEkM+GQ/NBMyAMk3jG5fYq8CixDEpK6IHx7p+T+UpIl5w1ODJIWTZ6/AdCzs3HD/rlLlQj5LzShr/bycpBPFDkdj6MWKcTD8/7zJPtxguYQNGeogTf1fj819+f0fxkDhvXAXaAK3KxSzJDDZ1sReWIMiWDqXYB3t3AXSM2/ZT/lSsXlUUibMVXX0OJbMEn+5kc7c/+hOTby+/b2LY/fBcAfqR78bMb3gDE5PZXB9Yy9Gw7vN819xobeA1LvButt/JyfEgNS3/zGnPuvuAtIiMeIFHnSuS3Hn7Rj0jkHf3EFUxfkLYPeYEKMnvreGFpACyY6yKsDkZ++CYbe+ylv6E1heFY3X4gBOGbju+cEJvS+x98mUQ6PBTg+5gVApvp3em6Ec1u6z0u5f8rvAqk+nZ4HDOt2v/td73Y7vxpXV1cGylmW+RWdzWbmeDyasqpMNpuZsizNYrEw+/3e06D8/PyzW9k8z81yufR9gAb8IOdwOHjZ0A68IB/KIOP29p15efll3t9tfDsA+C8vL3u/MKGskEsC/2KxeNXDQwb/wBKur6/9IBcXF16xEzHNeZb5NlAQeG5ubvxCAR348JiCSRdF6SeJ7WiywI/Y53knE/hgQefz+bQfKF6J7Nv3H8Y5a/L84CePOwY7iTtbFEX3hZ2BL9BgAk9PX/+L4gqFQqFQKBQKhUKhUCgUCoVCoVAoFAqFQqFQKBQKhcKMwR+QK49+G9E5IAAAAABJRU5ErkJggg==",
+			"path": "",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

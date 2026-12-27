@@ -101,6 +101,11 @@ final class Rieducazione {
 
 	/** Once a second while detained: the visiting days. */
 	static void second(ServerPlayer p, int left) {
+		InIstituto.Visite who = InIstituto.visite;
+		if (who != null) {
+			who.secondo(p, left);
+			return;
+		}
 		if (left > 0 && left % VISIT_EVERY == 0) {
 			p.sendSystemMessage(Component.translatable("trapani_mafia.carcere.colloquio").withStyle(ChatFormatting.AQUA));
 		}

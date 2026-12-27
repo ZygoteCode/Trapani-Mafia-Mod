@@ -77,17 +77,20 @@ final class Banchi {
 	}
 
 	static boolean inFila(ServerPlayer p) {
-		return QUEUE.containsKey(p.getUUID());
+		return QUEUE.containsKey(p.getUUID()) || Usi.numeri != null && Usi.numeri.inFila(p);
 	}
 
 	static boolean tocca(ServerPlayer p) {
 		Numero n = QUEUE.get(p.getUUID());
-		return n != null && n.called && QUEUE.remove(p.getUUID()) != null;
+		return n != null && n.called && QUEUE.remove(p.getUUID()) != null || Usi.numeri != null && Usi.numeri.tocca(p);
 	}
 
 	// ------------------------------------------------------------------ the queue
 
 	private static boolean number(ServerPlayer p, ServerLevel level, BlockPos pos, BlockState state) {
+		if (Usi.numeri != null && Usi.numeri.numero(p, level, pos)) {
+			return true;
+		}
 		Numero n = QUEUE.get(p.getUUID());
 		if (n == null) {
 			int number = 60 + p.getRandom().nextInt(39);
@@ -122,10 +125,11 @@ final class Banchi {
 			Usi.tell(p, "window.closed");
 			return true;
 		}
+		Usi.Turno turn = Usi.numeri == null ? Usi.Turno.ALTROVE : Usi.numeri.turno(p, level, pos);
 		Numero n = QUEUE.get(p.getUUID());
-		if (n == null || !n.called) {
+		if (turn != Usi.Turno.MIO && (turn != Usi.Turno.ALTROVE || n == null || !n.called)) {
 			clerk.face(p, 60);
-			Dialogue.say(clerk, clerk.resident(), p, n == null ? "sportello_numero" : "sportello_aspetti", null);
+			Dialogue.say(clerk, clerk.resident(), p, turn == Usi.Turno.SENZA || turn == Usi.Turno.ALTROVE && n == null ? "sportello_numero" : "sportello_aspetti", null);
 			return true;
 		}
 		QUEUE.remove(p.getUUID());
@@ -146,6 +150,11 @@ final class Banchi {
 			ServerPlayNetworking.send(p, new Apri("bancomat"));
 		}
 		return true;
+	}
+
+	static void contanti(ServerPlayer p, BlockPos where) {
+		CASH.put(p.getUUID(), where.immutable());
+		ServerPlayNetworking.send(p, new Apri("bancomat"));
 	}
 
 	private static boolean cash(ServerPlayer p, ServerLevel level, BlockPos pos, BlockState state) {

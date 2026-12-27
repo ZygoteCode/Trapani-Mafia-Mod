@@ -24,6 +24,11 @@ public final class Corsa {
 	public static final double RUN_OUT = 14;
 	/** Blocks a tick of a crew of middling strength: three metres a second. */
 	static final double PACE = 0.16;
+	/** The pace of a middling crew, in blocks a tick: for who sits at an oar (phase 32 [NC3-111]). */
+	public static double passo() {
+		return PACE;
+	}
+
 	/** The colours of the boats, lane by lane (the textures of the model). */
 	public static final String[] COLOURS = {"azzurro", "rosso", "verde", "giallo"};
 
@@ -147,12 +152,17 @@ public final class Corsa {
 	 * before the start, gliding to a stop beyond the line. Pure.
 	 */
 	public static double along(long day, int lane, double ticks) {
+		return along(day, lane, ticks, 0);
+	}
+
+	/** The same with so many blocks more, or less, that whoever sits at one of its oars has given it (phase 32 [NC3-111]). Pure. */
+	public static double along(long day, int lane, double ticks, double more) {
 		if (ticks <= 0) {
 			return 0;
 		}
 		long h = CityHash.mix(day * 0x3A7L + lane * 0x51EDL);
 		double pace = PACE * strength(day, lane), period = 80 + Math.floorMod(h, 40L), phase = Math.floorMod(h >>> 12, 628L) / 100.0, spurt = 2.4;
-		double d = pace * ticks + spurt * (Math.sin(ticks / period + phase) - Math.sin(phase));
+		double d = pace * ticks + spurt * (Math.sin(ticks / period + phase) - Math.sin(phase)) + more;
 		if (d <= LENGTH) {
 			return Math.max(0, d);
 		}

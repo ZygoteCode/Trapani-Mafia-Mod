@@ -23,6 +23,7 @@ public final class UsiClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		UsiAutotest.register();
+		AttornoRenderer.register();
 		net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<it.trapanimafia.arredi.VetrinaEntity, VetrinaRenderer.State> windows = VetrinaRenderer::new;
 		net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
 				net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(it.trapanimafia.arredi.ArrediFeature.VETRINA), windows);

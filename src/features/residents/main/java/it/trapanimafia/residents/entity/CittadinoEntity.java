@@ -151,6 +151,40 @@ public final class CittadinoEntity extends PathfinderMob {
 			contatto();
 		} else if (pusher != null) {
 			spinto();
+		} else if (condottoFino != Long.MIN_VALUE && level().getGameTime() > condottoFino) {
+			sciolto();
+		}
+	}
+
+	// ------------------------------------------------------------------ led by a match
+
+	private long condottoFino = Long.MIN_VALUE;
+
+	/** Is where a match says, at every tick it says so (phase 32 [NC3-103]): no way to look for, no thoughts of its own; the legs run as much as it has gone. Half a second after the last time it is its own again. */
+	public void condotto(double x, double y, double z, float yaw) {
+		if (condottoFino == Long.MIN_VALUE) {
+			leavePlace();
+			getNavigation().stop();
+			setNoAi(true);
+			setDeltaMovement(Vec3.ZERO);
+		}
+		condottoFino = level().getGameTime() + 10;
+		setPos(x, y, z);
+		setYRot(yaw);
+		setYBodyRot(yaw);
+		setYHeadRot(yaw);
+	}
+
+	/** Whether a match has it now. */
+	public boolean inGioco() {
+		return condottoFino != Long.MIN_VALUE;
+	}
+
+	/** The match lets it go. */
+	public void sciolto() {
+		if (condottoFino != Long.MIN_VALUE) {
+			condottoFino = Long.MIN_VALUE;
+			setNoAi(false);
 		}
 	}
 

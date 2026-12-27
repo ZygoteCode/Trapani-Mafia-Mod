@@ -77,6 +77,11 @@ public final class UccelloEntity extends Entity {
 	}
 
 	/** Puts it where it is in this tick, turned a little at a time towards where it looks. */
+	/** For who moves one that belongs to no flock (phase 32 [AD-58]). */
+	public void tieni(double x, double y, double z, float yaw, float turn) {
+		keep(x, y, z, yaw, turn);
+	}
+
 	void keep(double x, double y, double z, float yaw, float turn) {
 		kept = tickCount;
 		setPos(x, y, z);

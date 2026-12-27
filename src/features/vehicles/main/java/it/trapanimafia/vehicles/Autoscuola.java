@@ -367,6 +367,9 @@ public final class Autoscuola implements DialogueOptions.Provider {
 					if (l.category() != null || c == Patente.Categoria.B && l.b() || c == Patente.Categoria.AM && (l.am() || l.b())) {
 						return null;
 					}
+					if (it.trapanimafia.core.Documento.manca(p)) {
+						return null;
+					}
 					if (!EconomyService.pay(p, Patente.rule(c).enrol(), "trapani_mafia.ledger.patente", NAME)) {
 						p.sendOverlayMessage(Component.translatable("trapani_mafia.justice.no_money"));
 						return null;

@@ -115,9 +115,8 @@ final class VarchiZtl implements DialogueOptions.Provider {
 					if (hit == null || hit.distance() < 3.2 || hit.distance() > 5.5) {
 						continue;
 					}
-					BlockPos cell = new BlockPos(x + dx, CityTerrain.standY(x + dx, z + dz) + 1, z + dz);
-					if (city.getBlockState(cell).isAir() && city.getBlockState(cell.above()).isAir() && city.canSeeSky(cell)
-							&& city.getBlockState(cell.below()).isFaceSturdy(city, cell.below(), Direction.UP)) {
+					BlockPos cell = it.trapanimafia.world.live.ATerra.cella(city, x + dx, z + dz);
+					if (cell != null && city.canSeeSky(cell)) {
 						return cell;
 					}
 				}

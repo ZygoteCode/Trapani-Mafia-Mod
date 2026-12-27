@@ -1,6 +1,7 @@
 package it.trapanimafia.civic;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.provincia.Allerte;
 import it.trapanimafia.world.gen.CityHash;
 
 import java.util.List;
@@ -35,6 +36,36 @@ final class GuastiLuci {
 			return null;
 		}
 		return QUARTERS.get((int) Math.floorMod(CityHash.mix(Math.floorDiv(day, CityCalendar.CYCLE) * 0xB1ACL + 3), (long) QUARTERS.size()));
+	}
+
+	/**
+	 * The short one of the days of great heat, when everybody has the air conditioner on (phase 32 [AD-3]): a quarter, three hot days in five, for about an hour; null on the others.
+	 */
+	static String breve(long day) {
+		Allerte.Allerta a = Allerte.di(day);
+		if (a.motivo() != Allerte.Motivo.CALDO || !a.almeno(Allerte.Livello.GIALLA) || Math.floorMod(CityHash.mix(day * 0x3D1L + 5), 100L) >= 60) {
+			return null;
+		}
+		return QUARTERS.get((int) Math.floorMod(CityHash.mix(day * 0xC0DL + 7), (long) QUARTERS.size()));
+	}
+
+	/** From which hour to which the short one lasts. */
+	static double[] breveOre(long day) {
+		double from = 13.5 + Math.floorMod(CityHash.mix(day * 0x77L + 1), 600L) / 100.0;
+		return new double[] {from, from + 0.9 + Math.floorMod(CityHash.mix(day * 0x79L + 2), 70L) / 100.0};
+	}
+
+	/** The quarter without light at an hour of a day, or null. */
+	static String buio(long day, double hour) {
+		String long_ = blackout(day);
+		if (long_ != null && hour >= BLACKOUT_FROM && hour < BLACKOUT_FROM + blackoutHours(day)) {
+			return long_;
+		}
+		if (hour < 13.5 || hour > 21.5) {
+			return null;
+		}
+		double[] h = breveOre(day);
+		return hour >= h[0] && hour < h[1] ? breve(day) : null;
 	}
 
 	/** How many hours the blackout of a day lasts: three to five, from seven in the evening. */

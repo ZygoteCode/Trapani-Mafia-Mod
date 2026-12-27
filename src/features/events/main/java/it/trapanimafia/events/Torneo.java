@@ -1,6 +1,8 @@
 package it.trapanimafia.events;
 
+import com.mojang.serialization.Codec;
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.phone.NewsDesk;
 import it.trapanimafia.phone.PhoneService;
 import it.trapanimafia.residents.gen.Quartiere;
@@ -12,6 +14,9 @@ import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.city.CityEnums.AreaKind;
 import it.trapanimafia.world.city.CityFeatures.Area;
 import it.trapanimafia.world.gen.CityHash;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -19,14 +24,27 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The tournament of the quarters (phase 16 [NC-92]): once a cycle, on a Sunday-like afternoon, the boys and girls of four quarters play on the biggest
  * pitch of the town, two semifinals and a final, with the neighbours round the edge. The result comes in the evening, the winners' quarter is proud of
  * it for a month. Football as it is played in the streets: no money, no bets.
  */
-final class Torneo {
+public final class Torneo {
+	/** One of the three matches of a cycle (0 and 1 the semifinals, 2 the final): the two quarters, and whether the first of them wins. */
+	public record Gara(long ciclo, int quale, Quartiere a, Quartiere b, boolean vinceA) {
+		String chiave() {
+			return ciclo + ":" + quale;
+		}
+	}
+
+	/** How those went in which one of us has played (phase 32 [NC3-108]): the others are told by the cycle. Kept with the world. */
+	private static final AttachmentType<Map<String, Boolean>> DATO = AttachmentRegistry.create(TrapaniIds.id("torneo_rioni"), b -> b.persistent(Codec.unboundedMap(Codec.STRING, Codec.BOOL)));
+	private static volatile Map<String, Boolean> giocate = Map.of();
+
 	static final int DAY = 20;
 	static final double FROM = 15.5, TO = 19;
 	static final Quartiere[] PLAYING = {Quartiere.CENTRO, Quartiere.SAN_PIETRO, Quartiere.BORGO, Quartiere.LUNGOMARE, Quartiere.CAPPUCCINELLI,
@@ -38,6 +56,9 @@ final class Torneo {
 	}
 
 	static void register() {
+		DATO.identifier();
+		ServerLifecycleEvents.SERVER_STARTED.register(server -> giocate = server.overworld().getAttachedOrElse(DATO, Map.of()));
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> giocate = Map.of());
 		Programme.register(Torneo::duty);
 		NewsDesk.addSpecial(day -> CityCalendar.cycleDay(day) == DAY ? "trapani_mafia.news.special.torneo" : null);
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
@@ -59,12 +80,46 @@ final class Torneo {
 		return out;
 	}
 
-	/** The winner: of two semifinals and a final, from the hash of the cycle. */
-	static Quartiere winner(long day) {
+	/** One of the matches of a day: how it goes is written in the cycle, unless one of us has played it. */
+	static Gara gara(long day, int which) {
 		List<Quartiere> t = teams(day);
-		long h = CityHash.mix(day / CityCalendar.CYCLE * 0x60A1L + 7);
-		Quartiere a = (h & 1) == 0 ? t.get(0) : t.get(1), b = (h & 2) == 0 ? t.get(2) : t.get(3);
-		return (h & 4) == 0 ? a : b;
+		long cycle = day / CityCalendar.CYCLE, h = CityHash.mix(cycle * 0x60A1L + 7);
+		Quartiere a, b;
+		if (which < 2) {
+			a = t.get(which * 2);
+			b = t.get(which * 2 + 1);
+		} else {
+			Gara one = gara(day, 0), two = gara(day, 1);
+			a = one.vinceA ? one.a : one.b;
+			b = two.vinceA ? two.a : two.b;
+		}
+		return new Gara(cycle, which, a, b, giocate.getOrDefault(cycle + ":" + which, (h >> which & 1) == 0));
+	}
+
+	/** The winner of two semifinals and a final. */
+	static Quartiere winner(long day) {
+		Gara last = gara(day, 2);
+		return last.vinceA ? last.a : last.b;
+	}
+
+	/** The match being played now on a pitch, when it is that of the tournament and nobody of us has played it yet; null otherwise. */
+	public static Gara adesso(ServerLevel city, double x, double z) {
+		long clock = city.getOverworldClockTime(), day = CityCalendar.day(clock);
+		double hour = CityCalendar.hour(clock);
+		double[] at = CityCalendar.cycleDay(day) != DAY || hour < FROM || hour >= TO ? null : pitch();
+		if (at == null || Math.hypot(at[0] - x, at[1] - z) > 70) {
+			return null;
+		}
+		Gara g = gara(day, hour < 16.7 ? 0 : hour < 17.9 ? 1 : 2);
+		return giocate.containsKey(g.chiave()) ? null : g;
+	}
+
+	/** One of us has played it: so it went, for the telephone, for the Gazzetta, for the quarter. */
+	public static void giocata(ServerLevel city, Gara g, boolean first) {
+		Map<String, Boolean> all = new HashMap<>(giocate);
+		all.put(g.chiave(), first);
+		giocate = Map.copyOf(all);
+		city.getServer().overworld().setAttached(DATO, giocate);
 	}
 
 	private static double[] pitch;

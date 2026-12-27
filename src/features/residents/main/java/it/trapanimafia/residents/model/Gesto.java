@@ -152,7 +152,69 @@ public enum Gesto {
 	/** Sweeps: the broom goes out to one side and comes back. */
 	SPAZZA(32, Come.WALKING),
 	/** Opens the arms to somebody and holds them for a moment. */
-	ABBRACCIA(52, Come.ONCE);
+	ABBRACCIA(52, Come.ONCE),
+	/** Bounces a ball beside them as they go. */
+	PALLEGGIA(9, Come.WALKING),
+	/** Shoots at the basket: up with both hands, and the wrist goes on after the ball. */
+	TIRA_A_CANESTRO(24, Come.ONCE),
+	/** Keeps between somebody and where they want to go, low, the arms wide. */
+	DIFENDE(16, Come.WALKING),
+	/** Jumps with both arms up. */
+	SALTA_A_MURO(16, Come.ONCE),
+	/** Takes a low ball on the forearms, the hands one in the other. */
+	BAGHER(14, Come.ONCE),
+	/** Sends a ball up with the fingers of both hands, over the brow. */
+	PALLEGGIO_ALTO(12, Come.ONCE),
+	/** Hits a high ball down over the net. */
+	SCHIACCIATA(24, Come.ONCE),
+	/** Throws a ball up and hits it from above. */
+	BATTUTA(18, Come.ONCE),
+	/** Hits a ball with the arm coming from outside. */
+	DRITTO(12, Come.ONCE),
+	/** Hits a ball with the arm coming from across the chest. */
+	ROVESCIO(12, Come.ONCE),
+	/** Puts the hand before a ball that comes straight. */
+	VOLEE(9, Come.ONCE),
+	/** Hits a high ball down, the feet on the ground. */
+	SMASH(16, Come.ONCE),
+	/** Kicks. */
+	CALCIA(10, Come.ONCE),
+	/** Throws both hands to where the ball is going. */
+	PARA(18, Come.ONCE),
+	/** Holds the other by the jacket, and gives a tug to feel how they stand. */
+	PRESA(32, Come.WALKING),
+	/** Turns under the other and pulls down. */
+	PROIETTA(26, Come.ONCE),
+	/** Falls on the back as one who has learnt to, an arm that beats the mat; and gets up. */
+	CADE(40, Come.ONCE),
+	/** Pulls an oar, sitting: the arms go far, the back brings them home. */
+	VOGA(42, Come.ONCE),
+	/** Bows with the hands along the thighs, before and after. */
+	SALUTO_TATAMI(36, Come.ONCE),
+	/** Sends a bowl along the ground, the arm swinging from behind. */
+	LANCIA_BOCCIA(22, Come.ONCE),
+	/** Bent over two bowls, holds a string between them. */
+	MISURA(60, Come.STILL),
+	/** Holds a fishing rod and looks at the float. */
+	PESCA(100, Come.STILL),
+	/** Hauls at a net with the whole back, hand after hand. */
+	TIRA_RETE(36, Come.STILL),
+	/** Holds the nozzle in the tank and watches the figures. */
+	EROGA(60, Come.STILL),
+	/** Cleans a windscreen, to one side and back. */
+	PULISCE_VETRO(24, Come.STILL),
+	/** Counts with the face in the arms, and does not look. */
+	CONTA(40, Come.STILL),
+	/** Dances on the spot, the shoulders first. */
+	BALLA(32, Come.STILL),
+	/** Sings with a microphone in the hand. */
+	CANTA(60, Come.WALKING),
+	/** Plays the guitar. */
+	CHITARRA(24, Come.WALKING),
+	/** Bends down to stroke an animal. */
+	ACCAREZZA(36, Come.STILL),
+	/** Puts a hand up to say something. */
+	ALZA_LA_MANO(44, Come.ONCE);
 
 	/** How a gesture is done. */
 	private enum Come {

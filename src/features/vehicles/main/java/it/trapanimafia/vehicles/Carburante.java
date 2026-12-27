@@ -5,13 +5,18 @@ import it.trapanimafia.world.gen.CityHash;
 /**
  * Fuel (phase 19 [UL-21]); pure. Each vehicle of the players has its tank: seven litres the scooter, ten the three-wheeler, forty the small car; it uses
  * them with the blocks it drives — three, five and six litres every hundred kilometres, ten times faster in the game, as the compressed calendar does
- * with everything, so that a full tank matters. The litre costs about one euro and eighty-five cents, a few cents more or less week by week — a figure of
- * the game, declared. The buses and the taxis are not the players' business.
+ * with everything, so that a full tank matters. The litre costs what it cost in Sicily at the beginning of December 2026 where one fills the tank oneself
+ * (Ministero delle Imprese, by way of the newspapers), and moves from day to day by a tenth at the most; fifteen cents more when somebody does it for you, which
+ * is of the game (phase 32 [AD-17]). The buses and the taxis are not the players' business.
  */
 public final class Carburante {
 	/** How much faster than in reality fuel goes, unless the configuration says otherwise. */
 	public static final double FACTOR = 10;
-	static final long PRICE = 185;
+	static final long PRICE = 192;
+	/** What a litre costs more when one stays in one's seat. */
+	public static final long SERVITO = 15;
+	/** How much the price moves about that at the most. */
+	static final double ONDA = 0.10;
 	/** Below this share of the tank one is in reserve. */
 	static final double RESERVE = 0.15;
 
@@ -55,14 +60,14 @@ public final class Carburante {
 		return litres / perBlock(kind, factor) / 1000.0;
 	}
 
-	/** What a litre costs on a day, in cents: about a euro and eighty-five, a few cents more or less each week. */
-	static long price(long day) {
-		long week = Math.floorDiv(day, 7L);
-		return PRICE + Math.floorMod(CityHash.mix(week * 0x5EEDL + 13), 13L) - 6;
+	/** What a litre costs on a day, in cents: it goes up for weeks and comes down for weeks, and every morning there is a cent of news. */
+	public static long price(long day) {
+		double slow = 0.055 * Math.sin(day * 2 * Math.PI / 37 + 0.8), quick = 0.03 * Math.sin(day * 2 * Math.PI / 11), news = 0.015 * (Math.floorMod(CityHash.mix(day * 0x5EEDL + 13), 2001L) / 1000.0 - 1);
+		return Math.round(PRICE * (1 + slow + quick + news));
 	}
 
 	/** What so many litres cost on a day. */
-	static long cost(double litres, long day) {
+	public static long cost(double litres, long day) {
 		return Math.round(litres * price(day));
 	}
 

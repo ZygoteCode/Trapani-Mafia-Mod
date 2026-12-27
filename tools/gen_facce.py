@@ -411,8 +411,8 @@ def cyclette():
     return s
 
 
-def biliardo():
-    """The Italian table: no pockets, five pins in a cross in the middle, three balls."""
+def biliardo(balls=True):
+    """The Italian table: no pockets, five pins in a cross in the middle, three balls; without them while somebody plays (phase 32): then they are drawn where they run."""
     s = Cosa(8470).mat("legno", "#3E2412", "#9A6233", 0.05).mat("panno", "#1C5A3C", "#4BA673", 0.03).mat("avorio", "#C9BFA4", "#FFFDF2").mat("rosso", "#8E1A18", "#EE5548").mat("giallo", "#B98A16", "#FFDF6B").mat("ottone", *BRASS)
     X, Z = 48, 16
     s.di("panno")
@@ -449,9 +449,9 @@ def biliardo():
             s.giro("gamba", (x, z), [(0.6, 1.0), (1.0, 1.5), (1.8, 1.5), (2.4, 0.9), (4.6, 1.5), (6.2, 1.9), (6.8, 1.2), (7.2, 2.0), (8.3, 2.1)], 10)
             s.di("ottone").giro("piedino", (x, z), [(0, 1.0), (0.7, 0.9)], 8)
             s.di("legno")
-    for k, (x, z) in enumerate(((24, 0), (22.4, 0), (25.6, 0), (24, -1.6), (24, 1.6))):
+    for k, (x, z) in enumerate(((24, 0), (22.4, 0), (25.6, 0), (24, -1.6), (24, 1.6)) if balls else ()):
         s.di("rosso" if k == 0 else "avorio").giro("birillo", (x, z), [(12, 0.22), (12.3, 0.34), (12.8, 0.3), (13.2, 0.14), (13.45, 0.22), (13.65, 0.05)], 7)
-    for x, z, c in ((13, 4.2, "avorio"), (32.6, -5.6, "giallo"), (37, 6.4, "rosso")):
+    for x, z, c in ((13, 4.2, "avorio"), (32.6, -5.6, "giallo"), (37, 6.4, "rosso")) if balls else ():
         s.di(c).palla("bilia", (x, 12.62, z), 0.62, 9, 6)
     return s
 
@@ -1303,7 +1303,7 @@ TUTTI = {
     "serbatoio_tetto": serbatoio, "macchina_caffe_leva": caffettiera, "lampara": lampara, "melone_appeso": meloni, "alloro_porta": alloro, "fascine_potatura": fascine, "rovi": rovi,
     "ombrellone_lido": {k: (lambda c=c: lido(c)) for k, c in LIDO.items()}, "ombrellone_lido_chiuso": {k: (lambda c=c: lido_chiuso(c)) for k, c in LIDO.items()},
     "ombrellone_mercato": {k: (lambda c=c: mercato(c)) for k, c in MERCATO.items()},
-    "sacco_boxe": sacco, "cyclette": cyclette, "biliardo": biliardo, "calcio_balilla": balilla,
+    "sacco_boxe": sacco, "cyclette": cyclette, "biliardo": biliardo, "biliardo_in_gioco": lambda: biliardo(False), "calcio_balilla": balilla,
     "quadara": quadara, "lampadario": lampadario, "wc": tazza, "bidet": bide, "vasca": tinozza, "lavabo": lavabo, "damigiana": damigiana, "vaso_basilico": basilico, "pianta_salotto": pianta,
     "affettatrice": affettatrice, "bilancia_bottega": bilancia, "coperto": {k: (lambda c=c: coperto(*c)) for k, c in PASTI.items()}, "lettino_medico": lettino,
     "anfora_fondale": anfora, "vetrina_anfora": teca, "pentolone_panelle": pentolone_panelle, "pentolone_sagra": pentolone_sagra, "palloncini_festa": palloncini, "sacco_nero": sacco_nero,

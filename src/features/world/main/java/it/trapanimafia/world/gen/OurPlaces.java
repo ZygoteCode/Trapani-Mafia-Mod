@@ -31,6 +31,10 @@ public final class OurPlaces {
 	private static final String CLUB = "Circolo dei Pensionati";
 	/** The associations of phase 29 [AR-42]: invented, as everything here. */
 	public static final String CACCIATORI = "Alba e Stivali", NATURA = "Zampa Leggera";
+	/** Where one has one's papers done, and where one looks for work (phase 32 [AD-13, AD-61]): the first is invented, the second is an office there is in every province, behind a door of ours. */
+	public static final String CAF = "CAF Penna e Pazienza", IMPIEGO = "Centro per l'Impiego";
+	/** The vet of the quarter (phase 32 [AD-55]): invented. */
+	public static final String VETERINARIO = "Ambulatorio Coda Dritta";
 	/** Near what they look for a house: the old town, the Giudecca, Via Fardella, the new quarters, Casa Santa, Paceco, Erice. */
 	private static final List<Wish> WISHES = List.of(
 			new Wish(Trade.NEWSROOM, "Gazzetta della Falce", -150, 50),
@@ -53,7 +57,11 @@ public final class OurPlaces {
 			// the two associations of who hunts and of who counts (phase 29 [AR-42]): the one in the new town, the other in the old; last, as above
 			new Wish(Trade.OFFICE, CACCIATORI, 1640, -330), new Wish(Trade.OFFICE, NATURA, -520, 60),
 			// the party shop with the licence for the end of the year (phase 31 [CB-6]), by Via Fardella; last, as above
-			new Wish(Trade.FESTA, "Articoli da Festa Mastro Peppe", 700, -90));
+			new Wish(Trade.FESTA, "Articoli da Festa Mastro Peppe", 700, -90),
+			// the two offices with windows of phase 32, in the new town; last, as above
+			new Wish(Trade.SPORTELLI, CAF, 1320, 40), new Wish(Trade.SPORTELLI, IMPIEGO, 480, 330),
+			// the vet of phase 32, towards the villa; last, as above
+			new Wish(Trade.CLINIC, VETERINARIO, 980, 90));
 	/** Those of the other towns: a square of the province has the ones whose point is in it. */
 	private static final List<Wish> PROVINCIA = List.of(new Wish(Trade.ARMERIA, "Armeria del Ginepro", -7400, 24420), new Wish(Trade.ARMERIA, "Armeria Mandorlaia", 39560, 5430),
 			new Wish(Trade.FESTA, "Articoli da Festa Donna Ninfa", -7420, 23560), new Wish(Trade.FESTA, "Articoli da Festa Don Vituzzu", 39520, 5010));
@@ -110,6 +118,11 @@ public final class OurPlaces {
 	/** Those of the towns, by their name and near what they are looked for, without reading the map: for who asks the way. */
 	public static List<Place> armerie() {
 		return di(Trade.ARMERIA);
+	}
+
+	/** The same for the offices with windows (phase 32). */
+	public static List<Place> sportelli() {
+		return di(Trade.SPORTELLI);
 	}
 
 	/** The same for the party shops (phase 31 [CB-6]). */

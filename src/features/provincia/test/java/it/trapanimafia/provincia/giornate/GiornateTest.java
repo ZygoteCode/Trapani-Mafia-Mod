@@ -430,6 +430,13 @@ class GiornateTest {
 					assertNotNull(Momento.di(m.fare().dato()), m.id() + ": " + m.fare().dato());
 				}
 				case "gara" -> assertEquals("cronoscalata", m.fare().dato());
+				case "gioco" -> {
+					words.add("tasto");
+					assertFalse(m.fare().dato().isEmpty(), m.id());
+					for (int k = 0; k < m.fare().volte(); k++) { // what is told afterwards
+						words.add("racconto." + k);
+					}
+				}
 				case "classifica" -> assertTrue(m.frasi() > 0);
 				case "" -> assertTrue(m.schede() > 0 || m.frasi() > 0, m.id() + ": nothing to do");
 				default -> throw new AssertionError(m.id() + ": " + m.fare().tipo());

@@ -37,7 +37,15 @@ import java.util.List;
  * click on a pump fills the tank of one's own vehicle standing by it, as far as the money goes, with the tick of the counter; a click while crouching buys
  * a can of five litres, poured with a click on the vehicle. Prices of the game, declared (Carburante).
  */
-final class Distributori {
+public final class Distributori {
+	/** Who does the filling up one gesture at a time (phase 32 [NC3-123]): @return whether it has seen to a click on a pump; {@code mine} is the vehicle of the player that stands by it, or null. */
+	public interface Gesti {
+		boolean tocca(ServerLevel city, ServerPlayer p, BlockPos pump, VehicleEntity mine);
+	}
+
+	public static volatile Gesti gesti;
+	/** The pumps that stand at each station, by the lowest cell, looked for once. */
+	private static final java.util.Map<Long, List<BlockPos>> POMPE = new java.util.concurrent.ConcurrentHashMap<>();
 	static final Codec<List<Long>> PLACED = Codec.LONG.listOf();
 	static final float CAN = 5f;
 	static final int NEAR = 56, BY_THE_PUMP = 7;
@@ -52,7 +60,8 @@ final class Distributori {
 			}
 		});
 		UseBlockCallback.EVENT.register((player, level, hand, hit) -> hand == InteractionHand.MAIN_HAND && player instanceof ServerPlayer p && level instanceof ServerLevel city
-				&& BuiltInRegistries.BLOCK.getKey(city.getBlockState(hit.getBlockPos()).getBlock()).getPath().equals("colonnina_carburante") ? pump(city, p) : InteractionResult.PASS);
+				&& BuiltInRegistries.BLOCK.getKey(city.getBlockState(hit.getBlockPos()).getBlock()).getPath().equals("colonnina_carburante") ? pump(city, p, hit.getBlockPos()) : InteractionResult.PASS);
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(server -> POMPE.clear());
 		UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> hand == InteractionHand.MAIN_HAND && entity instanceof VehicleEntity v && player instanceof ServerPlayer p
 				&& p.getItemInHand(hand).is(VehiclesFeature.TANICA_BENZINA) ? pour(p, v, hand) : InteractionResult.PASS);
 	}
@@ -94,9 +103,8 @@ final class Distributori {
 							if (hit != null && hit.distance() < 3.5) {
 								continue;
 							}
-							BlockPos cell = new BlockPos(x, CityTerrain.standY(x, z) + 1, z);
-							if (!city.getBlockState(cell).isAir() || !city.getBlockState(cell.above()).isAir() || !city.getBlockState(cell.above(2)).isAir()
-									|| !city.getBlockState(cell.below()).isFaceSturdy(city, cell.below(), Direction.UP) || covered(city, cell) != (pass == 0)) {
+							BlockPos cell = it.trapanimafia.world.live.ATerra.cella(city, x, z);
+							if (cell == null || !city.getBlockState(cell.above(2)).isAir() || covered(city, cell) != (pass == 0)) {
 								continue;
 							}
 							Direction facing = hit == null ? Direction.NORTH : Direction.getApproximateNearest(hit.x() - x, 0, hit.z() - z);
@@ -113,6 +121,33 @@ final class Distributori {
 		}
 	}
 
+	/** The pumps that stand about a station of the map, each by its lowest cell; none while they have not been put there. */
+	public static List<BlockPos> pompe(ServerLevel city, Poi station) {
+		List<BlockPos> known = POMPE.get(station.osmRef());
+		if (known != null && !known.isEmpty() && known.stream().allMatch(at -> pompa(city, at))) {
+			return known;
+		}
+		List<BlockPos> out = new ArrayList<>();
+		for (int dx = -9; dx <= 9; dx++) {
+			for (int dz = -9; dz <= 9; dz++) {
+				int x = station.blockX() + dx, z = station.blockZ() + dz;
+				if (city.getChunkSource().getChunkNow(x >> 4, z >> 4) != null) {
+					BlockPos at = new BlockPos(x, CityTerrain.standY(x, z), z);
+					if (pompa(city, at)) {
+						out.add(at);
+					}
+				}
+			}
+		}
+		POMPE.put(station.osmRef(), List.copyOf(out));
+		return out;
+	}
+
+	/** Whether the foot of a pump is in a cell. */
+	private static boolean pompa(ServerLevel city, BlockPos at) {
+		return ArrediInterni.all().get("colonnina_carburante") instanceof MultiArredoBlock pump && city.getBlockState(at).is(pump) && pump.origin(at, city.getBlockState(at)).equals(at);
+	}
+
 	/** Whether a cell is under a roof a few blocks up, as under the canopy of a station. */
 	private static boolean covered(ServerLevel city, BlockPos cell) {
 		if (city.canSeeSky(cell)) {
@@ -127,7 +162,7 @@ final class Distributori {
 	}
 
 	/** A click on a pump: the tank of one's own vehicle by it filled as far as the money goes; crouching, a can of five litres. */
-	private static InteractionResult pump(ServerLevel city, ServerPlayer p) {
+	private static InteractionResult pump(ServerLevel city, ServerPlayer p, BlockPos at) {
 		long day = CityCalendar.day(city.getOverworldClockTime());
 		if (p.isShiftKeyDown()) {
 			long price = Carburante.cost(CAN, day);
@@ -142,11 +177,22 @@ final class Distributori {
 			p.sendSystemMessage(Component.translatable("trapani_mafia.carburante.tanica", (int) CAN, Money.format(price)).withStyle(ChatFormatting.AQUA));
 			return InteractionResult.SUCCESS;
 		}
-		VehicleEntity mine = null;
-		for (VehicleEntity v : city.getEntitiesOfClass(VehicleEntity.class, p.getBoundingBox().inflate(BY_THE_PUMP), v -> p.getUUID().equals(v.owner()))) {
-			mine = v;
-			break;
+		VehicleEntity mine = mio(city, p);
+		Gesti who = gesti;
+		if (who != null && who.tocca(city, p, at, mine)) {
+			return InteractionResult.SUCCESS;
 		}
+		return subito(city, p, mine);
+	}
+
+	/** The vehicle of a player that stands by the pump, the nearest to them; or null. */
+	private static VehicleEntity mio(ServerLevel city, ServerPlayer p) {
+		return city.getEntitiesOfClass(VehicleEntity.class, p.getBoundingBox().inflate(BY_THE_PUMP), v -> p.getUUID().equals(v.owner())).stream().min(java.util.Comparator.comparingDouble(v -> v.distanceToSqr(p))).orElse(null);
+	}
+
+	/** The whole of it at once, for whoever has no time to look at it. */
+	public static InteractionResult subito(ServerLevel city, ServerPlayer p, VehicleEntity mine) {
+		long day = CityCalendar.day(city.getOverworldClockTime());
 		if (mine == null) {
 			p.sendOverlayMessage(Component.translatable("trapani_mafia.carburante.nessuno").withStyle(ChatFormatting.GRAY));
 			return InteractionResult.SUCCESS;

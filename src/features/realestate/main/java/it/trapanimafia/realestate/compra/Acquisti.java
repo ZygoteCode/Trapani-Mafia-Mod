@@ -269,6 +269,9 @@ public final class Acquisti {
 			dice(p, ChatFormatting.GRAY, "msg.notaio_chiuso");
 			return;
 		}
+		if (it.trapanimafia.core.Documento.manca(p)) {
+			return;
+		}
 		Immobile h = a.immobile();
 		if (!RealEstateService.libera(server, c.key())) {
 			sciolto(p, a, "msg.presa");

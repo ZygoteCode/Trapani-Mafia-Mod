@@ -26,6 +26,7 @@ public final class UsiFeature implements ModInitializer {
 		it.trapanimafia.usi.quartiere.Centro.register();
 		it.trapanimafia.usi.quartiere.Sportelli.register();
 		it.trapanimafia.usi.quartiere.Passeggio.register();
+		Attorno.register();
 		Tavolino.register();
 		Biliardi.register();
 		Cucina.register();
@@ -47,6 +48,7 @@ public final class UsiFeature implements ModInitializer {
 		Usi.register();
 		DialogueOptions.register(new Guantiera());
 		ServerTickEvents.END_SERVER_TICK.register(Tavolino::tick);
+		ServerTickEvents.END_SERVER_TICK.register(Vecchi::tick);
 		ServerTickEvents.END_SERVER_TICK.register(Biliardi::tick);
 		ServerTickEvents.END_SERVER_TICK.register(Cucina::tick);
 		ServerTickEvents.END_SERVER_TICK.register(Banchi::tick);
@@ -55,6 +57,7 @@ public final class UsiFeature implements ModInitializer {
 		ServerLifecycleEvents.SERVER_STOPPING.register(server -> Cucina.clear());
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
 			Tavolino.clear();
+			Vecchi.clear();
 			Biliardi.clear();
 			Banchi.clear();
 			AlTavolo.clear();

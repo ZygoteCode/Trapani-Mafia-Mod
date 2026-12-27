@@ -185,7 +185,7 @@ final class Cimitero implements DialogueOptions.Provider {
 				|| city.getNearestPlayer(inside[0], CityTerrain.standY(inside[0], inside[1]), inside[1], 64, false) == null) {
 			return;
 		}
-		int y = CityTerrain.standY(inside[0], inside[1]) + 1;
+		int y = CityTerrain.standY(inside[0], inside[1]);
 		Direction toGate = Direction.getApproximateNearest(gate[0] - inside[0], 0, gate[1] - inside[1]);
 		Direction facing = toGate.getAxis().isHorizontal() ? toGate : Direction.NORTH;
 		Direction side = facing.getClockWise();

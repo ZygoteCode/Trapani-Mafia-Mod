@@ -45,12 +45,24 @@ final class Tavolino {
 		final Resident who;
 		final BlockPos table;
 		final double skill;
+		/** The friend who sits before one instead of a pensioner (phase 32 [NC3-113]), or null. */
+		final ServerPlayer amico;
 		Gioco game;
 		Gioco.Mossa last;
 		int wait, idle, moves;
 
+		Partita(ServerPlayer player, ServerPlayer friend, BlockPos table) {
+			this.player = player;
+			this.amico = friend;
+			this.rival = null;
+			this.who = null;
+			this.table = table;
+			this.skill = 0;
+		}
+
 		Partita(ServerPlayer player, CittadinoEntity rival, BlockPos table) {
 			this.player = player;
+			this.amico = null;
 			this.rival = rival;
 			this.who = rival.resident();
 			this.table = table;
@@ -60,6 +72,22 @@ final class Tavolino {
 	}
 
 	private static final Map<UUID, Partita> PLAYING = new HashMap<>();
+
+	/** Somebody has asked a friend to a table: they have a minute to say yes, with a click on it. */
+	private record Invito(UUID da, UUID a, long fino) {
+	}
+
+	private static final Map<BlockPos, Invito> INVITI = new HashMap<>();
+
+	/** Whether one of us plays at a table. */
+	static boolean occupato(BlockPos table) {
+		return PLAYING.values().stream().anyMatch(p -> p.table.equals(table));
+	}
+
+	/** Whether somebody of the town is playing with one of us. */
+	static boolean gioca(CittadinoEntity e) {
+		return PLAYING.values().stream().anyMatch(p -> p.rival == e);
+	}
 	private static final Random RANDOM = new Random();
 
 	private Tavolino() {
@@ -74,11 +102,64 @@ final class Tavolino {
 
 	static void clear() {
 		PLAYING.clear();
+		INVITI.clear();
 	}
 
 	/** Somebody who sits at the table and has nothing better to do. */
 	private static boolean free(CittadinoEntity e) {
 		return e.resident() != null && e.seated() && e.occasion() == null && e.resident().identity().age() >= 14 && PLAYING.values().stream().noneMatch(p -> p.rival == e);
+	}
+
+	/** Another of us who is at the table and does nothing. */
+	private static ServerPlayer accanto(ServerPlayer p, ServerLevel level, BlockPos pos) {
+		return level.players().stream().filter(o -> o != p && !o.isSpectator() && o.distanceToSqr(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5) < 3.4 * 3.4 && !PLAYING.containsKey(o.getUUID())).findFirst().orElse(null);
+	}
+
+	/** Two friends at a table: the first click asks, the click of the other one says yes. @return whether it has been dealt with */
+	private static boolean sfida(ServerPlayer p, ServerLevel level, BlockPos pos) {
+		ServerPlayer friend = accanto(p, level, pos);
+		if (friend == null) {
+			return false;
+		}
+		long now = level.getGameTime();
+		Invito had = INVITI.get(pos);
+		if (had != null && now > had.fino) {
+			INVITI.remove(pos);
+			had = null;
+		}
+		if (had != null && had.a.equals(p.getUUID()) && had.da.equals(friend.getUUID())) {
+			INVITI.remove(pos);
+			sedia(friend, level, pos);
+			sedia(p, level, pos);
+			Partita n = new Partita(friend, p, pos.immutable());
+			PLAYING.put(friend.getUUID(), n);
+			PLAYING.put(p.getUUID(), n);
+			show(n);
+			return true;
+		}
+		if (had != null && had.da.equals(p.getUUID())) {
+			INVITI.remove(pos); // asked twice: then with whoever sits there
+			return false;
+		}
+		INVITI.put(pos.immutable(), new Invito(p.getUUID(), friend.getUUID(), now + 1200));
+		p.sendSystemMessage(net.minecraft.network.chat.Component.translatable("trapani_mafia.usi.cards.sfidi", friend.getGameProfile().name()));
+		friend.sendSystemMessage(net.minecraft.network.chat.Component.translatable("trapani_mafia.usi.cards.sfidato", p.getGameProfile().name()));
+		return true;
+	}
+
+	private static void sedia(ServerPlayer p, ServerLevel level, BlockPos pos) {
+		if (!p.isPassenger()) {
+			for (Direction d : Direction.Plane.HORIZONTAL) {
+				if (Seating.height(level.getBlockState(pos.relative(d))) > 0 && Seating.sit(level, pos.relative(d), p, 0.1)) {
+					break;
+				}
+			}
+		}
+	}
+
+	/** Which of the two somebody is. */
+	private static int posto(Partita n, ServerPlayer p) {
+		return n.amico == p ? 1 : 0;
 	}
 
 	private static boolean sit(ServerPlayer p, ServerLevel level, BlockPos pos, BlockState state) {
@@ -87,18 +168,17 @@ final class Tavolino {
 			show(now);
 			return true;
 		}
+		return sfida(p, level, pos) || Vecchi.tocca(p, level, pos) || siede(p, level, pos);
+	}
+
+	/** One sits down with whoever is there. */
+	static boolean siede(ServerPlayer p, ServerLevel level, BlockPos pos) {
 		CittadinoEntity rival = Usi.near(level, pos, 2.2, Tavolino::free);
 		if (rival == null) {
 			Usi.tell(p, "cards.nobody");
 			return true;
 		}
-		if (!p.isPassenger()) {
-			for (Direction d : Direction.Plane.HORIZONTAL) {
-				if (Seating.height(level.getBlockState(pos.relative(d))) > 0 && Seating.sit(level, pos.relative(d), p, 0.1)) {
-					break;
-				}
-			}
-		}
+		sedia(p, level, pos);
 		Partita n = new Partita(p, rival, pos.immutable());
 		PLAYING.put(p.getUUID(), n);
 		hold(n);
@@ -113,6 +193,9 @@ final class Tavolino {
 
 	/** The cards in the left hand, the cap where it was. */
 	private static void hold(Partita n) {
+		if (n.rival == null) {
+			return;
+		}
 		Resident.Identity i = n.who.identity();
 		CitizenAccessories.part(n.rival, Abito.CIVILE, Abitudini.coppola(i.female(), i.age(), i.index()) ? Accessorio.COPPOLA : null, null, Accessorio.CARTE_SICILIANE, Gesto.TIENE_CARTE);
 		n.rival.pinnedUntil = Math.max(n.rival.pinnedUntil, n.rival.level().getGameTime() + 200);
@@ -137,12 +220,18 @@ final class Tavolino {
 				}
 			}
 			case "carta" -> {
-				Gioco.Mossa m = n.game == null ? null : n.game.play(0, g.index(), g.way());
+				Gioco.Mossa m = n.game == null ? null : n.game.play(posto(n, p), g.index(), g.way());
 				if (m != null) {
 					moved(n, m);
 				}
 			}
-			case "lascia" -> end(n);
+			case "lascia" -> {
+				if (n.amico != null && n.game != null && n.game.turn() >= 0) { // who gets up has lost, and nothing else
+					Classifica.played(p, n.game.id(), false);
+					Classifica.played(p == n.player ? n.amico : n.player, n.game.id(), true);
+				}
+				end(n);
+			}
 			default -> {
 			}
 		}
@@ -156,7 +245,7 @@ final class Tavolino {
 		// some cards one puts down, some one slams
 		boolean loud = m.who() == 0 && (m.event().equals("scopa") || m.event().equals("carico")); // the hand of the other one is heard when it comes down (Contatto)
 		n.player.level().playSound(null, n.table, loud ? SoundEvents.WOODEN_BUTTON_CLICK_ON : SoundEvents.BOOK_PAGE_TURN.value(), SoundSource.PLAYERS, loud ? 0.9f : 0.6f, loud ? 0.8f : 1.4f);
-		if (m.who() == 1) {
+		if (m.who() == 1 && n.rival != null) {
 			n.rival.gesture(Gesto.GIOCA_CARTA);
 		}
 		if (n.game.turn() < 0) {
@@ -172,6 +261,10 @@ final class Tavolino {
 	private static void finished(Partita n) {
 		int winner = n.game.winner();
 		Classifica.played(n.player, n.game.id(), winner == 0);
+		if (n.amico != null) {
+			Classifica.played(n.amico, n.game.id(), winner == 1);
+			return;
+		}
 		TorneoCircolo.giocata(n.player, n.table, n.game.id(), winner == 0, winner < 0, n.who);
 		speak(n, winner < 0 ? "carte_pari" : winner == 0 ? "carte_perde" : "carte_vince");
 		n.rival.gesture(winner == 1 ? Gesto.RIDE : Gesto.STRETTA_DI_MANO);
@@ -187,13 +280,15 @@ final class Tavolino {
 	}
 
 	private static void speak(Partita n, String topic) {
+		if (n.rival == null) {
+			return;
+		}
 		Dialogue.say(n.rival, n.who, n.player, topic, null);
 	}
 
 	static void tick(MinecraftServer server) {
 		for (Partita n : List.copyOf(PLAYING.values())) {
-			if (n.player.hasDisconnected() || !n.player.isAlive() || n.rival.isRemoved() || n.player.level() != n.rival.level()
-					|| n.player.distanceToSqr(n.table.getX() + 0.5, n.table.getY(), n.table.getZ() + 0.5) > FAR * FAR) {
+			if (via(n.player, n) || n.rival != null && (n.rival.isRemoved() || n.player.level() != n.rival.level()) || n.amico != null && via(n.amico, n)) {
 				end(n);
 				continue;
 			}
@@ -203,7 +298,7 @@ final class Tavolino {
 			if (n.game == null || n.game.turn() < 0) {
 				continue;
 			}
-			if (n.game.turn() == 1) {
+			if (n.game.turn() == 1 && n.rival != null) {
 				if (--n.wait <= 0) {
 					int[] choice = n.game.think(1, n.skill, RANDOM);
 					moved(n, n.game.play(1, choice[0], choice[1]));
@@ -214,30 +309,58 @@ final class Tavolino {
 		}
 	}
 
+	/** Whether one of us is not at the table any more. */
+	private static boolean via(ServerPlayer p, Partita n) {
+		return p.hasDisconnected() || !p.isAlive() || p.distanceToSqr(n.table.getX() + 0.5, n.table.getY(), n.table.getZ() + 0.5) > FAR * FAR;
+	}
+
 	private static void end(Partita n) {
 		PLAYING.remove(n.player.getUUID());
-		if (!n.rival.isRemoved()) {
+		if (n.rival != null && !n.rival.isRemoved()) {
 			CitizenAccessories.release(n.rival);
 		}
 		if (!n.player.hasDisconnected()) {
 			ServerPlayNetworking.send(n.player, Tavolo.closed());
 		}
+		if (n.amico != null) {
+			PLAYING.remove(n.amico.getUUID());
+			if (!n.amico.hasDisconnected()) {
+				ServerPlayNetworking.send(n.amico, Tavolo.closed());
+			}
+		}
+		Attorno.carte(n.player.level(), n.table, null, "", "", 0, 0);
 	}
 
 	private static void show(Partita n) {
+		show(n, 0);
+		if (n.amico != null) {
+			show(n, 1);
+		}
+		if (n.game != null) {
+			Attorno.carte(n.player.level(), n.table, n.game, n.player.getGameProfile().name(), n.amico != null ? n.amico.getGameProfile().name() : n.who.identity().firstName(), n.game.points(0), n.game.points(1));
+		}
+	}
+
+	/** The table as one of the two sees it: the cards of the other are only counted. */
+	private static void show(Partita n, int me) {
 		Gioco g = n.game;
-		Resident.Relation rel = n.who.relationOrNull(n.player.getUUID());
-		String name = rel != null && rel.knowsName ? n.who.displayName() : "";
+		int you = 1 - me;
+		ServerPlayer to = me == 0 ? n.player : n.amico;
+		long look = n.rival == null ? Tavolo.AMICO : n.rival.look();
+		Resident.Relation rel = n.who == null ? null : n.who.relationOrNull(n.player.getUUID());
+		String name = n.who == null ? (me == 0 ? n.amico : n.player).getGameProfile().name() : rel != null && rel.knowsName ? n.who.displayName() : "";
 		if (g == null) {
-			ServerPlayNetworking.send(n.player, Tavolo.invitation(n.rival.look(), name));
+			ServerPlayNetworking.send(to, Tavolo.invitation(look, name));
 			return;
 		}
 		List<List<int[]>> ways = new ArrayList<>();
-		for (int k = 0; k < g.hand(0).length; k++) {
-			ways.add(g.ways(0, k));
+		for (int k = 0; k < g.hand(me).length; k++) {
+			ways.add(g.ways(me, k));
 		}
 		boolean over = g.turn() < 0;
-		ServerPlayNetworking.send(n.player, new Tavolo(true, n.rival.look(), name, g.id(), g.hand(0), ways, g.hand(1).length, g.table(), g.deck(), g.trump(), g.points(0), g.points(1), g.cards(0), g.cards(1),
-				g.turn(), n.moves, n.last, over ? g.winner() : -2, over ? g.count() : List.of()));
+		Gioco.Mossa last = n.last == null || me == 0 ? n.last : new Gioco.Mossa(1 - n.last.who(), n.last.card(), n.last.taken(), n.last.to() < 0 ? -1 : 1 - n.last.to(), n.last.event());
+		int won = !over ? -2 : g.winner() < 0 || me == 0 ? g.winner() : 1 - g.winner(), turn = g.turn() < 0 || me == 0 ? g.turn() : 1 - g.turn();
+		List<Gioco.Riga> count = !over ? List.of() : me == 0 ? g.count() : g.count().stream().map(r -> new Gioco.Riga(r.key(), r.second(), r.first())).toList();
+		ServerPlayNetworking.send(to, new Tavolo(true, look, name, g.id(), g.hand(me), ways, g.hand(you).length, g.table(), g.deck(), g.trump(), g.points(me), g.points(you), g.cards(me), g.cards(you), turn, n.moves, last, won, count));
 	}
 }

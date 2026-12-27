@@ -1,0 +1,310 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "microfono",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "151003dd-e218-44ab-be74-92f2c7f63b2a",
+			"name": "corpo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				7.2,
+				-2,
+				7.2
+			],
+			"to": [
+				8.8,
+				6,
+				8.8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						1.6,
+						8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						4,
+						0,
+						5.6,
+						8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						2,
+						0,
+						3.6,
+						8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						6,
+						0,
+						7.6,
+						8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						8,
+						1.6,
+						9.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						2,
+						8,
+						3.6,
+						9.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "9036d564-1f02-4650-920f-74f9568060f6",
+			"name": "anello",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				6.9,
+				6,
+				6.9
+			],
+			"to": [
+				9.1,
+				6.8,
+				9.1
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						8,
+						6.2,
+						8.8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						10,
+						8,
+						12.2,
+						8.8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						7,
+						8,
+						9.2,
+						8.8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						13,
+						8,
+						15.2,
+						8.8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						10,
+						2.2,
+						12.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						3,
+						10,
+						5.2,
+						12.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "df4948db-3aaa-4c1c-bcc0-56924e48db28",
+			"name": "griglia",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				6.6,
+				6.8,
+				6.6
+			],
+			"to": [
+				9.4,
+				9.8,
+				9.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						10,
+						8.8,
+						13
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						12,
+						10,
+						14.8,
+						13
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						9,
+						10,
+						11.8,
+						13
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						15,
+						10,
+						17.8,
+						13
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						18,
+						10,
+						20.8,
+						12.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						21,
+						10,
+						23.8,
+						12.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"151003dd-e218-44ab-be74-92f2c7f63b2a",
+		"9036d564-1f02-4650-920f-74f9568060f6",
+		"df4948db-3aaa-4c1c-bcc0-56924e48db28"
+	],
+	"textures": [
+		{
+			"uuid": "742bd794-559f-49c2-9f64-655a4e2ad251",
+			"name": "microfono.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABtklEQVR4nO3W30oCQRQG8DPjiJpvEUEXaq7/9VW76ia68CUKQhN1XS0osCJ6h1zddXfjnFBUuukmdP1+sDCOI/idPTO7Kpe3oiiKyPM8UkpRGIaktSbG86/TZ0UxpjkkB9/EReD5Y2BOz86JswbBcqsQiUSCgiDgDqDYd0AYBhL+p/UjufvL5fIousB8vE9lsFgsJDAX4Se4op2dEUtm8y5zF6w+c3g+C+JO74bfPAdWT4Oj6QCt9fqu//Z0iCPj+74MVvv/pt2W058LwZfveVE6c8IPR1JKy3fZbJZmsxmlUimqFnMHXSWzO1EvFQ460F+pl7dP7nVyZ1/kjOz12+Dt3T2VKhUa9vuysFKrkT0YkNYJyl8U6GkykW4oV6syb4whq1zeWt/v9ej66nKvC2pc15U/n05n5OWHX4mTyaSEcewRVet18n1PwnBBuEATx5HgvP6h0yGrXJLCjIbD9RrHtqnRanEBaJ8Z3s/8h+dzl/e7jPniMEXLkuB8PnCwx/FYxrVGg3rdrhSAQ/KYz49Vl3AH1ZtN+S0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA0H/6BhLX15RcYrX/AAAAAElFTkSuQmCC",
+			"path": "",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

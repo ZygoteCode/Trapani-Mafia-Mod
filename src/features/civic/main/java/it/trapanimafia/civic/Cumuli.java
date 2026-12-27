@@ -237,13 +237,11 @@ final class Cumuli implements DialogueOptions.Provider {
 		if (block == null) {
 			return false;
 		}
-		int y = CityTerrain.standY(c.x(), c.z()) + 1;
 		for (int r = from; r <= 2; r++) {
 			for (int dx = -r; dx <= r; dx++) {
 				for (int dz = -r; dz <= r; dz++) {
-					BlockPos cell = new BlockPos(c.x() + dx, y, c.z() + dz);
-					if (Math.max(Math.abs(dx), Math.abs(dz)) != r || !city.getBlockState(cell).isAir() || !city.getBlockState(cell.above()).isAir() || !city.canSeeSky(cell)
-							|| !city.getBlockState(cell.below()).isFaceSturdy(city, cell.below(), Direction.UP)) {
+					BlockPos cell = Math.max(Math.abs(dx), Math.abs(dz)) != r ? null : it.trapanimafia.world.live.ATerra.cella(city, c.x() + dx, c.z() + dz);
+					if (cell == null || !city.canSeeSky(cell)) {
 						continue;
 					}
 					if (block instanceof it.trapanimafia.arredi.MultiArredoBlock tall) {

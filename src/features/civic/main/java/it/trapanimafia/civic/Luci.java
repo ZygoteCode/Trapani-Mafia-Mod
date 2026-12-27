@@ -84,6 +84,10 @@ final class Luci implements DialogueOptions.Provider {
 	}
 
 	static void register() {
+		it.trapanimafia.core.Corrente.buio = (x, z, day, hour) -> {
+			String q = GuastiLuci.buio(day, hour);
+			return q != null && q.equals(Rifiuti.quarter(x, z));
+		};
 		DialogueOptions.register(new Luci());
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == it.trapanimafia.world.TrapaniWorld.LEVEL && level.getGameTime() % 40 == 13) {
@@ -258,9 +262,9 @@ final class Luci implements DialogueOptions.Provider {
 	/** The summer evening of the blackout: the lamp posts of the quarter around the players go dark, and light again at the end. */
 	private static boolean blackout(ServerLevel city, long day, double hour) {
 		int before = DARK.size();
-		String q = GuastiLuci.blackout(day);
-		if (q != null && GuastiLuci.dark(q, day, hour)) {
-			if (darkDay != day) {
+		String q = GuastiLuci.buio(day, hour);
+		if (q != null) {
+			if (darkDay != day || !q.equals(darkQuarter)) {
 				darkDay = day;
 				darkQuarter = q;
 				for (ServerPlayer p : city.players()) {

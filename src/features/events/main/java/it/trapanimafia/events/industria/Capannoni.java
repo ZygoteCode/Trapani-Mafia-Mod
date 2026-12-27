@@ -68,7 +68,7 @@ import java.util.UUID;
  */
 public final class Capannoni implements DialogueOptions.Provider {
 	static final String STREET = "Via Francesco Culcasi";
-	static final AttachmentType<List<Long>> CARTELLI = AttachmentRegistry.create(TrapaniIds.id("cartelli_capannoni"), b -> b.persistent(Codec.LONG.listOf()));
+	static final AttachmentType<List<Long>> CARTELLI = AttachmentRegistry.create(TrapaniIds.id("cartelli_capannoni_a_terra"), b -> b.persistent(Codec.LONG.listOf()));
 	static final int NEAR = 72;
 
 	/** A shed for rent: its building, the square metres, the middle and the point by the street where its board stands. */
@@ -235,7 +235,7 @@ public final class Capannoni implements DialogueOptions.Provider {
 			double dx = hit.x() - s.x(), dz = hit.z() - s.z(), d = Math.max(1, Math.hypot(dx, dz));
 			for (double back = 3; back <= 10; back += 1) {
 				int x = (int) Math.floor(hit.x() - dx / d * back), z = (int) Math.floor(hit.z() - dz / d * back);
-				BlockPos cell = new BlockPos(x, CityTerrain.standY(x, z) + 1, z);
+				BlockPos cell = new BlockPos(x, CityTerrain.standY(x, z), z);
 				Direction facing = Direction.getApproximateNearest(dx, 0, dz);
 				if (!facing.getAxis().isHorizontal()) {
 					continue;

@@ -2,6 +2,42 @@
 
 ## 0.11.0 — in corso
 
+### La vita di tutti i giorni (fase 32, in corso)
+- **Il numerino**: all'Anagrafe, alla Posta, al CAF si prende il numero e si aspetta la voce. Alle undici lo sportello 2 va a prendere il caffè.
+- **La carta d'identità di carta scade.** Quella elettronica arriva dopo due giorni; finché non hai almeno la ricevuta, notaio e autoscuola aspettano. Nell'app «Carte» trovi tutto quello che hai, con le scadenze.
+- **Penna e Pazienza**: il CAF. Bonus in bolletta se ti spetta, dichiarazione dei redditi in primavera.
+- **Centro per l'impiego**: un curriculum, una stretta di mano, un contratto firmato davvero.
+- **Il nipote tuttofare**: mezza città non sa usare l'identità digitale e aspetta qualcuno il pomeriggio. Puoi essere tu.
+- **Dall'altra parte del vetro**: vinci il concorso del Comune e lo sportello è il tuo. Otto persone, e una ha sbagliato ufficio.
+- **La signora al telefono**: qualcuno le chiede soldi per un nipote in ospedale. Il nipote è al bar, con te.
+- **L'app Meteo**: cinque giorni, e quanto ne sono sicuri. Quando sbagliano, si scusano. I vecchi pescatori no.
+- **Un'ora senza luce**: semafori che lampeggiano, ascensori fermi, tutti in strada con le candele. E tre gelati da portare a tre vicini prima che si sciolgano.
+- **Allerta arancione**: il mercato resta nei camion, la Villa chiude. Sui portoni c'è l'avviso; negli altri giorni, il condominio che litiga per le biciclette.
+- **Quando fa troppo caldo** c'è chi bussa a chi è anziano e solo. Portati una bottiglia d'acqua.
+- **Si gioca davvero**: vai da chi sta giocando e chiedi il posto. Basket, tennis, padel, pallavolo, beach volley, calcetto, bocce, judo. I campi sono quelli veri della provincia, uno per uno: 447.
+- **Un tasto fa, l'altro cambia idea.** Quanto è largo il momento giusto lo decidi tu. Chi perde sempre trova qualcuno più comprensivo.
+- **Il primato del quartiere** è di qualcuno che abita lì. Battilo e finisci sulla Gazzetta.
+- **Un remo nella regata**: il timoniere dà la voce, si tira in quattro.
+- **La cialoma**: un vecchio della tonnara insegna ai bambini il canto che dava il tempo alle reti. La rete che sale è vuota, e lui racconta perché.
+- **Si pesca dal molo**: dipende da dove, da che ora e dal mare. I piccoli si liberano. Il pesce si cucina o si regala.
+- **Campana, nascondino, figurine**: i bambini della strada hanno bisogno di uno in più. La figurina tredici non ce l'ha nessuno.
+- **Centro anziani**: tombola con i fagioli, e il valzer del venerdì.
+- **I fenicotteri si contano**: tre vasche, un binocolo, un numero per ciascuna.
+- **Un tamburo di troppo**: la banda te lo presta. Cinque marce, e poi il concerto.
+- **«U lustru astutatu»**: la compagnia del quartiere cerca chi fa il vicino che chiede il sale.
+- **La domanda del giorno**: una giornalista, un microfono, tre risposte. Alle sette e mezza sei in televisione.
+- **Il pieno, un gesto alla volta**: tappo, erogatore, litri, tappo. O resti seduto, e arriva chi ci lavora. Se hai fretta, un tasto fa tutto.
+- **Il sabato mattina cercano una mano alla pompa.** Chi si ferma al centesimo prende la mancia.
+- **Revisione, polizza, bollo**: nell'app Mezzi. Senza polizza la macchina resta dov'è.
+- **Il meccanico dice che cos'ha**, pezzo per pezzo. Puoi fare solo l'urgente, dargli una mano, o pagare di più per averla subito.
+- **I gatti di Ligny, della Pescheria, della Villa, del Borgo**: riempi le ciotole, contali, portane una dal veterinario. O siediti e stai fermo.
+- **Rifugio Quattro Cucce**: un giro con un cane, o cinque domande per portarlo a casa.
+- **Il tuo cane adesso ti viene dietro.** Il gatto anche, se ne ha voglia.
+- **I gabbiani del porto guardano il tuo panino.** Hai due secondi.
+- **In istituto c'è l'ora dei colloqui**: un tavolo, un orologio, qualcuno che non ha mollato. Puoi promettere qualcosa. Poi bisogna mantenerla.
+- **Nel calendario**: arrotino, rigattiere, laurea, notte degli esami, luminarie, raduno delle macchine di una volta.
+- **Corretto**: pompe di benzina, buche delle lettere, armadietti dei pacchi, varchi, cassonetti, cartelli della pulizia strade e bacheche non venivano mai messi a terra. Adesso arrivano, anche nei mondi già cominciati.
+
 ### La notte di San Silvestro (fase 31)
 - **Stelline, fontane, razzetti, batterie**: trentotto articoli con nomi, scatole ed etichette nostre. Si comprano dal 26 al 31 da Mastro Peppe, Donna Ninfa e Don Vituzzu. Da quando si apre alle sette di sera, poi si va a cena.
 - **La stellina si tiene in mano** e si gira nell'aria. Quando si spegne il filo è ancora caldo: buttalo nell'acqua, non in tasca.

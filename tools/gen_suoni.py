@@ -2895,6 +2895,362 @@ REACH.update({"botto_1": 24, "botto_2": 48, "botto_3": 72, "botto_4": 96, "botto
               "conto_folla": 90, "auguri_folla": 90, "soffiatore": 40})
 LOOPS.update({"rombo_festa_1", "rombo_rado_1", "sfrigolio_1", "getto_fontana_1", "miccia_botto_1", "soffiatore_1"})
 
+# ---------------------------------------------------------------- the life of every day (phase 32)
+
+@sound("quotidiano", group="biglietto_coda")
+def biglietto_coda_1():
+    """The machine of the numbers: a little motor, a blade, the paper that comes away."""
+    t = time(0.34)
+    motor = band(noise(len(t), 3401), 500, 2600) * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 46 * t))) * np.where(t < 0.26, 1, 0) * 0.35
+    paper = band(noise(int(RATE * 0.12), 3402), 2200, 8200) * np.exp(-time(0.12) / 0.03)
+    return room(at(0.6, (0, soft(motor, 0.01, 0.02)), (0.27, clack(3403, 1500) * 0.4), (0.4, paper * 0.7)), 0.3, 0.12, 3404)
+
+
+@sound("quotidiano", group="campanello_coda")
+def campanello_coda_1():
+    """Two notes of an electric gong, a third apart: the second lower, as in every office."""
+    def note(pitch, seed):
+        t = time(1.1)
+        return ring(t, (pitch, pitch * 2.0, pitch * 3.01), (0.42, 0.2, 0.09), (1, 0.3, 0.12)) + 0.02 * noise(len(t), seed) * np.exp(-t / 0.01)
+    return room(at(1.8, (0, note(659.3, 3411)), (0.42, note(523.3, 3412))), 0.7, 0.2, 3413)
+
+
+@sound("quotidiano", group="bussa_porta")
+def bussa_porta_1():
+    """Knuckles on a front door: three, the last a little later."""
+    def knock(seed, pitch):
+        t = time(0.2)
+        return ring(t, (pitch, pitch * 1.9, pitch * 3.3), (0.05, 0.026, 0.012), (1, 0.5, 0.25)) + band(noise(len(t), seed), 300, 2400) * np.exp(-t / 0.008) * 0.6
+    return room(at(1.0, (0, knock(3421, 142)), (0.2, knock(3422, 138) * 0.9), (0.46, knock(3423, 146))), 0.5, 0.24, 3424)
+
+
+@sound("quotidiano", group="ah_strada")
+def ah_strada_1():
+    """The light comes back: some twenty people along a street, each with their own voice, all with the same vowel."""
+    r, long = rng(3451), 1.9
+    out = np.zeros(int(RATE * long))
+    for k in range(22):
+        t = time(r.uniform(0.6, 1.1))
+        pitch = r.choice((118, 132, 176, 205, 232, 262)) * r.uniform(0.94, 1.06) * (1 + 0.22 * np.exp(-((t - 0.16) / 0.13) ** 2) - 0.18 * t)
+        phase = 2 * np.pi * np.cumsum(pitch) / RATE
+        voice = sum(np.sin(n * phase) / n ** 0.8 * np.exp(-((n * 190 - f) / w) ** 2) for n in range(1, 16) for f, w in ((760, 260), (1220, 300), (2600, 500)))
+        voice = voice * np.minimum(1, t / 0.06) * np.exp(-np.maximum(0, t - 0.35) / 0.16) + band(noise(len(t), 3460 + k), 600, 3000) * 0.05 * np.exp(-t / 0.3)
+        i = int(RATE * r.uniform(0, 0.34))
+        out[i:i + len(voice)] += voice[:len(out) - i] * r.uniform(0.25, 1)
+    return room(out, 1.1, 0.4, 3452)
+
+
+@sound("quotidiano", group="scatto_cabina")
+def scatto_cabina_1():
+    """The lamp of the booth: a click, a pop, and the little whistle while it gets ready again."""
+    t = time(0.9)
+    whistle = np.sin(2 * np.pi * np.cumsum(2600 + 2900 * t / 0.9) / RATE) * np.minimum(1, t / 0.2) * np.exp(-t / 0.6) * 0.05
+    pop = band(noise(int(RATE * 0.08), 3441), 300, 5200) * np.exp(-time(0.08) / 0.012)
+    return room(at(1.1, (0, clack(3442, 1900) * 0.4), (0.03, pop), (0.08, whistle)), 0.3, 0.14, 3443)
+
+
+# ---------------------------------------------------------------- the matches one plays (phase 32)
+
+def bounce(seed, pitch, long=0.16, dull=900, slap=0.5):
+    """A ball full of air against something: its own low note that falls, and the slap of its skin."""
+    t = time(long)
+    fall = pitch * (1 + 0.5 * np.exp(-t / 0.012))
+    body = np.sin(2 * np.pi * np.cumsum(fall) / RATE) * np.exp(-t / (long * 0.28))
+    return body + slap * band(noise(len(t), seed), 200, dull) * np.exp(-t / 0.009)
+
+
+@sound("quotidiano", group="palla_terra")
+def palla_terra_1():
+    """A ball of the basket on the asphalt."""
+    return room(bounce(3501, 92, 0.2, 1500, 0.8), 0.25, 0.1, 3502)
+
+
+@sound("quotidiano", group="palla_terra")
+def palla_terra_2():
+    return room(bounce(3503, 86, 0.22, 1300, 0.7), 0.25, 0.1, 3504)
+
+
+@sound("quotidiano", group="palla_ferro")
+def palla_ferro_1():
+    """On the ring: iron that sings, and the pole that shakes after it."""
+    t = time(0.9)
+    iron = ring(t, (412, 688, 1130, 1790), (0.32, 0.2, 0.12, 0.05), (1, 0.6, 0.4, 0.2))
+    return room(iron * 0.8 + np.pad(bounce(3505, 104, 0.16, 1200, 0.5), (0, len(t) - int(RATE * 0.16)))[:len(t)], 0.5, 0.12, 3506)
+
+
+@sound("quotidiano", group="palla_tabellone")
+def palla_tabellone_1():
+    """On the board: a dull knock on wood, big as a table."""
+    t = time(0.42)
+    wood = ring(t, (128, 236, 371), (0.09, 0.06, 0.03), (1, 0.6, 0.3))
+    return room(wood + band(noise(len(t), 3507), 200, 1700) * np.exp(-t / 0.012) * 0.7, 0.3, 0.12, 3508)
+
+
+@sound("quotidiano", group="retina")
+def retina_1():
+    """Nothing but the net: the best sound there is."""
+    t = time(0.5)
+    shape = np.minimum(1, t / 0.03) * np.exp(-t / 0.11)
+    return room(band(noise(len(t), 3509), 1500, 7200) * shape * (0.7 + 0.3 * np.sin(2 * np.pi * 31 * t)), 0.3, 0.1, 3510)
+
+
+@sound("quotidiano", group="tocco_volley")
+def tocco_volley_1():
+    """A volleyball on the forearms."""
+    return room(bounce(3511, 168, 0.13, 2600, 1.1), 0.22, 0.08, 3512)
+
+
+@sound("quotidiano", group="tocco_volley")
+def tocco_volley_2():
+    return room(bounce(3513, 186, 0.12, 3000, 1.3), 0.22, 0.08, 3514)
+
+
+@sound("quotidiano", group="colpo_racchetta")
+def colpo_racchetta_1():
+    """The strings, a little out of tune, and the felt."""
+    t = time(0.26)
+    strings = ring(t, (548, 1094, 1660), (0.05, 0.03, 0.015), (1, 0.5, 0.2))
+    return room(strings * 0.7 + bounce(3515, 240, 0.26, 3600, 1.2) * 0.8, 0.28, 0.1, 3516)
+
+
+@sound("quotidiano", group="colpo_padel")
+def colpo_padel_1():
+    """The solid racket: a dry pop."""
+    t = time(0.18)
+    return room(ring(t, (760, 1240), (0.02, 0.012), (1, 0.6)) + band(noise(len(t), 3517), 500, 4200) * np.exp(-t / 0.007), 0.26, 0.12, 3518)
+
+
+@sound("quotidiano", group="palla_vetro")
+def palla_vetro_1():
+    """On the glass of the padel, which gives and gives back."""
+    t = time(0.6)
+    glass = ring(t, (196, 322, 1480), (0.16, 0.12, 0.03), (1, 0.7, 0.16))
+    return room(glass * 0.8 + band(noise(len(t), 3519), 300, 2600) * np.exp(-t / 0.01) * 0.6, 0.4, 0.14, 3520)
+
+
+@sound("quotidiano", group="palla_rete")
+def palla_rete_1():
+    """Into the net: the rustle of the cords, and a sigh."""
+    t = time(0.4)
+    return room(band(noise(len(t), 3521), 400, 3000) * np.minimum(1, t / 0.02) * np.exp(-t / 0.09), 0.25, 0.08, 3522)
+
+
+@sound("quotidiano", group="calcio_palla")
+def calcio_palla_1():
+    """The foot on the leather."""
+    return room(bounce(3523, 118, 0.18, 1900, 1.3), 0.3, 0.1, 3524)
+
+
+@sound("quotidiano", group="calcio_palla")
+def calcio_palla_2():
+    return room(bounce(3525, 104, 0.2, 1600, 1.2), 0.3, 0.1, 3526)
+
+
+@sound("quotidiano", group="boccia_boccia")
+def boccia_boccia_1():
+    """One bowl against another: two stones that know each other."""
+    t = time(0.3)
+    return room(ring(t, (1420, 2310, 3170), (0.03, 0.018, 0.01), (1, 0.6, 0.3)) + band(noise(len(t), 3527), 900, 5200) * np.exp(-t / 0.004) * 0.7, 0.3, 0.12, 3528)
+
+
+@sound("quotidiano", group="boccia_terra")
+def boccia_terra_1():
+    """A bowl put down on beaten earth, and rolling on it."""
+    t = time(1.5)
+    roll = band(noise(len(t), 3529), 90, 620) * np.minimum(1, t / 0.08) * np.exp(-t / 0.7) * (0.75 + 0.25 * np.sin(2 * np.pi * 7 * t))
+    return room(roll * 0.8 + np.pad(bounce(3530, 74, 0.2, 600, 0.5), (0, len(t) - int(RATE * 0.2)))[:len(t)], 0.25, 0.06, 3531)
+
+
+def sung(notes, step, seed, vowel, breath=0.03, low=1.0):
+    """A man who is no singer: note after note, sliding from one to the next."""
+    long = step * len(notes) + 0.25
+    t = time(long)
+    curve = np.full(len(t), float(notes[0]))
+    for k, n in enumerate(notes):
+        curve[int(k * step * RATE):] = n
+    curve = np.convolve(np.pad(curve, 1500, mode="edge"), np.ones(3001) / 3001, mode="valid")[:len(t)] * low
+    out = voice(t, curve, vowel, 5.1) + breath * band(noise(len(t), seed), 500, 3400)
+    return out * np.minimum(1, t / 0.05) * np.minimum(1, np.maximum(0, long - t) / 0.22)
+
+
+@sound("quotidiano", group="cialoma_voce")
+def cialoma_voce_1():
+    """The one who gives the time to the net: a line that goes up and comes down, on an open vowel. The tune is ours."""
+    line = np.concatenate([sung((146.8, 174.6, 196.0), 0.42, 3541, (760, 1180, 2600)), sung((196.0, 174.6, 164.8, 146.8), 0.36, 3542, (560, 980, 2500))])
+    return room(line, 0.9, 0.28, 3543)
+
+
+@sound("quotidiano", group="cialoma_coro")
+def cialoma_coro_1():
+    """The answer: eight men, not all on the note, and the breath of the pull at the end."""
+    r, long = rng(3544), 1.35
+    out = np.zeros(int(RATE * long))
+    for k in range(8):
+        part = sung((146.8, 110.0), 0.34, 3545 + k, ((520, 900, 2400), (620, 1050, 2500))[k % 2], 0.05, r.uniform(0.985, 1.015) * (0.5 if k % 4 == 3 else 1.0))
+        i = int(RATE * r.uniform(0, 0.05))
+        part = part[:len(out) - i]
+        out[i:i + len(part)] += part * r.uniform(0.6, 1)
+    t = time(0.4)
+    out[int(RATE * 0.75):int(RATE * 0.75) + len(t)] += band(noise(len(t), 3560), 300, 2200) * np.minimum(1, t / 0.05) * np.exp(-t / 0.12) * 1.4
+    return room(out, 1.0, 0.3, 3561)
+
+
+@sound("quotidiano", group="voga")
+def voga_1():
+    """The word of the helmsman, in two breaths: the second falls on the oars."""
+    first, second = sung((196.0,), 0.2, 3571, (480, 860, 2400)), sung((233.1, 146.8), 0.16, 3572, (780, 1240, 2600))
+    return room(at(0.95, (0, first * 0.8), (0.22, second * 1.2)), 0.6, 0.2, 3573)
+
+
+@sound("quotidiano", group="fusa")
+def fusa_1():
+    """A cat that is pleased: twenty-five small breaths of the throat a second, in and out."""
+    long = 2.6
+    t = time(long)
+    rate = 25 * (1 + 0.05 * np.sin(2 * np.pi * 0.4 * t))
+    beat = 0.5 + 0.5 * np.sin(2 * np.pi * np.cumsum(rate) / RATE)
+    breath = 0.62 + 0.38 * np.sin(2 * np.pi * t / 1.3)
+    low = band(noise(len(t), 3751), 40, 260) + 0.35 * band(noise(len(t), 3752), 260, 900)
+    return low * beat ** 2.2 * breath * np.minimum(1, t / 0.25) * np.minimum(1, (long - t) / 0.3)
+
+
+@sound("quotidiano", group="tappo_serbatoio")
+def tappo_serbatoio_1():
+    """The cap of a tank: two turns of a thread, and the breath of what was shut in."""
+    turn = lambda seed: band(noise(int(RATE * 0.09), seed), 900, 5200) * np.hanning(int(RATE * 0.09))
+    breath = band(noise(int(RATE * 0.22), 3703), 400, 2600) * np.exp(-time(0.22) / 0.07) * 0.5
+    return room(at(0.62, (0, turn(3701)), (0.13, turn(3702) * 0.8), (0.27, breath)), 0.2, 0.1, 3704)
+
+
+@sound("quotidiano", group="erogatore_pompa")
+def erogatore_pompa_1():
+    """The nozzle on its hook: a knock of metal with a spring behind it."""
+    t = time(0.3)
+    ring = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t / d) for f, a, d in ((412, 0.9, 0.05), (987, 0.5, 0.035), (1730, 0.35, 0.028), (2610, 0.2, 0.02)))
+    return room(ring + 0.5 * band(noise(len(t), 3711), 500, 5200) * np.exp(-t / 0.012), 0.3, 0.14, 3712)
+
+
+@sound("quotidiano", group="eroga_pompa")
+def eroga_pompa_1():
+    """The litres that run: the hum of the motor, the wheel that counts, the pipe that breathes. It joins with the next."""
+    long = 0.62
+    t = time(long)
+    hum = 0.35 * np.sin(2 * np.pi * 98 * t) + 0.2 * np.sin(2 * np.pi * 196 * t) + 0.08 * np.sin(2 * np.pi * 294 * t)
+    flow = 0.22 * band(noise(len(t), 3721), 300, 1900) * (1 + 0.25 * np.sin(2 * np.pi * 9.7 * t))
+    ticks = np.zeros(len(t))
+    for k in range(8):
+        i = int(RATE * (0.02 + k * 0.077))
+        x = band(noise(int(RATE * 0.012), 3730 + k), 1800, 7200) * np.exp(-time(0.012) / 0.003) * 0.35
+        ticks[i:i + len(x)] += x[:len(ticks) - i]
+    return (hum + flow + ticks) * np.minimum(1, t / 0.05) * np.minimum(1, (long - t) / 0.05)
+
+
+@sound("quotidiano", group="scatto_erogatore")
+def scatto_erogatore_1():
+    """The click of the nozzle that has had enough."""
+    t = time(0.16)
+    return room(sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t / d) for f, a, d in ((1240, 0.8, 0.012), (2380, 0.5, 0.009), (620, 0.6, 0.02))) + band(noise(len(t), 3741), 900, 8000) * np.exp(-t / 0.004), 0.18, 0.12, 3742)
+
+
+def reed(pitch, long):
+    """An accordion on a note: two reeds a little apart, that beat."""
+    t = time(long)
+    out = sum(np.sin(2 * np.pi * pitch * k * f * t) / k ** 1.1 for k in range(1, 9) for f in (0.9965, 1.0035))
+    return out * np.minimum(1, t / 0.03) * np.minimum(1, np.maximum(0, long - t) / 0.05)
+
+
+@sound("quotidiano", group="valzer")
+def valzer_1():
+    """A waltz of ours for an accordion that has seen many Fridays: twenty-four bars of three beats, each of eleven ticks, so that the steps fall on the one."""
+    beat = 11 / 20
+    chords = "C C G G G G C C F F C C G G C C A A D D G G C C".split()
+    bass = {"C": (65.4, (261.6, 329.6, 392.0)), "G": (98.0, (246.9, 293.7, 392.0)), "F": (87.3, (261.6, 349.2, 440.0)), "A": (110.0, (277.2, 329.6, 440.0)), "D": (73.4, (293.7, 370.0, 440.0))}
+    tune = [(523.3, 2), (587.3, 1), (659.3, 3), (587.3, 2), (523.3, 1), (493.9, 3), (587.3, 2), (659.3, 1), (698.5, 3), (659.3, 2), (587.3, 1), (523.3, 3), (698.5, 2), (784.0, 1), (880.0, 3), (784.0, 2), (698.5, 1), (659.3, 3),
+            (587.3, 1), (659.3, 1), (698.5, 1), (587.3, 3), (523.3, 2), (587.3, 1), (523.3, 3), (554.4, 2), (659.3, 1), (880.0, 3), (740.0, 2), (659.3, 1), (587.3, 3), (698.5, 1), (587.3, 1), (493.9, 1), (587.3, 3), (523.3, 2), (392.0, 1), (523.3, 3)]
+    out = np.zeros(int(RATE * (len(chords) * 3 * beat + 1.2)))
+
+    def put(x, when, much):
+        i = int(when * RATE)
+        x = x[:max(0, len(out) - i)]
+        out[i:i + len(x)] += x * much
+    for bar, name in enumerate(chords):
+        low, chord = bass[name]
+        put(reed(low * 2, beat * 0.85), bar * 3 * beat, 0.34)
+        for k in (1, 2):
+            for f in chord:
+                put(reed(f, beat * 0.42), (bar * 3 + k) * beat, 0.085)
+    at_ = 0
+    for pitch, beats in tune:
+        put(reed(pitch, beats * beat * 0.95), at_ * beat, 0.24)
+        at_ += beats
+    assert at_ == len(chords) * 3, at_
+    return room(band(out, 60, 5200), 0.8, 0.2, 3580)
+
+
+@sound("quotidiano", group="tamburo_prova")
+def tamburo_prova_1():
+    """A small drum struck in a room."""
+    return room(skin(3581, 168, 0.22, 0.4), 0.35, 0.16, 3582)
+
+
+def laugh(seed, pitch, times, quick):
+    """Somebody who laughs: so many short breaths on a vowel, each lower than the one before."""
+    r = rng(seed)
+    long = times * quick + 0.3
+    out = np.zeros(int(RATE * long))
+    for k in range(times):
+        t = time(quick * 0.8)
+        f0 = pitch * (1.08 - 0.05 * k) * (1 + 0.1 * np.exp(-t / 0.03))
+        x = voice(t, f0 * np.ones(len(t)), (720, 1250, 2700), 6) * np.minimum(1, t / 0.012) * np.exp(-t / (quick * 0.35)) + 0.12 * band(noise(len(t), seed * 7 + k), 700, 4200) * np.exp(-t / 0.05)
+        i = int(RATE * (k * quick + r.uniform(0, 0.012)))
+        x = x[:len(out) - i]
+        out[i:i + len(x)] += x * (1 - 0.09 * k)
+    return out
+
+
+@sound("quotidiano", group="risatina")
+def risatina_1():
+    """A child behind a corner who cannot keep it in."""
+    return room(laugh(3583, 392, 5, 0.13), 0.4, 0.2, 3584)
+
+
+@sound("quotidiano", group="risate_sala")
+def risate_sala_1():
+    """A small hall that laughs: some fifteen people, one of them always too late."""
+    r, long = rng(3585), 2.4
+    out = np.zeros(int(RATE * long))
+    for k in range(15):
+        x = laugh(3590 + k, r.choice((118, 132, 176, 205, 233, 262, 311)) * r.uniform(0.95, 1.05), int(r.integers(4, 8)) if hasattr(r, "integers") else r.randint(4, 7), r.uniform(0.13, 0.19))
+        i = int(RATE * (r.uniform(0, 0.4) if k else 1.0))
+        x = x[:len(out) - i]
+        out[i:i + len(x)] += x * r.uniform(0.35, 1)
+    return room(out, 1.2, 0.4, 3606)
+
+
+@sound("quotidiano", group="tosse_sala")
+def tosse_sala_1():
+    """A line that has not come off: a chair, and somebody who coughs."""
+    def cough(seed, pitch):
+        t = time(0.24)
+        return (band(noise(len(t), seed), 260, 2600) + 0.4 * voice(t, pitch * np.ones(len(t)), (600, 1000, 2400), 0)) * np.minimum(1, t / 0.008) * np.exp(-t / 0.06)
+    creak = band(noise(int(RATE * 0.35), 3611), 180, 900) * np.hanning(int(RATE * 0.35)) * 0.5
+    return room(at(1.7, (0, creak), (0.6, cough(3612, 122)), (0.92, cough(3613, 112) * 0.7)), 1.0, 0.4, 3614)
+
+
+@sound("quotidiano", group="attimo")
+def attimo_1():
+    """The moment has come: a soft tick, for who looks at the ball and not at the ring."""
+    t = time(0.07)
+    return ring(t, (1180, 2360), (0.02, 0.01), (1, 0.3)) * 0.6
+
+
+@sound("quotidiano", group="tatami")
+def tatami_1():
+    """Somebody who knows how to fall, on the mat."""
+    t = time(0.6)
+    return room(band(noise(len(t), 3533), 40, 420) * np.exp(-t / 0.07) + band(noise(len(t), 3534), 300, 1900) * np.exp(-t / 0.02) * 0.5, 0.4, 0.12, 3535)
+
+
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(MADE)
     for name in wanted:

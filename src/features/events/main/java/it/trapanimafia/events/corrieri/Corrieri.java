@@ -129,7 +129,7 @@ public final class Corrieri implements DialogueOptions.Provider {
 		static final Codec<Data> CODEC = RecordCodecBuilder.create(i -> i.group(
 				Pacco.CODEC.listOf().optionalFieldOf("pacchi", List.of()).forGetter(Data::all),
 				Codec.INT.optionalFieldOf("next", 1).forGetter(Data::next),
-				Codec.LONG.listOf().optionalFieldOf("armadietti", List.of()).forGetter(Data::lockers),
+				Codec.LONG.listOf().optionalFieldOf("armadietti_a_terra", List.of()).forGetter(Data::lockers),
 				Codec.LONG.optionalFieldOf("controllato", -1L).forGetter(Data::checked)
 		).apply(i, Data::new));
 	}
@@ -433,9 +433,9 @@ public final class Corrieri implements DialogueOptions.Provider {
 						if (!facing.getAxis().isHorizontal()) {
 							continue;
 						}
-						BlockPos cell = new BlockPos(x, CityTerrain.standY(x, z) + 1, z);
+						BlockPos cell = new BlockPos(x, CityTerrain.standY(x, z), z);
 						BlockPos side = cell.relative(facing.getClockWise());
-						if (fits(city, cell) && fits(city, side) && CityTerrain.standY(side.getX(), side.getZ()) + 1 == cell.getY()) {
+						if (fits(city, cell) && fits(city, side) && CityTerrain.standY(side.getX(), side.getZ()) == cell.getY()) {
 							locker.placeWhole(city, cell, facing, Block.UPDATE_ALL);
 							done = true;
 						}

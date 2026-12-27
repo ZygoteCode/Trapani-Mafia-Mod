@@ -964,42 +964,57 @@ Un modulo con interruttori (`armi.*`, spento nella build pubblica e nella modali
 
 ⏳ Da fare con le persone: gli usi di Capodanno raccontati da chi c'è cresciuto, il siciliano riletto da un parlante, le ordinanze del 2026 e degli altri comuni.
 
-## Fase 32 — La vita di tutti i giorni ⏳ (richiesta del 20 dicembre 2026; da [studi/ALTRE_DINAMICHE.md](studi/ALTRE_DINAMICHE.md) [AD])
+## Fase 32 — La vita di tutti i giorni 🟡 (richiesta del 20 dicembre 2026, cominciata il 27; [QUOTIDIANO.md](QUOTIDIANO.md); da [studi/ALTRE_DINAMICHE.md](studi/ALTRE_DINAMICHE.md) [AD])
+
+Lo studio elenca 86 cose. Alcune erano già nate con altre fasi: sono segnate «c'era».
 
 **Emergenze e servizi**
-⏳ L'avviso a colori della Protezione civile con scuole, mercato e aliscafi che reagiscono, pioggia forte con strade basse allagate, blackout, turni dell'acqua con le autobotti, ondate di calore con il controllo degli anziani, esercitazione di protezione civile [AD-1, 2, 3, 4, 5, 65, 80].
+✅ L'allerta che cambia la giornata: mercato nei camion, Villa chiusa, avvisi e ordinanze sui portoni [AD-1, 80]; un'ora senza luce [AD-3]; il gran caldo e chi bussa agli anziani soli [AD-5]; chi assiste un anziano in casa, e una mattina al suo posto [AD-6].
+✅ C'era: strade basse e tombini [AD-2], turni dell'acqua e autobotti [AD-4], esercitazione [AD-65], farmacia di turno e medico [AD-59], donazione del sangue [AD-60].
 
 **Sportelli e burocrazia**
-⏳ Il sistema del numerino, la carta d'identità elettronica, residenza e certificati, la tabaccheria dei servizi, l'identità digitale con il nipote tuttofare, il CAF, la pensione alla Posta, il concorso pubblico [AD-7, 8, 9, 10, 11, 12, 13, 64].
+✅ Numerino e fila [AD-8], carta d'identità elettronica [AD-9], residenza e certificati [AD-10], identità digitale e nipote tuttofare [AD-12], CAF [AD-13], pensione alla Posta [AD-7], concorso e poi lo sportello [AD-64], rinnovo della patente dei più vecchi [AD-86].
+✅ C'era: la tabaccheria dei servizi [AD-11].
 
 **Mobilità**
-⏳ Esame di teoria e guide, revisione, assicurazione e bollo, distributore con prezzo che cambia, strisce blu, bici e monopattino, meccanico di quartiere [AD-14, 15, 16, 17, 18, 19, 20].
+✅ Revisione [AD-15], polizza e bollo [AD-16], prezzo che cambia e pieno un gesto alla volta [AD-17], il meccanico pezzo per pezzo [AD-20].
+✅ C'era: esame di teoria e guide [AD-14], strisce blu [AD-18], bici e monopattino [AD-19].
 
 **Mare e ambiente**
-⏳ Le bandiere del mare, il conteggio dei fenicotteri, pulizia delle spiagge, stagionalità della città, tartarughe, mareggiata d'inverno, regate e pesca dal molo [AD-21, 22, 23, 24, 40, 39, 73, 74].
+✅ La conta dei fenicotteri [AD-22], la spiaggia ripulita [AD-23], pesca dal molo [AD-39], nido e notte delle tartarughine [AD-73], mareggiata [AD-74].
+⏳ Le bandiere del mare [AD-21], la città d'estate e d'inverno [AD-24], scuola e settimana della vela [AD-40].
 
 **Casa e famiglia**
-⏳ Condominio, compleanni e onomastici, fiocco, corteo nuziale, comunione e cresima, cimitero, conto in salumeria, assistente familiare, centro anziani [AD-28, 48, 49, 50, 51, 52, 82, 6, 44].
+✅ Il centro anziani: tombola, valzer del venerdì, gita [AD-44].
+✅ C'era: condominio [AD-28], compleanni e onomastici [AD-48], fiocco [AD-49], comunione e cresima [AD-51], custode del cimitero [AD-52], conto in salumeria [AD-82].
+⏳ Il corteo nuziale [AD-50]: il matrimonio c'è, manca la fila di macchine.
 
 **Studio, svago, sport**
-⏳ Polo universitario e proclamazione, maturità, biblioteca, cinema e teatro, banda e filodrammatica, calcetto, campionato di calcio e basket, corsa podistica, carte, bocce, vasca della domenica, giochi di strada, centro estivo, Pasquetta e Ferragosto, gare di presepi, luminarie, raduno d'auto [AD-29 … 47, 54, 75, 76, 77].
+✅ La notte prima degli esami [AD-31, metà], banda con un tamburo per chi gioca [AD-34], filodrammatica con una parte [AD-35], calcetto e padel [AD-36], bocce [AD-43, metà], giochi di strada [AD-46], Pasquetta e Ferragosto [AD-54], luminarie [AD-75], raduno d'epoca [AD-76], presepi [AD-77], un'autrice in libreria [AD-78], cinema all'aperto [AD-79].
+✅ C'era: il campionato di calcio [AD-37] e basket [AD-38], le carte [AD-42], il centro estivo [AD-47], la festa di rione [AD-81].
+⏳ Polo universitario e laurea propria [AD-29, 30], gita scolastica [AD-31], biblioteca [AD-32], una sera a teatro o al cinema [AD-33], corsa podistica [AD-41], dama [AD-43], vasca della domenica [AD-45].
 
 **Animali**
-⏳ Veterinario, gattare, canile, gabbiani [AD-55, 56, 57, 58].
+✅ Veterinario e il proprio animale che viene dietro [AD-55], quattro colonie di gatti [AD-56], rifugio con passeggiata e colloquio [AD-57], gabbiani [AD-58].
 
 **Lavoro e comunità**
-⏳ Centro per l'impiego, lavoro stagionale in regola, sindacato, ambulanti, barbiere, rete che non va, inaugurazioni, corso di italiano [AD-61, 62, 63, 68, 69, 70, 71, 72].
+✅ Centro per l'impiego [AD-61], camera del lavoro [AD-63], arrotino e rigattiere [AD-68], inaugurazione e cantiere eterno [AD-71].
+✅ C'era: lavoro stagionale in regola [AD-62], barbiere [AD-69], corso di italiano [AD-72], il turista smarrito [AD-25].
+⏳ La linea che non va [AD-70].
 
 **Notizie e satira**
-⏳ Recensioni online, chat di quartiere, edicola, cronista della TV, lunario, cartoline, granita [AD-26, 27, 66, 67, 83, 84, 85].
-⏳ La visita in permanenza e il ritorno a casa: la sala colloqui, la famiglia, il lavoro all'uscita; nessun denaro e nessun messaggio di organizzazioni [NC2-21]; chi lavora nell'istituto ha un nome per ogni posto e per ogni turno, come in ospedale [NC2-22].
+✅ La domanda del giorno, in onda la sera [AD-67].
+⏳ Recensioni [AD-26], chat di quartiere [AD-27], rassegna del bar [AD-66], lunario [AD-83], lettere e cartoline [AD-84], granita [AD-85], dispensa dell'anno [AD-53].
+
+**Chi esce**
+✅ L'ora dei colloqui, le promesse, chi aspetta al cancello; nessun denaro e nessun messaggio [NC2-21]; chi lavora nell'istituto ha un nome per ogni posto e ogni turno [NC2-22].
 
 **Si gioca davvero** (23 dicembre 2026, da [studi/NAPULICRAFT_3_CITTA_DINAMICHE.md](studi/NAPULICRAFT_3_CITTA_DINAMICHE.md); il server decide e il client rifà la stessa fisica [NC3-344])
-⏳ **Le fondamenta**: i campi veri uno per uno [NC3-101], la palla che dà appuntamento [NC3-102], si prende il posto di un abitante [NC3-103], aiuti e tasti uguali per tutti [NC3-104], il giocatore automatico che misura il divertimento [NC3-105].
-⏳ **Sport**: basket uno contro uno, per primo [NC3-106]; beach volley al lido [NC3-107]; calcetto e torneo dei rioni [NC3-108]; tennis e padel [NC3-109]; judo [NC3-110]; un remo nella regata dei quartieri [NC3-111]; il primato del quartiere [NC3-117].
-⏳ **Circoli**: il tavolo che vedono tutti [NC3-113], i vecchi che giocano davvero [NC3-114], le bocce [NC3-115].
-⏳ **Il mare**: la cialoma, memoria della tonnara senza mattanza [NC3-112]; la pesca dal molo, per luogo e ora, con misure minime e senza vendita [NC3-118, 119].
-⏳ **Ogni giorno**: il bollettino a cinque giorni [NC3-121], il benzinaio un gesto alla volta e una mattina alla pompa [NC3-123, 124], i pensionati al cantiere [NC3-128], il giornale scritto dalla città [NC3-129]; i modelli che servono [NC3-236].
+✅ **Le fondamenta**: 447 campi veri [NC3-101], la palla che dà appuntamento [NC3-102], si prende il posto di un abitante [NC3-103], aiuti e tasti uguali per tutti [NC3-104], il giocatore automatico che misura le partite [NC3-105].
+✅ **Sport**: basket [NC3-106], pallavolo e beach [NC3-107], calcetto, e una partita giocata vale per il torneo dei rioni [NC3-108], tennis e padel [NC3-109], judo [NC3-110], un remo in regata [NC3-111], il primato del quartiere [NC3-117], bocce [NC3-115].
+✅ **Il mare**: la cialoma [NC3-112], la pesca dal molo con misure minime e senza vendita [NC3-118, 119].
+✅ **Ogni giorno**: cinque giorni di tempo [NC3-121], benzinaio e mattina alla pompa [NC3-123, 124]; i modelli che servono [NC3-236].
+⏳ Il tavolo che vedono tutti e i vecchi che giocano davvero [NC3-113, 114]; i pensionati al cantiere [NC3-128]; il giornale scritto dalla città [NC3-129].
 
 ## Fase 32-bis — Strade vere ⏳ (22 dicembre 2026; da [studi/NAPULICRAFT.md](studi/NAPULICRAFT.md) [NC2]; dopo la 32 e prima della 33)
 Tocca il disegno di tutto il mondo: si fa insieme e si guarda insieme nel gioco.

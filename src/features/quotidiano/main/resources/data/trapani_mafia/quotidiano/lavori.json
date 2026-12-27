@@ -1,0 +1,23 @@
+{
+	"visto": "2026-12-27",
+	"nota": "I lavori che si trovano nella mod, come li racconta il centro per l'impiego: dove si chiede e che cosa serve. «poi» è un genere di luogo della mappa, «nostro» un posto del gioco, «comune» un paese.",
+	"lavori": [
+		{"id": "bottega", "poi": "BAKERY", "serve": ""},
+		{"id": "pompa", "poi": "FUEL", "serve": ""},
+		{"id": "corriere", "nostro": "Spedizioni Ponente", "serve": "am"},
+		{"id": "autobus", "poi": "BUS_STATION", "serve": "b"},
+		{"id": "camion", "zona": [2700, 2500], "serve": "b"},
+		{"id": "rifiuti", "serve": ""},
+		{"id": "squadra", "serve": ""},
+		{"id": "moviere", "serve": ""},
+		{"id": "salina", "serve": ""},
+		{"id": "campi", "serve": ""},
+		{"id": "marmo", "comune": "custonaci", "serve": ""},
+		{"id": "ospedale", "poi": "HOSPITAL", "serve": "corso"},
+		{"id": "pompieri", "poi": "FIRE_STATION", "serve": "corso"},
+		{"id": "concorsi", "app": "concorsi", "serve": ""},
+		{"id": "scuolabus", "serve": "b"},
+		{"id": "sagrestia", "poi": "PLACE_OF_WORSHIP", "serve": ""},
+		{"id": "sportello", "poi": "TOWNHALL", "serve": "concorso"}
+	]
+}

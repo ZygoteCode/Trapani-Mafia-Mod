@@ -649,6 +649,37 @@ public final class Lidi {
 		return out;
 	}
 
+	/** A net of the beach volleyball (phase 32 [NC3-107]): its name, the middle of it, the way it goes, the height of the sand. */
+	public record Rete(String id, double x, double z, int ux, int uz, int bx, int bz, int y) {
+	}
+
+	/** The nets a match is being played at: their four places are not for who bathes. */
+	private static final Set<String> PRESE = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+	public static void presa(String net, boolean taken) {
+		if (taken) {
+			PRESE.add(net);
+		} else {
+			PRESE.remove(net);
+		}
+	}
+
+	/** The nets there may be near a point, as the beaches are planned: whether one is up today, the sand says. */
+	public static List<Rete> reti(double x, double z, double reach) {
+		List<Stretch> all = note((int) Math.floor(x), (int) Math.floor(z));
+		List<Rete> out = new ArrayList<>();
+		for (Stretch s : all == null ? List.<Stretch>of() : all) {
+			for (Fixed f : s.fixed) {
+				if (f.name.equals("volley") && !s.shore.isEmpty() && Math.hypot(f.x - x, f.z - z) < reach) {
+					// who plays looks across the net: the way of the first of them says how it lies
+					int ux = s.shore.getFirst().dx() == 0 ? 1 : 0, uz = 1 - ux;
+					out.add(new Rete(s.id("volley"), f.x + 0.5 + 2 * ux, f.z + 0.5 + 2 * uz, ux, uz, f.x, f.z, s.shore.getFirst().y()));
+				}
+			}
+		}
+		return out;
+	}
+
 	/** An umbrella of a lido, open or rolled, with its sunbeds. */
 	private static Map<BlockPos, BlockState> row(Umbrella u, boolean open) {
 		Pieces p = new Pieces().add("ombrellone_lido_" + u.canvas, u.x, u.y + 1, u.z, u.way);
@@ -699,7 +730,7 @@ public final class Lidi {
 				if (guests.isEmpty()) {
 					return Premises.NOWHERE;
 				}
-				guests.addAll(s.shore);
+				guests.addAll(PRESE.contains(s.id("volley")) ? s.shore.subList(Math.min(4, s.shore.size()), s.shore.size()) : s.shore);
 				return new Premises.Place(0, s.post == null ? List.of() : List.of(s.post), guests);
 			}
 		}

@@ -39,6 +39,7 @@ public final class TrapaniConfig {
 	public Weapons weapons = new Weapons();
 	public Shadows shadows = new Shadows();
 	public NewYear newYear = new NewYear();
+	public Everyday everyday = new Everyday();
 
 	/**
 	 * The armed forces, the civil service and the help of both to the town (phase 28 [FA-1]): a switch for each part. Whoever switches one off keeps the buildings and the signs, without life. The school mode, this one or that of the game,
@@ -176,6 +177,18 @@ public final class TrapaniConfig {
 		public boolean show = true;
 	}
 
+	/** The life of every day (phase 32): what of it asks something of who plays can be switched off, and the town goes on without. */
+	public static final class Everyday {
+		/** An identity card that expires: the notary and the driving school ask for one that is good. */
+		public boolean documents = true;
+		/** At the windows one waits for one's number; false: there is nobody before. */
+		public boolean queues = true;
+		/** Of how much the matches one plays make it easier: {@code largo}, {@code normale}, {@code stretto} the time one has to be right. */
+		public String timing = "normale";
+		/** From where one sees oneself play: {@code dietro}, over one's shoulder, or {@code occhi}, with one's own eyes. Each screen has its own. */
+		public String view = "dietro";
+	}
+
 	public static final class Population {
 		/** Virtual residents in the census (persistent identities). */
 		public int virtualResidents = 3600;
@@ -246,6 +259,8 @@ public final class TrapaniConfig {
 		public boolean fuel = true;
 		/** How many times faster than in reality fuel goes: the calendar of the game is compressed. */
 		public double fuelFactor = 10;
+		/** The vehicles of the players have a check-up, a policy and a tax that end (phase 32 [AD-15, AD-16]). */
+		public boolean papers = true;
 		/** Driving the vehicles of the players asks for the licence of the driving school (phase 19 [UL-22]); without it the checks fine. */
 		public boolean licence = true;
 	}
@@ -373,6 +388,9 @@ public final class TrapaniConfig {
 		if (newYear == null) {
 			newYear = new NewYear();
 		}
+		if (everyday == null) {
+			everyday = new Everyday();
+		}
 	}
 
 	private void clamp() {
@@ -403,6 +421,12 @@ public final class TrapaniConfig {
 		weapons.soundPercent = Math.clamp(weapons.soundPercent, 0, 100);
 		if (!"vera".equals(newYear.ordinance) && !"spenta".equals(newYear.ordinance)) {
 			newYear.ordinance = "vera";
+		}
+		if (!"largo".equals(everyday.timing) && !"stretto".equals(everyday.timing)) {
+			everyday.timing = "normale";
+		}
+		if (!"occhi".equals(everyday.view)) {
+			everyday.view = "dietro";
 		}
 		performance.tickBudgetWarnMillis = Math.clamp(performance.tickBudgetWarnMillis, 1, 50);
 	}

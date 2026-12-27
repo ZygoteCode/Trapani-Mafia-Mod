@@ -38,7 +38,8 @@
 			"it.trapanimafia.forze.ForzeFeature",
 			"it.trapanimafia.armi.ArmiFeature",
 			"it.trapanimafia.ombre.OmbreFeature",
-			"it.trapanimafia.silvestro.SilvestroFeature"
+			"it.trapanimafia.silvestro.SilvestroFeature",
+			"it.trapanimafia.quotidiano.QuotidianoFeature"
 		],
 		"client": [
 			"it.trapanimafia.client.TrapaniMafiaClient",
@@ -66,7 +67,8 @@
 			"it.trapanimafia.forze.client.ForzeClient",
 			"it.trapanimafia.armi.client.ArmiClient",
 			"it.trapanimafia.ombre.client.OmbreClient",
-			"it.trapanimafia.silvestro.client.SilvestroClient"
+			"it.trapanimafia.silvestro.client.SilvestroClient",
+			"it.trapanimafia.quotidiano.client.QuotidianoClient"
 		]
 	},
 	"mixins": [
@@ -84,6 +86,10 @@
 		},
 		{
 			"config": "trapani_mafia.armi.client.mixins.json",
+			"environment": "client"
+		},
+		{
+			"config": "trapani_mafia.quotidiano.client.mixins.json",
 			"environment": "client"
 		}
 	],

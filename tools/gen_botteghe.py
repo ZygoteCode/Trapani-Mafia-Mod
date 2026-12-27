@@ -635,23 +635,24 @@ def tables_and_stores():
     p.write()
     local_things()
     t = "tovaglie"
-    p = Piece("biliardo", t, W, B, ao=False)
-    green = R(t, 49, 1, 51, 3)
-    for x in range(3):
-        for z in range(2):
-            p.box("panno_%d%d" % (x, z), (16 * x, 11.6, -16 * z), (16 * x + 16, 12, 16 - 16 * z), green, "up")
-            p.box("cassa_%d%d" % (x, z), (16 * x, 8.6, -16 * z), (16 * x + 16, 11.6, 16 - 16 * z), DARK, "down" + (" west" if x == 0 else " east" if x == 2 else "") + (" south" if z == 0 else " north"))
-    for k, z in enumerate((-16, 14.4)):
-        for j in range(3):
-            p.box("sponda_%d%d" % (k, j), (16 * j, 12, z), (16 * j + 16, 13.4, z + 1.6), DARK_LYING, "north south up")
-    for k, x in enumerate((0, 46.4)):
-        for j in range(2):
-            p.box("testa_%d%d" % (k, j), (x, 12, -16 * j), (x + 1.6, 13.4, 16 - 16 * j), DARK_LYING, "east west up")
-    for k, (x, z) in enumerate(((2, -13.6), (43, -13.6), (2, 10.6), (43, 10.6))):
-        p.box("gamba_%d" % k, (x, 0, z), (x + 3, 8.6, z + 3), DARK, SIDES)
-    for k, (x, z, colour) in enumerate(((12, 2, R(B, 49, 35, 51, 37)), (30, -6, R(B, 33, 2, 35, 4)), (34, 4, R(B, 43, 9, 45, 11)))):
-        p.box("bilia_%d" % k, (x, 12, z), (x + 1.2, 13.2, z + 1.2), colour, SIDES + " up")
-    p.write()
+    for name in ("biliardo", "biliardo_in_gioco"):  # the second without its balls: while somebody plays they are drawn where they run (phase 32)
+        p = Piece(name, t, W, B, ao=False)
+        green = R(t, 49, 1, 51, 3)
+        for x in range(3):
+            for z in range(2):
+                p.box("panno_%d%d" % (x, z), (16 * x, 11.6, -16 * z), (16 * x + 16, 12, 16 - 16 * z), green, "up")
+                p.box("cassa_%d%d" % (x, z), (16 * x, 8.6, -16 * z), (16 * x + 16, 11.6, 16 - 16 * z), DARK, "down" + (" west" if x == 0 else " east" if x == 2 else "") + (" south" if z == 0 else " north"))
+        for k, z in enumerate((-16, 14.4)):
+            for j in range(3):
+                p.box("sponda_%d%d" % (k, j), (16 * j, 12, z), (16 * j + 16, 13.4, z + 1.6), DARK_LYING, "north south up")
+        for k, x in enumerate((0, 46.4)):
+            for j in range(2):
+                p.box("testa_%d%d" % (k, j), (x, 12, -16 * j), (x + 1.6, 13.4, 16 - 16 * j), DARK_LYING, "east west up")
+        for k, (x, z) in enumerate(((2, -13.6), (43, -13.6), (2, 10.6), (43, 10.6))):
+            p.box("gamba_%d" % k, (x, 0, z), (x + 3, 8.6, z + 3), DARK, SIDES)
+        for k, (x, z, colour) in enumerate(() if name != "biliardo" else ((12, 2, R(B, 49, 35, 51, 37)), (30, -6, R(B, 33, 2, 35, 4)), (34, 4, R(B, 43, 9, 45, 11)))):
+            p.box("bilia_%d" % k, (x, 12, z), (x + 1.2, 13.2, z + 1.2), colour, SIDES + " up")
+        p.write()
     wood = R("cose", 50, 8, 64, 16)
     p = Piece("cassa_legno", "cose")
     for k, y in enumerate((0, 4.8, 9.6)):

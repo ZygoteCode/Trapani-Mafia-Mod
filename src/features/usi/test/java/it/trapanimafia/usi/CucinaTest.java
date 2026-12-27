@@ -58,6 +58,7 @@ class CucinaTest {
 	void theTownSellsWhatTheRecipesTake() {
 		Set<String> sold = new HashSet<>(ShopCatalog.everything());
 		sold.add("trapani_mafia:cuscusu_crudo"); // made in the bowl
+		sold.add("trapani_mafia:pescato"); // nobody sells it: one catches it (phase 32 [NC3-118])
 		Set<String> ids = new HashSet<>();
 		for (Ricetta r : Ricetta.all()) {
 			assertTrue(ids.add(r.id()), "twice: " + r.id());

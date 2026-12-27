@@ -69,7 +69,11 @@ public enum Accessorio {
 	/** The cap of who stands at the door of a bank (phase 29 [AR-41]). */
 	BERRETTO_GUARDIA(true),
 	/** The last night of the year and the morning after (phase 31): a sparkler that burns, the glass of the toast; the blower and the sack of who cleans; the kerchief of the Befana. */
-	STELLINA(false), CALICE(false), SOFFIATORE(false), SACCO_CARTONI(false), FAZZOLETTO_BEFANA(true);
+	STELLINA(false), CALICE(false), SOFFIATORE(false), SACCO_CARTONI(false), FAZZOLETTO_BEFANA(true),
+	/** Who plays, who sings, who works at the pump (phase 32): the two rackets, the microphone, the nozzle, what one cleans a windscreen with. */
+	RACCHETTA_TENNIS(false), RACCHETTA_PADEL(false), MICROFONO(false), EROGATORE_CARBURANTE(false), TERGIVETRO(false),
+	/** The carrier of a cat that would rather not (phase 32 [AD-56]). */
+	TRASPORTINO_GATTO(false);
 
 	private final boolean worn;
 

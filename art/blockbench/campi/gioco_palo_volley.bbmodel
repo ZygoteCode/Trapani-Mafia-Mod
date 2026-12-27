@@ -1,0 +1,226 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "gioco_palo_volley",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"uuid": "92d682bc-2b89-46ff-80c7-7fae2ef78789",
+			"name": "palo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				7.6,
+				0,
+				7.6
+			],
+			"to": [
+				8.4,
+				19.8,
+				8.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						0.8,
+						19.8
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						2,
+						0,
+						2.8,
+						19.8
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						1,
+						0,
+						1.8,
+						19.8
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						3,
+						0,
+						3.8,
+						19.8
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						20,
+						0.8,
+						20.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						1,
+						20,
+						1.8,
+						20.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "9dabf59b-29bb-4378-b60b-ecef92ee8cc7",
+			"name": "imbottitura",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				7.2,
+				0.2,
+				7.2
+			],
+			"to": [
+				8.8,
+				14.2,
+				8.8
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						0,
+						5.6,
+						14
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						8,
+						0,
+						9.6,
+						14
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						6,
+						0,
+						7.6,
+						14
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						10,
+						0,
+						11.6,
+						14
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						21,
+						1.6,
+						22.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						2,
+						21,
+						3.6,
+						22.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"92d682bc-2b89-46ff-80c7-7fae2ef78789",
+		"9dabf59b-29bb-4378-b60b-ecef92ee8cc7"
+	],
+	"textures": [
+		{
+			"uuid": "60b5a657-43be-4947-a0e8-3a6939549c89",
+			"name": "gioco_palo_volley.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACWUlEQVR4nO3YO44UMRAG4N9l93MgmbNAwkYcApHADZDISDkEEZoUCSGRcAMuAEgkKxFsNEjDSws79PTDbhtV9ZIiYnd9Uo88PVGV7arSmE8XF2m/32O73eLr4YA79VOMU8TllUdMwM3GwlqD7788uj7i9sMPBhkhslYW4zgCxiDGBDKQ4I0BDAEzfwFQuKxiF4SUUFWVfIkxyu6XBUmwljghnAgjCckyAZEj5N0tCpRliboijH5JhA+J8yPrUx+xnIO8OGv5jlt475FSwtmLRyBXYrr6AmNL2KIBUsTU/UCSZL1DTog/OPC6ruUKkC2WXwwh+gExDIizvw4+P3Q6ndD3vQTPoh+RAgc8y0kw5EBFLescuaZploVzchJAfCgSDHF9jEizhzG85ndLx8iJ47vPVb7rOljn8Pb+M2l9P49BCmBdyi3B52+TtMVbL5EVkp01Bm3bwk8TysKgray0vWGKcNbIHLAcjvzaoOMPTgIPQtwGOchumGUg4rIgQSdg0ywnITfEQxDff+4CnAjeaTbPCW1DOA2zzAbDGBHm/CYBF0IAP1wL+Dl79Vg6QJh+I4YJrrohhXCeesQwAniPnBAHv/R/KyMxB82dIM1Bqv9yJIy8J5tfK3QcND9cAPkKfNw9yK/S/QNN4wgikmfoe6wNFWUpNcAVhcwBa0N8AmQMTkkSsTZUN40MQmyz2WBtiFsf7zwPQjwOr87l8Zie73b5TTj/yaTzu4n/FXj95iAv7j05X1cbxPWI/3cEVkoppZRSSimllFJKKaWUUkoppZRSSimllFLIwx9WAzFchn+anQAAAABJRU5ErkJggg==",
+			"path": "",
+			"width": 64,
+			"height": 64,
+			"uv_width": 64,
+			"uv_height": 64,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}
