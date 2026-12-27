@@ -13,5 +13,5 @@ public final class AnimaleRenderState extends EntityRenderState {
 	/** The way walked, in blocks, and how much it is walking, 0 to 1. */
 	public float steps, pace, yRot;
 	public int coat;
-	public boolean lamb, ram, bell;
+	public boolean lamb, ram, bell, trembling;
 }

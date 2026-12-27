@@ -146,7 +146,13 @@ public enum Gesto {
 	/** Waves a little flag over the head. */
 	AGITA(24, Come.WALKING),
 	/** Works at a bench with both hands, a tool in one. */
-	LAVORA_AL_BANCO(32, Come.STILL);
+	LAVORA_AL_BANCO(32, Come.STILL),
+	/** Draws circles in the air with a light, the arm stretched out. */
+	CERCHIO_LUCE(24, Come.WALKING),
+	/** Sweeps: the broom goes out to one side and comes back. */
+	SPAZZA(32, Come.WALKING),
+	/** Opens the arms to somebody and holds them for a moment. */
+	ABBRACCIA(52, Come.ONCE);
 
 	/** How a gesture is done. */
 	private enum Come {

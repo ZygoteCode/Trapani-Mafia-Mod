@@ -1,6 +1,7 @@
 package it.trapanimafia.world.live;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.SanSilvestro;
 import it.trapanimafia.world.CityIndex;
 import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.city.CityData;
@@ -294,6 +295,15 @@ public final class LotLife {
 
 	/** The hours of a gunsmith's (phase 29 [AR-12]). */
 	public static final double[] ORE_ARMERIA = {9, 13, 16, 19.5};
+	/** The hours of a party shop (phase 31 [CB-6]): on the last day of the year, Sunday or not, until seven. */
+	public static double[] oreFesta(long day) {
+		return switch (SanSilvestro.di(day)) {
+			case SILVESTRO -> new double[] {8.5, 13.5, 15, 19};
+			case STAGIONE -> new double[] {9, 13, 16, 20.5};
+			default -> CityCalendar.weekday(day) == 6 || CityCalendar.holiday(day) ? new double[] {} : new double[] {9, 13, 16, 20};
+		};
+	}
+
 	/** Whether a gunsmith's is shut all day: on Sundays, and when somebody has come to count; the module of weapons says so, and until it does they are always shut. */
 	public static volatile java.util.function.BiPredicate<Integer, Long> armeriaChiusa = (where, day) -> true;
 
@@ -313,6 +323,7 @@ public final class LotLife {
 			case NEWSROOM -> new double[] {9, 21};
 			case ANTIRACKET -> CityCalendar.weekday(m.day) >= 5 ? new double[] {} : new double[] {9, 13, 16, 19};
 			case ARMERIA -> armeriaChiusa.test(doorX * 31 + doorZ, m.day) ? new double[] {} : ORE_ARMERIA;
+			case FESTA -> oreFesta(m.day);
 			default -> null;
 		};
 		if (hours != null) {

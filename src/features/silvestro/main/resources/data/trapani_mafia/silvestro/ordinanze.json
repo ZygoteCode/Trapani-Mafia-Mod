@@ -1,0 +1,42 @@
+{
+	"nota": "Che cosa vietano i sindaci per le feste di fine anno (fase 31 [CB-4, CB-42]). Il testo non e' copiato: qui ci sono solo il periodo, che cosa resta ammesso e quanto si paga. regola: 'scoppi' = vietato quello che scoppia, crepita o fischia, ammesse le luci; 'isolate' = si puo' solo in zone isolate, lontano da persone e animali. Dove il comune non c'e', nessuna ordinanza e' stata trovata: non vuol dire che non ci sia. Lette il 27 dicembre 2026; quella di Trapani per il 2026-27 non risulta ancora pubblicata.",
+	"comuni": {
+		"trapani": {
+			"regola": "scoppi",
+			"dal": "12-22",
+			"al": "01-06",
+			"multa": [
+				50000,
+				500000
+			],
+			"verificato": true,
+			"fonte": "https://comune.trapani.it/novita/divieto-di-utilizzo-di-botti-e-artifici-pirotecnici-sul-territorio/",
+			"del": "15 dicembre 2025"
+		},
+		"petrosino": {
+			"regola": "scoppi",
+			"dal": "12-30",
+			"al": "01-06",
+			"multa": [
+				2500,
+				50000
+			],
+			"verificato": false,
+			"fonte": "https://www.trapanisi.it/capodanno-sicuro-a-petrosino-vietati-botti-e-fuochi-dartificio/",
+			"del": "27 dicembre 2025"
+		},
+		"partanna": {
+			"regola": "isolate",
+			"dal": "12-30",
+			"al": "01-06",
+			"multa": [
+				2500,
+				50000
+			],
+			"verificato": false,
+			"fonte": "https://www.primapaginatrapani.it/partanna-ordinanza-del-sindaco-vieta-i-botti-per-il-capodanno",
+			"del": "30 dicembre, anno non indicato"
+		}
+	},
+	"multa_nota": "In centesimi, minimo e massimo. Trapani: 500-5.000 euro dal testo dell'ordinanza. Petrosino e Partanna: gli articoli non la dicono; vale quella generale delle ordinanze comunali, 25-500 euro (art. 7-bis del TUEL)."
+}

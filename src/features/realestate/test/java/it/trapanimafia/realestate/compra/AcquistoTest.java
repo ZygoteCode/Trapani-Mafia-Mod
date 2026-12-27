@@ -21,8 +21,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** The road from the advertisement to the keys, and where it can end badly (phase 21). */
 class AcquistoTest {
-	/** Monday the 28th of the world, at nine. */
-	private static final double LUNEDI = 28 * 24 + 9;
+	/** Monday the 42nd of the world, at nine: the 28th is the first of January, and nobody shows a house. */
+	private static final double LUNEDI = 42 * 24 + 9;
 
 	private static Acquisto cerca(Predicate<Immobile> fit) {
 		for (int n = 0; n < 60_000; n++) {
@@ -42,8 +42,9 @@ class AcquistoTest {
 
 	@Test
 	void theVisit() {
-		assertEquals(28 * 24 + 10, Acquisto.appuntamento(LUNEDI));
-		assertEquals(28 * 24 + 16.5, Acquisto.appuntamento(LUNEDI + 0.5));
+		assertEquals(42 * 24 + 10, Acquisto.appuntamento(LUNEDI));
+		assertEquals(42 * 24 + 16.5, Acquisto.appuntamento(LUNEDI + 0.5));
+		assertEquals(29 * 24 + 10, Acquisto.appuntamento(28 * 24 + 9), "not on the first of January");
 		for (int h = 0; h < 24 * 28; h++) {
 			double when = Acquisto.appuntamento(LUNEDI + h);
 			assertTrue(when >= LUNEDI + h + 1 && Acquisto.siVisita((long) Math.floor(when / 24), when % 24), "never on a Sunday: " + when);

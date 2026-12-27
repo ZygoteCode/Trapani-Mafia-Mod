@@ -84,7 +84,7 @@ class PauraTest {
 		assertTrue(Capodanno.notte(27, 23.9) && Capodanno.notte(28, 0.1) && Capodanno.notte(28, 1.9));
 		assertFalse(Capodanno.notte(27, 21) || Capodanno.notte(28, 2.1) || Capodanno.notte(26, 23.5) || Capodanno.notte(12, 23.5));
 		for (long day = 0; day < CYCLE; day++) {
-			assertEquals(day >= 26 || day == 0, Capodanno.avvisi(day), "day " + day);
+			assertEquals(day >= 26, Capodanno.avvisi(day), "day " + day);
 		}
 		assertTrue(Capodanno.DORME >= CYCLE, "until spring at least");
 	}

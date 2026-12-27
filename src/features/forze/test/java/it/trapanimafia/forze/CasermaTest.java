@@ -85,7 +85,8 @@ class CasermaTest {
 
 	@Test
 	void theDayBeginsAndEnds() {
-		long monday = 28;
+		assertTrue(Posti.tutti(N, 28, 8.2).isEmpty(), "nobody on the first of January");
+		long monday = 42;
 		assertTrue(Posti.tutti(N, monday, 7.2).isEmpty());
 		assertEquals(N, Posti.tutti(N, monday, 8.2).size());
 		assertTrue(Posti.tutti(N, monday, 8.2).stream().allMatch(p -> p.cosa() == Cosa.SCHIERATO && p.verso() == 0), "in ranks, looking at the flag");

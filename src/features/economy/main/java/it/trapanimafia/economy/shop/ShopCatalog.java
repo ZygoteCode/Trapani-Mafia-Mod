@@ -199,7 +199,22 @@ public final class ShopCatalog {
 			default -> {
 			}
 		}
+		for (Stagionale s : STAGIONALI) {
+			out.addAll(s.di(kind, shopRef, day));
+		}
 		return List.copyOf(out);
+	}
+
+	/** What another part of the mod puts on the shelves on some days of the year (phase 31 [CB-6, CB-14]). */
+	@FunctionalInterface
+	public interface Stagionale {
+		List<Offer> di(PoiKind kind, long shopRef, long day);
+	}
+
+	private static final List<Stagionale> STAGIONALI = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+	public static void stagionale(Stagionale s) {
+		STAGIONALI.add(s);
 	}
 
 	/** Whether a thing is served at this hour: brioche and cornetto in the morning, arancine from late morning, the rianata in the evening. */

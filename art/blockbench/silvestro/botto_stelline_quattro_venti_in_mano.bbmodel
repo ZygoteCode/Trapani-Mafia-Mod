@@ -1,0 +1,394 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "botto_stelline_quattro_venti_in_mano",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 128,
+		"height": 128
+	},
+	"elements": [
+		{
+			"uuid": "0fd9c957-35bf-4ee3-af73-64ef5007979c",
+			"name": "filo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				7.85,
+				0,
+				7.85
+			],
+			"to": [
+				8.15,
+				5.5,
+				8.15
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						1.2,
+						22
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						4,
+						0,
+						5.2,
+						22
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						2,
+						0,
+						3.2,
+						22
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						6,
+						0,
+						7.2,
+						22
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						22,
+						1.2,
+						23.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						2,
+						22,
+						3.2,
+						23.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "c702a196-3a2f-4605-b81e-d0b2bf01d15f",
+			"name": "testa",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				7.675,
+				5,
+				7.675
+			],
+			"to": [
+				8.325,
+				13,
+				8.325
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						24,
+						2.6,
+						56
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						6,
+						24,
+						8.6,
+						56
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						3,
+						24,
+						5.6,
+						56
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						9,
+						24,
+						11.6,
+						56
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						56,
+						2.6,
+						58.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						3,
+						56,
+						5.6,
+						58.6
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "e575961f-631c-4d74-a92e-1532cc8c6c54",
+			"name": "punta",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				7.775,
+				13,
+				7.775
+			],
+			"to": [
+				8.225,
+				13.4,
+				8.225
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						22,
+						5.8,
+						23.6
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						8,
+						22,
+						9.8,
+						23.6
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						6,
+						22,
+						7.8,
+						23.6
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						10,
+						22,
+						11.8,
+						23.6
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						12,
+						22,
+						13.8,
+						23.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						14,
+						22,
+						15.8,
+						23.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "864ecf05-2bf4-4917-96fd-ab40d69d77a0",
+			"name": "fascetta",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 3,
+			"type": "cube",
+			"from": [
+				7.725,
+				4.6,
+				7.725
+			],
+			"to": [
+				8.275,
+				5.1,
+				8.275
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						16,
+						22,
+						18.2,
+						24
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						22,
+						22,
+						24.2,
+						24
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						19,
+						22,
+						21.2,
+						24
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						25,
+						22,
+						27.2,
+						24
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						6,
+						56,
+						8.2,
+						58.2
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						9,
+						56,
+						11.2,
+						58.2
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"0fd9c957-35bf-4ee3-af73-64ef5007979c",
+		"c702a196-3a2f-4605-b81e-d0b2bf01d15f",
+		"e575961f-631c-4d74-a92e-1532cc8c6c54",
+		"864ecf05-2bf4-4917-96fd-ab40d69d77a0"
+	],
+	"textures": [
+		{
+			"uuid": "ad99076e-a579-4b78-8bf0-9bf6784603ec",
+			"name": "botto_stelline_quattro_venti_in_mano.png",
+			"source": "data:image/png;base64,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",
+			"path": "",
+			"width": 128,
+			"height": 128,
+			"uv_width": 128,
+			"uv_height": 128,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

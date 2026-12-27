@@ -16,6 +16,8 @@ public enum Trade {
 	CLUB, NEWSROOM, ANTIRACKET,
 	/** The gunsmith's (phase 29 [AR-12]): shut cabinets, a register, and never a weapon in the window. */
 	ARMERIA,
+	/** Balloons, paper hats and, at the end of the year, what sparkles (phase 31 [CB-6]): what bangs stands behind glass. */
+	FESTA,
 	/** What becomes of the properties confiscated from the organisations ({@link it.trapanimafia.world.live.Restituiti}): help with the homework, a library, a place for the young, one for the old, a cooperative; a workshop with straw targets and wooden bows (phase 29 [AR-46]). */
 	DOPOSCUOLA, BIBLIOTECA, GIOVANI, ANZIANI, COOPERATIVA, RAGAZZI;
 
@@ -85,7 +87,7 @@ public enum Trade {
 			case FLOWERS -> "fiori";
 			case ELECTRONICS -> "elettro";
 			case RESTAURANT, FISH, MEAT, CLUB -> "tendina";
-			case TOBACCO, FURNITURE, VARIOUS -> "ceramiche";
+			case TOBACCO, FURNITURE, VARIOUS, FESTA -> "ceramiche";
 			case BARBER, COUNTERS, OFFICE, CLINIC, LAUNDRY, GYM, NEWSROOM, ANTIRACKET, ARMERIA -> "tende";
 			case POLICE, CASERMA, OSPEDALE, TOWNHALL, COURT, HOTEL, SCHOOL, MUSEUM, DOPOSCUOLA, BIBLIOTECA, GIOVANI, ANZIANI, COOPERATIVA, RAGAZZI -> null;
 		};

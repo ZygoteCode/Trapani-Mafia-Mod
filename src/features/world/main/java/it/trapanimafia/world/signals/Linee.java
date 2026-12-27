@@ -178,7 +178,7 @@ public final class Linee {
 			if (t == null || !feast && winter == null && !winterOnly) { // a line of the Sundays
 				return new int[0];
 			}
-			if (misteri(day, 20) && t[t.length - 1] < LATE) { // on the night of the Misteri the two of the old town go on until a quarter to three
+			if ((misteri(day, 20) || silvestro(day)) && t[t.length - 1] < LATE) { // on the night of the Misteri, and on the last of the year, the two of the old town go on until a quarter to three
 				int last = t[t.length - 1], more = (LATE - last) / EVERY;
 				int[] night = java.util.Arrays.copyOf(t, t.length + more);
 				for (int k = 1; k <= more; k++) {
@@ -192,6 +192,11 @@ public final class Linee {
 		/** Whether one rides for nothing: the night of the Misteri, on the two lines of the old town, until a quarter to three. */
 		public boolean gratis(long day, double hour) {
 			return misteri(day, hour) || free.test(this, day);
+		}
+
+		/** The last evening of the year: nobody drives home who has lifted a glass (phase 31 [CB-43]). */
+		private boolean silvestro(long day) {
+			return (label.equals("2") || label.equals("10")) && it.trapanimafia.core.SanSilvestro.vigilia(day);
 		}
 
 		private boolean misteri(long day, double hour) {

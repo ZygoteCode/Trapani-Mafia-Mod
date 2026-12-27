@@ -336,6 +336,22 @@ public final class GestiClips {
 			.addAnimation("right_arm", turn(true, key(0f, -62f, -18f, 0f), key(0.3f, -48f, -14f, 0f), key(0.6f, -64f, -20f, 0f), key(0.9f, -48f, -14f, 0f), key(1.2f, -62f, -8f, 0f), key(1.6f, -62f, -18f, 0f)))
 			.addAnimation("left_arm", turn(true, key(0f, -52f, 18f, 0f), key(0.8f, -56f, 12f, 0f), key(1.6f, -52f, 18f, 0f)))
 			.addAnimation("head", turn(true, key(0f, 20f, 0f, 0f), key(0.8f, 24f, -5f, 0f), key(1.6f, 20f, 0f, 0f))).build();
+	public static final AnimationDefinition GESTO_CERCHIO_LUCE = AnimationDefinition.Builder.withLength(1.2f).looping()
+			.addAnimation("right_arm", turn(true, key(0f, -112f, 4f, 0f), key(0.15f, -106.1f, -10.1f, 0f), key(0.3f, -92f, -16f, 0f), key(0.45f, -77.9f, -10.1f, 0f), key(0.6f, -72f, 4f, 0f), key(0.75f, -77.9f, 18.1f, 0f), key(0.9f, -92f, 24f, 0f), key(1.05f, -106.1f, 18.1f, 0f), key(1.2f, -112f, 4f, 0f)))
+			.addAnimation("head", turn(true, key(0f, -8f, 4f, 0f), key(0.6f, -4f, -4f, 0f), key(1.2f, -8f, 4f, 0f))).build();
+	public static final AnimationDefinition GESTO_SPAZZA = AnimationDefinition.Builder.withLength(1.6f).looping()
+			.addAnimation("body", turn(true, key(0f, 14f, 0f, 0f), key(0.8f, 20f, 0f, 0f), key(1.6f, 14f, 0f, 0f)))
+			.addAnimation("body", shift(new float[] {0f, 0f, -0.356f, -2.903f}, new float[] {0.8f, 0f, -0.724f, -4.104f}, new float[] {1.6f, 0f, -0.356f, -2.903f}))
+			.addAnimation("head", shift(new float[] {0f, 0f, -0.356f, -2.903f}, new float[] {0.8f, 0f, -0.724f, -4.104f}, new float[] {1.6f, 0f, -0.356f, -2.903f}))
+			.addAnimation("right_arm", shift(new float[] {0f, 0f, -0.356f, -2.903f}, new float[] {0.8f, 0f, -0.724f, -4.104f}, new float[] {1.6f, 0f, -0.356f, -2.903f}))
+			.addAnimation("left_arm", shift(new float[] {0f, 0f, -0.356f, -2.903f}, new float[] {0.8f, 0f, -0.724f, -4.104f}, new float[] {1.6f, 0f, -0.356f, -2.903f}))
+			.addAnimation("right_arm", turn(true, key(0f, -48f, -24f, 0f), key(0.5f, -56f, 6f, 0f), key(0.9f, -52f, 18f, 0f), key(1.6f, -48f, -24f, 0f)))
+			.addAnimation("left_arm", turn(true, key(0f, -60f, 4f, 0f), key(0.5f, -66f, 34f, 0f), key(0.9f, -62f, 44f, 0f), key(1.6f, -60f, 4f, 0f)))
+			.addAnimation("head", turn(true, key(0f, 16f, -4f, 0f), key(0.8f, 20f, 6f, 0f), key(1.6f, 16f, -4f, 0f))).build();
+	public static final AnimationDefinition GESTO_ABBRACCIA = AnimationDefinition.Builder.withLength(2.6f)
+			.addAnimation("right_arm", turn(true, key(0f, 0f, 0f, 0f), key(0.5f, -74f, 34f, 0f), key(1f, -82f, -34f, 0f), key(2f, -80f, -34f, 0f), key(2.6f, 0f, 0f, 0f)))
+			.addAnimation("left_arm", turn(true, key(0f, 0f, 0f, 0f), key(0.5f, -74f, -34f, 0f), key(1f, -78f, 34f, 0f), key(2f, -76f, 34f, 0f), key(2.6f, 0f, 0f, 0f)))
+			.addAnimation("head", turn(true, key(0f, 0f, 0f, 0f), key(0.6f, -4f, 0f, 0f), key(1.1f, 6f, 0f, 9f), key(2f, 6f, 0f, 9f), key(2.6f, 0f, 0f, 0f))).build();
 
 	/** The clip of a gesture. */
 	public static AnimationDefinition of(Gesto gesture) {
@@ -411,6 +427,9 @@ public final class GestiClips {
 			case MIRA -> GESTO_MIRA;
 			case AGITA -> GESTO_AGITA;
 			case LAVORA_AL_BANCO -> GESTO_LAVORA_AL_BANCO;
+			case CERCHIO_LUCE -> GESTO_CERCHIO_LUCE;
+			case SPAZZA -> GESTO_SPAZZA;
+			case ABBRACCIA -> GESTO_ABBRACCIA;
 		};
 	}
 }

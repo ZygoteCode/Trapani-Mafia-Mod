@@ -1,6 +1,7 @@
 package it.trapanimafia.world.client;
 
 import it.trapanimafia.core.HolyWeek;
+import it.trapanimafia.core.SanSilvestro;
 import it.trapanimafia.world.live.CalendarSync;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
@@ -30,6 +31,9 @@ public final class WorldClient implements ClientModInitializer {
 			}
 		});
 		ClientPlayNetworking.registerGlobalReceiver(it.trapanimafia.world.guide.Portami.TYPE, (to, context) -> Navigator.go(to.name(), to.x(), to.z(), to.colour()));
-		ClientPlayConnectionEvents.DISCONNECT.register((handler, mc) -> HolyWeek.follow(null, HolyWeek.Phase.NONE));
+		ClientPlayConnectionEvents.DISCONNECT.register((handler, mc) -> {
+			HolyWeek.follow(null, HolyWeek.Phase.NONE);
+			SanSilvestro.follow(null, SanSilvestro.Fase.NIENTE);
+		});
 	}
 }

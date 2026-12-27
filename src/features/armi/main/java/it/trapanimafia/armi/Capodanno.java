@@ -4,6 +4,7 @@ import it.trapanimafia.arredi.ArrediInterni;
 import it.trapanimafia.arredi.MultiArredoBlock;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.Oggi;
+import it.trapanimafia.core.SanSilvestro;
 import it.trapanimafia.core.provincia.Comuni;
 import it.trapanimafia.factions.FactionsFeature;
 import it.trapanimafia.factions.Profile;
@@ -51,8 +52,7 @@ final class Capodanno {
 
 	/** From ten in the evening of the last day to two in the morning of the first. Pure. */
 	static boolean notte(long day, double hour) {
-		int c = CityCalendar.cycleDay(day);
-		return c == CityCalendar.CYCLE - 1 && hour >= 22 || c == 0 && hour < 2;
+		return SanSilvestro.notte(day, hour);
 	}
 
 	static boolean adesso(ServerPlayer p) {
@@ -61,8 +61,7 @@ final class Capodanno {
 
 	/** On which days the towns put out their stand. */
 	static boolean avvisi(long day) {
-		int c = CityCalendar.cycleDay(day);
-		return c >= CityCalendar.CYCLE - 2 || c == 0;
+		return SanSilvestro.feste(day);
 	}
 
 	static Pagina avviso() {
@@ -79,7 +78,7 @@ final class Capodanno {
 	}
 
 	static void register() {
-		NewsDesk.addSpecial(day -> Parte.MODULO.acceso() && CityCalendar.cycleDay(day) == CityCalendar.CYCLE - 1 ? "trapani_mafia.news.special.capodanno_colpi" : null);
+		NewsDesk.addSpecial(day -> Parte.MODULO.acceso() && SanSilvestro.vigilia(day) ? "trapani_mafia.news.special.capodanno_colpi" : null);
 		Usi.on((p, level, pos, state) -> {
 			Pagine.mostra(p, "capodanno:avviso");
 			return true;
@@ -164,15 +163,14 @@ final class Capodanno {
 		if (!Parte.MODULO.acceso()) {
 			return;
 		}
-		int c = CityCalendar.cycleDay(day);
-		if (c == CityCalendar.CYCLE - 2 && hour >= 18 && hour < 22 && COMUNE.getOrDefault(p.getUUID(), -1L) != day) {
+		if (SanSilvestro.di(day) == SanSilvestro.Fase.STAGIONE && hour >= 18 && hour < 22 && COMUNE.getOrDefault(p.getUUID(), -1L) != day) {
 			COMUNE.put(p.getUUID(), day);
 			PhoneService.notify(p, Component.translatable(T + "comune"), "comune", Component.translatable(T + "sms.comune"));
-		} else if (c == CityCalendar.CYCLE - 1 && hour >= 20 && hour < 23.5 && !Carte.di(p).armi().isEmpty() && IDEA.getOrDefault(p.getUUID(), -1L) != day) {
+		} else if (SanSilvestro.vigilia(day) && hour >= 20 && hour < 23.5 && !Carte.di(p).armi().isEmpty() && IDEA.getOrDefault(p.getUUID(), -1L) != day) {
 			IDEA.put(p.getUUID(), day);
 			PhoneService.notify(p, Component.literal(amico(p)), "amici", Component.translatable(T + "sms.idea"));
 			Pagine.mostra(p, "capodanno:idea");
-		} else if (c == 0 && hour >= 9 && hour < 14 && NO.getOrDefault(p.getUUID(), -1L) == day - 1 && GRAZIE.getOrDefault(p.getUUID(), -1L) != day) {
+		} else if (SanSilvestro.primeOre(day) && hour >= 9 && hour < 14 && NO.getOrDefault(p.getUUID(), -1L) == day - 1 && GRAZIE.getOrDefault(p.getUUID(), -1L) != day) {
 			GRAZIE.put(p.getUUID(), day);
 			FactionsFeature.setProfile(p, FactionsFeature.profile(p).withReputation(Profile.CITY, 2));
 			PhoneService.notify(p, Component.translatable(T + "condominio"), "vicini", Component.translatable(T + "sms.grazie"));

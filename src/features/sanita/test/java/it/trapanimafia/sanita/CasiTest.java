@@ -167,6 +167,7 @@ class CasiTest {
 		}
 		for (long day = 0; day < 400; day++) {
 			String line = Cronaca.titolo(day);
+			line = line == null ? null : line.split("\\|")[0]; // what follows are its figures
 			if (line != null && !want.contains(line)) {
 				want.add(line);
 			}

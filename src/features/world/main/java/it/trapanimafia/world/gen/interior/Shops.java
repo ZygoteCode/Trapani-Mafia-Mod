@@ -603,6 +603,17 @@ final class Shops {
 				seats();
 				plant();
 			}
+			case FESTA -> {
+				// what anybody may have is on the shelves; what wants an age and a season is behind the glass, at the back of the counter
+				Piece[] c = counter(new String[] {"cassa_bar", "banco_festa", "banco_festa"}, "vetrina_botti", 2, room ? 5 : 3);
+				on(c, 1, "espositore_stelline");
+				walls("scaffale_festa", Math.min(7, size / 7));
+				alone("palloncini_grappolo", room ? 3 : 2);
+				alone("cesta_coriandoli", 2);
+				f.hang("cartello_botti", 2, (i, d) -> 2);
+				f.hang("festone_carta", 2, (i, d) -> 1);
+				f.hang("orologio_parete", 2, (i, d) -> 1);
+			}
 			case ANTIRACKET -> {
 				// a table to listen at, before the desk where a complaint is written
 				Piece table = f.table("tavolo_fiori", "sedia_moderna", 4);

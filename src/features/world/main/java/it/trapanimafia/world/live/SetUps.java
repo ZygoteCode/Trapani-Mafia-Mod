@@ -559,7 +559,7 @@ public final class SetUps {
 	/** Whether a thing has its room: nothing in its cells but air, grass or a piece of the slope a pavement climbs by, which comes back after it, and ground under what stands on the ground; a gangway may reach out over the water. */
 	public static boolean fits(BlockGetter world, Map<BlockPos, BlockState> blocks) {
 		int low = blocks.keySet().stream().mapToInt(BlockPos::getY).min().orElse(0), stands = 0, hangs = 0;
-		boolean deck = !blocks.isEmpty() && blocks.values().stream().allMatch(s -> s.is(it.trapanimafia.world.Colture.PONTE_NAVE)); // under the deck of a ship there is only the sea (phase 28)
+		boolean floats = galleggia(world, blocks, low), deck = floats || !blocks.isEmpty() && blocks.values().stream().allMatch(s -> s.is(it.trapanimafia.world.Colture.PONTE_NAVE)); // under the deck of a ship there is only the sea (phase 28)
 		boolean rooms = blocks.values().stream().anyMatch(BlockState::isAir); // a house has empty cells of its own: the vines that grew there go, and the branches that hung over it (phase 25)
 		for (BlockPos at : blocks.keySet()) {
 			BlockState there = world.getBlockState(at);
@@ -570,7 +570,7 @@ public final class SetUps {
 			if (rooms && blocks.get(at).isAir() && !(there.getBlock() instanceof net.minecraft.world.level.block.RotatedPillarBlock)) {
 				continue; // an empty cell takes what it finds, but no trunk may stand in a room
 			}
-			if (!there.canBeReplaced() && !(there.getBlock() instanceof net.minecraft.world.level.block.FlowerBlock) && !stuoia(there) && !StradaBlock.slope(there) && !(rooms ? libera(there) : there.getBlock() instanceof it.trapanimafia.world.ColturaBlock crop && crop.bassa()) || !there.getFluidState().isEmpty() && !sommerso(there, blocks.get(at))) {
+			if (!there.canBeReplaced() && !(there.getBlock() instanceof net.minecraft.world.level.block.FlowerBlock) && !stuoia(there) && !StradaBlock.slope(there) && !(rooms ? libera(there) : there.getBlock() instanceof it.trapanimafia.world.ColturaBlock crop && crop.bassa()) || !there.getFluidState().isEmpty() && !(floats && at.getY() == low) && !sommerso(there, blocks.get(at))) {
 				return false;
 			}
 			if (deck) {
@@ -589,6 +589,20 @@ public final class SetUps {
 			}
 		}
 		return hangs < stands;
+	}
+
+	/** Whether it floats (phase 31): a hull whose whole bottom lies in the water, wide enough not to be a post somebody has driven in; what is made for the bottom of the sea does not. */
+	private static boolean galleggia(BlockGetter world, Map<BlockPos, BlockState> blocks, int low) {
+		int cells = 0;
+		for (Map.Entry<BlockPos, BlockState> e : blocks.entrySet()) {
+			if (e.getKey().getY() == low) {
+				if (e.getValue().hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED) || !world.getBlockState(e.getKey()).getFluidState().is(net.minecraft.world.level.material.Fluids.WATER)) {
+					return false;
+				}
+				cells++;
+			}
+		}
+		return cells >= 12;
 	}
 
 	/** A doormat, that is taken in for as long as something else hangs at the door; a line painted on the ground, that is under what stands on it. Both are there again afterwards. */

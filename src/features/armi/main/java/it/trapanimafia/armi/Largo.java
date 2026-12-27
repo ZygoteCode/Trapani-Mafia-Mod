@@ -74,7 +74,7 @@ public final class Largo {
 	}
 
 	/** Before the door of a place of the map, in the open: {x, z, the quarter it looks to}. A palace says where its gate is, and one goes some steps out; the others have a leaf in a wall. */
-	static int[] soglia(CityRepository.Loaded l, it.trapanimafia.world.city.CityFeatures.Poi p) {
+	public static int[] soglia(CityRepository.Loaded l, it.trapanimafia.world.city.CityFeatures.Poi p) {
 		for (it.trapanimafia.world.gen.monument.Monument m : it.trapanimafia.world.gen.monument.Monument.all(l.data())) {
 			if (p.building() < 0 && m.covers(p.blockX(), p.blockZ())) {
 				int[] gate = m.entrance();

@@ -67,7 +67,9 @@ public enum Accessorio {
 	/** For the training ground (phase 29 [AR-38, AR-39]): the toy one paints with, the piece of wood one throws into a hole. */
 	MARCATORE_VERNICE(false), SIMULACRO_LANCIO(false),
 	/** The cap of who stands at the door of a bank (phase 29 [AR-41]). */
-	BERRETTO_GUARDIA(true);
+	BERRETTO_GUARDIA(true),
+	/** The last night of the year and the morning after (phase 31): a sparkler that burns, the glass of the toast; the blower and the sack of who cleans; the kerchief of the Befana. */
+	STELLINA(false), CALICE(false), SOFFIATORE(false), SACCO_CARTONI(false), FAZZOLETTO_BEFANA(true);
 
 	private final boolean worn;
 

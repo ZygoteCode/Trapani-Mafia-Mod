@@ -1075,6 +1075,32 @@ def abbaio_2():
     return bark((0.0, 0.27, 0.62), 190)
 
 
+def whimper(seed, notes):
+    """A dog that is afraid: some short high tones that slide down, through the nose. {@code notes} are (when, how high, how long)."""
+    n = int(RATE * (max(a + c for a, _, c in notes) + 0.25))
+    t, out, rng = np.arange(n) / RATE, np.zeros(n), np.random.default_rng(seed)
+    for at, high, long in notes:
+        u = (t - at) / long
+        inside = (u >= 0) & (u <= 1)
+        pitch = high * (1.12 - 0.34 * np.clip(u, 0, 1) + 0.03 * np.sin(2 * np.pi * 7 * t))
+        phase = 2 * np.pi * np.cumsum(pitch) / RATE
+        voice = np.sin(phase) + 0.42 * np.sin(2 * phase + 0.4) + 0.12 * np.sin(3 * phase)
+        out += np.where(inside, np.sin(np.pi * np.clip(u, 0, 1)) ** 0.7 * voice, 0)
+    out += 0.02 * rng.normal(size=n) * np.abs(out)
+    return out / np.max(np.abs(out)) * 0.6
+
+
+@sound("silvestro", group="guaito")
+def guaito_1():
+    """The dog in the corner (phase 31): made from nothing."""
+    return whimper(3391, ((0.02, 880, 0.3), (0.44, 980, 0.22), (0.78, 820, 0.42)))
+
+
+@sound("silvestro", group="guaito")
+def guaito_2():
+    return whimper(3392, ((0.02, 1010, 0.2), (0.3, 930, 0.5)))
+
+
 @sound("provincia", group="sacco_sabbia")
 def sacco_sabbia_1():
     """A sandbag that lands on another: a dull thud, and the sand that settles in the jute."""
@@ -2552,8 +2578,322 @@ def linea_voce():
     return band(out, 280, 3400) + band(noise(len(t), 30190), 300, 3000) * 0.015
 
 
+# ---------------------------------------------------------------- the last night of the year (phase 31 [CB-9]): paper that bursts, whistles, sparks that fry, a square that counts. Nothing recorded, nothing measured
+
+def scoppio(seed, low, body, dry, long, wall, wet):
+    """A bang as one hears it in a street, five sizes of it: the small ones all edge and over at once, the large ones deep, with a tail that comes back from the houses."""
+    t = time(long)
+    f = low * (1 + 1.6 * np.exp(-t / 0.012))
+    deep = np.sin(2 * np.pi * np.cumsum(f) / RATE) * np.exp(-t / body)
+    puff = band(noise(len(t), seed), max(90, low * 0.9), 1600) * np.exp(-t / (body * 0.7)) * 0.9
+    edge = band(noise(len(t), seed + 1), 1500, 8500) * np.exp(-t / 0.0045) * dry
+    x = np.tanh((deep + puff + edge) * 1.3)
+    out = room(x, wall, wet, seed + 2)
+    for k, late in enumerate((0.085, 0.19, 0.34)):  # the houses opposite, one after the other
+        i = int(RATE * late)
+        back = band(np.r_[x, np.zeros(4096)], 80, 1500 - 350 * k)[:len(x)] * wet * (0.42 - 0.11 * k)
+        n = min(len(back), len(out) - i)
+        if n > 0:
+            out[i:i + n] += back[:n]
+    return out
+
+
+@sound("silvestro", group="botto_1")
+def botto_1_1():
+    return scoppio(3101, 620, 0.008, 1.3, 0.12, 0.22, 0.12)
+
+
+@sound("silvestro", group="botto_1")
+def botto_1_2():
+    return scoppio(3104, 700, 0.007, 1.25, 0.12, 0.22, 0.12)
+
+
+@sound("silvestro", group="botto_1")
+def botto_1_3():
+    return scoppio(3107, 560, 0.009, 1.2, 0.12, 0.24, 0.12)
+
+
+@sound("silvestro", group="botto_2")
+def botto_2_1():
+    return scoppio(3111, 260, 0.026, 1.15, 0.3, 0.6, 0.2)
+
+
+@sound("silvestro", group="botto_2")
+def botto_2_2():
+    return scoppio(3114, 238, 0.028, 1.1, 0.3, 0.6, 0.2)
+
+
+@sound("silvestro", group="botto_2")
+def botto_2_3():
+    return scoppio(3117, 284, 0.025, 1.2, 0.3, 0.6, 0.2)
+
+
+@sound("silvestro", group="botto_3")
+def botto_3_1():
+    return scoppio(3121, 158, 0.05, 1.0, 0.5, 1.1, 0.27)
+
+
+@sound("silvestro", group="botto_3")
+def botto_3_2():
+    return scoppio(3124, 146, 0.054, 0.95, 0.5, 1.1, 0.27)
+
+
+@sound("silvestro", group="botto_4")
+def botto_4_1():
+    return scoppio(3131, 104, 0.085, 0.85, 0.8, 1.7, 0.34)
+
+
+@sound("silvestro", group="botto_4")
+def botto_4_2():
+    return scoppio(3134, 96, 0.09, 0.8, 0.8, 1.7, 0.34)
+
+
+@sound("silvestro", group="botto_5")
+def botto_5_1():
+    return scoppio(3141, 68, 0.14, 0.75, 1.2, 2.4, 0.42)
+
+
+@sound("silvestro", group="botto_5")
+def botto_5_2():
+    return scoppio(3144, 63, 0.15, 0.7, 1.2, 2.4, 0.42)
+
+
+def di_la(seed, low, long):
+    """One that goes off some streets away: no edge left, only what is deep, and the air it has come through."""
+    t = time(0.8)
+    x = band(noise(len(t), seed), 50, 300) * np.exp(-t / 0.11) + 0.8 * np.sin(2 * np.pi * low * t) * np.exp(-t / 0.1)
+    return room(band(np.r_[np.zeros(2048), x, np.zeros(8192)], 35, 420)[1800:2048 + len(x)], long, 0.6, seed + 1)
+
+
+@sound("silvestro", group="botto_lontano")
+def botto_lontano_1():
+    return di_la(3151, 66, 1.6)
+
+
+@sound("silvestro", group="botto_lontano")
+def botto_lontano_2():
+    return di_la(3153, 58, 1.8)
+
+
+@sound("silvestro", group="botto_lontano")
+def botto_lontano_3():
+    return di_la(3155, 74, 1.5)
+
+
+@sound("silvestro", group="botto_lontano")
+def botto_lontano_4():
+    return at(2.4, (0, di_la(3157, 62, 1.5)), (0.42, di_la(3159, 70, 1.4) * 0.6))
+
+
+def lontananza(seed, many):
+    """The whole town at midnight, heard from a window that is shut: a rumble that never stops, and out of it now one, now another."""
+    long, r = 9.0, rng(seed)
+    t = time(long)
+    out = band(noise(len(t), seed), 30, 170) * (0.35 + 0.12 * np.sin(2 * np.pi * t / 4.5)) * 0.8
+    one = [di_la(seed + 10 + k, 52 + 7 * k, 1.3) for k in range(4)]
+    crack = [scoppio(seed + 40 + 3 * k, 420, 0.012, 0.6, 0.14, 0.5, 0.3) for k in range(3)]
+    for start in np.sort(r.uniform(0, long, many)):
+        x = one[r.integers(4)] * r.uniform(0.25, 1.0) if r.random() < 0.7 else band(np.r_[crack[r.integers(3)], np.zeros(2048)], 150, 1500) * r.uniform(0.05, 0.2)
+        i = int(start * RATE)
+        out += np.roll(np.r_[x, np.zeros(max(0, len(out) - len(x)))][:len(out)], i)  # what goes over the end is at the beginning: it joins with itself
+    return out
+
+
+@sound("silvestro", group="rombo_festa")
+def rombo_festa_1():
+    return lontananza(3200, 46)
+
+
+@sound("silvestro", group="rombo_rado")
+def rombo_rado_1():
+    return lontananza(3260, 11)
+
+
+@sound("silvestro", group="tonfo_tubo")
+def tonfo_tubo_1():
+    """What leaves the box: a cough of cardboard."""
+    t = time(0.3)
+    return room(np.sin(2 * np.pi * np.cumsum(120 * (1 + 0.8 * np.exp(-t / 0.02))) / RATE) * np.exp(-t / 0.05) + band(noise(len(t), 3301), 200, 1400) * np.exp(-t / 0.03) * 0.7, 0.4, 0.15, 3302)
+
+
+@sound("silvestro", group="tonfo_tubo")
+def tonfo_tubo_2():
+    t = time(0.3)
+    return room(np.sin(2 * np.pi * np.cumsum(104 * (1 + 0.8 * np.exp(-t / 0.02))) / RATE) * np.exp(-t / 0.055) + band(noise(len(t), 3303), 180, 1200) * np.exp(-t / 0.035) * 0.7, 0.4, 0.15, 3304)
+
+
+def sibila(seed, a, b, long):
+    """A whistle that climbs, with the paper that trembles in it, and the air behind."""
+    t = time(long)
+    q = t / long
+    f = a + (b - a) * q ** 0.8 + 45 * np.sin(2 * np.pi * 23 * t)
+    tone = np.sin(2 * np.pi * np.cumsum(f) / RATE) + 0.35 * np.sin(4 * np.pi * np.cumsum(f) / RATE)
+    return (tone * 0.5 * np.minimum(1, q * 9) + band(noise(len(t), seed), 900, 6000) * 0.3 * np.exp(-t / (long * 0.5))) * (1 - q) ** 0.45
+
+
+@sound("silvestro", group="sibilo_razzo")
+def sibilo_razzo_1():
+    return room(sibila(3311, 1500, 3300, 1.1), 0.5, 0.1, 3312)
+
+
+@sound("silvestro", group="sibilo_razzo")
+def sibilo_razzo_2():
+    return room(sibila(3313, 1750, 3700, 0.95), 0.5, 0.1, 3314)
+
+
+def frigge(seed, long, many, low, high, air):
+    """Sparks: so many tiny clicks that they are one sound; it goes round and joins with itself."""
+    n, r = int(RATE * long), rng(seed)
+    out = np.zeros(n)
+    one = np.exp(-np.arange(140) / 26.0)
+    for i in r.integers(0, n, many):
+        k = (i + np.arange(140)) % n
+        out[k] += one * r.normal(0, 1) * r.uniform(0.3, 1.0) * np.cos(np.arange(140) * r.uniform(0.6, 1.9))
+    hiss = np.fft.irfft(np.fft.rfft(r.normal(0, 1, n)) * (1 / (1 + (low / np.maximum(np.fft.rfftfreq(n, 1 / RATE), 1)) ** 6) / (1 + (np.fft.rfftfreq(n, 1 / RATE) / high) ** 6)), n)
+    return out / np.max(np.abs(out)) + air * hiss / np.max(np.abs(hiss))
+
+
+@sound("silvestro", group="sfrigolio")
+def sfrigolio_1():
+    return frigge(3321, 2.0, 900, 3500, 12000, 0.25)
+
+
+@sound("silvestro", group="getto_fontana")
+def getto_fontana_1():
+    return frigge(3322, 2.0, 520, 900, 6500, 0.75)
+
+
+@sound("silvestro", group="miccia_botto")
+def miccia_botto_1():
+    return frigge(3323, 1.2, 160, 2200, 8000, 0.5)
+
+
+def cielo(seed, many, long):
+    """Little stars that crackle as they fall."""
+    r = rng(seed)
+    out = np.zeros(int(RATE * (long + 0.3)))
+    for s in np.sort(r.beta(1.6, 2.6, many)) * long:
+        x = scoppio(seed + int(s * 1000), r.uniform(700, 1500), 0.005, 1.2, 0.05, 0.12, 0.1) * r.uniform(0.2, 1.0)
+        i = int(s * RATE)
+        m = min(len(x), len(out) - i)
+        out[i:i + m] += x[:m]
+    return room(out, 0.9, 0.22, seed + 1)
+
+
+@sound("silvestro", group="crepitio_cielo")
+def crepitio_cielo_1():
+    return cielo(3331, 60, 1.3)
+
+
+@sound("silvestro", group="crepitio_cielo")
+def crepitio_cielo_2():
+    return cielo(3337, 44, 1.1)
+
+
+@sound("silvestro")
+def schiocco_carta():
+    """The tube one pulls: a pop, and all that paper in the air."""
+    t = time(1.3)
+    rustle = band(noise(len(t), 3341), 2500, 9000) * np.exp(-t / 0.35) * np.minimum(1, t / 0.05) * (0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 9 * t + np.sin(31 * t)))) * 0.22
+    return at(1.4, (0, scoppio(3342, 480, 0.012, 1.1, 0.16, 0.3, 0.14)), (0.02, rustle))
+
+
+@sound("silvestro")
+def tappo_spumante():
+    """A cork: round, with nothing dry in it, and what comes after it."""
+    t = time(1.5)
+    pop = np.sin(2 * np.pi * np.cumsum(430 + 520 * np.minimum(1, t / 0.018)) / RATE) * np.exp(-t / 0.016)
+    fizz = band(noise(len(t), 3351), 3500, 11000) * np.minimum(1, np.maximum(0, t - 0.03) / 0.05) * np.exp(-np.maximum(0, t - 0.08) / 0.45) * 0.2
+    return room(pop + fizz + band(noise(len(t), 3352), 300, 1500) * np.exp(-t / 0.008) * 0.35, 0.4, 0.12, 3353)
+
+
+def calici(seed, pitches):
+    t = time(1.1)
+    return sum(np.r_[np.zeros(int(RATE * late)), ring(t, [p, p * 2.71, p * 5.1], [0.28, 0.14, 0.06], [1, 0.4, 0.18]) * loud][:len(t)] for p, late, loud in pitches) + band(noise(len(t), seed), 4000, 12000) * np.exp(-t / 0.003) * 0.4
+
+
+@sound("silvestro", group="calici")
+def calici_1():
+    return calici(3361, ((2210, 0, 1), (2480, 0.012, 0.7)))
+
+
+@sound("silvestro", group="calici")
+def calici_2():
+    return calici(3362, ((1980, 0, 1), (2630, 0.02, 0.8), (2310, 0.16, 0.5)))
+
+
+FORMANTS = {"a": (760, 1240, 2500), "e": (480, 1850, 2550), "i": (320, 2200, 2950), "o": (480, 900, 2500), "u": (340, 760, 2350)}
+
+
+def folla(seed, vowels, long, people, rise=0.0, spread=0.05):
+    """Many people who say the same thing, each a little before or after, each with their own voice: one hears a square, not one word of anybody."""
+    t, r = time(long), rng(seed)
+    out = np.zeros(len(t))
+    for _ in range(people):
+        pitch = r.choice([118, 132, 146, 196, 214, 236, 262]) * r.uniform(0.94, 1.06) * (1 + rise * t / long + 0.012 * np.sin(2 * np.pi * r.uniform(4.5, 6) * t + r.uniform(0, 6)))
+        source = sum(np.sin(h * 2 * np.pi * np.cumsum(pitch) / RATE + h) / h ** 1.2 for h in range(1, 14))
+        late = r.uniform(0, spread)
+        for k, v in enumerate(vowels):
+            a, b = late + long * 0.86 * k / len(vowels), late + long * 0.86 * (k + 0.86) / len(vowels)
+            on = np.clip((t - a) / 0.03, 0, 1) * np.clip((b - t) / 0.06, 0, 1)
+            if on.any():
+                out += on * sum(band(source, f - 95, f + 95) * g for f, g in zip(FORMANTS[v], (1.0, 0.5, 0.22))) * r.uniform(0.5, 1.0)
+    return out / np.max(np.abs(out))
+
+
+@sound("silvestro", group="conto_folla")
+def conto_folla_1():
+    return room(folla(3371, "ei", 0.72, 9), 1.2, 0.3, 3372)
+
+
+@sound("silvestro", group="conto_folla")
+def conto_folla_2():
+    return room(folla(3373, "ue", 0.72, 9), 1.2, 0.3, 3374)
+
+
+@sound("silvestro", group="conto_folla")
+def conto_folla_3():
+    return room(folla(3375, "oe", 0.72, 9), 1.2, 0.3, 3376)
+
+
+@sound("silvestro")
+def auguri_folla():
+    """Midnight in the square: one long shout, hands, whistles."""
+    long = 5.5
+    t = time(long)
+    shout = folla(3381, "e", 2.2, 9, 0.12, 0.25)
+    more = folla(3382, "aui", 2.4, 8, 0.05, 0.6)
+    roar = band(noise(len(t), 3383), 250, 2600) * np.minimum(1, t / 0.25) * np.exp(-np.maximum(0, t - 1.2) / 1.7)
+    claps, r = np.zeros(len(t)), rng(3384)
+    for s in r.uniform(0.7, long - 0.1, 240):
+        i, c = int(s * RATE), band(noise(900, int(s * 5000)), 700, 4500) * np.exp(-np.arange(900) / 170) * r.uniform(0.2, 0.7)
+        claps[i:i + 900] += c[:max(0, len(claps) - i)]
+    whistle = sum(np.r_[np.zeros(int(RATE * s)), sibila(3385 + k, 1500 + 300 * k, 2600 + 200 * k, 0.5) * 0.28, np.zeros(len(t))][:len(t)] for k, s in enumerate((0.9, 1.9, 3.1)))
+    return room(at(long, (0, shout), (1.7, more * 0.8)) + roar * 0.35 + claps * np.exp(-np.maximum(0, t - 3.6) / 0.9) * 0.55 + whistle, 1.6, 0.25, 3389)
+
+
+@sound("silvestro", group="soffiatore")
+def soffiatore_1():
+    """The thing with which leaves and paper are blown together: a small engine, and all that air."""
+    n = int(RATE * 2.0)
+    t = np.arange(n) / RATE
+    air = np.fft.irfft(np.fft.rfft(noise(n, 3392)) * (1 / (1 + (420 / np.maximum(np.fft.rfftfreq(n, 1 / RATE), 1)) ** 4) / (1 + (np.fft.rfftfreq(n, 1 / RATE) / 4600) ** 4)), n)
+    return engine(2.0, 118, [(1, 1.0), (2, 0.6), (3, 0.5), (4, 0.3), (6, 0.2)], 0.2, 600, 4000, 3393, beat=0.2) * 0.45 + air / np.max(np.abs(air)) * 0.6
+
+
+@sound("silvestro")
+def filo_acqua():
+    """A hot wire in a bucket."""
+    t = time(0.7)
+    return band(noise(len(t), 3395), 2500, 9000) * np.exp(-t / 0.12) * np.minimum(1, t / 0.01) + ring(t, [900, 1400], [0.03, 0.02], [0.3, 0.2])
+
+
 VERSI = {"quaglia": 70, "tordo": 80, "merlo": 60, "colombaccio": 80, "gazza": 80, "coturnice": 90, "gheppio": 110, "poiana": 160, "barbagianni": 90, "upupa": 100, "cardellino": 48, "pettirosso": 44, "cinghiale": 48}
 REACH = {**{"verso_" + n: far for n, far in VERSI.items()}, "frullo_ali": 34, "fruscio_macchia": 20, "corno_inizio": 340, "corno_fine": 340, "corno_ferma": 340, "richiamo_elettronico": 110, "cane_annusa": 14, "cane_ansima": 14, "fischio_cane": 120, "termos_versa": 12, "macchina_piattelli": 60, "piattello_rotto": 90, "colpo_tiro": 56, "colpo_caccia": 96, "colpo_ovattato": 40, "pattuglia_passa": 60, "colpo_scuola": 90, "vernice_sbuffo": 46, "vernice_schizzo": 34, "tonfo_legno": 40, "colpi_lontani": 40, "tiro_mezzo": 200, "bersaglio_legno": 120, "motore_modellino": 110, "vetri_tremano": 14, "sirena_allerta": 260, "colpo_lontano": 420, "pompa_idrovora": 34, "giuramento_grido": 90, "applausi_piazza": 60, **{"fanfara_" + n: 96 for n in ("corsa", "piazza", "saluto")}, "cerimonia_corona": 72, "cerimonia_silenzio": 84, **{"squillo_" + n: 190 for n in ("sveglia", "alzabandiera", "adunata", "ammainabandiera", "silenzio")}, **{"caserma_" + n: 120 for n in ("passo", "motore", "fischio", "ferro", "fanfara")}, "sirena_ambulanza": 110, "pale_elicottero": 160, "ruote_barella": 20, "portelloni": 28, "band_pub": 40, "disco_battito": 64, "scopa_strada": 20, "clacson_pesante": 48, "braccio_idraulico": 40, "cesoia_morsa": 32, "sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_blindato": 44, "motore_cingolato": 56, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
+
+REACH.update({"botto_1": 24, "botto_2": 48, "botto_3": 72, "botto_4": 96, "botto_5": 128, "botto_lontano": 64, "rombo_festa": 32, "rombo_rado": 32, "tonfo_tubo": 40, "sibilo_razzo": 56, "sfrigolio": 12, "getto_fontana": 24, "miccia_botto": 12, "crepitio_cielo": 72,
+              "conto_folla": 90, "auguri_folla": 90, "soffiatore": 40})
+LOOPS.update({"rombo_festa_1", "rombo_rado_1", "sfrigolio_1", "getto_fontana_1", "miccia_botto_1", "soffiatore_1"})
 
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(MADE)

@@ -4,6 +4,7 @@ import it.trapanimafia.arredi.AccendibileBlock;
 import it.trapanimafia.arredi.Tocco;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.CityWeather;
+import it.trapanimafia.core.SanSilvestro;
 import it.trapanimafia.core.Granata;
 import it.trapanimafia.phone.NewsDesk;
 import it.trapanimafia.phone.PhoneService;
@@ -38,6 +39,9 @@ public final class TeleDrepano {
 	public record Programma(double from, String key) {
 	}
 
+	/** When the speech of the end of the year is, on the last evening (phase 31 [CB-16]). */
+	public static final double DISCORSO = 20.5, FINE_DISCORSO = 20.85;
+
 	/** What is said between one programme and the next: by day, a key, or null; one time out of four that somebody asks what is on (phase 30 [DD-29]). */
 	public static final List<java.util.function.LongFunction<String>> SPOT = new java.util.concurrent.CopyOnWriteArrayList<>();
 	private static final int VICINI = 9;
@@ -49,17 +53,20 @@ public final class TeleDrepano {
 
 	/** The schedule of a day. */
 	public static List<Programma> schedule(long day) {
-		boolean match = Granata.matchDay(day);
+		boolean match = Granata.matchDay(day), eve = SanSilvestro.vigilia(day), first = SanSilvestro.di(day) == SanSilvestro.Fase.PRIMO;
 		List<Programma> out = new ArrayList<>();
 		out.add(new Programma(7, "buongiorno"));
 		out.add(new Programma(9.5, CityWeather.of(day) == CityWeather.Wind.SCIROCCO ? "meteo_scirocco" : "meteo"));
-		out.add(new Programma(10, "mercati"));
+		out.add(new Programma(10, first ? "concerto_capodanno" : "mercati"));
 		out.add(new Programma(13.5, "tg"));
 		out.add(new Programma(Granata.INIZIO, match ? "partita" : "cantastorie"));
 		out.add(new Programma(17, "rioni"));
 		out.add(new Programma(20, "tg"));
-		out.add(new Programma(20.75, CityCalendar.festa(day).isEmpty() ? "film" : "festa"));
-		out.add(new Programma(23.5, "notte"));
+		if (eve) { // the speech of the end of the year, and then the evening until one counts (phase 31 [CB-16])
+			out.add(new Programma(DISCORSO, "discorso"));
+		}
+		out.add(new Programma(eve ? FINE_DISCORSO : 20.75, eve ? "silvestro" : CityCalendar.festa(day).isEmpty() ? "film" : "festa"));
+		out.add(new Programma(23.5, eve ? "conto" : "notte"));
 		return out;
 	}
 
@@ -77,7 +84,7 @@ public final class TeleDrepano {
 	/** The picture a television shows for a programme (tools/gen_canali.py). */
 	public static String canale(String key) {
 		return switch (key) {
-			case "buongiorno", "tg" -> "tg";
+			case "buongiorno", "tg", "discorso" -> "tg";
 			case "meteo", "meteo_scirocco", "notte" -> "meteo";
 			case "partita" -> "partita";
 			case "film", "cantastorie" -> "film";

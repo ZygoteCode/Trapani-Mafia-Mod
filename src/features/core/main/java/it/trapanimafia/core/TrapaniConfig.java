@@ -38,6 +38,7 @@ public final class TrapaniConfig {
 	public Forces forces = new Forces();
 	public Weapons weapons = new Weapons();
 	public Shadows shadows = new Shadows();
+	public NewYear newYear = new NewYear();
 
 	/**
 	 * The armed forces, the civil service and the help of both to the town (phase 28 [FA-1]): a switch for each part. Whoever switches one off keeps the buildings and the signs, without life. The school mode, this one or that of the game,
@@ -161,6 +162,18 @@ public final class TrapaniConfig {
 		 * server, and not on the seventh day of every cycle (HolyWeek).
 		 */
 		public boolean realHolyWeek = false;
+		/** The same for New Year's Eve (phase 31 [CB-5]): it is the thirty-first of December when it is so by the date of the server, and not on the last day of every cycle (SanSilvestro). */
+		public boolean realNewYear = false;
+	}
+
+	/** New Year's Eve (phase 31 [CB-4, CB-12]): what the town allows and how far it goes; how loud it is for whoever plays is chosen on the phone, by each for himself. In school mode nothing bangs, whatever is written here. */
+	public static final class NewYear {
+		/** The ordinance of the mayors against what bangs: {@code vera}, as those of the last years; {@code spenta}: there is none, and one is only told to keep away from people and animals. */
+		public String ordinance = "vera";
+		/** The town keeps it to the letter: nobody lets off anything that bangs, and the shops have only what sparkles. */
+		public boolean quietNight = false;
+		/** The show of the professionals, from the sea. */
+		public boolean show = true;
 	}
 
 	public static final class Population {
@@ -357,6 +370,9 @@ public final class TrapaniConfig {
 		if (shadows == null) {
 			shadows = new Shadows();
 		}
+		if (newYear == null) {
+			newYear = new NewYear();
+		}
 	}
 
 	private void clamp() {
@@ -385,6 +401,9 @@ public final class TrapaniConfig {
 		townLife.changesPerTick = Math.clamp(townLife.changesPerTick, 1, 200);
 		health.casesPercent = Math.clamp(health.casesPercent, 0, 400);
 		weapons.soundPercent = Math.clamp(weapons.soundPercent, 0, 100);
+		if (!"vera".equals(newYear.ordinance) && !"spenta".equals(newYear.ordinance)) {
+			newYear.ordinance = "vera";
+		}
 		performance.tickBudgetWarnMillis = Math.clamp(performance.tickBudgetWarnMillis, 1, 50);
 	}
 }

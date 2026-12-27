@@ -1,0 +1,429 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/silvestro/botto_batteria_mura_in_mano.bbmodel)",
+  "texture_size": [
+    256,
+    256
+  ],
+  "textures": {
+    "0": "trapani_mafia:item/botto_batteria_mura_in_mano",
+    "particle": "trapani_mafia:item/botto_batteria_mura_in_mano"
+  },
+  "elements": [
+    {
+      "name": "cassetta",
+      "from": [
+        3.75,
+        0,
+        3.75
+      ],
+      "to": [
+        12.25,
+        6,
+        12.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            3.1875,
+            2.25
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6.375,
+            0,
+            9.5625,
+            2.25
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            3.1875,
+            0,
+            6.375,
+            2.25
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            9.5625,
+            0,
+            12.75,
+            2.25
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            2.25,
+            3.1875,
+            5.4375
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            3.1875,
+            2.25,
+            6.375,
+            5.4375
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "bordo",
+      "from": [
+        3.5,
+        0,
+        3.5
+      ],
+      "to": [
+        12.5,
+        0.6,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            5.4375,
+            1.125,
+            5.5125
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            2.25,
+            5.4375,
+            3.375,
+            5.5125
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            1.125,
+            5.4375,
+            2.25,
+            5.5125
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            3.375,
+            5.4375,
+            4.5,
+            5.5125
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            5.5625,
+            1.125,
+            6.6875
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "linguetta",
+      "from": [
+        12.2,
+        4,
+        7
+      ],
+      "to": [
+        12.55,
+        5.7,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            6.6875,
+            0.0875,
+            7.1125
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0.25,
+            6.6875,
+            0.75,
+            7.1125
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0.125,
+            6.6875,
+            0.2125,
+            7.1125
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0.75,
+            6.6875,
+            1.25,
+            7.1125
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            7.125,
+            0.0875,
+            7.625
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0.125,
+            7.125,
+            0.2125,
+            7.625
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "miccia",
+      "from": [
+        12.225,
+        4.35,
+        7.825
+      ],
+      "to": [
+        12.575,
+        7.1,
+        8.175
+      ],
+      "rotation": {
+        "angle": -34,
+        "axis": "z",
+        "origin": [
+          12.4,
+          4.5,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            7.625,
+            0.0875,
+            8.3125
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0.25,
+            7.625,
+            0.3375,
+            8.3125
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0.125,
+            7.625,
+            0.2125,
+            8.3125
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0.375,
+            7.625,
+            0.4625,
+            8.3125
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            4.5,
+            5.4375,
+            4.5875,
+            5.525
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            4.625,
+            5.4375,
+            4.7125,
+            5.525
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0.0,
+        5.24,
+        -2.4
+      ],
+      "scale": [
+        0.52,
+        0.52,
+        0.52
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0.0,
+        5.24,
+        -2.4
+      ],
+      "scale": [
+        0.52,
+        0.52,
+        0.52
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        8,
+        152,
+        0
+      ],
+      "translation": [
+        1.4,
+        4.571,
+        -0.182
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        8,
+        152,
+        0
+      ],
+      "translation": [
+        1.4,
+        4.571,
+        -0.182
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0.0,
+        5.4,
+        0.0
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0.0,
+        2.8,
+        0.0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "gui": {
+      "rotation": [
+        20,
+        145,
+        0
+      ],
+      "translation": [
+        0.0,
+        2.302,
+        0.838
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "on_shelf": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0.0,
+        2.8,
+        0.0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    }
+  }
+}

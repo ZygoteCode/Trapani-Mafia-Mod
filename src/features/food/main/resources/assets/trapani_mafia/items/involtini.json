@@ -1,0 +1,22 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "gui",
+          "on_shelf"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "trapani_mafia:item/involtini"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "trapani_mafia:item/involtini_in_mano"
+    }
+  }
+}

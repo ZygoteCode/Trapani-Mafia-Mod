@@ -334,6 +334,27 @@ public final class Fauna {
 		}
 	}
 
+	/** Something has banged (phase 31 [CB-22]): the birds on the ground within reach take wing, and stay up for a while. Server thread. @return how many flocks and gulls */
+	public static int boato(ServerLevel city, double x, double z, double reach) {
+		CityRepository.Loaded data = CityRepository.get();
+		int now = city.getServer().getTickCount(), many = 0;
+		for (Flock f : data == null ? List.<Flock>of() : FLOCKS) {
+			if (f.way == null && Math.hypot(f.x - x, f.z - z) < reach + f.of.radius()) {
+				takeOff(city, data, f, now, null, city.players());
+				many++;
+			}
+		}
+		for (Colony c : COLONIES) {
+			for (Gull g : c.gulls) {
+				if (Math.hypot(g.x - x, g.z - z) < reach && g.scared < now + 200) {
+					g.scared = now + 700;
+					many++;
+				}
+			}
+		}
+		return many;
+	}
+
 	/** From 0 to 1, gently at both ends. */
 	private static double smooth(double t) {
 		double u = Math.clamp(t, 0.0, 1.0);

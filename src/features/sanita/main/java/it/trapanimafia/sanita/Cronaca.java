@@ -31,8 +31,9 @@ final class Cronaca {
 
 	/** The line of a day, or null: one day in three, and always on the first of the year. */
 	static String titolo(long day) {
-		if (CityCalendar.cycleDay(day) == 0) {
-			return K + "capodanno";
+		if (it.trapanimafia.core.SanSilvestro.primeOre(day)) {
+			long burnt = GeneratoreCasi.giorno(day).stream().filter(c -> c.tipo().equals(GeneratoreCasi.CAPODANNO) && c.condizione().equals("scottatura") && (c.comune().equals("trapani") || c.comune().equals("erice"))).count();
+			return burnt == 0 ? K + "capodanno" : K + "capodanno_numeri|=" + burnt; // as many as have really been there
 		}
 		String voice = InPiazza.notizia(day);
 		if (voice != null) {
@@ -70,7 +71,7 @@ final class Cronaca {
 	/** On the last evening of the year, once: what is sold without a mark is not bought, what has not gone off is not picked up. */
 	static void vigilia(ServerLevel city) {
 		long clock = city.getServer().overworld().getOverworldClockTime(), day = CityCalendar.day(clock);
-		if (CityCalendar.cycleDay(day) != CityCalendar.CYCLE - 1 || CityCalendar.hour(clock) < 20.5) {
+		if (!it.trapanimafia.core.SanSilvestro.vigilia(day) || CityCalendar.hour(clock) < 20.5) {
 			return;
 		}
 		for (ServerPlayer p : city.players()) {

@@ -1889,7 +1889,117 @@ def annaffiatoio():
     return s
 
 
+# ---------------------------------------------------------------- the table of the last night of the year, and what is left of it (phase 31)
+
+def lenticchie():
+    """Lentils in a bowl, with two slices on them: they bring money, they say."""
+    s = Sprite(3161)
+    s.ellipse(8, 9.5, 6.6, 4.6, (214, 206, 190)), s.ellipse(8, 8, 5.8, 2.9, (112, 78, 44))
+    s.speckle((146, 106, 60), 26, lambda x, y: y < 11 and 2 < x < 13), s.speckle((82, 54, 30), 16, lambda x, y: y < 11 and 2 < x < 13)
+    for x, y in ((5, 7), (9, 8)):
+        s.ellipse(x + 1, y, 1.9, 1.2, (188, 84, 74)), s.px(x, y - 1, (226, 150, 138))
+    s.outline((52, 36, 26))
+    return s
+
+
+def sfincione():
+    """A thick square of dough, tomato, onions and crumbs."""
+    s = Sprite(3162)
+    s.rect(2, 9, 13, 13, (206, 150, 82)), s.rect(2, 5, 13, 9, (184, 62, 36))
+    s.speckle((232, 186, 104), 22, lambda x, y: y < 10), s.speckle((240, 226, 190), 9, lambda x, y: y < 9), s.speckle((112, 40, 24), 8, lambda x, y: y < 10)
+    for x in range(2, 14):
+        s.px(x, 13, (150, 98, 48)), s.px(x, 5, (208, 96, 58))
+    s.outline((74, 38, 18))
+    return s
+
+
+def cassata():
+    """The cassata: white icing, green almond paste round it, candied fruit on it."""
+    s = Sprite(3163)
+    for y in range(7, 14):
+        for x in range(1, 15):
+            s.px(x, y, (122, 178, 96) if (x // 2) % 2 else (246, 242, 230))
+    s.ellipse(8, 6.5, 7, 3.2, (250, 247, 238), False)
+    for x, y, c in ((4, 6, (214, 60, 52)), (7, 5, (236, 146, 44)), (10, 6, (88, 160, 74)), (8, 7, (214, 60, 52)), (6, 8, (236, 146, 44)), (11, 7, (240, 200, 80))):
+        s.px(x, y, c), s.px(x + 1, y, mul(c, 0.86))
+    s.outline((74, 84, 52))
+    return s
+
+
+def involtini():
+    """Three little rolls on a stick, with their crumbs and a bay leaf between them."""
+    s = Sprite(3164)
+    for k in range(13):
+        s.px(1 + k, 14 - k, (196, 158, 104))
+    for cx, cy in ((4, 11), (8, 7), (12, 3)):
+        s.ellipse(cx + 0.5, cy + 0.5, 2.6, 2.6, (158, 92, 48)), s.px(cx, cy - 1, (212, 152, 88)), s.px(cx + 1, cy + 1, (110, 58, 30))
+    for x, y in ((6, 9), (10, 5)):
+        s.px(x, y, (88, 122, 58)), s.px(x + 1, y + 1, (70, 100, 46))
+    s.outline((62, 34, 18))
+    return s
+
+
+def bollicine():
+    """A bottle for the toast: dark glass, gold at its neck, a label with a star."""
+    s = Sprite(3165)
+    s.rect(5, 7, 10, 14, (44, 92, 62)), s.rect(6, 5, 9, 6, (52, 106, 72)), s.rect(7, 2, 8, 4, (222, 182, 78)), s.rect(6, 1, 9, 1, (206, 164, 62)), s.rect(5, 9, 10, 12, (244, 238, 222))
+    for y in range(7, 15):
+        s.px(5, y, mul(s.get(5, y), 1.22)), s.px(10, y, mul(s.get(10, y), 0.76))
+    s.px(7, 10, (200, 52, 44)), s.px(8, 10, (200, 52, 44)), s.px(7, 11, (222, 182, 78)), s.px(8, 11, (222, 182, 78))
+    s.outline((18, 38, 26))
+    return s
+
+
+def filo_caldo():
+    s = Sprite(3166)
+    for k in range(12):
+        s.px(2 + k, 13 - k, (138, 143, 150) if k < 5 else (92, 84, 78) if k % 2 else (120, 70, 48))
+    s.px(14, 1, (232, 96, 48)), s.px(13, 2, (250, 160, 70))
+    s.outline((40, 34, 32))
+    return s
+
+
+def resti_botti():
+    """A burnt tube, a piece of a box, some little papers."""
+    s = Sprite(3167)
+    for k in range(6):
+        for d in (0, 1, 2):
+            s.px(3 + k + d, 10 - k + d, mul((196, 58, 48), 1.1 - 0.16 * d) if k < 4 else (44, 38, 36))
+    s.rect(8, 9, 13, 13, (178, 138, 92)), s.rect(8, 9, 13, 9, (208, 168, 116)), s.rect(10, 11, 11, 12, (60, 50, 44))
+    for x, y, c in ((2, 3, (240, 200, 70)), (12, 3, (80, 150, 210)), (4, 14, (90, 176, 96)), (13, 6, (232, 110, 60)), (1, 7, (220, 220, 214))):
+        s.px(x, y, c)
+    s.outline((54, 40, 32))
+    return s
+
+
+def pacco_anonimo():
+    """Brown paper, string, and nothing written on it."""
+    s = Sprite(3168)
+    s.rect(2, 4, 13, 13, (164, 124, 80))
+    for y in range(4, 14):
+        s.px(2, y, (190, 148, 100)), s.px(13, y, (126, 92, 56)), s.px(7, y, (224, 212, 186)), s.px(8, y, (196, 184, 158))
+    for x in range(2, 14):
+        s.px(x, 4, (194, 152, 104)), s.px(x, 13, (118, 86, 52)), s.px(x, 8, (224, 212, 186))
+    s.px(6, 7, (224, 212, 186)), s.px(9, 7, (224, 212, 186)), s.px(6, 9, (196, 184, 158)), s.px(9, 9, (196, 184, 158))
+    s.speckle((146, 108, 68), 10)
+    s.outline((62, 44, 26))
+    return s
+
+
+def carbone_dolce():
+    """Coal made of sugar: black, full of holes, with some grains that shine."""
+    s = Sprite(3169)
+    for cx, cy, r in ((6, 9, 4.6), (10.5, 8, 3.8), (8, 12, 3.4)):
+        s.ellipse(cx, cy, r, r * 0.86, (38, 35, 42))
+    s.speckle((74, 70, 82), 22), s.speckle((18, 16, 20), 12, lambda x, y: 4 < x < 12 and 6 < y < 13)
+    for x, y in ((5, 7), (9, 6), (12, 9), (7, 11)):
+        s.px(x, y, (196, 192, 208))
+    s.outline((14, 12, 16))
+    return s
+
+
 ITEMS = {
+    "silvestro": {"bollicine": bollicine, "filo_caldo": filo_caldo, "resti_botti": resti_botti, "pacco_anonimo": pacco_anonimo},
     "civic": {"guanti_lavoro": guanti_lavoro, "tanica_acqua": tanica_acqua, "secchio_bitume": secchio_bitume, "rullo_asfalto": rullo_asfalto, "lampadina": lampadina, "fischietto": fischietto,
               "blocchetto_verbali": blocchetto_verbali, "paletta_moviere": paletta_moviere},
     "investigation": {"fotocamera": fotocamera, "foto": foto},
@@ -1919,6 +2029,8 @@ ITEMS = {
         "brioche": brioche, "cornetto": cornetto, "scursunera": scursunera, "pupo_zucchero": pupo_zucchero, "frutta_martorana": frutta_martorana, "buccellato": buccellato,
         "muddica": muddica, "pasta_muddica": pasta_muddica, "cuoppu_panelle": cuoppu_panelle, "caldo_freddo": caldo_freddo,
         "marca_da_bollo": marca_da_bollo, "olio_nuovo": olio_nuovo, "melone_giallo": melone_giallo, "capperi": capperi, "arance": arance, "mostarda": mostarda, "mortaio_marmo": mortaio_marmo,
+        "lenticchie": lenticchie, "sfincione": sfincione, "cassata": cassata, "involtini": involtini,
+        "carbone_dolce": carbone_dolce,
     },
     "economy": {"mazzo_fiori": mazzo_fiori, "profumo": profumo, "copia_chiavi": copia_chiavi, "pupo": pupo, "strummula": strummula, "coffa": coffa, "pallone": pallone},
     "provincia": {"annaffiatoio": annaffiatoio},

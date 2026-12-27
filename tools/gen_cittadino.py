@@ -208,8 +208,23 @@ GESTI.update({
                                                                                                                                          "head": [(0, (-20, 0, 0)), (0.8, (-24, 5, 0)), (1.6, (-20, 0, 0))]})),
 })
 
+# ---- the last night of the year and the morning after (phase 31)
+def _round(length, middle, wide, steps=8):
+    """An arm that draws circles: up and sideways by turns."""
+    import math
+    return [(round(length * k / steps, 3), (round(middle[0] + wide * math.cos(2 * math.pi * k / steps), 1), round(middle[1] + wide * math.sin(2 * math.pi * k / steps), 1), 0)) for k in range(steps + 1)]
+
+
+GESTI.update({
+    "cerchio_luce": ("draws circles in the air with a light, the arm stretched out", 1.2, False, {"right_arm": _round(1.2, (92, -4), 20), "head": [(0, (8, -4, 0)), (0.6, (4, 4, 0)), (1.2, (8, -4, 0))]}),
+    "spazza": ("sweeps: the broom goes out to one side and comes back", 1.6, False, both(bend((0, 14), (0.8, 20), (1.6, 14)), {"right_arm": [(0, (48, 24, 0)), (0.5, (56, -6, 0)), (0.9, (52, -18, 0)), (1.6, (48, 24, 0))],
+                                                                                                                                "left_arm": [(0, (60, -4, 0)), (0.5, (66, -34, 0)), (0.9, (62, -44, 0)), (1.6, (60, -4, 0))], "head": [(0, (-16, 4, 0)), (0.8, (-20, -6, 0)), (1.6, (-16, 4, 0))]})),
+    "abbraccia": ("opens the arms to somebody and holds them for a moment", 2.6, True, {"right_arm": [(0, REST), (0.5, (74, -34, 0)), (1.0, (82, 34, 0)), (2.0, (80, 34, 0)), (2.6, REST)], "left_arm": [(0, REST), (0.5, (74, 34, 0)), (1.0, (78, -34, 0)), (2.0, (76, -34, 0)), (2.6, REST)],
+                                                                                       "head": [(0, REST), (0.6, (4, 0, 0)), (1.1, (-6, 0, 9)), (2.0, (-6, 0, 9)), (2.6, REST)]}),
+})
+
 # the habits one keeps also when walking; the others wait until one stands still
-WALKING = ("mangia", "chiacchiera", "mani_dietro", "applaude", "in_spalla", "sventola", "telefono", "tromba", "clarinetto", "grancassa", "porta", "asta_destra", "asta_sinistra", "cero", "stendardo", "tamburo", "spinge", "trombone", "agita", "flicorno")
+WALKING = ("cerchio_luce", "spazza", "mangia", "chiacchiera", "mani_dietro", "applaude", "in_spalla", "sventola", "telefono", "tromba", "clarinetto", "grancassa", "porta", "asta_destra", "asta_sinistra", "cero", "stendardo", "tamburo", "spinge", "trombone", "agita", "flicorno")
 # the habits that leave the hands free to talk
 FREE = ("mani_dietro", "braccia_conserte", "ginocchia")
 

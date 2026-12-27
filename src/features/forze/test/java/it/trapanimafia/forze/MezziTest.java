@@ -43,7 +43,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** The vehicles of the regiment, where they stand, who may have them, the trial, the workshop, the column of the week (phase 28 [FA-41…FA-44, FA-50]). */
 class MezziTest {
-	private static final long LUNEDI = 28 * 3;
+	private static final long LUNEDI = 28 * 3 + 14;
 
 	/** Whether a piece of the plan is in the way of something as high as a vehicle: what one steps over, and the paint, are not. */
 	private static boolean ingombra(Column c, int from) {

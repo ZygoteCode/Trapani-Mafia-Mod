@@ -105,7 +105,7 @@ class VitaTest {
 			days += Scalo.hours(day, 10) ? 1 : 0;
 		}
 		assertEquals(10, empty, "a boat goes into the water every sixteen days");
-		assertTrue(days > 90, "days of work: " + days);
+		assertTrue(days > 84, "days of work: " + days); // not on the first of January either
 	}
 
 	/** The old men with the rod (phase 15): on the quays, the rod a step before them and then the water; not when it blows. */

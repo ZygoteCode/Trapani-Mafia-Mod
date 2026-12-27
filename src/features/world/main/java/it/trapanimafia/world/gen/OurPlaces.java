@@ -51,9 +51,12 @@ public final class OurPlaces {
 			// the gunsmith's of the game (phase 29 [AR-12]), in the new town; last, as above
 			new Wish(Trade.ARMERIA, "Armeria Quattro Canneti", 1240, -230),
 			// the two associations of who hunts and of who counts (phase 29 [AR-42]): the one in the new town, the other in the old; last, as above
-			new Wish(Trade.OFFICE, CACCIATORI, 1640, -330), new Wish(Trade.OFFICE, NATURA, -520, 60));
+			new Wish(Trade.OFFICE, CACCIATORI, 1640, -330), new Wish(Trade.OFFICE, NATURA, -520, 60),
+			// the party shop with the licence for the end of the year (phase 31 [CB-6]), by Via Fardella; last, as above
+			new Wish(Trade.FESTA, "Articoli da Festa Mastro Peppe", 700, -90));
 	/** Those of the other towns: a square of the province has the ones whose point is in it. */
-	private static final List<Wish> PROVINCIA = List.of(new Wish(Trade.ARMERIA, "Armeria del Ginepro", -7400, 24420), new Wish(Trade.ARMERIA, "Armeria Mandorlaia", 39560, 5430));
+	private static final List<Wish> PROVINCIA = List.of(new Wish(Trade.ARMERIA, "Armeria del Ginepro", -7400, 24420), new Wish(Trade.ARMERIA, "Armeria Mandorlaia", 39560, 5430),
+			new Wish(Trade.FESTA, "Articoli da Festa Donna Ninfa", -7420, 23560), new Wish(Trade.FESTA, "Articoli da Festa Don Vituzzu", 39520, 5010));
 	private static final int FAR = 120;
 
 	/** Whether a place is there only with the module of weapons: the gunsmiths, the two associations. */
@@ -106,7 +109,16 @@ public final class OurPlaces {
 
 	/** Those of the towns, by their name and near what they are looked for, without reading the map: for who asks the way. */
 	public static List<Place> armerie() {
-		return java.util.stream.Stream.concat(WISHES.stream(), PROVINCIA.stream()).filter(w -> w.trade == Trade.ARMERIA).map(w -> new Place(w.trade, w.name, -1, -1, w.x, w.z)).toList();
+		return di(Trade.ARMERIA);
+	}
+
+	/** The same for the party shops (phase 31 [CB-6]). */
+	public static List<Place> feste() {
+		return di(Trade.FESTA);
+	}
+
+	private static List<Place> di(Trade trade) {
+		return java.util.stream.Stream.concat(WISHES.stream(), PROVINCIA.stream()).filter(w -> w.trade == trade).map(w -> new Place(w.trade, w.name, -1, -1, w.x, w.z)).toList();
 	}
 
 	private static Place find(CityData data, CityIndex index, Wish w, Map<Long, Place> taken) {

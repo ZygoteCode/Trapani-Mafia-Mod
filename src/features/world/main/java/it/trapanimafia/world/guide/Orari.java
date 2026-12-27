@@ -1,6 +1,7 @@
 package it.trapanimafia.world.guide;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.SanSilvestro;
 import it.trapanimafia.world.city.CityEnums.PoiKind;
 
 /**
@@ -21,6 +22,10 @@ public final class Orari {
 	public static double[] of(PoiKind kind, long day) {
 		int wd = CityCalendar.weekday(day);
 		boolean sunday = wd == 6 || CityCalendar.holiday(day), saturday = wd == 5, monday = wd == 0, weekend = sunday || saturday;
+		double[] end = fineAnno(kind, SanSilvestro.di(day));
+		if (end != null) {
+			return end;
+		}
 		return switch (kind) {
 			case BAR, CAFE -> new double[] {6, 22};
 			case PASTRY -> new double[] {7.5, 13.5, 16, 20.5};
@@ -53,6 +58,40 @@ public final class Orari {
 			case FUEL -> new double[] {6, 22};
 			case HOTEL, GUEST_HOUSE, HOSPITAL, POLICE, FIRE_STATION, PRISON, ATM, FERRY_TERMINAL, TRAIN_STATION, BUS_STATION, MARINA -> ALWAYS;
 			default -> null;
+		};
+	}
+
+	/**
+	 * The last day of the year and the first (phase 31 [CB-14, CB-26, CB-37]). On the one, Sunday or not, whoever sells what goes on a table is open until the early afternoon and then goes home to cook, and where one eats, drinks and dances it
+	 * goes on until late in the night; on the other one sleeps: a pastry shop, late, some bars. Null for what does as on any other day.
+	 */
+	private static double[] fineAnno(PoiKind kind, SanSilvestro.Fase when) {
+		if (when == SanSilvestro.Fase.SILVESTRO) {
+			return switch (kind) {
+				case FISHMONGER, MARKETPLACE -> new double[] {6, 13.5};
+				case BAKERY -> new double[] {6.5, 14};
+				case PASTRY -> new double[] {7, 14, 16, 20};
+				case GREENGROCER, BUTCHER, DELI, CONVENIENCE, WINE -> new double[] {7.5, 14};
+				case SUPERMARKET -> new double[] {8, 18};
+				case TOBACCO, NEWSAGENT -> new double[] {6.5, 13, 15.5, 19};
+				case HAIRDRESSER, BEAUTY, CLOTHES, SHOES, HARDWARE, ELECTRONICS, BOOKS, JEWELRY, FURNITURE, BICYCLE, FLORIST, GIFT, OPTICIAN, LAUNDRY, SHOP_OTHER, PHARMACY, CRAFT -> new double[] {8.5, 13.5};
+				case BAR, CAFE -> new double[] {6, 26.5};
+				case PUB -> new double[] {18, 26.5};
+				case RESTAURANT -> new double[] {12, 15, 19.5, 26.5};
+				case FAST_FOOD -> new double[] {11, 15, 18, 26.5};
+				case GYM, SPORTS_CENTRE, MUSEUM, LIBRARY -> NEVER;
+				default -> null;
+			};
+		}
+		return when != SanSilvestro.Fase.PRIMO ? null : switch (kind) {
+			case PASTRY -> new double[] {8.5, 13.5};
+			case BAR, CAFE -> new double[] {10, 22};
+			case TOBACCO, NEWSAGENT -> new double[] {9, 13};
+			case RESTAURANT -> new double[] {12.5, 16, 19.5, 23};
+			case FAST_FOOD -> new double[] {18, 24};
+			case PUB -> new double[] {19, 25};
+			case BAKERY, SUPERMARKET, MUSEUM -> NEVER;
+			default -> null; // a holiday: what is shut on a Sunday is shut
 		};
 	}
 

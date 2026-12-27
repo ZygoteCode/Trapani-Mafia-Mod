@@ -144,7 +144,7 @@ public final class GeneratoreCasi {
 		for (int k = 0; k < many; k++) {
 			out.add(uno(town, day, k, scegli(weights, rng), rng));
 		}
-		if (CityCalendar.cycleDay(day) == 0) { // the fireworks of the night: only light things, and more of them
+		if (it.trapanimafia.core.SanSilvestro.primeOre(day)) { // the fireworks of the night: only light things, and more of them
 			JsonObject night = data.getAsJsonObject(CAPODANNO);
 			Tipo sparks = tipo(CAPODANNO, night);
 			int burnt = quanti(town.abitanti() / night.get("ogni_abitanti").getAsDouble() * asked, rng);

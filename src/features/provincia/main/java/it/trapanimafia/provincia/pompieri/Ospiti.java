@@ -64,6 +64,8 @@ public final class Ospiti {
 	static final int DUE = 2, TANTI = 24, NOMI = 20;
 
 	private static DelMondo<List<Ospite>> tutti;
+	/** Until when each of them is afraid (phase 31 [CB-22]). */
+	private static final Map<Integer, Long> PAURA = new HashMap<>();
 	/** Those that wait before a door, by their number. */
 	private static final Map<Integer, AnimaleEntity> CORPI = new HashMap<>();
 
@@ -72,7 +74,10 @@ public final class Ospiti {
 
 	static void register() {
 		tutti = new DelMondo<>("vvf_ospiti", Ospite.CODEC.listOf(), List.of());
-		ServerLifecycleEvents.SERVER_STOPPED.register(s -> CORPI.clear());
+		ServerLifecycleEvents.SERVER_STOPPED.register(s -> {
+			CORPI.clear();
+			PAURA.clear();
+		});
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 20 == 9) {
 				casa(level);
@@ -155,6 +160,15 @@ public final class Ospiti {
 		}
 	}
 
+	/** Something has banged: those within reach of it shiver for a while. */
+	public static void spavento(ServerLevel city, double x, double z, double reach, long until) {
+		CORPI.forEach((id, e) -> {
+			if (e != null && !e.isRemoved() && Math.hypot(e.getX() - x, e.getZ() - z) < reach) {
+				PAURA.put(id, until);
+			}
+		});
+	}
+
 	/** Every second: those that have a home wait before its door while their master is about. */
 	private static void casa(ServerLevel city) {
 		for (Ospite o : tutti.di(city.getServer())) {
@@ -188,7 +202,12 @@ public final class Ospiti {
 			double x = out[0] + 0.5 - wz * side * 1.1, z = out[1] + 0.5 + wx * side * 1.1, near = p.distanceTo(e);
 			double hour = CityCalendar.hour(city.getOverworldClockTime());
 			e.keep(x, CityTerrain.standY((int) Math.floor(x), (int) Math.floor(z)), z, near < 9 ? (float) Math.toDegrees(Math.atan2(-(p.getX() - x), p.getZ() - z)) : (float) Math.toDegrees(Math.atan2(-wx, wz)), 40);
-			e.act(near < 5 ? AnimaleEntity.Atto.RIPOSO : hour > 22 || hour < 6.5 || city.getGameTime() / 600 % 3 == 0 ? AnimaleEntity.Atto.SDRAIATA : o.specie().equals("gatto") && city.getGameTime() / 300 % 2 == 0 ? AnimaleEntity.Atto.BRUCA : AnimaleEntity.Atto.RIPOSO);
+			boolean scared = PAURA.getOrDefault(o.id(), 0L) > city.getGameTime();
+			if (scared && near < 3.4 && p.isShiftKeyDown()) {
+				PAURA.remove(o.id()); // somebody it knows is there
+			}
+			e.trema(scared);
+			e.act(scared ? AnimaleEntity.Atto.SDRAIATA : near < 5 ? AnimaleEntity.Atto.RIPOSO : hour > 22 || hour < 6.5 || city.getGameTime() / 600 % 3 == 0 ? AnimaleEntity.Atto.SDRAIATA : o.specie().equals("gatto") && city.getGameTime() / 300 % 2 == 0 ? AnimaleEntity.Atto.BRUCA : AnimaleEntity.Atto.RIPOSO);
 		}
 	}
 }

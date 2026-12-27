@@ -55,3 +55,20 @@ Le cinque domande della sezione 5.7 dello studio [MAFIA_E_ANTIMAFIA.md](studi/MA
 | I numeri telefonici sono veri e controllati? | Sei, con le ore, il 27 dicembre 2026, sulla pagina dell'Istituto superiore di sanità. **Da rifare a ogni rilascio** | una persona: _da fare (nome, data)_ |
 | Indirizzi e orari dei servizi sono veri? | Sì, dalla pagina dell'ASP di Trapani, lo stesso giorno; case e persone sono del gioco ed è scritto. Nessun nome di chi ci lavora, nessun telefono delle sedi | una persona: _da fare (nome, data)_ |
 | L'ha letto chi lavora in un servizio per le dipendenze? | **Non ancora** | una persona: _da fare (nome, data)_ |
+
+## La notte di San Silvestro (fase 31, 27 dicembre 2026)
+
+| domanda | risposta | chi lo controlla |
+|---|---|---|
+| Si può imparare a fabbricare o modificare qualcosa? | No: nessuna composizione, quantità o procedura; il file dei prodotti rifiuta un campo in più | `SilvestroBaseTest.whatIsNotInHere`, `theCatalogue` |
+| Ci sono marchi veri? | No, in nessun testo della mod | `SilvestroBaseTest.whatIsNotInHere` |
+| Un botto può ferire, rompere, bruciare? | No: suono, luce e fumo. Chi gioca può scottarsi le dita, in modo lieve, e viene curato | `SilvestroBaseTest`, sul codice e sulle regole |
+| Un minorenne può comprare quello che scoppia? | No, in nessuna bottega a nessuna età sotto i 18; le luci dai 14 | `SilvestroBaseTest.theCounter`, tutte le età per tutti gli articoli |
+| I bambini accendono da soli? | No: stelline solo con un genitore a un passo, dai sei anni | `Bambini` (codice); da vedere nel gioco |
+| Si accende vicino a ospedali, chiese, scuole, erba secca? | No | `SilvestroBaseTest.whereOneMay` |
+| Chi vende merce senza etichetta ha un gruppo o un quartiere? | No: quattro posti a turno, nessun nome, e quello che vende non si accende mai | `SilvestroMappaTest.theOneWithTheBag` |
+| Lampi | Al più tre al secondo, spegnibili | `SilvestroBaseTest.whatHappensMomentByMoment` |
+| Si beve? | No: il brindisi è un gesto, la bottiglia si apre solo verso il cielo | `BollicineItem` |
+| Il cane si perde o si fa male? | No: si trova sempre, e se nessuno lo cerca torna da solo | `SilvestroMappaTest.theDogIsAlwaysFound` |
+| Le ordinanze sono vere? | Trapani, Petrosino e Partanna, dai testi del dicembre 2025. Per gli altri comuni non sappiamo. **Da rifare ogni anno** | una persona: _da fare (nome, data)_ |
+| Il siciliano è giusto? | **Non ancora riletto da un parlante** | una persona: _da fare (nome, data)_ |

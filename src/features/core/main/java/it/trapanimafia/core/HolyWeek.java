@@ -49,7 +49,7 @@ public final class HolyWeek {
 	 */
 	public static Phase of(long day) {
 		if (real()) {
-			return now();
+			return CityCalendar.adesso(day) ? now() : Phase.NONE;
 		}
 		int cycle = (int) Math.floorMod(day, (long) CityCalendar.CYCLE);
 		return day < 1 ? Phase.NONE : switch (cycle) {
@@ -80,11 +80,12 @@ public final class HolyWeek {
 	}
 
 	/** The day of the cycle as it is lived: with the real calendar the Misteri and their eve come when they come. */
-	static int cycleDay(int cycle) {
+	static int cycleDay(long day) {
+		int cycle = (int) Math.floorMod(day, (long) CityCalendar.CYCLE);
 		if (!real()) {
 			return cycle;
 		}
-		return switch (now()) {
+		return switch (CityCalendar.adesso(day) ? now() : Phase.NONE) {
 			case GOOD_FRIDAY -> CityCalendar.MISTERI_DAY;
 			case THURSDAY -> CityCalendar.MISTERI_DAY - 1;
 			default -> cycle == CityCalendar.MISTERI_DAY ? CityCalendar.MISTERI_DAY + 1 : cycle == CityCalendar.MISTERI_DAY - 1 ? CityCalendar.MISTERI_DAY - 2 : cycle;

@@ -54,9 +54,12 @@ public final class PostoDiBlocco {
 		});
 	}
 
-	/** Whether there is a checkpoint on an evening: Tuesday and Saturday. */
+	/** Whether there is a checkpoint on an evening: Tuesday and Saturday; and on the night on which a year begins, until four (phase 31 [CB-43]). */
 	public static boolean on(long day, double hour) {
 		int w = CityCalendar.weekday(day);
+		if (it.trapanimafia.core.SanSilvestro.vigilia(day) && hour >= FROM || it.trapanimafia.core.SanSilvestro.primeOre(day) && hour < 4) {
+			return true;
+		}
 		return (w == 1 || w == 5) && hour >= FROM && hour < TO;
 	}
 

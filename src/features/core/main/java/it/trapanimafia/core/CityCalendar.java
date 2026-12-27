@@ -34,7 +34,24 @@ public final class CityCalendar {
 				: DailyEvents.christmas(day) ? "natale" : "";
 	}
 
+	/** Which day it is now, once somebody has said it. */
+	private static volatile long corrente = Long.MIN_VALUE;
+
 	private CityCalendar() {
+	}
+
+	/** Says which day it is now: the server every two seconds, a screen when it is told. */
+	public static void corrente(long day) {
+		corrente = day;
+	}
+
+	/**
+	 * Whether a day is now, or right before or after it. With a real calendar (HolyWeek, SanSilvestro) every day of the game is what today is, but those to come are not: whoever looks for the next working day on a real Easter would look for
+	 * ever. While nobody has said which day it is, every day is now.
+	 */
+	static boolean adesso(long day) {
+		long now = corrente;
+		return now == Long.MIN_VALUE || Math.abs(day - now) <= 1;
 	}
 
 	/** Hour of day (0-24) from the overworld clock (tick 0 = 06:00). */
@@ -60,12 +77,12 @@ public final class CityCalendar {
 
 	/** The day of the cycle, 0 to 27; with the real calendar of Holy Week the day of the Misteri comes when it comes (HolyWeek). */
 	public static int cycleDay(long day) {
-		return HolyWeek.cycleDay((int) Math.floorMod(day, (long) CYCLE));
+		return HolyWeek.cycleDay(day);
 	}
 
-	/** A holiday of the town (the patron saint; Easter, with the real calendar): offices closed, people live it like a Sunday. */
+	/** A holiday of the town (the patron saint, the first of January; Easter, with the real calendar): offices closed, people live it like a Sunday. */
 	public static boolean holiday(long day) {
-		return cycleDay(day) == SANT_ALBERTO_DAY || HolyWeek.of(day) == HolyWeek.Phase.EASTER;
+		return cycleDay(day) == SANT_ALBERTO_DAY || HolyWeek.of(day) == HolyWeek.Phase.EASTER || SanSilvestro.di(day) == SanSilvestro.Fase.PRIMO;
 	}
 
 	/** A day that has something of its own, of the whole town: nothing else is put on it, neither a strike nor a concert. */

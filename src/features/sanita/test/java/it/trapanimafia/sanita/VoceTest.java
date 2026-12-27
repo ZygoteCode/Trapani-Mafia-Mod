@@ -96,7 +96,7 @@ class VoceTest {
 			}
 			assertEquals(InPiazza.feste().stream().filter(f -> f.oggi(CityCalendar.cycleDay(CityCalendar.CYCLE + 7)) != null).count(), 2);
 		}
-		assertEquals(4, posts, "the two days of the Misteri, Sant'Alberto, the Madonna");
+		assertEquals(5, posts, "the two days of the Misteri, Sant'Alberto, the Madonna, the last evening of the year");
 		assertTrue(CityCalendar.weekday(18) < 5, "the sit-in is on a working day");
 		// a difficult day too, the worst there is: the tent and the beds stand just where they are meant to, one never on another
 		for (long day = 0; day < 6_000; day++) {
@@ -196,7 +196,8 @@ class VoceTest {
 		}
 		for (long day = 0; day < 400; day++) {
 			String line = Cronaca.titolo(day);
-			assertTrue(line == null || !ModLang.text(ModLang.ITALIAN, line).equals(line), "" + line);
+			String key = line == null ? null : line.split("\\|")[0]; // what follows are its figures
+			assertTrue(key == null || !ModLang.text(ModLang.ITALIAN, key).equals(key), "" + line);
 		}
 	}
 

@@ -29,6 +29,7 @@ Modrinth: Adventure, Social, Worldgen (la città), Game Mechanics; loader Fabric
 3. `ContenutiTest` e `NomiBloccatiTest`: nessun nome reale di capi, riti, armi o droghe nelle parole del gioco.
    Il modulo delle armi civili ([ARMI.md](ARMI.md)) nel jar è **spento** finché chi gioca non lo accende (`Weapons.enabled` vale come `isDevelopmentEnvironment()`): nella pagina va descritto come «caccia regolata e tiro sportivo, facoltativi». Le regole di moderazione di CurseForge per Minecraft vanno rilette prima di caricare.
    Le dipendenze ([OMBRE.md](OMBRE.md)) nel file principale sono solo racconto, servizi e prevenzione: nessuna sostanza si può usare e nessun nome inventato c'è. Le regole di Modrinth vietano di promuovere attività illegali: prima di caricare il secondo file conviene scrivere alla moderazione delle due piattaforme con la descrizione e due immagini, e aspettare. Lo fa il proprietario.
+   I botti di Capodanno ([SILVESTRO.md](SILVESTRO.md)) sono articoli di libera vendita con nomi inventati: niente su come si fabbricano, nessun danno, e quello che non ha etichetta non si accende mai.
 4. `MigrazioniTest`: i salvataggi delle versioni precedenti si caricano.
 5. Il `CHANGELOG.md` della versione e le immagini della pagina (dalle anteprime in `reports/`).
 6. La prova su server dedicato (fase 33) richiede di accettare l'EULA di Minecraft: lo fa il proprietario, non il codice.

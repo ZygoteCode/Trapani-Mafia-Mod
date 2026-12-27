@@ -25,7 +25,8 @@ class PraticaTest {
 			}
 		}
 		assertTrue(late > all * 0.26 && late < all * 0.38, late + " of " + all);
-		assertTrue(Pratica.aperto(28, 10) && !Pratica.aperto(28, 16) && Pratica.aperto(31, 16));
+		assertTrue(Pratica.aperto(29, 10) && !Pratica.aperto(29, 16) && Pratica.aperto(31, 16));
+		assertFalse(Pratica.aperto(28, 10), "not on the first of January");
 		assertFalse(Pratica.aperto(33, 10), "not on a Saturday");
 	}
 

@@ -1,0 +1,315 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "java_block",
+		"box_uv": false
+	},
+	"name": "filo_caldo_in_mano",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 32,
+		"height": 32
+	},
+	"elements": [
+		{
+			"uuid": "1856ace5-c8f8-41c1-9210-2b8be8d326f0",
+			"name": "filo",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 0,
+			"type": "cube",
+			"from": [
+				7.75,
+				0,
+				7.75
+			],
+			"to": [
+				8.25,
+				7,
+				8.25
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						0.5,
+						7
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						2,
+						0,
+						2.5,
+						7
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						1,
+						0,
+						1.5,
+						7
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						3,
+						0,
+						3.5,
+						7
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						7,
+						0.5,
+						7.5
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						1,
+						7,
+						1.5,
+						7.5
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "847e5d69-c544-4185-a2d2-9b6cac6e8a40",
+			"name": "crosta",
+			"origin": [
+				8,
+				6.6,
+				8
+			],
+			"rotation": [
+				0,
+				0,
+				5
+			],
+			"color": 1,
+			"type": "cube",
+			"from": [
+				7.55,
+				6.6,
+				7.55
+			],
+			"to": [
+				8.45,
+				14,
+				8.45
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						8,
+						0.9,
+						15.4
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						2,
+						8,
+						2.9,
+						15.4
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						1,
+						8,
+						1.9,
+						15.4
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						3,
+						8,
+						3.9,
+						15.4
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						2,
+						7,
+						2.9,
+						7.9
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						3,
+						7,
+						3.9,
+						7.9
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		},
+		{
+			"uuid": "40b9d158-72a9-4c04-8a9c-16a9b2f71593",
+			"name": "punta",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"color": 2,
+			"type": "cube",
+			"from": [
+				7.1,
+				13.6,
+				7.6
+			],
+			"to": [
+				7.9,
+				14.8,
+				8.4
+			],
+			"box_uv": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						16,
+						0.8,
+						17.2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						2,
+						16,
+						2.8,
+						17.2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						1,
+						16,
+						1.8,
+						17.2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						3,
+						16,
+						3.8,
+						17.2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						4,
+						7,
+						4.8,
+						7.8
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						5,
+						7,
+						5.8,
+						7.8
+					],
+					"texture": 0
+				}
+			},
+			"rescale": false,
+			"locked": false,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"autouv": 0
+		}
+	],
+	"groups": [],
+	"outliner": [
+		"1856ace5-c8f8-41c1-9210-2b8be8d326f0",
+		"847e5d69-c544-4185-a2d2-9b6cac6e8a40",
+		"40b9d158-72a9-4c04-8a9c-16a9b2f71593"
+	],
+	"textures": [
+		{
+			"uuid": "8c19bd0b-5379-44f6-aace-036d2d68b994",
+			"name": "filo_caldo_in_mano.png",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABQ0lEQVR4nO2Vv06DUBSHf/dywYZNQ1sKgnYycXIzpnFwdPI13Fx8Dxc3Fx/ApImTcTEumjj6AE1pgUJT/y2YCFwM4DMcBvmSm5zt951zbu5lF5dXRZIk0DQNjDGcn50yEMLTNIUQojpS5pTZtYBQ1arIsgwAoxdgf0UT3ZeIcu9l97quNyOAcgycI88zMMbpBaSUVaGqGoqCPB9irdOBN51A+ZpgfP8E/+SgKEWc22eSG8mOj0bF1sDA48sr9vd2cH1zR/sODO0upuEKttlDEH9SZtcC03CFWRBh2zbgL2J6Ac9fwLVNeOEbHMukFxi6NlxzA0G0hGOuNyBgGZhF77D63WoK5AKTYIl5GFfdl1MgF/D8CJuDHubRB6x+j1xAPOz28Z1LKIxD4xxdagHjEMh/AEXw+m8cExu0tLS0tLT8e34B5k5lf8LZB84AAAAASUVORK5CYII=",
+			"path": "",
+			"width": 32,
+			"height": 32,
+			"uv_width": 32,
+			"uv_height": 32,
+			"folder": "item",
+			"namespace": "trapani_mafia",
+			"id": "0",
+			"particle": true,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": true
+		}
+	],
+	"java_block_version": "26.3",
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "trapani-mafia-tools"
+}

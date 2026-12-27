@@ -42,7 +42,11 @@ Comunicazione senza dipendenze circolari:
 | usi | che cosa si fa con gli arredi ([USI.md](USI.md)): viene dopo quasi tutte, perché un bancone vende e una lavagna apre un'indagine | `Usi` (il registro: pezzo → uso), `Banconi`, `Tavolino`, `Biliardi`, `Cucina`, `Avvisi`, `Palina`, `Banchi`, `Strada`, `Casa`, `Mobili`; puri: `carte/`, `biliardo/Biliardo`, `cucina/Incocciata`, `cucina/Ricetta`, `Rifiuti`; `Permesso` (di chi è la casa), `Luogo` (che posto è) |
 | viaggi | i viaggi con biglietto: funivia, aliscafi e Egadi, treno, gite nei comuni della provincia, feste di paese | `Biglietteria`, `Gite`, `Provincia`, `Feste`, `TrenoEntity` |
 | provincia | la provincia che vive ([PROVINCIA.md](PROVINCIA.md)): chi governa i venticinque comuni, il Consorzio, le strade, i problemi, giorno dopo giorno; l'app Provincia | `StatoProvincia`, `Amministrazione`, `Elezioni`, `Consorzio`, `Strade`, `ProvinciaServer`, `ProvinciaApp` |
-| sanita | ospedali, 118 ed elisoccorso ([SANITA.md](SANITA.md)): la salute dei giocatori, la centrale, le ambulanze, il soccorso. È l'ultima feature | `SaluteServer`, `Soccorsi`, `Soccorso`, `CentraleOperativa` |
+| sanita | ospedali, 118 ed elisoccorso ([SANITA.md](SANITA.md)): la salute dei giocatori, la centrale, le ambulanze, il soccorso | `SaluteServer`, `Soccorsi`, `Soccorso`, `CentraleOperativa`; `Custodi` (chi sta in un posto finché qualcuno lo guarda: lo usano anche le feature che seguono) |
+| forze | caserme, basi e guardia costiera ([FORZE.md](FORZE.md)) | `Concorsi`, `Corso`, `Ferma`, `Sistema`, `GuardiaCostiera` |
+| armi | licenze, tiro e caccia regolata ([ARMI.md](ARMI.md)): un modulo che si può spegnere | `Parte` (gli interruttori), `Sicura`, `Documenti`, `Largo` (dove c'è posto per stare in piedi) |
+| ombre | le dipendenze, raccontate ([OMBRE.md](OMBRE.md)): nessun'altra feature la può nominare | `Livello`, `Serata`, `Cammino`, `Modulo`; il secondo file sta in `data/ombre/modulo` |
+| silvestro | la notte di San Silvestro ([SILVESTRO.md](SILVESTRO.md)). È l'ultima feature. Il server dice solo «questo articolo, con questo seme, qui, adesso»: scintille, fumo e suoni se li calcola ogni schermo (`Regia` è pura e uguale dappertutto) | `Catalogo`, `Regia`, `Botti` (chi ascolta gli scoppi), `Palchi`, `Mezzanotte`, `Cani`, `Mattino`; client: `Fuochi`, `Fiori`, `Volanti`, `Notte` |
 
 ### La città che vive: chi decide che cosa (v0.11.0)
 
@@ -85,6 +89,8 @@ La mappa del mondo è la città più settanta riquadri della provincia. Regole:
 | Telefono | `trapani_mafia:phone` sul giocatore | idem |
 | Profilo (ruolo, fazione, reputazioni, famiglia) | `trapani_mafia:profile` sul giocatore | idem |
 | Missioni | `trapani_mafia:missions` sul giocatore | idem |
+| La notte di San Silvestro: che cosa è successo, i cani scappati, gli inviti a cena, le firme del quartiere | `silvestro_bilancio`, `silvestro_cani`, `silvestro_inviti`, `silvestro_bassavoce` sull'overworld | una pagina nuova ogni anno |
+| Avvisi, verbali, scottature, resti raccolti e spesa di ciascuno; quanto forte e quanto chiaro li vuole | `trapani_mafia:silvestro_diario`, `silvestro_gusti` sul giocatore | copiati alla morte |
 | Prima visita, posizione di rientro | `trapani_mafia:visited`, `return_position` | |
 | Mondo | chunk vanilla | generati una sola volta: le costruzioni dei giocatori non vengono mai sovrascritte |
 

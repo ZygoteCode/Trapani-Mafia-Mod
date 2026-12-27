@@ -47,11 +47,16 @@ public final class AnimaleRenderer extends EntityRenderer<AnimaleEntity, Animale
 		state.coat = e.look() & 3;
 		state.lamb = e.is(AnimaleEntity.LAMB);
 		state.ram = e.is(AnimaleEntity.RAM);
+		state.trembling = e.is(AnimaleEntity.TREMA);
 	}
 
 	@Override
 	public void submit(AnimaleRenderState state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
 		pose.pushPose();
+		if (state.trembling) { // a shiver runs through it, stops, and begins again
+			double strong = 0.011 * Math.clamp(0.4 + Math.sin(state.clock * 0.0021), 0.0, 1.0);
+			pose.translate(Math.sin(state.clock * 0.071) * strong, 0, Math.cos(state.clock * 0.083) * strong);
+		}
 		pose.rotateDegrees(Axis.YP, 180 - state.yRot);
 		float size = kind == Specie.PECORA && state.lamb ? 0.58f : kind == Specie.PECORA && state.ram ? 1.08f : kind.size;
 		pose.scale(-size, -size, size);

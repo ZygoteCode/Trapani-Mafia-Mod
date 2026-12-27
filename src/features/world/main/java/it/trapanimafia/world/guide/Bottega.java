@@ -1,6 +1,7 @@
 package it.trapanimafia.world.guide;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.SanSilvestro;
 import it.trapanimafia.core.provincia.Tempo;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.Derivato;
@@ -117,6 +118,14 @@ public final class Bottega {
 		}
 		if (base == null || ref == 0 || !libera(kind)) {
 			return new Giorno(base, Motivo.NESSUNO);
+		}
+		SanSilvestro.Fase end = SanSilvestro.di(day);
+		if (end == SanSilvestro.Fase.SILVESTRO || end == SanSilvestro.Fase.PRIMO) { // nobody takes a day of rest on the one, everybody has the same on the other
+			double[] own = base.clone();
+			if (own.length > 0) {
+				own[0] += new double[] {-0.5, -0.25, 0, 0, 0.25, 0.5}[(int) tiro(ref, 0, 7, 6)];
+			}
+			return new Giorno(own, Motivo.NESSUNO);
 		}
 		int month = Tempo.mese(day), wd = CityCalendar.weekday(day), cycle = CityCalendar.cycleDay(day);
 		// the holidays: in the two middle days of August three shops in ten, some with a day before or after; in January some of the bars

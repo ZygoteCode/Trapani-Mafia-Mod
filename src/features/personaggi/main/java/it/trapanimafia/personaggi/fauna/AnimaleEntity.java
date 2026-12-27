@@ -28,6 +28,8 @@ public final class AnimaleEntity extends Entity {
 	/** The coat (0-3), and over it: 4 a lamb, 8 the ram, 16 a ewe with a bell. */
 	private static final EntityDataAccessor<Integer> LOOK = SynchedEntityData.defineId(AnimaleEntity.class, EntityDataSerializers.INT);
 	public static final int LAMB = 4, RAM = 8, BELL = 16;
+	/** It is afraid, and shivers (phase 31 [CB-22]). */
+	public static final int TREMA = 32;
 
 	private int kept;
 	private float steps, stepsBefore, pace, paceBefore;
@@ -67,6 +69,13 @@ public final class AnimaleEntity extends Entity {
 
 	public void look(int look) {
 		entityData.set(LOOK, look);
+	}
+
+	/** Whether it shivers. */
+	public void trema(boolean yes) {
+		if (is(TREMA) != yes) {
+			look(yes ? look() | TREMA : look() & ~TREMA);
+		}
 	}
 
 	public boolean is(int what) {

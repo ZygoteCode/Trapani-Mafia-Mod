@@ -90,6 +90,12 @@ public final class FoodFeature implements ModInitializer {
 		PUPO_ZUCCHERO = food("pupo_zucchero", 3, 0.3f, 16, null);
 		FRUTTA_MARTORANA = food("frutta_martorana", 4, 0.4f, 16, null);
 		BUCCELLATO = food("buccellato", 7, 0.7f, 8, null);
+		// what everybody brings to the supper of the last night of the year (phase 31 [CB-15])
+		food("lenticchie", 9, 0.8f, 1, Items.BOWL);
+		food("sfincione", 8, 0.7f, 16, null);
+		food("cassata", 8, 0.8f, 8, null);
+		food("involtini", 8, 0.8f, 16, null);
+		food("carbone_dolce", 2, 0.2f, 16, null); // for those the Befana has heard about [CB-39]
 		TrapaniItems.setIcon(ARANCINA);
 	}
 

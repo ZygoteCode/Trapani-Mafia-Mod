@@ -2,6 +2,33 @@
 
 ## 0.11.0 — in corso
 
+### La notte di San Silvestro (fase 31)
+- **Stelline, fontane, razzetti, batterie**: trentotto articoli con nomi, scatole ed etichette nostre. Si comprano dal 26 al 31 da Mastro Peppe, Donna Ninfa e Don Vituzzu. Da quando si apre alle sette di sera, poi si va a cena.
+- **La stellina si tiene in mano** e si gira nell'aria. Quando si spegne il filo è ancora caldo: buttalo nell'acqua, non in tasca.
+- **Quelli che scoppiano si posano, si accendono e ci si allontana.** Ogni tanto uno non parte. Non toccarlo.
+- **Ogni botto suona diverso**: secco davanti, cupo dietro l'angolo, in ritardo da lontano. Puoi abbassarlo, togliere i lampi o tenere solo le luci: `/trapani botti`.
+- **L'ordinanza del sindaco** è sul portone del municipio. Se accendi quello che vieta, prima arriva un avviso, poi un verbale da 500 euro.
+- **Il cenone in casa di qualcuno**: la mattina ti arriva un messaggio, la sera c'è una sedia per te. Porta un dolce. I botti lasciali fuori: c'è la nonna.
+- **Il discorso in televisione**: per dieci minuti in strada non c'è nessuno, e in salotto parla solo la zia.
+- **Tutti in piazza**: otto paesi con il palco, l'orchestra e lo schermo che conta. Gli ultimi dieci secondi li gridano tutti.
+- **Mezzanotte**: abbracci, campane, le navi del porto che suonano, coriandoli. E il telefono che non prende, poi arrivano tutti insieme.
+- **I fuochi dal mare**, da un barcone davanti alla spiaggia del lungomare: palme, coralli, pioggia d'oro e un finale.
+- **«Bon annu!»** a chiunque incontri, fino al mattino. Una volta a testa.
+- **Bambini con le stelline** in piazza e sul Corso, sempre con un genitore vicino. Non corrono, girano in tondo.
+- **Dal balcone**: chi brinda, chi applaude, e una signora che ha qualcosa da dirti sui botti.
+- **I cani hanno paura.** Se ne vedi uno che trema, accucciati e resta lì. Qualcuno scappa.
+- **Il cane scappato**: la mattina dopo c'è un manifesto. Cercalo negli angoli, senza correre. Se si fida ti viene dietro fino a casa.
+- **Il cordone in spiaggia**: puoi fare il volontario mentre sparano i fuochi. «Un passo indietro, per favore.»
+- **«Notte a Bassa Voce»**: a San Pietro cercano firme per un Capodanno di sole luci. Se bastano, il quartiere si riempie di lanterne.
+- **Non si guida dopo il brindisi**: autobus fino alle 2:45, taxi, e un posto di blocco con il palloncino.
+- **La mattina dopo**: strade piene di carta, la spazzatrice, un silenzio che non c'è mai. Sul lungomare un caffè per chi dà una mano.
+- **Il bagno di Capodanno** a Tre Fontane, verso mezzogiorno. Si corre in acqua tutti insieme. È gelata.
+- **La Gazzetta del primo gennaio** racconta la tua notte, con i numeri veri. E quanto ha speso la città in lenticchie.
+- **La Befana** in piazza la sera, la calza la mattina. Se hai preso un verbale, c'è il carbone.
+- **I negozi il 31** chiudono quasi tutti alle due; il primo gennaio è festa.
+- **Corretto**: la pagina della propria casa, quella di due corsi e quella di un tavolo si potevano scambiare tra loro. Ognuna ora ha la sua.
+- **Corretto**: con la data vera accesa, a Pasqua il calendario poteva restare a cercare il giorno dopo senza trovarlo.
+
 ### Droghe e dipendenze (fase 30)
 - **Quanto vuoi vederne**: spento, racconto, film, pieno. Si sceglie quando crei il mondo. All'inizio è «racconto»: le persone, le famiglie, chi aiuta. A scuola non c'è niente.
 - **Per dire di sì serve un secondo file**, «Trapani Mafia — Ombre», e un avviso letto da chi ha diciott'anni. Con i numeri veri da chiamare, se ti riguarda davvero.

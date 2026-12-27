@@ -7,6 +7,7 @@ import com.mojang.serialization.Codec;
 import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.DelMondo;
 import it.trapanimafia.core.Oggi;
+import it.trapanimafia.core.SanSilvestro;
 import it.trapanimafia.factions.FactionsFeature;
 import it.trapanimafia.factions.Profile;
 import it.trapanimafia.phone.PhoneService;
@@ -130,10 +131,16 @@ final class InPiazza {
 
 	// ------------------------------------------------------------------ the feasts
 
+	/** How the names of the posts of the last night of the year begin. */
+	private static final String SILVESTRO = "silvestro";
+
 	/** A post of a feast: from when to when on the days of the cycle. */
 	record Festa(String id, List<double[]> finestre, int x, int z, int way, double[] sosta, int casi) {
 		/** From when to when on a day, {from, to}, or null. */
 		double[] oggi(long day) {
+			if (id.startsWith(SILVESTRO)) { // that one goes by its own calendar, that may be the real one (phase 31 [CB-31])
+				return SanSilvestro.vigilia(day) ? new double[] {21, 24} : SanSilvestro.primeOre(day) ? new double[] {0, 3} : null;
+			}
 			for (double[] w : finestre) {
 				if ((int) w[0] == CityCalendar.cycleDay(day)) {
 					return new double[] {w[1], w[2]};

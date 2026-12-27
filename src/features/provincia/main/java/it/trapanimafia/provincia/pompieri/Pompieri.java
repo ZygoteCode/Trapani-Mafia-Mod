@@ -479,6 +479,11 @@ public final class Pompieri implements DialogueOptions.Provider {
 		});
 	}
 
+	/** Smoke from a bin near a player, that somebody else has not been careful with (phase 31 [CB-32]). @return whether a place for it is being looked for */
+	public static boolean principio(ServerLevel city, ServerPlayer p) {
+		return ATTIVE.size() + cercando < INSIEME && cerca(city, p, Caso.CASSONETTO, "");
+	}
+
 	/** Looks for the place, aside, and puts it there. */
 	private static boolean cerca(ServerLevel city, ServerPlayer p, Caso what, String name) {
 		double x = p.getX(), z = p.getZ();

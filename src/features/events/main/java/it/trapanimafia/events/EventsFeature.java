@@ -1,5 +1,6 @@
 package it.trapanimafia.events;
 
+import it.trapanimafia.core.SanSilvestro;
 import it.trapanimafia.core.TrapaniCommands;
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.TrapaniSounds;
@@ -295,6 +296,13 @@ public final class EventsFeature implements ModInitializer {
 			it.trapanimafia.core.DailyEvents.Event event = it.trapanimafia.core.DailyEvents.of(day);
 			c.getSource().sendSuccess(() -> Component.translatable("trapani_mafia.calendar.today", cycleDay(day) + 1, CYCLE,
 					event == it.trapanimafia.core.DailyEvents.Event.NONE ? Component.translatable("trapani_mafia.event.started.normale") : Component.translatable("trapani_mafia.event.started." + event.key())), false);
+			SanSilvestro.Fase year = SanSilvestro.di(day);
+			if (year != SanSilvestro.Fase.NIENTE) {
+				c.getSource().sendSuccess(() -> Component.translatable("trapani_mafia.calendar.silvestro." + year.name().toLowerCase(java.util.Locale.ROOT)), false);
+			}
+			if (SanSilvestro.reale()) {
+				c.getSource().sendSuccess(() -> Component.translatable("trapani_mafia.calendar.silvestro.vero", SanSilvestro.prossimo().format(java.time.format.DateTimeFormatter.ofPattern("d/M/yyyy"))), false);
+			}
 			if (it.trapanimafia.core.HolyWeek.real()) {
 				c.getSource().sendSuccess(() -> Component.translatable("trapani_mafia.calendar.real", it.trapanimafia.core.HolyWeek.nextGoodFriday().format(java.time.format.DateTimeFormatter.ofPattern("d/M/yyyy"))), false);
 			}

@@ -1907,6 +1907,76 @@ def cartello_fave():
     return t
 
 
+# ---------------------------------------------------------------- the last night of the year (phase 31)
+
+@thing
+def stellina():
+    """A sparkler that burns, for who has one in the street (phase 31 [CB-20]): the wire, the end of it white hot, and a star of light that one sees also where the sparks are not drawn."""
+    t = Thing("stellina", 3150, 64)
+    hot = lambda side, i, j, w, h: shade(hexc("#FFF4D0" if (i + j) % 2 else "#FFE2A0"), 1.0)  # noqa: E731
+    t.box("filo", (7.75, 0, 6.75), (0.5, 9, 0.5), plain("#8D9299"))
+    t.box("spenta", (7.6, 8.4, 6.6), (0.8, 3.6, 0.8), plain("#B9BDC2"))
+    t.box("accesa", (7.5, 12, 6.5), (1, 1.6, 1), hot)
+    for k, (a, b) in enumerate(((3.6, 0.35), (2.6, 0.3))):
+        for n, turn in enumerate((0, 45)):
+            t.box("raggio_%d%do" % (k, n), (8 - a, 12.8 - b / 2, 7 - b / 2), (2 * a, b, b), hot, turn=(0, 90 * k, turn + 22 * k, (8, 12.8, 7)))
+            t.box("raggio_%d%dv" % (k, n), (8 - b / 2, 12.8 - a, 7 - b / 2), (b, 2 * a, b), hot, turn=(0, 90 * k, turn + 22 * k, (8, 12.8, 7)))
+    return t
+
+
+@thing
+def calice():
+    """A tall glass for the toast (phase 31 [CB-24]): pale, with something that shines in it."""
+    t = Thing("calice", 3151, 64)
+    glass = lambda side, i, j, w, h: shade(hexc("#DCEBF0"), 1.06 if side in ("front", "up") else 0.94)  # noqa: E731
+    t.box("piede", (6.4, 0, 5.4), (3.2, 0.4, 3.2), glass)
+    t.box("stelo", (7.7, 0.4, 6.7), (0.6, 3.6, 0.6), glass)
+    t.box("dentro", (6.9, 4.4, 5.9), (2.2, 4.2, 2.2), lambda side, i, j, w, h: shade(hexc("#F2DC8A"), 1.12 if (i * 3 + j) % 4 == 0 else 1.0))
+    t.box("orlo", (6.7, 8.6, 5.7), (2.6, 1.6, 2.6), lambda side, i, j, w, h: None if side == "up" else glass(side, i, j, w, h))
+    t.box("coppa", (6.8, 4, 5.8), (2.4, 0.5, 2.4), glass)
+    return t
+
+
+@thing
+def soffiatore():
+    """The leaf blower of who cleans the streets (phase 31 [CB-35]): no make on it."""
+    t = Thing("soffiatore", 3152, 64)
+    t.box("motore", (5.4, -4.4, 4.6), (5.2, 6, 4.8), plain("#E07B2C"))
+    t.box("griglia", (5.9, -3.6, 4.4), (4.2, 4, 0.3), lambda side, i, j, w, h: shade(hexc("#2A2E32"), 1.3 if j % 2 else 0.9))
+    t.box("serbatoio", (6, -6, 5.2), (4, 1.7, 3.6), plain("#E8E3D2"))
+    t.box("impugnatura", (7.3, 1.6, 8.8), (1.4, 3.4, 1.2), plain("#232527"))
+    t.box("tubo", (6.9, 1.6, 5.8), (2.2, 11, 2.2), plain("#2A2E32"))
+    t.box("bocca", (6.6, 12.6, 5.9), (2.8, 5, 1.9), plain("#3A3F44"))
+    return t
+
+
+@thing
+def sacco_cartoni():
+    """A sack one sees through, with the cardboard of the night in it (phase 31 [CB-35, CB-36])."""
+    t = Thing("sacco_cartoni", 3153, 64)
+    colours = ("#C2392E", "#B98C5C", "#3A6FB4", "#F0C93A", "#A9C2CC", "#A9C2CC", "#6B4A30")
+    t.box("sacco", (3.6, -4, 3.4), (8.8, 10, 7.2), lambda side, i, j, w, h: shade(hexc(colours[(i // 2 * 3 + j // 2 * 5) % 7]), 0.96 if (i + j) % 3 else 1.08))
+    t.box("spalla", (4.8, 6, 4.4), (6.4, 2, 5.2), plain("#C4D6DC"))
+    t.box("collo", (6.8, 8, 5.8), (2.4, 2, 2.4), plain("#DCE8EC"))
+    t.box("laccio", (6.6, 8.6, 5.6), (2.8, 0.7, 2.8), plain("#E07B2C"))
+    return t
+
+
+@thing
+def fazzoletto_befana():
+    """The kerchief of the Befana (phase 31 [CB-39]): red with white dots, tied under the chin; a patch on it."""
+    t = hat("fazzoletto_befana", 3154, 1.08)
+    cloth = lambda side, i, j, w, h: hexc("#F4F1E6") if (i * 2 + j * 3) % 7 == 0 else shade(hexc("#B5302A"), {"up": 1.1, "front": 1.0, "back": 0.86}.get(side, 0.94))  # noqa: E731
+    t.box("sopra", (-4.3, 4.6, -4.3), (8.6, 3.8, 8.6), lambda side, i, j, w, h: None if side == "down" else cloth(side, i, j, w, h))
+    t.box("dietro", (-4.3, -0.6, 0.4), (8.6, 5.2, 3.9), lambda side, i, j, w, h: None if side in ("up", "down", "front") else cloth(side, i, j, w, h))
+    for k, x in enumerate((-4.4, 3.5)):
+        t.box("lato_%d" % k, (x, -0.4, -2.6), (0.9, 5, 3), cloth)
+    t.box("nodo", (-1.1, -1.4, -4.5), (2.2, 1.3, 1), cloth)
+    t.box("punta_a", (-2.4, -2.8, -4.4), (1.8, 1.8, 0.6), cloth), t.box("punta_b", (0.6, -3, -4.4), (1.8, 2, 0.6), cloth)
+    t.box("toppa", (1.4, 5.6, -4.5), (1.8, 1.6, 0.3), plain("#4E7A3E"))
+    return t
+
+
 UPRIGHT = ((0, 0, 0), (0, 3, 1), 0.55)  # stands on from the hand, as a flat thing does
 
 
@@ -1916,7 +1986,7 @@ def hanging(high, size, forward=0.0):
 
 
 ON_HEAD = display(gui={"rotation": [24, 214, 0], "translation": [0, -2.5, 0], "scale": [0.85, 0.85, 0.85]}, head={"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]})
-WORN = ("berretto_guardia", "fez_bersagliere", "cappello_piumato", "berretto_mimetico", "elmetto_esercitazione", "bustina_aviere", "berretto_marinaio", "cuffia_sala", "casco_volo", "cappello_paglia", "velo_sposa", "velo_suora", "berretto_vigile", "berretto_carabiniere", "berretto_polizia", "berretto_finanza", "berretto_marina", "berretto_banda", "cappello_capitano", "elmetto_cantiere", "elmo_pompiere", "elmo_maschera", "berretto_vvf", "coperta_spalle", "berretto_lana", "cappello_viaggio", "cappellino_rosso",
+WORN = ("fazzoletto_befana", "berretto_guardia", "fez_bersagliere", "cappello_piumato", "berretto_mimetico", "elmetto_esercitazione", "bustina_aviere", "berretto_marinaio", "cuffia_sala", "casco_volo", "cappello_paglia", "velo_sposa", "velo_suora", "berretto_vigile", "berretto_carabiniere", "berretto_polizia", "berretto_finanza", "berretto_marina", "berretto_banda", "cappello_capitano", "elmetto_cantiere", "elmo_pompiere", "elmo_maschera", "berretto_vvf", "coperta_spalle", "berretto_lana", "cappello_viaggio", "cappellino_rosso",
         "cappellino_blu", "cappellino_arancio", "cuffie_antirumore", "cuffie_tiro", "cuffie_musica", "maschera", "sciarpa_granata", "cappellino_festa", "occhiali_tarocchi", "cuffie_tarocche")
 LYING = (90, 0, 0)  # what one carries flat: its top looks up while the arm hangs
 DISPLAY = {
@@ -1944,6 +2014,8 @@ DISPLAY = {
     # at the mouth when the arm goes up (Gesto.MANGIA)
     "cono_gelato": display(((-18, 0, 0), (0, 3, 1), 0.62)), "fetta_torta": display(((24, 0, 0), (0, 3, 2), 0.6)),
     **{"palloncino_" + c: display(hanging(2, 0.72)) for c in ("rosso", "giallo", "azzurro")},
+    # the last night of the year: before the body with the arm up, along the leg, low over the ground
+    "stellina": display(((32, 0, 0), (0, 3, 1), 0.8)), "calice": display(((20, 0, 0), (0, 3, 1), 0.6)), "soffiatore": display(((-64, 0, 0), (0, 1, 2), 0.9)), "sacco_cartoni": display(hanging(9.4, 0.72)),
 }
 
 if __name__ == "__main__":

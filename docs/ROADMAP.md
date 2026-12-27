@@ -922,45 +922,47 @@ Un modulo con interruttori (`armi.*`, spento nella build pubblica e nella modali
 
 **Resta fuori**: tutto quello che si può sapere solo dentro il gioco (fase 33); la prova su un server vero con due giocatori; la lettura dei testi da parte di chi lavora in un servizio e di chi parla siciliano; il parere di Modrinth e CurseForge. Numeri telefonici, indirizzi e orari dei servizi sono veri (Istituto superiore di sanità e ASP di Trapani, 27 dicembre 2026) e vanno ricontrollati a ogni rilascio. Le percentuali (18 per mille, 49 su 100) sono del gioco e di nessuna statistica.
 
-## Fase 31 — La notte di San Silvestro ⏳ (richiesta del 20 dicembre 2026; da [studi/CAPODANNO_BOTTI.md](studi/CAPODANNO_BOTTI.md) [CB])
+## Fase 31 — La notte di San Silvestro ✅ nel codice (27 dicembre 2026, da vedere nel gioco, [SILVESTRO.md](SILVESTRO.md); richiesta del 20 dicembre 2026; da [studi/CAPODANNO_BOTTI.md](studi/CAPODANNO_BOTTI.md) [CB])
 
 **Catalogo, regole e negozi**
 
-⏳ Il catalogo dei prodotti pirotecnici con nomi inventati: una trentina di articoli (petardi per classe sonora, stelline, fontane, bengala, candele, batterie, razzetti, girandole, fumogeni, lancia-coriandoli), con categoria, età, distanza, miccia e comportamento; nessuna F4, nessun marchio vero, nomi bloccati nei test [CB-1]. L'etichetta con distanza, età, avvertenze e fabbricante inventato [CB-2].
+✅ (27 dicembre 2026, v0.11.0: `Catalogo`, `Etichetta`, `tools/gen_silvestro.py`) Il catalogo dei prodotti pirotecnici con nomi inventati: trentotto articoli in diciassette famiglie, con categoria, età, distanza, miccia e comportamento; nessuna F4, un solo F3 che resta dietro il vetro, nessun marchio vero, nomi e parole bloccati nei test [CB-1]. L'etichetta con distanza, età, avvertenze e fabbricante inventato, leggibile in mano e sullo scaffale [CB-2].
 
-⏳ I controlli di vendita: età, categoria e documento al banco; le licenze e le scorte dei negozi autorizzati; lo scaffale piccolo ai supermercati; la stagione di vendita dal 26 al 31 dicembre [CB-3, CB-6].
+✅ (27 dicembre 2026, v0.11.0: `Vendita`, `Scorte`, `Bottega`, `Ragazzo`) I controlli di vendita: età, categoria e documento al banco; tre botteghe con licenza e scorte che finiscono; lo scaffale piccolo ai supermercati, dal tabaccaio e in cartoleria; la stagione dal 26 al 31; il sedicenne che chiede di comprare per lui [CB-3, CB-6].
 
-⏳ L'ordinanza del sindaco: periodo dal 31 dicembre al 6 gennaio, prodotti ammessi e vietati, sanzioni e sequestro, configurabile; il calendario del 31 dicembre nel ciclo o con la data vera [CB-4, CB-5].
+✅ (27 dicembre 2026, v0.11.0: `Ordinanza`, `Controlli`, `core/SanSilvestro`) L'ordinanza del sindaco dai testi veri di Trapani, Petrosino e Partanna: dal 22 dicembre al 6 gennaio (la prima stesura diceva dal 31), prodotti ammessi e vietati, avviso, verbale che raddoppia e sequestro, spegnibile; il 31 dicembre nel ciclo o con la data vera [CB-4, CB-5].
 
 **Suoni, luci e opzioni**
 
-⏳ Le accensioni in mano al giocatore: stelline, fontane e bengala; i botti a terra con miccia e distanza; nessun danno e nessun blocco modificato [CB-7, CB-8, CB-11]. La sintesi dei suoni da zero, con eco nei vicoli e ritardo con la distanza [CB-9]; fumo e luce che seguono il vento [CB-10].
+✅ (27 dicembre 2026, v0.11.0: `InMano`, `Posa`, `Accensione`, `Regole`, `Luogo`) Le accensioni: stelline e fiammelle in mano; gli altri a terra con miccia e cerchio; uno su quaranta non va e non si riprende; nessun danno e nessun blocco modificato; niente vicino a ospedali, chiese, scuole, benzinai, erba secca [CB-7, CB-8, CB-11]. Trentanove suoni fatti da zero, con ritardo e timbro secondo la distanza [CB-9]; fumo e luce che seguono il vento [CB-10].
 
-⏳ Le impostazioni: volume massimo, particelle, lampi (al più tre al secondo), «solo luci», «Notte tranquilla»; le didascalie dei suoni; il legame con `accessibility.reduceEffects` [CB-12, CB-13].
+✅ (27 dicembre 2026, v0.11.0: `Preferenze`, `Libretto`) Volume, particelle, lampi (al più tre al secondo), «solo luci», «Notte tranquilla»; didascalie; legame con gli effetti ridotti [CB-12, CB-13].
 
 **La città nel giorno e nella notte**
 
-⏳ La giornata dei preparativi (code, spesa, chiusure anticipate), il cenone nelle case, il discorso in tv, il Te Deum e le messe del primo dell'anno [CB-14, CB-15, CB-16, CB-23].
+✅ (27 dicembre 2026, v0.11.0: `Giornata`, `Cenone`, `Dono`, `Apparecchia`, `InChiesa`, `TeleDrepano`) La giornata dei preparativi, il cenone in un appartamento vero con la tavola apparecchiata, il discorso in tv, il Te Deum e le messe del primo dell'anno [CB-14, CB-15, CB-16, CB-23].
 
-⏳ La piazza: concerto, conto alla rovescia, spettacolo professionale dal mare; la curva dei botti di mezzanotte; i cittadini sui balconi e in strada, i bambini con le stelline, gli anziani che si lamentano; il brindisi, gli auguri sul telefono e i locali aperti [CB-17, CB-18, CB-19, CB-20, CB-21, CB-24, CB-25, CB-26].
+✅ (27 dicembre 2026, v0.11.0: `Palchi`, `Orchestra`, `Conto`, `Mezzanotte`, `Curva`, `Cielo`, `Balconata`, `Bambini`, `Auguri`, `Lamenti`, `Barca`, `Spettacolo`) La piazza: concerto, conto alla rovescia, spettacolo dal mare; la curva dei botti di mezzanotte; i cittadini sui balconi e in strada, i bambini con le stelline, gli anziani che si lamentano; il brindisi, gli auguri sul telefono e i locali aperti fino a tardi [CB-17, CB-18, CB-19, CB-20, CB-21, CB-24, CB-25, CB-26].
 
-⏳ Gli animali: cani che si nascondono, uccelli che si alzano, il cane scappato da ritrovare [CB-22, CB-33].
+✅ (27 dicembre 2026, v0.11.0: `Cani`, `Paura`, `Nascondiglio`, `Fauna.boato`) Gli animali: cani che tremano e si calmano con chi resta accanto, uccelli che si alzano, il cane scappato da ritrovare e riportare a casa; se non lo trova nessuno torna da solo [CB-22, CB-33].
 
 **Controlli, notizie e collegamenti**
 
-⏳ Le pattuglie e le multe; il venditore abusivo e i sequestri come fenomeno, senza clan; la Gazzetta del primo gennaio con il bilancio della notte [CB-27, CB-28, CB-29].
+✅ (27 dicembre 2026, v0.11.0: `Ronda`, `Abusivo`, `Bilancio`, `Notizie`) Le pattuglie e i verbali; il venditore abusivo e i sequestri come fenomeno, senza gruppi; la Gazzetta del primo gennaio con i numeri veri della notte [CB-27, CB-28, CB-29].
 
-⏳ Gli agganci con ospedale e vigili del fuoco: le ustioni lievi che portano al pronto soccorso, l'ambulanza di guardia, le sterpaglie [CB-30, CB-31, CB-32].
+✅ (27 dicembre 2026, v0.11.0: `Soccorsi`, `voce.json`, `Cronaca`) Gli agganci con ospedale e vigili del fuoco: le scottature lievi che portano alla cura, il gazebo e l'ambulanza in piazza, i cassonetti che fumano [CB-30, CB-31, CB-32]. Al posto delle sterpaglie incendiate da una scintilla di chi gioca: tra l'erba secca non si accende niente, perché in questa mod nessun giocatore può appiccare un fuoco.
 
 **La mattina dopo**
 
-⏳ I resti per strada, la scopa dei netturbini, i volontari, la città che dorme, i conti di fine anno, l'Epifania e la fine dell'ordinanza [CB-34, CB-35, CB-36, CB-37, CB-38, CB-39].
+✅ (27 dicembre 2026, v0.11.0: `Resto`, `Mattino`, `Marina`, `Giornata`, `Consumi`, `Befana`) I resti per strada, la spazzatrice e le scope dei netturbini, i volontari di «Buongiorno Marina», la città che dorme, i conti di fine anno, la Befana, la calza e la fine dell'ordinanza [CB-34, CB-35, CB-36, CB-37, CB-38, CB-39].
 
 **Più ambizioso**
 
-⏳ Il cordone di sicurezza dello spettacolo, la grammatica dei fuochi professionali, i fuochi nei comuni della provincia, la nottata sicura con l'etilometro, la «Notte tranquilla» di quartiere [CB-40, CB-41, CB-42, CB-43, CB-44].
+✅ (27 dicembre 2026, v0.11.0: `Cordone`, `Forma`, `Fiori`, `Piazza`, `Nottata`, `Comitato`) Il cordone di sicurezza dello spettacolo, la grammatica dei fuochi (otto forme), otto piazze nei comuni della provincia, la nottata sicura con autobus, taxi ed etilometro, la «Notte a Bassa Voce» di San Pietro con le firme, le lanterne e la targa [CB-40, CB-41, CB-42, CB-43, CB-44].
 
-⏳ Gli oggetti di San Silvestro: tavola del cenone, palco, luci senza scoppio, resti per terra [NC3-235].
+✅ (27 dicembre 2026, v0.11.0: `tools/gen_silvestro_pezzi.py`, 25 pezzi) Gli oggetti di San Silvestro: tavola del cenone, palco, luci senza scoppio, resti per terra [NC3-235].
+
+⏳ Da fare con le persone: gli usi di Capodanno raccontati da chi c'è cresciuto, il siciliano riletto da un parlante, le ordinanze del 2026 e degli altri comuni.
 
 ## Fase 32 — La vita di tutti i giorni ⏳ (richiesta del 20 dicembre 2026; da [studi/ALTRE_DINAMICHE.md](studi/ALTRE_DINAMICHE.md) [AD])
 

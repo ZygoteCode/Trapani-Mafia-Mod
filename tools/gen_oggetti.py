@@ -1569,6 +1569,102 @@ def richiamo_vietato():
     return t
 
 
+# ---------------------------------------------------------------- the supper of the last night of the year, and after it (phase 31 [CB-15, CB-24, CB-28, CB-30, CB-34])
+
+@thing("piatto")
+def lenticchie():
+    """Lentils in their bowl, two slices on them, a leaf of parsley."""
+    t = Thing("lenticchie", 3721, 64)
+    round_(t, "piede", 8, 1.4, 8, 2.8, 0.8, plain("#E2D8C4")), round_(t, "ciotola", 8, 2.2, 8, 5.4, 2.4, lambda side, i, j, w, h: shade(hexc("#3F78B8") if j == 1 and side not in ("up", "down") else hexc("#F1EADB"), SIDES.get(side, 1.0)))
+    round_(t, "lenticchie", 8, 4.5, 8, 4.6, 0.7, mottled("#704E2C", "#92683C", "#52361E", "#A87C48", often=58))
+    for k, (x, z, a) in enumerate(((5.4, 6.2, 14), (8.6, 8.4, -22))):
+        t.box("fetta_%d" % k, (x - 1.7, 5.1, z - 1.5), (3.6, 0.8, 3.2), lambda side, i, j, w, h: hexc("#E8A296") if (i * 5 + j * 3) % 7 == 0 else shade(hexc("#B8564C"), SIDES.get(side, 1.0)), turn=(0, a, 0, (x, 5, z)))
+    t.box("prezzemolo", (7.4, 5.9, 5.2), (1.2, 0.3, 1.2), plain("#5C8F3E")), t.box("prezzemolo_b", (8.2, 6.0, 5.9), (0.8, 0.3, 0.8), plain("#74A850"))
+    return t
+
+
+@thing("piatto")
+def sfincione():
+    """A square of it on its paper: thick, soft, more sauce than one can carry."""
+    t = Thing("sfincione", 3722, 64)
+    t.box("carta", (2.2, 2.6, 2.4), (11.6, 0.2, 11.2), plain("#F4EEDC"), turn=(0, 9, 0, (8, 2.6, 8)))
+    t.box("pasta", (3.2, 2.8, 3.2), (9.6, 2.4, 9.6), lambda side, i, j, w, h: shade(hexc("#E2B272") if j == 0 else hexc("#F2D8A4") if j == 1 else hexc("#B9803E"), SIDES.get(side, 1.0)) if side not in ("up", "down") else hexc("#D9A860"))
+    t.box("salsa", (3.6, 5.2, 3.6), (8.8, 0.5, 8.8), mottled("#B5402A", "#8E2A1C", "#D4694A", "#E9C98A", often=40))
+    for k, (x, z, a) in enumerate(((4.4, 5, 20), (8.6, 4.6, -30), (6, 8.8, 60), (9.6, 9.4, 10), (4.6, 10.6, -12))):
+        t.box("cipolla_%d" % k, (x, 5.7, z), (2.2, 0.35, 0.7), plain("#F3E6CE"), turn=(0, a, 0, (x + 1.1, 5.7, z)))
+    for k, (x, z) in enumerate(((7.4, 6.8), (5, 7.4), (10.6, 7.2), (8, 11))):
+        t.box("cacio_%d" % k, (x, 5.7, z), (1, 0.6, 1), plain("#F6EFD6"))
+    return t
+
+
+@thing("piatto")
+def cassata():
+    """A whole one, small: icing, green squares of almond paste round it, candied fruit like a stained-glass window."""
+    t = Thing("cassata", 3723, 64)
+    round_(t, "sottotorta", 8, 2.2, 8, 6.2, 0.4, plain("#D9B45A")), round_(t, "giro", 8, 2.6, 8, 5.5, 2.8, lambda side, i, j, w, h: shade(hexc("#7FB45E") if (i // 2) % 2 == 0 else hexc("#F7F2E2"), SIDES.get(side, 1.0)))
+    round_(t, "glassa", 8, 5.4, 8, 5.2, 0.5, plain("#FCF9F0"))
+    for k in range(8):
+        a = k * math.tau / 8
+        t.box("frutta_%d" % k, (8 + math.cos(a) * 3.4 - 0.75, 5.9, 8 + math.sin(a) * 3.4 - 0.75), (1.5, 0.6, 1.5), plain(("#E0503F", "#F0A23A", "#6FAE4E", "#F0D05A")[k % 4]), turn=(0, 45 * k, 0, (8 + math.cos(a) * 3.4, 6, 8 + math.sin(a) * 3.4)))
+    t.box("mezzo_a", (7, 5.9, 7), (2, 0.8, 2), plain("#E0503F")), t.box("mezzo_b", (7.5, 6.7, 7.5), (1, 0.5, 1), plain("#F0A23A"))
+    return t
+
+
+@thing("dritto")
+def involtini():
+    """Three on a stick, with a bay leaf and a slice of onion between them."""
+    t = Thing("involtini", 3724, 64)
+    crumb = mottled("#A5622E", "#C98A4C", "#7E4520", "#DDAA66", often=46)
+    t.box("stecco", (7.75, 0, 7.75), (0.5, 16.4, 0.5), plain("#D2B07A"))
+    for k in range(3):
+        round_(t, "rotolo_%d" % k, 8, 3.2 + 4.2 * k, 8, 2.1, 2.9, crumb)
+        if k < 2:
+            t.box("alloro_%d" % k, (6, 6.2 + 4.2 * k, 7.2), (4, 0.4, 1.6), plain("#5C7E38"), turn=(0, 40 * k + 20, 8, (8, 6.4 + 4.2 * k, 8))), t.box("cipolla_%d" % k, (6.9, 6.6 + 4.2 * k, 6.9), (2.2, 0.5, 2.2), plain("#F0DEC2"))
+    return t
+
+
+@thing("dritto")
+def bollicine():
+    """The bottle for the toast: dark glass, gold on its neck, a wire cage over the cork, a label with a star."""
+    t = Thing("bollicine", 3725, 64)
+    glass = lambda side, i, j, w, h: shade(hexc("#2E6A46"), SIDES.get(side, 1.0) * (1.34 if i == 0 and side in ("front", "right") else 1.0))  # noqa: E731
+    round_(t, "corpo", 8, 0.4, 8, 2.7, 7.6, glass), round_(t, "spalla", 8, 8, 8, 2.1, 1.4, glass), round_(t, "collo", 8, 9.4, 8, 1.3, 1.6, glass)
+    round_(t, "oro", 8, 11, 8, 1.45, 3.2, lambda side, i, j, w, h: shade(hexc("#D9AE48"), SIDES.get(side, 1.0) * (0.86 if (i + j) % 2 else 1.1))), round_(t, "tappo", 8, 14.2, 8, 1.1, 1.0, plain("#B98A52")), round_(t, "gabbia", 8, 15.2, 8, 1.25, 0.4, plain("#C9CED2"))
+    t.box("etichetta", (5.9, 2.2, 5.05), (4.2, 3.8, 0.3), lambda side, i, j, w, h: hexc("#C8362E") if (i, j) in ((1, 1), (2, 1), (1, 2), (2, 2)) else hexc("#C9A24A") if j in (0, h - 1) else hexc("#F6F0DF"))
+    return t
+
+
+@thing("dritto")
+def filo_caldo():
+    """What is left of a sparkler: grey wire, black crust, and an end that still glows."""
+    t = Thing("filo_caldo", 3726, 32)
+    t.box("filo", (7.75, 0, 7.75), (0.5, 7, 0.5), plain("#8D9299"))
+    t.box("crosta", (7.55, 6.6, 7.55), (0.9, 7.4, 0.9), mottled("#4A423C", "#2C2724", "#6A5C50", often=44), turn=(0, 0, 5, (8, 6.6, 8)))
+    t.box("punta", (7.1, 13.6, 7.6), (0.8, 1.2, 0.8), lambda side, i, j, w, h: hexc("#FF8A3A" if (i + j) % 2 else "#E8503A"))
+    return t
+
+
+@thing("in_braccio")
+def resti_botti():
+    """An armful of cardboard: two burnt tubes, the side of a box, a crumpled sheet."""
+    t = Thing("resti_botti", 3727, 64)
+    burnt = lambda c: lambda side, i, j, w, h: shade(hexc("#2A2725") if j < 3 or (i * 7 + j * 3) % 13 == 0 else hexc(c), SIDES.get(side, 1.0))  # noqa: E731
+    round_(t, "tubo_a", 5.6, 2, 7.4, 1.5, 7.4, burnt("#C2392E")), round_(t, "tubo_b", 9, 1.6, 9.2, 1.3, 8.6, burnt("#3A6FB4"))
+    t.box("lato", (4.6, 2.4, 4.6), (7.4, 5, 0.6), burnt("#B98C5C"), turn=(12, 8, 6, (8, 4, 5)))
+    t.box("foglio_a", (9.6, 3, 5), (3.4, 3.2, 2.6), mottled("#E9E0CC", "#C9BEA4", "#5A4E44", often=34), turn=(18, 30, 12, (11, 4, 6))), t.box("foglio_b", (3.2, 4.4, 9), (3, 2.6, 2.8), mottled("#F0C93A", "#B9942A", "#3A322C", often=34), turn=(-14, 20, 8, (4.6, 5.6, 10)))
+    return t
+
+
+@thing("in_braccio")
+def pacco_anonimo():
+    """Brown paper and string: it says nothing, and that is what is wrong with it."""
+    t = Thing("pacco_anonimo", 3728, 64)
+    t.box("pacco", (3, 1.6, 4.4), (10, 7, 7.2), lambda side, i, j, w, h: shade(hexc("#A47C50"), SIDES.get(side, 1.0) * (0.9 if (i * 5 + j * 3) % 17 == 0 else 1.04 if (i + j) % 4 == 0 else 1.0)))
+    t.box("spago_a", (7.6, 1.5, 4.3), (0.8, 7.2, 7.4), plain("#E4D8BC")), t.box("spago_b", (2.9, 1.5, 7.6), (10.2, 7.2, 0.8), plain("#DACDAE"))
+    t.box("nodo", (7.1, 8.7, 7.1), (1.8, 0.8, 1.8), plain("#E4D8BC")), t.box("cappio_a", (5.4, 8.9, 7.6), (2, 0.5, 0.7), plain("#E4D8BC"), turn=(0, 24, 14, (7, 9, 8))), t.box("cappio_b", (8.6, 8.9, 7.6), (2, 0.5, 0.7), plain("#E4D8BC"), turn=(0, -24, -14, (9, 9, 8)))
+    return t
+
+
 if __name__ == "__main__":
     names = sys.argv[1:] or list(MADE)
     mcp = Mcp()

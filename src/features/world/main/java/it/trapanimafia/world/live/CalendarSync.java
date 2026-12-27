@@ -4,6 +4,7 @@ import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.CityWeather;
 import it.trapanimafia.core.DailyEvents;
 import it.trapanimafia.core.HolyWeek;
+import it.trapanimafia.core.SanSilvestro;
 import it.trapanimafia.core.TrapaniIds;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
@@ -21,11 +22,14 @@ import net.minecraft.server.level.ServerPlayer;
  * an administrator has made today a day of another kind, nor with the real calendar of Holy Week, which is the server's choice.
  */
 public final class CalendarSync {
-	/** @param day the day the rest is about; {@code event} and {@code wind} what it is like; {@code real} whether Holy Week follows the real year; {@code phase} where we are in it; {@code milo} whether the railway by Milo is open */
-	public record Today(long day, int event, int wind, boolean real, int phase, boolean milo) implements CustomPacketPayload {
+	/**
+	 * @param day the day the rest is about; {@code event} and {@code wind} what it is like; {@code real} whether Holy Week follows the real year; {@code phase} where we are in it; {@code milo} whether the railway by Milo is open;
+	 *            {@code realNewYear} whether New Year's Eve does too; {@code newYear} where we are in it
+	 */
+	public record Today(long day, int event, int wind, boolean real, int phase, boolean milo, boolean realNewYear, int newYear) implements CustomPacketPayload {
 		public static final Type<Today> TYPE = new Type<>(TrapaniIds.id("today"));
 		public static final StreamCodec<RegistryFriendlyByteBuf, Today> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_LONG, Today::day, ByteBufCodecs.VAR_INT, Today::event, ByteBufCodecs.VAR_INT, Today::wind,
-				ByteBufCodecs.BOOL, Today::real, ByteBufCodecs.VAR_INT, Today::phase, ByteBufCodecs.BOOL, Today::milo, Today::new);
+				ByteBufCodecs.BOOL, Today::real, ByteBufCodecs.VAR_INT, Today::phase, ByteBufCodecs.BOOL, Today::milo, ByteBufCodecs.BOOL, Today::realNewYear, ByteBufCodecs.VAR_INT, Today::newYear, Today::new);
 
 		@Override
 		public Type<Today> type() {
@@ -66,13 +70,16 @@ public final class CalendarSync {
 
 	private static Today now(MinecraftServer server) {
 		long day = CityCalendar.day(server.overworld().getOverworldClockTime());
-		return new Today(day, DailyEvents.of(day).ordinal(), CityWeather.of(day).ordinal(), HolyWeek.real(), HolyWeek.now().ordinal(), milo.test(day));
+		CityCalendar.corrente(day);
+		return new Today(day, DailyEvents.of(day).ordinal(), CityWeather.of(day).ordinal(), HolyWeek.real(), HolyWeek.now().ordinal(), milo.test(day), SanSilvestro.reale(), SanSilvestro.adesso().ordinal());
 	}
 
 	/** On a client of a server that is not its own: the day is as the server says. */
 	public static void follow(Today t) {
 		it.trapanimafia.world.live.treno.TreniMilo.aperta = day -> t.milo();
+		CityCalendar.corrente(t.day);
 		HolyWeek.follow(t.real, HolyWeek.Phase.values()[Math.floorMod(t.phase, HolyWeek.Phase.values().length)]);
+		SanSilvestro.follow(t.realNewYear, SanSilvestro.Fase.values()[Math.floorMod(t.newYear, SanSilvestro.Fase.values().length)]);
 		DailyEvents.Event event = DailyEvents.Event.values()[Math.floorMod(t.event, DailyEvents.Event.values().length)];
 		if (DailyEvents.of(t.day) != event) {
 			DailyEvents.force(t.day, event);
