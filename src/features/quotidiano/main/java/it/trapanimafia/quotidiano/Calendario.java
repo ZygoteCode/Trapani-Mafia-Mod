@@ -14,9 +14,7 @@ public final class Calendario {
 
 	/** How much the town is that of who lives there and how much that of who visits it, from 0 in January to 1 in August [AD-24]. */
 	public static double turisti(long day) {
-		int month = Tempo.mese(day);
-		double summer = Math.exp(-Math.pow((month - 8) / 1.7, 2)), spring = 0.35 * Math.exp(-Math.pow((month - 5) / 1.3, 2)), christmas = month == 12 ? 0.16 : 0;
-		return Math.min(1, 0.06 + summer + spring + christmas);
+		return DailyEvents.turisti(day);
 	}
 
 	/** The great sea of the winter against the walls: the maestrale with an alert of wind, out of the bathing season; rare. */
@@ -24,7 +22,7 @@ public final class Calendario {
 		return CityWeather.of(day) == CityWeather.Wind.MAESTRALE && !DailyEvents.bathing(day) && Allerte.di(day).almeno(Allerte.Livello.GIALLA);
 	}
 
-	/** The Monday after Easter, when it does not rain. */
+	/** The day after Easter, when it does not rain. */
 	public static boolean pasquetta(long day) {
 		return HolyWeek.of(day - 1) == HolyWeek.Phase.EASTER && Tempo.di(day).pioggia() == 0;
 	}

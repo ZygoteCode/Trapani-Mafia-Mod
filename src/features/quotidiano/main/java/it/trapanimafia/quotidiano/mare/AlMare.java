@@ -11,12 +11,14 @@ public final class AlMare {
 	public static void register() {
 		Remo.register();
 		Pescatore.register();
+		ScuolaVela.register();
 		Giornate.gioco("cialoma", Cialoma::comincia);
 	}
 
 	public static void secondo(ServerLevel city, long day, double hour) {
 		Remo.secondo(city, day, hour);
 		Pescatore.secondo(city);
+		Bandiere.secondo(city, day, hour);
 	}
 
 	public static void tick(ServerLevel city) {
@@ -26,5 +28,7 @@ public final class AlMare {
 	public static void clear() {
 		Remo.clear();
 		Pescatore.clear();
+		ScuolaVela.clear();
+		Bandiere.clear();
 	}
 }

@@ -113,6 +113,11 @@ public final class Partite {
 		i.entra(p, n, p.level().getGameTime());
 	}
 
+	/** Whether a match is on at a pitch. */
+	static boolean viva(String id) {
+		return VIVE.containsKey(id);
+	}
+
 	/** Whether people play there now. Pure, but for the weather of the day. */
 	static boolean aperto(Campi.Voce v, long day, double hour) {
 		Sport s = v.sport();

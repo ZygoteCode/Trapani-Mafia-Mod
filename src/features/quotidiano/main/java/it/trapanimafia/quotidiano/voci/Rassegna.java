@@ -39,11 +39,26 @@ final class Rassegna {
 		FATTA.clear();
 	}
 
+	/** The paper is folded and put down. */
+	private static void posa(Lettura l) {
+		if (!l.legge.isRemoved()) {
+			CitizenAccessories.release(l.legge);
+		}
+	}
+
 	static void secondo(ServerLevel city, long day, double hour) {
 		if (hour < DA || hour > A) {
+			ORA.values().forEach(Rassegna::posa);
 			ORA.clear();
 			return;
 		}
+		ORA.entrySet().removeIf(e -> { // whoever was listening has left the world
+			boolean gone = city.getPlayerByUUID(e.getKey()) == null;
+			if (gone) {
+				posa(e.getValue());
+			}
+			return gone;
+		});
 		long now = city.getGameTime();
 		for (ServerPlayer p : city.players()) {
 			Lettura l = ORA.get(p.getUUID());
@@ -60,6 +75,7 @@ final class Rassegna {
 			}
 			if (l.legge.isRemoved() || l.legge.distanceTo(p) > 14) {
 				ORA.remove(p.getUUID());
+				posa(l);
 				continue;
 			}
 			if (now < l.quando) {
@@ -69,7 +85,7 @@ final class Rassegna {
 			if (l.passo % 2 == 0) {
 				if (l.titolo >= 3 || l.titolo >= news.size()) {
 					ORA.remove(p.getUUID());
-					CitizenAccessories.release(l.legge);
+					posa(l);
 					continue;
 				}
 				CitizenAccessories.part(l.legge, null, null, Accessorio.GIORNALE, null, Gesto.LEGGE);

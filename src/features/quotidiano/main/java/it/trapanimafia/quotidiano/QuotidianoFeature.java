@@ -87,6 +87,7 @@ public final class QuotidianoFeature implements ModInitializer {
 			Serate.tick(level);
 		});
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+			Vita.clear();
 			Sportelli.clear();
 			IlTempo.clear();
 			Partite.clear();

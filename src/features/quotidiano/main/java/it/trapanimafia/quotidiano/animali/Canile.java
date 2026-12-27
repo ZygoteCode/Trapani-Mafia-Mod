@@ -40,6 +40,8 @@ final class Canile {
 	private static final Set<Integer> ANDATI = new HashSet<>();
 	private static final Map<UUID, int[]> RISPOSTE = new HashMap<>();
 	private static final Map<UUID, Long> QUANDO = new HashMap<>();
+	/** When somebody has last been thanked for a walk. */
+	private static final it.trapanimafia.core.Oggi PASSEGGIATO = new it.trapanimafia.core.Oggi("passeggio_rifugio");
 
 	private Canile() {
 	}
@@ -136,7 +138,7 @@ final class Canile {
 	private static void adotta(ServerPlayer p, int id) {
 		Cane c = di(p, id);
 		int[] a = RISPOSTE.get(p.getUUID());
-		if (c == null || a == null || Rifugio.adatto(c, a) < Rifugio.BASTA) {
+		if (c == null || a == null || QUANDO.getOrDefault(p.getUUID(), -1L) != Vita.giorno(p) || Rifugio.adatto(c, a) < Rifugio.BASTA) {
 			return;
 		}
 		if (Ospiti.adotta(p, Ospiti.CANE, c.manto(), String.valueOf(20 + c.nome()), "trapani") == null) {
@@ -157,9 +159,18 @@ final class Canile {
 		}
 	}
 
+	/** Whether somebody is out with one of the dogs. */
+	private static boolean fuori(ServerLevel city, Cane c) {
+		return city.players().stream().anyMatch(q -> Compagno.fuori(q) != null && Compagno.fuori(q).prestato != null && Compagno.fuori(q).manto == c.manto());
+	}
+
 	private static void passeggio(ServerPlayer p, int id) {
 		Cane c = di(p, id);
 		if (c == null) {
+			return;
+		}
+		if (fuori((ServerLevel) p.level(), c)) {
+			Vita.sotto(p, ChatFormatting.GRAY, "rifugio.gia_fuori", nome(c));
 			return;
 		}
 		if (!Compagno.presta(p, c.manto(), nome(c), who -> {
@@ -182,8 +193,11 @@ final class Canile {
 			if (out != null && out.prestato != null && out.fatta && Math.hypot(p.getX() - at.x(), p.getZ() - at.z()) < 9) {
 				Compagno.torna(p);
 				Vita.scrive(p, ChatFormatting.GREEN, "rifugio.riportato", out.nome);
-				for (CittadinoEntity e : Giornate.chi(city, m)) {
-					Vita.affetto(p, e.resident(), 2);
+				if (PASSEGGIATO.getOrDefault(p.getUUID(), -1L) != day) { // the second walk of the day is for the dog
+					PASSEGGIATO.put(p.getUUID(), day);
+					for (CittadinoEntity e : Giornate.chi(city, m)) {
+						Vita.affetto(p, e.resident(), 2);
+					}
 				}
 				Giornate.compiuta(p, LUOGO, day);
 			}
@@ -198,7 +212,7 @@ final class Canile {
 		List<Momento.Pezzo> boxes = m.pezzi().stream().filter(z -> z.nome().equals("box_canile")).toList();
 		for (int k = 0; k < Math.min(four.size(), boxes.size()); k++) {
 			Cane c = four.get(k);
-			boolean out = ANDATI.contains(c.id()) || city.players().stream().anyMatch(p -> Compagno.fuori(p) != null && Compagno.fuori(p).prestato != null && Compagno.fuori(p).manto == c.manto());
+			boolean out = ANDATI.contains(c.id()) || fuori(city, c);
 			Passo w = CANI.get(k);
 			if (out) {
 				if (w != null) {

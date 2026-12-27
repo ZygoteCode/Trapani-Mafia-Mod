@@ -53,8 +53,16 @@
 - **Il corteo degli sposi**: quattro macchine, tutti i clacson, e la strada che applaude.
 - **La corsa del lungomare**, una domenica di giugno alle dieci: undici avversari e il tuo fiato. Oppure stai al tavolo dell'acqua.
 - **La gita dell'ultimo anno**: il professore conta ventidue, ventuno, ventitré. Presta gli occhi.
+- **La dama alla Villa**: due tavoli sotto gli alberi. Si gioca all'italiana, chi può mangiare deve. Più vinci, più l'altro si sveglia.
+- **Un campo di bocce sul prato della Villa Margherita.** In città non ce n'era uno.
+- **Verde, gialla, rossa**: le bandiere dei lidi dicono com'è il mare. Al terzo fischio decide un'onda.
+- **La scuola di vela**: tre lezioni sulla carta. Controvento, dritto, non si va. A settembre arrivano le barche d'epoca.
+- **Il quaderno di pesca**: accovacciati e appoggia la canna a terra. Il più grande di ogni specie, e che cosa è di stagione.
+- **Due prezzi sul totem**, davanti a ogni distributore: da soli e serviti.
+- **D'inverno la città è di chi ci abita**: meno valigie, ricordini chiusi, i vecchi al sole di mezzogiorno. D'estate lucine, sedie, e qualcuno che chiede dov'è il mare.
 - **Nel calendario**: arrotino, rigattiere, laurea, notte degli esami, luminarie, raduno delle macchine di una volta, la granita del mattino.
 - **Corretto**: pompe di benzina, buche delle lettere, armadietti dei pacchi, varchi, cassonetti, cartelli della pulizia strade e bacheche non venivano mai messi a terra. Adesso arrivano, anche nei mondi già cominciati.
+- **Corretto**: al banco del corallo il ciondolo lo giudica il server, dai gesti, e non più lo schermo di chi gioca. I lidi non risultano più aperti a gennaio.
 
 ### La notte di San Silvestro (fase 31)
 - **Stelline, fontane, razzetti, batterie**: trentotto articoli con nomi, scatole ed etichette nostre. Si comprano dal 26 al 31 da Mastro Peppe, Donna Ninfa e Don Vituzzu. Da quando si apre alle sette di sera, poi si va a cena.

@@ -53,22 +53,36 @@ Si va da chi gioca e gli si chiede il posto. I campi sono **447, quelli veri del
 - **Un tasto fa, l'altro cambia idea**: attacca e usa, con in mezzo un cerchio che si chiude. Quanto è largo il momento giusto lo sceglie ognuno.
 - Gli altri si adattano alle ultime cinque partite: chi perde sempre trova qualcuno più comprensivo.
 - **Il primato del quartiere** comincia con quello di qualcuno che abita lì, e batterlo vale due righe sulla Gazzetta.
-- Il server decide, lo schermo di chi gioca rifà la stessa fisica: la palla non salta.
+- Il server decide, lo schermo di chi gioca rifà la stessa fisica: la palla non salta. Vale anche al banco del corallo: lo schermo manda i gesti, il ciondolo lo giudica il server.
+- **Un campo di bocce è nostro** (`campi_nostri.json`): sul prato della Villa Margherita. Nella mappa, in città, non ce n'era nemmeno uno.
 
-## Il mare [AD-73, NC3-111, 112, 118, 119]
+## Il mare [AD-21, 40, 73, NC3-111, 112, 118, 119]
 
 - **Un remo nella regata**: il timoniere dà la voce, si tira in quattro.
 - **La cialoma**: un vecchio della tonnara la insegna ai bambini. La rete che sale è vuota: si mostra come si tirava, poi si racconta perché è finita. Parole e melodia sono nostre, e c'è scritto.
-- **La pesca dal molo**: che cosa abbocca dipende da posto, ora, mese e mare. Sotto misura si libera; più di cinque chili al giorno no; non si vende, si cucina o si regala.
+- **La pesca dal molo**: che cosa abbocca dipende da posto, ora, mese e mare. Sotto misura si libera; più di cinque chili al giorno no; non si vende, si cucina o si regala. Il quaderno si apre appoggiando la canna a terra, accovacciati.
+- **Le bandiere dei lidi**: verde, gialla, rossa, come sulle spiagge italiane dal 2025. Le decide il mare delle dodici, lo stesso dell'app Meteo; le dicono anche la radio e la Gazzetta. Con la gialla si resta dove si tocca, con la rossa non si entra: al terzo fischio un'onda riporta a riva. Nessuno affoga.
+- **La scuola di vela**: d'estate, martedì, giovedì e sabato mattina. Tre lezioni sulla carta: vento di fianco, boa controvento, triangolo con il vento che gira. Il numero minimo di bordi è calcolato. A fine settembre, la settimana della vela, con due schede sulle regate del 2005.
 
-## Strada, circoli, bambini [AD-22, 34, 35, 44, 46, 67, 76]
+## Strada, circoli, bambini [AD-22, 34, 35, 43, 44, 46, 67, 76]
 
 Campana, nascondino e figurine («Facce da Corso», ventiquattro, e la tredici non si trova); tombola e valzer al centro anziani; la conta dei fenicotteri con il binocolo; il tamburo della banda, cinque marce; una commedia nostra in un atto, «U lustru astutatu», con una parte per chi la vuole; la giornalista della TV con la domanda del giorno, in onda alle 19:30; il raduno delle macchine di una volta. In calendario anche arrotino, rigattiere, laurea, notte degli esami, luminarie.
+
+**La dama** ha due tavoli alla Villa, dal lunedì al sabato. Regole italiane: chi può mangiare deve, e deve prendere il più possibile. L'avversario pensa quanto si pensa a quell'età, e si sveglia un poco a ogni partita persa.
+
+## La città d'estate e d'inverno [AD-24]
+
+Una curva sola (`DailyEvents.turisti`, da 0 a 1 secondo il mese) decide quanta gente viene da fuori: due comitive al giorno a gennaio, dieci ad agosto, qualcuna in più a Pasqua e per la festa.
+
+- **I negozi di ricordini** da novembre a marzo sono chiusi quasi a metà («Chiuso per inverno: si riapre con le rondini»); d'estate aprono anche la domenica, fino alle dieci di sera.
+- **I lidi** sono aperti solo nella stagione dei bagni: prima risultavano aperti tutto l'anno.
+- **Due giornate**: le lucine in piazza da giugno a settembre, i vecchi al sole di mezzogiorno d'inverno.
+- C'erano già: botteghe stagionali nei paesi, ferie d'agosto, bar che d'estate chiudono a mezzanotte, voli e aliscafi in più.
 
 ## Motori [AD-15, 16, 17, 20, NC3-123, 124]
 
 - **Il pieno, un gesto alla volta**: tappo, erogatore, litri, tappo. Oppure si resta seduti: arriva chi ci lavora, fa lui e pulisce il vetro. Costa quindici centesimi in più al litro. Tutto si può saltare.
-- **Il prezzo cambia ogni giorno**, di un decimo in più o in meno; si parte da quello della Sicilia a dicembre 2026.
+- **Il prezzo cambia ogni giorno**, di un decimo in più o in meno; si parte da quello della Sicilia a dicembre 2026. Davanti a ogni distributore un totem dice i due prezzi: da soli e serviti.
 - **Il sabato mattina** cercano una mano alla pompa: sei clienti, e chi si ferma al centesimo prende la mancia.
 - **Revisione, polizza, bollo** nell'app Mezzi: senza polizza il mezzo resta dov'è, al posto di blocco si paga. La revisione è una prova di frenata.
 - **Il meccanico** dice che cos'ha il mezzo, pezzo per pezzo. Si può fare tutto, solo l'urgente, dare una mano, o pagare di più per averlo subito.
@@ -123,6 +137,28 @@ La sala colloqui: un tavolo, un orologio, mezz'ora che passa come le altre. Vien
 Il nome sulla Gazzetta si cambia con `/trapani gazzetta nome true|false`.
 
 Gli ultimi due di `everyday` valgono per lo schermo di ciascuno.
+
+## Scelte prese, da confermare
+
+Le otto domande dello studio e le altre decisioni, ognuna con la risposta che c'è adesso nel codice.
+
+| domanda | risposta |
+|---|---|
+| Uffici veri con il loro nome? | Sì gli uffici pubblici; CAF, rifugio, veterinario, linea di casa, sindacato e squadre sono inventati |
+| File lunghe come nella vita? | No: brevi, si possono saltare, e si spengono (`everyday.queues`) |
+| Acqua e luce che mancano? | Sì, ma un'ora e senza danni |
+| Riti di famiglia per tutti? | Comunioni e cresime solo dove si crede; i presepi per tutti |
+| Animali di casa? | Due al massimo; seguono, mettono il muso, non muoiono |
+| Lavoro stagionale? | Un sistema vero, con il contratto: c'era già |
+| Sangue e farmacia di turno? | Stanno con la sanità (fase 27) |
+| La carta d'identità scaduta ferma qualcosa? | Notaio e autoscuola, fino alla ricevuta; si spegne (`everyday.documents`) |
+| Chi gioca può essere raggirato, o raggirare? | No, mai: la telefonata alla signora non riesce |
+| Soldi nello sport? | Nessuno. Il primato vale due righe sul giornale |
+| Cintura nera? | Non la dà un gioco |
+| Il nome di chi gioca sulla Gazzetta? | Solo con un sì, che si può ritirare |
+| Senza polizza? | Il mezzo resta dov'è; si spegne (`vehicles.papers`) |
+| Il pesce pescato? | Si cucina o si regala, non si vende |
+| Bandiera rossa? | Nessuno affoga: tre fischi e un'onda |
 
 ## Che cosa non sappiamo
 

@@ -38,9 +38,20 @@ public final class PaginaVista {
 						g.fill(x, y, x + 8, y + 8, SOFT);
 						g.fill(x + 1, y + 1, x + 7, y + 7, 0xFF000000 | Integer.parseInt(v.azione().substring(1), 16));
 					}
-					int next = testo(g, font, v.testo(), x + mark, y, w - wide - 6 - mark, GREY);
-					Talianu.text(g, font, v.valore(), x + w - wide, y, INK, false);
-					y = next + 1;
+					int room = w - wide - 6 - mark;
+					if (room < w / 3 && font.width(v.testo()) > room) { // no room beside the name: the figure has a line of its own
+						y = testo(g, font, v.testo(), x + mark, y, w - mark, GREY);
+						if (wide > w) {
+							y = testo(g, font, v.valore(), x + 8, y, w - 8, INK) + 1;
+						} else {
+							Talianu.text(g, font, v.valore(), x + w - wide, y, INK, false);
+							y += 11;
+						}
+					} else {
+						int next = testo(g, font, v.testo(), x + mark, y, room, GREY);
+						Talianu.text(g, font, v.valore(), x + w - wide, y, INK, false);
+						y = next + 1;
+					}
 				}
 				case TASTO -> {
 					List<net.minecraft.util.FormattedCharSequence> lines = font.split(v.testo(), w - 8);

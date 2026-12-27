@@ -46,6 +46,9 @@ public final class Bollettino {
 		if (Mari.oggi(Mari.of("egadi"), s.giorno) != Mari.Esito.PARTE) {
 			out.add(Component.translatable(KEY + "mare"));
 		}
+		if (it.trapanimafia.core.DailyEvents.bathing(s.giorno)) { // the flags of the beaches (phase 32 [AD-21])
+			out.add(Component.translatable(KEY + "bandiera." + it.trapanimafia.world.live.Lidi.bandiera(s.giorno).name().toLowerCase(java.util.Locale.ROOT)));
+		}
 		out.add(Component.translatable(KEY + "chiude." + Math.floorMod(s.giorno, 4L)));
 		return out;
 	}

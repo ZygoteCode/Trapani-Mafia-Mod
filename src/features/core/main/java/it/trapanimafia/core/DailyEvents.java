@@ -113,4 +113,11 @@ public final class DailyEvents {
 		forced = event;
 		forcedDay = day;
 	}
+
+	/** How much the town is that of who lives there and how much that of who visits it, from 0 in January to 1 in August (phase 32 [AD-24]). */
+	public static double turisti(long day) {
+		int month = it.trapanimafia.core.provincia.Tempo.mese(day);
+		double summer = Math.exp(-Math.pow((month - 8) / 1.7, 2)), spring = 0.35 * Math.exp(-Math.pow((month - 5) / 1.3, 2)), christmas = month == 12 ? 0.16 : 0;
+		return Math.min(1, 0.06 + summer + spring + christmas);
+	}
 }

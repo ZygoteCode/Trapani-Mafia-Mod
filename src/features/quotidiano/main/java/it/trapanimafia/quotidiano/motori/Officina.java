@@ -133,10 +133,10 @@ final class Officina {
 	/** He keeps it; paid now, less what has been earned with one's own hands. */
 	private static void affida(ServerPlayer p, VehicleEntity v, List<Guasti.Voce> what, int right) {
 		long cost = Math.round(Guasti.costo(what) * (1 - Guasti.AIUTO * right));
-		if (what.isEmpty() || !paga(p, cost)) {
+		MinecraftServer server = p.level().getServer();
+		if (what.isEmpty() || preso(server, v.getUUID()) != null || !paga(p, cost)) { // one that is on the bench already is not left there twice
 			return;
 		}
-		MinecraftServer server = p.level().getServer();
 		int minutes = TrapaniConfig.get().everyday.queues ? Math.max(8, Math.round(Guasti.minuti(what) * (1 - 0.15f * right))) : 0;
 		if (minutes == 0) {
 			v.mend(Guasti.punti(what));

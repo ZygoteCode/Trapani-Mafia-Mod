@@ -73,14 +73,19 @@ final class AlBuio implements DialogueOptions.Provider {
 
 	/** Every second. */
 	static void tick(ServerLevel city, long day, double hour) {
+		for (Map.Entry<UUID, Ora> e : Map.copyOf(ORE).entrySet()) { // whoever has left the world in the dark
+			if (city.getPlayerByUUID(e.getKey()) == null) {
+				ORE.remove(e.getKey());
+				rientrano(e.getValue());
+			}
+		}
 		for (ServerPlayer p : city.players()) {
 			boolean dark = Corrente.manca(p.getX(), p.getZ(), day, hour);
 			Ora o = ORE.get(p.getUUID());
 			if (!dark) {
 				if (o != null) {
 					ORE.remove(p.getUUID());
-					o.porte.forEach(d -> Custodi.lascia(KEY + d[0] + "/" + d[1]));
-					CON_CONO.clear();
+					rientrano(o);
 					if (!Corrente.manca(p.getX(), p.getZ(), o.giorno, hour) && o.detto) {
 						Vita.sotto(p, ChatFormatting.YELLOW, "buio.torna");
 						Vita.suona(p, it.trapanimafia.quotidiano.QuotidianoSuoni.AH, 0.8f, 1);
@@ -114,6 +119,16 @@ final class AlBuio implements DialogueOptions.Provider {
 				Vita.sotto(p, ChatFormatting.WHITE, "buio.coni", o.coni, (o.squaglia - city.getGameTime()) / 20);
 			}
 		}
+	}
+
+	/** Those who had come down for somebody go in again, but for the ones who are still down for somebody else. */
+	private static void rientrano(Ora o) {
+		for (int[] d : o.porte) {
+			if (ORE.values().stream().noneMatch(q -> q.porte.stream().anyMatch(b -> b[0] == d[0] && b[1] == d[1]))) {
+				Custodi.lascia(KEY + d[0] + "/" + d[1]);
+			}
+		}
+		CON_CONO.removeAll(o.serviti);
 	}
 
 	/** The people of the doors about here come down, with their candles. */

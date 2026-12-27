@@ -67,7 +67,7 @@ final class Cabina {
 		if (DENTRO.contains(p.getUUID())) {
 			return;
 		}
-		if (!EconomyService.pay(p, PREZZO, "trapani_mafia.ledger.fototessere", "")) {
+		if (EconomyService.wallet(p).total() < PREZZO) {
 			Vita.sotto(p, ChatFormatting.YELLOW, "cabina.soldi");
 			return;
 		}
@@ -85,6 +85,10 @@ final class Cabina {
 		TrapaniScheduler.later(130, server -> {
 			DENTRO.remove(p.getUUID());
 			if (p.hasDisconnected()) {
+				return;
+			}
+			if (!EconomyService.pay(p, PREZZO, "trapani_mafia.ledger.fototessere", "")) { // paid when they come out
+				Vita.sotto(p, ChatFormatting.YELLOW, "cabina.soldi");
 				return;
 			}
 			ItemStack photos = new ItemStack(BuiltInRegistries.ITEM.getValue(TrapaniIds.id("foto_tessera")));

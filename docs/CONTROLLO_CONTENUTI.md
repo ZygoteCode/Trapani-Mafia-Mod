@@ -84,6 +84,7 @@ Le cinque domande della sezione 5.7 dello studio [MAFIA_E_ANTIMAFIA.md](studi/MA
 | La tonnara mostra la mattanza? | No: la rete sale vuota; parole e melodia sono nostre ed è scritto | `Cialoma` (codice); una persona: _da fare_ |
 | Agli animali può succedere qualcosa? | No: mettono il muso, tornano sempre, nessuno viene soppresso | `AnimaliTest.itSulksAndNothingWorse` |
 | In istituto passa qualcosa di mano, o un messaggio libero? | No: si sceglie tra cose scritte, e niente si consegna | `PromessaTest.theRoom` |
+| Con la bandiera rossa si può affogare? | No: tre fischi, poi un'onda riporta a riva | `Bandiere` (codice) |
 | Il pesce si vende? | No: si cucina o si regala; sotto misura si libera | `PescaTest`, `CucinaTest` |
 | Ci sono marchi o nomi veri? | No: CAF, rifugio, veterinario, benzina sono nostri; cercati sul web il 27 dicembre 2026 | `ContenutiTest`; una persona: _da fare (nome, data)_ |
 | Recensioni e chat parlano di qualcuno di vero? | No: vento, fila, parcheggio e posti del gioco; nessun negozio vero, nessuna persona | `Stelle.COSE`, `VociTest`; una persona: _da fare_ |

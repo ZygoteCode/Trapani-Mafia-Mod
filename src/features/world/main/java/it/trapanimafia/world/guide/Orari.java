@@ -1,6 +1,7 @@
 package it.trapanimafia.world.guide;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.DailyEvents;
 import it.trapanimafia.core.SanSilvestro;
 import it.trapanimafia.world.city.CityEnums.PoiKind;
 
@@ -54,7 +55,7 @@ public final class Orari {
 			case THEATRE, CINEMA -> new double[] {17, 24};
 			case PLACE_OF_WORSHIP -> new double[] {7.5, 12.5, 16.5, 20};
 			case GYM, SPORTS_CENTRE -> sunday ? NEVER : new double[] {8, 22};
-			case BEACH_RESORT -> new double[] {8, 20};
+			case BEACH_RESORT -> DailyEvents.bathing(day) ? new double[] {8, 20} : NEVER; // the rest of the year the cabins are in a shed
 			case FUEL -> new double[] {6, 22};
 			case HOTEL, GUEST_HOUSE, HOSPITAL, POLICE, FIRE_STATION, PRISON, ATM, FERRY_TERMINAL, TRAIN_STATION, BUS_STATION, MARINA -> ALWAYS;
 			default -> null;

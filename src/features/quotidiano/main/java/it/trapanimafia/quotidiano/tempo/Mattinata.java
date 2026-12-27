@@ -55,7 +55,7 @@ final class Mattinata {
 		w.testo(Component.translatable(T + passo + (passo == 3 ? "." + story : ""), name));
 		int[] order = ordine();
 		for (int k = 0; k < 3; k++) {
-			w.tasto(Component.translatable(T + passo + ".scelta." + order[k]), Assistenti.KIND + ":" + k);
+			w.tasto(Component.translatable(T + passo + ".scelta." + order[k], name), Assistenti.KIND + ":" + k);
 		}
 		return w.pagina(Assistenti.KIND);
 	}

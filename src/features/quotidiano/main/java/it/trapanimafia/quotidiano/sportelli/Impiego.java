@@ -200,7 +200,7 @@ final class Impiego implements DialogueOptions.Provider {
 		if (r.profession() != Profession.DISOCCUPATO || c == null) {
 			return false;
 		}
-		Resident with = c.residents().stream().filter(o -> o.alive && o.profession().works() && o.work().poiRef() != 0 && switch (o.profession()) {
+		Resident with = c.residents().stream().filter(o -> o.alive && o.work() != null && o.profession().works() && o.work().poiRef() != 0 && switch (o.profession()) {
 			case BARISTA, RISTORATORE, PANETTIERE, PASTICCERE, COMMERCIANTE, FRUTTIVENDOLO, ALBERGATORE, MECCANICO -> true;
 			default -> false;
 		} && o.profession().suits(r.identity().female(), r.identity().age())).min(Comparator.comparingDouble(o -> Math.hypot(o.work().x() - r.home().doorX(), o.work().z() - r.home().doorZ()) + Math.floorMod(CityHash.mix(o.id().getLeastSignificantBits()), 400L)))

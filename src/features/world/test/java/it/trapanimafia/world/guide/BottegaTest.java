@@ -1,6 +1,7 @@
 package it.trapanimafia.world.guide;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.DailyEvents;
 import it.trapanimafia.core.provincia.Tempo;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.city.CityEnums.PoiKind;
@@ -42,6 +43,31 @@ class BottegaTest {
 		System.out.println("  botteghe: " + why + " su " + days);
 		assertTrue(why.get(Motivo.NESSUNO) > days * 85 / 100);
 		assertTrue(why.get(Motivo.LUTTO) < days / 100);
+	}
+
+	/** In summer the town belongs to who comes, in winter to who lives there (phase 32 [AD-24]). */
+	@Test
+	void theTownOfSummerAndThatOfWinter() {
+		int shut = 0, winter = 0, sundays = 0, open = 0;
+		for (long d = 28; d < 56; d++) {
+			int m = Tempo.mese(d);
+			assertEquals(DailyEvents.bathing(d), Orari.of(PoiKind.BEACH_RESORT, d).length > 0, "the cabins, day " + d);
+			for (long ref = 1; ref < 200; ref++) {
+				Giorno g = Bottega.di(PoiKind.GIFT, ref * 7_919L, d, false);
+				if (m <= 3 || m == 11) {
+					winter++;
+					shut += g.motivo() == Motivo.STAGIONE ? 1 : 0;
+				} else {
+					assertTrue(g.motivo() != Motivo.STAGIONE, "shut for the winter in month " + m);
+				}
+				if (CityCalendar.weekday(d) == 6 && Bottega.estate(d)) {
+					sundays++;
+					open += g.ore().length > 0 && g.ore()[g.ore().length - 1] >= 22 ? 1 : 0;
+				}
+			}
+		}
+		assertTrue(shut > winter * 35 / 100 && shut < winter * 55 / 100, "shut in winter: " + shut + " of " + winter);
+		assertTrue(sundays > 0 && open > sundays * 9 / 10, "open on a summer Sunday: " + open + " of " + sundays);
 	}
 
 	@Test

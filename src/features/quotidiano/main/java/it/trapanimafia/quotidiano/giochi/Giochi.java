@@ -28,9 +28,11 @@ public final class Giochi {
 		Giornate.gioco("copione", Copione::prova);
 		Giornate.gioco("recita", Copione::recita);
 		Giornate.gioco("strumento", Strumento::comincia);
+		it.trapanimafia.quotidiano.circoli.InDama.register();
 	}
 
 	public static void secondo(ServerLevel city, long day, double hour) {
+		it.trapanimafia.quotidiano.circoli.InDama.secondo(city);
 		InStrada.secondo(city, day, hour);
 	}
 
@@ -41,6 +43,7 @@ public final class Giochi {
 	}
 
 	public static void clear() {
+		it.trapanimafia.quotidiano.circoli.InDama.clear();
 		Campana.clear();
 		Nascondino.clear();
 		Fenicotteri.clear();

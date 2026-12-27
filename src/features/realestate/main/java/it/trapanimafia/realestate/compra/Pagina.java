@@ -24,6 +24,24 @@ public record Pagina(String id, List<Voce> voci) {
 				ComponentSerialization.STREAM_CODEC, Voce::testo, ComponentSerialization.STREAM_CODEC, Voce::valore, ByteBufCodecs.stringUtf8(64), Voce::azione, Voce::new);
 	}
 
+	/** What its buttons and the places of its drawings ask for. */
+	public java.util.Set<String> azioni() {
+		java.util.Set<String> all = new java.util.HashSet<>();
+		for (Voce v : voci) {
+			if (v.tipo == Tipo.TASTO) {
+				all.add(v.azione);
+			} else if (v.tipo == Tipo.DISEGNO) {
+				all.addAll(Disegno.azioni(v.testo.getString()));
+			}
+		}
+		return all;
+	}
+
+	/** Whether what is asked for is among them; one that ends with a star takes what has been written. Pure. */
+	public static boolean offre(java.util.Set<String> all, String asked) {
+		return all.contains(asked) || all.stream().anyMatch(a -> a.endsWith("*") && asked.startsWith(a.substring(0, a.length() - 1)));
+	}
+
 	public static final int MASSIMO = 96;
 	public static final StreamCodec<RegistryFriendlyByteBuf, Pagina> CODEC = StreamCodec.composite(ByteBufCodecs.stringUtf8(32), Pagina::id, Voce.CODEC.apply(ByteBufCodecs.list(MASSIMO)), Pagina::voci, Pagina::new);
 	public static final Pagina VUOTA = new Pagina("", List.of());

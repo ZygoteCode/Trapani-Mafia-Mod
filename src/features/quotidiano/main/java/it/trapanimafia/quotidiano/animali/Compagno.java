@@ -139,7 +139,9 @@ final class Compagno {
 		} else {
 			list.add(new Scelte.Opzione(t(out.seduto ? "scelta.vieni" : "scelta.seduto"), who -> {
 				out.seduto = !out.seduto;
-				verso(who, out.passo.corpo, cat);
+				if (out.passo != null) { // it may have got into a car meanwhile
+					verso(who, out.passo.corpo, cat);
+				}
 			}));
 		}
 		list.add(new Scelte.Opzione(t("scelta.carezza"), who -> carezza(who, id, lent, cat, out)));

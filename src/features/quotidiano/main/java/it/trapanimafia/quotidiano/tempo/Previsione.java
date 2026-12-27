@@ -36,8 +36,10 @@ public final class Previsione {
 	public record Quarto(int da, Wind vento, int pioggia, Mare mare) {
 	}
 
-	/** How sure one is of today, of tomorrow, and so on. */
+	/** How sure one is of today, of tomorrow, and so on: as often as it turns out to be so. */
 	static final int[] FIDUCIA = {100, 97, 90, 74, 60};
+	/** How often the weather that is told is really that of the day. The other times it is that of another year, that four times in ten nobody could tell from it: together they make what is said above. */
+	private static final int[] GIUSTA = {100, 95, 84, 58, 35};
 	public static final int GIORNI = FIDUCIA.length;
 
 	private Previsione() {
@@ -47,7 +49,7 @@ public final class Previsione {
 	public static Giorno di(long today, int ahead) {
 		int k = Math.clamp(ahead, 0, GIORNI - 1);
 		long day = today + k;
-		boolean right = Math.floorMod(CityHash.mix(day * 0x9E3779B97F4A7C15L + k * 0x71L), 100L) < FIDUCIA[k];
+		boolean right = Math.floorMod(CityHash.mix(day * 0x9E3779B97F4A7C15L + k * 0x71L), 100L) < GIUSTA[k];
 		// a mistake is a day that has been, at this time of the year, another year
 		long said = right ? day : day + CityCalendar.CYCLE * (1 + Math.floorMod(CityHash.mix(day * 31 + k), 40L));
 		Tempo.Giorno w = Tempo.di(said);

@@ -78,6 +78,9 @@ abstract class Incontro {
 	private String turno = "";
 	private ServerLevel citta;
 	private long riprende = 0;
+	/** Since when one of us has been waiting for somebody who does not come; for how long one waits. */
+	private long manca = -1;
+	private static final int PAZIENZA = 400;
 	private boolean aperta;
 	/** What there is to know now, and until when. */
 	private Component parola = Component.empty();
@@ -346,11 +349,22 @@ abstract class Incontro {
 			ready &= p.pronto();
 		}
 		if (!ready) {
+			manca = !conGiocatori() ? -1 : manca < 0 ? now : manca;
 			if (aperta && now % 40 == 0 && !conGiocatori()) {
 				chiudi(now);
+			} else if (manca >= 0 && now - manca > PAZIENZA) { // nobody to play with today: one is not held there
+				manca = -1;
+				for (Posto p : posti) {
+					if (p.p != null) {
+						ServerPlayer who = p.p;
+						esce(p, false);
+						Vita.scrive(who, ChatFormatting.GOLD, "sport.manca_gente");
+					}
+				}
 			}
 			return;
 		}
+		manca = -1;
 		if (!aperta) {
 			if (now < riprende) {
 				return;

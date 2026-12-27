@@ -53,6 +53,42 @@ class RetroincastroTest {
 		assertEquals(0, Retroincastro.grade(new float[] {0, 0}), "a plate of the wrong size from a client is nothing");
 	}
 
+	/** What is judged is what the hands did, not what somebody says they did (phase 32 [NC3-344]). */
+	@Test
+	void theServerMakesItAgain() {
+		java.util.SplittableRandom luck = new java.util.SplittableRandom(8);
+		int[] grades = new int[4];
+		for (long seed = 0; seed < 200; seed++) {
+			Retroincastro.Opera o = new Retroincastro.Opera(seed);
+			java.util.List<Integer> all = new java.util.ArrayList<>();
+			int tick = 10, shaky = (int) (seed % 5);
+			while (!o.finita() && all.size() < Retroincastro.COLPI * 2) {
+				all.add(tick);
+				int late = shaky == 0 ? 0 : luck.nextInt(shaky * 2);
+				while (o.grano > o.fori[o.foro] + 0.008f || late-- > 0) { // they file until it looks right, and a little longer
+					o.lima(++tick);
+				}
+				if (tick == all.getLast()) {
+					o.lima(++tick);
+				}
+				all.add(tick);
+				o.prova();
+				tick += 5 + luck.nextInt(20);
+			}
+			int[] strokes = all.stream().mapToInt(n -> n).toArray();
+			float[] again = Retroincastro.rifatta(seed, strokes, tick);
+			assertArrayEquals(o.errori, again, "seed " + seed);
+			grades[Retroincastro.grade(again)]++;
+			assertEquals(null, Retroincastro.rifatta(seed, strokes, strokes[strokes.length - 1] - 1), "in less time than they have sat there");
+		}
+		assertTrue(grades[3] > 30, "a steady hand makes " + grades[3] + " fine pendants of 200");
+		assertTrue(grades[0] + grades[1] + grades[2] > 20, "a shaky hand does as well as a steady one");
+		assertEquals(0, Retroincastro.grade(Retroincastro.rifatta(3, new int[] {5, 2}, 100)), "backwards");
+		assertEquals(0, Retroincastro.grade(Retroincastro.rifatta(3, new int[] {5}, 100)), "half a gesture");
+		assertEquals(0, Retroincastro.grade(Retroincastro.rifatta(3, new int[] {}, 100)), "nothing at all");
+		assertEquals(0, Retroincastro.grade(Retroincastro.rifatta(3, new int[Retroincastro.COLPI * 2 + 2], 100)), "too many");
+	}
+
 	@Test
 	void theWorkshopIsInTheOldTown() {
 		CityRepository.Loaded city = CityRepository.get();

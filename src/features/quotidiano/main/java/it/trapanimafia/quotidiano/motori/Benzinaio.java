@@ -94,6 +94,7 @@ final class Benzinaio {
 
 	static void clear() {
 		TUTTI.clear();
+		Totem.clear();
 		FERMI.clear();
 		LASCIATI.clear();
 		di = null;
@@ -176,6 +177,7 @@ final class Benzinaio {
 			return;
 		}
 		pompe = Distributori.pompe(city, poi);
+		Totem.tieni(city, poi.osmRef(), pompe, day);
 		if (pompe.isEmpty() || !AllaPompa.aperto(hour) && !occupato() || InTurno.alPosto(poi.osmRef())) {
 			if (e != null) {
 				e.sciolto();
@@ -296,6 +298,9 @@ final class Benzinaio {
 
 	/** A player has said for how much. */
 	void serve(ServerPlayer p, VehicleEntity v, BlockPos pump, long amount) {
+		if (!AllaPompa.puo(p)) {
+			return;
+		}
 		cliente = p.getUUID();
 		boolean here = mezzo == v && giro != null && qui >= 0;
 		if (!here) {

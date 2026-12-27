@@ -175,6 +175,22 @@ public final class Lidi {
 	}
 
 	/** Whether people bathe on a day: the season, and no maestrale. */
+	/** The flag of a day of the season (phase 32 [AD-21]): green, yellow when one has to mind, red when nobody goes in. The colours are those of the beaches of Italy since 2025. */
+	public enum Bandiera {
+		VERDE, GIALLA, ROSSA
+	}
+
+	public static Bandiera bandiera(long day) {
+		CityWeather.Wind wind = CityWeather.of(day);
+		if (wind == CityWeather.Wind.MAESTRALE) {
+			return Bandiera.ROSSA;
+		}
+		// the same roll as the sea of the forecast: what the flag says is what the app says
+		int roll = (int) Math.floorMod(CityHash.mix(day * 0x5EAL + 11), 100L);
+		boolean storm = it.trapanimafia.core.provincia.Tempo.di(day).pioggia() >= 28;
+		return wind == CityWeather.Wind.SCIROCCO ? roll < 55 || storm ? Bandiera.GIALLA : Bandiera.VERDE : roll >= 93 || storm && roll >= 62 ? Bandiera.GIALLA : Bandiera.VERDE;
+	}
+
 	public static boolean bathing(long day) {
 		return DailyEvents.bathing(day) && CityWeather.of(day) != CityWeather.Wind.MAESTRALE;
 	}
@@ -624,7 +640,7 @@ public final class Lidi {
 				if (!here.test(new int[] {f.x, f.z})) {
 					continue;
 				}
-				Supplier<Map<BlockPos, BlockState>> blocks = f.blocks != null ? f.blocks : () -> new Pieces().add(sea ? "bandiera_mare_bianca" : "bandiera_mare_rossa", f.x, CityTerrain.groundY(f.x, f.z) + 1, f.z, s.way).blocks();
+				Supplier<Map<BlockPos, BlockState>> blocks = f.blocks != null ? f.blocks : () -> new Pieces().add("bandiera_mare_" + bandiera(day).name().toLowerCase(java.util.Locale.ROOT), f.x, CityTerrain.groundY(f.x, f.z) + 1, f.z, s.way).blocks();
 				out.add(new SetUps.SetUp(s.id(f.name), f.x, f.z, 0, 24, blocks).vicino(2));
 			}
 			for (Umbrella u : s.umbrellas) {

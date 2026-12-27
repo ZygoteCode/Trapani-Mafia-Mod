@@ -115,7 +115,7 @@ public final class Lavagnette {
 	static String quale(Poi shop, long day) {
 		Bottega.Giorno g = Bottega.di(shop.kind(), shop.osmRef(), day);
 		return switch (g.motivo()) {
-			case FERIE -> "ferie";
+			case FERIE, STAGIONE -> "ferie";
 			case LUTTO -> "lutto";
 			case RIPOSO -> "riposo";
 			case TURNO -> "turno";

@@ -60,23 +60,22 @@ public final class Bottega implements DialogueOptions.Provider {
 		}
 	}
 
-	/** Client -> server: how each bead went into its hole (NaN where none holds). */
-	public record Lavoro(long seed, float[] errors) implements CustomPacketPayload {
+	/** Client -> server: when the file was taken up and put down, tick by tick; not how it went, which is worked out here (phase 32 [NC3-344]). */
+	public record Lavoro(long seed, int[] strokes) implements CustomPacketPayload {
 		public static final Type<Lavoro> TYPE = new Type<>(TrapaniIds.id("corallo_lavoro"));
 		public static final StreamCodec<RegistryFriendlyByteBuf, Lavoro> CODEC = StreamCodec.of((buf, l) -> {
 			buf.writeLong(l.seed);
-			buf.writeVarInt(l.errors.length);
-			for (float e : l.errors) {
-				buf.writeFloat(e);
+			buf.writeVarInt(l.strokes.length);
+			for (int t : l.strokes) {
+				buf.writeVarInt(t);
 			}
 		}, buf -> {
 			long seed = buf.readLong();
-			int n = Math.min(Retroincastro.HOLES, buf.readVarInt());
-			float[] e = new float[n];
-			for (int k = 0; k < n; k++) {
-				e[k] = buf.readFloat();
+			int[] all = new int[Math.clamp(buf.readVarInt(), 0, Retroincastro.COLPI * 2)];
+			for (int k = 0; k < all.length; k++) {
+				all[k] = buf.readVarInt();
 			}
-			return new Lavoro(seed, e);
+			return new Lavoro(seed, all);
 		});
 
 		@Override
@@ -89,8 +88,11 @@ public final class Bottega implements DialogueOptions.Provider {
 	public static volatile java.util.function.BiConsumer<ServerPlayer, Integer> fatto = (p, grade) -> {
 	};
 
-	/** Who is at the bench now, with which seed. */
-	private static final Map<UUID, Long> AT_THE_BENCH = new HashMap<>();
+	/** Who is at the bench now: with which seed, since when by the clock on the wall, that a slow server does not slow down. */
+	private record Posto(long seed, long da) {
+	}
+
+	private static final Map<UUID, Posto> AT_THE_BENCH = new HashMap<>();
 	private static UUID master;
 	private static Object masterOf;
 
@@ -199,7 +201,7 @@ public final class Bottega implements DialogueOptions.Provider {
 				take(p, CORALLO);
 				take(p, LAMINA);
 				long seed = p.getRandom().nextLong();
-				AT_THE_BENCH.put(p.getUUID(), seed);
+				AT_THE_BENCH.put(p.getUUID(), new Posto(seed, net.minecraft.util.Util.getMillis()));
 				ServerPlayNetworking.send(p, new Banco(seed, r.fullName()));
 				return DialogueOptions.Reply.of(Dialogue.say(npc, r, p, "corallo_banco", null).orElse(null));
 			}
@@ -211,11 +213,11 @@ public final class Bottega implements DialogueOptions.Provider {
 
 	/** The work is over: the pendant, as good as it came; nothing if too many beads were lost. */
 	private static void done(ServerPlayer p, Lavoro l) {
-		Long seed = AT_THE_BENCH.remove(p.getUUID());
-		if (seed == null || seed != l.seed()) {
+		Posto at = AT_THE_BENCH.remove(p.getUUID());
+		if (at == null || at.seed != l.seed()) {
 			return;
 		}
-		int grade = Retroincastro.grade(l.errors());
+		int grade = Retroincastro.grade(Retroincastro.rifatta(at.seed, l.strokes(), (net.minecraft.util.Util.getMillis() - at.da) / 50 + 60));
 		if (grade == 0) {
 			p.sendSystemMessage(Component.translatable("trapani_mafia.corallo.niente").withStyle(ChatFormatting.GRAY));
 			return;

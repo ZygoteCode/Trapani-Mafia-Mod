@@ -10,6 +10,7 @@ import it.trapanimafia.quotidiano.sport.Filo.Modo;
 import it.trapanimafia.quotidiano.sport.Filo.Palla;
 import it.trapanimafia.quotidiano.sport.Filo.Quadro;
 import it.trapanimafia.residents.model.Gesto;
+import it.trapanimafia.world.TrapaniWorld;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -32,6 +33,8 @@ import java.util.UUID;
 final class TiroLibero {
 	/** One at a hoop. */
 	private static final class Prova {
+		/** The number of the body: the ball in the air is told by it. */
+		int chi;
 		Campi.Voce voce;
 		Campo meta;
 		Volo volo;
@@ -75,6 +78,7 @@ final class TiroLibero {
 				Prova n = new Prova();
 				n.voce = Campi.di(meta.id());
 				n.meta = meta;
+				n.chi = p.getId();
 				PROVE.put(p.getUUID(), n);
 				manda(p, n, p.level().getGameTime());
 			}
@@ -89,6 +93,9 @@ final class TiroLibero {
 				continue;
 			}
 			for (int side : new int[] {-1, 1}) {
+				if (side == UnoControUno.lato(v.id()) && Partite.viva(v.id())) {
+					continue; // two are playing at that one: the other hoop is free
+				}
 				Campo half = UnoControUno.meta(c, side);
 				double[] at = half.campo(p.getX(), p.getZ());
 				if (Math.hypot(at[0], at[1]) < FIN_DOVE + 1.5 && at[0] > -1) {
@@ -101,9 +108,21 @@ final class TiroLibero {
 
 	/** It is put down. */
 	static void lascia(ServerPlayer p) {
-		if (PROVE.remove(p.getUUID()) != null) {
-			ServerPlayNetworking.send(p, new Basta("solo"));
-			Corpo.libera(p);
+		Prova a = PROVE.remove(p.getUUID());
+		if (a != null) {
+			posa(p.level().getServer().getLevel(TrapaniWorld.LEVEL), a);
+			if (!p.hasDisconnected()) {
+				ServerPlayNetworking.send(p, new Basta("solo"));
+				Corpo.libera(p);
+			}
+		}
+	}
+
+	/** The ball is nobody's: whoever sees it in the air does not see it any more. */
+	private static void posa(ServerLevel city, Prova a) {
+		if (city != null && (a.volo != null || a.torna >= 0)) {
+			Palla gone = new Palla("solo/" + a.chi, 0, "economy:pallone", Modo.VIA, -1, new Volo(0, 0, 0, 0, 0, 0, Volo.G, 0));
+			city.players().forEach(o -> ServerPlayNetworking.send(o, gone));
 		}
 	}
 
@@ -149,7 +168,13 @@ final class TiroLibero {
 		for (Map.Entry<UUID, Prova> e : Map.copyOf(PROVE).entrySet()) {
 			Prova a = e.getValue();
 			if (!(city.getPlayerByUUID(e.getKey()) instanceof ServerPlayer p)) {
-				PROVE.remove(e.getKey());
+				ServerPlayer away = city.getServer().getPlayerList().getPlayer(e.getKey());
+				if (away != null) { // through a portal with the ball in hand: their hands are free again
+					lascia(away);
+				} else {
+					PROVE.remove(e.getKey());
+					posa(city, a);
+				}
 				continue;
 			}
 			if (a.volo != null && now >= a.entra) {

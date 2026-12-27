@@ -295,7 +295,7 @@ final class Biliardi {
 	}
 
 	static void tick(MinecraftServer server) {
-		for (Partita n : List.copyOf(PLAYING.values())) {
+		for (Partita n : new java.util.LinkedHashSet<>(PLAYING.values())) { // two friends are in there twice, with the same match
 			if (via(n.player, n) || n.rival != null && (n.rival.isRemoved() || n.player.level() != n.rival.level()) || n.amico != null && via(n.amico, n)) {
 				end(n);
 				continue;

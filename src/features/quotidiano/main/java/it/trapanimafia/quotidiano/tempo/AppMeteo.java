@@ -67,10 +67,11 @@ final class AppMeteo implements DialogueOptions.Provider {
 		if (g.vento() != Wind.CALMO) {
 			int c = g.vento() == Wind.SCIROCCO ? 0xB5713C : 0x4A7FA8;
 			for (int k = 0; k < 2; k++) {
-				d.linea(c, x + 4, y + 39 + 4 * k, x + 24 - 4 * k, y + 39 + 4 * k, x + 28 - 4 * k, y + 37 + 4 * k);
+				int high = y + (rain ? 37 : 34) + 4 * k;
+				d.linea(c, x + 4, high, x + 24 - 4 * k, high, x + 28 - 4 * k, high - 2);
 			}
 		}
-		d.parola(x + 3, y + 48, g.massima() + "°", 0x24262B).parola(x + 3, y + 1, name, 0x24262B);
+		d.parola(x + 3, y + 50, g.massima() + "°", 0x24262B).parola(x + 3, y + 6, name, 0x24262B);
 	}
 
 	private static String chiave(Enum<?> e) {
@@ -93,6 +94,9 @@ final class AppMeteo implements DialogueOptions.Provider {
 			if (hour < q.da() + 6) {
 				w.dato(t("quarto." + q.da() / 6), t(q.pioggia() > 0 ? "piove" : "asciutto", t("vento." + chiave(q.vento())), t("mare." + q.mare().key())));
 			}
+		}
+		if (it.trapanimafia.core.DailyEvents.bathing(day)) {
+			w.dato(t("bandiera"), t("bandiera." + chiave(it.trapanimafia.world.live.Lidi.bandiera(day))));
 		}
 		w.riga();
 		for (int k = 1; k < Previsione.GIORNI; k++) {

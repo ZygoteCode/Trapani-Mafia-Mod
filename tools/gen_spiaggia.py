@@ -147,10 +147,11 @@ def flag():
         p.box("base", (5.4, 0, 5.4), (10.6, 2, 10.6), SILVER, SIDES + " up")
         p.box("pennone", (7.5, 2, 7.5), (8.5, 32, 8.5), WHITE, SIDES)
         p.box("pennone_alto", (7.5, 32, 7.5), (8.5, 60, 8.5), WHITE, SIDES + " up")
-        for k in range(3):
-            x = 8.5 + 5 * k
-            p.box("telo_%d" % k, (x, 48 - 0.5 * k, 8), (x + 5.1, 59 - 0.5 * k, 8), R(L, u + 5 * k, v, u + 5 + 5 * k, v + 16), "north south",
-                  turn=("y", (9, -7, 8)[k], (x, 50, 8)))
+        x, z = 8.5, 8.0
+        for k in range(3):  # each begins where the one before it ends, or one sees the sea between them
+            a = (9, -7, 8)[k]
+            p.box("telo_%d" % k, (x, 48 - 0.5 * k, z), (x + 5.05, 59 - 0.5 * k, z), R(L, u + 5 * k, v, u + 5 + 5 * k, v + 16), "north south", turn=("y", a, (x, 50, z)))
+            x, z = x + 5 * math.cos(math.radians(a)), z - 5 * math.sin(math.radians(a))
         p.write()
 
 

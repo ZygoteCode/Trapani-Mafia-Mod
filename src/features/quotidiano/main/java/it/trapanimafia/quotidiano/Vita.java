@@ -60,10 +60,36 @@ public final class Vita {
 		return who == null ? null : ResidentsFeature.director().entityOf(who);
 	}
 
-	/** Somebody likes a player a little more, or a little less. */
+	/** How much more somebody can come to like a player in a day for the things of every day: nobody becomes a friend by bringing back the same book six times. */
+	static final int AL_GIORNO = 6;
+	private static long delGiorno = Long.MIN_VALUE;
+	private static final java.util.Map<String, Integer> AFFETTI = new java.util.HashMap<>();
+
+	static void clear() {
+		AFFETTI.clear();
+		delGiorno = Long.MIN_VALUE;
+	}
+
+	/** How much of it still counts for who has already had so much today; something great counts whole, once. Pure. */
+	static int conta(int had, int by) {
+		return by <= 0 ? by : Math.clamp(Math.max(AL_GIORNO, by) - had, 0, by);
+	}
+
+	/** Somebody likes a player a little more, up to so much in a day, or a little less. */
 	public static void affetto(ServerPlayer p, Resident r, int by) {
-		if (r != null) {
-			r.relation(p.getUUID()).changeAffinity(by);
+		if (r == null) {
+			return;
+		}
+		long day = giorno(p);
+		if (day != delGiorno) {
+			delGiorno = day;
+			AFFETTI.clear();
+		}
+		String who = p.getUUID() + "/" + r.id();
+		int counts = conta(AFFETTI.getOrDefault(who, 0), by);
+		if (counts != 0) {
+			AFFETTI.merge(who, Math.max(0, counts), Integer::sum);
+			r.relation(p.getUUID()).changeAffinity(counts);
 			ResidentsFeature.markDirty();
 		}
 	}

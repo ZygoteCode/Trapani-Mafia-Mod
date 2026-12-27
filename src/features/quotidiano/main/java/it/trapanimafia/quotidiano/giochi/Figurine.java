@@ -72,7 +72,7 @@ final class Figurine implements Pagine.Libro {
 		return p.getAttachedOrElse(DATO, Album.nuovo());
 	}
 
-	/** One out of a packet: the rare one, once in sixty. Pure. */
+	/** One out of a packet: the rare one, once in ninety-six. Pure. */
 	static int esce(Random r) {
 		int k = r.nextInt(TUTTE);
 		return k == RARA && r.nextInt(4) > 0 ? (k + 1 + r.nextInt(TUTTE - 1)) % TUTTE : k;

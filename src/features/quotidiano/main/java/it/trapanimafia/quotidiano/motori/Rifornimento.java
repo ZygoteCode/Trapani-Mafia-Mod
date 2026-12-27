@@ -144,6 +144,11 @@ public final class Rifornimento {
 		return importo > 0 && !mano ? Math.min(importo, cost) : cost;
 	}
 
+	/** The nozzle is let go: it does not run until somebody presses it again. */
+	public void ferma() {
+		aperta = false;
+	}
+
 	/** It ends here, whatever was left to do: who goes off in the middle pays for what has run. */
 	public void tronca() {
 		aperta = false;

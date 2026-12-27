@@ -108,12 +108,11 @@ final class Anagrafe {
 					return;
 				}
 				long price = (long) Dati.numero("sportelli", "carta", "costo");
-				if (!EconomyService.pay(p, price, "trapani_mafia.ledger.carta_identita", MieCarte.comune(p))) {
+				if (EconomyService.wallet(p).total() < price) {
 					Vita.sotto(p, ChatFormatting.YELLOW, "anagrafe.msg.soldi");
 					return;
 				}
-				p.getInventory().clearOrCountMatchingItems(s -> s.is(foto()), false, 1, p.inventoryMenu.getCraftSlots());
-				IMPRONTE.put(p.getUUID(), 0);
+				IMPRONTE.put(p.getUUID(), 0); // the photo is taken, and the money, when the fingers are done: whoever goes away before has lost nothing
 				SBAGLIATE.put(p.getUUID(), 0);
 				Pagine.apri(p, KIND + ":impronte");
 			}
@@ -165,6 +164,18 @@ final class Anagrafe {
 			return;
 		}
 		IMPRONTE.remove(p.getUUID());
+		if (!c.rinnovabile(day)) {
+			return;
+		}
+		if (!p.getInventory().contains(s -> s.is(foto()))) {
+			Vita.scrive(p, ChatFormatting.GOLD, "anagrafe.msg.foto");
+			return;
+		}
+		if (!EconomyService.pay(p, (long) Dati.numero("sportelli", "carta", "costo"), "trapani_mafia.ledger.carta_identita", MieCarte.comune(p))) {
+			Vita.sotto(p, ChatFormatting.YELLOW, "anagrafe.msg.soldi");
+			return;
+		}
+		p.getInventory().clearOrCountMatchingItems(s -> s.is(foto()), false, 1, p.inventoryMenu.getCraftSlots());
 		Carte now = c.chiede(day, MieCarte.seme(p.getUUID()));
 		MieCarte.metti(p, now);
 		timbra(p);

@@ -93,6 +93,17 @@ public final class AllaPompa {
 			}
 			return InteractionResult.PASS;
 		});
+		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> { // whoever leaves the world with the nozzle in hand pays for what has run
+			ServerPlayer p = handler.player;
+			Sessione s = ORA.get(p.getUUID());
+			if (s != null) {
+				s.r.tronca();
+				if (s.chi != null) {
+					s.chi.smette(false);
+				}
+				finisce(p, p.level().getEntity(s.auto) instanceof VehicleEntity v ? v : null, s);
+			}
+		});
 		Pagine.register(FOGLIO, new Pagine.Libro() {
 			@Override
 			public Pagina pagina(ServerPlayer p, String about) {
@@ -190,8 +201,20 @@ public final class AllaPompa {
 		return city.getBlockState(at).getBlock() instanceof it.trapanimafia.arredi.MultiArredoBlock b ? b.origin(at, city.getBlockState(at)) : at;
 	}
 
-	/** It begins. @param who does it, or null when it is the player */
+	/** Whether there is anything in the purse; whoever has nothing is told so. */
+	static boolean puo(ServerPlayer p) {
+		if (EconomyService.wallet(p).total() > 0) {
+			return true;
+		}
+		Vita.sotto(p, ChatFormatting.GOLD, "pompa.senza_soldi");
+		return false;
+	}
+
+	/** It begins. @param who does it, or null when it is the player @return null when there is no money for a drop */
 	static Sessione comincia(ServerPlayer p, VehicleEntity v, BlockPos pump, long amount, Benzinaio who) {
+		if (!puo(p)) {
+			return null;
+		}
 		long price = Carburante.price(Vita.giorno(p)) + (who == null ? 0 : Carburante.SERVITO), money = EconomyService.wallet(p).total();
 		double room = v.tank() - v.fuel();
 		long asked = amount > 0 ? Math.min(amount, money) : Math.round(room * price) > money ? money : 0;
@@ -338,6 +361,11 @@ public final class AllaPompa {
 			}
 			if (s.r.scorre()) {
 				boolean stopped = s.r.tick();
+				if (!stopped && s.r.costo() >= EconomyService.wallet(p).total()) { // the money has gone on something else meanwhile
+					s.r.ferma();
+					stopped = true;
+					Vita.sotto(p, ChatFormatting.GOLD, "pompa.senza_soldi");
+				}
 				if (city.getGameTime() % 8 == 0) {
 					city.playSound(null, s.pompa, QuotidianoSuoni.EROGA, SoundSource.BLOCKS, 0.5f, 1);
 				}

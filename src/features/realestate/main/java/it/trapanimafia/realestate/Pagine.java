@@ -18,6 +18,8 @@ public final class Pagine {
 
 	private static final Map<String, Libro> LIBRI = new HashMap<>();
 	private static final Map<UUID, String> APERTE = new HashMap<>();
+	/** What the page each of us has before them offers, as it was sent the last time: nothing else is listened to, whatever a client may say (phase 32). */
+	private static final Map<UUID, java.util.Set<String>> OFFERTE = new HashMap<>();
 
 	private Pagine() {
 	}
@@ -149,7 +151,11 @@ public final class Pagine {
 				net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(context.player(), new Foglio(di(context.player())));
 			}
 		});
-		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(s -> APERTE.clear());
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(s -> {
+			APERTE.clear();
+			OFFERTE.clear();
+		});
+		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> chiudi(handler.player));
 	}
 
 	/** A name is of one book only: two with the same one, and the page of the first would open that of the second without anybody noticing. */
@@ -169,6 +175,7 @@ public final class Pagine {
 	/** The sheet is put away: what its button has opened stays in front. */
 	public static void chiudi(ServerPlayer p) {
 		APERTE.remove(p.getUUID());
+		OFFERTE.remove(p.getUUID());
 	}
 
 	private static String kind(String name) {
@@ -181,17 +188,30 @@ public final class Pagine {
 		return k < 0 ? "" : name.substring(k + 1);
 	}
 
-	/** A button of the open page: {@code kind:action}. One of another page is not listened to. */
+	/** A button of the open page, as it was last sent: one that is not on it is not listened to. */
 	static void tasto(ServerPlayer p, String action) {
 		String open = APERTE.get(p.getUUID());
-		if (open != null && kind(open).equals(kind(action))) {
-			LIBRI.get(kind(open)).tasto(p, about(open), about(action));
+		if (open == null) {
+			return;
 		}
+		String mine = kind(open);
+		if (action.equals(mine + ":indietro") || Pagina.offre(OFFERTE.getOrDefault(p.getUUID(), java.util.Set.of()), action)) {
+			LIBRI.get(mine).tasto(p, about(open), comando(mine, action));
+		}
+	}
+
+	/** What is said to a book: the action without the name of the book. One that was written without it is said as it is (until phase 32 nobody listened to those: the builder's firm, the exam for the licence, the civil service). Pure. */
+	static String comando(String book, String action) {
+		return action.startsWith(book + ":") ? action.substring(book.length() + 1) : action;
 	}
 
 	static Pagina di(ServerPlayer p) {
 		String open = APERTE.get(p.getUUID());
 		Pagina page = open == null ? null : LIBRI.get(kind(open)).pagina(p, about(open));
-		return page == null ? Pagina.VUOTA : page;
+		if (page == null) {
+			page = Pagina.VUOTA;
+		}
+		OFFERTE.put(p.getUUID(), page.azioni());
+		return page;
 	}
 }

@@ -73,6 +73,13 @@ final class DietroIlVetro implements DialogueOptions.Provider {
 
 	static void register() {
 		DialogueOptions.register(new DietroIlVetro());
+		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> { // the chair is free again, and one may sit down again the same day
+			Turno t = TURNI.remove(handler.player.getUUID());
+			if (t != null) {
+				Custodi.lascia(chiave(handler.player, t));
+				FATTO.put(handler.player.getUUID(), -1L);
+			}
+		});
 		Pagine.register(KIND, new Pagine.Libro() {
 			@Override
 			public Pagina pagina(ServerPlayer p, String about) {

@@ -91,10 +91,10 @@ final class Corteo {
 			if (hour < from || hour > from + 0.3 || FATTE.contains(key) || city.players().stream().noneMatch(p -> Math.hypot(p.getX() - f.chiesa().x(), p.getZ() - f.chiesa().z()) < 160)) {
 				continue;
 			}
-			FATTE.add(key);
 			int[] yard = f.chiesa().sagrato();
 			CityRepository.Loaded l = CityRepository.ready(yard[0], yard[1]);
 			if (l != null) {
+				FATTE.add(key);
 				FILE.put(key, new Fila(f, key, CompletableFuture.supplyAsync(() -> via(l, yard[0], yard[1]), Util.backgroundExecutor())));
 			}
 		}

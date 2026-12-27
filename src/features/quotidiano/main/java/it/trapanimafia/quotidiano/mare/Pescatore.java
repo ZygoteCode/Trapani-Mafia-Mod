@@ -27,6 +27,7 @@ import it.trapanimafia.world.TrapaniWorld;
 import it.trapanimafia.world.city.CityEnums.AreaKind;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.ChatFormatting;
@@ -87,10 +88,30 @@ public final class Pescatore implements DialogueOptions.Provider {
 	static void register() {
 		DATO.identifier();
 		DialogueOptions.register(new Pescatore());
+		it.trapanimafia.realestate.Pagine.register(QuadernoPesca.FOGLIO, new it.trapanimafia.realestate.Pagine.Libro() {
+			@Override
+			public it.trapanimafia.realestate.compra.Pagina pagina(ServerPlayer p, String about) {
+				return QuadernoPesca.pagina(quaderno(p), Vita.giorno(p), it.trapanimafia.core.provincia.Tempo.mese(Vita.giorno(p)));
+			}
+
+			@Override
+			public void tasto(ServerPlayer p, String about, String action) {
+				// one reads it
+			}
+		});
 		Regali.anche("trapani_mafia:pescato", 7);
 		Regali.anche("trapani_mafia:pesce_arrosto", 9);
 		PescaEgadi.bilancia = p -> BILANCIA.getOrDefault(p.getUUID(), 0);
 		NewsDesk.addSpecial(day -> notizia != null && (day == delGiorno || day == delGiorno + 1) ? notizia : null);
+		UseBlockCallback.EVENT.register((player, level, hand, hit) -> { // the rod laid on the ground, crouching: the notebook; towards the water one casts all the same
+			if (!player.isSecondaryUseActive() || hit.getDirection() != net.minecraft.core.Direction.UP || !(player.getItemInHand(hand).getItem() instanceof FishingRodItem) || player.fishing != null) {
+				return InteractionResult.PASS;
+			}
+			if (player instanceof ServerPlayer p) {
+				it.trapanimafia.realestate.Pagine.mostra(p, QuadernoPesca.FOGLIO + ":");
+			}
+			return InteractionResult.SUCCESS;
+		});
 		UseItemCallback.EVENT.register((player, level, hand) -> player instanceof ServerPlayer p && level instanceof ServerLevel city && city.dimension() == TrapaniWorld.LEVEL && p.getItemInHand(hand).getItem() instanceof FishingRodItem
 				&& p.fishing == null && !lancia(city, p) ? InteractionResult.FAIL : InteractionResult.PASS);
 		LootTableEvents.MODIFY_DROPS.register((table, context, drops) -> {
@@ -103,6 +124,9 @@ public final class Pescatore implements DialogueOptions.Provider {
 			}
 		});
 	}
+
+	/** Who has already been thanked for a piece of plastic taken out of the sea. */
+	private static final it.trapanimafia.core.Oggi PLASTICA = new it.trapanimafia.core.Oggi("plastica_pescata");
 
 	static void clear() {
 		BILANCIA.clear();
@@ -190,7 +214,10 @@ public final class Pescatore implements DialogueOptions.Provider {
 		SplittableRandom luck = new SplittableRandom(p.getRandom().nextLong());
 		if (luck.nextInt(100) < 5) { // what should not be there: one takes it away
 			Vita.sotto(p, ChatFormatting.GRAY, "pesca.plastica");
-			it.trapanimafia.factions.FactionsFeature.setProfile(p, it.trapanimafia.factions.FactionsFeature.profile(p).withReputation(it.trapanimafia.factions.Profile.CITY, 1));
+			if (PLASTICA.getOrDefault(p.getUUID(), -1L) != day) { // the town says thank you once a day
+				PLASTICA.put(p.getUUID(), day);
+				it.trapanimafia.factions.FactionsFeature.setProfile(p, it.trapanimafia.factions.FactionsFeature.profile(p).withReputation(it.trapanimafia.factions.Profile.CITY, 1));
+			}
 			return null;
 		}
 		Preso f = Pesca.prende(where, hour, Tempo.mese(day), Previsione.mare(day, hour), luck);
@@ -220,6 +247,9 @@ public final class Pescatore implements DialogueOptions.Provider {
 			best.put(f.specie().id(), new Primato(f.cm(), f.grammi(), day, where.id()));
 		}
 		p.setAttached(DATO, new Quaderno(Map.copyOf(best), q.presi + 1, q.liberati, day, q.oggi(day) + f.grammi(), record && had != null ? 0 : q.racconti));
+		if (q.presi == 0) {
+			Vita.scrive(p, ChatFormatting.GRAY, "pesca.quaderno.come");
+		}
 		Vita.scrive(p, record && had != null ? ChatFormatting.GOLD : ChatFormatting.AQUA, record && had != null ? "pesca.primato" : "pesca.preso", name, chili(f.grammi()), f.cm());
 		if (f.grammi() > 1_800 && f.grammi() > f.specie().a() * 0.55) {
 			it.trapanimafia.phone.Fatti.chi(p, who -> {
@@ -255,6 +285,9 @@ public final class Pescatore implements DialogueOptions.Provider {
 		if (!q.migliori.isEmpty() && (r.activity == Activity.BAR || r.activity == Activity.FRESCO) && !r.relation(p.getUUID()).memories.contains(memoria(p, q))) {
 			out.add(new DialogueOptions.Option("pesce_grande", Component.translatable("trapani_mafia.pesca.racconta"), 42));
 		}
+		if (r.profession() == it.trapanimafia.residents.model.Profession.PESCATORE && quaderno(p).presi + quaderno(p).liberati > 0) {
+			out.add(new DialogueOptions.Option("quaderno_pesca", Component.translatable("trapani_mafia.pesca.quaderno.apri"), 43));
+		}
 	}
 
 	private static String memoria(ServerPlayer p, Quaderno q) {
@@ -264,6 +297,10 @@ public final class Pescatore implements DialogueOptions.Provider {
 	@Override
 	public DialogueOptions.Reply handle(ServerPlayer p, CittadinoEntity npc, Resident r, String id) {
 		Quaderno q = quaderno(p);
+		if (id.equals("quaderno_pesca")) {
+			it.trapanimafia.realestate.Pagine.mostra(p, QuadernoPesca.FOGLIO + ":");
+			return new DialogueOptions.Reply(null, true);
+		}
 		if (!id.equals("pesce_grande") || q.migliori.isEmpty()) {
 			return null;
 		}

@@ -106,6 +106,18 @@ public final class Disegno {
 		return all;
 	}
 
+	/** What its places to touch ask for. */
+	public static List<String> azioni(String text) {
+		List<String> all = new ArrayList<>();
+		for (int k = text.indexOf(";Z"); k >= 0; k = text.indexOf(";Z", k + 2)) {
+			int from = text.indexOf(",!", k), to = text.indexOf(';', k + 1);
+			if (from >= 0 && (to < 0 || from < to)) {
+				all.add(text.substring(from + 2, to < 0 ? text.length() : to));
+			}
+		}
+		return all;
+	}
+
 	/** The rows of a filled shape drawn so many times as large: y, from x, to x (outside). */
 	public static List<int[]> righe(int[] points, double scale) {
 		List<int[]> rows = new ArrayList<>();

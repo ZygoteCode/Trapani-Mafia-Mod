@@ -56,6 +56,9 @@ final class Curiosi {
 				continue;
 			}
 			int[][] places = POSTI.computeIfAbsent(s.tratto().road(), k -> cerca(city, s));
+			if (places.length == 0) { // no room yet, or the street is not there yet: one looks again
+				POSTI.remove(s.tratto().road());
+			}
 			for (int k = 0; k < places.length; k++) {
 				int[] at = places[k];
 				CittadinoEntity e = Custodi.tiene(city, "curioso/" + s.tratto().road() + "/" + k, 420, r -> r.faction.isEmpty() && r.identity().age() >= 66 && r.identity().age() <= 88 && !Carrozzine.usa(r), at[0], at[1], at[2], at[3], null, it.trapanimafia.personaggi.Accessorio.COPPOLA, null,

@@ -52,7 +52,7 @@ public final class InTurno implements DialogueOptions.Provider {
 		final long stazione, giorno;
 		final List<BlockPos> pompe;
 		final double x, z;
-		int n, contenti, lontano;
+		int n, serviti, contenti, lontano;
 		long mance, tolti;
 		Cliente c;
 		Rifornimento r;
@@ -76,6 +76,12 @@ public final class InTurno implements DialogueOptions.Provider {
 	static void register() {
 		ULTIMO.identifier();
 		DialogueOptions.register(new InTurno());
+		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> { // whoever leaves in the middle has what they have earned so far
+			Mattina m = ORA.get(handler.player.getUUID());
+			if (m != null) {
+				chiude(handler.player.getUUID(), handler.player, m);
+			}
+		});
 		UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> {
 			if (hand == InteractionHand.MAIN_HAND && player instanceof ServerPlayer p && entity instanceof VehicleEntity v && ORA.get(p.getUUID()) instanceof Mattina m && m.c != null && m.c.v == v) {
 				if (p.isShiftKeyDown()) {
@@ -192,6 +198,7 @@ public final class InTurno implements DialogueOptions.Provider {
 
 	private static void fatto(ServerPlayer p, Mattina m) {
 		long[] c = conto(m.c.chiede, m.r.costo());
+		m.serviti++;
 		m.mance += c[0];
 		m.tolti += c[1];
 		m.saluta = Math.max(m.saluta, 50);
@@ -301,7 +308,7 @@ public final class InTurno implements DialogueOptions.Provider {
 			return;
 		}
 		Corpo.libera(p);
-		int done = Math.min(m.n, CLIENTI);
+		int done = m.serviti; // not who came, nor who got tired of waiting
 		long pay = Math.max(0, PAGA * done - m.tolti) + m.mance;
 		if (done > 0 && pay > 0) {
 			EconomyService.earn(p, pay, false, "trapani_mafia.ledger.turno_pompa", "trapani_mafia.controparte.distributore");

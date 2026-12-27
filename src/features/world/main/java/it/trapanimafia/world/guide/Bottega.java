@@ -1,6 +1,7 @@
 package it.trapanimafia.world.guide;
 
 import it.trapanimafia.core.CityCalendar;
+import it.trapanimafia.core.DailyEvents;
 import it.trapanimafia.core.SanSilvestro;
 import it.trapanimafia.core.provincia.Tempo;
 import it.trapanimafia.world.CityRepository;
@@ -20,7 +21,9 @@ import java.util.List;
 public final class Bottega {
 	/** Why a shop is shut on a day when others of its trade are open, or open when they are shut. */
 	public enum Motivo {
-		NESSUNO, RIPOSO, FERIE, LUTTO, TORNO_SUBITO, TURNO;
+		NESSUNO, RIPOSO, FERIE, LUTTO, TORNO_SUBITO, TURNO,
+		/** Who sells to who comes from outside, in the months in which nobody does (phase 32 [AD-24]). */
+		STAGIONE;
 
 		public String key() {
 			return name().toLowerCase(java.util.Locale.ROOT);
@@ -138,6 +141,14 @@ public final class Bottega {
 			}
 		} else if (month == 1 && (kind == PoiKind.ICE_CREAM || kind == PoiKind.RESTAURANT || kind == PoiKind.PUB) && tiro(ref, 0, 1, 100) < 35) {
 			return new Giorno(CHIUSO, Motivo.FERIE);
+		}
+		if (kind == PoiKind.GIFT) {
+			if (DailyEvents.turisti(day) < 0.12 && tiro(ref, 0, 1, 100) < 45) {
+				return new Giorno(CHIUSO, Motivo.STAGIONE);
+			}
+			if (estate(day)) { // in the months of the visitors there are no Sundays, and it is after dinner that they buy
+				base = new double[] {9, 13, 17, 22};
+			}
 		}
 		// one day of rest for who has none of the trade
 		if ((kind == PoiKind.BAR || kind == PoiKind.CAFE || kind == PoiKind.ICE_CREAM || kind == PoiKind.PUB || kind == PoiKind.FAST_FOOD || kind == PoiKind.PASTRY) && !estate(day) && tiro(ref, 0, 4, 100) < 55 && wd == tiro(ref, 0, 5, 4)

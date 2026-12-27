@@ -32,6 +32,8 @@ final class Nascondino {
 		final List<CittadinoEntity> bimbi = new ArrayList<>();
 		final List<BlockPos> tane = new ArrayList<>();
 		int trovati;
+		/** Those who have gone home by themselves: nobody has found them. */
+		int andati;
 
 		Giro(Momento m, long now) {
 			this.m = m;
@@ -125,16 +127,19 @@ final class Nascondino {
 				if (c == null) {
 					continue;
 				}
-				if (c.isRemoved() || c.distanceToSqr(p) < TROVA * TROVA && p.hasLineOfSight(c)) {
+				if (c.isRemoved()) {
+					g.bimbi.set(k, null);
+					g.andati++;
+					continue;
+				}
+				if (c.distanceToSqr(p) < TROVA * TROVA && p.hasLineOfSight(c)) {
 					g.bimbi.set(k, null);
 					g.trovati++;
-					if (!c.isRemoved()) {
-						Vita.dice(c, "giochi.nascondino.trovato." + p.getRandom().nextInt(3));
-						c.gesture(Gesto.RIDE);
-						BlockPos home = p.blockPosition();
-						c.setTarget(g.m.posto().x() + k - 1, g.m.posto().z() + 2, Activity.PASSEGGIATA, 1);
-						city.playSound(null, home, net.minecraft.sounds.SoundEvents.NOTE_BLOCK_PLING.value(), net.minecraft.sounds.SoundSource.PLAYERS, 0.6f, 1.2f + 0.15f * g.trovati);
-					}
+					Vita.dice(c, "giochi.nascondino.trovato." + p.getRandom().nextInt(3));
+					c.gesture(Gesto.RIDE);
+					BlockPos home = p.blockPosition();
+					c.setTarget(g.m.posto().x() + k - 1, g.m.posto().z() + 2, Activity.PASSEGGIATA, 1);
+					city.playSound(null, home, net.minecraft.sounds.SoundEvents.NOTE_BLOCK_PLING.value(), net.minecraft.sounds.SoundSource.PLAYERS, 0.6f, 1.2f + 0.15f * g.trovati);
 					Vita.sotto(p, ChatFormatting.GREEN, "giochi.nascondino.tana", g.trovati, g.tane.size());
 				}
 			}
@@ -147,12 +152,12 @@ final class Nascondino {
 					}
 				}
 			}
-			if (g.trovati >= g.tane.size()) {
+			if (g.trovati > 0 && g.trovati + g.andati >= g.tane.size()) {
 				IN_GIOCO.remove(e.getKey());
 				finisce(g);
 				Vita.scrive(p, ChatFormatting.GREEN, "giochi.nascondino.tutti", (t - CONTA) / 20);
 				Giornate.compiuta(p, g.m.id(), Vita.giorno(p));
-			} else if (t > CONTA + CERCA || p.distanceToSqr(g.m.posto().x(), p.getY(), g.m.posto().z()) > 60 * 60) {
+			} else if (g.andati >= g.tane.size() || t > CONTA + CERCA || p.distanceToSqr(g.m.posto().x(), p.getY(), g.m.posto().z()) > 60 * 60) {
 				IN_GIOCO.remove(e.getKey());
 				finisce(g);
 				Vita.scrive(p, ChatFormatting.GOLD, "giochi.nascondino.tana_libera", g.tane.size() - g.trovati);

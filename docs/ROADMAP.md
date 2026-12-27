@@ -982,7 +982,7 @@ Lo studio elenca 86 cose. Alcune erano già nate con altre fasi: sono segnate «
 
 **Mare e ambiente**
 ✅ La conta dei fenicotteri [AD-22], la spiaggia ripulita [AD-23], pesca dal molo [AD-39], nido e notte delle tartarughine [AD-73], mareggiata [AD-74].
-⏳ Le bandiere del mare [AD-21], la città d'estate e d'inverno [AD-24], scuola e settimana della vela [AD-40].
+✅ Le bandiere del mare, tre fischi e un'onda che decide; le dicono radio, Gazzetta e telefono [AD-21]; la città d'estate e d'inverno: chi arriva da fuori, ricordini chiusi, lidi solo in stagione, due giornate [AD-24]; scuola e settimana della vela [AD-40].
 
 **Casa e famiglia**
 ✅ Il centro anziani: tombola, valzer del venerdì, gita [AD-44].
@@ -990,9 +990,9 @@ Lo studio elenca 86 cose. Alcune erano già nate con altre fasi: sono segnate «
 ✅ Il corteo nuziale [AD-50]: il matrimonio c'era, adesso c'è la fila di macchine fino al ristorante.
 
 **Studio, svago, sport**
-✅ Polo universitario e laurea propria [AD-29, 30], notte degli esami e gita [AD-31], biblioteca [AD-32], una sera al cinema [AD-33], corsa sul lungomare [AD-41], vasca della domenica [AD-45], banda con un tamburo per chi gioca [AD-34], filodrammatica con una parte [AD-35], calcetto e padel [AD-36], bocce [AD-43, metà], giochi di strada [AD-46], Pasquetta e Ferragosto [AD-54], luminarie [AD-75], raduno d'epoca [AD-76], presepi [AD-77], un'autrice in libreria [AD-78], cinema all'aperto [AD-79].
+✅ Polo universitario e laurea propria [AD-29, 30], notte degli esami e gita [AD-31], biblioteca [AD-32], una sera al cinema [AD-33], corsa sul lungomare [AD-41], vasca della domenica [AD-45], banda con un tamburo per chi gioca [AD-34], filodrammatica con una parte [AD-35], calcetto e padel [AD-36], bocce [AD-43], giochi di strada [AD-46], Pasquetta e Ferragosto [AD-54], luminarie [AD-75], raduno d'epoca [AD-76], presepi [AD-77], un'autrice in libreria [AD-78], cinema all'aperto [AD-79].
 ✅ C'era: il campionato di calcio [AD-37] e basket [AD-38], le carte [AD-42], il centro estivo [AD-47], la festa di rione [AD-81].
-⏳ La dama [AD-43].
+✅ La dama alla Villa e un campo di bocce nostro [AD-43].
 
 **Animali**
 ✅ Veterinario e il proprio animale che viene dietro [AD-55], quattro colonie di gatti [AD-56], rifugio con passeggiata e colloquio [AD-57], gabbiani [AD-58].
@@ -1008,7 +1008,7 @@ Lo studio elenca 86 cose. Alcune erano già nate con altre fasi: sono segnate «
 **Chi esce**
 ✅ L'ora dei colloqui, le promesse, chi aspetta al cancello; nessun denaro e nessun messaggio [NC2-21]; chi lavora nell'istituto ha un nome per ogni posto e ogni turno [NC2-22].
 
-**Si gioca davvero** (23 dicembre 2026, da [studi/NAPULICRAFT_3_CITTA_DINAMICHE.md](studi/NAPULICRAFT_3_CITTA_DINAMICHE.md); il server decide e il client rifà la stessa fisica [NC3-344])
+**Si gioca davvero** (23 dicembre 2026, da [studi/NAPULICRAFT_3_CITTA_DINAMICHE.md](studi/NAPULICRAFT_3_CITTA_DINAMICHE.md); il server decide e il client rifà la stessa fisica, anche al banco del corallo [NC3-344])
 ✅ **Le fondamenta**: 447 campi veri [NC3-101], la palla che dà appuntamento [NC3-102], si prende il posto di un abitante [NC3-103], aiuti e tasti uguali per tutti [NC3-104], il giocatore automatico che misura le partite [NC3-105].
 ✅ **Sport**: basket [NC3-106], pallavolo e beach [NC3-107], calcetto, e una partita giocata vale per il torneo dei rioni [NC3-108], tennis e padel [NC3-109], judo [NC3-110], un remo in regata [NC3-111], il primato del quartiere [NC3-117], bocce [NC3-115].
 ✅ **Il mare**: la cialoma [NC3-112], la pesca dal molo con misure minime e senza vendita [NC3-118, 119].

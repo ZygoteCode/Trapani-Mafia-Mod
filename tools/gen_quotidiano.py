@@ -353,7 +353,7 @@ def street():
     p.box("colonna", (7, 1.2, 7), (9, 10.6, 9), AT["DARK"], SIDES), p.box("base", (4, 0, 4), (12, 1.2, 12), AT["DARK"], ALL)
     u = 11.6 * 0.9 / 8
     for k in range(9):  # a game left half way
-        cx, cy = ((1, 0), (3, 0), (5, 2), (2, 1), (6, 1), (4, 5), (1, 6), (3, 6), (6, 7))[k]
+        cx, cy = ((0, 0), (4, 0), (1, 1), (5, 1), (4, 2), (3, 5), (0, 6), (4, 6), (7, 7))[k]  # on the dark squares, as it should be
         x, z = 2.2 + 0.58 + (cx + 0.5) * u, 2.2 + 0.58 + (cy + 0.5) * u
         p.box("pedina_%d" % k, (x - 0.48, 11.9, z - 0.48), (x + 0.48, 12.25, z + 0.48), AT["CREAM" if k > 4 else "DARK"], ALL)
     p.write()

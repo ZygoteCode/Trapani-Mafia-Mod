@@ -108,7 +108,8 @@ final class AllaRevisione implements DialogueOptions.Provider {
 
 	/** The keys left on the counter: he drives, and he has always had the same foot. */
 	private static void alBar(ServerPlayer p, UUID which) {
-		if (!EconomyService.pay(p, prezzo(), "trapani_mafia.ledger.revisione", "trapani_mafia.controparte.officina")) {
+		if (EconomyService.wallet(p).total() < prezzo()) {
+			Vita.sotto(p, ChatFormatting.YELLOW, "anagrafe.msg.soldi");
 			return;
 		}
 		Vita.scrive(p, ChatFormatting.AQUA, "scadenze.revisione.aspetta");
@@ -116,9 +117,13 @@ final class AllaRevisione implements DialogueOptions.Provider {
 		TrapaniScheduler.later(AL_BAR, server -> {
 			ServerPlayer still = server.getPlayerList().getPlayer(who);
 			if (still != null && ((ServerLevel) still.level()).getEntity(which) instanceof VehicleEntity v) {
-				esito(still, v, Prova.freni(20, v.condition()));
+				// paid when it is done: whoever has left the world meanwhile has lost nothing
+				if (EconomyService.pay(still, prezzo(), "trapani_mafia.ledger.revisione", "trapani_mafia.controparte.officina")) {
+					esito(still, v, Prova.freni(20, v.condition()));
+				} else {
+					Vita.sotto(still, ChatFormatting.YELLOW, "anagrafe.msg.soldi");
+				}
 			} else if (still != null) {
-				EconomyService.earn(still, prezzo(), false, "trapani_mafia.ledger.revisione", "trapani_mafia.controparte.officina");
 				Vita.scrive(still, ChatFormatting.GOLD, "scadenze.revisione.sparita");
 			}
 		});

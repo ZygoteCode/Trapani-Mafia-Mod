@@ -182,10 +182,6 @@ public final class Uffici implements DialogueOptions.Provider, Usi.Numeri {
 		}
 		double hour = Vita.ora(p);
 		int me = chi(p);
-		String other = DOVE.get(p.getUUID());
-		if (other != null && !other.equals(a.sede.id()) && APERTI.get(other) != null) {
-			APERTI.get(other).fila.lascia(me);
-		}
 		Posto mine = a.fila.di(me);
 		if (mine == null) {
 			if (!a.fila.aperto(hour)) {
@@ -197,7 +193,10 @@ public final class Uffici implements DialogueOptions.Provider, Usi.Numeri {
 				Vita.sotto(p, ChatFormatting.GOLD, "fila.finiti");
 				return true;
 			}
-			DOVE.put(p.getUUID(), a.sede.id());
+			String other = DOVE.put(p.getUUID(), a.sede.id());
+			if (other != null && !other.equals(a.sede.id()) && APERTI.get(other) != null) { // one place at a time, and only once there is another
+				APERTI.get(other).fila.lascia(me);
+			}
 			level.playSound(null, machine, QuotidianoSuoni.BIGLIETTO, SoundSource.BLOCKS, 0.8f, 1);
 		}
 		int before = a.fila.davantiA(me);

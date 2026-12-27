@@ -119,8 +119,12 @@ public final class Gazzettino {
 			out.add("@cielo|" + CityCalendar.weekday(day + k) + "|" + g.pioggia() + "|" + g.vento().ordinal() + "|" + g.massima() + "|" + g.livello().ordinal());
 		}
 		out.add(K + "mare|trapani_mafia.meteo.mare." + Previsione.di(day, 0).mare().key() + "|trapani_mafia.meteo.mare." + Previsione.di(day, 1).mare().key());
+		boolean beach = it.trapanimafia.core.DailyEvents.bathing(day);
+		if (beach) {
+			out.add(K + "bandiera|trapani_mafia.meteo.bandiera." + it.trapanimafia.world.live.Lidi.bandiera(day).name().toLowerCase(Locale.ROOT));
+		}
 		out.add(K + "detto|trapani_mafia.lunario.detto." + Lunario.di(day).n());
-		out.addAll(giornate(day, true, 5));
+		out.addAll(giornate(day, true, beach ? 4 : 5));
 		return out;
 	}
 

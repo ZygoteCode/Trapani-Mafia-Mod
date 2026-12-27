@@ -117,7 +117,7 @@ public final class AlTempo {
 	public static void tick(ServerLevel city, long now) {
 		for (Sessione s : List.copyOf(IN_CORSO.values())) {
 			ServerPlayer p = s.p;
-			if (p.hasDisconnected() || !p.isAlive() || s.reach > 0 && (p.level() != city || p.distanceToSqr(s.x, s.y, s.z) > s.reach * s.reach)) {
+			if (p.hasDisconnected() || !p.isAlive() || p.level() != city || s.reach > 0 && p.distanceToSqr(s.x, s.y, s.z) > s.reach * s.reach) {
 				smette(p, false);
 				if (!p.hasDisconnected()) {
 					Vita.sotto(p, ChatFormatting.GRAY, "sport.ritmo.via");

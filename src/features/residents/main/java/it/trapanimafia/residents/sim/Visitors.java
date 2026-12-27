@@ -295,10 +295,10 @@ public final class Visitors {
 		return to;
 	}
 
-	/** How many parties arrive on a day: more in summer, for Easter, for the feast. */
+	/** How many parties arrive on a day: from two in January to ten in August, and more for Easter and for the feast (phase 32 [AD-24]). */
 	private static int arrivals(long day) {
 		int cycle = CityCalendar.cycleDay(day);
-		return DailyEvents.summer(day) || Math.abs(cycle - CityCalendar.FESTA_DAY) <= 1 ? 9 : Math.abs(cycle - CityCalendar.MISTERI_DAY) <= 2 ? 7 : DailyEvents.christmas(day) ? 4 : 3;
+		return Math.max((int) Math.round(1 + 8.5 * DailyEvents.turisti(day)), Math.abs(cycle - CityCalendar.FESTA_DAY) <= 1 ? 9 : Math.abs(cycle - CityCalendar.MISTERI_DAY) <= 2 ? 7 : 2);
 	}
 
 	/** How long after a flight has landed at Birgi the shuttle puts its passengers down at the terminal, and how long before one that leaves they take it, in hours. */

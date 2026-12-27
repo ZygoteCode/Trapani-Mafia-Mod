@@ -32,9 +32,18 @@ def pagina(g, voci, x, y, w):
             mark = 11 if act.startswith("#") else 0
             if mark:
                 g.fill(x, y, x + 8, y + 8, SOFT), g.fill(x + 1, y + 1, x + 7, y + 7, 0xFF000000 | int(act[1:], 16))
-            end = g.wrap(text, x + mark, y, w - wide - 6 - mark, GREY)
-            g.text(value, x + w - wide, y, INK)
-            y = end + 1
+            room = w - wide - 6 - mark
+            if room < w // 3 and g.width(text) > room:  # no room beside the name: the figure has a line of its own
+                y = g.wrap(text, x + mark, y, w - mark, GREY)
+                if wide > w:
+                    y = g.wrap(value, x + 8, y, w - 8, INK) + 1
+                else:
+                    g.text(value, x + w - wide, y, INK)
+                    y += 11
+            else:
+                end = g.wrap(text, x + mark, y, room, GREY)
+                g.text(value, x + w - wide, y, INK)
+                y = end + 1
         elif kind == "TASTO":
             lines = g.split(text, w - 8)
             tall = len(lines) * 10 + 3
