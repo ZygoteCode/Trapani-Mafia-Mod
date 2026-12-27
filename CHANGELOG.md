@@ -35,7 +35,17 @@
 - **Il tuo cane adesso ti viene dietro.** Il gatto anche, se ne ha voglia.
 - **I gabbiani del porto guardano il tuo panino.** Hai due secondi.
 - **In istituto c'è l'ora dei colloqui**: un tavolo, un orologio, qualcuno che non ha mollato. Puoi promettere qualcosa. Poi bisogna mantenerla.
-- **Nel calendario**: arrotino, rigattiere, laurea, notte degli esami, luminarie, raduno delle macchine di una volta.
+- **La Gazzetta ha quattro pagine.** Dentro c'è quello che è successo davvero: cantieri, paesi, partite, chi ha trovato casa a un cane, quattro giorni di tempo. Il tuo nome ci va solo se dici di sì: `/trapani gazzetta nome`.
+- **Tre Stelle**: tutti hanno un'opinione sul maestrale, sulla fila alla posta e sul parcheggio in centro. Scrivi la tua, qualcuno risponde.
+- **Quelli di sotto casa**: la chat del quartiere. Un gatto che si chiama Notaio, un coccodrillo che era un bassotto. Puoi dire come stanno le cose, o inoltrare.
+- **Il lunario**: un detto al giorno, e il giorno dopo si vede se ci ha preso. Chiedili a chi ha passato la vita all'aperto.
+- **Al bar qualcuno legge il giornale ad alta voce.** Gli altri hanno già la soluzione.
+- **Dove c'è un cantiere ci sono tre pensionati**, con le mani dietro la schiena. La mattina, se non fa caldo.
+- **Stagioni**: tre cose per ogni mese, dalle arance di gennaio ai buccellati. Mangiale quando è il loro momento.
+- **La linea di casa ogni tanto si guasta.** Prema tre. Resti in linea. Il tecnico passa domani, tra le otto e le venti.
+- **Una cartolina da lontano**: qualcuno non ha gli occhiali e ha un figlio a Stoccarda. Gliela leggi tu, e scrivi tu la risposta. Dopo una settimana torna a chiedere.
+- **Granita di gelsi**, da maggio ad agosto. Con la brioche, prima delle undici. E una discussione sul tuppo che dura dalla lira.
+- **Nel calendario**: arrotino, rigattiere, laurea, notte degli esami, luminarie, raduno delle macchine di una volta, la granita del mattino.
 - **Corretto**: pompe di benzina, buche delle lettere, armadietti dei pacchi, varchi, cassonetti, cartelli della pulizia strade e bacheche non venivano mai messi a terra. Adesso arrivano, anche nei mondi già cominciati.
 
 ### La notte di San Silvestro (fase 31)

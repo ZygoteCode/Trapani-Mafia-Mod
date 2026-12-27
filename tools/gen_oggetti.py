@@ -535,6 +535,11 @@ def granita_limone():
 
 
 @thing("dritto")
+def granita_gelsi():
+    return granita("granita_gelsi", 3106, "#681E42", "#9A3A66")
+
+
+@thing("dritto")
 def granita_mandorla():
     return granita("granita_mandorla", 3105, "#EFE8DA", "#FBF8F0")
 

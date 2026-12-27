@@ -42,6 +42,7 @@ public final class FoodFeature implements ModInitializer {
 				.component(DataComponents.LORE, new ItemLore(List.of(Component.translatable("item.trapani_mafia.cuoppu_panelle.lore")))));
 		CALDO_FREDDO = food("caldo_freddo", 6, 0.6f, 16, null);
 		GRANITA_MANDORLA = drink("granita_mandorla", 3, 0.3f, List.of(new MobEffectInstance(MobEffects.SPEED, 20 * 30, 0)));
+		drink("granita_gelsi", 3, 0.3f, List.of(new MobEffectInstance(MobEffects.SPEED, 20 * 30, 0))); // the mulberries of May (phase 32 [AD-85])
 		GRANITA_LIMONE = drink("granita_limone", 3, 0.3f, List.of(new MobEffectInstance(MobEffects.SPEED, 20 * 30, 0)));
 		CAFFE = drink("caffe", 1, 0.1f, List.of(new MobEffectInstance(MobEffects.SPEED, 20 * 90, 0),
 				new MobEffectInstance(MobEffects.HASTE, 20 * 60, 0)));

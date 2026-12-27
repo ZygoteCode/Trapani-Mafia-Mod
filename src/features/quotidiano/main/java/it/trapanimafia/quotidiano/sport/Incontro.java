@@ -460,6 +460,7 @@ abstract class Incontro {
 				continue;
 			}
 			Carriera.giocata(p.p, gioco(), mine);
+			it.trapanimafia.quotidiano.voci.Gazzettino.partita(p.p, gioco(), mine, punti(parte(p.n)), punti(1 - parte(p.n)), Partite.dove(voce));
 			Vita.scrive(p.p, mine ? ChatFormatting.GREEN : ChatFormatting.YELLOW, mine ? "sport.vinta" : "sport.persa", punti(parte(p.n)), punti(1 - parte(p.n)));
 			for (Posto o : posti) { // whoever has played with somebody likes them a little more, whoever won
 				if (o != p && o.p == null && o.e != null) {

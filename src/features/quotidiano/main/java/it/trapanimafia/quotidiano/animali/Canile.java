@@ -145,6 +145,7 @@ final class Canile {
 		}
 		ANDATI.add(id);
 		Vita.scrive(p, ChatFormatting.GREEN, "rifugio.adottato", nome(c));
+		it.trapanimafia.quotidiano.voci.Gazzettino.fatto(p.level().getServer(), it.trapanimafia.phone.NewsDesk.Foglio.CRONACA, "rifugio", "rifugio", "trapani_mafia.rifugio.nome." + c.nome());
 		Vita.suona(p, QuotidianoSuoni.ABBAIO, 1, 1.2f);
 		Momento m = Momento.di(LUOGO);
 		if (m != null) {

@@ -27,32 +27,45 @@ public final class Gazzetta {
 	/**
 	 * A front page. Title, text and the other news are written as the headlines are: "key|argument|...".
 	 *
-	 * @param photo the name of the photograph, or empty
+	 * @param photo   the name of the photograph, or empty
+	 * @param cronaca the second page: what has happened in the town and in the others; {@code sport} the third; {@code tempo} the last, the weather and what is on (phase 32 [NC3-129])
 	 */
-	public record Pagina(long day, String title, String text, String photo, List<String> others) implements CustomPacketPayload {
+	public record Pagina(long day, String title, String text, String photo, List<String> others, List<String> cronaca, List<String> sport, List<String> tempo) implements CustomPacketPayload {
 		public static final Type<Pagina> TYPE = new Type<>(TrapaniIds.id("gazzetta"));
 		public static final StreamCodec<RegistryFriendlyByteBuf, Pagina> CODEC = StreamCodec.of((buf, p) -> {
 			buf.writeVarLong(p.day);
 			buf.writeUtf(p.title);
 			buf.writeUtf(p.text);
 			buf.writeUtf(p.photo);
-			buf.writeVarInt(p.others.size());
-			p.others.forEach(buf::writeUtf);
+			for (List<String> page : List.of(p.others, p.cronaca, p.sport, p.tempo)) {
+				buf.writeVarInt(page.size());
+				page.forEach(buf::writeUtf);
+			}
 		}, buf -> {
 			long day = buf.readVarLong();
 			String title = buf.readUtf(), text = buf.readUtf(), photo = buf.readUtf();
-			List<String> others = new ArrayList<>();
-			for (int n = Math.min(buf.readVarInt(), 16); n > 0; n--) {
-				others.add(buf.readUtf());
-			}
-			return new Pagina(day, title, text, photo, List.copyOf(others));
+			return new Pagina(day, title, text, photo, righe(buf), righe(buf), righe(buf), righe(buf));
 		});
+
+		private static List<String> righe(RegistryFriendlyByteBuf buf) {
+			List<String> out = new ArrayList<>();
+			for (int n = Math.min(buf.readVarInt(), 16); n > 0; n--) {
+				out.add(buf.readUtf());
+			}
+			return List.copyOf(out);
+		}
+
+		/** Its inside pages, those that have something to say. */
+		public List<List<String>> dentro() {
+			return List.of(cronaca, sport, tempo);
+		}
 
 		/** As a copy of the paper keeps it. */
 		static final com.mojang.serialization.Codec<Pagina> SAVED = com.mojang.serialization.codecs.RecordCodecBuilder.create(i -> i.group(com.mojang.serialization.Codec.LONG.fieldOf("giorno").forGetter(Pagina::day),
 				com.mojang.serialization.Codec.STRING.fieldOf("titolo").forGetter(Pagina::title), com.mojang.serialization.Codec.STRING.optionalFieldOf("testo", "").forGetter(Pagina::text),
-				com.mojang.serialization.Codec.STRING.optionalFieldOf("foto", "").forGetter(Pagina::photo), com.mojang.serialization.Codec.STRING.listOf().optionalFieldOf("altre", List.of()).forGetter(Pagina::others))
-				.apply(i, Pagina::new));
+				com.mojang.serialization.Codec.STRING.optionalFieldOf("foto", "").forGetter(Pagina::photo), com.mojang.serialization.Codec.STRING.listOf().optionalFieldOf("altre", List.of()).forGetter(Pagina::others),
+				com.mojang.serialization.Codec.STRING.listOf().optionalFieldOf("cronaca", List.of()).forGetter(Pagina::cronaca), com.mojang.serialization.Codec.STRING.listOf().optionalFieldOf("sport", List.of()).forGetter(Pagina::sport),
+				com.mojang.serialization.Codec.STRING.listOf().optionalFieldOf("tempo", List.of()).forGetter(Pagina::tempo)).apply(i, Pagina::new));
 
 		@Override
 		public Type<Pagina> type() {
@@ -112,7 +125,9 @@ public final class Gazzetta {
 		String lead = news.stream().filter(n -> NewsDesk.photo(n) != null).findFirst().orElse(news.isEmpty() ? "" : news.getFirst());
 		news.remove(lead);
 		String photo = NewsDesk.photo(lead);
-		return new Pagina(CityCalendar.day(p.level().getOverworldClockTime()), NewsDesk.words(lead), "", photo == null ? "" : photo, news.stream().map(NewsDesk::words).toList());
+		long day = CityCalendar.day(p.level().getOverworldClockTime());
+		return new Pagina(day, NewsDesk.words(lead), "", photo == null ? "" : photo, news.stream().map(NewsDesk::words).toList(), NewsDesk.pagina(NewsDesk.Foglio.CRONACA, p, day), NewsDesk.pagina(NewsDesk.Foglio.SPORT, p, day),
+				NewsDesk.pagina(NewsDesk.Foglio.TEMPO, p, day));
 	}
 
 	public static void read(ServerPlayer p) {
@@ -126,7 +141,7 @@ public final class Gazzetta {
 		if (!day.title().isEmpty()) {
 			others.addFirst(day.title());
 		}
-		Pagina own = new Pagina(day.day(), title, text, photo, others);
+		Pagina own = new Pagina(day.day(), title, text, photo, others, day.cronaca(), day.sport(), day.tempo());
 		ServerPlayNetworking.send(p, own);
 		// a copy one keeps: it is not every day that one is on the front page
 		net.minecraft.world.item.ItemStack copy = new net.minecraft.world.item.ItemStack(PersonaggiFeature.item(Accessorio.GIORNALE));

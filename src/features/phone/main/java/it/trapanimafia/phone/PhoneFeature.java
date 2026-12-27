@@ -131,6 +131,7 @@ public final class PhoneFeature implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		Fatti.register();
 		TELEFONO = TrapaniItems.register("telefono", Item::new, new Item.Properties().stacksTo(1));
 		PayloadTypeRegistry.serverboundPlay().register(Action.TYPE, Action.CODEC);
 		PayloadTypeRegistry.serverboundPlay().register(Send.TYPE, Send.CODEC);

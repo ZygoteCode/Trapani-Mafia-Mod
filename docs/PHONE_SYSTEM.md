@@ -11,6 +11,7 @@
 | Messaggi | messaggi più recenti in alto, mittente, giorno e ora di gioco, sottotitolo; aprendo l'app il server segna i messaggi come letti; **scrivi a un giocatore** (pulsante in cima) e **rispondi** toccando un suo messaggio |
 | Missioni | incarichi attivi con descrizione della fase e compenso (app aggiunta dalla feature missioni) |
 | Contatti | cittadini a cui ti sei presentato (nome, mestiere, numero) e la tua famiglia (mamma, papà, fratelli e sorelle); solo per loro la targhetta col nome è visibile in gioco; **toccando un contatto lo chiami** |
+| Carte, Meteo, Tre Stelle, Quelli di sotto casa, Stagioni | la vita di tutti i giorni ([QUOTIDIANO.md](QUOTIDIANO.md)): documenti e scadenze, cinque giorni di previsioni con il lunario, recensioni, chat del quartiere, tre cose da mangiare per ogni mese |
 | Portafoglio | contanti, conto, ultimi movimenti con causale e controparte |
 | Mappa | la città disegnata dai dati (case, strade, parchi, saline, fondali, rilievo) con i nomi delle vie: si trascina, si ingrandisce con la rotella in sei livelli, e un tocco dice che cosa c'è lì; la tua posizione, gli incarichi, la strada del navigatore (rifatta nella v0.11.0) |
 | Guida | le mete dell'Atlante con la loro fonte, i negozi aperti adesso, dove mangiare, salute, uffici, fermate, dove dormire, i preferiti; in cima ciò che c'è **oggi in città**; la ricerca perdona accenti ed errori; da ogni scheda «Guidami», «Mappa», «Portami», e se qualcuno racconta il posto la scheda lo dice (v0.11.0) |

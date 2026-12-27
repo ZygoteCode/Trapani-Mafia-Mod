@@ -29,6 +29,38 @@ public final class NewsDesk {
 		PHOTOGRAPHERS.add(of);
 	}
 
+	/** The inside pages of the paper (phase 32 [NC3-129]): what has happened in the town and in the towns, the sport, the weather with what is on. */
+	public enum Foglio {
+		CRONACA, SPORT, TEMPO
+	}
+
+	/** Who writes something for a page: lines written as the headlines are, for whoever reads on that day. */
+	@FunctionalInterface
+	public interface Redazione {
+		List<String> scrive(net.minecraft.server.level.ServerPlayer reader, long day);
+	}
+
+	/** How many lines there is room for on a page. */
+	public static final int RIGHE = 11;
+	private static final java.util.Map<Foglio, List<Redazione>> PAGINE = new java.util.concurrent.ConcurrentHashMap<>();
+
+	public static void pagina(Foglio page, Redazione writer) {
+		PAGINE.computeIfAbsent(page, k -> new java.util.concurrent.CopyOnWriteArrayList<>()).add(writer);
+	}
+
+	/** An inside page of the paper of a day. */
+	public static List<String> pagina(Foglio page, net.minecraft.server.level.ServerPlayer reader, long day) {
+		List<String> out = new ArrayList<>();
+		for (Redazione r : PAGINE.getOrDefault(page, List.of())) {
+			for (String line : r.scrive(reader, day)) {
+				if (out.size() < RIGHE && !out.contains(line)) {
+					out.add(line);
+				}
+			}
+		}
+		return List.copyOf(out);
+	}
+
 	/** The headlines of a day as they are printed: after a "#", the photograph that goes with them. */
 	public static List<String> printed(long day, long seed) {
 		List<String> out = new ArrayList<>();

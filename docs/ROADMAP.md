@@ -1000,11 +1000,10 @@ Lo studio elenca 86 cose. Alcune erano già nate con altre fasi: sono segnate «
 **Lavoro e comunità**
 ✅ Centro per l'impiego [AD-61], camera del lavoro [AD-63], arrotino e rigattiere [AD-68], inaugurazione e cantiere eterno [AD-71].
 ✅ C'era: lavoro stagionale in regola [AD-62], barbiere [AD-69], corso di italiano [AD-72], il turista smarrito [AD-25].
-⏳ La linea che non va [AD-70].
+✅ La linea che non va [AD-70].
 
 **Notizie e satira**
-✅ La domanda del giorno, in onda la sera [AD-67].
-⏳ Recensioni [AD-26], chat di quartiere [AD-27], rassegna del bar [AD-66], lunario [AD-83], lettere e cartoline [AD-84], granita [AD-85], dispensa dell'anno [AD-53].
+✅ La domanda del giorno, in onda la sera [AD-67], recensioni [AD-26], chat di quartiere [AD-27], rassegna del bar [AD-66], lunario [AD-83], cartoline da lontano [AD-84], granita [AD-85], dispensa dell'anno [AD-53].
 
 **Chi esce**
 ✅ L'ora dei colloqui, le promesse, chi aspetta al cancello; nessun denaro e nessun messaggio [NC2-21]; chi lavora nell'istituto ha un nome per ogni posto e ogni turno [NC2-22].
@@ -1014,7 +1013,7 @@ Lo studio elenca 86 cose. Alcune erano già nate con altre fasi: sono segnate «
 ✅ **Sport**: basket [NC3-106], pallavolo e beach [NC3-107], calcetto, e una partita giocata vale per il torneo dei rioni [NC3-108], tennis e padel [NC3-109], judo [NC3-110], un remo in regata [NC3-111], il primato del quartiere [NC3-117], bocce [NC3-115].
 ✅ **Il mare**: la cialoma [NC3-112], la pesca dal molo con misure minime e senza vendita [NC3-118, 119].
 ✅ **Ogni giorno**: cinque giorni di tempo [NC3-121], benzinaio e mattina alla pompa [NC3-123, 124]; i modelli che servono [NC3-236].
-⏳ Il tavolo che vedono tutti e i vecchi che giocano davvero [NC3-113, 114]; i pensionati al cantiere [NC3-128]; il giornale scritto dalla città [NC3-129].
+✅ **Circoli e giornale**: il tavolo che vedono tutti e l'amico davanti [NC3-113], i vecchi che giocano a carte davvero [NC3-114], i pensionati al cantiere [NC3-128], il giornale scritto dalla città in quattro pagine [NC3-129].
 
 ## Fase 32-bis — Strade vere ⏳ (22 dicembre 2026; da [studi/NAPULICRAFT.md](studi/NAPULICRAFT.md) [NC2]; dopo la 32 e prima della 33)
 Tocca il disegno di tutto il mondo: si fa insieme e si guarda insieme nel gioco.

@@ -67,6 +67,11 @@ public final class Primati {
 		return first;
 	}
 
+	/** All there are, by what and where. */
+	public static Map<String, Primato> tutti(MinecraftServer server) {
+		return server.overworld().getAttachedOrElse(DATO, Map.of());
+	}
+
 	private static void mette(MinecraftServer server, String key, Primato p) {
 		Map<String, Primato> all = new HashMap<>(server.overworld().getAttachedOrElse(DATO, Map.of()));
 		all.put(key, p);
@@ -82,12 +87,14 @@ public final class Primati {
 		long day = CityCalendar.day(server.overworld().getOverworldClockTime());
 		String name = p.getGameProfile().name();
 		mette(server, key, new Primato(name, much, day, true));
-		StringBuilder line = new StringBuilder("trapani_mafia.news.special." + news + "|=" + name + "|=" + much);
+		StringBuilder rest = new StringBuilder("|=" + much);
 		for (Object a : args) {
-			line.append("|=").append(a);
+			rest.append("|=").append(a);
 		}
-		notizia = line.toString();
-		delGiorno = day;
+		it.trapanimafia.phone.Fatti.chi(p, who -> { // with their name, if they want it there
+			notizia = "trapani_mafia.news.special." + news + "|" + who + rest;
+			delGiorno = day;
+		});
 		return had;
 	}
 }

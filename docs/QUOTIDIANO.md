@@ -80,6 +80,17 @@ Campana, nascondino e figurine («Facce da Corso», ventiquattro, e la tredici n
 - **Il proprio cane o gatto** adesso viene dietro. Ha fame, si annoia, mette il muso. Non scappa e non si ammala per colpa di nessuno.
 - **I gabbiani del porto** guardano i panini. Due secondi per accorgersene.
 
+## Notizie e satira [AD-26, 27, 53, 66, 70, 83, 84, 85, NC3-128, 129]
+
+- **La Gazzetta della Falce** ha quattro pagine: prima, cronaca e paesi, sport, tempo e appuntamenti. Le ultime tre si scrivono da sole: cantieri veri, giornate dei paesi, partite, primati, quattro giorni di previsioni. Un registro tiene al massimo ventiquattro fatti, per tre giorni; lo stesso argomento si aggiorna invece di ripetersi. **Nessun giocatore ci finisce con il suo nome se non ha detto di sì** (`/trapani gazzetta nome true|false`).
+- **Tre Stelle** e **la chat del quartiere** (app): luoghi e persone inventati, mai un negozio vero. Ogni voce falsa ha la sua smentita.
+- **Il lunario**, in fondo all'app Meteo: quattordici detti. Tre sono della tradizione, con la fonte; gli altri sono nostri, e la pagina lo dice.
+- **Il cantiere** ha tre pensionati sul marciapiede, mai in strada, mai con caldo, pioggia o allerta.
+- **Stagioni** (app): tre cose per mese (`stagioni.json`), che le botteghe mettono in vetrina in quel mese.
+- **Filo Lento**: la linea di casa si guasta circa una volta l'anno. Chi preme tasti a caso ci arriva lo stesso; dopo tre visite a vuoto il guasto era in strada.
+- **Le cartoline**: un anziano su undici, per qualche giorno, ne ha una in tasca. Otto città, tre modi di rispondere.
+- **La granita**: quattro versioni, un rito, una discussione.
+
 ## Chi esce [NC2-21, 22]
 
 La sala colloqui: un tavolo, un orologio, mezz'ora che passa come le altre. Viene chi non ha mollato, o un amico che è in partita, se vuole. Si può promettere qualcosa: stare fuori dai guai, andare a chiedere scusa, cercare un lavoro. La promessa si mantiene o no, e chi ci ha creduto se ne ricorda. L'ultimo giorno al cancello c'è qualcuno.
@@ -94,13 +105,16 @@ La sala colloqui: un tavolo, un orologio, mezz'ora che passa come le altre. Vien
 | `everyday.view` | come ci si vede giocare: `dietro` o `occhi` | `dietro` |
 | `vehicles.papers` | revisione, polizza e bollo | sì |
 
+Il nome sulla Gazzetta si cambia con `/trapani gazzetta nome true|false`.
+
 Gli ultimi due di `everyday` valgono per lo schermo di ciascuno.
 
 ## Che cosa non sappiamo
 
 - Quanto è divertente: gli avversari sono stati fatti giocare tra loro, non da una persona.
 - Misure minime dei pesci non segnate «verificate», pesi e stagioni.
-- Il siciliano di queste pagine, non riletto da nessuno.
+- Il siciliano di queste pagine, non riletto da nessuno. Undici detti del lunario su quattordici sono nostri: servono quelli veri, da chi li sa.
+- Se i mesi della dispensa sono quelli giusti per ogni famiglia.
 - Gli orari veri degli sportelli e il numero delle persone in fila.
 
 ## Vederla senza il gioco

@@ -14,7 +14,7 @@ final class PaginaTempo {
 	/** The apps whose name is written somewhere else than under their own. */
 	private static final Map<String, String> NOMI = Map.ofEntries(Map.entry("tele_drepano", "trapani_mafia.tv.nome"), Map.entry("partenze", "trapani_mafia.partenze.nome"), Map.entry("messaggi", A + "messages"), Map.entry("contatti", A + "contacts"), Map.entry("portafoglio", A + "wallet"),
 			Map.entry("mappa", A + "map"), Map.entry("notizie", A + "news"), Map.entry("immobiliare", A + "homes"), Map.entry("missioni", A + "missions"), Map.entry("indagine", A + "case"), Map.entry("fascicolo", A + "record"));
-	private static final Set<String> COSI = Set.of("agenda", "aiuto", "anticorpi", "caccia", "campagna", "carte", "chat", "comune", "concorsi", "diario", "dispensa", "documenti", "giornate", "gruppi", "guida", "mare", "memoria", "meteo", "mezzi", "pacchi", "piano_traffico", "pizzini", "primi_passi", "provincia", "salute", "stelle", "storia", "taxi", "tempo",
+	private static final Set<String> COSI = Set.of("agenda", "aiuto", "anticorpi", "caccia", "campagna", "carte", "chat", "comune", "concorsi", "diario", "documenti", "giornate", "gruppi", "guida", "mare", "memoria", "meteo", "mezzi", "pacchi", "piano_traffico", "pizzini", "primi_passi", "provincia", "salute", "stagioni", "stelle", "storia", "taxi", "tempo",
 			"viabilita");
 
 	private PaginaTempo() {

@@ -200,7 +200,11 @@ public final class ShopCatalog {
 			}
 		}
 		for (Stagionale s : STAGIONALI) {
-			out.addAll(s.di(kind, shopRef, day));
+			for (Offer o : s.di(kind, shopRef, day)) { // what is on the shelf already is not put there twice
+				if (out.stream().noneMatch(x -> x.itemId().equals(o.itemId()))) {
+					out.add(o);
+				}
+			}
 		}
 		return List.copyOf(out);
 	}

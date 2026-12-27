@@ -143,6 +143,7 @@ final class Fenicotteri implements Pagine.Libro {
 			Vita.scrive(p, good >= 2 ? ChatFormatting.GREEN : ChatFormatting.YELLOW, good >= 2 ? "giochi.fenicotteri.bravo" : "giochi.fenicotteri.ricontiamo", good, VASCHE);
 			if (good >= 2) {
 				Giornate.compiuta(p, c.m.id(), Vita.giorno(p));
+				it.trapanimafia.quotidiano.voci.Gazzettino.fatto(p.level().getServer(), it.trapanimafia.phone.NewsDesk.Foglio.CRONACA, "fenicotteri", "fenicotteri", "=" + java.util.Arrays.stream(c.detti).sum());
 			}
 		}
 	}

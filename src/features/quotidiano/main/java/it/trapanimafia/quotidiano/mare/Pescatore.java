@@ -222,8 +222,10 @@ public final class Pescatore implements DialogueOptions.Provider {
 		p.setAttached(DATO, new Quaderno(Map.copyOf(best), q.presi + 1, q.liberati, day, q.oggi(day) + f.grammi(), record && had != null ? 0 : q.racconti));
 		Vita.scrive(p, record && had != null ? ChatFormatting.GOLD : ChatFormatting.AQUA, record && had != null ? "pesca.primato" : "pesca.preso", name, chili(f.grammi()), f.cm());
 		if (f.grammi() > 1_800 && f.grammi() > f.specie().a() * 0.55) {
-			notizia = "trapani_mafia.news.special.pesce|=" + p.getGameProfile().name() + "|trapani_mafia.pesca.specie." + f.specie().id() + "|=" + chili(f.grammi());
-			delGiorno = day;
+			it.trapanimafia.phone.Fatti.chi(p, who -> {
+				notizia = "trapani_mafia.news.special.pesce|" + who + "|trapani_mafia.pesca.specie." + f.specie().id() + "|=" + chili(f.grammi());
+				delGiorno = day;
+			});
 			commenta(city, p, "grosso", 3);
 		} else {
 			commenta(city, p, "bello", 3);

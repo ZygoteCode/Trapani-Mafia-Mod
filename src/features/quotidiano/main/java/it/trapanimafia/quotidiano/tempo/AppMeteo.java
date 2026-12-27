@@ -37,7 +37,7 @@ final class AppMeteo implements DialogueOptions.Provider {
 		Pagine.app(APP, new Pagine.Libro() {
 			@Override
 			public Pagina pagina(ServerPlayer p, String about) {
-				return AppMeteo.pagina(Vita.giorno(p), Vita.ora(p));
+				return AppMeteo.pagina(Vita.giorno(p), Vita.ora(p), it.trapanimafia.quotidiano.voci.Lunario.imparati(p));
 			}
 
 			@Override
@@ -77,8 +77,8 @@ final class AppMeteo implements DialogueOptions.Provider {
 		return e.name().toLowerCase(Locale.ROOT);
 	}
 
-	/** Today by its quarters, then the days after. Pure. */
-	static Pagina pagina(long day, double hour) {
+	/** Today by its quarters, then the days after, then what the almanac says; {@code learnt} how many of its sayings one knows. Pure. */
+	static Pagina pagina(long day, double hour, int learnt) {
 		Disegno d = new Disegno(66).pieno(0, 0, Disegno.LARGO, 66, 0xF3F6F8);
 		String[] short_ = {"L", "M", "M", "G", "V", "S", "D"};
 		for (int k = 0; k < Previsione.GIORNI; k++) {
@@ -105,6 +105,7 @@ final class AppMeteo implements DialogueOptions.Provider {
 				w.piccolo(g.pioggia() >= 2 ? t("pioggia", g.pioggia(), sure) : sure);
 			}
 		}
+		it.trapanimafia.quotidiano.voci.Lunario.scrive(w, day, learnt);
 		return w.riga().piccolo(t("nota")).pagina(APP);
 	}
 

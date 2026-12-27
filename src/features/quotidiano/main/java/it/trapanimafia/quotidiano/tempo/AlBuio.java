@@ -94,6 +94,9 @@ final class AlBuio implements DialogueOptions.Provider {
 			if (!o.detto) {
 				o.detto = true;
 				Vita.scrive(p, ChatFormatting.GRAY, "buio.va_via");
+				it.trapanimafia.world.CityRepository.Loaded near = it.trapanimafia.world.CityRepository.ready(p.getBlockX(), p.getBlockZ());
+				String street = near == null ? "" : it.trapanimafia.world.guide.Guida.street(near, p.getBlockX(), p.getBlockZ());
+				it.trapanimafia.quotidiano.voci.Gazzettino.buio(city.getServer(), day, hour, street == null ? "" : street);
 			}
 			boolean night = hour >= 20 || hour < 6;
 			if (night && !o.stelle && city.canSeeSky(p.blockPosition()) && it.trapanimafia.core.provincia.Allerte.piove(day, hour) == 0) {

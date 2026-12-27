@@ -63,6 +63,16 @@ class GiornateTest {
 		if (!CityTerrain.land(data, x, z) || CityTerrain.built(data, index, x, z)) {
 			return false;
 		}
+		if (ground.equals("sabbia")) { // what is on a beach stands on the sand, not on the grass behind it
+			boolean sand = false;
+			for (int a : index.areas(x, z, x, z)) {
+				AreaKind kind = data.areas().get(a).kind();
+				sand |= (kind == AreaKind.BEACH || kind == AreaKind.SAND) && data.areas().get(a).shape().containsBlock(x, z);
+			}
+			if (!sand) {
+				return false;
+			}
+		}
 		StreetLevels.Pick pick = StreetLevels.pick(data, index, x, z, true);
 		if (pick.road() >= 0 && (StreetLevels.carriageway(data.roads().get(pick.road())) || data.roads().get(pick.road()).kind() == RoadKind.RAIL || data.roads().get(pick.road()).kind() == RoadKind.STEPS)) {
 			return false;
@@ -126,7 +136,7 @@ class GiornateTest {
 			int y = CityTerrain.streetY(c[0], c[1]);
 			low = Math.min(low, y);
 			high = Math.max(high, y);
-			if (high - low > (m.terreno().equals("campagna") || m.terreno().equals("spiaggia") ? 1 : 0)) {
+			if (high - low > (m.terreno().equals("campagna") || m.terreno().equals("spiaggia") || m.terreno().equals("sabbia") ? 1 : 0)) {
 				return false;
 			}
 		}

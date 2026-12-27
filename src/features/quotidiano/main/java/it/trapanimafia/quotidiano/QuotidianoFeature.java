@@ -11,6 +11,7 @@ import it.trapanimafia.quotidiano.motori.Motori;
 import it.trapanimafia.quotidiano.ritorno.Colloqui;
 import it.trapanimafia.quotidiano.sport.Partite;
 import it.trapanimafia.quotidiano.tempo.IlTempo;
+import it.trapanimafia.quotidiano.voci.Voci;
 import it.trapanimafia.residents.ResidentsFeature;
 import it.trapanimafia.world.TrapaniWorld;
 import net.fabricmc.api.ModInitializer;
@@ -49,6 +50,7 @@ public final class QuotidianoFeature implements ModInitializer {
 		Motori.register();
 		Animali.register();
 		Colloqui.register();
+		Voci.register();
 		Calendario.register();
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (level.dimension() != TrapaniWorld.LEVEL || ResidentsFeature.census() == null) {
@@ -65,6 +67,7 @@ public final class QuotidianoFeature implements ModInitializer {
 				Motori.secondo(level, day, hour);
 				Animali.secondo(level, day, hour);
 				Colloqui.secondo(level, day);
+				Voci.secondo(level, day, hour);
 			}
 			Partite.tick(level);
 			AlMare.tick(level);
@@ -81,6 +84,7 @@ public final class QuotidianoFeature implements ModInitializer {
 			Motori.clear();
 			Animali.clear();
 			Colloqui.clear();
+			Voci.clear();
 		});
 	}
 }

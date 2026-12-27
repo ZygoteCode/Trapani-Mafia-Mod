@@ -2098,6 +2098,7 @@ ITEMS = {
     "food": {
         "arancina": arancina, "pane_cunzato": pane_cunzato, "cannolo": cannolo, "cassatella": cassatella,
         "granita_mandorla": lambda: granita((236, 230, 214), (248, 244, 232)),
+        "granita_gelsi": lambda: granita((104, 30, 66), (150, 56, 100)),
         "granita_limone": lambda: granita((244, 236, 150), (252, 248, 190)),
         "busiate_pesto": busiate, "cuscus_pesce": cuscus, "rianata": rianata, "caffe": caffe,
         "calia_simenza": calia, "olive_condite": olive, "pecorino": pecorino, "torrone": torrone, "ficodindia": ficodindia,
