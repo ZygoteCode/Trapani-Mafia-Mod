@@ -1,6 +1,6 @@
 # Forze dell'ordine e giustizia
 
-> Il sistema è semplificato e non insegna nulla su come commettere reati: i reati sono etichette con una gravità. Gli agenti non usano armi né violenza: il fermo avviene restando accanto al giocatore.
+> Il sistema è semplificato e non insegna nulla su come commettere reati: i reati sono etichette con una gravità. Gli agenti non usano armi né violenza: il fermo avviene restando accanto al giocatore. Con il modulo della fase 29 acceso polizia, carabinieri e finanza hanno alla cintura una fondina chiusa ([ARMI.md](ARMI.md)): è un pezzo della divisa, non contiene niente, nessuno la apre mai, e `UniformiTest` lo controlla.
 
 ## Reati e testimoni
 

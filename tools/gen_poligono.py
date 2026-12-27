@@ -19,8 +19,8 @@ from gen_paese import BOLD, NARROW
 from gen_rifatti import tondo
 from gen_vendere import lettering
 
-W, W2 = "poligono_scritte", "ventomuto_scritte"
-draft.SIZES.update({W: (128 * K, 64 * K), W2: (128 * K, 64 * K)})
+W, W2, W3 = "poligono_scritte", "ventomuto_scritte", "vernice_scritte"
+draft.SIZES.update({W: (128 * K, 64 * K), W2: (128 * K, 64 * K), W3: (80 * K, 56 * K)})
 PAPER, INK, RED, PLY, PLY_DARK, SAGE = "#F3EFE2", "#1E2124", "#C2392E", "#C9A46C", "#A98552", "#7C8A66"
 
 
@@ -329,7 +329,137 @@ def store():
     p.write()
 
 
+def words3():
+    """The exercise with paint and the pit one throws into (phase 29 [AR-38, AR-39]): the round board before and after, the rules, how much a throw is worth."""
+    s = Sheet(80 * K, 56 * K, 9722)
+    sky, orange = "#54AAE0", "#F07A1E"
+
+    def board(hit):
+        def paint(d, w, h):
+            d.rectangle((0, 0, w, h), fill=PLY)
+            for k in range(1, 4):
+                d.line((w * k / 4, 0, w * k / 4, h), fill=PLY_DARK, width=3)
+            for r, c in ((0.44, sky), (0.31, "#F4F2EA"), (0.18, sky)):
+                d.ellipse((w * (0.5 - r), h * (0.5 - r), w * (0.5 + r), h * (0.5 + r)), fill=c)
+            if hit:  # a splash as paint makes it: a heart, some fingers, some drops, two that run down
+                for a, b, r in ((0.46, 0.42, 0.20), (0.33, 0.36, 0.10), (0.62, 0.34, 0.11), (0.60, 0.55, 0.12), (0.36, 0.56, 0.11), (0.22, 0.27, 0.05), (0.76, 0.24, 0.05), (0.78, 0.60, 0.04), (0.20, 0.62, 0.05), (0.52, 0.16, 0.05)):
+                    d.ellipse((w * (a - r), h * (b - r), w * (a + r), h * (b + r)), fill=orange)
+                for a, b in ((0.42, 0.86), (0.60, 0.78)):
+                    d.rounded_rectangle((w * (a - 0.025), h * 0.5, w * (a + 0.025), h * b), radius=int(w * 0.025), fill=orange)
+                d.ellipse((w * 0.36, h * 0.30, w * 0.46, h * 0.40), fill="#FFB066")
+            d.rectangle((0, 0, w - 1, h - 1), outline=PLY_DARK, width=4)
+        return paint
+    lettering(s, 0, 0, 14 * K, 14 * K, board(False)), lettering(s, 16 * K, 0, 14 * K, 14 * K, board(True))
+
+    def worth(d, w, h):
+        d.rectangle((0, 0, w, h), fill="#F4F2EA"), d.rectangle((0, 0, w, h * 0.20), fill="#3E5A44"), middle(d, (0, 0, w, h * 0.20), "LANCIO DEL SIMULACRO", BOLD, int(h * 0.13), "#FFFFFF")
+        cx, cy = w * 0.27, h * 0.60
+        for r, c in ((0.36, "#DDD3AE"), (0.27, "#CDBE8C"), (0.18, "#B49F66"), (0.09, "#6E5A3A")):
+            d.ellipse((cx - h * r, cy - h * r, cx + h * r, cy + h * r), fill=c, outline=INK, width=3)
+        for k, (line, n) in enumerate((("nella buca", "10"), ("sull'orlo", "7"), ("a due passi", "4"), ("più in là", "2"))):
+            y = h * (0.24 + 0.155 * k)
+            middle(d, (w * 0.56, y, w * 0.84, y + h * 0.14), line, NARROW, int(h * 0.105), INK), middle(d, (w * 0.84, y, w * 0.98, y + h * 0.14), n, BOLD, int(h * 0.13), "#B4541A")
+        middle(d, (w * 0.50, h * 0.86, w * 0.99, h * 0.98), "È di legno. Non fa niente.", NARROW, int(h * 0.085), "#5A6258")
+        d.rectangle((0, 0, w - 1, h - 1), outline="#3E5A44", width=5)
+    lettering(s, 0, 16 * K, 30 * K, 22 * K, worth)
+
+    def rules(d, w, h):
+        d.rectangle((0, 0, w, h), fill="#F4F2EA"), d.rectangle((0, 0, w, h * 0.17), fill=orange), middle(d, (0, 0, w, h * 0.17), "ESERCITAZIONE A VERNICE", BOLD, int(h * 0.105), "#FFFFFF")
+        for k, line in enumerate(("1. Elmetto e occhiali, sempre.", "2. Dietro un riparo non ti prende nessuno.", "3. Chi è macchiato si ferma e ride.", "4. Alla bandiera è finita.", "5. Va via con l'acqua.")):
+            y = h * (0.20 + 0.155 * k)
+            d.rectangle((w * 0.03, y + h * 0.01, w * 0.97, y + h * 0.14), fill="#FBE3CB" if k % 2 == 0 else "#F4F2EA")
+            middle(d, (w * 0.04, y, w * 0.96, y + h * 0.15), line, BOLD if k == 0 else NARROW, int(h * 0.092), INK)
+        d.rectangle((0, 0, w - 1, h - 1), outline="#B4541A", width=5)
+    lettering(s, 32 * K, 16 * K, 30 * K, 22 * K, rules)
+    s.save(W3)
+
+
+def shelters():
+    """What one hides behind (phase 29 [AR-39]): three rows of sacks as high as a table, a fence of boards higher than who stands."""
+    p = Piece("riparo_sacchi", M, ao=False)
+    for row, y in enumerate((0, 5.3, 10.6)):
+        cuts = (0.2, 8, 16, 24, 31.8) if row % 2 == 0 else (0.6, 4, 12, 16, 20, 28, 31.4)
+        for k, (a, b) in enumerate(zip(cuts, cuts[1:])):
+            fat = 0.5 * ((k + row) % 2)
+            p.box("sacco_%d%d" % (row, k), (a, y, 3.4 + 0.5 * row - fat), (b, y + 5.3, 12.8 - 0.5 * row + fat), AT["STRAW" if (k * 3 + row) % 4 else "EARTH"], ALL)
+            if b - a > 5:
+                p.box("cucitura_%d%d" % (row, k), ((a + b) / 2 - 0.3, y + 0.8, 3.2 + 0.5 * row - fat), ((a + b) / 2 + 0.3, y + 4.4, 3.4 + 0.5 * row - fat), AT["BROWN"], "north")
+    p.write()
+    p = Piece("riparo_tavole", M, ao=False)
+    for k in range(8):
+        x, high = 0.1 + 4 * k, 29.6 - (k * 5 % 4) * 0.7
+        slab(p, "tavola_%d" % k, (x, 0.4, 7.0), (x + 3.8, high, 8.2), AT["WOOD" if k % 3 else "BROWN"], ALL)
+    for n, y in enumerate((6, 21)):
+        slab(p, "traversa_%d" % n, (0.4, y, 8.2), (31.6, y + 2.2, 9.4), AT["WOOD"], ALL)
+    slab(p, "striscia", (0.2, 24.4, 6.86), (31.8, 26.8, 7.0), AT["ORANGE"], "north")
+    for k, x in enumerate((5.2, 25.0)):
+        p.box("puntone_%d" % k, (x, 0.2, 13.0), (x + 1.8, 15.4, 14.4), AT["WOOD"], ALL, turn=("x", -22.5, (x + 0.9, 0.2, 13.7))), p.box("zeppa_%d" % k, (x - 0.6, 0, 12.4), (x + 2.4, 1.6, 15.4), AT["BROWN"], ALL)
+    p.write()
+
+
+def boards():
+    """The round board on its stake, clean and painted; the flag one arrives at; the rules."""
+    for name, u in (("sagoma_vernice", 0), ("sagoma_vernice_colpita", 16)):
+        p = Piece(name, M, W3, ao=False)
+        slab(p, "paletto", (7.2, 0, 7.8), (8.8, 27.4, 9.2), AT["WOOD"], ALL), p.box("piede", (3.6, 0, 7.4), (12.4, 1.2, 9.6), AT["WOOD"], ALL), p.box("piede_b", (7.0, 0, 3.6), (9.0, 1.0, 13.4), AT["WOOD"], ALL)
+        lettered(p, "tavola", 1, 15, 13.6, 27.6, 7.0, (W3, u, 0, u + 14, 14), 0.8, AT["CARD"])
+        if u:
+            p.box("goccia_a", (5.4, 12.0, 7.1), (6.2, 13.6, 7.7), AT["ORANGE"], ALL), p.box("goccia_b", (9.6, 12.8, 7.1), (10.2, 13.6, 7.7), AT["ORANGE"], ALL), p.box("pozza", (4.2, 0, 4.4), (7.0, 0.2, 6.6), AT["ORANGE"], ALL)
+        p.write()
+    p = Piece("bandiera_arrivo", M, ao=False)
+    slab(p, "asta", (7.4, 0, 7.4), (8.6, 31.4, 8.6), AT["ALU"], ALL), p.box("base", (4.4, 0, 4.4), (11.6, 1.4, 11.6), AT["DARK"], ALL), p.box("pomo", (7.0, 31.4, 7.0), (9.0, 32, 9.0), AT["ORANGE"], ALL)
+    for i in range(3):
+        for j in range(3):
+            y = 18.4 + 4 * j
+            p.box("panno_%d%d" % (i, j), (8.6 + 2.4 * i, y, 7.8 + 0.3 * (i % 2)), (11.0 + 2.4 * i, y + 4, 8.2 + 0.3 * (i % 2)), AT["ORANGE" if (i + j) % 2 == 0 else "WHITE"], ALL)
+    p.write()
+    for name, u in (("cartello_lancio", 0), ("regole_vernice", 32)):
+        p = Piece(name, M, W3, ao=False)
+        for k, x in enumerate((2.4, 28.0)):
+            slab(p, "palo_%d" % k, (x, 0, 7.8), (x + 1.6, 30.8, 9.4), AT["WOOD"], ALL)
+        lettered(p, "tabella", 1, 31, 8.2, 30.2, 7.0, (W3, u, 16, u + 30, 38), 0.8, AT["WOOD"])
+        p.write()
+
+
+def stains():
+    """Paint where it has landed: on the ground, a heart with its fingers and some drops; on a wall, that runs down."""
+    for name, c in (("arancio", "ORANGE"), ("azzurra", "BLUE")):
+        p = Piece("macchia_" + name, M, ao=False)
+        for k, (x, z, a, b, y) in enumerate(((5, 5.4, 6.4, 5.2, 0.24), (3.4, 6.6, 9.6, 2.6, 0.2), (6.6, 3.4, 3.0, 9.4, 0.22), (2.2, 3.6, 1.6, 1.4, 0.16), (12.6, 4.4, 1.2, 1.6, 0.16), (11.6, 11.4, 1.8, 1.2, 0.16), (3.4, 12.0, 1.2, 1.4, 0.16), (13.4, 8.4, 0.8, 0.8, 0.16))):
+            p.box("chiazza_%d" % k, (x, 0, z), (x + a, y, z + b), AT[c], ALL)
+        p.write()
+        p = Piece("macchia_muro_" + name, M, ao=False)
+        for k, (x, y, a, b, z) in enumerate(((5.0, 7.0, 6.0, 5.4, 0.24), (3.6, 8.4, 9.0, 2.6, 0.2), (6.4, 5.4, 3.2, 8.8, 0.22), (2.0, 11.6, 1.4, 1.4, 0.16), (12.4, 12.0, 1.4, 1.2, 0.16), (12.8, 6.0, 1.0, 1.0, 0.16), (6.0, 1.4, 0.8, 4.6, 0.18), (9.0, 3.2, 0.7, 3.0, 0.18))):
+            p.box("chiazza_%d" % k, (x, y, 16 - z), (x + a, y + b, 16), AT[c], "north east west up down")
+        p.write()
+
+
+def throwing():
+    """For the pit (phase 29 [AR-38]): the little flag where a throw has landed, the post at the corner of the sand; and the rack with the helmets and the vests of who takes part."""
+    p = Piece("bandierina_lancio", M, ao=False)
+    p.box("filo", (7.7, 0, 7.7), (8.3, 13.2, 8.3), AT["ALU"], ALL)
+    p.box("panno_a", (8.3, 9.0, 7.8), (11.4, 13.0, 8.2), AT["ORANGE"], ALL), p.box("panno_b", (11.4, 9.8, 7.8), (13.4, 12.4, 8.2), AT["ORANGE"], ALL), p.box("panno_c", (13.4, 10.6, 7.8), (14.6, 11.6, 8.2), AT["ORANGE"], ALL)
+    p.write()
+    p = Piece("paletto_buca", M, ao=False)
+    p.box("paletto", (7, 0, 7), (9, 9.4, 9), AT["WHITE"], ALL), p.box("anello", (6.8, 5.4, 6.8), (9.2, 7.6, 9.2), AT["ORANGE"], ALL), p.box("cima", (6.8, 9.4, 6.8), (9.2, 10, 9.2), AT["ORANGE"], ALL)
+    p.write()
+    p = Piece("rastrelliera_elmetti", M, ao=False)
+    for k, x in enumerate((0.4, 30.0)):
+        slab(p, "montante_%d" % k, (x, 0, 9.6), (x + 1.6, 30, 11.6), AT["WOOD"], ALL), p.box("piede_%d" % k, (x, 0, 4), (x + 1.6, 1.4, 15.4), AT["WOOD"], ALL)
+    slab(p, "mensola", (0.4, 21, 5.6), (31.6, 22.2, 13.2), AT["WOOD"], ALL), slab(p, "bastone", (2, 16.6, 10.0), (30, 17.6, 11.0), AT["ALU"], ALL)
+    for k, cx in enumerate((5.4, 16, 26.6)):  # one of them sits over the joint of the two cells: made of two halves
+        for part, a, b in (("a", cx - 3.4, min(cx + 3.4, 16)), ("b", max(cx - 3.4, 16), cx + 3.4)):
+            if b - a > 0.1:
+                p.box("elmetto_%d%s" % (k, part), (a, 23.2, 6.0), (b, 26.6, 12.8), AT["OLIVE"], ALL), p.box("falda_%d%s" % (k, part), (max(a - 0.4, 0 if part == "a" else 16), 22.2, 5.5), (min(b + 0.4, 32 if part == "b" or a > 16 else 16), 23.2, 13.3), AT["OLIVE_D"], ALL)
+                p.box("cima_%d%s" % (k, part), (a + (0.9 if part == "a" or a > 16 else 0), 26.6, 6.9), (b - (0.9 if part == "b" or b < 16 else 0), 27.8, 11.9), AT["OLIVE"], ALL), p.box("occhiali_%d%s" % (k, part), (a + 0.2, 23.8, 5.7), (b - 0.2, 25.6, 6.0), AT["PANE"], "north")
+                p.box("giubbotto_%d%s" % (k, part), (a - 0.0, 4.6, 8.8), (b, 15.6, 11.8), AT["OLIVE_D"], ALL), p.box("banda_%d%s" % (k, part), (a, 11.4, 8.66), (b, 13.2, 8.8), AT[("ORANGE", "BLUE", "ORANGE")[k]], "north")
+                p.box("tasca_%d%s" % (k, part), (a + 0.6, 6.2, 8.4), (b - 0.6, 9.2, 8.8), AT["OLIVE"], ALL)
+        p.box("gruccia_%d" % k, (cx - 0.3 - (0.3 if k == 1 else 0), 15.6, 10.2), (cx + (0.0 if k == 1 else 0.3), 18.2, 10.8), AT["ALU"], ALL)
+    p.write()
+
+
 def pieces():
+    shelters(), boards(), stains(), throwing()
     paper(), vehicle(), drums(), bench(), sign(), plaque(), track(), store(), fields(), simulator(), leaf()
 
 
@@ -337,6 +467,6 @@ if __name__ == "__main__":
     draft.OUT = os.path.join(PACK, "models", "block", "poligono")
     shutil.rmtree(draft.OUT, ignore_errors=True)
     os.makedirs(draft.OUT, exist_ok=True)
-    words(), words2()
+    words(), words2(), words3()
     pieces()
     print("drafts in", draft.OUT, len(os.listdir(draft.OUT)))

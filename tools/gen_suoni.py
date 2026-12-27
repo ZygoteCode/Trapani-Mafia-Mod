@@ -1712,6 +1712,41 @@ def colpo_scuola():
 
 
 @sound("forze")
+def vernice_sbuffo():
+    """The toy that throws little balls of paint (phase 29 [AR-39]): a puff of air through a plastic tube, a cork that pops; nothing of a shot."""
+    t = time(0.32)
+    puff = band(noise(len(t), 3301), 500, 3600) * np.clip(t / 0.004, 0, 1) * np.exp(-t / 0.045)
+    cork = np.sin(2 * np.pi * (330 * t + 620 * 0.03 * (1 - np.exp(-t / 0.03)))) * np.exp(-t / 0.028) * 0.8
+    spring = np.sin(2 * np.pi * 1240 * t) * np.exp(-np.clip(t - 0.05, 0, None) / 0.02) * (t >= 0.05) * 0.1
+    return room(puff * 0.7 + cork + spring, 0.3, 0.08, 3302)
+
+
+@sound("forze")
+def vernice_schizzo():
+    """A ball of paint that opens (phase 29 [AR-39]): a slap that is wet, some drops after it."""
+    t = time(0.55)
+    slap = band(noise(len(t), 3311), 240, 2600) * np.clip(t / 0.003, 0, 1) * np.exp(-t / 0.035)
+    wet = band(noise(len(t), 3312), 700, 5200) * np.exp(-t / 0.09) * (0.5 + 0.5 * np.sin(2 * np.pi * 46 * t)) * 0.45
+    out = slap + wet
+    for k, (o, f) in enumerate(((0.16, 900), (0.24, 1180), (0.33, 760), (0.42, 1020))):
+        d = np.clip(t - o, 0, None)
+        out += np.sin(2 * np.pi * (f * d + 900 * d * d)) * np.exp(-d / 0.018) * (t >= o) * (0.24 - 0.04 * k)
+    return room(out, 0.3, 0.1, 3313)
+
+
+@sound("forze")
+def tonfo_legno():
+    """A piece of turned wood that falls in the sand (phase 29 [AR-38]): a dull knock, the sand that gives way, one small turn over."""
+    t = time(0.7)
+    knock = (np.sin(2 * np.pi * 118 * t) + 0.5 * np.sin(2 * np.pi * 246 * t)) * np.exp(-t / 0.055)
+    sand = band(noise(len(t), 3321), 260, 2200) * np.clip(t / 0.006, 0, 1) * np.exp(-t / 0.07) * 0.6
+    roll = np.zeros(len(t))
+    i = int(0.24 * RATE)
+    roll[i:] = (np.sin(2 * np.pi * 170 * t[:len(t) - i]) * 0.3 + band(noise(len(t) - i, 3322), 300, 1600) * 0.35) * np.exp(-t[:len(t) - i] / 0.04)
+    return room(knock + sand + roll, 0.4, 0.1, 3323)
+
+
+@sound("forze")
 def colpi_lontani():
     """The same from some hundred blocks: five pops, one after the other without a rhythm, that the wind carries."""
     def pop(seed, loud):
@@ -2366,7 +2401,7 @@ def termos_versa():
 
 
 VERSI = {"quaglia": 70, "tordo": 80, "merlo": 60, "colombaccio": 80, "gazza": 80, "coturnice": 90, "gheppio": 110, "poiana": 160, "barbagianni": 90, "upupa": 100, "cardellino": 48, "pettirosso": 44, "cinghiale": 48}
-REACH = {**{"verso_" + n: far for n, far in VERSI.items()}, "frullo_ali": 34, "fruscio_macchia": 20, "corno_inizio": 340, "corno_fine": 340, "corno_ferma": 340, "richiamo_elettronico": 110, "cane_annusa": 14, "cane_ansima": 14, "fischio_cane": 120, "termos_versa": 12, "macchina_piattelli": 60, "piattello_rotto": 90, "colpo_tiro": 56, "colpo_caccia": 96, "colpo_ovattato": 40, "pattuglia_passa": 60, "colpo_scuola": 90, "colpi_lontani": 40, "tiro_mezzo": 200, "bersaglio_legno": 120, "motore_modellino": 110, "vetri_tremano": 14, "sirena_allerta": 260, "colpo_lontano": 420, "pompa_idrovora": 34, "giuramento_grido": 90, "applausi_piazza": 60, **{"fanfara_" + n: 96 for n in ("corsa", "piazza", "saluto")}, "cerimonia_corona": 72, "cerimonia_silenzio": 84, **{"squillo_" + n: 190 for n in ("sveglia", "alzabandiera", "adunata", "ammainabandiera", "silenzio")}, **{"caserma_" + n: 120 for n in ("passo", "motore", "fischio", "ferro", "fanfara")}, "sirena_ambulanza": 110, "pale_elicottero": 160, "ruote_barella": 20, "portelloni": 28, "band_pub": 40, "disco_battito": 64, "scopa_strada": 20, "clacson_pesante": 48, "braccio_idraulico": 40, "cesoia_morsa": 32, "sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_blindato": 44, "motore_cingolato": 56, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
+REACH = {**{"verso_" + n: far for n, far in VERSI.items()}, "frullo_ali": 34, "fruscio_macchia": 20, "corno_inizio": 340, "corno_fine": 340, "corno_ferma": 340, "richiamo_elettronico": 110, "cane_annusa": 14, "cane_ansima": 14, "fischio_cane": 120, "termos_versa": 12, "macchina_piattelli": 60, "piattello_rotto": 90, "colpo_tiro": 56, "colpo_caccia": 96, "colpo_ovattato": 40, "pattuglia_passa": 60, "colpo_scuola": 90, "vernice_sbuffo": 46, "vernice_schizzo": 34, "tonfo_legno": 40, "colpi_lontani": 40, "tiro_mezzo": 200, "bersaglio_legno": 120, "motore_modellino": 110, "vetri_tremano": 14, "sirena_allerta": 260, "colpo_lontano": 420, "pompa_idrovora": 34, "giuramento_grido": 90, "applausi_piazza": 60, **{"fanfara_" + n: 96 for n in ("corsa", "piazza", "saluto")}, "cerimonia_corona": 72, "cerimonia_silenzio": 84, **{"squillo_" + n: 190 for n in ("sveglia", "alzabandiera", "adunata", "ammainabandiera", "silenzio")}, **{"caserma_" + n: 120 for n in ("passo", "motore", "fischio", "ferro", "fanfara")}, "sirena_ambulanza": 110, "pale_elicottero": 160, "ruote_barella": 20, "portelloni": 28, "band_pub": 40, "disco_battito": 64, "scopa_strada": 20, "clacson_pesante": 48, "braccio_idraulico": 40, "cesoia_morsa": 32, "sirena_pompieri": 110, "gong_caserma": 48, "organo_concerto": 52, "campanaccio": 40, "fuoco_crepitio": 60, "elicottero_aib": 400, "anfibio_aib": 500, "lancio_acqua": 200, "motore_autobus": 36, "motore_blindato": 44, "motore_cingolato": 56, "motore_trattore": 44, "motore_utilitaria": 24, "motore_motorino": 28, "motore_motocarro": 28, "clacson_saluto": 48, "onde_mura": 40, "mulino_pale": 32, "stadio_cori": 320, "opera_aria": 150, "treno_tromba": 260, "treno_passa": 64, "funivia_rulli": 48, "funivia_stazione": 28, "funivia_porte": 14, "vento_quota": 8, "ciaccula": 40, "tamburo": 56, "tamburo_rullo": 56, "sirena_nave": 320, "tromba_barca": 140}
 
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(MADE)

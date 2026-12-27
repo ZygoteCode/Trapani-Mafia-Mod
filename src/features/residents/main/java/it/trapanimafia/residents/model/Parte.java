@@ -10,6 +10,8 @@ public enum Parte {
 	/** A belly, under the shirt and under the jacket. */
 	PANCIA("pancia", "pancia_giacca"),
 	SCIARPA("sciarpa"), CAPPUCCIO("cappuccio"), ZAINO("zaino"), BORSA("borsa"),
+	/** The holster of who keeps order, always shut (phase 29 [AR-37]): the module of weapons says whether one sees it. */
+	FONDINA("fondina"),
 	/** What hangs from the waist, before and behind: a skirt, the tails of a coat, a cassock. */
 	GONNA("gonna_davanti", "gonna_dietro");
 

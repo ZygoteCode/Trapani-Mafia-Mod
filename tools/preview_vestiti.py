@@ -54,7 +54,7 @@ def main():
             name = os.path.join(OUT, "%s_vestito_%d.png" % (place, n))
             dress(Image.open(os.path.join(ROOT, figure["texture"])).convert("RGBA"), clothes.split(",")).save(name)
             figure["texture"] = os.path.relpath(name, ROOT).replace("\\", "/")
-            figure["hide"] = sorted(set(figure.get("hide", [])) | {"gonna_davanti", "gonna_dietro", "pancia_giacca", "sciarpa", "cappuccio", "zaino", "borsa"})
+            figure["hide"] = sorted(set(figure.get("hide", [])) | {"gonna_davanti", "gonna_dietro", "pancia_giacca", "sciarpa", "cappuccio", "zaino", "borsa", "fondina"})
     with open(path, "w", encoding="utf-8") as f:
         json.dump(figures, f, indent=1)
     print(len(figures), "figures")

@@ -275,6 +275,9 @@ final class Ferme implements DialogueOptions.Provider {
 					Spoken.key(K + "istruttore.saluto." + f.passo().name().toLowerCase(Locale.ROOT) + "." + Math.floorMod(day, 3L)).aloud(e, 90);
 					if (f.passo() == Passo.CORSO && f.corso().giorni() == 0 && day == f.dal()) { // the first morning: what one wears
 						List.of("giacca_mimetica", "pantaloni_mimetici", "stivali_campo").forEach(thing -> Civili.dai(p, thing));
+						if (Protezioni.acceso()) { // and what one wears over it outside
+							List.of(Protezioni.GIUBBOTTO, Protezioni.ELMETTO).forEach(thing -> Civili.dai(p, thing));
+						}
 						dice(p, ChatFormatting.GOLD, "divisa");
 					}
 				}

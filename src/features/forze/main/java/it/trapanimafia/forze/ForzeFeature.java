@@ -53,6 +53,11 @@ public final class ForzeFeature implements ModInitializer {
 	/** What one learns to aim with: given at a bench, taken back there. */
 	public static final Item FUCILE_SCUOLA = TrapaniItems.register("fucile_addestramento", FucileScuola::new, new Item.Properties().stacksTo(1));
 
+	/** The piece of painted wood of the pit, in the air and in the hand; the toy full of balls of paint (phase 29 [AR-38, AR-39]): given there, taken back there. */
+	public static final EntityType<Simulacro> SIMULACRO = Registry.register(BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("simulacro"),
+			EntityType.Builder.<Simulacro>of(Simulacro::new, MobCategory.MISC).noLootTable().noSave().noSummon().sized(0.3f, 0.3f).clientTrackingRange(6).updateInterval(2).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("simulacro"))));
+	public static final Item SIMULACRO_LEGNO = TrapaniItems.register("simulacro_addestramento", Simulacro.Legno::new, new Item.Properties().stacksTo(1)), MARCATORE = TrapaniItems.register("marcatore_addestramento", AllaVernice.Marcatore::new, new Item.Properties().stacksTo(1));
+
 	@Override
 	public void onInitialize() {
 		for (String card : List.of("cartolina_repubblica", "cartolina_giuramento", "nastro_zefira")) {
@@ -93,6 +98,8 @@ public final class ForzeFeature implements ModInitializer {
 		InColonna.register();
 		LineaDiTiro.register();
 		TiroMezzo.register();
+		Protezioni.register();
+		AllaVernice.register();
 		AllaStazione.register();
 		Esercitazione.register();
 		Corsi.register();
@@ -139,6 +146,8 @@ public final class ForzeFeature implements ModInitializer {
 						Rimessa.tick(level, day, hour);
 						InCampo.gente(level, day, hour);
 						LineaDiTiro.gente(level, day, hour);
+						AlLancio.gente(level, day, hour);
+						AllaVernice.gente(level, day, hour);
 						AllaStazione.tiene(level, day, hour);
 						Esercitazione.gente(level, day, hour);
 						Corsi.gente(level, day, hour);
@@ -177,6 +186,8 @@ public final class ForzeFeature implements ModInitializer {
 			InColonna.clear();
 			InCampo.clear();
 			LineaDiTiro.clear();
+			AlLancio.clear();
+			AllaVernice.clear();
 			AllaStazione.clear();
 			Esercitazione.clear();
 			InVolo.clear();

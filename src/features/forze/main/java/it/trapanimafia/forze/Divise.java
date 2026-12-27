@@ -16,7 +16,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** What one is given to wear when one serves (phase 28 [FA-18, FA-27, FA-30, FA-49]; drawn by tools/gen_uniformi.py): nobody sells them. */
+/** What one is given to wear when one serves (phase 28 [FA-18, FA-27, FA-30, FA-49], phase 29 [AR-36]; drawn by tools/gen_uniformi.py): nobody sells them. */
 final class Divise {
 	static final Map<String, EquipmentSlot> CAPI = new LinkedHashMap<>();
 
@@ -30,6 +30,7 @@ final class Divise {
 		CAPI.put("tuta_volo", EquipmentSlot.CHEST);
 		CAPI.put("pantaloni_volo", EquipmentSlot.LEGS);
 		CAPI.put("casacca_marina", EquipmentSlot.CHEST);
+		CAPI.put(Protezioni.GIUBBOTTO, EquipmentSlot.CHEST);
 	}
 
 	private Divise() {

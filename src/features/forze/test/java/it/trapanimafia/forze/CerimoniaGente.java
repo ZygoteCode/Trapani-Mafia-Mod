@@ -55,6 +55,14 @@ public final class CerimoniaGente {
 			if (what.equals("poligono")) {
 				out.addAll(LineaDiTiro.cose(java.util.Set.of("1/1", "0/0")));
 			}
+			if (what.equals("vernice")) {
+				out.removeIf(s -> s.id().equals("vernice/tavola/1") || s.id().equals("vernice/tavola/2"));
+				List<SetUps.SetUp> field = new ArrayList<>(AllaVernice.campo());
+				field.removeIf(s -> s.id().equals("vernice/tavola/1") || s.id().equals("vernice/tavola/2"));
+				out.addAll(field);
+				out.add(AllaVernice.dipinta(1));
+				out.add(AllaVernice.dipinta(2));
+			}
 			if (what.equals("corso")) {
 				out.add(Corsi.simulatore());
 			}
@@ -315,6 +323,28 @@ public final class CerimoniaGente {
 		return out;
 	}
 
+	/** The exercise with paint (phase 29 [AR-39]): the three of the other squad, one of them already caught; the friend, who runs it; who plays, behind the boards in the middle of the field. */
+	private static List<Uno> vernice() {
+		List<Uno> out = new ArrayList<>();
+		double y = Terrequiete.livello();
+		double[] me = {24, 78.8};
+		for (int k = 0; k < Vernice.ALTRI.length; k++) {
+			int[] a = Vernice.ALTRI[k];
+			out.add(new Uno(Terrequiete.x(a[0], a[1]), y, Terrequiete.z(a[0], a[1]), Terrequiete.yaw(me[0] - a[0], me[1] - a[1]), k == 0 ? Abito.ESERCITAZIONE_MACCHIATA : Abito.ESERCITAZIONE, Accessorio.ELMETTO_ESERCITAZIONE, Accessorio.MARCATORE_VERNICE, null, k == 0 ? Gesto.BRACCIA_CONSERTE : Gesto.MIRA, 19, 34, false));
+		}
+		out.add(new Uno(Terrequiete.x(Vernice.COMPAGNO[0], Vernice.COMPAGNO[1]), y, Terrequiete.z(Vernice.COMPAGNO[0], Vernice.COMPAGNO[1]), yaw(Terrequiete.zona().way(0)), Abito.ESERCITAZIONE_ARANCIO, Accessorio.ELMETTO_ESERCITAZIONE, Accessorio.MARCATORE_VERNICE, null, Gesto.MIRA, 19, 34, false));
+		out.add(new Uno(Terrequiete.x(me[0], me[1]), y, Terrequiete.z(me[0], me[1]), Terrequiete.yaw(0.5, 1), Abito.ESERCITAZIONE_ARANCIO, Accessorio.ELMETTO_ESERCITAZIONE, Accessorio.MARCATORE_VERNICE, null, Gesto.MIRA, 20, 34, false));
+		out.add(new Uno(Terrequiete.x(15, 65), y, Terrequiete.z(15, 65), yaw(Terrequiete.zona().way(0)), Abito.MIMETICA, Accessorio.BERRETTO_MIMETICO, Accessorio.TACCUINO, null, null, 36, 54, false));
+		return out;
+	}
+
+	/** The pit (phase 29 [AR-38]): who throws, who waits. */
+	private static List<Uno> lancio() {
+		double y = Terrequiete.livello(), u = CampoManovra.LANCIO_U, v = CampoManovra.LANCIO_V;
+		return List.of(new Uno(Terrequiete.x(u, v), y, Terrequiete.z(u, v), yaw(Terrequiete.zona().way(0)), Abito.MIMETICA, Accessorio.ELMETTO_ESERCITAZIONE, Accessorio.SIMULACRO_LANCIO, null, Gesto.INDICA, 19, 30, false),
+				new Uno(Terrequiete.x(u + 3, v - 1), y, Terrequiete.z(u + 3, v - 1), yaw(Terrequiete.zona().way(0)), Abito.MIMETICA, Accessorio.BERRETTO_MIMETICO, null, null, Gesto.BRACCIA_CONSERTE, 19, 30, false));
+	}
+
 	/** The exercise at an hour of one of its days: who is at the gate, at the table, at the tents, on the terrace; the tractors, the station and the model aeroplane in ventomuto-mezzi.json. */
 	private static List<Uno> ventomuto(long day, double hour) {
 		List<Uno> out = new ArrayList<>();
@@ -424,6 +454,12 @@ public final class CerimoniaGente {
 		}
 		if (what.equals("poligono")) {
 			return poligono();
+		}
+		if (what.equals("vernice")) {
+			return vernice();
+		}
+		if (what.equals("lancio")) {
+			return lancio();
 		}
 		if (what.startsWith("ventomuto")) {
 			return ventomuto(day, hour);

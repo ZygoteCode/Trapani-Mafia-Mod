@@ -55,8 +55,8 @@ public final class TrapaniConfig {
 		public boolean enabled = inSviluppo();
 		public boolean hunting = true, range = true, gunShops = true, holsters = true, protections = true;
 		/**
-		 * False: nothing is ever fired with a person before it. An operator of a server of adults may write true: whoever then aims at somebody commits the gravest crime there is, loses licence and weapons, and is never paid for it. Citizens
-		 * are not hurt all the same as long as {@link Gameplay#npcsInvulnerable} says so.
+		 * False: nothing is ever fired with a person before it. An operator of a server of adults may write true: whoever then aims at somebody commits the gravest crime there is, loses licence and weapons, and is never rewarded. Nobody is
+		 * hurt all the same: in this mod a shot has no harm in it but for the game that may be hunted.
 		 */
 		public boolean harmToPeople = false;
 		public boolean schoolMode = false;

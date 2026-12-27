@@ -29,12 +29,15 @@ public final class ForzeClient implements ClientModInitializer {
 		Modellino.register();
 		Anelli.register();
 		Cruscotto.register();
+		Schizzi.register();
 		SimulatoreScreen.register();
 		PhoneApps.register(new PaginaApp("concorsi", Component.translatable("trapani_mafia.phone.app.concorsi"), 0xFF4F5A7C, "Con", 24, null, 0));
 		EntityRendererProvider<Schiera> none = NoopRenderer::new; // one sees who is in it
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(ForzeFeature.SCHIERA), none);
 		EntityRendererProvider<it.trapanimafia.forze.Aeroplanino> paper = AeroplaninoRenderer::new;
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(ForzeFeature.AEROPLANINO), paper);
+		EntityRendererProvider<it.trapanimafia.forze.Simulacro> wood = SimulacroRenderer::new;
+		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(ForzeFeature.SIMULACRO), wood);
 		EntityRendererProvider<it.trapanimafia.forze.Stazione> trailer = StazioneRenderer::new;
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(ForzeFeature.STAZIONE), trailer);
 		EntityRendererProvider<it.trapanimafia.forze.CacciaEntity> jet = CacciaRenderer::new;

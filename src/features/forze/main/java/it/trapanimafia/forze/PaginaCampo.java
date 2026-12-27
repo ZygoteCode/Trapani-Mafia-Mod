@@ -22,8 +22,12 @@ final class PaginaCampo {
 	 * @param mio      the one they have out, or null; {@code resta} the ticks they may still keep it
 	 * @param cielo    whether the model aeroplane is up and the seat of the station free
 	 * @param poligono whether the range is in use now; {@code prossimo} the next day it is, or -1
+	 * @param buca     whether one may throw at the pit now; {@code vernice} whether the exercise with paint is on, {@code prossima} the next day it is, or -1
 	 */
-	record Stato(long giorno, double ora, int grado, int imparato, int turni, boolean occupato, Set<String> fuori, String mio, long resta, boolean poligono, long prossimo, boolean cielo) {
+	record Stato(long giorno, double ora, int grado, int imparato, int turni, boolean occupato, Set<String> fuori, String mio, long resta, boolean poligono, long prossimo, boolean cielo, boolean buca, boolean vernice, long prossima) {
+		Stato(long giorno, double ora, int grado, int imparato, int turni, boolean occupato, Set<String> fuori, String mio, long resta, boolean poligono, long prossimo, boolean cielo) {
+			this(giorno, ora, grado, imparato, turni, occupato, fuori, mio, resta, poligono, prossimo, cielo, false, false, -1);
+		}
 	}
 
 	private PaginaCampo() {
@@ -44,6 +48,22 @@ final class PaginaCampo {
 			w.avviso(t("tiro.totale", points));
 		}
 		return w.piccolo(t("tiro.nota")).tasto(t("tiro.piega"), "tiro:piega").pagina("tiro");
+	}
+
+	/** How the morning with paint went: the field from above with the way one took, the sums. */
+	static Pagina vernice(Vernice.Esito e) {
+		Pagina.Penna w = new Pagina.Penna().titolo(t("vernice.foglio")).disegno(Vernice.campo(e)).dato(t("vernice.tavole", e.tavole(), Vernice.TAVOLE.length), Component.literal("+" + e.tavole() * 5))
+				.dato(t("vernice.compagni", e.compagni(), Vernice.ALTRI.length), Component.literal("+" + e.compagni() * 10)).dato(t("vernice.coperto", e.coperto()), Component.literal("+" + e.coperto() * 3 / 10));
+		if (e.arrivato()) {
+			w.dato(t("vernice.bandiera"), Component.literal("+10"));
+		}
+		if (e.macchie() > 0) {
+			w.dato(t("vernice.macchie", e.macchie(), e.protezione()), Component.literal("-" + e.macchie() * Vernice.costo(e.protezione())));
+		} else {
+			w.buono(t("vernice.pulito"));
+		}
+		(e.voto() == 2 ? w.buono(t("vernice.totale", e.punti())) : w.avviso(t("vernice.totale", e.punti()))).piccolo(t("vernice.nota"));
+		return w.tasto(t("vernice.lava"), "vernice:lava").pagina("vernice");
 	}
 
 	static Pagina prima(Stato s) {
@@ -90,6 +110,14 @@ final class PaginaCampo {
 			}
 		} else if (s.prossimo >= 0) {
 			w.dato(t("poligono"), s.prossimo == s.giorno ? t("poligono.oggi") : it.trapanimafia.phone.Agenda.data(s.prossimo));
+		}
+		if (s.vernice && s.turni > 0) {
+			w.tasto(t("tasto.vernice"), "campo:vernice");
+		} else if (s.prossima >= 0) {
+			w.dato(t("vernice"), s.prossima == s.giorno ? t("vernice.oggi") : it.trapanimafia.phone.Agenda.data(s.prossima));
+		}
+		if (s.buca && s.turni > 0) {
+			w.tasto(t("tasto.buca"), "campo:buca");
 		}
 		if (s.cielo && s.turni > 0 && s.grado > 0) {
 			w.tasto(t("tasto.stazione"), "campo:stazione");

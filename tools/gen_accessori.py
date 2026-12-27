@@ -1718,6 +1718,12 @@ def elmetto_esercitazione():
     t.box("bordo", (-5.1, 4.2, -5.4), (10.2, 0.7, 10.8), lambda side, i, j, w, h: shade(green, 0.82))
     for k, x in enumerate((-4.9, 4.3)):
         t.box("sottogola_%d" % k, (x, 0.2, -0.9), (0.6, 4.2, 1.4), plain("#3A3E2E"))
+    # the goggles over the eyes, their band round the shell (phase 29 [AR-36, AR-39]): nobody goes where there is paint without them
+    frame, pane = hexc("#26282A"), hexc("#A9CDD6")
+    t.box("occhiali", (-4.3, 2.4, -5.5), (8.6, 2.6, 1.2), lambda side, i, j, w, h: shade(pane, 1.22 if (i + j) in (2, 3) else 1.0) if side == "front" and 0 < i < w - 1 and 0 < j < h - 1 else frame)
+    for k, x in enumerate((-4.95, 4.55)):
+        t.box("fascia_%d" % k, (x, 3.0, -4.8), (0.4, 1.4, 9.4), plain("#2E3128"))
+    t.box("fascia_dietro", (-4.9, 3.0, 4.6), (9.8, 1.4, 0.4), plain("#2E3128"))
     return t
 
 
@@ -1810,6 +1816,36 @@ def fucile_scuola():
 
 
 @thing
+def marcatore_vernice():
+    """What one paints with at the exercise (phase 29 [AR-39]): a fat blue and orange toy, the glass bowl full of little balls on its back, a stubby mouth; nobody could take it for anything else."""
+    t = Thing("marcatore_vernice", 2996, 128)
+    blue, orange, dark = hexc("#3F86C9"), hexc("#F07A1E"), hexc("#2C3036")
+    body = lambda side, i, j, w, h: shade(blue, 1.14) if side == "up" else shade(blue, 0.74) if side == "down" or i == 0 or i == w - 1 else blue  # noqa: E731
+    trim = lambda side, i, j, w, h: shade(orange, 1.1 if side == "up" else 0.8 if side == "down" else 1.0)  # noqa: E731
+    t.box("corpo", (6.4, 1.2, -4), (3.2, 3.6, 11), body), t.box("fascia_a", (6.2, 1.0, -1.4), (3.6, 4.0, 1.4), trim), t.box("fascia_b", (6.2, 1.0, 4.2), (3.6, 4.0, 1.4), trim)
+    t.box("bocca", (6.8, 1.8, -10), (2.4, 2.4, 6), trim), t.box("bocca_anello", (6.4, 1.4, -11.2), (3.2, 3.2, 1.6), body), t.box("bocca_buco", (7.3, 2.3, -11.4), (1.4, 1.4, 0.4), plain("#1E2226"))
+    t.box("impugnatura", (7.0, -3.0, 3.6), (2.0, 4.4, 2.6), lambda side, i, j, w, h: shade(dark, 1.3 if j % 2 else 1.0)), t.box("impugnatura_a", (7.0, -2.4, -5.6), (2.0, 3.8, 2.2), lambda side, i, j, w, h: shade(dark, 1.3 if j % 2 else 1.0))
+    t.box("bombola", (6.9, -1.6, 7.0), (2.2, 2.4, 6.4), lambda side, i, j, w, h: shade(hexc("#D8DCDF"), 1.05 if side == "up" else 0.8 if side == "down" else 0.95))
+    glass = hexc("#CFE3EA")
+    balls = lambda side, i, j, w, h: shade(orange, 1.12) if (i * 5 + j * 3) % 7 < 3 else shade(orange, 0.86) if (i * 5 + j * 3) % 7 < 5 else glass  # noqa: E731
+    t.box("collo_vaschetta", (7.2, 4.8, 0.6), (1.6, 1.0, 1.8), plain("#2C3036")), t.box("vaschetta", (5.4, 5.8, -1.8), (5.2, 3.4, 6.6), balls), t.box("vaschetta_su", (6.0, 9.2, -1.2), (4.0, 0.9, 5.4), lambda side, i, j, w, h: shade(glass, 1.0 if side != "up" else 1.05))
+    t.box("coperchio", (6.6, 10.1, 0.0), (2.8, 0.5, 3.0), plain("#2C3036"))
+    return t
+
+
+@thing
+def simulacro_lancio():
+    """What the trainees throw into a marked hole (phase 29 [AR-38]): a turned piece of green wood, thinner at its throat, a white band and a number of the rack. It is made of wood all through."""
+    t = Thing("simulacro_lancio", 2997, 64)
+    green, wood = hexc("#5E7C46"), hexc("#C39A62")
+    paint = lambda side, i, j, w, h: shade(green, 1.14 if side == "up" else 0.76 if side == "down" else 1.0 - 0.05 * (i % 2))  # noqa: E731
+    t.box("pancia", (5.6, 1.6, 6.0), (4.8, 5.0, 4.0), paint), t.box("pancia_b", (6.0, 1.6, 5.6), (4.0, 5.0, 4.8), paint), t.box("fondo", (6.4, 0.8, 6.4), (3.2, 0.8, 3.2), paint), t.box("spalla", (6.4, 6.6, 6.4), (3.2, 0.9, 3.2), paint)
+    t.box("fascia", (5.5, 3.4, 5.5), (5.0, 1.2, 5.0), lambda side, i, j, w, h: hexc("#F1F0EA") if side not in ("up", "down") else None)
+    t.box("gola", (7.1, 7.5, 7.1), (1.8, 1.8, 1.8), lambda side, i, j, w, h: shade(wood, 0.92)), t.box("tappo", (6.5, 9.3, 6.5), (3.0, 1.2, 3.0), lambda side, i, j, w, h: shade(wood, 1.12 if side == "up" and (i + j) % 2 == 0 else 1.0))
+    return t
+
+
+@thing
 def doppietta_aperta():
     """The gun of who waits in the country, carried as it should be (phase 29 [AR-25]): open, its barrels hanging down, so that anybody who comes by sees that there is nothing in it. The one of tools/gen_armi.py."""
     from gen_armi import two_barrels
@@ -1889,7 +1925,7 @@ DISPLAY = {
     "pala_salinaro": display(((-64, 0, 0), (0, 1, 2), 0.95)), "zappa": display(((-64, 0, 0), (0, 1, 2), 0.95)), "cesta_uva": display(((-90, 0, 0), (1, -1.6, 2), 0.72)), "badile": display(((-64, 0, 0), (0, 1, 2), 0.95)), "flabello": display(((-64, 0, 0), (0, 1, 2), 0.95)), "ago_rete": display(UPRIGHT), "cono_calia": display(((30, 0, 0), (0, 3, 1), 0.6)), "libro": display(UPRIGHT), "panaru": display(hanging(14.2, 0.6)), "cufina_pane": display(hanging(12.2, 0.6)),
     # with the arm before the body the model's up is forward and up: these are turned until they stand
     "ciaccula": display(((20, 0, 0), (0, 3, 1), 0.66)), "cero": display(((32, 0, 0), (0, 3, 1), 0.8)), **{"ombrello_" + c: display(((32, 0, 0), (0, 2, 1), 1.05)) for c in ("nero", "rosso", "blu")}, "stendardo": display(((13, 0, 0), (0, 2, 1), 1.75)), "tamburo": display(other=((46, 0, 0), (-5, 2.4, 2.6), 0.72), hand=((46, 0, 0), (5, 2.4, 2.6), 0.72)),
-    "doppietta_aperta": display(((40, -12, 0), (0.9, 1.6, -1.6), 0.8)), "bacchetta": display(((0, 0, 0), (0, 3, 1), 0.6)),
+    "doppietta_aperta": display(((40, -12, 0), (0.9, 1.6, -1.6), 0.8)), "marcatore_vernice": display(((-9, -17, 0), (0.6, 1.8, -1.2), 0.86)), "simulacro_lancio": display(((0, 0, 0), (0, 2.6, 0.6), 0.62)), "bacchetta": display(((0, 0, 0), (0, 3, 1), 0.6)),
     # held between both hands before the chest, as the tray of sweets is (Gesto.PORTA)
     "scatola_trasloco": display(((24, 0, 0), (-4.8, 3.0, 2.0), 0.66)), "radiocomando": display(((24, 0, 0), (-4.8, 3.4, 1.6), 0.62)),
     "tanica": display(hanging(10.6, 0.62)), "estintore_mano": display(hanging(14.6, 0.62)), "termocamera": display(hanging(13.6, 0.6)), "lancia_vvf": display(((0, 0, 0), (0, 2.6, 0.5), 0.8)), "coperta_ignifuga": display(((0, 0, 0), (-4.4, 1.5, 0.5), 0.85)), "sacchetto_farmacia": display(hanging(8.6, 0.6)), "borsa_spesa": display(hanging(12.4, 0.66)), "cassetta_pane": display(((24, 0, 0), (-4.8, 3.0, 2.0), 0.66)), "secchio_calcinacci": display(hanging(12.7, 0.62)),

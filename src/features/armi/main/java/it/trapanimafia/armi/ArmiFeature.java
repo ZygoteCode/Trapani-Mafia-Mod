@@ -97,6 +97,7 @@ public final class ArmiFeature implements ModInitializer {
 		Frodo.register();
 		Indagini.register();
 		Ricordi.register();
+		it.trapanimafia.forze.Protezioni.sospese = Ricordi::chiuso; // no paint and no throws on the days one remembers
 		Capodanno.register();
 		Paura.register();
 		Tabelle.register();

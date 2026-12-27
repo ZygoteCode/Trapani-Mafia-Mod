@@ -77,7 +77,8 @@ class AspettoTest {
 		}
 		System.out.println(all.size() + " looks, all different; faces " + faces + "; parts " + parts);
 		assertEquals(20, faces.size(), "every face is somebody's");
-		assertEquals(Parte.values().length - 2, parts.size(), "every part is somebody's: " + parts);
+		assertEquals(Parte.values().length - 3, parts.size(), "every part is somebody's: " + parts);
+		assertFalse(parts.containsKey(Parte.FONDINA), "a holster comes with a uniform and with nothing else");
 		Set<Parte> winter = new HashSet<>();
 		all.forEach(r -> winter.addAll(Aspetto.of(Vestire.look(r, Abito.CIVILE, 26)).parts()));
 		assertTrue(winter.containsAll(Set.of(Parte.SCIARPA, Parte.CAPPUCCIO)), "the scarf and the hood come out in winter");

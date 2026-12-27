@@ -824,7 +824,7 @@ Un modulo con interruttori (`armi.*`, spento nella build pubblica e nella modali
 ✅ (27 dicembre 2026, v0.11.0; [ARMI.md](ARMI.md)) Paura, fuga e saracinesche, con la pattuglia che dice «Posi l'arma e parliamo»; mai i colpi di Capodanno; i giorni di memoria [AR-33, AR-34, AR-35]. Scelte: cinque date chiudono tutto (21 marzo, 2 aprile, 23 maggio, 19 luglio, 8 novembre), le altre dell'app Memoria hanno solo il nastro nero alla porta, perché nel calendario del gioco un giorno vale due settimane; nessun nome fuori dall'app Memoria; a Capodanno un colpo in paese non fa rumore, perché nessuno possa scambiarlo per una festa; i genitori portano via i figli per mano, non in braccio: la figura che porta un bambino non c'è.
 
 **Protezioni e forze armate**
-⏳ Protezioni come oggetti semplici, il fodero degli agenti, i simulacri e l'esercitazione a fuoco simulato dell'addestramento militare [AR-36, AR-37, AR-38, AR-39].
+✅ (27 dicembre 2026, v0.11.0; [ARMI.md](ARMI.md)) Protezioni come oggetti semplici, il fodero degli agenti, i simulacri e l'esercitazione a fuoco simulato dell'addestramento militare [AR-36, AR-37, AR-38, AR-39]. Scelte: il giubbotto non riduce i colpi perché in questa mod un colpo non fa male a nessuno, nemmeno con `harmToPeople` acceso (resta il reato): conta nelle cadute del percorso, negli urti e nella vernice; la fondina ce l'hanno polizia, carabinieri e finanza, non la polizia municipale né i forestali; tutto a Terrequiete, che è inventata, e solo per chi è in servizio.
 
 **Società e mestieri**
 ⏳ L'armiere e la guardia giurata, le associazioni dei cacciatori e quelle ambientaliste, la stagione in tutta la provincia, l'elicottero della Forestale, la storia del tiro a segno nel bene confiscato [AR-40, AR-41, AR-42, AR-44, AR-45, AR-46].

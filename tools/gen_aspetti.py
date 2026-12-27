@@ -87,6 +87,28 @@ def epaulettes(l, c, part="right_arm"):
     l.both(part, where(lambda side, i, j, w, h: side == "up" and j in (1, 2) or side == "right" and j == 0, flat(c)))
 
 
+def holster(l, leather, snap, velcro=None):
+    """What hangs at the right hip of who keeps order (phase 29 [AR-37]): a loop on the belt, a flap that is shut, a snap or a strip of velcro. It is a part of the clothes, and nobody ever opens it."""
+    skin = dyed(leather, 9)
+
+    def paint(side, i, j, w, h):
+        if j == 0 and side not in ("up", "down"):  # the loop
+            return tuple(v * 0.8 for v in skin(side, i, j, w, h)) if side in ("front", "back") or i == 1 else None
+        if side == "down":
+            return tuple(v * 0.7 for v in skin(side, i, j, w, h))
+        if side == "right" and j == 3 and i == 1:
+            return snap
+        if j in (1, 2, 3) and side != "up":  # the flap, a little lighter, its edge stitched
+            if velcro and j == 2 and side == "right":
+                return velcro
+            return tuple(min(255, v * (1.42 if j == 1 else 1.26 if j == 2 else 0.86)) for v in skin(side, i, j, w, h))
+        if j == 5 and side == "right" and i == 0:
+            return None  # it narrows down
+        return skin(side, i, j, w, h)
+    l.part("fondina", paint)
+    return l
+
+
 def uniforms():
     """name: (layers for the hot, the mild and the cold days, what stays of one's own clothes, the parts of the body it needs)"""
     out, red, blue = {}, (168, 34, 40), (166, 194, 222)
@@ -97,14 +119,17 @@ def uniforms():
     l = trousers(shirt(Layer("divisa_polizia"), dyed(blue, 1), 5, button=WHITE), dyed(NAVY, 4), stripe=(112, 146, 196))
     epaulettes(l, NAVY)
     l.part("body", where(lambda side, i, j, w, h: side in WALLS and j == 10, flat(WHITE)))
-    add("polizia", l, cold=[uniform_jacket(Layer("divisa_polizia_giacca"), dyed(NAVY, 2), belt=WHITE)])
+    holster(l, (44, 43, 48), (150, 152, 156), velcro=(92, 92, 98))
+    add("polizia", l, parts=("fondina",), cold=[uniform_jacket(Layer("divisa_polizia_giacca"), dyed(NAVY, 2), belt=WHITE)])
     dark = (30, 30, 40)
     l = trousers(shirt(Layer("divisa_carabinieri"), dyed((178, 200, 224), 2), 5, button=WHITE), dyed(dark, 5), stripe=(*red, 0))
     epaulettes(l, dark)
     c = uniform_jacket(Layer("divisa_carabinieri_giacca"), dyed(dark, 3))
     c.rows("jacket", "front", 2, 0, ["r  r"], {"r": red})
     c.part("jacket", where(lambda side, i, j, w, h: side in ("front", "back") and i == 1 + j * 6 // 11, flat(WHITE)))
-    add("carabinieri", l, cold=[c])
+    l.part("body", where(lambda side, i, j, w, h: side in WALLS and j == 10, flat((34, 33, 38))))
+    holster(l, (40, 38, 42), SILVER)
+    add("carabinieri", l, parts=("fondina",), cold=[c])
     l = trousers(shirt(Layer("divisa_maresciallo"), dyed(WHITE, 2), 12, tie=BLACK), dyed(dark, 5), stripe=(*red, 0))
     c = uniform_jacket(Layer("divisa_maresciallo_giacca"), dyed(dark, 3))
     c.rows("jacket", "front", 5, 3, ["rgb", "wyr"[::-1]], {"r": red, "g": (70, 130, 80), "b": (70, 100, 170), "w": WHITE, "y": GOLD})
@@ -116,7 +141,9 @@ def uniforms():
     add("vigile", l, cold=[uniform_jacket(Layer("divisa_vigile_giacca"), dyed(NAVY, 6), belt=WHITE, gloves=(246, 246, 244))])
     l = trousers(shirt(Layer("divisa_finanza"), dyed((186, 188, 178), 2), 5, button=WHITE), dyed((86, 96, 82), 4), stripe=(206, 176, 70))
     epaulettes(l, (86, 96, 82))
-    add("finanza", l, cold=[uniform_jacket(Layer("divisa_finanza_giacca"), dyed((86, 96, 82), 2), GOLD)])
+    l.part("body", where(lambda side, i, j, w, h: side in WALLS and j == 10, flat((62, 48, 36))))
+    holster(l, (84, 60, 40), GOLD)
+    add("finanza", l, parts=("fondina",), cold=[uniform_jacket(Layer("divisa_finanza_giacca"), dyed((86, 96, 82), 2), GOLD)])
     l = trousers(shirt(Layer("divisa_guardia_costiera"), dyed(WHITE, 8), 5, button=WHITE), dyed((32, 38, 60), 6))
     epaulettes(l, (32, 38, 60))
     add("guardia_costiera", l, cold=[uniform_jacket(Layer("divisa_guardia_costiera_giacca"), dyed((32, 38, 60), 3), GOLD)])
@@ -429,6 +456,30 @@ def uniforms():
     l.part("jacket", lambda side, i, j, w, h: None if side == "down" else (70, 72, 52) if side in WALLS and j == 8 else (190, 186, 160) if side == "front" and j == 8 and i in (3, 4) else tuple(v * 0.84 for v in cloth_two(side, i, j, w, h)) if side == "front" and j in (3, 5) and i in (1, 2, 5, 6) else cloth_two(side, i, j, w, h))
     sleeves(l, cloth_two, 12, "right_sleeve")
     add("mimetica", l)
+    # the exercise with paint (phase 29 [AR-36, AR-39]): the vest over the clothes of every day, with the band of the other squad on the chest and on the arm; and what is left on who has been caught
+    plate, web = dyed((74, 80, 62), 6), (52, 56, 44)
+
+    def vest(l, band):
+        def paint(side, i, j, w, h):
+            if side == "down" or side == "up" and 2 <= i <= 5 or j > 9 or side in ("right", "left") and (j < 3 or i in (0, w - 1) and j % 2):
+                return None
+            if side == "front" and j < 2 and i in (2, 3, 4, 5):
+                return None
+            if side in ("front", "back") and j == 3:
+                return band
+            if side == "front" and j in (6, 7, 8):  # three pouches with their flaps
+                return tuple(v * (1.25 if j == 6 else 0.9 if i in (2, 5) else 1.0) for v in plate(side, i, j, w, h))
+            return web if j in (5, 9) else plate(side, i, j, w, h)
+        l.part("jacket", paint)
+        return l.both("right_sleeve", where(lambda side, i, j, w, h: side in WALLS and j in (3, 4), flat(band)))
+    sky, orange = (84, 170, 224), (240, 122, 30)
+    add("esercitazione", out["mimetica"][0][0], vest(Layer("divisa_giubbotto_azzurro"), sky))
+    add("esercitazione_arancio", out["mimetica"][0][0], vest(Layer("divisa_giubbotto_arancio"), orange))
+    splash = Layer("divisa_vernice")
+    drops = {"front": {(2, 4), (3, 4), (4, 4), (3, 3), (4, 3), (3, 5), (4, 5), (5, 5), (2, 5), (4, 6), (3, 7), (6, 2), (1, 7), (4, 8), (5, 7)}, "back": {(5, 6), (6, 6), (5, 7)}, "right": {(1, 5), (2, 5), (2, 6)}, "left": set()}
+    splash.part("jacket", lambda side, i, j, w, h: tuple(min(255, v * (1.12 if (i + j) % 3 == 0 else 1.0)) for v in orange) if (i, j) in drops.get(side, ()) else None)
+    splash.part("right_sleeve", lambda side, i, j, w, h: orange if side in ("front", "right") and (i, j) in {(1, 5), (2, 5), (2, 6), (1, 7)} else None)
+    add("esercitazione_macchiata", out["mimetica"][0][0], out["esercitazione"][0][1], splash)
     l = Layer("divisa_bersagliere")  # the suit of the ceremonies: khaki, white shirt, the two crimson flames on the collar, white gloves and belt
     khaki, crimson = dyed((150, 138, 102), 2), (166, 22, 44)
     trousers(shirt(l, dyed(WHITE, 2), 12, tie=(92, 84, 58)), khaki)
@@ -806,7 +857,7 @@ def one(rng, index, female, age, weather, code="civile"):
     return picture, parts
 
 
-OPTIONAL = ("orecchie", "naso", "naso_grande", "naso_lungo", "chioma", "cotonatura", "crocchia", "coda", "trecce", "pancia", "pancia_giacca", "sciarpa", "cappuccio", "zaino", "borsa", "gonna_davanti", "gonna_dietro")
+OPTIONAL = ("orecchie", "naso", "naso_grande", "naso_lungo", "chioma", "cotonatura", "crocchia", "coda", "trecce", "pancia", "pancia_giacca", "sciarpa", "cappuccio", "zaino", "borsa", "fondina", "gonna_davanti", "gonna_dietro")
 
 
 def hidden(parts):

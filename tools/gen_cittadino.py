@@ -36,7 +36,7 @@ BONES = {"head": (None, NECK), "hat": ("head", NECK), "body": (None, NECK), "jac
          "left_sleeve": ("left_arm", (-5, 22, 0)), "right_leg": (None, (1.9, 12, 0)), "right_pants": ("right_leg", (1.9, 12, 0)), "left_leg": (None, (-1.9, 12, 0)), "left_pants": ("left_leg", (-1.9, 12, 0)),
          "orecchie": ("head", NECK), "naso": ("head", NECK), "naso_grande": ("head", NECK), "naso_lungo": ("head", NECK), "chioma": ("head", NECK), "cotonatura": ("head", NECK), "crocchia": ("head", NECK),
          "coda": ("head", (0, 30.5, 4.5), (-12, 0, 0)), "trecce": ("head", NECK), "pancia": ("body", NECK), "pancia_giacca": ("body", NECK), "sciarpa": ("body", NECK), "cappuccio": ("body", NECK), "zaino": ("body", NECK),
-         "borsa": ("body", NECK), "gonna_davanti": (None, WAIST), "gonna_dietro": (None, WAIST)}
+         "borsa": ("body", NECK), "fondina": ("body", NECK), "gonna_davanti": (None, WAIST), "gonna_dietro": (None, WAIST)}
 
 
 def part(name):
@@ -57,7 +57,7 @@ BOXES = [("head", "testa", (-4, 24, -4), *part("head")), ("hat", "capelli", (-4,
          # a belly is the cloth of the trunk once more, a little further out
          ("pancia", "pancia", (-4, 13, -3.3), (8, 6, 2), (18, 23), -0.02), ("pancia_giacca", "pancia_giacca", (-4, 13, -3.3), (8, 6, 2), (18, 39), 0.22),
          ("sciarpa", "sciarpa", (-4, 22.3, -2), *part("sciarpa"), 0.7), ("cappuccio", "cappuccio", (-3.5, 21, 2), *part("cappuccio"), 0.2), ("zaino", "zaino", (-3, 13.6, 2.3), *part("zaino")),
-         ("borsa", "borsa", (-6.2, 8.6, -2.5), *part("borsa")), ("gonna_davanti", "gonna_davanti", (-4, 1, -2), *part("gonna"), 0.4), ("gonna_dietro", "gonna_dietro", (-4, 1, 0), *part("gonna"), 0.4)]
+         ("borsa", "borsa", (-6.2, 8.6, -2.5), *part("borsa")), ("fondina", "fondina", (4.05, 7.4, -1.7), *part("fondina"), -0.12), ("gonna_davanti", "gonna_davanti", (-4, 1, -2), *part("gonna"), 0.4), ("gonna_dietro", "gonna_dietro", (-4, 1, 0), *part("gonna"), 0.4)]
 
 
 def arms(x, y=0.0, z=0.0):

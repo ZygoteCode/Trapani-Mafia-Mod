@@ -25,6 +25,7 @@ public class CittadinoModel<T extends Entity> extends EntityModel<T> {
 	private final ModelPart cappuccio;
 	private final ModelPart zaino;
 	private final ModelPart borsa;
+	private final ModelPart fondina;
 	private final ModelPart right_arm;
 	private final ModelPart right_sleeve;
 	private final ModelPart left_arm;
@@ -56,6 +57,7 @@ public class CittadinoModel<T extends Entity> extends EntityModel<T> {
 		this.cappuccio = this.body.getChild("cappuccio");
 		this.zaino = this.body.getChild("zaino");
 		this.borsa = this.body.getChild("borsa");
+		this.fondina = this.body.getChild("fondina");
 		this.right_arm = root.getChild("right_arm");
 		this.right_sleeve = this.right_arm.getChild("right_sleeve");
 		this.left_arm = root.getChild("left_arm");
@@ -111,6 +113,8 @@ public class CittadinoModel<T extends Entity> extends EntityModel<T> {
 		PartDefinition zaino = body.addOrReplaceChild("zaino", CubeListBuilder.create().texOffs(84, 0).addBox(-3.0F, 2.4F, 2.3F, 6.0F, 8.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
 
 		PartDefinition borsa = body.addOrReplaceChild("borsa", CubeListBuilder.create().texOffs(64, 31).addBox(4.2F, 11.4F, -2.5F, 2.0F, 4.0F, 5.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+
+		PartDefinition fondina = body.addOrReplaceChild("fondina", CubeListBuilder.create().texOffs(64, 40).addBox(-6.05F, 10.6F, -1.7F, 2.0F, 6.0F, 3.0F, new CubeDeformation(-0.12F)), PartPose.offset(0.0F, 0.0F, 0.0F));
 
 		PartDefinition right_arm = partdefinition.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(40, 16).addBox(-3.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(-5.0F, 2.0F, 0.0F));
 

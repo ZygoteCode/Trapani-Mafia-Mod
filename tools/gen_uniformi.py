@@ -170,12 +170,64 @@ def casacca_marina(face, x, y, w, h):
     return mul(c, pieghe(x, y, w, h, 0.05))
 
 
+def operativo(stained):
+    """The vest of who works outside (phase 29 [AR-36]): a dark green shell with its webbing, three pouches, an orange band; clean, or as it comes back from the exercise with paint. No number, no standard, no word."""
+    drops = ((15, 14, 5.2), (11, 11, 2.6), (20, 11, 2.8), (19, 18, 3.2), (12, 18, 2.8), (7, 9, 1.4), (24, 8, 1.4), (25, 20, 1.2), (9, 23, 1.2), (15, 25, 1.6), (15, 28, 1.0))
+
+    def paint(face, x, y, w, h):
+        if face in ("manica", "polso"):
+            return None
+        base = hexc("#4E5540")
+        mid = abs(x - w / 2 + 0.5)
+        c = base if (x + y * 2) % 5 else mul(base, 0.93)
+        if face in ("davanti", "dietro", "destra", "sinistra"):
+            if y > 38:
+                return None
+            if y < 7 and mid > w / 2 - 4 or face in ("destra", "sinistra") and (y < 14 or 20 < y < 24 or 30 < y < 33):
+                return None  # the arms are free, and at the sides there are only the straps
+            if y % 6 in (0, 1) and y > 8:
+                c = mul(base, 0.78)  # the webbing
+            if 13 <= y <= 17 and face in ("davanti", "dietro"):
+                c = hexc("#F07A1E") if y not in (13, 17) else hexc("#C45C10")
+            if y in (37, 38):
+                c = mul(base, 0.6)
+        if face == "davanti":
+            if y < 9 and mid < (9 - y) * 0.75:
+                return None
+            for x0 in (3, 12, 21):
+                if x0 <= x <= x0 + 7 and 22 <= y <= 34:
+                    c = mul(base, 1.18 if y < 27 else 1.05)
+                    if x in (x0, x0 + 7) or y in (22, 34, 27):
+                        c = mul(base, 0.66)
+                    if y == 25 and x == x0 + 3:
+                        c = hexc("#20241A")
+        if face == "spalla":
+            c = None if x % w > w * 0.55 else mul(base, 0.9)
+            return c
+        if face == "collo":
+            return mul(base, 0.72)
+        if stained and face == "davanti":
+            for a, b, r in drops:
+                if math.hypot(x - a, (y - b) * 0.92) <= r:
+                    return mul(hexc("#4AA3DC"), 1.12 if (x + y) % 5 == 0 else 1)
+            if x in (13, 14) and 20 <= y <= 30 or x == 19 and 20 <= y <= 27:
+                return hexc("#3C93CC")
+        if stained and face == "dietro" and math.hypot(x - 22, y - 24) < 3.4:
+            return hexc("#4AA3DC")
+        return mul(c, pieghe(x, y, w, h, 0.03))
+    return paint
+
+
 CAPI = {
     "felpa_servizio_civile": ("chest", sopra(felpa, neck=1.8)), "giacca_protezione": ("chest", sopra(giacca_protezione, neck=1.6)), "pantaloni_protezione": ("legs", sotto(pantaloni_protezione, belt="#1C1C1E")),
     "giacca_mimetica": ("chest", sopra(giacca_mimetica, neck=1.7)), "pantaloni_mimetici": ("legs", sotto(pantaloni_mimetici, belt="#3C4030")), "stivali_campo": ("feet", ai_piedi(stivali_campo, 7)),
     "tuta_volo": ("chest", sopra(tuta_volo, neck=1.7)), "pantaloni_volo": ("legs", sotto(pantaloni_volo, belt="#3E452E")), "casacca_marina": ("chest", sopra(casacca_marina, neck=2.0)),
+    "giubbotto_operativo": ("chest", sopra(operativo(False), neck=2.0)), "giubbotto_operativo_macchiato": ("chest", sopra(operativo(True), neck=2.0)),
 }
+SOLO_ADDOSSO = {"giubbotto_operativo_macchiato"}  # not a thing of its own: how the other looks until it is washed
 v.FORMA["stivali_campo"] = "stivale"
+v.SAGOME["gilet"] = ["................", "...BBB....BBB...", "...BBBB..BBBB...", "...BBBBBBBBBB...", "...BBBBBBBBBB...", *["...BBBBBBBBBB..."] * 9, "................", "................"]
+v.FORMA["giubbotto_operativo"] = v.FORMA["giubbotto_operativo_macchiato"] = "gilet"
 
 
 def main():
@@ -187,6 +239,9 @@ def main():
         v.write("textures/entity/equipment/%s/%s.png" % (layer, name), f.img)
         v.write("equipment/%s.json" % name, {"layers": {layer: [{"texture": "trapani_mafia:" + name}]}})
         icon = v.icona(name, slot, f)
+        if name in SOLO_ADDOSSO:
+            sheet.alpha_composite(v.fronte(slot, f).resize((96, 96), Image.NEAREST), (10 + n * 150 + 24, 10))
+            continue
         v.write("textures/item/%s.png" % name, icon)
         v.write("models/item/%s.json" % name, {"parent": "minecraft:item/generated", "textures": {"layer0": "trapani_mafia:item/" + name}})
         v.write("items/%s.json" % name, {"model": {"type": "minecraft:model", "model": "trapani_mafia:item/" + name}})

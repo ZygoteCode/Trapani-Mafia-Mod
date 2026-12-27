@@ -51,6 +51,9 @@ public final class CampoManovra extends Monument {
 	public static final int BANCO_V0 = 206, BANCO_V1 = 220;
 	/** The terrace of who has come to see, over the bank between the long range and the olives. */
 	public static final int TERRAZZA_U0 = 7, TERRAZZA_U1 = 12, TERRAZZA_V0 = 146, TERRAZZA_V1 = 168, TERRAZZA_ALTA = 4;
+	/** The pit one throws a piece of wood into (phase 29 [AR-38]): the middle of each of the three holes, farther and farther; where one throws from; how far the sand goes round a hole. */
+	public static final int[][] BUCHE = {{30, 31}, {35, 37}, {31, 43}};
+	public static final int LANCIO_U = 33, LANCIO_V = 21, SABBIA = 3;
 	private static final int[][] OLIVI = {{19, 150}, {27, 146}, {35, 152}, {20, 162}, {29, 160}, {37, 165}, {18, 175}, {26, 173}, {34, 178}, {21, 187}, {30, 186}, {37, 191}, {17, 198}, {26, 200}, {34, 203}, {22, 211}, {31, 213}};
 
 	private final Zona zona;
@@ -173,6 +176,9 @@ public final class CampoManovra extends Monument {
 		if (v >= 140 && u <= 6) {
 			return Math.max(argine(BANCO_V0, BANCO_V1, 7, v), v >= 144 ? Math.max(argine(2, 6, 3, u), argine(-SINISTRA, -100, 3, u)) : 0);
 		}
+		if (buca(u, v) <= 1) {
+			return -1;
+		}
 		if (terrazza(u, v)) {
 			return TERRAZZA_ALTA;
 		}
@@ -180,6 +186,15 @@ public final class CampoManovra extends Monument {
 			return TERRAZZA_ALTA - (u - TERRAZZA_U1); // the steps up to it, one block each: half a block at a time, see scalini
 		}
 		return 0;
+	}
+
+	/** How far a column is from the middle of the nearest hole, by the longer of the two ways. */
+	private static int buca(int u, int v) {
+		int near = Integer.MAX_VALUE;
+		for (int[] b : BUCHE) {
+			near = Math.min(near, Math.max(Math.abs(u - b[0]), Math.abs(v - b[1])));
+		}
+		return near;
 	}
 
 	private static boolean terrazza(int u, int v) {
@@ -272,6 +287,10 @@ public final class CampoManovra extends Monument {
 			if (v == PIAZZOLA_V1) {
 				c.set(h + 1, riga(false));
 			}
+		} else if (buca(u, v) <= SABBIA) {
+			c.set(h, "minecraft:sand");
+		} else if (u >= 24 && u <= LANCIO_U + 4 && (v == 20 || v == LANCIO_V)) {
+			c.set(h, BATTUTO); // from the way to the place one throws from
 		} else if (sterrato(u, v)) {
 			boolean step = u >= GRADONE[0] && u <= GRADONE[2] && v >= GRADONE[1] && v <= GRADONE[3];
 			c.set(h, step ? CEMENTO : rough < 2 ? SMOSSA : rough == 2 && ring > -12 ? ERBA : TERRA);
@@ -570,6 +589,13 @@ public final class CampoManovra extends Monument {
 		metti("regole_poligono", 22, 1, 55, 2, 2, 2).metti("cassetta_soccorso", TIRO_U1, 1, 55, 2, 1, 2).metti("estintore", TIRO_U1 - 1, 55, 2);
 		for (int k = 0; k <= CORSIE; k++) {
 			metti("sacchi_sabbia", TIRO_U0 + CORSIA_PASSO * k, 63, 2);
+		}
+		// -- the pit: a row of sacks before who throws, a post at each corner of the sand, how much a throw is worth, the rack of the helmets; the rules of the paint by the range
+		metti("riparo_sacchi", LANCIO_U + 1, 1, LANCIO_V + 1, 2, 2, 1).metti("cartello_lancio", LANCIO_U + 6, 1, LANCIO_V + 1, 2, 2, 2).metti("rastrelliera_elmetti", 29, 1, 19, 0, 2, 2).metti("regole_vernice", 19, 1, 54, 2, 2, 2);
+		for (int[] b : BUCHE) {
+			for (int k = 0; k < 4; k++) {
+				metti("paletto_buca", b[0] + (k % 2 == 0 ? -SABBIA : SABBIA), b[1] + (k < 2 ? -SABBIA : SABBIA), 2);
+			}
 		}
 		// -- along the ring: tyres where one could go off it, cones in the far stretch
 		for (int k = 0; k < 8; k++) {

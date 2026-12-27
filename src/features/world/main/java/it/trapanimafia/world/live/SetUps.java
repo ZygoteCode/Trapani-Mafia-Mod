@@ -371,7 +371,7 @@ public final class SetUps {
 			n++;
 			blocks = s.fitting(city, m -> loaded(city, m));
 			if (blocks == null) {
-				if (!cede(standing.values(), s.blocks().get().keySet(), now, hour)) {
+				if (!cede(standing, names, s.blocks().get().keySet(), now, hour)) {
 					refused.add(s.id());
 				}
 				continue;
@@ -409,10 +409,11 @@ public final class SetUps {
 		}
 	}
 
-	/** Whether what is in the way is another thing of ours whose hour is over: it comes down within the second, and then there is room. The night leaf of a gate follows that of the evening, the notice of a shop the one before it. */
-	static boolean cede(java.util.Collection<Up> standing, Set<BlockPos> cells, long now, double hour) {
-		for (Up up : standing) {
-			if (up.due(now, hour) && up.blocks().stream().anyMatch(b -> cells.contains(BlockPos.of(b.pos())))) {
+	/** Whether what is in the way is another thing of ours whose hour is over, or that has been taken away to put this one in its place (the target that falls, phase 28): it comes down within the second, and then there is room. The night leaf of a gate follows that of the evening, the notice of a shop the one before it. */
+	static boolean cede(Map<String, Up> standing, Set<String> names, Set<BlockPos> cells, long now, double hour) {
+		for (Map.Entry<String, Up> e : standing.entrySet()) {
+			Up up = e.getValue();
+			if ((up.due(now, hour) || !names.contains(e.getKey())) && up.blocks().stream().anyMatch(b -> cells.contains(BlockPos.of(b.pos())))) {
 				return true;
 			}
 		}

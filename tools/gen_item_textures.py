@@ -1398,6 +1398,42 @@ def fucile_addestramento():
     return s
 
 
+def marcatore_addestramento():
+    """The toy one paints with (phase 29 [AR-39]): the blue body, the bowl full of orange balls on its back, the orange mouth above on the right."""
+    s = Sprite(2821)
+    blue, light, deep, orange, dark = (63, 134, 201), (122, 178, 226), (40, 92, 146), (240, 122, 30), (44, 48, 54)
+    for k in range(9):
+        x, y = 2 + k, 12 - k
+        for a, b, c in ((0, 0, blue), (1, 0, blue), (0, 1, blue), (1, 1, deep), (0, -1, light)):
+            s.px(x + a, y + b, orange if k in (2, 6) and c != light else c)
+    for k in range(3):
+        s.px(11 + k, 3 - k, orange); s.px(12 + k, 3 - k, orange); s.px(12 + k, 4 - k, (190, 88, 14))
+    for a, b in ((4, 13), (5, 13), (5, 14), (6, 14), (9, 9), (10, 10), (10, 9)):
+        s.px(a, b, dark)
+    for a in range(4):
+        for b in range(3):
+            s.px(3 + a, 4 + b, orange if (a + b) % 2 else (252, 170, 96))
+    s.px(3, 4, (210, 230, 238)); s.px(6, 4, (210, 230, 238)); s.px(6, 7, dark); s.px(5, 7, dark)
+    s.outline((24, 34, 52))
+    return s
+
+
+def simulacro_addestramento():
+    """The piece of green wood of the pit (phase 29 [AR-38]): its belly with a white band, the throat, the round top."""
+    s = Sprite(2822)
+    green, light, deep, wood = (94, 124, 70), (132, 162, 100), (62, 84, 46), (195, 154, 98)
+    rows = {5: (6, 9), 6: (5, 10), 7: (4, 11), 8: (4, 11), 9: (4, 11), 10: (4, 11), 11: (4, 11), 12: (5, 10), 13: (6, 9)}
+    for y, (a, b) in rows.items():
+        for x in range(a, b + 1):
+            s.px(x, y, (240, 239, 233) if y == 9 else light if x == a + 1 else deep if x == b else green)
+    for x in (7, 8):
+        s.px(x, 4, (168, 130, 80)); s.px(x, 3, (168, 130, 80))
+    for x in range(6, 10):
+        s.px(x, 2, wood); s.px(x, 1, (222, 186, 132))
+    s.outline((36, 44, 28))
+    return s
+
+
 def nastro_zefira():
     """The ribbon of a sailor's cap with the name of the ship (phase 28 [FA-39]): blue, gold where one reads, its two ends hanging."""
     s = Sprite(2817)
@@ -1827,7 +1863,7 @@ ITEMS = {
     "phone": {"telefono": telefono},
     "missions": {"pizzino": pizzino, "pacco": pacco},
     "events": {"cartolina_liberty": cartolina_liberty, "pacco_consegna": pacco_consegna},
-    "forze": {"cartolina_repubblica": cartolina_repubblica, "cartolina_giuramento": cartolina_giuramento, "aeroplanino_carta": aeroplanino_carta, "nastro_zefira": nastro_zefira, "fucile_addestramento": fucile_addestramento, "brevetto_volo": lambda: attestato(2819, (232, 116, 40)), "brevetto_mare": lambda: attestato(2820, (34, 58, 92)), "tessera_operatore": tessera_operatore, "attestato_servizio_civile": lambda: attestato(2814, (47, 111, 168)),
+    "forze": {"cartolina_repubblica": cartolina_repubblica, "cartolina_giuramento": cartolina_giuramento, "aeroplanino_carta": aeroplanino_carta, "nastro_zefira": nastro_zefira, "fucile_addestramento": fucile_addestramento, "marcatore_addestramento": marcatore_addestramento, "simulacro_addestramento": simulacro_addestramento, "brevetto_volo": lambda: attestato(2819, (232, 116, 40)), "brevetto_mare": lambda: attestato(2820, (34, 58, 92)), "tessera_operatore": tessera_operatore, "attestato_servizio_civile": lambda: attestato(2814, (47, 111, 168)),
               "attestato_protezione_civile": lambda: attestato(2815, (224, 123, 44))},
     "armi": {"fucile_caccia": fucile_caccia, "fucile_nonno": lambda: fucile_caccia(True), "carabina_tiro": carabina_tiro, "pistola_tiro": pistola_tiro, "custodia_lunga_icona": lambda: custodia(True), "custodia_corta_icona": lambda: custodia(False), "caricatore_tiro": caricatore_tiro, "bossolo": bossolo, "kit_pulizia": kit_pulizia, "coccarda_gara": coccarda_gara, "coniglio_incartato": lambda: incartato("coniglio", 2952), "penna_incartata": lambda: incartato("penna", 2953), "cinghiale_incartato": lambda: incartato("cinghiale", 2954), "fagotto_senza_nome": lambda: incartato("", 2955, True), "coniglio_agrodolce": coniglio_agrodolce, "tordi_umido": tordi_umido, "busiate_cinghiale": busiate_cinghiale, "fischietto_cane": fischietto_corno, "termos_caffe": termos, "richiamo_vietato": richiamo_vietato,
              "scatola_tiro": lambda: scatola_colpi(2907, (217, 205, 176), (62, 108, 148), False), "scatola_caccia": lambda: scatola_colpi(2908, (201, 168, 118), (78, 122, 62), True),

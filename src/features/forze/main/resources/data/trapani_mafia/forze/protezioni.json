@@ -1,0 +1,14 @@
+{
+  "_": "Che cosa protegge chi lo indossa (fase 29 [AR-36]): un numero piccolo per ogni capo, inventato per il gioco. Non sono livelli, norme o spessori di niente di vero. «conta»: dove serve, e solo li' (caduta: il percorso e l'area addestrativa; urto; vernice: l'esercitazione; rumore).",
+  "verificato": false,
+  "tetto": 10,
+  "meno_per_punto": 6,
+  "capi": [
+    {"id": "giubbotto_operativo", "valore": 5, "conta": ["caduta", "urto", "vernice"]},
+    {"id": "elmetto_esercitazione", "valore": 4, "conta": ["caduta", "urto", "vernice"]},
+    {"id": "elmetto_cantiere", "valore": 2, "conta": ["caduta", "urto"]},
+    {"id": "giubbino_alta_visibilita", "valore": 1, "conta": ["urto"]},
+    {"id": "cuffie_tiro", "valore": 1, "conta": ["rumore", "vernice"]},
+    {"id": "cuffie_antirumore", "valore": 1, "conta": ["rumore"]}
+  ]
+}

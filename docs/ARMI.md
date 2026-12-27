@@ -221,3 +221,30 @@ La chiamata parte fra tre e otto secondi: porto abusivo, gravità 3. La pattugli
 **Capodanno** (`Capodanno`): dal 26 dicembre davanti a ogni municipio c'è l'avviso; la sera prima scrive il Comune, il giorno dopo la Gazzetta. Verso le otto dell'ultima sera un amico ha un'idea: si risponde di no, e la mattina il condominio ringrazia. Un colpo in paese fra le 22 e le 2 non fa rumore, porta una denuncia per sparo in luogo vietato, la pattuglia subito, e le licenze dormono due cicli. Petardi e fuochi veri sono un'altra fase.
 
 **I giorni di memoria** (`Ricordi`, `armi/ricordi.json`): le date e i luoghi sono quelli delle schede dell'app Memoria, più 21 marzo, 23 maggio e 19 luglio. In cinque di quei giorni il poligono, il campo e le armerie sono chiusi, non si caccia e niente esce dalla custodia; negli altri si apre come sempre. Vicino a ogni porta c'è un leggio con il nastro nero. Il telefono dice dove e quando, e rimanda alla Memoria per chi e perché: qui non ci sono nomi, e un test lo controlla. Chi aggiunge una scheda alla Memoria aggiunge una riga qui, altrimenti `PauraTest` se ne accorge.
+
+## Divise e addestramento [AR-36, AR-37, AR-38, AR-39]
+
+**La fondina** (`Fondina`, `Parte.FONDINA`): un pezzo del corpo dei cittadini in divisa, dipinto con la divisa (`tools/gen_aspetti.py`, `holster`): cuoio, un bottone, per la polizia una striscia di velcro. Ce l'hanno polizia, carabinieri e finanza; non la polizia municipale, i forestali, le guardie venatorie, i militari in strada. È chiusa e resta chiusa: non è un oggetto, non contiene niente, nessuna animazione la tocca. `holsters` la toglie dalla vista. `UniformiTest` legge anche il codice: nessun abitante mira a qualcosa che non sia un foglio, un piattello o la vernice.
+
+**Le protezioni** (`forze/Protezioni`, `forze/protezioni.json`, interruttore `protections`): numeri piccoli, inventati, che si sommano fino a 10. Ogni punto toglie sei centesimi del danno, e solo dove serve.
+
+| capo | vale | conta per |
+|---|---|---|
+| giubbotto operativo | 5 | cadute del percorso e di Terrequiete, urti, vernice |
+| elmetto da esercitazione, con gli occhiali | 4 | come sopra |
+| elmetto da cantiere | 2 | cadute, urti |
+| giubbino ad alta visibilità | 1 | urti |
+| cuffie e occhiali da tiro | 1 | rumore, vernice |
+| cuffie antirumore | 1 | rumore |
+
+Contro un colpo non c'è niente, perché un colpo non fa male a nessuno. Giubbotto ed elmetto arrivano con la divisa, il primo giorno di corso, o dalla rastrelliera di Terrequiete per chi serve già. Non si vendono.
+
+**La buca** (`AlLancio`, `Buca`, `Simulacro`): ogni mattina di lavoro, a destra dell'aula. Un pezzo di legno tornito, verde, con una fascia bianca. Si tiene premuto per caricare il braccio, si lascia, e quello che conta è la distanza dal centro: 10 nella buca, 7 sull'orlo, 4 a due passi, 2 più in là. Tre buche, due lanci ciascuna. Un tonfo, una bandierina, e basta. Fuori da lì l'oggetto sparisce dalle tasche.
+
+**La vernice** (`AllaVernice`, `Vernice`): lunedì, mercoledì e venerdì, 8:50–12:20, sul campo del poligono, che in quelle mattine non è in uso. Prima l'elmetto con gli occhiali, poi il segno, poi la bandiera in fondo. Tre dell'altra squadra stanno dietro i sacchi: uno alla volta alzano il marcatore, guardano, lasciano partire. Chi corre di lato di solito la scampa, chi sta fermo allo scoperto no; giù dietro un riparo non ti vede nessuno. Quando sono tutti e tre giù, il compagno dice «Vai!».
+
+- tavole tonde dipinte, 5 punti l'una; compagni macchiati, 10 l'uno; il tempo al coperto, fino a 30; la bandiera, 10;
+- ogni macchia toglie 12 punti meno la protezione che si ha addosso: 3 con elmetto e giubbotto;
+- sei macchie e si è fuori. Il foglio finale mostra il campo dall'alto, la strada fatta e dove si è stati presi.
+
+Nei giorni di memoria (`Ricordi`) non c'è né l'una né l'altra.

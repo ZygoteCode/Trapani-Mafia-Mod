@@ -23,6 +23,7 @@ final class OpzioniArmi implements DialogueOptions.Provider {
 
 	static void register() {
 		DialogueOptions.register(new OpzioniArmi());
+		DialogueOptions.register(new Fondina());
 		Pagine.register("sezione", new Pagine.Libro() {
 			@Override
 			public Pagina pagina(ServerPlayer p, String about) {

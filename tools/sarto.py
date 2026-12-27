@@ -28,7 +28,7 @@ PARTS = {
     "right_arm": ((40, 16), (4, 12, 4)), "right_sleeve": ((40, 32), (4, 12, 4)), "left_arm": ((32, 48), (4, 12, 4)), "left_sleeve": ((48, 48), (4, 12, 4)),
     "right_leg": ((0, 16), (4, 12, 4)), "right_pants": ((0, 32), (4, 12, 4)), "left_leg": ((16, 48), (4, 12, 4)), "left_pants": ((0, 48), (4, 12, 4)),
     "gonna": ((64, 0), (8, 11, 2)), "zaino": ((84, 0), (6, 8, 3)), "chioma": ((102, 0), (8, 6, 1)), "cotonatura": ((64, 13), (9, 3, 9)), "sciarpa": ((64, 25), (8, 2, 4)),
-    "cappuccio": ((88, 25), (7, 3, 2)), "borsa": ((64, 31), (2, 4, 5)), "coda": ((78, 31), (2, 7, 2)), "crocchia": ((86, 31), (3, 3, 2)), "naso_grande": ((96, 31), (2, 3, 2)),
+    "cappuccio": ((88, 25), (7, 3, 2)), "borsa": ((64, 31), (2, 4, 5)), "fondina": ((64, 40), (2, 6, 3)), "coda": ((78, 31), (2, 7, 2)), "crocchia": ((86, 31), (3, 3, 2)), "naso_grande": ((96, 31), (2, 3, 2)),
     "naso_lungo": ((104, 31), (1, 3, 2)), "naso": ((110, 31), (2, 2, 1)), "orecchio": ((116, 31), (1, 3, 2)), "treccia": ((100, 13), (2, 7, 2)),
 }
 LIMBS = {"right_arm": "left_arm", "right_sleeve": "left_sleeve", "right_leg": "left_leg", "right_pants": "left_pants"}

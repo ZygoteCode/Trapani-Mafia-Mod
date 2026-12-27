@@ -21,6 +21,7 @@ public final class ArmiClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		InMira.register();
+		it.trapanimafia.residents.client.CittadinoRenderer.fondine = Parte.FODERI::acceso;
 		SceltaMondo.register();
 		EntityRendererProvider<PiattelloEntity> clay = PiattelloRenderer::new;
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(ArmiFeature.PIATTELLO), clay);

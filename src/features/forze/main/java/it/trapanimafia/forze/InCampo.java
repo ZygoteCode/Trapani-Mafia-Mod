@@ -121,7 +121,8 @@ final class InCampo implements DialogueOptions.Provider {
 				mine = m.id();
 			}
 		}
-		return new PaginaCampo.Stato(day, ora(p), f.servizio().grado(), Patentini.di(p), f.restano(day), InCorso.occupato(p), out, mine, Rimessa.resta(p.getUUID(), p.level().getGameTime()), LineaDiTiro.aperto(day, ora(p)), LineaDiTiro.acceso() ? Poligono.prossimo(day + (ora(p) >= Poligono.ALLE ? 1 : 0)) : -1, AllaStazione.libera(day, ora(p)));
+		return new PaginaCampo.Stato(day, ora(p), f.servizio().grado(), Patentini.di(p), f.restano(day), InCorso.occupato(p), out, mine, Rimessa.resta(p.getUUID(), p.level().getGameTime()), LineaDiTiro.aperto(day, ora(p)), LineaDiTiro.acceso() ? Poligono.prossimo(day + (ora(p) >= Poligono.ALLE ? 1 : 0)) : -1, AllaStazione.libera(day, ora(p)),
+				AlLancio.aperta(day, ora(p)), AllaVernice.aperta(day, ora(p)), Protezioni.acceso() && LineaDiTiro.acceso() ? Vernice.prossima(day + (ora(p) >= Vernice.ALLE ? 1 : 0)) : -1);
 	}
 
 	// ------------------------------------------------------------------ there and back
@@ -148,8 +149,8 @@ final class InCampo implements DialogueOptions.Provider {
 
 	// ------------------------------------------------------------------ who is there
 
-	static void tiene(ServerLevel city, String key, double u, double v, int turn, Abito dress, Accessorio head, Accessorio hand, Gesto habit, int from, int to) {
-		Custodi.tiene(city, "campo/" + key, 9_000, r -> Custodi.ADULTI.test(r) && r.identity().age() >= from && r.identity().age() <= to, (int) Math.floor(Terrequiete.x(u, v)), Terrequiete.livello(), (int) Math.floor(Terrequiete.z(u, v)), Terrequiete.zona().way(turn), dress, head, hand, habit);
+	static CittadinoEntity tiene(ServerLevel city, String key, double u, double v, int turn, Abito dress, Accessorio head, Accessorio hand, Gesto habit, int from, int to) {
+		return Custodi.tiene(city, "campo/" + key, 9_000, r -> Custodi.ADULTI.test(r) && r.identity().age() >= from && r.identity().age() <= to, (int) Math.floor(Terrequiete.x(u, v)), Terrequiete.livello(), (int) Math.floor(Terrequiete.z(u, v)), Terrequiete.zona().way(turn), dress, head, hand, habit);
 	}
 
 	/** Every second. */
@@ -250,7 +251,7 @@ final class InCampo implements DialogueOptions.Provider {
 		if (key == null || !key.startsWith("campo/")) {
 			return;
 		}
-		if (Ferme.serve(p) && (key.endsWith("/capo") || key.endsWith("/sergente") || key.endsWith("/pista") || key.endsWith("/direttore") || key.endsWith("/operatore"))) {
+		if (Ferme.serve(p) && (key.endsWith("/capo") || key.endsWith("/sergente") || key.endsWith("/pista") || key.endsWith("/direttore") || key.endsWith("/arbitro") || key.endsWith("/operatore"))) {
 			out.add(new DialogueOptions.Option("campo_ordini", Component.translatable(K + "chiedi.ordini"), 0));
 		}
 		out.add(new DialogueOptions.Option("campo_parla", Component.translatable(K + "chiedi.parla"), 1));
@@ -266,7 +267,7 @@ final class InCampo implements DialogueOptions.Provider {
 			return null;
 		}
 		String key = Custodi.chiave(r.id());
-		String who = key == null ? "capo" : key.startsWith("campo/tiro/") || key.startsWith("campo/aspetta/") ? "soldato" : key.substring(key.lastIndexOf('/') + 1);
+		String who = key == null ? "capo" : key.startsWith("campo/tiro/") || key.startsWith("campo/aspetta/") || key.startsWith("campo/lancio/") ? "soldato" : key.startsWith("campo/vernice/") ? "vernice" : key.substring(key.lastIndexOf('/') + 1);
 		return DialogueOptions.Reply.of(Spoken.key(K + "dice." + who + "." + Math.floorMod(giorno(p) + r.id().getLeastSignificantBits(), 3L)));
 	}
 
@@ -316,6 +317,18 @@ final class InCampo implements DialogueOptions.Provider {
 				} else {
 					chiude(p);
 				}
+			}
+			return;
+		}
+		if (action.equals("buca") && may && AlLancio.aperta(day, ora(p)) || action.equals("vernice") && may && AllaVernice.aperta(day, ora(p))) {
+			Lavoro turn = action.equals("buca") ? AlLancio.chiede(p) : AllaVernice.chiede(p);
+			if (turn == null) {
+				p.sendSystemMessage(Component.translatable(AlLancio.B + "occupato").withStyle(ChatFormatting.YELLOW));
+			} else if (Ferme.turno(p, turn, vote -> {
+			})) {
+				chiude(p);
+			} else {
+				turn.finisce(city);
 			}
 			return;
 		}

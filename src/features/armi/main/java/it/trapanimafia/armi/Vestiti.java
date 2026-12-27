@@ -2,6 +2,7 @@ package it.trapanimafia.armi;
 
 import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.core.TrapaniItems;
+import it.trapanimafia.forze.Protezioni;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -38,8 +39,7 @@ final class Vestiti {
 
 	/** Whether somebody has something over their ears. */
 	static boolean cuffie(Player p) {
-		String on = BuiltInRegistries.ITEM.getKey(p.getItemBySlot(EquipmentSlot.HEAD).getItem()).getPath();
-		return on.equals("cuffie_tiro") || on.equals("cuffie_antirumore");
+		return Protezioni.di(p, Protezioni.Caso.RUMORE) > 0; // what counts for what is written in one table (phase 29 [AR-36])
 	}
 
 	/** Whether one can be seen from afar. */

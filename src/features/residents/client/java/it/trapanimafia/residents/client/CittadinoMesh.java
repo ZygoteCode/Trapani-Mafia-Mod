@@ -39,6 +39,7 @@ public final class CittadinoMesh {
 		body.addOrReplaceChild("cappuccio", CubeListBuilder.create().texOffs(88, 25).addBox(-3.5f, 0f, 2f, 7f, 3f, 2f, new CubeDeformation(0.2f)), PartPose.offset(0f, 0f, 0f));
 		body.addOrReplaceChild("zaino", CubeListBuilder.create().texOffs(84, 0).addBox(-3f, 2.4f, 2.3f, 6f, 8f, 3f), PartPose.offset(0f, 0f, 0f));
 		body.addOrReplaceChild("borsa", CubeListBuilder.create().texOffs(64, 31).addBox(4.2f, 11.4f, -2.5f, 2f, 4f, 5f), PartPose.offset(0f, 0f, 0f));
+		body.addOrReplaceChild("fondina", CubeListBuilder.create().texOffs(64, 40).addBox(-6.05f, 10.6f, -1.7f, 2f, 6f, 3f, new CubeDeformation(-0.12f)), PartPose.offset(0f, 0f, 0f));
 		PartDefinition rightArm = root.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(40, 16).addBox(-3f, -2f, -2f, 4f, 12f, 4f), PartPose.offset(-5f, 2f, 0f));
 		rightArm.addOrReplaceChild("right_sleeve", CubeListBuilder.create().texOffs(40, 32).addBox(-3f, -2f, -2f, 4f, 12f, 4f, new CubeDeformation(0.25f)), PartPose.offset(0f, 0f, 0f));
 		PartDefinition leftArm = root.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(32, 48).addBox(-1f, -2f, -2f, 4f, 12f, 4f), PartPose.offset(5f, 2f, 0f));

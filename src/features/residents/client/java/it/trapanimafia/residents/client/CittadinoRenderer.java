@@ -2,6 +2,7 @@ package it.trapanimafia.residents.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import it.trapanimafia.residents.entity.CittadinoEntity;
+import it.trapanimafia.residents.model.Parte;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -11,11 +12,18 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.EnumSet;
+import java.util.Set;
+import java.util.function.BooleanSupplier;
+
 /**
  * Renders citizens, each with a look of their own ({@link Ritratti}), body proportions and speech bubbles
  * (line in the dialogue language on top, subtitle underneath).
  */
 public final class CittadinoRenderer extends HumanoidMobRenderer<CittadinoEntity, CittadinoRenderState, CittadinoModel> {
+	/** Whether one sees the holsters of who keeps order (phase 29 [AR-37]): the module of weapons says so. */
+	public static BooleanSupplier fondine = () -> false;
+
 	public CittadinoRenderer(EntityRendererProvider.Context context) {
 		super(context, new CittadinoModel(context.bakeLayer(CittadinoModel.LAYER)), 0.42f);
 		addLayer(new CarrozzinaLayer(this, context));
@@ -31,7 +39,7 @@ public final class CittadinoRenderer extends HumanoidMobRenderer<CittadinoEntity
 		super.extractRenderState(entity, state, partialTick);
 		Ritratti.Ritratto portrait = Ritratti.of(entity.look());
 		state.texture = portrait.texture();
-		state.parts = portrait.look().parts();
+		state.parts = visibili(portrait.look().parts(), fondine.getAsBoolean());
 		state.slim = portrait.look().slim();
 		state.breadth = portrait.look().breadth();
 		state.scale = entity.visualScale();
@@ -76,6 +84,16 @@ public final class CittadinoRenderer extends HumanoidMobRenderer<CittadinoEntity
 			state.speech = null;
 			state.subtitle = null;
 		}
+	}
+
+	/** What one sees of a body: without the holster, where it is not to be seen. Pure. */
+	static Set<Parte> visibili(Set<Parte> all, boolean holsters) {
+		if (holsters || !all.contains(Parte.FONDINA)) {
+			return all;
+		}
+		Set<Parte> out = EnumSet.copyOf(all);
+		out.remove(Parte.FONDINA);
+		return out;
 	}
 
 	/** Strangers stay anonymous: the name tag appears only once the player has been introduced. */

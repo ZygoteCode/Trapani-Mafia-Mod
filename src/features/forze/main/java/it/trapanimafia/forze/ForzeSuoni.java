@@ -21,6 +21,8 @@ public final class ForzeSuoni {
 	public static SoundEvent SIRENA, POMPA, LONTANO;
 	/** The range: a crack, the same from afar, the tube of the tracked one, a shape that goes down. */
 	public static SoundEvent COLPO, LONTANI, TIRO, LEGNO;
+	/** The puff of the toy that throws paint, the splash of a ball; the thud of a piece of wood in the sand (phase 29 [AR-38, AR-39]). */
+	public static SoundEvent VERNICE, SCHIZZO, TONFO;
 	/** The little engine of the model aeroplane. */
 	public static SoundEvent MODELLINO;
 
@@ -48,6 +50,9 @@ public final class ForzeSuoni {
 		LONTANI = TrapaniSounds.register("colpi_lontani");
 		TIRO = TrapaniSounds.register("tiro_mezzo");
 		LEGNO = TrapaniSounds.register("bersaglio_legno");
+		VERNICE = TrapaniSounds.register("vernice_sbuffo");
+		SCHIZZO = TrapaniSounds.register("vernice_schizzo");
+		TONFO = TrapaniSounds.register("tonfo_legno");
 		MODELLINO = TrapaniSounds.register("motore_modellino");
 	}
 
