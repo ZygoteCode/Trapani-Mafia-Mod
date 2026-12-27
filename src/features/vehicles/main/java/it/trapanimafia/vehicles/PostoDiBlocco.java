@@ -55,13 +55,13 @@ public final class PostoDiBlocco {
 	}
 
 	/** Whether there is a checkpoint on an evening: Tuesday and Saturday. */
-	static boolean on(long day, double hour) {
+	public static boolean on(long day, double hour) {
 		int w = CityCalendar.weekday(day);
 		return (w == 1 || w == 5) && hour >= FROM && hour < TO;
 	}
 
 	/** Where it stands that evening: one road or the other, a few blocks along it. */
-	static int[] where(long day) {
+	public static int[] where(long day) {
 		CityRepository.Loaded city = CityRepository.get();
 		return city == null ? null : city.streetMidpoint(ROADS[(int) Math.floorMod(day / 7, (long) ROADS.length)]);
 	}

@@ -45,7 +45,7 @@ def figura(species, pose, x, y, z, yaw):
             out["turn"], out["move"] = girata(body=(0, 0, 1.45), head=(0.35, 0.3, 0)), {"body": [0, -0.62 * alto, 0]}
         else:
             out["turn"] = girata(head=(0.05, 0.5, 0))
-    elif species == "cirneco" and pose in ("allerta", "seduto", "mangia"):  # the dog: on the point, sitting, nose to the ground
+    elif species in ("cirneco", "pastore") and pose in ("allerta", "seduto", "mangia"):  # the dog: on the point, sitting, nose to the ground
         if pose == "allerta":
             out["turn"], out["move"] = girata(body=(0.05, 0, 0), head=(0.16, 0, 0), fr=(-0.92, 0, 0), tail=(0.42, 0, 0), ear_right=(0.16, 0, 0), ear_left=(0.16, 0, 0)), {"head": [0, 0, -0.05 * alto], "fr": [0, 0.03 * alto, 0]}
         elif pose == "seduto":

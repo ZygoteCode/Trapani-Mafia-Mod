@@ -71,14 +71,14 @@ public class SelvaticoEntity extends Entity {
 		return Atto.values()[Math.clamp(entityData.get(ATTO), 0, Atto.values().length - 1)];
 	}
 
-	void atto(Atto a) {
+	public void atto(Atto a) {
 		if (a.ordinal() != entityData.get(ATTO)) {
 			entityData.set(ATTO, a.ordinal());
 		}
 	}
 
 	/** Puts it where it is in this tick, turned a little at a time towards where it goes. */
-	void tiene(double x, double y, double z, float yaw, float turn) {
+	public void tiene(double x, double y, double z, float yaw, float turn) {
 		kept = tickCount;
 		setPos(x, y, z);
 		setYRot(Mth.approachDegrees(getYRot(), yaw, turn));

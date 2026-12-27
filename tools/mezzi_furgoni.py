@@ -403,3 +403,60 @@ def furgone_traduzioni(colour, k):
         return pale if 49 < j < 55 else shade(blue, 0.9) if j in (24, 25) else shade(blue, 1.03)
     return _cassonato(2633, blue, lambda hand, z, y: pale if 13.4 < y < 16.0 else None, lambda a, y: pale if 14.4 < y < 15.6 else None, flank, load, leaf,
                       dict(shirt="#2B3E63", mate=dict(skin="#C89B74", hair="#2A211B", shirt="#2B3E63")), floor=(84, 88, 92))
+
+
+def furgone_cinofili(colour, k):
+    """The van of the unit with the dog (phase 30 [DD-14]): grey with a band of amber, a grille for the air high on each side, a paw as large as a hand; within, two boxes with their doors of wire, a bowl, a lead on its hook. No real livery and
+    no coat of arms."""
+    grey, amber, ink, dark = hexc("#5E6B76"), hexc("#E2A23A"), hexc("#F1F3F3"), hexc("#33404C")
+    z0, z1, y0, y1, w = CASSONE
+
+    def griglia(x, y, x0, x1, low, high):
+        """Slats, for the air: None out of it."""
+        if not (x0 - 0.8 < x < x1 + 0.8 and low - 0.8 < y < high + 0.8):
+            return None
+        if not (x0 < x < x1 and low < y < high):
+            return shade(dark, 0.8)
+        return shade(dark, 1.35) if (y - low) % 1.5 < 0.7 else shade(dark, 0.6)
+
+    def paw(z, y, cz, cy, r):
+        if ((z - cz) / 1.05) ** 2 + ((y - cy + r * 0.18) / 0.86) ** 2 < (r * 0.52) ** 2:
+            return True
+        return any((z - cz - dx * r) ** 2 + (y - cy - dy * r) ** 2 < (g * r) ** 2 for dx, dy, g in ((-0.72, 0.42, 0.21), (-0.26, 0.80, 0.24), (0.26, 0.80, 0.24), (0.72, 0.42, 0.21)))
+
+    def flank(hand, z, y):
+        c = griglia(z, y, -14.0, 6.0, 33.6, 38.6)
+        if c:
+            return c
+        if paw(z, y, 33.5, 28.6, 7.0):
+            return amber
+        if lettera("CINOFILI", z, y, 3.0 - caratteri.larga("CINOFILI") / 3, 23.6, hand, 1.5):
+            return ink
+        if 13.4 < y < 17.0:
+            return amber if y > 14.2 else ink
+        return shade(grey, 0.8) if (z - z0) % 14.3 < 0.5 else shade(grey, 0.75) if y > y1 - 1.6 or y < y0 + 0.8 else shade(grey, 1.05 - 0.004 * (y1 - y))
+
+    def load(m, van):
+        wood, wire = m.region(10, 40, lambda i, j: shade((170, 176, 180), 0.8 if j % 10 == 0 or i in (0, 9) else 1.0)), m.where.setdefault("rete", m.swatch((150, 156, 162)))
+        for s in (1, -1):  # the two boxes
+            sbarra(m, "body", "box", (s * 8.4, 21.4, 2), (s * 8.4, 21.4, 34), 13.4, 24.0, wood)
+            for q in range(6):
+                asta(m, "body", "sbarre", [(s * 8.4 - 5.6 + 2.24 * q, 10.6, 34.6), (s * 8.4 - 5.6 + 2.24 * q, 32.4, 34.6)], 0.32, wire, 4)
+            for y in (15, 21.4, 28):
+                asta(m, "body", "sbarre", [(s * 8.4 - 6.2, y, 34.7), (s * 8.4 + 6.2, y, 34.7)], 0.32, wire, 4)
+        steel = m.where.setdefault("ciotola", m.swatch((196, 202, 206)))
+        sbarra(m, "body", "ciotola", (5.4, 9.9, 40), (9.8, 9.9, 40), 4.4, 1.6, steel)
+        asta(m, "body", "guinzaglio", [(-14.6, 33, 38), (-14.2, 26, 38.4), (-13.8, 20, 38), (-14.4, 25, 37.4)], 0.42, m.where.setdefault("cuoio", m.swatch((120, 70, 36))), 5)
+        sbarra(m, "body", "lampeggiante", (-7.4, 38.0, -32.4), (7.4, 38.0, -32.4), 2.6, 1.8, m.region(6, 16, lambda i, j: shade((40, 96, 200), 1.25 if i in (2, 3) else 0.95) if j < 6 or j > 9 else (54, 58, 62)))
+
+    def leaf(i, j):
+        if i in (0, 29) or j in (0, 64):
+            return shade(grey, 0.7)
+        c = griglia(i / 2.0, -j / 2.0, 4.0, 11.0, -9.4, -4.4)
+        if c:
+            return c
+        if i in (24, 25) or 23 < i < 28 and 38 < j < 42:
+            return (112, 116, 120)
+        return amber if 48 < j < 55 else shade(grey, 0.9) if j in (24, 25) else shade(grey, 1.03)
+    return _cassonato(30141, grey, lambda hand, z, y: amber if 14.2 < y < 17.0 else ink if 13.4 < y < 14.2 else None, lambda a, y: amber if 14.4 < y < 15.8 else None, flank, load, leaf,
+                      dict(shirt="#3A4656", mate=dict(skin="#C89B74", hair="#2A211B", shirt="#3A4656")), floor=(84, 88, 92))

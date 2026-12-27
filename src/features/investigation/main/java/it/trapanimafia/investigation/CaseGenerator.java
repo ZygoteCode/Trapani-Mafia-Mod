@@ -110,7 +110,7 @@ public final class CaseGenerator {
 			return null;
 		}
 		List<Person> pool = candidates;
-		if (kind.equals("busta")) {
+		if (kind.equals("busta") || kind.equals("traffico")) { // behind these there is always one of the organisations of the game
 			List<Person> members = candidates.stream().filter(Person::faction).toList();
 			if (!members.isEmpty()) {
 				pool = members;

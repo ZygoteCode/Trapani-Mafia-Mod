@@ -70,6 +70,11 @@ final class Velo {
 		}
 	}
 
+	/** How it is now, for whoever else wants to know. */
+	static Quadro ora() {
+		return adesso(detto, gone, freddo);
+	}
+
 	private static void hud(GuiGraphicsExtractor g) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null || mc.gui.hud.isHidden()) {

@@ -10,6 +10,16 @@ public final class Guida {
 	/** The top pace on the flat is so many blocks a tick for each unit of the "speed" of the game. */
 	public static final double PASSO = 2.2;
 
+	/** Hands that are not steady (phase 30 [DD-16]): what becomes of the wheel and of the pedals. Asked on the screen of who drives. */
+	public interface Mano {
+		float volante(float strafe, int tick);
+
+		float pedale(float forward, int tick);
+	}
+
+	/** Null for everybody whose hands do what they are told. */
+	public static volatile Mano mano;
+
 	private Guida() {
 	}
 

@@ -182,9 +182,12 @@ public final class Autoscuola implements DialogueOptions.Provider {
 		p.setAttached(LICENZE, l);
 	}
 
+	/** Whether an office has taken somebody's licence away for some time (phase 30 [DD-15]). */
+	public static volatile java.util.function.Predicate<ServerPlayer> SOSPESA = p -> false;
+
 	/** Whether a player may drive a vehicle: with the licence it asks for, or always when the configuration does without licences. */
 	public static boolean licensed(ServerPlayer p, VehicleType kind) {
-		return !TrapaniConfig.get().vehicles.licence || Patente.covers(licences(p).held(), kind);
+		return !TrapaniConfig.get().vehicles.licence || Patente.covers(licences(p).held(), kind) && !(SOSPESA.test(p) && !Patente.covers(java.util.Set.of(), kind));
 	}
 
 	/** The fine for driving without the licence, in cents. */
@@ -194,7 +197,7 @@ public final class Autoscuola implements DialogueOptions.Provider {
 
 	/** A driver without the licence at a check: the ticket of the town, and the vehicle taken to the pound as held. */
 	public static void caught(ServerPlayer p, VehicleEntity v, String street) {
-		p.sendSystemMessage(Component.translatable("trapani_mafia.patente.senza", Component.translatable(v.kind().nameKey())).withStyle(ChatFormatting.RED));
+		p.sendSystemMessage(Component.translatable(SOSPESA.test(p) ? "trapani_mafia.patente.sospesa" : "trapani_mafia.patente.senza", Component.translatable(v.kind().nameKey())).withStyle(ChatFormatting.RED));
 		for (BiConsumer<ServerPlayer, String> l : WITHOUT) {
 			l.accept(p, street);
 		}

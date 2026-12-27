@@ -54,12 +54,12 @@ final class SelvaticoModel extends EntityModel<SelvaticoStato> {
 		ampio = id.equals("poiana") ? 0.6f : id.equals("quaglia") || id.equals("coturnice") ? 0.75f : 0.95f;
 		sfarfalla = id.equals("cardellino") || id.equals("pettirosso") || id.equals("merlo") || id.equals("tordo");
 		salta = id.equals("coniglio") || id.equals("lepre_italica");
-		cane = id.equals("cirneco");
+		cane = id.equals("cirneco") || id.equals("pastore");
 		falcata = switch (id) {
 			case "lepre_italica" -> 2.1f;
 			case "coniglio" -> 1.35f;
 			case "volpe" -> 1.5f;
-			case "cirneco" -> 2.0f;
+			case "cirneco", "pastore" -> 2.0f;
 			case "cinghiale" -> 1.3f;
 			case "istrice" -> 0.6f;
 			default -> 0.24f;

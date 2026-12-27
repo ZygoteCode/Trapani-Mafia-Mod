@@ -20,6 +20,10 @@ final class PaginaAiuto {
 
 	/** The first page: whom one can talk to, where one can go, what one does for a friend; and how one is, but not at school. */
 	static Pagina indice(boolean school, boolean bad) {
+		return indice(school, bad, Procedimento.NESSUNO);
+	}
+
+	static Pagina indice(boolean school, boolean bad, Procedimento q) {
 		Pagina.Penna w = new Pagina.Penna().titolo(t("titolo")).testo(t("testo"));
 		if (bad) {
 			w.avviso(t("adesso")).tasto(t("parte.adesso"), "aiuto:adesso").riga();
@@ -27,6 +31,9 @@ final class PaginaAiuto {
 		w.tasto(t("parte.numeri"), "aiuto:numeri").tasto(t("parte.dove"), "aiuto:dove").tasto(t("parte.amico"), "aiuto:amico");
 		if (!school) {
 			w.tasto(t("parte.come"), "aiuto:come");
+			if (q.fase() == Procedimento.Fase.CONVOCATO || q.fase() == Procedimento.Fase.SCELTA) {
+				w.tasto(t("parte.lettera"), "aiuto:lettera");
+			}
 		}
 		return w.riga().piccolo(t("nota")).pagina("aiuto");
 	}
@@ -77,6 +84,10 @@ final class PaginaAiuto {
 
 	/** How somebody is now. */
 	static Pagina comeStai(Stato s, Serata.Offerte o, Conti c, Tasca pocket, String owed, long now, long day) {
+		return comeStai(s, o, c, pocket, owed, Procedimento.NESSUNO, now, day);
+	}
+
+	static Pagina comeStai(Stato s, Serata.Offerte o, Conti c, Tasca pocket, String owed, Procedimento q, long now, long day) {
 		Pagina.Penna w = new Pagina.Penna().titolo(t("come.titolo"));
 		Fase f = s.fase(now);
 		Catalogo.Sostanza what = s.sostanza();
@@ -101,6 +112,12 @@ final class PaginaAiuto {
 		}
 		if (c.debito() > 0) {
 			w.riga().testo(t("conto", owed.isEmpty() ? t("qualcuno") : Component.literal(owed), Money.format(c.debito()))).dato(t("conto.entro"), Agenda.data(c.entro())).tasto(t("conto.paga", Money.format(c.debito())), "aiuto:paga");
+		}
+		if (q.senzaPatente(day)) {
+			w.riga().dato(t("patente"), Agenda.data(q.sospesa() + 1));
+			if (q.fase() == Procedimento.Fase.PROGRAMMA) {
+				w.dato(t("patente.volte"), Component.literal(q.presenze() + "/" + Procedimento.PRESENZE)).piccolo(t("patente.programma"));
+			}
 		}
 		return w.pagina("aiuto/come");
 	}

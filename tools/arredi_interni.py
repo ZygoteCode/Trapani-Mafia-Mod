@@ -606,6 +606,13 @@ PIECES = {
     "involucro_latta": dict(names=("Scatola di latta", "Tin Box", "Scàtula di latta"), sound="metal", hard=0.2, soft=True, shape=[4.8, 0, 5.4, 11.2, 2.7, 10.6]),
     "involucro_busta": dict(names=("Busta di carta", "Paper Bag", "Busta di carta"), sound="wool", hard=0.2, soft=True, shape=[5, 0, 5.8, 11, 6, 10.2]),
     "involucro_fazzoletto": dict(names=("Fazzoletto annodato", "Knotted Handkerchief", "Muccaturi attaccatu"), sound="wool", hard=0.2, soft=True, shape=[4.6, 0, 4.8, 11.4, 4.8, 11.2]),
+    # on the quay, when somebody looks at what has come (phase 30 [DD-14, DD-40]): tools/gen_ombre.py
+    "container_aperto": dict(names=("Container aperto", "Open Container", "Container graputu"), parts=HOUSE, sound="metal", hard=3),
+    "cassa_banchina_0": dict(names=("Cassa di agrumi", "Citrus Crate", "Cascia d'agrumi"), sound="wood", hard=0.8, shape=[1, 0, 1.8, 15, 12.7, 14.2]),
+    "cassa_banchina_1": dict(names=("Cassa di sale", "Salt Crate", "Cascia di sali"), sound="wood", hard=0.8, shape=[1, 0, 1.8, 15, 12.7, 14.2]),
+    "cassa_banchina_2": dict(names=("Cassa di piastrelle", "Tile Crate", "Cascia di matuna"), sound="wood", hard=0.8, shape=[1, 0, 1.8, 15, 12.7, 14.2]),
+    "tavolo_dogana": dict(names=("Tavolo della dogana", "Customs Table", "Tàvula di la dugana"), parts=LONG, sound="metal", hard=1),
+    "trasportino": dict(names=("Trasportino del cane", "Dog Travel Box", "Cascia di lu cani"), sound="metal", hard=0.8, shape=[1.4, 0, 1.6, 14.6, 14.2, 15]),
     # the two associations before their doors, the room of the young (phase 29 [AR-42, AR-46]): tools/gen_sedi.py
     "cavalletto_alba": dict(names=("Volantino di Alba e Stivali", "Alba e Stivali Leaflet Board", "Vulantinu di Alba e Stivali"), parts=TALL, sound="wood", hard=0.6, soft=True),
     "cavalletto_zampa": dict(names=("Volantino di Zampa Leggera", "Zampa Leggera Leaflet Board", "Vulantinu di Zampa Leggera"), parts=TALL, sound="wood", hard=0.6, soft=True),

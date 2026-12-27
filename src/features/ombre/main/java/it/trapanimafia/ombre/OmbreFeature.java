@@ -1,8 +1,10 @@
 package it.trapanimafia.ombre;
 
 import com.mojang.brigadier.arguments.StringArgumentType;
+import it.trapanimafia.core.CityCalendar;
 import it.trapanimafia.core.TrapaniCommands;
 import it.trapanimafia.core.TrapaniConfig;
+import it.trapanimafia.core.TrapaniIds;
 import it.trapanimafia.residents.ResidentsFeature;
 import it.trapanimafia.world.TrapaniWorld;
 import net.fabricmc.api.ModInitializer;
@@ -12,8 +14,14 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
 
 /**
  * Addictions, as a grown-up film tells them and not as a handbook explains them (phase 30): things that do not exist, no market, no instructions, all the weight on what follows and on the way out. It comes after everything else, because it
@@ -21,6 +29,11 @@ import net.minecraft.server.level.ServerPlayer;
  */
 public final class OmbreFeature implements ModInitializer {
 	private static final String T = "trapani_mafia.ombre.";
+	/** Bruma; a van that has been parked for the morning. */
+	public static final EntityType<CaneUnitaEntity> CANE = Registry.register(BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("cane_unita"),
+			EntityType.Builder.<CaneUnitaEntity>of(CaneUnitaEntity::new, MobCategory.MISC).noLootTable().noSave().noSummon().sized(0.7f, 1.1f).clientTrackingRange(10).updateInterval(2).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("cane_unita"))));
+	public static final EntityType<MezzoFermoEntity> MEZZO = Registry.register(BuiltInRegistries.ENTITY_TYPE, TrapaniIds.id("mezzo_fermo"),
+			EntityType.Builder.<MezzoFermoEntity>of(MezzoFermoEntity::new, MobCategory.MISC).noLootTable().noSave().noSummon().fireImmune().sized(2.2f, 2.6f).clientTrackingRange(10).updateInterval(20).build(ResourceKey.create(Registries.ENTITY_TYPE, TrapaniIds.id("mezzo_fermo"))));
 
 	@Override
 	public void onInitialize() {
@@ -36,11 +49,20 @@ public final class OmbreFeature implements ModInitializer {
 		Aiuto.register();
 		Malore.register();
 		Centralino.register();
+		Cinofili.register();
+		Controlli.register();
+		Prefettura.register();
+		Percorsi.register();
+		Banchina.register();
+		Traffico.register();
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
 			Ombre.livello(handler.player);
 			Ombre.avvisa(handler.player);
 		});
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+			if (level.dimension() == TrapaniWorld.LEVEL && ResidentsFeature.census() != null) {
+				Cinofili.tick(level);
+			}
 			if (level.dimension() == TrapaniWorld.LEVEL && level.getGameTime() % 20 == 7) {
 				boolean five = level.getGameTime() % 100 == 7;
 				for (ServerPlayer p : level.players()) {
@@ -54,9 +76,18 @@ public final class OmbreFeature implements ModInitializer {
 					if (five) {
 						Domani.tick(p);
 						Casa.tick(p);
+						Prefettura.tick(p);
 					}
 				}
 				Ritrovati.tick(level);
+				if (ResidentsFeature.census() != null) {
+					long clock = level.getServer().overworld().getOverworldClockTime(), day = CityCalendar.day(clock);
+					Prefettura.gente(level, day, CityCalendar.hour(clock));
+					Banchina.gente(level, day, CityCalendar.hour(clock));
+				}
+				if (five) {
+					Traffico.tick(level.getServer());
+				}
 			}
 		});
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
@@ -66,6 +97,10 @@ public final class OmbreFeature implements ModInitializer {
 			Ritrovati.clear();
 			Malore.clear();
 			Centralino.clear();
+			Cinofili.clear();
+			Controlli.clear();
+			Banchina.clear();
+			Traffico.clear();
 		});
 		comandi();
 	}

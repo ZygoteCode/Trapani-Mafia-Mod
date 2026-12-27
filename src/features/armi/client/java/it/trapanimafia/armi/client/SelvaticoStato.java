@@ -4,7 +4,7 @@ import it.trapanimafia.armi.SelvaticoEntity.Atto;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 
 /** What the model of an animal of the country needs for one frame. */
-final class SelvaticoStato extends EntityRenderState {
+public final class SelvaticoStato extends EntityRenderState {
 	String id = "";
 	boolean uccello;
 	Atto atto = Atto.FERMO, prima = Atto.FERMO;

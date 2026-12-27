@@ -70,6 +70,45 @@ Un venerdì o un sabato, dopo le dieci, quando si è fuori con la comitiva o vic
 - **Nessuno muore a schermo.** Dopo un malore grave c'è uno schermo nero, una volta: «Per un momento, qui, la storia finiva. È un gioco, e qualcuno l'ha riaperta. Fuori non succede.»
 - **La mattina** una dottoressa con due bicchieri di tè fa una domanda, una volta sola: vuole un appuntamento? Sì o non adesso, e la porta resta aperta. Il soccorso non costa niente; il mastro ha saputo, e per due giorni ti manda a riposare senza segnarlo.
 
+## Bruma e i controlli [DD-14, DD-17, DD-40]
+
+Bruma è un pastore, porta una pettorina e lavora con il naso. Non abbaia a nessuno. Quando il turno sta per finire si fa accarezzare.
+
+| dove | quando | quante volte si siede |
+|---|---|---|
+| imbarco dei traghetti | lunedì e venerdì, 8-10:30 e 16:30-18:30; sabato mattina | 40 su 100 |
+| autostazione, dove parte il pullman per l'aeroporto | mercoledì e domenica, 8-10:30 e 15-17 | 40 su 100 |
+| posto di blocco | martedì e sabato, 21-24 | 15 su 100 |
+| via Torrearsa | un giovedì sera ogni due | 3 su 100 |
+| banchina dei container | martedì e giovedì, 8:30-12 | annusa le casse |
+
+Nei giorni di festa dorme. Il terminal civile di Birgi nel gioco non c'è, quindi i controlli «dell'aeroporto» si fanno dove si sale sul pullman.
+
+- **Chi non ha niente** vede una coda che si muove, o una frase di chi tiene il guinzaglio.
+- **Chi ha raccolto qualcosa e non l'ha consegnato** può trovarsela seduta davanti. Darlo subito: una lettera. Dire che si sbaglia: tasche svuotate davanti a tutti, meno stima in città, la lettera lo stesso.
+- **Più di tre**, è una denuncia: detenzione. Cedere o vendere non è una scelta che il gioco vieta: non esiste, perché quello che si trova è un numero e non un oggetto.
+- **Sulla banchina** ci sono un container aperto, sei casse, un tavolo con il registro, due della Guardia di Finanza e qualcuno delle Dogane. In una cassa c'è sempre un pecorino per la zia; in un'altra, una mattina su due, quello che cercano. Chi guarda come si comporta Bruma può dire la sua, una volta al giorno. Di che cosa ci fosse dentro non si dice mai niente.
+
+## La Prefettura [DD-15]
+
+Non è un reato e non c'è un giudice. Tutti i tempi sono **del gioco**, non della legge.
+
+1. Dopo tre-sette giorni arriva una lettera, con il giorno e un secondo giorno per chi non può.
+2. Palazzo del Governo, dal lunedì al venerdì, 9-13: una stanza, una scrivania con una pianta, tre domande. Nessuna risposta è vietata; conta quante sono schiette, e averlo detto subito a Bruma vale una risposta.
+3. **La prima volta**, con due risposte schiette, finisce con un consiglio.
+4. **Altrimenti due strade**: la patente in un cassetto per 14 giorni, oppure cinque firme al servizio per le dipendenze in 14 giorni, e la patente torna subito.
+5. **Chi non si presenta** perde la patente per 21 giorni.
+
+`ControlliTest` fa vivere quattrocento persone per duecento giorni: finisce sempre, la patente torna sempre, non c'è mai una cella.
+
+## Alla guida [DD-16]
+
+Quando non si è in sé il volante va un po' per conto suo e il freno arriva tardi: si guida ancora, ma peggio (`client/Mani`). Al posto di blocco una penna da seguire con gli occhi. Scendere o rifiutare porta alla stessa denuncia; chi rifiuta resta senza patente più a lungo. Il mezzo va alla depositeria con le spese di sempre, e a casa si torna in autobus.
+
+## L'inchiesta [DD-39]
+
+Un caso in più per chi indaga: un container più corto dentro che fuori. Si seguono le bolle, i soldi, una telefonata sul pesce in un giorno di mare grosso. In fondo c'è sempre una delle organizzazioni inventate. È un lavoro della polizia e del giornale: nessuna missione fa portare niente a nessuno.
+
 ## L'app «Aiuto» e la Linea Ascolto [DD-3, DD-19, DD-20]
 
 Sul telefono, a ogni livello, anche a scuola (dove non c'è «Come stai»). Chi la apre quando non sta bene trova prima una cosa sola da fare.
@@ -109,6 +148,10 @@ Una scala con le cassette della posta, una panchina davanti alle isole, una stan
 | il malore, la mattina dopo | `Allarme`, `Malore`, `PaginaMalore`, `sanita/Malori` |
 | la linea | `Linea`, `Centralino`, `PaginaLinea` |
 | i numeri veri | `Elenco`, `ombre/servizi.json` |
+| Bruma, le casse | `Fiuto`, `Casse` (regole), `Cinofili`, `CaneUnitaEntity`, `Banchina`, `Controlli`, `PaginaControlli` |
+| la lettera, il colloquio | `Procedimento` (regole), `Prefettura`, `Percorsi` |
+| alla guida | `client/Mani`, `vehicles/Guida.mano`, `vehicles/Autoscuola.SOSPESA` |
+| l'inchiesta | `Traffico` |
 | quello che si trova | `Ritrovati`, `Tasca`, `tools/gen_ombre.py` |
 | l'app | `Aiuto`, `PaginaAiuto`; quello che si tiene di ognuno: `Taccuino` |
 | lo schermo | `client/Velo`, `client/Cinema`, `Ripresa`, `Riprese`, `ombre/modulo/riprese.json` |

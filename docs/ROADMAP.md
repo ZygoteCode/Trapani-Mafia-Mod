@@ -859,7 +859,13 @@ Un modulo con interruttori (`armi.*`, spento nella build pubblica e nella modali
 
 ✅ (27 dicembre 2026, v0.11.0: `Aiuto`, `Elenco`, `Centralino`, `Linea`) L'app «Aiuto» con i numeri veri, solo se verificati e con la data [DD-19]. La Linea Ascolto Drepano, inventata: ventisette strade, tutte finiscono con un'offerta d'aiuto [DD-20].
 
-⏳ Controlli con unità cinofila a posti di blocco, porto e Birgi [DD-14]. Procedimento amministrativo della Prefettura con colloquio e programma [DD-15]. Guida sotto effetto con verbale e sequestro del mezzo [DD-16]. Detenzione e cessione come reati che non convengono mai [DD-17]. Il percorso al SerD nelle cinque sedi dell'ASP [DD-18].
+✅ (27 dicembre 2026, v0.11.0: `Fiuto`, `Cinofili`, `Controlli`, `ControlliTest`) L'unità cinofila: Bruma all'imbarco dei traghetti, all'autostazione da cui parte il pullman per l'aeroporto (il terminal civile di Birgi nel gioco non c'è), al posto di blocco e ogni tanto in via Torrearsa; dare tutto subito o fingere [DD-14]. Oltre tre involucri è una denuncia; cedere e vendere non esistono [DD-17].
+
+✅ (27 dicembre 2026, v0.11.0: `Procedimento`, `Prefettura`) La Prefettura: la lettera, tre domande, un consiglio la prima volta, poi la patente sospesa o cinque firme al servizio; mai una cella, e finisce sempre [DD-15].
+
+✅ (27 dicembre 2026, v0.11.0: `client/Mani`, `ManiTest`) Alla guida quando non si è in sé: il volante va per conto suo, il freno arriva tardi, il posto di blocco con la penna, denuncia, patente e depositeria [DD-16].
+
+⏳ Il percorso al SerD nelle cinque sedi dell'ASP [DD-18].
 
 **Recupero: comunità, gruppi, lavoro** [DD-21-26]
 ⏳ La comunità terapeutica inventata [DD-21]. La ricaduta con il progresso che resta [DD-22]. Il gruppo di mutuo aiuto [DD-23]. Il reinserimento al lavoro con la borsa lavoro [DD-24]. Lo sportello per i familiari [DD-25]. Il centro di ascolto della Caritas [DD-26].
@@ -868,7 +874,11 @@ Un modulo con interruttori (`armi.*`, spento nella build pubblica e nella modali
 ⏳ Incontri nelle scuole [DD-27]. Il camper della prevenzione [DD-28]. La campagna su manifesti, Tele Drepano e radio [DD-29]. La Giornata contro la droga [DD-30]. L'operatore di strada [DD-31]. Il ruolo di operatore del SerD [DD-32]. Il soccorritore del 118 e il corso di primo soccorso [DD-33].
 
 **La città e lo Stato** [DD-34-42]
-⏳ Cittadini con una storia di dipendenza, senza stigma sui quartieri [DD-34]. Stigma e compassione nei dialoghi [DD-35]. Lutti con rispetto [DD-36]. Notizie e radio [DD-37]. La parrocchia come ponte [DD-38]. L'inchiesta sul traffico delle organizzazioni fittizie, un tema della polizia e non un lavoro del giocatore [DD-39]. Controlli al porto e all'aeroporto [DD-40]. Le organizzazioni: nessuna missione con le sostanze [DD-41]. I minori tenuti lontani [DD-42].
+⏳ Cittadini con una storia di dipendenza, senza stigma sui quartieri [DD-34]. Stigma e compassione nei dialoghi [DD-35]. Lutti con rispetto [DD-36]. Notizie e radio [DD-37]. La parrocchia come ponte [DD-38]. Le organizzazioni: nessuna missione con le sostanze [DD-41]. I minori tenuti lontani [DD-42].
+
+✅ (27 dicembre 2026, v0.11.0: `Traffico`) L'inchiesta sul container più corto dentro che fuori, un caso per chi indaga: bolle, soldi, una telefonata, e in fondo una delle organizzazioni inventate [DD-39].
+
+✅ (27 dicembre 2026, v0.11.0: `Casse`, `Banchina`) La mattina dei controlli sulla banchina dei container, con sei casse, la Guardia di Finanza, le Dogane e Bruma; chi gioca può dire quale [DD-40].
 
 **Dipendenze senza sostanza, qualità e pubblicazione** [DD-43-48]
 

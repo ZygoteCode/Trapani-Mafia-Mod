@@ -1,0 +1,418 @@
+{
+  "format_version": "26.3",
+  "parent": "minecraft:block/block",
+  "credit": "Trapani Mafia Mod, made with Blockbench (art/blockbench/ombre/container_aperto.bbmodel)",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "trapani_mafia:block/arredi/campo",
+    "1": "trapani_mafia:block/arredi/ombre_scritte",
+    "particle": "trapani_mafia:block/arredi/campo"
+  },
+  "elements": [
+    {
+      "name": "fianco_b_010",
+      "from": [
+        12.4,
+        0.0,
+        6.0
+      ],
+      "to": [
+        14.0,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            3,
+            2.2857,
+            9
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0,
+            3,
+            2.2857,
+            9
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            3,
+            2.2857,
+            9
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "fianco_b_011",
+      "from": [
+        12.4,
+        0.0,
+        16.0
+      ],
+      "to": [
+        14.0,
+        16.0,
+        32.0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            3,
+            2.2857,
+            9
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            3,
+            2.2857,
+            9
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            3,
+            2.2857,
+            9
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "fondo_210",
+      "from": [
+        0.0,
+        0.0,
+        31.0
+      ],
+      "to": [
+        12.4,
+        16.0,
+        32.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            3,
+            2.2857,
+            9
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            3,
+            2.2857,
+            9
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "montante_1_010",
+      "from": [
+        12.38,
+        0.0,
+        5.2
+      ],
+      "to": [
+        14.02,
+        16.0,
+        6.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            2,
+            14,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            2,
+            14,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12,
+            2,
+            14,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            12,
+            2,
+            14,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "anta_1_010",
+      "from": [
+        14.0,
+        0.0,
+        4.0
+      ],
+      "to": [
+        15.7,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            3,
+            2.2857,
+            9
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0,
+            3,
+            2.2857,
+            9
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            3,
+            2.2857,
+            9
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "anta_1_011",
+      "from": [
+        14.0,
+        0.0,
+        16.0
+      ],
+      "to": [
+        15.7,
+        16.0,
+        26.0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            3,
+            2.2857,
+            9
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            3,
+            2.2857,
+            9
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            3,
+            2.2857,
+            9
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "asta_1_8_010",
+      "from": [
+        15.7,
+        0.0,
+        8.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        8.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            2,
+            10,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            2,
+            10,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            2,
+            10,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            2,
+            10,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "asta_1_15_010",
+      "from": [
+        15.7,
+        0.0,
+        15.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        15.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            2,
+            10,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            2,
+            10,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            2,
+            10,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            2,
+            10,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "asta_1_22_010",
+      "from": [
+        15.7,
+        0.0,
+        22.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        22.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            2,
+            10,
+            4
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8,
+            2,
+            10,
+            4
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            2,
+            10,
+            4
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8,
+            2,
+            10,
+            4
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

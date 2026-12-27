@@ -18,6 +18,11 @@
 - **La mattina dopo in ospedale**: una dottoressa con due bicchieri di tè ti fa una domanda sola, e una volta sola.
 - **La Linea Ascolto Drepano**: tra i contatti, dalle cinque a mezzanotte. Una voce calma, tre domande, e nessuna risposta sbagliata.
 - **Numeri veri**, con scritto il giorno in cui sono stati controllati, e «Un amico sta male»: quattro cose da fare, che valgono anche fuori dal gioco.
+- **Bruma**: un pastore con la pettorina, al porto, all'autostazione, al posto di blocco. Se ti si siede davanti, sa qualcosa. Puoi dirlo subito, o fare finta. A fine turno si fa accarezzare.
+- **Una mattina in banchina**: sei casse, un container aperto, la Finanza che aspetta. Guarda come si comporta Bruma e di' quale. In una c'è sempre un pecorino per la zia.
+- **Una lettera della Prefettura**: non un tribunale. Una scrivania con una pianta, tre domande, e la prima volta, se sei schietto, solo un consiglio. Poi la patente in un cassetto, o cinque firme al servizio per riaverla.
+- **Al volante quando non sei in te**: la macchina sbanda da sola e il freno arriva tardi. Al posto di blocco c'è una penna da seguire con gli occhi. A casa si torna in autobus.
+- **Un'inchiesta nuova**: un container più corto dentro che fuori, e una telefonata sul pesce in un giorno di mare grosso.
 - **L'app «Aiuto»** con la pagina «Come stai»: poche righe semplici, nessun giudizio, e i giorni puliti che si accendono uno alla volta.
 - **Si esce sempre**: con il tempo da soli, in metà tempo con una mano. Chi ricade perde il conto dei giorni, non la strada fatta.
 

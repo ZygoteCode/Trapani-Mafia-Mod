@@ -20,7 +20,7 @@ import java.util.function.Function;
  * against the corners, and backwards to close them.
  */
 public final class FurgoneRenderer extends EntityRenderer<FurgoneEntity, FurgoneRenderer.Stato> {
-	static final ModelLayerLocation LAYER = new ModelLayerLocation(TrapaniIds.id("furgone_traslochi"), "main");
+	public static final ModelLayerLocation LAYER = new ModelLayerLocation(TrapaniIds.id("furgone_traslochi"), "main");
 	/** Where the clip «aperto» has the doors open and still, in seconds; it loops after 1.5. */
 	private static final float OPEN = 1.4f, SWING = 0.9f;
 
@@ -54,6 +54,21 @@ public final class FurgoneRenderer extends EntityRenderer<FurgoneEntity, Furgone
 			for (ModelPart who : new ModelPart[] {driver, mate}) {
 				if (who != null) {
 					who.visible = !state.open;
+				}
+			}
+		};
+	}
+
+	/** For a van that only stands there: its back doors open, nobody in the cab (phase 30 [DD-14]). */
+	public static <S extends Mezzo.Stato> Mezzo.Moto<S> aperto(ModelPart root) {
+		KeyframeAnimation opening = TraslochiModels.FURGONE_APERTO.bake(root);
+		Function<String, ModelPart> parts = root.createPartLookup();
+		ModelPart[] crew = {parts.apply("driver"), parts.apply("compagno")};
+		return state -> {
+			opening.apply((long) (OPEN * 1000), 1f);
+			for (ModelPart who : crew) {
+				if (who != null) {
+					who.visible = false;
 				}
 			}
 		};

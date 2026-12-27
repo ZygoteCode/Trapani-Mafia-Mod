@@ -32,7 +32,9 @@ public enum CrimeKind {
 	/** A shot where one may not: by houses, by a road, on New Year's Eve. */
 	SPARO_VIETATO("sparo_vietato", 3),
 	/** Poaching: with a call that is forbidden, out of the season, an animal that nobody may touch, in a reserve. */
-	RICHIAMO_VIETATO("richiamo_vietato", 2), CACCIA_CHIUSA("caccia_chiusa", 3), SPECIE_PROTETTA("specie_protetta", 3), CACCIA_VIETATA("caccia_vietata", 3);
+	RICHIAMO_VIETATO("richiamo_vietato", 2), CACCIA_CHIUSA("caccia_chiusa", 3), SPECIE_PROTETTA("specie_protetta", 3), CACCIA_VIETATA("caccia_vietata", 3),
+	/** More in a pocket than one finds by chance; at the wheel when one is not oneself (phase 30 [DD-16, DD-17]). */
+	DETENZIONE("detenzione_sostanze", 3), GUIDA_ALTERATA("guida_alterata", 2);
 
 	private final String id;
 	private final int severity;

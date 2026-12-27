@@ -825,6 +825,11 @@ public final class VehicleEntity extends Mob implements it.trapanimafia.resident
 		}
 		float forward = player.zza;
 		float strafe = player.xxa;
+		Guida.Mano hand = Guida.mano;
+		if (hand != null) {
+			strafe = hand.volante(strafe, tickCount);
+			forward = hand.pedale(forward, tickCount);
+		}
 		int state = condition();
 		if (Danni.stalls(state, tickCount, getId())) {
 			stalledUntil = tickCount + 40;

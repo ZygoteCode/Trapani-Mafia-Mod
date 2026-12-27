@@ -27,7 +27,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * The tow truck, the removal and the pound (phase 16 [NC-70]): a vehicle of a player left in the middle of a street for a whole day is towed to the
  * municipal pound; its owner hears it from the Polizia Municipale and gets it back by paying the removal at the pound, where it waits.
  */
-final class Rimozione {
+public final class Rimozione {
 	static final long FEE = 7_500;
 	static final double ROAD = 2.5, MORNING = 6;
 
@@ -84,7 +84,7 @@ final class Rimozione {
 	}
 
 	/** Tows a vehicle to the pound for a reason of the town, its owner told with the message of that reason (street, fee). */
-	static boolean tow(VehicleEntity v, String street, String messageKey) {
+	public static boolean tow(VehicleEntity v, String street, String messageKey) {
 		double[] at = pound();
 		if (at == null || v.owner() == null || TOWED.containsKey(v.getUUID()) || v.isVehicle()) {
 			return false;

@@ -16,6 +16,7 @@ final class Taccuino {
 	private static AttachmentType<Richiami> richiami;
 	private static AttachmentType<Pensieri> pensieri;
 	private static AttachmentType<Tasca> tasca;
+	private static AttachmentType<Procedimento> procedimento;
 
 	private Taccuino() {
 	}
@@ -30,6 +31,7 @@ final class Taccuino {
 		richiami = di("richiami", Richiami.CODEC);
 		pensieri = di("pensieri", Pensieri.CODEC);
 		tasca = di("tasca", Tasca.CODEC);
+		procedimento = di("procedimento", Procedimento.CODEC);
 	}
 
 	static double ora(ServerPlayer p) {
@@ -69,6 +71,15 @@ final class Taccuino {
 
 	static void salva(ServerPlayer p, Pensieri t) {
 		p.setAttached(pensieri, t);
+	}
+
+	static Procedimento procedimento(ServerPlayer p) {
+		return p.getAttachedOrElse(procedimento, Procedimento.NESSUNO);
+	}
+
+	static void salva(ServerPlayer p, Procedimento q) {
+		p.setAttached(procedimento, q);
+		Pagine.rinfresca(p, "aiuto");
 	}
 
 	static Tasca tasca(ServerPlayer p) {

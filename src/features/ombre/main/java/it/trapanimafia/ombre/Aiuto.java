@@ -23,12 +23,12 @@ final class Aiuto {
 			public Pagina pagina(ServerPlayer p, String about) {
 				boolean school = TrapaniConfig.get().gameplay.schoolMode, bad = Malore.sta(p);
 				return switch (about) {
-					case "adesso" -> bad ? PaginaMalore.adesso(Malore.chiamato(p) || Malori.stato(p) > 1) : PaginaAiuto.indice(school, false);
+					case "adesso" -> bad ? PaginaMalore.adesso(Malore.chiamato(p) || Malori.stato(p) > 1) : PaginaAiuto.indice(school, false, Taccuino.procedimento(p));
 					case "numeri" -> PaginaAiuto.numeri(Elenco.numeri(), school);
 					case "dove" -> PaginaAiuto.dove(Elenco.sedi(), Malori.orariServizio());
 					case "amico" -> PaginaMalore.amico();
 					case "come" -> school ? PaginaAiuto.indice(true, bad) : come(p);
-					default -> PaginaAiuto.indice(school, bad);
+					default -> PaginaAiuto.indice(school, bad, Taccuino.procedimento(p));
 				};
 			}
 
@@ -40,6 +40,7 @@ final class Aiuto {
 					case "118" -> Malore.chiama118(p);
 					case "casa" -> Malore.chiamaCasa(p);
 					case "linea" -> chiama(p);
+					case "lettera" -> Pagine.mostra(p, "prefettura:lettera");
 					case "paga" -> {
 						if (!Domani.restituisce(p)) {
 							p.sendOverlayMessage(Component.translatable(PaginaAiuto.T + "conto.non_basta"));
@@ -72,6 +73,6 @@ final class Aiuto {
 		} catch (IllegalArgumentException e) {
 			// a save written by hand: nobody is named
 		}
-		return PaginaAiuto.comeStai(Ombre.di(p), Taccuino.offerte(p), Taccuino.conti(p), Taccuino.tasca(p), r == null ? "" : r.identity().firstName(), Ombre.ora(p), Ombre.giorno(p));
+		return PaginaAiuto.comeStai(Ombre.di(p), Taccuino.offerte(p), Taccuino.conti(p), Taccuino.tasca(p), r == null ? "" : r.identity().firstName(), Taccuino.procedimento(p), Ombre.ora(p), Ombre.giorno(p));
 	}
 }

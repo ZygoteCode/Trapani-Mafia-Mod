@@ -700,7 +700,40 @@ def cirneco():
     return s.finito()
 
 
-ALL = {"cirneco": cirneco, "colombaccio": colombaccio, "quaglia": quaglia, "merlo": merlo, "tordo": tordo, "beccaccia": beccaccia, "gazza": gazza, "coniglio": coniglio, "volpe": volpe, "cinghiale": cinghiale, "lepre_italica": lambda: coniglio(True), "coturnice": coturnice,
+def pastore():
+    """The dog of who looks for things that should not be there: a shepherd, black saddle on fawn, a dark mask, ears that miss nothing, a harness with a handle (phase 30 [DD-14]). No word and no badge on it."""
+    fawn, black, deep, harness = hexc("#A9743C"), hexc("#231D1B"), hexc("#7E5128"), hexc("#2C3440")
+    s = Peloso(30140, 12.6, (0, 16.6, -9.0), (0, 13.6, 9.6), ((2.2, 11.8, -6.8), (2.3, 12.0, 6.6)), (1.55, 22.6, -11.6))
+    s.mat("naso", "#0E0D0F", "#3A3438").mat("iride", "#5A3412", "#B07A34").mat("maniglia", "#1B2028", "#4C5766").mat("fibbia", "#8C949C", "#D8DEE2")
+
+    def saddle(u, a, q):
+        edge = 0.02 + 0.16 * rumore(int(q * 9), int(a * 15))
+        if 0.13 < a < 0.33 or 0.33 <= a < 0.47 and abs(u) > 0.93:  # the harness: a wide band behind the shoulders, a strap along the back
+            return mix(harness, hexc("#E8A33A"), 0.9) if 0.215 < a < 0.245 else shade(harness, 0.92 + 0.16 * rumore(int(q * 30), int(a * 60)))
+        if u > edge:
+            return pelo(black, q, a, 0.3)
+        return pelo(mix(fawn, hexc("#D9B27A"), 0.6 * passa(-0.4, -0.95, u)), q, a, 0.2)
+    s.su("body").pelle("corpo", [(0, 16.8, -9.8, 2.5, 3.0), (0, 14.9, -7.6, 3.3, 4.4), (0, 13.9, -3.4, 3.4, 4.3), (0, 14.1, 1.6, 2.9, 3.5), (0, 14.0, 5.8, 3.0, 3.6), (0, 13.4, 9.4, 1.8, 2.2)], saddle, 14, (56, 44))
+
+    def mask(u, a, q):
+        if a < 0.30 or a < 0.44 and u > 0.35 and abs(q) < 0.55:
+            return pelo(black, q, a, 0.2)
+        if a > 0.72:
+            return pelo(black if u > 0.1 else mix(fawn, hexc("#D9B27A"), 0.4), q, a, 0.26)
+        return pelo(mix(fawn, deep, 0.4 * passa(0.2, 0.9, u)), q, a, 0.2)
+    s.su("head").pelle("testa", [(0, 19.2, -18.6, 0.8, 0.8), (0, 19.4, -16.8, 1.22, 1.2), (0, 20.0, -14.6, 1.6, 1.55), (0, 21.0, -12.4, 2.4, 2.15), (0, 20.7, -10.2, 2.45, 2.5), (0, 18.6, -8.8, 2.25, 2.8), (0, 17.0, -8.0, 2.6, 3.4)], mask, 14, (52, 40))
+    s.occhi(1.5, 21.4, -13.4, 0.46, "iride"), s.su("head").di("naso").palla("naso", (0, 19.6, -19.0), 0.66, 7, 5, (1, 0.85, 0.8), 0.5)
+    s.orecchie(4.1, 2.7, 0.5, 0.15, hexc("#C99C78"), black, black, pointed=0.72)
+    s.su("body").di("maniglia").tubo("maniglia", [(0, 18.4, -4.4, 0.34), (0, 20.2, -3.6, 0.34), (0, 20.2, -0.4, 0.34), (0, 17.8, 0.4, 0.34)], sides=5)
+    for q in (-1, 1):
+        s.di("fibbia").palla("fibbia", (q * 3.5, 14.2, -4.0), 0.5, 6, 4, (0.35, 1, 1), 0.6)
+    s.su("tail").pelle("coda", [(0, 14.0, 9.2, 1.1, 1.1), (0, 12.4, 11.6, 1.45, 1.5), (0, 9.8, 13.4, 1.6, 1.7), (0, 7.2, 14.6, 1.3, 1.4), (0, 5.4, 15.8, 0.3, 0.3)], lambda u, a, q: pelo(black if u > -0.1 or a > 0.8 else deep, q, a, 0.3), 11, (28, 34))
+    s.gambe([(2.2, 13.2, -7.0, 1.35, 2.2), (2.2, 8.6, -6.8, 1.0, 1.15), (2.2, 4.2, -6.8, 0.78, 0.8), (2.2, 1.1, -6.9, 0.8, 0.78), (2.2, 0.6, -8.0, 0.95, 0.6), (2.2, 0.45, -8.9, 0.42, 0.32)],
+            [(2.3, 13.4, 6.0, 1.7, 2.9), (2.4, 9.6, 5.8, 1.35, 1.8), (2.3, 6.0, 8.4, 0.82, 0.9), (2.3, 1.7, 7.8, 0.74, 0.78), (2.3, 0.6, 6.6, 0.95, 0.6), (2.3, 0.45, 5.7, 0.42, 0.32)], lambda a: pelo(mix(fawn, hexc("#D9B27A"), 0.35 * a), a, a * 2, 0.18))
+    return s.finito()
+
+
+ALL = {"cirneco": cirneco, "pastore": pastore, "colombaccio": colombaccio, "quaglia": quaglia, "merlo": merlo, "tordo": tordo, "beccaccia": beccaccia, "gazza": gazza, "coniglio": coniglio, "volpe": volpe, "cinghiale": cinghiale, "lepre_italica": lambda: coniglio(True), "coturnice": coturnice,
        "gheppio": gheppio, "poiana": poiana, "pellegrino": pellegrino, "barbagianni": barbagianni, "upupa": upupa, "cardellino": cardellino, "pettirosso": pettirosso, "riccio": riccio, "istrice": istrice}
 
 
@@ -746,7 +779,7 @@ def vista(out, models, px=420, cols=5, turn=-52, up=12, back="#8FA2AE"):
 
 
 # how long each is in the game, from the bill to the end of the tail, in blocks: a third more than they are, as the game does with its own, or one would lose them in the grass
-LUNGO = {"cirneco": 1.3, "colombaccio": 0.76, "quaglia": 0.5, "merlo": 0.58, "tordo": 0.54, "beccaccia": 0.7, "gazza": 0.88, "coniglio": 0.74, "volpe": 1.45, "cinghiale": 1.75, "lepre_italica": 0.94, "coturnice": 0.68, "gheppio": 0.72, "poiana": 1.02, "pellegrino": 0.86,
+LUNGO = {"cirneco": 1.3, "pastore": 1.62, "colombaccio": 0.76, "quaglia": 0.5, "merlo": 0.58, "tordo": 0.54, "beccaccia": 0.7, "gazza": 0.88, "coniglio": 0.74, "volpe": 1.45, "cinghiale": 1.75, "lepre_italica": 0.94, "coturnice": 0.68, "gheppio": 0.72, "poiana": 1.02, "pellegrino": 0.86,
          "barbagianni": 0.74, "upupa": 0.62, "cardellino": 0.38, "pettirosso": 0.39, "riccio": 0.5, "istrice": 1.2}
 
 

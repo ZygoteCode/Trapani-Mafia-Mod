@@ -18,12 +18,12 @@ import java.util.HashMap;
 import java.util.Map;
 
 /** Draws the animals of the country: their faces are read once, as large as they are in the game. */
-final class SelvaticoRenderer extends EntityRenderer<SelvaticoEntity, SelvaticoStato> {
-	static final String[] BIRDS = {"colombaccio", "quaglia", "merlo", "tordo", "beccaccia", "gazza", "coturnice", "gheppio", "poiana", "pellegrino", "barbagianni", "upupa", "cardellino", "pettirosso"}, FURS = {"coniglio", "volpe", "cinghiale", "lepre_italica", "riccio", "istrice", "cirneco"};
+public final class SelvaticoRenderer extends EntityRenderer<SelvaticoEntity, SelvaticoStato> {
+	static final String[] BIRDS = {"colombaccio", "quaglia", "merlo", "tordo", "beccaccia", "gazza", "coturnice", "gheppio", "poiana", "pellegrino", "barbagianni", "upupa", "cardellino", "pettirosso"}, FURS = {"pastore", "coniglio", "volpe", "cinghiale", "lepre_italica", "riccio", "istrice", "cirneco"};
 	private final Map<String, SelvaticoModel> models = new HashMap<>();
 	private final Map<String, Identifier> sheets = new HashMap<>();
 
-	SelvaticoRenderer(EntityRendererProvider.Context context) {
+	public SelvaticoRenderer(EntityRendererProvider.Context context) {
 		super(context);
 		for (String[] some : new String[][] {BIRDS, FURS}) {
 			for (String id : some) {
