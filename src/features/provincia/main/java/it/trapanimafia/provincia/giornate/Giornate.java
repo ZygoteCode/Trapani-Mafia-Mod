@@ -250,9 +250,23 @@ public final class Giornate implements DialogueOptions.Provider {
 		double from = m.sempre() ? 0 : Math.max(0, m.dalle() - 0.8), to = m.sempre() ? 24 : Math.min(24, m.alle() + 0.4);
 		for (int k = 0; k < m.pezzi().size(); k++) {
 			Pezzo q = m.pezzi().get(k);
+			if (regge(m, q) != null) {
+				continue; // it goes up with what holds it
+			}
 			int[] at = p.cella(q.u(), q.v());
+			List<Pezzo> hung = m.pezzi().stream().filter(o -> regge(m, o) == q).toList();
 			List<Supplier<Map<BlockPos, BlockState>>> places = new ArrayList<>();
-			places.add(() -> blocchi(m, q, at[0], at[1]));
+			places.add(() -> {
+				Map<BlockPos, BlockState> all = blocchi(m, q, at[0], at[1]);
+				if (!hung.isEmpty()) {
+					all = new java.util.LinkedHashMap<>(all);
+					for (Pezzo o : hung) {
+						int[] there = p.cella(o.u(), o.v());
+						blocchi(m, o, there[0], there[1]).forEach(all::putIfAbsent);
+					}
+				}
+				return all;
+			});
 			boolean alone = q.y() == 0 && m.pezzi().stream().noneMatch(o -> o != q && o.y() > 0 && Math.abs(o.u() - q.u()) < 3 && Math.abs(o.v() - q.v()) < 2);
 			for (int r = 1; alone && r <= 2; r++) {
 				for (int[] d : new int[][] {{r, 0}, {-r, 0}, {0, r}, {0, -r}}) {
@@ -273,6 +287,11 @@ public final class Giornate implements DialogueOptions.Provider {
 			}
 		}
 		return out;
+	}
+
+	/** What holds something that hangs over two blocks high: the nearest piece of its row that stands on the ground (a pole, for a string of bulbs). Null for what stands by itself. Pure. */
+	static Pezzo regge(Momento m, Pezzo q) {
+		return q.y() < 2 || q.ruolo().startsWith("fondo") ? null : m.pezzi().stream().filter(o -> o.y() == 0 && o.v() == q.v()).min(java.util.Comparator.comparingInt(o -> Math.abs(o.u() - q.u()))).orElse(null);
 	}
 
 	private static Map<BlockPos, BlockState> blocchi(Momento m, Pezzo q, int x, int z) {

@@ -489,4 +489,27 @@ class GiornateTest {
 		PagineScritte.scrive("giornate", out);
 		assertTrue(out.size() > Momento.tutti().size());
 	}
+
+	/** A string of bulbs is not in the air by itself: it goes up with its pole, once (phase 32). */
+	@Test
+	void whatHangsGoesUpWithItsPole() {
+		int hung = 0;
+		for (Momento m : Momento.tutti().values()) {
+			if (m.posto() == null || m.fare().tipo().equals("cammina")) {
+				continue;
+			}
+			List<it.trapanimafia.world.live.SetUps.SetUp> all = Giornate.allestimento(m);
+			for (Pezzo q : m.pezzi()) {
+				if (Giornate.regge(m, q) == null) {
+					assertTrue(q.y() < 2 || q.ruolo().startsWith("fondo"), m.id() + ": " + q.nome() + " hangs from nothing");
+					continue;
+				}
+				hung++;
+				int[] at = m.posto().cella(q.u(), q.v());
+				long many = all.stream().filter(s -> s.blocks().get().keySet().stream().anyMatch(b -> b.getX() == at[0] && b.getZ() == at[1] && b.getY() == CityTerrain.standY(at[0], at[1]) + q.y())).count();
+				assertTrue(many == 1, m.id() + ": " + q.nome() + " goes up " + many + " times");
+			}
+		}
+		assertTrue(hung > 0);
+	}
 }

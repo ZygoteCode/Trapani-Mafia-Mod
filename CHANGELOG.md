@@ -2,7 +2,7 @@
 
 ## 0.11.0 — in corso
 
-### La vita di tutti i giorni (fase 32, in corso)
+### La vita di tutti i giorni (fase 32)
 - **Il numerino**: all'Anagrafe, alla Posta, al CAF si prende il numero e si aspetta la voce. Alle undici lo sportello 2 va a prendere il caffè.
 - **La carta d'identità di carta scade.** Quella elettronica arriva dopo due giorni; finché non hai almeno la ricevuta, notaio e autoscuola aspettano. Nell'app «Carte» trovi tutto quello che hai, con le scadenze.
 - **Penna e Pazienza**: il CAF. Bonus in bolletta se ti spetta, dichiarazione dei redditi in primavera.

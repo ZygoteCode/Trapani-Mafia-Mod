@@ -1,6 +1,6 @@
 # Roadmap
 
-Stato a v0.10.0 (2026-12-14); la v0.11.0 è in corso. ✅ fatto nel codice (nel gioco si guarda tutto nella fase 33) · 🟡 parziale · ⏳ da fare. Al 27 dicembre 2026 le fasi 0-30 non hanno più voci aperte, salvo quelle che non può chiudere chi scrive il codice: il server dedicato (EULA), la revisione del siciliano con chi lo parla, la rilettura dei fatti storici, l'atto che intitola l'ospedale di Marsala, e una scelta del proprietario (alcol e fumo legale, [DD-45]). Si può invece fare subito, con dati ufficiali appena trovati, una voce nuova della fase 27: i reparti veri di cinque ospedali.
+Stato a v0.10.0 (2026-12-14); la v0.11.0 è in corso. ✅ fatto nel codice (nel gioco si guarda tutto nella fase 33) · 🟡 parziale · ⏳ da fare. Al 27 dicembre 2026 le fasi 0-32 non hanno più voci aperte, salvo quelle che non può chiudere chi scrive il codice: il server dedicato (EULA), la revisione del siciliano con chi lo parla, la rilettura dei fatti storici, l'atto che intitola l'ospedale di Marsala, e una scelta del proprietario (alcol e fumo legale, [DD-45]). Una voce della fase 27 aspetta il proprietario: l'altezza vera del Sant'Antonio Abate.
 
 Le fasi 9-17 vengono dagli studi del 14 dicembre 2026 in [docs/studi](studi/): i numeri tra parentesi quadre rimandano alle idee numerate di ciascuno studio. La qualità finale, prima fase 18, è ora l'ultima, la fase 33: il collaudo con l'autotest si fa alla fine di tutto. Le fasi 19-32 vengono dai quattordici studi del 20 dicembre 2026 (strade e logistica, provincia viva, casa, commercio, chiese e Caritas, politica, terra e impresa, vigili del fuoco, ospedali e 118, forze armate, armi civili, droghe e dipendenze, Capodanno, vita di tutti i giorni): 719 idee numerate, da fare dopo le fasi in corso. La roadmap si segue per intero: le fasi aggiunte non sostituiscono nessuna voce precedente.
 
@@ -964,7 +964,7 @@ Un modulo con interruttori (`armi.*`, spento nella build pubblica e nella modali
 
 ⏳ Da fare con le persone: gli usi di Capodanno raccontati da chi c'è cresciuto, il siciliano riletto da un parlante, le ordinanze del 2026 e degli altri comuni.
 
-## Fase 32 — La vita di tutti i giorni 🟡 (richiesta del 20 dicembre 2026, cominciata il 27; [QUOTIDIANO.md](QUOTIDIANO.md); da [studi/ALTRE_DINAMICHE.md](studi/ALTRE_DINAMICHE.md) [AD])
+## Fase 32 — La vita di tutti i giorni ✅ (richiesta del 20 dicembre 2026, cominciata e chiusa nel codice il 27; [QUOTIDIANO.md](QUOTIDIANO.md); da [studi/ALTRE_DINAMICHE.md](studi/ALTRE_DINAMICHE.md) [AD])
 
 Lo studio elenca 86 cose. Alcune erano già nate con altre fasi: sono segnate «c'era».
 
@@ -1014,6 +1014,8 @@ Lo studio elenca 86 cose. Alcune erano già nate con altre fasi: sono segnate «
 ✅ **Il mare**: la cialoma [NC3-112], la pesca dal molo con misure minime e senza vendita [NC3-118, 119].
 ✅ **Ogni giorno**: cinque giorni di tempo [NC3-121], benzinaio e mattina alla pompa [NC3-123, 124]; i modelli che servono [NC3-236].
 ✅ **Circoli e giornale**: il tavolo che vedono tutti e l'amico davanti [NC3-113], i vecchi che giocano a carte davvero [NC3-114], i pensionati al cantiere [NC3-128], il giornale scritto dalla città in quattro pagine [NC3-129].
+
+⏳ Da fare con le persone: il siciliano riletto da un parlante, i detti veri del lunario da chi li sa, i trentasei fatti dell'università riletti da chi li insegna, le cifre dei file rifatte ogni anno.
 
 ## Fase 32-bis — Strade vere ⏳ (22 dicembre 2026; da [studi/NAPULICRAFT.md](studi/NAPULICRAFT.md) [NC2]; dopo la 32 e prima della 33)
 Tocca il disegno di tutto il mondo: si fa insieme e si guarda insieme nel gioco.

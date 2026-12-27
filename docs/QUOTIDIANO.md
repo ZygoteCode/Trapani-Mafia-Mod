@@ -162,7 +162,8 @@ Le otto domande dello studio e le altre decisioni, ognuna con la risposta che c'
 
 ## Che cosa non sappiamo
 
-- Quanto è divertente: gli avversari sono stati fatti giocare tra loro, non da una persona.
+- Quanto è divertente: gli avversari sono stati fatti giocare tra loro, non da una persona. Dove si può misurare: tre gol a partita nel calcetto, chi è più bravo vince quasi sempre a bocce, le tre lezioni di vela si fanno in 11-18 bordi.
+- Quanti campi siano davvero praticabili. Nella mappa della città sono 65; quelli degli altri comuni si giudicano quando ci si arriva, e non sono stati contati.
 - Misure minime dei pesci non segnate «verificate», pesi e stagioni.
 - Il siciliano di queste pagine, non riletto da nessuno. Undici detti del lunario su quattordici sono nostri: servono quelli veri, da chi li sa.
 - Se i mesi della dispensa sono quelli giusti per ogni famiglia.
