@@ -52,10 +52,10 @@ final class Cenone implements DialogueOptions.Provider {
 	/** From when to when the table is laid, and people sit at it. */
 	static final double APPARECCHIA = 19.6, DALLE = 20, ALLE = 22.1;
 
-	/** Who has asked one, of which year, and where they live. */
-	record Invito(long anno, String chi, int x, int z, boolean andato) {
+	/** Who has asked one, of which year, where they live and on which floor. */
+	record Invito(long anno, String chi, int x, int z, int piano, boolean andato) {
 		static final Codec<Invito> CODEC = RecordCodecBuilder.create(i -> i.group(Codec.LONG.fieldOf("anno").forGetter(Invito::anno), Codec.STRING.fieldOf("chi").forGetter(Invito::chi), Codec.INT.fieldOf("x").forGetter(Invito::x),
-				Codec.INT.fieldOf("z").forGetter(Invito::z), Codec.BOOL.optionalFieldOf("andato", false).forGetter(Invito::andato)).apply(i, Invito::new));
+				Codec.INT.fieldOf("z").forGetter(Invito::z), Codec.INT.optionalFieldOf("piano", 1).forGetter(Invito::piano), Codec.BOOL.optionalFieldOf("andato", false).forGetter(Invito::andato)).apply(i, Invito::new));
 	}
 
 	/** A table that is laid tonight for one player. */
@@ -85,7 +85,7 @@ final class Cenone implements DialogueOptions.Provider {
 			public Pagina pagina(ServerPlayer p, String about) {
 				Invito v = di(p, Libretto.giorno(p));
 				Resident host = v == null ? null : chi(v);
-				return host == null ? null : about.equals("sera") ? sera(host.identity().firstName()) : invito(host.identity().firstName(), via(v.x, v.z));
+				return host == null ? null : about.equals("sera") ? sera(host.identity().firstName()) : invito(host.identity().firstName(), via(v.x, v.z), v.piano);
 			}
 
 			@Override
@@ -181,7 +181,7 @@ final class Cenone implements DialogueOptions.Provider {
 				for (int k = 0; k < doors.size(); k++) {
 					Appartamento a = casa(doors.get(k)[0], doors.get(k)[1], seme(doors.get(k)[0], doors.get(k)[1]));
 					if (a != null && !sale(a).isEmpty()) {
-						return new Invito(Diario.anno(day), names.get(k), doors.get(k)[0], doors.get(k)[1], false);
+						return new Invito(Diario.anno(day), names.get(k), doors.get(k)[0], doors.get(k)[1], a.piano(), false);
 					}
 				}
 				return null;
@@ -283,7 +283,7 @@ final class Cenone implements DialogueOptions.Provider {
 		boolean in = t.casa.stanza(p.getX(), p.getY() + 0.1, p.getZ()) >= 0;
 		if (in && !t.dentro) {
 			t.dentro = true;
-			salva(p, new Invito(di(p, day).anno(), host.id().toString(), di(p, day).x(), di(p, day).z(), true));
+			salva(p, new Invito(di(p, day).anno(), host.id().toString(), di(p, day).x(), di(p, day).z(), di(p, day).piano(), true));
 			CittadinoEntity e = ResidentsFeature.director().entityOf(host.id());
 			if (e != null) {
 				e.face(p, 80);
@@ -295,6 +295,9 @@ final class Cenone implements DialogueOptions.Provider {
 			Pagine.mostra(p, KIND + ":sera");
 		}
 		if (!in) {
+			if (!t.dentro && !going && city.getGameTime() % 160 < 20 && Math.hypot(p.getX() - di(p, day).x(), p.getZ() - di(p, day).z()) < 16) { // one hears them from the stairs
+				p.sendOverlayMessage(Component.translatable(T + "sali", host.identity().firstName(), di(p, day).piano()).withStyle(ChatFormatting.AQUA));
+			}
 			return;
 		}
 		if (hour >= TeleDrepano.DISCORSO && hour < TeleDrepano.FINE_DISCORSO && t.discorso < BATTUTE && city.getGameTime() % 80 < 20) { // a line every four seconds, and somebody who comments
@@ -407,8 +410,8 @@ final class Cenone implements DialogueOptions.Provider {
 	}
 
 	/** The message as a card: who, where. Pure. */
-	static Pagina invito(String host, String street) {
-		return new Pagina.Penna().titolo(Component.translatable(T + "invito.titolo", host)).disegno(sala(false)).testo(Component.translatable(T + "invito", street == null || street.isBlank() ? "—" : street)).piccolo(Component.translatable(T + "invito.porta"))
+	static Pagina invito(String host, String street, int floor) {
+		return new Pagina.Penna().titolo(Component.translatable(T + "invito.titolo", host)).disegno(sala(false)).testo(Component.translatable(T + "invito", street == null || street.isBlank() ? "—" : street)).dato(Component.translatable(T + "piano"), Component.literal(Integer.toString(floor))).piccolo(Component.translatable(T + "invito.porta"))
 				.piccolo(Component.translatable(T + "invito.casa")).tasto(Component.translatable(T + "portami"), KIND + ":portami").tasto(Component.translatable(T + "forse"), KIND + ":forse").pagina("cenone");
 	}
 

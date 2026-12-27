@@ -89,6 +89,8 @@ public final class Fuochi {
 	}
 
 	private static Preferenze gusti = Preferenze.SOLITE;
+	/** Whether the town has chosen a night of lights only: then it does not rumble far away either. */
+	private static boolean tranquilla;
 	private static long ora, ultimoLampo;
 	private static final List<Getto> GETTI = new ArrayList<>();
 	private static final List<Scena> SCENE = new ArrayList<>();
@@ -101,7 +103,10 @@ public final class Fuochi {
 	}
 
 	static void register() {
-		ClientPlayNetworking.registerGlobalReceiver(Messaggi.Gusti.TYPE, (m, context) -> gusti = m.quali());
+		ClientPlayNetworking.registerGlobalReceiver(Messaggi.Gusti.TYPE, (m, context) -> {
+			gusti = m.quali();
+			tranquilla = m.tranquilla();
+		});
 		ClientPlayNetworking.registerGlobalReceiver(Messaggi.Parte.TYPE, (m, context) -> m.lanci().forEach(l -> lancia(Catalogo.tutti().get(Math.floorMod(l.cosa(), Catalogo.tutti().size())), l.seme(), l.x(), l.y(), l.z(), l.tra())));
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, mc) -> vuota(mc.level));
 		ClientTickEvents.END_CLIENT_TICK.register(Fuochi::tick);
@@ -116,6 +121,11 @@ public final class Fuochi {
 		Lumi.vuota(level);
 		Volanti.vuota();
 		gusti = Preferenze.SOLITE;
+		tranquilla = false;
+	}
+
+	static boolean tranquilla() {
+		return tranquilla;
 	}
 
 	/** Few sparks: because one has asked for it here, or in everything. */

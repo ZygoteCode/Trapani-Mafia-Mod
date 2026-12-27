@@ -80,9 +80,9 @@ Tre: **Articoli da Festa Mastro Peppe** (Trapani), **Donna Ninfa** (Marsala), **
 | 0:10 | i fuochi dal mare: sei quadri e un finale, un minuto e mezzo dei nostri [CB-41] |
 | fino alle 2:45 | autobus 2 e 10; posto di blocco con l'etilometro fino alle 4 [CB-43] |
 
-Otto piazze: Trapani, Marsala, Erice, Alcamo, Castellammare, San Vito, Valderice, Favignana (`piazze.json`) [CB-42].
+Otto piazze: Trapani, Marsala, Erice, Alcamo, Castellammare, San Vito, Valderice, Favignana (`piazze.json`) [CB-42]. A Trapani il palco guarda a sud: chi ascolta ha davanti, dietro al palco, il mare e i fuochi.
 
-**Il cenone.** Si porta qualcosa: un dolce, un piatto, dei fiori, una bottiglia, le stelline per i bambini. I botti no: c'è la nonna, e il cane sotto il letto.
+**Il cenone.** L'invito dice la via e il piano: la porta è aperta, si sale. Si porta qualcosa: un dolce, un piatto, dei fiori, una bottiglia, le stelline per i bambini. I botti no: c'è la nonna, e il cane sotto il letto.
 
 **La bottiglia** si apre solo verso il cielo e all'aperto. È un gesto: nessuno beve niente.
 
@@ -131,3 +131,13 @@ Gazebo e ambulanza in piazza dalle 21 alle 3; qualche mano scottata tra i cittad
 - Gli usi di Capodanno della provincia (che cosa si butta, che cosa si dice): scritti come cose che si dicono dappertutto, da far leggere a chi c'è cresciuto.
 - Le ordinanze del 2026 e quelle degli altri comuni.
 - L'ora del Te Deum in ogni parrocchia: usiamo l'ultima messa della sera.
+
+## Vederla senza il gioco
+
+```powershell
+.\gradlew.bat test --tests "*SilvestroNotteTest" -q
+python -X utf8 tools/preview_cielo.py fuochi.png 716,968,1646,1790
+python -X utf8 tools/preview_foglio.py silvestro_sera pagine.png invito,cane,calza,conti
+```
+
+Per la piazza: `TRAPANI_ANTEPRIMA="piazza:306,-190,406,-92"`, `TRAPANI_ORA="27:23.9"`, `CityPreviewTest`, poi `tools/preview_strada.py`; `tools/preview_cielo.py … su=foto.png da=x,y,z yaw=… pitch=… fov=…` ci mette sopra i fuochi, nel punto vero del cielo.

@@ -32,10 +32,10 @@ public final class Messaggi {
 		}
 	}
 
-	/** Server -> client: how this player wants to see and hear it. */
-	public record Gusti(Preferenze quali) implements CustomPacketPayload {
+	/** Server -> client: how this player wants to see and hear it, and whether the whole town has chosen a quiet night. */
+	public record Gusti(Preferenze quali, boolean tranquilla) implements CustomPacketPayload {
 		public static final Type<Gusti> TYPE = new Type<>(TrapaniIds.id("silvestro_gusti"));
-		public static final StreamCodec<RegistryFriendlyByteBuf, Gusti> CODEC = StreamCodec.composite(Preferenze.STREAM, Gusti::quali, Gusti::new);
+		public static final StreamCodec<RegistryFriendlyByteBuf, Gusti> CODEC = StreamCodec.composite(Preferenze.STREAM, Gusti::quali, ByteBufCodecs.BOOL, Gusti::tranquilla, Gusti::new);
 
 		@Override
 		public Type<Gusti> type() {

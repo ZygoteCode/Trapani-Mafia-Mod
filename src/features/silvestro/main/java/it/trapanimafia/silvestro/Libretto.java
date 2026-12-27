@@ -83,7 +83,7 @@ final class Libretto {
 	/** Tells the screen of a player how they want it. */
 	static void manda(ServerPlayer p) {
 		if (ServerPlayNetworking.canSend(p, Messaggi.Gusti.TYPE)) {
-			ServerPlayNetworking.send(p, new Messaggi.Gusti(di(p)));
+			ServerPlayNetworking.send(p, new Messaggi.Gusti(di(p), Esposti.tranquilla()));
 		}
 	}
 

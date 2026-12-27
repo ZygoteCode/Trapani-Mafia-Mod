@@ -164,7 +164,6 @@ public final class SilvestroFeature implements ModInitializer {
 			Balconata.clear();
 			Cenone.clear();
 			Bambini.clear();
-			Lamenti.clear();
 			Cani.clear();
 			Soccorsi.clear();
 			Mattino.clear();
@@ -224,6 +223,7 @@ public final class SilvestroFeature implements ModInitializer {
 				}))).then(Commands.literal("notte_tranquilla").then(Commands.argument("si", BoolArgumentType.bool()).executes(c -> {
 					TrapaniConfig.get().newYear.quietNight = BoolArgumentType.getBool(c, "si");
 					TrapaniConfig.salva();
+					c.getSource().getServer().getPlayerList().getPlayers().forEach(Libretto::manda); // their screens too
 					return dice(c.getSource());
 				}))).then(Commands.literal("spettacolo").then(Commands.argument("si", BoolArgumentType.bool()).executes(c -> {
 					TrapaniConfig.get().newYear.show = BoolArgumentType.getBool(c, "si");

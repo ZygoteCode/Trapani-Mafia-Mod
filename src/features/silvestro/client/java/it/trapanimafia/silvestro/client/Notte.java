@@ -97,7 +97,7 @@ final class Notte {
 	}
 
 	private static void rombo(Minecraft mc, double h) {
-		float loud = (float) Curva.fondo(h, false) * Fuochi.gusti().forte(true, EffettiClient.pochi()) * (Fuochi.coperto(mc) ? 0.3f : 0.6f);
+		float loud = (float) Curva.fondo(h, Fuochi.tranquilla()) * Fuochi.gusti().forte(true, EffettiClient.pochi()) * (Fuochi.coperto(mc) ? 0.3f : 0.6f);
 		festa = volume(mc, festa, SilvestroSuoni.ROMBO, loud > 0.3f ? loud : 0);
 		rado = volume(mc, rado, SilvestroSuoni.ROMBO_RADO, loud > 0.02f && loud <= 0.34f ? 0.12f + loud : 0);
 	}

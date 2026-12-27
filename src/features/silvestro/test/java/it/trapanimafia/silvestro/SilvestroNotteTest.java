@@ -401,7 +401,7 @@ class SilvestroNotteTest {
 		shown.put("ronda", Ronda.pagina("trapani", d, 3, null));
 		shown.put("ronda2", Ronda.pagina("trapani", d.avvisato(), 3, null));
 		shown.put("ronda3", Ronda.pagina("trapani", d.avvisato().multato(), 0, Esito.MULTA));
-		shown.put("invito", Cenone.invito("Rosalia", "Via Giovanbattista Fardella"));
+		shown.put("invito", Cenone.invito("Rosalia", "Via Giovanbattista Fardella", 2));
 		shown.put("sera", Cenone.sera("Rosalia"));
 		shown.put("auguri", Auguri.pagina(List.of("Rosalia", "Peppe", "Nunzia", "Totò", "Caterina"), false));
 		Fuga dog = new Fuga(1, 0, "x", 4, 0, 10, 20, 60, 70, false);
