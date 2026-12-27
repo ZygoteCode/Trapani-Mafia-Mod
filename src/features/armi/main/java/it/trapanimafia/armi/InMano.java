@@ -235,6 +235,11 @@ final class InMano {
 			dice(p, ChatFormatting.GRAY, "spento");
 			return;
 		}
+		if (Ricordi.chiuso(Carte.giorno(p)) && !p.isCreative()) { // not on that day
+			suona(p, ArmiSuoni.SICURA, 0.5f);
+			p.sendOverlayMessage(Component.translatable("trapani_mafia.armi.ricordi.oggi_no").withStyle(ChatFormatting.GRAY));
+			return;
+		}
 		Luoghi.Qui here = Luoghi.di(p);
 		Perche why = here.luogo() == Luogo.CASA ? Perche.SI : ChiPuoPortare.verifica(caso(p, a, c, here, false));
 		if (!why.si() && !p.isCreative()) {

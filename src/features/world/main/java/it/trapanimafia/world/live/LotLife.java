@@ -297,6 +297,13 @@ public final class LotLife {
 	/** Whether a gunsmith's is shut all day: on Sundays, and when somebody has come to count; the module of weapons says so, and until it does they are always shut. */
 	public static volatile java.util.function.BiPredicate<Integer, Long> armeriaChiusa = (where, day) -> true;
 
+	/** Whether somebody has pulled down the shutter of a shop in a hurry, by its door (phase 29 [AR-33]): they put it up again when they feel like it. */
+	public interface Impaurita {
+		boolean di(int doorX, int doorZ);
+	}
+
+	public static volatile Impaurita impaurita = (doorX, doorZ) -> false;
+
 	/** Whether the business on the ground floor is open, {@code late} hours after it closes still counting as open. */
 	private boolean open(Moment m, double late) {
 		double own = Math.floorMod(seed, 100L) / 100.0 * 0.2 - 0.1; // nobody looks at the clock to the minute
@@ -336,6 +343,9 @@ public final class LotLife {
 		}
 		switch (p.thing) {
 			case ROLLER -> {
+				if (impaurita.di(doorX, doorZ)) {
+					return false;
+				}
 				Anonime who = kind == null && trade == null ? anonime : null;
 				Boolean told = who == null ? null : who.su(ref, lot, seed, p.flag, x, z, town, m.day, m.hour);
 				if (told != null) {

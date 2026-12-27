@@ -562,6 +562,12 @@ public final class CittadinoEntity extends PathfinderMob {
 		return InteractionResult.SUCCESS;
 	}
 
+	/** Goes away from something it does not like, for so many ticks (phase 29 [AR-33]). */
+	public void scappa(Vec3 from, int ticks) {
+		panicFrom = from;
+		panicTicks = Math.max(panicTicks, ticks);
+	}
+
 	@Override
 	public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
 		if (source.getEntity() instanceof ServerPlayer player) {

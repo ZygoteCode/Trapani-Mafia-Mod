@@ -79,7 +79,7 @@ final class Frodo {
 	/** Who is in a square on the night of a day: from August to the end of the season, one square out of seven. Pure. */
 	static Notte posto(int cx, int cz, long night, Altri.Terreno land) {
 		int c = CityCalendar.cycleDay(night);
-		if (c < 17 || CityCalendar.quiet(night) || CityCalendar.solemn(night)) {
+		if (c < 17 || Ricordi.chiuso(night) || CityCalendar.solemn(night)) {
 			return null;
 		}
 		SplittableRandom rng = new SplittableRandom(CityHash.mix(CityHash.at(cx, cz, 0xF20D0) ^ night * 0x9E3779B9L));

@@ -139,7 +139,7 @@ final class Calendario {
 
 	/** Whether one may go hunting on a day at all: the season, the days of the week, nothing suspended. */
 	static Perche giornata(long day, boolean suspended) {
-		return !stagione(day) ? Perche.STAGIONE : suspended ? Perche.SOSPESA : !GIORNATE.contains(CityCalendar.weekday(day)) || CityCalendar.quiet(day) ? Perche.GIORNO : Perche.SI;
+		return !stagione(day) ? Perche.STAGIONE : suspended ? Perche.SOSPESA : !GIORNATE.contains(CityCalendar.weekday(day)) || Ricordi.chiuso(day) ? Perche.GIORNO : Perche.SI;
 	}
 
 	/** Whether a species may be taken there and then; {@code suspended} when a court has stopped everything. Pure. */

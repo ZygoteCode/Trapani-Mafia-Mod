@@ -106,7 +106,9 @@ final class Sparo {
 		Carica.metti(stack, c.parte());
 		Luoghi.Qui here = Luoghi.di(p);
 		Perche why = p.isCreative() ? Perche.SI : ChiPuoPortare.verifica(InMano.caso(p, a, c, here, false));
-		Rumore.sparo(city, eye, a, here.luogo());
+		if (!(Capodanno.adesso(p) && Caccia.dove(p).che() == Zone.Che.ABITATO)) { // on that night nobody is given the satisfaction
+			Rumore.sparo(city, eye, a, here.luogo());
+		}
 		if (ServerPlayNetworking.canSend(p, Messaggi.Partito.TYPE)) {
 			ServerPlayNetworking.send(p, new Messaggi.Partito((float) a.rinculo()));
 		}

@@ -198,12 +198,17 @@ public final class Serrande implements LotLife.Anonime {
 
 	/** The fronts of the shops without a name of a square. Any thread. */
 	public static List<Fronte> vetrine(CityRepository.Loaded data, int x0, int z0, int side) {
-		return Facciate.del(data, Serrande::paese, x0, z0, side).stream().filter(f -> f.luogo() == null && (f.vetrina() || tipo(f) != null)).toList();
+		return Facciate.del(data, Serrande::paese, x0, z0, side).stream().filter(f -> f.luogo() == null && !nostro(data, f) && (f.vetrina() || tipo(f) != null)).toList();
+	}
+
+	/** Whether one of the places of the game is on that ground floor (a club, the newsroom, a gunsmith's): it has a name and an owner, and nobody lets it. */
+	private static boolean nostro(CityRepository.Loaded data, Fronte f) {
+		return it.trapanimafia.world.gen.OurPlaces.at(data.data(), data.index(), f.edificio(), f.lotto()) != null;
 	}
 
 	/** The fronts of a square with a rolling shutter and only a garage behind it: they can become something else (the offices of the enterprises, phase 25 [IT-38]). Any thread. */
 	public static List<Fronte> garage(CityRepository.Loaded data, int x0, int z0, int side) {
-		return Facciate.del(data, Serrande::paese, x0, z0, side).stream().filter(f -> f.luogo() == null && !f.vetrina() && !f.saracinesche().isEmpty() && tipo(f) == null).toList();
+		return Facciate.del(data, Serrande::paese, x0, z0, side).stream().filter(f -> f.luogo() == null && !nostro(data, f) && !f.vetrina() && !f.saracinesche().isEmpty() && tipo(f) == null).toList();
 	}
 
 	/** What hangs on some of those shops on a day: whose they are now, or how it goes with them. The towns write their own boards. */

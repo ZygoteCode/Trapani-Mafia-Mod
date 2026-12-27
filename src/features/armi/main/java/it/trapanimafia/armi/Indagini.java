@@ -50,7 +50,10 @@ final class Indagini {
 
 	/** The gunsmith's in the town. */
 	private static CaseGenerator.Scena armeria(long seed) {
-		return Armerie.TUTTE.stream().min(java.util.Comparator.comparingDouble(b -> Math.hypot(b.x(), b.z()))).map(b -> new CaseGenerator.Scena(b.nome(), b.x(), b.z())).orElse(null);
+		return Armerie.TUTTE.stream().min(java.util.Comparator.comparingDouble(b -> Math.hypot(b.x(), b.z()))).map(b -> {
+			int[] at = Armerie.fuori(b);
+			return at == null ? null : new CaseGenerator.Scena(b.nome(), at[0], at[1]);
+		}).orElse(null);
 	}
 
 	static void register() {

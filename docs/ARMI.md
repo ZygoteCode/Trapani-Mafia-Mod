@@ -200,3 +200,24 @@ Leggono una riga per ogni cosa: licenza, tesserino, polizza, giorno e ora, croce
 **La revoca** (`Revoca`): la prima condanna in questa materia sospende per un ciclo, la seconda revoca; una violenza revoca subito. Tre giorni per lasciare tutto all'ufficio licenze, dove resta in deposito; poi vengono a prenderlo loro. Dopo tre cicli si può rifare domanda, dall'esame.
 
 **Le indagini** (`Indagini`, `CaseGenerator.aggiungi`): due tipi di caso in più per chi indaga, con le loro parole per ogni testimone. «Colpi fuori stagione nella campagna di…», con le tracce nell'erba finché il caso è aperto; e il tentato furto in un'armeria, dove gli armadi blindati hanno tenuto e mancano due giubbini arancioni.
+
+## Tra la gente [AR-33, AR-34, AR-35]
+
+**In paese resta nella custodia** (`Paura`): chi la tiene in mano per strada, fuori dai luoghi dove si usa, ha un secondo per capirlo da solo. Poi chi lo vede entro 22 blocchi fa quello che è nel suo carattere:
+
+| chi | che cosa fa | chiama? |
+|---|---|---|
+| un bambino | scappa | no |
+| chi ha un figlio accanto | lo porta via | sì |
+| chi lavora in una bottega | tira giù la serranda, per mezzo minuto dopo che è finita | sì |
+| pauroso | scappa | sì, da dove arriva |
+| opportunista | cambia marciapiede | no |
+| di un'organizzazione | come il suo carattere | **mai** |
+| una divisa | si ferma e alza una mano | lo sa già |
+| tutti gli altri | si allontanano e chiamano | sì |
+
+La chiamata parte fra tre e otto secondi: porto abusivo, gravità 3. La pattuglia che arriva (`JusticeService.FERMI`) dice «Posi l'arma e parliamo» e aspetta otto secondi: rimessa nella custodia (accucciati e uso) il fermo è come per chi si consegna; se no, come sempre.
+
+**Capodanno** (`Capodanno`): dal 26 dicembre davanti a ogni municipio c'è l'avviso; la sera prima scrive il Comune, il giorno dopo la Gazzetta. Verso le otto dell'ultima sera un amico ha un'idea: si risponde di no, e la mattina il condominio ringrazia. Un colpo in paese fra le 22 e le 2 non fa rumore, porta una denuncia per sparo in luogo vietato, la pattuglia subito, e le licenze dormono due cicli. Petardi e fuochi veri sono un'altra fase.
+
+**I giorni di memoria** (`Ricordi`, `armi/ricordi.json`): le date e i luoghi sono quelli delle schede dell'app Memoria, più 21 marzo, 23 maggio e 19 luglio. In cinque di quei giorni il poligono, il campo e le armerie sono chiusi, non si caccia e niente esce dalla custodia; negli altri si apre come sempre. Vicino a ogni porta c'è un leggio con il nastro nero. Il telefono dice dove e quando, e rimanda alla Memoria per chi e perché: qui non ci sono nomi, e un test lo controlla. Chi aggiunge una scheda alla Memoria aggiunge una riga qui, altrimenti `PauraTest` se ne accorge.

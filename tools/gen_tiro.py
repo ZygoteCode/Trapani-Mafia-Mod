@@ -22,8 +22,8 @@ from gen_tavole_fauna import DATA, dipingi
 from gen_vendere import lettering
 
 K, W, W2 = 8, "tiro_scritte", "piattelli_scritte"
-W3, W4 = "casa_tiro_scritte", "campagna_scritte"
-draft.SIZES.update({W: (128 * K, 64 * K), W2: (128 * K, 64 * K), W3: (32 * K, 32 * K), W4: (52 * K, 34 * K)})
+W3, W4, W5 = "casa_tiro_scritte", "campagna_scritte", "ricordi_scritte"
+draft.SIZES.update({W: (128 * K, 64 * K), W2: (128 * K, 64 * K), W3: (32 * K, 32 * K), W4: (52 * K, 34 * K), W5: (48 * K, 34 * K)})
 PAPER, INK, GREEN, RED, BLUE, OCHRE = "#F6F1E3", "#23262A", "#4E7A3E", "#B23A30", "#34588A", "#C9A24A"
 NOMI = {"colombaccio": "COLOMBACCIO", "quaglia": "QUAGLIA", "merlo": "MERLO", "tordo": "TORDO", "beccaccia": "BECCACCIA", "gazza": "GAZZA", "coniglio": "CONIGLIO", "volpe": "VOLPE", "cinghiale": "CINGHIALE", "lepre_italica": "LEPRE ITALICA", "coturnice": "COTURNICE",
         "gheppio": "GHEPPIO", "poiana": "POIANA", "pellegrino": "PELLEGRINO", "barbagianni": "BARBAGIANNI", "upupa": "UPUPA", "cardellino": "CARDELLINO", "pettirosso": "PETTIROSSO", "fenicottero": "FENICOTTERO", "cavaliere": "CAVALIERE", "airone": "AIRONE",
@@ -521,6 +521,45 @@ def words4():
     s.save(W4)
 
 
+def words5():
+    """New Year's Eve and the days one remembers (phase 29 [AR-34, AR-35]): the notice of the town, a card with a black ribbon and nobody's name."""
+    s = Sheet(48 * K, 34 * K, 9744)
+
+    def notice(d, w, h):
+        d.rectangle((0, 0, w, h), fill="#F6F1E2"), d.rectangle((0, 0, w, h * 0.2), fill="#2F4A63"), d.rectangle((0, 0, w - 1, h - 1), outline="#2F4A63", width=max(5, int(h * 0.02)))
+        middle(d, (0, h * 0.02, w, h * 0.18), "COMUNE", BOLD, int(h * 0.1), "#FFFFFF"), middle(d, (0, h * 0.22, w, h * 0.32), "CAPODANNO", BOLD, int(h * 0.085), "#B5302A")
+        middle(d, (0, h * 0.33, w, h * 0.42), "NIENTE COLPI", BOLD, int(h * 0.085), INK)
+        # what goes up, what comes down
+        d.line((w * 0.3, h * 0.72, w * 0.3, h * 0.48), fill="#2F4A63", width=max(6, int(w * 0.035))), d.polygon([(w * 0.2, h * 0.53), (w * 0.3, h * 0.45), (w * 0.4, h * 0.53)], fill="#2F4A63")
+        d.line((w * 0.7, h * 0.45, w * 0.7, h * 0.69), fill="#B5302A", width=max(6, int(w * 0.035))), d.polygon([(w * 0.6, h * 0.64), (w * 0.7, h * 0.72), (w * 0.8, h * 0.64)], fill="#B5302A")
+        middle(d, (0, h * 0.76, w, h * 0.85), "QUELLO CHE SALE", NARROW, int(h * 0.062), INK), middle(d, (0, h * 0.85, w, h * 0.94), "SCENDE", BOLD, int(h * 0.075), "#B5302A")
+
+    def card(d, w, h):
+        d.rectangle((0, 0, w, h), fill="#FBFAF4"), d.rectangle((0, 0, w - 1, h - 1), outline="#8B8778", width=max(3, int(h * 0.02)))
+        middle(d, (w * 0.24, h * 0.16, w, h * 0.42), "OGGI", BOLD, int(h * 0.2), "#23262A"), middle(d, (w * 0.24, h * 0.42, w, h * 0.66), "SI RICORDA", BOLD, int(h * 0.13), "#23262A")
+        d.line((w * 0.44, h * 0.76, w * 0.8, h * 0.76), fill="#23262A", width=max(3, int(h * 0.018)))
+    lettering(s, 0, 0, 24 * K, 32 * K, notice), lettering(s, 26 * K, 0, 20 * K, 14 * K, card)
+    s.save(W5)
+
+
+def stands():
+    p = Piece("avviso_capodanno", M, W5, ao=False)
+    for k, x in enumerate((1.4, 13.4)):
+        slab(p, "gamba_%d" % k, (x, 0, 7.4), (x + 1.2, 25, 8.6), AT["WOOD"], ALL), slab(p, "piede_%d" % k, (x, 0, 3.0), (x + 1.2, 1.2, 13.0), AT["WOOD"], ALL)
+    slab(p, "traversa", (2.6, 3.4, 7.6), (13.4, 4.6, 8.4), AT["WOOD"], ALL)
+    slab(p, "tavola", (1.6, 6.8, 6.8), (14.4, 24.6, 7.4), AT["BROWN"], ALL), scritto(p, "foglio", 2.2, 13.8, 7.6, 23.8, 6.66, (0, 0, 24, 32), 0.14, AT["PAPER"], W=W5)
+    for k, (x, y) in enumerate(((3, 22.8), (12.6, 22.8))):
+        p.box("puntina_%d" % k, (x, y, 6.5), (x + 0.6, y + 0.6, 6.66), AT["RED"], ALL)
+    p.write()
+    p = Piece("leggio_ricordo", M, W5, ao=False)
+    slab(p, "base", (4.6, 0, 5.2), (11.4, 0.9, 11.6), AT["DARK"], ALL), slab(p, "asta", (7.4, 0.9, 8.2), (8.6, 9.6, 9.4), AT["DARK"], ALL)
+    slab(p, "piano", (2.6, 9.6, 7.6), (13.4, 10.4, 9.8), AT["DARK"], ALL), slab(p, "tavola", (2.6, 10.4, 8.4), (13.4, 15.8, 9.2), AT["DARK"], ALL)
+    scritto(p, "cartoncino", 3.2, 12.8, 10.7, 15.5, 8.3, (26, 0, 46, 14), 0.1, AT["PAPER"], W=W5)
+    # the ribbon, across a corner and down
+    p.box("nastro", (10.6, 9.0, 8.02), (11.8, 16.0, 8.2), AT["DARK"], ALL), p.box("nodo", (10.2, 12.0, 7.8), (12.2, 13.2, 8.2), AT["DARK"], ALL), p.box("coda_a", (10.0, 6.2, 7.9), (11.0, 9.4, 8.1), AT["DARK"], ALL), p.box("coda_b", (11.6, 5.4, 7.9), (12.6, 9.6, 8.1), AT["DARK"], ALL)
+    p.write()
+
+
 def home():
     """What one keeps things in at home (phase 29 [AR-18]): the narrow cabinet with its key, the small safe behind the picture; and the photograph of the grandfather [AR-20]."""
     p = Piece("armadietto_fucili", M, W3, ao=False)
@@ -551,8 +590,9 @@ if __name__ == "__main__":
     draft.OUT = os.path.join(PACK, "models", "block", "tiro")
     shutil.rmtree(draft.OUT, ignore_errors=True)
     os.makedirs(draft.OUT, exist_ok=True)
-    words(), words2(), words3(), words4()
+    words(), words2(), words3(), words4(), words5()
     pieces()
     home()
     country()
+    stands()
     print("drafts in", draft.OUT, len(os.listdir(draft.OUT)))

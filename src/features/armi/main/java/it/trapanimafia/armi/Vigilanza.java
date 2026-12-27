@@ -167,6 +167,10 @@ final class Vigilanza {
 			return;
 		}
 		if (here.che() == Zone.Che.ABITATO) { // in a town it is the patrol that comes, not the wardens
+			if (Capodanno.notte(day, hour)) {
+				Capodanno.sparo(p);
+				return;
+			}
 			JusticeService.onCrime(p, it.trapanimafia.justice.CrimeKind.SPARO_VIETATO.id(), it.trapanimafia.justice.CrimeKind.SPARO_VIETATO.severity(), p.blockPosition(), null);
 			return;
 		}

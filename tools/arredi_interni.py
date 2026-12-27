@@ -607,6 +607,8 @@ PIECES = {
     "picchetto_posta": dict(names=("Paletto della posta", "Post Marker Stake", "Palettu di la posta"), sound="wood", hard=0.4, soft=True),
     "richiamo_elettronico": dict(names=("Richiamo elettronico", "Electronic Bird Call", "Richiamu alittronicu"), sound="metal", hard=0.6, soft=True),
     "tracce_frodo": dict(names=("Tracce di bracconaggio", "Traces of Poaching", "Tracci di bracconaggiu"), sound="wood", hard=0.2, soft=True),
+    "avviso_capodanno": dict(names=("Avviso di Capodanno", "New Year's Eve Notice", "Avvisu di Capudannu"), parts=TALL, sound="wood", hard=0.8),
+    "leggio_ricordo": dict(names=("Leggio con il nastro nero", "Stand With a Black Ribbon", "Liggìu cû nastru nìuru"), sound="wood", hard=0.6),
     "nastro_settore": dict(names=("Nastro del settore di tiro", "Arc Limit Ribbon", "Nastru dû sitturi di tiru"), parts=TALL, sound="wood", hard=0.4, soft=True),
     "tabella_oasi": dict(names=("Tabella dell'oasi", "Wildlife Oasis Board", "Tabbella di l'oasi"), parts=TALL, sound="wood", hard=0.8, soft=True),
     "cartello_comune": dict(names=("Cartello dello sportello del cittadino", "Citizens' Window Sign", "Cartellu dû spurteddu"), parts=LONG, sound="metal", hard=0.8, soft=True),

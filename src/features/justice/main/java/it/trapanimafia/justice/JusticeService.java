@@ -221,6 +221,14 @@ public final class JusticeService {
 		p.sendOverlayMessage(Component.translatable("trapani_mafia.justice.wanted", stars(next)).withStyle(ChatFormatting.RED));
 	}
 
+	/** Whoever has something to say before somebody is stopped (phase 29 [AR-33]): the officer is in front of the player. */
+	public interface Fermo {
+		/** @return whether the officer waits, or whether this has been seen to: then nobody is arrested now */
+		boolean ferma(ServerPlayer p, Resident officer);
+	}
+
+	public static final List<Fermo> FERMI = new java.util.concurrent.CopyOnWriteArrayList<>();
+
 	// ------------------------------------------------------------------ every second
 
 	static void tick(MinecraftServer server) {
@@ -239,6 +247,9 @@ public final class JusticeService {
 				continue;
 			}
 			Resident officer = Pursuit.tick(city, p, heat);
+			if (officer != null && FERMI.stream().anyMatch(f -> f.ferma(p, officer))) {
+				continue; // they are still talking
+			}
 			if (officer != null) {
 				arrest(p, title(officer), false);
 				continue;

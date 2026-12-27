@@ -38,7 +38,7 @@ final class Uffici {
 
 	/** The section: two evenings and the morning of Saturday. */
 	static boolean sezione(long day, double hour) {
-		if (CityCalendar.holiday(day)) {
+		if (CityCalendar.holiday(day) || Ricordi.chiuso(day)) {
 			return false;
 		}
 		JsonObject o = Dati.leggi("pratiche").getAsJsonObject("sezione");
@@ -47,7 +47,7 @@ final class Uffici {
 
 	/** The race at the paper: every Sunday morning, but for the holidays. */
 	static boolean gara(long day) {
-		return CityCalendar.weekday(day) == 6 && !CityCalendar.solemn(day) && !CityCalendar.holiday(day);
+		return CityCalendar.weekday(day) == 6 && !CityCalendar.solemn(day) && !CityCalendar.holiday(day) && !Ricordi.chiuso(day);
 	}
 
 	static boolean gara(long day, double hour) {
@@ -57,7 +57,7 @@ final class Uffici {
 
 	/** The field of the clays: Saturdays, and Sunday mornings. */
 	static boolean piattelli(long day, double hour) {
-		if (CityCalendar.solemn(day) || CityCalendar.holiday(day)) {
+		if (CityCalendar.solemn(day) || CityCalendar.holiday(day) || Ricordi.chiuso(day)) {
 			return false;
 		}
 		JsonObject o = Dati.leggi("pratiche").getAsJsonObject("piattelli");

@@ -207,7 +207,7 @@ class LuoghiTiroTest {
 				counted += Armerie.controllo(door, d) ? 1 : 0;
 				if (CityCalendar.weekday(d) == 6) {
 					assertFalse(Armerie.aperta(door, d, 10), "shut on Sundays");
-				} else if (!Armerie.controllo(door, d) && !CityCalendar.holiday(d)) {
+				} else if (!Armerie.controllo(door, d) && !CityCalendar.holiday(d) && !Ricordi.chiuso(d)) {
 					assertTrue(Armerie.aperta(door, d, 10) && Armerie.aperta(door, d, 17) && !Armerie.aperta(door, d, 14) && !Armerie.aperta(door, d, 20));
 				}
 			}

@@ -40,6 +40,10 @@
 - **Guardia volontaria**: domanda al Prefetto, tre giorni, e la domenica tocca a te chiedere i documenti. Tre controlli a mattina: licenza, polizza, crocetta, carniere, distanze. Di solito è tutto in regola. Quando non lo è, trova che cosa.
 - **Licenze che si perdono**: la prima condanna le addormenta, la seconda le revoca. Tre giorni per consegnare quello che hai, tre cicli per poter ricominciare.
 - **Due casi nuovi per chi indaga**: «Colpi fuori stagione nella campagna di…», con piume e bossoli nell'erba, e una serranda d'armeria forzata per due giubbini arancioni.
+- **Tra la gente no**: se giri in paese con un'arma in mano, la strada si svuota. Chi ha paura corre, chi ha un figlio lo porta via, il bottegaio tira giù la serranda, e qualcuno chiama il 112 nel giro di pochi secondi.
+- **«Posi l'arma e parliamo»**: la pattuglia lo dice piano, con le mani aperte, e aspetta. Rimettila nella custodia e nessuno ti mette una mano addosso.
+- **Capodanno senza colpi**: il Comune mette l'avviso in piazza, il sindaco lo ripete, e verso le otto a qualcuno viene un'idea. Si dice di no. La mattina dopo il condominio ringrazia.
+- **I giorni in cui si ricorda**: il poligono, il campo e le armerie restano chiusi, con un nastro nero vicino alla porta. Il telefono dice dove e quando. Chi, e perché, è scritto nell'app Memoria.
 - **Lo sportello del cittadino a Palazzo D'Alì**: numero, panca, due impiegati. Il tesserino si ritira lì, e negli altri comuni.
 - **Sotto chiave**: un armadietto verde con la chiave, o una cassaforte dietro al quadro delle saline. Quello che lasci in giro la notte, qualcuno in casa lo nota. La terza volta può non esserci più.
 - **Il baule**: la custodia ci sta, e al posto di blocco la guardano. «Tutto in ordine.» Quasi con dispiacere.

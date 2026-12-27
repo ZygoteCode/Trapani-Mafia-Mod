@@ -19,6 +19,7 @@ import it.trapanimafia.sanita.Custodi;
 import it.trapanimafia.usi.Usi;
 import it.trapanimafia.world.CityRepository;
 import it.trapanimafia.world.gen.CityHash;
+import it.trapanimafia.world.CityTerrain;
 import it.trapanimafia.world.gen.OurPlaces;
 import it.trapanimafia.world.gen.interior.Trade;
 import it.trapanimafia.world.live.LotLife;
@@ -64,12 +65,24 @@ final class Armerie {
 
 	/** Whether a shop is shut all day. */
 	static boolean chiusa(int door, long day) {
-		return CityCalendar.weekday(day) == 6 || CityCalendar.holiday(day) || controllo(door, day);
+		return CityCalendar.weekday(day) == 6 || CityCalendar.holiday(day) || Ricordi.chiuso(day) || controllo(door, day);
 	}
 
 	static boolean aperta(int door, long day, double hour) {
 		double[] h = LotLife.ORE_ARMERIA;
 		return !chiusa(door, day) && (hour >= h[0] && hour < h[1] || hour >= h[2] && hour < h[3]);
+	}
+
+	/** The pavement by the door of a shop, two steps to the side, and the way out to the street; null before its square of the map has been read. */
+	static int[] fuori(Bottega b) {
+		OurPlaces.Place at = luogo(b);
+		CityRepository.Loaded l = CityRepository.ready(b.x, b.z);
+		int[] out = at == null || l == null ? null : CityTerrain.doorSide(l.data(), l.index(), at.doorX(), at.doorZ());
+		if (out == null) {
+			return null;
+		}
+		int dx = out[0] - at.doorX(), dz = out[1] - at.doorZ();
+		return new int[] {out[0] + 2 * Integer.signum(dz), out[1] - 2 * Integer.signum(dx), Largo.verso(dx, dz)};
 	}
 
 	/** Where a shop is, once its square of the map has been read; null before. */

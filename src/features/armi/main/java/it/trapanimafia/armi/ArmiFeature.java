@@ -96,6 +96,9 @@ public final class ArmiFeature implements ModInitializer {
 		Vigilanza.register(); // after the bag: it wants to know how that stands
 		Frodo.register();
 		Indagini.register();
+		Ricordi.register();
+		Capodanno.register();
+		Paura.register();
 		Tabelle.register();
 		Custodia.register();
 		Controllo.register();
@@ -109,6 +112,9 @@ public final class ArmiFeature implements ModInitializer {
 				InMano.tick(level, level.getGameTime());
 				Selvatici.tick(level, level.getGameTime());
 				Cane.tick(level, level.getGameTime());
+				if (level.getGameTime() % 10 == 6) {
+					Paura.tick(level, level.getGameTime());
+				}
 				uffici(level, level.getGameTime());
 			}
 		});
@@ -131,6 +137,7 @@ public final class ArmiFeature implements ModInitializer {
 			Frodo.clear();
 			Perquisizione.clear();
 			Indagini.clear();
+			Paura.clear();
 			Piattelli.clear();
 		});
 		comandi();
@@ -185,12 +192,14 @@ public final class ArmiFeature implements ModInitializer {
 					Volontari.tick(p, day, hour);
 					Perquisizione.tick(p, day, hour);
 					Revoca.tick(p, day, hour);
+					Capodanno.tick(p, day, hour);
 					if (hour >= 8 && hour < 12 && AVVISATI.getOrDefault(p.getUUID(), -1L) != day) {
 						AVVISATI.put(p.getUUID(), day);
 						Armerie.avvisa(p, day);
 						Licenze.ricorda(p, day);
 						Caccia.avvisa(p, day);
 						Sospensione.avvisa(p, day);
+						Ricordi.avvisa(p, day);
 					}
 				}
 			}
